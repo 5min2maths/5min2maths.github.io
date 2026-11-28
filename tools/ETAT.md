@@ -168,6 +168,20 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   l'année ? ; restent du 25.11 : vitesse moyenne sur deux trajets écartée, affine 2 (pente par deux points, parallèle),
   racenc 2, puiss 3, monomes 3 en 10e LS ?
 
+## File (réordonnée le 28.11 soir — phase « resserrer », règle : challenger plutôt qu'enrichir)
+
+1. **`/entretien poids`** : contenu propre à une classe chargé par tous (+50 Ko au 1er chargement le 28.11) → segments de
+   classe ; redescendre les plafonds de tests/poids.html au niveau du 28.11 matin.
+2. **11e : factorisation** (niveaux = difficulté, techniques mélangées ; « quelle méthode ? ») **et Jour J complet**
+   (8 lignes en rotation + « test complet du chapitre » ; Calcul littéral : preuve, 2 sous-groupes CL1 / CL2, ordre du cours).
+3. **Contrôles de l'enseignant** (contenus « nickel » 11e, 1C, 10e ch. 7–9 ; sujets de 9e et 10e) et **pages de test cassées**
+   (home_nav, fin de free, aperçus act_*_vue, code, cmt, lesson, domaine : réparer ou supprimer).
+4. « Nickel » 11e Équations 1 et 2 (avant mi-janvier) ; puis 1re Collège.
+5. Ralenti : « nickel » 9e–10e (pas d'élèves de 9e–10e sur l'app pour l'instant).
+
+**En réserve (pas avant des données réelles de la 11LS)** : mine « Creuser encore » (branche agent/app3, prête, non
+fusionnée) ; exemples résolus pour les élèves en difficulté (allonge la séance).
+
 ## À faire
 
 Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
