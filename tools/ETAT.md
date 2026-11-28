@@ -61,6 +61,11 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
    objectifs ↔ formes servies ; 11e d'abord (tests 7 et 8 : Calcul littéral 1 et 2), puis 1re Collège.
 3. « nickel » 11e Équations 1 (1er degré, mise en équation) et Équations 2 (2e degré,
 factorisation, Viète)**, à finir avant mi-janvier (11LS y arrive après Calcul littéral 2, test du 22.01) ;
+puis **`/contenu faibles` : exemples résolus pour les élèves en difficulté** (validé 28.11) : 3 paliers qui s'effacent —
+(1) exemple jumeau entièrement résolu (même générateur, autres nombres, pas à pas existant) AVANT la question, « J'ai
+compris → à moi » ; (2) exemple à compléter (dernière étape) ; (3) seul, pas à pas disponible ; palier selon réussite /
+échec ; automatique pour l'élève « en difficulté » sur une notion nouvelle ou ratée, bouton « 📖 Voir un exemple » pour
+tous ; mesurer en simulation (réussite, durée : +30–60 s) puis captures à montrer avant d'appliquer ;
 puis « nickel » 10e (ch. 6 après décisions, 10, 11, 4, reprises 3-1-2, courts) et « nickel » 9e ;
 
 ## Publié le 28.11 à 17 h 20 (commit 3a8eba5, publication unique du jour)
