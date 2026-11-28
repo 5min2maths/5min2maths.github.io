@@ -1122,3 +1122,7 @@ html.ecran-ordi { scrollbar-gutter: stable; }
   .yp-cnt.cnt { color: inherit; } .yp-cnt.cnt::after { content: none; }
   .toast.shine::after, .flame.flame-up, .streak-chip.flame-up .chip-fl { animation: none !important; }
 }
+/* 28.11 (enseignant : « en faisant plusieurs Changer de suite, ça bloque momentanément sur Défi ») : sur téléphone, deux appuis
+   rapprochés sont pris pour un double-toucher (zoom) et le second est avalé — idem sur le pavé (« 11 » tapé vite). touch-action:
+   manipulation supprime ce délai sur les commandes ; le zoom à deux doigts reste possible (accessibilité). */
+button, a, input, select, textarea, label, summary, [role="button"], [data-k], .door, .check { touch-action: manipulation; }
