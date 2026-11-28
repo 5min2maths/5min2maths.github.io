@@ -2445,7 +2445,12 @@ function renderProblem(q, opt) {
   const code = q.code;
   let tries = 0, finished = false, active = null, hintsShown = [];
   const ok = q.parts.map(() => false);
-  h(`<div class="spread">${brand}</div><div class="eyebrow">${opt.eyebrow}</div>
+  /* 28.11 (commentaire de l'auteur sur racprop-4-pfo : « on ne peut pas arrêter et revenir à l'accueil ici ») : sortie comme
+     dans les questions : « Terminer ici » (bilan) si la séance a déjà des réponses, sinon « ← Accueil » (mine pour le
+     problème de la semaine / creusé). */
+  const stopHtml = session && !opt.single ? `<div class="spread"><span></span><button class="btn-ghost small" id="pstop">${session.answered > 0 ? "Terminer ici" : "← " + (session.weekly || session.dig ? "La mine" : "Accueil")}</button></div>` : "";
+  setTimeout(() => { const b = document.getElementById("pstop"); if (b) b.onclick = () => { if (session && session.answered > 0) { session.stopped = true; screenSummary(); } else { homeTab = session && (session.weekly || session.dig) ? "prob" : "today"; session = null; screenHome(); } }; }, 0);
+  h(`<div class="spread">${brand}</div>${stopHtml}<div class="eyebrow">${opt.eyebrow}</div>
   <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
   <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
