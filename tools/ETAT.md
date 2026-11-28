@@ -173,6 +173,8 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
 **Ouverture aux élèves (même testeurs-élèves) en janvier 2027**, après les vacances de Noël ; décembre et les vacances =
 finalisation ; discussion avec la direction d'ici là. Les échéances « avant l'ouverture à la 11LS » (domaine
 pepite-carre.ch, deux dépôts, confidentialité / données) deviennent « avant l'ouverture de janvier 2027 ».
+Idem pour le basculement vers Infomaniak (domaine, éventuel hébergement suisse) : pas urgent, à faire calmement
+d'ici l'ouverture (ou après, l'hébergement pouvant changer sans changer d'adresse une fois le domaine en place).
 
 ## File (réordonnée le 28.11 soir — phase « resserrer », règle : challenger plutôt qu'enrichir)
 
