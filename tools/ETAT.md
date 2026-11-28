@@ -63,6 +63,16 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 factorisation, Viète)**, à finir avant mi-janvier (11LS y arrive après Calcul littéral 2, test du 22.01) ;
 puis « nickel » 10e (ch. 6 après décisions, 10, 11, 4, reprises 3-1-2, courts) et « nickel » 9e ;
 
+## Publié le 28.11 à 17 h 20 (commit 3a8eba5, publication unique du jour)
+
+Écran d'ouverture animé + slogan « carrément » ; pépites seul score, carte « Mon niveau » (Mathélo visible) et « Ton niveau
+monte ! » ; animations (pépite qui s'envole, bilan, pépite polie, filon, barre) + étincelles aux grands moments ; mini-pépite
+à la place de 🟡 ; portes en couleur ; figures (105 formes ajoutées, figures superficielles retirées) ; grand problème de la
+semaine (grands problèmes seulement, aide aux faibles ; 11e 33 formes, 1re Collège 26) ; +20 questions curieuses, +15
+histoires ; audit de niveau 10e (61 notions) et « nickel » 10e ch. 7, 8, 9 ; test de préparation de 9e (litt9) ;
+présentations ; commentaires des testeurs ; tests regroupés (95 pages), scripts fiables. Non publié : la mine « Creuser
+encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir point 0 de la file).
+
 ## En cours
 
 - **Univers Pépite²** : accueil fait (27.11, `pepite_accueil.md`) ; écrans et présentations / PDF en cours (agents du
