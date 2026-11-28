@@ -2239,7 +2239,8 @@ function nextQuestion(redo) {
 const KEYS = ["7", "8", "9", "/", "(", ")", "⌫", "4", "5", "6", "*", "^", "√", "π", "1", "2", "3", "-", "x", "y", "=", "0", ",", "+", ";", "⌨"];
 // Réponse exacte non décimale sans arrondi demandé (audit 13.11) : on le dit à l'élève, sauf si l'énoncé le précise déjà.
 /* 26.11 : écriture décimale finie (8 décimales au plus), y compris les très petits nombres (3,2 · 10⁻⁷ comptait comme non fini) */
-const isTerm = (v) => { const m = String(+(+v).toPrecision(12)).match(/^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/); return !!m && (m[1] || "").length - (+m[2] || 0) <= 8; };
+/* 28.11 : 15 chiffres significatifs (12 faisaient passer 400π ≈ 1256,637… ou 8√5 pour des décimaux finis : touches π / √ absentes) */
+const isTerm = (v) => { const m = String(+(+v).toPrecision(15)).match(/^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/); return !!m && (m[1] || "").length - (+m[2] || 0) <= 8; };
 function exactNote(spec, text) {
   if (!spec) return "";
   const t = text || "", notes = [];
@@ -2274,7 +2275,9 @@ const isSetSpec = (spec) => !!spec && (spec.kind === "solset" || spec.kind === "
 // Clavier « résultat » (14.11) : chiffres seulement, pas de calculatrice ; √ si la réponse exacte en a besoin.
 // 19.11 (urgent, testeur) : touche π quand la réponse exacte est un multiple simple de π (volumes « en fonction de π »).
 const niceQ = (x) => { if (!isFinite(x) || Math.abs(x) < 1e-3) return false; for (let d = 1; d <= 12; d++) if (Math.round(x * d) !== 0 && Math.abs(x * d - Math.round(x * d)) < 1e-6) return true; return false; };
-const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || isTerm(v)) return []; if (!spec.radical && !spec.pi && niceQ(v)) return []; /* fraction : chiffres et / suffisent */ const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
+/* 28.11 (commentaire de l'auteur sur racprop-4-7 c) : pas de touche √ pour 8√5) : 8√5 = 17,888543819998… arrondi à 12 chiffres
+   = 17,88854382 (8 décimales) passait pour un décimal fini (isTerm) → touche √ retirée. Racine ou π attendus : jamais ce test. */
+const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.radical && !spec.pi && isTerm(v))) return []; if (!spec.radical && !spec.pi && niceQ(v)) return []; /* fraction : chiffres et / suffisent */ const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
 const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : []); /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
   .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 // Lettres du clavier (15.11) : celles de l'expression attendue (a, b, n…) remplacent x et y ; une 3e lettre prend la place de « = ».
