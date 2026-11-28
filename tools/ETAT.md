@@ -62,10 +62,17 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   À décider : 4 ou 3 essais pour les faibles (durée) ; chapitre en classe sans grand → riche du chapitre
   (choix actuel) ou grand d'un autre chapitre ; ordre d'écriture des grands problèmes manquants.
 
+- **`/app mine`** (fait 28.11, branche `agent/app3`, à fusionner après contrôle des captures
+  `tests/_shots/app/mine/voir_mine.html` ; rapport `archive/app_mine_28-11.md`) : mine avant (grand problème mis en
+  avant, « +30 pépites ») / après (« ✓ Problème de la semaine trouvé » + « ⛏️ Creuser encore » : 4 lignes, le reste
+  replié, un appui = un problème) ; problème creusé hors séance (digNote, pépites du plafond, ni filon ni séance du jour) ;
+  bilan léger (« Encore un ? », « Retour à la mine ») ; « Refaire » d'un grand problème = le même avec d'autres valeurs
+  (`probAgain`) ; styles `.aid-plan` / `details.aid`. Tests : `probleme_semaine.html` § 8. Moteur non touché.
+
 ## À faire
 
 Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
-puis `/app animations` (en cours) et `/contenu curieux et histoire` (fait, `agent/contenu4` à fusionner) ; puis `/app mine` (API digMore) ;
+puis `/app animations` (en cours) et `/contenu curieux et histoire` (fait, `agent/contenu4` à fusionner) ; puis `/app mine` (fait, `agent/app3`) ;
 puis `/contenu niveau 10e` (audit, 9 notions sur ≈ 34) et le « nickel » 9e et 10e chapitre par chapitre (comme le chantier 11e) ;
 puis deux dépôts GitHub (+ domaine pepite-carre.ch, avant l'ouverture à la 11LS).
 - **`/entretien` vitesse des tests** (après le regroupement, mesurer d'abord) : un seul navigateur qui enchaîne les pages

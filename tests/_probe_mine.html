@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Aperçu : la mine (28.11)</title>
+<!-- 28.11 (/app mine) : page de capture de « La mine » et de « Creuser encore » (pas un test : « _ », hors suite).
+     tests/_probe_mine.html#a=avant|apres|liste|creuse|bilan|plafond|semaine|france&dark=1 ; tests/_shots_mine.py en fait les captures. -->
+<link rel="stylesheet" href="../docs/vendor/fonts/fonts.css"><link rel="stylesheet" href="../src/style.css">
+<body><main id="app"></main>
+<script>
+const P = new URLSearchParams(location.hash.slice(1)), A = P.get("a") || "avant";
+if (P.get("dark") === "1") document.documentElement.setAttribute("data-theme", "dark");
+let seed = 11; Math.random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };
+Element.prototype.scrollIntoView = function () {};
+try { localStorage.clear(); } catch (e) {}
+window.fetch = () => Promise.resolve(new Response("{}")); if (navigator.sendBeacon) navigator.sendBeacon = () => true; window.ensurePacks = () => Promise.resolve();
+</script>
+<script src="../docs/vendor/mathjax/tex-svg.js"></script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script>
+const RD = Date; let off = 0;
+class FD extends RD { constructor(...a) { if (a.length === 0) super(RD.now() + off); else super(...a); } static now() { return RD.now() + off; } }
+addEventListener("load", () => setTimeout(() => {
+  const FR = A === "france", pr = FR ? { system: "FR", grade: 9, track: "college" } : { system: "CH", grade: 11, track: "college" };
+  if (FR) { try { localStorage.setItem("m2m-france", "1"); } catch (e) {} if (typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN.FR) SYSTEMS.FR = SYSTEMS_HIDDEN.FR; }
+  homeTab = "prob"; session = null; state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.tourDone = true; state.placed = true; state.homeVisits = 9; state.elo.r = 1250;
+  for (const c of Engine.catalog(state.profile)) { const s = state.notions[c.id]; if (s) Object.assign(s, { status: "vu", seen: 3, m: 0.8, last: day() }); }
+  /* trois semaines passées (la première faite), puis celle-ci */
+  window.Date = FD; for (const k of [-3, -2, -1]) { off = k * 7 * 864e5; Engine.weeklyQuestion(state); if (k === -3) state.weeklyDone = Engine.weekId(); }
+  off = 0; window.Date = RD; Engine.weeklyQuestion(state);
+  ypSync(); state.yp.pts = 1240; state.streak = { count: 4, best: 6, last: day() };
+  if (A !== "avant") state.weeklyDone = weekKey();
+  const weak = () => { state.elo.r = 300; state.last1 = [0, 0, 0, 0, 0, 0]; };
+  if (A === "avant" || A === "apres" || A === "france") screenHome();
+  else if (A === "liste") { screenHome(); const d = app.querySelector("details.dig-more"); if (d) d.open = true; }
+  else if (A === "creuse") { const L = Engine.digMore(state, 8); weak(); startDig(L[0].code); const d = app.querySelector("details.aid"); if (d) d.open = true; }
+  else if (A === "bilan" || A === "plafond") { const L = Engine.digMore(state, 8); startDig(L[0].code); session.answered = 1; session.parts = [3, 4]; session.score = 0.75; Engine.digNote(state, L[0].code);
+    if (A === "plafond") { state.yp.d = day(); state.yp.dp = 36; } session.ypg = ypAdd(state, 9); screenSummary(); }
+  else if (A === "semaine") { session = { plan: [Engine.weeklyProblem(state)], i: 1, score: 1, answered: 1, start: Date.now() - 6e5, elo0: state.elo.r, ids: new Set(), weekly: true, parts: [4, 4], nP: 1 }; session.ypg = ypAdd(state, 9) + ypAdd(state, 30, "w"); screenSummary(); }
+  fin();
+}, 200));
+function fin() {
+  const done = () => { const c = app.querySelector(A === "creuse" ? ".aid-plan" : A === "liste" || A === "semaine" ? ".mine-dig" : null); if (c) { app.style.marginTop = -(c.getBoundingClientRect().top - 8) + "px"; document.body.style.overflow = "hidden"; } /* défilement simulé : la capture sans interface ne suit pas scrollTo */ document.title = "PRET"; };
+  if (window.MathJax && MathJax.typesetPromise) MathJax.startup.promise.then(() => MathJax.typesetPromise([app])).then(done, done); else done();
+}
+</script>
