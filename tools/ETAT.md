@@ -176,7 +176,27 @@ pepite-carre.ch, deux dépôts, confidentialité / données) deviennent « avant
 Idem pour le basculement vers Infomaniak (domaine, éventuel hébergement suisse) : pas urgent, à faire calmement
 d'ici l'ouverture (ou après, l'hébergement pouvant changer sans changer d'adresse une fois le domaine en place).
 
-## File (réordonnée le 28.11 soir — phase « resserrer », règle : challenger plutôt qu'enrichir)
+## Ligne d'arrivée : ouverture de janvier 2027 (validé le 28.11)
+
+**Gel des nouveautés le dimanche 20.12.2026.** Après cette date : plus aucune fonctionnalité nouvelle ; seulement des
+corrections, des tests, et la préparation de l'ouverture (domaine, dépôts, confidentialité, direction). Toute proposition
+de nouveauté après le gel → liste « après l'ouverture ».
+
+**Critères d'ouverture** (tous cochés avant d'ouvrir ; à revoir au bilan hebdomadaire) :
+- [ ] Contenu : zéro erreur signalée par le robot et les élèves Claude pendant 7 jours consécutifs (corrigés juste,
+      énoncés vraisemblables, aucune formule en TeX brut).
+- [ ] Jour J : couvre tout le plan d'études des chapitres de janvier–février de la 11LS (Calcul littéral 2, Équations 1
+      et 2) et de la 1re Collège ; rotation des 8 compétences + test complet du chapitre en place.
+- [ ] Niveau : notions de 11e et 1re Collège au niveau du plan d'études (audit), contrôlées par l'enseignant.
+- [ ] Poids : premier chargement revenu sous les plafonds du 28.11 matin (contenu propre à une classe découpé).
+- [ ] Séance : vraiment ≈ 5 minutes (mesure élèves Claude), aucun blocage (sorties, pavé, boutons).
+- [ ] Tests : suite complète verte, sans page « muette » (pages cassées réparées ou supprimées).
+- [ ] Données : page de confidentialité relue par l'enseignant ; statistiques et commentaires conformes (Google ou
+      remplaçant) ; dépôt public réduit à l'app (deux dépôts).
+- [ ] Adresse : domaine définitif en place (pepite-carre.ch) avant l'arrivée des élèves.
+- [ ] Direction : accord obtenu (et demande d'activité accessoire faite).
+
+ — phase « resserrer », règle : challenger plutôt qu'enrichir)
 
 1. **`/entretien poids`** : contenu propre à une classe chargé par tous (+50 Ko au 1er chargement le 28.11) → segments de
    classe ; redescendre les plafonds de tests/poids.html au niveau du 28.11 matin.
