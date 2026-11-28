@@ -319,8 +319,17 @@ function splitLongMath(el) {
     if (v !== n.nodeValue) n.nodeValue = v;
   }
 }
+/* 28.11 (commentaire de l'auteur : « ne pas ouvrir des guillemets en fin de ligne pour poursuivre sur la ligne suivante ») :
+   typographie française, espace insécable fine après « et avant » (et avant ; ! ? déjà gérés ailleurs) : le guillemet reste
+   collé à son mot. Sur les nœuds texte seulement (jamais dans les formules ni le code). */
+function nbspQuotes(el) {
+  if (!el || !document.createTreeWalker) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|MJX-CONTAINER)$/i.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
+}
 function typeset(el) {
   try { frDom(el); } catch (e) {}
+  try { nbspQuotes(el); } catch (e) {}
   try { splitLongMath(el); } catch (e) {}
   const go = () => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([el]).then(() => glueDots(el)).catch(() => {}) : setTimeout(go, 150);
   go();
