@@ -168,6 +168,12 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   l'année ? ; restent du 25.11 : vitesse moyenne sur deux trajets écartée, affine 2 (pente par deux points, parallèle),
   racenc 2, puiss 3, monomes 3 en 10e LS ?
 
+## Calendrier (décision du 28.11 soir)
+
+**Ouverture aux élèves (même testeurs-élèves) en janvier 2027**, après les vacances de Noël ; décembre et les vacances =
+finalisation ; discussion avec la direction d'ici là. Les échéances « avant l'ouverture à la 11LS » (domaine
+pepite-carre.ch, deux dépôts, confidentialité / données) deviennent « avant l'ouverture de janvier 2027 ».
+
 ## File (réordonnée le 28.11 soir — phase « resserrer », règle : challenger plutôt qu'enrichir)
 
 1. **`/entretien poids`** : contenu propre à une classe chargé par tous (+50 Ko au 1er chargement le 28.11) → segments de
