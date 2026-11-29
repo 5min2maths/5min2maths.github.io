@@ -85,7 +85,7 @@ const segs=[...document.querySelectorAll(".at-seg")];segs.forEach((g,k)=>g.query
 document.getElementById("atgo").click();
 let k=0;while(document.querySelector(".qcm-c")&&k<20){const bs=[...document.querySelectorAll(".qcm-c")];(k%3?bs.find(b=>!state.autotest.rows):null);const it=bs[0];it.click();ok(!!document.querySelector(".qcm-good"),"bonne réponse montrée");document.getElementById("nx").click();k++;}
 ok(k===rows.length,"une question par ligne ("+k+"/"+rows.length+")");
-ok(state.autotest.runs.length===1&&/Avant/.test(app.textContent)&&!/Après/.test(app.textContent.replace(/colonne « Après »/,"")),"grille finale, une colonne test");
+ok(state.autotest.runs.length===1&&/Avant/.test(app.textContent)&&!/Après/.test(app.textContent.replace(/colonne\s*«\s*Après\s*»/,"")),"grille finale, une colonne test");
 const r0=state.autotest.runs[0].r, wrongBelieved=rows.filter(r=>r0[r.cid]===0&&state.autotest.avant[r.cid]===2).length;
 ok((app.textContent.match(/Tu pensais savoir/g)||[]).length===wrongBelieved,"messages « tu pensais savoir » : "+wrongBelieved);
 homeTab="test";screenHome();ok(/Ma grille/.test(app.textContent)&&/justes? sur/.test(app.textContent),"accueil Test : grille gardée");
