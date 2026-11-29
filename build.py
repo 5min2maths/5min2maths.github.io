@@ -16,7 +16,7 @@ APP = dict(_re.findall(r'^const (APP_[A-Z]+) = "([^"]*)";', (SRC / "curriculum.j
 assert {"APP_NAME", "APP_TAGLINE", "APP_SHORT", "APP_TITLE"} <= set(APP), "constantes APP_* introuvables dans src/curriculum.js"
 head = """<title>""" + APP["APP_TITLE"] + """</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content=\"""" + APP["APP_TAGLINE"] + """ : chaque jour, quelques minutes de maths, à ton niveau.">
+<meta name="description" content=\"""" + APP["APP_TAGLINE"] + """ Chaque jour, quelques minutes de maths, à ton niveau.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -280,7 +280,7 @@ for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskabl
     shutil.copy(SRC / "pwa" / f, ROOT / "docs" / f)
 MAN = _json.loads((SRC / "pwa" / "manifest.webmanifest").read_text())
 MAN["name"], MAN["short_name"] = APP["APP_NAME"], APP["APP_SHORT"]
-MAN["description"] = APP["APP_TAGLINE"] + " : chaque jour, quelques minutes de maths, à ton niveau."
+MAN["description"] = APP["APP_TAGLINE"] + " Chaque jour, quelques minutes de maths, à ton niveau."
 (ROOT / "docs" / "manifest.webmanifest").write_text(_json.dumps(MAN, ensure_ascii=False, indent=2) + "\n")
 (ROOT / "docs" / ".nojekyll").write_text("")
 print("dist/5min2maths.html, dist/index.html et docs/index.html (GitHub Pages) :", round(len(head + body) / 1024), "Ko")

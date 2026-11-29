@@ -125,7 +125,7 @@ function screenDecouvrir() {
 
   <section class="pz-s pz-hero">
     <div class="eyebrow">${PZ.fr() ? "Pour les élèves · de la 6e à la terminale" : "Pour les élèves · 9e à 4e, Collège et MP"}</div>
-    <h1 class="pz-big">${APP_TAGLINE_HTML}.</h1>
+    <h1 class="pz-big">${APP_TAGLINE_HTML}</h1>
     <p class="muted"><b>Environ 5 minutes par jour, juste à ton niveau.</b> Une question choisie pour toi, une correction tout de suite, et l'app t'aide étape par étape quand tu bloques.</p>
     <div class="pz-chips pz-anim"><span>📱 sur ton téléphone</span><span>🙈 sans compte, sans nom</span><span>🆓 gratuit, sans pub</span><span>📚 ${PZ.fr() ? "programmes officiels" : "plan d'études genevois"}</span></div>
     <button type="button" class="btn-primary pz-next">Essayer tout de suite ↓</button>

@@ -4,17 +4,17 @@
    du téléphone. APP_TITLE : titre de l'onglet. L'ADRESSE de l'app ne change pas (mêmes clés de stockage m2m-*). */
 const APP_NAME = "Pépite²";
 const APP_SPOKEN = "Pépite au carré"; /* 27.11 : nom dit (lecteurs d'écran, écran d'entrée, Réglages « À propos ») */
-const APP_TAGLINE = "Deviens une pépite en maths";
+const APP_TAGLINE = "Deviens (carrément) une pépite en maths !"; /* 29.11 (décision de l'enseignant) : version unique partout, « (carrément) » rappelle le ² */
 /* 28.11 (enseignant) : variante « carrément » (clin d'œil au carré de Pépite²) seulement là où l'élève arrive : écran
    d'ouverture et écran d'entrée ; APP_TAGLINE reste le slogan officiel (réglages, parents, présentations, PDF). */
-const APP_TAGLINE_FUN = "Deviens carrément une pépite en maths";
+const APP_TAGLINE_FUN = APP_TAGLINE; /* 29.11 : plus de deuxième slogan */
 const APP_SHORT = "Pépite²";
 /* 29.11 (décision de l'enseignant, commentaire 2026-11-29T06:49:34.403Z : « on collectionne plusieurs pépites par jour,
    la séance ne peut pas s'appeler Ma pépite du jour ») : libellé de la séance quotidienne, SEUL endroit où il est écrit
    (grand bouton de l'accueil, titre pendant la séance, visite guidée, présentations, parents). TU = forme « Ta … ». */
 const SEANCE_LABEL = "Ma récolte du jour";
 const SEANCE_LABEL_TU = "Ta récolte du jour";
-const APP_TITLE = "Pépite² · Deviens une pépite en maths";
+const APP_TITLE = "Pépite² · Deviens (carrément) une pépite en maths !";
 /* Slogan pour un titre : le mot « pépite » surligné (accueil, présentation). */
 const APP_TAGLINE_HTML = APP_TAGLINE.replace("pépite", '<span class="mark">pépite</span>');
 const APP_TAGLINE_FUN_HTML = APP_TAGLINE_FUN.replace("pépite", '<span class="mark">pépite</span>');
