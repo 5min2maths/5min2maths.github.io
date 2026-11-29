@@ -573,7 +573,7 @@ function screenTuto(done, from = "premier") {
     const dots = `<span class="dots" aria-hidden="true">${C.map((_, i) => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</span>`;
     const body = last ? `<p>${c.intro}</p>
       <div class="tuto-ex"><b>🧠 De tête</b><span>« 25 % de 80 ? » Un quart de 80 : <b>20</b>. Tu tapes directement la réponse.</span></div>
-      <div class="tuto-ex"><b>📝 Sur une feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement \\(x = 11\\).</span></div>
+      <div class="tuto-ex"><b>📝 Sur une feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement la solution : \\(11\\) (ou \\(x = 11\\), les deux sont acceptés).</span></div>
       <p class="small">Pour un petit calcul en passant, sous chaque question : <b>✏️ Brouillon</b>, et tu écris avec le doigt. Essaie :</p>${scratchHtml()}`
       : `<p>${c.intro}</p><div id="tutask"></div>`;
     h(`${brand}<div class="spread tuto-top"><div class="eyebrow">🧭 Prise en main · ${k + 1} sur ${N}</div><button type="button" class="btn-ghost small" id="tskip">Passer</button></div>
