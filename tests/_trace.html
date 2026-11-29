@@ -269,6 +269,8 @@ window.confirm = () => true; window.print = () => {};
     if (grade >= 12 && sys !== "FR") { const b = app.querySelector('#track button[data-v="' + (sys === "MP" ? "mp" : "college") + '"]'); await click(b, b && b.innerText); }
     if (CFG.niv && app.querySelector("#niv")) { const b = app.querySelector('#niv button[data-v="' + CFG.niv + '"]'); await click(b, b && b.innerText); }
     await click($("next"), "Continuer");
+    /* 29.11 : prise en main (4 cartes, passable) avant le positionnement : chaque carte est montrée (≈ 20 s chacune) */
+    for (let k = 0; k < 4 && $("tskip"); k++) { shot("PRISE EN MAIN " + (k + 1), { max: 1200 }); add(20); await click($("tnext"), $("tnext").innerText); }
     /* positionnement */
     for (let k = 0; k < 8 && cap && !cap.done; k++) { await doQuestion(); await wait(); }
     shot("FIN DU POSITIONNEMENT", { max: 1500 }); add(20);

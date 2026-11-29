@@ -63,4 +63,8 @@ Tests mis à jour (commentés « 29.11 ») : interface, ergo, seance.
   ou « Passer » ; positionnement (`single`) : pas de sortie (inchangé, il reprend où on l'a laissé).
 
 ## Tests
-Voir ETAT.md (résultat de la suite).
+Suite complète (102 pages) : 4 pages en échec, dont 3 déjà en échec sur master (vérifié dans une copie de master) :
+questions (section qcm), stockage (mentions légales : nom absent), separation (intitulés FR 3e / Tle) ; la 4e
+(chapitre_classe, p4_26_11 : positionnement qui tombait sur la prise en main) corrigée ensuite (UI.tuto = 1), comme
+interface (ux_2111, placement_type), parcours. Nouvelle section interface#prise_en_main (16 contrôles). `tests/_trace.html`
+(élèves Claude) : la prise en main est montrée carte par carte (≈ 20 s chacune) avant le positionnement.
