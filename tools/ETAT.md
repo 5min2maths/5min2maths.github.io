@@ -67,6 +67,14 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## File d'attente (28.11)
 
+- **/contenu, 30.11 : correcteur « plus grand facteur commun »** (décision de l'enseignant, 29.11) : 2(10x + 4) accepté pour
+  4(5x + 2) → « juste, mais pas au maximum » (statut forme, comme une fraction à simplifier), toutes les notions de mise en
+  évidence ; test de non-régression dans la page du thème.
+- Décisions du 29.11 (factor / Jour J) : trinômes GARDÉS dans factor (ils sont dans le dossier 11LS : « Identité remarquable 4 »,
+  « factorise de manière maximale ») ; « Prouver en algèbre » en 11e ; demoalg en 1re = reprise du CO mais plus forte (UPC) ;
+  test complet = une question par compétence (pause possible) ; autres notions 11e « une technique par niveau » : plus tard,
+  chapitre par chapitre avant chaque test de la 11LS.
+
 - **/app, revue des élèves Claude du 29.11 (n° 1–3) : FAIT le 29.11 (branche `agent/app`, à fusionner pour ce soir)** :
   (1) évaluation active → « Demain : 📝 Sujet de préparation (évaluation : étape 4 sur 6) » (`tomorrowLabel`, toutes les
   étapes, même numéro que la page Test ; jour J inchangé) ; (2) titre du bilan « 4 questions réussies, dont 1 du premier

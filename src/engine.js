@@ -120,7 +120,7 @@ const PREREQ = { eq1: ["rel", "valnum"], eq2: ["factor", "eq1"], eq2disc: ["eq2f
   // 24.11 (chantier G, agent greste) : MP 4e (projection, position de droites, fonctions rationnelles) ; 4e Collège (algèbre linéaire, loi normale)
   projmp: ["scalmp"], pvectmp: ["scalmp"], posdroites: ["droiteparam"], fratmp: ["fracrat", "ineqmp"], matrices: ["sys2"], translin: ["matrices"], appllin: ["translin"], normale: ["varalea", "statdesc"], statdesc: ["varalea"], stats: ["diagr"], quartiles: ["diagr"] };
 // 24.11 (audit de niveau 1re Collège, tools/niveau_1c.md) : notions du CO dont le niveau 1 est trop facile au Collège (voir make).
-const UPC = ["droitesinter", /* 25.11 : N1 donnait la réponse dans l énoncé en 2e Collège */ "arith", "rel", "fracops", "puiss", "sci", "racprop", "tabval", "eq1", "eqfrac", "formule", "probeq", "affine", "ineq", "sysprob",
+const UPC = ["demoalg", /* 29.11 (enseignant : « en 1re c'est une reprise mais avec un niveau de questions plus fort ») */ "droitesinter", /* 25.11 : N1 donnait la réponse dans l énoncé en 2e Collège */ "arith", "rel", "fracops", "puiss", "sci", "racprop", "tabval", "eq1", "eqfrac", "formule", "probeq", "affine", "ineq", "sysprob",
   "reduire", "monomes", "parenth", "distrib", "idrem", "factor", "eq2", "simil", "thales", "pyth", "pythfig", "pythrec", "geocomb", "angles", "angtri", "cercthales"];
 const UPC_MIN = { fracper: 3 };
 /* 25.11 (audit de niveau 9e–10e, tools/niveau_910.md ; plans de cheminement CO 2026-27) : formes d'une année supérieure
@@ -528,9 +528,10 @@ const Engine = {
       // 22.11 (seconde FR) : « again » liste des années suisses ; pour la France, on lit againFR (sinon une notion reprise en 10e
       // suisse devenait « de l'année » en 2nde, grade 10 aussi).
       const again = sesa || coYear || (profile.track !== "mp" && ((profile.system === "FR" ? n.againFR : n.again) || []).includes(profile.grade));
-      const label = profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label; /* 26.11 : libellé du collège français (fr_couv.js) */
       /* 28.11 (nickel 10e, ch. 7) : exemple de la notion propre à la classe (TXT_CO : « Développer » sans double distributivité en 10e) */
       const tc = txtCO(profile, n.id), ex = tc && tc.ex ? tc.ex : n.ex;
+      /* 26.11 : libellé du collège français (fr_couv.js) ; 29.11 : libellé propre à la classe (TXT_CO, « Prouver en algèbre » en 11e) */
+      const label = tc && tc.label ? tc.label : profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
       return { ...n, label, ex, theme: this.themeKey(profile, n.id), defaultStatus: g < profile.grade ? "vu" : "avenir", current: g === profile.grade || again, again };
     });
   },
