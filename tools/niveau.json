@@ -1327,9 +1327,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · 2e degré par factorisation (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier 11LS",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "x² = a, mise en évidence, identités, trinôme, « quelle méthode ? » (MER FA316–FA324)"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1350,9 +1351,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · 2e degré par factorisation (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier 11LS",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "produit nul, carré nul, écrire une équation de solutions données (MER FA318–FA320)"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1373,9 +1375,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · formule de Viète (LS, plan de cheminement)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier 11LS",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "formule de Viète = formule de résolution (PER 33-EQ6, MER FA322–FA323) ; relations somme / produit (viete) écartées en 11e"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1412,9 +1415,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · mise en équation du 2e degré (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-5",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier 11LS",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "problèmes de nombres, d'aires, Pythagore, chute, prix (MER FA321, FA325–FA330)"
    }
   }
  },

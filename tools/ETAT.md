@@ -5,6 +5,7 @@ Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
 Dernière mise à jour : 29.11.2026 (contenu : Équations 1 de 11e « prêt pour le test », correcteur « plus grand facteur commun »)
+Dernière mise à jour : 29.11.2026 (contenu : factorisation 11e et Jour J ; Équations 2 de 11e, lot B)
 
 ## Agents (structure du 28.11)
 
@@ -75,6 +76,15 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   (33-LI10) : 5 formes de 11e (`co: [11]`), diviseur toujours présent / critères 7 et 9 / absurde réservés au Collège
   (`CO_X.hors`, fusionné dans HORS_CO), rappel de 11e sans l'absurde. (4) Contrôle « Jour J couvre le plan d'études » 11e
   dans `tests/ref_co.js`. Code propre à la 11e dans ch11_litt.js (paquet 11) ; engine.js ne fait que fusionner `CO_X`.
+
+- **Équations 2 de 11e « prêt pour le test »** (29.11, lot B, `/contenu`, branche `agent/entretien`, rapport
+  `archive/contenu_eq2_11e_29-11.md`, captures `tests/_shots/contenu/eq2/`) : critères 1–5 faits, 6 (contrôle de
+  l'enseignant) à faire. Calibré PER + MER 11e (pas de dossier 11LS) ; « formule de Viète » = formule de résolution.
+  Chaque niveau mélange ≥ 3 techniques (26 formes nouvelles), probeq2 4 → 7 formes par niveau, solution écartée
+  toujours expliquée ; `viete` (somme / produit) écartée en 11e → `autre-solution` ; TECH, COMPS, sous-groupe Jour J
+  « Équations 2 » (JJ_SUB CO.11C06, sans écraser « Équations 1 » du lot A) ; contrôle dans tests/ref_co.js ; jjBuild
+  40 essais (test complet : lignes parfois sans question, ref_co rouge au hasard, aussi sur master). À décider : viete
+  en 11e, libellé « formule de Viète », carre-agrandi (1er degré) dans probeq2, réponses au centième.
 
 ## File d'attente (28.11)
 
