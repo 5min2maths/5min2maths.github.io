@@ -107,7 +107,7 @@ const TRX = (function () {
     /* 30.11 (audit des figures, tests/figcheck.js) : le nom d'un sommet caché (D) tombait sur les arêtes en pointillé qui s'y
        croisent. Direction choisie parmi 16 autour du sommet : la plus proche de « vers l'extérieur » dont l'étiquette ne touche
        aucune arête ni aucun autre nom. */
-    const SEG = (o.edges || []).concat(o.accent || []).map(([a, b]) => [Q(a), Q(b)]), placed = [];
+    const SEG = (o.edges || []).concat(o.accent || []).map(([a, b]) => [Q(a), Q(b)]).concat((o.polys || []).flatMap((F) => F.map((n, i) => [Q(n), Q(F[(i + 1) % F.length])]))), placed = [];
     const hits = (b) => SEG.some(([A, B]) => { for (let i = 0; i <= 24; i++) { const x = A[0] + ((B[0] - A[0]) * i) / 24, y = A[1] + ((B[1] - A[1]) * i) / 24; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return true; } return false; }) || placed.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]);
     for (const n of o.labels || Object.keys(P0)) {
       const A = Q(n), a0 = Math.atan2(A[1] - cy, A[0] - cx), w = 9 * n.length + 2; let best = null;

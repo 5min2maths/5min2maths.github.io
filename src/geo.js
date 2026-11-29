@@ -2,7 +2,7 @@
 // l'échelle automatique. Étiquettes de côtés placées vers l'extérieur de la figure ; « ? » en couleur d'accent.
 // Une figure illustre ou aide à démarrer : elle ne donne jamais la réponse (contrôle dans tests/test.html).
 function GEO() {
-  const pts = [], back = [], ops = [], SG = [], LB = []; // SG, LB (30.11) : segments tracés, pour placer les étiquettes d'angle hors des traits
+  const pts = [], back = [], ops = [], SG = [], LB = [], ARC = []; // SG, LB, ARC (30.11) : segments tracés, pour placer les étiquettes d'angle hors des traits
   const P = (p) => (Array.isArray(p) ? p : g.p[p]);
   const g = {
     p: {},
@@ -25,10 +25,10 @@ function GEO() {
         /* 30.11 (audit des figures, tests/figcheck.js : « ? » d'un angle aigu de 20° posé sur le côté opposé) : si l'étiquette
            touche un segment de la figure, autres distances sur la bissectrice, puis légèrement de part et d'autre. */
         if (label && an === "middle") {
-          const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy]; return LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
+          const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy]; return ARC.some(([ax, ay, ar]) => { const nr = Math.hypot(Math.max(b[0] - ax, 0, ax - b[2]), Math.max(b[1] - ay, 0, ay - b[3])), fr = Math.max(Math.hypot(b[0] - ax, b[1] - ay), Math.hypot(b[2] - ax, b[1] - ay), Math.hypot(b[0] - ax, b[3] - ay), Math.hypot(b[2] - ax, b[3] - ay)); return nr <= ar + 1 && fr >= ar - 1; }) || LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
           if (hit(lx, ly)) { const ba = Math.atan2(bis[1], bis[0]); let done = false;
             for (const d of [r + 12, r + 20, r + 28, r + 36, off + 10]) for (const da of [0, 0.25, -0.25, 0.5, -0.5]) { if (done) break; const cx = x + d * Math.cos(ba + da), cy = y + d * Math.sin(ba + da) + 4; if (!hit(cx, cy)) { lx = cx; ly = cy; done = true; } } }
-          LB.push([lx - wl / 2, ly - 11, lx + wl / 2, ly]);
+          LB.push([lx - wl / 2, ly - 11, lx + wl / 2, ly]); ARC.push([x, y, r]);
         }
         return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " A" + r + "," + r + " 0 0 " + (cross > 0 ? 1 : 0) + " " + (x + w[0]) + "," + (y + w[1]) + '" class="' + (/\?/.test(label) ? "f-accent" : "f-line") + '" fill="none"/>' + (label ? T.txt(lx, ly, label, an) : "");
       });
@@ -153,7 +153,11 @@ const GF = {
     const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("S", a / 2, b + h, false).pt("D", 0, b, false).poly(["A", "B", "C", "S", "D"]);
     g.seg("D", "C", { dash: true }).seg("S", [a / 2, b], { cls: "f-accent", dash: true }).side("A", "B", labs.a || "").side("B", "C", labs.b || "");
     // 28.11 (audit des figures : la cote du toit coupait le pan gauche) : à droite de la hauteur, dans le bas du toit.
-    if (labs.h) g.raw((T) => T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start"));
+    /* 30.11 (audit : toit étroit, « 6 m » coupé par le pan droit) : dans le toit s'il y a la place, sinon en cote à droite. */
+    if (labs.h) g.add([a * 1.45, b]).raw((T) => { const half = (T.X([a, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h).length * 7.6 + 8;
+      if (half >= lw) return T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start");
+      const x = T.X([a, 0]) + 12, y0 = T.Y([a, b]), y1 = T.Y([a, b + h]);
+      return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h, "start"); });
     return g.svg("façade");
   },
   frame(a, b, w, labs = {}) {
@@ -245,7 +249,12 @@ const GF = {
     else g.side("A", "B", labs.a || "");
     g.side("B", "C", labs.h1 || "");
     // 28.11 (audit des figures : la cote coupait le flanc du toit) : à droite de la hauteur en pointillé, dans le bas du toit.
-    if (kind !== "dome" && labs.h2) g.raw((T) => T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start"));
+    /* 30.11 (audit des figures : toit étroit, « 6 m » coupé par le flanc) : dans le toit s'il y a la place (demi-largeur à 30 % de
+       la hauteur ≥ largeur de l'étiquette), sinon en cote à droite du toit. */
+    if (kind !== "dome" && labs.h2) g.add([w * 1.45, h1]).raw((T) => { const half = (T.X([w, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h2).length * 7.6 + 8;
+      if (half >= lw) return T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start");
+      const x = T.X([w, 0]) + 12, y0 = T.Y([w, h1]), y1 = T.Y([w, h1 + h2]);
+      return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
     return g.svg("solide composé");
   },
   // Cadran d'horloge : aiguille de midi et aiguille sur le nombre k.
