@@ -106,6 +106,8 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   milieux (cote loin), pavé dans un repère (chiffres sur les arêtes), losange plat, cadre (« 1 cm »), aires d'intégrales
   (axe sous la surface, « A »), suite (« uₙ »), motifs (« Étape 1 » hors cadre), droite graduée (« (d₁) »), poteaux
   (« câble ? »). Captures : `tests/_shots/contenu/figures/` (avant_ / apres_ volcone et trigcercle, planche_suspects.png).
+  Silo (commentaire sur volcone-4-4) : cône EN DESSOUS (trémie) dans l'énoncé du défi volcone, figure GF.silo ajoutée ;
+  idem MP 3e (volmp, silo de ch_mp3) ; le silo de defis.js (grain versé dans le cylindre) garde un « toit en forme de cône ».
   Rapport : `tools/archive/contenu_figures_29-11.md`. Volcone N2 (75 % d'échec, 40 s) : à revoir après publication.
 - Fait le 29.11 au soir (non publié) : fond quadrillé au démarrage supprimé, carte d'installation de retour après
   désinstallation (4e89043) ; lots Équations 1 et 2 fusionnés.
