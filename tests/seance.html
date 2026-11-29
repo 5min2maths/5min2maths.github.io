@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Séance : programme adaptatif (profils simulés), progression visible, carnet d'erreurs, Me tester, sujet de préparation, exercices riches 11e, EVACOM, variété des formats. Section free_vue : aperçu de l'accueil (#section=free_vue&id=prog).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : free, progression, carnet, ctest, sujet, riche11c, evacom, variete, free_vue.
+     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue.
      Une seule section : seance.html#section=free -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -134,6 +134,63 @@ ok((state.prep.log||{})[day()]==="revision","5 tâche du jour marquée "+JSON.st
 // 6. test rapide « après » (onglet Test ; plus une tâche du programme depuis le 26.11) ; autoévaluation du 1er jour cochée dans la frise
 state.prep={ids,date:addDays(day(),1),start:addDays(day(),-3)};startPrepTask("apres");ok(/Autoévaluation/.test(app.textContent),"6 test rapide sans grille : autoévaluation");
 state.prep={ids,date:addDays(day(),5)};state.autotest=null;homeTab="test";screenHome();ok(/étape 1 sur 6/.test(app.textContent)&&/Autoévaluation/.test(app.querySelector(".prep-now").textContent),"6 1er jour : autoévaluation, étape 1 sur 6");
+}catch(e){fails.push("EXC "+e.message+" "+e.stack)}
+document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
+});
+/* ======== revue29 (29.11, /app : revue des élèves Claude du 29.11, n° 1–3) ======== */
+Lot.section("revue29", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+const fails=[], ok=(c,m)=>{if(!c)fails.push(m)};
+const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
+const val=()=>{const q=window.__q;const fr=(v)=>{if(Math.abs(v*1e6-Math.round(v*1e6))<1e-6)return String(+v.toFixed(6));for(let d=2;d<=200;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-9)return n+"/"+d}return String(v)};return q.canon||fr(q.spec.value)};
+const tryAns=(v)=>{document.getElementById("ans").value=v;document.getElementById("check").click();};
+try{
+state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);state.placed=true;
+for(const id in state.notions)state.notions[id].lessonSeen=true;
+const ids=["prio","fracadd","puiss"];
+// n° 1 : évaluation active, demain = J−2 → le bilan annonce l'étape du programme (sujet de préparation), pas le format du jour
+state.prep={ids,date:addDays(day(),3),start:addDays(day(),-2)};
+ok(tomorrowLabel().indexOf(PREP_TASK.mock.ic+" "+PREP_TASK.mock.label)===0&&/étape 4 sur 6/.test(tomorrowLabel()),"1 demain J−2 = sujet de préparation, étape 4 sur 6 : « "+tomorrowLabel()+" »");
+state.prep={ids,date:addDays(day(),5),start:day()};
+ok(tomorrowLabel().indexOf(PREP_TASK.revision.label)>0,"1 demain J−4 = révision ciblée : « "+tomorrowLabel()+" »");
+state.prep={ids,date:addDays(day(),1),start:addDays(day(),-3)};
+ok(/^jour J : /.test(tomorrowLabel()),"1 demain = jour J : « "+tomorrowLabel()+" »");
+state.prep={ids,date:addDays(day(),-1)};
+ok(tomorrowLabel()===FORMATS[Engine.tomorrowFormat(state)].label,"1 évaluation passée : format du jour");
+// dans le vrai bilan
+state.prep={ids,date:addDays(day(),3),start:addDays(day(),-2)};
+session={fmt:"",plan:["prio|1","prio|1"],i:0,score:0,answered:0,start:Date.now(),elo0:state.elo.r,ids:new Set(),pinged:true};nextQuestion();
+// n° 2 : une réussite du premier coup, une au 2e essai → « 2 questions réussies, dont 1 du premier coup » et « Réussies 1,5 / 2 »
+tryAns(val());document.getElementById("nx").click();
+tryAns("123456789");tryAns(val());
+for(let k=0;k<10&&!/Réussies/.test(app.textContent);k++){const b=document.getElementById("nx");if(b)b.click();else break;}
+const tm=(app.querySelector(".tomorrow")||{}).textContent||"";
+ok(tm.indexOf(PREP_TASK.mock.label)>0,"1 bilan : « "+tm+" »");
+const h2=(app.querySelector("h2")||{}).textContent||"";
+ok(session.solvedN===2&&session.firstN===1,"2 compteurs solvedN/firstN "+session.solvedN+"/"+session.firstN);
+ok(h2==="Bonne séance : 2 questions réussies, dont 1 du premier coup."||h2==="Excellente séance !","2 titre : « "+h2+" »");
+ok(/Réussies\s*1,5 \/ 2/.test(app.textContent),"2 ligne Réussies 1,5 / 2");
+session={solvedN:4,firstN:1};ok(sumTitle(4,2.5)==="Bonne séance : 4 questions réussies, dont 1 du premier coup.","2 sumTitle 4 / 1 : « "+sumTitle(4,2.5)+" »");
+session={solvedN:3,firstN:3};ok(sumTitle(5,3)==="Bonne séance : 3 questions réussies.","2 sumTitle tout du premier coup : « "+sumTitle(5,3)+" »");
+session={solvedN:2,firstN:0};ok(sumTitle(4,1)==="Aujourd'hui : 2 questions réussies en t'y reprenant.","2 sumTitle aucune du premier coup : « "+sumTitle(4,1)+" »");
+session={solvedN:2,firstN:1,rebuilt:1};ok(sumTitle(4,1.5)==="Aujourd'hui : 2 questions réussies (dont 1 du premier coup) et 1 solution reconstruite.","2 sumTitle avec solution reconstruite : « "+sumTitle(4,1.5)+" »");
+// n° 3 : règle d'À polir qui passe à une réussite (grande difficulté) → l'erreur déjà réussie une fois est polie, plus de « presque polie »
+state.prep=null;state.carnetOut=[];
+state.carnet=[{id:"prio",d:1,code:"x",date:addDays(day(),-1),ok:1},{id:"puiss",d:1,code:"x",date:addDays(day(),-1),ok:0}];
+state.last1=[1,1,1,1,1,1];ok(carnetNeed()===2,"3 élève ordinaire : règle 2");
+homeTab="today";screenHome();ok(state.carnet.length===2,"3 règle 2 : rien de poli à l'accueil");
+ok(/presque polie/.test(carnetLeft(state.carnet)),"3 règle 2 : « presque polie »");
+state.last1=[0,0,0,0,0,0];ok(carnetNeed()===1,"3 grande difficulté : règle 1 (struggling)");
+homeTab="today";screenHome();
+ok(state.carnet.length===1&&state.carnet[0].id==="puiss","3 accueil : erreur à 1 réussite polie "+JSON.stringify(state.carnet));
+ok(carnetWeekN()===1,"3 comptée « polie cette semaine » ("+carnetWeekN()+")");
+ok(!/presque polie/.test(carnetLeft(state.carnet))&&carnetLeft(state.carnet)==="1 à polir","3 « "+carnetLeft(state.carnet)+" »");
+// au bilan d'une séance À polir (règle passée à 1 pendant la séance)
+state.last1=[1,1,1,1,1,1];state.carnet=[{id:"prio",d:1,code:"x",date:day(),ok:0},{id:"puiss",d:1,code:"x",date:day(),ok:0}];
+startCarnet();tryAns(val());ok(state.carnet.some((x)=>x.ok===1),"3 séance À polir : 1 réussite sur 2");
+state.last1=[0,0,0,0,0,0];
+for(let k=0;k<10&&!/Continuer à polir|Retour à l'accueil/.test(app.textContent);k++){const b=document.getElementById("nx");if(b)b.click();else if(document.getElementById("ans"))tryAns("123456789");else break;}
+ok(!/presque polie/.test(app.textContent)&&/une réussite du premier coup/.test(app.textContent)===(state.carnet.length>0),"3 bilan À polir cohérent : « "+app.textContent.replace(/\s+/g," ").slice(0,200)+" »");
+ok(!(state.carnet||[]).some((x)=>x.ok>=1),"3 plus d'erreur à 1 réussite "+JSON.stringify(state.carnet));
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });

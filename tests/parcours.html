@@ -186,7 +186,7 @@ try {
   sess("mixte", ids.slice(0, 3).map((id) => id + "|1|app")); nextQuestion();
   answer(false); session.rebuilt = 1; answer(true, 2); answer(true, 2);
   const h2 = (app.querySelector("h2") || {}).textContent || "";
-  ok(/2 questions réussies et 1 solution reconstruite/.test(h2) && !/Séance faite/.test(h2), "31. titre du bilan : « " + h2 + " »");
+  ok(/2 questions réussies en t'y reprenant et 1 solution reconstruite/.test(h2) /* 29.11 (revue des élèves Claude, n° 2) : réussites au 2e essai dites dans le titre */ && !/Séance faite/.test(h2), "31. titre du bilan : « " + h2 + " »");
   fresh(P9, { streak: { count: 3, last: addDays(day(), -4), best: 5 } }); screenHome();
   const sc4 = (app.querySelector(".sess-card") || {}).textContent || "";
   ok(/Content de te revoir !/.test(sc4) && /Ton filon de 3 jours s'est arrêté/.test(sc4), "31. retour après 4 jours : mot d'accueil + phrase du filon"); /* 27.11 (univers Pépite, libellés renommés : carnet → « À polir », série → filon, points → pépites) */

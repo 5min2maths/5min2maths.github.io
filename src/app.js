@@ -889,6 +889,7 @@ function tourShow() {
 function screenHome() {
   if (!state) return screenWelcome();
   Badges.check(state);
+  carnetSweep(); /* 29.11 (n° 3) : règle d'À polir passée à une réussite */
   const today = day(), done = state.history.find((x) => x.date === today);
   const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
   const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
@@ -1876,6 +1877,19 @@ function carnetSessionOk(id, d) {
   for (const e of (state.carnet || []).filter((x) => x.id === id && x.d <= d)) if (carnetResult(e.id, e.d, true) === "efface") k++;
   return k;
 }
+/* 29.11 (revue des élèves Claude, n° 3 : Léa passée en « grande difficulté » au jour 2 : règle affichée « une réussite du
+   premier coup … » mais toujours « 1 à polir, presque polie (encore 1 réussite) » pour une erreur déjà réussie du premier
+   coup la veille) : quand la règle passe à une réussite (carnetNeed() = 1), les erreurs qui en ont déjà une sont polies.
+   Appelé à l'accueil, au départ d'une séance À polir et au bilan. Renvoie le nombre d'erreurs polies. */
+function carnetSweep() {
+  if (!state || !Array.isArray(state.carnet) || carnetNeed() !== 1) return 0;
+  const k = state.carnet.filter((x) => x.ok >= 1).length;
+  if (!k) return 0;
+  state.carnet = state.carnet.filter((x) => !(x.ok >= 1));
+  state.carnetOut = [...(Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= addDays(day(), -6)), ...Array(k).fill(day())];
+  save();
+  return k;
+}
 // Plan d'une séance « carnet » : d'abord celles à moitié effacées, puis les plus anciennes ; filtre optionnel de notions.
 function carnetPlan(n = 5, only) {
   const c = (state.carnet || []).filter((x) => !only || only.includes(x.id));
@@ -1885,6 +1899,7 @@ function carnetPlan(n = 5, only) {
    difficulté (Engine.struggling) : 3 questions au plus ; sinon 5. */
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
 function startCarnet(only) {
+  carnetSweep(); /* 29.11 (n° 3) */
   const plan = carnetPlan(carnetMax(), only);
   if (!plan.length) return screenHome();
   session = { carnet: true, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
@@ -1950,8 +1965,17 @@ function prepDays() {
   return out;
 }
 /* 26.11 (revue p3, n° 8) : à J−2 et à J−1, la tâche de l'évaluation remplace la séance du lendemain : le bilan l'annonce. */
+/* 29.11 (revue des élèves Claude, n° 1 : « Demain : ⚡ Série d'automatismes » à J−3 alors que « Mon programme » annonce
+   📝 Sujet de préparation pour J−2) : évaluation active → le bilan annonce TOUJOURS l'étape du programme du lendemain
+   (même libellé et même numéro d'étape que la page Test), plus le format du jour ordinaire. */
 function tomorrowLabel() {
-  if (Engine.prepActive(state) && prepLeft(state.prep.date, addDays(day(), 1)) >= 0) { const k = prepKindOn(addDays(day(), 1)); if (k === "tour") return PREP_TASK.tour.ic + " " + PREP_TASK.tour.label; if (k === "jourj") return "jour J : " + PREP_TASK.jourj.ic + " " + PREP_TASK.jourj.label; }
+  const tm = addDays(day(), 1);
+  if (Engine.prepActive(state) && prepLeft(state.prep.date, tm) >= 0) {
+    const k = prepKindOn(tm), t = prepTask(k);
+    if (k === "jourj") return "jour J : " + t.ic + " " + t.label;
+    const steps = prepDays().filter((x) => !x.gap), i = steps.findIndex((x) => x.dt === tm) + 1;
+    return t.ic + " " + t.label + (i ? " (évaluation : étape " + i + " sur " + steps.length + ")" : "");
+  }
   return FORMATS[Engine.tomorrowFormat(state)].label;
 }
 function prepMark(kind) {
@@ -2298,7 +2322,7 @@ function nextQuestion(redo) {
       res.delta = w ? Engine.updateElo(state, id, q.d, sc, w) : 0;
       /* 25.11 : points de l'année (grades) ; rien en « Refaire » ; problème de la semaine réussi : bonus hors plafond. */
       session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo)) + (session.weekly && res.solved && !redo ? ypAdd(state, YP.weekly, "w") : 0);
-      session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1; /* 27.11 : bilan des réussites (n° 31) */
+      session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1; /* 27.11 : bilan des réussites (n° 31) */ if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1; /* 29.11 : réussites du premier coup (titre du bilan) */
       if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; } /* 26.11 soir : bilan d'un problème en parties */
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
@@ -3343,13 +3367,19 @@ function scoreRow(n, sc) {
    pratiquant qu'on progresse. » 4 fois sur 4 chez l'élève très faible) : titre du bilan centré sur ce qui a été réussi. */
 function sumTitle(n, sc) {
   if (sc >= n * 0.8) return "Excellente séance !";
-  const P = [session.solvedN ? plur(session.solvedN, "question réussie", "questions réussies") : "", session.rebuilt ? plur(session.rebuilt, "solution reconstruite", "solutions reconstruites") : "",
+  /* 29.11 (revue des élèves Claude, n° 2 : « Bonne séance : 4 questions réussies. » puis « Réussies 2,5 / 4 » : la ligne
+     compte ½ une réussite au 2e essai, le titre la comptait entière) : le libellé « Réussies » reste (décision a83df9d) ;
+     le titre dit combien l'ont été du premier coup dès qu'une réussite a demandé un 2e essai. */
+  const sv = session.solvedN || 0, f1 = Math.min(sv, session.firstN || 0);
+  const more = !!(session.rebuilt || session.fixedN), dont = f1 === sv ? "" : f1 ? (more ? " (dont " + f1 + " du premier coup)" : ", dont " + f1 + " du premier coup") : " en t'y reprenant";
+  const P = [sv ? plur(sv, "question réussie", "questions réussies") + dont : "", session.rebuilt ? plur(session.rebuilt, "solution reconstruite", "solutions reconstruites") : "",
     session.fixedN ? plur(session.fixedN, "pépite polie", "pépites polies") : ""].filter(Boolean);
   const txt = P.length > 1 ? P.slice(0, -1).join(", ") + " et " + P[P.length - 1] : P[0];
   if (sc >= n * 0.5) return txt ? "Bonne séance : " + txt + "." : "Bonne séance.";
   return txt ? "Aujourd'hui : " + txt + "." : plur(n, "question travaillée", "questions travaillées") + " : c'est en pratiquant qu'on progresse.";
 }
 function screenSummary() {
+  { const k = carnetSweep(); if (k && session) session.fixedN = (session.fixedN || 0) + k; } /* 29.11 (n° 3) : règle passée à une réussite pendant la séance */
   if (state) { delete state.resume; if (session && session.answered) state.firstDone = true; save(); }
   if (session && session.answered && !session.counted) { session.counted = true; UI.sessN = (+UI.sessN || 0) + 1; uiSave(); storagePersist(); }
   if (session && session.weekly && state) { state.weeklyDone = weekKey(); save(); }
