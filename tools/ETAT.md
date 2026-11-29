@@ -100,6 +100,27 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   chaque figure sur ses cas extrêmes (valeurs min / max, angles particuliers), détection automatique des étiquettes
   superposées et des proportions absurdes (étendre la détection du robot), planche réduite aux cas suspects. Aussi :
   volcone N2 = 75 % d'échec et 40 s en médiane (signaux muets).
+- **FAIT le 29.11 (branche `agent/contenu`, à fusionner et publier le 30.11) — /contenu figures (commentaires de l'auteur du
+  29.11, volcone-2-lx6 et trigcercle-2-zgf)**. (1) Figures en SCHÉMA : cône h/r ramené entre 0,7 et 2,5 (« pas à
+  l'échelle » si ramené), rayon / diamètre / hauteur / génératrice chacun sur son segment, étiquette posée dessus ou à son
+  bout, hauteur en cote si elle ne tient pas ; même règle : cylindre, boule, demi-boule, cornet, cube percé, silo, prisme
+  (triangle borné, hauteur en cote), façade / solide composé (toit étroit). Cercle trigonométrique : axes tracés PAR-DESSUS
+  le disque (ils étaient cachés dessous), étiquette d'angle placée hors de tout trait quel que soit l'angle (0°–360°) ;
+  idem cercle + droite (trigeq), angle au centre / inscrit, secteur étroit, triangle rectangle à angle aigu, étiquettes
+  d'angle de geo.js (hors segments, arcs et autres étiquettes), noms de sommets des solides de trx.js (D sur les pointillés).
+  (2) AUDIT : `tests/figcheck.js` (contrôle commun : étiquettes superposées, coupées par un trait, trait masqué, cote loin
+  de son trait, proportions des solides ; tirages aux bornes `FigCheck.extreme` ; balayage `FigCheck.sweeps`) utilisé par
+  le robot (`tests/bot.html`), la section `tests/questions.html#section=figs_extremes` (ÉCHEC si la famille solides /
+  angles a un défaut) et la planche `python3 tools/galerie.py --suspects` → `suivi/galerie/suspects.html` (une figure par
+  ligne, en grand, zoomable sur téléphone). Bilan : 1'924 figures dessinées, 197 suspectes avant → 42 après, aucune dans la
+  famille solides / angles. Restent (hors famille, à traiter) : hauteur sur l'hypoténuse (« H » sur l'équerre, « a = ? »
+  loin), cercle de Thalès (cotes sur le cercle), Thalès (« D »), triangle quelconque (« γ = … » loin du sommet), triangle et
+  milieux (cote loin), pavé dans un repère (chiffres sur les arêtes), losange plat, cadre (« 1 cm »), aires d'intégrales
+  (axe sous la surface, « A »), suite (« uₙ »), motifs (« Étape 1 » hors cadre), droite graduée (« (d₁) »), poteaux
+  (« câble ? »). Captures : `tests/_shots/contenu/figures/` (avant_ / apres_ volcone et trigcercle, planche_suspects.png).
+  Silo (commentaire sur volcone-4-4) : cône EN DESSOUS (trémie) dans l'énoncé du défi volcone, figure GF.silo ajoutée ;
+  idem MP 3e (volmp, silo de ch_mp3) ; le silo de defis.js (grain versé dans le cylindre) garde un « toit en forme de cône ».
+  Rapport : `tools/archive/contenu_figures_29-11.md`. Volcone N2 (75 % d'échec, 40 s) : à revoir après publication.
 - Fait le 29.11 au soir (non publié) : fond quadrillé au démarrage supprimé, carte d'installation de retour après
   désinstallation (4e89043) ; lots Équations 1 et 2 fusionnés.
 

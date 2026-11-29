@@ -185,24 +185,46 @@ const FIG = (() => {
     // 24.11 (galerie : « h = … » coupait l'arête de droite) : à gauche de la hauteur, dans le bas de la face avant.
     return svg(300, 162, b + t(130, 158, lc) + (lh ? (o.apo ? t(157, 134, lh, "f-accent f-txt", "start", 12) : t(147, 112, lh, "f-accent f-txt", "end")) : ""), o.apo ? "pyramide et apothème" : "pyramide");
   }
-  // Cône (24.11, galerie) : proportions réelles rayon / hauteur quand elles sont connues (« r = 8 », « h = 3 » ; « g = … »
-  // donne la hauteur par Pythagore ; « d = … » : diamètre dessiné en entier). Inconnue (« ? », « h ») : forme d'origine.
+  // Cône (24.11, galerie) : « r = … » rayon, « d = … » diamètre dessiné en entier, « h = … » hauteur, « g = … » génératrice
+  // (posée sur le flanc, la hauteur s'en déduit pour la forme). Inconnue (« ? », « h ») : forme moyenne.
+  /* 30.11 (commentaire de l'auteur sur volcone-2-lx6 : « cône mal dessiné », h = 8 et r = 15 donnaient une galette, « r = 15 »
+     flottait sous la base) : SCHÉMA aux proportions bornées, h/r ramené entre 0,7 et 2,5 (jamais galette ni aiguille), avec
+     « (pas à l'échelle) » si on a dû le ramener ; chaque grandeur a son segment (rayon ou diamètre sur la base, hauteur en
+     pointillé, génératrice = flanc droit renforcé) et son étiquette posée dessus : au-dessus du rayon s'il y a la place, sinon
+     au bout de la base ; hauteur à côté du pointillé, sinon en cote de même couleur à gauche. Le cône se décale et la figure
+     s'élargit pour que rien ne sorte du cadre (contrôle : tests/figcheck.js, section figs_extremes de tests/questions.html). */
   function cone(lr, lh) {
-    const isD = /^\s*d\b/.test(String(lr || "")), v = num(lr), r0 = v == null ? null : isD ? v / 2 : v;
-    let hv = /^\s*g\b/.test(String(lh || "")) ? (num(lh) && r0 && num(lh) > r0 ? Math.sqrt(num(lh) ** 2 - r0 ** 2) : null) : num(lh);
-    let R = 80, H = 110, forced = false;
-    if (r0 && hv) { const u = Math.min(100 / r0, 120 / hv); R = r0 * u; H = hv * u; if (R < 30) { forced = R < 21; R = 30; } if (H < 40) { forced = forced || H < 28; H = 40; } }
-    /* 28.11 (audit des figures) : étiquette de hauteur trop large pour l'intérieur du cône → cote à gauche ; le cône est
-       réduit (mêmes proportions) pour que l'étiquette tienne à gauche de la cote. */
-    const lw = String(lh || "").length * 7.5, wide = lw > R * 0.45 - 10;
-    if (wide && H >= 75 && 128 - R - lw < 4) { const f = Math.max(0.45, (124 - lw) / R); R *= f; H = Math.max(75, H * f); }
-    const by = 20 + H, ry = Math.max(8, R * 0.22);
-    let b = '<ellipse cx="150" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + P([[150 - R, by], [150 + R, by], [150, 20]].map((p) => p.map(f1)), "f-shape") + L(150, f1(by), 150, 20, "f-accent", 'stroke-dasharray="5 4"') + L(f1(isD ? 150 - R : 150), f1(by), f1(150 + R), f1(by), "f-accent");
-    const flat = H < 75, thin = R < 75; // cône aplati ou étroit : étiquettes hors des flancs
-    b += isD || flat || thin ? t(f1(isD ? 150 : 150 + R / 2), f1(by + ry + 16), lr, "f-accent f-txt") : t(f1(150 + R / 2), f1(by - 6), lr, "f-accent f-txt");
-    const cx = 150 - R - 14; // cône étroit : hauteur en cote à gauche
-    const lhT = (thin || wide) && !flat ? L(f1(cx), 20, f1(cx), f1(by)) + L(f1(cx - 5), 20, f1(cx + 5), 20) + L(f1(cx - 5), f1(by), f1(cx + 5), f1(by)) + t(f1(cx - 8), f1(20 + H / 2 + 5), lh, "f-accent f-txt", "end") : t(156, f1(20 + H * (flat ? 0.72 : 0.45) + 4), lh, "f-accent f-txt", "start", flat ? 12 : 14);
-    return svg(300, Math.round(by + ry + (isD || flat || thin ? 24 : 12)), b + lhT + (forced ? noScale(296, Math.round(by + ry + 8)) : ""), "cône");
+    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh);
+    const isD = /^\s*d\b/.test(sr), v = num(sr), r0 = v == null ? null : isD ? v / 2 : v;
+    const isG = /^\s*g\b/.test(sh), gv = isG ? num(sh) : null, hv = isG ? (gv && r0 && gv > r0 ? Math.sqrt(gv * gv - r0 * r0) : null) : num(sh);
+    let k = r0 && hv ? hv / r0 : 1.4; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
+    const R = Math.min(90, 118 / k), H = R * k, top = 20, by = top + H, ry = Math.max(8, R * 0.22);
+    const half = (y) => (R * (y - top)) / H, w14 = (x) => x.length * 7.6; // demi-largeur du cône à la hauteur y ; largeur d'une étiquette (14 px)
+    // Positions relatives à l'axe du cône (x = 0) ; [x, y, ancre].
+    let rP = null, hP = null, cote = false, gP = null;
+    if (sr) { const w = w14(sr), mid = isD ? -R / 2 : R / 2;
+      rP = Math.abs(mid) + w / 2 + 3 <= half(by - 17) && Math.abs(mid) - w / 2 >= 5 ? [mid, by - 6, "middle"] : [R + 7, by + 5, "start"]; }
+    const hl = isG ? "" : sh;
+    if (hl) { const w = w14(hl);
+      for (const y of [top + 0.58 * H + 5, top + 0.72 * H + 5, by - 26]) if (y <= by - 24 && 6 + w + 3 <= half(y - 11)) { hP = [6, y, "start"]; break; }
+      if (!hP) cote = true; }
+    if (isG) { const L0 = Math.hypot(R, H), n = [H / L0, -R / L0]; gP = [R / 2 + 9 * n[0], top + H / 2 + 9 * n[1] + 4, "start"]; }
+    // Étendue horizontale → position de l'axe et largeur de la figure.
+    let lo = -R, hi = R;
+    if (cote) lo = Math.min(lo, -R - 14 - 7 - w14(hl));
+    if (rP && rP[2] === "start") hi = Math.max(hi, R + 7 + w14(sr));
+    if (gP) hi = Math.max(hi, gP[0] + w14(sh));
+    const cx = Math.max(150, 6 - lo), W = Math.max(300, Math.ceil(cx + hi + 6)), X = (x) => f1(cx + x);
+    let b = '<ellipse cx="' + X(0) + '" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + P([[cx - R, by], [cx + R, by], [cx, top]].map((p) => p.map(f1)), "f-shape");
+    b += L(X(0), f1(by), X(0), top, "f-accent", 'stroke-dasharray="5 4"') + L(X(isD ? -R : 0), f1(by), X(R), f1(by), "f-accent", 'stroke-width="2"') + '<circle cx="' + X(0) + '" cy="' + f1(by) + '" r="2.5" fill="var(--ink)"/>';
+    if (isG) b += L(X(R), f1(by), X(0), top, "f-accent", 'stroke-width="2.4"');
+    if (rP) b += t(X(rP[0]), f1(rP[1]), sr, "f-accent f-txt", rP[2]);
+    if (hP) b += t(X(hP[0]), f1(hP[1]), hl, "f-accent f-txt", hP[2]);
+    if (cote) { const c = cx - R - 14, A = 'style="stroke:var(--margin)"';
+      b += L(f1(c), top, f1(c), f1(by), "f-line", A) + L(f1(c - 5), top, f1(c + 5), top, "f-line", A) + L(f1(c - 5), f1(by), f1(c + 5), f1(by), "f-line", A) + t(f1(c - 7), f1(top + H / 2 + 5), hl, "f-accent f-txt", "end"); }
+    if (gP) b += t(X(gP[0]), f1(gP[1]), sh, "f-accent f-txt", "start");
+    const Hs = Math.round(by + ry + (forced ? 22 : 12));
+    return svg(W, Hs, b + (forced ? noScale(W - 4, Hs - 6) : ""), "cône");
   }
   // Agrandissement : petite et grande figure.
   // kind : "" ou "rect" (forme, jamais affichée : « (rect) » apparaissait dans la figure, galerie 24.11), « 1:200 »
@@ -269,7 +291,7 @@ const FIG = (() => {
     const x0 = Math.round(160 - W / 2 - 10), A = [x0, H + 22], B = [x0 + W, H + 22], C = [x0 + W, 22], f1 = (v) => v.toFixed(1);
     const ra = Math.min(40, W * 0.45), ex = A[0] + ra * Math.cos(r), ey = A[1] - ra * Math.sin(r), lr = ra + 8, lx = A[0] + lr * Math.cos(r / 2), ly = A[1] - lr * Math.sin(r / 2);
     let b = P([A, B, C].map((p) => p.map(f1)), "f-shape") + '<rect x="' + f1(B[0] - 12) + '" y="' + f1(B[1] - 12) + '" width="12" height="12" class="f-line" fill="none"/>';
-    b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13)); // angle raide : étiquette à gauche du sommet
+    b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 || th < 26 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13)); // angle raide, ou aigu (30.11, audit : « α ? » coupé par l'hypoténuse sous 26°) : étiquette à gauche du sommet
     b += t(f1(A[0] + W / 2), f1(A[1] + 20), lab[0]) + t(f1(B[0] + 12), f1(22 + H / 2 + 4), lab[1], "f-txt", "start") + t(f1(A[0] + W / 2 - 10), f1(22 + H / 2 - 6), lab[2], "f-txt", "end");
     return svg(320, Math.round(H + 52), b, "triangle rectangle et angle");
   }
@@ -295,21 +317,47 @@ const FIG = (() => {
     g += L(O[0], O[1], A[0], A[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"') + L(O[0], O[1], B[0], B[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"');
     g += L(A[0], A[1], C[0], C[1], "f-line", 'style="stroke-width:2"') + L(B[0], B[1], C[0], C[1], "f-line", 'style="stroke-width:2"');
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(cx - 12, cy - 4, "O");
-    g += '<text x="' + (O[0] + 36 * Math.cos(wO.m)).toFixed(1) + '" y="' + (O[1] + 36 * Math.sin(wO.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
-    g += '<text x="' + (C[0] + 42 * Math.cos(wC.m)).toFixed(1) + '" y="' + (C[1] + 42 * Math.sin(wC.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
+    /* 30.11 (audit des figures, angle étroit) : « O » et les étiquettes d'angle coupés par les cordes CA, CB ; positions
+       essayées tour à tour (segHits) jusqu'à n'en toucher aucune. */
+    const SG = [[...O, ...A], [...O, ...B], [...A, ...C], [...B, ...C]];
+    const spot = (V, m0, ds, w, ext = []) => { for (const d of ds) for (const da of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.6, -1.6, 2.2, -2.2, Math.PI]) { const x = V[0] + d * Math.cos(m0 + da), y = V[1] + d * Math.sin(m0 + da) + 4; if (!segHits([x - w / 2, y - 11, x + w / 2, y], SG.concat(ext)) && !ringHit([x - w / 2, y - 11, x + w / 2, y], cx, cy, r)) return [x, y]; } return [V[0] + ds[0] * Math.cos(m0), V[1] + ds[0] * Math.sin(m0) + 4]; };
+    const pO = spot(O, -Math.PI / 2 - 0.7, [15, 19], 12), lw = (s) => String(s || "").length * 7.5 + 2;
+    const pC = spot(O, wO.m, [36, 44, 52], lw(lCenter)), pI = spot(C, wC.m, [42, 50, 58, 34], lw(lInscribed));
+    g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(pO[0].toFixed(1), pO[1].toFixed(1), "O");
+    g += '<text x="' + pC[0].toFixed(1) + '" y="' + pC[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
+    g += '<text x="' + pI[0].toFixed(1) + '" y="' + pI[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
     return svg(300, 180, g, "angle au centre AOB (bleu) et angle inscrit ACB (rouge)");
   }
 
   // Cercle trigonométrique avec un angle (degrés).
+  /* 30.11 (commentaire de l'auteur sur trigcercle-2-zgf : « angle pas propre » ; à 60°, « 60° » coupé par le pointillé
+     vertical, axes invisibles) : les axes étaient tracés AVANT le disque, qui les recouvrait ; ils sont maintenant tracés
+     par-dessus, avec des flèches. L'étiquette de l'angle est placée par essais (bissectrice, de plus en plus loin, puis à
+     l'extérieur du cercle) à un endroit où aucun trait ne la touche : axes, rayon, pointillés, arc, cercle, point. */
+  const segHits = (box, segs) => segs.some(([x1, y1, x2, y2]) => { const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2)); for (let i = 0; i <= n; i++) { const x = x1 + ((x2 - x1) * i) / n, y = y1 + ((y2 - y1) * i) / n; if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) return true; } return false; });
+  const ringHit = (box, cx, cy, r) => { const near = Math.hypot(Math.max(box[0] - cx, 0, cx - box[2]), Math.max(box[1] - cy, 0, cy - box[3])), far = Math.max(...[[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(([x, y]) => Math.hypot(x - cx, y - cy))); return near <= r + 2 && far >= r - 2; };
+  function unitAxes(cx, cy, r) {
+    return L(cx - r - 18, cy, cx + r + 22, cy, "f-line", 'marker-end="url(#arr)"') + L(cx, cy + r + 14, cx, cy - r - 18, "f-line", 'marker-end="url(#arr)"') + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
+  }
   function unitCircle(deg, label) {
-    const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
-    let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-    g += L(cx, cy, px, py, "f-accent", 'stroke-width="2.5"') + L(px, py, px, cy, "f-line", 'stroke-dasharray="4 4"') + L(px, py, cx, py, "f-line", 'stroke-dasharray="4 4"');
-    const large = deg % 360 > 180 ? 1 : 0, ax = cx + 22 * Math.cos(a), ay = cy - 22 * Math.sin(a);
-    g += '<path d="M' + (cx + 22) + "," + cy + " A22,22 0 " + large + ",0 " + ax.toFixed(1) + "," + ay.toFixed(1) + '" class="f-accent" fill="none" stroke-width="2"/>';
-    g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5" class="f-dot"/>' + t(cx + 30, cy - 8, label || deg + "°", "f-accent f-txt", "start", 12) + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
-    return svg(300, 190, g, "cercle trigonométrique");
+    const cx = 150, cy = 98, r = 75, a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), px = cx + r * c, py = cy - r * s;
+    const lab = label == null ? deg + "°" : String(label);
+    let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+    const segs = [[cx - r - 18, cy, cx + r + 22, cy], [cx, cy + r + 14, cx, cy - r - 18], [cx, cy, px, py]];
+    if (Math.abs(c) > 0.02 && Math.abs(s) > 0.02) { g += L(f1(px), f1(py), f1(px), cy, "f-line", 'stroke-dasharray="4 4"') + L(f1(px), f1(py), cx, f1(py), "f-line", 'stroke-dasharray="4 4"'); segs.push([px, py, px, cy], [px, py, cx, py]); }
+    g += L(cx, cy, f1(px), f1(py), "f-accent", 'stroke-width="2.5"');
+    const m = deg % 360, AR = 22;
+    if (m !== 0) { const ax = cx + AR * c, ay = cy - AR * s; g += '<path d="M' + (cx + AR) + "," + cy + " A" + AR + "," + AR + " 0 " + (m > 180 ? 1 : 0) + ",0 " + f1(ax) + "," + f1(ay) + '" class="f-accent" fill="none" stroke-width="2"/>'; }
+    g += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="5" class="f-dot"/>';
+    if (lab) {
+      const w = lab.length * 7 + 2, h = 11, bis = (m === 0 ? 0 : m / 2) * (Math.PI / 180), box = (x, y) => [x - w / 2, y - h, x + w / 2, y + 1];
+      const ok = (x, y) => { const b = box(x, y); return b[0] > 2 && b[2] < 298 && b[1] > 2 && b[3] < 194 && !segHits(b, segs) && !ringHit(b, cx, cy, AR) && !ringHit(b, cx, cy, r) && Math.hypot(Math.max(b[0] - px, 0, px - b[2]), Math.max(b[1] - py, 0, py - b[3])) > 7; };
+      let pos = null;
+      for (const d of [34, 40, 46, 52, 58, 64, 96, 104]) for (const da of [0, 8, -8, 16, -16]) { const u = bis + (da * Math.PI) / 180, x = cx + d * Math.cos(u), y = cy - d * Math.sin(u) + h / 2; if (!pos && ok(x, y)) pos = [x, y]; }
+      if (!pos) pos = [cx + 46 * Math.cos(bis), cy - 46 * Math.sin(bis) + h / 2];
+      g += t(f1(pos[0]), f1(pos[1]), lab, "f-accent f-txt", "middle", 12);
+    }
+    return svg(300, 196, g, "cercle trigonométrique");
   }
   // Triangle ABC tracé avec ses vrais angles (24.11, galerie) : [AB] horizontal en bas, C au-dessus, cadré dans la boîte
   // [x0, x0 + W] × [y0, y0 + H]. Angles en degrés aux sommets A et B. Renvoie les trois sommets.
@@ -383,29 +431,39 @@ const FIG = (() => {
     return svg(320, 168, gg, "triangle quelconque");
   }
 
-  // Cylindre (13.11, retour testeur) : base arrière en pointillés, rayon sur la face du haut avec son étiquette
-  // au-dessus du bord (sans chevauchement), hauteur en cote à droite.
-  // 24.11 (galerie : « cylindres tous identiques ») : proportions réelles rayon / hauteur quand les deux sont donnés.
+  // Cylindre (13.11, retour testeur) : base arrière en pointillés, rayon sur la face du haut, hauteur en cote.
+  // 24.11 (galerie : « cylindres tous identiques ») : proportions des valeurs données.
+  /* 30.11 (même règle que le cône, commentaire de l'auteur du 29.11) : SCHÉMA, h/r ramené entre 0,7 et 2,5 ; étiquette du
+     rayon posée sur le rayon (dans l'ellipse du haut) s'il y a la place, sinon au bout du rayon, à droite du bord — la cote
+     de hauteur passe alors à gauche ; figure élargie si une étiquette sortait du cadre. */
   function cylinder(lr, lh) {
-    const r0 = num(lr), h0 = num(lh), X0 = 135;
-    let R = 70, H = 100, forced = false;
-    if (r0 && h0) { const u = Math.min(80 / r0, 120 / h0); R = r0 * u; H = h0 * u; if (R < 26) { forced = R < 18; R = 26; } if (H < 30) { forced = forced || H < 20; H = 30; } }
-    const ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, xl = X0 - R, xr = X0 + R;
+    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), r0 = num(sr), h0 = num(sh);
+    let k = r0 && h0 ? h0 / r0 : 1.43; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
+    const R = Math.min(80, 120 / k), H = R * k, ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, w13 = (x) => x.length * 7;
+    // Étiquette du rayon dans l'ellipse du haut : le bord arrière doit passer au-dessus du corps des lettres aux deux bouts.
+    const wr = w13(sr), m = R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+    const inside = !sr || (m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
+    const coteLeft = !inside, wh = (sh.length || 1) * 7.6;
+    const lo = coteLeft ? -R - 20 - 10 - wh : -R, hi = coteLeft ? R + 6 + wr : R + 20 + 10 + wh;
+    const X0 = Math.max(135, 6 - lo), W = Math.max(300, Math.ceil(X0 + hi + 6)), xl = X0 - R, xr = X0 + R;
     const A = (sw, cls, extra = "") => '<path d="M' + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 " + sw + " " + f1(xr) + " " + f1(bot) + '" class="' + cls + '" fill="none" ' + extra + "/>";
     let g = '<path d="M' + f1(xl) + " " + f1(top) + " L" + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 0 " + f1(xr) + " " + f1(bot) + " L" + f1(xr) + " " + f1(top) + ' Z" fill="var(--blue-soft)" stroke="none"/>';
     g += A(1, "f-line", 'stroke-dasharray="5 4"') + A(0, "f-line") + L(f1(xl), f1(top), f1(xl), f1(bot)) + L(f1(xr), f1(top), f1(xr), f1(bot));
     g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
-    const cx = xr + 20;
+    const cx = coteLeft ? xl - 20 : xr + 20;
     g += L(f1(cx), f1(top), f1(cx), f1(bot)) + L(f1(cx - 5), f1(top), f1(cx + 5), f1(top)) + L(f1(cx - 5), f1(bot), f1(cx + 5), f1(bot));
-    return svg(300, Math.round(bot + ry + 12), g + t(f1(X0 + R / 2), f1(top - ry - 5), lr, "f-accent f-txt") + t(f1(cx + 10), f1((top + bot) / 2 + 5), lh, "f-txt", "start") + (forced ? noScale(296, Math.round(bot + ry + 8)) : ""), "cylindre");
+    const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
+    const Hs = Math.round(bot + ry + (forced ? 22 : 12));
+    return svg(W, Hs, g + rT + t(f1(coteLeft ? cx - 10 : cx + 10), f1((top + bot) / 2 + 5), sh, "f-txt", coteLeft ? "end" : "start") + (forced ? noScale(W - 4, Hs - 6) : ""), "cylindre");
   }
 
+  // 30.11 : axes tracés par-dessus le disque (ils étaient cachés dessous), étiquette du côté opposé à l'axe vertical.
   function unitLine(axis, v, label) {
-    const cx = 150, cy = 95, r = 75;
-    let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-    if (axis === "y") g += L(50, cy - v * r, 250, cy - v * r, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(252, cy - v * r + 4, label, "f-accent f-txt", "start", 12);
-    else g += L(cx + v * r, 8, cx + v * r, 182, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(cx + v * r + 4, 18, label, "f-accent f-txt", "start", 12);
-    return svg(320, 190, g + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11), "cercle trigonométrique");
+    const cx = 150, cy = 98, r = 75;
+    let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+    if (axis === "y") g += L(50, f1(cy - v * r), 250, f1(cy - v * r), "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(254, f1(cy - v * r + 4), label, "f-accent f-txt", "start", 12);
+    else g += L(f1(cx + v * r), 8, f1(cx + v * r), 188, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + (v < -0.01 ? t(f1(cx + v * r - 5), 16, label, "f-accent f-txt", "end", 12) : t(f1(cx + v * r + 5), 16, label, "f-accent f-txt", "start", 12));
+    return svg(320, 196, g, "cercle trigonométrique");
   }
 
   /* 28.11 (audit des figures, /contenu figures) : figures pour des questions qui n'en avaient pas. Toujours les seules
@@ -435,12 +493,12 @@ const FIG = (() => {
   }
   // Cornet de glace : cône pointe en bas, surmonté d'une demi-boule de même rayon (vr, vh : valeurs pour l'échelle).
   function iceCone(lr, lh, vr, vh) {
-    const u = Math.min(70 / vr, 150 / (vh + vr)), R = vr * u, H = vh * u, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
+    /* 30.11 : schéma, h/r du cône ramené entre 0,7 et 2,6 (aiguille à 4,5 pour h = 9, r = 2) ; cote de hauteur de la couleur de son étiquette */ const kk = Math.max(0.7, Math.min(2.6, vh / vr)), R = Math.min(70, 150 / (kk + 1)), H = R * kk, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
     let g = '<path d="M' + f1(cx - R) + "," + f1(by) + " A" + f1(R) + "," + f1(R) + " 0 0 1 " + f1(cx + R) + "," + f1(by) + ' Z" class="f-shape2"/>';
     g += P([[cx - R, by], [cx + R, by], [cx, by + H]].map((p) => p.map(f1)), "f-shape") + '<ellipse cx="' + cx + '" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-line"/>';
     g += L(cx, f1(by), f1(cx + R), f1(by), "f-accent", 'stroke-width="2"') + L(cx, f1(by), cx, f1(by + H), "f-accent", 'stroke-dasharray="5 4"');
     const xl = cx - R - 14; // hauteur du cône en cote à gauche, rayon à droite du bord (sans chevauchement)
-    g += L(f1(xl), f1(by), f1(xl), f1(by + H)) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by)) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H)) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
+    const A = 'style="stroke:var(--margin)"'; g += L(f1(xl), f1(by), f1(xl), f1(by + H), "f-line", A) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by), "f-line", A) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H), "f-line", A) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
     g += t(f1(cx + R + 6), f1(by + 4), lr, "f-accent f-txt", "start", 12);
     return svg(300, Math.round(by + H + 14), g, "cornet : cône et demi-boule");
   }
@@ -452,14 +510,15 @@ const FIG = (() => {
     g += L(B[0][0], B[0][1], F[0][0], F[0][1], "f-line", D) + L(B[0][0], B[0][1], B[1][0], B[1][1], "f-line", D) + L(B[0][0], B[0][1], B[3][0], B[3][1], "f-line", D);
     g += '<circle cx="' + f1(cx + dx) + '" cy="' + f1(cy + dy) + '" r="' + f1(rr) + '" class="f-line" stroke-dasharray="4 4"/>' + '<circle cx="' + cx + '" cy="' + cy + '" r="' + f1(rr) + '" class="f-soft"/>';
     g += L(cx, cy, f1(cx + rr), cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    return svg(300, 190, g + t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt", "middle", 13) + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
+    return svg(300, 190, g + (rr < 34 ? t(f1(cx + rr + 5), cy + 5, lr, "f-accent f-txt", "start", 13) : t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt", "middle", 13)) /* 30.11 (audit) : petit trou, « r = 1 » coupait le cercle → au bout du rayon, hors du trou */ + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
   }
   // Demi-boule (bol) : bord en ellipse, rayon marqué.
+  // 30.11 : étiquette posée sur le rayon, dans l'ellipse du bord (elle flottait au-dessus du bord arrière, à 20 px du rayon).
   function halfBall(lr) {
-    const cx = 150, cy = 42, R = 90, ry = 18;
+    const cx = 150, cy = 42, R = 90, ry = 22;
     let g = '<path d="M' + (cx - R) + "," + cy + " A" + R + "," + R + " 0 0 0 " + (cx + R) + "," + cy + ' Z" class="f-shape"/>' + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + R + '" ry="' + ry + '" class="f-shape2"/>';
     g += L(cx, cy, cx + R, cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    return svg(300, cy + R + 12, g + t(cx + R / 2, cy - ry - 6, lr, "f-accent f-txt"), "demi-boule");
+    return svg(300, cy + R + 12, g + t(cx + R * 0.45, cy - 5, lr, "f-accent f-txt", "middle", 13), "demi-boule");
   }
   // Boule coupée par un plan (vue en coupe) : rayon R de la boule, distance d du centre au plan, rayon r de la section.
   // vR, vd : valeurs pour l'échelle (la position du plan suit l'énoncé) ; étiquettes vides = non affichées.

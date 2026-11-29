@@ -26,6 +26,7 @@
   const svgsOf = (root) => [...root.querySelectorAll("svg")].filter((s) => !s.closest("button, .keypad, .lfb, .cmt, .actions")).map((s) => s.outerHTML).join("");
   const figOf = (q) => { let f = q.fig || ""; if (q.parts) for (const p of q.parts) if (p && p.fig) f += p.fig; return f; };
   const seedOf = (d, k) => 1 + (((SEED % 1000003) * 7919 + d * 104729 + k * 1299709) % 46000000);
+  if (P.get("mode") === "suspects") return suspects();
 
   // 1. Classe et chapitre de chaque notion.
   const place = {}, also = {}, chapOrder = {};
@@ -101,4 +102,47 @@
   document.getElementById("gal").innerHTML = `<h1>Galerie des figures</h1><p class="muted">Tirages du ${SEED} · ${NT} par niveau · ${total} figures (${nQ} questions, ${nL} leçons, ${nO} autres)` +
     (errs.length ? ` · ${errs.length} erreurs : ${esc(errs.slice(0, 8).join(" ; "))}` : "") + `</p><nav class="toc">${toc}</nav>${body}`;
   document.getElementById("out").textContent = JSON.stringify({ total, questions: nQ, lecons: nL, autres: nO, robot: flagged.length, erreurs: errs });
+
+  // ======== Planche des cas SUSPECTS (30.11, /contenu figures) ========
+  // L'ancienne galerie (un tirage par figure, grille immense) était « trop vaste, difficile à inspecter, impossible de
+  // zoomer » et passait à côté des figures ratées pour certaines valeurs (cône galette h = 8, r = 15). Ici : pour chaque
+  // notion et chaque niveau, NT tirages ordinaires (codes reproductibles dans l'app : …/#q-<code>) + NT tirages aux bornes
+  // (FigCheck.extreme : valeurs min / max, premières / dernières formes) + balayage direct des figures de la famille des
+  // solides et des angles (rapports h/r extrêmes, angles 0°, 30°, 45°, 60°, 90°, 120°, 180°…). Chaque figure est contrôlée
+  // (tests/figcheck.js) ; seules les figures signalées sont gardées, une par défaut et par notion-niveau, une par ligne,
+  // en grand (lisible sur un téléphone). Paramètres : #mode=suspects&n=6&only=volcone,trigcercle
+  function suspects() {
+    const NS = Math.max(1, +(P.get("n") || 6)), seen = {}, rows = [];
+    let nfig = 0;
+    const note = (fig, o) => {
+      nfig++;
+      let pb; try { pb = FigCheck.checkHTML(fig); } catch (e) { pb = [{ type: "contrôle impossible", detail: String(e).slice(0, 80) }]; }
+      for (const p of pb) {
+        const lab = (fig.match(/aria-label="([^"]*)"/) || [])[1] || "figure", key = o.key + "|" + p.type + "|" + lab;
+        if (seen[key]) { seen[key].n++; continue; }
+        rows.push(seen[key] = { ...o, type: p.type, detail: p.detail, lab, fig, n: 1 });
+      }
+    };
+    for (const n of NOTIONS) {
+      if (!keep(n.id)) continue;
+      for (let d = 1; d <= 4; d++) for (let k = 0; k < 2 * NS; k++) {
+        const ext = k >= NS;
+        let q; try { q = ext ? FigCheck.extreme(SEED + k * 31 + d, () => Engine.build(n.id, d, seedOf(d, k))) : Engine.build(n.id, d, seedOf(d, k)); } catch (e) { if (k === 0) errs.push(n.id + "-" + d + " : " + String(e).slice(0, 80)); break; }
+        if (!q) break;
+        const f = figOf(q); if (!f) { if (k >= 3 && !nfig) {} continue; }
+        note(f, { key: n.id + "-" + d, code: ext ? "" : q.code, where: n.label + " · niveau " + d + (ext ? " · tirage aux bornes" : ""), q: q.q || (q.parts || []).map((p) => p.q || p.label).join(" ") });
+      }
+    }
+    // Balayage direct (cas extrêmes des figures paramétrées des solides et des angles).
+    const sweep = (name, f) => { let h; try { h = f(); } catch (e) { errs.push(name + " : " + String(e).slice(0, 80)); return; } note(h, { key: name, code: "", where: "balayage " + name, q: "" }); };
+    if (!ONLY.length || ONLY.includes("balayage")) for (const [name, f] of FigCheck.sweeps()) sweep(name, f);
+    const ORD = ["figure cassée (NaN)", "trait masqué", "proportions", "étiquette coupée par un trait", "étiquettes superposées", "étiquette hors du cadre", "étiquette loin de son trait"];
+    rows.sort((a, b) => (ORD.indexOf(a.type) + 1 || 99) - (ORD.indexOf(b.type) + 1 || 99) || a.lab.localeCompare(b.lab) || a.key.localeCompare(b.key));
+    const cnt = {}; rows.forEach((r) => (cnt[r.type] = (cnt[r.type] || 0) + 1));
+    const html = rows.map((r) => `<section class="sus"><div class="mot">⚠ ${esc(r.type)} — ${esc(r.detail)}</div><div class="figs"><div class="figwrap">${r.fig}</div></div>` +
+      `<div class="qui"><b>${esc(r.lab)}</b> · ${esc(r.where)}${r.code ? ` · <code>${esc(r.code)}</code>` : ""}${r.n > 1 ? ` · ${r.n} tirages` : ""}</div>${r.q ? `<div class="enonce">${esc(plain(r.q).slice(0, 220))}</div>` : ""}</section>`).join("");
+    document.getElementById("gal").innerHTML = `<h1>Figures suspectes</h1><p class="muted">${nfig} figures dessinées (tirages du ${SEED}, ${NS} ordinaires + ${NS} aux bornes par niveau, balayage des solides et des angles) · ` +
+      `${rows.length} suspectes : ${Object.entries(cnt).map(([k, v]) => v + " " + esc(k)).join(", ")}${errs.length ? " · " + errs.length + " erreurs : " + esc(errs.slice(0, 5).join(" ; ")) : ""}</p>${html}`;
+    document.getElementById("out").textContent = JSON.stringify({ figures: nfig, suspects: rows.length, types: cnt, erreurs: errs, liste: rows.map((r) => [r.type, r.lab, r.key, r.code, r.detail]) });
+  }
 })();

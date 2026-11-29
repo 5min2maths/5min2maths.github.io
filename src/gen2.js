@@ -155,13 +155,15 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, ex = cx + r * Math.cos(-a), ey = cy + r * Math.sin(-a);
     let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
     g += '<path d="M' + cx + "," + cy + " L" + (cx + r) + "," + cy + " A" + r + "," + r + " 0 " + (deg > 180 ? 1 : 0) + ",0 " + ex.toFixed(1) + "," + ey.toFixed(1) + ' Z" class="f-fill2"/>';
-    g += t(cx + r / 2, cy + 16, lr) + (lang ? t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12) : "");
+    g += t(cx + r / 2, cy + 16, lr) + (lang ? (deg < 70 ? t((cx + (r + 8) * Math.cos(a / 2)).toFixed(1), (cy - (r + 8) * Math.sin(a / 2) + 4).toFixed(1), lang, "f-accent f-txt", "start", 12) : t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12)) : ""); // 30.11 (audit) : secteur étroit, « 30° » coupé par le rayon → hors du disque, sur la bissectrice
     return svg(300, 190, g, "secteur");
   };
   // Boule.
+  /* 30.11 (même règle que le cône) : étiquette au bout du rayon, hors de la boule (au-dessus de l'équateur en pointillé, elle
+     était à 20 px de son rayon ; sur le rayon, une étiquette longue « r = 2,5 cm » coupait le cercle). */
   FIG.sphere = function (lr) {
-    let g = '<circle cx="150" cy="90" r="70" class="f-shape"/><ellipse cx="150" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
-    g += L(150, 90, 220, 90, "f-accent") + t(185, 66, lr, "f-accent f-txt"); // 28.11 : au-dessus de l'équateur en pointillé (l'étiquette le chevauchait)
+    let g = '<circle cx="140" cy="90" r="70" class="f-shape"/><ellipse cx="140" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
+    g += L(140, 90, 210, 90, "f-accent", 'stroke-width="2"') + '<circle cx="140" cy="90" r="2.5" fill="var(--ink)"/>' + t(216, 95, lr, "f-accent f-txt", "start");
     return svg(300, 180, g, "boule");
   };
   // Prisme droit à base triangulaire : lb = base du triangle, lh = sa hauteur, lH = longueur du prisme.
@@ -175,11 +177,13 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const T = [[0, 0], [b0, 0], [cx0, h0]];
     const scr = (p, z, ox, oy) => [ox + p[0] * u + z * u * ez[0], oy - p[1] * u - z * u * ez[1]];
     // minimums lisibles
-    const sx = Math.max(1, 30 / (b0 * u)), sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+    let sx = Math.max(1, 30 / (b0 * u)); const sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+    /* 30.11 (audit des figures : triangle aiguille, « 10 cm » coupé par le flanc) : schéma, hauteur du triangle ≤ 1,1 × base */
+    if (!right && (h0 * sy) / (b0 * sx) > 1.1) sx = (h0 * sy) / (1.1 * b0);
     if (Math.max(sx, sy, sz) > 1.45) forced = true;
     const b1 = b0 * sx, h1 = h0 * sy, H1 = H0 * sz; T[1][0] = b1; T[2][0] = cx0 * sx; T[2][1] = h1;
     u = Math.min(u, 200 / (b1 + H1 * ez[0]), 130 / (h1 + H1 * ez[1]));
-    const ox = right && lh ? 76 : 40, oy = 16 + h1 * u + H1 * u * ez[1];
+    const lwh = String(lh || "").length * 7.6, ox = lh ? Math.max(40, 30 + lwh) + (right ? 6 : 0) : 40, oy = 16 + h1 * u + H1 * u * ez[1];
     const F = T.map((p) => scr(p, 0, ox, oy)), B = T.map((p) => scr(p, H1, ox, oy));
     // Face latérale du côté i → i+1 vue si sa normale sortante pointe vers l'observateur (direction de fuite).
     const vis = [0, 1, 2].map((i) => { const P1 = T[i], Q1 = T[(i + 1) % 3]; return (Q1[1] - P1[1]) * Math.cos(phi) - (Q1[0] - P1[0]) * Math.sin(phi) > 1e-9; });
@@ -193,7 +197,9 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     if (right) g += FIG.rightMark(F[0], F[1], F[2], 10);
     else if (lh) { const foot = scr([T[2][0], 0], 0, ox, oy); g += L(F[2][0].toFixed(1), F[2][1].toFixed(1), foot[0].toFixed(1), foot[1].toFixed(1), "f-accent", 'stroke-dasharray="5 4"'); }
     g += t(((F[0][0] + F[1][0]) / 2).toFixed(1), (F[0][1] + 18).toFixed(1), lb);
-    g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : t((F[2][0] + 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 10).toFixed(1), lh, "f-accent f-txt", "start");
+    g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : (() => { /* 30.11 (audit des figures : « 10 cm » coupé par les arêtes cachées vues à travers la face avant) : hauteur en cote
+      à gauche du triangle, de la couleur de son pointillé */ const x = F[0][0] - 12, A = 'style="stroke:var(--margin)"';
+      return L(x.toFixed(1), F[0][1].toFixed(1), x.toFixed(1), F[2][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[0][1].toFixed(1), (x + 4).toFixed(1), F[0][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[2][1].toFixed(1), (x + 4).toFixed(1), F[2][1].toFixed(1), "f-line", A) + t((x - 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 5).toFixed(1), lh, "f-accent f-txt", "end"); })();
     g += t(((F[1][0] + B[1][0]) / 2 + 8).toFixed(1), ((F[1][1] + B[1][1]) / 2 + 14).toFixed(1), lH, "f-txt", "start");
     if (forced) g += t(316, (oy + 26).toFixed(0), "(pas à l'échelle)", "f-txt", "end", 10);
     return svg(320, Math.round(oy + 32), g, right ? "prisme droit à base triangle rectangle" : "prisme");

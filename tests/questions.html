@@ -8,7 +8,7 @@
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
-<script src="lot.js"></script>
+<script src="lot.js"></script><script src="figcheck.js"></script>
 <script>
 /* ======== final (ancienne page tests/final.html) ======== */
 Lot.section("final", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
@@ -142,6 +142,29 @@ for(const N of NOTIONS){ for(const lv of [1,2,3,4]){ for(let k=1;k<=25;k++){ let
   else if(!T.size&&F.size>=3){ const key=N.id+"-"+lv+":nonames"; if(seen[key])continue; seen[key]=1; out.push("(noms sur la figure, aucun dans l'énoncé) "+q.code+" figure "+[...F].sort().join("")+" | "+String(q.q).replace(/<[^>]+>/g,"").slice(0,100)); }
 }}}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+n+" questions avec figure\n"+out.join("\n")+"</pre>");
+});
+/* ======== figs_extremes (30.11, /contenu figures) ========
+   Commentaires de l'auteur du 29.11 : volcone-2-lx6 « cône mal dessiné » (h = 8, r = 15 : galette, « r = 15 » loin de son
+   rayon) et trigcercle-2-zgf « angle pas propre » (« 60° » coupé par le pointillé, axes cachés sous le disque). La galerie
+   ne voyait qu'un tirage par figure. Ici : chaque notion × niveau, 3 tirages ordinaires + 3 tirages aux bornes
+   (FigCheck.extreme), plus le balayage des solides et des angles (FigCheck.sweeps) ; contrôle tests/figcheck.js.
+   ÉCHEC si un défaut touche la famille corrigée le 30.11 (solides, cercle trigonométrique, angles : FigCheck.FAMILLE) ;
+   les autres sont comptés (planche complète : python3 tools/galerie.py --suspects). */
+Lot.section("figs_extremes", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+  const bad = [], other = {}; let n = 0;
+  const figOf = (q) => { let f = q.fig || ""; if (q.parts) for (const p of q.parts) if (p && p.fig) f += p.fig; return f; };
+  const look = (f, where) => { n++; const lab = (f.match(/aria-label="([^"]*)"/) || [])[1] || "figure";
+    for (const p of FigCheck.checkHTML(f)) { if (FigCheck.FAMILLE.test(lab)) bad.push(where + " [" + lab + "] " + p.type + " : " + p.detail); else other[p.type] = (other[p.type] || 0) + 1; } };
+  for (const N of NOTIONS) for (const lv of [1, 2, 3, 4]) for (let k = 0; k < 6; k++) {
+    let q; try { q = k < 3 ? Engine.build(N.id, lv, 700 + k * 389 + lv) : FigCheck.extreme(k * 97 + lv, () => Engine.build(N.id, lv, 900 + k)); } catch (e) { break; }
+    if (!q) break; const f = figOf(q); if (f) look(f, k < 3 ? q.code : N.id + "-" + lv + " (bornes)");
+  }
+  for (const [name, f] of FigCheck.sweeps()) look(f(), name);
+  // Les deux figures signalées par l'auteur (non-régression).
+  for (const c of ["volcone-2-lx6", "trigcercle-2-zgf"]) { const q = Engine.fromCode(c); if (!q || !q.fig) bad.push(c + " : plus de figure"); else look(q.fig, c); }
+  const seen = new Set(), list = bad.filter((x) => { const k = x.replace(/^\S+/, ""); if (seen.has(k)) return false; seen.add(k); return true; });
+  document.body.insertAdjacentHTML("beforeend", "<pre id=out>" + (list.length ? "ÉCHEC " + list.length + " défauts dans la famille solides / angles\n" + list.slice(0, 30).join("\n") : "ok " + n + " figures dessinées (tirages ordinaires, aux bornes, balayage) : famille solides / angles sans défaut") +
+    "\nAutres figures (hors famille, à traiter) : " + (Object.entries(other).map(([k, v]) => v + " " + k).join(", ") || "aucun défaut") + "</pre>");
 });
 Lot.lance();
 </script>

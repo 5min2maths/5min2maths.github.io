@@ -94,14 +94,17 @@
   const PB = (q, parts, hints, sol) => ({ q, hints, sol, parts: parts.map(([label, v, rd]) => ({ label, spec: Object.assign({ kind: "value", value: Math.abs(v - r6(v)) < 1e-9 ? r6(v) : v /* fractions (proba) : valeur exacte */ }, rd ? { round: rd } : {}) })) });
   const gcd = (a, b) => (b ? gcd(b, a % b) : a), fr = (a, b) => { const g = gcd(a, b); return "\\frac{" + a / g + "}{" + b / g + "}"; };
 
-  /* volcone : silo à grains (cylindre surmonté d'un cône), puis masse du grain (masse volumique) */
+  /* volcone : silo à grains (cylindre et trémie conique en dessous), puis masse du grain (masse volumique).
+     30.11 (commentaire de l'enseignant sur volcone-4-4 : « Le silo c'est pas le cône sous le cylindre ? ») : un silo à grains a
+     son cône EN DESSOUS (trémie, pointe en bas) ; avant, « surmonté d'un toit en forme de cône » qu'on remplissait de blé.
+     Figure GF.silo ajoutée (volumes inchangés). */
   PX("volcone", "silo", () => {
     const r = pk([2, 2.5, 3, 3.5]), H = pk([6, 7, 8, 10]), h = pk([1.5, 2, 2.5]), rho = pk([0.75, 0.8]), grain = rho === 0.75 ? "blé" : "maïs";
     const Vcy = Math.PI * r * r * H, Vco = (Math.PI * r * r * h) / 3, Vt = Vcy + Vco, m = rho * Vt;
-    return PB("Un silo à grains est formé d'un cylindre de " + X(r) + " m de rayon et " + X(H) + " m de hauteur, surmonté d'un toit en forme de cône de même rayon et de " + X(h) + " m de hauteur. On le remplit entièrement de " + grain + " ; " + M("1 \\text{ m}^3") + " de " + grain + " pèse " + X(rho) + " tonne.",
+    return Object.assign(PB("Un silo à grains est formé d'un cylindre de " + X(r) + " m de rayon et " + X(H) + " m de hauteur, avec, en dessous, un fond en forme de cône (la trémie, pointe en bas) de même rayon et de " + X(h) + " m de hauteur. On le remplit entièrement de " + grain + " ; " + M("1 \\text{ m}^3") + " de " + grain + " pèse " + X(rho) + " tonne.",
       [["a) Volume de la partie cylindrique (m³, au dixième)", Vcy, 0.1], ["b) Volume du cône (m³, au dixième)", Vco, 0.1], ["c) Volume total du silo (m³, au dixième)", Vt, 0.1], ["d) Masse de " + grain + " stockée (t, au dixième)", m, 0.1]],
       ["a) Cylindre : aire du disque de base × hauteur, π · r² · H.", "b) Cône : le tiers du cylindre de même base et même hauteur, π · r² · h ÷ 3.", "c) Additionne les deux volumes non arrondis.", "d) Chaque m³ pèse " + T(rho) + " t : multiplie le volume total par " + T(rho) + "."],
-      "a) " + M("\\pi \\cdot " + N(r) + "^2 \\cdot " + N(H) + " \\approx " + N(r1(Vcy))) + " m³. b) " + M("\\frac{\\pi \\cdot " + N(r) + "^2 \\cdot " + N(h) + "}{3} \\approx " + N(r1(Vco))) + " m³. c) " + M("V \\approx " + N(r1(Vt))) + " m³. d) " + M(N(rho) + " \\cdot " + N(r1(Vt)) + " \\approx " + N(r1(m))) + " t.");
+      "a) " + M("\\pi \\cdot " + N(r) + "^2 \\cdot " + N(H) + " \\approx " + N(r1(Vcy))) + " m³. b) " + M("\\frac{\\pi \\cdot " + N(r) + "^2 \\cdot " + N(h) + "}{3} \\approx " + N(r1(Vco))) + " m³. c) " + M("V \\approx " + N(r1(Vt))) + " m³. d) " + M(N(rho) + " \\cdot " + N(r1(Vt)) + " \\approx " + N(r1(m))) + " t."), { fig: GF.silo(2 * r, H, h, { r: "r = " + T(r) + " m", h1: T(H) + " m", h2: T(h) + " m" }) });
   });
 
   /* gquot : remplir et filtrer une piscine (volume, débit, conversions) */
