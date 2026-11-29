@@ -104,7 +104,17 @@ const TRX = (function () {
     for (const [a, b, hid] of o.accent || []) { const A = Q(a), B = Q(b); g += ln(A[0], A[1], B[0], B[1], "f-accent", ' stroke-width="2.6"' + (hid ? DASH : "")); }
     for (const [a, b, t, dx = 0, dy = 0] of o.marks || []) { const A = Q(a), B = Q(b); g += tx((A[0] + B[0]) / 2 + dx, (A[1] + B[1]) / 2 + dy, t, "middle", 12, "f-accent f-txt"); }
     const cx = mg + ((x0 + x1) / 2 - x0) * s, cy = mg + ((y0 + y1) / 2 - y0) * s;
-    for (const n of o.labels || Object.keys(P0)) { const A = Q(n), dx = A[0] - cx, dy = A[1] - cy, d = Math.hypot(dx, dy) || 1; g += tx(A[0] + (11 * dx) / d, A[1] + (11 * dy) / d + 4, n, "middle", 13); }
+    /* 30.11 (audit des figures, tests/figcheck.js) : le nom d'un sommet caché (D) tombait sur les arêtes en pointillé qui s'y
+       croisent. Direction choisie parmi 16 autour du sommet : la plus proche de « vers l'extérieur » dont l'étiquette ne touche
+       aucune arête ni aucun autre nom. */
+    const SEG = (o.edges || []).concat(o.accent || []).map(([a, b]) => [Q(a), Q(b)]), placed = [];
+    const hits = (b) => SEG.some(([A, B]) => { for (let i = 0; i <= 24; i++) { const x = A[0] + ((B[0] - A[0]) * i) / 24, y = A[1] + ((B[1] - A[1]) * i) / 24; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return true; } return false; }) || placed.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]);
+    for (const n of o.labels || Object.keys(P0)) {
+      const A = Q(n), a0 = Math.atan2(A[1] - cy, A[0] - cx), w = 9 * n.length + 2; let best = null;
+      for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [11, 15]) { const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 10, x + w / 2, y]; if (!best && !hits(b)) best = [x, y, b]; } }
+      if (!best) { const x = A[0] + 11 * Math.cos(a0), y = A[1] + 11 * Math.sin(a0) + 4; best = [x, y, [x - w / 2, y - 10, x + w / 2, y]]; }
+      placed.push(best[2]); g += tx(best[0], best[1], n, "middle", 13);
+    }
     for (const n of o.dots || []) { const A = Q(n); g += '<circle cx="' + A[0].toFixed(1) + '" cy="' + A[1].toFixed(1) + '" r="3.5" class="f-dot"/>'; }
     return sv(Wm, H, g, o.lab || "solide en perspective");
   };

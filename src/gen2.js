@@ -155,13 +155,15 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, ex = cx + r * Math.cos(-a), ey = cy + r * Math.sin(-a);
     let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
     g += '<path d="M' + cx + "," + cy + " L" + (cx + r) + "," + cy + " A" + r + "," + r + " 0 " + (deg > 180 ? 1 : 0) + ",0 " + ex.toFixed(1) + "," + ey.toFixed(1) + ' Z" class="f-fill2"/>';
-    g += t(cx + r / 2, cy + 16, lr) + (lang ? t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12) : "");
+    g += t(cx + r / 2, cy + 16, lr) + (lang ? (deg < 70 ? t((cx + (r + 8) * Math.cos(a / 2)).toFixed(1), (cy - (r + 8) * Math.sin(a / 2) + 4).toFixed(1), lang, "f-accent f-txt", "start", 12) : t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12)) : ""); // 30.11 (audit) : secteur étroit, « 30° » coupé par le rayon → hors du disque, sur la bissectrice
     return svg(300, 190, g, "secteur");
   };
   // Boule.
+  /* 30.11 (même règle que le cône) : étiquette au bout du rayon, hors de la boule (au-dessus de l'équateur en pointillé, elle
+     était à 20 px de son rayon ; sur le rayon, une étiquette longue « r = 2,5 cm » coupait le cercle). */
   FIG.sphere = function (lr) {
-    let g = '<circle cx="150" cy="90" r="70" class="f-shape"/><ellipse cx="150" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
-    g += L(150, 90, 220, 90, "f-accent") + t(185, 66, lr, "f-accent f-txt"); // 28.11 : au-dessus de l'équateur en pointillé (l'étiquette le chevauchait)
+    let g = '<circle cx="140" cy="90" r="70" class="f-shape"/><ellipse cx="140" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
+    g += L(140, 90, 210, 90, "f-accent", 'stroke-width="2"') + '<circle cx="140" cy="90" r="2.5" fill="var(--ink)"/>' + t(216, 95, lr, "f-accent f-txt", "start");
     return svg(300, 180, g, "boule");
   };
   // Prisme droit à base triangulaire : lb = base du triangle, lh = sa hauteur, lH = longueur du prisme.
