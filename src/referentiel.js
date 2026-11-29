@@ -24,7 +24,7 @@ const Referentiel = (() => {
       allowed: () => true,
       track: () => "",
       title: "Plan d'études romand",
-      intro: "Les apprentissages du Plan d'études romand (PER) pour ton année, par axe. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses.",
+      intro: "Les apprentissages du Plan d'études romand (PER) pour ton année, par axe. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
     /* 26.11 (phase MP) : objectifs du plan d'études MP, groupés « Semestre n — chapitre » ; année = MP 1re–4e. Les
        questions viennent seulement du catalogue MP (catalogOnly) : jamais une notion propre au Collège ou au CO. */
@@ -37,7 +37,7 @@ const Referentiel = (() => {
       track: () => "",
       catalogOnly: () => [12, 13, 14, 15].map((grade) => ({ system: "CH", grade, track: "mp", minutes: 5 })),
       title: "maturité professionnelle",
-      intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses.",
+      intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
     MATU: {
       data: () => (typeof REF_MATU !== "undefined" ? REF_MATU : null),
@@ -48,7 +48,7 @@ const Referentiel = (() => {
       allowed: (p, niv) => niv === 0 || (niv === 1 ? p.niv === "R" : p.niv !== "R"),
       track: (p) => (p.grade >= 14 ? (p.niv === "R" ? "MA2" : "MA1") : ""),
       title: "Collège",
-      intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses.",
+      intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
     /* 25.11 (phase France) : items officiels de la classe (attendus de fin d'année au collège, capacités attendues et
        automatismes au lycée), groupés par domaine (collège) ou partie du programme (lycée). Classe = grade du profil
@@ -68,7 +68,7 @@ const Referentiel = (() => {
       fr: true,
       title: "programme de mathématiques",
       intro: (p) => (p.grade <= 9 ? "Les attendus de fin d'année du programme officiel de mathématiques de ta classe." : "Les capacités attendues et les automatismes du programme officiel de mathématiques de ta classe.")
-        + " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses.",
+        + " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
   };
   const cache = {};
@@ -138,7 +138,9 @@ const Referentiel = (() => {
       const recs = cids(r).map((c) => (st.comps || {})[c]).filter((x) => x && x.r && x.r.length);
       if (!recs.length) return null;
       recs.sort((a, b) => String(a.last || "").localeCompare(String(b.last || "")));
-      return compNote({ r: recs.flatMap((x) => x.r).slice(-8), n: recs.reduce((a, x) => a + (x.n || x.r.length), 0), hi: recs.some((x) => x.hi) });
+      /* 29.11 : journaux des savoir-faire réunis (règle de la note 6, compSix), dans l'ordre des jours */
+      const e = recs.flatMap((x) => (Array.isArray(x.e) ? x.e : [])).sort((a, b) => String(a[0]).localeCompare(String(b[0]))).slice(-8);
+      return compNote({ r: recs.flatMap((x) => x.r).slice(-8), n: recs.reduce((a, x) => a + (x.n || x.r.length), 0), hi: recs.some((x) => x.hi), e });
     },
     hasQuestions: (r) => r.links.length > 0,
     /* « Me tester » : questions des notions rattachées que l'élève peut recevoir (son catalogue), sinon toutes.

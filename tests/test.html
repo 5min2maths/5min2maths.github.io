@@ -194,7 +194,7 @@ for (const n of NOTIONS) {
   if (!L || L.length !== 3 || L.some((x) => !x)) fail("compétences manquantes : " + n.id);
   if (ORDRE.CO[n.id] === undefined && ORDRE.MATU[n.id] === undefined && ORDRE.MP[n.id] === undefined && (ORDRE.FR || {})[n.id] === undefined && (ORDRE.FR_COL || {})[n.id] === undefined) fail("notion hors de l'ordre du référentiel : " + n.id);
 }
-if (compNote({ r: [1, 1] }) !== null || compNote({ r: [1, 1, 1] }) !== 5 /* revue p5, n° 3 : 6 = niveau ≥ 2 ou 5 réponses */ || compNote({ r: [1, 1, 1], hi: true }) !== 6 || compNote({ r: [0, 0, 0] }) !== 1 || compNote({ r: [1, 0.5, 1, 0, 1] }) !== 4.5) fail("note de compétence");
+if (compNote({ r: [1, 1] }) !== null || compNote({ r: [1, 1, 1] }) !== 5 /* revue p5, n° 3 : 6 = niveau ≥ 2 ou 5 réponses */ || compNote({ r: [1, 1, 1], hi: true }) !== 5 /* 29.11 : 6 = preuves (compSix) */ || compNote({ r: [1, 1, 1], n: 3, e: [["2026-11-20", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 2, 1, "a"]] }) !== 6 || compNote({ r: [0, 0, 0] }) !== 1 || compNote({ r: [1, 0.5, 1, 0, 1] }) !== 4.5) fail("note de compétence");
 // Ouverture des notions de l'année dans l'ordre du référentiel, sans questionnaire ; « pas encore vu en classe »
 { const t = Engine.newState({ system: "CH", grade: 9, track: "college", minutes: 5 }); Engine.initNotions(t, Object.fromEntries(Engine.catalog(t.profile).map((c) => [c.id, c.defaultStatus])));
   Engine.unlock(t, new Date("2026-09-10"));
@@ -235,15 +235,17 @@ log.push("Mathélo : " + st.elo.r + " — " + eloLabel(prof, st.elo.r));
   Engine.finishDay(b, 1, 1); Badges.check(b); if (!b.badges.premier) fail("badge premier pas");
   const ids = Engine.eligible(b), id0 = ids[0];
   for (let k = 0; k < 3; k++) Engine.record(b, id0, 1, 1, false);
-  for (let k = 0; k < 8; k++) Engine.record(b, id0, 1, 1, true);
-  Badges.check(b); for (const x of ["comp5", "expert", "pente"]) if (!b.badges[x]) fail("badge " + x + " : " + JSON.stringify(Badges.bc(b)));
+  /* 29.11 (règle de maîtrise et de la note 6) : réussites sur 2 jours et 2 formes ; hier() reporte la 1re moitié des journaux à la veille */
+  const hier = () => { const y = addDays(day(), -1), sh = (A) => (A || []).forEach((e, i) => { if (i < A.length / 2) e[0] = y; }); sh(b.notions[id0].att); Object.values(b.comps || {}).forEach((r) => sh(r.e)); };
+  for (let k = 0; k < 8; k++) Engine.record(b, id0, 1, 1, true, undefined, { q: "forme " + k, ctx: "f" + (k % 2) });
+  hier(); Badges.check(b); for (const x of ["comp5", "pente"]) if (!b.badges[x]) fail("badge " + x + " : " + JSON.stringify(Badges.bc(b)));
   for (let k = 0; k < 10; k++) Engine.record(b, id0, 2, 2, true);
-  for (let k = 0; k < 8; k++) Engine.record(b, id0, 2, 1, true);
+  for (let k = 0; k < 8; k++) Engine.record(b, id0, 2, 1, true, undefined, { q: "forme " + k, ctx: "g" + (k % 2) });
   for (let k = 0; k < 5; k++) Engine.record(b, id0, 3, 1, true);
   Badges.onLessonDown(b, id0); Engine.record(b, id0, 2, 1, true); Engine.record(b, id0, 2, 1, true);
   Badges.check(b); if (b.badges.compris) fail("ça y est trop tôt");
-  Engine.record(b, id0, 2, 1, true); Badges.check(b);
-  for (const x of ["retry", "d3", "compris", "notion"]) if (!b.badges[x]) fail("badge " + x);
+  Engine.record(b, id0, 2, 1, true); hier(); Badges.check(b);
+  for (const x of ["retry", "d3", "compris", "notion", "expert" /* 29.11 : la note 6 demande une réussite de niveau 2 ou plus */]) if (!b.badges[x]) fail("badge " + x);
   // Régularité : 5 jours la même semaine, retour après 10 jours
   const c = Engine.newState({ system: "CH", grade: 9, minutes: 5 }); Engine.autoInit(c);
   for (const d of ["2026-11-02", "2026-11-03", "2026-11-05", "2026-11-06", "2026-11-08"]) Badges.onDay(c, d);

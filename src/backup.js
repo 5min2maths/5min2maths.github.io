@@ -12,7 +12,11 @@ const Backup = {
     }
     const ws = (Array.isArray(s.snaps) ? s.snaps : []).find((x) => x && x.d >= addDays(t, -6)), co = (Array.isArray(s.carnetOut) ? s.carnetOut : []).filter((d) => d >= addDays(t, -6));
     const c = {};
-    for (const [cid, x] of Object.entries(s.comps || {})) c[cid] = [x.r.map((v) => Math.round(v * 4)).join(""), x.n, off(x.last)];
+    /* 29.11 (règle de la note 6) : journal rec.e en 4e champ facultatif [jour relatif, niveau, score × 4, forme] */
+    for (const [cid, x] of Object.entries(s.comps || {})) c[cid] = [x.r.map((v) => Math.round(v * 4)).join(""), x.n, off(x.last)].concat(Array.isArray(x.e) && x.e.length ? [x.e.map((e) => [off(e[0]), e[1], Math.round(e[2] * 4), e[3] || ""])] : []);
+    /* 29.11 (règle de maîtrise, Engine.mastered) : journal des notions s.att et maîtrise acquise s.mx (champ facultatif ma) */
+    const ma = {};
+    for (const [id, x] of Object.entries(s.notions || {})) if (x && (x.mx || (Array.isArray(x.att) && x.att.length))) ma[id] = [x.mx ? 1 : 0, (x.att || []).map((e) => [off(e[0]), e[1], e[2] * 2, e[3] || ""])];
     const b = s.bc ? { ...s.bc, last: off(s.bc.last), weeks: Object.fromEntries(Object.entries(s.bc.weeks).map(([k, v]) => [off(k), v])) } : null;
     return {
       v: 1, t, p: s.profile, n, c, cr: off(s.created),
@@ -41,6 +45,7 @@ const Backup = {
       ...(Array.isArray(s.weeklyHist) && s.weeklyHist.some((e) => e.c) ? { wh: s.weeklyHist.filter((e) => e.c).slice(-20).map((e) => [e.w, e.c, e.done ? 1 : 0]) } : {}),
       ...(s.prep && s.autotest && s.autotest.key === (s.prep.ids || []).join() ? { at: [s.autotest.avant || {}, (s.autotest.runs || []).map((x) => [x.date, x.r])] } : {}),
       ...(s.prep && s.mock && s.mock.items ? { mk: s.mock } : {}),
+      ma,
     };
   },
   F: ["tourDone", "eloSeen", "firstDone"],
@@ -68,7 +73,10 @@ const Backup = {
       if (a[10] !== null && a[10] !== undefined) x.last = on(a[10]);
       s.notions[id] = x;
     }
-    s.comps = Object.fromEntries(Object.entries(o.c || {}).map(([cid, [r, n, l]]) => [cid, { r: [...r].map((ch) => +ch / 4), n, last: on(l) }]));
+    s.comps = Object.fromEntries(Object.entries(o.c || {}).map(([cid, [r, n, l, e]]) => [cid, { r: [...r].map((ch) => +ch / 4), n, last: on(l), ...(Array.isArray(e) ? { e: e.map(([d, lv, sc, f]) => [on(d) || t, lv, sc / 4, f || ""]) } : {}) }]));
+    /* 29.11 : journal de maîtrise ; code d'avant le 29.11 (sans ma) : la migration de la règle de maîtrise se refait */
+    if (o.ma && typeof o.ma === "object") { for (const [id, [mx, att]] of Object.entries(o.ma)) { const x = s.notions[id]; if (!x) continue; if (mx) x.mx = 1; if (Array.isArray(att)) x.att = att.map(([d, lv, r, f]) => [on(d) || t, lv, r / 2, f || ""]); } }
+    else delete s.mxv;
     s.elo = { r: o.e[0], n: o.e[1], log: o.e[2].map(([d, r]) => [on(d), r]) };
     s.streak = { count: o.k[0], last: on(o.k[1]) }; if (o.k[2]) s.streak.best = o.k[2]; if (o.k[3] != null) s.streak.jokerWk = on(o.k[3]);
     s.history = o.h.map(([d, n, sc]) => ({ date: on(d), n, score: sc }));

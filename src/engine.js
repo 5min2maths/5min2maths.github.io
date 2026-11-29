@@ -459,12 +459,50 @@ function answerShown(q) {
 
 // Forme d'une question : l'énoncé sans les nombres (deux questions de même forme ne diffèrent que par les valeurs).
 const qForm = (q) => String(q.q || "").replace(/\d+(?:[.,]\d+|\{,\}\d+)?/g, "#").replace(/\s+/g, " ");
+/* 29.11 : forme d'une question pour la règle de maîtrise (ctx, sinon le début de l'énoncé sans ses nombres). */
+/* Empreinte courte (base 36) : seule l'égalité compte, et le journal reste léger (stockage, code de sauvegarde). */
+const formKey = (q) => { const t = (q && (q.ctx || qForm(q).slice(0, 60))) || ""; if (!t) return ""; let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+
+/* 29.11 (commentaires de l'auteur, page-mon-tresor : « la maîtrise juste après une bonne réponse, c'est trop rapide ! Il faut
+   plusieurs succès sans erreur » ; page-mes-competences : « 6 partout après 3 questions dont 2 quasi identiques »).
+   Règle (proposée par Claude, en attente de validation sur captures) : une notion est MAÎTRISÉE avec au moins 3 réussites
+   du premier coup, sur au moins 2 jours différents, dont une au niveau 2 ou plus, sans échec dans ses 3 dernières
+   tentatives (et toujours m ≥ 0,7). Journal s.att = [jour, niveau, résultat 1 / 0,5 / 0, forme] (12 au plus), tenu par
+   Engine.record et placementResult (« trop facile » n'y entre pas : peu fiable). Une seule fonction, Engine.mastered,
+   pour la carte de progression, « Ma semaine » (notions consolidées), les badges, le chapitre en classe.
+   Migration (Engine.migrate, une fois : state.mxv) : notion déjà maîtrisée avec au moins 3 réussites du premier coup
+   (s.ok ≥ 3) → acquise (s.mx), elle le reste jusqu'au prochain échec ; maîtrisée sur moins de 3 réussites (positionnement
+   seul, une ou deux bonnes réponses) → suit la nouvelle règle (« en route »). */
+/* 29.11 (commentaire de l'auteur, combi-3-tza : « question très proche de la première de la série ») : deux questions
+   JUMELLES = même notion et même ctx, ou même énoncé à nombres près (mots de 4 lettres ou plus, hors formules : au moins
+   60 % de mots communs), d'un niveau à l'autre aussi. Engine.make évite une jumelle d'une question déjà répondue le même
+   jour (séance, « Me tester », test rapide : state.todayQ, tenu par Engine.record). */
+const STOPW = new Set(["combien", "calcule", "quelle", "quel", "quels", "quelles", "dans", "avec", "pour", "sont", "est-ce", "cette", "entre", "leur"]);
+const qWords = (t) => new Set((String(t || "").replace(/\\\(.*?\\\)|<[^>]*>/g, " ").toLowerCase().match(/\p{L}{4,}/gu) || []).filter((w) => !STOPW.has(w)));
+function twinQ(a, b) {
+  if (!a || !b || a.id !== b.id) return false;
+  if (a.ctx && a.ctx === b.ctx) return true;
+  const A = a.w || qWords(a.q), B = b.w || qWords(b.q); if (!A.size || !B.size) return false;
+  let c = 0; for (const w of A) if (B.has(w)) c++;
+  return c / Math.min(A.size, B.size) >= 0.6 && c / Math.max(A.size, B.size) >= 0.45;
+}
+const MASTER = { ok: 3, days: 2, hi: 2, last: 3, keep: 12 };
+function masteryLog(s, d, r, f) {
+  const a = Array.isArray(s.att) ? s.att : [];
+  a.push([day(), d || 1, r, f || ""]); s.att = a.slice(-MASTER.keep);
+  if (r === 0) delete s.mx; // échec : une maîtrise acquise avant le 29.11 se regagne selon la nouvelle règle
+}
+function masteryProof(att) {
+  const A = Array.isArray(att) ? att.filter((x) => Array.isArray(x)) : [], ok = A.filter((x) => x[2] === 1);
+  return ok.length >= MASTER.ok && new Set(ok.map((x) => x[0])).size >= MASTER.days && ok.some((x) => x[1] >= MASTER.hi)
+    && !A.slice(-MASTER.last).some((x) => x[2] === 0);
+}
 
 const Engine = {
   newState(profile) {
     const h = harmos(profile.system, profile.grade);
     const start = 700 + (h - 8) * 150 + 100;
-    return { v: STATE_V, profile, notions: {}, streak: { count: 0, last: null }, history: [], created: day(), elo: { r: Math.round(start), n: 0, log: [] } };
+    return { v: STATE_V, profile, notions: {}, streak: { count: 0, last: null }, history: [], created: day(), mxv: 1 /* 29.11 : règle de maîtrise dès le départ */, elo: { r: Math.round(start), n: 0, log: [] } };
   },
 
   // Notions du programme jusqu'à l'année de l'élève. Années précédentes : vues. Année en cours : « à venir » ;
@@ -553,6 +591,22 @@ const Engine = {
     const r = (ORDRE[ref] || {})[id] ?? ORDRE.CO[id];
     return r ?? 1000 + NOTIONS.findIndex((n) => n.id === id);
   },
+  /* 29.11 : questions répondues aujourd'hui (formes), pour éviter les jumelles dans une séance ou un test. */
+  noteToday(state, id, q) {
+    if (!q || !q.q) return;
+    const T = state.todayQ && state.todayQ.d === day() ? state.todayQ : (state.todayQ = { d: day(), L: [] });
+    T.L = [...T.L, { id, ctx: q.ctx || "", q: String(q.q).slice(0, 400) }].slice(-30);
+  },
+  twinToday(state, q) { const T = state.todayQ; return !!(T && T.d === day() && T.L.some((x) => twinQ(x, q))); },
+  twinQ,
+  MASTER, // 29.11 : seuils de la règle de maîtrise (lus par les sondes de simulation)
+  /* 29.11 : notion maîtrisée (règle ci-dessus, masteryProof) ; s = état de la notion. */
+  mastered(s) { return !!s && s.seen > 0 && s.m >= 0.7 && (!!s.mx || masteryProof(s.att)); },
+  // Ce qui manque encore pour la maîtrise (textes, tests) : { ok, days, hi, clean }.
+  masteryGap(s) {
+    const A = (s && Array.isArray(s.att) ? s.att : []).filter((x) => Array.isArray(x)), ok = A.filter((x) => x[2] === 1);
+    return { ok: Math.max(0, MASTER.ok - ok.length), days: Math.max(0, MASTER.days - new Set(ok.map((x) => x[0])).size), hi: !ok.some((x) => x[1] >= MASTER.hi), clean: !A.slice(-MASTER.last).some((x) => x[2] === 0) };
+  },
   newNotion(status) {
     return { status, m: status === "vu" ? 0.55 : status === "encours" ? 0.4 : 0, box: status === "vu" ? 1 : 0, due: day(), seen: 0, ok: 0 };
   },
@@ -599,7 +653,7 @@ const Engine = {
     if (S.length && S[S.length - 1] && S[S.length - 1].d === today) return;
     const c = {};
     for (const [cid, rec] of Object.entries(state.comps || {})) { const n = compNote(rec); if (n !== null) c[cid] = Math.round(n * 2); }
-    const k = Object.keys(state.notions).filter((id) => { const s = state.notions[id]; return s && s.seen > 0 && s.m >= 0.7; });
+    const k = Object.keys(state.notions).filter((id) => this.mastered(state.notions[id])); /* 29.11 : règle de maîtrise */
     const lim = addDays(today, -6);
     state.snaps = [...S.filter((x) => x && x.d >= lim && x.d < today), { d: today, c, k }];
   },
@@ -609,7 +663,7 @@ const Engine = {
     if (!state || !state.notions) return;
     this.snap(state, today);
     const x = state.snaps[state.snaps.length - 1];
-    if (x && x.d === today) x.k = Object.keys(state.notions).filter((id) => { const s = state.notions[id]; return s && s.seen > 0 && s.m >= 0.7; });
+    if (x && x.d === today) x.k = Object.keys(state.notions).filter((id) => this.mastered(state.notions[id]));
   },
   // Bilan des 7 derniers jours (aujourd'hui compris), comparé à soi-même seulement.
   // ups : compétences dont la note a monté [{ cid, label, b, a }], de la plus forte hausse à la plus faible ;
@@ -633,16 +687,19 @@ const Engine = {
     }
     out.ups.sort((x, y) => y.a - y.b - (x.a - x.b) || y.a - x.a);
     const had = new Set(ref.k || []);
-    out.cons = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; return s && s.status !== "prim" /* 27.11 : notions de primaire exclues */ && s.seen > 0 && s.m >= 0.7 && !had.has(id); });
+    out.cons = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; return s && s.status !== "prim" /* 27.11 : notions de primaire exclues */ && this.mastered(s) && !had.has(id); });
     return out;
   },
   // Compétence : les 8 dernières réponses (1, 0,5 ou 0).
-  recordComp(state, id, d, score) {
+  /* 29.11 : f = forme de la question (formKey) ; journal rec.e pour la règle de la note 6 (compSix, competences.js). */
+  recordComp(state, id, d, score, f) {
     this.snap(state);
     state.comps = state.comps || {};
     const cid = compOf(id, d), rec = (state.comps[cid] = state.comps[cid] || { r: [], n: 0 }), before = compNote(rec);
+    const hi = d >= 2 || +cid.split(":")[1] > 0;
     rec.r.push(score); rec.r = rec.r.slice(-8); rec.n++; rec.last = day();
-    if (d >= 2 || +cid.split(":")[1] > 0) rec.hi = true; /* 26.11 (revue p5, n° 3) : réponse de niveau 2 ou plus (note 6 possible, compNote) */
+    rec.e = [...(Array.isArray(rec.e) ? rec.e : []), [day(), hi ? Math.max(2, d) : d, score, f || ""]].slice(-8);
+    if (hi) rec.hi = true; /* 26.11 (revue p5, n° 3) : réponse de niveau 2 ou plus (note 6 possible, compNote) */
     if (typeof Badges !== "undefined") Badges.onComp(state, cid, before, compNote(rec));
   },
 
@@ -692,6 +749,12 @@ const Engine = {
     /* 26.11 (revue p5, n° 3) : savoir-faire de niveau 2 ou 3 déjà notés : réponses de niveau 2 ou plus (compNote) */
     for (const [cid, rec] of Object.entries(state.comps || {})) if (rec && !rec.hi && +cid.split(":")[1] > 0) { rec.hi = true; changed = true; }
     for (const id of Object.keys(state.notions)) { const n = NOTIONS.find((x) => x.id === id); if (!n || !placeOf(n, state.profile)) { delete state.notions[id]; changed = true; } }
+    /* 29.11 (règle de maîtrise) : une fois. Notion maîtrisée selon l'ancienne règle (m ≥ 0,7) sur au moins 3 réussites du
+       premier coup → acquise (s.mx) ; sur moins de 3 (positionnement seul, une ou deux bonnes réponses) → nouvelle règle. */
+    if (!state.mxv) {
+      for (const s of Object.values(state.notions)) if (s && s.seen > 0 && s.m >= 0.7 && (s.ok || 0) >= MASTER.ok && !Array.isArray(s.att)) s.mx = 1;
+      state.mxv = 1; changed = true;
+    }
     if (this.unlock(state)) changed = true;
     return changed;
   },
@@ -937,7 +1000,7 @@ const Engine = {
       q = this.build(id, lv);
       if (horsCO(state, id, q) || long4(q)) continue;
       k++; lastOk = q;
-      const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q);
+      const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q) && !(vary && this.twinToday(state, { ...q, id })); /* 29.11 : pas de jumelle du jour (séance ordinaire : « Refaire » et la question rejouée cherchent au contraire la forme proche) */
       if (fresh && !forms.includes(qForm(q))) found = true;
       else if (fresh && !fresh1) fresh1 = q;
     }
@@ -1028,10 +1091,11 @@ const Engine = {
      positionnement. La première au niveau 1 (première impression), les suivantes au niveau 2 (positionnement discriminant). */
   placementLevel(state, i) { return i === 0 ? 1 : Math.min(2, difficultyCap(state.profile)); },
   // Résultat d'une question de positionnement : true, false ou null (« je ne sais pas »).
-  placementResult(state, id, ok, d = 2) {
+  placementResult(state, id, ok, d = 2, q) {
     this.updateElo(state, id, d, ok === true ? 1 : 0);
-    this.recordComp(state, id, d, ok === true ? 1 : 0);
+    this.recordComp(state, id, d, ok === true ? 1 : 0, formKey(q));
     const s = state.notions[id];
+    masteryLog(s, d, ok === true ? 1 : 0, formKey(q)); /* 29.11 : une réussite au positionnement = une preuve, pas la maîtrise */
     /* 26.11 (revue élèves : decread juste au positionnement, puis « Nouvelle notion · Lire un nombre décimal ») : une notion
        réussie au positionnement est vue, sa leçon aussi. */
     if (ok === true) Object.assign(s, { m: 0.75, box: 2, due: addDays(day(), 3), seen: Math.max(1, s.seen || 0), lessonSeen: true });
@@ -1391,13 +1455,16 @@ const Engine = {
   },
 
   // Score Moodle : 1 au premier essai, 0,5 au deuxième, 0 ensuite.
-  record(state, id, d, tries, solved, partial) {
+  /* 29.11 : q (facultatif) = la question posée : sa forme entre au journal de maîtrise (s.att, rec.e). */
+  record(state, id, d, tries, solved, partial, q) {
     this.snap(state);
-    const s = state.notions[id];
+    const s = state.notions[id], f = formKey(q);
+    this.noteToday(state, id, q);
+    masteryLog(s, d, (partial !== undefined ? partial >= 0.99 && tries <= 1 : solved && tries === 1) ? 1 : (partial !== undefined ? partial >= 0.5 : solved) ? 0.5 : 0, f);
     s.fails = (partial !== undefined ? partial < 0.5 : !solved) ? (s.fails || 0) + 1 : solved && tries === 1 ? 0 : s.fails || 0;
     if (typeof Badges !== "undefined") Badges.onAnswer(state, id, d, tries, solved, partial);
     if (partial !== undefined) { // problème : score partiel 0..1
-      this.recordComp(state, id, d, partial);
+      this.recordComp(state, id, d, partial, f);
       s.seen++;
       s.m = Math.min(1, Math.max(0, s.m + (partial - 0.5) * 0.2));
       if (partial >= 0.99) { s.box = Math.min(5, s.box + 1); s.ok++; } else if (partial < 0.5) s.box = 0;
@@ -1425,7 +1492,7 @@ const Engine = {
     if (s.status === "encours" && s.m > 0.7) s.status = "vu";
     const sc = solved ? (tries === 1 ? 1 : 0.5) : 0;
     this.adapt(state, sc === 1);
-    this.recordComp(state, id, d, sc);
+    this.recordComp(state, id, d, sc, f);
     this.unlock(state);
     return sc;
   },
@@ -1557,7 +1624,7 @@ const Engine = {
   // Notions probables du moment : ouvertes et pas encore maîtrisées, puis les suivantes dans l'ordre du référentiel.
   nowSuggest(state, n = 6) {
     const p = state.profile, cur = this.catalog(p).filter((c) => c.current && state.notions[c.id]).sort((a, b) => this.rank(p, a.id) - this.rank(p, b.id));
-    const open = cur.filter((c) => ["vu", "encours"].includes(state.notions[c.id].status) && !(state.notions[c.id].m >= 0.75 && state.notions[c.id].ok >= 3));
+    const open = cur.filter((c) => ["vu", "encours"].includes(state.notions[c.id].status) && !this.mastered(state.notions[c.id])); /* 29.11 : règle de maîtrise */
     const next = cur.filter((c) => ["avenir", "nonvu"].includes(state.notions[c.id].status));
     return [...open.slice(-4), ...next.slice(0, n)].slice(0, n).map((c) => c.id);
   },

@@ -43,14 +43,16 @@ try{
 // ---- Cas 1 : progrès réels sur la semaine ----
 state=fresh();
 state.comps={"prio:0":{r:[0,0,1],n:3},"fracadd:1":{r:[1,0,0],n:3}};
-Object.assign(state.notions.prio,{seen:3,m:0.5});Object.assign(state.notions.fracadd,{seen:4,m:0.75});
+Object.assign(state.notions.prio,{seen:3,m:0.5});Object.assign(state.notions.fracadd,{seen:4,m:0.75,mx:1}); /* 29.11 : maîtrise = Engine.mastered (mx : acquise) */
 Engine.snap(state,D(-9));                          // hors fenêtre : sera écarté
 Engine.snap(state,D(-5));                          // point de départ de la semaine
 ok(state.snaps.length===2,"1 deux instantanés "+JSON.stringify(state.snaps.map(x=>x.d)));
 ok(state.snaps[1].c["prio:0"]===5&&state.snaps[0].k.includes("fracadd")&&!state.snaps[0].k.includes("prio"),"1 contenu de l'instantané "+JSON.stringify(state.snaps[0]));
 Engine.snap(state,D(-5));ok(state.snaps.length===2,"1 un seul instantané par jour");
 state.comps["prio:0"].r=[0,0,1,1,1,1];state.comps["fracadd:1"].r=[1,0,0,1,1,1,1,1];state.comps["puiss:0"]={r:[1,1,1],n:3};
-Object.assign(state.notions.prio,{seen:6,m:0.8});Object.assign(state.notions.puiss,{seen:3,m:0.72});
+Object.assign(state.notions.prio,{seen:6,m:0.8,att:[[D(-4),1,1,"a"],[D(-3),2,1,"b"],[D(-3),2,1,"a"]]});Object.assign(state.notions.puiss,{seen:3,m:0.72,mx:1});
+/* 29.11 (règle de maîtrise) : m ≥ 0,7 après une seule bonne réponse (ou 3 le même jour) : pas consolidée */
+Object.assign(state.notions.reduire||{},{seen:1,m:0.75,att:[[D(-3),2,1,"a"]]});Object.assign(state.notions.distrib||{},{seen:3,m:0.8,att:[[D(-3),1,1,"a"],[D(-3),2,1,"b"],[D(-3),2,1,"c"]]});
 Engine.snap(state,D(-3));Engine.snap(state,D(0));
 ok(state.snaps.length===3&&state.snaps[0].d===D(-5),"1 instantanés gardés "+state.snaps.map(x=>x.d));
 state.carnetOut=[D(-8),D(-3),D(-1)];hist(state,[-9,-5,-3,0]);
@@ -253,6 +255,39 @@ document.getElementById("log").textContent=L.join("\n"); }catch(e){document.getE
 /* ======== free_vue (ancienne page tests/free_vue.html) ======== */
 Lot.section("free_vue", { html: `<main id="app"></main><pre id="log" hidden></pre>`, body: "width:400px", apercu: true }, function () {
 try{window.scrollTo=()=>{};state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);Object.keys(state.notions).filter((i)=>GEN[i]).slice(0,30).forEach((id,k)=>{state.notions[id].seen=3;state.notions[id].m=[0.85,0.3,0.55][k%3];});state.placed=true;homeTab=location.hash.slice(1)||"today";screenHome();}catch(e){document.body.insertAdjacentHTML("afterbegin","<pre>ERR "+e.stack+"</pre>")}
+});
+/* ======== jumelles (29.11, commentaire de l'auteur combi-3-tza : « question très proche de la première de la série ») ======== */
+Lot.section("jumelles", { html: `<pre id="out"></pre>` }, function () {
+// Dans une même séance (et un même jour), jamais deux questions jumelles d'une même notion (même ctx, ou même énoncé à
+// nombres près, Engine.twinQ), d'un niveau à l'autre aussi. Séances simulées sur 10 jours, 3 classes ; puis cas combi (3e).
+const out=[];let bad=0,tot=0,sans=0;const ex=[];
+try{
+  for(const vary of [false,true]) for(const g of [11,12,14]){ state=Engine.newState({system:"CH",grade:g,track:"college",minutes:5}); Engine.autoInit(state); state.placed=true;
+    for(const id of Object.keys(state.notions)) if(GEN[id]&&placeOf(NOTIONS.find(n=>n.id===id),state.profile)[0]===g) Object.assign(state.notions[id],{status:"encours",seen:2,lessonSeen:true,m:0.5});
+    for(let j=0;j<10;j++){ state.todayQ=null; const plan=Engine.planSession(state,["mixte","app","revision","auto"][j%4]), L=[];
+      for(const e of plan){ const [id,d]=String(e).split("|"); if(!GEN[id]) continue; const q=Engine.make(state,id,+d||1,undefined,vary); if(!q) continue;
+        const tw=L.find(x=>Engine.twinQ(x,{...q,id})); if(!vary){ if(tw) sans++; L.push({id,ctx:q.ctx||"",q:q.q}); Engine.record(state,id,q.d,1,true,undefined,q); continue; }
+        tot++; if(tw){bad++; if(ex.length<4) ex.push(id+" : « "+String(tw.q).slice(0,70)+" » / « "+String(q.q).slice(0,70)+" »");}
+        L.push({id,ctx:q.ctx||"",q:q.q}); Engine.record(state,id,q.d,1,true,undefined,q); } } }
+  // combi (3e Collège) : 3 questions de suite, niveaux 1, 2, 3 puis 3, 3 : aucune jumelle
+  // 20 séries de 5 questions combi (niveaux 1, 2, 3, 3, 3), sans puis avec la règle
+  let combiSans=0;
+  for(const vary of [false,true]) for(let r=0;r<20;r++){ state=Engine.newState({system:"CH",grade:14,track:"college",minutes:5}); Engine.autoInit(state); state.todayQ=null; const C=[];
+    for(const d of [1,2,3,3,3]){ const q=Engine.make(state,"combi",d,undefined,vary); const tw=C.find(x=>Engine.twinQ(x,{...q,id:"combi"}));
+      if(tw&&!vary) combiSans++; if(tw&&vary){bad++;if(ex.length<6)ex.push("combi "+d+" : « "+String(tw.q).slice(0,60)+" » / « "+String(q.q).slice(0,60)+" »");}
+      C.push({id:"combi",ctx:q.ctx||"",q:q.q}); Engine.record(state,"combi",d,1,true,undefined,q); if(vary) tot++; } }
+  out.push("combi, 20 séries de 5 : jumelles sans la règle "+combiSans+", avec 0 attendu");
+  // la règle elle-même : même ctx = jumelles ; énoncés à nombres près = jumelles ; notions différentes = non
+  const T=(a,b,e,m)=>{ if(Engine.twinQ(a,b)!==e){bad++;ex.push("twinQ "+m);} };
+  T({id:"combi",ctx:"photo",q:"5 amis posent"},{id:"combi",ctx:"photo",q:"7 amis posent"},true,"même ctx");
+  T({id:"combi",q:"Une classe de 18 élèves choisit 2 délégués (sans rôle particulier). Combien de groupes de délégués ?"},{id:"combi",q:"Une classe de 22 élèves choisit 3 délégués (sans rôle particulier). Combien de groupes de délégués ?"},true,"nombres près");
+  // le cas signalé : combi-3-tza (poignées de main, retrouver n) après combi 2 « mains » (compter les poignées)
+  T({id:"combi",ctx:"combinaisons-mains",q:"12 personnes se saluent : chacune serre la main de chaque autre, une seule fois. Combien de poignées de main ?"},{id:"combi",...Engine.fromCode("combi-3-tza")},true,"combi-3-tza jumelle de combi 2 « mains »");
+  T({id:"combi",ctx:"tierce",q:"11 chevaux prennent le départ. Un pari « tiercé dans l'ordre » désigne le 1er, le 2e et le 3e."},{id:"combi",...Engine.fromCode("combi-3-tza")},false,"tiercé / poignées : pas jumelles");
+  T({id:"combi",ctx:"a",q:"Une classe de 18 élèves choisit 2 délégués"},{id:"denombr",ctx:"a",q:"Une classe de 18 élèves choisit 2 délégués"},false,"autre notion");
+}catch(e){bad++;out.push("EXC "+e.stack);}
+out.unshift((bad?"ÉCHEC ":"ok ")+tot+" questions de séance, "+bad+" jumelle(s) dans une même séance (sans la règle du 29.11 : "+sans+")"); out.push(...ex);
+document.getElementById("out").textContent=out.join("\n");
 });
 Lot.lance();
 </script>
