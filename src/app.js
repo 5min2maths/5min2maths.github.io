@@ -1144,7 +1144,7 @@ function ecranCols() {
 const buzz = (ok) => { if (UI.vib && navigator.vibrate) try { navigator.vibrate(ok ? 35 : [40, 70, 40]); } catch (e) {} };
 // ---- Installer l'app (21.11, faire revenir les élèves) ----
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (UI.installed) { UI.installed = false; uiSave(); } }); /* 29.11 (commentaire de l'auteur : « il n'y a plus l'option mettre sur l'écran d'accueil ») : le navigateur ne propose l'installation que si l'app n'est PAS installée ; une app désinstallée ne garde plus la carte cachée pour toujours */
 window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); });
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -3570,6 +3570,8 @@ function showSplash() {
   const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
   d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
   document.body.appendChild(d);
+  /* 29.11 : le <head> (build.py, pwa_head) masquait la page sur fond uni jusqu'ici : l'animation couvre maintenant l'écran. */
+  document.documentElement.classList.remove("pre-splash");
   /* 29.11 : taille finale du disque et place du texte. D = 60 % de la largeur, 300 px au plus, jamais plus petit qu'au départ
      (172), et assez petit pour que disque + écart + texte tiennent dans la hauteur (paysage) ; l'ensemble est centré. */
   const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;

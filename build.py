@@ -65,7 +65,13 @@ shutil.copytree(VENDOR, ROOT / "dist" / "vendor", dirs_exist_ok=True)
 pwa_head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2457d6">\n'
             '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="favicon-32.png" sizes="32x32">\n'
             '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n'
-            '<meta name="apple-mobile-web-app-title" content="' + APP["APP_SHORT"] + '">\n')
+            '<meta name="apple-mobile-web-app-title" content="' + APP["APP_SHORT"] + '">\n'
+            # 29.11 (commentaire de l'auteur : « un petit temps où le fond quadrillé apparaît » entre l'écran de lancement
+            # d'Android et l'animation) : app installée, dès le <head>, fond uni #fbfcfe (= background_color du manifeste) et
+            # page masquée jusqu'à ce que showSplash (app.js) pose l'animation ; filet de sécurité 6 s.
+            '<style>html.pre-splash body{background:#fbfcfe!important}html.pre-splash body>:not(.splash){visibility:hidden}</style>\n'
+            '<script>try{if((matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&location.hash.length<=1){'
+            'document.documentElement.classList.add("pre-splash");setTimeout(function(){document.documentElement.classList.remove("pre-splash")},6000)}}catch(e){}</script>\n')
 # 24.11 (chantier F2, chargement par niveau ; plan : tools/chargement.md) : docs/app.js = code commun ; un paquet par
 # niveau (docs/p-<niveau>.js) ; docs/start.js = app.js (démarrage). Le chargeur en ligne charge les paquets requis pour
 # le profil (son niveau et les niveaux inférieurs de sa filière), démarre l'app, puis charge les autres en arrière-plan.
