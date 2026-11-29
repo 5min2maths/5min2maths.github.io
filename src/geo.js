@@ -161,8 +161,13 @@ const GF = {
     // l'entaille, à droite de [ED] ; cote de [ED] à gauche, dans la figure — les deux ne se touchent jamais.
     // 30.11 (lot figures 2 : « 2 cm » de [ED] passé dans l'entaille, sur « 5 cm ») : cote de [ED] explicitement à gauche de [ED].
     g.side("A", "B", la).side("F", "A", lb);
-    if (le) g.raw((T) => T.txt(T.X([a - c, 0]) - 6, (T.Y([0, b]) + T.Y([0, b - e])) / 2 + 4, le, "end"));
-    if (lc) g.raw((T) => { const x = T.X([a - c, 0]), wt = String(lc).length * 7.5; return T.txt(Math.max((x + T.X([a, 0])) / 2, x + 5 + wt / 2), T.Y([0, b - e]) - 7, lc); });
+    /* 29.11 soir (auteur, perim niveau 3 : « confusion possible : à quoi correspond le 2 cm ? », les deux cotes se
+       touchaient au fond de l'entaille) : le coin enlevé est montré en pointillé (côtés du rectangle de départ) et chaque
+       cote est posée sur SON côté pointillé, dehors : largeur c au-dessus, profondeur e à droite. */
+    g.seg([a - c, b], [a, b], { dash: true }).seg([a, b], [a, b - e], { dash: true });
+    if (lc || le) g.add([a + Math.max(1.2, a * 0.14), b]);
+    if (lc) g.raw((T) => T.txt((T.X([a - c, 0]) + T.X([a, 0])) / 2, T.Y([0, b]) - 7, lc));
+    if (le) g.raw((T) => T.txt(T.X([a, 0]) + 7, (T.Y([0, b]) + T.Y([0, b - e])) / 2 + 5, le, "start"));
     return g.svg("rectangle découpé");
   },
   // Rectangle a × b, avec à droite un rectangle c × e posé sur la même base.
