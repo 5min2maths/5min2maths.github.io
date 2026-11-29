@@ -220,6 +220,8 @@ h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
 .streak-lost { margin: 0 0 6px; color: var(--muted, inherit); } /* 26.11 : série perdue, dans la carte de séance */
 .yp-explain { margin: 4px 0 0; }
 .checks { display: flex; flex-direction: column; gap: 4px; }
+.prep-sub { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; } /* 29.11 : sous-groupes du Jour J (Calcul littéral 1 et 2) */
+.prep-sub .spread b { font-size: 0.95em; }
 .check { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px dashed var(--line); cursor: pointer; }
 .check:last-child { border-bottom: none; }
 .check input { width: 20px; height: 20px; accent-color: var(--blue); flex: none; }

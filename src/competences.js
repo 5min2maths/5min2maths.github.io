@@ -190,6 +190,11 @@ const COMPS = {
   stats: ["Calculer une moyenne", "Calculer une médiane", "Calculer un écart-type"],
 };
 
+/* 29.11 (Jour J, décision de l'enseignant : « les niveaux règlent la difficulté, pas le type de technique ») : pour une
+   notion dont chaque niveau mélange plusieurs techniques, TECH[id] = [[libellé, [ctx…]], …] donne les techniques à faire
+   passer par la grille « Je sais… » et le test complet du chapitre (src/qcm.js, jjRows). Rempli par les modules de
+   chapitre (src/ch11_litt.js : factor, distrib). Sans entrée : une ligne par compétence (COMPS, par niveau). */
+const TECH = {};
 // Compétence d'une question : notion + niveau (le problème compte pour le niveau 3).
 function compOf(id, d) {
   const L = COMPS[id];

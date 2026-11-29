@@ -180,7 +180,7 @@ ITEMS = [
      "… : connaissance et utilisation d'identités remarquables de degré 2 (Niv 3)"),
     ("33-LI9", 33, "Algèbre – Calcul littéral", "Factoriser un polynôme", 11, 11, ["factor"],
      "… : décomposition de polynômes en produit de facteurs (Niv 3)"),
-    ("33-LI10", 33, "Algèbre – Calcul littéral", "Prouver avec le calcul littéral", 11, 11, [],
+    ("33-LI10", 33, "Algèbre – Calcul littéral", "Prouver avec le calcul littéral", 11, 11, ["demoalg"],  # 29.11 : demoalg ouverte à la 11e
      "… : utilisation du calcul littéral comme outil de preuve dans des cas simples (Niv 3)"),
     ("33-EQ1", 33, "Algèbre – Équations", "Traduire un problème par une équation du premier degré", 10, 11, ["probeq@12"],
      "Résolution de problèmes nécessitant le recours à l'algèbre ; traduction d'une situation par une équation du premier degré à une inconnue"),

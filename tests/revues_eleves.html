@@ -246,7 +246,7 @@ try {
     }
   }
   /* la 3e garde a² − b² ; la Suisse n'est pas touchée */
-  fresh(FR(9)); { let m = 0; for (let k = 1; k <= 30; k++) if (Engine.make(state, "factor", 2, k).ctx === "diffcarres") m++; ok(m > 0, "3e FR : plus de différence de carrés"); }
+  fresh(FR(9)); { let m = 0; for (let k = 1; k <= 30; k++) for (const d of [1, 2]) if (/^diffcarres/.test(Engine.make(state, "factor", d, k).ctx)) m++; ok(m > 0, "3e FR : plus de différence de carrés"); } /* 29.11 : x² − a² au niveau 1 (niveaux = difficulté) */
   fresh({ system: "CH", grade: 11, track: "college" }); { let m = 0; for (let k = 1; k <= 30; k++) if (/diffcarres/.test(Engine.make(state, "factor", 2, k).ctx)) m++; ok(m > 0, "11e : plus de différence de carrés"); }
   log.push("1 : " + n1 + " questions");
 

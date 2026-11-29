@@ -95,6 +95,49 @@
       const nn = Referentiel.list(state.profile).filter((x) => Referentiel.note(state, x) !== null).length;
       ok(new RegExp(nn + " compétences? notées? sur " + n + " cette année").test(card), g + "e : compsCard sur " + n + " (" + card.replace(/\s+/g, " ").slice(0, 120) + ")");
     }
+    /* 29.11 (règle de l'enseignant du 28.11 : le Jour J doit couvrir TOUT le plan d'études du chapitre, sinon un élève croit
+       être prêt sans s'être testé sur tout ; mission « factorisation 11e et Jour J ») : 11e.
+       (a) chaque item du PER de 11e rattaché à des notions en a au moins une dans un chapitre de 11e (cochable au Jour J) ;
+       (b) chaque compétence (ou technique, TECH) d'une notion de chapitre de 11e donne une question de 11e au test complet ;
+       (c) « 5. Calcul littéral » : items 33-LI1 à LI10 (sauf LI6, 10e) tous présents, sous-groupes CL1 / CL2 = le chapitre,
+           ordre du cours, la preuve (33-LI10, demoalg) au chapitre ; (d) factor : chaque niveau mélange au moins 3 techniques. */
+    {
+      fresh(P(11)); const cat = Engine.catalog(state.profile).filter((c) => c.current && /^CO\.11C/.test(c.theme)), inCh = new Set(cat.map((c) => c.id));
+      const items = REF_CO.c.filter((c) => c[5] <= 11 && 11 <= c[6]), q = REF_CO.q;
+      /* items nouveaux en 11e : une notion dans un chapitre de 11e ; items du cycle (9e–11e, 10e–11e) : une notion de l'année
+         (chapitre de 11e ou reprise d'un chapitre de 10e), sinon ils sont travaillés les années précédentes (compté, pas un échec) */
+      const cur = new Set(Engine.catalog(state.profile).filter((c) => c.current).map((c) => c.id)), has = (c, S) => (q[c[0]] || []).some((s) => S.has(s.split("@")[0]));
+      const lost = items.filter((c) => c[5] === 11 && (q[c[0]] || []).length && !has(c, inCh)).map((c) => c[0]);
+      ok(!lost.length, "Jour J 11e : items nouveaux en 11e sans notion dans un chapitre de 11e : " + lost.join(", "));
+      out.push("items du cycle hors année en 11e : " + items.filter((c) => c[5] < 11 && (q[c[0]] || []).length && !has(c, cur)).length);
+      const DROP_OK = ["demoalg#3", "demoalg#4"]; // diviseur toujours présent, critères par 7 et 9, absurde : Collège
+      const miss = [];
+      for (const th of [...new Set(cat.map((c) => c.theme))]) {
+        const ids = cat.filter((c) => c.theme === th).map((c) => c.id);
+        state.prep = { ids, date: addDays(day(), 6) }; state.fullTest = null;
+        const F = ftState(true), have = new Set(F.rows.map((r) => r.cid));
+        for (const id of ids) for (const r of jjRows(id)) if (!have.has(r.cid) && !DROP_OK.includes(r.cid)) miss.push(th + " " + r.cid);
+        for (const r of F.rows) if (!jjBuild(r, [2, 3, 1])) miss.push(th + " " + r.cid + " (aucune question)");
+        out.push(th.slice(3) + " " + F.rows.length);
+      }
+      ok(!miss.length, "Jour J 11e : compétences absentes du test complet : " + miss.slice(0, 12).join(", "));
+      const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);
+      for (const code of ["33-LI1", "33-LI2", "33-LI3", "33-LI4", "33-LI5", "33-LI7", "33-LI8", "33-LI9", "33-LI10"])
+        ok((q[code] || []).some((s) => ch5.includes(s.split("@")[0])), "Calcul littéral 11e : " + code + " sans notion au chapitre");
+      const S = (typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C05"]) || [], sub = S.flatMap((s) => s.ids);
+      ok(S.length === 2 && /1$/.test(S[0].label) && /2$/.test(S[1].label), "Calcul littéral 11e : sous-groupes CL1 et CL2");
+      ok(ch5.every((id) => sub.includes(id)) && sub.every((id) => ch5.includes(id)), "Calcul littéral 11e : sous-groupes = chapitre (" + ch5.join(" ") + " / " + sub.join(" ") + ")");
+      ok(sub.indexOf("distrib") < sub.indexOf("idrem") && sub.indexOf("idrem") < sub.indexOf("factor") && sub[sub.length - 1] === "demoalg" && sub[0] === "litelab", "Calcul littéral 11e : ordre du cours (" + sub.join(" ") + ")");
+      for (const d of [1, 2, 3]) { const T = TECH.factor, hit = new Set();
+        for (let s = 1; s <= 120; s++) { const qq = Engine.build("factor", d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, "factor " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
+        ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
+      /* l'écran : deux sous-groupes « Tout cocher » ; cocher CL2 coche idrem, factor, demoalg et seulement eux */
+      state.prep = null; state.notions.factor.status = "encours"; screenPrep();
+      const card = [...app.querySelectorAll(".card")].find((c) => /Calcul littéral/.test(c.textContent));
+      const bs = card ? [...card.querySelectorAll(".all-sub")] : [];
+      ok(bs.length === 2, "écran Jour J : 2 boutons « Tout cocher » (" + bs.length + ")");
+      if (bs[1]) { bs[1].click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "idrem,factor,demoalg", "Tout cocher CL2 : " + on.join()); }
+    }
     /* Profils inchangés : Collège = REF_MATU (98 en 1re), MP = compétences par notion, France = REF_FR (53 en 3e). */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");

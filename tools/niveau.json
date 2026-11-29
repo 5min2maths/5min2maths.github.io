@@ -719,7 +719,16 @@
   "plan": "M1C03 · Ma1 Ch3 th. 5 : démonstration directe ; cours 1MA2 : absurde",
   "etalon": "tools/niveau_1c.md E3.2",
   "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "verdict": "au niveau",
+  "par_classe": {
+   "11e": {
+    "classe": "11e",
+    "plan": "11C05 · 33-LI10 : calcul littéral comme outil de preuve (cas simples)",
+    "etalon": "plan de séquence 11LS (Ex. 42–45 : consécutifs, impairs, carrés, tour de magie)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau (formes de 11e ajoutées ; diviseur toujours présent, critères par 7 et 9, absurde réservés au Collège)"
+   }
+  }
  },
  "implication": {
   "classe": "1re Collège",
@@ -1273,8 +1282,8 @@
     "classe": "11e",
     "plan": "11C05 · décomposition en facteurs (LS)",
     "etalon": "tools/niveau_11.md § 2, E-5-6",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "audit": "29.11.2026",
+    "verdict": "au niveau (29.11 : niveaux = difficulté, techniques mélangées à chaque niveau)"
    },
    "MP 1re": {
     "classe": "MP 1re",

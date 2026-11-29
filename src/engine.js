@@ -150,7 +150,7 @@ const HORS_CO = {
   /* 10e : simple distributivité seulement (double distributivité, identités : 11e), pas de fractions algébriques ni de
      formules à transformer, pas d'inéquations, pas de cône (11e), aires × k² et volumes × k³ en 11e, vitesse moyenne sur deux trajets en 11e. */
   10: {
-    distrib: ["double", "double2", "degre3", "difference", /on retire un carré/],
+    distrib: ["double", "double1", "double2", "degre3", "difference", /on retire un carré/],
     reduire: ["fractions-binomes"],
     eq1: ["identites", "carres-elimines", "lit-a", "lit-b", "lit-c", "lit-d", "lit-e"],
     affine: ["f-sup-g-droites"],
@@ -190,6 +190,9 @@ const TXT_CO = {
     } },
   },
 };
+/* 29.11 : ajouts propres à une classe, définis dans le paquet de la classe (globalThis.CO_X = { hors, txt }, p. ex.
+   src/ch11_litt.js pour la 11e) : fusionnés ici pour rester hors du code commun. */
+if (typeof CO_X !== "undefined") for (const [K, T] of [["hors", HORS_CO], ["txt", TXT_CO]]) for (const g in CO_X[K] || {}) T[g] = Object.assign(T[g] || {}, CO_X[K][g]);
 function txtCO(profile, id) { const p = profile; return p && p.system === "CH" && p.track !== "mp" && TXT_CO[p.grade] && TXT_CO[p.grade][id] || null; }
 /* 26.11 (revue élèves p3, n° 1, grave : 2nde FR servie avec l'équation du cercle circonscrit, un « cercle déguisé », la
    perpendiculaire par les pentes — banque de la 2e du Collège suisse) : contenus hors programme d'une classe française,
@@ -970,7 +973,7 @@ const Engine = {
        inférieure, calibré sur le DNB (partie 1) et l'épreuve anticipée de 1re. Sans effet pour un profil suisse. */
     if (level < 3 && state && state.profile && state.profile.system === "FR" && typeof UPFR !== "undefined" && UPFR[state.profile.grade] && UPFR[state.profile.grade][id]) level = Math.max(level, UPFR[state.profile.grade][id]);
     /* 25.11 (audit France) : profil français, énoncé propre à la Suisse (horsCO) : graine suivante (le code suit la question). */
-    if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed); for (let k = 1; k <= 40 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977); /* 26.11 p3 : 40 graines (formes hors programme FR filtrées par le texte) */
+    if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed); for (let k = 1; k <= 100 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977); /* 26.11 p3 : 40 graines (formes hors programme FR filtrées par le texte) ; 29.11 : 100 (factor 11e : 7 formes par niveau, une seule au programme de 5e FR) */
       /* 26.11 (revue p5, n° 1 : carnet de 4e FR « Factorise x² − 64 ») : aucune forme du niveau au programme de la classe → niveau inférieur */
       if (horsCO(state, id, q) && level > 1) return this.make(state, id, level - 1, seed);
       return keep(this.finalize(state, id, q)); }
@@ -995,7 +998,7 @@ const Engine = {
     let found = false, fresh1 = null, lastOk = null, lv = level;
     /* 25.11 : une forme hors programme de la classe (HORS_CO, 9e–10e) est refaite ; si le niveau n'a plus aucune forme
        du programme (défi d'une autre année), on descend d'un niveau. */
-    for (let k = 0, t = 0; k < 16 && !found && t < 60; t++) {
+    for (let k = 0, t = 0; k < 16 && !found && t < 60 + 15 * (level - lv); t++) { /* 29.11 : 60 essais au niveau où l on arrive (factor : 1 forme sur 7 au programme de 5e FR) */
       if (t && t % 15 === 0 && !lastOk && lv > 1) lv -= 1; /* 26.11 : on descend jusqu'au niveau 1 (quartiles en 4e FR : niveaux 2 et 3 hors programme) */
       q = this.build(id, lv);
       if (horsCO(state, id, q) || long4(q)) continue;

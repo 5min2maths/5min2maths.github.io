@@ -16,8 +16,8 @@ const REF_FORMES = {
     "1.AL.02a": { polyop: ["difference-carres", "carre-moins-produit", "erreur"], idrem: ["diff2", "deuxlettres", "erreur", "coef", "diffcarres", "racines", "mental"] },
     "1.AL.02b": { idrem: ["completer"] },
     "1.AL.02c": { polyop: ["identite-carre", "identite-diff", "difference-carres", "carre-moins-produit", "erreur", "cube", "identite-x2"] },
-    "1.AL.03b": { factor: ["diffcarres", "diffcarres2", "carre", "maximal", "cube"], factor2: ["diff-carres", "carre-parfait", "diff-carres-bloc", "evidence-puis-diff", "x4"] },
-    "1.AL.03c": { factor: ["trinome", "trinome-complete", "erreur"] },
+    "1.AL.03b": { factor: ["diffcarres", "diffcarres2", "carre", "maximal", "cube", "diffcarres-inv", "carre2", "maximal1", "maximal-carre", "binome-identite", "erreur-id"], factor2: ["diff-carres", "carre-parfait", "diff-carres-bloc", "evidence-puis-diff", "x4"] },
+    "1.AL.03c": { factor: ["trinome", "trinome-complete", "erreur", "trinome-pos", "trinome-max"] },
     "1.AL.03d": { factor2: ["groupement"] },
     "1.AL.06a": { eq3: ["evidence", "x2-evidence", "produit", "ramener", "x2-ramener", "carre-parfait", "trinome", "facteur-positif", "erreur", "facteur-num", "racines"] },
     "1.AL.06b": { eq3: ["groupements", "carre-parfait", "racines"] },
@@ -78,7 +78,7 @@ const REF_FORMES = {
     "4e.NC.14": { fracops: ["reservoir"] },
     "4e.DP.04": { proba: ["tombola", "au-moins-pieces3", "au-moins-de3", "au-moins-de2"] },
     "3e.NC.02": { autodnb: ["fractions", "fractions-puissances", "puissances", "proba", "evolution", "evolutions"] },
-    "3e.NC.10": { autodnb: ["identite"], factor: ["diffcarres", "diffcarres2", "maximal", "cube"] },
+    "3e.NC.10": { autodnb: ["identite"], factor: ["diffcarres", "diffcarres2", "maximal", "cube", "diffcarres-inv", "maximal1", "binome-identite"] },
     "3e.PF.01": { linfn: ["image", "antecedent", "coef", "contexte-tgv", "contexte-cable", "contexte-fromage", "point", "somme-images"] },
     "3e.PF.12": { linfn: ["image", "antecedent", "coef", "contexte-tgv", "contexte-cable", "contexte-fromage", "point", "somme-images"] },
     "3e.PF.02": { linfn: ["pourcentage-soldes", "pourcentage-facture", "pourcentage-population", "composition"] },
@@ -128,4 +128,7 @@ const REF_FORMES = {
   /* 27.11 (n° 26) : polygones réguliers (angtri, niveau 3 : « polygone », « nb-cotes ») rattachés à 31-FG2 « polygones
      réguliers » (aussi dans tools/ref_co.py). */
   if (D.CO && D.CO.q && D.CO.q["31-FG2"] && !D.CO.q["31-FG2"].includes("angtri@3")) D.CO.q["31-FG2"].push("angtri@3");
+  /* 29.11 (Jour J 11e) : « Prouver avec le calcul littéral » (33-LI10) n'avait aucune notion : demoalg, ouverte à la 11e
+     (aussi dans tools/ref_co.py). */
+  if (D.CO && D.CO.q && !(D.CO.q["33-LI10"] || []).length) D.CO.q["33-LI10"] = ["demoalg"];
 })();
