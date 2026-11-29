@@ -73,7 +73,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    2e référence de l'enseignant (20 h 46, image 123RF, inspiration seulement, ne rien copier) : bloc trapu anguleux à
    GRANDES facettes (peu nombreuses), dégradés doux orange → jaune et bandes de reflet claires ondulées dans les facettes,
    étincelles en étoile à rayons fins (starburst) posées sur les arêtes ; tons chauds (orange #F59E0B → jaune #FFD84D) ;
-   **Base : `pepite2/ref4.svg` (trapue + spirale) OU `pepite2/ref5.svg` (plate + spirale, demandée à 20 h 52) — choix final de l'enseignant à confirmer le 30.11** ; garder la spirale (« secret du logo ») et recaler LOGO_PHI / la question curieuse « logo » sur le nouveau dessin ;
+   **Base : `pepite2/ref4.svg` (trapue + spirale) OU `pepite2/ref6.svg` (plate + spirale, boîte 324 × 200,2 = rectangle d'or φ ; la spirale y est étirée de 10 % : à retracer non déformée) — choix final de l'enseignant à confirmer le 30.11** ; garder la spirale (« secret du logo ») et recaler LOGO_PHI / la question curieuse « logo » sur le nouveau dessin ;
    piste : un peu plus trapue / épaisse que l'esquisse (la référence est un bloc haut), reflets plus francs ; avant les autocollants et le gel du 20.12.
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
