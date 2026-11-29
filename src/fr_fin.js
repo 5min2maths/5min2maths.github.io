@@ -27,13 +27,14 @@
   const AX = ' stroke-width="2.4" stroke-dasharray="7 4"';
   /* quadrillage : o = { cols, rows, s, v (axe vertical x = v), h (axe horizontal y = h), cells [[i, j]], pts [[x, y, nom]], polys [[[x, y]…]] } */
   const grille = (o) => {
-    const s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 24, gx = (x) => 12 + x * s, gy = (y) => 12 + (o.rows - y) * s;
+    // 30.11 (lot figures 2 : « (d) » posé sur un carreau colorié de la rangée du haut) : axe vertical → marge en haut, « (d) » au-dessus.
+    const top = o.v !== undefined ? 26 : 12, s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 12 + top, gx = (x) => 12 + x * s, gy = (y) => top + (o.rows - y) * s;
     let g = "";
     for (const [i, j] of o.cells || []) g += '<rect x="' + gx(i) + '" y="' + gy(j + 1) + '" width="' + s + '" height="' + s + '" class="f-fill2"/>';
     for (let i = 0; i <= o.cols; i++) g += ln(gx(i), gy(0), gx(i), gy(o.rows), "f-grid", ' stroke-width="0.9"');
     for (let j = 0; j <= o.rows; j++) g += ln(gx(0), gy(j), gx(o.cols), gy(j), "f-grid", ' stroke-width="0.9"');
     for (const Q of o.polys || []) g += pg(Q.map(([x, y]) => [gx(x), gy(y)]), "f-shape", ' style="fill-opacity:.6"');
-    if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) + 2, "(d)", "start", 13, "f-accent f-txt");
+    if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) - 6, "(d)", "start", 13, "f-accent f-txt");
     if (o.h !== undefined) g += ln(gx(0) - 8, gy(o.h), gx(o.cols) + 8, gy(o.h), "f-accent", AX) + tx(gx(o.cols) - 4, gy(o.h) - 6, "(d)", "end", 13, "f-accent f-txt");
     for (const [x, y, nm] of o.pts || []) g += dot(gx(x), gy(y)) + tx(gx(x) + 7, gy(y) - 7, nm, "start", 14);
     return sv(W, H, g, o.lab || "quadrillage");

@@ -85,9 +85,15 @@ const GF = {
   // names : true (A, B, C), false (sans noms) ou [angle droit, sommet du haut, sommet de droite] (21.11 : DEF, RST…).
   rightTri(a, b, { la = "", lb = "", lc = "", angA = "", names = true } = {}) {
     const [C, B, A] = Array.isArray(names) ? names : ["C", "B", "A"], show = names !== false;
+    /* 30.11 (lot figures 2 : cathètes 60 et 12, 9 et 1 → aiguille, « C » sur la cote du petit côté) : schéma aux
+       proportions bornées (petite cathète ≥ 0,4 × la grande), « (pas à l'échelle) » si ramené. Pas de ramenage si un angle
+       est donné (la figure doit le montrer tel quel). */
+    const fix = !angA && Math.min(a, b) < Math.max(a, b) * 0.4;
+    if (fix) { if (a < b) a = b * 0.4; else b = a * 0.4; }
     const g = GEO().pt(C, 0, 0, show).pt(B, 0, a, show).pt(A, b, 0, show).poly([A, B, C]).right(C, A, B);
     g.side(B, C, la).side(A, C, lb).side(A, B, lc);
     if (angA) g.angle(A, B, C, angA, { r: 24 });
+    if (fix) g.raw((T) => '<text x="' + (T.X([b, a]) - 6).toFixed(1) + '" y="' + (T.Y([b, a]) + 8).toFixed(1) + '" class="f-txt" text-anchor="start" font-size="10">(pas à l\'échelle)</text>');
     return g.svg("triangle rectangle");
   },
   // Hauteur issue de l'angle droit : p = projection de [BC] (côté de B), q = projection de [AC] (côté de A).
