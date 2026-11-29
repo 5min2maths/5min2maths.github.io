@@ -34,8 +34,13 @@ passable) ? (b) garder « Passer » visible dès la 1re carte ? (c) les 4 cartes
   questions curieuses.
 
 ## 3. Animations
-- Écran d'ouverture (app installée) : 3 s d'animation (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui le
-  ferme ; mouvement réduit : image fixe (inchangé). Fonction `showSplash()` (même condition de lancement).
+- Écran d'ouverture (app installée) : ralenti (cercle 1,1 s, reflet, étincelles), 4,5 s en tout, un appui le ferme.
+  **La pépite grossit** (demande de l'enseignant, 29.11) : un seul objet (disque + cercle + pépite + étincelles) mis à
+  l'échelle par `transform` sur leur conteneur `.splash-ring`, depuis l'image exacte de l'écran de lancement Android
+  (172 px, centrée) jusqu'à 60 % de la largeur (300 px au plus), d'un mouvement continu (0,5 → 2 s) ; aucun fondu, aucun
+  saut, SVG net. « Pépite² » et le slogan apparaissent ensuite dessous ; `showSplash()` calcule l'échelle et la montée
+  pour que le texte ne chevauche jamais le disque (vérifié 360 × 640, 390 × 844, 640 × 360 paysage). Mouvement réduit :
+  image finale fixe. Captures `zoom_<l>x<h>_<t>.png` (t = 0, 1250, 4000 ms) et `planche_zoom.png`.
 - Pépite qui s'envole : 60 × 40, « +N » 1,75 rem, halo doré, contour sombre, 4 étincelles au départ, temps d'arrêt
   (≈ 0,35 s) puis montée, 1,1 s (avant 0,7 s) ; `pointer-events: none`, rien en mouvement réduit : la séance n'est pas
   rallongée.

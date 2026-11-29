@@ -17,7 +17,7 @@ GIFS = {
     "3_pepite_polie": ("shine", 0, 640, (0, 400, 360, 640), 2),
     "4_filon_bilan": ("flame", 0, 680, (0, 40, 360, 260), 2),
     "4_filon_entete": ("chip", 0, 680, (0, 0, 360, 90), 2),
-    "7_ouverture": ("splash", 0, 4000, None, 1),   # 29.11 : écran d'ouverture ralenti (3 s + 1 s de lecture)
+    "7_ouverture": ("splash", 0, 4500, None, 1),   # 29.11 : écran d'ouverture ralenti, la pépite grossit (0,5 → 2 s), texte ensuite (fenêtre ≥ 500 px : utiliser _cap_commentaires.html#cap=splash pour 360 px)
     "5_barre_seance": ("bar", 0, 520, (0, 90, 360, 170), 2),
 }
 def shot(a, dark, t):

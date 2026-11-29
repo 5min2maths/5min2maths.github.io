@@ -3506,7 +3506,13 @@ function showSplash() {
   const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
   d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
   document.body.appendChild(d);
+  /* 29.11 : taille finale du disque et place du texte. D = 60 % de la largeur, 300 px au plus, jamais plus petit qu'au départ
+     (172), et assez petit pour que disque + écart + texte tiennent dans la hauteur (paysage) ; l'ensemble est centré. */
+  const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;
+  const D = Math.max(172, Math.min(0.6 * W, 300, H - th - gap - 2 * m)), top = Math.max(m, (H - (D + gap + th)) / 2);
+  d.style.setProperty("--sp-s", String(D / 172)); d.style.setProperty("--sp-y", Math.round(top + D / 2 - H / 2) + "px");
+  tx.style.top = Math.round(top + D + gap) + "px";
   const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
-  d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4000); /* 28.11 (enseignant) : assez longtemps pour voir l'animation et lire le slogan ; 29.11 (« beaucoup trop vite ») : animation 3 s (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui la ferme */
+  d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500); /* 29.11 : + zoom de la pépite (0,5 → 2 s), texte ensuite, 4,5 s en tout */ /* 28.11 (enseignant) : assez longtemps pour voir l'animation et lire le slogan ; 29.11 (« beaucoup trop vite ») : animation 3 s (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui la ferme */
 }
 if (((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) showSplash();
