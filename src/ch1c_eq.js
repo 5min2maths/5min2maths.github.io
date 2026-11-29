@@ -1359,7 +1359,9 @@
   });
   /* 11e : la forme « viete » (relations somme / produit) est écartée ; à sa place, la même question par factorisation. */
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
-  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"], probeq2: ["carre-agrandi"] }); /* 29.11 (décision de l'enseignant) : « carré agrandi » se ramène au 1er degré : retiré en 11e, gardé en 1re Collège */
+  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"], probeq2: ["carre-agrandi"] });
+  /* 29.11 (décision de l'enseignant : « formule de Viète, comme les MER ») : libellé de la notion en 11e (TXT_CO.label) */
+  (CO_X.txt[11] = CO_X.txt[11] || {}).eq2disc = Object.assign(CO_X.txt[11].eq2disc || {}, { label: "Équations du 2e degré (formule de Viète)" }); /* 29.11 (décision de l'enseignant) : « carré agrandi » se ramène au 1er degré : retiré en 11e, gardé en 1re Collège */
   if (typeof VARX !== "undefined") {
     const xm = (r) => (r < 0 ? "x + " + -r : "x - " + r), Pn = (v) => (v < 0 ? "(" + v + ")" : String(v)), G3 = () => GEN.eq2disc(3);
     const AUTRE = () => { let r1, r2; do { r1 = R.int(-9, 9); r2 = R.int(-9, 9); } while (!r1 || !r2 || r1 === r2 || r1 === -r2); const S = r1 + r2, Pp = r1 * r2;
