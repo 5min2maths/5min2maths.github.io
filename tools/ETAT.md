@@ -100,6 +100,14 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   chaque figure sur ses cas extrêmes (valeurs min / max, angles particuliers), détection automatique des étiquettes
   superposées et des proportions absurdes (étendre la détection du robot), planche réduite aux cas suspects. Aussi :
   volcone N2 = 75 % d'échec et 40 s en médiane (signaux muets).
+- **FAIT le 29.11 au soir (branche `agent/contenu`) — /contenu figures, lot 2** : les 42 suspects restants de l'audit →
+  0 (graine 20261129) : hauteur sur l'hypoténuse, cercle de Thalès et tangente, Thalès, losange, rectangle à paver, cadre,
+  triangle quelconque, milieux, repères (points, aires d'intégrales), suites, droite graduée, motifs, pavé dans un repère,
+  poteaux. Faux positif corrigé dans le détecteur (inconnue « … = ? » en couleur). Planche avant / après :
+  `~/Projets/5min2maths-presentation/controle/figures2/index.html`. Rapport `tools/archive/contenu_figures2_29-11.md`.
+  Autres graines : 20261130 6 → 0 (triangle rectangle allongé borné, α et β chacun à son sommet, noms de points de
+  FIG.plot hors des axes et chiffres, cube percé, symax, pscal). Reste 2 cas rares (graines 20261201–02) : « O » du pavé
+  très haut (repere3d-2), « A » du cercle de diamètre [AB] quand A est sur l'axe et le cercle (cercletan-1).
 - **FAIT le 29.11 (branche `agent/contenu`, à fusionner et publier le 30.11) — /contenu figures (commentaires de l'auteur du
   29.11, volcone-2-lx6 et trigcercle-2-zgf)**. (1) Figures en SCHÉMA : cône h/r ramené entre 0,7 et 2,5 (« pas à
   l'échelle » si ramené), rayon / diamètre / hauteur / génératrice chacun sur son segment, étiquette posée dessus ou à son
