@@ -92,7 +92,9 @@ const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsW
 // jamais hors programme de la classe (horsCO), jamais un problème à parties. null si rien ne convient.
 function jjBuild(row, pref) {
   const lvs = row.lv ? [row.lv] : pref || [1, 2, 3];
-  for (const d of lvs) for (let t = 0; t < (row.lv ? 8 : 40); t++) {
+  /* 29.11 (publication annulée : « valnum:2 / pythfig:2 (aucune question) ») : une ligne liée à une forme (row.ctx) parmi beaucoup d'autres, ou à un niveau où certaines formes sont des problèmes à parties (refusés ici),
+     demande plus de tirages, sinon la compétence manque au test complet de l'élève. */
+  for (const d of lvs) for (let t = 0; t < (row.ctx ? 150 : 60); t++) {
     let q; try { q = Engine.build(row.id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, row.id, q); } catch (e) { continue; }
     if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, row.id, q))) continue;
     if (row.ctx && !ctxIn(row.ctx, q.ctx)) continue;
