@@ -88,6 +88,16 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## File d'attente (28.11)
 
+- **30.11, EN TÊTE : figures (commentaires de l'auteur du 29.11)**. (1) volcone-2-lx6 « cône mal dessiné » (h = 8, r = 15 →
+  galette ; « r = 15 » flotte sans segment) ; trigcercle-2-zgf « angle pas propre » (60° : étiquette coupée par le pointillé,
+  axes absents). Figures en SCHÉMA : proportions bornées (jamais galette ni aiguille), segment + étiquette posée dessus,
+  étiquettes hors des pointillés quel que soit l'angle. (2) L'AUDIT : la planche montrait UN tirage par figure ; dessiner
+  chaque figure sur ses cas extrêmes (valeurs min / max, angles particuliers), détection automatique des étiquettes
+  superposées et des proportions absurdes (étendre la détection du robot), planche réduite aux cas suspects. Aussi :
+  volcone N2 = 75 % d'échec et 40 s en médiane (signaux muets).
+- Fait le 29.11 au soir (non publié) : fond quadrillé au démarrage supprimé, carte d'installation de retour après
+  désinstallation (4e89043) ; lots Équations 1 et 2 fusionnés.
+
 - **EN COURS depuis le 29.11 à 14 h 30 : deux agents « prêt pour le test » 11e** (ex-« nickel »). Critères : au niveau [PER,
   MER, dossier de l'enseignant], juste, vraisemblable, varié [≥ 3 formes par niveau, techniques mélangées], Jour J complet
   [sous-groupe, autotest, test complet, contrôle tests/ref_co.js], puis **validé à l'usage** (décision du 29.11 : pas de

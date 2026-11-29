@@ -1312,6 +1312,8 @@
   const S6 = ((globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C06"] = (globalThis.JJ_SUB["CO.11C06"] || []).filter((x) => x.label !== "Équations 1"));
   S6.push({ label: "Équations 1", sub: "1er degré, fractions, formules, mise en équation", ids: ["eq1", "eqfrac", "formule", "probeq"] });
   S6.sort((x, y) => x.label.localeCompare(y.label));
+})();
+
 // @paquet 11
 /* ===================== 29.11 (lot B) : Équations 2 de 11e — Jour J, techniques, compétences =====================
    Mission « Équations 2 de 11e prêt pour le test » (test de la 11LS : 2e degré, factorisation, formule de Viète).
