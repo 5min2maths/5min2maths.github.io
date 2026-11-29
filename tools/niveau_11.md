@@ -92,8 +92,8 @@ tire les formes du niveau 2 (`Engine.make`, CO 11e seulement : la 9e et la 10e n
 | 5 | idrem | au niveau | au niveau | **remonté** | au niveau | ajout : (a√m − b√n)(a√m + b√n) (E-5-5) |
 | 5 | parenth, factor | au niveau | au niveau | au niveau | au niveau | |
 | 10e | monomes | **remonté** (UP11) | au niveau | au niveau | au niveau | |
-| 6 | eq1, eqfrac, probeq | **remonté** (UP11) | au niveau | au niveau | au niveau | N1 « 3x + 9 = 33 » |
-| 6 | formule, eq2, eq2fact, probeq2 | au niveau | au niveau | au niveau | au niveau | |
+| 6 | eq1, eqfrac, formule, probeq | au niveau (29.11) | au niveau | au niveau | au niveau | 29.11 « prêt pour le test » (Équations 1) : formes propres à la 11e, niveaux = difficulté, techniques mélangées ; UP11 retiré ; N1 « 3x + 9 = 33 » écarté (MER 11e FA253–FA289, src/ch1c_eq.js paquet 11) |
+| 6 | eq2, eq2fact, probeq2 | au niveau | au niveau | au niveau | au niveau | |
 | 6 | eq2disc | au niveau | au niveau | au niveau | au niveau | formule : « Viète (LS) » au plan de cheminement, hors champ EVACOM → à valider |
 | 7 | angles | **remonté** | au niveau | au niveau | au niveau | « trois angles autour d'un point » (9e) remplacé par internes du même côté / alternes-externes |
 | 7 | cercthales | au niveau | au niveau | au niveau | au niveau | |

@@ -131,9 +131,30 @@
       for (const d of [1, 2, 3]) { const T = TECH.factor, hit = new Set();
         for (let s = 1; s <= 120; s++) { const qq = Engine.build("factor", d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, "factor " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
         ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
+      /* 29.11 (mission « Équations 1 de 11e prêt pour le test », test 11LS du 05.02) : « 6. Équations » en sous-groupes
+         Équations 1 / 2 (= le chapitre, ordre du cours) ; 33-EQ1, 33-EQ4, 33-EQ7 dans Équations 1 ; chaque niveau de eq1, eqfrac,
+         formule, probeq ne tire que des formes de 11e et mélange au moins 3 techniques (TECH de 11e). */
+      const ch6 = cat.filter((c) => c.theme === "CO.11C06").map((c) => c.id), S6 = (typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C06"]) || [], sub6 = S6.flatMap((s) => s.ids);
+      ok(S6.length >= 1 && S6[0].label === "Équations 1", "Équations 11e : sous-groupe Équations 1 en tête");
+      ok(sub6.every((id) => ch6.includes(id)) && (S6.length < 2 || ch6.every((id) => sub6.includes(id))), "Équations 11e : sous-groupes = chapitre (" + ch6.join(" ") + " / " + sub6.join(" ") + ")"); /* Équations 2 : lot B */
+      ok(S6[0] && S6[0].ids.join() === "eq1,eqfrac,formule,probeq", "Équations 1 : ordre du cours (" + (S6[0] ? S6[0].ids.join(" ") : "") + ")");
+      for (const code of ["33-EQ1", "33-EQ4", "33-EQ7"]) ok((q[code] || []).some((s) => S6[0] && S6[0].ids.includes(s.split("@")[0])), "Équations 1 : " + code + " sans notion au sous-groupe");
+      for (const id of ["eq1", "eqfrac", "formule", "probeq"]) { const T = TECH[id];
+        ok(Array.isArray(T) && T.length >= 4, id + " 11e : techniques (TECH) de 11e");
+        if (T) for (const d of [1, 2, 3]) { const hit = new Set();
+          for (let s = 1; s <= 150; s++) { const qq = Engine.build(id, d, s); ok((qq.co || []).includes(11), id + " " + d + " : forme hors 11e servie (" + qq.ctx + ")"); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, id + " " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); } }
+      { const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
+        ok(!TECH.eq1 && COMPS.eq1[2] === "Résoudre avec des lettres ou un paramètre", "Collège 1re : techniques et compétences d'eq1 inchangées");
+        for (let s = 1; s <= 60; s++) { const qq = Engine.build("eq1", 2, s); ok(!(qq.co || []).includes(11), "Collège 1re : forme de 11e servie (" + qq.ctx + ")"); }
+        state = st0; }
+      state.prep = null; state.notions.eq1.status = "encours"; screenPrep();
+      { const card6 = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Équations/.test(h.textContent); }), b6 = card6 ? [...card6.querySelectorAll(".all-sub")] : [];
+        ok(b6.length === S6.length, "écran Jour J : Équations, " + S6.length + " boutons « Tout cocher » (" + b6.length + ")");
+        if (b6[0]) { card6.querySelectorAll(".check input").forEach((x) => (x.checked = false)); b6[0].click(); const on = [...card6.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "eq1,eqfrac,formule,probeq", "Tout cocher Équations 1 : " + on.join()); } }
       /* l'écran : deux sous-groupes « Tout cocher » ; cocher CL2 coche idrem, factor, demoalg et seulement eux */
       state.prep = null; state.notions.factor.status = "encours"; screenPrep();
-      const card = [...app.querySelectorAll(".card")].find((c) => /Calcul littéral/.test(c.textContent));
+      const card = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Calcul littéral/.test(h.textContent); }); /* 29.11 : la carte du chapitre (h3), pas le bloc replié qui contient plusieurs chapitres */
       const bs = card ? [...card.querySelectorAll(".all-sub")] : [];
       ok(bs.length === 2, "écran Jour J : 2 boutons « Tout cocher » (" + bs.length + ")");
       if (bs[1]) { bs[1].click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "idrem,factor,demoalg", "Tout cocher CL2 : " + on.join()); }

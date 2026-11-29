@@ -215,3 +215,125 @@
   RICH.pyth11 = { ids: ["pyth", "pythfig", "pythrec"], label: "Théorème de Pythagore", ex: EXP, raison: RAISONP, minutes: 45, minA: 2 }; /* 25.11 : automatismes au niveau 2 (audit de niveau 11e) */
   RICH.gm3d11 = { ids: ["vol", "volcone", "airepyr", "volcomp", "volmanq"], label: "Volumes et aires (3D)", ex: EX3, raison: RAISON3, minutes: 45, minA: 2 }; /* 25.11 : automatismes au niveau 2 (audit de niveau 11e) */
 })();
+
+// ======================= 29.11 : 11e · 6. Équations 1 (sujet de préparation, /contenu lot A) =======================
+// Test 9 de la 11LS (05.02) : 1er degré, fractions, formules, mise en équation. Modelé (jamais recopié) sur le MER 11e,
+// ch. 11 « Équations » : FA253–FA255 et FA267 (dix équations, décimaux, cas particuliers), FA281 « Avec attention »,
+// FA282 « Avec des fractions », FA279 et FA290 (carrés), FA284–FA285 (formules), FA239, FA259–FA266 (mise en équation),
+// et la théorie 11LS (isoler une variable : cône). Pas encore de dossier d'exercices 11LS sur les équations.
+// Banque réservée à la 11e (grades : [11]) ; « 6. Équations » entier (avec le 2e degré) garde RICH.eq1c.
+(function () {
+  if (typeof RICH === "undefined") return;
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const N = (v) => { let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
+  const A = (v, k) => N(+(+v).toFixed(k));
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const sh = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const pd = (t) => colonBreak(String(t).split(/(\\\(.*?\\\))/).map((seg, i) => (i % 2 ? seg : seg.replace(/\{,\}/g, ",").replace(/\\text\{'\}/g, "'"))).join(""));
+  const X = (o) => Object.assign({ pts: Math.max(1, o.parts.reduce((s, p) => s + p.pts, 0)), chk: [], vals: [] }, o, { q: pd(o.q), sol: pd(o.sol), parts: o.parts.map((p) => ({ label: pd(p.label), pts: p.pts })) });
+  const ul = (rows) => "<ol type=\"a\" class=\"mock-parts\">" + rows.map((r) => "<li>" + r + "</li>").join("") + "</ol>";
+  const who = () => pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam"]);
+  const S0 = [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9];
+  const lin = (a, b, v = "x") => poly([a, b], v);
+  const P = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
+  const sgn = (v) => (v < 0 ? " - " + N(-v) : " + " + N(v));
+  const nz2 = (a, b) => { let v; do v = R.int(a, b); while (v === 0); return v; };
+  const cx = (c, v = "x") => (c === 1 ? v : c === -1 ? "-" + v : N(c) + v);
+
+  const EX = [
+    // Résous et vérifie (FA253, FA281, FA267) : décimaux, « − » devant une parenthèse, cas particulier
+    () => { let p, q, s1, b, c; do { p = pk([2.5, 3.5, 4.5, 7.5]); q = pk([0.5, 1.5]); s1 = pk(S0); b = R.int(2, 9); c = r6((p - q) * s1 - b); } while (c === 0);
+      let a, k, m, n, j, t, s2, Aq, Rr; do { a = R.int(3, 7); k = R.int(1, 5); m = R.int(2, 4); n = R.int(2, 4); j = R.int(1, 6); t = R.int(1, 3); s2 = pk(S0); Aq = a - m * n + t; Rr = Aq * s2 + a * k - m * j; } while (Math.abs(Aq) < 2 || Rr === 0 || Math.abs(Rr) > 60);
+      const tous = R.rand() < 0.5, e = tous ? -3 : pk([-5, -1, 2, 4, 5]), w = who();
+      return X({ id: "eq1", lv: 1, titre: "Résous et vérifie",
+        q: "On considère les trois équations " + ul([M(N(p) + "x - " + b + " = " + N(c) + " + " + N(q) + "x"), M(a + "(" + k + " + x) - " + m + "(" + n + "x + " + j + ") = " + N(Rr) + " - " + cx(t)), M("x + (x - 1) + (x - 2) = 3x" + sgn(e))]).replace(/<ol type="a" class="mock-parts">/, "<ol type=\"1\" class=\"mock-parts\">"),
+        parts: [{ label: "Résous l'équation 1.", pts: 2 }, { label: "Résous l'équation 2, puis vérifie ta solution.", pts: 3 }, { label: "Résous l'équation 3. Combien a-t-elle de solutions ?", pts: 2 }, { label: w + " affirme : « Une équation du 1er degré a toujours une seule solution. » Qu'en penses-tu ?", pts: 1 }],
+        sol: ul([M(N(r6(p - q)) + "x = " + N(c) + " + " + b + " = " + N(r6(c + b))) + ", donc " + M("x = " + s1) + ".",
+          M(a * k + " + " + a + "x - " + m * n + "x - " + m * j + " = " + N(Rr) + " - " + cx(t)) + " (le « − » change les deux signes), " + M(cx(Aq) + " = " + N(Rr) + " - " + a * k + " + " + m * j + " = " + N(Aq * s2)) + ", " + M("x = " + s2) + ". Vérification : les deux membres valent " + M(N(Rr - t * s2)) + ".",
+          M("3x - 3 = 3x" + sgn(e)) + " : il reste " + M("-3 = " + N(e)) + (tous ? ", vrai : <b>tous les nombres</b> sont solutions." : ", faux : <b>aucune solution</b>."),
+          "Non : l'équation 3 le montre (" + (tous ? "une infinité de solutions" : "aucune solution") + ") ; quand les " + M("x") + " disparaissent, il reste une égalité vraie (tous) ou fausse (aucune)."]),
+        chk: [[Math.abs(p * s1 - b - (c + q * s1)) < 1e-9, "éq. 1"], [a * (k + s2) - m * (n * s2 + j) === Rr - t * s2, "éq. 2"]], vals: [s1, s2, Aq] }); },
+    // Avec des fractions (FA282) : produit en croix, « − » devant une fraction, trouver l'erreur
+    () => { let p, q, a, c, b, d, s1, K; for (let t = 0; t < 300; t++) { [p, q] = pk([[4, 5], [3, 5], [5, 4], [3, 4], [4, 3], [2, 5], [5, 3]]); a = R.int(2, 4); c = R.int(1, 3); b = R.int(1, 6); s1 = pk(S0); K = q * a - p * c; if (!K) continue; const n = K * s1 - q * b; if (n % p) continue; d = n / p; if (d !== 0 && Math.abs(d) <= 12) break; d = undefined; }
+      if (d === undefined) { p = 2; q = 5; a = 1; c = 2; b = 1; s1 = 3; K = 1; d = -1; }
+      const [pp, qq] = pk([[4, 2], [6, 3], [6, 2], [8, 4]]), L = pp, B = L / qq; let u, v, cc, s2; do { u = R.int(1, 9); v = R.int(1, 9); cc = nz2(-3, 4); s2 = (u + B * v - L * cc) / (B - 1); } while (!Number.isInteger(s2) || Math.abs(s2) < 2 || Math.abs(s2) > 40);
+      const w = who(), wr = (L * cc - u + B * v) / (1 - B);
+      return X({ id: "eqfrac", lv: 2, titre: "Avec des fractions",
+        q: "On considère les équations " + ul([M("\\frac{" + lin(a, -b) + "}{" + p + "} = \\frac{" + lin(c, d) + "}{" + q + "}"), M("\\frac{x + " + u + "}{" + pp + "} - \\frac{x - " + v + "}{" + qq + "} = " + N(cc))]).replace(/<ol type="a" class="mock-parts">/, "<ol type=\"1\" class=\"mock-parts\">"),
+        parts: [{ label: "Résous l'équation 1.", pts: 2 }, { label: "Résous l'équation 2.", pts: 2 }, { label: w + " a commencé l'équation 2 ainsi : " + M("x + " + u + " - " + B + "x - " + B * v + " = " + N(L * cc)) + ". Explique son erreur.", pts: 1 }],
+        sol: ul(["Produit en croix : " + M(q + "(" + lin(a, -b) + ") = " + p + "(" + lin(c, d) + ")") + ", " + M(lin(q * a, -q * b) + " = " + lin(p * c, p * d)) + ", " + (K === 1 ? "" : M(cx(K) + " = " + N(p * d + q * b)) + ", ") + M("x = " + s1) + ".",
+          "On multiplie chaque terme par " + L + " : " + M("x + " + u + " - " + B + "(x - " + v + ") = " + N(L * cc)) + ", " + M("x + " + u + " - " + B + "x + " + B * v + " = " + N(L * cc)) + ", " + M(cx(1 - B) + " = " + N(L * cc - u - B * v)) + ", " + M("x = " + s2) + ".",
+          "Le « − » devant la deuxième fraction porte sur tout son numérateur : " + M("-" + B + "(x - " + v + ") = -" + B + "x + " + B * v) + " ; " + w + " a écrit " + M("-" + B * v) + " (on trouverait alors " + M("x = " + A(wr, 2)) + ", qui ne vérifie pas l'équation)."]),
+        chk: [[Math.abs((a * s1 - b) / p - (c * s1 + d) / q) < 1e-9, "éq. 1"], [Math.abs((s2 + u) / pp - (s2 - v) / qq - cc) < 1e-9, "éq. 2"], [Math.abs(wr - s2) > 1e-9, "erreur"]], vals: [s1, s2] }); },
+    // Isoler une variable : le cône (théorie 11LS, E-6-3)
+    () => { let r, V, h; do { r = pk([2, 2.5, 3, 3.5, 4]); V = 1.5 * R.int(2, 24); h = (3 * V) / (Math.PI * r * r); } while (h < 0.45 * r || h > 0.75 * r); /* tas de sable : pente vraisemblable (h entre 0,45 r et 0,75 r) */
+      let H, W, rr; do { H = pk([10, 11, 12, 13]); W = pk([60, 75, 90, 100]); rr = Math.sqrt((3 * W) / (Math.PI * H)); } while (rr < 2 || rr > 3.5);
+      return X({ id: "formule", lv: 2, titre: "Isoler une variable : le cône",
+        q: "Le volume d'un cône de rayon " + M("r") + " et de hauteur " + M("h") + " vaut " + M("V = \\frac{\\pi r^2 h}{3}") + ".",
+        parts: [{ label: "Exprime " + M("h") + " en fonction de " + M("V") + " et de " + M("r") + ".", pts: 2 }, { label: "Un tas de sable en forme de cône a un rayon de " + M(N(r) + "\\ \\text{m}") + " et un volume de " + M(N(V) + "\\ \\text{m}^3") + ". Calcule sa hauteur, au centimètre.", pts: 1 },
+          { label: "Exprime " + M("r") + " en fonction de " + M("V") + " et de " + M("h") + ".", pts: 2 }, { label: "Un cornet de glace conique de " + H + " cm de profondeur contient " + W + " cm³. Calcule le rayon de son ouverture, au millimètre.", pts: 1 }],
+        sol: ul([M("3V = \\pi r^2 h") + ", donc " + M("h = \\frac{3V}{\\pi r^2}") + ".", M("h = \\frac{3 \\cdot " + N(V) + "}{\\pi \\cdot " + N(r) + "^2} \\approx " + A(h, 2)) + " m.",
+          M("r^2 = \\frac{3V}{\\pi h}") + ", et " + M("r") + " est positif : " + M("r = \\sqrt{\\frac{3V}{\\pi h}}") + ".", M("r = \\sqrt{\\frac{3 \\cdot " + W + "}{\\pi \\cdot " + H + "}} \\approx " + A(rr, 2)) + " cm (environ " + A(rr * 10, 0) + " mm)."]),
+        chk: [[h > 0.5 && rr > 1, "grandeurs"]], vals: [+h.toFixed(2), +rr.toFixed(2)] }); },
+    // Le terrain et le triangle (FA239, FA262) : périmètres
+    () => { let x, k, d, L; do { x = R.int(8, 30); k = pk([2, 3]); d = R.int(2, 9); L = k * x - d; } while (L <= x + 2);
+      const Pm = 2 * (x + L); let b, s; do { b = R.int(10, 40); s = (Pm - b) / 2; } while (!Number.isInteger(2 * s) || s <= b / 2 + 1 || s === b);
+      return X({ id: "probeq", lv: 2, titre: "Le terrain et le triangle",
+        q: "La longueur d'un terrain rectangulaire mesure " + d + " m de moins que " + (k === 2 ? "le double" : "le triple") + " de sa largeur. Son périmètre est de " + M(N(Pm) + "\\ \\text{m}") + ".",
+        parts: [{ label: "On appelle " + M("x") + " la largeur, en m. Exprime la longueur en fonction de " + M("x") + ".", pts: 1 }, { label: "Écris une équation, puis calcule les dimensions du terrain.", pts: 2 }, { label: "Calcule l'aire du terrain.", pts: 1 },
+          { label: "Un triangle isocèle a le même périmètre que le terrain et une base de " + b + " m. Combien mesurent ses deux côtés égaux ?", pts: 2 }],
+        sol: ul([M(lin(k, -d)) + ".", M("2(x + " + lin(k, -d) + ") = " + N(Pm)) + ", " + M(lin(2 * (k + 1), -2 * d) + " = " + N(Pm)) + ", " + M(cx(2 * (k + 1)) + " = " + N(Pm + 2 * d)) + ", " + M("x = " + x) + " : largeur " + x + " m, longueur " + L + " m.",
+          M(x + " \\cdot " + L + " = " + N(x * L)) + " m².", M("2y + " + b + " = " + N(Pm)) + ", " + M("y = " + N(s)) + " m."]),
+        chk: [[2 * (k + 1) * x - 2 * d === Pm, "périmètre"], [2 * s > b, "triangle"]], vals: [x, L, s] }); },
+    // Le carré et le rectangle (FA279, FA290) : les x² s'éliminent
+    () => { const a = R.int(2, 5); let x1, Ar; do { x1 = R.int(5, 25); Ar = 2 * a * x1 + a * a; } while (Ar > 200);
+      const [b, c] = pk([[6, 3], [4, 2], [12, 4], [10, 5], [6, 4], [9, 6], [12, 8], [15, 10]]), x2 = (b * c) / (b - c);
+      return X({ id: "probeq", lv: 3, titre: "Le carré et le rectangle",
+        q: "Un carré a un côté de " + M("x") + " cm.",
+        parts: [{ label: "On allonge chaque côté de " + a + " cm. Écris l'aire du nouveau carré en fonction de " + M("x") + ", sous forme développée.", pts: 1 }, { label: "L'aire a augmenté de " + Ar + " cm². Écris une équation et trouve " + M("x") + ".", pts: 2 },
+          { label: "Avec un autre carré de côté " + M("x") + ", un rectangle de longueur " + M("x + " + b) + " cm et de largeur " + M("x - " + c) + " cm a la même aire que lui. Écris une équation.", pts: 1 }, { label: "Résous-la et vérifie en calculant les deux aires.", pts: 2 }],
+        sol: ul([M("(x + " + a + ")^2 = x^2 + " + 2 * a + "x + " + a * a) + ".", M("x^2 + " + 2 * a + "x + " + a * a + " - x^2 = " + Ar) + " : les " + M("x^2") + " s'éliminent, " + M(2 * a + "x = " + (Ar - a * a)) + ", " + M("x = " + x1) + " cm.",
+          M("(x + " + b + ")(x - " + c + ") = x^2") + ".", M("x^2 + " + (b - c) + "x - " + b * c + " = x^2") + ", " + M(cx(b - c) + " = " + b * c) + ", " + M("x = " + x2) + " cm ; aires : " + M((x2 + b) + " \\cdot " + (x2 - c) + " = " + x2 * x2) + " et " + M(x2 + "^2 = " + x2 * x2) + " cm²."]),
+        chk: [[Number.isInteger(x2) && x2 > c, "rectangle"], [(x1 + a) ** 2 - x1 * x1 === Ar, "carré"]], vals: [x1, x2] }); },
+    // La location de vélos (FA286 « Quel prix ! ») : deux tarifs, puis un forfait
+    () => { let pA, qB, n, F, k, G; do { pA = pk([2, 3, 4]); qB = pk([6, 7, 8, 9]); n = pk([4, 5, 6, 8]); F = n * (qB - pA); k = n + pk([2, 3, 4, 6]); G = F + pA * k; } while (qB - pA < 3 || G > 90);
+      const m = n + pk([2, 3]), w = who();
+      return X({ id: "probeq", lv: 3, titre: "La location de vélos",
+        q: "Pour louer un vélo électrique, l'agence A demande " + F + " CHF de frais fixes plus " + pA + " CHF par heure ; l'agence B demande " + qB + " CHF par heure, sans frais fixes. L'agence C propose un forfait de " + G + " CHF, quelle que soit la durée.",
+        parts: [{ label: "Combien coûtent " + (n - 2) + " heures chez A ? chez B ?", pts: 1 }, { label: "Écris une équation pour trouver la durée pour laquelle A et B coûtent autant. Résous-la.", pts: 2 },
+          { label: w + " veut louer " + m + " heures. Quelle agence, A ou B, est la moins chère ? Justifie.", pts: 1 }, { label: "À partir de combien d'heures le forfait C est-il plus avantageux que A ?", pts: 2 }],
+        sol: ul(["A : " + M(F + " + " + pA + " \\cdot " + (n - 2) + " = " + (F + pA * (n - 2))) + " CHF ; B : " + M(qB + " \\cdot " + (n - 2) + " = " + qB * (n - 2)) + " CHF.",
+          M(F + " + " + pA + "h = " + qB + "h") + ", " + M((qB - pA) + "h = " + F) + ", " + M("h = " + n) + " h.",
+          "A : " + M(F + pA * m) + " CHF, B : " + M(qB * m) + " CHF : A est moins chère (au-delà de " + n + " h, les frais fixes sont « rattrapés »).",
+          M(F + " + " + pA + "h = " + G) + " donne " + M("h = " + k) + " : au-delà de " + k + " h, le forfait C est plus avantageux."]),
+        chk: [[F + pA * n === qB * n, "égalité"], [F + pA * m < qB * m, "A moins chère"], [F + pA * k === G, "forfait"]], vals: [n, k, F + pA * m] }); },
+  ];
+  const RAISON = [
+    () => { const L = sh([
+        () => { const a = R.int(2, 9), b = R.int(1, 9), c0 = b + R.int(1, 5); return ["L'équation " + M(a + "x + " + b + " = " + a + "x + " + c0) + " n'a aucune solution.", true, "En soustrayant " + M(a + "x") + " des deux membres, il reste " + M(b + " = " + c0) + ", une égalité fausse."]; },
+        () => { const a = R.int(3, 9); return ["L'équation " + M(a + "x = 0") + " n'a pas de solution.", false, M("x = 0") + " est solution : " + M(a + " \\cdot 0 = 0") + "."]; },
+        () => ["On peut multiplier les deux membres d'une équation par 0 sans changer ses solutions.", false, "Tout nombre vérifie alors " + M("0 = 0") + ", et l'on n'a plus la même équation. On multiplie seulement par un nombre non nul."],
+        () => { const a = R.int(2, 7), b = R.int(2, 9); return [M(a + "(x + " + b + ") = " + a + "x + " + a * b) + " est vraie pour tout nombre " + M("x") + ".", true, "En développant, les deux membres sont égaux."]; },
+        () => { const a = R.int(2, 6), c = R.int(2, 9); return ["Si " + M("\\frac{x}{" + a + "} = " + c) + ", alors " + M("x = \\frac{" + c + "}{" + a + "}") + ".", false, "On multiplie par " + a + " : " + M("x = " + a * c) + "."]; },
+        () => { const a = R.int(2, 6), b = R.int(2, 9); return [M("-(" + a + "x - " + b + ") = -" + a + "x - " + b) + ".", false, "Le « − » change le signe de chaque terme : " + M("-" + a + "x + " + b) + "."]; },
+        () => { const s = pk([2, 3, 4]), a = R.int(3, 7), b = R.int(1, 9), c = a - R.int(1, 2), d = (a - c) * s + b; return [M("x = " + s) + " est solution de " + M(a + "x + " + b + " = " + c + "x + " + d) + ".", true, "Les deux membres valent " + M(a * s + b) + "."]; }]).slice(0, 3).map((f) => f());
+      return X({ id: "eq1", lv: 2, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, puis justifie (un calcul, un exemple ou un contre-exemple).",
+        parts: L.map((x) => ({ label: "« " + x[0] + " »", pts: 1 })), sol: ul(L.map((x) => "<b>" + (x[1] ? "Vrai" : "Faux") + ".</b> " + x[2])), chk: L.map((x) => [typeof x[1] === "boolean", "VF"]) }); },
+    () => { const w = who(), [f, x, bad, good, num] = pk([
+        ["A = \\frac{(B + b) \\cdot h}{2}", "h", "h = 2A - (B + b)", "h = \\frac{2A}{B + b}", () => { const B0 = pk([8, 10, 12]), b0 = pk([4, 5, 6]), h0 = pk([3, 4, 5]); return ["un trapèze de bases " + B0 + " cm et " + b0 + " cm, d'aire " + M(N(((B0 + b0) * h0) / 2)) + " cm²", "h", h0, "cm"]; }],
+        ["V = \\pi r^2 h", "h", "h = V - \\pi r^2", "h = \\frac{V}{\\pi r^2}", () => { const r0 = pk([3, 4, 5]), h0 = pk([6, 8, 10]); return ["un cylindre de rayon " + r0 + " cm et de volume " + r0 * r0 * h0 + "π cm³", "h", h0, "cm"]; }],
+        ["P = 2(L + \\ell)", "\\ell", "\\ell = P - 2L", "\\ell = \\frac{P}{2} - L", () => { const L0 = pk([12, 15, 18]), l0 = pk([5, 7, 9]); return ["un rectangle de longueur " + L0 + " cm et de périmètre " + 2 * (L0 + l0) + " cm", "\\ell", l0, "cm"]; }]]), n = num();
+      return X({ id: "formule", lv: 2, titre: "Trouve l'erreur",
+        q: "Dans la formule " + M(f) + ", " + w + " isole " + M(x) + " et écrit : « " + M(bad) + " ».",
+        parts: [{ label: "Explique l'erreur de " + w + ".", pts: 1 }, { label: "Écris la bonne formule.", pts: 1 }, { label: "Utilise-la pour calculer " + M(n[1]) + " dans le cas d'" + n[0] + ".", pts: 1 }],
+        sol: ul([w + " a « déplacé » des termes en changeant d'opération : un facteur se défait en divisant, pas en soustrayant.", M(good) + ".", M(n[1] + " = " + n[2]) + " " + n[3] + "."]),
+        chk: [[n[2] > 1, "valeur"]], vals: [n[2]] }); },
+    () => { const a = R.int(1, 7), b = R.int(1, 7), w = who(), s = 4 * a + 3 * b, wr = a + b;
+      return X({ id: "eqfrac", lv: 2, titre: "Trouve l'erreur",
+        q: w + " résout " + M("\\frac{x - " + a + "}{3} = \\frac{x + " + b + "}{4}") + " : « produit en croix : " + M("4x - " + a + " = 3x + " + b) + ", donc " + M("x = " + wr) + " ».",
+        parts: [{ label: "Vérifie la solution de " + w + " dans l'équation de départ.", pts: 1 }, { label: "Explique son erreur.", pts: 1 }, { label: "Résous correctement l'équation.", pts: 1 }],
+        sol: ul(["Pour " + M("x = " + wr) + ", on obtient " + M("\\frac{" + (wr - a) + "}{3}") + " et " + M("\\frac{" + (wr + b) + "}{4}") + ", qui ne sont pas égaux.", "Le facteur 4 multiplie tout le numérateur : " + M("4(x - " + a + ") = 4x - " + 4 * a) + " ; de même " + M("3(x + " + b + ") = 3x + " + 3 * b) + ".", M("4x - " + 4 * a + " = 3x + " + 3 * b) + ", donc " + M("x = " + s) + "."]),
+        chk: [[Math.abs((wr - a) / 3 - (wr + b) / 4) > 1e-9, "erreur"]], vals: [s, wr] }); },
+  ];
+  RICH.eq11 = { ids: ["eq1", "eqfrac", "formule", "probeq"], label: "Équations 1 (1er degré)", ex: EX, raison: RAISON, minutes: 45, grades: [11] };
+})();

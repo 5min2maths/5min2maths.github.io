@@ -930,7 +930,9 @@ const Engine = {
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
     const UP11 = ["prio", "fracadd", "fracconv", "fracmul", "fracops", "puiss", "sci", "scicalc", "rac", "carres", "pyth", "pythfig", "vol",
-      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "eq1", "eqfrac", "probeq", "affine", "repere", "tabval", "pctvar"];
+      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "affine", "repere", "tabval", "pctvar"];
+    /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js, paquet 11) : eq1, eqfrac, probeq retirés d'UP11 : la 11e a ses propres formes
+       par niveau (niveau 1 = cas directs de 11e, MER 11e), le niveau 1 n'a plus à tirer le niveau 2. */
     if (level === 1 && UP11.includes(id) && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 11) level = 2;
     /* 25.11 (audit de niveau MP 1re–2e, tools/niveau_mp12.md) : notions du CO reprises en maturité professionnelle. Leur
        niveau 1 est un automatisme de 9e–11e (« (−4) · 2 », « 3/4 = 24/? », « (x − 8)(x + 1) = 0 », « f(5) pour f(x) = −2x + 3 ») ;
@@ -974,12 +976,12 @@ const Engine = {
        inférieure, calibré sur le DNB (partie 1) et l'épreuve anticipée de 1re. Sans effet pour un profil suisse. */
     if (level < 3 && state && state.profile && state.profile.system === "FR" && typeof UPFR !== "undefined" && UPFR[state.profile.grade] && UPFR[state.profile.grade][id]) level = Math.max(level, UPFR[state.profile.grade][id]);
     /* 25.11 (audit France) : profil français, énoncé propre à la Suisse (horsCO) : graine suivante (le code suit la question). */
-    if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed); for (let k = 1; k <= 100 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977); /* 26.11 p3 : 40 graines (formes hors programme FR filtrées par le texte) ; 29.11 : 100 (factor 11e : 7 formes par niveau, une seule au programme de 5e FR) */
+    if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed, state.profile); for (let k = 1; k <= 100 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977, state.profile); /* 26.11 p3 : 40 graines (formes hors programme FR filtrées par le texte) ; 29.11 : 100 (factor 11e : 7 formes par niveau, une seule au programme de 5e FR) */
       /* 26.11 (revue p5, n° 1 : carnet de 4e FR « Factorise x² − 64 ») : aucune forme du niveau au programme de la classe → niveau inférieur */
       if (horsCO(state, id, q) && level > 1) return this.make(state, id, level - 1, seed);
       return keep(this.finalize(state, id, q)); }
     /* 26.11 : forme réservée à la France (q.fr, p. ex. médiane en 4e–3e FR, src/fr_couv.js) tirée pour un autre profil : graine suivante. */
-    if (seed) { let q = this.build(id, level, seed); for (let k = 1; k <= 12 && q && q.fr && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977); return keep(this.finalize(state, id, q)); }
+    if (seed) { let q = this.build(id, level, seed, state && state.profile); for (let k = 1; k <= 12 && q && q.fr && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977, state && state.profile); return keep(this.finalize(state, id, q)); }
     const rec = ((state.recentQ = state.recentQ || {})[id] = (state.recentQ[id] || []));
     const key = (q) => { let h = 0; for (const c of String(q.q) + JSON.stringify(q.spec)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
     let q;
@@ -1001,7 +1003,7 @@ const Engine = {
        du programme (défi d'une autre année), on descend d'un niveau. */
     for (let k = 0, t = 0; k < 16 && !found && t < 60 + 15 * (level - lv); t++) { /* 29.11 : 60 essais au niveau où l on arrive (factor : 1 forme sur 7 au programme de 5e FR) */
       if (t && t % 15 === 0 && !lastOk && lv > 1) lv -= 1; /* 26.11 : on descend jusqu'au niveau 1 (quartiles en 4e FR : niveaux 2 et 3 hors programme) */
-      q = this.build(id, lv);
+      q = this.build(id, lv, undefined, state && state.profile);
       if (horsCO(state, id, q) || long4(q)) continue;
       k++; lastOk = q;
       const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q) && !(vary && this.twinToday(state, { ...q, id })); /* 29.11 : pas de jumelle du jour (séance ordinaire : « Refaire » et la question rejouée cherchent au contraire la forme proche) */
@@ -1022,7 +1024,7 @@ const Engine = {
     return keep(this.finalize(state, id, q));
   },
   // Question reproductible : même notion, niveau et graine → même question.
-  build(id, level, seed) {
+  build(id, level, seed, prof) {
     seed = seed || Math.floor(Math.random() * 46655) + 1;
     R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0));
     const code = id + "-" + level + "-" + seed.toString(36);
@@ -1042,7 +1044,12 @@ const Engine = {
       if (k) R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0) + k * 15485863);
       // Variantes (variantes.js) : la forme d'origine ou une forme ajoutée, au hasard.
       /* 25.11 : VARX (variantes.js, audit 9e–10e) = formes ajoutées qui survivent aux modules de chapitre (ils vident VAR[id]). */
-      const vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][level]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][level]) || []), vk = vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
+      let vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][level]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][level]) || []);
+      /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
+         tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
+         autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
+      if (vs.some((f) => f.co)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)), mine = vs.filter((f) => f.co && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !f.co || own(f)); }
+      const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
       q = vk ? vs[vk - 1]() : GEN[id](level);
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;

@@ -231,6 +231,40 @@ const Expr = (() => {
     return hasSum(n) ? 1 : 0;
   }
 
+  /* 29.11 (décision de l'enseignant : « 2(10x + 4) accepté pour 4(5x + 2) ») : facteurs « somme » d'un produit qui
+     contiennent encore un facteur commun (coefficients entiers de pgdc > 1, ou la lettre dans chaque terme : x² + 3x).
+     Polynômes à une lettre seulement, coefficients lus par interpolation aux points 0…6 (degré ≤ 6). */
+  function factorsOf(n, out = []) {
+    n = unpar(n);
+    while (n.t === "neg") n = unpar(n.a);
+    if (n.t === "mul") { factorsOf(n.a, out); factorsOf(n.b, out); }
+    else if (n.t === "pow" && hasSum(n.a)) factorsOf(n.a, out);
+    else out.push(n);
+    return out;
+  }
+  function coefs(n, v) {
+    const N = 7, ys = [];
+    for (let x = 0; x < N; x++) { const y = evaluate(n, { [v]: x }); if (!isFinite(y)) return null; ys.push(y); }
+    const A = ys.map((y, i) => [...Array.from({ length: N }, (_, k) => i ** k), y]);
+    for (let c = 0; c < N; c++) { let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]];
+      for (let r = 0; r < N; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; } }
+    const cs = A.map((row, i) => row[N] / row[i]);
+    if (!cs.every((c) => Math.abs(c - Math.round(c)) < 1e-6)) return null;
+    return cs.map(Math.round);
+  }
+  const gcdI = (a, b) => (b ? gcdI(b, a % b) : Math.abs(a));
+  function loose(n) {
+    let k = 0;
+    for (const f of factorsOf(n)) {
+      if (!hasSum(f)) continue;
+      const vs = [...vars(f)]; if (vs.length !== 1) continue;
+      const c = coefs(f, vs[0]); if (!c) continue;
+      const nz = c.filter((x) => x !== 0); if (nz.length < 2) continue;
+      if (c[0] === 0 || nz.reduce(gcdI) > 1) k++;
+    }
+    return k;
+  }
+
   const SAMPLES = [-3.7, -1.3, 0.6, 2.2, 4.1];
   function sameValue(u, v, rel = 1e-9) {
     if (!isFinite(u) || !isFinite(v)) return false;
@@ -260,7 +294,7 @@ const Expr = (() => {
     while (n.t === "neg") n = unpar(n.a);
     return n.t === "div" && !hasDiv(n.a) && !hasDiv(n.b);
   }
-  return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
+  return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, loose, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
 })();
 
 // Ensembles de solutions (inéquations, domaines) : réunion d'intervalles [a, aIncl, b, bIncl].
@@ -557,6 +591,9 @@ function checkAnswer(spec, input) {
     if (spec.form === "expanded" && !Expr.isExpanded(tree)) return { status: "form", message: "C'est égal, mais il reste des parenthèses : développe complètement." };
     if (spec.form === "reduced" && !(Expr.isExpanded(tree) && Expr.isReduced(tree))) return { status: "form", message: "C'est égal, mais ce n'est pas réduit : enlève les parenthèses et regroupe les termes semblables (chaque lettre une seule fois par terme)." };
     if (spec.minFactors && Expr.sumFactors(tree) < spec.minFactors) return { status: "form", message: "C'est égal et factorisé, mais pas au maximum : un des facteurs se factorise encore." };
+    /* 29.11 (décision de l'enseignant) : 2(10x + 4) pour 4(5x + 2), 2(x² + 3x) pour 2x(x + 3) : juste, mais le facteur
+       commun mis en évidence n'est pas le plus grand (statut forme, comme une fraction à simplifier). */
+    if (spec.form === "product" && Expr.loose(tree) > Expr.loose(target)) return { status: "form", message: "C'est juste, mais pas au maximum : une parenthèse contient encore un facteur commun. Mets en évidence le plus grand facteur commun." };
     return { status: "correct" };
   }
   return { status: "invalid" };

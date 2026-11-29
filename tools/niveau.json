@@ -868,10 +868,10 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · 1er degré (révision)",
-    "etalon": "tools/niveau_11.md § 2, E-6-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · 1er degré (33-EQ4) : niveaux = difficulté, techniques mélangées",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier 11LS)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -898,10 +898,10 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · 1er degré à fractions",
-    "etalon": "tools/niveau_11.md § 2, E-6-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · 1er degré à fractions (33-EQ4)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier 11LS)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -944,9 +944,9 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · transformation de formules (LC/LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-3",
-    "audit": "25.11.2026",
+    "plan": "11C06 · transformation de formules (33-EQ7)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier 11LS)",
+    "audit": "29.11.2026",
     "verdict": "au niveau"
    },
    "MP 1re": {
@@ -967,10 +967,10 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · mise en équation",
-    "etalon": "tools/niveau_11.md § 2, E-6-2",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · mise en équation (33-EQ1)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier 11LS)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",

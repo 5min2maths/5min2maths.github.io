@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 29.11.2026 (contenu : factorisation 11e et Jour J)
+Dernière mise à jour : 29.11.2026 (contenu : Équations 1 de 11e « prêt pour le test », correcteur « plus grand facteur commun »)
 
 ## Agents (structure du 28.11)
 
@@ -28,6 +28,17 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   séance renommée **« Ma récolte du jour »** (constante SEANCE_LABEL ; PDF de présentation à recompiler) ; curieux :
   formules du retour composées + encart « Énoncé » ; écran d'ouverture ralenti, la pépite grossit de 172 px à 60 % de la largeur (4,5 s) ; pépite qui s'envole plus visible
   (1,1 s, halo) ; brouillon plus grand sur tablette / ordinateur ; sortie « ← Accueil » dès la 1re question (et leçons de séance).
+- **Équations 1 de 11e « prêt pour le test »** (29.11, `/contenu` lot A, branche `agent/contenu`, rapport
+  `archive/contenu_eq1_29-11.md`, captures `tests/_shots/contenu/eq1/`) : eq1, eqfrac, formule, probeq — en 11e, formes
+  propres à la 11e seulement (formes du Collège et de 10e reprises + 17 nouvelles : une parenthèse, x = 0 / aucune / tous,
+  x² qui s'éliminent, produit en croix, « − » devant une fraction, trois fractions, cône → r, boule → r (racine cubique),
+  « laquelle est juste ? », isocèle, croisement, partage en trois, rectangle agrandi…) ; niveaux = difficulté, chaque niveau
+  mélange ≥ 3 techniques (TECH de 11e : 6 / 4 / 4 / 5) ; UP11 retiré pour eq1, eqfrac, probeq. Mécanisme : une entrée VARX par
+  niveau marquée `f.co = [11]`, `f.only` (Engine.build) — les autres classes tirent exactement comme avant. Sonde 600 tirages
+  par niveau : 0 défaut. Jour J : sous-groupe « Équations 1 » (Tout cocher, ordre du cours, test complet 19 questions),
+  contrôle `tests/ref_co.js`. Sujet de préparation de 11e : `RICH.eq11` (6 exercices, 3 raisonnements, MER 11e ; le chapitre 6
+  entier garde RICH.eq1c). Correcteur : 2(10x + 4) pour 4(5x + 2) → « juste, mais pas au maximum » (statut forme),
+  `tests/test.html`. Calibré sur PER + MER 11e : **pas encore de dossier 11LS sur les équations**.
 - **Commentaires de l'auteur du 28–29.11** (`/contenu`, branche `agent/contenu`, rapport `archive/contenu_commentaires_29-11.md`) :
   (1) **maîtrise** : une notion n'est maîtrisée qu'avec 3 réussites du premier coup, sur 2 jours au moins, dont une au
   niveau ≥ 2, sans échec dans les 3 dernières (`Engine.mastered`, partout : carte, Ma semaine, badges, chapitre en classe) ;
@@ -71,12 +82,12 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   MER, dossier de l'enseignant], juste, vraisemblable, varié [≥ 3 formes par niveau, techniques mélangées], Jour J complet
   [sous-groupe, autotest, test complet, contrôle tests/ref_co.js], puis **validé à l'usage** (décision du 29.11 : pas de
   contrôle par échantillon de l'enseignant, « c'est à l'usage que l'app va se façonner » ; votes et commentaires des élèves
-  traités chaque matin). (A) **Équations 1** (test 11LS 05.02) : eq1, eqfrac, formule, probeq + correcteur « plus grand
+  traités chaque matin). (A) **Équations 1** (test 11LS 05.02, **FAIT, branche `agent/contenu`, à fusionner**) : eq1, eqfrac, formule, probeq + correcteur « plus grand
   facteur commun » — worktree contenu ; (B) **Équations 2** (test 26.02) : eq2, eq2fact, eq2disc, probeq2, Viète, paramètre
   — worktree entretien. Pas encore de dossier 11LS sur les équations : PER + MER, vérification croisée plus tard.
   Fusion le 29.11 au soir, captures et publication le 30.11.
 
-- **/contenu, 30.11 : correcteur « plus grand facteur commun »** (décision de l'enseignant, 29.11) : 2(10x + 4) accepté pour
+- **FAIT le 29.11 (branche `agent/contenu`) — /contenu : correcteur « plus grand facteur commun »** (décision de l'enseignant, 29.11) : 2(10x + 4) accepté pour
   4(5x + 2) → « juste, mais pas au maximum » (statut forme, comme une fraction à simplifier), toutes les notions de mise en
   évidence ; test de non-régression dans la page du thème.
 - Décisions du 29.11 (factor / Jour J) : trinômes GARDÉS dans factor (ils sont dans le dossier 11LS : « Identité remarquable 4 »,
@@ -218,6 +229,10 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   « Équations » et un de 9e « Calcul littéral » imprimés et relus.
 
 ## À décider
+
+- **Équations 1 de 11e (29.11)** : (1) racine cubique (boule) sans touche ∛ : consigne « (A)^(1/3) » ; ajouter ∛ au pavé (/app) ?
+  (2) formules d'une opération (U = RI → I) gardées au niveau 1 de 11e (FA284 est de ce niveau) ? (3) « aucune / tous / x = 0 »
+  dans eq1 dès le niveau 1 (FA253–FA255) : d'accord ? (4) à recouper avec le dossier 11LS « Équations » quand il existera.
 
 - **Factorisation / Jour J (29.11)** : (1) trinôme dès le niveau 1 de factor (x² + 5x + 6, petits nombres positifs) :
   gardé, ou à partir du niveau 2 seulement ? (2) demoalg en 11e : statut « vu » en 1re Collège (reprise du CO), au lieu de
