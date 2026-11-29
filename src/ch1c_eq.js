@@ -529,9 +529,10 @@
         return Qv("Le produit de deux nombres entiers positifs consécutifs vaut " + M(Pr) + ". Quel est le plus petit ?", n, M("n(n + 1) = " + Pr) + ", soit " + M("n^2 + n - " + Pr + " = 0") + " ; " + M("\\Delta = " + (1 + 4 * Pr) + " = " + (2 * n + 1) + "^2") + ", " + M("n = " + n) + " ou " + M("n = " + -(n + 1)) + " (refusé : négatif).",
           { ctx: "consecutifs", guide: [GS("Écris " + M("n^2 + n - " + Pr + " = 0") + ". " + M("\\Delta = \\ ?"), 1 + 4 * Pr, M("1 + 4 \\cdot " + Pr + " = " + (1 + 4 * Pr)) + "."), GS(M("\\sqrt{\\Delta} = \\ ?"), 2 * n + 1, M(2 * n + 1) + "."), GS("Solution positive " + M("n = \\ ?"), n, M("\\frac{-1 + " + (2 * n + 1) + "}{2} = " + n) + " ; l'autre, " + M(-(n + 1)) + ", ne convient pas.")],
             traps: [TV(-(n + 1), "L'énoncé demande des nombres positifs : on écarte la solution négative."), TV(Pr / 2, "On cherche deux nombres consécutifs dont le <b>produit</b> vaut " + Pr + ".")] }); },
-      () => { const l = R.int(3, 12), d = R.int(2, 7), A = l * (l + d), obj = pk(["un rectangle", "un potager rectangulaire", "une affiche rectangulaire"]);
-        return Qv("La longueur d'" + obj.slice(3) + " dépasse sa largeur de " + d + " cm. Son aire vaut " + A + " cm². Quelle est sa largeur (en cm) ?", l, M("x(x + " + d + ") = " + A) + ", soit " + M("x^2 + " + d + "x - " + A + " = 0") + " ; " + M("\\Delta = " + (d * d + 4 * A)) + ", " + M("x = " + l) + " (l'autre solution, " + M(-(l + d)) + ", est négative).",
-          { ctx: "rectangle", guide: [GS("Équation " + M("x^2 + " + d + "x - " + A + " = 0") + " : " + M("\\Delta = \\ ?"), d * d + 4 * A, M(d * d + " + " + 4 * A + " = " + (d * d + 4 * A)) + "."), GS(M("\\sqrt{\\Delta} = \\ ?"), 2 * l + d, M(2 * l + d) + "."), GS("Largeur ?", l, M("\\frac{-" + d + " + " + (2 * l + d) + "}{2} = " + l) + " cm.")],
+      /* 29.11 (lot B) : « La longueur d'rectangle », « d'potager » (slice) ; potager en m, étiquette au lieu d'affiche (3 cm sur 5 cm) */
+      () => { const l = R.int(3, 12), d = R.int(2, 7), A = l * (l + d), [obj, u] = pk([["d'un rectangle", "cm"], ["d'un potager rectangulaire", "m"], ["d'une étiquette rectangulaire", "cm"]]);
+        return Qv("La longueur " + obj + " dépasse sa largeur de " + d + " " + u + ". Son aire vaut " + A + " " + u + "². Quelle est sa largeur (en " + u + ") ?", l, M("x(x + " + d + ") = " + A) + ", soit " + M("x^2 + " + d + "x - " + A + " = 0") + " ; " + M("\\Delta = " + (d * d + 4 * A)) + ", " + M("x = " + l) + " (l'autre solution, " + M(-(l + d)) + ", est négative).",
+          { ctx: "rectangle", guide: [GS("Équation " + M("x^2 + " + d + "x - " + A + " = 0") + " : " + M("\\Delta = \\ ?"), d * d + 4 * A, M(d * d + " + " + 4 * A + " = " + (d * d + 4 * A)) + "."), GS(M("\\sqrt{\\Delta} = \\ ?"), 2 * l + d, M(2 * l + d) + "."), GS("Largeur ?", l, M("\\frac{-" + d + " + " + (2 * l + d) + "}{2} = " + l) + " " + u + ".")],
             traps: [TV(-(l + d), "Une largeur est positive : on écarte cette solution."), TV(l + d, "C'est la longueur : on demande la largeur.")] }); },
       () => { const k = R.int(1, 5), x = R.int(3, 15), A = 2 * k * x + k * k;
         return Qv("Si l'on augmente de " + k + " cm le côté d'un carré, son aire augmente de " + A + " cm². Quel est le côté du carré (en cm) ?", x, M("(x + " + k + ")^2 - x^2 = " + A) + ", soit " + M(2 * k + "x + " + k * k + " = " + A) + " : les " + M("x^2") + " s'éliminent, " + M("x = " + x) + " cm.",
@@ -549,7 +550,7 @@
           { ctx: "cadre", guide: [GS("Dimensions extérieures : " + M("(" + w + " + 2x)") + " sur " + M("(" + h + " + 2x)") + ". Développe : coefficient de " + M("x") + " ?", 2 * (w + h), M("2 \\cdot " + w + " + 2 \\cdot " + h + " = " + 2 * (w + h)) + " (avec " + M("4x^2") + ")."), GS("Ramène à 0 : terme constant ?", c, M(w * h + " - " + A + " = " + c) + "."), GS("Largeur positive du cadre ?", x, M("x = " + x) + " cm.")],
             traps: [TV(-(w + h) / 2 - x, "Une largeur est positive : on écarte cette solution."), TV((A - w * h) / (2 * (w + h)), "N'oublie pas le terme " + M("4x^2") + " (les quatre coins).")] }); },
       () => { const [a, b, c] = pk([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [20, 21, 29], [7, 24, 25], [12, 16, 20]]), d = b - a;
-        return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + c + " cm et l'un des côtés de l'angle droit dépasse l'autre de " + d + " cm. Combien mesure le plus petit côté (en cm) ?", a, M("x^2 + (x + " + d + ")^2 = " + c * c) + ", soit " + M("2x^2 + " + 2 * d + "x - " + (c * c - d * d) + " = 0") + ", ou " + M("x^2 + " + d + "x - " + (c * c - d * d) / 2 + " = 0") + " : " + M("x = " + a) + " cm.",
+        return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + c + " cm et l'un des côtés de l'angle droit dépasse l'autre de " + d + " cm. Combien mesure le plus petit côté (en cm) ?", a, M("x^2 + (x + " + d + ")^2 = " + c * c) + ", soit " + M("2x^2 + " + 2 * d + "x - " + (c * c - d * d) + " = 0") + ", ou " + M("x^2 + " + d + "x - " + (c * c - d * d) / 2 + " = 0") + " : " + M("x = " + a) + " cm (l'autre solution, " + M(-b) + ", est négative : refusée, une longueur est positive).",
           { ctx: "pythagore", guide: [GS("Pythagore : " + M("x^2 + (x + " + d + ")^2 = " + c * c) + ". Divise par 2 après avoir ramené à 0 : terme constant ?", -(c * c - d * d) / 2, M("x^2 + " + d + "x - " + (c * c - d * d) / 2 + " = 0") + "."), GS("Solution positive ?", a, M("x = " + a) + " cm (l'autre côté : " + b + " cm).")],
             traps: [TV(b, "C'est le plus grand côté de l'angle droit."), TV(-b, "Une longueur est positive.")] }); },
       () => { let p, q; do { p = R.int(2, 15); q = R.int(2, 15); } while (p === q); const S = p + q, Pr = p * q;
@@ -570,7 +571,7 @@
             traps: [TV(Lg + l - x, "Une allée de " + (Lg + l - x) + " m serait plus large que le jardin : on écarte cette solution.")] }); },
       () => { const c = pk([2, 3, 4, 5]), k = R.int(3, 12), V = c * k * k, s = k + 2 * c;
         return Qv("Dans une plaque carrée, on découpe un carré de " + c + " cm de côté à chaque coin, puis on plie les bords pour faire une boîte sans couvercle de " + V + " cm³. Quel est le côté de la plaque (en cm) ?", s,
-          "Le fond est un carré de côté " + M("s - " + 2 * c) + " et la hauteur vaut " + c + " : " + M(c + "(s - " + 2 * c + ")^2 = " + V) + ", donc " + M("(s - " + 2 * c + ")^2 = " + k * k) + ", " + M("s - " + 2 * c + " = " + k) + " et " + M("s = " + s) + " cm.",
+          "Le fond est un carré de côté " + M("s - " + 2 * c) + " et la hauteur vaut " + c + " : " + M(c + "(s - " + 2 * c + ")^2 = " + V) + ", donc " + M("(s - " + 2 * c + ")^2 = " + k * k) + ", " + M("s - " + 2 * c + " = " + k) + " (et non " + M(-k) + " : une longueur est positive) et " + M("s = " + s) + " cm.",
           { ctx: "boite", guide: [GS("Que vaut " + M("(s - " + 2 * c + ")^2") + " ?", k * k, M(V + " : " + c + " = " + k * k) + "."), GS("Côté du fond " + M("s - " + 2 * c) + " ?", k, M(k) + " (une longueur est positive)."), GS("Côté de la plaque ?", s, M(k + " + " + 2 * c + " = " + s) + " cm.")],
             traps: [TV(k, "C'est le côté du fond : on a découpé " + c + " cm de chaque côté."), TV(k + c, "On découpe un carré à <b>chaque</b> coin : " + 2 * c + " cm en tout sur chaque côté.")] }); },
       () => { const [p, q] = pk([[3, 1], [2, 1], [3, 2], [4, 3], [5, 2], [5, 3], [4, 1]]), S = (p * p + q * q) / (p * q);
@@ -580,11 +581,176 @@
             traps: [TV(q / p, "C'est la solution plus petite que 1 (l'inverse de l'autre)."), TV(S, "C'est la somme donnée : on cherche le nombre.")] }); },
       () => { if (!VELOS.length) return PRQ2[3][0](); const [v, k, D, t] = pk(VELOS);
         return Qv("Une cycliste parcourt " + D + " km. Si elle roulait " + k + " km/h plus vite, elle mettrait " + decTxt(t) + " h de moins. Quelle est sa vitesse (en km/h) ?", v,
-          M("\\frac{" + D + "}{v} - \\frac{" + D + "}{v + " + k + "} = " + dec(t)) + " ; on multiplie par " + M("v(v + " + k + ")") + " : " + M(D * k + " = " + dec(t) + "v(v + " + k + ")") + ", donc " + M("v^2 + " + k + "v - " + (D * k) / t + " = 0") + " et " + M("v = " + v) + " km/h.",
+          M("\\frac{" + D + "}{v} - \\frac{" + D + "}{v + " + k + "} = " + dec(t)) + " ; on multiplie par " + M("v(v + " + k + ")") + " : " + M(D * k + " = " + dec(t) + "v(v + " + k + ")") + ", donc " + M("v^2 + " + k + "v - " + (D * k) / t + " = 0") + " et " + M("v = " + v) + " km/h (l'autre solution, " + M(-(v + k)) + ", est négative : refusée).",
           { ctx: "velo", guide: [GS("Multiplie par " + M("v(v + " + k + ")") + " et divise par " + M(dec(t)) + " : " + M("v^2 + " + k + "v - c = 0") + ". " + M("c = \\ ?"), (D * k) / t, M(D + " \\cdot " + k + " : " + dec(t) + " = " + (D * k) / t) + "."), GS("Vitesse positive ?", v, M("v = " + v) + " km/h.")],
             traps: [TV(-(v + k), "Une vitesse est positive ici."), TV(v + k, "C'est la vitesse plus rapide ; on demande sa vitesse réelle.")] }); },
     ],
   };
+
+  /* ===================== 29.11 (lot B, « Équations 2 de 11e prêt pour le test ») =====================
+     Règle de l'enseignant (factor, 29.11) : les niveaux règlent la DIFFICULTÉ ; chaque niveau mélange les techniques.
+     Avant : eq2 niveau 1 = produits seuls ; eq2disc : paramètre au niveau 3 seulement ; probeq2 : 4 formes par niveau.
+     Formes modelées sur les MER 11e (FA316–FA333 : x² = a, produit nul, « trouve une équation dont les solutions
+     sont… », formule de Viète, forme non canonique, méthodes à choix ; FA321, FA325–FA330 : problèmes), modelées et non
+     recopiées. Communes à la 11e et à la 1re Collège (au Collège, le niveau 1 tire le niveau 2 : UPC). Techniques
+     (grille « Je sais… », test complet) : TECH, en fin de fichier (morceau de 11e). */
+  const SHUF = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  // eq2, niveau 1 : carré nul, écrire une équation de solutions données (MER FA318)
+  EPN[1].push(
+    () => { const a = nz(-9, 9), v = pk(["x", "t", "y"]);
+      return Qs("Résous : " + M("(" + xm(a, v) + ")^2 = 0") + "." + ASK, [a], M("(" + xm(a, v) + ")^2 = (" + xm(a, v) + ")(" + xm(a, v) + ")") + " : les deux facteurs sont égaux, ils s'annulent pour la même valeur. Une seule solution : " + SS([a]) + ".",
+        { ctx: "carre-nul1", guide: [GS("Le carré est nul quand " + M(xm(a, v) + " = 0") + ", soit " + M(v + " = \\ ?"), a, M(v + " = " + a) + "."), GSet("Toutes les solutions ?", [a], SS([a]) + " : une seule.")],
+          traps: [TS([-a, a], "Un carré est nul seulement si ce qui est au carré est nul : " + M(xm(a, v) + " = 0") + ", une seule solution."), TS([-a], "Attention au signe : " + M(xm(a, v) + " = 0 \\iff " + v + " = " + a) + ".")] }); },
+    () => { let r1, r2; do { r1 = nz(-9, 9); r2 = -R.int(1, 9); } while (r1 === r2 || r1 === -r2);
+      return Object.assign(Qv("On veut une équation produit nul dont les solutions sont " + M(r1) + " et " + M(r2) + ". Complète : " + M("(" + xm(r1) + ")(x + c) = 0") + ". Que vaut " + M("c") + " ?", -r2,
+        "Le facteur " + M("x + c") + " doit s'annuler pour " + M("x = " + r2) + " : " + M(r2 + " + c = 0") + ", donc " + M("c = " + -r2) + ". L'équation " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + " a bien pour solutions " + M(r1) + " et " + M(r2) + ".",
+        { ctx: "construire1", guide: [GS("Le facteur " + M("x + c") + " doit valoir 0 pour " + M("x = " + r2) + " : " + M(r2 + " + c = 0") + ", donc " + M("c = \\ ?"), -r2, M("c = " + -r2) + ".")],
+          traps: [TV(r2, "Avec " + M("c = " + r2) + ", le facteur " + M("x - " + -r2) + " s'annule pour " + M("x = " + -r2) + " : il faut l'opposé.")] }), { shownOk: true /* c = l'opposé d'une donnée, par nature */ }); },
+  );
+  // eq2, niveau 2 : écrire l'équation développée (FA318), ramener à 0 avant le produit nul
+  EPN[2].push(
+    () => { let r1, r2; do { r1 = nz(-7, 7); r2 = nz(-7, 7); } while (r1 === r2 || r1 === -r2); const S = r1 + r2, Pp = r1 * r2, X = (s, p) => "x^2" + (s < 0 ? "+" : "-") + Math.abs(s) + "*x" + (p < 0 ? "-" : "+") + Math.abs(p), ex = X(S, Pp);
+      const q = Qx("Trouve une équation de la forme " + M("x^2 + bx + c = 0") + " dont les solutions sont " + M(r1) + " et " + M(r2) + ". Écris son membre de gauche, développé et réduit.", ex,
+        "Le produit " + M("(" + xm(r1) + ")(" + xm(r2) + ")") + " s'annule exactement pour " + M(r1) + " et " + M(r2) + ". Développé : " + M(T2(1, -S, Pp)) + ". L'équation : " + M(T2(1, -S, Pp) + " = 0") + ".",
+        { ctx: "construire-eq", guide: [{ ask: "Écris d'abord un produit qui s'annule pour " + M(r1) + " et pour " + M(r2) + " :", spec: { kind: "expr", expr: "(x" + (r1 < 0 ? "+" : "-") + Math.abs(r1) + ")*(x" + (r2 < 0 ? "+" : "-") + Math.abs(r2) + ")", form: "product" }, sol: M("(" + xm(r1) + ")(" + xm(r2) + ")") + "." }, GX("Développe et réduis :", ex, M(T2(1, -S, Pp)) + ".")],
+          traps: [TX(X(-S, Pp), "Ce trinôme a pour solutions " + M(-r1) + " et " + M(-r2) + " : pour la solution " + M(r1) + ", le facteur est " + M(xm(r1)) + ".")] });
+      q.spec.form = "reduced"; return q; },
+    () => { let a, k; do { a = nz(-9, 9); k = nz(-9, 9); } while (k === a); const v = pk(["x", "t", "y"]), r = k - a;
+      return Qs("Résous : " + M(v + "(" + L(1, a, v) + ") = " + L(k, 0, v)) + "." + ASK, [0, r], "On développe et on ramène tout à gauche : " + M(v + "^2" + sgn(a - k) + v + " = 0") + ", soit " + M(v + "(" + L(1, a - k, v) + ") = 0") + " : " + SS([0, r]) + ".",
+        { ctx: "ramener-x", guide: [GS("Développe et ramène à 0 : " + M(v + "^2 + b" + v + " = 0") + ". Que vaut " + M("b") + " ?", a - k, M(a + " - " + P(k) + " = " + (a - k)) + "."), GSet("Mets " + M(v) + " en évidence et résous :", [0, r], M(v + "(" + L(1, a - k, v) + ") = 0") + " : " + SS([0, r]) + ".")],
+          traps: [TS([r], "Tu as divisé par " + M(v) + " : tu as perdu la solution " + M(v + " = 0") + ". On ramène à 0 et on met en évidence."), TS([0, -a], "Ce sont les solutions de " + M(v + "(" + L(1, a, v) + ") = 0") + " ; ici, le membre de droite n'est pas 0.")] }); },
+  );
+  // eq2, niveau 3 : facteur commun caché, trois facteurs mêlés
+  EPN[3].push(
+    () => { let a, k; do { a = nz(-7, 7); k = nz(-6, 6); } while (k === a); const r = k - a;
+      return Qs("Résous : " + M("(" + L(1, a) + ")^2 = " + L(k, k * a)) + "." + ASK, [-a, r], M(L(k, k * a) + " = " + k + "(" + L(1, a) + ")") + " : on ramène à 0 et on met " + M("(" + L(1, a) + ")") + " en évidence, " + M("(" + L(1, a) + ")[(" + L(1, a) + ") - " + P(k) + "] = (" + L(1, a) + ")(" + L(1, a - k) + ") = 0") + " : " + SS([-a, r]) + ".",
+        { ctx: "carre-ramener", guide: [GS("Mets un nombre en évidence à droite : " + M(L(k, k * a) + " = \\ ? \\cdot (" + L(1, a) + ")") + ". Le nombre ?", k, M(k + "(" + L(1, a) + ")") + "."), GSet("Ramène à 0, mets " + M("(" + L(1, a) + ")") + " en évidence et résous :", [-a, r], M("(" + L(1, a) + ")(" + L(1, a - k) + ") = 0") + " : " + SS([-a, r]) + ".")],
+          traps: [TS([r], "Tu as divisé par " + M("(" + L(1, a) + ")") + " : il peut valoir 0, tu as perdu " + M("x = " + -a) + "."), TS([-a, a - k], "Attention au signe : " + M(L(1, a - k) + " = 0 \\iff x = " + r) + ".")] }); },
+    () => { const k = R.int(2, 7), m = pk([1, 2, 4, 5, 9]);
+      return Qs("Résous : " + M("x(x^2 - " + k * k + ")(x^2 + " + m + ") = 0") + "." + ASK, [-k, 0, k], "Trois facteurs : " + M("x = 0") + " ; " + M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " donne " + M("x = \\pm " + k) + " ; " + M("x^2 + " + m) + " vaut au moins " + m + " : il ne s'annule jamais. " + SS([-k, 0, k]) + ".",
+        { ctx: "trois-mix", guide: [GS("Combien de solutions a " + M("x^2 + " + m + " = 0") + " ?", 0, "Aucune : " + M("x^2 = -" + m) + " est impossible (un carré n'est jamais négatif)."), GSet("Toutes les solutions de l'équation ?", [-k, 0, k], SS([-k, 0, k]) + ".")],
+          traps: [TS([-k, k], "Le facteur " + M("x") + " s'annule aussi : " + M("x = 0") + "."), TS([0, k], M("x^2 = " + k * k) + " a deux solutions : " + M(k) + " et " + M(-k) + "."), TS([-k, 0, k, -Math.sqrt(m), Math.sqrt(m)], M("x^2 + " + m + " = 0") + " n'a pas de solution : un carré n'est jamais négatif.")] }); },
+  );
+  // eq2fact : identité dès le niveau 1, « quelle méthode ? » (MER FA324) au niveau 2, formes non ordonnées au niveau 3
+  E2F[1].push(() => { const k = R.int(4, 12);
+    return Qs("Résous en factorisant (différence de deux carrés) : " + M("x^2 - " + k * k + " = 0") + "." + ASK, [-k, k], M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " : " + M("x - " + k + " = 0") + " ou " + M("x + " + k + " = 0") + ", donc " + SS([-k, k]) + ".",
+      { ctx: "diffcarres1", guide: [{ ask: "Factorise " + M("x^2 - " + k * k) + " :", spec: { kind: "expr", expr: "(x-" + k + ")*(x+" + k + ")", form: "product" }, sol: M("x^2 - " + k + "^2 = (x - " + k + ")(x + " + k + ")") + "." }, GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [-k, k], SS([-k, k]) + ".")],
+        traps: [TS([k], "Le facteur " + M("x + " + k) + " s'annule aussi : " + M("x = -" + k) + "."), TS([-k * k, k * k], M(k * k + " = " + k + "^2") + " : la factorisation est " + M("(x - " + k + ")(x + " + k + ")") + ".")] }); });
+  E2F[2].push(() => {
+    const k = R.int(3, 11), a = R.int(2, 6), b = nz(-9, 9); let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q);
+    const T = { evidence: [M(T2(a, b, 0) + " = 0"), "en mettant " + M("x") + " en évidence", "deux termes qui contiennent tous les deux " + M("x") + ", et 0 de l'autre côté : " + M("x(" + L(a, b) + ") = 0")],
+      carre: [M("x^2 = " + k * k), "en prenant la racine carrée", "pas de terme en " + M("x") + " : " + M("x = \\pm " + k)],
+      trinome: [M(T2(1, -(p + q), p * q) + " = 0"), "en factorisant un trinôme (somme et produit)", "trois termes : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ", " + M("(" + xm(p) + ")(" + xm(q) + ") = 0")] };
+    const order = SHUF(["evidence", "carre", "trinome"]), want = pk(order), idx = order.indexOf(want) + 1;
+    const q0 = Qv("Voici trois équations : (1) " + T[order[0]][0] + " ; (2) " + T[order[1]][0] + " ; (3) " + T[order[2]][0] + ". Laquelle se résout le plus directement " + T[want][1] + " ? Donne son numéro.", idx,
+      "(" + idx + ") : " + T[want][2] + ". " + order.map((w, i) => w === want ? "" : "(" + (i + 1) + ") se résout " + T[w][1] + ".").filter(Boolean).join(" "),
+      { ctx: "methode", guide: [GS("Regarde la forme : deux termes avec " + M("x") + " (mise en évidence), pas de terme en " + M("x") + " (racine carrée) ou un trinôme complet (somme et produit). Numéro ?", idx, "(" + idx + ").")],
+        traps: order.map((w, i) => w === want ? null : TV(i + 1, "L'équation (" + (i + 1) + ") se résout " + T[w][1] + " : " + T[w][2] + ".")).filter(Boolean) });
+    q0.choix = 3; q0.shownOk = true; return q0; }); /* numéro ou nombre de solutions : un choix, pas une donnée recopiée */
+  E2F[3].push(
+    () => { let s, m, n, k; do { s = R.int(3, 12); m = R.int(2, 5); n = R.int(1, 9); k = s * s - m * n; } while (k <= 0);
+      const nk = Math.sqrt(n + k);
+      return Qs("Résous : " + M("\\frac{x^2 - " + k + "}{" + m + "} = " + n) + "." + ASK, [-s, s], "On multiplie par " + m + " : " + M("x^2 - " + k + " = " + m * n) + ", donc " + M("x^2 = " + s * s) + " et " + SS([-s, s]) + ".",
+        { ctx: "frac-coef", guide: [GS("Multiplie par " + m + ", puis isole " + M("x^2") + " : " + M("x^2 = \\ ?"), s * s, M(m * n + " + " + k + " = " + s * s) + "."), GSet("Solutions ?", [-s, s], SS([-s, s]) + ".")],
+          traps: [TS([s], "N'oublie pas la solution négative : " + M("(-" + s + ")^2 = " + s * s) + ".")].concat(Number.isInteger(nk) && nk !== s ? [TS([-nk, nk], "Multiplie d'abord les deux membres par " + m + " : " + M("x^2 - " + k + " = " + m * n) + ".")] : []) }); },
+    () => { const k = pk([2, 3, 4, 5]), q = nz(-6, 6), b = 2 * k * q, c = k * q * q, v = R.rand() < 0.5;
+      const eq = v ? M(L(b, 0) + " + " + c + " + " + k + "x^2 = 0") : M(k + "x^2 + " + c + " = " + L(-b, 0));
+      return Qs("Résous : " + eq + "." + ASK, [-q], "On ordonne" + (v ? "" : " et on ramène à 0") + " : " + M(T2(k, b, c) + " = 0") + ", puis on met " + k + " en évidence : " + M(k + "(" + T2(1, 2 * q, q * q) + ") = " + k + "(" + L(1, q) + ")^2 = 0") + ". Une seule solution : " + SS([-q]) + ".",
+        { ctx: "carre-desordre", guide: [GS("Ordonne et ramène à 0 (" + M("ax^2 + bx + c = 0") + "). Quel nombre peut-on mettre en évidence ?", k, M(k + "(" + T2(1, 2 * q, q * q) + ")") + "."), GSet("Reconnais un carré parfait et résous :", [-q], M("(" + L(1, q) + ")^2 = 0") + " : " + SS([-q]) + ".")],
+          traps: [TS([-q, q], "C'est un carré parfait : " + M("(" + L(1, q) + ")^2 = 0") + " n'a qu'une solution."), TS([q], "Attention au signe : " + M(L(1, q) + " = 0 \\iff x = " + -q) + ".")] }); },
+  );
+  // eq2disc : nombre de solutions dès le niveau 1, paramètre dès le niveau 2, forme non canonique (MER FA323 h) au niveau 3
+  DIS[1].push(() => { const w = pk([0, 1, 2]); let a, b, c;
+    if (w === 1) { const p = R.int(1, 3), t = nz(-6, 6), s = pk([1, -1]); a = s * p * p; b = 2 * s * p * t; c = s * t * t; }
+    else if (w === 2) { do { a = pk([1, 2, 3, -1, -2]); b = nz(-9, 9); c = nz(-9, 9); } while (b * b - 4 * a * c <= 0); }
+    else { a = pk([1, 2, 3]); b = nz(-6, 6); c = Math.floor((b * b) / (4 * a)) + R.int(1, 6); if (R.rand() < 0.3) { a = -a; b = -b; c = -c; } }
+    const D = b * b - 4 * a * c, why = D > 0 ? M("\\Delta > 0") + " : deux solutions" : D === 0 ? M("\\Delta = 0") + " : une seule solution" : M("\\Delta < 0") + " : aucune solution";
+    const q0 = Qv("Sans la résoudre, combien de solutions l'équation " + M(T2(a, b, c) + " = 0") + " a-t-elle (0, 1 ou 2) ?", w, M("\\Delta = " + P(b) + "^2 - 4 \\cdot " + P(a) + " \\cdot " + P(c) + " = " + D) + " ; " + why + ".",
+      { ctx: "nb-solutions", guide: [GS(M("\\Delta = b^2 - 4ac = \\ ?"), D, M(b * b + sgn(-4 * a * c) + " = " + D) + "."), GS("Signe de " + M("\\Delta") + " : nombre de solutions ?", w, why + ".")],
+        traps: [0, 1, 2].filter((x) => x !== w).map((x) => TV(x, "Calcule " + M("\\Delta = " + D) + " : " + why + " (" + M("\\Delta > 0") + " : 2, " + M("\\Delta = 0") + " : 1, " + M("\\Delta < 0") + " : 0).")) });
+    q0.choix = 3; q0.shownOk = true; return q0; }); /* numéro ou nombre de solutions : un choix, pas une donnée recopiée */
+  DIS[1].push(() => { let p, q; do { p = nz(-9, 9); q = nz(-9, 9); } while (p === q || p === -q); const S = p + q, Pp = p * q, D = (p - q) ** 2, r = Math.abs(p - q);
+    return Qs("Résous avec la formule : " + M("x^2 = " + L(S, -Pp)) + "." + ASK, [p, q], "On ramène à 0 : " + M(T2(1, -S, Pp) + " = 0") + " ; " + M("\\Delta = " + D + " = " + r + "^2") + ", " + M("x = \\frac{" + S + " \\pm " + r + "}{2}") + " : " + SS([p, q]) + ".",
+      { ctx: "ramener1", guide: [GS("Ramène à " + M("x^2 + bx + c = 0") + " : que vaut " + M("b") + " ?", -S, M("b = " + -S) + " (le terme " + M(L(S, 0)) + " change de membre, donc de signe)."), GS(M("\\Delta = \\ ?"), D, M(P(-S) + "^2 - 4 \\cdot " + P(Pp) + " = " + D) + "."), GSet("Solutions ?", [p, q], SS([p, q]) + ".")],
+        traps: [TS([-p, -q], "En ramenant à 0, " + M(L(S, 0)) + " et " + M(-Pp) + " changent de signe : " + M("b = " + -S) + ", " + M("c = " + Pp) + ".")] }); });
+  DIS[2].push(() => { const t = R.int(2, 9), a = pk([1, 1, 4, 9]), p = Math.sqrt(a), v = pk(["b", "m"]), A = a > 1 ? String(a) : "";
+    return Qv("Pour quelle valeur <b>positive</b> de " + M(v) + " l'équation " + M(A + "x^2 + " + v + "x + " + t * t + " = 0") + " a-t-elle une seule solution ?", 2 * p * t,
+      "Une seule solution quand " + M("\\Delta = 0") + " : " + M(v + "^2 - 4 \\cdot " + a + " \\cdot " + t * t + " = 0") + ", soit " + M(v + "^2 = " + 4 * a * t * t) + " : " + M(v + " = " + 2 * p * t) + " ou " + M(v + " = -" + 2 * p * t) + ". La valeur positive est " + M(2 * p * t) + " ; alors " + M(A + "x^2 + " + 2 * p * t + "x + " + t * t + " = (" + (p > 1 ? p : "") + "x + " + t + ")^2") + ".",
+      { ctx: "parametre-b", guide: [GS(M("\\Delta = " + v + "^2 - 4ac") + " : que vaut " + M("4ac") + " ?", 4 * a * t * t, M("4 \\cdot " + a + " \\cdot " + t * t + " = " + 4 * a * t * t) + "."), GS(M(v + "^2 = " + 4 * a * t * t) + " : valeur positive de " + M(v) + " ?", 2 * p * t, M("\\sqrt{" + 4 * a * t * t + "} = " + 2 * p * t) + ".")],
+        traps: [TV(-2 * p * t, "On demande la valeur <b>positive</b> (" + M(-2 * p * t) + " convient aussi, mais elle est négative)."), TV(4 * a * t * t, "C'est " + M(v + "^2") + " : prends encore la racine carrée."), TV(p * t, M(v + "^2 = 4ac") + " : n'oublie pas le facteur 4.")] }); });
+  DIS[3].push(
+    () => { let m, n, k; do { m = R.int(2, 5); n = R.int(1, 6); k = pk([1, 2]); } while (G(m, n) !== 1 || m === n || m === 2 * n); const s = pk([1, -1]), b = 2 * k * m * n * s, c = k * n * n, A = k * m * m;
+      return Qv("Pour quelle valeur de " + M("a") + " l'équation " + M("ax^2" + sgn(b) + "x + " + c + " = 0") + " a-t-elle une seule solution ?", A,
+        "Une seule solution quand " + M("\\Delta = 0") + " : " + M(P(b) + "^2 - 4 \\cdot a \\cdot " + c + " = " + b * b + " - " + 4 * c + "a = 0") + ", donc " + M("a = \\frac{" + b * b + "}{" + 4 * c + "} = " + A) + ".",
+        { ctx: "parametre-a", guide: [GS(M("\\Delta = b^2 - 4ac") + " : que vaut " + M("b^2") + " ?", b * b, M(P(b) + "^2 = " + b * b) + "."), GS(M(b * b + " - " + 4 * c + "a = 0 \\iff a = \\ ?"), A, M("a = " + A) + ".")],
+          traps: [TV(b * b / c, "N'oublie pas le facteur 4 de " + M("4ac") + "."), TV(b * b / 4, "Le coefficient " + M("c = " + c) + " compte aussi : " + M("4ac = " + 4 * c + "a") + ".")] }); },
+    () => { let a, n, r1, p, q, K, ok = false;
+      for (let t = 0; t < 100 && !ok; t++) { a = R.int(2, 5); n = nz(-9, 9); r1 = nz(-6, 6); p = nz(-6, 6); q = -n - a * (r1 + p); K = p * q - r1 * n; ok = G(a, n) === 1 && q !== 0 && K !== 0 && Math.abs(K) <= 120 && -p !== r1 && G(a, Math.abs(q)) !== a; }
+      if (!ok) return DIS[3][0]();
+      const B = q + a * p, C = r1 * n, D = B * B - 4 * a * C, s = Math.sqrt(D);
+      return Qs("Résous : " + M("(" + L(1, p) + ")(" + L(a, q) + ") = " + K) + " (valeurs exactes)." + ASK, [r1, n / a], "Le produit ne vaut pas 0 : on développe et on ramène à 0, " + M(T2(a, B, C) + " = 0") + ". " + M("\\Delta = " + D + " = " + s + "^2") + ", " + M("x = \\frac{" + -B + " \\pm " + s + "}{" + 2 * a + "}") + " : " + SS([r1, n / a]) + ".",
+        { ctx: "developper", guide: [GS("Développe et ramène à 0 : " + M(a + "x^2 + bx + c = 0") + ". Que vaut " + M("c") + " ?", C, M(p * q + " - " + P(K) + " = " + C) + "."), GS(M("\\Delta = \\ ?"), D, M(P(B) + "^2 - 4 \\cdot " + a + " \\cdot " + P(C) + " = " + D) + "."), GSet("Solutions ?", [r1, n / a], SS([r1, n / a]) + ".")],
+          traps: [TS([-p, -q / a], "Ce sont les solutions de " + M("(" + L(1, p) + ")(" + L(a, q) + ") = 0") + " ; ici le produit vaut " + K + " : on développe et on ramène à 0.")] }); },
+  );
+  // probeq2 : contextes variés, réalistes ; la solution écartée est toujours expliquée (MER FA321, FA325, FA326, FA330)
+  const CARS = []; for (let n = 12; n <= 30; n++) for (const k of [2, 3, 4, 5]) for (const d of [2, 3, 4, 5, 6, 8, 10]) { const T = (d * n * (n - k)) / k; if (Number.isInteger(T) && T >= 300 && T <= 1500 && T % 10 === 0 && Number.isInteger(T / n) && Number.isInteger(T / (n - k))) CARS.push([n, k, d, T]); }
+  const FEM = { Léa: 1, Inès: 1, Mia: 1, Lina: 1 };
+  const thP = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'"), thT = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); // milliers : 1'500 (texte), 1\text{'}500 (formule)
+  PRQ2[1].push(
+    () => { const w = pk(WHO), m = pk([2, 3, 4, 5]); let k; do k = R.int(1, 15); while (k === m); const r = k / m, ex = Number.isInteger(r) ? "" : " (valeurs exactes)";
+      return Qs(w + " pense à un nombre. Le carré de ce nombre, multiplié par " + m + ", donne " + (k === 1 ? "le nombre de départ" : k + " fois le nombre de départ") + ". Quels nombres " + w + " a-t-" + (FEM[w] ? "elle" : "il") + " pu choisir ?" + ex + ASK, [0, r],
+        M(m + "x^2 = " + (k === 1 ? "" : k) + "x") + ", soit " + M(m + "x^2 - " + (k === 1 ? "" : k) + "x = 0") + " et " + M("x(" + m + "x - " + k + ") = 0") + " : " + M("x = 0") + " ou " + M("x = " + tn(r)) + ". Les deux conviennent (pour 0 : " + M(m + " \\cdot 0^2 = 0 = " + k + " \\cdot 0") + ").",
+        { ctx: "pense-nombre", guide: [GS("Équation " + M(m + "x^2 = " + (k === 1 ? "" : k) + "x") + ". Ramène à 0 et mets " + M("x") + " en évidence : " + M("x(" + m + "x - \\ ?) = 0") + ". Le nombre ?", k, M("x(" + m + "x - " + k + ") = 0") + "."), GSet("Solutions ?", [0, r], M("x = 0") + " ou " + M("x = " + tn(r)) + " : les deux conviennent.")],
+          traps: [TS([r], "0 convient aussi : " + M(m + " \\cdot 0^2 = 0") + " et " + M(k + " \\cdot 0 = 0") + ". Tu as divisé par " + M("x") + ", qui peut valoir 0."), TS([0, m / k], M(m + "x = " + k) + " donne " + M("x = " + frac(k, m)) + ".")] }); },
+    () => { const [suj, dex, bord, b] = pk([["Une terrasse carrée est entourée", "de la terrasse", "une plate-bande", 1], ["Un bassin carré est entouré", "du bassin", "une allée", 2], ["Une pelouse carrée est entourée", "de la pelouse", "un chemin", 1], ["Une piscine carrée est entourée", "de la piscine", "une plage dallée", 2]]);
+      const x = R.int(3, 12), s = x + 2 * b, T = s * s;
+      return Qv(suj + " d'" + bord + " de " + b + " m de large. Avec " + (bord.startsWith("une") ? "elle" : "lui") + ", l'ensemble forme un carré de " + T + " m². Quel est le côté " + dex + " (en m) ?", x,
+        "Le grand carré a pour côté " + M("x + " + 2 * b) + " (" + b + " m de chaque côté) : " + M("(x + " + 2 * b + ")^2 = " + T) + ", donc " + M("x + " + 2 * b + " = " + s) + " ou " + M("x + " + 2 * b + " = -" + s) + ". " + M("x = " + x) + " m ; l'autre solution, " + M("x = " + (-s - 2 * b)) + ", est négative : refusée (une longueur est positive).",
+        { ctx: "bordure", guide: [GS("Côté du grand carré (avec la bordure) : " + M("\\sqrt{" + T + "} = \\ ?"), s, M(s) + " m (on garde la racine positive)."), GS("Côté " + dex + " : on enlève la bordure des deux côtés. " + M("x = \\ ?"), x, M(s + " - 2 \\cdot " + b + " = " + x) + " m.")],
+          traps: [TV(s - b, "La bordure est des <b>deux</b> côtés : on enlève " + M("2 \\cdot " + b) + " m."), TV(s, "C'est le côté du grand carré, bordure comprise."), TV(-s - 2 * b, "Une longueur est positive : on écarte cette solution.")] }); },
+    () => { const [lieu, h, ou] = pk([["d'un pont", 20, "l'eau"], ["d'un pont", 45, "l'eau"], ["du haut d'une falaise", 80, "la mer"], ["du haut d'une falaise", 125, "le sol"], ["du haut d'un barrage", 180, "le fond de la vallée"]]), t = Math.sqrt(h / 5);
+      return Qv("On lâche un caillou " + lieu + " de " + h + " m de haut. On néglige la résistance de l'air : après " + M("t") + " secondes, il a parcouru " + M("d = 5t^2") + " mètres. Au bout de combien de secondes atteint-il " + ou + " ?", t,
+        M("5t^2 = " + h) + ", donc " + M("t^2 = " + h / 5) + " et " + M("t = " + t) + " ou " + M("t = -" + t) + ". Un temps négatif (avant le lâcher) n'a pas de sens ici : " + M("t = " + t) + " s.",
+        { ctx: "chute", guide: [GS(M("5t^2 = " + h) + " : " + M("t^2 = \\ ?"), h / 5, M(h + " \\div 5 = " + h / 5) + "."), GS("Temps positif " + M("t") + " (s) ?", t, M("\\sqrt{" + h / 5 + "} = " + t) + " s ; " + M("-" + t) + " est écarté.")],
+          traps: [TV(h / 5, "C'est " + M("t^2") + " : prends la racine carrée."), TV(h / 10, "La distance n'est pas proportionnelle au temps : " + M("d = 5t^2") + "."), TV(-t, "Un temps négatif n'a pas de sens ici.")] }); },
+  );
+  PRQ2[2].push(
+    () => { const n = R.int(8, 28), N = n * (n - 1), [txt, qui, tot] = pk([["Dans une classe, chaque élève envoie une carte de vœux à chacun des autres", "élèves", "cartes ont été envoyées"], ["Dans un club de sport, chaque membre envoie un message de bonne année à chacun des autres", "membres", "messages ont été envoyés"], ["Dans un tournoi d'échecs, chaque joueur affronte deux fois chacun des autres (une fois avec les blancs, une fois avec les noirs)", "joueurs", "parties ont été jouées"]]);
+      return Qv(txt + ". En tout, " + N + " " + tot + ". Combien y a-t-il de " + qui + " ?", n,
+        "Avec " + M("n") + " " + qui + " : " + M("n(n - 1) = " + N) + ", soit " + M("n^2 - n - " + N + " = 0") + " ; " + M("\\Delta = " + thT(1 + 4 * N) + " = " + (2 * n - 1) + "^2") + ", " + M("n = " + n) + " ou " + M("n = " + (1 - n)) + " (négatif : refusé, on compte des personnes).",
+        { ctx: "cartes", guide: [GS("Chacun des " + M("n") + " " + qui + " en envoie (ou en joue) " + M("n - 1") + ". Équation " + M("n^2 - n - " + N + " = 0") + " : " + M("\\Delta = \\ ?"), 1 + 4 * N, M("1 + 4 \\cdot " + N + " = " + thT(1 + 4 * N)) + "."), GS("Solution positive " + M("n") + " ?", n, M("\\frac{1 + " + (2 * n - 1) + "}{2} = " + n) + " ; l'autre, " + M(1 - n) + ", est négative.")],
+          traps: [TV(1 - n, "On compte des personnes : la solution négative est écartée."), TV(Math.round(Math.sqrt(N)), "Chacun envoie " + M("n - 1") + " (pas " + M("n") + ") : " + M("n(n - 1) = " + N) + ".")] }); },
+    () => { const [obj, u, lo, hi] = pk([["Un terrain de jeu rectangulaire", "m", 10, 40], ["Une salle de classe rectangulaire", "m", 6, 12], ["Un panneau d'affichage rectangulaire", "cm", 40, 120]]); let l, Lg; do { l = R.int(lo, hi); Lg = R.int(lo, hi); } while (Lg <= l || Lg > 3 * l);
+      const A = l * Lg, s = l + Lg;
+      return Qv(obj + " a une aire de " + thP(A) + " " + u + "² et un périmètre de " + 2 * s + " " + u + ". Quelle est sa largeur (la plus petite dimension, en " + u + ") ?", l,
+        "Demi-périmètre : " + s + " " + u + ". Avec " + M("x") + " la largeur, la longueur vaut " + M(s + " - x") + " et " + M("x(" + s + " - x) = " + thT(A)) + ", soit " + M(T2(1, -s, A).replace(/\d{4,}/g, thT) + " = 0") + " : " + M("x = " + l) + " ou " + M("x = " + Lg) + ". Ici aucune solution n'est écartée : ce sont les deux dimensions du même rectangle. Largeur : " + l + " " + u + ", longueur : " + Lg + " " + u + ".",
+        { ctx: "aire-perimetre", guide: [GS("Longueur + largeur (demi-périmètre) ?", s, M(2 * s + " \\div 2 = " + s) + " " + u + "."), GS("Équation " + M(T2(1, -s, A).replace(/\d{4,}/g, thT) + " = 0") + " : " + M("\\Delta = \\ ?"), s * s - 4 * A, M(thT(s * s) + " - " + thT(4 * A) + " = " + thT(s * s - 4 * A)) + "."), GS("Largeur ?", l, M("\\frac{" + s + " - " + (Lg - l) + "}{2} = " + l) + " " + u + ".")],
+          traps: [TV(Lg, "C'est la longueur (la plus grande dimension)."), TV(s / 2, "Ce serait un carré ; ici les deux dimensions sont différentes."), TV(s, "C'est le demi-périmètre.")] }); },
+    () => { const n = R.int(5, 40), S = (n - 1) ** 2 + n * n + (n + 1) ** 2, x = n - 1, c = (S - 5) / 3;
+      return Qv("Trois carrés ont des côtés de longueurs entières consécutives (en cm). La somme de leurs aires vaut " + thP(S) + " cm². Quel est le côté du plus petit (en cm) ?", x,
+        "Avec " + M("x") + " le plus petit côté : " + M("x^2 + (x + 1)^2 + (x + 2)^2 = " + thT(S)) + ", soit " + M("3x^2 + 6x + 5 = " + thT(S)) + " et " + M("x^2 + 2x - " + thT(c) + " = 0") + " ; " + M("\\Delta = " + thT(4 + 4 * c) + " = " + 2 * n + "^2") + ", " + M("x = " + x) + " ou " + M("x = " + (-n - 1)) + " (négatif : refusé, une longueur est positive). Les côtés mesurent " + x + ", " + n + " et " + (n + 1) + " cm.",
+        { ctx: "trois-carres", guide: [GS("Développe et réduis " + M("x^2 + (x + 1)^2 + (x + 2)^2") + " : " + M("3x^2 + 6x + \\ ?"), 5, M("0 + 1 + 4 = 5") + "."), GS("Ramène à 0 et divise par 3 : " + M("x^2 + 2x - c = 0") + ". " + M("c = \\ ?"), c, M("\\frac{" + thT(S) + " - 5}{3} = " + thT(c)) + "."), GS("Solution positive ?", x, M("x = " + x) + " cm ; l'autre, " + M(-n - 1) + ", est négative.")],
+          traps: [TV(n, "C'est le côté du carré du milieu."), TV(n + 1, "C'est le côté du plus grand."), TV(-n - 1, "Une longueur est positive : on écarte cette solution.")] }); },
+  );
+  PRQ2[3].push(
+    () => { if (!CARS.length) return PRQ2[3][0](); const [n, k, d, T] = pk(CARS), [txt, qui] = pk([["Une classe loue un car pour une sortie", "élèves"], ["Un groupe d'amis loue un chalet pour un week-end", "personnes"], ["Une chorale loue une salle pour son concert", "choristes"]]);
+      return Qv(txt + " : " + thP(T) + " CHF, partagés à parts égales entre les participants. S'il y avait " + k + " participants de moins, chacun paierait " + d + " CHF de plus. Combien de " + qui + " participent ?", n,
+        "Avec " + M("n") + " participants, chacun paie " + M("\\frac{" + thT(T) + "}{n}") + " : " + M("\\frac{" + thT(T) + "}{n - " + k + "} - \\frac{" + thT(T) + "}{n} = " + d) + ". On multiplie par " + M("n(n - " + k + ")") + " : " + M(thT(T * k) + " = " + d + "n(n - " + k + ")") + ", soit " + M("n^2 - " + k + "n - " + thT((T * k) / d) + " = 0") + ", " + M("(n - " + n + ")(n + " + (n - k) + ") = 0") + " : " + M("n = " + n) + " (l'autre solution, " + M(k - n) + ", est négative : refusée). Contrôle : " + T / n + " CHF chacun, " + T / (n - k) + " CHF s'ils étaient " + (n - k) + ".",
+        { ctx: "car-prix", guide: [GS("Multiplie par " + M("n(n - " + k + ")") + " et divise par " + d + " : " + M("n^2 - " + k + "n - c = 0") + ". " + M("c = \\ ?"), (T * k) / d, M(thT(T) + " \\cdot " + k + " \\div " + d + " = " + thT((T * k) / d)) + "."), GS("Nombre de participants (solution positive) ?", n, M("n = " + n) + " ; l'autre, " + M(k - n) + ", est négative.")],
+          traps: [TV(n - k, "C'est le nombre de participants s'il y en avait " + k + " de moins."), TV(k - n, "On compte des personnes : la solution négative est écartée."), TV(T / n, "C'est le prix par personne (CHF).")] }); },
+    () => { const k = R.int(2, 8), x = k * (1 + Math.SQRT2), [obj, dex] = pk([["un jardin carré", "du jardin"], ["une place de jeux carrée", "de la place"], ["une parcelle carrée", "de la parcelle"]]), K = k === 1 ? "" : k;
+      const q0 = Qv("Si l'on allonge de " + k + " m le côté d'" + obj + ", son aire double. Quel est le côté " + dex + " (en m, au centième) ?", x,
+        M("(x + " + k + ")^2 = 2x^2") + ", soit " + M("x^2 - " + 2 * k + "x - " + k * k + " = 0") + " ; " + M("\\Delta = " + 8 * k * k) + " et " + M("x = " + k + " \\pm " + K + "\\sqrt{2}") + ". " + M("x = " + k + " + " + K + "\\sqrt{2} \\approx " + dec(+x.toFixed(2))) + " m ; l'autre solution, " + M(k + " - " + K + "\\sqrt{2} \\approx " + dec(+(k * (1 - Math.SQRT2)).toFixed(2))) + ", est négative : refusée.",
+        { ctx: "carre-double", guide: [GS("Développe " + M("(x + " + k + ")^2 = 2x^2") + " et ramène à " + M("x^2 + bx + c = 0") + ". " + M("c = \\ ?"), -k * k, M("x^2 - " + 2 * k + "x - " + k * k + " = 0") + "."), GS(M("\\Delta = \\ ?"), 8 * k * k, M(4 * k * k + " + " + 4 * k * k + " = " + 8 * k * k) + "."), GS("Solution positive (au centième) ?", x, M(k + " + " + K + "\\sqrt{2} \\approx " + dec(+x.toFixed(2))) + " m.", 0.01)],
+          traps: [TV(k * Math.SQRT2, "L'aire double, pas le côté : " + M("(x + " + k + ")^2 = 2x^2") + "."), TV(k * (Math.SQRT2 - 1), "Signe : " + M("x = \\frac{" + 2 * k + " \\pm \\sqrt{" + 8 * k * k + "}}{2}") + ".")] });
+      q0.spec.round = 0.01; return q0; },
+    () => { const [qui, h0, pr, vs] = pk([["Au lancer du poids, la boule quitte la main", 2, "elle", [6, 7, 8, 9]], ["Une balle de tennis est frappée vers le haut", 1, "elle", [8, 10, 12, 14]], ["Au volley, le ballon est frappé vers le haut", 2, "il", [5, 6, 7, 8]]]), v = pk(vs), D = v * v + 20 * h0, t = (v + Math.sqrt(D)) / 10, t2 = (v - Math.sqrt(D)) / 10;
+      const q0 = Qv(qui + " à " + h0 + " m du sol. Sa hauteur (en m) après " + M("t") + " secondes vaut " + M("h(t) = -5t^2 + " + v + "t + " + h0) + ". Au bout de combien de secondes touche-t-" + pr + " le sol (au centième) ?", t,
+        M("-5t^2 + " + v + "t + " + h0 + " = 0") + " ; " + M("\\Delta = " + v * v + " + " + 20 * h0 + " = " + D) + ", " + M("t = \\frac{-" + v + " \\pm \\sqrt{" + D + "}}{-10}") + " : " + M("t \\approx " + dec(+t.toFixed(2))) + " s ou " + M("t \\approx " + dec(+t2.toFixed(2))) + " s. Le temps négatif (avant le lancer) est écarté : " + M("t \\approx " + dec(+t.toFixed(2))) + " s.",
+        { ctx: "balle-formule", guide: [GS(M("\\Delta = b^2 - 4ac = \\ ?"), D, M(v + "^2 - 4 \\cdot (-5) \\cdot " + h0 + " = " + D) + "."), GS("Solution positive (au centième) ?", t, M("\\frac{-" + v + " - \\sqrt{" + D + "}}{-10} \\approx " + dec(+t.toFixed(2))) + " s.", 0.01)],
+          traps: [TV(v / 5, "C'est l'instant où " + (pr === "il" ? "il" : "elle") + " repasse à " + h0 + " m ; le sol est plus bas."), TV(t2, "Un temps négatif n'a pas de sens ici.")] });
+      q0.spec.round = 0.01; return q0; },
+  );
 
   // ===================== eq3 : degré 3 par factorisation =====================
   const EQ3 = {
@@ -909,4 +1075,69 @@
     bicarre: ["Résoudre une bicarrée simple", "Bicarrée avec valeurs de X négatives", "Bicarrée avec racines ou substitution"],
     eqirr: ["Résoudre √(…) = nombre", "Rejeter une solution parasite", "Isoler, élever au carré deux fois"],
   });
+})();
+// @paquet 11
+/* ===================== 29.11 (lot B) : Équations 2 de 11e — Jour J, techniques, compétences =====================
+   Mission « Équations 2 de 11e prêt pour le test » (test de la 11LS : 2e degré, factorisation, formule de Viète).
+   Calibré sur le PER (33-EQ6 : « par factorisation ou à l'aide de la formule de Viète ») et les MER 11e (FA316–FA333) :
+   pas encore de dossier d'exercices 11LS sur les équations. En Suisse romande, « formule de Viète » = formule de
+   résolution x = (−b ± √Δ) / 2a ; les relations somme / produit des solutions (−b/a, c/a) ne sont ni au PER ni aux
+   MER 11e : la forme « viete » d'eq2disc est écartée en 11e et remplacée par « autre-solution » (factorisation). */
+(function () {
+  if (typeof COMPS !== "undefined") Object.assign(COMPS, { /* niveaux = difficulté (techniques mélangées à chaque niveau) */
+    eq2: ["Utiliser le produit nul (cas directs)", "Produit nul : plusieurs facteurs, ramener à 0", "Ramener à un produit nul en plusieurs étapes"],
+    eq2fact: ["Résoudre en factorisant : cas directs", "Résoudre en factorisant : coefficients, choisir la méthode", "Résoudre en factorisant en plusieurs étapes"],
+    eq2disc: ["Discriminant et formule de Viète", "Formule avec a ≠ 1, Δ = 0, paramètre", "Formule : racines, paramètre, forme non ordonnée"],
+  });
+  /* Techniques (src/qcm.js : grille « Je sais… » et test complet du Jour J, une ligne par technique) : [libellé, ctx…]. */
+  if (typeof TECH !== "undefined") Object.assign(TECH, {
+    eq2: [
+      ["Résoudre une équation produit nul", ["deux-facteurs", "facteur-frac", "x-facteur", "a-moins-x"]],
+      ["Produit nul : carré, trois facteurs, facteur jamais nul", ["carre-nul1", "carre-nul", "trois-facteurs", "difference-carres", "facteur-positif", "trois-mix"]],
+      ["Ramener à 0 avant d'utiliser le produit nul", ["ramener-x", "erreur", "pas-zero", "simplifier-interdit", "carre-ramener"]],
+      ["Écrire une équation dont on connaît les solutions", ["construire1", "construire-eq", "construire"]],
+    ],
+    eq2fact: [
+      ["Résoudre x² = a (et (x + a)² = b)", ["direct", "direct-plus", "direct-frac", "carre-egal", "frac-coef"]],
+      ["Résoudre en mettant en évidence", ["evidence", "evidence-frac", "facteur-commun"]],
+      ["Résoudre avec une identité remarquable", ["diffcarres1", "carre-parfait", "carres-egaux", "carre-desordre"]],
+      ["Résoudre en factorisant un trinôme (somme et produit)", ["trinome-simple", "trinome", "ramener-zero", "facteur-num"]],
+      ["Choisir la méthode, trouver l'erreur", ["methode", "erreur"]],
+    ],
+    eq2disc: [
+      ["Calculer le discriminant, prévoir le nombre de solutions", ["delta", "nb-solutions", "delta-negatif"]],
+      ["Résoudre avec la formule de Viète", ["formule-entiers", "formule-a", "delta-nul"]],
+      ["Ramener à ax² + bx + c = 0, puis appliquer la formule", ["ramener1", "ramener", "developper"]],
+      ["Solutions avec des racines carrées (valeurs exactes)", ["racines", "racines-a"]],
+      ["Trouver un paramètre (une seule solution)", ["parametre-b", "parametre", "parametre-a"]],
+      ["Trouver l'autre solution d'une équation", ["autre-solution", "viete"]],
+    ],
+    probeq2: [
+      ["Mettre en équation un problème de nombres", ["nombres", "consecutifs", "somme-produit", "inverse", "pense-nombre", "cartes"]],
+      ["Mettre en équation un problème de longueurs et d'aires", ["rectangle", "carre-agrandi", "bordure", "cadre", "aire-perimetre", "trois-carres", "jardin", "boite", "carre-double"]],
+      ["Mettre en équation avec Pythagore", ["pythagore"]],
+      ["Mettre en équation un mouvement, une vitesse, un prix", ["chute", "balle", "velo", "car-prix", "balle-formule"]],
+    ],
+  });
+  /* 11e : la forme « viete » (relations somme / produit) est écartée ; à sa place, la même question par factorisation. */
+  globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
+  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"] });
+  if (typeof VARX !== "undefined") {
+    const xm = (r) => (r < 0 ? "x + " + -r : "x - " + r), Pn = (v) => (v < 0 ? "(" + v + ")" : String(v)), G3 = () => GEN.eq2disc(3);
+    const AUTRE = () => { let r1, r2; do { r1 = R.int(-9, 9); r2 = R.int(-9, 9); } while (!r1 || !r2 || r1 === r2 || r1 === -r2); const S = r1 + r2, Pp = r1 * r2;
+      const T = "x^2" + (S < 0 ? " + " + -S : " - " + S) + "x" + (Pp < 0 ? " - " + -Pp : " + " + Pp);
+      return { co: [11], ctx: "autre-solution", q: "L'équation " + M(T + " = 0") + " a la solution " + M("x = " + r1) + ". Factorise-la sous la forme " + M("(" + xm(r1) + ")(x - r)") + " pour trouver l'autre solution " + M("r") + ".",
+        spec: { kind: "value", value: r2 },
+        sol: "Le terme constant de " + M("(" + xm(r1) + ")(x - r)") + " est " + M(Pn(-r1) + " \\cdot (-r) = " + r1 + "r") + " : " + M(r1 + "r = " + Pp) + ", donc " + M("r = " + r2) + ". Contrôle : " + M("(" + xm(r1) + ")(" + xm(r2) + ") = " + T) + ".",
+        guide: [GS("Développe " + M("(" + xm(r1) + ")(x - r)") + " : le terme constant vaut " + M(r1 + "r") + ". Il doit valoir " + M(Pp) + " : " + M("r = \\ ?"), r2, M(r1 + "r = " + Pp) + ", " + M("r = " + r2) + ".")],
+        traps: [{ v: -r2, m: "Les solutions sont les nombres qui annulent les facteurs : " + M(xm(r2) + " = 0") + " donne " + M("x = " + r2) + "." }, { v: Pp, m: "C'est le produit des deux solutions : divise par " + M(r1) + "." }, { v: S, m: "C'est la somme des deux solutions." }].filter((t) => t.v !== r2) }; };
+    VARX.eq2disc = VARX.eq2disc || {};
+    VARX.eq2disc[3] = (VARX.eq2disc[3] || []).concat([AUTRE, G3, G3, G3, G3, G3]); /* 1 part sur 7, comme chaque forme du générateur (6 formes) */
+  }
+  /* Jour J : « 6. Équations » en deux sous-groupes cochables d'un geste (Équations 1 : 1er degré ; Équations 2 : 2e degré),
+     ordre du cours (MER : produit nul, factorisation, formule, problèmes). Le sous-groupe « Équations 1 » (eq1, eqfrac,
+     formule, probeq) est celui de l'agent du lot A : on n'ajoute ici que le nôtre, sans écraser l'autre. */
+  const S6 = ((globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C06"] = (globalThis.JJ_SUB["CO.11C06"] || []).filter((s) => s.label !== "Équations 2"));
+  S6.push({ label: "Équations 2", sub: "2e degré : produit nul, factoriser, formule, problèmes", ids: ["eq2", "eq2fact", "eq2disc", "probeq2"] });
+  S6.sort((a, b) => a.label.localeCompare(b.label));
 })();

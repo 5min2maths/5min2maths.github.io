@@ -133,10 +133,40 @@
         ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
       /* l'écran : deux sous-groupes « Tout cocher » ; cocher CL2 coche idrem, factor, demoalg et seulement eux */
       state.prep = null; state.notions.factor.status = "encours"; screenPrep();
-      const card = [...app.querySelectorAll(".card")].find((c) => /Calcul littéral/.test(c.textContent));
+      const card = [...app.querySelectorAll(".card")].filter((c) => /Calcul littéral 1/.test(c.textContent) && c.querySelector(".all-sub")).pop(); /* 29.11 (lot B) : la carte la plus intérieure (« 6. Équations » a aussi ses sous-groupes) */
       const bs = card ? [...card.querySelectorAll(".all-sub")] : [];
       ok(bs.length === 2, "écran Jour J : 2 boutons « Tout cocher » (" + bs.length + ")");
       if (bs[1]) { bs[1].click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "idrem,factor,demoalg", "Tout cocher CL2 : " + on.join()); }
+    }
+    /* 29.11 (lot B, « Équations 2 de 11e prêt pour le test ») : « 6. Équations », sous-groupe « Équations 2 » (2e degré).
+       (a) 33-EQ3 et 33-EQ6 ont leurs notions au chapitre ; (b) sous-groupe « Équations 2 » = eq2, eq2fact, eq2disc, probeq2,
+       dans l'ordre du cours ; (c) chaque technique (TECH) donne une question de 11e au test complet ; (d) chaque niveau de
+       chaque notion mélange au moins 3 techniques (niveaux = difficulté), avec au moins 4 formes ; (e) « viete » (relations
+       somme / produit, hors PER et MER 11e) jamais servie en 11e ; (f) l'écran : « Tout cocher » d'Équations 2 coche ces
+       4 notions et elles seules. */
+    {
+      fresh(P(11)); const E2 = ["eq2", "eq2fact", "eq2disc", "probeq2"];
+      const ch6 = Engine.catalog(state.profile).filter((c) => c.current && c.theme === "CO.11C06").map((c) => c.id), q = REF_CO.q;
+      for (const code of ["33-EQ3", "33-EQ6"]) ok((q[code] || []).some((s) => ch6.includes(s.split("@")[0])), "Équations 11e : " + code + " sans notion au chapitre");
+      const S = ((typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C06"]) || []).find((s) => s.label === "Équations 2");
+      ok(S && S.ids.join() === E2.join(), "Équations 11e : sous-groupe « Équations 2 » = " + E2.join(" ") + " (" + (S ? S.ids.join(" ") : "absent") + ")");
+      ok(E2.every((id) => ch6.includes(id)), "Équations 11e : notions d'Équations 2 au chapitre 6 (" + ch6.join(" ") + ")");
+      const miss = [];
+      for (const id of E2) for (const r of jjRows(id)) { const qq = jjBuild(r, [2, 3, 1]); if (!qq) miss.push(r.cid); else if (qq.ctx === "viete") miss.push(r.cid + " (viete en 11e)"); }
+      ok(!miss.length, "Équations 2 11e : techniques sans question de 11e : " + miss.join(", "));
+      for (const id of E2) { const T = TECH[id]; ok(T && T.length >= 4, id + " : techniques (TECH) manquantes");
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
+          for (let s = 1; s <= 150; s++) { const qq = Engine.make(state, id, d, s); if (Engine.horsCO(state, id, qq)) continue; const k = T ? T.findIndex((x) => x[1].includes(qq.ctx)) : -1; if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); }
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); } }
+      for (let s = 1; s <= 300; s++) { const qq = Engine.make(state, "eq2disc", 3); if (qq.ctx === "viete") { ok(false, "eq2disc 3 : forme viete servie en 11e (" + qq.code + ")"); break; } }
+      out.push("Équations 2 : " + E2.map((id) => id + " " + TECH[id].length).join(", ") + " techniques");
+      state.prep = null; for (const id of E2) state.notions[id].status = "encours"; screenPrep();
+      const card = [...app.querySelectorAll(".card")].filter((c) => /Équations 2/.test(c.textContent) && c.querySelector(".all-sub")).pop();
+      const sub = card ? [...card.querySelectorAll(".prep-sub")].find((x) => /Équations 2/.test(x.textContent)) : null, bt = sub && sub.querySelector(".all-sub");
+      ok(!!bt, "écran Jour J : sous-groupe « Équations 2 » avec « Tout cocher »");
+      if (bt) { card.querySelectorAll(".check input").forEach((x) => (x.checked = false)); bt.click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === E2.join(), "Tout cocher Équations 2 : " + on.join()); }
     }
     /* Profils inchangés : Collège = REF_MATU (98 en 1re), MP = compétences par notion, France = REF_FR (53 en 3e). */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });

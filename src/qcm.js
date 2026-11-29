@@ -92,7 +92,10 @@ const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsW
 // jamais hors programme de la classe (horsCO), jamais un problème à parties. null si rien ne convient.
 function jjBuild(row, pref) {
   const lvs = row.lv ? [row.lv] : pref || [1, 2, 3];
-  for (const d of lvs) for (let t = 0; t < (row.lv ? 8 : 40); t++) {
+  /* 29.11 (lot B) : 40 essais aussi pour une ligne à niveau fixe ; avec 8, valnum 2, pyth 1, pythfig 2 (11e) restaient sans
+     question 3 à 4 fois sur 100 (formes de 10e, hors programme en 11e, tirées plus d'une fois sur deux) : une ligne manquait
+     au test complet et tests/ref_co.html échouait au hasard. */
+  for (const d of lvs) for (let t = 0; t < 40; t++) {
     let q; try { q = Engine.build(row.id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, row.id, q); } catch (e) { continue; }
     if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, row.id, q))) continue;
     if (row.ctx && !ctxIn(row.ctx, q.ctx)) continue;
