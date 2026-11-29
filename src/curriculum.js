@@ -9,6 +9,11 @@ const APP_TAGLINE = "Deviens une pépite en maths";
    d'ouverture et écran d'entrée ; APP_TAGLINE reste le slogan officiel (réglages, parents, présentations, PDF). */
 const APP_TAGLINE_FUN = "Deviens carrément une pépite en maths";
 const APP_SHORT = "Pépite²";
+/* 29.11 (décision de l'enseignant, commentaire 2026-11-29T06:49:34.403Z : « on collectionne plusieurs pépites par jour,
+   la séance ne peut pas s'appeler Ma pépite du jour ») : libellé de la séance quotidienne, SEUL endroit où il est écrit
+   (grand bouton de l'accueil, titre pendant la séance, visite guidée, présentations, parents). TU = forme « Ta … ». */
+const SEANCE_LABEL = "Ma récolte du jour";
+const SEANCE_LABEL_TU = "Ta récolte du jour";
 const APP_TITLE = "Pépite² · Deviens une pépite en maths";
 /* Slogan pour un titre : le mot « pépite » surligné (accueil, présentation). */
 const APP_TAGLINE_HTML = APP_TAGLINE.replace("pépite", '<span class="mark">pépite</span>');

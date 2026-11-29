@@ -47,6 +47,8 @@ addEventListener("load", () => setTimeout(() => {
     ypSync(); state.yp.pts = 1700; state.streak = { count: 4, best: 5, last: day() }; screenHome();
   } else if (A === "grades") {
     ypSync(); state.yp.pts = 1700; screenGrades();
+  } else if (A === "splash") { /* 29.11 : écran d'ouverture (app installée), ralenti */
+    screenHome(); const st0 = window.setTimeout; window.setTimeout = () => 0; showSplash(); window.setTimeout = st0; /* la fermeture programmée n'a pas lieu pendant la capture */
   } else if (A === "shine") {
     const q = pickQ(); sessQ(q.id, 1, 3); renderQuestion(q, { eyebrow: "À polir · 2 sur 3", onDone: () => 0, onNext: () => {} });
     for (const a of document.getAnimations()) a.finish();
