@@ -52,8 +52,8 @@ if (!FRAME) {
     else if (C === "tuto2b") { screenTuto(() => 0); next(1); type("3,45*11"); $("tmore").click(); type("10/16"); }
     else if (C === "tuto2c") { screenTuto(() => 0); next(1); type("3,45*11"); $("tmore").click(); type("0,625"); }
     else if (C === "tuto2d") { screenTuto(() => 0); next(1); type("3,45*11"); $("tmore").click(); type("5/8"); }
-    else if (C === "tuto3") { screenTuto(() => 0); next(2); type("y=3x+5"); }
-    else if (C === "tuto4") { screenTuto(() => 0); next(3); $("scrbtn").click(); }
+    else if (C === "tuto3") { screenTuto(() => 0); type("√36"); $("tmore").click(); type("x^2+6x+9"); $("tmore").click(); type("y=3x+5"); }
+    else if (C === "tuto4") { screenTuto(() => 0); next(2); $("scrbtn").click(); }
     else if (C === "splash") { /* 29.11 : écran d'ouverture (zoom de la pépite), figé à t ms (#t=…) dans un cadre à la vraie taille */
       screenHome(); const st0 = window.setTimeout; window.setTimeout = () => 0; showSplash(); window.setTimeout = st0;
       requestAnimationFrame(() => document.getAnimations().forEach((a) => { try { a.pause(); a.currentTime = +(P.get("t") || 0); } catch (e) {} }));

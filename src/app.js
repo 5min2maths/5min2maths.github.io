@@ -545,7 +545,7 @@ function startPlacement() {
 /* 29.11 (3 commentaires de l'auteur, 28.11 : « activité d'introduction où on manipule le pavé : tape √36, x² + 6x + 9,
    y = 3x + 5 » ; « certaines questions se résolvent en tapant un calcul, d'autres n'attendent qu'une valeur, irréductible si
    fraction » ; « présenter la zone brouillon : certaines questions se font de tête, d'autres demandent papier-crayon »).
-   Décision (proposition, en attente de validation sur captures) : 4 cartes courtes (≈ 20 s chacune), au premier lancement
+   Décision de l'enseignant (29.11) : 3 cartes courtes (pavé : √36, x² + 6x + 9, y = 3x + 5 ; calcul ou valeur seule ; tête ou papier) (≈ 20 s chacune), au premier lancement
    AVANT le positionnement, toujours passables (« Passer » en haut, « Suivant » sans obligation), rejouables depuis
    Réglages (« 🧭 Prendre en main »). Vrai pavé (keypadHtml, bindKeypad), vraie saisie (checkAnswer) et vrai brouillon
    (scratchHtml). Vu une fois par appareil (UI.tuto, réglages m2m-ui), jamais pendant une séance. */
@@ -556,12 +556,11 @@ const tutoCards = () => {
   return [
     { t: "Le pavé de l'app", intro: "Tu réponds avec le pavé de l'app, comme sur une calculatrice. Essaie :", tasks: [
       { q: "Tape <b>√36</b> : touche √, puis 3 et 6.", spec: { kind: "value", value: 6 }, need: /√|sqrt/i, needMsg: "Bonne valeur ! Mais ici, on essaie la touche √ : tape √36.", ok: "✓ L'app comprend : \\(\\sqrt{36} = 6\\)." },
-      { q: "Tape <b>x² + 6x + 9</b> : touche x, puis ^ (puissance) et 2, puis + 6x + 9.", spec: { kind: "expr", expr: "x^2+6*x+9" }, need: /\^|²/, needMsg: "Utilise la touche ^ pour le carré : x ^ 2.", ok: "✓ Sous le champ, l'aperçu montre ce que l'app a compris : vérifie-le avant de valider." }] },
+      { q: "Tape <b>x² + 6x + 9</b> : touche x, puis ^ (puissance) et 2, puis + 6x + 9.", spec: { kind: "expr", expr: "x^2+6*x+9" }, need: /\^|²/, needMsg: "Utilise la touche ^ pour le carré : x ^ 2.", ok: "✓ Sous le champ, l'aperçu montre ce que l'app a compris : vérifie-le avant de valider." },
+      { q: "Tape l'équation de la droite <b>y = 3x + 5</b>.", spec: { kind: "expr", expr: "3*x+5" }, need: /=/, soft: 1, needMsg: "C'est juste ! Tu peux aussi taper « y = » devant (touches y et =).", ok: "✓ « y = 3x + 5 » ou « 3x + 5 » : les deux sont acceptés. Pas besoin du signe × entre 3 et x." }] },
     { t: "Calcul ou valeur seule ?", intro: "Deux sortes de questions. Le pavé te dit laquelle.", tasks: [
       { tag: "🧮 Ici, tu peux taper le calcul", q: `11 cahiers à 3,45 ${cur} pièce : tape le calcul \\(3{,}45 \\cdot 11\\).`, spec: { kind: "value", value: 37.95 }, need: /[*·×]/, soft: 1, needMsg: "C'est le bon prix ! Ici, tu peux aussi taper le calcul lui-même : 3,45 × 11.", ok: "✓ L'app a fait le calcul : 37,95. <b>Pavé avec ( ), × et ^</b> : le calcul tapé est accepté." },
       { tag: "🎯 Ici, on veut la valeur seule", q: "Écris \\(\\dfrac{10}{16}\\) sous forme de fraction irréductible.", spec: { kind: "value", value: 0.625, final: true, frac: true }, ok: "✓ \\(\\dfrac{5}{8}\\) : la valeur seule, et une fraction irréductible. <b>Pavé avec seulement des chiffres et « / »</b> : on attend le résultat, pas le calcul." }] },
-    { t: "Expressions et équations", intro: "Quand la réponse contient une lettre, le pavé affiche x, y et « = ».", tasks: [
-      { q: "Tape l'équation de la droite <b>y = 3x + 5</b>.", spec: { kind: "expr", expr: "3*x+5" }, need: /=/, soft: 1, needMsg: "C'est juste ! Tu peux aussi taper « y = » devant (touches y et =).", ok: "✓ « y = 3x + 5 » ou « 3x + 5 » : les deux sont acceptés. Pas besoin du signe × entre 3 et x." }] },
     { t: "De tête ou sur papier ?", intro: "Certaines questions se font de tête, d'autres demandent une feuille et un crayon <b>à côté de l'app</b>.", tasks: [] },
   ];
 };

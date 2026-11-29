@@ -224,22 +224,22 @@ Lot.section("prise_en_main", { html: `<div id="app"></div><pre id="out"></pre>` 
 const fails=[],okN=[0],ok=(c,m)=>{okN[0]++;if(!c)fails.push(m)};window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
 try{
 delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);save();
-startPlacement(); ok(/Prise en main · 1 sur 4/i.test(app.textContent)&&!!document.getElementById("kp")&&!!document.getElementById("tskip"),"1 prise en main avant le positionnement, pavé et « Passer »");
+startPlacement(); ok(/Prise en main · 1 sur 3/i.test(app.textContent)&&!!document.getElementById("kp")&&!!document.getElementById("tskip"),"1 prise en main avant le positionnement, pavé et « Passer »");
 const $=(x)=>document.getElementById(x), type=(v)=>{$("tans").value=v;$("tok").click();};
 type("6"); ok(!!$("tans")&&!$("tans").disabled&&/touche √/.test($("tfb").textContent),"2 « 6 » : on demande la touche √");
 type("√36"); ok($("tans").disabled&&!!$("tmore"),"3 √36 accepté, tâche suivante proposée");
-$("tmore").click(); type("x^2+6x+9"); ok($("tans").disabled&&$("tnext").className==="btn-primary","4 x^2+6x+9 accepté, Suivant devient principal");
+$("tmore").click(); type("x^2+6x+9"); ok($("tans").disabled&&!!$("tmore"),"4 x^2+6x+9 accepté");
+$("tmore").click(); type("y=3x+5"); ok($("tans").disabled&&$("tnext").className==="btn-primary","4b y=3x+5 accepté (même carte, 29.11 : 3 cartes), Suivant devient principal");
 $("tnext").click(); type("3,45*11"); ok($("tans").disabled,"5 calcul tapé accepté (3,45*11)");
 $("tmore").click(); ok(document.querySelector("#kp.k-num")&&!document.querySelector('#kp [data-k="*"]'),"6 valeur seule : pavé à chiffres, sans ×");
 type("10/16"); ok(!$("tans").disabled&&/irréductible/.test($("tfb").textContent),"7 10/16 refusé (à simplifier)");
 type("0,625"); ok(!$("tans").disabled&&/fraction irréductible/.test($("tfb").textContent),"8 0,625 refusé (fraction demandée)");
 type("5/8"); ok($("tans").disabled,"9 5/8 accepté");
-$("tnext").click(); type("y=3x+5"); ok($("tans").disabled,"10 y=3x+5 accepté");
 $("tnext").click(); ok(!!$("scrbtn")&&/De tête/.test(app.textContent),"11 carte brouillon");
 $("tnext").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"12 fin : positionnement, prise en main notée vue");
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); ok(/question 1 sur/.test(app.textContent),"13 vue une fois : plus de prise en main");
 delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); $("tskip").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"14 « Passer » : positionnement direct");
-screenSettings(); $("tuto").click(); ok(/Prise en main · 1 sur 4/i.test(app.textContent),"15 rejouable depuis les Réglages"); $("tskip").click(); ok(!!$("tuto"),"16 « Passer » ramène aux Réglages");
+screenSettings(); $("tuto").click(); ok(/Prise en main · 1 sur 3/i.test(app.textContent),"15 rejouable depuis les Réglages"); $("tskip").click(); ok(!!$("tuto"),"16 « Passer » ramène aux Réglages");
 }catch(e){fails.push("EXC "+e.stack)}
 document.getElementById("out").textContent=fails.length?"ÉCHEC\n"+fails.join("\n"):"OK ("+okN[0]+" contrôles)";
 });
