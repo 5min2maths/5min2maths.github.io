@@ -527,7 +527,7 @@ function startPlacement() {
       eyebrow: "Étape 2 sur 2 · question " + (i + 1) + " sur " + plan.length + (plan.length - i > 1 ? " · encore " + (plan.length - i - 1) + " après celle-ci · environ " + (plan.length - i) + " min" /* 26.11 : une minute par question (mesuré : 4 à 5 min pour 5) */ : " · la dernière !") + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / plan.length) * 100)}%"></i></span>`, single: true, track: "positionnement",
       /* 26.11 (revue p4, n° 5) : les ratés du positionnement ne vont plus au carnet (l'écran de fin dit « ces questions
          servaient à te situer, pas à te noter » ; le carnet de l'élève très faible ne faisait que grossir). Avant : 24.11. */
-      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
+      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
       onNext: () => { i++; next(); },
       onNotYet: () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra plus tard."); i++; next(); },
     });
@@ -1280,7 +1280,7 @@ function screenComps() {
      screenCompsRef) ; sans ce fichier, le CO retombe ici sur les compétences par notion, comme les autres profils. */
   Badges.check(state); state.badgesNew = []; save();
   h(`${brand}${backTop()}<h2>Mes <span class="mark">compétences</span></h2>
-  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses."}</p>
+  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." /* 29.11 (commentaire de l'auteur) : règle de la note 6 (compSix) */}</p>
   <div class="card flat"><div class="spread"><span>${classTag(state.profile) || "Cette année" /* 26.11 soir : la classe, comme les autres profils (MP : « Cette année ») */}</span><b>${st.tested} / ${st.total} ${isFR() ? "positionnées" : "notées"}${avgTxt(st.avg)}</b></div></div>
   ${block(cur)}
   ${old.length ? `<details class="olds"><summary>Années précédentes (${compStats(old.map((c) => c.id)).tested} ${isFR() ? "positionnées" : "notées"})</summary>${block(old)}</details>` : ""}
@@ -1651,7 +1651,7 @@ function nowSample(ch) {
    l'élève d'abord (placeOf), celles des années précédentes seulement s'il en manque. Même règle au Collège et en MP. */
 const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade); };
 function nowPickIds(ch) {
-  const open = ch.ids.filter((id) => { const n = state.notions[id]; return !(n && n.m >= 0.75 && n.ok >= 3); });
+  const open = ch.ids.filter((id) => !Engine.mastered(state.notions[id])); /* 29.11 : même règle de maîtrise partout */
   const L = open.length ? open : ch.ids, pick = new Set([...L.filter(nowOwn), ...L.filter((id) => !nowOwn(id))].slice(0, 5));
   return ch.ids.filter((id) => pick.has(id));
 }
@@ -2058,14 +2058,15 @@ function themeMapCard() {
   }
   const keys = co ? Object.keys(FREE_THEMES).filter((k) => by[k]) : [...Engine.themeOrder(order.filter((k) => k !== "_old").map((theme) => ({ theme })), p), ...(by._old ? ["_old"] : [])];
   const title = (k) => (co ? FREE_THEMES[k] : k === "_old" ? "Années précédentes" : Engine.themeLabel(k, p));
-  const col = (s) => (!s.seen ? "var(--line)" : s.m >= 0.7 ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
+  /* 29.11 (commentaire de l'auteur, page-mon-tresor : « maîtrise juste après une bonne réponse, trop rapide ») : Engine.mastered */
+  const col = (s) => (!s.seen ? "var(--line)" : Engine.mastered(s) ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
   /* 24.11 (demande de l'auteur) : sur téléphone, title ne s'affiche pas ; un toucher sur la case montre la notion sous la rangée. */
-  const etat = (s) => (!s.seen ? "pas encore essayée" : s.m >= 0.7 ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
-  const rows = keys.map((k) => { const L = by[k], done = L.filter(([, s]) => s.seen && s.m >= 0.7).length;
+  const etat = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+  const rows = keys.map((k) => { const L = by[k], done = L.filter(([, s]) => Engine.mastered(s)).length;
     return `<div style="margin:8px 0"><div class="spread small"><b>${esc(title(k))}</b><span class="muted">${done} / ${L.length} maîtrisées</span></div>
       <div class="pm-row">${L.map(([n, s]) => `<button type="button" class="pm-sq" title="${esc(n.label)}" aria-label="${esc(n.label)} : ${etat(s)}" data-i="${esc(n.label)} — ${etat(s)}" style="background:${col(s)}"></button>`).join("")}</div><div class="pm-info small" hidden></div></div>`; }).join("");
   return `<div class="card stack pmap-card"><div class="eyebrow">Ma carte de progression</div>${rows}
-    <p class="small muted">Vert : maîtrisé · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
+    <p class="small muted">Vert : maîtrisé (3 réussites du premier coup, sur 2 jours au moins) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
 }
 function startSession() {
   const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
@@ -2254,7 +2255,7 @@ function nextQuestion(redo) {
       if (back || yp) toast("🪜 Tu as reconstruit la solution" + (yp ? " : +1 pépite" : "") + "." /* 28.11 : « point de l'année » → pépite */);
     },
     onDone: (res) => {
-      const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial);
+      const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial, q); /* 29.11 : q = forme de la question (règle de maîtrise) */
       // Carnet d'erreurs (20.11) : séance « carnet » → progression ; ailleurs, une question ratée y entre.
       if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); } /* 28.11 : messages du carnet d'erreurs → « À polir » */
       else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans)) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");

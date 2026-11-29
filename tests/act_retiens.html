@@ -28,6 +28,17 @@ for(const id of Object.keys(ACTIVE)){ const A=ACTIVE[id],L=LESSONS[id]; if(!L) c
     if(!rt.includes(plain(E.regle))||!tt.includes(plain(E.piege))||s3.querySelectorAll(".ex-list > div").length!==E.exemple.length||/undefined|NaN/.test(s3.innerHTML)){bad++;log.push(id+" : ÉCHEC Retiens propre non affiché ["+plain(E.regle)+"] dans ["+rt.slice(0,60)+"] / ["+plain(E.piege)+"] dans ["+tt.slice(0,60)+"]");}
   }catch(e){bad++;log.push(id+" : EXC "+e.message);}
 }
+/* 29.11 (commentaire de l'auteur, lecon-derivth : « Piège · n'est pas toujours le milieu de l'intervalle (ici 5, mais ) » : les
+   formules manquaient seulement dans la copie du commentaire, mais une valeur vide passerait inaperçue) : tous les textes
+   des leçons actives (ACTIVE) et des leçons (LESSONS) : pas de formule vide, de « ( ) », de « mais ) » ou « ici , »,
+   d'espace avant « , . ) », ni de undefined / NaN. */
+{ let nv=0; const seen=new Set();
+  const walk=(o,path)=>{ if(o==null) return; if(typeof o==="string"){ nv++; const F=o.replace(/\\\(([\s\S]*?)\\\)/g,(m,x)=>x.trim()?"‹F›":"‹VIDE›"), P=F.replace(/<\/?[a-z][^>]*>/gi," "), pb=[];
+      if(/‹VIDE›/.test(F)) pb.push("formule vide"); if(/\bundefined\b|\bNaN\b|\[object/.test(o)) pb.push("undefined/NaN"); if(/\(\s*\)/.test(P)) pb.push("( ) vide");
+      if(/[^\s]\s+[,.)](?![.\d])/.test(P)) pb.push("espace avant , . )"); if(/\b(?:mais|ici|soit|donc|vaut)\s*[,.;)]/.test(P)) pb.push("valeur manquante");
+      if(pb.length){bad++;log.push(path+" : ÉCHEC "+pb.join(", ")+" ⟶ "+P.slice(0,120));} return; }
+    if(typeof o!=="object"||seen.has(o)) return; seen.add(o); for(const k of Object.keys(o)) walk(o[k],path+"."+k); };
+  walk(ACTIVE,"ACTIVE"); walk(LESSONS,"LESSONS"); log.push("textes des leçons contrôlés (valeurs vides) : "+nv); }
 log.unshift((bad?"ÉCHEC ":"OK ")+n+" leçons actives, dont "+own+" avec un Retiens propre ; "+bad+" écart(s)");
 document.getElementById("log").hidden=false;document.getElementById("log").textContent=log.join("\n");
 </script>

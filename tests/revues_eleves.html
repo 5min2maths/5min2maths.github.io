@@ -266,7 +266,15 @@ try {
 
   /* ---- 3. note 6 et badges ---- */
   ok(compNote({ r: [1, 1, 1], n: 3 }) === 5, "3 réponses de niveau 1 : note " + compNote({ r: [1, 1, 1], n: 3 }));
-  ok(compNote({ r: [1, 1, 1], n: 3, hi: true }) === 6 && compNote({ r: [1, 1, 1, 1, 1], n: 5 }) === 6, "note 6 refusée avec preuves");
+  /* 29.11 (commentaire de l'auteur, page-mes-competences) : la note 6 demande 3 réussites du premier coup sur 2 jours, une au
+     niveau 2 ou plus, 2 formes, pas d'échec dans les 3 dernières (compSix) ; ancien savoir-faire sans journal : 6 réponses */
+  const E6 = [["2026-11-20", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 2, 1, "a"]];
+  ok(compNote({ r: [1, 1, 1], n: 3, e: E6 }) === 6 && compNote({ r: [1, 1, 1, 1, 1, 1], n: 6, hi: true }) === 6, "note 6 refusée avec preuves");
+  ok(compNote({ r: [1, 1, 1], n: 3, hi: true }) === 5 && compNote({ r: [1, 1, 1], n: 3, e: E6.map((x) => [x[0], x[1], x[2], "a"]) }) === 5
+    && compNote({ r: [1, 1, 1], n: 3, e: E6.map((x) => ["2026-11-21", x[1], x[2], x[3]]) }) === 5 && compNote({ r: [1, 1, 1], n: 3, e: E6.map((x) => [x[0], 1, x[2], x[3]]) }) === 5,
+    "note 6 sans preuves (un seul jour, une seule forme, niveau 1 seul, ancien journal court)");
+  { fresh({ system: "CH", grade: 14, track: "college" }); for (let k = 0; k < 3; k++) { const q = Engine.make(state, "combi", 3); Engine.recordComp(state, "combi", 3, 1, "f" + k); }
+    ok(compNote(state.comps[compOf("combi", 3)]) === 5, "combi : 3 réussites le même jour → 5, pas 6 (" + compNote(state.comps[compOf("combi", 3)]) + ")"); }
   fresh({ system: "CH", grade: 15, track: "mp" }); state.badges = {};
   for (let k = 0; k < 3; k++) Engine.recordComp(state, "coordmp", 1, 1);
   ok(!state.badges.expert, "badge Expert après 3 questions de niveau 1");

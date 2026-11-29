@@ -22,12 +22,21 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 ## À montrer à l'enseignant (non fusionné)
 
 - **Commentaires d'interface du 28–29.11** (`/app`, branche `agent/app`, rapport `archive/app_commentaires_29-11.md`,
-  captures `~/Projets/5min2maths-wt/app/tests/_shots/app/commentaires/`) : **« Prise en main »** (4 cartes ≈ 20 s, passable,
+  captures `~/Projets/5min2maths-wt/app/tests/_shots/app/commentaires/`) : **« Prise en main »** (3 cartes (décision 29.11) ≈ 20 s, passable,
   avant le positionnement, une fois par appareil, rejouable dans Réglages : pavé √36 / x² + 6x + 9, calcul tapé vs valeur
-  seule 10/16, y = 3x + 5, de tête / papier-crayon + brouillon) — À VALIDER (placement avant le positionnement ?) ;
+  seule 10/16, y = 3x + 5, de tête / papier-crayon + brouillon) — avant le positionnement (validé 29.11), fusionné ;
   séance renommée **« Ma récolte du jour »** (constante SEANCE_LABEL ; PDF de présentation à recompiler) ; curieux :
   formules du retour composées + encart « Énoncé » ; écran d'ouverture ralenti, la pépite grossit de 172 px à 60 % de la largeur (4,5 s) ; pépite qui s'envole plus visible
   (1,1 s, halo) ; brouillon plus grand sur tablette / ordinateur ; sortie « ← Accueil » dès la 1re question (et leçons de séance).
+- **Commentaires de l'auteur du 28–29.11** (`/contenu`, branche `agent/contenu`, rapport `archive/contenu_commentaires_29-11.md`) :
+  (1) **maîtrise** : une notion n'est maîtrisée qu'avec 3 réussites du premier coup, sur 2 jours au moins, dont une au
+  niveau ≥ 2, sans échec dans les 3 dernières (`Engine.mastered`, partout : carte, Ma semaine, badges, chapitre en classe) ;
+  note 6 : en plus 2 formes différentes (`compSix`) ; profils existants : maîtrisée sur ≥ 3 réussites = gardée jusqu'au
+  prochain échec, sinon « en route ». Effet simulé (56 j) : 11e fort 33 → 13 notions vertes, moyen 14 → 7, faible 9 → 2.
+  (2) **pas de questions jumelles** dans une séance (même ctx ou même énoncé à nombres près, d'un niveau à l'autre ;
+  combi-3-tza après combi 2 « poignées de main ») ; (3) derivth : piège reformulé (rien ne manquait), contrôle des valeurs
+  vides dans toutes les leçons (aucune trouvée). Captures de la carte de progression à faire avant validation.
+
 - **Mine « Creuser encore »** (`/app mine`, branche `agent/app3`, commit e65c492, rapport dans la branche :
   `tools/archive/app_mine_28-11.md`) : captures `~/Projets/5min2maths-wt/app3/tests/_shots/app/mine/voir_mine.html`.
   Questions : (1) titre des lignes = début de l'énoncé ou chapitre seul ? (2) garder « ⛏️ Encore un ? » au bilan ?
@@ -164,6 +173,10 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   « Équations » et un de 9e « Calcul littéral » imprimés et relus.
 
 ## À décider
+
+- **Maîtrise (29.11)** : règle « 3 réussites / 2 jours / niveau ≥ 2 / pas d'échec dans les 3 dernières » gardée telle quelle ?
+  Les élèves faibles simulés n'ont presque plus de notion verte en 4 semaines (0,3 à 2) : afficher « 2 réussites sur 3 »
+  (`Engine.masteryGap` prêt), ou 2 réussites, ou « pas d'échec » sur les 2 dernières ?
 
 - **10e ch. 8 (28.11)** : réciproque exclue (plan) alors que les MER 10e la travaillent (GM53–GM61) : d'accord ? ; formes de 11e
   gardées en 10e : distance dans un repère, carré inscrit dans un cercle, triangle rectangle isocèle (x² = 8) ?

@@ -18,8 +18,10 @@ const Badges = {
   },
   // Notes des compétences.
   notes(state) { return Object.values(state.comps || {}).map(compNote).filter((n) => n !== null); },
-  // Notion maîtrisée : toutes ses compétences notées 5 ou plus.
-  notionProgress(state, id) { const cs = compsOf(id); return [cs.filter((c) => (compNote((state.comps || {})[c.cid]) ?? 0) >= 5).length, cs.length]; },
+  // Notion maîtrisée : toutes ses compétences notées 5 ou plus, et la notion maîtrisée (29.11 : Engine.mastered, plusieurs
+  // réussites sur plusieurs jours) ; sinon la progression s'arrête juste avant le dernier pas.
+  notionProgress(state, id) { const cs = compsOf(id), k = cs.filter((c) => (compNote((state.comps || {})[c.cid]) ?? 0) >= 5).length;
+    return [k === cs.length && !Engine.mastered((state.notions || {})[id]) ? Math.max(0, k - 1) : k, cs.length]; },
   // Notions ouvertes de l'année (vues ou en cours) d'un thème.
   openOf(state, th) {
     return Engine.catalog(state.profile).filter((c) => c.current && c.theme === th && state.notions[c.id] && ["vu", "encours"].includes(state.notions[c.id].status)).map((c) => c.id);

@@ -65,15 +65,19 @@
       state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state);
       const elo0 = state.elo.r, A = elo0 + pr.gap, skill = {}, lastSeen = {};
       const sk = (id) => (skill[id] === undefined ? (skill[id] = A + (rnd() - 0.5) * 160) : skill[id]);
+      const MK = {}, track = (id, dd) => { const k = (MK[id] = MK[id] || { n: 0, d0: dd, old: null, neu: null }), x = state.notions[id]; k.n++;
+        if (k.old === null && x.seen > 0 && x.m >= 0.7) k.old = [k.n, dd - k.d0]; if (k.neu === null && Engine.mastered && Engine.mastered(x)) k.neu = [k.n, dd - k.d0]; };
       const R = { q: 0, ok1: 0, lvSum: 0, pSum: 0, sessions: 0, lessons: 0, frustr: 0, decour: 0, endFail: 0, startFail: 0, abandons: 0, old: 0, secs: [], dElo: [],
         eloNeg: 0, low: 0, prev: 0, fixed: 0, redo: 0, prim: 0, primOk: 0, primSess: 0, lastWk: [0, 0], err: [], placeQ: 0, placeSec: 0, placeElo: 0, eased: 0, remed: 0, maxDecourRun: 0 };
       /* positionnement (jour 0) : 5 questions de niveau 2, arrêt après 3 ratés */
       { const plan = Engine.placementPlan(state); let miss = 0, okN = 0; const e0 = state.elo.r, pd0 = V.has("place1") ? 1 : Math.min(2, difficultyCap(state.profile));
         for (const [pi, id] of plan.entries()) { if (miss >= 3) break; const pd = Engine.placementLevel && !V.has("place2") && !V.has("place1") ? Engine.placementLevel(state, pi) : pd0; let q; try { q = Engine.make(state, id, pd); } catch (e) { R.err.push("place " + id); continue; }
           const p = P(sk(id), itemRating(state.profile, id, q.d || 2)), dk = rnd() < pr.dk, ok = !dk && rnd() < p;
-          Engine.placementResult(state, id, ok ? true : dk ? null : false, q.d || pd); if (!ok) miss++; else okN++; if (R.placeQ === 0) R.place1st = ok ? 1 : 0; R.placeQ++; R.placeSec += SEC.place + (ok ? 0 : 20); }
+          Engine.placementResult(state, id, ok ? true : dk ? null : false, q.d || pd, q); track(id, 0); if (!ok) miss++; else okN++; if (R.placeQ === 0) R.place1st = ok ? 1 : 0; R.placeQ++; R.placeSec += SEC.place + (ok ? 0 : 20); }
         state.placeMiss = miss; state.placed = true; state.placedOn = day(); Engine.snapPlaced(state); R.placeElo = state.elo.r - e0; R.placeOk = okN; }
       let lessonPrev = false, decourRun = 0; const carnet = new Set();
+      /* 29.11 (règle de maîtrise) : questions et jours entre la 1re question d'une notion et sa maîtrise, ancienne règle
+         (vue, m ≥ 0,7) et nouvelle (Engine.mastered) */
       for (let dd = 0; dd < DAYS; dd++) {
         if (dd > 0) { OFF += 864e5; if (rnd() >= pr.jour) continue; }
         const today = day(); Engine.unlock(state);
@@ -119,7 +123,7 @@
           let tries = 1, solved = !dk && rnd() < p1;
           if (!solved && !dk) { tries = 2; solved = rnd() < pr.p2; }
           const partial = q.parts ? (solved ? (tries === 1 ? 1 : 0.6) : 0.2) : undefined;
-          const sc = Engine.record(state, id, d, tries, solved, partial);
+          const sc = Engine.record(state, id, d, tries, solved, partial, q); track(id, dd);
           const ok1 = solved && tries === 1;
           S.failRun = ok1 ? 0 : S.failRun + 1;
           /* 27.11 : règle de l'app (Engine.replayNext, src/app.js onDone) si elle existe ; sinon la variante « rejouer » */
@@ -159,7 +163,7 @@
       return { cl, pname, A: Math.round(A), elo0, elo: state.elo.r, q: R.q, sessions: R.sessions, ok1: R.q ? R.ok1 / R.q : 0, ok1last: R.lastWk[0] ? R.lastWk[1] / R.lastWk[0] : null,
         pAvg: R.q ? R.pSum / R.q : 0, lvAvg: R.q ? R.lvSum / R.q : 0, frustr: R.frustr, decour: R.decour, maxDecourRun: R.maxDecourRun, endFail: R.endFail, startFail: R.startFail,
         abandons: R.abandons, low: R.low, prev: R.prev, fixed: R.fixed, carnetFin: carnet.size, redo: R.redo, lessons: R.lessons, old: R.old, eased: R.eased, remed: R.remed, eloNeg: R.eloNeg, placeElo: R.placeElo, place1st: R.place1st || 0, placeOk: R.placeOk, placeQ: R.placeQ, placeSec: R.placeSec,
-        secAvg: R.secs.length ? R.secs.reduce((a, b) => a + b, 0) / R.secs.length : 0, secMax: Math.max(0, ...R.secs), prim: R.prim, primOk: R.primOk, primSess: R.primSess, streak: state.streak.best || 0, err: R.err.slice(0, 3) };
+        secAvg: R.secs.length ? R.secs.reduce((a, b) => a + b, 0) / R.secs.length : 0, secMax: Math.max(0, ...R.secs), prim: R.prim, primOk: R.primOk, primSess: R.primSess, streak: state.streak.best || 0, err: R.err.slice(0, 3), mk: Object.values(MK) };
     } finally { Engine.oldNeed = E0.oldNeed; Engine.updateElo = E0.updateElo; Engine.isRecent = E0.isRecent; if (E0.prevPenalty) Engine.prevPenalty = E0.prevPenalty; }
   }
   /* moyenne sur les graines */
