@@ -1352,14 +1352,14 @@
     ],
     probeq2: [
       ["Mettre en équation un problème de nombres", ["nombres", "consecutifs", "somme-produit", "inverse", "pense-nombre", "cartes"]],
-      ["Mettre en équation un problème de longueurs et d'aires", ["rectangle", "carre-agrandi", "bordure", "cadre", "aire-perimetre", "trois-carres", "jardin", "boite", "carre-double"]],
+      ["Mettre en équation un problème de longueurs et d'aires", ["rectangle", "bordure", "cadre", "aire-perimetre", "trois-carres", "jardin", "boite", "carre-double"]],
       ["Mettre en équation avec Pythagore", ["pythagore"]],
       ["Mettre en équation un mouvement, une vitesse, un prix", ["chute", "balle", "velo", "car-prix", "balle-formule"]],
     ],
   });
   /* 11e : la forme « viete » (relations somme / produit) est écartée ; à sa place, la même question par factorisation. */
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
-  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"] });
+  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"], probeq2: ["carre-agrandi"] }); /* 29.11 (décision de l'enseignant) : « carré agrandi » se ramène au 1er degré : retiré en 11e, gardé en 1re Collège */
   if (typeof VARX !== "undefined") {
     const xm = (r) => (r < 0 ? "x + " + -r : "x - " + r), Pn = (v) => (v < 0 ? "(" + v + ")" : String(v)), G3 = () => GEN.eq2disc(3);
     const AUTRE = () => { let r1, r2; do { r1 = R.int(-9, 9); r2 = R.int(-9, 9); } while (!r1 || !r2 || r1 === r2 || r1 === -r2); const S = r1 + r2, Pp = r1 * r2;
