@@ -62,8 +62,8 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    `~/Dropbox/2026-2027/Bude/PER/` (prescriptions cantonales = référence prioritaire, indications pédagogiques 2023, plans
    de cheminement 26-27). Étapes : (a) confronter le référentiel aux prescriptions → liste d'écarts pour l'enseignant ;
    (b) écran par chapitre de l'année, dans l'ordre du cours, code PER en petit ; (c) rattacher chaque compétence aux
-   notions / formes de l'app (note) ou « travaillée en classe » ; (d) section CT / LC / LS : à demander au choix de la
-   classe ? (décision de l'enseignant). /contenu, après les captures du 30.11.
+   notions / formes de l'app (note) ou « travaillée en classe » ; (d) PAS DE SECTION dans l'app (décision du 29.11 soir) :
+   toutes les compétences de l'année, sans mention CT / LC / LS ; lister pour l'enseignant celles qui ne valent pas pour toutes les sections. /contenu, après les captures du 30.11.
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
