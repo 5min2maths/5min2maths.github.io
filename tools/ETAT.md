@@ -88,6 +88,11 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## File d'attente (28.11)
 
+- **/entretien, à faire : poids des classes** — après factor + Jour J + Équations 1 et 2, la 10e charge +34 Ko (1426) :
+  du contenu propre à la 11e / 1re est chargé par la 10e. Le ranger dans les paquets de la bonne classe, puis redescendre
+  les plafonds de tests/poids.html (relevés le 29.11 au soir : 10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140). Le
+  premier chargement d'un nouvel élève reste sous 690.
+
 - **30.11, EN TÊTE : figures (commentaires de l'auteur du 29.11)**. (1) volcone-2-lx6 « cône mal dessiné » (h = 8, r = 15 →
   galette ; « r = 15 » flotte sans segment) ; trigcercle-2-zgf « angle pas propre » (60° : étiquette coupée par le pointillé,
   axes absents). Figures en SCHÉMA : proportions bornées (jamais galette ni aiguille), segment + étiquette posée dessus,

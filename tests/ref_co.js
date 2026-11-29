@@ -155,7 +155,6 @@
       /* l'écran : deux sous-groupes « Tout cocher » ; cocher CL2 coche idrem, factor, demoalg et seulement eux */
       state.prep = null; state.notions.factor.status = "encours"; screenPrep();
       const card = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Calcul littéral/.test(h.textContent); }); /* 29.11 : la carte du chapitre (h3), pas le bloc replié qui contient plusieurs chapitres */
-      const card = [...app.querySelectorAll(".card")].filter((c) => /Calcul littéral 1/.test(c.textContent) && c.querySelector(".all-sub")).pop(); /* 29.11 (lot B) : la carte la plus intérieure (« 6. Équations » a aussi ses sous-groupes) */
       const bs = card ? [...card.querySelectorAll(".all-sub")] : [];
       ok(bs.length === 2, "écran Jour J : 2 boutons « Tout cocher » (" + bs.length + ")");
       if (bs[1]) { bs[1].click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "idrem,factor,demoalg", "Tout cocher CL2 : " + on.join()); }
