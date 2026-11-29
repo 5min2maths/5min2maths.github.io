@@ -350,6 +350,14 @@
         chk: [[!(b === -b && -a === a), "différent"]], vals: [-b, a] }); },
   ];
   RICH.transf10 = { ids: ["agrand", "rotation"], label: "Transformations du plan (10e)", ex: EXT, raison: RAISONT, minutes: 45 };
+})();
+
+// @paquet 10s — banques réservées à la 10e (grades: [10] : RICH.litt10, RICH.eq10, RICH.pyth10), chargées par la 10e seule
+// (29.11, /entretien poids, build.py) : invisibles pour toute autre classe (richChapter, src/riche.js). Même IIFE qu'avant,
+// coupée ici : les outils (RICHU, sg) sont redéclarés.
+(function () {
+  const { r6, N, Nk, A, T, u, Q, chf, pk, sh, g2, lcm, fr, fadd, fsub, fmul, fdiv, fv, ft, X, ul, who, tab, VF, hm, dur, fmt, svg, tx, ln, pg, grid } = RICHU;
+  const sg = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
   // ===================== 10e · 7. Calcul littéral (28.11, nickel 10e) =====================
   // Modelé sur le MER 10e (FA150 « Droit au but » : programmes de calcul à prouver ; FA162 « Faire le mur » ; FA172 ;
   // FA174 « Sont-elles équivalentes ? » ; FA177 « Des petits carreaux » ; QSJ p. 107), au programme de 10e du plan de

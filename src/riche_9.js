@@ -634,6 +634,12 @@ const RICHU = (() => {
         chk: [[Math.abs(S / n - 4.75) > 0.004, "différent"]], vals: [S / n] }); },
   ];
   RICH.diagr = { ids: ["diagr"], label: "Diagrammes (9e–10e)", ex: EXDI, raison: RAISONDI, minutes: 45 };
+})();
+
+// @paquet 9s — banque réservée à la 9e (grades: [9] : RICH.litt9), chargée par la 9e seule (29.11, /entretien poids,
+// build.py) : invisible pour toute autre classe (richChapter, src/riche.js). Même IIFE qu'avant, coupée ici.
+(function () {
+  const { r6, N, Nk, A, T, u, Q, chf, pk, sh, g2, lcm, fr, fadd, fsub, fmul, fdiv, fv, ft, X, ul, who, tab, VF, hm, dur, fmt, svg, tx, ln, pg, grid, bars } = RICHU;
   // ===================== 9e · 10. Calcul littéral (28.11, correctif : la 9e recevait la banque de 11e) =====================
   // Modelé sur le MER 9e (ch. 6 9FAB : FA61–FA63 traductions, FA64 « Programmation », FA65 « Associations », FA62 figures,
   // FA69–FA71 valeurs numériques, FA72 « Somme ou produit ? », FA80 « Degrés Fahrenheit », FA81 « Boîtes ») et les étalons

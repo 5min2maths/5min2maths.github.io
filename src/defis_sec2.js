@@ -75,6 +75,7 @@
       "a) " + M("\\sqrt{" + A + "} = \\sqrt{" + p * p + " \\cdot " + m + "} = " + p + "\\sqrt{" + m + "}") + ". b) " + M("(2\\sqrt{" + m + "})^2 - (\\sqrt{" + nn + "})^2 = " + 4 * m + " - " + nn + " = " + prod) + ". c) " + M("(\\sqrt{" + bb[0] + "} - \\sqrt{" + bb[1] + "})(\\sqrt{" + bb[0] + "} + \\sqrt{" + bb[1] + "}) = " + bb[0] + " - " + bb[1] + " = " + (bb[0] - bb[1])) + ".");
   });
 })();
+// @paquet 11 — grands problèmes de 11e et de 1re Collège (29.11, /entretien poids : hors du premier chargement ; paquet du fichier : 12, build.py)
 // ===================== 28.11 : grands problèmes de 11e (problème de la semaine) =====================
 // Décision de l'enseignant (28.11) : le problème de la semaine est tiré parmi les grands problèmes (au moins 4 parties, en
 // situation, Engine.probKind). Inventaire du 28.11 (tools/archive/contenu_probleme_28-11.md) : la 11e (classe testeuse)
