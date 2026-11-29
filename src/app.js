@@ -2061,12 +2061,25 @@ function themeMapCard() {
   /* 29.11 (commentaire de l'auteur, page-mon-tresor : « maîtrise juste après une bonne réponse, trop rapide ») : Engine.mastered */
   const col = (s) => (!s.seen ? "var(--line)" : Engine.mastered(s) ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
   /* 24.11 (demande de l'auteur) : sur téléphone, title ne s'affiche pas ; un toucher sur la case montre la notion sous la rangée. */
-  const etat = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+  const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+  /* 29.11 (décision de l'enseignant, option A : règle stricte gardée, mais le chemin vers la maîtrise est visible) : étapes
+     ●●○ = réussites du premier coup sur les 3 demandées, et ce qui manque encore, en une phrase. */
+  const MO = Engine.MASTER.ok, pips = (s) => { const n = Math.min(MO, MO - Engine.masteryGap(s).ok); return "●".repeat(n) + "○".repeat(MO - n); };
+  const manque = (s) => { const g = Engine.masteryGap(s);
+    if (g.ok) return (g.ok === 1 ? "encore une réussite" : "encore " + g.ok + " réussites") + " du premier coup";
+    if (g.days) return "encore une réussite, un autre jour";
+    if (g.hi) return "encore une réussite au niveau 2";
+    if (!g.clean) return "encore une réussite pour effacer l'erreur récente";
+    return "encore une réussite"; };
+  const etat = (s) => (s.seen && !Engine.mastered(s) ? etat0(s) + " · " + pips(s) + " " + manque(s) : etat0(s));
+  const presque = [];
+  for (const k of keys) for (const [n, s] of by[k]) if (s.seen && !Engine.mastered(s) && k !== "_old") if (Engine.masteryGap(s).ok <= 1) presque.push([n, s]);
   const rows = keys.map((k) => { const L = by[k], done = L.filter(([, s]) => Engine.mastered(s)).length;
     return `<div style="margin:8px 0"><div class="spread small"><b>${esc(title(k))}</b><span class="muted">${done} / ${L.length} maîtrisées</span></div>
       <div class="pm-row">${L.map(([n, s]) => `<button type="button" class="pm-sq" title="${esc(n.label)}" aria-label="${esc(n.label)} : ${etat(s)}" data-i="${esc(n.label)} — ${etat(s)}" style="background:${col(s)}"></button>`).join("")}</div><div class="pm-info small" hidden></div></div>`; }).join("");
-  return `<div class="card stack pmap-card"><div class="eyebrow">Ma carte de progression</div>${rows}
-    <p class="small muted">Vert : maîtrisé (3 réussites du premier coup, sur 2 jours au moins) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
+  const pres = presque.slice(0, 4).map(([n, s]) => `<div class="small pm-pres"><span class="pm-pips" aria-hidden="true">${pips(s)}</span> ${esc(n.label)} <span class="muted">· ${esc(manque(s))}</span></div>`).join("");
+  return `<div class="card stack pmap-card"><div class="eyebrow">Ma carte de progression</div>${pres ? `<div class="stack pm-presque" style="gap:6px"><b class="small">✨ Presque maîtrisées</b>${pres}</div>` : ""}${rows}
+    <p class="small muted">Vert : maîtrisé (3 réussites du premier coup ●●●, sur 2 jours au moins, dont une au niveau 2) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
 }
 function startSession() {
   const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);

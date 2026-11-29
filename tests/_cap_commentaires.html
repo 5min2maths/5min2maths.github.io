@@ -54,6 +54,11 @@ if (!FRAME) {
     else if (C === "tuto2d") { screenTuto(() => 0); next(1); type("3,45*11"); $("tmore").click(); type("5/8"); }
     else if (C === "tuto3") { screenTuto(() => 0); type("√36"); $("tmore").click(); type("x^2+6x+9"); $("tmore").click(); type("y=3x+5"); }
     else if (C === "tuto4") { screenTuto(() => 0); next(2); $("scrbtn").click(); }
+    else if (C === "pm") { /* 29.11 : étapes ●●○ vers la maîtrise (Mon trésor) */
+      const ids = Object.keys(state.notions).filter((id) => state.notions[id].status !== "nonvu").slice(0, 8), d0 = day(), d1 = addDays(d0, -2);
+      const A = [[[d1, 1, 1], [d1, 1, 1]], [[d1, 1, 1], [d0, 2, 1], [d0, 1, 1]], [[d1, 1, 1]], [[d1, 1, 0], [d0, 1, 1]], [[d1, 1, 1], [d1, 1, 1], [d1, 1, 1]], [[d1, 2, 1], [d0, 1, 0], [d0, 1, 1]]];
+      ids.forEach((id, k) => { if (!A[k]) return; const s = state.notions[id]; s.seen = A[k].length; s.att = A[k].map((x) => [...x, ""]); s.m = k === 1 ? 0.8 : 0.6; });
+      $("app").innerHTML = themeMapCard(); }
     else if (C === "splash") { /* 29.11 : écran d'ouverture (zoom de la pépite), figé à t ms (#t=…) dans un cadre à la vraie taille */
       screenHome(); const st0 = window.setTimeout; window.setTimeout = () => 0; showSplash(); window.setTimeout = st0;
       requestAnimationFrame(() => document.getAnimations().forEach((a) => { try { a.pause(); a.currentTime = +(P.get("t") || 0); } catch (e) {} }));
