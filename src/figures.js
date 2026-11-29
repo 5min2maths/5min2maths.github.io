@@ -197,16 +197,22 @@ const FIG = (() => {
     const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh);
     const isD = /^\s*d\b/.test(sr), v = num(sr), r0 = v == null ? null : isD ? v / 2 : v;
     const isG = /^\s*g\b/.test(sh), gv = isG ? num(sh) : null, hv = isG ? (gv && r0 && gv > r0 ? Math.sqrt(gv * gv - r0 * r0) : null) : num(sh);
-    let k = r0 && hv ? hv / r0 : 1.4; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
-    const R = Math.min(90, 118 / k), H = R * k, top = 20, by = top + H, ry = Math.max(8, R * 0.22);
+    let k = r0 && hv ? hv / r0 : 1.4; const forced = k < 1 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(1, Math.min(2.5, k)); /* 29.11 soir (auteur : « toujours pas parfait ») : h/r ≥ 1, jamais aplati */
+    const R = Math.min(84, 118 / k), H = R * k, top = 20, by = top + H, ry = Math.max(10, R * 0.3);
     const half = (y) => (R * (y - top)) / H, w14 = (x) => x.length * 7.6; // demi-largeur du cône à la hauteur y ; largeur d'une étiquette (14 px)
     // Positions relatives à l'axe du cône (x = 0) ; [x, y, ancre].
     let rP = null, hP = null, cote = false, gP = null;
     if (sr) { const w = w14(sr), mid = isD ? -R / 2 : R / 2;
-      rP = Math.abs(mid) + w / 2 + 3 <= half(by - 17) && Math.abs(mid) - w / 2 >= 5 ? [mid, by - 6, "middle"] : [R + 7, by + 5, "start"]; }
+      const depth = (x) => (Math.abs(x) >= R ? 0 : ry * Math.sqrt(1 - (x / R) ** 2)), xo = Math.abs(mid) + w / 2; /* place sous le segment, au-dessus de l'arc avant */
+      rP = isD ? (depth(w / 2 + 2) >= 19 ? [0, by + 15, "middle"] : [R + 7, by + 5, "start"]) /* diamètre : sous son milieu, sinon au bout */
+        : depth(xo + 2) >= 19 && Math.abs(mid) - w / 2 >= 4 ? [mid, by + 15, "middle"] : [R + 7, by + 5, "start"]; } /* sous le rayon, dans la moitié avant de la base ; sinon sous la base (diamètre) ou au bout du rayon */
     const hl = isG ? "" : sh;
     if (hl) { const w = w14(hl);
-      for (const y of [top + 0.58 * H + 5, top + 0.72 * H + 5, by - 26]) if (y <= by - 24 && 6 + w + 3 <= half(y - 11)) { hP = [6, y, "start"]; break; }
+      const Y = [top + 0.5 * H + 5, top + 0.58 * H + 5, top + 0.72 * H + 5, by - 26], fit = (y) => 6 + w + 3 <= half(y - 11);
+      /* 29.11 soir : d'abord au-dessus de l'arc arrière (pointillés), sinon avec un halo qui les masque sous l'étiquette */
+      for (const y of Y) if (y <= by - ry - 5 && fit(y)) { hP = [6, y, "start"]; break; }
+      const xe = 6 + w; if (!hP && !isD && xe < R && ry * Math.sqrt(1 - (xe / R) ** 2) >= 20) hP = [-6, by - 6, "end"]; /* à gauche du pied de la hauteur, entre l'arc arrière et le centre (le rayon est à droite) */
+      /* sinon : cote à gauche (jamais d'étiquette sur les pointillés) */
       if (!hP) cote = true; }
     if (isG) { const L0 = Math.hypot(R, H), n = [H / L0, -R / L0]; gP = [R / 2 + 9 * n[0], top + H / 2 + 9 * n[1] + 4, "start"]; }
     // Étendue horizontale → position de l'axe et largeur de la figure.
@@ -215,7 +221,12 @@ const FIG = (() => {
     if (rP && rP[2] === "start") hi = Math.max(hi, R + 7 + w14(sr));
     if (gP) hi = Math.max(hi, gP[0] + w14(sh));
     const cx = Math.max(150, 6 - lo), W = Math.max(300, Math.ceil(cx + hi + 6)), X = (x) => f1(cx + x);
-    let b = '<ellipse cx="' + X(0) + '" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + P([[cx - R, by], [cx + R, by], [cx, top]].map((p) => p.map(f1)), "f-shape");
+    /* 29.11 soir : contour = deux flancs + arc AVANT de la base (plein) ; arc arrière en pointillé (caché) ; plus de diamètre plein
+       en travers de la base (qui faisait « triangle posé sur une lentille »). */
+    // Points de tangence des flancs (un peu au-dessus des extrémités de la base) : y = −ry²/H, x = ±R·√(1 − ry²/H²).
+    const ty = by - (ry * ry) / H, tx = R * Math.sqrt(Math.max(0, 1 - (ry * ry) / (H * H)));
+    const A0 = X(-tx) + ',' + f1(ty), A1 = X(tx) + ',' + f1(ty), arc = (big) => ' ' + f1(R) + ' ' + f1(ry) + ' 0 ' + big + ' 1 ';
+    let b = '<path d="M' + A0 + ' L' + X(0) + ',' + top + ' L' + A1 + ' A' + arc(1) + A0 + ' Z" class="f-shape"/>' + '<path d="M' + A0 + ' A' + arc(0) + A1 + '" class="f-line" fill="none" stroke-dasharray="5 4"/>';
     b += L(X(0), f1(by), X(0), top, "f-accent", 'stroke-dasharray="5 4"') + L(X(isD ? -R : 0), f1(by), X(R), f1(by), "f-accent", 'stroke-width="2"') + '<circle cx="' + X(0) + '" cy="' + f1(by) + '" r="2.5" fill="var(--ink)"/>';
     if (isG) b += L(X(R), f1(by), X(0), top, "f-accent", 'stroke-width="2.4"');
     if (rP) b += t(X(rP[0]), f1(rP[1]), sr, "f-accent f-txt", rP[2]);
@@ -223,7 +234,7 @@ const FIG = (() => {
     if (cote) { const c = cx - R - 14, A = 'style="stroke:var(--margin)"';
       b += L(f1(c), top, f1(c), f1(by), "f-line", A) + L(f1(c - 5), top, f1(c + 5), top, "f-line", A) + L(f1(c - 5), f1(by), f1(c + 5), f1(by), "f-line", A) + t(f1(c - 7), f1(top + H / 2 + 5), hl, "f-accent f-txt", "end"); }
     if (gP) b += t(X(gP[0]), f1(gP[1]), sh, "f-accent f-txt", "start");
-    const Hs = Math.round(by + ry + (forced ? 22 : 12));
+    const Hs = Math.round(by + ry + (rP && rP[1] > by + ry ? 8 : 0) + (forced ? 24 : 12));
     return svg(W, Hs, b + (forced ? noScale(W - 4, Hs - 6) : ""), "cône");
   }
   // Agrandissement : petite et grande figure.
