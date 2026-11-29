@@ -50,6 +50,12 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## File d'attente (28.11)
 
+- **/app, revue des élèves Claude du 29.11 (n° 1–3, basses)** : (1) bilan « Demain : ⚡ Série / 🧠 Révision » alors que le
+  programme de l'évaluation annonce 📝 → afficher l'étape du Jour J ; (2) titre « 4 questions réussies » et ligne « Réussies
+  2,5 / 4 » qui se contredisent (garder le libellé « Réussies », décision a83df9d : préciser « dont N du premier coup » dans le
+  titre ?) ; (3) carnet : quand `carnetNeed()` passe à 1 (grande difficulté), polir les erreurs qui ont déjà 1 réussite
+  (src/app.js ≈ l. 1763). N° 4–7 corrigés (a8a5944).
+
 **EN TÊTE (demain 29.11, décisions 28.11)** :
 0. **`/entretien poids` FAIT le 29.11 (branche `agent/entretien`, à fusionner)** : nouvel élève 777 → 673 Ko gzip ;
    lignes `// @paquet <étiquette>` qui coupent un fichier source en morceaux (build.py ; pages de test et dist/ inchangées) :
