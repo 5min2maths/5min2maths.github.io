@@ -65,8 +65,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    notions / formes de l'app (note) ou « travaillée en classe » ; (d) PAS DE SECTION dans l'app (décision du 29.11 soir) :
    toutes les compétences de l'année, sans mention CT / LC / LS ; lister pour l'enseignant celles qui ne valent pas pour toutes les sections. /contenu, après les captures du 30.11.
 0 bis. **Pépite « patate »** (enseignant, 29.11 soir) : 3 esquisses rapides (Métal, Éclats, Cassée) dans
-   `~/Projets/5min2maths-presentation/pepite2/planche.png` → choix de l'enseignant, puis /app : version finie dans
-   tools/logo/gen_logos.py, toutes tailles, avant les autocollants et le gel du 20.12.
+   `~/Projets/5min2maths-presentation/pepite2/planche.png` → **CHOIX (29.11, 20 h 45) : LOW POLY À LA SILHOUETTE APLATIE DE LA CASSÉE** (esquisse
+   `pepite2/lpcassee.svg`, `lpcassee.png` ; facettes plates en tons d'or, lumière en haut à gauche, sans contour, étincelles
+   blanches dessus et dorées autour). /app : version finie dans tools/logo/gen_logos.py (variante LP), toutes tailles (512,
+   192, maskable, apple-touch, favicon simplifié 16–32), en-tête (LOGO_MARK), écran d'ouverture, pépite des pépites
+   (NUG_IC), autocollants ; garder φ (rectangle d'or) si possible ; avant les autocollants et le gel du 20.12.
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
