@@ -73,7 +73,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    2e référence de l'enseignant (20 h 46, image 123RF, inspiration seulement, ne rien copier) : bloc trapu anguleux à
    GRANDES facettes (peu nombreuses), dégradés doux orange → jaune et bandes de reflet claires ondulées dans les facettes,
    étincelles en étoile à rayons fins (starburst) posées sur les arêtes ; tons chauds (orange #F59E0B → jaune #FFD84D) ;
-   **Base à partir de laquelle travailler : `pepite2/ref2.svg` (esquisse du 29.11, 20 h 48, d'après la 2e référence)** ;
+   **Base : `pepite2/ref3.svg` (version TRAPUE validée, 29.11 20 h 49 ; ref2 = version plate)** ;
    piste : un peu plus trapue / épaisse que l'esquisse (la référence est un bloc haut), reflets plus francs ; avant les autocollants et le gel du 20.12.
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
