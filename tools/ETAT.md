@@ -55,6 +55,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
 3. **/entretien présentations** : PDF à recompiler (ancien libellé de séance, ancien slogan).
 4. volcone N2 (75 % d'échec, 40 s en médiane) : revoir après publication.
+4 ter. Ouverture 11LS (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
 4 bis. /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
 5. Non fusionné, à valider : mine « Creuser encore » (`agent/app3`, captures `…/wt/app3/tests/_shots/app/mine/voir_mine.html`).
 6. `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11) ; puis « prêt pour le test » 10e et 9e ;
