@@ -69,12 +69,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    `pepite2/lpcassee.svg`, `lpcassee.png` ; facettes plates en tons d'or, lumière en haut à gauche, sans contour, étincelles
    blanches dessus et dorées autour). /app : version finie dans tools/logo/gen_logos.py (variante LP), toutes tailles (512,
    192, maskable, apple-touch, favicon simplifié 16–32), en-tête (LOGO_MARK), écran d'ouverture, pépite des pépites
-   (NUG_IC), autocollants ; garder φ (rectangle d'or) si possible ;
+   (NUG_IC) ; garder φ (rectangle d'or) si possible ;
    2e référence de l'enseignant (20 h 46, image 123RF, inspiration seulement, ne rien copier) : bloc trapu anguleux à
    GRANDES facettes (peu nombreuses), dégradés doux orange → jaune et bandes de reflet claires ondulées dans les facettes,
    étincelles en étoile à rayons fins (starburst) posées sur les arêtes ; tons chauds (orange #F59E0B → jaune #FFD84D) ;
    **RÉFÉRENCE VALIDÉE (29.11, 20 h 53) : `pepite2/ref6.svg` pour le logo ET pour la pépite partout** (ref4 trapue écartée) : `pepite2/ref6.svg` (plate + spirale, boîte 324 × 200,2 = rectangle d'or φ ; la spirale y est étirée de 10 % : à retracer non déformée) — choix final de l'enseignant à confirmer le 30.11** ; garder la spirale (« secret du logo ») et recaler LOGO_PHI / la question curieuse « logo » sur le nouveau dessin ;
-   piste : un peu plus trapue / épaisse que l'esquisse (la référence est un bloc haut), reflets plus francs ; avant les autocollants et le gel du 20.12.
+   reflets plus francs ; avant le gel du 20.12. Autocollants : ABANDONNÉS pour le moment (29.11 soir ; maquettes gardées dans 5min2maths-presentation/autocollants/).
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
