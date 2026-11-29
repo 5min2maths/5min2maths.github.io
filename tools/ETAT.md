@@ -67,6 +67,15 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## File d'attente (28.11)
 
+- **EN COURS depuis le 29.11 à 14 h 30 : deux agents « prêt pour le test » 11e** (ex-« nickel »). Critères : au niveau [PER,
+  MER, dossier de l'enseignant], juste, vraisemblable, varié [≥ 3 formes par niveau, techniques mélangées], Jour J complet
+  [sous-groupe, autotest, test complet, contrôle tests/ref_co.js], puis **validé à l'usage** (décision du 29.11 : pas de
+  contrôle par échantillon de l'enseignant, « c'est à l'usage que l'app va se façonner » ; votes et commentaires des élèves
+  traités chaque matin). (A) **Équations 1** (test 11LS 05.02) : eq1, eqfrac, formule, probeq + correcteur « plus grand
+  facteur commun » — worktree contenu ; (B) **Équations 2** (test 26.02) : eq2, eq2fact, eq2disc, probeq2, Viète, paramètre
+  — worktree entretien. Pas encore de dossier 11LS sur les équations : PER + MER, vérification croisée plus tard.
+  Fusion le 29.11 au soir, captures et publication le 30.11.
+
 - **/contenu, 30.11 : correcteur « plus grand facteur commun »** (décision de l'enseignant, 29.11) : 2(10x + 4) accepté pour
   4(5x + 2) → « juste, mais pas au maximum » (statut forme, comme une fraction à simplifier), toutes les notions de mise en
   évidence ; test de non-régression dans la page du thème.
