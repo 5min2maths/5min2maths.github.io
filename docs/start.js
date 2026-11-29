@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "64692aedc1";
+const BUILD = "b4be0b345c";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -319,8 +319,17 @@ const v = n.nodeValue.replace(/\\\((.+?)\\\)/gs, (m, t) => splitEq(t) || m);
 if (v !== n.nodeValue) n.nodeValue = v;
 }
 }
+
+
+
+function nbspQuotes(el) {
+if (!el || !document.createTreeWalker) return;
+const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|MJX-CONTAINER)$/i.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+for (let n = w.nextNode(); n; n = w.nextNode()) if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
+}
 function typeset(el) {
 try { frDom(el); } catch (e) {}
+try { nbspQuotes(el); } catch (e) {}
 try { splitLongMath(el); } catch (e) {}
 const go = () => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([el]).then(() => glueDots(el)).catch(() => {}) : setTimeout(go, 150);
 go();
@@ -504,6 +513,8 @@ ensurePacks(prof, true).then(go, () => { b.disabled = false; b.textContent = "R�
 
 function startPlacement() {
 if (!state.placement || !state.placement.plan || !state.placement.plan.length) { state.placement = { plan: Engine.placementPlan(state), i: 0 }; save(); }
+
+if (!state.placement.i && !tutoSeen()) return screenTuto(startPlacement);
 const plan = state.placement.plan;
 let i = state.placement.i;
 const next = () => {
@@ -516,7 +527,7 @@ renderQuestion(q, {
 eyebrow: "Étape 2 sur 2 · question " + (i + 1) + " sur " + plan.length + (plan.length - i > 1 ? " · encore " + (plan.length - i - 1) + " après celle-ci · environ " + (plan.length - i) + " min"  : " · la dernière !") + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / plan.length) * 100)}%"></i></span>`, single: true, track: "positionnement",
 
 
-onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
+onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
 onNext: () => { i++; next(); },
 onNotYet: () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra plus tard."); i++; next(); },
 });
@@ -528,6 +539,79 @@ document.getElementById("fonthint").onclick = (e) => { const on = !a11yOf(state)
 }
 };
 next();
+}
+
+
+
+
+
+
+
+
+
+const tutoSeen = () => !!UI.tuto;
+const tutoMark = () => { UI.tuto = 1; uiSave(); };
+const tutoCards = () => {
+const fr = isFR(), cur = fr ? "€" : "fr.";
+return [
+{ t: "Le pavé de l'app", intro: "Tu réponds avec le pavé de l'app, comme sur une calculatrice. Essaie :", tasks: [
+{ q: "Tape <b>√36</b> : touche √, puis 3 et 6.", spec: { kind: "value", value: 6 }, need: /√|sqrt/i, needMsg: "Bonne valeur ! Mais ici, on essaie la touche √ : tape √36.", ok: "✓ L'app comprend : \\(\\sqrt{36} = 6\\)." },
+{ q: "Tape <b>x² + 6x + 9</b> : touche x, puis ^ (puissance) et 2, puis + 6x + 9.", spec: { kind: "expr", expr: "x^2+6*x+9" }, need: /\^|²/, needMsg: "Utilise la touche ^ pour le carré : x ^ 2.", ok: "✓ Sous le champ, l'aperçu montre ce que l'app a compris : vérifie-le avant de valider." },
+{ q: "Tape l'équation de la droite <b>y = 3x + 5</b>.", spec: { kind: "expr", expr: "3*x+5" }, need: /=/, soft: 1, needMsg: "C'est juste ! Tu peux aussi taper « y = » devant (touches y et =).", ok: "✓ « y = 3x + 5 » ou « 3x + 5 » : les deux sont acceptés. Pas besoin du signe × entre 3 et x." }] },
+{ t: "Calcul ou valeur seule ?", intro: "Deux sortes de questions. Le pavé te dit laquelle.", tasks: [
+{ tag: "🧮 Ici, tu peux taper le calcul", q: `11 cahiers à 3,45 ${cur} pièce : tape le calcul \\(3{,}45 \\cdot 11\\).`, spec: { kind: "value", value: 37.95 }, need: /[*·×]/, soft: 1, needMsg: "C'est le bon prix ! Ici, tu peux aussi taper le calcul lui-même : 3,45 × 11.", ok: "✓ L'app a fait le calcul : 37,95. <b>Pavé avec ( ), × et ^</b> : le calcul tapé est accepté." },
+{ tag: "🎯 Ici, on veut la valeur seule", q: "Écris \\(\\dfrac{10}{16}\\) sous forme de fraction irréductible.", spec: { kind: "value", value: 0.625, final: true, frac: true }, ok: "✓ \\(\\dfrac{5}{8}\\) : la valeur seule, et une fraction irréductible. <b>Pavé avec seulement des chiffres et « / »</b> : on attend le résultat, pas le calcul." }] },
+{ t: "De tête ou sur papier ?", intro: "Certaines questions se font de tête, d'autres demandent une feuille et un crayon <b>à côté de l'app</b>.", tasks: [] },
+];
+};
+function screenTuto(done, from = "premier") {
+const C = tutoCards(), N = C.length;
+let k = 0;
+const end = () => { tutoMark(); done(); };
+const card = () => {
+const c = C[k], last = k === N - 1;
+const dots = `<span class="dots" aria-hidden="true">${C.map((_, i) => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</span>`;
+const body = last ? `<p>${c.intro}</p>
+      <div class="tuto-ex"><b>🧠 De tête</b><span>« 25 % de 80 ? » Un quart de 80 : <b>20</b>. Tu tapes directement la réponse.</span></div>
+      <div class="tuto-ex"><b>📝 Sur une feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement la solution : \\(11\\) (ou \\(x = 11\\), les deux sont acceptés).</span></div>
+      <p class="small">Pour un petit calcul en passant, sous chaque question : <b>✏️ Brouillon</b>, et tu écris avec le doigt. Essaie :</p>${scratchHtml()}`
+: `<p>${c.intro}</p><div id="tutask"></div>`;
+h(`${brand}<div class="spread tuto-top"><div class="eyebrow">🧭 Prise en main · ${k + 1} sur ${N}</div><button type="button" class="btn-ghost small" id="tskip">Passer</button></div>
+    <div class="card pop stack tuto-card"><div class="qmeta"><h2>${c.t}</h2>${dots}</div>${body}</div>
+    <div class="actions tuto-nav">${k ? '<button type="button" class="btn-ghost" id="tprev">← Retour</button>' : ""}<button type="button" class="${last ? "btn-primary btn-big" : "btn-sec"}" id="tnext">${last ? (from === "premier" ? "C'est parti ! Trouvons ton point de départ" : "J'ai compris") : "Suivant →"}</button></div>`);
+document.getElementById("tskip").onclick = end;
+document.getElementById("tnext").onclick = () => { if (last) return end(); k++; card(); };
+if (k) document.getElementById("tprev").onclick = () => { k--; card(); };
+if (last) { bindScratch(null); return; }
+let j = 0;
+const box = document.getElementById("tutask");
+const task = () => {
+const T = c.tasks[j], fine = window.matchMedia("(pointer: fine)").matches;
+box.innerHTML = `${T.tag ? `<div class="tuto-tag">${T.tag}</div>` : ""}<div class="qtext">${T.q}</div>
+        <div class="answer"><input class="ans" id="tans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
+        <div class="preview" id="tprevw"></div>${keypadHtml(T.spec)}<div class="actions"><button type="button" class="btn-primary" id="tok">Vérifier</button></div></div><div id="tfb" aria-live="polite"></div>`;
+typeset(box);
+const inp = document.getElementById("tans"), prev = document.getElementById("tprevw"), fb = document.getElementById("tfb");
+const show = () => previewOf(inp, prev, T.spec);
+inp.oninput = show; bindKeypad(() => inp, show);
+const go = () => {
+const v = inp.value.trim(); if (!v) return;
+const r = checkAnswer(T.spec, v);
+if (r.status === "correct" && T.need && !T.need.test(v)) { fb.innerHTML = `<div class="fb hint pop"><span>${T.needMsg}</span></div>`; typeset(fb); if (!T.soft) return; }
+else if (r.status !== "correct") { fb.innerHTML = `<div class="fb hint pop">${r.message ? escT(r.message) : "Pas tout à fait : regarde l'aperçu sous le champ, puis réessaie."}</div>`; typeset(fb); return; }
+const more = j + 1 < c.tasks.length;
+inp.disabled = true; ["kp", "tok"].forEach((x) => { const e = document.getElementById(x); if (e) e.remove(); });
+fb.insertAdjacentHTML("beforeend", `<div class="fb ok pop"><span>${T.ok}</span></div>${more ? '<div class="actions"><button type="button" class="btn-primary" id="tmore">À toi : encore une →</button></div>' : ""}`);
+typeset(fb);
+if (!more) document.getElementById("tnext").className = "btn-primary";
+if (more) document.getElementById("tmore").onclick = () => { j++; task(); };
+fbInView(fb);
+};
+document.getElementById("tok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+};
+task();
+};
+card();
 }
 
 function screenPlacementDone() {
@@ -774,7 +858,7 @@ return `<div class="card flat stack recap-card"><div class="eyebrow">📅 Ta sem
 
 
 const TOUR = [
-[".sess-card", "▶ Ta pépite du jour",  "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
+[".sess-card", "▶ " + SEANCE_LABEL_TU ,  "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
 [".elo-band", "🏅 Ton grade de l'année", "Pousse, Apprenti… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."],
 [".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon trésor (grades, badges, pépites)."],
 ];
@@ -805,6 +889,7 @@ document.getElementById("tournext").onclick = () => { if (++tourK >= TOUR.length
 function screenHome() {
 if (!state) return screenWelcome();
 Badges.check(state);
+carnetSweep();
 const today = day(), done = state.history.find((x) => x.date === today);
 const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
 const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
@@ -895,7 +980,7 @@ h(`<div class="hub">${head}
     ${eloBanner()}
     ${banner}
     ${prepNow ? lostLine : `<div class="card stack sess-card sess-first">${lostLine} <!-- 24.11 : « Séance d'abord » (choix de l'enseignant) : le bouton en premier, le reste discret -->
-      <button class="btn-primary btn-big sess-go" id="${mode === "classe" ? "go" : "freego"}">▶ ${paused ? "Nouvelle séance" : done ? "Encore une séance" : mode === "classe" ? "Ma pépite du jour"  : "Ma pépite du jour"}</button>
+      <button class="btn-primary btn-big sess-go" id="${mode === "classe" ? "go" : "freego"}">▶ ${paused ? "Nouvelle séance" : done ? "Encore une séance" : SEANCE_LABEL }</button>
       ${mode === "classe" ? `<div class="sess-fmt"><span class="sess-fmt-t">${evalDone ? `<b class="fmt-lab">Séance du jour faite ✓ (évaluation)</b><span class="small muted fmt-txt">Pour en refaire une : ${FORMATS[fmt].label}</span>` : `<b class="fmt-lab">${FORMATS[fmt].label}</b><span class="small muted fmt-txt">${Engine.fmtText(state, fmt)}${doneLab ? " · séance faite ✓" : ""}</span>`}</span><button type="button" class="btn-sec small" id="other" aria-label="Changer de format">🔁<span class="chg-t"> Changer</span></button></div>
         <div class="now-line">${nowLine}</div>` : ""}
       <div class="sess-modes"><div class="seg sess-seg" role="tablist"><button type="button" data-m="classe" aria-pressed="${mode === "classe"}">🎒 En classe</button><button type="button" data-m="libre" aria-pressed="${mode === "libre"}">🧭 Libre</button></div><button type="button" class="btn-ghost small sess-info" id="sessinfo" aria-label="En classe ou Libre : explication" aria-expanded="false">ⓘ</button></div>
@@ -961,6 +1046,7 @@ on("prepgo", () => startPrepTask(prepKind()));
 on("preptask", () => startPrepTask(prepKind()));
 on("preptab", () => { homeTab = "test"; screenHome(); });
 on("prepauto", () => screenQcm());
+if (typeof screenFull === "function") on("prepfull", () => screenFull());
 if (typeof screenFiche === "function") { on("prepfiche", () => screenFiche({ test: true })); app.querySelectorAll("[data-fiche]").forEach((b) => (b.onclick = () => screenFiche({ chap: b.dataset.fiche }))); }
 app.querySelectorAll(".pday").forEach((b) => (b.onclick = () => { app.querySelectorAll(".pday").forEach((x) => x.classList.toggle("sel", x === b)); const i = document.getElementById("pdayinfo"); if (i) i.innerHTML = b.dataset.info; }));
 on("carnetgo", () => startCarnet());
@@ -1033,7 +1119,7 @@ const card = app.querySelector(":scope > .card.pop"), bar = app.querySelector(":
 if (!card || !bar || !card.querySelector(":scope > .qtext") || !card.querySelector(":scope > .answer")) return;
 const L = document.createElement("div"), R = document.createElement("div");
 L.className = "q-l"; R.className = "q-r";
-for (const el of [...card.children]) (el.matches(".qmeta, .qtext, .exact-note, .figwrap") ? L : R).appendChild(el);
+for (const el of [...card.children]) (el.matches(".qmeta, .qtext, .exact-note, .figwrap, .scratch")  ? L : R).appendChild(el);
 R.insertBefore(bar, R.querySelector(":scope > #fb"));
 card.classList.add("q-2col"); card.append(L, R);
 
@@ -1130,7 +1216,7 @@ h(`${brand}${backTop()}<h2>Réglages</h2><div class="stack">
     <span class="small muted">Vibrer à chaque réponse (téléphone)</span><div class="seg" id="vib"><button aria-pressed="${UI.vib}" data-v="1">Oui</button><button aria-pressed="${!UI.vib}" data-v="0">Non</button></div>${ecranOpt ? `
     <span class="small muted" id="ecran-l">Mise en page (cet appareil)</span><div class="seg" id="ecran" role="group" aria-labelledby="ecran-l">${ECRANS.map(([v, l]) => `<button aria-pressed="${(UI.ecran || "auto") === v}" data-v="${v}">${l}</button>`).join("")}</div>` : ""}</div>
   ${installCard("")}
-  <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
+  <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="tuto">🧭 Prendre en main (pavé, brouillon)</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
   ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button>' : ""}
   <div class="card flat stack about"><h3>À propos</h3><p class="small">${APP_NAME} se dit <i>${APP_SPOKEN}</i> : une pépite… au carré ! <button type="button" class="btn-ghost small" id="logoq">🔍 Le secret du logo</button></p></div> <!-- 27.11 -->
   <div class="confirm" id="reset"><button class="btn-ghost" id="r1">Tout effacer</button></div>
@@ -1149,6 +1235,7 @@ document.getElementById("legal").onclick = () => screenLegal(screenSettings);
 if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
 document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages");
 document.getElementById("backup").onclick = screenBackup;
+document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages");
 document.getElementById("level").onclick = () => { draft = { ...state.profile, keepSys: true }; screenLevel(); };
 document.getElementById("r1").onclick = () => {
 document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, badges, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
@@ -1195,7 +1282,7 @@ const cur = cat.filter((c) => c.current), old = cat.filter((c) => !c.current), s
 
 Badges.check(state); state.badgesNew = []; save();
 h(`${brand}${backTop()}<h2>Mes <span class="mark">compétences</span></h2>
-  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses."}</p>
+  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." }</p>
   <div class="card flat"><div class="spread"><span>${classTag(state.profile) || "Cette année" }</span><b>${st.tested} / ${st.total} ${isFR() ? "positionnées" : "notées"}${avgTxt(st.avg)}</b></div></div>
   ${block(cur)}
   ${old.length ? `<details class="olds"><summary>Années précédentes (${compStats(old.map((c) => c.id)).tested} ${isFR() ? "positionnées" : "notées"})</summary>${block(old)}</details>` : ""}
@@ -1566,7 +1653,7 @@ return `<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig ? `<div c
 
 const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade); };
 function nowPickIds(ch) {
-const open = ch.ids.filter((id) => { const n = state.notions[id]; return !(n && n.m >= 0.75 && n.ok >= 3); });
+const open = ch.ids.filter((id) => !Engine.mastered(state.notions[id]));
 const L = open.length ? open : ch.ids, pick = new Set([...L.filter(nowOwn), ...L.filter((id) => !nowOwn(id))].slice(0, 5));
 return ch.ids.filter((id) => pick.has(id));
 }
@@ -1655,7 +1742,15 @@ const recentG = (l) => G0.some(([th, l2]) => l2 === l && pinned.has(th));
 
 
 const prepLab = (c, thL) => { const bare = (s) => String(s).replace(/^.*·\s*/, "").replace(/^\d+\.\s*/, "").trim().toLowerCase(); return bare(c.label) === bare(thL) ? "Les bases" + (c.ex ? " : \\(" + esc(c.ex) + "\\)" : " du chapitre") : c.label; };
-const grp = ([th, list]) => { const thL = Engine.themeLabel(th, state.profile); return `<div class="card flat"><div class="spread"><h3>${thL}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${prepLab(c, thL)}</span></label>`).join("")}</div></div>`; };
+
+
+
+const subs = (th) => (typeof JJ_SUB !== "undefined" && JJ_SUB[th]) || null;
+const chk = (c, thL) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${prepLab(c, thL)}</span></label>`;
+const grp = ([th, list]) => { const thL = Engine.themeLabel(th, state.profile), S = subs(th);
+if (S) { const inS = new Set(S.flatMap((s) => s.ids)), rest = list.filter((c) => !inS.has(c.id));
+return `<div class="card flat"><div class="spread"><h3>${thL}</h3><button type="button" class="btn-ghost small all-ch">Tout le chapitre</button></div>${S.map((s) => { const L = s.ids.map((id) => list.find((c) => c.id === id)).filter(Boolean); return L.length ? `<div class="prep-sub"><div class="spread"><span><b>${esc(s.label)}</b>${s.sub ? ` <span class="small muted">${esc(s.sub)}</span>` : ""}</span><button type="button" class="btn-ghost small all-sub">${L.every((c) => chosen.has(c.id)) ? "Tout décocher" : "Tout cocher"}</button></div><div class="checks">${L.map((c) => chk(c, thL)).join("")}</div></div>` : ""; }).join("")}${rest.length ? `<div class="checks">${rest.map((c) => chk(c, thL)).join("")}</div>` : ""}</div>`; }
+return `<div class="card flat"><div class="spread"><h3>${thL}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => chk(c, thL)).join("")}</div></div>`; };
 h(`${brand}<h2>Je prépare <span class="mark">une évaluation</span></h2>
   <p class="muted">Choisis les notions de ton évaluation et sa date. Jusqu'à ce jour-là, tes séances porteront surtout sur elles.</p>
   <div class="card flat stack"><label for="pdate"><h3>Date de l'évaluation</h3></label><input type="date" id="pdate" value="${date}" min="${day()}" class="datein"></div>
@@ -1667,6 +1762,7 @@ h(`${brand}<h2>Je prépare <span class="mark">une évaluation</span></h2>
 
 
 for (const bt of app.querySelectorAll(".all-ch")) bt.onclick = () => { const bx = [...bt.closest(".card").querySelectorAll(".check input")], on = !bx.every((x) => x.checked); bx.forEach((x) => (x.checked = on)); bt.textContent = on ? "Tout décocher" : "Tout le chapitre"; };
+for (const bt of app.querySelectorAll(".all-sub")) bt.onclick = () => { const bx = [...bt.closest(".prep-sub").querySelectorAll(".check input")], on = !bx.every((x) => x.checked); bx.forEach((x) => (x.checked = on)); bt.textContent = on ? "Tout décocher" : "Tout cocher"; };
 document.getElementById("save").onclick = () => {
 const ids = [...app.querySelectorAll(".check input:checked")].map((i) => i.value), dt = document.getElementById("pdate").value;
 if (!ids.length) { document.getElementById("perr").textContent = "Coche au moins une notion."; return; }
@@ -1732,11 +1828,13 @@ let S = null;
 const cont = () => { if (S) { S.issue = "lue"; S.sec = sigSec(S); } cont0(); };
 const open = () => { pageQ = "lecon-" + id; if (track) S = sigOpen({ ev: "lecon", code: "lecon-" + id, fmt: review ? "revue" : "nouvelle", kind: typeof ACTIVE !== "undefined" && ACTIVE[id] ? "active" : "rappel" }); };
 if (activeOf(id)) { const r = activeLesson(id, L, cont, review, opts); open(); return r; }
-h(`${brand}<div class="eyebrow">${review ? "Leçon" : opts.eyebrow || "Nouvelle notion · 30 secondes de cours"}</div>
+const inSess = !review && track && session && session.plan && session.i < session.plan.length;
+h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon" : opts.eyebrow || "Nouvelle notion · 30 secondes de cours"}</div>
   <div class="card pop lesson-card"><h2>${L.titre}</h2>${lessonBody(id)}</div>
   <button class="btn-primary btn-big" id="go">${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
 open();
 document.getElementById("go").onclick = cont;
+if (inSess) document.getElementById("lstop").onclick = sessStop;
 }
 
 
@@ -1790,6 +1888,19 @@ for (const e of (state.carnet || []).filter((x) => x.id === id && x.d <= d)) if 
 return k;
 }
 
+
+
+
+function carnetSweep() {
+if (!state || !Array.isArray(state.carnet) || carnetNeed() !== 1) return 0;
+const k = state.carnet.filter((x) => x.ok >= 1).length;
+if (!k) return 0;
+state.carnet = state.carnet.filter((x) => !(x.ok >= 1));
+state.carnetOut = [...(Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= addDays(day(), -6)), ...Array(k).fill(day())];
+save();
+return k;
+}
+
 function carnetPlan(n = 5, only) {
 const c = (state.carnet || []).filter((x) => !only || only.includes(x.id));
 return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).slice(0, n).map(([x]) => x.id + "|" + x.d + "|carnet");
@@ -1798,6 +1909,7 @@ return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).
 
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
 function startCarnet(only) {
+carnetSweep();
 const plan = carnetPlan(carnetMax(), only);
 if (!plan.length) return screenHome();
 session = { carnet: true, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
@@ -1829,6 +1941,7 @@ const PREP_TASK = {
 autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
 revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
 mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
+complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (≈ 15 min pour un chapitre). Tu peux faire une pause et reprendre plus tard." },
 apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
 tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" , text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
 jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -1839,6 +1952,8 @@ jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 ques
 
 const prepTask = (kind) => {
 if (kind === "apres" && !(typeof atState === "function" && atState().runs.length)) return PREP_TASK.autoeval;
+
+if (kind === "apres" && typeof atUntested === "function") { const u = atUntested(atState()).length; if (u) return { ...PREP_TASK.apres, text: "Encore " + u + " compétence" + (u > 1 ? "s" : "") + " de ton évaluation pas testée" + (u > 1 ? "s" : "") + " : un test rapide les fait passer, puis tu révises ce qui coince." }; }
 if (kind === "tour" && state && state.prep) { let n = 4, at = false; try { const T = tourPlan(); n = T.plan.length; at = T.rat; } catch (e) {  }
 return { ...PREP_TASK.tour, text: n + " question" + (n > 1 ? "s" : "") + " : tes erreurs sur cette évaluation" + (at ? ", puis ce que ton test rapide a raté" : ", puis ce qui reste à consolider") + ", avec d'autres nombres." }; }
 return PREP_TASK[kind];
@@ -1852,6 +1967,7 @@ if (L <= 0) return "jourj";
 if (L === 1) return "tour";
 if (L === 2) return "mock";
 if (dt === prepStart() && L >= 3) return "autoeval";
+if (L === 3 && typeof screenFull === "function") return "complet";
 return "revision";
 }
 const prepKind = () => prepKindOn(day());
@@ -1863,8 +1979,17 @@ if (out.length > 8) { const keep = out.slice(0, 1).concat([{ gap: out.length - 7
 return out;
 }
 
+
+
+
 function tomorrowLabel() {
-if (Engine.prepActive(state) && prepLeft(state.prep.date, addDays(day(), 1)) >= 0) { const k = prepKindOn(addDays(day(), 1)); if (k === "tour") return PREP_TASK.tour.ic + " " + PREP_TASK.tour.label; if (k === "jourj") return "jour J : " + PREP_TASK.jourj.ic + " " + PREP_TASK.jourj.label; }
+const tm = addDays(day(), 1);
+if (Engine.prepActive(state) && prepLeft(state.prep.date, tm) >= 0) {
+const k = prepKindOn(tm), t = prepTask(k);
+if (k === "jourj") return "jour J : " + t.ic + " " + t.label;
+const steps = prepDays().filter((x) => !x.gap), i = steps.findIndex((x) => x.dt === tm) + 1;
+return t.ic + " " + t.label + (i ? " (évaluation : étape " + i + " sur " + steps.length + ")" : "");
+}
 return FORMATS[Engine.tomorrowFormat(state)].label;
 }
 function prepMark(kind) {
@@ -1877,6 +2002,7 @@ const ids = state.prep.ids.filter((id) => state.notions[id]);
 if (kind === "autoeval") return screenQcm();
 if (kind === "apres") { const A = typeof atState === "function" ? atState() : null; return A && A.runs.length ? atTest() : screenQcm(); }
 if (kind === "mock") return typeof screenMock === "function" ? screenMock() : screenHome();
+if (kind === "complet") return typeof screenFull === "function" ? screenFull() : screenHome();
 let plan;
 if (kind === "revision") { const c = carnetPlan(2, ids); plan = c.concat(Engine.planPrep(state).slice(c.length)); }
 else if (kind === "tour") plan = tourPlan().plan;
@@ -1910,7 +2036,10 @@ function prepPanel(left) {
 const kind = prepKind(), t = prepTask(kind), done = (state.prep.log || {})[day()], days = prepDays(), steps = days.filter((x) => !x.gap);
 const k = steps.findIndex((x) => x.dt === day()) + 1, nxt = steps.find((x) => x.dt > day());
 const A = state.autotest && state.autotest.key === state.prep.ids.join() ? state.autotest : null, R0 = A && A.runs.length ? A.runs[A.runs.length - 1].r : null;
-const okA = R0 ? Object.values(R0).filter((x) => x === 1).length : 0, nA = R0 ? Object.keys(R0).length : 0;
+
+const LA = A && typeof atLatest === "function" ? Object.values(atLatest(A)).map((x) => x.v) : R0 ? Object.values(R0) : [];
+const okA = LA.filter((x) => x === 1).length, nA = LA.length;
+const FT = state.fullTest && state.fullTest.key === state.prep.ids.join() ? state.fullTest : null, ftOk = FT ? Object.values(FT.res).filter((x) => x === 1).length : 0;
 const mk = state.mock && state.mock.done && state.mock.ids.join() === state.prep.ids.join() ? state.mock.done : null;
 const info = (x) => esc(prepJ(x.dt) + " · " + prepTask(x.kind).ic + " " + prepTask(x.kind).label + (x.dt === day() ? " (aujourd'hui)" : x.done ? " · fait ✓" : ""));
 return `<div class="card stack prep-head"><div class="spread"><div class="eyebrow">📝 Mon évaluation</div><button class="btn-ghost small" id="prepedit">Modifier</button></div>
@@ -1926,6 +2055,7 @@ return `<div class="card stack prep-head"><div class="spread"><div class="eyebro
     <p class="small muted">Touche un jour pour voir ce qu'on y fait.</p></div>
   <div class="card flat stack"><h3>En plus, quand tu veux</h3>
     <div class="tools2"><button class="btn-sec" id="prepauto">📋 ${A && A.runs.length ? "Ma grille" : "Autoévaluation"}<span class="small muted">${R0 ? okA + " juste" + (okA > 1 ? "s" : "") + " sur " + nA : "pas encore faite"}</span></button>
+    ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
     <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`;
 }
 function prepProgramHtml() {
@@ -1971,14 +2101,28 @@ by[k].push([n, s]);
 }
 const keys = co ? Object.keys(FREE_THEMES).filter((k) => by[k]) : [...Engine.themeOrder(order.filter((k) => k !== "_old").map((theme) => ({ theme })), p), ...(by._old ? ["_old"] : [])];
 const title = (k) => (co ? FREE_THEMES[k] : k === "_old" ? "Années précédentes" : Engine.themeLabel(k, p));
-const col = (s) => (!s.seen ? "var(--line)" : s.m >= 0.7 ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
 
-const etat = (s) => (!s.seen ? "pas encore essayée" : s.m >= 0.7 ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
-const rows = keys.map((k) => { const L = by[k], done = L.filter(([, s]) => s.seen && s.m >= 0.7).length;
+const col = (s) => (!s.seen ? "var(--line)" : Engine.mastered(s) ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
+
+const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+
+
+const MO = Engine.MASTER.ok, pips = (s) => { const n = Math.min(MO, MO - Engine.masteryGap(s).ok); return "●".repeat(n) + "○".repeat(MO - n); };
+const manque = (s) => { const g = Engine.masteryGap(s);
+if (g.ok) return (g.ok === 1 ? "encore une réussite" : "encore " + g.ok + " réussites") + " du premier coup";
+if (g.days) return "encore une réussite, un autre jour";
+if (g.hi) return "encore une réussite au niveau 2";
+if (!g.clean) return "encore une réussite pour effacer l'erreur récente";
+return "encore une réussite"; };
+const etat = (s) => (s.seen && !Engine.mastered(s) ? etat0(s) + " · " + pips(s) + " " + manque(s) : etat0(s));
+const presque = [];
+for (const k of keys) for (const [n, s] of by[k]) if (s.seen && !Engine.mastered(s) && k !== "_old") if (Engine.masteryGap(s).ok <= 1) presque.push([n, s]);
+const rows = keys.map((k) => { const L = by[k], done = L.filter(([, s]) => Engine.mastered(s)).length;
 return `<div style="margin:8px 0"><div class="spread small"><b>${esc(title(k))}</b><span class="muted">${done} / ${L.length} maîtrisées</span></div>
       <div class="pm-row">${L.map(([n, s]) => `<button type="button" class="pm-sq" title="${esc(n.label)}" aria-label="${esc(n.label)} : ${etat(s)}" data-i="${esc(n.label)} — ${etat(s)}" style="background:${col(s)}"></button>`).join("")}</div><div class="pm-info small" hidden></div></div>`; }).join("");
-return `<div class="card stack pmap-card"><div class="eyebrow">Ma carte de progression</div>${rows}
-    <p class="small muted">Vert : maîtrisé · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
+const pres = presque.slice(0, 4).map(([n, s]) => `<div class="small pm-pres"><span class="pm-pips" aria-hidden="true">${pips(s)}</span> ${esc(n.label)} <span class="muted">· ${esc(manque(s))}</span></div>`).join("");
+return `<div class="card stack pmap-card"><div class="eyebrow">Ma carte de progression</div>${pres ? `<div class="stack pm-presque" style="gap:6px"><b class="small">✨ Presque maîtrisées</b>${pres}</div>` : ""}${rows}
+    <p class="small muted">Vert : maîtrisé (3 réussites du premier coup ●●●, sur 2 jours au moins, dont une au niveau 2) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
 }
 function startSession() {
 const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
@@ -2157,7 +2301,7 @@ noRedo: !!redo || session.fmt === "auto" || Engine.struggling(state),
 sub: session.ctest ? session.ctest.label : "",
 
 
-eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>`  : ""))((session.carnet ? "À polir · " + nTxt : session.free ? "Ma pépite du jour · " + nTxt : session.weekly ? "⛏️ La mine · problème de la semaine"  : session.ctest ? "Me tester · " + nTxt  : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
+eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>`  : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.weekly ? "⛏️ La mine · problème de la semaine"  : session.ctest ? "Me tester · " + nTxt  : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
 
 
 onGuided: (delta) => {
@@ -2167,7 +2311,7 @@ session.ypg = (session.ypg || 0) + yp; session.rebuilt = (session.rebuilt || 0) 
 if (back || yp) toast("🪜 Tu as reconstruit la solution" + (yp ? " : +1 pépite" : "") + "." );
 },
 onDone: (res) => {
-const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial);
+const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial, q);
 
 if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); }
 else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans)) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
@@ -2197,7 +2341,7 @@ const w = redo ? 0 : res.dontKnow ? 0.4 : 1;
 res.delta = w ? Engine.updateElo(state, id, q.d, sc, w) : 0;
 
 session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo)) + (session.weekly && res.solved && !redo ? ypAdd(state, YP.weekly, "w") : 0);
-session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1;
+session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1;  if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1;
 if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; }
 session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
 const fil0 = (state.streak && state.streak.count) || 0;
@@ -2230,7 +2374,8 @@ nextQuestion();
 const KEYS = ["7", "8", "9", "/", "(", ")", "⌫", "4", "5", "6", "*", "^", "√", "π", "1", "2", "3", "-", "x", "y", "=", "0", ",", "+", ";", "⌨"];
 
 
-const isTerm = (v) => { const m = String(+(+v).toPrecision(12)).match(/^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/); return !!m && (m[1] || "").length - (+m[2] || 0) <= 8; };
+
+const isTerm = (v) => { const m = String(+(+v).toPrecision(15)).match(/^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/); return !!m && (m[1] || "").length - (+m[2] || 0) <= 8; };
 function exactNote(spec, text) {
 if (!spec) return "";
 const t = text || "", notes = [];
@@ -2265,7 +2410,9 @@ const isSetSpec = (spec) => !!spec && (spec.kind === "solset" || spec.kind === "
 
 
 const niceQ = (x) => { if (!isFinite(x) || Math.abs(x) < 1e-3) return false; for (let d = 1; d <= 12; d++) if (Math.round(x * d) !== 0 && Math.abs(x * d - Math.round(x * d)) < 1e-6) return true; return false; };
-const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || isTerm(v)) return []; if (!spec.radical && !spec.pi && niceQ(v)) return [];  const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
+
+
+const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.radical && !spec.pi && isTerm(v))) return []; if (!spec.radical && !spec.pi && niceQ(v)) return [];  const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
 const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : []);  return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
 .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 
@@ -2433,7 +2580,12 @@ const notion = NOTIONS.find((n) => n.id === q.id);
 const code = q.code;
 let tries = 0, finished = false, active = null, hintsShown = [];
 const ok = q.parts.map(() => false);
-h(`<div class="spread">${brand}</div><div class="eyebrow">${opt.eyebrow}</div>
+
+
+
+const stopHtml = session && !opt.single ? sessStopHtml("pstop") : "";
+setTimeout(() => { const b = document.getElementById("pstop"); if (b) b.onclick = sessStop; }, 0);
+h(`<div class="spread">${brand}</div>${stopHtml}<div class="eyebrow">${opt.eyebrow}</div>
   <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
   <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
@@ -2557,13 +2709,22 @@ document.getElementById("idk").onclick = () => { if (!finished) end(true); };
 }
 
 
+
+
+const sessStopHtml = (id) => `<div class="spread"><span></span><button type="button" class="btn-ghost small sess-stop" id="${id}">${session.answered > 0 ? "Terminer ici" : "← " + (session.weekly || session.dig ? "La mine" : "Accueil")}</button></div>`;
+function sessStop() {
+if (session && session.answered > 0) { session.stopped = true; screenSummary(); return; }
+homeTab = session && (session.weekly || session.dig) ? "prob" : "today"; session = null; screenHome();
+}
+
 function renderQuestion(q, opt) {
 if (q.parts) return renderProblem(q, opt);
 const notion = NOTIONS.find((n) => n.id === q.id);
 const code = q.code;
 let tries = 0, finished = false, inputMode = "none";
 h(`<div class="spread">${brand}</div>
-  ${session && !opt.single && session.answered > 0 ? '<div class="spread"><span></span><button class="btn-ghost small" id="stop">Terminer ici</button></div>' : ""}
+  ${session && !opt.single ? sessStopHtml("stop")  : ""}
+  ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" }
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
   <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -2576,6 +2737,7 @@ h(`<div class="spread">${brand}</div>
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
 const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
 sigWatchLesson(S); pageQ = code; bindScratch(S);
+if (opt.pause) document.getElementById("qpause").onclick = () => opt.pause();
 const inp = document.getElementById("ans"), prev = document.getElementById("prev"), fb = document.getElementById("fb");
 
 
@@ -2603,7 +2765,7 @@ showPreview(); ansInView(inp);
 }));
 if (!window.matchMedia("(pointer: fine)").matches) inp.addEventListener("focus", () => ansInView(inp, true));
 const stopBtn = document.getElementById("stop");
-if (stopBtn) stopBtn.onclick = () => { if (session) session.stopped = true; screenSummary(); };
+if (stopBtn) stopBtn.onclick = sessStop;
 
 let lastDiag = null, lastAns = null;
 const end = (solved, dontKnow) => {
@@ -2776,18 +2938,20 @@ if (!(n > 0) || reducedMotion()) return;
 const r = [from, document.getElementById("check"), app.querySelector(".card.pop")].map((e) => e && e.getBoundingClientRect && e.getBoundingClientRect()).find((b) => b && b.width && b.bottom > 0 && b.top < innerHeight);
 if (!r) return;
 const f = document.createElement("div"); f.className = "nugfly"; f.setAttribute("aria-hidden", "true");
-f.innerHTML = `<span class="nugfly-ic">${NUG_MINI()}</span><b>+${n}</b>`;
-const x0 = Math.min(innerWidth - 108, Math.max(8, r.left + r.width / 2 - 50)), y0 = Math.max(8, r.top + Math.min(r.height, 60) / 2 - 20);
+
+
+
+f.innerHTML = `<i class="nugfly-halo"></i><span class="nugfly-ic">${NUG_MINI()}</span><b>+${n}</b>${[0, 1, 2, 3].map((i) => `<i class="nugfly-spk s${i}">✦</i>`).join("")}`;
+const x0 = Math.min(innerWidth - 128, Math.max(8, r.left + r.width / 2 - 60)), y0 = Math.max(8, r.top + Math.min(r.height, 60) / 2 - 26);
 f.style.left = x0 + "px"; f.style.top = y0 + "px";
 document.body.appendChild(f);
 const tg = [...document.querySelectorAll(".eb-unit, .yp-gems, .yp-row .yp-n")].map((e) => e.getBoundingClientRect()).find((b) => b.width && b.bottom > 0 && b.top < innerHeight);
-
-
-const dx = tg ? tg.left + tg.width / 2 - (x0 + 50) : 26, dy = tg ? tg.top + tg.height / 2 - (y0 + 20) : -Math.min(150, y0 + 10);
-const a = f.animate([{ transform: "translate(0,0) scale(.6)", opacity: 0 }, { transform: "translate(0,-4px) scale(1.15)", opacity: 1, offset: 0.16 },
-{ transform: "translate(0,-8px) scale(1)", opacity: 1, offset: 0.3 }, { transform: `translate(${dx * 0.35}px,${dy * 0.6}px) scale(1)`, opacity: 1, offset: 0.65 },
-{ transform: `translate(${dx}px,${dy}px) scale(${tg ? 0.6 : 0.92})`, opacity: 0 }], { duration: 700, easing: "cubic-bezier(.35,.6,.45,1)", fill: "forwards" });
-a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1100);
+const dx = tg ? tg.left + tg.width / 2 - (x0 + 60) : 26, dy = tg ? tg.top + tg.height / 2 - (y0 + 26) : -Math.min(170, y0 + 10);
+const a = f.animate([{ transform: "translate(0,6px) scale(.5)", opacity: 0 }, { transform: "translate(0,-6px) scale(1.3)", opacity: 1, offset: 0.14 },
+{ transform: "translate(0,-10px) scale(1.12)", opacity: 1, offset: 0.26 }, { transform: "translate(0,-12px) scale(1.12)", opacity: 1, offset: 0.42 },
+{ transform: `translate(${dx * 0.3}px,${dy * 0.55 - 12}px) scale(1.02)`, opacity: 1, offset: 0.7 },
+{ transform: `translate(${dx}px,${dy}px) scale(${tg ? 0.55 : 0.9})`, opacity: 0 }], { duration: 1100, easing: "cubic-bezier(.35,.6,.45,1)", fill: "forwards" });
+a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1600);
 }
 
 
@@ -3008,9 +3172,11 @@ h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · 
     <div class="act-step" id="cs3" hidden><div class="act-h"><span class="act-n">3</span> Le fin mot</div><div class="sol">${q.reveal}</div>
       <div class="rule"><b>🧠 Ici, tu as utilisé</b> ${q.outil}</div><p class="small muted code cur-code">${q.code}</p></div>
   </div>
+  <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
+  ${"" }
   <button class="btn-primary btn-big" id="cnext" hidden>Un autre trésor caché</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
-pageQ = q.code;
+pageQ = q.code; bindRecap();
 const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
 const $ = (x) => document.getElementById(x), inp = $("cans"), prev = $("cprev");
 const show = (el) => { el.hidden = false; el.classList.add("pop"); typeset(el); setTimeout(() => el.scrollIntoView && el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
@@ -3039,7 +3205,8 @@ inp.disabled = true; ["kp", "cok", "cidk"].forEach((x) => $(x) && $(x).remove())
 app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });
 const val = (q.calc.range ? "environ " : "") + String(+(+q.calc.value).toFixed(roundC ? Math.max(0, -Math.floor(Math.log10(roundC))) : 4)).replace(/^\d+/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, "'")).replace(".", ",");
 $("cfb").innerHTML = `<div class="fb ${calcOk ? "ok" : "hint"} pop">${calcOk ? "✓ Juste !" : "Réponse : " + val}
-      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + esc(q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i]) + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i]  + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+typeset($("cfb"));
 show($("cs3")); $("cnext").hidden = false;
 };
 const go = () => {
@@ -3198,7 +3365,7 @@ if (!ids.length) return "";
 const lab = (id) => nLabel(id);
 const ok = ids.filter((id) => r[id].ok === r[id].n), mid = ids.filter((id) => r[id].ok > 0 && r[id].ok < r[id].n), ko = ids.filter((id) => !r[id].ok);
 const line = (ic, t, arr, note) => arr.length ? `<div class="sum-line"><span>${ic}</span><div><b>${t}</b><div class="small">${arr.map(lab).join(" · ")}</div>${note ? `<div class="small muted">${note}</div>` : ""}</div></div>` : "";
-return `<div class="card flat stack sum-notions">${line("✅", ok.length > 1 ? "Réussies" : "Réussie", ok)}${line("📈", "En progrès", mid, "Une partie juste : encore une ou deux séances.")}${line("🔁", ko.length > 1 ? "Reviendront bientôt" : "Reviendra bientôt", ko, (state.carnet || []).length ? "Rangées dans ton carnet d'erreurs, à refaire quand tu veux." : "L'app te les reproposera dans les prochains jours.")}</div>`;
+return `<div class="card flat stack sum-notions">${line("✅", ok.length > 1 ? "Réussies" : "Réussie", ok)}${line("📈", "En progrès", mid, "Une partie juste : encore une ou deux séances.")}${line("🔁", ko.length > 1 ? "Reviendront bientôt" : "Reviendra bientôt", ko, (state.carnet || []).length ? "Rangées dans « À polir », à refaire quand tu veux." : "L'app te les reproposera dans les prochains jours.")}</div>`;
 }
 
 function sumGoal(g) {
@@ -3221,13 +3388,19 @@ return `<div class="spread"><span>Réussies</span><b>${String(Math.round(sc * 10
 
 function sumTitle(n, sc) {
 if (sc >= n * 0.8) return "Excellente séance !";
-const P = [session.solvedN ? plur(session.solvedN, "question réussie", "questions réussies") : "", session.rebuilt ? plur(session.rebuilt, "solution reconstruite", "solutions reconstruites") : "",
+
+
+
+const sv = session.solvedN || 0, f1 = Math.min(sv, session.firstN || 0);
+const more = !!(session.rebuilt || session.fixedN), dont = f1 === sv ? "" : f1 ? (more ? " (dont " + f1 + " du premier coup)" : ", dont " + f1 + " du premier coup") : " en t'y reprenant";
+const P = [sv ? plur(sv, "question réussie", "questions réussies") + dont : "", session.rebuilt ? plur(session.rebuilt, "solution reconstruite", "solutions reconstruites") : "",
 session.fixedN ? plur(session.fixedN, "pépite polie", "pépites polies") : ""].filter(Boolean);
 const txt = P.length > 1 ? P.slice(0, -1).join(", ") + " et " + P[P.length - 1] : P[0];
 if (sc >= n * 0.5) return txt ? "Bonne séance : " + txt + "." : "Bonne séance.";
 return txt ? "Aujourd'hui : " + txt + "." : plur(n, "question travaillée", "questions travaillées") + " : c'est en pratiquant qu'on progresse.";
 }
 function screenSummary() {
+{ const k = carnetSweep(); if (k && session) session.fixedN = (session.fixedN || 0) + k; }
 if (state) { delete state.resume; if (session && session.answered) state.firstDone = true; save(); }
 if (session && session.answered && !session.counted) { session.counted = true; UI.sessN = (+UI.sessN || 0) + 1; uiSave(); storagePersist(); }
 if (session && session.weekly && state) { state.weeklyDone = weekKey(); save(); }
@@ -3389,15 +3562,21 @@ else if (!showCode() && !restoreFromHash()) { if (state && state.placed) screenH
 
 
 
-(() => {
-const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
-if (!standalone || typeof LOGO_NUGGET !== "string" || location.hash.length > 1) return;
+
+function showSplash() {
 const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
 
 
 const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
-d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div>`;
+d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
 document.body.appendChild(d);
-const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 350); };
-d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 2300);
-})();
+
+
+const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;
+const D = Math.max(172, Math.min(0.6 * W, 300, H - th - gap - 2 * m)), top = Math.max(m, (H - (D + gap + th)) / 2);
+d.style.setProperty("--sp-s", String(D / 172)); d.style.setProperty("--sp-y", Math.round(top + D / 2 - H / 2) + "px");
+tx.style.top = Math.round(top + D + gap) + "px";
+const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
+d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500);
+}
+if (((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) showSplash();
