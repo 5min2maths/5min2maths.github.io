@@ -1350,7 +1350,10 @@ const Engine = {
   },
   // « Changer de format » : toujours le même ordre (défi → automatismes → applications → mixte → révision → défi…), demande du 19.11.
   otherFormat(state) {
-    const cur = this.todayFormat(state), order = Object.keys(FORMATS);
+    /* 29.11 soir (enseignant : « ça switchait pas bien au bout de quelques clics ») : le jour du positionnement, le défi est
+       refusé par todayFormat ; le bouton tombait dessus, todayFormat le remplaçait au clic suivant et on tournait en rond sur
+       2–3 formats. On saute les formats refusés aujourd'hui : chaque clic donne le format suivant, tous y passent. */
+    const cur = this.todayFormat(state), order = Object.keys(FORMATS).filter((f) => !(f === "defi" && state.placedOn === day()));
     state.today = { date: day(), f: order[(order.indexOf(cur) + 1) % order.length] };
     return state.today.f;
   },

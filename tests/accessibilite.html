@@ -66,6 +66,10 @@ try {
   }
   // Réglages par l'interface : le bouton change le state et la racine.
   state.a11y = undefined; uiApply(); screenSettings();
+  /* 29.11 soir : thème au choix (comme le téléphone / clair / sombre) */
+  document.querySelector('#themeset button[data-v="dark"]').click(); ok(document.documentElement.dataset.theme === "dark" && localStorage.getItem("m2m-theme") === "dark", "thème sombre forcé");
+  document.querySelector('#themeset button[data-v="light"]').click(); ok(document.documentElement.dataset.theme === "light", "thème clair forcé");
+  document.querySelector('#themeset button[data-v="auto"]').click(); ok(!document.documentElement.dataset.theme && !localStorage.getItem("m2m-theme"), "thème : comme le téléphone");
   document.querySelector('#hc button[data-v="1"]').click(); document.querySelector('#font button[data-v="1"]').click(); document.querySelector('#fs button[data-v="1.3"]').click();
   ok(eq(state.a11y, { fs: 1.3, font: 1, hc: 1 }) && R.dataset.hc === "1" && R.dataset.font === "lisible" && R.style.getPropertyValue("--fs").trim() === "1.3", "Réglages : clics → state " + JSON.stringify(state.a11y));
   // 3) Contrastes (WCAG AA ≥ 4,5)

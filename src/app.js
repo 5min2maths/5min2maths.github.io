@@ -14,6 +14,12 @@ var errMem = null; // repli en mémoire si localStorage est indisponible
 // Accord pour les statistiques (24.11, option A de tools/confidentialite.md, accord de l'enseignant) : rien n'est envoyé
 // (visites, séances, signaux, votes, erreurs techniques) sans un « Oui » explicite ; les commentaires 💬, écrits
 // volontairement, partent toujours. Le choix se change dans les Réglages.
+/* 29.11 soir (enseignant : « comment passer l'app en sombre ? ») : thème au choix dans Réglages — comme le téléphone (défaut),
+   clair ou sombre ; style.css connaît déjà :root[data-theme]. Appliqué aussi dans l'en-tête de la page (build.py), sans flash. */
+function themeGet() { try { const v = localStorage.getItem("m2m-theme"); return v === "light" || v === "dark" ? v : "auto"; } catch (e) { return "auto"; } }
+function themeApply(v = themeGet()) { try { const r = document.documentElement; if (v === "auto") delete r.dataset.theme; else r.dataset.theme = v; } catch (e) {} }
+function themeSet(v) { try { if (v === "auto") localStorage.removeItem("m2m-theme"); else localStorage.setItem("m2m-theme", v); } catch (e) {} themeApply(v); }
+themeApply();
 function statsOk() { try { return localStorage.getItem("m2m-stats") === "oui"; } catch (e) { return false; } }
 function statsAsked() { try { return !!localStorage.getItem("m2m-stats"); } catch (e) { return true; } }
 function statsSet(v) { try { localStorage.setItem("m2m-stats", v ? "oui" : "non"); } catch (e) {} }
@@ -999,8 +1005,8 @@ function screenHome() {
     const backHome = () => { homeTab = "today"; screenHome(); };
     app.querySelectorAll(".door").forEach((b) => (b.onclick = () => {
       const d = b.dataset.door;
-      if (d === "cur") return withX(() => screenCurious(typeof Curieux !== "undefined" ? Curieux.pick(state) : null, backHome, "onglet"));
-      if (d === "hist") return withX(() => screenHistory(Histoire.pick(state).k, backHome));
+      if (d === "cur") return withX(() => openCur(backHome, "onglet"));
+      if (d === "hist") return withX(() => openHist(backHome));
       homeTab = d; screenHome();
     }));
     app.querySelectorAll(".sess-seg button").forEach((b) => (b.onclick = () => { state.homeMode = b.dataset.m; save(); screenHome(); }));
@@ -1035,8 +1041,8 @@ function screenHome() {
   on("recapok", () => { state.recapSeen = weekKey(); save(); screenHome(); });
   if (!state.tourDone) tourShow();
   on("wp", () => { session = { plan: [wp], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion(); });
-  on("curgo", () => withX(() => screenCurious(Curieux.pick(state), () => { homeTab = "prob"; screenHome(); }, "onglet")));
-  if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => screenHistory(k, () => { homeTab = "prob"; screenHome(); }));
+  on("curgo", () => withX(() => openCur(() => { homeTab = "prob"; screenHome(); }, "onglet")));
+  if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => openHist(() => { homeTab = "prob"; screenHome(); }, k));
   on("comps", screenComps);
   on("prep", screenPrep); on("prepedit", screenPrep);
   if (typeof screenMock === "function") on("mock", screenMock);
@@ -1211,6 +1217,7 @@ function screenSettings() {
   <div class="card flat stack"><h3>Affichage</h3>
     <span class="small muted" id="fs-l">Taille du texte</span><div class="seg" id="fs" role="group" aria-labelledby="fs-l">${A11Y_FS.map(([v, l]) => `<button aria-pressed="${A.fs === v}" data-v="${v}">${l}</button>`).join("")}</div>
     <span class="small muted" id="font-l">Police</span><div class="seg" id="font" role="group" aria-labelledby="font-l"><button aria-pressed="${!A.font}" data-v="0">Habituelle</button><button aria-pressed="${!!A.font}" data-v="1">Plus lisible</button></div>
+    <span class="small muted" id="th-l">Thème</span><div class="seg" id="themeset" role="group" aria-labelledby="th-l">${[["auto", "Comme le téléphone"], ["light", "Clair"], ["dark", "Sombre"]].map(([v, l]) => `<button aria-pressed="${themeGet() === v}" data-v="${v}">${l}</button>`).join("")}</div>
     <span class="small muted" id="hc-l">Contraste</span><div class="seg" id="hc" role="group" aria-labelledby="hc-l"><button aria-pressed="${!A.hc}" data-v="0">Normal</button><button aria-pressed="${!!A.hc}" data-v="1">Renforcé</button></div>
     <span class="small muted" id="st-l">Statistiques anonymes pour améliorer l'app</span><div class="seg" id="statsset" role="group" aria-labelledby="st-l"><button aria-pressed="${statsOk()}" data-v="1">J'aide</button><button aria-pressed="${!statsOk()}" data-v="0">Ne rien envoyer</button></div>
     <span class="small muted">Vibrer à chaque réponse (téléphone)</span><div class="seg" id="vib"><button aria-pressed="${UI.vib}" data-v="1">Oui</button><button aria-pressed="${!UI.vib}" data-v="0">Non</button></div>${ecranOpt ? `
@@ -1229,6 +1236,7 @@ function screenSettings() {
   app.querySelectorAll("#hc button").forEach((b) => (b.onclick = () => setA("hc", +b.dataset.v)));
   app.querySelectorAll("#ecran button").forEach((b) => (b.onclick = () => { UI.ecran = b.dataset.v; uiSave(); ecranApply(); screenSettings(); const f = document.querySelector(`#ecran button[data-v="${b.dataset.v}"]`); if (f) f.focus(); }));
   app.querySelectorAll("#vib button").forEach((b) => (b.onclick = () => { UI.vib = b.dataset.v === "1"; uiSave(); if (UI.vib) buzz(true); screenSettings(); }));
+  app.querySelectorAll("#themeset button").forEach((b) => (b.onclick = () => { themeSet(b.dataset.v); screenSettings(); }));
   app.querySelectorAll("#statsset button").forEach((b) => (b.onclick = () => { statsSet(b.dataset.v === "1"); screenSettings(); }));
   document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
   document.getElementById("legal").onclick = () => screenLegal(screenSettings);
@@ -3157,6 +3165,38 @@ function curiousCard() {
 // Facultatif : ni Mathélo, ni série, ni carnet d'erreurs. back : écran de retour.
 // Signaux muets (21.11) : une ligne « q » par question curieuse, genre « curieux », code cur-… ; aide : P pari juste,
 // p pari faux, s réponse affichée ; issue ok1 / ok2 / faux / idk / quitte. Rien n'est envoyé en consultation par lien.
+/* 29.11 soir (décision de l'enseignant : « bloquer à une fois par jour », « ça peut faire un incentive pour revenir ») :
+   Trésors cachés et Chercheurs d'or = UN nouveau par jour chacun, + 1 le jour où la récolte du jour est faite ; une fois
+   ouvert, il compte (le rouvrir le même jour ne coûte rien : bouton « Reprendre ») ; les déjà découverts restent consultables
+   (relire ne compte pas). Les liens partagés (#q-cur-…) et le « secret du logo » ne passent pas par ici. */
+function dailyList(kind) { const t = day(); if (!state.daily || state.daily.date !== t) state.daily = { date: t, cur: [], hist: [] }; return state.daily[kind] || (state.daily[kind] = []); }
+function dailyMax() { const t = day(); return 1 + ((state.history || []).some((x) => x && x.date === t && x.n > 0) ? 1 : 0); }
+function dailyLeft(kind) { return !!state && dailyList(kind).length < dailyMax(); }
+function openCur(back, from = "") {
+  if (typeof Curieux === "undefined") return back();
+  if (!state || dailyLeft("cur")) { const q = Curieux.pick(state); if (q && state) { dailyList("cur").push(q.key); save(); } return screenCurious(q, back, from); }
+  return screenDailyDone("cur", back, from);
+}
+function openHist(back, k0) {
+  if (!state || dailyLeft("hist")) { const k = k0 != null && !isNaN(k0) ? k0 : Histoire.pick(state).k; if (state) { dailyList("hist").push(k); save(); } return screenHistory(k, back); }
+  return screenDailyDone("hist", back);
+}
+function screenDailyDone(kind, back, from = "") {
+  const cur = kind === "cur", L = dailyList(kind), bonus = dailyMax() === 1;
+  const curT = (key) => { try { const q = Curieux.build(key); return q ? q.titre || "Trésor" : ""; } catch (e) { return ""; } };
+  const item = (x, i, pre) => cur ? (curT(x) ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(curT(x))}</button>` : "") : HISTOIRE[x] ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(HISTOIRE[x].titre)}</button>` : "";
+  const all = cur ? (state.curSeen || []).filter((x) => !L.includes(x)).slice().reverse() : HISTOIRE.map((H, k) => k).filter((k) => (state.histSeen || []).includes(HISTOIRE[k].titre) && !L.includes(k));
+  h(`${brand}${backTop("ddb0")}<div class="eyebrow">${cur ? "🔍 Trésors cachés" : "📜 Chercheurs d'or"}</div>
+  <div class="card pop stack"><h2>${cur ? "Le prochain trésor t'attend demain" : "La prochaine histoire t'attend demain"}</h2>
+  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta récolte du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
+  ${L.length ? `<div class="card stack"><b>Aujourd'hui</b><span class="small muted">Tu peux ${cur ? "le" : "la"} reprendre quand tu veux.</span>${L.map((x, i) => item(x, i, "t")).join("")}</div>` : ""}
+  ${all.length ? `<details class="card stack"><summary><b>Déjà découverts (${all.length})</b></summary><div class="stack">${all.map((x, i) => item(x, i, "a")).join("")}</div></details>` : ""}
+  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma récolte du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
+  const open = (x) => (cur ? screenCurious(Curieux.build(x), back, from) : screenHistory(x, back));
+  app.querySelectorAll("[data-dd]").forEach((b) => (b.onclick = () => { const v = b.dataset.dd, i = +v.slice(1); open(v[0] === "t" ? L[i] : all[i]); }));
+  const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
+  document.getElementById("ddb").onclick = back; const b0 = document.getElementById("ddb0"); if (b0) b0.onclick = back;
+}
 function screenCurious(q, back, from = "") {
   if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
   if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
@@ -3177,7 +3217,7 @@ function screenCurious(q, back, from = "") {
   </div>
   <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
   ${"" /* 29.11 (commentaire de l'auteur sur cur-tva) : rappel de l'énoncé collé en haut quand on fait défiler, comme dans les problèmes (bindRecap) */}
-  <button class="btn-primary btn-big" id="cnext" hidden>Un autre trésor caché</button>
+  <button class="btn-primary btn-big" id="cnext" hidden>${dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
   pageQ = q.code; bindRecap();
   const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
@@ -3224,7 +3264,7 @@ function screenCurious(q, back, from = "") {
   };
   $("cok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
   $("cidk").onclick = () => finish(false, true);
-  $("cnext").onclick = () => screenCurious(Curieux.pick(state), back, from);
+  $("cnext").onclick = () => openCur(back, from);
   $("cback").onclick = back; $("cback0").onclick = back;
 }
 
@@ -3244,7 +3284,7 @@ function screenHistory(k, back) {
       <div class="actions"><button class="btn-primary" id="hok">Vérifier</button><button class="btn-sec" id="hidk">Voir la réponse</button></div></div><div id="hfb" aria-live="polite"></div>
       ${scratchHtml() /* 27.11 (commentaire de l'auteur, hist-21 : « zone brouillon ici aussi ») */}</div><div id="hmore"></div>
     <p class="small muted">Lien avec : ${H.lien}</p></div>
-  <button class="btn-primary btn-big" id="hnext">Une autre histoire</button>
+  <button class="btn-primary btn-big" id="hnext">${dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
   <button class="btn-ghost" id="hback">Retour</button>`);
   pageQ = "hist-" + k;
   typeset(app); bindScratch(null);
@@ -3268,7 +3308,7 @@ function screenHistory(k, back) {
   bindKeypad(() => inp, () => previewOf(inp, prev, spec));
   $("hok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
   $("hidk").onclick = () => finish(false);
-  $("hnext").onclick = () => screenHistory(Histoire.other(k), back);
+  $("hnext").onclick = () => openHist(back);
   $("hback").onclick = back; $("hback0").onclick = back;
   window.scrollTo(0, 0);
 }
@@ -3472,7 +3512,7 @@ function screenSummary() {
   if (nb || newGrade || nivUp) setTimeout(bigMoment, 250); /* 28.11 : étincelles dorées, grands moments seulement */ { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
   updBanner("bilan"); ypCount(); /* 28.11 (animations, n° 2) : pépites qui défilent */
   document.getElementById("home").onclick = () => { homeTab = "today"; screenHome(); }; /* 28.11 (testeur : après le problème de la semaine, « Retour à l'accueil » rouvrait la page du problème) */
-  const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => screenCurious(Curieux.pick(state), screenHome, "bilan"); };
+  const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => openCur(screenHome, "bilan"); };
   bindCur();
   /* 27.11 (agent poids) : paquet « x » pas encore arrivé (séance très rapide après l'ouverture) : le bouton apparaît à son arrivée */
   if (!xReady()) window.loadPack("x").then(() => { const sl = document.getElementById("curslot"); if (sl) { sl.outerHTML = curBonus(); bindCur(); } }, () => {});

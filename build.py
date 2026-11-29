@@ -70,7 +70,8 @@ pwa_head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="them
             # d'Android et l'animation) : app installée, dès le <head>, fond uni #fbfcfe (= background_color du manifeste) et
             # page masquée jusqu'à ce que showSplash (app.js) pose l'animation ; filet de sécurité 6 s.
             '<style>html.pre-splash body{background:#fbfcfe!important}html.pre-splash body>:not(.splash){visibility:hidden}</style>\n'
-            '<script>try{if((matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&location.hash.length<=1){'
+            '<script>try{var t=localStorage.getItem("m2m-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>\n'
+    '<script>try{if((matchMedia("(display-mode: standalone)").matches||navigator.standalone)&&location.hash.length<=1){'
             'document.documentElement.classList.add("pre-splash");setTimeout(function(){document.documentElement.classList.remove("pre-splash")},6000)}}catch(e){}</script>\n')
 # 24.11 (chantier F2, chargement par niveau ; plan : tools/chargement.md) : docs/app.js = code commun ; un paquet par
 # niveau (docs/p-<niveau>.js) ; docs/start.js = app.js (démarrage). Le chargeur en ligne charge les paquets requis pour

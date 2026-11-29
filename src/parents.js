@@ -26,6 +26,18 @@ const Parents = {
     if (typeof window.ensurePacks === "function") { try { await window.ensurePacks(raw.p); } catch (e) {} }
     return { raw, s: Backup.unpack(raw, raw.t || day()) };
   },
+  ansShow(a, q) { try { return typeof previewHtml === "function" ? previewHtml(String(a), { ...(q.spec || {}), final: true }) : esc(a); } catch (e) { return esc(a); } },
+  ask(q, x, N) {
+    x = x || {}; const L = [];
+    const txt = String(q.q || "").replace(/\\\(.*?\\\)/g, " x ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const Ls = typeof LESSONS !== "undefined" && LESSONS[q.id], regle = Ls && Ls.titre ? Ls.titre : this.label(q.id);
+    if (x.a) L.push(`<li>${N} avait répondu ${this.ansShow(x.a, q)}. Demandez : « Comment as-tu trouvé ça ? »</li>`);
+    else L.push(`<li>« Montre-moi ce que tu as fait. »</li>`);
+    if (q.parts || txt.length > 120) L.push(`<li>« Qu'est-ce qu'on cherche ? Quelles données de l'énoncé servent ? »</li>`);
+    else if (q.fig) L.push(`<li>« Montre-moi sur la figure ce qu'on connaît et ce qu'on cherche. »</li>`);
+    else L.push(`<li>« Quelle règle s'applique ici ? »${regle ? ` <span class="muted">(pour vous : ${esc(regle)})</span>` : ""}</li>`);
+    return `<div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small">${L.join("")}</ul></div>`;
+  },
   label(id) { const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id); return (n && n.label) || ""; },
   /* Question du carnet, telle que l'enfant l'a vue (même exigence qu'en séance au CO, comme showCode). */
   problem(code) {
@@ -179,6 +191,10 @@ async function screenParentView(id, opt = {}) {
     return `<details class="par-fold"><summary>📘 Rappel de cours : ${Ls.titre}</summary><div class="small"><p>${Ls.intro || ""}</p><p>${Ls.regle}</p>${ex ? `<p class="muted">Exemple : ${ex}</p>` : ""}</div></details>`;
   };
   const STEPS = pbs.map((p) => (p.q.guide && p.q.guide.length ? p.q.guide.map((g) => `<div>${g.ask}</div>${g.sol ? `<details class="par-fold"><summary class="small">Réponse de cette étape</summary><div class="small">${g.sol}</div></details>` : ""}`) : (splitSol(p.q.sol) || []).map((t2) => `<div>${t2}</div>`)));
+  /* 29.11 soir (enseignant : « trop générique, pas applicable dans tous les cas ») : étape 1 propre au problème —
+     sa réponse si on la connaît (« Comment as-tu trouvé … ? »), puis UNE question selon le genre : problème en situation,
+     figure, ou calcul (avec le nom de la règle pour le parent). */
+  const askHtml = (p) => Parents.ask(p.q, p.x, N);
   const pbHtml = (p, i) => {
     const q = p.q, x = p.x, lab = Parents.label(q.id);
     const steps = STEPS[i];
@@ -186,7 +202,7 @@ async function screenParentView(id, opt = {}) {
     return `<details class="card flat stack par-pb" ${i === 0 ? "open" : ""}><summary><b>Problème ${i + 1}</b>${lab ? ` · <span class="small">${esc(lab)}</span>` : ""}</summary>
       <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
       ${q.parts ? `<ol class="small">${q.parts.map((pp) => `<li>${pp.label}</li>`).join("")}</ol>` : ""}
-      <div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small"><li>« Qu'est-ce qu'on cherche ? »</li><li>« Qu'est-ce que tu sais déjà, dans l'énoncé ? »</li><li>« Tu peux m'expliquer comment tu t'y es pris·e ? »</li></ul></div>
+      ${askHtml(p)}
       ${steps.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si ${N} bloque.</span><div class="par-hints" data-n="0"></div><button type="button" class="btn-sec small par-next" data-pb="${i}">Indice suivant (1 sur ${steps.length})</button></div>` : ""}
       ${trap}
       ${lessonOf(q.id)}

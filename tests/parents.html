@@ -86,6 +86,7 @@ async function importAs(code, nick) {
     ok(q1 && q2 && q1.q === q2.q && q1.sol === q2.sol && q1.code === last.code, "problème régénéré identique " + last.code);
     ok(pbs[0].querySelector(".qtext") && pbs[0].querySelector(".par-sol") && !pbs[0].querySelector(".par-sol").open, "énoncé, solution repliée");
     ok(/Commencez par lui demander/.test(pbs[0].textContent), "questions à poser");
+    ok(pbs[0].querySelector(".par-step").querySelectorAll("li").length === 2 && !/Qu'est-ce que tu sais déjà/.test(pbs[0].textContent), "29.11 soir : deux questions propres au problème (réponse ou « Montre-moi », puis selon le genre)");
     ok(app.querySelector(".par-diag") && /additionné au lieu de multiplier/.test(app.textContent), "erreur repérée affichée");
     const nb = pbs[0].querySelector(".par-next");
     if (nb) { nb.click(); ok(pbs[0].querySelectorAll(".par-hint").length === 1, "un indice dévoilé"); } else log.push("problème 1 sans étapes");
