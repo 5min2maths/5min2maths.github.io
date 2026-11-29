@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 29.11.2026 (entretien poids)
+Dernière mise à jour : 29.11.2026 (contenu : factorisation 11e et Jour J)
 
 ## Agents (structure du 28.11)
 
@@ -48,6 +48,23 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
   pour factor, tour par deux visées) ; `co: [11]` / `[12]` seulement, la version à 3 parties reste pour le défi du jour des faibles.
   À relire par l'enseignant (énoncés), puis fusion. Reste pour 35 sans reprise : 1C +9, 11e +2.
 
+- **Factorisation 11e et Jour J** (29.11, `/contenu`, branche `agent/contenu`, rapport `archive/contenu_factor_jourj_29-11.md`,
+  captures `tests/_shots/contenu/factor/`) : (1) **factor** : chaque niveau mélange les techniques (mise en évidence,
+  différence de carrés, carré parfait, trinôme, au maximum, trouve l'erreur, « quelle méthode ? ») et ne monte qu'en
+  difficulté (7, 8, 7 formes ; 12 nouvelles) ; COMPS par difficulté ; techniques `TECH.factor` (6 lignes) pour le Jour J.
+  Aussi « une technique par niveau » corrigé : **distrib** (double distributivité dès le niveau 1, `double1`, écartée en 10e)
+  et **eq2fact** (trinôme simple dès le niveau 1). (2) **Grille « Je sais… » en rotation** (src/qcm.js, AT_MAX = 8) :
+  lignes possibles du test = `atAll` (techniques ou compétences) ; chaque test rapide en prend 8 (jamais testées, une
+  notion après l'autre, puis ratées, puis ~ / ✗, puis les plus anciennes) ; grille = toutes les lignes déjà testées
+  (1er test / Après par ligne) + « N compétences pas encore testées » ; bouton « Test rapide suivant ». Calcul littéral
+  entier (30 lignes) : 4 tests rapides. (3) **Test complet** (`screenFull`, Jour J « En plus » et programme à J−3) :
+  une question tapée par ligne, niveau 2 → 3 → 1, pause / reprise (`state.fullTest`), grille ✓ ✗ et « À revoir » ;
+  Calcul littéral 1 : 18 questions (≈ 12 min), CL2 : 12 (≈ 8 min), chapitre entier : 30 (≈ 20 min). **Sous-groupes**
+  « Calcul littéral 1 / 2 » avec « Tout cocher », ordre du cours (`JJ_SUB`, paquet 11). **demoalg ouverte à la 11e**
+  (33-LI10) : 5 formes de 11e (`co: [11]`), diviseur toujours présent / critères 7 et 9 / absurde réservés au Collège
+  (`CO_X.hors`, fusionné dans HORS_CO), rappel de 11e sans l'absurde. (4) Contrôle « Jour J couvre le plan d'études » 11e
+  dans `tests/ref_co.js`. Code propre à la 11e dans ch11_litt.js (paquet 11) ; engine.js ne fait que fusionner `CO_X`.
+
 ## File d'attente (28.11)
 
 - **/app, revue des élèves Claude du 29.11 (n° 1–3) : FAIT le 29.11 (branche `agent/app`, à fusionner pour ce soir)** :
@@ -66,7 +83,7 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
    France 2'113 → 2'097 sans rien perdre). Plafonds de tests/poids.html redescendus (690 / 1'410 / 1'395 / 1'475 / 1'845 /
    2'115). Détail : tools/poids.md § Morceaux. Pistes : sections mixtes de variantes.js (≈ 31 Ko), defis.js (137 Ko gzip,
    commun), perco.js (31 Ko, CO) ; une forme `co: [10]` ne peut pas quitter la 11e sans changer son VAR.
-1. **Factorisation 11e** (testée par l'enseignant : il n'a vu que de la mise en évidence) : niveaux = difficulté, pas type
+1. **FAIT le 29.11 (branche `agent/contenu`, à valider, voir « À montrer ») — Factorisation 11e** (testée par l'enseignant : il n'a vu que de la mise en évidence) : niveaux = difficulté, pas type
    de technique ; chaque niveau mélange mise en évidence, identités (x² − 16, carrés parfaits), puis au maximum / trinômes
    / « trouve l'erreur » ; question « quelle méthode ? » ; même vérification pour toutes les notions de 11e.
    Liste Jour J actuelle de « 5. Calcul littéral » (11e, relevée par l'enseignant) : Identités remarquables, Factoriser,
@@ -83,7 +100,7 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
    **+ « Test complet du chapitre »** (validé 28.11) dans Jour J : exhaustif (une question par compétence du chapitre),
    annoncé « ≈ 15 min », conseillé une fois à J−3 / J−2, interruptible et repris sans perte, grille complète ✓ ~ ✗ et
    liste « à revoir » à la fin.
-2. **Couverture du Jour J = plan d'études** (règle générale) : pour chaque chapitre, le parcours Jour J (séances de
+2. **Couverture du Jour J = plan d'études** (règle générale ; 11e : contrôle fait le 29.11, `tests/ref_co.js` ; reste la 1re Collège) : pour chaque chapitre, le parcours Jour J (séances de
    préparation, test rapide, sujet, grille « Je sais… ») touche CHAQUE objectif du plan d'études ; contrôle automatique
    objectifs ↔ formes servies ; 11e d'abord (tests 7 et 8 : Calcul littéral 1 et 2), puis 1re Collège.
 3. « nickel » 11e Équations 1 (1er degré, mise en équation) et Équations 2 (2e degré,
@@ -184,6 +201,14 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   « Équations » et un de 9e « Calcul littéral » imprimés et relus.
 
 ## À décider
+
+- **Factorisation / Jour J (29.11)** : (1) trinôme dès le niveau 1 de factor (x² + 5x + 6, petits nombres positifs) :
+  gardé, ou à partir du niveau 2 seulement ? (2) demoalg en 11e : statut « vu » en 1re Collège (reprise du CO), au lieu de
+  « à venir » : d'accord ? Libellé « Démontrer en algèbre » ou « Prouver » en 11e ? (3) Test complet du chapitre entier
+  ≈ 20 min (30 compétences) : garder une question par compétence, ou limiter à ≈ 15 min (24 questions) ? (4) Autres notions
+  de 11e encore « une technique par niveau » (non modifiées) : idrem (calcul mental, compléter : N3), proba (sans remise,
+  « au moins un » : N3), denombr (combinaisons : N3), eq2disc (Viète, paramètre : N3), thalesrec (contraposée N2,
+  prouver-calculer N3), pctvar (TVA : N3) ; le test complet les couvre déjà (une ligne par niveau).
 
 - **Maîtrise (29.11)** : règle « 3 réussites / 2 jours / niveau ≥ 2 / pas d'échec dans les 3 dernières » gardée telle quelle ?
   Les élèves faibles simulés n'ont presque plus de notion verte en 4 semaines (0,3 à 2) : afficher « 2 réussites sur 3 »

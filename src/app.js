@@ -1046,6 +1046,7 @@ function screenHome() {
   on("preptask", () => startPrepTask(prepKind()));
   on("preptab", () => { homeTab = "test"; screenHome(); });
   on("prepauto", () => screenQcm());
+  if (typeof screenFull === "function") on("prepfull", () => screenFull()); /* 29.11 : test complet du chapitre */
   if (typeof screenFiche === "function") { on("prepfiche", () => screenFiche({ test: true })); app.querySelectorAll("[data-fiche]").forEach((b) => (b.onclick = () => screenFiche({ chap: b.dataset.fiche }))); } // 22.11 : Ma fiche
   app.querySelectorAll(".pday").forEach((b) => (b.onclick = () => { app.querySelectorAll(".pday").forEach((x) => x.classList.toggle("sel", x === b)); const i = document.getElementById("pdayinfo"); if (i) i.innerHTML = b.dataset.info; }));
   on("carnetgo", () => startCarnet());
@@ -1741,7 +1742,15 @@ function screenPrep() {
      chapitre est présentée par son contenu (« Les bases : f(x) = ax + b »). */
   /* 28.11 (commentaires de l'auteur, Thalès et trigonométrie) : la formule est composée par \( … \), elle s'affichait en TeX brut. */
   const prepLab = (c, thL) => { const bare = (s) => String(s).replace(/^.*·\s*/, "").replace(/^\d+\.\s*/, "").trim().toLowerCase(); return bare(c.label) === bare(thL) ? "Les bases" + (c.ex ? " : \\(" + esc(c.ex) + "\\)" : " du chapitre") : c.label; };
-  const grp = ([th, list]) => { const thL = Engine.themeLabel(th, state.profile); return `<div class="card flat"><div class="spread"><h3>${thL}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${prepLab(c, thL)}</span></label>`).join("")}</div></div>`; };
+  /* 29.11 (mission Jour J, décision de l'enseignant) : un chapitre qui se teste en plusieurs fois (JJ_SUB, défini dans le
+     paquet de la classe : « Calcul littéral 1 » et « 2 » en 11e) est présenté en sous-groupes, chacun avec « Tout cocher »,
+     dans l'ordre du cours ; les autres notions du chapitre (années précédentes) suivent. */
+  const subs = (th) => (typeof JJ_SUB !== "undefined" && JJ_SUB[th]) || null;
+  const chk = (c, thL) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${prepLab(c, thL)}</span></label>`;
+  const grp = ([th, list]) => { const thL = Engine.themeLabel(th, state.profile), S = subs(th);
+    if (S) { const inS = new Set(S.flatMap((s) => s.ids)), rest = list.filter((c) => !inS.has(c.id));
+      return `<div class="card flat"><div class="spread"><h3>${thL}</h3><button type="button" class="btn-ghost small all-ch">Tout le chapitre</button></div>${S.map((s) => { const L = s.ids.map((id) => list.find((c) => c.id === id)).filter(Boolean); return L.length ? `<div class="prep-sub"><div class="spread"><span><b>${esc(s.label)}</b>${s.sub ? ` <span class="small muted">${esc(s.sub)}</span>` : ""}</span><button type="button" class="btn-ghost small all-sub">${L.every((c) => chosen.has(c.id)) ? "Tout décocher" : "Tout cocher"}</button></div><div class="checks">${L.map((c) => chk(c, thL)).join("")}</div></div>` : ""; }).join("")}${rest.length ? `<div class="checks">${rest.map((c) => chk(c, thL)).join("")}</div>` : ""}</div>`; }
+    return `<div class="card flat"><div class="spread"><h3>${thL}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => chk(c, thL)).join("")}</div></div>`; };
   h(`${brand}<h2>Je prépare <span class="mark">une évaluation</span></h2>
   <p class="muted">Choisis les notions de ton évaluation et sa date. Jusqu'à ce jour-là, tes séances porteront surtout sur elles.</p>
   <div class="card flat stack"><label for="pdate"><h3>Date de l'évaluation</h3></label><input type="date" id="pdate" value="${date}" min="${day()}" class="datein"></div>
@@ -1753,6 +1762,7 @@ function screenPrep() {
   /* 28.11 (commentaire de l'auteur : « le choix se fait par liste à cocher ? ») : un geste pour tout un chapitre
      (une évaluation porte souvent sur un chapitre entier) ; second appui = tout décocher. */
   for (const bt of app.querySelectorAll(".all-ch")) bt.onclick = () => { const bx = [...bt.closest(".card").querySelectorAll(".check input")], on = !bx.every((x) => x.checked); bx.forEach((x) => (x.checked = on)); bt.textContent = on ? "Tout décocher" : "Tout le chapitre"; };
+  for (const bt of app.querySelectorAll(".all-sub")) bt.onclick = () => { const bx = [...bt.closest(".prep-sub").querySelectorAll(".check input")], on = !bx.every((x) => x.checked); bx.forEach((x) => (x.checked = on)); bt.textContent = on ? "Tout décocher" : "Tout cocher"; };
   document.getElementById("save").onclick = () => {
     const ids = [...app.querySelectorAll(".check input:checked")].map((i) => i.value), dt = document.getElementById("pdate").value;
     if (!ids.length) { document.getElementById("perr").textContent = "Coche au moins une notion."; return; }
@@ -1931,6 +1941,7 @@ const PREP_TASK = {
   autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
   revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
   mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
+  complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (≈ 15 min pour un chapitre). Tu peux faire une pause et reprendre plus tard." }, /* 29.11 (validé 28.11 : conseillé une fois à J−3) */
   apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
   tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" /* 28.11 (enseignant) */, text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
   jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -1941,6 +1952,8 @@ const PREP_TASK = {
    fait) : texte de la veille calculé d'après le plan réel (tourPlan) et le test rapide seulement s'il a été fait. */
 const prepTask = (kind) => {
   if (kind === "apres" && !(typeof atState === "function" && atState().runs.length)) return PREP_TASK.autoeval;
+  /* 29.11 (rotation de la grille) : des compétences pas encore testées : le test rapide de la veille les fait passer d'abord */
+  if (kind === "apres" && typeof atUntested === "function") { const u = atUntested(atState()).length; if (u) return { ...PREP_TASK.apres, text: "Encore " + u + " compétence" + (u > 1 ? "s" : "") + " de ton évaluation pas testée" + (u > 1 ? "s" : "") + " : un test rapide les fait passer, puis tu révises ce qui coince." }; }
   if (kind === "tour" && state && state.prep) { let n = 4, at = false; try { const T = tourPlan(); n = T.plan.length; at = T.rat; } catch (e) { /* plan indisponible : texte générique */ }
     return { ...PREP_TASK.tour, text: n + " question" + (n > 1 ? "s" : "") + " : tes erreurs sur cette évaluation" + (at ? ", puis ce que ton test rapide a raté" : ", puis ce qui reste à consolider") + ", avec d'autres nombres." }; }
   return PREP_TASK[kind];
@@ -1954,6 +1967,7 @@ function prepKindOn(dt = day()) {
   if (L === 1) return "tour";
   if (L === 2) return "mock";
   if (dt === prepStart() && L >= 3) return "autoeval";
+  if (L === 3 && typeof screenFull === "function") return "complet"; /* 29.11 : test complet du chapitre, une fois à J−3 */
   return "revision";
 }
 const prepKind = () => prepKindOn(day());
@@ -1988,6 +2002,7 @@ function startPrepTask(kind) {
   if (kind === "autoeval") return screenQcm();
   if (kind === "apres") { const A = typeof atState === "function" ? atState() : null; return A && A.runs.length ? atTest() : screenQcm(); }
   if (kind === "mock") return typeof screenMock === "function" ? screenMock() : screenHome();
+  if (kind === "complet") return typeof screenFull === "function" ? screenFull() : screenHome();
   let plan;
   if (kind === "revision") { const c = carnetPlan(2, ids); plan = c.concat(Engine.planPrep(state).slice(c.length)); } // erreurs du carnet sur le test en tête (ex-« dernier tour »)
   else if (kind === "tour") plan = tourPlan().plan;
@@ -2021,7 +2036,10 @@ function prepPanel(left) {
   const kind = prepKind(), t = prepTask(kind), done = (state.prep.log || {})[day()], days = prepDays(), steps = days.filter((x) => !x.gap);
   const k = steps.findIndex((x) => x.dt === day()) + 1, nxt = steps.find((x) => x.dt > day());
   const A = state.autotest && state.autotest.key === state.prep.ids.join() ? state.autotest : null, R0 = A && A.runs.length ? A.runs[A.runs.length - 1].r : null;
-  const okA = R0 ? Object.values(R0).filter((x) => x === 1).length : 0, nA = R0 ? Object.keys(R0).length : 0;
+  /* 29.11 (rotation) : dernier résultat de chaque compétence testée, sur tous les tests rapides */
+  const LA = A && typeof atLatest === "function" ? Object.values(atLatest(A)).map((x) => x.v) : R0 ? Object.values(R0) : [];
+  const okA = LA.filter((x) => x === 1).length, nA = LA.length;
+  const FT = state.fullTest && state.fullTest.key === state.prep.ids.join() ? state.fullTest : null, ftOk = FT ? Object.values(FT.res).filter((x) => x === 1).length : 0;
   const mk = state.mock && state.mock.done && state.mock.ids.join() === state.prep.ids.join() ? state.mock.done : null;
   const info = (x) => esc(prepJ(x.dt) + " · " + prepTask(x.kind).ic + " " + prepTask(x.kind).label + (x.dt === day() ? " (aujourd'hui)" : x.done ? " · fait ✓" : ""));
   return `<div class="card stack prep-head"><div class="spread"><div class="eyebrow">📝 Mon évaluation</div><button class="btn-ghost small" id="prepedit">Modifier</button></div>
@@ -2037,6 +2055,7 @@ function prepPanel(left) {
     <p class="small muted">Touche un jour pour voir ce qu'on y fait.</p></div>
   <div class="card flat stack"><h3>En plus, quand tu veux</h3>
     <div class="tools2"><button class="btn-sec" id="prepauto">📋 ${A && A.runs.length ? "Ma grille" : "Autoévaluation"}<span class="small muted">${R0 ? okA + " juste" + (okA > 1 ? "s" : "") + " sur " + nA : "pas encore faite"}</span></button>
+    ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
     <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
 }
 function prepProgramHtml() {
@@ -2705,6 +2724,7 @@ function renderQuestion(q, opt) {
   let tries = 0, finished = false, inputMode = "none";
   h(`<div class="spread">${brand}</div>
   ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
+  ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" /* 29.11 : test complet du chapitre, interruptible */}
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
   <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -2717,6 +2737,7 @@ function renderQuestion(q, opt) {
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
   const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
   sigWatchLesson(S); pageQ = code; bindScratch(S);
+  if (opt.pause) document.getElementById("qpause").onclick = () => opt.pause();
   const inp = document.getElementById("ans"), prev = document.getElementById("prev"), fb = document.getElementById("fb");
   /* 25.11 soir (revue d'un testeur : focus perdu entre deux questions) : sur ordinateur, le champ reçoit le focus ;
      pas sur téléphone (le clavier du système s'ouvrirait par-dessus celui de l'app). */

@@ -35,7 +35,7 @@ const HORS_FR = {
   quartiles: [[/quartile|Q_1|Q_3|moustache/i, 10]],
   /* 26.11 (audit lycée, tools/archive/audit_fr_lycee_26-11.md) : 2nde 2026 = produit nul, x² = a, forme factorisée donnée ; la
      factorisation d'un trinôme (racines par somme et produit, discriminant) et la forme canonique sont de 1re (1re.AL). */
-  eq2fact: [["ramener-zero", 11], ["trinome", 11], ["erreur", 11], ["facteur-num", 11]],
+  eq2fact: [["ramener-zero", 11], ["trinome", 11], ["trinome-simple", 11], ["erreur", 11], ["facteur-num", 11]],
   fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11]],
   /* équations avec radical (√x = x − 12, solutions parasites) : hors programme français ; 12/x = x − 1 : trinôme (1re) */
   racinv: [["sqrt-lin", 99], ["sqrt-param", 99], ["inv-aff", 11]],
@@ -54,11 +54,14 @@ const HORS_FR = {
      a² − b² = (a − b)(a + b) ; 2nde : carré parfait lu à l'envers ; 1re : trinôme (somme et produit, racines).
      Défi (niveau 4 : calcul mental par a² − b², (100 − 2)(100 + 2)) : 3e. */
   factor: [["lettre", 8], ["parenthese", 9], ["diffcarres", 9], ["diffcarres2", 9], ["maximal", 9], ["cube", 9], ["carre", 10],
-    ["trinome", 11], ["trinome-complete", 11], ["erreur", 11], [(q) => q.d === 4, 9]],
+    ["trinome", 11], ["trinome-complete", 11], ["erreur", 11], [(q) => q.d === 4, 9],
+    /* 29.11 (11e : niveaux = difficulté, techniques mélangées) : formes ajoutées, même repères annuels */
+    ["lettre2", 8], ["diffcarres-inv", 9], ["maximal1", 9], ["erreur-id", 10], ["binome-identite", 9], ["erreur-mise", 8], ["carre2", 10],
+    ["maximal-carre", 10], ["trinome-pos", 11], ["trinome-max", 11], ["methode", 11]],
   /* même revue : développer — 5e : k(a + b), k positif ; 4e : produit de relatifs, x · x = x², double distributivité ;
      3e : différence de deux produits ; 2nde : binôme × trinôme (degré 3). */
   idrem: [["racines", 10] /* (a + √b)² : calcul avec radicaux, 2nde */],
-  distrib: [["negatif", 8], ["lettre", 8], ["double", 8], ["double2", 8], ["trinome", 8], ["difference", 9], ["deuxdev", 9], ["degre3", 10]],
+  distrib: [["negatif", 8], ["lettre", 8], ["double", 8], ["double1", 8], ["double2", 8], ["trinome", 8], ["difference", 9], ["deuxdev", 9], ["degre3", 10]],
 };
 
 /* 26.11 (revue p5, n° 7) : indice de la notion pour une classe française où l'indice suisse parle d'un contenu hors programme

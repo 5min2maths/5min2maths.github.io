@@ -402,10 +402,22 @@
   };
 
   // ===================== factor : factoriser =====================
+  /* 29.11 (décision de l'enseignant, mission « factorisation 11e et Jour J ») : les niveaux règlent la DIFFICULTÉ, plus le
+     type de technique. Avant : niveau 1 = mise en évidence seule, niveau 2 = identités seules, niveau 3 = trinômes et « au
+     maximum » ; un élève qui s'entraînait au niveau 1 ne voyait jamais d'identité (testé par l'enseignant le 28.11).
+     Désormais chaque niveau mélange mise en évidence, identités, trinôme, « au maximum », « trouve l'erreur » :
+     niveau 1 = cas directs (facteur commun évident, petits carrés, trinôme à petits nombres positifs) ;
+     niveau 2 = coefficients, facteur binôme, a² − b²x², choisir la méthode ;
+     niveau 3 = plusieurs étapes (mise en évidence puis identité, (x + a)² − b², trinôme après mise en évidence).
+     Les techniques (TECH.factor, plus bas) servent la grille « Je sais… » et le test complet du Jour J (src/qcm.js). */
   const prod = { form: "product" };
+  const fxe = (a) => "(x" + (a < 0 ? "" : "+") + a + ")"; // (x + a) en écriture de l'élève
+  const fxp = (a) => "x" + (a < 0 ? " - " + -a : " + " + a); // x + a en TeX
+  const fpq = (v) => (v < 0 ? "(" + v + ")" : String(v));
+  const trinT = (s, p) => tex(norm([[1, { x: 2 }], [s, { x: 1 }], [p, {}]])); // x² + sx + p
   const FAC = {
     1: [
-      () => { const g = R.int(2, 7), a = R.int(2, 7), b = R.int(1, 9) * pk([1, -1]); if (gcd2(a, Math.abs(b)) !== 1) return FAC[1][0]();
+      () => { const g = R.int(2, 6), a = R.int(2, 5), b = R.int(1, 7) * pk([1, -1]); if (gcd2(a, Math.abs(b)) !== 1) return FAC[1][0]();
         const e = g + "*(" + a + "*x" + (b < 0 ? "" : "+") + b + ")";
         return Qx("Factorise (mise en évidence) : " + M(g * a + "x " + sg(b) + " " + Math.abs(g * b)) + ".", e, "Le plus grand facteur commun est " + M(g) + " : " + M(g + "(" + a + "x " + sg(b) + " " + Math.abs(b) + ")") + ".",
           { ...prod, ctx: "nombre", guide: [GS("Plus grand facteur commun de " + M(g * a) + " et " + M(Math.abs(g * b)) + " ?", g, M(g) + "."), GX("Écris " + M(g + "(\\ldots)") + " :", e, M(g + "(" + a + "x " + sg(b) + " " + Math.abs(b) + ")") + ". Vérifie en développant.", "product")],
@@ -414,33 +426,92 @@
         return Qx("Factorise au maximum : " + M(tex(norm([[a, { x: 2 }], [b, { x: 1 }]]))) + ".", e, "Facteur commun " + M((g > 1 ? g : "") + "x") + " : " + M((g > 1 ? g : "") + "x(" + tex(lin(a / g, b / g)) + ")") + ".",
           { ...prod, ctx: "lettre", guide: [GX("Quel est le facteur commun (nombre et lettre) ?", (g > 1 ? g + "*" : "") + "x", M((g > 1 ? g : "") + "x") + "."), GX("Écris la factorisation :", e, M((g > 1 ? g : "") + "x(" + tex(lin(a / g, b / g)) + ")") + ".", "product")],
             traps: [TX((g > 1 ? g + "*" : "") + "x*(" + a / g + "*x^2" + (b < 0 ? "" : "+") + b / g + ")", "Mettre " + M("x") + " en évidence retire un " + M("x") + " de chaque terme : " + M("x^2") + " devient " + M("x") + "."), TX((g > 1 ? g + "*" : "") + "x*(" + a / g + "*x" + (b < 0 ? "" : "+") + b / g + "*x)", "Le " + M("x") + " mis en évidence ne reste plus dans le deuxième terme.")] }); },
+      // différence de deux carrés, petits carrés (4 à 36)
+      () => { const a = R.int(2, 6), e = "(x-" + a + ")*(x+" + a + ")";
+        return Qx("Factorise : " + M("x^2 - " + a * a) + ".", e, M("a^2 - b^2 = (a - b)(a + b)") + " : " + M("x^2 - " + a + "^2 = (x - " + a + ")(x + " + a + ")") + ".",
+          { ...prod, ctx: "diffcarres", guide: [GS(M(a * a) + " est le carré de quel nombre ?", a, M(a + "^2 = " + a * a) + "."), GX("Applique " + M("a^2 - b^2 = (a - b)(a + b)") + " :", e, M("(x - " + a + ")(x + " + a + ")") + ".", "product")],
+            traps: [TX("(x-" + a + ")^2", M("(x - " + a + ")^2 = x^2 - " + 2 * a + "x + " + a * a) + " : ce n'est pas la même chose."), TX("(x-" + a * a + ")*(x+1)", "Cherche le nombre dont le carré vaut " + M(a * a) + " : c'est " + M(a) + ".")] }); },
+      // carré parfait, petits nombres
+      () => { const a = R.int(1, 5), s = pk([1, -1]), e = "(x" + (s > 0 ? "+" : "-") + a + ")^2";
+        return Qx("Factorise : " + M("x^2 " + sg(s) + " " + 2 * a + "x + " + a * a) + ".", e, "C'est un carré parfait : " + M("x^2 " + sg(s) + " 2 \\cdot x \\cdot " + a + " + " + a + "^2 = (x " + sg(s) + " " + a + ")^2") + ".",
+          { ...prod, ctx: "carre", guide: [GS(M(a * a) + " est le carré de :", a, M(a) + "."), GX("Vérifie le double produit (" + M(2 * a + "x") + ") et écris le carré :", e, M("(x " + sg(s) + " " + a + ")^2") + ".", "product")],
+            traps: [TX("(x-" + a + ")*(x+" + a + ")", "Ça, c'est " + M("x^2 - " + a * a) + ". Ici il y a un double produit : c'est un carré."), TX("(x" + (s > 0 ? "-" : "+") + a + ")^2", "Le signe du double produit (" + M((s > 0 ? "+" : "-") + 2 * a + "x") + ") est celui de la parenthèse.")] }); },
+      // trinôme à petits nombres positifs : (x + a)(x + b)
+      () => { let a, b; do { a = R.int(1, 5); b = R.int(1, 5); } while (a === b || a * b === a + b); const e = fxe(a) + "*" + fxe(b), T = trinT(a + b, a * b);
+        return Qx("Factorise " + M(T) + " sous la forme " + M("(x + \\ldots)(x + \\ldots)") + ".", e,
+          "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + ". Donc " + M(T + " = (" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ". Contrôle en développant.",
+          { ...prod, ctx: "trinome-pos", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : le plus petit ?", Math.min(a, b), M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + " : " + M(a + " \\cdot " + b + " = " + a * b) + ", " + M(a + " + " + b + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ".", "product")],
+            traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M("+" + (a + b)) + "."), TX(fxe(a * b) + "*" + fxe(1), "Le produit " + M(a * b + " \\cdot 1") + " est juste, mais la somme " + M(a * b + " + 1") + " ne donne pas " + M(a + b) + ".")] }); },
+      // trouve l'erreur : différence de carrés écrite comme un carré (ou l'inverse)
+      () => { const a = R.int(2, 6), w = camarade(), v = R.rand() < 0.5;
+        if (v) { const e = "(x-" + a + ")*(x+" + a + ")";
+          return Qx(w + " écrit : « " + M("x^2 - " + a * a + " = (x - " + a + ")^2") + " ». Trouve l'erreur, puis factorise correctement " + M("x^2 - " + a * a) + ".", e,
+            "Erreur : " + M("(x - " + a + ")^2 = x^2 - " + 2 * a + "x + " + a * a) + " (il y a un terme en " + M("x") + " et le dernier terme est positif). " + M("x^2 - " + a * a) + " est une différence de deux carrés : " + M("(x - " + a + ")(x + " + a + ")") + ".",
+            { ...prod, ctx: "erreur-id", guide: [GS("Développe la réponse de " + w + ", " + M("(x - " + a + ")^2") + " : coefficient de " + M("x") + " ?", -2 * a, M(-2 * a + "x") + " : ce n'est donc pas " + M("x^2 - " + a * a) + "."), GX("La bonne factorisation de " + M("x^2 - " + a * a) + " :", e, M("(x - " + a + ")(x + " + a + ")") + ".", "product")],
+              traps: [TX("(x-" + a + ")^2", "C'est la réponse de " + w + " : développe-la, tu n'obtiens pas " + M("x^2 - " + a * a) + ".")] }); }
+        const e = "(x+" + a + ")^2";
+        return Qx(w + " écrit : « " + M("x^2 + " + 2 * a + "x + " + a * a + " = (x + " + a + ")(x - " + a + ")") + " ». Trouve l'erreur, puis factorise correctement.", e,
+          "Erreur : " + M("(x + " + a + ")(x - " + a + ") = x^2 - " + a * a) + ", le terme en " + M("x") + " a disparu. Ici il y a un double produit " + M(2 * a + "x = 2 \\cdot x \\cdot " + a) + " : c'est un carré parfait, " + M("(x + " + a + ")^2") + ".",
+          { ...prod, ctx: "erreur-id", guide: [GS("Développe la réponse de " + w + " : que vaut le terme constant ?", -a * a, M("-" + a * a) + " : au lieu de " + M("+" + a * a) + "."), GX("La bonne factorisation :", e, M("(x + " + a + ")^2") + ".", "product")],
+            traps: [TX("(x+" + a + ")*(x-" + a + ")", "C'est la réponse de " + w + " : développe-la pour voir l'erreur.")] }); },
+      // au maximum, cas direct : un nombre en évidence, puis x² − a²
+      () => { const k = pk([2, 3, 5]), a = R.int(1, 3), e = k + "*(x-" + a + ")*(x+" + a + ")";
+        return Qx("Factorise au maximum : " + M(k + "x^2 - " + k * a * a) + ".", e, "D'abord le facteur commun " + M(k) + " : " + M(k + "(x^2 - " + a * a + ")") + ". Puis " + M("x^2 - " + a * a) + " est une différence de carrés : " + M(k + "(x - " + a + ")(x + " + a + ")") + ".",
+          { ...prod, minFactors: 2, ctx: "maximal1", guide: [GX("Mets " + M(k) + " en évidence :", k + "*(x^2-" + a * a + ")", M(k + "(x^2 - " + a * a + ")") + ".", "product"), GX("Factorise encore la parenthèse :", e, M(k + "(x - " + a + ")(x + " + a + ")") + ".", "product")],
+            traps: [TX(k + "*(x^2-" + a * a + ")", "Ce n'est pas fini : " + M("x^2 - " + a * a) + " se factorise encore."), TX("(x-" + a + ")*(x+" + a + ")", "Il manque le facteur " + M(k) + " mis en évidence au début.")] }); },
+    ],
+    2: [
       () => { const a = R.int(2, 5), c = nz(-4, 4), b = nz(-6, 6), e = "(" + a + "*x" + (b < 0 ? "" : "+") + b + ")*(" + c + "*x-1)";
-        if (Math.abs(c) === 1) return FAC[1][2]();
+        if (Math.abs(c) === 1) return FAC[2][0]();
         return Qx("Factorise : " + M(c + "x(" + tex(lin(a, b)) + ") - (" + tex(lin(a, b)) + ")") + ".", e, "Le facteur commun est la parenthèse " + M("(" + tex(lin(a, b)) + ")") + " : " + M("(" + tex(lin(a, b)) + ")(" + c + "x - 1)") + ".",
           { ...prod, ctx: "parenthese", guide: [GX("Quel est le facteur commun ?", "(" + a + "*x" + (b < 0 ? "" : "+") + b + ")", "La parenthèse " + M("(" + tex(lin(a, b)) + ")") + "."), GX("Que reste-t-il de chaque terme ? Écris le produit :", e, M("(" + tex(lin(a, b)) + ")(" + c + "x - 1)") + " : il reste " + M(c + "x") + " et " + M("-1") + ".", "product")],
             traps: [TX("(" + a + "*x" + (b < 0 ? "" : "+") + b + ")*" + c + "*x", "Le deuxième terme est " + M("-1 \\cdot (" + tex(lin(a, b)) + ")") + " : il reste " + M("-1") + ", pas rien.")] }); },
-    ],
-    2: [
-      () => { const a = R.int(2, 12), e = "(x-" + a + ")*(x+" + a + ")";
-        return Qx("Factorise : " + M("x^2 - " + a * a) + ".", e, M("a^2 - b^2 = (a - b)(a + b)") + " : " + M("(x - " + a + ")(x + " + a + ")") + ".",
-          { ...prod, ctx: "diffcarres", guide: [GS(M(a * a) + " est le carré de quel nombre ?", a, M(a + "^2 = " + a * a) + "."), GX("Applique " + M("a^2 - b^2 = (a - b)(a + b)") + " :", e, M("(x - " + a + ")(x + " + a + ")") + ".", "product")],
-            traps: [TX("(x-" + a + ")^2", M("(x - " + a + ")^2 = x^2 - " + 2 * a + "x + " + a * a) + " : ce n'est pas la même chose.")] }); },
-      () => { const a = R.int(2, 9), s = pk([1, -1]), e = "(x" + (s > 0 ? "+" : "-") + a + ")^2";
-        return Qx("Factorise : " + M("x^2 " + sg(s) + " " + 2 * a + "x + " + a * a) + ".", e, "C'est un carré parfait : " + M("x^2 " + sg(s) + " 2 \\cdot x \\cdot " + a + " + " + a + "^2 = (x " + sg(s) + " " + a + ")^2") + ".",
-          { ...prod, ctx: "carre", guide: [GS(M(a * a) + " est le carré de :", a, M(a) + "."), GX("Vérifie le double produit (" + M(2 * a + "x") + ") et écris le carré :", e, M("(x " + sg(s) + " " + a + ")^2") + ".", "product")],
-            traps: [TX("(x-" + a + ")*(x+" + a + ")", "Ça, c'est " + M("x^2 - " + a * a) + ". Ici il y a un double produit : c'est un carré.")] }); },
+      // plus grand facteur commun (nombre et puissance de x) : on demande le facteur lui-même (x²(10x − 15) serait aussi un
+      // produit égal : le correcteur ne verrait pas qu'il manque le 5)
+      () => { const k = R.int(2, 5), a = R.int(2, 5), b = R.int(1, 7); if (gcd2(a, b) !== 1 || a === b) return FAC[2][1]();
+        const e = k + "*x^2";
+        return Qx("On factorise " + M(k * a + "x^3 - " + k * b + "x^2") + " en mettant en évidence le plus grand facteur commun. Quel est ce facteur ?", e, "Le plus grand diviseur commun de " + M(k * a) + " et " + M(k * b) + " est " + M(k) + ", et " + M("x^2") + " divise " + M("x^3") + " et " + M("x^2") + " (le plus petit exposant) : le facteur commun est " + M(k + "x^2") + ", et " + M(k * a + "x^3 - " + k * b + "x^2 = " + k + "x^2(" + a + "x - " + b + ")") + ".",
+          { ctx: "lettre2", guide: [GS("Plus grand diviseur commun de " + M(k * a) + " et " + M(k * b) + " ?", k, M(k) + "."), GX("Plus grande puissance de " + M("x") + " commune aux deux termes ?", "x^2", M("x^2") + " (le plus petit exposant)."), GX("Le facteur commun :", e, M(k + "x^2") + " : " + M(k * a + "x^3 - " + k * b + "x^2 = " + k + "x^2(" + a + "x - " + b + ")") + ".")],
+            traps: [TX(k + "*x", M("x^2") + " est aussi commun aux deux termes : " + M(k * a + "x^3 = " + k + "x^2 \\cdot " + a + "x") + "."), TX("x^2", M(k * a) + " et " + M(k * b) + " ont aussi " + M(k) + " en commun."), TX(k + "*x^3", M("x^3") + " ne divise pas " + M(k * b + "x^2") + " : on prend le plus petit exposant.")] }); },
       () => { const b = R.int(2, 6), a = R.int(1, 9), e = "(" + b + "*x-" + a + ")*(" + b + "*x+" + a + ")";
         if (gcd2(a, b) !== 1) return FAC[2][2]();
         return Qx("Factorise : " + M(b * b + "x^2 - " + a * a) + ".", e, M("(" + b + "x)^2 - " + a + "^2 = (" + b + "x - " + a + ")(" + b + "x + " + a + ")") + ".",
           { ...prod, ctx: "diffcarres2", guide: [GX(M(b * b + "x^2") + " est le carré de :", b + "*x", M(b + "x") + "."), GX("Écris la factorisation :", e, M("(" + b + "x - " + a + ")(" + b + "x + " + a + ")") + ".", "product")],
             traps: [TX("(" + b * b + "*x-" + a + ")*(x+" + a + ")", M(b * b + "x^2 = (" + b + "x)^2") + " : les deux facteurs commencent par " + M(b + "x") + ".")] }); },
+      // a² − b²x² (le carré « x » en second)
+      () => { let a, b; do { a = R.int(2, 9); b = R.int(1, 4); } while (gcd2(a, b) !== 1); const bx = (b > 1 ? b : "") + "x", e = "(" + a + "-" + (b > 1 ? b + "*" : "") + "x)*(" + a + "+" + (b > 1 ? b + "*" : "") + "x)";
+        return Qx("Écris sous forme d'un produit : " + M(a * a + " - " + (b > 1 ? b * b : "") + "x^2") + ".", e, M(a * a + " = " + a + "^2") + " et " + M((b > 1 ? b * b : "") + "x^2 = (" + bx + ")^2") + " : " + M("(" + a + " - " + bx + ")(" + a + " + " + bx + ")") + ".",
+          { ...prod, ctx: "diffcarres-inv", guide: [GS(M(a * a) + " est le carré de :", a, M(a) + "."), GX("Écris " + M("a^2 - b^2 = (a - b)(a + b)") + " avec " + M("a = " + a) + " et " + M("b = " + bx) + " :", e, M("(" + a + " - " + bx + ")(" + a + " + " + bx + ")") + ".", "product")],
+            traps: [TX("(" + (b > 1 ? b + "*" : "") + "x-" + a + ")*(" + (b > 1 ? b + "*" : "") + "x+" + a + ")", "Développe : " + M("(" + bx + " - " + a + ")(" + bx + " + " + a + ") = " + (b > 1 ? b * b : "") + "x^2 - " + a * a) + ", l'opposé de l'expression. Le premier carré est " + M(a * a) + ".")] }); },
+      // carré parfait avec coefficient
+      () => { let b, a; do { b = R.int(2, 3); a = R.int(1, 5); } while (gcd2(a, b) !== 1); const s = pk([1, -1]), e = "(" + b + "*x" + (s > 0 ? "+" : "-") + a + ")^2";
+        return Qx("Factorise : " + M(b * b + "x^2 " + sg(s) + " " + 2 * a * b + "x + " + a * a) + ".", e, M(b * b + "x^2 = (" + b + "x)^2") + ", " + M(a * a + " = " + a + "^2") + " et le double produit " + M("2 \\cdot " + b + "x \\cdot " + a + " = " + 2 * a * b + "x") + " : " + M("(" + b + "x " + sg(s) + " " + a + ")^2") + ".",
+          { ...prod, ctx: "carre2", guide: [GX(M(b * b + "x^2") + " est le carré de :", b + "*x", M(b + "x") + "."), GS(M(a * a) + " est le carré de :", a, M(a) + "."), GX("Contrôle le double produit (" + M(2 * a * b + "x") + ") et écris le carré :", e, M("(" + b + "x " + sg(s) + " " + a + ")^2") + ".", "product")],
+            traps: [TX("(" + b * b + "*x" + (s > 0 ? "+" : "-") + a + ")^2", M("(" + b * b + "x)^2 = " + b ** 4 + "x^2") + " : le premier terme est " + M(b + "x") + "."), TX("(" + b + "*x-" + a + ")*(" + b + "*x+" + a + ")", "Il y a un double produit : c'est un carré, pas une différence de carrés.")] }); },
+      // trinôme, nombres de signes quelconques
+      () => { let a, b; do { a = nz(-7, 7); b = nz(-7, 7); } while (a === b || a + b === 0 || (a > 0 && b > 0));
+        const e = fxe(a) + "*" + fxe(b);
+        return Qx("Factorise : " + M(trinT(a + b, a * b)) + ".", e, "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(a) + " et " + M(b) + ". Donc " + M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".",
+          { ...prod, ctx: "trinome", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : donne le plus petit.", Math.min(a, b), M(a) + " et " + M(b) + " : " + M(a + " \\cdot " + par(b) + " = " + a * b) + ", " + M(a + " + " + par(b) + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".", "product")],
+            traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M(a + b) + ".")] }); },
+      // quelle méthode ? (reconnaître la forme avant de factoriser)
+      () => { const a = R.int(2, 7), c = R.int(2, 6), s = R.int(2, 7); let p, q; do { p = R.int(1, 6); q = R.int(1, 6); } while (p === q || p * q === p + q);
+        const want = pk(["diff", "carre", "evid"]);
+        const items = shuffle([["diff", M("x^2 - " + a * a)], ["carre", M("x^2 + " + 2 * c + "x + " + c * c)], ["evid", M(s + "x^2 + " + s * (p + q) + "x")], ["trin", M(trinT(p + q, p * q))]]);
+        const k = items.findIndex((it) => it[0] === want) + 1, what = { diff: "une différence de deux carrés", carre: "un carré parfait", evid: "un facteur commun qui contient " + M("x") }[want];
+        const why = { diff: M("x^2 - " + a * a + " = (x - " + a + ")(x + " + a + ")"), carre: M("x^2 + " + 2 * c + "x + " + c * c + " = (x + " + c + ")^2"), evid: M(s + "x^2 + " + s * (p + q) + "x = " + s + "x(x + " + (p + q) + ")"), trin: M(trinT(p + q, p * q) + " = (x + " + Math.min(p, q) + ")(x + " + Math.max(p, q) + ")") };
+        return Object.assign(Qn("Quelle méthode ? Laquelle de ces expressions se factorise avec " + what + " ?" + items.map((it, i) => "<br>(" + (i + 1) + ") " + it[1]).join("") + "<br>Écris son numéro.", k,
+          "C'est " + (want === "evid" ? "la mise en évidence" : "une identité remarquable") + " : (" + k + ") " + why[want] + ". Les autres : " + items.filter((it) => it[0] !== want).map((it) => "(" + (items.indexOf(it) + 1) + ") " + why[it[0]]).join(" ; ") + ".",
+          { ctx: "methode", guide: [GS("Repère d'abord la forme : deux termes au carré séparés par « − » (différence), trois termes dont deux carrés (carré parfait), ou un facteur commun. Numéro de l'expression qui se factorise avec " + what + " ?", k, "(" + k + ") : " + why[want] + ".")],
+            traps: items.map((it, i) => (it[0] === want ? null : TRAP(i + 1, "(" + (i + 1) + ") se factorise autrement : " + why[it[0]] + "."))).filter(Boolean) }), { choix: 4, shownOk: true }); },
+      // trouve l'erreur : mise en évidence où le « 1 » disparaît
+      () => { const g = R.int(2, 6), a = R.int(2, 5), w = camarade(), e = g + "*x*(" + a + "*x+1)";
+        return Qx(w + " écrit : « " + M(g * a + "x^2 + " + g + "x = " + g + "x \\cdot " + a + "x") + " ». Trouve l'erreur, puis factorise correctement.", e,
+          "Erreur : en développant " + M(g + "x \\cdot " + a + "x") + ", on obtient " + M(g * a + "x^2") + " seulement : le deuxième terme a disparu. " + M(g + "x \\div " + g + "x = 1") + " : il reste " + M("1") + " dans la parenthèse. " + M(g * a + "x^2 + " + g + "x = " + g + "x(" + a + "x + 1)") + ".",
+          { ...prod, ctx: "erreur-mise", guide: [GS("Que reste-t-il de " + M(g + "x") + " quand on le divise par " + M(g + "x") + " ?", 1, M("1") + " : il ne disparaît pas."), GX("La bonne factorisation :", e, M(g + "x(" + a + "x + 1)") + ".", "product")],
+            traps: [TX(g + "*x*" + a + "*x", "C'est la réponse de " + w + " : développe-la, le terme " + M(g + "x") + " manque."), TX(g + "*x*(" + a + "*x)", "Il reste " + M("1") + " de " + M(g + "x") + " : " + M(g + "x(" + a + "x + 1)") + ".")] }); },
     ],
     3: [
-      () => { let a, b; do { a = nz(-7, 7); b = nz(-7, 7); } while (a === b || a + b === 0 || a === -b);
-        const e = "(x" + (a < 0 ? "" : "+") + a + ")*(x" + (b < 0 ? "" : "+") + b + ")";
-        return Qx("Factorise : " + M(tex(norm([[1, { x: 2 }], [a + b, { x: 1 }], [a * b, {}]]))) + ".", e, "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(a) + " et " + M(b) + ". Donc " + M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".",
-          { ...prod, ctx: "trinome", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : donne le plus petit.", Math.min(a, b), M(a) + " et " + M(b) + " : " + M(a + " \\cdot " + par(b) + " = " + a * b) + ", " + M(a + " + " + par(b) + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".", "product")],
-            traps: [TX("(x" + (-a < 0 ? "" : "+") + -a + ")*(x" + (-b < 0 ? "" : "+") + -b + ")", "Vérifie les signes en développant : la somme doit être " + M(a + b) + ".")] }); },
       () => { const k = R.int(2, 5), a = R.int(2, 7), e = k + "*(x-" + a + ")*(x+" + a + ")";
         return Qx("Factorise au maximum : " + M(k + "x^2 - " + k * a * a) + ".", e, "Mise en évidence de " + M(k) + " : " + M(k + "(x^2 - " + a * a + ")") + ", puis différence de carrés : " + M(k + "(x - " + a + ")(x + " + a + ")") + ".",
           { ...prod, minFactors: 2, ctx: "maximal", guide: [GX("Mets " + M(k) + " en évidence :", k + "*(x^2-" + a * a + ")", M(k + "(x^2 - " + a * a + ")") + ".", "product"), GX("Factorise encore la parenthèse :", e, M(k + "(x - " + a + ")(x + " + a + ")") + ".", "product")],
@@ -449,6 +520,22 @@
         return Qx("Factorise au maximum : " + M((k > 1 ? k : "") + "x^3 - " + k * a * a + "x") + ".", e, "Facteur commun " + M((k > 1 ? k : "") + "x") + " : " + M((k > 1 ? k : "") + "x(x^2 - " + a * a + ") = " + (k > 1 ? k : "") + "x(x - " + a + ")(x + " + a + ")") + ".",
           { ...prod, minFactors: 2, ctx: "cube", guide: [GX("Mets le facteur commun en évidence :", (k > 1 ? k + "*" : "") + "x*(x^2-" + a * a + ")", M((k > 1 ? k : "") + "x(x^2 - " + a * a + ")") + ".", "product"), GX("Factorise la parenthèse :", e, M((k > 1 ? k : "") + "x(x - " + a + ")(x + " + a + ")") + ".", "product")],
             traps: [TX((k > 1 ? k + "*" : "") + "x*(x-" + a + ")^2", M("x^2 - " + a * a) + " est une différence de carrés : " + M("(x - " + a + ")(x + " + a + ")") + ", pas un carré."), TX((k > 1 ? k + "*" : "") + "(x-" + a + ")*(x+" + a + ")", "Il manque le facteur " + M("x") + " mis en évidence.")] }); },
+      // au maximum : nombre en évidence, puis carré parfait
+      () => { const k = R.int(2, 4), a = R.int(1, 6), s = pk([1, -1]), e = k + "*(x" + (s > 0 ? "+" : "-") + a + ")^2";
+        return Qx("Factorise au maximum : " + M(k + "x^2 " + sg(s) + " " + 2 * k * a + "x + " + k * a * a) + ".", e, "Facteur commun " + M(k) + " : " + M(k + "(x^2 " + sg(s) + " " + 2 * a + "x + " + a * a + ")") + ", puis carré parfait : " + M(k + "(x " + sg(s) + " " + a + ")^2") + ".",
+          { ...prod, minFactors: 2, ctx: "maximal-carre", guide: [GX("Mets " + M(k) + " en évidence :", k + "*(x^2" + (s > 0 ? "+" : "-") + 2 * a + "*x+" + a * a + ")", M(k + "(x^2 " + sg(s) + " " + 2 * a + "x + " + a * a + ")") + ".", "product"), GX("Reconnais un carré parfait dans la parenthèse :", e, M(k + "(x " + sg(s) + " " + a + ")^2") + ".", "product")],
+            traps: [TX(k + "*(x^2" + (s > 0 ? "+" : "-") + 2 * a + "*x+" + a * a + ")", "Ce n'est pas fini : la parenthèse est un carré parfait."), TX("(x" + (s > 0 ? "+" : "-") + a + ")^2", "Il manque le facteur " + M(k) + " mis en évidence.")] }); },
+      // (x + a)² − b² : différence de carrés dont le premier carré est une parenthèse
+      () => { let a, b; do { a = nz(-6, 6); b = R.int(2, 7); } while (Math.abs(a) === b); const e = fxe(a - b) + "*" + fxe(a + b);
+        return Qx("Factorise au maximum : " + M("(" + fxp(a) + ")^2 - " + b * b) + ". Réduis chaque facteur.", e,
+          "C'est " + M("A^2 - B^2 = (A - B)(A + B)") + " avec " + M("A = " + fxp(a)) + " et " + M("B = " + b) + " : " + M("(" + fxp(a) + " - " + b + ")(" + fxp(a) + " + " + b + ") = (" + fxp(a - b) + ")(" + fxp(a + b) + ")") + ".",
+          { ...prod, minFactors: 2, ctx: "binome-identite", guide: [GS(M(b * b) + " est le carré de :", b, M(b) + "."), GX("Écris " + M("(A - B)(A + B)") + " avec " + M("A = " + fxp(a)) + ", puis réduis chaque parenthèse :", e, M("(" + fxp(a - b) + ")(" + fxp(a + b) + ")") + ".", "product")],
+            traps: [TX(fxe(a - b * b) + "*" + fxe(a + b * b), "Le nombre à mettre dans les parenthèses est " + M(b) + " (la racine de " + M(b * b) + "), pas " + M(b * b) + "."), TX(fxe(a - b) + "^2", "C'est une différence de deux carrés, pas un carré : " + M("(A - B)(A + B)") + ".")] }); },
+      // trinôme après mise en évidence d'un nombre
+      () => { let a, b; do { a = nz(-6, 6); b = nz(-6, 6); } while (a === b || a + b === 0); const k = pk([2, 3, 5]), e = k + "*" + fxe(a) + "*" + fxe(b), P = norm([[k, { x: 2 }], [k * (a + b), { x: 1 }], [k * a * b, {}]]);
+        return Qx("Factorise au maximum : " + M(tex(P)) + ".", e, "Facteur commun " + M(k) + " : " + M(k + "(" + trinT(a + b, a * b) + ")") + ". Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(a) + " et " + M(b) + ". Donc " + M(k + "(" + fxp(a) + ")(" + fxp(b) + ")") + ".",
+          { ...prod, minFactors: 2, ctx: "trinome-max", guide: [GX("Mets " + M(k) + " en évidence :", k + "*(" + plain(norm([[1, { x: 2 }], [a + b, { x: 1 }], [a * b, {}]])) + ")", M(k + "(" + trinT(a + b, a * b) + ")") + ".", "product"), GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : le plus petit ?", Math.min(a, b), M(a) + " et " + M(b) + "."), GX("Factorisation complète :", e, M(k + "(" + fxp(a) + ")(" + fxp(b) + ")") + ".", "product")],
+            traps: [TX(k + "*(" + plain(norm([[1, { x: 2 }], [a + b, { x: 1 }], [a * b, {}]])) + ")", "Ce n'est pas fini : la parenthèse se factorise encore (somme et produit)."), TX(k + "*" + fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M(a + b) + ".")] }); },
     ],
   };
 
@@ -551,6 +638,68 @@
           M("E = " + a + "x + " + a * b + " - 2x + " + 2 * c + " = " + (k === 1 ? "" : k) + "x + " + cst) + ". a) " + k + ". b) " + cst + ". c) " + M((k === 1 ? "" : k + " \\cdot ") + x + " + " + cst + " = " + (k * x + cst)) + " cm².")); });
   }
 
+  /* 29.11 (mission « factorisation 11e et Jour J » : notions de 11e organisées « une technique par niveau ») : la double
+     distributivité n'apparaissait qu'au niveau 2 ; or le test de Calcul littéral 1 de la 11LS porte sur la simple ET la
+     double distributivité. Niveau 1 : une double distributivité à petits nombres positifs (écartée en 10e : HORS_CO). */
+  DIS[1].push(() => { let a, b; do { a = R.int(1, 6); b = R.int(2, 7); } while (a === b); const L = mulP(lin(1, a), lin(1, b));
+    return Qx("Développe et réduis : " + M("(x + " + a + ")(x + " + b + ")") + ".", L, "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième : " + M("x^2 + " + b + "x + " + a + "x + " + a * b + " = " + tex(L)) + ".",
+      { ...red, ctx: "double1", fig: FIG.rectFig(10, 6, "x + " + b, "x + " + a), guide: [GX("Développe sans réduire (4 produits) :", L, M("x \\cdot x + x \\cdot " + b + " + " + a + " \\cdot x + " + a + " \\cdot " + b + " = x^2 + " + b + "x + " + a + "x + " + a * b) + "."), GX("Réduis les termes en " + M("x") + " :", L, M(tex(L)) + ".", "reduced")],
+        traps: [TX(norm([[1, { x: 2 }], [a * b, {}]]), "Il manque les produits « croisés » : " + M("x \\cdot " + b) + " et " + M(a + " \\cdot x") + "."), TX(norm([[1, { x: 2 }], [a + b, { x: 1 }], [a + b, {}]]), "Le terme constant est un produit : " + M(a + " \\cdot " + b + " = " + a * b) + ".")] }); });
+
+  /* ===================== 29.11 : Jour J de « 5. Calcul littéral » (11e) =====================
+     (mission approuvée par l'enseignant le 29.11 ; plan de séquence 11LS : test 7 « Calcul littéral 1 » = conventions,
+     réduction, parenthèses, substitution, distributivité, expressions équivalentes ; test 8 « Calcul littéral 2 » =
+     identités, factorisation, preuves courtes). Tout ce bloc est propre à la 11e (paquet 11). */
+  // (1) La preuve (33-LI10) : demoalg (src/ch1c_arg.js, 1re Collège) ouverte à la 11e (chapitre 5, après factor : ch1c_arg.js).
+  /* Formes de 11e (q.co = [11] : jamais servies au Collège), modelées sur les preuves courtes du dossier 11LS (Ex. 42–45 :
+     carrés consécutifs, impairs, produit + 1). Les deux renvois au générateur gardent à ses formes leur part du tirage
+     (Engine.build tire une forme parmi GEN et VARX à parts égales). */
+  if (typeof VARX !== "undefined") {
+    const C11 = (q) => Object.assign(q, { co: [11] }), G = (d) => () => GEN.demoalg(d);
+    const D2 = [
+      () => { const k = R.int(2, 5); const e = "2*n+" + k;
+        return C11(Qx("Démontre que la différence des carrés de " + M("n + " + k) + " et de " + M("n") + " est toujours un multiple de " + M(k) + " (" + M("n") + " entier). Complète : " + M("(n + " + k + ")^2 - n^2 = " + k + "\\,(\\ldots)") + ".", e,
+          M("(n + " + k + ")^2 - n^2 = n^2 + " + 2 * k + "n + " + k * k + " - n^2 = " + 2 * k + "n + " + k * k + " = " + k + "(2n + " + k + ")") + ". Comme " + M("2n + " + k) + " est un entier, c'est un multiple de " + M(k) + ".",
+          { ctx: "carres-ecart", guide: [GX("Développe et réduis " + M("(n + " + k + ")^2 - n^2") + " :", 2 * k + "*n+" + k * k, M(2 * k + "n + " + k * k) + "."), GX("Mets " + M(k) + " en évidence : contenu de la parenthèse ?", e, M(k + "(2n + " + k + ")") + ".")],
+            traps: [TX(2 * k + "*n+" + k * k, "Il reste à mettre " + M(k) + " en évidence."), TX("2*n+" + k * k, "Divise aussi " + M(k * k) + " par " + M(k) + " : " + M(k * k + " \\div " + k + " = " + k) + "."), TX("n+" + k, "Divise chaque terme par " + M(k) + " : " + M(2 * k + "n \\div " + k + " = 2n") + ".")] })); },
+      // somme de deux impairs consécutifs (multiple de 4) ou de trois (multiple de 3)
+      () => { const w = pk(["impairs", "trois"]);
+      if (w === "impairs") return C11(Qx("Démontre que la somme de deux nombres impairs consécutifs est un multiple de 4. Avec " + M("2n + 1") + " et " + M("2n + 3") + " (" + M("n") + " entier), complète : " + M("(2n + 1) + (2n + 3) = 4\\,(\\ldots)") + ".", "n+1",
+        M("(2n + 1) + (2n + 3) = 4n + 4 = 4(n + 1)") + ", et " + M("n + 1") + " est un entier : la somme est un multiple de 4.",
+        { ctx: "impairs-somme", guide: [GX("Réduis la somme :", "4*n+4", M("4n + 4") + "."), GX("Mets 4 en évidence : contenu de la parenthèse ?", "n+1", M("4(n + 1)") + ".")],
+          traps: [TX("4*n+4", "Il reste à mettre 4 en évidence."), TX("n+4", "Divise aussi le 4 par 4 : " + M("4 \\div 4 = 1") + "."), TX("n+2", "Le terme constant de la somme est " + M("1 + 3 = 4") + ".")] }));
+      return C11(Qx("Démontre que la somme de trois nombres impairs consécutifs est un multiple de 3. Avec " + M("2n + 1") + ", " + M("2n + 3") + " et " + M("2n + 5") + ", complète : " + M("(2n + 1) + (2n + 3) + (2n + 5) = 3\\,(\\ldots)") + ".", "2*n+3",
+        M("6n + 9 = 3(2n + 3)") + ", et " + M("2n + 3") + " est un entier (c'est d'ailleurs le nombre du milieu).",
+        { ctx: "impairs-trois", guide: [GX("Réduis la somme :", "6*n+9", M("6n + 9") + "."), GX("Mets 3 en évidence : contenu de la parenthèse ?", "2*n+3", M("3(2n + 3)") + ".")],
+          traps: [TX("6*n+9", "Il reste à mettre 3 en évidence."), TX("2*n+9", "Divise aussi le 9 par 3."), TX("n+3", "Divise chaque terme par 3 : " + M("6n \\div 3 = 2n") + ".")] })); },
+    ];
+    const D3 = [
+      () => { const k = R.int(1, 4), e = "n+" + k;
+        return C11(Qx("Démontre que " + M("n(n + " + 2 * k + ") + " + k * k) + " est toujours le carré d'un entier (" + M("n") + " entier). Complète : " + M("n(n + " + 2 * k + ") + " + k * k + " = (\\ldots)^2") + ".", e,
+          M("n(n + " + 2 * k + ") + " + k * k + " = n^2 + " + 2 * k + "n + " + k * k + " = (n + " + k + ")^2") + " : un carré parfait (identité remarquable). Exemple : " + M("n = 3") + " donne " + M((3 * (3 + 2 * k) + k * k) + " = " + (3 + k) + "^2") + ".",
+          { ctx: "carre-produit", guide: [GX("Développe et réduis " + M("n(n + " + 2 * k + ") + " + k * k) + " :", "n^2+" + 2 * k + "*n+" + k * k, M("n^2 + " + 2 * k + "n + " + k * k) + "."), GX("Reconnais un carré parfait : ce qui est au carré ?", e, M("(n + " + k + ")^2") + ".")],
+            traps: [TX("n+" + 2 * k, "Développe : le double produit vaut " + M(2 * k + "n") + ", donc le nombre au carré est " + M("n + " + k) + "."), TX("n+" + k * k, "Le dernier terme " + M(k * k) + " est le carré de " + M(k) + ".")] })); },
+    ];
+    VARX.demoalg = VARX.demoalg || {};
+    VARX.demoalg[2] = (VARX.demoalg[2] || []).concat(D2, [G(2), G(2)]);
+    VARX.demoalg[3] = (VARX.demoalg[3] || []).concat(D3, [G(3), G(3)]);
+  }
+  /* (2) Formes et textes de demoalg hors de la 11e : plus grand diviseur toujours présent (n³ − n…), critères par 7 et 9,
+     absurde (Collège) ; rappel de cours sans l'absurde. Lu par src/engine.js (CO_X : fusionné dans HORS_CO et TXT_CO). */
+  globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
+  Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { demoalg: [(q) => /^(divbank|critere-[79]|absurde)/.test(String(q.ctx || ""))] });
+  Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), { demoalg: {
+    hint: "Écris les nombres avec une lettre (n, n + 1 ; pair 2n, impair 2n + 1), développe et réduis, puis mets en évidence le facteur voulu : la parenthèse doit être un entier.",
+    lesson: { regle: "Pour démontrer qu'une propriété est vraie pour tous les entiers, on écrit les nombres avec une lettre (\\(n\\), \\(n + 1\\) ; un pair \\(2n\\), un impair \\(2n + 1\\)), on calcule (développer, réduire), puis on fait apparaître la conclusion : « \\(= 3 \\cdot (\\text{entier})\\) » pour un multiple de 3, « \\(= 2 \\cdot (\\text{entier}) + 1\\) » pour un impair, « \\(= (\\ldots)^2\\) » pour un carré. Un contre-exemple suffit pour montrer qu'une affirmation est fausse.",
+      exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\((n + 1)^2 - n^2 = 2n + 1\\) : la différence des carrés de deux entiers consécutifs est impaire."],
+      piege: "Des exemples, même nombreux, ne démontrent rien : il faut le calcul avec la lettre. Et il faut dire pourquoi la parenthèse est un entier." } } });
+  /* (3) Jour J : deux sous-groupes cochables d'un geste (un test chacun en 11LS) et l'ordre du cours (écrire, conventions,
+     substituer, réduire, parenthèses, développer, identités, factoriser, prouver). Lu par screenPrep (src/app.js). */
+  (globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C05"] = [
+    { label: "Calcul littéral 1", sub: "écrire, substituer, réduire, développer", ids: ["litelab", "litconv", "valnum", "reduire", "parenth", "distrib"] },
+    { label: "Calcul littéral 2", sub: "identités, factoriser, prouver", ids: ["idrem", "factor", "demoalg"] },
+  ];
+
   // ===================== Enregistrement =====================
   const ALL = { litelab: LIT, valnum: VAL, reduire: RED, monomes: MON, parenth: PAR, distrib: DIS, idrem: IDR, factor: FAC };
   for (const [id, lv] of Object.entries(ALL)) {
@@ -575,8 +724,27 @@
     reduire: ["Réduire une expression du 1er degré", "Réduire et ordonner un polynôme", "Réduire avec fractions ou plusieurs lettres"],
     monomes: ["Multiplier des monômes", "Multiplier des monômes à plusieurs lettres", "Trouver un monôme manquant"],
     parenth: ["Supprimer une parenthèse précédée de −", "Supprimer plusieurs parenthèses", "Parenthèses et crochets"],
-    distrib: ["Développer avec la simple distributivité", "Développer avec la double distributivité", "Développer et réduire une expression"],
+    distrib: ["Développer (simple et double distributivité)", "Développer avec coefficients et signes", "Développer et réduire une expression"], /* 29.11 : niveaux = difficulté (double distributivité dès le niveau 1) */
     idrem: ["Développer (a ± b)² et (a + b)(a − b)", "Identités avec coefficients", "Utiliser les identités (calcul, différence)"],
-    factor: ["Factoriser par mise en évidence", "Factoriser avec une identité remarquable", "Factoriser au maximum, trinôme (somme et produit)"],
+    factor: ["Factoriser : cas directs (facteur commun, identités, trinôme)", "Factoriser avec coefficients ; choisir la méthode", "Factoriser au maximum, en plusieurs étapes"], /* 29.11 : niveaux = difficulté */
+  });
+  /* 29.11 (Jour J : « les niveaux règlent la difficulté, pas le type de technique ») : techniques d'une notion dont les
+     niveaux mélangent les techniques. Chaque ligne = [libellé « Je sais… », étiquettes ctx des formes qui l'entraînent].
+     Lu par src/qcm.js (grille « Je sais… » et test complet du chapitre : une ligne par technique, question tirée dans
+     n'importe quel niveau parmi les formes listées) ; les compétences notées (COMPS, Engine.recordComp) restent par niveau. */
+  if (typeof TECH !== "undefined") Object.assign(TECH, {
+    factor: [
+      ["Mettre en évidence un facteur commun (nombre, lettre, parenthèse)", ["nombre", "lettre", "lettre2", "parenthese"]],
+      ["Factoriser une différence de deux carrés", ["diffcarres", "diffcarres2", "diffcarres-inv"]],
+      ["Reconnaître et factoriser un carré parfait", ["carre", "carre2"]],
+      ["Factoriser un trinôme x² + sx + p (somme et produit)", ["trinome-pos", "trinome", "trinome-complete"]],
+      ["Factoriser au maximum (plusieurs étapes)", ["maximal1", "maximal", "cube", "maximal-carre", "binome-identite", "trinome-max"]],
+      ["Choisir la méthode, trouver l'erreur", ["methode", "erreur-id", "erreur-mise", "erreur"]],
+    ],
+    distrib: [
+      ["Développer avec la simple distributivité", ["simple", "negatif", "lettre", "trinome", "erreur", "v27-dist-moins", "v27-dist-aire"]],
+      ["Développer avec la double distributivité", ["double1", "double", "double2"]],
+      ["Développer et réduire une somme de produits", ["deuxsimples", "difference", "troisdev", "deuxdev", "deuxlettres", "degre3", "dec-deux"]],
+    ],
   });
 })();

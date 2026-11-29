@@ -520,8 +520,20 @@
         ["« Multiple de 9 ⇒ multiple de 3 » : vraie ; réciproque fausse (6).", "« \\(n\\) pair \\(\\Leftrightarrow n^2\\) pair »."], "« Si non P, alors non Q » n'est ni la réciproque ni la contraposée : elle peut être fausse."],
       comps: ["Écrire la réciproque et la contraposée d'une implication", "Décider si une implication, sa réciproque, une équivalence sont vraies", "Nier une proposition, démontrer par la contraposée"] },
   ];
+  /* 29.11 (Jour J : une ligne par technique, src/qcm.js) : demoalg en 11e (preuves courtes) et en 1re ; les lignes dont aucune
+     forme n'est au programme de la classe (diviseur toujours présent, critères, absurde : Collège) disparaissent en 11e. */
+  if (typeof TECH !== "undefined") TECH.demoalg = [
+    ["Démontrer une divisibilité en mettant en évidence", ["somme-consecutifs", "multiples-somme", "carres-ecart", "impairs-somme", "impairs-trois", "diff-carres-a", "critere-11"]],
+    ["Démontrer une propriété des nombres pairs et impairs", ["impair-carre", "pair-carre", "produit-impairs", "produit-pairs"]],
+    ["Démontrer avec une identité (carré, programme de calcul)", ["carre-b", "carre-exemple", "carre-produit", "prog-carres", "prog-constant"]],
+    ["Trouver et démontrer un diviseur toujours présent", ["divbank-*"]],
+    ["Démontrer un critère de divisibilité, raisonner par l'absurde", ["critere-7", "critere-9", "absurde-*"]],
+  ];
+  if (typeof ORDRE !== "undefined") { ORDRE.CO.demoalg = 87.5; ORDRE_THEME.CO_BY.demoalg = { 11: "11C05" }; } // 29.11 : demoalg en 11e, chapitre 5 après factor
   for (const n of NEW) {
-    if (!NOTIONS.some((x) => x.id === n.id)) NOTIONS.push({ id: n.id, theme: "no", label: n.label, ex: n.ex, CH: [12], MP: null, FR: null });
+    /* 29.11 (Jour J 11e) : demoalg (la preuve, objectif 33-LI10 du PER) est aussi une notion de 11e, rangée au chapitre
+       « 5. Calcul littéral » (src/ch11_litt.js : ordre, formes de 11e, formes réservées au Collège) ; reprise en 1re. */
+    if (!NOTIONS.some((x) => x.id === n.id)) NOTIONS.push(Object.assign({ id: n.id, theme: "no", label: n.label, ex: n.ex, CH: [12], MP: null, FR: null }, n.id === "demoalg" ? { CH: [11], again: [12] } : {}));
     GEN[n.id] = (d) => pickForm(n.lv[Math.min(Math.max(d, 1), 3)]);
     HINTS_EXTRA[n.id] = n.hint;
     LESSONS_EXTRA[n.id] = n.lesson;

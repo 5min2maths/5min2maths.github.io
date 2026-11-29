@@ -5,7 +5,7 @@
 // 3. Grille finale : Avant et Résultat côte à côte ; « tu pensais savoir » → à revoir en priorité.
 // 4. Avant / Après : la grille est gardée (state.autotest) ; refaire le test remplit la colonne Après.
 // Ce n'est pas une note ; les compétences sont mises à jour (juste = 1, faux = 0).
-const AT_MAX = 8; // au plus 8 lignes, sauf si le test compte plus de 8 notions (une ligne chacune)
+const AT_MAX = 8; // au plus 8 lignes par test rapide, sauf si le test compte plus de 8 notions (une ligne chacune) ; au-delà, rotation (29.11, atPick)
 
 // Écriture d'une valeur proposée : comme l'élève l'écrirait (entier, décimal, fraction, multiple de π, racine).
 function qcmFmt(v, spec, text) {
@@ -78,10 +78,35 @@ function qcmNear(g, good, q) {
   return shuffle(out.filter((x) => isFinite(x) && (neg || x >= 0 || g < 0)));
 }
 
+// Lignes du Jour J d'une notion (29.11, décision de l'enseignant : « les niveaux règlent la difficulté, pas le type de
+// technique ») : ses techniques (TECH[id], src/competences.js) si chaque niveau en mélange plusieurs, sinon ses
+// compétences par niveau (COMPS). Ligne = { cid, id, label, lv (niveau fixe) | ctx (formes de la technique) }.
+function jjRows(id) {
+  const T = typeof TECH !== "undefined" && TECH[id];
+  if (T) return T.map(([label, ctx], k) => ({ cid: id + "#" + k, id, label, ctx }));
+  return compsOf(id).map((c) => ({ cid: c.cid, id, lv: c.i + 1, label: c.label }));
+}
+// Étiquette ctx dans une liste ; « divbank-* » = toutes les étiquettes qui commencent par « divbank- ».
+const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+// Question d'une ligne : niveau fixe, ou forme de la technique cherchée dans les niveaux pref (dans cet ordre) ;
+// jamais hors programme de la classe (horsCO), jamais un problème à parties. null si rien ne convient.
+function jjBuild(row, pref) {
+  const lvs = row.lv ? [row.lv] : pref || [1, 2, 3];
+  for (const d of lvs) for (let t = 0; t < (row.lv ? 8 : 40); t++) {
+    let q; try { q = Engine.build(row.id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, row.id, q); } catch (e) { continue; }
+    if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, row.id, q))) continue;
+    if (row.ctx && !ctxIn(row.ctx, q.ctx)) continue;
+    return q;
+  }
+  return null;
+}
 // Une question QCM : la bonne valeur, des erreurs typiques plausibles, complétées par des valeurs voisines : 4 choix distincts à l'écrit.
-function qcmMake(id, d) {
+// row (29.11) : ligne d'une technique (formes listées, tous niveaux, les plus faciles d'abord).
+function qcmMake(id, d, row) {
   for (let t = 0; t < 30; t++) {
-    let q; try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; }
+    let q;
+    if (row && row.ctx) { q = jjBuild(row, [1, 2, 3]); if (!q) return null; }
+    else { try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; } }
     if (Engine.horsCO && Engine.horsCO(state, id, q)) continue; /* 25.11 : forme hors programme de la classe (9e–10e) */
     if (!q || q.parts || !q.spec || q.spec.kind !== "value" || !isFinite(q.spec.value)) continue;
     const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
@@ -93,7 +118,7 @@ function qcmMake(id, d) {
     for (const v of qcmNear(g, good, q)) take(v, "");
     if (wrong.length < 3) continue;
     const choices = shuffle([{ f: good, ok: true }, ...wrong]);
-    return { id, d, q, choices };
+    return { id, d: q.d, q, choices };
   }
   return null;
 }
@@ -103,33 +128,56 @@ function qcmMake(id, d) {
 // 2. s'il reste de la place, une ligne de niveau 3 par notion (la plus exigeante), plutôt qu'un 2e niveau de base ;
 // 3. puis les niveaux 2.
 // Chaque ligne est testée par une question à choix si possible (mode « qcm »), sinon par une question à réponse tapée (« tape »).
-function atTypedOk(id, lv) {
+// 29.11 (décision de l'enseignant, AT_MAX reste 8) : quand le test compte plus de lignes que le plafond, la grille les fait
+// TOURNER d'un test rapide à l'autre (atPick) : d'abord celles jamais testées (une notion après l'autre), puis les ratées,
+// puis celles cochées ~ ou ✗, puis les plus anciennes ; tout le chapitre passe en quelques tests rapides. L'ordre ci-dessus
+// (base, la plus exigeante, le reste) départage les lignes jamais testées. atAll = toutes les lignes possibles du test.
+function atTypedOk(id, lv, row) {
+  if (row && row.ctx) { const q = jjBuild(row, [1, 2, 3]); return !!(q && q.spec && !q.parts); }
   for (let t = 0; t < 6; t++) { try { const q = Engine.build(id, lv, 1 + Math.floor(Math.random() * 46655)); if (q && q.spec && !q.parts) return true; } catch (e) {} }
   return false;
 }
-function atRows(ids) {
-  const per = ids.map((id) => compsOf(id).map((c) => ({ cid: c.cid, id, lv: c.i + 1, label: c.label })));
-  const out = [], has = (c) => out.some((o) => o.cid === c.cid), max = Math.max(AT_MAX, ids.length); // jamais une notion du test sans ligne
+function atAll(ids) {
+  const per = ids.map((id) => jjRows(id)), out = [];
   const add = (c) => {
-    if (!c || has(c) || out.length >= max) return false;
-    if (qcmMake(c.id, c.lv)) { out.push({ ...c, mode: "qcm" }); return true; }
-    if (atTypedOk(c.id, c.lv)) { out.push({ ...c, mode: "tape" }); return true; }
-    return false;
+    if (!c || out.some((o) => o.cid === c.cid)) return;
+    if (qcmMake(c.id, c.lv, c)) out.push({ ...c, mode: "qcm", o: out.length });
+    else if (atTypedOk(c.id, c.lv, c)) out.push({ ...c, mode: "tape", o: out.length });
   };
-  // 1. une ligne par notion : la plus basse qui marche
-  per.forEach((L) => { for (const c of L.slice().sort((x, y) => x.lv - y.lv)) if (add(c)) break; });
-  // 2. le niveau le plus exigeant de chaque notion (3, sinon 2)
-  per.forEach((L) => { const top = L.slice().sort((x, y) => y.lv - x.lv).find((c) => c.lv >= 2 && !has(c)); if (top) add(top); });
-  // 3. ce qui reste
+  const lv = (c) => c.lv || 1;
+  // 1. une ligne par notion : la plus basse (technique : la première) ; 2. la plus exigeante ; 3. le reste
+  per.forEach((L) => { for (const c of L.slice().sort((x, y) => lv(x) - lv(y))) { const n = out.length; add(c); if (out.length > n) break; } });
+  per.forEach((L) => { const top = L.slice().sort((x, y) => lv(y) - lv(x)).find((c) => lv(c) >= 2 && !out.some((o) => o.cid === c.cid)); if (top) add(top); });
   per.forEach((L) => L.forEach(add));
-  return out.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || a.lv - b.lv);
+  return out;
 }
+// Dernier résultat de chaque ligne sur tous les tests rapides : { cid: { v: 0 | 1, i: rang du test } }.
+function atLatest(A) { const o = {}; (A.runs || []).forEach((r, i) => { for (const c in r.r) o[c] = { v: r.r[c], i }; }); return o; }
+function atPick(A, ids) {
+  const all = A.all, max = Math.max(AT_MAX, ids.length);
+  if (all.length <= max) return all.slice();
+  const L = atLatest(A), tier = (r) => (!L[r.cid] ? 0 : L[r.cid].v === 0 ? 1 : (A.avant[r.cid] ?? 2) < 2 ? 2 : 3);
+  const seq = [];
+  for (let k = 0; k < 4; k++) {
+    // dans un même palier : une notion après l'autre (les plus anciennes d'abord), pour que chaque notion avance
+    const T = all.filter((r) => tier(r) === k).sort((x, y) => (L[x.cid] ? L[x.cid].i : -1) - (L[y.cid] ? L[y.cid].i : -1) || x.o - y.o), byId = {};
+    T.forEach((r) => (byId[r.id] = byId[r.id] || []).push(r));
+    for (let j = 0; T.length && seq.length < all.length; j++) { let any = false; for (const id of ids) { const r = (byId[id] || [])[j]; if (r) { seq.push(r); any = true; } } if (!any) break; }
+  }
+  return seq.slice(0, max).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || a.o - b.o);
+}
+function atRows(ids) { return atPick({ all: atAll(ids), runs: [], avant: {} }, ids); }
+// Lignes du chapitre pas encore passées par un test rapide.
+const atUntested = (A) => { const L = atLatest(A); return (A.all || []).filter((r) => !L[r.cid]); };
 function atState() {
   const key = state.prep.ids.join();
-  if (!state.autotest || state.autotest.key !== key) state.autotest = { key, rows: atRows(state.prep.ids), avant: {}, runs: [] };
-  /* 26.11 : autoévaluation reprise d'un code de sauvegarde (Avant et tests rapides seulement) : lignes reconstruites ici. */
-  if (!Array.isArray(state.autotest.rows)) state.autotest.rows = atRows(state.prep.ids);
-  return state.autotest;
+  if (!state.autotest || state.autotest.key !== key) { const all = atAll(state.prep.ids); state.autotest = { key, all, rows: null, avant: {}, runs: [] }; }
+  /* 26.11 : autoévaluation reprise d'un code de sauvegarde (Avant et tests rapides seulement) : lignes reconstruites ici.
+     29.11 : grille d'avant la rotation (sans « all ») : toutes les lignes reconstruites, les lignes en cours gardées. */
+  const A = state.autotest;
+  if (!Array.isArray(A.all)) A.all = atAll(state.prep.ids);
+  if (!Array.isArray(A.rows)) A.rows = atPick(A, state.prep.ids);
+  return A;
 }
 const AT_SYM = { 2: "✓", 1: "~", 0: "✗" };
 const atCell = (v) => (v === undefined || v === null ? '<span class="muted">·</span>' : `<span class="at-s at-${v}">${AT_SYM[v]}</span>`);
@@ -144,12 +192,14 @@ function screenQcm() {
     document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
     return;
   }
-  if (A.runs.length) return atGrid();
   const all = () => A.rows.every((r) => A.avant[r.cid] !== undefined);
-  h(`${brand}<div class="eyebrow">Je prépare mon évaluation · étape 1 sur 2</div><h2>Autoévaluation</h2>
-  <p class="small muted">Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
+  if (A.runs.length && all()) return atGrid();
+  const nxt = A.runs.length > 0; // 29.11 : nouvelles lignes de la rotation, à cocher avant le test rapide suivant
+  h(`${brand}<div class="eyebrow">Je prépare mon évaluation · ${nxt ? "test rapide suivant" : "étape 1 sur 2"}</div><h2>Autoévaluation</h2>
+  <p class="small muted">${nxt ? "D'autres compétences de ton évaluation. " : ""}Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
   <div class="card flat at-grid"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c" style="width:auto">✓ oui · ~ à peu près · ✗ pas encore</span></div>${A.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}</span>
     <div class="seg at-seg" data-cid="${r.cid}">${[2, 1, 0].map((v) => `<button type="button" data-v="${v}" aria-pressed="${A.avant[r.cid] === v}" aria-label="${["pas encore", "à peu près", "je sais faire"][v]}">${AT_SYM[v]}</button>`).join("")}</div></div>`).join("")}</div>
+  ${A.all.length > A.rows.length ? `<p class="small muted">${A.rows.length} lignes sur les ${A.all.length} compétences de ton évaluation : les autres passeront aux tests rapides suivants.</p>` : ""}
   <p class="small muted" id="aterr"></p>
   <button class="btn-primary btn-big" id="atgo">Commencer le test rapide (${A.rows.length} questions)</button>
   <button class="btn-ghost" id="back">Retour</button>`);
@@ -162,23 +212,31 @@ function screenQcm() {
     atTest();
   };
 }
+// Test rapide suivant (29.11) : nouvelles lignes de la rotation ; autoévaluation d'abord si une ligne n'est pas cochée.
+function atNext() {
+  const A = atState(); A.rows = atPick(A, state.prep.ids); save();
+  return A.rows.every((r) => A.avant[r.cid] !== undefined) ? atTest() : screenQcm();
+}
 
 // Test rapide : une question à choix par ligne de la grille.
 function atTest() {
-  const A = atState(), items = A.rows.map((r) => ({ row: r, it: r.mode === "tape" ? null : qcmMake(r.id, r.lv) })), res = {};
+  const A = atState(), items = A.rows.map((r) => ({ row: r, it: r.mode === "tape" ? null : qcmMake(r.id, r.lv, r) })), res = {};
   const head = (i, lab = "") => `${A.runs.length ? "Test rapide · après" : "Je prépare mon évaluation · étape 2 sur 2"} · ${i + 1} sur ${items.length}${lab ? " · " + esc(lab) : ""}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / items.length) * 100)}%"></i></span>`;
   const show = (i) => {
-    if (i >= items.length) { A.runs.push({ date: day(), r: res }); A.runs = A.runs.slice(-6); if (typeof prepMark === "function") { prepMark("autoeval"); prepMark("apres"); } Badges.check(state); save(); return atGrid(true); }
+    if (i >= items.length) { A.runs.push({ date: day(), r: res }); A.runs = A.runs.slice(-8); if (typeof prepMark === "function") { prepMark("autoeval"); prepMark("apres"); } Badges.check(state); save(); return atGrid(true); }
     // Ligne sans question à choix : question à réponse tapée, un seul essai, correction affichée.
     if (!items[i].it) {
       const row = items[i].row; let q = null;
-      for (let t = 0; t < 8 && !(q && q.spec && !q.parts); t++) { try { q = Engine.make(state, row.id, row.lv); } catch (e) { q = null; } }
+      if (row.ctx) q = jjBuild(row, [1, 2, 3]);
+      else for (let t = 0; t < 8 && !(q && q.spec && !q.parts); t++) { try { q = Engine.make(state, row.id, row.lv); } catch (e) { q = null; } }
       if (!q) { i++; return show(i); }
+      (A.lvs = A.lvs || {})[row.cid] = q.d;
       return renderQuestion(q, { eyebrow: head(i, row.label), single: true, track: "autotest",
         onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, row.id, q.d, res[row.cid]); save(); },
         onNext: () => show(i + 1) });
     }
     const { row, it } = items[i], q = it.q, pct = Math.round((i / items.length) * 100);
+    (A.lvs = A.lvs || {})[row.cid] = it.d;
     h(`${brand}<div class="eyebrow">${A.runs.length ? "Test rapide · après" : "Je prépare mon évaluation · étape 2 sur 2"} · ${i + 1} sur ${items.length}<span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
     <div class="card pop"><div class="qmeta"><span class="chip">${row.label}</span></div>
     <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -210,37 +268,103 @@ function atTest() {
 }
 
 // Grille finale : Avant (ce que je pensais), 1er test, Après (dernier test), et le message de chaque ligne.
+// 29.11 (rotation) : une ligne par compétence déjà testée ; 1er test = son premier résultat, Après = son dernier, s'il y en a
+// plusieurs. Les compétences pas encore testées sont comptées sous la grille.
 function atGrid(fresh) {
-  const A = atState(), first = A.runs[0], last = A.runs.length > 1 ? A.runs[A.runs.length - 1] : null, cur = (last || first).r;
+  const A = atState(), F = {}, Lst = {}, N = {};
+  A.runs.forEach((run) => { for (const c in run.r) { if (!(c in F)) F[c] = run.r[c]; Lst[c] = run.r[c]; N[c] = (N[c] || 0) + 1; } });
+  const shown = A.all.filter((r) => r.cid in F || A.rows.some((x) => x.cid === r.cid)), last = shown.some((r) => N[r.cid] > 1), cur = Lst;
+  const lastRun = A.runs.length ? A.runs[A.runs.length - 1].r : {}, untested = atUntested(A);
   const msg = (r) => {
     const av = A.avant[r.cid], v = cur[r.cid];
     if (v === undefined) return "";
     if (v === 0 && av === 2) return '<span class="at-m warn">⚠️ Tu pensais savoir : à revoir en priorité</span>';
     if (v === 0) return '<span class="at-m">À travailler</span>';
-    if (last && first.r[r.cid] === 0) return '<span class="at-m good">📈 Réussi cette fois</span>';
+    if (N[r.cid] > 1 && F[r.cid] === 0) return '<span class="at-m good">📈 Réussi cette fois</span>';
     if (av === 0) return '<span class="at-m good">👍 Tu sais mieux que tu ne le crois</span>';
     return "";
   };
-  const weak = A.rows.filter((r) => cur[r.cid] === 0), ok = A.rows.filter((r) => cur[r.cid] === 1).length, n = A.rows.filter((r) => cur[r.cid] !== undefined).length;
-  const surprise = A.rows.filter((r) => cur[r.cid] === 0 && A.avant[r.cid] === 2).length;
+  // titre et bilan : le test rapide qui vient d'être fait (fresh), sinon toutes les lignes testées
+  const base = fresh ? A.rows.filter((r) => r.cid in lastRun) : shown.filter((r) => r.cid in cur), val = (r) => (fresh ? lastRun[r.cid] : cur[r.cid]);
+  const weak = shown.filter((r) => cur[r.cid] === 0), ok = base.filter((r) => val(r) === 1).length, n = base.length;
+  const surprise = base.filter((r) => val(r) === 0 && A.avant[r.cid] === 2).length;
   h(`${brand}<div class="eyebrow">Autoévaluation · ${last ? "avant / après" : "ta grille"}</div><h2>${fresh ? (ok === n ? "Tout juste !" : ok >= n / 2 ? "Ta grille est remplie" : "Tu sais maintenant quoi réviser") : "Ta grille"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Avant</span><span class="at-c">${last ? "1er test" : "Test"}</span>${last ? '<span class="at-c">Après</span>' : ""}</div>
-  ${A.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(first.r[r.cid] === 1 ? 2 : first.r[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(last.r[r.cid] === 1 ? 2 : last.r[r.cid] === 0 ? 0 : undefined)}</span>` : ""}</div>`).join("")}</div>
+  ${shown.map((r) => `<div class="at-row"><span class="at-l">${r.label}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(F[r.cid] === 1 ? 2 : F[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(N[r.cid] > 1 ? (Lst[r.cid] === 1 ? 2 : 0) : undefined)}</span>` : ""}</div>`).join("")}</div>
   <div class="card stack"><p><b>${ok}</b> juste${ok > 1 ? "s" : ""} sur ${n}${surprise ? ` · <b>${surprise}</b> surprise${surprise > 1 ? "s" : ""} (tu pensais savoir)` : ""}</p>
-  <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + first.date.slice(8, 10) + "." + first.date.slice(5, 7) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les compétences à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
+  ${untested.length ? `<p class="small at-left"><b>${untested.length} compétence${untested.length > 1 ? "s" : ""} de ton évaluation pas encore testée${untested.length > 1 ? "s" : ""}</b> : refais un test rapide avant le jour J pour qu'elles passent aussi.</p>` : ""}
+  <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + A.runs[0].date.slice(8, 10) + "." + A.runs[0].date.slice(5, 7) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les compétences à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
   ${weak.length ? `<div class="card flat stack"><h3>À revoir${surprise ? " (en priorité les ⚠️)" : ""}</h3>${[...new Set(weak.map((r) => r.id))].map((id) => `<div class="spread"><span class="small">${nLabel(id)}</span>${LESSONS[id] ? `<button type="button" class="btn-ghost small atles" data-id="${id}">📖 Leçon</button>` : ""}</div>`).join("")}
     <button class="btn-primary" id="rev">Réviser ces compétences maintenant</button></div>` : ""}
-  <div class="row"><button class="btn-primary" id="again">Refaire le test rapide</button><button class="btn-ghost" id="home">Retour</button></div>
+  <div class="row"><button class="btn-primary" id="again">${untested.length ? "Test rapide suivant (" + Math.min(untested.length, Math.max(AT_MAX, state.prep.ids.length)) + " autres compétences)" : "Refaire le test rapide"}</button><button class="btn-ghost" id="home">Retour</button></div>
   <button class="btn-ghost small" id="reset">Recommencer l'autoévaluation (nouvelle colonne Avant)</button>`);
   if (fresh && ok === n) burst();
   app.querySelectorAll(".atles").forEach((b) => (b.onclick = () => screenLesson(b.dataset.id, () => atGrid(), true)));
   const rv = document.getElementById("rev");
   if (rv) rv.onclick = () => {
+    const lvOf = (r) => r.lv || (A.lvs && A.lvs[r.cid]) || 2;
     const pri = weak.filter((r) => A.avant[r.cid] === 2).concat(weak.filter((r) => A.avant[r.cid] !== 2));
-    session = { plan: pri.flatMap((r) => [r.id + "|" + r.lv, r.id + "|" + r.lv]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
+    session = { plan: pri.flatMap((r) => [r.id + "|" + lvOf(r), r.id + "|" + lvOf(r)]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
     nextQuestion();
   };
-  document.getElementById("again").onclick = atTest;
+  document.getElementById("again").onclick = atNext;
   document.getElementById("home").onclick = () => { homeTab = "test"; screenHome(); };
   document.getElementById("reset").onclick = () => { state.autotest = null; save(); screenQcm(); };
+}
+
+// ---------------- Test complet du chapitre (29.11, validé par l'enseignant le 28.11) ----------------
+// Jour J : une question par compétence de l'évaluation (toutes les lignes de atAll : techniques ou compétences par
+// niveau), au niveau d'une vraie évaluation (niveau 2, puis 3, puis 1 pour une technique), à réponse tapée, un essai.
+// ≈ 15 min pour un chapitre entier ; interruptible (⏸ Pause), repris à la question suivante (state.fullTest) ; à la fin,
+// grille ✓ / ✗ de toutes les compétences et liste « à revoir ». Conseillé une fois, à J−3 (programme du Jour J).
+const FT_SEC = 40; // durée estimée d'une question (secondes)
+function ftState(fresh) {
+  const key = state.prep.ids.join(), F = state.fullTest;
+  if (!fresh && F && F.key === key && Array.isArray(F.rows)) return F;
+  /* dans l'ordre de l'évaluation (ordre du cours), puis l'ordre des lignes de chaque notion */
+  const ids = state.prep.ids, pos = (r) => jjRows(r.id).findIndex((x) => x.cid === r.cid);
+  const rows = atAll(ids).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx }) => ({ cid, id, label, lv, ctx }));
+  return (state.fullTest = { key, rows, i: 0, res: {}, lvs: {}, start: day(), done: null });
+}
+const ftMin = (n) => Math.max(1, Math.round((n * FT_SEC) / 60));
+function screenFull() {
+  if (!Engine.prepActive(state)) return screenHome();
+  const F = ftState(), n = F.rows.length, left = n - F.i;
+  if (F.done && F.i >= n) return ftGrid();
+  h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet ${state.prep.ids.length > 1 ? "de l'évaluation" : "de la notion"}</h2>
+  <div class="card stack"><p>${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation. Environ <b>${ftMin(n)} min</b>.</p>
+  <p class="small muted">Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras à la question où tu t'es arrêté·e. À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
+  ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b> (encore ≈ ${ftMin(left)} min).</p>` : ""}</div>
+  <button class="btn-primary btn-big" id="ftgo">${F.i > 0 ? "Reprendre (question " + (F.i + 1) + " sur " + n + ")" : "Commencer"}</button>
+  ${F.i > 0 ? '<button class="btn-ghost" id="ftnew">Recommencer depuis le début</button>' : ""}
+  <button class="btn-ghost" id="back">Retour</button>`);
+  document.getElementById("ftgo").onclick = () => ftNext();
+  const nw = document.getElementById("ftnew"); if (nw) nw.onclick = () => { ftState(true); save(); ftNext(); };
+  document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
+}
+function ftNext() {
+  const F = ftState(), n = F.rows.length;
+  if (F.i >= n) { F.done = day(); if (typeof prepMark === "function") prepMark("complet"); save(); return ftGrid(true); }
+  const row = F.rows[F.i], q = jjBuild(row, [2, 3, 1]);
+  if (!q) { F.i++; save(); return ftNext(); }
+  F.lvs[row.cid] = q.d; save();
+  renderQuestion(q, { eyebrow: `Test complet · ${F.i + 1} sur ${n} · ${esc(row.label)}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((F.i / n) * 100)}%"></i></span>`, single: true, track: "fulltest",
+    pause: () => { save(); screenFull(); },
+    onDone: (r) => { F.res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, row.id, q.d, F.res[row.cid]); F.i++; save(); },
+    onNext: () => ftNext() });
+}
+function ftGrid(fresh) {
+  const F = ftState(), ok = F.rows.filter((r) => F.res[r.cid] === 1), bad = F.rows.filter((r) => F.res[r.cid] === 0);
+  h(`${brand}<div class="eyebrow">Jour J · test complet${F.done ? " du " + F.done.slice(8, 10) + "." + F.done.slice(5, 7) : ""}</div><h2>${bad.length ? "Voici ce qui reste à revoir" : "Toutes les compétences réussies !"}</h2>
+  <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Test</span></div>
+  ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}<span class="at-m small muted">${esc(nLabel(r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
+  <div class="card stack"><p><b>${ok.length}</b> juste${ok.length > 1 ? "s" : ""} sur ${ok.length + bad.length}</p><p class="small muted">Ce n'est pas une note : c'est la liste de ce qu'il te reste à travailler avant l'évaluation.</p></div>
+  ${bad.length ? `<div class="card flat stack"><h3>À revoir</h3>${bad.map((r) => `<div class="small">✗ ${esc(r.label)}</div>`).join("")}
+    <button class="btn-primary" id="ftrev">Réviser ces compétences maintenant</button></div>` : ""}
+  <div class="row"><button class="btn-ghost" id="ftnew">Refaire le test complet</button><button class="btn-ghost" id="home">Retour</button></div>`);
+  if (fresh && !bad.length) burst();
+  const rv = document.getElementById("ftrev");
+  if (rv) rv.onclick = () => { session = { plan: bad.flatMap((r) => [r.id + "|" + (r.lv || F.lvs[r.cid] || 2)]).slice(0, 8), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true }; nextQuestion(); };
+  document.getElementById("ftnew").onclick = () => { ftState(true); save(); screenFull(); };
+  document.getElementById("home").onclick = () => { homeTab = "test"; screenHome(); };
 }
