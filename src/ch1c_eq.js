@@ -1071,12 +1071,15 @@
     probeq: ["Mettre en équation un problème simple", "Mettre en équation (pourcentages, fractions)", "Mettre en équation un problème en plusieurs étapes"],
     eq2fact: ["Résoudre x² = a, x² = kx, un trinôme simple", "Résoudre par mise en évidence ou trinôme", "Résoudre en factorisant au maximum"], /* 29.11 : trinôme dès le niveau 1 */
     eq2: ["Utiliser le produit nul", "Produit nul à trois facteurs", "Ramener à un produit nul"],
-    eq2disc: ["Calculer Δ et résoudre", "Résoudre avec a ≠ 1 ou Δ = 0", "Racines irrationnelles, paramètre, Viète"],
+    eq2disc: ["Calculer Δ et résoudre", "Résoudre avec a ≠ 1 ou Δ = 0", "Racines irrationnelles, paramètre, somme des solutions"] /* 29.11 : « Viète » = la formule (MER), pas la somme */,
     probeq2: ["Problème du 2e degré simple", "Problème du 2e degré (géométrie, mouvement)", "Problème du 2e degré en plusieurs étapes"],
     eq3: ["Résoudre par mise en évidence", "Mise en évidence et trinôme", "Groupements et racines"],
     bicarre: ["Résoudre une bicarrée simple", "Bicarrée avec valeurs de X négatives", "Bicarrée avec racines ou substitution"],
     eqirr: ["Résoudre √(…) = nombre", "Rejeter une solution parasite", "Isoler, élever au carré deux fois"],
   });
+  /* 29.11 (décision de l'enseignant) : « formule de Viète » aussi en 1re Collège (la 11e l'a dans son @paquet 11) */
+  globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
+  (CO_X.txt[12] = CO_X.txt[12] || {}).eq2disc = Object.assign(CO_X.txt[12].eq2disc || {}, { label: "Équations du 2e degré (formule de Viète)" });
 })();
 
 // @paquet 11 — Équations 1 de 11e (29.11, /contenu, mission « Équations 1 prêt pour le test », test 11LS du 05.02)
