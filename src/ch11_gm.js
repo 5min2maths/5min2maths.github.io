@@ -563,7 +563,7 @@
     pythrec: "Compare le carré du plus grand côté avec la somme des carrés des deux autres : égalité → rectangle ; sinon, pas rectangle.",
     vol: "Prisme et cylindre : V = aire de la base × hauteur. 1 L = 1 dm³ = 1000 cm³, 1 cL = 10 cm³.",
     volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r².",
-    airepyr: "Aire latérale d'une pyramide régulière : 4 triangles de base c et de hauteur l'apothème (Pythagore avec le demi-côté).",
+    airepyr: "Aire latérale d'une pyramide régulière : 4 triangles de base c et de hauteur l'apothème (si l'apothème n'est pas donné : Pythagore avec le demi-côté).",
     volcomp: "Découpe le solide en solides simples, calcule chaque volume (garde π), puis additionne ou soustrais.",
     volmanq: "Écris la formule du volume, remplace ce que tu connais, puis isole la dimension cherchée.",
   });

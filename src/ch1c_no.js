@@ -46,7 +46,7 @@
           { ctx: "triple-diff", guide: [GS("La différence ?", a - b, M(a - b) + "."), GS("Son triple ?", v, M(v) + ".")], traps: [TR(3 * a - b, "Toute la différence est triplée : parenthèses."), TR(a - 3 * b, "On triple la différence, pas seulement " + b + ".")] }); },
       () => { const c = R.int(3, 9), s = c * R.int(2, 9), a = R.int(1, s - 1), b = s - a; if (b % c === 0) return null;
         return QN("Calcule le quotient de la somme de " + M(a) + " et " + M(b) + " par " + M(c) + ".", s / c, M("(" + a + " + " + b + ") : " + c + " = " + s + " : " + c + " = " + s / c) + ".",
-          { ctx: "quotient-somme", guide: [GS("La somme ?", s, M(s) + "."), GS("Divisée par " + M(c) + " ?", s / c, M(s / c) + ".")], traps: [TR(a + b / c, "Toute la somme est divisée : (" + a + " + " + b + ") : " + c + ".")] }); },
+          { ctx: "quotient-somme", guide: [GS("La somme ?", s, M(s) + "."), GS("Divisée par " + M(c) + " ?", s / c, M(s / c) + ".")], traps: [TR(a + b / c, "Toute la somme est divisée : " + M("(" + a + " + " + b + ") : " + c) + ".")] }); },
     ],
     2: [
       () => { const a = R.int(3, 9), b = R.int(3, 9), e = R.int(2, 6), c = e * R.int(2, 5), v = a * b - c / e;

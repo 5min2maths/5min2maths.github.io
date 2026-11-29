@@ -606,7 +606,7 @@
         defis: ["Parmi \\(-7\\) ; \\(\\frac{12}{4}\\) ; \\(2{,}5\\) ; \\(0\\) ; \\(-\\frac{9}{3}\\) ; \\(\\frac{2}{3}\\), tape combien sont dans \\(\\mathbb{Z}\\).", "\\(\\frac{5}{11} = 0{,}4545\\ldots\\) Tape la période (les chiffres qui se répètent)."],
         play: toi(["Simplifie : 12/4 = 3 et −9/3 = −3. Compte aussi 0 et −7.", "5 ÷ 11 = 0,454545… : quel groupe de chiffres revient ?"], [W(4, "−7, 3, 0 et −3 : quatre entiers relatifs."), W(45, "0,454545… : la période est 45.")]) } },
     { id: "numer", theme: "no", label: "Systèmes de numération", ex: "\\text{MCMXCIV} = 1994", CH: [9], lv: NU, probs: NUP,
-      hint: "Base 10 : chaque chiffre vaut selon sa position. Romain : on additionne, sauf un symbole placé avant un plus grand (IV = 4). Binaire : positions 1, 2, 4, 8, 16…",
+      hint: "Chaque symbole a une valeur : additionne-les. (En base 10, un chiffre vaut selon sa position ; en romain, un symbole placé avant un plus grand se soustrait : IV = 4.)",
       lesson: ["Systèmes de numération", "Notre système est positionnel, en base 10 : un chiffre vaut selon sa place.",
         "Base 10 : \\(2'053 = 2 \\cdot 1000 + 0 \\cdot 100 + 5 \\cdot 10 + 3\\) ; le 0 marque une position vide. Égypte : on répète des symboles (bâton 1, anse 10, corde 100, fleur de lotus 1000) et on additionne. Rome : M = 1000, D = 500, C = 100, L = 50, X = 10, V = 5, I = 1 ; on additionne, sauf qu'un symbole placé avant un symbole plus grand se soustrait (IV = 4, XC = 90, CM = 900). Binaire (base 2) : seulement 0 et 1, positions 1, 2, 4, 8, 16… Babylone : base 60, comme les heures, minutes et secondes.",
         ["MCMXII = 1000 + 900 + 10 + 2 = 1912.", "En binaire, 10110 = 16 + 4 + 2 = 22."],
