@@ -16,7 +16,23 @@ const mille = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
 const clean = (f) => { let q; for (let i = 0; i < 20; i++) { q = f(); if (!trivialQ(q, 0)) break; } return q; };
 const NTH = ["", "", "demi", "tiers", "quart", "cinquième", "sixième", "septième", "huitième"];
 const MULT = ["", "", "le double", "le triple", "le quadruple", "le quintuple"];
+// 29.11 (/entretien poids) : outils partagés par toutes les sections (ils étaient définis au début de leur section) :
+// remontés ici, car les sections de classe vont dans les segments de leur classe (lignes « // @paquet », build.py).
+const irr = (lo, hi) => { let a, b; do { b = R.int(lo, hi); a = R.int(2, b - 1); } while (gcd(a, b) !== 1); return [a, b]; };
+const QE = (q, value, sol, round = 0.01, traps) => Object.assign({ q, spec: { kind: "value", value, round, exactOk: true }, sol }, traps ? { traps: QVtraps(value, traps) } : {}); // exact (π, √) ou arrondi ; pièges en 5e argument (21.11)
+const QRad = (q, value, sol) => ({ q, spec: { kind: "value", value, radical: true }, sol }); // a√b exigé
+const QS = (q, value, sol) => ({ q, spec: { kind: "value", value, sci: true }, sol }); // notation scientifique exigée
+const QSet = (q, values, sol) => ({ q, spec: { kind: "set", values }, sol });
+const QPair = (q, values, sol) => ({ q, spec: { kind: "pair", values }, sol });
+const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29], [12, 16, 20], [9, 40, 41]];
+const DEG = Math.PI / 180; // r2 (arrondi au centième) vient de generators.js
+const PYT = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
+/* VARX : comme VAR, mais lu en plus de VAR par Engine.build ; les modules de chapitre (ch11_litt.js, ch11_no.js…) vident
+   VAR[id] pour leurs notions, pas VARX. */
+const VARX = {};
+const PROBX = {}; /* défis (niveau 4) ajoutés, lus en plus de PROB et PROB_EXTRA par Engine.build */
 
+// @paquet 9 — formes de 9e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 9e =======================
 // --- Écritures décimales ---
 V("decread", 2,
@@ -283,7 +299,6 @@ V34("fracrep",
   () => { let a, b, c, d, x, y; do { b = R.int(2, 5); x = R.int(1, 4); a = x * b + R.int(1, b - 1); d = R.int(2, 5); y = x + R.int(2, 4); c = y * d + R.int(1, d - 1); } while (a === c || b === d || [a, b, c, d].includes(y - x)); return QV("Combien de nombres entiers sont strictement compris entre " + M("\\frac{" + a + "}{" + b + "}") + " et " + M("\\frac{" + c + "}{" + d + "}") + " ?", y - x, M(x + " < \\frac{" + a + "}{" + b + "} < " + (x + 1)) + " et " + M(y + " < \\frac{" + c + "}{" + d + "} < " + (y + 1)) + " : les entiers de " + (x + 1) + " à " + y + ", soit " + (y - x) + ".", { guide: [GS("Entier juste en dessous de " + M("\\frac{" + a + "}{" + b + "}") + " (quotient de " + a + " : " + b + ") ?", x, M(x + " < \\frac{" + a + "}{" + b + "} < " + (x + 1)) + "."), GS("Entier juste en dessous de " + M("\\frac{" + c + "}{" + d + "}") + " ?", y, M(y + " < \\frac{" + c + "}{" + d + "} < " + (y + 1)) + "."), GS("Entiers strictement compris : de " + (x + 1) + " à " + y + ". Combien ?", y - x, (y - x) + " entiers.")], traps: [TRAP(y - x + 1, "Strictement compris : les entiers sont " + (x + 1) + " à " + y + "."), TRAP(y - x - 1, "Situe chaque fraction entre deux entiers : " + x + " < … et … < " + (y + 1) + ".")] }); },
   () => { let a, b; do { b = R.int(3, 9); a = R.int(2 * b + 1, 9 * b); } while (a % b === 0); return QV("La fraction " + M("\\frac{" + a + "}{" + b + "}") + " est comprise entre deux entiers consécutifs. Quel est le plus grand des deux ?", Math.ceil(a / b), M(a + " = " + Math.floor(a / b) + " \\cdot " + b + " + " + (a % b)) + ", donc " + M(Math.floor(a / b) + " < \\frac{" + a + "}{" + b + "} < " + Math.ceil(a / b)) + ".", { guide: [GS("Quotient de la division entière " + a + " : " + b + " ?", Math.floor(a / b), M(a + " = " + Math.floor(a / b) + " \\cdot " + b + " + " + (a % b)) + "."), GS("Le plus grand des deux entiers (quotient + 1) ?", Math.ceil(a / b), M(Math.ceil(a / b)) + ".")], traps: [TRAP(Math.floor(a / b), "C'est le plus petit des deux."), TRAP(a % b, "C'est le reste ; le plus grand entier est le quotient + 1.")] }); },
 );
-const irr = (lo, hi) => { let a, b; do { b = R.int(lo, hi); a = R.int(2, b - 1); } while (gcd(a, b) !== 1); return [a, b]; };
 V("fracsimp", 1,
   () => { const [a, b] = irr(3, 9), k = R.int(3, 8); return QV("Complète : " + M("\\frac{" + a + "}{" + b + "} = \\frac{" + a * k + "}{?}"), b * k, "On a multiplié le numérateur par " + k + " : " + M(b + " \\cdot " + k + " = " + b * k) + ".", { guide: [GS("Par combien a-t-on multiplié le numérateur ? " + M(a * k + " : " + a), k, M(a * k + " : " + a + " = " + k) + "."), GS("On multiplie aussi le dénominateur : " + M(b + " \\cdot " + k) + " = ?", b * k, M(b * k) + ".")], traps: [TRAP(b + a * k - a, "Amplifier, c'est multiplier (pas ajouter) : le dénominateur aussi est multiplié par " + k + "."), TRAP(a * k * k, "On multiplie le dénominateur par " + k + ", comme le numérateur.")] }); },
   () => { const [a, b] = irr(3, 9), k = R.int(3, 12); return QV("Par quel nombre a-t-on amplifié " + M("\\frac{" + a + "}{" + b + "}") + " pour obtenir " + M("\\frac{" + a * k + "}{" + b * k + "}") + " ?", k, M(b * k + " : " + b + " = " + k) + ".", { guide: [GS("Le dénominateur " + b + " est devenu " + b * k + ". Facteur : " + M(b * k + " : " + b) + " = ?", k, M(k) + " (vérifie : " + M(a + " \\cdot " + k + " = " + a * k) + ").")], traps: [TRAP(b * k - b, "Amplifier, c'est multiplier : on cherche le facteur, " + b * k + " : " + b + "."), TRAP(a * k, "On cherche le facteur d'amplification, pas le nouveau numérateur.")] }); },
@@ -405,10 +420,8 @@ V("diagr", 2,
   () => { const p = R.pick([10, 15, 20, 30, 35, 40, 45]); return QV("Dans un diagramme circulaire, une catégorie représente " + p + " % du total. Quel angle a son secteur (en degrés) ?", (p * 360) / 100, M("\\frac{" + p + "}{100} \\cdot 360° = " + (p * 360) / 100 + "°") + ".", { guide: [GS(p + " % en nombre décimal ?", p / 100, M(dec(p / 100)) + "."), GS("Angle : " + M(dec(p / 100) + " \\cdot 360°") + " = ?", (p * 360) / 100, M((p * 360) / 100 + "°") + ".")], traps: [TRAP(p, "Un pourcentage n'est pas un angle : " + p + " % de 360°."), TRAP((p * 180) / 100, "Le cercle entier mesure 360°.")] }); },
 );
 
+// @paquet 10 — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 10e =======================
-const QE = (q, value, sol, round = 0.01, traps) => Object.assign({ q, spec: { kind: "value", value, round, exactOk: true }, sol }, traps ? { traps: QVtraps(value, traps) } : {}); // exact (π, √) ou arrondi ; pièges en 5e argument (21.11)
-const QRad = (q, value, sol) => ({ q, spec: { kind: "value", value, radical: true }, sol }); // a√b exigé
-const QS = (q, value, sol) => ({ q, spec: { kind: "value", value, sci: true }, sol }); // notation scientifique exigée
 V("disque", 1,
   () => { const d = R.int(4, 20) * 2; return Object.assign(QE("Calcule le périmètre d'un cercle de diamètre " + d + " cm (valeur exacte avec π, ou au centième).", Math.PI * d, M("P = \\pi d = " + d + "\\pi \\approx " + dec(+(Math.PI * d).toFixed(2))) + " cm.", 0.01, [TRAP(2 * Math.PI * d, "Avec le diamètre : P = π · d (et 2 · π · r avec le rayon)."), TRAP(Math.PI * (d / 2) ** 2, "C'est l'aire du disque ; le périmètre : π · d.")]), { guide: [GS("Rayon (la moitié du diamètre, en cm) ?", d / 2, M("r = " + d + " : 2 = " + d / 2) + " cm."), GS("Périmètre " + M("P = \\pi d") + " (au centième) ?", Math.PI * d, M("P = " + d + "\\pi \\approx " + dec(+(Math.PI * d).toFixed(2))) + " cm.", 0.01)] }); },
   () => { const r = R.int(3, 15); return QV("Un cercle a un périmètre de " + M(2 * r + "\\pi") + " cm. Quel est son rayon (en cm) ?", r, M("2\\pi r = " + 2 * r + "\\pi") + ", donc " + M("r = " + r) + " cm.", { guide: [GS("Diamètre = périmètre : π (en cm) ?", 2 * r, M(2 * r + "\\pi : \\pi = " + 2 * r) + " cm."), GS("Rayon (la moitié du diamètre) ?", r, M(2 * r + " : 2 = " + r) + " cm.")], traps: [TRAP(2 * r, "C'est le diamètre : P = 2πr, donc r = " + 2 * r + " : 2."), TRAP(r * r, "P = 2πr : on divise par 2π, pas une racine.")] }); },
@@ -656,10 +669,8 @@ V("rotation", 2,
   () => { const n = R.pick([3, 4, 5, 6]), k = R.int(2, n - 1); return QV("Une éolienne a " + n + " pales régulièrement espacées. De quel angle doit-elle tourner pour que chaque pale prenne la place de celle située " + k + " crans plus loin (en degrés) ?", (360 / n) * k, "Un cran : " + 360 / n + "° ; " + M(k + " \\cdot " + 360 / n + "° = " + (360 / n) * k + "°") + ".", { guide: [GS("Un cran : " + M("360 : " + n) + " = ?", 360 / n, M(360 / n + "°") + "."), GS(k + " crans ?", (360 / n) * k, M(k + " \\cdot " + 360 / n + "° = " + (360 / n) * k + "°") + ".")], traps: [TRAP(360 / n, "Un cran vaut " + 360 / n + "° ; il en faut " + k + "."), TRAP((360 / n) * (k + 1), "Un cran vaut " + 360 / n + "° ; il en faut " + k + ".")] }); },
 );
 
+// @paquet 11 — formes de 11e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 11e =======================
-const QSet = (q, values, sol) => ({ q, spec: { kind: "set", values }, sol });
-const QPair = (q, values, sol) => ({ q, spec: { kind: "pair", values }, sol });
-const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29], [12, 16, 20], [9, 40, 41]];
 V("pythrec", 1,
   () => { const [a, b, c] = R.pick(TRIP); return QV("Un triangle a pour côtés " + b + " cm, " + c + " cm et " + a + " cm. Pour tester s'il est rectangle, calcule le carré de son plus long côté.", c * c, "Le plus long côté est " + c + " cm : " + M(c + "^2 = " + c * c) + " (à comparer avec " + M(a + "^2 + " + b + "^2 = " + (a * a + b * b)) + ")."); },
   () => { const [a, b, c] = R.pick(TRIP); return QV("Les côtés de l'angle droit d'un triangle rectangle mesurent " + a + " cm et " + b + " cm. Que vaut le carré de l'hypoténuse (en cm²) ?", c * c, M(a + "^2 + " + b + "^2 = " + a * a + " + " + b * b + " = " + c * c) + "."); },
@@ -840,8 +851,8 @@ V34("proba",
   () => { const r = R.int(2, 6), b = R.int(2, 5); return QV("Une urne contient " + r + " boules rouges et " + b + " vertes. On tire deux boules sans remise. Quelle est la probabilité d'obtenir une boule de chaque couleur ? (fraction acceptée)", (2 * r * b) / ((r + b) * (r + b - 1)), "Rouge puis verte, ou verte puis rouge : " + M("2 \\cdot \\frac{" + r + "}{" + (r + b) + "} \\cdot \\frac{" + b + "}{" + (r + b - 1) + "} = " + frac(2 * r * b, (r + b) * (r + b - 1))) + "."); },
 );
 
+// @paquet 12 — formes du secondaire II (29.11, /entretien poids : premier chargement, build.py)
 // ======================= Secondaire II (1re, 2e, MP) =======================
-const DEG = Math.PI / 180; // r2 (arrondi au centième) vient de generators.js
 V("simil", 2,
   () => { const k = R.int(2, 5), A0 = R.int(3, 20); return QV("Une figure a été agrandie dans le rapport " + k + " ; sa nouvelle aire est de " + A0 * k * k + " cm². Quelle était son aire au départ (en cm²) ?", A0, "Aires multipliées par " + M(k + "^2 = " + k * k) + " : " + M(A0 * k * k + " : " + k * k + " = " + A0) + " cm²."); },
   () => { const k = R.int(2, 6); return QV("En agrandissant une photo, son aire est multipliée par " + k * k + ". Par combien ses longueurs ont-elles été multipliées ?", k, M("k^2 = " + k * k) + ", donc " + M("k = " + k) + "."); },
@@ -934,7 +945,6 @@ V34("trigo",
   () => { const L = R.pick([4, 5, 6, 8]), a = R.int(60, 78); return QV("Une échelle de " + L + " m est appuyée contre un mur et fait un angle de " + a + "° avec le sol. À quelle hauteur touche-t-elle le mur (en m, au centième) ?", L * Math.sin(a * DEG), M("h = " + L + " \\cdot \\sin " + a + "° \\approx " + dec(r2(L * Math.sin(a * DEG)))) + " m.", { round: 0.01 }); },
   () => { const d = R.pick([800, 1000, 1500, 2000]), a = R.int(6, 15); return QV("Un avion monte en ligne droite avec un angle de " + a + "° par rapport au sol. Quelle altitude a-t-il gagnée quand il a parcouru " + mille(d) + " m à l'horizontale (en m, au centième) ?", d * Math.tan(a * DEG), M("h = " + mille(d) + " \\cdot \\tan " + a + "° \\approx " + dec(r2(d * Math.tan(a * DEG)))) + " m.", { round: 0.01 }); },
 );
-const PYT = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
 V("trigrel", 1,
   () => { const [a, b, c] = R.pick(PYT); return QV("L'angle " + M("\\alpha") + " est aigu et " + M("\\cos\\alpha = \\frac{" + b + "}{" + c + "}") + ". Calcule " + M("\\sin\\alpha") + " (fraction).", a / c, M("\\sin^2\\alpha = 1 - \\frac{" + b * b + "}{" + c * c + "} = \\frac{" + a * a + "}{" + c * c + "}") + ", donc " + M("\\sin\\alpha = \\frac{" + a + "}{" + c + "}") + "."); },
   () => { const [a, b, c] = R.pick(PYT); return QV("L'angle " + M("\\alpha") + " est aigu et " + M("\\tan\\alpha = \\frac{" + a + "}{" + b + "}") + ". Calcule " + M("\\cos\\alpha") + " (fraction).", b / c, "Triangle de côtés " + a + ", " + b + " et " + M("\\sqrt{" + a * a + " + " + b * b + "} = " + c) + " : " + M("\\cos\\alpha = \\frac{" + b + "}{" + c + "}") + "."); },
@@ -1089,6 +1099,7 @@ V34("quartiles",
   () => { const q1 = R.int(5, 20), q3 = q1 + R.int(6, 20); return QV("Dans un diagramme en boîte, la boîte va de " + q1 + " à " + q3 + ". Quel est l'écart interquartile ?", q3 - q1, "La boîte va de " + M("Q_1") + " à " + M("Q_3") + " : " + M(q3 + " - " + q1 + " = " + (q3 - q1)) + "."); },
 );
 
+// @paquet - — formes de plusieurs classes (code commun) (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 2e passe : une 3e forme là où il n'y en avait que deux =======================
 // VA ajoute des modèles à un niveau existant (le niveau 3 sert aussi au défi, niveau 4).
 const VA = (id, lv, ...fns) => { for (const l of lv === 3 ? [3, 4] : [lv]) { VAR[id] = VAR[id] || {}; VAR[id][l] = (VAR[id][l] || []).concat(fns); } };
@@ -1264,14 +1275,11 @@ VA("domaine", 2,
         traps: [TRAP(f, "C'est le résultat de " + w + " : les pourcentages successifs ne s'additionnent pas, ils se multiplient.")] }); });
 })();
 
+// @paquet 10 — formes de 9e et 10e (audit du 25.11, « nickel » 10e du 28.11 ; paquet 10 : chargé par toutes les classes, comme le 9) (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 25.11 : audit de niveau 9e–10e (tools/niveau_910.md) =======================
 // Formes au programme de la classe, ajoutées là où l'audit a écarté des formes d'une année supérieure (HORS_CO, engine.js) :
 // 9e : substitution avec des décimaux positifs (pas de produit de relatifs), volume d'un pavé ; 10e : simple distributivité,
 // équations à parenthèses, échelles (longueurs seulement : aires × k² et volumes × k³ en 11e).
-/* VARX : comme VAR, mais lu en plus de VAR par Engine.build ; les modules de chapitre (ch11_litt.js, ch11_no.js…) vident
-   VAR[id] pour leurs notions, pas VARX. */
-const VARX = {};
-const PROBX = {}; /* défis (niveau 4) ajoutés, lus en plus de PROB et PROB_EXTRA par Engine.build */
 (() => {
   /* g = classes du CO (grades) où la forme est proposée : ailleurs elle est écartée au tirage (q.co, horsCO dans engine.js),
      pour ne pas abaisser le niveau des autres classes (11e, Collège, MP). */
@@ -1738,6 +1746,7 @@ const PROBX = {}; /* défis (niveau 4) ajoutés, lus en plus de PROB et PROB_EXT
       sol: "a) " + M(N0 + " - x") + ". b) " + M(a + "x + " + a * a + " = " + N0 + " - x") + ", " + M((a + 1) + "x = " + (N0 - a * a)) + ", " + M("x = " + x) + ". c) " + M(N0 - x) + ". d) " + M((N0 - x) + " : " + a + " = " + (x + a)) + " = " + M(x + " + " + a) + " ✓." }; });
 })();
 
+// @paquet - — formes de plusieurs classes (code commun) (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 27.11 : variété (agent variete, tools/archive/variete_27-11.md) =======================
 /* Règle de l'enseignant : au moins 3 FORMES de question par niveau (une autre façon de poser la question, un autre
    contexte, une autre représentation), pas seulement d'autres nombres. Mesure : tools/variete.py (formes sur 200 tirages,
@@ -2249,6 +2258,7 @@ const PROBX = {}; /* défis (niveau 4) ajoutés, lus en plus de PROB et PROB_EXT
   );
 })();
 
+// @paquet 10 — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 28.11 : nickel 10e, chapitre 8 Pythagore (archive/contenu_nickel10_ch8_28-11.md) =======================
 // Formes réservées à la 10e (q.co = [10]), modelées sur les MER 10e (ch. 11 GMA « Lignes, surfaces et théorème de
 // Pythagore » : GM62 échelle sous la fenêtre, GM63 armoire à redresser, GM65 jogging, GM68 trapèze rectangle, GM69

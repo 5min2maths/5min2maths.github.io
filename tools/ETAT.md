@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 29.11.2026
+Dernière mise à jour : 29.11.2026 (entretien poids)
 
 ## Agents (structure du 28.11)
 
@@ -42,10 +42,13 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 ## File d'attente (28.11)
 
 **EN TÊTE (demain 29.11, décisions 28.11)** :
-0. **`/entretien poids`** : le contenu propre à une classe (defis_sec2 : grands problèmes 11e / 1C ; variantes.js : formes de
-   10e ; riche_10.js, riche_9.js) est chargé par TOUS au premier chargement (nouvel élève 722 → 773 Ko gzip le 28.11) :
-   le ranger dans les segments de classe (build.py), puis redescendre les plafonds de tests/poids.html (relevés le 28.11
-   au soir pour publier le contenu validé du jour). À montrer à l'enseignant (son accord avant de démarrer).
+0. **`/entretien poids` FAIT le 29.11 (branche `agent/entretien`, à fusionner)** : nouvel élève 777 → 673 Ko gzip ;
+   lignes `// @paquet <étiquette>` qui coupent un fichier source en morceaux (build.py ; pages de test et dist/ inchangées) :
+   variantes.js (sections 9e, 10e, 11e, sec. II), defis_sec2.js (paquet 12, grands problèmes → 11) hors du code commun ;
+   paquets « 9s » / « 10s » (9e seule / 10e seule) pour les banques à grades de riche_9.js / riche_10.js (11e 1'392 → 1'376,
+   France 2'113 → 2'097 sans rien perdre). Plafonds de tests/poids.html redescendus (690 / 1'410 / 1'395 / 1'475 / 1'845 /
+   2'115). Détail : tools/poids.md § Morceaux. Pistes : sections mixtes de variantes.js (≈ 31 Ko), defis.js (137 Ko gzip,
+   commun), perco.js (31 Ko, CO) ; une forme `co: [10]` ne peut pas quitter la 11e sans changer son VAR.
 1. **Factorisation 11e** (testée par l'enseignant : il n'a vu que de la mise en évidence) : niveaux = difficulté, pas type
    de technique ; chaque niveau mélange mise en évidence, identités (x² − 16, carrés parfaits), puis au maximum / trinômes
    / « trouve l'erreur » ; question « quelle méthode ? » ; même vérification pour toutes les notions de 11e.

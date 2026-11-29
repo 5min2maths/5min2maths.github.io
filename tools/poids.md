@@ -147,7 +147,7 @@ après l'accueil) ; le service worker le précache une fois à l'installation. T
   vrai chargeur ; ÉCHEC si un segment s'exécute hors de l'ordre des sources, si l'app démarre avant tous les segments de
   la classe, si un segment s'exécute après le lancement (sauf x), ou si l'empreinte diffère des sources (docs/ non
   reconstruit après une modification des sources compris). ≈ 5 min.
-- `tests/poids.html` : plafonds (nouvel élève 720, 11e 1'320, 1re 1'400, MP 2e 1'790, 4e FR 2'060 Ko gzip), segments =
+- `tests/poids.html` : plafonds (29.11 : nouvel élève 690, 10e 1'410, 11e 1'395, 1re 1'475, MP 2e 1'845, 4e FR 2'115 Ko gzip), segments =
   liste JS dans l'ordre, chaque classe complète avec ses seuls segments.
 - `tools/test_paquets.py` : nouvel élève, 11e (rien après l'accueil), changements de classe (2e, 4e, MP 3e : rechargement,
   positionnement), choix de classe au bouton, liens #q- (au démarrage et depuis l'app ouverte), #decouvrir.
@@ -156,6 +156,34 @@ après l'accueil) ; le service worker le précache une fois à l'installation. T
   classes, `tools/poids.py ordre` le signale (empreinte différente) : ajouter son paquet à `CLASSES`.
 - `tools/mesure_chargement.py` (profils par fichier, `par_fichier`, `profil`) suppose encore un `app.js` unique : à adapter
   si on en a besoin.
+
+## Morceaux de fichier (29.11, /entretien poids)
+
+Le contenu propre à une classe sortait du code commun : nouvel élève 722 → 777 Ko gzip le 28.11 (grands problèmes,
+formes de 10e). Désormais une ligne `// @paquet <étiquette>` (colonne 0, entre deux instructions de premier niveau) coupe
+un fichier source en **morceaux** : ce qui suit va dans ce paquet (`-` : retour au paquet du fichier). Les pages de test
+et dist/ chargent toujours le fichier entier (même code, même ordre) ; build.py range chaque morceau (`fichier@n`) dans
+le segment de son paquet et vérifie que les morceaux mis bout à bout redonnent les sources.
+
+- `variantes.js` : sections 9e (→ 9), 10e (→ 10), 11e (→ 11), secondaire II (→ 12), audit 9e–10e / nickel 10e (→ 10),
+  Pythagore 10e (→ 10) ; restent communes : l'en-tête (outils partagés, remontés : irr, QE, QRad, QS, QSet, QPair, TRIP,
+  DEG, PYT, VARX, PROBX), « 2e passe », « Trouve l'erreur », « variété » (formes de plusieurs classes, ≈ 31 Ko gzip :
+  piste suivante).
+- `defis_sec2.js` : paquet 12, morceau des grands problèmes 11e / 1re Collège → 11.
+- `riche_10.js` (RICH.litt10, eq10, pyth10, `grades: [10]`) → paquet **10s** (10e seule) ; `riche_9.js` (RICH.litt9) →
+  **9s** (9e seule) : ces banques sont invisibles pour toute autre classe et pour la France (richChapter).
+- Les registres partagés (VAR, VARX, PROBX…) gardent le même contenu pour chaque classe : `tools/poids.py ordre`
+  (empreinte = sources) reste le contrôle. Une forme `co: [10]` ne peut PAS quitter la 11e ainsi (VAR de la 11e changerait).
+
+| Avant le premier écran (gzip) | 28.11 soir | 29.11 |
+|---|---|---|
+| Nouvel élève | 777 | 673 |
+| 9e / 10e / 11e | 1'392 | 1'381 / 1'392 / 1'376 |
+| 1re Collège | 1'470 | 1'454 |
+| MP 2e | 1'843 | 1'827 |
+| France | 2'113 | 2'097 |
+
+Plus de segments par classe (11e : 16 → 22) : la compression par segment coûte un peu, d'où un gain modeste en classe.
 
 ## Pistes non retenues (pour l'instant)
 

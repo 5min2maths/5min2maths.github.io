@@ -88,6 +88,7 @@ def paquet(f):
     if f.startswith(("ch1c", "riche_1c", "riche_sys1c")) or f in ("act_1c.js", "act_eq1c.js", "act_sys1c.js"): return "12"
     if f.startswith("riche_2c") or f == "act_2c.js": return "13"
     if f == "defis_2c.js": return "13"  # 25.11 : défis (niveau 4) propres à la 2e Collège (PROBX, co: [13])
+    if f == "defis_sec2.js": return "12"  # 29.11 (/entretien poids) : défis du secondaire II (co / mp), grands problèmes de 11e et 1re Collège (morceau « 11 ») : hors du code commun
     if f == "ch2c.js": return "13"  # 24.11 (agent niv2c) : niveaux de 2e Collège ; après le paquet 12 (ch_mp2.js redéfinit droites et trigeq)
     if f.startswith(("ch11", "riche_11", "act_ch11")) or f in ("act_prop11.js", "act_litt11.js", "act_11d.js"): return "11"
     if f == "primaire.js": return "9"  # 27.11 (agent primaire) : automatismes de fin de primaire, 9e en grande difficulté seulement
@@ -106,26 +107,47 @@ def paquet(f):
 # CLASSES[c] = paquets (étiquettes de paquet()) dont dépendent les questions de la classe c, choisis avec
 # tools/poids.py empreinte (questions, leçons, registres de la classe identiques à ceux des sources complètes).
 NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
+# 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
+# src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
+# liens #q-…, les a toujours).
+SEULS = ["9s", "10s"]
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
-    "9": ["9", "10", "11", "12"], "10": ["9", "10", "11", "12"], "11": ["9", "10", "11", "12"],
+    "9": ["9", "9s", "10", "11", "12"], "10": ["9", "10", "10s", "11", "12"], "11": ["9", "10", "11", "12"],
     "12": ["9", "10", "11", "12", "13"], "13": ["9", "10", "11", "12", "13"],
     "14": ["9", "10", "11", "12", "13", "14"], "15": ["9", "10", "11", "12", "13", "14", "15"],
     "12mp": ["9", "10", "11", "12", "mp"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr"],
     "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr"], "15mp": NIV, "FR": NIV,
 }
 TOUS = list(CLASSES)
-assert all(set(v) <= set(NIV) for v in CLASSES.values())
-def groupe(f):
-    k = paquet(f)
+assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
+# 29.11 (/entretien poids) : un fichier source peut être découpé en MORCEAUX consécutifs par des lignes
+# « // @paquet <étiquette> » (colonne 0, entre deux instructions de premier niveau) : le morceau qui suit va dans ce
+# paquet (« - » : retour au paquet du fichier, paquet()). Les pages de test et dist/ chargent toujours le fichier entier :
+# même code, même ordre. Seule la version publiée (docs/) range chaque morceau dans le segment de son paquet.
+MARQUE = re.compile(r"^// @paquet (\S+)[^\n]*\n", re.M)
+def morceaux(f):
+    t = (SRC / f).read_text()
+    m = list(MARQUE.finditer(t))
+    if not m: return [(f, paquet(f), t)]
+    bornes = [(0, "-")] + [(x.start(), x.group(1)) for x in m]
+    out = []
+    for j, (a, k) in enumerate(bornes):
+        b = bornes[j + 1][0] if j + 1 < len(bornes) else len(t)
+        k = paquet(f) if k == "-" else k
+        assert k in [""] + NIV + SEULS, (f, k)
+        if t[a:b].strip(): out.append((f if j == 0 else "%s@%d" % (f, j), k, t[a:b]))
+    return out
+PIECES = [m for f in JS if f != "app.js" for m in morceaux(f)]
+TEXTE = {n: x for n, _, x in PIECES}
+def groupe(k):  # k = étiquette de paquet (d'un fichier ou d'un morceau)
     if k in ("", "x"): return k
     return ",".join(c for c in TOUS if k in CLASSES[c])  # paquets requis par les mêmes classes : un seul groupe
     # (un paquet requis par toutes les classes reste hors du code commun : pas chargé pour l'écran d'entrée d'un nouvel élève)
-SEG = []  # [nom publié, groupe, fichiers]
-for f in JS:
-    if f == "app.js": continue  # = start.js
-    g = groupe(f)
+SEG = []  # [nom publié, groupe, fichiers (morceaux : « fichier@n »)]
+for f, k, _ in PIECES:  # app.js = start.js
+    g = groupe(k)
     if SEG and SEG[-1][1] == g: SEG[-1][2].append(f)
     else: SEG.append([None, g, [f]])
 for i, s in enumerate(SEG): s[0] = "s%02d.js" % i
@@ -134,8 +156,9 @@ COMMUN = [i for i, s in enumerate(SEG) if s[1] == ""]
 XS = [i for i, s in enumerate(SEG) if s[1] == "x"]
 TOUT = list(range(len(SEG)))
 for c in TOUS:  # chaque classe : exactement les sources de ses paquets, dans l'ordre de JS
-    assert [f for i in SEGS_DE[c] for f in SEG[i][2]] == [f for f in JS if f != "app.js" and (paquet(f) == "" or paquet(f) in CLASSES[c])], c
-assert [f for s in SEG for f in s[2]] + ["app.js"] == JS
+    assert [f for i in SEGS_DE[c] for f in SEG[i][2]] == [n for n, k, _ in PIECES if k == "" or k in CLASSES[c]], c
+assert [f for s in SEG for f in s[2]] == [n for n, _, _ in PIECES]
+assert "".join(x for _, _, x in PIECES) == "".join((SRC / f).read_text() for f in JS if f != "app.js")  # rien de perdu
 app_js = (SRC / "app.js").read_text()
 assert 'const BUILD = "dev";' in app_js
 loader = """<script>
@@ -234,7 +257,7 @@ def ecrire_js(nom, t): (ROOT / "docs" / nom).write_text(minify(t))
 for vieux in list((ROOT / "docs").glob("p-*.js")) + list((ROOT / "docs").glob("s[0-9][0-9].js")) + [ROOT / "docs" / "app.js"]:
     vieux.unlink(missing_ok=True)  # anciens paquets (avant le 27.11) et segments d'une construction précédente
 for nom, g, fs in SEG:
-    ecrire_js(nom, "\n".join((SRC / f).read_text() for f in fs) + "\n")
+    ecrire_js(nom, "\n".join(TEXTE[f] for f in fs) + "\n")
 ecrire_js("start.js", app_js.replace('const BUILD = "dev";', f'const BUILD = "{version}";', 1))
 # Service worker : tous les segments dans le précache d'installation (hors ligne complet, toute classe, dès la 1re visite).
 SW = (SRC / "pwa" / "sw.js").read_text()
@@ -245,7 +268,7 @@ SW = SW.replace('"./start.js?v=__VERSION__",', '"./start.js?v=__VERSION__",\n  '
 # segments (fichiers, groupe), segments de chaque classe.
 import gzip
 POIDS = {"files": {f.name: [len(b), len(gzip.compress(b, 9))] for f in sorted((ROOT / "docs").glob("*.js")) + [ROOT / "docs" / "index.html"] for b in [f.read_bytes()]},
-         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "commun": COMMUN, "JS": JS}
+         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "commun": COMMUN, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
 (ROOT / "tests" / "_poids_data.js").write_text("window.POIDS = " + _json.dumps(POIDS) + ";\n")
 for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "favicon.svg"):  # 27.11 : logo Pépite² (tools/logo/gen_logos.py)
     shutil.copy(SRC / "pwa" / f, ROOT / "docs" / f)
