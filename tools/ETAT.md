@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 28.11.2026
+Dernière mise à jour : 29.11.2026
 
 ## Agents (structure du 28.11)
 
@@ -21,6 +21,13 @@ fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Ex
 
 ## À montrer à l'enseignant (non fusionné)
 
+- **Commentaires d'interface du 28–29.11** (`/app`, branche `agent/app`, rapport `archive/app_commentaires_29-11.md`,
+  captures `~/Projets/5min2maths-wt/app/tests/_shots/app/commentaires/`) : **« Prise en main »** (4 cartes ≈ 20 s, passable,
+  avant le positionnement, une fois par appareil, rejouable dans Réglages : pavé √36 / x² + 6x + 9, calcul tapé vs valeur
+  seule 10/16, y = 3x + 5, de tête / papier-crayon + brouillon) — À VALIDER (placement avant le positionnement ?) ;
+  séance renommée **« Ma récolte du jour »** (constante SEANCE_LABEL ; PDF de présentation à recompiler) ; curieux :
+  formules du retour composées + encart « Énoncé » ; écran d'ouverture ralenti, la pépite grossit de 172 px à 60 % de la largeur (4,5 s) ; pépite qui s'envole plus visible
+  (1,1 s, halo) ; brouillon plus grand sur tablette / ordinateur ; sortie « ← Accueil » dès la 1re question (et leçons de séance).
 - **Mine « Creuser encore »** (`/app mine`, branche `agent/app3`, commit e65c492, rapport dans la branche :
   `tools/archive/app_mine_28-11.md`) : captures `~/Projets/5min2maths-wt/app3/tests/_shots/app/mine/voir_mine.html`.
   Questions : (1) titre des lignes = début de l'énoncé ou chapitre seul ? (2) garder « ⛏️ Encore un ? » au bilan ?

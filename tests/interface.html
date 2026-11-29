@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Interface : accueil (exemple selon la classe), mode auteur, navigation, améliorations élèves du 21.11 (positionnement, série, bilan, visite guidée, paliers…), choix de la voie, positionnement par type, signaux et erreurs envoyés.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, home_nav, ux_2111, ux_2111b, voie, placement_type, signaux, erreurs, animations.
+     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, home_nav, ux_2111, ux_2111b, voie, prise_en_main, placement_type, signaux, erreurs, animations.
      Une seule section : interface.html#section=accueil_demo -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -75,7 +75,7 @@ const answer=(good)=>{const q=window.__q;const fr=(v)=>{if(Math.abs(v*1e6-Math.r
 try{
 // 1. positionnement : progression, reprise après « fermeture »
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */
-startPlacement();const n=state.placement.plan.length;ok(n>=3,"1 plan "+n);
+UI.tuto=1;/* 29.11 : prise en main déjà vue (testée dans la section prise_en_main) */startPlacement();const n=state.placement.plan.length;ok(n>=3,"1 plan "+n);
 ok(/question 1 sur/.test(app.textContent)&&!!app.querySelector(".pbar"),"1 eyebrow et barre");
 document.getElementById("idk").click();document.getElementById("nx").click();
 ok(state.placement.i===1,"1 position gardée "+state.placement.i);
@@ -141,7 +141,7 @@ try{
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */state.placed=true;
 for(const id in state.notions)state.notions[id].lessonSeen=true;
 // 2. visite guidée
-homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/pépite du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
+homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/récolte du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » ; 29.11 : « Ta récolte du jour » (SEANCE_LABEL_TU) */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
 document.getElementById("tournext").click();/* 26.11 (décision de l'enseignant : Mathélo caché par défaut) : la bulle 2 présente le grade de l'année */ ok(homeTab==="today"&&/grade/.test(document.getElementById("tour").textContent)&&app.querySelector(".elo-band.tour-hi"),"2 bulle 2 sur le grade");
 document.getElementById("tourskip").click();ok(state.tourDone&&!document.getElementById("tour")&&homeTab==="today","2 passer : fini");
 screenHome();ok(!document.getElementById("tour"),"2 plus de visite ensuite");
@@ -219,11 +219,35 @@ try{
 }catch(e){fails.push("EXC "+e.message)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
+/* ======== prise_en_main (29.11, commentaires de l'auteur : parcours d'introduction au pavé, calcul ou valeur, brouillon) ======== */
+Lot.section("prise_en_main", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+const fails=[],okN=[0],ok=(c,m)=>{okN[0]++;if(!c)fails.push(m)};window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
+try{
+delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);save();
+startPlacement(); ok(/Prise en main · 1 sur 4/i.test(app.textContent)&&!!document.getElementById("kp")&&!!document.getElementById("tskip"),"1 prise en main avant le positionnement, pavé et « Passer »");
+const $=(x)=>document.getElementById(x), type=(v)=>{$("tans").value=v;$("tok").click();};
+type("6"); ok(!!$("tans")&&!$("tans").disabled&&/touche √/.test($("tfb").textContent),"2 « 6 » : on demande la touche √");
+type("√36"); ok($("tans").disabled&&!!$("tmore"),"3 √36 accepté, tâche suivante proposée");
+$("tmore").click(); type("x^2+6x+9"); ok($("tans").disabled&&$("tnext").className==="btn-primary","4 x^2+6x+9 accepté, Suivant devient principal");
+$("tnext").click(); type("3,45*11"); ok($("tans").disabled,"5 calcul tapé accepté (3,45*11)");
+$("tmore").click(); ok(document.querySelector("#kp.k-num")&&!document.querySelector('#kp [data-k="*"]'),"6 valeur seule : pavé à chiffres, sans ×");
+type("10/16"); ok(!$("tans").disabled&&/irréductible/.test($("tfb").textContent),"7 10/16 refusé (à simplifier)");
+type("0,625"); ok(!$("tans").disabled&&/fraction irréductible/.test($("tfb").textContent),"8 0,625 refusé (fraction demandée)");
+type("5/8"); ok($("tans").disabled,"9 5/8 accepté");
+$("tnext").click(); type("y=3x+5"); ok($("tans").disabled,"10 y=3x+5 accepté");
+$("tnext").click(); ok(!!$("scrbtn")&&/De tête/.test(app.textContent),"11 carte brouillon");
+$("tnext").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"12 fin : positionnement, prise en main notée vue");
+state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); ok(/question 1 sur/.test(app.textContent),"13 vue une fois : plus de prise en main");
+delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); $("tskip").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"14 « Passer » : positionnement direct");
+screenSettings(); $("tuto").click(); ok(/Prise en main · 1 sur 4/i.test(app.textContent),"15 rejouable depuis les Réglages"); $("tskip").click(); ok(!!$("tuto"),"16 « Passer » ramène aux Réglages");
+}catch(e){fails.push("EXC "+e.stack)}
+document.getElementById("out").textContent=fails.length?"ÉCHEC\n"+fails.join("\n"):"OK ("+okN[0]+" contrôles)";
+});
 /* ======== placement_type (ancienne page tests/placement_type.html) ======== */
 Lot.section("placement_type", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
 const L=[];try{window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
 for(const g of [11,12]){ state=Engine.newState({system:"CH",grade:g,track:"college",minutes:5}); Engine.autoInit(state); save();
- startPlacement(); for(let k=0;k<12;k++){ const card=document.querySelector(".ans, input"); if(!card){L.push(g+"e étape "+k+" : pas de champ ; "+document.body.innerText.slice(0,80).replace(/\n/g," "));break;}
+ UI.tuto=1; /* 29.11 */ startPlacement(); for(let k=0;k<12;k++){ const card=document.querySelector(".ans, input"); if(!card){L.push(g+"e étape "+k+" : pas de champ ; "+document.body.innerText.slice(0,80).replace(/\n/g," "));break;}
   const before=document.body.innerText.slice(0,60).replace(/\n/g," "); card.value="5"; card.dispatchEvent(new Event("input",{bubbles:true}));
   const after=document.querySelector(".ans, input"); L.push(g+"e étape "+k+" : "+(after===card?"champ conservé":"CHAMP DISPARU")+" | "+before);
   const ok=document.getElementById("ok")||[...document.querySelectorAll("button")].find(b=>/Valider|Vérifier/.test(b.textContent)); if(ok) ok.click(); const fb=document.querySelector(".feedback, .fb, #fb"); L.push("   retour : "+(fb?fb.textContent.slice(0,50):"AUCUN"));
@@ -387,12 +411,12 @@ try {
   // 1. bonne réponse : pépite + « +N » (N = pépites gagnées), décorative, ne bloque rien
   const r = run(false);
   ok(app.querySelector(".fb.ok"), "1 réponse juste reconnue");
-  ok(r.gain > 0 && r.f && r.f.getAttribute("aria-hidden") === "true" && r.f.textContent.trim() === "+" + r.gain, "1 pépite qui s'envole « +" + r.gain + " » : " + (r.f && r.f.textContent));
+  ok(r.gain > 0 && r.f && r.f.getAttribute("aria-hidden") === "true" && r.f.querySelector("b").textContent.trim() === "+" + r.gain /* 29.11 : + étincelles ✦ décoratives */, "1 pépite qui s'envole « +" + r.gain + " » : " + (r.f && r.f.textContent));
   ok(r.f && getComputedStyle(r.f).pointerEvents === "none", "1 pépite : pointer-events none");
   const nx = document.getElementById("nx"); ok(nx && !nx.disabled, "1 « Continuer » utilisable tout de suite");
   // 28.11 (enseignant) : plus de gerbe à chaque bonne réponse (la pépite suffit) ; pépite plus visible (0,7 s)
   ok(!document.querySelector(".burst"), "1 pas de gerbe à une bonne réponse");
-  ok(r.f && r.f.getAnimations().some((x) => x.effect.getTiming().duration === 700), "1 envol de 0,7 s");
+  ok(r.f && r.f.getAnimations().some((x) => x.effect.getTiming().duration === 1100), "1 envol de 1,1 s (29.11, avant 0,7 s)");
   // 5. barre de séance : glisse jusqu'à la largeur « après la réponse »
   const bar = app.querySelector(".eyebrow .pbar > i"); ok(bar && bar.style.width === "50%" && /width/.test(getComputedStyle(bar).transitionProperty), "5 barre : 50 % avec transition (" + (bar && bar.style.width) + ")");
   // écran suivant de la même séance : part de 50 % (pas de saut en arrière, même pour « Refaire »)

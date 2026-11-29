@@ -126,11 +126,11 @@ try {
 
   /* ---- 5 (et 3) : positionnement : ratés hors du carnet ; arrêt après 3 ratés ---- */
   fresh({ system: "CH", grade: 9, track: "college" }); state.placed = false; delete state.placement; state.carnet = [];
-  startPlacement();
+  UI.tuto = 1; /* 29.11 : prise en main déjà vue */ startPlacement();
   for (let k = 0; k < 3 && !state.placed; k++) { document.getElementById("idk").click(); const nx = document.getElementById("nx"); if (nx) nx.click(); }
   ok(state.placed, "positionnement : pas terminé après 3 « Je ne sais pas »");
   fresh({ system: "CH", grade: 9, track: "college" }); state.placed = false; delete state.placement; state.carnet = [];
-  startPlacement();
+  UI.tuto = 1; /* 29.11 */ startPlacement();
   for (let k = 0; k < 6 && !state.placed; k++) { const inp = document.getElementById("ans"), ck = () => { const c = document.getElementById("check"); if (c && !document.getElementById("nx")) c.click(); };
     if (inp) { inp.value = "123456789"; ck(); inp.value = "123456788"; ck(); }
     if (!document.getElementById("nx")) { const i = document.getElementById("idk"); if (i) i.click(); }

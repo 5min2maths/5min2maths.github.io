@@ -5,7 +5,7 @@ change (calculs, plafonds, explications des cases aux 3 premières ouvertures, o
 
 | Avant | Après (nom · explication sous la case) |
 |---|---|
-| ▶ Ma séance du jour | **▶ Ma pépite du jour** (mode « En classe » ; « Mon défi du jour » du mode Libre inchangé) |
+| ▶ Ma séance du jour | **▶ Ma récolte du jour** (29.11, ex « Ma pépite du jour », constante SEANCE_LABEL ; mode « En classe » ; « Mon défi du jour » du mode Libre inchangé) |
 | Problème · chaque semaine | **La mine** · le grand problème de la semaine |
 | Curieux · maths cachées | **Trésors cachés** · maths cachées |
 | Histoire · découvertes | **Chercheurs d'or** · histoire des maths |

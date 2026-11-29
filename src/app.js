@@ -513,6 +513,8 @@ function screenLevel() {
 // le plan et la position sont gardés dans state.placement ; au retour, on reprend à la question suivante.
 function startPlacement() {
   if (!state.placement || !state.placement.plan || !state.placement.plan.length) { state.placement = { plan: Engine.placementPlan(state), i: 0 }; save(); }
+  /* 29.11 : prise en main (4 cartes, passable) avant la première question du positionnement, une fois par appareil */
+  if (!state.placement.i && !tutoSeen()) return screenTuto(startPlacement);
   const plan = state.placement.plan;
   let i = state.placement.i;
   const next = () => {
@@ -537,6 +539,80 @@ function startPlacement() {
     }
   };
   next();
+}
+
+// ---------------- Prise en main (29.11) ----------------
+/* 29.11 (3 commentaires de l'auteur, 28.11 : « activité d'introduction où on manipule le pavé : tape √36, x² + 6x + 9,
+   y = 3x + 5 » ; « certaines questions se résolvent en tapant un calcul, d'autres n'attendent qu'une valeur, irréductible si
+   fraction » ; « présenter la zone brouillon : certaines questions se font de tête, d'autres demandent papier-crayon »).
+   Décision (proposition, en attente de validation sur captures) : 4 cartes courtes (≈ 20 s chacune), au premier lancement
+   AVANT le positionnement, toujours passables (« Passer » en haut, « Suivant » sans obligation), rejouables depuis
+   Réglages (« 🧭 Prendre en main »). Vrai pavé (keypadHtml, bindKeypad), vraie saisie (checkAnswer) et vrai brouillon
+   (scratchHtml). Vu une fois par appareil (UI.tuto, réglages m2m-ui), jamais pendant une séance. */
+const tutoSeen = () => !!UI.tuto;
+const tutoMark = () => { UI.tuto = 1; uiSave(); };
+const tutoCards = () => {
+  const fr = isFR(), cur = fr ? "€" : "fr.";
+  return [
+    { t: "Le pavé de l'app", intro: "Tu réponds avec le pavé de l'app, comme sur une calculatrice. Essaie :", tasks: [
+      { q: "Tape <b>√36</b> : touche √, puis 3 et 6.", spec: { kind: "value", value: 6 }, need: /√|sqrt/i, needMsg: "Bonne valeur ! Mais ici, on essaie la touche √ : tape √36.", ok: "✓ L'app comprend : \\(\\sqrt{36} = 6\\)." },
+      { q: "Tape <b>x² + 6x + 9</b> : touche x, puis ^ (puissance) et 2, puis + 6x + 9.", spec: { kind: "expr", expr: "x^2+6*x+9" }, need: /\^|²/, needMsg: "Utilise la touche ^ pour le carré : x ^ 2.", ok: "✓ Sous le champ, l'aperçu montre ce que l'app a compris : vérifie-le avant de valider." }] },
+    { t: "Calcul ou valeur seule ?", intro: "Deux sortes de questions. Le pavé te dit laquelle.", tasks: [
+      { tag: "🧮 Ici, tu peux taper le calcul", q: `11 cahiers à 3,45 ${cur} pièce : tape le calcul \\(3{,}45 \\cdot 11\\).`, spec: { kind: "value", value: 37.95 }, need: /[*·×]/, soft: 1, needMsg: "C'est le bon prix ! Ici, tu peux aussi taper le calcul lui-même : 3,45 × 11.", ok: "✓ L'app a fait le calcul : 37,95. <b>Pavé avec ( ), × et ^</b> : le calcul tapé est accepté." },
+      { tag: "🎯 Ici, on veut la valeur seule", q: "Écris \\(\\dfrac{10}{16}\\) sous forme de fraction irréductible.", spec: { kind: "value", value: 0.625, final: true, frac: true }, ok: "✓ \\(\\dfrac{5}{8}\\) : la valeur seule, et une fraction irréductible. <b>Pavé avec seulement des chiffres et « / »</b> : on attend le résultat, pas le calcul." }] },
+    { t: "Expressions et équations", intro: "Quand la réponse contient une lettre, le pavé affiche x, y et « = ».", tasks: [
+      { q: "Tape l'équation de la droite <b>y = 3x + 5</b>.", spec: { kind: "expr", expr: "3*x+5" }, need: /=/, soft: 1, needMsg: "C'est juste ! Tu peux aussi taper « y = » devant (touches y et =).", ok: "✓ « y = 3x + 5 » ou « 3x + 5 » : les deux sont acceptés. Pas besoin du signe × entre 3 et x." }] },
+    { t: "De tête ou sur papier ?", intro: "Certaines questions se font de tête, d'autres demandent une feuille et un crayon <b>à côté de l'app</b>.", tasks: [] },
+  ];
+};
+function screenTuto(done, from = "premier") {
+  const C = tutoCards(), N = C.length;
+  let k = 0;
+  const end = () => { tutoMark(); done(); };
+  const card = () => {
+    const c = C[k], last = k === N - 1;
+    const dots = `<span class="dots" aria-hidden="true">${C.map((_, i) => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</span>`;
+    const body = last ? `<p>${c.intro}</p>
+      <div class="tuto-ex"><b>🧠 De tête</b><span>« 25 % de 80 ? » Un quart de 80 : <b>20</b>. Tu tapes directement la réponse.</span></div>
+      <div class="tuto-ex"><b>📝 Sur une feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement \\(x = 11\\).</span></div>
+      <p class="small">Pour un petit calcul en passant, sous chaque question : <b>✏️ Brouillon</b>, et tu écris avec le doigt. Essaie :</p>${scratchHtml()}`
+      : `<p>${c.intro}</p><div id="tutask"></div>`;
+    h(`${brand}<div class="spread tuto-top"><div class="eyebrow">🧭 Prise en main · ${k + 1} sur ${N}</div><button type="button" class="btn-ghost small" id="tskip">Passer</button></div>
+    <div class="card pop stack tuto-card"><div class="qmeta"><h2>${c.t}</h2>${dots}</div>${body}</div>
+    <div class="actions tuto-nav">${k ? '<button type="button" class="btn-ghost" id="tprev">← Retour</button>' : ""}<button type="button" class="${last ? "btn-primary btn-big" : "btn-sec"}" id="tnext">${last ? (from === "premier" ? "C'est parti ! Trouvons ton point de départ" : "J'ai compris") : "Suivant →"}</button></div>`);
+    document.getElementById("tskip").onclick = end;
+    document.getElementById("tnext").onclick = () => { if (last) return end(); k++; card(); };
+    if (k) document.getElementById("tprev").onclick = () => { k--; card(); };
+    if (last) { bindScratch(null); return; }
+    let j = 0;
+    const box = document.getElementById("tutask");
+    const task = () => {
+      const T = c.tasks[j], fine = window.matchMedia("(pointer: fine)").matches;
+      box.innerHTML = `${T.tag ? `<div class="tuto-tag">${T.tag}</div>` : ""}<div class="qtext">${T.q}</div>
+        <div class="answer"><input class="ans" id="tans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
+        <div class="preview" id="tprevw"></div>${keypadHtml(T.spec)}<div class="actions"><button type="button" class="btn-primary" id="tok">Vérifier</button></div></div><div id="tfb" aria-live="polite"></div>`;
+      typeset(box);
+      const inp = document.getElementById("tans"), prev = document.getElementById("tprevw"), fb = document.getElementById("tfb");
+      const show = () => previewOf(inp, prev, T.spec);
+      inp.oninput = show; bindKeypad(() => inp, show);
+      const go = () => {
+        const v = inp.value.trim(); if (!v) return;
+        const r = checkAnswer(T.spec, v);
+        if (r.status === "correct" && T.need && !T.need.test(v)) { fb.innerHTML = `<div class="fb hint pop"><span>${T.needMsg}</span></div>`; typeset(fb); if (!T.soft) return; } /* soft : bonne valeur sans le geste visé, acceptée avec le conseil */
+        else if (r.status !== "correct") { fb.innerHTML = `<div class="fb hint pop">${r.message ? escT(r.message) : "Pas tout à fait : regarde l'aperçu sous le champ, puis réessaie."}</div>`; typeset(fb); return; }
+        const more = j + 1 < c.tasks.length;
+        inp.disabled = true; ["kp", "tok"].forEach((x) => { const e = document.getElementById(x); if (e) e.remove(); });
+        fb.insertAdjacentHTML("beforeend", `<div class="fb ok pop"><span>${T.ok}</span></div>${more ? '<div class="actions"><button type="button" class="btn-primary" id="tmore">À toi : encore une →</button></div>' : ""}`);
+        typeset(fb);
+        if (!more) document.getElementById("tnext").className = "btn-primary"; /* carte finie : « Suivant » devient le bouton principal */
+        if (more) document.getElementById("tmore").onclick = () => { j++; task(); };
+        fbInView(fb);
+      };
+      document.getElementById("tok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
+    };
+    task();
+  };
+  card();
 }
 
 function screenPlacementDone() {
@@ -783,7 +859,7 @@ function weekRecapCard() {
 // Visite guidée (21.11) : au premier accueil, une bulle par onglet.
 // Visite guidée (21.11 ; 22.11 : adaptée à l'accueil à cases) : 3 bulles sur l'accueil, l'élément concerné surligné.
 const TOUR = [
-  [".sess-card", "▶ Ta pépite du jour", /* 27.11 : portes d'entrée de l'app */ "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
+  [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
   [".elo-band", "🏅 Ton grade de l'année", "Pousse, Apprenti… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
   [".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon trésor (grades, badges, pépites)."],
 ];
@@ -904,7 +980,7 @@ function screenHome() {
     ${eloBanner()}
     ${banner}
     ${prepNow ? lostLine : `<div class="card stack sess-card sess-first">${lostLine} <!-- 24.11 : « Séance d'abord » (choix de l'enseignant) : le bouton en premier, le reste discret -->
-      <button class="btn-primary btn-big sess-go" id="${mode === "classe" ? "go" : "freego"}">▶ ${paused ? "Nouvelle séance" : done ? "Encore une séance" : mode === "classe" ? "Ma pépite du jour" /* 27.11 */ : "Ma pépite du jour"}</button>
+      <button class="btn-primary btn-big sess-go" id="${mode === "classe" ? "go" : "freego"}">▶ ${paused ? "Nouvelle séance" : done ? "Encore une séance" : SEANCE_LABEL /* 27.11 ; 29.11 : constante unique, mode classe et libre */}</button>
       ${mode === "classe" ? `<div class="sess-fmt"><span class="sess-fmt-t">${evalDone ? `<b class="fmt-lab">Séance du jour faite ✓ (évaluation)</b><span class="small muted fmt-txt">Pour en refaire une : ${FORMATS[fmt].label}</span>` : `<b class="fmt-lab">${FORMATS[fmt].label}</b><span class="small muted fmt-txt">${Engine.fmtText(state, fmt)}${doneLab ? " · séance faite ✓" : ""}</span>`}</span><button type="button" class="btn-sec small" id="other" aria-label="Changer de format">🔁<span class="chg-t"> Changer</span></button></div>
         <div class="now-line">${nowLine}</div>` : ""}
       <div class="sess-modes"><div class="seg sess-seg" role="tablist"><button type="button" data-m="classe" aria-pressed="${mode === "classe"}">🎒 En classe</button><button type="button" data-m="libre" aria-pressed="${mode === "libre"}">🧭 Libre</button></div><button type="button" class="btn-ghost small sess-info" id="sessinfo" aria-label="En classe ou Libre : explication" aria-expanded="false">ⓘ</button></div>
@@ -1042,7 +1118,7 @@ function ecranSplit() {
   if (!card || !bar || !card.querySelector(":scope > .qtext") || !card.querySelector(":scope > .answer")) return;
   const L = document.createElement("div"), R = document.createElement("div");
   L.className = "q-l"; R.className = "q-r";
-  for (const el of [...card.children]) (el.matches(".qmeta, .qtext, .exact-note, .figwrap") ? L : R).appendChild(el);
+  for (const el of [...card.children]) (el.matches(".qmeta, .qtext, .exact-note, .figwrap, .scratch") /* 29.11 : brouillon agrandi dans la colonne de l'énoncé (place libre), le bouton reste à droite */ ? L : R).appendChild(el);
   R.insertBefore(bar, R.querySelector(":scope > #fb"));
   card.classList.add("q-2col"); card.append(L, R);
   /* 27.11 soir (revue écrans n° 1) : défilement de l'énoncé seulement s'il dépasse vraiment la hauteur maximale */
@@ -1139,7 +1215,7 @@ function screenSettings() {
     <span class="small muted">Vibrer à chaque réponse (téléphone)</span><div class="seg" id="vib"><button aria-pressed="${UI.vib}" data-v="1">Oui</button><button aria-pressed="${!UI.vib}" data-v="0">Non</button></div>${ecranOpt ? `
     <span class="small muted" id="ecran-l">Mise en page (cet appareil)</span><div class="seg" id="ecran" role="group" aria-labelledby="ecran-l">${ECRANS.map(([v, l]) => `<button aria-pressed="${(UI.ecran || "auto") === v}" data-v="${v}">${l}</button>`).join("")}</div>` : ""}</div>
   ${installCard("")}
-  <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
+  <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="tuto">🧭 Prendre en main (pavé, brouillon)</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
   ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button>' : ""}
   <div class="card flat stack about"><h3>À propos</h3><p class="small">${APP_NAME} se dit <i>${APP_SPOKEN}</i> : une pépite… au carré ! <button type="button" class="btn-ghost small" id="logoq">🔍 Le secret du logo</button></p></div> <!-- 27.11 -->
   <div class="confirm" id="reset"><button class="btn-ghost" id="r1">Tout effacer</button></div>
@@ -1158,6 +1234,7 @@ function screenSettings() {
   if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
   document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages"); /* 27.11 : « Le secret du logo » */
   document.getElementById("backup").onclick = screenBackup;
+  document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages"); /* 29.11 : prise en main rejouable */
   document.getElementById("level").onclick = () => { draft = { ...state.profile, keepSys: true }; screenLevel(); };
   document.getElementById("r1").onclick = () => {
     document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, badges, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
@@ -1741,11 +1818,13 @@ function screenLesson(id, cont0, review, track = true, opts = {}) {
   const cont = () => { if (S) { S.issue = "lue"; S.sec = sigSec(S); } cont0(); };
   const open = () => { pageQ = "lecon-" + id; if (track) S = sigOpen({ ev: "lecon", code: "lecon-" + id, fmt: review ? "revue" : "nouvelle", kind: typeof ACTIVE !== "undefined" && ACTIVE[id] ? "active" : "rappel" }); };
   if (activeOf(id)) { const r = activeLesson(id, L, cont, review, opts); open(); return r; }
-  h(`${brand}<div class="eyebrow">${review ? "Leçon" : opts.eyebrow || "Nouvelle notion · 30 secondes de cours"}</div>
+  const inSess = !review && track && session && session.plan && session.i < session.plan.length; /* 29.11 : leçon au milieu d'une séance : même sortie */
+  h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon" : opts.eyebrow || "Nouvelle notion · 30 secondes de cours"}</div>
   <div class="card pop lesson-card"><h2>${L.titre}</h2>${lessonBody(id)}</div>
   <button class="btn-primary btn-big" id="go">${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
   open();
   document.getElementById("go").onclick = cont;
+  if (inSess) document.getElementById("lstop").onclick = sessStop;
 }
 
 // ---------------- Séance ----------------
@@ -2166,7 +2245,7 @@ function nextQuestion(redo) {
     sub: session.ctest ? session.ctest.label : "", /* revue p5, n° 11 : intitulé de l'objectif en texte normal sous l'en-tête */
     /* 25.11 (revue) : compteur qui compte aussi l'étape leçon ; « Nouvelle notion » (et non « Révision ») pour la question
        qui suit la leçon ou pour une notion encore jamais travaillée. */
-    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? "Ma pépite du jour · " + nTxt : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
+    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
     /* 26.11 : pas à pas réussi jusqu'au bout (étapes toutes justes) : moitié de la perte de Mathélo rendue, +1 point de
        l'année (dans le plafond du jour), et le bilan le dit. Rien si une étape est fausse, ni en « Refaire ». */
     onGuided: (delta) => {
@@ -2448,8 +2527,8 @@ function renderProblem(q, opt) {
   /* 28.11 (commentaire de l'auteur sur racprop-4-pfo : « on ne peut pas arrêter et revenir à l'accueil ici ») : sortie comme
      dans les questions : « Terminer ici » (bilan) si la séance a déjà des réponses, sinon « ← Accueil » (mine pour le
      problème de la semaine / creusé). */
-  const stopHtml = session && !opt.single ? `<div class="spread"><span></span><button class="btn-ghost small" id="pstop">${session.answered > 0 ? "Terminer ici" : "← " + (session.weekly || session.dig ? "La mine" : "Accueil")}</button></div>` : "";
-  setTimeout(() => { const b = document.getElementById("pstop"); if (b) b.onclick = () => { if (session && session.answered > 0) { session.stopped = true; screenSummary(); } else { homeTab = session && (session.weekly || session.dig) ? "prob" : "today"; session = null; screenHome(); } }; }, 0);
+  const stopHtml = session && !opt.single ? sessStopHtml("pstop") : ""; /* 29.11 : sortie commune (sessStopHtml) */
+  setTimeout(() => { const b = document.getElementById("pstop"); if (b) b.onclick = sessStop; }, 0);
   h(`<div class="spread">${brand}</div>${stopHtml}<div class="eyebrow">${opt.eyebrow}</div>
   <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
   <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -2573,6 +2652,14 @@ function renderProblem(q, opt) {
   document.getElementById("idk").onclick = () => { if (!finished) end(true); };
 }
 
+/* 29.11 (commentaire de l'auteur sur factor-2-sel ; 28.11 : même défaut sur les problèmes, commit 848364d) : sortie de
+   séance commune aux questions, problèmes et leçons de séance. Après au moins une réponse : « Terminer ici » (bilan) ;
+   avant : « ← Accueil » (« ← La mine » pour le problème de la semaine / creusé), sans bilan vide. */
+const sessStopHtml = (id) => `<div class="spread"><span></span><button type="button" class="btn-ghost small sess-stop" id="${id}">${session.answered > 0 ? "Terminer ici" : "← " + (session.weekly || session.dig ? "La mine" : "Accueil")}</button></div>`;
+function sessStop() {
+  if (session && session.answered > 0) { session.stopped = true; screenSummary(); return; }
+  homeTab = session && (session.weekly || session.dig) ? "prob" : "today"; session = null; screenHome();
+}
 // Affiche une question ; feedback Moodle : indice au 1er échec, corrigé au 2e.
 function renderQuestion(q, opt) {
   if (q.parts) return renderProblem(q, opt);
@@ -2580,7 +2667,7 @@ function renderQuestion(q, opt) {
   const code = q.code;
   let tries = 0, finished = false, inputMode = "none";
   h(`<div class="spread">${brand}</div>
-  ${session && !opt.single && session.answered > 0 ? '<div class="spread"><span></span><button class="btn-ghost small" id="stop">Terminer ici</button></div>' : ""}
+  ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
   <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -2620,7 +2707,7 @@ function renderQuestion(q, opt) {
   }));
   if (!window.matchMedia("(pointer: fine)").matches) inp.addEventListener("focus", () => ansInView(inp, true));
   const stopBtn = document.getElementById("stop");
-  if (stopBtn) stopBtn.onclick = () => { if (session) session.stopped = true; screenSummary(); }; /* 26.11 : séance interrompue (bilan adapté) */
+  if (stopBtn) stopBtn.onclick = sessStop; /* 26.11 : séance interrompue (bilan adapté) ; 29.11 : sans réponse, retour à l'accueil */
 
   let lastDiag = null, lastAns = null; // 22.11 : lastAns pour le carnet
   const end = (solved, dontKnow) => {
@@ -2787,24 +2874,26 @@ function runGuide(q, box, done) {
    vécu comme une sanction). Style : celui de l'écran d'ouverture (.splash). GIF : tests/_shots/app/animations/. */
 const NUG_MINI = () => (typeof NUG_IC === "string" ? NUG_IC : '<i class="nug-dot"></i>'); /* même icône que les compteurs (NUG_IC, src/curriculum.js) */
 // n° 1 : bonne réponse → une petite pépite et « +N » partent de la zone de réponse vers le compteur de pépites s'il est
-// visible, sinon vers le haut, et s'effacent (≈ 0,7 s ; 28.11 : d'abord 0,45 s, pas assez visible).
+// visible, sinon vers le haut, et s'effacent (≈ 1,1 s ; 28.11 : d'abord 0,45 s puis 0,7 s, pas assez visible).
 function nugFly(from, n) {
   if (!(n > 0) || reducedMotion()) return;
   const r = [from, document.getElementById("check"), app.querySelector(".card.pop")].map((e) => e && e.getBoundingClientRect && e.getBoundingClientRect()).find((b) => b && b.width && b.bottom > 0 && b.top < innerHeight);
   if (!r) return;
   const f = document.createElement("div"); f.className = "nugfly"; f.setAttribute("aria-hidden", "true");
-  f.innerHTML = `<span class="nugfly-ic">${NUG_MINI()}</span><b>+${n}</b>`;
-  const x0 = Math.min(innerWidth - 108, Math.max(8, r.left + r.width / 2 - 50)), y0 = Math.max(8, r.top + Math.min(r.height, 60) / 2 - 20);
+  /* 29.11 (commentaire de l'auteur : « on distingue mal l'envolée de pépites ») : pépite et « +N » plus grands, halo doré
+     derrière, 4 étincelles qui jaillissent au départ, temps d'arrêt lisible (≈ 0,35 s) avant la montée ; 1,1 s en tout
+     (avant 0,7 s). Ne bloque rien (pointer-events: none) : la séance n'est pas rallongée. */
+  f.innerHTML = `<i class="nugfly-halo"></i><span class="nugfly-ic">${NUG_MINI()}</span><b>+${n}</b>${[0, 1, 2, 3].map((i) => `<i class="nugfly-spk s${i}">✦</i>`).join("")}`;
+  const x0 = Math.min(innerWidth - 128, Math.max(8, r.left + r.width / 2 - 60)), y0 = Math.max(8, r.top + Math.min(r.height, 60) / 2 - 26);
   f.style.left = x0 + "px"; f.style.top = y0 + "px";
   document.body.appendChild(f);
   const tg = [...document.querySelectorAll(".eb-unit, .yp-gems, .yp-row .yp-n")].map((e) => e.getBoundingClientRect()).find((b) => b.width && b.bottom > 0 && b.top < innerHeight);
-  /* 28.11 (enseignant : « je n'ai pas vu la pépite qui s'envole ») : plus grosse, « pop » au départ (0,6 → 1,15 → 1), puis
-     montée en légère courbe et fondu, 0,7 s en tout. */
-  const dx = tg ? tg.left + tg.width / 2 - (x0 + 50) : 26, dy = tg ? tg.top + tg.height / 2 - (y0 + 20) : -Math.min(150, y0 + 10);
-  const a = f.animate([{ transform: "translate(0,0) scale(.6)", opacity: 0 }, { transform: "translate(0,-4px) scale(1.15)", opacity: 1, offset: 0.16 },
-    { transform: "translate(0,-8px) scale(1)", opacity: 1, offset: 0.3 }, { transform: `translate(${dx * 0.35}px,${dy * 0.6}px) scale(1)`, opacity: 1, offset: 0.65 },
-    { transform: `translate(${dx}px,${dy}px) scale(${tg ? 0.6 : 0.92})`, opacity: 0 }], { duration: 700, easing: "cubic-bezier(.35,.6,.45,1)", fill: "forwards" });
-  a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1100);
+  const dx = tg ? tg.left + tg.width / 2 - (x0 + 60) : 26, dy = tg ? tg.top + tg.height / 2 - (y0 + 26) : -Math.min(170, y0 + 10);
+  const a = f.animate([{ transform: "translate(0,6px) scale(.5)", opacity: 0 }, { transform: "translate(0,-6px) scale(1.3)", opacity: 1, offset: 0.14 },
+    { transform: "translate(0,-10px) scale(1.12)", opacity: 1, offset: 0.26 }, { transform: "translate(0,-12px) scale(1.12)", opacity: 1, offset: 0.42 },
+    { transform: `translate(${dx * 0.3}px,${dy * 0.55 - 12}px) scale(1.02)`, opacity: 1, offset: 0.7 },
+    { transform: `translate(${dx}px,${dy}px) scale(${tg ? 0.55 : 0.9})`, opacity: 0 }], { duration: 1100, easing: "cubic-bezier(.35,.6,.45,1)", fill: "forwards" });
+  a.onfinish = () => f.remove(); setTimeout(() => f.remove(), 1600);
 }
 // n° 2 : bilan → le nombre de pépites gagnées défile de 0 à N (0,6 s). Le texte réel reste « +N » dans le DOM : le chiffre
 // affiché pendant le défilement est un compteur CSS (@property --ypc, style.css) ; sans @property, rien ne défile.
@@ -3025,9 +3114,11 @@ function screenCurious(q, back, from = "") {
     <div class="act-step" id="cs3" hidden><div class="act-h"><span class="act-n">3</span> Le fin mot</div><div class="sol">${q.reveal}</div>
       <div class="rule"><b>🧠 Ici, tu as utilisé</b> ${q.outil}</div><p class="small muted code cur-code">${q.code}</p></div>
   </div>
+  <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
+  ${"" /* 29.11 (commentaire de l'auteur sur cur-tva) : rappel de l'énoncé collé en haut quand on fait défiler, comme dans les problèmes (bindRecap) */}
   <button class="btn-primary btn-big" id="cnext" hidden>Un autre trésor caché</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
-  pageQ = q.code;
+  pageQ = q.code; bindRecap();
   const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
   const $ = (x) => document.getElementById(x), inp = $("cans"), prev = $("cprev");
   const show = (el) => { el.hidden = false; el.classList.add("pop"); typeset(el); setTimeout(() => el.scrollIntoView && el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
@@ -3056,7 +3147,8 @@ function screenCurious(q, back, from = "") {
     app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });
     const val = (q.calc.range ? "environ " : "") + String(+(+q.calc.value).toFixed(roundC ? Math.max(0, -Math.floor(Math.log10(roundC))) : 4)).replace(/^\d+/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, "'")).replace(".", ",");
     $("cfb").innerHTML = `<div class="fb ${calcOk ? "ok" : "hint"} pop">${calcOk ? "✓ Juste !" : "Réponse : " + val}
-      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + esc(q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i]) + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i] /* 29.11 : comme sur le bouton (HTML et formules du générateur), plus d'échappement */ + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+    typeset($("cfb")); /* 29.11 (commentaire de l'auteur sur cur-carre50 : « \\((30 + 2)^2 = …\\) » en TeX brut dans le message) : formules du pari composées */
     show($("cs3")); $("cnext").hidden = false;
   };
   const go = () => {
@@ -3406,15 +3498,21 @@ else if (!showCode() && !restoreFromHash()) { if (state && state.placed) screenH
 /* 28.11 (commentaires de l'auteur : « au lancement, l'icône de pépite en gros, comme pour les grades, encerclée et pas dans un
    carré bleu, avec le slogan en dessous ») : écran d'ouverture, app installée seulement (lancement depuis
    l'écran d'accueil du téléphone), 2,3 s, un appui le ferme ; décoratif (aria-hidden), jamais pendant une séance. */
-(() => {
-  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
-  if (!standalone || typeof LOGO_NUGGET !== "string" || location.hash.length > 1) return;
+/* 29.11 : fonction à part (showSplash), pour la capturer (tests/_probe_anim.html#a=splash) ; même condition de lancement. */
+function showSplash() {
   const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
   /* 28.11 (enseignant : « une animation plutôt qu'une image fixe ») : cercle qui se trace, pépite qui rebondit, reflet,
      étincelles, puis « Pépite » et le « ² » en dernier, slogan en fondu (style.css, .splash ; image fixe si mouvement réduit). */
   const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
   d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
   document.body.appendChild(d);
-  const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 350); };
-  d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 2300); /* 28.11 (enseignant) : assez longtemps pour voir l'animation (≈ 1,5 s) et lire le slogan */
-})();
+  /* 29.11 : taille finale du disque et place du texte. D = 60 % de la largeur, 300 px au plus, jamais plus petit qu'au départ
+     (172), et assez petit pour que disque + écart + texte tiennent dans la hauteur (paysage) ; l'ensemble est centré. */
+  const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;
+  const D = Math.max(172, Math.min(0.6 * W, 300, H - th - gap - 2 * m)), top = Math.max(m, (H - (D + gap + th)) / 2);
+  d.style.setProperty("--sp-s", String(D / 172)); d.style.setProperty("--sp-y", Math.round(top + D / 2 - H / 2) + "px");
+  tx.style.top = Math.round(top + D + gap) + "px";
+  const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
+  d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500); /* 29.11 : + zoom de la pépite (0,5 → 2 s), texte ensuite, 4,5 s en tout */ /* 28.11 (enseignant) : assez longtemps pour voir l'animation et lire le slogan ; 29.11 (« beaucoup trop vite ») : animation 3 s (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui la ferme */
+}
+if (((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) showSplash();
