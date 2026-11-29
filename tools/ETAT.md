@@ -48,6 +48,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   6 → 0 ; faux positif du détecteur corrigé. Restent 2 cas rares (graines 20261201–02) : « O » du pavé très haut
   (repere3d-2), « A » du cercle de diamètre [AB] (cercletan-1) → prochain lot figures.
 
+- **Aussi le 29.11 au soir** (4fcf391, 157bf62, 6e03ec8, 056f800) : rectangle découpé (perim 3) ; page parents, étape 1
+  propre au problème ; bouton « Changer » du format qui tournait en rond le jour du positionnement ; **Trésors cachés et
+  Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
+  sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
+  ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
 ## File d'attente (30.11 et après)
 
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
