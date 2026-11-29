@@ -619,7 +619,9 @@ try {
   const S10 = st(10), S11 = st(11);
   const F = [["eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles", "angles-rect"]], ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 2, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 240), c11 = cnt(S11, id, d, 60);
-    ok(cs.every((k) => c[k] >= 2) && cs.every((k) => !c11[k]), id + " " + d + " : formes de 10e tirées en 10e, jamais en 11e " + JSON.stringify(c)); }
+    /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js paquet 11) : des formes de 10e sont reprises en 11e (même ctx, q.co = [11]) */
+    const R11 = ["moins-paren", "impossible", "indeterminee", "carres-simples", "decparen", "paren3", "dec-deuxparen", "carres-deux", "ferme", "tirelire", "entrees", "angles", "angles-rect", "ages-capitaine", "billets", "troupeau"];
+    ok(cs.every((k) => c[k] >= 2) && cs.every((k) => !c11[k] || R11.includes(k)), id + " " + d + " : formes de 10e tirées en 10e, en 11e seulement celles reprises " + JSON.stringify(c)); }
   const bad = [];
   for (let s = 1; s <= 200; s++) try {
     for (const d of [2, 3]) { const q = Engine.build("eq1", d, s), t = txt(q);
@@ -656,7 +658,7 @@ try {
   ok(!er.length, "eq1 2 « trouve l'erreur » : jamais « x = …, donc x = … » " + er.slice(0, 3).join(" "));
   /* rappel de 10e (TXT_CO) */
   state = S10; const e10 = LESSONS.eq1.exemple.join(" ") + LESSONS.eq1.piege; state = S11; const e11 = LESSONS.eq1.exemple.join(" "); state = S10;
-  ok(/aucune solution/.test(e10) && /- \(4x \+ 6\)/.test(e10) && !/aucune solution/.test(e11), "rappel eq1 : en 10e, impossible / indéterminée et « − » devant une parenthèse ; inchangé en 11e");
+  ok(/aucune solution/.test(e10) && /- \(4x \+ 6\)/.test(e10) && /aucune solution/.test(e11) && /7\(3 \+ x\)/.test(e11), "rappel eq1 : en 10e, impossible / indéterminée et « − » devant une parenthèse ; en 11e (29.11) son propre rappel (cas particuliers, FA281)");
   /* sujets de préparation */
   const pr = (g) => st(g).profile, ids = ["eqverif", "eq1", "eqfrac", "probeq"];
   ok(richChapter(ids, pr(10)) === "eq10" && richChapter(["eq1", "eqfrac", "probeq", "formule", "eq2", "eq2fact", "eq2disc", "probeq2"], pr(11)) === "eq1c" && richChapter(["litelab", "valnum"], pr(9)) === "litt9" && richChapter(["litelab", "valnum", "reduire", "monomes", "distrib", "litconv"], pr(10)) === "litt10",
