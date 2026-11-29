@@ -43,7 +43,10 @@
     const W = 320, x = (v) => 16 + ((v - a) / (b - a)) * (W - 32), y0 = 70;
     let g = ln(8, y0, W - 8, y0, "f-line", ' stroke-width="1.6"');
     for (let v = a; v <= b + 1e-9; v++) g += ln(x(v), y0 - 6, x(v), y0 + 6) + tx(x(v), y0 + 22, v, "middle", 11, "f-txt f-tick");
-    vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt")));
+    // 30.11 (lot figures 2 : axes voisins, « (d₁) » posé sur le pointillé de (d₂)) : nom de l'axe le plus à gauche à sa
+    // gauche, des autres à leur droite.
+    const vmin = Math.min(...vs.map((u) => u[0]));
+    vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + (v === vmin && vs.length > 1 ? tx(x(v) - 4, 24 + 12 * i, nm, "end", 12, "f-accent f-txt") : tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt"))));
     for (const [v, nm] of pts) g += dot(x(v), y0) + tx(x(v), y0 - 10, nm, "middle", 14);
     return sv(W, 130, g, lab);
   };

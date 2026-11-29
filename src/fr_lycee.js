@@ -57,12 +57,14 @@
   const figSuite = (terms) => {
     const W = 320, H = 210, x0 = 40, y0 = 180, lo = Math.min(0, ...terms), hi = Math.max(0, ...terms), span = hi - lo || 1;
     const raw = span / 12, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((k) => k * mag).find((s) => s >= raw), lab = span / step > 8 ? 2 : 1;
-    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, Y = (v) => y0 - ((v - a) / (b - a)) * 160, Xn = (n) => x0 + 16 + n * ((W - x0 - 30) / Math.max(terms.length - 1, 1));
+    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, Y = (v) => y0 - ((v - a) / (b - a)) * 152, Xn = (n) => x0 + 16 + n * ((W - x0 - 50) / Math.max(terms.length - 1, 1));
+    // 30.11 (lot figures 2 : « uₙ » sur le premier point, « n » sur le dernier indice) : uₙ à gauche de l'axe, au-dessus des
+    // graduations ; n au bout de l'axe, après le dernier indice.
     let g = "";
     for (let v = a, i = 0; v <= b + 1e-9; v += step, i++) g += Ln(x0, Y(v), W - 8, Y(v), "f-grid", 1) + (Math.round(v / step) % lab === 0 ? T(x0 - 6, Y(v) + 4, dTxt(rnd(v, 6)), { cls: "f-txt f-tick", a: "end", fs: 12 }) : "");
     g += Ln(x0, Y(0), W - 8, Y(0), "f-line", 1.6) + Ln(x0, 12, x0, y0 + 4, "f-line", 1.6);
     terms.forEach((t, n) => (g += T(Xn(n), Math.min(H - 4, Y(a) + 18), n, { cls: "f-txt f-tick", fs: 12 }) + '<circle cx="' + Xn(n).toFixed(1) + '" cy="' + Y(t).toFixed(1) + '" r="4.5" class="f-dot"/>'));
-    g += T(W - 10, Math.min(H - 4, Y(a) + 18), "n", { a: "end", fs: 13 }) + T(x0 + 6, 16, "uₙ", { a: "start", fs: 13 });
+    g += T(W - 4, Math.min(H - 4, Y(a) + 18), "n", { a: "end", fs: 13 }) + T(x0 - 6, 13, "uₙ", { a: "end", fs: 13 });
     return svg(W, H, g, "premiers termes d'une suite");
   };
   // Arbre pondéré à deux niveaux. p = [P(A), P_A(B), P_Ā(B)] ; hide = indices des probabilités à remplacer par « ? ».

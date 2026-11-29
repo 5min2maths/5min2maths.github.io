@@ -74,6 +74,8 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     let g = "";
     if (o.grid !== false) for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(y0), X(x), Y(y1), "f-grid");
     if (o.grid !== false) for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(x0), Y(y), X(x1), Y(y), "f-grid");
+    /* 30.11 (lot figures 2 : axe des x caché sous l'aire coloriée d'une intégrale) : surfaces sous les axes et les courbes. */
+    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     g += L(X(x0), Y(0), X(x1), Y(0)) + L(X(0), Y(y0), X(0), Y(y1));
     const Xi = (px) => x0 + ((px - 10) / (W - 20)) * (x1 - x0);
     /* 24.11 soir (galerie : « 10 » et « −1 » sur une courbe raide) : test plus fin, y compris quand la courbe traverse la
@@ -110,7 +112,6 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       }
       g += '<path d="' + d + '" class="' + (F.cls || (k ? "f-line" : "f-accent")) + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"' + (F.dash ? ' stroke-dasharray="5 4"' : "") + "/>";
     });
-    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     // Cercles entiers (22.11 : les demi-cercles tracés comme deux fonctions s'arrêtaient avant l'axe) : [cx, cy, r, cls].
     (o.circles || []).forEach(([cx, cy, r, cls]) => (g += '<ellipse cx="' + X(cx).toFixed(1) + '" cy="' + Y(cy).toFixed(1) + '" rx="' + (X(cx + r) - X(cx)).toFixed(1) + '" ry="' + (Y(cy) - Y(cy + r)).toFixed(1) + '" class="' + (cls || "f-blue") + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"/>'));
     (o.segs || []).forEach(([xa, ya, xb, yb, cls]) => (g += L(X(xa), Y(ya), X(xb), Y(yb), cls || "f-line", 'stroke-width="2"')));
@@ -124,7 +125,12 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="4" class="f-dot"/>';
       if (!s) return;
       const px = X(x), py = Y(y), cand = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18) && !(o.numbers && sx < 0 && x >= 0 && px - X(0) < 34) && !(o.numbers && sx > 0 && x < 0 && X(0) - px < 34));
-      const ok = cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+      /* 30.11 (lot figures 2 : « A » posé sur la corde, sur le segment [AB], sur le cercle) : le coin libre évite aussi les
+         segments, les cercles et les courbes limitées à [from ; to] (la corde était prolongée par le test). */
+      const busy = (cx, cy) => fns.some((F) => { for (let qx = cx - 6; qx <= cx + 6; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v) && Math.abs(Y(v) - cy) < 8) return true; } return false; })
+        || (o.segs || []).some(([xa, ya, xb, yb]) => { const ax = X(xa), ay = Y(ya), bx = X(xb), by = Y(yb), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / l2)); return Math.hypot(ax + u * dx - cx, ay + u * dy - cy) < 9; })
+        || (o.circles || []).some(([ccx, ccy, r]) => { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r), e = Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry); return Math.abs(e - 1) * Math.min(rx, ry) < 10; });
+      const ok = cand.find(([sx, sy]) => !busy(px + sx * 11, py + sy * 11)) || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
       g += t(px + ok[0] * 7, ok[1] < 0 ? py - 7 : py + 16, s, "f-txt", ok[0] > 0 ? "start" : "end", 12);
     });
     return svg(W, H, g, o.label || "graphique");

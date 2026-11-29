@@ -96,7 +96,10 @@ const FigCheck = (() => {
     const lines = S.filter((s) => !s.small);
     for (const x of T) {
       if (!MESURE.test(x.t) || /[²³]/.test(x.t)) continue;
-      const col = getComputedStyle(x.el).fill, ink = !(x.el.matches(".f-accent, .f-blue") || x.el.hasAttribute("fill") || /fill/.test(x.el.getAttribute("style") || ""));
+      /* 30.11 (lot figures 2) : une inconnue « a = ? » est en couleur d'accent parce qu'elle est DEMANDÉE, pas parce qu'un
+         trait de cette couleur lui correspond (« a = ? » posé contre la cathète noire [BC] signalé loin du pointillé rouge) :
+         elle suit la règle des cotes à l'encre (un trait quelconque à moins de 18 px). */
+      const col = getComputedStyle(x.el).fill, ink = /\?/.test(x.t) || !(x.el.matches(".f-accent, .f-blue") || x.el.hasAttribute("fill") || /fill/.test(x.el.getAttribute("style") || ""));
       const mine = ink ? lines : lines.filter((s) => getComputedStyle(s.el).stroke === col);
       let d = Infinity; for (const s of mine.length ? mine : lines) for (const p of s.pts) { const v = boxDist(p, x.box); if (v < d) d = v; }
       if (d > (ink ? 18 : 14)) { add("étiquette loin de son trait", short(x.t) + " à " + Math.round(d) + " px" + (ink ? "" : " de son trait de couleur")); break; }
