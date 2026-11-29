@@ -39,11 +39,14 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   planche `python3 tools/galerie.py --suspects`.
 - Tests rapides sur master : 25 pages, aucun échec ; chargement par classe ok.
 
-## En cours (29.11 au soir)
+## Aussi fusionné le 29.11 au soir (à publier le 30.11)
 
-- **/contenu, lot figures restant** (worktree contenu) : les 42 suspects hors solides / angles (hauteur sur l'hypoténuse,
-  Thalès, cercle de Thalès, triangle quelconque, milieux, pavé dans un repère, losange plat, cadre, intégrales, suites,
-  motifs, droite graduée, poteaux) ; planche `~/Projets/5min2maths-presentation/controle/figures2/`. À fusionner si validé.
+- **Cône redessiné** (056f800, 2e commentaire sur volcone-2-lx6) : h/r ≥ 1, arc arrière pointillé, flancs aux tangentes,
+  étiquettes jamais sur les pointillés.
+- **Figures, lot 2** (`agent/contenu`, rapport `archive/contenu_figures2_29-11.md`, planche
+  `~/Projets/5min2maths-presentation/controle/figures2/index.html`) : 42 suspects → 0 (graine 20261129), graine 20261130
+  6 → 0 ; faux positif du détecteur corrigé. Restent 2 cas rares (graines 20261201–02) : « O » du pavé très haut
+  (repere3d-2), « A » du cercle de diamètre [AB] (cercletan-1) → prochain lot figures.
 
 ## File d'attente (30.11 et après)
 
@@ -52,6 +55,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
 3. **/entretien présentations** : PDF à recompiler (ancien libellé de séance, ancien slogan).
 4. volcone N2 (75 % d'échec, 40 s en médiane) : revoir après publication.
+4 bis. /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
 5. Non fusionné, à valider : mine « Creuser encore » (`agent/app3`, captures `…/wt/app3/tests/_shots/app/mine/voir_mine.html`).
 6. `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11) ; puis « prêt pour le test » 10e et 9e ;
    autres notions 11e « une technique par niveau » chapitre par chapitre avant chaque test de la 11LS ;

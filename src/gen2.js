@@ -74,11 +74,14 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     let g = "";
     if (o.grid !== false) for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(y0), X(x), Y(y1), "f-grid");
     if (o.grid !== false) for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(x0), Y(y), X(x1), Y(y), "f-grid");
+    /* 30.11 (lot figures 2 : axe des x caché sous l'aire coloriée d'une intégrale) : surfaces sous les axes et les courbes. */
+    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     g += L(X(x0), Y(0), X(x1), Y(0)) + L(X(0), Y(y0), X(0), Y(y1));
     const Xi = (px) => x0 + ((px - 10) / (W - 20)) * (x1 - x0);
     /* 24.11 soir (galerie : « 10 » et « −1 » sur une courbe raide) : test plus fin, y compris quand la courbe traverse la
        boîte du chiffre entre deux échantillons (courbe presque verticale). */
     const near = (cx, cy, hw = 9) => fns.some((F) => { let prev = null; for (let px = cx - hw; px <= cx + hw; px += 0.5) { const v = F.f(Xi(px)); if (!isFinite(v)) { prev = null; continue; } const d = Y(v) - cy; if (Math.abs(d) < 8 || (prev !== null && prev * d < 0 && Math.abs(prev - d) < 400)) return true; prev = d; } return false; });
+    const TB = []; // 30.11 : boîtes des chiffres des axes (les noms des points les évitent)
     let tk = ""; /* chiffres des axes : dessinés après les courbes, avec un liseré (classe f-tick) pour rester lisibles */
     if (o.numbers) {
       /* 24.11 (agent MP 4e : chiffres de l'axe sur la courbe là où elle coupe l'axe) : si la courbe passe sur le chiffre,
@@ -89,11 +92,11 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
            chiffre deviendrait ambigu (essayé, « 1 2 3 » serrés). */
         const hw = 3 + 3 * String(x).length;
         const c = [[0, 9], [0, -9]].find(([dx, dy]) => !near(X(x) + dx, Y(0) + dy, hw)) || [0, 9];
-        tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); }
+        tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); TB.push([X(x) - hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) - 8, X(x) + hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) + 1]); }
       for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % (o.step || 1) === 0) {
         const c = [[-10, 0], [10, 0]].find(([dx, dy]) => !near(X(0) + dx, Y(y) + dy)) || [-10, 0];
         const dot = pts.some((p) => p[0] === 0 && Math.abs(p[1] - y) < 0.5) ? 4 : 0; /* point posé sur l'axe à cette hauteur : chiffre écarté du disque */
-        tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); }
+        tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); { const w = 6 * String(y).length, x0 = c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot - w; TB.push([x0, Y(y) - 4, x0 + w, Y(y) + 5]); } }
     } else if (o.ticks !== false) {
       for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(0) - 3, X(x), Y(0) + 3);
       for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(0) - 3, Y(y), X(0) + 3, Y(y));
@@ -110,7 +113,6 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       }
       g += '<path d="' + d + '" class="' + (F.cls || (k ? "f-line" : "f-accent")) + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"' + (F.dash ? ' stroke-dasharray="5 4"' : "") + "/>";
     });
-    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     // Cercles entiers (22.11 : les demi-cercles tracés comme deux fonctions s'arrêtaient avant l'axe) : [cx, cy, r, cls].
     (o.circles || []).forEach(([cx, cy, r, cls]) => (g += '<ellipse cx="' + X(cx).toFixed(1) + '" cy="' + Y(cy).toFixed(1) + '" rx="' + (X(cx + r) - X(cx)).toFixed(1) + '" ry="' + (Y(cy) - Y(cy + r)).toFixed(1) + '" class="' + (cls || "f-blue") + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"/>'));
     (o.segs || []).forEach(([xa, ya, xb, yb, cls]) => (g += L(X(xa), Y(ya), X(xb), Y(yb), cls || "f-line", 'stroke-width="2"')));
@@ -124,8 +126,20 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="4" class="f-dot"/>';
       if (!s) return;
       const px = X(x), py = Y(y), cand = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18) && !(o.numbers && sx < 0 && x >= 0 && px - X(0) < 34) && !(o.numbers && sx > 0 && x < 0 && X(0) - px < 34));
-      const ok = cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
-      g += t(px + ok[0] * 7, ok[1] < 0 ? py - 7 : py + 16, s, "f-txt", ok[0] > 0 ? "start" : "end", 12);
+      /* 30.11 (lot figures 2 : « A » posé sur la corde, sur le segment [AB], sur le cercle) : le coin libre évite aussi les
+         segments, les cercles et les courbes limitées à [from ; to] (la corde était prolongée par le test). */
+      const busy = (cx, cy) => fns.some((F) => { for (let qx = cx - 6; qx <= cx + 6; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v) && Math.abs(Y(v) - cy) < 8) return true; } return false; })
+        || (o.segs || []).concat((o.polys || []).flatMap((Q) => Q.map((p, i) => [p[0], p[1], Q[(i + 1) % Q.length][0], Q[(i + 1) % Q.length][1]]))).some(([xa, ya, xb, yb]) => { const ax = X(xa), ay = Y(ya), bx = X(xb), by = Y(yb), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / l2)); return Math.hypot(ax + u * dx - cx, ay + u * dy - cy) < 9; })
+        || (y0 < 0 && y1 > 0 && Math.abs(cy - Y(0)) < 9) || (x0 < 0 && x1 > 0 && Math.abs(cx - X(0)) < 9)
+        || TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])
+        || (o.circles || []).some(([ccx, ccy, r]) => { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r), e = Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry); return Math.abs(e - 1) * Math.min(rx, ry) < 10; });
+      let ok = cand.find(([sx, sy]) => !busy(px + sx * 11, py + sy * 11)), far = 0;
+      if (!ok) { ok = cand.find(([sx, sy]) => !busy(px + sx * 17, py + sy * 17)); if (ok) far = 6; } // coins proches pris : un cran plus loin
+      // 30.11 : coins pris (point au bord du cadre, sur un cercle et un segment) : au-dessus, en dessous, à gauche, à droite.
+      const ax = [[0, -1, px, py - 10, "middle"], [0, 1, px, py + 18, "middle"], [-1, 0, px - 9, py + 4, "end"], [1, 0, px + 9, py + 4, "start"]].find(([sx, sy, tx0, ty0, an]) => ty0 > 12 && ty0 < H - 2 && (an !== "start" || px < W - 24) && (an !== "end" || px > 24) && !busy(px + sx * 12, py + sy * 12));
+      if (ax && !ok) { g += t(ax[2], ax[3], s, "f-txt", ax[4], 12); return; }
+      const o2 = ok || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+      g += t(px + o2[0] * (7 + far), o2[1] < 0 ? py - 7 - far : py + 16 + far, s, "f-txt", o2[0] > 0 ? "start" : "end", 12);
     });
     return svg(W, H, g, o.label || "graphique");
   };

@@ -2278,7 +2278,8 @@ VA("domaine", 2,
   // Figures (GEO, src/geo.js) : seulement l'information spatiale de l'énoncé, jamais le triangle rectangle à trouver ni la réponse.
   const figPoteaux = (h1, h2, d) => GEO().pt("A", 0, 0, false).pt("B", d, 0, false).pt("C", d, h2, false).pt("E", 0, h1, false)
     .seg([-d * 0.08, 0], [d * 1.08, 0]).seg("A", "E", { w: 3 }).seg("B", "C", { w: 3 }).seg("E", "C", { cls: "f-accent" })
-    .side("A", "E", N10(h1) + " m").side("B", "C", N10(h2) + " m").side("A", "B", N10(d) + " m").text([d / 2, (h1 + h2) / 2], "câble ?", 0, -10).svg("deux poteaux reliés par un câble");
+    .side("A", "E", N10(h1) + " m").side("B", "C", N10(h2) + " m").side("A", "B", N10(d) + " m").raw((T) => { const ex = T.X([0, h1]), ey = T.Y([0, h1]), cx = T.X([d, h2]), cy = T.Y([d, h2]), m = (cy - ey) / (cx - ex || 1); /* 30.11 (lot figures 2 : « câble ? » coupé par le câble en pente) : au-dessus du câble, d'autant plus haut qu'il penche */
+      return T.txt((ex + cx) / 2, (ey + cy) / 2 - 7 - Math.abs(m) * 30, "câble ?"); }).svg("deux poteaux reliés par un câble");
   const figTrapR = (B, b, h, s) => GEO().pt("A", 0, 0, false).pt("B", B, 0, false).pt("C", b, h, false).pt("E", 0, h, false).poly(["A", "B", "C", "E"]).right("A", "B", "E").right("E", "A", "C")
     .side("A", "B", N10(B) + " cm").side("E", "C", N10(b) + " cm").side("B", "C", N10(s) + " cm").svg("trapèze rectangle");
   function N10(v) { return String(r6(v)).replace(".", ","); }

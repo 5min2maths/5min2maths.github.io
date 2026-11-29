@@ -27,13 +27,14 @@
   const AX = ' stroke-width="2.4" stroke-dasharray="7 4"';
   /* quadrillage : o = { cols, rows, s, v (axe vertical x = v), h (axe horizontal y = h), cells [[i, j]], pts [[x, y, nom]], polys [[[x, y]…]] } */
   const grille = (o) => {
-    const s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 24, gx = (x) => 12 + x * s, gy = (y) => 12 + (o.rows - y) * s;
+    // 30.11 (lot figures 2 : « (d) » posé sur un carreau colorié de la rangée du haut) : axe vertical → marge en haut, « (d) » au-dessus.
+    const top = o.v !== undefined ? 26 : 12, s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 12 + top, gx = (x) => 12 + x * s, gy = (y) => top + (o.rows - y) * s;
     let g = "";
     for (const [i, j] of o.cells || []) g += '<rect x="' + gx(i) + '" y="' + gy(j + 1) + '" width="' + s + '" height="' + s + '" class="f-fill2"/>';
     for (let i = 0; i <= o.cols; i++) g += ln(gx(i), gy(0), gx(i), gy(o.rows), "f-grid", ' stroke-width="0.9"');
     for (let j = 0; j <= o.rows; j++) g += ln(gx(0), gy(j), gx(o.cols), gy(j), "f-grid", ' stroke-width="0.9"');
     for (const Q of o.polys || []) g += pg(Q.map(([x, y]) => [gx(x), gy(y)]), "f-shape", ' style="fill-opacity:.6"');
-    if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) + 2, "(d)", "start", 13, "f-accent f-txt");
+    if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) - 6, "(d)", "start", 13, "f-accent f-txt");
     if (o.h !== undefined) g += ln(gx(0) - 8, gy(o.h), gx(o.cols) + 8, gy(o.h), "f-accent", AX) + tx(gx(o.cols) - 4, gy(o.h) - 6, "(d)", "end", 13, "f-accent f-txt");
     for (const [x, y, nm] of o.pts || []) g += dot(gx(x), gy(y)) + tx(gx(x) + 7, gy(y) - 7, nm, "start", 14);
     return sv(W, H, g, o.lab || "quadrillage");
@@ -43,7 +44,10 @@
     const W = 320, x = (v) => 16 + ((v - a) / (b - a)) * (W - 32), y0 = 70;
     let g = ln(8, y0, W - 8, y0, "f-line", ' stroke-width="1.6"');
     for (let v = a; v <= b + 1e-9; v++) g += ln(x(v), y0 - 6, x(v), y0 + 6) + tx(x(v), y0 + 22, v, "middle", 11, "f-txt f-tick");
-    vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt")));
+    // 30.11 (lot figures 2 : axes voisins, « (d₁) » posé sur le pointillé de (d₂)) : nom de l'axe le plus à gauche à sa
+    // gauche, des autres à leur droite.
+    const vmin = Math.min(...vs.map((u) => u[0]));
+    vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + (v === vmin && vs.length > 1 ? tx(x(v) - 4, 24 + 12 * i, nm, "end", 12, "f-accent f-txt") : tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt"))));
     for (const [v, nm] of pts) g += dot(x(v), y0) + tx(x(v), y0 - 10, nm, "middle", 14);
     return sv(W, 130, g, lab);
   };
