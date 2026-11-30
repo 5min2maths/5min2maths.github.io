@@ -1624,8 +1624,8 @@ const Engine = {
      Jamais : automatismes, problèmes (niveau 4, en parties), Me tester, évaluation, problème de la semaine, « Refaire ».
      Juste après la leçon de la notion, ou sur la question rejouée après une correction : la leçon (la correction) tient
      lieu d'exemple, la question suit seule. o : { kind, fmt, weekly, ctest, prep, redo, lessonShown, replay }. */
-  EX_STRUG: false, /* vrai : exemples automatiques pour la seule grande difficulté (struggling), pas « sous sa classe » (essai 30.11) */
-  EX_MAX: 2, /* au plus 2 exemples automatiques par séance (o.shown : déjà vus dans la séance ; essai 30.11, voir rapport) */
+  EX_STRUG: true, /* décision de l'enseignant (30.11) : exemples automatiques pour la seule grande difficulté (struggling) ; les autres ont le bouton « Voir un exemple » */
+  EX_MAX: 1, /* décision de l'enseignant (30.11) : au plus 1 exemple automatique par séance */
   exampleStep(state, id, q, o = {}) {
     const s = state && state.notions && state.notions[id];
     if (!s || !q || q.parts || !(q.d >= 1 && q.d < 4) || !q.sol || o.kind === "drill" || o.fmt === "auto" || o.weekly || o.ctest || o.prep || o.redo) return 0;
