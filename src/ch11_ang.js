@@ -17,10 +17,13 @@
   // marks : [[point (0 = sur d₁, 1 = sur d₂), région, étiquette], …]. one = true : une seule droite (angles en un point).
   const par = (a, marks, one) => {
     const t = (a * Math.PI) / 180, d = [Math.cos(t), Math.sin(t)], h = 3.2, /* 25.11 : 2,4 → 3,2, étiquettes des deux angles entre les parallèles moins serrées (robot : « 68° » à 17 px du « ? ») */ I = [[0, 0], [h / Math.tan(t), h]];
-    const g = GEO().add([-4, -1.8], [5.2, h + 1.8]);
-    g.seg([-4, 0], [5.2, 0]); if (!one) g.seg([-4, h], [5.2, h]);
+    /* 30.11 (robot, angles-1-fov) : petit angle (32°) → la sécante coupait d₂ à x ≈ 5,1, au bout du trait (5,2) : le côté
+       droit de l'angle marqué en d₂ n'était pas tracé. Les parallèles dépassent maintenant chaque intersection d'au moins 2,6. */
+    const xL = Math.min(-4, I[1][0] - 2.6), xR = Math.max(5.2, I[1][0] + 2.6);
+    const g = GEO().add([xL, -1.8], [xR, h + 1.8]);
+    g.seg([xL, 0], [xR, 0]); if (!one) g.seg([xL, h], [xR, h]);
     g.seg([I[0][0] - 2 * d[0], I[0][1] - 2 * d[1]], [I[one ? 0 : 1][0] + 2 * d[0], I[one ? 0 : 1][1] + 2 * d[1]]);
-    if (!one) g.text([-3.6, 0], "d₁", 0, -6).text([-3.6, h], "d₂", 0, -6);
+    if (!one) g.text([xL + 0.4, 0], "d₁", 0, -6).text([xL + 0.4, h], "d₂", 0, -6);
     marks.forEach(([k, r, lab]) => { const V = I[k], R0 = [V[0] + 2, V[1]], U = [V[0] + d[0], V[1] + d[1]], L0 = [V[0] - 2, V[1]], D0 = [V[0] - d[0], V[1] - d[1]];
       const [A, B] = [[R0, U], [U, L0], [L0, D0], [D0, R0]][r - 1]; g.angle(V, A, B, lab, { r: 18 + 4 * k }); });
     return g.svg(one ? "deux droites sécantes" : "droites parallèles coupées par une sécante");

@@ -86,7 +86,7 @@ function geoCheck(svg, code) {
     const [A, B, C, D] = q4, t = tol(q4), para = dist([B[0] - A[0], B[1] - A[1]], [C[0] - D[0], C[1] - D[1]]) < t, right = Math.abs(angDeg(A, B, D) - 90) < 2, eq = [dist(A, B), dist(B, C), dist(C, D), dist(D, A)], same = Math.max(...eq) - Math.min(...eq) < t;
     const bad = (w, ok) => { if (kind(w) && !/non carré|n'est pas|quelconque/.test(w) && !ok) issue("figure ≠ énoncé", code, "annoncé « " + w + " », pas dessiné comme tel"); };
     if (kind("carré") && !/non carré/.test(txt + lab)) bad("carré", para && right && same);
-    else if (kind("rectangle") && !kind("triangle rectangle")) bad("rectangle", para && right);
+    else if (kind("rectangle") && !kind("triangle rectangle") && !kind("trapèze rectangle")) bad("rectangle", para && right); /* 30.11 : un trapèze rectangle n'est pas un rectangle (robot, pythfig-2-scl) */
     else if (kind("losange")) bad("losange", same);
     else if (kind("parallélogramme")) bad("parallélogramme", para);
   }
