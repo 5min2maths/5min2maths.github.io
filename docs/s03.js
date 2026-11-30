@@ -354,7 +354,7 @@ const ok = (v, s) => Number.isFinite(v) && Math.abs(v - s) > 1e-9;
 const TR = (L) => L.filter((t, i) => ok(t.v, t.s) && L.findIndex((u) => Math.abs(u.v - t.v) < 1e-9) === i).map((t) => TRAP(t.v, t.m));
 
 VA("eq1", 2, [10],
-() => { let p, q, k, m, n, r, t, A, s; do { k = R.int(2, 4); m = R.int(1, 3); n = R.int(1, 5); r = R.int(1, 5); t = R.int(1, 9); p = R.int(1, 6); A = p - (k * m - r); s = R.pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]); q = k * n - t - A * s; } while (Math.abs(A) < 2 || q === 0 || Math.abs(q) > 30);
+() => { let p, q, k, m, n, r, t, A, s; do { k = R.int(2, 4); m = R.int(1, 3); n = R.int(1, 5); r = R.int(1, 5); t = R.int(1, 9); p = R.int(1, 6); A = p - (k * m - r); s = R.pick([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]); q = k * n - t - A * s; } while (Math.abs(A) < 2 || q === 0 || Math.abs(q) > 30 || k * m === r);
 const B = k * m - r, C = k * n - t;
 return QV("Résous : " + M(xb(p, q) + " = " + k + "(" + xb(m, n) + ") - (" + xb(r, t) + ")") + ".", s,
 "On développe le membre de droite : " + M(xb(k * m, k * n) + " - " + xb(r, t)) + " (le « − » change les deux signes) " + M("= " + xb(B, C)) + ". Puis " + M(xb(A, 0) + " = " + C + " - " + pa(q) + " = " + A * s) + ", donc " + M("x = " + s) + ".",

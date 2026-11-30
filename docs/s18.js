@@ -297,7 +297,7 @@ const seg = (p, q, cls = "f-line", extra = "") => '<line x1="' + X[p][0] + '" y1
 const tick = (p, q, n) => { const m = mid(X[p], X[q]), dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), ux = -dy / l, uy = dx / l, tx = dx / l, ty = dy / l; let g = "";
 for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 4; g += '<line x1="' + (m[0] + tx * off - ux * 6) + '" y1="' + (m[1] + ty * off - uy * 6) + '" x2="' + (m[0] + tx * off + ux * 6) + '" y2="' + (m[1] + ty * off + uy * 6) + '" class="f-accent" stroke-width="1.6"/>'; } return g; };
 const lab = (t, x, y) => '<text x="' + x + '" y="' + y + '" class="f-txt" font-size="15" text-anchor="middle">' + t + "</text>";
-const vlab = (p, q, t, side = 1, at = 0.5) => { const m = [X[p][0] + (X[q][0] - X[p][0]) * at, X[p][1] + (X[q][1] - X[p][1]) * at], dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), o = (16 + 14 * Math.abs(dy / l)) * side; return '<text x="' + (m[0] - dy / l * o) + '" y="' + (m[1] + dx / l * o + 5) + '" class="f-accent f-txt" font-size="14" text-anchor="middle">' + t + "</text>"; };
+const vlab = (p, q, t, side = 1, at = 0.5) => { const m = [X[p][0] + (X[q][0] - X[p][0]) * at, X[p][1] + (X[q][1] - X[p][1]) * at], dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), o = (16 + 14 * Math.abs(dy / l)) * side; return '<text x="' + (m[0] - dy / l * o) + '" y="' + (m[1] + dx / l * o + 5) + '" class="' + (/\?/.test(t) ? "f-accent f-txt" : "f-txt") + '" font-size="14" text-anchor="middle">' + t + "</text>"; };
 let g = '<polygon points="' + ["A", "B", "C"].map((p) => X[p].join(",")).join(" ") + '" class="f-shape"/>';
 (o.segs || []).forEach(([p, q, dash]) => (g += seg(p, q, "f-blue", dash ? ' stroke-dasharray="5 4" stroke-width="1.8"' : ' stroke-width="2"')));
 (o.ticks || []).forEach(([p, q, n]) => (g += tick(p, q, n)));
@@ -466,7 +466,11 @@ if (P0.st) { const w = P0.st === "sq" ? n : (n + 1) / 2; return { n, w: w + 0.4,
 const c = P0.f(n), w = Math.max(...c.map((p) => p[0])) + 1, h = Math.max(...c.map((p) => p[1])) + 1; return { n, c, w, h };
 });
 const totW = parts.reduce((t, p) => t + p.w, 0), sz = Math.min(22, Math.floor((318 - 14 * steps.length) / totW)), H = Math.max(...parts.map((p) => p.h)) * sz;
+
+
+parts.forEach((p) => { const lw = 7.6 * ("Étape " + p.n).length + 4; p.pad = Math.max(0, lw - p.w * sz); });
 for (const p of parts) {
+x += p.pad / 2;
 const y0 = 8 + H - p.h * sz;
 if (P0.st === "sq") { const L = (x1, y1, x2, y2) => (g += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="f-accent" stroke-width="3" stroke-linecap="round"/>');
 for (let k = 0; k < p.n; k++) { L(x + k * sz, y0, x + (k + 1) * sz, y0); L(x + k * sz, y0 + sz, x + (k + 1) * sz, y0 + sz); L(x + k * sz, y0, x + k * sz, y0 + sz); } L(x + p.n * sz, y0, x + p.n * sz, y0 + sz); }
@@ -475,9 +479,9 @@ const L = (a, b) => (g += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0
 for (let k = 0; k + 1 < V.length; k++) L(V[k], V[k + 1]); for (let k = 0; k + 2 < V.length; k++) L(V[k], V[k + 2]); }
 else p.c.forEach(([i, j]) => (g += '<rect x="' + (x + i * sz) + '" y="' + (y0 + j * sz) + '" width="' + sz + '" height="' + sz + '" class="f-fill2"/>'));
 g += '<text x="' + (x + (p.w * sz) / 2) + '" y="' + (H + 28) + '" class="f-txt" font-size="13" text-anchor="middle">Étape ' + p.n + "</text>";
-x += p.w * sz + 14;
+x += p.w * sz + 14 + p.pad / 2;
 }
-return '<svg class="fig" viewBox="0 0 330 ' + (H + 36) + '" role="img" aria-label="motif aux étapes ' + steps.join(", ") + '">' + g + "</svg>";
+return '<svg class="fig" viewBox="0 0 ' + Math.max(330, Math.ceil(x - 8)) + " " + (H + 36) + '" role="img" aria-label="motif aux étapes ' + steps.join(", ") + '">' + g + "</svg>";
 };
 const cnt = (P0, n) => P0.a * n + P0.b;
 const intro = (P0) => "Voici les trois premières étapes d'un motif " + de(P0.nm) + ". ";
@@ -1925,13 +1929,14 @@ const pg = (pts, cls = "f-shape", ex = "") => '<polygon points="' + pts.map((p) 
 const AX = ' stroke-width="2.4" stroke-dasharray="7 4"';
 
 const grille = (o) => {
-const s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 24, gx = (x) => 12 + x * s, gy = (y) => 12 + (o.rows - y) * s;
+
+const top = o.v !== undefined ? 26 : 12, s = o.s || 24, W = o.cols * s + 24, H = o.rows * s + 12 + top, gx = (x) => 12 + x * s, gy = (y) => top + (o.rows - y) * s;
 let g = "";
 for (const [i, j] of o.cells || []) g += '<rect x="' + gx(i) + '" y="' + gy(j + 1) + '" width="' + s + '" height="' + s + '" class="f-fill2"/>';
 for (let i = 0; i <= o.cols; i++) g += ln(gx(i), gy(0), gx(i), gy(o.rows), "f-grid", ' stroke-width="0.9"');
 for (let j = 0; j <= o.rows; j++) g += ln(gx(0), gy(j), gx(o.cols), gy(j), "f-grid", ' stroke-width="0.9"');
 for (const Q of o.polys || []) g += pg(Q.map(([x, y]) => [gx(x), gy(y)]), "f-shape", ' style="fill-opacity:.6"');
-if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) + 2, "(d)", "start", 13, "f-accent f-txt");
+if (o.v !== undefined) g += ln(gx(o.v), gy(0) + 8, gx(o.v), gy(o.rows) - 8, "f-accent", AX) + tx(gx(o.v) + 5, gy(o.rows) - 6, "(d)", "start", 13, "f-accent f-txt");
 if (o.h !== undefined) g += ln(gx(0) - 8, gy(o.h), gx(o.cols) + 8, gy(o.h), "f-accent", AX) + tx(gx(o.cols) - 4, gy(o.h) - 6, "(d)", "end", 13, "f-accent f-txt");
 for (const [x, y, nm] of o.pts || []) g += dot(gx(x), gy(y)) + tx(gx(x) + 7, gy(y) - 7, nm, "start", 14);
 return sv(W, H, g, o.lab || "quadrillage");
@@ -1941,7 +1946,10 @@ const graduee = (a, b, vs, pts, lab) => {
 const W = 320, x = (v) => 16 + ((v - a) / (b - a)) * (W - 32), y0 = 70;
 let g = ln(8, y0, W - 8, y0, "f-line", ' stroke-width="1.6"');
 for (let v = a; v <= b + 1e-9; v++) g += ln(x(v), y0 - 6, x(v), y0 + 6) + tx(x(v), y0 + 22, v, "middle", 11, "f-txt f-tick");
-vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt")));
+
+
+const vmin = Math.min(...vs.map((u) => u[0]));
+vs.forEach(([v, nm], i) => (g += ln(x(v), 14, x(v), 120, "f-accent", AX) + (v === vmin && vs.length > 1 ? tx(x(v) - 4, 24 + 12 * i, nm, "end", 12, "f-accent f-txt") : tx(x(v) + 4, 24 + 12 * i, nm, "start", 12, "f-accent f-txt"))));
 for (const [v, nm] of pts) g += dot(x(v), y0) + tx(x(v), y0 - 10, nm, "middle", 14);
 return sv(W, 130, g, lab);
 };

@@ -919,7 +919,7 @@ function screenHome() {
     test: () => (prep ? prepPanel(left)
       : `<div class="card stack"><div class="eyebrow">Je prépare une évaluation</div><h2>Une évaluation approche ?</h2>
         <p class="muted">Dis-moi sa date et les notions : chaque jour, l'app te fait réviser juste ce qu'il faut, jusqu'au jour J. Tu pourras aussi t'entraîner sur un sujet de préparation, avec son corrigé.</p>
-        <button class="btn-primary btn-big" id="prep">Je prépare une évaluation</button></div>`) + (typeof evacomCard === "function" ? evacomCard() : ""),
+        <button class="btn-primary btn-big" id="prep">Je prépare une évaluation</button></div>`) + (typeof evacomCard === "function" && !prep ? evacomCard() : ""), /* 30.11 (revue des élèves Claude, n° 5) : pas sous le programme d'une évaluation en cours */
     prog: () => `${newBadgesCard()}${carnetCard(true)}${themeMapCard()}${compsCard()}`,
   };
   // 22.11 : accueil à cases (maquette design/maquette_accueil.html) ; chaque case ouvre une page « ← Accueil ».
@@ -1369,7 +1369,7 @@ function newBadgesCard() {
 }
 function badgesSection() {
   const got = state.badges || {}, b = Badges.bc(state), L = Badges.list(state);
-  const fmt = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+  const fmt = (d) => ddmm(d);
   /* 26.11 (revue p5, n° 11 : 19–21 badges, 1,5 écran à 360 px, avant le premier objectif) : badges repliés, après les compétences */
   return `<details class="card flat stack bdg-sec bdg-fold"><summary class="spread"><h3>🏅 Mes badges</h3><b>${Object.keys(got).length} / ${L.length}</b></summary>
   ${Object.entries(BADGE_FAM).map(([f, label]) => `<div class="eyebrow">${label}</div><div class="bdg-grid">${L.filter((x) => x.fam === f).map((x) => {
@@ -1595,7 +1595,7 @@ function screenStats(back) {
   const cle = (() => { try { return localStorage.getItem("m2m-cle") || ""; } catch (e) { return ""; } })();
   const get = (q) => fetch(VOTE_ENDPOINT + "?" + q).then((r) => r.json());
   const tile = (n, l) => `<div class="st-tile"><b>${n}</b><span class="small muted">${l}</span></div>`;
-  const fr = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+  const fr = (d) => ddmm(d);
   h(`${brand}<div class="eyebrow">Appareil de l'auteur</div><h2>Statistiques d'usage</h2>
   <div class="card stack" id="st1"><p class="small muted">Chargement…</p></div>
   <div class="card stack" id="st2" ${cle ? "" : "hidden"}></div><div class="card stack" id="st4" ${cle ? "" : "hidden"}></div>
@@ -1953,7 +1953,7 @@ const PREP_TASK = {
   autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
   revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
   mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
-  complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (≈ 15 min pour un chapitre). Tu peux faire une pause et reprendre plus tard." }, /* 29.11 (validé 28.11 : conseillé une fois à J−3) */
+  complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (environ 1 min par question : la durée exacte s'affiche au départ). Tu peux faire une pause et reprendre plus tard." }, /* 29.11 (validé 28.11 : conseillé une fois à J−3) */
   apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
   tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" /* 28.11 (enseignant) */, text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
   jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -3438,7 +3438,7 @@ function histStep(holder, E, n, tot, done) {
 // ---------------- Progression visible (24.11, chantier S) ----------------
 // Comparaison avec soi-même seulement (aucun classement), sur les 7 derniers jours : Engine.week (instantanés quotidiens).
 const plur = (n, one, many) => n + " " + (n > 1 ? many : one);
-const ddmm = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+function ddmm(d) { return d.slice(8, 10) + (isFR() ? "/" : ".") + d.slice(5, 7); } /* 30.11 (revue des élèves Claude, n° 4) : 15/01 en France, 15.01 en Suisse ; fonction (hissée) : aussi src/qcm.js */
 // Ligne courte du bilan de séance. Rien n'a bougé : phrase sobre et vraie (jours et questions de la semaine).
 function weekText(w) {
   const parts = [];

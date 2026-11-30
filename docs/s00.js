@@ -4,17 +4,17 @@
 
 const APP_NAME = "Pépite²";
 const APP_SPOKEN = "Pépite au carré";
-const APP_TAGLINE = "Deviens une pépite en maths";
+const APP_TAGLINE = "Deviens (carrément) une pépite en maths !";
 
 
-const APP_TAGLINE_FUN = "Deviens carrément une pépite en maths";
+const APP_TAGLINE_FUN = APP_TAGLINE;
 const APP_SHORT = "Pépite²";
 
 
 
 const SEANCE_LABEL = "Ma récolte du jour";
 const SEANCE_LABEL_TU = "Ta récolte du jour";
-const APP_TITLE = "Pépite² · Deviens une pépite en maths";
+const APP_TITLE = "Pépite² · Deviens (carrément) une pépite en maths !";
 
 const APP_TAGLINE_HTML = APP_TAGLINE.replace("pépite", '<span class="mark">pépite</span>');
 const APP_TAGLINE_FUN_HTML = APP_TAGLINE_FUN.replace("pépite", '<span class="mark">pépite</span>');
@@ -142,7 +142,7 @@ const FR_WORDS = [
 [/\bapprentis\b/g, "élèves"],
 
 
-[/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"],
+[/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] , [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"],
 [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
 [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
 
@@ -530,6 +530,40 @@ if (n.t === "pow" && hasSum(n.a)) return unpar(n.b).t === "num" ? unpar(n.b).v :
 return hasSum(n) ? 1 : 0;
 }
 
+
+
+
+function factorsOf(n, out = []) {
+n = unpar(n);
+while (n.t === "neg") n = unpar(n.a);
+if (n.t === "mul") { factorsOf(n.a, out); factorsOf(n.b, out); }
+else if (n.t === "pow" && hasSum(n.a)) factorsOf(n.a, out);
+else out.push(n);
+return out;
+}
+function coefs(n, v) {
+const N = 7, ys = [];
+for (let x = 0; x < N; x++) { const y = evaluate(n, { [v]: x }); if (!isFinite(y)) return null; ys.push(y); }
+const A = ys.map((y, i) => [...Array.from({ length: N }, (_, k) => i ** k), y]);
+for (let c = 0; c < N; c++) { let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]];
+for (let r = 0; r < N; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; } }
+const cs = A.map((row, i) => row[N] / row[i]);
+if (!cs.every((c) => Math.abs(c - Math.round(c)) < 1e-6)) return null;
+return cs.map(Math.round);
+}
+const gcdI = (a, b) => (b ? gcdI(b, a % b) : Math.abs(a));
+function loose(n) {
+let k = 0;
+for (const f of factorsOf(n)) {
+if (!hasSum(f)) continue;
+const vs = [...vars(f)]; if (vs.length !== 1) continue;
+const c = coefs(f, vs[0]); if (!c) continue;
+const nz = c.filter((x) => x !== 0); if (nz.length < 2) continue;
+if (c[0] === 0 || nz.reduce(gcdI) > 1) k++;
+}
+return k;
+}
+
 const SAMPLES = [-3.7, -1.3, 0.6, 2.2, 4.1];
 function sameValue(u, v, rel = 1e-9) {
 if (!isFinite(u) || !isFinite(v)) return false;
@@ -559,7 +593,7 @@ n = unpar(n);
 while (n.t === "neg") n = unpar(n.a);
 return n.t === "div" && !hasDiv(n.a) && !hasDiv(n.b);
 }
-return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
+return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, loose, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
 })();
 
 
@@ -856,6 +890,9 @@ if (spec.form === "product" && !Expr.isProduct(tree)) return { status: "form", m
 if (spec.form === "expanded" && !Expr.isExpanded(tree)) return { status: "form", message: "C'est égal, mais il reste des parenthèses : développe complètement." };
 if (spec.form === "reduced" && !(Expr.isExpanded(tree) && Expr.isReduced(tree))) return { status: "form", message: "C'est égal, mais ce n'est pas réduit : enlève les parenthèses et regroupe les termes semblables (chaque lettre une seule fois par terme)." };
 if (spec.minFactors && Expr.sumFactors(tree) < spec.minFactors) return { status: "form", message: "C'est égal et factorisé, mais pas au maximum : un des facteurs se factorise encore." };
+
+
+if (spec.form === "product" && Expr.loose(tree) > Expr.loose(target)) return { status: "form", message: "C'est juste, mais pas au maximum : une parenthèse contient encore un facteur commun. Mets en évidence le plus grand facteur commun." };
 return { status: "correct" };
 }
 return { status: "invalid" };
@@ -1043,29 +1080,62 @@ return svg(300, 190, g + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y 
 function pyramid(lc, lh, o = {}) {
 let b = P([[60, 140], [200, 140], [250, 110], [110, 110]], "f-shape2") + P([[60, 140], [200, 140], [150, 20]], "f-shape") + P([[200, 140], [250, 110], [150, 20]], "f-shape2");
 if (lh) b += L(155, 125, 150, 20, "f-accent", 'stroke-dasharray="5 4"');
-if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M121,140 L121,131.5 L129,131" class="f-line" fill="none"/>' + t(103, 124, o.apo, "f-blue f-txt", "middle", 13);
+if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M121,140 L121,131.5 L129,131" class="f-line" fill="none"/>' + t(112, 124, o.apo, "f-blue f-txt", "middle", 13);
 if (o.edge) b += t(187, 104, o.edge, "f-txt", "start", 13);
 
 return svg(300, 162, b + t(130, 158, lc) + (lh ? (o.apo ? t(157, 134, lh, "f-accent f-txt", "start", 12) : t(147, 112, lh, "f-accent f-txt", "end")) : ""), o.apo ? "pyramide et apothème" : "pyramide");
 }
 
 
+
+
+
+
+
+
 function cone(lr, lh) {
-const isD = /^\s*d\b/.test(String(lr || "")), v = num(lr), r0 = v == null ? null : isD ? v / 2 : v;
-let hv = /^\s*g\b/.test(String(lh || "")) ? (num(lh) && r0 && num(lh) > r0 ? Math.sqrt(num(lh) ** 2 - r0 ** 2) : null) : num(lh);
-let R = 80, H = 110, forced = false;
-if (r0 && hv) { const u = Math.min(100 / r0, 120 / hv); R = r0 * u; H = hv * u; if (R < 30) { forced = R < 21; R = 30; } if (H < 40) { forced = forced || H < 28; H = 40; } }
+const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh);
+const isD = /^\s*d\b/.test(sr), v = num(sr), r0 = v == null ? null : isD ? v / 2 : v;
+const isG = /^\s*g\b/.test(sh), gv = isG ? num(sh) : null, hv = isG ? (gv && r0 && gv > r0 ? Math.sqrt(gv * gv - r0 * r0) : null) : num(sh);
+let k = r0 && hv ? hv / r0 : 1.4; const forced = k < 1 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(1, Math.min(2.5, k));
+const R = Math.min(84, 118 / k), H = R * k, top = 20, by = top + H, ry = Math.max(10, R * 0.3);
+const half = (y) => (R * (y - top)) / H, w14 = (x) => x.length * 7.6;
+
+let rP = null, hP = null, cote = false, gP = null;
+if (sr) { const w = w14(sr), mid = isD ? -R / 2 : R / 2;
+const depth = (x) => (Math.abs(x) >= R ? 0 : ry * Math.sqrt(1 - (x / R) ** 2)), xo = Math.abs(mid) + w / 2;
+rP = isD ? (depth(w / 2 + 2) >= 19 ? [0, by + 15, "middle"] : [R + 7, by + 5, "start"])
+: depth(xo + 2) >= 19 && Math.abs(mid) - w / 2 >= 4 ? [mid, by + 15, "middle"] : [R + 7, by + 5, "start"]; }
+const hl = isG ? "" : sh;
+if (hl) { const w = w14(hl);
+const Y = [top + 0.5 * H + 5, top + 0.58 * H + 5, top + 0.72 * H + 5, by - 26], fit = (y) => 6 + w + 3 <= half(y - 11);
+
+for (const y of Y) if (y <= by - ry - 5 && fit(y)) { hP = [6, y, "start"]; break; }
+const xe = 6 + w; if (!hP && !isD && xe < R && ry * Math.sqrt(1 - (xe / R) ** 2) >= 20) hP = [-6, by - 6, "end"];
+
+if (!hP) cote = true; }
+if (isG) { const L0 = Math.hypot(R, H), n = [H / L0, -R / L0]; gP = [R / 2 + 9 * n[0], top + H / 2 + 9 * n[1] + 4, "start"]; }
+
+let lo = -R, hi = R;
+if (cote) lo = Math.min(lo, -R - 14 - 7 - w14(hl));
+if (rP && rP[2] === "start") hi = Math.max(hi, R + 7 + w14(sr));
+if (gP) hi = Math.max(hi, gP[0] + w14(sh));
+const cx = Math.max(150, 6 - lo), W = Math.max(300, Math.ceil(cx + hi + 6)), X = (x) => f1(cx + x);
 
 
-const lw = String(lh || "").length * 7.5, wide = lw > R * 0.45 - 10;
-if (wide && H >= 75 && 128 - R - lw < 4) { const f = Math.max(0.45, (124 - lw) / R); R *= f; H = Math.max(75, H * f); }
-const by = 20 + H, ry = Math.max(8, R * 0.22);
-let b = '<ellipse cx="150" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + P([[150 - R, by], [150 + R, by], [150, 20]].map((p) => p.map(f1)), "f-shape") + L(150, f1(by), 150, 20, "f-accent", 'stroke-dasharray="5 4"') + L(f1(isD ? 150 - R : 150), f1(by), f1(150 + R), f1(by), "f-accent");
-const flat = H < 75, thin = R < 75;
-b += isD || flat || thin ? t(f1(isD ? 150 : 150 + R / 2), f1(by + ry + 16), lr, "f-accent f-txt") : t(f1(150 + R / 2), f1(by - 6), lr, "f-accent f-txt");
-const cx = 150 - R - 14;
-const lhT = (thin || wide) && !flat ? L(f1(cx), 20, f1(cx), f1(by)) + L(f1(cx - 5), 20, f1(cx + 5), 20) + L(f1(cx - 5), f1(by), f1(cx + 5), f1(by)) + t(f1(cx - 8), f1(20 + H / 2 + 5), lh, "f-accent f-txt", "end") : t(156, f1(20 + H * (flat ? 0.72 : 0.45) + 4), lh, "f-accent f-txt", "start", flat ? 12 : 14);
-return svg(300, Math.round(by + ry + (isD || flat || thin ? 24 : 12)), b + lhT + (forced ? noScale(296, Math.round(by + ry + 8)) : ""), "cône");
+
+const ty = by - (ry * ry) / H, tx = R * Math.sqrt(Math.max(0, 1 - (ry * ry) / (H * H)));
+const A0 = X(-tx) + ',' + f1(ty), A1 = X(tx) + ',' + f1(ty), arc = (big) => ' ' + f1(R) + ' ' + f1(ry) + ' 0 ' + big + ' 1 ';
+let b = '<path d="M' + A0 + ' L' + X(0) + ',' + top + ' L' + A1 + ' A' + arc(1) + A0 + ' Z" class="f-shape"/>' + '<path d="M' + A0 + ' A' + arc(0) + A1 + '" class="f-line" fill="none" stroke-dasharray="5 4"/>';
+b += L(X(0), f1(by), X(0), top, "f-accent", 'stroke-dasharray="5 4"') + L(X(isD ? -R : 0), f1(by), X(R), f1(by), "f-accent", 'stroke-width="2"') + '<circle cx="' + X(0) + '" cy="' + f1(by) + '" r="2.5" fill="var(--ink)"/>';
+if (isG) b += L(X(R), f1(by), X(0), top, "f-accent", 'stroke-width="2.4"');
+if (rP) b += t(X(rP[0]), f1(rP[1]), sr, "f-accent f-txt", rP[2]);
+if (hP) b += t(X(hP[0]), f1(hP[1]), hl, "f-accent f-txt", hP[2]);
+if (cote) { const c = cx - R - 14, A = 'style="stroke:var(--margin)"';
+b += L(f1(c), top, f1(c), f1(by), "f-line", A) + L(f1(c - 5), top, f1(c + 5), top, "f-line", A) + L(f1(c - 5), f1(by), f1(c + 5), f1(by), "f-line", A) + t(f1(c - 7), f1(top + H / 2 + 5), hl, "f-accent f-txt", "end"); }
+if (gP) b += t(X(gP[0]), f1(gP[1]), sh, "f-accent f-txt", "start");
+const Hs = Math.round(by + ry + (rP && rP[1] > by + ry ? 8 : 0) + (forced ? 24 : 12));
+return svg(W, Hs, b + (forced ? noScale(W - 4, Hs - 6) : ""), "cône");
 }
 
 
@@ -1095,11 +1165,14 @@ return svg(300, 150, '<rect x="95" y="15" width="110" height="110" class="f-fill
 
 
 function tiles(a, b, la, lb) {
-const k = Math.min(220 / a, 120 / b), W = a * k, H = b * k, s = Math.min(W, H) / 3.2;
+
+
+const k = Math.min(220 / a, 120 / b), W0 = a * k, H0 = b * k, fix = H0 < W0 / 4.2 || W0 < H0 / 4.2, H = Math.max(H0, W0 / 4.2), W = Math.max(W0, H0 / 4.2), s = Math.max(26, Math.min(W, H) / 3.2);
 let g = '<rect x="64" y="20" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" class="f-fill2" stroke="var(--ink)" stroke-width="1.5"/>';
 g += '<rect x="64" y="20" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3"/>';
 g += t(64 + s / 2, 25 + s / 2, "?", "f-accent f-txt");
-return svg(300, H + 50, g + t(64 + W / 2, H + 40, la) + t(58, 24 + H / 2, lb, "f-txt", "end"), "rectangle à paver avec des carrés");
+if (fix) g += W >= H ? t(64 + W, H + 56, "(pas à l'échelle)", "f-txt", "end", 10) : t(72 + W, 20 + H, "(pas à l'échelle)", "f-txt", "start", 10);
+return svg(300, H + (fix && W >= H ? 62 : 50), g + t(64 + W / 2, H + 40, la) + t(58, 24 + H / 2, lb, "f-txt", "end"), "rectangle à paver avec des carrés");
 }
 
 
@@ -1132,7 +1205,7 @@ const r = (th * Math.PI) / 180, tn = Math.tan(r), W = Math.min(220, 130 / tn), H
 const x0 = Math.round(160 - W / 2 - 10), A = [x0, H + 22], B = [x0 + W, H + 22], C = [x0 + W, 22], f1 = (v) => v.toFixed(1);
 const ra = Math.min(40, W * 0.45), ex = A[0] + ra * Math.cos(r), ey = A[1] - ra * Math.sin(r), lr = ra + 8, lx = A[0] + lr * Math.cos(r / 2), ly = A[1] - lr * Math.sin(r / 2);
 let b = P([A, B, C].map((p) => p.map(f1)), "f-shape") + '<rect x="' + f1(B[0] - 12) + '" y="' + f1(B[1] - 12) + '" width="12" height="12" class="f-line" fill="none"/>';
-b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13));
+b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 || th < 26 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13));
 b += t(f1(A[0] + W / 2), f1(A[1] + 20), lab[0]) + t(f1(B[0] + 12), f1(22 + H / 2 + 4), lab[1], "f-txt", "start") + t(f1(A[0] + W / 2 - 10), f1(22 + H / 2 - 6), lab[2], "f-txt", "end");
 return svg(320, Math.round(H + 52), b, "triangle rectangle et angle");
 }
@@ -1158,21 +1231,47 @@ let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>
 g += L(O[0], O[1], A[0], A[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"') + L(O[0], O[1], B[0], B[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"');
 g += L(A[0], A[1], C[0], C[1], "f-line", 'style="stroke-width:2"') + L(B[0], B[1], C[0], C[1], "f-line", 'style="stroke-width:2"');
 g += '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(cx - 12, cy - 4, "O");
-g += '<text x="' + (O[0] + 36 * Math.cos(wO.m)).toFixed(1) + '" y="' + (O[1] + 36 * Math.sin(wO.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
-g += '<text x="' + (C[0] + 42 * Math.cos(wC.m)).toFixed(1) + '" y="' + (C[1] + 42 * Math.sin(wC.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
+
+
+const SG = [[...O, ...A], [...O, ...B], [...A, ...C], [...B, ...C]];
+const spot = (V, m0, ds, w, ext = []) => { for (const d of ds) for (const da of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.6, -1.6, 2.2, -2.2, Math.PI]) { const x = V[0] + d * Math.cos(m0 + da), y = V[1] + d * Math.sin(m0 + da) + 4; if (!segHits([x - w / 2, y - 11, x + w / 2, y], SG.concat(ext)) && !ringHit([x - w / 2, y - 11, x + w / 2, y], cx, cy, r)) return [x, y]; } return [V[0] + ds[0] * Math.cos(m0), V[1] + ds[0] * Math.sin(m0) + 4]; };
+const pO = spot(O, -Math.PI / 2 - 0.7, [15, 19], 12), lw = (s) => String(s || "").length * 7.5 + 2;
+const pC = spot(O, wO.m, [36, 44, 52], lw(lCenter)), pI = spot(C, wC.m, [42, 50, 58, 34], lw(lInscribed));
+g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(pO[0].toFixed(1), pO[1].toFixed(1), "O");
+g += '<text x="' + pC[0].toFixed(1) + '" y="' + pC[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
+g += '<text x="' + pI[0].toFixed(1) + '" y="' + pI[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
 return svg(300, 180, g, "angle au centre AOB (bleu) et angle inscrit ACB (rouge)");
 }
 
 
+
+
+
+
+const segHits = (box, segs) => segs.some(([x1, y1, x2, y2]) => { const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2)); for (let i = 0; i <= n; i++) { const x = x1 + ((x2 - x1) * i) / n, y = y1 + ((y2 - y1) * i) / n; if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) return true; } return false; });
+const ringHit = (box, cx, cy, r) => { const near = Math.hypot(Math.max(box[0] - cx, 0, cx - box[2]), Math.max(box[1] - cy, 0, cy - box[3])), far = Math.max(...[[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(([x, y]) => Math.hypot(x - cx, y - cy))); return near <= r + 2 && far >= r - 2; };
+function unitAxes(cx, cy, r) {
+return L(cx - r - 18, cy, cx + r + 22, cy, "f-line", 'marker-end="url(#arr)"') + L(cx, cy + r + 14, cx, cy - r - 18, "f-line", 'marker-end="url(#arr)"') + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
+}
 function unitCircle(deg, label) {
-const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
-let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-g += L(cx, cy, px, py, "f-accent", 'stroke-width="2.5"') + L(px, py, px, cy, "f-line", 'stroke-dasharray="4 4"') + L(px, py, cx, py, "f-line", 'stroke-dasharray="4 4"');
-const large = deg % 360 > 180 ? 1 : 0, ax = cx + 22 * Math.cos(a), ay = cy - 22 * Math.sin(a);
-g += '<path d="M' + (cx + 22) + "," + cy + " A22,22 0 " + large + ",0 " + ax.toFixed(1) + "," + ay.toFixed(1) + '" class="f-accent" fill="none" stroke-width="2"/>';
-g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5" class="f-dot"/>' + t(cx + 30, cy - 8, label || deg + "°", "f-accent f-txt", "start", 12) + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
-return svg(300, 190, g, "cercle trigonométrique");
+const cx = 150, cy = 98, r = 75, a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), px = cx + r * c, py = cy - r * s;
+const lab = label == null ? deg + "°" : String(label);
+let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+const segs = [[cx - r - 18, cy, cx + r + 22, cy], [cx, cy + r + 14, cx, cy - r - 18], [cx, cy, px, py]];
+if (Math.abs(c) > 0.02 && Math.abs(s) > 0.02) { g += L(f1(px), f1(py), f1(px), cy, "f-line", 'stroke-dasharray="4 4"') + L(f1(px), f1(py), cx, f1(py), "f-line", 'stroke-dasharray="4 4"'); segs.push([px, py, px, cy], [px, py, cx, py]); }
+g += L(cx, cy, f1(px), f1(py), "f-accent", 'stroke-width="2.5"');
+const m = deg % 360, AR = 22;
+if (m !== 0) { const ax = cx + AR * c, ay = cy - AR * s; g += '<path d="M' + (cx + AR) + "," + cy + " A" + AR + "," + AR + " 0 " + (m > 180 ? 1 : 0) + ",0 " + f1(ax) + "," + f1(ay) + '" class="f-accent" fill="none" stroke-width="2"/>'; }
+g += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="5" class="f-dot"/>';
+if (lab) {
+const w = lab.length * 7 + 2, h = 11, bis = (m === 0 ? 0 : m / 2) * (Math.PI / 180), box = (x, y) => [x - w / 2, y - h, x + w / 2, y + 1];
+const ok = (x, y) => { const b = box(x, y); return b[0] > 2 && b[2] < 298 && b[1] > 2 && b[3] < 194 && !segHits(b, segs) && !ringHit(b, cx, cy, AR) && !ringHit(b, cx, cy, r) && Math.hypot(Math.max(b[0] - px, 0, px - b[2]), Math.max(b[1] - py, 0, py - b[3])) > 7; };
+let pos = null;
+for (const d of [34, 40, 46, 52, 58, 64, 96, 104]) for (const da of [0, 8, -8, 16, -16]) { const u = bis + (da * Math.PI) / 180, x = cx + d * Math.cos(u), y = cy - d * Math.sin(u) + h / 2; if (!pos && ok(x, y)) pos = [x, y]; }
+if (!pos) pos = [cx + 46 * Math.cos(bis), cy - 46 * Math.sin(bis) + h / 2];
+g += t(f1(pos[0]), f1(pos[1]), lab, "f-accent f-txt", "middle", 12);
+}
+return svg(300, 196, g, "cercle trigonométrique");
 }
 
 
@@ -1239,9 +1338,31 @@ ang.forEach((a, i) => { if (Math.abs(a - 90) < 0.5 && g[i] != null) gg += rightM
 gg += sideLab(B, C, G, lab[0], "f-txt", 14, 320) + sideLab(A, C, G, lab[1], "f-txt", 14, 320) + sideLab(A, B, G, lab[2], "f-txt", 14, 320);
 if (lab[3]) {
 
-const i = lab[4] === "C" ? 2 : lab[4] === "B" ? 1 : 0, P1 = V[i];
+
+const parts = String(lab[3]).split(/,\s*(?=[αβγ])/).map((txt) => [/^α/.test(txt) ? 0 : /^β/.test(txt) ? 1 : /^γ/.test(txt) ? 2 : lab[4] === "C" ? 2 : lab[4] === "B" ? 1 : 0, txt]);
+for (const [i, txt] of parts) { const P1 = V[i];
 if (!(Math.abs(ang[i] - 90) < 0.5 && g[i] != null)) gg += arcMark(P1, V[(i + 1) % 3], V[(i + 2) % 3], 16);
-gg += i === 2 ? t(f1(G[0]), f1(G[1] + 8), lab[3], "f-accent f-txt", "middle", 12) : t(f1(i === 0 ? P1[0] + 24 : P1[0] - 24), f1(P1[1] - 7), lab[3], "f-accent f-txt", i === 0 ? "start" : "end", 12);
+
+
+
+
+const U = V[(i + 1) % 3], Wv = V[(i + 2) % 3], wl = String(txt).length * 6.9;
+const boxes = [...gg.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*text-anchor="(\w+)" font-size="(\d+)">([^<]*)<\/text>/g)].map((m) => { const x = +m[1], y = +m[2], w = m[5].length * +m[4] * 0.56, x0 = m[3] === "start" ? x : m[3] === "end" ? x - w : x - w / 2; return [x0 - 2, y - +m[4] * 0.75 - 2, x0 + w + 2, y + 3]; });
+const free = (bx) => !boxes.some((q) => bx[0] < q[2] && q[0] < bx[2] && bx[1] < q[3] && q[1] < bx[3]) && bx[0] > 2 && bx[2] < 318 && bx[1] > 2 && bx[3] < 166;
+const cutS = (bx, m = 0) => [[A, B], [A, C], [B, C]].some(([p, q]) => { for (let k = 0; k <= 60; k++) { const x = p[0] + ((q[0] - p[0]) * k) / 60, y = p[1] + ((q[1] - p[1]) * k) / 60; if (x >= bx[0] - m && x <= bx[2] + m && y >= bx[1] - m && y <= bx[3] + m) return true; } return false; });
+const n1 = Math.hypot(U[0] - P1[0], U[1] - P1[1]), n2 = Math.hypot(Wv[0] - P1[0], Wv[1] - P1[1]), ux = (U[0] - P1[0]) / n1 + (Wv[0] - P1[0]) / n2, uy = (U[1] - P1[1]) / n1 + (Wv[1] - P1[1]) / n2, ul = Math.hypot(ux, uy) || 1;
+let gl = null;
+for (const d of [26, 30]) { const cx = P1[0] + (ux / ul) * d, cy = P1[1] + (uy / ul) * d + 4, bx = [cx - wl / 2 - 3, cy - 12, cx + wl / 2 + 3, cy + 3]; if (!gl && !cutS(bx) && free(bx)) gl = t(f1(cx), f1(cy), txt, "f-accent f-txt", "middle", 12); }
+if (!gl) {
+const inTri = (x, y) => { const sg = (p, q) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]), s1 = sg(A, B), s2 = sg(B, C), s3 = sg(C, A); return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0); };
+const okBox = (bx) => free(bx) && !cutS(bx, 2) && !inTri((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2);
+const arcP = []; { const a1 = Math.atan2(U[1] - P1[1], U[0] - P1[0]), a2 = Math.atan2(Wv[1] - P1[1], Wv[0] - P1[0]); let da = a2 - a1; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; for (let k = 0; k <= 12; k++) arcP.push([P1[0] + 16 * Math.cos(a1 + (da * k) / 12), P1[1] + 16 * Math.sin(a1 + (da * k) / 12)]); }
+const dArc = (bx) => Math.min(...arcP.map(([x, y]) => Math.hypot(Math.max(bx[0] - x, 0, x - bx[2]), Math.max(bx[1] - y, 0, y - bx[3]))));
+let best = null, bd = Infinity;
+for (const an of ["start", "end", "middle"]) for (let k = 0; k < 24; k++) for (const rr of [8, 12, 16]) { const th = (k * Math.PI) / 12, x = P1[0] + rr * Math.cos(th) + (an === "start" ? 4 : an === "end" ? -4 : 0), y = P1[1] + (rr + 4) * Math.sin(th) + 4, bx = an === "start" ? [x, y - 11, x + wl, y + 1] : an === "end" ? [x - wl, y - 11, x, y + 1] : [x - wl / 2, y - 11, x + wl / 2, y + 1];
+if ((an === "start" ? Math.cos(th) > 0.2 : an === "end" ? Math.cos(th) < -0.2 : Math.abs(Math.cos(th)) < 0.5) && okBox(bx)) { const dv = dArc(bx); if (dv < bd - 0.5) { bd = dv; best = [x, y, an]; } } }
+gl = best ? t(f1(best[0]), f1(best[1]), txt, "f-accent f-txt", best[2], 12) : t(f1(i === 0 ? P1[0] + 24 : P1[0] - 24), f1(P1[1] - 7), txt, "f-accent f-txt", i === 0 ? "start" : "end", 12); }
+gg += gl; }
 }
 return svg(320, 168, gg, "triangle quelconque");
 }
@@ -1249,26 +1370,36 @@ return svg(320, 168, gg, "triangle quelconque");
 
 
 
+
+
 function cylinder(lr, lh) {
-const r0 = num(lr), h0 = num(lh), X0 = 135;
-let R = 70, H = 100, forced = false;
-if (r0 && h0) { const u = Math.min(80 / r0, 120 / h0); R = r0 * u; H = h0 * u; if (R < 26) { forced = R < 18; R = 26; } if (H < 30) { forced = forced || H < 20; H = 30; } }
-const ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, xl = X0 - R, xr = X0 + R;
+const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), r0 = num(sr), h0 = num(sh);
+let k = r0 && h0 ? h0 / r0 : 1.43; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
+const R = Math.min(80, 120 / k), H = R * k, ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, w13 = (x) => x.length * 7;
+
+const wr = w13(sr), m = R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+const inside = !sr || (m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
+const coteLeft = !inside, wh = (sh.length || 1) * 7.6;
+const lo = coteLeft ? -R - 20 - 10 - wh : -R, hi = coteLeft ? R + 6 + wr : R + 20 + 10 + wh;
+const X0 = Math.max(135, 6 - lo), W = Math.max(300, Math.ceil(X0 + hi + 6)), xl = X0 - R, xr = X0 + R;
 const A = (sw, cls, extra = "") => '<path d="M' + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 " + sw + " " + f1(xr) + " " + f1(bot) + '" class="' + cls + '" fill="none" ' + extra + "/>";
 let g = '<path d="M' + f1(xl) + " " + f1(top) + " L" + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 0 " + f1(xr) + " " + f1(bot) + " L" + f1(xr) + " " + f1(top) + ' Z" fill="var(--blue-soft)" stroke="none"/>';
 g += A(1, "f-line", 'stroke-dasharray="5 4"') + A(0, "f-line") + L(f1(xl), f1(top), f1(xl), f1(bot)) + L(f1(xr), f1(top), f1(xr), f1(bot));
 g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
-const cx = xr + 20;
+const cx = coteLeft ? xl - 20 : xr + 20;
 g += L(f1(cx), f1(top), f1(cx), f1(bot)) + L(f1(cx - 5), f1(top), f1(cx + 5), f1(top)) + L(f1(cx - 5), f1(bot), f1(cx + 5), f1(bot));
-return svg(300, Math.round(bot + ry + 12), g + t(f1(X0 + R / 2), f1(top - ry - 5), lr, "f-accent f-txt") + t(f1(cx + 10), f1((top + bot) / 2 + 5), lh, "f-txt", "start") + (forced ? noScale(296, Math.round(bot + ry + 8)) : ""), "cylindre");
+const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
+const Hs = Math.round(bot + ry + (forced ? 22 : 12));
+return svg(W, Hs, g + rT + t(f1(coteLeft ? cx - 10 : cx + 10), f1((top + bot) / 2 + 5), sh, "f-txt", coteLeft ? "end" : "start") + (forced ? noScale(W - 4, Hs - 6) : ""), "cylindre");
 }
 
+
 function unitLine(axis, v, label) {
-const cx = 150, cy = 95, r = 75;
-let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-if (axis === "y") g += L(50, cy - v * r, 250, cy - v * r, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(252, cy - v * r + 4, label, "f-accent f-txt", "start", 12);
-else g += L(cx + v * r, 8, cx + v * r, 182, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(cx + v * r + 4, 18, label, "f-accent f-txt", "start", 12);
-return svg(320, 190, g + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11), "cercle trigonométrique");
+const cx = 150, cy = 98, r = 75;
+let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+if (axis === "y") g += L(50, f1(cy - v * r), 250, f1(cy - v * r), "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(254, f1(cy - v * r + 4), label, "f-accent f-txt", "start", 12);
+else g += L(f1(cx + v * r), 8, f1(cx + v * r), 188, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + (v < -0.01 ? t(f1(cx + v * r - 5), 16, label, "f-accent f-txt", "end", 12) : t(f1(cx + v * r + 5), 16, label, "f-accent f-txt", "start", 12));
+return svg(320, 196, g, "cercle trigonométrique");
 }
 
 
@@ -1298,12 +1429,12 @@ return svg(300, Math.round(yb + 26), g, "gélule : cylindre et deux demi-boules"
 }
 
 function iceCone(lr, lh, vr, vh) {
-const u = Math.min(70 / vr, 150 / (vh + vr)), R = vr * u, H = vh * u, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
+const kk = Math.max(0.7, Math.min(2.6, vh / vr)), R = Math.min(70, 150 / (kk + 1)), H = R * kk, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
 let g = '<path d="M' + f1(cx - R) + "," + f1(by) + " A" + f1(R) + "," + f1(R) + " 0 0 1 " + f1(cx + R) + "," + f1(by) + ' Z" class="f-shape2"/>';
 g += P([[cx - R, by], [cx + R, by], [cx, by + H]].map((p) => p.map(f1)), "f-shape") + '<ellipse cx="' + cx + '" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-line"/>';
 g += L(cx, f1(by), f1(cx + R), f1(by), "f-accent", 'stroke-width="2"') + L(cx, f1(by), cx, f1(by + H), "f-accent", 'stroke-dasharray="5 4"');
 const xl = cx - R - 14;
-g += L(f1(xl), f1(by), f1(xl), f1(by + H)) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by)) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H)) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
+const A = 'style="stroke:var(--margin)"'; g += L(f1(xl), f1(by), f1(xl), f1(by + H), "f-line", A) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by), "f-line", A) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H), "f-line", A) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
 g += t(f1(cx + R + 6), f1(by + 4), lr, "f-accent f-txt", "start", 12);
 return svg(300, Math.round(by + H + 14), g, "cornet : cône et demi-boule");
 }
@@ -1315,14 +1446,15 @@ let g = P(F, "f-shape") + P([F[3], F[2], B[2], B[3]], "f-shape2") + P([F[1], B[1
 g += L(B[0][0], B[0][1], F[0][0], F[0][1], "f-line", D) + L(B[0][0], B[0][1], B[1][0], B[1][1], "f-line", D) + L(B[0][0], B[0][1], B[3][0], B[3][1], "f-line", D);
 g += '<circle cx="' + f1(cx + dx) + '" cy="' + f1(cy + dy) + '" r="' + f1(rr) + '" class="f-line" stroke-dasharray="4 4"/>' + '<circle cx="' + cx + '" cy="' + cy + '" r="' + f1(rr) + '" class="f-soft"/>';
 g += L(cx, cy, f1(cx + rr), cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-return svg(300, 190, g + t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt", "middle", 13) + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
+return svg(300, 190, g + (cx + rr + 5 + String(lr).length * 7.5 <= x + s - 4 ? t(f1(cx + rr + 5), cy + 5, lr, "f-accent f-txt", "start", 13) : t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt f-halo-t", "middle", 13))   + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
 }
 
+
 function halfBall(lr) {
-const cx = 150, cy = 42, R = 90, ry = 18;
+const cx = 150, cy = 42, R = 90, ry = 22;
 let g = '<path d="M' + (cx - R) + "," + cy + " A" + R + "," + R + " 0 0 0 " + (cx + R) + "," + cy + ' Z" class="f-shape"/>' + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + R + '" ry="' + ry + '" class="f-shape2"/>';
 g += L(cx, cy, cx + R, cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-return svg(300, cy + R + 12, g + t(cx + R / 2, cy - ry - 6, lr, "f-accent f-txt"), "demi-boule");
+return svg(300, cy + R + 12, g + t(cx + R * 0.45, cy - 5, lr, "f-accent f-txt", "middle", 13), "demi-boule");
 }
 
 
@@ -1344,14 +1476,14 @@ return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder,
 
 
 function GEO() {
-const pts = [], back = [], ops = [];
+const pts = [], back = [], ops = [], SG = [], LB = [], ARC = [];
 const P = (p) => (Array.isArray(p) ? p : g.p[p]);
 const g = {
 p: {},
 pt(name, x, y, show = true) { g.p[name] = [x, y]; pts.push([x, y]); if (show) ops.push((T) => T.name(name, [x, y])); return g; },
 add(...ps) { ps.forEach((p) => pts.push(P(p))); return g; },
-poly(names, cls = "f-shape") { const ps = names.map(P); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
-seg(a, b, o = {}) { const A = P(a), B = P(b); ops.push((T) => '<line x1="' + T.X(A) + '" y1="' + T.Y(A) + '" x2="' + T.X(B) + '" y2="' + T.Y(B) + '" class="' + (o.cls || "f-line") + '"' + (o.dash ? ' stroke-dasharray="5 4"' : "") + (o.w ? ' stroke-width="' + o.w + '"' : "") + "/>"); return g; },
+poly(names, cls = "f-shape") { const ps = names.map(P); ps.forEach((p, i) => SG.push([p, ps[(i + 1) % ps.length]])); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
+seg(a, b, o = {}) { const A = P(a), B = P(b); SG.push([A, B]); ops.push((T) => '<line x1="' + T.X(A) + '" y1="' + T.Y(A) + '" x2="' + T.X(B) + '" y2="' + T.Y(B) + '" class="' + (o.cls || "f-line") + '"' + (o.dash ? ' stroke-dasharray="5 4"' : "") + (o.w ? ' stroke-width="' + o.w + '"' : "") + "/>"); return g; },
 side(a, b, label, o = {}) { if (o.draw) g.seg(a, b, o); const A = P(a), B = P(b); ops.push((T) => T.lab([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], label, A, B, o.inside)); return g; },
 right(v, a, b) { const V = P(v), A = P(a), B = P(b); ops.push((T) => { const u = T.dir(V, A, 10), w = T.dir(V, B, 10), x = T.X(V), y = T.Y(V); return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " L" + (x + u[0] + w[0]) + "," + (y + u[1] + w[1]) + " L" + (x + w[0]) + "," + (y + w[1]) + '" class="f-line" fill="none"/>'; }); return g; },
 angle(v, a, b, label, o = {}) {
@@ -1363,7 +1495,15 @@ const ang = Math.acos(Math.max(-1, Math.min(1, m[0] * n[0] + m[1] * n[1]))), off
 
 
 const bx = bis[0] / bl, an = String(label || "").length > 4 ? (bx > 0.3 ? "start" : bx < -0.3 ? "end" : "middle") : "middle", o2 = an === "middle" ? off : r + 6;
-const lx = x + bx * o2, ly = y + (bis[1] / bl) * o2 + 4;
+let lx = x + bx * o2, ly = y + (bis[1] / bl) * o2 + 4;
+
+
+if (label && an === "middle") {
+const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy]; return ARC.some(([ax, ay, ar]) => { const nr = Math.hypot(Math.max(b[0] - ax, 0, ax - b[2]), Math.max(b[1] - ay, 0, ay - b[3])), fr = Math.max(Math.hypot(b[0] - ax, b[1] - ay), Math.hypot(b[2] - ax, b[1] - ay), Math.hypot(b[0] - ax, b[3] - ay), Math.hypot(b[2] - ax, b[3] - ay)); return nr <= ar + 1 && fr >= ar - 1; }) || LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
+if (hit(lx, ly)) { const ba = Math.atan2(bis[1], bis[0]); let done = false;
+for (const d of [r + 12, r + 20, r + 28, r + 36, off + 10]) for (const da of [0, 0.25, -0.25, 0.5, -0.5].filter((x) => Math.abs(x) <= 0.4 * ang) ) { if (done) break; const cx = x + d * Math.cos(ba + da), cy = y + d * Math.sin(ba + da) + 4; if (!hit(cx, cy)) { lx = cx; ly = cy; done = true; } } }
+LB.push([lx - wl / 2, ly - 11, lx + wl / 2, ly]); ARC.push([x, y, r]);
+}
 return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " A" + r + "," + r + " 0 0 " + (cross > 0 ? 1 : 0) + " " + (x + w[0]) + "," + (y + w[1]) + '" class="' + (/\?/.test(label) ? "f-accent" : "f-line") + '" fill="none"/>' + (label ? T.txt(lx, ly, label, an) : "");
 });
 return g;
@@ -1373,7 +1513,8 @@ dot(p) { const A = P(p); ops.push((T) => '<circle cx="' + T.X(A) + '" cy="' + T.
 text(p, s, dx = 0, dy = 0) { const A = P(p); ops.push((T) => T.txt(T.X(A) + dx, T.Y(A) + dy, s)); return g; },
 
 raw(fn) { ops.push(fn); return g; },
-svg(label = "figure", W = 300, Hmax = 190) {
+under(fn) { back.push(fn); return g; },
+svg(label = "figure", W = 300, Hmax = 190, cls = "") {
 const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), m = 24, mx = 44;
 const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
 const s = Math.min((W - 2 * mx) / Math.max(x1 - x0, 1e-6), (Hmax - 2 * m) / Math.max(y1 - y0, 1e-6));
@@ -1393,7 +1534,9 @@ const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
 if ((mid[0] - cx) * nx + (mid[1] - cy) * ny < 0 !== !!inside) { nx = -nx; ny = -ny; }
 
 if (Math.abs(nx) > 0.75) return T.txt(T.X(mid) + nx * 8, T.Y(mid) - ny * 8 + 4, str, nx > 0 ? "start" : "end");
-return T.txt(T.X(mid) + nx * 14, T.Y(mid) - ny * 14 + 4, str);
+
+const dd = Math.max(14, Math.abs(nx) * String(str).length * 3.6 + Math.abs(ny) * 6 + 5);
+return T.txt(T.X(mid) + nx * dd, T.Y(mid) - ny * dd + 4, str);
 },
 };
 const body = back.concat(ops).map((f) => f(T)).join("");
@@ -1404,7 +1547,7 @@ const x = +m[1], y = +m[2], fs = +m[4], w = m[5].length * fs * 0.58, a0 = m[3] =
 vx0 = Math.min(vx0, a0 - 3); vx1 = Math.max(vx1, a0 + w + 3); vy0 = Math.min(vy0, y - fs - 2); vy1 = Math.max(vy1, y + 4);
 }
 const vb = [vx0, vy0, vx1 - vx0, vy1 - vy0].map((v) => +v.toFixed(1)).join(" ");
-return '<svg class="fig" viewBox="' + vb + '" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + body + "</svg>";
+return '<svg class="fig' + (cls ? " " + cls : "") + '" viewBox="' + vb + '" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + body + "</svg>";
 },
 };
 return g;
@@ -1416,17 +1559,30 @@ const GF = {
 
 rightTri(a, b, { la = "", lb = "", lc = "", angA = "", names = true } = {}) {
 const [C, B, A] = Array.isArray(names) ? names : ["C", "B", "A"], show = names !== false;
+
+
+
+const fix = !angA && Math.min(a, b) < Math.max(a, b) * 0.4;
+if (fix) { if (a < b) a = b * 0.4; else b = a * 0.4; }
 const g = GEO().pt(C, 0, 0, show).pt(B, 0, a, show).pt(A, b, 0, show).poly([A, B, C]).right(C, A, B);
 g.side(B, C, la).side(A, C, lb).side(A, B, lc);
 if (angA) g.angle(A, B, C, angA, { r: 24 });
+if (fix) g.raw((T) => '<text x="' + (T.X([b, a]) - 6).toFixed(1) + '" y="' + (T.Y([b, a]) + 8).toFixed(1) + '" class="f-txt" text-anchor="start" font-size="10">(pas à l\'échelle)</text>');
 return g.svg("triangle rectangle");
 },
 
 altitude(p, q, { lp = "p", lq = "q", lh = "h", la = "", lb = "", lc = "" } = {}) {
-const h = Math.sqrt(p * q), g = GEO().pt("B", 0, 0).pt("A", p + q, 0).pt("C", p, h).pt("H", p, 0, false).poly(["A", "B", "C"]).text("H", "H", 9, -7);
-g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", "A", "C").right("C", "A", "B");
-g.side("B", "H", lp).side("H", "A", lq).side("C", "H", lh, { inside: true }) .side("B", "C", la).side("A", "C", lb);
-if (lc) g.add([p / 2 + q / 2, -h * 0.3]).text([(p + q) / 2, 0], lc, 0, 30);
+
+
+
+
+const r = Math.min(0.78, Math.max(0.22, p / (p + q))), P0 = r * (p + q), Q0 = (p + q) - P0, h = Math.sqrt(P0 * Q0), sd = Q0 >= P0 ? 1 : -1;
+const g = GEO().pt("B", 0, 0).pt("A", p + q, 0).pt("C", P0, h).pt("H", P0, 0, false).poly(["A", "B", "C"]).text("H", "H", sd * 9, -6);
+g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", sd > 0 ? "B" : "A", "C").right("C", "A", "B");
+g.side("B", "H", lp).side("H", "A", lq).side("B", "C", la).side("A", "C", lb);
+if (lh) g.raw((T) => { const hp = h * T.s, yp = Math.min(0.7 * hp, Math.max(30, 0.36 * hp)); return T.txt(T.X([P0, 0]) + sd * 7, T.Y([0, 0]) - yp + 4, lh, sd > 0 ? "start" : "end"); });
+if (lc) g.raw((T) => { const y = T.Y([0, 0]) + 27, x0 = T.X([0, 0]), x1 = T.X([p + q, 0]);
+return '<path d="M' + x0 + "," + (y - 4) + " v8 M" + x0 + "," + y + " H" + x1 + " M" + x1 + "," + (y - 4) + ' v8" class="f-line" stroke-width="1" fill="none"/>' + T.txt((x0 + x1) / 2, y + 15, lc); });
 return g.svg("hauteur sur l'hypoténuse");
 },
 
@@ -1455,11 +1611,15 @@ if (la) g.angle("A", "B", "D", la, { r: 22 });
 if (lb) g.angle("B", "C", "A", lb, { r: 22 });
 return g.svg("parallélogramme");
 },
-losange(D, d, { lD = "", ld = "" } = {}) {
+losange(D0, d0, { lD = "", ld = "" } = {}) {
+
+
+const big = Math.max(D0, d0), sm = Math.min(D0, d0), fix = sm < 0.4 * big, sm1 = fix ? 0.4 * big : sm, D = D0 >= d0 ? big : sm1, d = D0 >= d0 ? sm1 : big;
 const g = GEO().pt("A", 0, 0, false).pt("B", D / 2, -d / 2, false).pt("C", D, 0, false).pt("E", D / 2, d / 2, false).poly(["A", "B", "C", "E"]);
 g.seg("A", "C", { dash: true }).seg("B", "E", { dash: true }).right([D / 2, 0], "C", "E");
 
 g.text([D * 0.3, 0], lD, 0, -5).raw((T) => T.txt(T.X([D / 2, d * 0.2]) + 6, T.Y([D / 2, d * 0.2]) + 4, ld, "start"));
+if (fix) g.raw((T) => '<text x="' + T.X([D, -d / 2]).toFixed(1) + '" y="' + (T.Y([D, -d / 2]) + 4).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>');
 return g.svg("losange");
 },
 rect(w, h, { lw = "", lh = "", diag = "" } = {}) {
@@ -1473,8 +1633,15 @@ notch(a, b, c, e, { la = "", lb = "", lc = "", le = "" } = {}) {
 const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b - e, false).pt("D", a - c, b - e, false).pt("E", a - c, b, false).pt("F", 0, b, false).poly(["A", "B", "C", "D", "E", "F"]);
 
 
-g.side("A", "B", la).side("F", "A", lb).side("E", "D", le, { inside: true });
-if (lc) g.raw((T) => { const x = T.X([a - c, 0]), wt = String(lc).length * 7.5; return T.txt(Math.max((x + T.X([a, 0])) / 2, x + 5 + wt / 2), T.Y([0, b - e]) - 7, lc); });
+
+g.side("A", "B", la).side("F", "A", lb);
+
+
+
+g.seg([a - c, b], [a, b], { dash: true }).seg([a, b], [a, b - e], { dash: true });
+if (lc || le) g.add([a + Math.max(1.2, a * 0.14), b]);
+if (lc) g.raw((T) => T.txt((T.X([a - c, 0]) + T.X([a, 0])) / 2, T.Y([0, b]) - 7, lc));
+if (le) g.raw((T) => T.txt(T.X([a, 0]) + 7, (T.Y([0, b]) + T.Y([0, b - e])) / 2 + 5, le, "start"));
 return g.svg("rectangle découpé");
 },
 
@@ -1487,12 +1654,19 @@ house(a, b, h, labs = {}) {
 const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("S", a / 2, b + h, false).pt("D", 0, b, false).poly(["A", "B", "C", "S", "D"]);
 g.seg("D", "C", { dash: true }).seg("S", [a / 2, b], { cls: "f-accent", dash: true }).side("A", "B", labs.a || "").side("B", "C", labs.b || "");
 
-if (labs.h) g.raw((T) => T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start"));
+
+if (labs.h) g.add([a * 1.45, b]).raw((T) => { const half = (T.X([a, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h).length * 7.6 + 8;
+if (half >= lw) return T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start");
+const x = T.X([a, 0]) + 12, y0 = T.Y([a, b]), y1 = T.Y([a, b + h]);
+return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h, "start"); });
 return g.svg("façade");
 },
 frame(a, b, w, labs = {}) {
 const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("D", 0, b, false).poly(["A", "B", "C", "D"]).poly([[w, w], [a - w, w], [a - w, b - w], [w, b - w]], "f-soft");
-g.side("A", "B", labs.a || "").side("B", "C", labs.b || "").text([w / 2, b / 2], labs.w || "", 14, 0);
+
+
+g.side("A", "B", labs.a || "").side("B", "C", labs.b || "");
+if (labs.w) g.seg([0, b / 2], [w, b / 2], { w: 1.2 }).raw((T) => T.txt(T.X([w, 0]) + 5, T.Y([0, b / 2]) + 5, labs.w, "start"));
 return g.svg("cadre");
 },
 
@@ -1528,13 +1702,20 @@ if (lA) g.angle("A", "B", "C", lA, { r: 24 });
 if (lB) g.angle("B", "C", "A", lB, { r: 24 });
 if (center || lACO || lBCO) g.pt("O", 0, 0).dot("O");
 if (lACO || lBCO) g.seg("C", "O", { dash: true }).angle("C", "A", "O", lACO, { r: 14 }).angle("C", "O", "B", lBCO, { r: 20 });
-return g.svg("cercle de Thalès");
+
+return g.svg("cercle de Thalès", 300, 190, "f-halo");
 },
 
 
 tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false } = {}) {
 const ang = Math.acos(r / d), T = [r * Math.cos(ang), r * Math.sin(ang)];
-const g = GEO().pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).circle([0, 0], r, "f-soft").poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).right("T", "O", "P").dot("O");
+
+
+const g = GEO(), arcOnly = d < 1.6 * r;
+if (!arcOnly) g.circle([0, 0], r, "f-soft");
+else { const a0 = both ? -ang - 0.6 : -0.45, a1 = ang + 0.6, n = 24, A = []; for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; A.push([r * Math.cos(t), r * Math.sin(t)]); }
+g.add(...A).under((Tr) => '<path d="M' + A.map((p) => Tr.X(p) + "," + Tr.Y(p)).join(" L") + '" class="f-soft" style="fill:none"/>'); }
+g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).right("T", "O", "P").dot("O");
 if (both) g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).right("T'", "O", "P").seg("O", "P", { dash: true });
 g.side("O", "T", lr).side("O", "P", both ? "" : ld).side("P", "T", lt);
 if (both && ld) g.text([d * 0.62, 0], ld, 0, -6);
@@ -1548,9 +1729,18 @@ thales(k, labs = {}) {
 
 const k0 = k; k = Math.max(0.3, Math.min(0.75, k)); const kE = labs.kE ? (labs.kE * k) / k0 : k, A = [0, 0], B = [6, -4], C = [7.5, 1.5], D = [B[0] * k, B[1] * k], E = [C[0] * kE, C[1] * kE];
 
-const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], inw = (P) => { const dx = G[0] - P[0], dy = G[1] - P[1], l = Math.hypot(dx, dy) || 1; return [(dx / l) * 14, -(dy / l) * 14 + 4]; };
-const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D, false).pt("E", ...E, false).poly(["A", "B", "C"]).seg("D", "E", { cls: "f-accent", w: 2 }).text("D", "D", ...inw(D)).text("E", "E", ...inw(E));
-for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["DE", "D", "E"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
+const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+
+
+const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D, false).pt("E", ...E, false).poly(["A", "B", "C"]).seg("D", "E", { cls: "f-accent", w: 2 });
+g.raw((T) => { const d = [T.X(E) - T.X(D), T.Y(E) - T.Y(D)], l = Math.hypot(...d) || 1; let n = [-d[1] / l, d[0] / l]; const m = [(T.X(D) + T.X(E)) / 2, (T.Y(D) + T.Y(E)) / 2];
+if ((T.X(A) - m[0]) * n[0] + (T.Y(A) - m[1]) * n[1] > 0) n = [-n[0], -n[1]];
+const Gs = [T.X(G), T.Y(G)], nm = (P, Q, s) => { const u = [T.X(Q) - T.X(P), T.Y(Q) - T.Y(P)], ul = Math.hypot(...u) || 1; let v = [-u[1] / ul, u[0] / ul]; if ((Gs[0] - T.X(P)) * v[0] + (Gs[1] - T.Y(P)) * v[1] < 0) v = [-v[0], -v[1]];
+return T.txt(T.X(P) + (n[0] + v[0]) * 10, T.Y(P) + (n[1] + v[1]) * 10 + 4, s); };
+let out = nm(D, B, "D") + nm(E, C, "E");
+if (labs.DE) out += T.txt(m[0] - n[0] * 9, m[1] - n[1] * 9 + 4, labs.DE, -n[0] > 0.3 ? "start" : -n[0] < -0.3 ? "end" : "middle");
+return out; });
+for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
 if (labs.AB) g.side([B[0] * 0.55, B[1] * 0.55], [B[0] * 0.95, B[1] * 0.95], "", { inside: false }).text([B[0] * 0.78 + 0.6, B[1] * 0.78 - 0.9], labs.AB);
 if (labs.AC) g.text([C[0] * 0.78 - 0.4, C[1] * 0.78 + 0.9], labs.AC);
 return g.svg("configuration de Thalès");
@@ -1579,7 +1769,12 @@ if (kind === "cone" || kind === "dome") g.seg([w / 2, 0], "B", { cls: "f-accent"
 else g.side("A", "B", labs.a || "");
 g.side("B", "C", labs.h1 || "");
 
-if (kind !== "dome" && labs.h2) g.raw((T) => T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start"));
+
+
+if (kind !== "dome" && labs.h2) g.add([w * 1.45, h1]).raw((T) => { const half = (T.X([w, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h2).length * 7.6 + 8;
+if (half >= lw) return T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start");
+const x = T.X([w, 0]) + 12, y0 = T.Y([w, h1]), y1 = T.Y([w, h1 + h2]);
+return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
 return g.svg("solide composé");
 },
 
@@ -1607,7 +1802,11 @@ return g.svg("cercle trigonométrique");
 
 complement(a, la, lb) {
 const r = (a * Math.PI) / 180, u = [4 * Math.cos(r), 4 * Math.sin(r)];
-return GEO().pt("O", 0, 0, false).add([-0.6, -0.6], [4.4, 4.4]).seg("O", [4.4, 0]).seg("O", [0, 4.4]).seg("O", u).right("O", [4, 0], [0, 4]).angle("O", [4, 0], u, la, { r: 34 }).angle("O", u, [0, 4], lb, { r: 46 }).svg("angle droit partagé");
+
+
+const g = GEO().pt("O", 0, 0, false).add([-0.6, -0.6], [4.4, 4.4]).seg("O", [4.4, 0]).seg("O", [0, 4.4]).seg("O", u).right("O", [4, 0], [0, 4]);
+if (a < 45) g.angle("O", u, [0, 4], lb, { r: 46 }).angle("O", [4, 0], u, la, { r: 34 }); else g.angle("O", [4, 0], u, la, { r: 34 }).angle("O", u, [0, 4], lb, { r: 46 });
+return g.svg("angle droit partagé");
 },
 
 centralTri(deg, lo, la) {
@@ -1649,7 +1848,8 @@ silo(w, h1, h2, labs = {}) {
 const g = GEO().pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h1, false).pt("D", 0, h1, false).pt("S", w / 2, -h2, false).poly(["S", "B", "C", "D", "A"]);
 g.seg("A", "B", { dash: true }).seg("S", [w / 2, 0], { cls: "f-accent", dash: true }).seg([w / 2, h1], "C", { cls: "f-accent", w: 2 }).text([w * 0.75, h1], labs.r || "", 0, -8);
 g.side("B", "C", labs.h1 || "");
-if (labs.h2) g.raw((T) => T.txt(T.X([w / 2, -h2 * 0.3]) + 6, T.Y([w / 2, -h2 * 0.3]) + 4, labs.h2, "start"));
+
+if (labs.h2) g.add([w + 0.35 * w, 0]).raw((T) => { const x = T.X([w, 0]) + 12, y0 = T.Y([w, 0]), y1 = T.Y([w, -h2]); return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
 return g.svg("silo : cylindre et fond conique");
 },
 };
@@ -2682,11 +2882,14 @@ const X = (x) => 10 + ((x - x0) / (x1 - x0)) * (W - 20), Y = (y) => H - 10 - ((y
 let g = "";
 if (o.grid !== false) for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(y0), X(x), Y(y1), "f-grid");
 if (o.grid !== false) for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(x0), Y(y), X(x1), Y(y), "f-grid");
+
+(o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
 g += L(X(x0), Y(0), X(x1), Y(0)) + L(X(0), Y(y0), X(0), Y(y1));
 const Xi = (px) => x0 + ((px - 10) / (W - 20)) * (x1 - x0);
 
 
 const near = (cx, cy, hw = 9) => fns.some((F) => { let prev = null; for (let px = cx - hw; px <= cx + hw; px += 0.5) { const v = F.f(Xi(px)); if (!isFinite(v)) { prev = null; continue; } const d = Y(v) - cy; if (Math.abs(d) < 8 || (prev !== null && prev * d < 0 && Math.abs(prev - d) < 400)) return true; prev = d; } return false; });
+const TB = [];
 let tk = "";
 if (o.numbers) {
 
@@ -2697,11 +2900,11 @@ for (let x = Math.ceil(x0); x <= x1; x++) if (x && x % (o.step || 1) === 0) {
 
 const hw = 3 + 3 * String(x).length;
 const c = [[0, 9], [0, -9]].find(([dx, dy]) => !near(X(x) + dx, Y(0) + dy, hw)) || [0, 9];
-tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); }
+tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); TB.push([X(x) - hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) - 8, X(x) + hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) + 1]); }
 for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % (o.step || 1) === 0) {
 const c = [[-10, 0], [10, 0]].find(([dx, dy]) => !near(X(0) + dx, Y(y) + dy)) || [-10, 0];
 const dot = pts.some((p) => p[0] === 0 && Math.abs(p[1] - y) < 0.5) ? 4 : 0;
-tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); }
+tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); { const w = 6 * String(y).length, x0 = c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot - w; TB.push([x0, Y(y) - 4, x0 + w, Y(y) + 5]); } }
 } else if (o.ticks !== false) {
 for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(0) - 3, X(x), Y(0) + 3);
 for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(0) - 3, Y(y), X(0) + 3, Y(y));
@@ -2718,7 +2921,6 @@ d += (pen ? " L" : " M") + X(x).toFixed(1) + "," + Y(y).toFixed(1); pen = true;
 }
 g += '<path d="' + d + '" class="' + (F.cls || (k ? "f-line" : "f-accent")) + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"' + (F.dash ? ' stroke-dasharray="5 4"' : "") + "/>";
 });
-(o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
 
 (o.circles || []).forEach(([cx, cy, r, cls]) => (g += '<ellipse cx="' + X(cx).toFixed(1) + '" cy="' + Y(cy).toFixed(1) + '" rx="' + (X(cx + r) - X(cx)).toFixed(1) + '" ry="' + (Y(cy) - Y(cy + r)).toFixed(1) + '" class="' + (cls || "f-blue") + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"/>'));
 (o.segs || []).forEach(([xa, ya, xb, yb, cls]) => (g += L(X(xa), Y(ya), X(xb), Y(yb), cls || "f-line", 'stroke-width="2"')));
@@ -2732,8 +2934,20 @@ pts.forEach(([x, y, s]) => {
 g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="4" class="f-dot"/>';
 if (!s) return;
 const px = X(x), py = Y(y), cand = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18) && !(o.numbers && sx < 0 && x >= 0 && px - X(0) < 34) && !(o.numbers && sx > 0 && x < 0 && X(0) - px < 34));
-const ok = cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
-g += t(px + ok[0] * 7, ok[1] < 0 ? py - 7 : py + 16, s, "f-txt", ok[0] > 0 ? "start" : "end", 12);
+
+
+const busy = (cx, cy) => fns.some((F) => { for (let qx = cx - 6; qx <= cx + 6; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v) && Math.abs(Y(v) - cy) < 8) return true; } return false; })
+|| (o.segs || []).concat((o.polys || []).flatMap((Q) => Q.map((p, i) => [p[0], p[1], Q[(i + 1) % Q.length][0], Q[(i + 1) % Q.length][1]]))).some(([xa, ya, xb, yb]) => { const ax = X(xa), ay = Y(ya), bx = X(xb), by = Y(yb), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / l2)); return Math.hypot(ax + u * dx - cx, ay + u * dy - cy) < 9; })
+|| (y0 < 0 && y1 > 0 && Math.abs(cy - Y(0)) < 9) || (x0 < 0 && x1 > 0 && Math.abs(cx - X(0)) < 9)
+|| TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])
+|| (o.circles || []).some(([ccx, ccy, r]) => { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r), e = Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry); return Math.abs(e - 1) * Math.min(rx, ry) < 10; });
+let ok = cand.find(([sx, sy]) => !busy(px + sx * 11, py + sy * 11)), far = 0;
+if (!ok) { ok = cand.find(([sx, sy]) => !busy(px + sx * 17, py + sy * 17)); if (ok) far = 6; }
+
+const ax = [[0, -1, px, py - 10, "middle"], [0, 1, px, py + 18, "middle"], [-1, 0, px - 9, py + 4, "end"], [1, 0, px + 9, py + 4, "start"]].find(([sx, sy, tx0, ty0, an]) => ty0 > 12 && ty0 < H - 2 && (an !== "start" || px < W - 24) && (an !== "end" || px > 24) && !busy(px + sx * 12, py + sy * 12));
+if (ax && !ok) { g += t(ax[2], ax[3], s, "f-txt", ax[4], 12); return; }
+const o2 = ok || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+g += t(px + o2[0] * (7 + far), o2[1] < 0 ? py - 7 - far : py + 16 + far, s, "f-txt", o2[0] > 0 ? "start" : "end", 12);
 });
 return svg(W, H, g, o.label || "graphique");
 };
@@ -2763,13 +2977,15 @@ FIG.sector = function (lr, deg, lang) {
 const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, ex = cx + r * Math.cos(-a), ey = cy + r * Math.sin(-a);
 let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
 g += '<path d="M' + cx + "," + cy + " L" + (cx + r) + "," + cy + " A" + r + "," + r + " 0 " + (deg > 180 ? 1 : 0) + ",0 " + ex.toFixed(1) + "," + ey.toFixed(1) + ' Z" class="f-fill2"/>';
-g += t(cx + r / 2, cy + 16, lr) + (lang ? t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12) : "");
+g += t(cx + r / 2, cy + 16, lr) + (lang ? (deg < 70 ? t((cx + (r + 8) * Math.cos(a / 2)).toFixed(1), (cy - (r + 8) * Math.sin(a / 2) + 4).toFixed(1), lang, "f-accent f-txt", "start", 12) : t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12)) : "");
 return svg(300, 190, g, "secteur");
 };
 
+
+
 FIG.sphere = function (lr) {
-let g = '<circle cx="150" cy="90" r="70" class="f-shape"/><ellipse cx="150" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
-g += L(150, 90, 220, 90, "f-accent") + t(185, 66, lr, "f-accent f-txt");
+let g = '<circle cx="140" cy="90" r="70" class="f-shape"/><ellipse cx="140" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
+g += L(140, 90, 210, 90, "f-accent", 'stroke-width="2"') + '<circle cx="140" cy="90" r="2.5" fill="var(--ink)"/>' + t(216, 95, lr, "f-accent f-txt", "start");
 return svg(300, 180, g, "boule");
 };
 
@@ -2783,11 +2999,13 @@ let u = Math.min(200 / (b0 + H0 * ez[0]), 130 / (h0 + H0 * ez[1])), forced = fal
 const T = [[0, 0], [b0, 0], [cx0, h0]];
 const scr = (p, z, ox, oy) => [ox + p[0] * u + z * u * ez[0], oy - p[1] * u - z * u * ez[1]];
 
-const sx = Math.max(1, 30 / (b0 * u)), sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+let sx = Math.max(1, 30 / (b0 * u)); const sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+
+if (!right && (h0 * sy) / (b0 * sx) > 1.1) sx = (h0 * sy) / (1.1 * b0);
 if (Math.max(sx, sy, sz) > 1.45) forced = true;
 const b1 = b0 * sx, h1 = h0 * sy, H1 = H0 * sz; T[1][0] = b1; T[2][0] = cx0 * sx; T[2][1] = h1;
 u = Math.min(u, 200 / (b1 + H1 * ez[0]), 130 / (h1 + H1 * ez[1]));
-const ox = right && lh ? 76 : 40, oy = 16 + h1 * u + H1 * u * ez[1];
+const lwh = String(lh || "").length * 7.6, ox = lh ? Math.max(40, 30 + lwh) + (right ? 6 : 0) : 40, oy = 16 + h1 * u + H1 * u * ez[1];
 const F = T.map((p) => scr(p, 0, ox, oy)), B = T.map((p) => scr(p, H1, ox, oy));
 
 const vis = [0, 1, 2].map((i) => { const P1 = T[i], Q1 = T[(i + 1) % 3]; return (Q1[1] - P1[1]) * Math.cos(phi) - (Q1[0] - P1[0]) * Math.sin(phi) > 1e-9; });
@@ -2801,7 +3019,9 @@ g += '<polygon points="' + F.map((p) => p.map((v) => v.toFixed(1)).join(",")).jo
 if (right) g += FIG.rightMark(F[0], F[1], F[2], 10);
 else if (lh) { const foot = scr([T[2][0], 0], 0, ox, oy); g += L(F[2][0].toFixed(1), F[2][1].toFixed(1), foot[0].toFixed(1), foot[1].toFixed(1), "f-accent", 'stroke-dasharray="5 4"'); }
 g += t(((F[0][0] + F[1][0]) / 2).toFixed(1), (F[0][1] + 18).toFixed(1), lb);
-g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : t((F[2][0] + 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 10).toFixed(1), lh, "f-accent f-txt", "start");
+g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : (() => {
+const x = F[0][0] - 12, A = 'style="stroke:var(--margin)"';
+return L(x.toFixed(1), F[0][1].toFixed(1), x.toFixed(1), F[2][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[0][1].toFixed(1), (x + 4).toFixed(1), F[0][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[2][1].toFixed(1), (x + 4).toFixed(1), F[2][1].toFixed(1), "f-line", A) + t((x - 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 5).toFixed(1), lh, "f-accent f-txt", "end"); })();
 g += t(((F[1][0] + B[1][0]) / 2 + 8).toFixed(1), ((F[1][1] + B[1][1]) / 2 + 14).toFixed(1), lH, "f-txt", "start");
 if (forced) g += t(316, (oy + 26).toFixed(0), "(pas à l'échelle)", "f-txt", "end", 10);
 return svg(320, Math.round(oy + 32), g, right ? "prisme droit à base triangle rectangle" : "prisme");
@@ -4514,7 +4734,7 @@ g: [
 hint: "Une droite est tangente si sa distance au centre vaut le rayon. La tangente en un point est perpendiculaire au rayon.",
 lesson: ["Cercles et tangentes", "Trois réflexes pour les cercles dans un repère.", "Le cercle de centre \\(C(a \\, ; b)\\) et de rayon \\(r\\) a pour équation \\((x - a)^2 + (y - b)^2 = r^2\\). Une droite est tangente au cercle quand sa distance au centre est égale au rayon. La tangente en un point \\(T\\) est perpendiculaire au rayon \\([CT]\\) ; sa pente est l'inverse de celle du rayon, avec le signe opposé.", ["Diamètre \\([AB]\\) avec \\(A(0 \\, ; 0)\\) et \\(B(6 \\, ; 8)\\) : le centre est le milieu, \\(C(3 \\, ; 4)\\) ; le rayon vaut la moitié de \\(AB = 10\\), soit \\(5\\). Équation : \\((x - 3)^2 + (y - 4)^2 = 25\\).", "Tangente au cercle \\(x^2 + y^2 = 25\\) en \\(T(3 \\, ; 4)\\) : le rayon \\([OT]\\) a pour pente \\(\\frac{4}{3}\\), donc la tangente a pour pente \\(-\\frac{3}{4}\\). Vérification : \\(\\frac{4}{3} \\cdot \\left(-\\frac{3}{4}\\right) = -1\\).", "Distance de \\(C(1 \\, ; 2)\\) à la droite \\(3x + 4y - 1 = 0\\) : \\(\\frac{|3 \\cdot 1 + 4 \\cdot 2 - 1|}{\\sqrt{3^2 + 4^2}} = \\frac{10}{5} = 2\\). La droite est tangente au cercle de centre \\(C\\) et de rayon \\(2\\) (plus petite : elle le coupe ; plus grande : elle ne le touche pas)."], "Dans \\((x - 3)^2 + (y - 4)^2 = 25\\), le rayon est \\(5\\) et non \\(25\\) : le second membre est \\(r^2\\)."],
 g: [
-() => { const x1 = R.int(-5, 3), y1 = R.int(-5, 3), p = R.int(1, 4), q = R.int(1, 4); return QV("Le cercle de diamètre " + M("[AB]") + ", avec " + M("A(" + x1 + " \\, ; " + y1 + ")") + " et " + M("B(" + (x1 + 2 * p) + " \\, ; " + (y1 + 2 * q) + ")") + ", a pour équation " + M("(x - a)^2 + (y - b)^2 = r^2") + ". Que vaut " + M("r^2") + " ?", p * p + q * q, "Centre : " + M("(" + (x1 + p) + " \\, ; " + (y1 + q) + ")") + ". " + M("r^2 = " + p + "^2 + " + q + "^2 = " + (p * p + q * q)) + ".", { traps: [TRAP(4 * (p * p + q * q), "C'est le carré du diamètre AB. Le rayon est la moitié du diamètre."), TRAP(Math.sqrt(p * p + q * q), "C'est le rayon. On demande " + M("r^2") + ".")], guide: [GS("Centre = milieu de [AB] : abscisse ?", x1 + p, M(x1 + p) + "."), GS("Ordonnée du centre ?", y1 + q, M(y1 + q) + "."), GS(M("r^2") + " = (écart horizontal)² + (écart vertical)² entre le centre et A : ?", p * p + q * q, M(p + "^2 + " + q + "^2 = " + (p * p + q * q)) + ".")], fig: ((cx, cy, r) => { const lo = Math.floor(Math.min(cx - r, cy - r, 0)) - 1, hi = Math.ceil(Math.max(cx + r, cy + r, 0)) + 1; return FIG.plot([], [[x1, y1, "A"], [x1 + 2 * p, y1 + 2 * q, "B"], [cx, cy, ""]], { numbers: true, step: hi - lo > 14 ? 2 : 1, xr: [lo, hi], yr: [lo, hi], circles: [[cx, cy, r]], segs: [[x1, y1, x1 + 2 * p, y1 + 2 * q, "f-accent"]], label: "cercle de diamètre [AB]" }); })(x1 + p, y1 + q, Math.hypot(p, q)) }); },
+() => { const x1 = R.int(-5, 3), y1 = R.int(-5, 3), p = R.int(1, 4), q = R.int(1, 4); return QV("Le cercle de diamètre " + M("[AB]") + ", avec " + M("A(" + x1 + " \\, ; " + y1 + ")") + " et " + M("B(" + (x1 + 2 * p) + " \\, ; " + (y1 + 2 * q) + ")") + ", a pour équation " + M("(x - a)^2 + (y - b)^2 = r^2") + ". Que vaut " + M("r^2") + " ?", p * p + q * q, "Centre : " + M("(" + (x1 + p) + " \\, ; " + (y1 + q) + ")") + ". " + M("r^2 = " + p + "^2 + " + q + "^2 = " + (p * p + q * q)) + ".", { traps: [TRAP(4 * (p * p + q * q), "C'est le carré du diamètre AB. Le rayon est la moitié du diamètre."), TRAP(Math.sqrt(p * p + q * q), "C'est le rayon. On demande " + M("r^2") + ".")], guide: [GS("Centre = milieu de [AB] : abscisse ?", x1 + p, M(x1 + p) + "."), GS("Ordonnée du centre ?", y1 + q, M(y1 + q) + "."), GS(M("r^2") + " = (écart horizontal)² + (écart vertical)² entre le centre et A : ?", p * p + q * q, M(p + "^2 + " + q + "^2 = " + (p * p + q * q)) + ".")], fig: ((cx, cy, r) => { const lo = Math.floor(Math.min(cx - r, cy - r, 0)) - 1, hi = Math.ceil(Math.max(cx + r, cy + r, 0)) + 2;  return FIG.plot([], [[x1, y1, "A"], [x1 + 2 * p, y1 + 2 * q, "B"], [cx, cy, ""]], { numbers: true, step: hi - lo > 14 ? 2 : 1, xr: [lo, hi], yr: [lo, hi], circles: [[cx, cy, r]], segs: [[x1, y1, x1 + 2 * p, y1 + 2 * q, "f-accent"]], label: "cercle de diamètre [AB]" }); })(x1 + p, y1 + q, Math.hypot(p, q)) }); },
 () => { const a = R.int(-4, 4), b = R.int(-4, 4), k = R.int(2, 6);  if (R.rand() < 0.5) { const y = b + R.pick([-1, 1]) * k; return QV("Pour quel rayon le cercle de centre " + M("(" + a + " \\, ; " + b + ")") + " est-il tangent à la droite " + M("y = " + y) + " ?", k, "La distance du centre à la droite est " + M("|" + b + " - " + par(y) + "| = " + k) + " : c'est le rayon.", { traps: [TRAP(y, "C'est l'ordonnée de la droite. Le rayon est la distance du centre à la droite.")], guide: [GS("Droite horizontale : distance du centre à la droite = écart des ordonnées " + M("|" + b + " - " + par(y) + "|") + " = ?", k, M(k) + " : c'est le rayon.")] }); } const c = R.pick([-1, 1]) * 5 * k - 3 * a - 4 * b; return QV("Pour quel rayon le cercle de centre " + M("(" + a + " \\, ; " + b + ")") + " est-il tangent à la droite " + M("3x + 4y" + sg(c) + " = 0") + " ?", k, "Distance du centre à la droite : " + M("\\frac{|3 \\cdot " + par(a) + " + 4 \\cdot " + par(b) + sg(c) + "|}{\\sqrt{3^2 + 4^2}} = \\frac{" + 5 * k + "}{5} = " + k) + ".", { traps: [TRAP(5 * k, "N'oublie pas de diviser par " + M("\\sqrt{3^2 + 4^2} = 5") + ".")], guide: [GS("Numérateur : " + M("|3 \\cdot " + par(a) + " + 4 \\cdot " + par(b) + sg(c) + "|") + " = ?", 5 * k, M(5 * k) + "."), GS("Dénominateur " + M("\\sqrt{3^2 + 4^2}") + " = ?", 5, "5."), GS("Distance = rayon ?", k, M(5 * k + " : 5 = " + k) + ".")] }); },
 () => { const [p0, q0, r] = R.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17]]), p = p0 * R.pick([-1, 1]), q = q0 * R.pick([-1, 1]); return QV("Quelle est la pente de la tangente au cercle " + M("x^2 + y^2 = " + r * r) + " au point " + M("(" + p + " \\, ; " + q + ")") + " ? Donne la valeur exacte.", -p / q, "Le rayon a pour pente " + M(frac(q, p)) + " ; la tangente lui est perpendiculaire : pente " + M(frac(-p, q)) + ".", { traps: [TRAP(q / p, "C'est la pente du rayon. La tangente lui est perpendiculaire."), TRAP(p / q, "Attention au signe : deux droites perpendiculaires ont des pentes de produit " + M("-1") + ".")], guide: [GS("Pente du rayon OP : " + M("\\frac{" + q + "}{" + p + "}") + " = ?", q / p, M(frac(q, p)) + "."), GS("Tangente perpendiculaire : pente = −1 : pente du rayon ?", -p / q, M(frac(-p, q)) + ".")], fig: FIG.plot([{ f: (x) => q - (p / q) * (x - p), cls: "f-accent" }], [[0, 0, "O"], [p, q, "P"]], { grid: false, ticks: false, xr: [-r - 4, r + 4], yr: [-r - 4, r + 4], circles: [[0, 0, r]], segs: [[0, 0, p, q, "f-line"]], label: "cercle, rayon OP et tangente en P" }) }); },
 ] },
