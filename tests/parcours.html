@@ -460,12 +460,21 @@ try {
   __o.onDone({ solved: true, tries: 1 });
   ok(state.notions[id0].ex === 2 && session.exN === 1, "réussie du premier coup après l'exemple → palier 2");
   /* palier 2 : exemple à finir */
-  const id2 = ids.find((id) => { const q = qOf(id); const t = q && !q.parts && q.sol && Engine.exampleTwin(state, id, q); return t && (splitSol(t.sol) || []).length >= 2 && id !== id0; });
+  const id2 = ids.find((id) => { const q = qOf(id); const t = q && !q.parts && q.sol && Engine.exampleTwin(state, id, q); return t && Engine.exampleCut(t) > 0 && id !== id0; });
   state.notions[id2].ex = 2; sess("mixte", [id2 + "|2|app", id0 + "|2|app"]); nextQuestion();
-  const ex2 = app.querySelector(".ex-card"), nst = (splitSol(__t.sol) || []).length;
-  ok(ex2 && /Un exemple à finir/.test(ex2.textContent) && app.querySelector("#exans") && app.querySelectorAll(".ex-steps .gstep").length === nst - 1 && !app.querySelector("#exgo"), "palier 2 : « Un exemple à finir », dernière étape à donner (" + id2 + ", " + nst + " étapes)");
+  const ex2 = app.querySelector(".ex-card"), nst = (splitSol(__t.sol) || []).length, cut = Engine.exampleCut(__t);
+  const shown = [...app.querySelectorAll(".ex-steps .gstep")].map((e) => e.textContent).join(" ");
+  ok(ex2 && /Un exemple à finir/.test(ex2.textContent) && app.querySelector("#exans") && app.querySelectorAll(".ex-steps .gstep").length === cut && !app.querySelector("#exgo"), "palier 2 : « Un exemple à finir », étapes d'avant la réponse (" + id2 + ", " + cut + " sur " + nst + ")");
   click("#exidk");
-  ok(app.querySelector("#exgo") && /dernière étape/.test(app.querySelector("#exfb").textContent), "palier 2 : « Je ne sais pas » montre la dernière étape, puis « À moi »");
+  ok(app.querySelector("#exgo") && /Voici la fin/.test(app.querySelector("#exfb").textContent), "palier 2 : « Je ne sais pas » montre la fin, puis « À moi »");
+  /* la réponse n'est jamais dans les étapes montrées (corrigés « …, donc x = −4. ») */
+  { let nC = 0, badC = []; fresh(P11); for (const id of Object.keys(state.notions).filter((x) => GEN[x]).slice(0, 80)) for (const d of [1, 2, 3]) { let q; try { q = Engine.make(state, id, d, 31 + d); } catch (e) { continue; }
+      if (!q || q.parts || !q.sol) continue; const c = Engine.exampleCut(q); if (!c) continue; nC++;
+      const st = splitSol(q.sol), sp = q.spec, v = sp.kind === "value" ? [sp.value] : sp.values, f = (x) => String(+(+x).toPrecision(12)).replace(".", ",");
+      const txt = st.slice(0, c).join(" ").replace(/<[^>]+>/g, " ").replace(/\{,\}/g, ",").replace(/−/g, "-").replace(/\s+/g, "");
+      if (v.some((x) => new RegExp("(^|[^\\d,])" + f(x).replace(/[-,.]/g, "\\$&") + "(?!\\d|,\\d)").test(txt))) badC.push(q.code); }
+    ok(nC > 30 && !badC.length, "palier 2 : réponse absente des étapes montrées (" + nC + " corrigés coupés" + (badC.length ? ", écarts : " + badC.slice(0, 4).join(" ") : "") + ")"); }
+  fresh(P11); Object.values(state.notions).forEach((n) => (n.lessonSeen = true)); weak(); state.notions[id2].ex = 2; sess("mixte", [id2 + "|2|app", id0 + "|2|app"]); nextQuestion(); click("#exidk");
   click("#exgo"); ok(__q && __q.id === id2, "palier 2 → la question");
   __o.onDone({ solved: false, tries: 2 }); ok(state.notions[id2].ex === 1, "palier 2 raté → palier 1");
   /* Me tester : ni exemple automatique, ni bouton */

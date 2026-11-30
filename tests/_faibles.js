@@ -23,7 +23,7 @@
    30.11 (exemples résolus, 3 paliers : Engine.exampleStep / exampleResult / exampleTwin, src/app.js screenExample) : la page
      suit la règle de l'app ; sansexemple = sans (mesure « avant ») ; #bx= effet supposé de l'exemple (palier 1 : p devient
      p + (1 − p) × bx, palier 2 : × 0,7 bx ; défaut 0,3, comme l'hypothèse « rejouer ») ; durée : +40 s (palier 1), +45 s (palier 2).
-     Le bouton « Voir un exemple » (tous les élèves, à la demande) n'est pas simulé. exmax1, exmax9 : au plus 1 (9) exemple automatique par séance (app : Engine.EX_MAX = 2).
+     Le bouton « Voir un exemple » (tous les élèves, à la demande) n'est pas simulé. exmax1, exmax9 : au plus 1 (9) exemple automatique par séance (app : Engine.EX_MAX = 2) ; exstrug : seulement l'élève en grande difficulté (struggling), pas « sous sa classe ».
    Modèle (#m=…) : learn2 = apprentissage deux fois plus rapide (≈ 0,1 logit par occasion, ordre de grandeur publié). */
 (function () {
   const SEC = { lesson: 75, drill: 25, app: 50, rev: 50, rem: 50, defi: 70, p4: 150, err: 30, easy: 5, place: 55, ex1: 40, ex2: 45 };
@@ -65,7 +65,7 @@
     /* 27.11 : variante « reprise » : les reprises du référentiel (again) passent aussi après les notions propres à l'année */
     if (V.has("reprise") && E0.prevPenalty) Engine.prevPenalty = function (s) { const out = E0.prevPenalty.call(this, s), g = s.profile.grade; for (const id of this.eligible(s)) { const n = NOTIONS.find((x) => x.id === id), pl = placeOf(n, s.profile), st = s.notions[id]; if (pl && pl[0] < g && (n.again || []).includes(g) && !(st.seen > 0 && (st.m < 0.45 || (st.fails || 0) >= 2))) out.add(id); } return out; };
     if (V.has("eloaide")) Engine.updateElo = function (s, id, d, score, w = 1) { return E0.updateElo.call(this, s, id, d, score, score < 0.5 && this.struggling(s) ? w * 0.5 : w); };
-    const EXM0 = Engine.EX_MAX; { const mx = [...V].find((x) => /^exmax\d$/.test(x)); if (mx && EXM0 !== undefined) Engine.EX_MAX = +mx.slice(5); }
+    const EXM0 = Engine.EX_MAX; { const mx = [...V].find((x) => /^exmax\d$/.test(x)); if (mx && EXM0 !== undefined) Engine.EX_MAX = +mx.slice(5); } const EXS0 = Engine.EX_STRUG; if (V.has("exstrug")) Engine.EX_STRUG = true;
     try {
       state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state);
       const elo0 = state.elo.r, A = elo0 + pr.gap, skill = {}, lastSeen = {};
@@ -123,7 +123,7 @@
           /* 30.11 : exemple résolu avant la question (règle de l'app) */
           const exCtx = { kind, fmt, lessonShown, replay: boostAt === S.i, shown: exN };
           let exS = EX ? Engine.exampleStep(state, id, q, exCtx) : 0;
-          if (exS) { const tw = Engine.exampleTwin(state, id, q); if (!tw) exS = 0; else if (exS === 2 && (splitSol(tw.sol) || [tw.sol]).length < 2) exS = 1; }
+          if (exS) { const tw = Engine.exampleTwin(state, id, q); if (!tw) exS = 0; else if (exS === 2 && !Engine.exampleCut(tw)) exS = 1; }
           if (exS) { p1 = p1 + (1 - p1) * (exS === 1 ? BX : 0.7 * BX); const t = exS === 1 ? SEC.ex1 : SEC.ex2; secs += t; R.exSec += t; R["ex" + exS]++; exN++; }
           if (p1 > 0.93 && S.skips < 3 && rnd() < pr.easy && d < 4) {
             S.skips++; secs += SEC.easy; const r = Engine.tooEasy(state, id, d, kind);
@@ -176,7 +176,7 @@
         pAvg: R.q ? R.pSum / R.q : 0, lvAvg: R.q ? R.lvSum / R.q : 0, frustr: R.frustr, decour: R.decour, maxDecourRun: R.maxDecourRun, endFail: R.endFail, startFail: R.startFail,
         abandons: R.abandons, low: R.low, prev: R.prev, fixed: R.fixed, carnetFin: carnet.size, redo: R.redo, lessons: R.lessons, old: R.old, eased: R.eased, remed: R.remed, eloNeg: R.eloNeg, placeElo: R.placeElo, place1st: R.place1st || 0, placeOk: R.placeOk, placeQ: R.placeQ, placeSec: R.placeSec,
         secAvg: R.secs.length ? R.secs.reduce((a, b) => a + b, 0) / R.secs.length : 0, secMax: Math.max(0, ...R.secs), prim: R.prim, primOk: R.primOk, primSess: R.primSess, streak: state.streak.best || 0, ex1: R.ex1, ex2: R.ex2, exSec: R.exSec, exOk: R.exOk, err: R.err.slice(0, 3), mk: Object.values(MK) };
-    } finally { if (EXM0 !== undefined) Engine.EX_MAX = EXM0; Engine.oldNeed = E0.oldNeed; Engine.updateElo = E0.updateElo; Engine.isRecent = E0.isRecent; if (E0.prevPenalty) Engine.prevPenalty = E0.prevPenalty; }
+    } finally { if (EXM0 !== undefined) Engine.EX_MAX = EXM0; Engine.EX_STRUG = EXS0; Engine.oldNeed = E0.oldNeed; Engine.updateElo = E0.updateElo; Engine.isRecent = E0.isRecent; if (E0.prevPenalty) Engine.prevPenalty = E0.prevPenalty; }
   }
   /* moyenne sur les graines */
   function avg(cl, pname, o, seeds) {

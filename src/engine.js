@@ -1624,11 +1624,12 @@ const Engine = {
      Jamais : automatismes, problèmes (niveau 4, en parties), Me tester, évaluation, problème de la semaine, « Refaire ».
      Juste après la leçon de la notion, ou sur la question rejouée après une correction : la leçon (la correction) tient
      lieu d'exemple, la question suit seule. o : { kind, fmt, weekly, ctest, prep, redo, lessonShown, replay }. */
+  EX_STRUG: false, /* vrai : exemples automatiques pour la seule grande difficulté (struggling), pas « sous sa classe » (essai 30.11) */
   EX_MAX: 2, /* au plus 2 exemples automatiques par séance (o.shown : déjà vus dans la séance ; essai 30.11, voir rapport) */
   exampleStep(state, id, q, o = {}) {
     const s = state && state.notions && state.notions[id];
     if (!s || !q || q.parts || !(q.d >= 1 && q.d < 4) || !q.sol || o.kind === "drill" || o.fmt === "auto" || o.weekly || o.ctest || o.prep || o.redo) return 0;
-    if (o.lessonShown === id || o.replay || (o.shown || 0) >= this.EX_MAX || !this.weak4(state)) return 0;
+    if (o.lessonShown === id || o.replay || (o.shown || 0) >= this.EX_MAX || !(this.EX_STRUG ? this.struggling(state) : this.weak4(state))) return 0;
     if (s.ex === 1 || s.ex === 2) return s.ex;
     if (s.ex === undefined && (!s.seen || (s.fails || 0) >= 1)) return 1; /* nouvelle (jamais travaillée), ou ratée la dernière fois */
     return 0;
@@ -1643,6 +1644,20 @@ const Engine = {
     else if (step === 2) s.ex = ok1 ? 3 : 1;
     else if ((o.lessonShown === id || o.replay) && this.weak4(state) && (s.ex === undefined || s.ex < 3)) s.ex = ok1 ? 2 : 1;
     else if (!ok1 && this.weak4(state) && o.kind !== "drill" && o.fmt !== "auto" && !o.ctest && !o.prep && !o.weekly) s.ex = s.ex === 3 ? 2 : s.ex || 1;
+  },
+  /* Palier 2 (exemple à finir) : nombre d'étapes montrées = celles AVANT la première étape où la réponse apparaît (sinon
+     l'exemple « à finir » serait déjà fini : corrigés du type « …, donc x = −4. ») ; 0 si la réponse n'est pas un nombre
+     repérable (expression, couple, fraction écrite en \frac) ou apparaît dès la 1re étape : on montre alors l'exemple résolu. */
+  exampleCut(t) {
+    const st = t && t.sol ? splitSol(t.sol) || [t.sol] : [], sp = t && t.spec;
+    if (st.length < 2 || !sp) return 0;
+    const vals = sp.kind === "value" ? [sp.value] : sp.kind === "set" && Array.isArray(sp.values) ? sp.values : [];
+    if (!vals.length || !vals.every((v) => typeof v === "number" && isFinite(v))) return 0;
+    const fmt = (v) => (sp.round ? (+v).toFixed(Math.max(0, Math.round(-Math.log10(sp.round)))) : String(+(+v).toPrecision(12))).replace(".", ",");
+    const norm = (x) => String(x).replace(/<[^>]+>/g, " ").replace(/\\text\{'\}|'|\\[,;! ]/g, "").replace(/\{,\}/g, ",").replace(/−/g, "-").replace(/\s+/g, "");
+    const has = (txt, v) => new RegExp("(^|[^\\d,])" + fmt(v).replace(/[-,.]/g, "\\$&") + "(?!\\d|,\\d)").test(norm(txt));
+    const k = st.findIndex((x) => vals.some((v) => has(x, v)));
+    return k >= 1 ? k : 0;
   },
   /* Exemple jumeau : même notion, même niveau, autres nombres (même contexte ou même forme si possible), corrigé
      présent ; jamais la même réponse que la question. null si la notion n'en donne pas. */

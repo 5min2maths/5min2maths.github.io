@@ -2386,7 +2386,7 @@ function nextQuestion(redo) {
   const exCtx = { kind, fmt: session.fmt, weekly: !!session.weekly, ctest: !!session.ctest, prep: !!session.prep, redo: !!redo, shown: session.exN || 0, lessonShown: session.lessonShown, replay: !redo && session.replayAt === session.i && !!session.replayQ };
   let exStep = Engine.exampleStep(state, id, q, exCtx);
   const twin = exStep ? Engine.exampleTwin(state, id, q) : null;
-  if (!twin) exStep = 0; else if (exStep === 2 && exSteps(twin).length < 2) exStep = 1;
+  if (!twin) exStep = 0; else if (exStep === 2 && !Engine.exampleCut(twin)) exStep = 1; /* réponse non repérable dans les étapes : exemple résolu */
   if (!exCtx.weekly && !exCtx.ctest && !exCtx.prep && !q.parts && q.sol) qOpt.example = () => Engine.exampleTwin(state, id, q);
   const od = qOpt.onDone;
   qOpt.onDone = (res) => { const r = od(res); Engine.exampleResult(state, id, exStep, !!(res.solved && res.tries === 1), exCtx); save(); return r; };
@@ -2972,15 +2972,15 @@ function exampleCard(t, upto) {
   return `<div class="qtext ex-q">${boldData(t.q)}</div>${t.fig ? `<div class="figwrap">${t.fig}</div>` : ""}
     <div class="stack ex-steps">${st.slice(0, n).map((x, k) => `<div class="gstep">${st.length > 1 ? `<span class="small muted">Étape ${k + 1} sur ${st.length}</span>` : ""}<div class="sol">${x}</div></div>`).join("")}</div>`;
 }
-/* Écran d'exemple avant la question : palier 1 = tout résolu, « J'ai compris → à moi » ; palier 2 = toutes les étapes
-   sauf la dernière, que l'élève donne (réponse de l'exemple), puis « À moi ». Une seule tentative : c'est un exemple. */
+/* Écran d'exemple avant la question : palier 1 = tout résolu, « J'ai compris → à moi » ; palier 2 = les étapes qui
+   précèdent la réponse (Engine.exampleCut), l'élève donne la réponse de l'exemple, puis « À moi ». Une seule tentative. */
 function screenExample(t, step, eyebrow, go) {
-  const st = exSteps(t), two = step === 2 && st.length >= 2;
+  const st = exSteps(t), cut = step === 2 ? Engine.exampleCut(t) : 0, two = cut > 0;
   h(`<div class="spread">${brand}</div>${sessStopHtml("stop")}<div class="eyebrow">${eyebrow}</div>
   <div class="card pop ex-card"><div class="ex-head">📖 <b>${two ? "Un exemple à finir" : "Un exemple résolu"}</b></div>
-  <p class="small muted ex-lead">${two ? "Les premières étapes sont faites : la dernière est pour toi." : "Lis-le étape par étape : ensuite, c'est ton tour."}</p>
-  ${exampleCard(t, two ? st.length - 1 : st.length)}
-  ${two ? `<div class="gstep ex-fin"><span class="small muted">Étape ${st.length} sur ${st.length} : à toi</span><div class="answer gans"><input class="ans gin" id="exans" inputmode="${window.matchMedia("(pointer: fine)").matches ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Réponse de l'exemple…" aria-label="Réponse de l'exemple"><div class="preview gprev" id="exprev"></div>${keypadHtml(t.spec.kind === "value" && !t.spec.sci ? { ...t.spec, final: true } : t.spec).replace(' id="kp"', "")}</div><div class="gfb" id="exfb"></div></div>` : ""}</div>
+  <p class="small muted ex-lead">${two ? "Le début est fait : à toi de trouver la réponse." : "Lis-le étape par étape : ensuite, c'est ton tour."}</p>
+  ${exampleCard(t, two ? cut : st.length)}
+  ${two ? `<div class="gstep ex-fin"><span class="small muted">Étape ${cut + 1} sur ${st.length} : à toi, trouve la réponse</span><div class="answer gans"><input class="ans gin" id="exans" inputmode="${window.matchMedia("(pointer: fine)").matches ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Réponse de l'exemple…" aria-label="Réponse de l'exemple"><div class="preview gprev" id="exprev"></div>${keypadHtml(t.spec.kind === "value" && !t.spec.sci ? { ...t.spec, final: true } : t.spec).replace(' id="kp"', "")}</div><div class="gfb" id="exfb"></div></div>` : ""}</div>
   ${qbarHtml(two ? '<button class="btn-sec" id="exidk">Je ne sais pas</button>' : "", two ? '<button class="btn-primary" id="exok">Vérifier</button>' : '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>')}`);
   const stop = document.getElementById("stop"); if (stop) stop.onclick = sessStop;
   const bindGo = () => { const b = document.getElementById("exgo"); const t0 = performance.now(); b.onclick = (e) => { if (e && e.isTrusted && performance.now() - t0 < 400) return; go(); }; b.focus({ preventScroll: true }); };
@@ -2992,7 +2992,7 @@ function screenExample(t, step, eyebrow, go) {
   const fin = (r) => {
     if (done) return; done = true; inp.disabled = true;
     const kp = card.querySelector(".keypad"); if (kp) kp.remove(); prev.remove();
-    fbk.innerHTML = `<div class="${r === "ok" ? "gok-msg" : "gno-msg"}">${r === "ok" ? "✓ Oui, c'est ça." : r === "idk" ? "Voici la dernière étape :" : "Pas tout à fait. Voici la dernière étape :"}</div><div class="sol">${st[st.length - 1]}</div>`;
+    fbk.innerHTML = `<div class="${r === "ok" ? "gok-msg" : "gno-msg"}">${r === "ok" ? "✓ Oui, c'est ça." : r === "idk" ? "Voici la fin :" : "Pas tout à fait. Voici la fin :"}</div>${st.slice(cut).map((x) => `<div class="sol">${x}</div>`).join("")}`;
     typeset(fbk); if (r === "ok") buzz(true);
     qbarSet("", '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>'); bindGo();
     fbInView(fbk);

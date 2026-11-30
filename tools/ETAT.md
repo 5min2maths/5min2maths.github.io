@@ -111,7 +111,14 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 4 ter. Ouverture 11LS (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
 4 bis. [non reproduit le 30.11, 11 passages] /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
 5. Non fusionné, à valider : mine « Creuser encore » (`agent/app3`, captures `…/wt/app3/tests/_shots/app/mine/voir_mine.html`).
-6. `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11) ; puis « prêt pour le test » 10e et 9e ;
+6. **[FAIT 30.11, branche `agent/contenu`, non fusionné]** `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11).
+   Rapport `archive/contenu_exemples_30-11.md`, planche `5min2maths-presentation/controle/exemples_resolus/index.html`,
+   test `parcours#section=exemples30`. Simulation (20 graines) : +35 s par question concernée ; très faibles 1er essai
+   +4 à +9 pts, séances sans réussite −3 à −15 pts — **gain entièrement dû à l'effet supposé** (sans lui : seule la durée).
+   **À décider** : (a) automatique pour `struggling` seul plutôt que `weak4` (recommandé : les moyens paient +22–28 s/séance
+   pour rien ; `Engine.EX_STRUG = true`) ; (b) plafond 2 ou 1 exemple auto par séance ; (c) réussite après « Voir un
+   exemple » comptée normalement ? ; (d) palier 2 via `q.guide` (aujourd'hui possible pour 29–37 % des questions).
+   Puis : « prêt pour le test » 10e et 9e ; « prêt pour le test » 10e et 9e ;
    autres notions 11e « une technique par niveau » chapitre par chapitre avant chaque test de la 11LS ;
    Jour J = plan d'études pour la 1re Collège.
 
