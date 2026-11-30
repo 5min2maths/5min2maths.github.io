@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../src/style.css"><body style="width:360px"><main id="app"></main><pre id="log" hidden></pre>
+<script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script src="lot.js"></script>
+<script>
+/* Visualisations animées (30.11, src/visu.js) : débit → intégrale, rotation → cylindre / cône.
+   L'aire du trapèze (points du dessin, en unités du repère) = V(t) affiché ; volume du cylindre = π r² h ; somme des
+   disques ; affichage en tête des leçons actives integrale / primitives / volrev ; lien …/#v-debit ; rien ne dépasse à 360 px ;
+   l'animation (▶) fait avancer le temps. */
+Lot.section("visu", { html: `<main id="app"></main><pre id="log" hidden></pre>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box" }, function () {
+const log=[];window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
+const ok=(c,m)=>{if(!c)log.push("ÉCHEC "+m);};
+const num=(s)=>+String(s).replace(/\s|'/g,"").replace(",",".").replace("−","-");
+const aire=(pts)=>{const p=pts.trim().split(/\s+/).map((u)=>u.split(",").map(Number));let s=0;for(let i=0;i<p.length;i++){const [x1,y1]=p[i],[x2,y2]=p[(i+1)%p.length];s+=x1*y2-x2*y1;}return Math.abs(s)/2;};
+const dans360=(nom)=>{const W=Math.max(0,...[...document.getElementById("app").querySelectorAll("*")].map((e)=>e.getBoundingClientRect().right));if(W>361){const big=[...document.body.querySelectorAll("*")].filter((e)=>e.getBoundingClientRect().right>361).slice(0,4).map((e)=>e.tagName+"."+(e.className.baseVal??e.className)+"#"+e.id+":"+Math.round(e.getBoundingClientRect().right));ok(0,nom+" : la page déborde ("+W+" px) "+big.join(" "));}
+  document.querySelectorAll("#app svg, #app .vz-ctl, #app .vz-out, #app .seg").forEach((e)=>{const r=e.getBoundingClientRect();ok(r.right<=361&&r.left>=-1,nom+" : "+e.className.baseVal+e.className+" sort de l'écran ("+Math.round(r.left)+"–"+Math.round(r.right)+")");});};
+// 1. Débit : trapèze = V(t)
+const app=document.getElementById("app");const box=document.createElement("div");app.appendChild(box);
+const D=VISU.debit(box);
+for(const t of [0,1,2.5,4,5.3,8]){D.set(t);const pg=box.querySelector(".vz-trap"),A=pg?aire(pg.dataset.pts):0,V=D.V(t);
+  ok(Math.abs(A-V)<1e-9,"débit t="+t+" : aire du trapèze "+A+" ≠ V(t) "+V);
+  const v=num(box.querySelector(".vz-v").textContent);ok(Math.abs(v-V)<0.006,"débit t="+t+" : V affiché "+v+" ≠ "+V);
+  ok(Math.abs(V-(D.d(0)+D.d(t))/2*t)<1e-9,"débit t="+t+" : formule du trapèze");}
+ok(/primitive/.test(box.querySelector(".vz-out").textContent),"débit t=8 : message primitive absent");
+// 2. Rotation : cylindre π r² h, cône le tiers, disques
+box.innerHTML="";const R=VISU.revol(box);
+for(const a of [0,180,360]){R.set(a);ok(R.st.a===a,"revol angle "+a);ok(box.querySelectorAll("svg .vz-profil").length===1,"revol "+a+" : profil absent");}
+ok(/un tour complet : un cylindre/.test(box.querySelector(".vz-out").textContent),"revol 360 : cylindre non annoncé");
+const o1=box.querySelector(".vz-out").textContent;ok(o1.includes("16π"),"cylindre : 16π attendu");
+ok(o1.includes(String(+(Math.PI*2*2*4).toFixed(2)).replace(".",",")),"cylindre : π r² h ≈ 50,27 absent");
+const ck=box.querySelector(".vz-disks");ck.checked=true;ck.dispatchEvent(new Event("change"));
+ok(Math.abs(R.st.somme-16)<1e-9,"cylindre : somme des disques "+R.st.somme+" ≠ 16");
+R.mode("cone");ok(Math.abs(R.st.somme-5.25)<1e-9,"cône, 4 disques : somme "+R.st.somme+" ≠ 5,25");
+box.querySelector('.vz-nd button[data-n="1"]').click();box.querySelector('.vz-nd button[data-n="1"]').click();
+ok(R.st.n===16&&Math.abs(R.st.somme-16/3)<0.03,"cône, 16 disques : somme "+R.st.somme+" loin de 16/3");
+ok(box.querySelector(".vz-out").textContent.includes("16π/3"),"cône : 16π/3 absent");
+// 3. Dans les leçons actives et par lien, à 360 px
+for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
+  ok(vz&&vz.__visu&&vz.__visu.kind===k,id+" : visualisation "+k+" absente");ok(/Visualise/.test(document.querySelector(".vz-step .act-h").textContent),id+" : titre « Visualise »");
+  ok(document.querySelector(".vz-step").compareDocumentPosition(document.getElementById("pc"))&Node.DOCUMENT_POSITION_FOLLOWING,id+" : la visualisation doit venir avant « Devine »");
+  dans360(id);if(k==="revol"){vz.__visu.mode("cone");const c=vz.querySelector(".vz-disks");c.checked=true;c.dispatchEvent(new Event("change"));dans360(id+" cône disques");}}
+screenLesson("lnexp",()=>{});ok(!document.getElementById("vz"),"lnexp : pas de visualisation attendue");
+for(const k of ["debit","revol"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+// 4. Animation : ▶ fait avancer le temps
+history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
+ok(pl,"bouton ▶ absent");if(pl)pl.click();
+return new Promise((res)=>setTimeout(()=>{ok(vz.__visu.st.t>0,"animation : le temps n'avance pas ("+vz.__visu.st.t+")");
+  const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
+  pre.textContent=(log.length?log.join("\n"):"ok visu : trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, 3 leçons + 2 liens à 360 px, animation");res();},1500));
+});
+/* Aperçu à 360 px pour les captures : visu.html#section=visu_vue&id=debit&v=4 (v = t ou angle ; m=cone ; d=1 disques) */
+Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {
+  const k=Lot.param("id")||"debit",pm=Lot.param("m"),pd=Lot.param("d"),pv=Lot.param("v");history.replaceState(null,"","#v-"+k);showCode();const c=document.getElementById("vz").__visu;
+  if(pm)c.mode(pm);if(pd){const x=document.querySelector(".vz-disks");x.checked=true;x.dispatchEvent(new Event("change"));}
+  if(pv!==null)c.set(+pv);
+});
+Lot.lance();
+</script>
