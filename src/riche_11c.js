@@ -1666,7 +1666,7 @@ function screenEvacomResult() {
   const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
     return Object.assign(QvR(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
       { ctx: o.ctx, fig: o.fig, shownOk: true, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
-  const tab = (head, rows) => M("\\begin{array}{l|" + "c".repeat(head.length - 1) + "} " + head.map((h) => (h ? "\\text{" + h + "}" : "")).join(" & ") + " \\\\ \\hline " + rows.map((r, i) => (i === rows.length - 1 && r[0] === "Total" ? "\\hline " : "") + r.map((c, j) => (j === 0 ? "\\text{" + c + "}" : typeof c === "number" ? String(c) : c)).join(" & ")).join(" \\\\ ") + " \\end{array}");
+  const tab = (head, rows) => '<table class="mtab" style="font-size:.9em;margin:.4em auto">' + "<tr>" + head.map((h) => (String(h).length <= 7 ? "<th style=\"white-space:nowrap;padding:.25em .35em\">" : "<th style=\"padding:.25em .35em\">") + h + "</th>").join("") + "</tr>" + rows.map((r) => "<tr>" + r.map((c, j) => (j === 0 ? "<th style=\"padding:.25em .35em\">" + c + "</th>" : "<td style=\"padding:.25em .35em\">" + (c === "\\ldots" ? "…" : c) + "</td>")).join("") + "</tr>").join("") + "</table>"; /* tableau HTML (le tableau MathJax débordait à 360 px) */
 
   // ---------- figures (construites à partir des valeurs, jamais la réponse) ----------
   const T = (x, y, s, o = "") => '<text x="' + x + '" y="' + y + '" class="f-txt" text-anchor="middle" font-size="13"' + o + ">" + s + "</text>";
@@ -1679,8 +1679,8 @@ function screenEvacomResult() {
     return '<svg viewBox="0 0 ' + (x0 + 7 * c + 6) + " " + (y0 + 7 * c + 6) + '" role="img" aria-label="tableau des issues de deux dés" class="fig" style="max-width:240px">' + g + "</svg>"; };
   /* diagramme de Venn : deux ensembles nommés dans l'univers (effectif total), régions vides */
   const venn = (a, b, tot) => '<svg viewBox="0 0 300 172" role="img" aria-label="diagramme de deux ensembles" class="fig" style="max-width:300px">'
-    + '<rect x="6" y="6" width="288" height="160" rx="6" class="f-line"/><circle cx="120" cy="96" r="56" class="f-line"/><circle cx="180" cy="96" r="56" class="f-line"/>'
-    + '<text x="14" y="24" class="f-txt" font-size="13">' + tot + "</text>" + T(88, 52, a, ' font-weight="700"') + T(212, 52, b, ' font-weight="700"') + "</svg>";
+    + '<rect x="6" y="6" width="288" height="160" rx="6" class="f-line"/><circle cx="122" cy="104" r="52" class="f-line"/><circle cx="178" cy="104" r="52" class="f-line"/>'
+    + '<text x="14" y="25" class="f-txt" font-size="12">' + tot + "</text>" + T(70, 50, a, ' font-weight="700"') + T(230, 50, b, ' font-weight="700"') + "</svg>";
   /* arbre de deux tirages : issues seules (lettres), pas de probabilités */
   const arbre = (L, cap) => { const n = L.length, H = 26 * n * n + 24, step = (H - 24) / (n * n); let g = "";
     const y0 = (H - 18) / 2;
@@ -1787,13 +1787,13 @@ function screenEvacomResult() {
   const tableData = () => { const a = 5 * R.int(4, 16), b = 5 * R.int(4, 16), c = 5 * R.int(4, 16), d = 5 * R.int(4, 16); return { a, b, c, d, r1: a + b, r2: c + d, c1: a + c, c2: b + d, N: a + b + c + d }; };
   const tabFull = (C, T) => tab(["", C[2], C[3], "Total"], [[C[0], T.a, T.b, T.r1], [C[1], T.c, T.d, T.r2], ["Total", T.c1, T.c2, T.N]]);
   const tableauEt = () => { const C = TCTX(), T = tableData(), k = pk(["a", "b", "c", "d"]), lab = { a: [C[5], C[7]], b: [C[5], C[8]], c: [C[6], C[7]], d: [C[6], C[8]] }[k];
-    return Qf("Le tableau donne la répartition des " + C[4] + " :<br>" + tabFull(C, T) + "<br>On choisit une personne au hasard. Quelle est la probabilité que ce soit " + lab[0] + " " + lab[1] + " (les deux à la fois) ?" + FA, T[k], T.N,
+    return Qf("Le tableau donne la répartition des " + C[4] + " :" + tabFull(C, T) + "On choisit une personne au hasard. Quelle est la probabilité que ce soit " + lab[0] + " " + lab[1] + " (les deux à la fois) ?" + FA, T[k], T.N,
       "Cas favorables : la case « " + lab[0] + ", " + lab[1] + " » : " + M(T[k]) + " ; cas possibles : " + M(T.N) + ". " + M("P = " + FS(T[k], T.N)) + ".",
       { ctx: "tableau-et", guide: [GS("Nombre de personnes qui sont à la fois " + lab[0] + " et " + lab[1] + " ?", T[k], M(T[k]) + " (case du tableau)."), GF("Probabilité" + FA + " ?", T[k], T.N)],
         traps: [TR(T[k] / (k < "c" ? T.r1 : T.r2), "On choisit parmi TOUTES les personnes (" + T.N + "), pas seulement une ligne."), TR((k < "c" ? T.r1 : T.r2) / T.N, "« ET » : il faut les deux conditions à la fois, c'est une seule case.")] }); };
   const tableauOu = () => { const C = TCTX(), T = tableData(), [ri, ci] = [pk([0, 1]), pk([0, 1])], R1 = ri ? T.r2 : T.r1, C1 = ci ? T.c2 : T.c1, I = [[T.a, T.b], [T.c, T.d]][ri][ci], U = R1 + C1 - I;
     const l1 = C[5 + ri], l2 = C[7 + ci];
-    return Qf("Le tableau donne la répartition des " + C[4] + " :<br>" + tabFull(C, T) + "<br>On choisit une personne au hasard. Quelle est la probabilité que ce soit " + l1 + " OU une personne " + l2 + " (ou les deux) ?" + FA, U, T.N,
+    return Qf("Le tableau donne la répartition des " + C[4] + " :" + tabFull(C, T) + "On choisit une personne au hasard. Quelle est la probabilité que ce soit " + l1 + " OU une personne " + l2 + " (ou les deux) ?" + FA, U, T.N,
       M(R1 + " + " + C1 + " - " + I + " = " + U) + " personnes (la case commune est comptée une seule fois) ; " + M("P = " + FS(U, T.N)) + ". Avec la formule : " + M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B)") + ".",
       { ctx: "tableau-ou", guide: [GS("Total de la ligne « " + C[ri] + " » ?", R1, M(R1) + "."), GS("Total de la colonne « " + C[2 + ci] + " » ?", C1, M(C1) + "."), GS("Personnes comptées deux fois (case commune) ?", I, M(I) + "."), GF("Probabilité" + FA + " ?", U, T.N)],
         traps: [TR((R1 + C1) / T.N, "La case commune est comptée deux fois : retire-la une fois."), TR(I / T.N, "Ça, c'est « ET » (les deux à la fois) ; « OU » en compte plus.")] }); };
@@ -1840,8 +1840,8 @@ function screenEvacomResult() {
       if (![J, Mm, F0, FJ, FM].every(Number.isInteger) || FS0 <= 0 || FS0 >= S || FJ >= J || FM >= Mm) continue;
       const k = pk(["SF", "MuF", "HsS"]), HS = S - FS0, MuF = Mm + F0 - FM;
       const ask = { SF: ["d'une femme de 50 ans ou plus", FS0, N], MuF: ["d'une personne de 25 à 49 ans OU d'une femme", MuF, N], HsS: ["d'un homme, sachant que c'est une personne de 50 ans ou plus", HS, S] }[k];
-      const q = "Une entreprise compte " + M(N) + " salariés : " + M(J) + " ont de 15 à 24 ans, " + M(pM) + " % ont de 25 à 49 ans, et les autres 50 ans ou plus. " + M(F0) + " salariés sont des femmes ; " + M(fJ) + " % des femmes ont de 15 à 24 ans et " + M(fM) + " % des femmes ont de 25 à 49 ans.<br>"
-        + tab(["", "15–24", "25–49", "50 et +", "Total"], [["Femmes", "\\ldots", "\\ldots", "\\ldots", F0], ["Hommes", "\\ldots", "\\ldots", "\\ldots", "\\ldots"], ["Total", J, "\\ldots", "\\ldots", N]])
+      const q = "Une entreprise compte " + M(N) + " salariés : " + M(J) + " ont de 15 à 24 ans, " + M(pM) + " % ont de 25 à 49 ans, et les autres 50 ans ou plus. " + M(F0) + " salariés sont des femmes ; " + M(fJ) + " % des femmes ont de 15 à 24 ans et " + M(fM) + " % des femmes ont de 25 à 49 ans."
+        + tab(["âge", "15–24", "25–49", "50 +", "Total"], [["Femmes", "\\ldots", "\\ldots", "\\ldots", F0], ["Hommes", "\\ldots", "\\ldots", "\\ldots", "\\ldots"], ["Total", J, "\\ldots", "\\ldots", N]])
         + "<br>" + (k === "HsS" ? "On choisit la fiche d'un salarié de 50 ans ou plus. Quelle est la probabilité que ce soit celle d'un homme ?" : "On choisit la fiche d'un salarié au hasard. Quelle est la probabilité que ce soit celle " + ask[0] + " ?") + FA;
       const g = { SF: [GS("Femmes de 15–24 ans (" + fJ + " % de " + F0 + ") ?", FJ, M(FJ) + "."), GS("Femmes de 25–49 ans (" + fM + " % de " + F0 + ") ?", FM, M(FM) + "."), GS("Femmes de 50 ans ou plus ?", FS0, M(F0 + " - " + FJ + " - " + FM + " = " + FS0) + ".")],
         MuF: [GS("Salariés de 25–49 ans (" + pM + " % de " + N + ") ?", Mm, M(Mm) + "."), GS("Femmes de 25–49 ans (" + fM + " % de " + F0 + ") ?", FM, M(FM) + "."), GS("25–49 ans ou femme (sans compter deux fois) ?", MuF, M(Mm + " + " + F0 + " - " + FM + " = " + MuF) + ".")],
