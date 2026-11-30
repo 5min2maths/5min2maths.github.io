@@ -382,15 +382,15 @@ function ftCap(all) {
   all.forEach(take);
   return all.filter((r) => pick.includes(r));
 }
-const ftMin = (n) => Math.max(1, Math.round((n * FT_SEC) / 60));
+/* 30.11 soir : plus de durée affichée (ftMin retiré ; FT_SEC gardé pour mémoire) */
 function screenFull() {
   if (!Engine.prepActive(state)) return screenHome();
-  const F = ftState(), n = F.rows.length, left = n - F.i;
+  const F = ftState(), n = F.rows.length;
   if (F.done && F.i >= n) return ftGrid();
   h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet ${state.prep.ids.length > 1 ? "de l'évaluation" : "de la notion"}</h2>
-  <div class="card stack"><p>${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation. Environ <b>${ftMin(n)} min</b>.</p>
+  <div class="card stack"><p>${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
   <p class="small muted">Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras à la question où tu t'es arrêté·e. À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
-  ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b> (encore ≈ ${ftMin(left)} min).</p>` : ""}</div>
+  ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b>.</p>` : ""}</div>
   <button class="btn-primary btn-big" id="ftgo">${F.i > 0 ? "Reprendre (question " + (F.i + 1) + " sur " + n + ")" : "Commencer"}</button>
   ${F.i > 0 ? '<button class="btn-ghost" id="ftnew">Recommencer depuis le début</button>' : ""}
   <button class="btn-ghost" id="back">Retour</button>`);
