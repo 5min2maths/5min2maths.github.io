@@ -96,26 +96,8 @@ FR: {
 "3e.EG.07": { simil: ["hom-k", "hom-image", "hom-OA", "hom-longueur", "hom-centre", "hom-neg", "hom-kneg", "hom-aire", "homothetie", "hom-trouve-centre"] },
 },
 
-CO: {
 
-"31-FG1": { angtri: ["quadrilatere", "isocele", "triangle", "sommet", "parallelogramme", "exterieur", "proportion", "trois-egaux", "trapeze", "ecarts"] },
-"31-FG2": { angtri: ["polygone", "nb-cotes"] },
-"31-SO2": { volcone: ["sphere-boule", "revol-diametre", "revolution", "section-forme", "generatrice", "section-rayon", "rayon-depuis-g", "coupe-axiale", "section-distance"] },
-"34-CG9": { volcone: ["boule", "cone", "pyr", "demiboule", "erreur", "cornet", "pyrrect", "pyrcube", "boule3", "sphere", "conegen", "cyl", "cube"] },
-"31-TR3": { simil: ["hom-k", "hom-kneg", "hom-trouve-centre", "hom-OA"] },
-"31-TR8": { simil: ["hom-image", "hom-centre", "hom-neg", "hom-longueur", "homothetie", "hom-aire"] },
-"34-CG13": { simil: ["carte", "cote", "rapport", "erreur", "perimetre", "kdepuisaire", "aire", "maquette", "aire-perimetre"] },
-"32-NB8": { rac: ["encadrer"] },
-"32-CA9": { rac: ["carre-parfait", "carrelage", "jardin", "racine-fraction", "terrain", "racine-decimal", "erreur", "perimetre-tapis", "perimetre-champ", "perimetre-salle"] },
-"33-FO1": { fctlec: ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"] },
-"33-FO2": { fctlec: ["lire-max", "duree-hausse", "lire-image", "difference", "taux-moyen", "coef-graphe"] },
-"33-FO4": { affine: ["antecedent", "parallele", "f-sup-g-droites", "temperature", "forfaits"] },
-"33-FO5": { affine: ["expression", "expression-lue", "graphe", "pente-fraction", "expression-fraction"] },
-"33-EQ3": { probeq: [] },
-"34-CG6": { vol: ["pave"] },
-"34-CG7": { vol: ["aquarium", "trapeze", "bac", "prisme"] },
-"34-CG8": { vol: ["tuyau", "airecyl", "cylindre", "canette", "verre", "conserve"] },
-},
+CO: {},
 };
 (function () {
 const D = { MATU: typeof REF_MATU !== "undefined" ? REF_MATU : null, FR: typeof REF_FR !== "undefined" ? REF_FR : null, CO: typeof REF_CO !== "undefined" ? REF_CO : null };
@@ -126,11 +108,6 @@ R.f = R.f || {};
 for (const code in REF_FORMES[k]) R.f[code] = Object.assign({}, R.f[code] || {}, REF_FORMES[k][code]);
 }
 
-
-if (D.CO && D.CO.q && D.CO.q["31-FG2"] && !D.CO.q["31-FG2"].includes("angtri@3")) D.CO.q["31-FG2"].push("angtri@3");
-
-
-if (D.CO && D.CO.q && !(D.CO.q["33-LI10"] || []).length) D.CO.q["33-LI10"] = ["demoalg"];
 })();
 
 
@@ -1696,7 +1673,7 @@ volmp: [
 const r = ri(2, 5), H = ri(6, 14), hc = ri(2, 5), Vcyl = Math.PI * r * r * H, Vcone = (Math.PI * r * r * hc) / 3, Vb = (2 / 3) * Math.PI * r ** 3;
 let V1; do { V1 = 10 * ri(Math.ceil(0.03 * Vcyl), Math.floor(0.09 * Vcyl)); } while (V1 % (r * r) === 0);
 const lvl = V1 / (Math.PI * r * r);
-return P("Un silo est formé d'un cylindre de rayon " + M(r + " \\text{ m}") + " et de hauteur " + M(H + " \\text{ m}") + ", surmonté d'un cône de même rayon et de hauteur " + M(hc + " \\text{ m}") + ".",
+return P("Un silo est formé d'un cylindre de rayon " + M(r + " \\text{ m}") + " et de hauteur " + M(H + " \\text{ m}") + ", surmonté d'un toit en forme de cône de même rayon et de hauteur " + M(hc + " \\text{ m}") + "." ,
 [["a) Volume total (m³, au dixième)", Vcyl + Vcone, 0.1], ["b) On y verse " + M(V1 + " \\text{ m}^3") + " de grain. Hauteur du grain (m, au centième)", lvl, 0.01], ["c) On remplace le cône par une demi-boule de même rayon. Gain de volume (m³, au dixième, négatif si perte)", Vb - Vcone, 0.1]],
 ["Cylindre : πr²h ; cône : πr²h ÷ 3 ; boule : 4πr³ ÷ 3.",
 "b) " + V1 + " m³ tiennent dans le cylindre : " + V1 + " = π · " + r + "² · h, isole h. c) Demi-boule − cône."],

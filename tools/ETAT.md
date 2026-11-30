@@ -78,7 +78,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   clavier qui bouge de 2–3 px au hasard, cause non trouvée (ni aperçu, ni police) → à creuser.
 - Présentations : slogan corrigé dans presentation.typ ; captures et PDF à refaire APRÈS fusion du logo R6.
 - volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture 11LS) → rien changé.
-- Revue des élèves Claude du 30.11 : cron de 6 h 40 manqué (PC éteint), relancée à la main.
+- Revue des élèves Claude du 30.11 (relancée à la main, cron manqué) : n° 1–6 corrigés ; restent à décider par l'enseignant :
+  n° 7 carte « statistiques anonymes » en tête de l'accueil plusieurs jours (D6 : 2 fois au plus ?), n° 8 deux rubriques « Réussies »
+  au bilan (gardé le 29.11 ; « Score » ?), sujet blanc EVACOM à partir d'avril seulement ?
 - Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
   Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). ² à remettre dans l'icône (agent relancé) ; écran d'ouverture : reste clair en thème sombre (décision du 30.11).
 

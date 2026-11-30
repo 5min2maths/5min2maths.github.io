@@ -8,12 +8,18 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "75fbbdf1d4";
+const BUILD = "9eaf1f14b3";
 const ERR_MAX = 5;
 var errMem = null;
 
 
 
+
+
+function themeGet() { try { const v = localStorage.getItem("m2m-theme"); return v === "light" || v === "dark" ? v : "auto"; } catch (e) { return "auto"; } }
+function themeApply(v = themeGet()) { try { const r = document.documentElement; if (v === "auto") delete r.dataset.theme; else r.dataset.theme = v; } catch (e) {} }
+function themeSet(v) { try { if (v === "auto") localStorage.removeItem("m2m-theme"); else localStorage.setItem("m2m-theme", v); } catch (e) {} themeApply(v); }
+themeApply();
 function statsOk() { try { return localStorage.getItem("m2m-stats") === "oui"; } catch (e) { return false; } }
 function statsAsked() { try { return !!localStorage.getItem("m2m-stats"); } catch (e) { return true; } }
 function statsSet(v) { try { localStorage.setItem("m2m-stats", v ? "oui" : "non"); } catch (e) {} }
@@ -393,7 +399,7 @@ return Engine.build("prio", 1, 7);
 function screenWelcome() {
 const q = demoQuestion(), n = NOTIONS.find((x) => x.id === q.id), fine = window.matchMedia("(pointer: fine)").matches;
 h(`${brand}
-  <div class="stack"><h1>${APP_TAGLINE_FUN_HTML}.</h1>
+  <div class="stack"><h1>${APP_TAGLINE_FUN_HTML}</h1>
   <p class="small muted app-spoken">${APP_NAME} se dit <i>${APP_SPOKEN}</i></p> <!-- 27.11 : nom dit, discret, au premier lancement -->
   <p class="muted"><b>Chaque jour, environ 5 minutes, à ton niveau.</b> Une question du jour choisie pour toi, une figure, une correction immédiate. Ton grade monte avec ton travail. Pas de compte, pas de nom : ta progression reste sur ton téléphone ; rien n'est envoyé sans ton accord, seulement des statistiques anonymes si tu dis oui (<a href="#" id="envoie-lien">ce que l'app envoie</a>).</p></div>
   <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app en 1 minute</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
@@ -709,9 +715,11 @@ if (!s.yp) s.yp = ypMigrate(s, k, d);
 const y = s.yp;
 if (y.k !== k) {
 const past = (y.past || []).filter((x) => x.k !== y.k);
-if (y.pts > 0) past.push({ k: y.k, c: y.c, p: y.pts });
+
+
+if (y.pts > 0 || y.wk) past.push(Object.assign({ k: y.k, c: y.c, p: y.pts }, y.wk ? { w: y.wk } : {}));
 const back = past.find((x) => x.k === k);
-Object.assign(y, { k, c: classTag(s.profile), pts: back ? back.p : 0, d: null, dp: 0, ds: 0, past: past.filter((x) => x !== back).slice(-12) });
+Object.assign(y, { k, c: classTag(s.profile), pts: back ? back.p : 0, wk: back ? back.w : undefined, d: null, dp: 0, ds: 0, past: past.filter((x) => x !== back).slice(-12) });
 }
 return y;
 }
@@ -911,7 +919,7 @@ prob: () => (!wp ? `<div class="card flat stack"><div class="eyebrow">⛏️ Pro
 test: () => (prep ? prepPanel(left)
 : `<div class="card stack"><div class="eyebrow">Je prépare une évaluation</div><h2>Une évaluation approche ?</h2>
         <p class="muted">Dis-moi sa date et les notions : chaque jour, l'app te fait réviser juste ce qu'il faut, jusqu'au jour J. Tu pourras aussi t'entraîner sur un sujet de préparation, avec son corrigé.</p>
-        <button class="btn-primary btn-big" id="prep">Je prépare une évaluation</button></div>`) + (typeof evacomCard === "function" ? evacomCard() : ""),
+        <button class="btn-primary btn-big" id="prep">Je prépare une évaluation</button></div>`) + (typeof evacomCard === "function" && !prep ? evacomCard() : ""),
 prog: () => `${newBadgesCard()}${carnetCard(true)}${themeMapCard()}${compsCard()}`,
 };
 
@@ -999,8 +1007,8 @@ h(`<div class="hub">${head}
 const backHome = () => { homeTab = "today"; screenHome(); };
 app.querySelectorAll(".door").forEach((b) => (b.onclick = () => {
 const d = b.dataset.door;
-if (d === "cur") return withX(() => screenCurious(typeof Curieux !== "undefined" ? Curieux.pick(state) : null, backHome, "onglet"));
-if (d === "hist") return withX(() => screenHistory(Histoire.pick(state).k, backHome));
+if (d === "cur") return withX(() => openCur(backHome, "onglet"));
+if (d === "hist") return withX(() => openHist(backHome));
 homeTab = d; screenHome();
 }));
 app.querySelectorAll(".sess-seg button").forEach((b) => (b.onclick = () => { state.homeMode = b.dataset.m; save(); screenHome(); }));
@@ -1035,8 +1043,8 @@ on("statslater", () => { UI.statsLater = day(); uiSave(); screenHome(); });
 on("recapok", () => { state.recapSeen = weekKey(); save(); screenHome(); });
 if (!state.tourDone) tourShow();
 on("wp", () => { session = { plan: [wp], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion(); });
-on("curgo", () => withX(() => screenCurious(Curieux.pick(state), () => { homeTab = "prob"; screenHome(); }, "onglet")));
-if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => screenHistory(k, () => { homeTab = "prob"; screenHome(); }));
+on("curgo", () => withX(() => openCur(() => { homeTab = "prob"; screenHome(); }, "onglet")));
+if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => openHist(() => { homeTab = "prob"; screenHome(); }, k));
 on("comps", screenComps);
 on("prep", screenPrep); on("prepedit", screenPrep);
 if (typeof screenMock === "function") on("mock", screenMock);
@@ -1144,7 +1152,7 @@ app.insertBefore(box, kids[i]); kids.slice(i, end).forEach((el) => box.appendChi
 const buzz = (ok) => { if (UI.vib && navigator.vibrate) try { navigator.vibrate(ok ? 35 : [40, 70, 40]); } catch (e) {} };
 
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (UI.installed) { UI.installed = false; uiSave(); } });
 window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); });
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1211,6 +1219,7 @@ h(`${brand}${backTop()}<h2>Réglages</h2><div class="stack">
   <div class="card flat stack"><h3>Affichage</h3>
     <span class="small muted" id="fs-l">Taille du texte</span><div class="seg" id="fs" role="group" aria-labelledby="fs-l">${A11Y_FS.map(([v, l]) => `<button aria-pressed="${A.fs === v}" data-v="${v}">${l}</button>`).join("")}</div>
     <span class="small muted" id="font-l">Police</span><div class="seg" id="font" role="group" aria-labelledby="font-l"><button aria-pressed="${!A.font}" data-v="0">Habituelle</button><button aria-pressed="${!!A.font}" data-v="1">Plus lisible</button></div>
+    <span class="small muted" id="th-l">Thème</span><div class="seg" id="themeset" role="group" aria-labelledby="th-l">${[["auto", "Comme le téléphone"], ["light", "Clair"], ["dark", "Sombre"]].map(([v, l]) => `<button aria-pressed="${themeGet() === v}" data-v="${v}">${l}</button>`).join("")}</div>
     <span class="small muted" id="hc-l">Contraste</span><div class="seg" id="hc" role="group" aria-labelledby="hc-l"><button aria-pressed="${!A.hc}" data-v="0">Normal</button><button aria-pressed="${!!A.hc}" data-v="1">Renforcé</button></div>
     <span class="small muted" id="st-l">Statistiques anonymes pour améliorer l'app</span><div class="seg" id="statsset" role="group" aria-labelledby="st-l"><button aria-pressed="${statsOk()}" data-v="1">J'aide</button><button aria-pressed="${!statsOk()}" data-v="0">Ne rien envoyer</button></div>
     <span class="small muted">Vibrer à chaque réponse (téléphone)</span><div class="seg" id="vib"><button aria-pressed="${UI.vib}" data-v="1">Oui</button><button aria-pressed="${!UI.vib}" data-v="0">Non</button></div>${ecranOpt ? `
@@ -1229,6 +1238,7 @@ app.querySelectorAll("#font button").forEach((b) => (b.onclick = () => setA("fon
 app.querySelectorAll("#hc button").forEach((b) => (b.onclick = () => setA("hc", +b.dataset.v)));
 app.querySelectorAll("#ecran button").forEach((b) => (b.onclick = () => { UI.ecran = b.dataset.v; uiSave(); ecranApply(); screenSettings(); const f = document.querySelector(`#ecran button[data-v="${b.dataset.v}"]`); if (f) f.focus(); }));
 app.querySelectorAll("#vib button").forEach((b) => (b.onclick = () => { UI.vib = b.dataset.v === "1"; uiSave(); if (UI.vib) buzz(true); screenSettings(); }));
+app.querySelectorAll("#themeset button").forEach((b) => (b.onclick = () => { themeSet(b.dataset.v); screenSettings(); }));
 app.querySelectorAll("#statsset button").forEach((b) => (b.onclick = () => { statsSet(b.dataset.v === "1"); screenSettings(); }));
 document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
 document.getElementById("legal").onclick = () => screenLegal(screenSettings);
@@ -1312,9 +1322,11 @@ document.getElementById("back").onclick = screenHome; document.getElementById("b
 function screenCompsRef() {
 const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
 const line = (r) => {
-if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp"><span title="${r.code}">${esc(r.label)}</span><span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
+
+const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}</span>`;
+if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp">${lab}<span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
 const n = Referentiel.note(state, r), t = Referentiel.plan(p, r).length;
-return `<div class="comp rcomp"><span title="${r.code}">${esc(r.label)}</span><span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
+return `<div class="comp rcomp">${lab}<span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
 };
 
 const themes = (list) => [...new Set(list.map((r) => r.theme))].map((th) => {
@@ -1357,7 +1369,7 @@ return `<div class="card pop stack bdg-new"><div class="eyebrow">${xs.length > 1
 }
 function badgesSection() {
 const got = state.badges || {}, b = Badges.bc(state), L = Badges.list(state);
-const fmt = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+const fmt = (d) => ddmm(d);
 
 return `<details class="card flat stack bdg-sec bdg-fold"><summary class="spread"><h3>🏅 Mes badges</h3><b>${Object.keys(got).length} / ${L.length}</b></summary>
   ${Object.entries(BADGE_FAM).map(([f, label]) => `<div class="eyebrow">${label}</div><div class="bdg-grid">${L.filter((x) => x.fam === f).map((x) => {
@@ -1583,7 +1595,7 @@ function screenStats(back) {
 const cle = (() => { try { return localStorage.getItem("m2m-cle") || ""; } catch (e) { return ""; } })();
 const get = (q) => fetch(VOTE_ENDPOINT + "?" + q).then((r) => r.json());
 const tile = (n, l) => `<div class="st-tile"><b>${n}</b><span class="small muted">${l}</span></div>`;
-const fr = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+const fr = (d) => ddmm(d);
 h(`${brand}<div class="eyebrow">Appareil de l'auteur</div><h2>Statistiques d'usage</h2>
   <div class="card stack" id="st1"><p class="small muted">Chargement…</p></div>
   <div class="card stack" id="st2" ${cle ? "" : "hidden"}></div><div class="card stack" id="st4" ${cle ? "" : "hidden"}></div>
@@ -1941,7 +1953,7 @@ const PREP_TASK = {
 autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
 revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
 mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
-complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (≈ 15 min pour un chapitre). Tu peux faire une pause et reprendre plus tard." },
+complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (environ 1 min par question : la durée exacte s'affiche au départ). Tu peux faire une pause et reprendre plus tard." },
 apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
 tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" , text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
 jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -2340,7 +2352,8 @@ if (!redo && !replay && !session.easeUsed && !session.weekly && !session.prep &&
 const w = redo ? 0 : res.dontKnow ? 0.4 : 1;
 res.delta = w ? Engine.updateElo(state, id, q.d, sc, w) : 0;
 
-session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo)) + (session.weekly && res.solved && !redo ? ypAdd(state, YP.weekly, "w") : 0);
+session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo));
+if (session.weekly && res.solved && !redo) { const wb = ypAdd(state, YP.weekly, "w"); session.ypg += wb; session.wkBonus = wb ? "ok" : "deja"; }
 session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1;  if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1;
 if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; }
 session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
@@ -2399,7 +2412,7 @@ const SET_KEYS = ["7", "8", "9", "-", "+", "/", "⌫", "4", "5", "6", "[", "]", 
 const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }" };
 
 const KEY_SUB = { "/": "fraction", "⌨": "clavier", "^": "puissance" };
-const KEY_NAME = { "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
+const KEY_NAME = { "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
 
 "-": "moins", "+": "plus", "(": "parenthèse ouvrante", ")": "parenthèse fermante", "[": "crochet ouvrant", "]": "crochet fermant", "<": "plus petit que", ">": "plus grand que",
 "≤": "plus petit ou égal", "≥": "plus grand ou égal", "≠": "différent de", "=": "égal", "π": "pi", "ℝ": "ensemble des réels", "ℝ \\ {|}": "réels privés de", ",": "virgule" };
@@ -2428,7 +2441,10 @@ const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 const choixKeys = (n) => [...Array(n).keys()].map((i) => String(i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
 const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
 : isCalcSpec(spec) ? CALC_KEYS.map((k) => keyBtn(k)).join("")
-: spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : keyLetters(spec).map((k) => keyBtn(k)).join(""));
+: spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => keyBtn(k)).join(""));
+
+
+function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
 const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 const keypadHtml = (spec) => { const kind = kpKind(spec); return `<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
@@ -3154,6 +3170,38 @@ return `<div class="card stack"><div class="eyebrow">🤔 Question curieuse</div
 
 
 
+
+
+
+
+function dailyList(kind) { const t = day(); if (!state.daily || state.daily.date !== t) state.daily = { date: t, cur: [], hist: [] }; return state.daily[kind] || (state.daily[kind] = []); }
+function dailyMax() { const t = day(); return 1 + ((state.history || []).some((x) => x && x.date === t && x.n > 0) ? 1 : 0); }
+function dailyLeft(kind) { return !!state && dailyList(kind).length < dailyMax(); }
+function openCur(back, from = "") {
+if (typeof Curieux === "undefined") return back();
+if (!state || dailyLeft("cur")) { const q = Curieux.pick(state); if (q && state) { dailyList("cur").push(q.key); save(); } return screenCurious(q, back, from); }
+return screenDailyDone("cur", back, from);
+}
+function openHist(back, k0) {
+if (!state || dailyLeft("hist")) { const k = k0 != null && !isNaN(k0) ? k0 : Histoire.pick(state).k; if (state) { dailyList("hist").push(k); save(); } return screenHistory(k, back); }
+return screenDailyDone("hist", back);
+}
+function screenDailyDone(kind, back, from = "") {
+const cur = kind === "cur", L = dailyList(kind), bonus = dailyMax() === 1;
+const curT = (key) => { try { const q = Curieux.build(key); return q ? q.titre || "Trésor" : ""; } catch (e) { return ""; } };
+const item = (x, i, pre) => cur ? (curT(x) ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(curT(x))}</button>` : "") : HISTOIRE[x] ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(HISTOIRE[x].titre)}</button>` : "";
+const all = cur ? (state.curSeen || []).filter((x) => !L.includes(x)).slice().reverse() : HISTOIRE.map((H, k) => k).filter((k) => (state.histSeen || []).includes(HISTOIRE[k].titre) && !L.includes(k));
+h(`${brand}${backTop("ddb0")}<div class="eyebrow">${cur ? "🔍 Trésors cachés" : "📜 Chercheurs d'or"}</div>
+  <div class="card pop stack"><h2>${cur ? "Le prochain trésor t'attend demain" : "La prochaine histoire t'attend demain"}</h2>
+  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta récolte du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
+  ${L.length ? `<div class="card stack"><b>Aujourd'hui</b><span class="small muted">Tu peux ${cur ? "le" : "la"} reprendre quand tu veux.</span>${L.map((x, i) => item(x, i, "t")).join("")}</div>` : ""}
+  ${all.length ? `<details class="card stack"><summary><b>Déjà découverts (${all.length})</b></summary><div class="stack">${all.map((x, i) => item(x, i, "a")).join("")}</div></details>` : ""}
+  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma récolte du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
+const open = (x) => (cur ? screenCurious(Curieux.build(x), back, from) : screenHistory(x, back));
+app.querySelectorAll("[data-dd]").forEach((b) => (b.onclick = () => { const v = b.dataset.dd, i = +v.slice(1); open(v[0] === "t" ? L[i] : all[i]); }));
+const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
+document.getElementById("ddb").onclick = back; const b0 = document.getElementById("ddb0"); if (b0) b0.onclick = back;
+}
 function screenCurious(q, back, from = "") {
 if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
 if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
@@ -3174,7 +3222,7 @@ h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · 
   </div>
   <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
   ${"" }
-  <button class="btn-primary btn-big" id="cnext" hidden>Un autre trésor caché</button>
+  <button class="btn-primary btn-big" id="cnext" hidden>${dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
 pageQ = q.code; bindRecap();
 const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
@@ -3221,7 +3269,7 @@ $("cfb").innerHTML = `<div class="fb hint pop">${r.status === "close" ? escT(r.m
 };
 $("cok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
 $("cidk").onclick = () => finish(false, true);
-$("cnext").onclick = () => screenCurious(Curieux.pick(state), back, from);
+$("cnext").onclick = () => openCur(back, from);
 $("cback").onclick = back; $("cback0").onclick = back;
 }
 
@@ -3241,7 +3289,7 @@ h(`${brand}${backTop("hback0")}<div class="eyebrow">📜 Chercheurs d'or · ${H.
       <div class="actions"><button class="btn-primary" id="hok">Vérifier</button><button class="btn-sec" id="hidk">Voir la réponse</button></div></div><div id="hfb" aria-live="polite"></div>
       ${scratchHtml() }</div><div id="hmore"></div>
     <p class="small muted">Lien avec : ${H.lien}</p></div>
-  <button class="btn-primary btn-big" id="hnext">Une autre histoire</button>
+  <button class="btn-primary btn-big" id="hnext">${dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
   <button class="btn-ghost" id="hback">Retour</button>`);
 pageQ = "hist-" + k;
 typeset(app); bindScratch(null);
@@ -3265,7 +3313,7 @@ inp.oninput = () => previewOf(inp, prev, spec);
 bindKeypad(() => inp, () => previewOf(inp, prev, spec));
 $("hok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
 $("hidk").onclick = () => finish(false);
-$("hnext").onclick = () => screenHistory(Histoire.other(k), back);
+$("hnext").onclick = () => openHist(back);
 $("hback").onclick = back; $("hback0").onclick = back;
 window.scrollTo(0, 0);
 }
@@ -3325,7 +3373,7 @@ inp.focus({ preventScroll: true });
 
 
 const plur = (n, one, many) => n + " " + (n > 1 ? many : one);
-const ddmm = (d) => d.slice(8, 10) + "." + d.slice(5, 7);
+function ddmm(d) { return d.slice(8, 10) + (isFR() ? "/" : ".") + d.slice(5, 7); }
 
 function weekText(w) {
 const parts = [];
@@ -3422,7 +3470,7 @@ const hasE0 = Number.isFinite(session.elo0), nvA = hasE0 ? niveauOf({ profile: s
 const nivUp = hasE0 && nvB.i > nvA.i && !Engine.isProvisional(state) ? `<div class="card stack grade-up niv-up"><div class="eyebrow">📈 Ton niveau monte !</div><h3>Ton niveau passe à « ${esc(nvB.mot)} »</h3><p class="small">Ton Mathélo actuel : <span class="mark">${nvB.r}</span></p><button type="button" class="btn-sec" id="nivup">Voir mon niveau</button></div>` : "";
 
 const ypCapped = !yg && ((ypSync() || {}).dp || 0) >= YP.cap;
-const ypRow = ypCapped ? `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b class="small">plafond du jour atteint, reviens demain</b></div>` : `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b><span class="yp-n">+<span class="yp-cnt" style="--n:${yg}">${yg}</span> ${yg > 1 ? "pépites" : "pépite"}</span>${g1.next ? ` <span class="small muted">\u00a0· encore ${nbFmt(g1.next.at - ypt)} avant ${g1.next.name}</span>` : ""}</b></div>`;
+const ypRow = ypCapped ? `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b class="small">plafond du jour atteint, reviens demain</b></div>` : `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b><span class="yp-n">+<span class="yp-cnt" style="--n:${yg}">${yg}</span> ${yg > 1 ? "pépites" : "pépite"}</span>${g1.next ? ` <span class="small muted">\u00a0· encore ${nbFmt(g1.next.at - ypt)} avant ${g1.next.name}</span>` : ""}</b></div>${session.wkBonus === "ok" ? `<p class="small muted">dont +${YP.weekly} pour le problème de la semaine réussi</p>` : session.wkBonus === "deja" ? `<p class="small muted">Bonus du problème de la semaine (+${YP.weekly}) déjà gagné cette semaine.</p>` : ""}`;
 
 
 
@@ -3469,7 +3517,7 @@ if (document.getElementById("again")) document.getElementById("again").onclick =
 if (nb || newGrade || nivUp) setTimeout(bigMoment, 250);  { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
 updBanner("bilan"); ypCount();
 document.getElementById("home").onclick = () => { homeTab = "today"; screenHome(); };
-const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => screenCurious(Curieux.pick(state), screenHome, "bilan"); };
+const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => openCur(screenHome, "bilan"); };
 bindCur();
 
 if (!xReady()) window.loadPack("x").then(() => { const sl = document.getElementById("curslot"); if (sl) { sl.outerHTML = curBonus(); bindCur(); } }, () => {});
@@ -3570,6 +3618,8 @@ const d = document.createElement("div"); d.className = "splash"; d.setAttribute(
 const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
 d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
 document.body.appendChild(d);
+
+document.documentElement.classList.remove("pre-splash");
 
 
 const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;

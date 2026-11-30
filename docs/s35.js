@@ -1,1304 +1,933 @@
 
 
 
+
+
+
+
+
+const CURIEUX = [];
+const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, paradoxe: { label: "Ton intuition te trompe ?", ic: "🤯" }, fermi: { label: "Estime !", ic: "🔭" }, enigme: { label: "Énigme", ic: "🧩" }, quotidien: { label: "Maths de tous les jours", ic: "🧭" } };
 (function () {
-const R2 = {
-utemps: ["Durées : on compte par 60", "Une heure n'a pas 100 minutes : le temps se compte par 60.",
-"\\(1\\ \\text{h} = 60\\ \\text{min}\\) et \\(1\\ \\text{min} = 60\\ \\text{s}\\), donc \\(1\\ \\text{h} = 3600\\ \\text{s}\\). Pour passer des minutes aux heures décimales, on divise par 60. Pour passer des heures décimales aux minutes, on multiplie la partie décimale par 60. Pour une durée entre deux horaires, on complète jusqu'à l'heure pleine, puis on ajoute.",
-["\\(45\\ \\text{min} = \\frac{45}{60}\\ \\text{h} = 0{,}75\\ \\text{h}\\).", "\\(2{,}4\\ \\text{h} = 2\\ \\text{h} + 0{,}4 \\cdot 60\\ \\text{min} = 2\\ \\text{h}\\ 24\\ \\text{min}\\).", "\\(7\\text{'}274\\ \\text{s}\\) : 2 h (7'200 s), reste 74 s = 1 min 14 s. Donc 2 h 01 min 14 s."],
-"\\(1\\ \\text{h}\\ 30\\ \\text{min}\\) s'écrit \\(1{,}5\\ \\text{h}\\), pas \\(1{,}3\\ \\text{h}\\) ; et \\(1{,}5\\ \\text{h}\\) n'est pas 1 h 50 min."],
-ucomp: ["Unités composées", "Une vitesse en km/h dit combien de kilomètres on parcourt en une heure : on convertit chaque unité séparément.",
-"En une heure (3600 s), on parcourt 3600 fois la distance d'une seconde. Comme 1 km = 1000 m, \\(1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}\\). Des m/s vers les km/h, on multiplie par 3,6. Des km/h vers les m/s, on divise par 3,6. Pour les masses volumiques : \\(1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3\\), car un m³ contient un million de cm³.",
-["\\(108\\ \\text{km/h}\\) : en 1 h, 108'000 m ; en 1 s, \\(108\\text{'}000 : 3600 = 30\\ \\text{m/s}\\).", "\\(12\\ \\text{m/s} = 12 \\cdot 3{,}6 = 43{,}2\\ \\text{km/h}\\).", "Débit \\(12\\ \\text{L/min}\\) : en une heure, \\(720\\ \\text{L} = 0{,}72\\ \\text{m}^3\\), donc \\(0{,}72\\ \\text{m}^3\\text{/h}\\)."],
-"Vérifie le sens : le même mouvement s'écrit avec un plus grand nombre en km/h qu'en m/s."],
-vitesse: ["Vitesse, distance, durée", "La vitesse moyenne, c'est la distance parcourue en une unité de temps.",
-"\\(v = \\frac{d}{t}\\), donc \\(d = v \\cdot t\\) et \\(t = \\frac{d}{v}\\). Les unités doivent aller ensemble : des km et des heures donnent des km/h. Une durée en heures et minutes s'écrit d'abord en heures décimales. Sur un trajet en plusieurs parties, la vitesse moyenne est la distance totale divisée par la durée totale.",
-["42 km en 1 h 45 min : \\(1{,}75\\ \\text{h}\\), donc \\(v = 42 : 1{,}75 = 24\\ \\text{km/h}\\).", "À 72 km/h pendant 25 min : \\(72 : 60 = 1{,}2\\) km par minute, donc \\(d = 1{,}2 \\cdot 25 = 30\\ \\text{km}\\).", "Aller 120 km à 60 km/h (2 h), retour à 40 km/h (3 h) : \\(v = 240 : 5 = 48\\ \\text{km/h}\\)."],
-"On ne fait jamais la moyenne de deux vitesses : on roule plus longtemps à la vitesse la plus lente."],
-gquot: ["Masse volumique et débit", "La masse volumique dit combien pèse une unité de volume d'une matière. Le débit dit quel volume coule par unité de temps.",
-"Masse volumique : \\(\\rho = \\frac{m}{V}\\), donc \\(m = \\rho \\cdot V\\) et \\(V = \\frac{m}{\\rho}\\). Débit : \\(\\text{débit} = \\frac{V}{t}\\), donc \\(V = \\text{débit} \\cdot t\\) et \\(t = \\frac{V}{\\text{débit}}\\). Avant de calculer, on met les unités d'accord (g et cm³, kg et m³, L et min).",
-["Or : \\(19{,}3\\ \\text{g/cm}^3\\). Un lingot de \\(50\\ \\text{cm}^3\\) pèse \\(19{,}3 \\cdot 50 = 965\\ \\text{g}\\).", "Air : \\(1{,}2\\ \\text{kg/m}^3\\). Une salle de \\(200\\ \\text{m}^3\\) contient \\(240\\ \\text{kg}\\) d'air.", "Piscine de \\(2{,}4\\ \\text{m}^3 = 2\\text{'}400\\ \\text{L}\\) à \\(15\\ \\text{L/min}\\) : \\(2\\text{'}400 : 15 = 160\\ \\text{min}\\)."],
-"Un kilo de plomb et un kilo de plumes ont la même masse : c'est leur volume qui change."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
+const r6 = (v) => Math.round(v * 1e6) / 1e6;
 
-const dec = (v, k = 2) => String(+(+v).toFixed(k)).replace(".", ",");
-const two = (n) => (n < 10 ? "0" : "") + n;
-const svgW = 320;
-
-Object.assign(ACTIVE, {
-
-utemps: {
-predict: { q: "Un film dure 1,5 h. Combien de temps est-ce ?", choices: ["1 h 50 min", "1 h 30 min", "1 h 05 min"], good: 1,
-why: "0,5 h, c'est une demi-heure : la moitié de 60 min, donc 30 min. Une heure n'a pas 100 minutes." },
-defis: ["Règle la barre sur 0,75 h.", "Combien de minutes font 0,2 h ? Règle la barre.", "Trouve la durée qui s'écrit 0,35 h."],
-play(box, onWin) {
-let m = 30, step = 0;
-const draw = () => {
-const x0 = 26, w = 268, xm = x0 + (w * m) / 60;
-let g = '<rect x="' + x0 + '" y="20" width="' + w + '" height="34" rx="6" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>';
-g += '<rect x="' + x0 + '" y="20" width="' + (xm - x0).toFixed(1) + '" height="34" rx="6" class="f-fill"/>';
-for (let k = 0; k <= 60; k += 5) { const x = x0 + (w * k) / 60; g += '<line x1="' + x + '" y1="' + (k % 15 ? 48 : 40) + '" x2="' + x + '" y2="54" class="f-line"/>'; if (k % 15 === 0) g += '<text x="' + x + '" y="72" class="f-txt" text-anchor="middle" font-size="11">' + k + " min</text>"; }
-g += '<text x="' + (x0 + w / 2) + '" y="13" class="f-txt" text-anchor="middle" font-size="12">1 heure = 60 minutes</text>';
-g += '<rect class="act-hit" x="' + x0 + '" y="14" width="' + w + '" height="46" fill="transparent" style="cursor:pointer"/>';
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 80" role="img" aria-label="barre d'une heure, ${m} minutes">${g}</svg>
-            ${actStepper("Minutes", m, "m")}
-            <div class="act-out"><b>${m} min</b> = ${m} ÷ 60 h = <b>${dec(m / 60, 4)} h</b></div>
-            <div class="small muted">Touche la barre, puis ajuste avec − et +.</div>`;
-actBindStepper(box, "m", () => m, (v) => { m = v; draw(); check(); }, 0, 60);
-const hit = box.querySelector(".act-hit");
-hit.onclick = (e) => { const r = hit.getBoundingClientRect(); m = Math.max(0, Math.min(60, Math.round(((e.clientX - r.left) / r.width) * 60))); draw(); check(); };
-};
-const check = () => {
-if (step === 0 && m === 45) { onWin(0, "45 min = 45 ÷ 60 = 0,75 h : trois quarts d'heure."); step = 1; }
-else if (step === 1 && m === 12) { onWin(1, "0,2 h = 0,2 · 60 = 12 min (un cinquième d'heure)."); step = 2; }
-else if (step === 2 && m === 21) { onWin(2, "0,35 h = 0,35 · 60 = 21 min. Pour passer des heures aux minutes, on multiplie par 60."); step = 3; }
-};
-draw();
-},
-},
+const N = (v, k) => { if (k !== undefined) v = +(+v).toFixed(k); let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
+const T = (v, k) => M(N(v, k));
+const chf = (v) => M(N(v, Number.isInteger(r6(v)) ? 0 : 2).replace(/\{,\}(\d)$/, "{,}$10") + "\\ \\text{CHF}");
+const pc = (v, k) => M(N(v, k) + "\\,\\%");
+const pk = R.pick, add = (o) => CURIEUX.push(o);
 
 
-ucomp: {
+add({ key: "soldes", fam: "arnaque", uses: ["pct"], outil: "les pourcentages successifs : on multiplie les coefficients (×0,7 puis ×0,8), on n'additionne pas les %.",
+make() {
+const a = pk([20, 30, 40]), b = pk([10, 20, 25]), P = pk([80, 120, 150, 160, 200, 240]), f = (1 - a / 100) * (1 - b / 100), red = r6(100 - 100 * f);
+const obj = pk(["une veste", "des baskets", "un sac à dos", "une trottinette"]);
+return { titre: "Double réduction", q: "En vitrine : « " + pc(a) + " sur tout le magasin, et encore " + pc(b) + " à la caisse : " + pc(a + b) + " de réduction ! »",
+bet: { q: "Cette publicité dit-elle vrai ?", choices: ["Oui : c'est bien " + pc(a + b), "Arnaque : la réduction est plus petite", "Arnaque : la réduction est plus grande"], good: 1 },
+calc: { label: "Combien paies-tu " + obj + " affiché" + (obj.startsWith("des") ? "s" : obj === "une veste" || obj === "une trottinette" ? "e" : "") + " " + chf(P) + " ? (en CHF)", value: r6(P * f), round: 0.01 },
+reveal: "−" + a + " % : on paie " + pc(100 - a) + ", donc " + M(N(P) + " \\cdot " + N(1 - a / 100) + " = " + N(P * (1 - a / 100))) + ". Puis −" + b + " % <b>sur ce nouveau prix</b> : " + M(N(P * (1 - a / 100)) + " \\cdot " + N(1 - b / 100) + " = " + N(P * f)) + " CHF. Au total, on paie " + pc(100 * f) + " du prix : la réduction est de " + pc(red) + ", pas de " + pc(a + b) + "." };
+} });
+add({ key: "yoyo", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : une hausse puis une baisse du même pourcentage ne s'annulent pas (×1,2 puis ×0,8 = ×0,96).",
+make() {
 
-retiens: { regle: "En une heure (3600 s), on parcourt 3600 fois la distance d'une seconde. Comme 1 km = 1000 m, \\(1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}\\). Des m/s vers les km/h, on multiplie par 3,6. Des km/h vers les m/s, on divise par 3,6.", exemple: ["\\(30\\ \\text{m/s}\\) : en 1 h, 108'000 m, soit \\(108\\ \\text{km/h}\\).", "\\(90\\ \\text{km/h} = 90 : 3{,}6 = 25\\ \\text{m/s}\\)."] },
-predict: { q: "Un guépard court à 30 m/s. Va-t-il plus vite qu'une voiture à 100 km/h ?", choices: ["Oui", "Non"], good: 0,
-why: "En une heure (3600 s), il parcourrait 30 · 3600 = 108'000 m = 108 km : 30 m/s = 108 km/h, plus que 100 km/h." },
-defis: ["Trouve la vitesse en m/s qui fait exactement 36 km/h.", "Une voiture roule à 90 km/h : combien de m/s ?", "Quelle est la plus petite vitesse en m/s (nombre entier) qui dépasse 100 km/h ?"],
-play(box, onWin) {
-let v = 5, step = 0;
-const draw = () => {
-const kmh = +(v * 3.6).toFixed(1), x0 = 20, w = 280, cap = 150;
-let g = '<text x="' + x0 + '" y="16" class="f-txt" font-size="12">en 1 seconde : ' + v + " m</text>";
-g += '<rect x="' + x0 + '" y="22" width="' + ((w * v) / 50).toFixed(1) + '" height="14" rx="4" class="f-fill"/>';
-g += '<text x="' + x0 + '" y="58" class="f-txt" font-size="12">en 1 heure : ' + (v * 3600).toLocaleString("fr-CH").replace(/\s/g, "'") + " m = " + String(kmh).replace(".", ",") + " km</text>";
-g += '<rect x="' + x0 + '" y="64" width="' + Math.min(w, (w * kmh) / cap).toFixed(1) + '" height="14" rx="4" class="f-fill" opacity="0.55"/>';
-g += '<line x1="' + (x0 + (w * 100) / cap) + '" y1="60" x2="' + (x0 + (w * 100) / cap) + '" y2="84" class="f-line" stroke-dasharray="3 3"/><text x="' + (x0 + (w * 100) / cap) + '" y="96" class="f-txt" text-anchor="middle" font-size="10">100 km/h</text>';
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 100" role="img" aria-label="${v} mètres par seconde">${g}</svg>
-            ${actStepper("Vitesse (m/s)", v, "v")}
-            <div class="act-out"><b>${v} m/s</b> = ${v} · 3600 m par heure = <b>${String(kmh).replace(".", ",")} km/h</b></div>`;
-actBindStepper(box, "v", () => v, (x) => { v = x; draw(); check(); }, 1, 45);
-};
-const check = () => {
-if (step === 0 && v === 10) { onWin(0, "10 m/s : 36'000 m en une heure, soit 36 km/h. C'est le « × 3,6 »."); step = 1; }
-else if (step === 1 && v === 25) { onWin(1, "90 km/h = 90 ÷ 3,6 = 25 m/s. Des km/h vers les m/s, on divise par 3,6."); step = 2; }
-else if (step === 2 && v === 28) { onWin(2, "27 m/s = 97,2 km/h, mais 28 m/s = 100,8 km/h : c'est 28 m/s."); step = 3; }
-else if (step === 2 && v > 28) $hint(box, v + " m/s = " + String(+(v * 3.6).toFixed(1)).replace(".", ",") + " km/h dépasse bien 100 km/h… mais y a-t-il plus petit ?");
-};
-draw();
-},
-},
-
-
-vitesse: {
-predict: { q: "Une voiture fait l'aller à 60 km/h et le retour à 40 km/h (même route). Sa vitesse moyenne est…", choices: ["50 km/h", "moins de 50 km/h", "plus de 50 km/h"], good: 1,
-why: "Elle roule plus longtemps à 40 km/h qu'à 60 km/h : la moyenne penche vers 40. Avec 120 km : 2 h + 3 h, donc 240 km en 5 h = 48 km/h." },
-defis: ["Parcours exactement 150 km en 2 h 30 min.", "À 80 km/h, règle la durée pour parcourir 100 km.", "Trouve deux réglages différents qui font 90 km."],
-play(box, onWin) {
-let k = 6, t = 60, step = 0; const found = new Set();
-const v = () => 10 * k, d = () => (v() * t) / 60;
-const draw = () => {
-const x0 = 26, w = 266, D = d(), xc = x0 + Math.min(w, (w * D) / 200);
-let g = '<rect x="' + x0 + '" y="34" width="' + w + '" height="22" rx="4" class="f-soft"/><line x1="' + x0 + '" y1="45" x2="' + (x0 + w) + '" y2="45" class="f-on" stroke-dasharray="12 8" stroke-width="2"/>';
-for (let km = 0; km <= 200; km += 50) { const x = x0 + (w * km) / 200; g += '<line x1="' + x + '" y1="56" x2="' + x + '" y2="62" class="f-line"/><text x="' + x + '" y="76" class="f-txt" text-anchor="middle" font-size="10">' + km + " km</text>"; }
-g += '<rect x="' + (xc - 15).toFixed(1) + '" y="18" width="30" height="14" rx="4" class="f-fill"/><circle cx="' + (xc - 8).toFixed(1) + '" cy="33" r="3.5" class="f-dot"/><circle cx="' + (xc + 8).toFixed(1) + '" cy="33" r="3.5" class="f-dot"/>';
-const hm = Math.floor(t / 60) + " h " + two(t % 60) + " min";
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 82" role="img" aria-label="voiture après ${dec(D)} km">${g}</svg>
-            ${actStepper("Vitesse (km/h)", v(), "v")}${actStepper("Durée (min)", t, "t")}
-            <div class="act-out">Durée : ${hm} = <b>${dec(t / 60)} h</b><br>Distance : d = v · t = ${v()} · ${dec(t / 60)} = <b>${dec(D)} km</b></div>`;
-actBindStepper(box, "v", () => v(), (x) => { k = Math.round(x / 10); draw(); check(); }, 10, 130);
-box.querySelectorAll('[data-st="v"]').forEach((b) => (b.onclick = () => { k = Math.max(1, Math.min(13, k + +b.dataset.d)); draw(); check(); }));
-box.querySelectorAll('[data-st="t"]').forEach((b) => (b.onclick = () => { t = Math.max(15, Math.min(240, t + 15 * +b.dataset.d)); draw(); check(); }));
-};
-const check = () => {
-const D = d();
-if (step === 0 && t === 150 && D === 150) { onWin(0, "2 h 30 min = 2,5 h ; 150 ÷ 2,5 = 60 km/h."); step = 1; }
-else if (step === 0 && D === 150) $hint(box, "150 km, c'est bien, mais en 2 h 30 min exactement.");
-else if (step === 1 && v() === 80 && D === 100) { onWin(1, "t = 100 ÷ 80 = 1,25 h = 1 h 15 min = 75 min."); step = 2; }
-else if (step === 2 && D === 90) { found.add(v() + "|" + t); if (found.size >= 2) { onWin(2, "Plusieurs réglages donnent 90 km : si la vitesse double, la durée est divisée par deux (ex. 60 km/h en 1 h 30, 90 km/h en 1 h)."); step = 3; } else $hint(box, "Bien : " + v() + " km/h pendant " + t + " min. Trouves-en un autre."); }
-};
-draw();
-},
-},
-
-
-gquot: {
-
-retiens: { regle: "Masse volumique : \\(\\rho = \\frac{m}{V}\\), donc \\(m = \\rho \\cdot V\\) et \\(V = \\frac{m}{\\rho}\\). Avant de calculer, on met les unités d'accord (g et cm³).", exemple: ["Or : \\(19{,}3\\ \\text{g/cm}^3\\). 6 cm³ pèsent \\(19{,}3 \\cdot 6 = 115{,}8\\ \\text{g}\\).", "Glace : \\(0{,}92\\ \\text{g/cm}^3\\). Un glaçon de 46 g : \\(V = 46 : 0{,}92 = 50\\ \\text{cm}^3\\)."] },
-predict: { q: "Qu'est-ce qui pèse le plus : 1 kg de plomb ou 1 kg de plumes ?", choices: ["Le plomb", "Les plumes", "C'est pareil"], good: 2,
-why: "Les deux pèsent 1 kg ! Les plumes prennent beaucoup plus de place : leur masse volumique est bien plus petite." },
-defis: ["Fabrique un bloc d'or de plus de 100 g avec le moins de cm³ possible.", "Avec de l'aluminium, approche au mieux la masse d'un seul cm³ d'or (19,3 g).", "Un glaçon pèse 46 g : trouve son volume."],
-play(box, onWin) {
-const MAT = [["or", 19.3], ["fer", 7.9], ["aluminium", 2.7], ["glace", 0.92], ["bois", 0.6]];
-let mi = 0, V = 3, step = 0;
-const draw = () => {
-const [nom, rho] = MAT[mi], m = +(rho * V).toFixed(2), c = 10, cols = 12, sz = 22;
-let g = "";
-for (let i = 0; i < Math.min(V, 60); i++) { const r = Math.floor(i / cols), q = i % cols; g += '<rect x="' + (12 + q * (sz + 3)) + '" y="' + (6 + r * (sz + 3)) + '" width="' + sz + '" height="' + sz + '" rx="3" class="f-fill" opacity="' + Math.min(1, 0.25 + rho / 20).toFixed(2) + '"/>'; }
-const H = 12 + Math.ceil(Math.min(V, 60) / cols) * (sz + 3);
-box.innerHTML = `<div class="seg act-mat">${MAT.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === mi}">${x[0]}</button>`).join("")}</div>
-            <div class="small muted">1 cm³ ${nom === "or" ? "d'" : "de "}${nom} pèse ${dec(rho)} g · chaque carré = 1 cm³</div>
-            <svg class="fig" viewBox="0 0 ${svgW} ${H}" role="img" aria-label="${V} centimètres cubes">${g}</svg>
-            ${actStepper("Volume (cm³)", V, "V")}
-            <div class="act-out">m = ρ · V = ${dec(rho)} · ${V} = <b>${dec(m)} g</b></div>`;
-box.querySelectorAll(".act-mat button").forEach((b) => (b.onclick = () => { mi = +b.dataset.i; draw(); check(); }));
-actBindStepper(box, "V", () => V, (x) => { V = x; draw(); check(); }, 1, 60);
-};
-const check = () => {
-const [nom, rho] = MAT[mi], m = rho * V;
-if (step === 0 && nom === "or" && V === 6) { onWin(0, "5 cm³ d'or pèsent 96,5 g, 6 cm³ pèsent 115,8 g : il faut 6 cm³."); step = 1; }
-else if (step === 0 && nom === "or" && V > 6) $hint(box, "Plus de 100 g, oui… mais avec moins de cm³ ?");
-else if (step === 1 && nom === "aluminium" && V === 7) { onWin(1, "7 cm³ d'aluminium pèsent 18,9 g : il faut environ 7 fois plus d'aluminium que d'or pour la même masse."); step = 2; }
-else if (step === 2 && nom === "glace" && Math.abs(m - 46) < 1e-9) { onWin(2, "V = m ÷ ρ = 46 ÷ 0,92 = 50 cm³."); step = 3; }
-};
-draw();
-},
-},
-});
-
-
-DYN.vitesse = {
-min: 0, max: 3, step: 0.25, start: 1.5,
-label: (x) => "durée " + dec(x) + " h = " + Math.floor(x) + " h " + two(Math.round((x % 1) * 60)) + " min · distance " + dec(80 * x) + " km",
-render(x) {
-const W = 330, H = 176, gx = (t) => 40 + t * 90, gy = (d) => 150 - d * 0.5, D = 80 * x;
-let g = '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3.2) + '" y2="' + gy(0) + '" class="f-line"/><line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(0) + '" y2="' + gy(260) + '" class="f-line"/>';
-for (let t = 1; t <= 3; t++) g += '<text x="' + gx(t) + '" y="' + (gy(0) + 14) + '" class="f-txt" text-anchor="middle" font-size="11">' + t + " h</text>";
-for (let d = 80; d <= 240; d += 80) g += '<line x1="' + gx(0) + '" y1="' + gy(d) + '" x2="' + gx(3) + '" y2="' + gy(d) + '" class="f-grid"/><text x="' + (gx(0) - 4) + '" y="' + (gy(d) + 4) + '" class="f-txt" text-anchor="end" font-size="11">' + d + "</text>";
-g += '<text x="' + (gx(0) + 4) + '" y="' + (gy(260) + 2) + '" class="f-txt" font-size="11">distance (km)</text>';
-g += '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3) + '" y2="' + gy(240) + '" class="f-line" stroke-dasharray="4 3"/>';
-g += '<line x1="' + gx(x) + '" y1="' + gy(0) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1.5"/><line x1="' + gx(0) + '" y1="' + gy(D) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1" stroke-dasharray="2 2"/>';
-g += '<circle cx="' + gx(x) + '" cy="' + gy(D) + '" r="5" class="f-dot"/>';
-g += '<text x="' + Math.min(gx(x) + 8, 250) + '" y="' + (gy(D) - 8) + '" class="f-accent f-txt" font-size="13">' + dec(D) + " km</text>";
-return '<svg class="fig" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="distance parcourue à 80 km/h en fonction de la durée">' + g + "</svg>";
-},
-};
-if (typeof LESSON_FIGS !== "undefined") LESSON_FIGS.vitesse = () => '<p class="small muted">Une voiture roule à 80 km/h. Fais glisser la durée : chaque heure ajoute 80 km.</p>' + dynHtml("vitesse");
-})();
+const w = pk([
+{ s: "Une action", v: "vaut", P: [40, 80, 120, 250], p: [10, 20, 25], t: ["Lundi", "Mardi", "mardi soir"], up: "gagne", dn: "perd", pr: "elle" },
+{ s: "Un jeu vidéo", v: "coûte", P: [40, 60, 80], p: [10, 20, 25], t: ["Pour sa sortie", "Un mois plus tard", "après ces deux changements"], up: "augmente de", dn: "baisse de", pr: "il" },
+{ s: "Un vélo électrique", v: "coûte", P: [2000, 2500, 3200], p: [10, 20], t: ["Au printemps", "En automne", "en automne"], up: "augmente de", dn: "baisse de", pr: "il" },
+{ s: "Un abonnement de streaming", v: "coûte", P: [15, 20, 25], p: [20, 25], t: ["En janvier", "En juin", "en juin"], up: "augmente de", dn: "baisse de", pr: "il" }]);
+const p = pk(w.p), P = pk(w.P), f = (1 + p / 100) * (1 - p / 100), u = w.s.includes("abonnement") ? " CHF par mois" : " CHF";
+return { titre: "Montagnes russes", q: w.s + " " + w.v + " " + T(P) + u + ". " + w.t[0] + ", son prix " + w.up + " " + pc(p) + ". " + w.t[1] + ", il " + w.dn + " " + pc(p) + ".",
+bet: { q: "Finalement, on est revenu…", choices: ["au-dessus de " + T(P) + " CHF", "exactement à " + T(P) + " CHF", "en dessous de " + T(P) + " CHF"], good: 2 },
+calc: { label: (w.v === "vaut" ? "Que vaut-" + w.pr : "Combien coûte-t-" + w.pr) + " " + w.t[2] + " ? (en CHF)", value: r6(P * f), round: 0.01 },
+reveal: "D'abord : " + M(N(P) + " \\cdot " + N(1 + p / 100) + " = " + N(P * (1 + p / 100))) + ". Ensuite, la baisse de " + p + " % porte sur ce <b>nouveau</b> prix, plus grand : " + M(N(P * (1 + p / 100)) + " \\cdot " + N(1 - p / 100) + " = " + N(P * f)) + ". Au total ×" + N(f).replace("{,}", ",") + " : on a perdu " + pc(100 - 100 * f) + "." };
+} });
+add({ key: "format", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : comparer des prix, c'est comparer le prix d'une même quantité (prix au litre).",
+make() {
+const A = pk([1.8, 1.95, 2.1, 2.4]), pl = A / 1.5, k = pk([0.9, 0.94, 1.06, 1.1]), B = Math.round((pl * 1.98 * k) / 0.05) * 0.05, pl2 = B / 1.98, cheap = pl2 < pl ? 1 : 0;
+const drink = pk(["l'eau gazeuse", "le thé froid", "le jus de pomme"]);
+return { titre: "Le grand format", q: "Au magasin, " + drink + " existe en bouteille de " + M("1{,}5\\ \\text{L}") + " à " + chf(A) + ", ou en pack de " + M("6") + " canettes de " + M("33\\ \\text{cl}") + " à " + chf(B) + ".",
+bet: { q: "Lequel est le moins cher, à quantité égale ?", choices: ["La bouteille de 1,5 l", "Le pack de 6 canettes"], good: cheap },
+calc: { label: "Prix d'un litre avec le pack (en CHF, au centime)", value: r6(pl2), round: 0.01 },
+reveal: "Pack : " + M("6 \\cdot 0{,}33 = 1{,}98\\ \\text{L}") + ", donc " + M(N(B) + " \\div 1{,}98 \\approx " + N(pl2, 2)) + " CHF le litre. Bouteille : " + M(N(A) + " \\div 1{,}5 = " + N(pl, 2)) + " CHF le litre. " + (cheap ? "Le pack est moins cher." : "La bouteille est moins chère : le « grand » pack n'est pas toujours la bonne affaire.") };
+} });
+add({ key: "promo", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : traduire une offre en réduction, puis comparer.",
+make() {
+const o = pk([["« 3 pour le prix de 2 »", 3, 2], ["« le 2e à moitié prix »", 2, 1.5], ["« 4 pour le prix de 3 »", 4, 3]]), D = pk([20, 25, 30]), eff = r6(100 - (100 * o[2]) / o[1]);
+const good = Math.abs(eff - D) < 1e-9 ? 2 : eff > D ? 0 : 1, it = pk(["pots de confiture", "paquets de pâtes", "cahiers", "tubes de dentifrice"]);
+return { titre: "Quelle offre choisir ?", q: "Tu veux acheter " + M(o[1]) + " " + it + " identiques. Deux magasins : l'un fait " + o[0] + ", l'autre fait −" + pc(D) + " sur chaque article (même prix de départ).",
+bet: { q: "Où paies-tu le moins ?", choices: [o[0].replace(/« |»/g, "").trim(), "−" + D + " % sur chaque article", "C'est pareil"], good },
+calc: { label: "Quelle réduction en % représente " + o[0] + " ? (au dixième)", value: Math.round(eff * 10) / 10, round: 0.1 },
+reveal: "Tu paies " + N(o[2]).replace("{,}", ",") + " article" + (o[2] >= 2 ? "s" : "") + " sur " + o[1] + " : " + M("\\frac{" + N(o[2]) + "}{" + o[1] + "} " + (Number.isInteger((o[2] / o[1]) * 1000) ? "= " : "\\approx ") + N(o[2] / o[1], 3))  + ", soit une réduction de " + pc(eff, 1) + ". " + (good === 2 ? "Exactement autant que −" + D + " %." : good === 0 ? "C'est mieux que −" + D + " %." : "C'est moins bien que −" + D + " %.") };
+} });
+add({ key: "graphe", fam: "arnaque", uses: ["pct", "diagr"], outil: "la lecture critique d'un graphique : l'axe vertical ne commence pas à 0, les barres exagèrent l'écart. On calcule l'augmentation en %.",
+make() {
+const v1 = R.int(92, 97), d = R.int(2, 4), v2 = v1 + d, base = v1 - 1, k = d + 1, who = pk(["clients satisfaits (sur 100)", "élèves inscrits", "ventes (en milliers)"]);
+const Y = (v) => 150 - ((v - base) / (v2 - base)) * 115;
+let g = '<line x1="60" y1="150" x2="280" y2="150" class="f-line"/><line x1="60" y1="20" x2="60" y2="150" class="f-line"/>';
+for (let v = base; v <= v2; v++) g += '<line x1="55" y1="' + Y(v) + '" x2="60" y2="' + Y(v) + '" class="f-line"/><text x="50" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="11" class="f-txt">' + v + "</text>";
+g += '<rect x="95" y="' + Y(v1) + '" width="60" height="' + (150 - Y(v1)) + '" class="f-fill2"/><rect x="185" y="' + Y(v2) + '" width="60" height="' + (150 - Y(v2)) + '" fill="var(--margin)" fill-opacity="0.75"/>';
+g += '<text x="125" y="168" text-anchor="middle" font-size="12" class="f-txt">Avant</text><text x="215" y="168" text-anchor="middle" font-size="12" class="f-txt">Après</text>';
+const fig = '<svg class="fig" viewBox="0 0 300 176" role="img" aria-label="diagramme en barres dont l\'axe commence à ' + base + '">' + g + "</svg>";
+return { titre: "Le graphique de la pub", q: "Une publicité montre ce graphique des " + who + " : « Grâce à notre nouvelle méthode, regardez la différence ! »", fig,
+bet: { q: "La barre « Après » est " + k + " fois plus haute. Le nombre a-t-il été multiplié par " + k + " ?", choices: ["Oui, à peu près ×" + k, "Non : il a augmenté de quelques %", "On ne peut pas le savoir"], good: 1 },
+calc: { label: "De combien de % a-t-il augmenté ? (au dixième)", value: Math.round(((v2 - v1) / v1) * 1000) / 10, round: 0.1 },
+reveal: "L'axe commence à " + base + ", pas à 0 : les barres ne montrent que ce qui dépasse " + base + ". En réalité, de " + v1 + " à " + v2 + " : " + M("\\frac{" + d + "}{" + v1 + "} \\approx " + N(d / v1, 3)) + ", soit " + pc(((v2 - v1) / v1) * 100, 1) + " d'augmentation." };
+} });
+add({ key: "pizza", fam: "arnaque", uses: ["disque"], outil: "l'aire du disque : π · r². Doubler le nombre de pizzas ne double pas le diamètre !",
+make() {
+const [D, d] = pk([[40, 28], [30, 20], [32, 22], [36, 26], [34, 24]]), A1 = Math.PI * (D / 2) ** 2, A2 = 2 * Math.PI * (d / 2) ** 2;
+return { titre: "La grande ou les deux petites ?", q: "Même prix : une pizza de " + M(D + "\\ \\text{cm}") + " de diamètre, ou deux pizzas de " + M(d + "\\ \\text{cm}") + ".",
+bet: { q: "Où y a-t-il le plus à manger ?", choices: ["La grande", "Les deux petites", "C'est pareil"], good: A1 > A2 ? 0 : 1 },
+calc: { label: "Aire totale des deux petites pizzas (en cm², à l'unité)", value: Math.round(A2), round: 1 },
+reveal: "Grande : " + M("\\pi \\cdot " + D / 2 + "^2 \\approx " + N(A1, 0)) + " cm². Deux petites : " + M("2 \\cdot \\pi \\cdot " + d / 2 + "^2 \\approx " + N(A2, 0)) + " cm². " + (A1 > A2 ? "La grande gagne, alors que " + M("2 \\cdot " + d + " = " + 2 * d) + " cm semble bien plus que " + D + " cm : l'aire dépend du <b>carré</b> du rayon." : "Les deux petites gagnent, de peu : l'aire dépend du <b>carré</b> du rayon, il faut calculer.") };
+} });
+add({ key: "credit", fam: "arnaque", uses: ["pct"], outil: "le calcul du coût total et le pourcentage d'augmentation : « seulement … par mois » cache souvent un supplément.",
+make() {
+const P = pk([799, 899, 999, 1199]), n = pk([24, 36]), f = pk([1.12, 1.18, 1.25]), m = Math.ceil((P * f) / n), tot = m * n, plus = ((tot - P) / P) * 100;
+const obj = pk([["Un téléphone", "coûte"], ["Un ordinateur portable", "coûte"], ["Une console et deux jeux", "coûtent"]]);
+return { titre: "« Seulement … par mois »", q: obj[0] + " " + obj[1] + " " + chf(P) + " comptant. La pub propose : « Seulement " + chf(m) + " par mois pendant " + n + " mois ! »",
+bet: { q: "Au total, avec les mensualités, tu paies…", choices: ["à peu près le même prix", "un peu plus (moins de 5 % de plus)", "nettement plus (plus de 10 % de plus)"], good: 2 },
+calc: { label: "Combien paies-tu en tout ? (en CHF)", value: tot },
+reveal: M(m + " \\cdot " + n + " = " + N(tot)) + " CHF, soit " + M(N(tot - P)) + " CHF de plus que le prix comptant : " + pc(plus, 1) + " de plus." };
+} });
+add({ key: "tva", fam: "arnaque", sys: "CH", uses: ["pct"], outil: "les pourcentages : retrouver le prix avant une hausse, c'est diviser par 1,081, pas enlever 8,1 %.",
+make() {
+const HT = pk([200, 250, 400, 600, 1200]), TTC = r6(HT * 1.081), wrong = r6(TTC * 0.919);
+return { titre: "Le prix hors taxe", q: "En Suisse, la TVA est de " + pc(8.1) + " : le prix TTC est le prix hors taxe augmenté de 8,1 %. Un vendeur affiche " + chf(TTC) + " TTC et dit : « Pour le prix hors taxe, j'enlève 8,1 % : " + chf(wrong) + ". »",
+bet: { q: "A-t-il raison ?", choices: ["Oui, c'est le bon prix hors taxe", "Non, le vrai prix hors taxe est un peu plus élevé", "Non, le vrai prix hors taxe est un peu plus bas"], good: 1 },
+calc: { label: "Quel est le vrai prix hors taxe ? (en CHF)", value: HT, round: 0.01 },
+reveal: "TTC = HT · 1,081, donc HT = " + M(N(TTC) + " \\div 1{,}081 = " + N(HT)) + " CHF. Les 8,1 % se calculent sur le prix hors taxe, plus petit : enlever 8,1 % du prix TTC enlève trop (" + chf(r6(TTC - wrong)) + " au lieu de " + chf(r6(TTC - HT)) + ")." };
+} });
+add({ key: "points", fam: "arnaque", uses: ["pct"], outil: "la différence entre « points de pourcentage » et pourcentage d'augmentation.",
+make() {
+const t1 = pk([2, 4, 5]), d = pk([1, 2]), t2 = t1 + d, rel = (d / t1) * 100, what = pk([["Le taux d'intérêt de ton compte épargne", "ce taux"], ["Le taux de chômage d'une région", "ce taux"], ["La part d'élèves qui viennent à vélo", "cette part"]]);
+return { titre: "Le titre du journal", q: what[0] + " passe de " + pc(t1) + " à " + pc(t2) + ". Le journal titre : « Hausse de " + d + " % ! »",
+bet: { q: "Ce titre décrit-il bien la hausse ?", choices: ["Oui, c'est une hausse de " + d + " %", "Non : en proportion, la hausse est bien plus forte", "Non : la hausse est plus faible"], good: 1 },
+calc: { label: "De combien de % " + what[1] + " a-t-" + (what[1] === "cette part" ? "elle" : "il") + " augmenté, par rapport à sa valeur de départ ?", value: rel },
+reveal: "Il a gagné " + d + " <b>point" + (d > 1 ? "s" : "") + "</b> de pourcentage. Mais par rapport au départ : " + M("\\frac{" + d + "}{" + t1 + "} = " + N(d / t1)) + ", soit une hausse de " + pc(rel) + ". Les deux phrases sont différentes ; les journaux les confondent souvent." };
+} });
+add({ key: "gratuit", fam: "arnaque", uses: ["pct"], outil: "la proportionnalité et les pourcentages : « +50 % gratuit » baisse le prix unitaire de 33,3 %, pas de 50 %.",
+make() {
+const [b, red] = pk([[25, 20], [50, 100 / 3], [100, 50]]), D = pk(b === 50 ? [30, 35, 40] : b === 25 ? [20, 25, 30] : [40, 45, 50]), good = Math.abs(red - D) < 1e-9 ? 2 : red > D ? 0 : 1;
+const it = pk(["paquet de céréales", "flacon de gel douche", "sachet de bonbons"]);
+return { titre: "Plus de produit ou moins cher ?", q: "Deux offres pour le même " + it + " : « +" + pc(b) + " de produit gratuit » (même prix, plus de contenu), ou « −" + pc(D) + " sur le prix »." ,
+bet: { q: "Quelle offre baisse le plus le prix de chaque gramme ?", choices: ["+" + b + " % gratuit", "−" + D + " % sur le prix", "C'est pareil"], good },
+calc: { label: "« +" + b + " % gratuit » : de combien de % baisse le prix d'un gramme ? (au dixième)", value: Math.round(red * 10) / 10, round: 0.1 },
+reveal: "Pour le même prix, tu as " + M(N(1 + b / 100)) + " fois plus : chaque gramme coûte " + M("\\frac{1}{" + N(1 + b / 100) + "} \\approx " + N(1 / (1 + b / 100), 3)) + " du prix, soit " + pc(red, 1) + " de moins. " + (good === 2 ? "Exactement comme −" + D + " %." : good === 0 ? "Mieux que −" + D + " %." : "Moins bien que −" + D + " % : « +" + b + " % » impressionne plus qu'il ne rapporte.") };
+} });
 
 
+add({ key: "corde", fam: "paradoxe", uses: ["disque"], outil: "le périmètre du cercle : P = 2πr. Rallonger le périmètre de L augmente le rayon de L ÷ 2π, quelle que soit la taille du cercle.",
+make() {
+const L = pk([1, 2, 3]), h = (100 * L) / (2 * Math.PI);
+return { titre: "La corde autour de la Terre", q: "On tend une corde tout autour de la Terre, le long de l'équateur (environ " + M("40\\text{'}000\\ \\text{km}") + "). Puis on la rallonge de " + M(L + "\\ \\text{m}") + " et on la soulève partout à la même hauteur.",
+bet: { q: "À quelle hauteur au-dessus du sol se trouve-t-elle ?", choices: ["Moins d'un millimètre", "Environ un centimètre", "Assez haut pour qu'un chat " + (L === 1 ? "maigre " : "") + "passe dessous"], good: 2 },
+calc: { label: "Calcule cette hauteur (en cm, au dixième)", value: Math.round(h * 10) / 10, round: 0.1 },
+reveal: "Périmètre " + M("P = 2\\pi r") + ". Si " + M("P") + " grandit de " + M(L + "\\ \\text{m}") + ", " + M("r") + " grandit de " + M("\\frac{" + L + "}{2\\pi} \\approx " + N(h / 100, 3)) + " m, soit " + M(N(h, 1) + "\\ \\text{cm}") + ". Surprise : ce résultat ne dépend pas du rayon de la Terre. Ce serait pareil autour d'un ballon de foot !" };
+} });
+add({ key: "tete", fam: "paradoxe", uses: ["disque"], outil: "le périmètre du cercle : la tête décrit un cercle de rayon plus grand (r + ta taille).",
+make() {
+const t = pk([1.55, 1.6, 1.65, 1.7]), d = 2 * Math.PI * t;
+return { titre: "La tête ou les pieds ?", q: "Imagine que tu fasses le tour de la Terre à pied, le long de l'équateur. Tu mesures " + M(t.toFixed(2).replace(".", "{,}") + "\\ \\text{m}") + ".",
+bet: { q: "Qui parcourt la plus grande distance ?", choices: ["Tes pieds", "Ta tête, de quelques millimètres", "Ta tête, de plusieurs mètres", "Les deux, exactement autant"], good: 2 },
+calc: { label: "De combien de mètres la tête parcourt-elle plus que les pieds ? (au dixième)", value: Math.round(d * 10) / 10, round: 0.1 },
+reveal: "Les pieds décrivent un cercle de rayon " + M("r") + ", la tête un cercle de rayon " + M("r + " + N(t)) + ". Différence : " + M("2\\pi (r + " + N(t) + ") - 2\\pi r = 2\\pi \\cdot " + N(t) + " \\approx " + N(d, 1)) + " m. Encore une fois, le rayon de la Terre a disparu du calcul." };
+} });
+add({ key: "vmoy", fam: "paradoxe", uses: ["vitesse"], outil: "la vitesse moyenne : distance totale ÷ durée totale (et non la moyenne des deux vitesses).",
+make() {
+const [v1, v2, d] = pk([[60, 40, 120], [30, 60, 60], [60, 90, 180], [40, 120, 120], [50, 75, 150], [80, 120, 240]]), t1 = d / v1, t2 = d / v2, vm = (2 * d) / (t1 + t2), veh = pk(["en voiture", "en scooter", "en bus"]);
+return { titre: "L'aller et le retour", q: "Tu fais " + M(d + "\\ \\text{km}") + " " + veh + " à " + M(v1 + "\\ \\text{km/h}") + " de moyenne, puis le même trajet au retour à " + M(v2 + "\\ \\text{km/h}") + ".",
+bet: { q: "Ta vitesse moyenne sur l'aller-retour est…", choices: ["exactement " + String((v1 + v2) / 2).replace(".", ",") + " km/h", "moins de " + String((v1 + v2) / 2).replace(".", ",") + " km/h", "plus de " + String((v1 + v2) / 2).replace(".", ",") + " km/h"], good: 1 },
+calc: { label: "Calcule ta vitesse moyenne (en km/h)", value: vm },
+reveal: "Aller : " + M(d + " \\div " + v1 + " = " + N(t1)) + " h ; retour : " + M(d + " \\div " + v2 + " = " + N(t2)) + " h. Vitesse moyenne : " + M(2 * d + " \\div " + N(t1 + t2) + " = " + N(vm)) + " km/h. Tu passes plus de temps à la vitesse lente : elle pèse plus dans la moyenne." };
+} });
+add({ key: "patates", fam: "paradoxe", uses: ["pct"], outil: "les pourcentages : ce qui ne change pas (la matière sèche) sert de point d'appui.",
+make() {
+const m = pk([50, 100, 200]), [w1, w2] = pk([[99, 98], [99, 97], [98, 96], [99, 96]]), dry = (m * (100 - w1)) / 100, F = dry / ((100 - w2) / 100), [food, fem] = pk([["pommes de terre", 1], ["concombres", 0], ["pastèques", 1]]), E = fem ? "elles" : "ils", fa = fem ? "faites" : "faits";
+return { titre: "Les " + food + " qui sèchent", q: "Tu as " + M(m + "\\ \\text{kg}") + " de " + food + ", " + fa + " à " + pc(w1) + " d'eau. Tu les laisses sécher au soleil, et maintenant " + E + " sont " + fa + " à " + pc(w2) + " d'eau.",
+bet: { q: "Combien pèsent-" + E + " maintenant ?", choices: ["Presque pareil (un peu moins de " + m + " kg)", "Environ les trois quarts", "Beaucoup moins : la moitié ou moins"], good: 2 },
+calc: { label: "Leur masse maintenant (en kg, au dixième ou en fraction)", value: F, round: Number.isInteger(r6(F * 10)) ? undefined : 0.1 },
+reveal: "La matière sèche ne s'évapore pas : " + pc(100 - w1) + " de " + m + " kg = " + M(N(dry)) + " kg. Maintenant, elle représente " + pc(100 - w2) + " de la masse : " + M(N(dry) + " \\div " + N((100 - w2) / 100) + " = " + N(F)) + " kg. La part sèche a été multipliée par " + N((100 - w2) / (100 - w1)) + " : la masse est divisée d'autant." };
+} });
+add({ key: "monty", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : ton premier choix a 1 chance sur 3 d'être bon ; l'animateur, qui sait, ne change pas cela.",
+make() {
+const c = pk([
+{ n: "portes", un: "une porte", lot: "une voiture", vides: "des chèvres", d: "derrière l'une", d2: "derrière les deux autres", v: "ouvre une des deux autres, derrière laquelle il y a une chèvre", ch: "une" },
+{ n: "gobelets", un: "un gobelet", lot: "une bille", vides: "rien", d: "sous l'un", d2: "sous les deux autres", v: "soulève un des deux autres : il est vide", ch: "un" },
+{ n: "boîtes", un: "une boîte", lot: "un billet de concert", vides: "des chaussettes", d: "dans l'une", d2: "dans les deux autres", v: "ouvre une des deux autres : des chaussettes", ch: "une" }]);
+return { titre: "Garder ou changer ?", q: "Il y a 3 " + c.n + " : " + c.d + " se trouve " + c.lot + ", " + c.d2 + ", " + c.vides + ". Tu en choisis " + c.ch + ". L'animateur, qui sait où est le lot, " + c.v + ". Il te propose de changer pour " + (c.ch === "un" ? "le dernier" : "la dernière") + ".",
+bet: { q: "Que fais-tu ?", choices: ["Je garde mon choix", "Je change", "C'est pareil : une chance sur deux"], good: 1 },
+calc: { label: "Probabilité de gagner si tu changes (fraction)", value: 2 / 3 },
+reveal: "Ton premier choix est bon dans 1 cas sur 3 : alors changer fait perdre. Dans les 2 autres cas, tu as choisi " + c.un + " perdant" + (c.ch === "une" ? "e" : "") + ", l'animateur est <b>obligé</b> de montrer l'autre mauvais, et changer fait gagner. Donc " + M("P(\\text{gagner en changeant}) = \\frac{2}{3}") + ". Fais l'essai avec 3 cartes et un ami : sur 30 parties, tu verras." };
+} });
+add({ key: "anniv", fam: "paradoxe", uses: ["proba"], outil: "le dénombrement : avec n personnes, il y a n(n − 1) ÷ 2 paires possibles, bien plus qu'on ne croit.",
+make() {
+const n = pk([23, 25, 28, 30]), pairs = (n * (n - 1)) / 2; let q = 1; for (let k = 0; k < n; k++) q *= (365 - k) / 365; const p = (1 - q) * 100;
+return { titre: "Le même anniversaire", q: "Dans une classe de " + M(n) + " élèves, on cherche deux élèves nés le même jour de l'année (pas forcément la même année).",
+bet: { q: "La probabilité d'en trouver au moins deux est…", choices: ["très petite (moins de 10 %)", "environ 1 chance sur 2, ou plus", "presque certaine (plus de 99 %)"], good: 1 },
+calc: { label: "Combien de paires d'élèves différentes peut-on former dans cette classe ?", value: pairs },
+reveal: "Chaque élève forme une paire avec les " + (n - 1) + " autres : " + M("\\frac{" + n + " \\cdot " + (n - 1) + "}{2} = " + pairs) + " paires (on divise par 2, car la paire A-B est la même que B-A). Chacune a une petite chance d'être « gagnante », mais il y en a beaucoup : la probabilité vaut environ " + pc(p, 0) + ". Teste avec ta classe !" };
+} });
+add({ key: "pliage", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : chaque pliage multiplie l'épaisseur par 2, donc k pliages par 2^k.",
+make() {
+const k = pk([8, 10, 12]), e = 0.01 * 2 ** k, lune = (0.1 * 2 ** 42) / 1e6;
+return { titre: "Plier une feuille", q: "Une feuille de papier a une épaisseur de " + M("0{,}1\\ \\text{mm}") + ". À chaque pliage en deux, son épaisseur double. (En vrai, on ne réussit pas plus de 7 ou 8 pliages.)",
+bet: { q: "Si on pouvait la plier 42 fois, son épaisseur serait…", choices: ["celle d'un immeuble", "la hauteur du Cervin", "plus que la distance Terre–Lune"], good: 2 },
+calc: { label: "Épaisseur après " + k + " pliages (en cm, au dixième)", value: Math.round(e * 10) / 10, round: 0.1 },
+reveal: "Après " + k + " pliages : " + M("0{,}1 \\cdot 2^{" + k + "} = " + N(0.1 * 2 ** k)) + " mm, soit " + M(N(e, 1)) + " cm. Après 42 : " + M("0{,}1 \\cdot 2^{42}") + " mm ≈ " + M(N(Math.round(lune / 1000) * 1000)) + " km. La Lune est à environ 384'000 km : on la dépasse !" };
+} });
+add({ key: "centimes", fam: "paradoxe", uses: ["puiss"], outil: "les puissances de 2 : une croissance qui double chaque jour finit par exploser (croissance exponentielle).",
+make() {
+const big = pk([10000, 100000, 1000000]), j = pk([15, 18, 20]), vj = 2 ** (j - 1) / 100, v30 = 2 ** 29 / 100;
+return { titre: "Le cadeau qui double", q: "On te propose deux cadeaux. A : " + chf(big) + " tout de suite. B : 1 centime le 1er jour, 2 centimes le 2e, 4 le 3e… le montant double chaque jour, pendant 30 jours (tu reçois le montant du 30e jour).",
+bet: { q: "Que choisis-tu ?", choices: ["Le cadeau A", "Le cadeau B", "C'est à peu près pareil"], good: 1 },
+calc: { label: "Combien reçois-tu le " + j + "e jour avec B ? (en CHF)", value: vj, round: 0.01 },
+reveal: "Le jour " + M("n") + ", on reçoit " + M("2^{n-1}") + " centimes. Jour " + j + " : " + M("2^{" + (j - 1) + "} = " + N(2 ** (j - 1))) + " centimes = " + chf(vj) + ". Jour 30 : " + M("2^{29}") + " centimes ≈ " + chf(Math.round(v30)) + " !" };
+} });
+add({ key: "cube", fam: "paradoxe", uses: ["vol", "puiss"], outil: "l'agrandissement : longueurs ×k, aires ×k², volumes ×k³.",
+make() {
+const k = pk([2, 3]), a = pk([2, 3, 4, 5]), obj = pk(["un cube de chocolat", "une boîte cubique", "un dé en bois"]);
+return { titre: "Deux fois plus grand ?", q: "On fabrique " + obj + " d'arête " + M(a + "\\ \\text{cm}") + ". Puis un modèle " + (k === 2 ? "deux" : "trois") + " fois plus grand : toutes les longueurs sont multipliées par " + M(k) + ".",
+bet: { q: "Le volume est multiplié par…", choices: [String(k), String(k * k), String(k ** 3)], good: 2 },
+calc: { label: "Volume du grand modèle (en cm³)", value: (k * a) ** 3 },
+reveal: "Petit : " + M(a + "^3 = " + a ** 3) + " cm³. Grand : arête " + M(k * a) + " cm, " + M((k * a) + "^3 = " + (k * a) ** 3) + " cm³, soit " + M(k ** 3) + " fois plus (" + M(k + " \\cdot " + k + " \\cdot " + k) + " : une fois par dimension). C'est pour ça qu'un éléphant a des pattes si épaisses." };
+} });
+add({ key: "des", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : on compte les cas favorables parmi les 36 cas également probables.",
+make() {
+const s = pk([5, 6, 8, 9, 10]), fav = 6 - Math.abs(7 - s), g = gcd(fav, 36);
+return { titre: "La somme des deux dés", q: "On lance deux dés et on additionne les points. Ton ami parie sur " + M(s) + ", toi sur " + M(12) + ".",
+bet: { q: "Qui a le plus de chances de gagner ?", choices: ["Toi (12)", "Ton ami (" + s + ")", "C'est pareil : toutes les sommes se valent"], good: 1 },
+calc: { label: "Probabilité d'obtenir une somme de " + s + " (fraction)", value: fav / 36 },
+reveal: "Il y a " + M("6 \\cdot 6 = 36") + " résultats également probables (dé 1, dé 2). Pour 12, un seul : (6 ; 6). Pour " + s + " : " + fav + " cas, donc " + M("\\frac{" + fav + "}{36}" + (g > 1 ? " = \\frac{" + fav / g + "}{" + 36 / g + "}" : "")) + ". La somme 7 est la plus fréquente (6 cas)." };
+} });
+add({ key: "moyenne", fam: "paradoxe", uses: ["diagr"], outil: "la moyenne est sensible aux valeurs extrêmes ; la médiane l'est beaucoup moins.",
+make() {
+const n = pk([9, 19]), s = pk([4500, 5000, 5500]), boss = pk([40000, 60000, 80000]), mean = (n * s + boss) / (n + 1);
+return { titre: "Le salaire moyen", q: "Une petite entreprise : " + M(n) + " employés gagnent " + chf(s) + " par mois, la patronne " + chf(boss) + ". L'annonce d'emploi dit : « Salaire moyen chez nous : " + chf(Math.round(mean)) + " ! »",
+bet: { q: "Ce salaire moyen donne-t-il une bonne idée de ce que tu gagnerais ?", choices: ["Oui, c'est ce que gagnent la plupart", "Non : il est gonflé par un seul salaire", "Non : il est trop bas"], good: 1 },
+calc: { label: "Calcule ce salaire moyen (en CHF, à l'unité)", value: Math.round(mean), round: 1 },
+reveal: "Moyenne : " + M("\\frac{" + n + " \\cdot " + N(s) + " + " + N(boss) + "}{" + (n + 1) + "} \\approx " + N(mean, 0)) + " CHF. Pourtant, " + n + " personnes sur " + (n + 1) + " gagnent " + chf(s) + " : c'est la <b>médiane</b>. Une seule valeur extrême tire la moyenne vers le haut." };
+} });
 
 
-(function () {
-const R2 = {
-litelab: ["Écrire une expression littérale", "Une lettre remplace un nombre qu'on ne connaît pas, ou n'importe quel nombre.",
-"Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » commence par « le triple de » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » commence par « la somme » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\). Avec \\(n\\) entier : \\(2n\\) est pair, \\(2n + 1\\) est impair, \\(n\\) et \\(n + 1\\) sont consécutifs.",
-["Le double de \\(x\\), diminué de 7 : \\(2x - 7\\).", "Le carré de la somme de \\(a\\) et \\(b\\) : \\((a + b)^2\\).", "Périmètre d'un rectangle \\(x\\) sur \\(x + 3\\) : \\(2x + 2(x + 3) = 4x + 6\\)."],
-"Sans parenthèses, la multiplication passe avant l'addition : \\(3x + 5\\) n'est pas \\(3(x + 5)\\)."],
-valnum: ["Calculer la valeur d'une expression", "Remplacer une lettre par un nombre, c'est substituer.",
-"On remplace chaque lettre par sa valeur, entre parenthèses si elle est négative. Puis on respecte les priorités : puissances, puis multiplications et divisions, puis additions et soustractions.",
-["\\(3x^2 - 2x\\) pour \\(x = -2\\) : \\(3 \\cdot (-2)^2 - 2 \\cdot (-2) = 12 + 4 = 16\\).", "\\(a^2 - 3ab\\) pour \\(a = -1\\), \\(b = 2\\) : \\(1 + 6 = 7\\)."],
-"\\((-2)^2 = 4\\), mais \\(-2^2 = -4\\) : sans parenthèses, le carré ne porte que sur 2."],
-reduire: ["Réduire une expression", "Réduire, c'est regrouper les termes semblables.",
-"Deux termes sont semblables s'ils ont exactement la même partie littérale (mêmes lettres, mêmes exposants). On additionne leurs coefficients. On ordonne ensuite du plus grand exposant au plus petit.",
-["\\(5x + 3 - 2x + 7 = 3x + 10\\).", "\\(3x^2 - 5x + 2x^2 + 7x = 5x^2 + 2x\\).", "\\(2xy + 3x - xy = xy + 3x\\)."],
-"\\(x\\) et \\(x^2\\) ne sont pas semblables : \\(3x + 2x^2\\) ne se réduit pas, et \\(x^2 + x^2 = 2x^2\\) (pas \\(x^4\\))."],
-monomes: ["Multiplier des monômes", "Un monôme est un produit d'un nombre (le coefficient) et de lettres.",
-"Pour multiplier des monômes, on multiplie les coefficients entre eux, puis les lettres entre elles : pour une même lettre, on additionne les exposants. Une lettre sans exposant a l'exposant 1. Pour une puissance, chaque facteur est élevé à cette puissance.",
-["\\(3x \\cdot 4x = 12x^2\\).", "\\(2x^3 \\cdot 5x^2 = 10x^5\\).", "\\((-3x^2)^2 = 9x^4\\)."],
-"On additionne les exposants quand on multiplie : \\(x^2 \\cdot x^3 = x^5\\), pas \\(x^6\\)."],
-parenth: ["Supprimer des parenthèses", "Le signe devant une parenthèse décide de ce qui arrive aux termes à l'intérieur.",
-"Précédée de « + », une parenthèse disparaît sans rien changer. Précédée de « − », elle disparaît et chaque terme à l'intérieur change de signe. Avec des crochets, on commence par l'intérieur.",
-["\\(x + (3 - 2x) = x + 3 - 2x = -x + 3\\).", "\\(x - (3 - 2x) = x - 3 + 2x = 3x - 3\\).", "\\(-(4x - 7 + y) = -4x + 7 - y\\)."],
-"Le « − » change le signe de <b>tous</b> les termes, pas seulement du premier."],
-distrib: ["Développer", "Développer, c'est transformer un produit en somme.",
-"Simple distributivité : \\(k(a + b) = ka + kb\\). Double distributivité : chaque terme de la première parenthèse multiplie chaque terme de la deuxième, \\((a + b)(c + d) = ac + ad + bc + bd\\). On réduit ensuite.",
-["\\(3(2x - 5) = 6x - 15\\).", "\\((x + 2)(x - 5) = x^2 - 5x + 2x - 10 = x^2 - 3x - 10\\).", "\\(2x(4x^2 + x - 3) = 8x^3 + 2x^2 - 6x\\)."],
-"Dans \\((x + 2)(x - 5)\\), il y a 4 produits : n'oublie pas les produits « croisés »."],
-idrem: ["Identités remarquables", "Trois produits reviennent si souvent qu'on les connaît par cœur.",
-"\\((a + b)^2 = a^2 + 2ab + b^2\\). \\((a - b)^2 = a^2 - 2ab + b^2\\). \\((a + b)(a - b) = a^2 - b^2\\). Le terme du milieu, \\(2ab\\), s'appelle le double produit.",
-["\\((x + 3)^2 = x^2 + 6x + 9\\).", "\\((2x - 5)^2 = 4x^2 - 20x + 25\\).", "\\((x + 4)(x - 4) = x^2 - 16\\)."],
-"\\((x + 3)^2\\) n'est pas \\(x^2 + 9\\) : il manque le double produit \\(6x\\)."],
-factor: ["Factoriser", "Factoriser, c'est transformer une somme en produit : le contraire de développer.",
-"Mise en évidence : on cherche le facteur commun (nombre, lettre ou parenthèse) et on l'écrit devant, \\(ka + kb = k(a + b)\\). Sinon, on reconnaît une identité : \\(a^2 - b^2 = (a - b)(a + b)\\), \\(a^2 + 2ab + b^2 = (a + b)^2\\). Factoriser au maximum : on continue tant qu'un facteur se factorise encore. On vérifie toujours en développant.",
-["\\(6x + 9 = 3(2x + 3)\\).", "\\(x^2 - 25 = (x - 5)(x + 5)\\).", "\\(2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)\\)."],
-"Dans \\(3x(2x + 1) - (2x + 1)\\), le deuxième terme vaut \\(-1 \\cdot (2x + 1)\\) : il reste \\(-1\\), donc \\((2x + 1)(3x - 1)\\)."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
 
-const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
-const nb = (v) => String(+(+v).toFixed(3)).replace(".", ",").replace("-", "−");
-const term = (c, l, first) => { const s = c < 0 ? (first ? "−" : " − ") : first ? "" : " + "; const a = Math.abs(c); return s + (l ? (a === 1 ? "" : a) + l : a); };
-const poly = (ts) => { const f = ts.filter(([c]) => c !== 0); return f.length ? f.map(([c, l], i) => term(c, l, i === 0)).join("") : "0"; };
+const P = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+const mag = (v, opts) => { const good = opts.findIndex((o, i) => i === opts.length - 1 || v < Math.sqrt(o * opts[i + 1])); return good; };
+add({ key: "coeur", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de durées (minutes → heures → jours → année).",
+make() {
+const b = pk([60, 70, 80]), v = b * 60 * 24 * 365, opts = [40000, 4e6, 4e7, 4e9];
+return { titre: "Boum-boum", q: "Au repos, ton cœur bat environ " + M(b) + " fois par minute.",
+bet: { q: "Combien de fois bat-il en une année ?", choices: ["environ 40'000 fois", "environ 4 millions de fois", "environ 40 millions de fois", "environ 4 milliards de fois"], good: mag(v, opts) },
+calc: { label: "Calcule le nombre de battements en une année (365 jours)", value: v, range: [v * 0.95, v * 1.05] },
+reveal: M(b + " \\cdot 60 \\cdot 24 \\cdot 365 = " + N(v)) + " : plus de " + P(Math.floor(v / 1e6)) + " millions de battements par an, sans jamais s'arrêter." };
+} });
+add({ key: "cheveux", fam: "fermi", uses: ["decmul"], outil: "la multiplication par un grand nombre et les conversions (mm → m).",
+make() {
+const n = pk([100000, 120000, 150000]), g = pk([0.3, 0.35, 0.4]), v = (n * g) / 1000;
+return { titre: "Tes cheveux poussent", q: "Tu as environ " + M(N(n)) + " cheveux sur la tête. Chacun pousse d'environ " + M(N(g) + "\\ \\text{mm}") + " par jour.",
+bet: { q: "Mis bout à bout, de combien tes cheveux poussent-ils en tout chaque jour ?", choices: ["quelques millimètres", "quelques centimètres", "quelques mètres", "plusieurs dizaines de mètres"], good: 3 },
+calc: { label: "Longueur totale poussée en un jour (en m)", value: r6(v), range: [v * 0.95, v * 1.05] },
+reveal: M(N(n) + " \\cdot " + N(g) + " = " + N(n * g)) + " mm, soit " + M(N(v)) + " m par jour, à peu près la longueur d'une piscine !" };
+} });
+add({ key: "leman", fam: "fermi", sys: "CH", uses: ["decdiv"], outil: "la division et les conversions de longueurs (km → m).",
+make() {
+const f = pk([200, 250]), L = pk([12.5, 11]), rl = (f * L) / 100, v = 200000 / rl;
+return { titre: "Le tour du Léman en papier toilette", q: "La rive du Léman mesure environ " + M("200\\ \\text{km}") + ". Un rouleau de papier toilette a " + M(f) + " feuilles de " + M(N(L) + "\\ \\text{cm}") + ".",
+bet: { q: "Combien de rouleaux pour faire le tour du lac ?", choices: ["environ 80", "environ 800", "environ 8'000", "environ 80'000"], good: mag(v, [80, 800, 8000, 80000]) },
+calc: { label: "Nombre de rouleaux nécessaires (arrondi)", value: Math.round(v), range: [v * 0.95, v * 1.05] },
+reveal: "Un rouleau : " + M(f + " \\cdot " + N(L) + " = " + N(f * L)) + " cm = " + M(N(rl)) + " m. " + M("200\\text{'}000 \\div " + N(rl) + " \\approx " + N(Math.round(v))) + " rouleaux." };
+} });
+add({ key: "milliard", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions de durées (secondes → années).",
+make() {
+const what = pk([["un milliard de secondes", 1e9, "ans"], ["un million de secondes", 1e6, "jours"]]), v = what[2] === "ans" ? what[1] / (3600 * 24 * 365) : what[1] / (3600 * 24);
+const ch = what[2] === "ans" ? ["environ 3 ans", "environ 32 ans", "plus de 300 ans"] : ["environ 1 jour", "environ 12 jours", "environ 1 an"];
+return { titre: "Un " + what[0].split(" ")[1] + " de secondes", q: "On fête souvent les anniversaires en années. Et si on fêtait " + what[0] + " ?",
+bet: { q: what[0].charAt(0).toUpperCase() + what[0].slice(1) + ", ça dure…", choices: ch, good: 1 },
+calc: { label: "Combien " + (what[2] === "ans" ? "d'années" : "de jours") + " ? (au dixième)", value: Math.round(v * 10) / 10, range: [v * 0.92, v * 1.08] },
+reveal: what[2] === "ans" ? "Une année : " + M("3600 \\cdot 24 \\cdot 365 = 31\\text{'}536\\text{'}000") + " s. " + M("10^9 \\div 31\\text{'}536\\text{'}000 \\approx " + N(v, 1)) + " ans. Un milliard, c'est mille fois un million !" : "Un jour : " + M("3600 \\cdot 24 = 86\\text{'}400") + " s. " + M("1\\text{'}000\\text{'}000 \\div 86\\text{'}400 \\approx " + N(v, 1)) + " jours. Et un milliard de secondes ? Environ 32 ans !" };
+} });
+add({ key: "pas", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions (km → m).",
+make() {
+const [trip, d] = pk([["de Genève à Lausanne", 60], ["de Genève à Nyon", 25], ["de Lausanne à Montreux", 28]]), p = pk([0.6, 0.7, 0.75]), v = (d * 1000) / p;
+return { titre: "À pied !", q: "Tu marches " + trip + " (environ " + M(d + "\\ \\text{km}") + "). Un de tes pas mesure environ " + M(N(p) + "\\ \\text{m}") + ".",
+bet: { q: "Combien de pas fais-tu ?", choices: ["moins de 10'000", "entre 10'000 et 200'000", "plus d'un million"], good: v < 1e4 ? 0 : v < 2e5 ? 1 : 2 },
+calc: { label: "Calcule le nombre de pas (arrondi)", value: Math.round(v), range: [v * 0.97, v * 1.03] },
+reveal: M(d + "\\ \\text{km} = " + N(d * 1000) + "\\ \\text{m}") + " ; " + M(N(d * 1000) + " \\div " + N(p) + " \\approx " + N(Math.round(v))) + " pas. Une montre connectée en compte environ 10'000 par jour chez quelqu'un d'actif." };
+} });
+add({ key: "compter", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions de durées.",
+make() {
+const n = pk([1e6, 1e5]), v = n / 86400;
+return { titre: "Compter jusqu'à " + P(n), q: "Tu comptes à voix haute : un nombre par seconde, sans jamais t'arrêter (ni pour dormir, ni pour manger).",
+bet: { q: "Combien de temps pour arriver à " + P(n) + " ?", choices: n === 1e6 ? ["environ 3 heures", "environ 12 jours", "environ 1 an"] : ["environ 1 heure", "environ un jour", "environ un mois"], good: 1 },
+calc: { label: "Combien de jours ? (au dixième)", value: Math.round(v * 10) / 10, range: [v * 0.92, v * 1.08] },
+reveal: "Un jour = " + M("24 \\cdot 3600 = 86\\text{'}400") + " s. " + M(N(n) + " \\div 86\\text{'}400 \\approx " + N(v, 1)) + " jour" + (v >= 2 ? "s" : "") + ". En vrai, les grands nombres se disent lentement : « sept cent quatre-vingt-dix-neuf mille… » prend plus d'une seconde !" };
+} });
+add({ key: "douche", fam: "fermi", uses: ["decmul"], outil: "la multiplication et la comparaison de volumes (litres).",
+make() {
+const deb = pk([8, 10, 12]), m = pk([5, 8, 10]), v = deb * m * 365, bain = 150;
+return { titre: "L'eau de la douche", q: "Une douche débite environ " + M(deb) + " litres d'eau par minute. Tu prends chaque jour une douche de " + M(m + "\\ \\text{min}") + ".",
+bet: { q: "En une année, cela fait combien de baignoires pleines (" + bain + " L) ?", choices: ["moins de 10", "entre 10 et 50", "entre 50 et 500", "plus de 500"], good: v / bain < 10 ? 0 : v / bain < 50 ? 1 : v / bain < 500 ? 2 : 3 },
+calc: { label: "Litres d'eau en une année", value: v, range: [v * 0.97, v * 1.03] },
+reveal: M(deb + " \\cdot " + m + " \\cdot 365 = " + N(v)) + " litres, soit environ " + P(v / bain) + " baignoires (" + M(N(v) + " \\div " + bain) + ")." };
+} });
 
-Object.assign(ACTIVE, {
 
-litelab: {
+add({ key: "poignees", fam: "enigme", uses: [], outil: "le dénombrement : chacun serre n − 1 mains, et chaque poignée est comptée deux fois.",
+make() {
+const n = R.int(6, 14), v = (n * (n - 1)) / 2, ctx = pk(["À une fête", "Au début d'un match de basket", "Pour le dernier jour de l'année"]);
+return { titre: "Les poignées de main", q: ctx + ", " + M(n) + " personnes se serrent toutes la main, une seule fois par paire.",
+bet: { q: "Combien de poignées de main en tout ?", choices: ["moins de " + 2 * n, "entre " + 2 * n + " et " + n * n, "plus de " + n * n], good: v < 2 * n ? 0 : v <= n * n ? 1 : 2 },
+calc: { label: "Nombre de poignées de main", value: v },
+reveal: "Chacun serre " + M(n - 1) + " mains : " + M(n + " \\cdot " + (n - 1) + " = " + n * (n - 1)) + ". Mais chaque poignée relie deux personnes : on l'a comptée deux fois. " + M(n * (n - 1) + " \\div 2 = " + v) + "." };
+} });
+add({ key: "chaussettes", fam: "enigme", uses: [], outil: "le raisonnement du « pire cas » (principe des tiroirs).",
+make() {
+const r = R.int(5, 12), b = R.int(5, 12), two = R.rand() < 0.5, v = two ? b + 2 : 3;
+return { titre: "Dans le noir", q: "Ton tiroir contient " + M(r) + " chaussettes rouges et " + M(b) + " bleues, toutes mélangées. Il fait noir : tu ne vois pas les couleurs.",
+bet: { q: two ? "Combien dois-tu en prendre, au minimum, pour être <b>sûr</b> d'avoir deux rouges ?" : "Combien dois-tu en prendre, au minimum, pour être <b>sûr</b> d'avoir deux chaussettes de la même couleur ?", choices: two ? ["2", String(b + 2), String(r + b)] : ["3", String(Math.max(r, b) + 1), String(r + b)], good: two ? 1 : 0 },
+calc: { label: "Nombre minimum de chaussettes", value: v },
+reveal: two ? "Pire cas : tu tires d'abord les " + b + " bleues. Il en faut encore 2, forcément rouges : " + M(b + " + 2 = " + (b + 2)) + "." : "Avec 2 chaussettes, tu peux avoir une rouge et une bleue. La 3e est forcément de la même couleur que l'une des deux : 3 suffisent, quel que soit le nombre de chaussettes !" };
+} });
+add({ key: "gauss", fam: "enigme", uses: [], outil: "l'astuce de Gauss : on additionne la somme avec elle-même à l'envers, chaque paire vaut n + 1.",
+make() {
+const n = pk([40, 50, 60, 80, 100, 200]), v = (n * (n + 1)) / 2;
+return { titre: "L'astuce du petit Gauss", q: "Vers 1785, un maître d'école demande à ses élèves d'additionner tous les nombres de 1 à " + M(n) + ". Le petit Carl Friedrich Gauss répond au bout d'une minute.",
+bet: { q: "Le résultat est environ…", choices: [P(n * 10), P(n * n / 2), P(n * n * 5)], good: 1 },
+calc: { label: "Calcule " + M("1 + 2 + 3 + \\dots + " + n), value: v },
+reveal: "Écris la somme deux fois, à l'endroit et à l'envers : " + M("(1 + " + n + ") + (2 + " + (n - 1) + ") + \\dots") + ". Chaque paire vaut " + M(n + 1) + ", et il y a " + M(n) + " paires : " + M(n + " \\cdot " + (n + 1) + " = " + N(n * (n + 1))) + ". C'est le double de la somme : " + M(N(n * (n + 1)) + " \\div 2 = " + N(v)) + "." };
+} });
+add({ key: "carres", fam: "enigme", uses: [], outil: "le dénombrement méthodique : on compte les carrés taille par taille (1 × 1, 2 × 2, …).",
+make() {
+const k = pk([3, 4, 5]), v = (k * (k + 1) * (2 * k + 1)) / 6, s = 150 / k;
+let g = ""; for (let i = 0; i <= k; i++) g += '<line x1="' + (75 + i * s) + '" y1="10" x2="' + (75 + i * s) + '" y2="160" class="f-line"/><line x1="75" y1="' + (10 + i * s) + '" x2="225" y2="' + (10 + i * s) + '" class="f-line"/>';
+const fig = '<svg class="fig" viewBox="0 0 300 170" role="img" aria-label="grille de ' + k + ' sur ' + k + '">' + g + "</svg>";
+return { titre: "Combien de carrés ?", q: "Voici une grille de " + M(k + " \\times " + k) + " cases.", fig,
+bet: { q: "Combien de carrés en tout (de toutes les tailles) ?", choices: [String(k * k), String(k * k + 1), "plus de " + (k * k + 1)], good: 2 },
+calc: { label: "Nombre total de carrés", value: v },
+reveal: Array.from({ length: k }, (_, i) => M((i + 1) + " \\times " + (i + 1)) + " : " + (k - i) ** 2).join(" ; ") + ". Total : " + M(Array.from({ length: k }, (_, i) => (k - i) ** 2).join(" + ") + " = " + v) + "." };
+} });
+add({ key: "escargot", fam: "enigme", uses: [], outil: "le raisonnement pas à pas : le dernier jour, l'escargot sort avant de glisser.",
+make() {
+const [D, a, b] = pk([[10, 3, 2], [12, 4, 2], [15, 5, 3], [20, 4, 3], [9, 3, 1]]), v = Math.ceil((D - a) / (a - b)) + 1, naive = D / (a - b);
+return { titre: "L'escargot dans le puits", q: "Un escargot est au fond d'un puits de " + M(D + "\\ \\text{m}") + ". Chaque jour, il monte de " + M(a + "\\ \\text{m}") + " ; chaque nuit, il glisse de " + M(b + "\\ \\text{m}") + ".",
+bet: { q: "Il gagne " + (a - b) + " m par jour… Il sort donc au bout de " + N(naive).replace("{,}", ",") + " jours ?", choices: ["Oui", "Non, il sort avant", "Non, il lui faut plus de temps"], good: 1 },
+calc: { label: "Au bout de combien de jours sort-il ?", value: v },
+reveal: "Le jour où il part d'au moins " + M(D - a) + " m, il atteint le haut <b>avant</b> la nuit. Pour arriver à " + M(D - a) + " m à raison de " + (a - b) + " m par jour, il faut " + (v - 1) + " jour" + (v > 2 ? "s" : "") + " ; le jour suivant, il sort : " + M(v) + " jours." };
+} });
+add({ key: "batte", fam: "enigme", uses: [], outil: "la mise en équation : si l'objet le moins cher coûte x, l'autre coûte x + la différence.",
+make() {
 
-retiens: { regle: "Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\).", exemple: ["Machine A « × 3, puis + 5 » : \\(3x + 5\\) ; 5 donne 20.", "Machine B « + 5, puis × 3 » : \\(3(x + 5) = 3x + 15\\) ; 5 donne 30.", "Toujours \\(B - A = 3x + 15 - (3x + 5) = 10\\)."] },
-predict: { q: "« Le triple de la somme de x et 5 » s'écrit…", choices: ["3x + 5", "3(x + 5)"], good: 1, why: "La phrase commence par « le triple de… » : c'est l'opération qu'on fait en dernier. On calcule d'abord la somme x + 5, puis on la triple. Il faut des parenthèses." },
-defis: ["Voici la machine A : « × 3, puis + 5 ». Trouve le nombre qui donne 20.", "Voici la machine B : « + 5, puis × 3 ». Trouve le nombre qui donne 30.", "Compare les deux machines : essaie trois nombres. Que vaut toujours B − A ?"],
-play(box, onWin) {
-let n = 2, step = 0; const seen = new Set();
+const [T, d, it] = pk([[110, 100, ["une batte de baseball", "une balle"]], [43, 40, ["une raquette de badminton", "un volant"]], [83, 80, ["une raquette de tennis", "une balle"]], [13, 12, ["un stylo-plume", "une cartouche d'encre"]], [128, 120, ["une trottinette", "une sonnette"]]]), v = r6((T - d) / 2);
+return { titre: "Le piège du prix", q: it[0].charAt(0).toUpperCase() + it[0].slice(1) + " et " + it[1] + " coûtent ensemble " + chf(T) + ". " + it[0].charAt(0).toUpperCase() + it[0].slice(1) + " coûte " + chf(d) + " de plus " + (/^une? /.test(it[1]) ? "qu'" : "que ") + it[1] + ".",
+bet: { q: "Combien coûte " + it[1] + " ?", choices: [(T - d).toFixed(2).replace(".", ",") + " CHF", v.toFixed(2).replace(".", ",") + " CHF", "Impossible à savoir"], good: 1 },
+calc: { label: "Prix " + (/^une? /.test(it[1]) ? "d'" : "de ") + it[1] + " (en CHF)", value: v, round: 0.01 },
+reveal: "Si " + it[1] + " coûtait " + (T - d).toFixed(2).replace(".", ",") + " CHF, " + it[0] + " coûterait " + T.toFixed(2).replace(".", ",") + " CHF : total " + (2 * T - d).toFixed(2).replace(".", ",") + " CHF, trop ! Avec " + M("x") + " le prix " + (/^une? /.test(it[1]) ? "d'" : "de ") + it[1] + " : " + M("x + (x + " + N(d) + ") = " + N(T)) + ", donc " + M("2x = " + N(r6(T - d))) + " et " + M("x = " + N(v)) + " CHF." };
+} });
+add({ key: "nenuphar", fam: "enigme", uses: [], outil: "le raisonnement à rebours : si la surface double chaque jour, la veille, elle en couvrait la moitié.",
+make() {
+const n = pk([20, 30, 40, 48, 60]);
+return { titre: "Les nénuphars", q: "Sur un étang, la surface couverte par les nénuphars double chaque jour. Au bout de " + M(n) + " jours, l'étang est entièrement couvert.",
+bet: { q: "Au bout de combien de jours était-il à moitié couvert ?", choices: [String(n / 2), String(n - 1), String(n - 2)], good: 1 },
+calc: { label: "Jour où l'étang était à moitié couvert", value: n - 1 },
+reveal: "La surface double chaque jour : la veille du jour " + n + ", elle était deux fois plus petite, donc la moitié. Jour " + M(n - 1) + ". (Et le jour " + (n - 5) + ", seulement " + M("\\frac{1}{32}") + " de l'étang : on ne voit presque rien venir.)" };
+} });
+add({ key: "machines", fam: "enigme", uses: [], outil: "la proportionnalité bien lue : chaque machine fabrique un objet en n minutes, en même temps que les autres.",
+make() {
+const n = pk([3, 5, 6, 8]), m = pk([60, 100, 120]), w = pk([["machines", "font", "gaufres"], ["imprimantes 3D", "impriment", "porte-clés"], ["robots", "emballent", "colis"]]);
+return { titre: "Les " + w[0], q: M(n) + " " + w[0] + " " + w[1] + " " + M(n) + " " + w[2] + " en " + M(n) + " minutes.",
+bet: { q: "Combien de temps faut-il à " + m + " " + w[0] + " pour " + m + " " + w[2] + " ?", choices: [m + " minutes", n + " minutes", "1 minute"], good: 1 },
+calc: { label: "Durée (en minutes)", value: n },
+reveal: "Chaque " + w[0].replace(/s( 3D)?$/, "$1") + " met " + n + " minutes pour un objet. " + m + " " + w[0] + " qui travaillent en même temps font " + m + " objets… en " + M(n) + " minutes." };
+} });
 
-const draw = () => {
-const A = 3 * n + 5, B = 3 * (n + 5);
-const mA = `<div class="act-out"><b>Machine A</b> <span class="small muted">(× 3, puis + 5)</span><br>3 · ${nb(n)} + 5 = <b>${nb(A)}</b></div>`;
-const mB = `<div class="act-out"><b>Machine B</b> <span class="small muted">(+ 5, puis × 3)</span><br>(${nb(n)} + 5) · 3 = <b>${nb(B)}</b></div>`;
-const body = step === 0 ? mA + '<div class="small muted">La machine A s\'écrit 3n + 5.</div>'
-: step === 1 ? mB + '<div class="small muted">Nouvelle machine : on ajoute 5 <b>d\'abord</b>. Elle s\'écrit 3(n + 5).</div>'
-: mA + mB + `<div class="act-out">B − A = ${nb(B)} − ${nb(A)} = <b>${nb(B - A)}</b></div><div class="small muted">Essais : ${seen.size} sur 3</div>`;
-box.innerHTML = actStepper("Nombre choisi", n, "n") + body;
-actBindStepper(box, "n", () => n, (v) => { n = v; seen.add(v); draw(); check(); }, -10, 20);
-};
-const check = () => {
-if (step === 0 && 3 * n + 5 === 20) { onWin(0, "n = 5 : 3 · 5 + 5 = 20."); step = 1; seen.clear(); draw(); }
-else if (step === 1 && 3 * (n + 5) === 30) { onWin(1, "n = 5 : (5 + 5) · 3 = 30. Même nombre de départ que pour A, mais pas le même résultat : l'ordre des opérations compte."); step = 2; seen.clear(); draw(); }
-else if (step === 2 && seen.size >= 3) { onWin(2, "B − A vaut toujours 10 : 3(n + 5) − (3n + 5) = 3n + 15 − 3n − 5 = 10. Le calcul littéral le prouve pour tous les nombres."); step = 3; }
-};
-draw();
-},
-},
 
-valnum: {
+add({ key: "recette", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité (règle de trois) : on passe par une personne.",
+make() {
+const base = pk([4, 6]), p = pk([3, 5, 7, 9].filter((x) => x !== base)), [ing, q0, u] = pk([["farine", 250, "g"], ["lait", 500, "ml"], ["chocolat", 200, "g"], ["sucre", 150, "g"]]), v = (q0 * p) / base, dish = pk(["gâteau", "crêpes", "cake"]);
+return { titre: "La recette", q: "La recette de " + dish + " pour " + M(base) + " personnes demande " + M(q0 + "\\ \\text{" + u + "}") + " de " + ing + ". Vous serez " + M(p) + ".",
+bet: { q: "Faut-il plus ou moins que " + (q0 + (p - base) * 50) + " " + u + " ?", choices: ["plus", "moins", "exactement"], good: v > q0 + (p - base) * 50 + 1e-9 ? 0 : v < q0 + (p - base) * 50 - 1e-9 ? 1 : 2 },
+calc: { label: "Quantité de " + ing + " pour " + p + " personnes (en " + u + ")", value: r6(v), round: 0.1 },
+reveal: "On passe par une personne : " + M(q0 + " \\div " + base + (Number.isInteger(q0 / base) ? " = " + q0 / base : " \\approx " + N(q0 / base, 2))) + " " + u + " chacune. Pour " + p + " : " + M(q0 + " \\div " + base + " \\cdot " + p + " = " + N(v, 1)) + " " + u + ". Le seuil du pari ajoutait 50 " + u + " par personne de plus : ce n'est pas proportionnel !" };
+} });
+add({ key: "pente", fam: "quotidien", uses: ["echelle"], outil: "la pente en % : dénivelé ÷ distance horizontale × 100.",
+make() {
+const p = pk([8, 10, 12, 15]), d = pk([1.5, 2, 2.5, 3]), v = (p / 100) * d * 1000;
+return { titre: "Le panneau de montagne", q: "Un panneau annonce une pente de " + pc(p) + " sur " + M(N(d) + "\\ \\text{km}") + " (distance horizontale).",
+bet: { q: "Une pente de 100 %, ce serait…", choices: ["un mur vertical", "une pente à 45°", "impossible"], good: 1 },
+calc: { label: "De combien de mètres montes-tu sur ces " + N(d).replace("{,}", ",") + " km ?", value: r6(v) },
+reveal: p + " % : on monte de " + p + " m pour 100 m à l'horizontale. Sur " + M(N(d * 1000) + "\\ \\text{m}") + " : " + M(N(d * 1000) + " \\cdot " + N(p / 100) + " = " + N(v)) + " m. À 100 %, on monte autant qu'on avance : c'est une pente à 45°, pas un mur." };
+} });
+add({ key: "forfait", fam: "quotidien", uses: ["decmul"], outil: "la comparaison de deux tarifs : prix fixe contre prix proportionnel à la consommation.",
+make() {
+const A = pk([25, 30, 35]), b0 = pk([5, 10]), c = pk([2, 2.5, 5]), g = pk([4, 6, 8, 10, 12]), B = b0 + c * g;
+if (Math.abs(B - A) < 1e-9) return this.make();
+return { titre: "Quel abonnement ?", q: "Abonnement A : " + chf(A) + " par mois, données illimitées. Abonnement B : " + chf(b0) + " par mois, plus " + chf(c) + " par Go de données. Tu utilises environ " + M(g + "\\ \\text{Go}") + " par mois.",
+bet: { q: "Lequel est le moins cher pour toi ?", choices: ["A, l'illimité", "B, au Go"], good: B < A ? 1 : 0 },
+calc: { label: "Combien coûterait B pour " + g + " Go ? (en CHF)", value: r6(B), round: 0.01 },
+reveal: "B : " + M(N(b0) + " + " + N(c) + " \\cdot " + g + " = " + N(B)) + " CHF, contre " + N(A) + " CHF pour A. " + (B < A ? "B est moins cher" : "A est moins cher") + ". Les deux coûtent pareil à " + M(N(r6((A - b0) / c))) + " Go : au-delà, l'illimité gagne." };
+} });
+add({ key: "demitarif", fam: "quotidien", uses: ["decdiv"], outil: "la division et l'arrondi vers le haut (il faut un nombre entier de trajets).",
+make() {
+const ab = pk([120, 150, 190]), t = pk([18.4, 22, 26.8, 31.6, 41.2]), save = t / 2, v = Math.ceil(ab / save), trip = pk(["un aller-retour chez ta grand-mère", "un aller-retour pour ton entraînement", "un aller-retour pour voir des amis"]);
+return { titre: "L'abonnement demi-tarif", q: "Un abonnement de train, du genre « demi-tarif », coûte " + chf(ab) + " par an (prix inventé pour l'exercice : renseigne-toi pour le vrai). Avec lui, chaque billet coûte la moitié du prix normal. Plein tarif, " + trip + " coûte " + chf(t) + ".",
+bet: { q: "Combien d'allers-retours faut-il pour qu'il soit rentable ?", choices: ["moins de 10", "entre 10 et 20", "plus de 20"], good: v < 10 ? 0 : v <= 20 ? 1 : 2 },
+calc: { label: "Nombre minimum d'allers-retours pour rentabiliser l'abonnement", value: v },
+reveal: "Chaque aller-retour fait économiser " + M(N(t) + " \\div 2 = " + N(save)) + " CHF. " + M(ab + " \\div " + N(save) + " \\approx " + N(ab / save, 2)) + " : il faut " + M(v) + " allers-retours (on arrondit vers le haut)." };
+} });
+add({ key: "essence", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : la consommation est donnée pour 100 km.",
+make() {
+const c = pk([5.5, 6.5, 7]), d = pk([160, 240, 280, 320]), pr = pk([1.8, 1.85, 1.9]), v = (c * d / 100) * pr, tr = pk([25, 35, 45]);
+return { titre: "Voiture ou train ?", q: "Une voiture consomme " + M(N(c) + "\\ \\text{L}") + " d'essence aux 100 km. Le trajet aller fait " + M(d + "\\ \\text{km}") + ", l'essence coûte " + chf(pr) + " le litre. En train, le billet aller coûte " + chf(tr) + " par personne.",
+bet: { q: "À quatre, l'essence de la voiture revient-elle moins cher que quatre billets de train ?", choices: ["Oui", "Non"], good: v < 4 * tr ? 0 : 1 },
+calc: { label: "Prix de l'essence pour ce trajet aller (en CHF, au centime)", value: r6(v), round: 0.01 },
+reveal: "Litres : " + M(N(c) + " \\cdot " + d + " \\div 100 = " + N(c * d / 100)) + ". Prix : " + M(N(c * d / 100) + " \\cdot " + N(pr) + " \\approx " + N(v, 2)) + " CHF, contre " + M("4 \\cdot " + tr + " = " + 4 * tr) + " CHF en train. (Sans compter l'usure, le parking… ni le climat.)" };
+} });
+add({ key: "ecran", fam: "quotidien", uses: ["pyth"], outil: "le théorème de Pythagore : la taille d'un écran est sa diagonale.",
+make() {
+const inch = pk([43, 50, 55, 65]), dcm = inch * 2.54, w = dcm * 16 / Math.sqrt(337), meuble = Math.round(w / 10) * 10 + pk([-5, 5]);
+return { titre: "L'écran dans le meuble", q: "Ta famille veut acheter un écran de " + M(inch) + " pouces et le poser dans un meuble de " + M(meuble + "\\ \\text{cm}") + " de large. Dans les magasins, la « taille » d'un écran est la longueur de sa <b>diagonale</b>, et un pouce vaut " + M("2{,}54\\ \\text{cm}") + ". L'écran est au format 16:9 : sa largeur et sa hauteur sont dans le rapport 16 pour 9.",
+bet: { q: "L'écran rentre-t-il dans le meuble ?", choices: ["Oui", "Non"], good: w <= meuble ? 0 : 1 },
+calc: { label: "Largeur de l'écran (en cm, au dixième)", value: Math.round(w * 10) / 10, round: 0.1 },
+reveal: "Diagonale : " + M(inch + " \\cdot 2{,}54 = " + N(dcm, 2)) + " cm. Avec une largeur de " + M("16k") + " et une hauteur de " + M("9k") + " : " + M("(16k)^2 + (9k)^2 = " + N(dcm, 2) + "^2") + ", donc " + M("k = " + N(dcm, 2) + " \\div \\sqrt{337} \\approx " + N(dcm / Math.sqrt(337), 3)) + " et la largeur vaut " + M("16k \\approx " + N(w, 1)) + " cm." };
+} });
 
-retiens: { exemple: ["\\(2x^2 - 3x\\) pour \\(x = 3\\) : \\(2 \\cdot 9 - 9 = 9\\).", "Pour \\(x = -2\\) : \\(2 \\cdot (-2)^2 - 3 \\cdot (-2) = 8 + 6 = 14\\).", "Pour \\(x = 1{,}5\\) : \\(2 \\cdot 2{,}25 - 4{,}5 = 0\\)."] },
-predict: { q: "Combien vaut x² pour x = −3 ?", choices: ["−9", "9", "−6"], good: 1, why: "(−3)² = (−3) · (−3) = 9 : le carré d'un nombre négatif est positif." },
-defis: ["Trouve un nombre x qui donne 9 pour 2x² − 3x.", "Trouve un nombre négatif x qui donne 14.", "Trouve un nombre x non nul qui donne 0."],
-play(box, onWin) {
-let k = 2, step = 0; const x = () => k / 2;
-const draw = () => {
-const v = 2 * x() * x() - 3 * x();
-box.innerHTML = actStepper("x", nb(x()), "x") + `<div class="act-out">2 · (${nb(x())})² − 3 · (${nb(x())}) = 2 · ${nb(x() * x())} ${-3 * x() < 0 ? "−" : "+"} ${nb(Math.abs(3 * x()))} = <b>${nb(v)}</b></div>`;
-box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { k = Math.max(-8, Math.min(8, k + +b.dataset.d)); draw(); check(); }));
-$hint(box, "Chaque clic change x de 0,5.");
-};
-const check = () => {
-const v = 2 * x() * x() - 3 * x();
-if (step === 0 && v === 9) { onWin(0, "x = " + nb(x()) + " : 2 · " + nb(x() * x()) + " − " + nb(3 * x()).replace("−", "(−") + (x() < 0 ? ")" : "") + " = 9."); step = 1; }
-else if (step === 1 && v === 14 && x() < 0) { onWin(1, "x = −2 : 2 · 4 + 6 = 14. Le carré de −2 est positif, et −3 · (−2) = +6."); step = 2; }
-else if (step === 2 && v === 0 && x() !== 0) { onWin(2, "x = 1,5 : 2 · 2,25 − 4,5 = 0."); step = 3; }
-};
-draw();
-},
-},
 
-reduire: {
-predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
-defis: ["Compte les tuiles : écris 3x + 5 − x + 2 − 4 sous forme réduite.", "Même chose : 2x² + 3x − x² + x − 6.", "Et : −x² + 4x + 3x² − 7x + 1."],
-play(box, onWin) {
-const E = [[[3, "x"], [5, ""], [-1, "x"], [2, ""], [-4, ""]], [[2, "x²"], [3, "x"], [-1, "x²"], [1, "x"], [-6, ""]], [[-1, "x²"], [4, "x"], [3, "x²"], [-7, "x"], [1, ""]]];
-let step = 0, c2 = 0, c1 = 0, c0 = 0;
-const want = () => { const s = { "x²": 0, x: 0, "": 0 }; E[step].forEach(([c, l]) => (s[l] += c)); return s; };
-const draw = () => {
-if (step >= E.length) return;
-let g = "", x0 = 6;
-E[step].forEach(([c, l]) => { for (let i = 0; i < Math.abs(c); i++) { const w = l === "x²" ? 30 : l === "x" ? 30 : 12, h = l === "x²" ? 30 : 12, y = l === "x²" ? 8 : l === "x" ? 26 : 26; g += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" class="' + (c < 0 ? "f-soft" : "f-fill") + '" stroke="var(--ink)" stroke-width="1"' + (c < 0 ? ' stroke-dasharray="3 2"' : "") + "/>"; x0 += w + 3; } x0 += 8; });
-box.innerHTML = `<div class="act-out">${poly(E[step])}</div>
-            <svg class="fig" viewBox="0 0 ${Math.max(320, x0)} 46" role="img" aria-label="tuiles">${g}</svg>
-            <div class="small muted">Grand carré = x², barre = x, petit carré = 1 ; en pointillé : à retirer.</div>
-            ${actStepper("x²", c2, "c2")}${actStepper("x", c1, "c1")}${actStepper("nombre", c0, "c0")}
-            <div class="act-out">Ta réponse : <b>${poly([[c2, "x²"], [c1, "x"], [c0, ""]])}</b></div>`;
-actBindStepper(box, "c2", () => c2, (v) => { c2 = v; draw(); check(); }, -9, 9);
-actBindStepper(box, "c1", () => c1, (v) => { c1 = v; draw(); check(); }, -9, 9);
-actBindStepper(box, "c0", () => c0, (v) => { c0 = v; draw(); check(); }, -9, 9);
-};
-const check = () => {
-const w = want();
-if (c2 === w["x²"] && c1 === w.x && c0 === w[""]) {
-onWin(step, poly(E[step]) + " = " + poly([[c2, "x²"], [c1, "x"], [c0, ""]]) + " : on a regroupé les tuiles de même forme.");
-step++; c2 = c1 = c0 = 0; draw();
+const dc = (v, k = 1) => (+v.toFixed(k)).toString().replace(".", ",");
+add({ key: "petits", fam: "arnaque", uses: ["pct"], outil: "les pourcentages sur de petits nombres : +100 % peut ne représenter que quelques cas.",
+make() {
+const [a, b] = pk([[2, 3], [2, 4], [3, 4], [3, 6], [4, 5], [4, 6]]), rel = ((b - a) / a) * 100, n = pk([450, 600, 800]);
+const what = pk(["élèves se sont cassé le bras en gym", "vélos ont été volés devant l'école", "élèves se sont perdus en course d'école"]);
+return { titre: "Le titre qui fait peur", q: "Dans un établissement de " + M(N(n)) + " élèves, " + M(a) + " " + what + " l'an dernier, " + M(b) + " cette année. Le journal local titre : « Hausse de " + dc(rel) + " % ! »",
+bet: { q: "Faut-il s'inquiéter ?", choices: ["Oui : c'est une hausse énorme", "Pas forcément : sur de si petits nombres, le % exagère", "Non : c'est en fait une baisse"], good: 1 },
+calc: { label: "Vérifie : de combien de % le nombre a-t-il augmenté ? (au dixième)", value: Math.round(rel * 10) / 10, round: 0.1 },
+reveal: M("\\frac{" + (b - a) + "}{" + a + "} " + (Number.isInteger(rel) ? "= " : "\\approx ") + N((b - a) / a, 3)) + " : le titre a raison, " + pc(rel, 1) + ". Mais cela ne fait que " + (b - a) + " cas de plus sur " + N(n).replace("\\text{'}", "'") + " élèves : le hasard suffit à l'expliquer. Sur de petits nombres, regarde les nombres, pas seulement le %." };
+} });
+add({ key: "salaire", fam: "arnaque", uses: ["pct"], outil: "les pourcentages successifs : ce qui compte, c'est le rapport entre la hausse du salaire et celle des prix.",
+make() {
+const s = pk([1, 2, 3]), i = s + pk([0.5, 1, 1.5]), W = pk([4000, 5000, 6000]), pa = ((1 + s / 100) / (1 + i / 100) - 1) * 100;
+return { titre: "Plus riche ?", q: "Le salaire de Sam augmente de " + pc(s) + ". La même année, les prix augmentent en moyenne de " + pc(i) + ". Sam dit : « Je gagne plus, je suis plus riche ! »",
+bet: { q: "Avec son salaire, Sam peut-il acheter plus de choses qu'avant ?", choices: ["Oui, plus qu'avant", "Non, un peu moins qu'avant", "Exactement autant"], good: 1 },
+calc: { label: "Sam gagnait " + chf(W) + " par mois. Combien gagne-t-il maintenant ? (en CHF)", value: r6(W * (1 + s / 100)), round: 0.01 },
+reveal: "Salaire : " + M(N(W) + " \\cdot " + N(1 + s / 100) + " = " + N(W * (1 + s / 100))) + " CHF. Mais ce qui coûtait 100 CHF en coûte maintenant " + dc(100 + i, 2) + ". Ce que Sam peut acheter est multiplié par " + M("\\frac{" + N(1 + s / 100) + "}{" + N(1 + i / 100) + "} \\approx " + N((1 + s / 100) / (1 + i / 100), 4)) + " : il perd environ " + pc(-pa, 1) + " de pouvoir d'achat." };
+} });
+add({ key: "debit", fam: "arnaque", uses: ["decdiv"], outil: "les conversions d'unités : 1 octet = 8 bits ; les débits sont annoncés en bits, les fichiers en octets.",
+make() {
+const G = pk([3, 4.5, 6, 9]), D = pk([50, 80, 100]), real = (G * 8000) / D / 60, naive = real / 8;
+return { titre: "Le téléchargement", q: "Ton abonnement internet annonce « " + M(D + "\\ \\text{Mbit/s}") + " » (mégabits par seconde). Le jeu que tu veux pèse " + M(N(G) + "\\ \\text{Go}") + " (gigaoctets). Rappel : " + M("1\\ \\text{Go} = 1000\\ \\text{Mo}") + " et 1 octet = 8 bits.",
+bet: { q: "Le téléchargement durera, au mieux…", choices: ["environ " + dc(naive) + " min", "environ " + dc(real) + " min", "plus d'une heure"], good: 1 },
+calc: { label: "Durée minimale du téléchargement (en minutes, au dixième)", value: Math.round(real * 10) / 10, round: 0.1 },
+reveal: M(N(G) + "\\ \\text{Go} = " + N(G * 1000) + "\\ \\text{Mo} = " + N(G * 8000) + "\\ \\text{Mbit}") + ". " + M(N(G * 8000) + " \\div " + D + " = " + N((G * 8000) / D)) + " s, soit " + M(N(real, 1)) + " min. Le piège : oublier le ×8 donne " + dc(naive) + " min, huit fois trop peu. (Et en vrai, le débit réel est souvent plus bas que l'annonce.)" };
+} });
+add({ key: "montee", fam: "paradoxe", uses: ["vitesse"], outil: "la vitesse moyenne : durée totale = distance totale ÷ vitesse moyenne.",
+make() {
+const [d, v] = pk([[1, 10], [1, 12], [2, 12], [2, 15], [3, 15], [3, 20]]), t = (d / v) * 60;
+return { titre: "Rattraper le temps perdu", q: "Tu montes une côte de " + M(d + "\\ \\text{km}") + " à vélo, à " + M(v + "\\ \\text{km/h}") + ". Puis tu redescends par le même chemin. Tu voudrais une vitesse moyenne de " + M(2 * v + "\\ \\text{km/h}") + " sur l'aller-retour.",
+bet: { q: "À quelle vitesse faut-il descendre ?", choices: [3 * v + " km/h", 4 * v + " km/h", "C'est impossible"], good: 2 },
+calc: { label: "Combien de minutes as-tu mis pour monter ?", value: t },
+reveal: "Monter : " + M(d + " \\div " + v + " \\cdot 60 = " + N(t)) + " min. Pour une moyenne de " + 2 * v + " km/h sur " + 2 * d + " km, il faut au total " + M(2 * d + " \\div " + 2 * v + " \\cdot 60 = " + N(t)) + " min : tout ce temps est déjà utilisé ! Il faudrait descendre en 0 minute, même la lumière n'y arrive pas." };
+} });
+add({ key: "depistage", fam: "paradoxe", uses: ["proba"], outil: "les probabilités avec des effectifs : on compte les vrais et les faux positifs sur une grande population.",
+make() {
+const [pr, fp] = pk([[1, 10], [1, 5], [2, 10]]), N0 = 10000, sick = (N0 * pr) / 100, tp = sick * 0.9, fpos = ((N0 - sick) * fp) / 100, pos = tp + fpos, p = (tp / pos) * 100;
+return { titre: "Test positif", q: "Une maladie touche " + pc(pr) + " de la population. Un test la détecte chez 90 % des malades, mais il est aussi positif, par erreur, chez " + pc(fp) + " des personnes en bonne santé. On teste " + M(N(N0)) + " personnes.",
+bet: { q: "Ton test est positif. La probabilité que tu sois vraiment malade est…", choices: ["environ 90 %", "environ 50 %", "moins de 20 %"], good: 2 },
+calc: { label: "Sur ces " + "10'000 personnes, combien ont un test positif ?", value: pos },
+reveal: "Malades : " + M(N(sick)) + ", dont " + M(N(tp)) + " positifs. En bonne santé : " + M(N(N0 - sick)) + ", dont " + M(N(fpos)) + " positifs par erreur. En tout " + M(N(pos)) + " positifs, et seulement " + M(N(tp)) + " vraiment malades : " + M("\\frac{" + N(tp) + "}{" + N(pos) + "} \\approx") + " " + pc(p, 0) + ". Quand une maladie est rare, la plupart des positifs sont des erreurs : on refait un 2e test." };
+} });
+add({ key: "pile", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : les lancers sont indépendants, la pièce n'a pas de mémoire.",
+make() {
+const k = pk([4, 5, 6]), what = pk([["une pièce", "pile", "face"], ["un dé", "un nombre pair", "un nombre impair"]]);
+return { titre: "La série", q: "Tu lances " + what[0] + " équilibré" + (what[0] === "une pièce" ? "e" : "") + ". Tu obtiens " + k + " fois de suite " + what[1] + ".",
+bet: { q: "Au lancer suivant…", choices: [what[2] + " est plus probable, il « doit » arriver", what[1] + " est plus probable, c'est une série", "une chance sur deux, comme toujours"], good: 2 },
+calc: { label: "Probabilité d'obtenir " + k + " fois de suite " + what[1] + " (fraction)", value: 1 / 2 ** k },
+reveal: "Chaque lancer a une chance sur deux : " + M("\\left(\\frac{1}{2}\\right)^{" + k + "} = \\frac{1}{" + 2 ** k + "}") + ". Une telle série est rare… mais une fois qu'elle a eu lieu, le lancer suivant reste à " + M("\\frac{1}{2}") + " : " + what[0] + " ne se souvient de rien. Croire le contraire, c'est « l'erreur du joueur »." };
+} });
+add({ key: "photo", fam: "paradoxe", uses: [], outil: "l'agrandissement : si chaque côté est multiplié par k, l'aire est multipliée par k × k.",
+make() {
+const [a, b] = pk([[10, 15], [9, 13], [13, 18]]), k = pk([2, 3]);
+return { titre: "Le poster", q: "Tu fais agrandir une photo de " + M(a) + " cm sur " + M(b) + " cm pour en faire un poster : chaque côté est multiplié par " + M(k) + ".",
+bet: { q: "Il faudra combien de fois plus d'encre ?", choices: [k + " fois plus", k * k + " fois plus", k ** 3 + " fois plus"], good: 1 },
+calc: { label: "Aire du poster (en cm²)", value: k * a * k * b },
+reveal: "Photo : " + M(a + " \\cdot " + b + " = " + a * b) + " cm². Poster : " + M(k * a + " \\cdot " + k * b + " = " + N(k * a * k * b)) + " cm², soit " + M(k * k) + " fois plus : on agrandit dans les deux directions, " + M(k + " \\cdot " + k) + "." };
+} });
+add({ key: "ecrantemps", fam: "fermi", uses: ["decdiv"], outil: "la multiplication et les conversions de durées (heures → jours).",
+make() {
+const h = pk([2.5, 3, 3.5, 4, 5]), v = (h * 365) / 24;
+return { titre: "Le temps d'écran", q: "Tu passes environ " + M(N(h) + "\\ \\text{h}") + " par jour sur ton téléphone.",
+bet: { q: "En une année, cela fait combien de jours complets, 24 heures sur 24 ?", choices: ["environ 5 jours", "environ 15 jours", "plus d'un mois"], good: 2 },
+calc: { label: "Nombre de jours de 24 h (au dixième)" , value: Math.round(v * 10) / 10, range: [v * 0.95, v * 1.05] },
+reveal: M(N(h) + " \\cdot 365 = " + N(h * 365)) + " h, et " + M(N(h * 365) + " \\div 24 \\approx " + N(v, 1)) + " jours : plus d'un mois sans dormir, ni manger, ni aller à l'école." };
+} });
+add({ key: "respire", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de durées (minutes → jour).",
+make() {
+const r = pk([12, 14, 15, 16]), v = r * 0.5 * 1440;
+return { titre: "L'air que tu respires", q: "Au repos, tu respires environ " + M(r) + " fois par minute, et chaque inspiration fait entrer environ " + M("0{,}5\\ \\text{L}") + " d'air.",
+bet: { q: "En une journée, tu respires environ…", choices: ["100 litres d'air", "1'000 litres d'air", "10'000 litres d'air"], good: 2 },
+calc: { label: "Litres d'air respirés en un jour", value: v, range: [v * 0.95, v * 1.05] },
+reveal: M(r + " \\cdot 0{,}5 = " + N(r * 0.5)) + " litre" + (r * 0.5 > 1 ? "s" : "") + " par minute ; une journée a " + M("24 \\cdot 60 = 1\\text{'}440") + " minutes : " + M(N(r * 0.5) + " \\cdot 1\\text{'}440 = " + N(v)) + " litres, de quoi remplir une petite piscine gonflable chaque jour." };
+} });
+add({ key: "file", fam: "fermi", uses: ["decmul"], outil: "la multiplication et la comparaison de longueurs.",
+make() {
+const n = pk([200, 300, 500, 800]), t = pk([1.5, 1.6]), L = n * t;
+return { titre: "La file des élèves", q: "Tous les élèves de ton école (" + M(n) + ") s'allongent par terre, l'un derrière l'autre. Chacun mesure environ " + M(N(t) + "\\ \\text{m}") + ".",
+bet: { q: "La file fait-elle le tour d'une piste d'athlétisme (400 m) ?", choices: ["Non, pas en entier", "Oui, entre 1 et 2 tours", "Oui, plus de 2 tours"], good: L < 400 ? 0 : L <= 800 ? 1 : 2 },
+calc: { label: "Longueur de la file (en m)", value: L, range: [L * 0.97, L * 1.03] },
+reveal: M(n + " \\cdot " + N(t) + " = " + N(L)) + " m, soit " + dc(L / 400, 2) + " tour" + (L >= 800 ? "s" : "") + " de piste." };
+} });
+add({ key: "veloterre", fam: "fermi", uses: ["decdiv"], outil: "la division (distance ÷ vitesse) et les conversions de durées.",
+make() {
+const v = pk([15, 16, 20, 25]), j = 40000 / v;
+return { titre: "Le tour du monde à vélo", q: "Tu pédales une heure par jour, à " + M(v + "\\ \\text{km/h}") + ". Tu veux parcourir la longueur de l'équateur : environ " + M("40\\text{'}000\\ \\text{km}") + ".",
+bet: { q: "Il te faudra…", choices: ["quelques mois", "quelques années", "plus de 50 ans"], good: 1 },
+calc: { label: "Combien de jours ?", value: Math.round(j), range: [j * 0.97, j * 1.03] },
+reveal: "Chaque jour : " + v + " km. " + M("40\\text{'}000 \\div " + v + " \\approx " + N(Math.round(j))) + " jours, soit environ " + dc(j / 365) + " ans." };
+} });
+add({ key: "chiffres", fam: "enigme", uses: [], outil: "le dénombrement par paquets : les pages à 1, à 2 et à 3 chiffres.",
+make() {
+const n = pk([104, 105, 150, 200, 250]), v = 9 + 180 + 3 * (n - 99);
+return { titre: "Numéroter un livre", q: "Pour numéroter les pages d'un livre, de 1 à " + M(n) + ", l'imprimeur doit imprimer des chiffres (« 12 », c'est deux chiffres).",
+bet: { q: "Faut-il plus ou moins de " + 2 * n + " chiffres ?", choices: ["moins de " + 2 * n, "plus de " + 2 * n], good: v > 2 * n ? 1 : 0 },
+calc: { label: "Nombre total de chiffres imprimés", value: v },
+reveal: "Pages 1 à 9 : 9 chiffres. Pages 10 à 99 : " + M("90 \\cdot 2 = 180") + ". Pages 100 à " + n + " : " + M((n - 99) + " \\cdot 3 = " + 3 * (n - 99)) + ". Total : " + M("9 + 180 + " + 3 * (n - 99) + " = " + v) + "." };
+} });
+add({ key: "pesees", fam: "enigme", uses: [], outil: "le raisonnement par élimination : chaque pesée partage les suspectes en trois groupes.",
+make() {
+const n = pk([9, 27, 81]), k = Math.round(Math.log(n) / Math.log(3)), obj = pk(["billes", "pièces", "boules de pétanque"]);
+return { titre: "La balance", q: "Parmi " + M(n) + " " + obj + " identiques, une seule est un peu plus lourde. Tu as une balance à deux plateaux (sans poids). Astuce : fais trois groupes de " + M(n / 3) + ", et mets-en deux sur la balance.",
+bet: { q: "Combien de pesées faut-il, au minimum, pour être sûr de la trouver ?", choices: [String(k - 1), String(k), String(k + 2)], good: 1 },
+calc: { label: "Après la 1re pesée, combien de " + obj + " sont encore suspectes ?", value: n / 3 },
+reveal: "Si la balance penche, la lourde est dans le plateau du bas ; si elle est à l'équilibre, elle est dans le groupe resté de côté. Il reste " + M(n / 3) + " suspectes, puis " + (n / 9 > 1 ? M(n / 9) + ", " : "") + "… jusqu'à une seule : " + M(k) + " pesées suffisent (" + M("3^{" + k + "} = " + n) + ")." };
+} });
+add({ key: "tournoi", fam: "enigme", uses: [], outil: "le raisonnement malin : chaque match élimine exactement une équipe.",
+make() {
+const n = pk([16, 24, 32, 48, 64]), sp = pk(["de foot", "de ping-pong", "d'échecs", "de jeux vidéo"]);
+return { titre: "Le tournoi", q: "Un tournoi " + sp + " à élimination directe réunit " + M(n) + " équipes : chaque match a un perdant, qui est éliminé, et il n'y a pas de match nul. Quand le nombre d'équipes est impair, une équipe est qualifiée d'office pour le tour suivant.",
+bet: { q: "Combien de matchs faut-il pour désigner le vainqueur ?", choices: ["moins de " + n, "exactement " + n, "plus de " + n], good: 0 },
+calc: { label: "Nombre de matchs joués en tout", value: n - 1 },
+reveal: "Pas besoin de compter tour par tour : chaque match élimine une équipe, et il faut éliminer toutes les équipes sauf le vainqueur. " + M(n + " - 1 = " + (n - 1)) + " matchs." };
+} });
+add({ key: "franchise", fam: "quotidien", sys: "CH", uses: ["prop"], outil: "la comparaison de deux tarifs : coût fixe (primes) + coût variable (franchise).",
+make() {
+const [pa, fa, pb, fb] = pk([[420, 300, 330, 2500], [380, 300, 300, 2500], [450, 500, 360, 2000]]), F = pk([200, 1500, 4000]);
+const A = 12 * pa + Math.min(F, fa), B = 12 * pb + Math.min(F, fb);
+return { titre: "L'assurance maladie", q: "Deux formules d'assurance. A : " + chf(pa) + " par mois, franchise de " + chf(fa) + ". B : " + chf(pb) + " par mois, franchise de " + chf(fb) + ". (La franchise : tu paies toi-même tes frais médicaux jusqu'à ce montant chaque année ; on oublie le reste pour simplifier.) Cette année, tu as " + chf(F) + " de frais médicaux.",
+bet: { q: "Quelle formule te coûte le moins cette année ?", choices: ["A", "B", "C'est pareil"], good: A < B ? 0 : A > B ? 1 : 2 },
+calc: { label: "Coût total de B sur l'année (en CHF)", value: B },
+reveal: "A : " + M("12 \\cdot " + pa + " + " + Math.min(F, fa) + " = " + N(A)) + " CHF. B : " + M("12 \\cdot " + pb + " + " + Math.min(F, fb) + " = " + N(B)) + " CHF. " + (A < B ? "A est moins chère : avec beaucoup de frais, la petite franchise protège." : "B est moins chère : peu de frais, les primes basses gagnent.") };
+} });
+add({ key: "rando", fam: "quotidien", uses: ["echelle"], outil: "l'échelle d'une carte (1:50'000 : 1 cm sur la carte = 50'000 cm = 500 m) puis la vitesse.",
+make() {
+const d = pk([7, 9, 11, 15, 21]), km = d * 0.5, h = km / 4;
+return { titre: "La randonnée", q: "Sur ta carte au 1:50'000, le sentier mesure " + M(d + "\\ \\text{cm}") + ". Tu marches à environ " + M("4\\ \\text{km/h}") + ".",
+bet: { q: "Combien de temps dure la marche ?", choices: ["moins d'1 h 30", "entre 1 h 30 et 2 h 30", "plus de 2 h 30"], good: h < 1.5 ? 0 : h <= 2.5 ? 1 : 2 },
+calc: { label: "Longueur réelle du sentier (en km)", value: km },
+reveal: M(d + " \\cdot 50\\text{'}000 = " + N(d * 50000)) + " cm = " + M(N(km)) + " km. À 4 km/h : " + M(N(km) + " \\div 4 = " + N(h, 3)) + " h, soit environ " + Math.floor(h) + " h " + String(Math.round((h % 1) * 60)).padStart(2, "0") + " (sans les pauses ni la montée !)." };
+} });
+add({ key: "addition", fam: "quotidien", uses: ["pct"], outil: "les pourcentages et la distributivité : (T × 1,1) ÷ k = (T ÷ k) × 1,1.",
+make() {
+const T = pk([63.2, 87.6, 124.8, 146.4]), k = pk([3, 4, 5]), v = (T * 1.1) / k;
+return { titre: "Partager l'addition", q: "Au restaurant, l'addition est de " + chf(T) + " pour " + M(k) + " amis. Vous voulez ajouter " + pc(10) + " de pourboire et partager équitablement.",
+bet: { q: "Vaut-il mieux ajouter le pourboire avant ou après le partage ?", choices: ["Avant : ça coûte moins", "Après : ça coûte moins", "C'est pareil"], good: 2 },
+calc: { label: "Combien paie chacun ? (en CHF, au centime)", value: r6(v), round: 0.01 },
+reveal: "Avant : " + M(N(T) + " \\cdot 1{,}1 = " + N(T * 1.1)) + ", puis " + M("\\div " + k) + " : " + M(N(v, 2)) + " CHF. Après : " + M(N(T) + " \\div " + k + " = " + N(T / k, 2)) + ", puis " + M("\\cdot 1{,}1") + " : le même résultat. Multiplier et diviser, l'ordre n'y change rien." };
+} });
+add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 × la moyenne visée.",
+make() {
+const c = pk([[4, 4.5, 4.5], [3.5, 4, 4.5], [5, 4.5, 5], [4.5, 5.5, 5], [3.5, 5, 4.5], [5.5, 5, 5.5]]), [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
+return { titre: "La note qu'il te faut", q: "Tu as eu " + M(N(n1)) + " et " + M(N(n2)) + " aux deux premiers tests (même poids). Tu vises une moyenne de " + M(N(t)) + " avec le 3e test.",
+bet: { q: "Au 3e test, il te faut…", choices: ["exactement " + dc(t) + ", la note visée", "plus que " + dc(t), "moins que " + dc(t)], good: x > t ? 1 : x < t ? 2 : 0 },
+calc: { label: "Note nécessaire au 3e test", value: x },
+reveal: "Pour une moyenne de " + N(t).replace("{,}", ",") + " sur 3 tests, il faut " + M("3 \\cdot " + N(t) + " = " + N(3 * t)) + " points en tout. Tu en as " + M(N(n1) + " + " + N(n2) + " = " + N(n1 + n2)) + ". Il manque " + M(N(3 * t) + " - " + N(n1 + n2) + " = " + N(x)) + "." };
+} });
+add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre × hauteur) puis la proportionnalité (litres par m²).",
+make() {
+const [L, l] = pk([[4, 3], [5, 4], [3, 3], [4.5, 3.5]]), h = 2.5, S = 2 * (L + l) * h, lit = (2 * S) / 10, pots = Math.ceil(lit / 2.5);
+return { titre: "Repeindre ta chambre", q: "Ta chambre mesure " + M(N(L) + "\\ \\text{m} \\times " + N(l) + "\\ \\text{m}") + ", avec " + M("2{,}5\\ \\text{m}") + " de hauteur. Tu repeins les quatre murs (on oublie la fenêtre et la porte), en deux couches. Un litre de peinture couvre " + M("10\\ \\text{m}^2") + " ; la peinture se vend en pots de " + M("2{,}5\\ \\text{L}") + ".",
+bet: { q: "Combien de pots faut-il acheter ?", choices: ["2", "3", "4", "5"], good: pots - 2 },
+calc: { label: "Aire des quatre murs (en m²)", value: S },
+reveal: "Les quatre murs, déroulés, forment un rectangle : périmètre × hauteur = " + M(N(2 * (L + l)) + " \\cdot 2{,}5 = " + N(S)) + " m². Deux couches : " + M(N(2 * S)) + " m², donc " + M(N(lit)) + " litres, soit " + M(N(lit) + " \\div 2{,}5 = " + N(lit / 2.5)) + " → " + pots + " pots (on arrondit vers le haut)." };
+} });
+
+
+
+
+const NF = (v, k) => N(v, k).replace(/\\text\{'\}/g, "\\,");
+const eur = (v) => M(NF(v, Number.isInteger(r6(v)) ? 0 : 2).replace(/\{,\}(\d)$/, "{,}$10") + "\\ \\text{€}");
+const m2 = (v) => v.toFixed(2).replace(".", "{,}");
+const PF = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+add({ key: "pieces", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : comparer deux packs, c'est comparer le prix d'une même quantité (ici 1'000 pièces).",
+make() {
+const [n1, p1, n2, p2] = pk([[1000, 9.9, 2800, 24.9], [500, 4.9, 2000, 21.9], [1000, 8.9, 5000, 49.9], [600, 5.9, 2500, 22.9]]);
+const u1 = (p1 / n1) * 1000, u2 = (p2 / n2) * 1000, cheap = u2 < u1 ? 1 : 0;
+return { titre: "La « meilleure offre » du jeu", q: "Dans un jeu en ligne, on achète des pièces virtuelles. Petit pack : " + T(n1) + " pièces pour " + chf(p1) + ". Grand pack, marqué « Meilleure offre ! » : " + T(n2) + " pièces pour " + chf(p2) + ".",
+bet: { q: "Lequel est le moins cher, pour la même quantité de pièces ?", choices: ["Le petit pack", "Le grand pack"], good: cheap },
+calc: { label: "Prix de " + T(1000) + " pièces avec le grand pack (en CHF, au centime)", value: r6(u2), round: 0.01 },
+reveal: "Grand pack : " + M(m2(p2) + " \\div " + N(n2) + " \\cdot 1\\text{'}000 \\approx " + m2(u2)) + " CHF les 1'000 pièces. Petit pack : " + M(m2(p1) + " \\div " + N(n1) + " \\cdot 1\\text{'}000 \\approx " + m2(u1)) + " CHF. " + (cheap ? "Le grand pack est bien moins cher." : "Le petit pack est moins cher : l'étiquette « Meilleure offre » ne prouve rien, il faut calculer.") };
+} });
+add({ key: "sucre", fam: "quotidien", uses: ["pct"], outil: "les pourcentages (enlever 30 %, c'est garder 70 % : on multiplie par 0,7) et la proportionnalité (grammes pour 100 mL).",
+make() {
+const s = pk([10, 10.6, 11]), r = pk([20, 25, 30]), [V, Vt] = pk([[330, "une canette de 33 cL"], [500, "une bouteille de 50 cL"]]), g = r6((s * (1 - r / 100) * V) / 100), cubes = g / 5;
+return { titre: "« −" + r + " % de sucre »", q: "Une boisson gazeuse contenait " + M(N(s) + "\\ \\text{g}") + " de sucre pour " + M("100\\ \\text{mL}") + ". Sa nouvelle recette annonce « " + pc(r) + " de sucre en moins ». Tu bois " + Vt + ". Un morceau de sucre pèse environ " + M("5\\ \\text{g}") + ".",
+bet: { q: "Avec la nouvelle recette, combien de morceaux de sucre y a-t-il dans " + Vt + " ?", choices: ["moins de 5", "entre 5 et 10", "plus de 10"], good: cubes < 5 ? 0 : cubes <= 10 ? 1 : 2 },
+calc: { label: "Masse de sucre dans " + Vt + " avec la nouvelle recette (en g, au dixième)", value: g, round: 0.1 },
+reveal: "Nouvelle recette : " + M(N(s) + " \\cdot " + N(1 - r / 100) + " = " + N(s * (1 - r / 100))) + " g pour 100 mL. Pour " + V + " mL : " + M(N(s * (1 - r / 100)) + " \\cdot " + N(V / 100) + " = " + N(g)) + " g, soit environ " + M(N(cubes, 1)) + " morceaux de sucre. « Moins sucré » ne veut pas dire « peu sucré »." };
+} });
+add({ key: "simpson", fam: "paradoxe", uses: ["pct"], outil: "les pourcentages : un pourcentage global dépend aussi de la répartition des essais (c'est le paradoxe de Simpson).",
+make() {
+let A, B;
+for (let t = 0; t < 400; t++) {
+const a2 = pk([20, 30, 40]), a3 = pk([60, 80, 100]), b2 = pk([80, 100, 120]), b3 = pk([10, 20]);
+const pa2 = pk([56, 58, 60, 62]), pb2 = pa2 - pk([2, 4]), pa3 = pk([36, 38, 40]), pb3 = pa3 - pk([3, 5]);
+A = { n2: a2, m2: Math.round((a2 * pa2) / 100), n3: a3, m3: Math.round((a3 * pa3) / 100) };
+B = { n2: b2, m2: Math.round((b2 * pb2) / 100), n3: b3, m3: Math.round((b3 * pb3) / 100) };
+if (A.m2 / A.n2 > B.m2 / B.n2 && A.m3 / A.n3 > B.m3 / B.n3 && (B.m2 + B.m3) / (B.n2 + B.n3) > (A.m2 + A.m3) / (A.n2 + A.n3) + 0.02) break;
+A = { n2: 30, m2: 18, n3: 100, m3: 38 }; B = { n2: 100, m2: 56, n3: 20, m3: 7 };
 }
-};
-draw();
-},
-},
+const tA = (100 * (A.m2 + A.m3)) / (A.n2 + A.n3), tB = (100 * (B.m2 + B.m3)) / (B.n2 + B.n3), w = (P, x) => x + " réussit " + M(P.m2) + " tirs à 2 points sur " + M(P.n2) + " (" + pc((100 * P.m2) / P.n2, 1) + ") et " + M(P.m3) + " tirs à 3 points sur " + M(P.n3) + " (" + pc((100 * P.m3) / P.n3, 1) + ")";
+return { titre: "Le meilleur tireur", q: "Bilan de la saison de basket. " + w(A, "Alex") + ". " + w(B, "Sam") + ". Alex est meilleur que Sam aux deux sortes de tirs.",
+bet: { q: "Qui a le meilleur pourcentage de réussite sur l'ensemble de ses tirs ?", choices: ["Alex, forcément", "Sam", "Ils sont à égalité"], good: 1 },
+calc: { label: "Pourcentage de réussite de Sam sur tous ses tirs (au dixième)", value: r6(tB), round: 0.1 },
+reveal: "Sam : " + M("\\frac{" + (B.m2 + B.m3) + "}{" + (B.n2 + B.n3) + "} \\approx " + N(tB, 1) + "\\,\\%") + ". Alex : " + M("\\frac{" + (A.m2 + A.m3) + "}{" + (A.n2 + A.n3) + "} \\approx " + N(tA, 1) + "\\,\\%") + ". Alex tente surtout des tirs à 3 points, les plus difficiles ; Sam surtout des tirs à 2 points. Être meilleur dans chaque catégorie ne suffit pas : la répartition compte." };
+} });
+add({ key: "orange", fam: "paradoxe", uses: ["volcone"], outil: "le volume de la boule, V = 4/3 · π · r³ : quand le rayon est multiplié par k, le volume est multiplié par k³.",
+make() {
+const [f, D, e] = pk([["une orange", 7, 0.5], ["une orange", 8, 0.7], ["un pamplemousse", 12, 1], ["une mandarine", 6, 0.4]]), R0 = D / 2, ri = R0 - e, v = r6(100 * (1 - (ri / R0) ** 3));
+return { titre: "L'orange épluchée", q: "Tu épluches " + f + " bien " + (f.startsWith("une") ? "ronde" : "rond") + " de " + M(N(D) + "\\ \\text{cm}") + " de diamètre. Sa peau a une épaisseur de " + M(N(e) + "\\ \\text{cm}") + ".",
+bet: { q: "Quelle part du volume du fruit part avec la peau ?", choices: ["environ 10 %", "environ 20 %", "plus de 30 %"], good: v < 15 ? 0 : v < 30 ? 1 : 2 },
+calc: { label: "Pourcentage du volume occupé par la peau (au dixième)", value: v, round: 0.1 },
+reveal: "Fruit entier : rayon " + M(N(R0)) + " cm ; sans la peau : rayon " + M(N(ri)) + " cm. Les volumes sont dans le rapport " + M("\\left(\\frac{" + N(ri) + "}{" + N(R0) + "}\\right)^3 \\approx " + N((ri / R0) ** 3, 3)) + " : il reste environ " + pc(100 - v, 1) + " du volume, la peau en prend " + pc(v, 1) + ". Une couche fine, mais tout autour, sur la partie la plus large de la boule." };
+} });
+add({ key: "lumiere", fam: "fermi", uses: ["vitesse", "sci"], outil: "la vitesse : durée = distance ÷ vitesse, avec de très grands nombres (notation scientifique).",
+make() {
+const o = pk([{ n: "Le Soleil", d: 1.5e8, dt: "150 millions de km", ch: ["environ 8 secondes", "environ 8 minutes", "environ 8 heures"], g: 1, fin: "Tu vois le Soleil tel qu'il était il y a plus de 8 minutes." },
+{ n: "La Lune", d: 3.84e5, dt: "384'000 km", ch: ["environ 1 seconde", "environ 1 minute", "environ 1 heure"], g: 0, fin: "La lumière renvoyée par la Lune arrive en un peu plus d'une seconde." },
+{ n: "Mars, au plus près,", d: 5.6e7, dt: "56 millions de km", ch: ["environ 3 secondes", "environ 3 minutes", "environ 3 heures"], g: 1, fin: "Un robot sur Mars ne peut pas être piloté en direct : chaque ordre met plusieurs minutes à arriver." }]);
+const v = o.d / 3e5;
+return { titre: "La lumière en route", q: "La lumière va à environ " + M("300\\text{'}000\\ \\text{km/s}") + ". " + o.n + " est à environ " + o.dt + " de la Terre.",
+bet: { q: "Combien de temps sa lumière met-elle pour arriver jusqu'à nous ?", choices: o.ch, good: o.g },
+calc: { label: "Durée du trajet de la lumière (en secondes)", value: r6(v), range: [v * 0.95, v * 1.05] },
+reveal: M("t = \\frac{d}{v} = \\frac{" + N(o.d / 10 ** Math.floor(Math.log10(o.d))) + " \\cdot 10^{" + Math.floor(Math.log10(o.d)) + "}}{3 \\cdot 10^5} \\approx " + N(v, v < 10 ? 2 : 0)) + " s. " + o.fin };
+} });
+add({ key: "photos", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions d'unités (1 Go = 1'000 Mo).",
+make() {
+const G = pk([64, 128, 256]), p = pk([2.5, 3, 4]), v = (G * 1000) / p;
+return { titre: "Combien de photos ?", q: "Ton téléphone a encore " + M(G + "\\ \\text{Go}") + " de libres (" + M("1\\ \\text{Go} = 1\\text{'}000\\ \\text{Mo}") + "). Une photo pèse environ " + M(N(p) + "\\ \\text{Mo}") + ".",
+bet: { q: "Combien de photos peux-tu encore prendre ?", choices: ["environ 400", "environ 4'000", "environ 40'000", "environ 400'000"], good: mag(v, [400, 4000, 40000, 400000]) },
+calc: { label: "Nombre de photos (arrondi)", value: Math.round(v), range: [v * 0.95, v * 1.05] },
+reveal: M(G + " \\cdot 1\\text{'}000 = " + N(G * 1000)) + " Mo, puis " + M(N(G * 1000) + " \\div " + N(p) + " \\approx " + N(Math.round(v))) + " photos. Une vidéo, elle, remplit la mémoire bien plus vite." };
+} });
+add({ key: "hirondelle", fam: "enigme", uses: ["vitesse"], outil: "la vitesse : inutile de suivre les allers-retours, il suffit de connaître la durée du vol (distance = vitesse · durée).",
+make() {
+const v = pk([12, 20]), D = pk([12, 18, 24, 30, 36]), [w, a] = pk([[50, "Une hirondelle"], [30, "Un petit drone"]]), t = D / (2 * v), d = r6(w * t);
+return { titre: "L'hirondelle et les deux cyclistes", q: "Deux cyclistes sont à " + M(D + "\\ \\text{km}") + " l'un de l'autre et roulent l'un vers l'autre, chacun à " + M(v + "\\ \\text{km/h}") + ". " + a + " part du premier, vole à " + M(w + "\\ \\text{km/h}") + " jusqu'au second, fait demi-tour, et ainsi de suite jusqu'à ce que les cyclistes se croisent.",
+bet: { q: "Quelle distance parcourt-" + (a.includes("drone") ? "il" : "elle") + " en tout ?", choices: ["moins de " + D + " km", "exactement " + D + " km", "plus de " + D + " km"], good: d < D ? 0 : d === D ? 1 : 2 },
+calc: { label: "Distance parcourue en vol (en km)", value: d, round: 0.1 },
+reveal: "Les cyclistes se rapprochent de " + M(2 * v + "\\ \\text{km/h}") + " : ils se croisent après " + M(D + " \\div " + 2 * v + " = " + N(t)) + " h. Pendant tout ce temps, on vole à " + w + " km/h : " + M(w + " \\cdot " + N(t) + " = " + N(d)) + " km. Pas besoin d'additionner une infinité d'allers-retours !" };
+} });
+add({ key: "traversee", fam: "enigme", uses: [], outil: "le raisonnement par étapes : repérer les paires interdites, et oser ramener un passager en arrière.",
+make() {
+const [L, C, X, xm] = pk([["un loup", "une chèvre", "un chou", "le chou"], ["un renard", "une poule", "un sac de grain", "le grain"]]), c = C.replace(/^une? /, "la "), l = L.replace(/^un /, "le "), x = X.replace(/^un /, "le ");
+return { titre: "La traversée", q: "Un passeur doit faire traverser une rivière à " + L + ", " + C + " et " + X + ". Sa barque ne peut porter que lui et un seul passager. Sans lui, " + l + " mange " + c + ", et " + c + " mange " + xm + ".",
+bet: { q: "Combien de traversées (aller ou retour) faut-il au minimum ?", choices: ["3", "5", "7", "C'est impossible"], good: 2 },
+calc: { label: "Nombre minimal de traversées", value: 7 },
+reveal: "1. " + c + " passe ; 2. retour à vide ; 3. " + l + " passe ; 4. on <b>ramène</b> " + c + " ; 5. " + x + " passe ; 6. retour à vide ; 7. " + c + " passe. Total : 7 traversées. Cette énigme figure déjà dans un recueil d'Alcuin, un savant de l'époque de Charlemagne, vers l'an 800." };
+} });
+add({ key: "cadenas", fam: "enigme", uses: ["puiss"], outil: "le dénombrement : 10 chiffres possibles sur chaque roue, donc 10 · 10 · 10 = 10³ codes pour 3 roues.",
+make() {
+const n = pk([3, 4]), s = pk([2, 3, 5]), codes = 10 ** n, m = r6((codes * s) / 60);
+return { titre: "Le cadenas à code", q: "Tu as oublié le code de ton cadenas : " + M(n) + " roues, chacune avec les chiffres de 0 à 9. Tu essaies les codes un par un, un toutes les " + M(s) + " secondes.",
+bet: { q: "Combien de temps te faut-il, au pire, pour tout essayer ?", choices: ["moins de 10 minutes", "entre 10 minutes et 1 heure", "plus d'une heure"], good: m < 10 ? 0 : m <= 60 ? 1 : 2 },
+calc: { label: "Temps maximal pour essayer tous les codes (en minutes, à l'unité)", value: m, round: 1 },
+reveal: M(n) + " roues : " + M("10^{" + n + "} = " + N(codes)) + " codes. " + M(N(codes) + " \\cdot " + s + " = " + N(codes * s)) + " s, soit " + M(N(codes * s) + " \\div 60 \\approx " + N(Math.round(m))) + " min. Une roue de plus, et c'est 10 fois plus long." };
+} });
+add({ key: "recharge", fam: "quotidien", sys: "CH", uses: ["decmul"], outil: "la multiplication et les conversions d'énergie (1 kWh = 1'000 Wh).",
+make() {
+const E = pk([15, 18, 20]), kwh = r6((E * 365) / 1000), c = r6(kwh * 0.28);
+return { titre: "Recharger son téléphone", q: "Une recharge complète de ton téléphone consomme environ " + M(E + "\\ \\text{Wh}") + " (pertes du chargeur comprises). Tu le recharges une fois par jour. En Suisse, le kilowattheure (" + M("1\\ \\text{kWh} = 1\\text{'}000\\ \\text{Wh}") + ") coûte environ " + chf(0.28) + " à un ménage.",
+bet: { q: "Combien coûte l'électricité pour une année de recharges ?", choices: ["moins de 5 CHF", "entre 5 et 50 CHF", "plus de 50 CHF"], good: c < 5 ? 0 : c <= 50 ? 1 : 2 },
+calc: { label: "Coût sur une année (en CHF, au centime)", value: c, round: 0.01 },
+reveal: M(E + " \\cdot 365 = " + N(E * 365)) + " Wh, soit " + M(N(kwh)) + " kWh. " + M(N(kwh) + " \\cdot 0{,}28 \\approx " + N(c, 2)) + " CHF par an : bien moins qu'un seul câble de rechange !" };
+} });
+add({ key: "rechargefr", fam: "quotidien", sys: "FR", uses: ["decmul"], outil: "la multiplication et les conversions d'énergie (1 kWh = 1 000 Wh).",
+make() {
+const E = pk([15, 18, 20]), kwh = r6((E * 365) / 1000), c = r6(kwh * 0.2);
+return { titre: "Recharger son téléphone", q: "Une recharge complète de ton téléphone consomme environ " + M(E + "\\ \\text{Wh}") + " (pertes du chargeur comprises). Tu le recharges une fois par jour. En France, le kilowattheure (" + M("1\\ \\text{kWh} = 1\\,000\\ \\text{Wh}") + ") coûte environ " + eur(0.2) + " au tarif réglementé.",
+bet: { q: "Combien coûte l'électricité pour une année de recharges ?", choices: ["moins de 5 €", "entre 5 et 50 €", "plus de 50 €"], good: c < 5 ? 0 : c <= 50 ? 1 : 2 },
+calc: { label: "Coût sur une année (en €, au centime)", value: c, round: 0.01 },
+reveal: M(E + " \\times 365 = " + NF(E * 365)) + " Wh, soit " + M(NF(kwh)) + " kWh. " + M(NF(kwh) + " \\times 0{,}20 \\approx " + NF(c, 2)) + " € par an : bien moins qu'un seul câble de rechange !" };
+} });
+add({ key: "tvafr", fam: "arnaque", sys: "FR", uses: ["pct"], outil: "les pourcentages : retrouver le prix avant une hausse, c'est diviser par 1,2, pas enlever 20 %.",
+make() {
+const HT = pk([150, 250, 400, 600, 1200]), TTC = r6(HT * 1.2), wrong = r6(TTC * 0.8);
+return { titre: "Le prix hors taxe", q: "En France, le taux normal de TVA est de " + pc(20) + " : le prix TTC est le prix hors taxe augmenté de 20 %. Un vendeur affiche " + eur(TTC) + " TTC et dit : « Pour le prix hors taxe, j'enlève 20 % : " + eur(wrong) + ". »",
+bet: { q: "A-t-il raison ?", choices: ["Oui, c'est le bon prix hors taxe", "Non, le vrai prix hors taxe est plus élevé", "Non, le vrai prix hors taxe est plus bas"], good: 1 },
+calc: { label: "Quel est le vrai prix hors taxe ? (en €)", value: HT, round: 0.01 },
+reveal: "TTC = HT × 1,2, donc HT = " + M(NF(TTC) + " \\div 1{,}2 = " + NF(HT)) + " €. Les 20 % se calculent sur le prix hors taxe, plus petit : enlever 20 % du prix TTC enlève trop (" + eur(r6(TTC - wrong)) + " au lieu de " + eur(r6(TTC - HT)) + ")." };
+} });
+add({ key: "fuseau", fam: "quotidien", uses: ["rel"], outil: "les nombres relatifs : le décalage horaire est la différence de deux écarts à l'heure universelle (UTC).",
+make() {
+const o = pk([{ c: "New York", z: -5, e: "un match de basket", H: [20, 21] }, { c: "Los Angeles", z: -8, e: "une cérémonie de remise de prix", H: [17, 18] },
+{ c: "Tokyo", z: 9, e: "un concert", H: [18, 19, 20] }, { c: "Rio de Janeiro", z: -3, e: "un match de football", H: [16, 18, 19] }]);
+const H = pk(o.H), dz = 1 - o.z, raw = H + dz, v = ((raw % 24) + 24) % 24, j = raw >= 24 ? " le lendemain" : raw < 0 ? " la veille" : "";
+const zt = (z) => "UTC " + (z < 0 ? "− " + -z : "+ " + z);
+return { titre: "En direct de " + o.c, q: "En janvier, " + o.e + " commence à " + H + " h, heure de " + o.c + " (" + zt(o.z) + "). Chez toi, on est à l'heure " + zt(1) + ".",
+bet: { q: "Peux-tu le regarder en direct sans te lever en pleine nuit ?", choices: ["Oui", "Non"], good: v >= 7 ? 0 : 1 },
+calc: { label: "À quelle heure commence-t-il chez toi ? (heure de 0 à 23)", value: v },
+reveal: "Décalage : " + M("(+1) - (" + (o.z < 0 ? "-" : "+") + Math.abs(o.z) + ") = " + (dz > 0 ? "+" : "") + dz) + " h. " + M(H + " " + (dz < 0 ? "-" : "+") + " " + Math.abs(dz) + " = " + raw) + (raw >= 24 ? ", et " + M(raw + " - 24 = " + v) : "") + " : il commence à " + v + " h" + j + ", chez toi." };
+} });
+add({ key: "jetdeau", fam: "fermi", sys: "CH", uses: ["decdiv"], outil: "la division et les conversions de longueurs (m → mm).",
+make() {
+const [nom, ep, val] = pk([["5 francs", 2.35, 5], ["2 francs", 2.15, 2], ["1 franc", 1.55, 1]]), v = 140000 / ep;
+return { titre: "Le Jet d'eau en pièces de monnaie", q: "Le Jet d'eau de Genève monte à environ " + M("140\\ \\text{m}") + ". Une pièce de " + nom + " a une épaisseur de " + M(m2(ep) + "\\ \\text{mm}") + ". On imagine une pile de pièces aussi haute que le jet.",
+bet: { q: "Combien de pièces faut-il empiler ?", choices: ["environ 600", "environ 6'000", "environ 60'000", "environ 600'000"], good: mag(v, [600, 6000, 60000, 600000]) },
+calc: { label: "Nombre de pièces (arrondi)", value: Math.round(v), range: [v * 0.95, v * 1.05] },
+reveal: M("140\\ \\text{m} = 140\\text{'}000\\ \\text{mm}") + ", puis " + M("140\\text{'}000 \\div " + m2(ep) + " \\approx " + N(Math.round(v))) + " pièces, soit environ " + P(v * val) + " francs." };
+} });
+add({ key: "eiffel", fam: "fermi", sys: "FR", uses: ["decdiv"], outil: "la division et les conversions de longueurs (m → mm).",
+make() {
+const [nom, ep, val] = pk([["2 €", 2.2, 2], ["1 €", 2.33, 1], ["50 centimes", 2.38, 0.5]]), v = 330000 / ep;
+return { titre: "La tour Eiffel en pièces de monnaie", q: "La tour Eiffel mesure environ " + M("330\\ \\text{m}") + ". Une pièce de " + nom + " a une épaisseur de " + M(m2(ep) + "\\ \\text{mm}") + ". On imagine une pile de pièces aussi haute que la tour.",
+bet: { q: "Combien de pièces faut-il empiler ?", choices: ["environ 1\u202f500", "environ 15\u202f000", "environ 150\u202f000", "environ 1\u202f500\u202f000"], good: mag(v, [1500, 15000, 150000, 1500000]) },
+calc: { label: "Nombre de pièces (arrondi)", value: Math.round(v), range: [v * 0.95, v * 1.05] },
+reveal: M("330\\ \\text{m} = 330\\,000\\ \\text{mm}") + ", puis " + M("330\\,000 \\div " + m2(ep) + " \\approx " + NF(Math.round(v))) + " pièces, soit environ " + PF(v * val) + " €." };
+} });
+add({ key: "doubler", fam: "quotidien", uses: ["log"], outil: "les logarithmes : (1 + t/100)ⁿ ≥ 2 donne n ≥ ln 2 ÷ ln(1 + t/100) ; la « règle de 72 » en donne une bonne estimation : environ 72 ÷ t années.",
+make() {
+const t = pk([2, 3, 4, 6]), f = 1 + t / 100, x = Math.log(2) / Math.log(f), n = Math.ceil(x), C = pk([1000, 2000, 5000]);
+return { titre: "Doubler son argent", q: "Tu places " + chf(C) + " sur un placement qui rapporte " + pc(t) + " par an, intérêts composés (chaque année, les intérêts s'ajoutent au capital et rapportent à leur tour).",
+bet: { q: "Au bout de combien d'années ton capital aura-t-il doublé ?", choices: ["environ " + Math.round(100 / t) + " ans (100 % ÷ " + t + " %)", "environ " + Math.round(72 / t) + " ans", "environ " + 2 * Math.round(100 / t) + " ans"], good: 1 },
+calc: { label: "Nombre entier d'années pour atteindre au moins le double", value: n },
+reveal: "Après " + M("n") + " années : " + M(N(C) + " \\cdot " + N(f) + "^n") + ". On veut " + M(N(f) + "^n \\geq 2") + ", donc " + M("n \\geq \\frac{\\ln 2}{\\ln " + N(f) + "} \\approx " + N(x, 2)) + " : il faut " + n + " ans, moins que les " + Math.round(100 / t) + " ans qu'on imagine. Les banquiers utilisent la « règle de 72 » : " + M("72 \\div " + t + " = " + N(72 / t)) + " ans environ." };
+} });
 
-monomes: {
 
-retiens: { regle: "Pour multiplier des puissances d'une même lettre, on additionne les exposants : \\(x^m \\cdot x^n = x^{m + n}\\), car on compte les facteurs \\(x\\).", exemple: ["\\(x^2 \\cdot x^3 = (x \\cdot x) \\cdot (x \\cdot x \\cdot x) = x^5\\).", "\\(x^3 \\cdot x^4 = x^7\\).", "\\(x^4 \\cdot x^4 = x^8\\)."] },
-predict: { q: "x² · x³ = ?", choices: ["x⁶", "x⁵", "2x⁵"], good: 1, why: "x² · x³ = (x · x) · (x · x · x) : cinq facteurs x, donc x⁵. On additionne les exposants." },
-defis: ["Obtiens x⁷ avec xᵐ · xⁿ, où m = 3.", "Obtiens x⁵ avec m = n + 1.", "Obtiens x⁸ avec m = n."],
-play(box, onWin) {
-let m = 2, n = 2, step = 0;
-const draw = () => {
-const xs = (k, cls) => Array.from({ length: k }, () => `<span class="act-prime ${cls}" style="min-width:30px;height:30px">x</span>`).join("");
-box.innerHTML = actStepper("m", m, "m") + actStepper("n", n, "n") + `<div class="act-lamps">${xs(m, "")}<b style="align-self:center">·</b>${xs(n, "")}</div>
-            <div class="act-out">x${sup(m)} · x${sup(n)} = x${sup(m + n)} &nbsp;(${m} + ${n} = ${m + n} facteurs x)</div>`;
-actBindStepper(box, "m", () => m, (v) => { m = v; draw(); check(); }, 1, 8);
-actBindStepper(box, "n", () => n, (v) => { n = v; draw(); check(); }, 1, 8);
-};
-const check = () => {
-if (step === 0 && m === 3 && m + n === 7) { onWin(0, "x³ · x⁴ = x⁷ : 3 + 4 = 7."); step = 1; }
-else if (step === 1 && m === n + 1 && m + n === 5) { onWin(1, "x³ · x² = x⁵."); step = 2; }
-else if (step === 2 && m === n && m + n === 8) { onWin(2, "x⁴ · x⁴ = x⁸, c'est aussi (x⁴)²."); step = 3; }
-};
-draw();
-},
-},
 
-parenth: {
+add({ key: "logo", fam: "enigme", uses: ["decdiv", "rac"], outil: "le rapport de deux longueurs (une division) et le nombre d'or φ = (1 + √5) ÷ 2 ≈ 1,618, la solution positive de φ² = φ + 1.",
+make() {
+const PHI = (1 + Math.sqrt(5)) / 2, h = pk([30, 35, 40, 45, 50, 55, 60]), w = Math.round(h * PHI * 10) / 10;
+const obj = pk(["un autocollant", "la couverture d'un cahier", "un badge", "une affiche de classe"]);
+const inner = typeof LOGO_NUGGET === "string" ? LOGO_NUGGET.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") : "";
+const F = typeof LOGO_PHI === "object" && LOGO_PHI.w ? LOGO_PHI : { x: 142, y: 190, w: 258.885, h: 160, ou: "pepite" }, refl = F.ou === "reflet";
+const lw = N(w).replace("{,}", ",");
+const fig = `<svg viewBox="110 140 380 260" width="300" style="max-width:100%;height:auto" role="img" aria-label="La pépite du logo et un rectangle en pointillés de ${lw} mm sur ${h} mm">${inner}`
++ `<rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="9 7"/>`
++ `<text x="${F.x + F.w / 2}" y="${F.y - 10}" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${lw} mm</text>`
++ `<text x="${refl ? F.x - 8 : F.x + F.w + 10}" y="${F.y + F.h / 2 + 6}" text-anchor="${refl ? "end" : "start"}" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${h} mm</text></svg>`;
+return { titre: "Le secret du logo", q: "Le logo de " + APP_NAME + " cache un nombre célèbre. Sur " + obj + (refl ? ", le reflet brillant de la pépite (sa spirale) est tracé exactement dans le rectangle en pointillés : " : ", la pépite tient exactement dans le rectangle en pointillés : ") + T(w, 1) + " mm de large et " + T(h) + " mm de haut.",
+fig,
+bet: { q: "Quel nombre célèbre se cache dans ce rectangle ?", choices: ["π ≈ 3,14", "le nombre d'or ≈ 1,618", "√2 ≈ 1,414 (comme une feuille A4)"], good: 1 },
+calc: { label: "Calcule le rapport largeur ÷ hauteur du rectangle (au centième)", value: Math.round((w / h) * 100) / 100, round: 0.01 },
+reveal: M(N(w, 1) + " \\div " + h + " \\approx " + N(w / h, 3)) + " : c'est le <b>nombre d'or</b> " + M("\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1{,}618") + ". Un rectangle dont la largeur vaut " + M("\\varphi") + " fois la hauteur est un <b>rectangle d'or</b> : si on en retire un carré, il reste un rectangle d'or plus petit. En recommençant, et en traçant un quart de cercle dans chaque carré, on obtient la <b>spirale d'or</b>… regarde bien le reflet de la pépite !" };
+} });
 
-retiens: { regle: "Précédée de « + », une parenthèse disparaît sans rien changer. Précédée de « − », elle disparaît et chaque terme à l'intérieur change de signe.", exemple: ["\\(7 - (2x - 5 + y) = 7 - 2x + 5 - y\\).", "\\(4x + (3 - x) = 4x + 3 - x = 3x + 3\\).", "\\(-(-a + 2b - 6) = a - 2b + 6\\)."] },
-predict: { q: "x − (3 − 2x) = ?", choices: ["x − 3 − 2x", "x − 3 + 2x"], good: 1, why: "Le « − » devant la parenthèse change le signe de chaque terme : −(3 − 2x) = −3 + 2x." },
-defis: ["Enlève la parenthèse de 7 − (2x − 5 + y) : touche les termes dont le signe change.", "Même chose avec 4x + (3 − x).", "Et avec −(−a + 2b − 6)."],
-play(box, onWin) {
-const E = [{ head: "7 − (", terms: [2, -5, 1], lit: ["x", "", "y"], minus: true }, { head: "4x + (", terms: [3, -1], lit: ["", "x"], minus: false }, { head: "−(", terms: [-1, 2, -6], lit: ["a", "b", ""], minus: true }];
-let step = 0, flip = [];
-const draw = () => {
-if (step >= E.length) return;
-const e = E[step]; if (flip.length !== e.terms.length) flip = e.terms.map(() => false);
-const shown = e.terms.map((c, i) => (flip[i] ? -c : c)), pre = e.head.replace(/[−+]\s*\($/, "").trim();
-box.innerHTML = `<div class="act-out">${e.head}${poly(e.terms.map((c, i) => [c, e.lit[i]]))})</div>
-            <div class="small muted">Sans parenthèse : touche un terme pour changer son signe.</div>
-            <div class="act-expr">${pre ? `<span class="act-op">${pre}</span>` : ""}${shown.map((c, i) => `<button type="button" class="act-num" data-i="${i}">${term(c, e.lit[i], i === 0 && !pre).trim()}</button>`).join("")}</div>
-            <button type="button" class="btn-primary small" id="actok">C'est bon</button>`;
-box.querySelectorAll(".act-num").forEach((b) => (b.onclick = () => { flip[+b.dataset.i] = !flip[+b.dataset.i]; draw(); }));
-box.querySelector("#actok").onclick = check;
-};
-const check = () => {
-const e = E[step], ok = flip.every((f) => f === e.minus);
-if (ok) { onWin(step, e.minus ? "Précédée de « − », la parenthèse change le signe de <b>tous</b> les termes." : "Précédée de « + », rien ne change : on enlève simplement la parenthèse."); step++; flip = []; draw(); }
-else $hint(box, e.minus ? "Un « − » devant la parenthèse change le signe de chaque terme : vérifie-les tous." : "Un « + » devant la parenthèse ne change aucun signe.");
-};
-draw();
-},
-},
 
-distrib: {
-predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-defis: ["Règle le rectangle pour obtenir 6x + 15.", "Obtiens 12x + 8 avec une largeur de 4.", "Obtiens 10x + 10."],
-play(box, onWin) {
-let k = 2, a = 1, b = 3, step = 0;
-const draw = () => {
-const W1 = 40 + a * 30, W2 = 12 + b * 10, H = 20 + k * 12, x0 = 30;
-let g = '<rect x="' + x0 + '" y="10" width="' + W1 + '" height="' + H + '" class="f-fill" opacity="0.5" stroke="var(--ink)"/><rect x="' + (x0 + W1) + '" y="10" width="' + W2 + '" height="' + H + '" class="f-soft" stroke="var(--ink)"/>';
-g += '<text x="' + (x0 + W1 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * a + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * b + "</text>";
-g += '<text x="' + (x0 + W1 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + (a === 1 ? "" : a) + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + b + '</text><text x="' + (x0 - 8) + '" y="' + (14 + H / 2) + '" class="f-txt" text-anchor="end" font-size="12">' + k + "</text>";
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${Math.max(320, x0 + W1 + W2 + 10)} ${H + 34}" role="img" aria-label="rectangle">${g}</svg>
-            ${actStepper("largeur", k, "k")}${actStepper("coefficient de x", a, "a")}${actStepper("nombre", b, "b")}
-            <div class="act-out">${k}(${a === 1 ? "" : a}x + ${b}) = <b>${k * a}x + ${k * b}</b></div>`;
-actBindStepper(box, "k", () => k, (v) => { k = v; draw(); check(); }, 1, 6);
-actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 5);
-actBindStepper(box, "b", () => b, (v) => { b = v; draw(); check(); }, 1, 9);
-};
-const check = () => {
-if (step === 0 && k * a === 6 && k * b === 15) { onWin(0, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 6x + 15 : chaque morceau du rectangle est un produit."); step = 1; }
-else if (step === 1 && k === 4 && k * a === 12 && k * b === 8) { onWin(1, "4(3x + 2) = 12x + 8."); step = 2; }
-else if (step === 2 && k * a === 10 && k * b === 10) { onWin(2, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 10x + 10. Il y a plusieurs réponses : 5(2x + 2), 2(5x + 5)…"); step = 3; }
-};
-draw();
-},
-},
 
-idrem: {
-predict: { q: "(x + 3)² = ?", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(x + 3)² = (x + 3)(x + 3) : 4 morceaux, x², 3x, 3x et 9. Le terme du milieu est le double produit 6x." },
-defis: ["Règle a pour obtenir x² + 10x + 25.", "Trouve a pour que le double produit soit 14x.", "Trouve a pour que le dernier terme soit 36."],
-play(box, onWin) {
-let a = 2, step = 0;
-const draw = () => {
-const X = 90, A = 14 * a, o = 20;
-let g = '<rect x="' + o + '" y="' + o + '" width="' + X + '" height="' + X + '" class="f-fill" opacity="0.55" stroke="var(--ink)"/>';
-g += '<rect x="' + (o + X) + '" y="' + o + '" width="' + A + '" height="' + X + '" class="f-soft" stroke="var(--ink)"/><rect x="' + o + '" y="' + (o + X) + '" width="' + X + '" height="' + A + '" class="f-soft" stroke="var(--ink)"/>';
-g += '<rect x="' + (o + X) + '" y="' + (o + X) + '" width="' + A + '" height="' + A + '" class="f-fill" stroke="var(--ink)"/>';
-g += '<text x="' + (o + X / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="14">x²</text>';
-g += '<text x="' + (o + X + A / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + 'x</text><text x="' + (o + X / 2) + '" y="' + (o + X + A / 2 + 4) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + "x</text>";
-g += '<text x="' + (o + X / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">x</text><text x="' + (o + X + A / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">' + a + "</text>";
-box.innerHTML = `<svg class="fig" viewBox="0 0 320 ${o + X + A + 10}" role="img" aria-label="carré de côté x + ${a}">${g}</svg>
-            ${actStepper("a", a, "a")}<div class="act-out">(x + ${a})² = x² + ${a}x + ${a}x + ${a * a} = <b>x² + ${2 * a}x + ${a * a}</b></div>`;
-actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 9);
-};
-const check = () => {
-if (step === 0 && a === 5) { onWin(0, "(x + 5)² = x² + 10x + 25 : deux rectangles de 5x."); step = 1; }
-else if (step === 1 && a === 7) { onWin(1, "2 · 7 = 14 : le double produit est 2 · x · 7."); step = 2; }
-else if (step === 2 && a === 6) { onWin(2, "6² = 36 : le dernier terme est le carré de a."); step = 3; }
-};
-draw();
-},
-},
 
-factor: {
-predict: { q: "Factoriser 10x + 15, c'est l'écrire…", choices: ["comme un produit", "comme une somme plus courte"], good: 0, why: "Factoriser = écrire un produit : 10x + 15 = 5(2x + 3). C'est l'inverse de développer." },
-defis: ["Factorise 6x + 9 : choisis la largeur du rectangle.", "Factorise 10x − 15.", "Factorise 12x + 18 au maximum."],
-play(box, onWin) {
-const E = [[6, 9], [10, -15], [12, 18]];
-let k = 2, step = 0;
-const draw = () => {
-if (step >= E.length) return;
-const [p, q] = E[step], okDiv = p % k === 0 && q % k === 0;
+add({ key: "carre50", fam: "enigme", uses: ["idrem"], outil: "les identités remarquables : (a − b)² = a² − 2ab + b² et (a + b)² = a² + 2ab + b², avec un a « rond ».",
+make() {
+const a = pk([30, 50, 70, 100]), d = pk([1, 2, 3]), s = pk([-1, 1]), n = a + s * d, v = n * n;
+const sg = s < 0 ? "-" : "+";
+return { titre: "Plus vite que la calculatrice", q: "Ton voisin parie qu'il calcule " + M(n + "^2") + " de tête avant que tu aies sorti ta calculatrice. Son secret : " + M(n + " = " + a + " " + sg + " " + d) + ".",
+bet: { q: "Quelle astuce utilise-t-il ?", choices: [M("(" + a + " " + sg + " " + d + ")^2 = " + a + "^2 " + sg + " " + 2 * d + " \\cdot " + a + " + " + d * d), M("(" + a + " " + sg + " " + d + ")^2 = " + a + "^2 " + sg + " " + d * d), "Il connaît par cœur tous les carrés jusqu'à " + (a + 10)], good: 0 },
+calc: { label: "À toi : calcule " + M(n + "^2") + " avec son astuce", value: v },
+reveal: M("(" + a + " " + sg + " " + d + ")^2 = " + N(a * a) + " " + sg + " " + N(2 * d * a) + " + " + d * d + " = " + N(v)) + ". Le piège : oublier le double produit " + M("2 \\cdot " + a + " \\cdot " + d) + " et écrire " + M(N(a * a) + " " + sg + " " + d * d + " = " + N(a * a + s * d * d)) + "." };
+} });
+add({ key: "ballon", fam: "quotidien", uses: ["eq2"], outil: "l'équation produit nul : h = t(v − 5t) = 0 donne t = 0 (le départ) ou t = v ÷ 5 (le retour au sol).",
+make() {
+const v = pk([10, 15, 20, 25]), t = v / 5, H = (v * v) / 20, [what, pr] = pk([["un ballon", "le"], ["une balle de tennis", "la"], ["une balle de jonglage", "la"]]);
+return { titre: "Combien de temps en l'air ?", q: "Tu lances " + what + " verticalement vers le haut, à " + M(v + "\\ \\text{m/s}") + ". Sans le frottement de l'air, sa hauteur (en m) au-dessus de ta main après " + M("t") + " secondes vaut " + M("h = " + v + "t - 5t^2") + ".",
+bet: { q: "Si tu " + pr + " lançais deux fois plus vite, " + (pr === "le" ? "il" : "elle") + " resterait en l'air…", choices: ["deux fois plus longtemps", "quatre fois plus longtemps", "à peine plus longtemps"], good: 0 },
+calc: { label: "Au bout de combien de secondes revient-" + (pr === "le" ? "il" : "elle") + " à la hauteur de ta main ?", value: t },
+reveal: M(v + "t - 5t^2 = t(" + v + " - 5t) = 0") + " : produit nul, donc " + M("t = 0") + " (le départ) ou " + M(v + " - 5t = 0") + ", soit " + M("t = " + N(t)) + " s. Deux fois plus vite : " + M("t = " + N(2 * t)) + " s, deux fois plus longtemps. Mais " + (pr === "le" ? "il" : "elle") + " monte <b>quatre</b> fois plus haut (" + M(N(H)) + " m, puis " + M(N(4 * H)) + " m) : la hauteur dépend du carré de la vitesse." };
+} });
+add({ key: "pattes", fam: "enigme", uses: ["sys2"], outil: "les systèmes de deux équations : une équation pour les têtes (ou les objets), une pour les pattes (ou les roues).",
+make() {
+const w = pk([{ a: "poules", b: "lapins", ka: 2, kb: 4, u: "têtes", p: "pattes", lieu: "Dans la cour d'une ferme" }, { a: "motos", b: "voitures", ka: 2, kb: 4, u: "véhicules", p: "roues", lieu: "Sur un parking" },
+{ a: "tabourets à 3 pieds", b: "chaises à 4 pieds", ka: 3, kb: 4, u: "sièges", p: "pieds", lieu: "Dans une salle de spectacle" }]);
+let A, B; do { A = R.int(8, 30); B = R.int(5, 25); } while (A === B || Math.abs(A - B) < 3);
+const H = A + B, P = w.ka * A + w.kb * B;
+return { titre: "Têtes et pattes", q: w.lieu + ", il y a des " + w.a + " et des " + w.b + ". On compte " + M(H) + " " + w.u + " et " + M(P) + " " + w.p + ".",
+bet: { q: "Y a-t-il plus de " + w.a + " ou de " + w.b + " ?", choices: ["Plus de " + w.a, "Plus de " + w.b, "Autant des deux"], good: A > B ? 0 : 1 },
+calc: { label: "Combien y a-t-il de " + w.b + " ?", value: B },
+reveal: "Avec " + M("x") + " " + w.a + " et " + M("y") + " " + w.b + " : " + M("x + y = " + H) + " et " + M(w.ka + "x + " + w.kb + "y = " + P) + ". On multiplie la première par " + w.ka + " et on soustrait : " + M((w.kb - w.ka === 1 ? "" : w.kb - w.ka) + "y = " + P + " - " + w.ka * H + " = " + (P - w.ka * H)) + (w.kb - w.ka === 1 ? "" : ", donc " + M("y = " + B)) + " et " + M("x = " + A) + ". L'astuce cachée : si tous étaient des " + w.a + ", il n'y aurait que " + M(w.ka * H) + " " + w.p + " ; chaque " + w.b.split(" ")[0].replace(/s$/, "") + " en ajoute " + (w.kb - w.ka) + "." };
+} });
+add({ key: "geant", fam: "paradoxe", uses: ["simil"], outil: "les similitudes : quand les longueurs sont multipliées par k, les aires le sont par k² et les volumes (donc les masses) par k³.",
+make() {
+const k = pk([2, 3, 4, 5]), m = pk([50, 55, 60, 65]), t = pk([1.6, 1.65, 1.7]), Mg = m * k ** 3;
+return { titre: "Pourquoi les géants n'existent pas", q: "Imagine un géant " + M(k) + " fois plus grand que toi, exactement avec tes proportions : toutes ses longueurs sont multipliées par " + M(k) + " (il mesure " + M(N(t * k) + "\\ \\text{m}") + "). Tu pèses " + M(m + "\\ \\text{kg}") + ".",
+bet: { q: "Sa masse est…", choices: [M(k) + " fois la tienne", M(k * k) + " fois la tienne", M(k ** 3) + " fois la tienne"], good: 2 },
+calc: { label: "Quelle est la masse du géant (en kg) ?", value: Mg },
+reveal: "Le volume est multiplié par " + M(k + "^3 = " + k ** 3) + " : " + M(m + " \\cdot " + k ** 3 + " = " + N(Mg)) + " kg. Mais la section de ses os n'est multipliée que par " + M(k + "^2 = " + k * k) + " : chaque cm² d'os porte " + M(k) + " fois plus de poids que chez toi, et ses jambes se briseraient. Galilée l'a expliqué en 1638 : c'est pour cela que les grands animaux ont des os bien plus épais, en proportion." };
+} });
+add({ key: "equerre", fam: "enigme", uses: ["cercthales"], outil: "le cercle de Thalès : si C est sur le cercle de diamètre [AB], l'angle en C est droit ; puis Pythagore dans le triangle ABC.",
+make() {
+const [d, a, b] = pk([[10, 6, 8], [13, 5, 12], [25, 7, 24], [17, 8, 15], [15, 9, 12], [26, 10, 24], [20, 12, 16]]), [x, y] = R.int(0, 1) ? [a, b] : [b, a];
+const ctx = pk(["Sur ta feuille, tu traces", "Dans la cour, avec une corde et un piquet, tu traces", "Sur une planche, tu traces"]), u = ctx.includes("cour") ? "m" : "cm";
+return { titre: "Un angle droit sans équerre", q: ctx + " un cercle de diamètre " + M("AB = " + d + "\\ \\text{" + u + "}") + ", puis tu choisis un point " + M("C") + " sur le cercle, à " + M(x + "\\ \\text{" + u + "}") + " de " + M("A") + ".",
+bet: { q: "L'angle " + M("\\widehat{ACB}") + " mesure…", choices: ["cela dépend de l'endroit où l'on met C", "toujours 90°", "toujours 60°"], good: 1 },
+calc: { label: "Longueur " + M("BC") + " (en " + u + ")", value: y },
+reveal: "C est sur le cercle de diamètre [AB] : le triangle ABC est rectangle en C (cercle de Thalès), où que soit C. Pythagore : " + M("BC^2 = " + d + "^2 - " + x + "^2 = " + (d * d - x * x)) + ", donc " + M("BC = " + y) + " " + u + ". Un cercle, un diamètre et un point suffisent à faire un angle droit parfait." };
+} });
+add({ key: "mouche", fam: "enigme", uses: ["repere3d"], outil: "les coordonnées dans l'espace : la distance de O(0 ; 0 ; 0) à P(x ; y ; z) vaut √(x² + y² + z²) (Pythagore deux fois).",
+make() {
+let L, l, h, d; do { L = pk([4, 4.5, 5, 5.5, 6]); l = pk([3, 3.5, 4]); h = pk([2.4, 2.5, 2.6]); d = Math.sqrt(L * L + l * l + h * h); } while (Math.abs(d - 6) < 0.08 || Math.abs(d - 7) < 0.08);
+return { titre: "La mouche dans la chambre", q: "Une chambre en forme de pavé mesure " + M(N(L) + "\\ \\text{m}") + " sur " + M(N(l) + "\\ \\text{m}") + ", avec " + M(N(h) + "\\ \\text{m}") + " de hauteur. On place un repère dans un coin du sol : O(0 ; 0 ; 0). Une mouche part de O et vole en ligne droite jusqu'au coin opposé du plafond, " + M("P(" + N(L) + "\\,;\\," + N(l) + "\\,;\\," + N(h) + ")") + ".",
+bet: { q: "Quelle distance parcourt-elle ?", choices: ["moins de 6 m", "entre 6 et 7 m", "plus de 7 m"], good: d < 6 ? 0 : d < 7 ? 1 : 2 },
+calc: { label: "Distance OP (en m, au centième)", value: Math.round(d * 100) / 100, round: 0.01 },
+reveal: "Au sol, la diagonale vaut " + M("\\sqrt{" + N(L) + "^2 + " + N(l) + "^2}") + " ; avec la hauteur, Pythagore une deuxième fois : " + M("OP = \\sqrt{" + N(L) + "^2 + " + N(l) + "^2 + " + N(h) + "^2} = \\sqrt{" + N(L * L + l * l + h * h) + "} \\approx " + N(d, 2)) + " m. C'est la plus longue ligne droite qui tienne dans la pièce." };
+} });
+add({ key: "magie", fam: "enigme", uses: ["idrem", "parenth"], outil: "le calcul littéral : avec x à la place du nombre choisi, (x + a)² − x(x + 2a) se réduit à a² : x disparaît.",
+make() {
+const a = pk([3, 4, 5, 6, 7, 8]), x = R.int(12, 39);
+return { titre: "Le tour de magie", q: "« Pense à un nombre. Ajoute " + a + ", puis élève le résultat au carré. Ensuite, calcule ton nombre multiplié par (ton nombre + " + 2 * a + "), et soustrais-le du carré. Je devine ton résultat ! »",
+bet: { q: "Comment le magicien peut-il deviner ?", choices: ["Il ne peut pas : chacun trouve un résultat différent", "Tout le monde trouve le même résultat", "Il devine seulement si le nombre est pair"], good: 1 },
+calc: { label: "Fais le tour avec le nombre " + x + " : quel résultat trouves-tu ?", value: a * a },
+reveal: M("(" + x + " + " + a + ")^2 - " + x + " \\cdot " + (x + 2 * a) + " = " + N((x + a) ** 2) + " - " + N(x * (x + 2 * a)) + " = " + a * a) + ". Avec " + M("x") + " : " + M("(x + " + a + ")^2 - x(x + " + 2 * a + ") = x^2 + " + 2 * a + "x + " + a * a + " - x^2 - " + 2 * a + "x = " + a * a) + ". Le nombre choisi disparaît : le résultat est toujours " + a * a + "." };
+} });
+add({ key: "cadre", fam: "paradoxe", uses: ["probeq2"], outil: "un problème du 2e degré : (L + 2x)(l + 2x) = 2 · L · l, puis la formule (ou la factorisation).",
+make() {
+const [l, L] = pk([[12, 18], [16, 24], [20, 30], [24, 36], [28, 42]]), x = l / 4, b = (L + l) / 2, c = (L * l) / 4;
+return { titre: "Le cadre aussi grand que la photo", q: "Tu encadres une photo de " + M(l + "\\ \\text{cm}") + " sur " + M(L + "\\ \\text{cm}") + " avec un cadre de même largeur " + M("x") + " tout autour. Tu veux que le cadre seul ait la même aire que la photo.",
+bet: { q: "Quelle largeur faut-il ?", choices: ["à peu près la moitié du petit côté", "le quart du petit côté", "un dixième du petit côté"], good: 1 },
+calc: { label: "Largeur " + M("x") + " du cadre (en cm)", value: x },
+reveal: "Photo et cadre ensemble : " + M("(" + L + " + 2x)(" + l + " + 2x) = 2 \\cdot " + L * l) + ". En développant : " + M("4x^2 + " + 2 * (L + l) + "x - " + L * l + " = 0") + ", soit " + M("x^2 + " + b + "x - " + c + " = 0") + ", donc " + M("(x - " + N(x) + ")(x + " + N(b + x) + ") = 0") + " : " + M("x = " + N(x)) + " cm (l'autre solution est négative). Un cadre étroit suffit, car il fait tout le tour." };
+} });
+add({ key: "cornet", fam: "paradoxe", uses: ["volcone", "simil"], outil: "le volume du cône, V = π · r² · h ÷ 3, et les similitudes : à mi-hauteur, le petit cône est une réduction de rapport 1/2, donc de volume (1/2)³ = 1/8.",
+make() {
+const [r, h] = pk([[3, 9], [4, 12], [4, 10], [5, 12], [3, 10]]), V = (Math.PI * r * r * h) / 3, v = V / 8, what = pk(["Un verre à cocktail", "Un gobelet conique en papier", "Une flûte conique"]);
+return { titre: "À moitié plein ?", q: what + " a la forme d'un cône pointe en bas : rayon " + M(r + "\\ \\text{cm}") + " en haut, profondeur " + M(h + "\\ \\text{cm}") + ". On le remplit jusqu'à la moitié de sa profondeur.",
+bet: { q: "Quelle part du volume est remplie ?", choices: ["la moitié", "un quart", "un huitième"], good: 2 },
+calc: { label: "Volume rempli (en cm³, au dixième)", value: Math.round(v * 10) / 10, round: 0.1 },
+reveal: "Le liquide forme un petit cône de rayon " + M(N(r / 2)) + " cm et de hauteur " + M(N(h / 2)) + " cm : " + M("\\frac{\\pi \\cdot " + N(r / 2) + "^2 \\cdot " + N(h / 2) + "}{3} \\approx " + N(v, 1)) + " cm³, sur " + M(N(V, 1)) + " cm³ en tout : un huitième ! Toutes les longueurs sont divisées par 2, le volume par " + M("2^3 = 8") + ". Rempli « à mi-hauteur », un verre conique est presque vide." };
+} });
 
-const L1 = Math.abs(p) / k, L2 = Math.abs(q) / k, W = 300, sc = Math.min(22, 230 / (L1 * 2 + L2 + 0.001)), hk = Math.min(90, 14 * k), w1 = okDiv ? 2 * L1 * sc : 150, w2 = okDiv ? L2 * sc : 70, x0 = 40, y0 = 14;
-const svg = `<svg class="fig" viewBox="0 0 ${W} ${hk + 48}" role="img" aria-label="rectangle de largeur ${k}">
-            <rect x="${x0}" y="${y0}" width="${w1}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"/>
-            <rect x="${x0 + w1}" y="${y0}" width="${w2}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"${q < 0 ? ' stroke-dasharray="4 3"' : ""}/>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? p + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? (q < 0 ? "−" + Math.abs(q) : q) : "?"}</text>
-            <text x="${x0 - 8}" y="${y0 + hk / 2 + 5}" class="f-accent f-txt" text-anchor="end" font-size="15" font-weight="700">${k}</text>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (L1 === 1 ? "" : L1) + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (q < 0 ? "−" : "") + L2 : "?"}</text></svg>`;
-box.innerHTML = `<div class="act-out">Aire : <b>${poly([[p, "x"], [q, ""]])}</b></div><div class="small muted">On range l'aire dans un rectangle de largeur ${k} : que mesure sa longueur ?${q < 0 ? " (partie en pointillé : aire à retirer)" : ""}</div>${svg}${actStepper("largeur (facteur)", k, "k")}
-            <div class="act-out">${okDiv ? `${p}x ${q < 0 ? "−" : "+"} ${Math.abs(q)} = <b>${k}(${poly([[p / k, "x"], [q / k, ""]])})</b>` : `${k} ne divise pas ${p} et ${Math.abs(q)} : pas de rectangle entier.`}</div>
-            <button type="button" class="btn-primary small" id="actok">C'est factorisé</button>`;
-actBindStepper(box, "k", () => k, (v) => { k = v; draw(); }, 1, 12);
-box.querySelector("#actok").onclick = check;
-};
-const g = (a, b) => (b ? g(b, a % b) : Math.abs(a));
-const check = () => {
-const [p, q] = E[step], G = g(p, q);
-if (p % k || q % k || k === 1) { $hint(box, "Choisis un facteur qui divise les deux nombres (et pas 1)."); return; }
-if (k !== G) { $hint(box, k + "(" + poly([[p / k, "x"], [q / k, ""]]) + ") est factorisé, mais pas au maximum : il reste un facteur commun dans la parenthèse."); return; }
-onWin(step, p + "x " + (q < 0 ? "−" : "+") + " " + Math.abs(q) + " = " + G + "(" + poly([[p / G, "x"], [q / G, ""]]) + ") : " + G + " est le plus grand facteur commun."); step++; k = 2; draw();
-};
-draw();
-},
-},
-});
+add({ key: "billet", fam: "quotidien", uses: ["optim"], outil: "l'optimisation : la recette R(x) = (p + x)(N − kx) est une fonction du 2e degré ; son maximum est au sommet de la parabole.",
+make() {
+const p = pk([12, 15, 18, 20]), k = pk([8, 10, 15, 20]), x = R.int(3, 8), Nn = k * (p + 2 * x), what = pk(["un concert de l'école", "une pièce de théâtre", "un festival de cinéma en plein air"]);
+return { titre: "Le prix qui rapporte le plus", q: "Pour " + what + ", le billet coûte " + chf(p) + " et " + M(N(Nn)) + " spectateurs viennent. Une enquête montre que chaque hausse de " + chf(1) + " fait perdre " + M(k) + " spectateurs.",
+bet: { q: "Augmenter le prix…", choices: ["fait toujours perdre de l'argent", "rapporte plus, mais seulement jusqu'à un certain prix", "rapporte toujours plus"], good: 1 },
+calc: { label: "Quel prix du billet rapporte la plus grande recette ? (en CHF)", value: p + x },
+reveal: "Avec une hausse de " + M("x") + " CHF : " + M("R(x) = (" + p + " + x)(" + Nn + " - " + k + "x)") + ". Ses zéros sont " + M("x = -" + p) + " et " + M("x = " + (p + 2 * x)) + " ; le sommet est au milieu : " + M("x = " + x) + ". Billet à " + chf(p + x) + " : recette " + chf((p + x) * (Nn - k * x)) + ", contre " + chf(p * Nn) + " au départ." };
+} });
+add({ key: "euler41", fam: "paradoxe", uses: ["contrex"], outil: "le contre-exemple : beaucoup d'exemples ne prouvent rien ; un seul contre-exemple suffit à réfuter une affirmation.",
+make() {
+const [e, n0, s] = pk([["n^2 + n + 41", 40, "+"], ["n^2 - n + 41", 41, "-"]]), k = R.int(2, 9), vk = k * k + (s === "+" ? k : -k) + 41;
+return { titre: "La formule à nombres premiers", q: "Euler a signalé en 1772 que " + M(e) + " donne un nombre premier pour " + M("n = 1, 2, 3") + "… Par exemple, pour " + M("n = " + k) + ", on obtient " + M(vk) + ", qui est premier. On l'a vérifié pour les 30 premières valeurs de " + M("n") + ".",
+bet: { q: "Cette formule donne-t-elle toujours un nombre premier ?", choices: ["Oui, 30 exemples le prouvent", "Non, il existe un n pour lequel elle échoue", "On ne pourra jamais le savoir"], good: 1 },
+calc: { label: "Calcule la valeur pour " + M("n = " + n0), value: 1681 },
+reveal: "Pour " + M("n = " + n0) + " : " + M(n0 + "^2 " + s + " " + n0 + " + 41 = 1\\text{'}681 = 41^2") + ", qui n'est pas premier. La formule marche pour 40 valeurs de suite, puis échoue : des dizaines d'exemples ne remplacent pas une démonstration." };
+} });
+add({ key: "consecutifs", fam: "enigme", uses: ["demoalg"], outil: "la démonstration algébrique : n + (n + 1) + (n + 2) = 3(n + 1), toujours un multiple de 3, et le nombre du milieu vaut la somme ÷ 3.",
+make() {
+const m = R.int(24, 95), S = 3 * m;
+return { titre: "Le calcul de tête de Léa", q: "Léa propose : « Donne-moi la somme de trois nombres entiers consécutifs, je te dis tout de suite les trois nombres. » Tom annonce " + M(S) + ".",
+bet: { q: "Peut-on obtenir n'importe quelle somme avec trois entiers consécutifs ?", choices: ["Oui, n'importe quel entier", "Non, seulement des multiples de 3", "Non, seulement des nombres pairs"], good: 1 },
+calc: { label: "Quel est le plus petit des trois nombres de Tom ?", value: m - 1 },
+reveal: M("n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)") + " : la somme est toujours un multiple de 3, et " + M("n + 1") + ", le nombre du milieu, vaut la somme divisée par 3. Ici " + M(S + " \\div 3 = " + m) + " : les nombres sont " + (m - 1) + ", " + m + " et " + (m + 1) + ". Si Tom annonce " + (S + 1) + ", Léa sait qu'il triche." };
+} });
+add({ key: "rdv", fam: "enigme", uses: ["absval"], outil: "la valeur absolue : la distance entre x et a vaut |x − a| ; la somme des distances est la plus petite à la médiane des positions.",
+make() {
+let p, mean; do { p = [...new Set([...Array(5)].map(() => R.int(0, 24)))].sort((a, b) => a - b); mean = p.length === 5 ? p.reduce((s, v) => s + v, 0) / 5 : 0; } while (p.length < 5 || Math.abs(mean - p[2]) < 1.5 || Math.abs((p[0] + p[4]) / 2 - p[2]) < 1.5);
+const tot = p[4] - p[0] + p[3] - p[1], noms = ["Ana", "Ben", "Chloé", "Dario", "Emma"];
+return { titre: "Le point de rendez-vous", q: "Cinq amis habitent le long d'une même route. Leurs maisons sont aux bornes " + p.map((v, i) => noms[i] + " " + M(v)).join(", ") + " (en km). Ils veulent se retrouver en un point de la route en marchant le moins possible au total.",
+bet: { q: "Où se retrouver ?", choices: ["au milieu, entre les deux maisons extrêmes", "à la moyenne des cinq positions", "chez " + noms[2] + ", la maison du milieu"], good: 2 },
+calc: { label: "Distance totale parcourue par les cinq, au meilleur point (en km)", value: tot },
+reveal: "En un point " + M("x") + ", la marche totale vaut " + M(p.map((v) => "|x - " + v + "|").join(" + ")) + ". Si l'on s'éloigne de la maison du milieu, on se rapproche de deux amis mais on s'éloigne de trois : le minimum est en " + M("x = " + p[2]) + " (la <b>médiane</b>). Total : " + M((p[4] - p[0]) + " + " + (p[3] - p[1]) + " + 0 = " + tot) + " km. À la moyenne (" + M(N(mean, 1)) + "), on marcherait " + M(N(p.reduce((s, v) => s + Math.abs(mean - v), 0), 1)) + " km." };
+} });
+add({ key: "colline", fam: "quotidien", uses: ["inter"], outil: "l'intersection de deux graphes : on égalise les deux expressions, bx − cx² = mx, et on résout.",
+make() {
+const [b, c, m] = pk([[1, 0.05, 0.25], [1, 0.05, 0.2], [1, 0.05, 0.4], [1, 0.04, 0.2], [1, 0.04, 0.4], [0.8, 0.04, 0.2]]), x = Math.round(((b - m) / c) * 1e6) / 1e6, xf = Math.round((b / c) * 1e6) / 1e6;
+const who = pk(["Un footballeur", "Une joueuse de rugby", "Un gardien de but"]);
+return { titre: "Le ballon et la colline", q: who + " tape dans le ballon au pied d'une colline. Sa trajectoire : " + M("y = " + (b === 1 ? "" : N(b)) + "x - " + N(c) + "x^2") + " ; la pente de la colline : " + M("y = " + N(m) + "x") + " (" + M("x") + " et " + M("y") + " en mètres).",
+bet: { q: "Par rapport à un terrain plat, le ballon retombe…", choices: ["plus près", "au même endroit", "plus loin"], good: 0 },
+calc: { label: "À quelle distance horizontale " + M("x") + " (en m) touche-t-il la colline ?", value: x },
+reveal: M((b === 1 ? "" : N(b)) + "x - " + N(c) + "x^2 = " + N(m) + "x") + " donne " + M("x(" + N(r6(b - m)) + " - " + N(c) + "x) = 0") + " : " + M("x = 0") + " (le départ) ou " + M("x = " + N(r6(b - m)) + " \\div " + N(c) + " = " + N(x)) + " m. Sur terrain plat (" + M("y = 0") + "), il irait jusqu'à " + M(N(xf)) + " m : la colline l'arrête plus tôt." };
+} });
+add({ key: "nuages", fam: "fermi", uses: ["trigo"], outil: "la trigonométrie du triangle rectangle : hauteur = distance · tan(angle).",
+make() {
+const d = pk([300, 400, 500, 600]), a = pk([55, 60, 65, 70]), h = d * Math.tan((a * Math.PI) / 180);
+return { titre: "La hauteur des nuages", q: "Avant les appareils laser, on mesurait la nuit la base des nuages sur les aérodromes avec un projecteur : il éclaire verticalement, et la tache de lumière se voit sur les nuages. Un observateur, à " + M(d + "\\ \\text{m}") + " du projecteur, voit la tache sous un angle de " + M(a + "°") + " au-dessus de l'horizontale.",
+bet: { q: "La base des nuages est…", choices: ["à moins de 500 m", "entre 500 m et 2 km", "à plus de 2 km"], good: h < 500 ? 0 : h <= 2000 ? 1 : 2 },
+calc: { label: "Hauteur de la base des nuages (en m)", value: Math.round(h), range: [h * 0.97, h * 1.03] },
+reveal: "Projecteur, observateur et tache forment un triangle rectangle : " + M("\\tan " + a + "° = \\frac{h}{" + d + "}") + ", donc " + M("h = " + d + " \\cdot \\tan " + a + "° \\approx " + N(Math.round(h))) + " m. Une seule distance et un seul angle suffisent." };
+} });
+add({ key: "taxis", fam: "quotidien", uses: ["modaff"], outil: "la modélisation par des fonctions du premier degré : prix = prise en charge + prix au km · distance ; les deux droites se coupent au prix égal.",
+make() {
+const [A0, pA, B0, pB] = pk([[10, 3, 4, 3.5], [9, 3.2, 5, 3.7], [13, 2.8, 6, 3.3], [8, 3, 5, 3.5], [11, 2.9, 5, 3.5]]), d = r6((A0 - B0) / (pB - pA));
+let D; do D = R.int(3, 20); while (Math.abs(D - d) < 2);
+return { titre: "Deux taxis", q: "Taxi Éclair : " + chf(A0) + " de prise en charge, puis " + chf(pA) + " par km. Taxi Express : " + chf(B0) + " de prise en charge, puis " + chf(pB) + " par km. Tu dois faire " + M(D + "\\ \\text{km}") + ".",
+bet: { q: "Lequel choisir pour ce trajet ?", choices: ["Éclair", "Express", "C'est le même prix"], good: D > d ? 0 : 1 },
+calc: { label: "À partir de quelle distance (en km) les deux taxis coûtent-ils le même prix ?", value: d },
+reveal: "Éclair : " + M("f(x) = " + N(A0) + " + " + N(pA) + "x") + " ; Express : " + M("g(x) = " + N(B0) + " + " + N(pB) + "x") + ". Égalité : " + M(N(A0 - B0) + " = " + N(r6(pB - pA)) + "x") + ", donc " + M("x = " + N(d)) + " km. En dessous, Express (prise en charge plus basse) gagne ; au-dessus, Éclair (km moins cher). Pour " + D + " km : Éclair " + chf(r6(A0 + pA * D)) + ", Express " + chf(r6(B0 + pB * D)) + "." };
+} });
+add({ key: "periode", fam: "enigme", uses: ["ensembles"], outil: "les nombres rationnels : un développement décimal périodique est une fraction ; avec x = 0,abab…, 100x − x = ab.",
+make() {
+const ab = pk([18, 27, 36, 45, 54, 63, 72, 12, 15, 21, 24, 42, 51, 57]), g = gcd(ab, 99), den = 99 / g, s = String(ab).padStart(2, "0");
+return { titre: "Le nombre qui se répète", q: "En divisant deux entiers, tu obtiens " + M("0{,}" + s + s + s + s + "\\ldots") + " : les chiffres " + s + " se répètent sans fin.",
+bet: { q: "Ce nombre est-il une fraction (un quotient de deux entiers) ?", choices: ["Non : il a une infinité de décimales", "Oui, c'est une fraction", "Seulement si on l'arrondit"], good: 1 },
+calc: { label: "Écris-le comme une fraction irréductible : quel est son dénominateur ?", value: den },
+reveal: "Avec " + M("x = 0{,}" + s + s + "\\ldots") + " : " + M("100x = " + ab + "{,}" + s + s + "\\ldots") + ". En soustrayant, les décimales s'annulent : " + M("99x = " + ab) + ", donc " + M("x = \\frac{" + ab + "}{99} = \\frac{" + ab / g + "}{" + den + "}") + ". Tout nombre décimal périodique est rationnel. La même astuce montre que " + M("0{,}999\\ldots = 1") + " !" };
+} });
+
+add({ key: "chiffres2", fam: "enigme", uses: ["log"], outil: "le logarithme décimal : un entier N a ⌊log N⌋ + 1 chiffres, et log 2ⁿ = n · log 2 ≈ n · 0,30103.",
+make() {
+const [n, ctx] = pk([[64, "le nombre de clés possibles d'un code secret de 64 bits"], [128, "le nombre d'adresses IPv6 possibles sur Internet"], [256, "le nombre de clés d'un chiffrement AES-256"], [100, "le nombre de façons de répondre à un QCM de 100 questions vrai-faux"]]), L = n * Math.log10(2), dg = Math.floor(L) + 1;
+return { titre: "Combien de chiffres ?", q: M("2^{" + n + "}") + " : c'est " + ctx + ". Aucune calculatrice ordinaire ne l'affiche en entier.",
+bet: { q: "Écrit en entier, ce nombre a environ…", choices: [Math.round(n / 10) + " chiffres", Math.round(n / 3) + " chiffres", Math.round(n / 2) + " chiffres"], good: 1 },
+calc: { label: "Combien de chiffres a exactement " + M("2^{" + n + "}") + " ?", value: dg },
+reveal: M("\\log 2^{" + n + "} = " + n + " \\cdot \\log 2 \\approx " + n + " \\cdot 0{,}30103 \\approx " + N(L, 2)) + ". Donc " + M("10^{" + Math.floor(L) + "} \\leq 2^{" + n + "} < 10^{" + (Math.floor(L) + 1) + "}") + " : " + dg + " chiffres. Chaque doublement ajoute environ 0,3 chiffre : 10 doublements ajoutent 3 chiffres (" + M("2^{10} = 1\\text{'}024") + ")." };
+} });
+add({ key: "gps", fam: "quotidien", uses: ["cercle"], outil: "les équations de cercles : soustraire les équations de deux cercles fait disparaître x² et y², et il reste une équation du premier degré.",
+make() {
+let P, d, r2; for (let t = 0; t < 200; t++) { P = pk([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [9, 12], [12, 9], [8, 15], [15, 8]]); d = R.int(5, 30); const q = (d - P[0]) ** 2 + P[1] ** 2, s = Math.round(Math.sqrt(q)); if (s * s === q && d !== P[0]) { r2 = s; break; } }
+if (!r2) { P = [6, 8]; d = 12; r2 = 10; }
+const r1 = Math.hypot(...P);
+return { titre: "Se situer comme un GPS", q: "Deux antennes sont placées en A(0 ; 0) et B(" + d + " ; 0) (en km). Ton téléphone mesure qu'il est à " + M(r1 + "\\ \\text{km}") + " de A et à " + M(r2 + "\\ \\text{km}") + " de B. Tu es au nord de la route AB (y > 0).",
+bet: { q: "Avec deux distances seulement, sans « au nord », combien de positions seraient possibles ?", choices: ["une seule", "deux", "une infinité"], good: 1 },
+calc: { label: "Abscisse " + M("x") + " de ta position (en km)", value: P[0] },
+reveal: "Cercles : " + M("x^2 + y^2 = " + r1 * r1) + " et " + M("(x - " + d + ")^2 + y^2 = " + r2 * r2) + ". En soustrayant : " + M(2 * d + "x - " + d * d + " = " + (r1 * r1 - r2 * r2)) + ", donc " + M("x = " + P[0]) + ", puis " + M("y^2 = " + (r1 * r1 - P[0] * P[0])) + " et " + M("y = " + P[1]) + ". Deux cercles se coupent en deux points : il faut une troisième information. Le GPS fait de même avec des sphères autour des satellites (et un satellite de plus pour corriger l'horloge du récepteur)." };
+} });
+add({ key: "cafeine", fam: "quotidien", uses: ["expo"], outil: "la décroissance exponentielle : avec une demi-vie de 5 h, la quantité restante vaut m₀ · (1/2)^(t/5).",
+make() {
+const [D, what] = pk([[80, "un expresso"], [80, "une canette de boisson énergisante (25 cL)"], [160, "deux expressos"], [90, "une grande tasse de café filtre"]]), H = pk([15, 16, 17]), t = 22 - H, m = D * 0.5 ** (t / 5);
+return { titre: "Le café de l'après-midi", q: "À " + H + " h, un adulte boit " + what + ", soit environ " + M(D + "\\ \\text{mg}") + " de caféine. Le corps en élimine la moitié en 5 heures environ (la demi-vie varie de 3 à 7 heures selon les personnes). Il se couche à 22 h.",
+bet: { q: "Au coucher, il lui reste…", choices: ["presque rien (moins de 10 %)", "entre un tiers et la moitié", "presque tout"], good: 1 },
+calc: { label: "Quantité de caféine restante à 22 h (en mg, à l'unité)", value: Math.round(m), round: 1 },
+reveal: M("t = " + t) + " h : " + M(D + " \\cdot \\left(\\frac{1}{2}\\right)^{" + t + "/5} \\approx " + D + " \\cdot " + N(0.5 ** (t / 5), 3) + " \\approx " + Math.round(m)) + " mg, soit " + pc(100 * 0.5 ** (t / 5), 0) + " de la dose. Il faut environ 5 demi-vies (25 h) pour en éliminer 97 % : le café de 16 h est encore là à minuit." };
+} });
+CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
+const Curieux = {
 
+build(key, seed) {
+const c = CURIEUX.find((x) => x.key === key); if (!c) return null;
+seed = seed || Math.floor(Math.random() * 46655) + 1;
+R.seed(seed * 7919 + [...key].reduce((a, ch) => a + ch.charCodeAt(0), 0));
+return { ...c.make(), key, fam: c.fam, outil: c.outil, code: "cur-" + key + "-" + seed.toString(36) };
+},
+fromCode(code) { const m = /^cur-([a-z0-9]+)-([a-z0-9]+)$/.exec(code); return m ? this.build(m[1], parseInt(m[2], 36)) : null; },
 
-
-(function () {
-const R2 = {
-eq1: ["Équations du 1er degré", "Résoudre, c'est trouver tous les nombres qui rendent l'égalité vraie.",
-"Une équation est une balance : on peut faire la même opération des deux côtés (ajouter, soustraire, multiplier ou diviser par un nombre non nul) sans changer ses solutions. On regroupe les \\(x\\) d'un côté et les nombres de l'autre, puis on divise par le coefficient de \\(x\\), avec son signe. On contrôle en remplaçant \\(x\\) dans l'équation de départ.",
-["\\(6x - 7 = 2x + 5\\), \\(4x = 12\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).", "\\(7 - 2x = 15\\), \\(-2x = 8\\), \\(x = -4\\).", "\\(4x + 1 = 2x + 8\\), \\(2x = 7\\), \\(x = \\frac{7}{2}\\) : la solution peut être une fraction."],
-"Un terme qui « change de côté » change de signe : c'est parce qu'on l'a soustrait (ou ajouté) des deux côtés."],
-eqfrac: ["Parenthèses et fractions", "On se ramène à une équation sans parenthèses ni fractions.",
-"Parenthèses : on développe (ou on divise d'abord les deux membres, si c'est plus simple). Un « − » devant une parenthèse change le signe de chaque terme. Fractions : on multiplie <b>chaque terme</b> des deux membres par le plus petit dénominateur commun ; un « − » devant une fraction porte sur tout son numérateur. Deux fractions égales : produit en croix.",
-["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).", "\\(\\frac{x + 1}{2} - \\frac{x - 3}{3} = 2\\) ; fois 6 : \\(3(x + 1) - 2(x - 3) = 12\\), \\(x = 3\\).", "\\(\\frac{2x - 1}{3} = \\frac{x + 4}{2}\\) ; en croix : \\(2(2x - 1) = 3(x + 4)\\), \\(x = 14\\)."],
-"Quand on multiplie par 6, le nombre seul du membre de droite est aussi multiplié par 6."],
-eqspec: ["Aucune solution, tous les nombres", "Une équation du 1er degré n'a pas toujours une seule solution.",
-"Si, en regroupant, les \\(x\\) disparaissent, il reste une égalité entre deux nombres. Fausse (\\(3 = 5\\)) : aucun nombre ne convient, \\(S = \\varnothing\\). Vraie (\\(0 = 0\\)) : tous les nombres conviennent, \\(S = \\mathbb{R}\\). Si les \\(x\\) ne disparaissent pas, il y a une seule solution, qui peut être \\(0\\).",
-["\\(2x + 3 = 2x + 5\\) donne \\(3 = 5\\) : faux, aucune solution.", "\\(3(x + 2) = 3x + 6\\) donne \\(0 = 0\\) : vrai, tous les nombres.", "\\(5x + 2 = 3x + 2\\) donne \\(2x = 0\\), \\(x = 0\\) : une solution."],
-"« \\(x = 0\\) » est une solution ; « aucune solution » est tout autre chose."],
-formule: ["Transformer une formule", "Isoler une lettre, c'est résoudre une équation dont cette lettre est l'inconnue.",
-"Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés. Si la lettre est au carré et représente une grandeur positive, on termine par une racine carrée.",
-["\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\).", "\\(A = \\pi r^2\\), \\(r^2 = \\frac{A}{\\pi}\\), \\(r = \\sqrt{\\frac{A}{\\pi}}\\)."],
-"Dans \\(v = u + at\\), on soustrait \\(u\\) <b>avant</b> de diviser par \\(a\\) : \\(t = \\frac{v - u}{a}\\)."],
-probeq: ["Mettre un problème en équation", "L'algèbre traduit un énoncé en une équation qu'on sait résoudre.",
-"1. Lire et repérer ce qu'on cherche. 2. Choisir l'inconnue et écrire ce qu'elle représente. 3. Traduire l'énoncé en équation (un dessin ou un tableau aide). 4. Résoudre. 5. Vérifier dans l'énoncé, pas seulement dans l'équation. 6. Répondre par une phrase.",
-["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).", "Prix après 20 % de réduction : 300 CHF, donc \\(0{,}8x = 300\\), \\(x = 375\\) CHF.", "Notes 4 ; 4,5 ; 5 : pour 5 de moyenne avec une 4e note, \\(\\frac{13{,}5 + x}{4} = 5\\), \\(x = 6{,}5\\) : impossible !"],
-"Une solution de l'équation peut ne pas convenir au problème (note supérieure à 6, nombre d'objets non entier, âge négatif)."],
-eq2fact: ["Résoudre en factorisant", "Beaucoup d'équations du 2e degré se résolvent sans formule.",
-"Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\), une (0) si \\(a = 0\\), aucune si \\(a < 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on factorise (mise en évidence, identité remarquable, trinôme) et on annule chaque facteur.",
-["\\(4x^2 = 9\\), \\(x = \\pm\\frac{3}{2}\\).", "\\(x^2 = 5x\\), \\(x(x - 5) = 0\\) : \\(x = 0\\) ou \\(x = 5\\).", "\\(x^2 + 4x = 21\\), \\((x + 7)(x - 3) = 0\\) : \\(x = -7\\) ou \\(x = 3\\)."],
-"Ne divise jamais par \\(x\\) : tu perdrais la solution \\(x = 0\\)."],
-eq2: ["Le produit nul", "Un produit vaut zéro si et seulement si l'un de ses facteurs vaut zéro.",
-"\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\). Un facteur qui ne s'annule jamais (\\(3\\), \\(x^2 + 1\\)) ne donne pas de solution.",
-["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((3x - 1)(x + 4)x = 0\\) : trois solutions, \\(\\frac{1}{3}\\), \\(-4\\) et \\(0\\).", "\\((x - 2)(x + 3) = 6\\) : on développe d'abord, \\(x^2 + x - 12 = 0\\), puis \\((x + 4)(x - 3) = 0\\)."],
-"Seul 0 a cette propriété : \\((x - 2)(x + 3) = 6\\) ne dit pas que \\(x - 2 = 6\\)."],
-eq2disc: ["La formule du 2e degré", "Une méthode qui marche pour toute équation \\(ax^2 + bx + c = 0\\).",
-"On calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\). Si \\(\\Delta = 0\\) : une solution \\(x = \\frac{-b}{2a}\\). Si \\(\\Delta < 0\\) : aucune solution réelle. La somme des solutions vaut \\(-\\frac{b}{a}\\), leur produit \\(\\frac{c}{a}\\).",
-["\\(5x^2 - 4x - 1 = 0\\) : \\(\\Delta = 36\\), \\(x = \\frac{4 \\pm 6}{10}\\), soit \\(1\\) ou \\(-\\frac{1}{5}\\).", "\\(x^2 - 2x + 1 = 0\\) : \\(\\Delta = 0\\), \\(x = 1\\).", "\\(x^2 - 2x - 1 = 0\\) : \\(\\Delta = 8\\), \\(x = 1 \\pm \\sqrt{2}\\)."],
-"On divise par \\(2a\\), et le numérateur commence par \\(-b\\) : si \\(b = -4\\), \\(-b = 4\\)."],
-probeq2: ["Problèmes du 2e degré", "Certains problèmes mènent à une équation qui contient \\(x^2\\).",
-"On pose l'inconnue, on écrit l'équation (aire, Pythagore, produit…), on la ramène à \\(ax^2 + bx + c = 0\\) et on la résout. Puis on garde seulement les solutions qui ont un sens : une longueur ou une durée est positive, une largeur d'allée ne dépasse pas le jardin.",
-["Rectangle de largeur \\(x\\), longueur \\(x + 3\\), aire 40 : \\(x^2 + 3x - 40 = 0\\), \\(x = 5\\) (on écarte \\(-8\\)).", "Deux entiers consécutifs de produit 72 : \\(n(n + 1) = 72\\), \\(n = 8\\)."],
-"L'équation a souvent deux solutions ; le problème n'en garde parfois qu'une."],
-eq3: ["Équations de degré 3", "On se ramène à un produit nul.",
-"On ramène tout à gauche, on met en évidence \\(x\\) (ou \\(x^2\\), ou un groupe), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.",
-["\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\).", "\\(x^3 - 7x^2 + 12x = 0\\), \\(x(x - 3)(x - 4) = 0\\).", "\\(x^3 + 2x^2 - 9x - 18 = (x + 2)(x^2 - 9)\\) : \\(-3\\), \\(-2\\), \\(3\\)."],
-"Diviser par \\(x\\) fait perdre la solution \\(x = 0\\)."],
-bicarre: ["Équations bicarrées", "Une équation en \\(x^4\\) et \\(x^2\\) est du 2e degré « déguisée ».",
-"On pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) : chaque \\(X > 0\\) donne deux solutions \\(\\pm\\sqrt{X}\\), \\(X = 0\\) donne \\(0\\), et \\(X < 0\\) n'en donne aucune.",
-["\\(x^4 - 5x^2 + 4 = 0\\) : \\(X = 1\\) ou \\(X = 4\\), donc \\(x = \\pm 1\\) ou \\(x = \\pm 2\\).", "\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\), donc \\(x = \\pm 1\\)."],
-"Les solutions sont les valeurs de \\(x\\), pas celles de \\(X\\) : il faut revenir à \\(x\\)."],
-eqirr: ["Équations irrationnelles", "L'inconnue est sous une racine carrée.",
-"On isole la racine, on élève les deux membres au carré, on résout, puis on <b>vérifie</b> chaque valeur dans l'équation de départ. Élever au carré peut ajouter des solutions « parasites » : si \\(A^2 = B^2\\), on a \\(A = B\\) ou \\(A = -B\\). Une racine carrée n'est jamais négative.",
-["\\(\\sqrt{x + 3} = 4\\), \\(x + 3 = 16\\), \\(x = 13\\).", "\\(\\sqrt{x + 7} = x + 1\\), au carré \\(x^2 + x - 6 = 0\\) : \\(2\\) convient, \\(-3\\) est parasite (\\(x + 1 = -2 < 0\\))."],
-"\\(\\sqrt{x + 1} = -2\\) n'a aucune solution : une racine n'est jamais négative."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
-
-
-const fr = (v) => { if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v)).replace("-", "−"); for (let d = 2; d <= 60; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "−" : "") + Math.abs(Math.round(v * d)) + "/" + d; return String(+v.toFixed(3)).replace(".", ",").replace("-", "−"); };
-const nb = (v) => String(+(+v).toFixed(3)).replace(".", ",").replace("-", "−");
-const cx = (a) => { const s = fr(Math.abs(a)); return (a < 0 ? "−" : "") + (s === "1" ? "x" : s.includes("/") ? s.replace("/", "x/") : s + "x"); };
-const side = (a, b) => { if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9) return "0"; let t = Math.abs(a) > 1e-9 ? cx(a) : ""; if (Math.abs(b) > 1e-9) t += t ? (b < 0 ? " − " : " + ") + fr(Math.abs(b)) : fr(b); return t; };
-const near = (u, v) => Math.abs(u - v) < 1e-9;
-
-
-const balance = (E, opts = {}) => (box, onWin) => {
-let step = 0, k = 1, st, hist;
-const load = () => { if (step >= E.length) return; st = E[step].slice(0, 4); hist = [E[step][4] || side(st[0], st[1]) + " = " + side(st[2], st[3])]; k = 1; };
-load();
-const ops = [["+", "+ k"], ["-", "− k"], ["+x", "+ kx"], ["-x", "− kx"], ["*", "× k"], ["/", "÷ k"]];
-const draw = () => {
-if (step >= E.length) return;
-const [a, b, c, d] = st, gone = near(a, 0) && near(c, 0);
-box.innerHTML = `<div class="act-out">${hist.map((h, i) => (i ? "⇔ " : "") + h).join("<br>")}</div>
-        ${gone ? `<div class="small muted">Plus de x : l'égalité ${fr(b)} = ${fr(d)} est ${near(b, d) ? "vraie" : "fausse"}. Que conclus-tu ?</div><div class="seg"><button type="button" data-c="none">Aucune solution</button><button type="button" data-c="all">Tous les nombres</button></div>`
-: `${actStepper("k", fr(k), "k")}<div class="seg act-ops">${ops.map(([o, l]) => `<button type="button" data-o="${o}">${l.replace("kx", Math.abs(k) === 1 ? (k < 0 ? "(−x)" : "x") : (k < 0 ? "(" + fr(k) + "x)" : fr(k) + "x")).replace("k", k < 0 ? "(" + fr(k) + ")" : fr(k))}</button>`).join("")}</div><div class="small muted">La même opération s'applique aux deux membres.</div>`}`;
-if (!gone) {
-actBindStepper(box, "k", () => k, (v) => { k = v === 0 ? (k > 0 ? -1 : 1) : v; draw(); }, -12, 12);
-box.querySelectorAll("[data-o]").forEach((el) => (el.onclick = () => {
-const o = el.dataset.o;
-if (o === "+") { st[1] += k; st[3] += k; } else if (o === "-") { st[1] -= k; st[3] -= k; }
-else if (o === "+x") { st[0] += k; st[2] += k; } else if (o === "-x") { st[0] -= k; st[2] -= k; }
-else if (o === "*") st = st.map((v) => v * k); else st = st.map((v) => v / k);
-st = st.map((v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v));
-hist.push(side(st[0], st[1]) + " = " + side(st[2], st[3])); if (hist.length > 6) hist.splice(1, 1); check();
+available(state) {
+const sys = (state && state.profile && state.profile.system) || "CH";
+return CURIEUX.filter((c) => (!c.sys || c.sys === sys) && c.uses.every((id) => {
+if (state && state.notions && state.notions[id]) return ["vu", "encours"].includes(state.notions[id].status);
+const n = NOTIONS.find((x) => x.id === id), g = state && state.profile ? state.profile.grade : 9;
+return n && n.CH && n.CH[0] < g;
 }));
-} else box.querySelectorAll("[data-c]").forEach((el) => (el.onclick = () => {
-const ok = (el.dataset.c === "all") === near(st[1], st[3]);
-if (!ok) { $hint(box, "Relis l'égalité qui reste : est-elle vraie ou fausse ?"); return; }
-onWin(step, E[step][5] || (near(st[1], st[3]) ? "0 = 0 est toujours vrai : tous les nombres sont solutions." : "L'égalité est fausse quel que soit x : aucune solution.")); step++; load(); draw();
-}));
+},
+
+pick(state) {
+const av = this.available(state); if (!av.length) return null;
+const seen = (state && state.curSeen) || [], lastFam = seen.length ? (CURIEUX.find((c) => c.key === seen[seen.length - 1]) || {}).fam : null;
+let pool = av.filter((c) => !seen.slice(-8).includes(c.key));
+if (!pool.length) pool = av.filter((c) => c.key !== seen[seen.length - 1]);
+if (!pool.length) pool = av;
+const other = pool.filter((c) => c.fam !== lastFam);
+if (other.length) pool = other;
+return this.build(pool[Math.floor(Math.random() * pool.length)].key);
+},
 };
-const check = () => {
-const [a, b, c, d] = st;
-const sol = (near(a, 1) && near(b, 0) && near(c, 0)) ? d : (near(c, 1) && near(d, 0) && near(a, 0)) ? b : null;
-if (sol !== null) { onWin(step, E[step][5] || "Solution : x = " + fr(sol) + ".<br>Contrôle-la dans l'équation de départ."); step++; load(); }
-draw();
-};
-draw();
-};
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.start, step = 0; const seen = new Set();
-const draw = () => {
-box.innerHTML = actStepper(o.label || "x", nb(x), "x") + o.show(x, step) + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return; const m = o.wins[step](x, seen); if (m) { onWin(step, m); step++; check(); } };
-draw();
-};
-
-
-const chooser = (D) => (box, onWin) => {
-let step = 0, j = 0;
-const draw = () => {
-if (step >= D.length) return;
-const S = D[step], cur = S[j];
-box.innerHTML = `<div class="act-out">${S.slice(0, j + 1).map((s) => s.f).join("<br>⇔ ")}</div><div class="small muted">${cur.ask}</div>
-        <div class="seg">${cur.ch.map((c, i) => `<button type="button" data-ch="${i}">${c}</button>`).join("")}</div>`;
-box.querySelectorAll("[data-ch]").forEach((el) => (el.onclick = () => {
-if (+el.dataset.ch !== cur.good) { $hint(box, cur.no); return; }
-j++;
-if (j >= S.length - 1) { onWin(step, S[S.length - 1].f + ". " + S[S.length - 1].why); step++; j = 0; }
-draw();
-}));
-};
-draw();
-};
-
-const sq = (v) => nb(v * v);
-Object.assign(ACTIVE, {
-eq1: {
-predict: { q: "Dans 3x + 5 = 20, on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?", choices: ["On soustrait 5 des deux côtés", "On efface le 5", "On divise par 5"], good: 0, why: "Une équation est une balance : on retire 5 des deux plateaux, 3x = 15. Le 5 ne « saute » pas : il est soustrait des deux côtés." },
-defis: ["Résous 3x + 5 = 20 en choisissant k et l'opération.", "Résous 5x − 3 = 2x + 9 : commence par les x.", "Résous 7 − 2x = 15 (attention au signe de −2x)."],
-play: balance([[3, 5, 0, 20], [5, -3, 2, 9], [-2, 7, 0, 15]]),
-},
-eqfrac: {
-
-retiens: { regle: "Fractions : on multiplie chaque terme des deux membres par le plus petit dénominateur commun (un multiple de tous les dénominateurs). Un nombre seul est lui aussi multiplié. Il reste une équation sans fraction, qu'on résout.", exemple: ["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).", "\\(\\frac{x}{4} - 1 = \\frac{x}{6}\\) ; fois 12 : \\(3x - 12 = 2x\\), \\(x = 12\\).", "\\(\\frac{x + 1}{2} = \\frac{x - 3}{3} + 2\\) ; fois 6 : \\(3(x + 1) = 2(x - 3) + 12\\), \\(x = 3\\)."] },
-predict: { q: "Pour faire disparaître les fractions de x/2 + x/3 = 5, on multiplie les deux membres par…", choices: ["5", "6", "2 + 3"], good: 1, why: "6 est un multiple de 2 et de 3 : 6 · x/2 = 3x et 6 · x/3 = 2x. Et le 5 devient 30." },
-defis: ["Résous x/2 + x/3 = 5 : multiplie d'abord par 6.", "Résous x/4 − 1 = x/6.", "Résous (x + 1)/2 = (x − 3)/3 + 2."],
-play: balance([[1 / 2 + 1 / 3, 0, 0, 5, "x/2 + x/3 = 5"], [1 / 4, -1, 1 / 6, 0, "x/4 − 1 = x/6"], [1 / 2, 1 / 2, 1 / 3, 1, "(x + 1)/2 = (x − 3)/3 + 2"]]),
-},
-eqspec: {
-predict: { q: "3x + 1 = 3x + 4 : combien de solutions ?", choices: ["Une : x = 0", "Aucune", "Une infinité"], good: 1, why: "Quel que soit x, le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
-defis: ["Résous 2x + 3 = 2x + 5.", "Résous 3(x + 1) = 3x + 3.", "Résous 4x + 1 = x + 1 (attention : les x ne disparaissent pas)."],
-play: balance([[2, 3, 2, 5], [3, 3, 3, 3, "3(x + 1) = 3x + 3"], [4, 1, 1, 1, "4x + 1 = x + 1", "x = 0 : c'est une vraie solution, pas « aucune solution »."]]),
-},
-formule: {
-
-retiens: { regle: "Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés.", exemple: ["\\(P = 4c\\), \\(c = \\frac{P}{4}\\).", "\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\)."], piege: "Dans \\(A = \\frac{(B + b)h}{2}\\), on défait d'abord \\(: 2\\) et \\(\\cdot h\\), puis on soustrait \\(b\\) en dernier." },
-predict: { q: "Dans v = d/t, pour isoler t, la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "t est au dénominateur : on le fait remonter en multipliant par t, v · t = d ; puis on divise par v." },
-defis: ["Isole c dans P = 4c.", "Isole t dans v = d/t.", "Isole B dans A = (B + b) · h / 2."],
-play: chooser([
-[{ f: "P = 4c", ask: "Que fais-tu des deux côtés ?", ch: ["÷ 4", "− 4", "× 4"], good: 0, no: "c est multiplié par 4 : on défait une multiplication par une division." }, { f: "c = P/4", why: "On a défait « × 4 »." }],
-[{ f: "v = d/t", ask: "Première opération ?", ch: ["÷ t", "× t", "− d"], good: 1, no: "t est au dénominateur : on multiplie par t pour le faire remonter." }, { f: "v · t = d", ask: "Et maintenant ?", ch: ["÷ v", "× v", "− v"], good: 0, no: "t est multiplié par v : on divise par v." }, { f: "t = d/v", why: "On défait de l'extérieur vers l'intérieur." }],
-[{ f: "A = (B + b) · h / 2", ask: "Première opération ?", ch: ["− b", "× 2", "÷ h"], good: 1, no: "Commence par l'extérieur : la division par 2." }, { f: "2A = (B + b) · h", ask: "Ensuite ?", ch: ["÷ h", "− b", "÷ 2"], good: 0, no: "La parenthèse est multipliée par h : divise par h." }, { f: "2A/h = B + b", ask: "Enfin ?", ch: ["+ b", "− b", "÷ b"], good: 1, no: "On a B + b : on retire b." }, { f: "B = 2A/h − b", why: "Trois opérations défaites, dans l'ordre inverse." }],
-]),
-},
-probeq: {
-
-retiens: { exemple: ["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).", "Somme 75 : \\(3n + 3 = 75\\), \\(n = 24\\) (24, 25, 26).", "Quatre consécutifs de somme 98 : \\(4n + 6 = 98\\), \\(n = 23\\)."], piege: "Écris ce que représente l'inconnue : ici \\(n\\) est le plus petit, celui du milieu est \\(n + 1\\)." },
-predict: { q: "Trois entiers consécutifs ont pour somme 36. Le plus petit est…", choices: ["12", "11", "10"], good: 1, why: "n + (n + 1) + (n + 2) = 3n + 3 = 36, donc n = 11 : 11 + 12 + 13 = 36. 12 est celui du milieu." },
-defis: ["Trouve trois entiers consécutifs de somme 48.", "Trouve trois entiers consécutifs de somme 75.", "Avec 4 nombres : trouve quatre entiers consécutifs de somme 98."],
-play(box, onWin) {
-let n = 10, k = 3, step = 0;
-const draw = () => {
-const L = Array.from({ length: k }, (_, i) => n + i), S = L.reduce((a, b) => a + b, 0);
-box.innerHTML = `<div class="seg">${[3, 4].map((v) => `<button type="button" data-k="${v}" aria-pressed="${v === k}">${v} nombres</button>`).join("")}</div>${actStepper("n (le plus petit)", n, "n")}
-            <div class="act-out">${L.join(" + ")} = <b>${S}</b><br><span class="small muted">en écriture littérale : ${k}n + ${k === 3 ? 3 : 6} = ${k} · ${n} + ${k === 3 ? 3 : 6}</span></div>`;
-actBindStepper(box, "n", () => n, (v) => { n = v; draw(); check(); }, 1, 60);
-box.querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => { k = +el.dataset.k; draw(); check(); }));
-};
-const T = [[3, 48, "3n + 3 = 48 ⇔ 3n = 45 ⇔ n = 15."], [3, 75, "3n + 3 = 75 ⇔ n = 24 : l'équation évite de tâtonner."], [4, 98, "4n + 6 = 98 ⇔ 4n = 92 ⇔ n = 23."]];
-const check = () => { if (step < 3) { const [kk, S, m] = T[step]; if (k === kk && kk * n + (kk === 3 ? 3 : 6) === S) { onWin(step, m); step++; } } };
-draw();
-},
-},
-eq2fact: {
-
-retiens: { regle: "Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on met en évidence et on annule chaque facteur.", exemple: ["\\(x^2 = 16\\), \\(x = 4\\) ou \\(x = -4\\).", "\\(x^2 = 3x\\), \\(x(x - 3) = 0\\) : \\(x = 0\\) ou \\(x = 3\\)."] },
-predict: { q: "x² = 3x : combien de solutions ?", choices: ["Une : x = 3", "Deux : 0 et 3", "Aucune"], good: 1, why: "0² = 3 · 0 = 0 et 3² = 3 · 3 = 9 : deux solutions. Diviser par x aurait fait perdre x = 0." },
-defis: ["Trouve un nombre x tel que x² = 3x.", "Trouves-en un autre !", "Mode x² = 16 : trouve la solution négative."],
-play: hunt({ start: 1, min: -6, max: 6, show: (x, st) => st < 2
-? `<div class="act-out">Équation : x² = 3x<br>Membre de gauche : x² = (${nb(x)})² = <b>${sq(x)}</b><br>Membre de droite : 3x = 3 · (${nb(x)}) = <b>${nb(3 * x)}</b><br>${x * x === 3 * x ? "<b>Égaux ✓</b>" : "Pas égaux"}</div>`
-: `<div class="act-out">Nouvelle équation : x² = 16<br>x² = (${nb(x)})² = <b>${sq(x)}</b><br>${x * x === 16 ? "<b>Égal à 16 ✓</b>" : "Pas égal à 16"}</div>`, note: "Change x avec − et + ; compare les deux membres.",
-wins: [(x, s) => (x * x === 3 * x ? (s.add(x), "x = " + nb(x) + " : " + sq(x) + " = " + nb(3 * x) + ".") : null), (x, s) => (x * x === 3 * x && !s.has(x) ? "Deux solutions : 0 et 3. x(x − 3) = 0." : null), (x) => (x === -4 ? "x = −4 : (−4)² = 16. x² = 16 a deux solutions, ±4." : null)] }),
-},
-eq2: {
-
-retiens: { regle: "\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\).", exemple: ["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((x - 2)(x + 5) = -6\\) : on développe d'abord, \\(x^2 + 3x - 4 = 0\\), puis \\((x + 4)(x - 1) = 0\\)."] },
-predict: { q: "(x − 2)(x + 5) = 0. Une solution est…", choices: ["x = −2", "x = 2", "x = 5"], good: 1, why: "Si x = 2, le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est x = −5." },
-defis: ["Trouve un x qui rend (x − 2)(x + 5) nul.", "Trouve l'autre.", "Trouve un x tel que (x − 2)(x + 5) = −6."],
-play: hunt({ start: 0, min: -8, max: 6, show: (x) => `<div class="act-out">(${nb(x)} − 2) · (${nb(x)} + 5) = ${nb(x - 2)} · ${nb(x + 5)} = <b>${nb((x - 2) * (x + 5))}</b></div>`,
-wins: [(x, s) => ((x - 2) * (x + 5) === 0 ? (s.add(x), "x = " + nb(x) + " : un facteur vaut 0, donc le produit aussi.") : null), (x, s) => ((x - 2) * (x + 5) === 0 && !s.has(x) ? "Les deux solutions : 2 et −5, une par facteur." : null), (x) => ((x - 2) * (x + 5) === -6 ? "x = " + nb(x) + " convient, mais ni x − 2 ni x + 5 ne vaut −6 : le produit nul ne marche qu'avec 0. Il faut développer : x² + 3x − 4 = 0, soit x = 1 ou x = −4." : null)] }),
-},
-eq2disc: {
-
-plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "x = (4 + 8) ÷ 2 = 6. Ici b = −4, donc −b = 4, et √64 = 8.", no: "−b = 4, √Δ = 8 et 2a = 2." },
-{ d: "Et la plus petite solution ?", ans: -2, ok: "x = (4 − 8) ÷ 2 = −2. Vérification : 4 + 8 − 12 = 0.", no: "Prends le signe − devant √Δ." }],
-
-retiens: { regle: "Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).", exemple: ["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).", "\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.", "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."], piege: "Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)." },
-predict: { q: "x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4." },
-defis: ["Choisis c pour que l'équation ait exactement une solution.", "Choisis c pour qu'elle n'en ait aucune.", "Choisis c négatif : combien de solutions ?"],
-play(box, onWin) {
-let c = 1, step = 0;
-const draw = () => {
-const D = 16 - 4 * c, n = D > 0 ? 2 : D === 0 ? 1 : 0, W = 300, H = 150, gx = (x) => 150 + (x - 2) * 34, gy = (y) => 110 - y * 9;
-let p = ""; for (let x = -2; x <= 6.01; x += 0.1) p += (p ? " L" : "M") + gx(x).toFixed(1) + "," + Math.max(-20, gy(x * x - 4 * x + c)).toFixed(1);
-const sols = D > 0 ? [2 - Math.sqrt(D) / 2, 2 + Math.sqrt(D) / 2] : D === 0 ? [2] : [];
-box.innerHTML = actStepper("c", c, "c") + `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="parabole"><line x1="0" y1="${gy(0)}" x2="${W}" y2="${gy(0)}" class="f-line"/><path d="${p}" class="f-line" fill="none" stroke-width="2"/>${sols.map((s) => `<circle cx="${gx(s)}" cy="${gy(0)}" r="5" class="f-dot"/>`).join("")}</svg>
-            <div class="act-out">Δ = 16 − 4 · ${nb(c)} = <b>${nb(D)}</b><br>Nombre de solutions : <b>${n}</b>${sols.length ? "<br>x ≈ " + sols.map((s) => nb(+s.toFixed(2))).join(" ; x ≈ ") : ""}</div>`;
-actBindStepper(box, "c", () => c, (v) => { c = v; draw(); check(); }, -8, 10);
-};
-const check = () => {
-const D = 16 - 4 * c;
-if (step === 0 && D === 0) { onWin(0, "c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)²."); step = 1; }
-else if (step === 1 && D < 0) { onWin(1, "c = " + c + " : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle."); step = 2; }
-else if (step === 2 && c < 0) { onWin(2, "Si c < 0, −4c > 0 donc Δ > 0 : toujours deux solutions."); step = 3; }
-};
-draw();
-},
-},
-probeq2: {
-
-retiens: { exemple: ["Rectangle de largeur \\(x\\), longueur \\(x + 3\\), aire 40 : \\(x^2 + 3x - 40 = 0\\), \\(x = 5\\) (on écarte \\(-8\\)).", "Aire 70 : \\(x^2 + 3x - 70 = 0\\), \\(x = 7\\) (on écarte \\(-10\\))."] },
-predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive." },
-defis: ["Trouve la largeur pour une aire de 40.", "Trouve la largeur pour une aire de 70.", "Et pour une aire de 28 ?"],
-play: hunt({ start: 2, min: 1, max: 12, label: "largeur x", show: (x) => `<svg class="fig" viewBox="0 0 320 ${Math.round(20 + x * 9)}" role="img" aria-label="rectangle"><rect x="10" y="10" width="${(x + 3) * 18}" height="${x * 9}" class="f-shape"/></svg><div class="act-out">Largeur ${nb(x)}, longueur ${nb(x + 3)}<br>Aire : ${nb(x)} · ${nb(x + 3)} = <b>${nb(x * (x + 3))}</b></div>`,
-wins: [(x) => (x * (x + 3) === 40 ? "x = 5 : x² + 3x − 40 = (x − 5)(x + 8) = 0 ; −8 est écarté." : null), (x) => (x * (x + 3) === 70 ? "x = 7 : 7 · 10 = 70." : null), (x) => (x * (x + 3) === 28 ? "x = 4 : (x − 4)(x + 7) = 0." : null)] }),
-},
-eq3: {
-
-retiens: { regle: "On ramène tout à gauche, on met en évidence \\(x\\), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.", exemple: ["\\(x^3 - 4x = 0\\), \\(x(x - 2)(x + 2) = 0\\) : \\(-2\\), \\(0\\), \\(2\\).", "\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\)."] },
-predict: { q: "x³ − 4x = 0 : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "x(x − 2)(x + 2) = 0 : trois facteurs, trois solutions : −2, 0 et 2." },
-defis: ["Trouve une solution positive de x³ − 4x = 0.", "Trouve une solution négative.", "Trouve la troisième."],
-play: hunt({ start: 1, min: -4, max: 4, show: (x) => `<div class="act-out">${nb(x)}³ − 4 · ${nb(x)} = ${nb(x ** 3)} − ${nb(4 * x).replace("−", "(−") + (x < 0 ? ")" : "")} = <b>${nb(x ** 3 - 4 * x)}</b></div>`,
-wins: [(x) => (x > 0 && x ** 3 === 4 * x ? "x = 2 : 8 − 8 = 0." : null), (x) => (x < 0 && x ** 3 === 4 * x ? "x = −2 : −8 + 8 = 0." : null), (x) => (x === 0 ? "x = 0 : x(x − 2)(x + 2) = 0 a trois solutions." : null)] }),
-},
-bicarre: {
-predict: { q: "x⁴ − 5x² + 4 = 0. Si l'on pose X = x², l'équation devient…", choices: ["X² − 5X + 4 = 0", "X⁴ − 5X + 4 = 0", "X − 5X + 4 = 0"], good: 0, why: "x⁴ = (x²)² = X². C'est une équation du 2e degré en X : X = 1 ou X = 4." },
-defis: ["Trouve une solution x de x⁴ − 5x² + 4 = 0.", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
-play: hunt({ start: 0, min: -3, max: 3, show: (x) => `<div class="act-out">X = x² = <b>${sq(x)}</b><br>X² − 5X + 4 = ${sq(x * x)} − ${nb(5 * x * x)} + 4 = <b>${nb(x ** 4 - 5 * x * x + 4)}</b><br>${x ** 4 - 5 * x * x + 4 === 0 ? "<b>Solution ✓</b>" : "Pas une solution"}</div>`, note: "Chaque valeur de X positive donne deux x opposés.",
-wins: [(x, s) => (x ** 4 - 5 * x * x + 4 === 0 ? (s.add(x), "x = " + nb(x) + " : X = " + sq(x) + ".") : null), (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return [...s].some((u) => Math.abs(u) !== Math.abs(x)) && x ** 4 - 5 * x * x + 4 === 0 ? "Deux valeurs de X : 1 et 4." : null; }, (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return s.size === 4 ? "Quatre solutions : −2, −1, 1, 2 (X = 1 et X = 4 en donnent deux chacune)." : null; }] }),
-},
-eqirr: {
-predict: { q: "√(x + 3) = x − 3. En élevant au carré, on trouve x = 6 ou x = 1. Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : √4 = 2, mais x − 3 = −2. Une racine n'est jamais négative : 1 est une solution « parasite »." },
-defis: ["Trouve x tel que √(x + 7) = x + 1.", "Trouve un x tel que les carrés soient égaux mais pas les deux membres.", "Trouve x tel que √(x + 7) = 4."],
-play: hunt({ start: 0, min: -7, max: 12, show: (x) => `<div class="act-out">Membre de gauche : √(x + 7) = <b>${nb(+Math.sqrt(x + 7).toFixed(3))}</b><br>Membre de droite : x + 1 = <b>${nb(x + 1)}</b><br><span class="small muted">Au carré, à gauche : x + 7 = ${nb(x + 7)}<br>Au carré, à droite : (x + 1)² = ${sq(x + 1)}</span></div>`,
-wins: [(x) => (Math.sqrt(x + 7) === x + 1 ? "x = 2 : √9 = 3 = 2 + 1." : null), (x) => (x + 7 === (x + 1) ** 2 && Math.sqrt(x + 7) !== x + 1 ? "x = −3 : 4 = 4 au carré, mais √4 = 2 ≠ −2. Le carré a « oublié » le signe : on vérifie toujours." : null), (x) => (Math.sqrt(x + 7) === 4 ? "x = 9 : x + 7 = 16." : null)] }),
-},
-});
-})();
-
-
-
-
-(function () {
-const R2 = {
-sys2: ["Systèmes de deux équations", "Résoudre un système, c'est trouver le couple \\((x \\,;\\, y)\\) qui vérifie les deux équations à la fois.",
-"Substitution : on isole une inconnue dans une équation et on la remplace dans l'autre. Combinaison : on multiplie les équations pour que l'addition (ou la soustraction) fasse disparaître une inconnue. On termine en calculant l'autre inconnue et en vérifiant dans les <b>deux</b> équations.",
-["\\(\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}\\) : en additionnant, \\(2x = 12\\), \\(x = 6\\), \\(y = 4\\).", "\\(\\begin{cases} y = 2x + 1 \\\\ 3x + y = 11 \\end{cases}\\) : \\(3x + 2x + 1 = 11\\), \\(x = 2\\), \\(y = 5\\)."],
-"La réponse est un couple : x d'abord, puis y."],
-sysprob: ["Problèmes à deux inconnues", "Deux informations, deux inconnues : un système.",
-"1. Nommer les deux inconnues (et écrire ce qu'elles représentent). 2. Écrire une équation par information. 3. Résoudre. 4. Vérifier dans l'énoncé et répondre par une phrase.",
-["35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules.", "Avec le courant : \\(v + c = 20\\) ; contre : \\(v - c = 14\\) ; donc \\(v = 17\\), \\(c = 3\\)."],
-"Vérifie que la solution a un sens : un nombre d'animaux est entier et positif."],
-sysgraph: ["Systèmes et droites", "Chaque équation d'un système 2 × 2 est une droite ; la solution est leur point commun.",
-"Droites sécantes (pentes différentes) : une solution. Droites parallèles distinctes (même pente, ordonnées à l'origine différentes) : aucune solution. Droites confondues (équations proportionnelles) : une infinité de solutions.",
-["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.", "\\(2x + 3y = 6\\) et \\(4x + 6y = 12\\) : confondues, une infinité.", "\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."],
-"Compare les pentes après avoir isolé y dans chaque équation."],
-sys3: ["Systèmes de trois équations", "On ramène le système à un système 2 × 2, puis à une équation.",
-"On élimine une inconnue en combinant deux paires de lignes ; on résout le système 2 × 2 obtenu ; on remonte pour trouver la troisième inconnue. Un système « en escalier » (triangulaire) se résout directement de bas en haut.",
-["\\(\\begin{cases} x + y + z = 6 \\\\ y + z = 5 \\\\ z = 2 \\end{cases}\\) : \\(z = 2\\), \\(y = 3\\), \\(x = 1\\).", "Astuce quand chaque ligne est la somme de deux inconnues : \\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\). On additionne les trois lignes : \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\). On retranche chaque ligne de 12 : \\(z = 12 - 7 = 5\\), \\(x = 12 - 9 = 3\\), \\(y = 12 - 8 = 4\\)."],
-"Garde l'ordre (x ; y ; z) dans la réponse."],
-affine: ["Fonctions affines", "\\(f(x) = ax + b\\) : une droite de pente \\(a\\) et d'ordonnée à l'origine \\(b\\).",
-"La pente se calcule avec deux points : \\(a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}\\). L'ordonnée à l'origine est \\(b = f(0)\\), ou \\(b = f(x_1) - a x_1\\). Deux droites parallèles ont la même pente.",
-["\\(f(1) = 5\\), \\(f(3) = 9\\) : \\(a = \\frac{4}{2} = 2\\), \\(b = 3\\), \\(f(x) = 2x + 3\\).", "Taxi : 6 CHF + 3 CHF/km : \\(f(x) = 3x + 6\\)."],
-"La pente est (différence des images) ÷ (différence des x), dans le même ordre en haut et en bas."],
-affzero: ["Zéro et signe", "Une fonction affine change de signe une seule fois, en son zéro.",
-"Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse. Pour \\(f(x) > g(x)\\), on étudie le signe de \\(f(x) - g(x)\\).",
-["\\(f(x) = 2x - 6\\) : zéro 3, \\(f(x) > 0\\) pour \\(x > 3\\).", "\\(f(x) = -3x + 12\\) : zéro 4, \\(f(x) > 0\\) pour \\(x < 4\\)."],
-"En divisant par un nombre négatif, on retourne le sens de l'inégalité."],
-sysineq: ["Systèmes d'inéquations", "Toutes les conditions doivent être vraies en même temps.",
-"On résout chaque inéquation, on représente les solutions sur une même droite graduée et on garde la partie commune (l'intersection). Crochet fermé pour ≤ et ≥ (borne comprise), ouvert pour < et >. Si les parties ne se chevauchent pas : aucune solution.",
-["\\(x > 2\\) et \\(x \\le 5\\) : \\(S = \\,]2 \\,;\\, 5]\\).", "\\(-2x > 4\\) donne \\(x < -2\\) (sens retourné).", "\\(x < 1\\) et \\(x > 4\\) : \\(S = \\varnothing\\)."],
-"On garde la partie commune, pas la réunion des deux."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = null, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1);
-box.innerHTML = (actAnswerHtml(o.label || "Ta réponse")) + o.show(x, s);
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule."); };
-actAnswerBind(box, go);
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (x !== null && Math.abs(x - target) < 1e-9 ? msg : "");
-
-const plot = (fs, v, opts = {}) => { const X = (x) => 160 + x * 18, Y = (y) => 110 - y * 12; let g = "";
-for (let k = -8; k <= 8; k++) g += `<line x1="${X(k)}" y1="10" x2="${X(k)}" y2="210" class="f-grid"/>`;
-for (let k = -8; k <= 8; k++) g += `<line x1="16" y1="${Y(k)}" x2="304" y2="${Y(k)}" class="f-grid"/>`;
-g += `<line x1="16" y1="${Y(0)}" x2="304" y2="${Y(0)}" class="f-line"/><line x1="${X(0)}" y1="10" x2="${X(0)}" y2="210" class="f-line"/>`;
-fs.forEach((f, i) => { g += `<line x1="${X(-8)}" y1="${Y(f(-8))}" x2="${X(8)}" y2="${Y(f(8))}" class="${i ? "f-line" : "f-accent"}" stroke-width="2.4" clip-path="inset(0)"/>`; });
-if (v !== null && v !== undefined && Math.abs(v) <= 8) { g += `<line x1="${X(v)}" y1="10" x2="${X(v)}" y2="210" class="f-line" stroke-dasharray="4 4"/>`; fs.forEach((f) => { const y = f(v); if (Math.abs(y) <= 8.5) g += `<circle cx="${X(v)}" cy="${Y(y)}" r="4.5" class="f-dot"/>`; }); }
-(opts.pts || []).forEach(([a, b]) => (g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>`));
-return svg(320, 220, `<clipPath id="pcs"><rect x="16" y="10" width="288" height="200"/></clipPath><g clip-path="url(#pcs)">${g}</g>`, "repère"); };
-
-Object.assign(ACTIVE, {
-sys2: {
-predict: { q: "x + y = 8 et x − y = 2. Que vaut x ?", choices: ["5", "4", "3"], good: 0, why: "En additionnant les deux équations, les y disparaissent : 2x = 10, donc x = 5 (et y = 3). 4 et 4 font bien 8, mais 4 − 4 ne fait pas 2." },
-defis: ["y = −x + 10 et y = x − 2 : quelle valeur de x rend les deux y égaux ?", "y = 2x + 1 et y = −x + 7 : trouve x.", "y = x + 3 et y = −2x − 3 : trouve x."],
-play: hunt({ label: "x =",
-show: (x, s) => { const F = [[(t) => -t + 10, (t) => t - 2], [(t) => 2 * t + 1, (t) => -t + 7], [(t) => t + 3, (t) => -2 * t - 3]][s];
-return plot(F, x) + (x === null ? `<div class="small muted">Les deux droites représentent les deux équations. Calcule x par substitution ou par combinaison.</div>` : `<div class="act-out">En x = ${nb(x)} : 1re droite y = ${nb(F[0](x))}, 2e droite y = ${nb(F[1](x))} → ${Math.abs(F[0](x) - F[1](x)) < 1e-9 ? '<b class="act-ok">même point : c\'est la solution</b>' : "écart " + nb(Math.abs(F[0](x) - F[1](x)))}</div>`); },
-wins: [W(6, "−x + 10 = x − 2, 2x = 12, x = 6 ; y = 4. Solution (6 ; 4)."), W(2, "2x + 1 = −x + 7, 3x = 6, x = 2 ; y = 5. Solution (2 ; 5)."), W(-2, "x + 3 = −2x − 3, 3x = −6, x = −2 ; y = 1. Solution (−2 ; 1).")] }),
-},
-sysprob: {
-
-retiens: { exemple: ["10 têtes et 28 pattes : si tout était des poules, 20 pattes ; il en manque 8, soit 4 lapins.", "35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules."] },
-predict: { q: "Dans une ferme : 8 têtes et 22 pattes (poules et lapins). Combien de lapins ?", choices: ["3", "5", "4"], good: 0, why: "Si tous étaient des poules : 16 pattes. Il en manque 6, et chaque lapin ajoute 2 pattes : 3 lapins (et 5 poules)." },
-defis: ["10 têtes, 28 pattes : combien de lapins ?", "20 têtes, 56 pattes : combien de lapins ?", "35 têtes, 94 pattes : combien de lapins ?"],
-play: hunt({ label: "Lapins :",
-show: (x, s) => { const [n, p] = [[10, 28], [20, 56], [35, 94]][s]; if (x === null) return `<div class="small muted">${n} têtes, ${p} pattes. Écris le système p + ℓ = ${n}, 2p + 4ℓ = ${p}, ou raisonne « si tous étaient des poules… ».</div>`;
-const l = Math.max(0, Math.min(n, Math.round(x))), po = n - l, legs = 2 * po + 4 * l; let g = "";
-for (let k = 0; k < n; k++) g += `<circle cx="${20 + (k % 18) * 16}" cy="${20 + Math.floor(k / 18) * 22}" r="6" class="${k < l ? "f-fill" : "f-fill2"}"/>`;
-return svg(320, 20 + Math.ceil(n / 18) * 22, g, l + " lapins") + `<div class="act-out">${l} lapins et ${po} poules : ${4 * l} + ${2 * po} = <b>${legs} pattes</b> (il en faut ${p}) → ${legs === p ? '<b class="act-ok">✓</b>' : legs < p ? "pas assez" : "trop"}</div>`; },
-wins: [W(4, "4 lapins, 6 poules : 16 + 12 = 28."), W(8, "8 lapins, 12 poules : 32 + 24 = 56."), W(12, "Si tout était des poules : 70 pattes ; il en manque 24, soit 12 lapins.")] }),
-},
-sysgraph: {
-
-retiens: { exemple: ["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.", "\\(x + y = 4\\) et \\(y = -x + 4\\) : confondues, une infinité.", "\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."] },
-predict: { q: "Le système y = 2x + 1 et y = 2x − 3 a…", choices: ["une solution", "aucune solution", "une infinité de solutions"], good: 1, why: "Même pente 2, ordonnées à l'origine différentes : droites parallèles, jamais de point commun." },
-defis: ["Quelle pente m rend y = mx + 1 parallèle à y = 3x − 2 ?", "Quelle valeur de b rend y = −x + b confondue avec la droite x + y = 4 ?", "Quelle pente m fait couper y = mx et y = 2x + 4 en x = 2 ?"],
-play: hunt({ label: "Valeur :",
-show: (v, s) => { const base = [(t) => 3 * t - 2, (t) => 4 - t, (t) => 2 * t + 4][s], mine = v === null ? null : [(t) => v * t + 1, (t) => -t + v, (t) => v * t][s];
-const out = v === null ? `<div class="small muted">${["Deux droites parallèles ont la même pente.", "Isole y dans x + y = 4.", "Au point d'intersection, les deux droites ont le même y."][s]}</div>`
-: `<div class="act-out">${["pentes : " + nb(v) + " et 3 → " + (v === 3 ? '<b class="act-ok">parallèles : aucune solution</b>' : "sécantes : une solution"), "y = −x + " + nb(v) + " et y = −x + 4 → " + (v === 4 ? '<b class="act-ok">confondues : une infinité de solutions</b>' : "parallèles distinctes : aucune"), "en x = 2 : " + nb(2 * v) + " et 8 → " + (v === 4 ? '<b class="act-ok">elles se coupent en (2 ; 8)</b>' : "pas encore")][s]}</div>`;
-return plot(mine ? [base, mine] : [base], s === 2 ? 2 : null) + out; },
-wins: [W(3, "Même pente 3 : parallèles (ordonnées 1 et −2 différentes), aucune solution."), W(4, "x + y = 4 s'écrit y = −x + 4 : avec b = 4, les droites sont confondues."), W(4, "2m = 2 · 2 + 4 = 8, donc m = 4.")] }),
-},
-sys3: {
-
-retiens: { regle: "Un système « en escalier » (triangulaire) se résout de bas en haut : on trouve \\(z\\), puis on remonte pour \\(y\\), puis pour \\(x\\). Quand chaque ligne est la somme de deux inconnues, on additionne les trois lignes : on obtient \\(2(x + y + z)\\).", exemple: ["\\(\\begin{cases} x + y + z = 9 \\\\ y + z = 7 \\\\ z = 3 \\end{cases}\\) : \\(z = 3\\), \\(y = 4\\), \\(x = 2\\).", "\\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\) : la somme des lignes donne \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\)."] },
-predict: { q: "x + y + z = 6, y + z = 5 et z = 2. Que vaut x ?", choices: ["1", "3", "4"], good: 0, why: "On remonte : z = 2, puis y = 5 − 2 = 3, puis x = 6 − 3 − 2 = 1." },
-defis: ["Système x + y + z = 9, y + z = 7, z = 3 : que vaut y ?", "Même système : que vaut x ?", "x + y = 7, y + z = 9, x + z = 8 : additionne les trois lignes. Que vaut x + y + z ?"],
-play: hunt({ label: "Ta réponse :",
-show: (v, s) => `<div class="act-out" style="text-align:left">${["x + y + z = 9<br>y + z = 7<br>z = 3", "x + y + z = 9<br>y + z = 7 (donc y = 4)<br>z = 3", "x + y = 7<br>y + z = 9<br>x + z = 8"][s]}</div>` + (v === null ? "" : `<div class="act-out">${[v === 4 ? "✓ y = 7 − 3 = 4" : "Avec z = 3 : y + 3 = 7…", v === 2 ? "✓ x = 9 − 4 − 3 = 2" : "x + 4 + 3 = 9…", v === 12 ? "✓ 2(x + y + z) = 24, donc 12" : "La somme des trois lignes vaut 24 = 2(x + y + z)…"][s]}</div>`),
-wins: [W(4, "z = 3, donc y = 7 − 3 = 4."), W(2, "x = 9 − 4 − 3 = 2 : solution (2 ; 4 ; 3)."), W(12, "2(x + y + z) = 24, donc x + y + z = 12 ; puis z = 12 − 7 = 5, x = 3, y = 4.")] }),
-},
-affine: {
-predict: { q: "f(x) = 2x + 3. Que vaut f(0) ?", choices: ["2", "3", "5"], good: 1, why: "f(0) = 2 · 0 + 3 = 3 : c'est l'ordonnée à l'origine b, là où la droite coupe l'axe vertical." },
-defis: ["Pente de la droite qui passe par (0 ; 1) et (2 ; 5) ?", "Ordonnée à l'origine de la droite de pente 3 passant par (1 ; 1) ?", "Pente de la droite qui passe par (−2 ; 4) et (2 ; 2) ?"],
-play: hunt({ label: "Ta réponse :",
-show: (v, s) => { const P = [[[0, 1], [2, 5]], [[1, 1]], [[-2, 4], [2, 2]]][s], f = v === null ? null : [(t) => v * t + 1, (t) => 3 * t + v, (t) => v * (t + 2) + 4][s];
-const ok = v !== null && [v === 2, v === -2, v === -0.5][s];
-return plot(f ? [f] : [], null, { pts: P }) + (v === null ? `<div class="small muted">${["Pente = (différence des y) ÷ (différence des x).", "b = y − a · x avec le point donné.", "Attention : la droite descend."][s]}</div>` : `<div class="act-out">${ok ? '<b class="act-ok">La droite passe par les points.</b>' : "La droite ne passe pas par tous les points."}</div>`); },
-wins: [W(2, "a = (5 − 1) ÷ (2 − 0) = 2."), W(-2, "b = 1 − 3 · 1 = −2 : f(x) = 3x − 2."), W(-0.5, "a = (2 − 4) ÷ (2 − (−2)) = −2 ÷ 4 = −0,5 : la droite descend.")] }),
-},
-affzero: {
-
-retiens: { regle: "Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse." },
-predict: { q: "f(x) = 3x − 12. Son zéro est…", choices: ["−12", "4", "12"], good: 1, why: "3x − 12 = 0 donne x = 4 : la droite coupe l'axe horizontal en 4. −12 est l'ordonnée à l'origine." },
-defis: ["Zéro de f(x) = 2x − 6 ?", "Zéro de f(x) = −3x + 12 ?", "Zéro de f(x) = 0,5x + 2 ?"],
-play: hunt({ label: "x =",
-show: (v, s) => { const f = [(t) => 2 * t - 6, (t) => -3 * t + 12, (t) => 0.5 * t + 2][s];
-return plot([f], v) + (v === null ? `<div class="small muted">Le zéro est l'abscisse où la droite coupe l'axe horizontal.</div>` : `<div class="act-out">f(${nb(v)}) = <b>${nb(f(v))}</b> → ${Math.abs(f(v)) < 1e-9 ? '<b class="act-ok">zéro !</b>' : f(v) > 0 ? "positif" : "négatif"}</div>`); },
-wins: [W(3, "2x = 6, x = 3. Avant 3, f est négative ; après, positive (pente positive)."), W(4, "−3x = −12, x = 4. Pente négative : f est positive avant 4."), W(-4, "0,5x = −2, x = −4.")] }),
-},
-sysineq: {
-predict: { q: "x > 2 et x ≤ 5. Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. S = ]2 ; 5], crochet fermé en 5." },
-defis: ["x > 2 et x ≤ 5 : le plus grand entier solution ?", "2x − 1 > 3 et x + 4 ≤ 9 : le plus petit entier solution ?", "−2x > 4 et x > −5 : le plus grand entier solution ?"],
-play: hunt({ label: "Entier :",
-show: (v, s) => { const [lo, li, hi, hc] = [[2, false, 5, true], [2, false, 5, true], [-5, false, -2, false]][s], X = (t) => 160 + t * 20;
-let g = `<line x1="10" y1="40" x2="310" y2="40" class="f-line"/>`; for (let k = -7; k <= 7; k++) g += `<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="45" class="f-line"/><text x="${X(k)}" y="60" class="f-txt" text-anchor="middle" font-size="10">${k}</text>`;
-g += `<line x1="${X(lo)}" y1="40" x2="${X(hi)}" y2="40" class="f-accent" stroke-width="5"/><text x="${X(lo)}" y="30" class="f-txt" text-anchor="middle">${li ? "[" : "]"}</text><text x="${X(hi)}" y="30" class="f-txt" text-anchor="middle">${hc ? "]" : "["}</text>`;
-const inside = v !== null && (v > lo || (li && v === lo)) && (v < hi || (hc && v === hi));
-if (v !== null && Math.abs(v) <= 7) g += `<circle cx="${X(v)}" cy="40" r="6" class="${inside ? "f-dot" : "f-soft"}" stroke="var(--ink)"/>`;
-return (v === null ? `<div class="small muted">${["Lis directement les deux conditions.", "Résous chaque ligne : 2x > 4 et x ≤ 5.", "−2x > 4 : on divise par −2, le sens change."][s]}</div>` : svg(320, 70, g, "droite graduée") + `<div class="act-out">${nb(v)} ${inside ? "vérifie les deux conditions" : "ne vérifie pas les deux conditions"}</div>`); },
-wins: [W(5, "5 est compris (≤) : S = ]2 ; 5]."), W(3, "x > 2 et x ≤ 5 : le plus petit entier est 3 (2 est exclu)."), W(-3, "−2x > 4 donne x < −2 ; avec x > −5 : S = ]−5 ; −2[, le plus grand entier est −3.")] }),
-},
-});
-})();
-
-
-
-
-
-(function () {
-const R2 = {
-fracadd: ["Additionner des fractions", "On n'additionne que des parts de même taille : il faut un dénominateur commun.",
-"On cherche le plus petit multiple commun des dénominateurs. On écrit chaque fraction avec ce dénominateur (en multipliant numérateur <b>et</b> dénominateur par le même nombre), on additionne les numérateurs, puis on simplifie. Un nombre entier s'écrit aussi comme une fraction : \\(2 = \\frac{6}{3}\\).",
-["\\(\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}\\).", "\\(\\frac{5}{6} - \\frac{3}{4} = \\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}\\).", "\\(2 - \\frac{3}{5} = \\frac{10}{5} - \\frac{3}{5} = \\frac{7}{5}\\)."],
-"On n'additionne jamais les dénominateurs : \\(\\frac{1}{4} + \\frac{1}{6}\\) n'est pas \\(\\frac{2}{10}\\)."],
-fracmul: ["Multiplier et diviser des fractions", "Prendre une fraction d'une fraction, c'est multiplier.",
-"On multiplie les numérateurs entre eux et les dénominateurs entre eux ; on simplifie avant si possible. Diviser par une fraction, c'est multiplier par son inverse : \\(\\frac{a}{b} : \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}\\). Les fractions d’un nombre se calculent : \\(\\frac{3}{4}\\) de 28, c'est \\(28 : 4 \\cdot 3 = 21\\).",
-["\\(\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{6}{12} = \\frac{1}{2}\\).", "\\(\\frac{4}{9} \\cdot \\frac{15}{8} = \\frac{1 \\cdot 5}{3 \\cdot 2} = \\frac{5}{6}\\) (simplifié avant).", "\\(\\frac{3}{4} : \\frac{3}{8} = \\frac{3}{4} \\cdot \\frac{8}{3} = 2\\) : il y a deux fois \\(\\frac{3}{8}\\) dans \\(\\frac{3}{4}\\)."],
-"Pour multiplier, pas de dénominateur commun ; pour diviser, on inverse la <b>deuxième</b> fraction."],
-fracconv: ["Fraction, décimal, pourcentage", "Un même nombre a plusieurs écritures.",
-"Fraction → décimal : on divise le numérateur par le dénominateur. Décimal → fraction : sur 10, 100, 1000…, puis on simplifie. Pourcentage : « pour cent », donc sur 100. Un nombre périodique s'écrit aussi en fraction : avec \\(x = 0{,}\\overline{3}\\), \\(10x - x = 3\\), donc \\(x = \\frac{3}{9} = \\frac{1}{3}\\).",
-["\\(\\frac{3}{8} = 3 : 8 = 0{,}375 = 37{,}5\\,\\%\\).", "\\(0{,}35 = \\frac{35}{100} = \\frac{7}{20}\\).", "\\(0{,}\\overline{27} = \\frac{27}{99} = \\frac{3}{11}\\) (période de 2 chiffres : sur 99)."],
-"Deux baisses successives de 20 % ne font pas 40 % : la deuxième porte sur le prix déjà baissé (\\(0{,}8 \\cdot 0{,}8 = 0{,}64\\), soit 36 %)."],
-puiss: ["Puissances", "\\(a^n\\) est un raccourci pour \\(n\\) facteurs \\(a\\).",
-"Même base : \\(a^m \\cdot a^n = a^{m+n}\\), \\(\\frac{a^m}{a^n} = a^{m-n}\\), \\((a^m)^n = a^{m \\cdot n}\\). Exposant nul ou négatif : \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\) (chaque marche vers le bas divise par \\(a\\)). Sans parenthèses, la puissance ne porte que sur le nombre : \\(-3^2 = -9\\), mais \\((-3)^2 = 9\\).",
-["\\(2^3 \\cdot 2^4 = 2^7 = 128\\).", "\\(\\frac{5^2}{5^5} = 5^{-3} = \\frac{1}{125}\\).", "\\(2^5 \\cdot 5^5 = 10^5\\) : même exposant, on regroupe les bases."],
-"Un exposant négatif ne rend pas le nombre négatif : \\(2^{-3} = \\frac{1}{8}\\), pas \\(-8\\)."],
-sci: ["Notation scientifique", "Un nombre très grand ou très petit s'écrit \\(a \\cdot 10^n\\), avec \\(1 \\le a < 10\\).",
-"On place la virgule après le premier chiffre non nul : c'est \\(a\\). L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1. Pour comparer, on regarde d'abord l'exposant.",
-["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(0{,}00045 = 4{,}5 \\cdot 10^{-4}\\).", "\\(34 \\cdot 10^5 = 3{,}4 \\cdot 10^1 \\cdot 10^5 = 3{,}4 \\cdot 10^6\\)."],
-"\\(52 \\cdot 10^{-5}\\) n'est pas en notation scientifique : 52 n'est pas entre 1 et 10."],
-scicalc: ["Calculer en notation scientifique", "On traite séparément les nombres devant et les puissances de 10.",
-"Produit : on multiplie les nombres devant et on additionne les exposants. Quotient : on divise les nombres et on soustrait les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.",
-["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\).", "\\(\\frac{4 \\cdot 10^3}{8 \\cdot 10^{-2}} = 0{,}5 \\cdot 10^5 = 5 \\cdot 10^4\\)."],
-"Si le nombre devant grandit (20 au lieu de 2), l'exposant diminue d'autant, et inversement."],
-pyth: ["Théorème de Pythagore", "Dans un triangle rectangle, le carré de l'hypoténuse vaut la somme des carrés des deux autres côtés.",
-"L'hypoténuse est le plus grand côté, en face de l'angle droit. Pour la trouver : on additionne les carrés des cathètes, puis on prend la racine. Pour trouver une cathète : on soustrait les carrés. La réponse exacte s'écrit souvent \\(a\\sqrt{b}\\).",
-["Cathètes 6 et 8 : \\(c^2 = 36 + 64 = 100\\), \\(c = 10\\).", "Hypoténuse 13, cathète 5 : \\(b^2 = 169 - 25 = 144\\), \\(b = 12\\).", "Cathètes 2 et 4 : \\(c = \\sqrt{20} = 2\\sqrt{5}\\)."],
-"On additionne les carrés, pas les côtés : \\(6 + 8 = 14\\) n'est pas l'hypoténuse."],
-pythfig: ["Pythagore dans les figures", "Le triangle rectangle est souvent caché.",
-"Diagonale d'un rectangle : les deux côtés et la diagonale. Hauteur d'un triangle isocèle : elle coupe la base en son milieu. Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\). Pyramide : la hauteur, le demi-côté et l'apothème (ou la demi-diagonale et l'arête) forment un triangle rectangle.",
-["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Isocèle 10, 10, base 12 : \\(h = \\sqrt{100 - 36} = 8\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."],
-"Dans le triangle isocèle, on prend la <b>demi</b>-base."],
-pythrec: ["La réciproque de Pythagore", "Pythagore sert aussi à savoir si un triangle est rectangle.",
-"On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas. C'est le principe de l'équerre des maçons : 3, 4, 5 (ou 60, 80, 100 cm).",
-["5, 12, 13 : \\(25 + 144 = 169 = 13^2\\), rectangle.", "5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "1,5 ; 2 ; 2,5 : \\(2{,}25 + 4 = 6{,}25\\), rectangle."],
-"Une égalité « presque » vraie ne suffit pas : 74 et 81, ce n'est pas égal."],
-vol: ["Volumes des prismes et cylindres", "Volume = aire de la base × hauteur.",
-"On empile des couches identiques à la base. Pavé : \\(a \\cdot b \\cdot c\\). Prisme : aire du triangle (ou du trapèze) de base × longueur. Cylindre : \\(\\pi r^2 h\\). Contenances : \\(1\\ \\text{L} = 1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3\\), \\(1\\ \\text{cL} = 10\\ \\text{cm}^3\\).",
-["Pavé 4 × 3 × 3 : 12 cubes par couche, 3 couches, \\(36\\ \\text{cm}^3\\).", "Prisme de base triangulaire (base 6, hauteur 4), long de 10 : \\(12 \\cdot 10 = 120\\).", "Cylindre \\(r = 3\\), \\(h = 5\\) : \\(45\\pi \\approx 141{,}4\\)."],
-"\\(2\\pi r h\\) est l'aire latérale du cylindre, pas son volume."],
-volcone: ["Pyramide, cône, boule", "Une pyramide vaut le tiers du prisme de même base et même hauteur.",
-"Pyramide et cône : \\(V = \\frac{1}{3} \\cdot A_{\\text{base}} \\cdot h\\). Boule : \\(V = \\frac{4}{3}\\pi r^3\\). Sphère (la surface) : \\(A = 4\\pi r^2\\). Si toutes les longueurs sont multipliées par \\(k\\), le volume est multiplié par \\(k^3\\).",
-["Pyramide base 6 × 6, hauteur 5 : \\(\\frac{36 \\cdot 5}{3} = 60\\).", "Cône \\(r = 3\\), \\(h = 4\\) : \\(12\\pi\\).", "Boule \\(r = 3\\) : \\(36\\pi\\)."],
-"Avec un diamètre, on prend d'abord la moitié pour avoir le rayon."],
-airepyr: ["Aire d'une pyramide", "Les faces latérales sont des triangles ; leur hauteur est l'apothème.",
-"Pyramide régulière à base carrée de côté \\(c\\) et d'apothème \\(a\\) : aire latérale \\(4 \\cdot \\frac{c \\cdot a}{2} = 2ca\\) ; aire totale \\(c^2 + 2ca\\). L'apothème se calcule avec Pythagore : \\(a^2 = h^2 + \\left(\\frac{c}{2}\\right)^2\\).",
-["\\(c = 6\\), \\(h = 4\\) : \\(a = 5\\), aire latérale \\(60\\).", "\\(c = 10\\), \\(h = 12\\) : \\(a = 13\\), aire totale \\(100 + 260 = 360\\)."],
-"La hauteur des faces est l'apothème, pas la hauteur de la pyramide."],
-volcomp: ["Solides composés", "On découpe en solides simples.",
-"On repère les solides (cube, pyramide, cylindre, cône, demi-boule), on calcule chaque volume avec ses propres dimensions, puis on additionne (ou on soustrait un trou). On garde \\(\\pi\\) en facteur jusqu'au bout.",
-["Cube de 3 cm d'arête + pyramide de hauteur 3 : \\(27 + 9 = 36\\).", "Silo : cylindre \\(r = 3\\), \\(h = 10\\) et demi-boule : \\(90\\pi + 18\\pi = 108\\pi\\).", "Cube de 10 cm d'arête percé d'un trou \\(r = 2\\) : \\(1000 - 40\\pi\\)."],
-"Dans une gélule, la partie cylindrique est plus courte que la gélule : on retire deux rayons."],
-volmanq: ["Retrouver une dimension", "Une formule de volume est une équation.",
-"On écrit la formule, on remplace ce qu'on connaît, puis on isole la dimension cherchée. Pour un cône ou une pyramide, n'oublie pas le facteur 3 ; pour un rayon, on termine par une racine (carrée ou cubique).",
-["Cylindre \\(r = 3\\), \\(V = 36\\pi\\) : \\(9h = 36\\), \\(h = 4\\).", "Cône \\(r = 3\\), \\(V = 18\\pi\\) : \\(\\frac{9h}{3} = 18\\), \\(h = 6\\).", "Boule \\(V = 36\\pi\\) : \\(r^3 = 27\\), \\(r = 3\\)."],
-"Convertis d'abord : 1 L = 1000 cm³."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
-
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n).replace("-", "−") : String(n).replace("-", "−") + "/" + d; };
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
-const ok = (good, low) => (good ? '<b class="act-ok">✓ égalité</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-
-
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-
-const pyrFig = (c, h, a) => {
-const A = [40, 190], B = [210, 190], C = [270, 140], D = [100, 140], O = [155, 165], S = [155, 40], Mx = [125, 190];
-const L = (p, q, cls, ex = "") => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="${cls}" ${ex}/>`;
-const T = (x, y, t, ex = "") => `<text x="${x}" y="${y}" class="f-txt" font-size="13" ${ex}>${t}</text>`;
-let g = `<path d="M${A} L${B} L${C} L${D} Z" class="f-soft"/>`;
-g += L(A, D, "f-line", 'stroke-dasharray="4 3"') + L(D, C, "f-line", 'stroke-dasharray="4 3"') + L(S, D, "f-line", 'stroke-dasharray="4 3"');
-g += L(A, B, "f-line") + L(B, C, "f-line") + L(S, A, "f-line") + L(S, B, "f-line") + L(S, C, "f-line");
-g += L(S, O, "f-line", 'stroke-dasharray="5 3" style="stroke:var(--margin)" stroke-width="2"') + L(O, Mx, "f-line", 'style="stroke:var(--margin)" stroke-width="2"') + L(S, Mx, "f-line", 'style="stroke:var(--blue)" stroke-width="3"');
-g += `<path d="M${O[0]},${O[1] - 9} L${O[0] - 5},${O[1] - 6} L${O[0] - 5},${O[1] + 3}" fill="none" class="f-line" stroke-width="1"/>`;
-g += T(161, 128, "h = " + h, 'style="fill:var(--margin)"') + T(146, 186, c / 2, 'text-anchor="middle" font-size="12" style="fill:var(--margin)"') + T(133, 120, "a = " + (a == null ? "?" : a), 'text-anchor="end" style="fill:var(--blue)" font-weight="700"') + T(125, 210, "côté " + c + " cm", 'text-anchor="middle"');
-return svg(300, 220, g, "pyramide à base carrée : hauteur " + h + ", demi-côté " + c / 2 + ", apothème " + (a == null ? "inconnu" : a));
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-const bar = (a, b, n, y, cls) => { const x0 = 20, w = 280; let g = `<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w * a) / b}" height="18" class="${cls}"/>`;
-if (n && n <= 60) for (let k = 1; k < n; k++) g += `<line x1="${x0 + (w * k) / n}" y1="${y}" x2="${x0 + (w * k) / n}" y2="${y + 18}" class="f-line" stroke-width="0.6"/>`;
-return g; };
-
-Object.assign(ACTIVE, {
-fracadd: {
-predict: { q: "Combien font 1/3 + 1/4 ?", choices: ["2/7", "7/12", "2/12"], good: 1, why: "Un tiers et un quart ne sont pas des parts de même taille : on les découpe en douzièmes, 4/12 + 3/12 = 7/12. Additionner les dénominateurs donnerait 2/7, moins qu'un tiers seul !" },
-defis: ["Trouve le plus petit dénominateur commun de 1/4 et 1/6.", "Même chose pour 2/3 et 3/5.", "Et pour 3/8 et 5/12."],
-play: hunt({ ask: true, label: "Dénominateur commun", start: 2, min: 2, max: 60,
-show: (x, s) => { const [a, b, c, d] = [[1, 4, 1, 6], [2, 3, 3, 5], [3, 8, 5, 12]][s], okb = x % b === 0, okd = x % d === 0;
-return svg(320, 70, bar(a, b, okb ? x : 0, 8, "f-fill") + bar(c, d, okd ? x : 0, 40, "f-fill2"), "deux barres de fraction") +
-`<div class="act-out">${a}/${b} ${okb ? "= <b>" + (a * x) / b + "/" + x + "</b>" : ": " + x + " n'est pas un multiple de " + b}<br>${c}/${d} ${okd ? "= <b>" + (c * x) / d + "/" + x + "</b>" : ": " + x + " n'est pas un multiple de " + d}${okb && okd ? "<br>Somme : " + ((a * x) / b + (c * x) / d) + "/" + x + " = <b>" + fr((a * x) / b + (c * x) / d, x) + "</b>" : ""}</div>`; },
-wins: [W(12, "12 : 3/12 + 2/12 = 5/12. 24 marcherait aussi, mais 12 est le plus petit."), W(15, "15 : 10/15 + 9/15 = 19/15."), W(24, "24 : 9/24 + 10/24 = 19/24. Inutile d'aller jusqu'à 8 · 12 = 96.")] }),
-},
-fracmul: {
-
-plus: [{ d: "Calcule \\(\\frac{3}{4} \\div \\frac{1}{8}\\) : combien de huitièmes dans trois quarts ?", ans: 6, ok: "Diviser par 1/8, c'est multiplier par 8 (son inverse) : 3/4 · 8 = 24/4 = 6. Il y a 6 huitièmes dans 3/4.", no: "3/4 = 6/8 : compte les huitièmes." },
-{ d: "\\(\\frac{2}{3} \\div \\frac{4}{9} = \\frac{a}{2}\\). Tape \\(a\\).", ans: 3, ok: "On multiplie par l'inverse 9/4 : 2/3 · 9/4 = 18/12 = 3/2.", no: "Multiplie 2/3 par l'inverse de 4/9, puis simplifie." }],
-
-retiens: { regle: "On multiplie les numérateurs entre eux et les dénominateurs entre eux. Prendre une fraction d'une fraction, c'est multiplier : « de » veut dire « fois ». Diviser par une fraction, c'est multiplier par son inverse.", exemple: ["Les \\(\\frac{2}{3}\\) de \\(\\frac{3}{4}\\) : \\(\\frac{2}{3} \\cdot \\frac{3}{4} = \\frac{6}{12} = \\frac{1}{2}\\).", "La moitié de \\(\\frac{4}{5}\\) : \\(\\frac{1}{2} \\cdot \\frac{4}{5} = \\frac{4}{10} = \\frac{2}{5}\\).", "Les \\(\\frac{3}{4}\\) de \\(\\frac{2}{5}\\) : \\(\\frac{6}{20} = \\frac{3}{10}\\).", "\\(\\frac{3}{4} \\div \\frac{1}{8} = \\frac{3}{4} \\cdot \\frac{8}{1} = 6\\) ; \\(\\frac{2}{3} \\div \\frac{4}{9} = \\frac{2}{3} \\cdot \\frac{9}{4} = \\frac{3}{2}\\)."], piege: "Pour multiplier, pas de dénominateur commun : on multiplie en haut et en bas." },
-predict: { q: "Les 3/4 de 2/5 d'une tablette de chocolat, c'est…", choices: ["5/9 de la tablette", "3/10 de la tablette", "5/20 de la tablette"], good: 1, why: "On prend 3 quarts d'une part de 2 cinquièmes : 3/4 · 2/5 = 6/20 = 3/10. « De » veut dire « fois »." },
-defis: ["Colorie les 2/3 de 3/4 du carré (règle les lignes).", "Colorie la moitié de 4/5.", "Colorie les 3/4 de 2/5."],
-play: hunt({ label: "Lignes coloriées", start: 0, min: 0, max: 4,
-show: (x, s) => { const [a, b, c, e] = [[3, 4, 2, 3], [4, 5, 1, 2], [2, 5, 3, 4]][s], r = Math.min(x, e), cw = 240 / b, rh = 120 / e; let g = "";
-for (let i = 0; i < b; i++) for (let j = 0; j < e; j++) g += `<rect x="${40 + i * cw}" y="${10 + j * rh}" width="${cw}" height="${rh}" class="${i < a && j < r ? "f-fill" : i < a ? "f-fill2" : "f-soft"}" stroke="var(--ink)" stroke-width="0.8"/>`;
-return svg(320, 140, g, "carré découpé") + `<div class="act-out">${r}/${e} de ${a}/${b} = ${r * a}/${e * b}${r ? " = <b>" + fr(r * a, e * b) + "</b>" : ""} du carré<br><span class="small muted">colonnes coloriées : ${a}/${b} ; cases doublement coloriées : ${r * a} sur ${e * b}</span></div>`; },
-wins: [W(2, "2/3 · 3/4 = 6/12 = 1/2 : numérateurs entre eux, dénominateurs entre eux."), W(1, "1/2 · 4/5 = 4/10 = 2/5."), W(3, "3/4 · 2/5 = 6/20 = 3/10.")] }),
-},
-fracconv: {
-predict: { q: "3/4 s'écrit en nombre décimal…", choices: ["0,34", "0,75", "3,4"], good: 1, why: "3/4, c'est 3 ÷ 4 = 0,75, soit 75 %. La barre de fraction n'est pas une virgule." },
-defis: ["Trouve le pourcentage égal à 3/4.", "Trouve le pourcentage égal à 1/5.", "Trouve le pourcentage qui s'écrit 7/20."],
-play: hunt({ ask: true, label: "Pourcentage", start: 50, min: 0, max: 100, step: 5,
-show: (x) => { let g = ""; for (let k = 0; k < 100; k++) g += `<rect x="${60 + (k % 10) * 20}" y="${4 + Math.floor(k / 10) * 13}" width="19" height="12" class="${k < x ? "f-fill" : "f-soft"}"/>`;
-return svg(320, 136, g, x + " cases sur 100") + `<div class="act-out">${x} % = ${x}/100 = <b>${fr(x, 100)}</b> = ${nb(x / 100)}</div>`; },
-wins: [W(75, "75 % = 75/100 = 3/4 = 0,75."), W(20, "20 % = 20/100 = 1/5 = 0,2."), W(35, "35 % = 35/100 = 7/20 = 0,35 (on simplifie par 5).")] }),
-},
-puiss: {
-
-retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
-
-plus: [{ d: "\\(2^5 \\cdot 2^3 = 2^n\\). Tape \\(n\\).", ans: 8, ok: "5 facteurs 2, puis 3 autres : 8 facteurs. On garde la base et on additionne les exposants : 2⁸.", no: "Compte les facteurs 2 : 5, puis encore 3." },
-{ d: "\\(7^9 \\div 7^4 = 7^n\\). Tape \\(n\\).", ans: 5, ok: "4 facteurs 7 se simplifient : il en reste 9 − 4 = 5. On soustrait les exposants : 7⁵.", no: "Diviser par 7⁴ enlève 4 facteurs 7." },
-{ d: "\\((5^3)^4 = 5^n\\). Tape \\(n\\).", ans: 12, ok: "(5³)⁴ = 5³ · 5³ · 5³ · 5³ : 4 fois 3 facteurs, soit 5¹². On multiplie les exposants.", no: "C'est 5³ écrit 4 fois." },
-{ d: "Calcule \\(-3^2\\).", ans: -9, ok: "Le carré ne porte que sur 3 : −3² = −(3 · 3) = −9. Avec des parenthèses, (−3)² = 9.", no: "Sans parenthèses, l'exposant ne s'applique pas au signe −." }],
-predict: { q: "Que vaut 2⁻³ ?", choices: ["−8", "1/8", "−6"], good: 1, why: "Chaque fois que l'exposant baisse de 1, on divise par 2 : 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8." },
-defis: ["Descends l'escalier jusqu'à 2⁰. Que vaut-il ?", "Trouve l'exposant qui donne 1/2.", "Trouve l'exposant qui donne 1/8."],
-play: hunt({ label: "Exposant", start: 4, min: -4, max: 6,
-show: (x) => { let rows = ""; for (let n = 6; n >= -4; n--) { const v = n >= 0 ? String(2 ** n) : "1/" + 2 ** -n; rows += `<div style="padding-left:${(6 - n) * 10}px;${n === x ? "font-weight:700;color:var(--blue)" : "opacity:.55"}">2${sup(n)} = ${v}${n > -4 ? ' <span class="small muted">÷ 2 ↓</span>' : ""}</div>`; }
-return `<div class="act-out" style="text-align:left">${rows}</div>`; },
-wins: [W(0, "2⁰ = 1 : c'est 2¹ ÷ 2. Toute puissance d'exposant 0 vaut 1."), W(-1, "2⁻¹ = 1 ÷ 2 = 1/2 : un exposant négatif donne l'inverse."), W(-3, "2⁻³ = 1/2³ = 1/8 : positif, mais plus petit que 1.")] }),
-},
-sci: {
-
-retiens: { regle: "On place la virgule après le premier chiffre non nul : c'est \\(a\\), entre 1 et 10. L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1.", exemple: ["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(450 = 4{,}5 \\cdot 10^2\\).", "\\(0{,}00052 = 5{,}2 \\cdot 10^{-4}\\)."] },
-predict: { q: "0,00052 en notation scientifique, c'est…", choices: ["5,2 · 10⁴", "5,2 · 10⁻⁴", "52 · 10⁻⁵"], good: 1, why: "La virgule recule de 4 rangs pour arriver à 5,2 : le nombre est plus petit que 1, l'exposant est négatif, −4. 52 · 10⁻⁵ est juste en valeur, mais 52 n'est pas entre 1 et 10." },
-defis: ["Écris 4'500'000 sous la forme 4,5 · 10ⁿ.", "Écris 0,00045 sous la forme 4,5 · 10ⁿ.", "Écris 450 sous la forme 4,5 · 10ⁿ."],
-play: hunt({ ask: true, label: "Exposant n", start: 0, min: -8, max: 9,
-show: (x, s) => { const t = [4500000, 0.00045, 450][s], v = 4.5 * 10 ** x, txt = (y) => (y >= 1 ? String(Math.round(y)).replace(/\B(?=(\d{3})+(?!\d))/g, "'") : y.toFixed(12).replace(/0+$/, "")).replace(".", ",");
-return `<div class="act-out">4,5 · 10${sup(x)} = <b>${txt(v)}</b><br>cible : ${txt(t)} → ${ok(Math.abs(v - t) < 1e-12 * t, v < t)}</div>`; },
-note: "Compte de combien de rangs la virgule se déplace.",
-wins: [W(6, "4'500'000 = 4,5 · 10⁶ : la virgule avance de 6 rangs."), W(-4, "0,00045 = 4,5 · 10⁻⁴ : plus petit que 1, exposant négatif."), W(2, "450 = 4,5 · 10² : deux rangs.")] }),
-},
-scicalc: {
-
-retiens: { regle: "Produit : on multiplie les nombres devant et on additionne les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.", exemple: ["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\)."] },
-predict: { q: "(2 · 10³) · (4 · 10⁵) = ?", choices: ["8 · 10⁸", "8 · 10¹⁵", "6 · 10⁸"], good: 0, why: "On multiplie les nombres (2 · 4 = 8) et on additionne les exposants (3 + 5 = 8) : 10³ · 10⁵, c'est 3 + 5 facteurs 10." },
-defis: ["(3 · 10⁴) · (2 · 10⁵) = 6 · 10ⁿ : trouve n.", "(4 · 10³) ÷ (8 · 10⁻²) = 5 · 10ⁿ : trouve n.", "(5 · 10⁶) · (4 · 10²) = 2 · 10ⁿ : trouve n."],
-play: hunt({ ask: true, label: "n", start: 5, min: -4, max: 14,
-show: (x, s) => { const [lab, m, t] = [["(3 · 10⁴) · (2 · 10⁵)", 6, 6e9], ["(4 · 10³) ÷ (8 · 10⁻²)", 5, 5e4], ["(5 · 10⁶) · (4 · 10²)", 2, 2e9]][s], v = m * 10 ** x;
-return `<div class="act-out">${lab} = ${m} · 10${sup(x)} ? → ${ok(Math.abs(v - t) < 1e-6 * t, v < t)}</div>`; },
-note: "Calcule d'abord avec les nombres, puis avec les exposants ; remets le nombre devant entre 1 et 10.",
-wins: [W(9, "6 · 10⁹ : 3 · 2 = 6 et 4 + 5 = 9."), W(4, "4 ÷ 8 = 0,5 et 3 − (−2) = 5 : 0,5 · 10⁵ = 5 · 10⁴."), W(9, "5 · 4 = 20 et 6 + 2 = 8 : 20 · 10⁸ = 2 · 10⁹.")] }),
-},
-pyth: {
-predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. On additionne les carrés, pas les côtés." },
-defis: ["Cathètes 6 et 8 : calcule l'hypoténuse.", "Cathètes 5 et 12 : calcule l'hypoténuse.", "Hypoténuse 15 et cathète 9 : calcule l'autre cathète."],
-play: hunt({ ask: true, label: "Longueur", start: 7, min: 1, max: 20,
-show: (x, s) => { const [a, b, unk] = [[8, 6, "c"], [12, 5, "c"], [9, x, "b"]][s], k = 11, A = [40, 185], B = [40 + a * k, 185];
-const C = [40, 185 - Math.min(unk === "b" ? x : b, 16) * k], hyp = unk === "c" ? x : 15, real = Math.hypot(B[0] - C[0], B[1] - C[1]) / k, ang = Math.atan2(B[1] - C[1], B[0] - C[0]), tip = [C[0] + Math.cos(ang) * hyp * k, C[1] + Math.sin(ang) * hyp * k];
-const g = `<polyline points="${B.join(",")} ${A.join(",")} ${C.join(",")}" class="f-line" fill="none" stroke-width="2"/><rect x="40" y="173" width="12" height="12" class="f-line" fill="none"/><line x1="${C[0]}" y1="${C[1]}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}" class="f-accent" stroke-width="3"/>`;
-const lhs = unk === "c" ? a * a + b * b : 81 + x * x, rhs = hyp * hyp;
-return svg(320, 195, g, "triangle rectangle") + `<div class="act-out">${unk === "c" ? a + "² + " + b + "² = " + lhs + " ; " + x + "² = " + rhs : "9² + " + x + "² = " + lhs + " ; 15² = 225"} → ${ok(lhs === rhs, unk === "c" ? rhs < lhs : lhs < rhs)}</div>`; },
-note: "Le trait coloré doit fermer exactement le triangle.",
-wins: [W(10, "6² + 8² = 100 = 10² : l'hypoténuse mesure 10."), W(13, "5² + 12² = 169 = 13²."), W(12, "15² − 9² = 225 − 81 = 144 = 12² : pour une cathète, on soustrait.")] }),
-},
-pythfig: {
-
-retiens: { regle: "Diagonale d'un rectangle : les deux côtés et la diagonale forment un triangle rectangle. Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\).", exemple: ["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "La diagonale est l'hypoténuse : on additionne les carrés, puis on prend la racine." },
-predict: { q: "Un rectangle mesure 6 cm sur 8 cm. Sa diagonale mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "La diagonale coupe le rectangle en deux triangles rectangles : √(36 + 64) = √100 = 10." },
-defis: ["Rectangle 9 × 12 : trouve la diagonale.", "Triangle isocèle de côtés 10, 10 et de base 12 : trouve la hauteur.", "Pavé 2 × 3 × 6 : trouve la grande diagonale."],
-play: hunt({ ask: true, label: "Longueur", start: 5, min: 1, max: 20,
-show: (x, s) => { const L = [["Triangle (9 ; 12 ; diagonale) : 9² + 12² = 225", 225, x * x, "diagonale² = " + x * x], ["Triangle (demi-base 6 ; hauteur ; côté 10) : 6² + h² = " + (36 + x * x), 100, 36 + x * x, "côté² = 100"], ["Pavé : 2² + 3² + 6² = 49", 49, x * x, "diagonale² = " + x * x]][s];
-return `<div class="act-out">${L[0]}<br>${L[3]} → ${ok(L[1] === L[2], L[2] < L[1])}</div>`; },
-wins: [W(15, "√225 = 15."), W(8, "La hauteur coupe la base en deux : 10² − 6² = 64, h = 8."), W(7, "4 + 9 + 36 = 49 = 7² : d = 7.")] }),
-},
-pythrec: {
-
-retiens: { regle: "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas.", exemple: ["5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "6, 8, 10 : \\(36 + 64 = 100 = 10^2\\), rectangle.", "20, 21, 29 : \\(400 + 441 = 841 = 29^2\\), rectangle."] },
-predict: { q: "Un triangle de côtés 5, 7 et 9 est-il rectangle ?", choices: ["Oui", "Non", "On ne peut pas savoir"], good: 1, why: "5² + 7² = 25 + 49 = 74, mais 9² = 81. Pas d'égalité : il n'est pas rectangle." },
-defis: ["Côtés 6, 8 et x (le plus grand) : trouve x pour que le triangle soit rectangle.", "Côtés 7, x et 25 (25 le plus grand) : trouve x.", "Côtés 20, 21 et x (le plus grand) : trouve x."],
-play: hunt({ ask: true, label: "x", start: 10, min: 1, max: 40,
-show: (x, s) => { const [l, r, txt] = [[100, x * x, "6² + 8² = 100 ; x² = " + x * x], [49 + x * x, 625, "7² + x² = " + (49 + x * x) + " ; 25² = 625"], [841, x * x, "20² + 21² = 841 ; x² = " + x * x]][s];
-return `<div class="act-out">${txt} → ${l === r ? '<b class="act-ok">égalité : rectangle</b>' : "pas d'égalité : pas rectangle"}</div>`; },
-wins: [W(10, "6, 8, 10 : rectangle (le double de 3, 4, 5)."), W(24, "7² + 24² = 625 = 25²."), W(29, "20² + 21² = 841 = 29².")] }),
-},
-vol: {
-predict: { q: "Combien de cubes de 1 cm³ faut-il pour remplir un pavé de 4 cm × 3 cm × 2 cm ?", choices: ["9", "24", "14"], good: 1, why: "Une couche de 4 · 3 = 12 cubes, et 2 couches : 24 cm³. Volume = aire de la base × hauteur." },
-defis: ["Base 4 × 3 : combien de couches pour 36 cm³ ?", "Base 5 × 2 : combien de couches pour 70 cm³ ?", "Prisme de base triangulaire d'aire 6 cm² : quelle longueur pour 48 cm³ ?"],
-play: hunt({ ask: true, label: "Couches (hauteur en cm)", start: 1, min: 1, max: 12,
-show: (x, s) => { const [base, lab, t] = [[12, "4 × 3", 36], [10, "5 × 2", 70], [6, "triangle de 6 cm²", 48]][s]; let g = "";
-for (let k = 0; k < x; k++) g += `<rect x="${60 + k * 3}" y="${118 - k * 9}" width="160" height="9" class="${k % 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
-return svg(320, 132, g, x + " couches") + `<div class="act-out">base ${lab} = ${base} cm² ; ${base} · ${x} = <b>${base * x} cm³</b> (cible ${t}) → ${ok(base * x === t, base * x < t)}</div>`; },
-wins: [W(3, "12 · 3 = 36 cm³."), W(7, "10 · 7 = 70 cm³."), W(8, "6 · 8 = 48 cm³ : même règle pour un prisme, aire de la base × longueur.")] }),
-},
-volcone: {
-
-retiens: { regle: "Pyramide et cône : \\(V = \\frac{1}{3} \\cdot A_{\\text{base}} \\cdot h\\) : il en faut 3 pour remplir le prisme (ou le cylindre) de même base et de même hauteur. Deux fois moins haut : deux fois moins de volume. Boule de rayon \\(r\\) : \\(V = \\frac{4}{3}\\pi r^3\\).", exemple: ["Pyramide base 6 × 6, hauteur 5 : \\(\\frac{36 \\cdot 5}{3} = 60\\).", "Cône \\(r = 3\\), \\(h = 4\\) : \\(\\frac{9\\pi \\cdot 4}{3} = 12\\pi\\).", "Cônes deux fois moins hauts : 6 pour remplir le cylindre.", "Boule de rayon 3 : \\(V = \\frac{4}{3}\\pi \\cdot 27 = 36\\pi\\)."], piege: "N'oublie pas le facteur \\(\\frac{1}{3}\\) (et \\(\\frac{4}{3}\\) pour la boule)." },
-
-plus: [{ d: "Une boule de rayon 3 cm a pour volume \\(V = \\frac{4}{3}\\pi r^3 = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 36, ok: "r³ = 27, et 4/3 · 27 = 36 : V = 36π cm³, environ 113 cm³.", no: "Calcule d'abord r³ = 3 · 3 · 3, puis multiplie par 4/3." }],
-predict: { q: "Combien de pyramides (même base, même hauteur) faut-il pour remplir un prisme ?", choices: ["2", "3", "4"], good: 1, why: "Une pyramide vaut exactement le tiers du prisme de même base et même hauteur : V = ⅓ · base · hauteur." },
-defis: ["Combien de cônes (même base, même hauteur) pour remplir le cylindre ?", "Combien de pyramides (même base, même hauteur) pour remplir le pavé ?", "Des cônes de même base, mais deux fois moins hauts : combien pour le cylindre ?"],
-play: hunt({ ask: true, label: "Nombre de solides versés", start: 1, min: 1, max: 8,
-show: (x, s) => { const d = s === 2 ? 6 : 3, pyr = s === 1, H = 100, hc = s === 2 ? H / 2 : H, lvl = Math.min(x / d, 1) * H, over = x > d, y0 = 125;
-let g = `<text x="70" y="14" class="f-txt" text-anchor="middle" font-size="12">1 ${pyr ? "pyramide" : "cône"}</text>`;
-g += pyr ? `<polygon points="30,${y0} 110,${y0} 70,${y0 - hc}" class="f-fill"/><polygon points="30,${y0} 110,${y0} 125,${y0 - 12} 70,${y0 - hc}" class="f-shape2" fill-opacity=".35"/>` : `<ellipse cx="70" cy="${y0}" rx="40" ry="9" class="f-fill"/><polygon points="30,${y0} 110,${y0} 70,${y0 - hc}" class="f-fill"/>`;
-g += `<text x="225" y="14" class="f-txt" text-anchor="middle" font-size="12">${pyr ? "pavé" : "cylindre"} (même base, hauteur ${s === 2 ? "double" : "égale"})</text>`;
-g += pyr ? `<rect x="185" y="${y0 - H}" width="80" height="${H}" class="f-soft" stroke="var(--ink)"/><rect x="185" y="${(y0 - lvl).toFixed(1)}" width="80" height="${lvl.toFixed(1)}" class="f-fill" fill-opacity=".8"/>`
-: `<rect x="185" y="${y0 - H}" width="80" height="${H}" class="f-soft"/><rect x="185" y="${(y0 - lvl).toFixed(1)}" width="80" height="${lvl.toFixed(1)}" class="f-fill" fill-opacity=".8"/><ellipse cx="225" cy="${y0 - H}" rx="40" ry="8" class="f-shape2"/><path d="M185 ${y0 - H} V${y0} A40 8 0 0 0 265 ${y0} V${y0 - H}" class="f-line" fill="none"/>`;
-for (let k = 1; k < d; k++) g += `<line x1="180" y1="${y0 - (k * H) / d}" x2="270" y2="${y0 - (k * H) / d}" class="f-line" stroke-dasharray="3 3" stroke-width=".6"/>`;
-return svg(320, 140, g, "solide versé dans le récipient") + `<div class="act-out">${x} ${pyr ? "pyramide" : "cône"}${x > 1 ? "s" : ""} versé${x > 1 ? "s" : ""} : ${fr(Math.min(x, 99), d)} du ${pyr ? "pavé" : "cylindre"} → ${x === d ? '<b class="act-ok">plein exactement</b>' : over ? "ça déborde" : "pas encore plein"}</div>`; },
-blank: (s) => `<div class="small muted">${["Imagine qu'on remplit un cône d'eau et qu'on le verse dans le cylindre.", "Même expérience avec une pyramide et un pavé.", "Cette fois, les cônes sont deux fois moins hauts que le cylindre."][s]}</div>`,
-wins: [W(3, "3 cônes : un cône vaut le tiers du cylindre, V = ⅓ π r² h."), W(3, "3 pyramides : V = ⅓ · base · hauteur."), W(6, "Deux fois moins haut, deux fois moins de volume : chaque cône vaut 1/6 du cylindre.")] }),
-},
-airepyr: {
-
-retiens: { regle: "Pyramide régulière à base carrée de côté \\(c\\) : la hauteur \\(h\\), le demi-côté \\(\\frac{c}{2}\\) et l'apothème \\(a\\) (la hauteur d'une face) forment un triangle rectangle : \\(a^2 = h^2 + \\left(\\frac{c}{2}\\right)^2\\). Aire latérale : 4 triangles de base \\(c\\) et de hauteur \\(a\\) ; aire totale : on ajoute la base \\(c^2\\).", exemple: ["\\(c = 6\\), \\(h = 4\\) : \\(a = \\sqrt{16 + 9} = 5\\).", "\\(c = 10\\), \\(h = 12\\) : \\(a = \\sqrt{144 + 25} = 13\\).", "\\(c = 6\\), \\(a = 5\\) : aire latérale \\(4 \\cdot \\frac{6 \\cdot 5}{2} = 60\\), aire totale \\(60 + 36 = 96\\)."] },
-
-plus: [{ d: "Pyramide du « Devine » : base carrée de 6 cm, apothème 5 cm. Aire latérale (les 4 faces triangulaires), en cm² ?", ans: 60, ok: "Une face : 6 · 5 ÷ 2 = 15 cm². Quatre faces : 4 · 15 = 60 cm². L'apothème est la hauteur de chaque face.", no: "Chaque face est un triangle de base 6 et de hauteur 5 (l'apothème)." },
-
-
-{ d: "Nouvelle pyramide : base carrée de 12 cm, hauteur 8 cm. Aire totale (4 faces et base), en cm² ?", ans: 384, ok: "Apothème : √(8² + 6²) = 10 cm (pas la hauteur 8 !). Quatre faces : 4 · 12 · 10 ÷ 2 = 240 cm². Plus la base 12 · 12 = 144 cm² : 384 cm².", no: "La hauteur d'une face est l'apothème, pas la hauteur 8 de la pyramide : calcule d'abord l'apothème avec Pythagore (8 et la moitié de 12)." }],
-predict: { q: "Une pyramide à base carrée de 6 cm a une hauteur de 4 cm. Son apothème a (la hauteur d'une face triangulaire, en bleu) mesure…", fig: pyrFig(6, 4), choices: ["4 cm", "5 cm", "7 cm"], good: 1, why: "Hauteur, demi-côté et apothème forment un triangle rectangle : √(4² + 3²) = √25 = 5. L'apothème est plus long que la hauteur." },
-
-defis: ["Nouvelle pyramide : base 10 cm, hauteur 12 cm. Tape l'apothème.", "Base 16 cm, hauteur 6 cm. Tape l'apothème.", "Base 8 cm, hauteur 3 cm. Tape l'apothème."],
-play: hunt({ ask: true, label: "Apothème", start: 3, min: 1, max: 20,
-blank: (s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s]; return pyrFig(c, h); },
-show: (x, s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s], t = h * h + (c / 2) ** 2;
-return pyrFig(c, h, x) + `<div class="act-out">hauteur² + demi-côté² = ${h}² + ${c / 2}² = ${t} ; apothème² = ${x}² = ${x * x} → ${ok(t === x * x, x * x < t)}${t === x * x ? `<br>aire latérale : 4 · (${c} · ${x}) ÷ 2 = <b>${2 * c * x} cm²</b>` : ""}</div>`; },
-note: "Sous l'apothème, il y a le demi-côté de la base.",
-wins: [W(13, "√(144 + 25) = 13 ; aire latérale 2 · 10 · 13 = 260 cm²."), W(10, "√(36 + 64) = 10 ; aire latérale 2 · 16 · 10 = 320 cm²."), W(5, "√(9 + 16) = 5 ; aire latérale 2 · 8 · 5 = 80 cm².")] }),
-},
-volcomp: {
-
-retiens: { regle: "On repère les solides, on calcule chaque volume avec ses propres dimensions, puis on additionne. On garde \\(\\pi\\) en facteur jusqu'au bout.", exemple: ["Cube de 3 cm d'arête + pyramide de hauteur 3 : \\(27 + 9 = 36\\).", "Pour 39 en tout : pyramide de \\(39 - 27 = 12\\), donc \\(\\frac{9h}{3} = 12\\), \\(h = 4\\).", "Cylindre \\(r = 1\\), \\(h = 4\\) (\\(4\\pi\\)) + cône : \\(\\frac{\\pi h}{3} = 2\\pi\\), \\(h = 6\\)."], piege: "Le cône ou la pyramide n'a que le tiers du volume d'un cylindre ou d'un prisme de même base et de même hauteur." },
-predict: { q: "Un cube de 3 cm d'arête est surmonté d'une pyramide de même base, haute de 3 cm. Volume total du solide ?", choices: ["36 cm³", "54 cm³", "30 cm³"], good: 0, why: "Cube : 3 · 3 · 3 = 27. Pyramide : ⅓ · 9 · 3 = 9. Total : 36 cm³. On additionne les volumes des parties." },
-defis: ["On change la hauteur de la pyramide (même cube de 3 cm d'arête). Quelle hauteur donne 39 cm³ en tout ?", "Même cube : quelle hauteur de pyramide donne 45 cm³ en tout ?", "Cylindre (r = 1, h = 4) et cône de même base : quelle hauteur de cône pour 6π en tout ?"],
-play: hunt({ ask: true, label: "Hauteur du toit", start: 1, min: 1, max: 12,
-show: (x, s) => { if (s < 2) { const v = 27 + 3 * x, t = s ? 45 : 39; return `<div class="act-out">cube 27 + pyramide ⅓ · 9 · ${x} = 27 + ${3 * x} = <b>${v} cm³</b> (cible ${t}) → ${ok(v === t, v < t)}</div>`; }
-const v = 4 + x / 3; return `<div class="act-out">cylindre 4π + cône ⅓ · π · 1² · ${x} = <b>${nb(v)}π</b> (cible 6π) → ${ok(Math.abs(v - 6) < 1e-9, v < 6)}</div>`; },
-wins: [W(4, "27 + ⅓ · 9 · 4 = 27 + 12 = 39."), W(6, "27 + 18 = 45 : chaque cm de pyramide ajoute 3 cm³."), W(6, "4π + 2π = 6π : le cône de hauteur 6 vaut un cylindre de hauteur 2.")] }),
-},
-volmanq: {
-
-retiens: { regle: "On écrit la formule, on remplace ce qu'on connaît, puis on isole la dimension cherchée.", exemple: ["Cylindre \\(r = 3\\), \\(V = 36\\pi\\) : \\(9\\pi h = 36\\pi\\), \\(h = 4\\).", "Pavé de base 5 × 4, \\(V = 140\\) : \\(20h = 140\\), \\(h = 7\\)."], piege: "\\(\\pi \\cdot 3^2 \\cdot h = 36\\pi\\) : on divise par \\(9\\pi\\), pas par 3." },
-predict: { q: "Un cylindre de rayon 2 cm a un volume de 20π cm³. Sa hauteur mesure…", choices: ["5 cm", "10 cm", "4 cm"], good: 0, why: "π · 2² · h = 20π, donc 4h = 20 et h = 5. On remplace ce qu'on connaît, puis on isole h." },
-defis: ["Cylindre de rayon 3 et de volume 36π : calcule la hauteur.", "Cône de rayon 3 et de volume 18π : calcule la hauteur.", "Pavé de base 5 × 4 et de volume 140 cm³ : calcule la hauteur."],
-play: hunt({ ask: true, label: "Hauteur", start: 1, min: 1, max: 12,
-show: (x, s) => { const [lab, v, t] = [["π · 3² · " + x, 9 * x, 36], ["⅓ · π · 3² · " + x, 3 * x, 18], ["5 · 4 · " + x, 20 * x, 140]][s];
-return `<div class="act-out">${lab} = <b>${v}${s < 2 ? "π" : ""}</b> (cible ${t}${s < 2 ? "π" : ""}) → ${ok(v === t, v < t)}</div>`; },
-wins: [W(4, "9h = 36, h = 4."), W(6, "3h = 18, h = 6 : le facteur ⅓ du cône compte."), W(7, "20h = 140, h = 7.")] }),
-},
-});
-})();
-
-
-
-
-
-(function () {
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n).replace("-", "−") : String(n).replace("-", "−") + "/" + d; };
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
-const ok = (good, low) => (good ? '<b class="act-ok">✓ égalité</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-
-
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-const bar = (a, b, n, y, cls) => { const x0 = 20, w = 280; let g = `<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w * a) / b}" height="18" class="${cls}"/>`;
-if (n && n <= 60) for (let k = 1; k < n; k++) g += `<line x1="${x0 + (w * k) / n}" y1="${y}" x2="${x0 + (w * k) / n}" y2="${y + 18}" class="f-line" stroke-width="0.6"/>`;
-return g; };
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
-
-const line = (from, to) => { const X = (v) => 160 + v * 12; let g = L(10, 30, 310, 30); for (let v = -12; v <= 12; v++) g += L(X(v), 26, X(v), 34, "f-line", v % 5 ? 0.6 : 1.2) + (v % 5 ? "" : T(X(v), 50, String(v).replace("-", "−"), "middle", 10));
-if (from !== null) g += `<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`; if (to !== null && Math.abs(to) <= 12) g += `<path d="M${X(from)},22 Q${(X(from) + X(to)) / 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
-return svg(320, 58, g, "droite graduée"); };
-
-const thal = (k, labs) => { const A = [30, 120], B = [290, 140], C = [230, 20], D = [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k], E = [A[0] + (C[0] - A[0]) * k, A[1] + (C[1] - A[1]) * k];
-let g = `<polygon points="${A} ${B} ${C}" class="f-shape"/>` + L(D[0], D[1], E[0], E[1], "f-accent", 2.4) + T(A[0] - 10, A[1] + 4, "A") + T(B[0] + 8, B[1] + 4, "B") + T(C[0] + 8, C[1], "C") + T(D[0], D[1] + 16, "D") + T(E[0] - 8, E[1] - 6, "E");
-const mid = (P, Q, dy) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 + dy];
-for (const [k2, P, Q, dy] of [["AD", A, D, 16], ["DB", D, B, 16], ["AE", A, E, -8], ["EC", E, C, -8], ["DE", D, E, 0], ["BC", B, C, 0]]) if (labs[k2]) { const [x, y] = mid(P, Q, dy); g += T(x + (k2 === "DE" || k2 === "BC" ? 14 : 0), y, labs[k2], "middle", 12, /\?/.test(labs[k2]) ? "f-txt f-accent" : "f-txt"); }
-return svg(320, 160, g, "configuration de Thalès"); };
-const plain = (html) => `<div class="act-out">${html}</div>`;
-
-Object.assign(ACTIVE, {
-rel: {
-predict: { q: "Combien font (−5) − (−8) ?", choices: ["−13", "3", "−3"], good: 1, why: "Soustraire −8, c'est ajouter 8 : −5 + 8 = 3. Sur la droite, on part de −5 et on avance de 8." },
-defis: ["Calcule (−5) − (−8).", "Calcule −7 + 4.", "Calcule (−3) · (−4)."],
-play: hunt({ ask: true, label: "Résultat",
-blank: (s) => line([-5, -7, -3][s], null),
-show: (x, s) => line([-5, -7, -3][s], x) + plain(["−5 − (−8) = −5 + 8", "−7 + 4 : signes contraires, 7 − 4 = 3, signe de −7", "(−3) · (−4) : même signe → positif, 3 · 4"][s] + " → tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "Soustraire un négatif, c'est ajouter son opposé : −5 + 8 = 3."), W(-3, "On recule de 7 puis on avance de 4 : on arrive à −3."), W(12, "Moins fois moins donne plus : (−3) · (−4) = 12.")] }),
-},
-fracops: {
-
-retiens: { regle: "On détermine le signe, puis on calcule. Un nombre pair de signes − donne un résultat positif, un nombre impair un résultat négatif. Multiplier : numérateurs entre eux, dénominateurs entre eux. Diviser : multiplier par l'inverse.", exemple: ["\\(\\left(-\\frac{3}{4}\\right) \\cdot 8 = -6\\)", "\\(\\left(-\\frac{6}{5}\\right) : \\left(-\\frac{3}{10}\\right) = \\frac{6}{5} \\cdot \\frac{10}{3} = 4\\)"], piege: "Trois facteurs négatifs donnent un résultat négatif : \\(\\left(-\\frac{2}{3}\\right) \\cdot \\left(-\\frac{3}{4}\\right) \\cdot \\left(-\\frac{1}{2}\\right) = -\\frac{1}{4}\\)." },
-predict: { q: "Quel est le signe de (−2/3) · (−3/4) · (−1/2) ?", choices: ["positif", "négatif"], good: 1, why: "Trois facteurs négatifs : un nombre impair de signes − donne un résultat négatif (ici −1/4)." },
-defis: ["Calcule (−3/4) · 8.", "Calcule 1/2 − 3/4 · 2/3.", "Calcule (−6/5) : (−3/10)."],
-play: hunt({ ask: true, label: "Résultat (entier)",
-show: (x, s) => plain(["(−3/4) · 8 = −(3 · 8)/4 = −24/4", "3/4 · 2/3 d'abord (priorité) = 6/12 = 1/2, puis 1/2 − 1/2", "(−6/5) · (−10/3) (on multiplie par l'inverse) = 60/15"][s] + "<br>tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(-6, "−24/4 = −6 : négatif fois positif donne négatif."), W(0, "La multiplication passe avant : 1/2 − 1/2 = 0."), W(4, "Diviser, c'est multiplier par l'inverse : (−6/5) · (−10/3) = 60/15 = 4, positif.")] }),
-},
-rac: {
-predict: { q: "Combien vaut √(9 + 16) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine : √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !" },
-defis: ["Agrandis le carré jusqu'à une aire de 49.", "Puis jusqu'à une aire de 81.", "Trouve le plus grand côté entier dont l'aire reste sous 50 (√50 est entre … et …)."],
-play: hunt({ label: "Côté", start: 1, min: 1, max: 10,
-show: (x, s) => { const u = 13; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${30 + i * u}" y="${5 + j * u}" width="${u}" height="${u}" class="${x * x > 50 && s === 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.4"/>`;
-return svg(320, 140, g, "carré de côté " + x) + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")); },
-wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7."), W(9, "√81 = 9."), (x) => (x === 7 ? "7² = 49 < 50 < 64 = 8² : donc 7 < √50 < 8." : "")] }),
-},
-angles: {
-predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles du même côté (co-intérieurs) sont supplémentaires : 70° + 110° = 180°." },
-defis: ["Angle alterne-interne de 70° : sa mesure ?", "Angle co-intérieur (même côté, entre les parallèles) de 70° : sa mesure ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],
-play: hunt({ ask: true, label: "Mesure (en degrés)",
-blank: (s) => s < 2 ? svg(320, 120, L(20, 30, 300, 30) + L(20, 90, 300, 90) + L(110, 120, 210, 0, "f-accent", 2) + T(200, 26, "70°", "start"), "parallèles et sécante") : svg(320, 120, `<polygon points="40,100 280,100 150,15" class="f-shape"/>` + T(60, 95, "48°", "start") + T(262, 95, "75°", "end") + T(150, 40, "?", "middle", 13, "f-txt f-accent"), "triangle"),
-show: (x, s) => plain("tu proposes <b>" + nb(x) + "°</b>" + (s === 2 ? " ; somme : 48 + 75 + " + nb(x) + " = " + nb(123 + x) + "°" : "")),
-wins: [W(70, "Alternes-internes et parallèles : angles égaux."), W(110, "Co-intérieurs : 70° + 110° = 180°."), W(57, "La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")] }),
-},
-cercthales: {
-predict: { q: "Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…", choices: ["90°", "60°", "ça dépend de C"], good: 0, why: "C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit." },
-defis: ["L'angle en A mesure 35° : combien mesure l'angle en B ?", "Diamètre AB = 10, AC = 6 : calcule BC.", "Un angle au centre mesure 100° : l'angle inscrit qui intercepte le même arc ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: () => svg(320, 150, `<circle cx="160" cy="80" r="62" class="f-soft" stroke="var(--ink)"/><polygon points="98,80 222,80 130,25" class="f-shape"/>` + T(90, 84, "A", "end") + T(230, 84, "B", "start") + T(126, 18, "C"), "cercle de Thalès"),
-show: (x, s) => plain(["90 + 35 + " + nb(x) + " = " + nb(125 + x) + "°", "6² + " + nb(x) + "² = " + nb(36 + x * x) + " (il faut 10² = 100)", "angle inscrit = moitié de l'angle au centre ; tu proposes " + nb(x) + "°"][s]),
-wins: [W(55, "Angle droit en C : 180 − 90 − 35 = 55°."), W(8, "Pythagore dans le triangle rectangle en C : 36 + 64 = 100."), W(50, "L'angle inscrit vaut la moitié de l'angle au centre : 50°.")] }),
-},
-thales: {
-predict: { q: "(DE) ∥ (BC), AD = 2, AB = 6, BC = 9. Combien mesure DE ?", choices: ["3", "5", "4,5"], good: 0, why: "Le grand triangle est 3 fois plus grand (6 ÷ 2 = 3) : DE = 9 ÷ 3 = 3. On compare des rapports, pas des différences." },
-defis: ["AD = 2, AB = 6, BC = 9 : calcule DE.", "Même figure, AC = 12 : calcule AE.", "Un bâton de 2 m a une ombre de 3 m ; l'ombre d'un arbre mesure 15 m. Hauteur de l'arbre ?"],
-play: hunt({ ask: true, label: "Longueur",
-blank: (s) => s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: "?" } : { AD: "2", DB: "4", AE: "?", EC: "AC = 12" }) : plain("bâton 2 m ↔ ombre 3 m ; arbre ? ↔ ombre 15 m"),
-show: (x, s) => (s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: nb(x) } : { AD: "2", DB: "4", AE: nb(x), EC: "AC = 12" }) : "") + plain(["DE/BC = " + nb(x) + "/9 ; AD/AB = 2/6", "AE/AC = " + nb(x) + "/12 ; AD/AB = 2/6", "hauteur/ombre : " + nb(x) + "/15 ; bâton : 2/3"][s]),
-wins: [W(3, "2/6 = 3/9 : DE = 3."), W(4, "AE = 12 ÷ 3 = 4."), W(10, "Ombre 5 fois plus longue (15 ÷ 3) : arbre 5 fois plus haut, 10 m.")] }),
-},
-thalesrec: {
-predict: { q: "AD = 3, AB = 9, AE = 4, AC = 12. Les droites (DE) et (BC) sont-elles parallèles ?", choices: ["Oui", "Non"], good: 0, why: "AD/AB = 3/9 = 1/3 et AE/AC = 4/12 = 1/3 : les rapports sont égaux, donc (DE) ∥ (BC) (réciproque de Thalès)." },
-defis: ["AD = 4, AB = 10, AE = 6 : quelle longueur AC rend (DE) ∥ (BC) ?", "AD = 5, AB = 15, AC = 21 : quelle longueur AE ?", "AD = 6, AC = 20, AE = 8 : quelle longueur AB ?"],
-play: hunt({ ask: true, label: "Longueur",
-blank: (s) => thal(0.4, [{ AD: "4", AE: "6", EC: "AC = ?" }, { AD: "5", DB: "AB = 15", AE: "?" }, { AD: "6", DB: "AB = ?", AE: "8" }][s]),
-show: (x, s) => plain(["AD/AB = 4/10 ; AE/AC = 6/" + nb(x), "AD/AB = 5/15 ; AE/AC = " + nb(x) + "/21", "produits en croix : AD · AC = 120 ; AE · AB = 8 · " + nb(x) + " = " + nb(8 * x)][s]),
-wins: [W(15, "4/10 = 6/15 = 0,4 : parallèles."), W(7, "5/15 = 7/21 = 1/3."), W(15, "6 · 20 = 8 · 15 = 120 : produits en croix égaux.")] }),
-},
-repere: {
-predict: { q: "Où se trouve le point (−3 ; 2) ?", choices: ["en haut à gauche", "en bas à droite", "en haut à droite"], good: 0, why: "La 1re coordonnée (abscisse) se lit horizontalement : −3, à gauche. La 2e (ordonnée) verticalement : 2, en haut." },
-defis: ["A(−4 ; 2) et B(6 ; 2) : abscisse du milieu de [AB] ?", "Distance entre C(1 ; 1) et D(1 ; −6) ?", "Symétrique de P(3 ; −5) par rapport à l'axe des abscisses : son ordonnée ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => { const X = (v) => 160 + v * 20, Y = (v) => 80 - v * 10; let g = L(20, 80, 300, 80) + L(160, 5, 160, 155); const pts = [[[-4, 2, "A"], [6, 2, "B"]], [[1, 1, "C"], [1, -6, "D"]], [[3, -5, "P"]]][s]; for (const [a, b, n] of pts) g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>` + (X(a) > 230 ? T(X(a) - 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "end", 11) : T(X(a) + 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "start", 11));  return svg(320, 160, g, "repère"); },
-show: (x, s) => plain(["milieu : (−4 + 6) ÷ 2", "même abscisse : on compte de 1 à −6", "symétrie par rapport à l'axe horizontal : l'abscisse reste, l'ordonnée change de signe"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(1, "(−4 + 6) ÷ 2 = 1."), W(7, "1 − (−6) = 7."), W(5, "Le symétrique est (3 ; 5).")] }),
-},
-tabval: {
-predict: { q: "f(x) = 2x − 3. Combien vaut f(−1) ?", choices: ["−5", "−1", "5"], good: 0, why: "On remplace x par −1 : 2 · (−1) − 3 = −2 − 3 = −5." },
-defis: ["Complète : f(4) = ?", "Complète : f(0) = ?", "Pour quel x a-t-on f(x) = 7 ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => tab([-1, 0, 1, 4], s),
-show: (x, s) => tab([-1, 0, 1, 4], s, x),
-wins: [W(5, "2 · 4 − 3 = 5."), W(-3, "2 · 0 − 3 = −3 : c'est l'ordonnée à l'origine."), W(5, "2x − 3 = 7 ⇔ 2x = 10 ⇔ x = 5 (on remonte le calcul).")] }),
-},
-simil: {
-predict: { q: "On double tous les côtés d'un carré. Son aire est multipliée par…", choices: ["2", "4", "8"], good: 1, why: "Longueurs × 2, donc aire × 2 · 2 = 4 : on voit 4 copies du petit carré dans le grand." },
-defis: ["Trouve le rapport k qui multiplie l'aire par 9.", "Puis l'aire par 16.", "Pour un cube, quel rapport multiplie le volume par 8 ?"],
-play: hunt({ label: "Rapport k", start: 1, min: 1, max: 5,
-show: (x, s) => { const u = 22; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${40 + i * u}" y="${8 + j * u}" width="${u}" height="${u}" class="${i || j ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
-return svg(320, 124, g, "agrandissement de rapport " + x) + plain("k = " + x + " → longueurs × " + x + ", aire × " + x + "² = <b>" + x * x + "</b>, volume × " + x + "³ = <b>" + x ** 3 + "</b>"); },
-wins: [W(3, "k = 3 : aire × 9 (k²)."), W(4, "k = 4 : aire × 16."), (x) => (x === 2 ? "k = 2 : volume × 2³ = 8 (k³)." : "")] }),
-},
-denombr: {
-
-retiens: { regle: "Si on choisit d'abord parmi \\(a\\) possibilités, puis parmi \\(b\\), il y a \\(a \\cdot b\\) possibilités (c'est un arbre) : on multiplie, on n'additionne pas.", exemple: ["3 t-shirts et 4 pantalons : \\(3 \\cdot 4 = 12\\) tenues.", "6 personnes : \\(\\frac{6 \\cdot 5}{2} = 15\\) poignées de main."] },
-predict: { q: "2 casquettes et 5 t-shirts : combien de tenues différentes ?", choices: ["7", "10", "25"], good: 1, why: "Chaque casquette se combine avec chacun des 5 t-shirts : 2 · 5 = 10 (arbre). On multiplie, on n'additionne pas." },
-defis: ["3 t-shirts, 4 pantalons : nombre de tenues ?", "5 coureurs : nombre de podiums (or, argent, bronze) ?", "6 personnes se serrent toutes la main : nombre de poignées ?"],
-play: hunt({ ask: true, label: "Nombre",
-show: (x, s) => plain(["arbre : 3 branches, puis 4 sur chacune", "or : 5 choix, argent : 4, bronze : 3", "chacun serre 5 mains ; chaque poignée est comptée deux fois"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(12, "3 · 4 = 12."), W(60, "5 · 4 · 3 = 60 : sans répétition."), W(15, "6 · 5 ÷ 2 = 15.")] }),
-},
-proba: {
-predict: { q: "On lance deux dés et on additionne. Quelle somme sort le plus souvent ?", choices: ["12", "7", "elles ont toutes la même chance"], good: 1, why: "7 s'obtient de 6 façons (1+6, 2+5, …, 6+1) sur 36, 12 d'une seule (6+6) : les sommes ne sont pas équiprobables." },
-defis: ["Combien d'issues pour deux dés ?", "De combien de façons obtient-on 7 ?", "Et 10 ?"],
-play: hunt({ ask: true, label: "Nombre",
-blank: (s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0),
-show: (x, s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0) + plain(s ? "cases coloriées : la somme vaut " + (s === 1 ? 7 : 10) + " ; tu proposes <b>" + nb(x) + "</b>" : "tableau 6 × 6 ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(36, "6 · 6 = 36 issues."), W(6, "6 façons sur 36 : P(7) = 6/36 = 1/6."), W(3, "4+6, 5+5, 6+4 : 3 façons, P(10) = 3/36 = 1/12.")] }),
-},
-carres: {
-
-retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\).", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)"] },
-predict: { q: "Combien vaut 0,3² ?", choices: ["0,9", "0,09", "0,6"], good: 1, why: "0,3 · 0,3 = 0,09 : deux chiffres après la virgule. Élever au carré, c'est multiplier par lui-même, pas par 2 ni par 3." },
-defis: ["Quel nombre positif a pour carré 144 ?", "Quel nombre positif a pour carré 121 ?", "Quel est le plus grand entier dont le carré est inférieur à 200 ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(nb(x) + "² = <b>" + nb(x * x) + "</b>" + (s === 2 ? (x * x < 200 ? " (sous 200)" : " (dépasse 200)") : "")),
-wins: [W(12, "12² = 144 : √144 = 12."), W(11, "11² = 121 : √121 = 11."), W(14, "14² = 196 < 200 < 225 = 15².")] }),
-},
-pctvar: {
-predict: { q: "Un prix augmente de 10 %, puis baisse de 10 %. À la fin, il est…", choices: ["revenu au prix de départ", "plus bas qu'au départ", "plus haut qu'au départ"], good: 1, why: "100 → 110 (× 1,1) → 99 (× 0,9) : la baisse de 10 % porte sur 110, un montant plus grand. × 1,1 × 0,9 = × 0,99." },
-defis: ["Un article à 80 CHF augmente de 25 %. Nouveau prix ?", "Un article à 50 CHF baisse de 20 %. Nouveau prix ?", "Un prix passe de 40 à 50 CHF. Augmentation en % ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["80 · 1,25 (coefficient d'une hausse de 25 %)", "50 · 0,8 (coefficient d'une baisse de 20 %)", "hausse 10 CHF sur 40 CHF : 10/40"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(100, "80 · 1,25 = 100 CHF."), W(40, "50 · 0,8 = 40 CHF."), W(25, "10/40 = 0,25 = 25 % : on divise par le prix de DÉPART.")] }),
-},
-});
-
-function tab(xs, s, x) { const f = (t) => 2 * t - 3; const cells = s === 2 ? [[x ?? "?", 7]] : xs.map((t) => [t, (s === 0 && t === 4) || (s === 1 && t === 0) ? (x ?? "?") : f(t)]);
-return `<div class="act-out"><table style="margin:auto;border-collapse:collapse"><tr><th style="padding:4px 10px;border:1px solid var(--line)">x</th>${cells.map((c) => `<td style="padding:4px 10px;border:1px solid var(--line)">${nb(c[0]) === "NaN" ? c[0] : String(c[0]).replace("-", "−")}</td>`).join("")}</tr><tr><th style="padding:4px 10px;border:1px solid var(--line)">f(x) = 2x − 3</th>${cells.map((c) => `<td style="padding:4px 10px;border:1px solid var(--line)">${String(c[1]).replace("-", "−")}</td>`).join("")}</tr></table></div>`; }
-
-function grid(t) { const u = 22; let g = ""; for (let i = 1; i <= 6; i++) { g += T(70 + i * u, 14, i) + T(56, 28 + i * u - 6, i); for (let j = 1; j <= 6; j++) g += `<rect x="${59 + i * u}" y="${10 + j * u - 6}" width="${u}" height="${u}" class="${i + j === t ? "f-fill" : "f-soft"}" stroke="var(--ink)" stroke-width="0.4"/>` + T(70 + i * u, 26 + j * u - 6 + 1, i + j, "middle", 9); }
-return svg(320, 160, g, "tableau des sommes de deux dés"); }
-})();
-
 
 
 
@@ -1306,1375 +935,765 @@ return svg(320, 160, g, "tableau des sommes de deux dés"); }
 
 
 (function () {
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pk = (a) => a[Math.floor(Math.random() * a.length)];
+const mil = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+const tm = (n) => mil(n).replace(/'/g, "\\text{'}");
+const svg = (w, h, g, lab) => `<svg class="fig hist-fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T = (x, y, t, o = "") => `<text x="${x}" y="${y}" class="f-txt" text-anchor="middle" font-size="13" ${o}>${t}</text>`;
+const f1 = (v) => v.toFixed(1);
+const dec = (v, k = 2) => String(+v.toFixed(k)).replace(".", "{,}");
+const r2 = (v, k) => +v.toFixed(k);
+const dm = (v, k = 2) => dec(v, k).replace(/^\d+/, (i) => tm(+i));
 
-
-const nb = (v) => { const s = String(+(+v).toFixed(6)); const [i, d] = s.replace("-", "").split("."); return (+v < 0 ? "−" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (d ? "," + d : ""); };
-const n2 = (v) => (+v).toFixed(2).replace(".", ",");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
-const P = (pts, cls = "f-shape") => `<polygon points="${pts.map((p) => p.join(",")).join(" ")}" class="${cls}"/>`;
-const plain = (html) => `<div class="act-out">${html}</div>`;
-const prop = (x, u = "") => " ; tu proposes <b>" + nb(x) + (u ? " " + u : "") + "</b>";
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? actAnswerHtml(o.label || "Ta réponse") : actStepper(o.label || "x", o.fmt ? o.fmt(x) : nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = String(+x.toFixed(6)).replace(".", ",");
-const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/[\s'’]/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig, table") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
+const mayaG = (n, y) => {
+const b = Math.floor(n / 5), d = n % 5, H = 58; let yy = y + (H - ((d ? 13 : 0) + b * 11)) / 2, g = `<rect x="100" y="${y}" width="100" height="${H}" rx="6" class="f-soft"/>`;
+if (d) { for (let i = 0; i < d; i++) g += `<circle cx="${150 - (d - 1) * 8 + i * 16}" cy="${yy + 5}" r="5" class="f-head"/>`; yy += 13; }
+for (let i = 0; i < b; i++) { g += `<rect x="118" y="${yy + 1}" width="64" height="8" rx="3" class="f-head"/>`; yy += 11; }
+return g;
 };
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-
-const digs = (v, n, u) => { const [ip, dp = ""] = String(+Math.abs(v).toFixed(6)).split(".");
-return Array.from({ length: n }, (_, j) => (j <= u ? ip[ip.length - 1 - (u - j)] ?? "" : dp[j - u - 1] ?? "")); };
-const tab = (heads, v, u, cap) => { const c = v === null ? heads.map(() => "") : digs(v, heads.length, u), bd = (j) => (j === u ? ";border-right:3px solid var(--ink)" : "");
-return `<div class="act-out"><table style="margin:auto;border-collapse:collapse;font-size:13px"><tr>${heads.map((hd, j) => `<th style="padding:2px 4px;border:1px solid var(--line);font-weight:400;font-size:11px${bd(j)}">${hd}</th>`).join("")}</tr><tr>${c.map((d, j) => `<td style="padding:3px 4px;border:1px solid var(--line);text-align:center;min-width:18px;height:20px${bd(j)}"><b>${d}</b></td>`).join("")}</tr></table>${cap ? `<div style="text-align:center;margin-top:4px">${cap}</div>` : ""}</div>`; };
-const NUM = ["D", "U", "d", "c", "m"];
-
-const zl = (lo, hi, st, labs, pts = []) => { const X = (v) => (20 + ((v - lo) / (hi - lo)) * 280).toFixed(1); let g = L(12, 34, 308, 34);
-const n = Math.round((hi - lo) / st); for (let k = 0; k <= n; k++) g += L(X(lo + k * st), 29, X(lo + k * st), 39, "f-line", 0.8);
-for (const v of labs) g += L(X(v), 25, X(v), 43, "f-line", 1.6) + T(X(v), 58, nb(v), "middle", 11);
-for (const [v, cls, lab] of pts) if (v >= lo - 1e-9 && v <= hi + 1e-9) g += `<circle cx="${X(v)}" cy="34" r="5" class="${cls}"/>` + (lab ? T(X(v), 17, lab, "middle", 11, cls === "f-dot" ? "f-txt f-accent" : "f-txt") : "");
-return svg(320, 64, g, "droite graduée"); };
-
-const line = (from, to) => { const X = (v) => 160 + v * 12; let g = L(10, 34, 310, 34); for (let v = -12; v <= 12; v++) g += L(X(v), 30, X(v), 38, "f-line", v % 5 ? 0.6 : 1.2) + (v % 5 ? "" : T(X(v), 54, nb(v), "middle", 10));
-g += `<circle cx="${X(from)}" cy="34" r="5" class="f-fill"/>`; if (to !== null && Math.abs(to) <= 12) g += `<path d="M${X(from)},26 Q${(X(from) + X(to)) / 2},4 ${X(to)},26" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="34" r="5" class="f-dot"/>`;
-return svg(320, 62, g, "droite graduée"); };
-
-const col = (a, op, b, r) => `<div class="act-out" style="text-align:center"><table style="margin:auto;font-family:monospace;font-size:16px;border-collapse:collapse">
-    <tr><td></td><td style="text-align:right">${n2(a)}</td></tr><tr><td>${op}</td><td style="text-align:right">${n2(b)}</td></tr>
-    <tr><td></td><td style="text-align:right;border-top:2px solid var(--ink)"><b>${r === null ? "?" : nb(r)}</b></td></tr></table></div>`;
-
-const bar = (tot, p, lab, showN) => { const n = Math.round(tot / p), w = 280; let g = `<rect x="20" y="20" width="${w}" height="24" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`;
-if (showN) for (let k = 0; k < n; k++) g += `<rect x="${20 + (k * w) / n}" y="20" width="${w / n}" height="24" class="${k % 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.4"/>`;
-else g += `<rect x="20" y="20" width="${(w * p) / tot}" height="24" class="f-fill"/>`;
-return svg(320, 62, g + T(160, 14, lab, "middle", 11) + T(20 + (w * p) / tot / 2, 58, nb(p), "middle", 10), "barre"); };
-
-Object.assign(ACTIVE, {
-
-decread: {
-predict: { q: "Dans 4,357, que vaut le chiffre 5 ?", choices: ["5 dixièmes", "5 centièmes", "5 unités"], good: 1, why: "Après la virgule : dixièmes, puis centièmes, puis millièmes. 5 est au 2e rang : 5 centièmes, soit 0,05." },
-defis: ["Écris en nombre décimal : \\(3 + \\frac{4}{10} + \\frac{7}{1000}\\).", "Combien y a-t-il de centièmes en tout dans 5,28 ?", "Écris \\(\\frac{2391}{100}\\) en nombre décimal."],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => s === 1 ? tab(NUM, 5.28, 1, "5,28 dans le tableau") : tab(NUM, null, 1, "D dizaines · U unités · d dixièmes · c centièmes · m millièmes"),
-show: (x, s) => s === 1 ? tab(NUM, 5.28, 1, "5 unités = 500 centièmes" + prop(x)) : tab(NUM, x, 1, (s ? "2'391 centièmes" : "3 unités, 4 dixièmes, 7 millièmes") + prop(x)),
-wins: [W(3.407, "3,407 : pas de centièmes, on écrit un 0 à leur place."), W(528, "5,28 = 528/100 : 528 centièmes en tout (le chiffre des centièmes, lui, est 8)."), W(23.91, "2'391 centièmes = 23 unités et 91 centièmes : 23,91.")] }),
-},
-deccomp: {
-predict: { q: "Quel est le plus grand nombre ?", choices: ["4,5", "4,12", "ils sont égaux"], good: 0, why: "4,5 = 4,50 : 50 centièmes, c'est plus que 12 centièmes. Le nombre le plus long n'est pas forcément le plus grand." },
-defis: ["Écris un nombre compris entre 2,7 et 2,8.", "Écris un nombre compris entre 0,09 et 0,1.", "Range 3,07 ; 3,7 ; 3,17 ; 3,071 du plus petit au plus grand. Lequel est 2e ?"],
-play: hunt({ ask: true, label: "Un nombre",
-blank: (s) => [zl(2.7, 2.8, 0.01, [2.7, 2.8]), zl(0.09, 0.1, 0.001, [0.09, 0.1]), zl(3, 3.8, 0.1, [3, 3.8])][s],
-show: (x, s) => [zl(2.7, 2.8, 0.01, [2.7, 2.8], [[x, "f-dot", nb(x)]]), zl(0.09, 0.1, 0.001, [0.09, 0.1], [[x, "f-dot", nb(x)]]), zl(3, 3.8, 0.1, [3, 3.8], [[x, "f-dot", nb(x)]])][s] + plain(["2,7 = 2,70 et 2,8 = 2,80 : que mettre entre 70 et 80 centièmes ?", "0,1 = 0,100 et 0,09 = 0,090 : compare en millièmes", "complète avec des zéros : 3,070 ; 3,700 ; 3,170 ; 3,071"][s] + prop(x)),
-wins: [(x) => (x > 2.7 && x < 2.8 ? nb(x) + " convient : entre 2,70 et 2,80, il y a 2,71 ; 2,75 ; 2,799… une infinité de nombres." : ""),
-(x) => (x > 0.09 && x < 0.1 ? nb(x) + " convient : 0,09 = 0,090 et 0,1 = 0,100, on intercale en millièmes." : ""),
-W(3.071, "3,070 < 3,071 < 3,170 < 3,700 : le 2e est 3,071.")] }),
-},
-decarr: {
-predict: { q: "Arrondi au dixième, 7,96 devient…", choices: ["7,9", "8,0", "7,10"], good: 1, why: "Après les dixièmes vient 6 (de 5 à 9) : 9 dixièmes + 1 = 10 dixièmes = 1 unité. La retenue donne 8,0." },
-defis: ["Arrondis 3,476 au centième.", "Encadre 12,738 entre deux dixièmes qui se suivent : tape le plus petit.", "Arrondis 59,97 au dixième."],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [zl(3.4, 3.5, 0.01, [3.4, 3.5], [[3.476, "f-fill", "3,476"]]), zl(12, 13, 0.1, [12, 13], [[12.738, "f-fill", "12,738"]]), zl(59.5, 60.5, 0.1, [59.5, 60, 60.5], [[59.97, "f-fill", "59,97"]])][s],
-show: (x, s) => [zl(3.4, 3.5, 0.01, [3.4, 3.5], [[3.476, "f-fill", ""], [x, "f-dot", nb(x)]]), zl(12, 13, 0.1, [12, 13], [[12.738, "f-fill", ""], [x, "f-dot", nb(x)]]), zl(59.5, 60.5, 0.1, [59.5, 60, 60.5], [[59.97, "f-fill", ""], [x, "f-dot", nb(x)]])][s] + plain(["chiffre après les centièmes : 6", "12,738 est entre 12,7… et 12,8…", "chiffre après les dixièmes : 7 ; 9 dixièmes + 1 ?"][s] + prop(x)),
-wins: [W(3.48, "Le chiffre suivant est 6 : on augmente les centièmes, 3,476 ≈ 3,48."), W(12.7, "12,7 < 12,738 < 12,8."), W(60, "9 dixièmes + 1 = 10 dixièmes : la retenue passe aux unités, 59,97 ≈ 60,0.")] }),
-},
-ordgr: {
-predict: { q: "Sans calculer exactement : 48,7 · 21,2 vaut environ…", choices: ["100", "1'000", "10'000"], good: 1, why: "48,7 ≈ 50 et 21,2 ≈ 20 : 50 · 20 = 1'000. (Le résultat exact est 1'032,44.)" },
-defis: ["Arrondis chaque terme à la centaine, puis calcule : 687 + 214 ≈ ?", "Arrondis chaque facteur à la dizaine, puis calcule : 39,6 · 51,3 ≈ ?", "Un camarade annonce 6,12 · 29,8 = 18,2376. Arrondis 6,12 à l'unité et 29,8 à la dizaine : ordre de grandeur ?"],
-play: hunt({ ask: true, label: "Ordre de grandeur",
-show: (x, s) => plain(["687 ≈ 700 et 214 ≈ 200", "39,6 ≈ 40 et 51,3 ≈ 50", "6,12 ≈ 6 et 29,8 ≈ 30"][s] + prop(x)),
-wins: [W(900, "700 + 200 = 900 (valeur exacte 901)."), W(2000, "40 · 50 = 2'000 (valeur exacte 2'031,48)."), W(180, "6 · 30 = 180 : 18,2376 est 10 fois trop petit, la virgule est mal placée (valeur exacte 182,376).")] }),
-},
-decadd: {
-predict: { q: "2,5 + 1,25 = ?", choices: ["3,30", "3,75", "1,50"], good: 1, why: "On additionne des chiffres de même rang : 2,50 + 1,25 = 3,75 (5 dixièmes + 2 dixièmes, 0 + 5 centièmes)." },
-defis: ["Un sandwich à 6,80 CHF et une boisson à 2,45 CHF. Total (en CHF) ?", "Une planche de 2,4 m ; on en scie 0,75 m. Longueur restante (en m) ?", "Tu paies 15,35 CHF avec un billet de 20 CHF. Monnaie rendue (en CHF) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [col(6.8, "+", 2.45, null), col(2.4, "−", 0.75, null), col(20, "−", 15.35, null)][s],
-show: (x, s) => [col(6.8, "+", 2.45, x), col(2.4, "−", 0.75, x), col(20, "−", 15.35, x)][s] + plain(["virgules alignées, on commence par les centièmes", "2,4 = 2,40 : on complète avec un zéro", "20 = 20,00"][s]),
-wins: [W(9.25, "6,80 + 2,45 = 9,25 CHF."), W(1.65, "2,40 − 0,75 = 1,65 m."), W(4.65, "20,00 − 15,35 = 4,65 CHF. Vérifie : 15,35 + 4,65 = 20.")] }),
-},
-dec10: {
-
-retiens: { regle: "\\(\\cdot\\,10\\) : la virgule avance d'un rang vers la droite ; \\(: 10\\) : elle recule d'un rang. Avec 100, deux rangs ; avec 1000, trois rangs. On complète avec des zéros si besoin.", exemple: ["\\(3{,}47 \\cdot 100 = 347\\)", "\\(0{,}806 \\cdot 100 = 80{,}6\\)", "\\(52{,}6 : 1000 = 0{,}0526\\)"], piege: "\\(4{,}5 : 100 = 0{,}045\\) : on complète avec un zéro pour reculer de deux rangs." },
-predict: { q: "3,47 · 100 = ?", choices: ["34,7", "347", "3,4700"], good: 1, why: "Multiplier par 100, c'est rendre chaque chiffre 100 fois plus grand : chaque chiffre avance de deux rangs. 3 unités → 3 centaines." },
-defis: ["Transforme 0,806 en 80,6.", "Transforme 52,6 en 0,0526.", "Transforme 4,5 en 0,045."],
-play: hunt({ label: "Opération", start: 0, min: -3, max: 3, fmt: (x) => (x === 0 ? "aucune" : x > 0 ? "· " + nb(10 ** x) : "÷ " + nb(10 ** -x)),
-show: (x, s) => { const N = [0.806, 52.6, 4.5][s], v = +(N * 10 ** x).toFixed(6);
-return tab(["1'000", "100", "10", "1", "0,1", "0,01", "0,001", "0,0001"], v, 3, nb(N) + (x === 0 ? "" : x > 0 ? " · " + nb(10 ** x) : " ÷ " + nb(10 ** -x)) + " = <b>" + nb(v) + "</b>"); },
-note: "Touche − ou + : les chiffres glissent d'un rang ; la virgule reste en place.",
-wins: [W(2, "· 100 : chaque chiffre avance de deux rangs, 0,806 · 100 = 80,6."), W(-3, "÷ 1'000 : chaque chiffre recule de trois rangs, 52,6 ÷ 1'000 = 0,0526."), W(-2, "÷ 100 : 4,5 ÷ 100 = 0,045. C'est aussi 4,5 · 0,01.")] }),
-},
-decmul: {
-predict: { q: "0,5 · 0,5 = ?", choices: ["2,5", "0,25", "1"], good: 1, why: "La moitié de 0,5, c'est 0,25. Multiplier par un nombre plus petit que 1 diminue." },
-defis: ["Le grand carré a une aire de 1. Calcule 0,3 · 0,4 (l'aire colorée).", "Calcule 2,3 · 1,4.", "Un tissu coûte 12,50 CHF le mètre. Prix de 2,4 m (en CHF) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [grid(3, 4), rect4(false), bar(2.4, 1, "2,4 m de tissu · 12,50 CHF le mètre")][s],
-show: (x, s) => [grid(3, 4) + plain("12 petits carrés sur 100 sont colorés" + prop(x)), rect4(true) + plain("2 + 0,8 + 0,3 + 0,12" + prop(x)), plain("2 m → 25 CHF ; 0,4 m → 0,4 · 12,50" + prop(x, "CHF"))][s],
-wins: [W(0.12, "12 centièmes de l'aire : 0,3 · 0,4 = 0,12 (3 · 4 = 12, deux décimales)."), W(3.22, "23 · 14 = 322, une décimale + une décimale = deux : 3,22."), W(30, "12,50 · 2,4 = 30 CHF (25 + 5).")] }),
-},
-decdiv: {
-predict: { q: "6 ÷ 0,5 = ?", choices: ["3", "12", "0,3"], good: 1, why: "Combien de demis dans 6 ? 12. Diviser par 0,5, c'est doubler : le quotient est plus grand que 6." },
-defis: ["Une ficelle de 7,2 m est coupée en 3 morceaux égaux. Longueur d'un morceau (en m) ?", "Combien de verres de 0,25 L remplit-on avec une bouteille de 4,5 L ?", "Calcule 8,64 ÷ 2,4."],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [bar(7.2, 2.4, "ficelle de 7,2 m en 3 morceaux", true).replace(/>2,4</, ">?<"), bar(4.5, 0.25, "4,5 L · un verre = 0,25 L"), plain("8,64 ÷ 2,4 : rends le diviseur entier")][s],
-show: (x, s) => [plain("7,2 ÷ 3 : 72 dixièmes ÷ 3" + prop(x, "m")), bar(4.5, 0.25, "1 L = 4 verres", true) + plain("4,5 ÷ 0,25 = 450 ÷ 25" + prop(x)), plain("8,64 ÷ 2,4 = 86,4 ÷ 24 (les deux · 10)" + prop(x))][s],
-wins: [W(2.4, "7,2 ÷ 3 = 2,4 m. Vérifie : 3 · 2,4 = 7,2."), W(18, "4 verres par litre : 4,5 · 4 = 18 verres."), W(3.6, "86,4 ÷ 24 = 3,6. Vérifie : 2,4 · 3,6 = 8,64.")] }),
-},
-decprob: {
-predict: { q: "3 cahiers à 2,40 CHF, payés avec un billet de 10 CHF. Quel calcul donne la monnaie ?", choices: ["10 − 3 · 2,40", "(10 − 3) · 2,40", "10 − 2,40 + 3"], good: 0, why: "D'abord le prix des cahiers (3 · 2,40 = 7,20), puis ce qui reste sur 10 : 10 − 7,20 = 2,80 CHF." },
-defis: ["Un forfait de ski coûte 46,50 CHF par jour. Prix pour 4 jours (en CHF) ?", "4 amis partagent une pizza à 27,60 CHF. Part de chacun (en CHF) ?", "On coupe 3 morceaux de 1,35 m dans un ruban de 5 m. Longueur restante (en m) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["4 · 46,50 ; estime : 4 · 50 = 200", "27,60 ÷ 4 ; estime : 28 ÷ 4 = 7", "d'abord 3 · 1,35, puis 5 − …"][s] + prop(x)),
-wins: [W(186, "4 · 46,50 = 186 CHF."), W(6.9, "27,60 ÷ 4 = 6,90 CHF."), W(0.95, "3 · 1,35 = 4,05 m, puis 5 − 4,05 = 0,95 m.")] }),
-},
-pow9: {
-
-retiens: { regle: "\\(a^n\\) est le produit de \\(n\\) facteurs égaux à \\(a\\).", exemple: ["\\(0{,}3^2 = 0{,}3 \\cdot 0{,}3 = 0{,}09\\)", "\\(2^4 + 3^2 = 16 + 9 = 25\\)"] },
-predict: { q: "2³ = ?", choices: ["6", "8", "9"], good: 1, why: "2³ = 2 · 2 · 2 = 8 : trois facteurs égaux à 2. Ce n'est pas 2 · 3." },
-garde: [1, 2],
-defis: ["Calcule 5³.", "Calcule 0,3².", "Calcule 2⁴ + 3²."],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["5 · 5 · 5", "0,3 · 0,3 : une décimale + une décimale", "2 · 2 · 2 · 2, puis 3 · 3, puis la somme"][s] + prop(x)),
-wins: [W(125, "5 · 5 · 5 = 125."), W(0.09, "0,3 · 0,3 = 0,09 (3 · 3 = 9, deux décimales)."), W(25, "2⁴ = 16 et 3² = 9 : 16 + 9 = 25. Les puissances passent avant l'addition.")] }),
-},
-
-
-ulong: {
-predict: { q: "2,4 km = … m ?", choices: ["24 m", "240 m", "2'400 m"], good: 2, why: "1 km = 1'000 m : 2,4 km = 2,4 · 1'000 = 2'400 m. Vers une unité plus petite, le nombre grandit." },
-defis: ["Un sentier mesure 3,25 km. Combien de mètres ?", "Une fourmi mesure 8 mm. Combien de centimètres ?", "Un camion porte 2,3 t de sable et 850 kg de gravier. Masse totale (en kg) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => s < 2 ? tab(LEN, null, s ? 5 : 3, s ? "réponse en cm" : "réponse en m") : tab(MAS, null, 3, "réponse en kg"),
-show: (x, s) => [tab(LEN, x, 3, "3,25 km = 3 km + 250 m" + prop(x, "m")), tab(LEN, x, 5, "1 cm = 10 mm" + prop(x, "cm")), tab(MAS, x, 3, "2,3 t = 2'300 kg, puis + 850" + prop(x, "kg"))][s],
-wins: [W(3250, "3,25 · 1'000 = 3'250 m."), W(0.8, "8 mm = 8 ÷ 10 = 0,8 cm : vers une unité plus grande, on divise."), W(3150, "2300 + 850 = 3'150 kg : on additionne dans la même unité.")] }),
-},
-uaire: {
-
-retiens: { regle: "D'une unité d'aire à la suivante : \\(\\cdot\\,100\\). \\(1\\ \\text{m}^2 = 100\\ \\text{dm}^2 = 10'000\\ \\text{cm}^2\\). \\(1\\ \\text{ha} = 10'000\\ \\text{m}^2\\)." },
-predict: { q: "1 m² = … cm² ?", choices: ["100 cm²", "1'000 cm²", "10'000 cm²"], good: 2, why: "Un carré de 1 m de côté, c'est 100 cm sur 100 cm : 100 · 100 = 10'000 carrés de 1 cm²." },
-defis: ["Une feuille A4 mesure environ 6,2 dm². Combien de cm² ?", "Un appartement mesure 85 m². Combien de dm² ?", "Un champ mesure 3,5 ha. Combien de m² ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: () => sq10(),
-show: (x, s) => sq10() + plain(["1 dm² = 10 · 10 cm²", "1 m² = 10 · 10 dm²", "1 ha = carré de 100 m sur 100 m"][s] + prop(x)),
-wins: [W(620, "6,2 · 100 = 620 cm² : d'une unité d'aire à la suivante, · 100."), W(8500, "85 · 100 = 8'500 dm²."), W(35000, "3,5 · 10'000 = 35'000 m².")] }),
-},
-uvol: {
-
-retiens: { regle: "Capacités : \\(1\\ \\text{L} = 10\\ \\text{dL} = 100\\ \\text{cL} = 1000\\ \\text{mL}\\). Un cube de 1 dm de côté contient 1 L : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\).", exemple: ["\\(75\\ \\text{cL} = 750\\ \\text{mL}\\)", "\\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\), et \\(450 : 15 = 30\\) verres"], piege: "Mets les deux mesures dans la même unité avant de diviser : \\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\)." },
-predict: { q: "Un cube de 1 dm de côté, rempli d'eau, contient…", choices: ["1 L", "1 dL", "10 L"], good: 0, why: "1 dm³ = 1 L : c'est la définition du litre. Une brique de lait de 1 L est presque un cube de 1 dm de côté." },
-defis: ["Une bouteille contient 75 cL. Combien de mL ?", "Un aquarium a un volume de 0,12 m³. Combien de litres ?", "Combien de verres de 15 cL remplit-on avec un bidon de 4,5 L ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["1 cL = 10 mL", "1 m³ = 1'000 dm³ = 1'000 L", "4,5 L = 450 cL, puis ÷ 15"][s] + prop(x)),
-wins: [W(750, "75 · 10 = 750 mL."), W(120, "0,12 · 1'000 = 120 L."), W(30, "4,5 L = 450 cL ; 450 ÷ 15 = 30 verres.")] }),
-},
-
-
-angtype: {
-predict: { q: "Un angle de 200°, c'est un angle…", choices: ["obtus", "rentrant", "plat"], good: 1, why: "Obtus : entre 90° et 180°. Plat : 180°. Au-delà de 180° (et avant 360°), l'angle est rentrant." },
-defis: ["Les deux angles forment un angle plat. L'un mesure 65°. Combien mesure l'autre ?", "Trois angles autour d'un point : 140°, 95° et ?", "Quel angle forment les aiguilles d'une montre à 4 h ?"],
-play: hunt({ ask: true, label: "Mesure (en degrés)",
-blank: (s) => [plat(), autour(), montre()][s],
-show: (x, s) => [plat(), autour(), montre()][s] + plain(["angle plat : 180°", "angle plein : 360°", "12 intervalles de même angle sur le cadran ; de 12 h à 4 h : 4 intervalles"][s] + prop(x, "°")),
-wins: [W(115, "65° + 115° = 180° : l'angle plat."), W(125, "140° + 95° + 125° = 360° : l'angle plein."), W(120, "360° ÷ 12 = 30° par heure ; 4 · 30° = 120°, un angle obtus.")] }),
-},
-quadri: {
-
-retiens: { regle: "Parallélogramme : côtés opposés parallèles et égaux, angles consécutifs de somme \\(180°\\), diagonales qui se coupent en leur milieu. Losange : 4 côtés égaux. Rectangle : 4 angles droits, diagonales égales. Carré : losange et rectangle.", exemple: ["Losange de périmètre 36 cm : côté 9 cm", "Parallélogramme : un angle de 70°, le suivant de 110°", "Rectangle, \\(AC = 13\\) cm : \\(OB = 6{,}5\\) cm"] },
-predict: { q: "Un carré est-il un losange ?", choices: ["Oui", "Non"], good: 0, why: "Un losange a 4 côtés égaux : le carré aussi. Le carré est à la fois un losange et un rectangle." },
-defis: ["Un losange a un périmètre de 36 cm. Longueur d'un côté (en cm) ?", "Dans un parallélogramme, un angle mesure 70°. Combien mesure l'angle voisin (consécutif) ?", "Les diagonales du rectangle ABCD se coupent en O ; AC = 13 cm. Longueur OB (en cm) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [losange(), para(), rectDiag()][s],
-show: (x, s) => [losange(), para(), rectDiag()][s] + plain(["4 côtés égaux", "deux angles consécutifs : somme 180°", "diagonales du rectangle : même longueur, coupées en leur milieu"][s] + prop(x)),
-wins: [W(9, "36 ÷ 4 = 9 cm : les 4 côtés du losange sont égaux."), W(110, "70° + 110° = 180° : angles consécutifs supplémentaires."), W(6.5, "BD = AC = 13 cm et O est le milieu : OB = 6,5 cm.")] }),
-},
-
-
-perim: {
-predict: { q: "On découpe un coin rectangulaire dans un rectangle. Le périmètre…", fig: svg(320, 110, P([[60, 10], [180, 10], [180, 45], [260, 45], [260, 100], [60, 100]]) + `<rect x="180" y="10" width="80" height="35" fill="none" stroke="var(--margin)" stroke-dasharray="4 3"/>`, "rectangle dont on a découpé un coin"),
-choices: ["diminue", "ne change pas", "augmente"], good: 1, why: "Les deux bords du découpage remplacent exactement les deux bords enlevés (même longueur horizontale, même longueur verticale) : le périmètre ne change pas. L'aire, elle, diminue." },
-defis: ["Rectangle de 7,5 cm sur 4 cm : périmètre (en cm) ?", "Un carré a un périmètre de 34 cm. Longueur de son côté (en cm) ?", "On pose une bordure autour de ce jardin en L. Longueur de la bordure (en m) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [rect("7,5 cm", "4 cm"), rect("?", "", true), jardinL()][s],
-show: (x, s) => [rect("7,5 cm", "4 cm"), rect(nb(x) + " cm", "", true), jardinL()][s] + plain(["2 longueurs + 2 largeurs", "4 côtés égaux : 4 · côté = 34", "deux côtés ne sont pas marqués : 10 − 4 = 6 et 6 − 3 = 3"][s] + prop(x)),
-wins: [W(23, "2 · (7,5 + 4) = 23 cm."), W(8.5, "34 ÷ 4 = 8,5 cm."), W(32, "6 + 3 + 4 + 3 + 10 + 6 = 32 m : autant que le rectangle de 10 m sur 6 m.")] }),
-},
-aire1: {
-predict: { q: "Un triangle et un rectangle ont la même base et la même hauteur. L'aire du triangle est…", fig: svg(320, 100, `<rect x="70" y="10" width="180" height="80" class="f-soft" stroke="var(--ink)"/>` + P([[70, 90], [250, 90], [140, 10]]), "triangle dans un rectangle"),
-choices: ["la même", "la moitié", "le double"], good: 1, why: "La hauteur coupe le rectangle en deux rectangles ; le triangle prend la moitié de chacun. Aire du triangle = base · hauteur ÷ 2." },
-defis: ["Rectangle de 8 cm sur 3,5 cm : aire (en cm²) ?", "Triangle de base 9 cm et de hauteur 6 cm : aire (en cm²) ?", "Triangle rectangle : côtés de l'angle droit 5 cm et 12 cm, grand côté 13 cm. Aire (en cm²) ?"],
-play: hunt({ ask: true, label: "Aire",
-blank: (s) => [rect("8 cm", "3,5 cm"), triH(), triR()][s],
-show: (x, s) => [rect("8 cm", "3,5 cm"), triH(), triR()][s] + plain(["longueur · largeur", "base · hauteur ÷ 2", "la hauteur sur la base 12 est le côté 5 ; 13 ne sert pas"][s] + prop(x, "cm²")),
-wins: [W(28, "8 · 3,5 = 28 cm²."), W(27, "9 · 6 ÷ 2 = 27 cm²."), W(30, "5 · 12 ÷ 2 = 30 cm² : les deux côtés de l'angle droit sont base et hauteur.")] }),
-},
-aire2: {
-predict: { q: "On découpe le triangle de gauche du parallélogramme et on le recolle à droite. On obtient…", fig: svg(320, 100, P([[50, 85], [210, 85], [270, 15], [110, 15]]) + L(110, 15, 110, 85, "f-accent", 2) + `<polygon points="210,85 270,85 270,15" fill="none" stroke="var(--margin)" stroke-dasharray="4 3"/>`, "parallélogramme découpé"),
-choices: ["un rectangle", "un losange", "un triangle"], good: 0, why: "Le morceau recollé complète un rectangle de même base et de même hauteur : aire du parallélogramme = base · hauteur." },
-defis: ["Parallélogramme : base 8 cm, côté oblique 6 cm, hauteur 5 cm. Aire (en cm²) ?", "Losange de diagonales 10 cm et 7 cm. Aire (en cm²) ?", "Un parallélogramme a une aire de 54 cm² et une base de 9 cm. Sa hauteur (en cm) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [paraH("8 cm", "5 cm", "6 cm"), losD(), paraH("9 cm", "?", "")][s],
-show: (x, s) => [paraH("8 cm", "5 cm", "6 cm"), losD(), paraH("9 cm", nb(x) + " cm", "")][s] + plain(["base · hauteur ; le côté oblique ne sert pas", "le losange est la moitié du rectangle 10 sur 7", "base · hauteur = 54"][s] + prop(x)),
-wins: [W(40, "8 · 5 = 40 cm² (et non 8 · 6)."), W(35, "10 · 7 ÷ 2 = 35 cm²."), W(6, "9 · 6 = 54 : la hauteur mesure 6 cm.")] }),
-},
-aire3: {
-predict: { q: "Façade : rectangle de 6 m sur 4 m, surmonté d'un toit triangulaire de hauteur 3 m. Aire ?", fig: maison(6, 4, 3), choices: ["24 m²", "33 m²", "42 m²"], good: 1, why: "On découpe : rectangle 6 · 4 = 24, triangle 6 · 3 ÷ 2 = 9. Total 24 + 9 = 33 m²." },
-defis: ["Façade carrée de 5 m de côté, toit triangulaire de hauteur 2 m. Aire (en m²) ?", "Cadre photo : extérieur 20 cm sur 15 cm, intérieur 16 cm sur 11 cm. Aire du cadre (en cm²) ?", "Terrain : un rectangle de 8 m sur 5 m et un triangle de base 3 m et de hauteur 5 m. Aire (en m²) ?"],
-play: hunt({ ask: true, label: "Aire",
-blank: (s) => [maison(5, 5, 2), cadre(), terrain()][s],
-show: (x, s) => [maison(5, 5, 2), cadre(), terrain()][s] + plain(["carré + triangle", "grand rectangle − petit rectangle", "rectangle + triangle"][s] + prop(x)),
-wins: [W(30, "25 + 5 · 2 ÷ 2 = 25 + 5 = 30 m²."), W(124, "20 · 15 − 16 · 11 = 300 − 176 = 124 cm²."), W(47.5, "8 · 5 + 3 · 5 ÷ 2 = 40 + 7,5 = 47,5 m².")] }),
-},
-
-
-relrep: {
-predict: { q: "Quel est le plus petit nombre ?", choices: ["−7", "−3"], good: 0, why: "Sur la droite graduée, −7 est plus à gauche que −3 : −7 < −3, même si 7 > 3." },
-defis: ["Quel nombre est repéré par le point A ?", "Il fait −8 °C le matin et 5 °C l'après-midi. De combien de degrés la température a-t-elle monté ?", "Range −2,5 ; 1 ; −3 ; −0,5 du plus petit au plus grand. Lequel est 2e ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [zl(-10, 5, 1, [0, 5], [[-6, "f-fill", "A"]]), zl(-10, 10, 1, [-10, -5, 0, 5, 10], [[-8, "f-fill", "matin"], [5, "f-fill", "après-midi"]]), zl(-4, 2, 0.5, [-4, -2, 0, 2])][s],
-show: (x, s) => [zl(-10, 5, 1, [0, 5], [[-6, "f-fill", "A"], [x, "f-dot", nb(x)]]), zl(-10, 10, 1, [-10, -5, 0, 5, 10], [[-8, "f-fill", ""], [5, "f-fill", ""]]), zl(-4, 2, 0.5, [-4, -2, 0, 2], [[-2.5, "f-fill", ""], [1, "f-fill", ""], [-3, "f-fill", ""], [-0.5, "f-fill", ""], [x, "f-dot", nb(x)]])][s]
-+ plain(["une graduation = 1 ; compte depuis 0", "de −8 à 0, puis de 0 à 5", "le plus à gauche est le plus petit"][s] + prop(x)),
-wins: [W(-6, "A est 6 graduations à gauche de 0 : −6."), W(13, "8 degrés jusqu'à 0, puis 5 : 8 + 5 = 13 °C."), W(-2.5, "−3 < −2,5 < −0,5 < 1 : le 2e est −2,5.")] }),
-},
-reladd: {
-predict: { q: "Il fait −3 °C. La température baisse de 5 °C. Il fait…", choices: ["−8 °C", "2 °C", "−2 °C"], good: 0, why: "On part de −3 et on recule encore de 5 : −3 − 5 = −8." },
-defis: ["Calcule (−6) + 9.", "Calcule (−4) + (−7).", "Calcule 4 − (−6)."],
-play: hunt({ ask: true, label: "Résultat",
-blank: (s) => line([-6, -4, 4][s], null),
-show: (x, s) => line([-6, -4, 4][s], x) + plain(["on part de −6 et on avance de 9", "on part de −4 et on recule de 7", "soustraire −6, c'est ajouter 6"][s] + prop(x)),
-wins: [W(3, "Signes contraires : 9 − 6 = 3, signe du plus éloigné de zéro (9) : +3."), W(-11, "Même signe : 4 + 7 = 11, on garde le signe − : −11."), W(10, "4 − (−6) = 4 + 6 = 10.")] }),
-},
-});
-
-
-const LEN = ["km", "hm", "dam", "m", "dm", "cm", "mm"];
-const MAS = ["t", "", "", "kg", "", "", "g"];
-
-function grid(a, b) { const u = 12; let g = ""; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) g += `<rect x="${100 + i * u}" y="${8 + j * u}" width="${u}" height="${u}" class="${i < a && j < b ? "f-fill" : "f-soft"}" stroke="var(--line)" stroke-width="0.5"/>`;
-return svg(320, 140, g + T(100 + (a * u) / 2, 6 + 10 * u + 14, "0,3", "middle", 11) + T(96, 8 + (b * u) / 2 + 4, "0,4", "end", 11) + T(230, 70, "côté 1", "start", 11), "carré d'aire 1"); }
-
-function rect4(full) { const k = 90, x0 = 40, y0 = 10, a = 2 * k, b = 0.3 * k, c = 1 * k, d = 0.4 * k; let g = `<rect x="${x0}" y="${y0}" width="${a}" height="${c}" class="f-fill2"/><rect x="${x0 + a}" y="${y0}" width="${b}" height="${c}" class="f-soft" stroke="var(--ink)"/><rect x="${x0}" y="${y0 + c}" width="${a}" height="${d}" class="f-soft" stroke="var(--ink)"/><rect x="${x0 + a}" y="${y0 + c}" width="${b}" height="${d}" class="f-fill2"/>`;
-g += T(x0 + a / 2, y0 + c + d + 14, "2", "middle", 11) + T(x0 + a + b / 2, y0 + c + d + 14, "0,3", "middle", 11) + T(x0 - 4, y0 + c / 2, "1", "end", 11) + T(x0 - 4, y0 + c + d / 2 + 4, "0,4", "end", 11);
-if (full) g += T(x0 + a / 2, y0 + c / 2 + 4, "2", "middle", 12) + T(x0 + a + b / 2, y0 + c / 2 + 4, "0,3", "middle", 10) + T(x0 + a / 2, y0 + c + d / 2 + 4, "0,8", "middle", 12) + T(x0 + a + b / 2 + 22, y0 + c + d / 2 + 4, "0,12", "start", 10);
-return svg(320, 160, g, "rectangle 2,3 sur 1,4 découpé"); }
-
-function sq10() { const u = 10; let g = ""; for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) g += `<rect x="${110 + i * u}" y="${6 + j * u}" width="${u}" height="${u}" class="${i || j ? "f-soft" : "f-fill"}" stroke="var(--line)" stroke-width="0.5"/>`;
-return svg(320, 128, g + `<rect x="110" y="6" width="100" height="100" fill="none" stroke="var(--ink)" stroke-width="2"/>` + T(160, 122, "1 dm = 10 cm", "middle", 11) + T(222, 14, "1 cm²", "start", 11, "f-txt f-accent"), "carré de 1 dm découpé en carrés de 1 cm"); }
-function plat() { return svg(320, 110, L(30, 95, 290, 95) + L(160, 95, 160 + 90 * Math.cos(65 * Math.PI / 180), 95 - 90 * Math.sin(65 * Math.PI / 180), "f-accent", 2.4) + T(205, 80, "65°", "middle", 12) + T(120, 80, "?", "middle", 13, "f-txt f-accent"), "angle plat partagé"); }
-function autour() { const O = [160, 65], r = 55, ray = (a) => L(O[0], O[1], O[0] + r * Math.cos(a * Math.PI / 180), O[1] - r * Math.sin(a * Math.PI / 180), "f-line", 2), lab = (a, s, c) => T(O[0] + 32 * Math.cos(a * Math.PI / 180), O[1] - 32 * Math.sin(a * Math.PI / 180) + 4, s, "middle", 11, c);
-return svg(320, 130, ray(0) + ray(140) + ray(235) + lab(70, "140°") + lab(187.5, "95°") + lab(297.5, "?", "f-txt f-accent"), "trois angles autour d'un point"); }
-function montre() { const O = [160, 66], r = 56; let g = `<circle cx="${O[0]}" cy="${O[1]}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="1.6"/>`;
-for (let k = 0; k < 12; k++) { const a = (k * 30 * Math.PI) / 180; g += L(O[0] + 48 * Math.sin(a), O[1] - 48 * Math.cos(a), O[0] + r * Math.sin(a), O[1] - r * Math.cos(a), "f-line", k % 3 ? 1 : 2.2); }
-return svg(320, 130, g + L(O[0], O[1], O[0], O[1] - 46, "f-line", 2.4) + L(O[0], O[1], O[0] + 34 * Math.sin(Math.PI * 2 / 3), O[1] - 34 * Math.cos(Math.PI * 2 / 3), "f-accent", 3.2) + `<circle cx="${O[0]}" cy="${O[1]}" r="3" class="f-dot"/>` + T(O[0], O[1] - 60 + 22, "12", "middle", 10) + T(O[0] + 40 * Math.sin(Math.PI * 2 / 3) - 8, O[1] - 40 * Math.cos(Math.PI * 2 / 3) + 2, "4", "middle", 10), "montre à 4 heures"); }
-function losange() { return svg(320, 130, P([[160, 8], [250, 65], [160, 122], [70, 65]]) + T(214, 30, "?", "start", 13, "f-txt f-accent") + T(160, 70, "périmètre 36 cm", "middle", 11), "losange"); }
-function para() { return svg(320, 120, P([[50, 105], [220, 105], [280, 20], [110, 20]]) + T(78, 98, "70°", "start", 12) + T(206, 98, "?", "end", 13, "f-txt f-accent"), "parallélogramme"); }
-function rectDiag() { return svg(320, 130, `<rect x="50" y="15" width="220" height="100" class="f-shape"/>` + L(50, 15, 270, 115, "f-line", 1.4) + L(270, 15, 50, 115, "f-accent", 2) + `<circle cx="160" cy="65" r="3" class="f-dot"/>` + T(42, 12, "A", "end") + T(278, 12, "B", "start") + T(278, 126, "C", "start") + T(42, 126, "D", "end") + T(160, 86, "O") + T(220, 104, "AC = 13 cm", "middle", 10), "rectangle et ses diagonales"); }
-function rect(lw, lh, sq) { const w = sq ? 100 : 200, hh = sq ? 100 : 90; return svg(320, 130, `<rect x="${160 - w / 2}" y="10" width="${w}" height="${hh}" class="f-shape"/>` + T(160, 10 + hh + 16, lw, "middle", 12, /\?/.test(lw) ? "f-txt f-accent" : "f-txt") + (lh ? T(160 + w / 2 + 6, 10 + hh / 2 + 4, lh, "start", 12) : "") + (sq ? T(160, 10 + hh / 2 + 4, "carré", "middle", 11) : ""), "rectangle"); }
-function jardinL() { const k = 20, X = (u) => 60 + u * k, Y = (v) => 10 + v * k;
-return svg(320, 145, P([[X(0), Y(0)], [X(6), Y(0)], [X(6), Y(3)], [X(10), Y(3)], [X(10), Y(6)], [X(0), Y(6)]]) + T(X(5), Y(6) + 16, "10 m") + T(X(0) - 6, Y(3) + 4, "6 m", "end") + T(X(8), Y(3) - 6, "4 m") + T(X(6) - 6, Y(1.5) + 4, "3 m", "end"), "jardin en L"); }
-function triH() { return svg(320, 120, P([[60, 100], [240, 100], [110, 15]]) + L(110, 15, 110, 100, "f-accent", 2) + `<rect x="110" y="92" width="8" height="8" fill="none" stroke="var(--margin)"/>` + T(150, 116, "9 cm") + T(104, 62, "6 cm", "end"), "triangle, base et hauteur"); }
-function triR() { return svg(320, 120, P([[80, 100], [260, 100], [80, 25]]) + `<rect x="80" y="92" width="8" height="8" fill="none" stroke="var(--ink)"/>` + T(170, 116, "12 cm") + T(74, 66, "5 cm", "end") + T(178, 56, "13 cm", "start"), "triangle rectangle"); }
-function paraH(b, h, c) { return svg(320, 120, P([[50, 100], [230, 100], [280, 20], [100, 20]]) + L(100, 20, 100, 100, "f-accent", 2) + `<rect x="100" y="92" width="8" height="8" fill="none" stroke="var(--margin)"/>` + T(140, 116, b) + T(94, 64, h, "end", 12, /\?/.test(h) ? "f-txt f-accent" : "f-txt") + (c ? T(264, 64, c, "start") : ""), "parallélogramme et sa hauteur"); }
-function losD() { return svg(320, 130, P([[160, 8], [260, 65], [160, 122], [60, 65]]) + L(60, 65, 260, 65, "f-accent", 1.6) + L(160, 8, 160, 122, "f-accent", 1.6) + `<rect x="60" y="8" width="200" height="114" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>` + T(205, 60, "10 cm", "middle", 11) + T(166, 100, "7 cm", "start", 11), "losange et ses diagonales"); }
-function maison(a, b, hh) { const k = 22, x0 = 160 - (a * k) / 2, yb = 10 + (b + hh) * k;
-return svg(320, yb + 22, P([[x0, yb], [x0 + a * k, yb], [x0 + a * k, yb - b * k], [x0, yb - b * k]], "f-fill2") + P([[x0, yb - b * k], [x0 + a * k, yb - b * k], [160, 10]]) + L(160, 10, 160, yb - b * k, "f-accent", 1.4) + T(160, yb + 16, a + " m") + T(x0 + a * k + 6, yb - (b * k) / 2, b + " m", "start") + T(166, yb - b * k - 6, hh + " m", "start", 11), "façade de maison"); }
-function cadre() { return svg(320, 140, `<rect x="60" y="10" width="200" height="110" class="f-fill2"/><rect x="80" y="25" width="160" height="80" class="f-soft" stroke="var(--ink)"/>` + T(160, 134, "20 cm (extérieur)") + T(266, 68, "15 cm", "start") + T(160, 70, "16 cm sur 11 cm", "middle", 11), "cadre photo"); }
-function terrain() { const k = 22; return svg(320, 140, `<rect x="60" y="10" width="${8 * k}" height="${5 * k}" class="f-shape"/>` + P([[60 + 8 * k, 10], [60 + 11 * k, 10 + 5 * k], [60 + 8 * k, 10 + 5 * k]], "f-fill2") + T(60 + 4 * k, 10 + 5 * k + 16, "8 m") + T(54, 10 + 2.5 * k + 4, "5 m", "end") + T(60 + 9.5 * k, 10 + 5 * k + 16, "3 m"), "terrain : rectangle et triangle"); }
-})();
-
-
-
-
-
-
-
-
-(function () {
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls === "grid" ? "f-line" : cls}" style="stroke-width:${w}${cls === "grid" ? ";stroke:var(--line)" : ""}"${dash ? ' stroke-dasharray="4 3"' : ""}/>`;
-const plain = (html) => `<div class="act-out">${html}</div>`;
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = null, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-box.innerHTML = fig + actAnswerHtml(o.label || "Ta réponse") + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
-const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/[\s']/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
-if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; }
-x = v; const s0 = step; draw();
-if (!check()) { const m = typeof o.miss === "function" ? o.miss(x, s0) : o.miss; $hint(box, m || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis le coup de pouce, puis recalcule.")); } };
-actAnswerBind(box, go);
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-6 ? msg : "");
-const tdS = "padding:4px 10px;border:1px solid var(--line);text-align:center";
-
-const table = (h1, h2, r1, r2) => `<div class="act-out" style="overflow-x:auto"><table style="margin:auto;border-collapse:collapse"><tr><th style="${tdS}">${h1}</th>${r1.map((c) => `<td style="${tdS}">${c}</td>`).join("")}</tr><tr><th style="${tdS}">${h2}</th>${r2.map((c) => `<td style="${tdS}">${c}</td>`).join("")}</tr></table></div>`;
-const q = (x) => (x === null || x === undefined ? '<b style="color:var(--margin)">?</b>' : `<b style="color:var(--margin)">${nb(x)}</b>`);
-
-
-
-const prism = (n, lab) => {
-const cx = 160, rx = 78, ry = 22, yb = 140, yt = 52, off = n % 2 ? 0 : Math.PI / n;
-const P = [...Array(n).keys()].map((k) => { const a = Math.PI / 2 + (2 * Math.PI * k) / n + off; return [cx + rx * Math.cos(a), ry * Math.sin(a)]; });
-const xs = P.map((p) => p[0]), xmin = Math.min(...xs), xmax = Math.max(...xs);
-const back = (p) => p[1] < -0.5 && p[0] > xmin + 0.5 && p[0] < xmax - 0.5;
-let g = `<polygon points="${P.map((p) => p[0] + "," + (yt + p[1])).join(" ")}" class="f-fill2"/>`;
-for (let k = 0; k < n; k++) {
-const p = P[k], r = P[(k + 1) % n], hid = (p[1] + r[1]) / 2 < -0.5;
-g += L(p[0], yb + p[1], r[0], yb + r[1], "f-line", 1.6, hid);
-g += L(p[0], yt + p[1], p[0], yb + p[1], "f-line", 1.6, back(p));
-}
-for (const p of P) g += `<circle cx="${p[0]}" cy="${yt + p[1]}" r="2.6" class="f-dot"/><circle cx="${p[0]}" cy="${yb + p[1]}" r="2.6" class="f-dot"/>`;
-return svg(320, 172, g + (lab ? T(160, 18, lab, "middle", 12) : ""), "prisme droit à base de " + n + " côtés");
-};
-
-const cuboid = (a, b, c, grid, labs) => {
-const u = Math.min(26, 230 / (a + b * 0.5), 120 / (c + b * 0.5)), dx = u * 0.5, dy = u * 0.5, x0 = 44, y0 = 20 + c * u + b * dy;
-const pt = (i, j, k) => [x0 + i * u + j * dx, y0 - k * u - j * dy];
-const poly = (ps, cls) => `<polygon points="${ps.map((p) => p.join(",")).join(" ")}" class="${cls}" stroke="var(--ink)" stroke-width="1.4"/>`;
-let g = poly([pt(0, 0, 0), pt(a, 0, 0), pt(a, 0, c), pt(0, 0, c)], "f-fill2") + poly([pt(0, 0, c), pt(a, 0, c), pt(a, b, c), pt(0, b, c)], "f-soft") + poly([pt(a, 0, 0), pt(a, b, 0), pt(a, b, c), pt(a, 0, c)], "f-shape");
-const seg = (p, r) => L(p[0], p[1], r[0], r[1], "f-line", 0.7);
-if (grid) {
-for (let i = 1; i < a; i++) g += seg(pt(i, 0, 0), pt(i, 0, c)) + seg(pt(i, 0, c), pt(i, b, c));
-for (let k = 1; k < c; k++) g += seg(pt(0, 0, k), pt(a, 0, k)) + seg(pt(a, 0, k), pt(a, b, k));
-for (let j = 1; j < b; j++) g += seg(pt(0, j, c), pt(a, j, c)) + seg(pt(a, j, 0), pt(a, j, c));
-}
-if (labs) { const [la, lb, lc] = labs, A = pt(a / 2, 0, 0), B = pt(a, b / 2, 0), C = pt(0, 0, c / 2);
-g += T(A[0], A[1] + 16, la) + T(B[0] + 8, B[1] + 8, lb, "start") + T(C[0] - 6, C[1] + 4, lc, "end"); }
-return svg(320, y0 + 26, g, "pavé droit " + a + " sur " + b + " sur " + c);
-};
-
-const cubeNet = (lab) => { const s = 42, x0 = 76, y0 = 6; let g = "";
-for (const [i, j] of [[0, 1], [1, 0], [1, 1], [1, 2], [1, 3], [2, 1]]) g += `<rect x="${x0 + j * s}" y="${y0 + i * s}" width="${s}" height="${s}" class="f-fill2" stroke="var(--ink)" stroke-width="1.4"/>`;
-g += T(x0 + 1.5 * s, y0 + s * 3 + 16, lab) ;
-return svg(320, y0 + 3 * s + 24, g, "patron d'un cube"); };
-
-const flow = (rows, opsL, opsR, hi = -1) => { let g = ""; const Y = [26, 76, 126];
-rows.forEach(([l, r], i) => { if (!l) return; g += `<rect x="52" y="${Y[i] - 16}" width="92" height="26" rx="5" class="f-soft"/><rect x="176" y="${Y[i] - 16}" width="92" height="26" rx="5" class="f-soft"/>` + T(98, Y[i] + 2, l, "middle", 13) + T(222, Y[i] + 2, r, "middle", 13, i === hi || r.includes("?") ? "f-txt f-accent" : "f-txt") + T(160, Y[i] + 2, "→", "middle", 13); });
-for (let i = 0; i < 2; i++) { if (opsL[i]) g += `<path d="M50,${Y[i] + 2} Q28,${(Y[i] + Y[i + 1]) / 2} 50,${Y[i + 1] - 6}" class="f-blue" fill="none" stroke-width="1.6"/>` + T(22, (Y[i] + Y[i + 1]) / 2 + 4, opsL[i], "middle", 12, "f-txt f-blue");
-if (opsR[i]) g += `<path d="M270,${Y[i] + 2} Q292,${(Y[i] + Y[i + 1]) / 2} 270,${Y[i + 1] - 6}" class="f-blue" fill="none" stroke-width="1.6"/>` + T(300, (Y[i] + Y[i + 1]) / 2 + 4, opsR[i], "middle", 12, "f-txt f-blue"); }
-return svg(320, rows[2][0] ? 146 : 96, g, "passage par l'unité"); };
-
-const change2 = (eur, chf, hi) => { const M = Math.max(eur || 0, chf || 0, 100) * 1.1, X = (v) => 46 + (v * 256) / M;
-let g = L(42, 44, 308, 44) + L(42, 104, 308, 104) + T(4, 48, "EUR", "start", 11, "f-txt f-blue") + T(4, 108, "CHF", "start", 11, "f-txt f-blue");
-g += L(X(0), 38, X(0), 50) + L(X(0), 98, X(0), 110) + T(X(0), 32, "0", "middle", 11) + T(X(0), 124, "0", "middle", 11);
-g += L(X(100), 44, X(95), 104, "f-line", 1, true) + `<circle cx="${X(100)}" cy="44" r="3.5" class="f-line"/><circle cx="${X(95)}" cy="104" r="3.5" class="f-line"/>` + T(X(100), 32, "100", "middle", 11) + T(X(95), 124, "95", "middle", 11);
-if (eur !== null && chf !== null) g += L(X(eur), 44, X(chf), 104, "f-accent", 1.6, true);
-if (eur !== null) g += `<circle cx="${X(eur)}" cy="44" r="5" class="f-dot"/>` + T(X(eur), 22, nb(eur), "middle", 13, hi === "e" ? "f-txt f-accent" : "f-txt");
-if (chf !== null) g += `<circle cx="${X(chf)}" cy="104" r="5" class="f-dot"/>` + T(X(chf), 140, nb(chf), "middle", 13, hi === "c" ? "f-txt f-accent" : "f-txt");
-else if (eur !== null) g += T(X(eur * 0.95), 140, "?", "middle", 14, "f-txt f-accent");
-if (eur === null && chf !== null) g += T(X(chf / 0.95), 22, "?", "middle", 14, "f-txt f-accent");
-return svg(320, 146, g, "double droite graduée euros et francs"); };
-const chg = (e, c, hi) => { const ok = (v) => v !== null && isFinite(v) && v > 0 && v < 2000; return change2(ok(e) ? e : null, ok(c) ? c : null, hi); };
-
-const rects = (w1, h1, w2, h2, labs, u) => { const x1 = 52, x2 = x1 + w1 * u + 56;
-let g = `<rect x="${x1}" y="${150 - h1 * u}" width="${w1 * u}" height="${h1 * u}" class="f-fill2" stroke="var(--ink)" stroke-width="1.4"/>` + T(x1 + (w1 * u) / 2, 166, labs[0]) + T(x1 - 4, 154 - (h1 * u) / 2, labs[1], "end");
-if (h2 > 0 && w2 * u < 200 && h2 * u < 146) g += `<rect x="${x2}" y="${150 - h2 * u}" width="${w2 * u}" height="${h2 * u}" class="f-shape"/>` + T(x2 - 4, 154 - (h2 * u) / 2, labs[3], "end", 12, "f-txt f-accent");
-else g += L(x2, 150, x2 + Math.min(w2 * u, 312 - x2), 150, "f-accent", 3) + (labs[3] ? T(x2 + 6, 120, labs[3], "start", 14, "f-txt f-accent") : "");
-g += T(x2 + Math.min(w2 * u, 312 - x2) / 2, 166, labs[2]);
-return svg(320, 172, g, "rectangle et son agrandissement"); };
-
-const tri = (k, labs) => { const pts = (s, x0) => { const a = 12 * s, b = 10 * s, c = 8 * s, xa = (a * a + c * c - b * b) / (2 * a), ya = Math.sqrt(Math.max(0, c * c - xa * xa)); return [[x0, 100], [x0 + a, 100], [x0 + xa, 100 - ya]]; };
-const draw = (P, cls, lb) => `<polygon points="${P.map((p) => p.join(",")).join(" ")}" class="${cls}"/>` + T((P[0][0] + P[1][0]) / 2, 116, lb[0]) + T((P[0][0] + P[2][0]) / 2 - 6, (P[0][1] + P[2][1]) / 2, lb[1], "end", 12, /\?/.test(lb[1]) ? "f-txt f-accent" : "f-txt") + T((P[1][0] + P[2][0]) / 2 + 6, (P[1][1] + P[2][1]) / 2, lb[2], "start");
-let g = draw(pts(8.5, 20), "f-fill2", ["12 cm", "8 cm", "10 cm"]);
-if (k > 0 && k < 1.15) g += draw(pts(8.5 * k, 190), "f-shape", labs);
-else g += L(190, 100, 190 + 9 * 8.5, 100, "f-accent", 3) + T(190 + 4.5 * 8.5, 116, "9 cm") + T(190 + 3 * 8.5, 76, "?", "middle", 14, "f-txt f-accent");
-return svg(320, 124, g, "triangle et sa réduction"); };
-
-const bars = (xs, ys, yl, xl, hi) => { const M = Math.max(...ys), H = 110, bw = Math.min(46, 220 / xs.length), x0 = 60; let g = L(x0, 130, 310, 130) + L(x0, 130, x0, 10);
-for (let v = 0; v <= M; v += M > 12 ? 5 : 1) g += L(x0 - 4, 130 - (v * H) / M, x0, 130 - (v * H) / M, "f-line", 1) + T(x0 - 7, 134 - (v * H) / M, v, "end", 10);
-xs.forEach((x, i) => { const xc = x0 + 20 + i * (bw + 14); g += `<rect x="${xc}" y="${130 - (ys[i] * H) / M}" width="${bw}" height="${(ys[i] * H) / M}" class="${hi === i ? "f-fill" : "f-fill2"}"/>` + T(xc + bw / 2, 146, x, "middle", 11); });
-return svg(320, 176, g + T(x0, 6 + 2, yl, "start", 10, "f-txt f-blue") + T(310, 166, xl, "end", 10, "f-txt f-blue"), "diagramme en colonnes"); };
-
-const pie = (a, lab) => { const r = 62, cx = 160, cy = 76; let g = `<circle cx="${cx}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="1.4"/>`;
-if (a > 0 && a < 360) { const t = ((a - 90) * Math.PI) / 180, x = cx + r * Math.cos(t), y = cy + r * Math.sin(t); g += `<path d="M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 ${a > 180 ? 1 : 0} 1 ${x.toFixed(1)},${y.toFixed(1)} Z" class="f-fill"/>`; }
-return svg(320, 156, g + T(cx, 152, lab, "middle", 12), "diagramme circulaire"); };
-
-Object.assign(ACTIVE, {
-
-solides: {
-
-retiens: { regle: "Prisme droit de base à \\(n\\) côtés : \\(n + 2\\) faces (dont les 2 bases), \\(2n\\) sommets, \\(3n\\) arêtes.", exemple: ["Prisme à base triangulaire : 5 faces, 6 sommets, 9 arêtes", "Base à 5 côtés : 10 sommets ; 30 arêtes : base à 10 côtés"] },
-predict: { q: "Une tente a la forme d'un prisme couché, à base triangulaire. Combien de faces a ce solide ?", choices: ["3", "5", "6"], good: 1,
-why: "3 faces rectangulaires (les deux pans du toit et le sol), plus les 2 bases triangulaires (l'avant et l'arrière) : 5 faces. On oublie souvent les bases." },
-defis: ["Ce prisme droit a une base à 5 côtés (un pentagone). Combien a-t-il de sommets ?", "Ce prisme droit a une base à 6 côtés (un hexagone). Combien a-t-il d'arêtes ?", "Un prisme droit a 30 arêtes. Combien de côtés a sa base ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => (s < 2 ? prism(s ? 6 : 5) : plain("Un prisme droit, des arêtes de trois sortes : celles de la base du bas, celles de la base du haut, et les arêtes verticales.")),
-show: (x, s) => (s < 2 ? prism(s ? 6 : 5) + plain("tu proposes <b>" + nb(x) + "</b>") : (Number.isInteger(x) && x >= 3 && x <= 12 ? prism(x, "base à " + x + " côtés : " + 3 * x + " arêtes") : "") + plain("base à " + nb(x) + " côtés → " + nb(x) + " + " + nb(x) + " + " + nb(x) + " = <b>" + nb(3 * x) + "</b> arêtes (il en faut 30)")),
-miss: (x, s) => (s === 0 && x === 5 ? "5, c'est la base du haut : compte aussi les sommets du bas." : s === 1 && x === 12 ? "Tu as compté les deux bases : il manque les arêtes verticales." : s === 2 && x === 15 ? "Avec 15 côtés, la base du haut aurait déjà 15 arêtes, celle du bas 15 aussi…" : ""),
-wins: [W(10, "5 sommets en haut, 5 en bas : 10 sommets (2 · 5)."), W(18, "6 arêtes en haut, 6 en bas, 6 verticales : 18 arêtes (3 · 6)."), W(10, "30 = 3 · 10 : la base a 10 côtés (10 en haut, 10 en bas, 10 verticales).")] }),
-},
-volpave: {
-
-retiens: { regle: "Pavé : \\(V = a \\cdot b \\cdot c\\) (le nombre de cubes-unités). Cube : \\(V = a^3\\), aire totale \\(6a^2\\) (6 faces carrées).", exemple: ["Pavé 8 × 5 × 3 cm : \\(V = 120\\ \\text{cm}^3\\)", "Cube d'arête 5 cm : aire \\(6 \\cdot 25 = 150\\ \\text{cm}^2\\)"] },
-predict: { q: "Combien de petits cubes de 1 cm d'arête faut-il pour construire un cube de 2 cm d'arête ?", choices: ["4", "6", "8"], good: 2,
-why: "Deux étages de 2 · 2 = 4 cubes : 2 · 2 · 2 = 8. Le cube a 6 faces, mais il est fait de 8 petits cubes." },
-defis: ["Combien de cubes-unités forment ce pavé ?", "Un pavé mesure 8 cm × 5 cm × 3 cm. Quel est son volume (en cm³) ?", "Un cube a des arêtes de 5 cm. Quelle est l'aire totale de ses 6 faces (en cm²) ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [cuboid(4, 3, 2, true), cuboid(8, 5, 3, false, ["8 cm", "5 cm", "3 cm"]), cubeNet("chaque arête : 5 cm")][s],
-show: (x, s) => [cuboid(4, 3, 2, true) + plain("un étage : 4 · 3 cubes ; il y a 2 étages · tu proposes <b>" + nb(x) + "</b>"), cuboid(8, 5, 3, true, ["8 cm", "5 cm", "3 cm"]) + plain("tu proposes <b>" + nb(x) + " cm³</b>"), cubeNet("chaque arête : 5 cm") + plain("6 faces carrées · tu proposes <b>" + nb(x) + " cm²</b>")][s],
-miss: (x, s) => (s === 1 && x === 16 ? "8 + 5 + 3 : on n'additionne pas, on compte des cubes : longueur · largeur · hauteur." : s === 2 && x === 125 ? "125 cm³, c'est le volume. Ici on veut l'aire : la surface des 6 faces." : s === 2 && x === 25 ? "25 cm², c'est une seule face. Combien de faces ?" : ""),
-wins: [W(24, "4 · 3 = 12 cubes par étage, 2 étages : 24 cubes, donc 24 cm³ si les cubes ont 1 cm d'arête."), W(120, "8 · 5 · 3 = 120 cm³ : 40 cubes par étage, 3 étages."), W(150, "Une face : 5 · 5 = 25 cm² ; 6 faces : 150 cm². Une aire se mesure en cm², un volume en cm³.")] }),
-},
-
-
-fracrep: {
-
-retiens: { regle: "Même dénominateur : la plus grande a le plus grand numérateur. Dénominateurs différents : on amplifie pour avoir le même dénominateur.", exemple: ["\\(\\frac{2}{3} = \\frac{4}{6}\\)", "\\(\\frac{3}{4} = \\frac{9}{12} < \\frac{10}{12} = \\frac{5}{6}\\)"] },
-predict: { q: "Quelle fraction est la plus grande : 1/3 ou 1/4 ?", choices: ["1/3", "1/4", "elles sont égales"], good: 0,
-why: "Partager en 3 donne de plus grosses parts que partager en 4 : 1/3 > 1/4, même si 4 est plus grand que 3." },
-defis: ["Place \\(\\frac{7}{4}\\) sur la droite graduée.", "La droite est maintenant graduée en sixièmes. Place \\(\\frac{2}{3}\\).", "En douzièmes, place la plus grande des deux fractions \\(\\frac{3}{4}\\) et \\(\\frac{5}{6}\\)."],
-play(box, onWin) {
-const D = [4, 6, 12];
-let step = 0, k = 1;
-const draw = () => {
-const d = D[Math.min(step, 2)], X = (v) => 20 + (v * 280) / 2;
-let g = L(14, 50, 306, 50);
-for (let i = 0; i <= 2 * d; i++) { const big = i % d === 0; g += L(X(i / d), big ? 40 : 45, X(i / d), big ? 60 : 55, "f-line", big ? 1.8 : 1); if (big) g += T(X(i / d), 78, i / d, "middle", 13); }
-g += `<circle cx="${X(k / d)}" cy="50" r="7" class="f-dot"/>` + T(X(k / d), 26, k + "/" + d, "middle", 13, "f-txt f-accent");
-const ent = k % d === 0 ? " = " + k / d : "", enc = k % d ? " · entre " + Math.floor(k / d) + " et " + (Math.floor(k / d) + 1) : "";
-box.innerHTML = svg(320, 88, g, "droite graduée de 0 à 2 en " + d + "es") + `<label class="dyn-ctl"><input type="range" min="0" max="${2 * d}" step="1" value="${k}" aria-label="déplacer le point"><span class="small muted">Fais glisser le point sur la droite.</span></label>
-            <div class="act-out">Le point est sur <b>${k}/${d}</b>${ent}${enc}</div>`;
-const inp = box.querySelector("input");
-inp.oninput = () => { k = +inp.value; draw(); box.querySelector("input").focus(); check(); };
-};
-const check = () => {
-if (step === 0 && k === 7) { onWin(0, "7/4 = 4/4 + 3/4 = 1 + 3/4 : entre 1 et 2."); step = 1; k = 1; draw(); }
-else if (step === 1 && k === 4) { onWin(1, "2/3 = 4/6 : on a coupé chaque tiers en 2. Même point, autre écriture."); step = 2; k = 1; draw(); }
-else if (step === 2 && k === 10) { onWin(2, "5/6 = 10/12 et 3/4 = 9/12 : avec le même dénominateur, on compare les numérateurs. 5/6 > 3/4."); step = 3; }
-else if (step === 2 && k === 9) $hint(box, "9/12 = 3/4. Et 5/6, c'est combien de douzièmes ?");
-else if (step === 0 && k === 4) $hint(box, "4/4, c'est 1. Il faut 7 quarts.");
-};
-draw();
-},
-},
-fracsimp: {
-
-retiens: { exemple: ["\\(\\frac{3}{4} = \\frac{9}{12}\\) (amplifiée par 3)", "\\(\\frac{12}{18} = \\frac{2}{3}\\) (simplifiée par 6)"], piege: "\\(\\frac{12}{18} = \\frac{6}{9}\\) est simplifiée, mais pas encore irréductible." },
-predict: { q: "Compare 2/3 et 4/6.", choices: ["2/3 est plus grand", "elles sont égales", "4/6 est plus grand"], good: 1,
-fig: svg(320, 64, (() => { let g = ""; for (const [a, b, y] of [[2, 3, 6], [4, 6, 36]]) for (let i = 0; i < b; i++) g += `<rect x="${20 + (i * 280) / b}" y="${y}" width="${280 / b}" height="22" class="${i < a ? "f-fill" : "f-soft"}" style="stroke:var(--ink);stroke-width:1.2"/>`; return g; })(), "barres 2 sur 3 et 4 sur 6"),
-why: "Si on coupe chaque tiers en 2, on obtient des sixièmes : 2 tiers = 4 sixièmes. Même quantité, autre écriture." },
-defis: ["Découpe les parts pour écrire \\(\\frac{3}{4}\\) avec le dénominateur 12.", "Regroupe les parts pour rendre \\(\\frac{12}{18}\\) irréductible.", "Passe de \\(\\frac{6}{8}\\) à \\(\\frac{9}{12}\\)."],
-play(box, onWin) {
-const S = [[3, 4], [12, 18], [6, 8]];
-let step = 0, a = 3, b = 4, hist = ["3/4"];
-const reset = () => { [a, b] = S[Math.min(step, 2)]; hist = [a + "/" + b]; };
-const draw = (msg) => {
-let g = "";
-for (let i = 0; i < b; i++) g += `<rect x="${20 + (i * 280) / b}" y="8" width="${280 / b}" height="34" class="${i < a ? "f-fill" : "f-soft"}" style="stroke:var(--ink);stroke-width:${b > 24 ? 0.6 : 1.2}"/>`;
-box.innerHTML = svg(320, 50, g, a + " parts coloriées sur " + b) + `<div class="act-out" style="text-align:center"><b>${hist.join(" = ")}</b></div>
-            <div class="small muted">Découpe chaque part en</div><div class="seg">${[2, 3, 4, 5].map((k) => `<button type="button" data-cut="${k}"${b * k > 48 ? " disabled" : ""}>${k}</button>`).join("")}</div>
-            <div class="small muted">Regroupe les parts par</div><div class="seg">${[2, 3, 5].map((k) => `<button type="button" data-grp="${k}">${k}</button>`).join("")}</div>
-            <button type="button" class="btn-ghost small" data-reset>Recommencer</button>`;
-box.querySelectorAll("[data-cut]").forEach((el) => (el.onclick = () => { const k = +el.dataset.cut; a *= k; b *= k; hist.push(a + "/" + b); draw(); check(); }));
-box.querySelectorAll("[data-grp]").forEach((el) => (el.onclick = () => { const k = +el.dataset.grp;
-if (a % k || b % k) { draw(); $hint(box, "Impossible : il faut pouvoir regrouper les " + a + " parts coloriées ET les " + b + " parts en paquets de " + k + "."); return; }
-a /= k; b /= k; hist.push(a + "/" + b); draw(); check(); }));
-box.querySelector("[data-reset]").onclick = () => { reset(); draw(); };
-if (msg) $hint(box, msg);
-};
-const check = () => {
-if (step === 0) { if (a === 9 && b === 12) { onWin(0, "3/4 = 9/12 : on a multiplié le numérateur ET le dénominateur par 3 (amplifier)."); step = 1; reset(); draw(); } else if (12 % b) draw(b + " ne divise pas 12 : en découpant encore, tu n'arriveras jamais à 12 parts. Recommence."); }
-else if (step === 1) { if (gcd(a, b) === 1) { onWin(1, "12/18 = 2/3 : on a divisé par 2 puis par 3, donc par 6 (le PGDC de 12 et 18). On ne peut plus simplifier."); step = 2; reset(); draw(); } else if (b < 18) draw(a + "/" + b + " est simplifiée, mais on peut encore regrouper."); }
-else if (step === 2 && a === 9 && b === 12) { onWin(2, "6/8 = 3/4 = 9/12 : on simplifie par 2, puis on amplifie par 3. Les trois fractions sont égales."); step = 3; }
-};
-draw();
-},
-},
-fracper: {
-
-retiens: { exemple: ["\\(\\frac{8}{3} = 2{,}666\\ldots\\)", "\\(1{,}222\\ldots = 1 + \\frac{2}{9} = \\frac{11}{9}\\)"] },
-garde: [0, 2],
-predict: { q: "Combien vaut 1 ÷ 3 ?", choices: ["0,3", "0,33", "0,333… (des 3 sans fin)"], good: 2,
-why: "En posant 1 ÷ 3, le reste 1 revient à chaque étape : le chiffre 3 se répète sans fin. 0,33 = 33/100 est un peu plus petit que 1/3." },
-defis: ["Calcule 8 ÷ 3. Quel chiffre se répète sans fin après la virgule ?", "Calcule 5 ÷ 11. Quel groupe de deux chiffres se répète ? (écris-le comme un nombre)", "On sait que \\(0{,}111\\ldots = \\frac{1}{9}\\). Écris \\(1{,}222\\ldots\\) comme une fraction de dénominateur 9 : quel est son numérateur ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["8 ÷ 3 = 2, reste 2. On ajoute un 0 : 20 ÷ 3 = ? reste ? Le même reste revient-il ?", "5 ÷ 11 = 0, reste 5. 50 ÷ 11 = 4, reste 6. Puis 60 ÷ 11 = ? reste ? … jusqu'à retrouver le reste 5.", "1,222… = 1 + 0,222… ; et 0,222… = 2 · 0,111… = 2/9. Combien de neuvièmes dans 1 ?"][s]),
-
-miss: (x, s) => ([0, 2][s] === 2 && x === 12 ? "1,222… n'est pas 12/9 : 12/9 = 1,333…" : [0, 2][s] === 2 && x === 2 ? "2/9 = 0,222… : il manque l'unité, 1 = 9/9." : ""),
-wins: [W(6, "8 ÷ 3 = 2,666… : le reste 2 revient sans cesse, le 6 se répète."), W(45, "5 ÷ 11 = 0,454545… : les restes 5 et 6 alternent, la période est 45."), W(11, "1,222… = 9/9 + 2/9 = 11/9.")] }),
-},
-
-
-proptab: {
-predict: { q: "Un taxi coûte 6 CHF au départ, puis 2 CHF par km. Le prix est-il proportionnel au nombre de km ?", choices: ["Oui", "Non"], good: 1,
-why: "1 km coûte 6 + 2 = 8 CHF ; 2 km coûtent 6 + 4 = 10 CHF, pas le double (16 CHF). Il n'y a pas un nombre fixe par lequel multiplier : ce n'est pas proportionnel." },
-defis: ["Le tableau est proportionnel. Par quel nombre multiplie-t-on la 1re ligne pour obtenir la 2e ?", "Une piste mesure 0,4 km : complète le tableau.", "Sans chercher le coefficient : 6 cahiers coûtent 15 CHF et 4 cahiers 10 CHF. Combien coûtent 10 cahiers ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [table("Masse (kg)", "Prix (CHF)", [4, 6, 10], [14, 21, 35]) + plain("4 · " + q() + " = 14"), table("Tours", "Distance (km)", [1, 5, 8], ["0,4", 2, q()]), table("Cahiers", "Prix (CHF)", [6, 4, 10], [15, 10, q()])][s],
-show: (x, s) => [table("Masse (kg)", "Prix (CHF)", [4, 6, 10], [14, 21, 35]) + plain("4 · " + q(x) + " = " + nb(4 * x) + " ; 6 · " + q(x) + " = " + nb(6 * x)), table("Tours", "Distance (km)", [1, 5, 8], ["0,4", 2, q(x)]) + plain("1 tour → 0,4 km"), table("Cahiers", "Prix (CHF)", [6, 4, 10], [15, 10, q(x)]) + plain("Regarde la 1re ligne : 6 + 4 = 10.")][s],
-miss: (x, s) => (s === 0 && x === 10 ? "14 − 4 = 10 est une différence. On cherche un facteur : 14 ÷ 4." : s === 1 && x === 5 ? "On n'ajoute pas 3 : on multiplie par 0,4." : ""),
-wins: [W(3.5, "14 ÷ 4 = 3,5 ; vérifie : 6 · 3,5 = 21 et 10 · 3,5 = 35. Le coefficient est 3,5."), W(3.2, "8 · 0,4 = 3,2 km (et 5 · 0,4 = 2 km)."), W(25, "6 + 4 = 10 cahiers, donc 15 + 10 = 25 CHF : dans un tableau proportionnel, on peut additionner des colonnes.")] }),
-},
-prop: {
-
-retiens: { piege: "Deux croissants de plus ne coûtent pas 2 CHF de plus : passe par le prix d'un croissant." },
-predict: { q: "4 croissants coûtent 6 CHF. Combien coûtent 6 croissants ?", choices: ["8 CHF", "9 CHF", "12 CHF"], good: 1,
-why: "1 croissant coûte 6 ÷ 4 = 1,50 CHF, donc 6 croissants : 6 · 1,50 = 9 CHF. Deux croissants de plus ne coûtent pas 2 CHF de plus." },
-defis: ["5 m de tissu coûtent 42 CHF. Combien coûte 1 m ?", "Combien coûtent 8 m de ce tissu ?", "Une voiture consomme 6,3 L d'essence pour 90 km. Combien pour 250 km ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [flow([["5 m", "42 CHF"], ["1 m", "? CHF"], ["", ""]], ["÷ 5", ""], ["÷ 5", ""]), flow([["5 m", "42 CHF"], ["1 m", "8,4 CHF"], ["8 m", "? CHF"]], ["÷ 5", "· 8"], ["÷ 5", "· 8"]), flow([["90 km", "6,3 L"], ["10 km", "…"], ["250 km", "? L"]], ["÷ 9", "· 25"], ["÷ 9", "· 25"])][s],
-show: (x, s) => [flow([["5 m", "42 CHF"], ["1 m", nb(x) + " CHF"], ["", ""]], ["÷ 5", ""], ["÷ 5", ""], 1) + plain("vérifie : 5 · " + nb(x) + " = " + nb(5 * x) + " (il faut 42)"), flow([["5 m", "42 CHF"], ["1 m", "8,4 CHF"], ["8 m", nb(x) + " CHF"]], ["÷ 5", "· 8"], ["÷ 5", "· 8"], 2), flow([["90 km", "6,3 L"], ["10 km", "…"], ["250 km", nb(x) + " L"]], ["÷ 9", "· 25"], ["÷ 9", "· 25"], 2) + plain("pour 10 km : 6,3 ÷ 9 = ?")][s],
-miss: (x, s) => (s === 1 && x === 45 ? "On n'ajoute pas 3 m → 3 CHF : 8 m, c'est 8 fois 1 m." : s === 2 && Math.abs(x - 166.3) < 1e-6 ? "On n'ajoute pas 160 : on passe par 10 km, puis on multiplie." : ""),
-wins: [W(8.4, "42 ÷ 5 = 8,40 CHF le mètre : on passe par l'unité."), W(67.2, "8 · 8,40 = 67,20 CHF."), W(17.5, "6,3 ÷ 9 = 0,7 L pour 10 km, puis 0,7 · 25 = 17,5 L. On peut passer par 10 km au lieu de 1 km.")] }),
-},
-change: {
-predict: { q: "Ce jour-là, 1 EUR vaut 0,95 CHF. Tu changes 100 EUR. Tu reçois…", choices: ["plus de 100 CHF", "moins de 100 CHF", "exactement 100 CHF"], good: 1,
-why: "Chaque euro vaut 0,95 CHF, un peu moins qu'un franc : 100 EUR = 100 · 0,95 = 95 CHF." },
-defis: ["Avec 1 EUR = 0,95 CHF : combien de francs reçois-tu pour 60 EUR ?", "Combien d'euros reçois-tu pour 76 CHF ?", "Un vélo coûte 420 EUR en France et 410 CHF en Suisse. Combien coûte le vélo français en francs ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [chg(60, null), chg(null, 76), chg(420, null)][s],
-show: (x, s) => [chg(60, x, "c") + plain("60 EUR → " + nb(x) + " CHF"), chg(x, 76, "e") + plain(nb(x) + " EUR → 76 CHF ; vérifie : " + nb(x) + " · 0,95 = " + nb(x * 0.95)), chg(420, x, "c") + plain("420 EUR → " + nb(x) + " CHF")][s],
-miss: (x, s) => (s === 0 && Math.abs(x - 60 / 0.95) < 0.01 ? "Tu as divisé : des euros vers les francs, on multiplie par 0,95." : s === 1 && Math.abs(x - 72.2) < 1e-6 ? "Tu as multiplié : des francs vers les euros, on divise par 0,95." : s === 2 && Math.abs(x - 420 / 0.95) < 0.01 ? "Des euros vers les francs : on multiplie par 0,95." : ""),
-wins: [W(57, "60 · 0,95 = 57 CHF : moins de francs que d'euros, car l'euro vaut moins d'un franc."), W(80, "76 ÷ 0,95 = 80 EUR ; vérifie : 80 · 0,95 = 76."), W(399, "420 · 0,95 = 399 CHF : 11 CHF de moins qu'en Suisse (410 CHF).")] }),
-},
-agrand: {
-predict: { q: "On agrandit un rectangle de 4 cm sur 2 cm. Sa longueur passe de 4 cm à 6 cm. Sa largeur devient…", choices: ["4 cm", "3 cm", "2,5 cm"], good: 1,
-why: "La longueur est multipliée par 6 ÷ 4 = 1,5 ; la largeur aussi : 2 · 1,5 = 3 cm. Ajouter 2 cm partout (largeur 4 cm) déformerait le rectangle." },
-defis: ["Une photo de 10 cm sur 15 cm est agrandie : le côté de 10 cm devient 25 cm. Quel est le facteur d'agrandissement ?", "Avec ce facteur, que devient le côté de 15 cm ?", "Un triangle de côtés 12 cm, 10 cm et 8 cm est réduit : le côté de 12 cm devient 9 cm. Que devient le côté de 8 cm ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [rects(10, 15, 25, 0, ["10 cm", "15 cm", "25 cm", ""], 3.8), rects(10, 15, 25, 0, ["10 cm", "15 cm", "25 cm", "?"], 3.8), tri(0, [])][s],
-show: (x, s) => [rects(10, 15, 10 * x, 15 * x, ["10 cm", "15 cm", nb(10 * x) + " cm", ""], 3.8) + plain("10 · " + nb(x) + " = " + nb(10 * x) + " cm (il faut 25 cm)"), rects(10, 15, 25, x, ["10 cm", "15 cm", "25 cm", nb(x) + " cm"], 3.8) + plain("la photo est-elle déformée ?"), tri(x / 8, ["9 cm", nb(x) + " cm", ""]) + plain("12 cm → 9 cm : facteur 9 ÷ 12 = ?")][s],
-miss: (x, s) => (s === 0 && x === 15 ? "25 − 10 = 15 est une différence : un agrandissement multiplie." : s === 1 && x === 30 ? "On n'ajoute pas 15 cm : on multiplie par le facteur." : s === 2 && x === 5 ? "On n'enlève pas 3 cm : on multiplie par le facteur 9 ÷ 12." : ""),
-wins: [W(2.5, "25 ÷ 10 = 2,5 : plus grand que 1, c'est un agrandissement."), W(37.5, "15 · 2,5 = 37,5 cm : la photo garde sa forme."), W(6, "Facteur 9 ÷ 12 = 0,75 (plus petit que 1 : réduction) ; 8 · 0,75 = 6 cm.")] }),
-},
-
-
-symetries: {
-predict: { q: "Par la symétrie d'axe Oy (l'axe vertical), le point A(4 ; 1) a pour image…", choices: ["(−4 ; 1)", "(4 ; −1)", "(−4 ; −1)"], good: 0,
-why: "L'axe vertical joue le rôle d'un miroir : le point passe de l'autre côté, à la même distance (4 carreaux) et à la même hauteur (1). Seule l'abscisse change de signe." },
-defis: ["Touche l'image de B(−2 ; 3) par la symétrie d'axe Ox (l'axe horizontal).", "Touche l'image de C(3 ; 2) par la symétrie de centre O.", "Touche l'image de D(−1 ; −2) par la translation « 4 à droite, 3 en haut »."],
-play(box, onWin) {
-const Pts = [[-2, 3, "B"], [3, 2, "C"], [-1, -2, "D"]], Img = [[-2, -3], [-3, -2], [3, 1]];
-const Hint = ["Le miroir est l'axe horizontal : même abscisse, et la même distance à l'axe, de l'autre côté.", "O est le milieu du segment entre le point et son image : même distance à O, à l'opposé.", "Compte 4 carreaux vers la droite, puis 3 vers le haut."];
-let step = 0, tap = null; const done = [];
-const draw = () => {
-const s = Math.min(step, 2), u = 25, X = (v) => 160 + v * u, Y = (v) => 150 - v * u;
-let g = "";
-for (let v = -5; v <= 5; v++) g += L(X(v), Y(-5), X(v), Y(5), "grid", 1) + L(X(-5), Y(v), X(5), Y(v), "grid", 1);
-g += L(X(-5.6), Y(0), X(5.6), Y(0), s === 0 && step < 3 ? "f-accent" : "f-line", s === 0 && step < 3 ? 2.6 : 1.4) + L(X(0), Y(5.6), X(0), Y(-5.6), "f-line", 1.4) + T(X(5.6), Y(0) - 6, "x", "end", 11) + T(X(0) + 6, Y(5.6) + 4, "y", "start", 11) + T(X(0) - 5, Y(0) + 14, "O", "end", 11);
-if (s === 1 && step < 3) g += `<circle cx="${X(0)}" cy="${Y(0)}" r="5" class="f-dot"/>`;
-if (s === 2 && step < 3) { const [a, b] = Pts[2]; g += `<path d="M${X(a)},${Y(b)} L${X(a + 4)},${Y(b)} L${X(a + 4)},${Y(b + 3)}" class="f-blue" fill="none" stroke-width="1.4" stroke-dasharray="4 3"/>`; }
-for (const [P, Q] of done) g += L(X(P[0]), Y(P[1]), X(Q[0]), Y(Q[1]), "f-line", 1, true) + `<circle cx="${X(P[0])}" cy="${Y(P[1])}" r="4" class="f-fill2"/><circle cx="${X(Q[0])}" cy="${Y(Q[1])}" r="4" class="f-fill2"/>` + T(X(Q[0]) + 6, Y(Q[1]) - 6, P[2] + "'", "start", 11);
-if (step < 3) { const [a, b, n] = Pts[s]; g += `<circle cx="${X(a)}" cy="${Y(b)}" r="6" class="f-fill"/>` + T(X(a) + 8, Y(b) - 8, n + "(" + String(a).replace("-", "−") + " ; " + String(b).replace("-", "−") + ")", "start", 12, "f-txt f-blue"); }
-if (tap) g += `<circle cx="${X(tap[0])}" cy="${Y(tap[1])}" r="6" class="f-dot"/>`;
-for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) g += `<circle class="act-pt" data-x="${a}" data-y="${b}" cx="${X(a)}" cy="${Y(b)}" r="11" fill="transparent" style="cursor:pointer"/>`;
-box.innerHTML = svg(320, 300, g, "quadrillage, repère de −5 à 5") + `<div class="act-out">${tap ? "Tu as touché (" + String(tap[0]).replace("-", "−") + " ; " + String(tap[1]).replace("-", "−") + ")" : "Touche un nœud du quadrillage."}</div>`;
-box.querySelectorAll(".act-pt").forEach((el) => (el.onclick = () => { tap = [+el.dataset.x, +el.dataset.y]; check(); }));
-};
-const check = () => {
-if (step > 2) return;
-const [a, b] = Img[step];
-if (tap[0] === a && tap[1] === b) {
-const P = Pts[step]; done.push([P, Img[step]]); tap = null;
-const m = ["B(−2 ; 3) → B'(−2 ; −3) : l'abscisse reste, l'ordonnée change de signe.", "C(3 ; 2) → C'(−3 ; −2) : les deux coordonnées changent de signe.", "D(−1 ; −2) → D'(3 ; 1) : on ajoute 4 à l'abscisse et 3 à l'ordonnée."][step];
-step++; draw(); onWin(step - 1, m);
-} else { draw(); $hint(box, Hint[step]); }
-};
-draw();
-},
-},
-
-
-diagr: {
-predict: { q: "Trois notes : 6 ; 6 ; 3. Quelle est la moyenne ?", choices: ["4,5", "5", "6"], good: 1,
-why: "(6 + 6 + 3) ÷ 3 = 15 ÷ 3 = 5. Le 6 compte deux fois : ce n'est pas (6 + 3) ÷ 2 = 4,5." },
-defis: ["Points marqués par une joueuse de basket en 4 matchs : calcule sa moyenne par match.", "Notes d'un test : 3 élèves ont 4, 5 élèves ont 5 et 2 élèves ont 6. Quelle est la moyenne de la classe ?", "Sur 24 élèves, 9 viennent à vélo. Quel angle (en degrés) mesure le secteur « vélo » du diagramme circulaire ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", ""), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note"), pie(0, "24 élèves : secteur « vélo » ?")][s],
-show: (x, s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", "") + plain("tu proposes <b>" + nb(x) + "</b> · total des points ÷ nombre de matchs"), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note") + plain("tu proposes <b>" + nb(x) + "</b> · somme de toutes les notes ÷ nombre d'élèves"), pie(x, "secteur de " + nb(x) + "° · le cercle entier : 360°")][s],
-miss: (x, s) => (s === 1 && x === 5 ? "(4 + 5 + 6) ÷ 3 = 5 oublie les effectifs : 3 notes de 4, 5 notes de 5, 2 notes de 6." : s === 1 && Math.abs(x - 49 / 3) < 0.01 ? "On divise par le nombre d'élèves (10), pas par le nombre de notes différentes (3)." : s === 2 && x === 9 ? "9 élèves sur 24 : quelle part des 360° ?" : ""),
-wins: [W(15, "12 + 18 + 9 + 21 = 60 points ; 60 ÷ 4 = 15 points par match."), W(4.9, "3 · 4 + 5 · 5 + 2 · 6 = 49 ; 49 ÷ 10 élèves = 4,9."), W(135, "9/24 de 360° : 360 ÷ 24 = 15° par élève, 9 · 15 = 135°.")] }),
-},
-});
-})();
-
-
-
-
-
-
-
-
-(function () {
-
-
-const nb = (v) => { const s = String(+(+v).toFixed(4)); const [i, d] = s.replace("-", "").split("."); return (v < 0 ? "−" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (d ? "," + d : ""); };
-const ok = (good, low) => (good ? '<b class="act-ok">✓ juste</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
-const plain = (html) => `<div class="act-out">${html}</div>`;
-const Q = (x) => (x === null || x === undefined ? "?" : nb(x));
-const QC = (x) => (x === null || x === undefined ? "f-txt f-accent" : "f-txt");
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = null, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const lab = typeof o.label === "function" ? o.label(s) : o.label || "Ta réponse";
-box.innerHTML = fig + actAnswerHtml(lab) + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-const inp = box.querySelector(".act-in");
-const go = () => {
-const raw = String(inp.value).replace(/π|pi/gi, "").replace(/['’\s]/g, "").replace(/,/g, ".").replace("−", "-");
-const v = Number(raw.replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
-if (raw === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; }
-x = v; draw(); if (!check()) $hint(box, o.miss || "Pas encore : regarde la figure, puis recalcule.");
-};
-actAnswerBind(box, go);
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-const box3 = (x, y, w, h, dx, dy, cls = "f-fill2") => `<polygon points="${x},${y - h} ${x + w},${y - h} ${x + w + dx},${y - h + dy} ${x + dx},${y - h + dy}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
-+ `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y - h + dy} ${x + w},${y - h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
-+ `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" class="${cls}" stroke="var(--ink)" stroke-width="1.2"/>`;
-
-const P = (cx, cy, r, a) => [+(cx + r * Math.cos((a * Math.PI) / 180)).toFixed(1), +(cy - r * Math.sin((a * Math.PI) / 180)).toFixed(1)];
-
-
-
-const roue = () => { const r = 26, cx = 40, cy = 56, u = Math.PI * 2 * r; let g = L(10, cy + r, 315, cy + r);
-g += `<circle cx="${cx}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="2"/>` + L(cx - r, cy, cx + r, cy, "f-accent", 2) + T(cx, cy - 6, "70 cm", "middle", 11);
-g += `<circle cx="${cx + u}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-g += `<path d="M${cx},${cy + r + 12} H${cx + u}" class="f-accent" stroke-width="2" fill="none"/>` + L(cx, cy + r + 7, cx, cy + r + 17, "f-accent", 2) + L(cx + u, cy + r + 7, cx + u, cy + r + 17, "f-accent", 2) + T(cx + u / 2, cy + r + 28, "1 tour = ?", "middle", 12, "f-txt f-accent");
-return svg(320, 118, g, "roue de 70 cm de diamètre qui fait un tour"); };
-
-const disc = (s) => { const cx = 160, cy = 78, R = 62; let g = "";
-if (s === 0) g = `<circle cx="${cx}" cy="${cy}" r="${R}" class="f-soft" stroke="var(--ink)" stroke-width="2.4"/>` + L(cx, cy, cx + R, cy, "f-accent", 2) + T(cx + R / 2, cy - 6, "6 cm") + `<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`;
-else if (s === 1) g = `<circle cx="${cx}" cy="${cy}" r="${R}" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>` + L(cx - R, cy, cx + R, cy, "f-accent", 2) + T(cx, cy - 6, "30 cm") + `<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`;
-else { const cy2 = 120, R2 = 92, [ax, ay] = P(cx, cy2, R2, 30), [bx, by] = P(cx, cy2, R2, 150), [lx, ly] = P(cx, cy2, R2 / 2, 30);
-g = `<path d="M${cx - R2},${cy2} A${R2} ${R2} 0 0 1 ${cx + R2},${cy2}" class="f-line" fill="none" stroke-dasharray="4 3" stroke-width="1"/>`
-+ `<path d="M${cx},${cy2} L${ax},${ay} A${R2} ${R2} 0 0 0 ${bx},${by} Z" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`
-+ `<path d="M${P(cx, cy2, 18, 30)} A18 18 0 0 0 ${P(cx, cy2, 18, 150)}" class="f-accent" fill="none" stroke-width="1.6"/>` + T(cx, cy2 - 24, "120°", "middle", 11)
-+ T(lx + 8, ly + 12, "9 m", "start") + `<circle cx="${cx}" cy="${cy2}" r="3" class="f-dot"/>` + T(cx, cy2 + 15, "arroseur", "middle", 10); }
-return svg(320, s === 2 ? 142 : 156, g, ["cercle de rayon 6 cm", "pizza de 30 cm de diamètre", "secteur de 120° et de rayon 9 m"][s]); };
-
-const triDev = () => svg(320, 130, `<polygon points="60,110 260,110 110,20" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>` + L(110, 20, 110, 110, "f-accent", 2, "5 4") + `<rect x="110" y="100" width="10" height="10" fill="none" class="f-line" stroke-width="1"/>`
-+ T(160, 126, "8 cm") + T(116, 72, "h = ?", "start", 12, "f-txt f-accent") + T(178, 102, "aire 24 cm²", "middle", 11), "triangle d'aire 24 cm² et de base 8 cm");
-
-const dimFig = (s, x) => { let g;
-if (s === 0) g = `<rect x="40" y="30" width="240" height="84" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>` + T(160, 22, "longueur = " + Q(x) + " m", "middle", 12, QC(x)) + T(32, 76, "7 m", "end") + T(160, 78, "aire 84 m²");
-else if (s === 1) g = `<polygon points="120,10 120,130 220,130" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>` + L(120, 10, 120, 130, "f-accent", 2) + T(112, 74, "h = " + Q(x) + " m", "end", 12, QC(x)) + T(170, 146, "base 5 m") + T(150, 112, "15 m²", "start", 11);
-else g = `<polygon points="40,120 280,120 230,30 70,30" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>` + L(100, 30, 100, 120, "f-accent", 2, "5 4") + T(160, 22, "b = 7 cm") + T(160, 138, "B = 11 cm") + T(108, 80, "h = " + Q(x) + " cm", "start", 12, QC(x)) + T(200, 104, "aire 45 cm²", "middle", 11);
-return svg(320, 150, g, ["potager rectangulaire", "voile triangulaire", "trapèze"][s]); };
-
-const piece = () => svg(320, 140, box3(70, 125, 150, 90, 70, -40, "f-fill2") + T(145, 138, "5 m") + T(270, 118, "4 m", "start") + T(62, 84, "3 m", "end") + T(145, 84, "4 murs à peindre", "middle", 11), "pièce de 5 m sur 4 m, haute de 3 m");
-
-
-const latFig = (s) => { let g = "";
-if (s === 0) { const A = [14, 104], B = [50, 104], C = [32, 73], d = [64, -40], m = (p) => [p[0] + d[0], p[1] + d[1]];
-g += `<polygon points="${m(A)} ${m(B)} ${m(C)}" class="f-line" fill="none" stroke-width="1" stroke-dasharray="3 3"/>` + L(...A, ...m(A), "f-line", 1, "3 3")
-+ `<polygon points="${C} ${m(C)} ${m(B)} ${B}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/><polygon points="${A} ${B} ${C}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>` + L(...C, ...m(C), "f-line", 1.2)
-+ T(32, 120, "4 cm", "middle", 10) + T(88, 92, "20 cm", "start", 10);
-for (let k = 0; k < 3; k++) g += `<rect x="${140 + k * 46}" y="12" width="46" height="110" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/>` + T(163 + k * 46, 136, "4 cm", "middle", 10);
-g += T(284, 70, "20 cm", "start", 10) + T(110, 128, "déplié →", "middle", 11); return svg(320, 142, g, "boîte en prisme et ses trois faces latérales dépliées"); }
-const y0 = s === 2 ? 44 : 28;
-g += `<path d="M36,${y0} V${y0 + 80} A26 7 0 0 0 88,${y0 + 80} V${y0}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/><ellipse cx="62" cy="${y0}" rx="26" ry="7" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>` + L(62, y0, 88, y0, "f-accent", 1.6) + T(75, y0 - 10, "4 cm", "middle", 10) + T(30, y0 + 44, "11 cm", "end", 10);
-g += `<rect x="112" y="${y0}" width="196" height="80" class="f-fill2" stroke="var(--ink)" stroke-width="1.4"/>` + T(210, y0 + 44, "étiquette déroulée", "middle", 11) + T(116, y0 + 44, "11 cm", "start", 10) + T(210, y0 + 96, "longueur = périmètre du disque", "middle", 10);
-if (s === 2) g += `<circle cx="210" cy="22" r="17" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/><circle cx="210" cy="164" r="17" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>` + T(234, 26, "fond", "start", 10) + T(234, 168, "couvercle", "start", 10);
-return svg(320, s === 2 ? 186 : 132, g, s === 2 ? "cylindre déplié avec ses deux disques" : "cylindre et son étiquette déroulée"); };
-
-const aquarium = () => svg(320, 140, box3(80, 128, 140, 100, 56, -24, "f-soft") + `<rect x="80" y="44" width="140" height="84" class="f-fill2" fill-opacity=".7"/>` + `<rect x="80" y="28" width="140" height="100" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`
-+ T(150, 140, "50 cm", "middle", 11) + T(256, 114, "30 cm", "start", 11) + T(72, 82, "40 cm", "end", 11), "aquarium de 50 cm sur 30 cm sur 40 cm");
-
-const volFig = (s) => { let g = "";
-if (s === 0) { const k = 14, y = 128, dx = 40, dy = -20; g += box3(40, y, 5 * k, 3 * k, dx, dy) + box3(40 + 5 * k, y, 5 * k, 5 * k, dx, dy, "f-fill") + box3(40 + 10 * k, y, 5 * k, 2 * k, dx, dy);
-g += T(40 + 2.5 * k, y - 1.5 * k + 4, "3 dm", "middle", 10) + T(40 + 7.5 * k, y - 2.5 * k + 4, "5 dm", "middle", 10, "f-on") + T(40 + 12.5 * k, y - k + 4, "2 dm", "middle", 10) + T(40 + 7.5 * k, y + 14, "5 dm chacun", "middle", 10) + T(40 + 15 * k + dx / 2 + 6, y + dy / 2, "4 dm", "start", 10);
-return svg(320, 146, g, "podium de trois pavés"); }
-if (s === 1) { const x = 50, y = 130, w = 120, h = 54, t = 36, dx = 110, dy = -38;
-g += `<polygon points="${x + w / 2},${y - h - t} ${x + w / 2 + dx},${y - h - t + dy} ${x + w + dx},${y - h + dy} ${x + w},${y - h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
-+ `<polygon points="${x + w},${y} ${x + w + dx},${y + dy} ${x + w + dx},${y - h + dy} ${x + w},${y - h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
-+ `<polygon points="${x},${y} ${x + w},${y} ${x + w},${y - h} ${x + w / 2},${y - h - t} ${x},${y - h}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/>` + L(x, y - h, x + w, y - h, "f-line", 1, "4 3") + L(x + w / 2, y - h, x + w / 2, y - h - t, "f-accent", 1.6, "4 3");
-g += T(x + w / 2, y + 14, "6 m", "middle", 11) + T(x - 6, y - h / 2 + 4, "3 m", "end", 11) + T(x + w / 2 + 5, y - h - t / 2 + 6, "2 m", "start", 11) + T(x + w + dx / 2 + 8, y + dy / 2 + 8, "10 m", "start", 11);
-return svg(320, 150, g, "maison : pavé surmonté d'un toit en prisme"); }
-g += box3(40, 110, 200, 50, 50, -30, "f-soft") + `<rect x="40" y="76" width="200" height="34" class="f-fill2"/>` + `<rect x="40" y="60" width="200" height="50" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`
-+ T(140, 124, "8 m", "middle", 11) + T(270, 96, "4 m", "start", 11) + T(34, 97, "1,5 m", "end", 11) + T(140, 96, "eau", "middle", 11);
-return svg(320, 132, g, "piscine de 8 m sur 4 m remplie sur 1,5 m"); };
-
-Object.assign(ACTIVE, {
-disque: {
-predict: { q: "Une roue de vélo a un diamètre de 70 cm. Quand elle fait un tour complet, le vélo avance d'environ…", fig: roue(), choices: ["70 cm", "2,2 m", "1,4 m"], good: 1,
-why: "Le vélo avance de la longueur du cercle : un peu plus de 3 fois le diamètre. Ce nombre, c'est π ≈ 3,14 : π · 70 ≈ 220 cm, soit 2,2 m." },
-defis: ["Un cercle a un rayon de 6 cm. Son périmètre vaut … π cm. Tape le nombre devant π.", "L'aire d'un disque vaut π · r². Une pizza a 30 cm de diamètre : son aire vaut … π cm².", "Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée : … π m² ?"],
-play: hunt({ ask: true, label: "Nombre devant π",
-blank: (s) => disc(s),
-show: (x, s) => disc(s) + plain(["Longueur du cercle : π · diamètre = π · (2 · 6)", "Rayon : 30 ÷ 2 = 15 cm ; aire : π · 15²", "120° sur 360° : c'est " + "1/3 du disque ; disque entier : π · 9² = 81π"][s] + "<br>tu proposes <b>" + nb(x) + "π</b> → " + ok(Math.abs(x - [12, 225, 27][s]) < 1e-9, x < [12, 225, 27][s])),
-miss: "Pas encore : relis le calcul sous la figure.",
-wins: [W(12, "Périmètre : π · 12 = 2 · π · 6 = 12π cm ≈ 37,7 cm."), W(225, "r = 15 cm : π · 15² = 225π cm² ≈ 706,9 cm². Avec le diamètre (π · 30²), on aurait 4 fois trop !"), W(27, "120/360 = 1/3 : 81π ÷ 3 = 27π m² ≈ 84,8 m².")] }),
-},
-grandmanq: {
-predict: { q: "Un triangle a une aire de 24 cm² et une base de 8 cm. Sa hauteur mesure…", fig: triDev(), choices: ["3 cm", "6 cm", "16 cm"], good: 1,
-why: "Aire = base · hauteur ÷ 2, donc 8 · h ÷ 2 = 24. On défait le calcul : 8 · h = 48, puis h = 48 ÷ 8 = 6 cm. 24 ÷ 8 = 3 oublie le ÷ 2." },
-defis: ["Un potager rectangulaire de 84 m² est large de 7 m. Quelle est sa longueur (en m) ?", "Une voile triangulaire a une aire de 15 m² et une base de 5 m. Sa hauteur (en m) ?", "Aire d'un trapèze : (B + b) · h ÷ 2. Aire 45 cm², bases 11 cm et 7 cm. Hauteur (en cm) ?"],
-play: hunt({ ask: true, label: "Longueur cherchée",
-blank: (s) => dimFig(s, null),
-show: (x, s) => dimFig(s, x) + plain(["7 · " + nb(x) + " = <b>" + nb(7 * x) + " m²</b> (cible 84) → " + ok(7 * x === 84, 7 * x < 84),
-"5 · " + nb(x) + " ÷ 2 = <b>" + nb((5 * x) / 2) + " m²</b> (cible 15) → " + ok(5 * x === 30, 5 * x < 30),
-"(11 + 7) · " + nb(x) + " ÷ 2 = 9 · " + nb(x) + " = <b>" + nb(9 * x) + " cm²</b> (cible 45) → " + ok(9 * x === 45, 9 * x < 45)][s]),
-wins: [W(12, "7 · ℓ = 84, donc ℓ = 84 ÷ 7 = 12 m."), W(6, "5 · h ÷ 2 = 15 : on double d'abord (5 · h = 30), puis h = 30 ÷ 5 = 6 m."), W(5, "(11 + 7) ÷ 2 = 9 : 9 · h = 45, donc h = 5 cm.")] }),
-},
-airelat: {
-predict: { q: "On repeint les 4 murs d'une pièce de 5 m sur 4 m, haute de 3 m (ni le sol ni le plafond). Surface à peindre ?", fig: piece(), choices: ["60 m²", "54 m²", "27 m²"], good: 1,
-why: "On « déplie » les 4 murs : un long rectangle de 5 + 4 + 5 + 4 = 18 m sur 3 m, soit 54 m². 60, c'est 5 · 4 · 3 : le volume (en m³) ; 27 oublie deux murs." },
-defis: ["Une boîte de chocolats est un prisme : base en triangle équilatéral de 4 cm, longueur 20 cm. Aire latérale (en cm²) ?", "Boîte de conserve : rayon 4 cm, hauteur 11 cm. Aire de l'étiquette : … π cm² ?", "Même boîte, avec le fond et le couvercle : aire totale … π cm² ?"],
-play: hunt({ ask: true, label: (s) => (s ? "Nombre devant π" : "Aire latérale (cm²)"),
-blank: (s) => latFig(s),
-show: (x, s) => { const t = [240, 88, 120][s]; return latFig(s) + plain(["3 rectangles de 4 cm sur 20 cm : périmètre de la base · longueur = (4 + 4 + 4) · 20", "Périmètre du disque : 2 · π · 4 = 8π ; aire de l'étiquette : 8π · 11", "Étiquette 88π, plus 2 disques de π · 4² chacun"][s] + "<br>tu proposes <b>" + nb(x) + (s ? "π" : "") + "</b> → " + ok(Math.abs(x - t) < 1e-9, x < t)); },
-miss: "Pas encore : relis le calcul sous la figure.",
-wins: [W(240, "12 · 20 = 240 cm² : aire latérale = périmètre de la base · hauteur du prisme."), W(88, "2 · π · 4 · 11 = 88π cm² ≈ 276,5 cm²."), W(120, "88π + 2 · 16π = 120π cm² ≈ 377 cm². Aire totale = aire latérale + 2 bases.")] }),
-},
-voldecomp: {
-predict: { q: "Un aquarium mesure 50 cm × 30 cm × 40 cm. Plein, il contient…", fig: aquarium(), choices: ["60 L", "600 L", "6 L"], good: 0,
-why: "En dm : 5 · 3 · 4 = 60 dm³, et 1 dm³ = 1 L, donc 60 L. En cm : 60'000 cm³ ÷ 1000 = 60 L (1 L = 1000 cm³)." },
-defis: ["Un podium est fait de 3 pavés de base 5 dm × 4 dm, hauts de 3, 5 et 2 dm. Volume total (en dm³) ?", "Maison : pavé de 10 m × 6 m × 3 m, toit en prisme (triangle de base 6 m, haut de 2 m). Volume (en m³) ?", "Une piscine de 8 m × 4 m est remplie sur 1,5 m. Combien de litres d'eau ?"],
-play: hunt({ ask: true, label: (s) => ["Volume (dm³)", "Volume (m³)", "Contenance (L)"][s],
-blank: (s) => volFig(s),
-show: (x, s) => { const t = [200, 240, 48000][s]; return volFig(s) + plain(["Chaque marche : 5 · 4 · hauteur ; on additionne les 3 pavés", "Pavé 10 · 6 · 3 ; toit : aire du triangle (6 · 2 ÷ 2) · 10", "8 · 4 · 1,5 = 48 m³ ; 1 m³ = 1000 L"][s] + "<br>tu proposes <b>" + nb(x) + ["", "", " L"][s] + "</b> → " + ok(Math.abs(x - t) < 1e-9, x < t)); },
-miss: "Pas encore : relis le calcul sous la figure.",
-wins: [W(200, "20 · 3 + 20 · 5 + 20 · 2 = 60 + 100 + 40 = 200 dm³ (= 20 · 10, même base)."), W(240, "180 m³ + 60 m³ = 240 m³. Le toit n'est pas un pavé : on divise par 2."), W(48000, "48 m³ = 48'000 L.")] }),
-},
-});
-})();
-
-
-
-
-
-
-
-
-(function () {
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-
-const mil = (v) => { const s = String(+(+v).toFixed(4)).split("."); return (s[0].replace("-", "−").replace(/\B(?=(\d{3})+(?!\d))/g, "'")) + (s[1] ? "," + s[1] : ""); };
-const par = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
-const plain = (html) => `<div class="act-out">${html}</div>`;
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-
-
-
-const EQ = [
-{ g: (x) => 2 * x + 5, d: () => 17, tg: (x) => "2 · " + par(x) + " + 5", td: () => "17", lg: "2x + 5", ld: "17" },
-{ g: (x) => 5 * x + 7, d: (x) => 2 * x - 2, tg: (x) => "5 · " + par(x) + " + 7", td: (x) => "2 · " + par(x) + " − 2", lg: "5x + 7", ld: "2x − 2" },
-{ g: (x) => x * x + 6, d: (x) => 5 * x, tg: (x) => par(x) + "² + 6", td: (x) => "5 · " + par(x), lg: "x² + 6", ld: "5x" },
+const mayaW = (n) => { const b = Math.floor(n / 5), d = n % 5; return [b ? b + " barre" + (b > 1 ? "s" : "") : "", d ? d + " point" + (d > 1 ? "s" : "") : ""].filter(Boolean).join(" et "); };
+
+const HISTOIRE = [
+{ t: "Événement", titre: "Le signe « = » a été inventé en 1557", lien: "Équations", need: ["eq1"],
+txt: "Le Gallois Robert Recorde en avait assez d'écrire « est égal à » dans ses calculs. Dans son livre <i>The Whetstone of Witte</i> (1557), il propose deux traits parallèles de même longueur, « parce que deux choses ne peuvent être plus égales ». Son signe était beaucoup plus long que le nôtre. Sa toute première équation écrite avec ce signe : 14x + 15 = 71.",
+fig: () => svg(300, 120, `<rect x="40" y="38" width="220" height="10" rx="3" class="f-fill"/><rect x="40" y="70" width="220" height="10" rx="3" class="f-fill"/>${T(150, 108, "« is equalle to » → =", 'font-style="italic"')}${T(150, 24, "1557")}`, "le long signe égal de Recorde"),
+ex: () => ({ q: "Résous la toute première équation écrite avec le signe « = » : \\(14x + 15 = 71\\). Que vaut \\(x\\) ?", value: 4, sol: "\\(14x = 71 - 15 = 56\\), donc \\(x = 56 \\div 14 = 4\\)." }) },
+{ t: "Portrait", titre: "Al-Khwârizmî, qui a donné son nom à l'algorithme", lien: "Équations", need: ["eq2fact", "eq2disc"],
+txt: "Savant de Bagdad au IX<sup>e</sup> siècle, al-Khwârizmî écrit un traité sur la résolution des équations, sans aucune lettre : tout est en phrases et en figures. Le mot « algèbre » vient du titre de ce livre (<i>al-jabr</i>) et le mot « algorithme » de son nom, déformé en latin. Pour résoudre « un carré et dix racines valent 39 », il complète un carré avec des rectangles.",
+fig: () => svg(300, 150, `<rect x="105" y="45" width="60" height="60" class="f-shape"/>${T(135, 80, "x²")}<rect x="105" y="20" width="60" height="25" class="f-fill2"/><rect x="105" y="105" width="60" height="25" class="f-fill2"/><rect x="80" y="45" width="25" height="60" class="f-fill2"/><rect x="165" y="45" width="25" height="60" class="f-fill2"/>${T(135, 37, "2,5x", 'font-size="11"')}${T(135, 122, "2,5x", 'font-size="11"')}${[[80, 20], [165, 20], [80, 105], [165, 105]].map(([x, y]) => `<rect x="${x}" y="${y}" width="25" height="25" class="f-soft" stroke-dasharray="3 2"/>`).join("")}${T(245, 70, "39 + 4 · 6,25", 'font-size="12"')}${T(245, 88, "= 64 = 8²", 'font-size="12"')}`, "carré complété d'al-Khwârizmî"),
+ex: () => ({ q: "Le problème d'al-Khwârizmî : \\(x^2 + 10x = 39\\), avec \\(x\\) positif. Que vaut \\(x\\) ? (Aide : le grand carré complété a une aire de 64.)", value: 3, sol: "Le grand carré a pour côté \\(\\sqrt{64} = 8 = x + 2{,}5 + 2{,}5\\), donc \\(x = 3\\). Vérification : \\(9 + 30 = 39\\)." }) },
+{ t: "Anecdote", titre: "Les fractions des scribes égyptiens", lien: "Fractions",
+txt: "Il y a plus de 3500 ans, les scribes égyptiens écrivaient presque toutes leurs fractions comme des sommes de fractions de numérateur 1, toutes différentes. Au lieu de 3/4, ils notaient 1/2 + 1/4. Le papyrus Rhind contient des tables entières de ces décompositions.",
+fig: () => svg(300, 110, `<rect x="30" y="20" width="240" height="26" class="f-soft"/><rect x="30" y="20" width="180" height="26" class="f-fill2"/>${T(120, 38, "3/4")}<rect x="30" y="62" width="120" height="26" class="f-fill2"/><rect x="150" y="62" width="60" height="26" class="f-shape"/><rect x="210" y="62" width="60" height="26" class="f-soft"/>${T(90, 80, "1/2")}${T(180, 80, "1/4")}`, "trois quarts égale un demi plus un quart"),
+ex: () => { const [a, b, n] = pk([[2, 3, 6], [5, 6, 3], [7, 12, 12], [3, 5, 10], [5, 8, 8], [7, 10, 5]]);
+return { q: `Écris comme un scribe : \\(\\dfrac{${a}}{${b}} = \\dfrac{1}{2} + \\dfrac{1}{n}\\). Que vaut \\(n\\) ?`, value: n, sol: `\\(\\dfrac{${a}}{${b}} - \\dfrac{1}{2} = \\dfrac{1}{${n}}\\), donc \\(n = ${n}\\).` }; } },
+{ t: "Événement", titre: "Le zéro devient un nombre", lien: "Nombres relatifs",
+txt: "En 628, le mathématicien indien Brahmagupta donne des règles de calcul avec zéro et avec les nombres négatifs, qu'il appelle des « dettes » (les positifs sont des « fortunes ») : une dette moins zéro est une dette, zéro moins une dette est une fortune… Le zéro n'est plus seulement une place vide : c'est un nombre.",
+fig: () => svg(300, 90, `<line x1="20" y1="45" x2="280" y2="45" class="f-line"/>${[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((k) => `<line x1="${150 + k * 30}" y1="39" x2="${150 + k * 30}" y2="51" class="f-line"/>${T(150 + k * 30, 70, k < 0 ? "−" + -k : k)}`).join("")}<circle cx="150" cy="45" r="7" class="f-dot"/>${T(75, 24, "dettes", 'font-size="12"')}${T(225, 24, "fortunes", 'font-size="12"')}`, "droite des nombres avec zéro au centre"),
+ex: () => { const a = ri(3, 9), b = ri(a + 2, 15);
+return { q: `Une dette de ${a} moins une dette de ${b} : calcule \\(-${a} - (-${b})\\).`, value: b - a, sol: `\\(-${a} - (-${b}) = -${a} + ${b} = ${b - a}\\) : enlever une dette, c'est gagner.` }; } },
+{ t: "Portrait", titre: "Fibonacci et les chiffres « arabes »", lien: "Suites et calcul",
+txt: "En 1202, Léonard de Pise, dit Fibonacci, publie le <i>Liber Abaci</i>. Il y montre aux marchands européens comment calculer avec les chiffres indo-arabes (0 à 9) au lieu des chiffres romains. Il a appris ces méthodes en Afrique du Nord, où travaillait son père. Dans ce livre, un problème de lapins donne la célèbre suite 1, 1, 2, 3, 5, 8…",
+fig: () => svg(300, 110, `${[1, 1, 2, 3, 5, 8].map((v, i) => `<rect x="${18 + i * 46}" y="30" width="38" height="38" rx="8" class="${i > 1 ? "f-fill2" : "f-soft"}"/>${T(37 + i * 46, 55, v, 'font-size="15"')}`).join("")}${T(150, 96, "chaque nombre = somme des deux précédents", 'font-size="12"')}`, "suite de Fibonacci"),
+ex: () => { const n = ri(9, 13), f = [1, 1]; while (f.length < n) f.push(f.at(-1) + f.at(-2));
+return { q: `Dans la suite 1, 1, 2, 3, 5, 8, …, chaque nombre est la somme des deux précédents. Quel est le ${n}<sup>e</sup> nombre ?`, value: f[n - 1], sol: `La suite : ${f.join(", ")}. Le ${n}<sup>e</sup> nombre est ${f[n - 1]}.` }; } },
+{ t: "Anecdote", titre: "Archimède encadre π", lien: "Cercle et disque",
+txt: "Vers 250 av. J.-C., Archimède dessine des polygones réguliers à l'intérieur et à l'extérieur d'un cercle, jusqu'à 96 côtés. Il en déduit que π est compris entre 3 + 10/71 et 3 + 1/7, soit environ entre 3,1408 et 3,1429. Sans calculatrice ! Son point de départ : l'hexagone inscrit, dont le périmètre vaut exactement 3 diamètres.",
+fig: () => { const p = [...Array(6)].map((_, k) => f1(150 + 55 * Math.cos((k * Math.PI) / 3)) + "," + f1(70 + 55 * Math.sin((k * Math.PI) / 3))).join(" ");
+return svg(300, 140, `<circle cx="150" cy="70" r="55" class="f-line"/><polygon points="${p}" class="f-fill2"/><line x1="150" y1="70" x2="205" y2="70" class="f-accent" stroke-width="2"/>${T(178, 64, "r", 'class="f-accent f-txt"')}`, "hexagone inscrit dans un cercle"); },
+ex: () => { const r = ri(3, 12);
+return { q: `Un hexagone régulier est inscrit dans un cercle de rayon ${r} cm (ses côtés mesurent aussi ${r} cm). Quel est son périmètre, en cm ?`, value: 6 * r, sol: `\\(6 \\cdot ${r} = ${6 * r}\\) cm, soit 3 diamètres. Le cercle, un peu plus long, mesure \\(2\\pi \\cdot ${r}\\) cm : donc \\(\\pi > 3\\).` }; } },
+{ t: "Événement", titre: "Ératosthène mesure la Terre", lien: "Proportionnalité et angles",
+txt: "Vers 240 av. J.-C., Ératosthène apprend qu'à midi, le jour du solstice d'été, le Soleil éclaire le fond des puits à Syène. Au même moment, à Alexandrie, les ombres font un angle d'environ 7,2°, soit 1/50 du tour complet. La distance entre les deux villes vaut donc 1/50 du tour de la Terre : une estimation étonnamment précise pour l'époque.",
+fig: () => svg(300, 150, `<circle cx="150" cy="150" r="110" class="f-shape2"/><line x1="150" y1="150" x2="150" y2="40" class="f-line" stroke-dasharray="4 3"/><line x1="150" y1="150" x2="${f1(150 + 110 * Math.sin(0.35))}" y2="${f1(150 - 110 * Math.cos(0.35))}" class="f-line" stroke-dasharray="4 3"/><path d="M150 120 A30 30 0 0 1 ${f1(150 + 30 * Math.sin(0.35))} ${f1(150 - 30 * Math.cos(0.35))}" class="f-accent" stroke-width="2"/>${T(150, 32, "Syène")}${T(215, 40, "Alexandrie")}<line x1="40" y1="8" x2="40" y2="34" class="f-blue" stroke-width="2"/><line x1="60" y1="8" x2="60" y2="34" class="f-blue" stroke-width="2"/>${T(50, 48, "Soleil", 'font-size="11"')}`, "deux villes et l'angle au centre de la Terre"),
+ex: () => { const a = pk([6, 7.2, 9, 10, 12]), d = pk([700, 750, 800, 850, 900]), k = Math.round(360 / a), C = k * d, A = String(a).replace(".", ",");
+return { q: `Si l'angle valait ${A}° et la distance entre les deux villes ${d} km, combien mesurerait le tour de la Terre, en km ?`, value: C, sol: `\\(360 \\div ${A.replace(",", "{,}")} = ${k}\\) : la distance vaut \\(\\tfrac{1}{${k}}\\) du tour. Tour : \\(${k} \\cdot ${d} = ${tm(C)}\\) km.` }; } },
+{ t: "Anecdote", titre: "Thalès et la hauteur de la pyramide", lien: "Théorème de Thalès",
+txt: "Selon un récit rapporté par des auteurs grecs, Thalès aurait mesuré la hauteur d'une pyramide d'Égypte grâce à son ombre, en la comparant à l'ombre d'un bâton planté verticalement. C'est sans doute une légende, mais l'idée est exactement celle des triangles semblables : les rayons du Soleil sont parallèles.",
+fig: () => svg(300, 130, `<line x1="10" y1="110" x2="290" y2="110" class="f-line"/><polygon points="40,110 110,30 180,110" class="f-shape"/><line x1="110" y1="30" x2="218" y2="110" class="f-accent" stroke-dasharray="4 3"/><line x1="232" y1="110" x2="232" y2="80" class="f-line" stroke-width="3"/><line x1="232" y1="80" x2="277" y2="110" class="f-accent" stroke-dasharray="4 3"/><line x1="110" y1="110" x2="218" y2="110" class="f-blue" stroke-width="3"/><line x1="232" y1="110" x2="277" y2="110" class="f-blue" stroke-width="3"/>${T(165, 126, "ombre", 'font-size="11"')}${T(232, 72, "bâton", 'font-size="11"')}`, "pyramide, bâton et leurs ombres"),
+ex: () => { const [h, s] = pk([[2, 3], [1, 2], [2, 5], [3, 4]]), S = ri(20, 40) * s, H = (S * h) / s;
+return { q: `Un bâton de ${h} m a une ombre de ${s} m. Au même moment, l'ombre de la pyramide (mesurée depuis son centre) fait ${S} m. Quelle est la hauteur de la pyramide, en m ?`, value: H, sol: `Mêmes proportions : \\(\\dfrac{H}{${S}} = \\dfrac{${h}}{${s}}\\), donc \\(H = ${S} \\cdot ${h} \\div ${s} = ${H}\\) m.` }; } },
+{ t: "Anecdote", titre: "Le petit Gauss et la somme de 1 à 100", lien: "Calcul littéral",
+txt: "Selon une anecdote célèbre, l'instituteur du jeune Carl Friedrich Gauss aurait demandé à sa classe d'additionner les nombres de 1 à 100. Gauss aurait répondu presque aussitôt 5050 : 1 + 100, 2 + 99, 3 + 98… font 50 paires qui valent chacune 101.",
+fig: () => svg(300, 110, `${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v, i) => T(25 + i * 28, 80, v, 'font-size="15"')).join("")}${[0, 1, 2, 3, 4].map((i) => `<path d="M${25 + i * 28} 64 Q 151 ${16 + i * 8} ${277 - i * 28} 64" class="f-accent" stroke-width="1.6"/>`).join("")}${T(150, 104, "5 paires de 11", 'font-size="12"')}`, "nombres de 1 à 10 reliés par paires"),
+ex: () => { const n = pk([20, 30, 40, 50, 60, 80]), v = (n * (n + 1)) / 2;
+return { q: `Fais comme Gauss : calcule \\(1 + 2 + 3 + \\ldots + ${n}\\).`, value: v, sol: `${n / 2} paires qui valent chacune \\(${n + 1}\\) : \\(${n / 2} \\cdot ${n + 1} = ${tm(v)}\\).` }; } },
+{ t: "Événement", titre: "Une tablette babylonienne et les triangles rectangles", lien: "Théorème de Pythagore",
+txt: "La tablette d'argile Plimpton 322, écrite en Mésopotamie vers 1800 av. J.-C., contient des listes de nombres liés aux triangles rectangles, plus de mille ans avant Pythagore. Sa première ligne contient 119 et 169 : avec 120, ils forment un triangle rectangle. Les spécialistes discutent encore de l'usage exact de la tablette.",
+fig: () => svg(300, 120, `<rect x="30" y="15" width="240" height="90" rx="12" class="f-shape2"/>${[0, 1, 2].map((r) => [0, 1, 2, 3, 4, 5, 6].map((c) => `<path d="M${55 + c * 30} ${35 + r * 25} l9 4 l-9 4 z" class="f-head"/>`).join("")).join("")}`, "tablette d'argile couverte de signes cunéiformes"),
+ex: () => { const [a, b, c] = pk([[119, 120, 169], [45, 60, 75]]);
+return { q: `Un triangle rectangle a des côtés de l'angle droit de ${a} et ${b}. Quelle est la longueur de l'hypoténuse ?`, value: c, sol: `\\(${a}^2 + ${b}^2 = ${tm(a * a)} + ${tm(b * b)} = ${tm(c * c)} = ${c}^2\\), donc l'hypoténuse mesure ${c}.` }; } },
+{ t: "Portrait", titre: "Sophie Germain, alias « Monsieur Le Blanc »", lien: "Nombres premiers",
+txt: "Au début du XIX<sup>e</sup> siècle, les femmes ne pouvaient pas étudier à l'École polytechnique. Sophie Germain se procure les cours et envoie ses travaux sous le nom d'un ancien élève, « M. Le Blanc ». Elle correspond même ainsi avec Gauss, qui découvre plus tard qui elle est et la félicite. On appelle aujourd'hui « nombre de Sophie Germain » un nombre premier p tel que 2p + 1 est aussi premier.",
+fig: () => svg(300, 110, `<rect x="70" y="20" width="160" height="80" rx="6" class="f-shape2"/><path d="M70 20 L150 65 L230 20" class="f-line"/>${T(150, 92, "M. Le Blanc", 'font-style="italic"')}`, "lettre signée M. Le Blanc"),
+ex: () => { const [m, p] = pk([[20, 23], [30, 41], [50, 53]]);
+return { q: `Quel est le plus petit nombre premier \\(p\\) plus grand que ${m} tel que \\(2p + 1\\) soit aussi premier ?`, value: p, sol: m === 20 ? "\\(23\\) : \\(2 \\cdot 23 + 1 = 47\\), premier." : m === 30 ? "\\(31\\) donne 63 et \\(37\\) donne 75 (non premiers) ; \\(41\\) donne \\(83\\), premier." : "\\(53\\) : \\(2 \\cdot 53 + 1 = 107\\), premier." }; } },
+{ t: "Portrait", titre: "Maryam Mirzakhani, médaille Fields 2014", lien: "Géométrie dans l'espace",
+txt: "Née à Téhéran, Maryam Mirzakhani est en 2014 la première femme à recevoir la médaille Fields, la plus haute récompense pour les jeunes mathématiciens. Elle étudiait la géométrie des surfaces courbes (sphères, bouées à un ou plusieurs trous…) et aimait réfléchir en dessinant sur de grandes feuilles.",
+fig: () => svg(300, 120, `<ellipse cx="150" cy="60" rx="110" ry="42" class="f-shape"/><path d="M105 58 Q150 80 195 58" class="f-line"/><path d="M115 64 Q150 46 185 64" class="f-line"/>`, "surface en forme de bouée"),
+ex: () => { const n = ri(5, 9);
+return { q: `Un prisme a pour base un polygone à ${n} côtés. Combien a-t-il d'arêtes ?`, value: 3 * n, sol: `${n} arêtes en bas, ${n} en haut et ${n} verticales : \\(3 \\cdot ${n} = ${3 * n}\\).` }; } },
+{ t: "Événement", titre: "Descartes met la géométrie en équations", lien: "Repère et fonctions",
+txt: "En 1637, René Descartes publie <i>La Géométrie</i>. Il y décrit les points par des nombres et les courbes par des équations. C'est aussi lui qui popularise l'habitude de noter les inconnues x, y, z et les nombres connus a, b, c.",
+fig: () => svg(300, 140, `<line x1="30" y1="120" x2="280" y2="120" class="f-line"/><line x1="50" y1="135" x2="50" y2="10" class="f-line"/><line x1="50" y1="60" x2="170" y2="60" class="f-grid" stroke-dasharray="3 3"/><line x1="170" y1="60" x2="170" y2="120" class="f-grid" stroke-dasharray="3 3"/><circle cx="170" cy="60" r="5" class="f-dot"/>${T(200, 52, "P(x ; y)")}${T(275, 135, "x")}${T(40, 18, "y")}`, "repère avec un point"),
+ex: () => { const [a, b, c] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10]]), x = ri(-3, 3), y = ri(-3, 3);
+return { q: `Dans un repère, A(${x} ; ${y}) et B(${x + a} ; ${y + b}). Quelle est la distance AB ?`, value: c, sol: `Écarts : \\(${a}\\) et \\(${b}\\). \\(AB = \\sqrt{${a}^2 + ${b}^2} = \\sqrt{${c * c}} = ${c}\\).` }; } },
+{ t: "Portrait", titre: "Leonhard Euler, le Bâlois prolifique", lien: "Fonctions",
+txt: "Né à Bâle en 1707, Leonhard Euler est l'un des mathématiciens les plus productifs de l'histoire. Devenu presque aveugle, il continue à publier en dictant ses calculs. On lui doit beaucoup de notations encore utilisées, comme f(x) pour une fonction.",
+fig: () => svg(300, 110, `<rect x="40" y="35" width="70" height="40" rx="8" class="f-soft"/>${T(75, 60, "x")}<line x1="110" y1="55" x2="140" y2="55" class="f-line"/><path d="M140 49 l10 6 l-10 6 z" class="f-head"/><rect x="150" y="30" width="50" height="50" rx="10" class="f-fill"/><text x="175" y="61" class="f-on" text-anchor="middle" font-size="16">f</text><line x1="200" y1="55" x2="222" y2="55" class="f-line"/><path d="M222 49 l10 6 l-10 6 z" class="f-head"/>${T(262, 60, "f(x)")}`, "machine fonction"),
+ex: () => { const a = ri(2, 5), k = ri(2, 6), b = ri(1, Math.min(9, a * k * k - 2));
+return { q: `Avec la notation d'Euler : \\(f(x) = ${a}x^2 - ${b}\\). Calcule \\(f(${k})\\).`, value: a * k * k - b, sol: `\\(f(${k}) = ${a} \\cdot ${k}^2 - ${b} = ${a * k * k} - ${b} = ${a * k * k - b}\\).` }; } },
+{ t: "Événement", titre: "Les sept ponts de Königsberg", lien: "Raisonnement",
+txt: "En 1736, Euler résout une énigme de la ville de Königsberg : peut-on se promener en traversant chacun des sept ponts une seule fois ? Il remplace la carte par des points (les quartiers) et des traits (les ponts), et montre que c'est impossible : trop de quartiers sont reliés par un nombre impair de ponts. C'est la naissance de la théorie des graphes.",
+fig: () => svg(300, 140, `<path d="M20 52 Q150 40 280 52 L280 88 Q150 100 20 88 Z" class="f-soft"/><path d="M110 70 Q88 44 110 18 M110 70 Q132 44 110 18 M110 70 Q88 96 110 122 M110 70 Q132 96 110 122 M110 70 L230 70 M110 18 L230 70 M110 122 L230 70" class="f-blue" stroke-width="2"/><circle cx="110" cy="70" r="7" class="f-dot"/><circle cx="110" cy="18" r="7" class="f-dot"/><circle cx="110" cy="122" r="7" class="f-dot"/><circle cx="230" cy="70" r="7" class="f-dot"/>`, "graphe des sept ponts de Königsberg"),
+ex: () => ({ q: "Sur le graphe, compte les ponts (traits bleus) de chaque quartier (points rouges) : le quartier du milieu en a 5. Combien de quartiers ont un nombre <b>impair</b> de ponts ?", value: 4, sol: "Les 4 quartiers ont 5, 3, 3 et 3 ponts. Euler a montré qu'une telle promenade demande au plus 2 quartiers impairs : ici, c'est impossible." }) },
+{ t: "Anecdote", titre: "La Pascaline, une calculatrice de 1642", lien: "Calcul",
+txt: "À 19 ans, Blaise Pascal invente une machine à calculer pour aider son père, chargé de collecter les impôts en Normandie, qui passait ses nuits à additionner. Des roues dentées font les additions, et un mécanisme ingénieux reporte automatiquement les retenues d'une roue à la suivante.",
+fig: () => svg(300, 110, `<rect x="30" y="20" width="240" height="70" rx="10" class="f-shape2"/>${[0, 1, 2, 3, 4].map((i) => `<circle cx="${70 + i * 40}" cy="55" r="16" class="f-shape"/><circle cx="${70 + i * 40}" cy="55" r="3" class="f-head"/>`).join("")}`, "machine à roues de Pascal"),
+ex: () => {
+const da = [ri(1, 6), ri(2, 9), ri(2, 9), ri(2, 9)], db = [ri(1, 2), 0, 0, 0];
+for (let i = 1; i < 4; i++) db[i] = ri(Math.max(1, 10 - da[i]), 9);
+const a = +da.join(""), b = +db.join("");
+return { q: `Comme la Pascaline, additionne avec les retenues : \\(${tm(a)} + ${tm(b)}\\).`, value: a + b, sol: `\\(${tm(a)} + ${tm(b)} = ${tm(a + b)}\\).` }; } },
+{ t: "Anecdote", titre: "Les Mayas comptaient en base 20", lien: "Numération",
+txt: "Les Mayas d'Amérique centrale écrivaient les nombres avec des points (1) et des barres (5), et un coquillage pour zéro : l'une des plus anciennes notations du zéro. Ils comptaient par vingtaines : un chiffre placé un étage plus haut vaut 20 fois plus.",
+
+
+
+fig: (E) => { const [up, low] = (E && E.maya) || [2, 12];
+return svg(300, 140, mayaG(up, 8) + T(240, 42, "× 20", 'font-size="12"') + mayaG(low, 74) + T(240, 108, "× 1", 'font-size="12"'), "nombre maya sur deux étages : en haut " + up + ", en bas " + low); },
+ex: () => { const up = ri(3, 19), low = ri(1, 19), bu = Math.floor(up / 5), bl = Math.floor(low / 5);
+return { maya: [up, low], q: `Le nombre maya de la figure : en haut (les vingtaines), ${mayaW(up)} ; en bas (les unités), ${mayaW(low)}. Que vaut-il ?`, value: 20 * up + low,
+sol: `En haut : \\(${bu ? bu + " \\cdot 5" + (up % 5 ? " + " + (up % 5) : "") + " = " : ""}${up}\\) vingtaines, soit \\(${up} \\cdot 20 = ${20 * up}\\). En bas : \\(${bl ? bl + " \\cdot 5" + (low % 5 ? " + " + (low % 5) : "") + " = " : ""}${low}\\). Total : \\(${20 * up + low}\\).` }; } },
+{ t: "Événement", titre: "Pourquoi 60 minutes dans une heure ?", lien: "Numération et durées",
+txt: "Les Babyloniens comptaient en base 60, il y a plus de 4000 ans. Nous en avons hérité les 60 minutes d'une heure, les 60 secondes d'une minute et les 360 degrés du cercle. Un nombre s'écrivait avec des « chiffres » de 0 à 59 mis côte à côte : nous les séparons ici par une barre, « 1 | 20 », pour une soixantaine et vingt, c'est-à-dire 80 (pas de virgule : ce n'est pas un nombre décimal).",
+fig: () => svg(300, 130, `<circle cx="150" cy="65" r="52" class="f-shape2"/>${[...Array(12)].map((_, k) => { const s = Math.sin((k * Math.PI) / 6), c = Math.cos((k * Math.PI) / 6); return `<line x1="${f1(150 + 44 * s)}" y1="${f1(65 - 44 * c)}" x2="${f1(150 + 52 * s)}" y2="${f1(65 - 52 * c)}" class="f-line"/>`; }).join("")}<line x1="150" y1="65" x2="150" y2="25" class="f-line" stroke-width="3"/><line x1="150" y1="65" x2="180" y2="65" class="f-accent" stroke-width="3"/>`, "cadran d'horloge"),
+ex: () => { const a = ri(2, 4), b = ri(11, 49);
+return { q: `Un nombre babylonien s'écrit « ${a} | ${b} » (${a} soixantaines et ${b} unités ; la barre sépare les deux « chiffres »). Que vaut-il ?` , value: 60 * a + b, sol: `\\(${a} \\cdot 60 + ${b} = ${60 * a + b}\\). Comme ${a} h ${b} min = ${60 * a + b} min.` }; } },
+{ t: "Anecdote", titre: "Euclide : les nombres premiers ne s'arrêtent jamais", lien: "Nombres premiers",
+txt: "Vers 300 av. J.-C., dans ses <i>Éléments</i>, Euclide démontre qu'il existe une infinité de nombres premiers. L'idée : multiplie des nombres premiers et ajoute 1. Le résultat n'est divisible par aucun d'eux, donc il existe forcément un autre nombre premier.",
+fig: () => svg(300, 100, `${[2, 3, 5, 7, 11, 13, 17, 19, 23].map((p, i) => `<circle cx="${25 + i * 31}" cy="45" r="13" class="${i % 2 ? "f-fill2" : "f-shape"}"/>${T(25 + i * 31, 50, p, 'font-size="12"')}`).join("")}${T(150, 88, "… et ainsi de suite, sans fin", 'font-size="12"')}`, "liste de nombres premiers"),
+ex: () => { const L = pk([[2, 3, 5], [2, 3, 5, 7], [2, 3, 5, 7, 11]]), v = L.reduce((x, y) => x * y, 1) + 1;
+return { q: `Calcule comme Euclide : \\(${L.join(" \\cdot ")} + 1\\).`, value: v, sol: `\\(${L.join(" \\cdot ")} = ${tm(v - 1)}\\), plus 1 : \\(${tm(v)}\\). Divisé par ${L.join(", ")}, il reste toujours 1 (et ici, c'est même un nombre premier).` }; } },
+{ t: "Anecdote", titre: "Ramanujan et le taxi 1729", lien: "Puissances",
+txt: "Le mathématicien anglais G. H. Hardy rend visite à l'Indien Srinivasa Ramanujan, malade, et lui dit que le numéro de son taxi, 1729, est bien banal. Ramanujan répond aussitôt que non : c'est le plus petit nombre qui s'écrit de deux façons différentes comme somme de deux cubes.",
+fig: () => svg(300, 110, `<path d="M95 40 L115 20 L185 20 L205 40" class="f-shape2"/><rect x="60" y="40" width="180" height="40" rx="10" class="f-fill2"/><circle cx="100" cy="82" r="12" class="f-head"/><circle cx="200" cy="82" r="12" class="f-head"/><rect x="118" y="48" width="64" height="22" rx="4" class="f-soft"/>${T(150, 64, "1729", 'font-size="15"')}`, "taxi numéro 1729"),
+ex: () => ({ q: pk(["Calcule \\(9^3 + 10^3\\).", "Calcule \\(1^3 + 12^3\\)."]), value: 1729, sol: "\\(9^3 + 10^3 = 729 + 1000 = 1729\\) et \\(1^3 + 12^3 = 1 + 1728 = 1729\\) : les deux façons de Ramanujan." }) },
+{ t: "Portrait", titre: "Ada Lovelace, première programmeuse", lien: "Algorithmes",
+txt: "En 1843, Ada Lovelace traduit et commente un article sur la « machine analytique » imaginée par Charles Babbage. Dans ses notes, elle décrit pas à pas comment la machine pourrait calculer une suite de nombres compliqués : on considère souvent que c'est le premier programme informatique publié.",
+fig: () => svg(300, 110, `${["départ", "× 2", "+ 1", "répète"].map((s, i) => `<rect x="${12 + i * 72}" y="35" width="60" height="34" rx="8" class="${i === 3 ? "f-fill2" : "f-soft"}"/>${T(42 + i * 72, 57, s, 'font-size="12"')}${i < 3 ? `<path d="M${72 + i * 72} 52 l12 0" class="f-line"/>` : ""}`).join("")}<path d="M258 69 Q 186 100 114 69" class="f-accent" stroke-width="1.6"/>`, "programme en étapes"),
+ex: () => { const s = ri(1, 3), n = ri(4, 6), t = [s]; for (let i = 0; i < n; i++) t.push(2 * t.at(-1) + 1);
+return { q: `Un programme : pars de ${s}, puis répète ${n} fois « multiplie par 2, puis ajoute 1 ». Quel nombre obtiens-tu ?`, value: t.at(-1), sol: "Les étapes : " + t.join(" → ") + "." }; } },
+
+
+{ t: "Anecdote", titre: "L'âge de Diophante", lien: "Équations",
+txt: "Diophante d'Alexandrie (III<sup>e</sup> siècle) a écrit l'<i>Arithmétique</i>, un des premiers livres où l'on résout des équations avec des abréviations. On ne sait presque rien de sa vie, mais une énigme grecque, présentée comme son épitaphe, prétend donner son âge : son enfance dura 1/6 de sa vie, sa jeunesse 1/12, puis il se maria et passa encore 1/7 de sa vie avant d'avoir un fils 5 ans plus tard ; ce fils vécut la moitié de l'âge de son père, et Diophante mourut 4 ans après lui.",
+fig: () => svg(300, 130, `<path d="M100 120 L100 45 Q100 15 150 15 Q200 15 200 45 L200 120 Z" class="f-shape2"/>${T(150, 52, "x/6 + x/12", 'font-size="12"')}${T(150, 72, "+ x/7 + 5", 'font-size="12"')}${T(150, 92, "+ x/2 + 4 = x", 'font-size="12"')}<line x1="70" y1="120" x2="230" y2="120" class="f-line"/>`, "épitaphe de Diophante"),
+ex: () => ({ q: "Résous l'énigme : \\(\\dfrac{x}{6} + \\dfrac{x}{12} + \\dfrac{x}{7} + 5 + \\dfrac{x}{2} + 4 = x\\). Quel âge avait Diophante ?", value: 84, sol: "Au dénominateur commun 84 : \\(14x + 7x + 12x + 42x = 75x\\), donc \\(75x + 9 \\cdot 84 = 84x\\), \\(9x = 756\\), \\(x = 84\\) ans." }) },
+{ t: "Événement", titre: "Napier transforme les multiplications en additions", lien: "Puissances",
+txt: "En 1614, l'Écossais John Napier publie ses tables de logarithmes. L'idée : grâce à une table, une multiplication difficile devient une addition facile. Pendant plus de trois siècles, astronomes, navigateurs et ingénieurs calculent ainsi, puis avec la règle à calcul, jusqu'à l'arrivée des calculatrices.",
+fig: () => svg(300, 120, `${[[1, 2], [2, 4], [3, 8], [4, 16], [5, 32], [6, 64]].map(([e, v], i) => `<rect x="${20 + i * 44}" y="20" width="40" height="30" class="f-soft"/>${T(40 + i * 44, 40, e, 'font-size="12"')}<rect x="${20 + i * 44}" y="50" width="40" height="30" class="f-fill2"/>${T(40 + i * 44, 70, v, 'font-size="12"')}`).join("")}${T(150, 105, "4 · 16 = 64 ⟷ 2 + 4 = 6", 'font-size="12"')}`, "table des puissances de 2"),
+ex: () => { const a = ri(3, 9), b = ri(3, 9);
+return { q: `Même idée : \\(2^{${a}} \\cdot 2^{${b}} = 2^{n}\\). Que vaut \\(n\\) ?`, value: a + b, sol: `On additionne les exposants : \\(n = ${a} + ${b} = ${a + b}\\).` }; } },
+{ t: "Événement", titre: "Pascal et Fermat inventent les probabilités", lien: "Probabilités",
+txt: "En 1654, Blaise Pascal et Pierre de Fermat s'écrivent des lettres à propos de jeux de hasard : comment partager équitablement la mise d'une partie interrompue ? Les questions d'un joueur, le chevalier de Méré, sur les dés, sont aussi au cœur de leurs échanges. Ces lettres sont considérées comme le début du calcul des probabilités.",
+fig: () => svg(300, 110, `<rect x="80" y="25" width="60" height="60" rx="10" class="f-shape"/><rect x="160" y="25" width="60" height="60" rx="10" class="f-shape"/>${[[95, 40], [125, 70], [110, 55]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" class="f-head"/>`).join("")}${[[175, 40], [205, 40], [175, 70], [205, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" class="f-head"/>`).join("")}`, "deux dés"),
+ex: () => { const t = ri(4, 10), n = 6 - Math.abs(7 - t);
+return { q: `On lance deux dés (36 résultats possibles, en distinguant les dés). De combien de façons peut-on obtenir une somme de ${t} ?`, value: n, sol: `Les couples : ${[...Array(6)].map((_, i) => i + 1).filter((a) => t - a >= 1 && t - a <= 6).map((a) => "(" + a + " ; " + (t - a) + ")").join(", ")} : ${n} façons sur 36.` }; } },
+{ t: "Portrait", titre: "Emmy Noether, la symétrie au cœur de la physique", lien: "Symétries",
+txt: "Emmy Noether (1882–1935) est une mathématicienne allemande. À Göttingen, elle donne d'abord ses cours sous le nom d'un collègue, car une femme ne peut pas y enseigner officiellement. Son théorème relie chaque symétrie d'un phénomène physique à une grandeur qui se conserve. À sa mort, Einstein la décrit comme un génie mathématique créatif de premier plan.",
+fig: () => { const p = [...Array(6)].map((_, k) => f1(150 + 50 * Math.cos((k * Math.PI) / 3)) + "," + f1(62 + 50 * Math.sin((k * Math.PI) / 3))).join(" ");
+return svg(300, 125, `<polygon points="${p}" class="f-fill2"/>${[0, 1, 2, 3, 4, 5].map((k) => `<line x1="${f1(150 - 60 * Math.cos((k * Math.PI) / 6))}" y1="${f1(62 - 60 * Math.sin((k * Math.PI) / 6))}" x2="${f1(150 + 60 * Math.cos((k * Math.PI) / 6))}" y2="${f1(62 + 60 * Math.sin((k * Math.PI) / 6))}" class="f-accent" stroke-dasharray="4 3"/>`).join("")}`, "hexagone régulier et ses axes de symétrie"); },
+ex: () => { const P = [[3, "triangle équilatéral"], [4, "carré"], [5, "pentagone régulier"], [6, "hexagone régulier"], [8, "octogone régulier"]], c = [...P].sort(() => Math.random() - 0.5).slice(0, 3), s = c.reduce((a, x) => a + x[0], 0);
+return { q: `Combien d'axes de symétrie en tout pour un ${c[0][1]}, un ${c[1][1]} et un ${c[2][1]} ?`, value: s, sol: `Un polygone régulier a autant d'axes que de côtés : \\(${c.map((x) => x[0]).join(" + ")} = ${s}\\).` }; } },
+{ t: "Portrait", titre: "Alan Turing, la machine et le code secret", lien: "Algorithmes",
+txt: "En 1936, le Britannique Alan Turing imagine une machine abstraite qui lit et écrit des symboles sur un ruban : c'est le modèle théorique de tous nos ordinateurs. Pendant la Seconde Guerre mondiale, à Bletchley Park, il joue un rôle majeur pour déchiffrer les messages codés par la machine allemande Enigma.",
+fig: () => svg(300, 110, `${["1", "0", "1", "1", "0", "1"].map((b, i) => `<rect x="${45 + i * 35}" y="45" width="35" height="35" class="${i === 2 ? "f-fill2" : "f-soft"}"/>${T(62 + i * 35, 68, b, 'font-size="15"')}`).join("")}<path d="M132 20 l14 18 l14 -18 z" class="f-headacc"/>${T(152, 100, "ruban de la machine", 'font-size="11"')}`, "ruban d'une machine de Turing"),
+ex: () => { const v = ri(17, 31), b = v.toString(2);
+return { q: `Les ordinateurs comptent en binaire (base 2). Que vaut le nombre binaire ${b} en base 10 ?`, value: v, sol: `${b.split("").map((d, i) => d + " · " + 2 ** (b.length - 1 - i)).join(" + ")} = ${v}.` }; } },
+{ t: "Portrait", titre: "Katherine Johnson, la calculatrice de la NASA", lien: "Vitesse et proportionnalité",
+txt: "Mathématicienne afro-américaine, Katherine Johnson calcule des trajectoires pour la NASA. En 1962, avant de devenir le premier Américain à faire le tour de la Terre en orbite, l'astronaute John Glenn demande qu'elle vérifie à la main les calculs de l'ordinateur. Son histoire est racontée dans le film <i>Les Figures de l'ombre</i>.",
+fig: () => svg(300, 130, `<circle cx="150" cy="65" r="38" class="f-shape"/><ellipse cx="150" cy="65" rx="110" ry="50" class="f-accent" stroke-dasharray="5 4"/><circle cx="260" cy="65" r="6" class="f-dot"/>${T(150, 70, "Terre", 'font-size="12"')}`, "orbite autour de la Terre"),
+ex: () => { const t = pk([0.5, 1.5, 2, 2.5]), d = 28000 * t, ts = String(t).replace(".", ",");
+return { q: `Une capsule en orbite file à environ 28'000 km/h. Quelle distance parcourt-elle en ${ts} h, en km ?`, value: d, sol: `\\(28\\,000 \\cdot ${ts.replace(",", "{,}")} = ${tm(d)}\\) km.` }; } },
+{ t: "Événement", titre: "Zu Chongzhi et l'approximation 355/113", lien: "Fractions et π",
+txt: "Au V<sup>e</sup> siècle, en Chine, l'astronome Zu Chongzhi montre que π est compris entre 3,1415926 et 3,1415927. Il propose la fraction 355/113, qui donne π avec 6 décimales justes. Il faudra presque mille ans pour faire mieux ailleurs dans le monde.",
+fig: () => svg(300, 110, `<rect x="90" y="18" width="120" height="74" rx="10" class="f-shape2"/>${T(150, 48, "355", 'font-size="20"')}<line x1="115" y1="56" x2="185" y2="56" class="f-line" stroke-width="2"/>${T(150, 80, "113", 'font-size="20"')}${T(255, 60, "≈ π", 'font-size="16"')}`, "fraction 355 sur 113"),
+ex: () => ({ q: "Division euclidienne : \\(355 = 113 \\cdot 3 + r\\). Que vaut le reste \\(r\\) ?", value: 16, sol: "\\(113 \\cdot 3 = 339\\) et \\(355 - 339 = 16\\) : \\(\\dfrac{355}{113} = 3 + \\dfrac{16}{113} \\approx 3{,}14159\\)." }) },
+{ t: "Anecdote", titre: "Les pythagoriciens et la musique", lien: "Fractions",
+txt: "Les pythagoriciens, en Grèce antique, remarquent que les sons agréables à l'oreille correspondent à des rapports simples de longueurs de cordes : une corde deux fois plus courte sonne à l'octave, une corde aux 2/3 de la longueur sonne à la quinte, aux 3/4 à la quarte. Pour eux, « tout est nombre ».",
+fig: () => svg(300, 100, `<rect x="20" y="55" width="260" height="20" rx="4" class="f-shape2"/><line x1="35" y1="50" x2="265" y2="50" class="f-line" stroke-width="2"/><path d="M188 50 l-8 12 l16 0 z" class="f-headacc"/>${T(110, 40, "2/3", 'font-size="13"')}`, "corde et chevalet aux deux tiers"),
+ex: () => { const L = pk([48, 60, 72, 84, 96]), [f, nom] = pk([[[2, 3], "la quinte"], [[3, 4], "la quarte"]]), r = (L * f[0]) / f[1];
+return { q: `Une corde mesure ${L} cm. Pour jouer ${nom}, on la raccourcit aux ${f[0]}/${f[1]} de sa longueur. Quelle longueur, en cm ?`, value: r, sol: `\\(${L} \\cdot \\dfrac{${f[0]}}{${f[1]}} = ${r}\\) cm.` }; } },
+{ t: "Portrait", titre: "Florence Nightingale, infirmière et statisticienne", lien: "Statistiques et pourcentages",
+txt: "Pendant la guerre de Crimée (1853–1856), Florence Nightingale constate que bien plus de soldats meurent de maladies évitables, faute d'hygiène, que de leurs blessures. Pour convaincre les autorités, elle invente des diagrammes en forme de rose. En 1858, elle devient la première femme membre de la Société royale de statistique.",
+fig: () => svg(300, 130, `${[[0, 50], [1, 34], [2, 56], [3, 26], [4, 44], [5, 30], [6, 52], [7, 22]].map(([k, r]) => { const a1 = (k * Math.PI) / 4, a2 = ((k + 1) * Math.PI) / 4; return `<path d="M150 65 L${f1(150 + r * Math.cos(a1))} ${f1(65 + r * Math.sin(a1))} A${r} ${r} 0 0 1 ${f1(150 + r * Math.cos(a2))} ${f1(65 + r * Math.sin(a2))} Z" class="${k % 2 ? "f-fill2" : "f-shape"}"/>`; }).join("")}`, "diagramme en rose"),
+ex: () => { const N = pk([800, 1200, 1500, 2000]), p = pk([60, 70, 75, 80]), m = (N * p) / 100;
+return { q: `Sur ${mil(N)} décès, ${mil(m)} sont dus à des maladies évitables. Quel pourcentage cela représente-t-il ?`, value: p, sol: `\\(${tm(m)} \\div ${tm(N)} = ${p / 100}\\)`.replace(".", "{,}") + `, soit ${p} %.` }; } },
+{ t: "Événement", titre: "Le mètre, mesuré sur la Terre", lien: "Conversions",
+txt: "En 1791, la France révolutionnaire définit le mètre comme la dix-millionième partie du quart de méridien terrestre (du pôle Nord à l'équateur). Pour le mesurer, Delambre et Méchain arpentent de 1792 à 1798 le méridien de Dunkerque à Barcelone, par triangulation. Le système métrique, avec ses unités qui vont de 10 en 10, est aujourd'hui utilisé presque partout.",
+fig: () => svg(300, 140, `<path d="M60 125 A110 110 0 0 1 170 15" class="f-accent" stroke-width="3"/><line x1="60" y1="125" x2="170" y2="125" class="f-line" stroke-dasharray="4 3"/><line x1="170" y1="125" x2="170" y2="15" class="f-line" stroke-dasharray="4 3"/>${T(178, 12, "pôle", 'font-size="11"')}${T(45, 138, "équateur", 'font-size="11"')}${T(220, 70, "10'000 km", 'font-size="13"')}`, "quart de méridien"),
+ex: () => { const a = ri(1, 9), b = ri(1, 9), v = a * 1000 + b * 100;
+return { q: `Une étape de triangulation mesure ${a},${b} km. Combien cela fait-il de mètres ?`, value: v, sol: `\\(1\\) km \\(= 1\\,000\\) m : \\(${a}{,}${b} \\cdot 1\\,000 = ${tm(v)}\\) m.` }; } },
+{ t: "Portrait", titre: "Omar Khayyam, poète et calendrier", lien: "Calcul",
+txt: "Le Persan Omar Khayyam (XI<sup>e</sup>–XII<sup>e</sup> siècle) est célèbre pour ses poèmes, mais il était aussi mathématicien et astronome. Il résout des équations du troisième degré à l'aide de figures et participe, vers 1079, à la réforme du calendrier persan, plus précis que le calendrier julien utilisé alors en Europe.",
+fig: () => svg(300, 120, `<rect x="80" y="15" width="140" height="95" rx="8" class="f-shape2"/><rect x="80" y="15" width="140" height="22" rx="8" class="f-fill"/>${[...Array(4)].map((_, r) => [...Array(7)].map((_, c) => `<rect x="${88 + c * 18}" y="${44 + r * 16}" width="12" height="10" class="${(r * 7 + c) % 9 === 0 ? "f-fill2" : "f-soft"}"/>`).join("")).join("")}`, "calendrier"),
+ex: () => { const n = ri(2, 5);
+return { q: `Dans notre calendrier, sur 4 ans, 3 années ont 365 jours et une en a 366. Combien de jours en ${4 * n} ans ?`, value: 1461 * n, sol: `4 ans : \\(3 \\cdot 365 + 366 = ${tm(1461)}\\) jours. Donc \\(${n} \\cdot ${tm(1461)} = ${tm(1461 * n)}\\) jours.` }; } },
+{ t: "Anecdote", titre: "Le dernier théorème de Fermat", lien: "Puissances",
+txt: "Vers 1637, Pierre de Fermat écrit dans la marge de son exemplaire de l'<i>Arithmétique</i> de Diophante qu'aucune puissance supérieure à 2 ne peut s'écrire comme somme de deux puissances semblables (par exemple, jamais a³ + b³ = c³ avec des entiers), et qu'il en a une démonstration merveilleuse que la marge est trop étroite pour contenir. Il a fallu attendre Andrew Wiles, en 1994, pour une démonstration complète.",
+fig: () => svg(300, 120, `<rect x="70" y="15" width="160" height="95" rx="4" class="f-shape2"/><line x1="185" y1="15" x2="185" y2="110" class="f-line"/>${[0, 1, 2, 3, 4].map((i) => `<line x1="80" y1="${32 + i * 15}" x2="175" y2="${32 + i * 15}" class="f-grid"/>`).join("")}${T(207, 45, "xⁿ+yⁿ", 'font-size="10" class="f-accent f-txt"')}${T(207, 62, "≠ zⁿ", 'font-size="10" class="f-accent f-txt"')}`, "livre annoté dans la marge"),
+ex: () => ({ q: "Presque ! Calcule \\(6^3 + 8^3\\) (à comparer avec \\(9^3 = 729\\)).", value: 728, sol: "\\(216 + 512 = 728\\) : il manque 1 pour faire \\(9^3\\). Fermat avait raison, ça ne tombe jamais juste." }) },
+{ t: "Anecdote", titre: "Les grains de blé de l'échiquier", lien: "Puissances",
+txt: "Selon une légende indienne, l'inventeur des échecs demanda comme récompense un grain de blé sur la première case de l'échiquier, 2 sur la deuxième, 4 sur la troisième, et ainsi de suite en doublant jusqu'à la 64<sup>e</sup> case. Le roi accepta en souriant… avant de découvrir que tout le blé du monde n'y suffirait pas.",
+fig: () => svg(300, 130, `${[...Array(4)].map((_, r) => [...Array(4)].map((_, c) => `<rect x="${90 + c * 30}" y="${5 + r * 30}" width="30" height="30" class="${(r + c) % 2 ? "f-shape2" : "f-soft"}"/>`).join("")).join("")}${[1, 2, 4, 8].map((v, c) => T(105 + c * 30, 115, v, 'font-size="12"')).join("")}`, "échiquier et grains qui doublent"),
+ex: () => { const n = ri(8, 16);
+return { calc: true , q: `Combien de grains sur la ${n}<sup>e</sup> case ?`, value: 2 ** (n - 1), sol: `Case \\(n\\) : \\(2^{n-1}\\) grains. \\(2^{${n - 1}} = ${tm(2 ** (n - 1))}\\).` }; } },
+{ t: "Anecdote", titre: "Les quipus des Incas", lien: "Numération",
+txt: "L'Empire inca n'utilisait pas d'écriture, mais ses fonctionnaires tenaient des comptes très précis avec des quipus : des cordelettes à nœuds. Sur chaque cordelette, les nœuds sont groupés par position, comme nos chiffres : un groupe pour les centaines, un pour les dizaines, un pour les unités. C'est une numération en base 10.",
+fig: () => svg(300, 130, `<line x1="30" y1="15" x2="270" y2="15" class="f-line" stroke-width="3"/>${[60, 120, 180, 240].map((x, i) => `<line x1="${x}" y1="15" x2="${x}" y2="120" class="f-blue" stroke-width="2"/>${[...Array([3, 2, 4, 1][i])].map((_, k) => `<circle cx="${x}" cy="${35 + k * 9}" r="4" class="f-head"/>`).join("")}${[...Array([1, 5, 0, 3][i])].map((_, k) => `<circle cx="${x}" cy="${80 + k * 8}" r="4" class="f-dot"/>`).join("")}`).join("")}`, "quipu à cordelettes et nœuds"),
+ex: () => {
+const nb = (k) => (k ? k + " nœud" + (k > 1 ? "s" : "") : "aucun nœud"), A = [ri(1, 6), ri(0, 9), ri(5, 9)], Bc = [ri(1, 3), ri(3, 9), ri(10 - A[2], 9)];
+const va = 100 * A[0] + 10 * A[1] + A[2], vb = 100 * Bc[0] + 10 * Bc[1] + Bc[2];
+return { q: `Un fonctionnaire inca note les lamas de deux villages. Cordelette du village A : ${nb(A[0])} aux centaines, ${nb(A[1])} aux dizaines, ${nb(A[2])} aux unités. Cordelette du village B : ${nb(Bc[0])} aux centaines, ${nb(Bc[1])} aux dizaines, ${nb(Bc[2])} aux unités. Combien de lamas en tout ?`, value: va + vb, sol: `Village A : \\(${va}\\) ; village B : \\(${vb}\\). Total : \\(${va} + ${vb} = ${va + vb}\\). Une cordelette de résumé porterait ce total.` }; } },
+
+{ t: "Anecdote", titre: "Zénon : Achille ne rattrape jamais la tortue ?", lien: "Fractions et vitesses",
+txt: "Vers 450 av. J.-C., le Grec Zénon d'Élée raconte : Achille court dix fois plus vite qu'une tortue partie avant lui. Quand il arrive là où était la tortue, elle a un peu avancé ; quand il y arrive, elle a encore avancé… Il ne la rattraperait donc jamais ? Le paradoxe a intrigué les penseurs pendant des siècles. La réponse : une somme d'une infinité de morceaux de plus en plus petits peut rester finie.",
+fig: () => svg(300, 110, `<line x1="20" y1="70" x2="280" y2="70" class="f-line"/>${[0, 1, 2, 3].map((k) => { const x = 30 + 240 * (1 - Math.pow(0.5, k)); return `<line x1="${x}" y1="62" x2="${x}" y2="78" class="f-line"/>`; }).join("")}<rect x="30" y="40" width="120" height="14" class="f-fill2"/><rect x="150" y="40" width="60" height="14" class="f-shape"/><rect x="210" y="40" width="30" height="14" class="f-fill2"/><rect x="240" y="40" width="15" height="14" class="f-shape"/>${T(90, 96, "1/2")}${T(180, 96, "1/4")}${T(225, 96, "1/8")}${T(262, 30, "…")}`, "une longueur découpée en moitiés successives"),
+ex: () => { const n = pk([3, 4, 5]), v = 1 - Math.pow(0.5, n);
+return { q: `On parcourt la moitié d'un chemin de 1 km, puis la moitié de ce qui reste, et ainsi de suite. Distance parcourue (en km) après ${n} étapes ?`, value: v, sol: `\\(${[...Array(n)].map((_, k) => "\\frac{1}{" + 2 ** (k + 1) + "}").join(" + ")} = ${dec(v, 4)}\\) km : il reste \\(\\frac{1}{${2 ** n}}\\) km.` }; } },
+{ t: "Anecdote", titre: "Le carré magique de Dürer (1514)", lien: "Calcul et équations",
+txt: "Dans sa gravure <i>Melencolia I</i>, l'artiste allemand Albrecht Dürer a placé un carré magique de 4 cases sur 4 : chaque ligne, chaque colonne et chaque diagonale a la même somme, 34. Les deux cases du milieu de la dernière ligne indiquent l'année de la gravure : 15 et 14.",
+fig: () => { const M = [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14, 1]];
+return svg(300, 160, M.map((row, i) => row.map((v, j) => `<rect x="${86 + j * 32}" y="${12 + i * 34}" width="32" height="34" class="${i === 3 && (j === 1 || j === 2) ? "f-fill2" : "f-soft"}"/>${T(102 + j * 32, 34 + i * 34, v)}`).join("")).join(""), "le carré magique de Dürer"); },
+ex: () => { const [r, c] = pk([[0, 1], [1, 2], [2, 0], [3, 0], [1, 0], [2, 3]]), M = [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14, 1]];
+return { q: `Dans le carré de Dürer, chaque ligne a pour somme 34. La ligne ${r + 1} contient ${M[r].map((v, j) => (j === c ? "?" : v)).join(", ")}. Que vaut la case manquante ?`, value: M[r][c], sol: `\\(34 - (${M[r].filter((_, j) => j !== c).join(" + ")}) = ${M[r][c]}\\).` }; } },
+{ t: "Événement", titre: "Galilée et la chute des corps", lien: "Fonctions du second degré",
+txt: "Vers 1600, Galilée montre qu'un objet qui tombe (sans frottement de l'air) parcourt une distance proportionnelle au carré du temps de chute : deux fois plus de temps, quatre fois plus de distance. Il l'a mesuré avec des billes sur des plans inclinés. L'expérience du haut de la tour de Pise est sans doute une légende. Aujourd'hui on écrit \\(d = 4{,}9\\,t^2\\) (d en m, t en s).",
+fig: () => svg(300, 140, `<line x1="60" y1="10" x2="60" y2="130" class="f-line"/>${[0, 1, 2, 3].map((t) => `<circle cx="60" cy="${14 + 12 * t * t}" r="6" class="f-dot"/><line x1="70" y1="${14 + 12 * t * t}" x2="90" y2="${14 + 12 * t * t + [-4, 6, 0, 0][t]}" class="f-line"/><text x="96" y="${18 + 12 * t * t + [-4, 6, 0, 0][t]}" class="f-txt" font-size="12">t = ${t} s : ${String(+(4.9 * t * t).toFixed(1)).replace(".", ",")} m</text>`).join("")}`, "une bille qui tombe, positions à 0, 1, 2 et 3 secondes"),
+ex: () => { const t = pk([2, 3, 4, 5]);
+return { q: `Avec \\(d = 4{,}9\\,t^2\\), quelle distance (en m) un objet parcourt-il en ${t} secondes de chute ?`, value: r2(4.9 * t * t, 1), sol: `\\(4{,}9 \\cdot ${t}^2 = 4{,}9 \\cdot ${t * t} = ${dec(4.9 * t * t, 1)}\\) m.` }; } },
+{ t: "Événement", titre: "Kepler et la musique des planètes", lien: "Puissances et racines",
+txt: "En 1619, Johannes Kepler publie sa troisième loi : pour toutes les planètes, le carré de la durée de révolution autour du Soleil, divisé par le cube de la distance moyenne au Soleil, donne le même nombre. Avec les années et l'unité astronomique (UA, distance Terre–Soleil), on obtient simplement \\(T^2 = a^3\\).",
+fig: () => svg(300, 150, `<circle cx="150" cy="75" r="12" class="f-fill"/>${[30, 50, 72].map((r) => `<ellipse cx="150" cy="75" rx="${r * 1.6}" ry="${r}" class="f-line" fill="none"/>`).join("")}<circle cx="198" cy="75" r="5" class="f-dot"/><circle cx="150" cy="25" r="4" class="f-dot"/><circle cx="35" cy="75" r="6" class="f-dot"/>`, "orbites de planètes autour du Soleil"),
+ex: () => { const a = pk([4, 9, 16]);
+return { q: `Une planète (imaginaire) tourne à \\(a = ${a}\\) UA du Soleil. Avec \\(T^2 = a^3\\), quelle est sa durée de révolution \\(T\\) (en années) ?`, value: Math.pow(a, 1.5), sol: `\\(T^2 = ${a}^3 = ${a ** 3}\\), donc \\(T = \\sqrt{${a ** 3}} = ${Math.pow(a, 1.5)}\\) ans.` }; } },
+{ t: "Portrait", titre: "Marie Curie et la radioactivité", lien: "Pourcentages et puissances",
+txt: "Marie Skłodowska-Curie découvre avec Pierre Curie le polonium et le radium. Elle est la seule personne à avoir reçu deux prix Nobel dans deux sciences différentes : physique (1903) et chimie (1911). La quantité d'un élément radioactif diminue de moitié pendant une durée fixe, sa « demi-vie » : environ 1600 ans pour le radium, 5730 ans pour le carbone 14.",
+fig: () => svg(300, 130, `<line x1="30" y1="110" x2="280" y2="110" class="f-line"/><line x1="30" y1="110" x2="30" y2="10" class="f-line"/><polyline points="${[...Array(26)].map((_, k) => (30 + k * 10) + "," + (110 - 90 * Math.pow(0.5, k / 6))).join(" ")}" class="f-blue" fill="none" stroke-width="2"/>${[0, 1, 2, 3].map((k) => `<circle cx="${30 + 60 * k}" cy="${110 - 90 * Math.pow(0.5, k)}" r="4" class="f-dot"/>`).join("")}${T(90, 125, "1 demi-vie", 'font-size="11"')}${T(150, 125, "2", 'font-size="11"')}${T(210, 125, "3", 'font-size="11"')}`, "décroissance radioactive : la quantité est divisée par deux à chaque demi-vie"),
+ex: () => { const n = pk([2, 3, 4]), m = pk([32, 48, 64, 80]);
+return { q: `Un échantillon contient ${m} mg de radium. Combien en reste-t-il (en mg) après ${n} demi-vies ?`, value: m / 2 ** n, sol: `On divise ${n} fois par 2 : \\(${m} \\div ${2 ** n} = ${dec(m / 2 ** n, 1)}\\) mg.` }; } },
+{ t: "Événement", titre: "John Snow et la pompe de Broad Street", lien: "Statistiques et proportions",
+txt: "Londres, 1854 : une épidémie de choléra tue plus de 500 personnes en dix jours. Le médecin John Snow note sur un plan les maisons des victimes : elles se regroupent autour d'une pompe à eau de Broad Street. On démonte la poignée de la pompe. Snow compare ensuite les décès selon la compagnie qui fournissait l'eau : c'est l'un des débuts de l'épidémiologie.",
+fig: () => svg(300, 140, `<rect x="20" y="10" width="260" height="120" class="f-soft"/><line x1="20" y1="70" x2="280" y2="70" class="f-line" stroke-width="6"/><line x1="150" y1="10" x2="150" y2="130" class="f-line" stroke-width="6"/>${[[130, 55], [140, 85], [165, 50], [170, 90], [125, 80], [160, 60], [175, 78], [135, 45], [185, 62], [115, 62], [145, 100], [190, 95]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" class="f-dot"/>`).join("")}<rect x="146" y="66" width="8" height="8" class="f-fill"/><line x1="157" y1="77" x2="196" y2="110" class="f-line" stroke-width="1"/>${T(212, 122, "pompe", 'font-size="12"')}`, "plan : décès regroupés autour d'une pompe"),
+ex: () => { const N = pk([520, 560, 600]), p = pk([60, 70, 75, 80, 85]);
+return { q: `Sur ${N} victimes de cette épidémie, ${p} % habitaient à moins de 250 m de la pompe. Combien de victimes cela représente-t-il ?`, value: N * p / 100, sol: `\\(${N} \\cdot ${dec(p / 100)} = ${N * p / 100}\\) victimes.` }; } },
+
+
+{ t: "Portrait", titre: "Évariste Galois, une vie de 20 ans", lien: "Équations du 2e degré", ids: ["eq2disc", "eq2"], need: ["eq2disc"],
+txt: "Évariste Galois naît en 1811 à Bourg-la-Reine, près de Paris. Passionné de mathématiques, il échoue deux fois au concours de l'École polytechnique, en 1828 et en 1829. Il envoie ses travaux à l'Académie des sciences : un premier mémoire n'aboutit pas, un deuxième est perdu à la mort de Joseph Fourier, qui devait le lire, et un troisième est refusé en 1831 parce qu'on le juge trop peu clair. Le 30 mai 1832, il se bat en duel ; il meurt le lendemain, à 20 ans. La nuit d'avant, il écrit une longue lettre à son ami Auguste Chevalier pour résumer ses découvertes. En marge d'un manuscrit relu cette nuit-là, on lit : « je n'ai pas le temps ». La légende en a rajouté : ses idées dataient de plusieurs années. Sa question : une équation se résout-elle « avec une formule », comme celle du 2e degré avec la racine du discriminant ? Il existe des formules pour les degrés 3 et 4, mais aucune formule générale à partir du degré 5 (le Norvégien Niels Abel l'avait montré peu avant). Galois explique pourquoi, et comment savoir, équation par équation, si une telle formule existe. Ses travaux ne sont publiés qu'en 1846, par Joseph Liouville.",
+fig: () => svg(300, 140, [["degré 2", "x = (−b ± √Δ) / 2a", "f-fill2"], ["degrés 3 et 4", "formules (XVIᵉ siècle)", "f-fill2"], ["degré 5", "pas de formule générale", "f-soft"]].map(([a, b, c], i) => `<rect x="10" y="${10 + i * 42}" width="280" height="34" rx="8" class="${c}"/>${T(60, 32 + i * 42, a, 'font-size="12"')}${T(190, 32 + i * 42, b, 'font-size="12"')}`).join(""), "formules de résolution selon le degré"),
+ex: () => { let r1, r2; do { r1 = ri(-9, -2); r2 = ri(2, 9); } while (r1 + r2 === 0);
+const b = -(r1 + r2), c = r1 * r2, D = b * b - 4 * c, s = r2 - r1, p = (v) => (v < 0 ? "(" + v + ")" : v);
+const bx = (b > 0 ? " + " : " - ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x", cc = (c > 0 ? " + " : " - ") + Math.abs(c);
+return { q: `Résous avec le discriminant : \\(x^2${bx}${cc} = 0\\). Quelle est la plus grande solution ?`, value: r2,
+sol: `\\(\\Delta = ${p(b)}^2 - 4 \\cdot 1 \\cdot ${p(c)} = ${D} = ${s}^2\\), donc \\(x = \\dfrac{${-b} \\pm ${s}}{2}\\) : \\(x_1 = ${r1}\\) et \\(x_2 = ${r2}\\). La plus grande est \\(${r2}\\).` }; } },
+{ t: "Portrait", titre: "Hypatie d'Alexandrie", lien: "Mettre un problème en équation", ids: ["eq1", "probeq", "sys2"], need: ["eq1", "probeq"],
+txt: "Hypatie vit à Alexandrie, en Égypte, vers l'an 400. Fille du mathématicien Théon, elle enseigne les mathématiques, l'astronomie et la philosophie ; des élèves viennent de loin pour l'écouter. Aucun de ses écrits ne nous est parvenu. Selon une encyclopédie byzantine, la Souda, elle a commenté l'<i>Arithmétique</i> de Diophante et les <i>Coniques</i> d'Apollonius. En 415, elle est tuée par une foule, pendant de violents conflits politiques et religieux dans la ville. C'est la plus ancienne mathématicienne dont la vie nous soit assez bien connue.",
+fig: () => svg(300, 110, `<rect x="30" y="30" width="168" height="30" class="f-fill2"/><rect x="198" y="30" width="72" height="30" class="f-shape"/>${T(114, 50, "grande partie")}${T(234, 50, "petite", 'font-size="12"')}<path d="M30 72 L270 72" class="f-line"/>${T(150, 92, "somme connue, différence connue", 'font-size="12"')}`, "un nombre partagé en deux parties"),
+ex: () => { const b = ri(12, 40), d = ri(6, 30), a = b + d, S = a + b;
+return { q: `Le premier problème de l'<i>Arithmétique</i> de Diophante, qu'Hypatie a commentée : partager un nombre en deux parties dont on connaît la différence. Partage ${S} en deux parties dont la différence vaut ${d}. Quelle est la plus grande partie ?`, value: a,
+sol: `Si la petite partie vaut \\(x\\), la grande vaut \\(x + ${d}\\) : \\(2x + ${d} = ${S}\\), donc \\(x = ${b}\\) et la grande partie vaut \\(${a}\\). Diophante, lui, partageait 100 avec une différence de 40 : 70 et 30.` }; } },
+{ t: "Événement", titre: "Les Neuf Chapitres et les baguettes à calculer", lien: "Systèmes d'équations", ids: ["sys2"], need: ["sys2"],
+txt: "En Chine, <i>Les Neuf Chapitres sur l'art du calcul</i> rassemblent, il y a environ 2000 ans, 246 problèmes : partages, surfaces, impôts, systèmes d'équations… En 263, le savant Liu Hui en écrit un commentaire célèbre. Pour résoudre un système, on dispose des baguettes à calculer en tableau sur une planche, puis on combine les colonnes : une méthode très proche de celle qu'on enseigne aujourd'hui. Des baguettes rouges et noires distinguent les nombres positifs et les nombres négatifs.",
+fig: () => svg(300, 120, `<rect x="40" y="10" width="220" height="100" rx="8" class="f-shape2"/>${[[70, 5], [110, 2], [190, 2], [230, 5]].map(([x, n]) => [...Array(n)].map((_, j) => `<rect x="${x - 12 + j * 6}" y="22" width="3" height="26" class="f-head"/>`).join("")).join("")}${[90, 210].map((x) => `<line x1="${x - 18}" y1="70" x2="${x + 18}" y2="70" class="f-accent" stroke-width="3"/><line x1="${x - 18}" y1="80" x2="${x + 18}" y2="80" class="f-accent" stroke-width="3"/>`).join("")}`, "baguettes à calculer disposées en colonnes"),
+ex: () => { const c = ri(4, 9), m = ri(2, c - 1), A = 5 * c + 2 * m, B = 2 * c + 5 * m;
+return { q: `À la manière des <i>Neuf Chapitres</i> : 5 buffles et 2 moutons valent ${A} pièces ; 2 buffles et 5 moutons valent ${B} pièces. Combien vaut un buffle, en pièces ?`, value: c,
+sol: `En additionnant : 7 buffles et 7 moutons valent \\(${A + B}\\), donc un buffle et un mouton valent \\(${A + B} \\div 7 = ${c + m}\\). En soustrayant : 3 buffles valent 3 moutons plus \\(${A - B}\\), donc un buffle vaut un mouton plus \\(${A - B} \\div 3 = ${c - m}\\). Un buffle : \\((${c + m} + ${c - m}) \\div 2 = ${c}\\) pièces.` }; } },
+{ t: "Portrait", titre: "Émilie du Châtelet, traductrice de Newton", lien: "Puissances (le carré)", ids: ["puiss"],
+txt: "Émilie du Châtelet (1706–1749) est une savante française. Elle traduit en français et commente le grand livre d'Isaac Newton, les <i>Principia</i> ; sa traduction, publiée après sa mort, est encore aujourd'hui la traduction française de référence. Elle défend aussi une idée alors très discutée : l'énergie d'un objet en mouvement est proportionnelle au carré de sa vitesse. Elle s'appuie sur une expérience du Néerlandais Willem 's Gravesande : des billes lâchées dans de l'argile molle s'enfoncent 4 fois plus profond quand leur vitesse double.",
+fig: () => svg(300, 120, `<rect x="20" y="80" width="260" height="30" class="f-soft"/><circle cx="90" cy="70" r="10" class="f-head"/><path d="M78 80 Q90 92 102 80" class="f-line"/><circle cx="210" cy="82" r="10" class="f-head"/><path d="M198 80 L198 96 Q210 108 222 96 L222 80" class="f-line"/>${T(90, 30, "vitesse v")}${T(210, 30, "vitesse 2v")}${T(210, 50, "4 fois plus profond", 'font-size="11"')}`, "deux billes enfoncées dans l'argile"),
+ex: () => { const d = ri(2, 6), k = ri(3, 5);
+return { q: `Une bille s'enfonce de ${d} mm dans l'argile. Lâchée avec une vitesse ${k} fois plus grande, de combien de millimètres s'enfonce-t-elle ?`, value: d * k * k,
+sol: `La profondeur est proportionnelle au carré de la vitesse : \\(${k}^2 = ${k * k}\\) fois plus, soit \\(${d} \\cdot ${k * k} = ${d * k * k}\\) mm.` }; } },
+{ t: "Événement", titre: "L'os d'Ishango, il y a 20'000 ans", lien: "Nombres premiers", ids: ["arith"],
+txt: "En 1950, le géologue belge Jean de Heinzelin découvre à Ishango, au bord du lac Édouard (aujourd'hui en République démocratique du Congo), un os de babouin couvert d'entailles. Il a environ 20'000 ans. Les entailles sont groupées en trois rangées. Sur l'une d'elles, les groupes comptent 11, 13, 17 et 19 entailles : exactement les nombres premiers entre 10 et 20 ! Hasard ou calcul ? Les spécialistes ne sont pas d'accord, mais c'est l'un des plus anciens objets de comptage connus.",
+fig: () => svg(300, 110, `<path d="M20 50 Q30 30 50 40 L250 40 Q270 30 280 50 Q270 70 250 60 L50 60 Q30 70 20 50 Z" class="f-shape2"/>${[11, 13, 17, 19].map((n, g) => [...Array(n)].map((_, j) => `<line x1="${58 + g * 50 + j * 2.4}" y1="42" x2="${58 + g * 50 + j * 2.4}" y2="58" class="f-line" stroke-width="1"/>`).join("")).join("")}${T(150, 92, "11 · 13 · 17 · 19", 'font-size="13"')}`, "os gravé de groupes d'entailles"),
+ex: () => { const [a, b, L] = pk([[10, 20, [11, 13, 17, 19]], [20, 40, [23, 29, 31, 37]], [30, 50, [31, 37, 41, 43, 47]], [40, 60, [41, 43, 47, 53, 59]]]), v = L.reduce((x, y) => x + y, 0);
+return { q: `Et si l'os portait tous les nombres premiers compris entre ${a} et ${b} ? Combien d'entailles cela ferait-il en tout ?`, value: v,
+sol: `Les nombres premiers entre ${a} et ${b} : ${L.join(", ")}. Total : \\(${L.join(" + ")} = ${v}\\).` }; } },
+{ t: "Anecdote", titre: "Al-Kashi et les 16 décimales de π", lien: "Puissances et cercle", ids: ["puiss", "disque"],
+txt: "En 1424, à Samarcande (dans l'actuel Ouzbékistan), l'astronome persan Jamshid al-Kashi calcule π avec 16 décimales justes. Ce record tiendra environ 170 ans. Sa méthode prolonge celle d'Archimède : il utilise un polygone régulier de 3 · 2<sup>28</sup> côtés, soit plus de 800 millions de côtés, si proche du cercle qu'on ne pourrait pas les distinguer.",
+fig: () => { const pg = (n, r) => [...Array(n)].map((_, k) => f1(150 + r * Math.cos((2 * k * Math.PI) / n)) + "," + f1(62 + r * Math.sin((2 * k * Math.PI) / n))).join(" ");
+return svg(300, 125, `<circle cx="150" cy="62" r="52" class="f-line"/><polygon points="${pg(6, 52)}" class="f-soft"/><polygon points="${pg(12, 52)}" class="f-fill2"/>${T(150, 122, "6 → 12 → 24 → … côtés", 'font-size="12"')}`, "polygones à 6 et 12 côtés inscrits dans un cercle"); },
+ex: () => { const n = ri(5, 10);
+return { calc: true , q: `On part d'un triangle (3 côtés) et on double ${n} fois le nombre de côtés. Combien de côtés a le polygone obtenu ?`, value: 3 * 2 ** n,
+sol: `Doubler ${n} fois, c'est multiplier par \\(2^{${n}} = ${tm(2 ** n)}\\) : \\(3 \\cdot 2^{${n}} = ${tm(3 * 2 ** n)}\\) côtés. Al-Kashi est allé jusqu'à \\(3 \\cdot 2^{28}\\).` }; } },
+{ t: "Événement", titre: "La carte Dufour, la Suisse en relief", lien: "Échelles", ids: ["echelle"], sys: "CH",
+txt: "Le Genevois Guillaume-Henri Dufour, ingénieur et général, dirige la réalisation de la première carte précise de toute la Suisse. Elle paraît de 1845 à 1864, en 25 feuilles, à l'échelle 1:100'000. Les géomètres mesurent le pays par triangulation : un réseau de triangles dont on mesure les angles. Pour le relief, la carte utilise des hachures et un ombrage qui donnent l'impression de voir les montagnes en trois dimensions. Le plus haut sommet de Suisse, la pointe Dufour (4'634 m), porte son nom.",
+fig: () => svg(300, 120, `<rect x="20" y="10" width="260" height="100" rx="6" class="f-shape2"/><path d="M40 95 L95 35 L130 70 L175 25 L240 95 Z" class="f-soft"/><polyline points="60,90 120,60 200,80 250,40" class="f-blue" stroke-width="1.6" fill="none"/>${[[60, 90], [120, 60], [200, 80], [250, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" class="f-dot"/>`).join("")}${T(225, 104, "1:100'000", 'font-size="11"')}`, "carte avec relief et points de triangulation"),
+ex: () => { const d = ri(12, 80);
+return { q: `Sur la carte Dufour (1:100'000), deux villages sont à ${d} mm l'un de l'autre. Quelle est la distance réelle, à vol d'oiseau, en mètres ?`, value: 100 * d,
+sol: `1 mm sur la carte = \\(100\\text{'}000\\) mm = 100 m en réalité. \\(${d} \\cdot 100 = ${tm(100 * d)}\\) m.` }; } },
+{ t: "Événement", titre: "La carte de Cassini, la France mesurée", lien: "Échelles", ids: ["echelle"], sys: "FR",
+txt: "Au XVIII<sup>e</sup> siècle, quatre générations de la famille Cassini travaillent à la carte de France. En 1747, César-François Cassini de Thury lance la première carte détaillée de tout le royaume, à l'échelle 1:86 400. Elle repose sur une triangulation : un immense réseau de triangles dont on mesure les angles depuis les clochers et les collines. Son fils, Jean-Dominique Cassini, poursuit le travail ; les dernières feuilles paraissent en 1815.",
+fig: () => svg(300, 120, `<rect x="20" y="10" width="260" height="100" rx="6" class="f-shape2"/><path d="M60 90 L110 30 L170 80 L230 25 L250 95 Z M110 30 L250 95 M60 90 L170 80 L230 25" class="f-blue" stroke-width="1.4" fill="none"/>${[[60, 90], [110, 30], [170, 80], [230, 25], [250, 95]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" class="f-dot"/>`).join("")}${T(80, 104, "1:86 400", 'font-size="11"')}`, "réseau de triangles sur une carte"),
+ex: () => { const d = ri(3, 12), v = 864 * d;
+return { q: `Sur la carte de Cassini (1:86 400), deux clochers sont à ${d} cm l'un de l'autre. Quelle est la distance réelle, en mètres ?`, value: v,
+sol: `1 cm sur la carte = \\(86\\,400\\) cm = 864 m en réalité. \\(${d} \\times 864 = ${mil(v).replace(/'/g, "\\,")}\\) m.` }; } },
+{ t: "Anecdote", titre: "Le lotus de Bhāskara", lien: "Théorème de Pythagore", ids: ["pyth", "eq1"], need: ["pyth"],
+txt: "En 1150, le mathématicien indien Bhāskara II écrit la <i>Līlāvatī</i>, un livre de problèmes en vers. Selon la tradition, il porterait le nom de sa fille. L'un de ses problèmes : une fleur de lotus dépasse d'une demi-coudée la surface d'un lac. Poussée par le vent, la tige se couche et la fleur touche l'eau à deux coudées de là. Quelle est la profondeur du lac ? La tige, le fond et la surface forment un triangle rectangle.",
+fig: () => svg(300, 140, `<rect x="20" y="40" width="260" height="90" class="f-soft"/><line x1="100" y1="130" x2="100" y2="22" class="f-line" stroke-width="2"/><circle cx="100" cy="18" r="6" class="f-dot"/><line x1="100" y1="130" x2="220" y2="40" class="f-accent" stroke-width="2" stroke-dasharray="4 3"/><circle cx="220" cy="40" r="6" class="f-dot"/><line x1="100" y1="40" x2="220" y2="40" class="f-blue" stroke-width="2"/>${T(160, 34, "s", 'font-size="12"')}${T(86, 32, "h", 'font-size="12"')}${T(86, 90, "d", 'font-size="12"')}`, "lotus, tige couchée et profondeur du lac"),
+ex: () => { const [h, s] = pk([[1, 3], [1, 5], [2, 4], [2, 6], [1, 7], [3, 9]]), d = (s * s - h * h) / (2 * h);
+return { q: `Une fleur de lotus dépasse de ${h} dm la surface de l'eau. Couchée par le vent, elle touche l'eau à ${s} dm de l'endroit où sa tige sortait. Quelle est la profondeur du lac, en dm ?`, value: d,
+sol: `La tige mesure \\(d + ${h}\\). Pythagore : \\((d + ${h})^2 = d^2 + ${s}^2\\), donc \\(${2 * h}d + ${h * h} = ${s * s}\\) et \\(d = ${s * s - h * h} \\div ${2 * h} = ${d}\\) dm.` }; } },
+{ t: "Anecdote", titre: "Héron et la racine de 720", lien: "Racines carrées", ids: ["rac"], need: ["rac"],
+txt: "Héron d'Alexandrie (I<sup>er</sup> siècle) explique dans ses <i>Métriques</i> comment calculer une racine carrée à la main. Pour la racine de 720, il part de 27, car 27² = 729 est proche de 720. Il divise 720 par 27, puis il fait la moyenne de 27 et du quotient. Il trouve 26 + 5/6, soit environ 26,83 ; la vraie valeur est 26,8328… Et l'on peut recommencer avec ce nouveau nombre pour être encore plus précis.",
+fig: () => svg(300, 110, `<rect x="40" y="20" width="80" height="70" class="f-fill2"/><rect x="170" y="27" width="70" height="63" class="f-shape"/>${T(80, 60, "27 × 26,7")}${T(205, 63, "carré ?", 'font-size="12"')}<path d="M126 55 l36 0" class="f-line"/><path d="M158 49 l8 6 l-8 6 z" class="f-head"/>${T(150, 106, "même aire : 720", 'font-size="12"')}`, "rectangle transformé en carré de même aire"),
+ex: () => { const [n, a] = pk([[20, 5], [30, 6], [42, 7], [56, 8], [72, 9], [90, 10]]), v = (a + n / a) / 2;
+return { q: `Fais comme Héron pour \\(\\sqrt{${n}}\\) : pars de ${a}, divise ${n} par ${a}, puis fais la moyenne de ${a} et du quotient. Quel nombre trouves-tu ?`, value: v,
+sol: `\\(${n} \\div ${a} = ${n / a}\\), puis \\((${a} + ${n / a}) \\div 2 = ${dec(v)}\\). Vérification : \\(${dec(v)}^2 = ${dec(v * v)}\\), tout près de ${n}.` }; } },
+{ t: "Anecdote", titre: "Jacques Bernoulli et le nombre e", lien: "Exponentielles", ids: ["expo", "pct"], need: ["expo", "croissance", "modexp", "expfn", "lnexp", "croissexp", "explogfn"],
+txt: "En 1683, Jacques Bernoulli se pose une question d'argent. Un capital placé à 100 % d'intérêt par an double en un an. Et si l'on versait les intérêts deux fois par an (50 % chaque fois), ou chaque mois, ou chaque jour ? Le capital grandit un peu plus à chaque fois, mais il ne dépasse jamais 2,718… fois le capital de départ. Euler appellera plus tard ce nombre e : c'est la base de la fonction exponentielle.",
+fig: () => svg(300, 120, `${[[1, 2], [2, 2.25], [4, 2.441], [12, 2.613], [365, 2.715]].map(([n, v], i) => `<rect x="${25 + i * 52}" y="${100 - (v - 1.6) * 70}" width="40" height="${(v - 1.6) * 70}" class="f-fill2"/>${T(45 + i * 52, 114, n, 'font-size="11"')}${T(45 + i * 52, 92 - (v - 1.6) * 70, String(v).replace(".", ","), 'font-size="10"')}`).join("")}<line x1="20" y1="${100 - (Math.E - 1.6) * 70}" x2="285" y2="${100 - (Math.E - 1.6) * 70}" class="f-accent" stroke-dasharray="4 3"/>`, "capital après un an selon le nombre de versements"),
+ex: () => { const [n, C] = pk([[2, 1000], [2, 4000], [4, 2560], [5, 1000], [5, 5000]]), v = r2(C * (1 + 1 / n) ** n, 6);
+return { q: `On place ${mil(C)} CHF à 100 % par an, avec ${n} versements d'intérêts de ${100 / n} % chacun (chaque versement compte dans le suivant). Quel est le capital au bout d'un an, en CHF ?`, value: v,
+sol: `\\(${tm(C)} \\cdot ${dec(1 + 1 / n)}^{${n}} = ${tm(C)} \\cdot ${dec((1 + 1 / n) ** n, 5)} = ${dm(v)}\\) CHF : plus que le double, mais moins de \\(${tm(C)} \\cdot e \\approx ${dm(C * Math.E, 0)}\\) CHF.` }; } },
+{ t: "Événement", titre: "Al-Bīrūnī mesure la Terre depuis une montagne", lien: "Pythagore et trigonométrie", ids: ["pyth", "trigo"], need: ["pyth"],
+txt: "Vers 1020, le savant persan al-Bīrūnī mesure la Terre depuis une montagne, au nord-ouest de l'Inde (dans l'actuel Pakistan). Il mesure d'abord la hauteur de la montagne. Puis, depuis le sommet, il mesure le très petit angle entre l'horizontale et la ligne de l'horizon. Avec la trigonométrie, il en déduit le rayon de la Terre, à moins de 1 % de la valeur actuelle (6'371 km).",
+fig: () => svg(300, 140, `<path d="M20 140 A170 170 0 0 1 280 140" class="f-shape2"/><polygon points="120,58 135,30 150,58" class="f-shape"/><line x1="135" y1="30" x2="240" y2="70" class="f-accent" stroke-dasharray="4 3"/><line x1="135" y1="30" x2="260" y2="30" class="f-line" stroke-dasharray="2 3"/><circle cx="240" cy="70" r="4" class="f-dot"/>${T(250, 90, "horizon", 'font-size="11"')}`, "ligne de visée de la montagne vers l'horizon"),
+ex: () => { const h = pk([0.5, 1, 2, 3]), d = Math.sqrt((6371 + h) ** 2 - 6371 ** 2), v = Math.round(d);
+return { q: `Depuis un sommet à ${String(h).replace(".", ",")} km d'altitude, à quelle distance se trouve l'horizon ? Le rayon de la Terre vaut 6'371 km et la ligne de visée touche la Terre à angle droit. Arrondis au km.`, value: v,
+sol: `Triangle rectangle : hypoténuse \\(6\\text{'}371 + ${dec(h, 1)}\\), côté \\(6\\text{'}371\\). \\(d = \\sqrt{${dec(6371 + h, 1).replace(/^(\d)(\d{3})/, "$1\\text{'}$2")}^2 - 6\\text{'}371^2} \\approx ${v}\\) km.` }; } },
+{ t: "Événement", titre: "Newton, Leibniz et la querelle de la dérivée", lien: "Dérivées", ids: ["derivregles", "nbderive", "derivref"], need: ["derivregles", "nbderive", "derivref"],
+txt: "Vers 1665, le jeune Isaac Newton invente en Angleterre une méthode pour calculer des vitesses qui changent sans cesse : ce que nous appelons la dérivée. Il ne la publie pas. En Allemagne, Gottfried Wilhelm Leibniz trouve la même idée de son côté et la publie le premier, en 1684, avec la notation dx que l'on utilise encore. Une longue querelle éclate. En 1712, un rapport de la Royal Society de Londres donne raison à Newton… mais Newton, président de cette société, l'avait en grande partie rédigé lui-même. On admet aujourd'hui que les deux ont fait la découverte indépendamment.",
+fig: () => svg(300, 130, `<line x1="30" y1="115" x2="280" y2="115" class="f-line"/><line x1="40" y1="125" x2="40" y2="10" class="f-line"/><path d="M40 112 Q140 110 260 20" class="f-blue" stroke-width="2" fill="none"/><line x1="110" y1="128" x2="250" y2="40" class="f-accent" stroke-width="1.6"/><circle cx="180" cy="84" r="4" class="f-dot"/>${T(205, 110, "pente = f'(x)", 'font-size="11"')}`, "courbe et sa tangente"),
+ex: () => { let a, b, k, v; do { a = ri(2, 5); b = R.nz(-6, 6); k = ri(1, 4); v = 2 * a * k + b; } while (v === 0 || v === 1);
+return { q: `Avec \\(f(x) = ${a}x^2 ${b < 0 ? "-" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}x\\), calcule le nombre dérivé \\(f'(${k})\\).`, value: v,
+sol: `\\(f'(x) = ${2 * a}x ${b < 0 ? "-" : "+"} ${Math.abs(b)}\\), donc \\(f'(${k}) = ${2 * a} \\cdot ${k} ${b < 0 ? "-" : "+"} ${Math.abs(b)} = ${v}\\).` }; } },
+{ t: "Portrait", titre: "Maria Gaetana Agnesi et la « sorcière »", lien: "Fonctions", ids: ["fimg"], need: ["fimg"],
+txt: "En 1748, l'Italienne Maria Gaetana Agnesi publie à Milan les <i>Instituzioni analitiche</i>, un grand manuel d'algèbre et d'analyse écrit pour les étudiants. C'est l'un des premiers livres de mathématiques importants écrits par une femme. Elle y étudie une courbe en forme de cloche, qu'on appelle aujourd'hui la « courbe d'Agnesi ». En anglais, on la surnomme « witch of Agnesi » (la sorcière d'Agnesi), à cause d'une erreur de traduction : le mot italien <i>versiera</i> (« qui tourne ») a été confondu avec <i>avversiera</i> (« diablesse »).",
+fig: () => svg(300, 120, `<line x1="20" y1="100" x2="280" y2="100" class="f-line"/><line x1="150" y1="110" x2="150" y2="10" class="f-line"/><polyline points="${[...Array(41)].map((_, i) => { const x = -4 + i * 0.2; return f1(150 + x * 30) + "," + f1(100 - 70 / (1 + x * x)); }).join(" ")}" class="f-blue" stroke-width="2" fill="none"/>${T(225, 60, "y = a³ / (x² + a²)", 'font-size="12"')}`, "courbe d'Agnesi en forme de cloche"),
+ex: () => { const a = pk([4, 6, 8, 10]);
+return { q: `La courbe d'Agnesi : \\(f(x) = \\dfrac{${a ** 3}}{x^2 + ${a * a}}\\) (ici \\(a = ${a}\\)). Calcule \\(f(${a})\\).`, value: a / 2,
+sol: `\\(f(${a}) = \\dfrac{${a ** 3}}{${a * a} + ${a * a}} = \\dfrac{${a ** 3}}{${2 * a * a}} = ${a / 2}\\).` }; } },
+
+
+{ t: "Événement", titre: "Une équation du 2e degré il y a 3800 ans", lien: "Équations du 2e degré", ids: ["eq2disc", "eq2fact", "eq2"], need: ["eq2disc", "eq2fact"],
+txt: "Une tablette d'argile conservée au British Museum (BM 13901), écrite en Mésopotamie vers 1800 av. J.-C., commence ainsi : « J'ai additionné la surface et le côté de mon carré : 45. » Les scribes comptaient en base 60 : ce « 45 » vaut 45/60, soit 3/4. En langage moderne : x² + x = 3/4. La tablette donne la recette : prends la moitié de 1, soit 1/2 ; multiplie-la par elle-même : 1/4 ; ajoute-la à 3/4 : 1 ; la racine de 1 est 1 ; enlève le 1/2 : le côté vaut 1/2. C'est notre « complétion du carré », plus de 3000 ans avant les lettres de l'algèbre.",
+fig: () => svg(300, 130, `<rect x="70" y="20" width="90" height="90" class="f-shape"/>${T(115, 70, "x²")}<rect x="160" y="20" width="22" height="90" class="f-fill2"/><rect x="182" y="20" width="22" height="90" class="f-fill2"/>${T(182, 124, "x · 1", 'font-size="12"')}${T(115, 124, "x", 'font-size="12"')}${T(250, 70, "= 3/4", 'font-size="14"')}`, "un carré et une bande de largeur 1 coupée en deux"),
+ex: () => { const x = ri(4, 12), c = x * x + x;
+return { q: `Applique la recette du scribe à \\(x^2 + x = ${c}\\) (avec \\(x\\) positif) : ajoute \\(\\frac{1}{4}\\), prends la racine, enlève \\(\\frac{1}{2}\\). Que vaut \\(x\\) ?`, value: x,
+sol: `\\(${c} + \\frac{1}{4} = ${dec(c + 0.25)} = ${dec(x + 0.5, 1)}^2\\), donc \\(x + \\frac{1}{2} = ${dec(x + 0.5, 1)}\\) et \\(x = ${x}\\). Vérification : \\(${x * x} + ${x} = ${c}\\).` }; } },
+{ t: "Portrait", titre: "Viète met des lettres dans les calculs", lien: "Transformer une formule", ids: ["formule", "tradalg"], need: ["formule"],
+txt: "Jusqu'à la fin du XVI<sup>e</sup> siècle, les problèmes d'algèbre s'écrivaient en phrases, avec des nombres précis. En 1591, dans son <i>Introduction à l'art analytique</i> (<i>In artem analyticem isagoge</i>, publiée à Tours), le Français François Viète, juriste et conseiller du roi, a une idée simple et puissante : désigner les quantités inconnues par des voyelles (A, E…) et les quantités connues par des consonnes (B, C, D…). On peut alors écrire une règle valable pour tous les nombres à la fois : une formule. Viète était aussi un as du déchiffrement : pour le roi Henri IV, il a décodé des lettres secrètes espagnoles.",
+fig: () => svg(300, 110, `${[["A", "f-fill2"], ["E", "f-fill2"], ["B", "f-soft"], ["C", "f-soft"], ["D", "f-soft"]].map(([l, c], i) => `<rect x="${22 + i * 54}" y="22" width="44" height="44" rx="8" class="${c}"/>${T(44 + i * 54, 51, l, 'font-size="20"')}`).join("")}${T(71, 92, "inconnues", 'font-size="12"')}${T(179, 92, "connues", 'font-size="12"')}`, "voyelles pour les inconnues, consonnes pour les quantités connues"),
+ex: () => { const B = ri(8, 14), b = ri(4, 7), h = ri(3, 9), A = ((B + b) * h) / 2;
+return { q: `L'aire d'un trapèze est donnée par la formule \\(A = \\frac{(B + b) \\cdot h}{2}\\), valable pour tous les trapèzes. Un trapèze a une aire de \\(${dec(A, 1)}\\) cm², et ses bases mesurent \\(B = ${B}\\) cm et \\(b = ${b}\\) cm. Quelle est sa hauteur \\(h\\), en cm ?`, value: h,
+sol: `On isole \\(h\\) : \\(h = \\frac{2A}{B + b} = \\frac{${dec(2 * A, 1)}}{${B + b}} = ${h}\\) cm.` }; } },
+{ t: "Anecdote", titre: "La sphère et le cylindre sur la tombe d'Archimède", lien: "Volumes : cône, boule", ids: ["volcone"], need: ["volcone"],
+txt: "Archimède (vers 287–212 av. J.-C.) était si fier d'une de ses découvertes qu'il voulait la voir sur sa tombe : une boule enfermée dans un cylindre qui la touche de partout a exactement les deux tiers du volume de ce cylindre. En 75 av. J.-C., Cicéron, alors questeur en Sicile, cherche cette tombe à Syracuse ; les habitants affirment qu'elle n'existe pas. Il la retrouve dans les broussailles, près d'une porte de la ville, grâce à une petite colonne surmontée d'une sphère et d'un cylindre. Il le raconte dans ses <i>Tusculanes</i>.",
+fig: () => svg(300, 140, `<rect x="95" y="15" width="110" height="110" class="f-soft"/><ellipse cx="150" cy="15" rx="55" ry="8" class="f-line" fill="none"/><ellipse cx="150" cy="125" rx="55" ry="8" class="f-line" fill="none"/><circle cx="150" cy="70" r="55" class="f-fill2"/>${T(255, 60, "boule", 'font-size="12"')}${T(255, 78, "= 2/3", 'font-size="12"')}${T(255, 96, "du cylindre", 'font-size="12"')}`, "boule inscrite dans un cylindre"),
+ex: () => { const r = pk([3, 6, 9]), Vc = 2 * r ** 3, Vb = (4 * r ** 3) / 3;
+return { q: `Une boule de rayon ${r} cm est enfermée dans un cylindre de même rayon et de hauteur ${2 * r} cm. Le volume du cylindre vaut \\(${tm(Vc)}\\pi\\) cm³. Le volume de la boule vaut \\(k\\pi\\) cm³ : que vaut \\(k\\) ?`, value: Vb,
+sol: `Boule : \\(\\frac{4}{3}\\pi \\cdot ${r}^3 = ${tm(Vb)}\\pi\\) cm³. Et \\(${tm(Vb)} \\div ${tm(Vc)} = \\frac{2}{3}\\) : la découverte d'Archimède.` }; } },
+{ t: "Événement", titre: "La planche de Galton", lien: "Probabilités et dénombrement", ids: ["proba", "denombr"], need: ["proba", "denombr"],
+txt: "En 1873, le savant anglais Francis Galton fait construire une curieuse machine : une planche inclinée, hérissée de clous en quinconce. Des billes tombent du haut ; à chaque clou, elles partent à gauche ou à droite, au hasard. Le trajet de chaque bille est imprévisible, et pourtant le tas de billes en bas prend toujours la même forme de cloche : peu de billes sur les bords, beaucoup au milieu. Galton la décrit en 1889 dans son livre <i>Natural Inheritance</i>, sous le nom de « quincunx ». La raison : beaucoup plus de chemins mènent au milieu qu'aux bords.",
+fig: () => { let g = ""; for (let r = 0; r < 5; r++) for (let k = 0; k <= r; k++) g += `<circle cx="${150 + (k - r / 2) * 26}" cy="${18 + r * 17}" r="3.5" class="f-head"/>`;
+[1, 4, 6, 4, 1].forEach((n, i) => (g += `<rect x="${92 + i * 24}" y="${132 - n * 6}" width="18" height="${n * 6}" class="f-fill2"/>`));
+return svg(300, 140, g, "planche de Galton : clous en triangle et tas de billes en cloche"); },
+ex: () => { const n = pk([4, 5, 6, 7]), c = 2 ** n;
+return { q: `Une planche de Galton a ${n} rangées de clous : à chaque rangée, la bille va à gauche ou à droite. Combien de chemins différents une bille peut-elle suivre ?`, value: c,
+sol: `2 choix à chacune des ${n} rangées : \\(2^{${n}} = ${c}\\) chemins. Un seul mène tout à gauche : probabilité \\(\\frac{1}{${c}}\\). Bien plus de chemins mènent au milieu.` }; } },
+{ t: "Événement", titre: "Tartaglia, Cardan et le duel du 3e degré", lien: "Équations de degré 3", ids: ["eq3"], need: ["eq3"],
+txt: "Au début du XVI<sup>e</sup> siècle, à Bologne, Scipione del Ferro découvre comment résoudre certaines équations du 3<sup>e</sup> degré, mais garde le secret. Son élève Fior s'en sert pour défier Niccolò Tartaglia en 1535 : chacun propose 30 problèmes à l'autre. Tartaglia trouve une méthode juste avant l'échéance et résout tous les problèmes de Fior, qui ne résout aucun des siens. En 1539, Jérôme Cardan obtient la méthode de Tartaglia en jurant de ne pas la publier. Mais après avoir vu les papiers de del Ferro, il la publie en 1545 dans son <i>Ars magna</i>, en citant del Ferro et Tartaglia. Tartaglia ne le lui pardonnera jamais. Un exemple de l'<i>Ars magna</i> : x³ + 6x = 20.",
+fig: () => svg(300, 110, `<rect x="40" y="35" width="50" height="50" class="f-fill2"/><path d="M40 35 l18 -16 h50 l-18 16 z M90 35 l18 -16 v50 l-18 16 z" class="f-soft"/>${T(65, 64, "x³")}${T(130, 64, "+ 6x", 'font-size="15"')}${T(200, 64, "= 20", 'font-size="15"')}${T(150, 104, "Ars magna, 1545", 'font-size="12" font-style="italic"')}`, "un cube et l'équation de Cardan"),
+ex: () => { const r = pk([2, 3, 4, 5]), p = pk([3, 6, 9, 12]), q = r ** 3 + p * r;
+return { q: `Comme Cardan, cherche une solution entière de \\(x^3 + ${p}x = ${q}\\) (essaie \\(x = 2, 3, 4\\)…). Que vaut \\(x\\) ?`, value: r,
+sol: `\\(${r}^3 + ${p} \\cdot ${r} = ${r ** 3} + ${p * r} = ${q}\\). C'est la seule solution réelle : \\(x^3 + ${p}x\\) augmente toujours quand \\(x\\) augmente.` }; } },
+{ t: "Anecdote", titre: "√2, le nombre qui n'est pas une fraction", lien: "Racines et nombres irrationnels", ids: ["ratden", "contrex", "ensembles"], need: ["ratden", "ensembles"],
+txt: "Pour les pythagoriciens (VI<sup>e</sup>–V<sup>e</sup> siècle av. J.-C.), « tout est nombre » : toute longueur devait pouvoir s'écrire comme un rapport de deux entiers. Or la diagonale d'un carré de côté 1 mesure √2, et l'on démontre que √2 n'est pas une fraction : si √2 = p/q, alors p² = 2q² ; mais p² contient un nombre pair de facteurs 2, et 2q² un nombre impair. Contradiction ! Une légende, rapportée bien plus tard (notamment par Jamblique, vers 300 apr. J.-C.), raconte que le pythagoricien Hippase de Métaponte aurait divulgué ce secret et péri en mer en punition. Rien ne permet de dire si c'est vrai. Aujourd'hui, on préfère écrire 1/√2 sous la forme √2/2, sans racine au dénominateur.",
+fig: () => svg(300, 140, `<rect x="95" y="20" width="100" height="100" class="f-fill2"/><line x1="95" y1="120" x2="195" y2="20" class="f-accent" stroke-width="2.5"/>${T(145, 136, "1", 'font-size="13"')}${T(84, 74, "1", 'font-size="13"')}${T(160, 64, "√2", 'font-size="15" class="f-accent f-txt"')}`, "carré de côté 1 et sa diagonale"),
+ex: () => { const a = pk([6, 10, 14, 18, 22]);
+return { q: `Écris \\(\\dfrac{${a}}{\\sqrt{2}}\\) sans racine au dénominateur, sous la forme \\(k\\sqrt{2}\\). Que vaut \\(k\\) ?`, value: a / 2,
+sol: `On multiplie en haut et en bas par \\(\\sqrt{2}\\) : \\(\\dfrac{${a}\\sqrt{2}}{2} = ${a / 2}\\sqrt{2}\\).` }; } },
+{ t: "Portrait", titre: "Nicole Oresme dessine le mouvement", lien: "Lire un graphique", ids: ["lectgraph", "fimg"], need: ["lectgraph", "fimg"],
+txt: "Au milieu du XIV<sup>e</sup> siècle (vers 1350–1360), le Normand Nicole Oresme, maître à l'université de Paris et plus tard évêque de Lisieux, a l'idée de représenter par un dessin une grandeur qui varie : à l'horizontale, le temps (sa « longitude »), à la verticale, la vitesse (sa « latitude »). C'est un des ancêtres de nos graphiques. Il remarque que l'aire de la figure représente la distance parcourue. Pour un mobile dont la vitesse augmente régulièrement, la figure est un trapèze : la distance est la même que s'il avait avancé tout le temps à sa vitesse moyenne.",
+fig: () => svg(300, 130, `<line x1="40" y1="110" x2="280" y2="110" class="f-line"/><line x1="40" y1="120" x2="40" y2="10" class="f-line"/><polygon points="60,110 60,80 240,30 240,110" class="f-fill2"/><line x1="60" y1="80" x2="240" y2="30" class="f-blue" stroke-width="2"/>${T(150, 124, "temps", 'font-size="11"')}${T(25, 20, "v", 'font-size="12"')}${T(150, 92, "aire = distance", 'font-size="12"')}`, "vitesse croissante et aire du trapèze"),
+ex: () => { const v1 = pk([2, 4, 6]), v2 = pk([10, 12, 14, 16]), t = pk([5, 8, 10, 15]), d = ((v1 + v2) / 2) * t;
+return { q: `Un vélo accélère régulièrement de ${v1} m/s à ${v2} m/s en ${t} secondes. Sur le graphique d'Oresme (vitesse en fonction du temps), l'aire du trapèze donne la distance. Quelle distance parcourt-il, en m ?`, value: d,
+sol: `Vitesse moyenne : \\((${v1} + ${v2}) \\div 2 = ${(v1 + v2) / 2}\\) m/s ; distance : \\(${(v1 + v2) / 2} \\cdot ${t} = ${d}\\) m (l'aire du trapèze).` }; } },
+{ t: "Portrait", titre: "Fermat cherche le maximum", lien: "Optimisation", ids: ["optim", "f2"], need: ["optim"],
+txt: "Vers 1636, bien avant l'invention des dérivées, le Toulousain Pierre de Fermat décrit une méthode pour trouver les maximums et les minimums (<i>Methodus ad disquirendam maximam et minimam</i>), qu'il fait circuler par lettres. Son premier exemple : partager un segment en deux parties dont le produit (l'aire du rectangle qu'elles forment) soit le plus grand possible. Il compare le produit obtenu avec une partie x et avec une partie à peine différente : au maximum, les deux produits sont presque égaux. Réponse : couper le segment en son milieu. Pour Fermat, les mathématiques étaient un loisir : il était conseiller au parlement de Toulouse.",
+fig: () => svg(300, 120, `<rect x="50" y="20" width="120" height="70" class="f-fill2"/><line x1="50" y1="105" x2="260" y2="105" class="f-line" stroke-width="2"/><line x1="170" y1="99" x2="170" y2="111" class="f-accent" stroke-width="2"/>${T(110, 60, "x · (L − x)", 'font-size="12"')}${T(110, 118, "x", 'font-size="12"')}${T(215, 118, "L − x", 'font-size="12"')}`, "segment coupé en deux et rectangle formé par les parties"),
+ex: () => { const L = pk([10, 14, 18, 22, 26]);
+return { q: `On coupe un segment de ${L} cm en deux parties \\(x\\) et \\(${L} - x\\). Quelle est la plus grande aire possible du rectangle de côtés \\(x\\) et \\(${L} - x\\), en cm² ?`, value: (L / 2) ** 2,
+sol: `\\(A(x) = x(${L} - x)\\) : ses zéros sont 0 et ${L}, son sommet est au milieu, en \\(x = ${L / 2}\\). Aire maximale : \\(${L / 2} \\cdot ${L / 2} = ${(L / 2) ** 2}\\) cm² (un carré).` }; } },
+{ t: "Portrait", titre: "Hipparque et la première table de trigonométrie", lien: "Trigonométrie", ids: ["trigo", "trigexact"], need: ["trigo"],
+txt: "Au II<sup>e</sup> siècle av. J.-C., l'astronome grec Hipparque, qui observait le ciel depuis l'île de Rhodes, veut calculer des longueurs qu'on ne peut pas mesurer, dans des triangles formés par la Terre, la Lune et le Soleil. Il dresse une table des « cordes » : pour chaque angle au centre d'un cercle, la longueur de la corde correspondante. Selon Théon d'Alexandrie, il y consacra un traité en douze livres. Ce traité est perdu : on le connaît surtout par l'<i>Almageste</i> de Ptolémée (II<sup>e</sup> siècle apr. J.-C.), qui donne sa propre table. Une corde, c'est deux fois notre sinus de la moitié de l'angle : corde = 2 · r · sin(α/2).",
+fig: () => { const a = 1.2, x1 = 150 + 55 * Math.cos(-a / 2 - 1.57), y1 = 70 + 55 * Math.sin(-a / 2 - 1.57), x2 = 150 + 55 * Math.cos(a / 2 - 1.57), y2 = 70 + 55 * Math.sin(a / 2 - 1.57);
+return svg(300, 140, `<circle cx="150" cy="70" r="55" class="f-line" fill="none"/><line x1="150" y1="70" x2="${f1(x1)}" y2="${f1(y1)}" class="f-line"/><line x1="150" y1="70" x2="${f1(x2)}" y2="${f1(y2)}" class="f-line"/><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="f-accent" stroke-width="2.5"/>${T(150, 58, "α", 'font-size="13"')}${T(150, 30, "corde", 'font-size="11"')}${T(150, 138, "r", 'font-size="12"')}`, "angle au centre et corde d'un cercle"); },
+ex: () => { const R0 = pk([5, 8, 10, 12]), a = pk([40, 50, 70, 80, 100]), c = r2(2 * R0 * Math.sin((a * Math.PI) / 360), 1);
+return { q: `Dans un cercle de rayon ${R0} cm, quelle est la longueur de la corde qui correspond à un angle au centre de ${a}° ? Arrondis au dixième.`, value: c,
+sol: `Le triangle isocèle se coupe en deux triangles rectangles : demi-corde \\(= ${R0} \\cdot \\sin ${a / 2}°\\). Corde \\(= 2 \\cdot ${R0} \\cdot \\sin ${a / 2}° \\approx ${dec(c, 1)}\\) cm.` }; } },
+{ t: "Anecdote", titre: "Thalès et le triangle dans le demi-cercle", lien: "Cercle de Thalès", ids: ["cercthales"], need: ["cercthales"],
+txt: "Dans ses <i>Vies des philosophes</i> (III<sup>e</sup> siècle apr. J.-C.), Diogène Laërce rapporte, d'après l'écrivaine Pamphila, que Thalès de Milet (VI<sup>e</sup> siècle av. J.-C.) fut le premier à inscrire un triangle rectangle dans un cercle, et qu'il sacrifia un bœuf pour fêter sa découverte. D'autres auteurs racontent la même histoire de bœuf à propos de Pythagore : c'est une anecdote, pas un fait établi. La propriété, elle, est sûre, et Euclide la démontre vers 300 av. J.-C. (<i>Éléments</i>, livre III) : si C est sur le cercle de diamètre [AB], l'angle en C est droit. D'où le nom de « cercle de Thalès ».",
+fig: () => svg(300, 130, `<path d="M60 110 A90 90 0 0 1 240 110" class="f-line" fill="none"/><line x1="60" y1="110" x2="240" y2="110" class="f-line"/><polyline points="60,110 105,32 240,110" class="f-fill2"/><path d="M111 43 l10 6 l-6 10" class="f-accent" fill="none" stroke-width="1.6"/>${T(52, 124, "A", 'font-size="12"')}${T(248, 124, "B", 'font-size="12"')}${T(100, 24, "C", 'font-size="12"')}`, "triangle inscrit dans un demi-cercle, angle droit en C"),
+ex: () => { let a; do a = ri(22, 68); while (a === 45);
+return { q: `Le triangle ABC est inscrit dans un demi-cercle de diamètre [AB]. L'angle en A mesure ${a}°. Combien mesure l'angle en B, en degrés ?`, value: 90 - a,
+sol: `L'angle en C est droit (cercle de Thalès). Somme des angles : \\(180° - 90° - ${a}° = ${90 - a}°\\).` }; } },
+{ t: "Événement", titre: "Les identités remarquables d'Euclide", lien: "Identités remarquables", ids: ["idrem", "factor"], need: ["idrem"],
+txt: "Vers 300 av. J.-C., à Alexandrie, Euclide rassemble dans les <i>Éléments</i> les mathématiques de son temps. Il n'y a ni lettres ni signe « = » : tout se dit avec des figures. La proposition 4 du livre II affirme : « Si une droite est coupée au hasard, le carré construit sur la droite entière est égal aux carrés construits sur les deux parties, plus deux fois le rectangle formé par les deux parties. » C'est notre identité (a + b)² = a² + 2ab + b², lue sur un dessin : un grand carré découpé en deux carrés et deux rectangles. Pendant près de deux mille ans, on a appris l'algèbre ainsi, par la géométrie.",
+fig: () => svg(300, 140, `<rect x="80" y="15" width="80" height="80" class="f-shape"/><rect x="160" y="15" width="35" height="80" class="f-fill2"/><rect x="80" y="95" width="80" height="35" class="f-fill2"/><rect x="160" y="95" width="35" height="35" class="f-soft"/>${T(120, 60, "a²")}${T(177, 60, "ab", 'font-size="12"')}${T(120, 117, "ab", 'font-size="12"')}${T(177, 117, "b²", 'font-size="12"')}`, "carré de côté a + b découpé en a², b² et deux rectangles ab"),
+ex: () => { const b = pk([4, 5, 6, 7, 8, 9]);
+return { q: `Par quel nombre \\(k\\) positif faut-il remplacer le trou pour que \\(x^2 + kx + ${b * b}\\) soit le carré \\((x + ${b})^2\\), comme dans la figure d'Euclide ?`, value: 2 * b,
+sol: `\\((x + ${b})^2 = x^2 + 2 \\cdot ${b} \\cdot x + ${b * b}\\) : les deux rectangles valent ensemble \\(${2 * b}x\\), donc \\(k = ${2 * b}\\).` }; } },
+{ t: "Anecdote", titre: "Euclide construit une racine carrée", lien: "Théorème de la hauteur", ids: ["euclide"], need: ["euclide"],
+txt: "Comment dessiner un segment de longueur √(a · b) avec une règle et un compas ? Euclide l'explique dans les <i>Éléments</i> (livre VI, proposition 13) : on met bout à bout deux segments de longueurs a et b, on trace le demi-cercle qui a leur somme pour diamètre, puis la perpendiculaire au point de jonction. La hauteur h obtenue vérifie h² = a · b : c'est le théorème de la hauteur, qui découle des triangles semblables (livre VI, proposition 8). Avec a = 1, on construit √b ; et les Grecs pouvaient ainsi transformer n'importe quel rectangle en un carré de même aire.",
+fig: () => svg(300, 130, `<path d="M50 110 A100 100 0 0 1 250 110" class="f-line" fill="none"/><line x1="50" y1="110" x2="250" y2="110" class="f-line"/><line x1="110" y1="110" x2="110" y2="${f1(110 - Math.sqrt(60 * 140))}" class="f-accent" stroke-width="2.5"/>${T(80, 124, "a", 'font-size="12"')}${T(180, 124, "b", 'font-size="12"')}${T(122, 70, "h", 'font-size="13"')}`, "demi-cercle et hauteur au point de jonction"),
+ex: () => { const [p, q] = pk([[4, 9], [2, 8], [3, 12], [4, 16], [5, 20], [9, 16], [8, 18], [2, 18]]), h = Math.sqrt(p * q);
+return { q: `On met bout à bout deux segments de ${p} cm et ${q} cm, et l'on trace le demi-cercle d'Euclide. Quelle est la hauteur \\(h\\) au point de jonction, en cm ?`, value: h,
+sol: `Théorème de la hauteur : \\(h^2 = ${p} \\cdot ${q} = ${p * q}\\), donc \\(h = \\sqrt{${p * q}} = ${h}\\) cm.` }; } },
+{ t: "Portrait", titre: "Henry Briggs et les logarithmes décimaux", lien: "Logarithmes", ids: ["log", "logbase"], need: ["log"],
+txt: "En 1614, l'Écossais John Napier publie les premiers logarithmes, qui transforment les multiplications en additions. Henry Briggs, professeur à Londres, est enthousiasmé : il fait le voyage jusqu'en Écosse pour le rencontrer en 1615, et les deux hommes conviennent qu'une base 10 serait bien plus pratique, avec log 1 = 0 et log 10 = 1. Briggs calcule alors à la main les logarithmes décimaux des nombres de 1 à 20'000 et de 90'000 à 100'000, avec 14 décimales, et les publie en 1624 dans son <i>Arithmetica logarithmica</i>. Le Hollandais Adriaan Vlacq comble le trou en 1628. Ces tables ont servi aux astronomes, aux navigateurs et aux ingénieurs pendant plus de trois siècles.",
+fig: () => svg(300, 120, `<rect x="70" y="12" width="160" height="96" rx="6" class="f-soft"/>${[["2", "0,30103"], ["3", "0,47712"], ["5", "0,69897"], ["7", "0,84510"]].map(([n, l], i) => T(110, 36 + i * 21, n, 'font-size="13"') + T(180, 36 + i * 21, l, 'font-size="13"')).join("")}<line x1="140" y1="18" x2="140" y2="102" class="f-line"/>`, "extrait d'une table de logarithmes décimaux"),
+ex: () => { const [a, b, n] = pk([[1, 1, 6], [2, 1, 12], [1, 2, 18], [3, 1, 24], [2, 2, 36], [4, 1, 48]]), v = r2(a * 0.30103 + b * 0.47712, 5);
+return { q: `Avec la table de Briggs : \\(\\log 2 \\approx 0{,}30103\\) et \\(\\log 3 \\approx 0{,}47712\\). Sans calculatrice, que vaut \\(\\log ${n}\\) (avec ces valeurs, 5 décimales) ?`, value: v,
+sol: `\\(${n} = ${[a > 1 ? "2^" + a : "2", b > 1 ? "3^" + b : "3"].join(" \\cdot ")}\\), donc \\(\\log ${n} = ${a > 1 ? a + " \\cdot " : ""}\\log 2 + ${b > 1 ? b + " \\cdot " : ""}\\log 3 \\approx ${dec(v, 5)}\\). Une multiplication devient une addition.` }; } },
+{ t: "Portrait", titre: "Willard Libby date le passé au carbone 14", lien: "Exponentielles", ids: ["expo", "modexp", "log"], need: ["expo", "modexp"],
+txt: "Tous les êtres vivants contiennent un peu de carbone 14, un carbone radioactif. À leur mort, ils cessent d'en absorber, et celui qu'ils contiennent disparaît lentement : la moitié en environ 5'730 ans (sa demi-vie). En mesurant ce qui reste dans un os ou un morceau de bois, on calcule depuis quand l'organisme est mort. Le chimiste américain Willard Libby et son équipe mettent au point cette méthode à l'université de Chicago à la fin des années 1940 (premiers résultats publiés en 1949) et la vérifient sur des objets d'âge connu, comme du bois de tombes égyptiennes. Libby reçoit le prix Nobel de chimie en 1960. Il utilisait une demi-vie de 5'568 ans, corrigée plus tard à 5'730 ans.",
+fig: () => svg(300, 120, `${[1, 0.5, 0.25, 0.125, 0.0625].map((f, i) => `<rect x="${30 + i * 50}" y="${100 - f * 80}" width="34" height="${f * 80}" class="f-fill2"/>${T(47 + i * 50, 114, i === 0 ? "0" : i + "×", 'font-size="11"')}`).join("")}${T(200, 24, "demi-vie : 5'730 ans", 'font-size="12"')}`, "carbone 14 restant après 0 à 4 demi-vies"),
+ex: () => { const k = pk([1, 2, 3, 4]), p = 100 / 2 ** k, age = 5730 * k;
+return { q: `Un morceau de bois ancien ne contient plus que ${String(p).replace(".", ",")} % du carbone 14 qu'il avait à sa mort. Avec une demi-vie de 5'730 ans, quel est son âge, en années ?`, value: age,
+sol: `\\(${dec(p, 2)}\\,\\% = 100\\,\\% \\cdot \\left(\\frac{1}{2}\\right)^{${k}}\\) : ${k} demi-vie${k > 1 ? "s" : ""}, soit \\(${k} \\cdot 5\\text{'}730 = ${tm(age)}\\) ans.` }; } },
+{ t: "Portrait", titre: "Joseph Fourier : tout est somme de sinus", lien: "Fonctions trigonométriques", ids: ["trigfn"], need: ["trigfn"],
+txt: "Joseph Fourier, fils d'un tailleur d'Auxerre, devenu préfet de l'Isère sous Napoléon, étudie à Grenoble la propagation de la chaleur. Le 21 décembre 1807, il présente à l'Institut, à Paris, un mémoire qui affirme une chose étonnante : une fonction, même avec des angles ou des sauts, peut s'écrire comme une somme (infinie) de sinus et de cosinus. Lagrange et Laplace doutent ; le travail n'est publié qu'en 1822, dans sa <i>Théorie analytique de la chaleur</i>. Aujourd'hui, ces « séries de Fourier » et leurs descendantes sont partout : analyse des sons et des vibrations, compression de la musique et des images.",
+fig: () => { const p = (f) => [...Array(61)].map((_, i) => { const x = (i / 60) * 2 * Math.PI; return f1(30 + i * 4) + "," + f1(60 - 30 * f(x)); }).join(" ");
+return svg(300, 120, `<line x1="30" y1="60" x2="270" y2="60" class="f-line"/><polyline points="${p((x) => Math.sin(x))}" class="f-line" fill="none" stroke-dasharray="3 3"/><polyline points="${p((x) => Math.sin(x) + Math.sin(3 * x) / 3 + Math.sin(5 * x) / 5)}" class="f-blue" stroke-width="2" fill="none"/>${T(150, 112, "sin x + sin 3x / 3 + sin 5x / 5 : presque un créneau", 'font-size="11"')}`, "somme de sinus qui approche un signal en créneau"); },
+ex: () => { const a = pk([2, 4, 6, 8]), b = ri(2, 5);
+return { q: `Un son est modélisé par \\(f(x) = ${a}\\sin(x) + ${b}\\sin(3x)\\). Calcule \\(f\\left(\\frac{\\pi}{6}\\right)\\).`, value: a / 2 + b,
+sol: `\\(\\sin\\frac{\\pi}{6} = \\frac{1}{2}\\) et \\(\\sin\\left(3 \\cdot \\frac{\\pi}{6}\\right) = \\sin\\frac{\\pi}{2} = 1\\), donc \\(f\\left(\\frac{\\pi}{6}\\right) = ${a} \\cdot \\frac{1}{2} + ${b} \\cdot 1 = ${a / 2 + b}\\).` }; } },
 ];
-const balance = (x, s) => {
-const e = EQ[s], a = e.g(x), b = e.d(x), th = (Math.max(-14, Math.min(14, (a - b) * 1.5)) * Math.PI) / 180;
-const cx = 160, cy = 42, r = 112, xl = cx - r * Math.cos(th), yl = cy + r * Math.sin(th), xr = cx + r * Math.cos(th), yr = cy - r * Math.sin(th);
-const pan = (px, py, val, cls) => L(px, py, px - 30, py + 34, "f-line", 1) + L(px, py, px + 30, py + 34, "f-line", 1) + `<rect x="${px - 38}" y="${py + 34}" width="76" height="20" rx="4" class="${cls}"/>` + T(px, py + 49, val, "middle", 13, "f-txt");
-let g = `<polygon points="${cx - 16},150 ${cx + 16},150 ${cx},${cy}" class="f-shape2"/>` + L(xl, yl, xr, yr, "f-line", 3) + `<circle cx="${cx}" cy="${cy}" r="4" class="f-dot"/>`;
-g += pan(xl, yl, nb(a), "f-fill2") + pan(xr, yr, nb(b), "f-fill2");
-g += T(cx - 100, 166, e.lg, "middle", 12, "f-txt") + T(cx + 100, 166, e.ld, "middle", 12, "f-txt");
-const eq = Math.abs(a - b) < 1e-9;
-return svg(320, 172, g, "balance : " + e.lg + " et " + e.ld) + plain("x = <b>" + nb(x) + "</b> : à gauche " + e.tg(x) + " = <b>" + nb(a) + "</b> ; à droite " + (s ? e.td(x) + " = " : "") + "<b>" + nb(b) + "</b>" + (eq ? ' <b class="act-ok">✓ égalité</b>' : " → " + "pas égaux (" + (a > b ? "gauche" : "droite") + " plus grand)"));
+
+
+
+const IDS = [["eq1", "probeq"], ["eq1", "eq2", "eq2disc"], ["fracadd", "fracmul"], ["rel"], ["prio", "valnum"], ["disque"],
+["prop", "angles", "disque"], ["thales", "simil", "echelle"], ["valnum", "reduire", "distrib"], ["pyth"], ["arith"], ["vol", "volcone"],
+["cart", "affine", "droites"], ["fimg", "affine"], [], ["prio"], ["puiss", "sci"], ["vitesse", "gquot"], ["arith"], ["puiss"],
+["valnum", "prio"], ["eq1", "fracadd", "probeq"], ["puiss", "sci", "log", "expo"], ["proba"], ["polyreg", "simil"], ["puiss"],
+["vitesse", "gquot"], ["disque", "fracadd"], ["fracmul", "prop"], ["pct", "diagr", "stats"], ["echelle", "sci"], ["prio", "eq3"],
+["puiss"], ["puiss", "sci"], ["puiss"],
+["fracadd", "vitesse"], ["eq1", "valnum"], ["valnum", "eq2"], ["puiss", "sci"], ["pct", "expo"], ["pct", "stats"]];
+HISTOIRE.forEach((H, i) => (H.ids = H.ids || IDS[i] || []));
+
+
+
+
+const PLUS = {
+"Le signe « = » a été inventé en 1557": {
+plus: () => { const x = ri(8, 20), P = 14 * x + 15, k = ri(3, 8), N = P + k * x;
+return { intro: `Un étudiant lit <i>The Whetstone of Witte</i>. Le premier jour, il lit 15 pages de plus que d'habitude, puis chaque jour le même nombre \\(x\\) de pages. Au bout de 14 jours, il a lu ${P} pages (on compte le premier jour : \\(14x + 15 = ${P}\\)).`,
+steps: [{ q: "Combien de pages lit-il un jour ordinaire ?", value: x, sol: `\\(14x = ${P} - 15 = ${P - 15}\\), donc \\(x = ${P - 15} \\div 14 = ${x}\\).` },
+{ q: `Le livre a ${N} pages. Combien de jours ordinaires lui faut-il encore pour le finir ?`, value: k, sol: `Il reste \\(${N} - ${P} = ${N - P}\\) pages, soit \\(${N - P} \\div ${x} = ${k}\\) jours.` }] }; } },
+"Al-Khwârizmî, qui a donné son nom à l'algorithme": {
+plus: () => { const b = pk([4, 6, 8, 12, 14]), x = ri(2, 9), c = x * x + b * x, h = b / 2;
+return { intro: `À la manière d'al-Khwârizmî, résous \\(x^2 + ${b}x = ${c}\\) (avec \\(x\\) positif) en complétant le carré : on colle quatre rectangles de largeur \\(${h} \\div 2\\)… ou, plus simplement, on ajoute le carré de \\(${b} \\div 2 = ${h}\\).`,
+steps: [{ q: `Aire du grand carré complété : \\(${c} + ${h}^2\\) = ?`, value: c + h * h, sol: `\\(${c} + ${h * h} = ${c + h * h}\\).` },
+{ q: "Côté du grand carré ?", value: x + h, sol: `\\(\\sqrt{${c + h * h}} = ${x + h}\\) ; c'est \\(x + ${h}\\).` },
+{ q: "Que vaut \\(x\\) ?", value: x, sol: `\\(x = ${x + h} - ${h} = ${x}\\). Vérification : \\(${x * x} + ${b * x} = ${c}\\).` }] }; },
+expert: () => { const b = pk([3, 5, 7, 9]), c = pk([11, 13, 17, 19, 23]), x = -b / 2 + Math.sqrt(b * b / 4 + c);
+return { intro: `Al-Khwârizmî ne traitait que des cas « qui tombent juste ». Résous \\(x^2 + ${b}x = ${c}\\) (\\(x > 0\\)) avec sa méthode, puis vérifie par la formule du second degré.`,
+steps: [{ q: `On complète le carré : \\((x + ${dec(b / 2, 1)})^2 = ${c} + ${dec(b / 2, 1)}^2\\). Que vaut le membre de droite ?`, value: c + b * b / 4, sol: `\\(${c} + ${dec(b * b / 4)} = ${dec(c + b * b / 4)}\\).` },
+{ q: "Solution positive \\(x\\), au centième ?", value: x, round: 0.01, sol: `\\(x = -${dec(b / 2, 1)} + \\sqrt{${dec(c + b * b / 4)}} \\approx ${dec(x)}\\). (Formule : \\(\\Delta = ${b * b + 4 * c}\\), \\(x = \\frac{-${b} + \\sqrt{${b * b + 4 * c}}}{2}\\).)` }] }; } },
+"Les fractions des scribes égyptiens": {
+plus: () => { const [a, b, m, p] = pk([[4, 5, 4, 20], [7, 8, 3, 24], [9, 10, 3, 15], [11, 12, 3, 12], [13, 15, 3, 30]]);
+return { intro: `Méthode des scribes (dite « gloutonne ») pour \\(\\dfrac{${a}}{${b}}\\) : on enlève la plus grande fraction de numérateur 1 possible, ici \\(\\dfrac{1}{2}\\), puis on recommence avec le reste.`,
+steps: [{ q: `Reste : \\(\\dfrac{${a}}{${b}} - \\dfrac{1}{2}\\) = ? (fraction ou décimal)`, value: a / b - 1 / 2, sol: (() => { const g = (x, y) => (y ? g(y, x % y) : x), n = 2 * a - b, d = 2 * b, k = g(n, d); return `\\(\\dfrac{${a}}{${b}} - \\dfrac{1}{2} = \\dfrac{${n}}{${d}}${k > 1 ? " = \\dfrac{" + n / k + "}{" + d / k + "}" : ""}\\).`; })() },
+{ q: "Plus grande fraction \\(\\dfrac{1}{m}\\) qui ne dépasse pas ce reste : \\(m\\) = ?", value: m, sol: `\\(\\dfrac{1}{${m}} \\approx ${dec(1 / m, 3)}\\) ne dépasse pas le reste \\(\\approx ${dec(a / b - 0.5, 3)}\\), mais \\(\\dfrac{1}{${m - 1}}\\) le dépasse.` },
+{ q: "Ce qui reste encore est une fraction \\(\\dfrac{1}{p}\\). Que vaut \\(p\\) ?", value: p, sol: `\\(\\dfrac{${a}}{${b}} = \\dfrac{1}{2} + \\dfrac{1}{${m}} + \\dfrac{1}{${p}}\\).` }] }; } },
+"Le zéro devient un nombre": {
+plus: () => { const a = ri(25, 60), b = ri(6, a - 8), c = ri(4, 12);
+return { intro: `Un marchand de Brahmagupta a une dette de ${a} pièces. Il gagne une fortune de ${b} pièces, puis contracte trois nouvelles dettes de ${c} pièces chacune.`,
+steps: [{ q: "Sa situation après le gain (nombre relatif) ?", value: b - a, sol: `\\(-${a} + ${b} = ${b - a}\\) : encore une dette.` },
+{ q: "Sa situation à la fin ?", value: b - a - 3 * c, sol: `\\(${b - a} + 3 \\cdot (-${c}) = ${b - a - 3 * c}\\).` },
+{ q: "Combien doit-il gagner pour revenir exactement à zéro ?", value: a - b + 3 * c, sol: `\\(${b - a - 3 * c} + ${a - b + 3 * c} = 0\\).` }] }; } },
+"Fibonacci et les chiffres « arabes »": {
+plus: () => { const a = ri(2, 7), b = ri(3, 9), x = ri(3, 9), T = 3 * 2 + 5 * x;
+return { intro: `Dans une suite « de Fibonacci », chaque terme est la somme des deux précédents. Celle-ci commence par ${a} et ${b}.`,
+steps: [{ q: "Que vaut le 6<sup>e</sup> terme ?", value: 3 * a + 5 * b, sol: `${a}, ${b}, ${a + b}, ${a + 2 * b}, ${2 * a + 3 * b}, ${3 * a + 5 * b}.` },
+{ q: `Une autre suite commence par 2 et \\(x\\), et son 6<sup>e</sup> terme vaut ${T}. Que vaut \\(x\\) ?`, value: x, sol: `Termes : \\(2,\\ x,\\ 2 + x,\\ 2 + 2x,\\ 4 + 3x,\\ 6 + 5x\\). \\(6 + 5x = ${T}\\), donc \\(x = ${x}\\).` }] }; },
+expert: () => ({ intro: "Le quotient de deux termes consécutifs de la suite de Fibonacci (1, 1, 2, 3, 5, 8…) se rapproche du nombre d'or \\(\\varphi = \\frac{1 + \\sqrt{5}}{2}\\).",
+steps: [{ q: "\\(F_{12} \\div F_{11} = 144 \\div 89\\), au millième ?", value: 144 / 89, round: 0.001, sol: "\\(144 \\div 89 \\approx 1{,}618\\), comme \\(\\varphi \\approx 1{,}618\\)." },
+{ q: "Formule de Binet : \\(F_n\\) est l'entier le plus proche de \\(\\frac{\\varphi^n}{\\sqrt 5}\\). Calcule \\(\\frac{\\varphi^{20}}{\\sqrt 5}\\) à l'unité.", value: Math.pow((1 + Math.sqrt(5)) / 2, 20) / Math.sqrt(5), round: 1, sol: "\\(\\approx 6\\,765\\) : c'est \\(F_{20}\\)." }] }) },
+"Archimède encadre π": {
+plus: () => { const k = pk([2, 3, 5, 7, 10]), r = 7 * k;
+return { intro: "Archimède a montré que \\(3 + \\frac{10}{71} < \\pi < 3 + \\frac{1}{7}\\). La borne \\(\\frac{22}{7}\\) a servi pendant des siècles.",
+steps: [{ q: "\\(3 + \\frac{1}{7}\\) au millième ?", value: 22 / 7, round: 0.001, sol: "\\(\\frac{22}{7} \\approx 3{,}143\\)." },
+{ q: "\\(3 + \\frac{10}{71}\\) au millième ?", value: 3 + 10 / 71, round: 0.001, sol: "\\(\\frac{223}{71} \\approx 3{,}141\\) : π est coincé entre les deux." },
+{ q: `Avec \\(\\pi \\approx \\frac{22}{7}\\), longueur d'une piste circulaire de rayon ${r} m (en m) ?`, value: 2 * r * 22 / 7, sol: `\\(2 \\cdot ${r} \\cdot \\frac{22}{7} = ${2 * r * 22 / 7}\\) m.` }] }; },
+expert: () => ({ intro: "Le périmètre d'un polygone régulier à \\(n\\) côtés inscrit dans un cercle de diamètre 1 vaut \\(n \\sin\\left(\\frac{180°}{n}\\right)\\) : il approche π par en dessous. Archimède est allé jusqu'à 96 côtés.",
+steps: [{ q: "Pour \\(n = 12\\), au millième ?", value: 12 * Math.sin(Math.PI / 12), round: 0.001, sol: "\\(12 \\sin 15° \\approx 3{,}106\\)." },
+{ q: "Pour \\(n = 96\\), au millième ?", value: 96 * Math.sin(Math.PI / 96), round: 0.001, sol: "\\(96 \\sin 1{,}875° \\approx 3{,}141\\) : la borne inférieure d'Archimède." }] }) },
+"Ératosthène mesure la Terre": {
+plus: () => { const [a, d] = pk([[7.2, 800], [9, 1000], [4.5, 500], [6, 650], [12, 1300]]), C = d * 360 / a;
+return { intro: `Refais le calcul d'Ératosthène avec d'autres mesures : entre deux villes sur le même méridien, distantes de ${mil(d)} km, les rayons du Soleil font un écart de \\(${dec(a, 1)}°\\).`,
+steps: [{ q: `Combien de fois \\(${dec(a, 1)}°\\) dans 360° ?`, value: 360 / a, sol: `\\(360 \\div ${dec(a, 1)} = ${360 / a}\\).` },
+{ q: "Circonférence de la Terre (en km) ?", value: C, sol: `\\(${360 / a} \\cdot ${tm(d)} = ${tm(C)}\\) km.` },
+{ q: "Rayon de la Terre (en km, à l'unité) ?", value: C / (2 * Math.PI), round: 1, sol: `\\(r = \\frac{${tm(C)}}{2\\pi} \\approx ${tm(Math.round(C / (2 * Math.PI)))}\\) km.` }] }; },
+expert: () => { const h = pk([2, 50, 300, 828]), R = 6371, dH = Math.sqrt(2 * R * h / 1000 + (h / 1000) ** 2);
+return { intro: `Rayon de la Terre : 6\\,371 km. Une personne dont les yeux sont à ${h} m d'altitude regarde l'horizon : la ligne de visée est tangente à la Terre.`,
+steps: [{ q: "L'angle de 7,2° d'Ératosthène, en radians, au millième ?", value: 7.2 * Math.PI / 180, round: 0.001, sol: "\\(7{,}2 \\cdot \\frac{\\pi}{180} \\approx 0{,}126\\) rad." },
+{ q: `Distance jusqu'à l'horizon (en km, au dixième) ? Le triangle centre – œil – point de l'horizon est rectangle.`, value: dH, round: 0.1, sol: `\\(d = \\sqrt{(R + h)^2 - R^2} \\approx \\sqrt{2Rh} \\approx ${dec(dH, 1)}\\) km (avec \\(h = ${dec(h / 1000, 3)}\\) km).` }] }; } },
+"Thalès et la hauteur de la pyramide": {
+plus: () => { const [b, s] = pk([[2, 3], [3, 4], [1, 2]]); let o; do o = ri(10, 60); while ((115 + o) % s); const L = 115 + o, H = b * L / s;
+return { intro: `La pyramide de Khéops a une base carrée de 230 m de côté. Un bâton vertical de ${b} m a une ombre de ${s} m ; au même moment, l'ombre de la pyramide dépasse de la base de ${o} m.`,
+steps: [{ q: "Longueur de l'ombre mesurée depuis le centre de la pyramide (en m) ?", value: L, sol: `Demi-côté + ombre visible : \\(115 + ${o} = ${L}\\) m.` },
+{ q: "Hauteur de la pyramide (en m) ?", value: H, sol: `Même rapport hauteur / ombre : \\(H = ${L} \\cdot \\frac{${b}}{${s}} = ${dec(H, 1)}\\) m.` }] }; } },
+"Le petit Gauss et la somme de 1 à 100": {
+plus: () => { const a = ri(11, 30), b = ri(80, 150), n = b - a + 1, R = ri(12, 25);
+return { intro: `L'astuce de Gauss marche pour toute suite de nombres qui augmentent toujours de la même quantité : on additionne le premier et le dernier, on multiplie par le nombre de termes et on divise par 2.`,
+steps: [{ q: `Combien y a-t-il de nombres entiers de ${a} à ${b} (compris) ?`, value: n, sol: `\\(${b} - ${a} + 1 = ${n}\\).` },
+{ q: `Somme \\(${a} + ${a + 1} + \\ldots + ${b}\\) ?`, value: n * (a + b) / 2, sol: `\\(\\frac{(${a} + ${b}) \\cdot ${n}}{2} = ${tm(n * (a + b) / 2)}\\).` },
+{ q: `Une pile de bûches : 1 en haut, une de plus à chaque rangée, ${R} rangées. Combien de bûches ?`, value: R * (R + 1) / 2, sol: `\\(1 + 2 + \\ldots + ${R} = \\frac{${R} \\cdot ${R + 1}}{2} = ${R * (R + 1) / 2}\\).` }] }; },
+expert: () => { const k = pk([7, 9, 11, 13]), f = Math.ceil(100 / k) * k, l = Math.floor(1000 / k) * k, n = (l - f) / k + 1;
+return { intro: `Somme de tous les multiples de ${k} compris entre 100 et 1\\,000 (suite arithmétique de raison ${k}).`,
+steps: [{ q: `Premier multiple de ${k} supérieur à 100 ?`, value: f, sol: `\\(${f} = ${k} \\cdot ${f / k}\\).` },
+{ q: "Nombre de termes ?", value: n, sol: `Dernier : \\(${l}\\) ; \\(\\frac{${l} - ${f}}{${k}} + 1 = ${n}\\).` },
+{ q: "Somme ?", value: n * (f + l) / 2, sol: `\\(\\frac{${n} \\cdot (${f} + ${l})}{2} = ${tm(n * (f + l) / 2)}\\).` }] }; } },
+"Une tablette babylonienne et les triangles rectangles": {
+plus: () => { const p = ri(3, 8), q = ri(2, p - 1), a = p * p - q * q, b = 2 * p * q, c = p * p + q * q;
+return { intro: `Une recette pour fabriquer des triangles rectangles à côtés entiers (connue des Babyloniens sous une autre forme) : avec deux entiers \\(p > q\\), on prend \\(a = p^2 - q^2\\), \\(b = 2pq\\), \\(c = p^2 + q^2\\). Ici \\(p = ${p}\\) et \\(q = ${q}\\).`,
+steps: [{ q: "\\(a\\) = ?", value: a, sol: `\\(${p * p} - ${q * q} = ${a}\\).` }, { q: "\\(b\\) = ?", value: b, sol: `\\(2 \\cdot ${p} \\cdot ${q} = ${b}\\).` },
+{ q: "\\(c\\) (l'hypoténuse) = ?", value: c, sol: `\\(${c}\\). Vérification : \\(${a}^2 + ${b}^2 = ${a * a + b * b} = ${c}^2\\).` }] }; },
+expert: () => { const N = pk([10, 11, 13, 14, 17, 19, 23, 29, 31]), x0 = Math.floor(Math.sqrt(N)) + 0.5, x1 = (x0 + N / x0) / 2, x2 = (x1 + N / x1) / 2;
+return { intro: `Les Babyloniens calculaient les racines carrées par une méthode (dite de Héron) : si \\(x\\) approche \\(\\sqrt{${N}}\\), alors \\(\\frac{1}{2}\\left(x + \\frac{${N}}{x}\\right)\\) l'approche encore mieux. Départ : \\(x_0 = ${dec(x0, 1)}\\).`,
+steps: [{ q: "\\(x_1\\) au millième ?", value: x1, round: 0.001, sol: `\\(\\frac{1}{2}\\left(${dec(x0, 1)} + \\frac{${N}}{${dec(x0, 1)}}\\right) \\approx ${dec(x1, 3)}\\).` },
+{ q: "\\(x_2\\) au millième ?", value: x2, round: 0.001, sol: `\\(\\approx ${dec(x2, 3)}\\), alors que \\(\\sqrt{${N}} \\approx ${dec(Math.sqrt(N), 4)}\\) : deux étapes suffisent.` }] }; } },
+"Sophie Germain, alias « Monsieur Le Blanc »": {
+plus: () => ({ intro: "Un nombre premier \\(p\\) est « de Sophie Germain » si \\(2p + 1\\) est aussi premier.",
+steps: [{ q: "Parmi 2, 3, 5, 7, 11 et 13, combien sont des nombres de Sophie Germain ?", value: 4, sol: "2 (→ 5), 3 (→ 7), 5 (→ 11), 11 (→ 23) ; mais 7 → 15 et 13 → 27 ne sont pas premiers." },
+{ q: "Plus petit nombre de Sophie Germain plus grand que 11 ?", value: 23, sol: "13 → 27, 17 → 35, 19 → 39 : non ; 23 → 47 : oui." },
+{ q: "Chaîne : 2 → 5 → 11 → 23 → 47 → … (on fait chaque fois \\(2p + 1\\)). Combien de nombres premiers d'affilée avant le premier nombre non premier ?", value: 5, sol: "2, 5, 11, 23, 47 sont premiers ; \\(2 \\cdot 47 + 1 = 95 = 5 \\cdot 19\\) ne l'est pas." }] }) },
+"Descartes met la géométrie en équations": {
+plus: () => { let m, h; do { m = pk([-3, -2, 2, 3, 4]); h = ri(-6, 6); } while (!h); const x1 = ri(-3, 0), x2 = ri(2, 5);
+return { intro: `Une droite passe par \\(A(${x1}\\,;\\,${m * x1 + h})\\) et \\(B(${x2}\\,;\\,${m * x2 + h})\\).`,
+steps: [{ q: "Sa pente ?", value: m, sol: `\\(\\frac{${m * x2 + h} - (${m * x1 + h})}{${x2} - (${x1})} = \\frac{${m * (x2 - x1)}}{${x2 - x1}} = ${m}\\).` },
+{ q: "Son ordonnée à l'origine ?", value: h, sol: `\\(${m * x2 + h} = ${m} \\cdot ${x2} + h\\), donc \\(h = ${h}\\) : \\(y = ${m}x ${h < 0 ? "-" : "+"} ${Math.abs(h)}\\).` },
+{ q: "Abscisse du point où elle coupe l'axe des \\(x\\) (fraction ou décimal) ?", value: -h / m, sol: `\\(${m}x ${h < 0 ? "-" : "+"} ${Math.abs(h)} = 0 \\iff x = ${(-h / m) % 1 ? "\\frac{" + -h + "}{" + m + "}" : -h / m}\\).` }] }; },
+expert: () => { const [lab, pts] = pk([["y = x + 1", [[3, 4], [-4, -3]]], ["y = x - 1", [[4, 3], [-3, -4]]], ["y = 7 - x", [[3, 4], [4, 3]]], ["y = -x - 1", [[3, -4], [-4, 3]]]]), P = pts[0][0] > pts[1][0] ? pts[0] : pts[1], D = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+return { intro: `Grâce à Descartes, couper un cercle par une droite devient un calcul. Cercle \\(x^2 + y^2 = 25\\), droite \\(${lab}\\).`,
+steps: [{ q: "On remplace \\(y\\) dans l'équation du cercle. Plus grande abscisse d'un point d'intersection ?", value: P[0], sol: `On obtient une équation du second degré dont les solutions sont \\(${pts[0][0]}\\) et \\(${pts[1][0]}\\).` },
+{ q: "Son ordonnée ?", value: P[1], sol: `\\(y = ${P[1]}\\) ; vérification : \\(${P[0] * P[0]} + ${P[1] * P[1]} = 25\\).` },
+{ q: "Longueur de la corde entre les deux points d'intersection (au centième) ?", value: D, round: 0.01, sol: `\\(\\sqrt{${(pts[0][0] - pts[1][0]) ** 2} + ${(pts[0][1] - pts[1][1]) ** 2}} \\approx ${dec(D)}\\).` }] }; } },
+"Leonhard Euler, le Bâlois prolifique": {
+plus: () => { const n = ri(5, 12), py = pk([true, false]), S = py ? n + 1 : 2 * n, A = py ? 2 * n : 3 * n, F = py ? n + 1 : n + 2, nom = py ? "une pyramide" : "un prisme";
+return { intro: `Relation d'Euler pour un polyèdre : \\(S - A + F = 2\\) (sommets, arêtes, faces). On étudie ${nom} dont la base a ${n} côtés.`,
+steps: [{ q: "Nombre de sommets \\(S\\) ?", value: S, sol: py ? `${n} à la base + 1 sommet : ${S}.` : `${n} en bas + ${n} en haut : ${S}.` },
+{ q: "Nombre d'arêtes \\(A\\) ?", value: A, sol: py ? `${n} à la base + ${n} vers le sommet : ${A}.` : `${n} en bas, ${n} en haut, ${n} verticales : ${A}.` },
+{ q: "Nombre de faces \\(F\\) (déduis-le de la relation d'Euler) ?", value: F, sol: `\\(F = 2 - S + A = 2 - ${S} + ${A} = ${F}\\).` }] }; },
+expert: () => ({ intro: "Euler a nommé le nombre \\(e\\). On place 1 franc à 100 % d'intérêt par an, avec des intérêts composés \\(n\\) fois par an : on obtient \\(\\left(1 + \\frac{1}{n}\\right)^n\\) francs après un an.",
+steps: [{ q: "Avec des intérêts mensuels (\\(n = 12\\)), au millième ?", value: Math.pow(1 + 1 / 12, 12), round: 0.001, sol: "\\((1 + \\frac{1}{12})^{12} \\approx 2{,}613\\)." },
+{ q: "Avec des intérêts quotidiens (\\(n = 365\\)), au millième ?", value: Math.pow(1 + 1 / 365, 365), round: 0.001, sol: "\\(\\approx 2{,}715\\) : on se rapproche de \\(e \\approx 2{,}718\\)." }] }) },
+"Les sept ponts de Königsberg": {
+plus: () => ({ intro: "Euler compte, pour chaque morceau de terre, le nombre de ponts qui en partent (son « degré »). À Königsberg : 5, 3, 3 et 3.",
+steps: [{ q: "Somme des degrés ?", value: 14, sol: "\\(5 + 3 + 3 + 3 = 14\\) : le double du nombre de ponts (chaque pont est compté deux fois)." },
+{ q: "Une promenade qui revient à son point de départ en passant une fois par chaque pont exige que tous les degrés soient pairs. Combien de ponts faut-il ajouter au minimum ?", value: 2, sol: "Quatre degrés impairs ; chaque nouveau pont rend pairs deux degrés : il en faut 2." }] }) },
+"La Pascaline, une calculatrice de 1642": {
+plus: () => { const N = ri(40000, 99999), M = ri(10000, N - 5000), c = 99999 - M;
+return { intro: `La Pascaline ne savait qu'additionner. Pour calculer \\(${tm(N)} - ${tm(M)}\\), on utilise le « complément à 9 » : on remplace chaque chiffre de \\(${tm(M)}\\) par 9 moins ce chiffre.`,
+steps: [{ q: `Complément à 9 de \\(${tm(M)}\\) ?`, value: c, sol: `\\(99\\,999 - ${tm(M)} = ${tm(c)}\\).` },
+{ q: `\\(${tm(N)} + ${tm(c)}\\) = ?`, value: N + c, sol: `\\(${tm(N + c)}\\).` },
+{ q: "On enlève le 1 de tête (100'000) et on ajoute 1. Résultat ?", value: N - M, sol: `\\(${tm(N + c)} - 100\\,000 + 1 = ${tm(N - M)} = ${tm(N)} - ${tm(M)}\\).` }] }; } },
+"Les Mayas comptaient en base 20": {
+plus: () => { const a = ri(2, 9), b = ri(2, 19), c = ri(2, 19), N = ri(900, 7900);
+return { intro: "En base 20, les positions valent 1, 20, 400 (= 20 · 20)…",
+steps: [{ q: `Nombre écrit avec ${a} au niveau des 400, ${b} au niveau des 20 et ${c} au niveau des unités ?`, value: 400 * a + 20 * b + c, sol: `\\(${a} \\cdot 400 + ${b} \\cdot 20 + ${c} = ${tm(400 * a + 20 * b + c)}\\).` },
+{ q: `On écrit \\(${tm(N)}\\) en base 20. Combien au niveau des 400 ?`, value: Math.floor(N / 400), sol: `\\(${tm(N)} = ${Math.floor(N / 400)} \\cdot 400 + ${N % 400}\\).` },
+{ q: "Et au niveau des 20 ?", value: Math.floor((N % 400) / 20), sol: `\\(${N % 400} = ${Math.floor((N % 400) / 20)} \\cdot 20 + ${N % 20}\\).` }] }; } },
+"Pourquoi 60 minutes dans une heure ?": {
+plus: () => { const h = ri(1, 4), k = ri(2, 19), m = 3 * k, d = ri(15, 60), q = ri(2, 6), am = 9 * q;
+return { intro: "Heures, minutes, secondes : un héritage babylonien de la base 60. On convertit des durées « décimales ».",
+steps: [{ q: `Un trajet dure \\(${dec(h + m / 60)}\\) h. Combien de minutes en plus des ${h} heures ?`, value: m, sol: `\\(${dec(m / 60)} \\cdot 60 = ${m}\\) min.` },
+{ q: `Un angle de \\(${dec(d + am / 60)}°\\) : combien de minutes d'angle en plus des ${d}° ?`, value: am, sol: `\\(${dec(am / 60)} \\cdot 60 = ${am}'\\).` },
+{ q: `Durée de ${h} h ${m} min en secondes ?`, value: h * 3600 + m * 60, sol: `\\(${h} \\cdot 3\\,600 + ${m} \\cdot 60 = ${tm(h * 3600 + m * 60)}\\) s.` }] }; } },
+"Euclide : les nombres premiers ne s'arrêtent jamais": {
+plus: () => ({ intro: "L'idée d'Euclide : multiplier des nombres premiers et ajouter 1 donne un nombre qui n'est divisible par aucun d'eux.",
+steps: [{ q: "\\(2 \\cdot 3 \\cdot 5 \\cdot 7 + 1\\) = ?", value: 211, sol: "\\(210 + 1 = 211\\), qui est premier." },
+{ q: "\\(2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1\\) = ?", value: 30031, sol: "\\(30\\,030 + 1 = 30\\,031\\)." },
+{ q: "Attention : \\(30\\,031\\) n'est pas premier, il est divisible par 59. Quel est l'autre facteur ?", value: 509, sol: "\\(30\\,031 = 59 \\cdot 509\\) : deux nombres premiers absents de la liste de départ. L'argument tient toujours !" }] }) },
+"Ramanujan et le taxi 1729": {
+plus: () => ({ intro: "1729 est le plus petit nombre qui s'écrit de deux façons comme somme de deux cubes : \\(1^3 + 12^3 = 9^3 + 10^3\\). Le suivant est 4104.",
+steps: [{ q: "\\(12^3\\) = ?", value: 1728, sol: "\\(12 \\cdot 12 \\cdot 12 = 1\\,728\\), et \\(1 + 1\\,728 = 1\\,729\\)." },
+{ q: "\\(4\\,104 = 2^3 + a^3\\) : que vaut \\(a\\) ?", value: 16, sol: "\\(4\\,104 - 8 = 4\\,096 = 16^3\\)." },
+{ q: "\\(4\\,104 = 9^3 + b^3\\) : que vaut \\(b\\) ?", value: 15, sol: "\\(4\\,104 - 729 = 3\\,375 = 15^3\\)." }] }) },
+"Ada Lovelace, première programmeuse": {
+plus: () => { const n = ri(6, 12); let T; do T = ri(150, 600); while (Number.isInteger(Math.sqrt(T))); const nT = Math.floor(Math.sqrt(T)) + 1;
+return { intro: "Un programme dans l'esprit de ceux d'Ada Lovelace : <code>s = 0 ; pour i de 1 à n : s = s + (2i − 1)</code>. Il additionne les \\(n\\) premiers nombres impairs.",
+steps: [{ q: `Valeur de <code>s</code> pour \\(n = ${n}\\) ?`, value: n * n, sol: `\\(1 + 3 + \\ldots + ${2 * n - 1} = ${n * n} = ${n}^2\\) : la somme des \\(n\\) premiers impairs vaut \\(n^2\\).` },
+{ q: `Plus petit \\(n\\) pour lequel <code>s</code> dépasse ${T} ?`, value: nT, sol: `\\(${nT - 1}^2 = ${(nT - 1) ** 2}\\) et \\(${nT}^2 = ${nT * nT}\\) : \\(n = ${nT}\\).` }] }; } },
+"L'âge de Diophante": {
+plus: () => { const [a, b, c, Y, x] = pk([[4, 5, 3, 13, 60], [6, 4, 3, 18, 72], [5, 4, 2, 4, 80], [8, 6, 2, 15, 72]]);
+return { intro: `Une énigme à la manière de Diophante : « Il passa \\(\\frac{1}{${a}}\\) de sa vie dans l'enfance, \\(\\frac{1}{${b}}\\) dans la jeunesse, \\(\\frac{1}{${c}}\\) comme adulte, puis ${Y} ans de vieillesse. »`,
+steps: [{ q: `Quelle fraction de sa vie représentent les ${Y} ans de vieillesse ? (fraction)`, value: 1 - 1 / a - 1 / b - 1 / c, sol: `\\(1 - \\frac{1}{${a}} - \\frac{1}{${b}} - \\frac{1}{${c}} = \\frac{${Y}}{${x}}\\) (après simplification si possible).` },
+{ q: "Âge à sa mort ?", value: x, sol: `\\(\\frac{${Y}}{${x}}\\,x = ${Y}\\) ⇒ \\(x = ${x}\\) ans.` }] }; } },
+"Napier transforme les multiplications en additions": {
+plus: () => { const a = ri(6, 11), b = ri(5, 9);
+return { intro: `L'idée de Napier avec les puissances de 2 : \\(2^{${a}} = ${tm(2 ** a)}\\) et \\(2^{${b}} = ${2 ** b}\\). Multiplier, c'est additionner les exposants.`,
+steps: [{ q: `\\(${tm(2 ** a)} \\cdot ${2 ** b} = 2^{?}\\)`, value: a + b, sol: `\\(${a} + ${b} = ${a + b}\\).` },
+{ q: `Donc \\(${tm(2 ** a)} \\cdot ${2 ** b}\\) = ?`, value: 2 ** (a + b), sol: `\\(2^{${a + b}} = ${tm(2 ** (a + b))}\\).` },
+{ q: `Et \\(${tm(2 ** a)} \\div ${2 ** b} = 2^{?}\\)`, value: a - b, sol: `Diviser, c'est soustraire les exposants : \\(${a} - ${b} = ${a - b}\\).` }] }; },
+expert: () => ({ intro: "Les logarithmes donnent le nombre de chiffres d'un très grand nombre : \\(N\\) a \\(\\lfloor \\log N \\rfloor + 1\\) chiffres.",
+steps: [{ q: "\\(\\log(2^{64}) = 64 \\log 2\\), au centième ?", value: 64 * Math.log10(2), round: 0.01, sol: "\\(64 \\cdot 0{,}30103 \\approx 19{,}27\\)." },
+{ q: "Combien de chiffres a \\(2^{64}\\) ?", value: 20, sol: "\\(\\lfloor 19{,}27 \\rfloor + 1 = 20\\) chiffres (\\(2^{64} \\approx 1{,}8 \\cdot 10^{19}\\))." },
+{ q: "Plus petit \\(n\\) tel que \\(2^n\\) dépasse un milliard (\\(10^9\\)) ?", value: 30, sol: "\\(n > \\frac{9}{\\log 2} \\approx 29{,}9\\), donc \\(n = 30\\)." }] }) },
+"Pascal et Fermat inventent les probabilités": {
+plus: () => { const [nb, pB] = pk([[2, 1 / 4], [3, 1 / 8]]), S = (nb === 2 ? 4 : 8) * ri(5, 15);
+return { intro: `Le « problème des partis » : une partie de pile ou face en plusieurs manches est interrompue. Au joueur A, il manque 1 manche gagnée ; au joueur B, il en manque ${nb}. La mise totale est de ${S} pistoles.`,
+steps: [{ q: "Probabilité que B gagne la partie si on l'avait continuée ?", value: pB, sol: `B doit gagner ${nb} manches d'affilée : \\(\\left(\\frac{1}{2}\\right)^${nb} = \\frac{1}{${1 / pB}}\\).` },
+{ q: "Part équitable de A (en pistoles) ?", value: S * (1 - pB), sol: `\\(${S} \\cdot \\frac{${1 / pB - 1}}{${1 / pB}} = ${S * (1 - pB)}\\) pistoles (et ${S * pB} pour B).` }] }; },
+expert: () => ({ intro: "Le chevalier de Méré pariait sur « au moins un 6 en 4 lancers d'un dé » et sur « au moins un double 6 en 24 lancers de deux dés ». Pascal a expliqué pourquoi il gagnait au premier jeu et perdait au second.",
+steps: [{ q: "\\(P(\\text{au moins un 6 en 4 lancers})\\), au millième ?", value: 1 - (5 / 6) ** 4, round: 0.001, sol: "\\(1 - \\left(\\frac{5}{6}\\right)^4 \\approx 0{,}518\\) : un peu plus d'une chance sur deux." },
+{ q: "\\(P(\\text{au moins un double 6 en 24 lancers})\\), au millième ?", value: 1 - (35 / 36) ** 24, round: 0.001, sol: "\\(1 - \\left(\\frac{35}{36}\\right)^{24} \\approx 0{,}491\\) : moins d'une chance sur deux." },
+{ q: "Nombre minimal de lancers pour que « au moins un double 6 » ait plus d'une chance sur deux ?", value: 25, sol: "\\(n > \\frac{\\ln 0{,}5}{\\ln(35/36)} \\approx 24{,}6\\), donc 25 lancers." }] }) },
+"Emmy Noether, la symétrie au cœur de la physique": {
+plus: () => { const n = pk([5, 6, 8, 9, 10, 12]);
+return { intro: `Un polygone régulier à ${n} côtés est superposable à lui-même par des rotations et des symétries axiales.`,
+steps: [{ q: "Nombre d'axes de symétrie ?", value: n, sol: `Un polygone régulier à \\(n\\) côtés a \\(n\\) axes : ici ${n}.` },
+{ q: "Plus petit angle de rotation (en degrés) qui le laisse inchangé ?", value: 360 / n, sol: `\\(360 \\div ${n} = ${dec(360 / n, 1)}°\\).` },
+{ q: "Nombre total de transformations qui le laissent inchangé (rotations, y compris celle de 0°, et symétries) ?", value: 2 * n, sol: `${n} rotations + ${n} symétries = ${2 * n}.` }] }; } },
+"Alan Turing, la machine et le code secret": {
+plus: () => { const r = pk([3, 4]), N = 26 ** r;
+return { intro: `Une machine Enigma simplifiée a ${r} rotors, chacun réglable sur 26 positions. Pour casser le code, on essaie les réglages un par un.`,
+steps: [{ q: "Nombre de réglages possibles ?", value: N, sol: `\\(26^${r} = ${tm(N)}\\).` },
+{ q: "À un essai par seconde, combien d'heures au maximum (au dixième) ?", value: N / 3600, round: 0.1, sol: `\\(${tm(N)} \\div 3\\,600 \\approx ${dec(N / 3600, 1)}\\) h. La machine de Turing testait de nombreux réglages en parallèle.` }] }; } },
+"Katherine Johnson, la calculatrice de la NASA": {
+plus: () => { const h = pk([300, 350, 400, 420]), T = pk([90, 92, 95]), L = 2 * Math.PI * (6371 + h);
+return { intro: `Un satellite tourne à ${h} km au-dessus de la Terre (rayon 6\\,371 km) et fait un tour en ${T} minutes.`,
+steps: [{ q: "Longueur d'un tour (en km, à l'unité) ?", value: L, round: 1, sol: `\\(2\\pi \\cdot ${tm(6371 + h)} \\approx ${tm(Math.round(L))}\\) km.` },
+{ q: "Vitesse (en km/h, à la centaine près) ?", value: L / (T / 60), round: 100, sol: `\\(${tm(Math.round(L))} \\div \\frac{${T}}{60} \\approx ${tm(Math.round(L / (T / 60) / 100) * 100)}\\) km/h.` }] }; } },
+"Zu Chongzhi et l'approximation 355/113": {
+plus: () => { const k = pk([2, 3, 4, 5]), N = pk([50, 100, 200]);
+return { intro: "Avec \\(\\pi \\approx \\frac{355}{113}\\), la circonférence d'un cercle de diamètre 113 vaut exactement 355.",
+steps: [{ q: `Circonférence d'une roue de diamètre ${113 * k} cm (en cm) ?`, value: 355 * k, sol: `\\(${113 * k} \\cdot \\frac{355}{113} = ${355 * k}\\) cm.` },
+{ q: `Distance parcourue en ${N} tours (en m) ?`, value: 3.55 * k * N, sol: `\\(${N} \\cdot ${355 * k} = ${tm(355 * k * N)}\\) cm = ${dec(3.55 * k * N, 1)} m.` }] }; } },
+"Les pythagoriciens et la musique": {
+plus: () => { const L = pk([48, 60, 72, 84, 96]);
+return { intro: `Une corde de ${L} cm donne une note. Les pythagoriciens raccourcissent la corde : \\(\\frac{2}{3}\\) de la longueur donne la quinte, \\(\\frac{3}{4}\\) la quarte, \\(\\frac{1}{2}\\) l'octave.`,
+steps: [{ q: "Longueur pour la quinte (en cm) ?", value: 2 * L / 3, sol: `\\(\\frac{2}{3} \\cdot ${L} = ${2 * L / 3}\\) cm.` },
+{ q: "Longueur pour la quarte (en cm) ?", value: 3 * L / 4, sol: `\\(\\frac{3}{4} \\cdot ${L} = ${3 * L / 4}\\) cm.` },
+{ q: "Une quinte, puis une quarte au-dessus : on prend \\(\\frac{3}{4}\\) de la longueur de la quinte. Longueur obtenue (en cm) ?", value: L / 2, sol: `\\(\\frac{3}{4} \\cdot \\frac{2}{3} \\cdot ${L} = \\frac{1}{2} \\cdot ${L} = ${L / 2}\\) cm : l'octave !` }] }; },
+expert: () => ({ intro: "Le piano utilise la gamme tempérée : 12 demi-tons égaux dans une octave, chacun multipliant la fréquence par \\(2^{1/12}\\).",
+steps: [{ q: "\\(2^{1/12}\\) au dix-millième ?", value: 2 ** (1 / 12), round: 0.0001, sol: "\\(\\approx 1{,}0595\\)." },
+{ q: "Quinte tempérée (7 demi-tons) : \\(2^{7/12}\\) au millième ?", value: 2 ** (7 / 12), round: 0.001, sol: "\\(\\approx 1{,}498\\), presque la quinte pure \\(\\frac{3}{2}\\)." },
+{ q: "Le la vaut 440 Hz. Fréquence du mi une quinte tempérée au-dessus (en Hz, à l'unité) ?", value: 440 * 2 ** (7 / 12), round: 1, sol: "\\(440 \\cdot 2^{7/12} \\approx 659\\) Hz." }] }) },
+"Florence Nightingale, infirmière et statisticienne": {
+plus: () => { const N = 50 * ri(8, 30), p = pk([60, 64, 68, 72, 76, 80]), D = N * p / 100;
+return { intro: `Un mois de la guerre de Crimée (données inventées, ordres de grandeur réalistes) : ${N} soldats sont morts à l'hôpital, dont ${D} de maladies évitables.`,
+steps: [{ q: "Pourcentage de décès dus aux maladies évitables ?", value: p, sol: `\\(\\frac{${D}}{${N}} \\cdot 100 = ${p}\\,\\%\\).` },
+{ q: "Grâce à l'hygiène, le taux de mortalité à l'hôpital de Scutari est passé d'environ 42 % à 2 %. Baisse relative (en %, au dixième) ?", value: 40 / 42 * 100, round: 0.1, sol: "\\(\\frac{42 - 2}{42} \\cdot 100 \\approx 95{,}2\\,\\%\\)." }] }; } },
+"Le mètre, mesuré sur la Terre": {
+plus: () => ({ intro: "En 1791, le mètre est défini comme la dix-millionième partie du quart de méridien terrestre (du pôle Nord à l'équateur).",
+steps: [{ q: "Longueur du quart de méridien (en km) ?", value: 10000, sol: "\\(10\\,000\\,000\\) m = \\(10\\,000\\) km." },
+{ q: "Longueur d'un degré de latitude (en km, au dixième) ?", value: 40000 / 360, round: 0.1, sol: "\\(40\\,000 \\div 360 \\approx 111{,}1\\) km." },
+{ q: "Genève est à 46,2° de latitude nord. Distance jusqu'au pôle Nord le long du méridien (en km, à la dizaine) ?", value: 43.8 * 40000 / 360, round: 10, sol: "\\((90 - 46{,}2) \\cdot 111{,}1 \\approx 4\\,870\\) km." }] }),
+expert: () => ({ intro: "La Terre fait un tour sur elle-même en 24 h. À l'équateur, un point parcourt 40'000 km par jour.",
+steps: [{ q: "Vitesse d'un point de l'équateur (km/h, à l'unité) ?", value: 40000 / 24, round: 1, sol: "\\(40\\,000 \\div 24 \\approx 1\\,667\\) km/h." },
+{ q: "À Genève (latitude 46,2°), le cercle parcouru a un rayon multiplié par \\(\\cos 46{,}2°\\). Vitesse (km/h, à l'unité) ?", value: 40000 / 24 * Math.cos(46.2 * Math.PI / 180), round: 1, sol: "\\(1\\,666{,}7 \\cdot \\cos 46{,}2° \\approx 1\\,154\\) km/h." }] }) },
+"Omar Khayyam, poète et calendrier": {
+plus: () => ({ intro: "L'année solaire dure environ 365,2422 jours. Le calendrier julien compte 365,25 jours en moyenne ; le calendrier grégorien (1582) supprime 3 années bissextiles tous les 400 ans.",
+steps: [{ q: "Décalage du calendrier julien par an (en jours) ?", value: 0.0078, sol: "\\(365{,}25 - 365{,}2422 = 0{,}0078\\) jour." },
+{ q: "Au bout de combien d'années (à l'unité) le décalage atteint-il un jour ?", value: 1 / 0.0078, round: 1, sol: "\\(1 \\div 0{,}0078 \\approx 128\\) ans." },
+{ q: "Combien d'années bissextiles en 400 ans dans le calendrier grégorien ?", value: 97, sol: "\\(100 - 3 = 97\\) : la moyenne vaut \\(365 + \\frac{97}{400} = 365{,}2425\\) jours." }] }) },
+"Le dernier théorème de Fermat": {
+plus: () => ({ intro: "Fermat : \\(a^3 + b^3 = c^3\\) n'a pas de solution en entiers positifs. Mais avec trois cubes, c'est possible, et certains « ratés » sont tout près.",
+steps: [{ q: "\\(3^3 + 4^3 + 5^3\\) = ?", value: 216, sol: "\\(27 + 64 + 125 = 216\\)." },
+{ q: "C'est le cube de quel nombre ?", value: 6, sol: "\\(6^3 = 216\\)." },
+{ q: "\\(6^3 + 8^3\\) = ?", value: 728, sol: "\\(216 + 512 = 728 = 9^3 - 1\\) : il ne manque que 1 !" }] }) },
+"Les grains de blé de l'échiquier": {
+plus: () => { const k = ri(8, 16);
+return { intro: "1 grain sur la première case, 2 sur la deuxième, 4 sur la troisième… on double à chaque case.",
+steps: [{ q: `Nombre de grains sur la case ${k} ?`, value: 2 ** (k - 1), sol: `\\(2^{${k - 1}} = ${tm(2 ** (k - 1))}\\).` },
+{ q: `Total sur les ${k} premières cases ?`, value: 2 ** k - 1, sol: `\\(1 + 2 + \\ldots + 2^{${k - 1}} = 2^{${k}} - 1 = ${tm(2 ** k - 1)}\\).` },
+{ q: "Première case qui porte plus d'un million de grains ?", value: 21, sol: "\\(2^{19} = 524\\,288\\) (case 20) et \\(2^{20} = 1\\,048\\,576\\) (case 21)." }] }; },
+expert: () => ({ intro: "Sur les 64 cases : \\(2^{64} - 1\\) grains. Un grain de blé pèse environ 0,05 g ; le monde récolte environ 800 millions de tonnes de blé par an.",
+steps: [{ q: "Masse totale (en milliards de tonnes, à l'unité) ?", value: 2 ** 64 * 0.05 / 1e6 / 1e9, round: 1, sol: "\\(1{,}845 \\cdot 10^{19} \\cdot 0{,}05\\) g \\(\\approx 9{,}22 \\cdot 10^{17}\\) g \\(= 922\\) milliards de tonnes." },
+{ q: "Combien d'années de récolte mondiale (à la dizaine) ?", value: 2 ** 64 * 0.05 / 1e6 / 8e8, round: 10, sol: "\\(9{,}22 \\cdot 10^{11} \\div 8 \\cdot 10^{8} \\approx 1\\,150\\) ans." }] }) },
+"Zénon : Achille ne rattrape jamais la tortue ?": {
+plus: () => { const [d, vT] = pk([[90, 1], [120, 2], [150, 5], [80, 2]]), vA = 10, t = d / (vA - vT);
+return { intro: `Achille court à 10 m/s ; la tortue (très rapide !) avance à ${vT} m/s et part avec ${d} m d'avance.`,
+steps: [{ q: "Temps qu'il faut à Achille pour arriver au point de départ de la tortue (en s) ?", value: d / vA, sol: `\\(${d} \\div 10 = ${dec(d / vA, 1)}\\) s ; pendant ce temps, la tortue a encore avancé de \\(${dec(vT * d / vA, 1)}\\) m.` },
+{ q: "Chaque seconde, Achille gagne combien de mètres sur la tortue ?", value: vA - vT, sol: `\\(10 - ${vT} = ${vA - vT}\\) m.` },
+{ q: "Au bout de combien de secondes la rattrape-t-il ?", value: t, sol: `\\(${d} \\div ${vA - vT} = ${t}\\) s : une infinité d'étapes, mais une durée finie.` }] }; },
+expert: () => { const q = pk([0.5, 0.4, 0.2, 0.25]), a = pk([3, 4, 6, 8]);
+return { intro: `Une suite géométrique de premier terme \\(${a}\\) et de raison \\(${dec(q)}\\) : \\(${a} + ${dec(a * q)} + ${dec(a * q * q, 3)} + \\ldots\\)`,
+steps: [{ q: "Somme des 6 premiers termes, au millième ?", value: a * (1 - q ** 6) / (1 - q), round: 0.001, sol: `\\(S_6 = ${a} \\cdot \\frac{1 - ${dec(q)}^6}{1 - ${dec(q)}} \\approx ${dec(a * (1 - q ** 6) / (1 - q), 3)}\\).` },
+{ q: "Somme de tous les termes (limite) ?", value: a / (1 - q), sol: `\\(S = \\frac{${a}}{1 - ${dec(q)}} = ${dec(a / (1 - q), 3)}\\) : la somme infinie est finie, ce qui répond à Zénon.` }] }; } },
+"Le carré magique de Dürer (1514)": {
+plus: () => ({ intro: "Dans un carré magique \\(n \\times n\\) qui utilise une fois chaque nombre de 1 à \\(n^2\\), la somme de toutes les cases vaut \\(1 + 2 + \\ldots + n^2\\), répartie sur \\(n\\) lignes.",
+steps: [{ q: "Somme de 1 à 16 ?", value: 136, sol: "\\(\\frac{16 \\cdot 17}{2} = 136\\)." },
+{ q: "Somme magique d'un carré 4 × 4 (vérifie celle de Dürer) ?", value: 34, sol: "\\(136 \\div 4 = 34\\)." },
+{ q: "Somme magique d'un carré 5 × 5 ?", value: 65, sol: "\\(1 + \\ldots + 25 = 325\\) et \\(325 \\div 5 = 65\\)." }] }),
+expert: () => ({ intro: "Somme magique d'un carré \\(n \\times n\\) : \\(S(n) = \\frac{n(n^2 + 1)}{2}\\).",
+steps: [{ q: "\\(S(8)\\) = ?", value: 260, sol: "\\(\\frac{8 \\cdot 65}{2} = 260\\)." },
+{ q: "Pour quel \\(n\\) la somme magique vaut-elle 671 ?", value: 11, sol: "\\(n(n^2 + 1) = 1\\,342\\) ; \\(11 \\cdot 122 = 1\\,342\\), donc \\(n = 11\\)." }] }) },
+"Galilée et la chute des corps": {
+plus: () => { const h = pk([20, 45, 80]);
+return { intro: `Avec \\(d = 4{,}9\\,t^2\\), on lâche une pierre d'une hauteur de ${h} m.`,
+steps: [{ q: "Distance parcourue pendant la 2<sup>e</sup> seconde seulement (entre t = 1 et t = 2), en m ?", value: 14.7, sol: "\\(4{,}9 \\cdot 4 - 4{,}9 \\cdot 1 = 14{,}7\\) m : plus la pierre tombe longtemps, plus elle va vite." },
+{ q: "Durée de la chute (en s, au dixième) ?", value: Math.sqrt(h / 4.9), round: 0.1, sol: `\\(t^2 = \\frac{${h}}{4{,}9}\\), \\(t \\approx ${dec(Math.sqrt(h / 4.9), 1)}\\) s.` }] }; },
+expert: () => ({ intro: "La tour de Pise mesure environ 56 m. Une bille lâchée du sommet : \\(d = 4{,}9\\,t^2\\) et \\(v = 9{,}8\\,t\\) (en m/s).",
+steps: [{ q: "Durée de la chute (en s, au centième) ?", value: Math.sqrt(56 / 4.9), round: 0.01, sol: "\\(t = \\sqrt{\\frac{56}{4{,}9}} \\approx 3{,}38\\) s." },
+{ q: "Vitesse à l'arrivée en km/h (à l'unité, sans frottement) ?", value: 9.8 * Math.sqrt(56 / 4.9) * 3.6, round: 1, sol: "\\(v \\approx 9{,}8 \\cdot 3{,}381 \\approx 33{,}1\\) m/s, soit \\(\\approx 119\\) km/h." }] }) },
+"Kepler et la musique des planètes": {
+plus: () => ({ intro: "Vérifions la loi de Kepler sur Jupiter : distance moyenne au Soleil 5,2 UA, révolution en 11,86 ans.",
+steps: [{ q: "\\(5{,}2^3\\) au dixième ?", value: 140.608, round: 0.1, sol: "\\(5{,}2^3 \\approx 140{,}6\\)." },
+{ q: "\\(11{,}86^2\\) au dixième ?", value: 11.86 ** 2, round: 0.1, sol: "\\(11{,}86^2 \\approx 140{,}7\\) : presque égal, comme l'annonce Kepler." }] }),
+expert: () => ({ intro: "Avec \\(T^2 = a^3\\) (T en années, a en UA) : \\(T = a^{3/2}\\) et \\(a = T^{2/3}\\).",
+steps: [{ q: "Mars est à 1,52 UA du Soleil. Durée de révolution (années, au centième) ?", value: 1.52 ** 1.5, round: 0.01, sol: "\\(1{,}52^{3/2} \\approx 1{,}87\\) an (valeur mesurée : 1,88)." },
+{ q: "La planète naine Cérès fait un tour en 4,6 ans. Distance au Soleil (UA, au centième) ?", value: 4.6 ** (2 / 3), round: 0.01, sol: "\\(4{,}6^{2/3} \\approx 2{,}77\\) UA, entre Mars et Jupiter." }] }) },
+"Marie Curie et la radioactivité": {
+plus: () => { const m = pk([200, 400, 800]);
+return { intro: `Le radium a une demi-vie d'environ 1\\,600 ans. On part de ${m} g.`,
+steps: [{ q: "Masse restante (en g) après 4\\,800 ans ?", value: m / 8, sol: `\\(4\\,800 = 3 \\cdot 1\\,600\\) : trois demi-vies, \\(${m} \\div 8 = ${m / 8}\\) g.` },
+{ q: "Pourcentage restant après 4\\,800 ans ?", value: 12.5, sol: "\\(\\left(\\frac{1}{2}\\right)^3 = 0{,}125 = 12{,}5\\,\\%\\)." },
+{ q: "Au bout de combien de demi-vies reste-t-il pour la première fois moins de 1 % ?", value: 7, sol: "\\(\\left(\\frac{1}{2}\\right)^6 \\approx 1{,}6\\,\\%\\) et \\(\\left(\\frac{1}{2}\\right)^7 \\approx 0{,}78\\,\\%\\) : 7 demi-vies." }] }; },
+expert: () => { const p = pk([20, 30, 40, 60, 70]), t = 5730 * Math.log(p / 100) / Math.log(0.5);
+return { intro: `Datation au carbone 14 (demi-vie 5\\,730 ans) : \\(m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{t / 5\\,730}\\). Un os ancien ne contient plus que ${p} % de son carbone 14 de départ.`,
+steps: [{ q: `Équation : \\(\\left(\\frac{1}{2}\\right)^{x} = ${dec(p / 100, 1)}\\) avec \\(x = \\frac{t}{5\\,730}\\). Que vaut \\(x\\) (au centième) ?`, value: Math.log(p / 100) / Math.log(0.5), round: 0.01, sol: `\\(x = \\frac{\\ln ${dec(p / 100, 1)}}{\\ln 0{,}5} \\approx ${dec(Math.log(p / 100) / Math.log(0.5))}\\).` },
+{ q: "Âge de l'os (en années, à la dizaine) ?", value: t, round: 10, sol: `\\(t \\approx 5\\,730 \\cdot ${dec(Math.log(p / 100) / Math.log(0.5), 3)} \\approx ${tm(Math.round(t / 10) * 10)}\\) ans.` }] }; } },
+"John Snow et la pompe de Broad Street": {
+plus: () => ({ intro: "En 1854, Snow compare deux compagnies d'eau de Londres. Southwark & Vauxhall (eau puisée en aval, polluée) : 1\\,263 décès pour 40\\,046 maisons. Lambeth (eau puisée en amont) : 98 décès pour 26\\,107 maisons.",
+steps: [{ q: "Décès pour 10\\,000 maisons chez Southwark & Vauxhall (à l'unité) ?", value: 1263 / 40046 * 10000, round: 1, sol: "\\(\\frac{1\\,263}{40\\,046} \\cdot 10\\,000 \\approx 315\\)." },
+{ q: "Décès pour 10\\,000 maisons chez Lambeth (à l'unité) ?", value: 98 / 26107 * 10000, round: 1, sol: "\\(\\frac{98}{26\\,107} \\cdot 10\\,000 \\approx 38\\)." },
+{ q: "Combien de fois plus de décès (au dixième) ?", value: (1263 / 40046) / (98 / 26107), round: 0.1, sol: "\\(\\approx 8{,}4\\) fois plus : l'eau polluée est en cause." }] }),
+expert: () => ({ intro: "Mêmes données : Southwark & Vauxhall 1\\,263 décès pour 40\\,046 maisons ; Lambeth 98 décès pour 26\\,107 maisons.",
+steps: [{ q: "Si les maisons de Southwark & Vauxhall avaient eu le taux de Lambeth, combien de décès y aurait-il eu (à l'unité) ?", value: 40046 * 98 / 26107, round: 1, sol: "\\(40\\,046 \\cdot \\frac{98}{26\\,107} \\approx 150\\)." },
+{ q: "Nombre de décès attribuables à l'eau polluée (à la dizaine) ?", value: 1263 - 40046 * 98 / 26107, round: 10, sol: "\\(1\\,263 - 150 \\approx 1\\,110\\) décès." }] }) },
 };
+HISTOIRE.forEach((H) => { const P = PLUS[H.titre]; if (P) { H.plus = P.plus; H.expert = P.expert; } });
+
+window.HISTOIRE = HISTOIRE;
+window.Histoire = {
+
+week() { return Math.floor(Date.now() / (7 * 864e5)) % HISTOIRE.length; },
 
 
-const plan = (s, ans) => {
-let g = "";
-if (s === 0) {
-g += `<rect x="40" y="20" width="240" height="110" class="f-soft" stroke="var(--ink)" stroke-width="2"/>` + L(150, 20, 150, 130, "f-line", 2) + L(40, 80, 150, 80, "f-line", 2);
-g += L(40, 20, 280, 20, "f-accent", 4) + T(160, 14, "7 cm sur le plan", "middle", 11, "f-txt f-accent") + T(160, 150, "échelle 1 : 200" + (ans === undefined ? "" : " · en vrai : " + ans), "middle", 11);
-return svg(320, 158, g, "plan d'un appartement");
-}
-if (s === 1) {
-g += `<rect x="20" y="10" width="280" height="120" rx="6" class="f-soft"/>` + `<path d="M22,126 C100,104 190,132 298,108" class="f-blue" fill="none" stroke-width="2"/>`;
-g += `<circle cx="60" cy="96" r="5" class="f-dot"/>` + T(60, 114, "village", "middle", 11) + `<circle cx="260" cy="50" r="5" class="f-dot"/>` + T(260, 38, "ferme", "middle", 11);
-g += L(60, 96, 260, 50, "f-accent", 1.6, true) + T(150, 62, ans === undefined ? "? cm" : ans, "middle", 12, "f-txt f-accent");
-g += T(160, 148, "carte au 1 : 25'000 · en vrai : 3 km à vol d'oiseau", "middle", 11);
-return svg(320, 156, g, "carte avec deux villages");
-}
+pick(state) {
+const seen = new Set((state && state.histSeen) || []), now = (state && state.now && state.now.ids) || [];
+const liés = HISTOIRE.map((H, k) => k).filter((k) => this.ok(HISTOIRE[k], state) && HISTOIRE[k].ids.some((id) => now.includes(id) || now.some((n) => n.startsWith(id))));
+const neuf = liés.filter((k) => !seen.has(HISTOIRE[k].titre));
+if (neuf.length) return { k: neuf[Math.floor(Date.now() / 864e5) % neuf.length], classe: true };
+let k = this.week();
+for (let i = 0; i < HISTOIRE.length && !this.ok(HISTOIRE[k], state); i++) k = (k + 1) % HISTOIRE.length;
+for (let i = 0, k0 = k; i < HISTOIRE.length; i++) { const j = (k0 + i) % HISTOIRE.length; if (this.ok(HISTOIRE[j], state) && !seen.has(HISTOIRE[j].titre)) { k = j; break; } }
+return { k, classe: false };
+},
 
-const u = 32; g += `<rect x="${160 - 2 * u}" y="18" width="${4 * u}" height="${3 * u}" class="f-fill2"/>`;
-g += T(160, 12, "4 cm", "middle", 11) + T(160 + 2 * u + 6, 18 + 1.5 * u + 4, "3 cm", "start", 11) + T(160, 18 + 1.5 * u + 4, ans === undefined ? "aire réelle ?" : ans, "middle", 12, "f-txt f-accent");
-g += T(160, 140, "plan au 1 : 100", "middle", 11);
-return svg(320, 150, g, "plan d'une pièce");
+seen(state, k) { if (!state) return; state.histSeen = [...new Set([...(state.histSeen || []), HISTOIRE[k].titre])]; },
+other(k, st = typeof state !== "undefined" ? state : null) {
+const L = HISTOIRE.map((H, j) => j).filter((j) => j !== k && this.ok(HISTOIRE[j], st));
+return L.length ? L[Math.floor(Math.random() * L.length)] : k;
+},
+
+
+
+ok(H, st) {
+const p = (st && st.profile) || { system: "CH", grade: 9, track: "college" };
+if (H.sys && H.sys !== p.system) return false;
+if (!H.need) return true;
+return H.need.some((id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, p); return !!pl && pl[0] <= p.grade; });
+},
+
+card(k, classe) {
+const H = HISTOIRE[k], debut = H.txt.replace(/<[^>]+>/g, "").split(/(?<=[.!?])\s/)[0];
+return `<div class="card stack hist-card" id="hist"><div class="eyebrow">📜 Histoire des maths · ${classe ? "en lien avec ton chapitre en classe" : H.t}</div>${H.fig()}<h3>${H.titre}</h3>
+        <p class="small muted">${debut}</p><div class="row"><button type="button" class="btn-primary" id="histgo" data-k="${k}">Lire et essayer</button><button type="button" class="btn-sec" id="histnext" data-k="${k}">Une autre</button></div></div>`;
+},
+bind(root, open) {
+const g = root.querySelector("#histgo"), b = root.querySelector("#histnext"); if (!b) return;
+g.onclick = () => open(+g.dataset.k);
+b.onclick = () => { root.querySelector("#hist").outerHTML = Histoire.card(Histoire.other(+b.dataset.k)); Histoire.bind(root, open); };
+},
 };
-
-
-
-const ramp = (labs, p, q) => {
-const x0 = 20, y0 = 96, w = 240, k = 3;
-const yt = y0 - Math.min(84, (w * p * k) / 100);
-let g = `<polygon points="${x0},${y0} ${x0 + w},${y0} ${x0 + w},${yt}" class="f-shape"/>`;
-if (q !== null && isFinite(q) && q >= 0) { const yq = y0 - Math.min(90, (w * q * k) / 100); g += L(x0, y0, x0 + w, yq, "f-accent", 2.4, true); }
-g += T(x0 + w / 2, y0 + 16, labs.h, "middle", 12) + T(x0 + w + 5, (y0 + yt) / 2 + 4, labs.v, "start", 12, /\?/.test(labs.v) ? "f-txt f-accent" : "f-txt") + T(x0 + w / 2 - 20, (y0 + yt) / 2 - 8, labs.p, "middle", 12, /\?/.test(labs.p) ? "f-txt f-accent" : "f-txt");
-return svg(320, 120, g, "profil d'une route") + `<div class="small muted">Hauteurs exagérées (× 3) pour mieux voir la montée.${q !== null ? " En pointillé : ta proposition." : ""}</div>`;
-};
-
-
-const poly = (n, labC, labI) => {
-const cx = 160, cy = 80, r = 66, P = []; for (let i = 0; i < n; i++) { const a = -Math.PI / 2 - Math.PI / n + (2 * Math.PI * i) / n; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
-let g = `<polygon points="${P.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" class="f-shape"/>`;
-
-const i0 = Math.floor(n / 2), Q1 = P[i0 - 1 < 0 ? n - 1 : i0 - 1], Q2 = P[i0];
-g += L(cx, cy, Q1[0], Q1[1], "f-line", 1.2) + L(cx, cy, Q2[0], Q2[1], "f-line", 1.2) + `<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>` + T(cx - 8, cy - 6, "O", "end", 11);
-if (labC) { const m = [(Q1[0] + Q2[0]) / 2, (Q1[1] + Q2[1]) / 2]; g += T(cx + (m[0] - cx) * 0.42, cy + (m[1] - cy) * 0.42 + 4, labC, "middle", 12, /\?/.test(labC) ? "f-txt f-accent" : "f-txt f-blue"); }
-if (labI) {
-const j = (i0 + Math.ceil(n / 2)) % n, V = P[j], U = P[(j + n - 1) % n], Z = P[(j + 1) % n], rr = 16;
-const e1 = [V[0] + ((U[0] - V[0]) * rr) / Math.hypot(U[0] - V[0], U[1] - V[1]), V[1] + ((U[1] - V[1]) * rr) / Math.hypot(U[0] - V[0], U[1] - V[1])], e2 = [V[0] + ((Z[0] - V[0]) * rr) / Math.hypot(Z[0] - V[0], Z[1] - V[1]), V[1] + ((Z[1] - V[1]) * rr) / Math.hypot(Z[0] - V[0], Z[1] - V[1])];
-g += `<path d="M${e1[0].toFixed(1)},${e1[1].toFixed(1)} A${rr},${rr} 0 0 1 ${e2[0].toFixed(1)},${e2[1].toFixed(1)}" class="f-accent" fill="none" stroke-width="1.6"/>`;
-g += T(V[0] + (cx - V[0]) * 0.42, V[1] + (cy - V[1]) * 0.42 + 4, labI, "middle", 12, /\?/.test(labI) ? "f-txt f-accent" : "f-txt f-blue");
-}
-return svg(320, 160, g, "polygone régulier à " + n + " côtés");
-};
-const NOMS = { 3: "triangle équilatéral", 4: "carré", 5: "pentagone", 6: "hexagone", 7: "heptagone", 8: "octogone", 9: "ennéagone", 10: "décagone", 12: "dodécagone" };
-
-
-const ROT = (pts, a, cx, cy) => { const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180); return pts.map(([x, y]) => [cx + x * c - y * s, cy - (x * s + y * c)]); };
-const FLAG = [[34, 8], [34, 56], [70, 46], [34, 36]];
-const flag = (a, cls, dash) => { const p = ROT(FLAG, a, 160, 84); return `<polygon points="${p.map((q) => q.map((v) => v.toFixed(1)).join(",")).join(" ")}" class="${cls}"${dash ? ' stroke-dasharray="5 4" fill="none" stroke="var(--margin)" stroke-width="1.6"' : ' stroke="var(--ink)" stroke-width="1.4"'}/>`; };
-const rot = (x, s) => {
-const sens = '<div class="small muted">α &gt; 0 : sens inverse des aiguilles d\'une montre ↺ · α &lt; 0 : sens des aiguilles ↻</div>';
-const ang = (x > 0 ? "+" : "") + nb(x) + "°";
-if (s < 2) {
-const tgt = s === 0 ? 90 : -60, P0 = ROT([FLAG[1]], 0, 160, 84)[0], Px = ROT([FLAG[1]], x, 160, 84)[0];
-let g = `<circle cx="160" cy="84" r="58" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>` + flag(0, "f-soft") + flag(tgt, "", true) + flag(x, "f-fill2");
-g += L(160, 84, P0[0], P0[1], "f-line", 0.8, true) + L(160, 84, Px[0], Px[1], "f-blue", 1.2) + `<circle cx="160" cy="84" r="3.5" class="f-dot"/>` + T(150, 100, "O", "end", 12);
-const note = s === 1 && Math.abs(x - 300) < 1e-9 ? "<br>Même position que le pointillé, mais en tournant dans l'autre sens : cherche l'angle négatif." : "";
-return svg(320, 168, g, "drapeau tourné de " + ang) + plain("Rotation de centre O, d'angle α = <b>" + ang + "</b>" + note) + sens;
-}
-
-let g = `<circle cx="160" cy="84" r="70" class="f-soft" stroke="var(--ink)" stroke-width="1.4"/>`;
-for (let h = 1; h <= 12; h++) { const a = (90 - 30 * h) * Math.PI / 180; g += L(160 + 62 * Math.cos(a), 84 - 62 * Math.sin(a), 160 + 70 * Math.cos(a), 84 - 70 * Math.sin(a), "f-line", 1.2) + T(160 + 52 * Math.cos(a), 84 - 52 * Math.sin(a) + 4, h, "middle", 10); }
-const hand = (a, cls, dash) => { const t = ((90 + a) * Math.PI) / 180; return L(160, 84, 160 + 48 * Math.cos(t), 84 - 48 * Math.sin(t), cls, dash ? 1.6 : 3, dash); };
-g += hand(-120, "f-accent", true) + hand(x, "f-line") + `<circle cx="160" cy="84" r="4" class="f-dot"/>`;
-return svg(320, 168, g, "horloge, aiguille tournée de " + ang) + plain("La grande aiguille a tourné de α = <b>" + ang + "</b>") + sens;
-};
-
-Object.assign(ACTIVE, {
-eqverif: {
-predict: { q: "Le nombre 3 est-il solution de l'équation 4x − 5 = x + 4 ?", choices: ["Oui", "Non"], good: 0, why: "On remplace x par 3 dans chaque membre, séparément : à gauche 4 · 3 − 5 = 7, à droite 3 + 4 = 7. Les deux membres sont égaux : 3 est solution." },
-defis: ["Teste des valeurs de x jusqu'à équilibrer la balance 2x + 5 = 17.", "Équilibre 5x + 7 = 2x − 2 : cette fois, les deux plateaux changent.", "x² + 6 = 5x a deux solutions : trouve l'une d'elles."],
-play: hunt({ label: "x", start: 1, min: -10, max: 10,
-show: (x, s) => balance(x, s),
-wins: [W(6, "x = 6 : 2 · 6 + 5 = 17. Les deux membres sont égaux : 6 est solution."), W(-3, "x = −3 : à gauche 5 · (−3) + 7 = −8, à droite 2 · (−3) − 2 = −8. Une solution peut être négative."),
-(x) => (x === 2 || x === 3 ? "x = " + x + " : " + x + "² + 6 = " + (x * x + 6) + " et 5 · " + x + " = " + 5 * x + ". L'autre solution est " + (5 - x) + " (" + (5 - x) + "² + 6 = " + ((5 - x) ** 2 + 6) + " = 5 · " + (5 - x) + ")." : "")] }),
-},
-echelle: {
-
-retiens: { regle: "Échelle \\(1\\,:\\,200\\) : 1 cm sur le plan représente 200 cm en réalité. On multiplie, puis on convertit les unités (100 cm = 1 m, 100'000 cm = 1 km).", exemple: ["Échelle \\(1\\,:\\,200\\), 7 cm sur le plan : \\(7 \\cdot 200 = 1\\text{'}400\\) cm, soit 14 m.", "3 km au \\(1\\,:\\,25\\text{'}000\\) : \\(300\\text{'}000 : 25\\text{'}000 = 12\\) cm.", "Pièce de 4 cm sur 3 cm au \\(1\\,:\\,100\\) : 4 m sur 3 m, aire 12 m²."], piege: "Le piège, c'est la conversion des unités : \\(100\\text{'}000\\) cm = 1 km." },
-predict: { q: "Sur une carte au 1 : 25'000, deux points sont à 4 cm l'un de l'autre. En vrai, ils sont à…", choices: ["1 km", "100 m", "10 km"], good: 0, why: "1 cm sur la carte = 25'000 cm en vrai. 4 · 25'000 = 100'000 cm = 1'000 m = 1 km. Le piège, c'est la conversion des unités." },
-defis: ["Sur ce plan au 1 : 200, le mur du haut mesure 7 cm. Sa longueur réelle, en m ?", "Le village et la ferme sont à 3 km l'un de l'autre. Distance sur la carte au 1 : 25'000, en cm ?", "Sur ce plan au 1 : 100, la pièce mesure 4 cm sur 3 cm. Son aire réelle, en m² ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => plan(s),
-show: (x, s) => [
-() => plan(0, nb(x) + " m") + plain("Tu proposes " + nb(x) + " m = " + mil(x * 100) + " cm. Sur le plan : " + mil(x * 100) + " ÷ 200 = <b>" + nb(x / 2) + " cm</b> (il faut 7 cm)."),
-() => plan(1, nb(x) + " cm") + plain("Tu proposes " + nb(x) + " cm sur la carte : en vrai " + nb(x) + " · 25'000 = " + mil(x * 25000) + " cm = <b>" + nb(x / 4) + " km</b> (il faut 3 km)."),
-() => plan(2, nb(x) + " m²") + plain("Tu proposes <b>" + nb(x) + " m²</b>." + (Math.abs(x - 0.12) < 1e-9 || Math.abs(x - 1200) < 1e-9 ? " Attention : 12 cm² × 100 ne suffit pas. Convertis d'abord chaque côté en vrai, puis calcule l'aire." : " Convertis chaque côté en vrai (en m), puis calcule l'aire.")),
-][s](),
-wins: [W(14, "7 · 200 = 1'400 cm = 14 m."), W(12, "3 km = 300'000 cm ; 300'000 ÷ 25'000 = 12 cm."), W(12, "En vrai : 4 m sur 3 m, donc 12 m². Sur le plan, 12 cm² : les longueurs sont × 100, l'aire est × 100² = 10'000 (120'000 cm² = 12 m²).")] }),
-},
-pente: {
-predict: { q: "Un panneau indique une pente de 100 %. La route est…", choices: ["verticale", "inclinée à 45°", "impossible à construire"], good: 1, why: "100 % : on monte de 100 m pour 100 m à l'horizontale. Dénivelé = distance horizontale : c'est la diagonale d'un carré, un angle de 45°." },
-defis: ["La route monte de 18 m pour 300 m à l'horizontale. Sa pente, en % ?", "Une route a une pente de 12 %. Sur 250 m à l'horizontale, de combien de mètres monte-t-elle ?", "Une rampe d'accès a une pente de 6 % et monte de 0,9 m. Sa longueur horizontale, en m ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => ramp([{ h: "300 m", v: "18 m", p: "pente ?" }, { h: "250 m", v: "? m", p: "12 %" }, { h: "? m", v: "0,9 m", p: "6 %" }][s], [6, 12, 6][s], null),
-show: (x, s) => [
-() => ramp({ h: "300 m", v: "18 m", p: nb(x) + " %" }, 6, x) + plain("Avec " + nb(x) + " %, on monterait de " + nb(x / 100) + " · 300 = <b>" + nb(3 * x) + " m</b> (la route monte de 18 m)."),
-() => ramp({ h: "250 m", v: nb(x) + " m", p: "12 %" }, 12, (x / 250) * 100) + plain("Ta montée : " + nb(x) + " ÷ 250 = " + nb(x / 250) + " = <b>" + nb((x / 250) * 100) + " %</b> (il faut 12 %)."),
-() => x > 0 ? ramp({ h: nb(x) + " m", v: "0,9 m", p: "6 %" }, 6, 90 / x) + plain("Ta rampe : 0,9 ÷ " + nb(x) + " = " + nb(0.9 / x) + " = <b>" + nb(90 / x) + " %</b> (il faut 6 %).") : plain("Une longueur est positive."),
-][s](),
-wins: [W(6, "18 ÷ 300 = 0,06 = 6 % : 6 m de montée pour 100 m à l'horizontale."), W(30, "12 % = 0,12 ; 0,12 · 250 = 30 m."), W(15, "0,9 ÷ 0,06 = 15 m : une pente faible demande une longue rampe.")] }),
-},
-polyreg: {
-
-retiens: { piege: "L'angle au centre et l'angle intérieur ne sont pas le même angle : 72° et 108° pour le pentagone régulier." },
-predict: { q: "Chaque angle d'un hexagone régulier mesure…", choices: ["60°", "120°", "135°"], good: 1, why: "Du centre, l'hexagone se découpe en 6 triangles équilatéraux (angles de 60°). À chaque sommet, deux angles de 60° se rejoignent : 120°." },
-defis: ["Pentagone régulier : mesure de l'angle au centre ?", "Même pentagone : mesure de chaque angle intérieur ?", "Chaque angle intérieur d'un polygone régulier mesure 140°. Combien a-t-il de côtés ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => s === 0 ? poly(5, "?", "") : s === 1 ? poly(5, "72°", "?") : plain("Angle intérieur : 140°. Nombre de côtés ?"),
-show: (x, s) => [
-() => poly(5, nb(x) + "°", "") + plain("5 angles au centre font un tour : 5 · " + nb(x) + "° = <b>" + nb(5 * x) + "°</b> (un tour : 360°)."),
-() => poly(5, "72°", nb(x) + "°") + plain("Le triangle au centre est isocèle : ses angles à la base valent la moitié de l'angle intérieur. 72° + " + nb(x / 2) + "° + " + nb(x / 2) + "° = <b>" + nb(72 + x) + "°</b> (il faut 180°)."),
-() => Number.isInteger(x) && x >= 3 && x <= 24 ? poly(x, nb(360 / x) + "°", nb(180 - 360 / x) + "°") + plain((NOMS[x] ? NOMS[x] + " : " : "") + x + " côtés → angle au centre 360° ÷ " + x + " = " + nb(+(360 / x).toFixed(2)) + "°, angle intérieur <b>" + nb(+(180 - 360 / x).toFixed(2)) + "°</b> (il faut 140°).") : plain("Un polygone a un nombre entier de côtés, au moins 3."),
-][s](),
-wins: [W(72, "360° ÷ 5 = 72°."), W(108, "180° − 72° = 108° : les deux angles à la base (54° chacun) forment l'angle intérieur."), W(9, "Angle au centre : 180° − 140° = 40°, et 360° ÷ 40° = 9 côtés (un ennéagone).")] }),
-},
-rotation: {
-predict: { q: "On fait tourner une figure autour d'un point. Son image est…", choices: ["plus petite", "identique : même forme, même taille", "retournée, comme dans un miroir"], good: 1, why: "Une rotation conserve les longueurs et les angles, et ne retourne pas la figure (contrairement à une symétrie axiale) : on la fait seulement tourner." },
-defis: ["Fais tourner le drapeau autour de O pour le poser sur le drapeau pointillé.", "Pose-le sur le nouveau pointillé en tournant dans le sens des aiguilles d'une montre.", "La grande aiguille va du 12 au 4. Fais-la tourner : quel angle ?"],
-play: hunt({ label: "Angle α (°)", start: 0, min: -330, max: 330, step: 30,
-show: (x, s) => rot(x, s),
-wins: [W(90, "α = +90° : un quart de tour dans le sens inverse des aiguilles d'une montre. Le drapeau garde sa forme et sa taille."), W(-60, "α = −60° : on tourne dans le sens des aiguilles d'une montre, l'angle est négatif."), W(-120, "D'un nombre au suivant : 360° ÷ 12 = 30°. Du 12 au 4 : 4 · 30° = 120°, dans le sens des aiguilles, donc α = −120°.")] }),
-},
-});
-})();
-
-
-
-
-
-
-
-
-(function () {
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const plain = (html) => `<div class="act-out">${html}</div>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${+(+x).toFixed(1)}" y="${+(+y).toFixed(1)}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? actAnswerHtml(o.label || "Ta réponse") : actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
-const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "")); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || "Pas encore : regarde la figure, puis recalcule."); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-const R = (x, y, w, h, cls, sw = 0.8) => `<rect x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" width="${+w.toFixed(1)}" height="${+h.toFixed(1)}" class="${cls}" stroke="var(--ink)" stroke-width="${sw}"/>`;
-
-
-
-
-const square = (n, cls) => { const u = 14, x0 = 104, yb = 117; let g = `<rect x="${x0}" y="${yb - 8 * u}" width="${8 * u}" height="${8 * u}" fill="none" stroke="var(--ink-soft)" stroke-dasharray="3 3"/>`;
-for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g += `<rect x="${x0 + i * u}" y="${yb - (j + 1) * u}" width="${u}" height="${u}" class="${cls}" stroke="var(--ink)" stroke-width="0.4"/>`;
-return svg(320, 122, g, "carré de côté " + n); };
-
-const cube = (n, cls) => { const u = 11, dx = 5.5, dy = -4.4, x0 = Math.round(160 - (n * (u + dx)) / 2), y0 = Math.round(66 + (n * (u - dy)) / 2), a = n * u, top = y0 - a;
-const P = (pts) => pts.map((p) => p.map((v) => +v.toFixed(1)).join(",")).join(" ");
-const ln = (x1, y1, x2, y2) => `<line x1="${+x1.toFixed(1)}" y1="${+y1.toFixed(1)}" x2="${+x2.toFixed(1)}" y2="${+y2.toFixed(1)}" stroke="var(--ink)" stroke-width="0.4"/>`;
-let g = `<polygon points="${P([[x0, top], [x0 + a, top], [x0 + a + n * dx, top + n * dy], [x0 + n * dx, top + n * dy]])}" class="${cls}" opacity="0.55" stroke="var(--ink)" stroke-width="0.8"/>`
-+ `<polygon points="${P([[x0 + a, y0], [x0 + a, top], [x0 + a + n * dx, top + n * dy], [x0 + a + n * dx, y0 + n * dy]])}" class="${cls}" opacity="0.75" stroke="var(--ink)" stroke-width="0.8"/>`
-+ R(x0, top, a, a, cls);
-for (let i = 1; i < n; i++) g += ln(x0 + i * u, top, x0 + i * u, y0) + ln(x0, top + i * u, x0 + a, top + i * u)
-+ ln(x0 + i * u, top, x0 + i * u + n * dx, top + n * dy) + ln(x0 + i * dx, top + i * dy, x0 + a + i * dx, top + i * dy)
-+ ln(x0 + a + i * dx, y0 + i * dy, x0 + a + i * dx, top + i * dy) + ln(x0 + a, top + i * u, x0 + a + n * dx, top + i * u + n * dy);
-return svg(320, 132, g, "cube d'arête " + n); };
-
-
-
-const rect28 = (x) => { const k = 34, a = k * Math.SQRT2, b = k * Math.sqrt(8), x0 = 100, y0 = 6 + b;
-return svg(320, 172, R(x0 - a, y0, a, a, "f-soft") + T(x0 - a / 2, y0 + a / 2 + 4, "aire 2", "middle", 11)
-+ R(x0, y0 - b, b, b, "f-soft") + T(x0 + b / 2, y0 - b / 2 + 4, "aire 8", "middle", 11)
-+ R(x0, y0, b, a, "f-fill2", 1.4) + T(x0 + b / 2, y0 + a / 2 + 4, x === null ? "aire ?" : "aire " + nb(x), "middle", 12, "f-txt f-accent")
-+ T(x0 + b + 6, y0 + a / 2 + 4, "√2", "start") + T(x0 + b / 2, y0 + a + 15, "√8"), "rectangle de côtés √2 et √8"); };
-
-const sq72 = (x) => { const S = 120, u = S / 6, x0 = 90, y0 = 6; let g = R(x0, y0, S, S, "f-soft", 1.4);
-if (x !== null && Number.isInteger(x) && x >= 1 && x <= 7) {
-for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${x0 + i * u}" y="${y0 + j * u}" width="${u}" height="${u}" class="f-fill2" stroke-width="1"/>`;
-g += T(x0 + u / 2, y0 + u / 2 + 4, "2", "middle", 10); }
-return svg(320, 166, g + T(x0 + S / 2, y0 + S + 16, "aire 72") + T(x0 + S + 22, y0 + S / 2 + 4, "côté a√2", "start", 11), "carré d'aire 72"); };
-
-const seg3 = (x) => { const k = 26, s3 = k * Math.sqrt(3), x0 = 20, l1 = k * Math.sqrt(12), l2 = k * Math.sqrt(27);
-const ln = (a, b, y1, y2, cls, w) => `<line x1="${+a.toFixed(1)}" y1="${y1}" x2="${+b.toFixed(1)}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
-let g = ln(x0, x0 + l1, 30, 30, "f-line", 4) + ln(x0 + l1, x0 + l1 + l2, 30, 30, "f-accent", 4) + T(x0 + l1 / 2, 20, "√12") + T(x0 + l1 + l2 / 2, 20, "√27");
-if (x !== null && Number.isInteger(x) && x >= 1 && x <= 12) { const L = Math.min(x * s3, 290); g += ln(x0, x0 + L, 64, 64, "f-line", 4);
-for (let i = 0; i <= x && i * s3 <= 290; i++) g += ln(x0 + i * s3, x0 + i * s3, 57, 71, "f-line", 1.2);
-g += T(x0, 88, nb(x) + " fois √3", "start", 11); }
-return svg(320, 96, g, "segments de longueurs √12 et √27"); };
-
-Object.assign(ACTIVE, {
-rac: {
-predict: { q: "Combien vaut √(9 + 16) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine, √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !" },
-defis: ["Agrandis le carré jusqu'à une aire de 49.", "Maintenant c'est un cube : agrandis-le jusqu'à un volume de 125.", "Retour au carré : quel est le plus grand côté entier dont l'aire reste sous 50 ?"],
-play: hunt({ label: "Côté", start: 2, min: 1, max: 8,
-show: (x, s) => s === 1 ? cube(x, "f-fill") + plain("arête " + x + " → volume " + x + "³ = " + x + " · " + x + " · " + x + " = <b>" + x ** 3 + "</b>")
-: square(x, s === 2 && x * x > 50 ? "f-fill2" : "f-fill") + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")),
-wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7. La racine carrée donne le côté du carré."),
-W(5, "Arête 5 : 5 · 5 · 5 = 125, donc ∛125 = 5. La racine cubique donne l'arête du cube."),
-W(7, "7² = 49 < 50 < 64 = 8² : donc √50 est entre 7 et 8.")] }),
-},
-racprop: {
-
-retiens: { regle: "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\). La racine cubique suit la même règle pour le produit : \\(\\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{ab}\\).", exemple: ["\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} = 4\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\)."] },
-predict: { q: "Laquelle de ces égalités est vraie ?", choices: ["√9 · √16 = √(9 · 16)", "√9 + √16 = √(9 + 16)", "les deux"], good: 0,
-why: "√9 · √16 = 3 · 4 = 12, et √144 = 12 aussi. Mais √9 + √16 = 7, alors que √25 = 5. La racine d'un produit est le produit des racines ; pour une somme, ça ne marche pas." },
-defis: ["Le rectangle a pour côtés √2 et √8. Calcule son aire √2 · √8.", "Un carré a une aire de 72. Son côté s'écrit a√2 : trouve a.", "√12 + √27 = a√3 : trouve a.", "Même règle du produit pour les racines cubiques : calcule ∛2 · ∛4."],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [rect28(null), sq72(null), seg3(null), plain("∛2 · ∛4 = ?")][s],
-show: (x, s) => [rect28(x) + plain("tu proposes " + nb(x) + " ; " + nb(x) + "² = " + nb(x * x) + " (il faut 2 · 8 = 16)"),
-sq72(x) + plain(nb(x) + " × " + nb(x) + " carrés d'aire 2 = " + nb(2 * x * x) + " (il faut 72)"),
-seg3(x) + plain("√12 + √27 ≈ 8,66 ; " + nb(x) + "√3 ≈ " + nb(+(x * Math.sqrt(3)).toFixed(2))),
-plain("tu proposes " + nb(x) + " ; " + nb(x) + "³ = " + nb(x ** 3) + " (il faut 2 · 4 = 8)")][s],
-wins: [W(4, "√2 · √8 = √(2 · 8) = √16 = 4. Le produit de deux racines est la racine du produit."),
-W(6, "72 = 36 · 2, donc √72 = √36 · √2 = 6√2. On sort le plus grand carré parfait (36 carrés d'aire 2)."),
-W(5, "√12 = 2√3 et √27 = 3√3, donc la somme vaut 5√3. On n'additionne que des racines semblables."),
-W(2, "∛2 · ∛4 = ∛8 = 2, car 2³ = 8. La racine cubique suit la même règle pour le produit.")] }),
-},
-});
-})();
-
-
-
-(function () {
-
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n).replace("-", "−") : String(n).replace("-", "−") + "/" + d; };
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
-const ok = (good, low) => (good ? '<b class="act-ok">✓ égalité</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-
-
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
-
-const bar = (a, b, n, y, cls) => { const x0 = 20, w = 280; let g = `<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w * a) / b}" height="18" class="${cls}"/>`;
-if (n && n <= 60) for (let k = 1; k < n; k++) g += `<line x1="${x0 + (w * k) / n}" y1="${y}" x2="${x0 + (w * k) / n}" y2="${y + 18}" class="f-line" stroke-width="0.6"/>`;
-return g; };
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
-
-const line = (from, to) => { const X = (v) => 160 + v * 12; let g = L(10, 30, 310, 30); for (let v = -12; v <= 12; v++) g += L(X(v), 26, X(v), 34, "f-line", v % 5 ? 0.6 : 1.2) + (v % 5 ? "" : T(X(v), 50, String(v).replace("-", "−"), "middle", 10));
-if (from !== null) g += `<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`; if (to !== null && Math.abs(to) <= 12) g += `<path d="M${X(from)},22 Q${(X(from) + X(to)) / 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
-return svg(320, 58, g, "droite graduée"); };
-
-const thal = (k, labs) => { const A = [30, 120], B = [290, 140], C = [230, 20], D = [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k], E = [A[0] + (C[0] - A[0]) * k, A[1] + (C[1] - A[1]) * k];
-let g = `<polygon points="${A} ${B} ${C}" class="f-shape"/>` + L(D[0], D[1], E[0], E[1], "f-accent", 2.4) + T(A[0] - 10, A[1] + 4, "A") + T(B[0] + 8, B[1] + 4, "B") + T(C[0] + 8, C[1], "C") + T(D[0], D[1] + 16, "D") + T(E[0] - 8, E[1] - 6, "E");
-const mid = (P, Q, dy) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 + dy];
-for (const [k2, P, Q, dy] of [["AD", A, D, 16], ["DB", D, B, 16], ["AE", A, E, -8], ["EC", E, C, -8], ["DE", D, E, 0], ["BC", B, C, 0]]) if (labs[k2]) { const [x, y] = mid(P, Q, dy); g += T(x + (k2 === "DE" || k2 === "BC" ? 14 : 0), y, labs[k2], "middle", 12, /\?/.test(labs[k2]) ? "f-txt f-accent" : "f-txt"); }
-return svg(320, 160, g, "configuration de Thalès"); };
-const plain = (html) => `<div class="act-out">${html}</div>`;
-
-Object.assign(ACTIVE, {
-pct: {
-
-retiens: { regle: "Une hausse de \\(p\\,\\%\\) multiplie par \\(1 + \\frac{p}{100}\\) ; une baisse de \\(p\\,\\%\\), par \\(1 - \\frac{p}{100}\\). Hausse en % : l'augmentation divisée par le prix de départ. Pour retrouver le prix de départ, on divise par le coefficient.", exemple: ["De 50 à 60 CHF : \\(\\frac{10}{50} = 20\\,\\%\\) de hausse.", "Après \\(+25\\,\\%\\), 100 CHF : départ \\(100 \\div 1{,}25 = 80\\) CHF.", "\\(+20\\,\\%\\) puis \\(-20\\,\\%\\) : \\(\\cdot 1{,}2 \\cdot 0{,}8 = \\cdot 0{,}96\\), soit \\(-4\\,\\%\\)."], piege: "\\(+20\\,\\%\\) puis \\(-20\\,\\%\\) ne ramène pas au prix de départ : la baisse porte sur un prix déjà augmenté." },
-predict: { q: "Un prix augmente de 20 %, puis baisse de 20 %. Il est finalement…", choices: ["égal au prix de départ", "plus bas", "plus haut"], good: 1, why: "× 1,2 puis × 0,8 = × 0,96 : la baisse porte sur un prix déjà augmenté. Il baisse de 4 %." },
-defis: ["Prix de départ 100 CHF : prix après +20 % puis −20 % ?", "Un prix passe de 50 à 60 CHF : hausse en % ?", "Après une hausse de 25 %, un objet coûte 100 CHF. Prix de départ ?"], garde: [1, 2],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["100 · 1,2 · 0,8", "(60 − 50) ÷ 50", "100 ÷ 1,25"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(96, "100 · 1,2 = 120, puis 120 · 0,8 = 96 CHF."), W(20, "10 ÷ 50 = 0,2 = 20 % : on divise par le prix de DÉPART."), W(80, "On divise par le coefficient 1,25 : 80 CHF (et non 100 − 25 % = 75).")] }),
-},
-racenc: {
-predict: { q: "Entre quels entiers se trouve √50 ?", choices: ["7 et 8", "24 et 26", "5 et 6"], good: 0, why: "49 < 50 < 64, donc 7 < √50 < 8. La racine n'est pas la moitié !" },
-defis: ["Plus petit entier au-dessus de √50 ?", "Combien d'entiers n vérifient 6 < √n < 7 ?", "Plus grand entier n tel que √n < 10 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["vérifie : " + nb(x) + "² = " + nb(x * x) + " (comparer à 50)", "il faut 36 < n < 49 ; tu proposes " + nb(x), "vérifie : √" + nb(x) + " < 10 ⇔ " + nb(x) + " < 100"][s]),
-wins: [W(8, "8² = 64 > 50 et 7² = 49 < 50."), W(12, "De 37 à 48 : 12 entiers."), W(99, "n < 100 : le plus grand est 99.")] }),
-},
-tradexpr: {
-predict: { q: "« Le double de la somme de 3 et 4 » vaut…", choices: ["10", "14", "11"], good: 1, why: "Le premier mot dit la dernière opération : on double la SOMME, 2 · (3 + 4) = 14. 2 · 3 + 4 = 10 serait « la somme du double de 3 et de 4 »." },
-defis: ["La somme de 5 et du triple de 4 ?", "Le triple de la somme de 5 et 4 ?", "Le carré de la différence entre 9 et 4 ?"],
-play: hunt({ ask: true, label: "Résultat", show: (x, s) => plain(["5 + 3 · 4", "3 · (5 + 4)", "(9 − 4)²"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(17, "5 + 12 = 17 : la somme est la dernière opération."), W(27, "3 · 9 = 27 : le triple est la dernière opération."), W(25, "5² = 25 : on calcule la différence d'abord.")] }),
-},
-fimg: {
-predict: { q: "f(x) = x² − 3. Combien de nombres ont pour image 6 ?", choices: ["un seul", "deux", "aucun"], good: 1, why: "x² − 3 = 6 ⇔ x² = 9 ⇔ x = 3 ou x = −3 : deux antécédents. Une image est unique, un antécédent pas forcément." },
-defis: ["f(x) = x² − 3 : calcule f(−4).", "Antécédent POSITIF de 6 ?", "Antécédent NÉGATIF de 6 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(s === 0 ? "f(−4) = (−4)² − 3 ; tu proposes <b>" + nb(x) + "</b>" : "f(" + nb(x) + ") = " + nb(x * x - 3)),
-wins: [W(13, "(−4)² = 16, 16 − 3 = 13."), W(3, "f(3) = 9 − 3 = 6."), W(-3, "f(−3) = 9 − 3 = 6 aussi : deux antécédents.")] }),
-},
-modaff: {
-predict: { q: "Taxi A : 6 CHF + 2 CHF/km. Taxi B : 3 CHF/km. Pour 10 km, le moins cher est…", choices: ["A", "B", "ils coûtent pareil"], good: 0, why: "A : 6 + 20 = 26 CHF ; B : 30 CHF. Au-delà de 6 km, la part fixe de A est « remboursée »." },
-defis: ["Prix de A pour 10 km ?", "Pour combien de km les deux taxis coûtent-ils le même prix ?", "Prix commun à cette distance ?"], garde: [1, 2],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(s === 1 ? "A(" + nb(x) + ") = " + nb(6 + 2 * x) + " ; B(" + nb(x) + ") = " + nb(3 * x) : "tu proposes <b>" + nb(x) + "</b> CHF"),
-wins: [W(26, "6 + 2 · 10 = 26 CHF."), W(6, "6 + 2x = 3x ⇔ x = 6 km."), W(18, "6 + 12 = 18 = 3 · 6 CHF.")] }),
-},
-f2: {
-predict: { q: "La parabole f(x) = x² − 4x + 3 a son sommet en x = …", choices: ["2", "−2", "3"], good: 0, why: "x_S = −b ÷ (2a) = 4 ÷ 2 = 2 : c'est aussi le milieu des zéros 1 et 3." },
-defis: ["Abscisse du sommet de x² − 6x + 5 ?", "Ordonnée du sommet ?", "Plus grand zéro ?"],
-play: hunt({ ask: true, label: "Ta réponse", blank: () => FIG.plot([{ f: (t) => t * t - 6 * t + 5 }], [], { numbers: true, xr: [-2, 8], yr: [-5, 8] }), show: (x) => FIG.plot([{ f: (t) => t * t - 6 * t + 5 }], [[x, 0, ""]], { numbers: true, xr: [-2, 8], yr: [-5, 8] }) + plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "x_S = 6 ÷ 2 = 3."), W(-4, "f(3) = 9 − 18 + 5 = −4."), W(5, "(x − 1)(x − 5) = 0 : zéros 1 et 5.")] }),
-},
-optim: {
-
-retiens: { exemple: ["Rectangle de périmètre 20 : aire \\(x(10 - x)\\), maximale au sommet \\(x = 5\\) : un carré de 25 m²."] },
-predict: { q: "Avec 20 m de clôture, quel rectangle a la plus grande aire ?", choices: ["2 m × 8 m", "5 m × 5 m", "1 m × 9 m"], good: 1, why: "Aire x(10 − x), maximale au sommet x = 5 : un carré de 25 m²." },
-defis: ["Règle la largeur pour une aire de 21 m².", "Puis pour 24 m².", "Trouve l'aire maximale (largeur 5)."],
-play: hunt({ label: "Largeur (m)", start: 1, min: 1, max: 9,
-show: (x) => { let g = `<rect x="40" y="10" width="${x * 24}" height="${(10 - x) * 12}" class="f-fill" stroke="var(--ink)"/>`; return svg(320, 130, g, "rectangle") + plain("largeur " + x + " m, longueur " + (10 - x) + " m → aire <b>" + x * (10 - x) + " m²</b>"); },
-wins: [(x) => (x * (10 - x) === 21 ? "3 × 7 = 21 (ou 7 × 3)." : ""), (x) => (x * (10 - x) === 24 ? "4 × 6 = 24." : ""), W(5, "5 × 5 = 25 m² : le sommet de la parabole x(10 − x).")] }),
-},
-euclide: {
-
-retiens: { regle: "Théorème de la hauteur : dans un triangle rectangle, la hauteur issue de l'angle droit coupe l'hypoténuse en deux segments \\(p\\) et \\(q\\), et \\(h^2 = p \\cdot q\\).", exemple: ["\\(p = 4\\) et \\(q = 9\\) : \\(h^2 = 36\\), donc \\(h = 6\\).", "\\(p = 2\\) et \\(q = 8\\) : \\(h^2 = 16\\), donc \\(h = 4\\)."], piege: "\\(h^2 = p \\cdot q\\) : la hauteur n'est pas la moyenne des deux segments (6, pas 6,5)." },
-predict: { q: "Triangle rectangle : la hauteur coupe l'hypoténuse en 2 cm et 8 cm. La hauteur mesure…", choices: ["5 cm", "4 cm", "10 cm"], good: 1, why: "Théorème de la hauteur : h² = 2 · 8 = 16, h = 4 (et non la moyenne 5)." },
-defis: ["h pour des segments de 4 et 9 ?", "Cathète a (projection 4, hypoténuse 13) au carré : a² = ?", "h pour des segments de 2 et 8 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["h² = 4 · 9", "a² = p · c = 4 · 13", "h² = 2 · 8"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(6, "√36 = 6."), W(52, "a² = 52, a = 2√13."), W(4, "√16 = 4.")] }),
-},
-angtri: {
-predict: { q: "La somme des angles d'un pentagone vaut…", choices: ["360°", "540°", "900°"], good: 1, why: "On le découpe en 3 triangles depuis un sommet : 3 · 180° = 540°. En général (n − 2) · 180°." },
-defis: ["Chaque angle d'un hexagone régulier (en degrés) ?", "Nombre de côtés d'un polygone régulier dont chaque angle vaut 108° ?", "Un octogone se découpe en combien de triangles depuis un sommet ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["(6 − 2) · 180 = 720, divisé par 6", "angle extérieur 180 − 108 = 72° ; 360 ÷ 72", "n − 2 triangles"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(120, "720 ÷ 6 = 120°."), W(5, "360 ÷ 72 = 5 : le pentagone régulier."), W(6, "8 − 2 = 6 triangles : 6 · 180° = 1080°.")] }),
-},
-trigexact: {
-predict: { q: "Une route de pente 100 % fait avec l'horizontale un angle de…", choices: ["90°", "45°", "100°"], good: 1, why: "Pente = tan(angle) ; 100 % ⇔ tan = 1 ⇔ 45° : on monte de 1 m pour 1 m d'avance." },
-defis: ["Hypoténuse 12, angle 30° : côté opposé ?", "Pente d'une route inclinée à 45° (en %) ?", "Hypoténuse 20, angle 60° : côté adjacent ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["12 · sin 30° = 12 · 1/2", "tan 45° = 1", "20 · cos 60° = 20 · 1/2"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(6, "sin 30° = 1/2 : 6."), W(100, "tan 45° = 1 : 100 %."), W(10, "cos 60° = 1/2 : 10.")] }),
-},
-ensembles: {
-
-retiens: { regle: "\\([a \\, ; b]\\) : bornes comprises. \\(]a \\, ; b[\\) : bornes exclues. \\([a \\, ; b[\\) : \\(a\\) compris, \\(b\\) exclu. Le crochet tourné vers l'extérieur exclut la borne." },
-predict: { q: "Combien de nombres entiers l'intervalle ]2 ; 5] contient-il ?", choices: ["4", "3", "2"], good: 1, why: "Crochet tourné vers l'extérieur en 2 : 2 est exclu ; 5 est compris. Il reste 3, 4, 5." },
-defis: ["Nombre d'entiers de [−3 ; 4] ?", "Nombre d'entiers de [−3 ; 4] ∩ ]0 ; 9[ ?", "Plus petit entier de ]−2 ; 7] ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["de −3 à 4, bornes comprises", "partie commune : ]0 ; 4]", "−2 est exclu"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(8, "−3, −2, −1, 0, 1, 2, 3, 4 : 8 entiers."), W(4, "]0 ; 4] : 1, 2, 3, 4."), W(-1, "−2 exclu : le plus petit est −1.")] }),
-},
-domaine: {
-predict: { q: "Pour f(x) = √(x − 3), quel nombre est interdit ?", choices: ["3", "0", "2"], good: 2, why: "Sous la racine, il faut x − 3 ≥ 0, donc x ≥ 3 : 2 est interdit, 3 est permis (√0 = 0)." },
-defis: ["f(x) = 1/(x − 7) : valeur interdite ?", "f(x) = √(x + 5) : plus petite valeur permise ?", "f(x) = 1/(x² − 16) : valeur interdite positive ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["dénominateur " + nb(x) + " − 7 = " + nb(x - 7), "sous la racine : " + nb(x) + " + 5 = " + nb(x + 5), "x² − 16 = " + nb(x * x - 16)][s]),
-wins: [W(7, "x − 7 = 0 pour x = 7."), W(-5, "x + 5 ≥ 0 ⇔ x ≥ −5."), W(4, "x² = 16 : ±4 interdits.")] }),
-},
-racinv: {
-
-retiens: { regle: "\\(\\sqrt{x}\\) n'existe que pour \\(x \\ge 0\\) ; \\(\\frac{1}{x}\\) n'existe que pour \\(x \\ne 0\\). Avec \\(f(x) = \\frac{12}{x}\\), quand \\(x\\) double, \\(f(x)\\) est divisé par 2. Pour résoudre \\(\\sqrt{x} = a\\) (\\(a \\ge 0\\)), on élève au carré : \\(x = a^2\\).", exemple: ["\\(f(x) = \\frac{12}{x}\\) : \\(f(3) = 4\\)", "\\(\\sqrt{x} = 9\\) : \\(x = 81\\)"], piege: "\\(\\sqrt{x} = 9\\) donne \\(x = 81\\), pas \\(x = 3\\) : on élève au carré." },
-predict: { q: "Quand x double, que devient f(x) = 12/x ?", choices: ["il double", "il est divisé par 2", "il ne change pas"], good: 1, why: "12/(2x) = (12/x) ÷ 2 : la fonction inverse « fait l'inverse »." },
-defis: ["f(x) = 12/x : f(3) ?", "Préimage de 4 par f ?", "√x = 9 : x ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(s < 2 ? "12 ÷ " + nb(x) + " = " + nb(12 / x) : "√" + nb(x) + " ≈ " + nb(Math.sqrt(Math.max(0, x)))),
-wins: [W(4, "12 ÷ 3 = 4."), W(3, "12/x = 4 ⇔ x = 3."), W(81, "On élève au carré : x = 81.")] }),
-},
-transf: {
-
-retiens: { regle: "\\(g(x) = f(x - a) + b\\) : translation de \\(a\\) horizontalement et de \\(b\\) verticalement. Le point \\((p ; q)\\) devient \\((p + a ; q + b)\\) ; le sommet de \\((x - a)^2 + b\\) est \\((a ; b)\\)." },
-predict: { q: "Le graphe de (x − 3)² est celui de x² déplacé de…", choices: ["3 vers la gauche", "3 vers la droite", "3 vers le haut"], good: 1, why: "(x − 3)² vaut 0 en x = 3 : le sommet passe de 0 à 3, vers la DROITE (signe inversé dans la parenthèse)." },
-defis: ["g(x) = (x − 3)² + 2 : abscisse du sommet ?", "Son ordonnée ?", "g(x) = (x + 4)² − 1 : abscisse du sommet ?"],
-play: hunt({ ask: true, label: "Ta réponse", blank: (s) => FIG.plot([{ f: (t) => t * t, dash: true }, { f: s < 2 ? (t) => (t - 3) ** 2 + 2 : (t) => (t + 4) ** 2 - 1 }], [], { numbers: true, xr: [-7, 7], yr: [-3, 8] }), show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "(x − 3)² : 3 vers la droite."), W(2, "+ 2 : 2 vers le haut."), W(-4, "(x + 4)² = (x − (−4))² : 4 vers la gauche.")] }),
-},
-absval: {
-predict: { q: "Combien de solutions a |x − 2| = 5 ?", choices: ["une", "deux", "aucune"], good: 1, why: "x est à distance 5 de 2 : x = 7 ou x = −3." },
-defis: ["|x − 2| = 5 : plus grande solution ?", "Plus petite solution ?", "Distance entre −4 et 6 (|−4 − 6|) ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(s < 2 ? "|" + nb(x) + " − 2| = " + nb(Math.abs(x - 2)) : "tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(7, "2 + 5 = 7."), W(-3, "2 − 5 = −3."), W(10, "|−10| = 10.")] }),
-},
-ineq: {
-
-retiens: { regle: "On résout une inéquation du 1er degré comme une équation, en isolant \\(x\\). En multipliant ou en divisant par un nombre négatif, on retourne le sens de l'inégalité.", exemple: ["\\(-2x > 6\\) : on divise par \\(-2\\), donc \\(x < -3\\).", "\\(5 - x < 2\\) : \\(-x < -3\\), donc \\(x > 3\\) ; plus petit entier : 4."], piege: "\\(-2x > 6\\) donne \\(x < -3\\), pas \\(x > -3\\) : le sens se retourne." },
-predict: { q: "−3x > 12 donne…", choices: ["x > −4", "x < −4", "x > 4"], good: 1, why: "En divisant par −3 (négatif), on RETOURNE le sens : x < −4." },
-defis: ["−2x > 6 : x < … ?", "3x − 4 ≤ 11 : x ≤ … ?", "Plus petit entier solution de 5 − x < 2 ?"],
-play: hunt({ ask: true, label: "Borne", show: (x, s) => plain(["6 ÷ (−2)", "3x ≤ 15", "−x < −3 ⇔ x > 3"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(-3, "x < −3 (sens retourné)."), W(5, "x ≤ 5."), W(4, "x > 3 : le plus petit entier est 4.")] }),
-},
-trinfact: {
-
-retiens: { regle: "Si \\(x_1\\) et \\(x_2\\) sont les zéros de \\(x^2 + bx + c\\), alors \\(x^2 + bx + c = (x - x_1)(x - x_2)\\). On cherche deux nombres de somme \\(-b\\) et de produit \\(c\\).", exemple: ["\\(x^2 - 5x + 6 = (x - 2)(x - 3)\\)", "\\(x^2 - 7x + 10 = (x - 2)(x - 5)\\) : zéros 2 et 5", "\\(x^2 + x - 12 = (x + 4)(x - 3)\\) : zéros \\(-4\\) et 3"], piege: "Les zéros ont le signe contraire du nombre dans la parenthèse : \\((x + 4)\\) s'annule en \\(-4\\)." },
-predict: { q: "x² − 5x + 6 se factorise en…", choices: ["(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)"], good: 0, why: "Deux nombres de somme 5 et de produit 6 : 2 et 3. Zéros 2 et 3, donc (x − 2)(x − 3)." },
-defis: ["x² − 7x + 10 : plus petit zéro ?", "Plus grand zéro ?", "x² + x − 12 : zéro positif ?"],
-play: hunt({ ask: true, label: "Zéro", show: (x, s) => plain(s < 2 ? nb(x) + "² − 7·" + nb(x) + " + 10 = " + nb(x * x - 7 * x + 10) : nb(x) + "² + " + nb(x) + " − 12 = " + nb(x * x + x - 12)),
-wins: [W(2, "4 − 14 + 10 = 0."), W(5, "(x − 2)(x − 5)."), W(3, "(x − 3)(x + 4) : zéros 3 et −4.")] }),
-},
-f2formes: {
-predict: { q: "(x − 2)² + 3 a pour sommet…", choices: ["(2 ; 3)", "(−2 ; 3)", "(3 ; 2)"], good: 0, why: "Forme canonique a(x − h)² + k : sommet (h ; k) = (2 ; 3)." },
-defis: ["x² − 8x + 20 = (x − h)² + k : h ?", "k ?", "Constante de (x + 3)² − 4 développé ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["h = 8 ÷ 2", "(x − 4)² = x² − 8x + 16 ; 20 − 16", "9 − 4"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(4, "h = 4."), W(4, "k = 20 − 16 = 4."), W(5, "(x + 3)² = x² + 6x + 9 ; 9 − 4 = 5.")] }),
-},
-f2trois: {
-predict: { q: "Une parabole passe par (0 ; 7). Que vaut c dans ax² + bx + c ?", choices: ["7", "0", "on ne peut pas savoir"], good: 0, why: "f(0) = c : le point d'abscisse 0 donne directement c." },
-defis: ["Points (0 ; 1), (1 ; 4), (−1 ; 0) : c ?", "a + b = ? (f(1) − c)", "a ?"], garde: [0, 1, 2],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["f(0)", "4 − 1", "(a + b) + (a − b) = 3 + (−1)"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(1, "c = f(0) = 1."), W(3, "a + b = 3 (et a − b = −1)."), W(1, "2a = 2 : a = 1, b = 2 ; f(x) = x² + 2x + 1.")] }),
-},
-inter: {
-predict: { q: "Combien de points communs ont y = x² et y = −1 ?", choices: ["deux", "un", "aucun"], good: 2, why: "x² = −1 n'a pas de solution : un carré n'est jamais négatif. La droite passe sous la parabole." },
-defis: ["y = x² et y = x + 6 : abscisse positive d'intersection ?", "Abscisse négative ?", "Ordonnée du point d'abscisse positive ?"],
-play: hunt({ ask: true, label: "Ta réponse", blank: () => FIG.plot([{ f: (t) => t * t }, { f: (t) => t + 6 }], [], { numbers: true, xr: [-4, 4], yr: [-1, 10], squash: 0.6 }), show: (x, s) => plain(s < 2 ? nb(x) + "² = " + nb(x * x) + " ; " + nb(x) + " + 6 = " + nb(x + 6) : "tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "x² − x − 6 = (x − 3)(x + 2)."), W(-2, "x = −2."), W(9, "3² = 9 = 3 + 6.")] }),
-},
-geocomb: {
-
-retiens: { regle: "On repère les triangles rectangles cachés dans la figure, puis on applique Pythagore. Losange : les diagonales se coupent en leur milieu à angle droit. Pavé : on calcule d'abord la diagonale d'une face, puis celle du pavé.", exemple: ["Losange de diagonales 6 et 8 : côté \\(\\sqrt{3^2 + 4^2} = 5\\).", "Pavé \\(2 \\times 3 \\times 6\\) : diagonale \\(\\sqrt{4 + 9 + 36} = 7\\)."] },
-predict: { q: "Un losange a des diagonales de 10 et 24 cm. Son côté mesure…", choices: ["17 cm", "13 cm", "26 cm"], good: 1, why: "Les diagonales se coupent en leur milieu à angle droit : √(5² + 12²) = 13." },
-defis: ["Côté du losange de diagonales 6 et 8 ?", "Hauteur d'un triangle isocèle de côtés 10, 10 et base 12 ?", "Diagonale d'un pavé 2 × 3 × 6 ?"],
-play: hunt({ ask: true, label: "Longueur", show: (x, s) => plain(["√(3² + 4²)", "√(10² − 6²)", "√(4 + 9 + 36)"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(5, "Demi-diagonales 3 et 4 : 5."), W(8, "Demi-base 6 : √64 = 8."), W(7, "√49 = 7.")] }),
-},
-droitesrem: {
-
-retiens: { regle: "Les médianes (sommet → milieu du côté opposé) se coupent au centre de gravité \\(G\\), situé aux \\(\\frac{2}{3}\\) de chaque médiane depuis le sommet. Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l'hypoténuse.", exemple: ["Médiane de 12 cm : \\(AG = \\frac{2}{3} \\cdot 12 = 8\\) cm.", "Hypoténuse 10 : rayon du cercle circonscrit 5."], piege: "\\(G\\) est aux deux tiers depuis le sommet, pas au milieu de la médiane." },
-predict: { q: "Le centre de gravité G partage la médiane [AM] en…", choices: ["deux moitiés", "AG = 2/3 de AM", "AG = 1/3 de AM"], good: 1, why: "G est aux deux tiers de chaque médiane en partant du sommet." },
-defis: ["Médiane de 12 cm : AG ?", "GM ?", "Triangle rectangle d'hypoténuse 10 : rayon du cercle circonscrit ?"],
-play: hunt({ ask: true, label: "Longueur", show: (x, s) => plain(["2/3 de 12", "1/3 de 12", "milieu de l'hypoténuse"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(8, "AG = 8."), W(4, "GM = 4."), W(5, "Rayon = 10 ÷ 2 = 5.")] }),
-},
-lectgraph: {
-
-retiens: { regle: "Zéros : abscisses des points sur l'axe des \\(x\\). Les solutions de \\(f(x) = k\\) sont les abscisses des points d'intersection avec la droite horizontale \\(y = k\\)." },
-predict: { q: "Pour lire les solutions de f(x) = 2 sur un graphique, on regarde…", choices: ["où la courbe coupe l'axe des y", "où la courbe croise la droite horizontale y = 2", "la valeur f(2)"], good: 1, why: "f(x) = 2 : on cherche les x dont l'image vaut 2, donc les points de la courbe à la hauteur 2." },
-defis: ["f(x) = (x − 1)² − 4 : plus petit zéro ?", "Plus grand zéro ?", "Nombre de solutions de f(x) = −4 ?"],
-play: hunt({ ask: true, label: "Ta réponse", blank: () => FIG.plot([{ f: (t) => (t - 1) ** 2 - 4 }], [], { numbers: true, xr: [-4, 6], yr: [-5, 6], hlines: [-4] }), show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(-1, "La courbe coupe l'axe en −1."), W(3, "… et en 3."), W(1, "y = −4 touche la courbe au sommet seulement.")] }),
-},
-morceaux: {
-predict: { q: "f(x) = 2x si x < 3, et f(x) = 10 − x si x ≥ 3. Que vaut f(3) ?", choices: ["6", "7", "les deux"], good: 1, why: "x = 3 relève du 2e morceau (x ≥ 3) : f(3) = 10 − 3 = 7." },
-defis: ["f(1) ?", "f(5) ?", "f(3) ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["1 < 3 : 2 · 1", "5 ≥ 3 : 10 − 5", "3 ≥ 3 : 10 − 3"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(2, "1er morceau : 2."), W(5, "2e morceau : 5."), W(7, "x = 3 est dans le 2e morceau : 7.")] }),
-},
-polyop: {
-
-retiens: { regle: "Chaque terme de la première parenthèse multiplie chaque terme de la seconde. \\((a + b)^2 = a^2 + 2ab + b^2\\) : le double produit ne disparaît pas. Pour finir, on réduit.", exemple: ["\\((x + 3)^2 = x^2 + 6x + 9\\)", "\\((2x + 1)(x - 4) = 2x^2 - 8x + x - 4 = 2x^2 - 7x - 4\\)"], piege: "\\((x + 3)^2\\) n'est pas \\(x^2 + 9\\) : il manque \\(2 \\cdot x \\cdot 3 = 6x\\)." },
-predict: { q: "(x + 3)² = …", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(a + b)² = a² + 2ab + b² : le double produit 2 · x · 3 = 6x ne disparaît pas." },
-defis: ["Coefficient de x dans (x + 3)² ?", "Terme constant de (x − 3)(x + 3) ?", "Coefficient de x dans (2x + 1)(x − 4) ?"],
-play: hunt({ ask: true, label: "Coefficient", show: (x, s) => plain(["2 · x · 3", "−3 · 3", "2x · (−4) + 1 · x"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(6, "x² + 6x + 9."), W(-9, "x² − 9."), W(-7, "2x² − 7x − 4.")] }),
-},
-factor2: {
-
-retiens: { regle: "Étape 1 : mise en évidence d'un facteur commun. Étape 2 : identités remarquables (\\(a^2 - b^2 = (a - b)(a + b)\\), carrés parfaits \\(a^2 + 2ab + b^2 = (a + b)^2\\)). On recommence tant qu'un facteur peut encore se factoriser.", exemple: ["\\(2x^2 - 18 = 2(x^2 - 9) = 2(x - 3)(x + 3)\\)", "\\(x^2 + 10x + 25 = (x + 5)^2\\)"], piege: "\\(2(x^2 - 9)\\) n'est pas fini : \\(x^2 - 9\\) se factorise encore." },
-predict: { q: "3x² − 12 factorisé au maximum, c'est…", choices: ["3(x² − 4)", "3(x − 2)(x + 2)", "(3x − 6)(x + 2)"], good: 1, why: "On met 3 en évidence, puis x² − 4 est une différence de carrés : 3(x − 2)(x + 2)." },
-defis: ["Facteur mis en évidence dans 2x² − 18 ?", "Racine du carré parfait 9 ?", "x² + 10x + 25 = (x + ?)²"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(2, "2(x² − 9)."), W(3, "(x − 3)(x + 3)."), W(5, "(x + 5)² = x² + 10x + 25.")] }),
-},
-f2expr: {
-
-retiens: { regle: "Si on connaît les zéros \\(x_1\\) et \\(x_2\\) : \\(f(x) = a(x - x_1)(x - x_2)\\). Un point de plus permet de calculer \\(a\\).", exemple: ["Zéros 1 et 5, \\(f(0) = 10\\) : \\(a(0 - 1)(0 - 5) = 5a = 10\\), donc \\(a = 2\\).", "Alors \\(f(3) = 2(3 - 1)(3 - 5) = -8\\)."] },
-predict: { q: "Une parabole a pour zéros 1 et 5 et passe par (0 ; 10). Son coefficient a vaut…", choices: ["1", "2", "10"], good: 1, why: "f(x) = a(x − 1)(x − 5) ; f(0) = 5a = 10, donc a = 2." },
-defis: ["Produit (0 − 1)(0 − 5) ?", "Valeur de a ?", "f(3) = a(3 − 1)(3 − 5) ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(5, "(−1)(−5) = 5."), W(2, "5a = 10."), W(-8, "2 · 2 · (−2) = −8 (sommet).")] }),
-},
-interpar: {
-
-retiens: { regle: "On résout \\(f(x) = g(x)\\). Pour deux paraboles, si les \\(x^2\\) s'annulent, il reste une équation du 1er degré.", exemple: ["\\(x^2 + 1 = x^2 + 2x - 5 \\iff 1 = 2x - 5\\), donc \\(x = 3\\)", "\\(x^2 = -x^2 + 8 \\iff x^2 = 4\\), donc \\(x = 2\\) ou \\(x = -2\\)"] },
-predict: { q: "Deux paraboles y = x² + 1 et y = x² + 2x − 5 se coupent en…", choices: ["deux points", "un point", "aucun"], good: 1, why: "Les x² s'annulent : 1 = 2x − 5, une équation du 1er degré, x = 3." },
-defis: ["Abscisse du point commun ?", "Son ordonnée ?", "y = x² et y = −x² + 8 : abscisse positive ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "2x = 6."), W(10, "3² + 1 = 10."), W(2, "2x² = 8, x = ±2.")] }),
-},
-ineq2: {
-
-retiens: { piege: "\\(x^2 \\le 16\\) donne \\(-4 \\le x \\le 4\\), pas seulement \\(x \\le 4\\)." },
-predict: { q: "(x − 1)(x − 5) < 0 est vrai…", choices: ["entre 1 et 5", "en dehors de [1 ; 5]", "jamais"], good: 0, why: "Parabole tournée vers le haut : négative entre ses zéros." },
-defis: ["Nombre d'entiers avec (x − 1)(x − 5) < 0 ?", "Et avec ≤ 0 ?", "x² ≤ 16 : plus grand entier ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["entre 1 et 5 exclus", "bornes comprises", "−4 ≤ x ≤ 4"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "2, 3, 4."), W(5, "1 à 5."), W(4, "x ∈ [−4 ; 4].")] }),
-},
-ineqfrac: {
-
-retiens: { exemple: ["\\(\\frac{x - 2}{x + 3} \\ge 0\\) : \\(S = \\,]-\\infty ; -3[ \\cup [2 ; +\\infty[\\)"], piege: "Le zéro du dénominateur est toujours exclu, même avec \\(\\ge\\) : \\(-3\\) n'est jamais solution." },
-predict: { q: "Pour résoudre \\(\\dfrac{x - 2}{x + 3} \\ge 0\\), \\(x = -3\\) est…", choices: ["solution", "interdit", "la seule solution"], good: 1, why: "−3 annule le dénominateur : valeur interdite, jamais dans la solution." },
-defis: ["Valeur interdite ?", "Zéro du numérateur ?", "Combien d'entiers de [−5 ; 5] vérifient \\(\\dfrac{x - 2}{x + 3} \\ge 0\\) ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(-3, "x + 3 = 0."), W(2, "x − 2 = 0."), W(6, "x < −3 : −5, −4 ; x ≥ 2 : 2, 3, 4, 5.")] }),
-},
-exactes: {
-
-retiens: { regle: "Carré de côté \\(a\\) : diagonale \\(a\\sqrt{2}\\). Triangle équilatéral de côté \\(a\\) : hauteur \\(\\frac{a\\sqrt{3}}{2}\\).", exemple: ["Carré de côté 5 : diagonale \\(\\sqrt{25 + 25} = \\sqrt{50} = 5\\sqrt{2}\\).", "Triangle équilatéral de côté 6 : hauteur \\(\\sqrt{36 - 9} = \\sqrt{27} = 3\\sqrt{3}\\)."] },
-predict: { q: "La diagonale d'un carré de côté 5 mesure exactement…", choices: ["5√2", "10", "7,07"], good: 0, why: "√(25 + 25) = √50 = 5√2. 7,07 n'est qu'une valeur approchée." },
-defis: ["(5√2)² = ?", "Hauteur² d'un équilatéral de côté 6 ?", "(3√3)² = ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(50, "25 · 2 = 50."), W(27, "36 − 9 = 27 : h = 3√3."), W(27, "9 · 3 = 27.")] }),
-},
-trigo: {
-
-retiens: { exemple: ["Hypoténuse 10 et angle 30° : côté opposé \\(= 10 \\cdot \\sin 30° = 5\\).", "Hypoténuse 50 et \\(\\cos\\alpha = 0{,}6\\) : côté adjacent \\(= 50 \\cdot 0{,}6 = 30\\)."], piege: "Choisis le rapport selon les côtés en jeu : opposé et hypoténuse → sinus (SOH)." },
-predict: { q: "Hypoténuse connue, on cherche le côté opposé à l'angle : on utilise…", choices: ["le sinus", "le cosinus", "la tangente"], good: 0, why: "SOH : sin = opposé / hypoténuse." },
-defis: ["Hypoténuse 10, angle 30° : opposé ?", "Adjacent 8, angle 45° : opposé ?", "Hypoténuse 50, cos α = 0,6 : adjacent ?"],
-play: hunt({ ask: true, label: "Longueur", show: (x, s) => plain(["10 · sin 30°", "8 · tan 45°", "50 · 0,6"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(5, "sin 30° = 0,5."), W(8, "tan 45° = 1."), W(30, "50 · 0,6 = 30.")] }),
-},
-trigrel: {
-predict: { q: "Si sin α = 0,6 (α aigu), cos α vaut…", choices: ["0,4", "0,8", "0,6"], good: 1, why: "sin² + cos² = 1 : cos² = 1 − 0,36 = 0,64, cos = 0,8 (et non 1 − 0,6)." },
-defis: ["sin α = 3/5 : cos α = 4/? (dénominateur)", "tan α = sin/cos = 3/?", "100 · (sin² + cos²) = ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(5, "cos = 4/5."), W(4, "tan = (3/5)/(4/5) = 3/4."), W(100, "sin² + cos² = 1.")] }),
-},
-vabs: {
-predict: { q: "|2 − 9| vaut…", choices: ["−7", "7", "11"], good: 1, why: "On calcule l'intérieur, 2 − 9 = −7, puis la distance à zéro : 7. Une valeur absolue n'est jamais négative." },
-defis: ["|3 − 8| ?", "Distance entre −4 et 7 ?", "|x − 2| = 6 : plus petite solution ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(5, "|−5| = 5."), W(11, "|−4 − 7| = 11."), W(-4, "2 − 6 = −4 (et 8).")] }),
-},
-ratden: {
-
-retiens: { regle: "\\(\\frac{a}{\\sqrt{b}} = \\frac{a\\sqrt{b}}{b}\\) : on multiplie le numérateur et le dénominateur par \\(\\sqrt{b}\\).", exemple: ["\\(\\frac{6}{\\sqrt{3}} = \\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}\\)", "\\(\\frac{10}{\\sqrt{5}} = \\frac{10\\sqrt{5}}{5} = 2\\sqrt{5}\\)"] },
-predict: { q: "6/√3 s'écrit aussi…", choices: ["2√3", "6√3", "√2"], good: 0, why: "On multiplie haut et bas par √3 : 6√3/3 = 2√3." },
-defis: ["(6/√3)² = ?", "(2 + √3)(2 − √3) = ?", "(10/√5)² = ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(12, "36/3 = 12."), W(1, "4 − 3 = 1 : le conjugué fait disparaître la racine."), W(20, "100/5 = 20.")] }),
-},
-fracrat: {
-
-retiens: { regle: "Pour simplifier, on factorise le numérateur et le dénominateur, puis on supprime les facteurs communs. On note les valeurs interdites (dénominateur nul).", exemple: ["\\(\\frac{x^2 - 9}{x - 3} = \\frac{(x - 3)(x + 3)}{x - 3} = x + 3\\) (pour \\(x \\ne 3\\)).", "\\(\\frac{3 - x}{x - 3} = -1\\) (pour \\(x \\ne 3\\))."] },
-predict: { q: "(x² − 9)/(x − 3), pour x ≠ 3, se simplifie en…", choices: ["x − 3", "x + 3", "x² − 3"], good: 1, why: "x² − 9 = (x − 3)(x + 3) : on simplifie le FACTEUR x − 3, jamais terme à terme." },
-defis: ["Valeur de (x² − 9)/(x − 3) pour x = 5 ?", "Pour x = 10 ?", "(3 − x)/(x − 3) pour x = 7 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(8, "x + 3 = 8."), W(13, "x + 3 = 13."), W(-1, "Toujours −1 (opposés).")] }),
-},
-valint: {
-predict: { q: "Combien de valeurs interdites a 1/(x² − 4) ?", choices: ["une", "deux", "aucune"], good: 1, why: "x² = 4 ⇔ x = 2 ou x = −2." },
-defis: ["1/(x² − 4) : valeur interdite positive ?", "Négative ?", "1/(x² + 4) : nombre de valeurs interdites ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(2, "2² − 4 = 0."), W(-2, "(−2)² − 4 = 0."), W(0, "x² + 4 ≥ 4 : jamais nul.")] }),
-},
-eqparam: {
-predict: { q: "(m − 3)x = 5 n'a aucune solution quand…", choices: ["m = 3", "m = 5", "m = −3"], good: 0, why: "Pour m = 3 : 0 · x = 5, impossible." },
-defis: ["m pour aucune solution ?", "Pour m = 8, la solution x ?", "x² + mx + 9 = 0 : m > 0 pour une seule solution ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x) => plain("tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "0 · x = 5 : impossible."), W(1, "5x = 5."), W(6, "Δ = m² − 36 = 0.")] }),
-},
-});
 })();
 

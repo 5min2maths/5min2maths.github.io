@@ -2,304 +2,354 @@
 
 
 
-
-const RX = (() => {
-const r6 = (v) => Math.round(v * 1e6) / 1e6;
-const N = (v) => { let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
-const A = (v, k) => N(+(+v).toFixed(k));
-const u = (s) => ("\\ \\text{" + s.replace(/\^([23])/, "}^$1\\text{") + "}").replace(/\\text\{\}$/, "");
-const Q = (v, s) => M(N(v) + u(s));
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const g2 = (a, b) => (b ? g2(b, a % b) : Math.abs(a));
-
-const FR = (v) => {
-if (Math.abs(v - Math.round(v)) < 1e-9) return N(Math.round(v));
-for (let d = 2; d <= 12; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) { const g = g2(n, d); return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) / g + "}{" + d / g + "}"; } }
-return N(v);
-};
-
-const lin = (a, b, x = "x") => {
-const c = Math.abs(a - 1) < 1e-9 ? x : Math.abs(a + 1) < 1e-9 ? "-" + x : FR(a) + x;
-if (Math.abs(a) < 1e-9) return FR(b);
-return c + (Math.abs(b) < 1e-9 ? "" : b < 0 ? " - " + FR(-b) : " + " + FR(b));
-};
-const cx = (a, x = "x") => (Math.abs(a - 1) < 1e-9 ? x : Math.abs(a + 1) < 1e-9 ? "-" + x : FR(a) + x);
-const sg = (v) => (v < 0 ? " - " + FR(-v) : " + " + FR(v));
-const par = (v) => (v < 0 ? "(" + FR(v) + ")" : FR(v));
-const pd = (t) => colonBreak(String(t).split(/(\\\(.*?\\\))/).map((seg, i) => (i % 2 ? seg : seg.replace(/\{,\}/g, ",").replace(/\\text\{'\}/g, "'"))).join(""));
-const X = (o) => Object.assign({ pts: Math.max(1, o.parts.reduce((s, p) => s + p.pts, 0)), chk: [] }, o, { q: pd(o.q), sol: pd(o.sol), parts: o.parts.map((p) => ({ label: pd(p.label), pts: p.pts })) });
-const ul = (rows) => "<ol type=\"a\" class=\"mock-parts\">" + rows.map((r) => "<li>" + r + "</li>").join("") + "</ol>";
-const who = () => pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam", "Elsa", "Luca"]);
-const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const tab = (head, rows) => "<table class=\"mtab\"><tr>" + head.map((h) => "<th>" + h + "</th>").join("") + "</tr>" + rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</table>";
-
-const VF = (id, lv, L, n = 4) => { const S = shuffle(L).slice(0, n);
-return X({ id, lv, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie (calcul, exemple ou contre-exemple).",
-parts: S.map((s) => ({ label: s[0], pts: 1 })), sol: ul(S.map((s) => "<b>" + (s[1] ? "Vrai" : "Faux") + "</b>. " + s[2])) }); };
-const D = Math.PI / 180;
-return { r6, N, A, u, Q, pk, g2, FR, lin, cx, sg, par, pd, X, ul, who, shuffle, tab, VF, D };
-})();
-
 (function () {
-const { r6, N, A, Q, pk, FR, lin, cx, sg, par, X, ul, who, tab, VF, D } = RX;
-const T = (v) => M(N(v));
+const { r6, N, Nk, A, T, u, Q, chf, pk, sh, g2, lcm, fr, fadd, fsub, fmul, fdiv, fv, ft, X, ul, who, tab, VF, hm, dur, fmt, svg, tx, ln, pg, grid } = RICHU;
+const sg = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
+const PI = Math.PI;
+
+
+const EXR = [
+() => { const T0 = pk([6, 9, 12]), a1 = pk([1100, 1600, 2100]), [mt, S] = pk([["le Cervin", 4478], ["la Dent Blanche", 4357], ["le Grand Combin", 4314], ["la Pointe Dufour", 4634]]), t1 = r6(T0 - (0.6 * (a1 - 400)) / 100), tS = r6(T0 - (0.6 * (S - 400)) / 100), z = 400 + (T0 / 0.6) * 100;
+return X({ id: "rel", lv: 1, titre: "Il fait plus froid en altitude",
+q: "À Genève (altitude 400 m), il fait " + Q(T0, "°C") + ". En montagne, la température baisse d'environ " + Q(0.6, "°C") + " chaque fois qu'on monte de 100 m. Le téléphérique le plus proche a coûté " + pk([12, 25, 40]) + " millions de francs.",
+parts: [{ label: "Quelle température fait-il à " + N(a1) + " m d'altitude ?", pts: 2 }, { label: "Quelle température fait-il au sommet " + (mt.startsWith("le ") ? "du " + mt.slice(3) : "de " + mt) + " (" + N(S) + " m) ? Arrondis au dixième.", pts: 2 }, { label: "À quelle altitude fait-il 0 °C ?", pts: 1 }, { label: "Quel est l'écart de température entre Genève et le sommet ?", pts: 1 }],
+sol: ul(["On monte de " + N(a1 - 400) + " m : " + M(T0 + " - " + N((a1 - 400) / 100) + " \\cdot 0{,}6 = " + N(t1)) + " °C.", M(T0 + " - " + N((S - 400) / 100) + " \\cdot 0{,}6 \\approx " + A(tS, 1)) + " °C.", "Il faut perdre " + T0 + " °C : " + M(T0 + " : 0{,}6 = " + N(T0 / 0.6)) + " fois 100 m, donc " + M("400 + " + N(z - 400) + " = " + N(z)) + " m. Le prix du téléphérique ne sert à rien.", M(T0 + " - (" + A(tS, 1) + ") = " + A(T0 - tS, 1)) + " °C."]),
+chk: [[tS < 0 && t1 !== 0, "signes"], [Math.abs(T0 - (0.6 * (z - 400)) / 100) < 1e-9, "0 °C"]], vals: [t1, tS, z, T0 - tS] }); },
+() => { let P; do P = [0, 1, 2].map(() => { const j = R.int(3, 15), f = R.int(2, 20 - j - 1); return [j, f, 20 - j - f]; }); while (!P.some((p) => 3 * p[0] - 2 * p[1] - p[2] < -1) || new Set(P.map((p) => 3 * p[0] - 2 * p[1] - p[2])).size < 3 || P.some((p) => Math.abs(3 * p[0] - 2 * p[1] - p[2]) < 2));
+const sc = P.map((p) => 3 * p[0] - 2 * p[1] - p[2]), nm = sh(["Aya", "Ben", "Chloé", "Dario", "Eva"]).slice(0, 3), win = sc.indexOf(Math.max(...sc)), j4 = pk([4, 6, 8]);
+return X({ id: "prio", lv: 2, titre: "Le quiz",
+q: "Un quiz compte 20 questions. Une réponse juste rapporte 3 points, une réponse fausse en enlève 2, une question sans réponse en enlève 1." + tab(["joueur", "justes", "fausses", "sans réponse"], P.map((p, i) => [nm[i], ...p])),
+parts: [{ label: "Pour chaque joueur, écris le calcul de son score avec des nombres relatifs, puis effectue-le.", pts: 3 }, { label: "Qui gagne ? Quel est l'écart entre le premier et le dernier ?", pts: 1 }, { label: "Combien de réponses fausses annulent " + j4 + " réponses justes ?", pts: 1 }],
+sol: ul([P.map((p, i) => nm[i] + " : " + M(p[0] + " \\cdot 3 + " + p[1] + " \\cdot (-2) + " + p[2] + " \\cdot (-1) = " + sc[i])).join(" ; ") + ".", nm[win] + " gagne ; écart " + M(Math.max(...sc) + " - " + sg(Math.min(...sc)) + " = " + (Math.max(...sc) - Math.min(...sc))) + " points.", M(j4 + " \\cdot 3 = " + 3 * j4) + " points ; " + M(3 * j4 + " : 2 = " + 1.5 * j4) + " réponses fausses."]),
+chk: [[P.every((p) => p[0] + p[1] + p[2] === 20 && p[2] >= 1), "20 questions"]], vals: [...sc, 1.5 * j4] }); },
+() => { const c = pk([5.8, 6.4, 7.2]), d = pk([235, 418, 362, 286]), p = pk([1.89, 1.95, 2.04]), est = Math.round(c) * Math.round(d / 100) * Math.round(p), L = r6((c * d) / 100), cost = Math.round(L * p * 100) / 100, ck = Math.round((cost / d) * 1000) / 10;
+return X({ id: "decmul", lv: 2, titre: "Le plein d'essence",
+q: "Une voiture consomme " + Q(c, "L") + " d'essence aux 100 km. Pour partir en vacances, la famille fait un trajet de " + Q(d, "km") + ". L'essence coûte " + chf(p) + " le litre.",
+parts: [{ label: "<b>Sans calculatrice</b> : estime le coût de l'essence pour ce trajet (arrondis chaque nombre).", pts: 1 }, { label: "Calcule la quantité d'essence utilisée.", pts: 1 }, { label: "Calcule le coût exact, au centime.", pts: 1 }, { label: "Combien coûte un kilomètre, en centimes (au dixième) ?", pts: 1 }],
+sol: ul([M(Math.round(c) + " \\cdot " + Math.round(d / 100) + " \\cdot " + Math.round(p) + " = " + est) + " : environ " + est + " CHF.", M(N(c) + " \\cdot " + N(d / 100) + " = " + N(L)) + " L.", M(N(L) + " \\cdot " + N(p) + " \\approx " + Nk(cost, 2)) + " CHF (proche de l'estimation).", M(Nk(cost, 2) + " : " + d + " \\approx " + N(ck / 100)) + " CHF, soit environ " + N(ck) + " centimes."]),
+chk: [[Math.abs(est - cost) < 0.4 * cost, "estimation"]], vals: [L, cost, ck] }); },
+() => { let a, b, U; do { a = pk([2, 3, -2, -3, 4]); b = pk([3, 5, -3, -5]); U = [a]; for (let k = 0; k < 4; k++) U.push(-2 * U[k] + b); } while (U.some((v) => Math.abs(v) < 2));
+let z; do z = R.int(-9, 9); while (Math.abs(z) < 2); const y = -2 * z + b;
+return X({ id: "rel", lv: 3, titre: "La machine à nombres",
+q: "Une machine multiplie le nombre qu'on lui donne par " + M("-2") + ", puis ajoute " + M(N(b)) + ". On lui donne " + M(N(a)) + ", puis on redonne chaque résultat à la machine.",
+parts: [{ label: "Calcule les quatre résultats suivants.", pts: 2 }, { label: "Quel nombre faut-il donner à la machine pour obtenir " + M(N(y)) + " ?", pts: 2 }, { label: "La machine peut-elle donner un nombre pair ? Explique.", pts: 1 }],
+sol: ul([U.slice(1).map((v, k) => M(sg(U[k]) + " \\cdot (-2) + " + sg(b) + " = " + N(v))).join(" ; ") + ".", "On défait les opérations dans l'ordre inverse : " + M(N(y) + " - " + sg(b) + " = " + N(y - b)) + ", puis " + M(N(y - b) + " : (-2) = " + N(z)) + ".", "Non : " + M("(-2) \\cdot x") + " est toujours pair, et on ajoute " + N(b) + ", qui est impair : le résultat est toujours impair."]),
+chk: [[(y - b) / -2 === z, "inverse"], [U.every((v) => Math.abs(v) % 2 === 1) || U.slice(1).every((v) => Math.abs(v) % 2 === 1), "impairs"]], vals: [...U.slice(1), z] }); },
+];
+const RAISONR = [
+() => { const pool = [
+() => { const a = pk([3, 4, 5]); return [M("-" + a + "^2 = " + a * a), false, M("-" + a + "^2 = -(" + a + " \\cdot " + a + ") = -" + a * a) + " (seul " + a + " est au carré) ; c'est " + M("(-" + a + ")^2 = " + a * a) + "."]; },
+() => { const a = pk([2, 3]), b = pk([4, 5]), c = pk([2, 3]); return [M("(-" + a + ") \\cdot (-" + b + ") \\cdot (-" + c + ") = " + a * b * c), false, "Trois facteurs négatifs : le produit est négatif, " + M("-" + a * b * c) + "."]; },
+() => { const a = pk([5, 7]), b = pk([3, 4]); return [M("-" + a + " - " + b + " = -" + (a - b)), false, "On descend encore : " + M("-" + a + " - " + b + " = -" + (a + b)) + "."]; },
+() => { const a = pk([12, 18, 24]), b = pk([3, 6]); return [M("(-" + a + ") : (-" + b + ") = " + a / b), true, "Deux nombres de même signe : quotient positif."]; },
+() => { const a = pk([2, 3]), b = pk([4, 5]); return [M("(-" + a + ")^3 = -" + a ** 3), true, M("(-" + a + ") \\cdot (-" + a + ") \\cdot (-" + a + ")") + " : trois facteurs négatifs."]; },
+() => { const a = pk([4, 6, 8]), b = pk([2, 3]); return [M(a + " - " + b + " \\cdot (-3) = " + (a - b) * -3), false, "La multiplication d'abord : " + M(a + " - (" + -3 * b + ") = " + (a + 3 * b)) + "."]; },
+];
+const L = sh(pool).slice(0, 4).map((f) => f()), w = who();
+return X({ id: "rel", lv: 2, titre: "Contrôle les calculs",
+q: w.n + " a fait ces calculs." + tab(["", "calcul"], L.map((x, i) => [String.fromCharCode(65 + i), x[0]])),
+parts: [{ label: "Lesquels sont faux ?", pts: 2 }, { label: "Corrige-les en expliquant la règle utilisée.", pts: 2 }],
+sol: ul([L.some((x) => !x[1]) ? L.map((x, i) => (x[1] ? "" : String.fromCharCode(65 + i))).filter(Boolean).join(", ") + "." : "Aucun.", L.map((x, i) => String.fromCharCode(65 + i) + " : " + (x[1] ? "juste. " : "faux. ") + x[2]).join(" ") ]),
+chk: [[L.length === 4, "4"]], vals: [] }); },
+() => VF({ id: "rel" }, [
+() => ["Le produit de cinq nombres négatifs est négatif.", true, "Les signes « − » se compensent deux à deux ; il en reste un."],
+() => ["Le carré d'un nombre n'est jamais négatif.", true, "Un nombre multiplié par lui-même : deux facteurs de même signe."],
+() => { const a = R.int(3, 9), b = R.int(2, 6); return ["Le résultat de " + M("a - b") + " est toujours plus petit que " + M("a") + ".", false, "Si " + M("b") + " est négatif : " + M(a + " - (-" + b + ") = " + (a + b)) + " > " + a + "."]; },
+() => ["Le quotient de deux nombres négatifs est négatif.", false, M("(-12) : (-4) = 3") + " : même signe, quotient positif."],
+() => ["L'opposé de " + M("-x") + " est toujours positif.", false, "L'opposé de " + M("-x") + " est " + M("x") + ", qui peut être négatif (si " + M("x = -3") + ")."],
+]),
+];
+RICH.rel10 = { ids: ["ordgr", "decadd", "decmul", "decdiv", "prio", "reladd", "rel"], label: "Relatifs et décimaux (10e)", ex: EXR, raison: RAISONR, minutes: 45 };
 
 
 const EXA = [
-
-() => { const C = pk([50, 55, 60, 65]), c = pk([5, 6, 8]), d1 = pk([150, 200, 250]), d2 = d1 + pk([200, 250, 300]);
-const L1 = r6(C - (c * d1) / 100), L2 = r6(C - (c * d2) / 100), a = r6((L2 - L1) / (d2 - d1)), b = r6(L1 - a * d1), dmax = (100 * C) / c, quart = (75 * C) / c;
-return X({ id: "modaff", lv: 1, titre: "Le réservoir",
-q: "Une voiture part avec le réservoir plein et roule à " + Q(pk([80, 90, 100]), "km/h") + " de moyenne. Après " + Q(d1, "km") + ", il reste " + Q(L1, "L") + " d'essence ; après " + Q(d2, "km") + ", il reste " + Q(L2, "L") + ". La consommation est régulière.",
-parts: [{ label: "Détermine la fonction " + M("L(x)") + " qui donne le nombre de litres restants après " + M("x") + " km.", pts: 2 }, { label: "Quelle est la capacité du réservoir ?", pts: 1 }, { label: "Quelle est la consommation aux 100 km ?", pts: 1 }, { label: "Quelle distance peut-on parcourir avec un plein (au km près) ?", pts: 1 }, { label: "Après combien de kilomètres ne reste-t-il qu'un quart du plein (au km près) ?", pts: 1 }],
-sol: ul(["Pente " + M("a = \\frac{" + N(L2) + " - " + N(L1) + "}{" + d2 + " - " + d1 + "} = " + N(a)) + " ; " + M(N(L1) + " = " + N(a) + " \\cdot " + d1 + " + b") + ", " + M("b = " + N(b)) + ". " + M("L(x) = " + N(a) + "x + " + N(b)) + ".", M("L(0) = " + N(b)) + " litres (ordonnée à l'origine).", "La pente vaut " + M(N(a)) + " L par km : " + M(N(-a * 100)) + " L aux 100 km.", "Zéro de " + M("L") + " : " + M(N(a) + "x + " + N(b) + " = 0") + ", " + M("x = " + N(b) + " : " + N(-a) + " \\approx " + A(dmax, 0)) + " km.", "Un quart du plein : " + M(N(b / 4)) + " L. " + M(N(a) + "x + " + N(b) + " = " + N(b / 4)) + ", " + M("x \\approx " + A(quart, 0)) + " km. La vitesse moyenne ne sert à rien."]),
-chk: [[a, N(a)], [b, N(b)], [c, N(-a * 100)], [dmax, A(dmax, 0), 1], [quart, A(quart, 0), 1]] }); },
-
-() => { const K = pk([
-{ t: "Deux compagnies de taxi", A: "Taxi Lac", B: "Taxi Salève", un: "km", pA: pk([6, 7, 8]), tB: pk([2.5, 3]), dt: pk([0.5, 1]), x0: pk([8, 10, 12, 16]), fixe: "de prise en charge", inut: "Les deux compagnies acceptent 4 passagers." },
-{ t: "Location d'un utilitaire", A: "Garage Rhône", B: "Loc'Arve", un: "km", pA: pk([40, 50]), tB: pk([0.6, 0.8]), dt: pk([0.4, 0.5]), x0: pk([100, 120, 150, 200]), fixe: "de forfait journalier", inut: "Le réservoir est rendu plein dans les deux cas." },
-{ t: "Deux salles de fitness", A: "Fit Plainpalais", B: "Gym Carouge", un: "séances", pA: 0, tB: pk([8, 10]), dt: pk([4, 5]), x0: pk([20, 24, 30]), fixe: "d'abonnement annuel", inut: "Les deux salles sont ouvertes 7 jours sur 7." }]);
-const tA = r6(K.tB + K.dt), pB = r6(K.pA + K.dt * K.x0), x1 = K.x0 - pk([3, 4]) * (K.un === "km" && K.x0 >= 100 ? 10 : 1), xb = K.x0 + pk([6, 8, 10]) * (K.x0 >= 100 ? 10 : 1), bud = r6(pB + K.tB * xb), yA = r6(K.pA + tA * x1), yB = r6(pB + K.tB * x1), y0 = r6(K.pA + tA * K.x0);
-const lab = K.un === "km" ? "par km" : "par séance";
-return X({ id: "affine", lv: 1, titre: K.t,
-q: K.A + " : " + (K.pA ? Q(K.pA, "CHF") + " " + K.fixe + " puis " : "") + Q(tA, "CHF") + " " + lab + ". " + K.B + " : " + Q(pB, "CHF") + " " + K.fixe + " puis " + Q(K.tB, "CHF") + " " + lab + ". " + K.inut + " On note " + M("x") + " le nombre de " + K.un + ".",
-parts: [{ label: "Écris les prix " + M("P_A(x)") + " et " + M("P_B(x)") + ".", pts: 1 }, { label: "Calcule les deux prix pour " + T(x1) + " " + K.un + ". Lequel est le moins cher ?", pts: 1 }, { label: "Pour combien de " + K.un + " les deux prix sont-ils égaux ? Quel est alors ce prix ?", pts: 2 }, { label: "Avec un budget de " + Q(bud, "CHF") + ", combien de " + K.un + " peut-on payer chez " + K.B + " ?", pts: 1 }],
-sol: ul([M("P_A(x) = " + lin(tA, K.pA)) + " ; " + M("P_B(x) = " + lin(K.tB, pB)) + ".", M("P_A(" + x1 + ") = " + N(yA)) + " CHF et " + M("P_B(" + x1 + ") = " + N(yB)) + " CHF : " + K.A + " est moins cher.", M(lin(tA, K.pA) + " = " + lin(K.tB, pB)) + " ⟺ " + M(cx(K.dt) + " = " + N(pB - K.pA)) + " ⟺ " + M("x = " + K.x0) + " ; prix " + Q(y0, "CHF") + ". Au-delà, " + K.B + " devient moins cher.", M(lin(K.tB, pB) + " = " + N(bud)) + " ⟺ " + M("x = (" + N(bud) + " - " + N(pB) + ") : " + N(K.tB) + " = " + xb) + " " + K.un + ". La phrase « " + K.inut.replace(".", "") + " » ne sert à rien."]),
-chk: [[yA, N(yA)], [yB, N(yB)], [(pB - K.pA) / (tA - K.tB), String(K.x0)], [(bud - pB) / K.tB, String(xb)]] }); },
-
-() => { let a1, a2, x0, y0, b1, b2;
-do { a1 = pk([0.5, 1, 2, -0.5, -1, 1.5]); a2 = pk([-2, -1, -0.5, 0.5, 2, -1.5]); x0 = pk([-2, 2, 4]); y0 = pk([-2, -1, 1, 2, 3]); b1 = y0 - a1 * x0; b2 = y0 - a2 * x0; }
-while (a1 === a2 || a1 * a2 === -1 || Math.abs(b1) > 5 || Math.abs(b2) > 5 || b1 === b2 || b1 === 0 || b2 === 0);
-const z = -b1 / a1;
-return X({ id: "droitesinter", lv: 1, titre: "Deux droites sur un graphique",
-q: "Les droites " + M("f") + " (en couleur) et " + M("g") + " (en noir) sont représentées ci-dessous.", fig: FIG.plot([{ f: (x) => a1 * x + b1 }, { f: (x) => a2 * x + b2 }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6] }),
-parts: [{ label: "Lis l'ordonnée à l'origine et la pente de chaque droite. Écris " + M("f(x)") + " et " + M("g(x)") + ".", pts: 2 }, { label: "Calcule le point d'intersection de " + M("f") + " et " + M("g") + ". Vérifie sur le graphique.", pts: 2 }, { label: "Calcule le zéro de " + M("f") + ".", pts: 1 }, { label: "Les droites " + M("f") + " et " + M("g") + " sont-elles perpendiculaires ? Justifie par un calcul.", pts: 1 }],
-sol: ul([M("f(x) = " + lin(a1, b1)) + " (ordonnée " + M(FR(b1)) + ", pente " + M(FR(a1)) + ") ; " + M("g(x) = " + lin(a2, b2)) + ".", M(lin(a1, b1) + " = " + lin(a2, b2)) + " ⟺ " + M(cx(a1 - a2) + " = " + FR(b2 - b1)) + " ⟺ " + M("x = " + x0) + " ; " + M("y = f(" + x0 + ") = " + y0) + ". Intersection " + M("(" + x0 + " \\,;\\, " + y0 + ")") + ".", M(lin(a1, b1) + " = 0") + " ⟺ " + M("x = " + FR(z)) + ".", "Non : " + M(FR(a1) + " \\cdot " + par(a2) + " = " + FR(a1 * a2)) + " ≠ " + M("-1") + "."]),
-chk: [[(b2 - b1) / (a1 - a2), String(x0)], [a1 * x0 + b1, String(y0)], [z, FR(z).replace(/\\frac\{(\d+)\}\{(\d+)\}/, "$1/$2")]] }); },
-
-() => { const m = pk([2, -2, 3, -3, 0.5, -0.5, 1.5, -1.5]), xa = pk([-4, -3, -2, -1, 2]), ya = pk([-3, -2, -1, 2, 3, 4]), dx = 2 * pk([1, 2]), xb = xa + dx, yb = ya + m * dx, b = ya - m * xa;
-let xc; do { xc = xa + pk([-2, 4, 6]); } while (xc === xb || xc === 0); const yc = m * xc + b;
-const px = pk([-3, -2, -1, 2, 3]), py = pk([-4, -3, -2, -1, 2, 3, 4]), bp = py - m * px, mp = -1 / m, bq = ya - mp * xa;
-return X({ id: "droites", lv: 2, titre: "Droites et points alignés",
-q: "On donne les points " + M("A(" + xa + " \\,;\\, " + ya + ")") + ", " + M("B(" + xb + " \\,;\\, " + N(yb) + ")") + " et " + M("P(" + px + " \\,;\\, " + py + ")") + ".",
-parts: [{ label: "Calcule la pente de la droite " + M("(AB)") + " et son équation réduite.", pts: 2 }, { label: "Le point " + M("C(x \\,;\\, " + N(yc) + ")") + " est aligné avec " + M("A") + " et " + M("B") + ". Calcule son abscisse.", pts: 1 }, { label: "Donne l'équation de la droite parallèle à " + M("(AB)") + " qui passe par " + M("P") + ".", pts: 1 }, { label: "Donne l'équation de la perpendiculaire à " + M("(AB)") + " qui passe par " + M("A") + ".", pts: 2 }],
-sol: ul([M("a = \\frac{" + N(yb) + " - " + par(ya) + "}{" + xb + " - " + par(xa) + "} = " + FR(m)) + " ; " + M(ya + " = " + FR(m) + " \\cdot " + par(xa) + " + b") + ", " + M("b = " + FR(b)) + " : " + M("y = " + lin(m, b)) + ".", M(N(yc) + " = " + lin(m, b)) + " ⟺ " + M("x = " + xc) + ".", "Même pente : " + M(py + " = " + FR(m) + " \\cdot " + par(px) + " + b") + ", " + M("b = " + FR(bp)) + " : " + M("y = " + lin(m, bp)) + ".", "Pente " + M("-1 : " + par(m) + " = " + FR(mp)) + " (produit des pentes " + M("-1") + ") ; " + M("b = " + FR(bq)) + " : " + M("y = " + lin(mp, bq)) + "."]),
-chk: [[(yb - ya) / (xb - xa), FR(m).replace(/\\frac\{(\d+)\}\{(\d+)\}/, "$1/$2")], [(yc - b) / m, String(xc)], [m * (-1 / m), "-1"]] }); },
-
-() => { if (R.rand() < 0.5) { const P = pk([20, 25, 30, 40, 45]), p1 = Math.round(P * pk([0.55, 0.65, 0.85])), n1 = 1 + (5 * p1) / P, n4 = 4, x4 = (P * 3) / 5, n2 = pk([4.5, 5.5]), x2 = (P * (n2 - 1)) / 5;
-return X({ id: "recipaff", lv: 2, titre: "La note du test",
-q: "Un test est noté sur " + Q(P, "points") + ". La note se calcule avec une fonction du premier degré : 0 point donne la note 1, " + P + " points la note 6.",
-parts: [{ label: "Montre que la note est " + M("N(x) = \\frac{5}{" + P + "}x + 1") + ", où " + M("x") + " est le nombre de points.", pts: 1 }, { label: "Quelle note obtient-on avec " + Q(p1, "points") + " (au centième) ?", pts: 1 }, { label: "Détermine la fonction réciproque " + M("N^{-1}") + " : elle donne les points nécessaires pour une note.", pts: 2 }, { label: "Combien de points faut-il pour la note 4 ? Pour la note " + N(n2) + " ?", pts: 1 }],
-sol: ul(["Pente " + M("\\frac{6 - 1}{" + P + "} = \\frac{5}{" + P + "}") + ", ordonnée à l'origine 1 (note pour 0 point).", M("N(" + p1 + ") = \\frac{5 \\cdot " + p1 + "}{" + P + "} + 1 \\approx " + A(n1, 2)) + ".", M("y = \\frac{5}{" + P + "}x + 1") + " ⟺ " + M("x = \\frac{" + P + "}{5}(y - 1)") + " : " + M("N^{-1}(x) = " + N(P / 5) + "(x - 1)") + ".", M("N^{-1}(4) = " + N(P / 5) + " \\cdot 3 = " + N(x4)) + " points ; " + M("N^{-1}(" + N(n2) + ") = " + N(x2)) + " points."]),
-chk: [[n1, A(n1, 2), 0.01], [x4, N(x4)], [x2, N(x2)]] }); }
-const t1 = pk([15, 25, 35, -10]), f1 = 1.8 * t1 + 32, Fq = pk([50, 59, 68, 77, 86, 104]), cq = ((Fq - 32) * 5) / 9;
-return X({ id: "recipaff", lv: 2, titre: "Degrés Celsius et Fahrenheit",
-q: "Aux États-Unis, la température est donnée en degrés Fahrenheit (°F). La conversion est " + M("F(x) = 1{,}8x + 32") + ", où " + M("x") + " est la température en °C.",
-parts: [{ label: "Quelle température en °F correspond à " + T(t1) + " °C ?", pts: 1 }, { label: "Détermine la fonction réciproque " + M("F^{-1}") + ".", pts: 2 }, { label: "Un bulletin météo annonce " + T(Fq) + " °F. Combien de °C cela fait-il ?", pts: 1 }, { label: "Pour quelle température les deux échelles indiquent-elles le même nombre ?", pts: 1 }],
-sol: ul([M("F(" + t1 + ") = 1{,}8 \\cdot " + par(t1) + " + 32 = " + N(f1)) + " °F.", M("y = 1{,}8x + 32") + " ⟺ " + M("x = \\frac{y - 32}{1{,}8}") + " : " + M("F^{-1}(x) = \\frac{x - 32}{1{,}8}") + ".", M("F^{-1}(" + Fq + ") = \\frac{" + (Fq - 32) + "}{1{,}8} = " + N(cq)) + " °C.", M("x = 1{,}8x + 32") + " ⟺ " + M("-0{,}8x = 32") + " ⟺ " + M("x = -40") + " : −40 °C = −40 °F (intersection avec la droite " + M("y = x") + ")."]),
-chk: [[f1, N(f1)], [cq, N(cq)], [-40, "-40"]] }); },
-
-() => { const K = pk([["bougies", "bougie"], ["savons artisanaux", "savon"], ["t-shirts imprimés", "t-shirt"], ["pots de confiture", "pot"]]), mg = pk([6, 8, 12, 15]), s = pk([40, 50, 75, 120]), F = mg * s, cv = pk([4, 5, 7]), p = cv + mg, G = mg * pk([20, 30, 50]), xg = s + G / mg, xq = s - pk([10, 15, 20]);
-return X({ id: "affzero", lv: 2, titre: "Le seuil de rentabilité",
-q: "Un petit atelier fabrique des " + K[0] + ". Chaque " + K[1] + " coûte " + Q(cv, "CHF") + " de matériel et se vend " + Q(p, "CHF") + ". Les frais fixes (loyer, électricité) sont de " + Q(F, "CHF") + " par mois. L'atelier est ouvert 5 jours par semaine. On note " + M("x") + " le nombre de pièces vendues en un mois.",
-parts: [{ label: "Écris le bénéfice mensuel " + M("B(x)") + ".", pts: 1 }, { label: "Calcule le zéro de " + M("B") + ". Que signifie-t-il pour l'atelier ?", pts: 2 }, { label: "Dresse le tableau de signes de " + M("B") + ". Que se passe-t-il si l'atelier vend " + xq + " pièces ?", pts: 1 }, { label: "Combien de pièces faut-il vendre pour gagner " + Q(G, "CHF") + " par mois ?", pts: 1 }],
-sol: ul(["Gain par pièce " + M(p + " - " + cv + " = " + mg) + " CHF : " + M("B(x) = " + mg + "x - " + N(F)) + ".", M(mg + "x - " + N(F) + " = 0") + " ⟺ " + M("x = " + s) + " : c'est le seuil de rentabilité ; à partir de " + s + " pièces, l'atelier ne perd plus d'argent.", "Pente positive : " + M("B(x) \\lt 0") + " pour " + M("x \\lt " + s) + ", " + M("B(x) > 0") + " pour " + M("x > " + s) + ". Avec " + xq + " pièces : perte de " + Q(mg * (s - xq), "CHF") + ".", M(mg + "x - " + N(F) + " = " + N(G)) + " ⟺ " + M("x = " + xg) + " pièces. Le nombre de jours d'ouverture ne sert à rien."]),
-chk: [[F / mg, String(s)], [mg * (s - xq), String(mg * (s - xq))], [(G + F) / mg, String(xg)]] }); },
-
-() => { const dA = pk([12, 15, 20]), dB = pk([5, 8, 10]), t0 = pk([10, 12, 15, 20]), VB = pk([100, 150, 200]), VA = VB + (dA + dB) * t0, ve = r6(VA / dA), T2 = t0 + 5, VA2 = VB + (dA + dB) * T2;
-return X({ id: "modaff", lv: 3, titre: "Deux citernes",
-q: "La citerne A contient " + Q(VA, "L") + " et se vide à raison de " + Q(dA, "L/min") + ". Au même moment, la citerne B, qui contient " + Q(VB, "L") + ", se remplit à raison de " + Q(dB, "L/min") + ".",
-parts: [{ label: "Écris les volumes " + M("A(t)") + " et " + M("B(t)") + " après " + M("t") + " minutes.", pts: 1 }, { label: "Après combien de temps les deux citernes contiennent-elles le même volume ? Lequel ?", pts: 2 }, { label: "Quand la citerne A sera-t-elle vide (au dixième de minute) ? Que contient alors B (au litre) ?", pts: 2 }, { label: "Quel volume initial faudrait-il dans A pour que les volumes soient égaux après " + T2 + " minutes ?", pts: 1 }],
-sol: ul([M("A(t) = " + N(VA) + " - " + dA + "t") + " ; " + M("B(t) = " + VB + " + " + dB + "t") + ".", M(N(VA) + " - " + dA + "t = " + VB + " + " + dB + "t") + " ⟺ " + M((dA + dB) + "t = " + N(VA - VB)) + " ⟺ " + M("t = " + t0) + " min ; volume " + Q(VB + dB * t0, "L") + ".", M(N(VA) + " - " + dA + "t = 0") + " ⟺ " + M("t \\approx " + A(ve, 1)) + " min ; " + M("B(" + A(ve, 1) + ") \\approx " + A(VB + dB * ve, 0)) + " L.", M("V - " + dA + " \\cdot " + T2 + " = " + VB + " + " + dB + " \\cdot " + T2) + " ⟺ " + M("V = " + N(VA2)) + " L."]),
-chk: [[(VA - VB) / (dA + dB), String(t0)], [VA / dA, A(ve, 1), 0.1], [VB + dB * ve, A(VB + dB * ve, 0), 1], [VA2, N(VA2)]] }); },
+() => { let D1, D2, P1, P2, q1, q2; do { D1 = pk([26, 30, 32]); D2 = pk([36, 40, 45]); P1 = pk([14, 15, 16]); P2 = pk([22, 24, 26, 28]); q1 = (P1 / (PI * (D1 / 2) ** 2)) * 100; q2 = (P2 / (PI * (D2 / 2) ** 2)) * 100; } while (Math.abs(q1 - q2) < 0.08);
+const A1 = PI * (D1 / 2) ** 2, A2 = PI * (D2 / 2) ** 2, best = q1 < q2 ? 1 : 2;
+return X({ id: "disque", lv: 1, titre: "Quelle pizza choisir ?",
+q: "Une pizzeria propose une pizza de " + Q(D1, "cm") + " de diamètre à " + chf(P1) + " et une pizza de " + Q(D2, "cm") + " de diamètre à " + chf(P2) + ". Elles ont la même épaisseur et sont livrées en " + pk([20, 30]) + " minutes.",
+parts: [{ label: "Calcule l'aire de chaque pizza (au cm²).", pts: 2 }, { label: "Calcule le prix de 100 cm² pour chaque pizza (au centime).", pts: 2 }, { label: "Quelle pizza est la plus avantageuse ?", pts: 1 }, { label: "Quelle est la longueur du bord de la grande pizza (au cm) ?", pts: 1 }],
+sol: ul([M("\\pi \\cdot " + N(D1 / 2) + "^2 \\approx " + Math.round(A1)) + " cm² et " + M("\\pi \\cdot " + N(D2 / 2) + "^2 \\approx " + Math.round(A2)) + " cm² (rayon = diamètre : 2).", M(P1 + " : " + Math.round(A1) + " \\cdot 100 \\approx " + A(q1, 2)) + " CHF et " + M(P2 + " : " + Math.round(A2) + " \\cdot 100 \\approx " + A(q2, 2)) + " CHF.", "La " + (best === 1 ? "petite" : "grande") + " : 100 cm² y coûtent moins cher. La durée de livraison ne sert à rien.", M("\\pi \\cdot " + D2 + " \\approx " + Math.round(PI * D2)) + " cm."]),
+chk: [[Math.abs(q1 - q2) >= 0.08, "écart"]], vals: [A1, A2, q1, q2, PI * D2] }); },
+() => { const L = pk([80, 85, 90]), r = pk([30, 32, 36]), Pm = 2 * L + 2 * PI * r, Ar = 2 * r * L + PI * r * r, laps = Math.ceil(2000 / Pm);
+const fig = svg(320, 130, "<path d=\"M90 15 L230 15 A50 50 0 0 1 230 115 L90 115 A50 50 0 0 1 90 15 Z\" class=\"f-shape\"/>" + ln(90, 15, 90, 115, "f-line", "stroke-dasharray=\"4 4\"") + ln(230, 15, 230, 115, "f-line", "stroke-dasharray=\"4 4\"") + tx(160, 70, L + " m") + ln(230, 65, 280, 65, "f-accent") + tx(255, 60, r + " m", "f-accent f-txt"), "piste");
+return X({ id: "aire3", lv: 2, titre: "Le stade",
+q: "Le terrain d'un stade est formé d'un rectangle de " + Q(L, "m") + " de long et de deux demi-disques de rayon " + Q(r, "m") + ". La piste qui l'entoure a 8 couloirs.", fig,
+parts: [{ label: "Calcule la longueur du bord du terrain (un tour, au mètre).", pts: 2 }, { label: "Combien de tours complets faut-il faire pour courir au moins 2 km ?", pts: 1 }, { label: "Calcule l'aire du terrain (au m²).", pts: 2 }],
+sol: ul(["Deux longueurs droites et un cercle complet (deux demi-cercles) : " + M("2 \\cdot " + L + " + 2 \\cdot \\pi \\cdot " + r + " \\approx " + Math.round(Pm)) + " m. Le nombre de couloirs ne sert à rien.", M("2000 : " + Math.round(Pm) + " \\approx " + A(2000 / Pm, 2)) + " : " + laps + " tours.", "Rectangle " + M(L + " \\cdot " + 2 * r + " = " + 2 * r * L) + " m² et disque " + M("\\pi \\cdot " + r + "^2 \\approx " + Math.round(PI * r * r)) + " m² : environ " + Math.round(Ar) + " m²."]),
+chk: [[laps * Pm >= 2000 && (laps - 1) * Pm < 2000, "tours"]], vals: [Pm, laps, Ar] }); },
+() => { const b = pk([4, 5, 6]), h = pk([6.5, 7, 8.4]), At = r6((b * h) / 2), B = pk([12, 14, 16]), b2 = pk([7, 8, 9]), h2 = pk([5, 6, 4.5]), Atr = r6(((B + b2) * h2) / 2), [L, Ar] = pk([[12.5, 200], [15, 180], [16, 240], [12.5, 150], [16, 200]]), l = r6(Ar / L);
+return X({ id: "grandmanq", lv: 2, titre: "Retrouver la dimension qui manque",
+q: "Dans chaque situation, on connaît l'aire et on cherche une longueur.",
+parts: [{ label: "La voile triangulaire d'un dériveur a une aire de " + Q(At, "m^2") + " et une base de " + Q(b, "m") + ". Quelle est sa hauteur ?", pts: 2 }, { label: "Une plate-bande en forme de trapèze a une aire de " + Q(Atr, "m^2") + " ; ses bases mesurent " + Q(B, "m") + " et " + Q(b2, "m") + ". Quelle est sa hauteur ?", pts: 2 }, { label: "Un terrain rectangulaire de " + Q(Ar, "m^2") + " a une longueur de " + Q(L, "m") + ". Quelle est sa largeur ? Et son périmètre ?", pts: 2 }],
+sol: ul([M("A = \\frac{b \\cdot h}{2}") + ", donc " + M("h = \\frac{2A}{b} = \\frac{2 \\cdot " + N(At) + "}{" + b + "} = " + N(h)) + " m.", M("A = \\frac{(B + b) \\cdot h}{2}") + ", donc " + M("h = \\frac{2 \\cdot " + N(Atr) + "}{" + B + " + " + b2 + "} = " + N(h2)) + " m.", M("l = " + Ar + " : " + N(L) + " = " + N(l)) + " m ; " + M("P = 2 \\cdot (" + N(L) + " + " + N(l) + ") = " + N(r6(2 * (L + l)))) + " m."]),
+chk: [[Math.abs((2 * At) / b - h) < 1e-9 && Math.abs((2 * Atr) / (B + b2) - h2) < 1e-9, "inverses"], [Math.abs(l * 100 - Math.round(l * 100)) < 1e-6, "largeur au cm"]], vals: [h, h2, l, 2 * (L + l)] }); },
+() => { const r = pk([4, 5, 6]), Lc = pk([40, 50, 60]), A1 = PI * r * r, rc = Lc / (2 * PI), Ac = PI * rc * rc;
+const fig = svg(320, 170, "<path d=\"M160 85 L160 25 A60 60 0 1 0 220 85 Z\" class=\"f-fill2\"/>" + "<rect x=\"160\" y=\"25\" width=\"110\" height=\"60\" class=\"f-shape2\"/>" + tx(215, 60, "grange") + "<circle cx=\"160\" cy=\"85\" r=\"3.5\" class=\"f-dot\"/>" + ln(160, 85, 118, 127, "f-accent") + tx(128, 98, r + " m", "f-accent f-txt", "end"), "chien attaché");
+return X({ id: "disque", lv: 3, titre: "Le chien attaché",
+q: "Un chien est attaché par une laisse de " + Q(r, "m") + ".", fig,
+parts: [{ label: "Il est attaché à un piquet au milieu d'un pré. Quelle aire peut-il atteindre (au m²) ?", pts: 1 }, { label: "Il est attaché au pied d'un long mur droit. Quelle aire peut-il atteindre ?", pts: 1 }, { label: "Il est attaché à l'angle extérieur d'une grange (voir figure ; les côtés de la grange sont plus longs que la laisse). Quelle aire peut-il atteindre ?", pts: 2 }, { label: "Avec " + Q(Lc, "m") + " de grillage, on fait un enclos circulaire. Quel est son rayon (au cm) ? Son aire (au m²) ?", pts: 2 }],
+sol: ul(["Un disque : " + M("\\pi \\cdot " + r + "^2 \\approx " + A(A1, 1)) + " m², soit environ " + Math.round(A1) + " m².", "Un demi-disque : " + M("\\frac{\\pi \\cdot " + r + "^2}{2} \\approx " + Math.round(A1 / 2)) + " m².", "Trois quarts de disque (la grange occupe un quart) : " + M("\\frac{3}{4} \\cdot \\pi \\cdot " + r + "^2 \\approx " + Math.round((3 * A1) / 4)) + " m².", M("2 \\pi r = " + Lc) + ", donc " + M("r = " + Lc + " : (2\\pi) \\approx " + A(rc, 2)) + " m ; aire " + M("\\approx " + Math.round(Ac)) + " m²."]),
+chk: [[Math.abs(2 * PI * rc - Lc) < 1e-9, "rayon"]], vals: [A1, A1 / 2, (3 * A1) / 4, rc, Ac] }); },
 ];
 const RAISONA = [
-() => { let xa, ya, xb, yb; do { xa = pk([-3, -2, -1, 2, 3]); ya = pk([-3, -2, -1, 2, 3, 4]); xb = xa + R.int(2, 5); yb = ya + pk([-1, 1]) * R.int(2, 7); } while (Math.abs(yb - ya) === xb - xa || [0, 1].includes(xb) || yb === 0 || ya * (xb - xa) === xa * (yb - ya)); const w = who(), m = (yb - ya) / (xb - xa), b = ya - m * xa;
-return X({ id: "droites", lv: 1, titre: "Trouve l'erreur",
-q: w + " calcule la pente de la droite passant par " + M("A(" + xa + " \\,;\\, " + ya + ")") + " et " + M("B(" + xb + " \\,;\\, " + yb + ")") + " : « " + M("a = \\frac{" + xb + " - " + par(xa) + "}{" + yb + " - " + par(ya) + "} = " + FR((xb - xa) / (yb - ya))) + " ».",
-parts: [{ label: "Quelle est l'erreur ? Calcule la bonne pente.", pts: 1 }, { label: "Donne l'équation réduite de la droite " + M("(AB)") + " et vérifie-la avec le point " + M("B") + ".", pts: 2 }],
-sol: ul(["Les différences sont inversées : la pente est " + M("\\frac{\\Delta y}{\\Delta x} = \\frac{" + yb + " - " + par(ya) + "}{" + xb + " - " + par(xa) + "} = " + FR(m)) + ".", M("y = " + lin(m, b)) + " ; " + M(FR(m) + " \\cdot " + par(xb) + sg(b) + " = " + yb) + " ✓."]),
-chk: [[m * xb + b, String(yb)]] }); },
-() => VF("affine", 1, [["« La droite " + M("y = 3") + " a une pente nulle. »", true, "Elle est horizontale : " + M("y = 0x + 3") + "."],
-["« Les droites " + M("y = 2x + 1") + " et " + M("y = -2x + 1") + " sont perpendiculaires. »", false, "Le produit des pentes vaut " + M("2 \\cdot (-2) = -4") + ", pas " + M("-1") + "."],
-["« La réciproque de " + M("f(x) = 3x") + " est " + M("g(x) = \\frac{x}{3}") + ". »", true, M("g(f(x)) = \\frac{3x}{3} = x") + "."],
-["« Une fonction de pente négative a toujours un zéro positif. »", false, "Contre-exemple : " + M("f(x) = -x - 2") + " a pour zéro " + M("-2") + "."],
-["« Deux droites qui ont la même ordonnée à l'origine sont confondues. »", false, M("y = x + 1") + " et " + M("y = 2x + 1") + " se coupent seulement en " + M("(0 \\,;\\, 1)") + "."],
-["« La droite " + M("x = 4") + " représente une fonction. »", false, "Elle est verticale : la valeur 4 aurait une infinité d'images."],
-["« Si " + M("f(2) = 7") + " et " + M("f(5) = 13") + ", la pente de " + M("f") + " vaut 2. »", true, M("\\frac{13 - 7}{5 - 2} = 2") + "."]]),
-() => { const a = pk([2, 3, 4, 5]), b = pk([-7, -5, -3, 3, 5, 6]), w = who(), x1 = pk([2, 3]), y1 = a * x1 + b;
-return X({ id: "recipaff", lv: 2, titre: "Trouve l'erreur",
-q: "Pour " + M("f(x) = " + lin(a, b)) + ", " + w + " affirme que la réciproque est " + M("g(x) = \\frac{x}{" + a + "}" + sg(b)) + ".",
-parts: [{ label: "Calcule " + M("f(" + x1 + ")") + ", puis " + M("g(f(" + x1 + "))") + ". Que constates-tu ?", pts: 1 }, { label: "Détermine la bonne réciproque et vérifie-la.", pts: 2 }],
-sol: ul([M("f(" + x1 + ") = " + y1) + " ; " + M("g(" + y1 + ") = " + FR(y1 / a + b)) + " ≠ " + x1 + " : " + M("g") + " n'est pas la réciproque.", M("y = " + lin(a, b)) + " ⟺ " + M("x = \\frac{y" + sg(-b) + "}{" + a + "}") + " : " + M("f^{-1}(x) = \\frac{x" + sg(-b) + "}{" + a + "}") + ". Vérification : " + M("f^{-1}(" + y1 + ") = " + x1) + " ✓. " + w + " a divisé seulement " + M("x") + " par " + a + " et n'a pas changé le signe de " + M(FR(b)) + "."]),
-chk: [[(y1 - b) / a, String(x1)]] }); },
+() => VF({ id: "disque" }, [
+() => { const r = pk([2, 3, 5]); return ["Si on double le rayon d'un disque, son aire double.", false, "Elle est multipliée par 4 : " + M("\\pi \\cdot " + 2 * r + "^2 = 4 \\cdot \\pi \\cdot " + r + "^2") + "."]; },
+() => ["Si on double le rayon d'un cercle, sa longueur double.", true, M("2\\pi \\cdot (2r) = 2 \\cdot (2\\pi r)") + "."],
+() => { const r = pk([3, 4, 5]); return ["Le périmètre d'un demi-disque de rayon " + r + " cm est " + M("\\pi \\cdot " + r) + " cm.", false, "Il faut ajouter le diamètre : " + M("\\pi \\cdot " + r + " + " + 2 * r + " \\approx " + A(PI * r + 2 * r, 2)) + " cm."]; },
+() => ["Un carré de côté 2 cm a une aire plus grande que le disque de rayon 1 cm qu'il contient.", true, "4 cm² contre " + M("\\pi \\approx 3{,}14") + " cm²."],
+() => ["La longueur d'un cercle est un peu plus de 3 fois son diamètre.", true, M("L = \\pi \\cdot d") + " et " + M("\\pi \\approx 3{,}14") + "."],
+]),
+() => { const d = pk([10, 12, 14, 20]), w = who(), wr = PI * d * d, rt = PI * (d / 2) ** 2;
+return X({ id: "disque", lv: 2, titre: "Trouve l'erreur",
+q: "Une table ronde a un diamètre de " + Q(d, "dm") + ". " + w.n + " calcule son aire : " + M("\\pi \\cdot " + d + "^2 \\approx " + A(wr, 1)) + " dm².",
+parts: [{ label: "Quelle est son erreur ? Comment pouvait-" + w.il + " voir que le résultat est trop grand ?", pts: 2 }, { label: "Calcule l'aire correcte.", pts: 1 }],
+sol: ul([w.Il + " a utilisé le diamètre au lieu du rayon. Contrôle : la table tient dans un carré de " + d + " dm de côté, d'aire " + d * d + " dm² ; son aire ne peut pas dépasser " + d * d + " dm².", M("r = " + d / 2) + " dm et " + M("\\pi \\cdot " + d / 2 + "^2 \\approx " + A(rt, 1)) + " dm² (4 fois moins)."]),
+chk: [[Math.abs(wr / rt - 4) < 1e-9, "facteur 4"]], vals: [rt] }); },
 ];
+RICH.aire10 = { ids: ["aire3", "disque", "grandmanq"], label: "Aires et périmètres (10e)", ex: EXA, raison: RAISONA, minutes: 45 };
 
 
-const sinX = { 30: "\\frac{1}{2}", 45: "\\frac{\\sqrt{2}}{2}", 60: "\\frac{\\sqrt{3}}{2}", 90: "1", 0: "0" };
-const exS = (deg) => { const r = ((deg % 360) + 360) % 360, ref = r <= 90 ? r : r <= 180 ? 180 - r : r <= 270 ? r - 180 : 360 - r, s = r > 180 ? "-" : ""; return s + sinX[ref]; };
-const exC = (deg) => exS(90 - deg);
-const radX = (deg) => { const g = RX.g2(deg, 180), n = deg / g, d = 180 / g; return d === 1 ? (n === 1 ? "\\pi" : n + "\\pi") : "\\frac{" + (n === 1 ? "" : n) + "\\pi}{" + d + "}"; };
-const quad = (deg) => (deg < 90 ? "1er" : deg < 180 ? "2e" : deg < 270 ? "3e" : "4e");
-
-const sinFig = (c) => {
-const X = (x) => 34 + (x / 360) * 270, Y = (y) => 90 - y * 62, ln = (a, b, e, f, k, x = "") => '<line x1="' + a + '" y1="' + b + '" x2="' + e + '" y2="' + f + '" class="' + k + '" ' + x + "/>", tx = (x, y, s, an = "middle") => '<text x="' + x + '" y="' + y + '" class="f-txt f-tick" text-anchor="' + an + '" font-size="11">' + s + "</text>";
-let g = ln(X(0), Y(0), X(360) + 8, Y(0), "f-line") + ln(X(0), Y(-1.3), X(0), Y(1.3), "f-line");
-[90, 180, 270, 360].forEach((x) => (g += ln(X(x), Y(0) - 4, X(x), Y(0) + 4, "f-line") + tx(X(x), Y(0) + 17, x + "°")));
-[1, -1].forEach((y) => (g += ln(X(0) - 4, Y(y), X(0) + 4, Y(y), "f-line") + tx(X(0) - 8, Y(y) + 4, y === 1 ? "1" : "−1", "end")));
-let d = ""; for (let x = 0; x <= 360; x += 3) d += (x ? " L" : "M") + X(x).toFixed(1) + "," + Y(Math.sin(x * RX.D)).toFixed(1);
-g += '<path d="' + d + '" class="f-accent" fill="none" stroke-width="2.4"/>' + ln(X(0), Y(c), X(360), Y(c), "f-line", 'stroke-width="2" stroke-dasharray="6 4"') + tx(X(360) + 4, Y(c) - 6, "y = " + String(c).replace(".", ","), "end");
-return '<svg class="fig" viewBox="0 0 320 180" role="img" aria-label="graphe de sinus" xmlns="http://www.w3.org/2000/svg">' + g + "</svg>";
-};
-const EXT = [
-
-() => { const a = R.int(40, 72), b = R.int(45, 78), d = pk([800, 1200, 1500, 2000]), g = 180 - a - b, AC = (d * Math.sin(b * D)) / Math.sin(g * D), BC = (d * Math.sin(a * D)) / Math.sin(g * D), h = AC * Math.sin(a * D);
-return X({ id: "sinlaw", lv: 2, titre: "Le bateau en vue",
-q: "Deux postes d'observation " + M("A") + " et " + M("B") + ", sur une côte rectiligne, sont distants de " + Q(d, "m") + ". Ils visent un bateau " + M("C") + " : " + M("\\widehat{CAB} = " + a + "°") + " et " + M("\\widehat{ABC} = " + b + "°") + ".", fig: FIG.anyTriangle(["", "", Q(d, "m"), a + "°", "A"]),
-parts: [{ label: "Calcule l'angle " + M("\\widehat{ACB}") + ".", pts: 1 }, { label: "Calcule les distances " + M("AC") + " et " + M("BC") + " (au mètre).", pts: 2 }, { label: "À quelle distance de la côte se trouve le bateau (au mètre) ?", pts: 2 }],
-sol: ul([M("180° - " + a + "° - " + b + "° = " + g + "°") + ".", "Théorème du sinus : " + M("AC = \\frac{" + d + " \\cdot \\sin(" + b + "°)}{\\sin(" + g + "°)} \\approx " + A(AC, 0)) + " m ; " + M("BC = \\frac{" + d + " \\cdot \\sin(" + a + "°)}{\\sin(" + g + "°)} \\approx " + A(BC, 0)) + " m.", "Distance = hauteur issue de " + M("C") + " : " + M("h = AC \\cdot \\sin(" + a + "°) \\approx " + A(h, 0)) + " m."]),
-chk: [[AC, A(AC, 0), 1], [BC, A(BC, 0), 1], [h, A(h, 0), 1]] }); },
-
-() => { const v1 = pk([4, 4.5, 5]), v2 = pk([3, 3.5, 6]), t = pk([2, 3]), th = R.int(40, 115), d1 = v1 * t, d2 = v2 * t, d = Math.sqrt(d1 * d1 + d2 * d2 - 2 * d1 * d2 * Math.cos(th * D));
-let th2; do { th2 = R.int(35, 120); } while (Math.abs(th2 - th) < 10); const D2 = +Math.sqrt(d1 * d1 + d2 * d2 - 2 * d1 * d2 * Math.cos(th2 * D)).toFixed(2), back = Math.acos((d1 * d1 + d2 * d2 - D2 * D2) / (2 * d1 * d2)) / D;
-return X({ id: "sinlaw", lv: 1, titre: "Deux randonneurs",
-q: "Deux randonneurs partent du même refuge. L'un marche à " + Q(v1, "km/h") + ", l'autre à " + Q(v2, "km/h") + " ; leurs directions forment un angle de " + M(th + "°") + ". Ils emportent chacun 1,5 L d'eau.",
-parts: [{ label: "Quelle distance chacun a-t-il parcourue après " + t + " h ?", pts: 1 }, { label: "Quelle distance les sépare alors (au centième de km) ?", pts: 2 }, { label: "Un autre jour, après " + t + " h aux mêmes vitesses, ils sont à " + Q(D2, "km") + " l'un de l'autre. Quel angle formaient leurs directions (au dixième de degré) ?", pts: 2 }],
-sol: ul([M(N(v1) + " \\cdot " + t + " = " + N(d1)) + " km et " + M(N(v2) + " \\cdot " + t + " = " + N(d2)) + " km.", "Théorème du cosinus : " + M("d^2 = " + N(d1) + "^2 + " + N(d2) + "^2 - 2 \\cdot " + N(d1) + " \\cdot " + N(d2) + " \\cdot \\cos(" + th + "°)") + ", " + M("d \\approx " + A(d, 2)) + " km.", M("\\cos(\\alpha) = \\frac{" + N(d1) + "^2 + " + N(d2) + "^2 - " + N(D2) + "^2}{2 \\cdot " + N(d1) + " \\cdot " + N(d2) + "}") + ", " + M("\\alpha \\approx " + A(back, 1) + "°") + ". La quantité d'eau ne sert à rien."]),
-chk: [[d, A(d, 2), 0.01], [back, A(back, 1), 0.1]] }); },
-
-() => { const a = pk([24, 30, 36, 42]), b = pk([28, 35, 40, 45]), g = R.int(50, 80), S = 0.5 * a * b * Math.sin(g * D), c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(g * D)), p = pk([450, 600, 850]);
-let g2; do { g2 = R.int(30, 75); } while (Math.abs(g2 - g) < 5); const S2 = Math.round(0.5 * a * b * Math.sin(g2 * D)), al = Math.asin((2 * S2) / (a * b)) / D;
-return X({ id: "triaire", lv: 2, titre: "Le terrain à bâtir",
-q: "Un terrain triangulaire a deux côtés de " + Q(a, "m") + " et " + Q(b, "m") + " qui forment un angle de " + M(g + "°") + ". Il est vendu " + Q(p, "CHF") + " le m².",
-parts: [{ label: "Calcule l'aire du terrain (au m²).", pts: 1 }, { label: "Calcule son prix.", pts: 1 }, { label: "Calcule la longueur du troisième côté (au dm), puis la longueur de clôture nécessaire.", pts: 2 }, { label: "Un terrain voisin a aussi deux côtés de " + Q(a, "m") + " et " + Q(b, "m") + ", mais une aire de " + Q(S2, "m^2") + ". Quel angle forment ces côtés ? (deux réponses possibles)", pts: 2 }],
-sol: ul([M("\\mathcal{A} = \\frac{1}{2} \\cdot " + a + " \\cdot " + b + " \\cdot \\sin(" + g + "°) \\approx " + A(S, 0)) + " m².", M(A(S, 0) + " \\cdot " + p + " = " + N(Math.round(S) * p)) + " CHF (avec l'aire arrondie).", M("c^2 = " + a + "^2 + " + b + "^2 - 2 \\cdot " + a + " \\cdot " + b + " \\cdot \\cos(" + g + "°)") + ", " + M("c \\approx " + A(c, 1)) + " m ; clôture " + M("\\approx " + A(a + b + c, 1)) + " m.", M("\\sin(\\gamma) = \\frac{2 \\cdot " + S2 + "}{" + a + " \\cdot " + b + "} \\approx " + A((2 * S2) / (a * b), 4)) + " : " + M("\\gamma \\approx " + A(al, 1) + "°") + " ou " + M("\\gamma \\approx " + A(180 - al, 1) + "°") + " (même sinus)."]),
-chk: [[S, A(S, 0), 1], [c, A(c, 1), 0.1], [al, A(al, 1), 0.1], [180 - al, A(180 - al, 1), 0.1]] }); },
-
-() => { const th = pk([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]), H = pk([30, 35, 40]), Rr = pk([20, 24, 28]), y = H + Rr * Math.sin(th * D), th2 = (540 - th) % 360;
-return X({ id: "trigcercle", lv: 1, titre: "La grande roue",
-q: "Le centre d'une grande roue est à " + Q(H, "m") + " du sol et son rayon est de " + Q(Rr, "m") + ". On repère une cabine par l'angle " + M("\\theta") + " entre l'horizontale (vers la droite) et le rayon qui la porte, compté dans le sens inverse des aiguilles d'une montre. Une cabine est à " + M("\\theta = " + th + "°") + ".", fig: FIG.unitCircle(th, th + "°"),
-parts: [{ label: "Convertis " + M(th + "°") + " en radians (valeur exacte). Dans quel quadrant est la cabine ?", pts: 1 }, { label: "Donne les valeurs exactes de " + M("\\sin(" + th + "°)") + " et " + M("\\cos(" + th + "°)") + ".", pts: 2 }, { label: "À quelle hauteur se trouve la cabine (au centimètre) ?", pts: 1 }, { label: "Quelle autre cabine (angle entre 0° et 360°) est exactement à la même hauteur ? Donne l'angle en degrés et en radians.", pts: 1 }],
-sol: ul([M(th + "° = " + th + " \\cdot \\frac{\\pi}{180} = " + radX(th)) + " ; " + quad(th) + " quadrant.", M("\\sin(" + th + "°) = " + exS(th)) + " ; " + M("\\cos(" + th + "°) = " + exC(th)) + ".", M("h = " + H + " + " + Rr + " \\cdot \\sin(" + th + "°) " + (Math.abs(y - Math.round(y)) < 1e-9 ? "= " : "\\approx ") + A(y, 2)) + " m.", "Même sinus : " + (th > 180 ? M("180° - " + th + "° = " + (180 - th) + "°") + ", soit " + M(th2 + "°") + " (on ajoute 360°)" : M("180° - " + th + "° = " + th2 + "°")) + ", c'est-à-dire " + M(radX(th2)) + "."]),
-chk: [[y, A(y, 2), 0.01], [Math.sin(th2 * D), N(Math.sin(th * D)), 1e-5]] }); },
-
-() => { const cv = pk([[0.5, "\\frac{1}{2}", 60], [-0.5, "-\\frac{1}{2}", 120], [Math.SQRT1_2, "\\frac{\\sqrt{2}}{2}", 45], [Math.sqrt(3) / 2, "\\frac{\\sqrt{3}}{2}", 30]]), c = pk([0.3, 0.4, 0.6, 0.7, -0.3, -0.6]), s1 = Math.asin(c) / D, sols = c > 0 ? [s1, 180 - s1] : [180 - s1, 360 + s1];
-const kk = pk([1, 2, 3]), rr = kk + 1;
-return X({ id: "trigeq", lv: 2, titre: "Résoudre des équations",
-q: "Résous les équations suivantes ; " + M("k \\in \\mathbb{Z}") + ".",
-parts: [{ label: "Sans calculatrice, en degrés : " + M("\\cos(x) = " + cv[1]) + ".", pts: 1 }, { label: "Avec la calculatrice, les solutions dans " + M("[0° \\,;\\, 360°[") + " de " + M("\\sin(x) = " + N(c)) + " (au centième de degré).", pts: 2 }, { label: "Sans calculatrice, en radians : " + M("2\\sin(x) + " + kk + " = " + rr) + ".", pts: 2 }],
-sol: ul([M("x = \\pm " + cv[2] + "° + k \\cdot 360°") + ".", M("\\sin^{-1}(" + N(c) + ") \\approx " + A(s1, 2) + "°") + (c > 0 ? " ; l'autre solution est " + M("180° - " + A(s1, 2) + "° = " + A(sols[1], 2) + "°") : " (hors de l'intervalle) ; solutions " + M("180° + " + A(-s1, 2) + "° = " + A(sols[0], 2) + "°") + " et " + M("360° - " + A(-s1, 2) + "° = " + A(sols[1], 2) + "°")) + ".", M("\\sin(x) = \\frac{1}{2}") + " : " + M("x = \\frac{\\pi}{6} + 2k\\pi") + " ou " + M("x = \\frac{5\\pi}{6} + 2k\\pi") + "."]),
-chk: [[sols[0], A(sols[0], 2), 0.01], [sols[1], A(sols[1], 2), 0.01], [Math.cos(cv[2] * D), N(cv[0]), 1e-5]] }); },
-
-() => { const c = pk([0.3, 0.6, 0.8, -0.3, -0.6]), s1 = Math.asin(c) / D, x1 = c > 0 ? s1 : 180 - s1, x2 = c > 0 ? 180 - s1 : 360 + s1;
-const fig = sinFig(c);
-return X({ id: "trigfn", lv: 2, titre: "Le graphe de la fonction sinus",
-q: "On a tracé " + M("f(x) = \\sin(x)") + " pour " + M("x") + " entre 0° et 360° (en couleur) et la droite " + M("y = " + N(c)) + ".", fig,
-parts: [{ label: "Combien l'équation " + M("\\sin(x) = " + N(c)) + " a-t-elle de solutions dans " + M("[0° \\,;\\, 360°]") + " ? Lis-le sur le graphique.", pts: 1 }, { label: "Calcule ces solutions (au dixième de degré).", pts: 2 }, { label: "Pour quels " + M("x") + " de " + M("[0° \\,;\\, 360°]") + " a-t-on " + M("\\sin(x) > " + N(c)) + " ?", pts: 1 }, { label: "Quelle est la valeur maximale de " + M("f") + " ? Pour quel " + M("x") + " est-elle atteinte ? Quelle est la période de " + M("f") + " ?", pts: 1 }],
-sol: ul(["Deux points d'intersection : deux solutions.", M("\\sin^{-1}(" + N(c) + ") \\approx " + A(s1, 1) + "°") + " ; " + (c > 0 ? "solutions " + M(A(x1, 1) + "°") + " et " + M("180° - " + A(s1, 1) + "° = " + A(x2, 1) + "°") : "solutions " + M("180° + " + A(-s1, 1) + "° = " + A(x1, 1) + "°") + " et " + M("360° - " + A(-s1, 1) + "° = " + A(x2, 1) + "°")) + ".", c > 0 ? "Entre les deux solutions : " + M("x \\in \\,]" + A(x1, 1) + "° \\,;\\, " + A(x2, 1) + "°[") + "." : "En dehors des deux solutions : " + M("x \\in [0° \\,;\\, " + A(x1, 1) + "°[ \\cup \\,]" + A(x2, 1) + "° \\,;\\, 360°]") + ".", "Maximum 1, atteint en " + M("x = 90°") + " ; période " + M("360°") + " (ou " + M("2\\pi") + ")."]),
-chk: [[x1, A(x1, 1), 0.1], [x2, A(x2, 1), 0.1]] }); },
+const EXF = [
+() => { const [f1, f2] = pk([[[3, 5], [2, 3]], [[3, 4], [2, 5]], [[2, 3], [3, 8]], [[5, 6], [3, 5]], [[4, 7], [3, 4]]]), base = f1[1] * f2[1], k = Math.ceil(240 / base) + R.int(0, 2), Nn = base * k;
+const ff = fmul(f1, f2), nf = (Nn * ff[0]) / ff[1], fn = fmul(f1, fsub([1, 1], f2)), nn = (Nn * fn[0]) / fn[1];
+return X({ id: "fracmul", lv: 1, titre: "Le sport au collège",
+q: "Un collège compte " + N(Nn) + " élèves. " + M(ft(f1)) + " des élèves pratiquent un sport en club, et parmi eux, " + M(ft(f2)) + " jouent au football. Les autres sportifs font de la natation.",
+parts: [{ label: "Quelle fraction des élèves du collège joue au football ?", pts: 2 }, { label: "Combien d'élèves cela représente-t-il ?", pts: 1 }, { label: "Quelle fraction des élèves du collège fait de la natation ? Combien d'élèves ?", pts: 2 }],
+sol: ul([M(ft(f2) + " \\text{ de } " + ft(f1) + " = " + ft(f2) + " \\cdot " + ft(f1) + " = " + ft(ff)) + ".", M(ft(ff) + " \\cdot " + N(Nn) + " = " + N(nf)) + " élèves.", M(ft(fsub([1, 1], f2)) + " \\cdot " + ft(f1) + " = " + ft(fn)) + ", soit " + M(ft(fn) + " \\cdot " + N(Nn) + " = " + N(nn)) + " élèves."]),
+chk: [[Number.isInteger(nf) && Number.isInteger(nn), "entiers"], [Math.abs(nf + nn - (Nn * f1[0]) / f1[1]) < 1e-9, "somme"]], vals: [fv(ff), nf, fv(fn), nn] }); },
+() => { const [F3, Ar0] = pk([[[[1, 4], [1, 3], [1, 8]], 24], [[[2, 5], [1, 4], [1, 10]], 20], [[[1, 6], [3, 8], [1, 4]], 24], [[[2, 9], [1, 3], [1, 12]], 36], [[[3, 10], [1, 4], [1, 6]], 60]]), k = Math.ceil(300 / Ar0) + R.int(0, 6), Ar = Ar0 * k, S = F3.reduce((s, f) => fadd(s, f), [0, 1]), po = fsub([1, 1], S), D = F3.reduce((m, f) => lcm(m, f[1]), 1);
+const parts = ["potager", "fleurs", "gazon"], ar = F3.map((f) => (Ar * f[0]) / f[1]), ap = (Ar * po[0]) / po[1];
+return X({ id: "fracadd", lv: 2, titre: "Le jardin partagé",
+q: "Un jardin partagé de " + Q(Ar, "m^2") + " est divisé ainsi : " + parts.map((p, i) => M(ft(F3[i])) + (p === "fleurs" ? " pour les " : " pour le ") + p).join(", ") + " ; le reste est une mare.",
+parts: [{ label: "Quel dénominateur commun (le plus petit) peut-on utiliser ? Justifie (PPMC).", pts: 1 }, { label: "Quelle fraction du jardin occupe la mare ?", pts: 2 }, { label: "Calcule l'aire de chaque partie.", pts: 2 }, { label: "Les fleurs et le gazon ensemble occupent-ils plus que le potager et la mare ensemble ?", pts: 1 }],
+sol: ul([M("\\text{PPMC}(" + F3.map((f) => f[1]).join(" ; ") + ") = " + D) + ".", M("1 - \\left(" + F3.map((f) => "\\frac{" + f[0] * (D / f[1]) + "}{" + D + "}").join(" + ") + "\\right) = " + ft(po)) + ".", parts.map((p, i) => p + " " + N(ar[i])).join(" m², ") + " m², mare " + N(ap) + " m² (total " + N(Ar) + " m²).", M(N(ar[1] + ar[2]) + (ar[1] + ar[2] > ar[0] + ap ? " > " : " < ") + N(ar[0] + ap)) + " : " + (ar[1] + ar[2] > ar[0] + ap ? "oui." : "non.")]),
+chk: [[ar.every(Number.isInteger) && Number.isInteger(ap) && ar.reduce((a, b) => a + b, 0) + ap === Ar, "aires"], [ar[1] + ar[2] !== ar[0] + ap, "comparaison"]], vals: [D, fv(po), ...ar, ap] }); },
+() => { const items = sh([["veste", pk([120, 150, 90])], ["baskets", pk([80, 110, 140])], ["sac", pk([60, 45, 75])], ["montre", pk([200, 160, 180])]]), pc = sh([10, 15, 20, 25, 30, 40]).slice(0, 4), so = items.map((x, i) => r6(x[1] * (1 - pc[i] / 100))), eco = r6(items.reduce((s, x, i) => s + x[1] - so[i], 0));
+const rows = items.map((x, i) => [x[0], i === 3 ? "?" : chf(x[1]), i === 2 ? "?" : pc[i] + " %", i < 2 ? "?" : chf(so[i])]);
+return X({ id: "pct", lv: 2, titre: "Les soldes",
+q: "Un magasin affiche ses soldes. Complète le tableau." + tab(["article", "prix initial", "rabais", "prix soldé"], rows),
+parts: [{ label: "Calcule le prix soldé de la " + items[0][0] + " et des " + items[1][0] + ".", pts: 2 }, { label: "Calcule le rabais (en %) sur le " + items[2][0] + ".", pts: 1 }, { label: "Retrouve le prix initial de la " + items[3][0] + ".", pts: 2 }, { label: "Combien économise-t-on en achetant les quatre articles ?", pts: 1 }],
+sol: ul([M(items[0][1] + " \\cdot " + N(1 - pc[0] / 100) + " = " + N(so[0])) + " CHF ; " + M(items[1][1] + " \\cdot " + N(1 - pc[1] / 100) + " = " + N(so[1])) + " CHF.", "Rabais : " + M(items[2][1] + " - " + N(so[2]) + " = " + N(r6(items[2][1] - so[2]))) + " CHF ; " + M(N(r6(items[2][1] - so[2])) + " : " + items[2][1] + " = " + N(pc[2] / 100) + " = " + pc[2] + "\\,\\%") + ".", "Le prix soldé vaut " + M(N(1 - pc[3] / 100)) + " du prix initial : " + M(N(so[3]) + " : " + N(1 - pc[3] / 100) + " = " + items[3][1]) + " CHF (et non " + N(so[3]) + " + " + pc[3] + " %).", "Économie : " + M(N(eco)) + " CHF."]),
+chk: [[Math.abs(so[3] / (1 - pc[3] / 100) - items[3][1]) < 1e-9, "inverse"]], vals: [...so, pc[2], items[3][1], eco] }); },
+() => { let v, g, q; do { v = pk([[3, 2], [9, 4], [5, 2], [7, 4], [4, 3]]); g = pk([[1, 5], [3, 10], [1, 4], [3, 8], [2, 5], [1, 6]]); q = fdiv(v, g); } while (q[1] === 1 || fv(q) < 3 || fv(q) > 12);
+const n = Math.floor(fv(q)), rem = fsub(v, fmul([n, 1], g)), part = fsub(q, [n, 1]), nb = Math.ceil((25 * fv(g)) / fv(v) - 1e-9), w = who();
+return X({ id: "fracops", lv: 3, titre: "Le sirop",
+q: "Pour la fête de la classe, " + w.n + " prépare des bouteilles de " + M(ft(v)) + " L de sirop dilué. Un verre contient " + M(ft(g)) + " L.",
+parts: [{ label: "Combien de verres peut-on remplir avec une bouteille ? Écris le calcul avec des fractions.", pts: 2 }, { label: "Combien de verres <b>pleins</b> ? Quelle quantité reste-t-il dans la bouteille (fraction de litre) ?", pts: 2 }, { label: "Combien de bouteilles faut-il pour servir 25 verres ?", pts: 1 }],
+sol: ul([M(ft(v) + " : " + ft(g) + " = " + ft(v) + " \\cdot \\frac{" + g[1] + "}{" + g[0] + "} = " + ft(q)) + " " + M("\\approx " + A(fv(q), 2)) + " verres.", n + " verres pleins ; il reste " + M(ft(v) + " - " + n + " \\cdot " + ft(g) + " = " + ft(rem)) + " L (soit " + M(ft(part)) + " de verre).", M("25 \\cdot " + ft(g) + " = " + ft(fmul([25, 1], g))) + " L ; " + M(ft(fmul([25, 1], g)) + " : " + ft(v) + " \\approx " + A((25 * fv(g)) / fv(v), 2)) + " : " + nb + " bouteilles."]),
+chk: [[Math.abs(fv(rem) - fv(part) * fv(g)) < 1e-9 && fv(rem) > 0, "reste"], [nb * fv(v) >= 25 * fv(g), "bouteilles"]], vals: [fv(q), n, fv(rem), nb] }); },
 ];
-EXT.push(
-
-() => { const m = pk([12, 14, 16, 18]), a = pk([4, 6, 8]), t0 = pk([8, 9, 10]), tq = pk([11, 13, 15]).valueOf(), Tq = m + a * Math.sin(15 * (tq - t0) * D), Th = m + a / 2;
-return X({ id: "trigeq2", lv: 3, titre: "La température de la journée",
-q: "Un jour de printemps, la température (en °C) à l'heure " + M("t") + " (de 0 à 24 h) est modélisée par " + M("T(t) = " + m + " + " + a + "\\sin\\big(15 \\cdot (t - " + t0 + ")\\big)") + ", l'angle étant en degrés.",
-parts: [{ label: "Quelle température fait-il à " + tq + " h (au dixième) ?", pts: 1 }, { label: "Quelle est la température maximale ? À quelle heure est-elle atteinte ?", pts: 2 }, { label: "À quelles heures fait-il " + N(Th) + " °C ?", pts: 2 }, { label: "Pendant combien d'heures la température dépasse-t-elle " + N(Th) + " °C ?", pts: 1 }],
-sol: ul([M("T(" + tq + ") = " + m + " + " + a + "\\sin(" + 15 * (tq - t0) + "°) \\approx " + A(Tq, 1)) + " °C.", "Le sinus vaut au plus 1 : " + M("T_{max} = " + (m + a)) + " °C, quand " + M("15(t - " + t0 + ") = 90") + ", soit " + M("t = " + (t0 + 6)) + " h.", M(m + " + " + a + "\\sin(\\ldots) = " + N(Th)) + " ⟺ " + M("\\sin(15(t - " + t0 + ")) = \\frac{1}{2}") + " ⟺ " + M("15(t - " + t0 + ") = 30") + " ou " + M("150") + " : " + M("t = " + (t0 + 2)) + " h ou " + M("t = " + (t0 + 10)) + " h.", "Entre " + (t0 + 2) + " h et " + (t0 + 10) + " h : pendant 8 heures."]),
-chk: [[Tq, A(Tq, 1), 0.1], [t0 + 30 / 15, String(t0 + 2)], [t0 + 150 / 15, String(t0 + 10)]] }); });
-const RAISONT = [
-() => { const a = pk([30, 50, 60]), w = who(), wrong = Math.sin(a);
-return X({ id: "trigcercle", lv: 1, titre: "Trouve l'erreur",
-q: w + " calcule " + M("\\sin(" + a + "°)") + " et trouve " + M(A(wrong, 4)) + ".",
-parts: [{ label: "Pourquoi ce résultat est-il impossible pour un angle de " + a + "° ? (pense au cercle trigonométrique)", pts: 1 }, { label: "Quelle erreur a été faite ? Donne la bonne valeur (au millième).", pts: 1 }],
-sol: ul(["Entre 0° et 90°, le point est dans le 1er quadrant : son ordonnée (le sinus) est positive, pas négative.", "La calculatrice était en mode radians : elle a calculé le sinus de " + a + " rad. En degrés : " + M("\\sin(" + a + "°) \\approx " + A(Math.sin(a * D), 3)) + "."]),
-chk: [[Math.sin(a * D), A(Math.sin(a * D), 3), 0.001]] }); },
-() => VF("trigassoc", 1, [["« " + M("\\sin(180° - x) = \\sin(x)") + " pour tout angle " + M("x") + ". »", true, "Les deux angles sont symétriques par rapport à l'axe vertical : même ordonnée sur le cercle."],
-["« " + M("\\cos(-x) = -\\cos(x)") + ". »", false, M("x") + " et " + M("-x") + " sont symétriques par rapport à l'axe horizontal : même abscisse, " + M("\\cos(-x) = \\cos(x)") + "."],
-["« La fonction tangente a une période de 180°. »", true, M("\\tan(x + 180°) = \\tan(x)") + " : le point diamétralement opposé donne le même rapport."],
-["« L'équation " + M("\\sin(x) = 1{,}2") + " a une solution. »", false, "Le sinus est toujours compris entre −1 et 1."],
-["« 1 radian vaut environ 57,3°. »", true, M("\\frac{180°}{\\pi} \\approx 57{,}3°") + "."],
-["« Si on connaît les trois angles d'un triangle, on peut calculer ses côtés. »", false, "Il faut au moins une longueur : deux triangles semblables ont les mêmes angles."],
-["« Pour " + M("\\gamma = 90°") + ", le théorème du cosinus redonne le théorème de Pythagore. »", true, M("\\cos(90°) = 0") + " : " + M("c^2 = a^2 + b^2") + "."]]),
-() => { const v = pk([["\\frac{1}{2}", 30, 150, "sin"], ["\\frac{\\sqrt{2}}{2}", 45, 135, "sin"], ["\\frac{1}{2}", 60, 300, "cos"], ["\\frac{\\sqrt{3}}{2}", 30, 330, "cos"]]), w = who();
-return X({ id: "trigeq", lv: 2, titre: "Trouve l'erreur",
-q: w + " résout " + M("\\" + v[3] + "(x) = " + v[0]) + " dans " + M("[0° \\,;\\, 360°[") + " : « avec la calculatrice, " + M("x = " + v[1] + "°") + ". C'est la seule solution. »",
-parts: [{ label: "Vérifie que " + M(v[2] + "°") + " est aussi solution.", pts: 1 }, { label: "Explique à l'aide du cercle trigonométrique pourquoi il y a deux solutions.", pts: 1 }],
-sol: ul([M("\\" + v[3] + "(" + v[2] + "°) = " + v[0]) + " : c'est aussi une solution.", v[3] === "sin" ? "La droite horizontale d'ordonnée " + M(v[0]) + " coupe le cercle en deux points, symétriques par rapport à l'axe vertical : les angles " + M(v[1] + "°") + " et " + M("180° - " + v[1] + "° = " + v[2] + "°") + "." : "La droite verticale d'abscisse " + M(v[0]) + " coupe le cercle en deux points, symétriques par rapport à l'axe horizontal : les angles " + M(v[1] + "°") + " et " + M("360° - " + v[1] + "° = " + v[2] + "°") + "."]),
-chk: [[v[3] === "sin" ? Math.sin(v[2] * D) : Math.cos(v[2] * D), v[3] === "sin" ? N(Math.sin(v[1] * D)) : N(Math.cos(v[1] * D)), 1e-5]] }); },
+const RAISONF = [
+() => { const [a, b] = pk([[2, 3], [3, 4], [5, 6], [3, 5]]), [c, d] = pk([[4, 5], [2, 7], [3, 8]]), w = who(), wr = fr(a * c, b * d), rt = fdiv([a, b], [c, d]);
+return X({ id: "fracmul", lv: 2, titre: "Trouve l'erreur",
+q: w.n + " écrit : " + M("\\frac{" + a + "}{" + b + "} : \\frac{" + c + "}{" + d + "} = \\frac{" + a * c + "}{" + b * d + "}") + ".",
+parts: [{ label: "Quelle est son erreur ?", pts: 1 }, { label: "Calcule correctement et simplifie.", pts: 1 }, { label: "Contrôle : le résultat doit-il être plus grand ou plus petit que " + M("\\frac{" + a + "}{" + b + "}") + " ? Pourquoi ?", pts: 1 }],
+sol: ul([w.Il + " a multiplié au lieu de diviser. Diviser par une fraction, c'est multiplier par son inverse.", M("\\frac{" + a + "}{" + b + "} \\cdot \\frac{" + d + "}{" + c + "} = \\frac{" + a * d + "}{" + b * c + "} = " + ft(rt)) + ".", "Plus grand : on divise par un nombre plus petit que 1 (dans " + M("\\frac{" + a + "}{" + b + "}") + ", il y a plus d'une fois " + M("\\frac{" + c + "}{" + d + "}") + ")."]),
+chk: [[fv(rt) > a / b && fv(wr) !== fv(rt), "contrôle"]], vals: [fv(rt)] }); },
+() => VF({ id: "pct" }, [
+() => { const p = pk([100, 200, 80]); return ["Une hausse de 10 % suivie d'une baisse de 10 % ramène au prix de départ.", false, p + " → " + N(p * 1.1) + " → " + N(r6(p * 1.1 * 0.9)) + " : on obtient 99 % du prix de départ."]; },
+() => { const [a, b] = pk([[25, 80], [20, 50], [40, 75]]); return [a + " % de " + b + " est égal à " + b + " % de " + a + ".", true, M("\\frac{" + a + "}{100} \\cdot " + b + " = \\frac{" + b + "}{100} \\cdot " + a + " = " + N((a * b) / 100)) + "."]; },
+() => ["Diviser par " + M("\\frac{1}{2}") + " revient à multiplier par 2.", true, "L'inverse de " + M("\\frac{1}{2}") + " est 2."],
+() => [M("\\frac{3}{4}") + " de " + M("\\frac{2}{3}") + " vaut " + M("\\frac{1}{2}") + ".", true, M("\\frac{3}{4} \\cdot \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}") + "."],
+() => [M("\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}") + ".", false, M("\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}") + "."],
+() => { const n = pk([84, 90, 126]); return ["Le PGDC de deux nombres divise toujours leur PPMC.", true, "Ex. : " + M("\\text{PGDC}(12 ; " + n + ") = " + g2(12, n)) + " et " + M("\\text{PPMC} = " + lcm(12, n) + " = " + g2(12, n) + " \\cdot " + lcm(12, n) / g2(12, n)) + "."]; },
+]),
 ];
+RICH.frac10 = { ids: ["premiers", "arith", "fracrep", "fracsimp", "fracconv", "fracper", "fractout", "fracadd", "fracmul", "fracops", "pct"], label: "Écriture fractionnaire (10e)", ex: EXF, raison: RAISONF, minutes: 45 };
 
 
-const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length, sd = (a) => { const m = mean(a); return Math.sqrt(mean(a.map((x) => (x - m) ** 2))); };
-const med = (s) => { const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
-const lst = (a) => a.map((x) => N(x)).join(" ; ");
 const EXS = [
-
-() => { const Nt = pk([36, 40, 45, 60, 72]), cats = ["Bus ou tram", "Vélo", "À pied", "Voiture", "Train"], e = [];
-do { e.length = 0; [0.35, 0.2, 0.15, 0.1].forEach((p) => e.push(Math.max(2, Math.round(Nt * p * (0.7 + 0.6 * R.rand()))))); e.push(Nt - e.reduce((s, x) => s + x, 0)); } while (e[4] < 3);
-const deg = 360 / Nt, N2 = pk([24, 30, 120]), ang = pk([60, 90, 108, 120]), e2 = (ang / 360) * N2;
-return X({ id: "statfreq", lv: 1, titre: "Comment viens-tu au CFPT ?",
-q: "On a demandé à " + Nt + " apprentis leur moyen de transport principal (enquête faite un mardi de pluie)." + RX.tab(["Moyen", "Effectif"], cats.map((c, i) => [c, e[i]])),
-parts: [{ label: "Quelle est la variable étudiée ? De quel type est-elle ?", pts: 1 }, { label: "Calcule la fréquence de chaque moyen (en %, au dixième).", pts: 2 }, { label: "Calcule l'angle de chaque secteur d'un diagramme circulaire.", pts: 2 }, { label: "Dans une autre classe de " + N2 + " apprentis, le secteur « Vélo » mesure " + ang + "°. Combien d'apprentis viennent à vélo ?", pts: 1 }],
-sol: ul(["Le moyen de transport : variable qualitative nominale.", cats.map((c, i) => c + " " + M(A((e[i] / Nt) * 100, 1) + "\\,\\%")).join(" ; ") + ".", "Chaque apprenti vaut " + M("360° : " + Nt + " = " + deg + "°") + " : " + cats.map((c, i) => c + " " + M(e[i] * deg + "°")).join(" ; ") + " (total 360°).", M("\\frac{" + ang + "}{360} \\cdot " + N2 + " = " + N(e2)) + " apprentis. La pluie du mardi peut fausser l'enquête, mais ne change pas le calcul."]),
-chk: [[e.reduce((s, x) => s + x, 0), String(Nt)], ...e.map((x) => [(x / Nt) * 100, A((x / Nt) * 100, 1), 0.1]), [e2, N(e2)]] }); },
-
-() => { let n, s, need, tg; do { n = pk([5, 6, 7]); s = Array.from({ length: n }, () => pk([3, 3.5, 4, 4, 4.5, 4.5, 5, 5.5])); tg = pk([4.5, 5]); need = tg * (n + 1) - s.reduce((a, b) => a + b, 0); } while (need < 3.5 || need > 6 || new Set(s).size < 3);
-const m = mean(s), sr = s.slice().sort((a, b) => a - b), me = med(sr), sig = sd(s), cnt = {}; s.forEach((x) => (cnt[x] = (cnt[x] || 0) + 1)); const mx = Math.max(...Object.values(cnt)), modes = Object.keys(cnt).filter((k) => cnt[k] === mx).map(Number).sort((a, b) => a - b), w = who(), nh = Math.ceil(need * 2 - 1e-9) / 2;
-return X({ id: "stats", lv: 1, titre: "Les notes de " + w,
-q: "Voici les notes de " + w + " ce semestre, dans l'ordre : " + M(lst(s)) + ".",
-parts: [{ label: "Calcule la moyenne (au centième) et la médiane.", pts: 2 }, { label: "Quel est le mode ?", pts: 1 }, { label: "Calcule l'écart-type (au centième).", pts: 1 }, { label: "Il reste un test. Quelle note minimale (au demi-point) faut-il pour finir avec une moyenne d'au moins " + N(tg) + " ?", pts: 2 }],
-sol: ul(["Moyenne " + M("\\frac{" + N(s.reduce((a, b) => a + b, 0)) + "}{" + n + "} \\approx " + A(m, 2)) + " ; série triée " + M(lst(sr)) + ", médiane " + M(N(me)) + ".", "Mode : " + modes.map((x) => M(N(x))).join(" et ") + " (" + mx + " fois).", M("\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{" + n + "}} \\approx " + A(sig, 2)) + ".", "Il faut une somme de " + M(N(tg) + " \\cdot " + (n + 1) + " = " + N(tg * (n + 1))) + " : " + M(N(tg * (n + 1)) + " - " + N(s.reduce((a, b) => a + b, 0)) + " = " + N(need)) + ", donc au moins " + M(N(nh)) + "."]),
-chk: [[m, A(m, 2), 0.01], [me, N(me)], [sig, A(sig, 2), 0.01], [need, N(need)]] }); },
-
-() => { const s = Array.from({ length: 11 }, () => R.int(18, 40)).sort((a, b) => a - b), q1 = s[2], me = s[5], q3 = s[8]; let bq1, bq3, bme;
-do { bme = me + R.int(-3, 3); bq1 = bme - pk([2, 3]); bq3 = bme + pk([2, 3, 4]); } while (bq3 - bq1 === q3 - q1);
-const sh = RX.shuffle(s), reg = bq3 - bq1 < q3 - q1 ? "B" : "A";
-return X({ id: "quartiles", lv: 2, titre: "La course d'orientation",
-q: "Groupe A (11 apprentis), temps en minutes : " + M(lst(sh)) + ". Pour le groupe B, on connaît seulement : minimum " + (bq1 - 5) + ", " + M("Q_1 = " + bq1) + ", médiane " + bme + ", " + M("Q_3 = " + bq3) + ", maximum " + (bq3 + 9) + ".",
-parts: [{ label: "Range les temps du groupe A et donne l'étendue.", pts: 1 }, { label: "Détermine la médiane, " + M("Q_1") + " et " + M("Q_3") + " du groupe A.", pts: 2 }, { label: "Calcule l'écart interquartile de chaque groupe. Quel groupe a les temps les plus réguliers ?", pts: 2 }, { label: "Environ quel pourcentage du groupe B a mis moins de " + bq3 + " minutes ?", pts: 1 }],
-sol: ul([M(lst(s)) + " ; étendue " + M(s[10] + " - " + s[0] + " = " + (s[10] - s[0])) + " min.", "Médiane : 6e valeur, " + M(me) + " ; " + M("Q_1") + " : médiane des 5 premières (3e valeur), " + M(q1) + " ; " + M("Q_3") + " : 9e valeur, " + M(q3) + ".", "A : " + M(q3 + " - " + q1 + " = " + (q3 - q1)) + " ; B : " + M(bq3 + " - " + bq1 + " = " + (bq3 - bq1)) + ". Le groupe " + reg + " est le plus régulier (moitié centrale plus resserrée).", "75 % (sous " + M("Q_3") + ")."]),
-chk: [[s[10] - s[0], String(s[10] - s[0])], [q3 - q1, String(q3 - q1)]] }); },
-
-() => { const cls = [[60, 70], [70, 80], [80, 90], [90, 100], [100, 110]], lim = 80; let e;
-do { e = [R.int(10, 40), R.int(60, 110), R.int(30, 70), R.int(8, 25), R.int(2, 8)]; } while (e.reduce((s, x) => s + x, 0) % 10 !== 0);
-const n = e.reduce((s, x) => s + x, 0), cen = cls.map((c) => (c[0] + c[1]) / 2), m = cen.reduce((s, c, i) => s + c * e[i], 0) / n, ex = e[2] + e[3] + e[4], pc = (ex / n) * 100; let cum = 0, km = 0; for (let i = 0; i < 5; i++) { cum += e[i]; if (cum >= n / 2) { km = i; break; } }
-const mod = e.indexOf(Math.max(...e));
-return X({ id: "stats", lv: 2, titre: "Le contrôle radar",
-q: "Sur une route limitée à " + Q(lim, "km/h") + ", un radar a mesuré la vitesse de " + n + " véhicules un vendredi après-midi." + RX.tab(["Vitesse (km/h)", "Effectif"], cls.map((c, i) => [M("[" + c[0] + " \\,;\\, " + c[1] + "[") , e[i]])),
-parts: [{ label: "Quelle est la classe modale ?", pts: 1 }, { label: "Quel pourcentage des véhicules roulait à 80 km/h ou plus (au dixième) ?", pts: 1 }, { label: "Estime la vitesse moyenne à l'aide des centres de classes (au dixième).", pts: 2 }, { label: "Dans quelle classe se trouve la médiane ? Justifie avec les effectifs cumulés.", pts: 2 }],
-sol: ul([M("[" + cls[mod][0] + " \\,;\\, " + cls[mod][1] + "[") + " (effectif " + e[mod] + ").", M("\\frac{" + e[2] + " + " + e[3] + " + " + e[4] + "}{" + n + "} = \\frac{" + ex + "}{" + n + "} \\approx " + A(pc, 1) + "\\,\\%") + ".", M("\\bar{x} \\approx \\frac{" + cen.map((c, i) => c + " \\cdot " + e[i]).join(" + ") + "}{" + n + "} \\approx " + A(m, 1)) + " km/h.", "Effectifs cumulés : " + e.map((x, i) => e.slice(0, i + 1).reduce((s, y) => s + y, 0)).join(", ") + ". La " + n / 2 + "e valeur est dans " + M("[" + cls[km][0] + " \\,;\\, " + cls[km][1] + "[") + "."]),
-chk: [[pc, A(pc, 1), 0.1], [m, A(m, 1), 0.1]] }); },
-
-() => { const s = Array.from({ length: 7 }, () => R.int(12, 26)), m = mean(s), sig = sd(s), mF = 1.8 * m + 32, sF = 1.8 * sig, k = pk([2, 3]);
-return X({ id: "stats", lv: 3, titre: "Une semaine de températures",
-q: "Températures maximales d'une semaine à Genève (en °C) : " + M(lst(s)) + ".",
-parts: [{ label: "Calcule la moyenne et l'écart-type (au centième).", pts: 2 }, { label: "Un touriste américain convertit chaque valeur en °F (" + M("F = 1{,}8C + 32") + "). Sans refaire tout le calcul, donne la moyenne et l'écart-type en °F.", pts: 2 }, { label: "Si chaque jour avait été " + k + " °C plus chaud, que deviendraient la moyenne et l'écart-type ?", pts: 1 }],
-sol: ul([M("\\bar{x} = \\frac{" + s.reduce((a, b) => a + b, 0) + "}{7} \\approx " + A(m, 2)) + " °C ; " + M("\\sigma \\approx " + A(sig, 2)) + " °C.", "Moyenne : " + M("1{,}8 \\cdot " + A(m, 2) + " + 32 \\approx " + A(mF, 2)) + " °F. Écart-type : seul le facteur 1,8 agit sur les écarts, " + M("1{,}8 \\cdot " + A(sig, 2) + " \\approx " + A(sF, 2)) + " °F.", "Moyenne " + M("\\approx " + A(m + k, 2)) + " °C ; écart-type inchangé (" + M(A(sig, 2)) + ") : tous les écarts restent les mêmes."]),
-chk: [[m, A(m, 2), 0.01], [sig, A(sig, 2), 0.01], [1.8 * s.map((x) => x).reduce((a, b) => a + b, 0) / 7 + 32, A(mF, 2), 0.01], [sd(s.map((x) => 1.8 * x + 32)), A(sF, 2), 0.02]] }); },
+() => { const r = pk([3.5, 4, 3.8]), h = pk([11, 12, 10.5]), V = PI * r * r * h, Al = 2 * PI * r * h, nb = Math.ceil(2000 / V - 1e-9);
+return X({ id: "vol", lv: 1, titre: "La boîte de conserve",
+q: "Une boîte de conserve est un cylindre de " + Q(r, "cm") + " de rayon et " + Q(h, "cm") + " de haut. Elle coûte " + chf(pk([2.4, 3.1, 1.95])) + ".", fig: FIG.cylinder(fmt(r) + " cm", fmt(h) + " cm"),
+parts: [{ label: "Calcule son volume en cm³ (au cm³).", pts: 1 }, { label: "Combien de centilitres contient-elle ?", pts: 1 }, { label: "Calcule l'aire de l'étiquette qui fait tout le tour (aire latérale).", pts: 2 }, { label: "Combien de boîtes faut-il pour avoir au moins 2 L de soupe ?", pts: 1 }],
+sol: ul([M("V = \\pi \\cdot " + N(r) + "^2 \\cdot " + N(h) + " \\approx " + Math.round(V)) + " cm³. Le prix ne sert à rien.", M(Math.round(V) + u("cm^3") + " = " + Math.round(V) + u("mL") + " \\approx " + A(V / 10, 1) + u("cL")) + ".", "L'étiquette déroulée est un rectangle de " + M("2\\pi \\cdot " + N(r)) + " cm sur " + N(h) + " cm : " + M("\\approx " + A(Al, 1)) + " cm².", M("2000 : " + Math.round(V) + " \\approx " + A(2000 / V, 2)) + " : " + nb + " boîtes."]),
+chk: [[nb * V >= 2000, "boîtes"]], vals: [V, V / 10, Al, nb] }); },
+() => { const b = pk([1.6, 1.8, 2]), ht = pk([1.2, 1.5]), L = pk([2.2, 2.4]), s = Math.round(Math.sqrt((b / 2) ** 2 + ht * ht) * 100) / 100, V = r6(((b * ht) / 2) * L), toile = r6(b * ht + 2 * s * L), sol = r6(b * L);
+const fig = svg(300, 160, pg([[40, 140], [140, 140], [90, 40]], "f-shape") + pg([[140, 140], [250, 110], [200, 10], [90, 40]], "f-shape2") + ln(90, 40, 90, 140, "f-accent", "stroke-dasharray=\"5 4\"") + tx(90, 156, fmt(b) + " m") + tx(84, 95, fmt(ht) + " m", "f-accent f-txt", "end") + tx(205, 138, fmt(L) + " m") + tx(160, 70, fmt(s) + " m", "f-txt", "middle", 12), "tente");
+return X({ id: "airelat", lv: 2, titre: "La tente",
+q: "Une tente a la forme d'un prisme droit couché. Sa face avant est un triangle isocèle de base " + Q(b, "m") + " et de hauteur " + Q(ht, "m") + " ; chaque pan du toit mesure " + Q(s, "m") + " de large ; la tente a " + Q(L, "m") + " de long.", fig,
+parts: [{ label: "Calcule le volume d'air dans la tente.", pts: 2 }, { label: "Calcule l'aire de toile (deux triangles et deux pans, sans le sol).", pts: 2 }, { label: "Le tapis de sol est un rectangle. Quelle est son aire ?", pts: 1 }],
+sol: ul(["Base du prisme : " + M("\\frac{" + N(b) + " \\cdot " + N(ht) + "}{2} = " + N((b * ht) / 2)) + " m² ; " + M("V = " + N((b * ht) / 2) + " \\cdot " + N(L) + " = " + N(V)) + " m³.", "Triangles : " + M("2 \\cdot " + N((b * ht) / 2) + " = " + N(b * ht)) + " m² ; pans : " + M("2 \\cdot " + N(s) + " \\cdot " + N(L) + " = " + N(r6(2 * s * L))) + " m² ; total " + Q(toile, "m^2") + ".", M(N(b) + " \\cdot " + N(L) + " = " + N(sol)) + " m²."]),
+chk: [[s > ht && s > b / 2, "pan"]], vals: [V, toile, sol] }); },
+() => { const w = pk([8, 10, 12]), L1 = pk([10, 12, 15]), h1 = pk([0.8, 1, 1.2]), L2 = pk([10, 13, 15]), h2 = pk([1.8, 2, 2.2]), q = pk([300, 400, 500]), V = r6(w * (L1 * h1 + L2 * h2)), Lt = V * 1000, min = Lt / q;
+const s = 220 / (L1 + L2), y0 = 25, fig = svg(320, 120, pg([[30, y0], [30 + (L1 + L2) * s, y0], [30 + (L1 + L2) * s, y0 + h2 * 35], [30 + L1 * s, y0 + h2 * 35], [30 + L1 * s, y0 + h1 * 35], [30, y0 + h1 * 35]]) + tx(30 + (L1 * s) / 2, y0 - 6, L1 + " m") + tx(30 + L1 * s + (L2 * s) / 2, y0 - 6, L2 + " m") + tx(26, y0 + (h1 * 35) / 2 + 4, fmt(h1) + " m", "f-txt", "end") + tx(34 + (L1 + L2) * s, y0 + (h2 * 35) / 2 + 4, fmt(h2) + " m", "f-txt", "start"), "piscine vue de côté");
+return X({ id: "voldecomp", lv: 2, titre: "La piscine à deux profondeurs",
+q: "Voici une piscine vue de côté : une partie peu profonde et une partie profonde. Elle mesure " + Q(w, "m") + " de large.", fig,
+parts: [{ label: "Calcule le volume de la piscine en m³ (décompose-la en deux pavés).", pts: 2 }, { label: "Combien de litres d'eau faut-il pour la remplir ?", pts: 1 }, { label: "Une pompe débite " + q + " L par minute. Combien de temps faut-il pour la remplir (en h et min) ?", pts: 2 }],
+sol: ul([M(L1 + " \\cdot " + w + " \\cdot " + N(h1) + " + " + L2 + " \\cdot " + w + " \\cdot " + N(h2) + " = " + N(r6(L1 * w * h1)) + " + " + N(r6(L2 * w * h2)) + " = " + N(V)) + " m³.", M(N(V) + u("m^3") + " = " + N(Lt) + u("L")) + " (1 m³ = 1000 L).", M(N(Lt) + " : " + q + " = " + N(min)) + " min, soit environ " + dur(Math.round(min)) + "."]),
+chk: [[Math.abs(V - w * L1 * h1 - w * L2 * h2) < 1e-9, "volume"]], vals: [V, Lt, min] }); },
+() => { const C = pk([3000, 5000, 8000]), d = pk([1.6, 2, 2.4]), Ab = PI * (d / 2) ** 2, h = C / 1000 / Ab, x = Math.round(h * pk([0.4, 0.6, 0.75]) * 10) / 10, Vx = Ab * x * 1000, gl = (C * 10) / 2.5;
+return X({ id: "vol", lv: 3, titre: "La citerne",
+q: "Une citerne d'eau de pluie est un cylindre de " + Q(d, "m") + " de diamètre. Elle peut contenir " + Q(C, "L") + ".",
+parts: [{ label: "Calcule l'aire de la base de la citerne (au centième de m²).", pts: 1 }, { label: "Calcule sa hauteur (au cm).", pts: 2 }, { label: "L'eau atteint " + Q(x, "m") + " de haut. Combien de litres contient-elle (au litre) ?", pts: 1 }, { label: "Combien de verres de " + Q(2.5, "dL") + " pourrait-on remplir avec la citerne pleine ?", pts: 1 }],
+sol: ul([M("\\pi \\cdot " + N(d / 2) + "^2 \\approx " + A(Ab, 2)) + " m².", M(C + u("L") + " = " + N(C / 1000) + u("m^3")) + " ; " + M("h = V : A_{\\text{base}} = " + N(C / 1000) + " : " + A(Ab, 4) + " \\approx " + A(h, 2)) + " m.", M(A(Ab, 4) + " \\cdot " + N(x) + " \\approx " + A(Ab * x, 4)) + " m³, soit environ " + N(Math.round(Vx)) + " L.", M(N(C) + u("L") + " = " + N(C * 10) + u("dL")) + " ; " + M(N(C * 10) + " : 2{,}5 = " + N(gl)) + " verres."]),
+chk: [[Math.abs(Ab * h * 1000 - C) < 1e-6, "hauteur"], [x < h, "niveau"]], vals: [Ab, h, Vx, gl] }); },
 ];
 const RAISONS = [
-() => { let s; do { s = Array.from({ length: 7 }, () => R.int(10, 60)); } while (new Set(s).size < 7 || s[3] === s.slice().sort((a, b) => a - b)[3]); const w = who(), sr = s.slice().sort((a, b) => a - b);
-return X({ id: "quartiles", lv: 1, titre: "Trouve l'erreur",
-q: "Pour la série " + M(lst(s)) + ", " + w + " affirme : « La médiane est " + s[3] + ", c'est la valeur du milieu ».",
-parts: [{ label: "Quelle est l'erreur ?", pts: 1 }, { label: "Donne la bonne médiane.", pts: 1 }],
-sol: ul(["Il faut d'abord ranger la série dans l'ordre croissant.", M(lst(sr)) + " : la médiane est la 4e valeur, " + M(sr[3]) + "."]),
-chk: [[med(sr), String(sr[3])]] }); },
-() => VF("stats", 1, [["« La moyenne d'une série est toujours une des valeurs de la série. »", false, "Contre-exemple : la moyenne de 4 et 5 est 4,5."],
-["« Ajouter 10 points à toutes les valeurs ne change pas l'écart-type. »", true, "Tous les écarts à la moyenne restent les mêmes."],
-["« Une valeur extrême modifie beaucoup la médiane. »", false, "La médiane dépend du rang, pas de la taille des valeurs extrêmes : c'est la moyenne qui bouge."],
-["« Environ 50 % des valeurs sont entre " + M("Q_1") + " et " + M("Q_3") + ". »", true, "25 % sont sous " + M("Q_1") + " et 25 % au-dessus de " + M("Q_3") + "."],
-["« La pointure des chaussures est une variable qualitative. »", false, "C'est un nombre que l'on mesure : quantitative discrète."],
-["« Dans un diagramme circulaire, un secteur de 90° représente 25 % de l'effectif. »", true, M("\\frac{90}{360} = \\frac{1}{4}") + "."]]),
-() => { const n1 = pk([10, 12, 14]), n2 = pk([24, 26, 30]), m1 = pk([4.2, 4.4, 4.8]), m2 = pk([3.9, 4.5, 5.1]), w = who(), mg = (n1 * m1 + n2 * m2) / (n1 + n2);
-return X({ id: "stats", lv: 2, titre: "Trouve l'erreur",
-q: "La classe A (" + n1 + " élèves) a une moyenne de " + N(m1).replace("{,}", ",") + " ; la classe B (" + n2 + " élèves) une moyenne de " + N(m2).replace("{,}", ",") + ". " + w + " dit : « La moyenne des deux classes ensemble est " + M("\\frac{" + N(m1) + " + " + N(m2) + "}{2} = " + N((m1 + m2) / 2)) + " ».",
-parts: [{ label: "Pourquoi ce calcul est-il faux ?", pts: 1 }, { label: "Calcule la bonne moyenne (au centième).", pts: 2 }],
-sol: ul(["Les classes n'ont pas le même effectif : chaque moyenne doit être pondérée par le nombre d'élèves.", M("\\frac{" + n1 + " \\cdot " + N(m1) + " + " + n2 + " \\cdot " + N(m2) + "}{" + (n1 + n2) + "} \\approx " + A(mg, 2)) + "."]),
-chk: [[mg, A(mg, 2), 0.01]] }); },
+() => { const pool = [
+() => { const a = pk([2, 3, 0.5]); return [N(a) + " m³ = " + N(a * 100) + " L", false, N(a) + " m³ = " + N(a * 1000) + " L (1 m³ = 1000 dm³ = 1000 L)"]; },
+() => { const a = pk([4, 7, 12]); return [a + " dm³ = " + a + " L", true, "1 L = 1 dm³"]; },
+() => { const a = pk([250, 330, 750]); return [a + " cm³ = " + N(a / 100) + " L", false, a + " cm³ = " + N(a / 1000) + " L (1 L = 1000 cm³)"]; },
+() => { const a = pk([1.5, 2.4, 3]); return [N(a) + " m³ = " + N(a * 1000) + " dm³", true, "1 m³ = 10 dm · 10 dm · 10 dm = 1000 dm³"]; },
+() => { const a = pk([3.5, 2.2]); return [N(a) + " dL = " + N(a * 100) + " cm³", true, "1 dL = 0,1 L = 100 cm³"]; },
+() => { const a = pk([2, 5]); return [a + " m³ = " + a * 100 + " dm³", false, a + " m³ = " + a * 1000 + " dm³ (trois dimensions : 10 · 10 · 10)"]; },
 ];
-RICH.affmp2 = { ids: ["affine", "droites", "recipaff", "affzero", "modaff", "droitesinter"], track: "mp", label: "Fonctions du premier degré (MP)", ex: EXA, raison: RAISONA, minutes: 45 };
-RICH.trigmp2 = { ids: ["trigcercle", "trigfn", "sinlaw", "trigeq", "trigassoc", "trigeq2", "triaire"], track: "mp", label: "Trigonométrie (MP)", ex: EXT, raison: RAISONT, minutes: 45 };
-RICH.statmp2 = { ids: ["statfreq", "stats", "quartiles"], track: "mp", label: "Analyse de données (MP)", ex: EXS, raison: RAISONS, minutes: 45 };
+const L = sh(pool).slice(0, 4).map((f) => f()), w = who();
+return X({ id: "uvol", lv: 2, titre: "Trouve les erreurs",
+q: w.n + " a fait ces conversions." + tab(["", "conversion"], L.map((x, i) => [String.fromCharCode(65 + i), x[0]])),
+parts: [{ label: "Lesquelles sont fausses ?", pts: 2 }, { label: "Corrige-les en expliquant.", pts: 2 }],
+sol: ul([L.some((x) => !x[1]) ? L.map((x, i) => (x[1] ? "" : String.fromCharCode(65 + i))).filter(Boolean).join(", ") + "." : "Aucune.", L.map((x, i) => String.fromCharCode(65 + i) + " : " + (x[1] ? "juste, " : "faux, ") + x[2]).join(" ; ") + "."]),
+chk: [[L.length === 4, "4"]], vals: [] }); },
+() => VF({ id: "solides" }, [
+() => { const n = pk([5, 6, 8]); return ["Un prisme dont la base a " + n + " côtés a " + (n + 2) + " faces.", true, n + " faces latérales + 2 bases."]; },
+() => ["Si on double le rayon d'un cylindre, son volume double.", false, "Il est multiplié par 4 (le rayon est au carré dans " + M("\\pi r^2 h") + ")."],
+() => ["Si on double la hauteur d'un cylindre, son volume double.", true, M("\\pi r^2 \\cdot (2h) = 2 \\cdot \\pi r^2 h") + "."],
+() => ["Un cylindre est un prisme.", false, "Sa base est un disque, pas un polygone (mais on calcule son volume de la même façon : aire de la base · hauteur)."],
+() => ["Deux solides de même volume ont la même aire totale.", false, "Un cube de 2 cm (24 cm²) et un pavé 1 × 1 × 8 (34 cm²) ont tous deux 8 cm³."],
+]),
+];
+RICH.sol10 = { ids: ["uvol", "solides", "vol", "airelat", "voldecomp"], label: "Solides et volumes (10e)", ex: EXS, raison: RAISONS, minutes: 45 };
+
+
+const sc = (n) => "1\\,:\\," + N(n);
+const EXP = [
+() => { const E = pk([25000, 50000]), dm = pk([8.4, 6.2, 11.6]), real = r6((dm * E) / 100000), rk = pk([3.5, 4.5, 2.8]), mc = r6((rk * 100000) / E), [c2, k2] = pk([[4, 1], [2, 1], [3, 1.5]]), E2 = (k2 * 100000) / c2, t = Math.round((real / 4) * 60);
+return X({ id: "echelle", lv: 1, titre: "La carte de randonnée",
+q: "Sur une carte à l'échelle " + M(sc(E)) + ", on prépare une randonnée. On marche à environ " + Q(4, "km/h") + ".",
+parts: [{ label: "Que signifie cette échelle ?", pts: 1 }, { label: "Sur la carte, le chemin jusqu'au lac mesure " + Q(dm, "cm") + ". Quelle est la distance réelle en km ? Combien de temps faut-il pour la parcourir ?", pts: 2 }, { label: "Le refuge est à " + Q(rk, "km") + " à vol d'oiseau. À quelle distance est-il sur la carte ?", pts: 1 }, { label: "Sur une autre carte, " + Q(c2, "cm") + " représentent " + Q(k2, "km") + ". Quelle est son échelle ?", pts: 1 }],
+sol: ul(["1 cm sur la carte représente " + N(E) + " cm = " + N(E / 100000) + " km en réalité.", M(N(dm) + " \\cdot " + N(E) + " = " + N(dm * E)) + " cm = " + Q(real, "km") + " ; " + M(N(real) + " : 4 = " + N(real / 4)) + " h, environ " + dur(t) + ".", M(N(rk * 100000) + " : " + N(E) + " = " + N(mc)) + " cm.", M(N(k2) + u("km") + " = " + N(k2 * 100000) + u("cm")) + " ; " + M(N(k2 * 100000) + " : " + c2 + " = " + N(E2)) + " : échelle " + M(sc(E2)) + "."]),
+chk: [[Math.abs((mc * E) / 100000 - rk) < 1e-9, "inverse"]], vals: [real, mc, E2, t] }); },
+() => { const P = pk([240, 380, 520]), tva = 8.1, ttc = Math.round(P * 1.081 * 100) / 100, s = pk([15, 20, 30]), sold = r6(P * (1 - s / 100)), Qn = pk([150, 200, 250]), orig = Qn / 1.25, dbl = r6(P * 1.2 * 0.8);
+return X({ id: "pctvar", lv: 2, titre: "Prix et pourcentages",
+q: "Un vélo coûte " + chf(P) + " hors taxes. La TVA est de " + M("8{,}1\\,\\%") + ".",
+parts: [{ label: "Quel est son prix TVA comprise ? Par quel nombre multiplie-t-on ?", pts: 2 }, { label: "En solde, le prix hors taxes baisse de " + s + " %. Quel est le nouveau prix hors taxes ?", pts: 1 }, { label: "Après une hausse de 25 %, un casque coûte " + Qn + " CHF. Quel était son prix avant la hausse ?", pts: 2 }, { label: "Le prix hors taxes du vélo augmente de 20 %, puis baisse de 20 %. Revient-il à " + P + " CHF ? Calcule.", pts: 1 }],
+sol: ul([M(P + " \\cdot 1{,}081 \\approx " + Nk(ttc, 2)) + " CHF (100 % + 8,1 % = 108,1 %).", M(P + " \\cdot " + N(1 - s / 100) + " = " + N(sold)) + " CHF.", M(Qn + " : 1{,}25 = " + N(orig)) + " CHF (et non " + Qn + " − 25 %, car les 25 % portaient sur l'ancien prix).", M(P + " \\cdot 1{,}2 \\cdot 0{,}8 = " + P + " \\cdot 0{,}96 = " + N(dbl)) + " CHF : non, il a baissé de 4 %."]),
+chk: [[Math.abs(orig * 1.25 - Qn) < 1e-9, "inverse"], [dbl < P, "baisse"]], vals: [ttc, sold, orig, dbl] }); },
+() => { const p = pk([8, 10, 12, 15]), hz = pk([600, 800, 1200]), up = (p * hz) / 100, rp = 6, cm = pk([36, 45, 54]), lr = cm / rp; let A, B, pa, pb; do { A = [pk([84, 96, 105]), pk([1200, 1400, 1500])]; B = [pk([60, 72, 64]), pk([750, 800, 900])]; pa = (A[0] / A[1]) * 100; pb = (B[0] / B[1]) * 100; } while (Math.abs(pa - pb) < 0.5);
+return X({ id: "pente", lv: 2, titre: "Routes et rampes",
+q: "Une pente de " + M("p\\,\\%") + " signifie qu'on monte de " + M("p") + " m pour 100 m parcourus à l'horizontale.",
+parts: [{ label: "Un panneau indique une pente de " + p + " %. De combien de mètres monte-t-on sur " + hz + " m à l'horizontale ?", pts: 1 }, { label: "Une rampe pour fauteuil roulant ne doit pas dépasser 6 %. Quelle longueur horizontale faut-il pour monter une marche de " + cm + " cm ?", pts: 2 }, { label: "La route A monte de " + A[0] + " m sur " + N(A[1]) + " m à l'horizontale ; la route B monte de " + B[0] + " m sur " + B[1] + " m. Laquelle est la plus raide ?", pts: 2 }],
+sol: ul([M(p + "\\,\\% \\cdot " + hz + " = " + N(up)) + " m.", "6 cm pour 100 cm : " + M(cm + " : 6 \\cdot 100 = " + N((cm / 6) * 100)) + " cm = " + Q((cm / 6), "m") + ".", "A : " + M(A[0] + " : " + N(A[1]) + " = " + N(r6(A[0] / A[1]))) + " = " + N(r6(pa)) + " % ; B : " + M(B[0] + " : " + B[1] + " = " + N(r6(B[0] / B[1]))) + " = " + N(r6(pb)) + " %. La route " + (pa > pb ? "A" : "B") + " est la plus raide."]),
+chk: [[Math.abs(pa - pb) > 0.1, "comparaison"], [lr > 0, "rampe"]], vals: [up, cm / 6, pa, pb] }); },
+() => { const E = pk([50, 100]), a = pk([9, 8, 7.5]), b = pk([7, 6, 5.5]), ra = r6((a * E) / 100), rb = r6((b * E) / 100), Ar = r6(ra * rb), Ap = r6(a * b), k2 = E * E, A2 = pk([20, 24, 18]), ap2 = (A2 * 10000) / k2;
+return X({ id: "echelle", lv: 3, titre: "Le plan de l'appartement",
+q: "Sur un plan à l'échelle " + M(sc(E)) + ", une chambre est un rectangle de " + Q(a, "cm") + " sur " + Q(b, "cm") + ".",
+parts: [{ label: "Quelles sont les dimensions réelles de la chambre, en m ?", pts: 2 }, { label: "Calcule l'aire de la chambre sur le plan (en cm²) et en réalité (en m², puis en cm²).", pts: 2 }, { label: "Par combien les aires sont-elles multipliées ? Compare avec l'échelle.", pts: 1 }, { label: "Le salon mesure " + A2 + " m² en réalité. Quelle aire occupe-t-il sur le plan ?", pts: 1 }],
+sol: ul([M(N(a) + " \\cdot " + E + " = " + N(a * E)) + " cm = " + N(ra) + " m et " + M(N(b) + " \\cdot " + E + " = " + N(b * E)) + " cm = " + N(rb) + " m.", "Plan : " + M(N(a) + " \\cdot " + N(b) + " = " + N(Ap)) + " cm² ; réalité : " + M(N(ra) + " \\cdot " + N(rb) + " = " + N(Ar)) + " m² = " + N(Ar * 10000) + " cm².", M(N(Ar * 10000) + " : " + N(Ap) + " = " + N(k2) + " = " + E + "^2") + " : les longueurs sont multipliées par " + E + ", les aires par " + M(E + "^2") + ".", M(A2 + u("m^2") + " = " + N(A2 * 10000) + u("cm^2")) + " ; " + M(N(A2 * 10000) + " : " + N(k2) + " = " + N(ap2)) + " cm²."]),
+chk: [[Math.abs((Ar * 10000) / Ap - k2) < 1e-6, "rapport des aires"]], vals: [ra, rb, Ap, Ar, k2, ap2] }); },
+];
+const RAISONP = [
+() => { const p = pk([8, 10, 12]), w = who();
+return X({ id: "pente", lv: 2, titre: "Trouve l'erreur",
+q: w.n + " lit un panneau « " + p + " % » et dit : « sur 1 km à l'horizontale, la route monte de " + p + " m ».",
+parts: [{ label: "Quelle est son erreur ?", pts: 1 }, { label: "De combien la route monte-t-elle vraiment sur 1 km à l'horizontale ?", pts: 1 }, { label: "Quelle serait la pente d'une route qui monte de 1 m pour 1 m à l'horizontale ? Est-elle verticale ?", pts: 1 }],
+sol: ul([p + " % veut dire " + p + " m pour <b>100</b> m, pas pour 1000 m.", M(p + "\\,\\% \\cdot 1000 = " + p * 10) + " m.", "100 % ; elle n'est pas verticale : elle fait un angle de 45° avec l'horizontale."]),
+chk: [[p * 10 !== p, "x10"]], vals: [p * 10] }); },
+() => VF({ id: "pctvar" }, [
+() => { const P = pk([50, 80, 120]); return ["Une hausse de 20 % suivie d'une baisse de 20 % ramène au prix de départ.", false, P + " → " + N(P * 1.2) + " → " + N(r6(P * 0.96)) + " : on perd 4 %."]; },
+() => ["Une baisse de 50 % suivie d'une hausse de 100 % ramène au prix de départ.", true, M("0{,}5 \\cdot 2 = 1") + "."],
+() => ["Sur une carte au " + M(sc(25000)) + ", 4 cm représentent 1 km.", true, M("4 \\cdot 25\\text{'}000 = 100\\text{'}000") + " cm = 1 km."],
+() => ["Une pente de 100 % est verticale.", false, "100 % : on monte de 100 m pour 100 m à l'horizontale, soit un angle de 45°."],
+() => { const p = pk([15, 25, 40]); return ["Augmenter de " + p + " %, c'est multiplier par " + N(1 + p / 100) + ".", true, "100 % + " + p + " % = " + (100 + p) + " % = " + N(1 + p / 100) + "."]; },
+]),
+];
+RICH.prop10 = { ids: ["prop", "echelle", "pctvar", "pente"], label: "Proportionnalité (10e)", ex: EXP, raison: RAISONP, minutes: 45 };
+
+
+const NAME = { 5: "pentagone", 6: "hexagone", 8: "octogone", 9: "ennéagone", 10: "décagone", 12: "dodécagone", 15: "pentadécagone", 18: "polygone à 18 côtés" };
+const polyFig = (n, lab) => { const cx = 150, cy = 85, r = 70, P = []; for (let k = 0; k < n; k++) { const a = -PI / 2 + (2 * PI * k) / n; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+return svg(300, 175, pg(P, "f-shape") + ln(cx, cy, P[0][0], P[0][1], "f-accent", "stroke-dasharray=\"4 3\"") + ln(cx, cy, P[1][0], P[1][1], "f-accent", "stroke-dasharray=\"4 3\"") + "<circle cx=\"" + cx + "\" cy=\"" + cy + "\" r=\"3\" class=\"f-dot\"/>" + tx((P[0][0] + P[1][0]) / 2 + 8, (P[0][1] + P[1][1]) / 2 - 4, lab, "f-txt", "start"), NAME[n] || "polygone"); };
+const EXPO = [
+() => { const n = pk([5, 8, 10, 12]), c = pk([4, 4.5, 6, 2.5]), ac = 360 / n, ai = 180 - ac;
+return X({ id: "polyreg", lv: 1, titre: "Le " + NAME[n] + " régulier",
+q: "Un " + NAME[n] + " régulier a " + n + " côtés de " + Q(c, "cm") + ". Son centre est relié à deux sommets voisins.", fig: polyFig(n, fmt(c) + " cm"),
+parts: [{ label: "Calcule l'angle au centre.", pts: 1 }, { label: "Calcule un angle intérieur du " + NAME[n] + ". Explique.", pts: 2 }, { label: "Calcule son périmètre.", pts: 1 }, { label: "Calcule la somme de ses angles intérieurs de deux façons.", pts: 1 }],
+sol: ul([M("360° : " + n + " = " + N(ac) + "°") + ".", "Le triangle centre-côté est isocèle ; ses angles à la base valent " + M("(180° - " + N(ac) + "°) : 2 = " + N(ai / 2) + "°") + " ; l'angle intérieur en vaut deux : " + M(N(ai) + "°") + ".", M(n + " \\cdot " + N(c) + " = " + N(r6(n * c))) + " cm.", M(n + " \\cdot " + N(ai) + "° = " + N(n * ai) + "°") + ", et aussi " + M("(" + n + " - 2) \\cdot 180° = " + (n - 2) * 180 + "°") + "."]),
+chk: [[Math.abs(n * ai - (n - 2) * 180) < 1e-9, "somme"]], vals: [ac, ai, n * c, n * ai] }); },
+() => { const [ac, n1] = pk([[40, 9], [30, 12], [24, 15], [36, 10], [20, 18]]), [ai, n2] = pk([[140, 9], [150, 12], [144, 10], [156, 15], [160, 18]].filter((x) => x[1] !== n1)), [P, c, n3] = pk([[42, 3.5, 12], [63, 7, 9], [37.5, 2.5, 15], [72, 9, 8]]);
+return X({ id: "polyreg", lv: 2, titre: "Retrouve le polygone",
+q: "Dans chaque cas, on cherche le nombre de côtés d'un polygone régulier.",
+parts: [{ label: "Son angle au centre mesure " + M(ac + "°") + ".", pts: 1 }, { label: "Son angle intérieur mesure " + M(ai + "°") + ".", pts: 2 }, { label: "Son périmètre vaut " + Q(P, "cm") + " et un côté mesure " + Q(c, "cm") + ".", pts: 1 }, { label: "Un polygone régulier peut-il avoir un angle au centre de " + M("25°") + " ? Explique.", pts: 1 }],
+sol: ul([M("360 : " + ac + " = " + n1) + " côtés.", "Angle au centre : " + M("180° - " + ai + "° = " + (180 - ai) + "°") + ", puis " + M("360 : " + (180 - ai) + " = " + n2) + " côtés.", M(N(P) + " : " + N(c) + " = " + n3) + " côtés.", "Non : " + M("360 : 25 = 14{,}4") + " n'est pas un nombre entier de côtés."]),
+chk: [[360 / ac === n1 && 360 / (180 - ai) === n2 && Math.abs(P / c - n3) < 1e-9, "inverses"]], vals: [n1, n2, n3] }); },
+() => { const n = pk([6, 8, 10]), c = pk([2.4, 3, 3.6]), ap = Math.round((c / (2 * Math.tan(PI / n))) * 100) / 100, Ar = r6((n * c * ap) / 2), px = pk([85, 110, 95]);
+return X({ id: "polyreg", lv: 2, titre: "Le kiosque",
+q: "Le sol d'un kiosque à musique est un " + NAME[n] + " régulier de côté " + Q(c, "m") + ". La distance du centre au milieu d'un côté (l'apothème) mesure " + Q(ap, "m") + ".", fig: polyFig(n, fmt(c) + " m"),
+parts: [{ label: "En combien de triangles isocèles identiques peut-on découper le sol depuis le centre ? Quelle est l'aire d'un triangle ?", pts: 2 }, { label: "Calcule l'aire du sol.", pts: 1 }, { label: "Le revêtement coûte " + chf(px) + " le m². Quel est le prix (au franc) ?", pts: 1 }, { label: "On pose une guirlande tout autour. Quelle longueur faut-il ?", pts: 1 }],
+sol: ul([n + " triangles de base " + N(c) + " m et de hauteur " + N(ap) + " m : " + M("\\frac{" + N(c) + " \\cdot " + N(ap) + "}{2} = " + N(r6((c * ap) / 2))) + " m².", M(n + " \\cdot " + N(r6((c * ap) / 2)) + " = " + N(Ar)) + " m².", M(N(Ar) + " \\cdot " + px + " \\approx " + N(Math.round(Ar * px))) + " CHF.", M(n + " \\cdot " + N(c) + " = " + N(r6(n * c))) + " m."]),
+chk: [[ap > c / 2, "apothème"]], vals: [(c * ap) / 2, Ar, Ar * px, n * c] }); },
+() => { const L = sh([5, 7, 8, 9, 10, 12]).slice(0, 3).sort((a, b) => a - b), ai = (n) => 180 - 360 / n, tiles = (n) => Number.isInteger(360 / ai(n));
+return X({ id: "polyreg", lv: 3, titre: "Paver le sol",
+q: "Un carreleur veut couvrir un sol avec des carreaux en forme de polygones réguliers, sans trou ni chevauchement. Autour de chaque sommet, les angles des carreaux doivent faire exactement 360°.",
+parts: [{ label: "Calcule l'angle intérieur d'un triangle équilatéral, d'un carré et d'un hexagone régulier. Ces polygones peuvent-ils paver le sol seuls ? Explique.", pts: 2 }, { label: "Même question pour des polygones réguliers à " + L.join(", ") + " côtés.", pts: 2 }, { label: "Montre qu'on peut paver avec deux octogones réguliers et un carré autour de chaque sommet.", pts: 1 }, { label: "Deux pentagones réguliers et un troisième polygone régulier se rencontrent en un sommet. Combien de côtés a ce troisième polygone ?", pts: 1 }],
+sol: ul(["60°, 90°, 120° : " + M("6 \\cdot 60° = 4 \\cdot 90° = 3 \\cdot 120° = 360°") + " : oui pour les trois.", L.map((n) => n + " côtés : " + A(ai(n), 2) + "° ; " + M("360 : " + A(ai(n), 2) + (tiles(n) ? " = " + 360 / ai(n) : " \\approx " + A(360 / ai(n), 2))) + (tiles(n) ? " : oui" : " : non, ce n'est pas un nombre entier")).join(" ; ") + ".", M("2 \\cdot 135° + 90° = 360°") + ".", M("360° - 2 \\cdot 108° = 144°") + " ; " + M("180° - 144° = 36°") + " au centre, donc " + M("360 : 36 = 10") + " côtés : un décagone."]),
+chk: [[L.every((n) => !tiles(n)), "aucun ne pave seul"], [2 * ai(5) + ai(10) === 360, "décagone"]], vals: L.map(ai) }); },
+];
+const RAISONPO = [
+() => VF({ id: "polyreg" }, [
+() => ["Un polygone dont tous les côtés ont la même longueur est régulier.", false, "Un losange (non carré) a quatre côtés égaux mais des angles différents."],
+() => ["Un carré est un polygone régulier.", true, "Côtés égaux et angles égaux (90°)."],
+() => ["Plus un polygone régulier a de côtés, plus ses angles intérieurs sont grands.", true, "L'angle au centre " + M("360° : n") + " diminue, donc " + M("180° - \\frac{360°}{n}") + " augmente."],
+() => ["Un polygone régulier peut avoir un angle intérieur de 100°.", false, "Il faudrait un angle au centre de 80° et " + M("360 : 80 = 4{,}5") + " côtés : impossible."],
+() => ["Tous les sommets d'un polygone régulier sont sur un même cercle.", true, "Ils sont tous à la même distance du centre."],
+]),
+() => { const n = pk([5, 8, 9, 10, 12]), w = who();
+return X({ id: "polyreg", lv: 2, titre: "Trouve l'erreur",
+q: w.n + " affirme : « l'angle intérieur d'un " + NAME[n] + " régulier vaut " + M("360° : " + n + " = " + N(360 / n) + "°") + " ».",
+parts: [{ label: "Quel angle " + w.n + " a-t-" + w.il + " calculé ?", pts: 1 }, { label: "Calcule l'angle intérieur. Contrôle avec la somme des angles.", pts: 2 }],
+sol: ul(["L'angle au centre.", M("180° - " + N(360 / n) + "° = " + N(180 - 360 / n) + "°") + " ; contrôle : " + M(n + " \\cdot " + N(180 - 360 / n) + "° = " + N(n * (180 - 360 / n)) + "° = (" + n + " - 2) \\cdot 180°") + "."]),
+chk: [[Math.abs(n * (180 - 360 / n) - (n - 2) * 180) < 1e-9, "somme"]], vals: [180 - 360 / n] }); },
+];
+RICH.poly10 = { ids: ["polyreg"], label: "Figures planes (10e)", ex: EXPO, raison: RAISONPO, minutes: 45 };
+
+
+const pt = (L, x, y) => M(L + "(" + N(x) + " \\,;\\, " + N(y) + ")");
+const nz = (a, b) => { let v; do v = R.int(a, b); while (Math.abs(v) < 2); return v; };
+const EXT = [
+() => { const n = pk([12, 16, 18, 20, 24]), a = 360 / n, k = R.int(3, n / 2 - 1), Tm = pk([12, 16, 20]), m = R.int(n / 2 + 1, n - 2);
+return X({ id: "rotation", lv: 1, titre: "La grande roue",
+q: "Une grande roue porte " + n + " cabines régulièrement espacées, numérotées de 1 à " + n + " dans le sens de rotation. Elle fait un tour complet en " + Tm + " minutes. Un billet coûte " + pk([8, 10, 12]) + " CHF.",
+parts: [{ label: "Quel est l'angle de la rotation qui amène chaque cabine à la place de la suivante ?", pts: 1 }, { label: "La roue tourne de " + M(N(k * a) + "°") + ". À la place de quelle cabine se trouve maintenant la cabine 1 ?", pts: 1 }, { label: "La cabine 1 est en bas. Combien de temps lui faut-il pour arriver tout en haut ? Pour faire un quart de tour ?", pts: 2 }, { label: "De quel angle la roue a-t-elle tourné quand la cabine 1 est à la place de la cabine " + m + " ?", pts: 1 }],
+sol: ul([M("360° : " + n + " = " + N(a) + "°") + ".", M(N(k * a) + " : " + N(a) + " = " + k) + " places : la cabine 1 est à la place de la cabine " + (1 + k) + ".", "Un demi-tour : " + M(Tm + " : 2 = " + Tm / 2) + " min ; un quart de tour : " + M(Tm + " : 4 = " + N(Tm / 4)) + " min. Le prix du billet ne sert à rien.", M((m - 1) + " \\cdot " + N(a) + "° = " + N((m - 1) * a) + "°") + "."]),
+chk: [[k * a < 360 && (m - 1) * a < 360, "angles"]], vals: [a, k * a, 1 + k, Tm / 2, Tm / 4, (m - 1) * a] }); },
+() => { const [Lr, k1, k2] = pk([[450, 18, 50], [450, 25, 90], [360, 24, 45], [360, 18, 90], [432, 18, 48]]), lm = Lr / k1, wm = pk([9, 10, 10.5]), wr = r6((wm * k1) / 100), l2 = Lr / k2;
+return X({ id: "agrand", lv: 2, titre: "La maquette",
+q: "Une voiture réelle mesure " + Q(Lr / 100, "m") + " de long. Un collectionneur en a une maquette à l'échelle " + M("1\\,:\\," + k1) + ".",
+parts: [{ label: "Quelle est la longueur de la maquette, en cm ?", pts: 1 }, { label: "La maquette a " + Q(wm, "cm") + " de large. Quelle est la largeur réelle de la voiture ?", pts: 1 }, { label: "Combien de fois plus de peinture faut-il pour la vraie voiture que pour la maquette ?", pts: 2 }, { label: "Une autre maquette de la même voiture mesure " + Q(l2, "cm") + ". Quelle est son échelle ?", pts: 1 }],
+sol: ul([M(Lr + " : " + k1 + " = " + N(lm)) + " cm.", M(N(wm) + " \\cdot " + k1 + " = " + N(wm * k1)) + " cm = " + Q(wr, "m") + ".", "Les longueurs sont multipliées par " + k1 + ", les aires par " + M(k1 + "^2 = " + k1 * k1) + " : " + k1 * k1 + " fois plus.", M(Lr + " : " + N(l2) + " = " + k2) + " : échelle " + M("1\\,:\\," + k2) + "."]),
+chk: [[Number.isInteger(lm * 2) && Math.abs(Lr / l2 - k2) < 1e-9, "échelles"]], vals: [lm, wr, k1 * k1, k2] }); },
+() => { let P; do P = [[nz(1, 5), nz(1, 4)], [nz(2, 5), nz(-3, 3)], [nz(-3, 3), nz(2, 5)]]; while (new Set(P.map((p) => p.join())).size < 3);
+const r90 = ([x, y]) => [-y, x], r180 = ([x, y]) => [-x, -y], I = P.map(r90), J = P.map(r180);
+return X({ id: "rotation", lv: 2, titre: "Quart de tour dans le repère",
+q: "Le triangle " + M("ABC") + " a pour sommets " + pt("A", ...P[0]) + ", " + pt("B", ...P[1]) + ", " + pt("C", ...P[2]) + ". On le fait tourner autour de l'origine " + M("O") + ".", fig: grid(-6, 6, -6, 6, [[...P[0], "A"], [...P[1], "B"], [...P[2], "C"]], [[P]]),
+parts: [{ label: "Construis l'image de " + M("A") + " par la rotation de centre " + M("O") + " de 90° dans le sens inverse des aiguilles d'une montre, et donne ses coordonnées.", pts: 1 }, { label: "Donne les coordonnées des images de " + M("B") + " et " + M("C") + ". Quelle règle observes-tu ?", pts: 2 }, { label: "Donne les coordonnées des images de " + M("A") + ", " + M("B") + ", " + M("C") + " par la rotation de 180°. À quelle autre transformation correspond-elle ?", pts: 2 }],
+sol: ul([pt("A'", ...I[0]) + ".", pt("B'", ...I[1]) + ", " + pt("C'", ...I[2]) + " : " + M("(x \\,;\\, y) \\to (-y \\,;\\, x)") + ".", pt("A''", ...J[0]) + ", " + pt("B''", ...J[1]) + ", " + pt("C''", ...J[2]) + " : c'est la symétrie de centre " + M("O") + " " + M("(x \\,;\\, y) \\to (-x \\,;\\, -y)") + "."]),
+chk: [[P.every((p, i) => r90(r90(p)).join() === J[i].join()), "deux quarts de tour"]], vals: [] }); },
+() => { const P = pk([24, 30, 36]), Ar = pk([32, 40, 45]), k = pk([1.5, 2.5, 3]), kr = pk([0.4, 0.6, 0.8]), m = pk([[6.25, 2.5], [2.25, 1.5], [9, 3], [1.44, 1.2]]);
+return X({ id: "agrand", lv: 3, titre: "Le logo",
+q: "Un logo a un périmètre de " + Q(P, "cm") + " et une aire de " + Q(Ar, "cm^2") + ".",
+parts: [{ label: "On l'agrandit avec le rapport " + N(k) + ". Calcule le nouveau périmètre et la nouvelle aire.", pts: 2 }, { label: "On le réduit avec le rapport " + N(kr) + ". Calcule le nouveau périmètre et la nouvelle aire.", pts: 2 }, { label: "Sur une affiche, l'aire du logo est multipliée par " + N(m[0]) + ". Par combien ses longueurs ont-elles été multipliées ?", pts: 1 }],
+sol: ul(["Périmètre " + M(P + " \\cdot " + N(k) + " = " + N(P * k)) + " cm ; aire " + M(Ar + " \\cdot " + N(k) + "^2 = " + Ar + " \\cdot " + N(k * k) + " = " + N(r6(Ar * k * k))) + " cm².", "Périmètre " + M(P + " \\cdot " + N(kr) + " = " + N(r6(P * kr))) + " cm ; aire " + M(Ar + " \\cdot " + N(r6(kr * kr)) + " = " + N(r6(Ar * kr * kr))) + " cm² (une réduction : rapport plus petit que 1).", "Par " + M(N(m[1])) + ", car " + M(N(m[1]) + "^2 = " + N(m[0])) + "."]),
+chk: [[Math.abs(m[1] * m[1] - m[0]) < 1e-9, "racine"]], vals: [P * k, Ar * k * k, P * kr, Ar * kr * kr, m[1]] }); },
+];
+const RAISONT = [
+() => VF({ id: "agrand" }, [
+() => ["Une rotation de 180° est une symétrie centrale.", true, "Chaque point va de l'autre côté du centre, à la même distance."],
+() => { const k = pk([3, 4]); return ["Un agrandissement de rapport " + k + " multiplie l'aire par " + k + ".", false, "Il la multiplie par " + M(k + "^2 = " + k * k) + "."]; },
+() => ["Une rotation conserve les longueurs et les angles.", true, "La figure tourne sans se déformer."],
+() => ["Un agrandissement conserve les angles.", true, "La forme reste la même, seules les longueurs changent."],
+() => ["Une réduction a un rapport plus grand que 1.", false, "Son rapport est entre 0 et 1 (ex. 0,5)."],
+() => ["Quatre quarts de tour de suite ramènent la figure à sa place.", true, M("4 \\cdot 90° = 360°") + "."],
+]),
+() => { const a = nz(2, 6), b = nz(2, 6), w = who();
+return X({ id: "rotation", lv: 2, titre: "Trouve l'erreur",
+q: w.n + " fait tourner " + pt("A", a, b) + " d'un quart de tour (90°) autour de " + M("O") + ", dans le sens inverse des aiguilles d'une montre, et obtient " + pt("A'", b, -a) + ".",
+parts: [{ label: "Dans quel sens " + w.n + " a-t-" + w.il + " tourné ?", pts: 1 }, { label: "Donne la bonne image.", pts: 1 }],
+sol: ul(["Dans le sens des aiguilles d'une montre : " + M("(x \\,;\\, y) \\to (y \\,;\\, -x)") + ".", pt("A'", -b, a) + " (règle " + M("(x \\,;\\, y) \\to (-y \\,;\\, x)") + ")."]),
+chk: [[!(b === -b && -a === a), "différent"]], vals: [-b, a] }); },
+];
+RICH.transf10 = { ids: ["agrand", "rotation"], label: "Transformations du plan (10e)", ex: EXT, raison: RAISONT, minutes: 45 };
 })();
+
 
