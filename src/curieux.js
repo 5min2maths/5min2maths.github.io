@@ -702,14 +702,16 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
 
   /* 27.11 (logo de l'app, demande de l'enseignant) : la pépite du logo tient dans un rectangle d'or (160·φ × 160) et son
      reflet est une spirale d'or (tools/logo/gen_logos.py). Le rectangle est mesuré au dixième de mm sur un autocollant. */
+  /* 30.11 (logo R6) : la pépite tient dans le rectangle d'or 324 × 324/φ (LOGO_PHI) et la spirale de son reflet est la spirale
+     d'or de CE rectangle (son œil est dans le grand reflet) ; étincelles retirées de la figure (elles dépassent du rectangle). */
   add({ key: "logo", fam: "enigme", uses: ["decdiv", "rac"], outil: "le rapport de deux longueurs (une division) et le nombre d'or φ = (1 + √5) ÷ 2 ≈ 1,618, la solution positive de φ² = φ + 1.",
     make() {
       const PHI = (1 + Math.sqrt(5)) / 2, h = pk([30, 35, 40, 45, 50, 55, 60]), w = Math.round(h * PHI * 10) / 10;
       const obj = pk(["un autocollant", "la couverture d'un cahier", "un badge", "une affiche de classe"]);
-      const inner = typeof LOGO_NUGGET === "string" ? LOGO_NUGGET.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") : "";
-      const F = typeof LOGO_PHI === "object" && LOGO_PHI.w ? LOGO_PHI : { x: 142, y: 190, w: 258.885, h: 160, ou: "pepite" }, refl = F.ou === "reflet";
+      const inner = typeof LOGO_NUGGET === "string" ? LOGO_NUGGET.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/<g data-spk[^>]*>[\s\S]*?<\/g>/, "").replace(/ id="pgn/g, ' id="pgq').replace(/url\(#pgn/g, "url(#pgq") : "";
+      const F = typeof LOGO_PHI === "object" && LOGO_PHI.w ? LOGO_PHI : { x: 96, y: 158.878, w: 324, h: 200.243, ou: "pepite" }, refl = F.ou === "reflet";
       const lw = N(w).replace("{,}", ",");
-      const fig = `<svg viewBox="110 140 380 260" width="300" style="max-width:100%;height:auto" role="img" aria-label="La pépite du logo et un rectangle en pointillés de ${lw} mm sur ${h} mm">${inner}`
+      const fig = `<svg viewBox="${F.x - 14} ${F.y - 36} ${F.w + 100} ${F.h + 76}" width="300" style="max-width:100%;height:auto" role="img" aria-label="La pépite du logo et un rectangle en pointillés de ${lw} mm sur ${h} mm">${inner}`
         + `<rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="9 7"/>`
         + `<text x="${F.x + F.w / 2}" y="${F.y - 10}" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${lw} mm</text>`
         + `<text x="${refl ? F.x - 8 : F.x + F.w + 10}" y="${F.y + F.h / 2 + 6}" text-anchor="${refl ? "end" : "start"}" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${h} mm</text></svg>`;
@@ -717,7 +719,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         fig,
         bet: { q: "Quel nombre célèbre se cache dans ce rectangle ?", choices: ["π ≈ 3,14", "le nombre d'or ≈ 1,618", "√2 ≈ 1,414 (comme une feuille A4)"], good: 1 },
         calc: { label: "Calcule le rapport largeur ÷ hauteur du rectangle (au centième)", value: Math.round((w / h) * 100) / 100, round: 0.01 },
-        reveal: M(N(w, 1) + " \\div " + h + " \\approx " + N(w / h, 3)) + " : c'est le <b>nombre d'or</b> " + M("\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1{,}618") + ". Un rectangle dont la largeur vaut " + M("\\varphi") + " fois la hauteur est un <b>rectangle d'or</b> : si on en retire un carré, il reste un rectangle d'or plus petit. En recommençant, et en traçant un quart de cercle dans chaque carré, on obtient la <b>spirale d'or</b>… regarde bien le reflet de la pépite !" };
+        reveal: M(N(w, 1) + " \\div " + h + " \\approx " + N(w / h, 3)) + " : c'est le <b>nombre d'or</b> " + M("\\varphi = \\frac{1 + \\sqrt{5}}{2} \\approx 1{,}618") + ". Un rectangle dont la largeur vaut " + M("\\varphi") + " fois la hauteur est un <b>rectangle d'or</b> : si on en retire un carré, il reste un rectangle d'or plus petit. En recommençant, et en traçant un quart de cercle dans chaque carré, on obtient la <b>spirale d'or</b> de ce rectangle… regarde bien le reflet de la pépite : elle s'y enroule !" };
     } });
   // ===================== 4e série (28.11, programme de l'année : 11e, 1re et 2e Collège) =====================
   // Inventaire du 28.11 (archive/inventaire_curieux_histoire_28-11.md) : rien n'était lié au programme de l'année en
