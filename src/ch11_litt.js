@@ -712,7 +712,7 @@
   Object.assign(HINTS_EXTRA, {
     litelab: "Le début de la phrase donne l'opération faite en dernier : « le double de la somme… » → 2(… + …) ; « la somme du double… » → 2… + ….",
     valnum: "Remplace la lettre par sa valeur entre parenthèses, puis respecte les priorités : puissances, puis · et ÷, puis + et −.",
-    reduire: "On additionne seulement les termes semblables : même lettre, même exposant. x et x² ne s'additionnent pas.",
+    reduire: "On additionne seulement les termes semblables : même lettre, même exposant.", /* 30.11 (revue, q-reduire-4-tim) : la phrase sur x² ne collait pas aux variantes du 1er degré */
     monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (x = x¹).",
     parenth: "Un « − » devant une parenthèse change le signe de chaque terme à l'intérieur.",
     distrib: "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième, puis on réduit.",
