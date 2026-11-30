@@ -1422,10 +1422,10 @@ function startInlineAct(root) {
 const statsCard = () => {
   if (statsAsked() || !(state && (state.firstDone || (state.history || []).length >= 2))) return "";
   const t = day(), seen = UI.statsSeen || [];
-  /* 27.11 (revue, n° 6 : carte affichée chaque jour) : 2 jours au plus, « Plus tard » = une semaine, « Non » = définitif ;
+  /* 27.11 (revue, n° 6 : carte affichée chaque jour) : 2 jours au plus (3 depuis le 30.11), « Plus tard » = une semaine, « Non » = définitif ;
      ensuite, seulement dans les Réglages. Toujours sous la séance. */
   if (UI.statsLater && addDays(UI.statsLater, 7) > t) return "";
-  if (!seen.includes(t)) { if (seen.length >= 2) return ""; UI.statsSeen = [...seen, t]; uiSave(); }
+  if (!seen.includes(t)) { if (seen.length >= 3) return ""; UI.statsSeen = [...seen, t]; uiSave(); } /* 30.11 (enseignant) : 3 jours au plus (avant : 2) */
   return `<div class="card flat stats-line" id="statscard"><span class="small">📊 Envoyer des statistiques <b>anonymes</b> pour améliorer l'app ?</span>
   <span class="row stats-btns"><button class="btn-primary small" id="statsoui">Oui</button><button class="btn-sec small" id="statsnon">Non</button><button class="btn-ghost small" id="statslater">Plus tard</button><button class="btn-ghost small" id="statsplus" aria-label="Le détail de ce qui est envoyé">?</button></span></div>`;
 };
