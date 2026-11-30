@@ -2302,7 +2302,7 @@ function nextQuestion(redo) {
   q.kind = kind;
   const ST = sessStep(session), nTxt = ST.pos + " sur " + ST.total;
   const fmtLab = session.fmt && FORMATS[session.fmt] ? (newNotion(id) && session.lessonShown === id /* 26.11 (lot) : seulement avec sa leçon (l'accueil annonçait « Révision ») */ ? "Nouvelle notion" : FORMATS[session.fmt].label) /* 26.11 : notion d'une année précédente jamais travaillée : pas « Nouvelle notion ». 26.11 soir (revue des élèves testeurs, n° 3 : « 1 sur 4 » seul) : la séance Révision garde son libellé, comme les autres formats ; il nomme la séance, pas la notion. */ : "";
-  renderQuestion(q, {
+  const qOpt = {
     track: sessionInfo().fmt || "seance", redo: !!redo,
     /* 26.11 (revue p4, n° 3 et 4 : reprises en chaîne, 3 fois la même erreur au carnet ; série d'automatismes de 6 créneaux
        devenue 7 questions) : pas de « À toi » sur une question déjà reprise (« nouvelles valeurs »), ni dans une série
@@ -2379,7 +2379,19 @@ function nextQuestion(redo) {
       toast(r.next ? "Noté : on monte d'un cran." : "Noté, on passe à la suite.");
       nextQuestion();
     },
-  });
+  };
+  /* 30.11 (file n° 6, décision de l'enseignant du 28.11) : exemples résolus en 3 paliers (Engine.exampleStep) : élève faible,
+     notion nouvelle ou ratée → exemple jumeau résolu (palier 1) ou à finir (palier 2) AVANT la question ; palier suivant
+     selon la réponse (Engine.exampleResult). « 📖 Voir un exemple » dans la question pour tous, sauf en test. */
+  const exCtx = { kind, fmt: session.fmt, weekly: !!session.weekly, ctest: !!session.ctest, prep: !!session.prep, redo: !!redo, shown: session.exN || 0, lessonShown: session.lessonShown, replay: !redo && session.replayAt === session.i && !!session.replayQ };
+  let exStep = Engine.exampleStep(state, id, q, exCtx);
+  const twin = exStep ? Engine.exampleTwin(state, id, q) : null;
+  if (!twin) exStep = 0; else if (exStep === 2 && exSteps(twin).length < 2) exStep = 1;
+  if (!exCtx.weekly && !exCtx.ctest && !exCtx.prep && !q.parts && q.sol) qOpt.example = () => Engine.exampleTwin(state, id, q);
+  const od = qOpt.onDone;
+  qOpt.onDone = (res) => { const r = od(res); Engine.exampleResult(state, id, exStep, !!(res.solved && res.tries === 1), exCtx); save(); return r; };
+  if (exStep) { session.exN = (session.exN || 0) + 1; qOpt.sub = "À toi, avec d'autres nombres."; qOpt.exStep = exStep; return screenExample(twin, exStep, qOpt.eyebrow, () => renderQuestion(q, qOpt)); }
+  renderQuestion(q, qOpt);
 }
 
 // Clavier mathématique partagé : écrit dans le champ actif.
@@ -2746,6 +2758,7 @@ function renderQuestion(q, opt) {
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id)}
+  ${opt.example && !opt.single ? '<div class="ex-inline"><button type="button" class="btn-ghost small ex-btn" id="exbtn">📖 Voir un exemple</button><div id="exbox"></div></div>' : "" /* 30.11 : exemple résolu, pour tous */}
   <div class="answer"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="prev"></div>
   ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix } : q.spec)}</div>
@@ -2753,6 +2766,14 @@ function renderQuestion(q, opt) {
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
   const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
   sigWatchLesson(S); pageQ = code; bindScratch(S);
+  if (opt.exStep) sigAide(S, String(opt.exStep)); /* 30.11 : exemple automatique vu avant la question (palier 1 ou 2) */
+  { const xb = document.getElementById("exbtn"); if (xb) xb.onclick = () => {
+    const t = opt.example(), box = document.getElementById("exbox");
+    if (!t) { xb.outerHTML = '<p class="small muted">Pas d\'autre exemple pour cette question : essaie, le pas à pas t\'aidera.</p>'; return; }
+    sigAide(S, "v"); xb.remove();
+    box.innerHTML = `<div class="ex-card ex-mini"><div class="ex-head">📖 <b>Exemple</b> <span class="small muted">avec d'autres nombres</span></div>${exampleCard(t)}</div>`;
+    typeset(box);
+  }; }
   if (opt.pause) document.getElementById("qpause").onclick = () => opt.pause();
   const inp = document.getElementById("ans"), prev = document.getElementById("prev"), fb = document.getElementById("fb");
   /* 25.11 soir (revue d'un testeur : focus perdu entre deux questions) : sur ordinateur, le champ reçoit le focus ;
@@ -2788,6 +2809,7 @@ function renderQuestion(q, opt) {
     finished = true;
     inp.disabled = true;
     app.querySelectorAll("#kp button, #check, #idk, #notyet").forEach((b) => (b.disabled = true));
+    { const xb = document.getElementById("exbtn"); if (xb) xb.remove(); } /* 30.11 : plus d'exemple une fois la question finie */
     // Proposition UI 1 (21.11) : clavier et aperçu repliés, la correction prend leur place sans défiler.
     ["kp", "prev"].forEach((x) => { const el = document.getElementById(x); if (el) el.style.display = "none"; });
     buzz(solved);
@@ -2941,6 +2963,48 @@ function runGuide(q, box, done) {
   step();
 }
 
+/* 30.11 (file n° 6, décision de l'enseignant du 28.11) : exemples résolus pour l'élève en difficulté, 3 paliers qui
+   s'effacent (Engine.exampleStep / exampleResult / exampleTwin). L'exemple est une question jumelle (même notion, même
+   niveau, autres nombres) dont le corrigé est montré étape par étape (splitSol, comme la correction pas à pas). */
+const exSteps = (t) => splitSol(t.sol) || [t.sol];
+function exampleCard(t, upto) {
+  const st = exSteps(t), n = upto == null ? st.length : upto;
+  return `<div class="qtext ex-q">${boldData(t.q)}</div>${t.fig ? `<div class="figwrap">${t.fig}</div>` : ""}
+    <div class="stack ex-steps">${st.slice(0, n).map((x, k) => `<div class="gstep">${st.length > 1 ? `<span class="small muted">Étape ${k + 1} sur ${st.length}</span>` : ""}<div class="sol">${x}</div></div>`).join("")}</div>`;
+}
+/* Écran d'exemple avant la question : palier 1 = tout résolu, « J'ai compris → à moi » ; palier 2 = toutes les étapes
+   sauf la dernière, que l'élève donne (réponse de l'exemple), puis « À moi ». Une seule tentative : c'est un exemple. */
+function screenExample(t, step, eyebrow, go) {
+  const st = exSteps(t), two = step === 2 && st.length >= 2;
+  h(`<div class="spread">${brand}</div>${sessStopHtml("stop")}<div class="eyebrow">${eyebrow}</div>
+  <div class="card pop ex-card"><div class="ex-head">📖 <b>${two ? "Un exemple à finir" : "Un exemple résolu"}</b></div>
+  <p class="small muted ex-lead">${two ? "Les premières étapes sont faites : la dernière est pour toi." : "Lis-le étape par étape : ensuite, c'est ton tour."}</p>
+  ${exampleCard(t, two ? st.length - 1 : st.length)}
+  ${two ? `<div class="gstep ex-fin"><span class="small muted">Étape ${st.length} sur ${st.length} : à toi</span><div class="answer gans"><input class="ans gin" id="exans" inputmode="${window.matchMedia("(pointer: fine)").matches ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Réponse de l'exemple…" aria-label="Réponse de l'exemple"><div class="preview gprev" id="exprev"></div>${keypadHtml(t.spec.kind === "value" && !t.spec.sci ? { ...t.spec, final: true } : t.spec).replace(' id="kp"', "")}</div><div class="gfb" id="exfb"></div></div>` : ""}</div>
+  ${qbarHtml(two ? '<button class="btn-sec" id="exidk">Je ne sais pas</button>' : "", two ? '<button class="btn-primary" id="exok">Vérifier</button>' : '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>')}`);
+  const stop = document.getElementById("stop"); if (stop) stop.onclick = sessStop;
+  const bindGo = () => { const b = document.getElementById("exgo"); const t0 = performance.now(); b.onclick = (e) => { if (e && e.isTrusted && performance.now() - t0 < 400) return; go(); }; b.focus({ preventScroll: true }); };
+  if (!two) return bindGo();
+  const inp = document.getElementById("exans"), prev = document.getElementById("exprev"), fbk = document.getElementById("exfb"), card = app.querySelector(".ex-fin");
+  let done = false;
+  inp.oninput = () => previewOf(inp, prev, t.spec);
+  card.querySelectorAll(".keypad button").forEach((b) => (b.onclick = () => { if (inp.disabled) return; const k = b.dataset.k; if (k === "⌨") { inp.setAttribute("inputmode", inp.getAttribute("inputmode") === "none" ? "text" : "none"); inp.blur(); inp.focus(); return; } typeKey(inp, k); previewOf(inp, prev, t.spec); }));
+  const fin = (r) => {
+    if (done) return; done = true; inp.disabled = true;
+    const kp = card.querySelector(".keypad"); if (kp) kp.remove(); prev.remove();
+    fbk.innerHTML = `<div class="${r === "ok" ? "gok-msg" : "gno-msg"}">${r === "ok" ? "✓ Oui, c'est ça." : r === "idk" ? "Voici la dernière étape :" : "Pas tout à fait. Voici la dernière étape :"}</div><div class="sol">${st[st.length - 1]}</div>`;
+    typeset(fbk); if (r === "ok") buzz(true);
+    qbarSet("", '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>'); bindGo();
+    fbInView(fbk);
+  };
+  const ok = () => { const v = inp.value.trim(); if (!v || done) return; const r = checkAnswer(t.spec, v);
+    if (r.status === "invalid" || r.status === "form" || r.calc) { fbk.innerHTML = `<span class="small">${esc(r.message || "Réponse illisible.")}</span>`; return; }
+    fin(r.status === "correct" ? "ok" : "faux"); };
+  document.getElementById("exok").onclick = ok;
+  document.getElementById("exidk").onclick = () => fin("idk");
+  inp.onkeydown = (e) => { if (e.key === "Enter") ok(); };
+}
+
 /* ---- 28.11 (décision de l'enseignant, « d'autres animations, pas trop, juste pour dynamiser », n° 1 à 5) ----
    Des retours, pas un décor : chacune < 0,5 s (défilement des pépites : 0,6 s), aucune n'attend ni ne bloque (pointer-events
    none, rien n'est désactivé pendant), éléments décoratifs aria-hidden, textes réels inchangés dans le DOM. Rien si
@@ -3047,6 +3111,7 @@ function ping(ev, extra = {}) {
 // (même uid : l'analyse garde la dernière). Consultation par lien (#q-…, #l-…) et démo de l'accueil : rien n'est envoyé.
 // Codes : issue ok1 / ok2 / faux / partiel / idk (je ne sais pas) / facile / pasvu / quitte (écran quitté sans répondre) / lue ;
 // aide : r rappel ouvert, g pas à pas guidé, e une étape de correction (répété), s correction complète, x refaire ;
+// 30.11 : v « Voir un exemple » touché, 1 / 2 exemple automatique avant la question (résolu / à finir) ;
 // leçon active : D devine juste / d devine faux, f un défi réussi (répété), P défis passés.
 var sig = null;
 const sigSec = (S) => Math.round((Date.now() - S.t0) / 1000);

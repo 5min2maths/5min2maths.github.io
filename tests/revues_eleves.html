@@ -106,6 +106,7 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
 });
 /* ======== decisions26 (ancienne page tests/decisions26.html) ======== */
 Lot.section("decisions26", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 /* Décisions de l'enseignant du 26.11 (tools/archive/decisions_26-11.md) : contrôles des n° 2, 4, 5, 6, 10, 12, 15, 16. */
 const out = [], fail = [], ok = (c, m) => (c ? out : fail).push((c ? "ok " : "ÉCHEC ") + m);
 const fresh = (prof) => { state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; save(); return state; };

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Parcours et décisions (26–27.11) : notions de l'année (ownYear), élèves faibles (rejouer, carnet à la portée, positionnement), revue des élèves joués du 27.11 (préalables, rappels de primaire, séries) et corrections d'énoncés r27.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : dec27, faibles27, r27b, r27.
+     (mécanisme : tests/lot.js). Sections : dec27, faibles27, r27b, r27, exemples30 (30.11, exemples résolus).
      Une seule section : parcours.html#section=dec27 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -108,6 +108,7 @@ document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" 
 });
 /* ======== faibles27 (ancienne page tests/faibles27.html) ======== */
 Lot.section("faibles27", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : section exemples30) */
 /* Décisions de l'enseignant du 27.11 (tools/archive/a_decider_26-11.md n° 27–32, tools/archive/eleves_faibles_26-11.md « Appliqué le 27.11 ») :
    27 rejouer au lieu d'ajouter, 28 carnet à la portée, 29 positionnement (1re question au niveau 1), 31 bilan des réussites
    et retour après une absence, 32 l'année d'abord sans chapitre « en classe ». Chaque contrôle échoue sans la règle. */
@@ -400,6 +401,83 @@ try {
   /* 27.11 : coordonnées entre parenthèses (agent recalcfr) */
   { const sp = { kind: "pair", values: [-5, -2] };
     ok(["(-5 ; -2)", "−5 ; −2", "[-5;-2]", "( -5 ; -2 )"].every((t) => checkAnswer(sp, t).status === "correct") && checkAnswer(sp, "(-2 ; -5)").status !== "correct", "E. coordonnées « (−5 ; −2) » acceptées, ordre contrôlé"); }
+} catch (e) { fail.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(0, 3).join(" ")); }
+document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok");
+});
+Lot.section("exemples30", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
+/* 30.11 (file n° 6, décision de l'enseignant du 28.11) : exemples résolus en 3 paliers pour l'élève en difficulté
+   (Engine.exampleStep / exampleResult / exampleTwin, src/app.js screenExample) et bouton « 📖 Voir un exemple » pour tous.
+   Mesures : tests/_faibles.html (#v=sansexemple), rapport tools/archive/contenu_exemples_30-11.md. */
+Engine.EX_MAX = 2; /* valeur de l'app (une section précédente a pu couper les exemples) */
+const out = [], fail = [], ok = (c, m) => (c ? out : fail).push((c ? "ok " : "ÉCHEC ") + m);
+const fresh = (prof) => { state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; UI.tuto = 1; save(); return state; };
+const _rq = renderQuestion; renderQuestion = function (q, opt) { window.__q = q; window.__o = opt; return _rq(q, opt); };
+const _se = screenExample; screenExample = function (t, step) { window.__t = t; window.__st = step; window.__q = null; return _se.apply(this, arguments); };
+const P9 = { system: "CH", grade: 9, track: "college", minutes: 5 }, P11 = { system: "CH", grade: 11, track: "college", minutes: 5 };
+const weak = () => { state.placeMiss = 3; state.last1 = [0, 1]; };
+const sess = (fmt, plan, o = {}) => (session = { fmt, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), pinged: true, ...o });
+const click = (sel) => { const b = app.querySelector(sel); if (b) b.click(); return !!b; };
+try {
+  fresh(P11); Object.values(state.notions).forEach((n) => (n.lessonSeen = true)); weak();
+  const ids = Object.keys(state.notions).filter((id) => GEN[id] && ["vu", "encours"].includes(state.notions[id].status) && !(PRIM.isPrim && PRIM.isPrim(id))).slice(0, 40);
+  const qOf = (id, d = 2) => Engine.make(state, id, d, 12345);
+  const id0 = ids.find((id) => { const q = qOf(id); return q && !q.parts && q.sol && Engine.exampleTwin(state, id, q); });
+  const q0 = qOf(id0);
+  /* palier de départ */
+  ok(Engine.weak4(state) && Engine.exampleStep(state, id0, q0, { kind: "app", fmt: "mixte" }) === 1, "palier 1 : élève en difficulté, notion jamais travaillée (" + id0 + ")");
+  ok(Engine.exampleStep(state, id0, q0, { kind: "drill" }) === 0 && Engine.exampleStep(state, id0, q0, { fmt: "auto" }) === 0, "jamais sur un automatisme");
+  ok(["ctest", "prep", "weekly", "redo", "replay"].every((k) => Engine.exampleStep(state, id0, q0, { kind: "app", [k]: true }) === 0), "jamais en Me tester, évaluation, problème de la semaine, « Refaire », question rejouée");
+  ok(Engine.exampleStep(state, id0, q0, { kind: "app", lessonShown: id0 }) === 0, "pas juste après la leçon de la notion (la leçon tient lieu d'exemple)");
+  ok(Engine.exampleStep(state, id0, q0, { kind: "app", shown: Engine.EX_MAX }) === 0, "au plus " + Engine.EX_MAX + " exemples automatiques par séance");
+  ok(Engine.exampleStep(state, id0, { ...q0, d: 4 }, { kind: "app" }) === 0 && Engine.exampleStep(state, id0, { ...q0, parts: [{}] }, { kind: "app" }) === 0, "jamais sur un problème (niveau 4 ou en parties)");
+  /* paliers qui s'effacent */
+  const n0 = state.notions[id0];
+  Engine.exampleResult(state, id0, 1, false); ok(n0.ex === 1, "palier 1 raté → reste au palier 1");
+  Engine.exampleResult(state, id0, 1, true); ok(n0.ex === 2 && Engine.exampleStep(state, id0, q0, { kind: "app" }) === 2, "palier 1 réussi du premier coup → palier 2 (exemple à finir)");
+  Engine.exampleResult(state, id0, 2, false); ok(n0.ex === 1, "palier 2 raté → palier 1");
+  Engine.exampleResult(state, id0, 1, true); Engine.exampleResult(state, id0, 2, true); ok(n0.ex === 3 && Engine.exampleStep(state, id0, q0, { kind: "app" }) === 0, "palier 2 réussi → palier 3 : seul, sans exemple");
+  Engine.exampleResult(state, id0, 0, false, { kind: "app" }); ok(n0.ex === 2, "seul et raté (élève en difficulté) → palier 2");
+  const id1 = ids.find((id) => id !== id0 && GEN[id]); Engine.exampleResult(state, id1, 0, true, { lessonShown: id1 }); ok(state.notions[id1].ex === 2, "réussie juste après la leçon → palier 2 la fois suivante");
+  /* élève qui n'est pas en difficulté : rien d'automatique */
+  fresh(P11); state.last1 = [1, 1, 1, 1, 1, 1]; state.tadj = 0; state.elo.r += 300;
+  ok(!Engine.weak4(state) && Engine.exampleStep(state, id0, q0, { kind: "app" }) === 0, "élève qui n'est pas en difficulté : pas d'exemple automatique");
+  /* exemple jumeau : même notion, même niveau, autres nombres, autre réponse */
+  let nT = 0, nOk = 0, bad = [];
+  for (const prof of [P9, P11]) { fresh(prof); for (const id of Object.keys(state.notions).filter((x) => GEN[x]).slice(0, 60)) for (const d of [1, 2, 3]) {
+    let q; try { q = Engine.make(state, id, d, 777 + d); } catch (e) { continue; } if (!q || q.parts || !q.sol || q.d === 4) continue;
+    nT++; const t = Engine.exampleTwin(state, id, q); if (!t) continue; nOk++;
+    if (t.id !== q.id && t.id !== undefined || t.q === q.q || JSON.stringify(t.spec) === JSON.stringify(q.spec) || t.d !== q.d) bad.push(id + "-" + d); } }
+  ok(!bad.length, "jumeau : même niveau, autre énoncé, autre réponse (" + nOk + " jumeaux" + (bad.length ? ", écarts : " + bad.slice(0, 5).join(" ") : "") + ")");
+  ok(nOk >= 0.85 * nT, "jumeau trouvé pour au moins 85 % des questions (" + nOk + " sur " + nT + ")");
+  /* écran : palier 1 avant la question, puis la question */
+  fresh(P11); Object.values(state.notions).forEach((n) => (n.lessonSeen = true)); weak();
+  sess("mixte", [id0 + "|2|app", ids.find((x) => x !== id0) + "|2|app"]); window.__t = null; nextQuestion();
+  const ex1 = app.querySelector(".ex-card");
+  ok(ex1 && /Un exemple résolu/.test(ex1.textContent) && __st === 1 && !__q && app.querySelector("#exgo"), "palier 1 : écran « Un exemple résolu » avant la question, bouton « J'ai compris → à moi »");
+  ok(ex1 && /J'ai compris → à moi/.test(app.querySelector("#exgo").textContent) && app.querySelectorAll(".ex-steps .gstep").length === (splitSol(__t.sol) || [1]).length, "palier 1 : toutes les étapes de l'exemple affichées");
+  const tw = __t; click("#exgo");
+  ok(__q && __q.id === id0 && __q.q !== tw.q && /À toi, avec d'autres nombres/.test(app.textContent), "« J'ai compris » → la question, autres nombres (" + (__q && __q.code) + ")");
+  __o.onDone({ solved: true, tries: 1 });
+  ok(state.notions[id0].ex === 2 && session.exN === 1, "réussie du premier coup après l'exemple → palier 2");
+  /* palier 2 : exemple à finir */
+  const id2 = ids.find((id) => { const q = qOf(id); const t = q && !q.parts && q.sol && Engine.exampleTwin(state, id, q); return t && (splitSol(t.sol) || []).length >= 2 && id !== id0; });
+  state.notions[id2].ex = 2; sess("mixte", [id2 + "|2|app", id0 + "|2|app"]); nextQuestion();
+  const ex2 = app.querySelector(".ex-card"), nst = (splitSol(__t.sol) || []).length;
+  ok(ex2 && /Un exemple à finir/.test(ex2.textContent) && app.querySelector("#exans") && app.querySelectorAll(".ex-steps .gstep").length === nst - 1 && !app.querySelector("#exgo"), "palier 2 : « Un exemple à finir », dernière étape à donner (" + id2 + ", " + nst + " étapes)");
+  click("#exidk");
+  ok(app.querySelector("#exgo") && /dernière étape/.test(app.querySelector("#exfb").textContent), "palier 2 : « Je ne sais pas » montre la dernière étape, puis « À moi »");
+  click("#exgo"); ok(__q && __q.id === id2, "palier 2 → la question");
+  __o.onDone({ solved: false, tries: 2 }); ok(state.notions[id2].ex === 1, "palier 2 raté → palier 1");
+  /* Me tester : ni exemple automatique, ni bouton */
+  state.notions[id2].ex = 1; sess("mixte", [id2 + "|2|app"], { ctest: { label: "x" } }); nextQuestion();
+  ok(__q && !app.querySelector(".ex-card") && !app.querySelector("#exbtn"), "Me tester : ni exemple ni bouton « Voir un exemple »");
+  /* bouton pour tous */
+  fresh(P11); state.last1 = [1, 1, 1, 1, 1, 1]; state.elo.r += 300; Object.values(state.notions).forEach((n) => (n.lessonSeen = true));
+  sess("mixte", [id0 + "|2|app"]); nextQuestion();
+  ok(__q && !app.querySelector(".ex-card") && app.querySelector("#exbtn"), "élève à l'aise : question directe, bouton « 📖 Voir un exemple »");
+  click("#exbtn");
+  ok(app.querySelector("#exbox .ex-card .ex-steps") && !app.querySelector("#exbtn"), "« Voir un exemple » : exemple résolu dans la question");
+  __o.onDone({ solved: true, tries: 1 }); ok(state.notions[id0].ex === undefined, "élève à l'aise : aucun palier enregistré");
 } catch (e) { fail.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(0, 3).join(" ")); }
 document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok");
 });

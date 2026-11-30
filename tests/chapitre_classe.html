@@ -65,6 +65,7 @@ document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.le
 });
 /* ======== p4_26_11 (ancienne page tests/p4_26_11.html) ======== */
 Lot.section("p4_26_11", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 /* 26.11 (revue des élèves joués, 4e passage, tools/archive/revue_eleves_claude_26-11_p4.md) : un contrôle par point corrigé.
    1 (grave) : chapitre « en classe » : notions de la classe d'abord (France 5e–3e : thèmes de cycle de la 6e à la 3e ;
      avant : les 5 premières, donc celles de 6e–5e). Échouait avant la correction pour 5e, 4e et 3e FR.
