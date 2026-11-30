@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Logos Pépite² (27.11, agent pepite) : 3 propositions en SVG, planche de comparaison, icônes de l'app.
-Usage : python3 tools/logo/gen_logos.py [A|B|C]   (variante appliquée à l'app ; défaut : A)
+Usage : python3 tools/logo/gen_logos.py [R6|A|B|C|G1…]   (variante appliquée à l'app ; R6 = logo actuel, 30.11)
 Sorties :
   tools/logo/logo_A_pepite.svg, logo_B_carre.svg, logo_C_typo.svg (icônes 512) + logo_C_wordmark.svg ;
   tools/logo/planche.html → planche.png (Chromium sans interface) ;
@@ -415,12 +415,198 @@ def render(svgtext, sizes, prefix):
         im.resize((s, s), Image.LANCZOS).save(out)
 
 
+# ============================================================================================================
+# Variante R6 (30.11, référence VALIDÉE par l'enseignant le 29.11 : ~/Projets/5min2maths-presentation/pepite2/ref6.svg)
+# Pépite plate à grandes facettes, tons chauds orange #F59E0B → jaune #FFD84D, reflets clairs, étincelles en étoile.
+# Maths cachées, VRAIES (ref6 étirait sa spirale de 10 % : corrigé) :
+#  - la pépite tient exactement dans un rectangle d'or 324 × 324/φ (≈ 200,243), coin (96 ; 158,878) dans le cadre 512 :
+#    les points de ref6 sont recalés en hauteur (affinité verticale de rapport 200,243 / 182 autour de y = 259), le dessin
+#    reste le même, mais l'étirement est désormais DANS les points et non plus appliqué à la spirale ;
+#  - la spirale du reflet est LA spirale d'or de ce rectangle (carrés retirés successivement), non déformée ; on n'en
+#    montre que la fin (à partir du 4e carré, rayon 47,3) : son œil tombe dans le grand reflet du haut, à gauche.
+R6_W = 324.0
+R6_H = R6_W / PHI
+R6_SY = R6_H / 182.0
+R6_X, R6_Y = 96.0, 259 - 91 * R6_SY
+_Y6 = lambda y: 259 + (y - 259) * R6_SY
+
+
+def _r6(s):
+    """Recale les couples « x,y » de ref6 (coordonnées d'origine, avant étirement) dans le dessin final."""
+    import re as _re
+    return _re.sub(r"(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)", lambda m: f"{float(m.group(1)):g},{_Y6(float(m.group(2))):.1f}", s)
+
+
+R6_OUT = _r6("96,300 120,236 170,200 236,186 262,168 330,178 384,206 420,250 414,300 380,334 300,350 214,346 150,336")
+# facettes (points ref6) et dégradés (haut clair → bas orange brûlé)
+R6_FACETS = [("170,200 236,186 262,168 330,178 300,232 206,242", "#FFE27A", "#FFC21A", (0, 0, 1, 1)),
+             ("330,178 384,206 420,250 360,258 300,232", "#FFD84D", "#F59E0B", (0, 0, 1, 1)),
+             ("96,300 120,236 170,200 206,242 160,292", "#FFC21A", "#F59E0B", (0, 0, 1, 1)),
+             ("206,242 300,232 360,258 332,302 238,302", "#FFE58A", "#FFB300", (0, 0, .6, 1)),
+             ("360,258 420,250 414,300 380,334 332,302", "#F59E0B", "#E07B00", (0, 0, 1, 1)),
+             ("160,292 206,242 238,302 214,346 150,336 96,300", "#F7A600", "#E07B00", (1, 0, 0, 1)),
+             ("238,302 332,302 380,334 300,350 214,346", "#E8890A", "#C96A00", (0, 0, 0, 1))]
+# reflets (30.11 : plus francs que ref6 : plus blancs et plus opaques)
+R6_GLOSS = [("M224,208 C238,205 250,198 262,190 C282,180 300,182 318,186 L312,198 C292,196 278,198 262,206 C252,213 242,218 228,221Z", "#FFFBE6", .95),
+            ("M338,196 C356,206 372,222 392,240 L380,246 C364,230 350,218 332,210Z", "#FFFBE6", .85),
+            ("M222,262 C250,256 286,258 320,266 C300,278 262,280 230,276Z", "#FFF4BF", .7),
+            ("M118,262 C128,246 140,236 156,224 L162,232 C148,244 138,254 130,270Z", "#FFFBE6", .85)]
+# étincelles en étoile posées sur les arêtes (x, y ref6, rayon long)
+R6_SPARKS = [(262, 170, 30), (368, 232, 22), (206, 330, 18)]
+
+
+def r6_spiral(n=12):
+    """Spirale d'or du rectangle de la pépite, tournée d'un demi-tour (œil en haut à gauche, dans le reflet) : arcs séparés
+    [(k, « M … A … »)] et carrés [(x, y, côté)] dans le cadre 512."""
+    d, sq = spiral(R6_X, R6_Y, R6_W, n=n)
+    cx, cy = 2 * R6_X + R6_W, 2 * R6_Y + R6_H  # demi-tour autour du centre : (x, y) → (cx − x, cy − y), sens de parcours conservé
+    import re as _re
+    rot = lambda s: _re.sub(r"(-?\d+\.\d+) (-?\d+\.\d+)$", lambda m: f"{cx - float(m.group(1)):.2f} {cy - float(m.group(2)):.2f}", s)
+    arcs = []
+    for k, a in enumerate(spiral_arcs(d)):
+        mv, ar = a.split(" A")
+        x, y = map(float, mv[1:].split())
+        arcs.append((k, f"M{cx - x:.2f} {cy - y:.2f} A{rot(ar)}"))
+    return arcs, [(cx - x - s, cy - y - s, s) for x, y, s in sq]
+
+
+R6_ARCS, R6_SQ = r6_spiral()
+
+
+def _star(x, y, r):
+    """Étincelle en étoile (starburst) : 6 rayons longs, 6 courts, point central ; 2 tracés."""
+    L = " ".join(f"M{x} {y}l{r * math.cos(a * math.pi / 3):.1f} {r * math.sin(a * math.pi / 3):.1f}" for a in range(6))
+    S = " ".join(f"M{x} {y}l{r * .55 * math.cos((a + .5) * math.pi / 3):.1f} {r * .55 * math.sin((a + .5) * math.pi / 3):.1f}" for a in range(6))
+    return (f'<path d="{L}" stroke-width="2.2"/><path d="{S}" stroke-width="1.4"/><circle cx="{x}" cy="{y}" r="{r * .16:.1f}" stroke="none"/>')
+
+
+def nugget_r6(pre="pg6", spiral_=True, sparks=True, shadow=True, gloss=True, edge=True):
+    """Pépite R6 détaillée (cadre 512) ; ids préfixés (pre) pour pouvoir en mettre deux dans une page."""
+    gr = "".join(f'<linearGradient id="{pre}{i}" x1="{v[0]}" y1="{v[1]}" x2="{v[2]}" y2="{v[3]}"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+                 for i, (_, a, b, v) in enumerate(R6_FACETS))
+    s = f'<defs>{gr}<clipPath id="{pre}c"><polygon points="{R6_OUT}"/></clipPath></defs>'
+    if shadow:
+        s += '<ellipse cx="262" cy="382" rx="150" ry="15" fill="#000" opacity=".11"/>'
+    s += f'<g clip-path="url(#{pre}c)">' + "".join(f'<polygon points="{_r6(p)}" fill="url(#{pre}{i})"/>' for i, (p, *_) in enumerate(R6_FACETS))
+    if gloss:
+        s += "".join(f'<path d="{_r6(d)}" fill="{c}" opacity="{o}"/>' for d, c, o in R6_GLOSS)
+    if spiral_:  # la fin de la spirale d'or (4e carré et suivants) ; le 4e arc, plus pâle, est coupé au contour
+        op = {3: .5, 4: .75, 5: .9, 6: .95, 7: .9, 8: .75, 9: .6, 10: .45}
+        s += "".join(f'<path d="{a}" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="{op[k]}"/>' for k, a in R6_ARCS if k in op)
+    s += "</g>"
+    if edge:
+        s += f'<polygon points="{R6_OUT}" fill="none" stroke="#C96A00" stroke-width="1.5" stroke-linejoin="round" opacity=".6"/>'
+    if sparks:
+        s += '<g data-spk="" fill="#fff" stroke="#fff" stroke-linecap="round" opacity=".95">' + "".join(_star(x, round(_Y6(y), 1), r) for x, y, r in R6_SPARKS) + "</g>"
+    return s
+
+
+def nugget_r6_simple(ic=False):
+    """Version simplifiée pour 16–32 px (favicon, mini-pépite NUG_IC) : 4 facettes en aplats, sans id ni dégradé (répétable
+    dans une page), un reflet, contour brun plus épais (lisible sur fond blanc comme sur fond sombre), sans étincelles."""
+    F = [("96,300 120,236 170,200 236,186 262,168 330,178 300,232 206,242 160,292", "#FFC82E"),  # haut + gauche
+         ("330,178 384,206 420,250 360,258 300,232", "#FFB21A"),
+         ("206,242 300,232 360,258 332,302 238,302", "#FFDB5C"),
+         ("360,258 420,250 414,300 380,334 332,302 238,302 160,292", "#F59E0B"),
+         ("96,300 160,292 238,302 332,302 380,334 300,350 214,346 150,336", "#D97706")]
+    s = "".join(f'<polygon points="{_r6(p)}" fill="{c}"/>' for p, c in F)
+    s += f'<path d="{_r6("M168,222 C206,206 240,206 262,192 C284,180 304,182 320,186 L314,202 C290,198 270,204 256,212 C230,226 200,226 176,238Z")}" fill="#FFF8DC" opacity=".95"/>'
+    s += f'<polygon points="{R6_OUT}" fill="none" stroke="#9A4A00" stroke-width="{14 if ic else 10}" stroke-linejoin="round"/>'
+    return s
+
+
+R6_BG, R6_RING = "#fff4cc", "#F2B705"
+
+
+# 30.11 (retour de l'enseignant : le ² manque) : « ² » tracé (two()) en exposant en haut à droite de la pépite, dans le
+# disque ; la pépite (géométrie φ et spirale intactes) est réduite à 88 % et décalée en bas à gauche pour lui faire place.
+# Trois couleurs proposées : brun (par défaut, le plus lisible sur le crème), or cerné de brun, bleu de l'app.
+R6_SQ_STYLES = {"brun": ("#6B3E00", None), "or": ("#F2B705", "#7A4300"), "bleu": (BLUE, None)}
+R6_SQ_DEFAUT = "bleu"  # 30.11 : choix de l'enseignant (² bleu de l'app)
+
+
+def r6_sq(style=R6_SQ_DEFAUT):
+    c, cerne = R6_SQ_STYLES[style]
+    s = two(332, 84, 135, cerne, w=48) if cerne else ""
+    return s + two(332, 84, 135, c, w=33)
+
+
+def r6_inner(sq=R6_SQ_DEFAUT):
+    """Contenu du disque (cadre 512) : pépite, et ² si sq (None = pépite seule, centrée)."""
+    if not sq:
+        return nugget_r6()
+    return f'<g transform="translate(236 284) scale(.88) translate(-258 -262)">{nugget_r6()}</g>' + r6_sq(sq)
+
+
+def r6_icon(bg="disc", sq=R6_SQ_DEFAUT):
+    """Icône 512 : « disc » = disque crème cerclé d'or sur fond transparent (ref6, comme l'écran d'ouverture) ;
+    « mask » = fond crème plein, cercle d'or et dessin dans la zone sûre (cercle de rayon 204,8) ; « bleu » = carré arrondi bleu (ref6_bleu)."""
+    inner = r6_inner(sq)
+    if bg == "bleu":
+        return svg(f'<rect width="512" height="512" rx="110" fill="{BLUE}"/>' + inner, bg=False)
+    disc = f'<circle cx="256" cy="256" r="240" fill="{R6_BG}" stroke="{R6_RING}" stroke-width="14.4"/>'
+    if bg == "mask":  # tout le disque réduit à 196/240 : cercle de rayon 196 (bord extérieur 202 < 204,8)
+        return svg(f'<rect width="512" height="512" fill="{R6_BG}"/><g transform="translate(256 256) scale(.8167) translate(-256 -256)">{disc}{inner}</g>', bg=False)
+    return svg(disc + inner, bg=False)
+
+
+def r6_explain():
+    """Planche : rectangle d'or, carrés et spirale complète (vérification visuelle de φ)."""
+    sq = "".join(f'<rect x="{a:.2f}" y="{b:.2f}" width="{c:.2f}" height="{c:.2f}" fill="none" stroke="#1d2b4f" stroke-width="1.2" stroke-dasharray="4 3" opacity=".7"/>' for a, b, c in R6_SQ[:7])
+    full = "".join(f'<path d="{a}" fill="none" stroke="#2457d6" stroke-width="2.4"/>' for _, a in R6_ARCS)
+    return (nugget_r6(pre="pgx") + f'<rect x="{R6_X}" y="{R6_Y:.3f}" width="{R6_W}" height="{R6_H:.3f}" fill="none" stroke="#2457d6" stroke-width="2.5" stroke-dasharray="9 7"/>' + sq + full)
+
+
+def r6_fav_sq():
+    """Essai de favicon avec ² (16–32 px) : pépite simplifiée en bas à gauche, ² brun épais en haut à droite."""
+    return (f'<g transform="translate(222 300) scale(1.2) translate(-258 -262)">{nugget_r6_simple()}</g>' + two(352, 40, 190, "#6B3E00", w=56))
+
+
+def main_r6():
+    pwa = ROOT / "src/pwa"
+    big, fav = r6_icon("disc"), svg(nugget_r6_simple(), bg=False).replace('viewBox="0 0 512 512"', 'viewBox="88 89 340 340"')
+    (HERE / "logo_R6.svg").write_text(big + "\n")
+    (HERE / "logo_R6_maskable.svg").write_text(r6_icon("mask") + "\n")
+    (HERE / "logo_R6_bleu.svg").write_text(r6_icon("bleu") + "\n")
+    for k in R6_SQ_STYLES:  # propositions de placement du ² (planche)
+        (HERE / f"logo_R6_sq_{k}.svg").write_text(r6_icon("disc", k) + "\n")
+        (HERE / f"logo_R6_sq_{k}_maskable.svg").write_text(r6_icon("mask", k) + "\n")
+    (HERE / "logo_R6_sans_sq.svg").write_text(r6_icon("disc", None) + "\n")
+    (HERE / "logo_R6_favicon_sq.svg").write_text(svg(r6_fav_sq(), bg=False) + "\n")
+    (HERE / "logo_R6_favicon.svg").write_text(fav + "\n")
+    (HERE / "logo_R6_phi.svg").write_text(svg(r6_explain(), bg=False) + "\n")
+    render(big, [(512, pwa / "icon-512.png"), (192, pwa / "icon-192.png")], "any")
+    render(r6_icon("mask"), [(512, pwa / "icon-maskable-512.png"), (192, pwa / "icon-maskable-192.png"), (180, pwa / "apple-touch-icon.png")], "mask")
+    render(fav.replace('viewBox="88 89 340 340"', 'viewBox="88 89 340 340"'), [(32, pwa / "favicon-32.png")], "fav")
+    (pwa / "favicon.svg").write_text(fav + "\n")
+    head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">'
+    # en-tête : pépite seule, sans étincelles fines ni spirale (illisibles à 34 px), cadrée sur la pépite (rapport 1,52)
+    mark = svg(nugget_r6(pre="pgm", spiral_=False, sparks=False, shadow=False), bg=False).replace(
+        head, '<svg class="logo-mark logo-nug" viewBox="92 150 332 218" aria-hidden="true" focusable="false">')
+    nug = svg(nugget_r6(pre="pgn"), bg=False).replace(head, '<svg viewBox="0 0 512 512">')
+    ic = svg(nugget_r6_simple(ic=True), bg=False).replace(head, '<svg class="nug-ic" viewBox="86 150 344 218" aria-hidden="true" focusable="false">')
+    phi = '{ x: %s, y: %.3f, w: %s, h: %.3f, ou: "pepite" }' % (R6_X, R6_Y, R6_W, R6_H)
+    import re
+    cur = ROOT / "src/curriculum.js"
+    t = cur.read_text()
+    t = re.sub(r"^/\* Logo \(27\.11\).*$", "/* Logo (27.11) : icône en miniature dans l'en-tête (LOGO_MARK) et pépite seule (LOGO_NUGGET), SVG en ligne, décoratifs. Lignes générées par tools/logo/gen_logos.py (variante R6, 30.11 : référence ref6 validée par l'enseignant). */", t, count=1, flags=re.M)
+    for k, v in (("LOGO_MARK", mark), ("LOGO_NUGGET", nug), ("NUG_IC", ic)):
+        t, n = re.subn(r"^const " + k + r" = '.*';$", lambda m: "const " + k + " = '" + v + "';", t, count=1, flags=re.M)
+        assert n == 1, k + " introuvable dans src/curriculum.js"
+    t, n = re.subn(r"^const LOGO_PHI = .*;$", lambda m: "const LOGO_PHI = " + phi + ";", t, count=1, flags=re.M)
+    assert n == 1
+    cur.write_text(t)
+    print("ok logos R6 ; LOGO_MARK %d, LOGO_NUGGET %d, NUG_IC %d caractères" % (len(mark), len(nug), len(ic)))
+
+
 SIL_DEFAUT = "A3"
 G_DEFAUT = "G1"
 
 
 def main():
     choice = (sys.argv[1] if len(sys.argv) > 1 else "A").upper()
+    if choice == "R6":  # 30.11 : référence ref6 validée (voir plus haut) ; ne régénère pas l'ancienne planche
+        return main_r6()
     for k, (name, c, _) in VARIANTS.items():
         (HERE / f"{name}.svg").write_text(icon_any(c) + "\n")
         (HERE / f"{name}_maskable.svg").write_text(icon_mask(c) + "\n")
