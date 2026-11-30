@@ -1263,6 +1263,7 @@ const LSU = ["Insuffisante", "Fragile", "Satisfaisante", "Très bonne"];
 const lsuK = (n) => (n < 3 ? 0 : n < 4 ? 1 : n < 5.5 ? 2 : 3);
 const noteCls = (n) => (n === null ? "none" : isFR() ? ["low", "frag", "ok", "good"][lsuK(n)] : n >= 5 ? "good" : n >= 4 ? "ok" : "low");
 /* 30.11 (enseignant) : sous un 5, la règle du 6 en clair (pas pour la France : niveaux LSU) */
+/* 30.11 soir (décision de l'enseignant) : plus de mention « MSN 3x » sous les compétences (r.per n'est plus affiché) */
 const sixHint = (n) => (n === 5 && !isFR() && typeof SIX_TXT !== "undefined" ? `<small class="rper muted">${SIX_TXT}</small>` : "");
 const noteTxt = (n) => (n === null ? (isFR() ? "pas encore" : "pas testé") : isFR() ? LSU[lsuK(n)] : String(n).replace(".", ","));
 const avgTxt = (a) => (a === null ? "" : isFR() ? " · maîtrise " + LSU[lsuK(a)].toLowerCase() : " · moyenne " + String(Math.round(a * 10) / 10).replace(".", ","));
@@ -1328,7 +1329,7 @@ function screenCompsRef() {
   const line = (r) => {
     /* 30.11 (CO, référentiel cycle) : champ du PER en petit sous l'intitulé */
     const n0 = Referentiel.hasQuestions(r) ? Referentiel.note(state, r) : null;
-    const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}${sixHint(n0)}</span>`;
+    const lab = `<span title="${r.code}">${esc(r.label)}${sixHint(n0)}</span>`;
     if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp">${lab}<span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
     const n = Referentiel.note(state, r), t = Referentiel.plan(p, r).length;
     return `<div class="comp rcomp">${lab}<span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;

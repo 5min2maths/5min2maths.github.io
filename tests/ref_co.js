@@ -49,7 +49,7 @@
     ok(top.length === 84, "10e : 84 lignes de l'année à l'écran (" + top.length + ")");
     const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => THEMES.includes(x));
     ok(JSON.stringify(h3) === JSON.stringify(THEMES), "10e : groupement par grand thème, ordre NO, GM, FA, ES (" + h3.join(", ") + ")");
-    ok(!!app.querySelector(".rcomp .rper") && /MSN 3\d/.test(app.querySelector(".rcomp .rper").textContent), "10e : champ du PER en petit");
+    ok(!/MSN 3\d/.test(app.textContent), "10e : aucune mention « MSN 3x » à l'écran (30.11 soir, décision de l'enseignant)");
     ok(!!app.querySelector('.rcomp [title="' + r1.code + '"]') && t.includes(r1.label) && !t.includes(r1.code), "10e : intitulé affiché, code seulement en title (" + r1.code + ")");
     ok(!/\b\d{1,2}[A-Z]{2}\d\.\d{2}\b/.test(t), "10e : aucun code visible");
     ok(/grand thème/.test(t) && /note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "10e : intro PER, notes 1–6");
