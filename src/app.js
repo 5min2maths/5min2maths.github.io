@@ -3616,8 +3616,8 @@ function showSplash() {
   const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
   /* 28.11 (enseignant : « une animation plutôt qu'une image fixe ») : cercle qui se trace, pépite qui rebondit, reflet,
      étincelles, puis « Pépite » et le « ² » en dernier, slogan en fondu (style.css, .splash ; image fixe si mouvement réduit). */
-  const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
-  d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="86 128 344 270"') /* 30.11 : pépite R6 (324 × 200,2 + étincelles et ombre) */}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
+  const nm = APP_NAME.endsWith("²") ? '<span class="splash-txt-or">' + APP_NAME.slice(0, -1) + '</span><span class="splash-sq">²</span>' : APP_NAME; /* 30.11 : nom en or, ² en bleu */
+  d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="86 128 344 270"') /* 30.11 : pépite R6 (324 × 200,2 + étincelles et ombre) */}<i class="splash-glint"></i></div>${typeof LOGO_SQ2 === "string" ? LOGO_SQ2 : "" /* 30.11 : ² bleu de l'icône, dès le départ (continuité avec l'écran de lancement d'Android) */}<b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
   document.body.appendChild(d);
   /* 29.11 : le <head> (build.py, pwa_head) masquait la page sur fond uni jusqu'ici : l'animation couvre maintenant l'écran. */
   document.documentElement.classList.remove("pre-splash");

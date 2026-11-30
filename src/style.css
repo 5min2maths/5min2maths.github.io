@@ -1087,12 +1087,17 @@ html.ecran-ordi { scrollbar-gutter: stable; }
 .splash-circle circle { fill: none; stroke: #F2B705; stroke-width: 4.5; stroke-linecap: butt; stroke-dasharray: 0 600; animation: spDraw 1.1s ease-in-out .3s forwards; /* 29.11 (commentaire de l'auteur : « passe beaucoup trop vite ») : tout ×1,7 environ, 3 s d'animation puis 1 s de lecture */ }
 .splash-nug { position: relative; width: 126px; height: 99px; overflow: hidden; } /* 30.11 : pépite R6, cadre 344 × 270 */
 .splash-nug svg { width: 126px; height: 99px; display: block; }
+/* 30.11 : comme sur l'icône (tools/logo/gen_logos.py, r6_inner) : pépite réduite à 88 % et décalée (centre 236 ; 284 au lieu
+   de 258 ; 262 dans le cadre 512 = disque de 172 px, soit −7 px ; +7 px), ² bleu en haut à droite par-dessus (LOGO_SQ2). */
+.splash-nug { transform: translate(-7px, 7px) scale(.88); }
+.splash-sq2 { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .splash-glint { position: absolute; top: -20%; bottom: -20%; width: 30%; left: -40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .9), transparent); transform: skewX(-15deg); mix-blend-mode: soft-light; animation: spGlint .9s ease-in-out 1.35s both; }
 .spk { position: absolute; color: #E0A100; font-size: 20px; opacity: 0; animation: spSpark .7s ease-out both; }
 .spk.s1 { top: 8px; right: 14px; animation-delay: 1.6s; } .spk.s2 { bottom: 16px; left: 10px; font-size: 14px; animation-delay: 1.8s; } .spk.s3 { top: 34px; left: 4px; font-size: 12px; animation-delay: 2s; }
 .splash-txt { position: absolute; left: 0; right: 0; top: calc(50% + 100px) /* remplacé par showSplash (29.11) */; display: grid; justify-items: center; gap: 8px; padding: 0 16px; text-align: center; }
-.splash-name { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #1d2b4f; animation: spUp .6s ease-out 1.95s both; }
-.splash-sq { display: inline-block; color: #E0A100; animation: spSq .6s cubic-bezier(.3, 1.8, .5, 1) 2.45s both; }
+.splash-name { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: #B86A00; /* 30.11 : « Pépite » en or comme la pépite (dégradé ci-dessous ; or foncé si le navigateur ne le gère pas), ² en bleu : écho à l'icône */ animation: spUp .6s ease-out 1.95s both; }
+.splash-name .splash-txt-or { background: linear-gradient(180deg, #F59E0B 0%, #D98200 55%, #A85F00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.splash-sq { display: inline-block; color: #2457d6; /* 30.11 : bleu, comme le ² de l'icône (était or) */ animation: spSq .6s cubic-bezier(.3, 1.8, .5, 1) 2.45s both; }
 .splash-tag { color: #5b6687; font-size: 1.05rem; animation: spFade .7s ease-out 2.85s both; }
 @keyframes spDraw { from { stroke-dasharray: 0 600; } to { stroke-dasharray: 520 600; } }
 @keyframes spFade { from { opacity: 0; } to { opacity: 1; } }
@@ -1100,7 +1105,7 @@ html.ecran-ordi { scrollbar-gutter: stable; }
 @keyframes spSpark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 60% { opacity: 1; transform: scale(1.25) rotate(25deg); } 100% { opacity: .9; transform: scale(1) rotate(0); } }
 @keyframes spUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes spSq { from { opacity: 0; transform: translateY(-14px) scale(.3); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .splash *, .splash ::before { animation: none !important; opacity: 1 !important; } .splash-circle circle { stroke-dasharray: none; } .splash-glint { display: none; } .splash-ring { transform: translateY(var(--sp-y, 0px)) scale(var(--sp-s, 1)); } }
+@media (prefers-reduced-motion: reduce) { .splash *, .splash ::before { animation: none !important; } .splash-name, .splash-sq, .splash-tag, .spk { opacity: 1 !important; } /* 30.11 : opacité forcée seulement sur les éléments qui apparaissent en fondu (avant : sur tout, l'ombre de la pépite devenait une ellipse noire) */ .splash-circle circle { stroke-dasharray: none; } .splash-glint { display: none; } .splash-ring { transform: translateY(var(--sp-y, 0px)) scale(var(--sp-s, 1)); } }
 
 .niv-elo { margin: 0; font-size: 1.05rem; font-weight: 700; } .niv-elo .mark { padding: 0 6px; font-size: 1.15rem; } /* 28.11 : Mathélo bien visible dans Mon niveau */
 

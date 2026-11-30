@@ -590,7 +590,12 @@ def main_r6():
     cur = ROOT / "src/curriculum.js"
     t = cur.read_text()
     t = re.sub(r"^/\* Logo \(27\.11\).*$", "/* Logo (27.11) : icône en miniature dans l'en-tête (LOGO_MARK) et pépite seule (LOGO_NUGGET), SVG en ligne, décoratifs. Lignes générées par tools/logo/gen_logos.py (variante R6, 30.11 : référence ref6 validée par l'enseignant). */", t, count=1, flags=re.M)
-    for k, v in (("LOGO_MARK", mark), ("LOGO_NUGGET", nug), ("NUG_IC", ic)):
+    # 30.11 (enseignant : continuité avec l'écran de lancement d'Android, qui montre l'icône avec le ²) : le ² seul, cadre 512
+    # de l'icône, posé par-dessus la pépite dans l'écran d'ouverture (showSplash).
+    sq2 = '<svg class="splash-sq2" viewBox="0 0 512 512" aria-hidden="true" focusable="false">' + r6_sq() + '</svg>'
+    if "const LOGO_SQ2 = " not in t:
+        t = re.sub(r"^(const LOGO_NUGGET = '.*';)$", lambda m: m.group(1) + "\nconst LOGO_SQ2 = '';", t, count=1, flags=re.M)
+    for k, v in (("LOGO_MARK", mark), ("LOGO_NUGGET", nug), ("NUG_IC", ic), ("LOGO_SQ2", sq2)):
         t, n = re.subn(r"^const " + k + r" = '.*';$", lambda m: "const " + k + " = '" + v + "';", t, count=1, flags=re.M)
         assert n == 1, k + " introuvable dans src/curriculum.js"
     t, n = re.subn(r"^const LOGO_PHI = .*;$", lambda m: "const LOGO_PHI = " + phi + ";", t, count=1, flags=re.M)
