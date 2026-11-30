@@ -54,7 +54,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
-## Fait le 30.11 (master, à publier ce soir)
+## Fait le 30.11 (master, NON PUBLIÉ : publication repoussée par l'enseignant, à lancer avec `tools/publier.sh --complet`, accord explicite requis)
 
 - Commentaires de l'auteur du 29.11 : « Discriminant Δ » ; bonus du problème de la semaine propre à chaque classe (7 → 37
   pépites), bilan « dont +30 » / « déjà gagné » ; automatismes introuvables = bug déjà corrigé (4fcf391) (8c4b411, 561e834).
