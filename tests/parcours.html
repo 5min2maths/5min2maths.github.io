@@ -549,6 +549,25 @@ try {
   /* reladd 3 « regrouper » : au moins deux termes négatifs et deux positifs */
   let rg = 0, rb = 0; for (let s = 1; s <= 200; s++) { const q = Engine.build("reladd", 3, s); if (q.ctx !== "regrouper") continue; rg++; const t = txt(q).replace(/^[^:]*:\s*/, "").trim(), neg = (t.match(/(^|\s)-\s?\d|^-\d/g) || []).length; if (neg < 2 || (t.match(/\+/g) || []).length + (/^\d/.test(t) ? 1 : 0) < 2) rb++; }
   ok(rg >= 10 && !rb, "reladd 3 « regrouper » : positifs et négatifs mêlés (" + rb + " sur " + rg + " sans)");
+  /* 30.11 soir (décisions de l'enseignant sur la 10e) : formes de 11e retirées (distance dans un repère, carré inscrit,
+     x² = 8) ; défis 1/a + 1/b en 11e seulement ; défis du ch. 7 qui font résoudre une équation retirés ; pente par deux
+     points, droite parallèle, racenc 2, puiss 3, monomes 3 plus servis ; arith et premiers gardés ; vitesse moyenne sur
+     deux trajets toujours écartée. */
+  { const P2 = cnt(S10, "pyth", 2, 80), P3 = cnt(S10, "pyth", 3, 80);
+    ok(!P2.repere && !P3.carrecercle && !P3.isorect && Object.keys(P3).length >= 3, "pyth 10e : ni distance dans un repère, ni carré inscrit, ni x² = 8 " + JSON.stringify(P2) + " " + JSON.stringify(P3));
+    const E = cnt(S10, "eqfrac", 4, 40), E11 = cnt(S11, "eqfrac", 4, 60), rb = (c) => (c.robinets || 0) + (c.peintres || 0) + (c.imprimantes || 0);
+    ok(!rb(E) && rb(E11) > 0, "eqfrac défis : robinets / peintres / imprimantes en 11e seulement " + JSON.stringify(E));
+    const eqp = []; for (const id of ["litelab", "reduire", "distrib"]) for (let k = 0; k < 30; k++) { const q = Engine.make(S10, id, 4); if ((q.parts || []).some((x) => /^[a-e]\) (Valeur de|Quel nombre faut-il choisir|Longueur du jardin si)/.test(x.label))) eqp.push(id + ":" + q.ctx); }
+    ok(!eqp.length, "défis du ch. 7 en 10e : aucune partie « résoudre une équation » " + eqp.slice(0, 5).join(" "));
+    const A = Object.assign({}, cnt(S10, "affine", 1), cnt(S10, "affine", 2), cnt(S10, "affine", 3)), A11 = cnt(S11, "affine", 3, 80);
+    ok(!A.pente && !A.expression && !A.parallele, "affine 10e : ni pente par deux points, ni expression par deux points, ni parallèle " + JSON.stringify(A));
+    const R2 = cnt(S10, "racenc", 2, 40), U3 = cnt(S10, "puiss", 3, 40), M3 = cnt(S10, "monomes", 3, 40);
+    ok(!R2["comparer-coef"] && !R2.ranger && !R2.dixieme, "racenc 2 plus servi en 10e " + JSON.stringify(R2));
+    ok(!U3.decomp && !U3.sommeneg && !U3.fracneg && !U3.mix, "puiss 3 plus servi en 10e " + JSON.stringify(U3));
+    ok(!M3.quotient && !M3.racine && !M3.manquant, "monomes 3 plus servi en 10e " + JSON.stringify(M3));
+    ok(cur.has("arith") && cur.has("premiers"), "10e : arith et premiers gardés");
+    let vm = 0; for (let k = 0; k < 60; k++) if (/aller de|aller-retour|, puis [^.]*km\/h/.test(txt(Engine.make(S10, "vitesse", 3)))) vm++;
+    ok(!vm, "vitesse 10e : pas de vitesse moyenne sur deux trajets (" + vm + ")"); }
 } catch (e) { fail.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(0, 3).join(" ")); }
 document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok");
 });
@@ -598,11 +617,11 @@ try {
     const p = Engine.build("litelab", 4, s);
     if (p.ctx === "programme") { const m = /par (\d+)\. Ajoute (\d+)\. Multiplie le résultat par (\d+)\. Retranche (\d+) fois/.exec(txt(p)), f = (x) => +m[3] * (+m[1] * x + +m[2]) - +m[4] * x;
       const want = m && [f(5), f(-4)], r = m && +((/obtenir (-?\d+)/.exec(txt({ q: p.parts[3].label })) || [])[1]);
-      if (!m || p.parts[0].spec.value !== want[0] || p.parts[1].spec.value !== want[1] || !eqE(p.parts[2].spec.expr, m[3] + "*(" + m[1] + "*x+" + m[2] + ")-" + m[4] + "*x") || f(p.parts[3].spec.value) !== r) bad.push(p.code); }
+      if (!m || p.parts[0].spec.value !== want[0] || p.parts[1].spec.value !== want[1] || !eqE(p.parts[2].spec.expr, m[3] + "*(" + m[1] + "*x+" + m[2] + ")-" + m[4] + "*x") || p.parts[3].spec.value !== f(10) || /choisir pour obtenir/.test(p.parts[3].label)) bad.push(p.code); } /* 30.11 soir : d) = résultat pour 10 (plus d'équation en 10e) */
     const q = Engine.build("distrib", 4, s);
     if (q.ctx === "allee") { const m = /et (\d+) m de large\. On l'entoure d'une allée de (\d+) m/.exec(txt(q)), L = m && +m[1], w = m && +m[2], X0 = +((/jardin de (\d+) m/.exec(txt({ q: q.parts[2].label })) || [])[1]), A0 = +((/couvre (\d+) m/.exec(txt({ q: q.parts[3].label })) || [])[1]);
       const al = (x) => (L + 2 * w) * (x + 2 * w) - L * x;
-      if (!m || !eqE(q.parts[0].spec.expr, (L + 2 * w) + "*(x+" + 2 * w + ")") || !eqE(q.parts[1].spec.expr, "(" + (L + 2 * w) + ")*(x+" + 2 * w + ")-" + L + "*x") || q.parts[2].spec.value !== al(X0) || al(q.parts[3].spec.value) !== A0) bad.push(q.code); }
+      if (!m || !eqE(q.parts[0].spec.expr, (L + 2 * w) + "*(x+" + 2 * w + ")") || !eqE(q.parts[1].spec.expr, "(" + (L + 2 * w) + ")*(x+" + 2 * w + ")-" + L + "*x") || q.parts[2].spec.value !== al(X0) || q.parts[3].spec.value !== al(1) - al(0)) bad.push(q.code); } /* 30.11 soir : d) = hausse pour 1 m de plus */
   }
   ok(!bad.length, "recalcul des formes et défis de 10e (150–200 graines) : " + (bad.length ? bad.slice(0, 8).join(" ") : "tout juste"));
   /* textes de la 10e : Développer sans double distributivité */

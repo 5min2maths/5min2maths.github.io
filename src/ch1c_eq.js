@@ -1130,7 +1130,8 @@
     return Qv("Résous : " + M("x(" + L(1, a) + ") = x^2" + sgn(b)) + ".", s, "On développe : " + M("x^2" + sgn(a) + "x = x^2" + sgn(b)) + " ; les " + M("x^2") + " s'éliminent : " + M(L(a, 0) + " = " + b) + ", donc " + M("x = " + s) + ".",
       { ctx: "carres1", guide: [GS("Développe " + M("x(" + L(1, a) + ")") + " : coefficient de " + M("x") + " ?", a, M("x \\cdot x + x \\cdot " + P(a) + " = x^2" + sgn(a) + "x") + "."), GS("Soustrais " + M("x^2") + " des deux côtés, puis divise : " + M("x = \\ ?"), s, M(L(a, 0) + " = " + b) + ", " + M("x = " + s) + ".")],
         traps: [TV(b - a, "On divise par " + M(P(a)) + " : on ne soustrait pas."), TV(-s, "Attention au signe en divisant par " + M(P(a)) + ".")].filter((t) => ok(t, s)) }); };
-  add("eq1", 1, [E[1][1], E[1][2], E[1][3], E[2][1], paren1, cas1, carres1, E[2][3]]);
+  /* 30.11 soir (décision de l'enseignant) : « aucune / tous / x = 0 » (cas1) à partir du niveau 2 seulement */
+  add("eq1", 1, [E[1][1], E[1][2], E[1][3], E[2][1], paren1, carres1, E[2][3]]);
   /* niveau 2 (coefficients et signes) : « − » devant une parenthèse, deux parenthèses, décimaux avec parenthèse, cas
      particuliers après développement, x² qui s'éliminent, erreur de signe */
   const errParen = () => { let a, b, c, d, s, e, wr; do { a = R.int(3, 8); b = R.int(1, 6); c = R.int(1, a + 4); d = R.int(1, 9); s = pk(S0); e = (a - c) * s - a * b - d; wr = (e + a * b - d) / (a - c); } while (a === c || Math.abs(a - c) === 1 || Math.abs(e) > 60 || !isFinite(wr) || Math.abs(wr - s) < 1e-9);
@@ -1139,7 +1140,7 @@
       "Erreur : le « − » devant la parenthèse change le signe de <b>chaque</b> terme : " + M("-(" + L(c, d) + ") = " + L(-c, -d)) + ". Donc " + M(L(a - c, -a * b - d) + " = " + e) + ", " + M(L(a - c, 0) + " = " + (e + a * b + d)) + " et " + M("x = " + s) + ".",
       { ctx: "erreur-paren", guide: [GS("Que devient " + M("-(" + L(c, d) + ")") + " ? Écris le nombre seul.", -d, M("-(" + L(c, d) + ") = " + L(-c, -d)) + "."), GS("Réduis le membre de gauche : quel est son nombre seul ?", -a * b - d, M(-a * b + " - " + d + " = " + (-a * b - d)) + "."), GS(M("x = \\ ?"), s, M(L(a - c, 0) + " = " + (e + a * b + d)) + ", " + M("x = " + s) + ".")],
         traps: [TV(wr, "C'est le résultat de " + w + " : vérifie-le dans l'équation, il ne convient pas.")] }); };
-  add("eq1", 2, [E[2][0], E[2][2], errParen, ...from10("eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]), ...from10("eq1", 3, ["decparen"])]);
+  add("eq1", 2, [E[2][0], E[2][2], errParen, cas1, ...from10("eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]), ...from10("eq1", 3, ["decparen"])]);
   /* niveau 3 (plusieurs étapes) : parenthèses des deux côtés, décimaux, identités remarquables, cas particuliers avec identités */
   const cas3 = () => { const a = R.int(2, 6), all = R.rand() < 0.5;
     if (all) return Qs("Résous : " + M("(x + " + a + ")^2 - " + 2 * a + "x = x^2 + " + a * a) + "." + ASKS, [], "On développe : " + M("x^2 + " + 2 * a + "x + " + a * a + " - " + 2 * a + "x = x^2 + " + a * a) + " : les deux membres sont égaux pour tout " + M("x") + ". Tous les nombres sont solutions.",

@@ -38,7 +38,9 @@ function richPlan(ch, ids, level) {
   /* 26.11 p3 (n° 1) : seulement les notions choisies par l'élève (le « cercle déguisé » sortait pour « Distance et milieu ·
      Équations de droites ») et, pour un profil français, seulement ce qui est au programme de la classe (richOkFR). Il
      manque des exercices riches : exercices ordinaires (Engine) sur les notions choisies, comme le sujet sans banque. */
-  const probe = (arr, kind) => arr.map((f, k) => { R.seed(1); const x = f(); return { k, id: x.id, lv: x.lv, kind, ok: ids.includes(x.id) && richOkFR(f, prof) }; }).filter((x) => x.ok);
+  /* 30.11 soir : un exercice riche hors programme de la classe (HORS_CO : tangente en 11e) n'est pas tiré */
+  const horsR = (x) => !!(prof && Engine.horsCO && Engine.horsCO({ profile: prof }, x.id, x));
+  const probe = (arr, kind) => arr.map((f, k) => { R.seed(1); const x = f(); return { k, id: x.id, lv: x.lv, kind, ok: ids.includes(x.id) && richOkFR(f, prof) && !horsR(x) }; }).filter((x) => x.ok);
   let ex = probe(C.ex, "ex");
   if (ex.filter((x) => lvOk(x.lv)).length >= Math.min(3, ex.length)) ex = ex.filter((x) => lvOk(x.lv));
   R.seed(mockSeed()); // tirage des exercices : un sujet différent à chaque fois

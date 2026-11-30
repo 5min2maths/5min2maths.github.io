@@ -1971,3 +1971,6 @@ function screenEvacomResult() {
   ];
   RICH.prob11 = { ids: ["denombr", "proba"], label: "Probabilités", ex: EXP11, raison: RAISON11, minutes: 45, grades: [11] }; /* 30.11 : propre à la 11e (RICH.proba11 reste servi en 1re, MP, France) */
 })();
+/* 30.11 soir (décision de l'enseignant) : la ligne « isométries » (9ES5.01, reprise de 9e–10e) n'est plus au Jour J de 11e
+   (chapitre Transformations) ; isom n'y a pas non plus de ligne propre. Lu par src/qcm.js (jjHors). */
+(globalThis.JJ_HORS = globalThis.JJ_HORS || {})[11] = { codes: ["9ES5.01"], ids: ["isom"] };

@@ -150,10 +150,9 @@ const HORS_CO = {
   /* 10e : simple distributivité seulement (double distributivité, identités : 11e), pas de fractions algébriques ni de
      formules à transformer, pas d'inéquations, pas de cône (11e), aires × k² et volumes × k³ en 11e, vitesse moyenne sur deux trajets en 11e. */
   10: {
-    distrib: ["double", "double1", "double2", "degre3", "difference", /on retire un carré/],
-    reduire: ["fractions-binomes"],
+    distrib: ["double", "double1", "double2", "degre3", "difference", /on retire un carré/, (q) => DEF_EQ10(q)],
     eq1: ["identites", "carres-elimines", "lit-a", "lit-b", "lit-c", "lit-d", "lit-e"],
-    affine: ["f-sup-g-droites"],
+    affine: ["f-sup-g-droites", "pente", "expression", "parallele"], /* 30.11 soir : pente par deux points, droite parallèle : plus en 10e */
     pythfig: ["conehaut", "conegen"],
     echelle: [/\baires?\b|volume|cube|m³|dm³/],
     vitesse: [/aller de|aller-retour|, puis [^.]*km\/h/], /* vitesse moyenne sur deux trajets : 11e (10e = sensibilisation) */
@@ -163,9 +162,23 @@ const HORS_CO = {
     valnum: ["aire", "perim", "trapeze"],
     /* 28.11 (nickel 10e, ch. 7, tools/archive/contenu_nickel10_ch7_28-11.md) : « le nombre entier qui suit n » (n + 1) est
        trivial en 10e ; aire du trapèze avec des entiers positifs (valnum 2) = formule de 9e, remplacée par des formes avec relatifs. */
-    litelab: [/nombre entier qui suit/],
+    litelab: [/nombre entier qui suit/, (q) => DEF_EQ10(q)],
+    /* 30.11 soir (décisions de l'enseignant sur la 10e) : formes de 11e retirées de la 10e (distance dans un repère, carré
+       inscrit dans un cercle, triangle rectangle isocèle « x² = 8 ») ; défis « robinets, peintres, imprimantes » (1/a + 1/b) en
+       11e seulement ; défis du ch. 7 qui font résoudre une équation (« x pour un périmètre de 38 cm ») avant le ch. 9 ; pente
+       par deux points et droite parallèle (affine), racenc niveau 2, puiss niveau 3, monomes niveau 3 (« LS » au plan, pas de
+       section dans l'app) : plus servis en 10e. */
+    pyth: ["repere", "carrecercle", "isorect"],
+    eqfrac: ["robinets", "peintres", "imprimantes"],
+    reduire: ["fractions-binomes", (q) => DEF_EQ10(q)],
+    racenc: [(q) => q.d === 2],
+    puiss: [(q) => q.d === 3],
+    monomes: [(q) => q.d === 3],
   },
 };
+/* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre
+   faut-il choisir… », « Longueur du jardin si l'allée couvre… ») : en 10e, les équations viennent au chapitre 9. */
+function DEF_EQ10(q) { return q.d === 4 && (q.parts || []).some((p) => /^[a-e]\) (Valeur de|Quel nombre faut-il choisir|Longueur du jardin si)/.test(String(p.label || ""))); }
 /* 28.11 (nickel 10e, ch. 7 Calcul littéral ; règle « leçons progressives » du 15.11 : n'afficher que ce qui est au programme
    et présenté) : textes d'une notion propres à une classe du CO (exemple du catalogue, indice, rappel de cours). En 10e,
    « Développer » = simple distributivité (plan de cheminement 10e : « pas de double distributivité ») ; le texte général

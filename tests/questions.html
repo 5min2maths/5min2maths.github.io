@@ -124,6 +124,17 @@ for(const N of NOTIONS){ for(const lv of [1,2,3,4]){ for(let k=1;k<=25;k++){ let
 }}}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+n+" questions avec figure ; "+out.length+" formes avec un nombre de la figure absent de l'énoncé\n"+out.join("\n")+"</pre>");
 });
+/* ======== figs_travail_eleve (30.11 soir, décision de l'enseignant) ========
+   Pas de figure là où elle ferait le travail de l'élève : mise en équation (défis eq2 et idrem, niveau 4), « le triangle
+   est-il rectangle ? » (pythrec niveaux 1–2 : un dessin trancherait), paraboles qui donneraient sommet ou intersections
+   (f2trois, interpar, f2formes). Toutes classes (build sans profil, 11e, 1re Collège). */
+Lot.section("figs_travail_eleve", { html: `<pre id="out">en cours</pre>` }, function () {
+const bad = [], L = [["eq2", [4]], ["idrem", [4]], ["pythrec", [1, 2]], ["f2trois", [1, 2, 3, 4]], ["interpar", [1, 2, 3, 4]], ["f2formes", [1, 2, 3, 4]]]; let n = 0;
+for (const g of [11, 12]) { state = Engine.newState({ system: "CH", grade: g, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+  for (const [id, ds] of L) for (const d of ds) for (let s = 1; s <= 120; s++) { let q; try { q = Engine.build(id, d, s); } catch (e) { continue; } n++;
+    if (q && (q.fig || (q.parts || []).some((p) => p.fig))) { bad.push(g + "e " + q.code + " (" + q.ctx + ")"); break; } } }
+document.getElementById("out").textContent = (bad.length ? "ÉCHEC figure qui fait le travail de l'élève : " + bad.slice(0, 10).join(", ") : "ok " + n + " questions sans figure (mise en équation, réciproque, paraboles)");
+});
 /* ======== figs_noms (ancienne page tests/figs_noms.html) ======== */
 Lot.section("figs_noms", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
 const out=[], seen={};

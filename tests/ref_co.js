@@ -122,13 +122,24 @@
         const F = ftState(true), have = new Set(F.rows.map((r) => r.cid));
         /* 30.11 (intitulés du référentiel au Jour J) : chaque compétence du référentiel touchée par le chapitre a sa ligne ;
            une notion sans compétence garde ses lignes (techniques / savoir-faire). */
-        const per = jjPer(ids);
-        for (const L of per) for (const r of L) if (!have.has(r.cid) && !DROP_OK.includes(r.cid)) miss.push(th + " " + r.cid);
+        const per = jjPer(ids), all = per.flat();
+        /* 30.11 soir : test complet ≈ 15 min, FT_MAX (24) questions au plus ; chaque compétence du référentiel d'abord */
+        ok(F.rows.length <= FT_MAX, th + " : " + F.rows.length + " questions au test complet (24 au plus)");
+        const nRef = all.filter((r) => r.pairs).length; /* plus de 24 compétences (chapitre 1 : reprises de 9e–10e) : celles de 11e d'abord */
+        for (const r of all) if (!have.has(r.cid) && !DROP_OK.includes(r.cid) && (r.pairs ? nRef <= FT_MAX || /^ref:11/.test(r.cid) : all.length <= FT_MAX)) miss.push(th + " " + r.cid);
         ok(F.rows.every((r) => /^ref:/.test(r.cid)) || F.rows.some((r) => /^ref:/.test(r.cid)), th + " : lignes du référentiel au test complet");
         for (const r of F.rows) if (!jjBuild(r, [2, 3, 1])) miss.push(th + " " + r.cid + " (aucune question)");
         out.push(th.slice(3) + " " + F.rows.length);
       }
       ok(!miss.length, "Jour J 11e : compétences absentes du test complet : " + miss.slice(0, 12).join(", "));
+      /* 30.11 soir : plusieurs chapitres à la fois (Calcul littéral, Équations, Angles) : 24 questions au plus, chaque compétence
+         du plan d'études d'abord (si elles tiennent), puis les niveaux ; ordre du cours conservé. */
+      { const ids3 = cat.filter((c) => /^CO\.11C0[567]$/.test(c.theme)).map((c) => c.id); state.prep = { ids: ids3, date: addDays(day(), 6) }; state.fullTest = null;
+        const all3 = atAll(ids3), F3 = ftState(true), ref3 = all3.filter((r) => r.pairs), h3 = new Set(F3.rows.map((r) => r.cid));
+        ok(all3.length > FT_MAX && F3.rows.length === FT_MAX, "test complet de 3 chapitres : " + F3.rows.length + " questions sur " + all3.length + " lignes (24 au plus)");
+        ok(ref3.slice(0, FT_MAX).every((r) => h3.has(r.cid)), "test complet : compétences du plan d'études d'abord");
+        const ord = F3.rows.map((r) => ids3.indexOf(r.id)); ok(ord.every((v, i) => !i || v >= ord[i - 1]), "test complet : ordre du cours conservé");
+        state.prep = null; state.fullTest = null; }
       const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);
       /* 30.11 : compétences du chapitre « 5. Calcul littéral » de 11e (référentiel cycle) rattachées à des notions */
       for (const code of REF_CO.c.filter((c) => c[5] === 11 && /^11FA2\./.test(c[0]) && (q[c[0]] || []).length) /* chapitre 5 Calcul littéral du référentiel */.map((c) => c[0]))
@@ -140,6 +151,15 @@
       for (const d of [1, 2, 3]) { const T = TECH.factor, hit = new Set();
         for (let s = 1; s <= 120; s++) { const qq = Engine.build("factor", d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, "factor " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
         ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
+      /* 30.11 soir (décisions de l'enseignant) : trinôme x² + sx + p à partir du niveau 2 seulement (factor) ; « aucune / tous /
+         x = 0 » à partir du niveau 2 en 11e (eq1) ; demoalg : « Prouver » en 11e, statut « vu » en 1re Collège. */
+      { const at = (id, d, re) => { let n = 0; for (let s = 1; s <= 300; s++) if (re.test(Engine.build(id, d, s).ctx || "")) n++; return n; };
+        ok(!at("factor", 1, /^trinome-pos$/), "factor 1 : trinôme servi au niveau 1 (" + at("factor", 1, /^trinome-pos$/) + " sur 300)");
+        ok(at("factor", 2, /^trinome-pos$/) > 0, "factor 2 : trinôme à petits nombres positifs absent du niveau 2");
+        ok(!at("eq1", 1, /^cas-(zero|aucune|tous)$/), "eq1 11e niveau 1 : « aucune / tous / x = 0 » servi (" + at("eq1", 1, /^cas-(zero|aucune|tous)$/) + " sur 300)");
+        ok(at("eq1", 2, /^cas-(zero|aucune|tous)$/) > 0, "eq1 11e niveau 2 : « aucune / tous / x = 0 » absent");
+        const c11 = Engine.catalog(state.profile).find((c) => c.id === "demoalg"); ok(c11 && c11.label === "Prouver", "demoalg 11e : libellé « Prouver » (" + (c11 && c11.label) + ")");
+        const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); ok(state.notions.demoalg && state.notions.demoalg.status === "vu", "demoalg 1re Collège : statut « vu » (" + (state.notions.demoalg || {}).status + ")"); state = st0; }
       /* 29.11 (mission « Équations 1 de 11e prêt pour le test ») : « 6. Équations » en sous-groupes
          Équations 1 / 2 (= le chapitre, ordre du cours) ; 33-EQ1, 33-EQ4, 33-EQ7 dans Équations 1 ; chaque niveau de eq1, eqfrac,
          formule, probeq ne tire que des formes de 11e et mélange au moins 3 techniques (TECH de 11e). */
@@ -206,9 +226,13 @@
       fresh(P(11)); const q = REF_CO.q, A7 = ["11ES2.01", "11ES2.02", "11ES2.03", "11ES2.04", "11ES2.05", "11ES2.06"];
       const ch7 = Engine.catalog(state.profile).filter((c) => c.current && c.theme === "CO.11C07").map((c) => c.id);
       ok(ch7.includes("angles") && ch7.includes("cercthales"), "Angles 11e : notions du chapitre 7 (" + ch7.join(" ") + ")");
-      for (const code of A7) ok((q[code] || []).some((s) => ch7.includes(s.split("@")[0])) && REF_CO.f[code], "Angles 11e : " + code + " sans notion ou sans formes");
+      /* 30.11 soir (décision de l'enseignant) : 11ES2.04 (tangente) reste au référentiel, sans question en 11e */
+      const A7q = A7.filter((c) => c !== "11ES2.04");
+      for (const code of A7q) ok((q[code] || []).some((s) => ch7.includes(s.split("@")[0])) && REF_CO.f[code], "Angles 11e : " + code + " sans notion ou sans formes");
+      ok(!(q["11ES2.04"] || []).length, "Angles 11e : 11ES2.04 (tangente) encore rattachée à des questions");
       const rows = jjRefRows(ch7) || [], miss = [];
-      for (const code of A7) { const r = rows.find((x) => x.cid === "ref:" + code); if (!r) { miss.push(code + " (ligne absente)"); continue; }
+      ok(!rows.some((r) => r.cid === "ref:11ES2.04"), "Angles 11e : ligne « tangente » au Jour J");
+      for (const code of A7q) { const r = rows.find((x) => x.cid === "ref:" + code); if (!r) { miss.push(code + " (ligne absente)"); continue; }
         for (let k = 0; k < 4; k++) { const qq = jjBuild(r, [2, 3, 1]); if (!qq) { miss.push(code); break; } const F = REF_CO.f[code][qq.id]; if (F && !F.includes(qq.ctx)) { miss.push(code + " (forme " + qq.ctx + ")"); break; } } }
       ok(!miss.length, "Angles 11e : compétences sans question au test complet : " + miss.join(", "));
       const used = { angles: new Set(), cercthales: new Set() };
@@ -218,7 +242,19 @@
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
           ok(forms.size >= (id === "angles" ? 6 : 3), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
-        const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
+        /* 30.11 soir : la technique « tangente » n'est jamais servie en 11e (gardée pour la 1re Collège, la MP et la France) */
+        const TAN = id === "cercthales" ? T.filter((x) => /Tangente/.test(x[0])).flatMap((x) => x[1]) : [];
+        const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c) && !TAN.includes(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
+        ok(!TAN.some((c) => used[id].has(c)), id + " 11e : forme de tangente servie (" + TAN.filter((c) => used[id].has(c)).join(", ") + ")"); }
+      { let tan = 0, par = [0, 0, 0, 0];
+        for (let s = 1; s <= 150; s++) for (const d of [1, 2, 3, 4]) { const qq = Engine.make(state, "cercthales", d); if (/tangent/i.test(String(qq.q) + (qq.parts || []).map((x) => x.label).join(" "))) tan++; }
+        for (let s = 1; s <= 300; s++) for (const d of [1, 2, 3]) if (Engine.build("angles", d, s).ctx === "paralleles-ou-non") par[d]++;
+        ok(!tan, "cercthales 11e : " + tan + " questions ou défis de tangente");
+        ok(!par[1] && !par[2] && par[3] > 0, "angles : « les droites sont-elles parallèles ? » au niveau 3 seulement (" + par.slice(1).join(" / ") + ")");
+        const P11 = { system: "CH", grade: 11, track: "college" }, ak = richPlan("ang11", ["angles", "cercthales"], "standard");
+        ok(!ak.some((it) => it.rich && /tangent/i.test(JSON.stringify(RICH.ang11[it.kind === "raison" ? "raison" : "ex"][it.k]()))), "sujet Angles 11e : exercice de tangente tiré");
+        const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let t12 = 0; for (let s = 1; s <= 200; s++) if (/tangent/.test(Engine.build("cercthales", 2 + (s % 2), s).ctx || "")) t12++;
+        ok(t12 > 0, "cercthales 1re Collège : tangentes toujours servies"); state = st0; }
       out.push("Angles : " + rows.length + " lignes du référentiel, " + ["angles", "cercthales"].map((id) => id + " " + used[id].size + " formes").join(", "));
     }
     /* 30.11 (/contenu, « 8. Thalès de 11e prêt pour le test ») : (a) 11GM3.01 à 11GM3.06 rattachées aux notions du chapitre 8,
@@ -264,6 +300,22 @@
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Systèmes : " + rows.length + " lignes du référentiel, " + ["sys2", "sysprob"].map((id) => id + " " + used[id].size + " formes").join(", "));
+      /* 30.11 soir (décisions de l'enseignant) : « lis la solution sur le graphique » au niveau 1 (figure construite à partir
+         des équations, point d'intersection entier, jamais écrit) ; problèmes de 1re (courant, concentration, trains,
+         chiffres) au niveau 3 seulement en 11e ; la 1re Collège garde son tirage. */
+      { let lg = 0, badg = 0; const P1C = ["courant", "concentration", "trains", "chiffres"], low = [];
+        for (let s = 1; s <= 300; s++) { const qq = Engine.make(state, "sys2", 1, s); if (qq.ctx !== "lecture-graphe") continue; lg++;
+          const [x0, y0] = qq.spec.values, F = String(qq.fig || ""), T = String(qq.q);
+          if (!F || !Number.isInteger(x0) || !Number.isInteger(y0) || answerShown(qq) || /<circle/.test(F) || T.includes("(" + x0 + " ; " + y0 + ")")) badg++;
+          const m = /y = (-?\d*)x ([+-]) (\d+)/.exec(T.replace(/\\\(|\\\)/g, "")); if (m) { const a = m[1] === "" ? 1 : m[1] === "-" ? -1 : +m[1], b = (m[2] === "-" ? -1 : 1) * +m[3]; if (a * x0 + b !== y0) badg++; } }
+        ok(lg >= 15 && !badg, "sys2 11e niveau 1 : « lis la solution sur le graphique » (" + lg + " sur 300, " + badg + " défauts)");
+        for (const d of [1, 2]) for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, "sysprob", d, s); if (P1C.includes(qq.ctx)) low.push(d + ":" + qq.ctx); }
+        const hi = new Set(); for (let s = 1; s <= 300; s++) hi.add(Engine.make(state, "sysprob", 3, s).ctx);
+        ok(!low.length, "sysprob 11e : problèmes de 1re aux niveaux 1–2 (" + low.slice(0, 4).join(" ") + ")");
+        ok(P1C.every((c) => hi.has(c)), "sysprob 11e niveau 3 : problèmes de 1re présents (" + P1C.filter((c) => !hi.has(c)).join(" ") + " absents)");
+        const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); const c12 = new Set(); let g12 = 0;
+        for (let s = 1; s <= 200; s++) { c12.add(Engine.build("sysprob", 2, s).ctx); if (Engine.build("sys2", 1, s).ctx === "lecture-graphe") g12++; }
+        ok(c12.has("courant") && c12.has("chiffres") && !g12, "1re Collège : tirage de sysprob 2 et sys2 1 inchangé"); state = st0; }
     }
     /* 30.11 (/contenu, « 10. Fonctions de 11e prêt pour le test ») : (a) 11FA5.01 à 11FA5.08 rattachées aux notions du chapitre 10,
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes ; (c) chaque niveau de repere, tabval,
@@ -314,6 +366,12 @@
       out.push("Transformations : " + new Set(rows.filter((r) => /11ES3|11GM3\.01/.test(r.cid)).map((r) => r.cid)).size + " lignes du référentiel, simil " + used.size + " formes");
       fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let c11 = 0; for (let s = 1; s <= 60; s++) { const qq = Engine.make(state, "simil", 1 + (s % 3), s); if ((qq.co || []).length === 1 && qq.co[0] === 11) c11++; }
       ok(!c11, "Transformations 1re : " + c11 + " formes de 11e servies");
+      /* 30.11 soir (décisions de l'enseignant) : sténopé au niveau 3 seulement ; ligne isométries (9ES5.01) retirée du Jour J de 11e */
+      fresh(P(11)); { const sten = [0, 0, 0, 0, 0];
+        for (let s = 1; s <= 300; s++) for (const d of [1, 2, 3, 4]) { const qq = Engine.build("simil", d, s); if (/sténopé/i.test(String(qq.q) + (qq.parts || []).map((x) => x.label).join(" "))) sten[d]++; }
+        ok(!sten[1] && !sten[2] && !sten[4] && sten[3] > 0, "simil 11e : sténopé au niveau 3 seulement (" + sten.slice(1).join(" / ") + ")");
+        const r11 = jjPer(ch11).flat(); ok(!r11.some((r) => r.cid === "ref:9ES5.01" || r.id === "isom"), "Jour J 11e Transformations : ligne isométries retirée (" + r11.map((r) => r.cid).join(" ") + ")");
+        state.prep = { ids: ch11, date: addDays(day(), 6) }; state.fullTest = null; ok(!ftState(true).rows.some((r) => r.cid === "ref:9ES5.01"), "test complet 11e : sans 9ES5.01"); state.prep = null; }
     }
     /* 30.11 (/contenu, « 12. Probabilités de 11e prêt pour le test ») : (a) 11DO1.01 à 11DO1.04 rattachées à denombr / proba
        (chapitre 12), avec leurs formes (11DO1.02 enfin rattachée : fréquences) ; (b) une question de 11e par compétence au test

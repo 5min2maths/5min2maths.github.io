@@ -207,13 +207,6 @@
           { ctx: "quadri-inscrit", fig: circ({ A: pA, B: pB, C: pC, D: pD }, ["AB", "BC", "CD", "DA", "OA", "OB", "OC"], [["O", "A", "B", c1 + "°", 14], ["O", "B", "C", c2 + "°", 20], ["B", "A", "C", "?", 18]]),
             guide: [GS("Angle au centre qui intercepte l'arc " + M("ADC") + " (le reste du tour) ?", 360 - c1 - c2, M("360° - " + c1 + "° - " + c2 + "° = " + (360 - c1 - c2) + "°") + "."), GS(M("\\widehat{ABC}") + " = ?", (360 - c1 - c2) / 2, deg((360 - c1 - c2) / 2) + ".")],
             traps: [TR((c1 + c2) / 2, "C'est l'angle en D : l'angle en B intercepte l'arc ADC, de l'autre côté."), TR(360 - c1 - c2, "L'angle inscrit vaut la MOITIÉ de l'angle au centre.")] }); },
-      // les droites sont-elles parallèles ? (réciproque, MER ES16 ; justifier)
-      () => { const a = R.int(48, 72), tilt = pk([0, 0, pk([-4, -3, 3, 4])]), alt = R.rand() < 0.5, [r1, r2] = alt ? pk([[1, 3], [2, 4]]) : [1, 1].map(() => pk([1, 2, 3, 4])).map((r, i, t) => t[0]);
-        const v1 = rv(a, r1), v2 = rv(a - tilt, r2), yes = tilt === 0, nm = alt ? "alternes-internes" : "correspondants";
-        const opts = [["oui : les angles " + nm + " sont égaux", yes, "les angles " + nm + " mesurent " + v1 + "° et " + v2 + "° : ils ne sont pas égaux."], ["non : les angles " + nm + " ne sont pas égaux", !yes, "les deux angles " + nm + " mesurent " + v1 + "° : ils sont égaux, donc les droites sont parallèles."], ["on ne peut pas savoir sans mesurer sur le dessin", false, "les mesures suffisent : on compare les angles " + nm + " (un dessin peut tromper de quelques degrés)."]];
-        return choose("Une sécante coupe les droites " + M("d_1") + " et " + M("d_2") + ". Les angles marqués mesurent " + deg(v1) + " et " + deg(v2) + ". Les droites " + M("d_1") + " et " + M("d_2") + " sont-elles parallèles ?", opts,
-          (yes ? "Oui" : "Non") + " : les angles marqués sont " + nm + (yes ? " et égaux, donc les droites sont parallèles." : " ; ils ne sont pas égaux (" + v1 + "° et " + v2 + "°), donc les droites ne sont pas parallèles (sinon ils seraient égaux)."),
-          { ctx: "paralleles-ou-non", fig: par2(a, tilt, [[0, r1, v1 + "°"], [1, r2, v2 + "°"]]), guide: [GS("Les deux angles marqués sont-ils " + nm + " ? Sont-ils égaux ? Numéro de la bonne réponse ?", yes ? 1 : 2, yes ? "Égaux : parallèles." : "Pas égaux : pas parallèles.")] }); },
     ],
     // NIVEAU 3 : chaînes de trois propriétés (comme l'évaluation), équations d'angles.
     3: [
@@ -264,6 +257,13 @@
           { ctx: "equation-cercle", fig: circ({ A: 270 - (x + a), B: 270 + (x + a), C: 90 + R.int(-25, 25) }, ["CA", "CB", "OA", "OB"], [["O", "A", "B", "(" + k + "x − " + b + ")°", 16], ["C", "A", "B", "(x + " + a + ")°"]]) /* 30.11 : figure fidèle (étiquettes longues dans le cadre) */,
             guide: [GS("Angle au centre = 2 × angle inscrit : " + M(k + "x - " + b + " = 2(x + " + a + ")") + ". Après regroupement, " + M(cq(k - 2) + "x") + " = ?", 2 * a + b, M(cq(k - 2) + "x = " + (2 * a + b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
             traps: [TR((a + b) / (k - 1), "L'angle au centre vaut le DOUBLE de l'angle inscrit : on n'écrit pas qu'ils sont égaux."), TR((a + 2 * b) / (2 * k - 1), "C'est l'angle au CENTRE qui vaut le double de l'angle inscrit, pas l'inverse.")] }); },
+      // les droites sont-elles parallèles ? (réciproque, MER ES16 ; justifier) — 30.11 soir (décision de l'enseignant) : niveau 3 seulement
+      () => { const a = R.int(48, 72), tilt = pk([0, 0, pk([-4, -3, 3, 4])]), alt = R.rand() < 0.5, [r1, r2] = alt ? pk([[1, 3], [2, 4]]) : [1, 1].map(() => pk([1, 2, 3, 4])).map((r, i, t) => t[0]);
+        const v1 = rv(a, r1), v2 = rv(a - tilt, r2), yes = tilt === 0, nm = alt ? "alternes-internes" : "correspondants";
+        const opts = [["oui : les angles " + nm + " sont égaux", yes, "les angles " + nm + " mesurent " + v1 + "° et " + v2 + "° : ils ne sont pas égaux."], ["non : les angles " + nm + " ne sont pas égaux", !yes, "les deux angles " + nm + " mesurent " + v1 + "° : ils sont égaux, donc les droites sont parallèles."], ["on ne peut pas savoir sans mesurer sur le dessin", false, "les mesures suffisent : on compare les angles " + nm + " (un dessin peut tromper de quelques degrés)."]];
+        return choose("Une sécante coupe les droites " + M("d_1") + " et " + M("d_2") + ". Les angles marqués mesurent " + deg(v1) + " et " + deg(v2) + ". Les droites " + M("d_1") + " et " + M("d_2") + " sont-elles parallèles ?", opts,
+          (yes ? "Oui" : "Non") + " : les angles marqués sont " + nm + (yes ? " et égaux, donc les droites sont parallèles." : " ; ils ne sont pas égaux (" + v1 + "° et " + v2 + "°), donc les droites ne sont pas parallèles (sinon ils seraient égaux)."),
+          { ctx: "paralleles-ou-non", fig: par2(a, tilt, [[0, r1, v1 + "°"], [1, r2, v2 + "°"]]), guide: [GS("Les deux angles marqués sont-ils " + nm + " ? Sont-ils égaux ? Numéro de la bonne réponse ?", yes ? 1 : 2, yes ? "Égaux : parallèles." : "Pas égaux : pas parallèles.")] }); },
     ],
   };
 
@@ -325,6 +325,60 @@
     ],
   };
 
+  /* ===================== 30.11 soir : cercthales en 11e, sans tangente (décision de l'enseignant) =====================
+     La tangente (11ES2.04) n'est pas dans la théorie de 11e distribuée ni dans le champ de l'évaluation : en 11e, plus aucune
+     question de tangente (la compétence reste au référentiel, sans question : « travaillée en classe »). Une entrée VARX par
+     niveau (f.co = [11], f.only, comme eq1 et simil) tire les formes du cercle de Thalès, plus quatre formes nouvelles pour
+     garder trois techniques par niveau (reconnaître l'angle droit, calculs d'angles, Thalès et Pythagore). Les autres
+     classes (1re Collège, MP, France) gardent leur tirage (tangentes comprises). Défis et sujet : CO_X.hors[11] (/tangent/). */
+  const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
+  const CT11 = {
+    // C sur le cercle de diamètre [AB] : OC = rayon (une propriété)
+    milieu: () => { const [a, b, c] = pk(TRIP);
+      return Qv("Le triangle " + M("ABC") + " est rectangle en " + M("C") + " et son hypoténuse " + M("[AB]") + " mesure " + M(c) + " cm. " + M("O") + " est le milieu de " + M("[AB]") + ". Combien mesure " + M("OC") + " (en cm) ?", c / 2,
+        "Le triangle est rectangle en " + M("C") + " : " + M("C") + " est sur le cercle de diamètre " + M("[AB]") + " (cercle de Thalès), de centre " + M("O") + ". " + M("OC") + " est un rayon : " + M("OC = " + c + " : 2 = " + String(c / 2).replace(".", "{,}")) + " cm.",
+        { ctx: "milieu", fig: GF.diam(2 * Math.atan2(b, a) * 180 / Math.PI, { lAB: c + " cm", center: true }),
+          guide: [GS("Rectangle en " + M("C") + " : " + M("C") + " est sur le cercle de diamètre " + M("[AB]") + ", de centre " + M("O") + ". Rayon de ce cercle (en cm) ?", c / 2, M(String(c / 2).replace(".", "{,}")) + " cm."), GS(M("OC") + " = ?", c / 2, "Un rayon : " + M(String(c / 2).replace(".", "{,}")) + " cm.")],
+          traps: [TR(c, M("OC") + " est un rayon : la moitié du diamètre " + M("[AB]") + "."), TR(a, M("AC") + " est un côté de l'angle droit, pas un rayon.")] }); },
+    // réciproque : C sur le cercle de diamètre [AB] ⇔ angle droit en C (OC comparé au rayon)
+    "rectangle-oc": () => { const r = R.int(3, 9), oc = pk([r, r, r + 1, r - 1, r + 2]), w = oc === r ? 0 : oc < r ? 1 : 2;
+      const opts = [["oui : " + M("C") + " est sur le cercle de diamètre " + M("[AB]"), w === 0, M("OC \\ne " + r) + " : " + M("C") + " n'est pas sur le cercle."],
+        ["non : " + M("C") + " est à l'intérieur du cercle", w === 1, w === 0 ? M("OC") + " vaut le rayon : " + M("C") + " est SUR le cercle." : M("OC = " + oc) + " est plus grand que le rayon."],
+        ["non : " + M("C") + " est à l'extérieur du cercle", w === 2, w === 0 ? M("OC") + " vaut le rayon : " + M("C") + " est SUR le cercle." : M("OC = " + oc) + " est plus petit que le rayon."]];
+      return choose("Le segment " + M("[AB]") + " est un diamètre d'un cercle de centre " + M("O") + " et de rayon " + M(r) + " cm. Un point " + M("C") + " (pas sur la droite " + M("(AB)") + ") est à " + M(oc) + " cm de " + M("O") + ". Le triangle " + M("ABC") + " est-il rectangle en " + M("C") + " ?", opts,
+        "Le triangle " + M("ABC") + " est rectangle en " + M("C") + " seulement si " + M("C") + " est sur le cercle de diamètre " + M("[AB]") + ", c'est-à-dire si " + M("OC") + " vaut le rayon (" + M(r) + " cm). Ici " + M("OC = " + oc) + " cm : " + (w === 0 ? "oui." : w === 1 ? "non, " + M("C") + " est à l'intérieur." : "non, " + M("C") + " est à l'extérieur."),
+        { ctx: "rectangle-oc", guide: [GS("Distance du centre au point " + M("C") + " comparée au rayon " + M(r) + " : " + M("OC") + " − rayon = ?", oc - r, M(oc + " - " + r + " = " + (oc - r)) + "."), GS("Numéro de la bonne réponse ?", w + 1, "(" + (w + 1) + ").")] }); },
+    // angle au centre donné → angle inscrit → angle droit en C → troisième angle (trois propriétés)
+    "angle-chaine": () => { const b = 2 * R.int(20, 70), t = b; /* C sur le cercle à l'angle b depuis B (O au centre) */
+      const fig = circ({ A: 180, B: 0, C: t }, ["AB", "BC", "CA", "OC"], [["O", "B", "C", b + "°", 16], ["B", "A", "C", "?", 22]]);
+      return Qv(OC + M("[AB]") + " est un diamètre et " + M("C") + " un point du cercle. " + M("\\widehat{BOC} = " + b + "°") + ". Combien mesure " + M("\\widehat{ABC}") + " ?", 90 - b / 2,
+        M("\\widehat{BAC} = " + b + "° : 2 = " + b / 2 + "°") + " (angle inscrit, moitié de l'angle au centre " + M("\\widehat{BOC}") + ") ; " + M("\\widehat{ACB} = 90°") + " (cercle de Thalès) ; " + M("\\widehat{ABC} = 180° - 90° - " + b / 2 + "° = " + (90 - b / 2) + "°") + ".",
+        { ctx: "angle-chaine", fig,
+          guide: [GS(M("\\widehat{BAC}") + " intercepte le même arc que l'angle au centre " + M("\\widehat{BOC}") + " : " + M("\\widehat{BAC}") + " = ?", b / 2, deg(b / 2) + "."), GS("Angle en " + M("C") + " (cercle de Thalès) ?", 90, "90°."), GS(M("\\widehat{ABC}") + " = ?", 90 - b / 2, deg(90 - b / 2) + ".")],
+          traps: [TR(90 - b, "L'angle inscrit BAC vaut la MOITIÉ de l'angle au centre : " + b / 2 + "°."), TR(180 - b, "Il y a aussi l'angle droit en C : 180° − 90° − " + b / 2 + "°."), TR(b / 2, "C'est l'angle BAC ; l'angle ABC est le troisième angle du triangle.")] }); },
+    // réciproque par Pythagore : C est-il sur le cercle de diamètre [AB] ?
+    "sur-cercle": () => { const [a0, b0, c] = pk(TRIP), yes = R.rand() < 0.5, b = yes ? b0 : b0 + pk([1, -1, 2]), s = a0 * a0 + b * b;
+      const opts = [["oui : " + M("AC^2 + BC^2 = AB^2") + ", le triangle est rectangle en " + M("C"), yes, M(a0 * a0 + " + " + b * b + " = " + s + " \\ne " + c * c) + " : pas d'angle droit en " + M("C") + "."],
+        ["non : " + M("AC^2 + BC^2 \\ne AB^2") + ", l'angle en " + M("C") + " n'est pas droit", !yes, M(a0 * a0 + " + " + b * b + " = " + c * c) + " : le triangle est rectangle en " + M("C") + "."],
+        ["on ne peut pas le savoir sans dessin", false, "le calcul (réciproque de Pythagore) suffit."]];
+      return choose("Un triangle " + M("ABC") + " a pour côtés " + M("AB = " + c) + " cm, " + M("AC = " + a0) + " cm et " + M("BC = " + b) + " cm. Le point " + M("C") + " est-il sur le cercle de diamètre " + M("[AB]") + " ?", opts,
+        M("AC^2 + BC^2 = " + a0 * a0 + " + " + b * b + " = " + s) + " et " + M("AB^2 = " + c * c) + (yes ? " : égaux, le triangle est rectangle en " + M("C") + " (réciproque de Pythagore), donc " + M("C") + " est sur le cercle de diamètre " + M("[AB]") + "." : " : différents, l'angle en " + M("C") + " n'est pas droit, donc " + M("C") + " n'est pas sur le cercle de diamètre " + M("[AB]") + "."),
+        { ctx: "sur-cercle", guide: [GS(M("AC^2 + BC^2") + " = ?", s, M(a0 * a0 + " + " + b * b + " = " + s) + "."), GS(M("AB^2") + " = ?", c * c, M(c * c) + "."), GS("Numéro de la bonne réponse ?", yes ? 1 : 2, yes ? "(1)." : "(2).")] }); },
+  };
+  {
+    const byCtx = (lv, cx) => CT[lv].filter((f) => { for (let s = 0; s < 40; s++) { try { const q = f(); if (q && q.ctx === cx) return true; } catch (e) { /* tirage */ } } return false; });
+    const L11 = {
+      1: [...byCtx(1, "thales-sommet"), ...byCtx(1, "cote"), ...byCtx(2, "angle"), CT11.milieu],
+      2: [...byCtx(2, "circonscrit"), ...byCtx(3, "decoupe"), CT11["rectangle-oc"]],
+      3: [...byCtx(3, "aire"), CT11["angle-chaine"], CT11["sur-cercle"]],
+    };
+    if (typeof VARX !== "undefined") for (const lv of [1, 2, 3]) { const f = C11(() => pk(L11[lv])()); f.co = [11]; f.only = true; VARX.cercthales = VARX.cercthales || {}; VARX.cercthales[lv] = (VARX.cercthales[lv] || []).concat([f]); }
+    globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
+    Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { cercthales: [/tangent/i] });
+    Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), { cercthales: { label: "Cercle de Thalès", ex: "\\widehat{ACB} = 90°",
+      hint: "Un triangle inscrit dans un cercle dont un côté est un diamètre est rectangle (le diamètre est l'hypoténuse). Réciproquement, un triangle rectangle est inscrit dans le cercle qui a son hypoténuse pour diamètre." } });
+  }
+
   const PROBS = {
     angles: [
       /* 30.11 : défi au format de l'évaluation de 11e (« Détermine la mesure de tous les angles indiqués », question 2). */
@@ -376,7 +430,9 @@
       ["Citer la propriété utilisée, justifier (parallèles ou non ?)", ["propriete", "paralleles-ou-non"]],
     ],
     cercthales: [
-      ["Cercle de Thalès : angle droit et calculs d'angles", ["thales-sommet", "angle", "decoupe"]],
+      /* 30.11 soir : reconnaître (et réciproque) séparé des calculs d'angles : trois techniques par niveau en 11e sans la tangente */
+      ["Cercle de Thalès : reconnaître l'angle droit, réciproque", ["thales-sommet", "milieu", "rectangle-oc", "sur-cercle"]],
+      ["Cercle de Thalès : calculs d'angles", ["angle", "decoupe", "angle-chaine"]],
       ["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire", ["cote", "circonscrit", "aire"]],
       ["Tangente au cercle (perpendiculaire au rayon)", ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]],
     ],
