@@ -66,7 +66,8 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Échecs de la nuit du 29.11 (stockage, separation, questions/qcm) : périmés (master du matin), tous verts sur master.
   Nuit du 30.11 : kp_stable échoue au hasard (clavier qui bouge de 2–3 px, cas différents à chaque fois) → /entretien ;
   parcours « navigateur sorti sans résultat » sous charge (passe seul).
-- Agent /app logo ref6 lancé (worktree app) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
+- Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
+  Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). À trancher : ² absent de l'icône ; écran d'ouverture clair en sombre.
 
 ## File d'attente (30.11 et après)
 
