@@ -82,7 +82,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   l'angle (geo.js), trigfn sans réponse 0, fausse alerte « trapèze rectangle » ; MP (lectgraph, cercthales, trigfn MP 2e) laissés (MP en suspens).
 - Tests aléatoires : parcours#nickel10_ch8 stabilisé (360 tirages) ; faibles27 non reproduit (11 passages) ; kp_stable :
   clavier qui bouge de 2–3 px au hasard, cause non trouvée (ni aperçu, ni police) → à creuser.
-- Présentations : slogan corrigé dans presentation.typ ; captures et PDF à refaire APRÈS fusion du logo R6.
+- Présentations : captures et PDF refaits après fusion du logo R6 (30.11, voir point 3 de la file).
 - volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture 11LS) → rien changé.
 - Revue des élèves Claude du 30.11 (relancée à la main, cron manqué) : n° 1–6 corrigés ; restent à décider par l'enseignant :
   n° 7 carte « statistiques anonymes » en tête de l'accueil plusieurs jours (D6 : 2 fois au plus ?), n° 8 deux rubriques « Réussies »
@@ -114,7 +114,10 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
 2. **[FAIT 30.11]** /entretien poids des classes : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
-3. **/entretien présentations** : PDF à recompiler (ancien libellé de séance, ancien slogan).
+3. **[FAIT 30.11, /app]** présentations : 62 captures refaites sur master (logo R6, « ▶ Ma récolte du jour », slogan, compétences CO
+   par grand thème), couverture resserrée (slogan en 34 pt : débordait sur 2 pages), texte CO « référentiel du cycle, par grand
+   thème », légende Chercheurs d'or (Florence Nightingale) ; PDF 36 p. et 33 p. (suisse) recompilés, copiés dans Dropbox ; anciens
+   dans `archives/` (PDF *_29-11, captures_30-11_avant). À CONTRÔLER par l'enseignant.
 4. volcone N2 (75 % d'échec, 40 s en médiane) : revoir après publication.
 4 ter. Ouverture 11LS (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
 4 bis. [non reproduit le 30.11, 11 passages] /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
