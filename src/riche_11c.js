@@ -1215,7 +1215,11 @@ function screenEvacomResult() {
 
   // ===================== niveaux, techniques, compétences =====================
   const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
-  const add = (id, lv, fns) => { const f = C11(() => { for (let t = 0; t < 12; t++) { const q = pk(fns)(); if (q) return q; } return null; }); f.co = [11]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).filter((g) => !(g.co || []).includes(11)).concat([f]); };
+  /* Les entrées VARX (f.co = [11], f.only) sont posées par src/ch11_fct.js (paquet 11, chargé aussi en 9e–10e : registre VARX
+     identique dans toutes les classes, empreinte de tools/poids.py) ; elles appellent FCT11, défini ici (paquet 11s). */
+  const L11 = {};
+  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 12; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
+  globalThis.FCT11 = (id, lv) => L11[id] && L11[id][lv] ? L11[id][lv]() : null;
   add("repere", 1, [surCourbe, ordonneePoint, pointTableau, sommetLu]);
   add("repere", 2, [abscissePoint, intrus, coupeAxes]);
   add("repere", 3, [paramPoint, sommetTableau, interCalc, interLuPair]);

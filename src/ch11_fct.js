@@ -227,3 +227,14 @@
     tabval: ["Calculer une image, compléter un tableau", "Antécédent, 2e degré, situation", "Pente et ordonnée à l'origine depuis un tableau"],
   });
 })();
+/* 30.11 (/contenu, 10. Fonctions de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e (f.co = [11],
+   f.only : la 11e ne tire qu'elle, les autres classes ne la voient pas). Les formes sont dans src/riche_11c.js (paquet 11s,
+   jamais chargé en 9e–10e) ; l'entrée est posée ici, dans le paquet 11, pour que le registre VARX soit le même dans toutes
+   les classes (empreinte de tools/poids.py). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["repere", "tabval", "affine", "fctlec"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof FCT11 === "function" ? FCT11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();
