@@ -776,10 +776,11 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C10 · tableaux de valeurs, ax²",
-    "etalon": "tools/niveau_11.md § 2, E-10-2",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · images, pré-images, x², x³, a/x, √x (11FA5.02, 04–06)"
    },
    "10e": {
     "classe": "10e",
@@ -1075,10 +1076,11 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C10 · fonctions affines",
-    "etalon": "tools/niveau_11.md § 2, E-10-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · linéaire, affine, expression par deux points ou un graphique (11FA5.03, 06–08)"
    },
    "MP 2e": {
     "classe": "MP 2e",
@@ -2452,10 +2454,10 @@
  },
  "repere": {
   "classe": "11e",
-  "plan": "11C10 · repère (révision)",
-  "etalon": "tools/niveau_11.md § 2, E-10-1",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
+  "plan": "11C10 · points d'une courbe, intersections (11FA5.01–02, 05)",
+  "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+  "audit": "30.11.2026",
+  "verdict": "corrigé",
   "par_classe": {
    "10e": {
     "classe": "10e",
@@ -2464,7 +2466,8 @@
     "audit": "25.11.2026",
     "verdict": "au niveau"
    }
-  }
+  },
+  "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])"
  },
  "pctvar": {
   "classe": "11e",
@@ -3245,7 +3248,17 @@
   "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e) ; § 3 (28.11)",
   "audit": "28.11.2026",
   "verdict": "au niveau",
-  "remarque": "lecture de graphiques"
+  "remarque": "lecture de graphiques",
+  "par_classe": {
+   "11e": {
+    "classe": "11e",
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · lecture graphique, résolution graphique, problèmes (11FA5.04, 08)"
+   }
+  }
  },
  "isom": {
   "classe": "10e",

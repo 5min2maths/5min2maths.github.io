@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 matin (commentaires, référentiel cycle CO, agent logo ref6)
+Dernière mise à jour : 30.11.2026 après-midi (/contenu : 10. Fonctions de 11e prêt pour le test, sur agent/contenu)
 
 ## Agents (structure du 28.11)
 
@@ -113,7 +113,17 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   propre à la 11e `RICH.sys11` (avant : celui de la 1re Collège). Rapport `archive/contenu_systemes11_30-11.md`, planche
   `5min2maths-presentation/controle/systemes_11e/index.html`. **À décider** : résolution graphique en 11e ; problèmes de 1re
   gardés (courant, concentration, trains).
-  Suivant dans l'ordre des tests : 10. Fonctions (tests 14–16, 14.05, 27.05, 18.06).
+- **10. Fonctions de 11e « prêt pour le test »** (30.11, branche `agent/contenu`, NON fusionné) : modelé sur les évaluations
+  « Fonctions » de 11e de l'enseignant : tableau type / pente / ordonnée à l'origine / image, linéaire d'un tableau (fractions,
+  décimaux), hausse puis baisse en %, deux images → f(x), quadratique (tableau, sommet, autre pré-image), types (expression,
+  tableau, graphique), images et pré-images lues, résolution graphique vérifiée par le calcul, tarifs, volumes égaux ;
+  46 formes de 11e seules (VARX f.co = [11], f.only ; 9e, 10e, Collège, MP, France inchangés), TECH 4 par notion ; Jour J
+  11FA5.01–08 avec FORMES (11FA5.04–05 enfin rattachées) ; sujet `RICH.fct11` au format de l'évaluation (grades [11]).
+  Poids : 11e +24 Ko, 1re / MP / FR +23 Ko (paquet 11s), 9e et 10e inchangés ; plafonds ajustés. Rapport
+  `archive/contenu_fonctions11_30-11.md`, planche `5min2maths-presentation/controle/fonctions_11e/index.html`. **À décider** :
+  paquet « 11e seule » (−23 Ko en 1re, MP, FR ; /entretien) ; x³, a/x, √x gardés sans section ; niveau 3 (trois tarifs,
+  volumes égaux) au niveau de la classe ?
+  Suivant dans l'ordre des chapitres : 11. Transformations, 12. Probabilités.
 
 ## File d'attente (30.11 et après)
 
