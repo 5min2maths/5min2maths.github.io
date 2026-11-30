@@ -7,7 +7,7 @@
   const ok = (c, m) => { if (!c) bad.push(m); };
   /* Comptes de tools/ref_co.py (30.11, référentiel cycle) : 245 compétences ; 9e 75, 10e 84, 11e 86 (une année chacune). */
   const EXP = [[9, 75], [10, 84], [11, 86]];
-  const CHAPS = (y) => [...new Set(REF_CO.c.filter((c) => c[5] === y).map((c) => REF_CO.th[c[2]]))];
+  const THEMES = ["Nombres et opérations", "Grandeurs et mesures", "Fonctions et algèbre", "Espace"]; /* 30.11 : grands thèmes, pas les chapitres du plan de cheminement */
   const P = (grade) => ({ system: "CH", grade, track: "college", minutes: 5 });
   const overflow = () => {
     const R = app.getBoundingClientRect().right + 0.5, xs = [];
@@ -18,11 +18,10 @@
   try {
     ok(REF_CO.c.length === 245, "245 compétences dans REF_CO (" + REF_CO.c.length + ")");
     ok(REF_CO.c.every((c) => c[5] >= 9 && c[5] === c[6] && c[6] <= 11), "une seule année par compétence, dans 9e–11e");
-    ok(REF_CO.th.every((t) => /^\d+\. /.test(t)), "groupes = chapitres numérotés : " + REF_CO.th.slice(0, 3).join(", "));
+    ok(JSON.stringify(REF_CO.th) === JSON.stringify(THEMES), "groupes = grands thèmes NO, GM, FA, ES : " + REF_CO.th.join(", "));
     ok(REF_CO.c.every((c) => /^MSN 3[1-5]$/.test(c[7])), "champ du PER sur chaque compétence");
     ok(REF_CO.c.every((c) => !/\b(CT|LC|LS)\b|si le temps|^Savoir /.test(c[4])), "intitulés sans section ni « Savoir »");
-    for (const y of [9, 10, 11]) { const cat = Engine.catalog(P(y)).filter((c) => c.current), labs = [...new Set(cat.map((c) => Engine.themeLabel(c.theme, P(y))))];
-      ok(CHAPS(y).every((t) => labs.includes(t)), y + "e : chapitres du référentiel = chapitres « En ce moment en classe » (" + CHAPS(y).filter((t) => !labs.includes(t)).join(", ") + ")"); }
+    ok(REF_CO.c.every((c) => ({ "MSN 32": 0, "MSN 34": 1, "MSN 33": 2, "MSN 31": 3 })[c[7]] === c[2]), "thème = champ du PER (DO : diagrammes MSN 33, probabilités MSN 32)");
     const ids = new Set(NOTIONS.map((n) => n.id));
     for (const [g, n] of EXP) {
       const p = P(g), L = Referentiel.list(p);
@@ -48,12 +47,12 @@
     let t = app.innerText;
     const top = [...app.querySelectorAll(".rcomp")].filter((e) => !e.closest(".olds"));
     ok(top.length === 84, "10e : 84 lignes de l'année à l'écran (" + top.length + ")");
-    const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => CHAPS(10).includes(x));
-    ok(JSON.stringify(h3) === JSON.stringify(CHAPS(10)), "10e : groupement par chapitre dans l'ordre du cours (" + h3.join(", ") + ")");
+    const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => THEMES.includes(x));
+    ok(JSON.stringify(h3) === JSON.stringify(THEMES), "10e : groupement par grand thème, ordre NO, GM, FA, ES (" + h3.join(", ") + ")");
     ok(!!app.querySelector(".rcomp .rper") && /MSN 3\d/.test(app.querySelector(".rcomp .rper").textContent), "10e : champ du PER en petit");
     ok(!!app.querySelector('.rcomp [title="' + r1.code + '"]') && t.includes(r1.label) && !t.includes(r1.code), "10e : intitulé affiché, code seulement en title (" + r1.code + ")");
     ok(!/\b\d{1,2}[A-Z]{2}\d\.\d{2}\b/.test(t), "10e : aucun code visible");
-    ok(/Plan d'études romand/.test(t) && /note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "10e : intro PER, notes 1–6");
+    ok(/grand thème/.test(t) && /note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "10e : intro PER, notes 1–6");
     const notes = [...app.querySelectorAll(".rcomp .note")];
     ok(notes.length && notes.some((e) => /^\d/.test(e.textContent.trim())), "10e : une note chiffrée affichée");
     const ns = top.filter((e) => /travaillée en classe/.test(e.textContent));
@@ -128,7 +127,7 @@
       ok(!miss.length, "Jour J 11e : compétences absentes du test complet : " + miss.slice(0, 12).join(", "));
       const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);
       /* 30.11 : compétences du chapitre « 5. Calcul littéral » de 11e (référentiel cycle) rattachées à des notions */
-      for (const code of REF_CO.c.filter((c) => c[5] === 11 && /^5\. /.test(REF_CO.th[c[2]]) && (q[c[0]] || []).length).map((c) => c[0]))
+      for (const code of REF_CO.c.filter((c) => c[5] === 11 && /^11FA2\./.test(c[0]) && (q[c[0]] || []).length) /* chapitre 5 Calcul littéral du référentiel */.map((c) => c[0]))
         ok((q[code] || []).some((s) => ch5.includes(s.split("@")[0])), "Calcul littéral 11e : " + code + " sans notion au chapitre");
       const S = (typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C05"]) || [], sub = S.flatMap((s) => s.ids);
       ok(S.length === 2 && /1$/.test(S[0].label) && /2$/.test(S[1].label), "Calcul littéral 11e : sous-groupes CL1 et CL2");

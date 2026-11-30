@@ -13,7 +13,7 @@
 const Referentiel = (() => {
   const FR_Y = { 6: "6e", 7: "5e", 8: "4e", 9: "3e", 10: "2nde", 11: "1re", 12: "Terminale" };
   const SYS = {
-    /* 30.11 (décision du 29.11 soir) : référentiel cycle, chapitre par chapitre dans l'ordre du cours (src/ref_co.js,
+    /* 30.11 (décision du 29.11 soir) : référentiel cycle, par grand thème NO, GM, FA, ES (30.11 : pas l'ordre du plan de cheminement, propre à Budé) (src/ref_co.js,
        tools/ref_co.py), prescriptions cantonales en priorité ; pas de section ; années précédentes repliées. */
     CO: {
       data: () => (typeof REF_CO !== "undefined" ? REF_CO : null),
@@ -24,7 +24,7 @@ const Referentiel = (() => {
       allowed: () => true,
       track: () => "",
       title: "cycle d'orientation",
-      intro: "Les compétences de ton année, chapitre par chapitre, comme en classe (champ du Plan d'études romand en petit). Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+      intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
     /* 26.11 (phase MP) : objectifs du plan d'études MP, groupés « Semestre n — chapitre » ; année = MP 1re–4e. Les
        questions viennent seulement du catalogue MP (catalogOnly) : jamais une notion propre au Collège ou au CO. */

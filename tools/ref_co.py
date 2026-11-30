@@ -13,8 +13,8 @@ Choix :
 - PAS DE SECTION dans l'app (décision du 29.11 soir) : toutes les compétences de l'année, sans mention CT / LC / LS ;
   les mentions de section dans les intitulés sont retirées (INTITULES). Liste par section pour l'enseignant :
   tools/referentiel_cycle_ecarts.md.
-- Groupes = chapitres de l'année (« 5. Calcul littéral »), mêmes numéros et titres que « En ce moment en classe »
-  (CO.11C05…) ; une compétence = une seule année (degré du référentiel) ; années précédentes repliées par l'app.
+- Groupes = grands thèmes (30.11, enseignant : le plan de cheminement n'est pas commun au canton) : Nombres et
+  opérations, Grandeurs et mesures, Fonctions et algèbre, Espace ; une compétence = une seule année ; années précédentes repliées.
 - Intitulé pour l'élève : « Savoir calculer… » → « Calculer… » ; champ du PER (« MSN 32 ») affiché en petit.
 - Rattachement (LIENS, écrit à la main le 30.11 en lisant les niveaux de question de src/competences.js) : « id » =
   tous les niveaux de question de la notion, « id@13 » = niveaux 1 et 3 ; FORMES restreint une notion à certaines
@@ -137,6 +137,8 @@ def court(r):
 
 
 HORS = "hors saisie"
+THEMES = {"MSN 32": "Nombres et opérations", "MSN 34": "Grandeurs et mesures", "MSN 33": "Fonctions et algèbre", "MSN 31": "Espace"}
+ORDRE = ["MSN 32", "MSN 34", "MSN 33", "MSN 31"]
 
 
 def csv_rows():
@@ -176,19 +178,21 @@ def main():
     for code, F in FORMES.items():
         for n in F:
             assert any(s.partition("@")[0] == n for s in LIENS[code]), ("forme d'une notion non rattachée", code, n)
-    th, per = [], []
-    idx = lambda L, x: L.index(x) if x in L else (L.append(x) or len(L) - 1)
+    # 30.11 (enseignant) : PAS l'ordre du plan de cheminement (il n'est pas commun à tout le canton) : groupes = grands
+    # thèmes du PER, dans l'ordre NO, GM, FA, ES, noms complets ; axe DO rangé selon son champ du PER (diagrammes :
+    # MSN 33 → Fonctions et algèbre ; situations aléatoires : MSN 32 → Nombres et opérations). Dans un thème : par année,
+    # puis ordre du référentiel.
+    th_lab = [THEMES[k] for k in ORDRE]
     data = []
     for r in rows:
         y = int(r["degre"])
-        chap = f"{int(r['chap'])}. {r['chapitre'].strip()}"
         champ = r["per"].split("–")[0].strip()  # « MSN 32 – Nombres » → « MSN 32 »
-        data.append([r["code"], 0, idx(th, (y, chap)), 0, court(r), y, y, champ])
-    th_lab = [c for _, c in th]
+        data.append([r["code"], 0, ORDRE.index(champ), 0, court(r), y, y, champ])
+    data.sort(key=lambda d: (d[5], d[2]))  # tri stable : année, thème, puis ordre du référentiel
     head = ("// Généré par tools/ref_co.py (30.11) : compétences du Cycle d'orientation (9e–11e) = référentiel cycle\n"
-            "// (chapitres de l'année, dans l'ordre du cours), prescriptions cantonales DGEO en priorité (écarts :\n"
+            "// (par grand thème : Nombres et opérations, Grandeurs et mesures, Fonctions et algèbre, Espace), prescriptions DGEO en priorité (écarts :\n"
             "// tools/referentiel_cycle_ecarts.md). Pas de section : toutes les compétences de l'année.\n"
-            "// Champs : code, niveau (0), chapitre, groupe (0), intitulé, année, année, champ du PER.\n")
+            "// Champs : code, niveau (0), thème, groupe (0), intitulé, année, année, champ du PER.\n")
     js = (head +
           "const REF_CO = {\n  niv: [\"tous\"],\n"
           "  th: " + json.dumps(th_lab, ensure_ascii=False) + ",\n"

@@ -1317,7 +1317,8 @@ function screenComps() {
    en MA1. Note calculée à la volée depuis state.comps (Referentiel.note) ; sans question rattachée : « travaillée en classe ».
    25.11 (phase France) : profil France = items officiels de sa classe (src/ref_fr.js), pastilles LSU sans chiffre,
    « travaillé en classe » pour les items non saisissables ; au lycée, 2nde et collège repliés à part.
-   30.11 (CO) : compétences du référentiel cycle (src/ref_co.js), par chapitre de l'année dans l'ordre du cours, champ
+   30.11 (CO) : compétences du référentiel cycle (src/ref_co.js), par grand thème (Nombres et opérations, Grandeurs et mesures,
+   Fonctions et algèbre, Espace), champ
    du PER en petit ; années précédentes du cycle repliées (remplace la progression du PER brut du 25.11). */
 function screenCompsRef() {
   const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
