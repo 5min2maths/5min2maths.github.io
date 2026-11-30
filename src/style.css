@@ -145,6 +145,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .preview .val { font-family: var(--font-mono); color: var(--ink-soft); font-size: 0.9rem; white-space: nowrap; }
 .preview .err { color: var(--ink-soft); font-size: 0.85rem; }
 .keypad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.kp-mode { margin: 6px 0 4px; } /* 30.11 : mode de saisie (calcul accepté / résultat seul) au-dessus du clavier */
 .keypad .k-wide { grid-column: span 2; }
 .keypad button { padding: 10px 0; font-family: var(--font-mono); font-size: 1.05rem; border-radius: 10px; }
 .keypad .k-op { background: var(--blue-soft); border-color: transparent; color: var(--blue); font-weight: 700; }

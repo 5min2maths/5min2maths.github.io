@@ -1226,7 +1226,7 @@ function screenSettings() {
     <span class="small muted" id="ecran-l">Mise en page (cet appareil)</span><div class="seg" id="ecran" role="group" aria-labelledby="ecran-l">${ECRANS.map(([v, l]) => `<button aria-pressed="${(UI.ecran || "auto") === v}" data-v="${v}">${l}</button>`).join("")}</div>` : ""}</div>
   ${installCard("")}
   <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="tuto">🧭 Prendre en main (pavé, brouillon)</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
-  ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button>' : ""}
+  ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button><button class="btn-sec" id="hasard">🎲 Explorer au hasard (auteur)</button>' : ""}
   <div class="card flat stack about"><h3>À propos</h3><p class="small">${APP_NAME} se dit <i>${APP_SPOKEN}</i> : une pépite… au carré ! <button type="button" class="btn-ghost small" id="logoq">🔍 Le secret du logo</button></p></div> <!-- 27.11 -->
   <div class="confirm" id="reset"><button class="btn-ghost" id="r1">Tout effacer</button></div>
   <button class="btn-primary" id="back">Retour</button></div>`);
@@ -1243,6 +1243,7 @@ function screenSettings() {
   document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
   document.getElementById("legal").onclick = () => screenLegal(screenSettings);
   if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
+  if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => screenRandom(screenSettings);
   document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages"); /* 27.11 : « Le secret du logo » */
   document.getElementById("backup").onclick = screenBackup;
   document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages"); /* 29.11 : prise en main rejouable */
@@ -2484,7 +2485,12 @@ const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && 
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
 const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
-const keypadHtml = (spec) => { const kind = kpKind(spec); return `<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
+/* 30.11 (commentaire de l'auteur, volcone-2-91w : « comme dans la présentation du pavé, pour chaque question le symbole calcul accepté
+   ou valeur exacte attendue ») : mode de saisie dit au-dessus du clavier, pour toute réponse numérique. */
+const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
+  const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.round ? "" : "";
+  return `<p class="kp-mode small muted">${m}${x}</p>`; };
+const keypadHtml = (spec) => { const kind = kpKind(spec); return `${kpMode(spec)}<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
 // Insère une touche dans le champ (avec « | » : place du curseur), ou efface.
 function typeKey(inp, k) {
   const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
@@ -3615,6 +3621,20 @@ function screenSummary() {
   if (document.getElementById("backcomps")) document.getElementById("backcomps").onclick = screenComps;
 }
 
+/* 30.11 (commentaire de l'auteur : « un générateur aléatoire de questions pour parcourir plus vastement le cœur de l'app ») :
+   mode auteur, Réglages → « Explorer au hasard » : notion du catalogue de la classe du profil, niveau 1 à 4 et valeurs tirés
+   au hasard, à la suite ; règle de la calculatrice de la classe (Engine.finalize) ; rien n'est enregistré (ni maîtrise ni stats). */
+function screenRandom(back) {
+  const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
+  if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
+  let q = null;
+  for (let k = 0; k < 20 && !q; k++) {
+    const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);
+    try { q = Engine.make(state, id, d, 1 + Math.floor(Math.random() * 1e9)); } catch (e) { q = null; }
+  }
+  if (!q) { toast("Pas de question tirée : réessaie."); back(); return; }
+  renderQuestion(q, { eyebrow: "🎲 Au hasard · " + q.code + " · niveau " + q.d, onDone: () => 0, onNext: () => screenRandom(back) });
+}
 // Consultation d'une question par son code : adresse …/#q-eq2disc-2-k3f (rien n'est enregistré).
 function showCode() {
   /* Mentions légales (24.11) : lien direct …/#confidentialite, à donner aux parents */
