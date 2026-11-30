@@ -102,7 +102,8 @@ LIENS = {
     "11FA5.05": ["tabval", "repere"], "11FA5.06": ["affine", "tabval"], "11FA5.07": ["affine"], "11FA5.08": ["fctlec", "affine"],
     # 30.11 (« prêt pour le test », ch. 11 Transformations) : 11ES3.03 et 11ES3.04 rattachées ; formes de 11e par compétence (FORMES)
     "11ES3.01": ["simil"], "11ES3.02": ["simil"], "11ES3.03": ["simil"], "11ES3.04": ["simil"],
-    "11DO1.01": ["denombr"], "11DO1.03": ["proba@1"], "11DO1.04": ["proba"],
+    # 30.11 (« prêt pour le test », ch. 12 Probabilités) : 11DO1.02 (expérience aléatoire, fréquences) rattachée ; formes de 11e par compétence (FORMES)
+    "11DO1.01": ["denombr"], "11DO1.02": ["proba"], "11DO1.03": ["proba"], "11DO1.04": ["proba"],
 }
 
 # Formes (ctx) retenues pour une notion dans une compétence : src/ref_formes.js (bloc CO), recopié depuis ici.
@@ -128,6 +129,11 @@ FORMES = {
     "11ES3.02": {"simil": ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle", "longueur-image", "proprietes", "aire-retour"]},
     "11ES3.03": {"simil": ["semblables-oui-non", "simi-rapport", "composee", "cote", "rapport", "aire", "kdepuisaire", "erreur", "maquette", "aire-perimetre"]},
     "11ES3.04": {"simil": ["simi-image", "composee-plus"]},
+    # 30.11 : 12. Probabilités de 11e (formes = étiquettes ctx du bloc « 12. Probabilités de 11e » de src/riche_11c.js et de src/ch11_proba.js)
+    "11DO1.01": {"denombr": ["menu", "tenue", "pizza", "cadenas", "code", "trajet", "glace", "sequences", "questionnaire", "menu-contrainte", "podium", "election", "livres", "file", "relais", "code-diff", "jetons-liste", "nombres-sans-remise", "des-compte", "seq-k", "nombres-remise", "des-ou", "poignees", "diagonales", "tournoi", "tournoi-ar", "complement"]},
+    "11DO1.02": {"proba": ["frequence", "frequence-attendue", "estimer-composition"]},
+    "11DO1.03": {"proba": ["vocabulaire", "vrai-faux", "somme-un", "tombola", "ampoules", "defauts", "erreur"]},
+    "11DO1.04": {"proba": ["urne", "de-pair", "de-mult3", "de-premier", "de-sup4", "mot", "cartes", "urne-ajout", "tableau-et", "tableau-ou", "venn", "venn-seul", "tableau-pct", "somme", "produit", "pieces", "remise", "sans-remise-2e", "sans-remise-rr", "sans-remise-rv", "meme-couleur", "au-moins-de2", "au-moins-pieces3", "au-moins-de3", "nombres-proba", "strategie"]},
     # 30.11 : 7. Angles de 11e (formes = étiquettes ctx de src/ch11_ang.js ; 11ES2.06 = chaînes de propriétés et justifications)
     "11ES2.01": {"angles": ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]},
     "11ES2.02": {"angles": ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]},

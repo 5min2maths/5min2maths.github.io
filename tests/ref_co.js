@@ -315,6 +315,37 @@
       fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let c11 = 0; for (let s = 1; s <= 60; s++) { const qq = Engine.make(state, "simil", 1 + (s % 3), s); if ((qq.co || []).length === 1 && qq.co[0] === 11) c11++; }
       ok(!c11, "Transformations 1re : " + c11 + " formes de 11e servies");
     }
+    /* 30.11 (/contenu, « 12. Probabilités de 11e prêt pour le test ») : (a) 11DO1.01 à 11DO1.04 rattachées à denombr / proba
+       (chapitre 12), avec leurs formes (11DO1.02 enfin rattachée : fréquences) ; (b) une question de 11e par compétence au test
+       complet, de ses formes ; (c) chaque niveau mélange au moins 3 techniques et 3 formes, toutes propres à la 11e (q.co = [11]) ;
+       (d) toute forme servie a sa technique, toute forme de TECH est servie ; (e) probabilités dans ]0 ; 1[ (sauf % et choix),
+       dénombrements entiers ; (f) la 1re Collège garde son tirage ; (g) sujet : RICH.prob11 en 11e, RICH.proba11 ailleurs. */
+    {
+      fresh(P(11)); const q = REF_CO.q, A12 = ["11DO1.01", "11DO1.02", "11DO1.03", "11DO1.04"], ids = ["denombr", "proba"];
+      const ch12 = Engine.catalog(state.profile).filter((c) => c.current && c.theme === "CO.11C12").map((c) => c.id);
+      ok(ids.every((id) => ch12.includes(id)), "Probabilités 11e : notions du chapitre 12 (" + ch12.join(" ") + ")");
+      for (const code of A12) ok((q[code] || []).some((s) => ids.includes(s.split("@")[0])) && REF_CO.f[code], "Probabilités 11e : " + code + " sans notion ou sans formes");
+      const rows = jjRefRows(ch12) || [], miss = [];
+      for (const code of A12) { const r = rows.find((x) => x.cid === "ref:" + code); if (!r) { miss.push(code + " (ligne absente)"); continue; }
+        for (let k = 0; k < 4; k++) { const qq = jjBuild(r, [2, 3, 1]); if (!qq) { miss.push(code); break; } const F = (REF_CO.f[code] || {})[qq.id]; if (F && !F.includes(qq.ctx)) { miss.push(code + " (forme " + qq.ctx + ")"); break; } } }
+      ok(!miss.length, "Probabilités 11e : compétences sans question au test complet : " + miss.join(", "));
+      const used = {};
+      for (const id of ids) { const T = TECH[id]; used[id] = new Set(); if (!T) { ok(false, "Probabilités 11e : " + id + " sans TECH"); continue; }
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set(); let not11 = 0, badv = 0;
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); if (!(qq.co || []).includes(11)) not11++; const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx);
+            const v = qq.spec && qq.spec.value; if (qq.spec && qq.spec.kind === "value" && !qq.choix && (id === "denombr" ? !Number.isInteger(v) || v < 2 : !/en %|[Cc]ombien/.test(qq.q) && !(v > 0 && v < 1))) badv++; }
+          ok(!not11, id + " " + d + " : " + not11 + " questions hors formes de 11e");
+          ok(!badv, id + " " + d + " : " + badv + " réponses hors domaine (probabilité dans ]0 ; 1[, dénombrement entier)");
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 3, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
+      out.push("Probabilités : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
+      ok(richChapter(ids, state.profile) === "prob11", "Probabilités 11e : sujet " + richChapter(ids, state.profile) + " au lieu de prob11");
+      fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let c11 = 0; for (let s = 1; s <= 60; s++) for (const id of ids) { const qq = Engine.make(state, id, 1 + (s % 3), s); if ((qq.co || []).length === 1 && qq.co[0] === 11) c11++; }
+      ok(!c11, "Probabilités 1re : " + c11 + " formes de 11e servies");
+      ok(richChapter(ids, state.profile) === "proba11", "Probabilités 1re : sujet " + richChapter(ids, state.profile) + " au lieu de proba11");
+    }
     /* Profils inchangés : Collège = REF_MATU (98 en 1re), MP = compétences par notion, France = REF_FR (53 en 3e). */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");

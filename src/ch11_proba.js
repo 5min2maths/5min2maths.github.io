@@ -176,6 +176,7 @@
       { ctx: "erreur", guide: [GS("Liste les issues paires ou au moins " + s + ", sans répéter : combien y en a-t-il ?", U.length, U.join(", ") + "."), GS("Probabilité ?", U.length / 6, M(frac(U.length, 6)) + ".")],
         traps: [TRAP((3 + Bv.length) / 6, "C'est le calcul de " + w + " : les issues communes aux deux événements sont comptées deux fois.")] }); });
   const ALL = { denombr: DN, proba: PB };
+  globalThis.PRB_BASE = ALL; /* 30.11 (12. Probabilités de 11e) : formes reprises par les niveaux de 11e (riche_11c.js, PRB11) */
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
     if (typeof VAR !== "undefined") VAR[id] = {};
@@ -190,4 +191,13 @@
     denombr: ["Dénombrer avec un arbre, codes", "Dénombrer sans répétition", "Paires, diagonales, complément"],
     proba: ["Probabilité simple, contraire", "Deux dés, pièces, avec remise", "Sans remise, au moins un"],
   });
+})();
+/* 30.11 (/contenu, 12. Probabilités de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e (f.co = [11],
+   f.only) ; formes dans src/riche_11c.js (PRB11, morceau « 11o », 11e seule). Le Collège, la MP et la France gardent leur tirage. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["denombr", "proba"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PRB11 === "function" ? PRB11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
 })();
