@@ -256,7 +256,7 @@ yearLabel: (y) => y + "e",
 allowed: () => true,
 track: () => "",
 title: "cycle d'orientation",
-intro: "Les compétences de ton année, chapitre par chapitre, comme en classe (champ du Plan d'études romand en petit). Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
 },
 
 

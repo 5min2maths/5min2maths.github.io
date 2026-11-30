@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "9eaf1f14b3";
+const BUILD = "7d85e75557";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -1319,6 +1319,7 @@ document.getElementById("back").onclick = screenHome; document.getElementById("b
 
 
 
+
 function screenCompsRef() {
 const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
 const line = (r) => {
@@ -2302,7 +2303,7 @@ if (c && !lessonEcho(id, c)) { q = c; break; }
 q.kind = kind;
 const ST = sessStep(session), nTxt = ST.pos + " sur " + ST.total;
 const fmtLab = session.fmt && FORMATS[session.fmt] ? (newNotion(id) && session.lessonShown === id  ? "Nouvelle notion" : FORMATS[session.fmt].label)  : "";
-renderQuestion(q, {
+const qOpt = {
 track: sessionInfo().fmt || "seance", redo: !!redo,
 
 
@@ -2379,7 +2380,19 @@ save();
 toast(r.next ? "Noté : on monte d'un cran." : "Noté, on passe à la suite.");
 nextQuestion();
 },
-});
+};
+
+
+
+const exCtx = { kind, fmt: session.fmt, weekly: !!session.weekly, ctest: !!session.ctest, prep: !!session.prep, redo: !!redo, shown: session.exN || 0, lessonShown: session.lessonShown, replay: !redo && session.replayAt === session.i && !!session.replayQ };
+let exStep = Engine.exampleStep(state, id, q, exCtx);
+const twin = exStep ? Engine.exampleTwin(state, id, q) : null;
+if (!twin) exStep = 0; else if (exStep === 2 && !Engine.exampleCut(twin)) exStep = 1;
+if (!exCtx.weekly && !exCtx.ctest && !exCtx.prep && !q.parts && q.sol) qOpt.example = () => Engine.exampleTwin(state, id, q);
+const od = qOpt.onDone;
+qOpt.onDone = (res) => { const r = od(res); Engine.exampleResult(state, id, exStep, !!(res.solved && res.tries === 1), exCtx); save(); return r; };
+if (exStep) { session.exN = (session.exN || 0) + 1; qOpt.sub = "À toi, avec d'autres nombres."; qOpt.exStep = exStep; return screenExample(twin, exStep, qOpt.eyebrow, () => renderQuestion(q, qOpt)); }
+renderQuestion(q, qOpt);
 }
 
 
@@ -2746,6 +2759,7 @@ h(`<div class="spread">${brand}</div>
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id)}
+  ${opt.example && !opt.single ? '<div class="ex-inline"><button type="button" class="btn-ghost small ex-btn" id="exbtn">📖 Voir un exemple</button><div id="exbox"></div></div>' : "" }
   <div class="answer"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="prev"></div>
   ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix } : q.spec)}</div>
@@ -2753,6 +2767,14 @@ h(`<div class="spread">${brand}</div>
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
 const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
 sigWatchLesson(S); pageQ = code; bindScratch(S);
+if (opt.exStep) sigAide(S, String(opt.exStep));
+{ const xb = document.getElementById("exbtn"); if (xb) xb.onclick = () => {
+const t = opt.example(), box = document.getElementById("exbox");
+if (!t) { xb.outerHTML = '<p class="small muted">Pas d\'autre exemple pour cette question : essaie, le pas à pas t\'aidera.</p>'; return; }
+sigAide(S, "v"); xb.remove();
+box.innerHTML = `<div class="ex-card ex-mini"><div class="ex-head">📖 <b>Exemple</b> <span class="small muted">avec d'autres nombres</span></div>${exampleCard(t)}</div>`;
+typeset(box);
+}; }
 if (opt.pause) document.getElementById("qpause").onclick = () => opt.pause();
 const inp = document.getElementById("ans"), prev = document.getElementById("prev"), fb = document.getElementById("fb");
 
@@ -2788,6 +2810,7 @@ const end = (solved, dontKnow) => {
 finished = true;
 inp.disabled = true;
 app.querySelectorAll("#kp button, #check, #idk, #notyet").forEach((b) => (b.disabled = true));
+{ const xb = document.getElementById("exbtn"); if (xb) xb.remove(); }
 
 ["kp", "prev"].forEach((x) => { const el = document.getElementById(x); if (el) el.style.display = "none"; });
 buzz(solved);
@@ -2944,6 +2967,48 @@ step();
 
 
 
+const exSteps = (t) => splitSol(t.sol) || [t.sol];
+function exampleCard(t, upto) {
+const st = exSteps(t), n = upto == null ? st.length : upto;
+return `<div class="qtext ex-q">${boldData(t.q)}</div>${t.fig ? `<div class="figwrap">${t.fig}</div>` : ""}
+    <div class="stack ex-steps">${st.slice(0, n).map((x, k) => `<div class="gstep">${st.length > 1 ? `<span class="small muted">Étape ${k + 1} sur ${st.length}</span>` : ""}<div class="sol">${x}</div></div>`).join("")}</div>`;
+}
+
+
+function screenExample(t, step, eyebrow, go) {
+const st = exSteps(t), cut = step === 2 ? Engine.exampleCut(t) : 0, two = cut > 0;
+h(`<div class="spread">${brand}</div>${sessStopHtml("stop")}<div class="eyebrow">${eyebrow}</div>
+  <div class="card pop ex-card"><div class="ex-head">📖 <b>${two ? "Un exemple à finir" : "Un exemple résolu"}</b></div>
+  <p class="small muted ex-lead">${two ? "Le début est fait : à toi de trouver la réponse." : "Lis-le étape par étape : ensuite, c'est ton tour."}</p>
+  ${exampleCard(t, two ? cut : st.length)}
+  ${two ? `<div class="gstep ex-fin"><span class="small muted">Étape ${cut + 1} sur ${st.length} : à toi, trouve la réponse</span><div class="answer gans"><input class="ans gin" id="exans" inputmode="${window.matchMedia("(pointer: fine)").matches ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Réponse de l'exemple…" aria-label="Réponse de l'exemple"><div class="preview gprev" id="exprev"></div>${keypadHtml(t.spec.kind === "value" && !t.spec.sci ? { ...t.spec, final: true } : t.spec).replace(' id="kp"', "")}</div><div class="gfb" id="exfb"></div></div>` : ""}</div>
+  ${qbarHtml(two ? '<button class="btn-sec" id="exidk">Je ne sais pas</button>' : "", two ? '<button class="btn-primary" id="exok">Vérifier</button>' : '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>')}`);
+const stop = document.getElementById("stop"); if (stop) stop.onclick = sessStop;
+const bindGo = () => { const b = document.getElementById("exgo"); const t0 = performance.now(); b.onclick = (e) => { if (e && e.isTrusted && performance.now() - t0 < 400) return; go(); }; b.focus({ preventScroll: true }); };
+if (!two) return bindGo();
+const inp = document.getElementById("exans"), prev = document.getElementById("exprev"), fbk = document.getElementById("exfb"), card = app.querySelector(".ex-fin");
+let done = false;
+inp.oninput = () => previewOf(inp, prev, t.spec);
+card.querySelectorAll(".keypad button").forEach((b) => (b.onclick = () => { if (inp.disabled) return; const k = b.dataset.k; if (k === "⌨") { inp.setAttribute("inputmode", inp.getAttribute("inputmode") === "none" ? "text" : "none"); inp.blur(); inp.focus(); return; } typeKey(inp, k); previewOf(inp, prev, t.spec); }));
+const fin = (r) => {
+if (done) return; done = true; inp.disabled = true;
+const kp = card.querySelector(".keypad"); if (kp) kp.remove(); prev.remove();
+fbk.innerHTML = `<div class="${r === "ok" ? "gok-msg" : "gno-msg"}">${r === "ok" ? "✓ Oui, c'est ça." : r === "idk" ? "Voici la fin :" : "Pas tout à fait. Voici la fin :"}</div>${st.slice(cut).map((x) => `<div class="sol">${x}</div>`).join("")}`;
+typeset(fbk); if (r === "ok") buzz(true);
+qbarSet("", '<button class="btn-primary" id="exgo">J\'ai compris → à moi</button>'); bindGo();
+fbInView(fbk);
+};
+const ok = () => { const v = inp.value.trim(); if (!v || done) return; const r = checkAnswer(t.spec, v);
+if (r.status === "invalid" || r.status === "form" || r.calc) { fbk.innerHTML = `<span class="small">${esc(r.message || "Réponse illisible.")}</span>`; return; }
+fin(r.status === "correct" ? "ok" : "faux"); };
+document.getElementById("exok").onclick = ok;
+document.getElementById("exidk").onclick = () => fin("idk");
+inp.onkeydown = (e) => { if (e.key === "Enter") ok(); };
+}
+
+
+
+
 
 
 const NUG_MINI = () => (typeof NUG_IC === "string" ? NUG_IC : '<i class="nug-dot"></i>');
@@ -3039,6 +3104,7 @@ if (ev === "open") { if (localStorage.getItem("m2m-ping") === day()) return; loc
 fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev, dev: deviceId(), date: day(), ...extra }) }).catch(() => {});
 } catch (e) {}
 }
+
 
 
 
@@ -3615,8 +3681,8 @@ function showSplash() {
 const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
 
 
-const nm = APP_NAME.endsWith("²") ? APP_NAME.slice(0, -1) + '<span class="splash-sq">²</span>' : APP_NAME;
-d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="122 150 296 250"')}<i class="splash-glint"></i></div><b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
+const nm = APP_NAME.endsWith("²") ? '<span class="splash-txt-or">' + APP_NAME.slice(0, -1) + '</span><span class="splash-sq">²</span>' : APP_NAME;
+d.innerHTML = `<div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg><div class="splash-nug">${LOGO_NUGGET.replace('viewBox="0 0 512 512"', 'viewBox="86 128 344 270"') }<i class="splash-glint"></i></div>${typeof LOGO_SQ2 === "string" ? LOGO_SQ2 : "" }<b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">${nm}</div><div class="splash-tag">${APP_TAGLINE_FUN}</div></div>`;
 document.body.appendChild(d);
 
 document.documentElement.classList.remove("pre-splash");
