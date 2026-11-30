@@ -81,7 +81,7 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
     state.placedOn = day(); const n3 = Engine.planSession(state, "auto").length, t3 = Engine.fmtText(state, "auto");
     state.placedOn = addDays(day(), -1); state.tadj = -200; state.last1 = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
     const n4 = Engine.underFloor(state) ? Engine.planSession(state, "auto").length : -1;
-    ok(n6 === 6 && n3 === 2 && n4 === 4 && /^2 calculs/.test(t3), "automatismes : " + n6 + " / " + n3 + " (jour du positionnement, « " + t3 + " ») / " + n4 + " (sous le plancher)");
+    ok(n6 === 6 && n3 === 6 && n4 === 4 && t3 === FORMATS.auto.text /* 30.11 soir : plus de limite le jour du positionnement */, "automatismes : " + n6 + " / " + n3 + " (jour du positionnement, « " + t3 + " ») / " + n4 + " (sous le plancher)");
 
     /* 8. « Je prépare une évaluation » en 1re du Collège après un positionnement : chapitre en classe + dernier travaillé */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
@@ -309,7 +309,7 @@ try {
     state.tomorrow = null; state.today = null; state.tomorrow = { date: day(), f: "defi" };
     ok(Engine.todayFormat(state) !== "defi", "défi annoncé tenu pour un élève en grande difficulté");
     fresh({ system: "CH", grade: 9, track: "college" }); state.placedOn = day(); state.placeMiss = 3;
-    for (const f of ["revision", "app", "auto", "mixte"]) ok(Engine.planSession(state, f).length <= 2, "jour 1 après 3 ratés : " + f + " de " + Engine.planSession(state, f).length);
+    for (const f of ["revision", "app", "auto", "mixte"]) ok(Engine.planSession(state, f).length <= (f === "auto" ? Engine.autoN(state) : Engine.struggling(state) ? 3 : 9), "jour 1 après 3 ratés : séance normale (30.11 soir) " + f + " de " + Engine.planSession(state, f).length);
   }
 
   /* ---- 6. automatismes : pas de mise en équation ---- */

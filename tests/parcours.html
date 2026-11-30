@@ -355,7 +355,7 @@ try {
   /* A5. jour du positionnement : 2 questions, niveau 2 au plus, quel que soit le format */
   fresh(PMP2); state.placedOn = day(); save();
   const plans = ["revision", "mixte", "app", "auto"].map((f) => Engine.planSession(state, f));
-  ok(plans.every((p) => p.length <= 2 && p.every((e) => String(e).startsWith("PROB:") || +String(e).split("|")[1] <= 2)), "A5. jour du positionnement : " + plans.map((p) => p.join(" ")).join(" / "));
+  ok(plans[3].length === 6 && plans[0].length > 2, "A5. jour du positionnement : séances normales (30.11 soir) : " + plans.map((p) => p.join(" ")).join(" / "));
   state.placedOn = addDays(day(), -1); save();
   ok(Engine.planSession(state, "revision").length > 2, "A5. le lendemain : séance normale");
   /* A6. statistiques : 2 jours au plus, « Plus tard » = une semaine, sous la séance */

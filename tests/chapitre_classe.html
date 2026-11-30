@@ -123,7 +123,7 @@ try {
   fresh({ system: "CH", grade: 9, track: "college" });
   state.last1 = [0, 0, 1, 0, 0, 0]; ok(Engine.autoN(state) === 4, "9e très faible : série de " + Engine.autoN(state) + " automatismes (4 attendus)");
   state.last1 = [1, 1, 1, 0, 1, 1]; ok(Engine.autoN(state) === 6, "9e à l'aise : série de " + Engine.autoN(state));
-  state.placedOn = day(); for (const f of Object.keys(FORMATS)) ok(Engine.planSession(state, f).length <= 3, "jour du positionnement : " + f + " de " + Engine.planSession(state, f).length + " questions");
+  { const L = () => ["auto", "revision", "app", "mixte"].map((f) => Engine.planSession(state, f).length).join(); state.placedOn = addDays(day(), -1); const hier = L(); state.placedOn = day(); const auj = L(); ok(auj === hier, "jour du positionnement : séances normales (30.11 soir) : " + auj + " = lendemain " + hier); }
 
   /* ---- 5 (et 3) : positionnement : ratés hors du carnet ; arrêt après 3 ratés ---- */
   fresh({ system: "CH", grade: 9, track: "college" }); state.placed = false; delete state.placement; state.carnet = [];

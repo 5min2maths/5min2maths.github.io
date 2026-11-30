@@ -1243,8 +1243,10 @@ const Engine = {
   /* 27.11 (revue, n° 5 : MP 2e, positionnement 5:46 puis Révision de 3 questions de niveau 3, 11:07 le premier jour) :
      le jour du positionnement, première séance de 2 questions, niveau 2 au plus (firstDayCap). */
   firstDayN(state) { return 2; },
+  /* 30.11 soir (décision de l'enseignant : « c'est normal de passer du temps sur l'app le premier jour, le but c'est de la
+     découvrir ») : plus de limite le jour du positionnement : séances normales, 6 automatismes. firstDayCap ne change plus rien. */
   firstDayCap(state, plan) {
-    if (!plan || state.placedOn !== day()) return plan;
+    return plan;
     const out = plan.slice(0, this.firstDayN(state)).map((e) => { const x = String(e).split("|"); if (!/^PROB:/.test(x[0]) && +x[1] > 2) x[1] = "2"; return x.join("|"); });
     return Object.assign(out, plan.noLesson ? { noLesson: true } : {});
   },
@@ -1263,7 +1265,7 @@ const Engine = {
     if (!(k in c)) { c[k] = false; for (let s = 1; s <= 24 && !c[k]; s++) { try { const q = this.build(id, 4, s); if (q && q.d === 4 && Array.isArray(q.parts) && q.parts.length >= 2 && q.parts.length <= 3 && !horsCO(state, id, q)) c[k] = true; } catch (e) { break; } } }
     return c[k];
   },
-  autoN(state) { return state.placedOn === day() ? this.firstDayN(state) : this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
+  autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
   fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " calculs rapides, enchaînés." : FORMATS[f].text; },
   planSession(state, format) { return this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format)); },
   /* 27.11 (revue des élèves joués, n° 4 : Arthur, 10e moyen sans chapitre « en classe », 13 questions sur 13 sur des reprises
@@ -1300,7 +1302,7 @@ const Engine = {
   },
   planSession0(state, format) {
     /* 26.11 (revue p4, n° 3) : le jour du positionnement, 3 questions au plus quel que soit le format (positionnement + séance ≈ 10 min) ; */
-    const f = format || this.todayFormat(state), slots = f === "auto" ? FORMATS.auto.slots.slice(0, this.autoN(state)) : FORMATS[f].slots.slice(0, state.placedOn === day() ? this.firstDayN(state) : this.struggling(state) ? 3 : 9); /* et pour l'élève en grande difficulté (Kevin : Révision de 4 questions avec pas à pas, 8 à 9 min) */
+    const f = format || this.todayFormat(state), slots = f === "auto" ? FORMATS.auto.slots.slice(0, this.autoN(state)) : FORMATS[f].slots.slice(0, this.struggling(state) ? 3 : 9) /* 30.11 soir : plus de limite le jour du positionnement */; /* et pour l'élève en grande difficulté (Kevin : Révision de 4 questions avec pas à pas, 8 à 9 min) */
     const el = this.eligible(state), pend = el.filter((id) => this.lessonFirst(state, id));
     /* 26.11 soir (n° 1) : notions du chapitre « en classe » dont la leçon reste à voir : posées sans leçon (lessonFirst),
        mais candidates à la leçon de la séance. Révision, Défi, Automatismes : jamais de leçon (plan.noLesson). */
