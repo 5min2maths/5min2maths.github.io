@@ -120,7 +120,11 @@
         const ids = cat.filter((c) => c.theme === th).map((c) => c.id);
         state.prep = { ids, date: addDays(day(), 6) }; state.fullTest = null;
         const F = ftState(true), have = new Set(F.rows.map((r) => r.cid));
-        for (const id of ids) for (const r of jjRows(id)) if (!have.has(r.cid) && !DROP_OK.includes(r.cid)) miss.push(th + " " + r.cid);
+        /* 30.11 (intitulés du référentiel au Jour J) : chaque compétence du référentiel touchée par le chapitre a sa ligne ;
+           une notion sans compétence garde ses lignes (techniques / savoir-faire). */
+        const per = jjPer(ids);
+        for (const L of per) for (const r of L) if (!have.has(r.cid) && !DROP_OK.includes(r.cid)) miss.push(th + " " + r.cid);
+        ok(F.rows.every((r) => /^ref:/.test(r.cid)) || F.rows.some((r) => /^ref:/.test(r.cid)), th + " : lignes du référentiel au test complet");
         for (const r of F.rows) if (!jjBuild(r, [2, 3, 1])) miss.push(th + " " + r.cid + " (aucune question)");
         out.push(th.slice(3) + " " + F.rows.length);
       }

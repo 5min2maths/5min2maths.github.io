@@ -5,6 +5,7 @@
 // 3. Grille finale : Avant et Résultat côte à côte ; « tu pensais savoir » → à revoir en priorité.
 // 4. Avant / Après : la grille est gardée (state.autotest) ; refaire le test remplit la colonne Après.
 // Ce n'est pas une note ; les compétences sont mises à jour (juste = 1, faux = 0).
+const JJ_V = 2; // 30.11 : version des lignes (2 = intitulés du référentiel au CO) ; grille ou test complet d'une autre version : reconstruit
 const AT_MAX = 8; // au plus 8 lignes par test rapide, sauf si le test compte plus de 8 notions (une ligne chacune) ; au-delà, rotation (29.11, atPick)
 
 // Écriture d'une valeur proposée : comme l'élève l'écrirait (entier, décimal, fraction, multiple de π, racine).
@@ -86,11 +87,45 @@ function jjRows(id) {
   if (T) return T.map(([label, ctx], k) => ({ cid: id + "#" + k, id, label, ctx }));
   return compsOf(id).map((c) => ({ cid: c.cid, id, lv: c.i + 1, label: c.label }));
 }
+/* 30.11 (enseignant : « mettre les intitulés du référentiel ») : profil CO, une ligne par COMPÉTENCE DU RÉFÉRENTIEL CYCLE
+   (src/ref_co.js, intitulés des grilles « Je sais… » des champs d'évaluation) touchée par les notions de l'évaluation, au
+   lieu des techniques ou savoir-faire de chaque notion. Ligne = { cid: "ref:<code>", id (1re notion de l'évaluation qui
+   la travaille), label, pairs: [[notion, niveau]…] (Referentiel.plan, restreint aux notions de l'évaluation), forms }.
+   Une notion qui ne sert aucune compétence garde ses lignes (jjRows). null hors CO. */
+function jjRefRows(ids) {
+  if (typeof Referentiel === "undefined" || !state || !state.profile || Referentiel.of(state.profile) !== "CO") return null;
+  const p = state.profile, seen = new Set(), out = [];
+  for (const y of Referentiel.years(p).slice().reverse()) for (const r of Referentiel.list(p, y)) {
+    if (seen.has(r.code)) continue; seen.add(r.code);
+    const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
+    if (!ps.length) continue;
+    out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: r.label, pairs: ps, forms: r.forms || null });
+  }
+  return out;
+}
+// Lignes de chaque notion pour la grille : référentiel (CO) puis lignes propres des notions sans compétence.
+function jjPer(ids) {
+  const ref = jjRefRows(ids);
+  if (!ref) return ids.map((id) => jjRows(id));
+  const used = new Set(ref.flatMap((r) => r.pairs.map(([i]) => i)));
+  return ids.map((id) => ref.filter((r) => r.id === id).concat(used.has(id) ? [] : jjRows(id)));
+}
 // Étiquette ctx dans une liste ; « divbank-* » = toutes les étiquettes qui commencent par « divbank- ».
 const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
 // Question d'une ligne : niveau fixe, ou forme de la technique cherchée dans les niveaux pref (dans cet ordre) ;
 // jamais hors programme de la classe (horsCO), jamais un problème à parties. null si rien ne convient.
 function jjBuild(row, pref) {
+  if (row.pairs) { /* 30.11 : ligne du référentiel : couples (notion, niveau) rattachés, niveaux pref d'abord, formes de la compétence */
+    const P = shuffle(row.pairs.slice()).sort((a, b) => (pref ? pref.indexOf(a[1]) - pref.indexOf(b[1]) : 0));
+    for (const [id, d] of P) for (let t = 0; t < 60; t++) {
+      let q; try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; }
+      if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, id, q))) continue;
+      const F = row.forms && row.forms[id]; if (F && !F.includes(q.ctx)) continue;
+      if (!q.id) q.id = id;
+      return q;
+    }
+    return null;
+  }
   const lvs = row.lv ? [row.lv] : pref || [1, 2, 3];
   /* 29.11 (publication annulée : « valnum:2 / pythfig:2 (aucune question) ») : une ligne liée à une forme (row.ctx) parmi beaucoup d'autres, ou à un niveau où certaines formes sont des problèmes à parties (refusés ici),
      demande plus de tirages, sinon la compétence manque au test complet de l'élève. */
@@ -107,7 +142,7 @@ function jjBuild(row, pref) {
 function qcmMake(id, d, row) {
   for (let t = 0; t < 30; t++) {
     let q;
-    if (row && row.ctx) { q = jjBuild(row, [1, 2, 3]); if (!q) return null; }
+    if (row && (row.ctx || row.pairs)) { q = jjBuild(row, [1, 2, 3]); if (!q) return null; }
     else { try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; } }
     if (Engine.horsCO && Engine.horsCO(state, id, q)) continue; /* 25.11 : forme hors programme de la classe (9e–10e) */
     if (!q || q.parts || !q.spec || q.spec.kind !== "value" || !isFinite(q.spec.value)) continue;
@@ -120,7 +155,7 @@ function qcmMake(id, d, row) {
     for (const v of qcmNear(g, good, q)) take(v, "");
     if (wrong.length < 3) continue;
     const choices = shuffle([{ f: good, ok: true }, ...wrong]);
-    return { id, d: q.d, q, choices };
+    return { id: q.id || id, d: q.d, q, choices };
   }
   return null;
 }
@@ -135,12 +170,12 @@ function qcmMake(id, d, row) {
 // puis celles cochées ~ ou ✗, puis les plus anciennes ; tout le chapitre passe en quelques tests rapides. L'ordre ci-dessus
 // (base, la plus exigeante, le reste) départage les lignes jamais testées. atAll = toutes les lignes possibles du test.
 function atTypedOk(id, lv, row) {
-  if (row && row.ctx) { const q = jjBuild(row, [1, 2, 3]); return !!(q && q.spec && !q.parts); }
+  if (row && (row.ctx || row.pairs)) { const q = jjBuild(row, [1, 2, 3]); return !!(q && q.spec && !q.parts); }
   for (let t = 0; t < 6; t++) { try { const q = Engine.build(id, lv, 1 + Math.floor(Math.random() * 46655)); if (q && q.spec && !q.parts) return true; } catch (e) {} }
   return false;
 }
 function atAll(ids) {
-  const per = ids.map((id) => jjRows(id)), out = [];
+  const per = jjPer(ids), out = [];
   const add = (c) => {
     if (!c || out.some((o) => o.cid === c.cid)) return;
     if (qcmMake(c.id, c.lv, c)) out.push({ ...c, mode: "qcm", o: out.length });
@@ -173,7 +208,7 @@ function atRows(ids) { return atPick({ all: atAll(ids), runs: [], avant: {} }, i
 const atUntested = (A) => { const L = atLatest(A); return (A.all || []).filter((r) => !L[r.cid]); };
 function atState() {
   const key = state.prep.ids.join();
-  if (!state.autotest || state.autotest.key !== key) { const all = atAll(state.prep.ids); state.autotest = { key, all, rows: null, avant: {}, runs: [] }; }
+  if (!state.autotest || state.autotest.key !== key || (state.autotest.v || 1) !== JJ_V) { const all = atAll(state.prep.ids); state.autotest = { key, v: JJ_V, all, rows: null, avant: {}, runs: [] }; }
   /* 26.11 : autoévaluation reprise d'un code de sauvegarde (Avant et tests rapides seulement) : lignes reconstruites ici.
      29.11 : grille d'avant la rotation (sans « all ») : toutes les lignes reconstruites, les lignes en cours gardées. */
   const A = state.autotest;
@@ -229,16 +264,16 @@ function atTest() {
     // Ligne sans question à choix : question à réponse tapée, un seul essai, correction affichée.
     if (!items[i].it) {
       const row = items[i].row; let q = null;
-      if (row.ctx) q = jjBuild(row, [1, 2, 3]);
+      if (row.ctx || row.pairs) q = jjBuild(row, [1, 2, 3]);
       else for (let t = 0; t < 8 && !(q && q.spec && !q.parts); t++) { try { q = Engine.make(state, row.id, row.lv); } catch (e) { q = null; } }
       if (!q) { i++; return show(i); }
-      (A.lvs = A.lvs || {})[row.cid] = q.d;
+      (A.lvs = A.lvs || {})[row.cid] = q.d; (A.qid = A.qid || {})[row.cid] = q.id || row.id;
       return renderQuestion(q, { eyebrow: head(i, row.label), single: true, track: "autotest",
-        onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, row.id, q.d, res[row.cid]); save(); },
+        onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, q.id || row.id, q.d, res[row.cid]); save(); },
         onNext: () => show(i + 1) });
     }
     const { row, it } = items[i], q = it.q, pct = Math.round((i / items.length) * 100);
-    (A.lvs = A.lvs || {})[row.cid] = it.d;
+    (A.lvs = A.lvs || {})[row.cid] = it.d; (A.qid = A.qid || {})[row.cid] = it.id;
     h(`${brand}<div class="eyebrow">${A.runs.length ? "Test rapide · après" : "Je prépare mon évaluation · étape 2 sur 2"} · ${i + 1} sur ${items.length}<span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
     <div class="card pop"><div class="qmeta"><span class="chip">${row.label}</span></div>
     <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -254,7 +289,7 @@ function atTest() {
       if (!c.ok) b.classList.add("qcm-bad");
       res[row.cid] = c.ok ? 1 : 0;
       if (S) { S.issue = c.ok ? "ok1" : "faux"; S.essais = 1; S.sec = sigSec(S); if (!c.ok) S.rep1 = c.f.slice(0, 20); }
-      Engine.recordComp(state, row.id, it.d, res[row.cid]); save();
+      Engine.recordComp(state, it.id || row.id, it.d, res[row.cid]); save();
       if (typeof buzz === "function") buzz(c.ok);
       if (c.ok) burst();
       const fb = document.getElementById("fb");
@@ -306,7 +341,8 @@ function atGrid(fresh) {
   if (rv) rv.onclick = () => {
     const lvOf = (r) => r.lv || (A.lvs && A.lvs[r.cid]) || 2;
     const pri = weak.filter((r) => A.avant[r.cid] === 2).concat(weak.filter((r) => A.avant[r.cid] !== 2));
-    session = { plan: pri.flatMap((r) => [r.id + "|" + lvOf(r), r.id + "|" + lvOf(r)]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
+    const qi = (r) => (A.qid && A.qid[r.cid]) || r.id; /* 30.11 : ligne du référentiel : la notion de la question posée */
+    session = { plan: pri.flatMap((r) => [qi(r) + "|" + lvOf(r), qi(r) + "|" + lvOf(r)]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
     nextQuestion();
   };
   document.getElementById("again").onclick = atNext;
@@ -322,11 +358,11 @@ function atGrid(fresh) {
 const FT_SEC = 70; // durée estimée d'une question (secondes) ; 30.11 (revue des élèves Claude, n° 1) : 40 → 70 s, niveau 2–3 d'une vraie évaluation
 function ftState(fresh) {
   const key = state.prep.ids.join(), F = state.fullTest;
-  if (!fresh && F && F.key === key && Array.isArray(F.rows)) return F;
+  if (!fresh && F && F.key === key && Array.isArray(F.rows) && (F.v || 1) === JJ_V) return F;
   /* dans l'ordre de l'évaluation (ordre du cours), puis l'ordre des lignes de chaque notion */
-  const ids = state.prep.ids, pos = (r) => jjRows(r.id).findIndex((x) => x.cid === r.cid);
-  const rows = atAll(ids).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx }) => ({ cid, id, label, lv, ctx }));
-  return (state.fullTest = { key, rows, i: 0, res: {}, lvs: {}, start: day(), done: null });
+  const ids = state.prep.ids, per = jjPer(ids), pos = (r) => (per[ids.indexOf(r.id)] || []).findIndex((x) => x.cid === r.cid);
+  const rows = atAll(ids).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx, pairs, forms }) => ({ cid, id, label, lv, ctx, pairs, forms }));
+  return (state.fullTest = { key, v: JJ_V, rows, i: 0, res: {}, lvs: {}, qid: {}, start: day(), done: null });
 }
 const ftMin = (n) => Math.max(1, Math.round((n * FT_SEC) / 60));
 function screenFull() {
@@ -349,24 +385,24 @@ function ftNext() {
   if (F.i >= n) { F.done = day(); if (typeof prepMark === "function") prepMark("complet"); save(); return ftGrid(true); }
   const row = F.rows[F.i], q = jjBuild(row, [2, 3, 1]);
   if (!q) { F.i++; save(); return ftNext(); }
-  F.lvs[row.cid] = q.d; save();
+  F.lvs[row.cid] = q.d; (F.qid = F.qid || {})[row.cid] = q.id || row.id; save();
   renderQuestion(q, { eyebrow: `Test complet · ${F.i + 1} sur ${n} · ${esc(row.label)}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((F.i / n) * 100)}%"></i></span>`, single: true, track: "fulltest",
     pause: () => { save(); screenFull(); },
-    onDone: (r) => { F.res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, row.id, q.d, F.res[row.cid]); F.i++; save(); },
+    onDone: (r) => { F.res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, q.id || row.id, q.d, F.res[row.cid]); F.i++; save(); },
     onNext: () => ftNext() });
 }
 function ftGrid(fresh) {
   const F = ftState(), ok = F.rows.filter((r) => F.res[r.cid] === 1), bad = F.rows.filter((r) => F.res[r.cid] === 0);
   h(`${brand}<div class="eyebrow">Jour J · test complet${F.done ? " du " + ddmm(F.done) : ""}</div><h2>${bad.length ? "Voici ce qui reste à revoir" : "Toutes les compétences réussies !"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Test</span></div>
-  ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}<span class="at-m small muted">${esc(nLabel(r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
+  ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}<span class="at-m small muted">${esc(nLabel((F.qid && F.qid[r.cid]) || r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
   <div class="card stack"><p><b>${ok.length}</b> juste${ok.length > 1 ? "s" : ""} sur ${ok.length + bad.length}</p><p class="small muted">Ce n'est pas une note : c'est la liste de ce qu'il te reste à travailler avant l'évaluation.</p></div>
   ${bad.length ? `<div class="card flat stack"><h3>À revoir</h3>${bad.map((r) => `<div class="small">✗ ${esc(r.label)}</div>`).join("")}
     <button class="btn-primary" id="ftrev">Réviser ces compétences maintenant</button></div>` : ""}
   <div class="row"><button class="btn-ghost" id="ftnew">Refaire le test complet</button><button class="btn-ghost" id="home">Retour</button></div>`);
   if (fresh && !bad.length) burst();
   const rv = document.getElementById("ftrev");
-  if (rv) rv.onclick = () => { session = { plan: bad.flatMap((r) => [r.id + "|" + (r.lv || F.lvs[r.cid] || 2)]).slice(0, 8), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true }; nextQuestion(); };
+  if (rv) rv.onclick = () => { session = { plan: bad.flatMap((r) => [((F.qid && F.qid[r.cid]) || r.id) + "|" + (r.lv || F.lvs[r.cid] || 2)]).slice(0, 8), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true }; nextQuestion(); };
   document.getElementById("ftnew").onclick = () => { ftState(true); save(); screenFull(); };
   document.getElementById("home").onclick = () => { homeTab = "test"; screenHome(); };
 }

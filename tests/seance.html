@@ -267,7 +267,7 @@ try {
   homeTab = "today"; screenHome(); ok(document.querySelectorAll(".door").length === 6, "6 cases sur l'accueil");
   homeTab = "prog"; screenHome(); ok(!document.getElementById("evacom"), "pas de carte dans Progrès (25.11)");
   homeTab = "test"; screenHome(); ok(!!document.getElementById("evacom"), "carte sous Mon test (sans test prévu)");
-  state.prep = { ids: ["fracadd", "rel"], date: addDays(day(), 4) }; screenHome(); ok(!!document.getElementById("evacom"), "carte sous Mon test (test prévu)"); state.prep = null;
+  state.prep = { ids: ["fracadd", "rel"], date: addDays(day(), 4) }; screenHome(); ok(!document.getElementById("evacom"), "pas de carte sous le programme d'une évaluation prévue (30.11, revue des élèves Claude n° 5)"); state.prep = null;
   const s10 = Engine.newState({ system: "CH", grade: 10, track: "college", minutes: 5 }), s11 = state; state = s10; ok(evacomCard() === "", "pas de parcours en 10e"); state = Object.assign(Engine.newState({ system: "CH", grade: 12, track: "college", minutes: 5 })); ok(evacomCard() === "", "pas de parcours en 1re"); state = s11;
   // 4. Sujet affiché à 360 px : pas de débordement.
   homeTab = "test"; screenHome(); document.getElementById("evacom").click();
