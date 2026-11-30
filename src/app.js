@@ -3695,4 +3695,13 @@ function showSplash() {
   const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
   d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500); /* 29.11 : + zoom de la pépite (0,5 → 2 s), texte ensuite, 4,5 s en tout */ /* 28.11 (enseignant) : assez longtemps pour voir l'animation et lire le slogan ; 29.11 (« beaucoup trop vite ») : animation 3 s (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui la ferme */
 }
-if (((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) showSplash();
+/* 30.11 (enseignant) : aussi dans le navigateur sur tablette et ordinateur (classes ecran-tablette / ecran-ordi), une fois
+   par jour au plus (m2m-splash = date du jour, même calcul que l'en-tête de build.py) ; app installée : à chaque ouverture. */
+const splashJour = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const splashInstalle = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
+const splashGrand = /\becran-(tablette|ordi)\b/.test(document.documentElement.className);
+let splashDeja = false; try { splashDeja = localStorage.getItem("m2m-splash") === splashJour(); } catch (e) {}
+if ((splashInstalle || (splashGrand && !splashDeja)) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) {
+  if (!splashInstalle) { try { localStorage.setItem("m2m-splash", splashJour()); } catch (e) {} }
+  showSplash();
+} else document.documentElement.classList.remove("pre-splash"); /* l'en-tête a pu masquer la page (affichage forcé dans les Réglages) */
