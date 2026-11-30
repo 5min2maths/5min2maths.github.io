@@ -247,7 +247,7 @@
             traps: [TR(Ab * L, "C'est le volume ; on demande l'aire totale."), TR(Ab + (a + b + c) * L, "Il y a deux bases triangulaires."), TR(2 * Ab + (a + b) * L, "N'oublie pas la face rectangulaire sur l'hypoténuse.")] }); },
       () => { const R0 = R.int(3, 8), r = R.int(1, R0 - 1), h = R.int(5, 20), k = (R0 * R0 - r * r) * h;
         return Qv("Un tuyau a la forme d'un cylindre creux : rayon extérieur " + M(R0) + " cm, rayon intérieur " + M(r) + " cm, longueur " + M(h) + " cm. Calcule le volume de matière" + PIX + ".", k * Math.PI, M("\\pi \\cdot " + R0 + "^2 \\cdot " + h + " - \\pi \\cdot " + r + "^2 \\cdot " + h + " = " + piT(R0 * R0 * h) + " - " + piT(r * r * h) + " = " + piT(k)) + " cm³.",
-          { canon: k + "π", ctx: "tuyau", guide: [GS("Volume du grand cylindre (nombre devant " + M("\\pi") + ") ?", R0 * R0 * h, M(piT(R0 * R0 * h)) + "."), GS("Volume du trou ?", r * r * h, M(piT(r * r * h)) + "."), GS("Volume de matière (avec " + M("\\pi") + ") ?", k * Math.PI, M(piT(k)) + " cm³.")],
+          { canon: k + "π", ctx: "tuyau", fig: FIG.pipeSection(R0 + " cm", r + " cm", R0, r) /* 30.11 : coupe du tuyau */, guide: [GS("Volume du grand cylindre (nombre devant " + M("\\pi") + ") ?", R0 * R0 * h, M(piT(R0 * R0 * h)) + "."), GS("Volume du trou ?", r * r * h, M(piT(r * r * h)) + "."), GS("Volume de matière (avec " + M("\\pi") + ") ?", k * Math.PI, M(piT(k)) + " cm³.")],
             traps: [TR((R0 - r) ** 2 * h * Math.PI, "On ne soustrait pas les rayons : on soustrait les volumes (" + M("R^2 - r^2") + ")."), TR(R0 * R0 * h * Math.PI, "Il faut retirer le volume du trou.")] }); },
     ],
   };
