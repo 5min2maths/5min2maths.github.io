@@ -15,7 +15,7 @@ window.ensurePacks = () => Promise.resolve();
   const H = decodeURIComponent(location.hash), opt = (k, d) => ((new RegExp(k + "=([^&]+)").exec(H) || [])[1] || d);
   const out = [SimFaibles.HEAD], t0 = _D.now();
   try {
-    const seeds = opt("graines", "1,7,13,29,101").split(",").map(Number), v = opt("v", "").split(",").filter(Boolean), learn2 = opt("m", "") === "learn2", b = +opt("b", "0.3");
+    const seeds = opt("graines", "1,7,13,29,101").split(",").map(Number), v = opt("v", "").split(",").filter(Boolean), learn2 = opt("m", "") === "learn2", b = +opt("b", "0.3"), bx = +opt("bx", "0.3");
     if (opt("part", "") === "testeur") {
       /* 27.11 après-midi (#fidele=1) : le script du testeur compte une leçon dès qu'une question du programme a sa leçon due,
          même en Automatismes ou dans une séance sans leçon (plan.noLesson), où l'app n'en montre pas (src/app.js nextQuestion).
@@ -35,7 +35,7 @@ window.ensurePacks = () => Promise.resolve();
     }
     else for (const cl of opt("classes", "9e,10e,11e,1re").split(","))
       for (const p of opt("profils", "fort,moyen,faible,tresfaible,irregulier").split(","))
-        out.push(SimFaibles.line(SimFaibles.avg(cl, p, { v, learn2, b, jours: +opt("jours", 28) }, seeds)));
+        out.push(SimFaibles.line(SimFaibles.avg(cl, p, { v, learn2, b, bx, jours: +opt("jours", 28) }, seeds)));
   } catch (e) { out.push("EXC " + e.message + " " + e.stack); }
   document.getElementById("out").textContent = out.join("\n") + "\n" + Math.round((_D.now() - t0) / 1000) + " s";
 })();

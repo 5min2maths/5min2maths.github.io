@@ -1617,6 +1617,61 @@ const Engine = {
     if (nx.startsWith("PROB:") || (nid !== id && this.lessonShows(state, plan, i + 1, sess))) return null;
     return id + "|" + Math.max(1, d - 1) + "|" + (kind === "rem" || kind === "carnet" || !kind ? "app" : kind);
   },
+  /* 30.11 (décision de l'enseignant du 28.11, file n° 6 : exemples résolus pour l'élève en difficulté) : 3 paliers qui
+     s'effacent, par notion (s.ex) : 1 = exemple jumeau entièrement résolu AVANT la question (« J'ai compris → à moi »),
+     2 = exemple à compléter (seule la dernière étape), 3 = seul (pas à pas après une erreur, comme avant). Automatique pour
+     l'élève faible (weak4 : en grande difficulté ou sous sa classe), sur une notion nouvelle (jamais travaillée) ou ratée.
+     Jamais : automatismes, problèmes (niveau 4, en parties), Me tester, évaluation, problème de la semaine, « Refaire ».
+     Juste après la leçon de la notion, ou sur la question rejouée après une correction : la leçon (la correction) tient
+     lieu d'exemple, la question suit seule. o : { kind, fmt, weekly, ctest, prep, redo, lessonShown, replay }. */
+  EX_STRUG: true, /* décision de l'enseignant (30.11) : exemples automatiques pour la seule grande difficulté (struggling) ; les autres ont le bouton « Voir un exemple » */
+  EX_MAX: 1, /* décision de l'enseignant (30.11) : au plus 1 exemple automatique par séance */
+  exampleStep(state, id, q, o = {}) {
+    const s = state && state.notions && state.notions[id];
+    if (!s || !q || q.parts || !(q.d >= 1 && q.d < 4) || !q.sol || o.kind === "drill" || o.fmt === "auto" || o.weekly || o.ctest || o.prep || o.redo) return 0;
+    if (o.lessonShown === id || o.replay || (o.shown || 0) >= this.EX_MAX || !(this.EX_STRUG ? this.struggling(state) : this.weak4(state))) return 0;
+    if (s.ex === 1 || s.ex === 2) return s.ex;
+    if (s.ex === undefined && (!s.seen || (s.fails || 0) >= 1)) return 1; /* nouvelle (jamais travaillée), ou ratée la dernière fois */
+    return 0;
+  },
+  /* Palier suivant (après la réponse) : réussite du premier coup = un palier de plus (1 → 2 → 3) ; échec = palier 1 après
+     un exemple, et palier 2 pour une notion « seul » ratée par un élève faible (jamais travaillée : palier 1). Après une
+     leçon ou une question rejouée (o.lessonShown, o.replay), la leçon compte comme palier 1. */
+  exampleResult(state, id, step, ok1, o = {}) {
+    const s = state && state.notions && state.notions[id];
+    if (!s) return;
+    if (step === 1) s.ex = ok1 ? 2 : 1;
+    else if (step === 2) s.ex = ok1 ? 3 : 1;
+    else if ((o.lessonShown === id || o.replay) && this.weak4(state) && (s.ex === undefined || s.ex < 3)) s.ex = ok1 ? 2 : 1;
+    else if (!ok1 && this.weak4(state) && o.kind !== "drill" && o.fmt !== "auto" && !o.ctest && !o.prep && !o.weekly) s.ex = s.ex === 3 ? 2 : s.ex || 1;
+  },
+  /* Palier 2 (exemple à finir) : nombre d'étapes montrées = celles AVANT la première étape où la réponse apparaît (sinon
+     l'exemple « à finir » serait déjà fini : corrigés du type « …, donc x = −4. ») ; 0 si la réponse n'est pas un nombre
+     repérable (expression, couple, fraction écrite en \frac) ou apparaît dès la 1re étape : on montre alors l'exemple résolu. */
+  exampleCut(t) {
+    const st = t && t.sol ? splitSol(t.sol) || [t.sol] : [], sp = t && t.spec;
+    if (st.length < 2 || !sp) return 0;
+    const vals = sp.kind === "value" ? [sp.value] : sp.kind === "set" && Array.isArray(sp.values) ? sp.values : [];
+    if (!vals.length || !vals.every((v) => typeof v === "number" && isFinite(v))) return 0;
+    const fmt = (v) => (sp.round ? (+v).toFixed(Math.max(0, Math.round(-Math.log10(sp.round)))) : String(+(+v).toPrecision(12))).replace(".", ",");
+    const norm = (x) => String(x).replace(/<[^>]+>/g, " ").replace(/\\text\{'\}|'|\\[,;! ]/g, "").replace(/\{,\}/g, ",").replace(/−/g, "-").replace(/\s+/g, "");
+    const has = (txt, v) => new RegExp("(^|[^\\d,])" + fmt(v).replace(/[-,.]/g, "\\$&") + "(?!\\d|,\\d)").test(norm(txt));
+    const k = st.findIndex((x) => vals.some((v) => has(x, v)));
+    return k >= 1 ? k : 0;
+  },
+  /* Exemple jumeau : même notion, même niveau, autres nombres (même contexte ou même forme si possible), corrigé
+     présent ; jamais la même réponse que la question. null si la notion n'en donne pas. */
+  exampleTwin(state, id, q) {
+    if (!q || !q.sol || q.parts) return null;
+    const ans = (x) => JSON.stringify(x.spec || null), same = (x) => (x.ctx && x.ctx === q.ctx ? 2 : 0) + (qForm(x) === qForm(q) ? 1 : 0);
+    let best = null, bs = -1;
+    for (let k = 0; k < 14 && bs < 3; k++) {
+      let c = null; try { c = this.make(state, id, q.d, 1 + Math.floor(Math.random() * 999983)); } catch (e) { c = null; } /* graine : sans toucher à la mémoire des questions récentes */
+      if (!c || c.parts || !c.sol || c.q === q.q || !c.spec || ans(c) === ans(q)) continue;
+      const sc = same(c); if (sc > bs) { best = c; bs = sc; }
+    }
+    return best;
+  },
   remediation(state, id) {
     const s = state.notions[id];
     if (!s || (s.fails || 0) < 2) return null;

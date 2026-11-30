@@ -97,7 +97,8 @@ try {
   ok(p1 === 1 && session.ypg === 1, "question faite (je ne sais pas) : +1 " + p1);
   const rd = document.getElementById("redo"); ok(!!rd, "bouton Refaire");
   if (rd) { rd.click(); document.getElementById("idk").click(); ok(ypPts() === p1, "Refaire : aucun point " + ypPts()); document.getElementById("nx").click(); }
-  while (session && session.i < session.plan.length && document.getElementById("idk")) { document.getElementById("idk").click(); document.getElementById("nx").click(); }
+  /* 30.11 : l'élève qui ne sait pas devient « en difficulté » : exemple résolu avant la question (« J'ai compris → à moi ») */
+  while (session && session.i < session.plan.length && (document.getElementById("idk") || document.getElementById("exgo"))) { if (document.getElementById("exgo")) { document.getElementById("exgo").click(); continue; } document.getElementById("idk").click(); document.getElementById("nx").click(); }
   ok(/Pépites/.test(app.textContent) /* 27.11 : points → pépites */ && ypPts() === 3 + YP.session && /\+13/.test(app.querySelector(".yp-row").textContent) && /avant Apprenti/.test(app.textContent), "fin de séance : +N points · encore X avant… " + (app.querySelector(".yp-row") || {}).textContent);
   // 6) Migration d'un état existant
   const old = mk({ system: "CH", grade: 11 }); delete old.yp; old.gradeNo = { Stratège: 41 }; old.elo.r = 1340; old.elo.n = 200;

@@ -97,6 +97,7 @@ document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHE
 });
 /* ======== carnet (ancienne page tests/carnet.html) ======== */
 Lot.section("carnet", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 // Carnet d'erreurs et programme jusqu'au test (20.11) : parcours complet dans l'app.
 const fails=[], ok=(c,m)=>{if(!c)fails.push(m)};
 const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
@@ -139,6 +140,7 @@ document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHE
 });
 /* ======== revue29 (29.11, /app : revue des élèves Claude du 29.11, n° 1–3) ======== */
 Lot.section("revue29", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 const fails=[], ok=(c,m)=>{if(!c)fails.push(m)};
 const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
 const val=()=>{const q=window.__q;const fr=(v)=>{if(Math.abs(v*1e6-Math.round(v*1e6))<1e-6)return String(+v.toFixed(6));for(let d=2;d<=200;d++){const n=Math.round(v*d);if(Math.abs(n/d-v)<1e-9)return n+"/"+d}return String(v)};return q.canon||fr(q.spec.value)};

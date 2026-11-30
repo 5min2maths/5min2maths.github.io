@@ -20,9 +20,13 @@
      norejouer  sans la règle « rejouer » de l'app ; place2  positionnement tout au niveau 2 (règle d'avant le 27.11)
    Colonnes du 27.11 : « hors année » = année antérieure sans reprise du référentiel (again) ; carnet fin = erreurs dans le
      carnet au bout des 28 jours (pas de séance « Carnet » simulée) ; effacées en séance = règle du 27.11 (grande difficulté).
+   30.11 (exemples résolus, 3 paliers : Engine.exampleStep / exampleResult / exampleTwin, src/app.js screenExample) : la page
+     suit la règle de l'app ; sansexemple = sans (mesure « avant ») ; #bx= effet supposé de l'exemple (palier 1 : p devient
+     p + (1 − p) × bx, palier 2 : × 0,7 bx ; défaut 0,3, comme l'hypothèse « rejouer ») ; durée : +40 s (palier 1), +45 s (palier 2).
+     Le bouton « Voir un exemple » (tous les élèves, à la demande) n'est pas simulé. exmax1, exmax9 : au plus 1 (9) exemple automatique par séance (app : Engine.EX_MAX = 2) ; exstrug : seulement l'élève en grande difficulté (struggling), pas « sous sa classe ».
    Modèle (#m=…) : learn2 = apprentissage deux fois plus rapide (≈ 0,1 logit par occasion, ordre de grandeur publié). */
 (function () {
-  const SEC = { lesson: 75, drill: 25, app: 50, rev: 50, rem: 50, defi: 70, p4: 150, err: 30, easy: 5, place: 55 };
+  const SEC = { lesson: 75, drill: 25, app: 50, rev: 50, rem: 50, defi: 70, p4: 150, err: 30, easy: 5, place: 55, ex1: 40, ex2: 45 };
   const CLASSES = { "9e": { system: "CH", grade: 9, track: "college" }, "10e": { system: "CH", grade: 10, track: "college" },
     "11e": { system: "CH", grade: 11, track: "college" }, "1re": { system: "CH", grade: 12, track: "college" } };
   /* gap : écart au Mathélo de DÉPART de la classe (Engine.newState) ; jour : probabilité de faire sa séance ; p2 : chance au
@@ -55,12 +59,13 @@
     if (typeof PRIM !== "undefined") PRIM.off = V.has("sansprim");
     OFF = new _D(o.debut || "2026-11-09T16:30:00") - _D.now();
     /* variantes du moteur (copies restaurées en fin de simulation) */
-    const E0 = { oldNeed: Engine.oldNeed, updateElo: Engine.updateElo, isRecent: Engine.isRecent, prevPenalty: Engine.prevPenalty }, B = o.b === undefined ? 0.3 : o.b;
+    const E0 = { oldNeed: Engine.oldNeed, updateElo: Engine.updateElo, isRecent: Engine.isRecent, prevPenalty: Engine.prevPenalty }, B = o.b === undefined ? 0.3 : o.b, BX = o.bx === undefined ? 0.3 : o.bx, EX = !!Engine.exampleStep && !V.has("sansexemple");
     if (V.has("bas")) Engine.isRecent = function (s, id) { if (E0.isRecent.call(this, s, id)) return true; if (!this.struggling(s)) return false; const pl = placeOf(NOTIONS.find((n) => n.id === id), s.profile); return !!pl && pl[0] >= s.profile.grade - 2; };
     if (V.has("prereq")) Engine.oldNeed = function (s) { const need = E0.oldNeed.call(this, s); if (this.struggling(s)) { const el = this.eligible(s); for (const id of el) if (this.isRecent(s, id) && s.notions[id].seen > 0) for (const p of PREREQ[id] || []) if (el.includes(p) && !this.isRecent(s, p)) need.add(p); } return need; };
     /* 27.11 : variante « reprise » : les reprises du référentiel (again) passent aussi après les notions propres à l'année */
     if (V.has("reprise") && E0.prevPenalty) Engine.prevPenalty = function (s) { const out = E0.prevPenalty.call(this, s), g = s.profile.grade; for (const id of this.eligible(s)) { const n = NOTIONS.find((x) => x.id === id), pl = placeOf(n, s.profile), st = s.notions[id]; if (pl && pl[0] < g && (n.again || []).includes(g) && !(st.seen > 0 && (st.m < 0.45 || (st.fails || 0) >= 2))) out.add(id); } return out; };
     if (V.has("eloaide")) Engine.updateElo = function (s, id, d, score, w = 1) { return E0.updateElo.call(this, s, id, d, score, score < 0.5 && this.struggling(s) ? w * 0.5 : w); };
+    const EXM0 = Engine.EX_MAX; { const mx = [...V].find((x) => /^exmax\d$/.test(x)); if (mx && EXM0 !== undefined) Engine.EX_MAX = +mx.slice(5); } const EXS0 = Engine.EX_STRUG; if (V.has("exstrug")) Engine.EX_STRUG = true;
     try {
       state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state);
       const elo0 = state.elo.r, A = elo0 + pr.gap, skill = {}, lastSeen = {};
@@ -68,7 +73,7 @@
       const MK = {}, track = (id, dd) => { const k = (MK[id] = MK[id] || { n: 0, d0: dd, old: null, neu: null }), x = state.notions[id]; k.n++;
         if (k.old === null && x.seen > 0 && x.m >= 0.7) k.old = [k.n, dd - k.d0]; if (k.neu === null && Engine.mastered && Engine.mastered(x)) k.neu = [k.n, dd - k.d0]; };
       const R = { q: 0, ok1: 0, lvSum: 0, pSum: 0, sessions: 0, lessons: 0, frustr: 0, decour: 0, endFail: 0, startFail: 0, abandons: 0, old: 0, secs: [], dElo: [],
-        eloNeg: 0, low: 0, prev: 0, fixed: 0, redo: 0, prim: 0, primOk: 0, primSess: 0, lastWk: [0, 0], err: [], placeQ: 0, placeSec: 0, placeElo: 0, eased: 0, remed: 0, maxDecourRun: 0 };
+        eloNeg: 0, low: 0, prev: 0, fixed: 0, redo: 0, prim: 0, primOk: 0, primSess: 0, lastWk: [0, 0], err: [], placeQ: 0, placeSec: 0, placeElo: 0, eased: 0, remed: 0, maxDecourRun: 0, ex1: 0, ex2: 0, exSec: 0, exOk: 0 };
       /* positionnement (jour 0) : 5 questions de niveau 2, arrêt après 3 ratés */
       { const plan = Engine.placementPlan(state); let miss = 0, okN = 0; const e0 = state.elo.r, pd0 = V.has("place1") ? 1 : Math.min(2, difficultyCap(state.profile));
         for (const [pi, id] of plan.entries()) { if (miss >= 3) break; const pd = Engine.placementLevel && !V.has("place2") && !V.has("place1") ? Engine.placementLevel(state, pi) : pd0; let q; try { q = Engine.make(state, id, pd); } catch (e) { R.err.push("place " + id); continue; }
@@ -91,7 +96,7 @@
         if (V.has("echauf") && below && plan.length >= 3) { const id0 = String(plan[0]).split("|")[0]; if (!Engine.lessonDue(state, id0)) { const e = easyPick(state, plan, fmt === "auto"); if (e) plan[0] = e; } }
         R.sessions++;
         const S = { plan, i: 0, lessonAt: fmt === "auto" || plan.noLesson ? null : (plan.length && Engine.lessonDue(state, String(plan[0]).split("|")[0]) ? 0 : null), lessonDone: false, remed: new Set(), skips: 0, failRun: 0, easeN: 0 };
-        let boostAt = -1, redoUsed = false;
+        let boostAt = -1, redoUsed = false, exN = 0;
         let sessOk = 0, sessN = 0, secs = 0, lessonShown = null, eased = false, drillSwap = 0, lastOk = null, firstOk = null, finished = false;
         const eS = state.elo.r;
         while (S.i < S.plan.length) {
@@ -115,6 +120,11 @@
           lastSeen[id] = today;
           const item = itemRating(state.profile, id, d); let p1 = P(sk(id), item);
           if (boostAt === S.i) p1 = p1 + (1 - p1) * B;
+          /* 30.11 : exemple résolu avant la question (règle de l'app) */
+          const exCtx = { kind, fmt, lessonShown, replay: boostAt === S.i, shown: exN };
+          let exS = EX ? Engine.exampleStep(state, id, q, exCtx) : 0;
+          if (exS) { const tw = Engine.exampleTwin(state, id, q); if (!tw) exS = 0; else if (exS === 2 && !Engine.exampleCut(tw)) exS = 1; }
+          if (exS) { p1 = p1 + (1 - p1) * (exS === 1 ? BX : 0.7 * BX); const t = exS === 1 ? SEC.ex1 : SEC.ex2; secs += t; R.exSec += t; R["ex" + exS]++; exN++; }
           if (p1 > 0.93 && S.skips < 3 && rnd() < pr.easy && d < 4) {
             S.skips++; secs += SEC.easy; const r = Engine.tooEasy(state, id, d, kind);
             if (r.next) S.plan[S.i] = r.next; else S.i++; continue;
@@ -125,6 +135,8 @@
           const partial = q.parts ? (solved ? (tries === 1 ? 1 : 0.6) : 0.2) : undefined;
           const sc = Engine.record(state, id, d, tries, solved, partial, q); track(id, dd);
           const ok1 = solved && tries === 1;
+          if (EX) Engine.exampleResult(state, id, exS, ok1, exCtx);
+          if (exS && ok1) R.exOk++;
           S.failRun = ok1 ? 0 : S.failRun + 1;
           /* 27.11 : règle de l'app (Engine.replayNext, src/app.js onDone) si elle existe ; sinon la variante « rejouer » */
           const rp = Engine.replayNext && !V.has("norejouer") && !redoUsed && fmt !== "auto" && !q.parts && !ok1 ? Engine.replayNext(state, S.plan, S.i, id, d, kind, { noLesson: plan.noLesson, lessonDone: S.lessonDone, lessonAt: S.lessonAt, fmt }) : null;
@@ -163,8 +175,8 @@
       return { cl, pname, A: Math.round(A), elo0, elo: state.elo.r, q: R.q, sessions: R.sessions, ok1: R.q ? R.ok1 / R.q : 0, ok1last: R.lastWk[0] ? R.lastWk[1] / R.lastWk[0] : null,
         pAvg: R.q ? R.pSum / R.q : 0, lvAvg: R.q ? R.lvSum / R.q : 0, frustr: R.frustr, decour: R.decour, maxDecourRun: R.maxDecourRun, endFail: R.endFail, startFail: R.startFail,
         abandons: R.abandons, low: R.low, prev: R.prev, fixed: R.fixed, carnetFin: carnet.size, redo: R.redo, lessons: R.lessons, old: R.old, eased: R.eased, remed: R.remed, eloNeg: R.eloNeg, placeElo: R.placeElo, place1st: R.place1st || 0, placeOk: R.placeOk, placeQ: R.placeQ, placeSec: R.placeSec,
-        secAvg: R.secs.length ? R.secs.reduce((a, b) => a + b, 0) / R.secs.length : 0, secMax: Math.max(0, ...R.secs), prim: R.prim, primOk: R.primOk, primSess: R.primSess, streak: state.streak.best || 0, err: R.err.slice(0, 3), mk: Object.values(MK) };
-    } finally { Engine.oldNeed = E0.oldNeed; Engine.updateElo = E0.updateElo; Engine.isRecent = E0.isRecent; if (E0.prevPenalty) Engine.prevPenalty = E0.prevPenalty; }
+        secAvg: R.secs.length ? R.secs.reduce((a, b) => a + b, 0) / R.secs.length : 0, secMax: Math.max(0, ...R.secs), prim: R.prim, primOk: R.primOk, primSess: R.primSess, streak: state.streak.best || 0, ex1: R.ex1, ex2: R.ex2, exSec: R.exSec, exOk: R.exOk, err: R.err.slice(0, 3), mk: Object.values(MK) };
+    } finally { if (EXM0 !== undefined) Engine.EX_MAX = EXM0; Engine.EX_STRUG = EXS0; Engine.oldNeed = E0.oldNeed; Engine.updateElo = E0.updateElo; Engine.isRecent = E0.isRecent; if (E0.prevPenalty) Engine.prevPenalty = E0.prevPenalty; }
   }
   /* moyenne sur les graines */
   function avg(cl, pname, o, seeds) {
@@ -173,11 +185,11 @@
     return { cl, pname, ok1: m("ok1"), ok1last: m("ok1last"), pAvg: m("pAvg"), lvAvg: m("lvAvg"), dElo: m("elo") - m("elo0"), placeElo: m("placeElo"), place1st: m("place1st"), placeOk: m("placeOk"), placeQ: m("placeQ"), gapVrai: m("A") - m("elo"),
       secAvg: m("secAvg"), secMax: Math.max(...rs.map((r) => r.secMax)), sessions: m("sessions"), q: m("q"), abandons: m("abandons") / S, frustr: m("frustr") / S, decour: m("decour") / S,
       endFail: m("endFail") / S, startFail: m("startFail") / S, lessons: m("lessons") / S, old: m("old") / Math.max(1, m("q")), eased: m("eased") / S, eloNeg: m("eloNeg") / S, low: m("low") / Math.max(1, m("q")), prev: m("prev") / Math.max(1, m("q")), fixed: m("fixed"), carnetFin: m("carnetFin"), redo: m("redo") / S, streak: m("streak"),
-      maxDecourRun: m("maxDecourRun"), prim: m("prim") / Math.max(1, m("q")), primOk: m("primOk") / Math.max(1e-9, m("prim")), primSess: m("primSess") / S, err: rs.flatMap((r) => r.err).slice(0, 3) };
+      maxDecourRun: m("maxDecourRun"), ex1: m("ex1") / S, ex2: m("ex2") / S, exSec: m("exSec") / S, exOk: m("exOk") / Math.max(1e-9, m("ex1") + m("ex2")), exAny: m("ex1") + m("ex2"), prim: m("prim") / Math.max(1, m("q")), primOk: m("primOk") / Math.max(1e-9, m("prim")), primSess: m("primSess") / S, err: rs.flatMap((r) => r.err).slice(0, 3) };
   }
   const pc = (x) => (x === null || isNaN(x) ? "–" : Math.round(x * 100) + "%");
   const line = (a) => [a.cl, a.pname, pc(a.ok1), pc(a.ok1last), pc(a.pAvg), a.lvAvg.toFixed(2), Math.round(a.dElo), Math.round(a.placeElo), Math.round(a.gapVrai), Math.round(a.secAvg), a.secMax,
-    pc(a.abandons), pc(a.frustr), pc(a.decour), a.maxDecourRun.toFixed(1), pc(a.endFail), pc(a.startFail), a.lessons.toFixed(2), pc(a.old), pc(a.low), pc(a.prev), a.redo.toFixed(2), a.carnetFin.toFixed(1), a.fixed.toFixed(1), pc(a.eloNeg), pc(a.place1st), a.placeOk.toFixed(1) + "/" + a.placeQ.toFixed(1), a.streak.toFixed(1), a.sessions.toFixed(1), pc(a.prim), a.prim ? pc(a.primOk) : "–", pc(a.primSess)].join(" | ") + (a.err.length ? " ERR " + a.err.join(";") : "");
-  const HEAD = "classe | profil | 1er essai | dern. sem. | p prévu | niveau moy. | Δ Mathélo | Δ positionnement | vrai−Mathélo fin | s/séance | s max | abandons | sans réussite | décourageantes | pire suite décour. | fin sur échec | début sur échec | leçons/séance | anciennes | année inf. | hors année (sans reprise) | rejouées/séance | carnet fin | effacées en séance | séances Mathélo<0 | posit. 1re juste | posit. justes | série max | séances | part prim. | prim. 1er essai | séances avec prim.";
+    pc(a.abandons), pc(a.frustr), pc(a.decour), a.maxDecourRun.toFixed(1), pc(a.endFail), pc(a.startFail), a.lessons.toFixed(2), pc(a.old), pc(a.low), pc(a.prev), a.redo.toFixed(2), a.carnetFin.toFixed(1), a.fixed.toFixed(1), pc(a.eloNeg), pc(a.place1st), a.placeOk.toFixed(1) + "/" + a.placeQ.toFixed(1), a.streak.toFixed(1), a.sessions.toFixed(1), pc(a.prim), a.prim ? pc(a.primOk) : "–", pc(a.primSess), a.ex1.toFixed(2) + " · " + a.ex2.toFixed(2), Math.round(a.exSec), a.exAny ? pc(a.exOk) : "–"].join(" | ") + (a.err.length ? " ERR " + a.err.join(";") : "");
+  const HEAD = "classe | profil | 1er essai | dern. sem. | p prévu | niveau moy. | Δ Mathélo | Δ positionnement | vrai−Mathélo fin | s/séance | s max | abandons | sans réussite | décourageantes | pire suite décour. | fin sur échec | début sur échec | leçons/séance | anciennes | année inf. | hors année (sans reprise) | rejouées/séance | carnet fin | effacées en séance | séances Mathélo<0 | posit. 1re juste | posit. justes | série max | séances | part prim. | prim. 1er essai | séances avec prim. | exemples/séance (résolus · à finir) | s d'exemple/séance | 1er essai après exemple";
   window.SimFaibles = { simulate, avg, line, HEAD, PROFILS, CLASSES };
 })();
