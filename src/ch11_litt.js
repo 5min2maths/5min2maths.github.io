@@ -406,7 +406,7 @@
      type de technique. Avant : niveau 1 = mise en évidence seule, niveau 2 = identités seules, niveau 3 = trinômes et « au
      maximum » ; un élève qui s'entraînait au niveau 1 ne voyait jamais d'identité (testé par l'enseignant le 28.11).
      Désormais chaque niveau mélange mise en évidence, identités, trinôme, « au maximum », « trouve l'erreur » :
-     niveau 1 = cas directs (facteur commun évident, petits carrés, trinôme à petits nombres positifs) ;
+     niveau 1 = cas directs (facteur commun évident, petits carrés ; trinôme à partir du niveau 2, décision du 30.11 soir) ;
      niveau 2 = coefficients, facteur binôme, a² − b²x², choisir la méthode ;
      niveau 3 = plusieurs étapes (mise en évidence puis identité, (x + a)² − b², trinôme après mise en évidence).
      Les techniques (TECH.factor, plus bas) servent la grille « Je sais… » et le test complet du Jour J (src/qcm.js). */
@@ -436,12 +436,6 @@
         return Qx("Factorise : " + M("x^2 " + sg(s) + " " + 2 * a + "x + " + a * a) + ".", e, "C'est un carré parfait : " + M("x^2 " + sg(s) + " 2 \\cdot x \\cdot " + a + " + " + a + "^2 = (x " + sg(s) + " " + a + ")^2") + ".",
           { ...prod, ctx: "carre", guide: [GS(M(a * a) + " est le carré de :", a, M(a) + "."), GX("Vérifie le double produit (" + M(2 * a + "x") + ") et écris le carré :", e, M("(x " + sg(s) + " " + a + ")^2") + ".", "product")],
             traps: [TX("(x-" + a + ")*(x+" + a + ")", "Ça, c'est " + M("x^2 - " + a * a) + ". Ici il y a un double produit : c'est un carré."), TX("(x" + (s > 0 ? "-" : "+") + a + ")^2", "Le signe du double produit (" + M((s > 0 ? "+" : "-") + 2 * a + "x") + ") est celui de la parenthèse.")] }); },
-      // trinôme à petits nombres positifs : (x + a)(x + b)
-      () => { let a, b; do { a = R.int(1, 5); b = R.int(1, 5); } while (a === b || a * b === a + b); const e = fxe(a) + "*" + fxe(b), T = trinT(a + b, a * b);
-        return Qx("Factorise " + M(T) + " sous la forme " + M("(x + \\ldots)(x + \\ldots)") + ".", e,
-          "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + ". Donc " + M(T + " = (" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ". Contrôle en développant.",
-          { ...prod, ctx: "trinome-pos", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : le plus petit ?", Math.min(a, b), M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + " : " + M(a + " \\cdot " + b + " = " + a * b) + ", " + M(a + " + " + b + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ".", "product")],
-            traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M("+" + (a + b)) + "."), TX(fxe(a * b) + "*" + fxe(1), "Le produit " + M(a * b + " \\cdot 1") + " est juste, mais la somme " + M(a * b + " + 1") + " ne donne pas " + M(a + b) + ".")] }); },
       // trouve l'erreur : différence de carrés écrite comme un carré (ou l'inverse)
       () => { const a = R.int(2, 6), w = camarade(), v = R.rand() < 0.5;
         if (v) { const e = "(x-" + a + ")*(x+" + a + ")";
@@ -510,6 +504,12 @@
           "Erreur : en développant " + M(g + "x \\cdot " + a + "x") + ", on obtient " + M(g * a + "x^2") + " seulement : le deuxième terme a disparu. " + M(g + "x \\div " + g + "x = 1") + " : il reste " + M("1") + " dans la parenthèse. " + M(g * a + "x^2 + " + g + "x = " + g + "x(" + a + "x + 1)") + ".",
           { ...prod, ctx: "erreur-mise", guide: [GS("Que reste-t-il de " + M(g + "x") + " quand on le divise par " + M(g + "x") + " ?", 1, M("1") + " : il ne disparaît pas."), GX("La bonne factorisation :", e, M(g + "x(" + a + "x + 1)") + ".", "product")],
             traps: [TX(g + "*x*" + a + "*x", "C'est la réponse de " + w + " : développe-la, le terme " + M(g + "x") + " manque."), TX(g + "*x*(" + a + "*x)", "Il reste " + M("1") + " de " + M(g + "x") + " : " + M(g + "x(" + a + "x + 1)") + ".")] }); },
+      // trinôme à petits nombres positifs : (x + a)(x + b) — 30.11 soir (décision de l'enseignant) : à partir du niveau 2 seulement
+      () => { let a, b; do { a = R.int(1, 5); b = R.int(1, 5); } while (a === b || a * b === a + b); const e = fxe(a) + "*" + fxe(b), T = trinT(a + b, a * b);
+        return Qx("Factorise " + M(T) + " sous la forme " + M("(x + \\ldots)(x + \\ldots)") + ".", e,
+          "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + ". Donc " + M(T + " = (" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ". Contrôle en développant.",
+          { ...prod, ctx: "trinome-pos", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : le plus petit ?", Math.min(a, b), M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + " : " + M(a + " \\cdot " + b + " = " + a * b) + ", " + M(a + " + " + b + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ".", "product")],
+            traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M("+" + (a + b)) + "."), TX(fxe(a * b) + "*" + fxe(1), "Le produit " + M(a * b + " \\cdot 1") + " est juste, mais la somme " + M(a * b + " + 1") + " ne donne pas " + M(a + b) + ".")] }); },
     ],
     3: [
       () => { const k = R.int(2, 5), a = R.int(2, 7), e = k + "*(x-" + a + ")*(x+" + a + ")";
@@ -689,7 +689,7 @@
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { demoalg: [(q) => /^(divbank|critere-[79]|absurde)/.test(String(q.ctx || ""))] });
   Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), { demoalg: {
-    label: "Prouver en algèbre", /* 29.11 : décision de l'enseignant (« preuves courtes » de la séquence de 11e) */
+    label: "Prouver", /* 29.11 : décision de l'enseignant (« preuves courtes » de la séquence de 11e) ; 30.11 soir : « Prouver » (plus « Prouver en algèbre ») */
     hint: "Écris les nombres avec une lettre (n, n + 1 ; pair 2n, impair 2n + 1), développe et réduis, puis mets en évidence le facteur voulu : la parenthèse doit être un entier.",
     lesson: { regle: "Pour démontrer qu'une propriété est vraie pour tous les entiers, on écrit les nombres avec une lettre (\\(n\\), \\(n + 1\\) ; un pair \\(2n\\), un impair \\(2n + 1\\)), on calcule (développer, réduire), puis on fait apparaître la conclusion : « \\(= 3 \\cdot (\\text{entier})\\) » pour un multiple de 3, « \\(= 2 \\cdot (\\text{entier}) + 1\\) » pour un impair, « \\(= (\\ldots)^2\\) » pour un carré. Un contre-exemple suffit pour montrer qu'une affirmation est fausse.",
       exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\((n + 1)^2 - n^2 = 2n + 1\\) : la différence des carrés de deux entiers consécutifs est impaire."],
@@ -727,7 +727,7 @@
     parenth: ["Supprimer une parenthèse précédée de −", "Supprimer plusieurs parenthèses", "Parenthèses et crochets"],
     distrib: ["Développer (simple et double distributivité)", "Développer avec coefficients et signes", "Développer et réduire une expression"], /* 29.11 : niveaux = difficulté (double distributivité dès le niveau 1) */
     idrem: ["Développer (a ± b)² et (a + b)(a − b)", "Identités avec coefficients", "Utiliser les identités (calcul, différence)"],
-    factor: ["Factoriser : cas directs (facteur commun, identités, trinôme)", "Factoriser avec coefficients ; choisir la méthode", "Factoriser au maximum, en plusieurs étapes"], /* 29.11 : niveaux = difficulté */
+    factor: ["Factoriser : cas directs (facteur commun, identités)", "Factoriser avec coefficients, trinôme ; choisir la méthode", "Factoriser au maximum, en plusieurs étapes"], /* 29.11 : niveaux = difficulté */
   });
   /* 29.11 (Jour J : « les niveaux règlent la difficulté, pas le type de technique ») : techniques d'une notion dont les
      niveaux mélangent les techniques. Chaque ligne = [libellé « Je sais… », étiquettes ctx des formes qui l'entraînent].

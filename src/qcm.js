@@ -97,18 +97,23 @@ function jjRefRows(ids) {
   const p = state.profile, seen = new Set(), out = [];
   for (const y of Referentiel.years(p).slice().reverse()) for (const r of Referentiel.list(p, y)) {
     if (seen.has(r.code)) continue; seen.add(r.code);
+    if (jjHors(p).codes.includes(r.code)) continue; /* 30.11 soir : ligne retirée du Jour J de la classe (JJ_HORS) */
     const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
     if (!ps.length) continue;
     out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: r.label, pairs: ps, forms: r.forms || null });
   }
   return out;
 }
+/* 30.11 soir (décision de l'enseignant) : lignes retirées du Jour J d'une classe du CO, définies dans le paquet de la classe
+   (globalThis.JJ_HORS[année] = { codes : compétences du référentiel, ids : notions sans ligne propre }) ; 11e : isométries
+   (9ES5.01, reprise de 9e–10e au chapitre Transformations). */
+function jjHors(p) { const H = typeof JJ_HORS !== "undefined" && p && p.system === "CH" && p.track !== "mp" && JJ_HORS[p.grade]; return { codes: (H && H.codes) || [], ids: (H && H.ids) || [] }; }
 // Lignes de chaque notion pour la grille : référentiel (CO) puis lignes propres des notions sans compétence.
 function jjPer(ids) {
   const ref = jjRefRows(ids);
   if (!ref) return ids.map((id) => jjRows(id));
-  const used = new Set(ref.flatMap((r) => r.pairs.map(([i]) => i)));
-  return ids.map((id) => ref.filter((r) => r.id === id).concat(used.has(id) ? [] : jjRows(id)));
+  const used = new Set(ref.flatMap((r) => r.pairs.map(([i]) => i))), hors = jjHors(state.profile).ids;
+  return ids.map((id) => ref.filter((r) => r.id === id).concat(used.has(id) || hors.includes(id) ? [] : jjRows(id)));
 }
 // Étiquette ctx dans une liste ; « divbank-* » = toutes les étiquettes qui commencent par « divbank- ».
 const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
@@ -361,8 +366,21 @@ function ftState(fresh) {
   if (!fresh && F && F.key === key && Array.isArray(F.rows) && (F.v || 1) === JJ_V) return F;
   /* dans l'ordre de l'évaluation (ordre du cours), puis l'ordre des lignes de chaque notion */
   const ids = state.prep.ids, per = jjPer(ids), pos = (r) => (per[ids.indexOf(r.id)] || []).findIndex((x) => x.cid === r.cid);
-  const rows = atAll(ids).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx, pairs, forms }) => ({ cid, id, label, lv, ctx, pairs, forms }));
+  const rows = ftCap(atAll(ids)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx, pairs, forms }) => ({ cid, id, label, lv, ctx, pairs, forms }));
   return (state.fullTest = { key, v: JJ_V, rows, i: 0, res: {}, lvs: {}, qid: {}, start: day(), done: null });
+}
+/* 30.11 soir (décision de l'enseignant) : test complet ≈ 15 min, FT_MAX questions au plus. Choix : d'abord chaque compétence
+   du plan d'études (lignes du référentiel, CO), puis les niveaux (une ligne par notion et par niveau pas encore couvert),
+   puis le reste, dans l'ordre de atAll ; l'ordre du cours est rétabli ensuite (ftState). */
+const FT_MAX = 24;
+function ftCap(all) {
+  if (all.length <= FT_MAX) return all;
+  const pick = [], cov = new Set(), key = (r) => r.id + "|" + (r.lv || 0);
+  const take = (r) => { if (pick.length < FT_MAX && !pick.includes(r)) { pick.push(r); cov.add(key(r)); } };
+  all.filter((r) => r.pairs).forEach(take);
+  all.filter((r) => !r.pairs).forEach((r) => { if (!cov.has(key(r))) take(r); });
+  all.forEach(take);
+  return all.filter((r) => pick.includes(r));
 }
 const ftMin = (n) => Math.max(1, Math.round((n * FT_SEC) / 60));
 function screenFull() {

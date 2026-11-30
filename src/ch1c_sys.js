@@ -719,6 +719,46 @@
   SPROB[2].push(echange);
   SPROB[3].push(poches, nombres3);
 
+  // ===================== 30.11 soir : décisions de l'enseignant (Systèmes de 11e) =====================
+  /* (1) « Lis la solution sur le graphique » au niveau 1 de sys2 en 11e (question 1a de l'évaluation de 11e : représentation
+     graphique) : deux droites tracées à partir des équations, point d'intersection entier, jamais écrit ni marqué.
+     (2) Problèmes repris de la 1re Collège (courant, concentration, trains, chiffres) au niveau 3 seulement en 11e ; deux formes
+     de 11e au niveau 2 (triangle isocèle, âges dans k ans) pour garder trois techniques et quatre formes. Entrées VARX
+     (f.co = [11], f.only, comme eq1) : la 1re Collège et la France gardent exactement leur tirage. */
+  const lectureGraphe = () => { let x0, y0, a, c, b, d; do { x0 = nz(-4, 4); y0 = nz(-4, 4); a = pk([-2, -1, 1, 2, 3]); c = pk([-3, -2, -1, 1, 2]); b = y0 - a * x0; d = y0 + c * x0; } while (a === -c || x0 === y0 || Math.abs(b) > 7 || Math.abs(d) > 7 || b === 0 || d === 0);
+    /* 1re équation y = ax + b ; 2e écrite « cx + y = d » (droite y = −cx + d) */
+    const e2 = (c === 1 ? "" : c === -1 ? "-" : c) + "x + y = " + d;
+    return QP("Le graphique montre les droites d'équations " + M("y = " + lin(a, b)) + " et " + M(e2) + ". Lis la solution du système " + sys("y = " + lin(a, b), e2) + " sur le graphique." + PAIR, [x0, y0],
+      "La solution est le point d'intersection des deux droites, lu sur le quadrillage : " + pairT([x0, y0]) + ". Contrôle : " + M(y0 + " = " + pT(a) + " \\cdot " + pT(x0) + (b < 0 ? " - " + -b : " + " + b)) + " et " + M(pT(c) + " \\cdot " + pT(x0) + " + " + pT(y0) + " = " + d) + ".",
+      { ctx: "lecture-graphe", co: [11], fig: FIG.plot([{ f: (x) => a * x + b }, { f: (x) => -c * x + d }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6], label: "deux droites dans un repère" }),
+        guide: [GN("Repère le point où les deux droites se coupent. Son abscisse ?", x0, M("x = " + x0) + "."), GN("Son ordonnée ?", y0, M("y = " + y0) + "."), GP("Contrôle dans les deux équations ; la solution « x ; y » ?", [x0, y0], pairT([x0, y0]) + ".")],
+        traps: [TP([y0, x0], "Un point s'écrit (abscisse ; ordonnée) : x d'abord."), TP([0, b], "C'est l'ordonnée à l'origine d'une droite, pas le point d'intersection."), TP([0, d], "C'est l'ordonnée à l'origine de la 2e droite.")] }); };
+  const isoPerim = () => { const cote = R.int(6, 20), dlt = R.int(2, 7), plus = R.rand() < 0.5, base = plus ? cote + dlt : cote - dlt, P0 = 2 * cote + base; if (base < 3 || 2 * cote <= base) return null;
+    return QP("Un triangle isocèle a un périmètre de " + M(P0) + " cm. Sa base mesure " + M(dlt) + " cm de " + (plus ? "plus" : "moins") + " que chacun des deux côtés égaux. Combien mesurent un côté égal, puis la base (en cm) ? Réponds « côté ; base ».", [cote, base],
+      sys("2x + y = " + P0, "y = x " + (plus ? "+ " : "- ") + dlt) + " : " + M("2x + x " + (plus ? "+ " : "- ") + dlt + " = " + P0) + ", " + M("3x = " + 3 * cote) + ", " + M("x = " + cote) + " ; " + M("y = " + base) + ". Contrôle : " + M(cote + " + " + cote + " + " + base + " = " + P0) + ".",
+      { ctx: "iso-perim", co: [11], guide: [GN("Avec " + M("x") + " (côté égal) et " + M("y") + " (base) : " + M("2x + y = " + P0) + " et " + M("y = x " + (plus ? "+ " : "- ") + dlt) + ". En remplaçant, " + M("3x") + " = ?", 3 * cote, M("3x = " + P0 + (plus ? " - " : " + ") + dlt + " = " + 3 * cote) + "."), GP("Réponse « côté ; base » ?", [cote, base], pairT([cote, base]) + ".")],
+        traps: [TP([base, cote], "Dans l'ordre demandé : le côté égal d'abord."), TP([(P0 - (plus ? dlt : -dlt)) / 2, base], "Il y a DEUX côtés égaux : 2x + y = " + P0 + ".")] }); };
+  const agesFutur = () => { const [m, n] = pk([[3, 2], [4, 2], [4, 3], [5, 3], [5, 2]]), y = R.int(4, 14), k = ((m - n) * y) / (n - 1), x = m * y; if (!Number.isInteger(k) || k < 2 || k > 24 || x < 20 || x > 60) return null;
+    const [A, B] = pk([["une mère", "sa fille"], ["un père", "son fils"], ["une grand-mère", "sa petite-fille"], ["un oncle", "son neveu"]]), mot = (v) => ({ 2: "deux", 3: "trois", 4: "quatre", 5: "cinq" })[v];
+    return QP("Aujourd'hui, " + A + " a " + mot(m) + " fois l'âge de " + B + ". Dans " + k + " ans, " + (/^une /.test(A) ? "elle" : "il") + " aura " + mot(n) + " fois l'âge de " + B + ". Quels sont leurs âges aujourd'hui ? Réponds « âge de l'adulte ; âge de l'enfant ».", [x, y],
+      sys("x = " + m + "y", "x + " + k + " = " + n + "(y + " + k + ")") + " : " + M(m + "y + " + k + " = " + n + "y + " + n * k) + ", " + M((m - n === 1 ? "" : m - n) + "y = " + (n - 1) * k) + ", " + M("y = " + y) + " ; " + M("x = " + x) + ". Contrôle : dans " + k + " ans, " + (x + k) + " = " + n + " · " + (y + k) + ".",
+      { ctx: "ages-futur", co: [11], guide: [GN("Avec " + M("x") + " (adulte) et " + M("y") + " (enfant) : " + M("x = " + m + "y") + " et " + M("x + " + k + " = " + n + "(y + " + k + ")") + ". En remplaçant, " + M((m - n === 1 ? "" : m - n) + "y = " + (n - 1) * k) + ". " + M("y") + " = ?", y, M("y = " + y) + "."), GP("Réponse « adulte ; enfant » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "Dans l'ordre demandé : l'âge de l'adulte d'abord."), TP([n * (y + k) , y + k], "Ce sont les âges dans " + k + " ans ; on demande les âges d'aujourd'hui.")] }); };
+  {
+    const byCtx = (L, cx) => L.filter((f) => { for (let t = 0; t < 60; t++) { try { const q = f(); if (q && q.ctx === cx) return true; } catch (e) { /* tirage */ } } return false; });
+    const P1C = ["courant", "concentration", "trains", "chiffres"];
+    const S11 = {
+      sys2: { 1: SYS2[1].concat([lectureGraphe]) },
+      sysprob: { 2: [...byCtx(SPROB[2], "echange"), ...byCtx(SPROB[2], "melange"), isoPerim, agesFutur], 3: SPROB[3].concat(byCtx(SPROB[2], "courant"), byCtx(SPROB[2], "chiffres")) },
+    };
+    if (S11.sysprob[3].length < SPROB[3].length + 2 || S11.sysprob[2].length !== 4) throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables (" + S11.sysprob[2].length + ", " + S11.sysprob[3].length + ")");
+    if (typeof VARX !== "undefined") for (const id in S11) for (const lv in S11[id]) {
+      const L = S11[id][lv], f = () => { let q = null; for (let t = 0; t < 30 && !q; t++) q = L[Math.floor(R.rand() * L.length)](); if (q) q.co = [11]; return q; };
+      f.co = [11]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+    }
+    globalThis.SYS11_1C = P1C; // problèmes de 1re Collège (niveau 3 seulement en 11e) : lu par tests/ref_co.js
+  }
+
   const ALL = { sys2: SYS2, sysprob: SPROB, sysgraph: SGRAPH, sys3: SYS3, affine: AFF, affzero: AZ, sysineq: SI, ineq: IQ };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
@@ -740,14 +780,14 @@
      11FA4.01–04 avec leurs formes, tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
   if (typeof TECH !== "undefined") Object.assign(TECH, {
     sys2: [
-      ["Vérifier qu'un couple est solution ; nombre de solutions (droites sécantes, parallèles, confondues)", ["verif", "special", "verif-param"]],
+      ["Vérifier qu'un couple est solution ; nombre de solutions, lecture graphique (droites sécantes, parallèles, confondues)", ["verif", "special", "verif-param", "lecture-graphe"]],
       ["Résoudre par substitution", ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]],
       ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]],
     ],
     sysprob: [
-      ["Nombres et géométrie (somme, différence, chiffres, rectangle)", ["somme-diff", "rectangle", "chiffres", "nombres"]],
+      ["Nombres et géométrie (somme, différence, chiffres, rectangle, triangle)", ["somme-diff", "rectangle", "chiffres", "nombres", "iso-perim"]],
       ["Quantités et prix (billets, pièces, mélanges, achats)", ["billets", "tirelire", "melange", "echange", "concentration", "fete"]],
-      ["Situations qui changent (âges, argent donné, vitesses)", ["ages", "courant", "trains", "poches"]],
+      ["Situations qui changent (âges, argent donné, vitesses)", ["ages", "courant", "trains", "poches", "ages-futur"]],
     ],
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {

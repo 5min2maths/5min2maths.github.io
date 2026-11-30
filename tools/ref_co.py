@@ -90,7 +90,8 @@ LIENS = {
     "11FA3.01": ["eq1@1"], "11FA3.02": ["eqfrac", "eq1@2"], "11FA3.03": ["probeq"], "11FA3.04": ["formule"],
     "11FA3.05": ["eq2"], "11FA3.06": ["eq2fact"], "11FA3.07": ["eq2disc"], "11FA3.08": ["probeq2"],
     # 30.11 (« prêt pour le test », ch. 7 Angles) : les niveaux d'angles règlent la difficulté ; chaque compétence prend ses formes (FORMES)
-    "11ES2.01": ["angles"], "11ES2.02": ["angles"], "11ES2.03": ["angles"], "11ES2.04": ["cercthales"],
+    "11ES2.01": ["angles"], "11ES2.02": ["angles"], "11ES2.03": ["angles"],
+    # 30.11 soir (décision de l'enseignant) : 11ES2.04 (tangente) sans question en 11e (« travaillée en classe »)
     "11ES2.05": ["cercthales"], "11ES2.06": ["angles"],
     # 30.11 (« prêt pour le test », ch. 8 Thalès) : notions entières, formes par compétence (FORMES)
     "11GM3.01": ["thales", "simil"], "11GM3.02": ["thales"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
@@ -138,11 +139,10 @@ FORMES = {
     "11ES2.01": {"angles": ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]},
     "11ES2.02": {"angles": ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]},
     "11ES2.03": {"angles": ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]},
-    "11ES2.04": {"cercthales": ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]},
-    "11ES2.05": {"cercthales": ["thales-sommet", "angle", "decoupe", "cote", "circonscrit", "aire"]},
+    "11ES2.05": {"cercthales": ["thales-sommet", "angle", "decoupe", "cote", "circonscrit", "aire", "milieu", "rectangle-oc", "angle-chaine", "sur-cercle"]},  # 30.11 soir : sans tangente
     "11ES2.06": {"angles": ["propriete", "paralleles-ou-non", "chaine-cercle", "chaine-diametre", "para-iso", "tri-exterieur", "meme-arc-tri"]},
     # 30.11 : 9. Systèmes de 11e (formes = étiquettes ctx de src/ch1c_sys.js)
-    "11FA4.01": {"sys2": ["verif", "special", "verif-param"]},
+    "11FA4.01": {"sys2": ["verif", "special", "verif-param", "lecture-graphe"]},  # 30.11 soir : + lecture graphique (niveau 1)
     "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
     "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
