@@ -22,6 +22,9 @@ function play(label, start) {
   cap = null; start();
   let remSeen = 0, R = 0, L = 0, Q = 0, sec = 0, guard = 0, total = null, lessonIds = [], afterLesson = false;
   while (guard++ < 30) {
+    /* 30.11 soir : exemple résolu (élève en difficulté) avant la question : il fait partie de la question (pas une étape du
+       compteur) ; palier 2 « exemple à finir » : « Je ne sais pas » puis « J'ai compris → à moi » */
+    if (app.querySelector(".ex-card")) { const k = document.getElementById("exidk"); if (k) k.click(); const g = document.getElementById("exgo"); if (g) { sec += 30; g.click(); continue; } }
     const card = app.querySelector(".lesson-card");
     if (card) {
       L++; const eb = app.querySelector(".eyebrow").textContent;
