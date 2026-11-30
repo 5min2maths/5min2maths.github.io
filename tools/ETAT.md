@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 après-midi (/contenu : 10. Fonctions de 11e prêt pour le test, sur agent/contenu)
+Dernière mise à jour : 30.11.2026 après-midi (/contenu : 11. Transformations de 11e prêt pour le test, sur agent/contenu)
 
 ## Agents (structure du 28.11)
 
@@ -123,7 +123,20 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   `archive/contenu_fonctions11_30-11.md`, planche `5min2maths-presentation/controle/fonctions_11e/index.html`. **À décider** :
   paquet « 11e seule » (−23 Ko en 1re, MP, FR ; /entretien) ; x³, a/x, √x gardés sans section ; niveau 3 (trois tarifs,
   volumes égaux) au niveau de la classe ?
-  Suivant dans l'ordre des chapitres : 11. Transformations, 12. Probabilités.
+- **11. Transformations de 11e « prêt pour le test »** (30.11, branche `agent/contenu`, NON fusionné) : simil de 11e
+  (VARX f.co = [11], f.only, `TRF11` dans riche_11c.js ; 1re Collège et France inchangées) : rapport d'une homothétie (valeur
+  et signe : distances, figure à l'échelle, quadrillage, [AB] ∥ [CD] avec centre O ou I), centre (quadrillage, calcul), image
+  (centre quelconque, antécédent, AA', sommet d'un triangle), propriétés (|k|, k², vrai / faux), similitudes (triangles
+  semblables ?, homothéties composées, homothétie puis isométrie, image par une similitude) et projections (projecteur,
+  ombre, sténopé) ; 29 formes dont 6 d'agrandissement gardées (SIM11), TECH 5 ; figures construites à partir des valeurs,
+  contrôle `questions#figs_transfo11` (414 figures, 0 infidèle) ; Jour J 11ES3.01–04 avec FORMES (03 et 04 enfin
+  rattachées ; 11e : 78 compétences avec questions) ; sujet `RICH.simil11` refait (grades [11]). Bug corrigé : « cote »
+  tirait des triangles impossibles. Poids : 11e +16 Ko (1466), 1re / MP / FR +16, 9e et 10e inchangés ; plafonds ajustés.
+  Rapport `archive/contenu_transformations11_30-11.md`, planche `5min2maths-presentation/controle/transformations_11e/index.html`.
+  **À décider** : pas d'évaluation ni de théorie de 11e sur ce chapitre (« si le temps ») : formes modelées sur les MER 11e
+  et le polycopié d'un collègue, à recaler ; similitude (LS au référentiel) gardée pour tous ? ; rapports fractionnaires et
+  projections (sténopé) au niveau ? ; isom (9e–10e) reste au chapitre 11 de 11e.
+  Suivant dans l'ordre des chapitres : 12. Probabilités.
 
 ## File d'attente (30.11 et après)
 
