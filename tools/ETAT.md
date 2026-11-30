@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 soir (/contenu : 12. Probabilités de 11e prêt pour le test, fusionné dans master)
+Dernière mise à jour : 30.11.2026 soir (session principale : chapitres 7 à 12 de 11e fusionnés, paquets 11s / 11o, dépôt public nettoyé ; rien publié)
 
 ## Agents (structure du 28.11)
 
@@ -285,6 +285,7 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   « Équations » et un de 9e « Calcul littéral » imprimés et relus.
 
 ## À décider
+- **Dépôt public (30.11 soir)** : noms d'établissement et de classe, dates de tests retirés des fichiers suivis (d232d4c) ; contrôle permanent dans tools/test_nom.py. L'HISTORIQUE git déjà publié les contient encore : le laisser, ou réécrire l'historique (force-push, irréversible) ? Décision de l'enseignant.
 
 - **Équations 1 de 11e (29.11)** : (1) racine cubique (boule) sans touche ∛ : consigne « (A)^(1/3) » ; ajouter ∛ au pavé (/app) ?
   (2) formules d'une opération (U = RI → I) gardées au niveau 1 de 11e (FA284 est de ce niveau) ? (3) « aucune / tous / x = 0 »
