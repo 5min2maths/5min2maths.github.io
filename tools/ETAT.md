@@ -142,7 +142,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   en diagramme, urne sans remise, défauts en %, tableau des salariés à compléter, nombres de 3 chiffres de jetons 1–9) et
   les MER 11e NO104–NO121 (fréquences, « Mission impossible ? », NO114, NO116) : denombr et proba de 11e seule (VARX f.co = [11],
   f.only ; `PRB11` dans le morceau « 11o » de riche_11c.js, entrée VARX dans ch11_proba.js ; Collège, MP, France inchangés) ;
-  26 formes nouvelles + 31 formes de ch11_proba.js gardées (PRB_BASE) ; TECH 4 techniques par notion, ≥ 3 par niveau ;
+  26 formes nouvelles + 29 formes de ch11_proba.js gardées (PRB_BASE ; trajets et glaces retirés en 11e) ; TECH 4 techniques par notion, ≥ 3 par niveau ;
   figures construites à partir des valeurs (grille 6 × 6 des deux dés à en-têtes seuls, Venn nommé, arbre des tirages
   sans probabilités ; tableaux à double entrée dans l'énoncé) ; Jour J 11DO1.01–04 avec FORMES (**11DO1.02 fréquences enfin
   rattachée** ; 11e : 79 compétences avec questions sur 86) ; sujet propre à la 11e `RICH.prob11` (grades [11]) au format de

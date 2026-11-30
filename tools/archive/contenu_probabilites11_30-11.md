@@ -26,15 +26,15 @@ Suite de l'ordre des chapitres de 11e : après Angles, Thalès, Systèmes, Fonct
 Même mécanisme que Fonctions et Transformations : une entrée VARX par niveau et par notion (`f.co = [11]`, `f.only`, posée
 dans `src/ch11_proba.js`, paquet 11) qui appelle `PRB11` (`src/riche_11c.js`, **morceau « 11o »**, 11e seule, à la suite de
 TRF11). La 11e ne tire que ces formes ; le Collège, la MP et la France gardent leur tirage. Les 31 formes de
-`src/ch11_proba.js` sont reprises (exportées `PRB_BASE`), avec leur étiquette ; arbre des tirages ajouté aux tirages avec et
+`src/ch11_proba.js` sont reprises (exportées `PRB_BASE`), avec leur étiquette, sauf trajets et glaces (deux choix, niveau 9e–10e : retirés en 11e) ; arbre des tirages ajouté aux tirages avec et
 sans remise, grille des deux dés à la somme et au produit.
 
 | | N1 (une technique) | N2 (enchaînement) | N3 (niveau d'une évaluation) |
 |---|---|---|---|
-| denombr | menus, cadenas, trajets, séquences de pièces / questionnaire vrai-faux (2ⁿ), issues d'une somme ou d'un produit dans la grille des dés, nombres de jetons sans remise (liste), rangements | podium, délégué, code aux chiffres différents, séquences avec exactement k faces, nombres de jetons 1–9 avec remise (pairs, entre 200 et 300, impairs…), poignées de main | complément (au moins une répétition), diagonales, tournois, nombres de jetons sans remise avec condition, menu avec contrainte (pas poisson ET tarte), « A ou B » dans la grille des dés |
+| denombr | menus, cadenas, séquences de pièces / questionnaire vrai-faux (2ⁿ), issues d'une somme ou d'un produit dans la grille des dés, nombres de jetons sans remise (liste), rangements | podium, délégué, code aux chiffres différents, séquences avec exactement k faces, nombres de jetons 1–9 avec remise (pairs, entre 200 et 300, impairs…), poignées de main | complément (au moins une répétition), diagonales, tournois, nombres de jetons sans remise avec condition, menu avec contrainte (pas poisson ET tarte), « A ou B » dans la grille des dés |
 | proba | urne, dé à n faces, mot, cartes (52 et jass 36), contraire (tombola, ampoules), vocabulaire (impossible / certain / élémentaire), vrai ou faux (idées reçues), fréquence observée, probabilités qui somment à 1, tableau à double entrée (« et ») | deux dés (somme, produit), pièces, avec remise, 2e tirage sans remise sachant le 1er, tableau (« ou »), diagramme (les deux), défauts en % (A ∩ B), fréquence attendue, estimer la composition d'un sac, « un dé ou deux ? », trouve l'erreur | sans remise (deux rouges, couleurs différentes, même couleur), au moins un, tableau à compléter (effectifs et %, « sachant que »), diagramme (seulement, une seule), nombres de jetons (probabilité), boules à ajouter |
 
-26 formes nouvelles, chacune avec pas à pas (dernière étape = réponse), erreurs typiques, étiquette ctx ; TECH de 11e (4
+26 formes nouvelles (29 formes de ch11_proba.js gardées), chacune avec pas à pas (dernière étape = réponse), erreurs typiques, étiquette ctx ; TECH de 11e (4
 techniques par notion, au moins 3 à chaque niveau), compétences par niveau (COMPS), indice et rappel de cours de 11e (TXT_CO,
 d'après le dossier : univers, événements, contraire, réunion, intersection, fréquence). Figures construites à partir des
 valeurs, jamais la réponse : grille 6 × 6 des deux dés (en-têtes seuls), diagramme de Venn (noms des deux groupes et effectif
@@ -59,9 +59,13 @@ total, régions vides), arbre des deux tirages (issues seules, sans probabilité
   étape acceptée, dernière étape = réponse, pièges ≠ réponse, triviales 0, réponse visible 0 ; 14 / 6 / 7 formes (denombr),
   14 / 12 / 10 formes (proba) ; Jour J : 11DO1.01–04, 5 / 5 chacune ; sujet : 440 tirages sans texte cassé ; 1re : aucune
   forme de 11e ; richChapter : 11e prob11, 1re / MP / France proba11.
-- `tests/ref_co.html`, `tests/poids.html` : verts ; suite `--rapide` : voir ETAT.
+- `tests/ref_co.html`, `tests/poids.html` : verts ; suite `--rapide` : 43 pages, aucun échec.
 - Planche : `~/Projets/5min2maths-presentation/controle/probabilites_11e/index.html` (2 captures par forme, Jour J, sujet en
-  2 tirages), relue.
+  2 tirages), relue ; corrigé : tableaux à double entrée en HTML compact (le tableau MathJax débordait à 360 px, en-têtes
+  « 15–24 / 25–49 / 50 + »), noms du diagramme de Venn qui chevauchaient les cercles et l'effectif total, renvoi à la figure
+  dans l'énoncé (« l'arbre ci-dessous… », « le tableau ci-dessous a une case par issue ») au lieu de deux parenthèses, pluriels
+  (« nombres supérieurs à 700 »), « un dé ou deux ? » (jamais « même chance » : 7 est impossible avec un dé) passé au niveau 2,
+  trajets et glaces (trop faciles) retirés.
 
 ## Poids
 
