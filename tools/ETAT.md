@@ -285,7 +285,7 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   « Équations » et un de 9e « Calcul littéral » imprimés et relus.
 
 ## À décider
-- **Dépôt public (30.11 soir)** : noms d'établissement et de classe, dates de tests retirés des fichiers suivis (d232d4c) ; contrôle permanent dans tools/test_nom.py. L'HISTORIQUE git déjà publié les contient encore : le laisser, ou réécrire l'historique (force-push, irréversible) ? Décision de l'enseignant.
+- **Dépôt public (30.11 soir)** : noms d'établissement et de classe, dates de tests retirés des fichiers suivis (d232d4c) ; contrôle permanent dans tools/test_nom.py. L'HISTORIQUE git déjà publié les contient encore : DÉCIDÉ (30.11) on le laisse tant qu'on reste sur 5min2maths.github.io ; au passage au domaine propre : NOUVEAU dépôt à un seul commit (pas de réécriture), ancien dépôt supprimé ou réduit à une redirection, progression des testeurs transférée (stockage lié à l'adresse) ; nom du domaine à confirmer (pepite-carre.ch ou pepiteaucarre.ch).
 
 - **Équations 1 de 11e (29.11)** : (1) racine cubique (boule) sans touche ∛ : consigne « (A)^(1/3) » ; ajouter ∛ au pavé (/app) ?
   (2) formules d'une opération (U = RI → I) gardées au niveau 1 de 11e (FA284 est de ce niveau) ? (3) « aucune / tous / x = 0 »
