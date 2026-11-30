@@ -1368,7 +1368,7 @@ function screenEvacomResult() {
   /* quadrillage : pts = [[x, y, nom]] ; voir = points non dessinés à garder dans le cadre (place pour construire) */
   const grille = (pts, o = {}) => { const all = pts.concat(o.voir || []), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     const xr = [Math.min(-1, ...xs) - 1, Math.max(1, ...xs) + 1], yr = [Math.min(-1, ...ys) - 1, Math.max(1, ...ys) + 1];
-    return FIG.plot([], pts, Object.assign({ numbers: true, xr, yr, step: 1, maxH: 330 }, o)); };
+    return FIG.plot([], pts, Object.assign({ numbers: true, xr, yr, step: xr[1] - xr[0] > 13 || yr[1] - yr[0] > 13 ? 2 : 1, maxH: 330 }, o)); };
   /* points alignés sur une droite (abscisses) ; dims = [[xa, xb, texte, étage]] : cotes au-dessus de la droite */
   const ligne = (P, dims) => { const xs = P.map((p) => p[1]), lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo || 1, h = span * 0.1, g = GEO();
     g.seg([lo - span * 0.08, 0], [hi + span * 0.08, 0]);
@@ -1377,6 +1377,10 @@ function screenEvacomResult() {
     g.add([lo, -h * 1.1]);
     return g.svg("points alignés", 300, 150); };
 
+  /* nom d'un point où se croisent des droites (centre O ou I) : dans le plus grand angle libre entre les demi-droites vers arms */
+  const nomLibre = (g, P, nm, arms) => g.raw((T) => { const x = T.X(P), y = T.Y(P), a = arms.map((Q) => Math.atan2(T.Y(Q) - y, T.X(Q) - x)).sort((u, v) => u - v);
+    let best = 0, th = 0; a.forEach((u, i) => { const v = i + 1 < a.length ? a[i + 1] : a[0] + 2 * Math.PI; if (v - u > best) { best = v - u; th = (u + v) / 2; } });
+    return '<circle cx="' + x + '" cy="' + y + '" r="3" class="f-dot"/>' + T.txt(x + Math.cos(th) * 15, y + Math.sin(th) * 15 + 4, nm); });
   // ===================== T1 : rapport d'une homothétie (valeur et signe) =====================
   const KD = [2, 3, 1.5, 2.5, 0.5, -2, -3, -1.5, -0.5, 2 / 3, -3 / 4, 4 / 3, -2 / 3, 3 / 4, -2.5];
   const rapportDist = () => { const k = pk(KD), m = den(k), d = m === 1 ? R.int(2, 7) : m * R.int(1, m === 2 ? 4 : 2), D = r6(Math.abs(k) * d), same = k > 0;
@@ -1404,15 +1408,15 @@ function screenEvacomResult() {
         traps: [TR(-k, k < 0 ? "A' est de l'autre côté de O : rapport négatif." : "A' est du même côté de O que A : rapport positif."), TR(r6(1 / k), "Image ÷ départ : OA' ÷ OA, pas l'inverse.")] }); };
   /* [AB] ∥ [CD] : centre O = (AC) ∩ (BD) (A → C, B → D) ou I = (AD) ∩ (BC) (A → D, B → C) ; contrôle d'homothéties et Thalès */
   const rapportPara = () => { const k = pk([1.5, 2, 2.5, 3, -1.5, -2, -2.5, -3, -0.5]), a = pk(Math.abs(k) % 1 ? [2, 4, 6] : [2, 3, 4, 5]), c = r6(Math.abs(k) * a), viaI = R.rand() < 0.4;
-    const A = [0, 0], B = [a, 0], O = [a * pk([0.3, 0.7, 1.2, -0.3]), (k > 0 ? 1 : -1) * a * pk([0.5, 0.7, 0.9])], C = img(O, k, A), D = img(O, k, B);
+    const A = [0, 0], B = [a, 0], O = [a * pk([0.3, 0.7, 1.1, -0.2]), (k > 0 ? 1 : -1) * a * pk([1, 1.2, 1.4])], C = img(O, k, A), D = img(O, k, B);
     const I = [(D[0] + k * A[0]) / (1 + k), (D[1] + k * A[1]) / (1 + k)];
     const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D);
     g.seg("A", "B", { w: 2.4 }).seg("C", "D", { w: 2.4 }).side("A", "B", a + " cm").side("C", "D", dT(c) + " cm");
     let q, kk, nm, prs;
-    if (!viaI) { g.pt("O", ...O); if (k > 0) g.seg("O", "C", { dash: true }).seg("O", "D", { dash: true }); else g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true });
+    if (!viaI) { g.pt("O", ...O, false); nomLibre(g, O, "O", k > 0 ? [A, B] : [A, B, C, D]); if (k > 0) g.seg("O", "C", { dash: true }).seg("O", "D", { dash: true }); else g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true });
       kk = k; nm = "O"; prs = [["A", "C"], ["B", "D"]];
       q = "Les segments " + M("[AB]") + " et " + M("[CD]") + " sont parallèles, " + M("AB = " + a) + " cm et " + M("CD = " + dT(c)) + " cm. Les droites " + M("(AC)") + " et " + M("(BD)") + " se coupent en " + M("O") + ". Quel est le rapport de l'homothétie de centre " + M("O") + " qui envoie " + M("A") + " sur " + M("C") + " et " + M("B") + " sur " + M("D") + " ?";
-    } else { g.pt("I", ...I); g.seg("A", "D", { dash: true }).seg("B", "C", { dash: true }); if (k < 0) { g.seg("I", "A", { dash: true }).seg("I", "B", { dash: true }); }
+    } else { g.pt("I", ...I, false); nomLibre(g, I, "I", k > 0 ? [A, B, C, D] : [D, C]); g.seg("A", "D", { dash: true }).seg("B", "C", { dash: true }); if (k < 0) { g.seg("I", "A", { dash: true }).seg("I", "B", { dash: true }); }
       kk = -k; nm = "I"; prs = [["A", "D"], ["B", "C"]];
       q = "Les segments " + M("[AB]") + " et " + M("[CD]") + " sont parallèles, " + M("AB = " + a) + " cm et " + M("CD = " + dT(c)) + " cm. Les droites " + M("(AD)") + " et " + M("(BC)") + " se coupent en " + M("I") + ". Quel est le rapport de l'homothétie de centre " + M("I") + " qui envoie " + M("A") + " sur " + M("D") + " et " + M("B") + " sur " + M("C") + " ?"; }
     const P2 = prs[0][1];
@@ -1444,7 +1448,7 @@ function screenEvacomResult() {
     if (c === "stenope") { const P = [-4, 1.6], Pp = img([0, 0], -0.4, P); g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "trou", 0, -8).pt("P", ...P, false).pt("P'", ...Pp, false).seg([-4, 0], P, { w: 2.4 }).seg([Pp[0], 0], Pp, { w: 2.4 }).seg(P, Pp, { dash: true }).seg([-4.4, 0], [Pp[0] + 0.3, 0]).text(P, "arbre", 0, -8).text(Pp, "image", 0, 16);
       return Qv(q + " (Schéma pas à l'échelle.)", v, sol, { ctx: "projection-stenope", fig: g.svg("chambre noire", 300, 170), hk: { O: "L", k: -0.4, pairs: [["P", "P'"]] }, guide, traps }); }
     const dd = c === "projecteur" ? 1 : d, DD = c === "projecteur" ? 3.2 : D, kk = DD / dd, P = [dd, 0.5 * dd * (c === "projecteur" ? 1 : 0.6)], Pp = img([0, 0], kk, P);
-    g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "lampe", 0, 17).pt("P", ...P, false).pt("P'", ...Pp, false);
+    g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "lampe", 0, 17).pt("P", ...P, false).pt("P'", ...Pp, false).add([dd, -P[1]], [DD, -Pp[1]]);
     g.seg([dd, -P[1]], P, { w: 2.4 }).seg([DD, -Pp[1]], Pp, { w: 2.6 }).seg([0, 0], Pp, { dash: true }).seg([0, 0], [DD, -Pp[1]], { dash: true });
     if (c === "ombre") g.text(P, "marionnette", 0, -6).text(Pp, "mur", 0, -6); else g.text(P, "diapositive", 0, -6).text(Pp, "écran", 0, -6);
     return Qv(q + (c === "projecteur" ? " (Schéma pas à l'échelle.)" : ""), v, sol, { ctx: "projection-" + c, fig: g.svg("lampe, objet et image", 300, 170), hk: { O: "L", k: kk, pairs: [["P", "P'"]] }, guide, traps }); };
@@ -1543,11 +1547,15 @@ function screenEvacomResult() {
   // ===================== T5 : similitudes (homothétie suivie d'une isométrie, figures semblables) =====================
   const TRI = [[4, 5, 6], [3, 5, 7], [5, 6, 8], [4, 6, 7], [6, 7, 9], [2, 3, 4], [5, 7, 8], [3, 4, 6]];
   const triPts = (a, b, c, o) => { const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x)); return [[o, 0], [o + c, 0], [o + x, y]]; }; /* [AB] = c, [AC] = b, [BC] = a */
-  const semblables = () => { const [a, b, c] = pk(TRI), k = pk([1.5, 2, 2.5, 3]), yes = R.rand() < 0.55, S = [a, b, c].map((x) => r6(x * k));
+  const semblables = () => { const [a, b, c] = pk(TRI), k = pk([1.5, 2, 2.5]), yes = R.rand() < 0.55, S = [a, b, c].map((x) => r6(x * k));
     if (!yes) { const i = R.int(0, 2); S[i] = r6(S[i] + pk([0.5, 1, -0.5, -1])); if (S[i] >= S.filter((_, j) => j !== i).reduce((s, x) => s + x, 0)) return null; }
-    const P1 = triPts(a, b, c, 0), P2 = triPts(S[0], S[1], S[2], c + 1.2), g = GEO();
-    ["A", "B", "C"].forEach((n, i) => g.pt(n, ...P1[i])); ["D", "E", "F"].forEach((n, i) => g.pt(n, ...P2[i]));
-    g.poly(["A", "B", "C"]).poly(["D", "E", "F"]).side("B", "C", dT(a)).side("A", "C", dT(b)).side("A", "B", dT(c)).side("E", "F", dT(S[0])).side("D", "F", dT(S[1])).side("D", "E", dT(S[2]));
+    const P1 = triPts(a, b, c, 0), P2 = triPts(S[0], S[1], S[2], c + 1.5 + 0.3 * S[2]), g = GEO(), V = {};
+    ["A", "B", "C"].forEach((n, i) => { g.pt(n, ...P1[i]); V[n] = P1[i]; }); ["D", "E", "F"].forEach((n, i) => { g.pt(n, ...P2[i]); V[n] = P2[i]; });
+    /* étiquette de côté vers l'extérieur de SON triangle (GEO.side s'oriente sur le centre de toute la figure) */
+    const all = P1.concat(P2), C0 = [all.reduce((t, p) => t + p[0], 0) / 6, all.reduce((t, p) => t + p[1], 0) / 6];
+    const out = (u, w, lab, T) => { const A = V[u], B = V[w], G = [(T[0][0] + T[1][0] + T[2][0]) / 3, (T[0][1] + T[1][1] + T[2][1]) / 3], m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], nx = -(B[1] - A[1]), ny = B[0] - A[0];
+      g.side(u, w, lab, { inside: ((m[0] - C0[0]) * nx + (m[1] - C0[1]) * ny < 0) !== ((m[0] - G[0]) * nx + (m[1] - G[1]) * ny < 0) }); };
+    g.poly(["A", "B", "C"]).poly(["D", "E", "F"]); out("B", "C", dT(a), P1); out("A", "C", dT(b), P1); out("A", "B", dT(c), P1); out("E", "F", dT(S[0]), P2); out("D", "F", dT(S[1]), P2); out("D", "E", dT(S[2]), P2);
     const wrong = r6(S[2] - c);
     const opts = [["oui, " + M("DEF") + " est un agrandissement de rapport " + M(kT(k)), yes, yes ? "" : "les rapports " + M("\\frac{EF}{BC}") + ", " + M("\\frac{DF}{AC}") + ", " + M("\\frac{DE}{AB}") + " ne sont pas tous égaux."], ["oui, " + M("DEF") + " est un agrandissement de rapport " + M(dT(wrong)), false, "le rapport est un quotient de longueurs, pas une différence."], ["non : les côtés ne sont pas proportionnels", !yes, "les trois rapports valent " + kS(k) + " : les côtés sont proportionnels."]];
     if (Math.abs(wrong - k) < 1e-9) return null;
@@ -1560,7 +1568,7 @@ function screenEvacomResult() {
     for (let t = 0; t < 40; t++) { const ks = Array.from({ length: n }, () => pk(K)), p = r6(ks.reduce((s, x) => s * x, 1)), sm = r6(ks.reduce((s, x) => s + x, 0));
       if (Math.abs(p) < 1.5 || Math.abs(p) > 150 || den(p) > 4 || Math.abs(sm - p) < 1e-9 || new Set(ks).size < n) continue;
       const lst = ks.map((x) => M(kT(x))), txt = n === 2 ? "On applique à une figure l'homothétie de centre " + M("O") + " et de rapport " + lst[0] + ", puis l'homothétie de même centre " + M("O") + " et de rapport " + lst[1] + "."
-        : "On applique successivement à une figure " + n + " homothéties de même centre " + M("O") + ", de rapports " + lst.slice(0, -1).join(", ") + " et " + lst[n - 1] + ".";
+        : "On applique successivement à une figure " + n + " homothéties de même centre " + M("O") + ", de rapports " + lst.slice(0, -1).join(" ; ") + " et " + lst[n - 1] + ".";
       return Qv(txt + " Par quelle seule homothétie de centre " + M("O") + " peut-on les remplacer ? Donne son rapport.", p,
         "Les rapports se multiplient : " + M(ks.map(pK).join(" \\cdot ") + " = " + kT(p)) + ". On peut remplacer " + (n === 2 ? "les deux homothéties" : "les " + n + " homothéties") + " par " + H("O", p) + ".",
         { ctx: n === 2 ? "composee" : "composee-plus", guide: [GS("Les distances au centre sont multipliées par chaque rapport à la suite. Produit " + M(ks.slice(0, 2).map(pK).join(" \\cdot ")) + " ?", r6(ks[0] * ks[1]), M(kT(r6(ks[0] * ks[1]))) + ".")].concat(n > 2 ? [GS("Rapport total (produit de tous) ?", p, M(kT(p)) + ".")] : [GS("Rapport de l'homothétie unique ?", p, M(kT(p)) + ".")]),

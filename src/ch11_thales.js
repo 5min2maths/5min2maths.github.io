@@ -120,7 +120,8 @@
   // ===================== simil =====================
   const SIM = {
     1: [
-      () => { const k = pk([1.5, 2, 2.5, 3]), a = R.int(2, 8), b = R.int(3, 9), c = R.int(3, 9);
+      () => { /* 30.11 (captures Transformations 11e : « 4, 9 et 5 cm », triangle aplati) : trois côtés qui forment un vrai triangle */
+        const k = pk([1.5, 2, 2.5, 3]); let a, b, c; do { a = R.int(2, 8); b = R.int(3, 9); c = R.int(3, 9); } while (!tri(a, b, c) || a + b < c + 2 || a + c < b + 2 || b + c < a + 2);
         return Qv("Deux triangles sont semblables. Les côtés du petit mesurent " + M(a) + ", " + M(b) + " et " + M(c) + " cm. Le côté du grand qui correspond à " + M(a) + " cm mesure " + T(a * k) + " cm. Combien mesure le côté du grand qui correspond à " + M(b) + " cm ?", r6(b * k),
           "Rapport " + M(N(a * k) + " : " + a + " = " + N(k)) + " ; " + M(b + " \\cdot " + N(k) + " = " + N(b * k)) + " cm.",
           { ctx: "cote", fig: FIG.simTri([a, b, c].map((v) => v + ""), [L(a * k), "?", ""]), guide: [GS("Rapport d'agrandissement ?", k, M(N(k)) + "."), GS("Côté cherché ?", r6(b * k), M(N(b * k)) + " cm.")], traps: [TR(b + a * k - a, "On multiplie par le rapport, on n'ajoute pas la différence.")] }); },
