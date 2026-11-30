@@ -89,9 +89,10 @@ def paquet(f):
     if f == "act_mp2.js": return "13"  # 24.11 : leçons aussi utiles au Collège (droites, trigonométrie en 2e ; stats, quartiles en 4e)
     if f.startswith(("ch_mp", "riche_mp")) or f == "act_mp34.js": return "mp"
     if f == "ref_fr.js": return "fr"  # 25.11 : référentiel France (« Mes compétences » des profils France, 6e–Tle)
-    if f == "ref_co.js": return "9"  # 25.11 (phase CO) : référentiel du PER (« Mes compétences » en 9e–11e ; paquet 9 : chargé dès la 9e)
+    if f == "ref_co.js": return "cos"  # 25.11 (phase CO) ; 30.11 (/entretien poids, référentiel cycle : 35 Ko) : paquet « cos », chargé en 9e–11e seulement
     if f == "ref_mp.js": return "mp"  # 26.11 (phase MP) : objectifs du plan d'études MP (« Mes compétences » en MP 1re–4e)
-    if f == "ref_matu.js": return "12"  # 25.11 : référentiel de compétences du Collège (« Mes compétences » en 1re–4e)
+    if f == "ref_matu.js": return "12s"  # 25.11 : référentiel de compétences du Collège (« Mes compétences » en 1re–4e) ; 30.11 (/entretien poids) : paquet 12s, jamais chargé en 9e–11e
+    if f in ("riche_1c.js", "riche_sys1c.js"): return "12s"  # 30.11 (/entretien poids) : banques RICH du Collège (richChapter : grade ≥ 12 seulement)
     if f.startswith(("ch1c", "riche_1c", "riche_sys1c")) or f in ("act_1c.js", "act_eq1c.js", "act_sys1c.js"): return "12"
     if f.startswith("riche_2c") or f == "act_2c.js": return "13"
     if f == "defis_2c.js": return "13"  # 25.11 : défis (niveau 4) propres à la 2e Collège (PROBX, co: [13])
@@ -117,15 +118,15 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s"]
+SEULS = ["9s", "10s", "12s", "cos"]  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
-    "9": ["9", "9s", "10", "11", "12"], "10": ["9", "10", "10s", "11", "12"], "11": ["9", "10", "11", "12"],
-    "12": ["9", "10", "11", "12", "13"], "13": ["9", "10", "11", "12", "13"],
-    "14": ["9", "10", "11", "12", "13", "14"], "15": ["9", "10", "11", "12", "13", "14", "15"],
-    "12mp": ["9", "10", "11", "12", "mp"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr"],
-    "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr"], "15mp": NIV, "FR": NIV,
+    "9": ["9", "9s", "10", "11", "12", "cos"], "10": ["9", "10", "10s", "11", "12", "cos"], "11": ["9", "10", "11", "12", "cos"],
+    "12": ["9", "10", "11", "12", "13", "12s"], "13": ["9", "10", "11", "12", "13", "12s"],
+    "14": ["9", "10", "11", "12", "13", "14", "12s"], "15": ["9", "10", "11", "12", "13", "14", "15", "12s"],
+    "12mp": ["9", "10", "11", "12", "mp", "12s"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr", "12s"],
+    "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr", "12s"], "15mp": NIV + ["12s"], "FR": NIV + ["12s"],
 }
 TOUS = list(CLASSES)
 assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
