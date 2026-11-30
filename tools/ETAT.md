@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 après-midi (/contenu : 11. Transformations de 11e prêt pour le test, sur agent/contenu)
+Dernière mise à jour : 30.11.2026 soir (/contenu : 12. Probabilités de 11e prêt pour le test, sur agent/contenu)
 
 ## Agents (structure du 28.11)
 
@@ -137,6 +137,21 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   et le polycopié d'un collègue, à recaler ; similitude (LS au référentiel) gardée pour tous ? ; rapports fractionnaires et
   projections (sténopé) au niveau ? ; isom (9e–10e) reste au chapitre 11 de 11e.
   Suivant dans l'ordre des chapitres : 12. Probabilités.
+- **12. Probabilités de 11e « prêt pour le test »** (30.11 soir, branche `agent/contenu`, NON fusionné) : modelé sur
+  l'évaluation « Probabilités (1) » de 11e de l'enseignant et son dossier de 11e (vrai / faux, séquences de pièces, sport / art
+  en diagramme, urne sans remise, défauts en %, tableau des salariés à compléter, nombres de 3 chiffres de jetons 1–9) et
+  les MER 11e NO104–NO121 (fréquences, « Mission impossible ? », NO114, NO116) : denombr et proba de 11e seule (VARX f.co = [11],
+  f.only ; `PRB11` dans le morceau « 11o » de riche_11c.js, entrée VARX dans ch11_proba.js ; Collège, MP, France inchangés) ;
+  26 formes nouvelles + 31 formes de ch11_proba.js gardées (PRB_BASE) ; TECH 4 techniques par notion, ≥ 3 par niveau ;
+  figures construites à partir des valeurs (grille 6 × 6 des deux dés à en-têtes seuls, Venn nommé, arbre des tirages
+  sans probabilités ; tableaux à double entrée dans l'énoncé) ; Jour J 11DO1.01–04 avec FORMES (**11DO1.02 fréquences enfin
+  rattachée** ; 11e : 79 compétences avec questions sur 86) ; sujet propre à la 11e `RICH.prob11` (grades [11]) au format de
+  l'évaluation, `RICH.proba11` inchangé pour 1re, MP, France. Poids : 11e 1484 Ko (+18, morceau 11o), autres classes
+  inchangées (empreinte identique) ; plafond 11e 1488. Rapport `archive/contenu_probabilites11_30-11.md`, planche
+  `5min2maths-presentation/controle/probabilites_11e/index.html`. **À décider** : chapitre « si le temps » sans test cette
+  année et hors du polycopié de théorie (formes calées sur l'évaluation et le dossier des années précédentes) ; réunion /
+  intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
+  l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
 
 ## File d'attente (30.11 et après)
 

@@ -1691,8 +1691,8 @@ function screenEvacomResult() {
     return '<svg viewBox="0 0 270 ' + H + '" role="img" aria-label="arbre des tirages" class="fig" style="max-width:270px">' + g + "</svg>"; };
 
   // ---------- formes de src/ch11_proba.js gardées en 11e (avec leur étiquette) ----------
-  const old = (id, lv, i, fig) => () => { const B = globalThis.PRB_BASE; if (!B || !B[id] || !B[id][lv] || !B[id][lv][i]) return null; const q = B[id][lv][i](); if (q && fig) { const f = fig(q); if (f) { q.fig = f[0]; q.q += f[1]; } } return q; };
-  const treeOf = (q) => { const m = /boules (rouges)[^.]*? et \\\(\d+\\\) (vertes|bleues)/.exec(q.q); return m ? [arbre(["R", m[2] === "vertes" ? "V" : "B"], ["1er tirage", "2e tirage"]), " (Arbre des tirages ci-dessous.)"] : null; };
+  const old = (id, lv, i, fig) => () => { const B = globalThis.PRB_BASE; if (!B || !B[id] || !B[id][lv] || !B[id][lv][i]) return null; const q = B[id][lv][i](); if (q && fig) { const f = fig(q); if (f) { q.fig = f[0]; q.q = /\. (Quelle|Combien)/.test(q.q) ? q.q.replace(/\. (Quelle|Combien)/, ". " + f[1] + " $1") : q.q + " " + f[1]; } } return q; };
+  const treeOf = (q) => { const m = /boules (rouges)[^.]*? et \\\(\d+\\\) (vertes|bleues)/.exec(q.q); return m ? [arbre(["R", m[2] === "vertes" ? "V" : "B"], ["1er tirage", "2e tirage"]), "L'arbre ci-dessous montre les tirages possibles."] : null; };
 
   // ===================== denombr =====================
   const seqEx = (n) => Array.from({ length: n }, () => pk(["P", "F"])).join("");
@@ -1704,7 +1704,7 @@ function screenEvacomResult() {
         traps: [TR(2 * n, "Chaque étape MULTIPLIE le nombre de possibilités par 2 : " + M("2^" + n) + ", pas " + M("2 \\cdot " + n) + "."), TR(n * n, "C'est " + M("2^" + n) + " (2 choix, " + n + " fois), pas " + M(n + "^2") + "."), TR(n + 1, qf ? "Ça, c'est le nombre de « nombres de bonnes réponses » possibles (0 à " + n + "), pas le nombre de façons de répondre." : "Ça, c'est le nombre de « nombres de piles » possibles (0 à " + n + "), pas le nombre de séquences.")] }); };
   const COUPLES = (f) => { const L = []; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (f(a, b)) L.push("(" + a + " ; " + b + ")"); return L; };
   const desCompte = () => { const pr = R.rand() < 0.35, s = pr ? pk([4, 6, 12]) : pk([4, 5, 6, 8, 9, 10]), L = COUPLES(pr ? (a, b) => a * b === s : (a, b) => a + b === s), c = L.length;
-    return Qv("On lance un dé rouge et un dé bleu (" + W[6] + " faces chacun) et on " + (pr ? "multiplie" : "additionne") + " les points. Combien des " + M(36) + " issues donnent " + (pr ? "un produit" : "une somme") + " égal" + (pr ? "" : "e") + " à " + M(s) + " ? (Tableau des issues ci-dessous.)", c,
+    return Qv("On lance un dé rouge et un dé bleu (" + W[6] + " faces chacun) et on " + (pr ? "multiplie" : "additionne") + " les points ; le tableau ci-dessous a une case par issue. Combien des " + M(36) + " issues donnent " + (pr ? "un produit" : "une somme") + " égal" + (pr ? "" : "e") + " à " + M(s) + " ?", c,
       "Issues (dé rouge ; dé bleu) : " + L.join(", ") + " : " + M(c) + " issues.",
       { ctx: "des-compte", fig: desGrid(pr ? "×" : "+"), guide: [GS("Combien d'issues avec le dé rouge plus petit que le dé bleu ?", L.filter((x) => +x[1] < +x[x.length - 2]).length, L.filter((x) => +x[1] < +x[x.length - 2]).join(", ") + "."), GS("Total (sans oublier les issues inversées et les doubles) ?", c, L.join(", ") + ".")],
         traps: [TR(Math.ceil(c / 2), "(1 ; 3) et (3 ; 1) sont deux issues différentes : le dé rouge et le dé bleu se distinguent."), TR(c + 1, "Recompte case par case dans le tableau.")] }); };
@@ -1738,7 +1738,7 @@ function screenEvacomResult() {
   const EVD = (s) => [["une somme d'au moins " + s, (a, b) => a + b >= s], ["un double", (a, b) => a === b], ["au moins un 6", (a, b) => a === 6 || b === 6], ["un produit supérieur à 20", (a, b) => a * b > 20], ["une somme paire", (a, b) => (a + b) % 2 === 0]];
   const desOu = () => { for (let t = 0; t < 20; t++) { const [e1, e2] = sh(EVD(pk([9, 10]))).slice(0, 2), A = COUPLES(e1[1]), B = COUPLES(e2[1]), U = COUPLES((a, b) => e1[1](a, b) || e2[1](a, b)), I = A.length + B.length - U.length;
       if (!I || U.length > 24) continue;
-      return Qv("On lance un dé rouge et un dé bleu. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ? (Tableau des issues ci-dessous.)", U.length,
+      return Qv("On lance un dé rouge et un dé bleu ; le tableau ci-dessous a une case par issue. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ?", U.length,
         e1[0][0].toUpperCase() + e1[0].slice(1) + " : " + M(A.length) + " issues ; " + e2[0] + " : " + M(B.length) + " ; les deux à la fois : " + M(I) + " (comptées deux fois). Total : " + M(A.length + " + " + B.length + " - " + I + " = " + U.length) + ".",
         { ctx: "des-ou", fig: desGrid("+"), guide: [GS("Combien d'issues donnent " + e1[0] + " ?", A.length, A.join(", ") + "."), GS("Combien donnent " + e2[0] + " ?", B.length, B.join(", ") + "."), GS("Combien donnent les deux à la fois ?", I, M(I) + "."), GS("Total (sans compter deux fois) ?", U.length, M(U.length) + ".")],
           traps: [TR(A.length + B.length, "Les issues qui vérifient les deux conditions sont comptées deux fois : retire-les une fois."), TR(I, "Ça, ce sont les issues qui vérifient les DEUX ; « ou » les compte toutes.")] }); }
@@ -1820,7 +1820,7 @@ function screenEvacomResult() {
     return null; };
   const sansRemise2e = () => { const r = R.int(3, 6), j = pk([3, 4, 5, 6].filter((x) => x !== r)), n = r + j, first = pk(["jaune", "rouge"]), fav = first === "jaune" ? r : r - 1;
     if (r === j) return null;
-    return Qf("Une urne contient " + M(r) + " boules rouges et " + M(j) + " boules jaunes. On tire successivement deux boules, sans remettre la première dans l'urne. La première boule tirée est " + first + ". Quelle est la probabilité que la deuxième soit rouge ?" + FA + " (Arbre des tirages ci-dessous.)", fav, n - 1,
+    return Qf("Une urne contient " + M(r) + " boules rouges et " + M(j) + " boules jaunes. On tire successivement deux boules, sans remettre la première dans l'urne (arbre ci-dessous). La première boule tirée est " + first + ". Quelle est la probabilité que la deuxième soit rouge ?" + FA, fav, n - 1,
       "Après une boule " + first + ", il reste " + M(n - 1) + " boules dont " + M(fav) + " rouges : " + M("P = " + FS(fav, n - 1)) + ".",
       { ctx: "sans-remise-2e", fig: arbre(["R", "J"], ["1er tirage", "2e tirage"]), guide: [GS("Combien de boules reste-t-il dans l'urne ?", n - 1, M(n - 1) + "."), GS("Combien de rouges parmi elles ?", fav, M(fav) + "."), GF("Probabilité" + FA + " ?", fav, n - 1)],
         traps: [TR(r / n, "Sans remise : il ne reste que " + (n - 1) + " boules au 2e tirage."), TR(first === "jaune" ? (r - 1) / (n - 1) : r / (n - 1), first === "jaune" ? "La première boule était jaune : toutes les rouges sont encore là." : "La première boule était rouge : il reste une rouge de moins."), TR((first === "jaune" ? j : r) / n * fav / (n - 1), "On sait déjà que la première est " + first + " : on ne multiplie pas par sa probabilité.")] }); };
@@ -1863,7 +1863,7 @@ function screenEvacomResult() {
     return null; };
   const strategie = () => { const s = pk([3, 4, 5, 6, 7, 8, 9, 10]), p1 = s <= 6 ? 6 : 0, p2 = 6 - Math.abs(7 - s), best = p1 > p2 ? 1 : 2;
     const opts = [["lancer un seul dé", best === 1, s > 6 ? "avec un seul dé, " + s + " est impossible." : "avec un dé : 1/6 = 6/36 ; avec deux dés : " + p2 + "/36."], ["lancer deux dés et additionner", best === 2, "avec deux dés : " + p2 + "/36, moins que 6/36 avec un seul dé."], ["les deux choix donnent la même chance", false, "les probabilités sont différentes : " + (p1 ? "6/36" : "0") + " et " + p2 + "/36."]];
-    return choose("Au jeu de l'oie, pour sortir d'une case piège, il faut obtenir exactement " + M(s) + ". On peut choisir : lancer un seul dé (il faut faire " + M(s) + "), ou lancer deux dés et additionner (la somme doit valoir " + M(s) + "). Quel choix donne le plus de chances ?", opts,
+    return choose("Au jeu de l'oie, pour sortir d'une case piège, il faut obtenir exactement " + M(s) + ". On peut choisir : lancer un seul dé (il faut faire " + M(s) + "), ou lancer deux dés et additionner (la somme doit valoir " + M(s) + " ; tableau des issues ci-dessous). Quel choix donne le plus de chances ?", opts,
       "un dé : " + M(p1 ? "\\frac{1}{6} = \\frac{6}{36}" : "0") + " ; deux dés : " + M(FS(p2, 36)) + " (" + p2 + " issues sur 36).",
       { ctx: "strategie", fig: desGrid("+"), guide: [GF("Probabilité avec un seul dé" + FA + " ?", p1, 36, M(p1 ? "\\frac{1}{6}" : "0") + "."), GF("Probabilité avec deux dés" + FA + " ?", p2, 36)] }); };
 
@@ -1876,7 +1876,7 @@ function screenEvacomResult() {
   add("denombr", 2, [old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
   add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), old("denombr", 3, 2), nombresSansRemise, menuContrainte, desOu]);
   add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, vraiFaux, sommeUn, tableauEt]);
-  add("proba", 2, [old("proba", 2, 0, () => [desGrid("+"), " (Tableau des issues ci-dessous.)"]), old("proba", 2, 1, () => [desGrid("×"), " (Tableau des issues ci-dessous.)"]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
+  add("proba", 2, [old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
   add("proba", 3, [old("proba", 3, 0, treeOf), old("proba", 3, 1, treeOf), old("proba", 3, 2, treeOf), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]);
   const T11 = {
     denombr: [
