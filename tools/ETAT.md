@@ -98,7 +98,14 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sujet `RICH.ang11` au format de l'évaluation. Rapport `archive/contenu_angles11_30-11.md`, planche
   `5min2maths-presentation/controle/angles_11e/index.html`. **À décider** : tangente (absente de la théorie 11LS) ;
   réciproque « parallèles ? » ; pas encore de dossier d'exercices Angles (recaler quand il existera).
-  Suivant dans l'ordre des tests : 8. Thalès (test 12, 16.04).
+- **8. Thalès de 11e « prêt pour le test »** (test 12 de la 11LS, 16.04 ; `agent/contenu`, NON fusionné) : modelé sur les
+  évaluations Thalès (1) et (2) de 11e de l'enseignant : « quelle égalité de rapports ? », papillons avec figure et lettres
+  variées, longueur totale (CG = CO + OG), « parallèles ? oui / non » (point au-delà du sommet, papillon), ombre d'une
+  personne, puits, triangles semblables (côté, aires k²) ; TECH thales 4, thalesrec 3 ; Jour J 11GM3.01–06 avec FORMES ;
+  sujet : « Deux longueurs », « Le papillon ». Bug : « compter » et « compter-decimaux » jamais servis (corrigé). Rapport
+  `archive/contenu_thales11_30-11.md`, planche `5min2maths-presentation/controle/thales_11e/index.html`. **À décider** :
+  triangles semblables dans Thalès (théorie 11LS) ; « parallèles ? » en choix suffit-il ; ombre au dixième.
+  Suivant dans l'ordre des tests : 9. Systèmes (test 13, 30.04).
 
 ## File d'attente (30.11 et après)
 

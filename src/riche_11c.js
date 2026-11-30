@@ -129,6 +129,24 @@
         q: "Les droites " + M("(AC)") + " et " + M("(BD)") + " se coupent en " + M("O") + ". On a " + M("OA = " + ao) + " cm, " + M("OC = " + ao * k) + " cm, " + M("OB = " + (ao + 1)) + " cm, " + M("OD = " + (ao + 1) * k) + " cm et " + M("AB = " + ab) + " cm.",
         parts: [{ label: "Montre que " + M("(AB) \\parallel (CD)") + ".", pts: 2 }, { label: "Calcule " + M("CD") + ".", pts: 1 }, { label: "Par combien l'aire du triangle " + M("OAB") + " est-elle multipliée pour obtenir celle de " + M("OCD") + " ?", pts: 1 }],
         sol: ul([M("\\frac{OC}{OA} = \\frac{OD}{OB} = " + k) + " et les points sont alignés dans le même ordre : réciproque de Thalès.", M("CD = " + ab + " \\cdot " + k + " = " + ab * k) + " cm.", "Par " + M(k + "^2 = " + k * k) + " (agrandissement de rapport " + k + ")."]) }); },
+    /* 30.11 (« prêt pour le test », 8. Thalès) : deux exercices au format de l'évaluation de 11e (« Calcule les mesures de … et … »,
+       lettres variées, figure), triangle puis papillon avec une longueur totale (CG = CO + OG). Figures : TH11 (ch11_thales.js). */
+    () => { const T = typeof TH11 !== "undefined" ? TH11 : null; const nm = pk([["A", "E", "B", "F", "C"], ["S", "M", "R", "N", "T"], ["I", "J", "L", "K", "N"]]);
+      const [zv, k, xz, xw] = pk([[20, 0.6, 15, 6], [18, 0.5, 12, 7], [25, 0.4, 10, 6], [16, 0.75, 12, 9], [24, 0.75, 16, 6]]), yw = zv * k, xy = r6(xz * k), xv = r6(xw / k), S = (r) => r.split("").map((x) => nm["XYZWV".indexOf(x)]).join("");
+      return X({ id: "thales", lv: 2, titre: "Deux longueurs",
+        q: "Sur la figure, " + M(nm[1] + " \\in [" + S("XZ") + "]") + ", " + M(nm[3] + " \\in [" + S("XV") + "]") + " et les droites " + M("(" + S("YW") + ")") + " et " + M("(" + S("ZV") + ")") + " sont parallèles. On sait que " + M(S("XZ") + " = " + N(xz)) + " cm, " + M(S("ZV") + " = " + N(zv)) + " cm, " + M(S("YW") + " = " + N(yw)) + " cm et " + M(S("XW") + " = " + N(xw)) + " cm." + (T ? T.thf(nm, k, false, { XZ: N(xz).replace("{,}", ","), ZV: N(zv).replace("{,}", ","), YW: N(yw).replace("{,}", ","), XW: N(xw).replace("{,}", ",") }) : ""),
+        parts: [{ label: "Écris l'égalité de rapports de Thalès correspondant à la situation.", pts: 1 }, { label: "Calcule " + M(S("XY")) + ".", pts: 2 }, { label: "Calcule " + M(S("XV")) + ".", pts: 2 }],
+        sol: ul([M("\\frac{" + S("XY") + "}{" + S("XZ") + "} = \\frac{" + S("XW") + "}{" + S("XV") + "} = \\frac{" + S("YW") + "}{" + S("ZV") + "}") + " (petit triangle " + M(S("XYW")) + " en haut).",
+          M(S("XY") + " = " + N(xz) + " \\cdot \\frac{" + N(yw) + "}{" + N(zv) + "} = " + N(xy)) + " cm.", M(S("XV") + " = " + N(xw) + " \\cdot \\frac{" + N(zv) + "}{" + N(yw) + "} = " + N(xv)) + " cm."]),
+        vals: [xy, xv] }); },
+    () => { const T = typeof TH11 !== "undefined" ? TH11 : null; const nm = pk([["O", "B", "J", "C", "G"], ["A", "D", "B", "E", "C"], ["P", "U", "V", "R", "S"]]);
+      const [xy, xz, xw] = pk([[4, 6, 4.5], [3, 4.5, 4], [2, 5, 3], [4, 10, 3.6], [2.5, 4, 3]]), k = xz / xy, xv = r6(xw * k), yw = pk([3, 2.4, 2, 3.2]), zv = r6(yw * k), S = (r) => r.split("").map((x) => nm["XYZWV".indexOf(x)]).join("");
+      return X({ id: "thales", lv: 3, titre: "Le papillon",
+        q: "Les droites " + M("(" + S("YZ") + ")") + " et " + M("(" + S("WV") + ")") + " se coupent en " + M(nm[0]) + ", et " + M("(" + S("YW") + ") \\parallel (" + S("ZV") + ")") + ". On sait que " + M(S("XY") + " = " + N(xy)) + " cm, " + M(S("XZ") + " = " + N(xz)) + " cm, " + M(S("XW") + " = " + N(xw)) + " cm et " + M(S("YW") + " = " + N(yw)) + " cm." + (T ? T.thf(nm, xy / xz, true, { XY: N(xy).replace("{,}", ","), XZ: N(xz).replace("{,}", ","), XW: N(xw).replace("{,}", ","), YW: N(yw).replace("{,}", ",") }) : ""),
+        parts: [{ label: "Calcule " + M(S("XV")) + ".", pts: 2 }, { label: "Calcule " + M(S("ZV")) + ".", pts: 2 }, { label: "Calcule la longueur totale " + M(S("WV")) + ".", pts: 1 }],
+        sol: ul([M(S("XV") + " = " + N(xw) + " \\cdot \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(xv)) + " cm (Thalès, papillon).", M(S("ZV") + " = " + N(yw) + " \\cdot \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(zv)) + " cm.",
+          M(nm[0]) + " est entre " + M(nm[3]) + " et " + M(nm[4]) + " : " + M(S("WV") + " = " + N(xw) + " + " + N(xv) + " = " + N(r6(xw + xv))) + " cm."]),
+        vals: [xv, zv, r6(xw + xv)] }); },
   ];
   const RAISONT = [
     () => { const w = who();

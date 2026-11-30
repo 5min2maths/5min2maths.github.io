@@ -7,7 +7,7 @@
   const N = (v) => String(r6(v)).replace(".", "{,}");
   const T = (v) => M(N(v));
   const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; return x; };
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; return x; };
   const TR = TRAP;
   const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value, round]) => ({ label, spec: Object.assign({ kind: "value", value }, round ? { round } : {}) })), hints, sol });
   const cfg = M("D \\in [AB]") + ", " + M("E \\in [AC]") + " et " + M("(DE) \\parallel (BC)");
@@ -46,10 +46,6 @@
           M("\\frac{BC}{DE} = \\frac{AB}{AD} = \\frac{" + N(ab) + "}{" + ad + "} = " + N(k)) + ", donc " + M("BC = " + de + " \\cdot " + N(k) + " = " + N(bc)) + " cm.",
           { ctx: "decimal", fig: GF.thales(1 / k, { AD: ad + "", DE: de + "", BC: "?" }), guide: [GS("Rapport " + M("AB : AD") + " ?", k, M(N(ab) + " : " + ad + " = " + N(k)) + "."), GS(M("BC") + " = ?", bc, M(N(bc)) + " cm.")],
             traps: [TR(r6(de / k), "BC est le grand côté : on multiplie par le rapport."), TR(r6(de + ab - ad), "Rapports, pas différences.")] }); },
-      () => { const k = pk([2, 3]), ad = R.int(2, 5), ae = R.int(2, 6), de = R.int(2, 6); if (ad === ae) return null;
-        return Qv("Les droites " + M("(BD)") + " et " + M("(CE)") + " se coupent en " + M("A") + " (configuration « papillon »), avec " + M("(DE) \\parallel (BC)") + ". " + M("AD = " + ad) + ", " + M("AB = " + ad * k) + " et " + M("DE = " + de) + ". Calcule " + M("BC") + ".", de * k,
-          "Même propriété que dans le triangle : " + M("\\frac{BC}{DE} = \\frac{AB}{AD} = " + k) + ", donc " + M("BC = " + de * k) + ".",
-          { ctx: "papillon", guide: [GS("Rapport " + M("AB : AD") + " ?", k, M(k) + "."), GS(M("BC") + " = ?", de * k, M(de * k) + ".")], traps: [TR(de / k, "AB est plus long que AD : BC est plus long que DE.")] }); },
     ],
     3: [
       () => { const k = pk([2, 3]), ad = R.int(2, 5), ae = R.int(2, 6), de = R.int(2, 6), ab = ad * k, ac = ae * k, bc = de * k; if (ad === ae || ae === de || !tri(ad, ae, de)) return null;
@@ -72,6 +68,9 @@
   // ===================== thalesrec =====================
   const REC = {
     1: [
+      () => { const k = pk([2, 3]), ad = R.int(2, 6), ae = R.int(2, 6); if (ad === ae) return null;
+        return Qv("Configuration « papillon » : " + M("(BD)") + " et " + M("(CE)") + " se coupent en " + M("A") + ", avec " + M("AD = " + ad) + ", " + M("AB = " + ad * k) + " et " + M("AE = " + ae) + ". Quelle longueur " + M("AC") + " faut-il pour que " + M("(DE) \\parallel (BC)") + " ?", ae * k,
+          M("\\frac{AC}{AE} = \\frac{AB}{AD} = " + k) + " : " + M("AC = " + ae * k) + ".", { ctx: "papillon", fig: thf(["A", "D", "B", "E", "C"], 1 / k, true, { XY: ad + "", XZ: ad * k + "", XW: ae + "", XV: "?" }), guide: [GS("Rapport ?", k, M(k) + "."), GS(M("AC") + " = ?", ae * k, M(ae * k) + ".")], traps: [TR(ae / k, "AB est plus long que AD, donc AC plus long que AE.")] }); },
       () => { const k = pk([2, 3, 4, 1.5, 2.5]), ad = 2 * R.int(1, 5), ae = 2 * R.int(1, 5), ab = r6(ad * k); if (ad === ae) return null;
         return Qv(M("A") + ", " + M("D") + ", " + M("B") + " et " + M("A") + ", " + M("E") + ", " + M("C") + " sont alignés dans cet ordre. " + M("AD = " + ad) + ", " + M("AB = " + N(ab)) + " et " + M("AE = " + ae) + ". Quelle longueur " + M("AC") + " faut-il pour que " + M("(DE) \\parallel (BC)") + " ?", r6(ae * k),
           "Il faut " + M("\\frac{AE}{AC} = \\frac{AD}{AB}") + ", donc " + M("AC = " + ae + " \\cdot \\frac{" + N(ab) + "}{" + ad + "} = " + N(ae * k)) + " (réciproque de Thalès).",
@@ -79,7 +78,7 @@
       () => { const cs = [0, 1, 2, 3].map(() => { const k = pk([2, 3, 1.5, 2.5]), a = 2 * R.int(1, 5), b = 2 * R.int(1, 5), ok = R.rand() < 0.5; return [a, r6(a * k), b, r6(b * k) + (ok ? 0 : pk([-1, 1])), ok]; }), n = cs.filter((c) => c[4]).length;
         return Qv("Dans chaque cas, " + M("D \\in [AB]") + " et " + M("E \\in [AC]") + ". Combien de cas donnent " + M("(DE) \\parallel (BC)") + " ? " + cs.map((c, i) => "(" + (i + 1) + ") " + M("AD = " + c[0] + ", AB = " + N(c[1]) + ", AE = " + c[2] + ", AC = " + N(c[3]))).join(" ; "), n,
           cs.map((c, i) => "(" + (i + 1) + ") " + M("\\frac{" + c[0] + "}{" + N(c[1]) + "}" + (c[4] ? " = " : " \\neq ") + "\\frac{" + c[2] + "}{" + N(c[3]) + "}")).join(" ; ") + " : " + n + " cas.",
-          { ctx: "compter", guide: [GS("Cas (1) : " + M("\\frac{AD}{AB}") + " en décimal ?", r6(cs[0][0] / cs[0][1]), M(N(Math.round(cs[0][0] / cs[0][1] * 1e4) / 1e4)) + ".", 0.001), GS("Compare avec " + M("\\frac{AE}{AC}") + " dans chaque cas. Nombre de cas parallèles ?", n, n + ".")],
+          { ctx: "compter", shownOk: true /* 30.11 : un décompte coïncide souvent avec une donnée ; avant, la forme était toujours refusée au tirage */, guide: [GS("Cas (1) : " + M("\\frac{AD}{AB}") + " en décimal ?", r6(cs[0][0] / cs[0][1]), M(N(Math.round(cs[0][0] / cs[0][1] * 1e4) / 1e4)) + ".", 0.001), GS("Compare avec " + M("\\frac{AE}{AC}") + " dans chaque cas. Nombre de cas parallèles ?", n, n + ".")],
             traps: [TR(4, "Un écart, même petit, entre les rapports suffit : les droites ne sont pas parallèles."), TR(n === 0 ? 1 : n - 1, "Vérifie chaque égalité de rapports.")] }); },
       () => { const k = pk([2, 3, 4]), ad = R.int(2, 6), ae = R.int(2, 6), ac = ae * k; if (ad === ae) return null;
         return Qv(M("D \\in [AB]") + ", " + M("E \\in [AC]") + ", " + M("AD = " + ad) + ", " + M("AE = " + ae) + " et " + M("AC = " + ac) + ". Quelle longueur " + M("AB") + " faut-il pour que " + M("(DE) \\parallel (BC)") + " ?", ad * k,
@@ -98,9 +97,6 @@
         return Qv(M("D \\in [AB]") + " et " + M("E \\in [AC]") + " avec " + M("AD = " + a) + ", " + M("AB = " + b) + ", " + M("AE = " + c) + ", " + M("AC = " + d) + ". Calcule " + M("AD \\cdot AC - AE \\cdot AB") + ". (Si ce n'est pas 0, les droites " + M("(DE)") + " et " + M("(BC)") + " ne sont pas parallèles.)", a * d - c * b,
           M(a + " \\cdot " + d + " - " + c + " \\cdot " + b + " = " + (a * d - c * b)) + " ≠ 0 : les rapports sont différents, " + M("(DE)") + " et " + M("(BC)") + " ne sont pas parallèles (contraposée de Thalès).",
           { ctx: "contraposee", fig: GF.thales(a / b, { AD: a + "", AB: b + "", AE: c + "", AC: d + "", kE: c / d }), guide: [GS(M("AD \\cdot AC") + " = ?", a * d, M(a * d) + "."), GS(M("AE \\cdot AB") + " = ?", c * b, M(c * b) + "."), GS("Différence ?", a * d - c * b, M(a * d - c * b) + ".")], traps: [TR(c * b - a * d, "Dans l'ordre demandé : AD · AC − AE · AB.")] }); },
-      () => { const k = pk([2, 3]), ad = R.int(2, 6), ae = R.int(2, 6); if (ad === ae) return null;
-        return Qv("Configuration « papillon » : " + M("(BD)") + " et " + M("(CE)") + " se coupent en " + M("A") + ", avec " + M("AD = " + ad) + ", " + M("AB = " + ad * k) + " et " + M("AE = " + ae) + ". Quelle longueur " + M("AC") + " faut-il pour que " + M("(DE) \\parallel (BC)") + " ?", ae * k,
-          M("\\frac{AC}{AE} = \\frac{AB}{AD} = " + k) + " : " + M("AC = " + ae * k) + ".", { ctx: "papillon", guide: [GS("Rapport ?", k, M(k) + "."), GS(M("AC") + " = ?", ae * k, M(ae * k) + ".")], traps: [TR(ae / k, "AB est plus long que AD, donc AC plus long que AE.")] }); },
     ],
     3: [
       () => { const k = pk([2, 3, 4]), ad = R.int(2, 5), ae = R.int(2, 6), bc = 2 * R.int(3, 9); if (ad === ae || !tri(ad * k, ae * k, bc)) return null;
@@ -113,11 +109,11 @@
       () => { const cs = [0, 1, 2, 3].map(() => { const k = pk([1.25, 1.5, 2.5, 0.8].filter((x) => x > 1)), a = R.int(2, 9), b = R.int(2, 9), ok = R.rand() < 0.5; return [a, r6(a * k), b, r6(b * k + (ok ? 0 : pk([-0.1, 0.1, 0.2]))), ok]; }), n = cs.filter((c) => c[4]).length;
         return Qv("Combien de ces configurations donnent " + M("(DE) \\parallel (BC)") + " ? " + cs.map((c, i) => "(" + (i + 1) + ") " + M("AD = " + c[0] + ", AB = " + N(c[1]) + ", AE = " + c[2] + ", AC = " + N(c[3]))).join(" ; "), n,
           cs.map((c, i) => "(" + (i + 1) + ") " + M(c[0] + " \\cdot " + N(c[3]) + (c[4] ? " = " : " \\neq ") + c[2] + " \\cdot " + N(c[1]))).join(" ; ") + " (produits en croix) : " + n + ".",
-          { ctx: "compter-decimaux", fig: GF.thales(0.45, { AD: "AD", AE: "AE" }), guide: [GS("Astuce : compare les produits en croix " + M("AD \\cdot AC") + " et " + M("AE \\cdot AB") + ". Cas (1) : " + M("AD \\cdot AC") + " = ?", r6(cs[0][0] * cs[0][3]), M(N(cs[0][0] * cs[0][3])) + "."), GS("Nombre de cas parallèles ?", n, n + ".")], traps: [TR(4, "Un petit écart suffit : pas parallèles."), TR(n === 0 ? 1 : n - 1, "Vérifie chaque cas.")] }); },
+          { ctx: "compter-decimaux", shownOk: true /* 30.11 : un décompte coïncide souvent avec une donnée ; avant, la forme était toujours refusée au tirage */, fig: GF.thales(0.45, { AD: "AD", AE: "AE" }), guide: [GS("Astuce : compare les produits en croix " + M("AD \\cdot AC") + " et " + M("AE \\cdot AB") + ". Cas (1) : " + M("AD \\cdot AC") + " = ?", r6(cs[0][0] * cs[0][3]), M(N(cs[0][0] * cs[0][3])) + "."), GS("Nombre de cas parallèles ?", n, n + ".")], traps: [TR(4, "Un petit écart suffit : pas parallèles."), TR(n === 0 ? 1 : n - 1, "Vérifie chaque cas.")] }); },
       () => { const k = pk([1.5, 2.5, 2, 3]), ad = R.int(2, 6), ae = R.int(2, 6), de = R.int(2, 7); if (ad === ae) return null; if (!tri(ad, ae, de)) return null; const ab = r6(ad * k), ac = r6(ae * k), bc = r6(de * k);
         return Qv("Configuration « papillon » : " + M("(BD)") + " et " + M("(CE)") + " se coupent en " + M("A") + ". " + M("AD = " + ad) + ", " + M("AB = " + N(ab)) + ", " + M("AE = " + ae) + ", " + M("AC = " + N(ac)) + " et " + M("DE = " + de) + ". Vérifie que " + M("(DE) \\parallel (BC)") + ", puis calcule " + M("BC") + ".", bc,
           M("\\frac{AB}{AD} = \\frac{AC}{AE} = " + N(k)) + " : parallèles (réciproque). " + M("BC = " + de + " \\cdot " + N(k) + " = " + N(bc)) + ".",
-          { ctx: "papillon-BC", guide: [GS(M("\\frac{AB}{AD}") + " (décimal) ?", k, M(N(k)) + "."), GS(M("\\frac{AC}{AE}") + " (même valeur : parallèles) ?", k, M(N(k)) + "."), GS(M("BC") + " = ?", bc, M(N(bc)) + ".")], traps: [TR(r6(de / k), "BC est du côté des grandes longueurs (AB, AC) : on multiplie."), TR(r6(de + ab - ad), "Thalès conserve les rapports, pas les différences.")] }); }
+          { ctx: "papillon-BC", fig: thf(["A", "D", "B", "E", "C"], 1 / k, true, { XY: ad + "", XZ: L(ab), XW: ae + "", XV: L(ac), YW: de + "", ZV: "?" }), guide: [GS(M("\\frac{AB}{AD}") + " (décimal) ?", k, M(N(k)) + "."), GS(M("\\frac{AC}{AE}") + " (même valeur : parallèles) ?", k, M(N(k)) + "."), GS(M("BC") + " = ?", bc, M(N(bc)) + ".")], traps: [TR(r6(de / k), "BC est du côté des grandes longueurs (AB, AC) : on multiplie."), TR(r6(de + ab - ad), "Thalès conserve les rapports, pas les différences.")] }); }
     ],
   };
 
@@ -206,6 +202,119 @@
       "Erreur : une aire est un produit de deux longueurs, et chacune est multipliée par " + M(N(k)) + " : l'aire est multipliée par " + M(N(k) + "^2 = " + N(k * k)) + ". " + M(A + " \\cdot " + N(k * k) + " = " + N(v)) + " cm².",
       { ctx: "erreur", guide: [GS("Par combien l'aire est-elle multipliée ? (" + M("k^2") + ")", k * k, M(N(k) + "^2 = " + N(k * k)) + "."), GS("Nouvelle aire ?", v, M(A + " \\cdot " + N(k * k) + " = " + N(v)) + " cm².")],
         traps: [TR(faux, "C'est le résultat de " + w + " : longueurs × " + N(k).replace("{,}", ",") + ", mais aires × " + N(k * k).replace("{,}", ",") + ".")] }); });
+  // ===================== 30.11 : « prêt pour le test » (8. Thalès de 11e) =====================
+  /* Étalons : évaluations « Thalès (1) » et « Thalès (2) » de 11e de l'enseignant (figures aux lettres variées : F, E, A, B, C ;
+     O, B, G, C, J ; I, J, K, L, M ; papillons ; « écris l'égalité de rapports » ; deux longueurs dont une somme (CG = CO + OG) ;
+     « les droites sont-elles parallèles ? » avec un point au-delà du sommet (AG donné, pas FG) ; tour Eiffel et ombre d'un
+     homme ; profondeur d'un puits), théorie de 11e (triangles semblables, rapport des aires k², Thalès, réciproque,
+     contraposée), MER 11e GM. Les niveaux règlent la difficulté ; chaque niveau mélange les techniques (TECH, plus bas).
+     Les figures nouvelles (thf) sont construites à partir des valeurs. */
+  const NAMES = [["A", "D", "B", "E", "C"], ["S", "M", "R", "N", "T"], ["O", "E", "F", "G", "H"], ["I", "J", "L", "K", "N"], ["P", "U", "V", "R", "S"], ["F", "E", "B", "A", "C"]].map((n) => n);
+  // nm = [X, Y, Z, W, V] : sommet X ; Y ∈ (XZ), W ∈ (XV), (YW) ∥ (ZV). Triangle : Y ∈ [XZ] ; papillon : X entre Y et Z.
+  // k = XY / XZ ; kW = XW / XV (≠ k : droites dessinées non parallèles) ; labs = { XY: "3", … } (paires de rôles).
+  const thf = (nm, k, pap, labs = {}, kW) => {
+    const [X, Y, Z, W, V] = nm, c = (v) => Math.max(pap ? 0.6 : 0.35, Math.min(pap ? 1.6 : 0.75, v)) /* petite aile du papillon lisible (étiquettes) : rapport dessiné ≥ 0,6 */, s = c(k), sW = kW ? (c(k) * kW) / k : s, f = pap ? -1 : 1;
+    const Zp = pap ? [6, -3.6] : [6, -4], Vp = pap ? [6.4, 3.4] : [7.5, 1.5] /* papillon : lignes plus ouvertes, étiquettes de la petite aile séparées */, P = { X: [0, 0], Z: Zp, V: Vp, Y: [Zp[0] * s * f, Zp[1] * s * f], W: [Vp[0] * sW * f, Vp[1] * sW * f] };
+    const g = GEO(); ["X", "Z", "V", "Y", "W"].forEach((r) => g.pt(nm["XYZWV".indexOf(r)], ...P[r]));
+    if (pap) g.seg(Y, Z).seg(W, V).seg(Z, V); else g.poly([X, Z, V]);
+    g.seg(Y, W, { cls: "f-accent", w: 2 });
+    for (const [key, lab] of Object.entries(labs)) if (lab) g.side(P[key[0]], P[key[1]], lab, { inside: pap && (key === "XY" || key === "XW") }); /* papillon : longueurs de la petite aile à l'extérieur de l'aile */
+    return g.svg(pap ? "configuration de Thalès (papillon)" : "configuration de Thalès");
+  };
+  const seg = (nm, r) => r.split("").map((x) => nm["XYZWV".indexOf(x)]).join("");
+  const cfgT = (nm, pap) => pap ? "Les droites " + M("(" + seg(nm, "YZ") + ")") + " et " + M("(" + seg(nm, "WV") + ")") + " se coupent en " + M(nm[0]) + ", et " + M("(" + seg(nm, "YW") + ") \\parallel (" + seg(nm, "ZV") + ")") + "."
+    : M(nm[1] + " \\in [" + seg(nm, "XZ") + "]") + ", " + M(nm[3] + " \\in [" + seg(nm, "XV") + "]") + " et " + M("(" + seg(nm, "YW") + ") \\parallel (" + seg(nm, "ZV") + ")") + ".";
+  const fr = (nm, a, b) => "\\frac{" + seg(nm, a) + "}{" + seg(nm, b) + "}";
+  const who = () => pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam", "Léa"]);
+  const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
+    return Object.assign(Qv(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
+      { ctx: o.ctx, fig: o.fig, guide: o.guide || [GS("Numéro de la bonne réponse ?", k, "(" + k + ").")], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
+
+  // --- thales ---
+  // reconnaître la configuration : écrire l'égalité des rapports (évaluation, question 1)
+  const egalite = () => { const nm = pk(NAMES), pap = R.rand() < 0.45, k = pap ? pk([0.6, 0.8, 1.3]) : pk([0.4, 0.5, 0.6]);
+    const good = M(fr(nm, "XY", "XZ") + " = " + fr(nm, "XW", "XV") + " = " + fr(nm, "YW", "ZV")), opts = shuffle([
+      [good, true, ""],
+      [M(fr(nm, "XY", "YZ") + " = " + fr(nm, "XW", "WV") + " = " + fr(nm, "YW", "ZV")), false, "on compare des côtés des DEUX triangles (" + seg(nm, "XYW") + " et " + seg(nm, "XZV") + "), pas des morceaux de segment comme " + seg(nm, "YZ") + "."],
+      [M(fr(nm, "XY", "XZ") + " = " + fr(nm, "XV", "XW") + " = " + fr(nm, "YW", "ZV")), false, "le 2e rapport est à l'envers : chaque rapport met le côté du petit triangle en haut."],
+      [M(fr(nm, "XY", "XZ") + " = " + fr(nm, "XW", "XV") + " = " + fr(nm, "ZV", "YW")), false, "le 3e rapport est à l'envers : " + seg(nm, "YW") + " (petit triangle) va en haut."]]);
+    return choose(cfgT(nm, pap) + " Quelle égalité de rapports (théorème de Thalès) est juste ?", opts,
+      "Les triangles " + M(seg(nm, "XYW")) + " et " + M(seg(nm, "XZV")) + " ont leurs côtés proportionnels : " + good + " (côtés du triangle " + M(seg(nm, "XYW")) + " en haut).",
+      { ctx: "egalite", fig: thf(nm, k, pap), guide: [GS("Repère les deux triangles : " + M(seg(nm, "XYW")) + " et " + M(seg(nm, "XZV")) + ". Chaque rapport = côté du premier ÷ côté correspondant du second. Numéro de la bonne égalité ?", opts.findIndex((x) => x[1]) + 1, good + ".")] }); };
+  // papillon avec figure (entiers, niveau 1)
+  const papillon1 = () => { const nm = pk(NAMES), k = pk([2, 3]), xy = R.int(2, 6), yw = R.int(2, 7), xz = xy * k, zv = yw * k, askBig = R.rand() < 0.6;
+    const q0 = cfgT(nm, true) + " " + M(seg(nm, "XY") + " = " + xy) + ", " + M(seg(nm, "XZ") + " = " + xz) + " et " + M(askBig ? seg(nm, "YW") + " = " + yw : seg(nm, "ZV") + " = " + zv) + " (en cm). Calcule " + M(askBig ? seg(nm, "ZV") : seg(nm, "YW")) + ".";
+    const v = askBig ? zv : yw;
+    return Qv(q0, v, "Thalès (papillon) : " + M(fr(nm, "XY", "XZ") + " = " + fr(nm, "YW", "ZV")) + ", rapport " + M(xz + " : " + xy + " = " + k) + ", donc " + M((askBig ? seg(nm, "ZV") + " = " + yw + " \\cdot " + k : seg(nm, "YW") + " = " + zv + " \\div " + k) + " = " + v) + " cm.",
+      { ctx: "papillon", fig: thf(nm, 1 / k, true, { XY: xy + "", XZ: xz + "", YW: askBig ? yw + "" : "?", ZV: askBig ? "?" : zv + "" }),
+        guide: [GS("Rapport " + M(seg(nm, "XZ") + " : " + seg(nm, "XY")) + " ?", k, M(k) + "."), GS(M(askBig ? seg(nm, "ZV") : seg(nm, "YW")) + " = ?", v, M(v) + " cm.")],
+        traps: [TR(askBig ? yw / k : zv * k, askBig ? seg(nm, "ZV") + " est en face du plus long côté " + seg(nm, "XZ") + " : il est plus long que " + seg(nm, "YW") + "." : seg(nm, "YW") + " est le petit côté : on divise."), TR(askBig ? yw + xz - xy : zv - (xz - xy), "Thalès conserve les rapports, pas les différences.")] }); };
+  // papillon décimal (niveau 2) : longueur sur l'autre aile
+  const papillonDec = () => { const nm = pk(NAMES), [xy, xz, xw] = pk([[2.4, 6, 3], [1.5, 4.5, 2.2], [3.2, 8, 2.5], [1.8, 4.5, 2.6], [2, 5, 3.4], [1.2, 3, 2.1]]), k = r6(xz / xy), xv = r6(xw * k);
+    return Qv(cfgT(nm, true) + " " + M(seg(nm, "XY") + " = " + N(xy)) + ", " + M(seg(nm, "XZ") + " = " + N(xz)) + " et " + M(seg(nm, "XW") + " = " + N(xw)) + " (en cm). Calcule " + M(seg(nm, "XV")) + ".", xv,
+      M(fr(nm, "XV", "XW") + " = " + fr(nm, "XZ", "XY") + " = \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(k)) + ", donc " + M(seg(nm, "XV") + " = " + N(xw) + " \\cdot " + N(k) + " = " + N(xv)) + " cm.",
+      { ctx: "papillon-dec", fig: thf(nm, xy / xz, true, { XY: L(xy), XZ: L(xz), XW: L(xw), XV: "?" }),
+        guide: [GS("Rapport " + M(fr(nm, "XZ", "XY")) + " (décimal) ?", k, M(N(k)) + "."), GS(M(seg(nm, "XV")) + " = ?", xv, M(N(xv)) + " cm.")],
+        traps: [TR(r6(xw / k), "Le grand triangle est du côté de " + seg(nm, "XZ") + " : " + seg(nm, "XV") + " est plus long que " + seg(nm, "XW") + "."), TR(r6(xw + xz - xy), "Rapports, pas différences.")] }); };
+  // papillon : longueur totale d'un segment qui traverse le sommet (évaluation : CG = CO + OG)
+  const papillonSomme = () => { const nm = pk(NAMES); let xy, xz, xw, xv, k; do { [xy, xz] = pk([[4, 6], [2, 5], [3, 4.5], [4, 10], [2.5, 4], [6, 9]]); xw = pk([3, 4.5, 2, 5, 6, 3.5]); k = xz / xy; xv = r6(xw * k); } while (!Number.isInteger(r6(xv * 10)) || xw === xy);
+    const wv = r6(xw + xv);
+    return Qv(cfgT(nm, true) + " " + M(seg(nm, "XY") + " = " + N(xy)) + ", " + M(seg(nm, "XZ") + " = " + N(xz)) + " et " + M(seg(nm, "XW") + " = " + N(xw)) + " (en cm). Calcule la longueur " + M(seg(nm, "WV")) + ".", wv,
+      "D'abord " + M(seg(nm, "XV") + " = " + N(xw) + " \\cdot " + fr(nm, "XZ", "XY") + " = " + N(xw) + " \\cdot \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(xv)) + " cm. " + M(nm[0]) + " est entre " + M(nm[3]) + " et " + M(nm[4]) + " : " + M(seg(nm, "WV") + " = " + N(xw) + " + " + N(xv) + " = " + N(wv)) + " cm.",
+      { ctx: "papillon-somme", fig: thf(nm, xy / xz, true, { XY: L(xy), XZ: L(xz), XW: L(xw) }),
+        guide: [GS(M(seg(nm, "XV")) + " (Thalès) = ?", xv, M(N(xv)) + " cm."), GS(M(seg(nm, "WV") + " = " + seg(nm, "WX") + " + " + seg(nm, "XV")) + " = ?", wv, M(N(wv)) + " cm.")],
+        traps: [TR(xv, "C'est " + seg(nm, "XV") + " ; le segment " + seg(nm, "WV") + " va d'un bout à l'autre, en passant par " + nm[0] + "."), TR(r6(xv - xw), "Dans le papillon, " + nm[0] + " est ENTRE " + nm[3] + " et " + nm[4] + " : on additionne.")] }); };
+  // triangles semblables (théorie 11e : angles égaux deux à deux, côtés proportionnels ; aires k²)
+  const semblables = () => { let a, b, c, k; do { a = R.int(3, 8); b = R.int(3, 9); c = R.int(3, 9); k = pk([1.5, 2, 2.5, 3]); } while (!tri(a, b, c) || a === b || b === c || a === c);
+    const [X, Y, Z, U, V, W] = pk([["A", "B", "C", "D", "E", "F"], ["K", "L", "M", "R", "S", "T"], ["P", "Q", "R", "U", "V", "W"]]);
+    return Qv("Les triangles " + M(X + Y + Z) + " et " + M(U + V + W) + " ont leurs angles égaux deux à deux : " + M("\\widehat{" + X + "} = \\widehat{" + U + "}") + ", " + M("\\widehat{" + Y + "} = \\widehat{" + V + "}") + ", " + M("\\widehat{" + Z + "} = \\widehat{" + W + "}") + ". " + M(X + Y + " = " + a) + ", " + M(X + Z + " = " + b) + " et " + M(U + V + " = " + N(a * k)) + " (en cm). Calcule " + M(U + W) + ".", r6(b * k),
+      "Angles égaux : les triangles sont semblables, " + M("k = \\frac{" + U + V + "}{" + X + Y + "} = \\frac{" + N(a * k) + "}{" + a + "} = " + N(k)) + ". " + M(U + W + " = " + b + " \\cdot " + N(k) + " = " + N(b * k)) + " cm.",
+      { ctx: "semblables", fig: FIG.simTri([a + "", c + "", b + ""], [L(a * k), "", "?"]), guide: [GS("Rapport de similitude " + M("k = \\frac{" + U + V + "}{" + X + Y + "}") + " ?", k, M(N(k)) + "."), GS(M(U + W) + " (côté qui correspond à " + M(X + Z) + ") = ?", r6(b * k), M(N(b * k)) + " cm.")],
+        traps: [TR(r6(c * k), "Le côté qui correspond à " + U + W + " est " + X + Z + " (mêmes angles aux extrémités), pas " + Y + Z + "."), TR(r6(b + a * k - a), "Côtés proportionnels : on multiplie par k, on n'ajoute pas.")] }); };
+  const semblablesAire = () => { const k = pk([1.5, 2, 2.5, 3, 0.5]), a = R.int(3, 8), A = pk([12, 15, 18, 20, 24, 30]), big = k > 1;
+    return Qv("Deux triangles semblables : un côté du premier mesure " + M(a) + " cm et le côté correspondant du second " + M(N(a * k)) + " cm. L'aire du premier est de " + M(A) + " cm². Quelle est l'aire du second (en cm²) ?", r6(A * k * k),
+      "Rapport de similitude " + M("k = " + N(k)) + " ; les aires sont multipliées par " + M("k^2 = " + N(k * k)) + " : " + M(A + " \\cdot " + N(k * k) + " = " + N(A * k * k)) + " cm².",
+      { ctx: "semblables-aire", guide: [GS("Rapport de similitude (second ÷ premier) ?", k, M(N(k)) + "."), GS("Les aires sont multipliées par " + M("k^2") + " : " + M("k^2") + " = ?", r6(k * k), M(N(k * k)) + "."), GS("Aire du second ?", r6(A * k * k), M(N(A * k * k)) + " cm².")],
+        traps: [TR(r6(A * k), "Une aire est multipliée par k², pas par k."), TR(r6(A / k / k), big ? "Le second triangle est plus grand : son aire aussi." : "Le second triangle est plus petit : son aire aussi.")] }); };
+  // l'ombre d'une personne et celle d'un édifice (évaluation : tour Eiffel)
+  const hommeOmbre = () => { const [h, s] = pk([[1.75, 2.7], [1.6, 2], [1.8, 2.4], [1.5, 2.5], [1.7, 3.4]]), [obj, def, Hs] = pk([["d'une tour", "de la tour", [48, 60, 72, 90]], ["d'un immeuble", "de l'immeuble", [24, 30, 36, 45]], ["d'un grand arbre", "de l'arbre", [15, 18, 21, 24]]]);
+    const H0 = pk(Hs), D = Math.round((H0 * s) / h), H = Math.round((h * D * 10) / s) / 10;
+    return Qv("Une personne de " + M(N(h)) + " m se place de sorte que l'extrémité de son ombre coïncide avec celle de l'ombre " + obj + ". Son ombre mesure " + M(N(s)) + " m, et l'extrémité des ombres est à " + M(D) + " m du pied " + def + ". Quelle est la hauteur " + def + " (au dixième, en m) ?", H,
+      "Les rayons du soleil sont parallèles : configuration de Thalès de sommet l'extrémité des ombres. " + M("\\frac{H}{" + N(h) + "} = \\frac{" + D + "}{" + N(s) + "}") + ", donc " + M("H = " + N(h) + " \\cdot \\frac{" + D + "}{" + N(s) + "} \\approx " + N(H)) + " m.",
+      { ctx: "homme-ombre", round: 0.1, guide: [GS("Combien de fois la grande ombre (" + D + " m) est-elle plus longue que celle de la personne ? (au centième)", r6(D / s), M(D + " \\div " + N(s) + " \\approx " + N(Math.round((D / s) * 100) / 100)) + ".", 0.01), GS("Hauteur (au dixième) ?", H, M("\\approx " + N(H)) + " m.", 0.1)],
+        traps: [TR(Math.round((s * D * 10) / h) / 10, "Le rapport se calcule sur les ombres, puis s'applique à la hauteur de la personne."), TR(Math.round((h + D - s) * 10) / 10, "Thalès conserve les rapports, pas les différences.")] }); };
+  // profondeur d'un puits (évaluation, question 6)
+  const puits = () => { let h, d, x, p; do { h = pk([1.5, 1.6, 1.8]); d = pk([0.8, 1, 1.2, 1.5]); x = pk([0.3, 0.4, 0.5, 0.6]); p = r6((h * d) / x); } while (p < 2 || p > 8 || !Number.isInteger(r6(p * 100)));
+    const w = who(), sx = Math.max(1, (0.55 * (p + h)) / (x + d)), X = (v) => v * sx; /* largeurs étirées (affinité : la visée reste droite) */
+    const fig = GEO().add([X(-x) - 0.5, h + 0.3], [X(d) + 0.5, -p]).seg([X(-x) - 0.5, 0], [0, 0]).seg([X(d), 0], [X(d) + 0.5, 0]).seg([0, 0], [0, -p]).seg([X(d), 0], [X(d), -p]).seg([0, -p], [X(d), -p]).seg([X(-x), h], [X(d), -p], { dash: true }).seg([X(-x), h], [X(-x), 0]).dot([X(-x), h]).text([X(-x), h], "œil", 0, -10)
+      .side([X(-x), 0], [X(-x), h], L(h) + " m").side([X(-x), 0], [0, 0], L(x) + " m", { inside: true }).side([0, 0], [X(d), 0], L(d) + " m", { inside: true }).side([X(d), 0], [X(d), -p], "?").svg("puits et ligne de visée", 300, 220);
+    return Qv(w + " veut connaître la profondeur d'un puits de " + M(N(d)) + " m de diamètre. Son œil est à " + M(N(h)) + " m au-dessus du sol, à " + M(N(x)) + " m (horizontalement) du bord du puits ; sa ligne de visée passe par ce bord et arrive au pied de la paroi opposée. Quelle est la profondeur du puits (en m) ?", p,
+      "Deux triangles rectangles semblables (verticales parallèles) : " + M("\\frac{P}{" + N(h) + "} = \\frac{" + N(d) + "}{" + N(x) + "}") + ", donc " + M("P = " + N(h) + " \\cdot \\frac{" + N(d) + "}{" + N(x) + "} = " + N(p)) + " m.",
+      { ctx: "puits", fig, guide: [GS("Rapport " + M("\\frac{" + N(d) + "}{" + N(x) + "}") + " (diamètre ÷ distance au bord) ?", r6(d / x), M(N(r6(d / x))) + "."), GS("Profondeur " + M("P = " + N(h) + " \\cdot") + " ce rapport = ?", p, M(N(p)) + " m.")],
+        traps: [TR(r6((x * d) / h), "Les côtés correspondants : la profondeur correspond à la hauteur de l'œil, le diamètre à la distance au bord."), TR(r6((h * x) / d), "Le rapport est diamètre ÷ distance au bord (le grand triangle est sous le sol).")] }); };
+
+  // --- thalesrec ---
+  // les droites sont-elles parallèles ? (évaluation « Thalès (2) », questions 3–4 ; triangle ou papillon)
+  const paraChoix = (pap, dec, somme) => () => { const nm = pk(NAMES), yes = R.rand() < 0.5;
+    let xy, xz, xw, xv; for (let t = 0; t < 50; t++) { xy = dec ? pk([1.5, 2, 2.4, 2.5, 3, 4]) : R.int(2, 6); const k = pk(dec ? [1.5, 2.5, 3, 2] : [2, 3, 4]); xz = r6(xy * k); xw = dec ? pk([1.2, 1.8, 2, 3, 3.6]) : R.int(2, 7); xv = r6(xw * k + (yes ? 0 : pk(dec ? [-0.5, 0.5, 1] : [-1, 1, 2]))); if (xw !== xy && xv > xw + 0.5) break; }
+    const r1 = r6(xy / xz), r2 = r6(xw / xv), ext = somme ? r6(xz - xy) : null;
+    const data = somme ? M(seg(nm, "XY") + " = " + N(xy)) + ", " + M(seg(nm, "YZ") + " = " + N(ext)) + ", " + M(seg(nm, "XW") + " = " + N(xw)) + ", " + M(seg(nm, "XV") + " = " + N(xv))
+      : M(seg(nm, "XY") + " = " + N(xy)) + ", " + M(seg(nm, "XZ") + " = " + N(xz)) + ", " + M(seg(nm, "XW") + " = " + N(xw)) + ", " + M(seg(nm, "XV") + " = " + N(xv));
+    const lst = (r) => M(r.split("").map((x) => nm["XYZWV".indexOf(x)]).join(", ")), al = "Les points " + lst(pap ? "YXZ" : "XYZ") + " sont alignés dans cet ordre, ainsi que " + lst(pap ? "WXV" : "XWV") + ".", ap = (r) => (Math.abs(r * 1e4 - Math.round(r * 1e4)) > 1e-6 ? " \\approx " : " = ") + N(Math.round(r * 1e4) / 1e4);
+    const opts = [["oui (réciproque du théorème de Thalès)", yes, "les rapports " + M(fr(nm, "XY", "XZ")) + " et " + M(fr(nm, "XW", "XV")) + " sont différents : ce n'est pas la réciproque qui s'applique."], ["non (contraposée du théorème de Thalès)", !yes, "les deux rapports sont égaux : les droites sont parallèles (réciproque)."], ["on ne peut pas savoir sans mesurer sur la figure", false, "les longueurs suffisent : on compare les rapports, le dessin peut tromper."]];
+    return choose(al + " " + data + ". Les droites " + M("(" + seg(nm, "YW") + ")") + " et " + M("(" + seg(nm, "ZV") + ")") + " sont-elles parallèles ?", opts,
+      (somme ? M(seg(nm, "XZ") + " = " + N(xy) + " + " + N(ext) + " = " + N(xz)) + " ; " : "") + M(fr(nm, "XY", "XZ") + " = \\frac{" + N(xy) + "}{" + N(xz) + "}" + ap(r1)) + " et " + M(fr(nm, "XW", "XV") + " = \\frac{" + N(xw) + "}{" + N(xv) + "}" + ap(r2)) + (yes ? " : égaux, donc les droites sont parallèles (réciproque de Thalès)." : " : différents, donc les droites ne sont pas parallèles (contraposée de Thalès)."),
+      { ctx: pap ? "papillon-oui-non" : somme ? "para-somme" : "para-oui-non", fig: thf(nm, r1, pap, {}, r2),
+        guide: [...(somme ? [GS(M(seg(nm, "XZ") + " = " + seg(nm, "XY") + " + " + seg(nm, "YZ")) + " = ?", xz, M(N(xz)) + ".")] : []), GS(M(fr(nm, "XY", "XZ")) + " en décimal (au millième) ?", r1, M("\\approx " + N(Math.round(r1 * 1000) / 1000)) + ".", 0.001), GS("Compare avec " + M(fr(nm, "XW", "XV")) + ". Numéro de la bonne réponse ?", yes ? 1 : 2, yes ? "Égaux : parallèles." : "Différents : pas parallèles.")] }); };
+
+  TH[1].push(egalite, papillon1, semblables);
+  TH[2].push(papillonDec, hommeOmbre, semblablesAire);
+  TH[3].push(papillonSomme, puits);
+  REC[1].push(paraChoix(false, false, false));
+  REC[2].push(paraChoix(false, true, true), paraChoix(true, true, false));
+
+  globalThis.TH11 = { thf, NAMES }; /* 30.11 : figures reprises par le sujet de préparation (riche_11c.js) */
   const ALL = { thales: TH, thalesrec: REC, simil: SIM };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
@@ -218,9 +327,25 @@
     thalesrec: "Compare AD/AB et AE/AC (ou les produits en croix) : égaux → parallèles ; différents → pas parallèles.",
     simil: "Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³.",
   });
+  /* 30.11 (« prêt pour le test » 11e, ch. 8) : techniques (grille « Je sais… » et test complet hors CO ; au CO : compétences du
+     référentiel 11GM3.01–06 avec leurs formes, tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
+  if (typeof TECH !== "undefined") Object.assign(TECH, {
+    thales: [
+      ["Reconnaître une configuration de Thalès ou des triangles semblables, écrire les rapports", ["egalite", "semblables", "semblables-aire"]],
+      ["Calculer une longueur (triangles emboîtés)", ["DE", "AE", "DB", "decimal", "erreur", "trapeze", "equation"]],
+      ["Configuration papillon", ["papillon", "papillon-dec", "papillon-somme"]],
+      ["Problèmes : ombres, hauteurs, largeurs, profondeurs", ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits"]],
+    ],
+    thalesrec: [
+      ["Réciproque : longueur qu'il faut pour avoir des parallèles", ["AC", "AB", "decimaux", "EC"]],
+      ["Parallèles ou non ? (réciproque, contraposée)", ["para-oui-non", "toit", "etagere", "compter", "contraposee", "para-somme", "compter-decimaux"]],
+      ["Papillon ; montrer le parallélisme, puis calculer", ["papillon", "papillon-oui-non", "prouver-calculer", "papillon-BC"]],
+    ],
+  });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-    thales: ["Calculer une longueur, ombres", "Avec DB donné, décimaux, papillon", "Trapèze, rivière, équation"],
-    thalesrec: ["Longueur pour avoir des parallèles", "Décimaux, contraposée, papillon", "Prouver puis calculer, produits en croix"],
+    /* 30.11 : niveaux = difficulté ; techniques dans TECH. */
+    thales: ["Une configuration, un rapport (triangle, papillon, ombre, semblables)", "Deux étapes, décimaux, aires de triangles semblables", "Plusieurs étapes : trapèze, longueur totale, puits, rivière, équation"],
+    thalesrec: ["Parallèles ou non ? Longueur pour avoir des parallèles", "Décimaux, contraposée, point au-delà du sommet, papillon", "Prouver puis calculer, produits en croix"],
     simil: ["Côté, rapport, échelle", "Aires et périmètres", "Volumes, homothétie"],
   });
 })();

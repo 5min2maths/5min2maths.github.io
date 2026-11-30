@@ -92,8 +92,9 @@ LIENS = {
     # 30.11 (« prêt pour le test », ch. 7 Angles) : les niveaux d'angles règlent la difficulté ; chaque compétence prend ses formes (FORMES)
     "11ES2.01": ["angles"], "11ES2.02": ["angles"], "11ES2.03": ["angles"], "11ES2.04": ["cercthales"],
     "11ES2.05": ["cercthales"], "11ES2.06": ["angles"],
-    "11GM3.01": ["thales@1", "simil"], "11GM3.02": ["thales@1"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
-    "11GM3.05": ["thalesrec@2"], "11GM3.06": ["thales@3"],
+    # 30.11 (« prêt pour le test », ch. 8 Thalès) : notions entières, formes par compétence (FORMES)
+    "11GM3.01": ["thales", "simil"], "11GM3.02": ["thales"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
+    "11GM3.05": ["thalesrec"], "11GM3.06": ["thales"],
     "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
     "11FA5.01": ["repere"], "11FA5.02": ["tabval"], "11FA5.03": ["affine@12"], "11FA5.06": ["affine@1", "tabval@3"],
     "11FA5.07": ["affine@2"], "11FA5.08": ["fctlec", "affine@3"],
@@ -112,7 +113,13 @@ FORMES = {
     "11GM2.02": {"volcone": ["pyr", "pyrrect", "pyrcube"]},
     "11GM2.04": {"volcone": ["cone", "conegen", "cornet", "erreur"]},
     "11GM2.05": {"volcone": ["boule", "demiboule", "boule3", "sphere"]},
-    "11GM3.01": {"simil": ["carte", "cote", "rapport", "erreur", "perimetre", "kdepuisaire", "aire", "maquette", "aire-perimetre"]},
+    "11GM3.01": {"simil": ["carte", "cote", "rapport", "erreur", "perimetre", "kdepuisaire", "aire", "maquette", "aire-perimetre"], "thales": ["semblables", "semblables-aire"]},
+    # 30.11 : 8. Thalès de 11e (formes = étiquettes ctx de src/ch11_thales.js)
+    "11GM3.02": {"thales": ["egalite", "papillon", "papillon-dec", "papillon-somme"]},
+    "11GM3.03": {"thales": ["DE", "AE", "DB", "decimal", "erreur", "trapeze", "equation", "papillon", "papillon-dec", "papillon-somme"]},
+    "11GM3.04": {"thalesrec": ["AC", "AB", "decimaux", "EC", "prouver-calculer", "papillon", "papillon-BC", "para-oui-non"]},
+    "11GM3.05": {"thalesrec": ["contraposee", "compter", "compter-decimaux", "toit", "etagere", "para-oui-non", "para-somme", "papillon-oui-non"]},
+    "11GM3.06": {"thales": ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits"]},
     "11ES3.01": {"simil": ["hom-k", "hom-kneg", "hom-trouve-centre", "hom-OA"]},
     "11ES3.02": {"simil": ["hom-image", "hom-centre", "hom-neg", "hom-longueur", "homothetie", "hom-aire"]},
     # 30.11 : 7. Angles de 11e (formes = étiquettes ctx de src/ch11_ang.js ; 11ES2.06 = chaînes de propriétés et justifications)
