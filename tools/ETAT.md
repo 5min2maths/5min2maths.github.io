@@ -81,7 +81,8 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Robot du 30.11 (315f5dd) : parallèles qui dépassent les intersections (angles-1-fov), étiquette d'angle jamais hors de
   l'angle (geo.js), trigfn sans réponse 0, fausse alerte « trapèze rectangle » ; MP (lectgraph, cercthales, trigfn MP 2e) laissés (MP en suspens).
 - Tests aléatoires : parcours#nickel10_ch8 stabilisé (360 tirages) ; faibles27 non reproduit (11 passages) ; kp_stable :
-  clavier qui bouge de 2–3 px au hasard, cause non trouvée (ni aperçu, ni police) → à creuser.
+  clavier qui bouge de 2–3 px au hasard, SOUS CHARGE seulement (4 × 10 cas verts au calme, 30.11) ; diagnostic ajouté au
+  test (sy = défilement, doc = clavier poussé, ans = zone de réponse) : lire le prochain échec de nuit pour trancher.
 - Présentations : captures et PDF refaits après fusion du logo R6 (30.11, voir point 3 de la file).
 - volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture 11LS) → rien changé.
 - Revue des élèves Claude du 30.11 (relancée à la main, cron manqué) : n° 1–6 corrigés ; restent à décider par l'enseignant :
