@@ -66,6 +66,19 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Échecs de la nuit du 29.11 (stockage, separation, questions/qcm) : périmés (master du matin), tous verts sur master.
   Nuit du 30.11 : kp_stable échoue au hasard (clavier qui bouge de 2–3 px, cas différents à chaque fois) → /entretien ;
   parcours « navigateur sorti sans résultat » sous charge (passe seul).
+- **Poids des classes (point 2 fait, fb3315f)** : paquets « 12s » (ref_matu, banques RICH du Collège) et « cos » (référentiel
+  cycle CO) ; 9e 1405 Ko, 10e 1417, 11e 1400, 1re 1494, MP 2e 1867, 4e FR 2137 (gzip) ; plafonds redescendus ; empreinte
+  identique pour toutes les classes. (La refonte du référentiel avait fait dépasser 1re, MP 2e et FR : corrigé.)
+- Jour J ↔ référentiel cycle : audit de tous les chapitres 9e–11e, une seule compétence non couverte (11GM3.01, figures
+  semblables au chap. 8 Thalès) → rattachée aussi à thales niv. 1. Grille « Je sais… » toujours par technique / savoir-faire :
+  À DÉCIDER par l'enseignant : intitulés du référentiel dans la grille (ce sont ceux des champs d'évaluation) ou garder.
+- Robot du 30.11 (315f5dd) : parallèles qui dépassent les intersections (angles-1-fov), étiquette d'angle jamais hors de
+  l'angle (geo.js), trigfn sans réponse 0, fausse alerte « trapèze rectangle » ; MP (lectgraph, cercthales, trigfn MP 2e) laissés (MP en suspens).
+- Tests aléatoires : parcours#nickel10_ch8 stabilisé (360 tirages) ; faibles27 non reproduit (11 passages) ; kp_stable :
+  clavier qui bouge de 2–3 px au hasard, cause non trouvée (ni aperçu, ni police) → à creuser.
+- Présentations : slogan corrigé dans presentation.typ ; captures et PDF à refaire APRÈS fusion du logo R6.
+- volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture 11LS) → rien changé.
+- Revue des élèves Claude du 30.11 : cron de 6 h 40 manqué (PC éteint), relancée à la main.
 - Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
   Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). ² à remettre dans l'icône (agent relancé) ; écran d'ouverture : reste clair en thème sombre (décision du 30.11).
 
@@ -91,12 +104,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    **RÉFÉRENCE VALIDÉE (29.11, 20 h 53) : `pepite2/ref6.svg` pour le logo ET pour la pépite partout** (ref4 trapue écartée) : `pepite2/ref6.svg` (plate + spirale, boîte 324 × 200,2 = rectangle d'or φ ; la spirale y est étirée de 10 % : à retracer non déformée) — choix final de l'enseignant à confirmer le 30.11** ; garder la spirale (« secret du logo ») et recaler LOGO_PHI / la question curieuse « logo » sur le nouveau dessin ;
    reflets plus francs ; avant le gel du 20.12. Autocollants : ABANDONNÉS pour le moment (29.11 soir ; maquettes gardées dans 5min2maths-presentation/autocollants/).
 1. **30.11** : captures Équations 1 et 2 + planche figures par l'enseignant, puis UNE publication le soir.
-2. **/entretien poids des classes** : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
+2. **[FAIT 30.11]** /entretien poids des classes : la 10e charge +34 Ko de contenu 11e / 1re → ranger dans les bons paquets, puis
    redescendre les plafonds de `tests/poids.html` (10e 1435, 11e 1420, 1re 1495, MP 1870, FR 2140 ; nouvel élève < 690).
 3. **/entretien présentations** : PDF à recompiler (ancien libellé de séance, ancien slogan).
 4. volcone N2 (75 % d'échec, 40 s en médiane) : revoir après publication.
 4 ter. Ouverture 11LS (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
-4 bis. /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
+4 bis. [non reproduit le 30.11, 11 passages] /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
 5. Non fusionné, à valider : mine « Creuser encore » (`agent/app3`, captures `…/wt/app3/tests/_shots/app/mine/voir_mine.html`).
 6. `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11) ; puis « prêt pour le test » 10e et 9e ;
    autres notions 11e « une technique par niveau » chapitre par chapitre avant chaque test de la 11LS ;
