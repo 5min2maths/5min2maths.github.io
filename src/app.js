@@ -736,7 +736,7 @@ function ypAdd(s, n, kind, d = day()) {
 }
 // Points d'une réponse (avant plafond).
 function ypPoints(d, res, redo) {
-  if (redo || !res) return 0;
+  if (redo || !res || res.dontKnow) return 0; /* 30.11 (commentaire de l'auteur : « je skip tout et je gagne quand même des pépites ») : question passée (« Je ne sais pas », « Voir le corrigé ») = 0 */
   return 1 + (res.solved ? 2 + (res.tries === 1 ? 1 : 0) + Math.max(0, Math.min(3, (d || 1) - 1)) : res.partial ? 1 : 0);
 }
 const ypPts = () => { const y = ypSync(); return y ? y.pts : 0; };
@@ -2380,7 +2380,7 @@ function nextQuestion(redo) {
       /* 25.11 : points de l'année (grades) ; rien en « Refaire » ; problème de la semaine réussi : bonus hors plafond. */
       session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo));
       if (session.weekly && res.solved && !redo) { const wb = ypAdd(state, YP.weekly, "w"); session.ypg += wb; session.wkBonus = wb ? "ok" : "deja"; } /* 30.11 : bilan explicite */
-      session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1; /* 27.11 : bilan des réussites (n° 31) */ if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1; /* 29.11 : réussites du premier coup (titre du bilan) */
+      session.score += sc; session.answered++; if (!res.dontKnow) session.tried = (session.tried || 0) + 1; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1; /* 27.11 : bilan des réussites (n° 31) */ if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1; /* 29.11 : réussites du premier coup (titre du bilan) */
       if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; } /* 26.11 soir : bilan d'un problème en parties */
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
@@ -3556,7 +3556,8 @@ function screenSummary() {
   const nb = newBadgesCard();
   const n = session.answered, sc = session.score, d = state.elo.r - session.elo0;
   /* 25.11 : grade de l'année. Séance finie (3 questions au moins, sauf problème de la semaine) : +10, deux fois par jour au plus. */
-  if (!session.weekly && !session.ypDone && n >= Math.min(3, session.plan.length)) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
+  /* 30.11 (même commentaire) : séance vraiment faite = 3 questions TENTÉES au moins (pas passées) et une réussite au moins */
+  if (!session.weekly && !session.ypDone && (session.tried || 0) >= Math.min(3, session.plan.length) && (session.solvedN || 0) >= 1) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
   const yg = session.ypg || 0, ypt = ypPts(), g0 = gradeOf(ypt - yg), g1 = gradeOf(ypt);
   if (g1.i > g0.i) gradeNumbers();
   const newGrade = g1.i > g0.i ? `<div class="card stack grade-up"><div class="eyebrow">Nouveau grade !</div><div class="ic-row"><button type="button" class="ic grade-ic grade-open" data-g="${g1.name}" aria-label="Voir la carte du grade ${g1.name}">${g1.ic}</button><div><h3>Tu es maintenant ${esc(g1.title)}</h3><div class="small muted">${g1.next ? "Prochain grade : " + g1.next.ic + " " + g1.next.name + ", encore " + nbFmt(g1.next.at - ypt) + " pépites." /* 28.11 : points → pépites */ : "Le plus haut grade : bravo !"}</div></div></div></div>` : "";

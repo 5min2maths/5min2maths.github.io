@@ -135,6 +135,11 @@ ok((state.prep.log||{})[day()]==="revision","5 tâche du jour marquée "+JSON.st
 // 6. test rapide « après » (onglet Test ; plus une tâche du programme depuis le 26.11) ; autoévaluation du 1er jour cochée dans la frise
 state.prep={ids,date:addDays(day(),1),start:addDays(day(),-3)};startPrepTask("apres");ok(/Autoévaluation/.test(app.textContent),"6 test rapide sans grille : autoévaluation");
 state.prep={ids,date:addDays(day(),5)};state.autotest=null;homeTab="test";screenHome();ok(/étape 1 sur 6/.test(app.textContent)&&/Autoévaluation/.test(app.querySelector(".prep-now").textContent),"6 1er jour : autoévaluation, étape 1 sur 6");
+/* 30.11 (commentaire de l'auteur : « je skip tout tout tout et je gagne quand même des pépites ») : une séance entièrement passée
+   (« Je ne sais pas », « Voir le corrigé », leçons sautées) ne rapporte aucune pépite, ni par question ni en bonus de séance. */
+{state.prep=null;state.carnet=[];const y0=ypPts();startSession();
+ for(let k=0;k<60&&session&&!/(Score|Réussies)/.test(app.querySelector(".bilan,.card")?app.textContent:"");k++){const b=document.getElementById("idk")||document.getElementById("exidk")||document.getElementById("nx")||document.getElementById("exgo")||document.querySelector("#lskip,#skip,#lnext,.act-skip,#go");if(b)b.click();else break;}
+ ok(ypPts()===y0,"9 séance entièrement passée : 0 pépite (avant "+y0+", après "+ypPts()+")");}
 /* 30.11 (commentaire de l'auteur, fracops-3-u3h : « À polir : les valeurs restent identiques ? j'ai vraiment eu le cas ») :
    la question à polir reprend la MÊME forme (ctx) et le même niveau, avec des nombres DIFFÉRENTS de l'erreur (12 tirages par code). */
 for(const code of ["fracops-3-u3h","vol-3-630","eq2disc-1-hbc"]){

@@ -67,7 +67,7 @@
         R.sessions++;
         /* déroulé de l'app (nextQuestion / onDone) */
         const S = { fmt, plan, i: 0, lessonAt: fmt === "auto" ? null : (plan.length && Engine.lessonDue(state, String(plan[0]).split("|")[0]) ? 0 : null), lessonDone: false, remed: new Set(), skips: 0, failRun: 0 };
-        let sessOk = 0, sessN = 0, secs = 0, lessonShown = null, eased = false, drillSwap = 0, answered = 0;
+        let sessOk = 0, sessN = 0, secs = 0, lessonShown = null, eased = false, drillSwap = 0, answered = 0, tried = 0, solvedS = 0; /* 30.11 : bonus de séance = 3 tentées + 1 réussite */
         while (S.i < S.plan.length) {
           const parts = String(S.plan[S.i]).split("|"), id = parts[0], kind = parts[2]; let lv = +parts[1] || undefined;
           const ns = state.notions[id];
@@ -110,7 +110,8 @@
           if (Engine.easeNext && !S.easeUsed && S.failRun >= 2 && S.i + 1 < S.plan.length) { const e2 = Engine.easeNext(state, S.plan, S.i, id, d); if (e2) { S.plan[S.i + 1] = e2; S.easeUsed = true; R.eased++; } } /* une par séance (décision 26.11, n° 2) */
           Engine.updateElo(state, id, d, sc, dk ? 0.4 : 1);
           Engine.finishDay(state, 1, sc);
-          if (typeof ypAdd === "function") ypAdd(state, ypPoints(d, { solved, tries, partial }, false));
+          if (typeof ypAdd === "function") ypAdd(state, ypPoints(d, { solved, tries, partial, dontKnow: dk }, false));
+          if (!dk) tried++; if (solved) solvedS++;
           skill[id] = sk(id) + (solved ? pr.learn * (tries === 1 ? 1 : 0.7) : pr.learn * 0.4);
           R.q++; wk.q++; sessN++; answered++; R.lv[d]++; R.perNotion[id] = (R.perNotion[id] || 0) + 1;
           if (!Engine.isRecent(state, id)) R.old++;
@@ -122,7 +123,7 @@
           /* abandon : après 3 échecs de suite, avec une probabilité propre au profil */
           if (pr.quit && S.failRun >= 3 && S.i < S.plan.length && rnd() < pr.quit) { R.abandons++; break; }
         }
-        if (typeof ypAdd === "function" && answered >= Math.min(3, S.plan.length)) ypAdd(state, YP.session, "s");
+        if (typeof ypAdd === "function" && tried >= Math.min(3, S.plan.length) && solvedS >= 1) ypAdd(state, YP.session, "s");
         if (sessN >= 2 && sessOk === 0) R.frustr++;
         R.secs.push(secs);
       }
