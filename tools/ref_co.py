@@ -91,7 +91,7 @@ LIENS = {
     "11FA3.05": ["eq2"], "11FA3.06": ["eq2fact"], "11FA3.07": ["eq2disc"], "11FA3.08": ["probeq2"],
     "11ES2.01": ["angles@1"], "11ES2.02": ["angles@12"], "11ES2.03": ["angles@2"], "11ES2.04": ["cercthales"],
     "11ES2.05": ["cercthales"], "11ES2.06": ["angles@3"],
-    "11GM3.01": ["simil"], "11GM3.02": ["thales@1"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
+    "11GM3.01": ["thales@1", "simil"], "11GM3.02": ["thales@1"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
     "11GM3.05": ["thalesrec@2"], "11GM3.06": ["thales@3"],
     "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
     "11FA5.01": ["repere"], "11FA5.02": ["tabval"], "11FA5.03": ["affine@12"], "11FA5.06": ["affine@1", "tabval@3"],
