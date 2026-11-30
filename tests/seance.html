@@ -170,7 +170,7 @@ ok(tm.indexOf(PREP_TASK.mock.label)>0,"1 bilan : « "+tm+" »");
 const h2=(app.querySelector("h2")||{}).textContent||"";
 ok(session.solvedN===2&&session.firstN===1,"2 compteurs solvedN/firstN "+session.solvedN+"/"+session.firstN);
 ok(h2==="Bonne séance : 2 questions réussies, dont 1 du premier coup."||h2==="Excellente séance !","2 titre : « "+h2+" »");
-ok(/Réussies\s*1,5 \/ 2/.test(app.textContent),"2 ligne Réussies 1,5 / 2");
+ok(/Score\s*1,5 \/ 2/.test(app.textContent),"2 ligne Score 1,5 / 2 (30.11 : « Score », avant « Réussies »)");
 session={solvedN:4,firstN:1};ok(sumTitle(4,2.5)==="Bonne séance : 4 questions réussies, dont 1 du premier coup.","2 sumTitle 4 / 1 : « "+sumTitle(4,2.5)+" »");
 session={solvedN:3,firstN:3};ok(sumTitle(5,3)==="Bonne séance : 3 questions réussies.","2 sumTitle tout du premier coup : « "+sumTitle(5,3)+" »");
 session={solvedN:2,firstN:0};ok(sumTitle(4,1)==="Aujourd'hui : 2 questions réussies en t'y reprenant.","2 sumTitle aucune du premier coup : « "+sumTitle(4,1)+" »");

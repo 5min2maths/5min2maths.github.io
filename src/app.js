@@ -3496,7 +3496,7 @@ function scoreRow(n, sc) {
   /* 26.11 soir (revue des élèves joués, n° 17 : défi refait avec d'autres valeurs, « Score 0,6 / 2 ») : séance faite de
      problèmes seulement (le défi et sa reprise) : parties justes aussi. */
   if (P && (n === 1 || session.nP === n)) return `<div class="spread"><span>Parties justes</span><b>${P[0]} / ${P[1]}</b></div>`;
-  return `<div class="spread"><span>Réussies</span><b>${String(Math.round(sc * 10) / 10).replace(".", ",")} / ${n}</b></div>`;
+  return `<div class="spread"><span>Score</span><b>${String(Math.round(sc * 10) / 10).replace(".", ",")} / ${n}</b></div>`; /* 30.11 (enseignant) : « Score » (« Réussies » est déjà la liste des notions réussies, plus bas) */
 }
 /* 27.11 (décision de l'enseignant, n° 31 ; tools/archive/eleves_faibles_26-11.md, proposition 5 : « Séance faite : c'est en
    pratiquant qu'on progresse. » 4 fois sur 4 chez l'élève très faible) : titre du bilan centré sur ce qui a été réussi. */
