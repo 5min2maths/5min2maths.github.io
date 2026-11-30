@@ -119,6 +119,7 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     (o.vlines || []).forEach((x) => (g += L(X(x), Y(y0), X(x), Y(y1), "f-line", 'stroke-dasharray="4 4"')));
     (o.hlines || []).forEach((y) => (g += L(X(x0), Y(y), X(x1), Y(y), "f-line", 'stroke-dasharray="4 4"')));
     g += tk; /* 24.11 soir : après les asymptotes aussi (le « 1 » disparaissait sous x = 1 en traitillé) */
+    (o.tags || []).forEach(([x, y, s]) => (g += t(X(x), Y(y) + 5, s, "f-txt f-tick", "middle", 14))); /* 30.11 : nom d'une courbe (f, g), sans point */
     // 24.11 (robot : « C » sortait du cadre à droite) : l'étiquette passe à gauche du point près du bord droit, en dessous près du haut.
     /* 24.11 soir (galerie : « P » posé sur la courbe) : nom du point dans le premier coin libre (haut droite, haut gauche, bas droite,
        bas gauche), en restant dans le cadre et hors des chiffres de l'axe des y. */

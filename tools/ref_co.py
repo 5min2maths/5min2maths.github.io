@@ -97,8 +97,9 @@ LIENS = {
     "11GM3.05": ["thalesrec"], "11GM3.06": ["thales"],
     # 30.11 (« prêt pour le test », ch. 9 Systèmes) : 11FA4.01 rattachée (vérifier un couple) ; formes par compétence (FORMES)
     "11FA4.01": ["sys2"], "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
-    "11FA5.01": ["repere"], "11FA5.02": ["tabval"], "11FA5.03": ["affine@12"], "11FA5.06": ["affine@1", "tabval@3"],
-    "11FA5.07": ["affine@2"], "11FA5.08": ["fctlec", "affine@3"],
+    # 30.11 (« prêt pour le test », ch. 10 Fonctions) : notions entières, formes de 11e par compétence (FORMES) ; 11FA5.04 et 05 rattachées
+    "11FA5.01": ["repere"], "11FA5.02": ["tabval", "repere"], "11FA5.03": ["affine"], "11FA5.04": ["tabval", "fctlec"],
+    "11FA5.05": ["tabval", "repere"], "11FA5.06": ["affine", "tabval"], "11FA5.07": ["affine"], "11FA5.08": ["fctlec", "affine"],
     "11ES3.01": ["simil"], "11ES3.02": ["simil"],
     "11DO1.01": ["denombr"], "11DO1.03": ["proba@1"], "11DO1.04": ["proba"],
 }
@@ -135,7 +136,15 @@ FORMES = {
     "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
     "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
-    "11FA5.08": {"fctlec": ["lire-max", "duree-hausse", "lire-image", "difference", "taux-moyen", "coef-graphe"]},
+    # 30.11 : 10. Fonctions de 11e (formes = étiquettes ctx du bloc « 10. Fonctions de 11e » de src/riche_11c.js)
+    "11FA5.01": {"repere": ["sur-courbe", "ordonnee-point", "point-tableau", "sommet-lu", "abscisse-point", "intrus-tableau", "coupe-axes", "param-point", "sommet-tableau", "inter-calc", "inter-lu"]},
+    "11FA5.02": {"tabval": ["image-frac", "image-quad", "antecedent", "image-frac2", "antecedent-frac", "image-quad-frac"], "repere": ["point-tableau", "intrus-tableau", "sommet-tableau"]},
+    "11FA5.03": {"affine": ["coef-expr", "type-fonction", "trace-pente", "pente-lue"]},
+    "11FA5.04": {"tabval": ["image-puiss", "expr-tableau"], "fctlec": ["type-graphe", "type-tableau"]},
+    "11FA5.05": {"tabval": ["image-quad", "image-quad-frac", "image-racine", "autre-antecedent"], "repere": ["sommet-tableau", "sommet-lu"]},
+    "11FA5.06": {"affine": ["interpreter", "situation-tableau", "situation-2pts", "coef-expr"], "tabval": ["situation-coef", "pourcent"]},
+    "11FA5.07": {"affine": ["pente-lue", "expr-graphe", "expr-graphe-frac", "f0-donne", "deux-points", "deux-points-frac"]},
+    "11FA5.08": {"fctlec": ["image-lue", "antecedents-lus", "nb-antecedents", "inter-lue", "eq-k-lue", "eq-graph-verif", "situation-lecture", "tarifs", "volumes-egaux"], "affine": ["tarifs-egal"]},
 }
 
 # Intitulés réécrits : mentions de section retirées (pas de section dans l'app), précisions internes ôtées.

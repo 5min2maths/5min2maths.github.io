@@ -930,7 +930,8 @@ const Engine = {
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
     const UP11 = ["prio", "fracadd", "fracconv", "fracmul", "fracops", "puiss", "sci", "scicalc", "rac", "carres", "pyth", "pythfig", "vol",
-      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "affine", "repere", "tabval", "pctvar"];
+      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "pctvar"];
+    /* 30.11 (Fonctions de 11e « prêt pour le test », src/ch11_fct.js, paquet 11s) : affine, repere, tabval retirés d'UP11 (formes de 11e par niveau). */
     /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js, paquet 11) : eq1, eqfrac, probeq retirés d'UP11 : la 11e a ses propres formes
        par niveau (niveau 1 = cas directs de 11e, MER 11e), le niveau 1 n'a plus à tirer le niveau 2. */
     if (level === 1 && UP11.includes(id) && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 11) level = 2;
