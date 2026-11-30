@@ -130,7 +130,7 @@ FORMES = {
     "11ES3.03": {"simil": ["semblables-oui-non", "simi-rapport", "composee", "cote", "rapport", "aire", "kdepuisaire", "erreur", "maquette", "aire-perimetre"]},
     "11ES3.04": {"simil": ["simi-image", "composee-plus"]},
     # 30.11 : 12. Probabilités de 11e (formes = étiquettes ctx du bloc « 12. Probabilités de 11e » de src/riche_11c.js et de src/ch11_proba.js)
-    "11DO1.01": {"denombr": ["menu", "tenue", "pizza", "cadenas", "code", "trajet", "glace", "sequences", "questionnaire", "menu-contrainte", "podium", "election", "livres", "file", "relais", "code-diff", "jetons-liste", "nombres-sans-remise", "des-compte", "seq-k", "nombres-remise", "des-ou", "poignees", "diagonales", "tournoi", "tournoi-ar", "complement"]},
+    "11DO1.01": {"denombr": ["menu", "tenue", "pizza", "cadenas", "code", "sequences", "questionnaire", "menu-contrainte", "podium", "election", "livres", "file", "relais", "code-diff", "jetons-liste", "nombres-sans-remise", "des-compte", "seq-k", "nombres-remise", "des-ou", "poignees", "diagonales", "tournoi", "tournoi-ar", "complement"]},
     "11DO1.02": {"proba": ["frequence", "frequence-attendue", "estimer-composition"]},
     "11DO1.03": {"proba": ["vocabulaire", "vrai-faux", "somme-un", "tombola", "ampoules", "defauts", "erreur"]},
     "11DO1.04": {"proba": ["urne", "de-pair", "de-mult3", "de-premier", "de-sup4", "mot", "cartes", "urne-ajout", "tableau-et", "tableau-ou", "venn", "venn-seul", "tableau-pct", "somme", "produit", "pieces", "remise", "sans-remise-2e", "sans-remise-rr", "sans-remise-rv", "meme-couleur", "au-moins-de2", "au-moins-pieces3", "au-moins-de3", "nombres-proba", "strategie"]},

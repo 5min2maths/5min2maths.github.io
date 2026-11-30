@@ -1872,7 +1872,7 @@ function screenEvacomResult() {
   const L11 = { denombr: {}, proba: {} };
   const add = (id, lv, fns) => { L11[id][lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.PRB11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), old("denombr", 1, 2), sequences, desCompte, jetonsListe, old("denombr", 2, 2)]);
+  add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), sequences, desCompte, jetonsListe, old("denombr", 2, 2)]);
   add("denombr", 2, [old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
   add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), old("denombr", 3, 2), nombresSansRemise, menuContrainte, desOu]);
   add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, vraiFaux, sommeUn, tableauEt]);
@@ -1880,7 +1880,7 @@ function screenEvacomResult() {
   add("proba", 3, [old("proba", 3, 0, treeOf), old("proba", 3, 1, treeOf), old("proba", 3, 2, treeOf), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]);
   const T11 = {
     denombr: [
-      ["Principe multiplicatif : arbre, choix successifs (avec répétition)", ["menu", "tenue", "pizza", "cadenas", "code", "trajet", "glace", "sequences", "questionnaire", "menu-contrainte"]],
+      ["Principe multiplicatif : arbre, choix successifs (avec répétition)", ["menu", "tenue", "pizza", "cadenas", "code", "sequences", "questionnaire", "menu-contrainte"]],
       ["Sans répétition : le nombre de choix diminue", ["podium", "election", "livres", "file", "relais", "code-diff", "jetons-liste", "nombres-sans-remise"]],
       ["Lister les issues (tableau, arbre) et compter celles qui conviennent", ["des-compte", "seq-k", "nombres-remise", "des-ou"]],
       ["Paires (diviser par 2) et complément", ["poignees", "diagonales", "tournoi", "tournoi-ar", "complement"]]],
