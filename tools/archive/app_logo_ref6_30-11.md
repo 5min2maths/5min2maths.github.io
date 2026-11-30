@@ -32,3 +32,13 @@ Branche `agent/app` (non fusionnée, non publiée). Planche de contrôle :
   (`tests/_probe_anim.html`), identique sur master.
 - Worktree remis à jour : anciennes sorties docs/ du 29.11 mises de côté (`git stash` « app 30.11 : docs/ régénérés… »
   + `~/Projets/5min2maths-wt/_stash_app_30-11/` pour docs/s36–s43.js non suivis), branche avancée sur master (fast-forward).
+
+## Suite du 30.11 : le ² (retour de l'enseignant)
+- Fond crème cerclé d'or : validé (gardé). Écran d'ouverture en sombre : pas encore tranché, inchangé.
+- ² remis dans l'icône : ² tracé (two()) en exposant en haut à droite, dans le disque ; pépite réduite à 88 % et
+  décalée (φ et spirale intacts). Propositions sur la planche (section « ² : placements ») : A brun #6B3E00 (APPLIQUÉ,
+  le plus lisible), B or cerné de brun, C bleu de l'app ; `gen_logos.py` : R6_SQ_DEFAUT, R6_SQ_STYLES.
+- Maskable / apple-touch : tout le disque (² compris) réduit à 196/240, dans la zone sûre.
+- Favicon : SANS ² (à 16 px, le ² ne mesure que 5 px environ : illisible ; essai `logo_R6_favicon_sq.svg`).
+- LOGO_MARK : pépite seule, comme sur master (pas de ² dessiné, le texte « Pépite² » suit) ; NUG_IC sans ².
+- Tests : poids, interface, entete_360, ecrans : aucun échec.

@@ -518,16 +518,35 @@ def nugget_r6_simple(ic=False):
 R6_BG, R6_RING = "#fff4cc", "#F2B705"
 
 
-def r6_icon(bg="disc", inner=None):
+# 30.11 (retour de l'enseignant : le ² manque) : « ² » tracé (two()) en exposant en haut à droite de la pépite, dans le
+# disque ; la pépite (géométrie φ et spirale intactes) est réduite à 88 % et décalée en bas à gauche pour lui faire place.
+# Trois couleurs proposées : brun (par défaut, le plus lisible sur le crème), or cerné de brun, bleu de l'app.
+R6_SQ_STYLES = {"brun": ("#6B3E00", None), "or": ("#F2B705", "#7A4300"), "bleu": (BLUE, None)}
+R6_SQ_DEFAUT = "brun"
+
+
+def r6_sq(style=R6_SQ_DEFAUT):
+    c, cerne = R6_SQ_STYLES[style]
+    s = two(332, 84, 135, cerne, w=48) if cerne else ""
+    return s + two(332, 84, 135, c, w=33)
+
+
+def r6_inner(sq=R6_SQ_DEFAUT):
+    """Contenu du disque (cadre 512) : pépite, et ² si sq (None = pépite seule, centrée)."""
+    if not sq:
+        return nugget_r6()
+    return f'<g transform="translate(236 284) scale(.88) translate(-258 -262)">{nugget_r6()}</g>' + r6_sq(sq)
+
+
+def r6_icon(bg="disc", sq=R6_SQ_DEFAUT):
     """Icône 512 : « disc » = disque crème cerclé d'or sur fond transparent (ref6, comme l'écran d'ouverture) ;
-    « mask » = fond crème plein, cercle d'or et pépite dans la zone sûre (cercle de rayon 204,8) ; « bleu » = carré arrondi bleu (ref6_bleu)."""
-    inner = inner if inner is not None else nugget_r6()
+    « mask » = fond crème plein, cercle d'or et dessin dans la zone sûre (cercle de rayon 204,8) ; « bleu » = carré arrondi bleu (ref6_bleu)."""
+    inner = r6_inner(sq)
     if bg == "bleu":
         return svg(f'<rect width="512" height="512" rx="110" fill="{BLUE}"/>' + inner, bg=False)
     disc = f'<circle cx="256" cy="256" r="240" fill="{R6_BG}" stroke="{R6_RING}" stroke-width="14.4"/>'
-    if bg == "mask":  # cercle de rayon 196 (bord extérieur 202 < 204,8) ; pépite à 95 % (point le plus éloigné, ombre comprise : 179)
-        return svg(f'<rect width="512" height="512" fill="{R6_BG}"/><circle cx="256" cy="256" r="196" fill="none" stroke="{R6_RING}" stroke-width="12"/>'
-                   f'<g transform="translate(256 250) scale(.95) translate(-258 -262)">{inner}</g>', bg=False)
+    if bg == "mask":  # tout le disque réduit à 196/240 : cercle de rayon 196 (bord extérieur 202 < 204,8)
+        return svg(f'<rect width="512" height="512" fill="{R6_BG}"/><g transform="translate(256 256) scale(.8167) translate(-256 -256)">{disc}{inner}</g>', bg=False)
     return svg(disc + inner, bg=False)
 
 
@@ -538,12 +557,22 @@ def r6_explain():
     return (nugget_r6(pre="pgx") + f'<rect x="{R6_X}" y="{R6_Y:.3f}" width="{R6_W}" height="{R6_H:.3f}" fill="none" stroke="#2457d6" stroke-width="2.5" stroke-dasharray="9 7"/>' + sq + full)
 
 
+def r6_fav_sq():
+    """Essai de favicon avec ² (16–32 px) : pépite simplifiée en bas à gauche, ² brun épais en haut à droite."""
+    return (f'<g transform="translate(222 300) scale(1.2) translate(-258 -262)">{nugget_r6_simple()}</g>' + two(352, 40, 190, "#6B3E00", w=56))
+
+
 def main_r6():
     pwa = ROOT / "src/pwa"
     big, fav = r6_icon("disc"), svg(nugget_r6_simple(), bg=False).replace('viewBox="0 0 512 512"', 'viewBox="88 89 340 340"')
     (HERE / "logo_R6.svg").write_text(big + "\n")
     (HERE / "logo_R6_maskable.svg").write_text(r6_icon("mask") + "\n")
     (HERE / "logo_R6_bleu.svg").write_text(r6_icon("bleu") + "\n")
+    for k in R6_SQ_STYLES:  # propositions de placement du ² (planche)
+        (HERE / f"logo_R6_sq_{k}.svg").write_text(r6_icon("disc", k) + "\n")
+        (HERE / f"logo_R6_sq_{k}_maskable.svg").write_text(r6_icon("mask", k) + "\n")
+    (HERE / "logo_R6_sans_sq.svg").write_text(r6_icon("disc", None) + "\n")
+    (HERE / "logo_R6_favicon_sq.svg").write_text(svg(r6_fav_sq(), bg=False) + "\n")
     (HERE / "logo_R6_favicon.svg").write_text(fav + "\n")
     (HERE / "logo_R6_phi.svg").write_text(svg(r6_explain(), bg=False) + "\n")
     render(big, [(512, pwa / "icon-512.png"), (192, pwa / "icon-192.png")], "any")
