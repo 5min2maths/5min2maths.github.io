@@ -211,7 +211,7 @@ try {
   /* 1) Résultat et correction annoncés ; clavier */
   for (const [id, d, seed] of [["rel", 2, 11], ["eq1", 2, 3], ["prop", 1, 5]]) {
     let q; try { q = Engine.finalize(state, id, Engine.build(id, d, seed)); } catch (e) { continue; }
-    if (!q || q.parts) continue;
+    if (!q || q.parts || !q.spec || q.spec.kind !== "value" || q.spec.value == null) continue; /* 30.11 soir : forme à ensemble (« aucune », listes) : réponse non numérique, autre tirage */
     let done = null; renderQuestion(q, opt({ onDone: (r) => { done = r; return 3; } }));
     const fb = document.getElementById("fb"), inp = document.getElementById("ans"), chk = document.getElementById("check");
     ok(fb && fb.getAttribute("aria-live") === "polite" && !fb.textContent.trim(), id + " : zone d'annonce prête avant la réponse");

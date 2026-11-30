@@ -2958,7 +2958,7 @@ function runGuide(q, box, done) {
     const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci ? { ...g.spec, final: true } : g.spec; // notation scientifique : clavier avec puissances
     box.insertAdjacentHTML("beforeend", `<div class="gstep" id="${id}"><span class="small muted">Étape ${k + 1} sur ${q.guide.length}</span><div>${g.ask}</div>
       <div class="answer gans"><input class="ans gin" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse de l'étape">
-      <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "")}
+      <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "").replace(/<p class="kp-mode[^>]*>.*?<\/p>/, "") /* 30.11 soir : pas de libellé de saisie dans le pas à pas (place sur tablette) */}
       <div class="actions"><button class="btn-primary gok">Vérifier l'étape</button></div></div><div class="gfb"></div></div>`);
     typeset(box);
     const el = document.getElementById(id), inp = el.querySelector("input"), fbk = el.querySelector(".gfb"), gprev = el.querySelector(".gprev");
