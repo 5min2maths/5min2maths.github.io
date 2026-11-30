@@ -15,6 +15,7 @@ présentations / PDF, commentaires d'interface), **/entretien** (tests, ménage,
 Claude 6 h 40, gardien Chromium toutes les 5 min (tableau dans la commande /entretien).
 
 ## Publication
+- **Publié le 30.11 à 20 h 15 (c38b8ee)** : suite complète verte (110 pages). Chapitres 7–12 de 11e, décisions de l'enseignant, logo R6, Jour J par grand thème sans durée, pépites, premier jour normal, libellé du clavier. NON publié : pilote des visualisations (branche agent/app, validé par l'enseignant, à fusionner).
 
 **Règle générale (enseignant, 28.11) : une seule publication par jour**, en fin de journée, avec tout ce qui est
 fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Exception : bug bloquant, avec son accord.
