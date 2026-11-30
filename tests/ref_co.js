@@ -140,7 +140,7 @@
       for (const d of [1, 2, 3]) { const T = TECH.factor, hit = new Set();
         for (let s = 1; s <= 120; s++) { const qq = Engine.build("factor", d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, "factor " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
         ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
-      /* 29.11 (mission « Équations 1 de 11e prêt pour le test », test 11LS du 05.02) : « 6. Équations » en sous-groupes
+      /* 29.11 (mission « Équations 1 de 11e prêt pour le test ») : « 6. Équations » en sous-groupes
          Équations 1 / 2 (= le chapitre, ordre du cours) ; 33-EQ1, 33-EQ4, 33-EQ7 dans Équations 1 ; chaque niveau de eq1, eqfrac,
          formule, probeq ne tire que des formes de 11e et mélange au moins 3 techniques (TECH de 11e). */
       const ch6 = cat.filter((c) => c.theme === "CO.11C06").map((c) => c.id), S6 = (typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C06"]) || [], sub6 = S6.flatMap((s) => s.ids);

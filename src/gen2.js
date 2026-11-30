@@ -1,4 +1,4 @@
-// Générateurs recalibrés sur les référentiels (CO : PER / plan Budé ; Collège : programme CdG 2021 et
+// Générateurs recalibrés sur les référentiels (CO : PER / plan de l'établissement ; Collège : programme CdG 2021 et
 // épreuves communes SISM ; MP : PEE). Chargé après generators.js : complète et remplace des entrées de GEN.
 // Niveaux : 1 = question de base du chapitre, 2 = question type d'épreuve, 3 = question exigeante (LS / MA2).
 

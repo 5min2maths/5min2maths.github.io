@@ -1,9 +1,9 @@
 # Équations 2 de 11e « prêt pour le test » (lot B, /contenu, 29.11)
 
-Notions : eq2 (produit nul), eq2fact (factoriser), eq2disc (formule de Viète), probeq2 (problèmes). Test 11LS : 26.02.
+Notions : eq2 (produit nul), eq2fact (factoriser), eq2disc (formule de Viète), probeq2 (problèmes). Test classe pilote : 26.02.
 
 ## Calibrage
-Pas encore de dossier d'exercices 11LS sur les équations : calibré sur le PER (33-EQ3, 33-EQ6 : « par factorisation
+Pas encore de dossier d'exercices classe pilote sur les équations : calibré sur le PER (33-EQ3, 33-EQ6 : « par factorisation
 ou à l'aide de la formule de Viète ») et les MER 11e (FA316–FA333, FA321, FA325–FA330 ; Fichier 11e, chapitre FA
 Équations). En Suisse romande, « formule de Viète » = formule de résolution x = (−b ± √Δ)/2a (MER FA322 « Avec la
 formule de Viète »). Les relations somme / produit (forme `viete` d'eq2disc) ne sont ni au PER ni aux MER 11e :

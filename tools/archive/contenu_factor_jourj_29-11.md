@@ -2,7 +2,7 @@
 
 Mission approuvée par l'enseignant le 29.11 (après son essai du 28.11 : « je n'ai vu que de la mise en évidence ») et
 règle du 28.11 : le Jour J couvre TOUT le plan d'études du chapitre ; les niveaux règlent la difficulté, pas la technique.
-Références : plan de séquence 11LS « Calcul littéral » (Bude/11LS/Sequences/Calcul_litteral, tests 7 et 8), PER 33-LI1 à
+Références : plan de séquence classe pilote « Calcul littéral » (<classe>/Sequences/Calcul_litteral, tests 7 et 8), PER 33-LI1 à
 33-LI10 (src/ref_co.js), `tools/niveau_11.md` (E-5-6). Aucune donnée d'élève lue.
 
 ## 1. Factorisation 11e (`factor`, src/ch11_litt.js)

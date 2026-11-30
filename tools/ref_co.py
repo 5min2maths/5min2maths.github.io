@@ -6,7 +6,7 @@ l'année, dans l'ordre du cours, comme en classe) et non plus le PER brut (champ
 élèves). Les prescriptions cantonales DGEO font foi : écarts relevés dans tools/referentiel_cycle_ecarts.md.
 Ancien générateur (PER brut, 25.11) : tools/archive/ref_co_per_25-11.py.
 
-Source : ~/Dropbox/2026-2027/Bude/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv (245 compétences,
+Source : ~/Dropbox/2026-2027/<établissement>/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv (245 compétences,
 code ; degré ; chapitre ; axe ; champ PER ; compétence ; CT / LC / LS ; source ; remarque).
 
 Choix :
@@ -31,7 +31,7 @@ import referentiels as R  # noqa: E402
 
 ROOT = R.ROOT
 OUT = ROOT / "src" / "ref_co.js"
-CSV = Path.home() / "Dropbox/2026-2027/Bude/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv"
+CSV = next(iter(sorted((Path.home() / "Dropbox/2026-2027").glob("*/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv"))), None)  # 30.11 : dossier de l'établissement trouvé par glob (pas de nom dans le dépôt public)
 
 # Compétence → notions de l'app.
 LIENS = {

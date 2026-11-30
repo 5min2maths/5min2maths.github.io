@@ -187,7 +187,7 @@
           { ...red, ctx: "erreur", guide: [GX("Quels termes sont semblables ? Additionne-les :", X1(a + c), M(a + "x + " + c + "x = " + (a + c) + "x") + ".", "reduced"), GX("Écris le résultat réduit et ordonné :", L, M(tex(L)) + ".", "reduced")],
             traps: [TX((a + b + c) + "*x^3", "C'est l'erreur de " + w + " : " + M("x") + " et " + M("x^2") + " ne s'additionnent pas.")] }); },
       /* 25.11 (audit de niveau 11e, tools/niveau_11.md) : fractions à numérateur binôme, comme le dossier de calcul
-         littéral de la 11LS (Ex. 17 : (x + 5)/3 − (x − 1)/2) ; le niveau 3 n'avait que x/4 + x/6. */
+         littéral de la classe pilote (Ex. 17 : (x + 5)/3 − (x − 1)/2) ; le niveau 3 n'avait que x/4 + x/6. */
       () => { let p, q, a1, b1, a2, b2, op, L, cx, c0;
         do { [p, q] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5], [6, 4], [5, 10], [3, 6]]); a1 = pk([1, 1, 2, 3]); a2 = pk([1, 1, 2, 3]); b1 = nz(-7, 7); b2 = nz(-7, 7); op = pk([1, -1]);
           L = (p * q) / gcd2(p, q); cx = (L / p) * a1 + op * (L / q) * a2; c0 = (L / p) * b1 + op * (L / q) * b2; }
@@ -390,7 +390,7 @@
         return Qn("Calcule mentalement " + M(n + "^2") + " avec une identité remarquable.", v, M("(" + r + (d < 0 ? " - " : " + ") + Math.abs(d) + ")^2 = " + r * r + (d < 0 ? " - " : " + ") + 2 * r * Math.abs(d) + " + " + d * d + " = " + v) + ".",
           { ctx: "mental", guide: [GS("Écris " + n + " comme " + r + (d < 0 ? " − " : " + ") + Math.abs(d) + ". Calcule " + M(r + "^2") + ".", r * r, M(r * r) + "."), GS("Double produit " + M("2 \\cdot " + r + " \\cdot " + Math.abs(d)) + " :", 2 * r * Math.abs(d), M(2 * r * Math.abs(d)) + "."), GS("Résultat :", v, M(r * r + (d < 0 ? " - " : " + ") + 2 * r * Math.abs(d) + " + " + d * d + " = " + v) + ".")],
             traps: [{ v: r * r + d * d, m: "Il manque le double produit " + M("2 \\cdot " + r + " \\cdot " + Math.abs(d)) + "." }] }); },
-      /* 25.11 (audit de niveau 11e, tools/niveau_11.md) : 3e identité avec des racines, comme le dossier de la 11LS
+      /* 25.11 (audit de niveau 11e, tools/niveau_11.md) : 3e identité avec des racines, comme le dossier de la classe pilote
          (Ex. 20 : (5√3 − 4√2)(5√3 + 4√2)) et l'EVACOM (racines et calcul littéral). */
       () => { let a, b, m, n, v; do { a = R.int(2, 6); b = R.int(2, 5); [m, n] = pk([[3, 2], [2, 3], [5, 2], [5, 3], [7, 2], [7, 3], [6, 5], [3, 5], [2, 7]]); v = a * a * m - b * b * n; } while (Math.abs(v) < 2);
         const A = a + "\\sqrt{" + m + "}", B = b + "\\sqrt{" + n + "}";
@@ -639,7 +639,7 @@
   }
 
   /* 29.11 (mission « factorisation 11e et Jour J » : notions de 11e organisées « une technique par niveau ») : la double
-     distributivité n'apparaissait qu'au niveau 2 ; or le test de Calcul littéral 1 de la 11LS porte sur la simple ET la
+     distributivité n'apparaissait qu'au niveau 2 ; or le test de Calcul littéral 1 de la classe pilote porte sur la simple ET la
      double distributivité. Niveau 1 : une double distributivité à petits nombres positifs (écartée en 10e : HORS_CO). */
   DIS[1].push(() => { let a, b; do { a = R.int(1, 6); b = R.int(2, 7); } while (a === b); const L = mulP(lin(1, a), lin(1, b));
     return Qx("Développe et réduis : " + M("(x + " + a + ")(x + " + b + ")") + ".", L, "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième : " + M("x^2 + " + b + "x + " + a + "x + " + a * b + " = " + tex(L)) + ".",
@@ -647,11 +647,11 @@
         traps: [TX(norm([[1, { x: 2 }], [a * b, {}]]), "Il manque les produits « croisés » : " + M("x \\cdot " + b) + " et " + M(a + " \\cdot x") + "."), TX(norm([[1, { x: 2 }], [a + b, { x: 1 }], [a + b, {}]]), "Le terme constant est un produit : " + M(a + " \\cdot " + b + " = " + a * b) + ".")] }); });
 
   /* ===================== 29.11 : Jour J de « 5. Calcul littéral » (11e) =====================
-     (mission approuvée par l'enseignant le 29.11 ; plan de séquence 11LS : test 7 « Calcul littéral 1 » = conventions,
+     (mission approuvée par l'enseignant le 29.11 ; plan de séquence de 11e : test 7 « Calcul littéral 1 » = conventions,
      réduction, parenthèses, substitution, distributivité, expressions équivalentes ; test 8 « Calcul littéral 2 » =
      identités, factorisation, preuves courtes). Tout ce bloc est propre à la 11e (paquet 11). */
   // (1) La preuve (33-LI10) : demoalg (src/ch1c_arg.js, 1re Collège) ouverte à la 11e (chapitre 5, après factor : ch1c_arg.js).
-  /* Formes de 11e (q.co = [11] : jamais servies au Collège), modelées sur les preuves courtes du dossier 11LS (Ex. 42–45 :
+  /* Formes de 11e (q.co = [11] : jamais servies au Collège), modelées sur les preuves courtes du dossier de 11e (Ex. 42–45 :
      carrés consécutifs, impairs, produit + 1). Les deux renvois au générateur gardent à ses formes leur part du tirage
      (Engine.build tire une forme parmi GEN et VARX à parts égales). */
   if (typeof VARX !== "undefined") {
@@ -689,12 +689,12 @@
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { demoalg: [(q) => /^(divbank|critere-[79]|absurde)/.test(String(q.ctx || ""))] });
   Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), { demoalg: {
-    label: "Prouver en algèbre", /* 29.11 : décision de l'enseignant (« preuves courtes » de la séquence 11LS) */
+    label: "Prouver en algèbre", /* 29.11 : décision de l'enseignant (« preuves courtes » de la séquence de 11e) */
     hint: "Écris les nombres avec une lettre (n, n + 1 ; pair 2n, impair 2n + 1), développe et réduis, puis mets en évidence le facteur voulu : la parenthèse doit être un entier.",
     lesson: { regle: "Pour démontrer qu'une propriété est vraie pour tous les entiers, on écrit les nombres avec une lettre (\\(n\\), \\(n + 1\\) ; un pair \\(2n\\), un impair \\(2n + 1\\)), on calcule (développer, réduire), puis on fait apparaître la conclusion : « \\(= 3 \\cdot (\\text{entier})\\) » pour un multiple de 3, « \\(= 2 \\cdot (\\text{entier}) + 1\\) » pour un impair, « \\(= (\\ldots)^2\\) » pour un carré. Un contre-exemple suffit pour montrer qu'une affirmation est fausse.",
       exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\((n + 1)^2 - n^2 = 2n + 1\\) : la différence des carrés de deux entiers consécutifs est impaire."],
       piege: "Des exemples, même nombreux, ne démontrent rien : il faut le calcul avec la lettre. Et il faut dire pourquoi la parenthèse est un entier." } } });
-  /* (3) Jour J : deux sous-groupes cochables d'un geste (un test chacun en 11LS) et l'ordre du cours (écrire, conventions,
+  /* (3) Jour J : deux sous-groupes cochables d'un geste (un test chacun en classe) et l'ordre du cours (écrire, conventions,
      substituer, réduire, parenthèses, développer, identités, factoriser, prouver). Lu par screenPrep (src/app.js). */
   (globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C05"] = [
     { label: "Calcul littéral 1", sub: "écrire, substituer, réduire, développer", ids: ["litelab", "litconv", "valnum", "reduire", "parenth", "distrib"] },

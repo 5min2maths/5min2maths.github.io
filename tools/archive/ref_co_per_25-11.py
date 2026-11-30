@@ -3,7 +3,7 @@
 
 Règle de l'enseignant : chaque système affiche SON référentiel, avec SES dénominations. Pour le CO, c'est le Plan
 d'études romand (PER), cycle 3, domaine MSN, axes 31 à 34 (mathématiques) : progression des apprentissages par année
-et attentes fondamentales. Le référentiel de la Banque commune Budé (travail collectif non publiable) n'est PAS utilisé :
+et attentes fondamentales. Le référentiel de la Banque commune de l'établissement (travail collectif non publiable) n'est PAS utilisé :
 ni ses intitulés, ni ses codes.
 
 Source (publique) : tableaux du PER sur le portail de la CIIP (portail.ciip.ch, ex-plandetudes.ch), API publique

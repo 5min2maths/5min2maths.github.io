@@ -49,7 +49,7 @@ Les élèves faibles n'ont presque plus de notion verte en 4 semaines (règle «
 
 **À décider (enseignant, sur captures)** : la règle telle quelle ? Pistes si c'est trop décourageant pour les faibles :
 (a) « en route » plus visible (« 2 réussites sur 3 », `Engine.masteryGap` prêt) ; (b) 2 réussites au lieu de 3 pour
-la nouvelle notion ; (c) fenêtre « pas d'échec » sur les 2 dernières. La simulation est pessimiste (attendre la 11LS).
+la nouvelle notion ; (c) fenêtre « pas d'échec » sur les 2 dernières. La simulation est pessimiste (attendre la classe pilote).
 
 ## 2. Questions trop proches dans une série (combi-3-tza, 20:59)
 

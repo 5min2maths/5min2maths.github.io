@@ -1,6 +1,6 @@
 # Référentiel cycle CO ↔ prescriptions cantonales : écarts (30.11.2026)
 
-Pour l'enseignant. Confrontation du référentiel cycle (`Bude/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv`,
+Pour l'enseignant. Confrontation du référentiel cycle (`<établissement>/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv`,
 brouillon du 09.11, 245 compétences) avec :
 - les **prescriptions cantonales** DGEO, Mathématiques 9e–11e, 2025-2026 (annexe « résumé des apprentissages du PER »), qui
   font foi ;

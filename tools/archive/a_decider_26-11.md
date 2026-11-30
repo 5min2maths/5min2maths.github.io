@@ -48,7 +48,7 @@ Rien ici n'est bloquant : l'app est publiée avec le choix indiqué.
 30. **9e : automatismes de fin de primaire** pour les très faibles (seul levier qui passe le plancher : réussite ≈ 25 → 44 %).
 31. **Bilan centré sur les réussites** (au lieu de « Séance faite… ») et message de retour après une absence.
 32. **Sans chapitre « en classe »**, 78–83 % des questions d'un élève moyen de 10e–1re portent en novembre sur l'année précédente : voulu ?
-Constat : le moteur sert déjà le plus facile possible aux faibles (plancher) ; la simulation est trop pessimiste (modèle d'apprentissage) : ne plus régler le moteur sur elle, attendre les données de la 11LS.
+Constat : le moteur sert déjà le plus facile possible aux faibles (plancher) ; la simulation est trop pessimiste (modèle d'apprentissage) : ne plus régler le moteur sur elle, attendre les données de la classe pilote.
 
 33. **(27.11 après-midi)** `ownYear` pose une notion de l'année **jamais vue, sans leçon**, dans les séances sans leçon (Révision, Défi, Automatismes) : 0,1 à 0,6 par séance au testeur, surtout chez des élèves faibles qui ne sont pas « en grande difficulté ». La garder, ou ne prendre que des notions de l'année déjà travaillées ? (rapport `eleves_faibles_26-11.md`, « Re-mesure du 27.11 après-midi »)
 

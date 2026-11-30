@@ -12,8 +12,8 @@ pour une notion déjà auditée dans une autre classe : `par_classe["9e"]` ou `p
 
 | Réf. | Document | Ce qu'on en tire |
 |---|---|---|
-| PLAN9, PLAN10 | Plans de cheminement 9e et 10e 2026-27 (`Bude/PER/Plans de cheminement 26-27 (2).pdf`) | Chapitres et objectifs, restrictions ⚠️ (ex. « 9e : relatifs, pas de multiplication/division » ; « 10e : pas de double distributivité ni de factorisation », « Pythagore : pas de réciproque ») |
-| PRESC | Prescriptions cantonales CO 2023, annexe « résumé des apprentissages du PER » (`Bude/PER/`) | Répartition 9e / 10e / 11e (ex. polygones réguliers 10e, cône 11e, vitesse 11e, × et ÷ de fractions et de relatifs 10e) |
+| PLAN9, PLAN10 | Plans de cheminement 9e et 10e 2026-27 (`<établissement>/PER/Plans de cheminement 26-27 (2).pdf`) | Chapitres et objectifs, restrictions ⚠️ (ex. « 9e : relatifs, pas de multiplication/division » ; « 10e : pas de double distributivité ni de factorisation », « Pythagore : pas de réciproque ») |
+| PRESC | Prescriptions cantonales CO 2023, annexe « résumé des apprentissages du PER » (`<établissement>/PER/`) | Répartition 9e / 10e / 11e (ex. polygones réguliers 10e, cône 11e, vitesse 11e, × et ÷ de fractions et de relatifs 10e) |
 | MER9, MER10 | Nouveaux MER 2024, livres 9e et 10e (`~/DATA/.../Nouveaux MER 2024/`) | Exercices types (ex. FA69 substitution y = 3,5 ; FA147, FA170 développer ; FA197–FA199 équations) |
 | PE | Plan d'études maths CO (`~/DATA/.../PER/pe_maths CO.pdf`) | Diagrammes (lecture du circulaire), moyenne |
 

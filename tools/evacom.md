@@ -8,12 +8,12 @@ on en tire la **forme** (structure, types de questions, niveau), **rien n'est re
 
 | Source | Ce qu'on en tire |
 |---|---|
-| `~/Dropbox/2026-2027/Bude/EVACOM/champ-evacom-ma-11ls.pdf` (DGEO, 17.06.2026) | **Champ 2026-27, 11e LS** : lundi 31.05.2027, 95 min, 2 parties (une sans, une avec calculatrice), règle graduée, aucun document ni aide-mémoire, 20 % du T3 ; 2 pts d'écriture mathématique, 1 pt d'arrondis intermédiaires ; valeur exacte (π, racine) puis valeur approchée |
-| `~/DATA/Enseignement/TI - EVACOM/Anciennes Evacom/2023/EVACOM MA11LS-2023.pdf` (+ critères) | Format le plus récent : partie 1 = 50 min sans calculatrice, partie 2 avec ; 14 questions, 59 pts ; consignes « fausses égalités sanctionnées », « réponse sans justification = 0 » |
-| idem `2022/` (11LS, parties 1 et 2, critères) et `2016-17/` (11LS 2017) | Mêmes familles de questions, même niveau |
+| `~/Dropbox/2026-2027/<établissement>/EVACOM/champ-evacom-ma-11ls.pdf` (DGEO, 17.06.2026) | **Champ 2026-27, 11e LS** : lundi 31.05.2027, 95 min, 2 parties (une sans, une avec calculatrice), règle graduée, aucun document ni aide-mémoire, 20 % du T3 ; 2 pts d'écriture mathématique, 1 pt d'arrondis intermédiaires ; valeur exacte (π, racine) puis valeur approchée |
+| `~/DATA/Enseignement/TI - EVACOM/Anciennes Evacom/2023/EVACOM MAclasse pilote-2023.pdf` (+ critères) | Format le plus récent : partie 1 = 50 min sans calculatrice, partie 2 avec ; 14 questions, 59 pts ; consignes « fausses égalités sanctionnées », « réponse sans justification = 0 » |
+| idem `2022/` (classe pilote, parties 1 et 2, critères) et `2016-17/` (classe pilote 2017) | Mêmes familles de questions, même niveau |
 | `…/Anciennes Evacom/2024/champ-evacom-ma-11ls.pdf` | Champ 2023-24 (février, T2) : comparaison avec 2026-27 |
 | `~/DATA/Enseignement/Sources/Officiel/PER/3.Champ-des-EVACOM-Maths-2015-2016.pdf`, `Livres Cycle/EVACOM/champs_14-15.pdf` | Historique (anciennes parties communes / spécifiques) |
-| `~/Dropbox/2026-2027/Bude/11LS/Revision EVACOM/` (dossier de l'enseignant, `intro.typ`, `t7-evacom-blanches.typ`) | Analyse des points par thème 2017 / 2022 / 2023, grille « Je sais… », deux EVACOM blanches : modèle de répartition |
+| `~/Dropbox/2026-2027/<établissement>/classe pilote/Revision EVACOM/` (dossier de l'enseignant, `intro.typ`, `t7-evacom-blanches.typ`) | Analyse des points par thème 2017 / 2022 / 2023, grille « Je sais… », deux EVACOM blanches : modèle de répartition |
 
 ## Structure de l'épreuve (11e LS, 2026-27)
 

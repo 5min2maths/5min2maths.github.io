@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB = Path.home() / "Dropbox/2026-2027"
 REFS = {
-    "CO": (DB / "Bude/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv", "code", "competence"),
+    "CO": (next(iter(sorted(DB.glob("*/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv"))), DB / "referentiel_cycle.csv"), "code", "competence"),
     "MATU": (DB / "Matu/Referentiel/referentiel_matu.csv", "code", "competence"),
     "MP": (DB / "CFPT/Referentiel/referentiel_MP.csv", "code", "competence"),
 }

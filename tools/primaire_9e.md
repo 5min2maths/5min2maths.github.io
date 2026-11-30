@@ -59,7 +59,7 @@ où la remédiation et le mode libre puisent sans tester la grande difficulté).
 questions primaires sont réussies à 41 % (faible) et 20 % (très faible) au 1er essai, contre 27 % et 11 % en 9e : le
 plancher est passé, mais elles ne font qu'un quart des questions. Le Mathélo baisse un peu plus (une erreur sur une question
 facile coûte davantage) et rejoint mieux le vrai niveau. Comme le 26.11, la simulation ne dit pas la vraie réussite :
-à regarder sur les données de la 11LS / des 9e.
+à regarder sur les données de la classe pilote / des 9e.
 
 Essais écartés : `struggling` seul (moyen servi dans 45 % des séances) ; `underFloor` (39 %) ; seuil 40 % sans Mathélo
 (moyen 6 %) ; niveau 2 après une réussite (moins de réussites, sans gain) ; prérequis des notions de la séance faute de

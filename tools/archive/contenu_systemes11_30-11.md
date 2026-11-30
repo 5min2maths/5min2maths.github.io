@@ -1,12 +1,12 @@
 # /contenu — 9. Systèmes d'équations de 11e « prêt pour le test » — 30.11.2026 (branche `agent/contenu`)
 
-Suite de l'ordre des tests de la 11LS : après Thalès (test 12, 16.04), **Systèmes** (test 13, 30.04 ; plan de cheminement
+Suite de l'ordre des tests de la classe pilote : après Thalès (test 12, 16.04), **Systèmes** (test 13, 30.04 ; plan de cheminement
 n° 9, théorie §3.2 p. 49–52). Notions du chapitre CO.11C09 : `sys2`, `sysprob` (communes avec la 1re Collège, source
 `src/ch1c_sys.js`). Aucune donnée d'élève lue.
 
 ## Références (niveau)
 
-- **Pas de dossier d'exercices 11LS sur les systèmes** (« à créer ») : à recaler quand il existera.
+- **Pas de dossier d'exercices classe pilote sur les systèmes** (« à créer ») : à recaler quand il existera.
 - **Évaluations « Systèmes » de 11e de l'enseignant** (années précédentes, `…/07 - Systemes/Evaluation/`) : technique (même
   système par la représentation graphique, la substitution et la combinaison ; substitution ; combinaison ; deux systèmes
   « méthode de ton choix » puis « quelle serait la représentation graphique ? » — aucune solution, infinité ; système à
@@ -45,4 +45,4 @@ Planche : `~/Projets/5min2maths-presentation/controle/systemes_11e/index.html`.
 
 1. Résolution graphique (question 1a de l'évaluation) : la 11e n'a pas `sysgraph` (1re Collège) ; « combien de solutions ? »
    couvre la représentation graphique. Faut-il une forme « lis la solution sur le graphique » en 11e ?
-2. Problèmes de 1re Collège gardés en 11e (courant, concentration, trains, chiffres) : au niveau de la 11LS, ou trop durs ?
+2. Problèmes de 1re Collège gardés en 11e (courant, concentration, trains, chiffres) : au niveau de la classe pilote, ou trop durs ?

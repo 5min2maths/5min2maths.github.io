@@ -13,7 +13,7 @@
 const Referentiel = (() => {
   const FR_Y = { 6: "6e", 7: "5e", 8: "4e", 9: "3e", 10: "2nde", 11: "1re", 12: "Terminale" };
   const SYS = {
-    /* 30.11 (décision du 29.11 soir) : référentiel cycle, par grand thème NO, GM, FA, ES (30.11 : pas l'ordre du plan de cheminement, propre à Budé) (src/ref_co.js,
+    /* 30.11 (décision du 29.11 soir) : référentiel cycle, par grand thème NO, GM, FA, ES (30.11 : pas l'ordre du plan de cheminement, propre à un établissement) (src/ref_co.js,
        tools/ref_co.py), prescriptions cantonales en priorité ; pas de section ; années précédentes repliées. */
     CO: {
       data: () => (typeof REF_CO !== "undefined" ? REF_CO : null),

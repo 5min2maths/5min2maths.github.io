@@ -1,6 +1,6 @@
 Code	Chantier	Famille	Rang	État	Avancement	Mis à jour	Où en est-on	Prochaine étape
 A	Lots « notion complète » (pas à pas, erreurs typiques, contextes, valeurs)	Pédagogie	4	fait	100 %	24.11	179 notions complètes sur 179 (pas à pas sur toutes les formes réelles)	au fil des nouvelles formes : tools/guides_manquants.sh
-11e-P	11e Proportionnalité « nickel » + test de préparation	Pédagogie	4	à contrôler	90 %	15.11	cases 1 à 13 faites, test de préparation fait (tools/chantier_11e.md)	contrôle par l'enseignant avant le test 11LS du 04.12
+11e-P	11e Proportionnalité « nickel » + test de préparation	Pédagogie	4	à contrôler	90 %	15.11	cases 1 à 13 faites, test de préparation fait (tools/chantier_11e.md)	contrôle par l'enseignant avant le test classe pilote du 04.12
 11e-CL	11e Calcul littéral « nickel » (CL1, CL2)	Pédagogie	4	à contrôler	80 %	16.11	notions et test de préparation faits	contrôle ; CL1 prêt pour le 11.12, CL2 pour le 15.01
 1C	1re Collège complète	Pédagogie	4	à contrôler	90 %	20.11	toutes les notions au standard (tirages réels)	contrôle par l'enseignant (colonne Contrôlé)
 V	Leçons actives (devine, manipule, retiens) pour chaque notion	Pédagogie	5	en cours	95 %	24.11	toutes les classes complètes (9e à 4e, MP 1re à 4e) ; « Retiens » fidèle aux défis (149 leçons), 23 règles avec défi ajouté (24.11) ; « 10e partiel » était une erreur de comptage du suivi	leçon active des applications linéaires (4e) ; paquets : 29 leçons de 10e chargées en arrière-plan
@@ -14,8 +14,8 @@ B	Vérification unique avant publication	Technique	1	fait	98 %	24.11	run_tests.s
 N	Remontée anonyme des erreurs JavaScript	Technique	1	fait	100 %	23.11	envoi + feuille « erreurs », ligne dans le point ; Apps Script redéployé	surveiller le point
 F	Temps de chargement	Technique	1	fait	100 %	24.11	voir F2	—
 ROB	Élève-robot (test nocturne de toute l'app)	Technique	1	en cours	90 %	24.11	9'800 questions par nuit ; contrôles figures/énoncé ; plus de fausses alertes d'affichage	accélérer (≈ 14 min avec les contrôles de figures)
-C	Mesure par question (signaux muets)	Données	2	fait	100 %	20.11	une ligne anonyme par question et leçon ; tools/signaux.py	analyser quand la 11LS sera ouverte
-T	Indicateurs de rétention (J+1, J+7, J+30)	Données	2	fait	100 %	23.11	dans le point : J+1 24 %, J+7 22 %	suivre ; vrai test = 11LS
+C	Mesure par question (signaux muets)	Données	2	fait	100 %	20.11	une ligne anonyme par question et leçon ; tools/signaux.py	analyser quand la classe pilote sera ouverte
+T	Indicateurs de rétention (J+1, J+7, J+30)	Données	2	fait	100 %	23.11	dans le point : J+1 24 %, J+7 22 %	suivre ; vrai test = classe pilote
 D	Routine des retours testeurs	Données	7	en cours	—	22.11	commentaires dans l'onglet Commentaires, 👎 dans le point	une fois par semaine
 P	Rappel de sauvegarde	Produit	3	fait	100 %	22.11	carte « code de sauvegarde » si aucun code ou code de plus de 30 jours	—
 R	Rappel quotidien (agenda .ics)	Produit	3	abandonné	—	21.11	retiré : trop compliqué pour les élèves	—
@@ -40,7 +40,7 @@ Z	Localisation légère (milliers, monnaie, vocabulaire)	Long terme	—	à faire
 AB	Primaire, cycle 2 (fin de primaire)	Long terme	—	études	5 %	23.11	référentiel PER 7P–8P et CM1–CM2 (tools/primaire.md)	pas avant juin 2027
 AC	Primaire, cycle 1	Long terme	—	à faire	0 %	22.11	—	2028 et après
 AD	Québec, Maghreb, Afrique francophone	Long terme	—	à faire	0 %	22.11	—	2028 et après
-DIP	Bêta : diffusion au-delà des testeurs (cadre DIP)	Diffusion	—	à décider	—	22.11	46 testeurs, vrai test = ouverture à la 11LS	décision de l'enseignant
+DIP	Bêta : diffusion au-delà des testeurs (cadre DIP)	Diffusion	—	à décider	—	22.11	46 testeurs, vrai test = ouverture à la classe pilote	décision de l'enseignant
 F2	Chargement par niveau (un élève ne télécharge que ses notions)	Technique	1	fait	90 %	24.11	paquets par niveau + chargeur ; MathJax géré par le chargeur ; polices non bloquantes. Première visite 4G lente 10,9 s → 5,1 s ; habitué 0,46 s	découper le commun (40 %) ; test de bout en bout : tools/test_paquets.py
 FIG	Figures fidèles à l'énoncé (relevé de la galerie du 24.11)	Qualité	4	à contrôler	95 %	24.11	≈ 60 figures corrigées + 2 défauts du robot	parcourir la galerie
 HIS	Histoires des maths : applications poussées	Pédagogie	5	à contrôler	90 %	24.11	41 récits ; « Pour aller plus loin » (36) et « Défi expert » dès la 1re sec. II (19)	relire les 6 nouveaux récits et le niveau des défis

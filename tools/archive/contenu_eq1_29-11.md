@@ -1,6 +1,6 @@
 # /contenu — Équations 1 de 11e « prêt pour le test » — 29.11.2026 (branche `agent/contenu`, lot A)
 
-Mission : rendre « prêt pour le test » le sous-chapitre Équations 1 de la 11e (test 9 de la 11LS, 05.02) : eq1, eqfrac,
+Mission : rendre « prêt pour le test » le sous-chapitre Équations 1 de la 11e (test 9 de la classe pilote, 05.02) : eq1, eqfrac,
 formule, probeq. Modèle : factor (commit 90bd6ae) — les niveaux règlent la difficulté, chaque niveau mélange les techniques.
 Aucune donnée d'élève lue.
 
@@ -12,8 +12,8 @@ Aucune donnée d'élève lue.
   FA253–FA255 et FA267 (dix équations : décimaux, x des deux côtés, 19x = 23x, x = x + 37, 6x + 22 = 6x + 22), FA275, FA281
   « Avec attention » (« − » devant une parenthèse), FA282 « Avec des fractions » (produit en croix, trois fractions),
   FA279 (carrés qui s'éliminent), FA284–FA285 (formules : choisir la bonne, rayon de la boule), FA239, FA259–FA266 (périmètre,
-  angles, consécutifs, partage), théorie 11LS (`Bude/11LS/Theorie/chap6.typ`, isoler une variable : cône, boule).
-- **Il n'y a pas encore de dossier d'exercices 11LS sur les équations** (« à créer » au plan 11LS) : calibrage sur PER + MER
+  angles, consécutifs, partage), théorie de 11e (`<classe>/Theorie/chap6.typ`, isoler une variable : cône, boule).
+- **Il n'y a pas encore de dossier d'exercices classe pilote sur les équations** (« à créer » au plan classe pilote) : calibrage sur PER + MER
   seulement. À revoir quand le dossier existera (règle « vérifier le dossier, pas le plan »).
 
 ## Ce qui change (src/ch1c_eq.js, morceau `// @paquet 11` en fin de fichier)
@@ -86,4 +86,4 @@ réponse « product ». Non-régression : `tests/test.html` (11 cas).
 2. Formules d'une opération (U = RI → I, F = ma → m) au niveau 1 de 11e : gardées (FA284 est de ce niveau), ou le niveau 1
    commence-t-il à deux opérations ?
 3. Équations « aucune / tous / x = 0 » dans eq1 dès le niveau 1 (MER FA253–FA255) : d'accord ?
-4. Sujet de préparation : écrire `RICH.eq11` (5–6 exercices riches modelés sur le MER 11e et le futur dossier 11LS) ?
+4. Sujet de préparation : écrire `RICH.eq11` (5–6 exercices riches modelés sur le MER 11e et le futur dossier de 11e) ?

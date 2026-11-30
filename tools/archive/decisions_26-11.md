@@ -16,7 +16,7 @@ Validées en bloc (« ok pour tes recommandations »). ✅ = rien à changer ou 
 | 10 | Décimal pour une fraction | accepté s'il est exact (0,75 pour 3/4), refusé s'il est arrondi (0,33 pour 1/3) | ✅ fait : exact déjà accepté ; arrondi = « faux » sans message (ou « presque » à 0,1 %) → refusé sans compter faux, « C'est une valeur arrondie : donne la valeur exacte, en fraction. » (valeur, ensemble, coordonnées ; src/expr.js) |
 | 11 | Sujet de préparation | à J−2 ; J−1 = erreurs | ✅ fait : J−2 déjà le sujet ; J−1 = « Tes erreurs, une dernière fois » (carnet du test, compétences ratées au test rapide, notions fragiles ; 4 questions) au lieu du test rapide final, qui reste dans l'onglet Test (`prepKindOn`, app.js) |
 | 12 | Automatismes | niveau 1 seulement | ✅ vérifié (planSlots : niveau 1) ; garde ajoutée dans `nextQuestion` (créneau « drill » toujours au niveau 1, même dans une séance reprise) |
-| 13 | Durées des estimations | garder ; recalibrer après l'ouverture à la 11LS | ✅ |
+| 13 | Durées des estimations | garder ; recalibrer après l'ouverture à la classe pilote | ✅ |
 | 14 | Barème guide / grades | garder jusqu'aux premiers retours | ✅ |
 | 15 | Ligne « Leçons » dans Mes compétences (CO) | retirer | ✅ fait (screenCompsRef) |
 | 16 | Bouton de réponse | « Vérifier » au lieu de « Valider » | ✅ fait (question, problème, pas à pas « Vérifier l'étape » ; tests et tools/ergonomie.md ; « Valider ma correction » du sujet gardé : ce n'est pas une réponse) |

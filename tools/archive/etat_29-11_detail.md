@@ -19,7 +19,7 @@
   par niveau : 0 défaut. Jour J : sous-groupe « Équations 1 » (Tout cocher, ordre du cours, test complet 19 questions),
   contrôle `tests/ref_co.js`. Sujet de préparation de 11e : `RICH.eq11` (6 exercices, 3 raisonnements, MER 11e ; le chapitre 6
   entier garde RICH.eq1c). Correcteur : 2(10x + 4) pour 4(5x + 2) → « juste, mais pas au maximum » (statut forme),
-  `tests/test.html`. Calibré sur PER + MER 11e : **pas encore de dossier 11LS sur les équations**.
+  `tests/test.html`. Calibré sur PER + MER 11e : **pas encore de dossier de 11e sur les équations**.
 - **Commentaires de l'auteur du 28–29.11** (`/contenu`, branche `agent/contenu`, rapport `archive/contenu_commentaires_29-11.md`) :
   (1) **maîtrise** : une notion n'est maîtrisée qu'avec 3 réussites du premier coup, sur 2 jours au moins, dont une au
   niveau ≥ 2, sans échec dans les 3 dernières (`Engine.mastered`, partout : carte, Ma semaine, badges, chapitre en classe) ;
@@ -59,7 +59,7 @@
 
 - **Équations 2 de 11e « prêt pour le test »** (29.11, lot B, `/contenu`, branche `agent/entretien`, rapport
   `archive/contenu_eq2_11e_29-11.md`, captures `tests/_shots/contenu/eq2/`) : critères 1–5 faits, 6 (contrôle de
-  l'enseignant) à faire. Calibré PER + MER 11e (pas de dossier 11LS) ; « formule de Viète » = formule de résolution.
+  l'enseignant) à faire. Calibré PER + MER 11e (pas de dossier de 11e) ; « formule de Viète » = formule de résolution.
   Chaque niveau mélange ≥ 3 techniques (26 formes nouvelles), probeq2 4 → 7 formes par niveau, solution écartée
   toujours expliquée ; `viete` (somme / produit) écartée en 11e → `autre-solution` ; TECH, COMPS, sous-groupe Jour J
   « Équations 2 » (JJ_SUB CO.11C06, sans écraser « Équations 1 » du lot A) ; contrôle dans tests/ref_co.js ; jjBuild
@@ -108,18 +108,18 @@
   MER, dossier de l'enseignant], juste, vraisemblable, varié [≥ 3 formes par niveau, techniques mélangées], Jour J complet
   [sous-groupe, autotest, test complet, contrôle tests/ref_co.js], puis **validé à l'usage** (décision du 29.11 : pas de
   contrôle par échantillon de l'enseignant, « c'est à l'usage que l'app va se façonner » ; votes et commentaires des élèves
-  traités chaque matin). (A) **Équations 1** (test 11LS 05.02, **FAIT, branche `agent/contenu`, à fusionner**) : eq1, eqfrac, formule, probeq + correcteur « plus grand
+  traités chaque matin). (A) **Équations 1** (test classe pilote 05.02, **FAIT, branche `agent/contenu`, à fusionner**) : eq1, eqfrac, formule, probeq + correcteur « plus grand
   facteur commun » — worktree contenu ; (B) **Équations 2** (test 26.02) : eq2, eq2fact, eq2disc, probeq2, Viète, paramètre
-  — worktree entretien. Pas encore de dossier 11LS sur les équations : PER + MER, vérification croisée plus tard.
+  — worktree entretien. Pas encore de dossier de 11e sur les équations : PER + MER, vérification croisée plus tard.
   Fusion le 29.11 au soir, captures et publication le 30.11.
 
 - **FAIT le 29.11 (branche `agent/contenu`) — /contenu : correcteur « plus grand facteur commun »** (décision de l'enseignant, 29.11) : 2(10x + 4) accepté pour
   4(5x + 2) → « juste, mais pas au maximum » (statut forme, comme une fraction à simplifier), toutes les notions de mise en
   évidence ; test de non-régression dans la page du thème.
-- Décisions du 29.11 (factor / Jour J) : trinômes GARDÉS dans factor (ils sont dans le dossier 11LS : « Identité remarquable 4 »,
+- Décisions du 29.11 (factor / Jour J) : trinômes GARDÉS dans factor (ils sont dans le dossier de 11e : « Identité remarquable 4 »,
   « factorise de manière maximale ») ; « Prouver en algèbre » en 11e ; demoalg en 1re = reprise du CO mais plus forte (UPC) ;
   test complet = une question par compétence (pause possible) ; autres notions 11e « une technique par niveau » : plus tard,
-  chapitre par chapitre avant chaque test de la 11LS.
+  chapitre par chapitre avant chaque test de la classe pilote.
 
 - **/app, revue des élèves Claude du 29.11 (n° 1–3) : FAIT le 29.11 (branche `agent/app`, à fusionner pour ce soir)** :
   (1) évaluation active → « Demain : 📝 Sujet de préparation (évaluation : étape 4 sur 6) » (`tomorrowLabel`, toutes les
@@ -158,7 +158,7 @@
    préparation, test rapide, sujet, grille « Je sais… ») touche CHAQUE objectif du plan d'études ; contrôle automatique
    objectifs ↔ formes servies ; 11e d'abord (tests 7 et 8 : Calcul littéral 1 et 2), puis 1re Collège.
 3. « nickel » 11e Équations 1 (1er degré, mise en équation) et Équations 2 (2e degré,
-factorisation, Viète)**, à finir avant mi-janvier (11LS y arrive après Calcul littéral 2, test du 22.01) ;
+factorisation, Viète)**, à finir avant mi-janvier (classe pilote y arrive après Calcul littéral 2, test du 22.01) ;
 puis **`/contenu faibles` : exemples résolus pour les élèves en difficulté** (validé 28.11) : 3 paliers qui s'effacent —
 (1) exemple jumeau entièrement résolu (même générateur, autres nombres, pas à pas existant) AVANT la question, « J'ai
 compris → à moi » ; (2) exemple à compléter (dernière étape) ; (3) seul, pas à pas disponible ; palier selon réussite /

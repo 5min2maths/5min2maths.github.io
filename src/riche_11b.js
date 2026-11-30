@@ -217,10 +217,10 @@
 })();
 
 // ======================= 29.11 : 11e · 6. Équations 1 (sujet de préparation, /contenu lot A) =======================
-// Test 9 de la 11LS (05.02) : 1er degré, fractions, formules, mise en équation. Modelé (jamais recopié) sur le MER 11e,
+// Test d'Équations 1 de 11e : 1er degré, fractions, formules, mise en équation. Modelé (jamais recopié) sur le MER 11e,
 // ch. 11 « Équations » : FA253–FA255 et FA267 (dix équations, décimaux, cas particuliers), FA281 « Avec attention »,
 // FA282 « Avec des fractions », FA279 et FA290 (carrés), FA284–FA285 (formules), FA239, FA259–FA266 (mise en équation),
-// et la théorie 11LS (isoler une variable : cône). Pas encore de dossier d'exercices 11LS sur les équations.
+// et la théorie de 11e (isoler une variable : cône). Pas encore de dossier d'exercices classe pilote sur les équations.
 // Banque réservée à la 11e (grades : [11]) ; « 6. Équations » entier (avec le 2e degré) garde RICH.eq1c.
 (function () {
   if (typeof RICH === "undefined") return;
@@ -265,7 +265,7 @@
           "On multiplie chaque terme par " + L + " : " + M("x + " + u + " - " + B + "(x - " + v + ") = " + N(L * cc)) + ", " + M("x + " + u + " - " + B + "x + " + B * v + " = " + N(L * cc)) + ", " + M(cx(1 - B) + " = " + N(L * cc - u - B * v)) + ", " + M("x = " + s2) + ".",
           "Le « − » devant la deuxième fraction porte sur tout son numérateur : " + M("-" + B + "(x - " + v + ") = -" + B + "x + " + B * v) + " ; " + w + " a écrit " + M("-" + B * v) + " (on trouverait alors " + M("x = " + A(wr, 2)) + ", qui ne vérifie pas l'équation)."]),
         chk: [[Math.abs((a * s1 - b) / p - (c * s1 + d) / q) < 1e-9, "éq. 1"], [Math.abs((s2 + u) / pp - (s2 - v) / qq - cc) < 1e-9, "éq. 2"], [Math.abs(wr - s2) > 1e-9, "erreur"]], vals: [s1, s2] }); },
-    // Isoler une variable : le cône (théorie 11LS, E-6-3)
+    // Isoler une variable : le cône (théorie de 11e, E-6-3)
     () => { let r, V, h; do { r = pk([2, 2.5, 3, 3.5, 4]); V = 1.5 * R.int(2, 24); h = (3 * V) / (Math.PI * r * r); } while (h < 0.45 * r || h > 0.75 * r); /* tas de sable : pente vraisemblable (h entre 0,45 r et 0,75 r) */
       let H, W, rr; do { H = pk([10, 11, 12, 13]); W = pk([60, 75, 90, 100]); rr = Math.sqrt((3 * W) / (Math.PI * H)); } while (rr < 2 || rr > 3.5);
       return X({ id: "formule", lv: 2, titre: "Isoler une variable : le cône",

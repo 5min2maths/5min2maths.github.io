@@ -83,7 +83,7 @@ Simulation (`tests/_sim_semaine.html`, non commitée ; 60 tirages par case ; hyp
 Lecture : la réussite des faibles ne s'effondre pas (parties justes en hausse, sauf 10e très faible ; résolution complète
 comparable), mais **la durée monte à 18–21 min** pour eux (12–15 min pour les moyens et les forts) : c'est le prix d'un
 vrai grand problème. Sans aide, les faibles tomberaient à 5–17 % de problèmes résolus. Modèle pessimiste sur la durée
-(0,8 min par erreur, 4 essais) ; à revoir avec les données de la 11LS.
+(0,8 min par erreur, 4 essais) ; à revoir avec les données de la classe pilote.
 
 ## 4. « Creuser encore » : API pour /app (moteur seulement, écran de la mine non touché)
 

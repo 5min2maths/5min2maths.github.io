@@ -1,18 +1,18 @@
 # /contenu — 8. Thalès de 11e « prêt pour le test » — 30.11.2026 (branche `agent/contenu`)
 
-Suite de l'ordre des tests de la 11LS : après Angles (test 11, 12.03), **Thalès** (test 12, 16.04 ; plan de cheminement
-n° 8, théorie §2.5 p. 34–36 = `Bude/11LS/Theorie/chap9.typ` : triangles semblables, rapport des aires k², Thalès,
+Suite de l'ordre des tests de la classe pilote : après Angles (test 11, 12.03), **Thalès** (test 12, 16.04 ; plan de cheminement
+n° 8, théorie §2.5 p. 34–36 = `<classe>/Theorie/chap9.typ` : triangles semblables, rapport des aires k², Thalès,
 réciproque, contraposée). Notions du chapitre CO.11C08 : `thales`, `thalesrec` (+ `simil` pour 11GM3.01, rangée au ch. 11).
 Aucune donnée d'élève lue.
 
 ## Références (niveau)
 
-- **Pas de dossier d'exercices 11LS sur Thalès** (« à créer ») : à recaler quand il existera.
+- **Pas de dossier d'exercices classe pilote sur Thalès** (« à créer ») : à recaler quand il existera.
 - **Évaluations « Thalès (1) » et « Thalès (2) » de 11e de l'enseignant** (années précédentes, `~/DATA/Enseignement/…/09 - Thales/Evaluation/`) :
   écrire l'égalité de rapports ; calculer deux longueurs (AE et AC) ; papillons aux lettres variées (O, B, G, C, J ; I, J, K,
   L, M) avec une longueur totale (CG) ; décimaux (1,5 ; 2,5 ; 1,2) ; « les droites sont-elles parallèles ? » avec un point
   au-delà du sommet (AG donné, pas FG) et en papillon ; tour Eiffel (ombre d'un homme) ; profondeur d'un puits.
-- Référentiel cycle 11GM3.01–06 ; théorie 11LS.
+- Référentiel cycle 11GM3.01–06 ; théorie de 11e.
 
 ## Ce qui change (src/ch11_thales.js, bloc « 30.11 » avant `const ALL`)
 
@@ -47,7 +47,7 @@ Planche : `~/Projets/5min2maths-presentation/controle/thales_11e/index.html`.
 
 ## À décider (enseignant)
 
-1. Triangles semblables (angles égaux, aires k²) mis dans la notion Thalès (théorie 11LS §2.5) : d'accord, ou les laisser à
+1. Triangles semblables (angles égaux, aires k²) mis dans la notion Thalès (théorie de 11e §2.5) : d'accord, ou les laisser à
    « Homothéties et similitudes » (chapitre 11) ?
 2. « Parallèles ? » en choix (oui / non / on ne peut pas savoir) : suffisant pour la rédaction réciproque / contraposée, ou
    faut-il une forme où l'élève tape les deux rapports ?

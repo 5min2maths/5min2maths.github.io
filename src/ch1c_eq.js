@@ -1082,11 +1082,11 @@
   (CO_X.txt[12] = CO_X.txt[12] || {}).eq2disc = Object.assign(CO_X.txt[12].eq2disc || {}, { label: "Équations du 2e degré (formule de Viète)" });
 })();
 
-// @paquet 11 — Équations 1 de 11e (29.11, /contenu, mission « Équations 1 prêt pour le test », test 11LS du 05.02)
+// @paquet 11 — Équations 1 de 11e (29.11, /contenu, mission « Équations 1 prêt pour le test »)
 /* ===================== 29.11 : Équations 1 de 11e (eq1, eqfrac, formule, probeq) =====================
    Calibré sur le PER (33-EQ1, 33-EQ4, 33-EQ7) et les MER 11e (FA236–FA289 : FA253–FA255 « Dix équations », FA267, FA275,
    FA281 « Avec attention », FA282 « Avec des fractions », FA284–FA285 formules, FA239, FA259–FA266, FA279) : il n'y a pas
-   encore de dossier d'exercices 11LS sur les équations. Règle de l'enseignant (28–29.11, modèle : factor) : les niveaux règlent
+   encore de dossier d'exercices classe pilote sur les équations. Règle de l'enseignant (28–29.11, modèle : factor) : les niveaux règlent
    la DIFFICULTÉ, chaque niveau MÉLANGE les techniques. En 11e, les formes du Collège (sans q.co) sont écartées (CO_X.hors[11]) :
    la 11e tire seulement les formes ci-dessous (formes du Collège et de 10e reprises, et formes nouvelles), toutes q.co = [11].
    Techniques (TECH, grille « Je sais… » et test complet du Jour J) et compétences par niveau (COMPS) propres à la 11e :
@@ -1264,7 +1264,7 @@
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq1: [(q) => !is11(q)], eqfrac: [(q) => !is11(q)], formule: [(q) => !is11(q) || q.ctx === "lentille"], probeq: [(q) => !is11(q)] });
   /* rappel de cours de 11e (TXT_CO, accesseurs d'engine.js) : les cas particuliers et le « − » devant une parenthèse sont
-     dans les formes d'eq1 de 11e (MER 11e FA253–FA255, FA281) ; la racine cubique dans celles de formule (FA285, théorie 11LS). */
+     dans les formes d'eq1 de 11e (MER 11e FA253–FA255, FA281) ; la racine cubique dans celles de formule (FA285, théorie de 11e). */
   Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), {
     eq1: { lesson: {
       exemple: ["\\(6x - 7 = 2x + 5\\), \\(4x = 12\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).", "\\(7(3 + x) - 2(4x + 5) = 28 - 2x\\) : \\(-x + 11 = 28 - 2x\\), \\(x = 17\\).", "\\(4x + 1 = 2x + 8\\), \\(2x = 7\\), \\(x = \\frac{7}{2}\\) : la solution peut être une fraction.", "\\(x = x + 37\\) donne \\(0 = 37\\), faux : aucune solution ; \\(3(x + 2) = 3x + 6\\) donne \\(0 = 0\\) : tous les nombres ; \\(19x = 23x\\) donne \\(x = 0\\)."],
@@ -1309,7 +1309,7 @@
     if (typeof TECH !== "undefined") getter(TECH, id, T11[id]);
     if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]);
   }
-  /* Jour J : « 6. Équations » en deux sous-groupes cochables d'un geste (un test chacun en 11LS : Équations 1 le 05.02,
+  /* Jour J : « 6. Équations » en deux sous-groupes cochables d'un geste (un test chacun en classe : Équations 1,
      Équations 2 le 26.02), ordre du cours. Lu par screenPrep (src/app.js). On n'ajoute ici que « Équations 1 » : « Équations 2 »
      est défini par le lot B (même mécanisme : filtre, ajout, tri par libellé), quel que soit l'ordre des deux morceaux. */
   const S6 = ((globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C06"] = (globalThis.JJ_SUB["CO.11C06"] || []).filter((x) => x.label !== "Équations 1"));
@@ -1319,9 +1319,9 @@
 
 // @paquet 11
 /* ===================== 29.11 (lot B) : Équations 2 de 11e — Jour J, techniques, compétences =====================
-   Mission « Équations 2 de 11e prêt pour le test » (test de la 11LS : 2e degré, factorisation, formule de Viète).
+   Mission « Équations 2 de 11e prêt pour le test » (test de la classe pilote : 2e degré, factorisation, formule de Viète).
    Calibré sur le PER (33-EQ6 : « par factorisation ou à l'aide de la formule de Viète ») et les MER 11e (FA316–FA333) :
-   pas encore de dossier d'exercices 11LS sur les équations. En Suisse romande, « formule de Viète » = formule de
+   pas encore de dossier d'exercices classe pilote sur les équations. En Suisse romande, « formule de Viète » = formule de
    résolution x = (−b ± √Δ) / 2a ; les relations somme / produit des solutions (−b/a, c/a) ne sont ni au PER ni aux
    MER 11e : la forme « viete » d'eq2disc est écartée en 11e et remplacée par « autre-solution » (factorisation). */
 (function () {

@@ -66,7 +66,7 @@ Le Mathélo qui baisse est le moteur qui rejoint le vrai niveau (en fin de simul
 3. Le modèle n'a ni mémoire d'une forme de question déjà réussie, ni effet d'« exemple résolu » (refaire juste après une
    correction). Les traces (`_trace.html`) tirent une probabilité fixe (0,25) quelle que soit la question.
    Conclusion : **la simulation dit que le moteur fait ce qu'il peut ; elle ne dit pas la vraie réussite**. Seules les
-   données de la 11LS (réussite au 1er essai au niveau 1, par tranche de Mathélo) le diront.
+   données de la classe pilote (réussite au 1er essai au niveau 1, par tranche de Mathélo) le diront.
 
 **Ce que l'élève vit (traces).** Kevin, 9e très faible : positionnement = 1 raté et 2 « je ne sais pas » en 3 min 30
 (simulation : élève faible 0,3 juste sur 3,4 questions, 1re question juste 0 %) ; séances de 1:33 à 6:13 (un défi en
@@ -102,7 +102,7 @@ Mathélo trop haut garde des questions trop dures).
    réussite, dette du carnet) sans allonger la séance ni toucher aux seuils 55 / 65 / 85 %.
 2. Trancher **4** (9e en dessous du niveau 1) : sans ça, l'élève faible de 9e reste vers 27 % quoi qu'on règle.
 3. **5** à faire quand on veut, sans risque. **3** seulement si l'on veut soigner la 1re impression des élèves moyens.
-4. Ne plus régler le moteur sur la simulation pour les faibles : attendre les données de la 11LS et regarder la
+4. Ne plus régler le moteur sur la simulation pour les faibles : attendre les données de la classe pilote et regarder la
    réussite au 1er essai au niveau 1 par tranche de Mathélo ; si elle dépasse nettement la prévision, c'est
    `itemRating` (échelle) qu'il faut recaler, pas les règles de séance.
 

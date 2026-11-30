@@ -1,13 +1,13 @@
 # /contenu — 7. Angles de 11e « prêt pour le test » — 30.11.2026 (branche `agent/contenu`)
 
-Décision de l'enseignant (30.11) : finir les chapitres de 11e dans l'ordre des tests de la 11LS. Après Équations 1 et 2
+Décision de l'enseignant (30.11) : finir les chapitres de 11e dans l'ordre des tests de la classe pilote. Après Équations 1 et 2
 (tests 9 et 10), le prochain test est **Angles** (test 11, 12.03 ; chapitre du plan de cheminement n° 7, théorie §2.4
 p. 29–33). Notions : `angles`, `cercthales` (chapitre CO.11C07). Aucune donnée d'élève lue.
 
 ## Références (niveau)
 
-- **Pas de dossier d'exercices 11LS sur les angles** (« à créer » au plan) : à revoir quand il existera.
-- Théorie 11LS distribuée (`Bude/11LS/Theorie/chap8.typ`) : adjacents, complémentaires / supplémentaires, opposés,
+- **Pas de dossier d'exercices classe pilote sur les angles** (« à créer » au plan) : à revoir quand il existera.
+- Théorie classe pilote distribuée (`<classe>/Theorie/chap8.typ`) : adjacents, complémentaires / supplémentaires, opposés,
   correspondants, alternes-internes, somme des angles du triangle (isocèle, équilatéral), angle inscrit / au centre,
   même arc, cercle de Thalès, « citer la propriété utilisée ». (La tangente n'y figure pas ; elle est au référentiel 11ES2.04.)
 - **Évaluation « Angles » de 11e de l'enseignant** (années précédentes, T3.2 : 5 figures dans un cercle de centre O,
@@ -54,9 +54,9 @@ dont la réponse est une donnée par nature (opposés, correspondants, alternes,
 
 ## À décider (enseignant)
 
-1. Tangente au cercle (11ES2.04) : au référentiel, absente de la théorie 11LS distribuée et du champ de l'évaluation. Garder
+1. Tangente au cercle (11ES2.04) : au référentiel, absente de la théorie de 11e distribuée et du champ de l'évaluation. Garder
    (notion cercthales) ou la réserver ?
-2. « Les droites sont-elles parallèles ? » (réciproque, MER ES16) au niveau 2 : la théorie 11LS ne donne que le sens direct.
+2. « Les droites sont-elles parallèles ? » (réciproque, MER ES16) au niveau 2 : la théorie de 11e ne donne que le sens direct.
 3. Questions à choix « Quelle propriété ? » (N1) pour 11ES2.06 « justifier » : suffisant, ou ajouter une forme où l'élève
    choisit la propriété d'une étape d'une chaîne ?
 4. Quand le dossier d'exercices Angles existera : recaler (règle « vérifier le dossier, pas le plan »).

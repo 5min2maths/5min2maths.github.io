@@ -27,7 +27,7 @@ Pour 35 formes sans aucune reprise : 2 de plus en 11e, 9 de plus en 1re Collège
 
 ## Ajouts 11e (18)
 
-| chapitre (semainier 11LS) | notion | ctx | parties (la nouvelle en gras) |
+| chapitre (semainier classe pilote) | notion | ctx | parties (la nouvelle en gras) |
 |---|---|---|---|
 | 4. Proportionnalité, grandeurs quotients | gquot | aquarium | volume (L), durée de remplissage, masse pleine, **hauteur d'eau max. que le meuble supporte** |
 | | gquot | pirate | rayon, volume, masse si or, **masse réelle → masse volumique, ce n'est pas de l'or** |

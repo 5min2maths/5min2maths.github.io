@@ -116,7 +116,7 @@ entière plante parfois le navigateur (aussi la nuit du 30.11, avant ce lot) : s
 
 ## Reste / limites
 
-- La simulation ne mesure pas l'effet réel d'un exemple résolu (hypothèse) : à regarder dans les signaux de la 11LS
+- La simulation ne mesure pas l'effet réel d'un exemple résolu (hypothèse) : à regarder dans les signaux de la classe pilote
   après l'ouverture (réussite au 1er essai des questions avec `aide` 1 ou 2, par rapport aux autres).
 - Sondes non commitées : `tests/_cap_exemples.html` (captures), `tests/_ex_couv.html` (couverture des jumeaux et du
   palier 2). Sondes antérieures du worktree mises de côté : `git stash list` (« contenu 30.11 : sondes non commitées… »).

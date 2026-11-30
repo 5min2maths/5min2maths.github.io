@@ -227,7 +227,7 @@
     2: [RA0[2][2], RA0[2][4], RA0[2][1], RA0[2][0]],
     3: [RA0[3][0], RA0[3][2], RA0[3][3], RA0[3][4]],
   };
-  /* 25.11 (audit de niveau 11e, tools/niveau_11.md ; étalon : test 1.2 « Calcul numérique et racines » de la 11LS) : le
+  /* 25.11 (audit de niveau 11e, tools/niveau_11.md ; étalon : test 1.2 « Calcul numérique et racines » de la classe pilote) : le
      niveau 3 s'arrêtait à √(a²m) + √(b²m) avec a, b ≤ 5, loin du test (√968, ∛−72000, −6√28 − 7√175 + 3√700,
      √300 · √112, quotients). Formes ajoutées au niveau du test ; les anciennes restent. */
   const SQF = [2, 3, 5, 6, 7, 10, 11];

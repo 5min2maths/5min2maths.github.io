@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 soir (/contenu : 12. Probabilités de 11e prêt pour le test, sur agent/contenu)
+Dernière mise à jour : 30.11.2026 soir (/contenu : 12. Probabilités de 11e prêt pour le test, fusionné dans master)
 
 ## Agents (structure du 28.11)
 
@@ -84,36 +84,36 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   clavier qui bouge de 2–3 px au hasard, SOUS CHARGE seulement (4 × 10 cas verts au calme, 30.11) ; diagnostic ajouté au
   test (sy = défilement, doc = clavier poussé, ans = zone de réponse) : lire le prochain échec de nuit pour trancher.
 - Présentations : captures et PDF refaits après fusion du logo R6 (30.11, voir point 3 de la file).
-- volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture 11LS) → rien changé.
+- volcone N2 : questions justes ; échec = échantillon minuscule (règle : pas d'analyse avant l'ouverture à la classe pilote) → rien changé.
 - Revue des élèves Claude du 30.11 (relancée à la main, cron manqué) : n° 1–6 corrigés ; restent à décider par l'enseignant :
   n° 7 carte « statistiques anonymes » en tête de l'accueil plusieurs jours (D6 : 2 fois au plus ?), n° 8 deux rubriques « Réussies »
   au bilan (gardé le 29.11 ; « Score » ?), sujet blanc EVACOM à partir d'avril seulement ?
 - Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
   Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). ² à remettre dans l'icône (agent relancé) ; écran d'ouverture : reste clair en thème sombre (décision du 30.11).
 
-- **7. Angles de 11e « prêt pour le test »** (test 11, 12.03 ; FUSIONNÉ dans master le 30.11, 8e38a2f, non publié) : niveaux = difficulté
+- **7. Angles de 11e « prêt pour le test »** (FUSIONNÉ dans master le 30.11, 8e38a2f, non publié) : niveaux = difficulté
   (1, 2, 3 propriétés enchaînées), techniques mélangées (TECH angles 4, cercthales 3) ; 20 formes nouvelles modelées sur
   l'évaluation Angles de 11e de l'enseignant (chaînes dans un cercle de centre O) et le MER (ES12–16, ES22, ES24) ;
   « quelle propriété ? » (11ES2.06) ; figures construites à partir des valeurs (1'834 « ? » mesurés = réponse ; section
   `questions#figs_angles11`) ; Jour J : 11ES2.01–06 avec FORMES (test complet 6 questions), contrôle `tests/ref_co.js` ;
   sujet `RICH.ang11` au format de l'évaluation. Rapport `archive/contenu_angles11_30-11.md`, planche
-  `5min2maths-presentation/controle/angles_11e/index.html`. **À décider** : tangente (absente de la théorie 11LS) ;
+  `5min2maths-presentation/controle/angles_11e/index.html`. **À décider** : tangente (absente de la théorie de la classe pilote) ;
   réciproque « parallèles ? » ; pas encore de dossier d'exercices Angles (recaler quand il existera).
-- **8. Thalès de 11e « prêt pour le test »** (test 12, 16.04 ; FUSIONNÉ le 30.11) : modelé sur les
+- **8. Thalès de 11e « prêt pour le test »** (FUSIONNÉ le 30.11) : modelé sur les
   évaluations Thalès (1) et (2) de 11e de l'enseignant : « quelle égalité de rapports ? », papillons avec figure et lettres
   variées, longueur totale (CG = CO + OG), « parallèles ? oui / non » (point au-delà du sommet, papillon), ombre d'une
   personne, puits, triangles semblables (côté, aires k²) ; TECH thales 4, thalesrec 3 ; Jour J 11GM3.01–06 avec FORMES ;
   sujet : « Deux longueurs », « Le papillon ». Bug : « compter » et « compter-decimaux » jamais servis (corrigé). Rapport
   `archive/contenu_thales11_30-11.md`, planche `5min2maths-presentation/controle/thales_11e/index.html`. **À décider** :
-  triangles semblables dans Thalès (théorie 11LS) ; « parallèles ? » en choix suffit-il ; ombre au dixième.
-- **9. Systèmes de 11e « prêt pour le test »** (test 13, 30.04 ; FUSIONNÉ le 30.11) : modelé sur les
+  triangles semblables dans Thalès (théorie de la classe pilote) ; « parallèles ? » en choix suffit-il ; ombre au dixième.
+- **9. Systèmes de 11e « prêt pour le test »** (FUSIONNÉ le 30.11) : modelé sur les
   évaluations Systèmes de 11e de l'enseignant : « lequel de ces couples est solution ? » (11FA4.01 enfin rattachée), x isolé /
   à isoler, « combien de solutions ? » (droites sécantes, parallèles, confondues), coefficients pour qu'un couple soit
   solution ; problèmes : somme et différence, tirelire, commande inversée, argent donné ; TECH sys2 3, sysprob 3 ; sujet
   propre à la 11e `RICH.sys11` (avant : celui de la 1re Collège). Rapport `archive/contenu_systemes11_30-11.md`, planche
   `5min2maths-presentation/controle/systemes_11e/index.html`. **À décider** : résolution graphique en 11e ; problèmes de 1re
   gardés (courant, concentration, trains).
-- **10. Fonctions de 11e « prêt pour le test »** (30.11, branche `agent/contenu`, NON fusionné) : modelé sur les évaluations
+- **10. Fonctions de 11e « prêt pour le test »** (30.11, FUSIONNÉ dans master, non publié) : modelé sur les évaluations
   « Fonctions » de 11e de l'enseignant : tableau type / pente / ordonnée à l'origine / image, linéaire d'un tableau (fractions,
   décimaux), hausse puis baisse en %, deux images → f(x), quadratique (tableau, sommet, autre pré-image), types (expression,
   tableau, graphique), images et pré-images lues, résolution graphique vérifiée par le calcul, tarifs, volumes égaux ;
@@ -123,7 +123,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   `archive/contenu_fonctions11_30-11.md`, planche `5min2maths-presentation/controle/fonctions_11e/index.html`. **À décider** :
   paquet « 11e seule » (−23 Ko en 1re, MP, FR ; /entretien) ; x³, a/x, √x gardés sans section ; niveau 3 (trois tarifs,
   volumes égaux) au niveau de la classe ?
-- **11. Transformations de 11e « prêt pour le test »** (30.11, branche `agent/contenu`, NON fusionné) : simil de 11e
+- **11. Transformations de 11e « prêt pour le test »** (30.11, FUSIONNÉ dans master, non publié) : simil de 11e
   (VARX f.co = [11], f.only, `TRF11` dans riche_11c.js ; 1re Collège et France inchangées) : rapport d'une homothétie (valeur
   et signe : distances, figure à l'échelle, quadrillage, [AB] ∥ [CD] avec centre O ou I), centre (quadrillage, calcul), image
   (centre quelconque, antécédent, AA', sommet d'un triangle), propriétés (|k|, k², vrai / faux), similitudes (triangles
@@ -137,7 +137,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   et le polycopié d'un collègue, à recaler ; similitude (LS au référentiel) gardée pour tous ? ; rapports fractionnaires et
   projections (sténopé) au niveau ? ; isom (9e–10e) reste au chapitre 11 de 11e.
   Suivant dans l'ordre des chapitres : 12. Probabilités.
-- **12. Probabilités de 11e « prêt pour le test »** (30.11 soir, branche `agent/contenu`, NON fusionné) : modelé sur
+- **12. Probabilités de 11e « prêt pour le test »** (30.11 soir, FUSIONNÉ dans master, non publié) : modelé sur
   l'évaluation « Probabilités (1) » de 11e de l'enseignant et son dossier de 11e (vrai / faux, séquences de pièces, sport / art
   en diagramme, urne sans remise, défauts en %, tableau des salariés à compléter, nombres de 3 chiffres de jetons 1–9) et
   les MER 11e NO104–NO121 (fréquences, « Mission impossible ? », NO114, NO116) : denombr et proba de 11e seule (VARX f.co = [11],
@@ -156,9 +156,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 ## File d'attente (30.11 et après)
 
 0. **[FAIT 30.11, voir plus haut] DÉCISION 29.11 soir — CO : référentiel cycle + prescriptions cantonales** (remplace le PER brut de src/ref_co.js
-   dans « Mes compétences », puis grille Jour J). Sources : `~/Dropbox/2026-2027/Bude/Groupe Maths/Banque commune/
+   dans « Mes compétences », puis grille Jour J). Sources : `~/Dropbox/2026-2027/<établissement>/Groupe Maths/Banque commune/
    Referentiel/referentiel_cycle.csv` (245 compétences, par chapitre, CT / LC / LS, champ PER ; brouillon du 09.11) et
-   `~/Dropbox/2026-2027/Bude/PER/` (prescriptions cantonales = référence prioritaire, indications pédagogiques 2023, plans
+   `~/Dropbox/2026-2027/<établissement>/PER/` (prescriptions cantonales = référence prioritaire, indications pédagogiques 2023, plans
    de cheminement 26-27). Étapes : (a) confronter le référentiel aux prescriptions → liste d'écarts pour l'enseignant ;
    (b) écran par chapitre de l'année, dans l'ordre du cours, code PER en petit ; (c) rattacher chaque compétence aux
    notions / formes de l'app (note) ou « travaillée en classe » ; (d) PAS DE SECTION dans l'app (décision du 29.11 soir) :
@@ -182,7 +182,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    thème », légende Chercheurs d'or (Florence Nightingale) ; PDF 36 p. et 33 p. (suisse) recompilés, copiés dans Dropbox ; anciens
    dans `archives/` (PDF *_29-11, captures_30-11_avant). À CONTRÔLER par l'enseignant.
 4. volcone N2 (75 % d'échec, 40 s en médiane) : revoir après publication.
-4 ter. Ouverture 11LS (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
+4 ter. Ouverture à la classe pilote (janvier) : dire en classe de toucher « J'aide » (stats seulement avec accord depuis le 24.11 ; aucun jour reçu depuis, normal).
 4 bis. [non reproduit le 30.11, 11 passages] /entretien : `tests/parcours.html#section=faibles27` échoue au hasard (1 fois sur 3 le 29.11 au soir, passe seule) : rendre déterministe.
 5. Non fusionné, à valider : mine « Creuser encore » (`agent/app3`, captures `…/wt/app3/tests/_shots/app/mine/voir_mine.html`).
 6. **[FAIT 30.11, branche `agent/contenu`, non fusionné]** `/contenu faibles` : exemples résolus en 3 paliers (validé 28.11).
@@ -193,7 +193,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
    pour rien ; `Engine.EX_STRUG = true`) ; (b) plafond 2 ou 1 exemple auto par séance ; (c) réussite après « Voir un
    exemple » comptée normalement ? ; (d) palier 2 via `q.guide` (aujourd'hui possible pour 29–37 % des questions).
    Puis : « prêt pour le test » 10e et 9e ; « prêt pour le test » 10e et 9e ;
-   autres notions 11e « une technique par niveau » chapitre par chapitre avant chaque test de la 11LS ;
+   autres notions 11e « une technique par niveau » chapitre par chapitre avant chaque test de la classe pilote ;
    Jour J = plan d'études pour la 1re Collège.
 
 ## Publié le 28.11 à 17 h 20 (commit 3a8eba5, publication unique du jour)
@@ -288,7 +288,7 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
 
 - **Équations 1 de 11e (29.11)** : (1) racine cubique (boule) sans touche ∛ : consigne « (A)^(1/3) » ; ajouter ∛ au pavé (/app) ?
   (2) formules d'une opération (U = RI → I) gardées au niveau 1 de 11e (FA284 est de ce niveau) ? (3) « aucune / tous / x = 0 »
-  dans eq1 dès le niveau 1 (FA253–FA255) : d'accord ? (4) à recouper avec le dossier 11LS « Équations » quand il existera.
+  dans eq1 dès le niveau 1 (FA253–FA255) : d'accord ? (4) à recouper avec le dossier de la classe pilote « Équations » quand il existera.
 
 - **Factorisation / Jour J (29.11)** : (1) trinôme dès le niveau 1 de factor (x² + 5x + 6, petits nombres positifs) :
   gardé, ou à partir du niveau 2 seulement ? (2) demoalg en 11e : statut « vu » en 1re Collège (reprise du CO), au lieu de
@@ -315,7 +315,7 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
 ## Calendrier (décision du 28.11 soir)
 
 **Ouverture aux élèves (même testeurs-élèves) en janvier 2027**, après les vacances de Noël ; décembre et les vacances =
-finalisation ; discussion avec la direction d'ici là. Les échéances « avant l'ouverture à la 11LS » (domaine
+finalisation ; discussion avec la direction d'ici là. Les échéances « avant l'ouverture à la classe pilote » (domaine
 pepite-carre.ch, deux dépôts, confidentialité / données) deviennent « avant l'ouverture de janvier 2027 ».
 Idem pour le basculement vers Infomaniak (domaine, éventuel hébergement suisse) : pas urgent, à faire calmement
 d'ici l'ouverture (ou après, l'hébergement pouvant changer sans changer d'adresse une fois le domaine en place).
@@ -329,7 +329,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
 **Critères d'ouverture** (tous cochés avant d'ouvrir ; à revoir au bilan hebdomadaire) :
 - [ ] Contenu : zéro erreur signalée par le robot et les élèves Claude pendant 7 jours consécutifs (corrigés juste,
       énoncés vraisemblables, aucune formule en TeX brut).
-- [ ] Jour J : couvre tout le plan d'études des chapitres de janvier–février de la 11LS (Calcul littéral 2, Équations 1
+- [ ] Jour J : couvre tout le plan d'études des chapitres de janvier–février de la classe pilote (Calcul littéral 2, Équations 1
       et 2) et de la 1re Collège ; rotation des 8 compétences + test complet du chapitre en place.
 - [ ] Niveau : notions de 11e et 1re Collège au niveau du plan d'études (audit), contrôlées par l'enseignant.
 - [ ] Poids : premier chargement revenu sous les plafonds du 28.11 matin (contenu propre à une classe découpé).
@@ -351,7 +351,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
 4. « Nickel » 11e Équations 1 et 2 (avant mi-janvier) ; puis 1re Collège.
 5. Ralenti : « nickel » 9e–10e (pas d'élèves de 9e–10e sur l'app pour l'instant).
 
-**En réserve (pas avant des données réelles de la 11LS)** : mine « Creuser encore » (branche agent/app3, prête, non
+**En réserve (pas avant des données réelles de la classe pilote)** : mine « Creuser encore » (branche agent/app3, prête, non
 fusionnée) ; exemples résolus pour les élèves en difficulté (allonge la séance).
 
 ## À faire
@@ -361,7 +361,7 @@ fusionnée) ; exemples résolus pour les élèves en difficulté (allonge la sé
 Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
 puis `/app animations` (en cours) et `/contenu curieux et histoire` (fait, `agent/contenu4` à fusionner) ; puis `/app mine` (API digMore) ;
 puis `/contenu niveau 10e` (fait 28.11, `agent/contenu5` à fusionner) et le « nickel » 9e et 10e chapitre par chapitre (comme le chantier 11e ; ordre 10e dans « En cours ») ;
-puis deux dépôts GitHub (+ domaine pepite-carre.ch, avant l'ouverture à la 11LS).
+puis deux dépôts GitHub (+ domaine pepite-carre.ch, avant l'ouverture à la classe pilote).
 - **`/entretien` vitesse des tests** (après le regroupement, mesurer d'abord) : un seul navigateur qui enchaîne les pages
   (au lieu d'un Chromium par page, 1–3 s perdues chacune) ; puis 2 pages en parallèle quand aucun agent ne tourne (PC :
   2 navigateurs au plus) ; tirages réduits le jour, complets la nuit. Cible : suite rapide 1–2 min avant publication
@@ -428,7 +428,7 @@ puis deux dépôts GitHub (+ domaine pepite-carre.ch, avant l'ouverture à la 11
   suisse sans changer d'adresse), avec une page de transfert de la progression (stockage lié à l'adresse : sinon les
   testeurs repartent de zéro). Jamais par `pepiteaucarre.github.io` (deux déménagements).
   Précision de l'enseignant : pas encore d'élèves (seulement ses appareils et quelques testeurs) → pas de page de transfert
-  nécessaire SI c'est fait AVANT l'ouverture à la 11LS (échéance), avec la séparation en deux dépôts ; l'enseignant réserve
+  nécessaire SI c'est fait AVANT l'ouverture à la classe pilote (échéance), avec la séparation en deux dépôts ; l'enseignant réserve
   `pepiteaucarre.ch` (recommandé) ou on passe par github.io.
   Infomaniak (vérifié le 28.11) : domaine seul suffit (1 adresse mail gratuite incluse, alias et redirections illimités) ;
   « Domain Plus » inutile. Hébergement : GitHub Pages d'abord (domaine branché), hébergement suisse plus tard sans

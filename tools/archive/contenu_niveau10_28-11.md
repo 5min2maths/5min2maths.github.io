@@ -1,7 +1,7 @@
 # /contenu niveau 10e — 28.11.2026 (branche `agent/contenu5`)
 
 Objectif : terminer l'audit de niveau de la 10e du CO (Genève). Référence : plan de cheminement 10e 2026-27
-(`Bude/PER/Plans de cheminement 26-27 (2).pdf`), MER 10e 2025 (`Nouveaux MER 2024/MER complets 10eme/Livre_10E_2025.pdf`),
+(`<établissement>/PER/Plans de cheminement 26-27 (2).pdf`), MER 10e 2025 (`Nouveaux MER 2024/MER complets 10eme/Livre_10E_2025.pdf`),
 prescriptions cantonales ; haut du programme (LS). Données seulement ; aucun fichier de notes ni donnée d'élève ouvert.
 Document de fond mis à jour : `tools/niveau_910.md` (§ 2 étalons 10e, § 3 audit, § 4 corrections, § 5 points 8–10).
 Registre : `tools/niveau.json` (30 notions ajoutées en 10e, entrées ou `par_classe["10e"]`).

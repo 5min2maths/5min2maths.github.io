@@ -1,6 +1,6 @@
 # Niveau réel des questions — 11e du Cycle d'orientation (Genève, 11e LS)
 
-Audit du 25.11.2026 (agent niv11, branche `agent/niv11`). Classe des bêta-testeurs (11LS de l'enseignant). Règle de
+Audit du 25.11.2026 (agent niv11, branche `agent/niv11`). Classe des bêta-testeurs (classe pilote de l'enseignant). Règle de
 l'enseignant (24.11) : chaque notion proposée correspond à un objectif du plan d'études de 11e ; ses niveaux 2–3 (et le
 défi 4) ont la difficulté d'une vraie évaluation de 11e (tests de l'enseignant, EVACOM) ; le niveau 1 = automatismes
 **de 11e**, jamais ceux de 9e–10e. Registre machine : `tools/niveau.json` (entrée « 11e » ; pour une notion déjà auditée
@@ -10,16 +10,16 @@ dans une autre classe : `par_classe["11e"]`, lu par `tools/suivi.py`).
 
 | Réf. | Document | Ce qu'on en tire |
 |---|---|---|
-| PLAN | Plan de cheminement 11e 2026-27 (`Bude/PER/Plans de cheminement 26-27 (2).pdf`) | Chapitres 1–12 de 11e, objectifs par section (CT/LC/LS) |
-| PRESC | Prescriptions cantonales et indications pédagogiques 2023 (`Bude/PER/`) | Cadre (2e degré : LS) |
-| CHAMP | Champ EVACOM 11e LS 2026-27 (`Bude/EVACOM/champ-evacom-ma-11ls.pdf`) | Objectifs de 11e (sans crochets) vs années antérieures [entre crochets] |
+| PLAN | Plan de cheminement 11e 2026-27 (`<établissement>/PER/Plans de cheminement 26-27 (2).pdf`) | Chapitres 1–12 de 11e, objectifs par section (CT/LC/LS) |
+| PRESC | Prescriptions cantonales et indications pédagogiques 2023 (`<établissement>/PER/`) | Cadre (2e degré : LS) |
+| CHAMP | Champ EVACOM 11e LS 2026-27 (`<établissement>/EVACOM/champ-evacom-ma-11ls.pdf`) | Objectifs de 11e (sans crochets) vs années antérieures [entre crochets] |
 | EVA | `tools/evacom.md`, `src/riche_11c.js` | Types d'items des EVACOM 2017–2023 |
-| T1.1 | Test 1.1 11LS (calcul numérique, sans calculatrice) | Étalons chapitre 1 |
-| T1.2 | Test 1.2 11LS (calcul numérique et racines) | Étalons racines |
-| T1.3 | Test 1.3 11LS (Pythagore) | Étalons chapitre 2 |
-| T1.4, T1.5 | Tests 1.4 et 1.5 11LS (3D) | Étalons chapitre 3 |
-| DPROP | Dossier « Grandeurs quotients » 11LS + plan de séquence | Étalons chapitre 4 (test 6 du 04.12) |
-| DLITT | Dossier « Calcul littéral » 11LS | Étalons chapitre 5 (tests 7 et 8) |
+| T1.1 | Test 1.1 classe pilote (calcul numérique, sans calculatrice) | Étalons chapitre 1 |
+| T1.2 | Test 1.2 classe pilote (calcul numérique et racines) | Étalons racines |
+| T1.3 | Test 1.3 classe pilote (Pythagore) | Étalons chapitre 2 |
+| T1.4, T1.5 | Tests 1.4 et 1.5 classe pilote (3D) | Étalons chapitre 3 |
+| DPROP | Dossier « Grandeurs quotients » classe pilote + plan de séquence | Étalons chapitre 4 (test 6 du 04.12) |
+| DLITT | Dossier « Calcul littéral » classe pilote | Étalons chapitre 5 (tests 7 et 8) |
 
 ## 2. Objectifs et étalons par chapitre (numérotés `E-<chapitre>-<n>`)
 
@@ -106,7 +106,7 @@ tire les formes du niveau 2 (`Engine.make`, CO 11e seulement : la 9e et la 10e n
 
 Aucun chapitre vide. Sujets de préparation (onglet Test) des banques de 11e dont les notions viennent de 9e–10e
 (no11, pyth11, gm3d11, prop11, litt11, fct11) : automatismes au niveau 2 au moins (`minA: 2`, `src/sujet.js`).
-Banques riches de proportionnalité et de calcul littéral relues : au niveau des dossiers 11LS.
+Banques riches de proportionnalité et de calcul littéral relues : au niveau des dossiers classe pilote.
 
 ## 4. Points à valider par l'enseignant
 

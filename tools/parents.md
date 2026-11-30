@@ -117,7 +117,7 @@ avec son enfant** et **encourager l'effort**, jamais un relevé de notes minute 
 - **Point dur** : le lien parent-enfant sans compte ; partage par lien pour un prototype, appairage (serveur) pour un
   suivi régulier — lié au choix du remplaçant de Google Sheets.
 - **Constat** : peu d'élèves viendront d'eux-mêmes, à part les passionnés. Trois moteurs extérieurs : le parent, l'enseignant
-  (mode « En classe », devoirs, lien avec le chapitre — vrai test : 11LS), puis l'habitude (série, défi du jour), qui
+  (mode « En classe », devoirs, lien avec le chapitre — vrai test : classe pilote), puis l'habitude (série, défi du jour), qui
   ne prend que si l'un des deux premiers a lancé le mouvement.
 - **Effort minimal pour le parent** : un rituel de 2 min par semaine (lire la carte, encourager en un geste, éventuellement
   un problème à résoudre ensemble) ; une seule relance quand l'enfant décroche ; mise en route faite une fois.
