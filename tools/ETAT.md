@@ -292,8 +292,8 @@ encore » (branche agent/app3, à valider). Plafonds de poids relevés (voir poi
   FAIT Transformations (sténopé N3 vérifié ; 9ES5.01 hors du Jour J de 11e) ; FAIT eq1 (« aucune / tous / x = 0 » dès N2) ;
   FAIT factor (trinôme dès N2) ; FAIT demoalg (« Prouver » en 11e ; « vu » en 1re déjà en place, verrouillé par un test) ;
   FAIT test complet (24 questions au plus ; FT_SEC = 70 s inchangé, donc ≈ 28 min affichées : à trancher) ; FAIT figures
-  (déjà absentes ; contrôle permanent `questions.html#figs_travail_eleve`) ; FAIT 10e (HORS_CO[10] ; litelab et reduire
-  n'ont plus de défi en 10e : le défi descend au niveau 3, défis de 10e sans équation à écrire ?). Restent à la session
+  (déjà absentes ; contrôle permanent `questions.html#figs_travail_eleve`) ; FAIT 10e (HORS_CO[10] ; défis de 10e programme / allée
+  sans partie « résoudre » ; reduire n'a plus de défi en 10e, eqfrac seulement « partage » : défis de 10e sans équation à écrire ?). Restent à la session
   principale : touche ∛, % en probabilités, 3 essais, « Voir un exemple ».
 
 - **Dépôt public (30.11 soir)** : noms d'établissement et de classe, dates de tests retirés des fichiers suivis (d232d4c) ; contrôle permanent dans tools/test_nom.py. L'HISTORIQUE git déjà publié les contient encore : DÉCIDÉ (30.11) on le laisse tant qu'on reste sur 5min2maths.github.io ; au passage au domaine propre : NOUVEAU dépôt à un seul commit (pas de réécriture), ancien dépôt supprimé ou réduit à une redirection, progression des testeurs transférée (stockage lié à l'adresse) ; nom du domaine à confirmer (pepite-carre.ch ou pepiteaucarre.ch).

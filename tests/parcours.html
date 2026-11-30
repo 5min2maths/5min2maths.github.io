@@ -617,11 +617,11 @@ try {
     const p = Engine.build("litelab", 4, s);
     if (p.ctx === "programme") { const m = /par (\d+)\. Ajoute (\d+)\. Multiplie le résultat par (\d+)\. Retranche (\d+) fois/.exec(txt(p)), f = (x) => +m[3] * (+m[1] * x + +m[2]) - +m[4] * x;
       const want = m && [f(5), f(-4)], r = m && +((/obtenir (-?\d+)/.exec(txt({ q: p.parts[3].label })) || [])[1]);
-      if (!m || p.parts[0].spec.value !== want[0] || p.parts[1].spec.value !== want[1] || !eqE(p.parts[2].spec.expr, m[3] + "*(" + m[1] + "*x+" + m[2] + ")-" + m[4] + "*x") || f(p.parts[3].spec.value) !== r) bad.push(p.code); }
+      if (!m || p.parts[0].spec.value !== want[0] || p.parts[1].spec.value !== want[1] || !eqE(p.parts[2].spec.expr, m[3] + "*(" + m[1] + "*x+" + m[2] + ")-" + m[4] + "*x") || p.parts[3].spec.value !== f(10) || /choisir pour obtenir/.test(p.parts[3].label)) bad.push(p.code); } /* 30.11 soir : d) = résultat pour 10 (plus d'équation en 10e) */
     const q = Engine.build("distrib", 4, s);
     if (q.ctx === "allee") { const m = /et (\d+) m de large\. On l'entoure d'une allée de (\d+) m/.exec(txt(q)), L = m && +m[1], w = m && +m[2], X0 = +((/jardin de (\d+) m/.exec(txt({ q: q.parts[2].label })) || [])[1]), A0 = +((/couvre (\d+) m/.exec(txt({ q: q.parts[3].label })) || [])[1]);
       const al = (x) => (L + 2 * w) * (x + 2 * w) - L * x;
-      if (!m || !eqE(q.parts[0].spec.expr, (L + 2 * w) + "*(x+" + 2 * w + ")") || !eqE(q.parts[1].spec.expr, "(" + (L + 2 * w) + ")*(x+" + 2 * w + ")-" + L + "*x") || q.parts[2].spec.value !== al(X0) || al(q.parts[3].spec.value) !== A0) bad.push(q.code); }
+      if (!m || !eqE(q.parts[0].spec.expr, (L + 2 * w) + "*(x+" + 2 * w + ")") || !eqE(q.parts[1].spec.expr, "(" + (L + 2 * w) + ")*(x+" + 2 * w + ")-" + L + "*x") || q.parts[2].spec.value !== al(X0) || q.parts[3].spec.value !== al(1) - al(0)) bad.push(q.code); } /* 30.11 soir : d) = hausse pour 1 m de plus */
   }
   ok(!bad.length, "recalcul des formes et défis de 10e (150–200 graines) : " + (bad.length ? bad.slice(0, 8).join(" ") : "tout juste"));
   /* textes de la 10e : Développer sans double distributivité */

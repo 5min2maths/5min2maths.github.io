@@ -34,8 +34,12 @@ en probabilités, 3 essais pour les faibles, « Voir un exemple » / note 6. Auc
    peintres / imprimantes (11e seulement) ; défis du ch. 7 dont une partie résout une équation (litelab, reduire, distrib
    « allée ») ; affine `pente`, `expression` (deux points), `parallele` ; racenc niveau 2, puiss niveau 3, monomes niveau 3.
    Vérifié : dec10 et proptab hors de l'année, vitesse moyenne sur deux trajets écartée, arith et premiers gardés.
-   **Conséquence** : litelab et reduire n'ont plus aucun défi en 10e (le moteur descend au niveau 3) ; eqfrac n'a plus que
-   « partage ». Proposition : écrire 2–3 défis de 10e sans équation pour litelab et reduire.
+   Les deux défis propres à la 10e (variantes.js : programme de calcul, allée autour d'un jardin) gardent leurs 4 parties :
+   la partie d) « résoudre » est remplacée (résultat pour 10 ; hausse de l'aire pour 1 m de plus). **Conséquence** : reduire
+   n'a plus de défi en 10e (le moteur descend au niveau 3), litelab et distrib n'ont plus que leur défi de 10e, eqfrac que
+   « partage ». Proposition : 2–3 défis de 10e sans équation pour reduire et eqfrac.
+10. **En passant** : `thales` 1 « semblables » dessinait parfois un 3e côté (absent de l'énoncé) égal à la réponse
+   (tests/test.html, tirage non graine) : valeur écartée.
 
 ## Contrôles
 
