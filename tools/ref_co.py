@@ -52,7 +52,7 @@ LIENS = {
     "9NO6.06": ["fracper@3"], "9NO6.07": ["fractout@12"], "9NO6.08": ["fracadd@12"], "9NO6.09": ["fractout@3"],
     "9FA1.01": ["proptab"], "9FA1.02": ["prop"], "9FA1.03": ["change"], "9FA1.04": ["agrand"],
     "9FA2.02": ["valnum"], "9FA2.03": ["litelab"],
-    "9ES5.01": ["symetries", "isom"], "9DO1.01": ["diagr@13", "fctlec"], "9DO1.02": [],
+    "9ES5.01": ["symetries", "isom"], "9DO1.01": ["fctlec"], "9DO1.02": [],  # 30.11 (commentaire de l'auteur, diagr-1-e4b : « pas vu de diagrammes ») : diagr = moyennes, sans diagramme
     # ---------------- 10e ----------------
     "10NO1.01": ["decadd", "decmul", "decdiv", "ordgr"], "10NO1.02": ["prio@12"], "10NO1.03": ["reladd@1"],
     "10NO1.04": ["reladd@23"], "10NO1.05": ["rel@1"], "10NO1.06": ["rel@23", "prio@3"],
