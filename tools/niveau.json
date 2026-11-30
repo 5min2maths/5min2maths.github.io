@@ -1564,10 +1564,11 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C11 · homothétie, similitude",
-    "etalon": "tools/niveau_11.md § 2, E-11-1",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "11C11 · homothétie (centre, rapport et signe, image), similitude (11ES3.01–04)",
+    "etalon": "MER 11e ES81–ES99 et polycopié de transformations 11e d'un collègue (pas d'évaluation de 11e de l'enseignant sur ce chapitre) ; rapport tools/archive/contenu_transformations11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])"
    }
   }
  },

@@ -301,8 +301,8 @@
     () => { const A = pk([[1, 2], [2, 1], [-1, 2]]), B = [A[0] + 2, A[1]], C = [A[0], A[1] + pk([1, 2])], k = pk([-2, 2, 3, -3]), ax = pk(["Ox", "Oy"]);
       const S = (p) => (ax === "Ox" ? [p[0], -p[1]] : [-p[0], p[1]]), T1 = [A, B, C].map((p) => im(k, p)), T2 = T1.map(S), ar = (2 * Math.abs(C[1] - A[1])) / 2, nm = ["A", "B", "C"];
       return X({ id: "simil", lv: 3, titre: "Une similitude",
-        fig: FIG.plot([], [[0, 0, "O"]].concat([A, B, C].map((p, i) => [p[0], p[1], nm[i]])), { numbers: true, xr: [-8, 8], yr: [-8, 8], step: 2, maxH: 300, polys: [[A, B, C]] }),
-        q: "La similitude " + M("s") + " est formée de l'homothétie " + M("H(O \\,;\\, " + k + ")") + " (" + M("O") + " : l'origine), suivie de la symétrie d'axe " + M(ax) + ". On l'applique au triangle rectangle " + M("ABC") + " : " + [A, B, C].map((p, i) => pt(nm[i], p)).join(", ") + ".",
+        fig: FIG.plot([], [[0, 0, "O"]].concat([A, B, C].map((p, i) => [p[0], p[1], nm[i]])), { numbers: true, xr: [-Math.max(...T1.flat().map(Math.abs)) - 1, Math.max(...T1.flat().map(Math.abs)) + 1], yr: [-Math.max(...T1.flat().map(Math.abs)) - 1, Math.max(...T1.flat().map(Math.abs)) + 1], step: 2, maxH: 300, polys: [[A, B, C]] }),
+        q: "La similitude " + M("s") + " est formée de l'homothétie " + M("H(O \\,;\\, " + k + ")") + " (" + M("O") + " est l'origine), suivie de la symétrie d'axe " + M(ax) + ". On l'applique au triangle rectangle " + M("ABC") + " : " + [A, B, C].map((p, i) => pt(nm[i], p)).join(", ") + ".",
         parts: [{ label: "Donne les coordonnées de " + M("A'") + ", " + M("B'") + ", " + M("C'") + ", images par l'homothétie.", pts: 2 }, { label: "Donne les coordonnées de " + M("A''") + ", " + M("B''") + ", " + M("C''") + ", images de " + M("A'B'C'") + " par la symétrie.", pts: 2 },
           { label: "Les triangles " + M("ABC") + " et " + M("A''B''C''") + " sont-ils semblables ? Si oui, avec quel rapport des longueurs ?", pts: 1 }, { label: "Calcule l'aire de " + M("ABC") + ", puis celle de " + M("A''B''C''") + ".", pts: 2 }],
         sol: ul([T1.map((p, i) => pt(nm[i] + "'", p)).join(", ") + ".", T2.map((p, i) => pt(nm[i] + "''", p)).join(", ") + ".", "Oui : une similitude donne une figure semblable ; longueurs × " + M(Math.abs(k)) + ".", "Aire de " + M("ABC") + " : " + M("\\frac{2 \\cdot " + Math.abs(C[1] - A[1]) + "}{2} = " + ar) + " ; aire de " + M("A''B''C''") + " : " + M(ar + " \\cdot " + k * k + " = " + ar * k * k) + " (aires × " + M("k^2") + ")."]) }); },
@@ -1448,9 +1448,11 @@ function screenEvacomResult() {
     if (c === "stenope") { const P = [-4, 1.6], Pp = img([0, 0], -0.4, P); g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "trou", 0, -8).pt("P", ...P, false).pt("P'", ...Pp, false).seg([-4, 0], P, { w: 2.4 }).seg([Pp[0], 0], Pp, { w: 2.4 }).seg(P, Pp, { dash: true }).seg([-4.4, 0], [Pp[0] + 0.3, 0]).text(P, "arbre", 0, -8).text(Pp, "image", 0, 16);
       return Qv(q + " (Schéma pas à l'échelle.)", v, sol, { ctx: "projection-stenope", fig: g.svg("chambre noire", 300, 170), hk: { O: "L", k: -0.4, pairs: [["P", "P'"]] }, guide, traps }); }
     const dd = c === "projecteur" ? 1 : d, DD = c === "projecteur" ? 3.2 : D, kk = DD / dd, P = [dd, 0.5 * dd * (c === "projecteur" ? 1 : 0.6)], Pp = img([0, 0], kk, P);
-    g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "lampe", 0, 17).pt("P", ...P, false).pt("P'", ...Pp, false).add([dd, -P[1]], [DD, -Pp[1]]);
+    g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "lampe", -24, 4).pt("P", ...P, false).pt("P'", ...Pp, false).add([dd, -P[1]], [DD, -Pp[1]]);
     g.seg([dd, -P[1]], P, { w: 2.4 }).seg([DD, -Pp[1]], Pp, { w: 2.6 }).seg([0, 0], Pp, { dash: true }).seg([0, 0], [DD, -Pp[1]], { dash: true });
-    if (c === "ombre") g.text(P, "marionnette", 0, -6).text(Pp, "mur", 0, -6); else g.text(P, "diapositive", 0, -6).text(Pp, "écran", 0, -6);
+    /* noms à droite des segments, à mi-hauteur (entre les rayons, hors des traits) */
+    const nom = (x, t) => g.raw((T) => T.txt(T.X([x, 0]) + 5, T.Y([x, 0]) + 4, t, "start"));
+    if (c === "ombre") { nom(dd, "marionnette"); nom(DD, "mur"); } else { nom(dd, "diapositive"); nom(DD, "écran"); }
     return Qv(q + (c === "projecteur" ? " (Schéma pas à l'échelle.)" : ""), v, sol, { ctx: "projection-" + c, fig: g.svg("lampe, objet et image", 300, 170), hk: { O: "L", k: kk, pairs: [["P", "P'"]] }, guide, traps }); };
 
   // ===================== T2 : centre d'une homothétie =====================
@@ -1547,7 +1549,7 @@ function screenEvacomResult() {
   // ===================== T5 : similitudes (homothétie suivie d'une isométrie, figures semblables) =====================
   const TRI = [[4, 5, 6], [3, 5, 7], [5, 6, 8], [4, 6, 7], [6, 7, 9], [2, 3, 4], [5, 7, 8], [3, 4, 6]];
   const triPts = (a, b, c, o) => { const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x)); return [[o, 0], [o + c, 0], [o + x, y]]; }; /* [AB] = c, [AC] = b, [BC] = a */
-  const semblables = () => { const [a, b, c] = pk(TRI), k = pk([1.5, 2, 2.5]), yes = R.rand() < 0.55, S = [a, b, c].map((x) => r6(x * k));
+  const semblables = () => { const [a, b, c] = pk(TRI), k = pk([1.5, 2]), yes = R.rand() < 0.55, S = [a, b, c].map((x) => r6(x * k));
     if (!yes) { const i = R.int(0, 2); S[i] = r6(S[i] + pk([0.5, 1, -0.5, -1])); if (S[i] >= S.filter((_, j) => j !== i).reduce((s, x) => s + x, 0)) return null; }
     const P1 = triPts(a, b, c, 0), P2 = triPts(S[0], S[1], S[2], c + 1.5 + 0.3 * S[2]), g = GEO(), V = {};
     ["A", "B", "C"].forEach((n, i) => { g.pt(n, ...P1[i]); V[n] = P1[i]; }); ["D", "E", "F"].forEach((n, i) => { g.pt(n, ...P2[i]); V[n] = P2[i]; });
