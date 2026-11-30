@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Questions : réponses finales acceptées, touche π, pièges (erreurs typiques), QCM de préparation, nombres et noms des figures.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms.
+     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11.
      Une seule section : questions.html#section=final -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -165,6 +165,25 @@ Lot.section("figs_extremes", { html: `<div id="app"></div><pre id="out"></pre>` 
   const seen = new Set(), list = bad.filter((x) => { const k = x.replace(/^\S+/, ""); if (seen.has(k)) return false; seen.add(k); return true; });
   document.body.insertAdjacentHTML("beforeend", "<pre id=out>" + (list.length ? "ÉCHEC " + list.length + " défauts dans la famille solides / angles\n" + list.slice(0, 30).join("\n") : "ok " + n + " figures dessinées (tirages ordinaires, aux bornes, balayage) : famille solides / angles sans défaut") +
     "\nAutres figures (hors famille, à traiter) : " + (Object.entries(other).map(([k, v]) => v + " " + k).join(", ") || "aucun défaut") + "</pre>");
+});
+/* ======== figs_angles11 (30.11, /contenu « prêt pour le test » 11e ch. 7 Angles) ========
+   Figures d'angles FIDÈLES : chaque figure d'angles et cercthales est construite à partir des valeurs. On mesure sur les
+   coordonnées (GEO().angle intercepté) : un angle marqué « 57° » mesure 57°, et le « ? » mesure la réponse (hors questions
+   à choix, équations en x et longueurs). 300 tirages par niveau. */
+Lot.section("figs_angles11", { html: `<pre id="out">en cours</pre>` }, function () {
+  const MK = [], G0 = GEO, fails = []; let checked = 0, n = 0;
+  GEO = function () { const g = G0(), ang = g.angle; g.angle = function (v, a, b, lab, o) { const P = (x) => (Array.isArray(x) ? x : g.p[x]), V = P(v), A = P(a), B = P(b);
+    if (V && A && B) { const u = [A[0] - V[0], A[1] - V[1]], w = [B[0] - V[0], B[1] - V[1]]; MK.push([String(lab || ""), (Math.acos(Math.max(-1, Math.min(1, (u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)))) * 180) / Math.PI]); }
+    return ang.call(g, v, a, b, lab, o); }; return g; };
+  try {
+    for (const id of ["angles", "cercthales"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 300; s++) {
+      MK.length = 0; const q = Engine.build(id, d, s); n++;
+      const last = MK.map((x) => x[0]).lastIndexOf("?"); /* brouillons écartés au tirage : seul le dernier « ? » est celui de la question */
+      MK.forEach(([lab, m], i) => { const mm = /^(\d+)°$/.exec(lab); if (mm && Math.abs(+mm[1] - m) > 0.6) fails.push(q.code + " « " + lab + " » mesure " + m.toFixed(1) + "°");
+        if (lab === "?" && i === last && !q.choix && !/(^|[^A-Za-zÀ-ÿ])x($|[^A-Za-zÀ-ÿ])/.test(String(q.q).replace(/\\widehat\{[^}]*\}|\\text\{[^}]*\}|<[^>]*>/g, "")) && !["cote", "tangente", "rayon", "circonscrit", "aire", "deux-tangentes"].includes(q.ctx)) { checked++; if (Math.abs(m - q.spec.value) > 0.6) fails.push(q.code + " « ? » mesure " + m.toFixed(1) + "° ≠ " + q.spec.value + " (" + q.ctx + ")"); } });
+    }
+  } finally { GEO = G0; }
+  document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + " figure(s) infidèle(s)\n" + fails.slice(0, 20).join("\n") : "ok") + "\n" + n + " questions, " + checked + " « ? » mesurés sur la figure";
 });
 Lot.lance();
 </script>

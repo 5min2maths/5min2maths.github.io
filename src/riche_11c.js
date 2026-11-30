@@ -16,41 +16,90 @@
   const P1 = (n) => (n === 1 ? "" : "s");
 
   // ===================== 7. Angles =====================
+  /* 30.11 (« prêt pour le test », ch. 7) : exercices au format de l'évaluation de 11e de l'enseignant (« Détermine la mesure de
+     tous les angles indiqués », figure, « le point O est toujours le centre du cercle », citer la propriété) et du MER 11e
+     (ES12–ES14 parallèle par un sommet, ES22 déductions dans un cercle, ES24 quadrilatère inscrit, ES13 discussion).
+     Avant : passage piéton (un seul angle) et cerf-volant (somme des angles, 9e) — retirés. Figures : ANG11 (ch11_ang.js),
+     construites à partir des valeurs (fidèles). */
+  const AG = typeof ANG11 !== "undefined" ? ANG11 : null;
+  const OCt = "Le point " + M("O") + " est le centre du cercle. ";
   const EXA = [
-    () => { const a = pk([35, 42, 48, 55, 62]);
-      return X({ id: "angles", lv: 1, titre: "Le passage piéton",
-        q: "Deux bords de route parallèles sont coupés par un passage piéton en biais. Le passage fait un angle de " + M(a + "°") + " avec le premier bord.",
-        parts: [{ label: "Quel angle fait-il avec le second bord, du côté opposé (alterne-interne) ? Justifie.", pts: 1 }, { label: "Quel angle fait-il avec le second bord, du même côté (entre les deux bords) ?", pts: 1 }],
-        sol: ul([M(a + "°") + " : avec des droites parallèles, les angles alternes-internes sont égaux.", M("180° - " + a + "° = " + (180 - a) + "°") + " : angles co-intérieurs supplémentaires."]) }); },
-    () => { const a = pk([38, 46, 52, 64]), b = pk([71, 77, 83]);
-      return X({ id: "angles", lv: 1, titre: "Le cerf-volant",
-        q: "Les deux baguettes d'un cerf-volant forment, avec la toile, un triangle dont deux angles mesurent " + M(a + "°") + " et " + M(b + "°") + ".",
-        parts: [{ label: "Calcule le troisième angle.", pts: 1 }, { label: "Le triangle est-il rectangle ? isocèle ? Justifie.", pts: 1 }],
-        sol: ul([M("180° - " + a + "° - " + b + "° = " + (180 - a - b) + "°") + ".", (180 - a - b === 90 ? "Il est rectangle. " : "Il n'est pas rectangle (aucun angle de 90°). ") + ([a, b, 180 - a - b].some((x, i, t) => t.indexOf(x) !== i) ? "Il est isocèle (deux angles égaux)." : "Il n'est pas isocèle (trois angles différents).")]) }); },
+    // évaluation de 11e, question 2 : triangle inscrit, rayons, angle au centre
+    () => { let g, a; do { g = R.int(40, 70); a = R.int(45, 78); } while (180 - a - g < 35 || 180 - a - g > 80 || a - (90 - g) < 12 || 90 - a < 10);
+      const x = a - (90 - g), b = 180 - a - g;
+      const fig = AG ? AG.circ({ A: 270 - g, B: 270 + g, C: 270 + g + 2 * a }, ["AB", "BC", "CA", "OA", "OB", "OC"], [["O", "A", "B", 2 * g + "°", 14], ["O", "B", "C", "γ", 22], ["A", "O", "C", x + "°", 30], ["A", "B", "O", "α", 18], ["C", "A", "B", "β"], ["B", "C", "O", "δ", 26]]) : "";
+      return X({ id: "angles", lv: 3, titre: "Angles dans un cercle",
+        q: OCt + "Le triangle " + M("ABC") + " est inscrit dans le cercle ; " + M("\\widehat{AOB} = " + 2 * g + "°") + " et " + M("\\widehat{OAC} = " + x + "°") + ". Détermine la mesure des angles indiqués. Cite chaque fois la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{OAB}"), pts: 1 }, { label: M("\\beta = \\widehat{ACB}"), pts: 1 }, { label: M("\\gamma = \\widehat{BOC}"), pts: 1 }, { label: M("\\delta = \\widehat{OBC}"), pts: 1 }, { label: "Combien mesure " + M("\\widehat{ABC}") + " ? Contrôle avec la somme des angles du triangle " + M("ABC") + ".", pts: 1 }],
+        sol: ul([M("\\alpha = (180° - " + 2 * g + "°) \\div 2 = " + (90 - g) + "°") + " (triangle " + M("AOB") + " isocèle : " + M("OA = OB") + ", rayons).",
+          M("\\beta = " + 2 * g + "° \\div 2 = " + g + "°") + " (théorème de l'angle inscrit : même arc " + M("AB") + " que " + M("\\widehat{AOB}") + ").",
+          M("\\widehat{BAC} = " + (90 - g) + "° + " + x + "° = " + a + "°") + ", donc " + M("\\gamma = 2 \\cdot " + a + "° = " + 2 * a + "°") + " (angle au centre : même arc " + M("BC") + ").",
+          M("\\delta = (180° - " + 2 * a + "°) \\div 2 = " + (90 - a) + "°") + " (triangle " + M("BOC") + " isocèle).",
+          M("\\widehat{ABC} = \\widehat{ABO} + \\delta = " + (90 - g) + "° + " + (90 - a) + "° = " + b + "°") + " ; contrôle : " + M(a + "° + " + b + "° + " + g + "° = 180°") + "."]),
+        chk: [[a + b + g === 180 && 90 - g + 90 - a === b, "somme"]], vals: [90 - g, g, 2 * a, 90 - a, b] }); },
+    // parallèle par un sommet (MER ES12–ES14) : alternes-internes, angle plat, type du triangle
+    () => { let x, y; do { x = R.int(40, 72); y = pk([x, R.int(40, 72)]); } while (180 - x - y < 30);
+      const fig = AG ? AG.triBC(x, y, [["A", "L", "B", x + "°", 20], ["C", "A", "B", y + "°"], ["B", "C", "A", "α"], ["A", "B", "C", "β", 16], ["A", "K", "C", "γ", 22]], true) : "";
+      const iso = x === y;
+      return X({ id: "angles", lv: 2, titre: "Une parallèle à la base",
+        q: "La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + ". Détermine la mesure des angles indiqués, en citant la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{ABC}"), pts: 1 }, { label: M("\\gamma") + " (entre " + M("h") + " et " + M("[AC]") + ")", pts: 1 }, { label: M("\\beta = \\widehat{BAC}"), pts: 1 }, { label: "De quel type est le triangle " + M("ABC") + " ? Justifie.", pts: 1 }],
+        sol: ul([M("\\alpha = " + x + "°") + " (alternes-internes, " + M("h \\parallel (BC)") + ").", M("\\gamma = " + y + "°") + " (alternes-internes avec " + M("\\widehat{ACB}") + ").",
+          M("\\beta = 180° - " + x + "° - " + y + "° = " + (180 - x - y) + "°") + " (les trois angles en " + M("A") + " forment un angle plat).",
+          iso ? "Isocèle en " + M("A") + " : deux angles égaux (" + x + "°), donc " + M("AB = AC") + "." : "Quelconque : trois angles différents (" + x + "°, " + y + "°, " + (180 - x - y) + "°)" + (180 - x - y === 90 ? ", mais rectangle en " + M("A") : "") + "."]),
+        vals: [x, y, 180 - x - y] }); },
+    // quadrilatère inscrit (MER ES24) : angles au centre → angles du quadrilatère
+    () => { let c1, c2, c3, c4; do { c1 = 2 * R.int(25, 60); c2 = 2 * R.int(25, 60); c3 = 2 * R.int(25, 60); c4 = 360 - c1 - c2 - c3; } while (c4 < 50 || c4 > 140 || new Set([c1, c2, c3, c4]).size < 4);
+      const pA = 200, pB = pA + c1, pC = pB + c2, pD = pC + c3;
+      const fig = AG ? AG.circ({ A: pA, B: pB, C: pC, D: pD }, ["AB", "BC", "CD", "DA", "OA", "OB", "OC", "OD"], [["O", "A", "B", c1 + "°", 14], ["O", "B", "C", c2 + "°", 14], ["O", "C", "D", c3 + "°", 14]]) : "";
+      return X({ id: "angles", lv: 3, titre: "Un quadrilatère inscrit",
+        q: OCt + "Le quadrilatère " + M("ABCD") + " est inscrit dans le cercle, avec " + M("\\widehat{AOB} = " + c1 + "°") + ", " + M("\\widehat{BOC} = " + c2 + "°") + " et " + M("\\widehat{COD} = " + c3 + "°") + "." + fig,
+        parts: [{ label: "Calcule " + M("\\widehat{DOA}") + ".", pts: 1 }, { label: "Calcule les quatre angles du quadrilatère " + M("ABCD") + ". Cite la propriété utilisée.", pts: 3 }, { label: "Que remarques-tu sur deux angles opposés du quadrilatère ? Explique pourquoi.", pts: 1 }],
+        sol: ul([M("360° - " + c1 + "° - " + c2 + "° - " + c3 + "° = " + c4 + "°") + " (tour complet).",
+          "Chaque angle intercepte l'arc qui ne contient pas son sommet (théorème de l'angle inscrit) : " + M("\\widehat{A} = (" + c2 + "° + " + c3 + "°) \\div 2 = " + (c2 + c3) / 2 + "°") + ", " + M("\\widehat{B} = (" + c3 + "° + " + c4 + "°) \\div 2 = " + (c3 + c4) / 2 + "°") + ", " + M("\\widehat{C} = (" + c4 + "° + " + c1 + "°) \\div 2 = " + (c4 + c1) / 2 + "°") + ", " + M("\\widehat{D} = (" + c1 + "° + " + c2 + "°) \\div 2 = " + (c1 + c2) / 2 + "°") + ".",
+          "Deux angles opposés ont pour somme " + M("180°") + " (" + M((c2 + c3) / 2 + "° + " + (c4 + c1) / 2 + "° = 180°") + ") : leurs deux arcs font ensemble le tour complet, " + M("360° \\div 2 = 180°") + "."]),
+        chk: [[(c2 + c3) / 2 + (c4 + c1) / 2 === 180, "opposés"]], vals: [c4, (c2 + c3) / 2, (c3 + c4) / 2, (c4 + c1) / 2, (c1 + c2) / 2] }); },
+    // diamètre : cercle de Thalès, somme, même arc, angle au centre
+    () => { const a = R.int(24, 66), d = R.int(235, 305);
+      const fig = AG ? AG.circ({ A: 180, B: 0, C: 2 * a, D: d }, ["AB", "AC", "BC", "AD", "DC", "OC"], [["A", "B", "C", a + "°", 26], ["C", "A", "B", "α"], ["B", "C", "A", "β"], ["D", "A", "C", "γ"], ["O", "B", "C", "δ", 14]]) : "";
+      return X({ id: "angles", lv: 2, titre: "Un diamètre",
+        q: OCt + M("[AB]") + " est un diamètre ; " + M("C") + " et " + M("D") + " sont sur le cercle, et " + M("\\widehat{CAB} = " + a + "°") + ". Détermine la mesure des angles indiqués, en citant la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{ACB}"), pts: 1 }, { label: M("\\beta = \\widehat{ABC}"), pts: 1 }, { label: M("\\gamma = \\widehat{ADC}"), pts: 1 }, { label: M("\\delta = \\widehat{BOC}"), pts: 1 }],
+        sol: ul([M("\\alpha = 90°") + " (cercle de Thalès : " + M("[AB]") + " est un diamètre).", M("\\beta = 180° - 90° - " + a + "° = " + (90 - a) + "°") + " (somme des angles du triangle).",
+          M("\\gamma = \\beta = " + (90 - a) + "°") + " (angles inscrits qui interceptent le même arc " + M("AC") + ").", M("\\delta = 2 \\cdot " + a + "° = " + 2 * a + "°") + " (angle au centre, même arc " + M("BC") + " que " + M("\\widehat{CAB}") + ")."]),
+        vals: [90, 90 - a, 90 - a, 2 * a] }); },
     () => { const [d, c] = pk([[10, 6], [13, 5], [17, 8], [25, 7]]), b = Math.sqrt(d * d - c * c);
       return X({ id: "cercthales", lv: 2, titre: "La table ronde",
         q: "Une table ronde a un diamètre " + M("[AB]") + " de " + Q(d, "dm") + ". " + who() + " tend une ficelle de " + M("A") + " à un point " + M("C") + " du bord (" + Q(c, "dm") + "), puis de " + M("C") + " à " + M("B") + ".",
         parts: [{ label: "Que vaut l'angle " + M("\\widehat{ACB}") + " ? Quelle propriété utilises-tu ?", pts: 1 }, { label: "Calcule la longueur " + M("CB") + ".", pts: 2 }, { label: "Calcule la longueur totale de ficelle.", pts: 1 }],
         sol: ul([M("90°") + " : un triangle inscrit dans un demi-cercle est rectangle (cercle de Thalès).", "Pythagore : " + M("CB = \\sqrt{" + d + "^2 - " + c + "^2} = " + b) + " dm.", M(c + " + " + b + " = " + (c + b)) + " dm."]) }); },
-    () => { const r = pk([3, 4, 5, 6]), d = pk([5, 5, 10, 10]) * (r === 3 || r === 6 ? 1 : 1), t = r === 3 ? [3, 5, 4] : r === 4 ? [4, 5, 3] : r === 5 ? [5, 13, 12] : [6, 10, 8];
+    () => { const t = pk([[3, 5, 4], [4, 5, 3], [5, 13, 12], [6, 10, 8]]);
       return X({ id: "cercthales", lv: 2, titre: "La tangente au rond-point",
         q: "Un rond-point circulaire a un rayon de " + Q(t[0], "dam") + ". Une route droite touche le rond-point en un seul point " + M("T") + " (elle est tangente). Une voiture sur cette route est en " + M("V") + ", à " + Q(t[1], "dam") + " du centre " + M("O") + ".",
         parts: [{ label: "Quel angle font la route et le rayon " + M("[OT]") + " ?", pts: 1 }, { label: "Calcule la distance " + M("VT") + " entre la voiture et le point de contact.", pts: 2 }],
         sol: ul([M("90°") + " : la tangente est perpendiculaire au rayon au point de contact.", M("VT = \\sqrt{" + t[1] + "^2 - " + t[0] + "^2} = " + t[2]) + " dam (Pythagore dans " + M("OTV") + ", rectangle en " + M("T") + ")."]) }); },
-    () => { const a = pk([24, 32, 36, 42]);
-      return X({ id: "cercthales", lv: 3, titre: "Angles au centre et inscrits",
-        q: "Sur un cercle de centre " + M("O") + ", les points " + M("A") + ", " + M("B") + " et " + M("C") + " sont tels que l'angle inscrit " + M("\\widehat{ACB}") + " mesure " + M(a + "°") + ".",
-        parts: [{ label: "Calcule l'angle au centre " + M("\\widehat{AOB}") + ".", pts: 1 }, { label: "Le triangle " + M("AOB") + " est isocèle : pourquoi ? Calcule " + M("\\widehat{OAB}") + ".", pts: 2 }, { label: "Un point " + M("D") + " du cercle est du même côté que " + M("C") + ". Que vaut " + M("\\widehat{ADB}") + " ?", pts: 1 }],
-        sol: ul([M("2 \\cdot " + a + "° = " + 2 * a + "°") + ".", M("OA = OB") + " (rayons) ; " + M("\\frac{180° - " + 2 * a + "°}{2} = " + (90 - a) + "°") + ".", M(a + "°") + " : deux angles inscrits qui interceptent le même arc sont égaux."]) }); },
   ];
   const RAISONA = [
     () => X({ id: "angles", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.",
       parts: [{ label: "« Un triangle peut avoir deux angles obtus. »", pts: 1 }, { label: "« Si deux angles alternes-internes sont égaux, les droites sont parallèles. »", pts: 1 }, { label: "« Un triangle inscrit dans un cercle est toujours rectangle. »", pts: 1 }],
       sol: ul(["<b>Faux</b> : deux angles de plus de 90° dépassent déjà 180°.", "<b>Vrai</b> : c'est la réciproque de la propriété des alternes-internes.", "<b>Faux</b> : seulement si l'un de ses côtés est un diamètre (cercle de Thalès)."]) }),
     () => { const a = pk([40, 50, 70]), w = who();
-      return X({ id: "cercthales", lv: 2, titre: "Trouve l'erreur", q: "Dans un cercle, un angle au centre mesure " + M(a + "°") + ". " + w + " affirme : « l'angle inscrit qui intercepte le même arc mesure " + M(2 * a + "°") + " ».",
+      return X({ id: "angles", lv: 2, titre: "Trouve l'erreur", q: "Dans un cercle, un angle au centre mesure " + M(a + "°") + ". " + w + " affirme : « l'angle inscrit qui intercepte le même arc mesure " + M(2 * a + "°") + " ».",
         parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Donne la bonne mesure.", pts: 1 }],
-        sol: ul([w + " a doublé au lieu de diviser : c'est l'angle au centre qui vaut le double de l'angle inscrit.", M(a + "° : 2 = " + a / 2 + "°") + "."]) }); },
+        sol: ul([w + " a doublé au lieu de diviser : c'est l'angle au centre qui vaut le double de l'angle inscrit.", M(a + "° \\div 2 = " + a / 2 + "°") + "."]) }); },
+    // MER ES13 « Discussion autour d'un angle » : trois justifications, une seule est juste
+    () => { let b, y; do { b = R.int(42, 72); y = R.int(42, 72); } while (180 - b - y < 30 || b === y);
+      const fig = AG ? AG.triBC(b, y, [["B", "C", "A", b + "°"], ["C", "A", "B", y + "°"], ["A", "B", "C", "?", 18]], true) : "";
+      const [n1, n2, n3] = pk([["Alex", "Bertrand", "Carlos"], ["Lina", "Noé", "Inès"], ["Mia", "Sam", "Yanis"]]);
+      return X({ id: "angles", lv: 2, titre: "Qui a raison ?",
+        q: "La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + " ; " + M("\\widehat{ABC} = " + b + "°") + " et " + M("\\widehat{ACB} = " + y + "°") + ". Trois élèves calculent " + M("\\widehat{BAC}") + "." + fig +
+          "<br>" + n1 + " : « Les angles en " + M("A") + " de part et d'autre de l'angle cherché mesurent " + b + "° et " + y + "° (alternes-internes), donc " + M("\\widehat{BAC} = 180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + " (angle plat). »" +
+          "<br>" + n2 + " : « " + M("\\widehat{BAC} = " + b + "° + " + y + "° = " + (b + y) + "°") + " (angles correspondants). »" +
+          "<br>" + n3 + " : « " + M("\\widehat{BAC} = 180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + " (angles opposés par le sommet). »",
+        parts: [{ label: "Qui a raison, avec une justification juste ?", pts: 1 }, { label: "Explique l'erreur de chacun des deux autres.", pts: 2 }, { label: "Trouve une autre justification juste, sans utiliser la droite " + M("h") + ".", pts: 1 }],
+        sol: ul([n1 + " : calcul et propriétés justes.", n2 + " additionne les deux angles au lieu de les soustraire de 180°, et ce ne sont pas des angles correspondants. " + n3 + " a le bon résultat, mais la justification est fausse : il n'y a pas d'angles opposés par le sommet ici (ce sont des alternes-internes, puis un angle plat).",
+          "Somme des angles du triangle " + M("ABC") + " : " + M("180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + "."]),
+        vals: [180 - b - y] }); },
   ];
 
   // ===================== 8. Thalès =====================
@@ -80,6 +129,24 @@
         q: "Les droites " + M("(AC)") + " et " + M("(BD)") + " se coupent en " + M("O") + ". On a " + M("OA = " + ao) + " cm, " + M("OC = " + ao * k) + " cm, " + M("OB = " + (ao + 1)) + " cm, " + M("OD = " + (ao + 1) * k) + " cm et " + M("AB = " + ab) + " cm.",
         parts: [{ label: "Montre que " + M("(AB) \\parallel (CD)") + ".", pts: 2 }, { label: "Calcule " + M("CD") + ".", pts: 1 }, { label: "Par combien l'aire du triangle " + M("OAB") + " est-elle multipliée pour obtenir celle de " + M("OCD") + " ?", pts: 1 }],
         sol: ul([M("\\frac{OC}{OA} = \\frac{OD}{OB} = " + k) + " et les points sont alignés dans le même ordre : réciproque de Thalès.", M("CD = " + ab + " \\cdot " + k + " = " + ab * k) + " cm.", "Par " + M(k + "^2 = " + k * k) + " (agrandissement de rapport " + k + ")."]) }); },
+    /* 30.11 (« prêt pour le test », 8. Thalès) : deux exercices au format de l'évaluation de 11e (« Calcule les mesures de … et … »,
+       lettres variées, figure), triangle puis papillon avec une longueur totale (CG = CO + OG). Figures : TH11 (ch11_thales.js). */
+    () => { const T = typeof TH11 !== "undefined" ? TH11 : null; const nm = pk([["A", "E", "B", "F", "C"], ["S", "M", "R", "N", "T"], ["I", "J", "L", "K", "N"]]);
+      const [zv, k, xz, xw] = pk([[20, 0.6, 15, 6], [18, 0.5, 12, 7], [25, 0.4, 10, 6], [16, 0.75, 12, 9], [24, 0.75, 16, 6]]), yw = zv * k, xy = r6(xz * k), xv = r6(xw / k), S = (r) => r.split("").map((x) => nm["XYZWV".indexOf(x)]).join("");
+      return X({ id: "thales", lv: 2, titre: "Deux longueurs",
+        q: "Sur la figure, " + M(nm[1] + " \\in [" + S("XZ") + "]") + ", " + M(nm[3] + " \\in [" + S("XV") + "]") + " et les droites " + M("(" + S("YW") + ")") + " et " + M("(" + S("ZV") + ")") + " sont parallèles. On sait que " + M(S("XZ") + " = " + N(xz)) + " cm, " + M(S("ZV") + " = " + N(zv)) + " cm, " + M(S("YW") + " = " + N(yw)) + " cm et " + M(S("XW") + " = " + N(xw)) + " cm." + (T ? T.thf(nm, k, false, { XZ: N(xz).replace("{,}", ","), ZV: N(zv).replace("{,}", ","), YW: N(yw).replace("{,}", ","), XW: N(xw).replace("{,}", ",") }) : ""),
+        parts: [{ label: "Écris l'égalité de rapports de Thalès correspondant à la situation.", pts: 1 }, { label: "Calcule " + M(S("XY")) + ".", pts: 2 }, { label: "Calcule " + M(S("XV")) + ".", pts: 2 }],
+        sol: ul([M("\\frac{" + S("XY") + "}{" + S("XZ") + "} = \\frac{" + S("XW") + "}{" + S("XV") + "} = \\frac{" + S("YW") + "}{" + S("ZV") + "}") + " (petit triangle " + M(S("XYW")) + " en haut).",
+          M(S("XY") + " = " + N(xz) + " \\cdot \\frac{" + N(yw) + "}{" + N(zv) + "} = " + N(xy)) + " cm.", M(S("XV") + " = " + N(xw) + " \\cdot \\frac{" + N(zv) + "}{" + N(yw) + "} = " + N(xv)) + " cm."]),
+        vals: [xy, xv] }); },
+    () => { const T = typeof TH11 !== "undefined" ? TH11 : null; const nm = pk([["O", "B", "J", "C", "G"], ["A", "D", "B", "E", "C"], ["P", "U", "V", "R", "S"]]);
+      const [xy, xz, xw] = pk([[4, 6, 4.5], [3, 4.5, 4], [2, 5, 3], [4, 10, 3.6], [2.5, 4, 3]]), k = xz / xy, xv = r6(xw * k), yw = pk([3, 2.4, 2, 3.2]), zv = r6(yw * k), S = (r) => r.split("").map((x) => nm["XYZWV".indexOf(x)]).join("");
+      return X({ id: "thales", lv: 3, titre: "Le papillon",
+        q: "Les droites " + M("(" + S("YZ") + ")") + " et " + M("(" + S("WV") + ")") + " se coupent en " + M(nm[0]) + ", et " + M("(" + S("YW") + ") \\parallel (" + S("ZV") + ")") + ". On sait que " + M(S("XY") + " = " + N(xy)) + " cm, " + M(S("XZ") + " = " + N(xz)) + " cm, " + M(S("XW") + " = " + N(xw)) + " cm et " + M(S("YW") + " = " + N(yw)) + " cm." + (T ? T.thf(nm, xy / xz, true, { XY: N(xy).replace("{,}", ","), XZ: N(xz).replace("{,}", ","), XW: N(xw).replace("{,}", ","), YW: N(yw).replace("{,}", ",") }) : ""),
+        parts: [{ label: "Calcule " + M(S("XV")) + ".", pts: 2 }, { label: "Calcule " + M(S("ZV")) + ".", pts: 2 }, { label: "Calcule la longueur totale " + M(S("WV")) + ".", pts: 1 }],
+        sol: ul([M(S("XV") + " = " + N(xw) + " \\cdot \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(xv)) + " cm (Thalès, papillon).", M(S("ZV") + " = " + N(yw) + " \\cdot \\frac{" + N(xz) + "}{" + N(xy) + "} = " + N(zv)) + " cm.",
+          M(nm[0]) + " est entre " + M(nm[3]) + " et " + M(nm[4]) + " : " + M(S("WV") + " = " + N(xw) + " + " + N(xv) + " = " + N(r6(xw + xv))) + " cm."]),
+        vals: [xv, zv, r6(xw + xv)] }); },
   ];
   const RAISONT = [
     () => { const w = who();
@@ -90,6 +157,51 @@
       parts: [{ label: "« Si AD = 2, AB = 5, AE = 3 et AC = 7, alors (DE) ∥ (BC). »", pts: 1 }, { label: "« Thalès permet de calculer des longueurs ; sa réciproque sert à prouver un parallélisme. »", pts: 1 }],
       sol: ul(["<b>Faux</b> : " + M("\\frac{2}{5} = 0{,}4") + " et " + M("\\frac{3}{7} \\approx 0{,}43") + " ; rapports différents.", "<b>Vrai</b>."]) }),
   ];
+
+  // ===================== 9. Systèmes d'équations (30.11, « prêt pour le test ») =====================
+  /* Modelé sur les évaluations « Systèmes » de 11e de l'enseignant (technique : même système par substitution puis par
+     combinaison, système sans solution ou à une infinité, représentation graphique ; problèmes en quatre temps : inconnues,
+     système, résolution, phrase réponse). Avant, la 11e tirait RICH.sys1c (1re Collège : systèmes à 3 inconnues, affines). */
+  const SYS = (a, b) => M("\\begin{cases} " + a + " \\\\ " + b + " \\end{cases}");
+  const pT2 = (v) => (v < 0 ? "(" + v + ")" : String(v));
+  const sg = (v, t) => (v < 0 ? " - " : " + ") + (Math.abs(v) === 1 ? "" : Math.abs(v)) + t;
+  const EXSY = [
+    () => { let x, y, a, b, c, e; do { x = pk([-3, -2, 1, 2, 3, 4]); y = pk([-2, -1, 1, 2, 3]); a = pk([1, 2, 3]); b = pk([2, 3, 4, -2]); c = pk([2, 3, 4, 5]); e = pk([-1, -2, -3, -4]); } while (a * e - b * c === 0 || x === y);
+      const r1 = a * x + b * y, r2 = c * x + e * y, E1 = (a === 1 ? "" : a) + "x" + sg(b, "y") + " = " + r1, E2 = c + "x" + sg(e, "y") + " = " + r2;
+      return X({ id: "sys2", lv: 2, titre: "Deux méthodes",
+        q: "On considère le système " + SYS(E1, E2) + ".",
+        parts: [{ label: "Résous-le par substitution.", pts: 2 }, { label: "Résous-le par combinaison linéaire (élimination).", pts: 2 }, { label: "Vérifie ta solution dans les deux équations.", pts: 1 }],
+        sol: ul([(a === 1 ? "On isole " + M("x = " + r1 + sg(-b, "y")) + " dans la 1re et on remplace dans la 2e." : "On isole une inconnue dans une équation et on remplace dans l'autre.") + " Solution " + M("(" + x + " \\,;\\, " + y + ")") + ".",
+          "On multiplie la 1re par " + M(c) + " et la 2e par " + M(a) + ", puis on soustrait : " + M((b * c - e * a) + "y = " + (r1 * c - r2 * a)) + ", " + M("y = " + y) + ", puis " + M("x = " + x) + ".",
+          M(a + " \\cdot " + pT2(x) + (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT2(y) + " = " + r1) + " et " + M(c + " \\cdot " + pT2(x) + (e < 0 ? " - " : " + ") + Math.abs(e) + " \\cdot " + pT2(y) + " = " + r2) + " : les deux égalités sont vraies."]), vals: [x, y] }); },
+    () => { const a = pk([2, 3, 4]), b = pk([-5, 5, -3, 3]), r = pk([1, 2, 7, -4]), k = pk([2, 3, 4]), d = pk([1, 2, -1, 3]);
+      return X({ id: "sys2", lv: 3, titre: "Combien de solutions ?",
+        q: "On considère les deux systèmes " + SYS(a + "x" + sg(b, "y") + " = " + r, k * a + "x" + sg(k * b, "y") + " = " + (k * r + d)) + " et " + SYS(a + "x" + sg(b, "y") + " = " + r, k * a + "x" + sg(k * b, "y") + " = " + k * r) + ".",
+        parts: [{ label: "Résous le premier système. Que se passe-t-il ?", pts: 2 }, { label: "Résous le second système. Que se passe-t-il ?", pts: 2 }, { label: "Quelle est la représentation graphique de chacun ?", pts: 1 }],
+        sol: ul(["La 2e équation est la 1re multipliée par " + M(k) + " à gauche, pas à droite : on arrive à " + M("0 = " + d) + ", impossible. Aucune solution.", "La 2e est exactement la 1re multipliée par " + M(k) + " : on arrive à " + M("0 = 0") + ". Une infinité de solutions (tous les couples de la droite " + M(a + "x" + sg(b, "y") + " = " + r) + ").", "Premier : deux droites parallèles (distinctes). Second : deux droites confondues."]) }); },
+    () => { const [v1, v2] = pk([[2, 5], [1, 2], [5, 10]]), n1 = R.int(30, 90), n2 = R.int(20, 70), n = n1 + n2, s = v1 * n1 + v2 * n2;
+      return X({ id: "sysprob", lv: 2, titre: "La tirelire",
+        q: "Dans ma tirelire, il y a " + M(n) + " pièces, toutes de " + v1 + " fr. ou de " + v2 + " fr. En tout, cela fait " + M(s) + " fr.",
+        parts: [{ label: "Définis clairement les inconnues " + M("x") + " et " + M("y") + ".", pts: 1 }, { label: "Pose un système de deux équations.", pts: 2 }, { label: "Résous-le avec la méthode de ton choix.", pts: 2 }, { label: "Réponds au problème par une phrase.", pts: 1 }],
+        sol: ul([M("x") + " = nombre de pièces de " + v1 + " fr., " + M("y") + " = nombre de pièces de " + v2 + " fr.", SYS("x + y = " + n, (v1 === 1 ? "" : v1) + "x + " + v2 + "y = " + s), M("x = " + n + " - y") + " : " + M(v1 * n + " + " + (v2 - v1) + "y = " + s) + ", " + M("y = " + n2) + ", " + M("x = " + n1) + ".", "J'ai " + n1 + " pièces de " + v1 + " fr. et " + n2 + " pièces de " + v2 + " fr."]), vals: [n1, n2] }); },
+    () => { const pa = pk([2.5, 3, 3.5]), pb = pa - pk([0.5, 1]), a = R.int(8, 12), b = R.int(4, 7), t1 = r6(a * pa + b * pb), d = r6((a - b) * (pa - pb)), w = who();
+      return X({ id: "sysprob", lv: 3, titre: "La commande inversée",
+        q: w + " commande " + a + " pains au chocolat et " + b + " croissants, et paie " + Q(t1, "fr.") + " Puis " + w + " se ravise et demande l'inverse : " + b + " pains au chocolat et " + a + " croissants. Le boulanger rend " + Q(d, "fr."),
+        parts: [{ label: "Définis les inconnues et pose un système.", pts: 2 }, { label: "Résous-le.", pts: 2 }, { label: "Réponds par une phrase, puis vérifie avec la monnaie rendue.", pts: 1 }],
+        sol: ul([M("x") + " = prix d'un pain au chocolat, " + M("y") + " = prix d'un croissant : " + SYS(a + "x + " + b + "y = " + N(t1), b + "x + " + a + "y = " + N(r6(t1 - d))), "En additionnant : " + M("x + y = " + N(r6(pa + pb))) + " ; en soustrayant : " + M("x - y = " + N(r6(pa - pb))) + " ; donc " + M("x = " + N(pa)) + ", " + M("y = " + N(pb)) + ".", "Un pain au chocolat coûte " + N(pa).replace("{,}", ",") + " fr. et un croissant " + N(pb).replace("{,}", ",") + " fr. ; " + M((a - b) + " \\cdot " + N(r6(pa - pb)) + " = " + N(d)) + " fr. rendus."]), vals: [pa, pb] }); },
+  ];
+  const RAISONS2 = [
+    () => { const x = pk([2, 3, 4]), y = pk([-1, 1, 2]), b = pk([2, 3]), r1 = x - b * y, c = pk([2, 3]), e = pk([1, 2, 4]), r2 = c * x + e * y, w = who(), fy = (r2 - c * r1) / (e - c * b) /* erreur : x = r1 - by */;
+      if (e === c * b || e + c * b === 0) return X({ id: "sys2", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.", parts: [{ label: "« Un système de deux équations a toujours une seule solution. »", pts: 1 }, { label: "« Si le couple vérifie la 1re équation, il est solution du système. »", pts: 1 }], sol: ul(["<b>Faux</b> : il peut n'en avoir aucune (droites parallèles) ou une infinité (droites confondues).", "<b>Faux</b> : il doit vérifier les DEUX équations."]) });
+      return X({ id: "sys2", lv: 2, titre: "Trouve l'erreur",
+        q: "Pour résoudre " + SYS("x" + sg(-b, "y") + " = " + r1, c + "x" + sg(e, "y") + " = " + r2) + ", " + w + " écrit : « " + M("x = " + r1 + sg(-b, "y")) + " ». Puis " + w + " remplace dans la 2e équation et trouve " + M("y \\approx " + N(Math.round(fy * 100) / 100)) + ".",
+        parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Résous correctement le système.", pts: 2 }],
+        sol: ul([w + " a isolé " + M("x") + " sans changer le signe : " + M("x" + sg(-b, "y") + " = " + r1) + " donne " + M("x = " + r1 + sg(b, "y")) + ".", M(c + "(" + r1 + sg(b, "y") + ")" + sg(e, "y") + " = " + r2) + ", " + M("y = " + y) + ", " + M("x = " + x) + "."]) }); },
+    () => X({ id: "sysprob", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.",
+      parts: [{ label: "« Un système de deux équations a toujours une seule solution. »", pts: 1 }, { label: "« Si un couple vérifie la 1re équation, il est solution du système. »", pts: 1 }, { label: "« Deux droites parallèles distinctes correspondent à un système sans solution. »", pts: 1 }],
+      sol: ul(["<b>Faux</b> : aucune (droites parallèles) ou une infinité (droites confondues) sont possibles.", "<b>Faux</b> : il doit vérifier les DEUX équations.", "<b>Vrai</b> : les droites n'ont aucun point commun."]) }),
+  ];
+  RICH.sys11 = { ids: ["sys2", "sysprob"], label: "Systèmes d'équations", ex: EXSY, raison: RAISONS2, minutes: 45, grades: [11] };
 
   // ===================== 10. Fonctions =====================
   const EXF = [

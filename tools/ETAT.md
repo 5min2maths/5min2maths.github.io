@@ -91,6 +91,30 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
   Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). ² à remettre dans l'icône (agent relancé) ; écran d'ouverture : reste clair en thème sombre (décision du 30.11).
 
+- **7. Angles de 11e « prêt pour le test »** (test 11 de la 11LS, 12.03 ; `agent/contenu`, NON fusionné) : niveaux = difficulté
+  (1, 2, 3 propriétés enchaînées), techniques mélangées (TECH angles 4, cercthales 3) ; 20 formes nouvelles modelées sur
+  l'évaluation Angles de 11e de l'enseignant (chaînes dans un cercle de centre O) et le MER (ES12–16, ES22, ES24) ;
+  « quelle propriété ? » (11ES2.06) ; figures construites à partir des valeurs (1'834 « ? » mesurés = réponse ; section
+  `questions#figs_angles11`) ; Jour J : 11ES2.01–06 avec FORMES (test complet 6 questions), contrôle `tests/ref_co.js` ;
+  sujet `RICH.ang11` au format de l'évaluation. Rapport `archive/contenu_angles11_30-11.md`, planche
+  `5min2maths-presentation/controle/angles_11e/index.html`. **À décider** : tangente (absente de la théorie 11LS) ;
+  réciproque « parallèles ? » ; pas encore de dossier d'exercices Angles (recaler quand il existera).
+- **8. Thalès de 11e « prêt pour le test »** (test 12 de la 11LS, 16.04 ; `agent/contenu`, NON fusionné) : modelé sur les
+  évaluations Thalès (1) et (2) de 11e de l'enseignant : « quelle égalité de rapports ? », papillons avec figure et lettres
+  variées, longueur totale (CG = CO + OG), « parallèles ? oui / non » (point au-delà du sommet, papillon), ombre d'une
+  personne, puits, triangles semblables (côté, aires k²) ; TECH thales 4, thalesrec 3 ; Jour J 11GM3.01–06 avec FORMES ;
+  sujet : « Deux longueurs », « Le papillon ». Bug : « compter » et « compter-decimaux » jamais servis (corrigé). Rapport
+  `archive/contenu_thales11_30-11.md`, planche `5min2maths-presentation/controle/thales_11e/index.html`. **À décider** :
+  triangles semblables dans Thalès (théorie 11LS) ; « parallèles ? » en choix suffit-il ; ombre au dixième.
+- **9. Systèmes de 11e « prêt pour le test »** (test 13 de la 11LS, 30.04 ; `agent/contenu`, NON fusionné) : modelé sur les
+  évaluations Systèmes de 11e de l'enseignant : « lequel de ces couples est solution ? » (11FA4.01 enfin rattachée), x isolé /
+  à isoler, « combien de solutions ? » (droites sécantes, parallèles, confondues), coefficients pour qu'un couple soit
+  solution ; problèmes : somme et différence, tirelire, commande inversée, argent donné ; TECH sys2 3, sysprob 3 ; sujet
+  propre à la 11e `RICH.sys11` (avant : celui de la 1re Collège). Rapport `archive/contenu_systemes11_30-11.md`, planche
+  `5min2maths-presentation/controle/systemes_11e/index.html`. **À décider** : résolution graphique en 11e ; problèmes de 1re
+  gardés (courant, concentration, trains).
+  Suivant dans l'ordre des tests : 10. Fonctions (tests 14–16, 14.05, 27.05, 18.06).
+
 ## File d'attente (30.11 et après)
 
 0. **[FAIT 30.11, voir plus haut] DÉCISION 29.11 soir — CO : référentiel cycle + prescriptions cantonales** (remplace le PER brut de src/ref_co.js
