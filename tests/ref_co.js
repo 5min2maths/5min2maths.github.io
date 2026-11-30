@@ -290,6 +290,31 @@
       out.push("Fonctions : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
       fresh(P(10)); ok(!TECH.tabval && !TECH.affine, "Fonctions 10e : pas de techniques de 11e");
     }
+    /* 30.11 (/contenu, « 11. Transformations de 11e prêt pour le test ») : (a) 11ES3.01 à 11ES3.04 rattachées à simil (chapitre 11),
+       avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes (11GM3.01 aussi : formes
+       d'agrandissement gardées en 11e) ; (c) chaque niveau de simil mélange au moins 3 techniques et 3 formes, toutes propres à la
+       11e (q.co = [11]) ; (d) toute forme servie a sa technique, toute forme de TECH est servie ; (e) la 1re Collège garde son tirage. */
+    {
+      fresh(P(11)); const q = REF_CO.q, A11 = ["11ES3.01", "11ES3.02", "11ES3.03", "11ES3.04"];
+      const ch11 = Engine.catalog(state.profile).filter((c) => c.current && c.theme === "CO.11C11").map((c) => c.id);
+      ok(ch11.includes("simil"), "Transformations 11e : simil au chapitre 11 (" + ch11.join(" ") + ")");
+      for (const code of A11) ok((q[code] || []).some((s) => s.split("@")[0] === "simil") && REF_CO.f[code], "Transformations 11e : " + code + " sans notion ou sans formes");
+      const rows = (jjRefRows(ch11) || []).concat(jjRefRows(["simil", "thales"]) || []), miss = [];
+      for (const code of A11.concat(["11GM3.01"])) { const r = rows.find((x) => x.cid === "ref:" + code); if (!r) { miss.push(code + " (ligne absente)"); continue; }
+        for (let k = 0; k < 4; k++) { const qq = jjBuild(r, [2, 3, 1]); if (!qq) { miss.push(code); break; } const F = (REF_CO.f[code] || {})[qq.id]; if (F && !F.includes(qq.ctx)) { miss.push(code + " (forme " + qq.ctx + ")"); break; } } }
+      ok(!miss.length, "Transformations 11e : compétences sans question au test complet : " + miss.join(", "));
+      const T = TECH.simil, used = new Set(); if (!T) ok(false, "Transformations 11e : simil sans TECH");
+      else { for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set(); let not11 = 0;
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, "simil", d, s); if (!(qq.co || []).includes(11)) not11++; const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used.add(qq.ctx); }
+          ok(!not11, "simil " + d + " : " + not11 + " questions hors formes de 11e");
+          ok(!lost.size, "simil " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(hit.size >= 3, "simil niveau " + d + " : " + hit.size + " techniques seulement");
+          ok(forms.size >= 3, "simil niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => !used.has(c)); ok(!never.length, "simil : formes de TECH jamais servies (" + never.join(", ") + ")"); }
+      out.push("Transformations : " + new Set(rows.filter((r) => /11ES3|11GM3\.01/.test(r.cid)).map((r) => r.cid)).size + " lignes du référentiel, simil " + used.size + " formes");
+      fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let c11 = 0; for (let s = 1; s <= 60; s++) { const qq = Engine.make(state, "simil", 1 + (s % 3), s); if ((qq.co || []).length === 1 && qq.co[0] === 11) c11++; }
+      ok(!c11, "Transformations 1re : " + c11 + " formes de 11e servies");
+    }
     /* Profils inchangés : Collège = REF_MATU (98 en 1re), MP = compétences par notion, France = REF_FR (53 en 3e). */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");

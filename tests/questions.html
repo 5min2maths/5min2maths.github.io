@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Questions : réponses finales acceptées, touche π, pièges (erreurs typiques), QCM de préparation, nombres et noms des figures.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11.
+     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11, figs_transfo11.
      Une seule section : questions.html#section=final -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -184,6 +184,46 @@ Lot.section("figs_angles11", { html: `<pre id="out">en cours</pre>` }, function 
     }
   } finally { GEO = G0; }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + " figure(s) infidèle(s)\n" + fails.slice(0, 20).join("\n") : "ok") + "\n" + n + " questions, " + checked + " « ? » mesurés sur la figure";
+});
+/* ======== figs_transfo11 (30.11, /contenu « prêt pour le test » 11e ch. 11 Transformations) ========
+   Figures d'homothéties FIDÈLES (simil, profil 11e, 300 tirages par niveau) : on relève les points dessinés (FIG.plot :
+   quadrillage ; GEO : points alignés, segments parallèles, projections, triangles) de la DERNIÈRE figure construite, et on
+   vérifie avec les données de contrôle q.hk : chaque image dessinée est l'image exacte (P' = O + k(P − O)), les longueurs
+   cotées sont à l'échelle, les coordonnées écrites dans l'énoncé sont celles du dessin, la réponse (un point) n'est jamais
+   dessinée ; et la réponse est cohérente avec q.hk (rapport, centre, image). */
+Lot.section("figs_transfo11", { html: `<pre id="out">en cours</pre>` }, function () {
+  const PL = [], GS0 = [], fails = []; let n = 0, figs = 0, nPairs = 0, nTxt = 0, nLen = 0, nAns = 0;
+  const F0 = FIG.plot, G0 = GEO;
+  FIG.plot = function (fns, pts) { PL.push((pts || []).map((p) => p.slice())); return F0.apply(this, arguments); };
+  GEO = function () { const g = G0(), pt = g.pt, mine = []; GS0.push(mine); g.pt = function (nm, x, y) { mine.push([nm, x, y]); return pt.apply(g, arguments); }; return g; };
+  const near = (a, b) => a && b && Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6;
+  const img = (O, k, A) => [O[0] + k * (A[0] - O[0]), O[1] + k * (A[1] - O[1])];
+  const num = (t) => { t = t.replace(/\{,\}/g, ".").trim(); const f = /^(-?)\\frac\{(\d+)\}\{(\d+)\}$/.exec(t); return f ? (f[1] ? -1 : 1) * f[2] / f[3] : +t; };
+  const keep = state;
+  try {
+    const st = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(st); st.placed = true; state = st;
+    for (const d of [1, 2, 3]) for (let s = 1; s <= 300; s++) {
+      PL.length = 0; GS0.length = 0; const q = Engine.make(st, "simil", d, s); n++; const hk = q.hk; if (!hk || !q.fig) continue; figs++;
+      const grid = Array.isArray(hk.O) || (!hk.O && !hk.sides) ? PL[PL.length - 1] : null, geo = !grid ? GS0[GS0.length - 1] : null;
+      const P = {}; (grid || geo || []).forEach((p) => { if (grid) { if (p[2]) P[p[2]] = [p[0], p[1]]; } else P[p[0]] = [p[1], p[2]]; });
+      if (!grid && !geo) { fails.push(q.code + " " + q.ctx + " : figure sans points relevés"); continue; }
+      const O = Array.isArray(hk.O) ? hk.O : hk.O ? P[hk.O] : null;
+      if (hk.O && !O) fails.push(q.code + " " + q.ctx + " : centre " + hk.O + " absent du dessin");
+      for (const [a, b] of hk.pairs || []) if (P[a] && P[b] && O) { nPairs++; if (!near(img(O, hk.k, P[a]), P[b])) fails.push(q.code + " " + q.ctx + " : " + b + " dessiné en (" + P[b] + "), image de " + a + " attendue en (" + img(O, hk.k, P[a]).map((v) => +v.toFixed(3)) + ")"); }
+      const L = (hk.len || []).concat(hk.sides || []).filter(([a, b]) => P[a] && P[b]).map(([a, b, v]) => v / Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]));
+      if (L.length > 1) { nLen++; if (L.some((r) => Math.abs(r / L[0] - 1) > 1e-6)) fails.push(q.code + " " + q.ctx + " : longueurs cotées pas à l'échelle (" + L.map((r) => r.toFixed(3)).join(" ") + ")"); }
+      for (const m of String(q.q).matchAll(/([A-Z]'*)\(([^;()]+?) \\,;\\, ([^;()]+?)\)/g)) { const nm = m[1], v = [num(m[2]), num(m[3])]; if (!P[nm] || !grid) continue; nTxt++; if (!near(P[nm], v)) fails.push(q.code + " " + q.ctx + " : " + nm + " écrit (" + v + "), dessiné (" + P[nm] + ")"); }
+      if (q.spec.kind === "pair" && grid && grid.some((p) => near(p, q.spec.values))) fails.push(q.code + " " + q.ctx + " : la réponse (" + q.spec.values + ") est dessinée");
+      /* réponse cohérente avec les données de contrôle */
+      const T = {}; for (const m of String(q.q).matchAll(/([A-Z]'*)\(([^;()]+?) \\,;\\, ([^;()]+?)\)/g)) T[m[1]] = [num(m[2]), num(m[3])];
+      if (q.ctx === "rapport-classe") { nAns++; const c = hk.k > 1 ? 1 : hk.k > 0 ? 2 : hk.k > -1 ? 3 : 4; if (q.spec.value !== c) fails.push(q.code + " rapport-classe : réponse " + q.spec.value + ", intervalle du dessin " + c); }
+      else if (/^rapport-/.test(q.ctx)) { nAns++; if (Math.abs(q.spec.value - hk.k) > 1e-6) fails.push(q.code + " " + q.ctx + " : réponse " + q.spec.value + ", rapport du dessin " + hk.k); }
+      if (/^centre-/.test(q.ctx)) { nAns++; if (!near(q.spec.values, O)) fails.push(q.code + " " + q.ctx + " : centre attendu " + O + ", réponse " + q.spec.values); }
+      if (/^image-(origine|centre)$/.test(q.ctx)) { nAns++; if (!near(q.spec.values, img(O, hk.k, P.A || T.A))) fails.push(q.code + " " + q.ctx + " : image attendue " + img(O, hk.k, P.A || T.A)); }
+      if (q.ctx === "image-antecedent") { nAns++; if (!near(img(O, hk.k, q.spec.values), P["A'"])) fails.push(q.code + " image-antecedent : l'image de la réponse n'est pas A'"); }
+    }
+  } catch (e) { fails.push("EXC " + e.message + " " + e.stack); } finally { FIG.plot = F0; GEO = G0; state = keep; }
+  document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + " figure(s) infidèle(s)\n" + fails.slice(0, 20).join("\n") : "ok") + "\n" + n + " questions, " + figs + " figures contrôlées : " + nPairs + " images, " + nTxt + " coordonnées écrites, " + nLen + " figures cotées, " + nAns + " réponses";
 });
 Lot.lance();
 </script>

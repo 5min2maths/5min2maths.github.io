@@ -315,6 +315,7 @@
   REC[2].push(paraChoix(false, true, true), paraChoix(true, true, false));
 
   globalThis.TH11 = { thf, NAMES }; /* 30.11 : figures reprises par le sujet de préparation (riche_11c.js) */
+  globalThis.SIM11 = SIM; /* 30.11 (11. Transformations de 11e) : formes d'agrandissement reprises par les niveaux de 11e (riche_11c.js, TRF11) */
   const ALL = { thales: TH, thalesrec: REC, simil: SIM };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);

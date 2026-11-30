@@ -238,3 +238,12 @@
     VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
   }
 })();
+/* 30.11 (/contenu, 11. Transformations de 11e « prêt pour le test ») : simil, même mécanisme (f.co = [11], f.only) ; formes dans
+   src/riche_11c.js (TRF11, paquet 11s). La 1re Collège (reprise) garde son tirage. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const lv of [1, 2, 3]) {
+    const f = () => (typeof TRF11 === "function" ? TRF11(lv) : null); f.co = [11]; f.only = true;
+    VARX.simil = VARX.simil || {}; VARX.simil[lv] = (VARX.simil[lv] || []).concat([f]);
+  }
+})();

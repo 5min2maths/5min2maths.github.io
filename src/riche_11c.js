@@ -268,40 +268,72 @@
   ];
 
   // ===================== 11. Transformations (homothéties, similitudes) =====================
+  /* 30.11 (« prêt pour le test ») : pas d'évaluation de 11e de l'enseignant sur ce chapitre ; exercices au format de ses évaluations
+     (énoncé, figure, sous-questions a), b), c) notées) modelés sur les MER 11e (ES83 homothéties sur quadrillage, ES85 « Le K »,
+     ES87 centre et rapport, ES99 composition), sur le polycopié de transformations 11e d'un collègue (similitude = homothétie puis
+     isométrie ; quatre homothéties de même centre) et sur le contrôle « homothéties et Thalès » rangé avec la théorie de Thalès
+     (segments parallèles, centres O et I, signe du rapport). Avant : maquette, photo, bouteille, une homothétie, rapport des aires. */
+  const kTs = (v) => { for (const d of [1, 2, 10]) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return N(v); for (let d = 3; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "-" : "") + "\\frac{" + Math.abs(Math.round(v * d)) + "}{" + d + "}"; return N(v); };
+  const pt = (n, p) => M(n + "(" + p.map(N).join(" \\,;\\, ") + ")");
+  const im = (k, p) => p.map((v) => r6(k * v));
   const EXS = [
-    () => { const e = pk([20, 25, 50]), l = pk([12, 16, 18]);
-      return X({ id: "simil", lv: 1, titre: "La maquette",
-        q: "Une maquette de bateau est à l'échelle " + M("1\\,:\\," + e) + ". Elle mesure " + Q(l, "cm") + " de long.",
-        parts: [{ label: "Quelle est la longueur réelle du bateau (en m) ?", pts: 1 }, { label: "La voile de la maquette a une aire de " + Q(30, "cm^2") + ". Quelle est l'aire réelle (en m²) ?", pts: 2 }],
-        sol: ul([M(l + " \\cdot " + e + " = " + l * e) + " cm, soit " + M(N(l * e / 100)) + " m.", "Aires × " + M(e + "^2 = " + e * e) + " : " + M("30 \\cdot " + e * e + " = " + N(30 * e * e)) + " cm² = " + M(N(30 * e * e / 10000)) + " m²."]) }); },
-    () => { const k = pk([1.5, 2, 2.5]), a = pk([4, 6, 8]), b = pk([3, 5]);
-      return X({ id: "simil", lv: 1, titre: "Agrandir une photo",
-        q: "Une photo de " + Q(a, "cm") + " sur " + Q(b, "cm") + " est agrandie dans le rapport " + M(N(k)) + ".",
-        parts: [{ label: "Calcule les nouvelles dimensions.", pts: 1 }, { label: "Par combien son périmètre est-il multiplié ? Et son aire ?", pts: 2 }],
-        sol: ul([M(N(a * k)) + " cm sur " + M(N(b * k)) + " cm.", "Périmètre × " + M(N(k)) + " ; aire × " + M(N(k) + "^2 = " + N(k * k)) + "."]) }); },
+    () => { const T = pk([[[2, 2], [4, -2], [-2, 4]], [[2, 4], [4, 0], [-2, 2]], [[-4, 2], [2, 4], [0, -2]], [[4, 2], [-2, 4], [2, -2]]]), k1 = pk([2, -2]), k2 = pk([-0.5, 0.5].filter((x) => x * k1 < 0 || R.rand() < 0.3));
+      const I1 = T.map((p) => im(k1, p)), I2 = T.map((p) => im(k2, p)), nm = ["A", "B", "C"];
+      return X({ id: "simil", lv: 2, titre: "Homothéties sur quadrillage", fig: FIG.plot([], [[0, 0, "O"]].concat(T.map((p, i) => [p[0], p[1], nm[i]])), { numbers: true, xr: [-9, 9], yr: [-9, 9], step: 2, maxH: 300, polys: [T] }),
+        q: "Le triangle " + M("ABC") + " a pour sommets " + T.map((p, i) => pt(nm[i], p)).join(", ") + " ; " + pt("O", [0, 0]) + " est l'origine.",
+        parts: [{ label: "Construis l'image " + M("A_1B_1C_1") + " de " + M("ABC") + " par " + M("H(O \\,;\\, " + kTs(k1) + ")") + " et donne les coordonnées de ses sommets.", pts: 2 }, { label: "Construis l'image " + M("A_2B_2C_2") + " de " + M("ABC") + " par " + M("H(O \\,;\\, " + kTs(k2) + ")") + " et donne les coordonnées de ses sommets.", pts: 2 },
+          { label: "Par combien l'aire de " + M("ABC") + " est-elle multipliée dans chaque cas ?", pts: 1 }, { label: "Quelle homothétie envoie " + M("A_1B_1C_1") + " sur " + M("A_2B_2C_2") + " ? Donne son centre et son rapport.", pts: 1 }],
+        sol: ul([I1.map((p, i) => pt(nm[i] + "_1", p)).join(", ") + " (coordonnées × " + M(kTs(k1)) + ").", I2.map((p, i) => pt(nm[i] + "_2", p)).join(", ") + " (coordonnées × " + M(kTs(k2)) + ").", "× " + M(kTs(k1 * k1)) + " et × " + M(kTs(k2 * k2)) + " (aires × " + M("k^2") + ").", M("H(O \\,;\\, " + kTs(k2 / k1) + ")") + " : " + M(kTs(k2) + " \\div " + (k1 < 0 ? "(" + kTs(k1) + ")" : kTs(k1)) + " = " + kTs(k2 / k1)) + "."]) }); },
+    () => { const a = pk([2, 3, 4]), k = pk([1.5, 2, 2.5, 3]), c = r6(a * k), x = pk([2, 3, 4]);
+      const A = [0, 0], B = [a, 0], O = [a * 0.35, a * 0.8], C = [O[0] + k * (A[0] - O[0]), O[1] + k * (A[1] - O[1])], D = [O[0] + k * (B[0] - O[0]), O[1] + k * (B[1] - O[1])];
+      const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D).add(O).seg("A", "B", { w: 2.4 }).seg("C", "D", { w: 2.4 }).side("A", "B", a + " cm").side("C", "D", N(c) + " cm").seg(O, "C", { dash: true }).seg(O, "D", { dash: true }).seg("A", "D", { dash: true }).seg("B", "C", { dash: true });
+      return X({ id: "simil", lv: 3, titre: "Centres et rapports", fig: g.svg("segments parallèles", 300, 200),
+        q: "Sur la figure, les segments " + M("[AB]") + " et " + M("[CD]") + " sont parallèles ; " + M("AB = " + a) + " cm et " + M("CD = " + N(c)) + " cm.",
+        parts: [{ label: "On appelle " + M("O") + " le centre de l'homothétie qui envoie " + M("A") + " sur " + M("C") + " et " + M("B") + " sur " + M("D") + ". Où est " + M("O") + " ? Donne, en justifiant, le rapport de cette homothétie.", pts: 2 },
+          { label: "On appelle " + M("I") + " le centre de l'homothétie qui envoie " + M("A") + " sur " + M("D") + " et " + M("B") + " sur " + M("C") + ". Où est " + M("I") + " ? Donne, en justifiant, son rapport.", pts: 2 },
+          { label: "On mesure " + M("OA = " + x) + " cm. Calcule " + M("OC") + " et " + M("AC") + ".", pts: 2 }],
+        sol: ul([M("O") + " est l'intersection de " + M("(AC)") + " et " + M("(BD)") + ". " + M("C \\in [OA)") + " : rapport positif ; " + M("\\frac{CD}{AB} = \\frac{" + N(c) + "}{" + a + "} = " + N(k)) + " : " + M("k = " + N(k)) + ".", M("I") + " est l'intersection de " + M("(AD)") + " et " + M("(BC)") + ". " + M("D \\notin [IA)") + " (" + M("I") + " est entre " + M("A") + " et " + M("D") + ") : rapport négatif, " + M("k = -" + N(k)) + ".", M("OC = " + N(k) + " \\cdot " + x + " = " + N(k * x)) + " cm ; " + M("AC = OC - OA = " + N(r6(k * x - x))) + " cm."]) }); },
+    () => { const d = pk([4, 6]), L = d === 4 ? [[10, 1], [2, -1], [3, 1], [6, -1]] : [[15, 1], [3, -1], [4, 1], [9, -1]], ks = L.map(([D, sg]) => r6(sg * D / d));
+      return X({ id: "simil", lv: 1, titre: "Le signe et la taille du rapport",
+        q: "Une homothétie de centre " + M("O") + " envoie le point " + M("A") + " sur " + M("A'") + ", avec " + M("OA = " + d) + " cm. Dans chaque cas, donne le rapport " + M("k") + ", puis dis s'il est plus grand que 1, entre 0 et 1, entre −1 et 0 ou plus petit que −1.",
+        parts: L.map(([D, sg]) => ({ label: M("OA' = " + D) + " cm, " + M("A'") + (sg > 0 ? " sur la demi-droite " + M("[OA)") : " de l'autre côté de " + M("O")) + ".", pts: 1 })),
+        sol: ul(ks.map((k) => M("k = " + kTs(k)) + " : " + (k > 1 ? "plus grand que 1 (agrandissement)." : k > 0 ? "entre 0 et 1 (réduction)." : k > -1 ? "entre −1 et 0 (réduction, de l'autre côté de O)." : "plus petit que −1 (agrandissement, de l'autre côté de O)."))) }); },
+    () => { const A = pk([[1, 2], [2, 1], [-1, 2]]), B = [A[0] + 2, A[1]], C = [A[0], A[1] + pk([1, 2])], k = pk([-2, 2, 3, -3]), ax = pk(["Ox", "Oy"]);
+      const S = (p) => (ax === "Ox" ? [p[0], -p[1]] : [-p[0], p[1]]), T1 = [A, B, C].map((p) => im(k, p)), T2 = T1.map(S), ar = (2 * Math.abs(C[1] - A[1])) / 2, nm = ["A", "B", "C"];
+      return X({ id: "simil", lv: 3, titre: "Une similitude",
+        fig: FIG.plot([], [[0, 0, "O"]].concat([A, B, C].map((p, i) => [p[0], p[1], nm[i]])), { numbers: true, xr: [-8, 8], yr: [-8, 8], step: 2, maxH: 300, polys: [[A, B, C]] }),
+        q: "La similitude " + M("s") + " est formée de l'homothétie " + M("H(O \\,;\\, " + k + ")") + " (" + M("O") + " : l'origine), suivie de la symétrie d'axe " + M(ax) + ". On l'applique au triangle rectangle " + M("ABC") + " : " + [A, B, C].map((p, i) => pt(nm[i], p)).join(", ") + ".",
+        parts: [{ label: "Donne les coordonnées de " + M("A'") + ", " + M("B'") + ", " + M("C'") + ", images par l'homothétie.", pts: 2 }, { label: "Donne les coordonnées de " + M("A''") + ", " + M("B''") + ", " + M("C''") + ", images de " + M("A'B'C'") + " par la symétrie.", pts: 2 },
+          { label: "Les triangles " + M("ABC") + " et " + M("A''B''C''") + " sont-ils semblables ? Si oui, avec quel rapport des longueurs ?", pts: 1 }, { label: "Calcule l'aire de " + M("ABC") + ", puis celle de " + M("A''B''C''") + ".", pts: 2 }],
+        sol: ul([T1.map((p, i) => pt(nm[i] + "'", p)).join(", ") + ".", T2.map((p, i) => pt(nm[i] + "''", p)).join(", ") + ".", "Oui : une similitude donne une figure semblable ; longueurs × " + M(Math.abs(k)) + ".", "Aire de " + M("ABC") + " : " + M("\\frac{2 \\cdot " + Math.abs(C[1] - A[1]) + "}{2} = " + ar) + " ; aire de " + M("A''B''C''") + " : " + M(ar + " \\cdot " + k * k + " = " + ar * k * k) + " (aires × " + M("k^2") + ")."]) }); },
+    () => { let ks; for (let t = 0; t < 60; t++) { ks = [pk([4, 2, 3]), pk([1.2, 1.5, 0.5]), pk([-3, -2]), pk([5, 2, -0.5])]; const p = r6(ks.reduce((a, b) => a * b, 1)); if (Math.abs(p) <= 200 && Number.isInteger(r6(p * 10))) break; }
+      const p = r6(ks.reduce((a, b) => a * b, 1)), sm = r6(ks.reduce((a, b) => a + b, 0)), L0 = pk([2, 3, 0.5]);
+      return X({ id: "simil", lv: 2, titre: "Quatre homothéties",
+        q: "On applique à une figure, à la suite, quatre homothéties de même centre " + M("O") + ", de rapports " + ks.slice(0, 3).map((x) => M(N(x))).join(" ; ") + " et " + M(N(ks[3])) + ".",
+        parts: [{ label: "Par quelle seule transformation peut-on remplacer ces quatre homothéties ? Précise.", pts: 2 }, { label: who() + " additionne les rapports et trouve " + M(N(sm)) + ". Explique son erreur.", pts: 1 }, { label: "Un segment de la figure mesure " + M(N(L0)) + " cm. Combien mesure son image finale ?", pts: 1 }, { label: "Par combien l'aire de la figure est-elle multipliée ?", pts: 1 }],
+        sol: ul([M("H(O \\,;\\, " + N(p) + ")") + " : les rapports se multiplient, " + M(ks.map((x) => (x < 0 ? "(" + N(x) + ")" : N(x))).join(" \\cdot ") + " = " + N(p)) + ".", "Chaque homothétie multiplie les distances au centre : les rapports se multiplient, ils ne s'additionnent pas.", M(N(Math.abs(p)) + " \\cdot " + N(L0) + " = " + N(r6(Math.abs(p) * L0))) + " cm (longueurs × " + M("|k|") + ").", "× " + M(N(r6(p * p))) + " (aires × " + M("k^2") + ")."]) }); },
+    () => { const [h, d, k] = pk([[3.6, 10, 50], [2.4, 8, 50], [3, 10, 60]]), Hh = r6(h * k), D = d * k;
+      return X({ id: "simil", lv: 3, titre: "Le projecteur",
+        q: "La lampe " + M("L") + " d'un projecteur éclaire une diapositive de " + Q(h, "cm") + " de haut placée à " + Q(d, "cm") + " de la lampe. L'écran est parallèle à la diapositive ; l'image projetée mesure " + Q(Hh / 100, "m") + " de haut.",
+        parts: [{ label: "Explique pourquoi on peut parler d'une homothétie. Quel est son centre ? Son rapport est-il positif ou négatif ?", pts: 1 }, { label: "Calcule le rapport de cette homothétie.", pts: 1 }, { label: "À quelle distance de la lampe se trouve l'écran (en m) ?", pts: 1 }, { label: "On recule l'écran de " + Q(1, "m") + ". Quelle est alors la hauteur de l'image (en m) ?", pts: 2 }],
+        sol: ul(["Les rayons partent tous de la lampe : centre " + M("L") + " ; l'image n'est pas renversée et elle est du même côté de " + M("L") + " : rapport positif.", M("k = \\frac{" + N(Hh) + "}{" + N(h) + "} = " + k) + ".", M(d + " \\cdot " + k + " = " + D) + " cm, soit " + M(N(D / 100)) + " m.", "Nouveau rapport " + M("\\frac{" + (D + 100) + "}{" + d + "} = " + N(r6((D + 100) / d))) + " : " + M(N(h) + " \\cdot " + N(r6((D + 100) / d)) + " = " + N(r6(h * (D + 100) / d))) + " cm ≈ " + M(N(Math.round(h * (D + 100) / d) / 100)) + " m."]) }); },
     () => { const k = pk([2, 3]), V = pk([250, 330, 500]);
       return X({ id: "simil", lv: 2, titre: "Le grand modèle de bouteille",
         q: "Une publicité montre une bouteille géante, agrandissement de rapport " + M(k) + " d'une bouteille de " + Q(V, "mL") + ".",
         parts: [{ label: "Par combien les longueurs sont-elles multipliées ? Les volumes ?", pts: 1 }, { label: "Quel serait le volume de la bouteille géante (en L) ?", pts: 2 }, { label: who() + " pense que la géante contient " + k + " fois plus. Explique son erreur.", pts: 1 }],
         sol: ul(["Longueurs × " + M(k) + " ; volumes × " + M(k + "^3 = " + k ** 3) + ".", M(V + " \\cdot " + k ** 3 + " = " + V * k ** 3) + " mL = " + M(N(V * k ** 3 / 1000)) + " L.", "Les trois dimensions sont multipliées par " + k + " : le volume l'est par " + k ** 3 + "."]) }); },
-    () => { const oa = pk([2, 3, 4]), k = pk([2, 3]), ab = pk([3, 5]);
-      return X({ id: "simil", lv: 2, titre: "L'homothétie",
-        q: "L'homothétie de centre " + M("O") + " et de rapport " + M(k) + " transforme " + M("A") + " en " + M("A'") + " et " + M("B") + " en " + M("B'") + ". On a " + M("OA = " + oa) + " cm et " + M("AB = " + ab) + " cm.",
-        parts: [{ label: "Calcule " + M("OA'") + " et " + M("AA'") + ".", pts: 2 }, { label: "Calcule " + M("A'B'") + ". Que peut-on dire des droites " + M("(AB)") + " et " + M("(A'B')") + " ?", pts: 2 }],
-        sol: ul([M("OA' = " + k * oa) + " cm ; " + M("AA' = " + (k - 1) * oa) + " cm.", M("A'B' = " + k * ab) + " cm ; elles sont parallèles (une homothétie conserve les directions)."]) }); },
-    () => { const k = pk([3, 4]), A = pk([6, 8]);
-      return X({ id: "simil", lv: 3, titre: "Retrouver le rapport",
-        q: "Deux triangles semblables ont des aires de " + Q(A, "cm^2") + " et " + Q(A * k * k, "cm^2") + ". Le petit a un périmètre de " + Q(12, "cm") + ".",
-        parts: [{ label: "Quel est le rapport des aires ? Déduis-en le rapport des longueurs.", pts: 2 }, { label: "Calcule le périmètre du grand triangle.", pts: 1 }],
-        sol: ul(["Aires × " + M(k * k) + ", donc longueurs × " + M("\\sqrt{" + k * k + "} = " + k) + ".", M("12 \\cdot " + k + " = " + 12 * k) + " cm."]) }); },
   ];
   const RAISONS = [
-    () => X({ id: "simil", lv: 1, titre: "Trouve l'erreur", q: who() + " double le côté d'un carré de 5 cm et dit : « l'aire double aussi, elle passe de 25 à 50 cm² ».",
-      parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Donne la nouvelle aire.", pts: 1 }],
-      sol: ul(["Longueurs × 2, donc aire × 2² = 4.", M("10^2 = 100") + " cm²."]) }),
+    () => { const k = pk([-3, -2, -1.5]), L = pk([4, 6, 8]); return X({ id: "simil", lv: 1, titre: "Trouve l'erreur", q: "Par l'homothétie de rapport " + M(N(k)) + ", le segment " + M("[AB]") + " de " + Q(L, "cm") + " a pour image " + M("[A'B']") + ". " + who() + " écrit : « " + M("A'B' = " + N(k) + " \\cdot " + L + " = " + N(k * L)) + " cm ».",
+      parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Donne la bonne longueur.", pts: 1 }],
+      sol: ul(["Une longueur n'est jamais négative : on multiplie par " + M("|k| = " + N(-k)) + ". Le signe du rapport indique seulement que " + M("A'") + " est de l'autre côté du centre.", M(N(-k) + " \\cdot " + L + " = " + N(-k * L)) + " cm."]) }); },
     () => X({ id: "simil", lv: 2, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.",
-      parts: [{ label: "« Une homothétie de rapport 0,5 réduit les longueurs de moitié. »", pts: 1 }, { label: "« Deux rectangles sont toujours semblables. »", pts: 1 }],
-      sol: ul(["<b>Vrai</b>.", "<b>Faux</b> : 2 × 1 et 3 × 1 n'ont pas les mêmes proportions."]) }),
+      parts: [{ label: "« Une homothétie de rapport −1 est une symétrie centrale. »", pts: 1 }, { label: "« Une homothétie conserve les longueurs. »", pts: 1 }, { label: "« L'image d'une droite par une homothétie est une droite parallèle. »", pts: 1 }, { label: "« Deux rectangles sont toujours semblables. »", pts: 1 }],
+      sol: ul(["<b>Vrai</b> : " + M("OA' = OA") + " et " + M("A'") + " de l'autre côté de " + M("O") + ".", "<b>Faux</b> : elle les multiplie par " + M("|k|") + " (sauf si " + M("k = 1") + " ou " + M("k = -1") + ").", "<b>Vrai</b> : une homothétie conserve les directions.", "<b>Faux</b> : 2 × 1 et 3 × 1 n'ont pas les mêmes proportions."]) }),
+    () => { const [a, b] = pk([[2, -3], [-2, 3], [3, -0.5], [-2, -2]]), w1 = who(); let w2 = who(); if (w2 === w1) w2 = "son voisin";
+      return X({ id: "simil", lv: 2, titre: "Qui a raison ?", q: "On applique l'homothétie " + M("H(O \\,;\\, " + N(a) + ")") + ", puis " + M("H(O \\,;\\, " + N(b) + ")") + ". " + w1 + " dit : « c'est l'homothétie de rapport " + M(N(a + b)) + " ». " + w2 + " dit : « c'est l'homothétie de rapport " + M(N(a * b)) + " ».",
+        parts: [{ label: "Qui a raison ? Justifie avec un point " + M("A") + " tel que " + M("OA = 2") + " cm.", pts: 2 }],
+        sol: ul([w2 + " : " + M("OA' = " + N(Math.abs(a)) + " \\cdot 2 = " + N(Math.abs(a) * 2)) + " cm, puis " + M("OA'' = " + N(Math.abs(b)) + " \\cdot " + N(Math.abs(a) * 2) + " = " + N(Math.abs(a * b) * 2)) + " cm ; " + (a * b > 0 ? M("A''") + " est du même côté que " + M("A") : M("A''") + " est de l'autre côté de " + M("O")) + " : rapport " + M(N(a * b)) + ". Les rapports se multiplient."]) }); },
   ];
 
   // ===================== 12. Probabilités =====================
@@ -432,7 +464,7 @@
   RICH.ang11 = { ids: ["angles", "cercthales"], label: "Angles", ex: EXA, raison: RAISONA, minutes: 45 };
   RICH.thal11 = { ids: ["thales", "thalesrec"], label: "Théorème de Thalès", ex: EXT, raison: RAISONT, minutes: 45 };
   RICH.fct11 = { ids: ["repere", "tabval", "affine", "fctlec"], label: "Fonctions", ex: EXF, raison: RAISONF, minutes: 45, minA: 2, grades: [11] }; /* 25.11 : automatismes au niveau 2 (audit de niveau 11e) ; 30.11 : format des évaluations de 11e, fctlec, 11e seulement */
-  RICH.simil11 = { ids: ["simil"], label: "Homothéties et similitudes", ex: EXS, raison: RAISONS, minutes: 45 };
+  RICH.simil11 = { ids: ["simil"], label: "Homothéties et similitudes", ex: EXS, raison: RAISONS, minutes: 45, grades: [11] }; /* 30.11 : propre à la 11e */
   RICH.proba11 = { ids: ["denombr", "proba"], label: "Probabilités", ex: EXP, raison: RAISONP2, minutes: 45 };
 })();
 
@@ -1281,4 +1313,303 @@ function screenEvacomResult() {
         exemple: ["Droite : linéaire si elle passe par l'origine, affine sinon, constante si horizontale ; parabole : quadratique.", "\\(-x + 2 = \\frac{1}{2}x - 2\\) : lu vers \\(2{,}7\\) ; par le calcul \\(x = \\frac{8}{3}\\)."],
         piege: "La solution de \\(f(x) = g(x)\\) est une abscisse, pas la hauteur du point commun." } },
   });
+})();
+
+/* ===================== 30.11 : 11. Transformations de 11e (simil : homothéties, similitudes) =====================
+   Référentiel cycle 11ES3.01–04 (centre et rapport d'une homothétie ; image par une homothétie ; décrire et identifier une
+   similitude ; image par une similitude). Pas d'évaluation de 11e de l'enseignant sur ce chapitre (« si le temps » au plan) :
+   étalons = MER 11e (ES81 « Tomber à la renverse », ES83 « Homothétique », ES84–85 signe et taille du rapport, ES86
+   antécédent, ES87 centre et rapport, ES95–98, ES99 composition), polycopié de transformations 11e d'un collègue
+   (similitude = homothétie suivie d'une isométrie ; quatre homothéties de même centre), contrôle « homothéties et Thalès »
+   rangé avec la théorie de Thalès de 11e (centre à l'intersection de (AC) et (BD), signe du rapport, CD ÷ AB).
+   Même mécanisme que Fonctions : une entrée VARX par niveau (posée dans src/ch11_fct.js, paquet 11), f.co = [11], f.only ;
+   la 1re Collège garde son tirage (simil y est une reprise). Niveaux = difficulté (1 : une technique ; 2 : enchaînement ;
+   3 : niveau d'une évaluation), chaque niveau mélange les techniques (TECH). Quelques formes d'agrandissement (k, k², k³)
+   de src/ch11_thales.js (SIM11) restent servies, avec leur étiquette (Jour J de Thalès : 11GM3.01).
+   Figures construites à partir des valeurs (quadrillage : FIG.plot ; points alignés et configurations : GEO) ; q.hk = données
+   de contrôle (centre, rapport, couples point → image, longueurs) lues par tests/questions.html#section=figs_transfo11 :
+   chaque image dessinée est l'image exacte, les coordonnées de l'énoncé sont celles de la figure, la réponse n'est jamais dessinée. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const nz = (a, b) => { let v; do v = R.int(a, b); while (v === 0); return v; };
+  const sh = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const den = (v) => { for (let d = 1; d <= 400; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-7) return d; return 0; };
+  const DEC = [1, 2, 5, 10, 20, 25, 50, 100];
+  const dT = (v) => { let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
+  /* rapport : décimal pour les demis et dixièmes (1,5 ; −0,5), fraction sinon (2/3, −3/4), comme les MER */
+  const kT = (v) => { const d = den(v); if (DEC.includes(d) || !d) return dT(v); const n = Math.round(v * d); return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; };
+  const kS = (v) => { const d = den(v); return DEC.includes(d) || !d ? String(r6(v)).replace(".", ",") : Math.round(v * d) + "/" + d; }; /* en texte simple */
+  const fS = (v) => { const d = den(v); return d === 1 ? String(Math.round(v)) : DEC.includes(d) ? String(r6(v)) : Math.round(v * d) + "/" + d; };
+  const pK = (v) => (v < 0 ? "(" + kT(v) + ")" : kT(v));
+  const XY = (n, p) => M(n + "(" + p.map(dT).join(" \\,;\\, ") + ")");
+  const pr = (p) => M("(" + p.map(dT).join(" \\,;\\, ") + ")");
+  const H = (O, k) => M("H(" + O + " \\,;\\, " + kT(k) + ")");
+  const who = () => pk(["Léa", "Noé", "Inès", "Yanis", "Mia", "Sam", "Lina", "Maël", "Zoé"]);
+  const TR = (v, m) => ({ v, m }), TP = (vals, m) => ({ spec: { kind: "pair", values: vals.map(r6) }, m });
+  const GP = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals.map(r6) }, sol });
+  const img = (O, k, A) => [r6(O[0] + k * (A[0] - O[0])), r6(O[1] + k * (A[1] - O[1]))];
+  const isInt = (p) => p.every((v) => Number.isInteger(r6(v)));
+  const inBox = (ps, m = 8) => ps.every((p) => Math.abs(p[0]) <= m && Math.abs(p[1]) <= m);
+  const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+  const base = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, co: [11] }; for (const f of ["fig", "canon", "shownOk", "hk"]) if (o[f] !== undefined) x[f] = o[f]; return x; };
+  const vis = (x) => (x && typeof answerShown === "function" && (answerShown(x) || trivialQ(x, 0)) ? null : x);
+  const Qv = (q, v, sol, o = {}) => vis(QvR(q, v, sol, o));
+  const QvR = (q, v, sol, o = {}) => { const seen = new Set(), V = DEC.includes(den(r6(v))) ? r6(v) : v;
+    return (Object.assign(base(q, { kind: "value", value: V }, sol, Object.assign({ canon: DEC.includes(den(V)) ? undefined : fS(V) }, o)), { traps: (o.traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - V) > 1e-7 && !seen.has(r6(t.v)) && seen.add(r6(t.v))) })); };
+  const Qp = (q, vals, sol, o = {}) => { const k = (V) => V.map((v) => r6(v)).join(";"), seen = new Set([k(vals)]);
+    return Object.assign(base(q, { kind: "pair", values: vals.map(r6) }, sol, Object.assign({ canon: vals.map(fS).join(" ; ") }, o)), { traps: (o.traps || []).filter((t) => t.spec.values.every(isFinite) && !seen.has(k(t.spec.values)) && seen.add(k(t.spec.values))) }); };
+  const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
+    return Object.assign(QvR(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
+      { ctx: o.ctx, fig: o.fig, hk: o.hk, shownOk: true, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
+
+  // ---------- figures (construites à partir des valeurs) ----------
+  /* quadrillage : pts = [[x, y, nom]] ; voir = points non dessinés à garder dans le cadre (place pour construire) */
+  const grille = (pts, o = {}) => { const all = pts.concat(o.voir || []), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    const xr = [Math.min(-1, ...xs) - 1, Math.max(1, ...xs) + 1], yr = [Math.min(-1, ...ys) - 1, Math.max(1, ...ys) + 1];
+    return FIG.plot([], pts, Object.assign({ numbers: true, xr, yr, step: 1, maxH: 330 }, o)); };
+  /* points alignés sur une droite (abscisses) ; dims = [[xa, xb, texte, étage]] : cotes au-dessus de la droite */
+  const ligne = (P, dims) => { const xs = P.map((p) => p[1]), lo = Math.min(...xs), hi = Math.max(...xs), span = hi - lo || 1, h = span * 0.1, g = GEO();
+    g.seg([lo - span * 0.08, 0], [hi + span * 0.08, 0]);
+    P.forEach(([n, x]) => { g.pt(n, x, 0, false); g.dot([x, 0]); g.text([x, 0], n, 0, 19); });
+    dims.forEach(([a, b, s, e]) => { const y = h * e; g.seg([a, y], [b, y]); g.seg([a, y - h * 0.3], [a, y + h * 0.3]); g.seg([b, y - h * 0.3], [b, y + h * 0.3]); g.text([(a + b) / 2, y], s, 0, -5); g.add([a, y + h * 0.9]); });
+    g.add([lo, -h * 1.1]);
+    return g.svg("points alignés", 300, 150); };
+
+  // ===================== T1 : rapport d'une homothétie (valeur et signe) =====================
+  const KD = [2, 3, 1.5, 2.5, 0.5, -2, -3, -1.5, -0.5, 2 / 3, -3 / 4, 4 / 3, -2 / 3, 3 / 4, -2.5];
+  const rapportDist = () => { const k = pk(KD), m = den(k), d = m === 1 ? R.int(2, 7) : m * R.int(1, m === 2 ? 4 : 2), D = r6(Math.abs(k) * d), same = k > 0;
+    const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], same ? [[0, d, d + " cm", 1], [0, k * d, dT(D) + " cm", k > 1 ? 2 : 2]] : [[0, d, d + " cm", 1], [k * d, 0, dT(D) + " cm", 1]]);
+    return Qv("Les points " + M("O") + ", " + M("A") + " et " + M("A'") + " sont alignés, " + M("A'") + (same ? " du même côté de " + M("O") + " que " + M("A") : " de l'autre côté de " + M("O") + " que " + M("A")) + " ; " + M("OA = " + d) + " cm et " + M("OA' = " + dT(D)) + " cm. Quel est le rapport de l'homothétie de centre " + M("O") + " qui envoie " + M("A") + " sur " + M("A'") + " ?", k,
+      M("\\frac{OA'}{OA} = \\frac{" + dT(D) + "}{" + d + "} = " + kT(Math.abs(k))) + (same ? " ; " + M("A'") + " est du même côté de " + M("O") + " que " + M("A") + " : rapport positif, " + M("k = " + kT(k)) + "." : " ; " + M("O") + " est entre " + M("A") + " et " + M("A'") + " : rapport négatif, " + M("k = " + kT(k)) + "."),
+      { ctx: "rapport-dist", fig, hk: { O: "O", k, pairs: [["A", "A'"]], len: [["O", "A", d], ["O", "A'", D]] },
+        guide: [GS("Quotient " + M("OA' \\div OA") + " ?", Math.abs(k), M(kT(Math.abs(k))) + "."), GS("Signe : " + (same ? "même côté, rapport positif" : "côtés opposés, rapport négatif") + ". Rapport " + M("k") + " ?", k, M(kT(k)) + ".")],
+        traps: [TR(r6(1 / k), "Le rapport, c'est OA' ÷ OA (image ÷ point de départ), pas l'inverse."), TR(-k, same ? "A' est du même côté de O que A : le rapport est positif." : "O est entre A et A' : le rapport est négatif."), TR(r6(D - d), "C'est une différence de longueurs ; le rapport est un quotient.")] }); };
+  const rapportClasse = () => { const k = pk([3, 2.5, 2, 0.5, 1 / 3, 0.4, -0.5, -1 / 3, -0.4, -2, -2.5, -3]), d = 3, c = k > 1 ? 0 : k > 0 ? 1 : k > -1 ? 2 : 3;
+    const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], []);
+    const why = ["A' est sur la demi-droite [OA), plus loin de O que A.", "A' est sur la demi-droite [OA), entre O et A.", "A' est de l'autre côté de O, plus près de O que A.", "A' est de l'autre côté de O, plus loin de O que A."];
+    return choose("Sur la figure (à l'échelle), " + M("A'") + " est l'image de " + M("A") + " par une homothétie de centre " + M("O") + " et de rapport " + M("k") + ". Que peut-on dire de " + M("k") + " ?",
+      [[M("k > 1"), c === 0, why[c]], [M("0 < k < 1"), c === 1, why[c]], [M("-1 < k < 0"), c === 2, why[c]], [M("k < -1"), c === 3, why[c]]],
+      why[c].replace("A'", M("A'")).replace(/\bO\b/g, M("O")) + " (Ici " + M("k = " + kT(k)) + ".)",
+      { ctx: "rapport-classe", fig, hk: { O: "O", k, pairs: [["A", "A'"]] },
+        guide: [GS(M("A'") + " est-il du même côté de " + M("O") + " que " + M("A") + " ? (1 = oui, 2 = non)", k > 0 ? 1 : 2, k > 0 ? "Oui : rapport positif." : "Non : rapport négatif."), GS(M("OA'") + " est-il plus grand que " + M("OA") + " ? (1 = oui, 2 = non)", Math.abs(k) > 1 ? 1 : 2, Math.abs(k) > 1 ? "Oui : |k| > 1 (agrandissement)." : "Non : |k| < 1 (réduction).")] }); };
+  const rapportGrille = () => { const k = pk([-2, -3, 0.5, -0.5, 1.5, -1.5, 3, 2 / 3, -2 / 3]), m = den(k), O = [R.int(-3, 3), R.int(-3, 2)], v = [m * nz(-2, 2), m * nz(-2, 2)];
+    if (m === 1 && (Math.abs(v[0]) > 2 || Math.abs(v[1]) > 2)) return null;
+    const A = [O[0] + v[0], O[1] + v[1]], A2 = img(O, k, A); if (!inBox([A, A2], 9) || same(A, A2)) return null;
+    return Qv("Sur le quadrillage, " + M("A'") + " est l'image de " + M("A") + " par une homothétie de centre " + M("O") + ". Quel est son rapport ?", k,
+      "De " + M("O") + " à " + M("A") + " : " + pr(v) + " ; de " + M("O") + " à " + M("A'") + " : " + pr([A2[0] - O[0], A2[1] - O[1]]) + " = " + M(kT(k)) + " · " + pr(v) + ". " + (k < 0 ? M("A'") + " est de l'autre côté de " + M("O") + " : " : "") + M("k = " + kT(k)) + ".",
+      { ctx: "rapport-grille", fig: grille([[O[0], O[1], "O"], [A[0], A[1], "A"], [A2[0], A2[1], "A'"]]), hk: { O, k, pairs: [["A", "A'"]] },
+        guide: [GS("Déplacement horizontal de " + M("O") + " à " + M("A") + " ?", v[0], M(dT(v[0])) + "."), GS("Et de " + M("O") + " à " + M("A'") + " ?", A2[0] - O[0], M(dT(A2[0] - O[0])) + "."), GS("Rapport (quotient, avec son signe) ?", k, M(kT(k)) + ".")],
+        traps: [TR(-k, k < 0 ? "A' est de l'autre côté de O : rapport négatif." : "A' est du même côté de O que A : rapport positif."), TR(r6(1 / k), "Image ÷ départ : OA' ÷ OA, pas l'inverse.")] }); };
+  /* [AB] ∥ [CD] : centre O = (AC) ∩ (BD) (A → C, B → D) ou I = (AD) ∩ (BC) (A → D, B → C) ; contrôle d'homothéties et Thalès */
+  const rapportPara = () => { const k = pk([1.5, 2, 2.5, 3, -1.5, -2, -2.5, -3, -0.5]), a = pk(Math.abs(k) % 1 ? [2, 4, 6] : [2, 3, 4, 5]), c = r6(Math.abs(k) * a), viaI = R.rand() < 0.4;
+    const A = [0, 0], B = [a, 0], O = [a * pk([0.3, 0.7, 1.2, -0.3]), (k > 0 ? 1 : -1) * a * pk([0.5, 0.7, 0.9])], C = img(O, k, A), D = img(O, k, B);
+    const I = [(D[0] + k * A[0]) / (1 + k), (D[1] + k * A[1]) / (1 + k)];
+    const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D);
+    g.seg("A", "B", { w: 2.4 }).seg("C", "D", { w: 2.4 }).side("A", "B", a + " cm").side("C", "D", dT(c) + " cm");
+    let q, kk, nm, prs;
+    if (!viaI) { g.pt("O", ...O); if (k > 0) g.seg("O", "C", { dash: true }).seg("O", "D", { dash: true }); else g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true });
+      kk = k; nm = "O"; prs = [["A", "C"], ["B", "D"]];
+      q = "Les segments " + M("[AB]") + " et " + M("[CD]") + " sont parallèles, " + M("AB = " + a) + " cm et " + M("CD = " + dT(c)) + " cm. Les droites " + M("(AC)") + " et " + M("(BD)") + " se coupent en " + M("O") + ". Quel est le rapport de l'homothétie de centre " + M("O") + " qui envoie " + M("A") + " sur " + M("C") + " et " + M("B") + " sur " + M("D") + " ?";
+    } else { g.pt("I", ...I); g.seg("A", "D", { dash: true }).seg("B", "C", { dash: true }); if (k < 0) { g.seg("I", "A", { dash: true }).seg("I", "B", { dash: true }); }
+      kk = -k; nm = "I"; prs = [["A", "D"], ["B", "C"]];
+      q = "Les segments " + M("[AB]") + " et " + M("[CD]") + " sont parallèles, " + M("AB = " + a) + " cm et " + M("CD = " + dT(c)) + " cm. Les droites " + M("(AD)") + " et " + M("(BC)") + " se coupent en " + M("I") + ". Quel est le rapport de l'homothétie de centre " + M("I") + " qui envoie " + M("A") + " sur " + M("D") + " et " + M("B") + " sur " + M("C") + " ?"; }
+    const P2 = prs[0][1];
+    return Qv(q, kk, "Les longueurs sont multipliées par " + M("|k| = \\frac{" + dT(c) + "}{" + a + "} = " + kT(Math.abs(k))) + ". " + (kk > 0 ? M(P2) + " est sur la demi-droite " + M("[" + nm + "A)") + " : rapport positif, " : M(P2) + " n'est pas sur la demi-droite " + M("[" + nm + "A)") + " (" + M(nm) + " est entre " + M("A") + " et " + M(P2) + ") : rapport négatif, ") + M("k = " + kT(kk)) + ".",
+      { ctx: "rapport-para", fig: g.svg("segments parallèles et centre d'homothétie", 300, 210), hk: { O: nm, k: kk, pairs: prs, len: [["A", "B", a], ["C", "D", c]] },
+        guide: [GS("Quotient " + M("\\frac{CD}{AB}") + " ?", Math.abs(k), M(kT(Math.abs(k))) + "."), GS("Signe : " + M(P2) + " est-il sur la demi-droite " + M("[" + nm + "A)") + " ? Rapport ?", kk, M(kT(kk)) + ".")],
+        traps: [TR(-kk, kk > 0 ? M(P2) + " est du même côté de " + nm + " que A : rapport positif." : nm + " est entre A et " + P2 + " : rapport négatif."), TR(r6(1 / kk), "Image ÷ départ : CD ÷ AB."), TR(r6(c - a), "Le rapport est un quotient, pas une différence.")] }); };
+  /* projection : lampe (projecteur, ombre) = homothétie de rapport positif ; sténopé = rapport négatif (image renversée) */
+  const projection = () => { const c = pk(["projecteur", "ombre", "stenope"]);
+    let q, v, sol, guide, traps, d, D, h, k;
+    if (c === "projecteur") { const [hh, dd, kk] = pk([[3.6, 10, 50], [2.4, 8, 50], [2, 12, 40], [3, 10, 60], [2.4, 15, 30]]); h = hh; d = dd; k = kk; const Hh = r6(h * k); D = d * k; v = D / 100;
+      q = "La lampe d'un projecteur éclaire une diapositive de " + M(dT(h)) + " cm de haut, placée à " + M(d) + " cm de la lampe ; son image sur l'écran, parallèle à la diapositive, mesure " + M(dT(Hh / 100)) + " m de haut. À quelle distance de la lampe se trouve l'écran (en m) ?";
+      sol = "Homothétie de centre la lampe : rapport " + M("k = \\frac{" + dT(Hh) + "}{" + dT(h) + "} = " + k) + " (hauteurs en cm). Les distances à la lampe sont aussi multipliées par " + M(k) + " : " + M(d + " \\cdot " + k + " = " + D) + " cm " + M("= " + dT(v)) + " m.";
+      guide = [GS("Hauteur de l'image en cm ?", Hh, M(dT(Hh)) + " cm."), GS("Rapport " + M("k") + " = image ÷ diapositive ?", k, M(k) + "."), GS("Distance de l'écran (en m) ?", v, M(dT(v)) + " m.")];
+      traps = [TR(r6(D), "Convertis les cm en m."), TR(r6(Hh / 100 + d / 100), "Les distances sont multipliées par le rapport, on ne les additionne pas."), TR(r6(d / k), "Distance × k, pas ÷ k.")];
+    } else if (c === "ombre") { const [hh, dd, DD] = pk([[25, 1.2, 4.8], [30, 1.5, 4.5], [20, 0.8, 3.2], [40, 1.6, 4], [24, 1.5, 6]]); h = hh; d = dd; D = DD; k = r6(D / d); v = r6(h * k);
+      q = "Au théâtre d'ombres, une lampe éclaire une marionnette de " + M(h) + " cm de haut, placée à " + M(dT(d)) + " m de la lampe. Le mur, parallèle à la marionnette, est à " + M(dT(D)) + " m de la lampe. Quelle est la hauteur de l'ombre sur le mur (en cm) ?";
+      sol = "Homothétie de centre la lampe, de rapport " + M("k = \\frac{" + dT(D) + "}{" + dT(d) + "} = " + kT(k)) + " : l'ombre mesure " + M(h + " \\cdot " + kT(k) + " = " + dT(v)) + " cm.";
+      guide = [GS("Rapport " + M("k") + " = distance du mur ÷ distance de la marionnette ?", k, M(kT(k)) + "."), GS("Hauteur de l'ombre (cm) ?", v, M(dT(v)) + " cm.")];
+      traps = [TR(r6(h * (D - d)), "Le rapport est un quotient de distances, pas une différence."), TR(r6(h / k), "L'ombre est plus grande : on multiplie par k."), TR(r6(h + D * 100 - d * 100), "Les longueurs sont multipliées par le rapport.")];
+    } else { const [HH, DD, dd] = pk([[6, 30, 20], [12, 40, 15], [9, 45, 25], [8, 20, 10], [15, 50, 20]]); h = HH; D = DD; d = dd; k = -r6(d / (D * 100)); v = r6(HH * 100 * d / (D * 100));
+      q = "Dans une chambre noire (sténopé), un arbre de " + M(HH) + " m de haut, à " + M(DD) + " m du petit trou, donne une image renversée sur le fond de la boîte, à " + M(dd) + " cm du trou. Quelle est la hauteur de l'image (en cm) ?";
+      sol = "Homothétie de centre le trou, de rapport négatif (l'image est renversée) : " + M("|k| = \\frac{" + dd + "}{" + DD * 100 + "} = " + kT(-k)) + " (distances en cm). Image : " + M(HH * 100 + " \\cdot " + kT(-k) + " = " + dT(v)) + " cm.";
+      guide = [GS("Distance de l'arbre au trou en cm ?", DD * 100, M(DD * 100) + " cm."), GS("Hauteur de l'image (cm) ?", v, M(HH * 100 + " \\cdot \\frac{" + dd + "}{" + DD * 100 + "} = " + dT(v)) + " cm.")];
+      traps = [TR(-v, "Une hauteur est positive ; c'est le rapport qui est négatif."), TR(r6(HH * dd / DD), "Mets les distances dans la même unité (cm)."), TR(r6(HH * 100 * DD * 100 / dd / 100), "L'image est plus petite : on multiplie par dd ÷ DD.")]; }
+    /* schéma construit par une vraie homothétie de centre L : ombre à l'échelle (d, D) ; projecteur (rapport 30 à 60) et sténopé :
+       schéma pas à l'échelle (dit dans l'énoncé), rapport du dessin 3,2 et −0,4 */
+    const g = GEO();
+    if (c === "stenope") { const P = [-4, 1.6], Pp = img([0, 0], -0.4, P); g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "trou", 0, -8).pt("P", ...P, false).pt("P'", ...Pp, false).seg([-4, 0], P, { w: 2.4 }).seg([Pp[0], 0], Pp, { w: 2.4 }).seg(P, Pp, { dash: true }).seg([-4.4, 0], [Pp[0] + 0.3, 0]).text(P, "arbre", 0, -8).text(Pp, "image", 0, 16);
+      return Qv(q + " (Schéma pas à l'échelle.)", v, sol, { ctx: "projection-stenope", fig: g.svg("chambre noire", 300, 170), hk: { O: "L", k: -0.4, pairs: [["P", "P'"]] }, guide, traps }); }
+    const dd = c === "projecteur" ? 1 : d, DD = c === "projecteur" ? 3.2 : D, kk = DD / dd, P = [dd, 0.5 * dd * (c === "projecteur" ? 1 : 0.6)], Pp = img([0, 0], kk, P);
+    g.pt("L", 0, 0, false).dot([0, 0]).text([0, 0], "lampe", 0, 17).pt("P", ...P, false).pt("P'", ...Pp, false);
+    g.seg([dd, -P[1]], P, { w: 2.4 }).seg([DD, -Pp[1]], Pp, { w: 2.6 }).seg([0, 0], Pp, { dash: true }).seg([0, 0], [DD, -Pp[1]], { dash: true });
+    if (c === "ombre") g.text(P, "marionnette", 0, -6).text(Pp, "mur", 0, -6); else g.text(P, "diapositive", 0, -6).text(Pp, "écran", 0, -6);
+    return Qv(q + (c === "projecteur" ? " (Schéma pas à l'échelle.)" : ""), v, sol, { ctx: "projection-" + c, fig: g.svg("lampe, objet et image", 300, 170), hk: { O: "L", k: kk, pairs: [["P", "P'"]] }, guide, traps }); };
+
+  // ===================== T2 : centre d'une homothétie =====================
+  const centreGrille = () => { const k = pk([2, 3, -2, 0.5, -0.5, 1.5, -1.5]), m = den(k), C = [R.int(-3, 3), R.int(-3, 3)];
+    const u = [m * nz(-2, 2), m * nz(-2, 2)], w = [m * nz(-2, 2), m * nz(-2, 2)]; if (Math.abs(u[0] * w[1] - u[1] * w[0]) < 1e-9) return null;
+    const A = [C[0] + u[0], C[1] + u[1]], B = [C[0] + w[0], C[1] + w[1]], A2 = img(C, k, A), B2 = img(C, k, B);
+    if (!inBox([A, B, A2, B2], 8) || same(A, B2) || same(B, A2)) return null;
+    const mid = [(A[0] + A2[0]) / 2, (A[1] + A2[1]) / 2];
+    return Qp("Sur le quadrillage, une homothétie envoie " + M("A") + " sur " + M("A'") + " et " + M("B") + " sur " + M("B'") + ". Quelles sont les coordonnées de son centre ? Réponds « x ; y ».", C,
+      "Le centre est sur la droite " + M("(AA')") + " et sur la droite " + M("(BB')") + " : on trace les deux droites, elles se coupent en " + pr(C) + ". (Le rapport vaut " + M(kT(k)) + ".)",
+      { ctx: "centre-grille", fig: grille([[A[0], A[1], "A"], [B[0], B[1], "B"], [A2[0], A2[1], "A'"], [B2[0], B2[1], "B'"]], { voir: [C], segs: [[A[0], A[1], B[0], B[1]], [A2[0], A2[1], B2[0], B2[1]]] }), hk: { O: C, k, pairs: [["A", "A'"], ["B", "B'"]] },
+        guide: [GS("Le centre est-il sur la droite " + M("(AA')") + " ? (1 = oui, 2 = non)", 1, "Oui : un point, son image et le centre sont alignés."), GP("Intersection des droites " + M("(AA')") + " et " + M("(BB')") + " ?", C, pr(C) + ".")],
+        traps: [TP(mid, "Le milieu de [AA'] n'est le centre que pour une symétrie centrale (rapport −1)."), TP([0, 0], "Le centre n'est pas forcément l'origine : intersection de (AA') et (BB')."), TP([(B[0] + B2[0]) / 2, (B[1] + B2[1]) / 2], "Pas le milieu : le centre est l'intersection de (AA') et (BB').")] }); };
+  const centreCalc = () => { const k = pk([2, 3, -2, -3, 1.5, -0.5, -1.5]), m = den(k), O = [nz(-4, 4), nz(-4, 4)], A = [O[0] + m * nz(-2, 2), O[1] + m * nz(-2, 2)], A2 = img(O, k, A);
+    if (!inBox([A, A2], 9) || same(A2, [0, 0])) return null;
+    return Qp("Une homothétie de rapport " + M(kT(k)) + " envoie " + XY("A", A) + " sur " + XY("A'", A2) + ". Quelles sont les coordonnées de son centre " + M("O") + " ? Réponds « x ; y ».", O,
+      "Le centre " + M("O(x \\,;\\, y)") + " vérifie " + M("x_{A'} - x = " + kT(k) + " \\cdot (x_A - x)") + " : " + M(dT(A2[0]) + " - x = " + pK(k) + " \\cdot (" + dT(A[0]) + " - x)") + ", d'où " + M("x = " + O[0]) + " ; de même " + M("y = " + O[1]) + ". Centre " + XY("O", O) + ".",
+      { ctx: "centre-calc", fig: grille([[A[0], A[1], "A"], [A2[0], A2[1], "A'"]], { voir: [O] }), hk: { O, k, pairs: [["A", "A'"]] },
+        guide: [GS("Abscisse : résous " + M(dT(A2[0]) + " - x = " + pK(k) + " \\cdot (" + dT(A[0]) + " - x)") + ".", O[0], M("x = " + O[0]) + "."), GS("Ordonnée : résous " + M(dT(A2[1]) + " - y = " + pK(k) + " \\cdot (" + dT(A[1]) + " - y)") + ".", O[1], M("y = " + O[1]) + "."), GP("Centre ?", O, pr(O) + ".")],
+        traps: [TP([(A[0] + A2[0]) / 2, (A[1] + A2[1]) / 2], "Le milieu de [AA'] n'est le centre que pour le rapport −1."), TP([r6(A2[0] - k * A[0]), r6(A2[1] - k * A[1])], "Il reste à diviser par 1 − k = " + kS(r6(1 - k)) + "."), TP([0, 0], "Le centre n'est pas l'origine ici : calcule-le.")] }); };
+
+  // ===================== T3 : image d'un point, d'une figure =====================
+  const imageOrigine = () => { const k = pk([2, 3, -2, -3, 0.5, -0.5]), m = den(k), A = [m * nz(-3, 3), m * nz(-3, 3)], A2 = img([0, 0], k, A); if (!inBox([A2], 9) || (m === 2 && !inBox([A], 6))) return null;
+    return Qp("L'homothétie de centre " + XY("O", [0, 0]) + " et de rapport " + M(kT(k)) + " envoie " + XY("A", A) + " sur " + M("A'") + ". Quelles sont les coordonnées de " + M("A'") + " ? Réponds « x ; y ».", A2,
+      "Centre à l'origine : on multiplie les deux coordonnées par " + M(kT(k)) + " : " + XY("A'", A2) + "." + (k < 0 ? " (Rapport négatif : " + M("A'") + " est de l'autre côté de " + M("O") + ".)" : ""),
+      { ctx: "image-origine", fig: grille([[0, 0, "O"], [A[0], A[1], "A"]], { voir: [A2] }), hk: { O: [0, 0], k, pairs: [["A", "A'"]] },
+        guide: [GS("Abscisse de " + M("A'") + " : " + M(kT(k) + " \\cdot " + pK(A[0])) + " ?", A2[0], M(dT(A2[0])) + "."), GP(M("A'") + " ?", A2, pr(A2) + ".")],
+        traps: [TP(A.map((v) => r6(v + k)), "On multiplie les coordonnées par le rapport, on ne l'ajoute pas."), TP(A.map((v) => r6(v / k)), "On multiplie par " + kS(k) + ", on ne divise pas."), TP(A.map((v) => r6(-k * v)), k < 0 ? "Rapport négatif : les signes changent." : "Rapport positif : A' est du même côté de O que A.")] }); };
+  const imageCentre = () => { const k = pk([2, 3, -2, -0.5, 1.5, -1.5, 0.5]), m = den(k), C = [nz(-3, 3), nz(-3, 3)], A = [C[0] + m * nz(-2, 2), C[1] + m * nz(-2, 2)], A2 = img(C, k, A);
+    if (!inBox([A, A2], 8)) return null;
+    const v = [A[0] - C[0], A[1] - C[1]], kv = v.map((x) => r6(k * x));
+    return Qp("L'homothétie de centre " + XY("C", C) + " et de rapport " + M(kT(k)) + " envoie " + XY("A", A) + " sur " + M("A'") + ". Quelles sont les coordonnées de " + M("A'") + " ? Réponds « x ; y ».", A2,
+      "De " + M("C") + " à " + M("A") + " : " + pr(v) + ". On multiplie ce déplacement par " + M(kT(k)) + " : " + pr(kv) + ", puis on part de " + M("C") + " : " + XY("A'", A2) + ".",
+      { ctx: "image-centre", fig: grille([[C[0], C[1], "C"], [A[0], A[1], "A"]], { voir: [A2] }), hk: { O: C, k, pairs: [["A", "A'"]] },
+        guide: [GP("Déplacement de " + M("C") + " à " + M("A") + " ?", v, pr(v) + "."), GP("Multiplié par " + M(kT(k)) + " ?", kv, pr(kv) + "."), GP(M("A'") + " (en partant de " + M("C") + ") ?", A2, pr(A2) + ".")],
+        traps: [TP(A.map((x) => r6(k * x)), "Le centre n'est pas l'origine : on multiplie le déplacement de C à A, pas les coordonnées de A."), TP(kv, "Il faut partir du centre C : ajoute ses coordonnées."), TP([C[0] - kv[0], C[1] - kv[1]], "Attention au signe du rapport.")] }); };
+  const imageAntecedent = () => { const k = pk([2, 3, -2, -3, 1.5, -1.5, -0.5]), m = den(k), O = pk([[0, 0], [nz(-2, 2), nz(-2, 2)]]);
+    const A = [O[0] + m * nz(-3, 3), O[1] + m * nz(-3, 3)], A2 = img(O, k, A);
+    if (!isInt(A2) || !inBox([A, A2], 8)) return null;
+    const v2 = [A2[0] - O[0], A2[1] - O[1]], v = v2.map((x) => r6(x / k));
+    return Qp("Par l'homothétie de centre " + XY("O", O) + " et de rapport " + M(kT(k)) + ", le point " + M("A") + " a pour image " + XY("A'", A2) + ". Quelles sont les coordonnées de " + M("A") + " ? Réponds « x ; y ».", A,
+      "De " + M("O") + " à " + M("A'") + " : " + pr(v2) + " ; c'est " + M(kT(k)) + " fois le déplacement de " + M("O") + " à " + M("A") + ". On divise par " + M(kT(k)) + " : " + pr(v) + ", puis on part de " + M("O") + " : " + XY("A", A) + ".",
+      { ctx: "image-antecedent", fig: grille([[O[0], O[1], "O"], [A2[0], A2[1], "A'"]], { voir: [A] }), hk: { O, k, pairs: [["A", "A'"]] },
+        guide: [GP("Déplacement de " + M("O") + " à " + M("A'") + " ?", v2, pr(v2) + "."), GP("Divisé par " + M(kT(k)) + " ?", v, pr(v) + "."), GP(M("A") + " ?", A, pr(A) + ".")],
+        traps: [TP(img(O, k, A2), "On cherche le point de départ : on divise par le rapport, on ne multiplie pas."), TP([O[0] - v[0], O[1] - v[1]], "Attention au signe du rapport."), TP(v, "Il faut partir du centre O.")] }); };
+  const distanceAA = () => { const k = pk([-2, -1.5, -0.5, -3, 2.5, 3, 0.5, 2 / 3, -2 / 3, 1.5]), m = den(k), d = m === 1 ? R.int(2, 7) : m * R.int(1, 3), D = r6(Math.abs(k) * d), AA = r6(Math.abs(k * d - d));
+    const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], [[0, d, d + " cm", k > 1 ? 1 : 2], [d, k * d, "?", k > 1 ? 2 : 1]]);
+    return Qv("Une homothétie de centre " + M("O") + " et de rapport " + M(kT(k)) + " envoie " + M("A") + " sur " + M("A'") + ". On sait que " + M("OA = " + d) + " cm. Quelle est la distance " + M("AA'") + " (en cm) ?", AA,
+      M("OA' = " + kT(Math.abs(k)) + " \\cdot " + d + " = " + dT(D)) + " cm. " + (k < 0 ? M("O") + " est entre " + M("A") + " et " + M("A'") + " : " + M("AA' = OA + OA' = " + d + " + " + dT(D) + " = " + dT(AA)) : k > 1 ? M("A") + " est entre " + M("O") + " et " + M("A'") + " : " + M("AA' = OA' - OA = " + dT(D) + " - " + d + " = " + dT(AA)) : M("A'") + " est entre " + M("O") + " et " + M("A") + " : " + M("AA' = OA - OA' = " + d + " - " + dT(D) + " = " + dT(AA))) + " cm.",
+      { ctx: "distance-AA", fig, hk: { O: "O", k, pairs: [["A", "A'"]], len: [["O", "A", d]] },
+        guide: [GS(M("OA'") + " (en cm) ?", D, M(dT(D)) + " cm."), GS("Où est " + M("A'") + " ? Distance " + M("AA'") + " ?", AA, M(dT(AA)) + " cm.")],
+        traps: [TR(D, "C'est OA' ; on demande la distance AA'."), TR(k < 0 ? r6(Math.abs(D - d)) : r6(D + d), k < 0 ? "Rapport négatif : O est entre A et A', les distances s'additionnent." : "A et A' sont du même côté de O : on soustrait.")] }); };
+  const imageTriangle = () => { const k = pk([-0.5, 1.5, -1.5, -2, 0.5, 2]), m = den(k), O = [R.int(-2, 2), R.int(-2, 2)];
+    const T = [0, 1, 2].map(() => [O[0] + m * nz(-2, 2), O[1] + m * nz(-2, 2)]), I = T.map((p) => img(O, k, p));
+    const ar = Math.abs((T[1][0] - T[0][0]) * (T[2][1] - T[0][1]) - (T[2][0] - T[0][0]) * (T[1][1] - T[0][1])) / 2; if (ar < 2 || !inBox(T.concat(I), 8)) return null;
+    if (T.some((p, i) => T.some((q, j) => i < j && same(p, q))) || I.some((p) => T.some((q) => same(p, q)))) return null;
+    const j = R.int(1, 2), nm = ["A", "B", "C"][j], P2 = I[j], v = [T[j][0] - O[0], T[j][1] - O[1]];
+    return Qp("Le triangle " + M("ABC") + " et le point " + M("O") + " sont dessinés sur le quadrillage. On construit l'image " + M("A'B'C'") + " du triangle par l'homothétie " + H("O", k) + ". Quelles sont les coordonnées de " + M(nm + "'") + " ? Réponds « x ; y ».", P2,
+      "De " + M("O") + " à " + M(nm) + " : " + pr(v) + " ; multiplié par " + M(kT(k)) + " : " + pr(v.map((x) => r6(k * x))) + " ; depuis " + XY("O", O) + " : " + XY(nm + "'", P2) + ".",
+      { ctx: "image-triangle", fig: grille([[O[0], O[1], "O"]].concat(T.map((p, i) => [p[0], p[1], "ABC"[i]])), { polys: [T], voir: I }), hk: { O, k, pairs: [] },
+        guide: [GP("Coordonnées de " + M(nm) + " (lis-les) ?", T[j], pr(T[j]) + "."), GP("Déplacement de " + M("O") + " à " + M(nm) + " ?", v, pr(v) + "."), GP(M(nm + "'") + " ?", P2, pr(P2) + ".")],
+        traps: [TP(T[j].map((x) => r6(k * x)), "Le centre est O, pas l'origine : on multiplie le déplacement de O à " + nm + "."), TP(img(O, -k, T[j]), "Attention au signe du rapport.")] }); };
+
+  // ===================== T4 : propriétés (longueurs, aires, angles, parallélisme) =====================
+  const longueurImage = () => { const k = pk([-2, -3, -1.5, -0.5, -2.5, 2 / 3, -3 / 4, -4 / 3]), m = den(k), L = m === 1 ? R.int(2, 9) : m * R.int(1, m === 2 ? 5 : 3), v = r6(Math.abs(k) * L);
+    const [obj, lab] = pk([["le segment " + M("[AB]") + " sur " + M("[A'B']") + ". On sait que " + M("AB = " + L) + " cm", M("A'B'")], ["un cercle de rayon " + M(L) + " cm sur un cercle " + M("\\mathcal{C}'"), "le rayon de " + M("\\mathcal{C}'")], ["un carré de côté " + M(L) + " cm sur un carré " + M("A'B'C'D'"), "le côté de " + M("A'B'C'D'")]]);
+    return Qv("Une homothétie de rapport " + M(kT(k)) + " envoie " + obj + ". Combien mesure " + lab + " (en cm) ?", v,
+      "Les longueurs sont multipliées par " + M("|k| = " + kT(Math.abs(k))) + " (une longueur est positive) : " + M(kT(Math.abs(k)) + " \\cdot " + L + " = " + dT(v)) + " cm.",
+      { ctx: "longueur-image", guide: [GS("Par quoi les longueurs sont-elles multipliées ? " + M("|k|") + " = ?", Math.abs(k), M(kT(Math.abs(k))) + "."), GS("Longueur cherchée ?", v, M(dT(v)) + " cm.")],
+        traps: [TR(r6(k * L), "Une longueur n'est jamais négative : on multiplie par |k|."), TR(r6(L / Math.abs(k)), "On multiplie par |k|, on ne divise pas."), TR(r6(k * k * L), "k², c'est pour les aires.")] }); };
+  const PROP = [ /* [énoncé, vrai ?] */
+    ["Une homothétie conserve les mesures des angles.", true], ["L'image d'une droite par une homothétie est une droite parallèle.", true],
+    ["Une homothétie de rapport " + M("k") + " multiplie les longueurs par " + M("|k|") + ".", true], ["Une homothétie de rapport " + M("-1") + " est une symétrie centrale.", true],
+    ["Le centre d'une homothétie est sa propre image.", true], ["Une homothétie de rapport " + M("k") + " multiplie les aires par " + M("k^2") + ".", true],
+    ["Une homothétie de rapport " + M("1") + " ne déplace aucun point.", true],
+    ["Une homothétie de rapport " + M("2") + " conserve les longueurs.", false, "elle les multiplie par 2 (seul le rapport 1 ou −1 conserve les longueurs)."],
+    ["Une homothétie de rapport " + M("-2") + " multiplie les aires par " + M("-4") + ".", false, "les aires sont multipliées par (−2)² = 4 : une aire n'est jamais négative."],
+    ["Une homothétie de rapport " + M("3") + " multiplie les aires par " + M("3") + ".", false, "les aires sont multipliées par 3² = 9."],
+    ["L'image d'une droite par une homothétie lui est perpendiculaire.", false, "elle lui est parallèle (les directions sont conservées)."],
+    ["Une homothétie de rapport " + M("-3") + " multiplie les longueurs par " + M("-3") + ".", false, "une longueur est positive : elle est multipliée par |−3| = 3."],
+    ["Une homothétie de rapport " + M("0{,}5") + " double les distances au centre.", false, "elle les divise par 2 (rapport 0,5)."]];
+  const proprietes = () => { const faux = R.rand() < 0.6, Tt = sh(PROP.filter((p) => p[1])), Ff = sh(PROP.filter((p) => !p[1]));
+    const L = faux ? sh(Tt.slice(0, 3).concat(Ff.slice(0, 1))) : sh(Ff.slice(0, 3).concat(Tt.slice(0, 1))), good = L.find((p) => p[1] !== faux);
+    return choose("Une seule de ces affirmations est " + (faux ? "fausse" : "vraie") + ". Laquelle ?", L.map((p) => [p[0], p === good, faux ? "elle est vraie." : "elle est fausse : " + p[2]]),
+      faux ? "elle est fausse : " + good[2] : "c'est une propriété des homothéties.", { ctx: "proprietes",
+        guide: [GS("Par combien une homothétie de rapport " + M("-2") + " multiplie-t-elle les aires ?", 4, M("(-2)^2 = 4") + " : une aire est toujours positive.")] }); };
+  const aireRetour = () => { const [k, A] = pk([[-2, R.int(3, 15)], [-3, R.int(2, 9)], [1.5, 4 * R.int(2, 8)], [-2.5, 4 * R.int(1, 6)], [2 / 3, 9 * R.int(1, 5)], [-0.5, R.int(10, 40)]]), A2 = r6(k * k * A);
+    const [fig] = pk([["un triangle", "triangle"], ["un hexagone", "hexagone"], ["une parcelle dessinée sur un plan", "dessin"], ["un logo", "logo"]]);
+    return Qv("Par une homothétie de rapport " + M(kT(k)) + ", " + fig + " a pour image une figure d'aire " + M(dT(A2)) + " cm². Quelle est l'aire de la figure de départ (en cm²) ?", A,
+      "Les aires sont multipliées par " + M("k^2 = " + kT(k * k)) + ". Pour revenir à la figure de départ, on divise : " + M(dT(A2) + " \\div " + kT(k * k) + " = " + dT(A)) + " cm².",
+      { ctx: "aire-retour", guide: [GS(M("k^2") + " = ?", r6(k * k), M("(" + kT(k) + ")^2 = " + kT(k * k)) + "."), GS("Aire de départ (en cm²) ?", A, M(dT(A)) + " cm².")],
+        traps: [TR(r6(A2 * k * k), "On cherche la figure de DÉPART : on divise par k², on ne multiplie pas."), TR(r6(A2 / Math.abs(k)), "Les aires sont multipliées par k², pas par |k|."), TR(r6(-A), "Une aire est toujours positive.")] }); };
+
+  // ===================== T5 : similitudes (homothétie suivie d'une isométrie, figures semblables) =====================
+  const TRI = [[4, 5, 6], [3, 5, 7], [5, 6, 8], [4, 6, 7], [6, 7, 9], [2, 3, 4], [5, 7, 8], [3, 4, 6]];
+  const triPts = (a, b, c, o) => { const x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(Math.max(0, b * b - x * x)); return [[o, 0], [o + c, 0], [o + x, y]]; }; /* [AB] = c, [AC] = b, [BC] = a */
+  const semblables = () => { const [a, b, c] = pk(TRI), k = pk([1.5, 2, 2.5, 3]), yes = R.rand() < 0.55, S = [a, b, c].map((x) => r6(x * k));
+    if (!yes) { const i = R.int(0, 2); S[i] = r6(S[i] + pk([0.5, 1, -0.5, -1])); if (S[i] >= S.filter((_, j) => j !== i).reduce((s, x) => s + x, 0)) return null; }
+    const P1 = triPts(a, b, c, 0), P2 = triPts(S[0], S[1], S[2], c + 1.2), g = GEO();
+    ["A", "B", "C"].forEach((n, i) => g.pt(n, ...P1[i])); ["D", "E", "F"].forEach((n, i) => g.pt(n, ...P2[i]));
+    g.poly(["A", "B", "C"]).poly(["D", "E", "F"]).side("B", "C", dT(a)).side("A", "C", dT(b)).side("A", "B", dT(c)).side("E", "F", dT(S[0])).side("D", "F", dT(S[1])).side("D", "E", dT(S[2]));
+    const wrong = r6(S[2] - c);
+    const opts = [["oui, " + M("DEF") + " est un agrandissement de rapport " + M(kT(k)), yes, yes ? "" : "les rapports " + M("\\frac{EF}{BC}") + ", " + M("\\frac{DF}{AC}") + ", " + M("\\frac{DE}{AB}") + " ne sont pas tous égaux."], ["oui, " + M("DEF") + " est un agrandissement de rapport " + M(dT(wrong)), false, "le rapport est un quotient de longueurs, pas une différence."], ["non : les côtés ne sont pas proportionnels", !yes, "les trois rapports valent " + kS(k) + " : les côtés sont proportionnels."]];
+    if (Math.abs(wrong - k) < 1e-9) return null;
+    const rs = [S[0] / a, S[1] / b, S[2] / c].map((x) => dT(Math.round(x * 1000) / 1000));
+    return choose("Les triangles " + M("ABC") + " et " + M("DEF") + " ont les côtés indiqués (en cm). Les triangles sont-ils semblables ?", opts,
+      "rapports " + M("\\frac{" + dT(S[0]) + "}{" + a + "}") + ", " + M("\\frac{" + dT(S[1]) + "}{" + b + "}") + ", " + M("\\frac{" + dT(S[2]) + "}{" + c + "}") + " : " + rs.join(" ; ") + (yes ? " : égaux, les triangles sont semblables (rapport " + kS(k) + ")." : " : pas tous égaux, les triangles ne sont pas semblables."),
+      { ctx: "semblables-oui-non", fig: g.svg("deux triangles", 300, 170), hk: { sides: [["B", "C", a], ["A", "C", b], ["A", "B", c], ["E", "F", S[0]], ["D", "F", S[1]], ["D", "E", S[2]]] },
+        guide: [GS("Rapport " + M("\\frac{DE}{AB}") + " (au centième) ?", Math.round(S[2] / c * 100) / 100, M(dT(Math.round(S[2] / c * 100) / 100)) + ".", 0.01), GS("Rapport " + M("\\frac{EF}{BC}") + " (au centième) ?", Math.round(S[0] / a * 100) / 100, M(dT(Math.round(S[0] / a * 100) / 100)) + ".", 0.01)] }); };
+  const composee = (n) => () => { const K = [2, 3, -2, -3, 0.5, -0.5, 1.5, -1.5, 4, 1.2, 5, -4, 2.5];
+    for (let t = 0; t < 40; t++) { const ks = Array.from({ length: n }, () => pk(K)), p = r6(ks.reduce((s, x) => s * x, 1)), sm = r6(ks.reduce((s, x) => s + x, 0));
+      if (Math.abs(p) < 1.5 || Math.abs(p) > 150 || den(p) > 4 || Math.abs(sm - p) < 1e-9 || new Set(ks).size < n) continue;
+      const lst = ks.map((x) => M(kT(x))), txt = n === 2 ? "On applique à une figure l'homothétie de centre " + M("O") + " et de rapport " + lst[0] + ", puis l'homothétie de même centre " + M("O") + " et de rapport " + lst[1] + "."
+        : "On applique successivement à une figure " + n + " homothéties de même centre " + M("O") + ", de rapports " + lst.slice(0, -1).join(", ") + " et " + lst[n - 1] + ".";
+      return Qv(txt + " Par quelle seule homothétie de centre " + M("O") + " peut-on les remplacer ? Donne son rapport.", p,
+        "Les rapports se multiplient : " + M(ks.map(pK).join(" \\cdot ") + " = " + kT(p)) + ". On peut remplacer " + (n === 2 ? "les deux homothéties" : "les " + n + " homothéties") + " par " + H("O", p) + ".",
+        { ctx: n === 2 ? "composee" : "composee-plus", guide: [GS("Les distances au centre sont multipliées par chaque rapport à la suite. Produit " + M(ks.slice(0, 2).map(pK).join(" \\cdot ")) + " ?", r6(ks[0] * ks[1]), M(kT(r6(ks[0] * ks[1]))) + ".")].concat(n > 2 ? [GS("Rapport total (produit de tous) ?", p, M(kT(p)) + ".")] : [GS("Rapport de l'homothétie unique ?", p, M(kT(p)) + ".")]),
+          traps: [TR(sm, "Les rapports se multiplient, ils ne s'additionnent pas."), TR(-p, "Attention aux signes : un nombre pair de rapports négatifs donne un rapport positif."), TR(r6(Math.abs(p)), "Le signe compte : il indique de quel côté du centre est l'image.")] }); }
+    return null; };
+  const simiRapport = () => { const k = pk([-2, 3, -3, 1.5, -1.5, 2.5, -0.5]), iso = pk(["une symétrie axiale", "une rotation de " + M("90°") + " autour d'un point", "une translation", "une symétrie centrale"]), aire = R.rand() < 0.6;
+    if (aire) { const A = Math.abs(k) % 1 ? 4 * R.int(2, 9) : R.int(3, 15), v = r6(k * k * A);
+      return Qv("Une figure d'aire " + M(A) + " cm² subit l'homothétie " + H("O", k) + ", puis " + iso + " (cette similitude donne une figure semblable). Quelle est l'aire de la figure finale (en cm²) ?", v,
+        "Une isométrie conserve les longueurs et les aires ; l'homothétie multiplie les aires par " + M("k^2 = " + kT(k * k)) + " : " + M(A + " \\cdot " + kT(k * k) + " = " + dT(v)) + " cm².",
+        { ctx: "simi-rapport", guide: [GS("Après " + iso.replace(/\\\(.*?\\\)/, "90°") + ", l'aire est-elle multipliée par 1 ? (1 = oui, 2 = non)", 1, "Oui : une isométrie conserve les aires."), GS("Aire finale ?", v, M(dT(v)) + " cm².")],
+          traps: [TR(r6(Math.abs(k) * A), "Les aires sont multipliées par k², pas par |k|."), TR(r6(-v), "Une aire est positive : (" + kS(k) + ")² = " + kS(k * k) + "."), TR(r6(k * k * A * 2), "L'isométrie ne change pas l'aire.")] }); }
+    const L = R.int(3, 9) * (Math.abs(k) % 1 ? 2 : 1), v = r6(Math.abs(k) * L);
+    return Qv("Un segment de " + M(L) + " cm subit l'homothétie " + H("O", k) + ", puis " + iso + ". Combien mesure le segment final (en cm) ?", v,
+      "L'isométrie conserve les longueurs ; l'homothétie les multiplie par " + M("|k| = " + kT(Math.abs(k))) + " : " + M(kT(Math.abs(k)) + " \\cdot " + L + " = " + dT(v)) + " cm.",
+      { ctx: "simi-rapport", guide: [GS("Facteur des longueurs de l'homothétie " + M("|k|") + " ?", Math.abs(k), M(kT(Math.abs(k))) + "."), GS("Longueur finale ?", v, M(dT(v)) + " cm.")], traps: [TR(r6(k * L), "Une longueur est positive : × |k|."), TR(r6(k * k * L), "k², c'est pour les aires.")] }); };
+  const simiImage = () => { const k = pk([2, -2, 3, -0.5, 1.5, -1.5, 0.5]), m = den(k), A = [m * nz(-3, 3), m * nz(-3, 3)], A1 = img([0, 0], k, A);
+    const I = pk([["la symétrie d'axe " + M("Ox") + " (l'axe horizontal)", (p) => [p[0], -p[1]], "on change le signe de l'ordonnée"], ["la symétrie d'axe " + M("Oy") + " (l'axe vertical)", (p) => [-p[0], p[1]], "on change le signe de l'abscisse"], ["la translation de vecteur " + pr([2, -3]), (p) => [p[0] + 2, p[1] - 3], "on ajoute 2 à l'abscisse et on enlève 3 à l'ordonnée"], ["la translation de vecteur " + pr([-4, 1]), (p) => [p[0] - 4, p[1] + 1], "on enlève 4 à l'abscisse et on ajoute 1 à l'ordonnée"]]);
+    const A2 = I[1](A1).map(r6); if (!inBox([A1, A2], 9) || same(A2, A) || same(A2, A1)) return null;
+    return Qp("La similitude " + M("s") + " est formée de l'homothétie de centre " + XY("O", [0, 0]) + " et de rapport " + M(kT(k)) + ", suivie de " + I[0] + ". Quelles sont les coordonnées de l'image " + M("A''") + " du point " + XY("A", A) + " par " + M("s") + " ? Réponds « x ; y ».", A2,
+      "Homothétie : " + XY("A'", A1) + " (coordonnées multipliées par " + M(kT(k)) + ") ; puis " + I[2] + " : " + XY("A''", A2) + ".",
+      { ctx: "simi-image", fig: grille([[0, 0, "O"], [A[0], A[1], "A"]], { voir: [A1, A2] }), hk: { O: [0, 0], k, pairs: [["A", "A'"]] },
+        guide: [GP("Image " + M("A'") + " par l'homothétie ?", A1, pr(A1) + "."), GP("Image " + M("A''") + " de " + M("A'") + " par " + I[0].replace(/ \(.*\)$/, "") + " ?", A2, pr(A2) + ".")],
+        traps: [TP(A1, "Ça, c'est seulement l'image par l'homothétie ; il reste l'isométrie."), TP(img([0, 0], k, I[1](A)), "L'ordre compte : d'abord l'homothétie, puis l'isométrie."), TP(I[1](A), "N'oublie pas l'homothétie de rapport " + kS(k) + ".")] }); };
+
+  // ===================== niveaux, techniques, compétences =====================
+  /* formes d'agrandissement de src/ch11_thales.js (SIM11[niveau][rang]) gardées en 11e avec leur étiquette */
+  const old = (lv, i, ctx) => () => { const S = globalThis.SIM11; if (!S || !S[lv] || !S[lv][i]) return null; const q = S[lv][i](); return q && q.ctx === ctx ? q : null; };
+  const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
+  const L11 = {};
+  const add = (lv, fns) => { L11[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
+  globalThis.TRF11 = (lv) => (L11[lv] ? L11[lv]() : null);
+  add(1, [rapportDist, rapportClasse, imageOrigine, longueurImage, proprietes, old(1, 0, "cote"), old(1, 1, "rapport"), old(2, 0, "aire")]);
+  add(2, [rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur")]);
+  add(3, [centreCalc, projection, imageTriangle, aireRetour, simiImage, () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
+  const T11 = [
+    ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
+    ["Trouver le centre d'une homothétie", ["centre-grille", "centre-calc"]],
+    ["Construire l'image d'un point ou d'une figure par une homothétie", ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle"]],
+    ["Utiliser les propriétés : longueurs × |k|, aires × k², angles et directions conservés", ["longueur-image", "proprietes", "aire", "kdepuisaire", "erreur", "aire-retour", "maquette", "aire-perimetre"]],
+    ["Décrire et utiliser une similitude (figures semblables, homothéties composées, homothétie puis isométrie)", ["cote", "rapport", "semblables-oui-non", "composee", "simi-rapport", "simi-image", "composee-plus"]]];
+  const C11L = ["Rapport, image d'un point, propriétés d'une homothétie", "Centre, image avec un centre quelconque, figures semblables, composée", "Centre par le calcul, projections, image par une similitude, problèmes"];
+  const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
+  const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+  if (typeof TECH !== "undefined") getter(TECH, "simil", T11);
+  if (typeof COMPS !== "undefined") getter(COMPS, "simil", C11L);
+  globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
+  Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), {
+    simil: { label: "Homothéties et similitudes", hint: "Homothétie de centre O et de rapport k : OA' = |k| · OA, A' du même côté que A si k > 0, de l'autre côté si k < 0. Longueurs × |k|, aires × k².",
+      lesson: { regle: "L'homothétie \\(H(O \\,;\\, k)\\) envoie \\(A\\) sur \\(A'\\) : \\(O\\), \\(A\\), \\(A'\\) sont alignés et \\(OA' = |k| \\cdot OA\\) ; si \\(k > 0\\), \\(A'\\) est sur la demi-droite \\([OA)\\), si \\(k < 0\\), de l'autre côté de \\(O\\). Elle conserve les angles et les directions ; les longueurs sont multipliées par \\(|k|\\), les aires par \\(k^2\\). Le centre est à l'intersection des droites \\((AA')\\) et \\((BB')\\). Une similitude est une homothétie suivie d'une isométrie (translation, symétrie, rotation) : elle donne une figure semblable.",
+        exemple: ["Centre à l'origine : \\(H(O \\,;\\, -2)\\) envoie \\(A(3 \\,;\\, -1)\\) sur \\(A'(-6 \\,;\\, 2)\\).", "\\(OA = 4\\), \\(OA' = 6\\), \\(O\\) entre \\(A\\) et \\(A'\\) : \\(k = -\\frac{6}{4} = -1{,}5\\).", "Deux homothéties de même centre, de rapports 2 et −3 : une seule homothétie de rapport \\(-6\\)."],
+        piege: "Une longueur est multipliée par |k| (jamais négative) ; une aire par k² (\\((-2)^2 = 4\\)). Le rapport, c'est image ÷ départ." } } });
 })();
