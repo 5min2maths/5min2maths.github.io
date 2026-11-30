@@ -101,7 +101,9 @@ def paquet(f):
     if f == "defis_2c.js": return "13"  # 25.11 : défis (niveau 4) propres à la 2e Collège (PROBX, co: [13])
     if f == "defis_sec2.js": return "12"  # 29.11 (/entretien poids) : défis du secondaire II (co / mp), grands problèmes de 11e et 1re Collège (morceau « 11 ») : hors du code commun
     if f == "ch2c.js": return "13"  # 24.11 (agent niv2c) : niveaux de 2e Collège ; après le paquet 12 (ch_mp2.js redéfinit droites et trigeq)
-    if f in ("ch11_ang.js", "ch11_thales.js", "riche_11c.js"): return "11s"  # 30.11 : Angles, Thalès (et leur banque RICH) de 11e, prêts pour le test : chargés à partir de la 11e, jamais en 9e–10e (+18 Ko)
+    if f in ("ch11_ang.js", "ch11_thales.js"): return "11s"  # 30.11 : générateurs Angles et Thalès de 11e : chargés à partir de la 11e, jamais en 9e–10e (empreinte identique)
+    # riche_11c.js reste au paquet « 11 » (toutes les classes) : sujets pr10 et pct10 servis en 10e, ang11 / thal11 / proba11 en 1re, MP, FR (élève qui
+    # coche ces notions en « Je prépare une évaluation ») ; l'empreinte (questions) ne le voit pas : contrôle tests/_rich11.html du 30.11
     if f.startswith(("ch11", "riche_11", "act_ch11")) or f in ("act_prop11.js", "act_litt11.js", "act_11d.js"): return "11"
     if f == "primaire.js": return "9"  # 27.11 (agent primaire) : automatismes de fin de primaire, 9e en grande difficulté seulement
     if f in ("riche_9.js", "act_9a.js", "act_9b.js", "defis_9.js", "defis_910.js"): return "9"  # 25.11 : defis_9.js = défis propres à la 9e (PROBX)
@@ -122,11 +124,11 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s", "11s", "12s", "cos"]  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
+SEULS = ["9s", "10s", "11s", "11o", "12s", "cos"]  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
-    "9": ["9", "9s", "10", "11", "12", "cos"], "10": ["9", "10", "10s", "11", "12", "cos"], "11": ["9", "10", "11", "11s", "12", "cos"],
+    "9": ["9", "9s", "10", "11", "12", "cos"], "10": ["9", "10", "10s", "11", "12", "cos"], "11": ["9", "10", "11", "11s", "11o", "12", "cos"],
     "12": ["9", "10", "11", "12", "13", "11s", "12s"], "13": ["9", "10", "11", "12", "13", "11s", "12s"],
     "14": ["9", "10", "11", "12", "13", "14", "11s", "12s"], "15": ["9", "10", "11", "12", "13", "14", "15", "11s", "12s"],
     "12mp": ["9", "10", "11", "12", "mp", "11s", "12s"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr", "11s", "12s"],

@@ -467,6 +467,7 @@
   RICH.simil11 = { ids: ["simil"], label: "Homothéties et similitudes", ex: EXS, raison: RAISONS, minutes: 45, grades: [11] }; /* 30.11 : propre à la 11e */
   RICH.proba11 = { ids: ["denombr", "proba"], label: "Probabilités", ex: EXP, raison: RAISONP2, minutes: 45 };
 })();
+// @paquet 11o — 30.11 : à partir d'ici (EVACOM, formes de 11e Fonctions et Transformations), 11e seule ; le haut du fichier (banques RICH pr10, pct10, ang11, thal11, proba11…) reste commun
 
 // ===================== Parcours EVACOM 11e (chantier L, 24.11) =====================
 // Sujets blancs complets au format de l'EVACOM de 11e (épreuve cantonale de fin mai ; analyse et sources : tools/evacom.md).

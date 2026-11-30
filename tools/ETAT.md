@@ -340,6 +340,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
 fusionnée) ; exemples résolus pour les élèves en difficulté (allonge la séance).
 
 ## À faire
+- **/entretien (30.11 soir)** : l'empreinte de `tools/poids.py ordre` ne contrôle que les questions, pas les sujets de préparation (RICH) : le paquet « 11s » du matin retirait pr10 / pct10 à la 10e sans échec. Ajouter à l'empreinte `richChapter(ids, profil)` pour chaque chapitre du catalogue de la classe. Corrigé à la main : riche_11c.js au paquet commun, sa fin (EVACOM, FCT11, TRF11) en morceau « 11o » (11e seule).
 - **/entretien (30.11)** : « navigateur sorti sans résultat » intermittent (parcours, même une petite section, même à la reprise seule ; jamais en lancement direct de chromium hors run_tests.sh) : chercher la cause dans `un()` (pid du wrapper snap ? sortie lue trop tôt ?). parcours découpé par section (<meta name="suite">) en attendant. Aussi : paquet « 11e seule » (formes 11e chargées pour rien en 1re, MP, FR : ~23 Ko).
 
 Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
