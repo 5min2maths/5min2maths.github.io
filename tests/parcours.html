@@ -552,8 +552,9 @@ const keep = typeof state !== "undefined" ? state : null;
 try {
   const S10 = st(10), S11 = st(11);
   const F = [["pyth", 1, ["echelle-fenetre", "rando"]], ["pyth", 2, ["tyrolienne", "rampe-sol"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 1, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
-  for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 120), c11 = cnt(S11, id, d, 60);
-    ok(cs.every((k) => c[k] >= 3) && cs.every((k) => !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 3 sur 120 chacune), jamais en 11e " + JSON.stringify(c)); }
+  /* 30.11 (/entretien, test aléatoire) : 120 tirages → « échelle-fenêtre » (≈ 4 %) sortait parfois moins de 3 fois (≈ 1 fois sur 7) ; 360 tirages */
+  for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 360), c11 = cnt(S11, id, d, 60);
+    ok(cs.every((k) => c[k] >= 3) && cs.every((k) => !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 3 sur 360 chacune), jamais en 11e " + JSON.stringify(c)); }
   /* valeur exacte √n en 10e (a√b = 11e) : corrigé, étapes, réponse affichée */
   const simp = (q) => [q.sol, q.canon || "", ...(q.guide || []).flatMap((g) => [g.ask, g.sol])].join(" ");
   const AB = /(^|[^\d}^{_.,])\d+\s*\\sqrt\{|\d√|implifi|plus grand carré qui divise/;
