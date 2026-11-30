@@ -327,6 +327,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
 fusionnée) ; exemples résolus pour les élèves en difficulté (allonge la séance).
 
 ## À faire
+- **/entretien (30.11)** : « navigateur sorti sans résultat » intermittent (parcours, même une petite section, même à la reprise seule ; jamais en lancement direct de chromium hors run_tests.sh) : chercher la cause dans `un()` (pid du wrapper snap ? sortie lue trop tôt ?). parcours découpé par section (<meta name="suite">) en attendant. Aussi : paquet « 11e seule » (formes 11e chargées pour rien en 1re, MP, FR : ~23 Ko).
 
 Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
 puis `/app animations` (en cours) et `/contenu curieux et histoire` (fait, `agent/contenu4` à fusionner) ; puis `/app mine` (API digMore) ;
