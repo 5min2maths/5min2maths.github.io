@@ -68,6 +68,7 @@ document.getElementById("log").textContent=L.join("\n"); }catch(e){document.getE
 });
 /* ======== ux_2111 (ancienne page tests/ux_2111.html) ======== */
 Lot.section("ux_2111", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 // Améliorations UX du 21.11 : reprise du positionnement, série (record, rappel), bilan par notion, bouton « plus facile », légendes du clavier.
 const fails=[], ok=(c,m)=>{if(!c)fails.push(m)};
 const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
