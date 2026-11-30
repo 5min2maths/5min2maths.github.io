@@ -95,7 +95,8 @@ LIENS = {
     # 30.11 (« prêt pour le test », ch. 8 Thalès) : notions entières, formes par compétence (FORMES)
     "11GM3.01": ["thales", "simil"], "11GM3.02": ["thales"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
     "11GM3.05": ["thalesrec"], "11GM3.06": ["thales"],
-    "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
+    # 30.11 (« prêt pour le test », ch. 9 Systèmes) : 11FA4.01 rattachée (vérifier un couple) ; formes par compétence (FORMES)
+    "11FA4.01": ["sys2"], "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
     "11FA5.01": ["repere"], "11FA5.02": ["tabval"], "11FA5.03": ["affine@12"], "11FA5.06": ["affine@1", "tabval@3"],
     "11FA5.07": ["affine@2"], "11FA5.08": ["fctlec", "affine@3"],
     "11ES3.01": ["simil"], "11ES3.02": ["simil"],
@@ -129,6 +130,10 @@ FORMES = {
     "11ES2.04": {"cercthales": ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]},
     "11ES2.05": {"cercthales": ["thales-sommet", "angle", "decoupe", "cote", "circonscrit", "aire"]},
     "11ES2.06": {"angles": ["propriete", "paralleles-ou-non", "chaine-cercle", "chaine-diametre", "para-iso", "tri-exterieur", "meme-arc-tri"]},
+    # 30.11 : 9. Systèmes de 11e (formes = étiquettes ctx de src/ch1c_sys.js)
+    "11FA4.01": {"sys2": ["verif", "special", "verif-param"]},
+    "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
+    "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
     "11FA5.08": {"fctlec": ["lire-max", "duree-hausse", "lire-image", "difference", "taux-moyen", "coef-graphe"]},
 }

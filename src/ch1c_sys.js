@@ -631,6 +631,94 @@
       "Erreur : en divisant (ou multipliant) par un nombre <b>négatif</b>, on retourne le sens de l'inégalité. " + M("-" + a + "x " + opT[op] + " " + (c - b)) + " donne " + SX(rs, x0) + ". Contrôle avec " + M("x = " + (x0 + (rs[0] === ">" ? 1 : -1))) + " : " + M(lin(-a, b) + " = " + (-a * (x0 + (rs[0] === ">" ? 1 : -1)) + b)) + ", ça marche.",
       { ctx: "erreur", guide: [GN("On retire " + M(fT(b)) + " des deux côtés : " + M("-" + a + "x " + opT[op]) + " ?", c - b, M(c + sg(-b) + " = " + (c - b)) + "."), GSS("On divise par " + M("-" + a) + " (négatif : le sens se retourne). Solutions ?", I, SX(rs, x0) + ".")],
         traps: [TS([ivOp(op, x0)], "C'est la réponse de " + w + " : il a oublié de retourner le sens en divisant par " + M("-" + a) + ".")] }); });
+  // ===================== 30.11 : « prêt pour le test » (9. Systèmes d'équations de 11e) =====================
+  /* Étalons : évaluations « Systèmes » de 11e de l'enseignant (technique : substitution, combinaison linéaire, « quelle serait
+     la représentation graphique ? » pour un système sans solution ou à une infinité de solutions, système à fractions ;
+     problèmes : somme et différence de deux relatifs, tirelire à pièces de 2 et 5 fr., commande inversée et monnaie rendue,
+     argent donné de l'un à l'autre) et référentiel 11FA4.01–04 (vérifier un couple, substitution, combinaison, problèmes).
+     Formes communes à la 11e et à la 1re Collège (reprise). Niveaux = difficulté, techniques mélangées (TECH, plus bas). */
+  const CH = (q, k, n, sol, o) => Object.assign(QN(q + "<br>Écris son numéro.", k, sol, o), { choix: n, shownOk: true });
+  // 11FA4.01 : vérifier qu'un couple est solution (choix parmi trois couples)
+  const verif = () => { let a, b, c, e, x, y; do { x = nz(-5, 6); y = nz(-5, 6); a = nz(-4, 5); b = nz(-4, 5); c = nz(-4, 5); e = nz(-4, 5); } while (a * e - b * c === 0 || x === y);
+    const r1 = a * x + b * y, r2 = c * x + e * y, cands = [[x, y], [y, x], [x, y + pk([-2, -1, 1, 2])]].filter((p, i, t) => t.findIndex((q) => q[0] === p[0] && q[1] === p[1]) === i);
+    const ok1 = (p) => a * p[0] + b * p[1] === r1, ok2 = (p) => c * p[0] + e * p[1] === r2;
+    if (cands.length < 3 || cands.slice(1).some((p) => ok1(p) && ok2(p))) return null;
+    const L = cands.map((p, i) => [p, i]).sort(() => R.rand() - 0.5), k = L.findIndex((t) => t[1] === 0) + 1;
+    return CH("Lequel de ces couples " + M("(x \\,;\\, y)") + " est solution du système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " ?" + L.map((t, i) => "<br>(" + (i + 1) + ") " + pairT(t[0])).join(""), k, 3,
+      "Réponse (" + k + ") : " + pairT([x, y]) + " vérifie les deux équations : " + M(lhs([a, b]).replace(/x/g, "\\cdot " + pT(x)).replace(/y/g, "\\cdot " + pT(y)).replace(/^\\cdot /, "").replace(/([+-] )\\cdot /g, "$1") + " = " + r1) + " et la 2e de même. Un couple qui ne vérifie qu'UNE équation n'est pas solution.",
+      { ctx: "verif", guide: [GN("Remplace " + M("x") + " et " + M("y") + " dans les DEUX équations. Numéro du couple qui les vérifie toutes les deux ?", k, "(" + k + ").")],
+        traps: L.map((t, i) => (t[1] === 0 ? null : { v: i + 1, m: "(" + (i + 1) + ") : " + (ok1(t[0]) || ok2(t[0]) ? "ce couple ne vérifie qu'une des deux équations." : t[1] === 1 ? "x et y sont inversés : vérifie dans les deux équations." : "ce couple ne vérifie pas les équations.") })).filter(Boolean) }); };
+  // substitution : x déjà isolé, ou à isoler (coefficient 1)
+  const substX = () => { const x = nz(-6, 7), y = nz(-5, 6), a = nz(-4, 4), b = x - a * y, c = nz(-4, 5), e = nz(-4, 5), r = c * x + e * y;
+    if (c * a + e === 0 || Math.abs(c * a + e) === 1 || (a === 1 && b === 0)) return null;
+    return QP("Résous par substitution : " + sys("x = " + lin(a, b).replace(/x/g, "y"), lhs([c, e]) + " = " + r) + "." + PAIR, [x, y],
+      "On remplace " + M("x") + " dans la 2e équation : " + M((c * a + e) + "y " + (c * b < 0 ? "- " + -c * b : "+ " + c * b) + " = " + r) + ", donc " + M("y = " + y) + ", puis " + M("x = " + x) + ".",
+      { ctx: "subst-x", guide: [GN("On remplace " + M("x") + " par " + M(lin(a, b).replace(/x/g, "y")) + " dans la 2e équation : " + M((c * a + e) + "y = " + (r - c * b)) + ". " + M("y") + " = ?", y, M("y = " + y) + "."), GP("Puis " + M("x") + " ; réponse « x ; y » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "x d'abord, puis y."), TP([a * y - b, y], "Attention au signe en calculant x.")] }); };
+  const subst2 = () => { const x = nz(-6, 7), y = nz(-5, 6), b = nz(-8, 8), c = nz(-6, 7), e = nz(-9, 9), r1 = x - b * y, r2 = c * x + e * y;
+    if (Math.abs(c) < 2 || c * b + e === 0 || Math.abs(c * b + e) === 1) return null;
+    return QP("Résous par substitution : " + sys(lhs([c, e]) + " = " + r2, lhs([1, -b]) + " = " + r1) + "." + PAIR, [x, y],
+      "On isole " + M("x") + " dans la 2e : " + M("x = " + r1 + (b < 0 ? " - " + -b : " + " + b) + "y") + ". Dans la 1re : " + M((c * b + e) + "y = " + (r2 - c * r1)) + ", " + M("y = " + y) + ", puis " + M("x = " + x) + ".",
+      { ctx: "subst-isoler", guide: [GN("Isole " + M("x") + " dans la 2e équation et remplace dans la 1re : " + M((c * b + e) + "y = " + (r2 - c * r1)) + ". " + M("y") + " = ?", y, M("y = " + y) + "."), GP("Réponse « x ; y » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "x d'abord, puis y."), TP([x, -y], "En isolant x, le terme en y change de côté et de signe.")] }); };
+  // cas particuliers : aucune solution, une infinité (évaluation : « quelle serait la représentation graphique ? »)
+  const special = () => { const a = nz(-5, 6), b = nz(-6, 6), r = nz(-9, 9), k = pk([2, 3, 4, -2]), kind = pk([0, 1, 2]);
+    if (a === b || Math.abs(a) === Math.abs(b)) return null;
+    let c, e, r2; if (kind === 2) { c = nz(-6, 6); e = nz(-6, 6); if (a * e - b * c === 0) return null; r2 = nz(-9, 9); } else { c = k * a; e = k * b; r2 = kind === 1 ? k * r : k * r + pk([-3, -1, 1, 2, 5]); }
+    const ans = kind === 2 ? 1 : kind === 0 ? 2 : 3, sol0 = ["", "Une seule solution : les coefficients ne sont pas proportionnels (" + M(a + " \\cdot " + pT(e) + " \\ne " + pT(b) + " \\cdot " + pT(c)) + ") ; les droites sont sécantes.",
+      "Aucune solution : la 2e équation est la 1re multipliée par " + M(pT(k)) + " à gauche, mais pas à droite (" + M(pT(k) + " \\cdot " + pT(r) + " = " + k * r + " \\ne " + r2) + ") : on arrive à « 0 = " + (r2 - k * r) + " », impossible. Droites parallèles (distinctes).",
+      "Une infinité de solutions : la 2e équation est la 1re multipliée par " + M(pT(k)) + " ; on arrive à « 0 = 0 ». Droites confondues."][ans];
+    return CH("Combien de solutions a le système " + sys(lhs([a, b]) + " = " + r, lhs([c, e]) + " = " + r2) + " ? Que représente-t-il graphiquement ?<br>(1) une seule solution : deux droites sécantes<br>(2) aucune solution : deux droites parallèles<br>(3) une infinité de solutions : deux droites confondues", ans, 3, "Réponse (" + ans + ") : " + sol0,
+      { ctx: "special", guide: [GN("Compare les coefficients : la 2e équation est-elle la 1re multipliée par un même nombre (à gauche ? à droite ?) Numéro ?", ans, "(" + ans + ").")],
+        traps: [1, 2, 3].filter((v) => v !== ans).map((v) => ({ v, m: v === 1 ? "Les coefficients de x et y sont proportionnels : les droites ont la même pente." : v === 2 ? "Les membres de droite suivent aussi le même facteur : c'est la même droite." : "Les membres de droite ne suivent pas le même facteur : droites parallèles distinctes." })) }); };
+
+  // --- problèmes (sysprob) ---
+  // somme et différence de deux nombres relatifs (évaluation, problème 1)
+  const sommeDiff = () => { const x = nz(-30, 25), y = nz(-30, 25); if (x <= y || x + y === 0 || x - y === x + y) return null;
+    return QP("La somme de deux nombres relatifs est égale à " + M(x + y) + ". La différence entre le premier et le second est égale à " + M(x - y) + ". Quels sont ces deux nombres ? Réponds « premier ; second ».", [x, y],
+      sys("x + y = " + (x + y), "x - y = " + (x - y)) + " : en additionnant, " + M("2x = " + 2 * x) + ", " + M("x = " + x) + " ; puis " + M("y = " + (x + y) + " - " + pT(x) + " = " + y) + ".",
+      { ctx: "somme-diff", guide: [GN("Avec " + M("x + y = " + (x + y)) + " et " + M("x - y = " + (x - y)) + ", en additionnant : " + M("2x") + " = ?", 2 * x, M("2x = " + 2 * x) + "."), GP("Réponse « premier ; second » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "Le premier moins le second vaut " + (x - y) + " : le premier est le plus grand."), TP([(x + y) / 2, (x + y) / 2], "Les deux nombres ne sont pas égaux : leur différence vaut " + (x - y) + ".")] }); };
+  // tirelire (évaluation, problème 2)
+  const tirelire = () => { const [v1, v2] = pk([[2, 5], [1, 2], [2, 5], [5, 10]]), n1 = R.int(20, 90), n2 = R.int(15, 70), n = n1 + n2, s = v1 * n1 + v2 * n2;
+    return QP("Dans ma tirelire, il y a " + M(n) + " pièces, toutes de " + v1 + " fr. ou de " + v2 + " fr., pour une somme de " + M(s) + " fr. Combien ai-je de pièces de " + v1 + " fr., puis de " + v2 + " fr. ? Réponds « pièces de " + v1 + " ; pièces de " + v2 + " ».", [n1, n2],
+      sys("x + y = " + n, v1 + "x + " + v2 + "y = " + s) + " : on remplace " + M("x = " + n + " - y") + " : " + M(v1 * n + " + " + (v2 - v1) + "y = " + s) + ", " + M("y = " + n2) + ", " + M("x = " + n1) + ".",
+      { ctx: "tirelire", guide: [GN("Avec " + M("x") + " pièces de " + v1 + " et " + M("y") + " de " + v2 + " : " + M("x + y = " + n) + " et " + M(v1 + "x + " + v2 + "y = " + s) + ". En remplaçant " + M("x = " + n + " - y") + ", " + M((v2 - v1) + "y = " + (s - v1 * n)) + ". " + M("y") + " = ?", n2, M("y = " + n2) + "."), GP("Réponse « pièces de " + v1 + " ; pièces de " + v2 + " » ?", [n1, n2], pairT([n1, n2]) + ".")],
+        traps: [TP([n2, n1], "Dans l'ordre demandé : les pièces de " + v1 + " fr. d'abord.")] }); };
+  // commande inversée et monnaie rendue (évaluation, problème 3)
+  const echange = () => { const [o1, o2, u1, u2] = pk([["pains au chocolat", "croissants", "un pain au chocolat", "un croissant"], ["sandwichs", "jus de fruits", "un sandwich", "un jus de fruits"], ["cahiers", "classeurs", "un cahier", "un classeur"]]), pa = pk([2.5, 3, 2, 3.5, 4]), pb = pa - pk([0.5, 1]), a = R.int(6, 12), b = R.int(3, a - 2), d = (a - b) * (pa - pb);
+    const w = who(), t1 = r6(a * pa + b * pb);
+    return QP(w + " commande " + a + " " + o1 + " et " + b + " " + o2 + " et paie " + M(N(t1)) + " fr. Puis " + w + " se ravise et demande l'inverse : " + b + " " + o1 + " et " + a + " " + o2 + ". Le vendeur lui rend " + M(N(d)) + " fr. Quel est le prix d'" + u1 + ", puis d'" + u2 + " (en fr.) ? Réponds « prix 1 ; prix 2 ».", [pa, pb],
+      sys(a + "x + " + b + "y = " + N(t1), b + "x + " + a + "y = " + N(r6(t1 - d))) + " : en additionnant, " + M((a + b) + "(x + y) = " + N(r6(2 * t1 - d))) + ", " + M("x + y = " + N(r6(pa + pb))) + " ; en soustrayant, " + M((a - b) + "(x - y) = " + N(d)) + ", " + M("x - y = " + N(r6(pa - pb))) + ". Donc " + M("x = " + N(pa)) + " et " + M("y = " + N(pb)) + ".",
+      { ctx: "echange", guide: [GN("Combien coûte la deuxième commande ?", r6(t1 - d), M(N(t1) + " - " + N(d) + " = " + N(r6(t1 - d))) + " fr."), GN("En additionnant les deux équations : " + M((a + b) + "(x + y)") + " = " + N(r6(2 * t1 - d)) + ". Que vaut " + M("x + y") + " ?", r6(pa + pb), M(N(r6(pa + pb)))), GP("Réponse « prix 1 ; prix 2 » ?", [pa, pb], pairT([pa, pb]) + ".")],
+        traps: [TP([pb, pa], "Dans l'ordre demandé."), TP([r6(t1 / (a + b)), r6(t1 / (a + b))], "Les deux articles n'ont pas le même prix.")] }); };
+  // argent donné de l'un à l'autre (évaluation, problème 4)
+  const poches = () => { const y = R.int(8, 30), m = pk([2, 3]), g = pk([4, 5, 6, 8]), x = m * (y + g) + g, d = x - y; const [A, B] = pk([["Xavier", "Yuri"], ["Lina", "Noé"], ["Inès", "Sam"]]);
+    return QP(A + " a dans ses poches " + d + " fr. de plus que " + B + ". Si " + A + " donne " + g + " fr. à " + B + ", " + A + " aura exactement " + (m === 2 ? "deux" : "trois") + " fois plus d'argent que " + B + ". Combien a chacun ? Réponds « " + A + " ; " + B + " ».", [x, y],
+      sys("x = y + " + d, "x - " + g + " = " + m + "(y + " + g + ")") + " : " + M("y + " + d + " - " + g + " = " + m + "y + " + m * g) + ", " + M((m - 1) + "y = " + (d - g - m * g)) + ", " + M("y = " + y) + ", " + M("x = " + x) + ". Contrôle : " + (x - g) + " = " + m + " · " + (y + g) + ".",
+      { ctx: "poches", guide: [GN("Avec " + M("x") + " (" + A + ") et " + M("y") + " (" + B + ") : " + M("x = y + " + d) + " et " + M("x - " + g + " = " + m + "(y + " + g + ")") + ". En remplaçant, " + M((m - 1 === 1 ? "" : m - 1) + "y = " + (d - g - m * g)) + ". " + M("y") + " = ?", y, M("y = " + y) + "."), GP("Réponse « " + A + " ; " + B + " » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "Dans l'ordre demandé : " + A + " d'abord."), TP([m * (y + g) + g - 2 * g, y], "Après le don, " + A + " a " + g + " fr. de moins ET " + B + " " + g + " fr. de plus.")] }); };
+  // deux nombres, coefficients (niveau 3)
+  const nombres3 = () => { const x = nz(-12, 15), y = nz(-12, 15), a = pk([2, 3, 4]), b = pk([3, 5, 2]); if (a === b || x === y) return null; const s = a * x + b * y, d = x - y;
+    return QP("Le " + (a === 2 ? "double" : a === 3 ? "triple" : "quadruple") + " d'un premier nombre augmenté du " + (b === 2 ? "double" : b === 3 ? "triple" : "quintuple") + " d'un second vaut " + M(s) + ". La différence entre le premier et le second vaut " + M(d) + ". Quels sont ces nombres ? Réponds « premier ; second ».", [x, y],
+      sys(a + "x + " + b + "y = " + s, "x - y = " + d) + " : " + M("x = y " + (d < 0 ? "- " + -d : "+ " + d)) + ", " + M((a + b) + "y " + (a * d < 0 ? "- " + -a * d : "+ " + a * d) + " = " + s) + ", " + M("y = " + y) + ", " + M("x = " + x) + ".",
+      { ctx: "nombres", guide: [GN("Isole " + M("x = y " + (d < 0 ? "- " + -d : "+ " + d)) + " et remplace : " + M((a + b) + "y = " + (s - a * d)) + ". " + M("y") + " = ?", y, M("y = " + y) + "."), GP("Réponse « premier ; second » ?", [x, y], pairT([x, y]) + ".")],
+        traps: [TP([y, x], "Dans l'ordre : le premier d'abord."), TP([x, -y], "Vérifie le signe : " + M("x - y = " + d) + ".")] }); };
+
+  // vérifier un couple, à l'envers : trouver les coefficients pour qu'un couple donné soit solution (niveau 3)
+  const verifParam = () => { const x0 = nz(-4, 5), y0 = nz(-4, 5), a = nz(-5, 6), b = nz(-5, 6), m = nz(-4, 5), e = nz(-3, 4); if (Math.abs(x0) === 1 || a === m) return null;
+    const c = a * x0 + b * y0, d = m * x0 + e * y0;
+    return QP("Le couple " + pairT([x0, y0]) + " est solution du système " + sys("a x " + (b < 0 ? "- " + (b === -1 ? "" : -b) : "+ " + (b === 1 ? "" : b)) + "y = " + c, "m x " + (e < 0 ? "- " + (e === -1 ? "" : -e) : "+ " + (e === 1 ? "" : e)) + "y = " + d) + ". Trouve " + M("a") + " et " + M("m") + ". Réponds « a ; m ».", [a, m],
+      "On remplace " + M("x = " + x0) + " et " + M("y = " + y0) + " : " + M(pT(x0) + "a " + (b * y0 < 0 ? "- " + -b * y0 : "+ " + b * y0) + " = " + c) + ", donc " + M("a = " + a) + " ; " + M(pT(x0) + "m " + (e * y0 < 0 ? "- " + -e * y0 : "+ " + e * y0) + " = " + d) + ", donc " + M("m = " + m) + ".",
+      { ctx: "verif-param", guide: [GN("Dans la 1re équation, remplace " + M("x") + " et " + M("y") + " : " + M(pT(x0) + "a = " + (c - b * y0)) + ". " + M("a") + " = ?", a, M("a = " + a) + "."), GP("De même dans la 2e ; réponse « a ; m » ?", [a, m], pairT([a, m]) + ".")],
+        traps: [TP([m, a], "Dans l'ordre : a d'abord."), TP([c / x0, d / x0], "Il faut d'abord retirer le terme en y avant de diviser par x.")] }); };
+  SYS2[1].push(verif, substX);
+  SYS2[3].push(verifParam);
+  SYS2[2].push(subst2, special);
+  SPROB[1].push(sommeDiff, tirelire);
+  SPROB[2].push(echange);
+  SPROB[3].push(poches, nombres3);
+
   const ALL = { sys2: SYS2, sysprob: SPROB, sysgraph: SGRAPH, sys3: SYS3, affine: AFF, affzero: AZ, sysineq: SI, ineq: IQ };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
@@ -648,9 +736,23 @@
     sysineq: "Résous chaque inéquation (en retournant le sens si tu divises par un négatif), puis garde la partie commune.",
     ineq: "Comme une équation : on isole x. Mais en multipliant ou divisant par un nombre négatif, on retourne le sens de l'inégalité.",
   });
+  /* 30.11 (« prêt pour le test » 11e, ch. 9) : techniques de sys2 et sysprob (grille « Je sais… », test complet hors CO ; au CO :
+     11FA4.01–04 avec leurs formes, tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
+  if (typeof TECH !== "undefined") Object.assign(TECH, {
+    sys2: [
+      ["Vérifier qu'un couple est solution ; nombre de solutions (droites sécantes, parallèles, confondues)", ["verif", "special", "verif-param"]],
+      ["Résoudre par substitution", ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]],
+      ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]],
+    ],
+    sysprob: [
+      ["Nombres et géométrie (somme, différence, chiffres, rectangle)", ["somme-diff", "rectangle", "chiffres", "nombres"]],
+      ["Quantités et prix (billets, pièces, mélanges, achats)", ["billets", "tirelire", "melange", "echange", "concentration", "fete"]],
+      ["Situations qui changent (âges, argent donné, vitesses)", ["ages", "courant", "trains", "poches"]],
+    ],
+  });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-    sys2: ["Résoudre par substitution ou addition", "Combinaison, solutions fractionnaires", "Systèmes à fractions, droite par deux points"],
-    sysprob: ["Mettre en système (âges, billets, rectangle)", "Mélanges, courant, chiffres", "Concentrations, rencontres, achats"],
+    sys2: ["Vérifier un couple, substitution, addition", "Isoler puis substituer, combinaison, nombre de solutions", "Systèmes à fractions, droite par deux points, abonnement"],
+    sysprob: ["Mettre en système (somme et différence, pièces, âges, rectangle)", "Mélanges, commande inversée, courant, chiffres", "Argent donné, concentrations, rencontres"],
     sysgraph: ["Lire et calculer une intersection", "Parallèles ou confondues : paramètre", "Unicité, droites concourantes"],
     sys3: ["Système triangulaire, simple", "Élimination de Gauss", "Parabole par trois points, problèmes"],
     affine: ["Image, pente, tarif", "Expression par deux points, antécédent, graphique", "Parallèles, comparaison, conversion"],

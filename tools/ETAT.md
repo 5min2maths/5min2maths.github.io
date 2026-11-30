@@ -105,7 +105,14 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sujet : « Deux longueurs », « Le papillon ». Bug : « compter » et « compter-decimaux » jamais servis (corrigé). Rapport
   `archive/contenu_thales11_30-11.md`, planche `5min2maths-presentation/controle/thales_11e/index.html`. **À décider** :
   triangles semblables dans Thalès (théorie 11LS) ; « parallèles ? » en choix suffit-il ; ombre au dixième.
-  Suivant dans l'ordre des tests : 9. Systèmes (test 13, 30.04).
+- **9. Systèmes de 11e « prêt pour le test »** (test 13 de la 11LS, 30.04 ; `agent/contenu`, NON fusionné) : modelé sur les
+  évaluations Systèmes de 11e de l'enseignant : « lequel de ces couples est solution ? » (11FA4.01 enfin rattachée), x isolé /
+  à isoler, « combien de solutions ? » (droites sécantes, parallèles, confondues), coefficients pour qu'un couple soit
+  solution ; problèmes : somme et différence, tirelire, commande inversée, argent donné ; TECH sys2 3, sysprob 3 ; sujet
+  propre à la 11e `RICH.sys11` (avant : celui de la 1re Collège). Rapport `archive/contenu_systemes11_30-11.md`, planche
+  `5min2maths-presentation/controle/systemes_11e/index.html`. **À décider** : résolution graphique en 11e ; problèmes de 1re
+  gardés (courant, concentration, trains).
+  Suivant dans l'ordre des tests : 10. Fonctions (tests 14–16, 14.05, 27.05, 18.06).
 
 ## File d'attente (30.11 et après)
 

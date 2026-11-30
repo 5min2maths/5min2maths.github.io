@@ -158,6 +158,51 @@
       sol: ul(["<b>Faux</b> : " + M("\\frac{2}{5} = 0{,}4") + " et " + M("\\frac{3}{7} \\approx 0{,}43") + " ; rapports différents.", "<b>Vrai</b>."]) }),
   ];
 
+  // ===================== 9. Systèmes d'équations (30.11, « prêt pour le test ») =====================
+  /* Modelé sur les évaluations « Systèmes » de 11e de l'enseignant (technique : même système par substitution puis par
+     combinaison, système sans solution ou à une infinité, représentation graphique ; problèmes en quatre temps : inconnues,
+     système, résolution, phrase réponse). Avant, la 11e tirait RICH.sys1c (1re Collège : systèmes à 3 inconnues, affines). */
+  const SYS = (a, b) => M("\\begin{cases} " + a + " \\\\ " + b + " \\end{cases}");
+  const pT2 = (v) => (v < 0 ? "(" + v + ")" : String(v));
+  const sg = (v, t) => (v < 0 ? " - " : " + ") + (Math.abs(v) === 1 ? "" : Math.abs(v)) + t;
+  const EXSY = [
+    () => { let x, y, a, b, c, e; do { x = pk([-3, -2, 1, 2, 3, 4]); y = pk([-2, -1, 1, 2, 3]); a = pk([1, 2, 3]); b = pk([2, 3, 4, -2]); c = pk([2, 3, 4, 5]); e = pk([-1, -2, -3, -4]); } while (a * e - b * c === 0 || x === y);
+      const r1 = a * x + b * y, r2 = c * x + e * y, E1 = (a === 1 ? "" : a) + "x" + sg(b, "y") + " = " + r1, E2 = c + "x" + sg(e, "y") + " = " + r2;
+      return X({ id: "sys2", lv: 2, titre: "Deux méthodes",
+        q: "On considère le système " + SYS(E1, E2) + ".",
+        parts: [{ label: "Résous-le par substitution.", pts: 2 }, { label: "Résous-le par combinaison linéaire (élimination).", pts: 2 }, { label: "Vérifie ta solution dans les deux équations.", pts: 1 }],
+        sol: ul([(a === 1 ? "On isole " + M("x = " + r1 + sg(-b, "y")) + " dans la 1re et on remplace dans la 2e." : "On isole une inconnue dans une équation et on remplace dans l'autre.") + " Solution " + M("(" + x + " \\,;\\, " + y + ")") + ".",
+          "On multiplie la 1re par " + M(c) + " et la 2e par " + M(a) + ", puis on soustrait : " + M((b * c - e * a) + "y = " + (r1 * c - r2 * a)) + ", " + M("y = " + y) + ", puis " + M("x = " + x) + ".",
+          M(a + " \\cdot " + pT2(x) + (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT2(y) + " = " + r1) + " et " + M(c + " \\cdot " + pT2(x) + (e < 0 ? " - " : " + ") + Math.abs(e) + " \\cdot " + pT2(y) + " = " + r2) + " : les deux égalités sont vraies."]), vals: [x, y] }); },
+    () => { const a = pk([2, 3, 4]), b = pk([-5, 5, -3, 3]), r = pk([1, 2, 7, -4]), k = pk([2, 3, 4]), d = pk([1, 2, -1, 3]);
+      return X({ id: "sys2", lv: 3, titre: "Combien de solutions ?",
+        q: "On considère les deux systèmes " + SYS(a + "x" + sg(b, "y") + " = " + r, k * a + "x" + sg(k * b, "y") + " = " + (k * r + d)) + " et " + SYS(a + "x" + sg(b, "y") + " = " + r, k * a + "x" + sg(k * b, "y") + " = " + k * r) + ".",
+        parts: [{ label: "Résous le premier système. Que se passe-t-il ?", pts: 2 }, { label: "Résous le second système. Que se passe-t-il ?", pts: 2 }, { label: "Quelle est la représentation graphique de chacun ?", pts: 1 }],
+        sol: ul(["La 2e équation est la 1re multipliée par " + M(k) + " à gauche, pas à droite : on arrive à " + M("0 = " + d) + ", impossible. Aucune solution.", "La 2e est exactement la 1re multipliée par " + M(k) + " : on arrive à " + M("0 = 0") + ". Une infinité de solutions (tous les couples de la droite " + M(a + "x" + sg(b, "y") + " = " + r) + ").", "Premier : deux droites parallèles (distinctes). Second : deux droites confondues."]) }); },
+    () => { const [v1, v2] = pk([[2, 5], [1, 2], [5, 10]]), n1 = R.int(30, 90), n2 = R.int(20, 70), n = n1 + n2, s = v1 * n1 + v2 * n2;
+      return X({ id: "sysprob", lv: 2, titre: "La tirelire",
+        q: "Dans ma tirelire, il y a " + M(n) + " pièces, toutes de " + v1 + " fr. ou de " + v2 + " fr. En tout, cela fait " + M(s) + " fr.",
+        parts: [{ label: "Définis clairement les inconnues " + M("x") + " et " + M("y") + ".", pts: 1 }, { label: "Pose un système de deux équations.", pts: 2 }, { label: "Résous-le avec la méthode de ton choix.", pts: 2 }, { label: "Réponds au problème par une phrase.", pts: 1 }],
+        sol: ul([M("x") + " = nombre de pièces de " + v1 + " fr., " + M("y") + " = nombre de pièces de " + v2 + " fr.", SYS("x + y = " + n, (v1 === 1 ? "" : v1) + "x + " + v2 + "y = " + s), M("x = " + n + " - y") + " : " + M(v1 * n + " + " + (v2 - v1) + "y = " + s) + ", " + M("y = " + n2) + ", " + M("x = " + n1) + ".", "J'ai " + n1 + " pièces de " + v1 + " fr. et " + n2 + " pièces de " + v2 + " fr."]), vals: [n1, n2] }); },
+    () => { const pa = pk([2.5, 3, 3.5]), pb = pa - pk([0.5, 1]), a = R.int(8, 12), b = R.int(4, 7), t1 = r6(a * pa + b * pb), d = r6((a - b) * (pa - pb)), w = who();
+      return X({ id: "sysprob", lv: 3, titre: "La commande inversée",
+        q: w + " commande " + a + " pains au chocolat et " + b + " croissants, et paie " + Q(t1, "fr.") + " Puis " + w + " se ravise et demande l'inverse : " + b + " pains au chocolat et " + a + " croissants. Le boulanger rend " + Q(d, "fr."),
+        parts: [{ label: "Définis les inconnues et pose un système.", pts: 2 }, { label: "Résous-le.", pts: 2 }, { label: "Réponds par une phrase, puis vérifie avec la monnaie rendue.", pts: 1 }],
+        sol: ul([M("x") + " = prix d'un pain au chocolat, " + M("y") + " = prix d'un croissant : " + SYS(a + "x + " + b + "y = " + N(t1), b + "x + " + a + "y = " + N(r6(t1 - d))), "En additionnant : " + M("x + y = " + N(r6(pa + pb))) + " ; en soustrayant : " + M("x - y = " + N(r6(pa - pb))) + " ; donc " + M("x = " + N(pa)) + ", " + M("y = " + N(pb)) + ".", "Un pain au chocolat coûte " + N(pa).replace("{,}", ",") + " fr. et un croissant " + N(pb).replace("{,}", ",") + " fr. ; " + M((a - b) + " \\cdot " + N(r6(pa - pb)) + " = " + N(d)) + " fr. rendus."]), vals: [pa, pb] }); },
+  ];
+  const RAISONS2 = [
+    () => { const x = pk([2, 3, 4]), y = pk([-1, 1, 2]), b = pk([2, 3]), r1 = x - b * y, c = pk([2, 3]), e = pk([1, 2, 4]), r2 = c * x + e * y, w = who(), fy = (r2 - c * r1) / (e - c * b) /* erreur : x = r1 - by */;
+      if (e === c * b || e + c * b === 0) return X({ id: "sys2", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.", parts: [{ label: "« Un système de deux équations a toujours une seule solution. »", pts: 1 }, { label: "« Si le couple vérifie la 1re équation, il est solution du système. »", pts: 1 }], sol: ul(["<b>Faux</b> : il peut n'en avoir aucune (droites parallèles) ou une infinité (droites confondues).", "<b>Faux</b> : il doit vérifier les DEUX équations."]) });
+      return X({ id: "sys2", lv: 2, titre: "Trouve l'erreur",
+        q: "Pour résoudre " + SYS("x" + sg(-b, "y") + " = " + r1, c + "x" + sg(e, "y") + " = " + r2) + ", " + w + " écrit : « " + M("x = " + r1 + sg(-b, "y")) + " ». Puis " + w + " remplace dans la 2e équation et trouve " + M("y \\approx " + N(Math.round(fy * 100) / 100)) + ".",
+        parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Résous correctement le système.", pts: 2 }],
+        sol: ul([w + " a isolé " + M("x") + " sans changer le signe : " + M("x" + sg(-b, "y") + " = " + r1) + " donne " + M("x = " + r1 + sg(b, "y")) + ".", M(c + "(" + r1 + sg(b, "y") + ")" + sg(e, "y") + " = " + r2) + ", " + M("y = " + y) + ", " + M("x = " + x) + "."]) }); },
+    () => X({ id: "sysprob", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.",
+      parts: [{ label: "« Un système de deux équations a toujours une seule solution. »", pts: 1 }, { label: "« Si un couple vérifie la 1re équation, il est solution du système. »", pts: 1 }, { label: "« Deux droites parallèles distinctes correspondent à un système sans solution. »", pts: 1 }],
+      sol: ul(["<b>Faux</b> : aucune (droites parallèles) ou une infinité (droites confondues) sont possibles.", "<b>Faux</b> : il doit vérifier les DEUX équations.", "<b>Vrai</b> : les droites n'ont aucun point commun."]) }),
+  ];
+  RICH.sys11 = { ids: ["sys2", "sysprob"], label: "Systèmes d'équations", ex: EXSY, raison: RAISONS2, minutes: 45, grades: [11] };
+
   // ===================== 10. Fonctions =====================
   const EXF = [
     () => { const F0 = pk([3, 4, 5]), p = pk([2, 2.5, 3]), xs = [2, 5, 10];
