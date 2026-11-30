@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 29.11.2026 au soir (ménage : publié, fusionné à publier, file du 30.11)
+Dernière mise à jour : 30.11.2026 matin (commentaires, référentiel cycle CO, agent logo ref6)
 
 ## Agents (structure du 28.11)
 
@@ -54,9 +54,23 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## Fait le 30.11 (master, à publier ce soir)
+
+- Commentaires de l'auteur du 29.11 : « Discriminant Δ » ; bonus du problème de la semaine propre à chaque classe (7 → 37
+  pépites), bilan « dont +30 » / « déjà gagné » ; automatismes introuvables = bug déjà corrigé (4fcf391) (8c4b411, 561e834).
+- **Point 0 fait : « Mes compétences » CO = référentiel cycle** (561e834) : 245 compétences par chapitre (ordre du cours,
+  titres de « En ce moment en classe »), champ du PER en petit, sans section ; 9e 55/75, 10e 75/84, 11e 73/86 avec questions ;
+  `tools/ref_co.py` (LIENS, FORMES ; ancien générateur PER : `archive/ref_co_per_25-11.py`) ; écarts et liste par section
+  pour l'enseignant : `tools/referentiel_cycle_ecarts.md` (conforme ; 5 points mineurs à trancher). Utilisation validée par
+  l'enseignant (30.11). Reste : grille du Jour J sur ces compétences ; ensco sans compétence.
+- Échecs de la nuit du 29.11 (stockage, separation, questions/qcm) : périmés (master du matin), tous verts sur master.
+  Nuit du 30.11 : kp_stable échoue au hasard (clavier qui bouge de 2–3 px, cas différents à chaque fois) → /entretien ;
+  parcours « navigateur sorti sans résultat » sous charge (passe seul).
+- Agent /app logo ref6 lancé (worktree app) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
+
 ## File d'attente (30.11 et après)
 
-0. **DÉCISION 29.11 soir — CO : référentiel cycle + prescriptions cantonales** (remplace le PER brut de src/ref_co.js
+0. **[FAIT 30.11, voir plus haut] DÉCISION 29.11 soir — CO : référentiel cycle + prescriptions cantonales** (remplace le PER brut de src/ref_co.js
    dans « Mes compétences », puis grille Jour J). Sources : `~/Dropbox/2026-2027/Bude/Groupe Maths/Banque commune/
    Referentiel/referentiel_cycle.csv` (245 compétences, par chapitre, CT / LC / LS, champ PER ; brouillon du 09.11) et
    `~/Dropbox/2026-2027/Bude/PER/` (prescriptions cantonales = référence prioritaire, indications pédagogiques 2023, plans
