@@ -1916,7 +1916,27 @@ function carnetSweep() {
 // Plan d'une séance « carnet » : d'abord celles à moitié effacées, puis les plus anciennes ; filtre optionnel de notions.
 function carnetPlan(n = 5, only) {
   const c = (state.carnet || []).filter((x) => !only || only.includes(x.id));
-  return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).slice(0, n).map(([x]) => x.id + "|" + x.d + "|carnet");
+  /* 30.11 : 4e champ = code de la question ratée (carnetJumelle : même forme, autres nombres) */
+  return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).slice(0, n).map(([x]) => x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : ""));
+}
+/* 30.11 (commentaire de l'auteur sur fracops-3-u3h, « À polir : les valeurs restent identiques ? il suffit de faire faux puis de
+   refaire avec les valeurs précédentes ? j'ai vraiment eu le cas ») : la question à polir reprend la MÊME FORME (ctx) et le
+   même niveau que l'erreur, avec des nombres OBLIGATOIREMENT différents (énoncé et réponse comparés à ceux de l'erreur ;
+   avant : n'importe quelle question de la notion, et l'anti-répétition d'Engine.make ne voyait pas les questions rejouées). */
+function carnetJumelle(code, id, d, fallback) {
+  let e = null; try { e = Engine.fromCode(code); } catch (err) { e = null; }
+  if (!e || e.id !== id) return fallback;
+  const sig = (x) => String(x.q).replace(/\s+/g, " ") + "#" + JSON.stringify(x.spec && (x.spec.value !== undefined ? x.spec.value : x.spec));
+  let eF = e; try { eF = Engine.finalize(state, id, { ...e }); } catch (err) {}
+  const bad = new Set([sig(e), sig(eF)]), lv = +String(code).split("-")[1] || d;
+  const ok = (x) => x && !x.parts === !e.parts && x.spec && !bad.has(sig(x)) && !(Engine.horsCO && Engine.horsCO(state, id, x));
+  for (let t = 0; t < 150; t++) {
+    let x = null; try { x = Engine.finalize(state, id, Engine.build(id, lv, undefined, state.profile)); } catch (err) { x = null; }
+    if (ok(x) && (!e.ctx || x.ctx === e.ctx)) { x.d = d; return x; }
+  }
+  /* forme introuvable avec d'autres nombres : une autre question de la notion, jamais identique à l'erreur */
+  for (let t = 0; t < 30 && fallback && bad.has(sig(fallback)); t++) fallback = Engine.make(state, id, d);
+  return fallback;
 }
 /* 27.11 (revue, n° 7 : Lucie, « Effacer mes erreurs (5 questions) » en 7:05 après une séance de 5:06) : élève en grande
    difficulté (Engine.struggling) : 3 questions au plus ; sinon 5. */
@@ -2241,6 +2261,7 @@ function nextQuestion(redo) {
   /* 24.11 (ergonomie) : le type de question n'est rappelé que s'il change dans la séance (« Révision · 1 sur 4 · Révision » doublait le titre). */
   let q = redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : Engine.make(state, id, session.weekly || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !forceProb);
   /* 26.11 (revue p5, n° 2) : « Me tester » d'un objectif : seulement les formes de la notion rattachées à CET objectif */
+  if (!redo && kind === "carnet" && parts[3]) q = carnetJumelle(parts[3], id, level || q.d, q); /* 30.11 : même forme, autres nombres */
   if (!redo && session.ctest && session.ctest.forms && session.ctest.forms[id]) { const F = session.ctest.forms[id]; for (let k = 0; k < 60 && q && !F.includes(q.ctx); k++) q = Engine.make(state, id, level); }
   /* 26.11 (revue p6, n° 12 : « Me tester » 9e, deux fois le même parallélogramme, « le triple » puis « le quadruple de son
      voisin ») : une forme au plus une fois par test (ctx, sinon l'énoncé sans ses nombres ni son multiple). */
