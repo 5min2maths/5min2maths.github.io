@@ -522,7 +522,7 @@ R6_BG, R6_RING = "#fff4cc", "#F2B705"
 # disque ; la pépite (géométrie φ et spirale intactes) est réduite à 88 % et décalée en bas à gauche pour lui faire place.
 # Trois couleurs proposées : brun (par défaut, le plus lisible sur le crème), or cerné de brun, bleu de l'app.
 R6_SQ_STYLES = {"brun": ("#6B3E00", None), "or": ("#F2B705", "#7A4300"), "bleu": (BLUE, None)}
-R6_SQ_DEFAUT = "brun"
+R6_SQ_DEFAUT = "bleu"  # 30.11 : choix de l'enseignant (² bleu de l'app)
 
 
 def r6_sq(style=R6_SQ_DEFAUT):
