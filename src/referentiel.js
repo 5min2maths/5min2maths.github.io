@@ -24,7 +24,7 @@ const Referentiel = (() => {
       allowed: () => true,
       track: () => "",
       title: "cycle d'orientation",
-      intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+      intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
     },
     /* 26.11 (phase MP) : objectifs du plan d'études MP, groupés « Semestre n — chapitre » ; année = MP 1re–4e. Les
        questions viennent seulement du catalogue MP (catalogOnly) : jamais une notion propre au Collège ou au CO. */
@@ -37,7 +37,7 @@ const Referentiel = (() => {
       track: () => "",
       catalogOnly: () => [12, 13, 14, 15].map((grade) => ({ system: "CH", grade, track: "mp", minutes: 5 })),
       title: "maturité professionnelle",
-      intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+      intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
     },
     MATU: {
       data: () => (typeof REF_MATU !== "undefined" ? REF_MATU : null),
@@ -48,7 +48,7 @@ const Referentiel = (() => {
       allowed: (p, niv) => niv === 0 || (niv === 1 ? p.niv === "R" : p.niv !== "R"),
       track: (p) => (p.grade >= 14 ? (p.niv === "R" ? "MA2" : "MA1") : ""),
       title: "Collège",
-      intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+      intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
     },
     /* 25.11 (phase France) : items officiels de la classe (attendus de fin d'année au collège, capacités attendues et
        automatismes au lycée), groupés par domaine (collège) ou partie du programme (lycée). Classe = grade du profil
@@ -68,7 +68,7 @@ const Referentiel = (() => {
       fr: true,
       title: "programme de mathématiques",
       intro: (p) => (p.grade <= 9 ? "Les attendus de fin d'année du programme officiel de mathématiques de ta classe." : "Les capacités attendues et les automatismes du programme officiel de mathématiques de ta classe.")
-        + " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+        + " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » : si tout juste avec une question difficile, ou deux jours consécutifs.",
     },
   };
   const cache = {};

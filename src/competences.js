@@ -220,10 +220,18 @@ function compsOf(id) {
 function compSix(rec) {
   const E = Array.isArray(rec.e) ? rec.e.filter((x) => Array.isArray(x)) : [];
   if (E.length < 3 && (rec.n || rec.r.length) > E.length) return !!rec.hi && Math.max(rec.r.length, rec.n || 0) >= 6;
-  const ok = E.filter((x) => x[2] === 1);
-  return ok.length >= 3 && new Set(ok.map((x) => x[0])).size >= 2 && ok.some((x) => x[1] >= 2)
-    && new Set(ok.map((x) => x[3]).filter(Boolean)).size >= 2 && !E.slice(-3).some((x) => x[2] < 0.5);
+  /* 30.11 (enseignant ; commentaire « testé 2 fois, tout juste 2 fois, note 5, je comprends pas » ; « l'élève qui a tout bon,
+     ça l'ennuie de refaire la même chose avec d'autres valeurs s'il sait faire ») : 6 si TOUT JUSTE (du premier coup), au
+     choix : (a) avec au moins une question difficile (niveau 3) parmi les 3 dernières réponses, toutes justes ; (b) deux
+     jours CONSÉCUTIFS sans erreur, et aucune erreur depuis. Avant : 3 réussites sur 2 jours différents, niveau 2, 2 formes. */
+  const last3 = E.slice(-3);
+  if (last3.length === 3 && last3.every((x) => x[2] === 1) && last3.some((x) => x[1] >= 3)) return true;
+  const days = [...new Set(E.map((x) => x[0]))].sort(), perfect = (d) => E.filter((x) => x[0] === d).every((x) => x[2] === 1);
+  for (let i = 1; i < days.length; i++)
+    if (addDays(days[i - 1], 1) === days[i] && perfect(days[i - 1]) && perfect(days[i]) && E.filter((x) => x[0] > days[i]).every((x) => x[2] === 1)) return true;
+  return false;
 }
+const SIX_TXT = "6 : si tout juste avec une question difficile, ou deux jours consécutifs"; /* 30.11 : texte unique de la règle (intros, mention sous un 5) */
 function compNote(rec) {
   if (!rec || rec.r.length < 3) return null;
   const avg = rec.r.reduce((a, b) => a + b, 0) / rec.r.length, n = Math.round((1 + 5 * avg) * 2) / 2;
