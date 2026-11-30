@@ -105,6 +105,15 @@ Avant (`#v=sansexemple`) → après (règle de la branche) :
    (donner toutes les sous-étapes sauf la dernière), ou couper davantage de corrigés. Non fait (au-delà du périmètre).
 5. Captures à valider (planche), puis fusion.
 
+## Tests (30.11, après fusion de master 3e54e9d dans la branche)
+
+`parcours#section=exemples30,faibles27`, `seance`, `revues_eleves`, `chapitre_classe`, `adaptivite`, `fumee`, `ecrans`,
+`grades_annee` (boucle de fin de séance adaptée : l'élève qui ne sait pas reçoit un exemple, « J'ai compris → à moi ») :
+verts, sauf `seance#section=evacom` (« carte sous Mon test (test prévu) ») qui **échoue aussi sur master** (pas lié).
+`poids` : non mesurable dans le worktree (docs/ pas reconstruit) ; ajout ≈ 3,6 Ko gzip (app.js 1,9, engine.js 1,6,
+style.css 0,1, commentaires compris) : vérifier les plafonds de `tests/poids.html` à la fusion. La page `parcours`
+entière plante parfois le navigateur (aussi la nuit du 30.11, avant ce lot) : sections lancées par groupes.
+
 ## Reste / limites
 
 - La simulation ne mesure pas l'effet réel d'un exemple résolu (hypothèse) : à regarder dans les signaux de la 11LS
