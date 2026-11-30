@@ -90,6 +90,16 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Logo R6 (ref6) fait sur `agent/app` (5b9f609, non fusionné) : planche `5min2maths-presentation/controle/logo_ref6/index.html`.
   Choix de l'enseignant (30.11) : fond des icônes crème cerclé d'or (appliqué). ² à remettre dans l'icône (agent relancé) ; écran d'ouverture : reste clair en thème sombre (décision du 30.11).
 
+- **7. Angles de 11e « prêt pour le test »** (test 11 de la 11LS, 12.03 ; `agent/contenu`, NON fusionné) : niveaux = difficulté
+  (1, 2, 3 propriétés enchaînées), techniques mélangées (TECH angles 4, cercthales 3) ; 20 formes nouvelles modelées sur
+  l'évaluation Angles de 11e de l'enseignant (chaînes dans un cercle de centre O) et le MER (ES12–16, ES22, ES24) ;
+  « quelle propriété ? » (11ES2.06) ; figures construites à partir des valeurs (1'834 « ? » mesurés = réponse ; section
+  `questions#figs_angles11`) ; Jour J : 11ES2.01–06 avec FORMES (test complet 6 questions), contrôle `tests/ref_co.js` ;
+  sujet `RICH.ang11` au format de l'évaluation. Rapport `archive/contenu_angles11_30-11.md`, planche
+  `5min2maths-presentation/controle/angles_11e/index.html`. **À décider** : tangente (absente de la théorie 11LS) ;
+  réciproque « parallèles ? » ; pas encore de dossier d'exercices Angles (recaler quand il existera).
+  Suivant dans l'ordre des tests : 8. Thalès (test 12, 16.04).
+
 ## File d'attente (30.11 et après)
 
 0. **[FAIT 30.11, voir plus haut] DÉCISION 29.11 soir — CO : référentiel cycle + prescriptions cantonales** (remplace le PER brut de src/ref_co.js

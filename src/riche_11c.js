@@ -16,41 +16,90 @@
   const P1 = (n) => (n === 1 ? "" : "s");
 
   // ===================== 7. Angles =====================
+  /* 30.11 (« prêt pour le test », ch. 7) : exercices au format de l'évaluation de 11e de l'enseignant (« Détermine la mesure de
+     tous les angles indiqués », figure, « le point O est toujours le centre du cercle », citer la propriété) et du MER 11e
+     (ES12–ES14 parallèle par un sommet, ES22 déductions dans un cercle, ES24 quadrilatère inscrit, ES13 discussion).
+     Avant : passage piéton (un seul angle) et cerf-volant (somme des angles, 9e) — retirés. Figures : ANG11 (ch11_ang.js),
+     construites à partir des valeurs (fidèles). */
+  const AG = typeof ANG11 !== "undefined" ? ANG11 : null;
+  const OCt = "Le point " + M("O") + " est le centre du cercle. ";
   const EXA = [
-    () => { const a = pk([35, 42, 48, 55, 62]);
-      return X({ id: "angles", lv: 1, titre: "Le passage piéton",
-        q: "Deux bords de route parallèles sont coupés par un passage piéton en biais. Le passage fait un angle de " + M(a + "°") + " avec le premier bord.",
-        parts: [{ label: "Quel angle fait-il avec le second bord, du côté opposé (alterne-interne) ? Justifie.", pts: 1 }, { label: "Quel angle fait-il avec le second bord, du même côté (entre les deux bords) ?", pts: 1 }],
-        sol: ul([M(a + "°") + " : avec des droites parallèles, les angles alternes-internes sont égaux.", M("180° - " + a + "° = " + (180 - a) + "°") + " : angles co-intérieurs supplémentaires."]) }); },
-    () => { const a = pk([38, 46, 52, 64]), b = pk([71, 77, 83]);
-      return X({ id: "angles", lv: 1, titre: "Le cerf-volant",
-        q: "Les deux baguettes d'un cerf-volant forment, avec la toile, un triangle dont deux angles mesurent " + M(a + "°") + " et " + M(b + "°") + ".",
-        parts: [{ label: "Calcule le troisième angle.", pts: 1 }, { label: "Le triangle est-il rectangle ? isocèle ? Justifie.", pts: 1 }],
-        sol: ul([M("180° - " + a + "° - " + b + "° = " + (180 - a - b) + "°") + ".", (180 - a - b === 90 ? "Il est rectangle. " : "Il n'est pas rectangle (aucun angle de 90°). ") + ([a, b, 180 - a - b].some((x, i, t) => t.indexOf(x) !== i) ? "Il est isocèle (deux angles égaux)." : "Il n'est pas isocèle (trois angles différents).")]) }); },
+    // évaluation de 11e, question 2 : triangle inscrit, rayons, angle au centre
+    () => { let g, a; do { g = R.int(40, 70); a = R.int(45, 78); } while (180 - a - g < 35 || 180 - a - g > 80 || a - (90 - g) < 12 || 90 - a < 10);
+      const x = a - (90 - g), b = 180 - a - g;
+      const fig = AG ? AG.circ({ A: 270 - g, B: 270 + g, C: 270 + g + 2 * a }, ["AB", "BC", "CA", "OA", "OB", "OC"], [["O", "A", "B", 2 * g + "°", 14], ["O", "B", "C", "γ", 22], ["A", "O", "C", x + "°", 30], ["A", "B", "O", "α", 18], ["C", "A", "B", "β"], ["B", "C", "O", "δ", 26]]) : "";
+      return X({ id: "angles", lv: 3, titre: "Angles dans un cercle",
+        q: OCt + "Le triangle " + M("ABC") + " est inscrit dans le cercle ; " + M("\\widehat{AOB} = " + 2 * g + "°") + " et " + M("\\widehat{OAC} = " + x + "°") + ". Détermine la mesure des angles indiqués. Cite chaque fois la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{OAB}"), pts: 1 }, { label: M("\\beta = \\widehat{ACB}"), pts: 1 }, { label: M("\\gamma = \\widehat{BOC}"), pts: 1 }, { label: M("\\delta = \\widehat{OBC}"), pts: 1 }, { label: "Combien mesure " + M("\\widehat{ABC}") + " ? Contrôle avec la somme des angles du triangle " + M("ABC") + ".", pts: 1 }],
+        sol: ul([M("\\alpha = (180° - " + 2 * g + "°) \\div 2 = " + (90 - g) + "°") + " (triangle " + M("AOB") + " isocèle : " + M("OA = OB") + ", rayons).",
+          M("\\beta = " + 2 * g + "° \\div 2 = " + g + "°") + " (théorème de l'angle inscrit : même arc " + M("AB") + " que " + M("\\widehat{AOB}") + ").",
+          M("\\widehat{BAC} = " + (90 - g) + "° + " + x + "° = " + a + "°") + ", donc " + M("\\gamma = 2 \\cdot " + a + "° = " + 2 * a + "°") + " (angle au centre : même arc " + M("BC") + ").",
+          M("\\delta = (180° - " + 2 * a + "°) \\div 2 = " + (90 - a) + "°") + " (triangle " + M("BOC") + " isocèle).",
+          M("\\widehat{ABC} = \\widehat{ABO} + \\delta = " + (90 - g) + "° + " + (90 - a) + "° = " + b + "°") + " ; contrôle : " + M(a + "° + " + b + "° + " + g + "° = 180°") + "."]),
+        chk: [[a + b + g === 180 && 90 - g + 90 - a === b, "somme"]], vals: [90 - g, g, 2 * a, 90 - a, b] }); },
+    // parallèle par un sommet (MER ES12–ES14) : alternes-internes, angle plat, type du triangle
+    () => { let x, y; do { x = R.int(40, 72); y = pk([x, R.int(40, 72)]); } while (180 - x - y < 30);
+      const fig = AG ? AG.triBC(x, y, [["A", "L", "B", x + "°", 20], ["C", "A", "B", y + "°"], ["B", "C", "A", "α"], ["A", "B", "C", "β", 16], ["A", "K", "C", "γ", 22]], true) : "";
+      const iso = x === y;
+      return X({ id: "angles", lv: 2, titre: "Une parallèle à la base",
+        q: "La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + ". Détermine la mesure des angles indiqués, en citant la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{ABC}"), pts: 1 }, { label: M("\\gamma") + " (entre " + M("h") + " et " + M("[AC]") + ")", pts: 1 }, { label: M("\\beta = \\widehat{BAC}"), pts: 1 }, { label: "De quel type est le triangle " + M("ABC") + " ? Justifie.", pts: 1 }],
+        sol: ul([M("\\alpha = " + x + "°") + " (alternes-internes, " + M("h \\parallel (BC)") + ").", M("\\gamma = " + y + "°") + " (alternes-internes avec " + M("\\widehat{ACB}") + ").",
+          M("\\beta = 180° - " + x + "° - " + y + "° = " + (180 - x - y) + "°") + " (les trois angles en " + M("A") + " forment un angle plat).",
+          iso ? "Isocèle en " + M("A") + " : deux angles égaux (" + x + "°), donc " + M("AB = AC") + "." : "Quelconque : trois angles différents (" + x + "°, " + y + "°, " + (180 - x - y) + "°)" + (180 - x - y === 90 ? ", mais rectangle en " + M("A") : "") + "."]),
+        vals: [x, y, 180 - x - y] }); },
+    // quadrilatère inscrit (MER ES24) : angles au centre → angles du quadrilatère
+    () => { let c1, c2, c3, c4; do { c1 = 2 * R.int(25, 60); c2 = 2 * R.int(25, 60); c3 = 2 * R.int(25, 60); c4 = 360 - c1 - c2 - c3; } while (c4 < 50 || c4 > 140 || new Set([c1, c2, c3, c4]).size < 4);
+      const pA = 200, pB = pA + c1, pC = pB + c2, pD = pC + c3;
+      const fig = AG ? AG.circ({ A: pA, B: pB, C: pC, D: pD }, ["AB", "BC", "CD", "DA", "OA", "OB", "OC", "OD"], [["O", "A", "B", c1 + "°", 14], ["O", "B", "C", c2 + "°", 14], ["O", "C", "D", c3 + "°", 14]]) : "";
+      return X({ id: "angles", lv: 3, titre: "Un quadrilatère inscrit",
+        q: OCt + "Le quadrilatère " + M("ABCD") + " est inscrit dans le cercle, avec " + M("\\widehat{AOB} = " + c1 + "°") + ", " + M("\\widehat{BOC} = " + c2 + "°") + " et " + M("\\widehat{COD} = " + c3 + "°") + "." + fig,
+        parts: [{ label: "Calcule " + M("\\widehat{DOA}") + ".", pts: 1 }, { label: "Calcule les quatre angles du quadrilatère " + M("ABCD") + ". Cite la propriété utilisée.", pts: 3 }, { label: "Que remarques-tu sur deux angles opposés du quadrilatère ? Explique pourquoi.", pts: 1 }],
+        sol: ul([M("360° - " + c1 + "° - " + c2 + "° - " + c3 + "° = " + c4 + "°") + " (tour complet).",
+          "Chaque angle intercepte l'arc qui ne contient pas son sommet (théorème de l'angle inscrit) : " + M("\\widehat{A} = (" + c2 + "° + " + c3 + "°) \\div 2 = " + (c2 + c3) / 2 + "°") + ", " + M("\\widehat{B} = (" + c3 + "° + " + c4 + "°) \\div 2 = " + (c3 + c4) / 2 + "°") + ", " + M("\\widehat{C} = (" + c4 + "° + " + c1 + "°) \\div 2 = " + (c4 + c1) / 2 + "°") + ", " + M("\\widehat{D} = (" + c1 + "° + " + c2 + "°) \\div 2 = " + (c1 + c2) / 2 + "°") + ".",
+          "Deux angles opposés ont pour somme " + M("180°") + " (" + M((c2 + c3) / 2 + "° + " + (c4 + c1) / 2 + "° = 180°") + ") : leurs deux arcs font ensemble le tour complet, " + M("360° \\div 2 = 180°") + "."]),
+        chk: [[(c2 + c3) / 2 + (c4 + c1) / 2 === 180, "opposés"]], vals: [c4, (c2 + c3) / 2, (c3 + c4) / 2, (c4 + c1) / 2, (c1 + c2) / 2] }); },
+    // diamètre : cercle de Thalès, somme, même arc, angle au centre
+    () => { const a = R.int(24, 66), d = R.int(235, 305);
+      const fig = AG ? AG.circ({ A: 180, B: 0, C: 2 * a, D: d }, ["AB", "AC", "BC", "AD", "DC", "OC"], [["A", "B", "C", a + "°", 26], ["C", "A", "B", "α"], ["B", "C", "A", "β"], ["D", "A", "C", "γ"], ["O", "B", "C", "δ", 14]]) : "";
+      return X({ id: "angles", lv: 2, titre: "Un diamètre",
+        q: OCt + M("[AB]") + " est un diamètre ; " + M("C") + " et " + M("D") + " sont sur le cercle, et " + M("\\widehat{CAB} = " + a + "°") + ". Détermine la mesure des angles indiqués, en citant la propriété utilisée." + fig,
+        parts: [{ label: M("\\alpha = \\widehat{ACB}"), pts: 1 }, { label: M("\\beta = \\widehat{ABC}"), pts: 1 }, { label: M("\\gamma = \\widehat{ADC}"), pts: 1 }, { label: M("\\delta = \\widehat{BOC}"), pts: 1 }],
+        sol: ul([M("\\alpha = 90°") + " (cercle de Thalès : " + M("[AB]") + " est un diamètre).", M("\\beta = 180° - 90° - " + a + "° = " + (90 - a) + "°") + " (somme des angles du triangle).",
+          M("\\gamma = \\beta = " + (90 - a) + "°") + " (angles inscrits qui interceptent le même arc " + M("AC") + ").", M("\\delta = 2 \\cdot " + a + "° = " + 2 * a + "°") + " (angle au centre, même arc " + M("BC") + " que " + M("\\widehat{CAB}") + ")."]),
+        vals: [90, 90 - a, 90 - a, 2 * a] }); },
     () => { const [d, c] = pk([[10, 6], [13, 5], [17, 8], [25, 7]]), b = Math.sqrt(d * d - c * c);
       return X({ id: "cercthales", lv: 2, titre: "La table ronde",
         q: "Une table ronde a un diamètre " + M("[AB]") + " de " + Q(d, "dm") + ". " + who() + " tend une ficelle de " + M("A") + " à un point " + M("C") + " du bord (" + Q(c, "dm") + "), puis de " + M("C") + " à " + M("B") + ".",
         parts: [{ label: "Que vaut l'angle " + M("\\widehat{ACB}") + " ? Quelle propriété utilises-tu ?", pts: 1 }, { label: "Calcule la longueur " + M("CB") + ".", pts: 2 }, { label: "Calcule la longueur totale de ficelle.", pts: 1 }],
         sol: ul([M("90°") + " : un triangle inscrit dans un demi-cercle est rectangle (cercle de Thalès).", "Pythagore : " + M("CB = \\sqrt{" + d + "^2 - " + c + "^2} = " + b) + " dm.", M(c + " + " + b + " = " + (c + b)) + " dm."]) }); },
-    () => { const r = pk([3, 4, 5, 6]), d = pk([5, 5, 10, 10]) * (r === 3 || r === 6 ? 1 : 1), t = r === 3 ? [3, 5, 4] : r === 4 ? [4, 5, 3] : r === 5 ? [5, 13, 12] : [6, 10, 8];
+    () => { const t = pk([[3, 5, 4], [4, 5, 3], [5, 13, 12], [6, 10, 8]]);
       return X({ id: "cercthales", lv: 2, titre: "La tangente au rond-point",
         q: "Un rond-point circulaire a un rayon de " + Q(t[0], "dam") + ". Une route droite touche le rond-point en un seul point " + M("T") + " (elle est tangente). Une voiture sur cette route est en " + M("V") + ", à " + Q(t[1], "dam") + " du centre " + M("O") + ".",
         parts: [{ label: "Quel angle font la route et le rayon " + M("[OT]") + " ?", pts: 1 }, { label: "Calcule la distance " + M("VT") + " entre la voiture et le point de contact.", pts: 2 }],
         sol: ul([M("90°") + " : la tangente est perpendiculaire au rayon au point de contact.", M("VT = \\sqrt{" + t[1] + "^2 - " + t[0] + "^2} = " + t[2]) + " dam (Pythagore dans " + M("OTV") + ", rectangle en " + M("T") + ")."]) }); },
-    () => { const a = pk([24, 32, 36, 42]);
-      return X({ id: "cercthales", lv: 3, titre: "Angles au centre et inscrits",
-        q: "Sur un cercle de centre " + M("O") + ", les points " + M("A") + ", " + M("B") + " et " + M("C") + " sont tels que l'angle inscrit " + M("\\widehat{ACB}") + " mesure " + M(a + "°") + ".",
-        parts: [{ label: "Calcule l'angle au centre " + M("\\widehat{AOB}") + ".", pts: 1 }, { label: "Le triangle " + M("AOB") + " est isocèle : pourquoi ? Calcule " + M("\\widehat{OAB}") + ".", pts: 2 }, { label: "Un point " + M("D") + " du cercle est du même côté que " + M("C") + ". Que vaut " + M("\\widehat{ADB}") + " ?", pts: 1 }],
-        sol: ul([M("2 \\cdot " + a + "° = " + 2 * a + "°") + ".", M("OA = OB") + " (rayons) ; " + M("\\frac{180° - " + 2 * a + "°}{2} = " + (90 - a) + "°") + ".", M(a + "°") + " : deux angles inscrits qui interceptent le même arc sont égaux."]) }); },
   ];
   const RAISONA = [
     () => X({ id: "angles", lv: 1, titre: "Vrai ou faux ? Justifie", q: "Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie.",
       parts: [{ label: "« Un triangle peut avoir deux angles obtus. »", pts: 1 }, { label: "« Si deux angles alternes-internes sont égaux, les droites sont parallèles. »", pts: 1 }, { label: "« Un triangle inscrit dans un cercle est toujours rectangle. »", pts: 1 }],
       sol: ul(["<b>Faux</b> : deux angles de plus de 90° dépassent déjà 180°.", "<b>Vrai</b> : c'est la réciproque de la propriété des alternes-internes.", "<b>Faux</b> : seulement si l'un de ses côtés est un diamètre (cercle de Thalès)."]) }),
     () => { const a = pk([40, 50, 70]), w = who();
-      return X({ id: "cercthales", lv: 2, titre: "Trouve l'erreur", q: "Dans un cercle, un angle au centre mesure " + M(a + "°") + ". " + w + " affirme : « l'angle inscrit qui intercepte le même arc mesure " + M(2 * a + "°") + " ».",
+      return X({ id: "angles", lv: 2, titre: "Trouve l'erreur", q: "Dans un cercle, un angle au centre mesure " + M(a + "°") + ". " + w + " affirme : « l'angle inscrit qui intercepte le même arc mesure " + M(2 * a + "°") + " ».",
         parts: [{ label: "Où est l'erreur ?", pts: 1 }, { label: "Donne la bonne mesure.", pts: 1 }],
-        sol: ul([w + " a doublé au lieu de diviser : c'est l'angle au centre qui vaut le double de l'angle inscrit.", M(a + "° : 2 = " + a / 2 + "°") + "."]) }); },
+        sol: ul([w + " a doublé au lieu de diviser : c'est l'angle au centre qui vaut le double de l'angle inscrit.", M(a + "° \\div 2 = " + a / 2 + "°") + "."]) }); },
+    // MER ES13 « Discussion autour d'un angle » : trois justifications, une seule est juste
+    () => { let b, y; do { b = R.int(42, 72); y = R.int(42, 72); } while (180 - b - y < 30 || b === y);
+      const fig = AG ? AG.triBC(b, y, [["B", "C", "A", b + "°"], ["C", "A", "B", y + "°"], ["A", "B", "C", "?", 18]], true) : "";
+      const [n1, n2, n3] = pk([["Alex", "Bertrand", "Carlos"], ["Lina", "Noé", "Inès"], ["Mia", "Sam", "Yanis"]]);
+      return X({ id: "angles", lv: 2, titre: "Qui a raison ?",
+        q: "La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + " ; " + M("\\widehat{ABC} = " + b + "°") + " et " + M("\\widehat{ACB} = " + y + "°") + ". Trois élèves calculent " + M("\\widehat{BAC}") + "." + fig +
+          "<br>" + n1 + " : « Les angles en " + M("A") + " de part et d'autre de l'angle cherché mesurent " + b + "° et " + y + "° (alternes-internes), donc " + M("\\widehat{BAC} = 180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + " (angle plat). »" +
+          "<br>" + n2 + " : « " + M("\\widehat{BAC} = " + b + "° + " + y + "° = " + (b + y) + "°") + " (angles correspondants). »" +
+          "<br>" + n3 + " : « " + M("\\widehat{BAC} = 180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + " (angles opposés par le sommet). »",
+        parts: [{ label: "Qui a raison, avec une justification juste ?", pts: 1 }, { label: "Explique l'erreur de chacun des deux autres.", pts: 2 }, { label: "Trouve une autre justification juste, sans utiliser la droite " + M("h") + ".", pts: 1 }],
+        sol: ul([n1 + " : calcul et propriétés justes.", n2 + " additionne les deux angles au lieu de les soustraire de 180°, et ce ne sont pas des angles correspondants. " + n3 + " a le bon résultat, mais la justification est fausse : il n'y a pas d'angles opposés par le sommet ici (ce sont des alternes-internes, puis un angle plat).",
+          "Somme des angles du triangle " + M("ABC") + " : " + M("180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + "."]),
+        vals: [180 - b - y] }); },
   ];
 
   // ===================== 8. Thalès =====================

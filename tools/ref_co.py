@@ -89,8 +89,9 @@ LIENS = {
     "11FA2.12": ["factor@1"], "11FA2.13": ["factor@23"], "11FA2.14": ["demoalg"],
     "11FA3.01": ["eq1@1"], "11FA3.02": ["eqfrac", "eq1@2"], "11FA3.03": ["probeq"], "11FA3.04": ["formule"],
     "11FA3.05": ["eq2"], "11FA3.06": ["eq2fact"], "11FA3.07": ["eq2disc"], "11FA3.08": ["probeq2"],
-    "11ES2.01": ["angles@1"], "11ES2.02": ["angles@12"], "11ES2.03": ["angles@2"], "11ES2.04": ["cercthales"],
-    "11ES2.05": ["cercthales"], "11ES2.06": ["angles@3"],
+    # 30.11 (« prêt pour le test », ch. 7 Angles) : les niveaux d'angles règlent la difficulté ; chaque compétence prend ses formes (FORMES)
+    "11ES2.01": ["angles"], "11ES2.02": ["angles"], "11ES2.03": ["angles"], "11ES2.04": ["cercthales"],
+    "11ES2.05": ["cercthales"], "11ES2.06": ["angles"],
     "11GM3.01": ["thales@1", "simil"], "11GM3.02": ["thales@1"], "11GM3.03": ["thales"], "11GM3.04": ["thalesrec"],
     "11GM3.05": ["thalesrec@2"], "11GM3.06": ["thales@3"],
     "11FA4.02": ["sys2"], "11FA4.03": ["sys2"], "11FA4.04": ["sysprob"],
@@ -114,6 +115,13 @@ FORMES = {
     "11GM3.01": {"simil": ["carte", "cote", "rapport", "erreur", "perimetre", "kdepuisaire", "aire", "maquette", "aire-perimetre"]},
     "11ES3.01": {"simil": ["hom-k", "hom-kneg", "hom-trouve-centre", "hom-OA"]},
     "11ES3.02": {"simil": ["hom-image", "hom-centre", "hom-neg", "hom-longueur", "homothetie", "hom-aire"]},
+    # 30.11 : 7. Angles de 11e (formes = étiquettes ctx de src/ch11_ang.js ; 11ES2.06 = chaînes de propriétés et justifications)
+    "11ES2.01": {"angles": ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]},
+    "11ES2.02": {"angles": ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]},
+    "11ES2.03": {"angles": ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]},
+    "11ES2.04": {"cercthales": ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]},
+    "11ES2.05": {"cercthales": ["thales-sommet", "angle", "decoupe", "cote", "circonscrit", "aire"]},
+    "11ES2.06": {"angles": ["propriete", "paralleles-ou-non", "chaine-cercle", "chaine-diametre", "para-iso", "tri-exterieur", "meme-arc-tri"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
     "11FA5.08": {"fctlec": ["lire-max", "duree-hausse", "lire-image", "difference", "taux-moyen", "coef-graphe"]},
 }

@@ -5,7 +5,7 @@
 (function () {
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
   const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(t.v) && seen.add(t.v)); };
-  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; return x; };
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; return x; };
   const TR = TRAP;
   const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value, round]) => ({ label, spec: Object.assign({ kind: "value", value }, round ? { round } : {}) })), hints, sol });
   const deg = (v) => M(v + "°");
@@ -31,89 +31,255 @@
   const rv = (a, r) => (r % 2 ? a : 180 - a); // mesure de la région r
 
   // ===================== angles =====================
+  /* 30.11 (« prêt pour le test » 11e, chapitre 7) : les NIVEAUX règlent la DIFFICULTÉ (nombre de propriétés enchaînées),
+     chaque niveau mélange les techniques (TECH.angles, plus bas). Étalon : l'évaluation « Angles » de 11e de l'enseignant
+     (« Détermine la mesure de tous les angles indiqués », figures dans un cercle de centre O, chaînes de 3–4 angles) et son
+     champ (adjacents / complémentaires / supplémentaires ; opposés, correspondants, alternes-internes ; somme des angles du
+     triangle ; angle inscrit et au centre ; citer la propriété), MER 11e ES2–ES25 (chaînons logiques, parallèles ?,
+     quadrilatère inscrit, déductions dans un cercle). Avant : N1 = complément / opposés (automatismes de 9e), N2 = parallèles
+     et cercle, N3 = équations (une technique par niveau). Toutes les figures sont construites à partir des valeurs : fidèles. */
   /* 26.11 (revue p6, n° 13 : étiquette « (1x + 29)° ») : coefficient 1 omis */
   const cq = (k) => (k === 1 ? "" : k);
+  const ex = (p, s) => p + "x" + (s < 0 ? " - " + -s : " + " + s), exU = (p, s) => p + "x" + (s < 0 ? " − " + -s : " + " + s);
+  const rad = (d) => (d * Math.PI) / 180;
+  const OC = "Le point " + M("O") + " est le centre du cercle. ";
+  // Figure dans un cercle de centre O (rayon 1) : pos = { A: position en degrés, … } (noms d'une lettre), segs = ["AB", "OA", …],
+  // marks = [[sommet, côté 1, côté 2, étiquette, rayon?], …]. Le « O » se place dans le plus grand espace libre autour du centre.
+  const circ = (pos, segs, marks, o = {}) => {
+    const g = GEO().circle([0, 0], 1, "f-soft");
+    Object.entries(pos).forEach(([n, a]) => g.pt(n, Math.cos(rad(a)), Math.sin(rad(a))));
+    const fromO = segs.filter((s) => s.includes("O")).map((s) => pos[s.replace("O", "")]).filter((a) => a != null).map((a) => ((a % 360) + 360) % 360).sort((a, b) => a - b);
+    g.pt("O", 0, 0, false).dot("O");
+    let best = o.olab != null ? o.olab : 90;
+    if (fromO.length && o.olab == null) { let gap = -1; fromO.forEach((a, i) => { const b = i + 1 < fromO.length ? fromO[i + 1] : fromO[0] + 360; if (b - a > gap) { gap = b - a; best = a + (b - a) / 2; } }); }
+    segs.forEach((s) => g.seg(s[0], s[1], o.dash && o.dash.includes(s) ? { dash: true } : {}));
+    (o.right || []).forEach(([v, a, b]) => g.right(v, a, b));
+    marks.forEach(([v, a, b, lab, r]) => g.angle(v, a, b, lab, { r: r || (v === "O" ? 16 : 22) }));
+    g.raw((T) => T.txt(T.X([0, 0]) + 15 * Math.cos(rad(best)), T.Y([0, 0]) - 15 * Math.sin(rad(best)) + 5, "O"));
+    return g.svg(o.label || "cercle de centre O", 300, 230, "f-halo"); /* 230 px de haut : étiquettes d'angles moins serrées que dans 200 */
+  };
+  // Triangle ABC de base [BC] horizontale (angles b en B, c en C) ; h = true : parallèle à (BC) passant par A (points L, K).
+  const triBC = (b, c, marks, h) => {
+    const a = 180 - b - c, BA = (3 * Math.sin(rad(c))) / Math.sin(rad(a)), A = [BA * Math.cos(rad(b)), BA * Math.sin(rad(b))];
+    const g = GEO().pt("B", 0, 0).pt("C", 3, 0).pt("A", ...A).poly(["A", "B", "C"]);
+    if (h === "ext") g.pt("D", 4.6, 0).seg("C", "D");
+    else if (h) g.pt("L", A[0] - 1.7, A[1], false).pt("K", A[0] + 1.7, A[1], false).seg("L", "K").text([A[0] + 1.75, A[1]], "h", 8, 4);
+    marks.forEach(([v, p, q, lab, r]) => g.angle(v, p, q, lab, { r: r || 22 }));
+    return g.svg(h === "ext" ? "triangle et angle extérieur" : h ? "triangle et parallèle à la base" : "triangle");
+  };
+  // Deux droites coupées par une sécante, la seconde tournée de tilt degrés (tilt = 0 : parallèles). Régions comme par().
+  const par2 = (a, tilt, marks) => {
+    const t = rad(a), d = [Math.cos(t), Math.sin(t)], h = 3.2, I = [[0, 0], [h / Math.tan(t), h]], e = [Math.cos(rad(tilt)), Math.sin(rad(tilt))];
+    const g = GEO().add([-4.4, -1.8], [I[1][0] + 4.4, h + 1.8]);
+    g.seg([-4.4, 0], [Math.max(5.2, I[1][0] + 2.6), 0]);
+    g.seg([I[1][0] - 4.4 * e[0], h - 4.4 * e[1]], [I[1][0] + 3.6 * e[0], h + 3.6 * e[1]]);
+    g.seg([I[0][0] - 2 * d[0], I[0][1] - 2 * d[1]], [I[1][0] + 2 * d[0], I[1][1] + 2 * d[1]]);
+    g.text([-4, 0], "d₁", 0, -6).text([I[1][0] - 4 * e[0], h - 4 * e[1]], "d₂", 0, -6);
+    marks.forEach(([k, r, lab]) => { const V = I[k], dir = k ? e : [1, 0], R0 = [V[0] + 2 * dir[0], V[1] + 2 * dir[1]], L0 = [V[0] - 2 * dir[0], V[1] - 2 * dir[1]], U = [V[0] + d[0], V[1] + d[1]], D0 = [V[0] - d[0], V[1] - d[1]];
+      const [A, B] = [[R0, U], [U, L0], [L0, D0], [D0, R0]][r - 1]; g.angle(V, A, B, lab, { r: 18 + 4 * k }); });
+    return g.svg("deux droites coupées par une sécante");
+  };
+  // Question à choix numérotés (« Écris son numéro ») : opts = [[texte, juste?, pourquoi pas], …], déjà dans l'ordre affiché.
+  const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
+    return Object.assign(Qv(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
+      { ctx: o.ctx, fig: o.fig, guide: o.guide || [GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
+  const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+
+  // Les propriétés à citer (11ES2.06 ; champ : « savoir citer la propriété utilisée ») : [nom, relation affichée, figure, contexte].
+  const PROPS = {
+    opp: ["angles opposés par le sommet", "α = β", () => par(R.int(30, 70), [[0, 1, "α"], [0, 3, "β"]], true), "Deux droites se coupent."],
+    corr: ["angles correspondants (droites parallèles)", "α = β", () => { const r = pk([1, 2, 3, 4]); return par(R.int(35, 70), [[0, r, "α"], [1, r, "β"]]); }, "Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles."],
+    alt: ["angles alternes-internes (droites parallèles)", "α = β", () => { const [r1, r2] = pk([[1, 3], [2, 4]]); return par(R.int(35, 70), [[0, r1, "α"], [1, r2, "β"]]); }, "Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles."],
+    plat: ["angles adjacents qui forment un angle plat", "α + β = 180°", () => par(R.int(30, 70), [[0, 1, "α"], [0, 2, "β"]], true), "Deux droites se coupent."],
+    insc: ["théorème de l'angle inscrit (angle au centre = double)", "β = 2α", () => FIG.circleAngles("β", "α"), "Les deux angles interceptent le même arc."],
+    arc: ["angles inscrits qui interceptent le même arc", "α = β", () => { const c = R.int(50, 90); return circ({ A: 270 - c, B: 270 + c, M: 90 + R.int(-40, -15), N: 90 + R.int(15, 40) }, ["MA", "MB", "NA", "NB"], [["M", "A", "B", "α"], ["N", "A", "B", "β", 26]]); }, OC],
+    iso: ["triangle isocèle (deux côtés sont des rayons)", "α = β", () => { const c = R.int(70, 130); return circ({ A: 270 - c / 2, B: 270 + c / 2 }, ["OA", "OB", "AB"], [["A", "B", "O", "α"], ["B", "O", "A", "β"]]); }, OC],
+  };
+  const propQ = (keys) => () => { const good = pk(keys), rel = PROPS[good][1], others = shuffle(Object.keys(PROPS).filter((k) => k !== good)).sort((x, y) => (PROPS[y][1] === rel) - (PROPS[x][1] === rel)).slice(0, 3),
+      opts = shuffle([good, ...others]).map((k) => [PROPS[k][0], k === good, k === good ? "" : "ce n'est pas la bonne propriété : " + PROPS[k][0] + " ne concerne pas ces deux angles-là."]), [nm, , fig, txt] = PROPS[good];
+    return choose(txt + " Quelle propriété permet d'écrire " + M(rel) + " ?", opts, "Ce sont des " + nm + " : " + M(rel) + ". On l'écrit entre parenthèses après le calcul, par exemple « " + M(rel) + " (" + nm + ") ».",
+      { ctx: "propriete", fig: fig(), guide: [GS("Regarde où sont les deux angles : même sommet ? parallèles ? cercle ? Numéro de la bonne propriété ?", opts.findIndex((x) => x[1]) + 1, nm + ".")] }); };
+
   const ANG = {
+    // NIVEAU 1 : une propriété, appliquée sur une figure (toutes les techniques du chapitre).
     1: [
-      () => { const a = R.int(12, 78), sup = R.rand() < 0.5;
-        return Qv("Quel est le " + (sup ? "supplément" : "complément") + " d'un angle de " + deg(a) + " ? (en degrés)", sup ? 180 - a : 90 - a, (sup ? "Deux angles supplémentaires font 180° : " + M("180° - " + a + "° = " + (180 - a) + "°") : "Deux angles complémentaires font 90° : " + M("90° - " + a + "° = " + (90 - a) + "°")) + ".",
-          { ctx: sup ? "supplement" : "complement", fig: sup ? par(a, [[0, 1, a + "°"], [0, 2, "?"]], true) : GF.complement(a, a + "°", "?"), guide: [GS("Deux angles " + (sup ? "supplémentaires" : "complémentaires") + " ont une somme de combien de degrés ?", sup ? 180 : 90, sup ? "180°." : "90°."), GS("Que reste-t-il en enlevant " + deg(a) + " ?", sup ? 180 - a : 90 - a, deg(sup ? 180 - a : 90 - a) + ".")],
-            traps: [TR(sup ? 90 - a : 180 - a, sup ? "Supplémentaires : la somme fait 180° (90°, c'est pour complémentaires)." : "Complémentaires : la somme fait 90° (180°, c'est pour supplémentaires).")] }); },
       () => { const a = R.int(25, 75), opp = R.rand() < 0.5;
         return Qv("Deux droites se coupent. Un des angles mesure " + deg(a) + ". Combien mesure l'angle marqué « ? » (en degrés) ?", opp ? a : 180 - a,
           opp ? "Les deux angles sont opposés par le sommet : ils sont égaux, " + deg(a) + "." : "Les deux angles sont adjacents et forment un angle plat : " + M("180° - " + a + "° = " + (180 - a) + "°") + ".",
-          { ctx: opp ? "oppose" : "adjacent", fig: par(a, [[0, 1, a + "°"], [0, opp ? 3 : 2, "?"]], true), guide: [GS(opp ? "Les deux angles sont opposés par le sommet : ont-ils la même mesure ? Tape la mesure de « ? »." : "Les deux angles sont côte à côte sur une droite : quelle est leur somme ?", opp ? a : 180, opp ? "Oui : " + deg(a) + "." : "180° (angle plat)."), ...(opp ? [] : [GS("Mesure de « ? » ?", 180 - a, deg(180 - a) + ".")])],
+          { ctx: opp ? "oppose" : "adjacent", shownOk: opp, fig: par(a, [[0, 1, a + "°"], [0, opp ? 3 : 2, "?"]], true), guide: [GS(opp ? "Les deux angles sont opposés par le sommet : ont-ils la même mesure ? Tape la mesure de « ? »." : "Les deux angles sont côte à côte sur une droite : quelle est leur somme ?", opp ? a : 180, opp ? "Oui : " + deg(a) + "." : "180° (angle plat)."), ...(opp ? [] : [GS("Mesure de « ? » ?", 180 - a, deg(180 - a) + ".")])],
             traps: [TR(opp ? 180 - a : a, opp ? "Ces deux angles sont opposés par le sommet (en face l'un de l'autre) : ils sont égaux." : "Ces angles sont adjacents sur une droite : ils sont supplémentaires (somme 180°).")] }); },
+      // trois angles adjacents qui forment un angle plat (adjacents, supplémentaires)
+      () => { let a, b; do { a = R.int(25, 80); b = R.int(25, 80); } while (180 - a - b < 25 || a === b);
+        const u = [4 * Math.cos(rad(a)), 4 * Math.sin(rad(a))], v = [4 * Math.cos(rad(a + b)), 4 * Math.sin(rad(a + b))];
+        const fig = GEO().pt("O", 0, 0, false).add([-4, 0], [4, 0], [0, 4]).seg([-4, 0], [4, 0]).seg("O", u).seg("O", v).angle("O", [4, 0], u, a + "°", { r: 22 }).angle("O", u, v, b + "°", { r: 28 }).angle("O", v, [-4, 0], "?", { r: 22 }).svg("trois angles adjacents sur une droite");
+        return Qv("Trois angles adjacents forment un angle plat. Deux d'entre eux mesurent " + deg(a) + " et " + deg(b) + ". Combien mesure le troisième ?", 180 - a - b, "Les trois angles forment un angle plat : " + M("180° - " + a + "° - " + b + "° = " + (180 - a - b) + "°") + ".",
+          { ctx: "plat-trois", fig, guide: [GS("Les trois angles ensemble forment un angle plat. Combien de degrés ?", 180, "180°."), GS("Troisième angle ?", 180 - a - b, deg(180 - a - b) + ".")],
+            traps: [TR(90 - a - b > 0 ? 90 - a - b : 360 - a - b, "Un angle plat mesure 180°."), TR(180 - a, "Il faut enlever les DEUX angles connus.")] }); },
       () => { const a = R.int(30, 70), r = pk([1, 2, 3, 4]);
         return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(rv(a, r)) + ". Combien mesure l'angle marqué « ? » ?", rv(a, r), "Les deux angles sont correspondants (même position aux deux intersections) : avec des parallèles, ils sont égaux, " + deg(rv(a, r)) + ".",
-          { ctx: "correspondants", fig: par(a, [[0, r, rv(a, r) + "°"], [1, r, "?"]]), guide: [GS("Les deux angles occupent la même position aux deux intersections : ce sont des angles correspondants. Avec des parallèles, ils sont égaux. Mesure de « ? » ?", rv(a, r), deg(rv(a, r)) + ".")],
+          { ctx: "correspondants", shownOk: true, fig: par(a, [[0, r, rv(a, r) + "°"], [1, r, "?"]]), guide: [GS("Les deux angles occupent la même position aux deux intersections : ce sont des angles correspondants. Avec des parallèles, ils sont égaux. Mesure de « ? » ?", rv(a, r), deg(rv(a, r)) + ".")],
             traps: [TR(180 - rv(a, r), "Correspondants : même position, même mesure (pas supplémentaires).")] }); },
-      /* 25.11 (audit de niveau 11e) : « trois angles autour d'un point » (tour complet, 9e) remplacé par les angles
-         internes du même côté (supplémentaires) et alternes-externes (égaux), au programme de 11e (plan de cheminement, 7. Angles). */
+      () => { const a = R.int(30, 70), [r1, r2] = pk([[1, 3], [2, 4]]);
+        return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(rv(a, r1)) + ". Combien mesure l'angle marqué « ? » ?", rv(a, r2), "Les deux angles sont alternes-internes (entre les parallèles, de part et d'autre de la sécante) : ils sont égaux, " + deg(rv(a, r2)) + ".",
+          { ctx: "alternes", shownOk: true, fig: par(a, [[0, r1, rv(a, r1) + "°"], [1, r2, "?"]]),
+            guide: [GS("Les deux angles sont entre les parallèles, de part et d'autre de la sécante : alternes-internes. Mesure de « ? » ?", rv(a, r2), deg(rv(a, r2)) + ".")],
+            traps: [TR(180 - rv(a, r2), "Alternes-internes : les angles sont égaux (pas supplémentaires).")] }); },
+      /* 25.11 (audit de niveau 11e) : angles internes du même côté (supplémentaires) et alternes-externes (égaux). */
       () => { const a = R.int(32, 72), co = R.rand() < 0.55, [r1, r2] = co ? pk([[1, 4], [2, 3]]) : pk([[3, 1], [4, 2]]), g = rv(a, r1), v = rv(a, r2);
         return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(g) + ". Combien mesure l'angle marqué « ? » ?", v,
           co ? "Les deux angles sont entre les parallèles, du même côté de la sécante (angles internes du même côté) : ils sont supplémentaires, " + M("180° - " + g + "° = " + v + "°") + "."
             : "Les deux angles sont à l'extérieur des parallèles, de part et d'autre de la sécante (alternes-externes) : ils sont égaux, " + deg(v) + ".",
-          { ctx: co ? "co-internes" : "alternes-externes", fig: par(a, [[0, r1, g + "°"], [1, r2, "?"]]),
+          { ctx: co ? "co-internes" : "alternes-externes", shownOk: !co, fig: par(a, [[0, r1, g + "°"], [1, r2, "?"]]),
             guide: co ? [GS("Les deux angles sont entre les parallèles, du même côté de la sécante. Quelle est leur somme ?", 180, "180° : ils sont supplémentaires."), GS("Mesure de « ? » ?", v, deg(v) + ".")]
               : [GS("Les deux angles sont à l'extérieur des parallèles, de part et d'autre de la sécante : alternes-externes, donc égaux. Mesure de « ? » ?", v, deg(v) + ".")],
             traps: [TR(co ? g : 180 - g, co ? "Internes du même côté : les angles ne sont pas égaux, ils sont supplémentaires (somme 180°)." : "Alternes-externes : les angles sont égaux (pas supplémentaires).")] }); },
+      () => { const ins = R.int(18, 80), dir = R.rand() < 0.5;
+        return dir ? Qv(OC + "L'angle inscrit " + M("\\widehat{ACB}") + " mesure " + deg(ins) + ". Combien mesure l'angle au centre " + M("\\widehat{AOB}") + " qui intercepte le même arc ?", 2 * ins, "Théorème de l'angle inscrit : l'angle au centre vaut le double de l'angle inscrit, " + M("2 \\cdot " + ins + "° = " + 2 * ins + "°") + ".",
+            { ctx: "centre", fig: FIG.circleAngles("?", ins + "°"), guide: [GS("Angle au centre = 2 × angle inscrit. Calcule-le.", 2 * ins, deg(2 * ins) + ".")], traps: [TR(ins / 2, "C'est l'inverse : l'angle au CENTRE est le double de l'angle inscrit."), TR(ins, "Ils interceptent le même arc, mais l'angle au centre vaut le double.")] })
+          : Qv(OC + "L'angle au centre " + M("\\widehat{AOB}") + " mesure " + deg(2 * ins) + ". Combien mesure l'angle inscrit " + M("\\widehat{ACB}") + " qui intercepte le même arc ?", ins, "Théorème de l'angle inscrit : l'angle inscrit vaut la moitié de l'angle au centre, " + M(2 * ins + "° \\div 2 = " + ins + "°") + ".",
+            { ctx: "inscrit", fig: FIG.circleAngles(2 * ins + "°", "?"), guide: [GS("Angle inscrit = angle au centre ÷ 2. Calcule-le.", ins, deg(ins) + ".")], traps: [TR(4 * ins, "L'angle inscrit est la MOITIÉ de l'angle au centre.")] }); },
+      // deux angles inscrits qui interceptent le même arc (figure : M et N du même côté de la corde)
+      () => { const ins = R.int(25, 70), m = R.int(-45, -15), n = R.int(15, 45);
+        return Qv(OC + "Les angles inscrits " + M("\\widehat{AMB}") + " et " + M("\\widehat{ANB}") + " interceptent le même arc " + M("AB") + ". " + M("\\widehat{AMB} = " + ins + "°") + ". Combien mesure " + M("\\widehat{ANB}") + " ?", ins, "Deux angles inscrits qui interceptent le même arc ont la même mesure : " + deg(ins) + ".",
+          { ctx: "meme-arc", shownOk: true, fig: circ({ A: 270 - ins, B: 270 + ins, M: 90 + m, N: 90 + n }, ["MA", "MB", "NA", "NB"], [["M", "A", "B", ins + "°"], ["N", "A", "B", "?", 26]]),
+            guide: [GS("Chacun vaut la moitié du même angle au centre " + M("\\widehat{AOB}") + ". Combien mesure " + M("\\widehat{AOB}") + " ?", 2 * ins, deg(2 * ins) + "."), GS("Donc " + M("\\widehat{ANB}") + " = ?", ins, deg(ins) + ".")],
+            traps: [TR(2 * ins, "C'est l'angle au centre ; les angles inscrits valent sa moitié."), TR(180 - ins, "M et N sont du même côté : les angles sont égaux (pas supplémentaires).")] }); },
+      // triangle isocèle formé par deux rayons : angle à la base → angle au centre
+      () => { let b; do b = R.int(22, 68); while (b === 45 || b === 60);
+        return Qv(OC + "Dans le triangle " + M("AOB") + ", " + M("\\widehat{OAB} = " + b + "°") + ". Combien mesure l'angle au centre " + M("\\widehat{AOB}") + " ?", 180 - 2 * b,
+          M("OA = OB") + " (deux rayons) : le triangle est isocèle, " + M("\\widehat{OBA} = " + b + "°") + ". Somme des angles : " + M("180° - 2 \\cdot " + b + "° = " + (180 - 2 * b) + "°") + ".",
+          { ctx: "iso-rayons", fig: GF.centralTri(180 - 2 * b, "?", b + "°"), guide: [GS(M("OA = OB") + " (rayons) : le triangle est isocèle. Combien mesure " + M("\\widehat{OBA}") + " ?", b, deg(b) + "."), GS(M("\\widehat{AOB}") + " = 180° − " + b + "° − " + b + "° = ?", 180 - 2 * b, deg(180 - 2 * b) + ".")],
+            traps: [TR(180 - b, "Le triangle a DEUX angles à la base égaux (" + b + "° chacun) : on les enlève tous les deux."), TR(2 * b, "Ce n'est pas un angle inscrit : on utilise la somme des angles du triangle isocèle.")] }); },
+      propQ(["opp", "corr", "alt", "plat", "insc", "arc", "iso"]),
     ],
+    // NIVEAU 2 : deux propriétés enchaînées.
     2: [
-      () => { const a = R.int(30, 70), [r1, r2] = pk([[1, 3], [2, 4]]);
-        return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(rv(a, r1)) + ". Combien mesure l'angle marqué « ? » ?", rv(a, r2), "Les deux angles sont alternes-internes (entre les parallèles, de part et d'autre de la sécante) : ils sont égaux, " + deg(rv(a, r2)) + ".",
-          { ctx: "alternes", fig: par(a, [[0, r1, rv(a, r1) + "°"], [1, r2, "?"]]),
-            guide: [GS("Les deux angles sont entre les parallèles, de part et d'autre de la sécante : alternes-internes. Mesure de « ? » ?", rv(a, r2), deg(rv(a, r2)) + ".")],
-            traps: [TR(180 - rv(a, r2), "Alternes-internes : les angles sont égaux (pas supplémentaires).")] }); },
       () => { const a = R.int(30, 70);
-        return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(a) + ". Combien mesure l'angle marqué « ? » ?", 180 - a, "L'angle correspondant à " + deg(a) + " sur " + M("d_2") + " mesure aussi " + deg(a) + " ; « ? » lui est adjacent sur la droite : " + M("180° - " + a + "° = " + (180 - a) + "°") + ".",
+        return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(a) + ". Combien mesure l'angle marqué « ? » ?", 180 - a, "L'angle correspondant à " + deg(a) + " sur " + M("d_2") + " mesure aussi " + deg(a) + " (angles correspondants) ; « ? » lui est adjacent sur la droite : " + M("180° - " + a + "° = " + (180 - a) + "°") + ".",
           { ctx: "deux-etapes", fig: par(a, [[0, 1, a + "°"], [1, 2, "?"]]), guide: [GS("Sur " + M("d_2") + ", l'angle correspondant à " + deg(a) + " (même position) mesure ?", a, deg(a) + "."), GS("« ? » est adjacent à cet angle sur une droite : mesure ?", 180 - a, deg(180 - a) + ".")],
             traps: [TR(a, "« ? » n'est pas à la même position que l'angle donné : il lui est supplémentaire.")] }); },
-      () => { const ins = R.int(18, 80), dir = R.rand() < 0.5;
-        return dir ? Qv("Dans un cercle de centre " + M("O") + ", l'angle inscrit " + M("\\widehat{ACB}") + " mesure " + deg(ins) + ". Combien mesure l'angle au centre " + M("\\widehat{AOB}") + " qui intercepte le même arc ?", 2 * ins, "L'angle au centre vaut le double de l'angle inscrit : " + M("2 \\cdot " + ins + "° = " + 2 * ins + "°") + ".",
-            { ctx: "centre", fig: FIG.circleAngles("?", ins + "°"), guide: [GS("Angle au centre = 2 × angle inscrit. Calcule-le.", 2 * ins, deg(2 * ins) + ".")], traps: [TR(ins / 2, "C'est l'inverse : l'angle au CENTRE est le double de l'angle inscrit."), TR(ins, "Ils interceptent le même arc, mais l'angle au centre vaut le double.")] })
-          : Qv("Dans un cercle de centre " + M("O") + ", l'angle au centre " + M("\\widehat{AOB}") + " mesure " + deg(2 * ins) + ". Combien mesure l'angle inscrit " + M("\\widehat{ACB}") + " qui intercepte le même arc ?", ins, "L'angle inscrit vaut la moitié de l'angle au centre : " + M(2 * ins + "° : 2 = " + ins + "°") + ".",
-            { ctx: "inscrit", fig: FIG.circleAngles(2 * ins + "°", "?"), guide: [GS("Angle inscrit = angle au centre ÷ 2. Calcule-le.", ins, deg(ins) + ".")], traps: [TR(4 * ins, "L'angle inscrit est la MOITIÉ de l'angle au centre.")] }); },
-      () => { const ins = R.int(20, 75);
-        return Qv("Sur un cercle, les angles inscrits " + M("\\widehat{AMB}") + " et " + M("\\widehat{ANB}") + " interceptent le même arc " + M("AB") + " (M et N du même côté de la corde). " + M("\\widehat{AMB} = " + ins + "°") + ". Combien mesure " + M("\\widehat{ANB}") + " ?", ins, "Deux angles inscrits qui interceptent le même arc sont égaux : " + deg(ins) + ".",
-          { ctx: "meme-arc", guide: [GS("Chacun vaut la moitié du même angle au centre " + M("\\widehat{AOB}") + ". Combien mesure " + M("\\widehat{AOB}") + " ?", 2 * ins, deg(2 * ins) + "."), GS("Donc " + M("\\widehat{ANB}") + " = ?", ins, deg(ins) + ".")],
-            traps: [TR(2 * ins, "C'est l'angle au centre ; les angles inscrits valent sa moitié."), TR(180 - ins, "M et N sont du même côté : les angles sont égaux (pas supplémentaires).")] }); },
+      () => { const c = 2 * R.int(20, 70);
+        return Qv(OC + "L'angle au centre " + M("\\widehat{AOB}") + " mesure " + deg(c) + ". Combien mesure l'angle " + M("\\widehat{OAB}") + " du triangle " + M("AOB") + " ?", (180 - c) / 2,
+          M("OA = OB") + " (rayons) : le triangle est isocèle, ses angles à la base sont égaux. " + M("\\widehat{OAB} = (180° - " + c + "°) \\div 2 = " + (180 - c) / 2 + "°") + ".",
+          { ctx: "isocele", fig: GF.centralTri(c, c + "°", "?"), guide: [GS("Il reste combien de degrés pour les deux angles à la base ?", 180 - c, M("180° - " + c + "° = " + (180 - c) + "°") + "."), GS("Le triangle est isocèle (" + M("OA = OB") + ") : chacun mesure ?", (180 - c) / 2, deg((180 - c) / 2) + ".")],
+            traps: [TR(180 - c, "Il reste " + (180 - c) + "° pour DEUX angles égaux : divise par 2."), TR(c / 2, "Ce n'est pas un angle inscrit : utilise la somme des angles du triangle isocèle AOB.")] }); },
+      // angle inscrit → angle au centre → angle à la base du triangle isocèle AOB
+      () => { const a = R.int(25, 70), c = 90 + R.int(-25, 25);
+        return Qv(OC + M("\\widehat{ACB} = " + a + "°") + ". Combien mesure " + M("\\widehat{OAB}") + " ?", 90 - a,
+          "Théorème de l'angle inscrit : " + M("\\widehat{AOB} = 2 \\cdot " + a + "° = " + 2 * a + "°") + ". Triangle " + M("AOB") + " isocèle (rayons) : " + M("\\widehat{OAB} = (180° - " + 2 * a + "°) \\div 2 = " + (90 - a) + "°") + ".",
+          { ctx: "inscrit-base", fig: circ({ A: 270 - a, B: 270 + a, C: c }, ["CA", "CB", "AB", "OA", "OB"], [["C", "A", "B", a + "°"], ["A", "B", "O", "?"]]),
+            guide: [GS("L'angle au centre " + M("\\widehat{AOB}") + " intercepte le même arc que " + M("\\widehat{ACB}") + ". Il mesure ?", 2 * a, deg(2 * a) + " (le double)."), GS("Triangle " + M("AOB") + " isocèle : " + M("\\widehat{OAB}") + " = ?", 90 - a, M("(180° - " + 2 * a + "°) \\div 2 = " + (90 - a) + "°") + ".")],
+            traps: [TR(a, "C'est l'angle inscrit ; cherche d'abord l'angle au centre, puis les angles à la base du triangle isocèle."), TR(180 - 2 * a, "C'est la somme des DEUX angles à la base : divise par 2.")] }); },
+      // angle inscrit obtus : il intercepte le grand arc (360° − angle au centre)
+      () => { const c = 2 * R.int(35, 75), m = 90 + R.int(-c / 2 + 18, c / 2 - 18);
+        return Qv(OC + "L'angle au centre " + M("\\widehat{AOB}") + " mesure " + deg(c) + ". Le point " + M("M") + " est sur le petit arc " + M("AB") + ". Combien mesure " + M("\\widehat{AMB}") + " ?", (360 - c) / 2,
+          M("\\widehat{AMB}") + " intercepte le GRAND arc " + M("AB") + " (celui qui ne contient pas " + M("M") + ") : l'angle au centre correspondant est rentrant, " + M("360° - " + c + "° = " + (360 - c) + "°") + ". Donc " + M("\\widehat{AMB} = " + (360 - c) + "° \\div 2 = " + (360 - c) / 2 + "°") + ".",
+          { ctx: "inscrit-obtus", fig: circ({ A: 90 + c / 2, B: 90 - c / 2, M: m }, ["OA", "OB", "MA", "MB"], [["O", "B", "A", c + "°", 18], ["M", "A", "B", "?", 18]]),
+            guide: [GS(M("\\widehat{AMB}") + " intercepte l'arc qui ne contient pas " + M("M") + " : le grand arc. Angle au centre rentrant correspondant ?", 360 - c, M("360° - " + c + "° = " + (360 - c) + "°") + "."), GS(M("\\widehat{AMB}") + " = ?", (360 - c) / 2, deg((360 - c) / 2) + ".")],
+            traps: [TR(c / 2, "M est sur le PETIT arc : l'angle en M intercepte le grand arc, pas celui de " + c + "°."), TR(360 - c, "L'angle inscrit vaut la MOITIÉ de l'angle au centre (rentrant).")] }); },
+      // deux angles inscrits sur le même arc, après la somme des angles d'un triangle (MER ES22)
+      () => { let a, b; do { a = R.int(40, 75); b = R.int(30, 70); } while (180 - a - b < 30 || a === b);
+        const pA = 230, pB = pA + 2 * b, pD = pB + 2 * a, pC = pB + 2 * a * (0.25 + 0.2 * R.rand()); /* C plus près de B : son « ? » loin de l'angle en D */
+        return Qv(OC + "Les points " + M("A") + ", " + M("B") + ", " + M("C") + " et " + M("D") + " sont sur le cercle. " + M("\\widehat{BAD} = " + a + "°") + " et " + M("\\widehat{ADB} = " + b + "°") + ". Combien mesure " + M("\\widehat{ACD}") + " ?", 180 - a - b,
+          "Dans le triangle " + M("ABD") + " : " + M("\\widehat{ABD} = 180° - " + a + "° - " + b + "° = " + (180 - a - b) + "°") + ". " + M("\\widehat{ACD}") + " et " + M("\\widehat{ABD}") + " interceptent le même arc " + M("AD") + " : " + M("\\widehat{ACD} = " + (180 - a - b) + "°") + ".",
+          { ctx: "meme-arc-tri", fig: circ({ A: pA, B: pB, C: pC, D: pD }, ["AB", "BD", "DA", "AC", "CD"], [["A", "B", "D", a + "°", 26], ["D", "A", "B", b + "°"], ["C", "A", "D", "?"]]),
+            guide: [GS("Somme des angles du triangle " + M("ABD") + " : " + M("\\widehat{ABD}") + " = ?", 180 - a - b, deg(180 - a - b) + "."), GS(M("\\widehat{ACD}") + " intercepte le même arc " + M("AD") + " que " + M("\\widehat{ABD}") + " : il mesure ?", 180 - a - b, deg(180 - a - b) + ".")],
+            traps: [TR(b, "ADB intercepte l'arc AB, pas l'arc AD."), TR(2 * (180 - a - b), "Deux angles INSCRITS qui interceptent le même arc sont égaux (le double, c'est pour l'angle au centre).")] }); },
+      // parallèle à un côté passant par le sommet opposé (MER ES12–ES13) : alternes-internes, puis angle plat
+      () => { let b, y; do { b = R.int(40, 75); y = R.int(40, 75); } while (180 - b - y < 30 || b === y);
+        return Qv("La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + ". " + M("\\widehat{ABC} = " + b + "°") + " et l'angle entre " + M("h") + " et " + M("[AC]") + " mesure " + deg(y) + ". Combien mesure " + M("\\widehat{BAC}") + " ?", 180 - b - y,
+          "L'angle entre " + M("h") + " et " + M("[AB]") + " vaut " + deg(b) + " (alternes-internes avec " + M("\\widehat{ABC}") + ", car " + M("h \\parallel (BC)") + "). En " + M("A") + ", les trois angles forment un angle plat : " + M("180° - " + b + "° - " + y + "° = " + (180 - b - y) + "°") + ".",
+          { ctx: "para-triangle", fig: triBC(b, y, [["B", "C", "A", b + "°"], ["A", "K", "C", y + "°"], ["A", "B", "C", "?", 18]], true),
+            guide: [GS("L'angle entre " + M("h") + " et " + M("[AB]") + " (à gauche de " + M("A") + ") et " + M("\\widehat{ABC}") + " sont alternes-internes. Il mesure ?", b, deg(b) + "."), GS("Les trois angles en " + M("A") + " forment un angle plat : " + M("\\widehat{BAC}") + " = ?", 180 - b - y, deg(180 - b - y) + ".")],
+            traps: [TR(180 - b, "Il faut aussi enlever l'angle de " + y + "° : les TROIS angles en A forment l'angle plat."), TR(b + y, "C'est la somme des deux autres angles ; BAC est ce qui reste jusqu'à 180°.")] }); },
+      // angle extérieur d'un triangle : somme, puis supplémentaire
+      () => { let a, b; do { a = R.int(35, 80); b = R.int(35, 75); } while (180 - a - b < 30 || a === b);
+        return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{BAC} = " + a + "°") + " et " + M("\\widehat{ABC} = " + b + "°") + ". On prolonge " + M("[BC]") + " au-delà de " + M("C") + " jusqu'en " + M("D") + ". Combien mesure " + M("\\widehat{ACD}") + " ?", a + b,
+          "Somme des angles : " + M("\\widehat{ACB} = 180° - " + a + "° - " + b + "° = " + (180 - a - b) + "°") + ". Angles adjacents supplémentaires (angle plat en " + M("C") + ") : " + M("\\widehat{ACD} = 180° - " + (180 - a - b) + "° = " + (a + b) + "°") + ".",
+          { ctx: "tri-exterieur", fig: triBC(b, 180 - a - b, [["A", "B", "C", a + "°"], ["B", "C", "A", b + "°"], ["C", "D", "A", "?"]], "ext"),
+            guide: [GS("Somme des angles du triangle : " + M("\\widehat{ACB}") + " = ?", 180 - a - b, deg(180 - a - b) + "."), GS(M("\\widehat{ACB}") + " et " + M("\\widehat{ACD}") + " forment un angle plat : " + M("\\widehat{ACD}") + " = ?", a + b, deg(a + b) + ".")],
+            traps: [TR(180 - a - b, "C'est l'angle INTÉRIEUR en C ; l'angle extérieur ACD lui est supplémentaire."), TR(180 - a, "Il faut enlever les deux angles connus pour trouver ACB.")] }); },
+      // quadrilatère inscrit (MER ES24) : angles au centre → arc restant → angle inscrit
+      () => { let c1, c2; do { c1 = 2 * R.int(25, 60); c2 = 2 * R.int(25, 60); } while (c1 + c2 < 150 || c1 + c2 > 230 || c1 === c2);
+        const pA = 90 - c1, pB = 90, pC = 90 + c2, pD = pC + (360 - c1 - c2) / 2 + R.int(-15, 15);
+        return Qv(OC + "Le quadrilatère " + M("ABCD") + " est inscrit dans le cercle. " + M("\\widehat{AOB} = " + c1 + "°") + " et " + M("\\widehat{BOC} = " + c2 + "°") + ". Combien mesure l'angle " + M("\\widehat{ABC}") + " du quadrilatère ?", (360 - c1 - c2) / 2,
+          M("\\widehat{ABC}") + " intercepte l'arc " + M("ADC") + " (qui ne contient pas " + M("B") + ") ; son angle au centre vaut " + M("360° - " + c1 + "° - " + c2 + "° = " + (360 - c1 - c2) + "°") + ". Théorème de l'angle inscrit : " + M("\\widehat{ABC} = " + (360 - c1 - c2) / 2 + "°") + ".",
+          { ctx: "quadri-inscrit", fig: circ({ A: pA, B: pB, C: pC, D: pD }, ["AB", "BC", "CD", "DA", "OA", "OB", "OC"], [["O", "A", "B", c1 + "°", 14], ["O", "B", "C", c2 + "°", 20], ["B", "A", "C", "?", 18]]),
+            guide: [GS("Angle au centre qui intercepte l'arc " + M("ADC") + " (le reste du tour) ?", 360 - c1 - c2, M("360° - " + c1 + "° - " + c2 + "° = " + (360 - c1 - c2) + "°") + "."), GS(M("\\widehat{ABC}") + " = ?", (360 - c1 - c2) / 2, deg((360 - c1 - c2) / 2) + ".")],
+            traps: [TR((c1 + c2) / 2, "C'est l'angle en D : l'angle en B intercepte l'arc ADC, de l'autre côté."), TR(360 - c1 - c2, "L'angle inscrit vaut la MOITIÉ de l'angle au centre.")] }); },
+      // les droites sont-elles parallèles ? (réciproque, MER ES16 ; justifier)
+      () => { const a = R.int(48, 72), tilt = pk([0, 0, pk([-4, -3, 3, 4])]), alt = R.rand() < 0.5, [r1, r2] = alt ? pk([[1, 3], [2, 4]]) : [1, 1].map(() => pk([1, 2, 3, 4])).map((r, i, t) => t[0]);
+        const v1 = rv(a, r1), v2 = rv(a - tilt, r2), yes = tilt === 0, nm = alt ? "alternes-internes" : "correspondants";
+        const opts = [["oui : les angles " + nm + " sont égaux", yes, "les angles " + nm + " mesurent " + v1 + "° et " + v2 + "° : ils ne sont pas égaux."], ["non : les angles " + nm + " ne sont pas égaux", !yes, "les deux angles " + nm + " mesurent " + v1 + "° : ils sont égaux, donc les droites sont parallèles."], ["on ne peut pas savoir sans mesurer sur le dessin", false, "les mesures suffisent : on compare les angles " + nm + " (un dessin peut tromper de quelques degrés)."]];
+        return choose("Une sécante coupe les droites " + M("d_1") + " et " + M("d_2") + ". Les angles marqués mesurent " + deg(v1) + " et " + deg(v2) + ". Les droites " + M("d_1") + " et " + M("d_2") + " sont-elles parallèles ?", opts,
+          (yes ? "Oui" : "Non") + " : les angles marqués sont " + nm + (yes ? " et égaux, donc les droites sont parallèles." : " ; ils ne sont pas égaux (" + v1 + "° et " + v2 + "°), donc les droites ne sont pas parallèles (sinon ils seraient égaux)."),
+          { ctx: "paralleles-ou-non", fig: par2(a, tilt, [[0, r1, v1 + "°"], [1, r2, v2 + "°"]]), guide: [GS("Les deux angles marqués sont-ils " + nm + " ? Sont-ils égaux ? Numéro de la bonne réponse ?", yes ? 1 : 2, yes ? "Égaux : parallèles." : "Pas égaux : pas parallèles.")] }); },
     ],
+    // NIVEAU 3 : chaînes de trois propriétés (comme l'évaluation), équations d'angles.
     3: [
       () => { let x, p, q, s, t; do { p = R.int(3, 6); q = R.int(1, 4); x = R.int(8, 25); s = R.int(-20, 30); t = p * x + s - q * x; } while (p - q < 2 || p * x + s <= 10 || p * x + s >= 170 || t <= 0);
-        return Qv("Avec deux parallèles coupées par une sécante, deux angles alternes-internes mesurent " + M("(" + p + "x" + (s < 0 ? " - " + -s : " + " + s) + ")°") + " et " + M("(" + cq(q) + "x + " + t + ")°") + ". Que vaut " + M("x") + " ?", x,
-          "Alternes-internes donc égaux : " + M(p + "x" + (s < 0 ? " - " + -s : " + " + s) + " = " + cq(q) + "x + " + t) + ", " + M((p - q) + "x = " + (t - s)) + ", " + M("x = " + x) + ".",
-          { ctx: "equation", fig: p * x + s <= 90 ? par(p * x + s, [[0, 1, "(" + p + "x" + (s < 0 ? " − " + -s : " + " + s) + ")°"], [1, 3, "(" + cq(q) + "x + " + t + ")°"]]) : par(180 - p * x - s, [[0, 2, "(" + p + "x" + (s < 0 ? " − " + -s : " + " + s) + ")°"], [1, 4, "(" + cq(q) + "x + " + t + ")°"]]), guide: [GS("Les deux angles sont égaux : " + M(p + "x" + (s < 0 ? " - " + -s : " + " + s) + " = " + cq(q) + "x + " + t) + ". Après regroupement, " + M((p - q) + "x = ?"), t - s, M((p - q) + "x = " + (t - s)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
+        return Qv("Avec deux parallèles coupées par une sécante, deux angles alternes-internes mesurent " + M("(" + ex(p, s) + ")°") + " et " + M("(" + cq(q) + "x + " + t + ")°") + ". Que vaut " + M("x") + " ?", x,
+          "Alternes-internes donc égaux : " + M(ex(p, s) + " = " + cq(q) + "x + " + t) + ", " + M((p - q) + "x = " + (t - s)) + ", " + M("x = " + x) + ".",
+          { ctx: "equation", fig: p * x + s <= 90 ? par(p * x + s, [[0, 1, "(" + exU(p, s) + ")°"], [1, 3, "(" + cq(q) + "x + " + t + ")°"]]) : par(180 - p * x - s, [[0, 2, "(" + exU(p, s) + ")°"], [1, 4, "(" + cq(q) + "x + " + t + ")°"]]), guide: [GS("Les deux angles sont égaux : " + M(ex(p, s) + " = " + cq(q) + "x + " + t) + ". Après regroupement, " + M((p - q) + "x = ?"), t - s, M((p - q) + "x = " + (t - s)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
             traps: [TR((180 - s - t) / (p + q), "Alternes-internes : les angles sont égaux (on n'écrit pas une somme de 180°).")] }); },
       () => { let x, p, s, q, t; do { p = R.int(2, 4); q = R.int(1, 3); x = R.int(10, 30); s = R.int(-10, 30); t = 180 - p * x - s - q * x; } while (t < -30 || t > 60 || p * x + s <= 10 || q * x + t <= 10);
-        return Qv("Deux angles adjacents forment un angle plat. Ils mesurent " + M("(" + p + "x" + (s < 0 ? " - " + -s : " + " + s) + ")°") + " et " + M("(" + cq(q) + "x" + (t < 0 ? " - " + -t : " + " + t) + ")°") + ". Que vaut " + M("x") + " ?", x,
-          "Supplémentaires : " + M("(" + p + "x" + (s < 0 ? " - " + -s : " + " + s) + ") + (" + cq(q) + "x" + (t < 0 ? " - " + -t : " + " + t) + ") = 180") + ", " + M((p + q) + "x = " + (180 - s - t)) + ", " + M("x = " + x) + ".",
-          { ctx: "plat", fig: p * x + s <= 90 ? par(p * x + s, [[0, 1, "(" + p + "x" + (s < 0 ? " − " + -s : " + " + s) + ")°"], [0, 2, "(" + cq(q) + "x" + (t < 0 ? " − " + -t : " + " + t) + ")°"]], true) : par(180 - p * x - s, [[0, 2, "(" + p + "x" + (s < 0 ? " − " + -s : " + " + s) + ")°"], [0, 1, "(" + cq(q) + "x" + (t < 0 ? " − " + -t : " + " + t) + ")°"]], true), guide: [GS("La somme fait 180° : " + M((p + q) + "x + " + (s + t) + " = 180") + ". " + M((p + q) + "x = ?"), 180 - s - t, M((p + q) + "x = " + (180 - s - t)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
+        return Qv("Deux angles adjacents forment un angle plat. Ils mesurent " + M("(" + ex(p, s) + ")°") + " et " + M("(" + cq(q) + "x" + (t < 0 ? " - " + -t : " + " + t) + ")°") + ". Que vaut " + M("x") + " ?", x,
+          "Supplémentaires : " + M("(" + ex(p, s) + ") + (" + cq(q) + "x" + (t < 0 ? " - " + -t : " + " + t) + ") = 180") + ", " + M((p + q) + "x = " + (180 - s - t)) + ", " + M("x = " + x) + ".",
+          { ctx: "plat", fig: p * x + s <= 90 ? par(p * x + s, [[0, 1, "(" + exU(p, s) + ")°"], [0, 2, "(" + cq(q) + "x" + (t < 0 ? " − " + -t : " + " + t) + ")°"]], true) : par(180 - p * x - s, [[0, 2, "(" + exU(p, s) + ")°"], [0, 1, "(" + cq(q) + "x" + (t < 0 ? " − " + -t : " + " + t) + ")°"]], true), guide: [GS("La somme fait 180° : " + M((p + q) + "x + " + (s + t) + " = 180") + ". " + M((p + q) + "x = ?"), 180 - s - t, M((p + q) + "x = " + (180 - s - t)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
             traps: [TR((90 - s - t) / (p + q), "Un angle plat fait 180° (90°, c'est un angle droit).")] }); },
-      () => { const c = 2 * R.int(20, 70);
-        return Qv("Dans un cercle de centre " + M("O") + ", l'angle au centre " + M("\\widehat{AOB}") + " mesure " + deg(c) + ". Combien mesure l'angle " + M("\\widehat{OAB}") + " du triangle " + M("AOB") + " ?", (180 - c) / 2,
-          M("OA = OB") + " (rayons) : le triangle est isocèle, ses angles à la base sont égaux. " + M("\\widehat{OAB} = (180° - " + c + "°) : 2 = " + (180 - c) / 2 + "°") + ".",
-          { ctx: "isocele", fig: GF.centralTri(c, c + "°", "?"), guide: [GS("Somme des angles du triangle " + M("AOB") + " ?", 180, "180°."), GS("Il reste pour les deux angles à la base : ?", 180 - c, deg(180 - c) + "."), GS("Le triangle est isocèle (" + M("OA = OB") + ") : chacun mesure ?", (180 - c) / 2, deg((180 - c) / 2) + ".")],
-            traps: [TR(180 - c, "Il reste " + (180 - c) + "° pour DEUX angles égaux : divise par 2."), TR(c / 2, "Ce n'est pas un angle inscrit : utilise la somme des angles du triangle isocèle AOB.")] }); },
+      /* Lot 26.11 (référentiel du Collège 1.GE.01a) : correspondants, puis opposés par le sommet, sur une équation. */
+      () => { let x, p, q, s, t, a; do { p = R.int(3, 6); q = R.int(1, p - 2); x = R.int(8, 22); s = R.int(-15, 20); a = p * x + s; t = a - q * x; } while (p - q < 2 || a < 35 || a > 75 || t <= 0 || s === 0);
+        const r = pk([1, 3]), r2 = r === 1 ? 3 : 1, E1 = "(" + ex(p, s) + ")°", E2 = "(" + cq(q) + "x + " + t + ")°";
+        return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Les deux angles marqués mesurent " + M(E1) + " et " + M(E2) + ". Que vaut " + M("x") + " ?", x,
+          "Sur " + M("d_2") + ", l'angle correspondant à " + M(E1) + " (même position) lui est égal ; l'angle marqué sur " + M("d_2") + " lui est opposé par le sommet, donc égal aussi. " + M(ex(p, s) + " = " + cq(q) + "x + " + t) + ", " + M((p - q) + "x = " + (t - s)) + ", " + M("x = " + x) + " (les deux angles mesurent " + deg(a) + ").",
+          { ctx: "chaine-proprietes", fig: par(a, [[0, r, "(" + exU(p, s) + ")°"], [1, r2, E2]]),
+            guide: [GS("Correspondants, puis opposés par le sommet : les deux angles sont égaux. " + M(ex(p, s) + " = " + cq(q) + "x + " + t) + " : " + M((p - q) + "x") + " = ?", t - s, M((p - q) + "x = " + (t - s)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
+            traps: [TR((180 - s - t) / (p + q), "Les deux angles sont égaux (correspondants, puis opposés par le sommet) : on n'écrit pas une somme de 180°."), TR((t + s) / (p - q), "En regroupant, " + M(s) + " passe de l'autre côté avec un signe moins.")] }); },
+      // chaîne dans un cercle (modèle : évaluation de 11e, question 2) : isocèle AOB, somme, angle au centre BOC, isocèle BOC
+      () => { let g, a, b; do { g = R.int(40, 70); a = R.int(45, 78); b = 180 - a - g; } while (b < 35 || b > 80 || a - (90 - g) < 12 || 90 - a < 10);
+        const x = a - (90 - g);
+        return Qv(OC + "Le triangle " + M("ABC") + " est inscrit dans le cercle. " + M("\\widehat{AOB} = " + 2 * g + "°") + " et " + M("\\widehat{OAC} = " + x + "°") + ". Combien mesure " + M("\\widehat{OBC}") + " ?", 90 - a,
+          M("OA = OB") + " : " + M("\\widehat{OAB} = (180° - " + 2 * g + "°) \\div 2 = " + (90 - g) + "°") + " (triangle isocèle). " + M("\\widehat{BAC} = " + (90 - g) + "° + " + x + "° = " + a + "°") + ". Angle au centre : " + M("\\widehat{BOC} = 2 \\cdot " + a + "° = " + 2 * a + "°") + " (théorème de l'angle inscrit). " + M("OB = OC") + " : " + M("\\widehat{OBC} = (180° - " + 2 * a + "°) \\div 2 = " + (90 - a) + "°") + ".",
+          { ctx: "chaine-cercle", fig: circ({ A: 270 - g, B: 270 + g, C: 270 + g + 2 * a }, ["AB", "BC", "CA", "OA", "OB", "OC"], [["O", "A", "B", 2 * g + "°", 16], ["A", "O", "C", x + "°", 20], ["B", "C", "O", "?", 24]], { olab: 270 + g + a }),
+            guide: [GS("Triangle " + M("AOB") + " isocèle (rayons) : " + M("\\widehat{OAB}") + " = ?", 90 - g, deg(90 - g) + "."), GS(M("\\widehat{BAC} = \\widehat{OAB} + \\widehat{OAC}") + " = ?", a, deg(a) + "."), GS("Angle au centre " + M("\\widehat{BOC}") + " (même arc " + M("BC") + " que " + M("\\widehat{BAC}") + ") ?", 2 * a, deg(2 * a) + "."), GS("Triangle " + M("BOC") + " isocèle : " + M("\\widehat{OBC}") + " = ?", 90 - a, deg(90 - a) + ".")],
+            traps: [TR(90 - g, "C'est l'angle OAB (ou OBA) ; l'angle demandé est dans le triangle BOC."), TR(180 - 2 * a, "C'est la somme des deux angles à la base du triangle BOC : divise par 2."), TR(b, "C'est l'angle ABC entier ; OBC n'en est qu'une partie.")] }); },
+      // diamètre : cercle de Thalès, somme des angles, même arc (3 propriétés)
+      () => { const a = R.int(24, 66), d = R.int(230, 310);
+        return Qv(OC + M("[AB]") + " est un diamètre ; " + M("C") + " et " + M("D") + " sont sur le cercle, de part et d'autre de " + M("[AB]") + ". " + M("\\widehat{CAB} = " + a + "°") + ". Combien mesure " + M("\\widehat{ADC}") + " ?", 90 - a,
+          M("\\widehat{ACB} = 90°") + " (cercle de Thalès). Somme des angles du triangle " + M("ABC") + " : " + M("\\widehat{ABC} = 180° - 90° - " + a + "° = " + (90 - a) + "°") + ". " + M("\\widehat{ADC}") + " et " + M("\\widehat{ABC}") + " interceptent le même arc " + M("AC") + " : " + M("\\widehat{ADC} = " + (90 - a) + "°") + ".",
+          { ctx: "chaine-diametre", fig: circ({ A: 180, B: 0, C: 2 * a, D: d }, ["AB", "AC", "BC", "AD", "DC"], [["A", "B", "C", a + "°", 26], ["D", "A", "C", "?"]]),
+            guide: [GS(M("C") + " est sur le cercle de diamètre " + M("[AB]") + " : " + M("\\widehat{ACB}") + " = ?", 90, "90° (cercle de Thalès)."), GS("Somme des angles du triangle " + M("ABC") + " : " + M("\\widehat{ABC}") + " = ?", 90 - a, deg(90 - a) + "."), GS(M("\\widehat{ADC}") + " intercepte le même arc " + M("AC") + " que " + M("\\widehat{ABC}") + " : " + M("\\widehat{ADC}") + " = ?", 90 - a, deg(90 - a) + ".")],
+            traps: [TR(a, "ADC et CAB n'interceptent pas le même arc (CAB intercepte l'arc BC)."), TR(180 - a, "Le triangle ABC est rectangle en C : il reste 90° − " + a + "°."), TR(2 * a, "C'est l'angle au centre BOC.")] }); },
+      // parallèle par le sommet d'un triangle isocèle (MER ES14) : alternes-internes, isocèle, somme
+      () => { let x; do x = R.int(36, 70); while (x === 45 || x === 60);
+        return Qv("Le triangle " + M("ABC") + " est isocèle en " + M("A") + " (" + M("AB = AC") + "). La droite " + M("h") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + " ; elle fait un angle de " + deg(x) + " avec " + M("[AB]") + ". Combien mesure " + M("\\widehat{BAC}") + " ?", 180 - 2 * x,
+          M("\\widehat{ABC} = " + x + "°") + " (alternes-internes, " + M("h \\parallel (BC)") + ") ; " + M("\\widehat{ACB} = " + x + "°") + " (triangle isocèle en " + M("A") + ") ; " + M("\\widehat{BAC} = 180° - 2 \\cdot " + x + "° = " + (180 - 2 * x) + "°") + " (somme des angles).",
+          { ctx: "para-iso", fig: triBC(x, x, [["A", "L", "B", x + "°", 20], ["A", "B", "C", "?", 18]], true),
+            guide: [GS(M("\\widehat{ABC}") + " et l'angle de " + deg(x) + " sont alternes-internes : " + M("\\widehat{ABC}") + " = ?", x, deg(x) + "."), GS("Triangle isocèle en " + M("A") + " : " + M("\\widehat{ACB}") + " = ?", x, deg(x) + "."), GS("Somme des angles : " + M("\\widehat{BAC}") + " = ?", 180 - 2 * x, deg(180 - 2 * x) + ".")],
+            traps: [TR(180 - x, "Les deux angles à la base mesurent " + x + "° chacun : on enlève 2 × " + x + "°."), TR(x, "BAC est l'angle au sommet A, entre AB et AC.")] }); },
+      // équation : angle inscrit et angle au centre sur le même arc
+      () => { let x, k, a, b; do { k = pk([4, 5]); x = R.int(10, 30); a = R.int(4, 30); b = k * x - 2 * x - 2 * a; } while (b <= 2 || x + a < 25 || x + a > 75);
+        return Qv(OC + "Un angle inscrit et l'angle au centre qui intercepte le même arc mesurent " + M("(x + " + a + ")°") + " et " + M("(" + k + "x - " + b + ")°") + ". Que vaut " + M("x") + " ?", x,
+          "Théorème de l'angle inscrit : " + M(k + "x - " + b + " = 2(x + " + a + ")") + ", " + M(k + "x - " + b + " = 2x + " + 2 * a) + ", " + M((k - 2) + "x = " + (2 * a + b)) + ", " + M("x = " + x) + " (angles de " + deg(x + a) + " et " + deg(2 * (x + a)) + ").",
+          { ctx: "equation-cercle", fig: circ({ A: 270 - (x + a), B: 270 + (x + a), C: 90 + R.int(-25, 25) }, ["CA", "CB", "OA", "OB"], [["O", "A", "B", "(" + k + "x − " + b + ")°", 16], ["C", "A", "B", "(x + " + a + ")°"]]) /* 30.11 : figure fidèle (étiquettes longues dans le cadre) */,
+            guide: [GS("Angle au centre = 2 × angle inscrit : " + M(k + "x - " + b + " = 2(x + " + a + ")") + ". Après regroupement, " + M(cq(k - 2) + "x") + " = ?", 2 * a + b, M(cq(k - 2) + "x = " + (2 * a + b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
+            traps: [TR((a + b) / (k - 1), "L'angle au centre vaut le DOUBLE de l'angle inscrit : on n'écrit pas qu'ils sont égaux."), TR((a + 2 * b) / (2 * k - 1), "C'est l'angle au CENTRE qui vaut le double de l'angle inscrit, pas l'inverse.")] }); },
     ],
   };
-  // Lot 26.11 (référentiel du Collège 1.GE.01a : opposés par le sommet, correspondants, alternes-internes ; repris en 1re) :
-  // une forme de niveau 3 qui enchaîne deux propriétés (correspondants, puis opposés par le sommet) sur une équation.
-  ANG[3].push(() => { let x, p, q, s, t, a; do { p = R.int(3, 6); q = R.int(1, p - 2); x = R.int(8, 22); s = R.int(-15, 20); a = p * x + s; t = a - q * x; } while (p - q < 2 || a < 35 || a > 75 || t <= 0 || s === 0);
-    const r = pk([1, 3]), r2 = r === 1 ? 3 : 1, E1 = "(" + p + "x" + (s < 0 ? " - " + -s : " + " + s) + ")°", E2 = "(" + cq(q) + "x + " + t + ")°";
-    return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Les deux angles marqués mesurent " + M(E1) + " et " + M(E2) + ". Que vaut " + M("x") + " ?", x,
-      "Sur " + M("d_2") + ", l'angle correspondant à " + M(E1) + " (même position) lui est égal ; l'angle marqué sur " + M("d_2") + " lui est opposé par le sommet, donc égal aussi. " + M(p + "x" + (s < 0 ? " - " + -s : " + " + s) + " = " + cq(q) + "x + " + t) + ", " + M((p - q) + "x = " + (t - s)) + ", " + M("x = " + x) + " (les deux angles mesurent " + deg(a) + ").",
-      { ctx: "chaine-proprietes", fig: par(a, [[0, r, E1], [1, r2, E2]]),
-        guide: [GS("Correspondants, puis opposés par le sommet : les deux angles sont égaux. " + M(p + "x" + (s < 0 ? " - " + -s : " + " + s) + " = " + cq(q) + "x + " + t) + " : " + M((p - q) + "x") + " = ?", t - s, M((p - q) + "x = " + (t - s)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")],
-        traps: [TR((180 - s - t) / (p + q), "Les deux angles sont égaux (correspondants, puis opposés par le sommet) : on n'écrit pas une somme de 180°."), TR((t + s) / (p - q), "En regroupant, " + M(s) + " passe de l'autre côté avec un signe moins.")] }); });
+
+  // Formes publiques (30.11) : figures et valeurs reprises par le sujet de préparation (riche_11c.js, exercices « Détermine… »).
+  globalThis.ANG11 = { circ, triBC, par };
 
   // ===================== cercthales =====================
   const CT = {
     1: [
-      () => { const a = R.int(20, 70);
-        return Qv(M("[AB]") + " est un diamètre d'un cercle et " + M("C") + " un point du cercle. " + M("\\widehat{CAB} = " + a + "°") + ". Combien mesure " + M("\\widehat{CBA}") + " ?", 90 - a, "Le triangle est rectangle en " + M("C") + " (cercle de Thalès) : " + M("180° - 90° - " + a + "° = " + (90 - a) + "°") + ".",
-          { ctx: "angle", fig: GF.diam(2 * a, { lA: a + "°", lB: "?" }), guide: [GS("Un triangle inscrit dans un demi-cercle est rectangle. Combien mesure l'angle en " + M("C") + " ?", 90, "90°."), GS(M("\\widehat{CBA}") + " = 180° − 90° − " + a + "° = ?", 90 - a, deg(90 - a) + ".")],
-            traps: [TR(180 - a, "Il y a trois angles : l'angle droit en C compte aussi."), TR(a, "Les deux angles aigus ne sont pas égaux : ils sont complémentaires.")] }); },
+      /* 30.11 (« prêt pour le test ») : reconnaître le cercle de Thalès (niveau 1) ; le calcul d'angle (Thalès + somme) passe au niveau 2. */
+      () => { const L = shuffle(["A", "B", "C"]), [X, Y, Z] = L, t = R.int(35, 145), pos = {}; pos[X] = 180; pos[Y] = 0; pos[Z] = t;
+        const opts = [["rectangle en A", Z === "A"], ["rectangle en B", Z === "B"], ["rectangle en C", Z === "C"], ["il n'est pas rectangle", false]].map(([s0, ok]) => [s0, ok, ok ? "" : s0 === "il n'est pas rectangle" ? "un côté du triangle est un diamètre : le triangle est rectangle (cercle de Thalès)." : "l'angle droit est au sommet qui est sur le cercle, en face du diamètre."]);
+        const XY = [X, Y].sort().join("");
+        return choose("Le triangle " + M("ABC") + " est inscrit dans un cercle de centre " + M("O") + ", et " + M("[" + XY + "]") + " est un diamètre. Que peut-on dire du triangle ?", opts,
+          "Cercle de Thalès : un triangle inscrit dans un cercle dont un côté est un diamètre est rectangle ; l'angle droit est au sommet " + M(Z) + ", en face du diamètre " + M("[" + XY + "]") + ".",
+          { ctx: "thales-sommet", fig: circ(pos, [X + Y, Y + Z, Z + X], [], { label: "triangle inscrit dans un cercle" }), guide: [GS("Le diamètre est l'hypoténuse ; l'angle droit est en face. Numéro de la bonne réponse ?", opts.findIndex((x) => x[1]) + 1, "Rectangle en " + Z + ".")] }); },
       () => { const [r, t, d] = pk(TRIP);
         return Qv("D'un point " + M("P") + " à " + M(d) + " cm du centre " + M("O") + " d'un cercle de rayon " + M(r) + " cm, on trace une tangente qui touche le cercle en " + M("T") + ". Calcule " + M("PT") + " (en cm).", t, "La tangente est perpendiculaire au rayon : " + M("PT^2 = " + d + "^2 - " + r + "^2 = " + t * t) + ", " + M("PT = " + t) + " cm.",
           { ctx: "tangente", fig: GF.tangent(r, d, { lr: r + "", ld: d + "", lt: "?" }), guide: [GS("Le triangle " + M("OTP") + " est rectangle en " + M("T") + ". " + M(d + "^2 - " + r + "^2") + " = ?", t * t, M(t * t) + "."), GS(M("PT") + " = ?", t, M(t) + " cm.")],
@@ -125,6 +291,10 @@
     ],
     2: [
       () => { const a = R.int(20, 70);
+        return Qv(M("[AB]") + " est un diamètre d'un cercle et " + M("C") + " un point du cercle. " + M("\\widehat{CAB} = " + a + "°") + ". Combien mesure " + M("\\widehat{CBA}") + " ?", 90 - a, "Le triangle est rectangle en " + M("C") + " (cercle de Thalès) : " + M("180° - 90° - " + a + "° = " + (90 - a) + "°") + ".",
+          { ctx: "angle", fig: GF.diam(2 * a, { lA: a + "°", lB: "?" }), guide: [GS("Un triangle inscrit dans un demi-cercle est rectangle. Combien mesure l'angle en " + M("C") + " ?", 90, "90°."), GS(M("\\widehat{CBA}") + " = 180° − 90° − " + a + "° = ?", 90 - a, deg(90 - a) + ".")],
+            traps: [TR(180 - a, "Il y a trois angles : l'angle droit en C compte aussi."), TR(a, "Les deux angles aigus ne sont pas égaux : ils sont complémentaires.")] }); },
+      () => { const a = R.int(20, 70);
         return Qv("La droite " + M("(PT)") + " est tangente en " + M("T") + " à un cercle de centre " + M("O") + ". " + M("\\widehat{OPT} = " + a + "°") + ". Combien mesure " + M("\\widehat{POT}") + " ?", 90 - a, "La tangente est perpendiculaire au rayon : " + M("\\widehat{OTP} = 90°") + ", donc " + M("\\widehat{POT} = 90° - " + a + "° = " + (90 - a) + "°") + ".",
           { ctx: "tangente-angle", fig: GF.tangent(1, 1 / Math.sin(a * Math.PI / 180), { lP: a + "°", lO: "?" }), guide: [GS("Angle entre la tangente et le rayon " + M("[OT]") + " ?", 90, "90°."), GS(M("\\widehat{POT}") + " = ?", 90 - a, deg(90 - a) + ".")], traps: [TR(180 - a, "Le triangle OTP a un angle droit en T : il reste 90° − " + a + "°.")] }); },
       () => { const [r, t, d] = pk(TRIP);
@@ -135,6 +305,14 @@
           { ctx: "circonscrit", fig: GF.diam(2 * Math.atan2(b, a) * 180 / Math.PI, { lAC: a + " cm", lBC: b + " cm" }), guide: [GS("Hypoténuse " + M("AB") + " ?", c, M(c) + " cm."), GS("L'hypoténuse est un diamètre du cercle circonscrit. Rayon ?", c / 2, M(String(c / 2).replace(".", "{,}")) + " cm.")], traps: [TR(c, "C'est le diamètre ; le rayon en est la moitié.")] }); },
     ],
     3: [
+      /* 30.11 : deux tangentes issues de P, angle TPT' donné → angle au centre TOT' (deux angles droits, somme 360°). */
+      () => { const p = R.int(32, 100), th = rad(90 - p / 2), dd = 1 / Math.sin(rad(p / 2));
+        const fig = GEO().circle([0, 0], 1, "f-soft").pt("O", 0, 0).dot("O").pt("P", dd, 0).pt("T", Math.cos(th), Math.sin(th)).pt("U", Math.cos(th), -Math.sin(th), false).text([Math.cos(th), -Math.sin(th)], "T'", 10, 14)
+          .seg("O", "T").seg("O", "U").seg("P", "T").seg("P", "U").right("T", "O", "P").right("U", "O", "P").angle("P", "T", "U", p + "°", { r: 22 }).angle("O", "U", "T", "?", { r: 16 }).svg("deux tangentes issues de P");
+        return Qv("Les droites " + M("(PT)") + " et " + M("(PT')") + " sont tangentes en " + M("T") + " et " + M("T'") + " au cercle de centre " + M("O") + ". " + M("\\widehat{TPT'} = " + p + "°") + ". Combien mesure l'angle " + M("\\widehat{TOT'}") + " ?", 180 - p,
+          "Une tangente est perpendiculaire au rayon : " + M("\\widehat{OTP} = \\widehat{OT'P} = 90°") + ". La somme des angles du quadrilatère " + M("OTPT'") + " vaut " + M("360°") + " : " + M("\\widehat{TOT'} = 360° - 90° - 90° - " + p + "° = " + (180 - p) + "°") + ".",
+          { ctx: "tangentes-angle", fig, guide: [GS("Angle entre une tangente et le rayon au point de contact ?", 90, "90°."), GS("Somme des angles d'un quadrilatère ?", 360, "360°."), GS(M("\\widehat{TOT'}") + " = ?", 180 - p, M("360° - 90° - 90° - " + p + "° = " + (180 - p) + "°") + ".")],
+            traps: [TR(360 - p, "Les deux angles droits en T et en T' comptent aussi : 360° − 90° − 90° − " + p + "°."), TR(90 - p / 2, "C'est l'angle TOP (la moitié) ; l'angle TOT' est entier.")] }); },
       () => { const [r, t, d] = pk(TRIP);
         return Qv("D'un point " + M("P") + " à " + M(d) + " cm du centre " + M("O") + " d'un cercle de rayon " + M(r) + " cm, on trace les deux tangentes, qui touchent le cercle en " + M("T") + " et " + M("T'") + ". Quel est le périmètre du quadrilatère " + M("OTPT'") + " (en cm) ?", 2 * r + 2 * t, "Chaque tangente mesure " + M("\\sqrt{" + d + "^2 - " + r + "^2} = " + t) + " cm ; périmètre " + M("2 \\cdot " + r + " + 2 \\cdot " + t + " = " + (2 * r + 2 * t)) + " cm.",
           { ctx: "deux-tangentes", fig: GF.tangent(r, d, { lr: r + " cm", ld: d + " cm", both: true }), guide: [GS("Longueur d'une tangente " + M("PT") + " ?", t, M(t) + " cm."), GS("Le périmètre fait deux rayons et deux tangentes : ?", 2 * r + 2 * t, M(2 * r + 2 * t) + " cm.")], traps: [TR(2 * r + 2 * d, "Les côtés du quadrilatère sont OT, TP, PT', T'O (pas OP)."), TR(r + t, "Il y a deux rayons et deux tangentes.")] }); },
@@ -149,6 +327,19 @@
 
   const PROBS = {
     angles: [
+      /* 30.11 : défi au format de l'évaluation de 11e (« Détermine la mesure de tous les angles indiqués », question 2). */
+      () => { let g, a; do { g = R.int(40, 70); a = R.int(45, 78); } while (180 - a - g < 35 || 180 - a - g > 80 || a - (90 - g) < 12 || 90 - a < 10);
+        const x = a - (90 - g), fig = circ({ A: 270 - g, B: 270 + g, C: 270 + g + 2 * a }, ["AB", "BC", "CA", "OA", "OB", "OC"], [["O", "A", "B", 2 * g + "°", 14], ["O", "B", "C", "γ", 22], ["A", "O", "C", x + "°", 30], ["A", "B", "O", "α", 18], ["C", "A", "B", "β"], ["B", "C", "O", "δ", 26]]);
+        return P(OC + "Le triangle ABC est inscrit dans le cercle ; " + M("\\widehat{AOB} = " + 2 * g + "°") + " et " + M("\\widehat{OAC} = " + x + "°") + ". Détermine la mesure des angles indiqués (cite chaque fois la propriété utilisée).",
+          [["a) α = angle OAB (°)", 90 - g], ["b) β = angle ACB (°)", g], ["c) γ = angle BOC (°)", 2 * a], ["d) δ = angle OBC (°)", 90 - a]],
+          ["OA = OB : le triangle AOB est isocèle.", "Angle au centre = double de l'angle inscrit qui intercepte le même arc."],
+          "a) " + (90 - g) + "° (triangle AOB isocèle, (180° − " + 2 * g + "°) ÷ 2) ; b) " + g + "° (angle inscrit, moitié de " + 2 * g + "°) ; c) " + 2 * a + "° (angle au centre, double de BAC = " + (90 - g) + "° + " + x + "° = " + a + "°) ; d) " + (90 - a) + "° (triangle BOC isocèle, (180° − " + 2 * a + "°) ÷ 2).", fig); },
+      () => { let x, y; do { x = R.int(40, 70); y = R.int(40, 70); } while (180 - x - y < 35 || x === y);
+        const fig = triBC(x, y, [["A", "L", "B", x + "°", 20], ["C", "A", "B", y + "°"], ["B", "C", "A", "α"], ["A", "B", "C", "β", 16], ["A", "K", "C", "γ", 22]], true);
+        return P("La droite h passe par A et est parallèle à (BC). Détermine la mesure des angles indiqués (cite chaque fois la propriété utilisée).",
+          [["a) α = angle ABC (°)", x], ["b) γ = angle entre h et [AC] (°)", y], ["c) β = angle BAC (°)", 180 - x - y]],
+          ["h ∥ (BC) : cherche les angles alternes-internes.", "En A, les trois angles forment un angle plat."],
+          "a) " + x + "° (alternes-internes) ; b) " + y + "° (alternes-internes) ; c) " + (180 - x - y) + "° (angle plat en A, ou somme des angles du triangle).", fig); },
       () => P("Deux parallèles " + M("d_1") + " et " + M("d_2") + " sont coupées par une sécante. À l'intersection avec " + M("d_1") + ", un angle mesure 62°.", [["a) Son angle opposé par le sommet", 62], ["b) Son angle adjacent sur d₁", 118], ["c) L'angle correspondant sur d₂", 62], ["d) L'angle alterne-interne de l'angle adjacent (b)", 118]],
           ["Opposés : égaux ; adjacents sur une droite : 180°.", "Correspondants et alternes-internes : égaux avec des parallèles."], "a) 62° ; b) 118° ; c) 62° ; d) 118°."),
       () => P("Dans un cercle de centre O, l'angle inscrit " + M("\\widehat{ACB}") + " mesure 35°.", [["a) Angle au centre AOB", 70], ["b) Angle OAB du triangle isocèle AOB", 55], ["c) Un autre angle inscrit AMB du même côté", 35]], ["Angle au centre = 2 × inscrit.", "Triangle isocèle : (180 − 70) ÷ 2."], "a) 70° ; b) 55° ; c) 35°."),
@@ -171,7 +362,23 @@
     cercthales: "Un triangle inscrit dans un demi-cercle est rectangle (le diamètre est l'hypoténuse). La tangente est perpendiculaire au rayon au point de contact.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-    angles: ["Complément, opposés par le sommet, correspondants", "Parallèles, angle inscrit et angle au centre", "Équations d'angles, propriétés enchaînées, triangle isocèle dans le cercle"],
-    cercthales: ["Cercle de Thalès, tangente et Pythagore", "Angles et rayons, cercle circonscrit", "Deux tangentes, aires, angle droit découpé"],
+    /* 30.11 : niveaux = difficulté (une, deux, trois propriétés enchaînées) ; les techniques sont dans TECH. */
+    angles: ["Trouver un angle avec une propriété (sommet, parallèles, cercle)", "Enchaîner deux propriétés", "Enchaîner trois propriétés, équations d'angles"],
+    cercthales: ["Reconnaître le cercle de Thalès, tangente et Pythagore", "Angles et longueurs avec Thalès ou une tangente", "Deux tangentes, aires, angle droit découpé"],
+  });
+  /* 30.11 (« prêt pour le test » 11e, ch. 7) : techniques (grille « Je sais… » et test complet du Jour J hors CO ; au CO, les
+     lignes sont les compétences du référentiel, formes choisies par tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
+  if (typeof TECH !== "undefined") Object.assign(TECH, {
+    angles: [
+      ["Angles opposés par le sommet, adjacents, supplémentaires ; somme des angles d'un triangle", ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]],
+      ["Angles correspondants et alternes-internes (droites parallèles)", ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]],
+      ["Angle inscrit et angle au centre ; triangle isocèle formé par deux rayons", ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]],
+      ["Citer la propriété utilisée, justifier (parallèles ou non ?)", ["propriete", "paralleles-ou-non"]],
+    ],
+    cercthales: [
+      ["Cercle de Thalès : angle droit et calculs d'angles", ["thales-sommet", "angle", "decoupe"]],
+      ["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire", ["cote", "circonscrit", "aire"]],
+      ["Tangente au cercle (perpendiculaire au rayon)", ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]],
+    ],
   });
 })();
