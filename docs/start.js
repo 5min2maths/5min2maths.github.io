@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "0d224631b3";
+const BUILD = "40ec445f16";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -736,7 +736,7 @@ return g;
 }
 
 function ypPoints(d, res, redo) {
-if (redo || !res) return 0;
+if (redo || !res || res.dontKnow) return 0;
 return 1 + (res.solved ? 2 + (res.tries === 1 ? 1 : 0) + Math.max(0, Math.min(3, (d || 1) - 1)) : res.partial ? 1 : 0);
 }
 const ypPts = () => { const y = ypSync(); return y ? y.pts : 0; };
@@ -1226,7 +1226,7 @@ h(`${brand}${backTop()}<h2>Réglages</h2><div class="stack">
     <span class="small muted" id="ecran-l">Mise en page (cet appareil)</span><div class="seg" id="ecran" role="group" aria-labelledby="ecran-l">${ECRANS.map(([v, l]) => `<button aria-pressed="${(UI.ecran || "auto") === v}" data-v="${v}">${l}</button>`).join("")}</div>` : ""}</div>
   ${installCard("")}
   <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="tuto">🧭 Prendre en main (pavé, brouillon)</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
-  ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button>' : ""}
+  ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button><button class="btn-sec" id="hasard">🎲 Explorer au hasard (auteur)</button>' : ""}
   <div class="card flat stack about"><h3>À propos</h3><p class="small">${APP_NAME} se dit <i>${APP_SPOKEN}</i> : une pépite… au carré ! <button type="button" class="btn-ghost small" id="logoq">🔍 Le secret du logo</button></p></div> <!-- 27.11 -->
   <div class="confirm" id="reset"><button class="btn-ghost" id="r1">Tout effacer</button></div>
   <button class="btn-primary" id="back">Retour</button></div>`);
@@ -1243,6 +1243,7 @@ app.querySelectorAll("#statsset button").forEach((b) => (b.onclick = () => { sta
 document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
 document.getElementById("legal").onclick = () => screenLegal(screenSettings);
 if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
+if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => screenRandom(screenSettings);
 document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages");
 document.getElementById("backup").onclick = screenBackup;
 document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages");
@@ -1261,6 +1262,8 @@ document.getElementById("r3").onclick = screenSettings;
 const LSU = ["Insuffisante", "Fragile", "Satisfaisante", "Très bonne"];
 const lsuK = (n) => (n < 3 ? 0 : n < 4 ? 1 : n < 5.5 ? 2 : 3);
 const noteCls = (n) => (n === null ? "none" : isFR() ? ["low", "frag", "ok", "good"][lsuK(n)] : n >= 5 ? "good" : n >= 4 ? "ok" : "low");
+
+const sixHint = (n) => (n === 5 && !isFR() && typeof SIX_TXT !== "undefined" ? `<small class="rper muted">${SIX_TXT}</small>` : "");
 const noteTxt = (n) => (n === null ? (isFR() ? "pas encore" : "pas testé") : isFR() ? LSU[lsuK(n)] : String(n).replace(".", ","));
 const avgTxt = (a) => (a === null ? "" : isFR() ? " · maîtrise " + LSU[lsuK(a)].toLowerCase() : " · moyenne " + String(Math.round(a * 10) / 10).replace(".", ","));
 function compStats(ids) {
@@ -1285,14 +1288,14 @@ const block = (list) => Engine.themeOrder(list, state.profile).map((th) => {
 const ns = list.filter((c) => c.theme === th).sort((a, b) => Engine.rank(state.profile, a.id) - Engine.rank(state.profile, b.id));
 if (!ns.length) return "";
 return `<div class="card flat"><h3>${Engine.themeLabel(th, state.profile)}</h3>${ns.map((c) => `<div class="cnotion"><div class="spread"><b>${c.label}</b>${statusTag(c.id)}</div>
-      ${compsOf(c.id).map((k) => { const n = compNote(comps[k.cid]); return `<div class="comp"><span>${k.label}</span><span class="comp-r"><button type="button" class="ctest" data-id="${c.id}" data-d="${k.i + 1}" data-label="${esc(k.label)}" title="3 questions sur cette compétence">Me tester</button><span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`; }).join("")}</div>`).join("")}</div>`;
+      ${compsOf(c.id).map((k) => { const n = compNote(comps[k.cid]); return `<div class="comp"><span>${k.label}${sixHint(n)}</span><span class="comp-r"><button type="button" class="ctest" data-id="${c.id}" data-d="${k.i + 1}" data-label="${esc(k.label)}" title="3 questions sur cette compétence">Me tester</button><span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`; }).join("")}</div>`).join("")}</div>`;
 }).join("");
 const cur = cat.filter((c) => c.current), old = cat.filter((c) => !c.current), st = compStats(cur.map((c) => c.id));
 
 
 Badges.check(state); state.badgesNew = []; save();
 h(`${brand}${backTop()}<h2>Mes <span class="mark">compétences</span></h2>
-  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées." }</p>
+  <p class="muted">${isFR() ? "Chaque compétence reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu y as répondu 3 fois. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » : si tout juste avec une question difficile, ou deux jours consécutifs." : "Chaque compétence reçoit une note de 1 à 6 dès que tu y as répondu 3 fois. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs." }</p>
   <div class="card flat"><div class="spread"><span>${classTag(state.profile) || "Cette année" }</span><b>${st.tested} / ${st.total} ${isFR() ? "positionnées" : "notées"}${avgTxt(st.avg)}</b></div></div>
   ${block(cur)}
   ${old.length ? `<details class="olds"><summary>Années précédentes (${compStats(old.map((c) => c.id)).tested} ${isFR() ? "positionnées" : "notées"})</summary>${block(old)}</details>` : ""}
@@ -1324,7 +1327,8 @@ function screenCompsRef() {
 const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
 const line = (r) => {
 
-const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}</span>`;
+const n0 = Referentiel.hasQuestions(r) ? Referentiel.note(state, r) : null;
+const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}${sixHint(n0)}</span>`;
 if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp">${lab}<span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
 const n = Referentiel.note(state, r), t = Referentiel.plan(p, r).length;
 return `<div class="comp rcomp">${lab}<span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
@@ -1916,7 +1920,27 @@ return k;
 
 function carnetPlan(n = 5, only) {
 const c = (state.carnet || []).filter((x) => !only || only.includes(x.id));
-return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).slice(0, n).map(([x]) => x.id + "|" + x.d + "|carnet");
+
+return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).slice(0, n).map(([x]) => x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : ""));
+}
+
+
+
+
+function carnetJumelle(code, id, d, fallback) {
+let e = null; try { e = Engine.fromCode(code); } catch (err) { e = null; }
+if (!e || e.id !== id) return fallback;
+const sig = (x) => String(x.q).replace(/\s+/g, " ") + "#" + JSON.stringify(x.spec && (x.spec.value !== undefined ? x.spec.value : x.spec));
+let eF = e; try { eF = Engine.finalize(state, id, { ...e }); } catch (err) {}
+const bad = new Set([sig(e), sig(eF)]), lv = +String(code).split("-")[1] || d;
+const ok = (x) => x && !x.parts === !e.parts && x.spec && !bad.has(sig(x)) && !(Engine.horsCO && Engine.horsCO(state, id, x));
+for (let t = 0; t < 150; t++) {
+let x = null; try { x = Engine.finalize(state, id, Engine.build(id, lv, undefined, state.profile)); } catch (err) { x = null; }
+if (ok(x) && (!e.ctx || x.ctx === e.ctx)) { x.d = d; return x; }
+}
+
+for (let t = 0; t < 30 && fallback && bad.has(sig(fallback)); t++) fallback = Engine.make(state, id, d);
+return fallback;
 }
 
 
@@ -1954,7 +1978,7 @@ const PREP_TASK = {
 autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
 revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
 mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
-complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation (environ 1 min par question : la durée exacte s'affiche au départ). Tu peux faire une pause et reprendre plus tard." },
+complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation. Tu peux faire une pause et reprendre plus tard." },
 apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
 tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" , text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
 jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -2241,6 +2265,7 @@ if (easy) session.eased = true;
 
 let q = redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : Engine.make(state, id, session.weekly || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !forceProb);
 
+if (!redo && kind === "carnet" && parts[3]) q = carnetJumelle(parts[3], id, level || q.d, q);
 if (!redo && session.ctest && session.ctest.forms && session.ctest.forms[id]) { const F = session.ctest.forms[id]; for (let k = 0; k < 60 && q && !F.includes(q.ctx); k++) q = Engine.make(state, id, level); }
 
 
@@ -2355,7 +2380,7 @@ res.delta = w ? Engine.updateElo(state, id, q.d, sc, w) : 0;
 
 session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo));
 if (session.weekly && res.solved && !redo) { const wb = ypAdd(state, YP.weekly, "w"); session.ypg += wb; session.wkBonus = wb ? "ok" : "deja"; }
-session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1;  if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1;
+session.score += sc; session.answered++; if (!res.dontKnow) session.tried = (session.tried || 0) + 1; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1;  if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1;
 if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; }
 session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
 const fil0 = (state.streak && state.streak.count) || 0;
@@ -2460,7 +2485,12 @@ const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && 
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
 const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
-const keypadHtml = (spec) => { const kind = kpKind(spec); return `<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
+
+
+const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
+const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.round ? "" : "";
+return `<p class="kp-mode small muted">${m}${x}</p>`; };
+const keypadHtml = (spec) => { const kind = kpKind(spec); return `${kpMode(spec)}<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
 
 function typeKey(inp, k) {
 const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
@@ -2928,7 +2958,7 @@ const g = q.guide[k], id = "gs" + k;
 const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci ? { ...g.spec, final: true } : g.spec;
 box.insertAdjacentHTML("beforeend", `<div class="gstep" id="${id}"><span class="small muted">Étape ${k + 1} sur ${q.guide.length}</span><div>${g.ask}</div>
       <div class="answer gans"><input class="ans gin" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse de l'étape">
-      <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "")}
+      <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "").replace(/<p class="kp-mode[^>]*>.*?<\/p>/, "") }
       <div class="actions"><button class="btn-primary gok">Vérifier l'étape</button></div></div><div class="gfb"></div></div>`);
 typeset(box);
 const el = document.getElementById(id), inp = el.querySelector("input"), fbk = el.querySelector(".gfb"), gprev = el.querySelector(".gprev");
@@ -3526,7 +3556,8 @@ Badges.check(state); save();
 const nb = newBadgesCard();
 const n = session.answered, sc = session.score, d = state.elo.r - session.elo0;
 
-if (!session.weekly && !session.ypDone && n >= Math.min(3, session.plan.length)) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
+
+if (!session.weekly && !session.ypDone && (session.tried || 0) >= Math.min(3, session.plan.length) && (session.solvedN || 0) >= 1) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
 const yg = session.ypg || 0, ypt = ypPts(), g0 = gradeOf(ypt - yg), g1 = gradeOf(ypt);
 if (g1.i > g0.i) gradeNumbers();
 const newGrade = g1.i > g0.i ? `<div class="card stack grade-up"><div class="eyebrow">Nouveau grade !</div><div class="ic-row"><button type="button" class="ic grade-ic grade-open" data-g="${g1.name}" aria-label="Voir la carte du grade ${g1.name}">${g1.ic}</button><div><h3>Tu es maintenant ${esc(g1.title)}</h3><div class="small muted">${g1.next ? "Prochain grade : " + g1.next.ic + " " + g1.next.name + ", encore " + nbFmt(g1.next.at - ypt) + " pépites."  : "Le plus haut grade : bravo !"}</div></div></div></div>` : "";
@@ -3591,6 +3622,20 @@ if (document.getElementById("carnetagain")) document.getElementById("carnetagain
 if (document.getElementById("backcomps")) document.getElementById("backcomps").onclick = screenComps;
 }
 
+
+
+
+function screenRandom(back) {
+const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
+if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
+let q = null;
+for (let k = 0; k < 20 && !q; k++) {
+const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);
+try { q = Engine.make(state, id, d, 1 + Math.floor(Math.random() * 1e9)); } catch (e) { q = null; }
+}
+if (!q) { toast("Pas de question tirée : réessaie."); back(); return; }
+renderQuestion(q, { eyebrow: "🎲 Au hasard · " + q.code + " · niveau " + q.d, onDone: () => 0, onNext: () => screenRandom(back) });
+}
 
 function showCode() {
 

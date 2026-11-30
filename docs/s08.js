@@ -220,10 +220,18 @@ return L.map((label, i) => ({ cid: id + ":" + i, label, i })).filter((c) => L.in
 function compSix(rec) {
 const E = Array.isArray(rec.e) ? rec.e.filter((x) => Array.isArray(x)) : [];
 if (E.length < 3 && (rec.n || rec.r.length) > E.length) return !!rec.hi && Math.max(rec.r.length, rec.n || 0) >= 6;
-const ok = E.filter((x) => x[2] === 1);
-return ok.length >= 3 && new Set(ok.map((x) => x[0])).size >= 2 && ok.some((x) => x[1] >= 2)
-&& new Set(ok.map((x) => x[3]).filter(Boolean)).size >= 2 && !E.slice(-3).some((x) => x[2] < 0.5);
+
+
+
+
+const last3 = E.slice(-3);
+if (last3.length === 3 && last3.every((x) => x[2] === 1) && last3.some((x) => x[1] >= 3)) return true;
+const days = [...new Set(E.map((x) => x[0]))].sort(), perfect = (d) => E.filter((x) => x[0] === d).every((x) => x[2] === 1);
+for (let i = 1; i < days.length; i++)
+if (addDays(days[i - 1], 1) === days[i] && perfect(days[i - 1]) && perfect(days[i]) && E.filter((x) => x[0] > days[i]).every((x) => x[2] === 1)) return true;
+return false;
 }
+const SIX_TXT = "6 : si tout juste avec une question difficile, ou deux jours consécutifs";
 function compNote(rec) {
 if (!rec || rec.r.length < 3) return null;
 const avg = rec.r.reduce((a, b) => a + b, 0) / rec.r.length, n = Math.round((1 + 5 * avg) * 2) / 2;
@@ -256,7 +264,7 @@ yearLabel: (y) => y + "e",
 allowed: () => true,
 track: () => "",
 title: "cycle d'orientation",
-intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+intro: "Les compétences de ton année, par grand thème : nombres et opérations, grandeurs et mesures, fonctions et algèbre, espace. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
 },
 
 
@@ -269,7 +277,7 @@ allowed: () => true,
 track: () => "",
 catalogOnly: () => [12, 13, 14, 15].map((grade) => ({ system: "CH", grade, track: "mp", minutes: 5 })),
 title: "maturité professionnelle",
-intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+intro: "Les objectifs du plan d'études de mathématiques de la maturité professionnelle, semestre par semestre. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
 },
 MATU: {
 data: () => (typeof REF_MATU !== "undefined" ? REF_MATU : null),
@@ -280,7 +288,7 @@ yearLabel: (y) => (y === 1 ? "1re" : y + "e"),
 allowed: (p, niv) => niv === 0 || (niv === 1 ? p.niv === "R" : p.niv !== "R"),
 track: (p) => (p.grade >= 14 ? (p.niv === "R" ? "MA2" : "MA1") : ""),
 title: "Collège",
-intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+intro: "Les compétences officielles du programme du Collège. Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. 6 : si tout juste avec une question difficile, ou deux jours consécutifs.",
 },
 
 
@@ -300,7 +308,7 @@ catalogOnly: () => [6, 7, 8, 9, 10, 11, 12].map((grade) => ({ system: "FR", grad
 fr: true,
 title: "programme de mathématiques",
 intro: (p) => (p.grade <= 9 ? "Les attendus de fin d'année du programme officiel de mathématiques de ta classe." : "Les capacités attendues et les automatismes du programme officiel de mathématiques de ta classe.")
-+ " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
++ " Chacun reçoit un niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne) dès que tu as répondu 3 fois à ses questions. Il suit tes 8 dernières réponses : il monte quand tu progresses. « Très bonne » : si tout juste avec une question difficile, ou deux jours consécutifs.",
 },
 };
 const cache = {};

@@ -1032,6 +1032,19 @@ if (/^\s*d\b/.test(String(lr || ""))) return svg(300, 150, '<circle cx="150" cy=
 return svg(300, 150, '<circle cx="150" cy="75" r="62" class="f-shape"/>' + L(150, 75, 212, 75, "f-accent", 'stroke-width="2"') + '<circle cx="150" cy="75" r="3" class="f-dot"/>' + (String(lr).length * 7.5 > 56 ? t(219, 80, lr, "f-accent f-txt", "start") : t(181, 68, lr, "f-accent f-txt")), "disque");
 }
 
+
+
+function pipeSection(lR, lr, R0, r) {
+
+
+const RR = 74, ri = Math.max(36, Math.min(RR - 20, (RR * r) / R0)), cx = 130, cy = 84, a = (35 * Math.PI) / 180;
+const ex = cx + RR * Math.cos(a), ey = cy + RR * Math.sin(a);
+return svg(300, 172, `<circle cx="${cx}" cy="${cy}" r="${RR}" class="f-shape"/><circle cx="${cx}" cy="${cy}" r="${ri.toFixed(1)}" class="f-line" style="fill:var(--card,#fff)"/>`
++ L(cx, cy, ex.toFixed(1), ey.toFixed(1), "f-accent", 'stroke-width="2"') + L(cx, cy, (cx - ri).toFixed(1), cy, "f-accent", 'stroke-width="2"') + `<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`
++ t((ex + 6).toFixed(1), (ey + 12).toFixed(1), lR, "f-accent f-txt", "start", 13) + t((cx - ri / 2).toFixed(1), cy - 8, lr, "f-accent f-txt", "middle", 12), "coupe d'un tuyau (couronne)");
+}
+
+
 function square(ls, ld) {
 return svg(300, 160, '<rect x="80" y="14" width="130" height="130" class="f-shape"/>' + L(80, 144, 210, 14, "f-accent", 'stroke-dasharray="6 4"') + t(145, 158, ls, /\?/.test(ls) ? "f-accent f-txt" : "f-txt") + (ld ? t(139, 73, ld, "f-accent f-txt", "end", 14) : t(158, 74, "?", "f-accent f-txt", "start", 16)), "carré");
 }
@@ -1470,7 +1483,7 @@ if (labs.r) g += t(f1(cx + hw / 2), f1(hy - 9), labs.r, "f-accent f-txt", "middl
 return svg(300, 180, g, "boule coupée par un plan");
 }
 
-return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, square, box, cube, pyramid, cone, hexTri, squareDisk, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
+return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
 })();
 
 
@@ -2928,6 +2941,7 @@ g += '<path d="' + d + '" class="' + (F.cls || (k ? "f-line" : "f-accent")) + '"
 (o.vlines || []).forEach((x) => (g += L(X(x), Y(y0), X(x), Y(y1), "f-line", 'stroke-dasharray="4 4"')));
 (o.hlines || []).forEach((y) => (g += L(X(x0), Y(y), X(x1), Y(y), "f-line", 'stroke-dasharray="4 4"')));
 g += tk;
+(o.tags || []).forEach(([x, y, s]) => (g += t(X(x), Y(y) + 5, s, "f-txt f-tick", "middle", 14)));
 
 
 
