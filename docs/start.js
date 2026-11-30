@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "7d85e75557";
+const BUILD = "0d224631b3";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -1425,7 +1425,7 @@ const t = day(), seen = UI.statsSeen || [];
 
 
 if (UI.statsLater && addDays(UI.statsLater, 7) > t) return "";
-if (!seen.includes(t)) { if (seen.length >= 2) return ""; UI.statsSeen = [...seen, t]; uiSave(); }
+if (!seen.includes(t)) { if (seen.length >= 3) return ""; UI.statsSeen = [...seen, t]; uiSave(); }
 return `<div class="card flat stats-line" id="statscard"><span class="small">📊 Envoyer des statistiques <b>anonymes</b> pour améliorer l'app ?</span>
   <span class="row stats-btns"><button class="btn-primary small" id="statsoui">Oui</button><button class="btn-sec small" id="statsnon">Non</button><button class="btn-ghost small" id="statslater">Plus tard</button><button class="btn-ghost small" id="statsplus" aria-label="Le détail de ce qui est envoyé">?</button></span></div>`;
 };
@@ -3496,7 +3496,7 @@ const P = session.parts;
 
 
 if (P && (n === 1 || session.nP === n)) return `<div class="spread"><span>Parties justes</span><b>${P[0]} / ${P[1]}</b></div>`;
-return `<div class="spread"><span>Réussies</span><b>${String(Math.round(sc * 10) / 10).replace(".", ",")} / ${n}</b></div>`;
+return `<div class="spread"><span>Score</span><b>${String(Math.round(sc * 10) / 10).replace(".", ",")} / ${n}</b></div>`;
 }
 
 
@@ -3695,4 +3695,13 @@ tx.style.top = Math.round(top + D + gap) + "px";
 const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
 d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500);
 }
-if (((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) showSplash();
+
+
+const splashJour = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const splashInstalle = !!((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone);
+const splashGrand = /\becran-(tablette|ordi)\b/.test(document.documentElement.className);
+let splashDeja = false; try { splashDeja = localStorage.getItem("m2m-splash") === splashJour(); } catch (e) {}
+if ((splashInstalle || (splashGrand && !splashDeja)) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) {
+if (!splashInstalle) { try { localStorage.setItem("m2m-splash", splashJour()); } catch (e) {} }
+showSplash();
+} else document.documentElement.classList.remove("pre-splash");

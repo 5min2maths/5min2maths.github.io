@@ -1081,7 +1081,7 @@ return svg(300, 190, g + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y 
 function pyramid(lc, lh, o = {}) {
 let b = P([[60, 140], [200, 140], [250, 110], [110, 110]], "f-shape2") + P([[60, 140], [200, 140], [150, 20]], "f-shape") + P([[200, 140], [250, 110], [150, 20]], "f-shape2");
 if (lh) b += L(155, 125, 150, 20, "f-accent", 'stroke-dasharray="5 4"');
-if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M121,140 L121,131.5 L129,131" class="f-line" fill="none"/>' + t(112, 124, o.apo, "f-blue f-txt", "middle", 13);
+if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M118.0,140.0 L120.0,128.2 L132.0,128.2" class="f-line" fill="none"/>' + t(111, 115, o.apo, "f-blue f-txt", "middle", 13);
 if (o.edge) b += t(187, 104, o.edge, "f-txt", "start", 13);
 
 return svg(300, 162, b + t(130, 158, lc) + (lh ? (o.apo ? t(157, 134, lh, "f-accent f-txt", "start", 12) : t(147, 112, lh, "f-accent f-txt", "end")) : ""), o.apo ? "pyramide et apothème" : "pyramide");
