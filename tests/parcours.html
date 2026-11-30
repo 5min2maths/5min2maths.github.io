@@ -64,22 +64,22 @@ try {
   /* ---------- 22. « Me tester » ciblé par forme (Collège, France, CO) ---------- */
   {
     const c1 = P("CH", 12), f4 = P("FR", 8), f3 = P("FR", 9), co11 = P("CH", 11), co9 = P("CH", 9);
-    const r1 = Referentiel.find(c1, "1.AL.02b"), r2 = Referentiel.find(f4, "4e.NC.03"), r3 = Referentiel.find(f3, "3e.PF.02"), r4 = Referentiel.find(co11, "33-EQ3"), r5 = Referentiel.find(co9, "34-CG6");
+    const r1 = Referentiel.find(c1, "1.AL.02b"), r2 = Referentiel.find(f4, "4e.NC.03"), r3 = Referentiel.find(f3, "3e.PF.02"), r4 = Referentiel.find(co11, "11FA3.08"), r5 = Referentiel.find(P("CH", 10), "10GM2.01"); /* 30.11 : codes du référentiel cycle */
     ok(r1 && Referentiel.forms(r1, "idrem") && Referentiel.forms(r1, "idrem").join() === "completer", "22. 1re Collège : 1.AL.02b (reconnaître une identité) ne tire que « completer » d'idrem");
     ok(r2 && Referentiel.forms(r2, "sci") && Referentiel.forms(r2, "sci").includes("nm") && !Referentiel.forms(r2, "sci").includes("grand"), "22. 4e FR : 4e.NC.03 (préfixes) : conversions nano… seulement");
     ok(r3 && Referentiel.forms(r3, "linfn") && Referentiel.forms(r3, "linfn").every((c) => /^pourcentage|composition/.test(c)), "22. 3e FR : 3e.PF.02 (pourcentage d'évolution) : formes « pourcentage »");
-    ok(r4 && !Referentiel.plan(co11, r4).some(([id]) => id === "probeq"), "22. CO : 33-EQ3 (2e degré) ne tire plus les problèmes du 1er degré de probeq");
-    ok(r5 && Referentiel.forms(r5, "vol") && Referentiel.forms(r5, "vol").join() === "pave", "22. CO 9e : 34-CG6 (cube et pavé) : vol limité au pavé");
+    ok(r4 && !Referentiel.plan(co11, r4).some(([id]) => id === "probeq"), "22. CO : 11FA3.08 (problème du 2e degré) ne tire pas les problèmes du 1er degré de probeq");
+    ok(r5 && Referentiel.forms(r5, "vol") && Referentiel.forms(r5, "vol").includes("prisme") && !Referentiel.forms(r5, "vol").includes("cylindre"), "22. CO 10e : 10GM2.01 (volume du prisme droit) : vol sans le cylindre");
     /* tirage réel de « Me tester » : seulement les formes de l'objectif */
     const st = Engine.newState(c1); Engine.autoInit(st); const F = Referentiel.forms(r1, "idrem") || ["completer"]; let okF = 0;
     for (let k = 0; k < 6; k++) { let q = Engine.make(st, "idrem", 2); for (let j = 0; j < 60 && q && !F.includes(q.ctx); j++) q = Engine.make(st, "idrem", 2); if (q && F.includes(q.ctx)) okF++; }
     ok(okF === 6, "22. idrem niveau 2 : la forme de l'objectif se tire (" + okF + "/6)");
   }
-  /* ---------- 26. polygones réguliers → 31-FG2 ---------- */
+  /* ---------- 26. polygones réguliers → 10ES2.01 (30.11 : référentiel cycle ; avant 31-FG2) ---------- */
   {
-    const p10 = P("CH", 10), r = Referentiel.find(p10, "31-FG2");
-    ok(r && r.links.includes("angtri@3") && Referentiel.plan(p10, r).some(([id, d]) => id === "angtri" && d === 3), "26. 31-FG2 (polygones réguliers) : angtri niveau 3 rattaché (" + (r && r.links.join(",")) + ")");
-    ok(r && (Referentiel.forms(r, "angtri") || []).includes("polygone") && !(Referentiel.forms(Referentiel.find(p10, "31-FG1"), "angtri") || ["polygone"]).includes("polygone"), "26. formes « polygone » à 31-FG2, pas à 31-FG1");
+    const p10 = P("CH", 10), r = Referentiel.find(p10, "10ES2.01");
+    ok(r && r.links.includes("angtri@3") && Referentiel.plan(p10, r).some(([id, d]) => id === "angtri" && d === 3), "26. 10ES2.01 (polygones réguliers) : angtri niveau 3 rattaché (" + (r && r.links.join(",")) + ")");
+    ok(r && (Referentiel.forms(r, "angtri") || []).includes("polygone") && !(Referentiel.forms(Referentiel.find(P("CH", 9), "9ES3.06"), "angtri") || ["polygone"]).includes("polygone"), "26. formes « polygone » à 10ES2.01, pas à 9ES3.06 (somme des angles)");
   }
   /* ---------- 24. élève faible : défi de 2–3 parties ---------- */
   {

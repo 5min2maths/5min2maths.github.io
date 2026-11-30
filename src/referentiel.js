@@ -13,8 +13,8 @@
 const Referentiel = (() => {
   const FR_Y = { 6: "6e", 7: "5e", 8: "4e", 9: "3e", 10: "2nde", 11: "1re", 12: "Terminale" };
   const SYS = {
-    /* 25.11 (phase CO) : PER cycle 3. Un item est affiché dans l'année de l'élève si elle est dans ses années (y1–y2) ;
-       les items terminés une année précédente sont repliés sous cette année. Pas de niveau (profil CO sans niveau). */
+    /* 30.11 (décision du 29.11 soir) : référentiel cycle, chapitre par chapitre dans l'ordre du cours (src/ref_co.js,
+       tools/ref_co.py), prescriptions cantonales en priorité ; pas de section ; années précédentes repliées. */
     CO: {
       data: () => (typeof REF_CO !== "undefined" ? REF_CO : null),
       applies: (p) => p.system === "CH" && p.track !== "mp" && p.grade >= 9 && p.grade <= 11,
@@ -23,8 +23,8 @@ const Referentiel = (() => {
       yearLabel: (y) => y + "e",
       allowed: () => true,
       track: () => "",
-      title: "Plan d'études romand",
-      intro: "Les apprentissages du Plan d'études romand (PER) pour ton année, par axe. Chacun reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
+      title: "cycle d'orientation",
+      intro: "Les compétences de ton année, chapitre par chapitre, comme en classe (champ du Plan d'études romand en petit). Chacune reçoit une note de 1 à 6 dès que tu as répondu 3 fois à ses questions. La note suit tes 8 dernières réponses : elle monte quand tu progresses. Le 6 se mérite : des réussites du premier coup sur plusieurs jours, à des questions variées.",
     },
     /* 26.11 (phase MP) : objectifs du plan d'études MP, groupés « Semestre n — chapitre » ; année = MP 1re–4e. Les
        questions viennent seulement du catalogue MP (catalogOnly) : jamais une notion propre au Collège ou au CO. */
@@ -79,7 +79,7 @@ const Referentiel = (() => {
     if (cache[k]) return cache[k];
     const D = SYS[k].data();
     /* 6e champ facultatif : l'année (REF_FR : 6 = 6e … 12 = Tle) ; sinon premier chiffre du code (REF_MATU). */
-    return (cache[k] = D.c.map(([code, niv, th, no, label, y, y2]) => { const year = y === undefined ? +code[0] : y; return { code, year, y2: y2 === undefined ? year : y2, niv, theme: D.th[th], notion: D.no[no], label, links: D.q[code] || [], forms: (D.f && D.f[code]) || null }; }));
+    return (cache[k] = D.c.map(([code, niv, th, no, label, y, y2, per]) => { const year = y === undefined ? +code[0] : y; return { code, year, y2: y2 === undefined ? year : y2, per: per || "", niv, theme: D.th[th], notion: D.no[no], label, links: D.q[code] || [], forms: (D.f && D.f[code]) || null }; }));
   };
   /* France (catalogOnly, séparation 25.11) : on ne garde que les notions du catalogue France (toutes classes), jamais
      une notion propre à la Suisse ; un item sans notion restante est « travaillé en classe ». 26.11 : idem pour la MP

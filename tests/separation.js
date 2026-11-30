@@ -60,7 +60,7 @@
       const own = OWN[Referentiel.of(state.profile)] || new Set(), other = fr ? new Set([...MATU_L, ...CO_L]) : FR_L;
       if (p.system === "CH" && p.grade <= 11 && Referentiel.of(state.profile) !== "CO") errs.push(pl + " compétences : pas le référentiel du PER");
       for (const e of rows) {
-        const lab = nsp(e.firstElementChild.textContent);
+        const lab = nsp([...e.firstElementChild.childNodes].filter((n) => !(n.classList && n.classList.contains("rper"))).map((n) => n.textContent).join("")); /* 30.11 : sans le champ du PER (CO) */
         if (other.has(lab) && !own.has(lab)) add(pl, "compétences (déplié)", "intitulé de l'autre référentiel", lab);
         if (!own.has(lab)) add(pl, "compétences (déplié)", "intitulé hors de son référentiel", lab);
       }

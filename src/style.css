@@ -252,6 +252,7 @@ details.lesson[open] { background: var(--paper); }
 .comp-r { display: inline-flex; align-items: center; gap: 8px; }
 /* 25.11 : compétences officielles (Collège) : code discret devant l'intitulé ; titre d'année dans « Années précédentes » */
 .rcomp > span:first-child { overflow-wrap: anywhere; }
+.rper { display: block; font-size: 0.72em; margin-top: 1px; letter-spacing: 0.02em; } /* 30.11 : champ du PER (CO) */
 .rcode { font-size: 0.72rem; color: var(--ink-soft); opacity: 0.8; font-variant-numeric: tabular-nums; margin-right: 2px; }
 .ryear { margin: 14px 0 6px; }
 .ctest { font-size: 0.78rem; padding: 4px 10px; min-height: 0; border-radius: 999px; background: var(--paper, transparent); border: 1px solid currentColor; color: var(--blue); cursor: pointer; white-space: nowrap; }

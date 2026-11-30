@@ -1,13 +1,13 @@
-/* Référentiel du CO dans « Mes compétences » (25.11, phase CO : tools/ref_co.py, src/ref_co.js, src/referentiel.js).
-   Items du PER (MSN 31–34) par année (= fichier généré), groupés par axe, intitulé seul (code en title), note 1–6,
+/* Référentiel du CO dans « Mes compétences » (25.11, phase CO ; 30.11 : référentiel cycle, tools/ref_co.py, src/ref_co.js).
+   Compétences par année (= fichier généré), groupées par chapitre dans l'ordre du cours, intitulé seul (code en title), note 1–6,
    « Me tester », « travaillée en classe », années précédentes du cycle repliées, leçons accessibles, compteurs de la
    carte, state.comps intact, rien ne dépasse à 360 px ; profils Collège, MP et France inchangés. */
 (function () {
   const out = [], bad = [];
   const ok = (c, m) => { if (!c) bad.push(m); };
-  /* Comptes de tools/ref_co.py (25.11) : 93 items ; 9e 47, 10e 65, 11e 67 (items qui couvrent l'année). */
-  const EXP = [[9, 47], [10, 65], [11, 67]];
-  const AXES = ["Espace", "Nombres", "Opérations", "Grandeurs et mesures"];
+  /* Comptes de tools/ref_co.py (30.11, référentiel cycle) : 245 compétences ; 9e 75, 10e 84, 11e 86 (une année chacune). */
+  const EXP = [[9, 75], [10, 84], [11, 86]];
+  const CHAPS = (y) => [...new Set(REF_CO.c.filter((c) => c[5] === y).map((c) => REF_CO.th[c[2]]))];
   const P = (grade) => ({ system: "CH", grade, track: "college", minutes: 5 });
   const overflow = () => {
     const R = app.getBoundingClientRect().right + 0.5, xs = [];
@@ -16,9 +16,13 @@
   };
   const fresh = (p) => { state = Engine.newState(p); Engine.autoInit(state); state.placed = true; };
   try {
-    ok(REF_CO.c.length === 93, "93 items dans REF_CO (" + REF_CO.c.length + ")");
-    ok(REF_CO.c.every((c) => c[5] >= 9 && c[5] <= c[6] && c[6] <= 11), "années des items dans 9e–11e");
-    ok(JSON.stringify(REF_CO.th) === JSON.stringify(AXES), "axes du PER : " + REF_CO.th.join(", "));
+    ok(REF_CO.c.length === 245, "245 compétences dans REF_CO (" + REF_CO.c.length + ")");
+    ok(REF_CO.c.every((c) => c[5] >= 9 && c[5] === c[6] && c[6] <= 11), "une seule année par compétence, dans 9e–11e");
+    ok(REF_CO.th.every((t) => /^\d+\. /.test(t)), "groupes = chapitres numérotés : " + REF_CO.th.slice(0, 3).join(", "));
+    ok(REF_CO.c.every((c) => /^MSN 3[1-5]$/.test(c[7])), "champ du PER sur chaque compétence");
+    ok(REF_CO.c.every((c) => !/\b(CT|LC|LS)\b|si le temps|^Savoir /.test(c[4])), "intitulés sans section ni « Savoir »");
+    for (const y of [9, 10, 11]) { const cat = Engine.catalog(P(y)).filter((c) => c.current), labs = [...new Set(cat.map((c) => Engine.themeLabel(c.theme, P(y))))];
+      ok(CHAPS(y).every((t) => labs.includes(t)), y + "e : chapitres du référentiel = chapitres « En ce moment en classe » (" + CHAPS(y).filter((t) => !labs.includes(t)).join(", ") + ")"); }
     const ids = new Set(NOTIONS.map((n) => n.id));
     for (const [g, n] of EXP) {
       const p = P(g), L = Referentiel.list(p);
@@ -32,7 +36,7 @@
     }
     /* Années précédentes : chaque item n'apparaît qu'une fois sur l'écran d'un élève de 11e. */
     const all11 = [11, 10, 9].flatMap((y) => Referentiel.list(P(11), y).map((r) => r.code));
-    ok(all11.length === 93 && new Set(all11).size === 93, "11e : 93 items en tout, sans doublon (" + all11.length + ")");
+    ok(all11.length === 245 && new Set(all11).size === 245, "11e : 245 compétences en tout, sans doublon (" + all11.length + ")");
     /* Écran 10e */
     fresh(P(10));
     const r1 = Referentiel.list(state.profile).find((r) => Referentiel.hasQuestions(r) && Referentiel.plan(state.profile, r).length);
@@ -43,11 +47,12 @@
     screenComps();
     let t = app.innerText;
     const top = [...app.querySelectorAll(".rcomp")].filter((e) => !e.closest(".olds"));
-    ok(top.length === 65, "10e : 65 lignes de l'année à l'écran (" + top.length + ")");
-    const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => AXES.includes(x));
-    ok(JSON.stringify(h3) === JSON.stringify(AXES), "10e : groupement par axe dans l'ordre du PER (" + h3.join(", ") + ")");
+    ok(top.length === 84, "10e : 84 lignes de l'année à l'écran (" + top.length + ")");
+    const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => CHAPS(10).includes(x));
+    ok(JSON.stringify(h3) === JSON.stringify(CHAPS(10)), "10e : groupement par chapitre dans l'ordre du cours (" + h3.join(", ") + ")");
+    ok(!!app.querySelector(".rcomp .rper") && /MSN 3\d/.test(app.querySelector(".rcomp .rper").textContent), "10e : champ du PER en petit");
     ok(!!app.querySelector('.rcomp [title="' + r1.code + '"]') && t.includes(r1.label) && !t.includes(r1.code), "10e : intitulé affiché, code seulement en title (" + r1.code + ")");
-    ok(!/\b3[1-4]-[A-Z]{2,4}\d*\b/.test(t), "10e : aucun code visible");
+    ok(!/\b\d{1,2}[A-Z]{2}\d\.\d{2}\b/.test(t), "10e : aucun code visible");
     ok(/Plan d'études romand/.test(t) && /note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "10e : intro PER, notes 1–6");
     const notes = [...app.querySelectorAll(".rcomp .note")];
     ok(notes.length && notes.some((e) => /^\d/.test(e.textContent.trim())), "10e : une note chiffrée affichée");
@@ -60,11 +65,11 @@
     ok(!app.querySelector(".olds").open, "10e : années précédentes repliées");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     const n9 = REF_CO.c.filter((c) => c[6] === 9).length;
-    ok(app.querySelectorAll(".rcomp").length === 65 + n9, "10e : années précédentes = items terminés en 9e (" + app.querySelectorAll(".rcomp").length + " au lieu de " + (65 + n9) + ")");
+    ok(app.querySelectorAll(".rcomp").length === 84 + n9, "10e : années précédentes = compétences de 9e (" + app.querySelectorAll(".rcomp").length + " au lieu de " + (84 + n9) + ")");
     let xs = overflow(); ok(!xs.length, "10e : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
     ok(JSON.stringify(state.comps) === before, "state.comps intact à l'affichage");
     let card = compsCard().replace(/<[^>]+>/g, "");
-    ok(/1 compétence notée sur 65 cette année/.test(card), "compsCard 10e : " + card.replace(/\s+/g, " ").slice(0, 160));
+    ok(/1 compétence notée sur 84 cette année/.test(card), "compsCard 10e : " + card.replace(/\s+/g, " ").slice(0, 160));
     /* « Me tester » */
     const b = app.querySelector('.rtest[data-code="' + r1.code + '"]');
     ok(!!b, "bouton Me tester sur " + r1.code);
@@ -122,7 +127,8 @@
       }
       ok(!miss.length, "Jour J 11e : compétences absentes du test complet : " + miss.slice(0, 12).join(", "));
       const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);
-      for (const code of ["33-LI1", "33-LI2", "33-LI3", "33-LI4", "33-LI5", "33-LI7", "33-LI8", "33-LI9", "33-LI10"])
+      /* 30.11 : compétences du chapitre « 5. Calcul littéral » de 11e (référentiel cycle) rattachées à des notions */
+      for (const code of REF_CO.c.filter((c) => c[5] === 11 && /^5\. /.test(REF_CO.th[c[2]]) && (q[c[0]] || []).length).map((c) => c[0]))
         ok((q[code] || []).some((s) => ch5.includes(s.split("@")[0])), "Calcul littéral 11e : " + code + " sans notion au chapitre");
       const S = (typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C05"]) || [], sub = S.flatMap((s) => s.ids);
       ok(S.length === 2 && /1$/.test(S[0].label) && /2$/.test(S[1].label), "Calcul littéral 11e : sous-groupes CL1 et CL2");
@@ -138,7 +144,7 @@
       ok(S6.length >= 1 && S6[0].label === "Équations 1", "Équations 11e : sous-groupe Équations 1 en tête");
       ok(sub6.every((id) => ch6.includes(id)) && (S6.length < 2 || ch6.every((id) => sub6.includes(id))), "Équations 11e : sous-groupes = chapitre (" + ch6.join(" ") + " / " + sub6.join(" ") + ")"); /* Équations 2 : lot B */
       ok(S6[0] && S6[0].ids.join() === "eq1,eqfrac,formule,probeq", "Équations 1 : ordre du cours (" + (S6[0] ? S6[0].ids.join(" ") : "") + ")");
-      for (const code of ["33-EQ1", "33-EQ4", "33-EQ7"]) ok((q[code] || []).some((s) => S6[0] && S6[0].ids.includes(s.split("@")[0])), "Équations 1 : " + code + " sans notion au sous-groupe");
+      for (const code of ["11FA3.01", "11FA3.02", "11FA3.03", "11FA3.04"]) ok((q[code] || []).some((s) => S6[0] && S6[0].ids.includes(s.split("@")[0])), "Équations 1 : " + code + " sans notion au sous-groupe");
       for (const id of ["eq1", "eqfrac", "formule", "probeq"]) { const T = TECH[id];
         ok(Array.isArray(T) && T.length >= 4, id + " 11e : techniques (TECH) de 11e");
         if (T) for (const d of [1, 2, 3]) { const hit = new Set();
@@ -168,7 +174,7 @@
     {
       fresh(P(11)); const E2 = ["eq2", "eq2fact", "eq2disc", "probeq2"];
       const ch6 = Engine.catalog(state.profile).filter((c) => c.current && c.theme === "CO.11C06").map((c) => c.id), q = REF_CO.q;
-      for (const code of ["33-EQ3", "33-EQ6"]) ok((q[code] || []).some((s) => ch6.includes(s.split("@")[0])), "Équations 11e : " + code + " sans notion au chapitre");
+      for (const code of ["11FA3.05", "11FA3.06", "11FA3.07", "11FA3.08"]) ok((q[code] || []).some((s) => ch6.includes(s.split("@")[0])), "Équations 11e : " + code + " sans notion au chapitre");
       const S = ((typeof JJ_SUB !== "undefined" && JJ_SUB["CO.11C06"]) || []).find((s) => s.label === "Équations 2");
       ok(S && S.ids.join() === E2.join(), "Équations 11e : sous-groupe « Équations 2 » = " + E2.join(" ") + " (" + (S ? S.ids.join(" ") : "absent") + ")");
       ok(E2.every((id) => ch6.includes(id)), "Équations 11e : notions d'Équations 2 au chapitre 6 (" + ch6.join(" ") + ")");

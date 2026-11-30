@@ -95,27 +95,9 @@ const REF_FORMES = {
     "3e.EG.05": { simil: ["cote", "hom-k", "hom-kneg", "homothetie"] },
     "3e.EG.07": { simil: ["hom-k", "hom-image", "hom-OA", "hom-longueur", "hom-centre", "hom-neg", "hom-kneg", "hom-aire", "homothetie", "hom-trouve-centre"] },
   },
-  /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ---------- */
-  CO: {
-    /* 26.11 (revue p6, n° 12) : triangles et quadrilatères sans les polygones réguliers ; 27.11 (n° 26) : ceux-ci vont à 31-FG2 */
-    "31-FG1": { angtri: ["quadrilatere", "isocele", "triangle", "sommet", "parallelogramme", "exterieur", "proportion", "trois-egaux", "trapeze", "ecarts"] },
-    "31-FG2": { angtri: ["polygone", "nb-cotes"] },
-    "31-SO2": { volcone: ["sphere-boule", "revol-diametre", "revolution", "section-forme", "generatrice", "section-rayon", "rayon-depuis-g", "coupe-axiale", "section-distance"] },
-    "34-CG9": { volcone: ["boule", "cone", "pyr", "demiboule", "erreur", "cornet", "pyrrect", "pyrcube", "boule3", "sphere", "conegen", "cyl", "cube"] },
-    "31-TR3": { simil: ["hom-k", "hom-kneg", "hom-trouve-centre", "hom-OA"] },
-    "31-TR8": { simil: ["hom-image", "hom-centre", "hom-neg", "hom-longueur", "homothetie", "hom-aire"] },
-    "34-CG13": { simil: ["carte", "cote", "rapport", "erreur", "perimetre", "kdepuisaire", "aire", "maquette", "aire-perimetre"] },
-    "32-NB8": { rac: ["encadrer"] },
-    "32-CA9": { rac: ["carre-parfait", "carrelage", "jardin", "racine-fraction", "terrain", "racine-decimal", "erreur", "perimetre-tapis", "perimetre-champ", "perimetre-salle"] },
-    "33-FO1": { fctlec: ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"] },
-    "33-FO2": { fctlec: ["lire-max", "duree-hausse", "lire-image", "difference", "taux-moyen", "coef-graphe"] },
-    "33-FO4": { affine: ["antecedent", "parallele", "f-sup-g-droites", "temperature", "forfaits"] },
-    "33-FO5": { affine: ["expression", "expression-lue", "graphe", "pente-fraction", "expression-fraction"] },
-    "33-EQ3": { probeq: [] },
-    "34-CG6": { vol: ["pave"] },
-    "34-CG7": { vol: ["aquarium", "trapeze", "bac", "prisme"] },
-    "34-CG8": { vol: ["tuyau", "airecyl", "cylindre", "canette", "verre", "conserve"] },
-  },
+  /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
+     30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
+  CO: {},
 };
 (function () {
   const D = { MATU: typeof REF_MATU !== "undefined" ? REF_MATU : null, FR: typeof REF_FR !== "undefined" ? REF_FR : null, CO: typeof REF_CO !== "undefined" ? REF_CO : null };
@@ -125,10 +107,5 @@ const REF_FORMES = {
     R.f = R.f || {};
     for (const code in REF_FORMES[k]) R.f[code] = Object.assign({}, R.f[code] || {}, REF_FORMES[k][code]);
   }
-  /* 27.11 (n° 26) : polygones réguliers (angtri, niveau 3 : « polygone », « nb-cotes ») rattachés à 31-FG2 « polygones
-     réguliers » (aussi dans tools/ref_co.py). */
-  if (D.CO && D.CO.q && D.CO.q["31-FG2"] && !D.CO.q["31-FG2"].includes("angtri@3")) D.CO.q["31-FG2"].push("angtri@3");
-  /* 29.11 (Jour J 11e) : « Prouver avec le calcul littéral » (33-LI10) n'avait aucune notion : demoalg, ouverte à la 11e
-     (aussi dans tools/ref_co.py). */
-  if (D.CO && D.CO.q && !(D.CO.q["33-LI10"] || []).length) D.CO.q["33-LI10"] = ["demoalg"];
+  /* 30.11 : les rattachements propres au CO (polygones réguliers, preuve en algèbre) sont dans tools/ref_co.py. */
 })();

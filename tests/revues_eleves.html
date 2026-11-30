@@ -478,9 +478,9 @@ draws({ system: "CH", grade: 15, track: "mp" }, "logprop", 2, 120, (q) => { if (
 draws({ system: "FR", grade: 6, track: "college" }, "decread", 1, 120, (q) => { const m = /chiffre des (dizaines|unités) \?/.exec(q.q); if (m) ok(/À gauche de la virgule/.test(q.sol) && !/À droite/.test(q.sol), "11 : decread " + q.code + " : « " + strip(q.sol).slice(0, 60) + " »"); });
 
 /* ---- 12. « Me tester » : formes de angtri ---- */
-fresh({ system: "CH", grade: 10, track: "college" });
-{ const r = Referentiel.find(state.profile, "31-FG1"), F = Referentiel.forms(r, "angtri"); ok(F && !F.includes("polygone") && !F.includes("nb-cotes") && F.includes("trapeze"), "12 : 31-FG1, formes de angtri " + F);
-  const ps = Referentiel.plan(state.profile, r); ok(ps.some(([id]) => id === "angtri"), "12 : 31-FG1 sans angtri"); }
+fresh({ system: "CH", grade: 9, track: "college" }); /* 30.11 : référentiel cycle, 9ES3.06 (somme des angles) remplace 31-FG1 */
+{ const r = Referentiel.find(state.profile, "9ES3.06"), F = Referentiel.forms(r, "angtri"); ok(F && !F.includes("polygone") && !F.includes("nb-cotes") && F.includes("trapeze"), "12 : 9ES3.06, formes de angtri " + F);
+  const ps = Referentiel.plan(state.profile, r); ok(ps.some(([id]) => id === "angtri"), "12 : 9ES3.06 sans angtri"); }
 
 /* ---- 13. angles : coefficient 1 omis ---- */
 draws({ system: "CH", grade: 11, track: "college" }, "angles", 3, 150, (q) => ok(!/\(1x/.test(q.q + " " + (q.fig || "") + " " + q.sol), "13 : « (1x » dans " + q.code));
