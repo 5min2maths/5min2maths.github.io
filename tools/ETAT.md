@@ -66,6 +66,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Échecs de la nuit du 29.11 (stockage, separation, questions/qcm) : périmés (master du matin), tous verts sur master.
   Nuit du 30.11 : kp_stable échoue au hasard (clavier qui bouge de 2–3 px, cas différents à chaque fois) → /entretien ;
   parcours « navigateur sorti sans résultat » sous charge (passe seul).
+- **Compétences CO par grand thème** (enseignant, 30.11 : le plan de cheminement n'est pas commun au canton) : Nombres et
+  opérations, Grandeurs et mesures, Fonctions et algèbre, Espace (diagrammes → FA, probabilités → NO).
+- **Jour J au CO : intitulés du référentiel** (enseignant, 30.11) dans la grille « Je sais… » et le test complet (src/qcm.js,
+  jjRefRows / jjPer, JJ_V = 2 : grilles enregistrées reconstruites).
+- Exemples résolus en 3 paliers : faits sur `agent/contenu` (non fusionné), planche `controle/exemples_resolus/` ; 4 décisions
+  (qui : grande difficulté seule recommandé ; 1 ou 2 par séance ; réussite après exemple ; palier 2 via q.guide).
 - **Poids des classes (point 2 fait, fb3315f)** : paquets « 12s » (ref_matu, banques RICH du Collège) et « cos » (référentiel
   cycle CO) ; 9e 1405 Ko, 10e 1417, 11e 1400, 1re 1494, MP 2e 1867, 4e FR 2137 (gzip) ; plafonds redescendus ; empreinte
   identique pour toutes les classes. (La refonte du référentiel avait fait dépasser 1re, MP 2e et FR : corrigé.)
