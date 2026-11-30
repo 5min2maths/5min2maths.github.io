@@ -147,7 +147,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sans probabilités ; tableaux à double entrée dans l'énoncé) ; Jour J 11DO1.01–04 avec FORMES (**11DO1.02 fréquences enfin
   rattachée** ; 11e : 79 compétences avec questions sur 86) ; sujet propre à la 11e `RICH.prob11` (grades [11]) au format de
   l'évaluation, `RICH.proba11` inchangé pour 1re, MP, France. Poids : 11e 1484 Ko (+18, morceau 11o), autres classes
-  inchangées (empreinte identique) ; plafond 11e 1488. Rapport `archive/contenu_probabilites11_30-11.md`, planche
+  inchangées (empreinte identique) ; plafond 11e 1488 ; suite `--rapide` : 43 pages, aucun échec. Rapport `archive/contenu_probabilites11_30-11.md`, planche
   `5min2maths-presentation/controle/probabilites_11e/index.html`. **À décider** : chapitre « si le temps » sans test cette
   année et hors du polycopié de théorie (formes calées sur l'évaluation et le dossier des années précédentes) ; réunion /
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
