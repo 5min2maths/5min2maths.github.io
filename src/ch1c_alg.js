@@ -236,7 +236,7 @@
   const PROBS = {
     polyop: [() => P("A(x) = (x + 3)² et B(x) = (x − 1)(x + 1).", [["a) Coefficient de x dans A", 6], ["b) Terme constant de A − B", 10], ["c) A(2) − B(2)", 22]], ["(x + 3)² = x² + 6x + 9.", "A − B = 6x + 10."], "a) 6 ; b) " + M("9 - (-1) = 10") + " ; c) " + M("25 - 3 = 22") + ".")],
     factor2: [() => P("f(x) = 2x³ − 18x.", [["a) Coefficient mis en évidence (avec x) : quel nombre ?", 2], ["b) Nombre de facteurs du 1er degré après factorisation complète", 3], ["c) Plus grand zéro", 3]], ["2x(x² − 9).", "x² − 9 = (x − 3)(x + 3)."], "a) 2 (2x en évidence) ; b) " + M("2x(x - 3)(x + 3)") + " : 3 facteurs ; c) 3.")],
-    trinfact: [() => P("f(x) = 2x² − 2x − 12.", [["a) Discriminant", 100], ["b) Plus grand zéro", 3], ["c) Plus petit zéro", -2]], ["Δ = 4 + 96.", "x = (2 ± 10) ÷ 4."], "a) 100 ; b) 3 ; c) −2 : " + M("f(x) = 2(x - 3)(x + 2)") + ".")],
+    trinfact: [() => P("f(x) = 2x² − 2x − 12.", [["a) Discriminant Δ", 100], ["b) Plus grand zéro", 3], ["c) Plus petit zéro", -2]], ["Δ = 4 + 96.", "x = (2 ± 10) ÷ 4."], "a) 100 ; b) 3 ; c) −2 : " + M("f(x) = 2(x - 3)(x + 2)") + ".")],
     f2: [() => P("f(x) = −x² + 4x + 5.", [["a) Abscisse du sommet", 2], ["b) Valeur maximale", 9], ["c) Plus grand zéro", 5]], ["x_S = −4 ÷ (−2).", "f(x) = −(x − 5)(x + 1)."], "a) 2 ; b) " + M("f(2) = 9") + " ; c) 5.")],
     f2formes: [() => P("f(x) = x² − 8x + 12.", [["a) h de la forme canonique", 4], ["b) k de la forme canonique", -4], ["c) Plus petit zéro", 2]], ["(x − 4)² = x² − 8x + 16.", "(x − 4)² = 4 ⇔ x − 4 = ±2."], "a) 4 ; b) " + M("12 - 16 = -4") + " ; c) 2 (et 6).")],
   };

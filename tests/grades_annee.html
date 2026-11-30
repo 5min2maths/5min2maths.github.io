@@ -35,6 +35,11 @@ try {
   ok(state.yp.pts === YP.cap + YP.weekly, "problème de la semaine : une fois par semaine, hors plafond " + state.yp.pts);
   ypAdd(state, YP.session, "s", "2026-10-06"); ypAdd(state, YP.session, "s", "2026-10-06"); ypAdd(state, YP.session, "s", "2026-10-06");
   ok(state.yp.pts === YP.cap + YP.weekly + 2 * YP.session, "deux séances comptées par jour au plus");
+  /* 30.11 (commentaires de l'auteur : « 7 pépites pour le problème de la semaine ») : le bonus suit la classe */
+  { const s = mk({ system: "CH", grade: 9 }); ok(ypAdd(s, YP.weekly, "w", "2026-11-25") === YP.weekly, "bonus de la semaine en 9e");
+    s.profile.grade = 11; ok(ypAdd(s, YP.weekly, "w", "2026-11-26") === YP.weekly, "autre classe la même semaine : bonus aussi");
+    s.profile.grade = 9; ok(ypAdd(s, YP.weekly, "w", "2026-11-27") === 0, "retour en 9e la même semaine : pas deux fois");
+    ok(ypAdd(s, YP.weekly, "w", "2026-12-01") === YP.weekly, "semaine suivante : bonus"); }
   // 3) Simulation d'une année (rentrée 24.08.2026, vacances genevoises approximatives)
   const HOL = [["2026-10-19", "2026-10-23"], ["2026-12-21", "2027-01-01"], ["2027-02-15", "2027-02-19"], ["2027-03-29", "2027-04-09"]];
   const rnd = (seed) => () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;

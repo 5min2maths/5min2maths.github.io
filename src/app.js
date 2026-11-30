@@ -715,9 +715,11 @@ function ypSync(s = state, d = day()) {
   const y = s.yp;
   if (y.k !== k) {
     const past = (y.past || []).filter((x) => x.k !== y.k);
-    if (y.pts > 0) past.push({ k: y.k, c: y.c, p: y.pts });
+    /* 30.11 (commentaires de l'auteur : « problème de la semaine : 7 pépites seulement ») : le bonus de la semaine était
+       retenu pour tout l'appareil ; gagné dans une classe, il était refusé dans la suivante. Il suit maintenant la classe. */
+    if (y.pts > 0 || y.wk) past.push(Object.assign({ k: y.k, c: y.c, p: y.pts }, y.wk ? { w: y.wk } : {}));
     const back = past.find((x) => x.k === k);
-    Object.assign(y, { k, c: classTag(s.profile), pts: back ? back.p : 0, d: null, dp: 0, ds: 0, past: past.filter((x) => x !== back).slice(-12) });
+    Object.assign(y, { k, c: classTag(s.profile), pts: back ? back.p : 0, wk: back ? back.w : undefined, d: null, dp: 0, ds: 0, past: past.filter((x) => x !== back).slice(-12) });
   }
   return y;
 }
@@ -1315,14 +1317,16 @@ function screenComps() {
    en MA1. Note calculée à la volée depuis state.comps (Referentiel.note) ; sans question rattachée : « travaillée en classe ».
    25.11 (phase France) : profil France = items officiels de sa classe (src/ref_fr.js), pastilles LSU sans chiffre,
    « travaillé en classe » pour les items non saisissables ; au lycée, 2nde et collège repliés à part.
-   25.11 (phase CO) : profil CO = progression des apprentissages du PER (src/ref_co.js), groupée par axe (Espace, Nombres,
-   Opérations, Grandeurs et mesures) puis par champ du PER ; années précédentes du cycle repliées. */
+   30.11 (CO) : compétences du référentiel cycle (src/ref_co.js), par chapitre de l'année dans l'ordre du cours, champ
+   du PER en petit ; années précédentes du cycle repliées (remplace la progression du PER brut du 25.11). */
 function screenCompsRef() {
   const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
   const line = (r) => {
-    if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp"><span title="${r.code}">${esc(r.label)}</span><span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
+    /* 30.11 (CO, référentiel cycle) : champ du PER en petit sous l'intitulé */
+    const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}</span>`;
+    if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp">${lab}<span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
     const n = Referentiel.note(state, r), t = Referentiel.plan(p, r).length;
-    return `<div class="comp rcomp"><span title="${r.code}">${esc(r.label)}</span><span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
+    return `<div class="comp rcomp">${lab}<span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
   };
   /* 26.11 (décision de l'enseignant, n° 15) : plus de ligne « Leçons » dans « Mes compétences » au CO (elle y était depuis le 25.11). */
   const themes = (list) => [...new Set(list.map((r) => r.theme))].map((th) => {
@@ -2348,7 +2352,8 @@ function nextQuestion(redo) {
       const w = redo ? 0 : res.dontKnow ? 0.4 : 1; /* 40 % validé par l'enseignant le 25.11 */
       res.delta = w ? Engine.updateElo(state, id, q.d, sc, w) : 0;
       /* 25.11 : points de l'année (grades) ; rien en « Refaire » ; problème de la semaine réussi : bonus hors plafond. */
-      session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo)) + (session.weekly && res.solved && !redo ? ypAdd(state, YP.weekly, "w") : 0);
+      session.ypg = (session.ypg || 0) + ypAdd(state, ypPoints(q.d, res, !!redo));
+      if (session.weekly && res.solved && !redo) { const wb = ypAdd(state, YP.weekly, "w"); session.ypg += wb; session.wkBonus = wb ? "ok" : "deja"; } /* 30.11 : bilan explicite */
       session.score += sc; session.answered++; session.ids.add(id); if (res.solved) session.solvedN = (session.solvedN || 0) + 1; /* 27.11 : bilan des réussites (n° 31) */ if (res.solved && res.tries === 1) session.firstN = (session.firstN || 0) + 1; /* 29.11 : réussites du premier coup (titre du bilan) */
       if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; } /* 26.11 soir : bilan d'un problème en parties */
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
@@ -3465,7 +3470,7 @@ function screenSummary() {
   const nivUp = hasE0 && nvB.i > nvA.i && !Engine.isProvisional(state) ? `<div class="card stack grade-up niv-up"><div class="eyebrow">📈 Ton niveau monte !</div><h3>Ton niveau passe à « ${esc(nvB.mot)} »</h3><p class="small">Ton Mathélo actuel : <span class="mark">${nvB.r}</span></p><button type="button" class="btn-sec" id="nivup">Voir mon niveau</button></div>` : "";
   /* 26.11 (revue élèves : « Points de l'année +0 » après une bonne séance, plafond du jour déjà atteint) : on le dit. */
   const ypCapped = !yg && ((ypSync() || {}).dp || 0) >= YP.cap;
-  const ypRow = ypCapped ? `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b class="small">plafond du jour atteint, reviens demain</b></div>` : `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b><span class="yp-n">+<span class="yp-cnt" style="--n:${yg}">${yg}</span> ${yg > 1 ? "pépites" : "pépite"}</span>${g1.next ? ` <span class="small muted">\u00a0· encore ${nbFmt(g1.next.at - ypt)} avant ${g1.next.name}</span>` : ""}</b></div>`;
+  const ypRow = ypCapped ? `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b class="small">plafond du jour atteint, reviens demain</b></div>` : `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b><span class="yp-n">+<span class="yp-cnt" style="--n:${yg}">${yg}</span> ${yg > 1 ? "pépites" : "pépite"}</span>${g1.next ? ` <span class="small muted">\u00a0· encore ${nbFmt(g1.next.at - ypt)} avant ${g1.next.name}</span>` : ""}</b></div>${session.wkBonus === "ok" ? `<p class="small muted">dont +${YP.weekly} pour le problème de la semaine réussi</p>` : session.wkBonus === "deja" ? `<p class="small muted">Bonus du problème de la semaine (+${YP.weekly}) déjà gagné cette semaine.</p>` : ""}`;
   /* 25.11 soir (revue d'un testeur : une séance d'une question du Carnet affichait le grand écran de fin, lourd) :
      petite séance du Carnet → bilan léger (résultat, ce qui reste à effacer, continuer). */
   /* 27.11 (revue, n° 7 : fin du Carnet « Aujourd'hui : 1 question réussie. » — réussie au 2e essai, donc rien effacé — avec

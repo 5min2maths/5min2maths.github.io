@@ -33,7 +33,7 @@ const Backup = {
       ...(Array.isArray(s.carnet) && s.carnet.length ? { cn: s.carnet.map((x, i, A) => [x.id, x.d, x.code, off(x.date), x.ok || 0].concat(i >= A.length - 8 && x.m ? [x.m, x.a || ""] : [])) } : {}),
       ...(s.pid ? { pid: s.pid } : {}),
       /* 25.11 (grades de l'année, facultatif) : points de l'année, classe, années passées (souvenirs). */
-      ...(s.yp ? { yp: [s.yp.k, s.yp.c, s.yp.pts, (s.yp.past || []).map((x) => [x.k, x.c, x.p])].concat(s.yp.d || s.yp.wk ? [off(s.yp.d), s.yp.dp || 0, s.yp.ds || 0, s.yp.wk || null] : []) } : {}),
+      ...(s.yp ? { yp: [s.yp.k, s.yp.c, s.yp.pts, (s.yp.past || []).map((x) => (x.w ? [x.k, x.c, x.p, x.w] : [x.k, x.c, x.p]))].concat(s.yp.d || s.yp.wk ? [off(s.yp.d), s.yp.dp || 0, s.yp.ds || 0, s.yp.wk || null] : []) } : {}),
       /* 26.11 (stockage durable, champs facultatifs : les anciens codes restent lisibles) : plafond du jour et problème de
          la semaine déjà comptés (yp, ci-dessus : sinon une reprise le même jour redonnait des points), numéros des grades
          collector, réglages et repères (visite guidée faite, Mathélo expliqué, première séance, mode « Libre »),
@@ -89,7 +89,7 @@ const Backup = {
     if (Array.isArray(o.cn)) s.carnet = o.cn.filter((x) => Array.isArray(x) && x[0] && x[2]).map(([id, d, code, dt, ok, m, a]) => ({ id, d, code, date: on(dt) || t, ok: ok || 0, ...(m ? { m, a: a || undefined } : {}) }));
     if (o.pid) s.pid = o.pid;
     if (Array.isArray(o.yp)) {
-      s.yp = { k: o.yp[0], c: o.yp[1], pts: o.yp[2], d: null, dp: 0, ds: 0, past: (o.yp[3] || []).map(([k, c, p]) => ({ k, c, p })) };
+      s.yp = { k: o.yp[0], c: o.yp[1], pts: o.yp[2], d: null, dp: 0, ds: 0, past: (o.yp[3] || []).map(([k, c, p, w]) => (w ? { k, c, p, w } : { k, c, p })) };
       if (o.yp.length > 4) { s.yp.d = on(o.yp[4]); s.yp.dp = +o.yp[5] || 0; s.yp.ds = +o.yp[6] || 0; if (o.yp[7]) s.yp.wk = o.yp[7]; }
     }
     if (o.gn && typeof o.gn === "object") s.gradeNo = { ...o.gn };
