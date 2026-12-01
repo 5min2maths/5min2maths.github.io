@@ -2451,7 +2451,7 @@ const SET_KEYS = ["7", "8", "9", "-", "+", "/", "⌫", "4", "5", "6", "[", "]", 
 const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>" };
 // 21.11 (amélioration UX 4) : « / » et « ⌨ » n'étaient pas compris ; petite légende sous ces touches, nom complet au survol et pour les lecteurs d'écran.
 const KEY_SUB = { "/": "fraction", "⌨": "clavier", "^": "puissance" };
-const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
+const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
   /* 27.11 (accessibilité) : nom lu par les lecteurs d'écran pour chaque touche-symbole (tests/a11y.html) */
   "-": "moins", "+": "plus", "(": "parenthèse ouvrante", ")": "parenthèse fermante", "[": "crochet ouvrant", "]": "crochet fermant", "<": "plus petit que", ">": "plus grand que",
   "≤": "plus petit ou égal", "≥": "plus grand ou égal", "≠": "différent de", "=": "égal", "π": "pi", "ℝ": "ensemble des réels", "ℝ \\ {|}": "réels privés de", ",": "virgule" };
@@ -2465,7 +2465,7 @@ const niceQ = (x) => { if (!isFinite(x) || Math.abs(x) < 1e-3) return false; for
 /* 28.11 (commentaire de l'auteur sur racprop-4-7 c) : pas de touche √ pour 8√5) : 8√5 = 17,888543819998… arrondi à 12 chiffres
    = 17,88854382 (8 décimales) passait pour un décimal fini (isTerm) → touche √ retirée. Racine ou π attendus : jamais ce test. */
 const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.radical && !spec.pi && isTerm(v))) return []; if (!spec.radical && !spec.pi && niceQ(v)) return []; /* fraction : chiffres et / suffisent */ const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
-const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : []); /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
+const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : [], spec.pctOk ? ["%"] : []); /* 01.12 : % (probabilités) */ /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
   .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 // Lettres du clavier (15.11) : celles de l'expression attendue (a, b, n…) remplacent x et y ; une 3e lettre prend la place de « = ».
 const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort(); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; return k; };
@@ -2479,13 +2479,13 @@ const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 /* 27.11 (petit défaut noté : pavé complet pour une question à choix numérotés) : touches 1 à n (q.choix) et ⌫ seulement. */
 const choixKeys = (n) => [...Array(n).keys()].map((i) => String(i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
 const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
-  : isCalcSpec(spec) ? (spec.lnKeys ? CALC_KEYS.slice(0, -1).concat(["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", "")) /* 01.12 : ln et eˣ (Engine.finalize, lnKeys) dans la dernière rangée : 0 , + ln eˣ ⌨ */ : CALC_KEYS.map((k) => keyBtn(k))).join("")
+  : isCalcSpec(spec) ? (spec.lnKeys ? CALC_KEYS.slice(0, -1).concat(["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", "")) /* 01.12 : ln et eˣ (Engine.finalize, lnKeys) dans la dernière rangée : 0 , + ln eˣ ⌨ */ : spec.pctOk ? CALC_KEYS.slice(0, -1).concat(["%", "⌨"]).map((k) => keyBtn(k, true)) /* 01.12 : touche % (probabilités, spec.pctOk) : 0 , + % ⌨ */ : CALC_KEYS.map((k) => keyBtn(k))).join("")
   : spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => keyBtn(k)).join(""));
 /* 29.11 (décision de l'enseignant, lot Équations 1 : rayon d'une boule à partir du volume) : touche ∛ à la place de √ quand
    l'expression attendue est une racine cubique (Expr lit « ∛ » : fonction cbrt). */
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
-const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
+const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 /* 30.11 (commentaire de l'auteur, volcone-2-91w : « comme dans la présentation du pavé, pour chaque question le symbole calcul accepté
    ou valeur exacte attendue ») : mode de saisie dit au-dessus du clavier, pour toute réponse numérique. */
 const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";

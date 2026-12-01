@@ -917,6 +917,9 @@ const Engine = {
     /* 01.12 (commentaire de l'auteur croissance-4 : « Ajouter ln à la calculatrice ») : question qui passe par ln ou e^…
        (énoncé ou corrigé) et calcul permis : touches « ln » et « eˣ » au clavier de calcul (keysFor, src/app.js). */
     if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci) sp.lnKeys = true; });
+    /* 01.12 (commentaire de l'auteur proba-1 : « accepter pourcentage, mettre touche pourcentage » ; décision du 30.11 : réponses
+       en % acceptées en probabilités) : probabilité attendue entre 0 et 1 → « 86 % » accepté (checkAnswer) et touche « % » au pavé. */
+    if (/^(proba|probaxiomes|probarbre|condbayes|binomiale)$/.test(id)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.frac && isFinite(sp.value) && sp.value > 0 && sp.value < 1) sp.pctOk = true; });
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */

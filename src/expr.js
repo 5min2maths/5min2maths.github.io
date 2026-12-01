@@ -565,6 +565,15 @@ function checkAnswer(spec, input) {
     try { got = SolSet.parse(input); } catch (e) { return { status: "invalid", message: e.message }; }
     return SolSet.check(spec.ivs, got);
   }
+  /* 01.12 (probabilités, spec.pctOk posé par Engine.finalize) : « 86 % » ou « 33,33 % » = 0,86 ou 1/3 (pourcentage arrondi au centième admis). */
+  if (spec.kind === "value" && spec.pctOk && /%\s*$/.test(String(input))) {
+    const raw = String(input).replace(/%\s*$/, "").trim().replace(/[\s'’]/g, "").replace(",", ".");
+    if (!/^-?\d+(\.\d+)?$/.test(raw)) return { status: "invalid", message: "Écris le pourcentage avec un nombre, par exemple 86 %." };
+    const p = +raw / 100;
+    if (Expr.sameValue(p, spec.value) || Math.abs(p - spec.value) <= 5e-5 + 1e-12) return { status: "correct" };
+    if (Math.abs(p - spec.value) <= 5e-3) return { status: "close", message: "Presque : vérifie l'arrondi du pourcentage (au centième, par exemple 33,33 %)." };
+    return { status: "wrong" };
+  }
   const none = NONE_RE.test(String(input));
   // « tous » (équation indéterminée, 16.11) : tout nombre est solution.
   if (spec.kind === "set" && (spec.all || ALL_RE.test(String(input)))) return { status: spec.all && ALL_RE.test(String(input)) && !none ? "correct" : "wrong" };
