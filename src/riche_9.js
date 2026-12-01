@@ -1379,3 +1379,183 @@ const RICHU = (() => {
     Object.assign(REF_CO.f, {"9NO1.01":{"decread":["rang","virgule"]},"9NO1.02":{"decread":["frac-dec","dec-frac","nb-parts"]},"9NO1.03":{"decread":["decomp-mots","decomp-frac","decomp-dizaines","decomp-produits","ajout","milliemes"]},"9NO1.04":{"deccomp":["droite"]},"9NO1.05":{"deccomp":["deux","plusgrand","somme-compare","ranger","ecritures"]},"9NO1.06":{"decarr":["encadrer","encadrer-dizaine","defaut-exces","plusgrand-arr"]},"9NO1.07":{"decarr":["arr-dixieme","arr-unite","arr-centieme","retenue","arr-piege","dizaine-centaine"]},"9NO2.01":{"tradexpr":["vocabulaire"]},"9NO2.08":{"prio":["calculatrice"]},"9NO3.02":{"prio":["div","pm","2prod","gauche-droite","longue","paren","crochet","barre","crochet3","carre-pos","quotient-carre","puiss-dec","puiss-epreuve","achat","piscine","taxi","erreur"]},"9NO3.03":{"tradexpr":["somme-produit","triple-diff","double-somme","quotient-somme","prod-somme-diff","diff-prod-quot","moitie-produit","litteral","carre-diff","diff-carre","moitie-carre","carre-somme2","carre-somme","somme-carres","choisir-expr"]},"9GM1.01":{"ulong":["conv-long","calc-m","intrus","piste"]},"9GM1.02":{"ulong":["conv-masse","colis","camion"]},"9GM1.06":{"ulong":["piste","colis","camion"],"uvol":["bouteilles","somme-cap"],"utemps":["trajet-s","match","train","cuisine","train-h","car-h","avion-h"]},"9ES1.04":{"angtype":["bissectrice"]},"9ES1.05":{"angtype":["aigus","obtus","droits-plats","plat","droit","tour-4","tour-3","pizza"]},"9ES3.01":{"angtri":["isocele","sommet","iso-ecart","type-tri","rect-aigu"]},"9ES3.06":{"angtri":["triangle","exterieur","proportion","ecarts","rect-aigu","quadrilatere","parallelogramme","trapeze","trois-egaux"]},"9NO4.04":{"arith":["pgdc","simp-pgdc","grand-div","ppcm","ppcm-denom","ppcm-multiple"]},"9NO4.05":{"arith":["sachets","bus","pavage","bouquets"]},"9NO5.01":{"relrep":["v27-rel-gauche","distance","v27-rel-alti","monte","repere-dist","milieu","v27-rel-plongeurs","v27-rel-tiers","milieu-b"]},"9NO5.02":{"relrep":["v27-releves","v27-voisin","plus-grand","plus-petit","v27-entre","val-abs"]},"9NO5.03":{"reladd":["signes-contraires","meme-signe","droite","somme-dec","moins-positif","moins-negatif","erreur","simplifiee","regrouper","opposes"]},"9NO5.04":{"reladd":["compte","ascenseur","ecart-altitude","ecart-temperature","temperature","plongeur","solde"]},"9NO6.05":{"fracper":["rang-frac","periode-long","groupe-deux","rang-groupe"]},"9NO6.06":{"fracper":["per-entier","somme-neuviemes"]},"9NO6.07":{"fractout":["de-nombre","trajet","minutes","gateau","reservoir-reste","garcons","erreur"]},"9NO6.08":{"fracadd":["meme","multiple","entier","entier-moins","ppcm","trois","trois-pos","erreur"]},"9NO6.09":{"fractout":["nombre","argent","capacite"],"fracadd":["fete","reservoir","trajet","jardin","budget","pied","manquant"]},"9FA1.01":{"proptab":["reco-tab","coef-prix","mult-par","coef"],"prop":["reco"]},"9FA1.02":{"prop":["pommes","cahiers","tissu","conso","robinet","recette","machine","imprimante"],"proptab":["tab-1","tab-2","par-personne","complete","complete-somme"]},"9FA2.01":{"litelab":["phrase","carre","phrase-somme"]},"9FA2.03":{"litelab":["aire","pave","decoupe","entiers","prix"]},"9DO1.01":{"diagr":["barres","secteur-effectif","moyenne","v27-moy-somme","v27-moy-lecture","v27-moy-vélo","v27-moy-saut","notes","moy-atteindre"],"fctlec":["lire-max","duree-hausse","lire-image","difference"]}}); }
   /*@@FIN REF9@@*/
 })();
+
+// ======================= 01.12 : défis (niveau 4) de 9e au niveau de la 9e (paquet 9s : 9e seule, pour le poids) =======================
+(() => {
+  if (typeof PROBX === "undefined") return;
+  const ri = R.int, pk = R.pick;
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const N = (v) => { const [i, f] = String(r6(v)).split("."); return (Math.abs(+i) >= 1000 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") : i) + (f ? "{,}" + f : ""); };
+  const PB = (q, parts, hints, sol) => ({ q, hints, sol,
+    parts: parts.map(([label, value, rd]) => ({ label, spec: Object.assign({ kind: "value", value: Math.abs(value - r6(value)) < 1e-9 ? r6(value) : value /* fraction (2/9) gardée exacte */ }, rd ? { round: rd } : {}) })) });
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a), lcm = (a, b) => (a * b) / gcd(a, b);
+  const CX = (cx, q) => Object.assign(q, { ctx: cx });
+  // ===================== 01.12 : défis de 9e au niveau de la 9e (co [9]) =====================
+  /* Audit des niveaux 4 servis en 9e (sonde tests/_d9.html, sans graine, comme dans l'app) : formes hors programme de 9e
+     écartées par HORS_CO[9] (src/engine.js) — produit de relatifs (tradexpr), racine carrée (valnum chute / freinage),
+     équation (litelab), périodes de deux chiffres et périodes mixtes (fracper, fracconv), composée de symétries (isom) —
+     et remplacées ici ; notions à une seule forme (arith, utemps) ou deux (angtri, isom) complétées. Valeurs naturelles ou
+     décimales positives, pas de produit de relatifs, pas d'équation (réponses par calcul direct ou opérations inverses). */
+  /* g.co : défi réservé à la 9e, marqué aussi sur la fonction (tools/poids.py ordre : registre PROBX restreint aux défis
+     utilisables par la classe, comme VAR / VARX ; ce paquet 9s n'est pas chargé en 10e–11e). */
+  const PX9 = (id, f) => { const g = () => Object.assign(f(), { co: [9] }); g.co = [9]; (PROBX[id] = PROBX[id] || []).push(g); };
+  const sh = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // ---------- valnum : formules à une ou deux lettres, substitution de naturels et de décimaux ----------
+  PX9("valnum", () => {
+    const cx = pk(["pointure", "fahrenheit-c", "pizzas"]);
+    if (cx === "pointure") { const L1 = pk([22, 23, 24, 25, 27]), L2 = pk([24.5, 25.5, 26.5, 28.5]), k = pk([2, 4, 6]), P = (L) => r6(1.5 * (L + 1.5));
+      return CX(cx, PB("En Europe, la pointure " + M("P") + " d'une chaussure se calcule à partir de la longueur du pied " + M("L") + " (en cm) : " + M("P = 1{,}5 \\cdot (L + 1{,}5)") + ".",
+        [["a) P pour L = " + L1 + " cm", P(L1)], ["b) P pour L = " + String(L2).replace(".", ",") + " cm", P(L2)], ["c) Le pied grandit de " + k + " cm. De combien la pointure augmente-t-elle ?", r6(1.5 * k)]],
+        ["Remplace L par sa valeur ; calcule d'abord la parenthèse.", "c) Essaie avec deux longueurs qui diffèrent de " + k + " cm et compare les pointures."],
+        "a) " + M("1{,}5 \\cdot (" + L1 + " + 1{,}5) = 1{,}5 \\cdot " + N(L1 + 1.5) + " = " + N(P(L1))) + ". b) " + M("1{,}5 \\cdot " + N(L2 + 1.5) + " = " + N(P(L2))) + ". c) Chaque cm de plus ajoute " + M("1{,}5") + " : " + M(k + " \\cdot 1{,}5 = " + N(1.5 * k)) + ".")); }
+    if (cx === "fahrenheit-c") { const C1 = pk([15, 20, 25, 30, 35]), C2 = pk([12.5, 22.5, 37.5]), k = pk([5, 10, 15, 20]), F = (C) => r6(1.8 * C + 32);
+      return CX(cx, PB("Aux États-Unis, la température se mesure en degrés Fahrenheit : " + M("F = 1{,}8 \\cdot C + 32") + ", où " + M("C") + " est la température en degrés Celsius.",
+        [["a) F pour C = " + C1 + " °C", F(C1)], ["b) F pour C = " + String(C2).replace(".", ",") + " °C", F(C2)], ["c) La température monte de " + k + " °C. De combien de °F monte-t-elle ?", r6(1.8 * k)]],
+        ["Multiplie d'abord, puis ajoute 32 (priorité des opérations).", "c) Le « + 32 » ne change pas : seule la partie 1,8 · C augmente."],
+        "a) " + M("1{,}8 \\cdot " + C1 + " + 32 = " + N(1.8 * C1) + " + 32 = " + N(F(C1))) + ". b) " + M("1{,}8 \\cdot " + N(C2) + " + 32 = " + N(F(C2))) + ". c) " + M("1{,}8 \\cdot " + k + " = " + N(1.8 * k)) + " °F."));
+    }
+    const pz = pk([13, 14, 15, 16]), bo = pk([3.5, 4, 4.5]), lv = pk([5, 6, 8]), P = (a, b) => r6(pz * a + bo * b + lv), [a1, b1] = pk([[2, 3], [3, 2], [2, 4]]), [a2, b2] = pk([[5, 6], [6, 4], [4, 7]]);
+    return CX(cx, PB("Une pizzeria livre à domicile. Le prix d'une commande (en CHF) est " + M("P = " + pz + " \\cdot p + " + N(bo) + " \\cdot b + " + lv) + ", où " + M("p") + " est le nombre de pizzas et " + M("b") + " le nombre de boissons.",
+      [["a) Prix pour p = " + a1 + " et b = " + b1 + " (CHF)", P(a1, b1)], ["b) Prix pour p = " + a2 + " et b = " + b2 + " (CHF)", P(a2, b2)], ["c) Combien la commande b) coûte-t-elle de plus que la commande a) (CHF) ?", r6(P(a2, b2) - P(a1, b1))]],
+      ["Remplace p et b, multiplie, puis additionne (sans oublier la livraison).", "c) Soustrais les deux prix."],
+      "a) " + M(pz + " \\cdot " + a1 + " + " + N(bo) + " \\cdot " + b1 + " + " + lv + " = " + N(P(a1, b1))) + ". b) " + M(pz + " \\cdot " + a2 + " + " + N(bo) + " \\cdot " + b2 + " + " + lv + " = " + N(P(a2, b2))) + ". c) " + M(N(P(a2, b2)) + " - " + N(P(a1, b1)) + " = " + N(r6(P(a2, b2) - P(a1, b1)))) + " CHF (la livraison se compense)."));
+  });
+
+  // ---------- litelab : élaborer et utiliser une expression (sans équation ni réduction) ----------
+  PX9("litelab", () => {
+    const cx = pk(["allumettes", "tables", "cinema"]);
+    if (cx === "allumettes") { const [nom, k, base] = pk([["carrés", 3, "4 allumettes pour le premier carré, puis 3 pour chaque carré ajouté"], ["triangles", 2, "3 allumettes pour le premier triangle, puis 2 pour chaque triangle ajouté"], ["hexagones", 5, "6 allumettes pour le premier hexagone, puis 5 pour chaque hexagone ajouté"]]);
+      const n1 = ri(4, 9), n2 = ri(15, 30), f = (n) => k * n + 1; let Mx; do { Mx = ri(60, 130); } while ((Mx - 1) % k === 0 || Mx === f(n2)); const c = Math.floor((Mx - 1) / k), de = nom === "hexagones" ? "d'" : "de ";
+      return CX(cx, PB("On aligne des " + nom + " faits d'allumettes, côte à côte (deux voisins partagent une allumette) : " + base + ". Pour " + M("n") + " " + nom + ", il faut " + M(k + "n + 1") + " allumettes.",
+        [["a) Nombre d'allumettes pour " + n1 + " " + nom, f(n1)], ["b) Nombre d'allumettes pour " + n2 + " " + nom, f(n2)], ["c) Avec " + Mx + " allumettes, combien " + de + nom + " complets peut-on aligner au maximum ?", c]],
+        ["Remplace n par le nombre de " + nom + " dans " + M(k + "n + 1") + ".", "c) Enlève l'allumette du début, puis cherche combien de fois " + k + " allumettes il reste (division, partie entière)."],
+        "a) " + M(k + " \\cdot " + n1 + " + 1 = " + f(n1)) + ". b) " + M(k + " \\cdot " + n2 + " + 1 = " + f(n2)) + ". c) " + M(Mx + " - 1 = " + (Mx - 1)) + " ; " + M((Mx - 1) + " \\div " + k) + " donne " + c + " (reste " + ((Mx - 1) % k) + ") : " + c + " " + nom + " (" + f(c) + " allumettes).")); }
+    if (cx === "tables") { const n1 = pk([5, 6, 7, 8, 9]), G = ri(23, 49), t = Math.ceil((G - 2) / 2), add = pk([3, 4, 5]);
+      return CX(cx, PB("Pour un repas, on met des tables carrées bout à bout en une longue rangée. Une table seule offre 4 places ; avec " + M("n") + " tables en rangée, il y a " + M("2n + 2") + " places.",
+        [["a) Nombre de places avec " + n1 + " tables", 2 * n1 + 2], ["b) On ajoute " + add + " tables à la rangée. Combien de places de plus ?", 2 * add], ["c) Combien de tables faut-il au minimum, en une rangée, pour " + G + " invités ?", t]],
+        ["Chaque table a 2 places sur les grands côtés, plus 1 place à chaque bout de la rangée.", "c) Retire les 2 places des bouts, puis 2 places par table : arrondis vers le haut."],
+        "a) " + M("2 \\cdot " + n1 + " + 2 = " + (2 * n1 + 2)) + ". b) Chaque table ajoute 2 places : " + M("2 \\cdot " + add + " = " + 2 * add) + ". c) " + M("(" + G + " - 2) \\div 2 = " + N((G - 2) / 2)) + " : " + t + " tables (" + (2 * t + 2) + " places)."));
+    }
+    const pa = pk([14, 15, 16, 18]), pe = pk([8, 9, 10, 11]), P = (a, e) => pa * a + pe * e, [a1, e1] = pk([[2, 3], [2, 2], [1, 3]]), [a2, e2] = pk([[3, 5], [4, 6], [5, 8]]);
+    return CX(cx, PB("Au cinéma, une place adulte coûte " + pa + " CHF et une place enfant " + pe + " CHF. Pour " + M("a") + " adultes et " + M("e") + " enfants, le prix total est " + M(pa + "a + " + pe + "e") + ".",
+      [["a) Prix pour a = " + a1 + " et e = " + e1 + " (CHF)", P(a1, e1)], ["b) Prix pour a = " + a2 + " et e = " + e2 + " (CHF)", P(a2, e2)], ["c) Combien le groupe b) paie-t-il de plus que le groupe a) (CHF) ?", P(a2, e2) - P(a1, e1)]],
+      ["Remplace a et e par leurs valeurs : " + M(pa + "a") + " veut dire " + M(pa + " \\cdot a") + ".", "c) Soustrais les deux prix."],
+      "a) " + M(pa + " \\cdot " + a1 + " + " + pe + " \\cdot " + e1 + " = " + P(a1, e1)) + ". b) " + M(pa + " \\cdot " + a2 + " + " + pe + " \\cdot " + e2 + " = " + P(a2, e2)) + ". c) " + M(P(a2, e2) + " - " + P(a1, e1) + " = " + (P(a2, e2) - P(a1, e1))) + " CHF."));
+  });
+
+  // ---------- tradexpr : programme de calcul avec des nombres positifs ----------
+  PX9("tradexpr", () => {
+    const m = pk([2, 4, 6]), a = pk([4, 6, 8, 10]), x1 = ri(3, 9), x2 = pk([2.5, 4.5, 7.5, 1.5]), f = (x) => r6((m * x + a) / 2 - x);
+    return CX("programme-pos", PB("Programme de calcul : « Choisis un nombre. Multiplie-le par " + m + ". Ajoute " + a + ". Divise le résultat par 2. Soustrais le nombre choisi. »",
+      [["a) Résultat quand on choisit " + x1, f(x1)], ["b) Résultat quand on choisit " + String(x2).replace(".", ","), f(x2)], ["c) Résultat quand on choisit 100", f(100)]],
+      ["Fais les étapes dans l'ordre, sans en sauter.", "Compare le résultat au nombre choisi : que remarques-tu ?"],
+      "a) " + M(x1 + " \\cdot " + m + " = " + m * x1) + ", " + M("+ " + a + " = " + (m * x1 + a)) + ", " + M("\\div 2 = " + N((m * x1 + a) / 2)) + ", " + M("- " + x1 + " = " + N(f(x1))) + ". b) " + M(N(f(x2))) + ". c) " + M(N(f(100))) + "." + (m === 2 ? " Le résultat vaut toujours " + a / 2 + ", quel que soit le nombre choisi." : " Le résultat dépasse toujours le nombre choisi de la même façon.")));
+  });
+
+  // ---------- fracper : périodes d'un chiffre (neuvièmes, tiers) ----------
+  PX9("fracper", () => {
+    const cx = pk(["neuviemes", "entier", "irreductible"]), dg = (c) => M("0{,}" + String(c).repeat(3) + "\\ldots");
+    if (cx === "neuviemes") { const [a, b] = pk([[4, 2], [5, 2], [5, 3], [6, 2]]);
+      return CX(cx, PB("On sait que " + M("\\frac{1}{9} = 0{,}111\\ldots") + " (le chiffre 1 se répète sans fin) ; de même, " + M("\\frac{2}{9} = 0{,}222\\ldots") + ".",
+        [["a) Écris " + dg(b) + " sous forme de fraction (tape la fraction)", b / 9], ["b) Calcule " + dg(a) + " + " + dg(b) + " sous forme de fraction (tape la fraction)", (a + b) / 9], ["c) Calcule " + dg(a) + " − " + dg(b) + " sous forme de fraction (tape la fraction)", (a - b) / 9]],
+        ["Le numérateur est le chiffre qui se répète, le dénominateur est 9.", "b) et c) : chiffre par chiffre, il n'y a pas de retenue ; ou bien additionne (soustrais) les fractions."],
+        "a) " + M("\\frac{" + b + "}{9}") + ". b) " + M("0{,}" + String(a + b).repeat(3) + "\\ldots = \\frac{" + (a + b) + "}{9}") + ". c) " + M("0{,}" + String(a - b).repeat(3) + "\\ldots = \\frac{" + (a - b) + "}{9}") + ((a - b) % 3 === 0 ? M(" = \\frac{" + (a - b) / 3 + "}{3}") : "") + "."));
+    }
+    if (cx === "entier") { const k = ri(1, 4), c = pk([2, 4, 5, 7, 8]), d = pk([1, 2, 4].filter((x) => x < c));
+      return CX(cx, PB("Écrire un nombre périodique (un seul chiffre qui se répète) sous forme de fraction.",
+        [["a) Écris " + dg(c) + " sous forme de fraction (tape la fraction)", c / 9], ["b) Écris " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " sous forme de fraction (tape la fraction)", (9 * k + c) / 9], ["c) Calcule " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " − " + dg(d) + " sous forme de fraction (tape la fraction)", (9 * k + c - d) / 9]],
+        [M("0{,}" + String(c).repeat(3) + "\\ldots = \\frac{" + c + "}{9}") + ".", "b) " + M(k + " = \\frac{" + 9 * k + "}{9}") + " : ajoute les deux fractions."],
+        "a) " + M("\\frac{" + c + "}{9}") + ". b) " + M(k + " + \\frac{" + c + "}{9} = \\frac{" + 9 * k + "}{9} + \\frac{" + c + "}{9} = \\frac{" + (9 * k + c) + "}{9}") + ". c) " + M("\\frac{" + (9 * k + c) + "}{9} - \\frac{" + d + "}{9} = \\frac{" + (9 * k + c - d) + "}{9}") + "."));
+    }
+    const c = pk([3, 6]), k = pk([1, 2]), e = pk([3, 6].filter((x) => x !== c)), g = (n) => { const q = n % 3 === 0 ? [n / 3, 3] : [n, 9]; return "\\frac{" + q[0] + "}{" + q[1] + "}"; };
+    return CX(cx, PB("Simplifier : on écrit des nombres périodiques sous forme de fraction <b>irréductible</b>.",
+      [["a) Écris " + dg(c) + " sous forme de fraction irréductible (tape la fraction)", c / 9], ["b) Écris " + M(k + "{,}" + String(e).repeat(3) + "\\ldots") + " sous forme de fraction irréductible (tape la fraction)", (9 * k + e) / 9], ["c) Calcule " + dg(c) + " + " + M(k + "{,}" + String(e).repeat(3) + "\\ldots") + " (fraction ou nombre entier)", (9 * k + e + c) / 9]],
+      [M("0{,}" + String(c).repeat(3) + "\\ldots = \\frac{" + c + "}{9}") + " : simplifie par 3.", "c) Additionne les deux fractions de b) et a)."],
+      "a) " + M("\\frac{" + c + "}{9} = " + g(c)) + ". b) " + M(k + " + \\frac{" + e + "}{9} = \\frac{" + (9 * k + e) + "}{9} = " + g(9 * k + e)) + ". c) " + M("\\frac{" + c + "}{9} + \\frac{" + (9 * k + e) + "}{9} = \\frac{" + (9 * k + e + c) + "}{9} = " + (k + 1)) + " : un nombre entier !"));
+  });
+
+  // ---------- fracconv : fraction, décimal, pourcentage ----------
+  PX9("fracconv", () => {
+    const [n1, d1] = pk([[18, 24], [21, 28], [27, 36], [14, 20], [33, 44]]), dv = pk([0.7, 0.65, 0.8, 0.85]), p = pk([65, 72, 85, 90]), T = pk([40, 50, 60]);
+    const pct = r6((100 * n1) / d1);
+    return CX("test-trois", PB("Trois élèves comparent leurs résultats à un test : la première a réussi " + M("\\frac{" + n1 + "}{" + d1 + "}") + " du test, le deuxième " + M(N(dv)) + " du test et la troisième " + M(p + "\\,\\%") + ".",
+      [["a) Résultat de la première, en %", pct], ["b) Résultat du deuxième, en %", r6(dv * 100)], ["c) Le test est noté sur " + T + " points. Combien de points la troisième a-t-elle obtenus ?", r6((p * T) / 100)]],
+      ["Une fraction en % : simplifie-la ou divise le numérateur par le dénominateur, puis multiplie par 100.", "c) " + p + " % de " + T + " : " + M(T + " \\cdot " + N(p / 100)) + "."],
+      "a) " + M("\\frac{" + n1 + "}{" + d1 + "} = " + N(n1 / d1) + " = " + N(pct) + "\\,\\%") + ". b) " + M(N(dv) + " = " + N(r6(dv * 100)) + "\\,\\%") + ". c) " + M(T + " \\cdot " + N(p / 100) + " = " + N(r6((p * T) / 100))) + " points."));
+  });
+
+  // ---------- solides : cube, pavé, prisme ----------
+  PX9("solides", () => {
+    const cx = pk(["cubes-peints", "armature"]);
+    if (cx === "cubes-peints") { const n = pk([4, 5, 6]);
+      return CX(cx, PB("On assemble " + M(n + " \\cdot " + n + " \\cdot " + n) + " petits cubes identiques pour former un grand cube, puis on peint en rouge toute la surface du grand cube.",
+        [["a) Nombre de petits cubes", n ** 3], ["b) Nombre de petits cubes qui ont exactement 2 faces rouges (sur les arêtes, sans les coins)", 12 * (n - 2)], ["c) Nombre de petits cubes qui ont exactement 1 face rouge", 6 * (n - 2) ** 2], ["d) Nombre de petits cubes sans aucune face rouge", (n - 2) ** 3]],
+        ["Les coins ont 3 faces rouges ; un cube a 8 sommets, 12 arêtes et 6 faces.", "Sur chaque arête, enlève les 2 coins ; sur chaque face, enlève le tour. À l'intérieur, il reste un cube de " + (n - 2) + " sur " + (n - 2) + " sur " + (n - 2) + "."],
+        "a) " + M(n + "^3 = " + n ** 3) + ". b) 12 arêtes, " + (n - 2) + " cubes par arête sans les coins : " + M("12 \\cdot " + (n - 2) + " = " + 12 * (n - 2)) + ". c) 6 faces, " + M((n - 2) + " \\cdot " + (n - 2)) + " cubes au milieu de chaque face : " + M("6 \\cdot " + (n - 2) ** 2 + " = " + 6 * (n - 2) ** 2) + ". d) " + M((n - 2) + "^3 = " + (n - 2) ** 3) + ". Contrôle : " + M("8 + " + 12 * (n - 2) + " + " + 6 * (n - 2) ** 2 + " + " + (n - 2) ** 3 + " = " + n ** 3) + "."));
+    }
+    let a, h, L, Lr, nb, rs; do { a = pk([8, 10, 12, 15]); h = pk([20, 25, 30, 35]); L = a * 6 + h * 3; Lr = pk([5, 8, 10]); nb = Math.floor((Lr * 100) / L); rs = Lr * 100 - nb * L; } while (rs < 2 || nb < 2);
+    return CX(cx, PB("On fabrique l'armature en fil de fer d'un prisme droit à base triangulaire équilatérale de côté " + a + " cm et de hauteur " + h + " cm. On dispose d'un rouleau de " + Lr + " m de fil.",
+      [["a) Longueur de fil pour une armature (cm)", L], ["b) Combien d'armatures complètes peut-on fabriquer avec le rouleau ?", nb], ["c) Longueur de fil qui reste (cm)", rs]],
+      ["Le prisme a 9 arêtes : 6 sur les deux triangles de base, 3 verticales.", "b) Convertis le rouleau en cm, puis divise ; c) le reste de la division."],
+      "a) " + M("6 \\cdot " + a + " + 3 \\cdot " + h + " = " + L) + " cm. b) " + M(Lr + " \\text{ m} = " + Lr * 100 + " \\text{ cm}") + " ; " + M(Lr * 100 + " \\div " + L) + " donne " + nb + ". c) " + M(Lr * 100 + " - " + nb + " \\cdot " + L + " = " + rs) + " cm."));
+  });
+
+  // ---------- utemps : durées en h, min, s ----------
+  PX9("utemps", () => {
+    const cx = pk(["relais", "tram", "playlist"]);
+    if (cx === "relais") { let t, S; do { t = [0, 1, 2].map(() => ri(4, 5) * 60 + ri(11, 58)); S = t[0] + t[1] + t[2]; } while (S % 60 < 2); const ms = (x) => Math.floor(x / 60) + " min " + String(x % 60).padStart(2, "0") + " s";
+      return CX(cx, PB("Au relais de la course d'école, trois coureurs font chacun une boucle, l'un après l'autre : " + ms(t[0]) + ", " + ms(t[1]) + " et " + ms(t[2]) + ".",
+        [["a) Temps du premier coureur, en secondes", t[0]], ["b) Temps total de l'équipe, en secondes", S], ["c) Temps total : nombre de minutes entières", Math.floor(S / 60)], ["d) …et nombre de secondes restantes", S % 60]],
+        ["1 min = 60 s : " + ms(t[0]) + " = " + Math.floor(t[0] / 60) + " · 60 + " + (t[0] % 60) + " s.", "c) et d) : divise le total par 60 ; le reste donne les secondes."],
+        "a) " + M(Math.floor(t[0] / 60) + " \\cdot 60 + " + (t[0] % 60) + " = " + t[0]) + " s. b) " + M(t[0] + " + " + t[1] + " + " + t[2] + " = " + S) + " s. c) et d) " + M(S + " = " + Math.floor(S / 60) + " \\cdot 60 + " + (S % 60)) + " : " + ms(S) + "."));
+    }
+    if (cx === "tram") { const m = ri(1, 3), sx = pk([10, 20, 40, 50]), tr = 60 * m + sx, ar = pk([20, 30, 40]), na = ri(6, 11), seg = na - 1, inter = na - 2, T = seg * tr + inter * ar;
+      return CX(cx, PB("Sur une ligne de tram, il faut " + m + " min " + sx + " s entre deux arrêts voisins, et le tram reste " + ar + " s à chaque arrêt. Léa monte au premier arrêt et descend au " + na + "e arrêt.",
+        [["a) Durée entre deux arrêts voisins, en s", tr], ["b) Nombre d'arrêts où le tram s'arrête pendant son trajet (sans compter le départ et l'arrivée)", inter], ["c) Durée totale du trajet de Léa, en s", T], ["d) Durée totale, en minutes (au dixième)", r6(Math.round(T / 6) / 10), 0.1]],
+        ["Entre le 1er et le " + na + "e arrêt, il y a " + seg + " trajets.", "Les arrêts intermédiaires : tous sauf le premier et le dernier."],
+        "a) " + M(m + " \\cdot 60 + " + sx + " = " + tr) + " s. b) " + M(na + " - 2 = " + inter) + ". c) " + M(seg + " \\cdot " + tr + " + " + inter + " \\cdot " + ar + " = " + T) + " s. d) " + M(T + " \\div 60 \\approx " + N(Math.round(T / 6) / 10)) + " min."));
+    }
+    const n = ri(9, 16), d = 3 * 60 + ri(5, 55), S = n * d, tj = pk([20, 25, 30, 40]), nc = Math.floor((tj * 60) / d);
+    return CX(cx, PB("Une playlist contient " + n + " chansons qui durent chacune " + Math.floor(d / 60) + " min " + (d % 60) + " s.",
+      [["a) Durée d'une chanson, en s", d], ["b) Durée de toute la playlist, en s", S], ["c) Durée de la playlist : nombre de minutes entières", Math.floor(S / 60)], ["d) Combien de chansons entières peut-on écouter pendant un trajet de " + tj + " min ?", nc]],
+      ["1 min = 60 s.", "d) Convertis le trajet en secondes, puis divise par la durée d'une chanson (partie entière)."],
+      "a) " + M("3 \\cdot 60 + " + (d % 60) + " = " + d) + " s. b) " + M(n + " \\cdot " + d + " = " + S) + " s. c) " + M(S + " \\div 60") + " : " + Math.floor(S / 60) + " min (et " + (S % 60) + " s). d) " + M(tj * 60 + " \\div " + d) + " : " + nc + " chansons."));
+  });
+
+  // ---------- isom : symétrie d'axe vertical ou horizontal (pas de composée en 9e) ----------
+  PX9("isom", () => {
+    const vert = R.rand() < 0.5, A = [ri(0, 3), ri(1, 5)], B = [A[0] + ri(2, 3), A[1]], C = [A[0], A[1] + ri(2, 4)], k = (vert ? B[0] : C[1]) + ri(1, 3), im = (P) => vert ? [2 * k - P[0], P[1]] : [P[0], 2 * k - P[1]];
+    const dA = vert ? 2 * (k - A[0]) : 2 * (k - A[1]), aire = ((B[0] - A[0]) * (C[1] - A[1])) / 2;
+    return CX(vert ? "axe-vertical" : "axe-horizontal", PB("Dans un repère, le triangle ABC a pour sommets A(" + A[0] + " ; " + A[1] + "), B(" + B[0] + " ; " + B[1] + ") et C(" + C[0] + " ; " + C[1] + "). On lui applique la symétrie d'axe la droite " + (vert ? "verticale x = " : "horizontale y = ") + k + " : il devient A'B'C'.",
+      [["a) " + (vert ? "Abscisse" : "Ordonnée") + " de A'", im(A)[vert ? 0 : 1]], ["b) " + (vert ? "Abscisse" : "Ordonnée") + " de " + (vert ? "B'" : "C'"), vert ? im(B)[0] : im(C)[1]], ["c) Longueur AA' (en unités)", dA], ["d) Aire du triangle A'B'C' (en unités d'aire)", aire]],
+      ["Un point et son image sont à la même distance de l'axe, de part et d'autre.", "d) Une symétrie conserve les longueurs et les aires."],
+      "a) A est à " + (vert ? k - A[0] : k - A[1]) + " unités de l'axe : son image est à " + (vert ? k - A[0] : k - A[1]) + " unités de l'autre côté, " + (vert ? "x" : "y") + " = " + im(A)[vert ? 0 : 1] + ". b) " + (vert ? im(B)[0] : im(C)[1]) + ". c) " + M("2 \\cdot " + (dA / 2) + " = " + dA) + ". d) Même aire que ABC : " + M("\\frac{" + (B[0] - A[0]) + " \\cdot " + (C[1] - A[1]) + "}{2} = " + N(aire)) + "."));
+  });
+
+  // ---------- arith : PGDC et PPMC en situation ----------
+  PX9("arith", () => {
+    const cx = pk(["arbres", "cyclistes"]);
+    if (cx === "arbres") { const g = pk([6, 8, 9, 12, 15]), [p, q] = pk([[7, 5], [5, 3], [7, 4], [8, 5], [9, 7]]), L = g * p, l = g * q, n = (2 * (L + l)) / g;
+      return CX(cx, PB("Un terrain rectangulaire mesure " + L + " m sur " + l + " m. On plante des arbres sur tout son pourtour, régulièrement espacés, un arbre à chaque coin, en laissant entre deux arbres voisins le plus grand écart possible (un nombre entier de mètres).",
+        [["a) Écart entre deux arbres voisins (m)", g], ["b) Nombre d'arbres sur un grand côté (coins compris)", p + 1], ["c) Nombre d'arbres en tout", n]],
+        ["L'écart doit diviser " + L + " et " + l + " : c'est leur plus grand diviseur commun.", "c) Sur le pourtour fermé, il y a autant d'arbres que d'intervalles."],
+        "a) PGDC(" + L + " ; " + l + ") = " + g + " m. b) " + M(L + " \\div " + g + " = " + p) + " intervalles, donc " + (p + 1) + " arbres. c) Pourtour " + M("2 \\cdot (" + L + " + " + l + ") = " + 2 * (L + l)) + " m ; " + M(2 * (L + l) + " \\div " + g + " = " + n) + " arbres."));
+    }
+    const [a, b] = pk([[6, 8], [4, 6], [8, 12], [9, 12], [10, 15], [6, 10]]), m = lcm(a, b), T = pk([90, 120]);
+    return CX(cx, PB("Deux cyclistes partent ensemble de la ligne de départ d'une piste. Le premier fait un tour en " + a + " min, le second en " + b + " min, toujours à la même vitesse.",
+      [["a) Après combien de minutes repassent-ils ensemble sur la ligne de départ pour la première fois ?", m], ["b) Combien de tours le premier a-t-il faits à ce moment ?", m / a], ["c) Combien de fois se retrouvent-ils ensemble sur la ligne pendant " + T + " min (le départ non compris) ?", Math.floor(T / m)]],
+      ["Ils sont ensemble sur la ligne à un multiple commun de " + a + " et de " + b + " : le plus petit est le PPMC.", "c) Combien de multiples de " + m + " jusqu'à " + T + " ?"],
+      "a) Multiples de " + a + " : " + [1, 2, 3, 4].map((k) => a * k).join(", ") + "… ; de " + b + " : " + [1, 2, 3].map((k) => b * k).join(", ") + "… : PPMC(" + a + " ; " + b + ") = " + m + " min. b) " + M(m + " \\div " + a + " = " + m / a) + " tours. c) " + M(T + " \\div " + m) + " : " + Math.floor(T / m) + " fois."));
+  });
+
+  // ---------- angtri : angle extérieur, bissectrice ----------
+  PX9("angtri", () => {
+    let A, B; do { A = ri(35, 75); B = ri(35, 75); } while ((A + B) % 2 || A === B || A + B > 140 || A + B < 80);
+    const C = 180 - A - B, E = 180 - C;
+    return CX("exterieur", PB("Dans le triangle ABC, " + M("\\widehat{A} = " + A + "°") + " et " + M("\\widehat{B} = " + B + "°") + ". On prolonge le côté [BC] au-delà de C jusqu'à un point D.",
+      [["a) Angle " + M("\\widehat{ACB}") + " (°)", C], ["b) Angle " + M("\\widehat{ACD}") + " (°)", E], ["c) La bissectrice de " + M("\\widehat{ACD}") + " coupe cet angle en deux. Mesure de chaque moitié (°)", E / 2]],
+      ["La somme des angles d'un triangle vaut 180°.", "b) B, C et D sont alignés : " + M("\\widehat{ACB}") + " et " + M("\\widehat{ACD}") + " sont supplémentaires (180°)."],
+      "a) " + M("180° - " + A + "° - " + B + "° = " + C + "°") + ". b) " + M("180° - " + C + "° = " + E + "°") + " (c'est aussi " + M(A + "° + " + B + "°") + "). c) " + M(E + "° \\div 2 = " + E / 2 + "°") + "."));
+  });
+})();

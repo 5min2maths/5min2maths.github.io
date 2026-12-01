@@ -137,15 +137,20 @@ const HORS_CO = {
      (tiers, neuvièmes) ; réduction d'expressions et polygones réguliers en 10e. */
   9: {
     prio: ["rel", "puiss", "carre", "frac"],
-    valnum: ["frac", /=\s*-/],
     fracadd: ["negatif", "parmoins", "rel3", (q) => !!(q.spec && q.spec.kind === "value" && q.spec.value < 0)],
     angtri: ["polygone", "nb-cotes", /polygone régulier/],
-    litelab: ["perim", "magie", "age", "taxi"],
-    fracconv: ["per2", "permixte"],
-    fracper: [/seul le \d se répète|\{,\}(\d)(?!\1)(\d)\1\2/],
     quadri: [/axes? de symétrie/], /* primaire (trop facile), remplacé par diagonales et triangles isocèles */
     /* 26.11 (revue p6, n° 6) : pourcentages successifs (défi pct « succ-* ») en 10e avec pctvar ; en 9e, appliquer un pourcentage */
     pct: [(q) => /^succ-/.test(String(q.ctx || ""))],
+    /* 01.12 (défis de 9e, niveau 4 ; remplacés par des défis de 9e dans src/defis_9.js) : racine carrée (chute, freinage : 10e),
+       produit de relatifs (programme et phrases avec un nombre négatif), équation (litelab, comme DEF_EQ10), périodes de deux
+       chiffres et périodes mixtes (fracper, fracconv « periodique »), composée de deux symétries (isom). */
+    valnum: ["frac", /=\s*-/, "chute", "freinage", "fahrenheit"],
+    tradexpr: [(q) => q.d === 4 && /[−-]\s?\d/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" "))],
+    litelab: ["perim", "magie", "age", "taxi", (q) => DEF_EQ10(q)],
+    fracconv: ["per2", "permixte", "periodique"],
+    fracper: [/seul le \d se répète|\{,\}(\d)(?!\1)(\d)\1\2/, "mixte1", "mixte2", "pure2"],
+    isom: ["deux-symetries"],
   },
   /* 10e : simple distributivité seulement (double distributivité, identités : 11e), pas de fractions algébriques ni de
      formules à transformer, pas d'inéquations, pas de cône (11e), aires × k² et volumes × k³ en 11e, vitesse moyenne sur deux trajets en 11e. */
@@ -1060,7 +1065,7 @@ const Engine = {
       /* 26.11 (revue p3, n° 11 : « 2(x + 2)(x) », « (x)(x − 6) = 0 ») : facteur x écrit en tête, sans parenthèses */
       .replace(/(^|[^\w)}'′\\])(-?(?:\d+|[ak])?)((?:\([^()]*\)){2,})/g, (m, b, c, g) => { const fs = g.match(/\([^()]*\)/g); if (fs.filter((f) => f === "(x)").length !== 1 || fs.length < 2 || /\\|∘/.test(g)) return m; return b + c + "x" + fs.filter((f) => f !== "(x)").join(""); });
     /* 25.11 : PROBX (variantes.js, audit 9e–10e) = défis ajoutés, réservés à certaines classes (p.co). */
-    if (level === 4 && hasProb(id)) { const p = moneyQ(R.pick(probList(id).concat((typeof PROBX !== "undefined" && PROBX[id]) || []))()); /* 26.11 : TeX visible hors formule (plainTeX, generators.js) */
+    if (level === 4 && hasProb(id)) { const p = moneyQ(R.pick(probList(id).concat(((typeof PROBX !== "undefined" && PROBX[id]) || []).filter((f) => !f.co || !prof || (prof.system === "CH" && prof.track !== "mp" && f.co.includes(prof.grade)))))()); /* 01.12 soir : un défi dont la fonction porte f.co (9e, paquet 9s) n'entre pas dans le tirage d'une autre classe (comme en ligne, où le paquet n'est pas chargé) */ /* 26.11 : TeX visible hors formule (plainTeX, generators.js) */
       const P = { ...p, q: tidy(plainTeX(p.q)), sol: tidy(plainTeX(p.sol)), hints: (p.hints || []).map(plainTeX) }; if (p.parts) P.parts = p.parts.map((x) => ({ ...x, label: plainTeX(x.label) }));
       return { ...P, id, d: 4, seed, code, spec: { kind: "multi" }, hint: P.hints[0] }; }
     // Pas de question triviale (règle du 14.11 : la trivialité fait décrocher) : tirage refait, de façon

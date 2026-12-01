@@ -141,6 +141,10 @@ function empreinte(profil, pas) {
       else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade));
         const use = (k) => Object.fromEntries(Object.entries(v[k] || {}).map(([lv, a]) => [lv, Array.isArray(a) ? a.filter(own) : a]).filter(([, a]) => !Array.isArray(a) || a.length)); /* niveaux vides retirés */
         out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Object.keys(use(k)).length).sort().map((k) => k + "=" + J(use(k))).join("\n")); }
+      /* 01.12 soir (/contenu, défis de 9e dans le paquet 9s) : PROBX, même règle : un défi dont la fonction porte f.co ne sert
+         qu'aux classes listées (src/riche_9.js, PX9). */
+      else if (n === "PROBX") { const own = (f) => !(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade));
+        out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Array.isArray(v[k]) && v[k].some(own)).sort().map((k) => k + "=" + J(v[k].filter(own))).join("\n")); }
       else out.regc[n] = H(Object.keys(v).filter((k) => S.has(k)).sort().map((k) => k + "=" + J(v[k])).join("\n"));
     } }
   /* 01.12 (programme du 30.11 soir) : sujets RICH que la classe peut recevoir (mêmes règles que richChapter : filière,
