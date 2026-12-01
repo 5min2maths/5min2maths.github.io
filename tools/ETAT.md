@@ -193,6 +193,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
 - cercletan-1-chn : nom du point au coin le plus dégagé quand tous sont pris (`src/gen2.js`) ; cylindre « d = … » tracé en diamètre.
 - **10e ch. 1 (relatifs et décimaux) « prêt pour le test »** (`src/riche_10.js` paquet 10s ; UP10 allégé) : modèle évaluation
   commune 10e LS v0 et MER NO37 ; 10NO1.07 rattachée ; chapPret 10e vert. Planche `…/controle/relatifs_10e/index.html`.
+- Échecs de la suite du 01.12 (demande de la session principale) : reduire-4 (étapes : unité hors de la formule ; orientation / rectangle : valeurs a) b) écrites) → corrige_valeur defis, fr, frl, ch, rouge verts ; exemples30 : corrigé du PPMC (arith) sans la réponse en 1re étape → 4/4 vert ; qcm : test adapté aux lignes par technique de 11e (2 passages verts sur 3 ; restent 2 échecs aléatoires, non reproduits, sans graine : « 2e passage : rotation » et un QCM vol-3 affiché en décimal brut, probablement en 1re MP).
 - Pour la session principale : `tests/questions.html#section=qcm` rouge **déjà sur master 049ab45** (« niveau 3 avant les doublons
   de base », lignes du référentiel en 11e) ; master dépassait déjà les plafonds de poids (9e 1403, 11e 1518…) : plafonds relevés
   (mes ajouts : 11e +12 Ko, 10e +6 Ko).
