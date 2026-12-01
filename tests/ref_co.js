@@ -318,6 +318,10 @@
     chapPret("10e 3D", "CO.10C04", ["10ES1.01", "10GM2.01", "10GM2.02", "10GM2.03", "10GM2.04", "10GM2.05", "10GM2.06", "10GM2.07"], ["vol", "uvol", "solides", "airelat", "voldecomp"], 10);
     chapPret("10e Unités", "CO.10C05", ["10GM3.01", "10GM3.02", "10GM3.03"], ["utemps", "vitesse"], 10);
     chapPret("10e Puissances et racines", "CO.10C06", ["10NO3.01", "10NO3.02", "10NO3.03", "10NO3.04", "10NO3.05", "10NO3.06", "10NO3.07", "10NO3.08"], ["carres", "rac", "racenc", "sci", "puiss", "scicalc", "ensco"], 10);
+    /* 01.12 d (/contenu, 10e ch. 7 à 9 « prêts pour le test », src/riche_10.js) : 10FA1.05 et 10GM4.01 rattachées */
+    chapPret("10e Calcul littéral", "CO.10C07", ["10FA1.01", "10FA1.02", "10FA1.03", "10FA1.04", "10FA1.05", "10FA1.06", "10FA1.07", "10FA1.08", "10FA1.09"], ["valnum", "litelab", "reduire", "distrib", "monomes", "litconv"], 10);
+    chapPret("10e Pythagore", "CO.10C08", ["10GM4.01", "10GM4.02", "10GM4.03", "10GM4.04", "10GM4.05"], ["pyth", "pythfig"], 10);
+    chapPret("10e Équations", "CO.10C09", ["10FA2.01", "10FA2.02", "10FA2.03", "10FA2.04", "10FA2.05"], ["eq1", "eqfrac", "eqverif", "probeq"], 10);
     chapPret("3D", "CO.11C03", ["11GM2.01", "11GM2.02", "11GM2.03", "11GM2.04", "11GM2.05", "11GM2.06", "11GM2.07", "11ES1.01", "11ES1.02", "11ES1.03", "11ES1.04", "11ES1.05"],
       ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]);
     chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);

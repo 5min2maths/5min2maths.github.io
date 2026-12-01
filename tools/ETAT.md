@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 2–6, branche agent/contenu) ; avant : 01.12.2026 (session principale)
+Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 7–9, branche agent/contenu) ; avant : 01.12.2026 (session principale)
 
 ## Agents (structure du 28.11)
 
@@ -201,6 +201,24 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
+## Fait le 01.12 d (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch7-9_01-12.md`
+
+- **10e chapitres 7 à 9 « prêts pour le test »** (Calcul littéral, Pythagore, Équations ; 12 notions : valnum, litelab, reduire,
+  distrib, monomes, litconv, pyth, pythfig, eq1, eqfrac, eqverif, probeq) : niveaux de 10e = difficulté (VARX f.co = [10], fin de
+  `src/riche_10.js`, paquet 10s), ≥ 3 techniques et ≥ 4 formes par niveau, TECH / COMPS de 10e ; formes « nickel » du 28.11
+  reprises par ctx, 20 formes nouvelles modelées sur l'évaluation commune 10e LS / LC v0 (Q8 monômes et distributivité, Q9,
+  Q10 terrasse avec `FIG.notchRect`, Q15 isocèle hauteur puis aire, Q16 boîte et poutre, Q17 équations et âges) et le MER 10e
+  (interpréter une expression, « où est l'hypoténuse ? », « au tiers ajoutez… »). Référentiel : 10FA1, 10GM4, 10FA2 par notions
+  entières + formes ; **10FA1.05** et **10GM4.01** rattachées ; chapPret 10e ch. 7, 8, 9 verts. HORS_CO 10e : monomes niveau 3
+  épargne les niveaux de 10e. Corrigé de paren3 sans « + 0 ». Planches : `5min2maths-presentation/controle/{litteral,pythagore,equations}_10e/index.html`.
+- Tests : corrige_valeur ×5 (ch, defis, fr, frl, rouge&n=4), questions#section=qcm, parcours#section=niv10 et exemples30, ref_co
+  (chapPret 10e ch. 1 à 9), poids (10e 1447 → 1457 Ko, +10 ; 11e 1531 → 1532, +1), `tools/poids.py ordre`, `tools/test_nom.py` : verts.
+  Sonde en profil 10e (10'800 questions : réponse dans le corrigé, dernière étape, pièges, zone rouge ; AnsShow sur 5'400) : 0 écart.
+- À DÉCIDER : monomes niveau 3 de retour en 10e (trois facteurs, degré ≤ 6, produit puis réduction ; ni quotient ni racine) ;
+  tester dans une équation avec x² dès le niveau 1 de eqverif ; pyramides au niveau 3 de pythfig (« dans l'espace », LS) ;
+  poutre sans figure (croquis à faire), isocèle avec figure.
+- Reste : 10e ch. 10 (Proportionnalité), 11 (Fonctions), 12 (Figures planes), 13 (Transformations), 14 (Diagrammes).
+
 ## Fait le 01.12 c (/contenu, branche `agent/contenu`, NON FUSIONNÉ, b2a2d01) — rapport `archive/contenu_10e_ch2-6_01-12.md`
 
 - **10e chapitres 2 à 6 « prêts pour le test »** (Aires et périmètres, Écriture fractionnaire, 3D, Unités, Puissances et racines ;
@@ -215,7 +233,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
 - À DÉCIDER : π = 3 mélangé avec π exact / centième ou π = 3 seul en 10e ; puiss niv. 3 et racenc niv. 2 de retour en 10e (contenu
   nouveau, sans a√b ni exposant négatif de fraction) ; périodiques mixtes au niveau 3 ; prisme Q12.2 avec hypoténuse à calculer (après
   Pythagore) ; ensco sans compétence du référentiel.
-- Reste : 10e ch. 7 (calcul littéral), 8 (Pythagore), 9 (équations) au standard TECH / chapPret, puis ch. 10–14.
+- Reste : [FAIT 01.12 d] 10e ch. 7, 8, 9 ; puis ch. 10–14.
 
 ## Fait le 01.12 b (/contenu, branche `agent/contenu`, NON FUSIONNÉ, a762338 + 3e3ef9d) — rapport `archive/contenu_3d11-10e_01-12b.md`
 

@@ -882,9 +882,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -912,9 +912,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -981,9 +981,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1142,10 +1142,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1172,10 +1172,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1241,10 +1241,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1616,10 +1616,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C08 · Théorème de Pythagore (sans réciproque)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C08 · Théorème de Pythagore",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1646,10 +1646,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C08 · Théorème de Pythagore (sans réciproque)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C08 · Théorème de Pythagore",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -2411,10 +2411,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C07 · Calcul littéral",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "corrigé",
-    "remarque": "formule du rectangle écartée ; formes avec relatifs au niveau 1"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -2435,10 +2434,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C07 · Calcul littéral",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
-    "remarque": "élaboration LC/LS"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -3175,9 +3173,9 @@
  "eqverif": {
   "classe": "10e",
   "plan": "10C09 · Équations",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
  },
  "echelle": {
   "classe": "10e",
@@ -3226,9 +3224,9 @@
  "litconv": {
   "classe": "10e",
   "plan": "10C07 · Calcul littéral",
-  "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e) ; § 3 (28.11)",
-  "audit": "28.11.2026",
-  "verdict": "corrigé",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)",
   "remarque": "double distributivité écartée ; deux simples distributivités"
  },
  "fctlec": {

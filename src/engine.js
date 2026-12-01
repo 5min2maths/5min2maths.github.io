@@ -174,7 +174,7 @@ const HORS_CO = {
     /* 01.12 c : sauf les niveaux de 10e (src/riche_10.js, q.co = [10]), sans a√b ni exposants négatifs de fractions */
     racenc: [(q) => q.d === 2 && !(q.co && q.co.includes(10))],
     puiss: [(q) => q.d === 3 && !(q.co && q.co.includes(10))],
-    monomes: [(q) => q.d === 3],
+    monomes: [(q) => q.d === 3 && !(q.co && q.co.includes(10))], /* 01.12 d : sauf le niveau 3 de 10e (riche_10.js : trois facteurs, degré ≤ 6, produits à réduire ; ni quotient ni racine) */
   },
 };
 /* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre

@@ -539,6 +539,13 @@ const FIG = (() => {
     const g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" style="fill:var(--margin);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.6"/>' + '<path d="M' + x + "," + (y + s) + " L" + (x + s) + "," + (y + s) + " A" + s + "," + s + " 0 0,0 " + x + "," + y + ' Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"/>' + '<circle cx="' + x + '" cy="' + (y + s) + '" r="3" class="f-dot"/>';
     return svg(300, 166, g + t(x + s / 2, y + s + 20, ls), "carré dont on a retiré un quart de disque");
   }
+  /* 01.12 d (/contenu, 10e ch. 7, évaluation commune 10e Q10) : rectangle dont on a retiré un carré dans le coin supérieur
+     gauche (terrasse) ; lw, lh = côtés du rectangle (bas, droite), lx = côté du carré (sur ses deux côtés intérieurs). */
+  function notchRect(lw, lh, lx) {
+    const x = 50, y = 14, W = 210, H = 100, s = 64;
+    const g = P([[x, y + H], [x + W, y + H], [x + W, y], [x + s, y], [x + s, y + s], [x, y + s]], "f-shape");
+    return svg(300, H + 42, g + t(x + W / 2, y + H + 22, lw) + t(x + W + 8, y + H / 2 + 5, lh, "f-txt", "start") + t(x + s * 0.4, y + s - 7, lx, "f-accent f-txt") + t(x + s - 7, y + s * 0.4 + 5, lx, "f-accent f-txt", "end"), "rectangle dont on a retiré un carré dans un coin");
+  }
   // Gélule (vue de profil) : cylindre terminé par deux demi-boules ; d = diamètre, L = longueur totale (vd, vL : valeurs pour l'échelle).
   function capsule(ld, lL, vd, vL) {
     const u = Math.min(230 / vL, 90 / vd), r = (vd * u) / 2, w = vL * u, x0 = 150 - w / 2, x1 = 150 + w / 2, cy = r + 28;
@@ -591,5 +598,5 @@ const FIG = (() => {
     return svg(300, 180, g, "boule coupée par un plan");
   }
 
-  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
+  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
 })();

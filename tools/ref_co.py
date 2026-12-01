@@ -70,10 +70,12 @@ LIENS = {
     "10GM3.01": ["utemps"], "10GM3.02": ["utemps"], "10GM3.03": ["vitesse"],
     "10NO3.01": ["carres"], "10NO3.02": ["rac", "carres"], "10NO3.03": ["racenc"], "10NO3.04": ["racenc"],
     "10NO3.05": ["sci"], "10NO3.06": ["sci"], "10NO3.07": ["puiss"], "10NO3.08": ["scicalc"],
-    "10FA1.01": ["litconv"], "10FA1.02": ["valnum"], "10FA1.06": ["litconv"], "10FA1.03": ["litelab@13"], "10FA1.04": ["litelab@2"], "10FA1.07": ["reduire@12"],
+    # 01.12 d (10e ch. 7 à 9 « prêts pour le test », niveaux de 10e = difficulté, src/riche_10.js) : notions entières, formes par
+    # compétence (FORMES) ; 10FA1.05 (interpréter une expression) et 10GM4.01 (identifier l'hypoténuse) rattachées
+    "10FA1.01": ["litconv"], "10FA1.02": ["valnum"], "10FA1.05": ["litconv"], "10FA1.06": ["litconv"], "10FA1.03": ["litelab"], "10FA1.04": ["litelab"], "10FA1.07": ["reduire"],
     "10FA1.08": ["monomes"], "10FA1.09": ["distrib"],
-    "10GM4.02": ["pyth@1"], "10GM4.03": ["pyth@1"], "10GM4.04": ["pythfig@1", "pyth@23"], "10GM4.05": ["pythfig@23"],
-    "10FA2.01": ["eqverif@12"], "10FA2.02": ["eq1@1"], "10FA2.03": ["eq1@12"], "10FA2.04": ["eqfrac"], "10FA2.05": ["probeq"],
+    "10GM4.01": ["pyth"], "10GM4.02": ["pyth"], "10GM4.03": ["pyth"], "10GM4.04": ["pythfig", "pyth"], "10GM4.05": ["pythfig"],
+    "10FA2.01": ["eqverif"], "10FA2.02": ["eq1"], "10FA2.03": ["eq1"], "10FA2.04": ["eqfrac", "eq1"], "10FA2.05": ["probeq"],
     "10FA3.01": ["echelle"], "10FA3.02": ["pctvar@1"], "10FA3.03": ["pctvar@23"], "10FA3.04": ["pente"], "10FA3.05": ["prop"],
     "10FA4.01": ["repere"], "10FA4.02": ["tabval@12"], "10FA4.03": ["affine@1"], "10FA4.05": ["fctlec"],
     "10ES2.01": ["polyreg", "angtri@3"], "10ES3.01": ["rotation@3"], "10ES3.02": ["rotation@12"], "10ES3.03": ["agrand"],
@@ -116,6 +118,21 @@ LIENS = {
 PAVE_PRISME = ["pave", "aquarium", "trapeze", "bac", "prisme"]
 CYL = ["tuyau", "airecyl", "cylindre", "canette", "verre", "conserve"]
 FORMES = {
+    # 01.12 d : 10e ch. 7 à 9 (formes de 10e, src/riche_10.js)
+    "10FA1.01": {"litconv": ["parenthese-carre", "moins-carre", "ecriture-courte", "carre-coef"]},
+    "10FA1.05": {"litconv": ["interp", "interp-sit"]},
+    "10FA1.06": {"litconv": ["equiv-developpe", "equiv-reduire", "contre-exemple", "equiv-deuxsimples", "compte-equiv"]},
+    "10FA1.03": {"litelab": ["phrase", "carre", "phrase-somme", "phrase-red", "entiers", "prix", "solde", "ages-futur", "age", "taxi", "pairs", "magie"]},
+    "10FA1.04": {"litelab": ["perim", "aire", "decoupe", "pave", "terrasse", "terrasse-perim", "terrasse-val"]},
+    "10GM4.01": {"pyth": ["hyp-nom", "egalite", "erreur"]},
+    "10GM4.02": {"pyth": ["hyp", "hyp-exact", "echelle-fenetre", "rando", "tyrolienne", "rampe", "toboggan"]},
+    "10GM4.03": {"pyth": ["cath", "cath-exact", "cerfvolant", "mat", "echelle", "rampe-sol"]},
+    "10GM4.04": {"pyth": ["parc", "terrain", "perimetre", "hauteur-angle-droit", "jogging"],
+                 "pythfig": ["portail", "rect", "ecran", "rect-exact", "carre", "losange-carreau", "losange-vitrail", "losange-panneau", "trapeze-rect", "isocele", "isocele-aire", "equi", "poutre", "hexagone", "chalet"]},
+    "10GM4.05": {"pythfig": ["pave", "cube", "armoire", "boite-diag", "pave-exact", "louvre", "pyrhaut"]},
+    "10FA2.02": {"eq1": ["simple", "negatif"]},
+    "10FA2.03": {"eq1": ["deuxcotes", "fraction", "decimaux", "erreur", "impossible", "indeterminee", "parametre"]},
+    "10FA2.04": {"eq1": ["paren-droite", "parentheses", "moins-paren", "carres-simples", "paren3", "decparen", "dec-deuxparen", "carres-deux"]},
     # 01.12 c : 10e ch. 2 à 6 (formes de 10e, src/riche_10.js)
     "10ES1.01": {"solides": ["pyr-faces", "pyr-aretes", "pyr-sommets", "pyr-inverse-faces", "pyr-inverse-aretes", "prisme-pyr"]},
     "10GM2.02": {"airelat": ["prisme-tri", "crayon", "peinture", "prisme-tot", "pave-tot"]},

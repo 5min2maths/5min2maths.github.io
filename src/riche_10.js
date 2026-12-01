@@ -1393,6 +1393,206 @@
   T10.ensco = [["Plus petit ensemble (ℕ, ℤ, ℚ, ℝ)", ["plus-petit", "plus-petit-frac", "plus-petit-R"]], ["Compter les éléments d'un ensemble", ["compte-ZnonN", "compte-N", "compte-Q", "QnonZ"]], ["Décimaux, périodiques, irrationnels", ["non-decimal", "periode", "irrationnel"]], ["Vrai ou faux (appartenance, inclusions)", ["vrai-faux", "inclusions"]]];
   C10L.ensco = ["ℕ, ℤ, ℚ : plus petit ensemble, compter", "Fractions, vrai-faux, périodiques", "ℝ, irrationnels, inclusions"];
 
+  // ===================== 10e · 7. Calcul littéral (10FA1.01–09) =====================
+  /* 01.12 d : modèles = évaluation commune 10e LS / LC v0 (Q8 2x · (−3x²) · x³, −2x(x² − 4x + 3), 3(2y − 1) − 2(y − 4),
+     3xy · 2x + (−5x²y) ; Q9 a² − 2ab + b pour a = −3, b = 2 ; Q10 terrasse 3x sur 4 moins un carré de côté x) et MER 10e
+     (FA170 1,5x + 4(x − 1), 4x(4x − 2) − 2x(3x + 6) + 8x ; interpréter une expression). Simple distributivité seulement. */
+  const { QN: tQN, QX: tQX, GX: tGX, GR: tGR, TX: tTX } = TRX;
+  const QE = (q, e, sol, o) => { const x = tQX(q, e, sol, o); x.spec.form = "reduced"; x.co = [10]; return x; };
+  const shf = (a) => a.map((v) => [R.rand(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  /* choix numérotés (comme perco.js) : opts = [[proposition, explication si choisie à tort]…], la bonne en premier */
+  const QC = (q, opts, sol, ctx) => { const ord = shf(opts.map((_, i) => i)), k = ord.indexOf(0) + 1;
+    const x = tQN(q + ord.map((i, j) => "<br><b>" + (j + 1) + "</b> — " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+      { ctx, guide: [tGR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + ".")], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
+    x.choix = opts.length; x.shownOk = true; x.co = [10]; return x; };
+  /* monôme : c et puissances { x: 2, y: 1 } → TeX (−6x^{2}y) et correcteur (-6*x^2*y) */
+  const mono = (c, P, tex) => { const ks = Object.keys(P).sort().filter((k) => P[k]); const L = ks.map((k) => k + (P[k] > 1 ? (tex ? "^{" + P[k] + "}" : "^" + P[k]) : ""));
+    if (!tex) return [String(c)].concat(L).join("*"); const s = L.join(""); return !s ? String(c) : c === 1 ? s : c === -1 ? "-" + s : c + s; };
+  const polyT = (ts) => ts.filter((t) => t[0]).map((t, i) => { const m = mono(t[0], t[1], true); return i === 0 ? m : m[0] === "-" ? " - " + m.slice(1) : " + " + m; }).join("") || "0";
+  const polyE = (ts) => ts.filter((t) => t[0]).map((t) => mono(t[0], t[1], false)).join("+").replace(/\+-/g, "-") || "0";
+  const reduce = (ts) => { const m = new Map(); for (const [c, P] of ts) { const k = JSON.stringify(Object.keys(P).sort().filter((x) => P[x]).map((x) => [x, P[x]])); m.set(k, [(m.has(k) ? m.get(k)[0] : 0) + c, P]); }
+    return [...m.values()].filter((t) => t[0]).sort((a, b) => Object.values(b[1]).reduce((s, v) => s + v, 0) - Object.values(a[1]).reduce((s, v) => s + v, 0)); };
+  const K = { 2: "double", 3: "triple", 4: "quadruple", 5: "quintuple" };
+  // ---- valnum : formule avec des relatifs (10FA1.02) ----
+  const formuleTemp = () => { const C = -5 * R.int(1, 7), Fv = r6(1.8 * C + 32);
+    return Qv("La formule " + M("F = 1{,}8 \\cdot C + 32") + " convertit une température " + M("C") + " (en °C) en degrés Fahrenheit. Calcule " + M("F") + " pour " + M("C = " + C) + ".", Fv,
+      M("F = 1{,}8 \\cdot (" + C + ") + 32 = " + D(r6(1.8 * C)) + " + 32 = " + D(Fv)) + ".",
+      { ctx: "formule-temp", guide: [GS(M("1{,}8 \\cdot (" + C + ")") + " = ?", r6(1.8 * C), M(D(r6(1.8 * C))) + " (positif × négatif : négatif)."), GS(M("F") + " = ?", Fv, M(D(r6(1.8 * C)) + " + 32 = " + D(Fv)) + ".")],
+        traps: [TR(r6(1.8 * (C + 32)), "Priorité : la multiplication passe avant l'addition."), TR(r6(-1.8 * C + 32), M("1{,}8 \\cdot (" + C + ")") + " est négatif.")] }); };
+  // ---- litelab : phrase à traduire puis réduire ; terrasse (évaluation commune Q10) ----
+  const phraseRed = () => { const k1 = pk([2, 3, 4, 5]), k2 = pk([2, 3, 4, 5].filter((v) => v !== k1)), a = R.int(2, 9), s1 = pk([1, -1]), s2 = pk([1, -1]);
+    const A = k1 + s2 * k2, B = s1 * k1 * a; if (!A) return null;
+    const e = A + "*x" + (B < 0 ? "-" : "+") + Math.abs(B);
+    return QE("Écris l'expression, puis réduis-la : « le " + K[k1] + " de la " + (s1 > 0 ? "somme de " + M("x") + " et de " + a : "différence entre " + M("x") + " et " + a) + ", " + (s2 > 0 ? "augmenté" : "diminué") + " du " + K[k2] + " de " + M("x") + " ».", e,
+      M(k1 + "(x " + (s1 > 0 ? "+" : "-") + " " + a + ") " + (s2 > 0 ? "+" : "-") + " " + k2 + "x = " + k1 + "x " + (s1 > 0 ? "+" : "-") + " " + k1 * a + " " + (s2 > 0 ? "+" : "-") + " " + k2 + "x = " + polyT([[A, { x: 1 }], [B, {}]])) + ".",
+      { ctx: "phrase-red", guide: [tGX("Écris l'expression (avec la parenthèse) :", k1 + "*(x" + (s1 > 0 ? "+" : "-") + a + ")" + (s2 > 0 ? "+" : "-") + k2 + "*x", M(k1 + "(x " + (s1 > 0 ? "+" : "-") + " " + a + ") " + (s2 > 0 ? "+" : "-") + " " + k2 + "x") + ".")],
+        traps: [tTX(k1 + "*x" + (s1 > 0 ? "+" : "-") + a + (s2 > 0 ? "+" : "-") + k2 + "*x", "Le " + K[k1] + " porte sur toute la " + (s1 > 0 ? "somme" : "différence") + " : parenthèse, puis distributivité.")] }); };
+  const terrasse = (what) => () => { const k = pk([2, 3, 4]), h = pk([4, 5, 6, 8]), u = pk(["m", "m", "dm"]), fig = FIG.notchRect(k + "x", h, "x");
+    const intro = "Une terrasse a la forme d'un rectangle de " + M(k + "x") + " sur " + M(h) + ", dans lequel on a retiré un carré de côté " + M("x") + " dans un coin (dimensions en " + u + "). ";
+    if (what === "aire") return QE(intro + "Écris son aire, sous forme réduite.", k * h + "*x-x^2", "Aire du rectangle moins celle du carré : " + M(k + "x \\cdot " + h + " - x^2 = " + k * h + "x - x^2") + ".",
+      { ctx: "terrasse", fig, guide: [tGX("Aire du grand rectangle :", k * h + "*x", M(k + "x \\cdot " + h + " = " + k * h + "x") + "."), tGX("Aire du carré retiré :", "x^2", M("x \\cdot x = x^2") + ".")],
+        traps: [tTX(k * h + "*x-2*x", "L'aire du carré est " + M("x \\cdot x = x^2") + ", pas " + M("2x") + "."), tTX(2 * k + "*x+" + 2 * h, "C'est l'aire qui est demandée, pas le périmètre.")] });
+    if (what === "perim") return QE(intro + "Écris son périmètre, sous forme réduite.", 2 * k + "*x+" + 2 * h, "Les deux côtés du carré retiré remplacent exactement les deux morceaux de côtés enlevés : le périmètre est celui du rectangle, " + M("2 \\cdot " + k + "x + 2 \\cdot " + h + " = " + 2 * k + "x + " + 2 * h) + ".",
+      { ctx: "terrasse-perim", fig, guide: [tGX("Périmètre du grand rectangle :", 2 * k + "*x+" + 2 * h, M("2(" + k + "x + " + h + ") = " + 2 * k + "x + " + 2 * h) + ".")],
+        traps: [tTX((2 * k - 2) + "*x+" + 2 * h, "Les deux côtés du carré (" + M("x") + " et " + M("x") + ") font aussi partie du contour."), tTX((2 * k + 2) + "*x+" + 2 * h, "En retirant le carré, on enlève deux morceaux de longueur " + M("x") + " et on en ajoute deux : le contour ne change pas.")] });
+    const n = R.int(2, h - 1), v = k * h * n - n * n;
+    return Qv(intro + "Son aire vaut " + M(k * h + "x - x^2") + ". Calcule cette aire pour " + M("x = " + n) + " (en " + u + "²).", v, M(k * h + " \\cdot " + n + " - " + n + "^2 = " + k * h * n + " - " + n * n + " = " + v) + " " + u + "².",
+      { ctx: "terrasse-val", fig, guide: [GS(M(k * h + " \\cdot " + n) + " = ?", k * h * n, M(k * h * n) + "."), GS(M(n + "^2") + " = ?", n * n, M(n * n) + "."), GS("Aire ?", v, M(v) + " " + u + "².")],
+        traps: [TR(k * h * n - 2 * n, M(n + "^2 = " + n + " \\cdot " + n + " = " + n * n) + ", pas " + M(2 * n) + "."), TR(k * h * n + n * n, "On RETIRE l'aire du carré.")] }); };
+  // ---- reduire : produits puis réduire (évaluation LC Q8c) ; degré jusqu'à 6 (LS) ----
+  const prodReduire = () => { const yv = R.rand() < 0.5, a = pk([2, 3, 4, -2, -3]), b = pk([2, 3, 5, -2]), p = R.int(1, 2), q = R.int(1, 2), A = a * b; let c; do { c = R.int(-9, 9); } while (!c || A + c === 0 || Math.abs(A + c) === 1);
+    const P1 = yv ? { x: p, y: 1 } : { x: p }, P2 = { x: q }, PP = yv ? { x: p + q, y: 1 } : { x: p + q }, d = yv ? 0 : pk([0, R.int(2, 7)]);
+    const ts = reduce([[A, PP], [c, PP]].concat(d ? [[d, { x: 1 }]] : [])), e = polyE(ts);
+    const E = M(mono(a, P1, true) + " \\cdot " + (b < 0 ? "(" + mono(b, P2, true) + ")" : mono(b, P2, true)) + (c < 0 ? " + (" + mono(c, PP, true) + ")" : " + " + mono(c, PP, true)) + (d ? " + " + d + "x" : ""));
+    return QE("Réduis : " + E + ".", e, "D'abord le produit : " + M(mono(A, PP, true)) + " ; puis on regroupe les termes semblables : " + M(polyT(ts)) + ".",
+      { ctx: "prod-reduire", guide: [tGX("Produit " + M(mono(a, P1, true) + " \\cdot " + (b < 0 ? "(" + mono(b, P2, true) + ")" : mono(b, P2, true))) + " :", mono(A, PP, false), M(mono(A, PP, true)) + " (coefficients multipliés, exposants additionnés)."), tGX("Résultat réduit :", e, M(polyT(ts)) + ".")],
+        traps: [tTX(polyE([[a + b + c, PP]].concat(d ? [[d, { x: 1 }]] : [])), "Un produit de monômes : on MULTIPLIE les coefficients."), tTX(polyE(reduce([[A, yv ? { x: p * q, y: 1 } : { x: p * q }], [c, PP]].concat(d ? [[d, { x: 1 }]] : []))), "Les exposants s'additionnent : " + M("x^{" + p + "} \\cdot x^{" + q + "} = x^{" + (p + q) + "}") + ".")] }); };
+  const degHaut = () => { const D6 = shf([6, 5, 4, 3, 2, 1, 0]).slice(0, 4), ts = []; for (const g of D6) ts.push([pk([1, 2, 3, 4, 5, 6, 7]) * pk([1, -1]), g ? { x: g } : {}]);
+    for (const g of D6.slice(0, 3)) ts.push([pk([1, 2, 3, 4, 5]) * pk([1, -1]), g ? { x: g } : {}]); const red = reduce(ts); if (red.length < 3) return null;
+    const S = shf(ts), e = polyE(red);
+    return QE("Réduis et ordonne (puissances décroissantes) : " + M(polyT(S)) + ".", e, "On regroupe les termes de même degré : " + M(polyT(red)) + ".",
+      { ctx: "deg-haut", guide: [tGR("Degré du polynôme réduit ?", Math.max(...red.map((t) => t[1].x || 0)), "Le plus grand exposant qui reste : " + Math.max(...red.map((t) => t[1].x || 0)) + "."), tGX("Polynôme réduit et ordonné :", e, M(polyT(red)) + ".")],
+        traps: [tTX(polyE(reduce(ts.map(([c, P]) => [Math.abs(c), P]))), "Garde le signe devant chaque terme.")] }); };
+  // ---- distrib : −2x(x² − 4x + 3) (Q8b) ; développer puis réduire (FA170) ----
+  const trinomeNeg = () => { const k = -pk([2, 3, 4, 5]), a = pk([1, 2, 3]), b = pk([-5, -4, -3, -2, 2, 3, 4]), c = pk([-6, -3, -1, 2, 3, 5, 7]);
+    const ts = [[k * a, { x: 3 }], [k * b, { x: 2 }], [k * c, { x: 1 }]], e = polyE(ts);
+    return QE("Développe et ordonne : " + M(k + "x(" + polyT([[a, { x: 2 }], [b, { x: 1 }], [c, {}]]) + ")") + ".", e, "Le facteur " + M(k + "x") + " multiplie chaque terme (moins par moins donne plus) : " + M(polyT(ts)) + ".",
+      { ctx: "trinome-neg", guide: [tGX(M(k + "x \\cdot " + mono(a, { x: 2 }, true)) + " = ?", mono(k * a, { x: 3 }, false), M(mono(k * a, { x: 3 }, true)) + "."), tGX(M(k + "x \\cdot (" + mono(b, { x: 1 }, true) + ")") + " = ?", mono(k * b, { x: 2 }, false), M(mono(k * b, { x: 2 }, true)) + "."), tGX(M(k + "x \\cdot " + (c < 0 ? "(" + c + ")" : c)) + " = ?", mono(k * c, { x: 1 }, false), M(mono(k * c, { x: 1 }, true)) + "."), tGX("Résultat :", e, M(polyT(ts)) + ".")],
+        traps: [tTX(polyE([[k * a, { x: 3 }], [-k * b, { x: 2 }], [-k * c, { x: 1 }]]), "Le signe − du facteur change le signe de CHAQUE terme."), tTX(polyE([[k * a, { x: 3 }], [b, { x: 1 }], [c, {}]]), "Le facteur multiplie tous les termes, pas seulement le premier.")] }); };
+  const devPlus = () => { const k = pk([2, 3, 4, 5, 1.5]), a = R.int(2, 6), b = pk([-7, -5, -4, -3, -1, 2, 3, 5]), c = pk([-6, -4, -3, -2, 2, 3, 5]), A = r6(k * a + c), B = r6(k * b); if (!A) return null;
+    const e = A + "*x" + (B < 0 ? "-" + -B : "+" + B);
+    return QE("Développe et réduis : " + M(D(k) + "(" + polyT([[a, { x: 1 }], [b, {}]]) + ") " + (c < 0 ? "- " + -c : "+ " + c) + "x") + ".", e, M(D(k) + "(" + polyT([[a, { x: 1 }], [b, {}]]) + ") = " + D(r6(k * a)) + "x " + (B < 0 ? "- " + D(-B) : "+ " + D(B))) + ", puis on regroupe les termes en " + M("x") + " : " + M(D(A) + "x " + (B < 0 ? "- " + D(-B) : "+ " + D(B))) + ".",
+      { ctx: "dev-plus", guide: [tGX("Développe " + M(D(k) + "(" + polyT([[a, { x: 1 }], [b, {}]]) + ")") + " :", r6(k * a) + "*x" + (B < 0 ? "-" + -B : "+" + B), M(D(r6(k * a)) + "x " + (B < 0 ? "- " + D(-B) : "+ " + D(B))) + "."), tGX("Réduis :", e, M(D(A) + "x " + (B < 0 ? "- " + D(-B) : "+ " + D(B))) + ".")],
+        traps: [tTX(r6(k * a + c) + "*x" + (b < 0 ? "-" + -b : "+" + b), "Le facteur " + M(D(k)) + " multiplie aussi le " + M(Math.abs(b)) + " de la parenthèse.")] }); };
+  // ---- monomes : trois facteurs (Q8a 2x · (−3x²) · x³), degré ≤ 6 ----
+  const evalTrois = () => { let p, q, r; do { p = R.int(1, 3); q = R.int(1, 3); r = R.int(1, 3); } while (p + q + r > 6); const a = pk([2, 3, 4]), b = -pk([2, 3, 5]), c = pk([1, -1, 2]), A = a * b * c, P = p + q + r;
+    const f = (k, e) => (k < 0 ? "(" + mono(k, { x: e }, true) + ")" : mono(k, { x: e }, true));
+    return QE("Calcule et réduis : " + M(f(a, p) + " \\cdot " + f(b, q) + " \\cdot " + f(c, r)) + ".", mono(A, { x: P }, false), "Coefficients : " + M(a + " \\cdot (" + b + ") \\cdot " + (c < 0 ? "(" + c + ")" : c) + " = " + A) + " ; exposants : " + M(p + " + " + q + " + " + r + " = " + P) + " ; " + M(mono(A, { x: P }, true)) + ".",
+      { ctx: "eval-trois", guide: [tGR("Produit des coefficients ?", A, M(A) + "."), tGR("Exposant de " + M("x") + " ?", P, M(p + " + " + q + " + " + r + " = " + P) + ".")],
+        traps: [tTX(mono(A, { x: p * q * r }, false), "Les exposants s'ADDITIONNENT : " + M("x^{" + p + "} \\cdot x^{" + q + "} = x^{" + (p + q) + "}") + "."), tTX(mono(-A, { x: P }, false), "Compte les signes − : " + (A < 0 ? "un nombre impair, le résultat est négatif." : "un nombre pair, le résultat est positif."))] }); };
+  // ---- litconv : interpréter une expression (10FA1.05) ----
+  const interp = () => { const k = pk([2, 3, 4, 5]), a = R.int(2, 9), X = M("x");
+    const T = pk([[M(k + "(x + " + a + ")"), ["le " + K[k] + " de la somme de " + X + " et de " + a, ""], ["la somme du " + K[k] + " de " + X + " et de " + a, "Ça, c'est " + M(k + "x + " + a) + " : sans parenthèse."], ["la somme de " + X + " et du " + K[k] + " de " + a, "Ça, c'est " + M("x + " + k + " \\cdot " + a) + "."]],
+      [M(k + "x - " + a), ["le " + K[k] + " de " + X + ", diminué de " + a, ""], ["le " + K[k] + " de la différence entre " + X + " et " + a, "Ça, c'est " + M(k + "(x - " + a + ")") + " : avec parenthèse."], ["la différence entre " + a + " et le " + K[k] + " de " + X, "Ça, c'est " + M(a + " - " + k + "x") + " : l'ordre compte."]],
+      [M("x^2 + " + a), ["la somme du carré de " + X + " et de " + a, ""], ["le carré de la somme de " + X + " et de " + a, "Ça, c'est " + M("(x + " + a + ")^2") + "."], ["la somme du double de " + X + " et de " + a, M("x^2") + " est le carré de " + X + ", pas son double."]],
+      [M("(x + " + a + ")^2"), ["le carré de la somme de " + X + " et de " + a, ""], ["la somme des carrés de " + X + " et de " + a, "Ça, c'est " + M("x^2 + " + a + "^2") + "."], ["la somme du carré de " + X + " et de " + a, "Ça, c'est " + M("x^2 + " + a) + " : ici le carré porte sur toute la parenthèse."]]]);
+    return QC("Quelle phrase traduit l'expression " + T[0] + " ?", T.slice(1).map(([s, m]) => ["« " + s + " »", m]), T[0] + " : " + T[1][0] + ".", "interp"); };
+  const interpSit = () => { const n = R.int(3, 6), p = pk([4, 5, 6, 7]), a = R.int(2, 5);
+    const S = pk([["Au cinéma, une entrée coûte " + M("x") + " CHF et un grand pop-corn " + p + " CHF.", M(n + "x + " + p), [["le prix de " + n + " entrées et d'un pop-corn", ""], ["le prix de " + n + " entrées et de " + n + " pop-corns", "Ça, c'est " + M(n + "(x + " + p + ")") + "."], ["le prix d'une entrée et de " + n + " pop-corns", "Ça, c'est " + M("x + " + n + " \\cdot " + p) + "."]]],
+      ["Un rectangle mesure " + M("x") + " cm de large et " + M("x + " + a) + " cm de long.", M("2x + 2(x + " + a + ")"), [["son périmètre (en cm)", ""], ["son aire (en cm²)", "L'aire est un produit : " + M("x(x + " + a + ")") + "."], ["la longueur de sa diagonale", "La diagonale se calcule avec Pythagore."]]],
+      ["Léa a " + M("x") + " ans ; son frère a " + a + " ans de plus qu'elle.", M("2x + " + a), [["la somme de leurs deux âges aujourd'hui", ""], ["l'âge du frère", "L'âge du frère, c'est " + M("x + " + a) + "."], ["le double de l'âge du frère", "Ça, c'est " + M("2(x + " + a + ")") + "."]]]]);
+    return QC(S[0] + " Que représente l'expression " + S[1] + " ?", S[2], S[1] + " représente " + S[2][0][0] + ".", "interp-sit"); };
+  add("valnum", 1, [old("valnum", 1, ["lin", "paren-rel", "quot-rel"]), old("valnum", 1, ["poly"]), old("valnum", 2, ["dec"]), formuleTemp]);
+  add("valnum", 2, [old("valnum", 2, ["moins-carre"]), old("valnum", 2, ["deux", "quot-deux"]), old("valnum", 3, ["dec2"]), old("valnum", 3, ["formule-pave"]), formuleTemp]);
+  add("valnum", 3, [old("valnum", 3, ["cube"]), old("valnum", 3, ["carre"]), old("valnum", 2, ["deux"]), old("valnum", 3, ["frac"]), old("valnum", 3, ["carre-dec"])]);
+  T10.valnum = [["Une lettre, valeurs relatives", ["lin", "paren-rel", "quot-rel", "poly", "moins-carre", "cube"]], ["Deux lettres", ["deux", "quot-deux", "carre"]], ["Valeurs décimales ou fractionnaires", ["dec", "dec2", "carre-dec", "frac"]], ["Formules (températures, aire d'un pavé)", ["formule-temp", "formule-pave"]]];
+  C10L.valnum = ["Une lettre, relatifs, formule", "−x², deux lettres, décimaux", "Cubes, (a − b)², fractions"];
+  add("litelab", 1, [old("litelab", 1, ["phrase", "carre", "phrase-somme"]), old("litelab", 2, ["entiers"]), old("litelab", 3, ["prix"]), old("litelab", 2, ["perim"])]);
+  add("litelab", 2, [old("litelab", 1, ["phrase-somme"]), old("litelab", 2, ["solde", "ages-futur"]), old("litelab", 3, ["age", "taxi"]), old("litelab", 2, ["aire"]), old("litelab", 3, ["decoupe"]), terrasse("perim")]);
+  add("litelab", 3, [phraseRed, old("litelab", 2, ["pairs"]), old("litelab", 3, ["magie"]), old("litelab", 3, ["pave"]), terrasse("aire"), terrasse("val")]);
+  T10.litelab = [["Traduire une phrase", ["phrase", "carre", "phrase-somme", "phrase-red"]], ["Problèmes (prix, âges, nombres)", ["entiers", "prix", "solde", "ages-futur", "age", "taxi", "pairs", "magie"]], ["Figures (périmètre, aire, volume)", ["perim", "aire", "decoupe", "pave", "terrasse", "terrasse-perim", "terrasse-val"]]];
+  C10L.litelab = ["Phrases, prix, périmètre", "Soldes, âges, aires, terrasse", "Traduire et réduire, volume, aire de la terrasse"];
+  add("reduire", 1, [old("reduire", 1, ["lin", "trois"]), old("reduire", 1, ["ab"]), old("reduire", 2, ["x2"])]);
+  add("reduire", 2, [old("reduire", 2, ["decimaux"]), old("reduire", 2, ["xy"]), old("reduire", 2, ["desordre"]), prodReduire]);
+  add("reduire", 3, [old("reduire", 3, ["fractions"]), old("reduire", 3, ["a2b"]), old("reduire", 3, ["erreur"]), degHaut, prodReduire]);
+  T10.reduire = [["Réduire (une lettre, 1er degré)", ["lin", "trois", "decimaux", "fractions"]], ["Réduire et ordonner (x², x³…)", ["x2", "desordre", "erreur", "deg-haut"]], ["Plusieurs lettres", ["ab", "xy", "a2b"]], ["Multiplier, puis réduire", ["prod-reduire"]]];
+  C10L.reduire = ["Une lettre, deux lettres, x²", "Décimaux, xy, produits à réduire", "Fractions, a²b, degré 6"];
+  add("distrib", 1, [old("distrib", 1, ["simple", "negatif"]), old("distrib", 1, ["v27-dist-moins", "v27-dist-aire"]), old("distrib", 1, ["lettre"]), devPlus]);
+  add("distrib", 2, [old("distrib", 2, ["erreur"]), old("distrib", 2, ["trinome"]), trinomeNeg, old("distrib", 2, ["deuxsimples"]), old("distrib", 3, ["deuxdev"])]);
+  add("distrib", 3, [old("distrib", 2, ["erreur"]), trinomeNeg, old("distrib", 3, ["dec-deux"]), old("distrib", 3, ["troisdev"]), old("distrib", 3, ["deuxlettres"])]);
+  T10.distrib = [["Facteur numérique (signe compris)", ["simple", "negatif", "v27-dist-moins", "v27-dist-aire", "erreur"]], ["Facteur avec une lettre (monôme × polynôme)", ["lettre", "trinome", "trinome-neg"]], ["Développer, puis réduire", ["dev-plus", "deuxsimples", "deuxdev", "dec-deux", "troisdev", "deuxlettres"]]];
+  C10L.distrib = ["k(a + b), signe −, aire, réduire", "Erreur, monôme × trinôme, deux parenthèses", "Trois parenthèses, décimaux, deux lettres"];
+  add("monomes", 1, [old("monomes", 1, ["simple", "exposants", "signe"]), old("monomes", 2, ["deuxlettres"]), old("monomes", 2, ["carre"])]);
+  add("monomes", 2, [old("monomes", 1, ["signe"]), old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur", "carre"]), evalTrois]);
+  add("monomes", 3, [evalTrois, old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur"]), prodReduire]);
+  T10.monomes = [["Produit de deux monômes", ["simple", "exposants", "signe"]], ["Plusieurs facteurs, plusieurs lettres", ["deuxlettres", "trois", "eval-trois"]], ["Carré d'un monôme, erreur à corriger", ["carre", "erreur"]], ["Multiplier, puis réduire", ["prod-reduire"]]];
+  C10L.monomes = ["Produits, signes, carrés", "Trois facteurs, erreur", "Degré 6, produits à réduire"];
+  add("litconv", 1, [old("litconv", 1, ["parenthese-carre", "carre-coef"]), old("litconv", 1, ["ecriture-courte"]), old("litconv", 2, ["equiv-developpe"]), interp]);
+  add("litconv", 2, [old("litconv", 1, ["moins-carre"]), old("litconv", 2, ["equiv-reduire"]), old("litconv", 2, ["contre-exemple"]), interpSit, interp]);
+  add("litconv", 3, [old("litconv", 1, ["moins-carre"]), old("litconv", 3, ["equiv-deuxsimples"]), old("litconv", 3, ["compte-equiv"]), interpSit]);
+  T10.litconv = [["Conventions d'écriture (×, carrés, signes)", ["parenthese-carre", "moins-carre", "ecriture-courte", "carre-coef"]], ["Expressions équivalentes, contre-exemple", ["equiv-developpe", "equiv-reduire", "contre-exemple", "equiv-deuxsimples", "compte-equiv"]], ["Interpréter une expression (mots, situation)", ["interp", "interp-sit"]]];
+  C10L.litconv = ["Conventions, équivalence, traduire", "−x², contre-exemple, situations", "Deux parenthèses, compter les équivalentes"];
+
+  // ===================== 10e · 8. Théorème de Pythagore (10GM4.01–05 ; sans réciproque) =====================
+  /* modèles : évaluation commune Q15 (isocèle de base 10 et côtés 13 : hauteur puis aire), Q16 LS (boîte 6 × 8 × 24 : grande
+     diagonale en deux étapes), Q16 LC (poutre de 12 m soulevée par un câble de 20 m), MER 10e GM61 (où est l'hypoténuse ?). */
+  const NOMS = [["A", "B", "C"], ["P", "Q", "R"], ["D", "E", "F"], ["R", "S", "T"], ["K", "L", "M"]];
+  const hypNom = () => { const [a, b, c] = shf(pk(NOMS)), s = (u, v) => "[" + [u, v].sort().join("") + "]";
+    if (R.rand() < 0.5) return QC("Le triangle " + M([a, b, c].sort().join("")) + " est rectangle en " + M(b) + ". Quel côté est son hypoténuse ?", [[M(s(a, c)), ""], [M(s(a, b)), M(s(a, b)) + " touche l'angle droit : c'est une cathète."], [M(s(b, c)), M(s(b, c)) + " touche l'angle droit : c'est une cathète."]],
+      "L'hypoténuse est le côté opposé à l'angle droit (le seul qui ne passe pas par " + M(b) + ") : " + M(s(a, c)) + ".", "hyp-nom");
+    const [u, v, w] = pk([[6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [20, 21, 29]]), L = shf([[s(a, b), u], [s(b, c), v], [s(a, c), w]]);
+    return QC("Un triangle rectangle a pour côtés " + L.map(([n, x]) => M(n.slice(1, 3) + " = " + x) + " cm").join(", ") + ". Quel côté est son hypoténuse ?", [[M(s(a, c)), ""], [M(s(a, b)), "L'hypoténuse est le plus LONG côté."], [M(s(b, c)), "L'hypoténuse est le plus LONG côté."]],
+      "L'hypoténuse est le plus long côté : " + M(s(a, c)) + " (" + w + " cm).", "hyp-nom"); };
+  const egalite = () => { const [a, b, c] = shf(pk(NOMS)), sq = (u, v) => [u, v].sort().join("") + "^2", AC = sq(a, c), AB = sq(a, b), BC = sq(b, c);
+    return QC("Le triangle " + M([a, b, c].sort().join("")) + " est rectangle en " + M(b) + ". Quelle égalité est juste ?", [[M(AC + " = " + AB + " + " + BC), ""], [M(AB + " = " + AC + " + " + BC), "Le carré de l'HYPOTÉNUSE (côté opposé à " + M(b) + ") est la somme des deux autres carrés."], [M(BC + " = " + AB + " + " + AC), "Le carré de l'HYPOTÉNUSE (côté opposé à " + M(b) + ") est la somme des deux autres carrés."], [M(AC.slice(0, 2) + " = " + AB.slice(0, 2) + " + " + BC.slice(0, 2)), "Pythagore porte sur les CARRÉS des longueurs."]],
+      "Hypoténuse " + M("[" + AC.slice(0, 2) + "]") + " (opposée à l'angle droit en " + M(b) + ") : " + M(AC + " = " + AB + " + " + BC) + ".", "egalite"); };
+  const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [20, 21, 29]];
+  const isoAire = () => { const [p, q, s] = pk(TRIP), hv = R.rand() < 0.5, h = hv ? p : q, m = hv ? q : p, b = 2 * m, A = b * h / 2; if (b > 40) return null;
+    return Qv("Un triangle isocèle a une base de " + M(b) + " cm et deux côtés de " + M(s) + " cm. Calcule sa hauteur relative à la base, puis son aire (en cm²).", A,
+      "La hauteur coupe la base en son milieu : demi-base " + M(m) + " cm ; " + M("h^2 = " + s + "^2 - " + m + "^2 = " + h * h) + ", " + M("h = " + h) + " cm ; aire " + M(b + " \\cdot " + h + " : 2 = " + A) + " cm².",
+      { ctx: "isocele-aire", fig: GF.isoH(b, s, { lb: b + " cm", ls: s + " cm", lh: "h" }), guide: [GS("Demi-base (en cm) ?", m, M(b + " : 2 = " + m) + " cm."), GS("Hauteur " + M("h") + " (en cm) ?", h, M("h^2 = " + s + "^2 - " + m + "^2 = " + h * h) + ", " + M("h = " + h) + " cm."), GS("Aire (en cm²) ?", A, M(b + " \\cdot " + h + " : 2 = " + A) + " cm².")],
+        traps: [TR(b * h, "Aire d'un triangle : base · hauteur : 2."), TR(h, "La hauteur n'est qu'une étape : on demande l'aire."), TR(r6(b * Math.sqrt(s * s - b * b) / 2), "Avec Pythagore, on utilise la DEMI-base.")] }); };
+  const boiteDiag = () => { const [a, b, c, f, d] = pk([[6, 8, 24, 10, 26], [3, 4, 12, 5, 13], [9, 12, 20, 15, 25], [12, 16, 21, 20, 29], [2, 3, 6, 0, 7], [4, 4, 7, 0, 9], [2, 6, 9, 0, 11], [6, 6, 7, 0, 11]]), obj = pk(c > 12 ? ["Une boîte", "Une caisse"] : ["Une boîte", "Une caisse", "Un aquarium"]), u = obj === "Une boîte" ? "cm" : "dm";
+    return Qv(obj + " a la forme d'un parallélépipède rectangle de " + M(a) + " " + u + " sur " + M(b) + " " + u + " sur " + M(c) + " " + u + ". Calcule la longueur de sa grande diagonale (en " + u + ").", d,
+      "Diagonale de la base : " + M("e^2 = " + a + "^2 + " + b + "^2 = " + (a * a + b * b)) + (f ? ", " + M("e = " + f) : "") + " ; grande diagonale : " + M("d^2 = " + (f ? f + "^2" : a * a + b * b) + " + " + c + "^2 = " + d * d) + ", " + M("d = " + d) + " " + u + ".",
+      { ctx: "boite-diag", fig: FIG.box(a + " " + u, b + " " + u, c + " " + u), guide: [GS("Diagonale de la base, au carré : " + M(a + "^2 + " + b + "^2") + " = ?", a * a + b * b, M(a * a + b * b) + "."), GS("Grande diagonale, au carré ?", d * d, M((a * a + b * b) + " + " + c + "^2 = " + d * d) + "."), GS("Grande diagonale (en " + u + ") ?", d, M(d) + " " + u + ".")],
+        traps: [TR(f || NaN, "Ça, c'est la diagonale de la base : il faut encore une étape avec la hauteur."), TR(a + b + c, "On additionne les CARRÉS, puis racine carrée.")] }); };
+  const poutre = () => { const [p, q, s] = pk(TRIP.slice(1, 6)), sw = R.rand() < 0.5, m = sw ? q : p, h = sw ? p : q, L = 2 * m, C = 2 * s;
+    return Qv("Pour soulever une poutre de " + M(L) + " m de long, on fixe à ses deux extrémités un câble de " + M(C) + " m. Le câble passe dans un anneau, au-dessus du milieu de la poutre, que l'on soulève jusqu'à ce que le câble soit tendu. À quelle distance de la poutre se trouve alors l'anneau (en m) ?", h,
+      "Croquis : deux triangles rectangles. Demi-poutre " + M(m) + " m, demi-câble " + M(s) + " m (l'hypoténuse) : " + M("d^2 = " + s + "^2 - " + m + "^2 = " + h * h) + ", " + M("d = " + h) + " m.",
+      { ctx: "poutre", guide: [GS("Moitié de la poutre (en m) ?", m, M(m) + " m."), GS("Moitié du câble (en m) ?", s, M(s) + " m : c'est l'hypoténuse."), GS("Distance (en m) ?", h, M("\\sqrt{" + s * s + " - " + m * m + "} = " + h) + " m.")],
+        traps: [TR(2 * h, "Prends les MOITIÉS : le triangle rectangle va du milieu de la poutre à une extrémité."), TR(r6(Math.sqrt(s * s + m * m)), "Le câble est l'hypoténuse : on soustrait les carrés.")] }); };
+  add("pyth", 1, [hypNom, egalite, old("pyth", 1, ["hyp", "echelle-fenetre", "rando"]), old("pyth", 1, ["cath", "echelle", "mat", "cerfvolant"])]);
+  add("pyth", 2, [old("pyth", 2, ["erreur"]), egalite, old("pyth", 2, ["hyp-exact", "cath-exact"]), old("pyth", 2, ["tyrolienne"]), old("pyth", 2, ["rampe-sol"]), old("pyth", 2, ["parc"]), old("pyth", 3, ["perimetre"])]);
+  add("pyth", 3, [old("pyth", 3, ["hauteur-angle-droit", "jogging"]), old("pyth", 2, ["terrain"]), old("pyth", 3, ["rampe", "toboggan"]), old("pyth", 2, ["cath-exact"])]);
+  T10.pyth = [["Identifier l'hypoténuse, écrire l'égalité", ["hyp-nom", "egalite", "erreur"]], ["Calculer l'hypoténuse", ["hyp", "hyp-exact", "echelle-fenetre", "rando", "tyrolienne", "rampe", "toboggan"]], ["Calculer une cathète", ["cath", "cath-exact", "cerfvolant", "mat", "echelle", "rampe-sol"]], ["Problèmes en plusieurs étapes", ["parc", "terrain", "perimetre", "hauteur-angle-droit", "jogging"]]];
+  C10L.pyth = ["Hypoténuse, égalité, calculer un côté", "Erreur, valeur exacte, problèmes", "Hauteur, circuits, rampes"];
+  add("pythfig", 1, [old("pythfig", 1, ["portail", "rect", "ecran"]), old("pythfig", 1, ["losange-carreau", "losange-vitrail", "losange-panneau"]), old("pythfig", 1, ["isocele"])]);
+  add("pythfig", 2, [old("pythfig", 2, ["rect-exact"]), old("pythfig", 1, ["carre"]), old("pythfig", 2, ["trapeze-rect"]), isoAire, poutre, old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"]), old("pythfig", 2, ["armoire"])]);
+  add("pythfig", 3, [old("pythfig", 3, ["hexagone", "chalet"]), isoAire, boiteDiag, old("pythfig", 3, ["pave-exact", "louvre", "pyrhaut"]), old("pythfig", 2, ["trapeze-rect"])]);
+  T10.pythfig = [["Diagonale d'un rectangle, d'un carré", ["portail", "rect", "ecran", "rect-exact", "carre"]], ["Losange, trapèze", ["losange-carreau", "losange-vitrail", "losange-panneau", "trapeze-rect"]], ["Triangle isocèle ou équilatéral (hauteur, aire)", ["isocele", "isocele-aire", "equi", "poutre", "hexagone", "chalet"]], ["Dans l'espace (pavé, cube, pyramide)", ["pave", "cube", "armoire", "boite-diag", "pave-exact", "louvre", "pyrhaut"]]];
+  C10L.pythfig = ["Diagonales, losanges, isocèle", "Valeur exacte, trapèze, aire de l'isocèle, pavé", "Hexagone, toit, boîte, pyramide"];
+
+  // ===================== 10e · 9. Équations (10FA2.01–05) =====================
+  /* modèles : évaluation commune Q17 (5x − 3 = 2x + 9 ; 2(x − 1) = 7 − x ; père trois fois l'âge de sa fille, double dans
+     12 ans ; LC : 7 − 3x = x − 5, trois entiers consécutifs) et MER 10e FA198–FA219 (« au tiers ajoutez 8… »). */
+  const parenDroite = () => { let a, b, d, x, c; do { a = R.int(2, 5); b = R.int(1, 6); d = R.int(1, 4); x = pk([-4, -3, -2, 2, 3, 4, 5, 6, 7]); c = a * (x - b) + d * x; } while (c <= 0);
+    return Qv("Résous : " + M(a + "(x - " + b + ") = " + c + " - " + (d === 1 ? "" : d) + "x"), x, M(a + "x - " + a * b + " = " + c + " - " + (d === 1 ? "" : d) + "x") + " ; " + M((a + d) + "x = " + (c + a * b)) + " ; " + M("x = " + x) + ".",
+      { ctx: "paren-droite", guide: [tGX("Développe le membre de gauche :", a + "*x-" + a * b, M(a + "x - " + a * b) + "."), GS("Regroupe : " + M((a + d) + "x = \\ldots") + " ?", c + a * b, M((a + d) + "x = " + c + " + " + a * b + " = " + (c + a * b)) + "."), GS(M("x") + " = ?", x, M((c + a * b) + " : " + (a + d) + " = " + x) + ".")],
+        traps: [TR(r6((c + b) / (a + d)), "Le facteur " + a + " multiplie aussi le " + b + " : " + M(a + "(x - " + b + ") = " + a + "x - " + a * b) + "."), TR(r6((c + a * b) / (a - d)), "Pour faire passer " + M("-" + (d === 1 ? "" : d) + "x") + " à gauche, on l'ajoute des deux côtés.")] }); };
+  const tiersMoitie = () => { const [p, q, wp, wq] = pk([[3, 2, "tiers", "moitié"], [4, 3, "quart", "tiers"], [4, 2, "quart", "moitié"], [5, 4, "cinquième", "quart"], [6, 3, "sixième", "tiers"]]), a = R.int(2, 9), x = (a * p * q) / (p - q);
+    if (x !== Math.round(x) || x > 400) return null;
+    return Qv("Si l'on ajoute " + a + " au " + wp + " d'un nombre, on obtient " + (wq === "moitié" ? "la " : "le ") + wq + " de ce nombre. Quel est ce nombre ?", x,
+      M("\\frac{x}{" + p + "} + " + a + " = \\frac{x}{" + q + "}") + " ; on multiplie par " + p * q + " : " + M(q + "x + " + a * p * q + " = " + p + "x") + ", donc " + M("x = " + x) + ". Contrôle : " + M(x / p + " + " + a + " = " + x / q) + ".",
+      { ctx: "tiers-moitie", guide: [tGX("Équation (" + M("x") + " = le nombre) : écris le membre de gauche.", "x/" + p + "+" + a, M("\\frac{x}{" + p + "} + " + a) + " = " + M("\\frac{x}{" + q + "}") + "."), GS(M("x") + " = ?", x, M(x) + ".")],
+        traps: [TR(a * p * q, "Après avoir multiplié par " + p * q + " : " + M(q + "x + " + a * p * q + " = " + p + "x") + ", donc " + M((p - q) + "x = " + a * p * q) + "."), TR(a * q, "Vérifie : le " + wp + " de ce nombre plus " + a + " doit donner " + (wq === "moitié" ? "la " : "le ") + wq + "."), TR(r6((a * p * q) / (p + q)), "Le nombre est inconnu des deux côtés : " + M("\\frac{x}{" + q + "} - \\frac{x}{" + p + "} = " + a) + ".")] }); };
+  const agesDouble = () => { let k1, k2, n, a; for (let t = 0; t < 40; t++) { k1 = pk([3, 4, 5]); k2 = pk([2, 3].filter((v) => v < k1)); n = R.int(4, 20); a = (n * (k2 - 1)) / (k1 - k2); if (a === Math.round(a) && a >= 4 && k1 * a <= 60 && k1 * a - a >= 20) break; a = 0; } if (!a) return null;
+    const W = { 2: "le double", 3: "le triple" }, wk = { 3: "trois fois", 4: "quatre fois", 5: "cinq fois" }, son = R.rand() < 0.5, ask = R.rand() < 0.5, v = ask ? a : k1 * a;
+    return Qv("Un père a " + wk[k1] + " l'âge de " + (son ? "son fils" : "sa fille") + ". Dans " + n + " ans, il aura " + W[k2] + " de l'âge de " + (son ? "son fils" : "sa fille") + ". Quel âge a " + (ask ? (son ? "le fils" : "la fille") : "le père") + " aujourd'hui ?", v,
+      "Âge de l'enfant : " + M("x") + " ; " + M(k1 + "x + " + n + " = " + k2 + "(x + " + n + ")") + ", " + M(k1 + "x + " + n + " = " + k2 + "x + " + k2 * n) + (k1 - k2 === 1 ? "" : ", " + M((k1 - k2) + "x = " + (k2 - 1) * n)) + ", " + M("x = " + a) + " : l'enfant a " + a + " ans, le père " + k1 * a + " ans.",
+      { ctx: "ages-double", guide: [tGX("Âge du père dans " + n + " ans, en fonction de " + M("x") + " (âge actuel de l'enfant) :", k1 + "*x+" + n, M(k1 + "x + " + n) + "."), GS("Âge de l'enfant " + M("x") + " ?", a, M(k1 + "x + " + n + " = " + k2 + "(x + " + n + ")") + " donne " + M("x = " + a) + "."), GS("Réponse ?", v, M(v) + " ans.")],
+        traps: [TR(ask ? k1 * a : a, ask ? "C'est l'âge du père : on demande celui de l'enfant." : "C'est l'âge de l'enfant : on demande celui du père."), TR(ask ? r6(n / (k1 - k2)) : r6((k1 * n) / (k1 - k2)), "Dans " + n + " ans, l'enfant AUSSI aura " + n + " ans de plus : " + M(k2 + "(x + " + n + ")") + ".")] }); };
+  add("eq1", 1, [old("eq1", 1, ["simple", "negatif"]), old("eq1", 1, ["deuxcotes"]), old("eq1", 1, ["fraction"]), parenDroite]);
+  add("eq1", 2, [old("eq1", 2, ["decimaux", "erreur"]), old("eq1", 2, ["parentheses"]), old("eq1", 2, ["moins-paren"]), parenDroite, old("eq1", 2, ["carres-simples"]), old("eq1", 2, ["impossible", "indeterminee"])]);
+  add("eq1", 3, [old("eq1", 2, ["erreur"]), old("eq1", 3, ["paren3", "decparen"]), old("eq1", 3, ["dec-deuxparen", "carres-deux"]), old("eq1", 3, ["parametre"]), old("eq1", 2, ["impossible", "indeterminee"])]);
+  T10.eq1 = [["Résoudre ax + b = c", ["simple", "negatif"]], ["Inconnue dans les deux membres", ["deuxcotes", "fraction", "decimaux", "erreur"]], ["Avec des parenthèses", ["paren-droite", "parentheses", "moins-paren", "carres-simples", "paren3", "decparen", "dec-deuxparen", "carres-deux"]], ["Aucune solution, tous les nombres, paramètre", ["impossible", "indeterminee", "parametre"]]];
+  C10L.eq1 = ["ax + b = c, deux membres, une parenthèse", "Décimaux, parenthèses, cas particuliers", "Trois parenthèses, x² qui s'annulent, paramètre"];
+  add("eqfrac", 1, [old("eqfrac", 1, ["diviser", "coefficient"]), old("eqfrac", 1, ["numerateur", "xsura"]), old("eqfrac", 2, ["deuxfractions"]), tiersMoitie]);
+  add("eqfrac", 2, [old("eqfrac", 1, ["numerateur"]), old("eqfrac", 2, ["croix"]), old("eqfrac", 2, ["xdeuxcotes"]), old("eqfrac", 2, ["deuxfractions"]), old("eqfrac", 2, ["troupeau"]), tiersMoitie]);
+  add("eqfrac", 3, [old("eqfrac", 1, ["coefficient"]), old("eqfrac", 3, ["deuxnumerateurs", "sommefractions"]), old("eqfrac", 3, ["erreur"]), old("eqfrac", 2, ["troupeau"])]);
+  T10.eqfrac = [["Une fraction (diviser, multiplier)", ["diviser", "coefficient", "numerateur", "xsura"]], ["Deux fractions (dénominateur commun, produit en croix)", ["croix", "xdeuxcotes", "deuxfractions", "deuxnumerateurs", "sommefractions", "erreur"]], ["Problèmes avec des fractions", ["troupeau", "tiers-moitie"]]];
+  C10L.eqfrac = ["Une fraction, deux fractions, « au tiers… »", "Produit en croix, moutons, « au quart… »", "Deux numérateurs, erreur à corriger"];
+  add("eqverif", 1, [B("eqverif", 1, /Lequel de ces nombres/, "lequel"), Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-trouve"]), old("eqverif", 3, ["v27-ver-seul"])]);
+  add("eqverif", 2, [Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-tous", "verif-combien"]), old("eqverif", 2, ["verif-trouve"]), old("eqverif", 3, ["v27-ver-seul"])]);
+  add("eqverif", 3, [Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-combien"]), old("eqverif", 3, ["v27-ver-p"]), Bp("eqverif", 3, (q) => /Combien de ces nombres/.test(q.q), "combien-x2"), old("eqverif", 3, ["v27-ver-seul"])]);
+  T10.eqverif = [["Tester des nombres (lequel est solution ?)", ["lequel", "lequel-rel"]], ["Compter les solutions, trouver un coefficient", ["verif-tous", "verif-combien", "verif-trouve", "v27-ver-p"]], ["Tester dans une équation avec x² (sans la résoudre)", ["v27-ver-seul", "combien-x2"]]];
+  C10L.eqverif = ["Tester des nombres, trouver c", "Combien de solutions, relatifs", "Coefficient, équations avec x²"];
+  add("probeq", 1, [old("probeq", 1, ["ages", "consecutifs"]), old("probeq", 1, ["calculatrices"]), old("probeq", 1, ["notes"]), old("probeq", 2, ["angles-rect"])]);
+  add("probeq", 2, [agesDouble, old("probeq", 2, ["ferme", "entrees", "tirelire"]), old("probeq", 2, ["angles", "trapeze"]), old("probeq", 2, ["reduction", "fractions"])]);
+  add("probeq", 3, [old("probeq", 3, ["ages-capitaine"]), old("probeq", 2, ["suite"]), old("probeq", 3, ["billets"]), old("probeq", 3, ["tarifs", "partage"]), old("probeq", 3, ["restaurant", "salaire", "poursuite"])]);
+  T10.probeq = [["Nombres et âges", ["ages", "consecutifs", "calculatrices", "ages-double", "ages-capitaine", "suite"]], ["Deux sortes d'objets (têtes et pattes, entrées, pièces, billets)", ["ferme", "entrees", "tirelire", "billets"]], ["Géométrie (angles, aires)", ["angles-rect", "angles", "trapeze"]], ["Prix, moyennes, pourcentages, fractions", ["notes", "fractions", "reduction", "tarifs", "partage", "restaurant", "salaire", "poursuite"]]];
+  C10L.probeq = ["Âges, entiers consécutifs, moyenne, angles", "Âges futurs, têtes et pattes, angles, réduction", "Âge du capitaine, billets, tarifs, partages"];
+
   //@@SUITE@@
 
   // ===================== installation =====================
