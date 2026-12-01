@@ -77,8 +77,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Déjà en place (30.11) : grille « Je sais… » aux intitulés du référentiel (jjRefRows), « Score » au bilan, exemples résolus
   struggling seul et 1 par séance (EX_STRUG, EX_MAX).
 - RESTE : sujet blanc avec niveaux de difficulté (décision : 3 niveaux croissants ; les 14 emplacements sont tous de niveau 2–3 :
-  il faut des formes de niveau 1 → /contenu) ; ² du logo plus petit et détaché : planche `tests/_shots/_logo_planche.png`
-  (A, B, C), choix de l'enseignant puis gen_logos.py (two(…)) + LOGO_SQ2 (src/curriculum.js) + build.py.
+  il faut des formes de niveau 1 → /contenu). FAIT : ² du logo plus petit, détaché, dans le disque (variante G2,
+  865a061 ; régénérer par `python3 -c "import gen_logos; gen_logos.main_r6()"` dans tools/logo — PAS `gen_logos.py` seul, qui
+  applique l'ancien logo A).
 
 ## Fait le 01.12 (session principale, master, NON PUBLIÉ)
 
