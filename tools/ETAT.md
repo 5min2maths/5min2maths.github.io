@@ -70,6 +70,16 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
   d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
 
+## Fait le 01.12 soir (session principale, master, NON PUBLIÉ)
+- Décisions 9e appliquées (663959a) ; % en probabilités (pctOk : « 86 % » accepté, touche %) ; « Explorer au hasard » (auteur) tire
+  aussi trésors cachés et récits ; énigme du logo « sans le ² » ; carte statistiques 2 jours au plus ; pas de Défi sur une notion
+  dont la leçon reste à voir (planSession) ; sujet blanc à partir d'avril (sauf auteur), plus de « format cantonal ».
+- Déjà en place (30.11) : grille « Je sais… » aux intitulés du référentiel (jjRefRows), « Score » au bilan, exemples résolus
+  struggling seul et 1 par séance (EX_STRUG, EX_MAX).
+- RESTE : sujet blanc avec niveaux de difficulté (décision : 3 niveaux croissants ; les 14 emplacements sont tous de niveau 2–3 :
+  il faut des formes de niveau 1 → /contenu) ; ² du logo plus petit et détaché : planche `tests/_shots/_logo_planche.png`
+  (A, B, C), choix de l'enseignant puis gen_logos.py (two(…)) + LOGO_SQ2 (src/curriculum.js) + build.py.
+
 ## Fait le 01.12 (session principale, master, NON PUBLIÉ)
 
 - Visualisations (agent/app, validées « top ») fusionnées (a9dd7fc).
