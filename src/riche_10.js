@@ -761,3 +761,117 @@
   /* grades : banque réservée à la 10e (richChapter, src/riche.js) ; ids aussi présents dans RICH.pyth11 (11e). */
   RICH.pyth10 = { ids: ["pyth", "pythfig"], label: "Théorème de Pythagore (10e)", ex: EXPY10, raison: RAISONPY10, minutes: 45, grades: [10] };
 })();
+/* 01.12 b (/contenu, 10e : 1. Nombres relatifs et révision des décimaux « prêt pour le test ») : modelé sur la proposition
+   d'évaluation commune de 10e LS (v0, sans calculatrice : Q1 relatifs, −3², 0,3 · 0,4, 2,4 : 0,06 ; Q2 priorités
+   7 − 3 · (−2)³, (−2) − 4 · (3 − 8)) et sur le MER 10e (NO37 « Que sais-je ? » : sommes et différences de relatifs, écriture
+   simplifiée, produits et quotients). Même mécanisme que la 11e (NO11) : une entrée VARX par niveau, réservée à la 10e
+   (f.co = [10], f.only), posée ici (paquet 10s, 10e seule) ; formes existantes reprises par leur ctx (renommé quand le même
+   ctx désigne deux techniques) ; niveaux = difficulté (1 = automatismes de 10e, 2 = enchaînement, 3 = niveau de l'évaluation),
+   chaque niveau mélange au moins 3 techniques (TECH). UP10 ne remonte plus ces notions (src/engine.js). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const D = (v) => { const s = r6(v) < 0 ? "-" : ""; let [i, f] = String(Math.abs(r6(v))).split("."); if (i.length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return s + i + (f ? "{,}" + f : ""); };
+  const P_ = (v) => (v < 0 ? "(" + D(v) + ")" : D(v)); /* négatif entre parenthèses */
+  const S_ = (v) => (v < 0 ? "(" + D(v) + ")" : "(+" + D(v) + ")"); /* relatif écrit avec son signe */
+  const TR = (v, m) => ({ v, m });
+  const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
+  const Qv = (q, value, sol, o = {}) => ({ q, spec: { kind: "value", value }, sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [10] });
+  const old = (id, lv, ctxs, tag) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co || (f.co.includes(10) && !f.d10)), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => (!f.co || f.co.includes(10)) && !f.d10));
+    for (let t = 0; t < 40; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && ctxs.includes(q.ctx)) return Object.assign(q, { co: [10] }, tag ? { ctx: q.ctx + "-" + tag } : {}); } return null; };
+
+  // ---------- produit de plusieurs facteurs (règle des signes ; MER NO37 4, référentiel 10NO1.05) ----------
+  const prodSignes = (hard) => () => { const n = hard ? pk([4, 5]) : 3, f = []; for (let i = 0; i < n; i++) f.push((R.rand() < 0.55 ? -1 : 1) * pk(hard ? [1, 2, 2, 3, 5, 10] : [2, 3, 4, 5, 6])); const v = f.reduce((a, b) => a * b, 1), neg = f.filter((x) => x < 0).length;
+    if (!neg || Math.abs(v) > 600 || Math.abs(v) < 2) return null;
+    return Qv("Calcule : " + M(f.map(S_).join(" \\cdot ")), v, neg + " facteur" + (neg > 1 ? "s" : "") + " négatif" + (neg > 1 ? "s" : "") + " : " + (neg % 2 ? "nombre impair, le produit est négatif" : "nombre pair, le produit est positif") + ". " + M(f.map((x) => Math.abs(x)).join(" \\cdot ") + " = " + Math.abs(v)) + ", donc " + M(D(v)) + ".",
+      { ctx: "prod-signes", guide: [GS("Combien de facteurs négatifs ?", neg, M(neg) + " : " + (neg % 2 ? "impair → négatif." : "pair → positif.")), GS("Produit des valeurs absolues ?", Math.abs(v), M(Math.abs(v)) + "."), GS("Résultat (avec le signe) ?", v, M(D(v)) + ".")],
+        traps: [TR(-v, "Compte les facteurs négatifs : " + neg + (neg % 2 ? " (impair → négatif)." : " (pair → positif).")), TR(f.reduce((a, b) => a + b, 0), "Ce sont des produits, pas une somme.")] }); };
+  // ---------- −a² et (−a)² (évaluation commune Q1.4 « −3² ») ----------
+  const puissComp = () => { const a = pk([2, 3, 4, 5]), b = pk([2, 3]);
+    const sq = ["-" + a + "^2", -a * a, M("-" + a + "^2 = -" + a * a) + " : sans parenthèses, le carré porte sur " + a + " seulement"], sqp = ["(-" + a + ")^2", a * a, M("(-" + a + ")^2 = " + a * a) + " : le carré porte sur " + M("-" + a)],
+      cb = ["(-" + b + ")^3", -(b ** 3), M("(-" + b + ")^3 = -" + b ** 3) + " : exposant impair, négatif"], m1 = ["(-1)^3", -1, M("(-1)^3 = -1")], cbp = [b + "^3", b ** 3, M(b + "^3 = " + b ** 3)];
+    const [A, op, B] = pk([[sq, "-", cb], [sqp, "-", cbp], [sq, "\\cdot", m1], [cb, "+", sqp], [sq, "+", cb]]), v = op === "+" ? A[1] + B[1] : op === "-" ? A[1] - B[1] : A[1] * B[1];
+    if (v === 0 || v === 1 || v === -1) return null;
+    return Qv("Calcule : " + M(A[0] + " " + op + " " + B[0]), v, A[2] + " ; " + B[2] + ". Résultat : " + M(P_(A[1]) + " " + op + " " + P_(B[1]) + " = " + D(v)) + ".",
+      { ctx: "puiss-comp", guide: [GS(M(A[0]) + " = ?", A[1], A[2] + "."), GS(M(B[0]) + " = ?", B[1], B[2] + "."), GS("Résultat ?", v, M(D(v)) + ".")],
+        traps: [TR(A === sq ? (op === "+" ? a * a + B[1] : op === "-" ? a * a - B[1] : a * a * B[1]) : op === "+" ? A[1] - B[1] : A[1] + B[1], A === sq ? M("-" + a + "^2 = -" + a * a) + " : sans parenthèses, le signe « − » n'est pas élevé au carré." : "Vérifie l'opération entre les deux puissances."), TR(-v, "Vérifie les signes des puissances.")] }); };
+  // ---------- priorités avec relatifs, modèle de l'évaluation commune (Q2) ----------
+  const evalPrio = (ctx) => () => { const k = pk([1, 2]);
+    if (k === 1) { const a = R.int(3, 9), b = R.int(2, 4), c = pk([2, 3]), p = (-c) ** 3, v = a - b * p;
+      return Qv("Calcule en écrivant les étapes : " + M(a + " - " + b + " \\cdot (-" + c + ")^3"), v, "D'abord la puissance : " + M("(-" + c + ")^3 = " + p) + " ; puis le produit : " + M(b + " \\cdot (" + p + ") = " + b * p) + " ; enfin " + M(a + " - (" + b * p + ") = " + a + " + " + -b * p + " = " + v) + ".",
+        { ctx, guide: [GS(M("(-" + c + ")^3") + " = ?", p, M(p) + " (exposant impair : négatif)."), GS(M(b + " \\cdot (" + p + ")") + " = ?", b * p, M(b * p) + "."), GS(M(a + " - (" + b * p + ")") + " = ?", v, M(v) + ".")],
+          traps: [TR((a - b) * p, "La puissance et la multiplication passent avant la soustraction."), TR(a - b * c ** 3, M("(-" + c + ")^3") + " est négatif (exposant impair)."), TR(a + b * p, "Moins un négatif : " + M("- (" + b * p + ") = +" + -b * p) + ".")] }); }
+    const a = R.int(2, 9), b = R.int(2, 6), c = R.int(1, 6), d = R.int(c + 2, c + 9), v = -a - b * (c - d);
+    return Qv("Calcule en écrivant les étapes : " + M("(-" + a + ") - " + b + " \\cdot (" + c + " - " + d + ")"), v, "Parenthèse : " + M(c + " - " + d + " = " + (c - d)) + " ; produit : " + M(b + " \\cdot (" + (c - d) + ") = " + b * (c - d)) + " ; " + M("(-" + a + ") - (" + b * (c - d) + ") = -" + a + " + " + -b * (c - d) + " = " + v) + ".",
+      { ctx, guide: [GS(M(c + " - " + d) + " = ?", c - d, M(c - d) + "."), GS(M(b + " \\cdot (" + (c - d) + ")") + " = ?", b * (c - d), M(b * (c - d)) + "."), GS("Résultat ?", v, M(v) + ".")],
+        traps: [TR((-a - b) * (c - d), "La multiplication passe avant la soustraction : on ne calcule pas " + M("(-" + a + ") - " + b) + " d'abord."), TR(-a + b * (c - d), "Moins un négatif devient plus.")] }); };
+  // ---------- écriture simplifiée d'une somme algébrique (MER NO37, référentiel 10NO1.04) ----------
+  const simplifiee = (n) => () => { const t = []; for (let i = 0; i < n; i++) t.push([i ? pk(["+", "-"]) : "", (R.rand() < 0.5 ? -1 : 1) * R.int(2, 19)]);
+    const w = t.map(([op, v]) => (op === "-" ? -v : v)), s = w.reduce((a, b) => a + b, 0), E = t.map(([op, v], i) => (i ? " " + op + " " : "") + S_(v)).join(""), Es = w.map((x, i) => (i ? (x < 0 ? " - " : " + ") : x < 0 ? "-" : "") + Math.abs(x)).join("");
+    if (t.filter(([op, v]) => op === "-" && v < 0).length < 1 || Math.abs(s) < 2) return null;
+    return Qv("Écris sans parenthèses (écriture simplifiée), puis calcule : " + M(E), s, "Soustraire, c'est ajouter l'opposé : " + M(E + " = " + Es) + " = " + M(D(s)) + ".",
+      { ctx: "simplifiee", guide: [GS("Somme des termes positifs de " + M(Es) + " ?", w.filter((x) => x > 0).reduce((a, b) => a + b, 0), M(w.filter((x) => x > 0).join(" + ") || "0") + "."), GS("Somme des termes négatifs ?", w.filter((x) => x < 0).reduce((a, b) => a + b, 0), M(D(w.filter((x) => x < 0).reduce((a, b) => a + b, 0))) + "."), GS("Résultat ?", s, M(D(s)) + ".")],
+        traps: [TR(t.reduce((a, [op, v]) => a + (op === "-" ? -Math.abs(v) : v), 0), "« − (−a) » devient « + a » : moins un négatif, c'est plus."), TR(-s, "Vérifie le signe : compare le total des positifs et celui des négatifs.")] }); };
+  // ---------- somme de relatifs décimaux (10NO1.03) ----------
+  const sommeDec = (n) => () => { const t = []; for (let i = 0; i < n; i++) t.push((R.rand() < 0.55 ? -1 : 1) * pk([0.5, 0.75, 1.25, 2.5, 3.5, 4.25, 1.8, 2.4, 0.6]));
+    const s = r6(t.reduce((a, b) => a + b, 0)); if (Math.abs(s) < 0.1 || t.every((x) => x < 0) || t.every((x) => x > 0)) return null;
+    return Qv("Calcule : " + M(t.map(S_).join(" + ")), s, "Positifs : " + M(D(r6(t.filter((x) => x > 0).reduce((a, b) => a + b, 0))))+ " ; négatifs : " + M(D(r6(t.filter((x) => x < 0).reduce((a, b) => a + b, 0)))) + " ; somme " + M(D(s)) + ".",
+      { ctx: "somme-dec", guide: [GS("Somme des positifs ?", r6(t.filter((x) => x > 0).reduce((a, b) => a + b, 0)), "On additionne les termes positifs."), GS("Somme des négatifs ?", r6(t.filter((x) => x < 0).reduce((a, b) => a + b, 0)), "On additionne les termes négatifs."), GS("Somme totale ?", s, M(D(s)) + ".")],
+        traps: [TR(r6(t.reduce((a, b) => a + Math.abs(b), 0)), "Les signes comptent : un négatif fait reculer."), TR(-s, "Vérifie le signe du résultat.")] }); };
+  // ---------- arrondir un décimal (ordre de grandeur, 10NO1.01) ----------
+  const arrondirDec = (hard) => () => { const [p, lab] = pk(hard ? [[1, "au dixième"], [2, "au centième"]] : [[2, "au centième"], [1, "au dixième"], [0, "à l'unité"]]); let x;
+    if (hard) { const e = 10 ** p; x = r6((Math.floor(R.int(10, 990) / 10) * 10 + 9) / e + pk([6, 7, 8]) / (e * 10) + R.int(1, 9) / (e * 100)); } else x = r6(R.int(1000, 99999) / 1000);
+    const v = r6(Math.round(x * 10 ** p) / 10 ** p); if (Math.abs(v - x) < 1e-9) return null;
+    const vT = v.toFixed(p).replace(".", "{,}"); /* au centième : 75,50 (zéro gardé) */
+    return Qv("Arrondis " + M(D(x)) + " " + lab + ".", v, "On regarde le chiffre qui suit le rang demandé : " + (Math.round(x * 10 ** p) > Math.floor(x * 10 ** p) ? "5 ou plus, on arrondit au-dessus" : "moins de 5, on garde") + " : " + M(vT) + ".",
+      { ctx: "arrondir-dec", guide: [GS("Troncature " + lab + " (on coupe sans arrondir) ?", r6(Math.floor(x * 10 ** p) / 10 ** p), M(D(r6(Math.floor(x * 10 ** p) / 10 ** p))) + "."), GS("Arrondi " + lab + " ?", v, M(vT) + ".")],
+        traps: [TR(r6(Math.floor(x * 10 ** p) / 10 ** p), "Regarde le chiffre suivant : 5 ou plus, on arrondit au-dessus."), TR(r6(Math.ceil(x * 10 ** p) / 10 ** p), "Regarde le chiffre suivant : moins de 5, on garde le chiffre."), TR(r6(Math.round(x * 10 ** (p + 1)) / 10 ** (p + 1)), "Vérifie le rang : " + lab + "."), TR(r6(Math.round(x * 10 ** Math.max(0, p - 1)) / 10 ** Math.max(0, p - 1)), "Vérifie le rang : " + lab + ".")] }); };
+
+  // ===================== niveaux =====================
+  const C10 = (f) => () => { const q = f(); if (q) q.co = [10]; return q; };
+  const L10 = {};
+  const add = (id, lv, fns) => { (L10[id] = L10[id] || {})[lv] = C10(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
+  add("rel", 1, [old("rel", 1, ["addition", "moins-negatif"]), old("rel", 1, ["produit", "division"]), old("rel", 1, ["temperature", "plongeur"]), prodSignes(false), old("rel", 2, ["puiss-par", "puiss-sans-par"])]);
+  add("rel", 2, [old("rel", 2, ["priorite"]), old("rel", 2, ["suite"]), old("rel", 2, ["puiss-par", "puiss-sans-par"]), old("rel", 2, ["denivele", "ecart-temp"]), prodSignes(true)]);
+  add("rel", 3, [evalPrio("eval-prio"), old("rel", 3, ["crochets", "fraction-rel"]), old("rel", 3, ["valeur-x"]), old("rel", 3, ["gauche-droite"]), old("rel", 3, ["moyenne"]), puissComp]);
+  add("reladd", 1, [old("reladd", 1, ["signes-contraires", "meme-signe"]), old("reladd", 1, ["compte", "ascenseur"]), old("reladd", 2, ["moins-negatif"]), sommeDec(3)]);
+  add("reladd", 2, [old("reladd", 2, ["erreur"]), simplifiee(4), old("reladd", 2, ["ecart-altitude", "ecart-temperature"]), old("reladd", 2, ["temperature", "plongeur"]), sommeDec(4)]);
+  add("reladd", 3, [old("reladd", 3, ["opposes"]), old("reladd", 3, ["regrouper"]), old("reladd", 3, ["solde"]), simplifiee(6), sommeDec(5)]);
+  add("prio", 1, [old("prio", 1, ["div", "pm"]), old("prio", 1, ["2prod"]), old("prio", 1, ["taxi", "achat", "piscine"]), old("prio", 2, ["paren", "crochet"])]);
+  add("prio", 2, [old("prio", 2, ["barre"]), old("prio", 2, ["erreur"]), old("prio", 2, ["rel"]), old("prio", 3, ["carre-pos"]), old("prio", 2, ["crochet"])]);
+  add("prio", 3, [old("prio", 3, ["frac", "crochet3"]), old("prio", 3, ["carre", "puiss"]), old("prio", 3, ["quotient-carre", "puiss-dec"]), evalPrio("rel-puiss")]);
+  add("decadd", 1, [old("decadd", 1, ["calcul"]), old("decadd", 1, ["complete"]), old("decadd", 1, ["monnaie"]), old("decadd", 3, ["parenthese"])]);
+  add("decadd", 2, [old("decadd", 2, ["calcul"]), old("decadd", 2, ["colis", "ruban", "bouteille"]), old("decadd", 2, ["ecart-lancer", "ecart-course", "ecart-saut"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
+  add("decadd", 3, [old("decadd", 3, ["temperature"]), old("decadd", 3, ["budget"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
+  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"]), old("decmul", 2, ["aire"])]);
+  add("decmul", 2, [old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis"]), old("decmul", 3, ["petit"])]);
+  add("decmul", 3, [old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), old("decmul", 3, ["carre"]), old("decmul", 2, ["erreur"])]);
+  add("decdiv", 1, [old("decdiv", 1, ["calcul"], "ent"), old("decdiv", 1, ["puissance10"]), old("decdiv", 1, ["facture", "dépense", "cadeau"]), old("decdiv", 2, ["calcul"])]);
+  add("decdiv", 2, [old("decdiv", 2, ["calcul"]), old("decdiv", 2, ["complete"]), old("decdiv", 2, ["sachets", "barre", "verres"]), old("decdiv", 3, ["inverse"])]);
+  add("decdiv", 3, [old("decdiv", 3, ["calcul"], "dec"), old("decdiv", 3, ["prixkilo"]), old("decdiv", 3, ["inverse"]), old("decdiv", 2, ["complete"])]);
+  add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), old("ordgr", 2, ["produit"])]);
+  add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), old("ordgr", 1, ["achats"]), arrondirDec(false)]);
+  add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), old("ordgr", 1, ["somme", "difference"]), arrondirDec(true)]);
+  for (const id of Object.keys(L10)) for (const lv of [1, 2, 3]) { const f = () => L10[id][lv](); f.co = [10]; f.only = true; f.d10 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+  const T10 = {
+    rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "suite"]], ["Multiplier et diviser (règle des signes, plusieurs facteurs)", ["produit", "division", "gauche-droite", "prod-signes"]], ["Puissances de relatifs (−3² ou (−3)²)", ["puiss-sans-par", "puiss-par", "puiss-comp"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["priorite", "crochets", "fraction-rel", "valeur-x", "eval-prio"]], ["Problèmes (températures, altitudes, moyenne)", ["temperature", "plongeur", "denivele", "ecart-temp", "moyenne"]]],
+    reladd: [["Additionner des relatifs (entiers, décimaux)", ["signes-contraires", "meme-signe", "somme-dec"]], ["Soustraire (ajouter l'opposé), écriture simplifiée", ["moins-negatif", "erreur", "simplifiee", "regrouper", "opposes"]], ["Problèmes (comptes, altitudes, températures)", ["compte", "ascenseur", "ecart-altitude", "ecart-temperature", "temperature", "plongeur", "solde"]]],
+    prio: [["La multiplication et la division avant l'addition", ["div", "pm", "2prod"]], ["Parenthèses, crochets, barre de fraction", ["paren", "crochet", "barre", "crochet3", "frac"]], ["Puissances dans un calcul", ["carre", "puiss", "carre-pos", "quotient-carre", "puiss-dec"]], ["Traduire une situation, trouver l'erreur", ["taxi", "achat", "piscine", "erreur"]], ["Priorités avec des relatifs", ["rel", "rel-puiss"]]],
+    decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
+    decmul: [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]],
+    decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo"]]],
+    ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
+  const C10L = {
+    rel: ["Les 4 opérations, plusieurs facteurs, problèmes", "Puissances, priorités, écarts", "Expressions complètes (niveau de l'évaluation)"],
+    reladd: ["Additionner, soustraire un négatif, comptes", "Écriture simplifiée, écarts, décimaux", "Longues sommes algébriques, regrouper"],
+    prio: ["× et ÷ avant + et −, parenthèses, situations", "Barre de fraction, erreur, relatifs, carrés", "Crochets, puissances, relatifs (évaluation)"],
+    decadd: ["Calculer, compléter, rendre la monnaie", "Soustractions, écarts, enchaînements", "Budget, températures, parenthèses"],
+    decmul: ["Produits, × 0,01, prix, aires", "Placer la virgule, prix, grandes aires", "Petits décimaux, grammes, carrés"],
+    decdiv: ["÷ un entier, ÷ 1'000, partages, ÷ un décimal", "÷ un décimal, compléter, contenants", "÷ 0,06 et 0,1, prix au kilo"],
+    ordgr: ["Arrondir, estimer une somme, un produit", "Estimer un prix, vérifier, arrondir un décimal", "Estimer un quotient, arrondis délicats"] };
+  const prof10 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
+  const getter = (O, id, v10) => { if (!O) return; const d = Object.getOwnPropertyDescriptor(O, id), get0 = d && d.get, v0 = d && !d.get ? d.value : undefined;
+    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof10() ? v10 : get0 ? get0() : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+  for (const id of Object.keys(T10)) { if (typeof TECH !== "undefined") getter(TECH, id, T10[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C10L[id]); }
+})();

@@ -54,8 +54,9 @@ LIENS = {
     "9FA2.02": ["valnum"], "9FA2.03": ["litelab"],
     "9ES5.01": ["symetries", "isom"], "9DO1.01": ["fctlec"], "9DO1.02": [],  # 30.11 (commentaire de l'auteur, diagr-1-e4b : « pas vu de diagrammes ») : diagr = moyennes, sans diagramme
     # ---------------- 10e ----------------
-    "10NO1.01": ["decadd", "decmul", "decdiv", "ordgr"], "10NO1.02": ["prio@12"], "10NO1.03": ["reladd@1"],
-    "10NO1.04": ["reladd@23"], "10NO1.05": ["rel@1"], "10NO1.06": ["rel@23", "prio@3"],
+    # 01.12 b (10e ch. 1 « prêt pour le test », niveaux de 10e dans src/riche_10.js) : notions entières, formes par compétence (FORMES) ; 10NO1.07 rattachée
+    "10NO1.01": ["decadd", "decmul", "decdiv", "ordgr"], "10NO1.02": ["prio"], "10NO1.03": ["reladd"],
+    "10NO1.04": ["reladd"], "10NO1.05": ["rel"], "10NO1.06": ["rel", "prio"], "10NO1.07": ["rel", "reladd"],
     "10GM1.01": ["disque@1"], "10GM1.02": ["disque@2"], "10GM1.03": ["disque@3"], "10GM1.04": ["disque@3"],
     "10GM1.05": ["aire3"], "10GM1.06": ["grandmanq"],
     "10NO2.01": ["premiers@23"], "10NO2.02": ["arith"], "10NO2.03": ["fracrep"], "10NO2.04": ["fracsimp"],
@@ -81,6 +82,8 @@ LIENS = {
     "11NO1.09": ["scicalc"], "11NO1.10": ["racprop"],
     "11GM1.01": ["pyth@1"], "11GM1.02": ["pyth@23", "pythfig"], "11GM1.03": ["pythrec"], "11GM1.04": ["pythrec"],
     "11ES1.01": ["volcone"], "11ES1.05": ["repere3d"],
+    # 01.12 b (« prêt pour le test », ch. 3 3D) : développement du cylindre, perspective du cylindre, patron de la pyramide (formes de 11e, FORMES)
+    "11ES1.02": ["vol"], "11ES1.03": ["vol"], "11ES1.04": ["airepyr"],
     "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone"],
     "11GM2.06": ["volcomp"], "11GM2.07": ["volmanq"],
     "11FA1.01": ["ucomp"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot"], "11FA1.04": ["gquot"], "11FA1.05": ["gquot@3", "vitesse@3"],  # 01.12 : niveaux de 11e (PR11), formes par compétence (FORMES)
@@ -111,13 +114,23 @@ LIENS = {
 PAVE_PRISME = ["pave", "aquarium", "trapeze", "bac", "prisme"]
 CYL = ["tuyau", "airecyl", "cylindre", "canette", "verre", "conserve"]
 FORMES = {
+    # 01.12 b : 10e ch. 1 (formes de 10e, src/riche_10.js)
+    "10NO1.02": {"prio": ["div", "pm", "2prod", "paren", "crochet", "barre", "crochet3", "frac", "carre", "puiss", "carre-pos", "quotient-carre", "puiss-dec", "taxi", "achat", "piscine", "erreur"]},
+    "10NO1.03": {"reladd": ["signes-contraires", "meme-signe", "somme-dec"]},
+    "10NO1.04": {"reladd": ["moins-negatif", "erreur", "simplifiee", "regrouper", "opposes"]},
+    "10NO1.05": {"rel": ["produit", "division", "gauche-droite", "prod-signes"]},
+    "10NO1.06": {"rel": ["priorite", "crochets", "fraction-rel", "valeur-x", "eval-prio", "puiss-sans-par", "puiss-par", "puiss-comp"], "prio": ["rel", "rel-puiss"]},
+    "10NO1.07": {"rel": ["temperature", "plongeur", "denivele", "ecart-temp", "moyenne"], "reladd": ["compte", "ascenseur", "ecart-altitude", "ecart-temperature", "temperature", "plongeur", "solde"]},
     "9ES3.06": {"angtri": ["quadrilatere", "isocele", "triangle", "sommet", "parallelogramme", "exterieur", "proportion", "trois-egaux", "trapeze", "ecarts"]},
     "10ES2.01": {"angtri": ["polygone", "nb-cotes"]},
-    "10GM2.01": {"vol": PAVE_PRISME}, "10GM2.04": {"vol": CYL}, "11GM2.01": {"vol": CYL},
+    "10GM2.01": {"vol": PAVE_PRISME}, "10GM2.04": {"vol": CYL},
+    # 01.12 b (ch. 3 3D de 11e, D311) : formes de 11e par compétence
+    "11GM2.01": {"vol": ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau", "airecyl"]},
+    "11ES1.02": {"vol": ["patron-cyl", "patron-cyl-inv", "patron-cyl-mc"]}, "11ES1.03": {"vol": ["persp-cyl"]}, "11ES1.04": {"airepyr": ["patron-apo", "patron-aire"]},
     "11ES1.01": {"volcone": ["sphere-boule", "revol-diametre", "revolution", "section-forme", "generatrice", "section-rayon", "rayon-depuis-g", "coupe-axiale", "section-distance"]},
-    "11GM2.02": {"volcone": ["pyr", "pyrrect", "pyrcube"]},
-    "11GM2.04": {"volcone": ["cone", "conegen", "cornet", "erreur"]},
-    "11GM2.05": {"volcone": ["boule", "demiboule", "boule3", "sphere"]},
+    "11GM2.02": {"volcone": ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]},
+    "11GM2.04": {"volcone": ["cone", "conegen", "cornet", "erreur", "cone-approx"]},
+    "11GM2.05": {"volcone": ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]},
     "11GM3.01": {"simil": ["cote", "rapport", "erreur", "kdepuisaire", "aire", "maquette", "aire-perimetre", "semblables-oui-non"], "thales": ["semblables", "semblables-aire"]},
     # 30.11 : 8. Thalès de 11e (formes = étiquettes ctx de src/ch11_thales.js)
     "11GM3.02": {"thales": ["egalite", "papillon", "papillon-dec", "papillon-somme"]},
