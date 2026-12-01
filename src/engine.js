@@ -971,7 +971,8 @@ const Engine = {
     /* 25.11 (audit de niveau 9e–10e, tools/niveau_910.md) : en 9e, le niveau 1 de ces notions était un automatisme du
        primaire (« chiffre des unités de 98,245 », « le plus grand de 5,9 et 5,96 », périmètre d'un triangle 3-7-9, aire d'un
        carré de côté 9, faces d'un pavé, périmètre d'un losange) : il tire les formes du niveau 2. La 10e et la 11e ne changent pas. */
-    const UP9 = ["decread", "deccomp", "perim", "aire1", "solides", "quadri"];
+    /* 01.12 f (9e « prête pour le test », src/riche_9.js) : toutes retirées (decread, deccomp, perim, aire1, solides, quadri : niveaux de 9e). */
+    const UP9 = [];
     if (level === 1 && UP9.includes(id) && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 9) level = 2;
     /* 28.11 (audit de niveau 10e, tools/niveau_910.md § 3 ; plan de cheminement 10e : « révision nombres décimaux »,
        fractions et arithmétique au chapitre 3, solides au chapitre 4) : notions de 9e reprises en 10e. Leur niveau 1 (et

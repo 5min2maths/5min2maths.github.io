@@ -328,6 +328,21 @@
     chapPret("10e Figures planes", "CO.10C12", ["10ES2.01", "10ES2.02"], ["polyreg"], 10);
     chapPret("10e Transformations", "CO.10C13", ["10ES3.01", "10ES3.02", "10ES3.03"], ["agrand", "rotation", "isom"], 10);
     chapPret("10e Diagrammes", "CO.10C14", ["10DO1.01", "10DO1.02", "10DO1.03", "10DO1.04"], ["diagr"], 10);
+    /* 01.12 f (/contenu, 9e « prête pour le test », chapitres 1 à 12, src/riche_9.js paquet 9s) : 9NO1.04, 9NO2.01, 9NO2.08, 9ES1.04,
+       9ES3.01 et 9FA2.01 rattachées ; constructions (9ES1.01–03, 06, 9ES2.01, 03, 9ES3.02–05, 9ES4.02–03), 9NO6.01 et 9DO1.02 : en classe. */
+    chapPret("9e Décimaux", "CO.9C01", ["9NO1.01", "9NO1.02", "9NO1.03", "9NO1.04", "9NO1.05", "9NO1.06", "9NO1.07", "9NO2.01", "9NO2.02", "9NO2.03", "9NO2.04", "9NO2.05", "9NO2.06", "9NO2.07", "9NO2.08", "9NO3.01", "9NO3.02", "9NO3.03"],
+      ["prio", "decread", "deccomp", "decarr", "ordgr", "decadd", "dec10", "decmul", "decdiv", "decprob", "pow9", "tradexpr"], 9);
+    chapPret("9e Unités", "CO.9C02", ["9GM1.01", "9GM1.02", "9GM1.03", "9GM1.04", "9GM1.05", "9GM1.06"], ["ulong", "uaire", "uvol", "utemps"], 9);
+    chapPret("9e Géométrie du plan", "CO.9C03", ["9ES1.04", "9ES1.05", "9ES2.02", "9ES3.01", "9ES3.06"], ["angtri", "angtype", "quadri"], 9);
+    chapPret("9e Arithmétique", "CO.9C04", ["9NO4.01", "9NO4.02", "9NO4.03", "9NO4.04", "9NO4.05"], ["arith", "multdiv", "divcrit", "premiers"], 9);
+    chapPret("9e Aires et périmètres", "CO.9C05", ["9GM2.01", "9GM2.02", "9GM2.03", "9GM2.04"], ["perim", "aire1", "aire2", "aire3"], 9);
+    chapPret("9e Relatifs", "CO.9C06", ["9NO5.01", "9NO5.02", "9NO5.03", "9NO5.04"], ["relrep", "reladd"], 9);
+    chapPret("9e 3D", "CO.9C07", ["9ES4.01", "9GM3.01"], ["volpave", "solides"], 9);
+    chapPret("9e Fractions", "CO.9C08", ["9NO6.02", "9NO6.03", "9NO6.04", "9NO6.05", "9NO6.06", "9NO6.07", "9NO6.08", "9NO6.09"], ["fracadd", "fracrep", "fracsimp", "fracconv", "fracper", "fractout"], 9);
+    chapPret("9e Proportionnalité", "CO.9C09", ["9FA1.01", "9FA1.02", "9FA1.03", "9FA1.04"], ["prop", "proptab", "change", "agrand"], 9);
+    chapPret("9e Calcul littéral", "CO.9C10", ["9FA2.01", "9FA2.02", "9FA2.03"], ["valnum", "litelab"], 9);
+    chapPret("9e Transformations", "CO.9C11", ["9ES5.01"], ["symetries", "isom"], 9);
+    chapPret("9e Diagrammes", "CO.9C12", ["9DO1.01"], ["diagr"], 9);
     chapPret("3D", "CO.11C03", ["11GM2.01", "11GM2.02", "11GM2.03", "11GM2.04", "11GM2.05", "11GM2.06", "11GM2.07", "11ES1.01", "11ES1.02", "11ES1.03", "11ES1.04", "11ES1.05"],
       ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]);
     chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);
