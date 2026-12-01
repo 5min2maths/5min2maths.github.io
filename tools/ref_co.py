@@ -77,7 +77,7 @@ LIENS = {
     "10DO1.01": ["diagr@13"], "10DO1.03": ["diagr@2"],
     # ---------------- 11e ----------------
     "11NO1.01": ["rel"], "11NO1.02": ["fracadd"], "11NO1.03": ["fracmul"], "11NO1.04": ["fracops"],
-    "11NO1.05": ["fracadd@1", "fracmul@1"], "11NO1.06": ["fracconv"], "11NO1.07": ["sci@1"], "11NO1.08": ["puiss"],
+    "11NO1.05": ["fracadd@1", "fracmul@1"], "11NO1.06": ["fracconv"], "11NO1.07": ["sci"], "11NO1.08": ["puiss"],
     "11NO1.09": ["scicalc"], "11NO1.10": ["racprop"],
     "11GM1.01": ["pyth@1"], "11GM1.02": ["pyth@23", "pythfig"], "11GM1.03": ["pythrec"], "11GM1.04": ["pythrec"],
     "11ES1.01": ["volcone"], "11ES1.05": ["repere3d"],
@@ -145,6 +145,12 @@ FORMES = {
     "11FA4.01": {"sys2": ["verif", "special", "verif-param", "lecture-graphe"]},  # 30.11 soir : + lecture graphique (niveau 1)
     "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
     "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
+    # 01.12 : 1. Nombres et opérations de 11e (formes = étiquettes ctx de NO11, src/riche_11c.js) ; les autres compétences du chapitre prennent toute la notion
+    "11NO1.05": {"fracadd": ["ppcm", "trois", "jardin", "budget", "pied"], "fracmul": ["division", "parentier", "recette", "bouteilles", "ruban"]},
+    # 01.12 : 2. Pythagore de 11e (formes = ctx de PY11, src/riche_11c.js)
+    "11GM1.03": {"pythrec": ["somme", "decimaux", "racines", "trouverx", "cadre", "menuisier", "repere", "repere-rect", "repere-rect2", "quel-theoreme"]},
+    "11GM1.04": {"pythrec": ["ecart", "compter", "repere-rect", "repere-rect2", "quel-theoreme"]},
+    "11NO1.07": {"sci": ["renorm", "comparer", "km6", "dist-km", "km2", "km3", "somme"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
     # 30.11 : 10. Fonctions de 11e (formes = étiquettes ctx du bloc « 10. Fonctions de 11e » de src/riche_11c.js)
     "11FA5.01": {"repere": ["sur-courbe", "ordonnee-point", "point-tableau", "sommet-lu", "abscisse-point", "intrus-tableau", "coupe-axes", "param-point", "sommet-tableau", "inter-calc", "inter-lu"]},

@@ -434,3 +434,14 @@
     pctvar: ["Hausse, réduction, coefficient", "Taux de variation, prix avant hausse, quotidien", "Variations successives, prix avant baisse, TVA"],
   });
 })();
+
+/* 01.12 (/contenu, 1. Nombres et opérations de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; les formes sont dans src/riche_11c.js (NO11, paquet 11o). Posée ici (paquet 11) pour que le
+   registre VARX soit le même dans toutes les classes. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof NO11 === "function" ? NO11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();

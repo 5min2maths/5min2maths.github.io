@@ -578,3 +578,12 @@
     volmanq: ["Retrouver une hauteur, une longueur", "Rayon d'un cône, d'une boule ; hauteur d'une pyramide", "Problèmes avec conversions"],
   });
 })();
+/* 01.12 (/contenu, 2. Théorème de Pythagore de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; formes dans src/riche_11c.js (PY11, paquet 11o). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["pyth", "pythfig", "pythrec"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PY11 === "function" ? PY11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();
