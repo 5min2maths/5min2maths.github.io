@@ -769,11 +769,15 @@ function evacomQs() { return state.evacom.items.map((it) => EVACOM.build(it)); }
 // en mode auteur (…/#auteur) ; partout ailleurs (pages de test, copie locale) comme prévu. Passer à true après relecture.
 const EVACOM_OUVERT = false;
 function evacomCard() {
+  /* 01.12 (commentaire de l'auteur, Jour J : « ne pas mettre au format cantonal ») : plus de mention de l'épreuve cantonale */
   if (!evacomOk()) return "";
   if (!EVACOM_OUVERT && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
+  /* 01.12 (décision de l'enseignant) : sujet blanc proposé à partir d'avril seulement (évaluation bilan de fin mai), sauf en mode auteur */
+  const mois = +String(day()).slice(5, 7);
+  if (!(mois >= 4 && mois <= 7) && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
   const E = state.evacom, last = E && E.runs && E.runs.length ? E.runs[E.runs.length - 1] : null, open = E && E.items && !E.done;
   return `<div class="card flat stack evc-card"><div class="eyebrow">🎓 Évaluation bilan de 11e · fin d'année</div><h3>Sujet blanc d'évaluation bilan</h3>
-    <p class="small muted">95 minutes au format de l'épreuve cantonale : partie 1 sans calculatrice, partie 2 avec. Un nouveau sujet à chaque fois, un corrigé détaillé, puis ce qu'il te reste à retravailler.</p>
+    <p class="small muted">95 minutes : partie 1 sans calculatrice, partie 2 avec. Un nouveau sujet à chaque fois, un corrigé détaillé, puis ce qu'il te reste à retravailler.</p>
     <button class="btn-sec" id="evacom">📝 ${open ? "Reprendre mon sujet blanc" : "Faire un sujet blanc"}</button>
     ${last ? `<p class="small muted">Dernier sujet blanc : ${last.juste} question${last.juste > 1 ? "s" : ""} juste${last.juste > 1 ? "s" : ""} sur ${last.n}${E.done ? ` · <button type="button" class="btn-ghost small" id="evcbilan">voir le bilan</button>` : ""}</p>` : ""}</div>`;
 }

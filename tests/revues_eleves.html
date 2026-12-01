@@ -514,6 +514,11 @@ fresh({ system: "FR", grade: 6, track: "college" }); setAll(state, () => ({ stat
   /* 01.12 (enseignant) : le Défi est proposé dans « Changer » dès le jour du positionnement, au choix, et reste choisi */
   let vu = false; for (let k = 0; k < Object.keys(FORMATS).length; k++) if (Engine.otherFormat(state) === "defi") { vu = true; break; }
   ok(vu, "01.12 : « Changer » propose le Défi le jour du positionnement"); ok(Engine.todayFormat(state) === "defi", "01.12 : Défi choisi par « Changer » gardé le jour du positionnement"); }
+/* 01.12 (décision de l'enseignant, revue du 01.12 n° 5) : jamais de Défi du jour sur une notion dont la leçon reste à voir */
+fresh({ system: "CH", grade: 10, track: "college" }); { let k0 = 0; setAll(state, () => (k0++ % 2 ? { status: "vu", seen: 2, m: 0.6 } : {})); }
+{ let neuf = 0, n = 0; for (let k = 0; k < 30; k++) { state.today = { date: day(), f: "defi", choisi: true }; const p = Engine.planSession(state, "defi");
+    if (p.length && !String(p[0]).startsWith("PROB:")) { n++; if (Engine.lessonDue(state, String(p[0]).split("|")[0])) neuf++; } }
+  ok(n > 0 && neuf === 0, "01.12 : Défi sur une notion nouvelle (" + neuf + "/" + n + ")"); log.push("défi sur notion vue " + (n - neuf) + "/" + n); }
 
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");

@@ -363,10 +363,10 @@ try {
   fresh(P11, { firstDone: true }); UI.statsSeen = []; UI.statsLater = null; homeTab = "today"; screenHome();
   const h1 = app.innerHTML;
   ok(h1.includes('id="statscard"') && h1.indexOf('id="statscard"') > h1.indexOf("sess-go"), "A6. carte des statistiques sous la séance");
-  UI.statsSeen = [addDays(day(), -4), addDays(day(), -3), addDays(day(), -2)]; /* 30.11 : 3 jours au plus (enseignant) */
-  ok(statsCard() === "", "A6. après 3 jours d'affichage : plus de carte (Réglages seulement)");
-  UI.statsSeen = [addDays(day(), -3), addDays(day(), -2)];
-  ok(statsCard() !== "", "A6. après 2 jours seulement : la carte revient une 3e fois");
+  UI.statsSeen = [addDays(day(), -3), addDays(day(), -2)]; /* 01.12 : 2 jours au plus (enseignant ; 3 le 30.11) */
+  ok(statsCard() === "", "A6. après 2 jours d'affichage : plus de carte (Réglages seulement)");
+  UI.statsSeen = [addDays(day(), -2)];
+  ok(statsCard() !== "", "A6. après 1 jour seulement : la carte revient une 2e fois");
   UI.statsSeen = []; UI.statsLater = addDays(day(), -5);
   ok(statsCard() === "", "A6. « Plus tard » il y a 5 jours : pas encore (une semaine)");
   UI.statsLater = null; UI.statsSeen = [];

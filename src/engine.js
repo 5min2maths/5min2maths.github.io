@@ -1292,7 +1292,17 @@ const Engine = {
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
   fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " calculs rapides, enchaînés." : FORMATS[f].text; },
-  planSession(state, format) { return this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format)); },
+  planSession(state, format) {
+    const plan = this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format));
+    /* 01.12 (décision de l'enseignant, revue des élèves Claude du 01.12, n° 5 : Défi du jour tombé sur une notion jamais vue,
+       leçon puis question de niveau 1) : le Défi ne porte jamais sur une notion dont la leçon reste à voir ; une autre notion
+       est choisie (planSlots), sinon on garde le plan. */
+    if ((format || this.todayFormat(state)) === "defi" && Array.isArray(plan) && plan.length && !String(plan[0]).startsWith("PROB:") && this.lessonDue(state, String(plan[0]).split("|")[0])) {
+      const b = this.planSlots(state, ["defi4"], { exclude: new Set(this.eligible(state).filter((id) => this.lessonDue(state, id))) })[0];
+      if (b) plan[0] = b;
+    }
+    return plan;
+  },
   /* 27.11 (revue des élèves joués, n° 4 : Arthur, 10e moyen sans chapitre « en classe », 13 questions sur 13 sur des reprises
      de 9e ; les notions propres à la 10e ouvertes attendaient leur leçon, une seule leçon par séance, aucune en Révision ni
      en Automatismes) : sans chapitre choisi, au moins une notion PROPRE à l'année (placeOf = classe) par séance de 3
