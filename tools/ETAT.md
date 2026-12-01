@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 soir (session principale : chapitres 7 à 12 de 11e fusionnés, paquets 11s / 11o, dépôt public nettoyé ; rien publié)
+Dernière mise à jour : 01.12.2026 (agent /contenu, branche agent/contenu : voir « Fait le 01.12 ») ; avant : 30.11.2026 soir (session principale : chapitres 7 à 12 de 11e fusionnés, paquets 11s / 11o, dépôt public nettoyé ; rien publié)
 
 ## Agents (structure du 28.11)
 
@@ -153,6 +153,29 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   année et hors du polycopié de théorie (formes calées sur l'évaluation et le dossier des années précédentes) ; réunion /
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
   l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
+
+## Fait le 01.12 (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_11e_ch1-4_01-12.md`
+
+- Commentaires de l'auteur du 30.11 (1218cc5) : pct 3 valeurs non rondes, varalea 4 « somme à rendre », thalesrec 4 étagère
+  avec schéma, utemps 4 « calcul accepté » et heures décimales, cart 3 sans cas « milieu ». Lignes dans commentaires_traites.txt.
+  Pour la session principale : le libellé de saisie au-dessus du pavé ne vaut que pour la 1re partie d'un problème.
+- 10e (de2f371) : reduire a 2 défis sans équation (pyramide de briques, trois étapes), eqfrac un défi « randonnée » (x/3 + x/4 + r = x).
+- **11e chapitres 1, 2, 4 « prêts pour le test »** (4126834, daf3767) : NO11, PY11, PR11 dans riche_11c.js (paquet 11o),
+  VARX f.co = [11] f.only ; modelés sur les évaluations 1.1, 1.2, 1.3 et 2.1 de l'enseignant ; niveaux = difficulté ; TECH ;
+  Jour J (FORMES 11NO1.05/07, 11GM1.03/04, 11FA1.03/04/05) ; contrôle `tests/ref_co.js` chapPret (vert). UP11 sans fracadd,
+  fracconv, fracmul, fracops, puiss, sci, scicalc, pyth, pythfig, vitesse ; UP2 rel seulement dès la 1re. Planches :
+  `5min2maths-presentation/controle/{nombres,pythagore,proportionnalite}_11e/index.html`. **Chapitre 3 (3D) pas fait.**
+  À DÉCIDER : niveau 1 = automatismes de 11e ; périodiques et longs produits de 10ⁿ au niveau 3 ; trapèze isocèle sans figure
+  (croquis demandé) ; lumière Terre–Mars en secondes ; circuit en minutes (pas « h et min »).
+- **Élèves faibles** : bug corrigé, `tests/eleves.html` et `adaptivite.html` ne chargeaient pas 19 sources (primaire.js, perco.js,
+  ref_*.js…). Encore rouge = seuil, pas bug : 9e « difficulté » (vrai 720) à 27 % sur master comme sur la branche ; 11e à 44 %
+  à la graine 7 mais 52/52/51 % aux graines 3/11/19 (master 53/51/48). À DÉCIDER : zone utile de la 9e (borne 35 % ou profil
+  −200) ; 2 rappels de primaire dès underFloor ; remesurer avec les exemples résolus.
+- Robot du 01.12 (89cfad1) : « réponse = 1 » des questions à choix = faux positifs (tests/bot.html corrigé) ; tauxvar pente ±1
+  exclue ; étiquettes du puits et des deux tangentes dégagées. Reste : cercletan-1-chn (« A » sur [AB], 3e Collège).
+- Revue élèves du 01.12 (89cfad1) : n° 1 ratden conjugué jusqu'à « √5 − 2 », n° 2 taxi « x ≤ 23,125 », n° 4 libellé angtri,
+  n° 6 indice decread. En passant : « d'un camion » (scicalc 3).
+- Reste pour /contenu : 11e ch. 3 (3D, évaluations 1.4 et 1.5) ; cercletan-1-chn ; puis 10e dans l'ordre du cours.
 
 ## File d'attente (30.11 et après)
 - **Programme du mar 01.12 (validé le 30.11 soir ; UN agent jusqu'au jeudi)** : agent /contenu : (1) élèves faibles (diagnostic + propositions simulées, tests/eleves.html rouge), (2) 2–3 défis de 10e sans équation (reduire, eqfrac), (3) 11e chapitres 1–4 « prêt pour le test » (Nombres et opérations, Pythagore, 3D, Proportionnalité : révision et EVACOM), (4) puis 10e dans l'ordre du cours. Session principale : fusionner agent/app (visualisations, validées : « top »), ÉCRAN D'OUVERTURE (enseignant, 30.11 soir : « l'icône est là puis s'efface puis l'animation ») : « l'animation est top mais on ne veut qu'elle » : plus d'icône fixe avant (pré-écran de build.py = fond seul), écran de démarrage Android le plus discret possible (background_color du manifeste = fond de l'animation), l'animation démarre aussitôt, Défi dans « Changer » dès le jour du positionnement (au choix, jamais d'office), visualisation identités remarquables (rectangles animés) puis Pythagore (carrés), empreinte des sujets RICH par classe dans tools/poids.py ordre, cause de « navigateur sorti sans résultat », publication du soir.
