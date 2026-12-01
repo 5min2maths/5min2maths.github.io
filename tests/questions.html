@@ -102,7 +102,8 @@ state.prep={ids:["fracadd","rel"],date:addDays(day(),3)};screenQcm();ok(state.au
 for(const ids of [["prio","fracadd","puiss","rel","pyth","eq1"],["reduire","distrib","pctvar"],["reduire","distrib","eq1","valnum","rac","carres","fracops","pctvar","rel"]]){
   const R=atRows(ids);ok(ids.every(id=>R.some(r=>r.id===id)),"chaque notion a sa ligne : "+ids.join());ok(R.length<=Math.max(8,ids.length),"plafond "+R.length);
   if(ids.length<=4)ok(ids.every(id=>R.filter(r=>r.id===id).some(r=>r.lv>=2)||(TECH[id]&&R.filter(r=>r.id===id).length>=2)||compsOf(id).length===1),"niveau exigeant présent "+ids.join());} /* 29.11 : notion à techniques (TECH) : au moins 2 techniques */
-ok(atRows(["prio","fracadd","puiss"]).filter(r=>r.lv===3).length>=2,"niveau 3 avant les doublons de base");
+{ const R3=atRows(["prio","fracadd","puiss"]); /* 01.12 b : en 11e, fracadd et puiss ont des lignes par technique (« fracadd#0 », TECH de 11e, niveaux = difficulté, chapitre 1 « prêt pour le test ») : une ligne par technique compte comme ligne exigeante */
+  ok(R3.filter(r=>r.lv===3||/#/.test(r.cid)).length>=2,"niveau 3 (ou techniques) avant les doublons de base : "+R3.map(r=>r.cid+"@"+r.lv).join(",")); }
 // parcours mixte : QCM et réponses tapées
 state.prep={ids:["reduire","distrib","pctvar"],date:addDays(day(),3)};state.autotest=null;screenQcm();
 [...document.querySelectorAll(".at-seg")].forEach(g=>g.querySelector('button[data-v="1"]').click());document.getElementById("atgo").click();
