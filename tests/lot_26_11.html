@@ -170,7 +170,7 @@ sec("UI", () => {
   let done = null; renderProblem(P, { eyebrow: "t", onDone: (r) => { done = r; return 0; }, onNext() {} });
   const p0 = document.getElementById("p0"), key = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
   p0.value = "1"; key(p0); if (document.activeElement !== document.getElementById("p1")) fail("problème : Entrée n'amène pas la partie b)");
-  const kp = document.getElementById("kp"); if (!kp || kp.previousElementSibling !== document.getElementById("p1").closest(".part")) fail("problème : clavier pas sous la partie b)");
+  const kp = document.getElementById("kp"), kpPrev = kp && kp.previousElementSibling && kp.previousElementSibling.classList.contains("kp-mode") ? kp.previousElementSibling.previousElementSibling : kp && kp.previousElementSibling; /* 01.12 : le libellé de saisie (kp-mode) suit le pavé */ if (!kp || kpPrev !== document.getElementById("p1").closest(".part")) fail("problème : clavier pas sous la partie b)");
   if (!app.querySelector('.next-part[data-i="0"]')) fail("problème : bouton « partie suivante ↓ » absent");
   document.getElementById("p1").value = "2"; document.getElementById("p2").value = "3"; key(document.getElementById("p2"));
   if (!(document.getElementById("fb").textContent || "").trim()) fail("problème : Entrée sur la dernière partie ne valide pas");

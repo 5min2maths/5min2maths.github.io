@@ -148,6 +148,7 @@ function empreinte(profil, pas) {
       if (!c || !Array.isArray(c.ids) || !c.ids.some((x) => S.has(x))) continue;
       if ((c.track === "mp" && tr !== "mp") || (c.track === "col" && tr === "mp")) continue;
       if (c.grades && !(profil.system === "CH" && profil.track !== "mp" && c.grades.includes(profil.grade))) continue;
+      if (c.min && profil.system === "CH" && profil.grade < c.min) continue;
       const h = [J([c.ids, c.label, c.minutes, c.minA])];
       for (const part of ["ex", "raison"]) for (const [j, f] of Object.entries(c[part] || {})) for (const sd of [1, 2]) {
         try { Rv.seed(sd); h.push(part + j + ":" + H(J(f()))); } catch (e) { h.push(part + j + ":E:" + e.message); } }

@@ -309,6 +309,7 @@ function richChapter(ids, profile) {
     /* 28.11 (nickel 10e, ch. 7) : banque réservée à certaines classes du CO (c.grades, ex. RICH.litt10) : écartée pour un autre
        profil, préférée (+0,5) pour sa classe ; sans profil (tests), elle concourt normalement. Avant, une 10e qui révisait le
        calcul littéral recevait RICH.litt11 (double distributivité, identités, factorisation : 11e). */
+    if (c.min && profile && profile.system === "CH" && profile.grade < c.min) continue; /* 01.12 : banques du Collège (12s) jamais au CO */
     const gOk = c.grades && profile ? profile.system === "CH" && profile.track !== "mp" && c.grades.includes(profile.grade) : null;
     if (gOk === false) continue;
     const m = ids.filter((id) => c.ids.includes(id)).length + (c.track && c.track === tr ? 0.5 : 0) + (gOk ? 0.5 : 0);

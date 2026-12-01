@@ -194,4 +194,7 @@
   RICH.no1c = { ids: ["arith", "fracops", "pct", "puiss", "rac", "racenc", "racprop", "ratden", "fracper", "rel", "sci", "scicalc"], label: "Nombres", ex: EXN, raison: RAISONN, minutes: 45 };
   RICH.ens1c = { ids: ["ensembles"], label: "Ensembles", ex: EXE, raison: RAISONE, minutes: 45 };
   RICH.arg1c = { ids: ["tradalg", "contrex", "demoalg", "implication"], label: "Argumenter", ex: EXR, raison: RAISONR, minutes: 45 };
+  /* 01.12 : banques du Collège (paquet « 12s », jamais chargé en 9e–11e) : réservées à partir de la 1re en Suisse (min, richChapter) ;
+     avant, les sources les proposaient à un élève du CO (empreinte de tools/poids.py ordre : no1c en 9e, fct1c en 10e). */
+  for (const k of ["no1c", "fct1c", "geo1c", "trig1c", "deg2c", "ens1c", "arg1c"]) RICH[k].min = 12;
 })();
