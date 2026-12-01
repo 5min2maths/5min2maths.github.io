@@ -78,7 +78,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   relancé ensuite : 11e ch. 3 (3D), cercletan-1, 10e ch. 1, correctifs des échecs de la suite (reduire-4, qcm, exemples30) :
   FUSIONNÉ (d80ca29). Puis 10e ch. 2 à 6 (4a99f1f, FUSIONNÉ ; 10e +25 Ko gzip). Suite complète sur master à 11 h 51 :
   112 pages, AUCUN ÉCHEC. Puis 10e ch. 7–9 (11b7c88, 91406c0, FUSIONNÉS) : suite complète à 12 h 51 : 112 pages, AUCUN ÉCHEC.
-  9e (1405) et 4e FR (2167) pile au plafond. Reste pour /contenu : 10e ch. 10–14 ; corrige_valeur ne voit
+  9e (1405) et 4e FR (2167) pile au plafond. Puis 10e ch. 10–14 (87b62e5, FUSIONNÉ ; rattachements des compétences de 10e
+  écrits par tools/ref_co.py dans riche_10.js, bloc /*@@REF10@@*/, pour ne pas alourdir la 9e) : TOUTE LA 10e « prête pour le test ».
+  Suite complète à 13 h 46 : 1 échec (« antécédent » chez les romands, tabval-2) corrigé (73cdbc5). Reste pour /contenu : la 9e ; corrige_valeur ne voit
   pas les formes réservées à une classe (construit sans profil) → /entretien.
 - **Empreinte des sujets RICH** dans `tools/poids.py ordre` (5d0b29a) : elle a trouvé une vraie différence sources ≠ version
   publiée (banques du Collège no1c / fct1c proposées à un élève de 9e–10e dans les sources, jamais chargées en ligne) :
