@@ -201,7 +201,7 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
-## Fait le 01.12 d (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch7-9_01-12.md`
+## Fait le 01.12 d (/contenu, branche `agent/contenu`, NON FUSIONNÉ, 11b7c88) — rapport `archive/contenu_10e_ch7-9_01-12.md`
 
 - **10e chapitres 7 à 9 « prêts pour le test »** (Calcul littéral, Pythagore, Équations ; 12 notions : valnum, litelab, reduire,
   distrib, monomes, litconv, pyth, pythfig, eq1, eqfrac, eqverif, probeq) : niveaux de 10e = difficulté (VARX f.co = [10], fin de

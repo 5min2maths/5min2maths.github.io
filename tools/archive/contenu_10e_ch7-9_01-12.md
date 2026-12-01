@@ -19,7 +19,7 @@ réciproque de Pythagore, pas de a√b.
 ## Commits
 | commit | contenu |
 |---|---|
-| (voir `git log agent/contenu`) | 10e ch. 7 à 9 (`src/riche_10.js`, `src/engine.js` HORS_CO monomes, `src/figures.js` FIG.notchRect, `src/variantes.js` « + 0 » de paren3, référentiel, tests, registre de niveau, ETAT) |
+| 11b7c88 | 10e ch. 7 à 9 (`src/riche_10.js`, `src/engine.js` HORS_CO monomes, `src/figures.js` FIG.notchRect, `src/variantes.js` « + 0 » de paren3, référentiel, tests, registre de niveau, ETAT) |
 
 ## Par chapitre (formes NOUVELLES en gras ; toutes réservées à la 10e)
 
