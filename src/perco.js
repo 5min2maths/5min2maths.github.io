@@ -419,7 +419,7 @@
   const reco = (k, q, why, why9, ctx, guide, fig) => {
     const aff = R.rand() < 0.5, all = aff ? [["une situation de proportionnalité", "P"], ["une fonction affine (non proportionnelle)", "A"], ["ni l'une ni l'autre", "N"]] : [["une situation de proportionnalité", "P"], ["une situation qui n'est pas de proportionnalité", "X"]];
     const kk = aff ? k : k === "P" ? "P" : "X", w = aff ? why : why9 || why, gi = all.findIndex((o) => o[1] === kk);
-    return QC(q + " Il s'agit de :", all.map((o) => [o[0], "Non. " + w]), w, { ctx, fig, good: gi, fixed: true, co: aff ? CO10 : [9], guide });
+    return QC(q + " Il s'agit de :", all.map((o) => [o[0], "Non. " + w]), w, { ctx, fig, good: gi, fixed: true, co: CO10, guide }); /* 01.12 (enseignant) : plus de « reconnaître une fonction » en 9e (lecture de graphiques seulement ; la proportionnalité se reconnaît en prop / proptab) */
   };
   const table = (xs, ys) => M("\\begin{array}{c|" + xs.map(() => "c").join("|") + "} x & " + xs.map(fT).join(" & ") + " \\\\ \\hline y & " + ys.map(fT).join(" & ") + " \\end{array}");
   const FL = {

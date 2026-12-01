@@ -138,8 +138,8 @@ for (const [id, re, lo, hi] of [["simil", /^hom-/, 0.2, 0.6], ["volcone", /^(rev
   out.push(id + " N" + d + " : formes ajoutées " + Math.round(100 * m / n) + " % (" + [...cx].join(", ") + ")");
 }
 // Référentiel cycle (30.11, avant : PER brut) : compétences rattachées. ensco (ensembles de nombres) : aucune compétence du référentiel.
-/* 01.12 (/contenu, 9e prête pour le test) : 9NO1.01 n'est plus rattachée à numer (numération : contenu de 10e ; retrait de numer en 9e À DÉCIDER par l'enseignant) */
-const LINK = { "11ES1.01": "volcone", "9ES5.01": "isom", "11ES3.01": "simil", "11ES3.02": "simil", "9DO1.01": "fctlec", "10FA4.05": "fctlec", "11FA5.08": "fctlec", "10FA1.01": "litconv", "10FA1.06": "litconv" };
+/* 01.12 : numer gardée en 9e (décision de l'enseignant), rattachée à 9NO1.01 */
+const LINK = { "11ES1.01": "volcone", "9ES5.01": "isom", "11ES3.01": "simil", "11ES3.02": "simil", "9NO1.01": "numer", "9DO1.01": "fctlec", "10FA4.05": "fctlec", "11FA5.08": "fctlec", "10FA1.01": "litconv", "10FA1.06": "litconv" };
 for (const [c, id] of Object.entries(LINK)) if (!(REF_CO.q[c] || []).some((s) => s.split("@")[0] === id)) fail(c + " non rattaché à " + id);
 out.unshift(bad ? bad + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
