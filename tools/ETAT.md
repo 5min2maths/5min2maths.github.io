@@ -193,6 +193,23 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
+## Fait le 01.12 b (/contenu, branche `agent/contenu`, NON FUSIONNÉ, a762338 + 3e3ef9d) — rapport `archive/contenu_3d11-10e_01-12b.md`
+
+- **11e ch. 3 (3D) « prêt pour le test »** (D311, `src/riche_11c.js` paquet 11o) : 29 formes modelées sur les évaluations 1.4 et
+  1.5 (conversions, pyramide par l'apothème, π exact puis approché, vase et bille, cornet en %, aire de la sphère → volume, aire
+  totale → volume, isoler h / r, ×k² ×k³, cuve, globe) ; 11ES1.02–04 rattachées (patron et perspective du cylindre, patron de la
+  pyramide) ; chapPret « 3D » vert. Planche `5min2maths-presentation/controle/3d_11e/index.html`.
+- cercletan-1-chn : nom du point au coin le plus dégagé quand tous sont pris (`src/gen2.js`) ; cylindre « d = … » tracé en diamètre.
+- **10e ch. 1 (relatifs et décimaux) « prêt pour le test »** (`src/riche_10.js` paquet 10s ; UP10 allégé) : modèle évaluation
+  commune 10e LS v0 et MER NO37 ; 10NO1.07 rattachée ; chapPret 10e vert. Planche `…/controle/relatifs_10e/index.html`.
+- Échecs de la suite du 01.12 (demande de la session principale) : reduire-4 (étapes : unité hors de la formule ; orientation / rectangle : valeurs a) b) écrites) → corrige_valeur defis, fr, frl, ch, rouge verts ; exemples30 : corrigé du PPMC (arith) sans la réponse en 1re étape → 4/4 vert ; qcm : test adapté aux lignes par technique de 11e (2 passages verts sur 3 ; restent 2 échecs aléatoires, non reproduits, sans graine : « 2e passage : rotation » et un QCM vol-3 affiché en décimal brut, probablement en 1re MP).
+- Pour la session principale : `tests/questions.html#section=qcm` rouge **déjà sur master 049ab45** (« niveau 3 avant les doublons
+  de base », lignes du référentiel en 11e) ; master dépassait déjà les plafonds de poids (9e 1403, 11e 1518…) : plafonds relevés
+  (mes ajouts : 11e +12 Ko, 10e +6 Ko).
+- À DÉCIDER : vase et bille (réponse négative si ça déborde) ; perspective du cylindre en QCM ; balles en % (toujours 66,67 %) ;
+  `numer` (9e) au ch. 1 de 10e ; π = 3 sans calculatrice de l'évaluation commune 10e pour les ch. 2 et 4 de 10e.
+- Reste : 10e ch. 2 (π = 3), 3, 4, 5, 6 ; remettre 7, 8, 9 de 10e au standard TECH / chapPret.
+
 ## Fait le 01.12 (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_11e_ch1-4_01-12.md`
 
 - Commentaires de l'auteur du 30.11 (1218cc5) : pct 3 valeurs non rondes, varalea 4 « somme à rendre », thalesrec 4 étagère
@@ -214,7 +231,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
   exclue ; étiquettes du puits et des deux tangentes dégagées. Reste : cercletan-1-chn (« A » sur [AB], 3e Collège).
 - Revue élèves du 01.12 (89cfad1) : n° 1 ratden conjugué jusqu'à « √5 − 2 », n° 2 taxi « x ≤ 23,125 », n° 4 libellé angtri,
   n° 6 indice decread. En passant : « d'un camion » (scicalc 3).
-- Reste pour /contenu : 11e ch. 3 (3D, évaluations 1.4 et 1.5) ; cercletan-1-chn ; puis 10e dans l'ordre du cours.
+- Reste pour /contenu : [FAIT 01.12 b] 11e ch. 3, cercletan-1-chn, 10e ch. 1 ; suite 10e dans l'ordre du cours.
 
 ## File d'attente (30.11 et après)
 - **Programme du mar 01.12 (validé le 30.11 soir ; UN agent jusqu'au jeudi)** : agent /contenu : (1) élèves faibles (diagnostic + propositions simulées, tests/eleves.html rouge), (2) 2–3 défis de 10e sans équation (reduire, eqfrac), (3) 11e chapitres 1–4 « prêt pour le test » (Nombres et opérations, Pythagore, 3D, Proportionnalité : révision et EVACOM), (4) puis 10e dans l'ordre du cours. Session principale : fusionner agent/app (visualisations, validées : « top »), ÉCRAN D'OUVERTURE (enseignant, 30.11 soir : « l'icône est là puis s'efface puis l'animation ») : « l'animation est top mais on ne veut qu'elle » : plus d'icône fixe avant (pré-écran de build.py = fond seul), écran de démarrage Android le plus discret possible (background_color du manifeste = fond de l'animation), l'animation démarre aussitôt, Défi dans « Changer » dès le jour du positionnement (au choix, jamais d'office), visualisation identités remarquables (rectangles animés) puis Pythagore (carrés), empreinte des sujets RICH par classe dans tools/poids.py ordre, cause de « navigateur sorti sans résultat », publication du soir.

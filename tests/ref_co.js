@@ -283,8 +283,8 @@
        (a) compétences rattachées à des notions du chapitre ; (b) une question de 11e par compétence au test complet, de ses
        formes ; (c) chaque niveau de chaque notion mélange au moins 3 techniques (TECH) et 4 formes ; (d) toute forme servie a
        sa technique, toute forme de TECH est servie. */
-    const chapPret = (nom, theme, codes, ids) => {
-      fresh(P(11)); const q = REF_CO.q;
+    const chapPret = (nom, theme, codes, ids, g) => { /* 01.12 b : g = classe (11 par défaut ; 10 pour la 10e) */
+      fresh(P(g || 11)); const q = REF_CO.q;
       const ch = Engine.catalog(state.profile).filter((c) => c.current && c.theme === theme).map((c) => c.id);
       ok(ids.every((id) => ch.includes(id)), nom + " 11e : notions du chapitre (" + ch.join(" ") + ")");
       for (const code of codes) ok((q[code] || []).some((x) => ch.includes(x.split("@")[0])), nom + " 11e : " + code + " sans notion au chapitre");
@@ -305,6 +305,14 @@
     chapPret("Nombres et opérations", "CO.11C01", ["11NO1.01", "11NO1.02", "11NO1.03", "11NO1.04", "11NO1.05", "11NO1.06", "11NO1.07", "11NO1.08", "11NO1.09", "11NO1.10"],
       ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]);
     chapPret("Pythagore", "CO.11C02", ["11GM1.01", "11GM1.02", "11GM1.03", "11GM1.04"], ["pyth", "pythfig", "pythrec"]);
+    /* 01.12 b (/contenu, chapitre 3 3D de 11e « prêt pour le test », D311 dans src/riche_11c.js) : 11ES1.02 (développement du
+       cylindre), 11ES1.03 (perspective du cylindre) et 11ES1.04 (patron de la pyramide) rattachées. */
+    /* 01.12 b (/contenu, 10e ch. 1 « Nombres relatifs et révision des décimaux » prêt pour le test, src/riche_10.js) : 10NO1.07
+       (problèmes avec des relatifs) rattachée. */
+    chapPret("10e Relatifs et décimaux", "CO.10C01", ["10NO1.01", "10NO1.02", "10NO1.03", "10NO1.04", "10NO1.05", "10NO1.06", "10NO1.07"],
+      ["rel", "reladd", "prio", "decadd", "decmul", "decdiv", "ordgr"], 10);
+    chapPret("3D", "CO.11C03", ["11GM2.01", "11GM2.02", "11GM2.03", "11GM2.04", "11GM2.05", "11GM2.06", "11GM2.07", "11ES1.01", "11ES1.02", "11ES1.03", "11ES1.04", "11ES1.05"],
+      ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]);
     chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);
     /* 30.11 (/contenu, « 9. Systèmes de 11e prêt pour le test ») : (a) 11FA4.01 à 11FA4.04 rattachées aux notions du chapitre 9,
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes ; (c) chaque niveau de sys2 et

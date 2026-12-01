@@ -2438,7 +2438,7 @@ const DEFIS = (() => {
       return CXP("rectangle", P("Un rectangle a des côtés de " + M(cf(a1) + "x + " + b1) + " et " + M(a2 + "x - " + b2) + " (en cm).",
         [["a) Coefficient de " + M("x") + " dans le périmètre réduit", A], ["b) Terme constant du périmètre réduit", B], ["c) Valeur de " + M("x") + " pour un périmètre de " + M(Pp) + " cm", xp], ["d) Valeur de " + M("x") + " pour laquelle ce rectangle est un carré", xi]],
         ["Périmètre = 2 · (longueur + largeur) : réduis la parenthèse, puis distribue le 2.", "d) Un carré : les deux côtés sont égaux. Résous " + cf(a1) + "x + " + b1 + " = " + a2 + "x − " + b2 + "."],
-        "a) et b) " + M("P = 2(" + (a1 + a2) + "x " + (b1 - b2 < 0 ? "- " + (b2 - b1) : "+ " + (b1 - b2)) + ") = " + poly([A, B])) + ". c) " + M(poly([A, B]) + " = " + Pp + " \\iff " + A + "x = " + (Pp - B) + " \\iff x = " + xp) + ". d) " + M(cf(a1) + "x + " + b1 + " = " + a2 + "x - " + b2 + " \\iff " + (b1 + b2) + " = " + cfD(a2 - a1) + "x \\iff x = " + xi) + "."));
+        "a) et b) " + M("P = 2(" + (a1 + a2) + "x " + (b1 - b2 < 0 ? "- " + (b2 - b1) : "+ " + (b1 - b2)) + ") = " + poly([A, B])) + " ; coefficient de " + M("x") + " : " + M(A) + ", terme constant : " + M(B) + ". c) " + M(poly([A, B]) + " = " + Pp + " \\iff " + A + "x = " + (Pp - B) + " \\iff x = " + xp) + ". d) " + M(cf(a1) + "x + " + b1 + " = " + a2 + "x - " + b2 + " \\iff " + (b1 + b2) + " = " + cfD(a2 - a1) + "x \\iff x = " + xi) + "."));
     },
     () => { /* course d'orientation : trois étapes */
       let a1, b1, a2, b2, a3, b3, xi, xp; do { a1 = ri(2, 5); b1 = 10 * ri(1, 9); a2 = ri(2, 6); b2 = 10 * ri(1, 9); a3 = ri(3, 8); b3 = 10 * ri(1, 9); xi = (b1 + b3) / (a3 - a1); xp = 10 * ri(5, 20); } while (a3 <= a1 || !Number.isInteger(xi) || xi < 20 || xi > 200 || b1 + b2 === b3 || a3 * xp - b3 <= 0 || xp === xi);
@@ -2446,7 +2446,7 @@ const DEFIS = (() => {
       return CXP("orientation", P("Une course d'orientation compte trois étapes de " + M(a1 + "x + " + b1) + " m, " + M(a2 + "x + " + b2) + " m et " + M(a3 + "x - " + b3) + " m.",
         [["a) Coefficient de " + M("x") + " dans la longueur totale réduite", A], ["b) Terme constant de la longueur totale réduite", B], ["c) Valeur de " + M("x") + " pour une longueur totale de " + M(nb(Pp)) + " m", xp], ["d) Valeur de " + M("x") + " pour laquelle la première et la troisième étape ont la même longueur", xi]],
         ["Additionne les trois étapes, puis regroupe les termes en x et les nombres (attention au « − " + b3 + " »).", "c) Résous " + A + "x " + (B < 0 ? "− " + -B : "+ " + B) + " = " + nbT(Pp) + "."],
-        "a) et b) " + M(poly([A, B])) + ". c) " + M(poly([A, B]) + " = " + nb(Pp) + " \\iff " + A + "x = " + nb(Pp - B) + " \\iff x = " + xp) + ". d) " + M(a1 + "x + " + b1 + " = " + a3 + "x - " + b3 + " \\iff " + (b1 + b3) + " = " + cfD(a3 - a1) + "x \\iff x = " + xi) + "."));
+        "a) et b) Longueur totale : " + M(poly([A, B])) + " ; coefficient de " + M("x") + " : " + M(A) + ", terme constant : " + M(B) + ". c) " + M(poly([A, B]) + " = " + nb(Pp) + " \\iff " + A + "x = " + nb(Pp - B) + " \\iff x = " + xp) + ". d) " + M(a1 + "x + " + b1 + " = " + a3 + "x - " + b3 + " \\iff " + (b1 + b3) + " = " + cfD(a3 - a1) + "x \\iff x = " + xi) + "."));
     });
   /* ==== 26.11 soir (agent defisch2) : suite de la liste « Restent à 1 ou 2 contextes » (9e–11e). Les gabarits existants
      reçoivent leur ctx ; un contexte de plus par notion (deux pour distrib et litconv), valeurs tirées, corrigé calculé,

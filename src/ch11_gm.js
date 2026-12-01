@@ -587,3 +587,12 @@
     VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
   }
 })();
+/* 01.12 b (/contenu, 3. 3D : espace, grandeurs et mesures de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée
+   à la 11e (f.co = [11], f.only) ; formes dans src/riche_11c.js (D311, paquet 11o). repere3d (src/ch11_rep3d.js) aussi. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof D311 === "function" ? D311(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();
