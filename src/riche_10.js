@@ -1749,8 +1749,8 @@
   add("tabval", 1, [old("tabval", 1, ["affine"]), old("tabval", 1, ["carre"]), old("tabval", 1, ["lire-image", "lire-antecedent"]), old("tabval", 1, ["tableau"]), ax2(false)]);
   add("tabval", 2, [old("tabval", 2, ["second-degre"]), old("tabval", 2, ["tableau-lu", "deux-antecedents"]), old("tabval", 2, ["location"]), old("tabval", 2, ["antecedent"]), ax2(true)]);
   add("tabval", 3, [old("tabval", 3, ["produit"]), old("tabval", 3, ["prolonger"]), old("tabval", 3, ["antecedent-hors"]), ax2Ante, ax2(true)]);
-  T10.tabval = [["Calculer des images, compléter un tableau de valeurs", ["affine", "carre", "second-degre", "produit", "ax2", "ax2-neg"]], ["Lire sur un graphique (image, antécédent, prolonger)", ["lire-image", "lire-antecedent", "tableau-lu", "deux-antecedents", "prolonger", "antecedent-hors"]], ["Antécédent par le calcul, régularités, situations", ["antecedent", "location", "tableau", "ax2-ante"]]];
-  C10L.tabval = ["Images, tableau de ax², lecture graphique", "2e degré, antécédent, location, deux solutions", "Produit, prolonger une droite, ax² = k"];
+  T10.tabval = [["Calculer des images, compléter un tableau de valeurs", ["affine", "carre", "second-degre", "produit", "ax2", "ax2-neg"]], ["Lire sur un graphique (image, préimage, prolonger)", ["lire-image", "lire-antecedent", "tableau-lu", "deux-antecedents", "prolonger", "antecedent-hors"]], ["Antécédent par le calcul, régularités, situations", ["antecedent", "location", "tableau", "ax2-ante"]]];
+  C10L.tabval = ["Images, tableau de ax², lecture graphique", "2e degré, préimage, location, deux solutions", "Produit, prolonger une droite, ax² = k"];
   // ---- affine (10FA4.03) ----
   const typeFct = () => { const a = pk([2, 3, -2, -3, 4, -4, 0.5]), b = pk([1, 3, 5, -2, -4, 7]), aT = D(a), bS = b < 0 ? " - " + -b : " + " + b;
     const E = { "constante": M("f(x) = " + b), "linéaire": M("f(x) = " + aT + "x"), "affine (non linéaire)": M("f(x) = " + aT + "x" + bS), "ni affine, ni constante": pk([M("f(x) = x^2" + bS), M("f(x) = " + aT + "x^2"), M("f(x) = \\frac{" + Math.abs(b) + "}{x}")]) };

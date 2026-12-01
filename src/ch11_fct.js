@@ -73,7 +73,7 @@
     2: [
       () => { const a = nz2(-4, 5), b = nz(-8, 8), x = nz2(-6, 7), v = a * x + b;
         return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Quel nombre a pour image " + M(v) + " ? (on cherche sa préimage)" /* 26.11 soir : usage suisse (FR_WORDS → son antécédent) */, x, M(lin(a, b) + " = " + v) + ", " + M(a + "x = " + (v - b)) + ", " + M("x = " + x) + ".",
-          { ctx: "antecedent", guide: [GS("Résous " + M(lin(a, b) + " = " + v) + " : " + M(a + "x") + " = ?", v - b, M(a + "x = " + (v - b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")], traps: [TR(a * v + b, "On cherche le x dont l'image vaut " + v + " (antécédent), pas l'image de " + v + "."), TR((v + b) / a, "Pour isoler ax, on soustrait " + b + ".")] }); },
+          { ctx: "antecedent", guide: [GS("Résous " + M(lin(a, b) + " = " + v) + " : " + M(a + "x") + " = ?", v - b, M(a + "x = " + (v - b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")], traps: [TR(a * v + b, "On cherche le x dont l'image vaut " + v + " (préimage), pas l'image de " + v + "."), TR((v + b) / a, "Pour isoler ax, on soustrait " + b + ".")] }); },
       () => { const a = pk([2, 3, -2]), b = pk([-3, -1, 1, 4]), x = nz(-3, 3), v = a * x * x + b * x;
         return Qv("Soit " + M("f(x) = " + a + "x^2" + (b < 0 ? " - " + (b === -1 ? "" : -b) : " + " + (b === 1 ? "" : b)) + "x") + ". Calcule " + M("f(" + x + ")") + ".", v, M("f(" + x + ") = " + a + " \\cdot " + pr(x) + "^2 " + (b < 0 ? "-" : "+") + " " + Math.abs(b) + " \\cdot " + pr(x) + " = " + a * x * x + (b * x < 0 ? " - " + -b * x : " + " + b * x) + " = " + v) + ".",
           { ctx: "second-degre", guide: [GS(M(a + " \\cdot " + pr(x) + "^2") + " = ?", a * x * x, M(a * x * x) + "."), GS(M(b + " \\cdot " + pr(x)) + " = ?", b * x, M(b * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(v) + ".")], traps: [TR((a * x) ** 2 + b * x, "Le carré porte sur x seulement : a · x², pas (a · x)²."), TR(-a * x * x + b * x, "x² est positif.")] }); },
@@ -220,7 +220,7 @@
   }
   Object.assign(HINTS_EXTRA, {
     repere: "Un point s'écrit (abscisse ; ordonnée) : l'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical. Milieu : moyenne des coordonnées.",
-    tabval: "Pour compléter un tableau, remplace x par la valeur de la colonne et calcule. Pour un antécédent, cherche la colonne où f(x) vaut le nombre donné.",
+    tabval: "Pour compléter un tableau, remplace x par la valeur de la colonne et calcule. Pour une préimage, cherche la colonne où f(x) vaut le nombre donné.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     repere: ["Lire des coordonnées, distance aux axes, symétries", "Sommet d'un rectangle, milieu, longueur", "Aires, point sur une droite"],
