@@ -363,10 +363,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "à valider",
-    "remarque": "UP10 → 2 ; PGDC/PPMC « CT » au plan, MER 10e NO14–NO21"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -423,10 +422,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -439,10 +438,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -470,9 +469,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -486,9 +485,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -516,9 +515,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -546,9 +545,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -576,9 +575,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -638,10 +637,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
-    "remarque": "périodiques → fraction (LS)"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2247,10 +2245,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
-    "remarque": "UP10 → 2"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2278,10 +2275,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
-    "remarque": "UP10 → 2"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2301,10 +2297,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2318,9 +2314,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2333,10 +2329,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C04 · 3D (ES et GM)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2377,10 +2373,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C05 · Unités (temps et vitesses, sensibilisation)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 5 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C05 · Unités",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2699,10 +2695,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "à valider",
-    "remarque": "UP10 → 2 ; « CT » au plan, MER 10e"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2717,10 +2712,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
-    "remarque": "UP10 → 2"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2895,11 +2889,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C04 · 3D (prismes, cylindre, pyramide, unités de volume)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
-    "remarque": "m³ ↔ L"
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2912,11 +2905,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C05 · Unités (temps, vitesses)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 5 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
-    "remarque": "sensibilisation"
+    "plan": "10C05 · Unités",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2977,10 +2969,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C02 · Aires et périmètres",
-    "etalon": "tools/niveau_910.md § 2, chapitre 2 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "corrigé",
-    "remarque": "UP10 → 2 ; formes avec demi-disque, quart de disque, stade (q.co 10e)"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -3018,11 +3009,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C04 · 3D (prismes, cylindre, pyramide, unités de volume)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "corrigé",
-    "remarque": "UP10 → 2 ; pyramide aux niveaux 2–3"
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -3045,10 +3035,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "corrigé",
-    "remarque": "UP10 → 2 ; fractions négatives (comparer, ranger, encadrer, compter)"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -3063,10 +3052,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
-    "remarque": "UP10 → 2"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -3159,30 +3147,30 @@
  "disque": {
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "grandmanq": {
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "airelat": {
   "classe": "10e",
-  "plan": "10C04 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C04 · 3D : espace, grandeurs et mesures",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "voldecomp": {
   "classe": "10e",
-  "plan": "10C04 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C04 · 3D : espace, grandeurs et mesures",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "eqverif": {
   "classe": "10e",
@@ -3230,9 +3218,9 @@
  "ensco": {
   "classe": "10e",
   "plan": "10C06 · Puissances et racines",
-  "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e) ; § 3 (28.11)",
-  "audit": "28.11.2026",
-  "verdict": "au niveau",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)",
   "remarque": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ"
  },
  "litconv": {

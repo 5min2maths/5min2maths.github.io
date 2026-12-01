@@ -199,6 +199,21 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
+## Fait le 01.12 c (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch2-6_01-12.md`
+
+- **10e chapitres 2 à 6 « prêts pour le test »** (Aires et périmètres, Écriture fractionnaire, 3D, Unités, Puissances et racines ;
+  28 notions) : niveaux de 10e = difficulté (VARX f.co = [10], fin de `src/riche_10.js`, paquet 10s), ≥ 3 techniques et ≥ 4 formes
+  par niveau, TECH / COMPS de 10e ; ≈ 60 formes nouvelles modelées sur l'évaluation commune 10e LS v0 (π = 3, sans calculatrice :
+  quart de disque, secteur, prisme à base triangle rectangle, cylindre et litres, vidange, réservoir, fractions Q3, puissances Q5–Q6,
+  ranger des racines Q7) et le TS « Fractions » 10LS d'un collègue ; formes de primaire retirées (fractions de même dénominateur,
+  faces d'un pavé). UP10 réduit à numer et prop ; HORS_CO 10e « racenc 2 » et « puiss 3 » épargnent les niveaux de 10e.
+  Référentiel : 10GM1, 10NO2, 10ES1.01, 10GM2, 10GM3, 10NO3 par notions entières + formes ; chapPret 10e ch. 2–6 verts.
+  Figure `FIG.quarterSquare` (carré moins quart de disque). Planches : `5min2maths-presentation/controle/{aires,fractions,3d,unites,puissances}_10e/index.html`.
+- À DÉCIDER : π = 3 mélangé avec π exact / centième ou π = 3 seul en 10e ; puiss niv. 3 et racenc niv. 2 de retour en 10e (contenu
+  nouveau, sans a√b ni exposant négatif de fraction) ; périodiques mixtes au niveau 3 ; prisme Q12.2 avec hypoténuse à calculer (après
+  Pythagore) ; ensco sans compétence du référentiel.
+- Reste : 10e ch. 7 (calcul littéral), 8 (Pythagore), 9 (équations) au standard TECH / chapPret, puis ch. 10–14.
+
 ## Fait le 01.12 b (/contenu, branche `agent/contenu`, NON FUSIONNÉ, a762338 + 3e3ef9d) — rapport `archive/contenu_3d11-10e_01-12b.md`
 
 - **11e ch. 3 (3D) « prêt pour le test »** (D311, `src/riche_11c.js` paquet 11o) : 29 formes modelées sur les évaluations 1.4 et
@@ -237,7 +252,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
   exclue ; étiquettes du puits et des deux tangentes dégagées. Reste : cercletan-1-chn (« A » sur [AB], 3e Collège).
 - Revue élèves du 01.12 (89cfad1) : n° 1 ratden conjugué jusqu'à « √5 − 2 », n° 2 taxi « x ≤ 23,125 », n° 4 libellé angtri,
   n° 6 indice decread. En passant : « d'un camion » (scicalc 3).
-- Reste pour /contenu : [FAIT 01.12 b] 11e ch. 3, cercletan-1-chn, 10e ch. 1 ; suite 10e dans l'ordre du cours.
+- Reste pour /contenu : [FAIT 01.12 b] 11e ch. 3, cercletan-1-chn, 10e ch. 1 ; [FAIT 01.12 c] 10e ch. 2 à 6 ; suite : 10e ch. 7–9.
 
 ## File d'attente (30.11 et après)
 - **Programme du mar 01.12 (validé le 30.11 soir ; UN agent jusqu'au jeudi)** : agent /contenu : (1) élèves faibles (diagnostic + propositions simulées, tests/eleves.html rouge), (2) 2–3 défis de 10e sans équation (reduire, eqfrac), (3) 11e chapitres 1–4 « prêt pour le test » (Nombres et opérations, Pythagore, 3D, Proportionnalité : révision et EVACOM), (4) puis 10e dans l'ordre du cours. Session principale : fusionner agent/app (visualisations, validées : « top »), ÉCRAN D'OUVERTURE (enseignant, 30.11 soir : « l'icône est là puis s'efface puis l'animation ») : « l'animation est top mais on ne veut qu'elle » : plus d'icône fixe avant (pré-écran de build.py = fond seul), écran de démarrage Android le plus discret possible (background_color du manifeste = fond de l'animation), l'animation démarre aussitôt, Défi dans « Changer » dès le jour du positionnement (au choix, jamais d'office), visualisation identités remarquables (rectangles animés) puis Pythagore (carrés), empreinte des sujets RICH par classe dans tools/poids.py ordre, cause de « navigateur sorti sans résultat », publication du soir.

@@ -311,6 +311,13 @@
        (problèmes avec des relatifs) rattachée. */
     chapPret("10e Relatifs et décimaux", "CO.10C01", ["10NO1.01", "10NO1.02", "10NO1.03", "10NO1.04", "10NO1.05", "10NO1.06", "10NO1.07"],
       ["rel", "reladd", "prio", "decadd", "decmul", "decdiv", "ordgr"], 10);
+    /* 01.12 c (/contenu, 10e ch. 2 à 6 « prêts pour le test », src/riche_10.js) */
+    chapPret("10e Aires et périmètres", "CO.10C02", ["10GM1.01", "10GM1.02", "10GM1.03", "10GM1.04", "10GM1.05", "10GM1.06"], ["disque", "aire3", "grandmanq"], 10);
+    chapPret("10e Écriture fractionnaire", "CO.10C03", ["10NO2.01", "10NO2.02", "10NO2.03", "10NO2.04", "10NO2.05", "10NO2.06", "10NO2.07", "10NO2.08", "10NO2.09", "10NO2.10", "10NO2.11", "10NO2.12"],
+      ["premiers", "arith", "fracrep", "fracsimp", "fracconv", "fracper", "fractout", "pct", "fracadd", "fracmul", "fracops"], 10);
+    chapPret("10e 3D", "CO.10C04", ["10ES1.01", "10GM2.01", "10GM2.02", "10GM2.03", "10GM2.04", "10GM2.05", "10GM2.06", "10GM2.07"], ["vol", "uvol", "solides", "airelat", "voldecomp"], 10);
+    chapPret("10e Unités", "CO.10C05", ["10GM3.01", "10GM3.02", "10GM3.03"], ["utemps", "vitesse"], 10);
+    chapPret("10e Puissances et racines", "CO.10C06", ["10NO3.01", "10NO3.02", "10NO3.03", "10NO3.04", "10NO3.05", "10NO3.06", "10NO3.07", "10NO3.08"], ["carres", "rac", "racenc", "sci", "puiss", "scicalc", "ensco"], 10);
     chapPret("3D", "CO.11C03", ["11GM2.01", "11GM2.02", "11GM2.03", "11GM2.04", "11GM2.05", "11GM2.06", "11GM2.07", "11ES1.01", "11ES1.02", "11ES1.03", "11ES1.04", "11ES1.05"],
       ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]);
     chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);

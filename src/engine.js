@@ -171,8 +171,9 @@ const HORS_CO = {
     pyth: ["repere", "carrecercle", "isorect"],
     eqfrac: ["robinets", "peintres", "imprimantes"],
     reduire: ["fractions-binomes", (q) => DEF_EQ10(q)],
-    racenc: [(q) => q.d === 2],
-    puiss: [(q) => q.d === 3],
+    /* 01.12 c : sauf les niveaux de 10e (src/riche_10.js, q.co = [10]), sans a√b ni exposants négatifs de fractions */
+    racenc: [(q) => q.d === 2 && !(q.co && q.co.includes(10))],
+    puiss: [(q) => q.d === 3 && !(q.co && q.co.includes(10))],
     monomes: [(q) => q.d === 3],
   },
 };
@@ -978,8 +979,8 @@ const Engine = {
        « 18,70 + rendu sur 20 CHF », « (−9) + (−4) », « sommets d'un pavé », « 4 cahiers coûtent 32 CHF ») : en 10e,
        niveau minimal UP10[id] (le code de la question reste reproductible : …-2-…). La 9e et la 11e ne changent pas. */
     /* 01.12 b (10e ch. 1 « prêt pour le test », src/riche_10.js) : prio, decmul, decdiv, ordgr, decadd, reladd retirés (niveaux de 10e). */
-    const UP10 = { arith: 2, premiers: 2, fracadd: 2, fracsimp: 2, fracrep: 2, fracconv: 2, fractout: 2,
-      aire3: 2, solides: 2, numer: 2, prop: 3 };
+    /* 01.12 c (10e ch. 2 à 6 « prêts pour le test », src/riche_10.js) : arith, premiers, fracadd, fracsimp, fracrep, fracconv, fractout, aire3, solides retirés (niveaux de 10e). */
+    const UP10 = { numer: 2, prop: 3 };
     if (level < 4 && UP10[id] && level < UP10[id] && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10) level = UP10[id];
     // Notions de révision trop faciles au niveau 2 pour les grandes classes (21.11, « relève le niveau 2 pour la 11e ») :
     // dès la classe indiquée, le niveau 2 tire les formes du niveau 3 (le code de la question reste reproductible : …-3-…).

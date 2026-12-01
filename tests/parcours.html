@@ -507,8 +507,12 @@ try {
   ok(!cur.has("dec10") && !cur.has("proptab") && cur.has("litconv") && cur.has("prop") && cur.has("fracrep"), "catalogue 10e : dec10 et proptab plus « de l'année », litconv, prop, fracrep oui");
   /* UP10 */
   /* 01.12 b (/contenu, 10e chapitre 1 prêt pour le test) : decadd, reladd, prio ont leurs propres niveaux en 10e (VARX, riche_10.js) : plus de remontée UP10 */
-  const up = [["prop", 3], ["fracadd", 2], ["solides", 2], ["aire3", 2]].filter(([id, m]) => { const q = Engine.make(S10, id, 1); return !new RegExp("^" + id + "-" + m + "-").test(q.code) || q.d !== 1; });
-  ok(!up.length, "UP10 : en 10e, niveau 1 de prop → 3 ; fracadd, solides, aire3 → 2 (niveau affiché 1) " + up.map((x) => x[0]).join(" "));
+  /* 01.12 c (/contenu, 10e ch. 2 à 6 prêts pour le test) : fracadd, solides, aire3 (et arith, premiers, fracsimp, fracrep, fracconv,
+     fractout) ont leurs niveaux de 10e (riche_10.js) : niveau 1 = automatismes de 10e (forme réservée q.co = [10]), plus de remontée. */
+  const up = [["prop", 3]].filter(([id, m]) => { const q = Engine.make(S10, id, 1); return !new RegExp("^" + id + "-" + m + "-").test(q.code) || q.d !== 1; });
+  ok(!up.length, "UP10 : en 10e, niveau 1 de prop → 3 (niveau affiché 1) " + up.map((x) => x[0]).join(" "));
+  const own = ["fracadd", "solides", "aire3", "fracrep", "fracsimp"].filter((id) => { const q = Engine.make(S10, id, 1); return !/-1-/.test(q.code) || !(q.co || []).includes(10); });
+  ok(!own.length, "10e : niveau 1 propre à la 10e (fracadd, solides, aire3, fracrep, fracsimp) " + own.join(" "));
   ok(/^decadd-1-/.test(Engine.make(S9, "decadd", 1).code) && /^prio-1-/.test(Engine.make(S9, "prio", 1).code), "UP10 : la 9e ne change pas");
   /* HORS_CO[10] */
   const l10 = cnt(S10, "litconv", 3), l11 = cnt(S11, "litconv", 3, 80), v10 = cnt(S10, "valnum", 1);
@@ -563,8 +567,9 @@ try {
     const A = Object.assign({}, cnt(S10, "affine", 1), cnt(S10, "affine", 2), cnt(S10, "affine", 3)), A11 = cnt(S11, "affine", 3, 80);
     ok(!A.pente && !A.expression && !A.parallele, "affine 10e : ni pente par deux points, ni expression par deux points, ni parallèle " + JSON.stringify(A));
     const R2 = cnt(S10, "racenc", 2, 40), U3 = cnt(S10, "puiss", 3, 40), M3 = cnt(S10, "monomes", 3, 40);
-    ok(!R2["comparer-coef"] && !R2.ranger && !R2.dixieme, "racenc 2 plus servi en 10e " + JSON.stringify(R2));
-    ok(!U3.decomp && !U3.sommeneg && !U3.fracneg && !U3.mix, "puiss 3 plus servi en 10e " + JSON.stringify(U3));
+    /* 01.12 c : racenc 2 de 10e refait sans a√b (dixième, ranger, ranger sans calculatrice de l'évaluation commune, compter) */
+    ok(!R2["comparer-coef"] && Object.keys(R2).length >= 4, "racenc 2 en 10e : pas de a√b " + JSON.stringify(R2));
+    ok(!U3.decomp && !U3.sommeneg && !U3.fracneg && !U3.mix, "puiss 3 de 10e : ni exposant négatif de fraction ni somme de puissances négatives (01.12 c : niveau 3 de 10e refait) " + JSON.stringify(U3));
     ok(!M3.quotient && !M3.racine && !M3.manquant, "monomes 3 plus servi en 10e " + JSON.stringify(M3));
     ok(cur.has("arith") && cur.has("premiers"), "10e : arith et premiers gardés");
     let vm = 0; for (let k = 0; k < 60; k++) if (/aller de|aller-retour|, puis [^.]*km\/h/.test(txt(Engine.make(S10, "vitesse", 3)))) vm++;
