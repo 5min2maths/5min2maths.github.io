@@ -1750,7 +1750,7 @@ VA("domaine", 2,
   const LIN = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b > 0 ? " + " + b : b < 0 ? " - " + -b : "");
   const LX = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a + "*") + "x" + (b > 0 ? "+" + b : b < 0 ? String(b) : "");
   const nT = (v) => { const [i, f] = String(r6(v)).split("."); return (i.replace("-", "").length >= 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") : i) + (f ? "{,}" + f : ""); }, gcdV = gcd;
-  PX("reduire", [10], () => { let a, b, c, d, e, x0; do { a = R.int(2, 5); b = R.int(1, 9); c = R.int(1, 9); d = R.int(2, 9); e = R.pick([-1, -2, -3]); x0 = R.pick([-3, -2, 4, 5, 6]); } while (a + e === 0 || 2 * a + 1 + e === 0 || 2 * b + d === 0 || b === d);
+  PX("reduire", [10], () => { let a, b, c, d, e, x0; do { a = R.int(2, 5); b = R.int(1, 9); c = R.int(1, 9); d = R.int(2, 9); e = R.pick([-1, -2, -3]); x0 = R.pick([-3, -2, 4, 5, 6]); } while (a + e === 0 || 2 * a + 1 + e === 0 || 2 * b + d === 0 || b === d || (2 * a + 1 + e) * x0 + 2 * b + d === 0);
     /* briques du bas : x, (a x + b), (e x + d) ; milieu : (a+1) x + b, (a+e) x + b + d ; sommet : (2a+1+e) x + 2b + d */
     const m1 = [a + 1, b], m2 = [a + e, b + d], t = [2 * a + 1 + e, 2 * b + d], tv = t[0] * x0 + t[1];
     return { q: "Pyramide de briques : chaque brique contient la somme des deux briques sur lesquelles elle repose. La rangée du bas contient, de gauche à droite, " + M("x") + ", " + M(LIN(a, b)) + " et " + M(LIN(e, d)) + ".", ctx: "pyramide",
