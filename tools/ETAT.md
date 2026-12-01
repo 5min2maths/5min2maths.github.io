@@ -80,7 +80,10 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   112 pages, AUCUN ÉCHEC. Puis 10e ch. 7–9 (11b7c88, 91406c0, FUSIONNÉS) : suite complète à 12 h 51 : 112 pages, AUCUN ÉCHEC.
   9e (1405) et 4e FR (2167) pile au plafond. Puis 10e ch. 10–14 (87b62e5, FUSIONNÉ ; rattachements des compétences de 10e
   écrits par tools/ref_co.py dans riche_10.js, bloc /*@@REF10@@*/, pour ne pas alourdir la 9e) : TOUTE LA 10e « prête pour le test ».
-  Suite complète à 13 h 46 : 1 échec (« antécédent » chez les romands, tabval-2) corrigé (73cdbc5). Reste pour /contenu : la 9e ; corrige_valeur ne voit
+  Suite complète à 13 h 46 : 1 échec (« antécédent » chez les romands, tabval-2) corrigé (73cdbc5). Puis la 9e, chapitres 1 à 12 (e3d79e0, a7f082a, FUSIONNÉS ; 9e +38 Ko,
+  paquet 9s ; élève simulé en difficulté de 9e un peu moins servi, À DÉCIDER avec les seuils) : suite complète à 14 h 44, 2 échecs
+  corrigés (perco : lien 9NO1.01 → numer retiré exprès ; nom de la classe pilote dans un rapport, retiré avant tout push). Reste
+  pour /contenu : défis de 9e (niveau 4, src/defis_9.js) ; corrige_valeur ne voit
   pas les formes réservées à une classe (construit sans profil) → /entretien.
 - **Empreinte des sujets RICH** dans `tools/poids.py ordre` (5d0b29a) : elle a trouvé une vraie différence sources ≠ version
   publiée (banques du Collège no1c / fct1c proposées à un élève de 9e–10e dans les sources, jamais chargées en ligne) :
