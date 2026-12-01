@@ -305,6 +305,7 @@
     chapPret("Nombres et opérations", "CO.11C01", ["11NO1.01", "11NO1.02", "11NO1.03", "11NO1.04", "11NO1.05", "11NO1.06", "11NO1.07", "11NO1.08", "11NO1.09", "11NO1.10"],
       ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]);
     chapPret("Pythagore", "CO.11C02", ["11GM1.01", "11GM1.02", "11GM1.03", "11GM1.04"], ["pyth", "pythfig", "pythrec"]);
+    chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);
     /* 30.11 (/contenu, « 9. Systèmes de 11e prêt pour le test ») : (a) 11FA4.01 à 11FA4.04 rattachées aux notions du chapitre 9,
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes ; (c) chaque niveau de sys2 et
        sysprob mélange au moins 3 techniques (TECH) et 4 formes ; (d) toute forme servie a sa technique, toute forme de TECH est servie. */

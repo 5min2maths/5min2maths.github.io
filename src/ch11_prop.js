@@ -413,3 +413,12 @@
     gquot: ["Utiliser la masse volumique", "Masse volumique avec conversions", "Utiliser un débit"],
   });
 })();
+/* 01.12 (/contenu, 4. Proportionnalité de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; formes dans src/riche_11c.js (PR11, paquet 11o). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["vitesse", "ucomp", "gquot"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PR11 === "function" ? PR11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();

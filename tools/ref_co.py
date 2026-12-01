@@ -83,7 +83,7 @@ LIENS = {
     "11ES1.01": ["volcone"], "11ES1.05": ["repere3d"],
     "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone"],
     "11GM2.06": ["volcomp"], "11GM2.07": ["volmanq"],
-    "11FA1.01": ["ucomp@12"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot@12"], "11FA1.04": ["gquot@3"], "11FA1.05": ["ucomp@3"],
+    "11FA1.01": ["ucomp"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot"], "11FA1.04": ["gquot"], "11FA1.05": ["gquot@3", "vitesse@3"],  # 01.12 : niveaux de 11e (PR11), formes par compétence (FORMES)
     "11FA2.02": ["valnum"], "11FA2.03": ["litelab"], "11FA2.06": ["reduire@1"], "11FA2.07": ["reduire@23"],
     "11FA2.08": ["parenth"], "11FA2.09": ["distrib@1"], "11FA2.10": ["distrib@23"], "11FA2.11": ["idrem"],
     "11FA2.12": ["factor@1"], "11FA2.13": ["factor@23"], "11FA2.14": ["demoalg"],
@@ -150,6 +150,10 @@ FORMES = {
     # 01.12 : 2. Pythagore de 11e (formes = ctx de PY11, src/riche_11c.js)
     "11GM1.03": {"pythrec": ["somme", "decimaux", "racines", "trouverx", "cadre", "menuisier", "repere", "repere-rect", "repere-rect2", "quel-theoreme"]},
     "11GM1.04": {"pythrec": ["ecart", "compter", "repere-rect", "repere-rect2", "quel-theoreme"]},
+    # 01.12 : 4. Proportionnalité de 11e (formes = ctx de PR11, src/riche_11c.js)
+    "11FA1.03": {"gquot": ["verre", "argent", "plomb", "cuivre", "sable", "neige", "sapin", "pierre", "bois-t", "essence", "huile", "miel", "lait", "cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj", "classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou", "estim-air", "huile-ml", "poutre", "erreur"]},
+    "11FA1.04": {"gquot": ["douche", "cuisine", "jardin", "arrosoir", "fontaine", "bouteille", "cuve", "aquarium", "piscine", "seau-debit"]},
+    "11FA1.05": {"gquot": ["poutre", "seau-debit", "bois-t", "cuve", "aquarium", "piscine"], "vitesse": ["circuit", "lumiere-mars", "voiture-ar", "moto-ar", "velo-ar", "train-2t", "car-2t"]},
     "11NO1.07": {"sci": ["renorm", "comparer", "km6", "dist-km", "km2", "km3", "somme"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
     # 30.11 : 10. Fonctions de 11e (formes = étiquettes ctx du bloc « 10. Fonctions de 11e » de src/riche_11c.js)

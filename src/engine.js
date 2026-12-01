@@ -943,7 +943,7 @@ const Engine = {
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
     const UP11 = ["prio", "rac", "carres", "vol", /* 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
-      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "pctvar"];
+      "valnum", /* 01.12 : vitesse retiré (PR11) */ "litelab", "reduire", "monomes", "distrib", "pctvar"];
     /* 01.12 (1. Nombres et opérations de 11e « prêt pour le test », NO11 dans src/riche_11c.js) : fracadd, fracconv, fracmul,
        fracops, puiss, sci, scicalc retirés d'UP11 (formes de 11e par niveau, niveau 1 = automatisme de 11e). */
     /* 30.11 (Fonctions de 11e « prêt pour le test », src/ch11_fct.js, paquet 11s) : affine, repere, tabval retirés d'UP11 (formes de 11e par niveau). */
