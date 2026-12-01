@@ -55,6 +55,21 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## DÉCIDÉ le 01.12 vers 16 h (l'enseignant : 9e au cas par cas, « pour le reste on suit tes reco »)
+- 9e : numer GARDÉ (rattaché à 9NO1.01) ; isom GARDÉ ; fctlec « reconnaître une fonction » RETIRÉ de la 9e ; diagramme circulaire
+  en lecture seule ; camion au centième de tonne — FAIT (663959a). ensco : inchangé.
+- Publication ce soir : OUI (suite complète puis publier.sh --complet).
+- Jour J de 11e : format de l'évaluation de la classe (95 min, partie 1 sans calculatrice, partie 2 avec), pas le format cantonal ;
+  11e seulement. Sujet blanc : 3 parties de difficulté croissante. Touche « % » au pavé + « 86 % » accepté en probabilités.
+- 10e : π = 3 mélangé avec π exact / au centième ; monomes N3, puiss N3, racenc N2 réduits (évaluation commune) servis en 10e ;
+  périodiques mixtes N3 seulement ; prisme : hypoténuse donnée (3D avant Pythagore) ; pièges non proportionnels N3 de prop,
+  tableau de ax² N3 de tabval, apothème donné, moyenne lue : OUI ; pyramides N3 de pythfig OUI ; x² au N1 de eqverif NON ;
+  poutre sans figure OUI. 3D : vase et bille sans débordement ; perspective du cylindre en QCM OUI ; balles : varier la boîte.
+- 11e : niveau 1 = automatismes de 11e ; périodiques et 10ⁿ au N3 ; trapèze isocèle sans figure ; Terre–Mars en s ; circuit en min : OUI.
+- Faibles : rien régler avant les données réelles (janvier) ; exemples résolus automatiques pour `struggling` seul, 1 par séance au plus.
+- Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
+  d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
+
 ## Fait le 01.12 (session principale, master, NON PUBLIÉ)
 
 - Visualisations (agent/app, validées « top ») fusionnées (a9dd7fc).
