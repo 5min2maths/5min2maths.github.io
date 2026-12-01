@@ -75,7 +75,13 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   un appareil neuf). +6 Ko gzip par classe, plafonds relevés. Planche : `tests/_shots/app/visu_co/planche.png` (À CONTRÔLER).
 - Problèmes : libellé « Calcul accepté / Résultat seul » qui suit la partie active et reste au-dessus du pavé (ff8f2db).
 - Agent /contenu du matin FUSIONNÉ (049ab45) : 11e ch. 1, 2, 4 « prêt pour le test », défis 10e sans équation, robot et revue ;
-  relancé l'après-midi sur 11e ch. 3 (3D), cercletan-1, puis 10e.
+  relancé ensuite : 11e ch. 3 (3D), cercletan-1, 10e ch. 1, correctifs des échecs de la suite (reduire-4, qcm, exemples30) :
+  FUSIONNÉ (d80ca29). Reste pour /contenu : 10e ch. 2 à 6, puis ch. 7–9 de 10e au standard TECH / chapPret.
+- **Empreinte des sujets RICH** dans `tools/poids.py ordre` (5d0b29a) : elle a trouvé une vraie différence sources ≠ version
+  publiée (banques du Collège no1c / fct1c proposées à un élève de 9e–10e dans les sources, jamais chargées en ligne) :
+  banques de riche_1c.js et riche_sys1c.js réservées à partir de la 1re en Suisse (`RICH[k].min = 12`, richChapter ; 6dc2904).
+- Suite complète du 01.12 matin : 7 pages rouges, toutes traitées (zone rouge et défis reduire-4, qcm, exemples30 par /contenu ;
+  lot_26_11 = test du pavé à adapter au libellé ; poids = plafonds ; ordre = banques du Collège).
 - Revue élèves Claude du 01.12 (relancée à la main, PC éteint la nuit) : n° 7 « : » qui disparaissait (divisibilité,
   factorisation) corrigé ; n° 3 (÷ chez les romands) = FAUX SIGNAL, décision du 14.11 « ÷ partout » ; n° 1, 2, 4, 6 et robot
   du 01.12 (Thalès / angles « réponse = 1 », étiquettes coupées) confiés à /contenu ; n° 5 (défi sur notion nouvelle) et
