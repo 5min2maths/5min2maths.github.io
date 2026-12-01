@@ -322,6 +322,12 @@
     chapPret("10e Calcul littéral", "CO.10C07", ["10FA1.01", "10FA1.02", "10FA1.03", "10FA1.04", "10FA1.05", "10FA1.06", "10FA1.07", "10FA1.08", "10FA1.09"], ["valnum", "litelab", "reduire", "distrib", "monomes", "litconv"], 10);
     chapPret("10e Pythagore", "CO.10C08", ["10GM4.01", "10GM4.02", "10GM4.03", "10GM4.04", "10GM4.05"], ["pyth", "pythfig"], 10);
     chapPret("10e Équations", "CO.10C09", ["10FA2.01", "10FA2.02", "10FA2.03", "10FA2.04", "10FA2.05"], ["eq1", "eqfrac", "eqverif", "probeq"], 10);
+    /* 01.12 e (/contenu, 10e ch. 10 à 14 « prêts pour le test », src/riche_10.js) : 10FA4.04, 10ES2.02, 10DO1.02 et 10DO1.04 rattachées */
+    chapPret("10e Proportionnalité", "CO.10C10", ["10FA3.01", "10FA3.02", "10FA3.03", "10FA3.04", "10FA3.05"], ["prop", "echelle", "pctvar", "pente"], 10);
+    chapPret("10e Fonctions", "CO.10C11", ["10FA4.01", "10FA4.02", "10FA4.03", "10FA4.04", "10FA4.05"], ["repere", "tabval", "affine", "fctlec"], 10);
+    chapPret("10e Figures planes", "CO.10C12", ["10ES2.01", "10ES2.02"], ["polyreg"], 10);
+    chapPret("10e Transformations", "CO.10C13", ["10ES3.01", "10ES3.02", "10ES3.03"], ["agrand", "rotation", "isom"], 10);
+    chapPret("10e Diagrammes", "CO.10C14", ["10DO1.01", "10DO1.02", "10DO1.03", "10DO1.04"], ["diagr"], 10);
     chapPret("3D", "CO.11C03", ["11GM2.01", "11GM2.02", "11GM2.03", "11GM2.04", "11GM2.05", "11GM2.06", "11GM2.07", "11ES1.01", "11ES1.02", "11ES1.03", "11ES1.04", "11ES1.05"],
       ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]);
     chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);
@@ -386,7 +392,10 @@
           ok(forms.size >= 3, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Fonctions : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
-      fresh(P(10)); ok(!TECH.tabval && !TECH.affine, "Fonctions 10e : pas de techniques de 11e");
+      /* 01.12 e (/contenu, 10e ch. 11 Fonctions « prêt pour le test ») : la 10e a désormais SES techniques (src/riche_10.js) ;
+         le contrôle vérifie qu'elles ne sont pas celles de 11e (avant : aucune technique en 10e). */
+      const t11 = [TECH.tabval, TECH.affine].map((T) => JSON.stringify(T)); fresh(P(10));
+      ok([TECH.tabval, TECH.affine].every((T, i) => T && JSON.stringify(T) !== t11[i]) && TECH.tabval.some((x) => x[1].includes("ax2")), "Fonctions 10e : techniques de 10e, pas celles de 11e");
     }
     /* 30.11 (/contenu, « 11. Transformations de 11e prêt pour le test ») : (a) 11ES3.01 à 11ES3.04 rattachées à simil (chapitre 11),
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes (11GM3.01 aussi : formes

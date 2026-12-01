@@ -783,9 +783,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -1090,9 +1090,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -2457,9 +2457,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   },
   "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])"
@@ -2480,10 +2480,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C10 · Proportionnalité",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -3085,9 +3085,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C10 · Proportionnalité",
-    "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
     "remarque": "UP10 : niveaux 1–2 → 3"
    }
   }
@@ -3110,10 +3110,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C13 · Transformations (rotations, agrandissements)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 13 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
+    "plan": "10C13 · Transformations du plan",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
     "remarque": "agrandissements LC/LS"
    }
   }
@@ -3135,9 +3135,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C14 · Diagrammes",
-    "etalon": "tools/niveau_910.md § 2, chapitre 14 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "au niveau",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
     "remarque": "angle d'un secteur"
    }
   }
@@ -3179,31 +3179,31 @@
  },
  "echelle": {
   "classe": "10e",
-  "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "corrigé"
+  "plan": "10C10 · Proportionnalité",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "pente": {
   "classe": "10e",
-  "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C10 · Proportionnalité",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "polyreg": {
   "classe": "10e",
-  "plan": "10C12 · Figures planes (polygones réguliers)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 12 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C12 · Figures planes",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "rotation": {
   "classe": "10e",
   "plan": "10C13 · Transformations du plan",
-  "etalon": "tools/niveau_910.md § 2, chapitre 13 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "numer": {
   "classe": "10e",
@@ -3232,9 +3232,9 @@
  "fctlec": {
   "classe": "10e",
   "plan": "10C11 · Fonctions",
-  "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e) ; § 3 (28.11)",
-  "audit": "28.11.2026",
-  "verdict": "au niveau",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
   "remarque": "lecture de graphiques",
   "par_classe": {
    "11e": {
@@ -3249,10 +3249,10 @@
  },
  "isom": {
   "classe": "10e",
-  "plan": "10C13 · Transformations (rotations, agrandissements)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 13 (10e) ; § 3 (28.11)",
-  "audit": "28.11.2026",
-  "verdict": "au niveau",
+  "plan": "10C13 · Transformations du plan",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
   "remarque": "isométries, rotation, compositions"
  }
 }

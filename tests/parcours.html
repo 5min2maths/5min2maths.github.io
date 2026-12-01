@@ -509,10 +509,10 @@ try {
   /* 01.12 b (/contenu, 10e chapitre 1 prêt pour le test) : decadd, reladd, prio ont leurs propres niveaux en 10e (VARX, riche_10.js) : plus de remontée UP10 */
   /* 01.12 c (/contenu, 10e ch. 2 à 6 prêts pour le test) : fracadd, solides, aire3 (et arith, premiers, fracsimp, fracrep, fracconv,
      fractout) ont leurs niveaux de 10e (riche_10.js) : niveau 1 = automatismes de 10e (forme réservée q.co = [10]), plus de remontée. */
-  const up = [["prop", 3]].filter(([id, m]) => { const q = Engine.make(S10, id, 1); return !new RegExp("^" + id + "-" + m + "-").test(q.code) || q.d !== 1; });
-  ok(!up.length, "UP10 : en 10e, niveau 1 de prop → 3 (niveau affiché 1) " + up.map((x) => x[0]).join(" "));
-  const own = ["fracadd", "solides", "aire3", "fracrep", "fracsimp"].filter((id) => { const q = Engine.make(S10, id, 1); return !/-1-/.test(q.code) || !(q.co || []).includes(10); });
-  ok(!own.length, "10e : niveau 1 propre à la 10e (fracadd, solides, aire3, fracrep, fracsimp) " + own.join(" "));
+  /* 01.12 e (/contenu, 10e ch. 10 prêt pour le test) : prop a ses niveaux de 10e (riche_10.js) : plus de remontée UP10 (avant : niveau 1 → 3) ;
+     contrôle déplacé dans la liste « niveau 1 propre à la 10e » ci-dessous. */
+  const own = ["fracadd", "solides", "aire3", "fracrep", "fracsimp", "prop"].filter((id) => { const q = Engine.make(S10, id, 1); return !/-1-/.test(q.code) || !(q.co || []).includes(10); });
+  ok(!own.length, "10e : niveau 1 propre à la 10e (fracadd, solides, aire3, fracrep, fracsimp, prop) " + own.join(" "));
   ok(/^decadd-1-/.test(Engine.make(S9, "decadd", 1).code) && /^prio-1-/.test(Engine.make(S9, "prio", 1).code), "UP10 : la 9e ne change pas");
   /* HORS_CO[10] */
   const l10 = cnt(S10, "litconv", 3), l11 = cnt(S11, "litconv", 3, 80), v10 = cnt(S10, "valnum", 1);

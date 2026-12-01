@@ -980,7 +980,8 @@ const Engine = {
        niveau minimal UP10[id] (le code de la question reste reproductible : …-2-…). La 9e et la 11e ne changent pas. */
     /* 01.12 b (10e ch. 1 « prêt pour le test », src/riche_10.js) : prio, decmul, decdiv, ordgr, decadd, reladd retirés (niveaux de 10e). */
     /* 01.12 c (10e ch. 2 à 6 « prêts pour le test », src/riche_10.js) : arith, premiers, fracadd, fracsimp, fracrep, fracconv, fractout, aire3, solides retirés (niveaux de 10e). */
-    const UP10 = { numer: 2, prop: 3 };
+    /* 01.12 e (10e ch. 10 « prêt pour le test ») : prop retiré (niveaux de 10e dans riche_10.js). */
+    const UP10 = { numer: 2 };
     if (level < 4 && UP10[id] && level < UP10[id] && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10) level = UP10[id];
     // Notions de révision trop faciles au niveau 2 pour les grandes classes (21.11, « relève le niveau 2 pour la 11e ») :
     // dès la classe indiquée, le niveau 2 tire les formes du niveau 3 (le code de la question reste reproductible : …-3-…).

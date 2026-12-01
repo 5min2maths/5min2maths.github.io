@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 7–9, branche agent/contenu) ; avant : 01.12.2026 (session principale)
+Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 10–14, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -202,6 +202,30 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
+## Fait le 01.12 e (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch10-14_01-12.md`
+
+- **10e chapitres 10 à 14 « prêts pour le test »** (Proportionnalité, Fonctions, Figures planes, Transformations, Diagrammes ;
+  13 notions : prop, echelle, pctvar, pente, repere, tabval, affine, fctlec, polyreg, agrand, rotation, isom, diagr) : niveaux de
+  10e = difficulté (VARX f.co = [10], fin de `src/riche_10.js`, paquet 10s), ≥ 3 techniques et ≥ 4 formes par niveau, TECH / COMPS
+  de 10e ; formes existantes reprises par ctx ou étiquetées à leur énoncé, 37 formes nouvelles modelées sur le MER 10e (FA51–FA101 :
+  échelles, pourcentages, pentes et cartes, échanges, partages ; ES11–ES45 polygones réguliers ; ES77–ES108 transformations) :
+  pièges non proportionnels, partage proportionnel, deux grandeurs, dessin k : 1, maquettes, meilleure affaire, revenir au prix
+  de départ, deux variations, pente d'un télésiège sur la carte, altitude d'arrivée, tableau de ax², type de fonction, tracer
+  (montée pour n carreaux), tableau de proportionnalité, construire un polygone inscrit, déductions (figure lettrée), pavages,
+  aire par l'apothème, photocopieuse en %, grande roue, reconnaître une rotation, diagrammes en barres et circulaires lus (RICHU.bars,
+  RICHU.pie), secteur manquant, hauteur d'une barre, moyenne lue, note à obtenir. UP10 : prop retiré (`src/engine.js`).
+  Référentiel : **LIENS10 / FORMES10** dans `tools/ref_co.py`, écrits dans `src/riche_10.js` (bloc REF10, paquet 10s) et non dans
+  `src/ref_co.js` (paquet « cos » chargé en 9e, au plafond) ; 10FA4.04, 10ES2.02, 10DO1.02, 10DO1.04 rattachées (10e : 82
+  compétences sur 84 avec questions) ; chapPret 10e ch. 10 à 14 verts. Planches :
+  `5min2maths-presentation/controle/{proportionnalite,fonctions,figures,transformations,diagrammes}_10e/index.html`.
+- Tests : voir le rapport (sondes profil 10e : 7'800 questions corrigé / étapes / pièges / zone rouge, 5'850 AnsShow : 0 écart ;
+  suite demandée verte) ; poids 10e 1457 → 1478 Ko (+21), 9e 1405,5 et 4e FR 2166,5 inchangées.
+- À DÉCIDER : pièges non proportionnels (réponse = donnée) au niveau 3 de prop ; tableau de ax² et « ax² = k » au niveau 3 de
+  tabval ; aire d'un polygone régulier par l'apothème (donné) ; sym-x / dist-x / dist-y écartées en 10e (réponse lue dans
+  l'énoncé) ; moyenne lue sur un diagramme d'effectifs (notes 3 à 6).
+- Reste : tous les chapitres de 10e sont prêts ; contrôle des planches par l'enseignant. /entretien : `tests/ref_co.html` échoue
+  parfois au hasard (« Jour J 11e : CO.11C01 ref:10NO1.07 (aucune question) », jjBuild sans graine ; vu aussi passer sur master).
+
 ## Fait le 01.12 d (/contenu, branche `agent/contenu`, NON FUSIONNÉ, 11b7c88) — rapport `archive/contenu_10e_ch7-9_01-12.md`
 
 - **10e chapitres 7 à 9 « prêts pour le test »** (Calcul littéral, Pythagore, Équations ; 12 notions : valnum, litelab, reduire,
@@ -218,7 +242,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
 - À DÉCIDER : monomes niveau 3 de retour en 10e (trois facteurs, degré ≤ 6, produit puis réduction ; ni quotient ni racine) ;
   tester dans une équation avec x² dès le niveau 1 de eqverif ; pyramides au niveau 3 de pythfig (« dans l'espace », LS) ;
   poutre sans figure (croquis à faire), isocèle avec figure.
-- Reste : 10e ch. 10 (Proportionnalité), 11 (Fonctions), 12 (Figures planes), 13 (Transformations), 14 (Diagrammes).
+- Reste : [FAIT 01.12 e] 10e ch. 10 (Proportionnalité), 11 (Fonctions), 12 (Figures planes), 13 (Transformations), 14 (Diagrammes).
 
 ## Fait le 01.12 c (/contenu, branche `agent/contenu`, NON FUSIONNÉ, b2a2d01) — rapport `archive/contenu_10e_ch2-6_01-12.md`
 

@@ -226,6 +226,35 @@ FORMES = {
     "11FA5.08": {"fctlec": ["image-lue", "antecedents-lus", "nb-antecedents", "inter-lue", "eq-k-lue", "eq-graph-verif", "situation-lecture", "tarifs", "volumes-egaux"], "affine": ["tarifs-egal"]},
 }
 
+# 01.12 e (/contenu, 10e ch. 10 à 14 « prêts pour le test ») : rattachements et formes de 10e propres au paquet 10s (10e seule).
+# Écrits dans src/riche_10.js (bloc /*@@REF10@@*/ … /*@@FIN REF10@@*/, appliqué à REF_CO au chargement du paquet 10s) et non
+# dans src/ref_co.js (paquet « cos », chargé aussi en 9e, au plafond de poids) ; la 11e garde LIENS / FORMES ci-dessus pour ses
+# rappels des compétences de 10e. Notions entières, formes par compétence ; 10FA4.04 (ax²), 10ES2.02 (construire un polygone
+# inscrit), 10DO1.02 (interpréter un diagramme) et 10DO1.04 (diagramme en barres) rattachées.
+LIENS10 = {
+    "10FA3.01": ["echelle"], "10FA3.02": ["pctvar"], "10FA3.03": ["pctvar"], "10FA3.04": ["pente"], "10FA3.05": ["prop"],
+    "10FA4.01": ["repere"], "10FA4.02": ["tabval"], "10FA4.03": ["affine"], "10FA4.04": ["tabval"], "10FA4.05": ["fctlec"],
+    "10ES2.01": ["polyreg", "angtri@3"], "10ES2.02": ["polyreg"], "10ES3.01": ["rotation"], "10ES3.02": ["rotation"], "10ES3.03": ["agrand"],
+    "10DO1.01": ["diagr"], "10DO1.02": ["diagr"], "10DO1.03": ["diagr"], "10DO1.04": ["diagr"],
+}
+FORMES10 = {
+    "10FA3.02": {"pctvar": ["hausse", "baisse", "coefficient", "quotidien", "tva-tva", "taux", "affaire"]},
+    "10FA3.03": {"pctvar": ["avant-hausse", "avant-baisse", "tva-ht", "depart2", "erreur", "successives", "retour"]},
+    "10FA4.02": {"tabval": ["affine", "carre", "second-degre", "produit", "location", "tableau", "antecedent", "lire-image", "lire-antecedent", "tableau-lu", "deux-antecedents", "prolonger", "antecedent-hors"]},
+    "10FA4.03": {"affine": ["type", "tracer", "graphe", "pente-fraction", "expression-lue", "expression-fraction", "image", "b-lu", "image-lue"]},
+    "10FA4.04": {"tabval": ["ax2", "ax2-neg", "ax2-ante", "carre"]},
+    "10ES2.02": {"polyreg": ["construire", "centre", "centre-nom"]},
+    "10ES3.01": {"rotation": ["rot90", "rot180", "v27-rot-demi", "v27-rot-horaire"]},
+    "10ES3.02": {"rotation": ["minutes", "aiguille", "petite", "grande-roue", "polygone", "etoile", "eolienne", "identifier", "erreur-sens"]},
+    "10DO1.01": {"diagr": ["moyenne", "v27-moy-somme", "v27-moy-lecture", "v27-moy-vélo", "v27-moy-saut", "notes", "moyenne-diagramme", "moyenne-a-atteindre", "barres-lire"]},
+    "10DO1.02": {"diagr": ["barres-lire", "circulaire-lire", "moyenne-diagramme"]},
+    "10DO1.03": {"diagr": ["angle", "secteur-effectif", "pct-angle", "circulaire-reste"]},
+    "10DO1.04": {"diagr": ["barres-hauteur"]},
+    "10ES2.01": {"angtri": ["polygone", "nb-cotes"], "polyreg": ["centre", "centre-nom", "roue", "interieur", "somme", "deduction", "n-interieur", "n-centre", "n-somme", "pavage", "possible", "aire-apotheme"]},
+    "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe", "vrai-prop", "tab-prop"]},
+}
+RICHE10 = ROOT / "src" / "riche_10.js"
+
 # Intitulés réécrits : mentions de section retirées (pas de section dans l'app), précisions internes ôtées.
 INTITULES = {
     "9NO6.06": "Convertir un nombre périodique en fraction",
@@ -261,7 +290,7 @@ def rows():
         y = int(r["degre"])
         sec = "/".join(x for x in ("CT", "LC", "LS") if r[x].strip())
         out.append({"code": r["code"], "axe": r["per"].strip(), "theme": "", "champ": f"{int(r['chap'])}. {r['chapitre'].strip()}",
-                    "label": court(r), "y1": y, "y2": y, "links": LIENS.get(r["code"], []),
+                    "label": court(r), "y1": y, "y2": y, "links": LIENS10.get(r["code"]) or LIENS.get(r["code"], []),
                     "per": f"{r['competence'].strip()} [{sec}] ({r['source'].strip()}){' — ' + r['remarque'].strip() if r['remarque'].strip() else ''}"})
     return out
 
@@ -286,6 +315,11 @@ def main():
     for code, F in FORMES.items():
         for n in F:
             assert any(s.partition("@")[0] == n for s in LIENS[code]), ("forme d'une notion non rattachée", code, n)
+    for code, L in LIENS10.items():
+        assert code in codes and code.startswith("10"), ("LIENS10", code)
+        for s in L: assert s.partition("@")[0] in known, ("notion inconnue", code, s)
+    for code, F in FORMES10.items():
+        for n in F: assert any(s.partition("@")[0] == n for s in LIENS10[code]), ("FORMES10 : notion non rattachée", code, n)
     # 30.11 (enseignant) : PAS l'ordre du plan de cheminement (il n'est pas commun à tout le canton) : groupes = grands
     # thèmes du PER, dans l'ordre NO, GM, FA, ES, noms complets ; axe DO rangé selon son champ du PER (diagrammes :
     # MSN 33 → Fonctions et algèbre ; situations aléatoires : MSN 32 → Nombres et opérations). Dans un thème : par année,
@@ -311,10 +345,16 @@ def main():
           "  // formes retenues par compétence (« Me tester »)\n"
           "  f: " + json.dumps(FORMES, ensure_ascii=False, separators=(",", ":")) + ",\n};\n")
     OUT.write_text(js, encoding="utf-8")
-    print(f"{OUT.relative_to(ROOT)} : {len(rows)} compétences, {sum(bool(LIENS.get(c)) for c in codes)} rattachées à des questions")
+    src = RICHE10.read_text(encoding="utf-8"); a, b = "/*@@REF10@@*/", "/*@@FIN REF10@@*/"
+    assert src.count(a) == 1 and src.count(b) == 1, "repères REF10 absents de src/riche_10.js"
+    blk = (a + "\n  /* généré par tools/ref_co.py (LIENS10, FORMES10) : rattachements de 10e propres au paquet 10s */\n"
+           "  if (typeof REF_CO !== \"undefined\") { Object.assign(REF_CO.q, " + json.dumps(LIENS10, ensure_ascii=False, separators=(",", ":")) + ");\n"
+           "    Object.assign(REF_CO.f, " + json.dumps(FORMES10, ensure_ascii=False, separators=(",", ":")) + "); }\n  " + b)
+    RICHE10.write_text(src[:src.index(a)] + blk + src[src.index(b) + len(b):], encoding="utf-8")
+    print(f"{OUT.relative_to(ROOT)} : {len(rows)} compétences, {sum(bool(LIENS10.get(c) or LIENS.get(c)) for c in codes)} rattachées à des questions")
     for y in (9, 10, 11):
         cur = [r for r in rows if int(r["degre"]) == y]
-        q = [r for r in cur if LIENS.get(r["code"])]
+        q = [r for r in cur if LIENS10.get(r["code"]) or LIENS.get(r["code"])]
         print(f"  {y}e : {len(cur):3} compétences, {len(q):3} avec questions, {len(cur) - len(q):2} travaillées en classe")
 
 
