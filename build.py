@@ -253,7 +253,23 @@ loader = """<script>
 head_docs = head_local.replace('<script src="' + MJ + '"></script>', "")
 assert head_docs != head_local, "balise MathJax introuvable dans head"
 J_ = lambda v: _json.dumps(v, separators=(",", ":"))
-docs_body = '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "mj": MJ}
+# 01.12 (enseignant : « l'icône est là puis s'efface puis l'animation » ; « on ne veut qu'elle ») : l'écran d'ouverture
+# est écrit ici, dans le HTML : il s'anime dès le premier affichage (CSS en ligne), au lieu d'attendre le code de l'app
+# (fond vide entre l'écran de lancement d'Android et l'animation). Visible seulement si l'en-tête a posé pre-splash
+# (style.css, .splash.boot) ; showSplash (src/app.js) le reprend et programme sa fermeture. MÊME balisage que showSplash.
+_cur = (SRC / "curriculum.js").read_text()
+_lg = lambda k: _re.search(r"^const " + k + r" = '(.*?)';$", _cur, _re.M).group(1)
+_nm = APP["APP_NAME"]
+_nm = ('<span class="splash-txt-or">' + _nm[:-1] + '</span><span class="splash-sq">²</span>') if _nm.endswith("²") else _nm
+splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-ring"><svg class="splash-circle" viewBox="0 0 172 172"><circle cx="86" cy="86" r="82"/></svg>'
+    '<div class="splash-nug">' + _lg("LOGO_NUGGET").replace('viewBox="0 0 512 512"', 'viewBox="86 128 344 270"') + '<i class="splash-glint"></i></div>' + _lg("LOGO_SQ2")
+    + '<b class="spk s1">✦</b><b class="spk s2">✦</b><b class="spk s3">✦</b></div><div class="splash-txt"><div class="splash-name">' + _nm
+    + '</div><div class="splash-tag">' + APP["APP_TAGLINE"] + '</div></div></div>\n'
+    # même calcul de taille que showSplash ; hors pre-splash (navigateur sur téléphone, lien direct) : retiré aussitôt
+    '<script>(function(){var d=document.currentScript.previousElementSibling;if(!document.documentElement.classList.contains("pre-splash")){d.remove();return}'
+    'd.dataset.t0=performance.now();var W=innerWidth,H=innerHeight,t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
+    'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"})()</script>\n')
+docs_body = splash_boot + '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "mj": MJ}
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "index.html").write_text(
     '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'

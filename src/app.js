@@ -3732,6 +3732,17 @@ else if (!showCode() && !restoreFromHash()) { if (state && state.placed) screenH
    l'écran d'accueil du téléphone), 2,3 s, un appui le ferme ; décoratif (aria-hidden), jamais pendant une séance. */
 /* 29.11 : fonction à part (showSplash), pour la capturer (tests/_probe_anim.html#a=splash) ; même condition de lancement. */
 function showSplash() {
+  /* 01.12 (enseignant : « l'icône est là puis s'efface puis l'animation » ; « on ne veut qu'elle ») : l'écran est déjà
+     écrit dans le HTML (build.py, .splash.boot) et s'anime dès le premier affichage ; on le garde et on ne fait que
+     programmer sa fermeture, comptée depuis son début (data-t0). Sinon (dist/, pages de test) : construit ici. */
+  const b = document.querySelector(".splash.boot");
+  if (b) {
+    b.classList.remove("boot"); document.documentElement.classList.remove("pre-splash");
+    const by = () => { b.classList.add("out"); setTimeout(() => b.remove(), 500); };
+    const dt = performance.now() - (+b.dataset.t0 || 0);
+    b.onclick = by; setTimeout(by, Math.max(300, (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500) - dt));
+    return;
+  }
   const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
   /* 28.11 (enseignant : « une animation plutôt qu'une image fixe ») : cercle qui se trace, pépite qui rebondit, reflet,
      étincelles, puis « Pépite » et le « ² » en dernier, slogan en fondu (style.css, .splash ; image fixe si mouvement réduit). */
@@ -3758,4 +3769,5 @@ let splashDeja = false; try { splashDeja = localStorage.getItem("m2m-splash") ==
 if ((splashInstalle || (splashGrand && !splashDeja)) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) {
   if (!splashInstalle) { try { localStorage.setItem("m2m-splash", splashJour()); } catch (e) {} }
   showSplash();
-} else document.documentElement.classList.remove("pre-splash"); /* l'en-tête a pu masquer la page (affichage forcé dans les Réglages) */
+} else { document.documentElement.classList.remove("pre-splash"); /* l'en-tête a pu masquer la page (affichage forcé dans les Réglages) */
+  const b = document.querySelector(".splash.boot"); if (b) b.remove(); }
