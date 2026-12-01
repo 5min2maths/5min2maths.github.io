@@ -469,6 +469,80 @@ function roundedFrac(node, want) {
 // spec.kind : "value" (valeur numérique, round = précision demandée), "expr" (expression en x,
 // form = "product" | "expanded"), "set" (liste de solutions), "choice" (index d'option).
 // Résultat : { status: "correct" | "close" | "wrong" | "invalid" | "form", message }
+/* 01.12 (enseignant : « il faut traiter toutes ces formules qui s'affichent mal dans la zone rouge de correction ») :
+   bonne réponse d'une spécification, en HTML avec formules \( … \), pour « Les bonnes réponses » des problèmes
+   (src/app.js) et partout où l'on montre la réponse attendue. Avant : l'expression interne brute
+   (« (11*x+(-37))/(1*x+(-14)) ») et rien pour les ensembles, couples, inéquations et intervalles.
+   Contrôle sur tout le catalogue : tests/corrige_valeur.html#section=reponses_parties. */
+const AnsShow = (() => {
+  const P = (t, a) => ({ t, a }), B = (t, a, b, x) => Object.assign({ t, a, b }, x || {});
+  const atom = (n) => ["num", "var", "const", "fn", "par", "pow"].includes(n.t) && !(n.t === "num" && n.v < 0);
+  const isSum = (n) => n.t === "add" || n.t === "sub";
+  const negOf = (n) => (n.t === "neg" ? n.a : n.t === "num" && n.v < 0 ? { t: "num", v: -n.v } : n.t === "par" && (n.a.t === "neg" || (n.a.t === "num" && n.a.v < 0)) ? negOf(n.a) : null);
+  const isNum = (n, v) => n.t === "num" && Math.abs(n.v - v) < 1e-12;
+  function pretty(n) {
+    if (!n || typeof n !== "object") return n;
+    switch (n.t) {
+      case "par": { const a = pretty(n.a); return atom(a) || a.t === "div" ? a : P("par", a); }
+      case "neg": { const a = pretty(n.a); if (a.t === "num") return { t: "num", v: -a.v }; if (a.t === "neg") return a.a; return P("neg", isSum(a) ? P("par", a) : a); }
+      case "add": case "sub": {
+        let a = pretty(n.a), b = pretty(n.b), t = n.t;
+        if (isNum(a, 0)) return t === "add" ? b : pretty(P("neg", b));
+        if (isNum(b, 0)) return a;
+        const nb = negOf(b); if (nb) { b = nb; t = t === "add" ? "sub" : "add"; }
+        if (t === "sub" && isSum(b)) b = P("par", b);
+        return B(t, a, b);
+      }
+      case "mul": {
+        let a = pretty(n.a), b = pretty(n.b);
+        if (isNum(a, 1)) return b; if (isNum(b, 1)) return a;
+        if (isNum(a, -1)) return pretty(P("neg", b));
+        if (isSum(a)) a = P("par", a); if (isSum(b)) b = P("par", b);
+        if (b.t === "neg" || (b.t === "num" && b.v < 0)) b = P("par", b);
+        const bNeg = b.t === "par" && (b.a.t === "neg" || (b.a.t === "num" && b.a.v < 0));
+        const imp = !bNeg && (["var", "const", "par", "fn"].includes(b.t) || (b.t === "pow" && b.a.t !== "num"));
+        return B("mul", a, b, imp ? { implicit: true } : {});
+      }
+      case "div": { const a = Expr.unpar(pretty(n.a)), b = Expr.unpar(pretty(n.b)); if (isNum(b, 1)) return a; if (b.t === "num" && b.v < 0) return pretty(P("neg", B("div", a, { t: "num", v: -b.v }))); return B("div", a, b); }
+      case "pow": { const a = pretty(n.a), b = pretty(n.b); if (isNum(b, 1)) return a; return B("pow", atom(a) && a.t !== "pow" ? a : P("par", a), b); }
+      case "fn": return Object.assign({}, n, { a: pretty(n.a) });
+      case "list": return Object.assign({}, n, { items: n.items.map(pretty) });
+      case "eq": return B("eq", pretty(n.a), pretty(n.b));
+      default: return n;
+    }
+  }
+  const M = (t) => "\\(" + t + "\\)";
+  const texOf = (src) => { try { return Expr.tex(pretty(Expr.parse(String(src)))); } catch (e) { return null; } };
+  // nombre : entier, décimal court (virgule), sinon fraction (dénominateur ≤ 100) ; arrondi demandé respecté
+  const numTex = (v, round) => {
+    if (!isFinite(v)) return v > 0 ? "+\\infty" : "-\\infty";
+    if (round) return String(+(Math.round(+(v / round).toPrecision(12)) * round).toPrecision(12)).replace(".", "{,}");
+    const r = +v.toPrecision(10);
+    if (Number.isInteger(r) || String(Math.abs(r)).split(".")[1].length <= 4) return milliers(r);
+    for (let d = 2; d <= 100; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "-" : "") + "\\frac{" + Math.abs(Math.round(v * d)) + "}{" + d + "}";
+    return String(+v.toPrecision(6)).replace(".", "{,}");
+  };
+  const milliers = (r) => { const [e, d] = String(Math.abs(r)).split("."); const g = Math.abs(r) >= 10000 ? e.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") : e; return (r < 0 ? "-" : "") + g + (d ? "{,}" + d : ""); };
+  const OP = { "<": "<", ">": ">", "<=": "\\leq", ">=": "\\geq" };
+  function html(sp) {
+    if (!sp) return "";
+    switch (sp.kind) {
+      case "value": return isFinite(sp.value) ? M(numTex(sp.value, sp.round)) : "";
+      case "expr": { const t = sp.expr ? texOf(sp.expr) : null; return t ? M(t) : ""; }
+      case "set":
+        if (sp.all) return "tous les nombres";
+        if (!sp.values || !sp.values.length) return M("S = \\varnothing");
+        return M(sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\; ; \\; "));
+      case "pair": return sp.values ? M("(" + sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\, ; \\, ") + ")") : "";
+      case "ineq": return isFinite(sp.value) && OP[sp.op] ? M("x " + OP[sp.op] + " " + numTex(sp.value)) : "";
+      case "solset": return typeof SolSet !== "undefined" && sp.ivs ? M(SolSet.show(sp.ivs, true)) : "";
+      case "choice": { const c = sp.choices || sp.options; return c && c[sp.index] != null ? String(c[sp.index]) : ""; }
+      default: return "";
+    }
+  }
+  return { html, pretty, texOf };
+})();
+
 function checkAnswer(spec, input) {
   if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
   if (spec.kind === "ineq") {

@@ -485,7 +485,8 @@
       // trinôme, nombres de signes quelconques
       () => { let a, b; do { a = nz(-7, 7); b = nz(-7, 7); } while (a === b || a + b === 0 || (a > 0 && b > 0));
         const e = fxe(a) + "*" + fxe(b);
-        return Qx("Factorise : " + M(trinT(a + b, a * b)) + ".", e, "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(a) + " et " + M(b) + ". Donc " + M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".",
+        /* 01.12 (revue élèves n° 7) : « … de somme −1. Ce sont 4 et −5. » : plus de « : » avant les nombres (coupé en retour à la ligne, il disparaissait) */
+        return Qx("Factorise : " + M(trinT(a + b, a * b)) + ".", e, "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + ". Ce sont " + M(a) + " et " + M(b) + ". Donc " + M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".",
           { ...prod, ctx: "trinome", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : donne le plus petit.", Math.min(a, b), M(a) + " et " + M(b) + " : " + M(a + " \\cdot " + par(b) + " = " + a * b) + ", " + M(a + " + " + par(b) + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + tex(lin(1, a)) + ")(" + tex(lin(1, b)) + ")") + ".", "product")],
             traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M(a + b) + ".")] }); },
       // quelle méthode ? (reconnaître la forme avant de factoriser)
@@ -507,7 +508,7 @@
       // trinôme à petits nombres positifs : (x + a)(x + b) — 30.11 soir (décision de l'enseignant) : à partir du niveau 2 seulement
       () => { let a, b; do { a = R.int(1, 5); b = R.int(1, 5); } while (a === b || a * b === a + b); const e = fxe(a) + "*" + fxe(b), T = trinT(a + b, a * b);
         return Qx("Factorise " + M(T) + " sous la forme " + M("(x + \\ldots)(x + \\ldots)") + ".", e,
-          "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : " + M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + ". Donc " + M(T + " = (" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ". Contrôle en développant.",
+          "On cherche deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + ". Ce sont " + M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + ". Donc " + M(T + " = (" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ". Contrôle en développant.",
           { ...prod, ctx: "trinome-pos", guide: [GS("Deux nombres de produit " + M(a * b) + " et de somme " + M(a + b) + " : le plus petit ?", Math.min(a, b), M(Math.min(a, b)) + " et " + M(Math.max(a, b)) + " : " + M(a + " \\cdot " + b + " = " + a * b) + ", " + M(a + " + " + b + " = " + (a + b)) + "."), GX("Écris la factorisation :", e, M("(" + fxp(Math.min(a, b)) + ")(" + fxp(Math.max(a, b)) + ")") + ".", "product")],
             traps: [TX(fxe(-a) + "*" + fxe(-b), "Vérifie les signes en développant : la somme doit être " + M("+" + (a + b)) + "."), TX(fxe(a * b) + "*" + fxe(1), "Le produit " + M(a * b + " \\cdot 1") + " est juste, mais la somme " + M(a * b + " + 1") + " ne donne pas " + M(a + b) + ".")] }); },
     ],

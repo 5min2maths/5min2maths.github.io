@@ -17,6 +17,7 @@
   const r6 = (v) => +(+v).toFixed(9);
   const den = (v) => { for (let d = 1; d <= 400; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-7) return d; return 0; }; /* 1e-7 : r6 arrondit déjà à 1e-9 (−5/3) */
   /* nombre en TeX : entier, fraction, sinon décimal à virgule */
+  const c1v = (c) => (c === 1 ? "" : c === -1 ? "-" : String(c)); /* 01.12 : coefficient 1 non écrit devant un vecteur */
   const fT = (v) => { v = r6(v); const d = den(v); if (d === 1 || !d || d > 60) return nb(v); const n = Math.round(v * d); return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; };
   /* nombre tapé : entier ou a/b */
   const fS = (v) => { v = r6(v); const d = den(v); if (d === 1) return String(Math.round(v)); if (!d) return String(v); return Math.round(v * d) + "/" + d; };
@@ -949,7 +950,7 @@
           { ctx: "det-nul", guide: [GS("Le noyau n'est pas réduit à 0 exactement quand le déterminant vaut… ?", 0, "0."), GS(M("k") + " ?", k, M(fT(a * d) + " \\div " + par(c) + " = " + k) + ".")], traps: [TR(-k, "det = ad − kc : vérifie le signe."), TR(r6(c * d / a), "Le déterminant est " + fT(a) + "·" + par(d) + " − k·" + par(c) + ".")] })); },
       () => { const u = [nz(-3, 3), nz(-3, 3)], v = [nz(-3, 3), nz(-3, 3)], al = nz(-4, 4), be = nz(-4, 4); if (u[0] * v[1] - u[1] * v[0] === 0 || Math.abs(al) === Math.abs(be)) return null; const w = [al * u[0] + be * v[0], al * u[1] + be * v[1]];
         return QP2("Dans la base " + M("\\mathcal B = (\\vec u \\,;\\, \\vec v)") + " avec " + M("\\vec u = " + vT(u)) + " et " + M("\\vec v = " + vT(v)) + ", le vecteur " + M("\\vec w") + " a pour composantes " + M(vT([al, be])) + ". Donne ses coordonnées dans la base canonique." + PAIR2, w,
-          M("\\vec w = " + fT(al) + "\\vec u " + (be < 0 ? "- " + fT(-be) : "+ " + fT(be)) + "\\vec v = " + vT(w)) + ".",
+          M("\\vec w = " + (al === 1 ? "" : al === -1 ? "-" : fT(al)) + "\\vec u " + (be < 0 ? "- " + (be === -1 ? "" : fT(-be)) : "+ " + (be === 1 ? "" : fT(be))) + "\\vec v = " + vT(w)) /* 01.12 : plus de « 1\\vec v » */ + ".",
           { ctx: "composantes-vers-canonique", guide: [GP2(M(fT(al) + "\\vec u") + " ?", [al * u[0], al * u[1]], M(vT([al * u[0], al * u[1]])) + "."), GP2(M("\\vec w") + " ?", w, M(vT(w)) + ".")], traps: [TP2([al, be], "Ce sont les composantes dans la base B ; on demande les coordonnées usuelles."), TP2([al * u[0] + be * u[1], al * v[0] + be * v[1]], "Combine les vecteurs : al·u + be·v, coordonnée par coordonnée.")] }); },
     ],
     2: [
@@ -1531,7 +1532,7 @@
             traps: [TR(-m, "a·d − b·m = 0 donne m = a·d ÷ b : attention au signe."), TR(r6((b * d) / a), "Les composantes doivent être proportionnelles : m ÷ " + a + " = " + d + " ÷ " + b + "."), TR(a * d, "Divise encore par " + b + ".")] })); },
       () => { const u = [nz(-4, 4), nz(-4, 4)], v = [nz(-4, 4), nz(-4, 4)]; if (Math.abs(u[0] * v[1] - u[1] * v[0]) < 1) return null; const al = nz(-4, 4), be = nz(-4, 4); if (Math.abs(al) === 1 && Math.abs(be) === 1) return null; const w = [al * u[0] + be * v[0], al * u[1] + be * v[1]]; if (w.some((x) => !x)) return null;
         return QP2("Dans la base " + M("(\\vec u \\,;\\, \\vec v)") + " avec " + M("\\vec u = " + v2(u)) + " et " + M("\\vec v = " + v2(v)) + ", le vecteur " + M("\\vec w") + " a pour composantes " + M("(" + al + " \\,;\\, " + be + ")") + ". Donne ses coordonnées dans la base usuelle." + PAIR2, w,
-          M("\\vec w = " + al + "\\vec u " + (be < 0 ? "- " + -be : "+ " + be) + "\\vec v = " + v2([al * u[0], al * u[1]]) + " + " + v2([be * v[0], be * v[1]]) + " = " + v2(w)) + ".",
+          M("\\vec w = " + c1v(al) + "\\vec u " + (be < 0 ? "- " + c1v(-be) : "+ " + c1v(be)) + "\\vec v = " + v2([al * u[0], al * u[1]]) + " + " + v2([be * v[0], be * v[1]]) + " = " + v2(w)) + ".",
           { ctx: "vers-usuelle", guide: [GP2("Coordonnées de " + M(al + "\\vec u") + " ?", [al * u[0], al * u[1]], M(v2([al * u[0], al * u[1]])) + "."), GP2("Coordonnées de " + M(be + "\\vec v") + " ?", [be * v[0], be * v[1]], M(v2([be * v[0], be * v[1]])) + "."), GP2(M("\\vec w") + " ?", w, M(v2(w)) + ".")],
             traps: [TP2([al * u[0] + be * u[1], al * v[0] + be * v[1]], "On combine les vecteurs : α·u + β·v, composante par composante."), TP2([al, be], "Ce sont les composantes dans la base (u ; v) ; on demande les coordonnées usuelles.")] }); },
     ],
@@ -1539,7 +1540,7 @@
       () => { const u = r3(), v = r3(), n = crs(u, v); if (!n[0] || n.every((x) => !x)) return null; const al = nz(-3, 3), be = nz(-3, 3), w = lin3([al, be], [u, v]); if (Math.abs(w[0]) < 2 || !w[1] || !w[2]) return null; const c1 = n[0];
         const m = w[0];
         return chk(QN("Pour quelle valeur de " + M("m") + " les vecteurs " + M("\\vec u = " + v2(u)) + ", " + M("\\vec v = " + v2(v)) + " et " + M("\\vec w = \\begin{pmatrix} m \\\\ " + w[1] + " \\\\ " + w[2] + " \\end{pmatrix}") + " sont-ils coplanaires (famille liée) ?", m,
-          "Famille liée quand " + M("\\det(\\vec u \\,;\\, \\vec v \\,;\\, \\vec w) = 0") + " : ce déterminant est du premier degré en " + M("m") + " (coefficient " + M(c1) + "), il s'annule pour " + M("m = " + m) + ". En effet " + M("\\vec w = " + al + "\\vec u " + (be < 0 ? "- " + -be : "+ " + be) + "\\vec v") + ".",
+          "Famille liée quand " + M("\\det(\\vec u \\,;\\, \\vec v \\,;\\, \\vec w) = 0") + " : ce déterminant est du premier degré en " + M("m") + " (coefficient " + M(c1) + "), il s'annule pour " + M("m = " + m) + ". En effet " + M("\\vec w = " + c1v(al) + "\\vec u " + (be < 0 ? "- " + c1v(-be) : "+ " + c1v(be)) + "\\vec v") + ".",
           { ctx: "liee-espace", guide: [GS("Le coefficient de " + M("m") + " dans le déterminant (développement selon la colonne de " + M("\\vec w") + ") vaut " + M("u_2v_3 - u_3v_2") + ". Combien ?", c1, M(c1) + "."), GS(M("m") + " ?", m, M(m) + ".")],
             traps: [TR(-m, "Vérifie le signe : avec cette valeur, le déterminant doit être nul."), TR(al + be, "Écris w = αu + βv avec les deux dernières composantes, puis calcule la première.")] })); },
       () => { const U = [r3(2), r3(2), r3(2)], d = dt3(...U); if (Math.abs(d) < 1) return null; const s = [nz(-3, 3), nz(-3, 3), nz(-3, 3)]; if (new Set(s.map(Math.abs)).size < 2) return null; const t = lin3(s, U); if (t.some((x) => !x)) return null;
@@ -1549,7 +1550,7 @@
             traps: [TP2(t, "Ce sont les coordonnées usuelles de t ; dans la base (u ; v ; w), résous αu + βv + γw = t."), TP2([s[2], s[1], s[0]], "α va avec u, β avec v, γ avec w.")] }); },
       () => { const u = r3(), v = r3(); if (crs(u, v).every((x) => !x)) return null; const al = nz(-4, 4), be = nz(-4, 4); if (Math.abs(al) === Math.abs(be)) return null; const w = lin3([al, be], [u, v]); if (w.some((x) => !x)) return null;
         return QP2("Les vecteurs " + M("\\vec u = " + v2(u)) + ", " + M("\\vec v = " + v2(v)) + " et " + M("\\vec w = " + v2(w)) + " sont coplanaires. Trouve " + M("\\alpha") + " et " + M("\\beta") + " tels que " + M("\\vec w = \\alpha\\vec u + \\beta\\vec v") + ". Réponds « α ; β ».", [al, be],
-          "Deux équations suffisent pour trouver " + M("\\alpha") + " et " + M("\\beta") + " ; la troisième sert de vérification : " + M("\\vec w = " + al + "\\vec u " + (be < 0 ? "- " + -be : "+ " + be) + "\\vec v") + ".",
+          "Deux équations suffisent pour trouver " + M("\\alpha") + " et " + M("\\beta") + " ; la troisième sert de vérification : " + M("\\vec w = " + c1v(al) + "\\vec u " + (be < 0 ? "- " + c1v(-be) : "+ " + c1v(be)) + "\\vec v") + ".",
           { ctx: "combinaison-coplanaire", guide: [GS(M("\\alpha") + " ?", al, M(al) + "."), GS(M("\\beta") + " ?", be, M(be) + "."), GP2("Réponse « α ; β » ?", [al, be], M("(" + al + " \\,;\\, " + be + ")") + ".")],
             traps: [TP2([be, al], "α multiplie u, β multiplie v."), TP2([-al, -be], "Vérifie les signes dans une équation.")] }); },
     ],
