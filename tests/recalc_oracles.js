@@ -1843,7 +1843,7 @@ const RECALC = (() => {
     return v ? (v[0] * v[0]) / k : m ? m[0] ** 2 : D2 ? Math.sqrt(k * D2[0]) : null; });
   DF("valnum", /tombe d'environ d = 5t\^2 mètres/, (g, lab) => { const t = lm(lab, /pour t = (\d+(?:,\d+)?) s/), m = lm(lab, /multipliée par (\d+)/), D2 = lm(lab, /chute de (\d+) m/);
     return t ? 5 * t[0] ** 2 : m ? m[0] ** 2 : D2 ? Math.sqrt(D2[0] / 5) : null; });
-  DF("valnum", /F = 1,8 · C \+ 32/, (g, lab) => { const c = lm(lab, /pour C = ([-−]?\d+)/), f = lm(lab, /indique (\d+(?:,\d+)?) °F/), k = lm(lab, /hausse de (\d+) °C/);
+  DF("valnum", /F = 1,8 · C \+ 32/, (g, lab) => { const c = lm(lab, /pour C = ([-−]?\d+(?:,\d+)?)/) /* 01.12 : C décimal (défi de 9e « fahrenheit-c », 37,5 °C) */, f = lm(lab, /indique (\d+(?:,\d+)?) °F/), k = lm(lab, /hausse de (\d+) °C/);
     return c ? 1.8 * c[0] + 32 : f ? (f[0] - 32) / 1.8 : k ? 1.8 * k[0] : null; });
   const PV = (P0, h, b, lab, aOf) => { const P2 = P0 * (1 + h / 100) * (1 - b / 100); return pick(lab, { a: aOf(P2), b: (P2 / P0 - 1) * 100, c: { v: (P0 / P2 - 1) * 100, st: 0.1 } }); };
   DF("pctvar", rs("vélo coûte # CHF\\. Son prix augmente de # %, puis il est soldé à -(\\d+) %"), (g, lab) => PV(...g.map(nn), lab, (x) => x));

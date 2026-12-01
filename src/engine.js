@@ -1301,8 +1301,10 @@ const Engine = {
     const plan = this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format));
     /* 01.12 (décision de l'enseignant, revue des élèves Claude du 01.12, n° 5 : Défi du jour tombé sur une notion jamais vue,
        leçon puis question de niveau 1) : le Défi ne porte jamais sur une notion dont la leçon reste à voir ; une autre notion
-       est choisie (planSlots), sinon on garde le plan. */
-    if ((format || this.todayFormat(state)) === "defi" && Array.isArray(plan) && plan.length && !String(plan[0]).startsWith("PROB:") && this.lessonDue(state, String(plan[0]).split("|")[0])) {
+       est choisie (planSlots), sinon on garde le plan. Sauf une notion du chapitre en classe (state.now : défi du chapitre voulu,
+       sans leçon, tests/chapitre_classe.html). */
+    const id0 = Array.isArray(plan) && plan.length ? String(plan[0]).split("|")[0] : "";
+    if ((format || this.todayFormat(state)) === "defi" && id0 && !String(plan[0]).startsWith("PROB:") && !((state.now && state.now.ids) || []).includes(id0) && this.lessonDue(state, id0)) {
       const b = this.planSlots(state, ["defi4"], { exclude: new Set(this.eligible(state).filter((id) => this.lessonDue(state, id))) })[0];
       if (b) plan[0] = b;
     }
