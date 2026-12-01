@@ -67,6 +67,15 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   eqexp, pvectmp, polymp, bases, ineq1 (FR). Test permanent `corrige_valeur#jeu=rouge&n=4` (dans la suite).
 - Clavier de calcul : touches ln et eˣ quand l'énoncé ou le corrigé passe par ln / e^ (c05944d, commentaire croissance-4).
 - Défi proposé dans « Changer » dès le jour du positionnement, au choix (46743d7).
+- **Visualisations du CO** (e1e7e18) : « 👁 Visualise » en tête des leçons idrem et pyth, liens **…/#v-idrem**, **…/#v-pyth** :
+  identités remarquables en aires (a = 5, b = 2 : (a + b)² construit pièce par pièce, avec le piège a² + b² = 29 ≠ 49 ;
+  (a − b)² : coin b² retiré deux fois puis rendu ; (a + b)(a − b) : la bande tourne, rectangle 3 × 7 = 21) et Pythagore
+  (4 triangles qui glissent dans le carré de côté a + b : la place libre passe de c² à a² + b² ; 3-4 et 2-5). visu.js passe
+  au paquet « 11 » (outils + CO), débit / rotation en morceau « 14 » ; liens #v-… chargent tout le code (ne marchaient pas sur
+  un appareil neuf). +6 Ko gzip par classe, plafonds relevés. Planche : `tests/_shots/app/visu_co/planche.png` (À CONTRÔLER).
+- Problèmes : libellé « Calcul accepté / Résultat seul » qui suit la partie active et reste au-dessus du pavé (ff8f2db).
+- Agent /contenu du matin FUSIONNÉ (049ab45) : 11e ch. 1, 2, 4 « prêt pour le test », défis 10e sans équation, robot et revue ;
+  relancé l'après-midi sur 11e ch. 3 (3D), cercletan-1, puis 10e.
 - Revue élèves Claude du 01.12 (relancée à la main, PC éteint la nuit) : n° 7 « : » qui disparaissait (divisibilité,
   factorisation) corrigé ; n° 3 (÷ chez les romands) = FAUX SIGNAL, décision du 14.11 « ÷ partout » ; n° 1, 2, 4, 6 et robot
   du 01.12 (Thalès / angles « réponse = 1 », étiquettes coupées) confiés à /contenu ; n° 5 (défi sur notion nouvelle) et

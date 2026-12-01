@@ -137,6 +137,22 @@ function empreinte(profil, pas) {
       if (Array.isArray(v)) out.regc[n] = H(J(v.filter((x) => x && S.has(x.id)).map((x) => profil.system === "FR" ? x : Object.fromEntries(Object.entries(x).filter(([k]) => !["FR", "againFR", "labelFR"].includes(k))))));
       else out.regc[n] = H(Object.keys(v).filter((k) => S.has(k)).sort().map((k) => k + "=" + J(v[k])).join("\n"));
     } }
+  /* 01.12 (programme du 30.11 soir) : sujets RICH que la classe peut recevoir (mêmes règles que richChapter : filière,
+     classes réservées, au moins une notion du catalogue), tirés à graines fixes. Avant, RICH n'entrait dans l'empreinte
+     que restreint aux clés de notions (les banques ont d'autres clés : pr10, ang11…) et ses fonctions comptaient « fn » :
+     une banque absente d'un paquet (cas du 30.11, riche_11c.js) passait inaperçue. */
+  const RICHv = G("RICH"), Rv = G("R");
+  if (profil && RICHv && Rv) { const S = new Set(ids); out.rich = {};
+    const tr = profil.track === "mp" && profil.grade >= 12 ? "mp" : profil.grade >= 12 ? "col" : null;
+    for (const [k, c] of Object.entries(RICHv)) {
+      if (!c || !Array.isArray(c.ids) || !c.ids.some((x) => S.has(x))) continue;
+      if ((c.track === "mp" && tr !== "mp") || (c.track === "col" && tr === "mp")) continue;
+      if (c.grades && !(profil.system === "CH" && profil.track !== "mp" && c.grades.includes(profil.grade))) continue;
+      const h = [J([c.ids, c.label, c.minutes, c.minA])];
+      for (const part of ["ex", "raison"]) for (const [j, f] of Object.entries(c[part] || {})) for (const sd of [1, 2]) {
+        try { Rv.seed(sd); h.push(part + j + ":" + H(J(f()))); } catch (e) { h.push(part + j + ":E:" + e.message); } }
+      out.rich[k] = H(h.join(","));
+    } }
   return out;
 }
 """
@@ -229,6 +245,10 @@ def compare(a, b, registres=True):
             diff.append("registre de la classe " + k)
     if a.get("cat") != b.get("cat"):
         diff.append("catalogue")
+    ra, rb = a.get("rich") or {}, b.get("rich") or {}
+    for k in sorted(set(ra) | set(rb)):  # 01.12 : sujets de préparation (banques RICH) de la classe
+        if ra.get(k) != rb.get(k):
+            diff.append("sujet RICH " + k + ("" if k in ra and k in rb else " (absent " + ("de la version publiée" if k in ra else "des sources") + ")"))
     qa, qb = a.get("q", {}), b.get("q", {})
     for k in sorted(set(qa) | set(qb)):
         if qa.get(k) != qb.get(k):
