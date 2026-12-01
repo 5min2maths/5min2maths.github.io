@@ -202,7 +202,7 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
-## Fait le 01.12 e (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch10-14_01-12.md`
+## Fait le 01.12 e (/contenu, branche `agent/contenu`, NON FUSIONNÉ, 87b62e5) — rapport `archive/contenu_10e_ch10-14_01-12.md`
 
 - **10e chapitres 10 à 14 « prêts pour le test »** (Proportionnalité, Fonctions, Figures planes, Transformations, Diagrammes ;
   13 notions : prop, echelle, pctvar, pente, repere, tabval, affine, fctlec, polyreg, agrand, rotation, isom, diagr) : niveaux de
@@ -219,7 +219,7 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
   compétences sur 84 avec questions) ; chapPret 10e ch. 10 à 14 verts. Planches :
   `5min2maths-presentation/controle/{proportionnalite,fonctions,figures,transformations,diagrammes}_10e/index.html`.
 - Tests : voir le rapport (sondes profil 10e : 7'800 questions corrigé / étapes / pièges / zone rouge, 5'850 AnsShow : 0 écart ;
-  suite demandée verte) ; poids 10e 1457 → 1478 Ko (+21), 9e 1405,5 et 4e FR 2166,5 inchangées.
+  suite verte : corrige_valeur ×5, qcm, niv10, nickel10_ch7–9, exemples30, ref_co, poids, poids.py ordre (39), test_nom) ; poids 10e 1457 → 1478 Ko (+21), 9e 1405,5 et 4e FR 2166,5 inchangées.
 - À DÉCIDER : pièges non proportionnels (réponse = donnée) au niveau 3 de prop ; tableau de ax² et « ax² = k » au niveau 3 de
   tabval ; aire d'un polygone régulier par l'apothème (donné) ; sym-x / dist-x / dist-y écartées en 10e (réponse lue dans
   l'énoncé) ; moyenne lue sur un diagramme d'effectifs (notes 3 à 6).
