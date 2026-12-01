@@ -486,22 +486,24 @@ const FIG = (() => {
      rayon posée sur le rayon (dans l'ellipse du haut) s'il y a la place, sinon au bout du rayon, à droite du bord — la cote
      de hauteur passe alors à gauche ; figure élargie si une étiquette sortait du cadre. */
   function cylinder(lr, lh) {
-    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), r0 = num(sr), h0 = num(sh);
+    /* 01.12 b (/contenu, 3D de 11e) : « d = … » = diamètre, tracé en entier sur l'ellipse du haut (avant : posé sur un rayon),
+       et la forme suit le rayon d ÷ 2. */
+    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), isD = /^\s*d\b/.test(sr), r0 = num(sr) && isD ? num(sr) / 2 : num(sr), h0 = num(sh);
     let k = r0 && h0 ? h0 / r0 : 1.43; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
     const R = Math.min(80, 120 / k), H = R * k, ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, w13 = (x) => x.length * 7;
     // Étiquette du rayon dans l'ellipse du haut : le bord arrière doit passer au-dessus du corps des lettres aux deux bouts.
-    const wr = w13(sr), m = R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
-    const inside = !sr || (m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
+    const wr = w13(sr), m = isD ? 0 : R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+    const inside = !sr || (isD ? wr / 2 <= R - 4 && rim(wr / 2) >= 12.5 : m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
     const coteLeft = !inside, wh = (sh.length || 1) * 7.6;
     const lo = coteLeft ? -R - 20 - 10 - wh : -R, hi = coteLeft ? R + 6 + wr : R + 20 + 10 + wh;
     const X0 = Math.max(135, 6 - lo), W = Math.max(300, Math.ceil(X0 + hi + 6)), xl = X0 - R, xr = X0 + R;
     const A = (sw, cls, extra = "") => '<path d="M' + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 " + sw + " " + f1(xr) + " " + f1(bot) + '" class="' + cls + '" fill="none" ' + extra + "/>";
     let g = '<path d="M' + f1(xl) + " " + f1(top) + " L" + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 0 " + f1(xr) + " " + f1(bot) + " L" + f1(xr) + " " + f1(top) + ' Z" fill="var(--blue-soft)" stroke="none"/>';
     g += A(1, "f-line", 'stroke-dasharray="5 4"') + A(0, "f-line") + L(f1(xl), f1(top), f1(xl), f1(bot)) + L(f1(xr), f1(top), f1(xr), f1(bot));
-    g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
+    g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(isD ? f1(xl) : X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
     const cx = coteLeft ? xl - 20 : xr + 20;
     g += L(f1(cx), f1(top), f1(cx), f1(bot)) + L(f1(cx - 5), f1(top), f1(cx + 5), f1(top)) + L(f1(cx - 5), f1(bot), f1(cx + 5), f1(bot));
-    const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
+    const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(isD ? top - 5 : top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
     const Hs = Math.round(bot + ry + (forced ? 22 : 12));
     return svg(W, Hs, g + rT + t(f1(coteLeft ? cx - 10 : cx + 10), f1((top + bot) / 2 + 5), sh, "f-txt", coteLeft ? "end" : "start") + (forced ? noScale(W - 4, Hs - 6) : ""), "cylindre");
   }
