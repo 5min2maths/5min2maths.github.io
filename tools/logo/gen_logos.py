@@ -527,8 +527,10 @@ R6_SQ_DEFAUT = "bleu"  # 30.11 : choix de l'enseignant (² bleu de l'app)
 
 def r6_sq(style=R6_SQ_DEFAUT):
     c, cerne = R6_SQ_STYLES[style]
-    s = two(332, 84, 135, cerne, w=48) if cerne else ""
-    return s + two(332, 84, 135, c, w=33)
+    # 01.12 (choix de l'enseignant, variante « G » poussée à droite) : ² plus petit (h 100), détaché de la pépite et
+    # entièrement dans le disque (bord du trait à 225,5 du centre, liseré d'or intérieur à 232,8) ; pépite inchangée.
+    s = two(358, 96, 100, cerne, w=36) if cerne else ""
+    return s + two(358, 96, 100, c, w=27)
 
 
 def r6_inner(sq=R6_SQ_DEFAUT):
