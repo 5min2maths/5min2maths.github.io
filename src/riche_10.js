@@ -571,7 +571,7 @@
       const S = r1 + r2, P = r1 * r2, L = sh([r1, r2, -r2, c0]), w = who();
       let t, kk, e, f; do { t = pk([-4, -3, -2, 2, 3, 5]); kk = R.int(3, 6); e = R.int(1, 9); f = kk * t - e - t; } while (f === 0 || Math.abs(f) === 1);
       const mm = R.int(2, 5), nn = R.int(2, 6), val = (v) => v * v + P, rv = (v) => S * v;
-      return X({ id: "eqverif", lv: 1, titre: "Est-ce une solution ?",
+      return X({ id: "eqverif", lv: 2, titre: "Est-ce une solution ?", /* 01.12 : x² pas au niveau 1 */
         q: "On considère l'équation " + M("x^2 + " + P + " = " + S + "x") + " et les nombres " + L.map((v) => M(v)).join(" ; ") + ".",
         parts: [{ label: "Teste chacun des quatre nombres. Lesquels sont solutions de l'équation ?", pts: 2 },
           { label: w.n + " affirme : « " + M(-r2) + " est aussi solution, puisque " + M("(" + -r2 + ")^2 = " + r2 + "^2") + " ». Explique pourquoi c'est faux.", pts: 1 },
@@ -1582,11 +1582,13 @@
   add("eqfrac", 3, [old("eqfrac", 1, ["coefficient"]), old("eqfrac", 3, ["deuxnumerateurs", "sommefractions"]), old("eqfrac", 3, ["erreur"]), old("eqfrac", 2, ["troupeau"])]);
   T10.eqfrac = [["Une fraction (diviser, multiplier)", ["diviser", "coefficient", "numerateur", "xsura"]], ["Deux fractions (dénominateur commun, produit en croix)", ["croix", "xdeuxcotes", "deuxfractions", "deuxnumerateurs", "sommefractions", "erreur"]], ["Problèmes avec des fractions", ["troupeau", "tiers-moitie"]]];
   C10L.eqfrac = ["Une fraction, deux fractions, « au tiers… »", "Produit en croix, moutons, « au quart… »", "Deux numérateurs, erreur à corriger"];
-  add("eqverif", 1, [B("eqverif", 1, /Lequel de ces nombres/, "lequel"), Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-trouve"]), old("eqverif", 3, ["v27-ver-seul"])]);
+  /* 01.12 (décision de l'enseignant) : pas d'équation avec x² au niveau 1 (v27-ver-seul retiré du N1) ; « tous les nombres
+     sont solutions » (verif-tous) vient au N1, technique à part (MER FA191–192). */
+  add("eqverif", 1, [B("eqverif", 1, /Lequel de ces nombres/, "lequel"), Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-trouve"]), old("eqverif", 2, ["verif-tous"])]);
   add("eqverif", 2, [Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-tous", "verif-combien"]), old("eqverif", 2, ["verif-trouve"]), old("eqverif", 3, ["v27-ver-seul"])]);
   add("eqverif", 3, [Bp("eqverif", 2, (q) => /Lequel de ces nombres/.test(q.q), "lequel-rel"), old("eqverif", 2, ["verif-combien"]), old("eqverif", 3, ["v27-ver-p"]), Bp("eqverif", 3, (q) => /Combien de ces nombres/.test(q.q), "combien-x2"), old("eqverif", 3, ["v27-ver-seul"])]);
-  T10.eqverif = [["Tester des nombres (lequel est solution ?)", ["lequel", "lequel-rel"]], ["Compter les solutions, trouver un coefficient", ["verif-tous", "verif-combien", "verif-trouve", "v27-ver-p"]], ["Tester dans une équation avec x² (sans la résoudre)", ["v27-ver-seul", "combien-x2"]]];
-  C10L.eqverif = ["Tester des nombres, trouver c", "Combien de solutions, relatifs", "Coefficient, équations avec x²"];
+  T10.eqverif = [["Tester des nombres (lequel est solution ?)", ["lequel", "lequel-rel"]], ["Trouver un coefficient", ["verif-trouve", "v27-ver-p"]], ["Compter les solutions (tous les nombres, aucun)", ["verif-tous", "verif-combien"]], ["Tester dans une équation avec x² (sans la résoudre)", ["v27-ver-seul", "combien-x2"]]];
+  C10L.eqverif = ["Tester des nombres, trouver c, tous solutions", "Combien de solutions, relatifs", "Coefficient, équations avec x²"];
   add("probeq", 1, [old("probeq", 1, ["ages", "consecutifs"]), old("probeq", 1, ["calculatrices"]), old("probeq", 1, ["notes"]), old("probeq", 2, ["angles-rect"])]);
   add("probeq", 2, [agesDouble, old("probeq", 2, ["ferme", "entrees", "tirelire"]), old("probeq", 2, ["angles", "trapeze"]), old("probeq", 2, ["reduction", "fractions"])]);
   add("probeq", 3, [old("probeq", 3, ["ages-capitaine"]), old("probeq", 2, ["suite"]), old("probeq", 3, ["billets"]), old("probeq", 3, ["tarifs", "partage"]), old("probeq", 3, ["restaurant", "salaire", "poursuite"])]);
