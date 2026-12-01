@@ -2670,6 +2670,9 @@ function renderProblem(q, opt) {
       if ((kp.dataset.kind || "") !== kpKey(p.spec)) {
         kp.classList.remove("k-set", "k-num", "k-list", "k-calc", "k-choix"); if (kind) kp.classList.add(kind);
         kp.dataset.kind = kpKey(p.spec); kp.innerHTML = keysFor(p.spec); bindKp(); }
+      /* 01.12 (agent /contenu, utemps-4) : le libellé « Calcul accepté / Résultat seul » suit la partie active (avant : celui de la 1re partie) */
+      { const pm = kp.previousElementSibling, mh = kpMode(p.spec), old = pm && pm.classList.contains("kp-mode") ? pm : null;
+        if (old && !mh) old.remove(); else if (old) old.outerHTML = mh; else if (mh) kp.insertAdjacentHTML("beforebegin", mh); }
       placeKp(inp);
     };
     let tm; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => previewOf(inp, pv, p.spec), 180); };
@@ -2690,7 +2693,7 @@ function renderProblem(q, opt) {
   };
   app.querySelectorAll(".next-part").forEach((b) => (b.onclick = () => goNext(+b.dataset.i)));
   // Clavier sous la case active (20.11, demande de l'auteur) : il suit la réponse en cours, plus besoin de défiler.
-  const placeKp = (inp) => { const kp = document.getElementById("kp"), part = inp.closest(".part"); if (!kp || !part || kp.previousElementSibling === part) return; part.after(kp); KP_GUARD.moved = performance.now(); kpWatch(); setTimeout(() => kp.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40); };
+  const placeKp = (inp) => { const kp = document.getElementById("kp"), part = inp.closest(".part"); if (!kp || !part) return; const lab = kp.previousElementSibling && kp.previousElementSibling.classList.contains("kp-mode") ? kp.previousElementSibling : null; /* 01.12 : le libellé de saisie suit le pavé */ if (part.nextElementSibling === (lab || kp)) return; if (lab) part.after(lab, kp); else part.after(kp); KP_GUARD.moved = performance.now(); kpWatch(); setTimeout(() => kp.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40); };
   active = document.getElementById("p0");
   placeKp(active);
   if (window.matchMedia("(pointer: fine)").matches) setTimeout(() => { if (active && active.isConnected) active.focus({ preventScroll: true }); }, 30);
