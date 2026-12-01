@@ -84,7 +84,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
   d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
 
-## PUBLICATION DU 01.12 REPORTÉE (deux annulations, échecs aléatoires) — à refaire le 02.12 au matin
+## PUBLICATION DU 01.12 REPORTÉE (deux annulations, échecs aléatoires) — publication unique du 02.12 au soir (enseignant)
 - Master ebc4492 (65 commits devant origin) : suite complète verte sauf `court.html` (11e début d'année libre : une séance
   estimée à 360 s > 330, tirage sans graine, vert 2 fois seul) ; 2e essai (rapide) : `separation.html` (« FR 2nde ·
   présentation parents : 9e–11e », marqueur de l'autre système, vert dans la suite complète). Comprendre les deux cas
