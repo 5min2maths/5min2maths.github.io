@@ -13,7 +13,7 @@
   const PX = (id, f) => { (PROBX[id] = PROBX[id] || []).push(() => Object.assign(f(), { co: [9, 10] })); };
   /* parts : [libellé, valeur, arrondi facultatif (0.1, 0.01…)] */
   const PB = (q, parts, hints, sol) => ({ q, hints, sol,
-    parts: parts.map(([label, value, rd]) => ({ label, spec: Object.assign({ kind: "value", value: r6(value) }, rd ? { round: rd } : {}) })) });
+    parts: parts.map(([label, value, rd]) => ({ label, spec: Object.assign({ kind: "value", value: Math.abs(value - r6(value)) < 1e-9 ? r6(value) : value /* 01.12 : fraction (2/9) gardée exacte */ }, rd ? { round: rd } : {}) })) });
   const gcd = (a, b) => (b ? gcd(b, a % b) : a), lcm = (a, b) => (a * b) / gcd(a, b);
   /* 26.11 soir (agent defisch) : contexte du défi (tag ctx, anti-répétition) ; prénoms sans voyelle initiale (pas d'élision à gérer) */
   const CX = (cx, q) => Object.assign(q, { ctx: cx });
@@ -247,15 +247,20 @@
       ["Le grand rectangle dépasse le jardin de " + l + " m de chaque côté : " + 2 * l + " m de plus en longueur et en largeur.", "Aire de l'allée = grand rectangle − jardin."],
       "a) " + M("(" + a + " + " + 2 * l + ") \\cdot (" + b + " + " + 2 * l + ") = " + (a + 2 * l) + " \\cdot " + (b + 2 * l) + " = " + G) + " m². b) " + M(G + " - " + a + " \\cdot " + b + " = " + al) + " m². c) " + M(al + " \\cdot " + p + " = " + N(al * p)) + " CHF."));
   });
-  PX("solides", () => {
-    const n = pk([5, 6, 7, 8, 9]), pyr = R.rand() < 0.5, nm = { 5: "pentagone", 6: "hexagone", 7: "heptagone", 8: "octogone", 9: "ennéagone" }[n];
+  /* 01.12 (défis de 9e au niveau de la 9e) : pas de pyramide en 9e (3D de 9e : cube, pavé, prisme) : la pyramide est
+     réservée à la 10e (SOL(true), co [10]) ; le prisme reste en 9e et 10e. */
+  const SOL = (pyr) => () => {
+    const n = pk([5, 6, 7, 8, 9]), nm = { 5: "pentagone", 6: "hexagone", 7: "heptagone", 8: "octogone", 9: "ennéagone" }[n];
     const F = pyr ? n + 1 : n + 2, Ar = pyr ? 2 * n : 3 * n, S = pyr ? n + 1 : 2 * n;
     return PB("Un" + (pyr ? "e pyramide" : " prisme droit") + " a pour base un " + nm + " (" + n + " côtés).",
       [["a) Nombre de faces", F], ["b) Nombre d'arêtes", Ar], ["c) Nombre de sommets", S]],
       [pyr ? "Une pyramide : une base, et un triangle sur chaque côté de la base, qui se rejoignent au sommet." : "Un prisme : deux bases identiques, reliées par un rectangle sur chaque côté.", "Vérifie avec la relation d'Euler : faces + sommets − arêtes = 2."],
       pyr ? "a) " + M("1 + " + n + " = " + F) + " faces. b) " + n + " arêtes autour de la base et " + n + " vers le sommet : " + Ar + ". c) " + n + " sommets de la base et le sommet : " + S + ". Euler : " + M(F + " + " + S + " - " + Ar + " = 2") + "."
         : "a) " + M("2 + " + n + " = " + F) + " faces. b) " + n + " arêtes par base et " + n + " arêtes latérales : " + M("3 \\cdot " + n + " = " + Ar) + ". c) " + M("2 \\cdot " + n + " = " + S) + " sommets. Euler : " + M(F + " + " + S + " - " + Ar + " = 2") + ".");
-  });
+  };
+  PX("solides", SOL(false));
+  (PROBX.solides = PROBX.solides || []).push(() => Object.assign(SOL(true)(), { co: [10] }));
+
   PX("volpave", () => {
     /* 26.11 soir (agent defisch) : boîte sans couvercle, carton de déménagement (fermé), jardinière (sacs de terreau) */
     const cx = pk(["boite", "carton", "jardiniere"]);

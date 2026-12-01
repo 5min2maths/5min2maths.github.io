@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 (agent /contenu, 9e ch. 1–12, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,20 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 01.12 soir — décisions du 01.12 appliquées (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_decisions_01-12.md`)
+- 10e : eqverif N1 sans x² (verif-tous au N1, technique « compter les solutions ») ; π = 3 mélangé, monomes N3 / puiss N3 /
+  racenc N2 de 10e servis, périodiques mixtes N3 seulement, prisme à hypoténuse donnée : VÉRIFIÉS par tirages, déjà en place.
+- 11e 3D : vase et bille sans débordement (place libre > 0) ; boîte de balles cylindre OU pavé, ajustée ou non (66,67 % : 18 %).
+- Commentaires : pythrec-1 (trois longueurs différentes), serie-2 (écart dans l'énoncé et le corrigé), log-4 (touche ln déjà là ;
+  **à faire dans src/app.js : touche « log » base 10**, p. ex. « Résous 10^x = 3000, valeur exacte avec log »).
+- **Défis de 9e au niveau de la 9e** : écartés en 9e (HORS_CO[9]) racine (chute, freinage), produit de relatifs (tradexpr),
+  équations (litelab), périodes mixtes / de deux chiffres (fracper, fracconv), composée de symétries (isom), pyramide (solides → 10e) ;
+  défis nouveaux `co: [9]` (fin de src/riche_9.js, paquet 9s ; 9e +7 Ko gzip, plafond 1450) ; ≥ 3 contextes pour valnum, litelab, tradexpr, fracper, fracconv, solides,
+  utemps, isom, arith, angtri. Contrôle permanent dans tests/defis9.html (charge aussi trx.js et perco.js). Engine.build : un défi
+  PROBX dont la fonction porte f.co n'est tiré que pour ces classes (sources = en ligne ; poids.py ordre vert, 39 contrôles).
+- Tests : série demandée (corrige_valeur ×4, qcm, niv10, exemples30, ref_co, perco, poids) verte ; puis defis9, poids, ordre, test_nom verts.
+- À décider : fracconv « magasins » en 9e (+10 % puis −25 % = pourcentages successifs, 10e) : l'écarter ?
 
 ## DÉCIDÉ le 01.12 vers 16 h (l'enseignant : 9e au cas par cas, « pour le reste on suit tes reco »)
 - 9e : numer GARDÉ (rattaché à 9NO1.01) ; isom GARDÉ ; fctlec « reconnaître une fonction » RETIRÉ de la 9e ; diagramme circulaire
