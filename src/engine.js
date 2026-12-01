@@ -913,6 +913,9 @@ const Engine = {
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
     (q.guide || []).forEach((g) => mark(g.spec, txt0 + " " + (g.ask || ""), g.calcul || q.calcul, true));
+    /* 01.12 (commentaire de l'auteur croissance-4 : « Ajouter ln à la calculatrice ») : question qui passe par ln ou e^…
+       (énoncé ou corrigé) et calcul permis : touches « ln » et « eˣ » au clavier de calcul (keysFor, src/app.js). */
+    if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci) sp.lnKeys = true; });
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */
