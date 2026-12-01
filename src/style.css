@@ -1174,3 +1174,25 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .ecran-tablette .scratch canvas { height: 380px; }
 .ecran-ordi .scratch canvas { height: min(440px, 55vh); }
 .ecran-2col .q-l .scratch { margin-top: 12px; }
+/* 30.11 : visualisations animées (src/visu.js, « 👁 Visualise » en tête des leçons actives, liens …/#v-debit, …/#v-revol) */
+.vz-step { gap: 6px; }
+.vz-sens { margin: 0; font-weight: 700; color: var(--blue); }
+.vz-fig { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.vz-ctl { display: flex; align-items: center; gap: 10px; }
+.vz-play { width: 48px; height: 48px; min-width: 48px; border-radius: 50%; padding: 0; font-size: 1.1rem; background: var(--blue); color: var(--on-blue); border: none; }
+.vz-range { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.vz-range input { width: 100%; height: 44px; margin: 0; accent-color: var(--blue); }
+.vz-out { display: grid; gap: 4px; font-size: 0.98rem; overflow-wrap: anywhere; }
+.vz-chk { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.vz-chk input { width: 22px; height: 22px; accent-color: var(--blue); }
+.vz-mode button { min-height: 44px; }
+.fig .vz-eau { fill: var(--blue); opacity: 0.55; }
+.fig .vz-filet { fill: var(--blue); opacity: 0.7; }
+.fig .vz-prim { stroke: var(--blue); }
+.fig .vz-lab { font-weight: 700; }
+.fig .vz-surf { fill: var(--blue); opacity: 0.09; stroke: none; }
+.fig .vz-cercle { stroke: var(--blue); }
+.fig .vz-gen { stroke: var(--blue); stroke-width: 0.8; opacity: 0.55; }
+.fig .vz-disque { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1; }
+.fig .vz-face { fill: var(--blue-soft); }
+.vz-screen .vz-step { border-top: none; padding-top: 0; }

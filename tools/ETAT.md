@@ -154,6 +154,19 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
   l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
 
+## Branche agent/app, à fusionner : visualisations animées, pilote (30.11 soir, NON FUSIONNÉ)
+
+Principe directeur de l'enseignant (30.11) : « visualiser pour comprendre ». `src/visu.js` (paquet « 14 », 6 Ko gzip) :
+**VISU.debit** (robinet d(t) = 2 + 0,5t sur [0 ; 8] : le graphe se dessine, trapèze 0→t = volume, cuve qui se remplit,
+V(t) tracé en direct, « V est une primitive de d ») et **VISU.revol** (f(x) = 2 → cylindre 16π, f(x) = x ÷ 2 → cône 16π/3 = le
+tiers ; pseudo-3D par ellipses, « voir les disques » 2 → 32, somme affichée). ▶ / pause + curseur ; mouvement réduit = curseur
+seul. En tête des leçons actives integrale, primitives (débit) et volrev (rotation), sous « 👁 Visualise » (active.js,
+VISU.lesson) ; liens directs **…/#v-debit**, **…/#v-revol** (showCode). Valeurs ≠ celles des défis (jamais la réponse).
+Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leçons + 2 liens à 360 px, animation) ; aperçu
+`visu.html#section=visu_vue&id=revol&v=180&m=cone&d=1`. Planche : `5min2maths-presentation/controle/visu_pilote/index.html`
+(à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
+visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
+
 ## File d'attente (30.11 et après)
 - **Programme du mar 01.12 (validé le 30.11 soir ; UN agent jusqu'au jeudi)** : agent /contenu : (1) élèves faibles (diagnostic + propositions simulées, tests/eleves.html rouge), (2) 2–3 défis de 10e sans équation (reduire, eqfrac), (3) 11e chapitres 1–4 « prêt pour le test » (Nombres et opérations, Pythagore, 3D, Proportionnalité : révision et EVACOM), (4) puis 10e dans l'ordre du cours. Session principale : fusionner agent/app (visualisations, validées : « top »), ÉCRAN D'OUVERTURE (enseignant, 30.11 soir : « l'icône est là puis s'efface puis l'animation ») : « l'animation est top mais on ne veut qu'elle » : plus d'icône fixe avant (pré-écran de build.py = fond seul), écran de démarrage Android le plus discret possible (background_color du manifeste = fond de l'animation), l'animation démarre aussitôt, Défi dans « Changer » dès le jour du positionnement (au choix, jamais d'office), visualisation identités remarquables (rectangles animés) puis Pythagore (carrés), empreinte des sujets RICH par classe dans tools/poids.py ordre, cause de « navigateur sorti sans résultat », publication du soir.
 
