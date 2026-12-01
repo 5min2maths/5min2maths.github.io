@@ -269,6 +269,8 @@ const GF = {
     for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
     if (labs.AB) g.side([B[0] * 0.55, B[1] * 0.55], [B[0] * 0.95, B[1] * 0.95], "", { inside: false }).text([B[0] * 0.78 + 0.6, B[1] * 0.78 - 0.9], labs.AB);
     if (labs.AC) g.text([C[0] * 0.78 - 0.4, C[1] * 0.78 + 0.9], labs.AC);
+    /* 01.12 (défi thalesrec 4, étagère) : « AB = … » sous [DB], du côté extérieur (labs.AB, près de B, touchait [BC]). */
+    if (labs.ABout) g.text([B[0] * 0.68 - 0.55, B[1] * 0.68 - 0.85], labs.ABout);
     return g.svg("configuration de Thalès");
   },
   // Ombres : bâton de hauteur h et ombre s ; arbre d'ombre S.

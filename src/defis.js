@@ -1038,7 +1038,7 @@ const DEFIS = (() => {
           [["a) " + M("AD \\div AB") + " (décimal)", r], ["b) " + M("AE \\div AC") + " (au centième)", r2c(AE / AC), 0.01], ["c) Longueur " + M("AE") + " qui rendrait l'étagère parallèle à " + M("(BC)") + " (cm)", AEp], ["d) De combien de cm faut-il déplacer " + M("E") + " ?", Math.abs(dl)]],
           ["Réciproque de Thalès : (DE) ∥ (BC) si et seulement si AD ÷ AB = AE ÷ AC (points dans le même ordre).",
            "c) Il faut AE ÷ " + AC + " = " + T(r) + ", donc AE = " + T(r) + " · " + AC + ". d) Compare avec la mesure actuelle."],
-          "a) " + M(frac(AD, AB) + " = " + D(r)) + ". b) " + M(frac(AE, AC) + " \\approx " + D(Math.round((AE / AC) * 10000) / 10000)) + " : rapports différents, l'étagère n'est pas parallèle. c) " + M("AE = " + D(r) + " \\cdot " + AC + " = " + AEp) + " cm. d) " + M("|" + AE + " - " + AEp + "| = " + Math.abs(dl)) + " cm (" + (dl > 0 ? "vers A" : "vers C") + ").");
+          "a) " + M(frac(AD, AB) + " = " + D(r)) + ". b) " + M(frac(AE, AC) + " \\approx " + D(Math.round((AE / AC) * 10000) / 10000)) + " : rapports différents, l'étagère n'est pas parallèle. c) " + M("AE = " + D(r) + " \\cdot " + AC + " = " + AEp) + " cm. d) " + M("|" + AE + " - " + AEp + "| = " + Math.abs(dl)) + " cm (" + (dl > 0 ? "vers A" : "vers C") + ").", GF.thales(r, { AD: AD + "", AE: AE + "", ABout: "AB = " + AB, AC: "AC = " + AC, kE: AE / AC }) /* 01.12 (commentaire thalesrec-4 : « schéma de situation ? ») : mesures de l'énoncé seulement, (DE) dessinée telle quelle (pas parallèle) */);
       },
       () => { /* triangle coupé par une parallèle : vérifier, puis périmètre du trapèze */
         let k, AB, AC, BC; do { k = pk([0.25, 0.4, 0.6, 0.75, 0.8]); AB = 20 * ri(2, 7); AC = 20 * ri(2, 7); BC = 20 * ri(2, 8); } while (AB + AC <= BC || AB + BC <= AC || AC + BC <= AB || AB === AC);
@@ -1673,9 +1673,9 @@ const DEFIS = (() => {
         do { G1 = ri(8, 20); G2 = ri(2, 6); e = ri(3, 8); EG = (G1 + 2 * G2) / 6 - e; } while (EG === 0 || Math.abs(EG) > 3 || 6 * e - 2 * G2 <= G2);
         const fair = 6 * e - 2 * G2;
         return P("Un jeu de fête foraine : on paie " + M(e) + " CHF, puis on lance un dé. Avec un 6, on reçoit " + M(G1) + " CHF ; avec un 4 ou un 5, " + M(G2) + " CHF ; sinon rien. " + M("G") + " = gain net (somme reçue moins la mise).",
-          [["a) " + M("P(G > 0)"), (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0)], ["b) " + M("E(G)") + " (CHF, au centime)", EG, 0.01], ["c) Somme à donner pour un 6 (le reste inchangé) pour que le jeu soit équitable (CHF)", fair]],
+          [["a) " + M("P(G > 0)"), (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0)], ["b) " + M("E(G)") + " (CHF, au centime)", EG, 0.01], ["c) Somme à rendre pour un 6 (au lieu de " + G1 + " CHF, le reste inchangé) pour que le jeu soit équitable (CHF)", fair] /* 01.12 (commentaire varalea-4) : « à rendre », pas « à donner » (somme reçue, pas gain net) */],
           ["G vaut " + (G1 - e) + ", " + (G2 - e) + " ou −" + e + " CHF, avec les probabilités 1/6, 2/6 et 3/6. Un gain net est positif si la somme reçue dépasse la mise.",
-           "E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · " + G2 + "/6 = " + e + " (s = somme pour un 6)."],
+           "E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · " + G2 + "/6 = " + e + " (s = somme rendue pour un 6)."],
           "a) " + (G2 > e ? "Avec un 4, 5 ou 6 : " + M("\\frac{3}{6} = \\frac{1}{2}") : "Seulement avec un 6 : " + M("\\frac{1}{6}")) + ". b) " + M("E(G) = \\frac{" + (G1 - e) + "}{6} + \\frac{2 \\cdot " + pr(G2 - e) + "}{6} + \\frac{3 \\cdot (-" + e + ")}{6} \\approx " + D(r2c(EG))) + " CHF. c) " + M("\\frac{s}{6} + \\frac{" + 2 * G2 + "}{6} = " + e + " \\iff s = " + 6 * e + " - " + 2 * G2 + " = " + fair) + " CHF.");
       },
     ],

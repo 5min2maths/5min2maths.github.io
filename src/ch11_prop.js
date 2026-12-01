@@ -318,13 +318,13 @@
   const PROBS = {
     utemps: [
       () => { const h = R.int(9, 12), m = R.int(5, 55), t = 60 * h + m;
-        return P(null, "Un avion relie Genève à une ville lointaine en " + M(h + u("h") + "\\ " + m + u("min")) + ".",
-          [["a) Durée du vol en minutes", t], ["b) Durée du vol en secondes", 60 * t], ["c) Durée du vol en heures (au centième)", t / 60, 0.01]],
+        return P(null, "Un avion relie Genève à une ville lointaine en " + M(h + u("h") + "\\ " + m + u("min")) + ". Tu peux écrire un calcul ou son résultat." /* 01.12 (commentaire utemps-4 : « on ne sait pas si calcul ou valeur exacte ») */,
+          [["a) Durée du vol en minutes", t], ["b) Durée du vol en secondes", 60 * t], ["c) Durée du vol en heures décimales, arrondie au centième (pas en h et min)", t / 60, 0.01]],
           ["1 h = 60 min, 1 min = 60 s.", "Pour les heures décimales, divise les minutes par 60."],
           "a) " + M(h + " \\cdot 60 + " + m + " = " + t) + " min. b) " + M(t + " \\cdot 60 = " + N(60 * t)) + " s. c) " + M(t + " : 60 \\approx " + N(+(t / 60).toFixed(2))) + " h."); },
       () => { const dep = 60 * R.int(20, 22) + R.int(31, 58), dur = R.int(380, 560), arr = dep + dur;
-        return P(null, "Un train de nuit part à " + horaire(dep) + " et arrive le lendemain à " + horaire(arr) + ".",
-          [["a) Minutes jusqu'à minuit", 24 * 60 - dep], ["b) Durée du voyage en minutes", dur], ["c) Durée du voyage en heures (au centième)", dur / 60, 0.01]],
+        return P(null, "Un train de nuit part à " + horaire(dep) + " et arrive le lendemain à " + horaire(arr) + ". Tu peux écrire un calcul ou son résultat.",
+          [["a) Minutes jusqu'à minuit", 24 * 60 - dep], ["b) Durée du voyage en minutes", dur], ["c) Durée du voyage en heures décimales, arrondie au centième (pas en h et min)", dur / 60, 0.01]],
           ["Compte d'abord jusqu'à minuit (24 h 00), puis de minuit à l'arrivée.", "Heures décimales : minutes ÷ 60."],
           "a) " + M(24 * 60 - dep) + " min. b) " + M((24 * 60 - dep) + " + " + (arr - 24 * 60) + " = " + dur) + " min. c) " + M(dur + " : 60 \\approx " + N(+(dur / 60).toFixed(2))) + " h."); },
       () => { const t = 3600 * R.int(1, 4) + 60 * R.int(10, 50) + R.int(5, 55), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
