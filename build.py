@@ -84,7 +84,8 @@ def paquet(f):
     # arrière-plan après le premier écran ou à l'ouverture de leur page (withX, src/app.js) ; jamais avant le premier écran.
     if f in ("histoire.js", "curieux.js", "presente.js"): return "x"
     if f.startswith("fr_"): return "fr"
-    if f in ("ch3c_ana.js", "act_col34.js", "act_col34b.js", "visu.js", "riche_col34.js"): return "14"  # 24.11 (25.11 : act_col34b.js, 2e série) : leçons actives et séries riches de 3e–4e Collège (paquet 14 : chargé en 3e et en 4e)
+    if f == "visu.js": return "11"  # 01.12 : outils et visualisations du CO (identités, Pythagore) ; débit et rotation : morceau « // @paquet 14 »
+    if f in ("ch3c_ana.js", "act_col34.js", "act_col34b.js", "riche_col34.js"): return "14"  # 24.11 (25.11 : act_col34b.js, 2e série) : leçons actives et séries riches de 3e–4e Collège (paquet 14 : chargé en 3e et en 4e)
     if f == "ch3c_geo.js": return "14"  # 24.11 (agent c3geo) : géométrie vectorielle de l'espace, 3e Collège
     if f.startswith("ch4c"): return "15"  # 24.11 : 4e du Collège
     if f in ("ch_mp1.js", "ch_mp2.js"): return "12"  # 24.11 : versions récentes de notions partagées avec le Collège (sinlaw, trigfn, stats…) : chargées dès la 1re, toutes filières
@@ -225,7 +226,7 @@ loader = """<script>
   try { st = JSON.parse(localStorage.getItem("5m2m.v1")); } catch (e) {}
   try { o = JSON.parse(sessionStorage.getItem("m2m-ordre")); sessionStorage.removeItem("m2m-ordre"); } catch (e) {}
   var first;
-  if ((o && o.tout) || /^#(q-|l-|auteur|decouvrir|parents?\\b|enseignants)/.test(location.hash)) first = T;
+  if ((o && o.tout) || /^#(q-|l-|v-|auteur|decouvrir|parents?\\b|enseignants)/.test(location.hash)) first = T;
   else if (o && o.p && cle(o.p)) { window.__reprise = o.p; first = segs(o.p); }
   else first = st && st.profile ? segs(st.profile) : U;
   if (first === T) mode = "tout";

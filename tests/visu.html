@@ -34,19 +34,31 @@ R.mode("cone");ok(Math.abs(R.st.somme-5.25)<1e-9,"cône, 4 disques : somme "+R.s
 box.querySelector('.vz-nd button[data-n="1"]').click();box.querySelector('.vz-nd button[data-n="1"]').click();
 ok(R.st.n===16&&Math.abs(R.st.somme-16/3)<0.03,"cône, 16 disques : somme "+R.st.somme+" loin de 16/3");
 ok(box.querySelector(".vz-out").textContent.includes("16π/3"),"cône : 16π/3 absent");
+// 2 bis (01.12). Identités remarquables et Pythagore (paquet « 11 ») : aires justes, messages de fin, à 360 px
+box.innerHTML="";const I=VISU.idrem(box);
+I.set(100);{const t=box.querySelector(".vz-out").textContent;ok(t.includes("a² + 2ab + b²")&&t.includes("25 + 10 + 10 + 4 = 49"),"idrem (a + b)² : bilan absent");ok(/a² \+ b² = 25 \+ 4 = 29, pas 49/.test(t),"idrem : piège a² + b² absent");}
+ok(box.querySelectorAll("svg .vz-ab").length===2&&box.querySelectorAll("svg .vz-b").length===1,"idrem (a + b)² : 2 rectangles ab et un carré b² attendus");
+I.set(0);ok(!box.querySelector("svg .vz-ab"),"idrem 0 % : rien de construit attendu");
+I.mode("moins");I.set(100);ok(box.querySelector(".vz-out").textContent.includes("25 − 10 − 10 + 4 = 9 = 3²"),"idrem (a − b)² : bilan absent");
+I.mode("diff");I.set(100);ok(box.querySelector(".vz-out").textContent.includes("(a + b)(a − b) = a² − b²")&&box.querySelector(".vz-out").textContent.includes("3 × 7 = 21"),"idrem (a + b)(a − b) : bilan absent");
+box.innerHTML="";const Y=VISU.pyth(box);
+for(const [m,a,b] of [["t34",3,4],["t25",2,5]]){Y.mode(m);Y.set(100);const t=box.querySelector(".vz-out").textContent;
+  ok(box.querySelectorAll("svg .vz-tri").length===4,"pyth "+m+" : 4 triangles attendus");ok(t.includes("c² = a² + b²")&&t.includes((a+b)**2-2*a*b+" = a² + b² = "+a*a+" + "+b*b),"pyth "+m+" : bilan "+t);
+  /* les 4 triangles à l'arrivée ne se chevauchent pas : somme des aires = 2ab, rectangles a × b */
+  Y.set(0);ok(box.querySelector("svg .vz-c"),"pyth "+m+" 0 % : carré c² absent");}
 // 3. Dans les leçons actives et par lien, à 360 px
-for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
+for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"],["idrem","idrem"],["pyth","pyth"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
   ok(vz&&vz.__visu&&vz.__visu.kind===k,id+" : visualisation "+k+" absente");ok(/Visualise/.test(document.querySelector(".vz-step .act-h").textContent),id+" : titre « Visualise »");
   ok(document.querySelector(".vz-step").compareDocumentPosition(document.getElementById("pc"))&Node.DOCUMENT_POSITION_FOLLOWING,id+" : la visualisation doit venir avant « Devine »");
   dans360(id);if(k==="revol"){vz.__visu.mode("cone");const c=vz.querySelector(".vz-disks");c.checked=true;c.dispatchEvent(new Event("change"));dans360(id+" cône disques");}}
 screenLesson("lnexp",()=>{});ok(!document.getElementById("vz"),"lnexp : pas de visualisation attendue");
-for(const k of ["debit","revol"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+for(const k of ["debit","revol","idrem","pyth"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
 // 4. Animation : ▶ fait avancer le temps
 history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
 ok(pl,"bouton ▶ absent");if(pl)pl.click();
 return new Promise((res)=>setTimeout(()=>{ok(vz.__visu.st.t>0,"animation : le temps n'avance pas ("+vz.__visu.st.t+")");
   const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-  pre.textContent=(log.length?log.join("\n"):"ok visu : trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, 3 leçons + 2 liens à 360 px, animation");res();},1500));
+  pre.textContent=(log.length?log.join("\n"):"ok visu : trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), 5 leçons + 4 liens à 360 px, animation");res();},1500));
 });
 /* Aperçu à 360 px pour les captures : visu.html#section=visu_vue&id=debit&v=4 (v = t ou angle ; m=cone ; d=1 disques) */
 Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {

@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 30.11.2026 soir (session principale : chapitres 7 à 12 de 11e fusionnés, paquets 11s / 11o, dépôt public nettoyé ; rien publié)
+Dernière mise à jour : 01.12.2026 (session principale) ; avant : 30.11.2026 soir (session principale : chapitres 7 à 12 de 11e fusionnés, paquets 11s / 11o, dépôt public nettoyé ; rien publié)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,23 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## Fait le 01.12 (session principale, master, NON PUBLIÉ)
+
+- Visualisations (agent/app, validées « top ») fusionnées (a9dd7fc).
+- **Écran d'ouverture = l'animation seule** (c04c716) : écrite dans le HTML (build.py, `.splash.boot`), elle démarre au premier
+  affichage sans attendre le code de l'app ; plus de pépite fixe 0,5 s : elle apparaît puis grossit. L'écran de lancement
+  d'Android (icône sur fond crème) est imposé par le système : même fond, il ne dure que jusqu'au premier affichage.
+- **Zone rouge de correction** (8f65482, commentaires app / translin-4 / compo-4) : « Les bonnes réponses » des problèmes
+  composées pour tous les types (AnsShow, src/expr.js) ; intitulés plus coupés à la première formule ; « intitulé ➜ réponse ».
+  Audit de tout le catalogue (5'580 parties) : 362 intitulés, 13 expressions brutes, 91 réponses absentes corrigés ; corrigés
+  eqexp, pvectmp, polymp, bases, ineq1 (FR). Test permanent `corrige_valeur#jeu=rouge&n=4` (dans la suite).
+- Clavier de calcul : touches ln et eˣ quand l'énoncé ou le corrigé passe par ln / e^ (c05944d, commentaire croissance-4).
+- Défi proposé dans « Changer » dès le jour du positionnement, au choix (46743d7).
+- Revue élèves Claude du 01.12 (relancée à la main, PC éteint la nuit) : n° 7 « : » qui disparaissait (divisibilité,
+  factorisation) corrigé ; n° 3 (÷ chez les romands) = FAUX SIGNAL, décision du 14.11 « ÷ partout » ; n° 1, 2, 4, 6 et robot
+  du 01.12 (Thalès / angles « réponse = 1 », étiquettes coupées) confiés à /contenu ; n° 5 (défi sur notion nouvelle) et
+  n° 8 (carte statistiques, D6) : à décider par l'enseignant.
 
 ## Fait le 30.11 (master, NON PUBLIÉ : publication repoussée par l'enseignant, à lancer avec `tools/publier.sh --complet`, accord explicite requis)
 
