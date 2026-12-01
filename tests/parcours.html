@@ -506,8 +506,9 @@ try {
   const S10 = st(10), S9 = st(9), S11 = st(11), cur = new Set(Engine.catalog(S10.profile).filter((c) => c.current).map((c) => c.id));
   ok(!cur.has("dec10") && !cur.has("proptab") && cur.has("litconv") && cur.has("prop") && cur.has("fracrep"), "catalogue 10e : dec10 et proptab plus « de l'année », litconv, prop, fracrep oui");
   /* UP10 */
-  const up = [["decadd", 3], ["reladd", 3], ["prop", 3], ["prio", 2], ["fracadd", 2], ["solides", 2], ["aire3", 2]].filter(([id, m]) => { const q = Engine.make(S10, id, 1); return !new RegExp("^" + id + "-" + m + "-").test(q.code) || q.d !== 1; });
-  ok(!up.length, "UP10 : en 10e, niveau 1 de decadd, reladd, prop → 3 ; prio, fracadd, solides, aire3 → 2 (niveau affiché 1) " + up.map((x) => x[0]).join(" "));
+  /* 01.12 b (/contenu, 10e chapitre 1 prêt pour le test) : decadd, reladd, prio ont leurs propres niveaux en 10e (VARX, riche_10.js) : plus de remontée UP10 */
+  const up = [["prop", 3], ["fracadd", 2], ["solides", 2], ["aire3", 2]].filter(([id, m]) => { const q = Engine.make(S10, id, 1); return !new RegExp("^" + id + "-" + m + "-").test(q.code) || q.d !== 1; });
+  ok(!up.length, "UP10 : en 10e, niveau 1 de prop → 3 ; fracadd, solides, aire3 → 2 (niveau affiché 1) " + up.map((x) => x[0]).join(" "));
   ok(/^decadd-1-/.test(Engine.make(S9, "decadd", 1).code) && /^prio-1-/.test(Engine.make(S9, "prio", 1).code), "UP10 : la 9e ne change pas");
   /* HORS_CO[10] */
   const l10 = cnt(S10, "litconv", 3), l11 = cnt(S11, "litconv", 3, 80), v10 = cnt(S10, "valnum", 1);

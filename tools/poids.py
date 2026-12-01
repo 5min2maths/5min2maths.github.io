@@ -135,6 +135,12 @@ function empreinte(profil, pas) {
       /* NOTIONS : pour une classe suisse, sans les champs propres à la France (FR, againFR, labelFR : lus seulement pour
          un profil France, src/engine.js) ; les fichiers fr_* les posent aussi sur les notions suisses. */
       if (Array.isArray(v)) out.regc[n] = H(J(v.filter((x) => x && S.has(x.id)).map((x) => profil.system === "FR" ? x : Object.fromEntries(Object.entries(x).filter(([k]) => !["FR", "againFR", "labelFR"].includes(k))))));
+      /* 01.12 : VAR / VARX : seulement les variantes utilisables par la classe (même règle que le moteur, src/engine.js :
+         une fonction marquée f.co ne sert qu'aux classes du CO listées) ; une variante réservée à la 10e posée dans le paquet
+         « 10s » est inerte en 9e et en 11e, sa présence dans les sources n'y change rien. */
+      else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade));
+        const use = (k) => Object.fromEntries(Object.entries(v[k] || {}).map(([lv, a]) => [lv, Array.isArray(a) ? a.filter(own) : a]).filter(([, a]) => !Array.isArray(a) || a.length)); /* niveaux vides retirés */
+        out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Object.keys(use(k)).length).sort().map((k) => k + "=" + J(use(k))).join("\n")); }
       else out.regc[n] = H(Object.keys(v).filter((k) => S.has(k)).sort().map((k) => k + "=" + J(v[k])).join("\n"));
     } }
   /* 01.12 (programme du 30.11 soir) : sujets RICH que la classe peut recevoir (mêmes règles que richChapter : filière,
