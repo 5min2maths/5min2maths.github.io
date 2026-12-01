@@ -19,7 +19,7 @@ const hm = (m) => Math.floor(m / 60) + " h " + (m % 60 < 10 ? "0" : "") + (m % 6
 // ======================= CO 9e =======================
 FINE.push(
   { id: "decread", theme: "no", label: "Lire et décomposer un nombre décimal", ex: "3{,}407 = 3 + \\frac{4}{10} + \\frac{7}{1000}", CH: [9], codes: "9NO1\\.0[123]",
-    hint: "Après la virgule : dixièmes, centièmes, millièmes. « Chiffre des » et « nombre de » ne sont pas la même question.",
+    hint: "Après la virgule : dixièmes, centièmes, millièmes.", /* 01.12 (revue élèves n° 6) : 2e phrase retirée (ne collait pas aux variantes) */
     lesson: ["Lire un nombre décimal", "Chaque chiffre a une valeur selon sa position.", "À gauche de la virgule : unités, dizaines, centaines. À droite : dixièmes, centièmes, millièmes. \\(\\frac{347}{100} = 3{,}47\\).", ["\\(5{,}28\\) : 2 est le chiffre des dixièmes", "\\(3 + \\frac{4}{10} + \\frac{7}{1000} = 3{,}407\\)"], "Dans \\(3{,}47\\), le chiffre des centièmes est 7, mais il y a 347 centièmes en tout."],
     g: [
       () => { const ds = pickN([1, 2, 3, 4, 5, 6, 7, 8, 9], 5), n = ds[0] * 10 + ds[1] + ds[2] / 10 + ds[3] / 100 + ds[4] / 1000, k = R.int(0, 4), nm = ["dizaines", "unités", "dixièmes", "centièmes", "millièmes"][k]; return QV("Dans le nombre " + M(dec(n)) + ", quel est le chiffre des " + nm + " ?", ds[k], (k < 2 ? "À gauche de la virgule : dizaines, puis unités" : "À droite de la virgule : dixièmes, centièmes, millièmes") /* 26.11 (revue p6, n° 11) */ + ". Le chiffre des " + nm + " est " + M(ds[k]) + ".", { guide: [GS("Rangs, de gauche à droite : dizaines, unités, puis dixièmes, centièmes, millièmes. Les " + nm + " sont au combientième rang ?", k + 1, "Rang " + (k + 1) + "."), GS("Chiffre des " + nm + " ?", ds[k], M(ds[k]) + ".")], traps: [TRAP(ds[k === 0 ? 1 : k - 1], "Attention aux rangs : dizaines, unités, puis après la virgule dixièmes, centièmes, millièmes."), TRAP(ds[k === 4 ? 3 : k + 1], "Attention aux rangs : dizaines, unités, puis après la virgule dixièmes, centièmes, millièmes.")] }); },
@@ -1142,7 +1142,7 @@ const FINE_PATCH = {
   fracadd: { label: "Fractions : additionner, soustraire" },
   prop: { label: "Quatrième proportionnelle, règle de trois" },
   valnum: { label: "Substituer dans une expression littérale" },
-  angtri: { label: "Somme des angles d'un triangle" },
+  angtri: { label: "Angles des triangles et quadrilatères" }, /* 01.12 (revue élèves n° 4 : parallélogrammes aussi) */
   diagr: { label: "Diagrammes et moyennes" },
   vol: { label: "Volumes : prisme droit et cylindre", CH: [10], again: [11] },
   droites: { MP: [13, "S1"] },

@@ -372,7 +372,7 @@ const DEFIS = (() => {
           [["a) Prix par km (CHF)", p], ["b) Prise en charge (CHF)", f], ["c) Nombre maximal de km entiers avec " + B + " CHF", Math.floor(km)]],
           ["La différence de prix correspond à la différence de km : prix par km = (" + T(c2) + " − " + T(c1) + ") ÷ (" + d2 + " − " + d1 + ").",
            "Prise en charge = " + T(c1) + " − " + d1 + " · (prix par km). c) Résous prise en charge + (prix par km) · x ≤ " + B + ", puis prends l'entier inférieur."],
-          "a) " + M("\\frac{" + D(c2) + " - " + D(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/km. b) " + M(D(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + D(r2c(km))) + " : " + M(Math.floor(km)) + " km.");
+          "a) " + M("\\frac{" + D(c2) + " - " + D(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/km. b) " + M(D(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + (Number.isInteger(Math.round(km * 1e6) / 1e3) ? D(Math.round(km * 1e3) / 1e3) : "\\frac{" + D(B - f) + "}{" + D(p) + "} \\approx " + D(r2c(km)))) + " : " + M(Math.floor(km)) + " km.");
       },
     ],
     droites: [
@@ -2388,7 +2388,7 @@ const DEFIS = (() => {
       return CXP("velo", P("Une location de vélos électriques facture un forfait fixe plus un prix par heure. Une location de " + M(d1) + " h a coûté " + M(CHF(c1)) + " CHF, une location de " + M(d2) + " h " + M(CHF(c2)) + " CHF.",
         [["a) Prix par heure (CHF)", p], ["b) Forfait (CHF)", f], ["c) Nombre maximal d'heures entières avec " + B + " CHF", Math.floor(hmax)]],
         ["La différence de prix correspond à la différence d'heures.", "c) Résous forfait + (prix par heure) · x ≤ " + B + ", puis prends l'entier inférieur."],
-        "a) " + M("\\frac{" + CHF(c2) + " - " + CHF(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/h. b) " + M(CHF(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + D(r2c(hmax))) + " : " + M(Math.floor(hmax)) + " h."));
+        "a) " + M("\\frac{" + CHF(c2) + " - " + CHF(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/h. b) " + M(CHF(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + (Number.isInteger(Math.round(hmax * 1e6) / 1e3) ? D(Math.round(hmax * 1e3) / 1e3) : "\\frac{" + D(B - f) + "}{" + D(p) + "} \\approx " + D(r2c(hmax)))) + " : " + M(Math.floor(hmax)) + " h."));
     },
     () => { /* plombier : déplacement + tarif horaire */
       const p = pk([85, 95, 110, 120]), f = pk([40, 50, 65, 80]), [d1, d2] = pk([[1, 2.5], [1.5, 3], [2, 3.5], [1, 3]]), t3 = pk([0.5, 4, 4.5, 5].filter((t) => t !== d1 && t !== d2));
