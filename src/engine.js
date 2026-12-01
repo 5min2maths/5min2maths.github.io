@@ -1358,7 +1358,7 @@ const Engine = {
     // Format annoncé la veille au bilan (21.11) : promesse tenue.
     if (!state.today || state.today.date !== today) state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state)) /* revue p5, n° 5 */ ? state.tomorrow.f : this.chooseFormat(state) };
     /* revue p6, n° 15 : format tiré avant la fin du positionnement : pas de défi ce jour-là */
-    if (state.today.f === "defi" && state.placedOn === today) state.today.f = this.chooseFormat(state, ["defi"]);
+    if (state.today.f === "defi" && state.placedOn === today && !state.today.choisi) state.today.f = this.chooseFormat(state, ["defi"]); /* 01.12 (enseignant) : sauf si l'élève l'a choisi par « Changer » */
     return state.today.f;
   },
   // Format de demain, choisi dès aujourd'hui et annoncé au bilan (21.11).
@@ -1372,8 +1372,10 @@ const Engine = {
     /* 29.11 soir (enseignant : « ça switchait pas bien au bout de quelques clics ») : le jour du positionnement, le défi est
        refusé par todayFormat ; le bouton tombait dessus, todayFormat le remplaçait au clic suivant et on tournait en rond sur
        2–3 formats. On saute les formats refusés aujourd'hui : chaque clic donne le format suivant, tous y passent. */
-    const cur = this.todayFormat(state), order = Object.keys(FORMATS).filter((f) => !(f === "defi" && state.placedOn === day()));
-    state.today = { date: day(), f: order[(order.indexOf(cur) + 1) % order.length] };
+    /* 01.12 (enseignant, 30.11 soir) : le Défi est proposé dans « Changer » dès le jour du positionnement, au choix (jamais
+       d'office : todayFormat ne le tire pas ce jour-là) ; choisi = true le garde (todayFormat ne le remplace plus). */
+    const cur = this.todayFormat(state), order = Object.keys(FORMATS);
+    state.today = { date: day(), f: order[(order.indexOf(cur) + 1) % order.length], choisi: true };
     return state.today.f;
   },
   // Trace du format fait (pour l'équilibre sur 7 jours).

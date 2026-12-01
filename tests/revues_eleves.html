@@ -510,7 +510,10 @@ state.last1 = [1, 1, 1, 1, 1, 1, 1, 1];
 ok(Engine.autoN(state) === FORMATS.auto.slots.length, "15 : élève à l'aise : série de " + Engine.autoN(state));
 fresh({ system: "FR", grade: 6, track: "college" }); setAll(state, () => ({ status: "vu", seen: 2, m: 0.8 })); state.placedOn = day();
 { let d = 0; for (let k = 0; k < 40; k++) if (Engine.chooseFormat(state) === "defi") d++; ok(d === 0, "15 : défi du jour le jour du positionnement (" + d + "/40)");
-  state.today = { date: day(), f: "defi" }; ok(Engine.todayFormat(state) !== "defi", "15 : défi déjà tiré le jour du positionnement"); }
+  state.today = { date: day(), f: "defi" }; ok(Engine.todayFormat(state) !== "defi", "15 : défi déjà tiré le jour du positionnement");
+  /* 01.12 (enseignant) : le Défi est proposé dans « Changer » dès le jour du positionnement, au choix, et reste choisi */
+  let vu = false; for (let k = 0; k < Object.keys(FORMATS).length; k++) if (Engine.otherFormat(state) === "defi") { vu = true; break; }
+  ok(vu, "01.12 : « Changer » propose le Défi le jour du positionnement"); ok(Engine.todayFormat(state) === "defi", "01.12 : Défi choisi par « Changer » gardé le jour du positionnement"); }
 
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");
