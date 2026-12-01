@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 (session principale et agent /contenu, fusionné) ; avant : 30.11.2026 soir
+Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 2–6, branche agent/contenu) ; avant : 01.12.2026 (session principale)
 
 ## Agents (structure du 28.11)
 
@@ -199,7 +199,7 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
 
-## Fait le 01.12 c (/contenu, branche `agent/contenu`, NON FUSIONNÉ) — rapport `archive/contenu_10e_ch2-6_01-12.md`
+## Fait le 01.12 c (/contenu, branche `agent/contenu`, NON FUSIONNÉ, b2a2d01) — rapport `archive/contenu_10e_ch2-6_01-12.md`
 
 - **10e chapitres 2 à 6 « prêts pour le test »** (Aires et périmètres, Écriture fractionnaire, 3D, Unités, Puissances et racines ;
   28 notions) : niveaux de 10e = difficulté (VARX f.co = [10], fin de `src/riche_10.js`, paquet 10s), ≥ 3 techniques et ≥ 4 formes
@@ -208,7 +208,8 @@ visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l
   ranger des racines Q7) et le TS « Fractions » 10LS d'un collègue ; formes de primaire retirées (fractions de même dénominateur,
   faces d'un pavé). UP10 réduit à numer et prop ; HORS_CO 10e « racenc 2 » et « puiss 3 » épargnent les niveaux de 10e.
   Référentiel : 10GM1, 10NO2, 10ES1.01, 10GM2, 10GM3, 10NO3 par notions entières + formes ; chapPret 10e ch. 2–6 verts.
-  Figure `FIG.quarterSquare` (carré moins quart de disque). Planches : `5min2maths-presentation/controle/{aires,fractions,3d,unites,puissances}_10e/index.html`.
+  Figure `FIG.quarterSquare` (carré moins quart de disque). Planches : `5min2maths-presentation/controle/{aires,fractions,3d,puissances}_10e/index.html`.
+- Tests : suite rapide (69 pages), corrige_valeur ×5, qcm, niv10, exemples30, ref_co, poids (10e 1447 Ko, +25), poids.py ordre, test_nom : verts.
 - À DÉCIDER : π = 3 mélangé avec π exact / centième ou π = 3 seul en 10e ; puiss niv. 3 et racenc niv. 2 de retour en 10e (contenu
   nouveau, sans a√b ni exposant négatif de fraction) ; périodiques mixtes au niveau 3 ; prisme Q12.2 avec hypoténuse à calculer (après
   Pythagore) ; ensco sans compétence du référentiel.

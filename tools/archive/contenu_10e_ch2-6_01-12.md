@@ -15,7 +15,9 @@ Q5 puissances égales à 2⁶ et écritures égales à 0,0007, Q6 exposant manqu
 pour simplifier, 4 opérations avec décimaux, sandwich, boulangerie, escargot, compléter) ; MER 10e ; `tools/niveau_910.md`.
 
 ## Commits
-(voir le message final : hash et une ligne)
+| commit | contenu |
+|---|---|
+| b2a2d01 | 10e ch. 2 à 6 « prêts pour le test » (`src/riche_10.js`, `src/engine.js`, `src/figures.js`, référentiel, tests, registre de niveau, ETAT) |
 
 ## Par chapitre (formes NOUVELLES en gras ; toutes réservées à la 10e)
 
@@ -69,7 +71,16 @@ et horaires ; vitesse, distance, durée, estimations et records) ; vitesse moyen
 - `tools/niveau.json` : 28 notions de 10e « au niveau (01.12 c) ».
 
 ## Tests
-(voir le message final)
+- Sondes non commitées (`tests/_c10*.html`, `tests/_cv10.html`) : profil 10e, 200 tirages par notion × niveau (techniques, formes,
+  q.co = [10]) ; contrôle « réponse dans le corrigé » de `tests/corrige_valeur.js` sur 12'600 questions de 10e (35 notions, ch. 1
+  à 6, avec le profil 10e : la page corrige_valeur construit sans profil et ne voit pas les formes réservées), dernière étape du
+  pas à pas = réponse, pièges ≠ réponse, zone rouge (TeX hors formule, signes collés) : 0 écart ; contre-épreuve 1'037 / 1'050.
+- Suite : corrige_valeur (ch, defis, fr, frl, rouge&n=4), questions#section=qcm, parcours#section=niv10 (adapté : UP10 réduit à
+  prop, racenc 2 de 10e sans a√b), parcours#section=exemples30, ref_co (chapPret 10e ch. 1 à 6), poids (plafond 10e 1422 → 1447 :
+  +25 Ko gzip mesurés, autres classes inchangées) : verts ; `tools/run_tests.sh --rapide` : 69 pages, aucun échec ;
+  `tools/poids.py ordre` vert (après `python3 build.py`, docs/ non commité) ; `tools/test_nom.py` vert.
+- Planches (formes nouvelles, 360 px) : `5min2maths-presentation/controle/aires_10e/`, `fractions_10e/`, `3d_10e/`,
+  `puissances_10e/` (index.html) ; chapitre 5 (Unités) sans forme nouvelle, pas de planche.
 
 ## À décider (enseignant)
 1. **π = 3** : chaque chapitre (2 et 4) mélange désormais π exact / au centième ET « Utilise π = 3 » (format de l'évaluation
