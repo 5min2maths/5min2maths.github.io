@@ -148,7 +148,7 @@ const HORS_CO = {
     valnum: ["frac", /=\s*-/, "chute", "freinage", "fahrenheit"],
     tradexpr: [(q) => q.d === 4 && /[−-]\s?\d/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" "))],
     litelab: ["perim", "magie", "age", "taxi", (q) => DEF_EQ10(q)],
-    fracconv: ["per2", "permixte", "periodique"],
+    fracconv: ["per2", "permixte", "periodique", "magasins"], /* 01.12 soir (enseignant) : « +10 % puis −25 % » = pourcentages successifs (10e) */
     fracper: [/seul le \d se répète|\{,\}(\d)(?!\1)(\d)\1\2/, "mixte1", "mixte2", "pure2"],
     isom: ["deux-symetries"],
   },
