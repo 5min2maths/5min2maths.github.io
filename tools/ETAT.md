@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 (agent /contenu, 10e ch. 10–14, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 01.12.2026 (agent /contenu, 9e ch. 1–12, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -203,6 +203,26 @@ Test `tests/visu.html` (trapèze = V(t) à 6 instants, π r² h, disques, 3 leç
 `visu.html#section=visu_vue&id=revol&v=180&m=cone&d=1`. Planche : `5min2maths-presentation/controle/visu_pilote/index.html`
 (à montrer à l'enseignant avant de publier). Plafond 4e FR 2150 → 2155 (tests/poids.html). Suite : autres notions à
 visualiser (dérivée = pente qui glisse, Riemann, Thalès…) selon l'avis de l'enseignant.
+
+## Fait le 01.12 f (/contenu, branche `agent/contenu`, NON FUSIONNÉ, e3d79e0 + suivant) — rapport `archive/contenu_9e_01-12.md`
+
+- **9e chapitres 1 à 12 « prêts pour le test »** (46 notions) : niveaux de 9e = difficulté (VARX f.co = [9], fin de `src/riche_9.js`,
+  morceau « @paquet 9s » existant, build.py inchangé), ≥ 3 techniques et ≥ 4 formes par niveau, TECH / COMPS de 9e ; formes
+  existantes reprises par ctx ou reconnues à leur énoncé ; 73 formes nouvelles modelées sur des épreuves et récitations de 9e
+  de collègues (décimaux, unités, arithmétique) et le MER 9e ; hors programme de 9e écarté des niveaux (× / : de relatifs,
+  fractions négatives, × de fractions, pyramide, disque, rotations, réduction). UP9 vidé (`src/engine.js`).
+  Référentiel : **LIENS9 / FORMES9** dans `tools/ref_co.py`, écrits dans `src/riche_9.js` (bloc REF9, paquet 9s) ; 9NO1.04,
+  9NO2.01, 9NO2.08, 9ES1.04, 9ES3.01, 9FA2.01 rattachées (9e : 61 compétences sur 75 avec questions) ; chapPret 9e ch. 1 à 12 verts.
+- Tests : sondes profil 9e (8'280 questions corrigé / étapes / pièges / zone rouge, 13'800 AnsShow : 0 écart) ; suite verte
+  (corrige_valeur ×5, qcm, niv10, nickel10_ch7–9, exemples30, defis9, primaire, riche910, chapitre_classe, enonces,
+  vraisemblance_soir, ref_co, poids, poids.py ordre, test_nom). Poids 9e 1405 → 1443 Ko (+38, plafond relevé) ; autres inchangés.
+  `tests/eleves.html` (hors suite, déjà rouge sur master) : 9e « difficulté » 26–31 % selon la graine (master 27–37 %), et à la
+  graine 7 « 15 séances sans réussite sur 42 » (nouveau).
+- Planches : `5min2maths-presentation/controle/{decimaux,unites,geometrie,arithmetique,aires_3d,relatifs,fractions,proportionnalite_litteral,transformations_diagrammes}_9e/index.html`.
+- À DÉCIDER : numer (numération, 10e) au ch. 1 de 9e ; isom en 9e sans progression (pas de rotations ni composées) ; fctlec
+  « proportionnel ou affine » au catalogue de 9e ; diagramme circulaire en lecture seule ; camion chargé à 4 décimales ;
+  ensco sans niveaux de 9e ; profil simulé « en difficulté » de 9e un peu moins bien servi (seuils de la simulation).
+- Reste : défis (niveau 4) de 9e non revus ; contrôle des planches par l'enseignant.
 
 ## Fait le 01.12 e (/contenu, branche `agent/contenu`, NON FUSIONNÉ, 87b62e5) — rapport `archive/contenu_10e_ch10-14_01-12.md`
 
