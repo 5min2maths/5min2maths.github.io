@@ -374,12 +374,13 @@
             traps: [TR(r6((p * t) / 100), "C'est seulement la variation."), TR(r6(p * (1 - (c[2] * t) / 100)), c[2] > 0 ? "Le montant augmente." : "Le montant baisse.")] }); },
     ],
     3: [
-      () => { const a = pk([10, 20, 25, 50]), b = pk([10, 20, 25, 40, 50]), v = r6(((1 + a / 100) * (1 - b / 100) - 1) * 100); if (v === 0 || a === b && R.rand() < 0.3) return null;
+      /* 01.12 (commentaire de l'auteur sur pct-3 : « valeurs trop faciles surtout pour un niveau 3 ») : taux non ronds. */
+      () => { const a = pk([8, 12, 15, 20, 25, 30]), b = pk([5, 10, 15, 20, 25, 40]), v = r6(((1 + a / 100) * (1 - b / 100) - 1) * 100); if (v === 0 || a === b && R.rand() < 0.3) return null;
         return Qv("Un prix augmente de " + M(a + "\\,\\%") + ", puis baisse de " + M(b + "\\,\\%") + ". Quelle est la variation globale en pour cent ? (Négatif pour une baisse.)", v, "Coefficients " + M(N(1 + a / 100)) + " puis " + M(N(1 - b / 100)) + " ; " + M(N(1 + a / 100) + " \\cdot " + N(1 - b / 100) + " = " + N(r6((1 + a / 100) * (1 - b / 100)))) + ", soit " + M((v > 0 ? "+" : "") + N(v) + "\\,\\%") + ".",
           { ctx: "successives", guide: [GS("Coefficient de la hausse ?", 1 + a / 100, M(N(1 + a / 100)) + "."), GS("Coefficient de la baisse ?", 1 - b / 100, M(N(1 - b / 100)) + "."), GS("Coefficient global (produit) ?", r6((1 + a / 100) * (1 - b / 100)), M(N(r6((1 + a / 100) * (1 - b / 100)))) + "."), GS("Variation en % ?", v, M(N(v) + "\\,\\%") + ".")],
             traps: [TR(a - b, "Les pourcentages ne s'additionnent pas : la baisse porte sur le prix déjà augmenté."), TR(-v, "Attention au signe.")] }); },
-      () => { const t = pk([10, 20, 25, 40]), x = 20 * R.int(3, 20), y = r6(x * (1 - t / 100));
-        return Qv("Après une baisse de " + M(t + "\\,\\%") + ", un prix vaut " + M(N(y)) + " CHF. Quel était le prix de départ (en CHF) ?", x, M(N(y) + " \\div " + N(1 - t / 100) + " = " + x) + " CHF (on divise, on n'ajoute pas " + t + " %).",
+      () => { const t = pk([6, 8, 12, 15, 18, 35]), x = 5 * R.int(30, 199), y = r6(x * (1 - t / 100)); if (x % 100 === 0) return null;
+        return Qv("Après une baisse de " + M(t + "\\,\\%") + ", un prix vaut " + M(Number.isInteger(y) ? TH(y) : y.toFixed(2).replace(".", "{,}")) + " CHF. Quel était le prix de départ (en CHF) ?", x, M(N(y) + " \\div " + N(1 - t / 100) + " = " + x) + " CHF (on divise, on n'ajoute pas " + t + " %).",
           { ctx: "avant-baisse", guide: [GS("Coefficient de la baisse ?", 1 - t / 100, M(N(1 - t / 100)) + "."), GS("Prix de départ " + M("= " + N(y) + " \\div " + N(1 - t / 100)) + " = ?", x, M(x) + " CHF.")],
             traps: [TR(r6(y * (1 + t / 100)), "Ajouter " + t + " % au prix soldé ne redonne pas le prix de départ."), TR(r6(y + t), "Ce sont des pourcents, pas des francs.")] }); },
       () => { const ht = 10 * R.int(3, 60), ttc = r6(ht * 1.081), ask = pk(["ht", "tva"]), C = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", "{,}"));
@@ -432,4 +433,15 @@
     carres: ["Racines, carrés, cubes, côté d'un carré", "Décimaux, sommes de carrés, carrés à 3 chiffres", "Encadrer, aire d'un cube, racine d'une somme"],
     pctvar: ["Hausse, réduction, coefficient", "Taux de variation, prix avant hausse, quotidien", "Variations successives, prix avant baisse, TVA"],
   });
+})();
+
+/* 01.12 (/contenu, 1. Nombres et opérations de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; les formes sont dans src/riche_11c.js (NO11, paquet 11o). Posée ici (paquet 11) pour que le
+   registre VARX soit le même dans toutes les classes. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof NO11 === "function" ? NO11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
 })();

@@ -945,8 +945,10 @@ const Engine = {
        automatisme de 9e-10e (« 3x + 9 = 33 », « calcule 4 - 5x pour x = -4 », « 3/4 de 200 CHF ») : en 11e, le niveau 1
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
-    const UP11 = ["prio", "fracadd", "fracconv", "fracmul", "fracops", "puiss", "sci", "scicalc", "rac", "carres", "pyth", "pythfig", "vol",
-      "vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "pctvar"];
+    const UP11 = ["prio", "rac", "carres", "vol", /* 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
+      "valnum", /* 01.12 : vitesse retiré (PR11) */ "litelab", "reduire", "monomes", "distrib", "pctvar"];
+    /* 01.12 (1. Nombres et opérations de 11e « prêt pour le test », NO11 dans src/riche_11c.js) : fracadd, fracconv, fracmul,
+       fracops, puiss, sci, scicalc retirés d'UP11 (formes de 11e par niveau, niveau 1 = automatisme de 11e). */
     /* 30.11 (Fonctions de 11e « prêt pour le test », src/ch11_fct.js, paquet 11s) : affine, repere, tabval retirés d'UP11 (formes de 11e par niveau). */
     /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js, paquet 11) : eq1, eqfrac, probeq retirés d'UP11 : la 11e a ses propres formes
        par niveau (niveau 1 = cas directs de 11e, MER 11e), le niveau 1 n'a plus à tirer le niveau 2. */
@@ -980,7 +982,7 @@ const Engine = {
     if (level < 4 && UP10[id] && level < UP10[id] && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10) level = UP10[id];
     // Notions de révision trop faciles au niveau 2 pour les grandes classes (21.11, « relève le niveau 2 pour la 11e ») :
     // dès la classe indiquée, le niveau 2 tire les formes du niveau 3 (le code de la question reste reproductible : …-3-…).
-    const UP2 = { rel: 11 };
+    const UP2 = { rel: 12 }; /* 01.12 : la 11e a ses niveaux de rel (NO11) ; reste dès la 1re */
     if (level === 2 && UP2[id] && state && state.profile && state.profile.grade >= UP2[id]) level = 3;
     /* 24.11 (audit de niveau 1re Collège, tools/niveau_1c.md ; alerte de l'enseignant : « on demande à un élève de 1re ce qu'on
        demanderait à un élève de 9e ») : notions du CO reprises au Collège (1re–4e, filière gymnasiale). Leur niveau 1 est un

@@ -77,13 +77,13 @@ LIENS = {
     "10DO1.01": ["diagr@13"], "10DO1.03": ["diagr@2"],
     # ---------------- 11e ----------------
     "11NO1.01": ["rel"], "11NO1.02": ["fracadd"], "11NO1.03": ["fracmul"], "11NO1.04": ["fracops"],
-    "11NO1.05": ["fracadd@1", "fracmul@1"], "11NO1.06": ["fracconv"], "11NO1.07": ["sci@1"], "11NO1.08": ["puiss"],
+    "11NO1.05": ["fracadd@1", "fracmul@1"], "11NO1.06": ["fracconv"], "11NO1.07": ["sci"], "11NO1.08": ["puiss"],
     "11NO1.09": ["scicalc"], "11NO1.10": ["racprop"],
     "11GM1.01": ["pyth@1"], "11GM1.02": ["pyth@23", "pythfig"], "11GM1.03": ["pythrec"], "11GM1.04": ["pythrec"],
     "11ES1.01": ["volcone"], "11ES1.05": ["repere3d"],
     "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone"],
     "11GM2.06": ["volcomp"], "11GM2.07": ["volmanq"],
-    "11FA1.01": ["ucomp@12"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot@12"], "11FA1.04": ["gquot@3"], "11FA1.05": ["ucomp@3"],
+    "11FA1.01": ["ucomp"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot"], "11FA1.04": ["gquot"], "11FA1.05": ["gquot@3", "vitesse@3"],  # 01.12 : niveaux de 11e (PR11), formes par compétence (FORMES)
     "11FA2.02": ["valnum"], "11FA2.03": ["litelab"], "11FA2.06": ["reduire@1"], "11FA2.07": ["reduire@23"],
     "11FA2.08": ["parenth"], "11FA2.09": ["distrib@1"], "11FA2.10": ["distrib@23"], "11FA2.11": ["idrem"],
     "11FA2.12": ["factor@1"], "11FA2.13": ["factor@23"], "11FA2.14": ["demoalg"],
@@ -145,6 +145,16 @@ FORMES = {
     "11FA4.01": {"sys2": ["verif", "special", "verif-param", "lecture-graphe"]},  # 30.11 soir : + lecture graphique (niveau 1)
     "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
     "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
+    # 01.12 : 1. Nombres et opérations de 11e (formes = étiquettes ctx de NO11, src/riche_11c.js) ; les autres compétences du chapitre prennent toute la notion
+    "11NO1.05": {"fracadd": ["ppcm", "trois", "jardin", "budget", "pied"], "fracmul": ["division", "parentier", "recette", "bouteilles", "ruban"]},
+    # 01.12 : 2. Pythagore de 11e (formes = ctx de PY11, src/riche_11c.js)
+    "11GM1.03": {"pythrec": ["somme", "decimaux", "racines", "trouverx", "cadre", "menuisier", "repere", "repere-rect", "repere-rect2", "quel-theoreme"]},
+    "11GM1.04": {"pythrec": ["ecart", "compter", "repere-rect", "repere-rect2", "quel-theoreme"]},
+    # 01.12 : 4. Proportionnalité de 11e (formes = ctx de PR11, src/riche_11c.js)
+    "11FA1.03": {"gquot": ["verre", "argent", "plomb", "cuivre", "sable", "neige", "sapin", "pierre", "bois-t", "essence", "huile", "miel", "lait", "cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj", "classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou", "estim-air", "huile-ml", "poutre", "erreur"]},
+    "11FA1.04": {"gquot": ["douche", "cuisine", "jardin", "arrosoir", "fontaine", "bouteille", "cuve", "aquarium", "piscine", "seau-debit"]},
+    "11FA1.05": {"gquot": ["poutre", "seau-debit", "bois-t", "cuve", "aquarium", "piscine"], "vitesse": ["circuit", "lumiere-mars", "voiture-ar", "moto-ar", "velo-ar", "train-2t", "car-2t"]},
+    "11NO1.07": {"sci": ["renorm", "comparer", "km6", "dist-km", "km2", "km3", "somme"]},
     "10FA4.05": {"fctlec": ["reco-tableau", "reco-situation", "reco-graphe", "coef-graphe"]},
     # 30.11 : 10. Fonctions de 11e (formes = étiquettes ctx du bloc « 10. Fonctions de 11e » de src/riche_11c.js)
     "11FA5.01": {"repere": ["sur-courbe", "ordonnee-point", "point-tableau", "sommet-lu", "abscisse-point", "intrus-tableau", "coupe-axes", "param-point", "sommet-tableau", "inter-calc", "inter-lu"]},

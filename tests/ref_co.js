@@ -279,6 +279,33 @@
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Thalès : " + rows.length + " lignes du référentiel, " + ["thales", "thalesrec"].map((id) => id + " " + used[id].size + " formes").join(", "));
     }
+    /* 01.12 (/contenu, chapitres 1 à 4 de 11e « prêts pour le test ») : même contrôle que Thalès, pour un chapitre donné :
+       (a) compétences rattachées à des notions du chapitre ; (b) une question de 11e par compétence au test complet, de ses
+       formes ; (c) chaque niveau de chaque notion mélange au moins 3 techniques (TECH) et 4 formes ; (d) toute forme servie a
+       sa technique, toute forme de TECH est servie. */
+    const chapPret = (nom, theme, codes, ids) => {
+      fresh(P(11)); const q = REF_CO.q;
+      const ch = Engine.catalog(state.profile).filter((c) => c.current && c.theme === theme).map((c) => c.id);
+      ok(ids.every((id) => ch.includes(id)), nom + " 11e : notions du chapitre (" + ch.join(" ") + ")");
+      for (const code of codes) ok((q[code] || []).some((x) => ch.includes(x.split("@")[0])), nom + " 11e : " + code + " sans notion au chapitre");
+      const rows = jjRefRows(ch) || [], miss = [];
+      for (const code of codes) { const r = rows.find((x) => x.cid === "ref:" + code); if (!r) { miss.push(code + " (ligne absente)"); continue; }
+        for (let k = 0; k < 4; k++) { const qq = jjBuild(r, [2, 3, 1]); if (!qq) { miss.push(code); break; } const F = REF_CO.f[code] && REF_CO.f[code][qq.id]; if (F && !F.includes(qq.ctx)) { miss.push(code + " (forme " + qq.ctx + ")"); break; } } }
+      ok(!miss.length, nom + " 11e : compétences sans question au test complet : " + miss.join(", "));
+      const used = {};
+      for (const id of ids) { const T = TECH[id]; used[id] = new Set(); if (!T) { ok(false, id + " : pas de TECH en 11e"); continue; }
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
+      out.push(nom + " : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
+    };
+    chapPret("Nombres et opérations", "CO.11C01", ["11NO1.01", "11NO1.02", "11NO1.03", "11NO1.04", "11NO1.05", "11NO1.06", "11NO1.07", "11NO1.08", "11NO1.09", "11NO1.10"],
+      ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]);
+    chapPret("Pythagore", "CO.11C02", ["11GM1.01", "11GM1.02", "11GM1.03", "11GM1.04"], ["pyth", "pythfig", "pythrec"]);
+    chapPret("Proportionnalité", "CO.11C04", ["11FA1.01", "11FA1.02", "11FA1.03", "11FA1.04", "11FA1.05"], ["vitesse", "ucomp", "gquot"]);
     /* 30.11 (/contenu, « 9. Systèmes de 11e prêt pour le test ») : (a) 11FA4.01 à 11FA4.04 rattachées aux notions du chapitre 9,
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes ; (c) chaque niveau de sys2 et
        sysprob mélange au moins 3 techniques (TECH) et 4 formes ; (d) toute forme servie a sa technique, toute forme de TECH est servie. */

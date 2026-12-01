@@ -372,7 +372,7 @@ const DEFIS = (() => {
           [["a) Prix par km (CHF)", p], ["b) Prise en charge (CHF)", f], ["c) Nombre maximal de km entiers avec " + B + " CHF", Math.floor(km)]],
           ["La différence de prix correspond à la différence de km : prix par km = (" + T(c2) + " − " + T(c1) + ") ÷ (" + d2 + " − " + d1 + ").",
            "Prise en charge = " + T(c1) + " − " + d1 + " · (prix par km). c) Résous prise en charge + (prix par km) · x ≤ " + B + ", puis prends l'entier inférieur."],
-          "a) " + M("\\frac{" + D(c2) + " - " + D(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/km. b) " + M(D(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + D(r2c(km))) + " : " + M(Math.floor(km)) + " km.");
+          "a) " + M("\\frac{" + D(c2) + " - " + D(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/km. b) " + M(D(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + (Number.isInteger(Math.round(km * 1e6) / 1e3) ? D(Math.round(km * 1e3) / 1e3) : "\\frac{" + D(B - f) + "}{" + D(p) + "} \\approx " + D(r2c(km)))) + " : " + M(Math.floor(km)) + " km.");
       },
     ],
     droites: [
@@ -1038,7 +1038,7 @@ const DEFIS = (() => {
           [["a) " + M("AD \\div AB") + " (décimal)", r], ["b) " + M("AE \\div AC") + " (au centième)", r2c(AE / AC), 0.01], ["c) Longueur " + M("AE") + " qui rendrait l'étagère parallèle à " + M("(BC)") + " (cm)", AEp], ["d) De combien de cm faut-il déplacer " + M("E") + " ?", Math.abs(dl)]],
           ["Réciproque de Thalès : (DE) ∥ (BC) si et seulement si AD ÷ AB = AE ÷ AC (points dans le même ordre).",
            "c) Il faut AE ÷ " + AC + " = " + T(r) + ", donc AE = " + T(r) + " · " + AC + ". d) Compare avec la mesure actuelle."],
-          "a) " + M(frac(AD, AB) + " = " + D(r)) + ". b) " + M(frac(AE, AC) + " \\approx " + D(Math.round((AE / AC) * 10000) / 10000)) + " : rapports différents, l'étagère n'est pas parallèle. c) " + M("AE = " + D(r) + " \\cdot " + AC + " = " + AEp) + " cm. d) " + M("|" + AE + " - " + AEp + "| = " + Math.abs(dl)) + " cm (" + (dl > 0 ? "vers A" : "vers C") + ").");
+          "a) " + M(frac(AD, AB) + " = " + D(r)) + ". b) " + M(frac(AE, AC) + " \\approx " + D(Math.round((AE / AC) * 10000) / 10000)) + " : rapports différents, l'étagère n'est pas parallèle. c) " + M("AE = " + D(r) + " \\cdot " + AC + " = " + AEp) + " cm. d) " + M("|" + AE + " - " + AEp + "| = " + Math.abs(dl)) + " cm (" + (dl > 0 ? "vers A" : "vers C") + ").", GF.thales(r, { AD: AD + "", AE: AE + "", ABout: "AB = " + AB, AC: "AC = " + AC, kE: AE / AC }) /* 01.12 (commentaire thalesrec-4 : « schéma de situation ? ») : mesures de l'énoncé seulement, (DE) dessinée telle quelle (pas parallèle) */);
       },
       () => { /* triangle coupé par une parallèle : vérifier, puis périmètre du trapèze */
         let k, AB, AC, BC; do { k = pk([0.25, 0.4, 0.6, 0.75, 0.8]); AB = 20 * ri(2, 7); AC = 20 * ri(2, 7); BC = 20 * ri(2, 8); } while (AB + AC <= BC || AB + BC <= AC || AC + BC <= AB || AB === AC);
@@ -1673,9 +1673,9 @@ const DEFIS = (() => {
         do { G1 = ri(8, 20); G2 = ri(2, 6); e = ri(3, 8); EG = (G1 + 2 * G2) / 6 - e; } while (EG === 0 || Math.abs(EG) > 3 || 6 * e - 2 * G2 <= G2);
         const fair = 6 * e - 2 * G2;
         return P("Un jeu de fête foraine : on paie " + M(e) + " CHF, puis on lance un dé. Avec un 6, on reçoit " + M(G1) + " CHF ; avec un 4 ou un 5, " + M(G2) + " CHF ; sinon rien. " + M("G") + " = gain net (somme reçue moins la mise).",
-          [["a) " + M("P(G > 0)"), (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0)], ["b) " + M("E(G)") + " (CHF, au centime)", EG, 0.01], ["c) Somme à donner pour un 6 (le reste inchangé) pour que le jeu soit équitable (CHF)", fair]],
+          [["a) " + M("P(G > 0)"), (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0)], ["b) " + M("E(G)") + " (CHF, au centime)", EG, 0.01], ["c) Somme à rendre pour un 6 (au lieu de " + G1 + " CHF, le reste inchangé) pour que le jeu soit équitable (CHF)", fair] /* 01.12 (commentaire varalea-4) : « à rendre », pas « à donner » (somme reçue, pas gain net) */],
           ["G vaut " + (G1 - e) + ", " + (G2 - e) + " ou −" + e + " CHF, avec les probabilités 1/6, 2/6 et 3/6. Un gain net est positif si la somme reçue dépasse la mise.",
-           "E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · " + G2 + "/6 = " + e + " (s = somme pour un 6)."],
+           "E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · " + G2 + "/6 = " + e + " (s = somme rendue pour un 6)."],
           "a) " + (G2 > e ? "Avec un 4, 5 ou 6 : " + M("\\frac{3}{6} = \\frac{1}{2}") : "Seulement avec un 6 : " + M("\\frac{1}{6}")) + ". b) " + M("E(G) = \\frac{" + (G1 - e) + "}{6} + \\frac{2 \\cdot " + pr(G2 - e) + "}{6} + \\frac{3 \\cdot (-" + e + ")}{6} \\approx " + D(r2c(EG))) + " CHF. c) " + M("\\frac{s}{6} + \\frac{" + 2 * G2 + "}{6} = " + e + " \\iff s = " + 6 * e + " - " + 2 * G2 + " = " + fair) + " CHF.");
       },
     ],
@@ -2388,7 +2388,7 @@ const DEFIS = (() => {
       return CXP("velo", P("Une location de vélos électriques facture un forfait fixe plus un prix par heure. Une location de " + M(d1) + " h a coûté " + M(CHF(c1)) + " CHF, une location de " + M(d2) + " h " + M(CHF(c2)) + " CHF.",
         [["a) Prix par heure (CHF)", p], ["b) Forfait (CHF)", f], ["c) Nombre maximal d'heures entières avec " + B + " CHF", Math.floor(hmax)]],
         ["La différence de prix correspond à la différence d'heures.", "c) Résous forfait + (prix par heure) · x ≤ " + B + ", puis prends l'entier inférieur."],
-        "a) " + M("\\frac{" + CHF(c2) + " - " + CHF(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/h. b) " + M(CHF(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + D(r2c(hmax))) + " : " + M(Math.floor(hmax)) + " h."));
+        "a) " + M("\\frac{" + CHF(c2) + " - " + CHF(c1) + "}{" + (d2 - d1) + "} = " + D(p)) + " CHF/h. b) " + M(CHF(c1) + " - " + d1 + " \\cdot " + D(p) + " = " + D(f)) + " CHF. c) " + M(D(f) + " + " + D(p) + "x \\leq " + B + " \\iff x \\leq " + (Number.isInteger(Math.round(hmax * 1e6) / 1e3) ? D(Math.round(hmax * 1e3) / 1e3) : "\\frac{" + D(B - f) + "}{" + D(p) + "} \\approx " + D(r2c(hmax)))) + " : " + M(Math.floor(hmax)) + " h."));
     },
     () => { /* plombier : déplacement + tarif horaire */
       const p = pk([85, 95, 110, 120]), f = pk([40, 50, 65, 80]), [d1, d2] = pk([[1, 2.5], [1.5, 3], [2, 3.5], [1, 3]]), t3 = pk([0.5, 4, 4.5, 5].filter((t) => t !== d1 && t !== d2));

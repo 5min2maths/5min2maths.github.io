@@ -131,7 +131,7 @@ const click = (id) => { const b = document.getElementById(id); if (b && !b.disab
 // Répondre à la question affichée ; mode : "juste", "faux-juste", "idk"
 const play = (mode, cs) => {
   const q = Q; if (!q) return false; const code = q.code || q.id; scan(code);
-  if (q.spec && q.spec.kind === "value" && !q.parts && [0, 1].includes(q.spec.value) && !/proba|\bp\b/i.test(q.id) && !/combien|lequel|laquelle|parmi|ces nombres|nombre de/i.test(q.q)) issue("valeur triviale", code, "réponse = " + q.spec.value); // 24.11 : comptages et choix exclus
+  if (q.spec && q.spec.kind === "value" && !q.parts && [0, 1].includes(q.spec.value) && !q.choix && !q.spec.choix && !/Écris son numéro|donne son numéro/.test(q.q) /* 01.12 : réponse = numéro d'une option (choix), pas une valeur */ && !/proba|\bp\b/i.test(q.id) && !/combien|lequel|laquelle|parmi|ces nombres|nombre de/i.test(q.q)) issue("valeur triviale", code, "réponse = " + q.spec.value); // 24.11 : comptages et choix exclus
   if (cs) { if (cs.has(code)) issue("question répétée dans la séance", code, ""); cs.add(code); }
   if (q.parts) {
     q.parts.forEach((p, i) => { const inp = document.getElementById("p" + i), a = answerOf(null, p.spec); if (inp && a != null) inp.value = a; });
