@@ -112,4 +112,6 @@ Planches (360 × 1000, formes nouvelles seulement, 2 tirages chacune) :
 ## Tests
 
 Sondes (non commitées) : 200 tirages par notion × niveau, réponses acceptées, dernière étape = réponse, pièges ≠ réponse, aucune
-forme de 11e en 9e / 10e / 1re ; `tests/ref_co.html` vert ; `tests/eleves.html` : voir § 2. Suite rapide : voir ETAT.
+forme de 11e en 9e / 10e / 1re ; `tests/ref_co.html` vert ; `tests/eleves.html` : voir § 2. Suite `--rapide` (18 pages) :
+verte sauf defis9 (sommet de pyramide = 0 à une graine, corrigé, page verte ensuite) et poids.py ordre (docs/ périmé dans le
+worktree : vert après `build.py`, docs/ non commité). La suite complète reste à passer à la fusion.
