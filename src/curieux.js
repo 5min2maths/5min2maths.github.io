@@ -715,7 +715,8 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         + `<rect x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="9 7"/>`
         + `<text x="${F.x + F.w / 2}" y="${F.y - 10}" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${lw} mm</text>`
         + `<text x="${refl ? F.x - 8 : F.x + F.w + 10}" y="${F.y + F.h / 2 + 6}" text-anchor="${refl ? "end" : "start"}" font-size="17" font-weight="700" fill="currentColor" stroke="var(--card, #fff)" stroke-width="5" paint-order="stroke">${h} mm</text></svg>`;
-      return { titre: "Le secret du logo", q: "Le logo de " + APP_NAME + " cache un nombre célèbre. Sur " + obj + (refl ? ", le reflet brillant de la pépite (sa spirale) est tracé exactement dans le rectangle en pointillés : " : ", la pépite tient exactement dans le rectangle en pointillés : ") + T(w, 1) + " mm de large et " + T(h) + " mm de haut.",
+      /* 01.12 (commentaire de l'auteur cur-logo : sans le ², on croyait voir un deuxième logo) : « sans le ² » dit dans l'énoncé */
+      return { titre: "Le secret du logo", q: "Le logo de " + APP_NAME + " cache un nombre célèbre. Voici sa pépite, dessinée seule, sans le ². Sur " + obj + (refl ? ", le reflet brillant de la pépite (sa spirale) est tracé exactement dans le rectangle en pointillés : " : ", la pépite tient exactement dans le rectangle en pointillés : ") + T(w, 1) + " mm de large et " + T(h) + " mm de haut.",
         fig,
         bet: { q: "Quel nombre célèbre se cache dans ce rectangle ?", choices: ["π ≈ 3,14", "le nombre d'or ≈ 1,618", "√2 ≈ 1,414 (comme une feuille A4)"], good: 1 },
         calc: { label: "Calcule le rapport largeur ÷ hauteur du rectangle (au centième)", value: Math.round((w / h) * 100) / 100, round: 0.01 },

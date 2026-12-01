@@ -3632,6 +3632,13 @@ function screenSummary() {
 function screenRandom(back) {
   const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
   if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
+  /* 01.12 (commentaire de l'auteur monomes-4 : « piocher au hasard dans toutes les rubriques, dont curieux et histoire ») :
+     chaque élément a la même chance : notion, trésor caché (CURIEUX du système du profil) ou récit (HISTOIRE). */
+  const sys = (state.profile && state.profile.system) || "CH";
+  const cur = typeof CURIEUX !== "undefined" && typeof Curieux !== "undefined" ? CURIEUX.filter((c) => !c.sys || c.sys === sys) : [];
+  const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, tir = Math.floor(Math.random() * (ids.length + cur.length + nh));
+  if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back);
+  if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back);
   let q = null;
   for (let k = 0; k < 20 && !q; k++) {
     const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);

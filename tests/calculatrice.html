@@ -14,6 +14,11 @@ const st = (g, tr) => ({ profile: { system: "CH", grade: g, track: tr || "colleg
 const fin = (id, q, g, tr) => Engine.finalize(st(g || 11, tr), id, q);
 const V = (txt, v, extra) => ({ q: txt, spec: Object.assign({ kind: "value", value: v }, extra || {}) });
 const S = (q, inp) => checkAnswer(q.spec, inp).status;
+/* 0. 01.12 : probabilité → « 86 % » accepté et touche % au pavé (spec.pctOk) ; pas ailleurs */
+{ const q = fin("proba", V("Quelle est la probabilité de tirer une boule rouge ?", 0.86), 12);
+  ok(q.spec.pctOk && S(q, "86 %") === "correct" && S(q, "43/50") === "correct", "proba : 86 % refusé");
+  ok(typeof keysFor !== "function" || keysFor(q.spec).includes('data-k="%"'), "proba : pas de touche %");
+  const r = fin("prop", V("Quel est le prix de 3 kg ?", 0.86), 12); ok(!r.spec.pctOk, "prop : % accepté hors probabilités"); }
 /* 1. échantillon, à plusieurs niveaux (11e CO, 1re Collège, MP 1re) */
 for (const [g, tr] of [[11], [12], [12, "mp"]]) {
   const lab = g + (tr || "");
