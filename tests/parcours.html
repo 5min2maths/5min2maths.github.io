@@ -592,7 +592,8 @@ const keep = typeof state !== "undefined" ? state : null;
 try {
   const S10 = st(10), S9 = st(9), S11 = st(11);
   /* HORS_CO[10] et formes de 10e : tirées en 10e, jamais en 9e ni en 11e */
-  const F = [["litelab", 2, ["solde", "pairs", "ages-futur"]], ["valnum", 2, ["moins-carre", "quot-deux"]], ["reduire", 2, ["decimaux"]], ["distrib", 3, ["dec-deux", "deuxlettres"]], ["litelab", 4, ["programme"]], ["distrib", 4, ["allee"]]];
+  /* 01.12 e (/contenu, 10e ch. 7 « prêt pour le test », niveaux = difficulté) : « pairs » (somme de trois impairs consécutifs) passe au niveau 3 de litelab, volontairement */
+  const F = [["litelab", 2, ["solde", "ages-futur"]], ["litelab", 3, ["pairs"]], ["valnum", 2, ["moins-carre", "quot-deux"]], ["reduire", 2, ["decimaux"]], ["distrib", 3, ["dec-deux", "deuxlettres"]], ["litelab", 4, ["programme"]], ["distrib", 4, ["allee"]]];
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d), c9 = cnt(S9, id, d, 40), c11 = cnt(S11, id, d, 40);
     ok(cs.every((k) => c[k] >= 4) && cs.every((k) => !c9[k] && !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 4 sur 80 chacune), jamais en 9e ni en 11e " + JSON.stringify(c)); }
   const v2 = cnt(S10, "valnum", 2, 120), v2b = cnt(S11, "valnum", 2, 80), q2 = []; for (let k = 0; k < 150; k++) { const q = Engine.make(S10, "litelab", 2); if (/nombre entier qui suit/.test(txt(q))) q2.push(q.code); }
@@ -667,7 +668,12 @@ try {
   const S10 = st(10), S11 = st(11);
   const F = [["pyth", 1, ["echelle-fenetre", "rando"]], ["pyth", 2, ["tyrolienne", "rampe-sol"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 1, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
   /* 30.11 (/entretien, test aléatoire) : 120 tirages → « échelle-fenêtre » (≈ 4 %) sortait parfois moins de 3 fois (≈ 1 fois sur 7) ; 360 tirages */
-  for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 360), c11 = cnt(S11, id, d, 60);
+  /* 01.12 e (/contenu, 10e ch. 8 « prêt pour le test ») : en 10e, on compte les formes TIRÉES (Engine.build, profil 10e) et non
+     plus 360 questions servies le même jour à un même élève (Engine.make) : l'anti-répétition des scènes (sceneStale) écarte
+     alors l'échelle et le cerf-volant après leur première apparition, et pyth 1 a maintenant assez d'autres formes (hypoténuse,
+     égalité) pour ne plus y revenir (1 sur 360 au lieu de ≥ 3). En 11e, Engine.make (qui écarte les formes réservées à la 10e). */
+  const cntB = (S, id, d, n) => { const c = {}; for (let s = 1; s <= n; s++) { const q = Engine.build(id, d, s, S.profile); if (!Engine.horsCO(S, id, q)) c[q.ctx || "-"] = (c[q.ctx || "-"] || 0) + 1; } return c; };
+  for (const [id, d, cs] of F) { const c = cntB(S10, id, d, 360), c11 = cnt(S11, id, d, 60);
     ok(cs.every((k) => c[k] >= 3) && cs.every((k) => !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 3 sur 360 chacune), jamais en 11e " + JSON.stringify(c)); }
   /* valeur exacte √n en 10e (a√b = 11e) : corrigé, étapes, réponse affichée */
   const simp = (q) => [q.sol, q.canon || "", ...(q.guide || []).flatMap((g) => [g.ask, g.sol])].join(" ");
@@ -732,7 +738,7 @@ const P = (s) => { try { return Expr.parse(s.replace(/,/g, ".").replace(/'/g, ""
 const eqOf = (t) => { const m = /(?:Résous|équation)\s*:?\s*(.+?) = (.+?)(?:\.\s|\s\?|\.$)/.exec(t); return m ? [P(m[1]), P(m[2])] : null; };
 try {
   const S10 = st(10), S11 = st(11);
-  const F = [["eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles", "angles-rect"]], ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 2, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
+  const F = [["eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles"]], ["probeq", 1, ["angles-rect"]], /* 01.12 e (10e ch. 9 « prêt pour le test ») : angles-rect (un angle aigu triple de l'autre) passe au niveau 1, volontairement */ ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 2, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 240), c11 = cnt(S11, id, d, 60);
     /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js paquet 11) : des formes de 10e sont reprises en 11e (même ctx, q.co = [11]) */
     const R11 = ["moins-paren", "impossible", "indeterminee", "carres-simples", "decparen", "paren3", "dec-deuxparen", "carres-deux", "ferme", "tirelire", "entrees", "angles", "angles-rect", "ages-capitaine", "billets", "troupeau"];
