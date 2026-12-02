@@ -79,10 +79,28 @@ pwa_head = ('<link rel="manifest" href="manifest.webmanifest">\n<meta name="them
 # 24.11 (chantier F2, chargement par niveau ; plan : tools/chargement.md) : docs/app.js = code commun ; un paquet par
 # niveau (docs/p-<niveau>.js) ; docs/start.js = app.js (démarrage). Le chargeur en ligne charge les paquets requis pour
 # le profil (son niveau et les niveaux inférieurs de sa filière), démarre l'app, puis charge les autres en arrière-plan.
+# 02.12 (/entretien poids, contenu propre à une classe découpé ; rapport tools/archive/entretien_poids_02-12.md) : fichiers
+# rangés dans le paquet des seules classes qui s'en servent, choisis par empreinte (tools/poids.py ordre : questions, leçons,
+# registres de la classe, COMPS et compléments, sujets RICH identiques aux sources ; TECH identique à la version d'avant).
+#   12s  = à partir de la 1re (jamais en 9e–11e)     11s = à partir de la 11e (jamais en 9e–10e)
+#   10p  = à partir de la 10e (jamais en 9e)          9s  = 9e seule (automatismes de fin de primaire)
+#   13n  = à partir de la 2e (Collège, MP, France ; jamais en 1re)   13c = idem sans la MP 2e
+#   mp34 = MP 3e–4e et France (jamais en MP 1re–2e)  frx = France seule (la MP 2e–4e garde fr_couv.js et fr_1re.js)
+DECOUPE_0212 = {
+    "primaire.js": "9s",
+    "ch1c_fct.js": "12s", "ch1c_f2b.js": "12s", "ch1c_alg.js": "12s", "ch1c_trous.js": "12s", "ch1c_trig.js": "12s", "ch_mp2.js": "12s",
+    "ch1c_arg.js": "11s", "ch1c_argact.js": "11s", "ch11_proba.js": "11s", "ch11_rep3d.js": "11s",
+    "ch1c_eq.js": "10p", "ch1c_sys.js": "10p", "act_eq1c.js": "10p", "act_sys1c.js": "10p", "ch11_gm.js": "10p", "riche_11c.js": "10p",
+    "ch11_no2.js": "10p", "ch11_fct.js": "10p", "act_ch11c.js": "10p", "act_10a.js": "10p", "act_10b.js": "10p",
+    "act_mp2.js": "13n", "act_2c.js": "13c", "defis_2c.js": "13c",
+    "ch_mp3.js": "mp34", "ch_mp4.js": "mp34", "riche_mp34.js": "mp34", "act_mp34.js": "mp34",
+    **{f: "frx" for f in ("fr_fin.js", "fr_2nde.js", "fr_lycee.js", "fr_college.js", "fr_trous.js", "fr_3e.js", "ref_fr.js", "fr_tle.js", "fr_act.js")},
+}
 def paquet(f):
     # 27.11 (agent poids, tools/poids.md) : histoires, questions curieuses et présentations = paquet « x », chargé en
     # arrière-plan après le premier écran ou à l'ouverture de leur page (withX, src/app.js) ; jamais avant le premier écran.
     if f in ("histoire.js", "curieux.js", "presente.js"): return "x"
+    if f in DECOUPE_0212: return DECOUPE_0212[f]
     if f.startswith("fr_"): return "fr"
     if f == "visu.js": return "11"  # 01.12 : outils et visualisations du CO (identités, Pythagore) ; débit et rotation : morceau « // @paquet 14 »
     if f in ("ch3c_ana.js", "act_col34.js", "act_col34b.js", "riche_col34.js"): return "14"  # 24.11 (25.11 : act_col34b.js, 2e série) : leçons actives et séries riches de 3e–4e Collège (paquet 14 : chargé en 3e et en 4e)
@@ -105,6 +123,7 @@ def paquet(f):
     if f in ("ch11_ang.js", "ch11_thales.js"): return "11s"  # 30.11 : générateurs Angles et Thalès de 11e : chargés à partir de la 11e, jamais en 9e–10e (empreinte identique)
     # riche_11c.js reste au paquet « 11 » (toutes les classes) : sujets pr10 et pct10 servis en 10e, ang11 / thal11 / proba11 en 1re, MP, FR (élève qui
     # coche ces notions en « Je prépare une évaluation ») ; l'empreinte (questions) ne le voit pas : contrôle tests/_rich11.html du 30.11
+    # 02.12 : riche_11c.js → paquet « 10p » (DECOUPE_0212 : jamais en 9e ; l'empreinte contrôle les sujets RICH depuis le 01.12)
     if f.startswith(("ch11", "riche_11", "act_ch11")) or f in ("act_prop11.js", "act_litt11.js", "act_11d.js"): return "11"
     if f == "primaire.js": return "9"  # 27.11 (agent primaire) : automatismes de fin de primaire, 9e en grande difficulté seulement
     if f in ("riche_9.js", "act_9a.js", "act_9b.js", "defis_9.js", "defis_910.js"): return "9"  # 25.11 : defis_9.js = défis propres à la 9e (PROBX)
@@ -125,7 +144,7 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s", "11s", "11o", "12s", "cos"]  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
+SEULS = ["9s", "10s", "11s", "11o", "12s", "cos", "10p", "13n", "13c", "mp34", "frx"]  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
@@ -133,26 +152,71 @@ CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des c
     "12": ["9", "10", "11", "12", "13", "11s", "12s"], "13": ["9", "10", "11", "12", "13", "11s", "12s"],
     "14": ["9", "10", "11", "12", "13", "14", "11s", "12s"], "15": ["9", "10", "11", "12", "13", "14", "15", "11s", "12s"],
     "12mp": ["9", "10", "11", "12", "mp", "11s", "12s"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr", "11s", "12s"],
-    "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr", "11s", "12s"], "15mp": NIV + ["11s", "12s"], "FR": NIV + ["11s", "12s"],
+    "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr", "11s", "12s"], "15mp": NIV + ["11s", "12s"], "FRc": NIV + ["11s", "12s"], "FRl": NIV + ["11s", "12s"],  # 02.12 : France collège (6e–3e) / lycée (2nde–Tle)
 }
+# 02.12 (DECOUPE_0212) : paquets découpés, ajoutés aux classes qui s'en servent.
+for _c in CLASSES:
+    CLASSES[_c] = CLASSES[_c] + (["10p"] if _c != "9" else []) + (["13n"] if _c in ("13", "14", "15", "13mp", "14mp", "15mp", "FRc", "FRl") else []) \
+        + (["13c"] if _c in ("13", "14", "15", "14mp", "15mp", "FRc", "FRl") else []) + (["mp34"] if _c in ("14mp", "15mp", "FRc", "FRl") else []) + (["frx"] if _c in ("FRc", "FRl") else [])
 TOUS = list(CLASSES)
 assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
 # 29.11 (/entretien poids) : un fichier source peut être découpé en MORCEAUX consécutifs par des lignes
 # « // @paquet <étiquette> » (colonne 0, entre deux instructions de premier niveau) : le morceau qui suit va dans ce
 # paquet (« - » : retour au paquet du fichier, paquet()). Les pages de test et dist/ chargent toujours le fichier entier :
 # même code, même ordre. Seule la version publiée (docs/) range chaque morceau dans le segment de son paquet.
+# 02.12 (/entretien poids) : morceau retiré de certaines classes (empreinte identique, tools/poids.py ordre) : étiquette
+# dérivée « <paquet>-<classes retirées> », ajoutée aux classes qui gardent le paquet d'origine.
+RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau, puis toutes ensemble)
+    "act_2c.js": ["FRc"],
+    "act_col34.js": ["FRc"],
+    "act_col34b.js": ["FRc"],
+    "act_mp34.js": ["FRc", "FRl"],
+    "ch11_rep3d.js": ["13mp", "FRc", "FRl"],
+    "ch1c_alg.js": ["FRc"],
+    "ch1c_arg.js": ["13mp", "FRc", "FRl"],
+    "ch1c_argact.js": ["13mp", "FRc", "FRl"],
+    "ch1c_f2b.js": ["FRc"],
+    "ch1c_trous.js": ["13mp", "FRc", "FRl"],
+    "ch2c.js": ["FRc"],
+    "ch3c_ana.js": ["FRc"],
+    "ch3c_geo.js": ["FRc"],
+    "ch4c_ana.js": ["FRc"],
+    "ch4c_trous.js": ["FRc", "FRl"],
+    "ch_mp2.js": ["12"],
+    "ch_mp3.js": ["FRc", "FRl"],
+    "ch_mp4.js": ["FRc", "FRl"],
+    "defis_2c.js": ["FRc"],
+    "fr_lycee.js": ["FRc"],
+    "fr_tle.js": ["FRc"],
+    "riche_2c.js": ["13mp", "FRc"],
+    "riche_col34.js": ["FRc"],
+    "riche_mp1.js": ["FRc", "FRl"],
+    "riche_mp34.js": ["FRc", "FRl"],
+    "variantes.js@3": ["9", "10", "11", "12", "13mp", "FRc", "FRl"],
+    "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
+}
+def retire(k, sans):
+    assert k and k != "x" and all(c in CLASSES for c in sans), (k, sans)
+    e = k + "-" + "-".join(sans)
+    if e not in SEULS:
+        SEULS.append(e)
+        for c in CLASSES:
+            if k in CLASSES[c] and c not in sans: CLASSES[c].append(e)
+    return e
 MARQUE = re.compile(r"^// @paquet (\S+)[^\n]*\n", re.M)
 def morceaux(f):
     t = (SRC / f).read_text()
     m = list(MARQUE.finditer(t))
-    if not m: return [(f, paquet(f), t)]
+    if not m: return [(f, retire(paquet(f), RETIRE_0212[f]) if f in RETIRE_0212 else paquet(f), t)]
     bornes = [(0, "-")] + [(x.start(), x.group(1)) for x in m]
     out = []
     for j, (a, k) in enumerate(bornes):
         b = bornes[j + 1][0] if j + 1 < len(bornes) else len(t)
         k = paquet(f) if k == "-" else k
-        assert k in [""] + NIV + SEULS, (f, k)
-        if t[a:b].strip(): out.append((f if j == 0 else "%s@%d" % (f, j), k, t[a:b]))
+        assert k in ["", "x"] + NIV + SEULS, (f, k)  # 02.12 : « x » = à la demande (sujet blanc EVACOM, src/riche_11c.js)
+        n = f if j == 0 else "%s@%d" % (f, j)
+        if n in RETIRE_0212: k = retire(k, RETIRE_0212[n])
+        if t[a:b].strip(): out.append((n, k, t[a:b]))
     return out
 PIECES = [m for f in JS if f != "app.js" for m in morceaux(f)]
 TEXTE = {n: x for n, _, x in PIECES}
@@ -185,7 +249,7 @@ loader = """<script>
   window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
-    if (p.system === "FR") return C.FR ? "FR" : null;
+    if (p.system === "FR") { var f = +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
     var g = +p.grade, k = g + (p.track === "mp" && g >= 12 ? "mp" : "");
     return C[k] ? k : null;
   }

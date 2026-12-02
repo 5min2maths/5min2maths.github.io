@@ -483,6 +483,30 @@
 // sous-question], fig?, chk? }. chk (contrôle des tests, jamais affiché) : ["eq" | "ne", A, B, env?] = égalité
 // (ou non) des formules TeX A et B (variables tirées au hasard, sauf celles de env) ; ["iso", formule, solution].
 // Ici dans le paquet 11 (riche_11c.js) : le parcours n'est proposé qu'aux élèves de 11e.
+// 02.12 (/entretien poids) : le sujet blanc lui-même (EVACOM et ses écrans, ≈ 30 Ko gzip) est dans le paquet « x » de la
+// version publiée (après le premier écran, ou à l'ouverture : evacomGo) ; restent ici la carte et ses contrôles.
+function evacomOk() { return !!(typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && +state.profile.grade === 11); }
+// Sujet en cours de la version actuelle (avant le paquet x, quelques instants après l'ouverture : version non vérifiée ;
+// screenEvacom la revérifie).
+const evacomCur = () => !!(state.evacom && state.evacom.items && (typeof EVACOM === "undefined" || state.evacom.v === EVACOM.V));
+// 24.11 : en attente de relecture par l'enseignant (corrigés d'un contenu d'examen) : visible sur le site publié seulement
+// en mode auteur (…/#auteur) ; partout ailleurs (pages de test, copie locale) comme prévu. Passer à true après relecture.
+const EVACOM_OUVERT = false;
+function evacomCard() {
+  /* 01.12 (commentaire de l'auteur, Jour J : « ne pas mettre au format cantonal ») : plus de mention de l'épreuve cantonale */
+  if (!evacomOk()) return "";
+  if (!EVACOM_OUVERT && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
+  /* 01.12 (décision de l'enseignant) : sujet blanc proposé à partir d'avril seulement (évaluation bilan de fin mai), sauf en mode auteur */
+  const mois = +String(day()).slice(5, 7);
+  if (!(mois >= 4 && mois <= 7) && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
+  const E = state.evacom, cur = evacomCur(), last = E && E.runs && E.runs.length ? E.runs[E.runs.length - 1] : null, open = cur && !E.done;
+  return `<div class="card flat stack evc-card"><div class="eyebrow">🎓 Évaluation bilan de 11e · fin d'année</div><h3>Sujet blanc d'évaluation bilan</h3>
+    <p class="small muted">95 minutes : partie 1 sans calculatrice, partie 2 avec ; dans chaque partie, des questions de plus en plus difficiles (★ à ★★★). Un nouveau sujet à chaque fois, un corrigé détaillé, puis ce qu'il te reste à retravailler.</p>
+    <button class="btn-sec" id="evacom">📝 ${open ? "Reprendre mon sujet blanc" : "Faire un sujet blanc"}</button>
+    ${last ? `<p class="small muted">Dernier sujet blanc : ${last.juste} question${last.juste > 1 ? "s" : ""} juste${last.juste > 1 ? "s" : ""} sur ${last.n}${cur && E.done ? ` · <button type="button" class="btn-ghost small" id="evcbilan">voir le bilan</button>` : ""}</p>` : ""}</div>`;
+}
+function evacomGo(f) { if (typeof screenEvacom === "function") return f(); withX(f); }
+// @paquet x — 02.12 (/entretien poids) : sujet blanc EVACOM et ses écrans, chargés à la demande (evacomGo)
 const EVACOM = (function () {
   const r6 = (v) => Math.round(v * 1e6) / 1e6;
   const N = (v) => { const s = r6(v) < 0 ? "-" : ""; let [i, f] = String(Math.abs(r6(v))).split("."); if (i.length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return s + i + (f ? "{,}" + f : ""); };
@@ -947,30 +971,12 @@ const EVACOM = (function () {
 // Écrans du parcours EVACOM. Entrée : case « Évaluation » (22.11 ; plus dans Progrès depuis le 25.11) (pas de case sur l'accueil : règle des 6 cases).
 // state.evacom = { v, items: [{ s, f, seed }], date, done: { date, marks, n, juste, partie, faux } | null, runs: [{ date, n, juste, partie, faux }] }.
 let evcBack = "test";
-function evacomOk() { return !!(typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && +state.profile.grade === 11); }
-const evacomCur = () => !!(state.evacom && state.evacom.items && state.evacom.v === EVACOM.V);
 function evacomNew() {
   const E = state.evacom || {};
   state.evacom = { v: EVACOM.V, items: EVACOM.plan(E.v === EVACOM.V ? E.items : null), date: day(), done: null, runs: (E.runs || []).slice(-20) };
   save();
 }
 function evacomQs() { return state.evacom.items.map((it) => EVACOM.build(it)); }
-// 24.11 : en attente de relecture par l'enseignant (corrigés d'un contenu d'examen) : visible sur le site publié seulement
-// en mode auteur (…/#auteur) ; partout ailleurs (pages de test, copie locale) comme prévu. Passer à true après relecture.
-const EVACOM_OUVERT = false;
-function evacomCard() {
-  /* 01.12 (commentaire de l'auteur, Jour J : « ne pas mettre au format cantonal ») : plus de mention de l'épreuve cantonale */
-  if (!evacomOk()) return "";
-  if (!EVACOM_OUVERT && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
-  /* 01.12 (décision de l'enseignant) : sujet blanc proposé à partir d'avril seulement (évaluation bilan de fin mai), sauf en mode auteur */
-  const mois = +String(day()).slice(5, 7);
-  if (!(mois >= 4 && mois <= 7) && location.protocol === "https:" && !(typeof isAuthor === "function" && isAuthor())) return "";
-  const E = state.evacom, cur = evacomCur(), last = E && E.runs && E.runs.length ? E.runs[E.runs.length - 1] : null, open = cur && !E.done;
-  return `<div class="card flat stack evc-card"><div class="eyebrow">🎓 Évaluation bilan de 11e · fin d'année</div><h3>Sujet blanc d'évaluation bilan</h3>
-    <p class="small muted">95 minutes : partie 1 sans calculatrice, partie 2 avec ; dans chaque partie, des questions de plus en plus difficiles (★ à ★★★). Un nouveau sujet à chaque fois, un corrigé détaillé, puis ce qu'il te reste à retravailler.</p>
-    <button class="btn-sec" id="evacom">📝 ${open ? "Reprendre mon sujet blanc" : "Faire un sujet blanc"}</button>
-    ${last ? `<p class="small muted">Dernier sujet blanc : ${last.juste} question${last.juste > 1 ? "s" : ""} juste${last.juste > 1 ? "s" : ""} sur ${last.n}${cur && E.done ? ` · <button type="button" class="btn-ghost small" id="evcbilan">voir le bilan</button>` : ""}</p>` : ""}</div>`;
-}
 // 02.12 : titre d'un niveau (★ application directe, ★★ enchaînements, ★★★ problèmes), affiché quand le niveau change.
 const evcLvH = (qs, i) => (i === 0 || qs[i - 1].p !== qs[i].p || qs[i - 1].n !== qs[i].n ? `<h4 class="evc-lv-h"><span class="evc-st">${EVACOM.LV[qs[i].n][0]}</span> ${EVACOM.LV[qs[i].n][1]}</h4>` : "");
 function screenEvacom(fresh) {
@@ -1056,6 +1062,8 @@ function screenEvacomResult() {
   document.getElementById("again").onclick = () => screenEvacom(true);
   document.getElementById("home").onclick = () => { homeTab = evcBack; screenHome(); };
 }
+
+// @paquet 11o — 02.12 : formes de 11e (Fonctions, Transformations…), 11e seule
 
 /* ===================== 30.11 : 10. Fonctions de 11e (repere, tabval, affine, fctlec) =====================
    Modelé sur les évaluations « Fonctions » de 11e de l'enseignant (années précédentes) et la théorie de 11e (notion de

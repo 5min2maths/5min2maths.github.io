@@ -190,3 +190,38 @@ Plus de segments par classe (11e : 16 → 22) : la compression par segment coût
 - `defis.js` (501 Ko, le plus gros fichier commun) : s'exécute désormais à sa place (chantier « ordre » ci-dessus).
 - France : charge tout (`need` FR) ; seulement en aperçu (`#france`).
 - MathJax (2,1 Mo, déjà minifié) : inchangé.
+
+## Contenu propre à une classe découpé (02.12, /entretien poids)
+
+Critère d'ouverture « Poids ». Méthode : pour chaque classe et chaque morceau chargé, empreinte de la classe sans ce
+morceau (questions, leçons, registres de la classe, sujets RICH ; harnais d'essai jetable, une page fille par essai) ;
+puis tous les retraits ensemble, pour toutes les classes (France 6e à Tle une à une), et comparaison avec la version
+d'avant, TECH (grille du Jour J) compris. Fichiers d'écran que l'empreinte ne voit pas gardés partout : référentiels
+(`ref_*.js`), `visu.js`.
+
+- `build.py` **DECOUPE_0212** : fichiers rangés dans un paquet de classes (12s : à partir de la 1re ; 11s : à partir de
+  la 11e ; 10p : jamais en 9e ; 9s : 9e seule pour primaire.js ; 13n / 13c : à partir de la 2e ; mp34 : MP 3e–4e et
+  France ; frx : France seule). Marqueurs de `variantes.js`, `defis_sec2.js`, `ch1c_eq.js` changés de même.
+- `build.py` **RETIRE_0212** : morceau retiré de quelques classes seulement (étiquette dérivée « paquet-classes »).
+- **France en deux clés** (chargeur, `tools/poids.py`, `tests/poids.html`) : FRc = 6e–3e, FRl = 2nde–Tle.
+- **Sujet blanc EVACOM** (`src/riche_11c.js`) : EVACOM et ses écrans en morceau « x » (chargé après le premier écran ou à
+  l'ouverture, `evacomGo`) ; la carte reste au premier écran de la 11e.
+- « Explorer au hasard » (auteur) passe par `withX` : CURIEUX et HISTOIRE chargés avant le tirage.
+- Empreinte de `tools/poids.py` : + COMPS, PROB_EXTRA, HINTS_EXTRA, LESSONS_EXTRA (par notion de la classe). TECH n'y est
+  pas : il diffère déjà des sources pour les classes qui ne chargent pas 11o / 9s / 10s (à revoir).
+
+| Premier écran (gzip) | 28.11 matin (plafond) | 02.12 avant | 02.12 après |
+|---|---|---|---|
+| Nouvel élève | 740 | 696 | 697 |
+| 9e | – | 1'452 | 1'089 |
+| 10e | – | 1'479 | 1'303 |
+| 11e | 1'355 | 1'545 | 1'404 |
+| 1re Collège | 1'435 | 1'521 | 1'433 |
+| 2e / 3e / 4e Collège | – | 1'521 / 1'680 / 1'795 | 1'528 / 1'687 / 1'802 |
+| MP 1re / 2e / 4e | 1'790 (MP 2e) | 1'572 / 1'894 / 2'168 | 1'461 / 1'446 / 1'952 |
+| France 6e–3e (4e) | 2'060 | 2'168 | 1'578 |
+| France 2nde–Tle | – | 2'168 | 1'979 |
+
+Coût du découpage : plus de segments compressés séparément (11e 26 → 47) ; 2e–4e Collège +5 à +7 Ko.
+Reste au-dessus du 28.11 matin : la 11e (+49 Ko), dont le contenu propre a grandi depuis (chapitres « prêts pour le
+test », 11o ≈ 85 Ko de formes de 11e, nécessaires au premier écran).
