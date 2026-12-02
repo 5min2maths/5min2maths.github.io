@@ -24,3 +24,4 @@ tests/_poids_data.js
 __pycache__/
 # 02.12 : sondes jetables des agents (tests/_*.html) jamais emportées par publier.sh (les fichiers déjà suivis restent suivis)
 tests/_*.html
+docs/_*.html
