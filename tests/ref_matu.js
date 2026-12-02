@@ -124,6 +124,8 @@
     /* 02.12 (/contenu, 2e semestre) : 7. Degré 2 */
     chapPret12("7. Degré 2", "M1C07", ["eq2", "eq2disc", "eq2fact", "probeq2", "eq3", "f2", "f2expr", "inter", "ineq2", "trinfact", "optim", "bicarre", "f2formes", "f2trois", "interpar", "ineqfrac", "eqirr"],
       ["1.AL.05a", "1.AL.05b", "1.AL.05c", "1.AL.05d", "1.AL.05e", "1.AL.06a", "1.AL.06b", "1.AL.06c", "1.FO.07a", "1.FO.07b", "1.FO.07c", "1.FO.08a", "1.FO.08b", "1.FO.08c", "1.FO.09a", "1.FO.09b", "1.FO.09c", "1.FO.09d", "1.FO.12b", "1.FO.12c"]);
+    chapPret12("8. De Thalès à Pythagore", "M1C08", ["pyth", "pythfig", "thales", "simil", "pythrec", "euclide", "droitesrem", "exactes", "geocomb"],
+      ["1.GE.03a", "1.GE.03b", "1.GE.03c", "1.GE.03d", "1.GE.03e", "1.GE.03f", "1.GE.04b", "1.GE.04c", "1.GE.04d"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();
