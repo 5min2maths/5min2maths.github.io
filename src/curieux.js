@@ -782,10 +782,11 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "magie", fam: "enigme", uses: ["idrem", "parenth"], outil: "le calcul littéral : avec x à la place du nombre choisi, (x + a)² − x(x + 2a) se réduit à a² : x disparaît.",
     make() {
       const a = pk([3, 4, 5, 6, 7, 8]), x = R.int(12, 39);
-      return { titre: "Le tour de magie", q: "« Pense à un nombre. Ajoute " + a + ", puis élève le résultat au carré. Ensuite, calcule ton nombre multiplié par (ton nombre + " + 2 * a + "), et soustrais-le du carré. Je devine ton résultat ! »",
+      /* 02.12 (commentaire de l'auteur sur cur-magie-8mu : « énoncé pas super clair ») : les étapes du tour, une par ligne, avec deux résultats nommés A et B. */
+      return { titre: "Le tour de magie", q: "Un magicien te dit : « Pense à un nombre entier.<br>① Ajoute-lui " + a + ", puis élève le résultat au carré : c'est le nombre A.<br>② Ajoute " + 2 * a + " à ton nombre de départ, puis multiplie le résultat par ton nombre de départ : c'est le nombre B.<br>③ Calcule A − B. Je devine ton résultat ! »",
         bet: { q: "Comment le magicien peut-il deviner ?", choices: ["Il ne peut pas : chacun trouve un résultat différent", "Tout le monde trouve le même résultat", "Il devine seulement si le nombre est pair"], good: 1 },
-        calc: { label: "Fais le tour avec le nombre " + x + " : quel résultat trouves-tu ?", value: a * a },
-        reveal: M("(" + x + " + " + a + ")^2 - " + x + " \\cdot " + (x + 2 * a) + " = " + N((x + a) ** 2) + " - " + N(x * (x + 2 * a)) + " = " + a * a) + ". Avec " + M("x") + " : " + M("(x + " + a + ")^2 - x(x + " + 2 * a + ") = x^2 + " + 2 * a + "x + " + a * a + " - x^2 - " + 2 * a + "x = " + a * a) + ". Le nombre choisi disparaît : le résultat est toujours " + a * a + "." };
+        calc: { label: "Fais le tour avec le nombre " + x + " : combien vaut A − B ?", value: a * a },
+        reveal: "A = " + M("(" + x + " + " + a + ")^2 = " + N((x + a) ** 2)) + " et B = " + M("(" + x + " + " + 2 * a + ") \\cdot " + x + " = " + N(x * (x + 2 * a))) + ", donc " + M("A - B = " + a * a) + ". Avec " + M("x") + " : " + M("(x + " + a + ")^2 - x(x + " + 2 * a + ") = x^2 + " + 2 * a + "x + " + a * a + " - x^2 - " + 2 * a + "x = " + a * a) + ". Le nombre choisi disparaît : le résultat est toujours " + a * a + "." };
     } });
   add({ key: "cadre", fam: "paradoxe", uses: ["probeq2"], outil: "un problème du 2e degré : (L + 2x)(l + 2x) = 2 · L · l, puis la formule (ou la factorisation).",
     make() {

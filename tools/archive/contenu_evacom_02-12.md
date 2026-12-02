@@ -1,0 +1,73 @@
+# /contenu 02.12 — sujet blanc d'évaluation bilan de 11e refait (trois niveaux, niveau réel)
+
+Branche `agent/contenu`. Commentaires de l'auteur du 01.12 : « Pas plusieurs niveaux de difficulté comme pour une
+évaluation ordinaire ? » ; « c'est pas tout à fait le niveau attendu […] une bonne préparation basique mais pas
+suffisamment poussée ». Décision du 01.12 : 3 niveaux de difficulté croissante ; format gardé (95 min, partie 1 sans
+calculatrice 50 min, partie 2 avec 45 min) ; aucune mention de l'épreuve cantonale.
+
+## 1. Analyse des épreuves 2018 → 2025
+
+Sources déposées le 01.12 (`~/DATA/Enseignement/Sources/Officiel/Livres Cycle/EVACOM/<dossier 2018-2025>/`, lues
+avec pdftotext ; 2023 : formules en images, reconstituées par les critères). Synthèse dans `tools/evacom.md`
+(format, barème et critères, thèmes par partie, niveau réel), sans recopier les énoncés. En bref :
+- 50 à 70 points, 10 à 14 questions ; partie 1 ≈ 30 pts de technique avec pièges (racines mêlées aux fractions,
+  identités à coefficients fractionnaires, factorisations en deux étapes) et un problème final (figure + équation,
+  π = 3, programme de calcul) ; partie 2 ≈ 25 pts dont 2 à 3 problèmes de solides à 4 à 7 points (problèmes inverses,
+  Pythagore dans l'espace, valeur exacte puis arrondi, pourcentages de remplissage, débordement).
+- Critères : un point par étape (formule, calcul intermédiaire, réponse « juste, équivalente ou cohérente ») ;
+  réponse sans justification = 0 ; écriture mathématique 2 pts et arrondis intermédiaires 1 pt pour toute l'épreuve.
+
+## 2. Nouveau sujet (`src/riche_11c.js`, section « Parcours EVACOM »)
+
+14 emplacements (un par thème), 7 par partie, chacun avec son niveau : partie 1 = ★ calculs, ★ développer, ★★
+factoriser, ★★ racines / notation scientifique, ★★ vérifier / identités / formules / 2e degré, ★★★ problème
+littéral, ★★★ preuves ; partie 2 = ★ équations, ★ Pythagore, ★★ grandeurs, ★★ mise en équation, ★★ Thalès /
+agrandissement, ★★★ solides composés, ★★★ volumes. 63 formes (3 à 6 par emplacement), 41 nouvelles :
+- racines mêlées aux fractions (√a·√b, √a : √b, ∛ d'une fraction, (a√b + c)(a√b − c), 0,d̄, √(a² + b²) / (√a² + √b²)) ;
+- développer à deux variables, coefficients fractionnaires, puissances de monômes ; factoriser en deux étapes,
+  trinômes avec mise en évidence, x² − (2p/q)x + p²/q², bicarré, a²/b² y² − c² ;
+- extraire (√(2⁴·c·m²), √n·√n·√c), compléter √N = …√c et k∛… = ∛M, encadrer au dixième, intrus, notation
+  scientifique sans calculatrice ;
+- « −3 est-il solution ? » (degré 3) + compléter un carré, identités à trous, formules avec racines ;
+- problèmes : bordure, rectangle qui est un carré (aire en x²), piscine avec π = 3, cône-pyramide (côté doublé →
+  hauteur ÷ 4) ; preuves : programme de calcul (traduire, inverser, expliquer), périmètre multiple de m, (n + k)² −
+  (n − k)², (n − k)(n + k) + k² = n² ;
+- équation où les x² s'éliminent, équation à dénominateurs r et 2r ; Pythagore : réciproque / contraposée nommées,
+  côtés en racines, triangle avec hauteur, poteau vérifié au laser ;
+- losange (dam², dm → m, côté par Pythagore), notation scientifique en contexte (pièces, riz, gouttes), unités et
+  conversions ; mise en équation « il lui manque » (genre accordé), nombre et son carré ;
+- tente cube + pyramide (arête par racine cubique, apothème, tissu), tente pavé + pyramide (arête du toit par la
+  demi-diagonale), sablier (valeur exacte, ⅓ du cylindre, sable = réduction k³), crayon (longueur du cylindre à partir du
+  volume total) ; bac et boule (débordement), verre conique rempli à une fraction (capacité, diamètre, hauteur de l'eau
+  = h·∛f), boule et cylindre (p % de moins), puits (capacité, profondeur, temps de pompage), coupe de dessert.
+
+Écrans : repère ★ / ★★ / ★★★ (titre de niveau à chaque changement, étoiles sur chaque question) dans le sujet, le
+corrigé (même ordre) et le bilan (score par niveau, conseil : « commence par les ★ » ou « vise les ★★ »). Consignes :
+une ligne sur les niveaux, « une réponse sans justification ne vaut rien ». Version du sujet (`EVACOM.V = 2`) : un
+sujet enregistré avant le 02.12 est remplacé, l'historique reste. Retirés : QCM « mets une croix », nommer des solides
+(repris dans « La tente de fête »), devises, calcul à la calculatrice seule, échelle contre un mur, diagonale du pavé (« ranger des nombres » reste).
+
+## 3. Vérification
+
+- Chaque forme porte des contrôles `chk` (égalités TeX évaluées en des points tirés, formules isolées réinjectées,
+  encadrements) : 4'298 contrôles sur 30 graines × 63 formes, 0 faux (`tests/seance.html#section=evacom`, enrichie :
+  niveaux croissants par partie, repères affichés, corrigé dans le même ordre, bilan par niveau, pas de mention
+  cantonale, ancien sujet remplacé).
+- Relecture de 2 tirages par forme (sonde non commitée `tests/_evc_dbg.html#dump`) : corrigés refaits à la main,
+  vraisemblance (pyramide de 60 cm sur 2 cm de base écartée, « 1(x − 3) », « l'aire de le bassin », dénominateurs
+  63 sans calculatrice, « places de concert … tous », 5 = 5 dans la mise en équation : corrigés).
+
+## 4. Deux autres commentaires
+
+- fracops-4-7a290r (11e, « énoncé pas clair ») : défi « A et B » de `src/ch11_no2.js` : fractions en formules, A et B
+  posés, une consigne par case.
+- cur-magie-8mu (4e Collège, « énoncé pas super clair ») : « Le tour de magie » de `src/curieux.js` : étapes ①②③ une
+  par ligne, nombres A et B nommés, case « combien vaut A − B ? ».
+
+## À décider (enseignant)
+
+- Niveau ★★★ : assez exigeant ? Longueur réelle (14 questions de 2 à 4 sous-questions en 95 min) : à essayer.
+- Faut-il garder une question « nommer des solides » à part (2023, 2025) ?
+- `EVACOM_OUVERT` reste à false (visible en mode auteur seulement) jusqu'à la relecture.
+
+Planche de captures 360 px : `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
