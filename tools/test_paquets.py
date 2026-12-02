@@ -88,6 +88,11 @@ async def scenario(port, url):
         await ev("screenHome(), 1")
         ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
         ok(sansx(ap) == D["C"]["11"], "élève de 11e : aucun autre segment exécuté après l'accueil")
+        # 02.12 (/entretien poids) : sujet blanc EVACOM dans le paquet x : absent avant l'accueil, son écran s'ouvre (evacomGo)
+        ev0 = val(await ev("typeof EVACOM === 'undefined' || window.__packsAtStart.every((i) => window.__ordre.X.indexOf(i) < 0)"))
+        evx = val(await ev("new Promise((ok) => { evacomGo(() => screenEvacom()); const t0 = Date.now(); (function w() { const a = document.querySelector('#app'); if (a && /Partie 1/.test(a.textContent) && typeof EVACOM !== 'undefined') ok(1); else if (Date.now() - t0 > 8000) ok(0); else setTimeout(w, 50); })(); })"))
+        ok(ev0 and evx == 1, "élève de 11e : sujet blanc hors du premier chargement, ouvert à la demande (" + str(evx) + ")")
+        await ev("screenHome(), 1")
         await erreurs()
 
         # 3. changement de classe : rechargement avec le code de la classe, positionnement, questions

@@ -55,6 +55,19 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## /entretien 02.12 — poids du premier chargement (branche agent/entretien, À FUSIONNER ; rapport `archive/entretien_poids_02-12.md`)
+- Contenu propre à une classe découpé : `build.py` DECOUPE_0212 (fichiers dans le paquet des seules classes qui s'en
+  servent) et RETIRE_0212 (morceaux retirés de quelques classes) ; France en deux clés (6e–3e / 2nde–Tle) ; sujet blanc
+  EVACOM en morceau « x » (chargé après le premier écran ou à l'ouverture) ; « Explorer au hasard » via withX.
+- Premier écran gzip, avant → après : 9e 1452 → 1089, 10e 1479 → 1303, **11e 1545 → 1404**, **1re 1521 → 1433**,
+  **MP 2e 1894 → 1446**, **4e FR 2168 → 1578**, Tle FR 2168 → 1979, nouvel élève 696 → 697 ; 2e–4e Collège +5 à +7
+  (plus de segments). Plafonds de `tests/poids.html` = mesures + 3 Ko.
+- Plafonds du 28.11 matin : 1re, MP 2e, France, nouvel élève dessous ; **11e encore +49 Ko** (formes de 11e ajoutées
+  depuis, nécessaires au premier écran).
+- Empreinte de `tools/poids.py ordre` : + COMPS, PROB_EXTRA, HINTS_EXTRA, LESSONS_EXTRA. TECH (grille du Jour J) diffère
+  déjà des sources pour les classes sans 11o / 9s / 10s (inchangé par ce découpage) : à revoir.
+- Publication : 87 segments au lieu de 49 (docs/s49.js à s86.js nouveaux : `git add -A docs` de publier.sh les prend).
+
 ## /contenu 02.12 après-midi — sujet blanc recalé sur le champ 2026-27 du 26.10 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_evacom_02-12.md`, section « Après-midi »)
 - Champs officiels 2026-27 LS / LC / CT (version du 26.10) synthétisés dans `tools/evacom.md` (tableau commun / LS et LC / LS / CT) :
   ils donnent le NIVEAU D'ATTENTE de tous les élèves de 11e et servent de référence aux audits de niveau 11e (différenciation
@@ -625,6 +638,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
       et 2) et de la 1re Collège ; rotation des 8 compétences + test complet du chapitre en place.
 - [ ] Niveau : notions de 11e et 1re Collège au niveau du plan d'études (audit), contrôlées par l'enseignant.
 - [ ] Poids : premier chargement revenu sous les plafonds du 28.11 matin (contenu propre à une classe découpé).
+      02.12 : découpé ; 1re, MP, France, nouvel élève sous les plafonds ; 11e 1404 Ko (plafond 1355).
 - [ ] Séance : vraiment ≈ 5 minutes (mesure élèves Claude), aucun blocage (sorties, pavé, boutons).
 - [ ] Tests : suite complète verte, sans page « muette » (pages cassées réparées ou supprimées).
 - [ ] Données : page de confidentialité relue par l'enseignant ; statistiques et commentaires conformes (Google ou
