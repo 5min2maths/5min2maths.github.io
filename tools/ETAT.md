@@ -120,7 +120,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Le sujet blanc (refait le 02.12 sur les épreuves 2018–2025) suit l'ancien champ. Le champ de l'EVACOM va bouger : dès qu'il
   est connu, recaler chapitre par chapitre ; chapitres sans exercices type EVACOM → formes modelées sur les évaluations de
   l'enseignant, les MER 11e et le référentiel cycle, au même format (★ / ★★ / ★★★). Pas d'ouverture aux élèves avant.
-- Précisions (02.12) : champ 2026-27 reçu (version du 26.10, LS / LCF / CT ; sujet blanc en LS seulement, les trois champs =
+- Précisions (02.12) : champ 2026-27 reçu (version du 26.10, LS / LC / CT ; sujet blanc en LS seulement, les trois champs =
   niveaux d'attente de tous les élèves de 11e) ; les FONCTIONS entrent dans le champ en 2027-28 (à prévoir pour l'an prochain) ;
   questions « nommer des solides » = bouche-trou de l'ancien champ court : au plus une sous-question, pas de fixation.
 
