@@ -74,7 +74,9 @@ sin + cos connu). trigrel : la forme « angle obtus » (programme de 2e) n'est p
 ## Tests
 Sondes non commitées (`tests/_c1c.html` formes et techniques par niveau ; `tests/_cv12.html` 100–200 tirages par notion ×
 niveau, contrôles de `corrige_valeur.js`) : 0 écart sur les 32 notions des chapitres 7 à 10 et les notions de A.
-Suite (`tools/run_tests.sh`) : voir ETAT (résultat reporté). `tools/test_nom.py` : vert.
+Suite (`tools/run_tests.sh`) : corrige_valeur (c12, ch, defis, rouge&n=4), questions#section=qcm, ref_matu, ref_co,
+trouve_erreur, parcours#section=dec27 : verts ; poids : plafond de la 1re 1477 → 1515 Ko (mesure 1512, +35 Ko gzip, autres
+classes inchangées), vert ; `tools/poids.py ordre` (tous les profils) : vert ; `tools/test_nom.py` : vert.
 
 ## À décider (enseignant)
 1. « Trouve l'erreur » et « completer » sont désormais aux niveaux 1 ET 2 de 1re (exigence des tests trouve_erreur et du
@@ -84,6 +86,8 @@ Suite (`tools/run_tests.sh`) : voir ETAT (résultat reporté). `tools/test_nom.p
 3. f2formes : « lire h dans (x − h)² + k » est refusé comme trivial par le moteur en 1re : retiré du niveau 1. D'accord ?
 4. Démonstrations (Pythagore, Euclide, angle inscrit) : non saisissables, toujours dans les séries riches.
 
+## Planches à contrôler (360 px, une capture par forme nouvelle)
+`5min2maths-presentation/controle/{decisions,degre2,thales_pythagore,cercles,trigonometrie}_1c/index.html`.
+
 ## Reste à faire
-- Planches de contrôle 360 px : `5min2maths-presentation/controle/{degre2,thales_pythagore,cercles,trigonometrie,decisions}_1c/`.
 - Registre `tools/niveau.json` et tableau d'audit de `tools/niveau_1c.md` à mettre à jour pour les chapitres 7 à 10.

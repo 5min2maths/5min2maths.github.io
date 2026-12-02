@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6, branche agent/contenu) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,25 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 02.12 fin d'après-midi — décisions 1re (2, 5) et 1re Collège 2e semestre (ch. 7 à 10) « prêt pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_1c_s2_02-12.md`)
+- **Décision 2** : puissances littérales, l'élève écrit aᵐbⁿ (`src/expr.js` : exposant négatif = monôme réduit). **Décision 5** :
+  vrais niveaux 3 pour sys3 (nombre à 3 chiffres, placements, parabole quelconque), morceaux (trois morceaux), reduire,
+  parenth. `basket` : « autant de » au lieu de « 0 de plus » (toutes classes, texte seul).
+- **Échecs de la suite de 13 h 04 corrigés** (afd7e6f, e886029) : « Trouve l'erreur » de niveau 2 (monomes, distrib, idrem, eq2,
+  simil) et « completer » (idrem, 1.AL.02b) aussi au niveau 2 de 1re ; trouve_erreur et parcours#section=dec27 verts.
+- **ch. 7 Degré 2** (17 notions, 40 formes nouvelles), **ch. 8 De Thalès à Pythagore** (9 notions, 32), **ch. 9 Cercles** (3 notions,
+  10), **ch. 10 Trigonométrie** (3 notions, 11) : niveaux = difficulté, ≥ 3 techniques et ≥ 4 formes par niveau, TECH / COMPS de
+  1re, Jour J complet, compétences rattachées (`chapPret12` étendu aux ch. 7 à 10). TOUTE LA 1re COLLÈGE EST « PRÊTE POUR LE TEST ».
+  `src/ref_formes.js` : 1.FO.09b, 1.FO.09c, 1.FO.12b complétés ; 1.GE.01c suit les formes de 1re.
+- Tests : corrige_valeur (c12, ch, defis, rouge&n=4), questions#section=qcm, ref_matu, ref_co, trouve_erreur,
+  parcours#section=dec27 : verts (run_tests) ; poids : plafond 1re 1477 → 1515 (mesure 1512, +35 Ko gzip, autres classes
+  inchangées), vert ; `tools/poids.py ordre` : vert ; `tools/test_nom.py` : vert.
+- Planches 360 px à contrôler : `5min2maths-presentation/controle/{decisions,degre2,thales_pythagore,cercles,trigonometrie}_1c/`.
+- **À DÉCIDER** : (1) « Trouve l'erreur » et « completer » aux niveaux 1 ET 2 de 1re (tests et référentiel) : d'accord ?
+  (2) E9.3 arcs et secteurs : créer une notion au ch. 9 ? (3) f2formes : « lire h » retiré du niveau 1 (refusé comme trivial
+  par le moteur) : d'accord ? (4) démonstrations : toujours dans les séries riches.
+- Reste : registre `tools/niveau.json` et tableau de `tools/niveau_1c.md` pour les ch. 7 à 10.
 
 ## /contenu 02.12 — 1re Collège « prête pour le test », chapitres 1 à 6 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_1c_02-12.md`)
 - **Fait** : 1. Nombres, 2. Ensembles, 3. Argumenter, 4. Fonctions, 5. Degrés 0 et 1, 6. Calcul littéral (52 notions) au standard « prêt pour le test » :
