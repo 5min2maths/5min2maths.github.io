@@ -118,6 +118,15 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   séance → garde-fou 450 s + moyenne ≤ 300 s. RESTE (/entretien) : court signale rarement une question après la leçon fracconv avec
   les nombres de la leçon (5/8) malgré les 60 essais.
 
+## Feuille de route, 02.12 (session principale, master)
+- Tests muets : « ERR » compte comme un échec (lot.js et run_tests.sh) ; home_nav supprimé (onglets retirés le 22.11) ; free
+  réparé ; aperçus act_*_vue / free_vue sans erreur. corrige_valeur#jeu=co (profils 9e–11e, formes réservées ; aussi dans rouge).
+- **Jour J tiré sans profil** (src/qcm.js) : les formes réservées à la classe (tout le « prêt pour le test » 9e–11e) n'y sortaient
+  jamais → corrigé (Engine.build(…, profil)) ; même chose pour la question de démonstration de l'accueil et de la présentation FR.
+  ref_co passe de 45 s à 181 s (plus de tirages) : à surveiller.
+- RESTE sans profil : Engine.fromCode (liens #q-…, codes des commentaires : une forme réservée n'est pas reproductible) et les
+  grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
+
 ## PUBLICATION DU 01.12 REPORTÉE (deux annulations, échecs aléatoires) — publication unique du 02.12 au soir (enseignant)
 - Master ebc4492 (65 commits devant origin) : suite complète verte sauf `court.html` (11e début d'année libre : une séance
   estimée à 360 s > 330, tirage sans graine, vert 2 fois seul) ; 2e essai (rapide) : `separation.html` (« FR 2nde ·
