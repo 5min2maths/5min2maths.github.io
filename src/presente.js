@@ -104,7 +104,7 @@ function pzQuestionFR() {
   const pool = Object.keys(st.notions).filter((id) => ["vu", "encours"].includes(st.notions[id].status) && GEN[id]);
   for (let k = 0; k < 40 && pool.length; k++) {
     const id = pool[Math.floor(Math.random() * pool.length)];
-    let q; try { q = Engine.build(id, 1, 1 + Math.floor(Math.random() * 46655)); } catch (e) { continue; }
+    let q; try { q = Engine.build(id, 1, 1 + Math.floor(Math.random() * 46655), st.profile); } catch (e) { continue; } /* 02.12 : avec le profil français (sinon une forme réservée aux classes romandes pouvait sortir : test separation, 01.12) */
     if (q && q.spec && q.spec.kind === "value" && !q.parts && q.guide && q.guide.length) return Engine.finalize(st, id, q);
   }
   return Engine.finalize(st, "prio", Engine.build("prio", 1, 7));

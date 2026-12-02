@@ -63,7 +63,7 @@ function play(label, start) {
   const steps = L + Q; Q -= R; /* la remédiation (adaptative) n'entre pas dans la durée visée */
   stats.n++; stats.lessons += L; stats.maxL = Math.max(stats.maxL, L); stats.steps += steps; stats.maxSteps = Math.max(stats.maxSteps, steps);
   stats.sec += sec; stats.maxSec = Math.max(stats.maxSec, sec); stats.maxQ = Math.max(stats.maxQ, Q);
-  ok(sec <= 330, label + " : durée estimée " + Math.round(sec) + " s");
+  ok(sec <= 450, label + " : durée estimée " + Math.round(sec) + " s"); /* 02.12 (enseignant : « pas trop se focaliser sur le temps », ça dépend des élèves) : garde-fou large (7 min 30) ; la moyenne reste ≤ 5 min (plus bas) */
   ok(Q <= 6 && (L === 0 || Q <= 5), label + " : " + L + " leçon + " + Q + " questions");
   ok(!total || total === steps, label + " : compteur " + total + " pour " + steps + " étapes");
 }
@@ -102,6 +102,7 @@ try {
   document.getElementById("tourskip").click();
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 const r = (x) => (Math.round(x * 10) / 10).toString().replace(".", ",");
+ok(stats.sec / stats.n <= 300, "durée moyenne estimée " + Math.round(stats.sec / stats.n) + " s (au plus 5 min)"); /* 02.12 : la moyenne, pas chaque séance */
 const mes = stats.n + " séances · leçons/séance " + r(stats.lessons / stats.n) + " (max " + stats.maxL + ") · étapes " + r(stats.steps / stats.n) + " (max " + stats.maxSteps + ", questions max " + stats.maxQ + ") · durée estimée " + r(stats.sec / stats.n / 60) + " min (max " + r(stats.maxSec / 60) + ")";
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + mes + "\n" + fails.slice(0, 15).join("\n") : "ok séance courte : " + mes;
 </script>
