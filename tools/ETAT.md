@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 5, branche agent/contenu) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,25 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 02.12 — 1re Collège « prête pour le test », chapitres 1 à 5 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_1c_02-12.md`)
+- **Fait** : 1. Nombres, 2. Ensembles, 3. Argumenter, 4. Fonctions, 5. Degrés 0 et 1 (44 notions) au standard « prêt pour le test » :
+  niveaux = difficulté (1 automatismes de 1re, 2 enchaînement, 3 épreuve de 1re), ≥ 3 techniques et ≥ 4 formes par niveau,
+  TECH et COMPS de 1re, Jour J = une ligne par technique (le Collège n'a pas de lignes de référentiel au Jour J) ; 89 formes
+  nouvelles modelées sur les étalons de `tools/niveau_1c.md` (Sésamath Ma1, épreuves regroupées de 1re, épreuve 1MA2 d'un
+  collègue). Formes dans le morceau « 12o » de `src/riche_1c.js` (1re Collège seule : `build.py` SEULS / CLASSES["12"]).
+  `PRET12` (`src/engine.js`) : ces notions ne montent plus de niveau en 1re (UPC rendait les niveaux 2 et 3 identiques).
+- **Contrôles** : `chapPret12` dans `tests/ref_matu.js` (chapitres 1 à 5) ; `tests/corrige_valeur.html#jeu=c12` (formes de 1re,
+  profil de 1re) ; ref_matu.html remis à la liste de build.py ; ref_co : contrôles « 1re inchangée » mis à jour (eq1, sysprob).
+  Plafond de poids 1re : 1435 → 1473 Ko (+35 Ko gzip mesurés ; autres classes inchangées, `tools/poids.py ordre` vert).
+- **Planches 360 px** : `5min2maths-presentation/controle/nombres_1c/`, `ensembles_1c/`, `fonctions_1c/`, `degres01_1c/` (formes nouvelles).
+- **À décider** : (1) niveau 1 de 1re = automatismes de 1re (priorités, puissances de relatifs, PGDC, domaine d'une fraction…)
+  au lieu de « le niveau 1 tire le 2 » : d'accord ? (2) puissances littérales a^m b^n : réponse « (m ; n) » au pavé, ou
+  plutôt l'expression ? (3) Ma1 ch. 4 « milieu, distance, pente entre deux points » : pas de notion en 1re (lacune du 24.11) :
+  créer une notion de 1re, ou laisser au chapitre 1 de 2e (cart) ? (4) implication et sysgraph gardent leurs niveaux du 24.11
+  (déjà de 1re) : d'accord ? (5) absval (MA2 : chapitre 4 de 1re dans MATU_ALT) reçoit aussi des niveaux de 1re.
+- **Reste à faire** : 6. Calcul littéral (reduire, monomes, polyop, parenth, distrib, idrem, factor, factor2 : UPC, niveaux 2 et 3
+  identiques), 7. Degré 2, 8. De Thalès à Pythagore, 9. Cercles, 10. Trigonométrie (2e semestre) au même standard.
 
 ## /entretien 02.12 — poids du premier chargement (branche agent/entretien, À FUSIONNER ; rapport `archive/entretien_poids_02-12.md`)
 - Contenu propre à une classe découpé : `build.py` DECOUPE_0212 (fichiers dans le paquet des seules classes qui s'en
