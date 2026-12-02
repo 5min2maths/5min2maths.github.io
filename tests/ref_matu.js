@@ -121,6 +121,9 @@
       ["1.AL.04a", "1.AL.04b", "1.AL.04c", "1.AL.04d", "1.AL.04e", "1.AL.07a", "1.AL.07b", "1.AL.07c", "1.AL.07d", "1.AL.07e", "1.FO.05a", "1.FO.05b", "1.FO.05c", "1.FO.05d", "1.FO.06a", "1.FO.06b"]);
     chapPret12("6. Calcul littéral", "M1C06", ["reduire", "monomes", "polyop", "parenth", "distrib", "idrem", "factor", "factor2"],
       ["1.AL.01a", "1.AL.01b", "1.AL.01c", "1.AL.01d", "1.AL.02a", "1.AL.02b", "1.AL.02c", "1.AL.03a", "1.AL.03b", "1.AL.03c", "1.AL.03d", "1.AL.03e"]);
+    /* 02.12 (/contenu, 2e semestre) : 7. Degré 2 */
+    chapPret12("7. Degré 2", "M1C07", ["eq2", "eq2disc", "eq2fact", "probeq2", "eq3", "f2", "f2expr", "inter", "ineq2", "trinfact", "optim", "bicarre", "f2formes", "f2trois", "interpar", "ineqfrac", "eqirr"],
+      ["1.AL.05a", "1.AL.05b", "1.AL.05c", "1.AL.05d", "1.AL.05e", "1.AL.06a", "1.AL.06b", "1.AL.06c", "1.FO.07a", "1.FO.07b", "1.FO.07c", "1.FO.08a", "1.FO.08b", "1.FO.08c", "1.FO.09a", "1.FO.09b", "1.FO.09c", "1.FO.09d", "1.FO.12b", "1.FO.12c"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

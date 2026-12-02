@@ -44,12 +44,12 @@ const REF_FORMES = {
     "1.FO.08a": { f2expr: ["zeros-a", "zeros-ordonnee"] },
     "1.FO.08b": { f2expr: ["sommet-point", "graph-sommet"] },
     "1.FO.09a": { inter: ["deux-droites-graphe", "deux-droites"] },
-    "1.FO.09b": { inter: ["point", "x2-droite", "general", "point-droite", "delta", "tangente-h", "distance", "coef-a"] },
-    "1.FO.09c": { interpar: ["symetriques", "opposees", "coef2", "meme-a", "canon-symetrie", "delta-paraboles", "point-paraboles"] },
+    "1.FO.09b": { inter: ["point", "x2-droite", "general", "point-droite", "delta", "tangente-h", "distance", "coef-a", "inter-frac", "milieu-inter"] }, /* 02.12 : formes de 1re */
+    "1.FO.09c": { interpar: ["symetriques", "opposees", "coef2", "meme-a", "canon-symetrie", "delta-paraboles", "point-paraboles", "point-sym", "paraboles-frac"] }, /* 02.12 : formes de 1re */
     "1.FO.11c": { interpar: ["hyperbole", "hyperbole-droite", "delta-paraboles"] },
     "1.FO.11a": { racinv: ["sqrt-const", "sqrt-lin", "sqrt-param"] },
     "1.FO.11b": { racinv: ["inv-aff", "inv-aff2", "inv-lin"] }, /* 02.12 : niveaux de 1re (racinv 3 = a/x = bx + c) */
-    "1.FO.12b": { optim: ["vertical", "cout", "recette", "benefice", "jet", "rect", "nombres", "verger", "prix"] },
+    "1.FO.12b": { optim: ["vertical", "cout", "recette", "benefice", "jet", "rect", "nombres", "verger", "prix", "produit-somme", "rect-mur"] }, /* 02.12 : formes de 1re */
     "1.FO.12d": { modaff: ["taxi", "abonnement", "location", "benefice", "bougie", "reservoir"] },
     "1.GE.01a": { angles: ["deux-etapes", "equation", "plat", "chaine-proprietes"] },
     "1.GE.01c": { angles: ["centre", "inscrit", "meme-arc", "isocele"] },

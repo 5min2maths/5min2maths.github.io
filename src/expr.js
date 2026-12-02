@@ -205,9 +205,12 @@ const Expr = (() => {
       if (m.t === "neg") return walk(m.a, den);
       if (m.t === "num") { if (den) dens++; else nums++; if (!den && m.v === 0) ok = false; return; }
       if (m.t === "const") { nums++; return; }
+      /* 02.12 (/contenu, décision de l'enseignant : puissances littérales de 1re, l'élève écrit aᵐbⁿ) : exposant entier négatif
+         (a^-3 b^4) et lettre au dénominateur (b^4/a^3) = monôme réduit, chaque lettre une seule fois. */
+      const ex = (e) => { e = unpar(e); return e.t === "num" ? e.v : e.t === "neg" && unpar(e.a).t === "num" ? -unpar(e.a).v : null; };
+      if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = den ? -1 : 1; return; }
+      if (m.t === "pow" && unpar(m.a).t === "var" && ex(m.b) !== null && ex(m.b) !== 0) { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = den ? -ex(m.b) : ex(m.b); return; }
       if (den) { ok = false; return; }
-      if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = 1; return; }
-      if (m.t === "pow" && unpar(m.a).t === "var" && unpar(m.b).t === "num") { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = unpar(m.b).v; return; }
       if (m.t === "mul") { walk(m.a, den); walk(m.b, den); return; }
       if (m.t === "div") { walk(m.a, den); walk(m.b, true); return; }
       ok = false;
