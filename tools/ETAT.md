@@ -196,6 +196,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## PUBLICATION DU 02.12 ANNULÉE → 03.12 au soir (règle : remise au lendemain)
+- Suite complète : 1 échec, questions#section=figs_travail_eleve (12e pythrec-2 « cadre », « menuisier » : figure du niveau 3 reprise
+  au niveau 2 de 1re) → corrigé (figures retirées au niveau 2), pages vertes. Master non publié depuis le 30.11 (c38b8ee).
+- Sondes jetables : docs/_*.html et tests/_*.html ignorées (.gitignore) : publier.sh fait « git add -A docs tests ».
+
 ## DÉCIDÉ le 02.12 après-midi (1re Collège, ch. 7–10 ; recommandations suivies)
 1. « Trouve l'erreur » et « completer » aux niveaux 1 et 2 de 1re : GARDÉS. 2. Arcs et secteurs (E9.3) : notion à créer PLUS TARD
 (après l'ouverture). 3. f2formes : « lire h » hors du niveau 1 en 1re : OK. 4. Démonstrations (Pythagore, Euclide, angle inscrit) :
