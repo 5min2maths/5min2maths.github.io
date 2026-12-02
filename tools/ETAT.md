@@ -196,6 +196,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## DÉCIDÉ le 02.12 après-midi (1re Collège, ch. 7–10 ; recommandations suivies)
+1. « Trouve l'erreur » et « completer » aux niveaux 1 et 2 de 1re : GARDÉS. 2. Arcs et secteurs (E9.3) : notion à créer PLUS TARD
+(après l'ouverture). 3. f2formes : « lire h » hors du niveau 1 en 1re : OK. 4. Démonstrations (Pythagore, Euclide, angle inscrit) :
+restent dans les séries riches.
+
 ## DÉCIDÉ le 02.12 (1re Collège, ch. 1–6 ; l'enseignant suit les recommandations)
 1. Niveau 1 de 1re = automatismes de 1re : OUI. 2. Puissances littérales aᵐbⁿ : l'élève ÉCRIT l'expression (plus « (m ; n) »).
 3. Milieu / distance / pente : laissé au ch. 1 de 2e (cart), pas de notion en 1re. 4. implication, sysgraph, fimg : niveaux gardés.
