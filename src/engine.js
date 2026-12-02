@@ -921,7 +921,7 @@ const Engine = {
     (q.guide || []).forEach((g) => mark(g.spec, txt0 + " " + (g.ask || ""), g.calcul || q.calcul, true));
     /* 01.12 (commentaire de l'auteur croissance-4 : « Ajouter ln à la calculatrice ») : question qui passe par ln ou e^…
        (énoncé ou corrigé) et calcul permis : touches « ln » et « eˣ » au clavier de calcul (keysFor, src/app.js). */
-    if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci) sp.lnKeys = true; });
+    if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && ((sp.kind === "value" && !sp.final && !sp.sci) || sp.kind === "expr")) sp.lnKeys = true; }); /* 02.12 (commentaire de l'auteur lnexp-1 : « pas de touche e ») : aussi les réponses en expression (dérivées, primitives) */
     /* 01.12 (commentaire de l'auteur proba-1 : « accepter pourcentage, mettre touche pourcentage » ; décision du 30.11 : réponses
        en % acceptées en probabilités) : probabilité attendue entre 0 et 1 → « 86 % » accepté (checkAnswer) et touche « % » au pavé. */
     if (/^(proba|probaxiomes|probarbre|condbayes|binomiale)$/.test(id)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.frac && isFinite(sp.value) && sp.value > 0 && sp.value < 1) sp.pctOk = true; });

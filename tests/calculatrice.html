@@ -19,6 +19,11 @@ const S = (q, inp) => checkAnswer(q.spec, inp).status;
   ok(q.spec.pctOk && S(q, "86 %") === "correct" && S(q, "43/50") === "correct", "proba : 86 % refusé");
   ok(typeof keysFor !== "function" || keysFor(q.spec).includes('data-k="%"'), "proba : pas de touche %");
   const r = fin("prop", V("Quel est le prix de 3 kg ?", 0.86), 12); ok(!r.spec.pctOk, "prop : % accepté hors probabilités"); }
+/* 0 bis. 02.12 (lnexp-1 : « pas de touche e ») : réponse en expression avec e ou ln → touches eˣ et ln au clavier, et « 6e^(2x) » accepté */
+{ const q = Engine.finalize(st(15), "lnexp", { q: "Dérive \\(f(x) = 3e^{2x}\\).", sol: "", spec: { kind: "expr", expr: "6*exp(2*x)" } });
+  ok(q.spec.lnKeys, "lnexp expr : pas de lnKeys");
+  ok(typeof keysFor !== "function" || (keysFor(q.spec).includes('data-k="e^(|)"') && keysFor(q.spec).includes('data-k="ln(|)"')), "lnexp expr : pas de touches eˣ et ln");
+  ok(S(q, "6e^(2x)") === "correct", "lnexp expr : 6e^(2x) refusé (" + S(q, "6e^(2x)") + ")"); }
 /* 1. échantillon, à plusieurs niveaux (11e CO, 1re Collège, MP 1re) */
 for (const [g, tr] of [[11], [12], [12, "mp"]]) {
   const lab = g + (tr || "");
