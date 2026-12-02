@@ -196,6 +196,13 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## Écran d'ouverture (02.12 soir, master, à publier le 03.12) — À VÉRIFIER SUR LE TÉLÉPHONE DE L'ENSEIGNANT
+- Retour de l'enseignant (app installée) : « le texte est en haut », « pas fluide », « le logo ne vient pas s'inscrire sur le statique de
+  départ ». Fait : placement recalculé à chaque changement de taille (innerHeight provisoire au lancement) ; animation qui part du
+  logo complet et immobile (172 px, centré) et grandit après 0,6 s (plus de fondu depuis 30 %, plus de cercle qui se trace).
+- Non vérifiable en headless (temps virtuel : animations figées). Si le logo statique d'Android n'a pas la même taille que nos 172 px :
+  demander une capture vidéo de l'ouverture et caler la taille de départ dessus.
+
 ## PUBLIÉ le 02.12 à 16 h 20 (872a3e2), après 3 essais (figs_travail_eleve corrigé ; r27 = panne de l'outil, reprises ajoutées)
 - Suite complète : 1 échec, questions#section=figs_travail_eleve (12e pythrec-2 « cadre », « menuisier » : figure du niveau 3 reprise
   au niveau 2 de 1re) → corrigé (figures retirées au niveau 2), pages vertes. Master non publié depuis le 30.11 (c38b8ee).
