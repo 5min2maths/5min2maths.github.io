@@ -83,6 +83,36 @@
       screenComps();
       ok(!app.querySelector(".rcomp") && app.querySelectorAll(".ctest").length > 0, lab + " : compétences par notion (affichage actuel)");
     }
+    /* 02.12 (/contenu, 1re Collège « prête pour le test », formes de 1re dans le morceau « 12o » de src/riche_1c.js) : même contrôle
+       que chapPret du CO (tests/ref_co.js), pour un chapitre de 1re : (a) notions du chapitre au catalogue de 1re ; (b) compétences
+       du référentiel du Collège rattachées à une notion du chapitre ; (c) chaque niveau mélange au moins 3 techniques (TECH de 1re)
+       et 4 formes, toutes de 1re (q.co = [12]) pour les notions à niveaux propres (PRET12 ; implication garde ses niveaux du 24.11, déjà de 1re) ; (d) toute forme servie a sa technique, toute forme de TECH est servie ; (e) Jour J
+       (le Collège n'a pas de lignes du référentiel : une ligne par technique, jjRows) : chaque technique a une question au test
+       complet ; (f) la 2e Collège ne reçoit aucune forme de 1re. */
+    const chapPret12 = (nom, chap, ids, codes) => {
+      state = Engine.newState(P(12)); Engine.autoInit(state); state.placed = true;
+      const ch = Engine.catalog(state.profile).filter((c) => c.theme === "MATU." + chap).map((c) => c.id);
+      ok(ids.every((id) => ch.includes(id)), nom + " 1re : notions du chapitre (" + ch.join(" ") + ")");
+      for (const code of codes || []) { const r = Referentiel.find(state.profile, code); ok(!!r && Referentiel.plan(state.profile, r).some(([id]) => ch.includes(id)), nom + " 1re : " + code + " sans notion au chapitre"); }
+      const used = {}, miss = [];
+      for (const id of ids) { const T = TECH[id]; used[id] = new Set(); if (!T) { ok(false, id + " : pas de TECH en 1re"); continue; }
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set(); let notco = 0;
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET12.includes(id) && !(qq.co && qq.co.includes(12))) notco++; }
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(!notco, id + " " + d + " : " + notco + " questions sans co [12] (forme d'une autre classe)");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
+        for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
+      ok(!miss.length, nom + " 1re : techniques sans question au test complet : " + miss.join(", "));
+      state = Engine.newState(P(13)); Engine.autoInit(state); state.placed = true;
+      const leak = ids.filter((id) => [1, 2, 3].some((d) => { for (let s = 1; s <= 40; s++) { const qq = Engine.make(state, id, d, s); if (qq.co && qq.co.includes(12) && !qq.co.includes(13)) return true; } return false; }));
+      ok(!leak.length, nom + " : formes de 1re servies en 2e Collège (" + leak.join(", ") + ")");
+      out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
+    };
+    chapPret12("1. Nombres", "M1C01", ["rel", "arith", "fracper", "puiss", "sci", "racprop", "fracops", "ratden"]);
+    chapPret12("2. Ensembles", "M1C02", ["ensembles"]);
+    chapPret12("3. Argumenter", "M1C03", ["tradalg", "contrex", "demoalg", "implication"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();
