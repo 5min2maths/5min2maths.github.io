@@ -52,7 +52,7 @@ const REF_FORMES = {
     "1.FO.12b": { optim: ["vertical", "cout", "recette", "benefice", "jet", "rect", "nombres", "verger", "prix", "produit-somme", "rect-mur"] }, /* 02.12 : formes de 1re */
     "1.FO.12d": { modaff: ["taxi", "abonnement", "location", "benefice", "bougie", "reservoir"] },
     "1.GE.01a": { angles: ["deux-etapes", "equation", "plat", "chaine-proprietes"] },
-    "1.GE.01c": { angles: ["centre", "inscrit", "meme-arc", "isocele"] },
+    "1.GE.01c": { angles: ["centre", "inscrit", "meme-arc", "isocele", "inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "equation-cercle", "chaine-cercle", "e91"] }, /* 02.12 : formes de 1re (niveaux 1 à 3) */
     "1.GE.03a": { simil: ["perimetre", "kdepuisaire", "hom-longueur", "hom-centre", "hom-neg"] },
     "1.GE.03c": { simil: ["maquette", "hom-aire", "aire-perimetre", "erreur", "aire"] },
     "1.GE.04b": { droitesrem: ["circonscrit", "inscrit", "equilateral-R", "orthocentre", "AIB", "bissectrices", "hauteur"] },
