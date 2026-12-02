@@ -24,6 +24,11 @@ const S = (q, inp) => checkAnswer(q.spec, inp).status;
   ok(q.spec.lnKeys, "lnexp expr : pas de lnKeys");
   ok(typeof keysFor !== "function" || (keysFor(q.spec).includes('data-k="e^(|)"') && keysFor(q.spec).includes('data-k="ln(|)"')), "lnexp expr : pas de touches eˣ et ln");
   ok(S(q, "6e^(2x)") === "correct", "lnexp expr : 6e^(2x) refusé (" + S(q, "6e^(2x)") + ")"); }
+/* 0 ter. 02.12 (log-4) : logarithme de base 10 → touches log et 10ˣ, « log(3000) » accepté */
+{ const q = Engine.finalize(st(15), "log", { q: "Résous \\(10^x = 3000\\) (valeur exacte avec \\(\\log\\), ou au centième).", sol: "", spec: { kind: "value", value: Math.log10(3000) } });
+  ok(q.spec.logKeys && !q.spec.final, "log : pas de logKeys (final : " + q.spec.final + ")");
+  ok(typeof keysFor !== "function" || keysFor(q.spec).includes('data-k="log(|)"'), "log : pas de touche log");
+  ok(S(q, "log(3000)") === "correct", "log : log(3000) refusé"); }
 /* 1. échantillon, à plusieurs niveaux (11e CO, 1re Collège, MP 1re) */
 for (const [g, tr] of [[11], [12], [12, "mp"]]) {
   const lab = g + (tr || "");
