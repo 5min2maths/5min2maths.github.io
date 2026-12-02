@@ -78,7 +78,7 @@
       () => { let a, b, c, e; const X = pk([-7, -5, -3, -1, 1, 3, 5, 7]) / 2, Y = nz(-5, 5); do { a = 2 * nz(-3, 3); b = nz(-5, 5); c = 2 * nz(-3, 3); e = nz(-5, 5); } while (a * e - b * c === 0);
         const r1 = a * X + b * Y, r2 = c * X + e * Y;
         return QP("Résous " + sys(lhs([a, b]) + " = " + fT(r1), lhs([c, e]) + " = " + fT(r2)) + ". Réponds « x ; y » (fractions acceptées).", [X, Y], "Par combinaison : " + M("x = " + fT(X)) + " et " + M("y = " + Y) + ".",
-          { ctx: "fraction", guide: [GN("Élimine " + M("x") + " : 1re × " + pT(c) + " moins 2e × " + pT(a) + " donne " + M((b * c - e * a) + "y = " + fT(r1 * c - r2 * a)) + ". " + M("y") + " = ?", Y, M("y = " + Y) + "."), GN("Remplace : " + M("x") + " = ? (fraction)", X, M("x = " + fT(X)) + "."), GP("Solution « x ; y » ?", [X, Y], pairT([X, Y]) + ".")],
+          { ctx: "fraction", guide: [GN("Élimine " + M("x") + " en multipliant la 1re équation par " + M(pT(c)) + " et la 2e par " + M(pT(a)) + ", puis en soustrayant ; on obtient " + M( /* 02.12 (revue n° 4) : « × » et « - » hors formule */(b * c - e * a) + "y = " + fT(r1 * c - r2 * a)) + ". " + M("y") + " = ?", Y, M("y = " + Y) + "."), GN("Remplace : " + M("x") + " = ? (fraction)", X, M("x = " + fT(X)) + "."), GP("Solution « x ; y » ?", [X, Y], pairT([X, Y]) + ".")],
             traps: [TP([Math.round(X), Y], "La valeur de x n'est pas entière : garde la fraction " + M(fT(X)) + ".")] }); },
       () => { const x = nz(-4, 6), y = nz(-4, 6), a = R.int(2, 5), k = R.int(2, 3), b = R.int(1, 4), c = R.int(2, 4);
         // a x = b y + r1  et  k(x + y) = r2 + c·y  (à réordonner)
