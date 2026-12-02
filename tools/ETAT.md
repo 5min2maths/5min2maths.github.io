@@ -66,6 +66,8 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   depuis, nécessaires au premier écran).
 - Empreinte de `tools/poids.py ordre` : + COMPS, PROB_EXTRA, HINTS_EXTRA, LESSONS_EXTRA. TECH (grille du Jour J) diffère
   déjà des sources pour les classes sans 11o / 9s / 10s (inchangé par ce découpage) : à revoir.
+- Tests verts : poids, `tools/poids.py ordre` complet (39), corrige_valeur#jeu=co, seance (evacom), interface, ergo,
+  separation, parcours#section=niv10, ref_co, test_nom, test_paquets (17), test_hors_ligne (14), suite rapide (87 pages).
 - Publication : 87 segments au lieu de 49 (docs/s49.js à s86.js nouveaux : `git add -A docs` de publier.sh les prend).
 
 ## /contenu 02.12 après-midi — sujet blanc recalé sur le champ 2026-27 du 26.10 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_evacom_02-12.md`, section « Après-midi »)

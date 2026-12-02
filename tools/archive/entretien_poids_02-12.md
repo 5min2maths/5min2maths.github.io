@@ -41,7 +41,9 @@ Plafonds du 28.11 matin : nouvel élève 740, 11e 1355, 1re 1435, MP 2e 1790, 4e
 - Harnais d'essai (jetable, supprimé) : empreinte sans chaque morceau, puis tous les retraits ensemble pour les 18 profils
   (France 6e à Tle une à une), comparés aux sources et à la version d'avant (TECH compris).
 - `tools/poids.py ordre` complet : 39 contrôles ok (classes, après paquet x, tout le code, nouvel élève).
-- Tests : voir le résultat dans tools/ETAT.md (section /entretien 02.12).
+- Tests verts : poids, corrige_valeur#jeu=co, seance (dont #section=evacom), interface, ergo, separation,
+  parcours#section=niv10, ref_co, tools/test_nom.py, tools/test_paquets.py (17, dont sujet blanc à la demande),
+  tools/test_hors_ligne.py (14), suite rapide (87 pages, aucun échec).
 
 ## Reste
 
