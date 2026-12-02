@@ -71,3 +71,34 @@ sujet enregistré avant le 02.12 est remplacé, l'historique reste. Retirés : Q
 - `EVACOM_OUVERT` reste à false (visible en mode auteur seulement) jusqu'à la relecture.
 
 Planche de captures 360 px : `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
+
+## Après-midi — champ 2026-27 (version du 26.10)
+
+Sources : les trois champs officiels 2026-27 (LS, LC, CT), version du 26.10, déposés le 02.12
+(`~/DATA/Enseignement/Sources/Officiel/Livres Cycle/EVACOM/champs 2026-2027/`, lus avec pdftotext). Par rapport à la
+version du 17.06, le champ LS ajoute « présenter ses résultats intermédiaires et finaux sous forme de valeurs exactes » et
+« orthographier correctement le vocabulaire spécifique des mathématiques ». Décisions de l'enseignant du 02.12 : sujet
+blanc en LS seulement ; trois ajouts acceptés ; puis correction du point « solides » (pas de fixation : ces questions
+« bouche-trou » vont se raréfier avec le champ élargi ; pas d'emplacement à part, au plus une sous-question courte dans
+un problème de solides existant et seulement dans une partie des sujets, pas de croquis obligatoire).
+
+1. **Solides** : pas de nouvel emplacement (14 questions, 7 par partie, `EVACOM.V` inchangé) ; « nomme, en toutes
+   lettres, les deux solides » dans 2 formes sur 6 des solides composés (★★★, partie 2) : la tente de fête (déjà là) et le
+   crayon (nouveau). Croquis : plus obligatoire dans le crayon.
+2. **Orthographe** (occurrence légère) : consigne générale dans le sujet (« une faute d'orthographe compte comme une
+   erreur ») ; « en toutes lettres » + rappel « Orthographe exacte : … ; une faute compte » dans le corrigé : solides de la
+   tente de fête (parallélépipède, pyramide) et du crayon (cylindre, cône), théorème nommé dans « Rectangle ou pas ? »
+   (réciproque / contraposée, théorème, Pythagore).
+3. **Valeurs exactes** : consigne « d'abord la valeur exacte (avec π / une racine), puis la valeur approchée à … près »
+   dans les problèmes ★★ et ★★★ de la partie 2 qui passent par π ou une racine ; corrigé avec les deux, sans arrondi
+   intermédiaire : losange (côté √n simplifié), tente de fête (arête √, aire 2c√…), crayon (h = 3V/(2πr²) − T/2,
+   aire latérale = 3V/r − πrT), cornet (aire de la demi-boule), bac et boule ((2r)³/6·π, débordement), verre conique
+   (d = 2√(3T/(hπ)), hauteur h∛f), boule et cylindre (r = ∛(3V/(4π)), h = 4/3·(1 − p %)·r), puits (P = V/(p r² π)),
+   coupe (D²h/12·π, mousse, h∛f) ; bague : coût « à partir de la valeur exacte ». Rappel dans les consignes du sujet.
+4. **`tools/evacom.md`** : section « Champ 2026-27 (version du 26.10) » : tableau commun / LS et LC / LS / CT, mention du
+   niveau d'attente de tous les élèves de 11e (référence des audits de niveau 11e, différenciation future par section).
+
+Contrôles par le calcul : nouveaux `chk` sur chaque valeur exacte (égalité valeur exacte = valeur approchée à 10⁻⁹,
+calculée par Expr). `tests/seance.html#section=evacom` enrichie : toute sous-question ★★ / ★★★ de la partie 2 dont le
+corrigé arrondit un résultat avec π ou une racine doit demander la valeur exacte ; tout « en toutes lettres » a son
+rappel d'orthographe ; consignes du sujet (valeur exacte, orthographe).

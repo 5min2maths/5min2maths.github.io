@@ -11,6 +11,7 @@ l'épreuve cantonale (décision du 01.12) : on parle d'« évaluation bilan de 1
 |---|---|
 | `~/DATA/Enseignement/Sources/Officiel/Livres Cycle/EVACOM/<dossier 2018-2025>/` (déposé le 01.12) | **Épreuves de la section LS 2018, 2019, 2020, 2021, 2022, 2023 et 2025**, parties 1 et 2, et critères de correction 2018 à 2023 et 2025 : base du recalibrage du 02.12 (analyse ci-dessous) |
 | `~/Dropbox/2026-2027/<établissement>/EVACOM/champ-evacom-ma-….pdf` (DGEO, 17.06.2026) | **Champ 2026-27** : fin mai, 95 min, 2 parties (une sans, une avec calculatrice), règle graduée, aucun document ni aide-mémoire ; 2 pts d'écriture mathématique, 1 pt d'arrondis intermédiaires ; valeur exacte (π, racine) puis valeur approchée |
+| `~/DATA/Enseignement/Sources/Officiel/Livres Cycle/EVACOM/champs 2026-2027/` (DGEO, version du 26.10.2026, déposée le 02.12) | **Champs 2026-27 des trois sections (LS, LC, CT)** : synthèse ci-dessous (« Champ 2026-27 (version du 26.10) ») ; remplace la version du 17.06 |
 | `~/DATA/Enseignement/TI - EVACOM/Anciennes Evacom/` (2016-17, 2022, 2023, champ 2023-24) | Première analyse (24.11) |
 | `~/DATA/Enseignement/Sources/Officiel/PER/3.Champ-des-EVACOM-Maths-2015-2016.pdf`, `Livres Cycle/EVACOM/champs_14-15.pdf` | Historique (anciennes parties communes / spécifiques) |
 | Dossier de révision de l'enseignant (`<établissement>/<classe>/Revision EVACOM/`) | Analyse des points par thème 2017 / 2022 / 2023, grille « Je sais… », deux sujets blancs |
@@ -84,10 +85,56 @@ Plus exigeant que le premier sujet blanc (24.11) : peu d'items « à un pas » ;
 justifications sont notées. Les questions « ★★★ » de l'app visent ces problèmes, parfois un cran au-dessus
 (réduction d'un cône : hauteur de l'eau quand le verre est rempli aux ¾ ; programme de calcul à prouver).
 
-### Champ 2026-27 (rappel)
+### Champ 2026-27 (version du 17.06, remplacée : voir plus bas)
 
 Ajouts : proportionnalité (agrandissement-réduction, vitesse, débit, masse volumique), équations du 2e degré par
 factorisation, Thalès (application directe). Hors champ : systèmes, fonctions, transformations, probabilités.
+
+## Champ 2026-27 (version du 26.10)
+
+Trois champs (un par section), lus avec pdftotext ; synthèse, rien n'est recopié. Même cadre pour les trois : épreuve
+écrite de 95 min en deux parties (une sans, une avec calculatrice), règle graduée, aucun document ni aide-mémoire ;
+les notions des années précédentes (entre crochets dans les champs) peuvent servir. Niveau visé du PER : **LS niveau 3,
+LC niveau 2, CT niveau 1**.
+
+**Ces trois champs donnent le NIVEAU D'ATTENTE de tous les élèves de 11e** : ils servent de référence pour les audits
+de niveau de 11e (`/contenu niveau 11e`, `tools/niveau_11.md`), en attendant une différenciation par section (l'app ne
+connaît pas encore la section : 11e = LS, LC et CT confondues ; le sujet blanc reste au niveau LS).
+
+| Attente | LS | LC | CT |
+|---|---|---|---|
+| **Commun aux trois** | | | |
+| Solides : reconnaître et nommer (cube, pavé, prisme droit, pyramide, cylindre, cône, sphère) | ✓ (et décrire) | ✓ (et décrire) | ✓ |
+| Développement d'un solide | cube, pavé, prisme, cylindre, pyramide | idem | cube, pavé seulement |
+| Priorités, calculatrice (fonctions, ordre des opérations), fractions (4 opérations) | ✓ | ✓ | ✓ (+ entiers relatifs) |
+| Substituer des nombres dans une expression littérale ; réduire | ✓ | ✓ | ✓ (1er degré, coefficients entiers) |
+| Estimer, choisir l'unité (dont vitesse), mesurer pour calculer aire / volume | ✓ (+ débit, masse volumique) | ✓ (+ débit, masse volumique ; mesurer : périmètre et aire seulement) | ✓ (+ conversions d'unités) |
+| Pythagore, application directe | ✓ | ✓ | ✓ (dans le plan seulement) |
+| Volume par décomposition en solides simples | ✓ (avec cône, sphère) | ✓ (avec pyramide, cône) | prisme, cylindre (révision) |
+| **Orthographier correctement le vocabulaire des mathématiques** (nouveau, plan « maîtrise du français ») | ✓ | ✓ | ✓ |
+| **Propre à LS et LC (pas en CT)** | | | |
+| Croquis d'un solide | ✓ | ✓ | — |
+| Pythagore : réciproque et contraposée ; Thalès (application directe) | ✓ | ✓ | — |
+| Élaborer, interpréter, reconnaître des expressions équivalentes ; distributivité double | ✓ | ✓ | — |
+| Équation du 1er degré (traduire, résoudre) ; transformer une formule | ✓ | ✓ | — |
+| Volume de pyramides et de cônes ; aire des faces d'une pyramide | ✓ | ✓ | — |
+| Valeur exacte (π, racine) puis valeur approchée à une précision donnée | ✓ | ✓ | — |
+| Écriture mathématique notée | 2 pts | 1 pt | — |
+| **Propre à LS** | | | |
+| Écritures d'un même nombre (dont racine, notation scientifique) **et résultats intermédiaires et finaux en valeurs exactes** (nouveau) | ✓ | révision | révision |
+| Comparer, encadrer racines carrées et cubiques, notation scientifique (attente de 11e) | ✓ | révision | révision (sans notation scientifique) |
+| Propriétés des opérations pour extraire des racines carrées et cubiques | ✓ | — | — |
+| Proportionnalité : vitesse moyenne, débit, masse volumique | ✓ | — | vitesse moyenne seulement (+ quantité/quantité, agrandissement : révision) |
+| Calcul littéral comme outil de preuve ; 4 identités remarquables ; factorisation | ✓ | — | — |
+| Équation du 2e degré (traduire, résoudre par factorisation) | ✓ | — | — |
+| Volume et aire de la sphère ; aire des faces de tous les solides | ✓ | — | cube, pavé (révision) |
+| Arrondis intermédiaires notés (1 pt) | ✓ | — | — |
+| **Propre à CT** | | | |
+| Volume du cylindre comme attente de 11e (le reste : révision) ; entiers relatifs (4 opérations) | — | — | ✓ |
+
+Par rapport à la version du 17.06 (LS) : deux attentes ajoutées, « présenter ses résultats intermédiaires et finaux
+sous forme de valeurs exactes » et « orthographier correctement le vocabulaire spécifique des mathématiques ».
+Remarque : le champ LC annonce trois thèmes (sans l'espace) mais liste quand même les attentes sur les solides.
 
 ## Sujet blanc de l'app (`src/riche_11c.js`, section « Parcours EVACOM », refait le 02.12)
 
@@ -106,13 +153,28 @@ aussi le score par niveau.
 | 6 | Problème : bordure, rectangle-carré, piscine (π = 3), cône-pyramide | ★★★ | 13 | Solides composés : tentes, sablier, bague, crayon, cornet | ★★★ |
 | 7 | Prouver : programme de calcul, périmètre multiple, identités, carré parfait | ★★★ | 14 | Volumes : bac et boule, verre conique, boule-cylindre, puits, coupe | ★★★ |
 
+**Ajouts du 02.12 après-midi (champ du 26.10, décisions de l'enseignant)** :
+- *valeurs exactes* : dans les problèmes ★★ et ★★★ de la partie 2 qui passent par π ou une racine, la consigne
+  demande « d'abord la valeur exacte (avec π ou une racine), puis la valeur approchée à … près » ; le corrigé donne
+  les deux, sans arrondi intermédiaire (losange, tente de fête, crayon, cornet, bac et boule, verre, boule et
+  cylindre, puits, coupe ; sablier et bague l'avaient déjà) ; rappel dans les consignes du sujet ;
+- *orthographe* (occurrence légère) : une consigne générale (« une faute d'orthographe compte ») ; « en toutes
+  lettres » dans trois formes : nommer le théorème (réciproque / contraposée de Pythagore), nommer les solides de la
+  tente de fête et du crayon ; le corrigé rappelle l'orthographe exacte ;
+- *solides* (correction de l'enseignant : pas de fixation, ces questions « bouche-trou » vont se raréfier avec le champ
+  élargi) : pas d'emplacement à part ; une sous-question courte « nomme les deux solides » dans deux formes sur six
+  des solides composés (tente de fête, crayon) ; pas de croquis obligatoire.
+
 Chaque emplacement a 3 à 6 formes ; un sujet évite les formes du sujet précédent ; valeurs et contextes tirés (graine).
 Chaque corrigé porte des contrôles par le calcul (champ `chk`, vérifiés par `tests/seance.html#section=evacom`).
 Un sujet enregistré avant le 02.12 (sans version) est remplacé par un nouveau ; l'historique des résultats reste.
 
 ## Points à contrôler par l'enseignant
 
-- Le champ est celui de la **section LS** ; l'app ne connaît pas la section (11e = LS, LC, CT confondues).
+- Le sujet blanc reste au niveau **LS** (décision du 02.12) ; l'app ne connaît pas la section (11e = LS, LC, CT confondues) ;
+  les trois champs servent de référence aux audits de niveau de 11e.
+- Valeurs exactes « avec une racine » d'un nombre décimal (√16,5 dans la tente de fête) : acceptable, ou viser des
+  valeurs qui donnent des racines entières à simplifier ?
 - Niveau ★★★ : assez exigeant ? trop long pour 45 min (deux problèmes ★★★ de 3 à 4 étapes en partie 2) ?
 - Formes retirées le 02.12 : QCM « mets une croix » (formules, notation scientifique), nommer des solides (gardé dans
   « La tente de fête »), conversions de devises, calcul à la calculatrice seule, échelle contre un mur, diagonale du pavé.
