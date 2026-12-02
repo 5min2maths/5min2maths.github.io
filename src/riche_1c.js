@@ -1129,7 +1129,7 @@
   T12.reduire = [["Réduire et ordonner (une lettre, décimaux)", ["x2", "desordre", "decimaux", "erreur", "crochets3"]], ["Plusieurs lettres", ["xy", "a2b", "lettres-frac", "reduire-valeur"]], ["Fractions (une seule fraction)", ["fractions", "fractions-binomes"]]];
   C12L.reduire = ["Réduire, ordonner, deux lettres, fractions", "Erreur, a²b, fractions", "Une seule fraction, coefficients fractionnaires, réduire puis calculer, crochets"];
   add("monomes", 1, [old("monomes", 2, ["deuxlettres", "carre"]), old("monomes", 3, ["quotient"]), old("monomes", 2, ["erreur"])]);
-  add("monomes", 2, [old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"]), old("monomes", 3, ["racine"]), old("monomes", 3, ["quotient"])]);
+  add("monomes", 2, [old("monomes", 2, ["erreur"]), old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"]), old("monomes", 3, ["racine"]), old("monomes", 3, ["quotient"])]);
   add("monomes", 3, [monomeQuot2, old("monomes", 3, ["racine"]), old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"])]);
   T12.monomes = [["Produits et puissances de monômes", ["deuxlettres", "carre", "trois"]], ["Quotients, monôme manquant", ["quotient", "manquant", "monome-quot2"]], ["Racine carrée d'un monôme", ["racine"]], ["Trouver l'erreur", ["erreur"]]];
   C12L.monomes = ["Produits, carrés, quotient, erreur", "Trois facteurs, monôme manquant, racine", "Quotient d'un produit avec carré, racine"];
@@ -1139,14 +1139,23 @@
   T12.parenth = [["Opposé d'une parenthèse", ["oppose", "opposes", "oppose-frac"]], ["Plusieurs parenthèses, crochets imbriqués", ["trois", "crochets", "emboite", "crochets3", "crochets-ab"]], ["Trouver l'erreur", ["erreur", "erreur-etape"]]];
   C12L.parenth = ["Opposés, trois parenthèses, erreur", "Crochets, parenthèses emboîtées", "Crochets à trois étages (une ou deux lettres), opposés à fractions, étape fausse"];
   add("distrib", 1, [old("distrib", 2, ["trinome", "erreur"]), old("distrib", 2, ["double", "double2"]), old("distrib", 2, ["deuxsimples"])]);
-  add("distrib", 2, [old("distrib", 3, ["dec-deux", "troisdev"]), old("distrib", 3, ["deuxlettres"]), old("distrib", 3, ["difference"])]);
+  add("distrib", 2, [old("distrib", 2, ["erreur"]), old("distrib", 3, ["dec-deux", "troisdev"]), old("distrib", 3, ["deuxlettres"]), old("distrib", 3, ["difference"])]);
   add("distrib", 3, [old("distrib", 3, ["degre3"]), old("distrib", 3, ["deuxdev"]), old("distrib", 3, ["difference"]), epreuveDev]);
   T12.distrib = [["Simple distributivité", ["trinome", "erreur"]], ["Double distributivité", ["double", "double2"]], ["Développer et réduire une somme de produits", ["deuxsimples", "dec-deux", "troisdev", "deuxdev", "epreuve-dev"]], ["Plusieurs lettres, degré 3", ["deuxlettres", "degre3"]], ["Différence de deux produits", ["difference"]]];
   C12L.distrib = ["Simple et double distributivité, deux produits", "Décimaux, trois produits, deux lettres, différence", "Degré 3, produit et carré (épreuve), différence"];
   add("idrem", 1, [old("idrem", 2, ["diff2", "coef"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"])]);
-  add("idrem", 2, [old("idrem", 2, ["deuxlettres"]), old("idrem", 3, ["mental", "racines"]), old("idrem", 3, ["diffcarres"])]);
-  add("idrem", 3, [old("idrem", 3, ["racines"]), produitIdentites, idremLettres, old("idrem", 3, ["completer"])]);
-  T12.idrem = [["Développer (a ± b)² et (a + b)(a − b)", ["diff2", "coef", "deuxlettres", "produit-identites"]], ["Calcul mental, racines", ["mental", "racines"]], ["Différence de carrés développée, compléter", ["diffcarres", "completer", "idrem-lettres"]], ["Trouver l'erreur", ["erreur"]]];
+  /* 02.12 (suite complète du soir : trouve_erreur, parcours dec27 n° 22) : « Trouve l'erreur » (monomes, distrib, idrem) et
+     « completer » (idrem, référentiel 1.AL.02b) aussi au niveau 2 de 1re ; le niveau 3 d'idrem ne reprend plus « completer »
+     (décision n° 5) : carré parfait à compléter avec un coefficient fractionnaire. */
+  const completerCarre = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 5), b = pk([1, 3, 5, 7]), v = pk(["x", "y"]); if (b % a === 0) continue; // (a v + b/2)² : a²v² + ab v + b²/4
+      const c = (b * b) / 4;
+      return Qv("Quel nombre " + M("c") + " faut-il ajouter à " + M(a * a + v + "^2 + " + a * b + v) + " pour obtenir le carré d'un binôme ? (fraction acceptée)", c,
+        M(a * a + v + "^2 = (" + a + v + ")^2") + " et " + M(a * b + v + " = 2 \\cdot " + a + v + " \\cdot \\frac{" + b + "}{2}") + " : " + M("c = \\left(\\frac{" + b + "}{2}\\right)^2 = \\frac{" + b * b + "}{4}") + ", car " + M(a * a + v + "^2 + " + a * b + v + " + \\frac{" + b * b + "}{4} = \\left(" + a + v + " + \\frac{" + b + "}{2}\\right)^2") + ".",
+        { ctx: "completer-carre", guide: [GS("Le binôme est " + M("(" + a + v + " + m)") + ". Que vaut " + M("m") + " (le double produit " + M("2 \\cdot " + a + v + " \\cdot m") + " doit valoir " + M(a * b + v) + ") ?", b / 2, M("m = \\frac{" + b + "}{2}") + "."), GS(M("c = m^2") + " = ?", c, M("\\frac{" + b * b + "}{4}") + ".")],
+          traps: [{ v: b * b, m: "Le double produit vaut " + M("2 \\cdot " + a + v + " \\cdot m") + " : " + M("m = \\frac{" + b + "}{2}") + ", pas " + b + "." }, { v: (a * b / 2) ** 2, m: "On divise le coefficient de " + M(v) + " par " + M("2 \\cdot " + a) + ", pas seulement par 2." }] }); } return null; };
+  add("idrem", 2, [old("idrem", 2, ["deuxlettres"]), old("idrem", 3, ["mental", "racines"]), old("idrem", 3, ["diffcarres"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"])]);
+  add("idrem", 3, [old("idrem", 3, ["racines"]), produitIdentites, idremLettres, completerCarre]);
+  T12.idrem = [["Développer (a ± b)² et (a + b)(a − b)", ["diff2", "coef", "deuxlettres", "produit-identites"]], ["Calcul mental, racines", ["mental", "racines"]], ["Différence de carrés développée, compléter", ["diffcarres", "completer", "idrem-lettres", "completer-carre"]], ["Trouver l'erreur", ["erreur"]]];
   C12L.idrem = ["Carrés, conjugués, compléter, erreur", "Deux lettres, calcul mental, racines, différence", "Racines, (x − a)(x + a)(x² + a²), (pa + q)² − (pa − q)²"];
   add("polyop", 1, [old("polyop", 1, ["moins-parenthese", "double-distrib"]), old("polyop", 1, ["identite-carre", "identite-diff"]), old("polyop", 2, ["difference-carres"])]);
   add("polyop", 2, [old("polyop", 2, ["cubique"]), old("polyop", 2, ["erreur"]), old("polyop", 2, ["carre-moins-produit", "difference-carres"])]);
@@ -1235,7 +1244,7 @@
         { ctx: "construire-frac", guide: [GX("Facteur du 1er degré à coefficients entiers qui s'annule en " + M(rT(p / q)), q + "*x-(" + p + ")", M(lin(q, -p)) + "."), GS(M("c") + " (produit des termes constants) ?", C, M(par(-p) + " \\cdot " + par(-u) + " = " + C) + "."), { ask: "Réponse « b ; c » ?", spec: { kind: "pair", values: [B, C] }, sol: M(B + " ; " + C) + "." }],
           traps: [{ spec: { kind: "pair", values: [-B, C] }, m: "Le facteur qui s'annule en " + rT(p / q) + " est " + lin(q, -p) + " : attention au signe." }] }); } return null; };
   add("eq2", 1, O("eq2", 2, "carre-nul", "trois-facteurs", "facteur-positif", "difference-carres", "ramener-x", "erreur", "construire-eq"));
-  add("eq2", 2, O("eq2", 3, "carre-ramener", "pas-zero", "trois-mix", "construire"));
+  add("eq2", 2, O("eq2", 3, "carre-ramener", "pas-zero", "trois-mix", "construire").concat(O("eq2", 2, "erreur"))); /* « Trouve l'erreur » aussi au niveau 2 (tests/trouve_erreur.html) */
   add("eq2", 3, [old("eq2", 3, ["simplifier-interdit"]), quotientNul, carreFacteur, construireFrac]);
   T12.eq2 = [["Produit nul : facteurs du 1er degré, quotient nul", ["carre-nul", "trois-facteurs", "quotient-nul"]], ["Facteurs du 2e degré (différence de carrés, facteur sans zéro)", ["facteur-positif", "difference-carres", "trois-mix"]], ["Ramener à un produit nul (tout d'un côté, facteur commun)", ["ramener-x", "erreur", "carre-ramener", "pas-zero", "simplifier-interdit", "carre-facteur"]], ["Construire une équation à partir de ses solutions", ["construire-eq", "construire", "construire-frac"]]];
   C12L.eq2 = ["Produit nul, facteurs du 2e degré, ramener à 0, construire", "Ramener à 0, produit ≠ 0, trois facteurs, construire", "Facteur commun, quotient nul, solutions fractionnaires"];
