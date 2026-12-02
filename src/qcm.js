@@ -119,11 +119,13 @@ function jjPer(ids) {
 const ctxIn = (L, c) => L.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
 // Question d'une ligne : niveau fixe, ou forme de la technique cherchée dans les niveaux pref (dans cet ordre) ;
 // jamais hors programme de la classe (horsCO), jamais un problème à parties. null si rien ne convient.
+/* 02.12 : toutes les questions du Jour J (grille, QCM, test complet) sont tirées avec le profil de l'élève (Engine.build(…, profil)) :
+   avant, les formes réservées à la classe (VARX f.co, contenu « prêt pour le test » 9e–11e) n'y sortaient jamais (ref_co échouait au hasard). */
 function jjBuild(row, pref) {
   if (row.pairs) { /* 30.11 : ligne du référentiel : couples (notion, niveau) rattachés, niveaux pref d'abord, formes de la compétence */
     const P = shuffle(row.pairs.slice()).sort((a, b) => (pref ? pref.indexOf(a[1]) - pref.indexOf(b[1]) : 0));
     for (const [id, d] of P) for (let t = 0; t < 60; t++) {
-      let q; try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; }
+      let q; try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655), state && state.profile); q = Engine.finalize(state, id, q); } catch (e) { continue; }
       if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, id, q))) continue;
       const F = row.forms && row.forms[id]; if (F && !F.includes(q.ctx)) continue;
       if (!q.id) q.id = id;
@@ -135,7 +137,7 @@ function jjBuild(row, pref) {
   /* 29.11 (publication annulée : « valnum:2 / pythfig:2 (aucune question) ») : une ligne liée à une forme (row.ctx) parmi beaucoup d'autres, ou à un niveau où certaines formes sont des problèmes à parties (refusés ici),
      demande plus de tirages, sinon la compétence manque au test complet de l'élève. */
   for (const d of lvs) for (let t = 0; t < (row.ctx ? 150 : 60); t++) {
-    let q; try { q = Engine.build(row.id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, row.id, q); } catch (e) { continue; }
+    let q; try { q = Engine.build(row.id, d, 1 + Math.floor(Math.random() * 46655), state && state.profile); q = Engine.finalize(state, row.id, q); } catch (e) { continue; }
     if (!q || q.parts || !q.spec || (Engine.horsCO && Engine.horsCO(state, row.id, q))) continue;
     if (row.ctx && !ctxIn(row.ctx, q.ctx)) continue;
     return q;
@@ -148,7 +150,7 @@ function qcmMake(id, d, row) {
   for (let t = 0; t < 30; t++) {
     let q;
     if (row && (row.ctx || row.pairs)) { q = jjBuild(row, [1, 2, 3]); if (!q) return null; }
-    else { try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; } }
+    else { try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655), state && state.profile); q = Engine.finalize(state, id, q); } catch (e) { continue; } }
     if (Engine.horsCO && Engine.horsCO(state, id, q)) continue; /* 25.11 : forme hors programme de la classe (9e–10e) */
     if (!q || q.parts || !q.spec || q.spec.kind !== "value" || !isFinite(q.spec.value)) continue;
     const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
@@ -176,7 +178,7 @@ function qcmMake(id, d, row) {
 // (base, la plus exigeante, le reste) départage les lignes jamais testées. atAll = toutes les lignes possibles du test.
 function atTypedOk(id, lv, row) {
   if (row && (row.ctx || row.pairs)) { const q = jjBuild(row, [1, 2, 3]); return !!(q && q.spec && !q.parts); }
-  for (let t = 0; t < 6; t++) { try { const q = Engine.build(id, lv, 1 + Math.floor(Math.random() * 46655)); if (q && q.spec && !q.parts) return true; } catch (e) {} }
+  for (let t = 0; t < 6; t++) { try { const q = Engine.build(id, lv, 1 + Math.floor(Math.random() * 46655), state && state.profile); if (q && q.spec && !q.parts) return true; } catch (e) {} }
   return false;
 }
 function atAll(ids) {

@@ -390,7 +390,7 @@ function demoQuestion() {
   const prof = { profile: demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) } };
   for (let k = 0; k < 40; k++) {
     const [id, maxLv] = pool[Math.floor(Math.random() * pool.length)];
-    let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655)); } catch (e) { continue; }
+    let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655), prof.profile); } catch (e) { continue; } /* 02.12 : avec le profil (formes de la classe) */
     if (q && prof.profile.system === "FR" && Engine.horsCO(prof, id, q)) continue; /* énoncé propre à la Suisse */
     if (q && q.spec && q.spec.kind === "value" && !q.parts && q.guide && q.guide.length) return Engine.finalize(prof, id, q); /* 25.11 : règle de la calculatrice valable à tous les niveaux */
   }
