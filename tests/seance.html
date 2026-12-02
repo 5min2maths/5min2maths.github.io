@@ -248,7 +248,22 @@ for(const lev of ["facile","standard","exigeant"]){const it=mockPlan(C.ids,lev);
 /* ======== evacom (ancienne page tests/evacom.html) ======== */
 Lot.section("evacom", { html: `<main id="app"></main><pre id="out"></pre>`, body: "width:360px;margin:0" }, function () {
 // Parcours EVACOM 11e (24.11, chantier L) : toutes les formes sur 30 graines, 20 sujets complets, rendu à 360 px, correction et bilan.
+// 02.12 (sujet refait en trois niveaux ★ / ★★ / ★★★) : niveaux croissants dans chaque partie, corrigé et bilan dans le même
+// ordre, et chaque corrigé vérifié par le calcul (champ chk des formes : égalités évaluées en des points tirés au hasard).
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, log = [];
+// TeX simple → expression lisible par Expr (racines, fractions, puissances, \cdot, {,}, milliers, π ; majuscules renommées).
+const texJs = (t) => { let s = String(t).replace(/\\left|\\right/g, "").replace(/\{,\}/g, ",").replace(/\\text\{'\}/g, "").replace(/(\d)\\,(?=\d)/g, "$1").replace(/\\,|\\;|\\quad/g, " ").replace(/\\cdot/g, "*").replace(/\\pi/g, "π").replace(/\\ldots/g, "?");
+  for (let k = 0; k < 20; k++) { const s0 = s; s = s.replace(/\\sqrt\[3\]\{([^{}]*)\}/g, "∛($1)").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\^\{([^{}]*)\}/g, "^($1)"); if (s === s0) s = s.replace(/\{([^{}]*)\}/g, "($1)"); if (s === s0) break; }
+  const UP = { A: "w", B: "z", D: "u", E: "o", L: "j", P: "g", V: "k" }; s = s.replace(/[ABDELPV]/g, (c) => UP[c]);
+  return s.replace(/([a-df-z])(?=[a-df-z])/g, "$1*"); };
+const evT = (t, env) => (typeof t === "number" ? t : Expr.evaluate(Expr.parse(texJs(t)), env));
+const chkRun = (c) => { const [k, a, b, env0] = c; try { for (let i = 0; i < 3; i++) { const env = {}; "abcdfghijklmnopqrstuvwxyz".split("").forEach((v) => (env[v] = 1.3 + Math.random() * 2)); Object.assign(env, env0 || {});
+      let va, vb; if (k === "iso") { const [l, rf] = texJs(a).split("="), [tv, ts] = texJs(b).split("="); env[tv.trim()] = Expr.evaluate(Expr.parse(ts), env); va = Expr.evaluate(Expr.parse(rf), env); vb = env[l.trim()]; }
+      else { va = evT(a, env); vb = evT(b, env); }
+      if (!isFinite(va) || !isFinite(vb)) return "non numérique : " + a + " | " + b;
+      const same = Math.abs(va - vb) <= 1e-6 * Math.max(1, Math.abs(va), Math.abs(vb));
+      if (k === "lt" ? !(va < vb) : (k === "ne") === same) return k + " faux : " + a + " → " + va + " / " + b + " → " + vb; } } catch (e) { return "illisible (" + e.message + ") : " + a + " | " + b; } return ""; };
+let nChk = 0;
 const bad = (s) => /NaN|undefined|Infinity|\[object/.test(s);
 const known = (id) => !!NOTIONS.find((n) => n.id === id);
 // Garde-fou : une forme qui tourne en rond (tirage sans fin) fait échouer le test au lieu de bloquer la page.
@@ -268,8 +283,15 @@ try {
       ok(x.sol.every((t) => t && t.replace(/<[^>]+>/g, "").trim().length > 2), "corrigé vide " + s + "/" + k);
       ok(!/\\cdot -|\+ -|- -\d|\+ \+/.test(all.replace(/\\left\(-/g, "")), "signe double " + s + "/" + k + " : " + (all.match(/.{30}(\\cdot -|\+ -|- -\d|\+ \+).{20}/) || [""])[0]);
       (x.parts || []).forEach((p) => { const o = [...p.matchAll(/class="evc-opt">☐ (.*?)<\/span>/g)].map((m) => m[1]); if (o.length) { ok(o.length === 4 && new Set(o).size === 4, "QCM : 4 choix distincts " + s + "/" + k + " : " + o.join(" | ")); } });
+      ok([1, 2, 3].includes(x.n) && x.p === sl.p && x.n === sl.n, "niveau ou partie manquant " + s + "/" + k);
+      (x.chk || []).forEach((c) => { nChk++; const m = chkRun(c); ok(!m, "corrigé faux " + s + "/" + k + " (" + x.titre + ", graine " + it.seed + ") : " + m); });
+      ok(!/EVACOM|cantonal/i.test(all), "épreuve cantonale nommée " + s + "/" + k);
     } }));
-  log.push(EVACOM.SLOTS.length + " emplacements, " + nForms + " formes");
+  log.push(EVACOM.SLOTS.length + " emplacements, " + nForms + " formes, " + nChk + " contrôles de corrigé");
+  // 02.12 : dans chaque partie, niveaux croissants (★ puis ★★ puis ★★★), les trois présents ; au moins 3 formes par emplacement.
+  [1, 2].forEach((p) => { const ns = EVACOM.SLOTS.filter((sl) => sl.p === p).map((sl) => sl.n); ok(ns.every((v, i) => !i || v >= ns[i - 1]) && [1, 2, 3].every((v) => ns.includes(v)), "niveaux de la partie " + p + " : " + ns.join(""));
+    ok(EVACOM.SLOTS.findIndex((sl) => sl.p === p) > EVACOM.SLOTS.map((sl) => sl.p).lastIndexOf(p - 1), "parties dans l'ordre"); });
+  ok(EVACOM.SLOTS.every((sl) => sl.forms.length >= 3), "au moins 3 formes par emplacement");
   // 2. 20 sujets complets : 14 questions (7 + 7), sujets tous différents, formes du sujet précédent évitées.
   state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
   const sigs = new Set(); let prev = null, same = 0;
@@ -292,16 +314,21 @@ try {
   ok(/Évaluation bilan blanche/.test(app.textContent) && /95 minutes/.test(app.textContent) && /sans calculatrice/.test(app.textContent), "en-tête du sujet");
   ok(!/\bpts?\b|points?\)/.test(app.querySelector(".mock-part").textContent), "pas de barème affiché");
   ok(document.querySelectorAll(".mock-part").length === 2 && document.querySelectorAll(".mock-q").length === 14, "2 parties, 14 questions");
+  ok(document.querySelectorAll(".evc-lv-h").length === 6 && [...document.querySelectorAll(".mock-part")].every((sec) => [...sec.querySelectorAll(".evc-lv-h .evc-st")].map((e) => e.textContent).join("|") === "★|★★|★★★"), "repères ★ / ★★ / ★★★ dans chaque partie");
+  ok(!/EVACOM|cantonal/i.test(app.textContent), "pas de mention de l'épreuve cantonale");
   let over = []; for (let k = 0; k < 20; k++) { screenEvacom(true); const W = document.body.getBoundingClientRect().right;
     app.querySelectorAll("*").forEach((el) => { const r = el.getBoundingClientRect(); if (r.right > W + 1 && !el.closest("mjx-container")) over.push(el.tagName + "." + el.className + " " + Math.round(r.right) + " " + el.textContent.slice(0, 40)); }); }
   ok(!over.length, "débordements : " + over.length + " " + [...new Set(over)].slice(0, 3).join(" | "));
   // 5. Corrigé, auto-correction, bilan.
   const c0 = JSON.stringify(state.comps || {});
+  const ordS = [...document.querySelectorAll(".mock-q > b")].map((b) => b.textContent);
   document.getElementById("corr").click(); ok(document.querySelectorAll(".mock-mark").length === 14, "14 questions à cocher");
+  ok(JSON.stringify([...document.querySelectorAll(".mock-q > b")].map((b) => b.textContent)) === JSON.stringify(ordS) && document.querySelectorAll(".evc-lv-h").length === 6, "corrigé dans le même ordre, avec les niveaux");
   document.getElementById("valid").click(); ok(/Il te reste 14/.test(app.textContent), "tout cocher d'abord");
   [...document.querySelectorAll(".mock-mark")].forEach((g, i) => g.querySelector('button[data-v="' + (i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 0.5) + '"]').click());
   document.getElementById("valid").click();
   ok(/Où tu en es/.test(app.textContent) && /Partie 1/.test(app.textContent), "bilan");
+  ok(/Par niveau : ★ .* · ★★ .* · ★★★ /.test(app.textContent), "bilan par niveau");
   ok(JSON.stringify(state.comps) !== c0, "compétences mises à jour");
   ok(state.evacom.runs.length === 1 && state.evacom.done.juste === 5 && state.evacom.done.faux === 5, "résultat gardé : " + JSON.stringify(state.evacom.done && { j: state.evacom.done.juste, f: state.evacom.done.faux }));
   ok(document.querySelectorAll(".evc-weak li").length >= 3, "notions à retravailler");
@@ -310,6 +337,10 @@ try {
   homeTab = "test"; screenHome(); ok(/Dernier sujet blanc : 5 questions justes sur 14/.test(app.textContent), "carte : dernier résultat");
   document.getElementById("evcbilan").click(); ok(/Où tu en es/.test(app.textContent), "bilan rouvert");
   homeTab = "test"; screenHome(); document.getElementById("evacom").click(); ok(!state.evacom.done && state.evacom.runs.length === 1, "nouveau sujet après un sujet fini");
+  // 02.12 : un sujet enregistré avant les niveaux (sans version) est remplacé, sans erreur ; son résultat reste dans l'historique.
+  state.evacom = { items: [{ s: 13, f: 4, seed: 7 }], date: day(), done: { date: day(), marks: [1], n: 1, juste: 1, partie: 0, faux: 0 }, runs: [{ date: day(), n: 14, juste: 3, partie: 0, faux: 11 }] };
+  homeTab = "test"; screenHome(); ok(!!document.getElementById("evacom") && !document.getElementById("evcbilan"), "ancien sujet : pas de bilan à rouvrir");
+  screenEvacomResult(); ok(state.evacom.v === EVACOM.V && state.evacom.items.length === 14 && state.evacom.runs.length === 1 && document.querySelectorAll(".mock-q").length === 14, "ancien sujet remplacé par un nouveau");
   // Un sujet en clair pour la relecture (non bloquant).
   log.push("exemple : " + evacomQs().map((x, i) => (i + 1) + ". " + x.titre).join(" · "));
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }

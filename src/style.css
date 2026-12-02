@@ -1206,3 +1206,6 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .fig .vz-c { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 1.4; }
 .fig .vz-moins { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .fig .vz-reste { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+/* 02.12 : sujet blanc d'évaluation bilan en trois niveaux (★ application directe, ★★ enchaînements, ★★★ problèmes) */
+.evc-st { color: var(--gold-ink); font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
+.evc-lv-h { margin: 6px 0 0; font-size: 1rem; border-left: 4px solid var(--gold); padding-left: 8px; }

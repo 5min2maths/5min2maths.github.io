@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e, branche agent/contenu) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,21 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 02.12 — sujet blanc d'évaluation bilan de 11e refait (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_evacom_02-12.md`)
+- Analyse des épreuves 2018 → 2025 (parties 1 et 2, critères) dans `tools/evacom.md` : format, barème (un point par étape,
+  « juste / équivalent / cohérent », réponse sans justification = 0), thèmes et niveau réel (partie 2 = problèmes de
+  solides à 4–7 pts, problèmes inverses, valeur exacte puis arrondi).
+- Sujet refait (`src/riche_11c.js`) : 14 emplacements, 63 formes (41 nouvelles), **trois niveaux croissants dans chaque
+  partie** (★ application directe, ★★ enchaînements, ★★★ problèmes du niveau de l'épreuve ou au-dessus), repère dans le
+  sujet, le corrigé (même ordre) et le bilan (score par niveau) ; format gardé (95 min, 50 + 45) ; aucune mention cantonale ;
+  `EVACOM.V = 2` (ancien sujet enregistré remplacé, historique gardé). `EVACOM_OUVERT` reste false (auteur seulement).
+- Corrigés vérifiés par le calcul : champ `chk` des formes, 4'298 contrôles dans `tests/seance.html#section=evacom` (enrichie).
+- Aussi : fracops-4-7a290r (énoncé A et B en formules) ; cur-magie-8mu (tour de magie en étapes ①②③, nombres A et B).
+- Poids : 11e +10 Ko gzip (plafond 1546), 12 et fr8 +1 Ko (style.css, curieux.js).
+- Planche 360 px : `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
+- **À décider** : niveau ★★★ assez exigeant ? longueur en 95 min ? garder une question « nommer des solides » à part ?
+  ouvrir le sujet (EVACOM_OUVERT) après relecture.
 
 ## /contenu 01.12 soir — décisions du 01.12 appliquées (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_decisions_01-12.md`)
 - 10e : eqverif N1 sans x² (verif-tous au N1, technique « compter les solutions ») ; π = 3 mélangé, monomes N3 / puiss N3 /
