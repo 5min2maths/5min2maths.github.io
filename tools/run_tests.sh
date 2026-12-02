@@ -73,9 +73,15 @@ SYN=$(timeout -k 5 90 chromium --headless --disable-gpu --no-sandbox --enable-lo
 R=$(echo "$L" | xargs -P ${M2M_PARALLELE:-2} -I{} bash -c 'un "$1"' _ {} 9>&-)
 # 25.11 : une page en échec pendant la série (2 navigateurs, machine chargée : kp_stable mesure des positions au
 # minutage près) est reprise une fois, seule ; elle ne compte comme échec que si elle échoue encore.
+# 02.12 (publication annulée 3 fois par « navigateur sorti sans résultat » sur r27, vert 4 fois sur 4 seul) : panne de l'outil
+# (navigateur sorti, délai dépassé) → pause de 5 s puis jusqu'à 2 reprises ; un échec écrit par la page : 1 reprise, comme avant.
 for f in $(echo "$R" | grep "ÉCHEC" | cut -d: -f1 | grep "^tests/"); do
-  r2=$(un "$f" 9>&-)
-  if ! echo "$r2" | grep -q "ÉCHEC"; then R=$(echo "$R" | grep -vF "$f: "; echo "$r2 (réussie à la reprise)"); fi
+  n=1; echo "$R" | grep -F "$f: " | grep -qE "navigateur sorti sans résultat|délai dépassé" && n=2
+  for k in $(seq 1 $n); do
+    sleep 5; r2=$(un "$f" 9>&-)
+    if ! echo "$r2" | grep -q "ÉCHEC"; then R=$(echo "$R" | grep -vF "$f: "; echo "$r2 (réussie à la reprise)"); break; fi
+    echo "$r2" | grep -qE "navigateur sorti sans résultat|délai dépassé" || break
+  done
 done
 # 26.11 : nom de l'app centralisé (constantes APP_* de src/curriculum.js), contrôle sur les sources.
 R=$(printf '%s\ntools/test_nom.py: %s' "$R" "$(python3 tools/test_nom.py)")
