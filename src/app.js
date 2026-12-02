@@ -1049,7 +1049,7 @@ function screenHome() {
   on("prep", screenPrep); on("prepedit", screenPrep);
   if (typeof screenMock === "function") on("mock", screenMock);
   if (typeof screenQcm === "function") on("qcm", screenQcm);
-  if (typeof screenEvacom === "function") { on("evacom", () => screenEvacom()); on("evcbilan", screenEvacomResult); }
+  if (typeof evacomGo === "function") { on("evacom", () => evacomGo(() => screenEvacom())); on("evcbilan", () => evacomGo(() => screenEvacomResult())); } /* 02.12 : sujet blanc dans le paquet x (src/riche_11c.js) */
   on("prepgo", () => startPrepTask(prepKind()));
   on("preptask", () => startPrepTask(prepKind()));
   on("preptab", () => { homeTab = "test"; screenHome(); });
@@ -1243,7 +1243,7 @@ function screenSettings() {
   document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
   document.getElementById("legal").onclick = () => screenLegal(screenSettings);
   if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
-  if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => screenRandom(screenSettings);
+  if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => withX(() => screenRandom(screenSettings)); /* 02.12 : tire aussi dans CURIEUX et HISTOIRE (paquet x) */
   document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages"); /* 27.11 : « Le secret du logo » */
   document.getElementById("backup").onclick = screenBackup;
   document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages"); /* 29.11 : prise en main rejouable */

@@ -1082,7 +1082,7 @@
   (CO_X.txt[12] = CO_X.txt[12] || {}).eq2disc = Object.assign(CO_X.txt[12].eq2disc || {}, { label: "Équations du 2e degré (formule de Viète)" });
 })();
 
-// @paquet 11 — Équations 1 de 11e (29.11, /contenu, mission « Équations 1 prêt pour le test »)
+// @paquet 11s (02.12, DECOUPE_0212 de build.py : avant 11) — Équations 1 de 11e (29.11, /contenu, mission « Équations 1 prêt pour le test »)
 /* ===================== 29.11 : Équations 1 de 11e (eq1, eqfrac, formule, probeq) =====================
    Calibré sur le PER (33-EQ1, 33-EQ4, 33-EQ7) et les MER 11e (FA236–FA289 : FA253–FA255 « Dix équations », FA267, FA275,
    FA281 « Avec attention », FA282 « Avec des fractions », FA284–FA285 formules, FA239, FA259–FA266, FA279) : il n'y a pas
@@ -1318,7 +1318,7 @@
   S6.sort((x, y) => x.label.localeCompare(y.label));
 })();
 
-// @paquet 11
+// @paquet 11s (02.12, DECOUPE_0212 de build.py : avant 11)
 /* ===================== 29.11 (lot B) : Équations 2 de 11e — Jour J, techniques, compétences =====================
    Mission « Équations 2 de 11e prêt pour le test » (test de la classe pilote : 2e degré, factorisation, formule de Viète).
    Calibré sur le PER (33-EQ6 : « par factorisation ou à l'aide de la formule de Viète ») et les MER 11e (FA316–FA333) :

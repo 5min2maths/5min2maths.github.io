@@ -420,7 +420,7 @@ V("diagr", 2,
   () => { const p = R.pick([10, 15, 20, 30, 35, 40, 45]); return QV("Dans un diagramme circulaire, une catégorie représente " + p + " % du total. Quel angle a son secteur (en degrés) ?", (p * 360) / 100, M("\\frac{" + p + "}{100} \\cdot 360° = " + (p * 360) / 100 + "°") + ".", { guide: [GS(p + " % en nombre décimal ?", p / 100, M(dec(p / 100)) + "."), GS("Angle : " + M(dec(p / 100) + " \\cdot 360°") + " = ?", (p * 360) / 100, M((p * 360) / 100 + "°") + ".")], traps: [TRAP(p, "Un pourcentage n'est pas un angle : " + p + " % de 360°."), TRAP((p * 180) / 100, "Le cercle entier mesure 360°.")] }); },
 );
 
-// @paquet 10 — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
+// @paquet 10p (02.12, DECOUPE_0212 de build.py : avant 10) — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 10e =======================
 V("disque", 1,
   () => { const d = R.int(4, 20) * 2; return Object.assign(QE("Calcule le périmètre d'un cercle de diamètre " + d + " cm (valeur exacte avec π, ou au centième).", Math.PI * d, M("P = \\pi d = " + d + "\\pi \\approx " + dec(+(Math.PI * d).toFixed(2))) + " cm.", 0.01, [TRAP(2 * Math.PI * d, "Avec le diamètre : P = π · d (et 2 · π · r avec le rayon)."), TRAP(Math.PI * (d / 2) ** 2, "C'est l'aire du disque ; le périmètre : π · d.")]), { guide: [GS("Rayon (la moitié du diamètre, en cm) ?", d / 2, M("r = " + d + " : 2 = " + d / 2) + " cm."), GS("Périmètre " + M("P = \\pi d") + " (au centième) ?", Math.PI * d, M("P = " + d + "\\pi \\approx " + dec(+(Math.PI * d).toFixed(2))) + " cm.", 0.01)] }); },
@@ -851,7 +851,7 @@ V34("proba",
   () => { const r = R.int(2, 6), b = R.int(2, 5); return QV("Une urne contient " + r + " boules rouges et " + b + " vertes. On tire deux boules sans remise. Quelle est la probabilité d'obtenir une boule de chaque couleur ? (fraction acceptée)", (2 * r * b) / ((r + b) * (r + b - 1)), "Rouge puis verte, ou verte puis rouge : " + M("2 \\cdot \\frac{" + r + "}{" + (r + b) + "} \\cdot \\frac{" + b + "}{" + (r + b - 1) + "} = " + frac(2 * r * b, (r + b) * (r + b - 1))) + "."); },
 );
 
-// @paquet 12 — formes du secondaire II (29.11, /entretien poids : premier chargement, build.py)
+// @paquet 12s (02.12, DECOUPE_0212 de build.py : avant 12) — formes du secondaire II (29.11, /entretien poids : premier chargement, build.py)
 // ======================= Secondaire II (1re, 2e, MP) =======================
 V("simil", 2,
   () => { const k = R.int(2, 5), A0 = R.int(3, 20); return QV("Une figure a été agrandie dans le rapport " + k + " ; sa nouvelle aire est de " + A0 * k * k + " cm². Quelle était son aire au départ (en cm²) ?", A0, "Aires multipliées par " + M(k + "^2 = " + k * k) + " : " + M(A0 * k * k + " : " + k * k + " = " + A0) + " cm²."); },
@@ -2287,7 +2287,7 @@ VA("domaine", 2,
   );
 })();
 
-// @paquet 10 — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
+// @paquet 10p (02.12, DECOUPE_0212 de build.py : avant 10) — formes de 10e (29.11, /entretien poids : premier chargement, build.py)
 // ======================= 28.11 : nickel 10e, chapitre 8 Pythagore (archive/contenu_nickel10_ch8_28-11.md) =======================
 // Formes réservées à la 10e (q.co = [10]), modelées sur les MER 10e (ch. 11 GMA « Lignes, surfaces et théorème de
 // Pythagore » : GM62 échelle sous la fenêtre, GM63 armoire à redresser, GM65 jogging, GM68 trapèze rectangle, GM69

@@ -57,7 +57,7 @@ def cle(p):
     if not p:
         return None
     if p["system"] == "FR":
-        return "FR"
+        return "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée
     return str(p["grade"]) + ("mp" if p.get("track") == "mp" and p["grade"] >= 12 else "")
 
 
@@ -130,7 +130,11 @@ function empreinte(profil, pas) {
   /* 27.11 (agent ordre) : registres restreints aux notions de la classe (leçons, défis, séries riches, indices…) ; les
      fonctions comptent pour "fn" (leur texte change avec la minification de docs/). */
   if (profil) { const S = new Set(ids); out.regc = {};
-    for (const n of ["NOTIONS", "LESSONS", "LESSONS_V2", "ACTIVE", "RICH", "VAR", "VARX", "PROBX", "HINTS", "PREREQ", "GEN", "PROB"]) {
+  /* 02.12 (/entretien poids, contenu de classe découpé) : aussi les registres par notion des compétences et du Jour J
+     (COMPS) et les compléments PROB_EXTRA, HINTS_EXTRA, LESSONS_EXTRA, que les modules de chapitre remplissent. TECH (grille
+     du Jour J) n'y est pas : les morceaux réservés à une classe (11o, 9s, 10s) y posent les techniques de leur classe, il
+     diffère déjà des sources pour les autres classes (à revoir). */
+    for (const n of ["NOTIONS", "LESSONS", "LESSONS_V2", "ACTIVE", "RICH", "VAR", "VARX", "PROBX", "HINTS", "PREREQ", "GEN", "PROB", "COMPS", "PROB_EXTRA", "HINTS_EXTRA", "LESSONS_EXTRA"]) {
       const v = G(n); if (v === undefined || v === null) continue;
       /* NOTIONS : pour une classe suisse, sans les champs propres à la France (FR, againFR, labelFR : lus seulement pour
          un profil France, src/engine.js) ; les fichiers fr_* les posent aussi sur les notions suisses. */
