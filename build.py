@@ -332,8 +332,10 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
     + '</div><div class="splash-tag">' + APP["APP_TAGLINE"] + '</div></div></div>\n'
     # même calcul de taille que showSplash ; hors pre-splash (navigateur sur téléphone, lien direct) : retiré aussitôt
     '<script>(function(){var d=document.currentScript.previousElementSibling;if(!document.documentElement.classList.contains("pre-splash")){d.remove();return}'
-    'd.dataset.t0=performance.now();var W=innerWidth,H=innerHeight,t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
-    'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"})()</script>\n')
+    # 02.12 (enseignant : « le texte est en haut ») : au lancement de l'app installée, innerHeight peut valoir 0 ou une valeur
+    # provisoire : le placement est refait à chaque changement de taille (et à la première image) tant que l'écran est là.
+    'd.dataset.t0=performance.now();var L=function(){if(!d.isConnected)return;var W=innerWidth,H=innerHeight;if(H<200||W<200)return;var t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
+    'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"};L();requestAnimationFrame(L);addEventListener("resize",L)})()</script>\n')
 docs_body = splash_boot + '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "mj": MJ}
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "index.html").write_text(

@@ -1091,12 +1091,15 @@ html.ecran-ordi { scrollbar-gutter: stable; }
    sur leur conteneur commun, depuis l'image exacte de l'écran de lancement Android (172 px, centrée) jusqu'à ≈ 60 % de la
    largeur (300 px au plus) ; --sp-s (échelle) et --sp-y (montée) calculés par showSplash pour que le texte, posé dessous
    après le zoom, ne chevauche jamais le disque (360 × 640, paysage). SVG : net à toute échelle. */
-@keyframes spZoom { 0% { opacity: 0; transform: scale(.3); } 25% { opacity: 1; transform: none; } 100% { opacity: 1; transform: translateY(var(--sp-y, 0px)) scale(var(--sp-s, 1)); } }
+/* 02.12 (enseignant : « le logo ne vient pas s'inscrire sur le statique de départ », « pas fluide ») : départ = le logo COMPLET et
+   immobile, à la place de celui de l'écran de lancement d'Android (172 px, centré) ; il y reste 0,6 s puis grandit (plus de fondu
+   depuis 30 %, plus de cercle qui se trace). */
+@keyframes spZoom { 0%, 30% { opacity: 1; transform: none; } 100% { opacity: 1; transform: translateY(var(--sp-y, 0px)) scale(var(--sp-s, 1)); } }
 /* 01.12 : écran d'ouverture écrit dans le HTML (build.py, .splash.boot) : il s'anime dès le premier affichage, sans attendre le code de l'app ; visible seulement si l'en-tête a posé pre-splash. */
 .splash.boot { display: none; } html.pre-splash .splash.boot { display: block; }
 .splash-ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #fff4cc; }
 .splash-circle { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.splash-circle circle { fill: none; stroke: #F2B705; stroke-width: 4.5; stroke-linecap: butt; stroke-dasharray: 0 600; animation: spDraw 1.1s ease-in-out .2s forwards; /* 29.11 (commentaire de l'auteur : « passe beaucoup trop vite ») : tout ×1,7 environ, 3 s d'animation puis 1 s de lecture */ }
+.splash-circle circle { fill: none; stroke: #F2B705; stroke-width: 4.5; stroke-linecap: butt; stroke-dasharray: none; /* 02.12 : cercle complet dès le départ (comme l'icône) */ /* 29.11 (commentaire de l'auteur : « passe beaucoup trop vite ») : tout ×1,7 environ, 3 s d'animation puis 1 s de lecture */ }
 .splash-nug { position: relative; width: 126px; height: 99px; overflow: hidden; } /* 30.11 : pépite R6, cadre 344 × 270 */
 .splash-nug svg { width: 126px; height: 99px; display: block; }
 /* 30.11 : comme sur l'icône (tools/logo/gen_logos.py, r6_inner) : pépite réduite à 88 % et décalée (centre 236 ; 284 au lieu

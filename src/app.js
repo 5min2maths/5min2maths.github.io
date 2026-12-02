@@ -3763,10 +3763,13 @@ function showSplash() {
   document.documentElement.classList.remove("pre-splash");
   /* 29.11 : taille finale du disque et place du texte. D = 60 % de la largeur, 300 px au plus, jamais plus petit qu'au départ
      (172), et assez petit pour que disque + écart + texte tiennent dans la hauteur (paysage) ; l'ensemble est centré. */
-  const W = innerWidth, H = innerHeight, tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;
-  const D = Math.max(172, Math.min(0.6 * W, 300, H - th - gap - 2 * m)), top = Math.max(m, (H - (D + gap + th)) / 2);
-  d.style.setProperty("--sp-s", String(D / 172)); d.style.setProperty("--sp-y", Math.round(top + D / 2 - H / 2) + "px");
-  tx.style.top = Math.round(top + D + gap) + "px";
+  /* 02.12 (enseignant : « le texte est en haut ») : placement refait à chaque changement de taille (hauteur provisoire au lancement) */
+  const lay = () => { if (!d.isConnected) return; const W = innerWidth, H = innerHeight; if (H < 200 || W < 200) return;
+    const tx = d.querySelector(".splash-txt"), th = tx.offsetHeight, gap = 18, m = 16;
+    const D = Math.max(172, Math.min(0.6 * W, 300, H - th - gap - 2 * m)), top = Math.max(m, (H - (D + gap + th)) / 2);
+    d.style.setProperty("--sp-s", String(D / 172)); d.style.setProperty("--sp-y", Math.round(top + D / 2 - H / 2) + "px");
+    tx.style.top = Math.round(top + D + gap) + "px"; };
+  lay(); requestAnimationFrame(lay); addEventListener("resize", lay);
   const bye = () => { d.classList.add("out"); setTimeout(() => d.remove(), 500); };
   d.onclick = bye; setTimeout(bye, matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500); /* 29.11 : + zoom de la pépite (0,5 → 2 s), texte ensuite, 4,5 s en tout */ /* 28.11 (enseignant) : assez longtemps pour voir l'animation et lire le slogan ; 29.11 (« beaucoup trop vite ») : animation 3 s (avant 1,65 s), slogan lisible 1 s, 4 s en tout, un appui la ferme */
 }
