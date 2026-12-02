@@ -639,7 +639,7 @@ de nouveauté après le gel → liste « après l'ouverture ».
 - [ ] Jour J : couvre tout le plan d'études des chapitres de janvier–février de la classe pilote (Calcul littéral 2, Équations 1
       et 2) et de la 1re Collège ; rotation des 8 compétences + test complet du chapitre en place.
 - [ ] Niveau : notions de 11e et 1re Collège au niveau du plan d'études (audit), contrôlées par l'enseignant.
-- [ ] Poids : premier chargement revenu sous les plafonds du 28.11 matin (contenu propre à une classe découpé).
+- [x] Poids : premier chargement revenu sous les plafonds du 28.11 matin (contenu propre à une classe découpé) — FAIT le 02.12 (/entretien) ; 11e : objectif relevé à ≈ 1'410 Ko (décision de l'enseignant du 02.12 : les formes « prêt pour le test » de 11e servent dès la 1re séance).
       02.12 : découpé ; 1re, MP, France, nouvel élève sous les plafonds ; 11e 1404 Ko (plafond 1355).
 - [ ] Séance : vraiment ≈ 5 minutes (mesure élèves Claude), aucun blocage (sorties, pavé, boutons).
 - [ ] Tests : suite complète verte, sans page « muette » (pages cassées réparées ou supprimées).
