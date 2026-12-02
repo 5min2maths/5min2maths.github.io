@@ -177,6 +177,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## DÉCIDÉ le 02.12 (1re Collège, ch. 1–6 ; l'enseignant suit les recommandations)
+1. Niveau 1 de 1re = automatismes de 1re : OUI. 2. Puissances littérales aᵐbⁿ : l'élève ÉCRIT l'expression (plus « (m ; n) »).
+3. Milieu / distance / pente : laissé au ch. 1 de 2e (cart), pas de notion en 1re. 4. implication, sysgraph, fimg : niveaux gardés.
+5. Niveaux 3 qui reprennent une forme du niveau 2 (sys3 cafétéria, morceaux équation, parenth, reduire) : écrire de VRAIES formes
+de niveau 3. 6. absval : niveaux de 1re : OUI.
+
 ## PUBLICATION DU 01.12 REPORTÉE (deux annulations, échecs aléatoires) — publication unique du 02.12 au soir (enseignant)
 - Master ebc4492 (65 commits devant origin) : suite complète verte sauf `court.html` (11e début d'année libre : une séance
   estimée à 360 s > 330, tirage sans graine, vert 2 fois seul) ; 2e essai (rapide) : `separation.html` (« FR 2nde ·
