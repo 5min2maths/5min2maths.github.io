@@ -949,3 +949,132 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+/* 02.12 (/contenu, 1re Collège « prête pour le test ») : 6. Calcul littéral (Ma1 ch. 6 ; référentiel 1.AL.01–03 ; épreuve
+   regroupée 1MA2 et épreuve « calcul algébrique » 1MA2 d'un collègue : E6.1–E6.3). reduire, monomes, parenth, distrib, idrem,
+   factor ne montent plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) ; formes du 24.11 réparties par difficulté
+   (techniques mélangées) ; 9 formes nouvelles : crochets imbriqués, quotient de produits de monômes, (ax + b)(c − dx) + k(x + e)²
+   (E6.1), (x − a)(x + a)(x² + a²) (E6.3), (pa + q)² − (pa − q)², (2a + 1)(4a² + 1)(2a − 1) (E6.1), facteur commun
+   parenthèse puis trinôme ((2x − 1)² + (2x − 1)(x² − 14), E6.2), mise en évidence puis carré parfait (27x³ + 36x² + 12x, E6.2),
+   différence de deux carrés de binômes ((x − 5)² − (3x + 2)², E6.2). Les rattachements du référentiel restent vrais
+   (factor@1 = mise en évidence : 1.AL.03a limité à ses formes dans src/ref_formes.js ; factor@3 = trinômes ; factor2@3 = groupements). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const ri = (a, b) => R.int(a, b);
+  const sg = (v) => (v < 0 ? " - " + -v : " + " + v);
+  /* polynôme en x (coefficients du plus haut degré au plus bas) : TeX et expression */
+  const pT = (cs, v = "x") => { const n = cs.length - 1; let s = ""; cs.forEach((c, i) => { if (!c) return; const e = n - i, a = Math.abs(c), m = e === 0 ? String(a) : (a === 1 ? "" : a) + v + (e > 1 ? "^{" + e + "}" : ""); s += s ? (c < 0 ? " - " : " + ") + m : (c < 0 ? "-" : "") + m; }); return s || "0"; };
+  const pE = (cs, v = "x") => { const n = cs.length - 1, t = []; cs.forEach((c, i) => { if (!c) return; const e = n - i; t.push("(" + c + ")" + (e ? "*" + v + (e > 1 ? "^" + e : "") : "")); }); return t.join("+") || "0"; };
+  const mul = (p, q) => { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => (r[i + j] += a * b))); return r; };
+  const addP = (p, q) => { const n = Math.max(p.length, q.length), P = Array(n - p.length).fill(0).concat(p), Q = Array(n - q.length).fill(0).concat(q); return P.map((a, i) => a + Q[i]); };
+  const trim = (p) => { while (p.length > 1 && p[0] === 0) p = p.slice(1); return p; };
+  const bT = (a, b, v = "x") => "(" + pT([a, b], v) + ")";
+  const QX = (q, expr, sol, o = {}) => ({ q, spec: Object.assign({ kind: "expr", expr, form: o.form || "reduced" }, o.minFactors ? { minFactors: o.minFactors } : {}), sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: o.canon });
+  const Qv = (q, value, sol, o = {}) => ({ q, spec: { kind: "value", value }, sol, guide: o.guide, traps: (o.traps || []).filter((t) => Math.abs(t.v - value) > 1e-9), ctx: o.ctx, co: [12] });
+  const GX = (ask, expr, sol, form) => ({ ask, spec: { kind: "expr", expr, form: form || "reduced" }, sol });
+  const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
+    const hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+    for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return Object.assign(q, { co: [12] }); } return null; };
+  const L12 = {}, T12 = {}, C12L = {};
+  const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) { q.co = [12]; return q; } } return GEN[id](lv); }; };
+
+  /* ---------- formes nouvelles ---------- */
+  const crochets3 = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 6), b = ri(2, 5), c = ri(2, 9), d = ri(2, 5), e = ri(2, 4), f = ri(2, 6), kx = a - (b + d - 1 - e), k0 = -(e * f - c); if (!kx || !k0) continue;
+      return QX("Réduis : " + M(a + "x - \\left[" + b + "x - (" + c + " - " + d + "x) - \\left(x - " + e + "(" + f + " - x)\\right)\\right]"), pE([kx, k0]),
+        "De l'intérieur vers l'extérieur : " + M("x - " + e + "(" + f + " - x) = " + pT([1 + e, -e * f])) + " ; crochet " + M(b + "x - " + c + " + " + d + "x - (" + pT([1 + e, -e * f]) + ") = " + pT([b + d - 1 - e, e * f - c])) + " ; " + M(a + "x - (" + pT([b + d - 1 - e, e * f - c]) + ") = " + pT([kx, k0])) + ".",
+        { ctx: "crochets3", canon: pT([kx, k0]), guide: [GX("Parenthèse intérieure " + M("x - " + e + "(" + f + " - x)"), pE([1 + e, -e * f]), M(pT([1 + e, -e * f])) + "."), GX("Crochet réduit", pE([b + d - 1 - e, e * f - c]), M(pT([b + d - 1 - e, e * f - c])) + "."), GX("Résultat", pE([kx, k0]), M(pT([kx, k0])) + ".")],
+          traps: [{ e: pE([a - (b - d - 1 - e), -(e * f + c)]), m: "Un « − » devant une parenthèse change TOUS les signes à l'intérieur." }] }); } return null; };
+  const monomeQuot2 = () => { for (let t = 0; t < 40; t++) { const p = ri(2, 6), m = ri(1, 3), n = ri(1, 2), q = pk([-3, -2, 2, 3]), r = ri(1, 2), s = 1, dd = pk([2, 3, 4, 6]), u = ri(1, 3), w = ri(1, 2);
+      const C = (p * q * q) / dd, A = m + 2 * r - u, B = n + 2 * s - w; if (!Number.isInteger(C) || A < 1 || B < 1 || Math.abs(C) === 1) continue;
+      const mono = (c, x, y) => (c === 1 ? "" : c === -1 ? "-" : c) + "a" + (x > 1 ? "^{" + x + "}" : "") + (y ? "b" + (y > 1 ? "^{" + y + "}" : "") : ""), monoE = (c, x, y) => c + "*a^" + x + (y ? "*b^" + y : "");
+      return QX("Simplifie (" + M("a") + " et " + M("b") + " non nuls) : " + M("\\frac{" + mono(p, m, n) + " \\cdot (" + mono(q, r, s) + ")^2}{" + mono(dd, u, w) + "}"), monoE(C, A, B),
+        M("(" + mono(q, r, s) + ")^2 = " + mono(q * q, 2 * r, 2 * s)) + " ; numérateur " + M(mono(p * q * q, m + 2 * r, n + 2 * s)) + " ; on divise : " + M(mono(C, A, B)) + ".",
+        { ctx: "monome-quot2", canon: mono(C, A, B), guide: [GX("Carré " + M("(" + mono(q, r, s) + ")^2"), monoE(q * q, 2 * r, 2 * s), M(mono(q * q, 2 * r, 2 * s)) + "."), GX("Résultat", monoE(C, A, B), M(mono(C, A, B)) + ".")],
+          traps: [{ e: monoE((p * q * 2) / dd, A, B), m: "Le carré porte aussi sur le coefficient : " + M(q + "^2 = " + q * q) + "." }] }); } return null; };
+  const epreuveDev = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 4), b = R.nz(-3, 3), c = ri(1, 4), d = ri(2, 4), k = pk([2, 3, -2]), e = R.nz(-4, 4);
+      const P1 = mul([a, b], [-d, c]), P2 = mul([k], mul([1, e], [1, e])), S = trim(addP(P1, P2)); if (S.some((x) => Math.abs(x) > 60) || S.length < 2) continue;
+      return QX("Développe et réduis : " + M(bT(a, b) + "(" + c + " - " + d + "x) " + (k < 0 ? "- " + -k : "+ " + k) + "(" + pT([1, e]) + ")^2"), pE(S),
+        M(bT(a, b) + "(" + c + " - " + d + "x) = " + pT(P1)) + " ; " + M((k < 0 ? "-" + -k : k) + "(" + pT([1, e]) + ")^2 = " + k + "(" + pT([1, 2 * e, e * e]) + ") = " + pT(P2)) + " ; somme : " + M(pT(S)) + ".",
+        { ctx: "epreuve-dev", canon: pT(S), guide: [GX("Premier produit", pE(P1), M(pT(P1)) + "."), GX("Deuxième terme", pE(P2), M(pT(P2)) + "."), GX("Somme réduite", pE(S), M(pT(S)) + ".")],
+          traps: [{ e: pE(trim(addP(P1, [k, 0, k * e * e]))), m: "Le carré d'une somme a un double produit : " + M("(x" + sg(e) + ")^2 = x^2" + sg(2 * e) + "x + " + e * e) + "." }] }); } return null; };
+  const produitIdentites = () => { const a = ri(1, 4), v = pk(["x", "a", "y"]), A4 = a ** 4;
+    return QX("Développe et réduis : " + M("(" + v + " - " + a + ")(" + v + " + " + a + ")(" + v + "^2 + " + a * a + ")"), "(" + v + ")^4-" + A4,
+      M("(" + v + " - " + a + ")(" + v + " + " + a + ") = " + v + "^2 - " + a * a) + ", puis " + M("(" + v + "^2 - " + a * a + ")(" + v + "^2 + " + a * a + ") = " + v + "^4 - " + A4) + ".",
+      { ctx: "produit-identites", canon: v + "^4 - " + A4, guide: [GX("Produit des deux premiers facteurs", v + "^2-" + a * a, M(v + "^2 - " + a * a) + "."), GX("Résultat", v + "^4-" + A4, M(v + "^4 - " + A4) + ".")], traps: [{ e: v + "^4+" + A4, m: "C'est encore une identité (a − b)(a + b) = a² − b² : le signe est « − »." }] }); };
+  const idremLettres = () => { const p = ri(2, 5), q = ri(1, 4), [u, w] = pk([["a", "b"], ["x", "y"], ["m", "n"]]), k = 4 * p * q;
+    return QX("Développe et réduis : " + M("(" + p + u + " + " + (q === 1 ? "" : q) + w + ")^2 - (" + p + u + " - " + (q === 1 ? "" : q) + w + ")^2"), k + "*" + u + "*" + w,
+      M(p * p + u + "^2 + " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2 - (" + p * p + u + "^2 - " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2) = " + k + u + w) + ".",
+      { ctx: "idrem-lettres", canon: k + u + w, guide: [GX("Développe " + M("(" + p + u + " + " + (q === 1 ? "" : q) + w + ")^2"), p * p + "*" + u + "^2+" + 2 * p * q + "*" + u + "*" + w + "+" + q * q + "*" + w + "^2", M(p * p + u + "^2 + " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2") + "."), GX("Résultat", k + "*" + u + "*" + w, M(k + u + w) + ".")],
+        traps: [{ e: "0", m: "Les doubles produits ne s'annulent pas : ils sont de signes contraires, on les SOUSTRAIT." }] }); };
+  const identiteTriple = () => { const p = ri(2, 4), q = ri(1, 3), v = pk(["a", "x"]), A = p ** 4, B = q ** 4;
+    return QX("Développe et réduis : " + M("(" + p + v + " + " + q + ")(" + p * p + v + "^2 + " + q * q + ")(" + p + v + " - " + q + ")"), A + "*" + v + "^4-" + B,
+      "On regroupe les facteurs conjugués : " + M("(" + p + v + " + " + q + ")(" + p + v + " - " + q + ") = " + p * p + v + "^2 - " + q * q) + ", puis " + M("(" + p * p + v + "^2 - " + q * q + ")(" + p * p + v + "^2 + " + q * q + ") = " + A + v + "^4 - " + B) + ".",
+      { ctx: "identite-triple", canon: A + v + "^4 - " + B, guide: [GX("Produit des facteurs conjugués", p * p + "*" + v + "^2-" + q * q, M(p * p + v + "^2 - " + q * q) + "."), GX("Résultat", A + "*" + v + "^4-" + B, M(A + v + "^4 - " + B) + ".")], traps: [{ e: A + "*" + v + "^4+" + B, m: "Différence de deux carrés : le signe est « − »." }] }); };
+  const parentheseMax = () => { for (let t = 0; t < 40; t++) { const a = ri(1, 3), b = R.nz(-4, 4), r1 = R.nz(-6, 6), r2 = R.nz(-6, 6); if (r1 === r2 || r1 === -r2) continue; // (ax + b)² + (ax + b)(x² + px + q') = (ax + b)(x² + (p + a)x + q' + b) = (ax + b)(x − r1)(x − r2)
+      const s = -(r1 + r2), pr = r1 * r2, p = s - a, qq = pr - b; if (!p || !qq) continue; const tri = [1, p, qq];
+      const E = "(" + a + "*x+(" + b + "))*(x-(" + r1 + "))*(x-(" + r2 + "))";
+      return QX("Factorise au maximum : " + M(bT(a, b) + "^2 + " + bT(a, b) + "(" + pT(tri) + ")"), E,
+        "Facteur commun " + M(bT(a, b)) + " : " + M(bT(a, b) + "\\left[" + bT(a, b) + " + " + pT(tri) + "\\right] = " + bT(a, b) + "(" + pT([1, s, pr]) + ")") + " ; somme " + M(s) + ", produit " + M(pr) + " : " + M(bT(a, b) + bT(1, -r1) + bT(1, -r2)) + ".",
+        { ctx: "parenthese-max", form: "product", minFactors: 3, canon: bT(a, b) + bT(1, -r1) + bT(1, -r2), guide: [GX("Après la mise en évidence de " + M(bT(a, b)) + ", deuxième facteur réduit", pE([1, s, pr]), M(pT([1, s, pr])) + "."), GX("Factorisation complète", E, M(bT(a, b) + bT(1, -r1) + bT(1, -r2)) + ".", "product")],
+          traps: [{ e: "(" + a + "*x+(" + b + "))*(" + pE([1, s, pr]) + ")", m: "Le trinôme se factorise encore (somme et produit)." }] }); } return null; };
+  const evidenceCarre = () => { for (let t = 0; t < 30; t++) { const k = ri(2, 4), a = ri(1, 3), b = R.nz(-3, 3), P = mul([k, 0], mul([a, b], [a, b])); if (a > 1 && b % a === 0 || a > 1 && a % Math.abs(b) === 0 && Math.abs(b) > 1) continue;
+      return QX("Factorise au maximum : " + M(pT(P)), k + "*x*(" + a + "*x+(" + b + "))^2", "Mise en évidence de " + M(k + "x") + " : " + M(k + "x(" + pT([a * a, 2 * a * b, b * b]) + ")") + ", puis carré parfait : " + M(k + "x" + bT(a, b) + "^2") + ".",
+        { ctx: "evidence-carre", form: "product", minFactors: 2, canon: k + "x" + bT(a, b) + "^2", guide: [GX("Facteur commun", k + "*x", M(k + "x") + ".", "product"), GX("Factorisation complète", k + "*x*(" + a + "*x+(" + b + "))^2", M(k + "x" + bT(a, b) + "^2") + ".", "product")],
+          traps: [{ e: k + "*x*(" + pE([a * a, 2 * a * b, b * b]) + ")", m: "La parenthèse est un carré parfait : elle se factorise encore." }] }); } return null; };
+  const diffCarresBinomes = () => { for (let t = 0; t < 30; t++) { const a = ri(1, 3), b = R.nz(-6, 6), c = ri(1, 4), d = R.nz(-5, 5); if (a === c || b === d) continue; // (ax + b)² − (cx + d)² = ((a − c)x + b − d)((a + c)x + b + d)
+      const f1 = [a - c, b - d], f2 = [a + c, b + d]; if (!f1[0] || !f2[1] || f1.every((x) => x % 2 === 0)) continue; const E = "(" + pE(f1) + ")*(" + pE(f2) + ")";
+      return QX("Factorise : " + M(bT(a, b) + "^2 - " + bT(c, d) + "^2") + ". Réduis chaque facteur.", E,
+        M("A^2 - B^2 = (A - B)(A + B)") + " : " + M("\\left[" + bT(a, b) + " - " + bT(c, d) + "\\right]\\left[" + bT(a, b) + " + " + bT(c, d) + "\\right] = (" + pT(f1) + ")(" + pT(f2) + ")") + ".",
+        { ctx: "diff-carres-binomes", form: "product", canon: "(" + pT(f1) + ")(" + pT(f2) + ")", guide: [GX("Premier facteur " + M("A - B") + " réduit", pE(f1), M(pT(f1)) + "."), GX("Factorisation", E, M("(" + pT(f1) + ")(" + pT(f2) + ")") + ".", "product")],
+          traps: [{ e: "(" + pE([a - c, b + d]) + ")*(" + pE(f2) + ")", m: "Dans " + M("A - B") + ", le « − » porte sur toute la parenthèse " + M(bT(c, d)) + "." }] }); } return null; };
+
+  /* ---------- niveaux et techniques ---------- */
+  add("reduire", 1, [old("reduire", 2, ["x2", "desordre"]), old("reduire", 2, ["decimaux"]), old("reduire", 2, ["xy"]), old("reduire", 3, ["fractions"])]);
+  add("reduire", 2, [old("reduire", 3, ["erreur"]), old("reduire", 3, ["a2b"]), old("reduire", 3, ["fractions"]), old("reduire", 2, ["xy"])]);
+  add("reduire", 3, [old("reduire", 3, ["fractions-binomes"]), old("reduire", 3, ["a2b"]), old("reduire", 3, ["erreur"]), crochets3]);
+  T12.reduire = [["Réduire et ordonner (une lettre, décimaux)", ["x2", "desordre", "decimaux", "erreur", "crochets3"]], ["Plusieurs lettres", ["xy", "a2b"]], ["Fractions (une seule fraction)", ["fractions", "fractions-binomes"]]];
+  C12L.reduire = ["Réduire, ordonner, deux lettres, fractions", "Erreur, a²b, fractions", "Une seule fraction, crochets imbriqués"];
+  add("monomes", 1, [old("monomes", 2, ["deuxlettres", "carre"]), old("monomes", 3, ["quotient"]), old("monomes", 2, ["erreur"])]);
+  add("monomes", 2, [old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"]), old("monomes", 3, ["racine"]), old("monomes", 3, ["quotient"])]);
+  add("monomes", 3, [monomeQuot2, old("monomes", 3, ["racine"]), old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"])]);
+  T12.monomes = [["Produits et puissances de monômes", ["deuxlettres", "carre", "trois"]], ["Quotients, monôme manquant", ["quotient", "manquant", "monome-quot2"]], ["Racine carrée d'un monôme", ["racine"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.monomes = ["Produits, carrés, quotient, erreur", "Trois facteurs, monôme manquant, racine", "Quotient d'un produit avec carré, racine"];
+  add("parenth", 1, [old("parenth", 2, ["oppose", "opposes"]), old("parenth", 2, ["trois"]), old("parenth", 3, ["erreur"])]);
+  add("parenth", 2, [old("parenth", 3, ["crochets", "emboite"]), old("parenth", 2, ["opposes"]), old("parenth", 3, ["erreur"])]);
+  add("parenth", 3, [crochets3, old("parenth", 3, ["crochets", "emboite"]), old("parenth", 3, ["erreur"]), old("parenth", 2, ["opposes"])]);
+  T12.parenth = [["Opposé d'une parenthèse", ["oppose", "opposes"]], ["Plusieurs parenthèses, crochets imbriqués", ["trois", "crochets", "emboite", "crochets3"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.parenth = ["Opposés, trois parenthèses, erreur", "Crochets, parenthèses emboîtées", "Crochets à trois étages"];
+  add("distrib", 1, [old("distrib", 2, ["trinome", "erreur"]), old("distrib", 2, ["double", "double2"]), old("distrib", 2, ["deuxsimples"])]);
+  add("distrib", 2, [old("distrib", 3, ["dec-deux", "troisdev"]), old("distrib", 3, ["deuxlettres"]), old("distrib", 3, ["difference"])]);
+  add("distrib", 3, [old("distrib", 3, ["degre3"]), old("distrib", 3, ["deuxdev"]), old("distrib", 3, ["difference"]), epreuveDev]);
+  T12.distrib = [["Simple distributivité", ["trinome", "erreur"]], ["Double distributivité", ["double", "double2"]], ["Développer et réduire une somme de produits", ["deuxsimples", "dec-deux", "troisdev", "deuxdev", "epreuve-dev"]], ["Plusieurs lettres, degré 3", ["deuxlettres", "degre3"]], ["Différence de deux produits", ["difference"]]];
+  C12L.distrib = ["Simple et double distributivité, deux produits", "Décimaux, trois produits, deux lettres, différence", "Degré 3, produit et carré (épreuve), différence"];
+  add("idrem", 1, [old("idrem", 2, ["diff2", "coef"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"])]);
+  add("idrem", 2, [old("idrem", 2, ["deuxlettres"]), old("idrem", 3, ["mental", "racines"]), old("idrem", 3, ["diffcarres"])]);
+  add("idrem", 3, [old("idrem", 3, ["racines"]), produitIdentites, idremLettres, old("idrem", 3, ["completer"])]);
+  T12.idrem = [["Développer (a ± b)² et (a + b)(a − b)", ["diff2", "coef", "deuxlettres", "produit-identites"]], ["Calcul mental, racines", ["mental", "racines"]], ["Différence de carrés développée, compléter", ["diffcarres", "completer", "idrem-lettres"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.idrem = ["Carrés, conjugués, compléter, erreur", "Deux lettres, calcul mental, racines, différence", "Racines, (x − a)(x + a)(x² + a²), (pa + q)² − (pa − q)²"];
+  add("polyop", 1, [old("polyop", 1, ["moins-parenthese", "double-distrib"]), old("polyop", 1, ["identite-carre", "identite-diff"]), old("polyop", 2, ["difference-carres"])]);
+  add("polyop", 2, [old("polyop", 2, ["cubique"]), old("polyop", 2, ["erreur"]), old("polyop", 2, ["carre-moins-produit", "difference-carres"])]);
+  add("polyop", 3, [old("polyop", 3, ["trois-facteurs"]), old("polyop", 3, ["cube", "identite-x2"]), identiteTriple, old("polyop", 2, ["erreur"])]);
+  T12.polyop = [["Distributivité (simple, double, degré 3)", ["moins-parenthese", "double-distrib", "cubique"]], ["Identités remarquables", ["identite-carre", "identite-diff", "identite-x2", "cube", "identite-triple"]], ["Développer et réduire une combinaison", ["difference-carres", "carre-moins-produit", "trois-facteurs"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.polyop = ["Distributivité, identités, différence de carrés", "Degré 3, carré moins produit, erreur", "Trois facteurs, cubes, (2a + 1)(4a² + 1)(2a − 1)"];
+  add("factor", 1, [old("factor", 2, ["lettre2", "parenthese"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["carre2"]), old("factor", 2, ["trinome-pos", "trinome"]), old("factor", 2, ["methode", "erreur-mise"])]);
+  add("factor", 2, [old("factor", 3, ["trinome-complete"]), old("factor", 3, ["maximal", "maximal-carre"]), old("factor", 3, ["erreur"]), old("factor", 2, ["parenthese"])]);
+  add("factor", 3, [old("factor", 3, ["trinome-max"]), old("factor", 3, ["cube", "binome-identite"]), parentheseMax, old("factor", 3, ["erreur"])]);
+  T12.factor = [["Mettre en évidence un facteur commun (monôme, parenthèse)", ["lettre2", "parenthese", "parenthese-max"]], ["Factoriser une différence de deux carrés", ["diffcarres2", "diffcarres-inv"]], ["Reconnaître et factoriser un carré parfait", ["carre2"]], ["Factoriser un trinôme x² + sx + p (somme et produit)", ["trinome-pos", "trinome", "trinome-complete"]], ["Factoriser au maximum (plusieurs étapes)", ["maximal", "maximal-carre", "trinome-max", "cube", "binome-identite"]], ["Choisir la méthode, trouver l'erreur", ["methode", "erreur-mise", "erreur"]]];
+  C12L.factor = ["Facteur commun, identités, trinôme, quelle méthode ?", "Compléter un trinôme, factoriser au maximum, erreur", "Trinôme après mise en évidence, cubes, (A)² − B², parenthèse commune"];
+  add("factor2", 1, [old("factor2", 1, ["mise-en-evidence"]), old("factor2", 1, ["diff-carres", "carre-parfait"]), old("factor2", 2, ["somme-produit"])]);
+  add("factor2", 2, [old("factor2", 2, ["diff-carres-bloc"]), old("factor2", 2, ["evidence-puis-diff"]), old("factor2", 2, ["somme-produit"]), evidenceCarre]);
+  add("factor2", 3, [old("factor2", 3, ["groupement"]), old("factor2", 3, ["non-unitaire"]), old("factor2", 3, ["x4"]), diffCarresBinomes]);
+  T12.factor2 = [["Mise en évidence (puis identité)", ["mise-en-evidence", "evidence-puis-diff", "evidence-carre"]], ["Identités (différence de carrés, carré parfait)", ["diff-carres", "carre-parfait", "diff-carres-bloc", "x4", "diff-carres-binomes"]], ["Trinômes (somme-produit, coefficient non unitaire)", ["somme-produit", "non-unitaire"]], ["Groupements", ["groupement"]]];
+  C12L.factor2 = ["Facteur commun, identités, somme-produit", "(A)² − c², évidence puis identité, 27x³ + 36x² + 12x", "Groupements, trinôme non unitaire, x⁴ − 1, (ax + b)² − (cx + d)²"];
+
+  globalThis.LIT12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+  globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+  for (const id of Object.keys(L12)) for (const lv of [1, 2, 3]) { const f = () => LIT12(id, lv); f.co = [12]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+  const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 12); };
+  const getter = (O, id, v12) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+  for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
+})();

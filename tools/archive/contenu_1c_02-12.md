@@ -81,3 +81,34 @@ nombre à deux chiffres permutés (système), inéquation à deux fractions, dou
 zéro d'une somme de fractions. Systèmes directs triviaux (« x > 2 et x ≤ 4 ») retirés en 1re ; problèmes de système
 « somme et différence, âges, rectangle, billets » (9e–11e) plus servis en 1re. `sys3` : corrigé « z = y − 0 » quand
 y = z (texte seul, tirage inchangé pour toutes les classes).
+
+### 6. Calcul littéral (M1C06 : reduire, monomes, polyop, parenth, distrib, idrem, factor, factor2) — 9 formes nouvelles
+reduire, monomes, parenth, distrib, idrem, factor ne montent plus de niveau en 1re. Crochets à trois étages, quotient
+d'un produit de monômes avec carré, (ax + b)(c − dx) + k(x + e)² (E6.1), (x − a)(x + a)(x² + a²) (E6.3), (pa + q)² − (pa − q)²,
+(2a + 1)(4a² + 1)(2a − 1) (E6.1), (2x − 1)² + (2x − 1)(x² − 14) factorisé au maximum (E6.2), 27x³ + 36x² + 12x = 3x(3x + 2)²
+(E6.2), (x − 5)² − (3x + 2)² (E6.2). factor niveau 1 mélange désormais les techniques : `src/ref_formes.js` limite
+« Me tester » de 1.AL.03a (factor@1) aux formes de mise en évidence.
+
+## Tests
+
+Sondes non commitées (`tests/_c1c.html` : formes, techniques par niveau ; `tests/_cv12.html` : 150 tirages par notion × niveau
+avec le profil de 1re, contrôles de `tests/corrige_valeur.js`, dernière étape = réponse, pièges ≠ réponse, TeX hors formule ;
+0 écart sur les 52 notions). Suite : corrige_valeur (ch, c12, defis, rouge&n=4), questions#section=qcm, ref_co, ref_matu
+(chapPret12, chapitres 1 à 6), poids (plafond 1re 1435 → 1477 Ko : +39 Ko gzip mesurés, autres classes inchangées) : verts ;
+`tools/run_tests.sh --rapide` (87 pages, après le chapitre 5) : aucun échec ; `tools/poids.py ordre` (39 profils) : vert ;
+`tools/test_nom.py` : vert.
+
+## À décider (enseignant)
+1. Niveau 1 de 1re = automatismes de 1re (priorités, puissances de relatifs, PGDC, domaine d'une fraction, factorisations
+   directes…) au lieu de « le niveau 1 tire le niveau 2 » (UPC) : d'accord ?
+2. Puissances littérales a^m b^n : réponse « (m ; n) » au pavé ; ou l'expression a^m b^n ?
+3. Ma1 ch. 4 « milieu, distance et pente entre deux points » : toujours sans notion en 1re (lacune du 24.11) : créer une
+   notion de 1re, ou laisser au chapitre 1 de 2e (cart) ?
+4. implication, sysgraph, fimg gardent leurs niveaux du 24.11 (déjà de 1re ; techniques seulement) : d'accord ?
+5. Certains niveaux 3 reprennent une forme du niveau 2 (sys3 cafétéria, morceaux équation, parenth, reduire) faute de forme
+   plus difficile pertinente : acceptable, ou écrire d'autres formes de niveau 3 ?
+6. absval (au chapitre 4 de 1re pour MA2, MATU_ALT) reçoit aussi des niveaux de 1re : d'accord ?
+
+## Reste à faire
+7. Degré 2, 8. De Thalès à Pythagore, 9. Cercles, 10. Trigonométrie du triangle rectangle (2e semestre) au même standard ;
+planches à contrôler par l'enseignant (`5min2maths-presentation/controle/*_1c/`).

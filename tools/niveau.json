@@ -1123,8 +1123,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01a–b : réduire",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1153,8 +1153,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01a : monômes",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1183,8 +1183,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01c–d : développer des polynômes",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1199,8 +1199,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01b : suppression de parenthèses",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1222,8 +1222,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01c : distributivité",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1252,8 +1252,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.02a–c : identités remarquables",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1275,8 +1275,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.03a–b : factoriser",
   "etalon": "tools/niveau_1c.md E6.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1298,8 +1298,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.03c–e : factoriser au maximum",
   "etalon": "tools/niveau_1c.md E6.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",

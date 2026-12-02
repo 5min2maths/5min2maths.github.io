@@ -16,7 +16,8 @@ const REF_FORMES = {
     "1.AL.02a": { polyop: ["difference-carres", "carre-moins-produit", "erreur"], idrem: ["diff2", "deuxlettres", "erreur", "coef", "diffcarres", "racines", "mental"] },
     "1.AL.02b": { idrem: ["completer"] },
     "1.AL.02c": { polyop: ["identite-carre", "identite-diff", "difference-carres", "carre-moins-produit", "erreur", "cube", "identite-x2"] },
-    "1.AL.03b": { factor: ["diffcarres", "diffcarres2", "carre", "maximal", "cube", "diffcarres-inv", "carre2", "maximal1", "maximal-carre", "binome-identite", "erreur-id"], factor2: ["diff-carres", "carre-parfait", "diff-carres-bloc", "evidence-puis-diff", "x4"] },
+    "1.AL.03a": { factor: ["lettre2", "parenthese", "parenthese-max", "nombre", "lettre"], factor2: ["mise-en-evidence", "evidence-puis-diff", "evidence-carre"] }, /* 02.12 : niveaux de 1re mélangés (factor 1 = toutes les techniques) */
+    "1.AL.03b": { factor: ["diffcarres", "diffcarres2", "carre", "maximal", "cube", "diffcarres-inv", "carre2", "maximal1", "maximal-carre", "binome-identite", "erreur-id"], factor2: ["diff-carres", "carre-parfait", "diff-carres-bloc", "evidence-puis-diff", "x4", "diff-carres-binomes"] },
     "1.AL.03c": { factor: ["trinome", "trinome-complete", "erreur", "trinome-pos", "trinome-max"] },
     "1.AL.03d": { factor2: ["groupement"] },
     "1.AL.06a": { eq3: ["evidence", "x2-evidence", "produit", "ramener", "x2-ramener", "carre-parfait", "trinome", "facteur-positif", "erreur", "facteur-num", "racines"] },
