@@ -196,7 +196,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
-## PUBLICATION DU 02.12 ANNULÉE → 03.12 au soir (règle : remise au lendemain)
+## PUBLIÉ le 02.12 à 16 h 20 (872a3e2), après 3 essais (figs_travail_eleve corrigé ; r27 = panne de l'outil, reprises ajoutées)
 - Suite complète : 1 échec, questions#section=figs_travail_eleve (12e pythrec-2 « cadre », « menuisier » : figure du niveau 3 reprise
   au niveau 2 de 1re) → corrigé (figures retirées au niveau 2), pages vertes. Master non publié depuis le 30.11 (c38b8ee).
 - Sondes jetables : docs/_*.html et tests/_*.html ignorées (.gitignore) : publier.sh fait « git add -A docs tests ».
