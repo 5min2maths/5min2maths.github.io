@@ -141,7 +141,7 @@ function screenDecouvrir() {
   <section class="pz-s">
     <div class="eyebrow">⚙️ Comment ça marche</div><h2>L'app s'adapte à toi</h2>
     <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon trésor.</p></div>
+      <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon butin.</p></div>
       <div class="card flat"><b>🪜 Pas à pas</b><p class="small">Une erreur ? L'app repère le piège (« tu as pris l'angle extérieur ? ») et te guide, une étape à la fois.</p></div>
       <div class="card flat"><b>✨ À polir</b><p class="small">Chaque question ratée devient une pépite brute qui attend sa revanche : réussis-la du premier coup, elle est polie (deux fois de suite si tu es à l'aise).</p></div>
       <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et les notions : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
@@ -255,7 +255,7 @@ function screenParents() {
     <div class="eyebrow">🚀 Mise en route</div><h2>Trois étapes, une seule fois</h2>
     <ol class="pz-list pz-anim"><li><b>Installez l'app sur son téléphone</b> (QR code ci-dessous).</li>
     <li><b>Choisissez ensemble</b> sa classe, le chapitre en cours et la date de la prochaine évaluation.</li>
-    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon trésor → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
+    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon butin → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
     <p class="small muted">Plusieurs enfants ? Leurs liens se rangent côte à côte, sur votre téléphone seulement.</p>
   </section>
 
@@ -408,7 +408,7 @@ function screenEnseignants() {
     <div class="eyebrow">🧭 Honnêtement</div><h2>Ce que l'app ne fait pas</h2>
     <div class="pz-grid pz-anim">
       <div class="card flat"><b>Remplacer le cours</b><p class="small">Elle entraîne ce qui a été vu en classe ; elle n'introduit pas une notion à votre place.</p></div>
-      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon trésor. Pas une évaluation.</p></div>
+      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon butin. Pas une évaluation.</p></div>
       <div class="card flat"><b>Suivre une classe</b><p class="small">Il n'y a pas de tableau de bord enseignant : sans compte, aucune donnée nominative ne remonte.</p></div>
       <div class="card flat"><b>Tout évaluer</b><p class="small">Constructions, raisonnements rédigés et démonstrations restent l'affaire de la classe.</p></div>
     </div>

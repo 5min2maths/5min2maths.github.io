@@ -23,8 +23,8 @@ const txt = () => app.textContent.replace(/\s+/g, " ");
     ok(app.querySelector("#pztry .qtext") && app.querySelector("#pztry .qtext").textContent.trim(), "vraie question affichée");
     ok(app.querySelector(".pz-qr svg"), "QR code");
     /* 28.11 (univers Pépite²) : ancien vocabulaire absent (l'adresse 5min2maths.github.io reste, elle).
-       28.11 après-midi (décision « pépites = seul score ») : les pépites sont le score à poursuivre ; le Mathélo n'est plus présenté comme un score (il est dans Mon trésor, carte Mon niveau). */
-    ok(/des pépites : ton travail de l'année, elles ne se perdent jamais/i.test(txt()) && /niveau, lui, se lit en mots dans Mon trésor/.test(txt()), "pépites = score, niveau dans Mon trésor");
+       28.11 après-midi (décision « pépites = seul score ») : les pépites sont le score à poursuivre ; le Mathélo n'est plus présenté comme un score (il est dans Mon butin, carte Mon niveau). */
+    ok(/des pépites : ton travail de l'année, elles ne se perdent jamais/i.test(txt()) && /niveau, lui, se lit en mots dans Mon butin/.test(txt()), "pépites = score, niveau dans Mon butin");
     ok(!/Mathélo/.test(txt()), "élèves : le Mathélo n'est plus présenté");
     { const m = txt().match(/.{0,40}(points de l'année|carnet d'erreurs|5 minutes de maths|5min2maths(?![-./])|\bsérie\b).{0,40}/i); ok(!m, "élèves : pas d'ancien vocabulaire" + (m ? " : " + m[0] : "")); }
     for (const g of [9, 10, 11, 12]) {
@@ -65,7 +65,7 @@ const txt = () => app.textContent.replace(/\s+/g, " ");
     ok(app.querySelectorAll(".pz-cov-r").length === cov.length, "barres de couverture");
     ok(app.querySelectorAll(".pz-loop-n").length === 5, "boucle d'une séance");
     ok(/ne fait pas/.test(txt()) && /plan d'études/i.test(txt()), "limites et programme présentés");
-    /* 28.11 : enseignants, pépites = seul score, niveau en mots dans Mon trésor (décision de l'après-midi) ; pas d'ancien vocabulaire. */
+    /* 28.11 : enseignants, pépites = seul score, niveau en mots dans Mon butin (décision de l'après-midi) ; pas d'ancien vocabulaire. */
     ok(/pépites .{0,70}sont le seul score/.test(txt()) && /niveau est dit en mots/.test(txt()), "enseignants : pépites seul score, niveau en mots");
     { const m = txt().match(/.{0,40}(points de l'année|carnet d'erreurs|5 minutes de maths|5min2maths(?![-./])|\bsérie\b).{0,40}/i); ok(!m, "enseignants : pas d'ancien vocabulaire" + (m ? " : " + m[0] : "")); }
     for (const g of [9, 11, 12]) {

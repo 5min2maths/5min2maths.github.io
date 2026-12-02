@@ -889,7 +889,7 @@ details.lx { border-radius: 10px; }
 details.lx > summary { cursor: pointer; color: var(--blue); font-weight: 700; padding: 11px 0; min-height: 44px; box-sizing: border-box; }
 details.lx[open] > summary { padding-bottom: 6px; }
 /* Accueil : demi-ligne d'explication sous les cases, les premières fois. */
-.door small.door-hint { font-size: 0.74rem; } /* courte : une ligne à la taille normale ; peut passer à la ligne avec une grande police (accessibilité) */
+.door small.door-hint { font-size: 0.74rem; white-space: pre-line; } /* courte : une ligne à la taille normale ; peut passer à la ligne avec une grande police (accessibilité) */
 /* 27.11 (portes d'entrée de l'app : « Trésors cachés », « Chercheurs d'or », « le grand problème de la semaine ») : à 360 px,
    nom et explication tiennent sur deux lignes au plus, coupées de façon équilibrée. */
 .door b { line-height: 1.15; text-wrap: balance; }
@@ -1068,12 +1068,12 @@ html.ecran-ordi { scrollbar-gutter: stable; }
 .door-sq.dc .S { fill: none; stroke: var(--c); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .door-sq.dc .F { fill: var(--c); }
 .door-sq.dc .G { fill: var(--gold); }
-/* 28.11 (agent pepite-ecrans) : pépites et Mathélo, deux lignes courtes (Mon trésor, Mes grades) ; nombre de pépites en
+/* 28.11 (agent pepite-ecrans) : pépites et Mathélo, deux lignes courtes (Mon butin, Mes grades) ; nombre de pépites en
    doré, avec parcimonie (Mes grades, bilan) : --gold-ink sur --gold-soft ≥ 9:1, clair et sombre. */
 .two-counts { display: flex; flex-direction: column; gap: 2px; color: var(--ink-soft); }
 .two-counts b { color: var(--ink); }
 .yp-gems, .yp-row .yp-n { color: var(--gold-ink); background: var(--gold-soft); padding: 0 4px; border-radius: 4px; font-weight: 700; }
-/* 28.11 (décision pépites seul score) : carte « Mon niveau » de Mon trésor ; jauge bleue (pas d'or : le niveau n'est pas un score) */
+/* 28.11 (décision pépites seul score) : carte « Mon niveau » de Mon butin ; jauge bleue (pas d'or : le niveau n'est pas un score) */
 .niv-card h3 { margin: 0; }
 .niv-card .spark { width: 100%; height: 48px; }
 .niv-num { white-space: nowrap; font-size: max(0.75rem, 12px); }

@@ -638,7 +638,7 @@ function screenPlacementDone() {
 
 // ---------------- Accueil ----------------
 /* 28.11 (décision de l'enseignant, « pépites seul score ») : un seul score à poursuivre, les pépites (accueil, en-tête,
-   bilan). Le Mathélo devient un indicateur de NIVEAU, visible seulement dans Mon trésor : carte « Mon niveau », palier en
+   bilan). Le Mathélo devient un indicateur de NIVEAU, visible seulement dans Mon butin : carte « Mon niveau », palier en
    mots, jauge, nombre en petit, évolution sur plusieurs semaines (pas séance par séance). Plus de Mathélo à la fin du
    positionnement ni dans Mes grades. Le moteur l'utilise comme avant (aucun calcul changé).
    Paliers (proposition, tools/pepite_ecrans.md) : écart au Mathélo typique de FIN d'année de la classe (ELO_REF, engine.js) ;
@@ -821,8 +821,8 @@ const HOME_TABS = [
   /* 27.11 (portes d'entrée de l'app, validées par l'enseignant) : « La mine » = une pioche (la loupe « ? » passe aux Trésors cachés). */
   ["prob", "La mine", '<path d="M14.2 8.6L4.5 20.5" stroke-width="2.6"/><path d="M6.8 3.4Q16.6 1.6 21 12.6" stroke-width="2.4"/><path d="M12.4 5.6l3.6 3.2"/>'],
   ["test", "Jour J", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
-  /* 27.11 (enseignant) : « Mon trésor » = un coffre, simple dessin (aucune mécanique de butin). */
-  ["prog", "Mon trésor", '<path d="M4 10a8 5 0 0 1 16 0"/><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 13h16"/><rect x="10.5" y="11.5" width="3" height="4" rx=".8" fill="currentColor" stroke="none"/><path d="M8 7.5v2.5M16 7.5v2.5"/>'],
+  /* 27.11 (enseignant) : « Mon butin » = un coffre, simple dessin (aucune mécanique de butin). */
+  ["prog", "Mon butin", '<path d="M4 10a8 5 0 0 1 16 0"/><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 13h16"/><rect x="10.5" y="11.5" width="3" height="4" rx=".8" fill="currentColor" stroke="none"/><path d="M8 7.5v2.5M16 7.5v2.5"/>'],
 ];
 // Série en jeu (21.11, amélioration UX 2 : 31 % des appareils reviennent un 2e jour) : rappel discret tant que la séance du jour n'est pas faite.
 function streakNudge() {
@@ -868,7 +868,7 @@ function weekRecapCard() {
 const TOUR = [
   [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
   [".elo-band", "🏅 Ton grade de l'année", "Pousse, Apprenti… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
-  [".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon trésor (grades, badges, pépites)."],
+  [".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées du quotidien), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon butin (grades, badges, pépites)."],
 ];
 let tourK = 0, doorHintCounted = false;
 function tourShow() {
@@ -930,7 +930,7 @@ function screenHome() {
   const fc = flameChip; flameChip = false; /* 28.11 (animations, n° 4) : la flamme de l'en-tête grossit une fois après la hausse du filon */
   const head = `<div class="spread home-head">${brand}<span class="row" style="gap:6px"><span class="streak-chip${fc && alive && s.count ? " flame-up" : ""}" title="${alive && s.count ? "Ton filon : jours d'affilée" : "une séance aujourd'hui et ton filon repart à 1"}${s.best > 1 ? " · record " + s.best : ""}">${alive && s.count ? '<span class="chip-fl" aria-hidden="true">🔥</span> <b>' + s.count + "</b> j" : "✏️" /* 27.11 (revue, n° 6) : série perdue : l'icône seule, plus de « 0 j » au-dessus de « Content de te revoir ! » */}</span><span class="small muted hh-cl" title="Ta classe"><span class="hh-w">Classe </span>${classTag(state.profile) /* 26.11 (revue élèves, B9 : « Classe 2e MP » et « MP 2e ») : même forme partout */}</span><button class="btn-ghost gear" id="settings" aria-label="Réglages">⚙️</button></span></div>`;
   if (homeTab !== "today") {
-    const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon trésor" }; /* 27.11 : portes d'entrée de l'app */
+    const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon butin" }; /* 27.11 : portes d'entrée de l'app */
     h(`${head}<button type="button" class="btn-ghost back-home" id="hb">← Accueil</button><h2 class="sub-title">${T[homeTab]}</h2>
     <div class="home-panel" data-tab="${homeTab}">${panels[homeTab]()}</div>`);
     document.getElementById("hb").onclick = () => { homeTab = "today"; screenHome(); };
@@ -963,12 +963,12 @@ function screenHome() {
       : Engine.nowStale(state) ? `<div class="now-ask"><b>📚 Cette semaine en classe, tu travailles toujours :</b><span>${esc(state.now.ids.map(nLabel).join(" · "))} ?</span><div class="row now-ask-btns"><button type="button" class="btn-sec small" id="nowyes">Oui, toujours</button><button type="button" class="btn-sec small" id="nowpick">J'ai changé de chapitre</button></div></div>`
       : `<span class="small now-lab">📚 ${esc(state.now.ids.map(nLabel).join(" · "))}</span><button type="button" class="btn-ghost small" id="nowpick">changer</button>`;
     /* 25.11 soir (revue d'un testeur) : nom accessible explicite pour chaque case (lecteurs d'écran). */
-    const DOOR_NAME = { prob: "La mine", cur: "Trésors cachés", hist: "Chercheurs d'or", test: "Jour J", carnet: "À polir", prog: "Mon trésor" }; /* 27.11 : portes d'entrée de l'app (renommages seulement) */
+    const DOOR_NAME = { prob: "La mine", cur: "Trésors cachés", hist: "Chercheurs d'or", test: "Jour J", carnet: "À polir", prog: "Mon butin" }; /* 27.11 : portes d'entrée de l'app (renommages seulement) */
     /* 26.11 (chantier « ergonomie », revue d'un testeur : « Problème, Curieux, Histoire : on ne sait pas ce que c'est ») :
        une demi-ligne sous chaque case sans indication, aux 3 premières ouvertures de l'app seulement (state.doorHints). */
     if (!doorHintCounted) { doorHintCounted = true; state.doorHints = (state.doorHints || 0) + 1; save(); }
-    const DOOR_HINT = { prob: "le grand problème de la semaine", cur: "maths cachées", hist: "histoire des maths", test: "prépare ton évaluation", carnet: "ton carnet d'erreurs", prog: "grades, badges, pépites" }; /* 27.11 */
-    const hintOn = true; /* 27.11 (enseignant) : noms imagés (La mine, Mon trésor…) → sous-titres toujours affichés */
+    const DOOR_HINT = { prob: "le grand problème de la semaine", cur: "maths cachées\ndu quotidien" /* 02.12 (auteur) : « Maths cachées du quotidien », sur 2 lignes (.door-hint pre-line) */, hist: "histoire des maths", test: "prépare ton évaluation", carnet: "ton carnet d'erreurs", prog: "grades, badges, pépites" }; /* 27.11 */
+    const hintOn = true; /* 27.11 (enseignant) : noms imagés (La mine, Mon butin…) → sous-titres toujours affichés */
     const door = (id, ic, label, sub0, badge) => { const sub = sub0 || (hintOn ? DOOR_HINT[id] : ""), hint = !sub0 && !!sub; return `<button type="button" class="door" data-door="${id}" aria-label="${esc(DOOR_NAME[id] || label)}${sub ? " : " + esc(sub) : ""}${badge === "!" ? " (nouveau)" : ""}">${badge ? `<span class="door-badge">${badge}</span>` : ""}<span class="door-sq${DI[id] ? " dc" : ""}" style="${DI[id] ? "--c:var(--d-" + id + ")" : ""}">${DI[id] || ic}</span><b>${label}</b>${sub ? `<small${hint ? ' class="door-hint"' : ""}>${sub}</small>` : ""}</button>`; };
     const svgI = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, TI = Object.fromEntries(HOME_TABS.map(([k, , ic]) => [k, ic]));
     /* 28.11 (enseignant) : icônes des portes dessinées pour l'app (identiques sur tous les téléphones), sobres, une couleur
@@ -1001,7 +1001,7 @@ function screenHome() {
       ${door("hist", svgI('<path d="M2 8.5c3 1.2 17 1.2 20 0"/><path d="M6.5 8.6 7.6 3.8c.3-1 1.2-1.3 2.1-.8l2.3 1.2 2.3-1.2c.9-.5 1.8-.2 2.1.8l1.1 4.8"/><circle cx="9" cy="12.3" r="1.9"/><circle cx="15" cy="12.3" r="1.9"/><path d="M10.9 12.3h2.2"/><path d="M6.3 12.5v2.2c0 4.3 2.6 7.3 5.7 7.3s5.7-3 5.7-7.3v-2.2"/><path d="M9.6 16.8c1.5.9 3.3.9 4.8 0"/>'), "Chercheurs d'or" /* 28.11 (idée de l'enseignant) : chercheur d'or, chapeau, lunettes, barbe (le parchemin ressemblait trop à Jour J) */, "", "")}
       ${door("test", svgI(TI.test), "Jour J", prep ? (left === 0 ? "aujourd'hui !" : left === 1 ? "demain" : "dans " + left + " j") : "", dots.test ? "!" : "")}
       ${door("carnet", svgI('<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M10 4l2 16 2-16"/>'), "À polir", nC ? nC + " à polir" : "", nC || "")}
-      ${door("prog", svgI(TI.prog), "Mon trésor", "", dots.prog ? "!" : "")}
+      ${door("prog", svgI(TI.prog), "Mon butin", "", dots.prog ? "!" : "")}
     </div></div>`);
     // 22.11 : 6 cases, un sujet chacune ; Curieux et Histoire ouvrent directement leur écran.
     const backHome = () => { homeTab = "today"; screenHome(); };
@@ -3566,7 +3566,7 @@ function screenSummary() {
   if (g1.i > g0.i) gradeNumbers();
   const newGrade = g1.i > g0.i ? `<div class="card stack grade-up"><div class="eyebrow">Nouveau grade !</div><div class="ic-row"><button type="button" class="ic grade-ic grade-open" data-g="${g1.name}" aria-label="Voir la carte du grade ${g1.name}">${g1.ic}</button><div><h3>Tu es maintenant ${esc(g1.title)}</h3><div class="small muted">${g1.next ? "Prochain grade : " + g1.next.ic + " " + g1.next.name + ", encore " + nbFmt(g1.next.at - ypt) + " pépites." /* 28.11 : points → pépites */ : "Le plus haut grade : bravo !"}</div></div></div></div>` : "";
   /* 28.11 (enseignant) : le niveau n'apparaît au bilan que comme une bonne nouvelle : palier franchi vers le haut
-     (jamais à la baisse, jamais pendant le positionnement provisoire) ; la carte ouvre « Mon niveau » (Mon trésor). */
+     (jamais à la baisse, jamais pendant le positionnement provisoire) ; la carte ouvre « Mon niveau » (Mon butin). */
   const hasE0 = Number.isFinite(session.elo0), nvA = hasE0 ? niveauOf({ profile: state.profile, elo: { r: session.elo0 } }) : null, nvB = niveauOf(state);
   const nivUp = hasE0 && nvB.i > nvA.i && !Engine.isProvisional(state) ? `<div class="card stack grade-up niv-up"><div class="eyebrow">📈 Ton niveau monte !</div><h3>Ton niveau passe à « ${esc(nvB.mot)} »</h3><p class="small">Ton Mathélo actuel : <span class="mark">${nvB.r}</span></p><button type="button" class="btn-sec" id="nivup">Voir mon niveau</button></div>` : "";
   /* 26.11 (revue élèves : « Points de l'année +0 » après une bonne séance, plafond du jour déjà atteint) : on le dit. */
