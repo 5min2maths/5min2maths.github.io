@@ -1929,7 +1929,7 @@ function carnetPlan(n = 5, only) {
    même niveau que l'erreur, avec des nombres OBLIGATOIREMENT différents (énoncé et réponse comparés à ceux de l'erreur ;
    avant : n'importe quelle question de la notion, et l'anti-répétition d'Engine.make ne voyait pas les questions rejouées). */
 function carnetJumelle(code, id, d, fallback) {
-  let e = null; try { e = Engine.fromCode(code); } catch (err) { e = null; }
+  let e = null; try { e = Engine.fromCode(code, state && state.profile); } catch (err) { e = null; }
   if (!e || e.id !== id) return fallback;
   const sig = (x) => String(x.q).replace(/\s+/g, " ") + "#" + JSON.stringify(x.spec && (x.spec.value !== undefined ? x.spec.value : x.spec));
   let eF = e; try { eF = Engine.finalize(state, id, { ...e }); } catch (err) {}
@@ -3686,7 +3686,7 @@ function showCode() {
   if (!m) return false;
   const back0 = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
   if (/^cur-/.test(m[1]) && typeof Curieux !== "undefined") { const cq = Curieux.fromCode(m[1]); if (cq) { screenCurious(cq, back0); return true; } }
-  let q = Engine.fromCode(m[1]);
+  let q = Engine.fromCode(m[1], state && state.profile);
   // Même exigence qu'en séance (commentaire testeur du 15.11) : résultat ou calcul tapé selon la notion (tools/calculatrice.md).
   if (q) { const n = NOTIONS.find((x) => x.id === q.id), y = (n && n.CH && n.CH[0]) || 12; q = Engine.finalize({ profile: { system: "CH", grade: y } }, q.id, q); } /* 25.11 : tous niveaux (règle de la calculatrice) */
   if (!q) { h(`${brand}<div class="card flat"><h3>Code inconnu</h3><p class="muted">« ${esc(m[1])} » ne correspond à aucune question.</p></div>`); return true; }

@@ -1109,10 +1109,11 @@ const Engine = {
   // 25.11 : forme hors programme pour la classe de l'élève (HORS_CO, 9e–10e) ; utilisé aussi par les sujets et les QCM.
   horsCO(state, id, q) { return horsCO(state, id, q); },
   // Lecture d'un code « eq2disc-2-k3f » → question exacte (ou null).
-  fromCode(code) {
+  /* 02.12 : profil facultatif (celui de l'élève en cours) : une forme réservée à sa classe (VARX f.co, PROBX) se rejoue à l'identique */
+  fromCode(code, prof) {
     const m = /^([a-z0-9]+)-([1-4])-([a-z0-9]+)$/.exec(String(code).trim().toLowerCase());
     if (!m || !GEN[m[1]] || (m[2] === "4" && !hasProb(m[1]))) return null;
-    return this.build(m[1], +m[2], parseInt(m[3], 36));
+    return this.build(m[1], +m[2], parseInt(m[3], 36), prof);
   },
 
   // Positionnement : premier repère rapide (5 notions vues ou en cours) ; le niveau se précise ensuite au fil des séances, en variant les thèmes, notions récentes d'abord.
