@@ -39,7 +39,7 @@ un() {
 import sys,re,html
 s=open(sys.argv[1],errors='replace').read().replace(chr(0),''); m=re.findall(r'<pre[^>]*>(.*?)</pre>',s,re.S)
 t=html.unescape(m[-1]).strip() if m else ''
-bad=re.search(r'ÉCHEC|FAIL|EXC',t) or re.match(r'(en cours|chargement)',t,re.I)  # 24.11 : page restée « en cours » (erreur JS) = échec
+bad=re.search(r'ÉCHEC|FAIL|EXC|\bERR\b',t) or re.match(r'(en cours|chargement)',t,re.I)  # 24.11 : page restée « en cours » (erreur JS) = échec
 print(('ÉCHEC ' if bad else 'ok ')+(t[:260].replace(chr(10),' | ') or '(page d aperçu, sans résultat écrit)'))" "$t")
     [ -n "$out" ] || out="ÉCHEC résultat illisible (lecture du DOM impossible)"   # 28.11 : jamais un succès par défaut
   else
