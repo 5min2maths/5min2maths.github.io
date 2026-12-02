@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -55,6 +55,23 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## /contenu 02.12 après-midi — sujet blanc recalé sur le champ 2026-27 du 26.10 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_evacom_02-12.md`, section « Après-midi »)
+- Champs officiels 2026-27 LS / LC / CT (version du 26.10) synthétisés dans `tools/evacom.md` (tableau commun / LS et LC / LS / CT) :
+  ils donnent le NIVEAU D'ATTENTE de tous les élèves de 11e et servent de référence aux audits de niveau 11e (différenciation
+  future par section). Sujet blanc : LS seulement (décision du 02.12).
+- Valeurs exactes : problèmes ★★ / ★★★ de la partie 2 avec π ou racine → « d'abord la valeur exacte, puis la valeur approchée
+  à … près », corrigé avec les deux, sans arrondi intermédiaire (9 formes revues + bague) ; rappel dans les consignes.
+- Orthographe (léger) : consigne générale « une faute compte » ; « en toutes lettres » + orthographe rappelée au corrigé :
+  théorème nommé (Pythagore, réciproque / contraposée), solides de la tente de fête et du crayon.
+- Solides (correction de l'enseignant : pas de fixation) : pas d'emplacement à part, 14 questions, `EVACOM.V` inchangé ;
+  « nomme les deux solides » dans 2 formes sur 6 des solides composés ; croquis plus obligatoire (crayon).
+- Tests : `seance#section=evacom` enrichie (valeur exacte demandée, orthographe rappelée, consignes), 0 échec ;
+  corrige_valeur rouge n=4, separation, vraisemblance_soir, poids, `tools/poids.py ordre` (empreintes identiques),
+  `tools/test_nom.py` : verts.
+- Planche 360 px mise à jour (formes modifiées) : `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
+- **À décider** : racines de décimaux comme valeur exacte (√16,5 dans la tente de fête) acceptables, ou viser des racines
+  entières à simplifier ? Différencier un jour LC / CT (l'app ne connaît pas la section).
+
 ## /contenu 02.12 — sujet blanc d'évaluation bilan de 11e refait (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_evacom_02-12.md`)
 - Analyse des épreuves 2018 → 2025 (parties 1 et 2, critères) dans `tools/evacom.md` : format, barème (un point par étape,
   « juste / équivalent / cohérent », réponse sans justification = 0), thèmes et niveau réel (partie 2 = problèmes de
@@ -99,7 +116,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
   d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
 
-## Sujet blanc EVACOM : CHAMP QUI VA CHANGER (enseignant, 02.12)
+## Sujet blanc EVACOM : CHAMP CONNU (version du 26.10, déposée le 02.12 ; synthèse dans tools/evacom.md) (enseignant, 02.12)
 - Le sujet blanc (refait le 02.12 sur les épreuves 2018–2025) suit l'ancien champ. Le champ de l'EVACOM va bouger : dès qu'il
   est connu, recaler chapitre par chapitre ; chapitres sans exercices type EVACOM → formes modelées sur les évaluations de
   l'enseignant, les MER 11e et le référentiel cycle, au même format (★ / ★★ / ★★★). Pas d'ouverture aux élèves avant.

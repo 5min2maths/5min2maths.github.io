@@ -263,7 +263,7 @@ const chkRun = (c) => { const [k, a, b, env0] = c; try { for (let i = 0; i < 3; 
       if (!isFinite(va) || !isFinite(vb)) return "non numérique : " + a + " | " + b;
       const same = Math.abs(va - vb) <= 1e-6 * Math.max(1, Math.abs(va), Math.abs(vb));
       if (k === "lt" ? !(va < vb) : (k === "ne") === same) return k + " faux : " + a + " → " + va + " / " + b + " → " + vb; } } catch (e) { return "illisible (" + e.message + ") : " + a + " | " + b; } return ""; };
-let nChk = 0;
+let nChk = 0, nOrth = 0;
 const bad = (s) => /NaN|undefined|Infinity|\[object/.test(s);
 const known = (id) => !!NOTIONS.find((n) => n.id === id);
 // Garde-fou : une forme qui tourne en rond (tirage sans fin) fait échouer le test au lieu de bloquer la page.
@@ -286,7 +286,13 @@ try {
       ok([1, 2, 3].includes(x.n) && x.p === sl.p && x.n === sl.n, "niveau ou partie manquant " + s + "/" + k);
       (x.chk || []).forEach((c) => { nChk++; const m = chkRun(c); ok(!m, "corrigé faux " + s + "/" + k + " (" + x.titre + ", graine " + it.seed + ") : " + m); });
       ok(!/EVACOM|cantonal/i.test(all), "épreuve cantonale nommée " + s + "/" + k);
+      // 02.12 après-midi (champ du 26.10) : partie 2, niveaux ★★ et ★★★ : toute sous-question dont le corrigé arrondit un
+      // résultat écrit avec π ou une racine exige d'abord la valeur exacte ; tout nom à écrire « en toutes lettres » a son
+      // orthographe rappelée dans le corrigé.
+      if (x.p === 2 && x.n >= 2) (x.parts || []).forEach((pt, j) => { const so = x.sol[j] || ""; if (/\\approx/.test(so) && /\\pi|\\sqrt/.test(so)) ok(/valeur exacte/.test(pt) || /valeur exacte/.test(x.q), "valeur exacte non demandée " + s + "/" + k + " (" + x.titre + ") : " + pt.replace(/<[^>]+>/g, "").slice(0, 80)); });
+      (x.parts || []).forEach((pt, j) => { if (/en toutes lettres/.test(pt)) { nOrth++; ok(/Orthographe exacte/.test(x.sol[j] || ""), "orthographe non rappelée " + s + "/" + k); } });
     } }));
+  ok(nOrth > 0, "au moins une question où un nom s'écrit en toutes lettres");
   log.push(EVACOM.SLOTS.length + " emplacements, " + nForms + " formes, " + nChk + " contrôles de corrigé");
   // 02.12 : dans chaque partie, niveaux croissants (★ puis ★★ puis ★★★), les trois présents ; au moins 3 formes par emplacement.
   [1, 2].forEach((p) => { const ns = EVACOM.SLOTS.filter((sl) => sl.p === p).map((sl) => sl.n); ok(ns.every((v, i) => !i || v >= ns[i - 1]) && [1, 2, 3].every((v) => ns.includes(v)), "niveaux de la partie " + p + " : " + ns.join(""));
@@ -316,6 +322,7 @@ try {
   ok(document.querySelectorAll(".mock-part").length === 2 && document.querySelectorAll(".mock-q").length === 14, "2 parties, 14 questions");
   ok(document.querySelectorAll(".evc-lv-h").length === 6 && [...document.querySelectorAll(".mock-part")].every((sec) => [...sec.querySelectorAll(".evc-lv-h .evc-st")].map((e) => e.textContent).join("|") === "★|★★|★★★"), "repères ★ / ★★ / ★★★ dans chaque partie");
   ok(!/EVACOM|cantonal/i.test(app.textContent), "pas de mention de l'épreuve cantonale");
+  ok(/d'abord la valeur exacte/.test(app.querySelector(".evc-rules").textContent) && /faute d'orthographe compte/.test(app.querySelector(".evc-rules").textContent), "consignes : valeur exacte puis approchée, orthographe du vocabulaire (champ du 26.10)");
   let over = []; for (let k = 0; k < 20; k++) { screenEvacom(true); const W = document.body.getBoundingClientRect().right;
     app.querySelectorAll("*").forEach((el) => { const r = el.getBoundingClientRect(); if (r.right > W + 1 && !el.closest("mjx-container")) over.push(el.tagName + "." + el.className + " " + Math.round(r.right) + " " + el.textContent.slice(0, 40)); }); }
   ok(!over.length, "débordements : " + over.length + " " + [...new Set(over)].slice(0, 3).join(" | "));
