@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Interface : accueil (exemple selon la classe), mode auteur, navigation, améliorations élèves du 21.11 (positionnement, série, bilan, visite guidée, paliers…), choix de la voie, positionnement par type, signaux et erreurs envoyés.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, home_nav, ux_2111, ux_2111b, voie, prise_en_main, placement_type, signaux, erreurs, animations.
+     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, ux_2111, ux_2111b, voie, prise_en_main, placement_type, signaux, erreurs, animations.
      Une seule section : interface.html#section=accueil_demo -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -53,19 +53,7 @@ try{
 }catch(e){fails.push("EXC "+e.message)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
-/* ======== home_nav (ancienne page tests/home_nav.html) ======== */
-Lot.section("home_nav", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
-try{ state = Engine.newState({ system: "CH", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(state); state.streak={count:4,last:day()}; save(); homeTab="today"; screenHome();
-const L=[]; document.querySelector('.tab[data-tab="prog"]').click(); L.push("clic Progrès -> "+document.querySelector(".home-panel").dataset.tab);
-const sw=(dx)=>{ const t=document.querySelector(".home-panel"); const mk=(x)=>new Touch({identifier:1,target:t,clientX:x,clientY:300});
- t.dispatchEvent(new TouchEvent("touchstart",{bubbles:true,touches:[mk(200)],changedTouches:[mk(200)]}));
- t.dispatchEvent(new TouchEvent("touchend",{bubbles:true,touches:[],changedTouches:[mk(200+dx)]})); };
-sw(120); L.push("glisser à droite -> "+document.querySelector(".home-panel").dataset.tab);
-sw(-120); L.push("glisser à gauche -> "+document.querySelector(".home-panel").dataset.tab);
-document.getElementById("settings").click(); L.push("roue -> "+document.querySelector("h2").textContent+", barre: "+!!document.querySelector(".tabs")+", has-tabs: "+app.classList.contains("has-tabs"));
-document.getElementById("back").click(); L.push("retour -> "+document.querySelector(".home-panel").dataset.tab);
-document.getElementById("log").textContent=L.join("\n"); }catch(e){document.getElementById("log").textContent="ERR "+e.stack}
-});
+/* home_nav supprimé le 02.12 : il testait les onglets et le glissement de l'accueil, retirés le 22.11 (accueil à 6 cases ; cases contrôlées par ergo et lot_26_11). */
 /* ======== ux_2111 (ancienne page tests/ux_2111.html) ======== */
 Lot.section("ux_2111", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
 Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */

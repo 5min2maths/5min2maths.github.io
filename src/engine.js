@@ -1272,8 +1272,8 @@ const Engine = {
   struggling(state) { const L = state.last1 || [], r = L.length ? L.reduce((a, b) => a + b, 0) / L.length : 1;
     /* pendant le calibrage, moins de 5 réponses : positionnement arrêté sur 3 ratés (placeMiss) et pas de réussite franche depuis */
     /* 02.12 (revue des élèves Claude n° 1, décision de l'enseignant) : un élève moyen passait « en grande difficulté » après 5 à 11
-       réponses (Noah 5/6, Malik 6/11) : il faut ADAPT.win (16) réponses sous ADAPT.low, ou au moins ADAPT.min (8) avec moins de 35 % de réussite. */
-    return this.underFloor(state) || (L.length >= ADAPT.win && r < ADAPT.low) || (L.length >= ADAPT.min && r < 0.35) || (L.length < 5 && state.elo.n < 20 && (state.placeMiss || 0) >= 3 && r < 0.75); },
+       réponses (Noah 5/6, Malik 6/11) : il faut ADAPT.win (16) réponses sous ADAPT.low, ou au moins 5 avec moins de 35 % de réussite (vraie grande difficulté repérée tôt : parcours#section=r27b). */
+    return this.underFloor(state) || (L.length >= ADAPT.win && r < ADAPT.low) || (L.length >= 5 && r < 0.35) || (L.length < 5 && state.elo.n < 20 && (state.placeMiss || 0) >= 3 && r < 0.75); },
   /* 26.11 (revue p5, n° 5 : Kevin, jour 1 = positionnement + série de 3 avec deux pas à pas, 13 min) : le jour du positionnement,
      élève en grande difficulté : 2 questions (jour 1 ≈ 10 minutes). */
   /* 27.11 (revue, n° 5 : MP 2e, positionnement 5:46 puis Révision de 3 questions de niveau 3, 11:07 le premier jour) :
