@@ -99,6 +99,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
   d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
 
+## Sujet blanc EVACOM : CHAMP QUI VA CHANGER (enseignant, 02.12)
+- Le sujet blanc (refait le 02.12 sur les épreuves 2018–2025) suit l'ancien champ. Le champ de l'EVACOM va bouger : dès qu'il
+  est connu, recaler chapitre par chapitre ; chapitres sans exercices type EVACOM → formes modelées sur les évaluations de
+  l'enseignant, les MER 11e et le référentiel cycle, au même format (★ / ★★ / ★★★). Pas d'ouverture aux élèves avant.
+
 ## Fait le 02.12 (session principale, master, NON PUBLIÉ)
 - Touches eˣ / ln aussi pour les réponses en expression ; touches log / 10ˣ (logKeys) ; « valeur exacte avec ln / log » s'écrit
   avec ln ou log (pas de résultat seul). « Mon trésor » → « Mon butin » ; « maths cachées / du quotidien » sur 2 lignes.
