@@ -117,6 +117,8 @@
     chapPret12("3. Argumenter", "M1C03", ["tradalg", "contrex", "demoalg", "implication"]);
     chapPret12("4. Fonctions", "M1C04", ["tabval", "domaine", "fimg", "racinv", "absval", "lectgraph", "modaff", "morceaux", "transf", "graphefct"],
       ["1.FO.01a", "1.FO.01b", "1.FO.01c", "1.FO.02b", "1.FO.02c", "1.FO.03a", "1.FO.03b", "1.FO.03c", "1.FO.04a", "1.FO.04b", "1.FO.04c", "1.FO.04d", "1.FO.10c", "1.FO.11a", "1.FO.11b", "1.FO.12a", "1.FO.12d"]);
+    chapPret12("5. Degrés 0 et 1", "M1C05", ["eq1", "eqfrac", "eqspec", "formule", "probeq", "sys2", "sysgraph", "sys3", "sysprob", "affine", "affzero", "sysineq", "ineq"],
+      ["1.AL.04a", "1.AL.04b", "1.AL.04c", "1.AL.04d", "1.AL.04e", "1.AL.07a", "1.AL.07b", "1.AL.07c", "1.AL.07d", "1.AL.07e", "1.FO.05a", "1.FO.05b", "1.FO.05c", "1.FO.05d", "1.FO.06a", "1.FO.06b"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

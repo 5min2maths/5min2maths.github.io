@@ -855,15 +855,15 @@
   "classe": "1re Collège",
   "plan": "M1C05 · inéquations du 1er degré",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "eq1": {
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04a–b : équations du 1er degré",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -892,8 +892,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04b : coefficients fractionnaires",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -922,8 +922,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04c : équations impossibles, identités",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -938,8 +938,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04d : transformer une formule",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -961,8 +961,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04e : problèmes du 1er degré",
   "etalon": "tools/niveau_1c.md E5.4",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -991,8 +991,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07a–b : systèmes 2×2",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1014,8 +1014,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07c : interprétation graphique",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : techniques de 1re, niveaux du 24.11 ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1030,8 +1030,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07d : systèmes 3×3",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1046,8 +1046,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07e : problèmes à plusieurs inconnues",
   "etalon": "tools/niveau_1c.md E5.4",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1069,8 +1069,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.FO.05–06 : fonctions du 1er degré",
   "etalon": "tools/niveau_1c.md E5.3, E5.5",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1100,8 +1100,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.FO.05d : zéro et signe",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 2e": {
     "classe": "MP 2e",
@@ -1116,8 +1116,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · systèmes d'inéquations",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "reduire": {
   "classe": "1re Collège",

@@ -801,3 +801,151 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+/* 02.12 (/contenu, 1re Collège « prête pour le test ») : 5. Degrés 0 et 1 (Ma1 ch. 5 ; référentiel 1.AL.04a–e, 1.AL.07a–e,
+   1.FO.05–06 ; épreuves regroupées de 1re : E5.1–E5.5). Les notions reprises du CO (eq1, eqfrac, probeq, affine, formule, ineq,
+   sysprob) ne montent plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) : formes du 24.11 réparties par difficulté,
+   chaque niveau mélange au moins 3 techniques ; 9 formes nouvelles : équation à trois fractions (E5.1), réservoir aux 3/4,
+   échange de pièces (E5.4), droite perpendiculaire (E5.5), formule du trapèze, nombre à deux chiffres, inéquation à fractions,
+   zéro d'une somme de fractions, double inégalité à fraction. Systèmes directs triviaux (« x > 2 et x ≤ 4 ») retirés en 1re. */
+(function () {
+  if (typeof VARX === "undefined" || typeof solsetSpec === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const ri = (a, b) => R.int(a, b);
+  const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const F = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = g2(n, d) || 1; return [n / g, d / g]; };
+  const fT = (x) => (x[0] < 0 ? "-" : "") + (x[1] === 1 ? Math.abs(x[0]) : "\\frac{" + Math.abs(x[0]) + "}{" + x[1] + "}");
+  const fC = (x) => (x[1] === 1 ? String(x[0]) : x[0] + "/" + x[1]);
+  const fv = (x) => x[0] / x[1];
+  const sg = (v) => (v < 0 ? " - " + -v : " + " + v);
+  const lin = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b ? sg(b) : "");
+  const D = (v) => String(Math.round(v * 1e6) / 1e6).replace(".", "{,}").replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}");
+  const TR = (v, m) => ({ v, m });
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: (o.traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9), ctx: o.ctx, co: [12] }; if (o.canon) x.canon = o.canon; if (o.shownOk) x.shownOk = true; return x; };
+  const QS = (q, ivs, sol, o = {}) => ({ q, spec: solsetSpec(ivs), sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: SolSet.show(ivs, false) });
+  const QX = (q, expr, sol, o = {}) => ({ q, spec: { kind: "expr", expr }, sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: o.canon || expr });
+  const GSS = (ask, ivs, sol) => ({ ask, spec: solsetSpec(ivs), sol });
+  const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
+    const hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+    for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return Object.assign(q, { co: [12] }); } return null; };
+  const L12 = {}, T12 = {}, C12L = {};
+  const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) { q.co = [12]; return q; } } return GEN[id](lv); }; };
+
+  /* ---------- formes nouvelles ---------- */
+  const troisFractions = () => { for (let t = 0; t < 60; t++) { const [d1, d2, d3] = pk([[2, 3, 4], [3, 4, 6], [2, 5, 10], [4, 6, 3], [2, 3, 6], [3, 5, 15]]), b = ri(1, 4), c = R.nz(-3, 3), e = ri(1, 3), k = ri(1, 2);
+      // x/d1 − (x − b)/d2 = k + (e x + c)/d3  →  L = mult. commun
+      const L = (d1 * d2 * d3) / g2(d1 * d2, d3) / (g2(d1, d2) || 1), m = [d1, d2, d3].reduce((a, x) => (a * x) / g2(a, x)); const A = m / d1 - m / d2 - (e * m) / d3, B = k * m + (c * m) / d3 - (b * m) / d2; void L; if (A === 0) continue; const x = F(B, A); if (x[1] > 12 || Math.abs(x[0]) > 40 || x[1] === 1 && R.rand() < 0.5) continue;
+      return Qv("Résous : " + M("\\frac{x}{" + d1 + "} - \\frac{x - " + b + "}{" + d2 + "} = " + k + " + \\frac{" + lin(e, c) + "}{" + d3 + "}") + " (valeur exacte).", fv(x),
+        "Dénominateur commun " + M(m) + " : " + M((m / d1) + "x - " + (m / d2) + "(x - " + b + ") = " + k * m + " + " + (m / d3) + "(" + lin(e, c) + ")") + " ; " + M((m / d1 - m / d2) + "x + " + (b * m) / d2 + " = " + (k * m + (c * m) / d3) + sg((e * m) / d3).replace(/^ \+ /, " + ") + "x") + " ; " + M(A + "x = " + B) + ", " + M("x = " + fT(x)) + ".",
+        { ctx: "trois-fractions", canon: fC(x), guide: [GS("Dénominateur commun ?", m, M(m) + "."), GS("Après multiplication par " + M(m) + " et réduction : coefficient de " + M("x") + " (tout à gauche) ?", A, M(A) + "."), GS("Solution ?", fv(x), M(fT(x)) + ".")],
+          traps: [TR(fv(F(B + 2 * (b * m) / d2, A)), "Le « − » devant la fraction porte sur tout le numérateur : " + M("-(x - " + b + ") = -x + " + b) + "."), TR(fv(F(B - k * m + k, A)), "Le " + k + " est aussi multiplié par " + m + ".")] }); } return null; };
+  const reservoirFrac = () => { for (let t = 0; t < 40; t++) { const [p, q] = pk([[3, 4], [2, 3], [3, 5], [5, 8], [1, 2]]), [r, s] = pk([[7, 8], [5, 6], [4, 5], [9, 10], [3, 4]]); const d = F(r * q - p * s, q * s); if (d[0] <= 0) continue; const V = d[1] * ri(2, 12) * 10, add = (V * d[0]) / d[1]; if (!Number.isInteger(add) || V > 2000) continue;
+      const [obj, u] = pk([["Une citerne", "L"], ["Un réservoir de mazout", "L"], ["Une cuve à vin", "L"]]);
+      return Qv(obj + " est remplie aux " + M("\\frac{" + p + "}{" + q + "}") + ". On y ajoute " + M(D(add)) + " " + u + " : elle est alors remplie aux " + M("\\frac{" + r + "}{" + s + "}") + ". Quelle est sa contenance (en " + u + ") ?", V,
+        "Avec " + M("x") + " la contenance : " + M("\\frac{" + p + "}{" + q + "}x + " + add + " = \\frac{" + r + "}{" + s + "}x") + ", donc " + M(fT(d) + "x = " + add) + " et " + M("x = " + D(V)) + " " + u + ".",
+        { ctx: "reservoir-frac", guide: [GS("Fraction de la cuve que représentent les " + D(add) + " " + u + " ajoutés (" + M("\\frac{" + r + "}{" + s + "} - \\frac{" + p + "}{" + q + "}") + ") ?", fv(d), M(fT(d)) + "."), GS("Contenance ?", V, M(add + " : " + fT(d) + " = " + D(V)) + " " + u + ".")],
+          traps: [TR(add * s / r, "Les " + add + " " + u + " ne remplissent que la DIFFÉRENCE des deux fractions.")] }); } return null; };
+  const echangePieces = () => { for (let t = 0; t < 40; t++) { const [a, b] = pk([[2, 5], [1, 2], [2, 5], [1, 5], [5, 10]]), n = ri(20, 150), S = (n * a * b) / (b - a); if (!Number.isInteger(S) || S % b || S > 2000) continue;
+      return Qv("On échange une somme d'argent en pièces de " + M(a) + " CHF contre des pièces de " + M(b) + " CHF. On a alors " + M(n) + " pièces de moins. Quelle est cette somme (en CHF) ?", S,
+        "Avec " + M("x") + " la somme : " + M((a === 1 ? "x" : "\\frac{x}{" + a + "}") + " - \\frac{x}{" + b + "} = " + n) + ", soit " + M("\\frac{" + (b - a) + "x}{" + a * b + "} = " + n) + " et " + M("x = " + D(S)) + " CHF (" + S / a + " pièces de " + a + ", " + S / b + " pièces de " + b + ").",
+        { ctx: "echange-pieces", guide: [GS("Équation " + M((a === 1 ? "x" : "\\frac{x}{" + a + "}") + " - \\frac{x}{" + b + "} = " + n) + " : coefficient de " + M("x") + " (fraction) ?", (b - a) / (a * b), M("\\frac{1}{" + a + "} - \\frac{1}{" + b + "} = \\frac{" + (b - a) + "}{" + a * b + "}") + "."), GS("Somme ?", S, M(D(S)) + " CHF.")],
+          traps: [TR(n * (b - a), "Chaque pièce de " + b + " CHF remplace " + b / a + " pièces de " + a + " CHF : pose une équation."), TR(n * a * b, "On divise par " + (b - a) + ".")] }); } return null; };
+  const perpendiculaire = () => { for (let t = 0; t < 40; t++) { const m = pk([2, -2, 3, -3, 4, -4, F(1, 2), F(-1, 2), F(2, 3), F(-2, 3), F(3, 2), F(-3, 2)].map((x) => (Array.isArray(x) ? x : F(x)))), h = R.nz(-5, 5), P = [R.nz(-6, 6), R.nz(-5, 5)], mp = F(-m[1], m[0]);
+      const bb = F(P[1] * mp[1] - mp[0] * P[0], mp[1]); if (Math.abs(bb[0] / bb[1]) > 12 || bb[1] > 3) continue;
+      const mT = fT(m), mpT = fT(mp), e = "(" + mp[0] + "/" + mp[1] + ")*x+(" + bb[0] + "/" + bb[1] + ")", show = (mpT === "1" ? "" : mpT === "-1" ? "-" : mpT) + "x" + (bb[0] ? (bb[0] < 0 ? " - " + fT([-bb[0], bb[1]]) : " + " + fT(bb)) : "");
+      return QX("Écris l'expression de la fonction affine dont la droite est perpendiculaire à celle de " + M("g(x) = " + (mT === "1" ? "" : mT === "-1" ? "-" : mT) + "x" + sg(h)) + " et passe par " + M("P(" + P[0] + " \\,;\\, " + P[1] + ")") + ".", e,
+        "Droites perpendiculaires : pentes de produit " + M("-1") + ", donc " + M("m = " + mpT) + ". " + M(P[1] + " = " + mpT + " \\cdot (" + P[0] + ") + h") + " donne " + M("h = " + fT(bb)) + " : " + M("f(x) = " + show) + ".",
+        { ctx: "perpendiculaire", canon: show.replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2"), guide: [GS("Pente de la perpendiculaire ?", fv(mp), M(mpT) + " (" + M(mT + " \\cdot " + (mp[0] < 0 ? "\\left(" + mpT + "\\right)" : mpT) + " = -1") + ")."), GS("Ordonnée à l'origine ?", fv(bb), M(fT(bb)) + "."), { ask: "Expression de " + M("f(x)"), spec: { kind: "expr", expr: e }, sol: M(show) + "." }],
+          traps: [{ e: "(" + m[0] + "/" + m[1] + ")*x+(" + (P[1] * m[1] - m[0] * P[0]) + "/" + m[1] + ")", m: "Ça, c'est la PARALLÈLE (même pente) ; la perpendiculaire a la pente " + M("-\\frac{1}{m}") + "." }] }); } return null; };
+  const trapezeFormule = () => { const [f, v, e, sol, c] = pk([["S = \\frac{(a + c) \\cdot h}{2}", "c", "2*s/h-a", "c = \\frac{2S}{h} - a", "trapeze-formule"], ["S = \\frac{(a + c) \\cdot h}{2}", "h", "2*s/(a+c)", "h = \\frac{2S}{a + c}", "trapeze-formule"], ["E = m g h + \\frac{m v^2}{2}", "h", "(e-m*v^2/2)/(m*g)", "h = \\frac{E - \\frac{mv^2}{2}}{mg}", "energie-formule"], ["C = k(1 + t)^2", "t", "sqrt(c/k)-1", "t = \\sqrt{\\frac{C}{k}} - 1", "interets-formule"]]);
+    return Object.assign(QX("Dans la formule " + M(f) + ", exprime " + M(v) + " en fonction des autres lettres. (Écris par exemple « " + v + " = … » ou seulement l'expression ; toutes les grandeurs sont positives.)", e, M(sol) + ".",
+      { ctx: c, guide: [{ ask: "Expression de " + M(v), spec: { kind: "expr", expr: e, pos: true }, sol: M(sol) + "." }] }), { spec: { kind: "expr", expr: e, pos: true } }); };
+  const chiffres3 = () => { for (let t = 0; t < 40; t++) { const u = ri(1, 9), k = ri(1, 3), dd = ri(-1, 2), d = k * u + dd; if (d < 1 || d > 9 || d === u) continue; const N = 10 * d + u, diff = 9 * (d - u);
+      return Qv("Un nombre de deux chiffres est tel que son chiffre des dizaines vaut " + (k === 1 ? "celui des unités" : (k === 2 ? "le double de" : "le triple de") + " celui des unités") + (dd ? (dd > 0 ? " augmenté de " + dd : " diminué de " + -dd) : "") + ". Si on permute ses deux chiffres, le nombre " + (diff > 0 ? "diminue" : "augmente") + " de " + M(Math.abs(diff)) + ". Quel est ce nombre ?", N,
+        "Avec " + M("d") + " et " + M("u") + " : " + M("d = " + (k === 1 ? "" : k) + "u" + (dd ? sg(dd) : "")) + " et " + M("(10d + u) - (10u + d) = 9(d - u) = " + diff) + ", donc " + M("d - u = " + (d - u)) + " ; " + M("u = " + u) + ", " + M("d = " + d) + " : le nombre est " + M(N) + ".",
+        { ctx: "chiffres3", guide: [GS("Que vaut " + M("d - u") + " ?", d - u, M(diff + " : 9 = " + (d - u)) + "."), GS("Chiffre des unités ?", u, M(u) + "."), GS("Nombre ?", N, M(N) + ".")], traps: [TR(10 * u + d, "C'est le nombre permuté.")] }); } return null; };
+  const ineqFrac2 = () => { for (let t = 0; t < 60; t++) { const [d1, d2] = pk([[3, 4], [2, 3], [4, 6], [3, 5], [2, 5]]), b = R.nz(-4, 4), c = ri(1, 3), e = R.nz(-4, 4), r = F(R.nz(-3, 3), pk([1, 2])), m = (d1 * d2) / g2(d1, d2), A = m / d1 - (c * m) / d2, Bn = r[0] * m - b * (m / d1) * r[1] + e * (m / d2) * r[1]; if (A === 0 || Math.abs(A) === 1 && R.rand() < 0.3) continue;
+      const x = F(Bn, A * r[1]), op = pk(["\\ge", "<"]), flip = A < 0, finalOp = (op === "<") !== flip ? "<" : ">", strict = op === "<", ivs = finalOp === "<" ? [[-Infinity, false, fv(x), !strict]] : [[fv(x), !strict, Infinity, false]]; if (x[1] > 12 || Math.abs(x[0]) > 40) continue;
+      return QS("Résous " + M("\\frac{" + lin(1, b) + "}{" + d1 + "} - \\frac{" + lin(c, e) + "}{" + d2 + "} " + op + " " + fT(r)) + ". Donne l'ensemble des solutions (intervalle ; fraction acceptée).", ivs,
+        "On multiplie par " + M(m) + " (positif, le sens ne change pas) : " + M((m / d1) + "(" + lin(1, b) + ") - " + (m / d2) + "(" + lin(c, e) + ") " + op + " " + fT(F(r[0] * m, r[1]))) + ", donc " + M(A + "x " + op + " " + fT(F(Bn, r[1]))) + (flip ? " ; on divise par " + M(A) + ", négatif : le sens change" : "") + " : " + M(SolSet.show(ivs, true)) + ".",
+        { ctx: "ineq-frac2", guide: [GS("Dénominateur commun ?", m, M(m) + "."), GS("Coefficient de " + M("x") + " après réduction ?", A, M(A) + "."), GSS("Solutions ?", ivs, M(SolSet.show(ivs, true)) + ".")],
+          traps: [{ spec: solsetSpec(finalOp === "<" ? [[fv(x), !strict, Infinity, false]] : [[-Infinity, false, fv(x), !strict]]), m: flip ? "On divise par un nombre négatif : le sens de l'inégalité change." : "Le sens ne change que si on multiplie ou divise par un nombre négatif." }] }); } return null; };
+  const zeroFrac2 = () => { for (let t = 0; t < 40; t++) { const [d1, d2] = pk([[5, 2], [3, 4], [6, 4], [3, 2], [5, 3]]), a = ri(1, 4), b = R.nz(-5, 5), c = ri(1, 3), e = R.nz(-4, 4), s0 = pk([1, -1]), m = (d1 * d2) / g2(d1, d2), A = (a * m) / d1 + (s0 * c * m) / d2, B = (b * m) / d1 + (s0 * e * m) / d2; if (A === 0) continue; const z = F(-B, A); if (z[1] === 1 && R.rand() < 0.6 || z[1] > 15) continue;
+      return Qv("Détermine le zéro de " + M("f(x) = \\frac{" + lin(a, b) + "}{" + d1 + "} " + (s0 > 0 ? "+" : "-") + " \\frac{" + lin(c, e) + "}{" + d2 + "}") + " (fraction acceptée).", fv(z),
+        M("f(x) = 0 \\iff " + (m / d1) + "(" + lin(a, b) + ") " + (s0 > 0 ? "+" : "-") + " " + (m / d2) + "(" + lin(c, e) + ") = 0 \\iff " + A + "x" + sg(B) + " = 0 \\iff x = " + fT(z)) + ".",
+        { ctx: "zero-frac2", canon: fC(z), guide: [GS("On multiplie par le dénominateur commun : lequel ?", m, M(m) + "."), GS("Coefficient de " + M("x") + " ?", A, M(A) + "."), GS("Zéro ?", fv(z), M(fT(z)) + ".")], traps: [TR(fv(F(B, A)), "Le zéro de " + M("Ax + B") + " est " + M("-\\frac{B}{A}") + ".")] }); } return null; };
+  const doubleFrac = () => { for (let t = 0; t < 40; t++) { const a = ri(2, 5), b = pk([-1, -2, -3, 2, 3]), d = pk([2, 3, 4, 5]), lo = R.nz(-3, 2), hi = lo + ri(1, 3); // lo ≤ (a + b x)/d < hi
+      const x1 = F(lo * d - a, b), x2 = F(hi * d - a, b); if (x1[1] > 6 || x2[1] > 6) continue; const neg = b < 0, ivs = neg ? [[fv(x2), false, fv(x1), true]] : [[fv(x1), true, fv(x2), false]];
+      return QS("Résous " + M(lo + " \\le \\dfrac{" + a + sg(b).replace(/ ([+-]) (\d+)$/, " $1 $2x").replace(/x$/, "x") + "}{" + d + "} < " + hi) + ". Donne l'ensemble des solutions (intervalle ; fraction acceptée).", ivs,
+        "On multiplie par " + M(d) + " : " + M(lo * d + " \\le " + a + sg(b) + "x < " + hi * d) + " ; on soustrait " + M(a) + " : " + M((lo * d - a) + " \\le " + b + "x < " + (hi * d - a)) + " ; on divise par " + M(b) + (neg ? " (négatif : les sens changent)" : "") + " : " + M(SolSet.show(ivs, true)) + ".",
+        { ctx: "double-frac", guide: [GS("Borne de gauche pour " + M(b + "x") + " ?", lo * d - a, M(lo * d - a) + "."), GSS("Solutions ?", ivs, M(SolSet.show(ivs, true)) + ".")], traps: neg ? [{ spec: solsetSpec([[fv(x2), true, fv(x1), false]]), m: "On divise par un nombre négatif : les sens des inégalités changent, la borne comprise passe de l'autre côté." }] : [] }); } return null; };
+
+  /* ---------- niveaux et techniques ---------- */
+  add("eq1", 1, [old("eq1", 2, ["moins-paren", "parentheses", "erreur"]), old("eq1", 2, ["decimaux"]), old("eq1", 2, ["carres-simples"]), old("eq1", 2, ["impossible", "indeterminee"])]);
+  add("eq1", 2, [old("eq1", 3, ["paren3"]), old("eq1", 3, ["decparen"]), old("eq1", 2, ["carres-elimines"]), old("eq1", 3, ["lit-a", "lit-b"])]);
+  add("eq1", 3, [old("eq1", 3, ["dec-deuxparen"]), old("eq1", 3, ["carres-deux", "identites"]), old("eq1", 3, ["lit-c", "lit-d", "lit-e"]), old("eq1", 3, ["parametre"])]);
+  T12.eq1 = [["Parenthèses, « − » devant une parenthèse (ax + b = cx + d)", ["moins-paren", "parentheses", "paren3", "erreur"]], ["Coefficients décimaux", ["decimaux", "decparen", "dec-deuxparen"]], ["Carrés qui s'éliminent, identités", ["carres-simples", "carres-elimines", "carres-deux", "identites"]], ["Équation impossible ou indéterminée", ["impossible", "indeterminee"]], ["Équations littérales, paramètre", ["lit-a", "lit-b", "lit-c", "lit-d", "lit-e", "parametre"]]];
+  C12L.eq1 = ["Parenthèses, décimaux, carrés qui s'éliminent", "Trois parenthèses, décimaux, littérales simples", "Deux parenthèses décimales, identités, littérales, paramètre"];
+  add("eqfrac", 1, [old("eqfrac", 2, ["croix", "xdeuxcotes"]), old("eqfrac", 2, ["deuxfractions"]), old("eqfrac", 2, ["troupeau"])]);
+  add("eqfrac", 2, [old("eqfrac", 3, ["deuxnumerateurs", "sommefractions"]), reservoirFrac, old("eqfrac", 3, ["erreur"])]);
+  add("eqfrac", 3, [troisFractions, old("eqfrac", 3, ["sommefractions"]), reservoirFrac, old("eqfrac", 3, ["erreur"])]);
+  T12.eqfrac = [["Une fraction de chaque côté (produit en croix)", ["croix", "xdeuxcotes"]], ["Plusieurs fractions : dénominateur commun", ["deuxfractions", "deuxnumerateurs", "sommefractions", "trois-fractions"]], ["Problèmes (fractions d'un tout)", ["troupeau", "reservoir-frac"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.eqfrac = ["Produit en croix, deux fractions, berger", "Numérateurs à parenthèses, réservoir, erreur", "Trois fractions (épreuve), réservoir, erreur"];
+  add("probeq", 1, [old("probeq", 2, ["ferme", "entrees", "tirelire"]), old("probeq", 2, ["angles-rect", "angles"]), old("probeq", 2, ["fractions", "reduction"])]);
+  add("probeq", 2, [old("probeq", 2, ["trapeze"]), old("probeq", 2, ["suite"]), old("probeq", 3, ["ages-capitaine", "tarifs"]), old("probeq", 3, ["billets"])]);
+  add("probeq", 3, [old("probeq", 3, ["partage"]), old("probeq", 3, ["poursuite", "salaire"]), old("probeq", 3, ["restaurant"]), echangePieces]);
+  T12.probeq = [["Totaux (têtes et pattes, pièces, entrées, billets)", ["ferme", "entrees", "tirelire", "billets", "restaurant", "echange-pieces"]], ["Géométrie (angles, aires)", ["angles-rect", "angles", "trapeze"]], ["Fractions et pourcentages", ["fractions", "reduction", "partage"]], ["Âges, suites, tarifs, poursuites", ["suite", "ages-capitaine", "tarifs", "poursuite", "salaire"]]];
+  C12L.probeq = ["Têtes et pattes, angles, fractions d'un tout", "Trapèze, suite, âges, tarifs, billets", "Partage, poursuite, salaire, échange de pièces"];
+  add("affine", 1, [old("affine", 2, ["graphe", "pente-fraction"]), old("affine", 2, ["expression"]), old("affine", 2, ["antecedent"])]);
+  add("affine", 2, [old("affine", 2, ["expression-lue"]), old("affine", 3, ["parallele"]), old("affine", 3, ["f-sup-g-droites"]), old("affine", 3, ["forfaits"])]);
+  add("affine", 3, [old("affine", 3, ["expression-fraction"]), perpendiculaire, old("affine", 3, ["temperature"]), old("affine", 3, ["f-sup-g-droites"])]);
+  T12.affine = [["Lire pente et ordonnée à l'origine sur le graphe", ["graphe", "pente-fraction", "expression-lue", "expression-fraction"]], ["Expression par deux points, parallèle, perpendiculaire", ["expression", "parallele", "perpendiculaire"]], ["Préimage, comparer deux fonctions (f(x) ≤ g(x))", ["antecedent", "f-sup-g-droites"]], ["Modéliser (températures, forfaits)", ["temperature", "forfaits"]]];
+  C12L.affine = ["Pente lue, expression par deux points, préimage", "Expression lue, parallèle, f(x) ≤ g(x), forfaits", "Ordonnée fractionnaire, perpendiculaire, °C → °F"];
+  add("formule", 1, [old("formule", 2, ["triangle", "milieu", "rectangle", "acceleration"]), old("formule", 2, ["vitesse"]), old("formule", 2, ["temperature"])]);
+  add("formule", 2, [old("formule", 2, ["gaz"]), old("formule", 3, ["cone"]), old("formule", 2, ["chaleur"]), old("formule", 3, ["disque", "puissance"]), old("formule", 2, ["erreur"])]);
+  add("formule", 3, [old("formule", 3, ["sphere", "cinetique", "chute", "pythagore"]), old("formule", 3, ["lentille"]), trapezeFormule]);
+  T12.formule = [["Isoler une lettre (produits, quotients, sommes)", ["triangle", "milieu", "rectangle", "acceleration", "gaz", "cone"]], ["Lettre dans une parenthèse, formules à deux termes", ["chaleur", "temperature", "trapeze-formule", "energie-formule", "interets-formule"]], ["Lettre au carré (racine carrée)", ["sphere", "cinetique", "puissance", "pythagore", "chute", "disque"]], ["Lettre au dénominateur, inverses", ["vitesse", "lentille"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.formule = ["Isoler en une ou deux opérations, d/t, °C", "Gaz parfait, cône, chaleur, disque, erreur", "Carrés et racines, lentille, trapèze, énergie"];
+  add("sys2", 1, [old("sys2", 1, ["verif"]), old("sys2", 1, ["subst", "subst-x", "cinema", "piscine"]), old("sys2", 1, ["addition"])]);
+  add("sys2", 2, [old("sys2", 2, ["special"]), old("sys2", 2, ["subst-isoler"]), old("sys2", 2, ["combin", "fraction", "ordonner", "erreur"])]);
+  add("sys2", 3, [old("sys2", 3, ["verif-param"]), old("sys2", 3, ["droite"]), old("sys2", 3, ["fracsys", "abonnement"])]);
+  T12.sys2 = [["Vérifier un couple, nombre de solutions, paramètre", ["verif", "special", "verif-param"]], ["Résoudre par substitution", ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]], ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]]];
+  add("sysprob", 1, [old("sysprob", 2, ["echange"]), old("sysprob", 2, ["melange"]), old("sysprob", 2, ["chiffres"]), old("sysprob", 2, ["courant"])]);
+  add("sysprob", 2, [old("sysprob", 3, ["poches"]), old("sysprob", 3, ["fete"]), old("sysprob", 3, ["nombres"]), old("sysprob", 3, ["concentration"])]);
+  add("sysprob", 3, [old("sysprob", 3, ["trains"]), old("sysprob", 3, ["concentration"]), chiffres3, old("sysprob", 3, ["poches"])]);
+  T12.sysprob = [["Nombres (chiffres, sommes et différences)", ["chiffres", "nombres", "chiffres3"]], ["Quantités et prix (mélanges, concentrations, achats)", ["melange", "echange", "concentration", "fete"]], ["Situations qui changent (argent donné, vitesses)", ["courant", "trains", "poches"]]];
+  C12L.sysprob = ["Commande inversée, mélange, chiffres, courant", "Argent donné, fête, nombres, concentrations", "Trains, concentrations, chiffres permutés"];
+  add("sys3", 1, [old("sys3", 1, ["triangle", "chaine"]), old("sys3", 1, ["fratrie"]), old("sys3", 2, ["somme"])]);
+  add("sys3", 2, [old("sys3", 2, ["gauss"]), old("sys3", 2, ["cafeteria"]), old("sys3", 3, ["parabole"]), old("sys3", 2, ["somme"])]);
+  add("sys3", 3, [old("sys3", 3, ["gauss3"]), old("sys3", 3, ["basket"]), old("sys3", 3, ["parabole"]), old("sys3", 2, ["cafeteria"])]);
+  T12.sys3 = [["Système triangulaire ou en chaîne (substitution)", ["triangle", "chaine"]], ["Élimination (Gauss), astuce de la somme", ["gauss", "gauss3", "somme"]], ["Problèmes à trois inconnues", ["fratrie", "cafeteria", "basket"]], ["Parabole par trois points", ["parabole"]]];
+  C12L.sys3 = ["Triangulaire, en chaîne, fratrie, somme", "Gauss, cafétéria, parabole", "Gauss à coefficients quelconques, basket, parabole"];
+  add("ineq", 1, [old("ineq", 2, ["deux-membres", "erreur"]), old("ineq", 2, ["fractions"]), old("ineq", 3, ["aucune-tous"])]);
+  add("ineq", 2, [old("ineq", 2, ["parentheses"]), old("ineq", 3, ["double-negatif"]), old("ineq", 3, ["offres"]), old("ineq", 2, ["erreur"])]);
+  add("ineq", 3, [ineqFrac2, old("ineq", 3, ["offres"]), old("ineq", 3, ["double-negatif"]), old("ineq", 2, ["parentheses"])]);
+  T12.ineq = [["Résoudre (coefficient négatif : le sens change)", ["deux-membres", "parentheses", "erreur"]], ["Inéquations à fractions", ["fractions", "ineq-frac2"]], ["Double inégalité, aucune ou toutes les solutions", ["double-negatif", "aucune-tous"]], ["Problèmes (comparer des offres)", ["offres"]]];
+  C12L.ineq = ["Deux membres, fraction, aucune ou tous", "Parenthèses, double inégalité, offres", "Deux fractions, offres, double inégalité"];
+  T12.sysgraph = [["Lire la solution sur le graphique", ["lecture-general", "lecture", "bougies", "trois-droites", "demi-unites", "concourantes-lues"]], ["Calculer le point d'intersection", ["egaliser", "egaliser-frac", "concourantes"]], ["Parallèles ou confondues : paramètre, nombre de solutions", ["paralleles", "pente-lue-parallele", "propor", "confondues", "unique", "confondues2"]]];
+  add("eqspec", 1, [old("eqspec", 1, ["indeterminee", "impossible", "xzero"]), old("eqspec", 2, ["parentheses"]), old("eqspec", 2, ["erreur"])]);
+  add("eqspec", 2, [old("eqspec", 2, ["identite", "produits"]), old("eqspec", 1, ["unique"]), old("eqspec", 3, ["param-aucune"])]);
+  add("eqspec", 3, [old("eqspec", 3, ["produits-unique"]), old("eqspec", 3, ["param-tous", "param-aucune"]), old("eqspec", 2, ["erreur"])]);
+  T12.eqspec = [["Aucune solution, tous les nombres, x = 0 (cas directs)", ["indeterminee", "impossible", "unique", "xzero"]], ["Après développement (parenthèses, produits, identités)", ["parentheses", "identite", "produits", "produits-unique"]], ["Paramètre : aucune ou toutes les solutions", ["param-tous", "param-aucune"]], ["Trouver l'erreur", ["erreur"]]];
+  C12L.eqspec = ["Aucune, tous, x = 0, parenthèses, erreur", "Identités, produits, paramètre", "Produits à solution unique, paramètre, erreur"];
+  add("affzero", 1, [old("affzero", 1, ["zero"]), old("affzero", 1, ["signe+"]), old("affzero", 1, ["bougie", "reservoir"])]);
+  add("affzero", 2, [old("affzero", 2, ["zerofrac"]), old("affzero", 2, ["signe-", "large"]), old("affzero", 3, ["fg"])]);
+  add("affzero", 3, [old("affzero", 3, ["develop"]), old("affzero", 3, ["trottinette"]), zeroFrac2, old("affzero", 3, ["fg"])]);
+  T12.affzero = [["Zéro d'une fonction affine", ["zero", "zerofrac", "zero-frac2"]], ["Signe : résoudre f(x) > 0, f(x) ≤ 0", ["signe+", "signe-", "large", "develop"]], ["Problèmes, comparer f(x) et g(x)", ["bougie", "reservoir", "trottinette", "fg"]]];
+  C12L.affzero = ["Zéro, signe, bougie, réservoir", "Zéro fractionnaire, coefficient négatif, f(x) > g(x)", "Développer, trottinette, zéro d'une somme de fractions"];
+  add("sysineq", 1, [old("sysineq", 1, ["simple", "vide"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"])]);
+  add("sysineq", 2, [old("sysineq", 2, ["negatif"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"]), old("sysineq", 3, ["fractions"])]);
+  add("sysineq", 3, [old("sysineq", 3, ["rectangle"]), old("sysineq", 3, ["fractions", "trois"]), doubleFrac]);
+  T12.sysineq = [["Système de deux inéquations (intersection)", ["simple", "vide", "negatif"]], ["Double inégalité", ["double", "double-frac"]], ["Plusieurs inéquations, fractions", ["fractions", "trois"]], ["Problèmes (notes, rectangle)", ["notes", "rectangle"]]];
+  C12L.sysineq = ["Deux inéquations, sans solution, double, notes", "Sens retourné, double, notes, fractions", "Rectangle, trois inéquations, double inégalité à fraction"];
+
+  globalThis.DEG12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+  globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+  for (const id of Object.keys(L12)) for (const lv of [1, 2, 3]) { const f = () => DEG12(id, lv); f.co = [12]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+  const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 12); };
+  const getter = (O, id, v12) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+  for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
+})();

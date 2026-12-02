@@ -174,7 +174,8 @@
           for (let s = 1; s <= 150; s++) { const qq = Engine.build(id, d, s); ok((qq.co || []).includes(11), id + " " + d + " : forme hors 11e servie (" + qq.ctx + ")"); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, id + " " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
           ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); } }
       { const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
-        ok(!TECH.eq1 && COMPS.eq1[2] === "Résoudre avec des lettres ou un paramètre", "Collège 1re : techniques et compétences d'eq1 inchangées");
+        /* 02.12 (/contenu, 1re Collège « prête pour le test ») : la 1re a désormais ses propres techniques d'eq1 (morceau 12o de riche_1c.js), jamais celles de la 11e */
+        ok(TECH.eq1 && TECH.eq1.some((x) => /littérales/.test(x[0])) && !TECH.eq1.some((x) => x[1].includes("verif")), "Collège 1re : techniques d'eq1 de 1re (pas celles de la 11e)");
         for (let s = 1; s <= 60; s++) { const qq = Engine.build("eq1", 2, s); ok(!(qq.co || []).includes(11), "Collège 1re : forme de 11e servie (" + qq.ctx + ")"); }
         state = st0; }
       state.prep = null; state.notions.eq1.status = "encours"; screenPrep();
@@ -381,8 +382,9 @@
         ok(!low.length, "sysprob 11e : problèmes de 1re aux niveaux 1–2 (" + low.slice(0, 4).join(" ") + ")");
         ok(P1C.every((c) => hi.has(c)), "sysprob 11e niveau 3 : problèmes de 1re présents (" + P1C.filter((c) => !hi.has(c)).join(" ") + " absents)");
         const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); const c12 = new Set(); let g12 = 0;
-        for (let s = 1; s <= 200; s++) { c12.add(Engine.build("sysprob", 2, s).ctx); if (Engine.build("sys2", 1, s).ctx === "lecture-graphe") g12++; }
-        ok(c12.has("courant") && c12.has("chiffres") && !g12, "1re Collège : tirage de sysprob 2 et sys2 1 inchangé"); state = st0; }
+        /* 02.12 : niveaux de 1re (morceau 12o) : commande inversée, chiffres, courant au niveau 1 de sysprob ; jamais « lis la solution sur le graphique » (11e) */
+        for (let s = 1; s <= 200; s++) { c12.add(Engine.build("sysprob", 1, s, state.profile).ctx); if (Engine.build("sys2", 1, s, state.profile).ctx === "lecture-graphe") g12++; }
+        ok(c12.has("courant") && c12.has("chiffres") && !g12, "1re Collège : sysprob 1 (courant, chiffres) et sys2 1 sans lecture graphique de 11e"); state = st0; }
     }
     /* 30.11 (/contenu, « 10. Fonctions de 11e prêt pour le test ») : (a) 11FA5.01 à 11FA5.08 rattachées aux notions du chapitre 10,
        avec leurs formes ; (b) une question de 11e par compétence au test complet, de ses formes ; (c) chaque niveau de repere, tabval,
