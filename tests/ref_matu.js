@@ -79,9 +79,11 @@
     /* Profils CO, MP, France : affichage par notion inchangé */
     for (const [lab, p] of [["CO 10e", { system: "CH", grade: 10, track: "college" }], ["CO 11e", { system: "CH", grade: 11, track: "college" }], ["MP 2e", { system: "CH", grade: 13, track: "mp" }], ["FR 3e", { system: "FR", grade: 9, track: "college" }], ["FR 2nde", { system: "FR", grade: 10, track: "college" }]]) {
       state = Engine.newState({ ...p, minutes: 5 }); Engine.autoInit(state); state.placed = true;
-      ok(Referentiel.of(state.profile) === null, lab + " : pas de référentiel officiel");
+      /* 02.12 : depuis les 25–26.11, CO, MP et France ont leur propre référentiel (ref_co, ref_mp, ref_fr) ; la page chargeait une liste
+         de sources du 25.11 qui ne les contenait pas. Contrôle gardé : jamais le référentiel du Collège hors du Collège. */
+      ok(Referentiel.of(state.profile) !== "MATU", lab + " : pas le référentiel du Collège");
       screenComps();
-      ok(!app.querySelector(".rcomp") && app.querySelectorAll(".ctest").length > 0, lab + " : compétences par notion (affichage actuel)");
+      ok(!app.querySelector('.rcomp [title^="1."], .rcomp [title^="2."]'), lab + " : aucune compétence du Collège affichée");
     }
     /* 02.12 (/contenu, 1re Collège « prête pour le test », formes de 1re dans le morceau « 12o » de src/riche_1c.js) : même contrôle
        que chapPret du CO (tests/ref_co.js), pour un chapitre de 1re : (a) notions du chapitre au catalogue de 1re ; (b) compétences
@@ -113,6 +115,8 @@
     chapPret12("1. Nombres", "M1C01", ["rel", "arith", "fracper", "puiss", "sci", "racprop", "fracops", "ratden"]);
     chapPret12("2. Ensembles", "M1C02", ["ensembles"]);
     chapPret12("3. Argumenter", "M1C03", ["tradalg", "contrex", "demoalg", "implication"]);
+    chapPret12("4. Fonctions", "M1C04", ["tabval", "domaine", "fimg", "racinv", "absval", "lectgraph", "modaff", "morceaux", "transf", "graphefct"],
+      ["1.FO.01a", "1.FO.01b", "1.FO.01c", "1.FO.02b", "1.FO.02c", "1.FO.03a", "1.FO.03b", "1.FO.03c", "1.FO.04a", "1.FO.04b", "1.FO.04c", "1.FO.04d", "1.FO.10c", "1.FO.11a", "1.FO.11b", "1.FO.12a", "1.FO.12d"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

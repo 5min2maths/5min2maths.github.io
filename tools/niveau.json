@@ -739,22 +739,22 @@
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : fonctions élémentaires (valeur absolue)",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "morceaux": {
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : modéliser (fonctions par morceaux)",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "domaine": {
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.01a–c : domaine de définition",
   "etalon": "tools/niveau_1c.md E4.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -769,8 +769,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.02b : tableau de valeurs",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -793,8 +793,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.03a–c : images, préimages",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : techniques de 1re, niveaux du 24.11 ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -809,8 +809,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.04a–d : lecture graphique",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -825,15 +825,15 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.10–11 : racine carrée et inverse",
   "etalon": "tools/niveau_1c.md E4.3, E4.4",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "modaff": {
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.12a : modéliser par une fonction du 1er degré",
   "etalon": "tools/niveau_1c.md E5.3",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 2e": {
     "classe": "MP 2e",
@@ -848,8 +848,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : fonctions élémentaires, translations",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "ineq": {
   "classe": "1re Collège",
@@ -3257,5 +3257,12 @@
     "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
    }
   }
+ },
+ "graphefct": {
+  "classe": "1re Collège",
+  "plan": "M1C04 · Ma1 Ch4 : fonction ou non, graphe d'une fonction (1.FO.02c)",
+  "etalon": "tools/niveau_1c.md § 2, M1C04",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; tools/archive/contenu_1c_02-12.md)"
  }
 }

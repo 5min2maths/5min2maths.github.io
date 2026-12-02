@@ -25,7 +25,7 @@ const REF_FORMES = {
     "1.AL.07b": { sys2: ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "piscine", "cinema", "abonnement", "droite"] },
     "1.FO.01a": { domaine: ["frac", "frac-lin", "frac-produit", "frac-carre", "frac-tri"] },
     "1.FO.01b": { domaine: ["racine", "racine-neg", "racine-tri-ext", "racine-tri-int", "inv-racine"] },
-    "1.FO.01c": { domaine: ["inv-racine", "racine-frac"] },
+    "1.FO.01c": { domaine: ["inv-racine", "racine-frac", "racine-frac2"] }, /* 02.12 : racine-frac2 (1re prête pour le test) */
     "1.FO.03a": { fimg: ["image-poly", "lire-image", "erreur", "image-racine"] },
     "1.FO.03b": { fimg: ["preimage-tri", "preimage-aff", "preimage-carre"] },
     "1.FO.03c": { fimg: ["ordonnee-origine", "zeros-calcul", "axes-triangle"] },
@@ -46,8 +46,8 @@ const REF_FORMES = {
     "1.FO.09b": { inter: ["point", "x2-droite", "general", "point-droite", "delta", "tangente-h", "distance", "coef-a"] },
     "1.FO.09c": { interpar: ["symetriques", "opposees", "coef2", "meme-a", "canon-symetrie", "delta-paraboles", "point-paraboles"] },
     "1.FO.11c": { interpar: ["hyperbole", "hyperbole-droite", "delta-paraboles"] },
-    "1.FO.11a": { racinv: ["sqrt-const", "sqrt-lin"] },
-    "1.FO.11b": { racinv: ["inv-aff"] },
+    "1.FO.11a": { racinv: ["sqrt-const", "sqrt-lin", "sqrt-param"] },
+    "1.FO.11b": { racinv: ["inv-aff", "inv-aff2", "inv-lin"] }, /* 02.12 : niveaux de 1re (racinv 3 = a/x = bx + c) */
     "1.FO.12b": { optim: ["vertical", "cout", "recette", "benefice", "jet", "rect", "nombres", "verger", "prix"] },
     "1.FO.12d": { modaff: ["taxi", "abonnement", "location", "benefice", "bougie", "reservoir"] },
     "1.GE.01a": { angles: ["deux-etapes", "equation", "plat", "chaine-proprietes"] },
