@@ -66,7 +66,8 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Solides (correction de l'enseignant : pas de fixation) : pas d'emplacement à part, 14 questions, `EVACOM.V` inchangé ;
   « nomme les deux solides » dans 2 formes sur 6 des solides composés ; croquis plus obligatoire (crayon).
 - Tests : `seance#section=evacom` enrichie (valeur exacte demandée, orthographe rappelée, consignes), 0 échec ;
-  corrige_valeur rouge n=4, separation, vraisemblance_soir, poids : verts ; voir l'archive pour poids.py ordre et test_nom.
+  corrige_valeur rouge n=4, separation, vraisemblance_soir, poids, `tools/poids.py ordre` (empreintes identiques),
+  `tools/test_nom.py` : verts.
 - Planche 360 px mise à jour (formes modifiées) : `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
 - **À décider** : racines de décimaux comme valeur exacte (√16,5 dans la tente de fête) acceptables, ou viser des racines
   entières à simplifier ? Différencier un jour LC / CT (l'app ne connaît pas la section).

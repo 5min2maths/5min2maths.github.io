@@ -102,3 +102,13 @@ Contrôles par le calcul : nouveaux `chk` sur chaque valeur exacte (égalité va
 calculée par Expr). `tests/seance.html#section=evacom` enrichie : toute sous-question ★★ / ★★★ de la partie 2 dont le
 corrigé arrondit un résultat avec π ou une racine doit demander la valeur exacte ; tout « en toutes lettres » a son
 rappel d'orthographe ; consignes du sujet (valeur exacte, orthographe).
+
+Tests (après-midi) : `seance#section=evacom` 0 échec (63 formes, plus de 4'800 contrôles de corrigé) ;
+`corrige_valeur#jeu=rouge&n=4`, `separation`, `vraisemblance_soir`, `poids` verts (poids après `build.py`, docs/ non
+commité) ; `tools/poids.py ordre` : empreintes identiques aux sources ; `tools/test_nom.py` ok.
+Relecture : un tirage par forme modifiée (sonde non commitée `tests/_evc_dbg.html#dump`) ; expressions exactes du crayon
+simplifiées (3V/r entier quand r l'est). Planche : section « Mis à jour le 02.12 après-midi » (sujet et corrigé de chaque
+forme modifiée, en-tête) dans `~/Projets/5min2maths-presentation/controle/evacom_11e/index.html`.
+
+À décider : racines de décimaux comme valeur exacte (√16,5, tente de fête) ou valeurs choisies pour des racines entières
+à simplifier ; différenciation LC / CT un jour (l'app ne connaît pas la section).
