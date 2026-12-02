@@ -84,6 +84,17 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Interface : carte statistiques 2 affichages au plus ; « Réussies » du bilan → « Score » pour l'une ; sujet blanc EVACOM à partir
   d'avril ; pas de défi sur une notion nouvelle ; grille « Je sais… » aux intitulés du référentiel. Mine « Creuser encore » : à montrer.
 
+## Fait le 02.12 (session principale, master, NON PUBLIÉ)
+- Touches eˣ / ln aussi pour les réponses en expression ; touches log / 10ˣ (logKeys) ; « valeur exacte avec ln / log » s'écrit
+  avec ln ou log (pas de résultat seul). « Mon trésor » → « Mon butin » ; « maths cachées / du quotidien » sur 2 lignes.
+- Revue du 02.12 : n° 2, 4, 5 corrigés ; n° 3 MP (en suspens) ; n° 6 « ÷ » = FAUX SIGNAL (décision du 14.11, ÷ partout : à retirer
+  de la consigne des élèves Claude) ; n° 1 (grande difficulté dès 5 réponses) et n° 9 (séance de 7 min 30) : décision de l'enseignant
+  du 02.12 « ne pas trop se focaliser sur le temps » → n° 9 basse priorité ; n° 1 à lui soumettre ; RESTE n° 7 (colonBreak après une
+  formule) et n° 8 (indices par variante : isom-1, racprop-2) → /contenu.
+- Tests aléatoires du 01.12 : separation = question de démonstration France tirée sans profil (corrigé) ; court = durée ≤ 330 s par
+  séance → garde-fou 450 s + moyenne ≤ 300 s. RESTE (/entretien) : court signale rarement une question après la leçon fracconv avec
+  les nombres de la leçon (5/8) malgré les 60 essais.
+
 ## PUBLICATION DU 01.12 REPORTÉE (deux annulations, échecs aléatoires) — publication unique du 02.12 au soir (enseignant)
 - Master ebc4492 (65 commits devant origin) : suite complète verte sauf `court.html` (11e début d'année libre : une séance
   estimée à 360 s > 330, tirage sans graine, vert 2 fois seul) ; 2e essai (rapide) : `separation.html` (« FR 2nde ·
