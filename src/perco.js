@@ -132,7 +132,7 @@
       () => { const L = R.int(4, 12), l = R.int(2, L - 1), t = pk(["une translation", "une symétrie axiale", "une symétrie centrale", "une rotation"]), q = pk([["rectangle", "ABCD"], ["parallélogramme", "ABCD"]]);
         return QN("Le " + q[0] + " " + M("A'B'C'D'") + " est l'image du " + q[0] + " " + M(q[1]) + " par " + t + ". On sait que " + M("AB = " + L) + " cm et " + M("BC = " + l) + " cm. Quel est le périmètre de " + M("A'B'C'D'") + " (en cm) ?", 2 * (L + l),
           "Une isométrie conserve les longueurs : " + M("A'B' = " + L) + " cm et " + M("B'C' = " + l) + " cm. Périmètre : " + M("2 \\cdot (" + L + " + " + l + ") = " + 2 * (L + l)) + " cm.",
-          { ctx: "conserve-perimetre", guide: [GR("Une isométrie conserve les longueurs : " + M("A'B'") + " (en cm) ?", L, M(L) + " cm."), GR("Périmètre de " + M("A'B'C'D'") + " ?", 2 * (L + l), M(2 * (L + l)) + " cm.")],
+          { ctx: "conserve-perimetre", hint: "Une isométrie conserve les longueurs : les côtés de l'image mesurent comme ceux de la figure de départ." /* 02.12 (revue n° 8) : indice propre à la forme */, guide: [GR("Une isométrie conserve les longueurs : " + M("A'B'") + " (en cm) ?", L, M(L) + " cm."), GR("Périmètre de " + M("A'B'C'D'") + " ?", 2 * (L + l), M(2 * (L + l)) + " cm.")],
             traps: [TR(L + l, "Le périmètre fait le tour : deux longueurs et deux largeurs."), TR(L * l, "Ça, c'est l'aire (pour un rectangle) ; on demande le périmètre.")] }); },
     ],
     2: [
