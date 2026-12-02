@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "40ec445f16";
+const BUILD = "c761caa50d";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -390,7 +390,7 @@ if (!pool.length) { demoSkip = []; pool = demoPoolFor(demoGrade); }
 const prof = { profile: demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) } };
 for (let k = 0; k < 40; k++) {
 const [id, maxLv] = pool[Math.floor(Math.random() * pool.length)];
-let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655)); } catch (e) { continue; }
+let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655), prof.profile); } catch (e) { continue; }
 if (q && prof.profile.system === "FR" && Engine.horsCO(prof, id, q)) continue;
 if (q && q.spec && q.spec.kind === "value" && !q.parts && q.guide && q.guide.length) return Engine.finalize(prof, id, q);
 }
@@ -822,7 +822,7 @@ const HOME_TABS = [
 ["prob", "La mine", '<path d="M14.2 8.6L4.5 20.5" stroke-width="2.6"/><path d="M6.8 3.4Q16.6 1.6 21 12.6" stroke-width="2.4"/><path d="M12.4 5.6l3.6 3.2"/>'],
 ["test", "Jour J", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
 
-["prog", "Mon trésor", '<path d="M4 10a8 5 0 0 1 16 0"/><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 13h16"/><rect x="10.5" y="11.5" width="3" height="4" rx=".8" fill="currentColor" stroke="none"/><path d="M8 7.5v2.5M16 7.5v2.5"/>'],
+["prog", "Mon butin", '<path d="M4 10a8 5 0 0 1 16 0"/><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 13h16"/><rect x="10.5" y="11.5" width="3" height="4" rx=".8" fill="currentColor" stroke="none"/><path d="M8 7.5v2.5M16 7.5v2.5"/>'],
 ];
 
 function streakNudge() {
@@ -868,7 +868,7 @@ return `<div class="card flat stack recap-card"><div class="eyebrow">📅 Ta sem
 const TOUR = [
 [".sess-card", "▶ " + SEANCE_LABEL_TU ,  "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
 [".elo-band", "🏅 Ton grade de l'année", "Pousse, Apprenti… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."],
-[".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon trésor (grades, badges, pépites)."],
+[".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées du quotidien), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon butin (grades, badges, pépites)."],
 ];
 let tourK = 0, doorHintCounted = false;
 function tourShow() {
@@ -930,7 +930,7 @@ if (!panels[homeTab]) homeTab = "today";
 const fc = flameChip; flameChip = false;
 const head = `<div class="spread home-head">${brand}<span class="row" style="gap:6px"><span class="streak-chip${fc && alive && s.count ? " flame-up" : ""}" title="${alive && s.count ? "Ton filon : jours d'affilée" : "une séance aujourd'hui et ton filon repart à 1"}${s.best > 1 ? " · record " + s.best : ""}">${alive && s.count ? '<span class="chip-fl" aria-hidden="true">🔥</span> <b>' + s.count + "</b> j" : "✏️" }</span><span class="small muted hh-cl" title="Ta classe"><span class="hh-w">Classe </span>${classTag(state.profile) }</span><button class="btn-ghost gear" id="settings" aria-label="Réglages">⚙️</button></span></div>`;
 if (homeTab !== "today") {
-const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon trésor" };
+const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon butin" };
 h(`${head}<button type="button" class="btn-ghost back-home" id="hb">← Accueil</button><h2 class="sub-title">${T[homeTab]}</h2>
     <div class="home-panel" data-tab="${homeTab}">${panels[homeTab]()}</div>`);
 document.getElementById("hb").onclick = () => { homeTab = "today"; screenHome(); };
@@ -963,11 +963,11 @@ const nowLine = !Engine.nowActive(state) ? `<button type="button" class="btn-sec
 : Engine.nowStale(state) ? `<div class="now-ask"><b>📚 Cette semaine en classe, tu travailles toujours :</b><span>${esc(state.now.ids.map(nLabel).join(" · "))} ?</span><div class="row now-ask-btns"><button type="button" class="btn-sec small" id="nowyes">Oui, toujours</button><button type="button" class="btn-sec small" id="nowpick">J'ai changé de chapitre</button></div></div>`
 : `<span class="small now-lab">📚 ${esc(state.now.ids.map(nLabel).join(" · "))}</span><button type="button" class="btn-ghost small" id="nowpick">changer</button>`;
 
-const DOOR_NAME = { prob: "La mine", cur: "Trésors cachés", hist: "Chercheurs d'or", test: "Jour J", carnet: "À polir", prog: "Mon trésor" };
+const DOOR_NAME = { prob: "La mine", cur: "Trésors cachés", hist: "Chercheurs d'or", test: "Jour J", carnet: "À polir", prog: "Mon butin" };
 
 
 if (!doorHintCounted) { doorHintCounted = true; state.doorHints = (state.doorHints || 0) + 1; save(); }
-const DOOR_HINT = { prob: "le grand problème de la semaine", cur: "maths cachées", hist: "histoire des maths", test: "prépare ton évaluation", carnet: "ton carnet d'erreurs", prog: "grades, badges, pépites" };
+const DOOR_HINT = { prob: "le grand problème de la semaine", cur: "maths cachées\ndu quotidien" , hist: "histoire des maths", test: "prépare ton évaluation", carnet: "ton carnet d'erreurs", prog: "grades, badges, pépites" };
 const hintOn = true;
 const door = (id, ic, label, sub0, badge) => { const sub = sub0 || (hintOn ? DOOR_HINT[id] : ""), hint = !sub0 && !!sub; return `<button type="button" class="door" data-door="${id}" aria-label="${esc(DOOR_NAME[id] || label)}${sub ? " : " + esc(sub) : ""}${badge === "!" ? " (nouveau)" : ""}">${badge ? `<span class="door-badge">${badge}</span>` : ""}<span class="door-sq${DI[id] ? " dc" : ""}" style="${DI[id] ? "--c:var(--d-" + id + ")" : ""}">${DI[id] || ic}</span><b>${label}</b>${sub ? `<small${hint ? ' class="door-hint"' : ""}>${sub}</small>` : ""}</button>`; };
 const svgI = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, TI = Object.fromEntries(HOME_TABS.map(([k, , ic]) => [k, ic]));
@@ -1001,7 +1001,7 @@ h(`<div class="hub">${head}
       ${door("hist", svgI('<path d="M2 8.5c3 1.2 17 1.2 20 0"/><path d="M6.5 8.6 7.6 3.8c.3-1 1.2-1.3 2.1-.8l2.3 1.2 2.3-1.2c.9-.5 1.8-.2 2.1.8l1.1 4.8"/><circle cx="9" cy="12.3" r="1.9"/><circle cx="15" cy="12.3" r="1.9"/><path d="M10.9 12.3h2.2"/><path d="M6.3 12.5v2.2c0 4.3 2.6 7.3 5.7 7.3s5.7-3 5.7-7.3v-2.2"/><path d="M9.6 16.8c1.5.9 3.3.9 4.8 0"/>'), "Chercheurs d'or" , "", "")}
       ${door("test", svgI(TI.test), "Jour J", prep ? (left === 0 ? "aujourd'hui !" : left === 1 ? "demain" : "dans " + left + " j") : "", dots.test ? "!" : "")}
       ${door("carnet", svgI('<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M10 4l2 16 2-16"/>'), "À polir", nC ? nC + " à polir" : "", nC || "")}
-      ${door("prog", svgI(TI.prog), "Mon trésor", "", dots.prog ? "!" : "")}
+      ${door("prog", svgI(TI.prog), "Mon butin", "", dots.prog ? "!" : "")}
     </div></div>`);
 
 const backHome = () => { homeTab = "today"; screenHome(); };
@@ -1049,7 +1049,7 @@ on("comps", screenComps);
 on("prep", screenPrep); on("prepedit", screenPrep);
 if (typeof screenMock === "function") on("mock", screenMock);
 if (typeof screenQcm === "function") on("qcm", screenQcm);
-if (typeof screenEvacom === "function") { on("evacom", () => screenEvacom()); on("evcbilan", screenEvacomResult); }
+if (typeof evacomGo === "function") { on("evacom", () => evacomGo(() => screenEvacom())); on("evcbilan", () => evacomGo(() => screenEvacomResult())); }
 on("prepgo", () => startPrepTask(prepKind()));
 on("preptask", () => startPrepTask(prepKind()));
 on("preptab", () => { homeTab = "test"; screenHome(); });
@@ -1243,7 +1243,7 @@ app.querySelectorAll("#statsset button").forEach((b) => (b.onclick = () => { sta
 document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
 document.getElementById("legal").onclick = () => screenLegal(screenSettings);
 if (document.getElementById("stats")) document.getElementById("stats").onclick = () => screenStats(screenSettings);
-if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => screenRandom(screenSettings);
+if (document.getElementById("hasard")) document.getElementById("hasard").onclick = () => withX(() => screenRandom(screenSettings));
 document.getElementById("logoq").onclick = () => screenCurious(typeof Curieux !== "undefined" ? Curieux.build("logo") : null, screenSettings, "reglages");
 document.getElementById("backup").onclick = screenBackup;
 document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages");
@@ -1262,6 +1262,7 @@ document.getElementById("r3").onclick = screenSettings;
 const LSU = ["Insuffisante", "Fragile", "Satisfaisante", "Très bonne"];
 const lsuK = (n) => (n < 3 ? 0 : n < 4 ? 1 : n < 5.5 ? 2 : 3);
 const noteCls = (n) => (n === null ? "none" : isFR() ? ["low", "frag", "ok", "good"][lsuK(n)] : n >= 5 ? "good" : n >= 4 ? "ok" : "low");
+
 
 const sixHint = (n) => (n === 5 && !isFR() && typeof SIX_TXT !== "undefined" ? `<small class="rper muted">${SIX_TXT}</small>` : "");
 const noteTxt = (n) => (n === null ? (isFR() ? "pas encore" : "pas testé") : isFR() ? LSU[lsuK(n)] : String(n).replace(".", ","));
@@ -1328,7 +1329,7 @@ const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W =
 const line = (r) => {
 
 const n0 = Referentiel.hasQuestions(r) ? Referentiel.note(state, r) : null;
-const lab = `<span title="${r.code}">${esc(r.label)}${r.per ? `<small class="rper muted">${esc(r.per)}</small>` : ""}${sixHint(n0)}</span>`;
+const lab = `<span title="${r.code}">${esc(r.label)}${sixHint(n0)}</span>`;
 if (!Referentiel.hasQuestions(r)) return `<div class="comp rcomp">${lab}<span class="comp-r"><span class="tag">${fr ? "travaillé en classe" : "travaillée en classe"}</span></span></div>`;
 const n = Referentiel.note(state, r), t = Referentiel.plan(p, r).length;
 return `<div class="comp rcomp">${lab}<span class="comp-r">${t ? `<button type="button" class="ctest rtest" data-code="${r.code}" title="3 questions sur cette compétence">Me tester</button>` : ""}<span class="note ${noteCls(n)}">${noteTxt(n)}</span></span></div>`;
@@ -1429,7 +1430,7 @@ const t = day(), seen = UI.statsSeen || [];
 
 
 if (UI.statsLater && addDays(UI.statsLater, 7) > t) return "";
-if (!seen.includes(t)) { if (seen.length >= 3) return ""; UI.statsSeen = [...seen, t]; uiSave(); }
+if (!seen.includes(t)) { if (seen.length >= 2) return ""; UI.statsSeen = [...seen, t]; uiSave(); }
 return `<div class="card flat stats-line" id="statscard"><span class="small">📊 Envoyer des statistiques <b>anonymes</b> pour améliorer l'app ?</span>
   <span class="row stats-btns"><button class="btn-primary small" id="statsoui">Oui</button><button class="btn-sec small" id="statsnon">Non</button><button class="btn-ghost small" id="statslater">Plus tard</button><button class="btn-ghost small" id="statsplus" aria-label="Le détail de ce qui est envoyé">?</button></span></div>`;
 };
@@ -1928,7 +1929,7 @@ return c.map((x, i) => [x, i]).sort((a, b) => b[0].ok - a[0].ok || a[1] - b[1]).
 
 
 function carnetJumelle(code, id, d, fallback) {
-let e = null; try { e = Engine.fromCode(code); } catch (err) { e = null; }
+let e = null; try { e = Engine.fromCode(code, state && state.profile); } catch (err) { e = null; }
 if (!e || e.id !== id) return fallback;
 const sig = (x) => String(x.q).replace(/\s+/g, " ") + "#" + JSON.stringify(x.spec && (x.spec.value !== undefined ? x.spec.value : x.spec));
 let eF = e; try { eF = Engine.finalize(state, id, { ...e }); } catch (err) {}
@@ -2447,10 +2448,10 @@ return notes.join(" ");
 
 const SET_KEYS = ["7", "8", "9", "-", "+", "/", "⌫", "4", "5", "6", "[", "]", ";", "∞", "1", "2", "3", "x", "<", ">", "∪",
 "0", ",", "≤", "≥", "≠", "=", "ℝ \\ {|}", "ℝ", "∅", "√", "⌨"];
-const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }" };
+const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>", "log(|)": "log", "10^(|)": "10<sup>x</sup>" };
 
 const KEY_SUB = { "/": "fraction", "⌨": "clavier", "^": "puissance" };
-const KEY_NAME = { "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
+const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log(|)": "logarithme de base 10", "10^(|)": "puissance de 10", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
 
 "-": "moins", "+": "plus", "(": "parenthèse ouvrante", ")": "parenthèse fermante", "[": "crochet ouvrant", "]": "crochet fermant", "<": "plus petit que", ">": "plus grand que",
 "≤": "plus petit ou égal", "≥": "plus grand ou égal", "≠": "différent de", "=": "égal", "π": "pi", "ℝ": "ensemble des réels", "ℝ \\ {|}": "réels privés de", ",": "virgule" };
@@ -2464,7 +2465,7 @@ const niceQ = (x) => { if (!isFinite(x) || Math.abs(x) < 1e-3) return false; for
 
 
 const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.radical && !spec.pi && isTerm(v))) return []; if (!spec.radical && !spec.pi && niceQ(v)) return [];  const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
-const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : []);  return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
+const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : [], spec.pctOk ? ["%"] : []);   return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
 .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 
 const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort(); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; return k; };
@@ -2478,13 +2479,13 @@ const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 
 const choixKeys = (n) => [...Array(n).keys()].map((i) => String(i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
 const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
-: isCalcSpec(spec) ? CALC_KEYS.map((k) => keyBtn(k)).join("")
-: spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => keyBtn(k)).join(""));
+: isCalcSpec(spec) ? (spec.lnKeys || spec.logKeys ? CALC_KEYS.slice(0, -1).map((k) => (spec.lnKeys && spec.logKeys && k === "π" ? "e^(|)" : k)).concat(spec.lnKeys && spec.logKeys ? ["ln(|)", "log(|)", "⌨"] : spec.logKeys ? ["log(|)", "10^(|)", "⌨"] : ["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", ""))   : spec.pctOk ? CALC_KEYS.slice(0, -1).concat(["%", "⌨"]).map((k) => keyBtn(k, true))  : CALC_KEYS.map((k) => keyBtn(k))).join("")
+: spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => (spec && spec.lnKeys ? { "π": "e^(|)", "y": "ln(|)" }[k] || k : spec && spec.logKeys ? { "π": "10^(|)", "y": "log(|)" }[k] || k : k)).map((k) => keyBtn(k)).join(""));
 
 
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
-const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
+const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 
 
 const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
@@ -2669,6 +2670,9 @@ const kp = document.getElementById("kp"), kind = kpKind(p.spec);
 if ((kp.dataset.kind || "") !== kpKey(p.spec)) {
 kp.classList.remove("k-set", "k-num", "k-list", "k-calc", "k-choix"); if (kind) kp.classList.add(kind);
 kp.dataset.kind = kpKey(p.spec); kp.innerHTML = keysFor(p.spec); bindKp(); }
+
+{ const pm = kp.previousElementSibling, mh = kpMode(p.spec), old = pm && pm.classList.contains("kp-mode") ? pm : null;
+if (old && !mh) old.remove(); else if (old) old.outerHTML = mh; else if (mh) kp.insertAdjacentHTML("beforebegin", mh); }
 placeKp(inp);
 };
 let tm; inp.oninput = () => { clearTimeout(tm); tm = setTimeout(() => previewOf(inp, pv, p.spec), 180); };
@@ -2689,7 +2693,7 @@ if (top < 8 || bot > vh - 4) { window.scrollBy(0, top < 8 || bot - top > vh - 16
 };
 app.querySelectorAll(".next-part").forEach((b) => (b.onclick = () => goNext(+b.dataset.i)));
 
-const placeKp = (inp) => { const kp = document.getElementById("kp"), part = inp.closest(".part"); if (!kp || !part || kp.previousElementSibling === part) return; part.after(kp); KP_GUARD.moved = performance.now(); kpWatch(); setTimeout(() => kp.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40); };
+const placeKp = (inp) => { const kp = document.getElementById("kp"), part = inp.closest(".part"); if (!kp || !part) return; const lab = kp.previousElementSibling && kp.previousElementSibling.classList.contains("kp-mode") ? kp.previousElementSibling : null;  if (part.nextElementSibling === (lab || kp)) return; if (lab) part.after(lab, kp); else part.after(kp); KP_GUARD.moved = performance.now(); kpWatch(); setTimeout(() => kp.scrollIntoView({ behavior: "smooth", block: "nearest" }), 40); };
 active = document.getElementById("p0");
 placeKp(active);
 if (window.matchMedia("(pointer: fine)").matches) setTimeout(() => { if (active && active.isConnected) active.focus({ preventScroll: true }); }, 30);
@@ -2712,8 +2716,8 @@ const d = "";
 const pSteps = frac < 1 && splitSol(q.sol);
 
 
-const pAns = (sp) => !sp ? "" : sp.kind === "value" && isFinite(sp.value) ? String(sp.round ? +(Math.round(+(sp.value / sp.round).toPrecision(12)) * sp.round).toPrecision(12) : +sp.value.toPrecision(10)) .replace(/(\.\d*?)0{6,}\d*$/, "$1").replace(".", ",") : sp.kind === "expr" && sp.expr ? sp.expr : "";
-const missed = q.parts.map((p, i) => [p, i]).filter(([, i]) => !ok[i]).map(([p, i]) => { const a = pAns(p.spec); return a ? `<li>${p.label.replace(/\s*\(.*?\)\s*$/, "")} : <b>${esc(a)}</b></li>` : ""; }).join("");
+const pAns = (sp) => AnsShow.html(sp);
+const missed = q.parts.map((p, i) => [p, i]).filter(([, i]) => !ok[i]).map(([p, i]) => { const a = pAns(p.spec); return a ? `<li>${p.label.replace(/\s*\([^()\\]*\)\s*$/, "") } <span aria-hidden="true">➜</span> <b>${a}</b></li>` : ""; }).join("");
 fb.innerHTML = `<div class="fb ${frac === 1 ? "ok" : "bad"} pop"><div class="spread"><b>${frac === 1 ? (tries === 1 ? "Problème résolu du premier coup !" : "Problème résolu.") : ok.filter(Boolean).length + " partie(s) juste(s) sur " + q.parts.length + "."}</b>${d}</div>${missed ? `<div class="small"><b>Les bonnes réponses</b><ul class="plain p-ans">${missed}</ul></div>` : ""}${pSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Ce problème était…", "Bon problème", "Problème à revoir")}`;
 qbarSet(frac === 1 || opt.noRedo ? "" : '<button class="btn-sec" id="redo">Refaire avec d\'autres valeurs</button>', '<button class="btn-primary" id="nx">Continuer</button>');
@@ -3628,6 +3632,13 @@ if (document.getElementById("backcomps")) document.getElementById("backcomps").o
 function screenRandom(back) {
 const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
 if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
+
+
+const sys = (state.profile && state.profile.system) || "CH";
+const cur = typeof CURIEUX !== "undefined" && typeof Curieux !== "undefined" ? CURIEUX.filter((c) => !c.sys || c.sys === sys) : [];
+const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, tir = Math.floor(Math.random() * (ids.length + cur.length + nh));
+if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back);
+if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back);
 let q = null;
 for (let k = 0; k < 20 && !q; k++) {
 const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);
@@ -3653,7 +3664,7 @@ return true;
 
 
 
-if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
+if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|v-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
 window.ensurePacks(null).catch(() => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); toast("Pas de connexion : cette page n'est pas encore sur cet appareil."); });
 return true;
 }
@@ -3663,11 +3674,19 @@ if (location.hash === "#confidentialite") { screenLegal(() => { history.replaceS
 
 const ml = /^#l-([a-z0-9]+)$/.exec(location.hash);
 if (ml && typeof LESSONS !== "undefined" && LESSONS[ml[1]]) { screenLesson(ml[1], () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); }, false, false); return true; }
+
+const mv = /^#v-([a-z]+)$/.exec(location.hash);
+if (mv && typeof VISU !== "undefined" && VISU.TITRES[mv[1]]) {
+const backV = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
+h(`${brand}<div class="eyebrow">👁 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
+VISU[mv[1]](document.getElementById("vz")); document.getElementById("vzback").onclick = backV;
+return true;
+}
 const m = /^#q-(.+)$/.exec(location.hash);
 if (!m) return false;
 const back0 = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
 if (/^cur-/.test(m[1]) && typeof Curieux !== "undefined") { const cq = Curieux.fromCode(m[1]); if (cq) { screenCurious(cq, back0); return true; } }
-let q = Engine.fromCode(m[1]);
+let q = Engine.fromCode(m[1], state && state.profile);
 
 if (q) { const n = NOTIONS.find((x) => x.id === q.id), y = (n && n.CH && n.CH[0]) || 12; q = Engine.finalize({ profile: { system: "CH", grade: y } }, q.id, q); }
 if (!q) { h(`${brand}<div class="card flat"><h3>Code inconnu</h3><p class="muted">« ${esc(m[1])} » ne correspond à aucune question.</p></div>`); return true; }
@@ -3723,6 +3742,17 @@ else if (!showCode() && !restoreFromHash()) { if (state && state.placed) screenH
 
 
 function showSplash() {
+
+
+
+const b = document.querySelector(".splash.boot");
+if (b) {
+b.classList.remove("boot"); document.documentElement.classList.remove("pre-splash");
+const by = () => { b.classList.add("out"); setTimeout(() => b.remove(), 500); };
+const dt = performance.now() - (+b.dataset.t0 || 0);
+b.onclick = by; setTimeout(by, Math.max(300, (matchMedia("(prefers-reduced-motion: reduce)").matches ? 1600 : 4500) - dt));
+return;
+}
 const d = document.createElement("div"); d.className = "splash"; d.setAttribute("aria-hidden", "true");
 
 
@@ -3749,4 +3779,5 @@ let splashDeja = false; try { splashDeja = localStorage.getItem("m2m-splash") ==
 if ((splashInstalle || (splashGrand && !splashDeja)) && typeof LOGO_NUGGET === "string" && location.hash.length <= 1) {
 if (!splashInstalle) { try { localStorage.setItem("m2m-splash", splashJour()); } catch (e) {} }
 showSplash();
-} else document.documentElement.classList.remove("pre-splash");
+} else { document.documentElement.classList.remove("pre-splash");
+const b = document.querySelector(".splash.boot"); if (b) b.remove(); }

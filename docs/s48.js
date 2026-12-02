@@ -1,442 +1,337 @@
 
 
 
+const REF_MATU = {
+niv: ["MA1+MA2", "MA2", "MA1"],
+th: ["Algèbre", "Fonctions", "Géométrie", "Analyse", "Géométrie vectorielle", "Probabilités et statistiques", "Nombres complexes", "Algèbre linéaire"],
+no: ["Polynômes", "Équations", "Généralités sur les fonctions", "Fonctions du 1er et du 2e degré", "Racine carrée et inverse", "Résolution de problèmes", "Angles", "Théorèmes fondamentaux", "Droites remarquables du triangle", "Trigonométrie dans le triangle rectangle", "Fractions rationnelles", "Inéquations", "Composition", "Bijection et réciproque", "Fonctions polynomiales", "Valeur absolue", "Fonctions homographiques", "Fonctions trigonométriques", "Exponentielle et logarithme", "Trigonométrie dans un triangle quelconque", "Géométrie cartésienne", "Limites, continuité", "Dérivée", "Étude de fonctions", "Vecteurs du plan et de l'espace", "Droites et plans", "Produit scalaire", "Produit vectoriel", "Analyse combinatoire", "Épreuve aléatoire", "Primitive", "Intégrale", "Logarithme et exponentielle", "Équations différentielles", "Suites et séries (prolongement)", "Corps des complexes", "Formes", "Transformations linéaires du plan", "Applications linéaires", "Espaces vectoriels", "Géométrie dans l'espace", "Statistique descriptive", "Probabilité conditionnelle", "Variable aléatoire"],
+c: [
+["1.AL.01a", 0, 0, 0, "Reconnaître un monôme et un polynôme (coefficient, degré) et réduire des termes semblables"],
+["1.AL.01b", 0, 0, 0, "Additionner et soustraire des polynômes (suppression de parenthèses)"],
+["1.AL.01c", 0, 0, 0, "Multiplier un monôme par un polynôme et deux polynômes entre eux (distributivité)"],
+["1.AL.01d", 0, 0, 0, "Développer, réduire et ordonner une expression combinant plusieurs opérations"],
+["1.AL.02a", 0, 0, 0, "Développer (a + b)², (a − b)² et (a + b)(a − b)"],
+["1.AL.02b", 0, 0, 0, "Reconnaître une identité remarquable dans une expression développée"],
+["1.AL.02c", 0, 0, 0, "Utiliser les identités remarquables dans un calcul (expressions à plusieurs lettres, calcul mental)"],
+["1.AL.03a", 0, 0, 0, "Factoriser par mise en évidence (facteur commun : nombre, monôme ou parenthèse)"],
+["1.AL.03b", 0, 0, 0, "Factoriser à l'aide des identités remarquables (différence de deux carrés, carré parfait)"],
+["1.AL.03c", 0, 0, 0, "Factoriser un trinôme x² + sx + p (somme et produit)"],
+["1.AL.03d", 0, 0, 0, "Factoriser par groupements"],
+["1.AL.03e", 0, 0, 0, "Factoriser complètement en combinant plusieurs procédés"],
+["1.AL.04a", 0, 0, 1, "Résoudre une équation du type ax + b = cx + d"],
+["1.AL.04b", 0, 0, 1, "Résoudre une équation du premier degré avec parenthèses ou coefficients fractionnaires"],
+["1.AL.04c", 0, 0, 1, "Reconnaître une équation impossible ou indéterminée"],
+["1.AL.04d", 0, 0, 1, "Transformer une formule (isoler une variable)"],
+["1.AL.04e", 0, 0, 1, "Mettre un problème en équation du premier degré, le résoudre et interpréter la solution"],
+["1.AL.05a", 0, 0, 1, "Résoudre les équations incomplètes x² = a et ax² + bx = 0"],
+["1.AL.05b", 0, 0, 1, "Résoudre une équation du second degré par factorisation (produit nul)"],
+["1.AL.05c", 0, 0, 1, "Résoudre une équation du second degré avec la formule (discriminant) et discuter le nombre de solutions"],
+["1.AL.05d", 0, 0, 1, "Factoriser un trinôme du second degré à l'aide de ses zéros"],
+["1.AL.05e", 0, 0, 1, "Mettre un problème en équation du second degré, le résoudre et écarter les solutions impossibles"],
+["1.AL.06a", 0, 0, 1, "Résoudre une équation de degré 3 ou plus par mise en évidence, puis produit nul"],
+["1.AL.06b", 0, 0, 1, "Résoudre une équation de degré supérieur par groupements ou identités remarquables"],
+["1.AL.06c", 0, 0, 1, "Résoudre une équation bicarrée par changement de variable"],
+["1.AL.07a", 0, 0, 1, "Résoudre un système de deux équations à deux inconnues par substitution"],
+["1.AL.07b", 0, 0, 1, "Résoudre un système de deux équations à deux inconnues par combinaison linéaire"],
+["1.AL.07c", 0, 0, 1, "Interpréter graphiquement un système 2 × 2 (solution unique, aucune solution, infinité de solutions)"],
+["1.AL.07d", 0, 0, 1, "Résoudre un système de trois équations à trois inconnues (élimination)"],
+["1.AL.07e", 0, 0, 1, "Mettre un problème en système d'équations et le résoudre"],
+["1.FO.01a", 0, 1, 2, "Déterminer le domaine de définition d'une fonction comportant un quotient"],
+["1.FO.01b", 0, 1, 2, "Déterminer le domaine de définition d'une fonction comportant une racine carrée"],
+["1.FO.01c", 0, 1, 2, "Déterminer le domaine de définition d'une fonction combinant quotient et racine, et l'écrire avec des intervalles"],
+["1.FO.02a", 0, 1, 2, "Connaître le vocabulaire et les notations des fonctions (ensemble de départ, d'arrivée, image, graphe)"],
+["1.FO.02b", 0, 1, 2, "Établir un tableau de valeurs et tracer le graphe d'une fonction point par point"],
+["1.FO.02c", 0, 1, 2, "Reconnaître si une courbe est le graphe d'une fonction"],
+["1.FO.03a", 0, 1, 2, "Calculer l'image d'un nombre par une fonction"],
+["1.FO.03b", 0, 1, 2, "Déterminer les préimages d'un nombre (résoudre f(x) = b)"],
+["1.FO.03c", 0, 1, 2, "Déterminer les zéros et l'ordonnée à l'origine d'une fonction"],
+["1.FO.04a", 0, 1, 2, "Lire sur un graphique l'image et les préimages d'un nombre"],
+["1.FO.04b", 0, 1, 2, "Lire sur un graphique les zéros et le signe d'une fonction"],
+["1.FO.04c", 0, 1, 2, "Lire sur un graphique les intervalles de croissance et de décroissance et les extrema (tableau de variations)"],
+["1.FO.04d", 0, 1, 2, "Résoudre graphiquement f(x) = k et f(x) < k"],
+["1.FO.05a", 0, 1, 3, "Reconnaître une fonction constante, linéaire ou affine et son sens de variation"],
+["1.FO.05b", 0, 1, 3, "Calculer et interpréter la pente et l'ordonnée à l'origine"],
+["1.FO.05c", 0, 1, 3, "Tracer la droite représentant une fonction du premier degré à partir de son expression"],
+["1.FO.05d", 0, 1, 3, "Calculer le zéro d'une fonction du premier degré et étudier son signe"],
+["1.FO.06a", 0, 1, 3, "Déterminer l'expression d'une fonction du premier degré à partir de son graphique (pente, ordonnée à l'origine)"],
+["1.FO.06b", 0, 1, 3, "Déterminer l'expression d'une fonction du premier degré à partir de deux points, ou d'un point et de la pente"],
+["1.FO.06c", 0, 1, 3, "Reconnaître des droites parallèles à leur pente"],
+["1.FO.07a", 0, 1, 3, "Déterminer l'ordonnée à l'origine et les zéros d'une fonction du deuxième degré"],
+["1.FO.07b", 0, 1, 3, "Déterminer le sommet et l'axe de symétrie d'une parabole"],
+["1.FO.07c", 0, 1, 3, "Passer d'une forme à l'autre (développée, factorisée, canonique)"],
+["1.FO.07d", 0, 1, 3, "Esquisser une parabole (orientation, éléments caractéristiques, tableau de variations)"],
+["1.FO.08a", 0, 1, 3, "Déterminer l'expression d'une fonction du deuxième degré à partir de ses zéros et d'un point"],
+["1.FO.08b", 0, 1, 3, "Déterminer l'expression d'une fonction du deuxième degré à partir de son sommet et d'un point"],
+["1.FO.08c", 0, 1, 3, "Déterminer l'expression d'une fonction du deuxième degré à partir de trois points (système)"],
+["1.FO.09a", 0, 1, 3, "Déterminer l'intersection de deux droites, algébriquement et graphiquement"],
+["1.FO.09b", 0, 1, 3, "Déterminer l'intersection d'une droite et d'une parabole (nombre de points selon le discriminant)"],
+["1.FO.09c", 0, 1, 3, "Déterminer l'intersection de deux paraboles"],
+["1.FO.09d", 0, 1, 3, "Comparer deux fonctions : résoudre f(x) ≤ g(x) à l'aide des graphes et des points d'intersection"],
+["1.FO.10a", 0, 1, 4, "Représenter la fonction racine carrée (domaine, tableau de valeurs, allure)"],
+["1.FO.10b", 0, 1, 4, "Représenter la fonction inverse (domaine, branches, asymptotes)"],
+["1.FO.10c", 0, 1, 4, "Calculer des images et des préimages par les fonctions racine carrée et inverse"],
+["1.FO.11a", 0, 1, 4, "Résoudre une équation du type √x = ax + b et vérifier les solutions"],
+["1.FO.11b", 0, 1, 4, "Résoudre une équation du type 1/x = ax + b (se ramener au second degré)"],
+["1.FO.11c", 0, 1, 4, "Interpréter graphiquement le nombre de solutions"],
+["1.FO.12a", 0, 1, 5, "Modéliser une situation par une fonction du premier degré (tarifs, comparaison d'offres)"],
+["1.FO.12b", 0, 1, 5, "Modéliser une situation par une fonction du deuxième degré (aire, trajectoire, recette)"],
+["1.FO.12c", 0, 1, 5, "Résoudre un problème d'optimisation à l'aide du sommet d'une parabole"],
+["1.FO.12d", 0, 1, 5, "Interpréter le résultat dans le contexte (domaine, unités, vraisemblance)"],
+["1.GE.01a", 0, 2, 6, "Utiliser les angles opposés par le sommet, correspondants et alternes-internes"],
+["1.GE.01b", 0, 2, 6, "Utiliser la somme des angles d'un triangle et d'un polygone"],
+["1.GE.01c", 0, 2, 6, "Utiliser le théorème de l'angle inscrit et de l'angle au centre"],
+["1.GE.01d", 0, 2, 6, "Utiliser le cercle de Thalès et la perpendicularité de la tangente et du rayon"],
+["1.GE.01e", 0, 2, 6, "Justifier un calcul d'angle par un raisonnement déductif"],
+["1.GE.02a", 0, 2, 7, "Énoncer le théorème de Pythagore et sa réciproque"],
+["1.GE.02b", 0, 2, 7, "Énoncer les théorèmes d'Euclide et de la hauteur"],
+["1.GE.02c", 0, 2, 7, "Maîtriser une démonstration du théorème de Pythagore"],
+["1.GE.02d", 0, 2, 7, "Maîtriser une démonstration des théorèmes d'Euclide et de la hauteur (triangles semblables)"],
+["1.GE.03a", 0, 2, 7, "Reconnaître des triangles semblables et déterminer le rapport de similitude"],
+["1.GE.03b", 0, 2, 7, "Calculer une longueur avec le théorème de Thalès"],
+["1.GE.03c", 0, 2, 7, "Utiliser les rapports d'aires et de volumes de figures semblables (k², k³)"],
+["1.GE.03d", 0, 2, 7, "Calculer une longueur avec le théorème de Pythagore et utiliser sa réciproque"],
+["1.GE.03e", 0, 2, 7, "Calculer une longueur avec les théorèmes d'Euclide et de la hauteur"],
+["1.GE.03f", 0, 2, 7, "Résoudre un problème combinant plusieurs théorèmes"],
+["1.GE.04a", 0, 2, 8, "Connaître les définitions de la médiatrice, de la bissectrice, de la médiane et de la hauteur, et les construire"],
+["1.GE.04b", 0, 2, 8, "Connaître les points de concours (centres des cercles circonscrit et inscrit, centre de gravité, orthocentre)"],
+["1.GE.04c", 0, 2, 8, "Utiliser les propriétés des droites remarquables (équidistance, centre de gravité aux deux tiers)"],
+["1.GE.04d", 0, 2, 8, "Utiliser les droites remarquables dans un problème ou une démonstration"],
+["1.GE.05a", 0, 2, 9, "Connaître les définitions du sinus, du cosinus et de la tangente d'un angle aigu"],
+["1.GE.05b", 0, 2, 9, "Calculer un côté d'un triangle rectangle avec un rapport trigonométrique"],
+["1.GE.05c", 0, 2, 9, "Calculer un angle d'un triangle rectangle (fonctions inverses de la calculatrice)"],
+["1.GE.05d", 0, 2, 9, "Résoudre complètement un triangle rectangle"],
+["1.GE.05e", 0, 2, 9, "Connaître les valeurs exactes des rapports trigonométriques de 30°, 45° et 60°"],
+["1.GE.06a", 0, 2, 9, "Résoudre un problème de hauteur ou de distance (angle d'élévation, angle de dépression)"],
+["1.GE.06b", 0, 2, 9, "Relier pente et angle d'inclinaison"],
+["1.GE.06c", 0, 2, 9, "Résoudre un problème dans une figure plane ou dans l'espace en y repérant des triangles rectangles"],
+["2.AL.01a", 0, 0, 0, "Effectuer la division euclidienne de deux polynômes (quotient et reste)"],
+["2.AL.01b", 0, 0, 0, "Diviser un polynôme par (x − a) avec le schéma de Horner"],
+["2.AL.01c", 0, 0, 0, "Utiliser le théorème du reste : P(a) = 0 si et seulement si (x − a) divise P"],
+["2.AL.01d", 0, 0, 0, "Factoriser un polynôme à l'aide d'une racine évidente"],
+["2.AL.01e", 0, 0, 0, "Factoriser complètement un polynôme de degré 3 ou 4"],
+["2.AL.02a", 0, 0, 10, "Déterminer les valeurs interdites d'une fraction rationnelle"],
+["2.AL.02b", 0, 0, 10, "Simplifier une fraction rationnelle"],
+["2.AL.02c", 0, 0, 10, "Multiplier et diviser des fractions rationnelles"],
+["2.AL.02d", 0, 0, 10, "Additionner et soustraire des fractions rationnelles (dénominateur commun)"],
+["2.AL.02e", 0, 0, 10, "Simplifier une expression à étages"],
+["2.AL.03a", 0, 0, 10, "Poser les conditions d'existence et résoudre une équation rationnelle simple (proportion)"],
+["2.AL.03b", 0, 0, 10, "Résoudre une équation rationnelle par réduction au même dénominateur et écarter les solutions interdites"],
+["2.AL.03c", 0, 0, 10, "Résoudre un problème menant à une équation rationnelle"],
+["2.AL.04a", 0, 0, 11, "Résoudre une inéquation du premier degré et écrire l'ensemble des solutions avec des intervalles"],
+["2.AL.04b", 0, 0, 11, "Étudier le signe d'un binôme et d'un trinôme"],
+["2.AL.04c", 0, 0, 11, "Résoudre une inéquation à l'aide du tableau des signes d'un produit"],
+["2.AL.04d", 0, 0, 11, "Résoudre une inéquation rationnelle (tableau des signes d'un quotient)"],
+["2.AL.04e", 0, 0, 11, "Résoudre graphiquement une inéquation"],
+["2.FO.01a", 0, 1, 12, "Calculer l'image d'un nombre par une composée"],
+["2.FO.01b", 0, 1, 12, "Déterminer l'expression et le domaine d'une composée"],
+["2.FO.01c", 0, 1, 12, "Décomposer une fonction en fonctions élémentaires"],
+["2.FO.02a", 0, 1, 13, "Reconnaître une fonction injective, surjective ou bijective (graphiquement et par calcul)"],
+["2.FO.02b", 0, 1, 13, "Restreindre le domaine et l'ensemble d'arrivée pour obtenir une bijection"],
+["2.FO.03a", 0, 1, 13, "Calculer l'expression de la réciproque d'une bijection"],
+["2.FO.03b", 0, 1, 13, "Représenter une fonction et sa réciproque dans le même repère (symétrie d'axe y = x)"],
+["2.FO.03c", 0, 1, 13, "Vérifier que deux fonctions sont réciproques l'une de l'autre par composition"],
+["2.FO.04a", 0, 1, 14, "Déterminer les zéros d'une fonction polynomiale par factorisation"],
+["2.FO.04b", 0, 1, 14, "Dresser le tableau des signes d'une fonction polynomiale"],
+["2.FO.04c", 0, 1, 14, "Esquisser le graphe (degré, coefficient dominant, multiplicité des zéros, ordonnée à l'origine)"],
+["2.FO.04d", 0, 1, 14, "Retrouver l'expression d'une fonction polynomiale à partir de son graphe (zéros et un point)"],
+["2.FO.05a", 0, 1, 15, "Connaître la définition de la valeur absolue et résoudre |ax + b| = c"],
+["2.FO.05b", 0, 1, 15, "Résoudre une inéquation du type |ax + b| < c ou |ax + b| > c"],
+["2.FO.05c", 0, 1, 15, "Écrire une fonction contenant des valeurs absolues sans valeur absolue (par morceaux) et la représenter"],
+["2.FO.06a", 0, 1, 16, "Déterminer le domaine, le zéro et l'ordonnée à l'origine d'une fonction homographique"],
+["2.FO.06b", 0, 1, 16, "Déterminer les asymptotes verticale et horizontale d'une fonction homographique"],
+["2.FO.06c", 0, 1, 16, "Représenter une fonction homographique (hyperbole)"],
+["2.FO.06d", 0, 1, 16, "Calculer la réciproque d'une fonction homographique"],
+["2.FO.07a", 0, 1, 17, "Connaître le radian, convertir degrés et radians, calculer une longueur d'arc"],
+["2.FO.07b", 0, 1, 17, "Définir sinus, cosinus et tangente à partir du cercle trigonométrique"],
+["2.FO.07c", 0, 1, 17, "Connaître les valeurs exactes pour les angles remarquables"],
+["2.FO.07d", 0, 1, 17, "Utiliser les propriétés des angles associés (−x, π − x, π + x, π/2 − x)"],
+["2.FO.07e", 0, 1, 17, "Utiliser les relations fondamentales (sin² x + cos² x = 1, tan x = sin x / cos x)"],
+["2.FO.08a", 0, 1, 17, "Résoudre sin x = c, cos x = c et tan x = c et donner toutes les solutions"],
+["2.FO.08b", 0, 1, 17, "Déterminer les solutions d'une équation trigonométrique dans un intervalle donné"],
+["2.FO.08c", 0, 1, 17, "Résoudre une équation du type sin(ax + b) = c"],
+["2.FO.09a", 0, 1, 17, "Représenter les fonctions sinus, cosinus et tangente (période, parité, zéros)"],
+["2.FO.09b", 0, 1, 17, "Déterminer l'amplitude, la période et le déphasage de a·sin(bx + c) + d et la représenter"],
+["2.FO.09c", 0, 1, 17, "Retrouver l'expression d'une fonction trigonométrique à partir de son graphe"],
+["2.FO.10a", 0, 1, 18, "Utiliser les propriétés des puissances à exposants entiers et rationnels"],
+["2.FO.10b", 0, 1, 18, "Connaître la fonction exponentielle de base a (graphe, croissance, asymptote)"],
+["2.FO.10c", 0, 1, 18, "Définir le logarithme comme réciproque de l'exponentielle et calculer des logarithmes simples"],
+["2.FO.10d", 0, 1, 18, "Démontrer et utiliser les propriétés du logarithme (produit, quotient, puissance)"],
+["2.FO.10e", 0, 1, 18, "Utiliser la formule de changement de base"],
+["2.FO.11a", 0, 1, 18, "Résoudre une équation exponentielle en se ramenant à la même base"],
+["2.FO.11b", 0, 1, 18, "Résoudre une équation exponentielle à l'aide du logarithme"],
+["2.FO.11c", 0, 1, 18, "Résoudre une équation logarithmique simple (conditions d'existence)"],
+["2.FO.12a", 0, 1, 5, "Modéliser une croissance ou une décroissance exponentielle (intérêts composés, population, demi-vie)"],
+["2.FO.12b", 0, 1, 5, "Modéliser un phénomène périodique par une fonction trigonométrique"],
+["2.FO.12c", 0, 1, 5, "Modéliser une situation par une fonction polynomiale ou rationnelle et interpréter le résultat"],
+["2.GE.01a", 0, 2, 19, "Énoncer les théorèmes du sinus et du cosinus"],
+["2.GE.01b", 0, 2, 19, "Maîtriser une démonstration du théorème du sinus"],
+["2.GE.01c", 0, 2, 19, "Maîtriser une démonstration du théorème du cosinus"],
+["2.GE.02a", 0, 2, 19, "Calculer un côté ou un angle avec le théorème du sinus (y compris le cas ambigu)"],
+["2.GE.02b", 0, 2, 19, "Calculer un côté ou un angle avec le théorème du cosinus"],
+["2.GE.02c", 0, 2, 19, "Résoudre complètement un triangle quelconque"],
+["2.GE.02d", 0, 2, 19, "Calculer l'aire d'un triangle avec le sinus (demi-produit de deux côtés par le sinus de l'angle compris)"],
+["2.GE.02e", 0, 2, 19, "Résoudre un problème (distance inaccessible, navigation, topographie)"],
+["2.GE.03a", 0, 2, 20, "Calculer la distance entre deux points et les coordonnées du milieu d'un segment"],
+["2.GE.03b", 0, 2, 20, "Établir l'équation d'une droite (formes explicite et cartésienne) à partir de deux points, ou d'un point et de la pente"],
+["2.GE.03c", 0, 2, 20, "Utiliser les conditions de parallélisme et de perpendicularité"],
+["2.GE.03d", 0, 2, 20, "Déterminer l'intersection de deux droites"],
+["2.GE.03e", 0, 2, 20, "Établir l'équation d'une médiatrice, d'une hauteur ou d'une médiane d'un triangle"],
+["2.GE.04a", 0, 2, 20, "Établir l'équation d'un cercle à partir de son centre et de son rayon"],
+["2.GE.04b", 0, 2, 20, "Retrouver le centre et le rayon d'un cercle à partir de son équation développée (compléter les carrés)"],
+["2.GE.04c", 0, 2, 20, "Établir l'équation d'un cercle à partir de conditions (diamètre, trois points) et situer un point par rapport au cercle"],
+["2.GE.05a", 0, 2, 20, "Déterminer les points d'intersection d'une droite et d'un cercle"],
+["2.GE.05b", 0, 2, 20, "Étudier la position relative d'une droite et d'un cercle (sécante, tangente, extérieure)"],
+["2.GE.05c", 0, 2, 20, "Établir l'équation de la tangente à un cercle en un de ses points"],
+["3.AN.01a", 0, 3, 21, "Déterminer une limite par lecture graphique ou par calcul direct"],
+["3.AN.01b", 0, 3, 21, "Lever une indétermination du type 0/0 (factorisation, expression conjuguée)"],
+["3.AN.01c", 0, 3, 21, "Calculer la limite à l'infini d'une fonction polynomiale ou rationnelle"],
+["3.AN.01d", 0, 3, 21, "Déterminer les asymptotes verticales et horizontales d'une fonction"],
+["3.AN.01e", 1, 3, 21, "Déterminer une asymptote oblique"],
+["3.AN.02a", 0, 3, 21, "Reconnaître graphiquement si une fonction est continue en un point"],
+["3.AN.02b", 0, 3, 21, "Étudier la continuité d'une fonction définie par morceaux (limites à gauche et à droite)"],
+["3.AN.03a", 0, 3, 22, "Calculer un taux de variation moyen et l'interpréter comme pente d'une sécante"],
+["3.AN.03b", 0, 3, 22, "Interpréter le nombre dérivé comme pente de la tangente"],
+["3.AN.03c", 0, 3, 22, "Établir l'équation de la tangente en un point"],
+["3.AN.03d", 0, 3, 22, "Utiliser l'approximation du premier ordre (approximation affine)"],
+["3.AN.04a", 0, 3, 22, "Calculer un nombre dérivé comme limite du taux d'accroissement"],
+["3.AN.04b", 0, 3, 22, "Établir à partir de la définition les dérivées de x^n, √x et 1/x"],
+["3.AN.04c", 0, 3, 22, "Connaître les dérivées des fonctions élémentaires (puissances, sinus, cosinus)"],
+["3.AN.05a", 0, 3, 22, "Dériver une somme et le produit d'une fonction par une constante"],
+["3.AN.05b", 0, 3, 22, "Dériver un produit"],
+["3.AN.05c", 0, 3, 22, "Dériver un quotient"],
+["3.AN.05d", 0, 3, 22, "Dériver une fonction composée"],
+["3.AN.05e", 1, 3, 22, "Démontrer les règles de dérivation et dériver une puissance de fonction"],
+["3.AN.06a", 0, 3, 23, "Savoir qu'une fonction dérivable est continue et que la réciproque est fausse (contre-exemple |x|)"],
+["3.AN.06b", 0, 3, 23, "Reconnaître les points où une fonction n'est pas dérivable (point anguleux, tangente verticale)"],
+["3.AN.07a", 0, 3, 23, "Dresser le tableau de variations d'une fonction à partir du signe de sa dérivée"],
+["3.AN.07b", 0, 3, 23, "Déterminer les extrema locaux d'une fonction"],
+["3.AN.07c", 0, 3, 23, "Étudier une fonction polynomiale (zéros, variations, graphe)"],
+["3.AN.07d", 0, 3, 23, "Étudier une fonction rationnelle (domaine, asymptotes, variations, graphe)"],
+["3.AN.08a", 1, 3, 23, "Étudier la concavité et la convexité avec le signe de la dérivée seconde"],
+["3.AN.08b", 1, 3, 23, "Déterminer les points d'inflexion"],
+["3.AN.09a", 0, 3, 23, "Énoncer et interpréter graphiquement les théorèmes de Rolle et des accroissements finis (Lagrange)"],
+["3.AN.09b", 0, 3, 23, "Connaître la démonstration du théorème de l'extremum (dérivée nulle en un extremum local)"],
+["3.AN.09c", 0, 3, 23, "Connaître la démonstration des théorèmes de Rolle et de Lagrange"],
+["3.AN.10a", 0, 3, 23, "Modéliser un problème d'optimisation par une fonction d'une variable"],
+["3.AN.10b", 0, 3, 23, "Déterminer l'extremum cherché et le justifier (variations, bords du domaine)"],
+["3.AN.10c", 0, 3, 23, "Résoudre un problème d'optimisation géométrique ou économique"],
+["3.GV.01a", 0, 4, 24, "Connaître la définition d'un vecteur (représentants, composantes) dans le plan et dans l'espace"],
+["3.GV.01b", 0, 4, 24, "Additionner, soustraire des vecteurs et les multiplier par un nombre (géométriquement et par composantes)"],
+["3.GV.01c", 0, 4, 24, "Calculer les composantes du vecteur AB, sa norme et les coordonnées d'un milieu"],
+["3.GV.01d", 0, 4, 24, "Utiliser la relation de Chasles et les combinaisons linéaires"],
+["3.GV.02a", 1, 4, 24, "Reconnaître des vecteurs colinéaires (critère, alignement de points, parallélisme)"],
+["3.GV.02b", 1, 4, 24, "Reconnaître des vecteurs coplanaires"],
+["3.GV.03a", 0, 4, 25, "Établir les équations paramétriques d'une droite (plan et espace)"],
+["3.GV.03b", 0, 4, 25, "Établir l'équation cartésienne d'une droite du plan"],
+["3.GV.03c", 0, 4, 25, "Établir les équations paramétriques et cartésienne d'un plan"],
+["3.GV.03d", 0, 4, 25, "Étudier les positions relatives et déterminer les intersections (droites, droite et plan, plans)"],
+["3.GV.03e", 0, 4, 25, "Déterminer les traces d'une droite ou d'un plan"],
+["3.GV.04a", 0, 4, 26, "Calculer un produit scalaire (composantes, forme géométrique) et utiliser ses propriétés"],
+["3.GV.04b", 0, 4, 26, "Utiliser le produit scalaire pour établir une orthogonalité"],
+["3.GV.04c", 0, 4, 26, "Calculer une longueur et un angle (entre vecteurs, entre droites)"],
+["3.GV.04d", 0, 4, 26, "Calculer une projection orthogonale et une distance (point-droite, point-plan)"],
+["3.GV.04e", 0, 4, 26, "Calculer l'aire d'un triangle ou d'un parallélogramme"],
+["3.GV.05a", 0, 4, 26, "Utiliser un vecteur normal pour établir l'équation d'une droite du plan ou d'un plan de l'espace"],
+["3.GV.05b", 0, 4, 26, "Établir l'équation d'une hauteur, d'une médiatrice ou d'un plan médiateur"],
+["3.GV.05c", 0, 4, 26, "Établir l'équation d'un cercle ou d'une sphère"],
+["3.GV.05d", 0, 4, 26, "Établir l'équation de la tangente à un cercle ou du plan tangent à une sphère"],
+["3.GV.06a", 1, 4, 27, "Calculer un produit vectoriel et utiliser ses propriétés"],
+["3.GV.06b", 1, 4, 27, "Utiliser le produit vectoriel pour une aire ou un vecteur normal"],
+["3.GV.06c", 1, 4, 27, "Calculer un volume avec le produit mixte"],
+["3.GV.06d", 1, 4, 27, "Calculer des distances dans l'espace (point-droite, droites gauches)"],
+["3.PS.01a", 0, 5, 28, "Dénombrer avec le principe multiplicatif et des arbres"],
+["3.PS.01b", 0, 5, 28, "Dénombrer des permutations (factorielle, permutations avec répétition)"],
+["3.PS.01c", 0, 5, 28, "Dénombrer des arrangements (avec et sans répétition)"],
+["3.PS.01d", 0, 5, 28, "Dénombrer des combinaisons, utiliser les coefficients binomiaux et le triangle de Pascal"],
+["3.PS.01e", 0, 5, 28, "Choisir le modèle de dénombrement adapté à un problème"],
+["3.PS.02a", 0, 5, 29, "Utiliser le vocabulaire des probabilités (issue, univers, événement, événement contraire, incompatibles)"],
+["3.PS.02b", 0, 5, 29, "Calculer une probabilité en situation d'équiprobabilité"],
+["3.PS.02c", 0, 5, 29, "Utiliser les axiomes et les théorèmes qui en découlent (événement contraire, réunion)"],
+["3.PS.02d", 0, 5, 29, "Calculer des probabilités pour des expériences successives (arbres, tableaux)"],
+["3.PS.02e", 1, 5, 29, "Démontrer les théorèmes qui découlent des axiomes"],
+["4.AN.01a", 0, 3, 30, "Connaître la définition d'une primitive et vérifier une primitive par dérivation"],
+["4.AN.01b", 0, 3, 30, "Connaître les primitives des fonctions élémentaires"],
+["4.AN.01c", 0, 3, 30, "Utiliser la linéarité et déterminer la primitive qui vérifie une condition initiale"],
+["4.AN.02a", 0, 3, 31, "Interpréter l'intégrale comme une aire algébrique (sommes de Riemann)"],
+["4.AN.02b", 0, 3, 31, "Utiliser les propriétés de l'intégrale (linéarité, relation de Chasles, positivité)"],
+["4.AN.02c", 0, 3, 31, "Calculer et interpréter la valeur moyenne d'une fonction (théorème de la moyenne)"],
+["4.AN.03a", 0, 3, 31, "Calculer une intégrale définie à l'aide d'une primitive (théorème fondamental)"],
+["4.AN.03b", 0, 3, 31, "Démontrer le théorème fondamental du calcul intégral"],
+["4.AN.04a", 1, 3, 31, "Intégrer par parties"],
+["4.AN.04b", 1, 3, 31, "Intégrer par substitution simple"],
+["4.AN.05a", 0, 3, 31, "Calculer l'aire entre une courbe et l'axe des abscisses (changements de signe)"],
+["4.AN.05b", 0, 3, 31, "Calculer l'aire entre deux courbes"],
+["4.AN.05c", 0, 3, 31, "Calculer le volume d'un corps de révolution"],
+["4.AN.06a", 0, 3, 32, "Connaître la définition intégrale du logarithme naturel et ses propriétés"],
+["4.AN.06b", 0, 3, 32, "Définir l'exponentielle comme réciproque du logarithme (nombre e, propriétés)"],
+["4.AN.06c", 0, 3, 32, "Dériver et intégrer des fonctions contenant ln et exp"],
+["4.AN.06d", 0, 3, 32, "Étudier une fonction contenant ln ou exp (limites, croissances comparées, graphe)"],
+["4.AN.07a", 0, 3, 32, "Établir et utiliser un modèle exponentiel N(t) = N(0)·e^(kt)"],
+["4.AN.07b", 0, 3, 32, "Calculer un temps de doublement ou une demi-vie"],
+["4.AN.07c", 0, 3, 32, "Interpréter d'autres modèles de croissance et de décroissance (croissance limitée, refroidissement)"],
+["4.AN.08a", 1, 3, 33, "Vérifier qu'une fonction est solution d'une équation différentielle"],
+["4.AN.08b", 1, 3, 33, "Résoudre une équation différentielle du 1er ordre à variables séparables (solution générale)"],
+["4.AN.08c", 1, 3, 33, "Déterminer la solution particulière qui vérifie une condition initiale"],
+["4.AN.09a", 1, 3, 33, "Mettre un problème en équation différentielle (croissance, refroidissement, mélange)"],
+["4.AN.09b", 1, 3, 33, "Résoudre le problème et interpréter la solution"],
+["4.AN.10a", 1, 3, 34, "Utiliser les suites arithmétiques (terme général, somme)"],
+["4.AN.10b", 1, 3, 34, "Utiliser les suites géométriques (terme général, somme)"],
+["4.AN.10c", 1, 3, 34, "Déterminer la limite d'une suite et la somme d'une série géométrique convergente"],
+["4.AN.10d", 1, 3, 34, "Résoudre un problème (intérêts, annuités)"],
+["4.AN.11a", 1, 3, 34, "Utiliser des critères de convergence d'une série"],
+["4.AN.11b", 1, 3, 34, "Déterminer le rayon de convergence d'une série entière"],
+["4.AN.11c", 1, 3, 34, "Établir le développement de Taylor ou de Mac-Laurin d'une fonction usuelle"],
+["4.NC.01a", 1, 6, 35, "Connaître la forme algébrique d'un nombre complexe (partie réelle, partie imaginaire, conjugué)"],
+["4.NC.01b", 1, 6, 35, "Additionner et multiplier des nombres complexes, calculer les puissances de i"],
+["4.NC.01c", 1, 6, 35, "Diviser des nombres complexes (inverse, conjugué)"],
+["4.NC.02a", 1, 6, 36, "Déterminer le module et un argument d'un nombre complexe et le représenter dans le plan"],
+["4.NC.02b", 1, 6, 36, "Passer de la forme algébrique à la forme trigonométrique et inversement"],
+["4.NC.02c", 1, 6, 36, "Utiliser la forme exponentielle"],
+["4.NC.02d", 1, 6, 36, "Multiplier, diviser et élever à une puissance sous forme trigonométrique (formule de Moivre)"],
+["4.NC.03a", 1, 6, 36, "Représenter un nombre complexe par son affixe et interpréter |z − a| comme une distance"],
+["4.NC.03b", 1, 6, 36, "Représenter les points tels que |z − a| = r ou |z − a| = |z − b|"],
+["4.NC.03c", 1, 6, 36, "Représenter les points dont l'argument satisfait une condition"],
+["4.NC.04a", 1, 6, 1, "Résoudre az² + bz + c = 0 dans les nombres complexes"],
+["4.NC.04b", 1, 6, 1, "Déterminer les racines n-ièmes d'un nombre complexe (z^n = a) et les représenter"],
+["4.NC.04c", 1, 6, 1, "Démontrer la formule de Moivre"],
+["4.GV.01a", 0, 7, 37, "Déterminer la matrice d'une transformation linéaire du plan (images des vecteurs de base)"],
+["4.GV.01b", 0, 7, 37, "Connaître les matrices des rotations, symétries, projections et homothéties"],
+["4.GV.01c", 0, 7, 37, "Composer des transformations (produit de matrices)"],
+["4.GV.01d", 0, 7, 37, "Déterminer l'image d'une figure et interpréter le déterminant (rapport d'aires)"],
+["4.GV.02a", 0, 7, 38, "Reconnaître une application linéaire et lui associer sa matrice"],
+["4.GV.02b", 0, 7, 38, "Additionner et multiplier des matrices"],
+["4.GV.02c", 0, 7, 38, "Calculer un déterminant et l'inverse d'une matrice"],
+["4.GV.02d", 0, 7, 38, "Déterminer le noyau et l'image d'une application linéaire"],
+["4.GV.02e", 0, 7, 38, "Résoudre un système linéaire avec les matrices"],
+["4.GV.02f", 1, 7, 38, "Démontrer les théorèmes sur les applications linéaires"],
+["4.GV.03a", 0, 7, 39, "Reconnaître un espace vectoriel et un sous-espace vectoriel"],
+["4.GV.03b", 0, 7, 39, "Reconnaître une combinaison linéaire et une famille libre ou liée"],
+["4.GV.03c", 0, 7, 39, "Reconnaître une famille génératrice, une base, et déterminer la dimension"],
+["4.GV.03d", 0, 7, 39, "Déterminer les composantes d'un vecteur dans une base"],
+["4.GV.04a", 0, 4, 40, "Représenter un solide en perspective et en connaître les propriétés"],
+["4.GV.04b", 0, 4, 40, "Déterminer une section plane d'un solide"],
+["4.GV.04c", 0, 4, 40, "Calculer des angles et des diagonales dans un solide"],
+["4.GV.04d", 0, 4, 40, "Calculer des aires et des volumes de solides"],
+["4.PS.01a", 0, 5, 41, "Organiser et représenter une série statistique (effectifs, fréquences, diagrammes, histogramme)"],
+["4.PS.01b", 0, 5, 41, "Calculer le mode, la médiane et la moyenne"],
+["4.PS.01c", 0, 5, 41, "Calculer des indicateurs de dispersion (étendue, quartiles, écart-type) et construire une boîte à moustaches"],
+["4.PS.01d", 0, 5, 41, "Interpréter et comparer des séries statistiques"],
+["4.PS.02a", 0, 5, 42, "Calculer une probabilité conditionnelle (arbre, tableau)"],
+["4.PS.02b", 0, 5, 42, "Utiliser la formule des probabilités totales"],
+["4.PS.02c", 0, 5, 42, "Reconnaître deux événements indépendants"],
+["4.PS.02d", 0, 5, 42, "Utiliser le théorème de Bayes"],
+["4.PS.02e", 1, 5, 42, "Démontrer le théorème de Bayes"],
+["4.PS.03a", 0, 5, 43, "Définir une variable aléatoire discrète et établir sa loi de probabilité"],
+["4.PS.03b", 0, 5, 43, "Calculer l'espérance, la variance et l'écart-type d'une variable aléatoire"],
+["4.PS.03c", 0, 5, 43, "Reconnaître un schéma de Bernoulli et calculer des probabilités avec la loi binomiale"],
+["4.PS.03d", 0, 5, 43, "Utiliser l'espérance et la variance de la loi binomiale"],
+["4.PS.03e", 1, 5, 43, "Utiliser une variable aléatoire continue (densité de probabilité)"],
+["4.PS.04a", 0, 5, 43, "Connaître la loi normale (courbe de Gauss, moyenne, écart-type)"],
+["4.PS.04b", 0, 5, 43, "Centrer et réduire une variable et calculer une probabilité avec la table ou la calculatrice"],
+["4.PS.04c", 0, 5, 43, "Utiliser les intervalles usuels (68 %, 95 %, 99,7 %)"],
+["4.PS.04d", 1, 5, 43, "Approcher une loi binomiale par une loi normale"]
+],
 
-
-
-
-
-
-
-const PZ = {
-url() { return location.origin + location.pathname; },
-qr(u) { try { return typeof QR !== "undefined" ? QR.svg(u) : ""; } catch (e) { return ""; } },
-grade: null,
-on: false,
-
-fr() { return !!(typeof state !== "undefined" && state && state.profile && state.profile.system === "FR"); },
+q: {"1.AL.01a":["reduire","monomes"],"1.AL.01b":["polyop","parenth"],"1.AL.01c":["distrib","polyop@1"],"1.AL.01d":["polyop"],"1.AL.02a":["idrem","polyop@2"],"1.AL.02b":["idrem"],"1.AL.02c":["polyop"],"1.AL.03a":["factor@1"],"1.AL.03b":["factor@23","factor2"],"1.AL.03c":["factor@3"],"1.AL.03d":["factor2@3"],"1.AL.03e":["factor2"],"1.AL.04a":["eq1"],"1.AL.04b":["eqfrac"],"1.AL.04c":["eqspec"],"1.AL.04d":["formule"],"1.AL.04e":["probeq"],"1.AL.05a":["eq2fact"],"1.AL.05b":["eq2"],"1.AL.05c":["eq2disc"],"1.AL.05d":["trinfact"],"1.AL.05e":["probeq2"],"1.AL.06a":["eq3"],"1.AL.06b":["eq3"],"1.AL.06c":["bicarre"],"1.AL.07a":["sys2"],"1.AL.07b":["sys2"],"1.AL.07c":["sysgraph"],"1.AL.07d":["sys3"],"1.AL.07e":["sysprob"],"1.FO.01a":["domaine"],"1.FO.01b":["domaine"],"1.FO.01c":["domaine"],"1.FO.02b":["tabval"],"1.FO.02c":["graphefct"],"1.FO.03a":["fimg@12"],"1.FO.03b":["fimg@3"],"1.FO.03c":["fimg@123"],"1.FO.04a":["fimg@12"],"1.FO.04b":["lectgraph"],"1.FO.04c":["lectgraph"],"1.FO.04d":["lectgraph"],"1.FO.05a":["affine"],"1.FO.05b":["affine@2"],"1.FO.05c":["affine"],"1.FO.05d":["affzero"],"1.FO.06a":["affine"],"1.FO.06b":["affine"],"1.FO.06c":["droites"],"1.FO.07a":["f2@1"],"1.FO.07b":["f2@23"],"1.FO.07c":["f2formes"],"1.FO.08a":["f2expr@1"],"1.FO.08b":["f2expr@2"],"1.FO.08c":["f2trois"],"1.FO.09a":["inter@1"],"1.FO.09b":["inter@123"],"1.FO.09c":["interpar"],"1.FO.09d":["ineq2@3"],"1.FO.10c":["racinv@1"],"1.FO.11a":["racinv@2"],"1.FO.11b":["racinv@3"],"1.FO.11c":["interpar"],"1.FO.12a":["modaff"],"1.FO.12b":["optim"],"1.FO.12c":["optim"],"1.FO.12d":["modaff"],"1.GE.01a":["angles@123"],"1.GE.01b":["angtri"],"1.GE.01c":["angles@23"],"1.GE.01d":["cercthales"],"1.GE.03a":["simil@1"],"1.GE.03b":["thales"],"1.GE.03c":["simil@23"],"1.GE.03d":["pyth","pythfig","pythrec"],"1.GE.03e":["euclide"],"1.GE.03f":["geocomb"],"1.GE.04b":["droitesrem"],"1.GE.04c":["droitesrem"],"1.GE.04d":["droitesrem"],"1.GE.05a":["trigo"],"1.GE.05b":["trigo@1"],"1.GE.05c":["trigo@2"],"1.GE.05d":["trigo"],"1.GE.05e":["trigexact"],"1.GE.06a":["trigo@3"],"1.GE.06b":["trigexact"],"1.GE.06c":["geocomb"],"2.AL.01a":["polydiv"],"2.AL.01b":["polydiv@2"],"2.AL.01c":["polydiv@13"],"2.AL.01d":["polyfact@12"],"2.AL.01e":["polyfact@3"],"2.AL.02a":["valint"],"2.AL.02b":["fracrat@13"],"2.AL.02c":["fracrat@3"],"2.AL.02d":["fracrat@2"],"2.AL.02e":["fracetage"],"2.AL.03a":["eqrat@12"],"2.AL.03b":["eqrat@3"],"2.AL.03c":["probrat"],"2.AL.04a":["ineq","sysineq"],"2.AL.04b":["ineq2@12","ineqpoly"],"2.AL.04c":["ineq","ineqpoly"],"2.AL.04d":["ineq","ineqfrac"],"2.AL.04e":["ineqgraph"],"2.FO.01a":["compo"],"2.FO.01b":["compo"],"2.FO.01c":["decomp"],"2.FO.02a":["bijection"],"2.FO.02b":["bijection"],"2.FO.03a":["recip@13"],"2.FO.03c":["recip@2"],"2.FO.04a":["polyfact"],"2.FO.04b":["ineq","ineqpoly"],"2.FO.04d":["polyexpr"],"2.FO.05a":["absval"],"2.FO.05b":["absval"],"2.FO.05c":["morceaux"],"2.FO.06a":["homog"],"2.FO.06b":["homog@12"],"2.FO.06d":["homogrec"],"2.FO.07a":["trigcercle@1"],"2.FO.07b":["trigcercle@3"],"2.FO.07c":["trigcercle@2"],"2.FO.07d":["trigassoc"],"2.FO.07e":["trigassoc","trigrel"],"2.FO.08a":["trigeq"],"2.FO.08b":["trigeq"],"2.FO.08c":["trigeq2"],"2.FO.09b":["trigfn"],"2.FO.09c":["trigeq2"],"2.FO.10a":["expo","expfrac"],"2.FO.10b":["expo"],"2.FO.10c":["log@1"],"2.FO.10d":["log@3"],"2.FO.10e":["logbase"],"2.FO.11a":["expo@12"],"2.FO.11b":["log@2"],"2.FO.11c":["log"],"2.FO.12a":["modexp"],"2.FO.12b":["trigeq2"],"2.FO.12c":["polyexpr"],"2.GE.02a":["sinlaw@1"],"2.GE.02b":["sinlaw@23"],"2.GE.02c":["sinlaw@3"],"2.GE.02d":["triaire"],"2.GE.02e":["triaire"],"2.GE.03a":["cart"],"2.GE.03b":["droites@1"],"2.GE.03c":["droites@2"],"2.GE.03d":["droitesinter"],"2.GE.03e":["droitesinter"],"2.GE.04a":["cercle"],"2.GE.04b":["cercle@12"],"2.GE.04c":["cercletan"],"2.GE.05a":["cercle@3"],"2.GE.05b":["cercletan"],"2.GE.05c":["cercletan"],"3.AN.01a":["limites"],"3.AN.01b":["limites"],"3.AN.01c":["limitinf"],"3.AN.01d":["asymptotes"],"3.AN.01e":["asymptotes"],"3.AN.02a":["continuite"],"3.AN.02b":["continuite"],"3.AN.03a":["tauxvar"],"3.AN.03b":["nbderive"],"3.AN.03c":["tangente"],"3.AN.03d":["tangente"],"3.AN.04a":["nbderive"],"3.AN.04b":["derivref"],"3.AN.04c":["derivref"],"3.AN.05a":["derivregles"],"3.AN.05b":["derivprodquot"],"3.AN.05c":["derivprodquot"],"3.AN.05d":["derivcomp"],"3.AN.05e":["derivcomp"],"3.AN.06a":["derivth"],"3.AN.06b":["derivth"],"3.AN.07a":["variations"],"3.AN.07b":["variations"],"3.AN.07c":["etudefct"],"3.AN.07d":["etudefct"],"3.AN.08a":["derivseconde"],"3.AN.08b":["derivseconde"],"3.AN.09a":["derivth"],"3.AN.10a":["optimderiv"],"3.AN.10b":["optimderiv"],"3.AN.10c":["optimderiv"],"3.GV.01a":["vect3d"],"3.GV.01b":["vect3d"],"3.GV.01c":["vect3d"],"3.GV.01d":["vect3d"],"3.GV.02a":["colin"],"3.GV.02b":["colin"],"3.GV.03a":["droite3d"],"3.GV.03b":["droite3d"],"3.GV.03c":["plans"],"3.GV.03d":["posrel"],"3.GV.03e":["plans"],"3.GV.04a":["pscal3d"],"3.GV.04b":["pscal3d"],"3.GV.04c":["pscal3d"],"3.GV.04d":["distances"],"3.GV.04e":["distances"],"3.GV.05a":["sphere"],"3.GV.05b":["sphere"],"3.GV.05c":["sphere"],"3.GV.05d":["sphere"],"3.GV.06a":["pvect"],"3.GV.06b":["pvect"],"3.GV.06c":["pvect"],"3.GV.06d":["pvect"],"3.PS.01a":["combi"],"3.PS.01b":["combi"],"3.PS.01c":["combi"],"3.PS.01d":["combi"],"3.PS.01e":["combi"],"3.PS.02a":["probaxiomes"],"3.PS.02b":["probaxiomes"],"3.PS.02c":["probaxiomes"],"3.PS.02d":["probarbre"],"4.AN.01a":["primitives"],"4.AN.01b":["primitives"],"4.AN.01c":["primitives"],"4.AN.02a":["integrale"],"4.AN.02b":["integrale"],"4.AN.02c":["integrale"],"4.AN.03a":["integrale"],"4.AN.04a":["intparties"],"4.AN.04b":["intsubst"],"4.AN.05a":["aireint"],"4.AN.05b":["aireint"],"4.AN.05c":["volrev"],"4.AN.06a":["lnexp"],"4.AN.06b":["lnexp"],"4.AN.06c":["lnexp"],"4.AN.06d":["lnexp","etudelnexp"],"4.AN.07a":["croissance"],"4.AN.07b":["croissance"],"4.AN.07c":["croissance"],"4.AN.08a":["eqdiff"],"4.AN.08b":["eqdiff"],"4.AN.08c":["eqdiff"],"4.AN.09a":["eqdiff"],"4.AN.09b":["eqdiff"],"4.AN.10a":["suitegeom"],"4.AN.10b":["suitegeom"],"4.AN.10c":["suitegeom"],"4.AN.10d":["serie"],"4.AN.11a":["serie"],"4.AN.11b":["serie"],"4.AN.11c":["serie"],"4.NC.01a":["cplxalg"],"4.NC.01b":["cplxalg"],"4.NC.01c":["cplxalg"],"4.NC.02a":["cplxtrig"],"4.NC.02b":["cplxtrig"],"4.NC.02c":["cplxtrig"],"4.NC.02d":["cplxtrig"],"4.NC.03a":["cplxeq"],"4.NC.03b":["cplxeq"],"4.NC.03c":["cplxeq"],"4.NC.04a":["cplxeq"],"4.NC.04b":["cplxeq"],"4.NC.04c":["cplxeq"],"4.GV.01a":["translin"],"4.GV.01b":["translin"],"4.GV.01c":["translin"],"4.GV.01d":["translin"],"4.GV.02a":["appllin"],"4.GV.02b":["matrices"],"4.GV.02c":["matrices"],"4.GV.02d":["appllin"],"4.GV.02e":["matrices","syslin"],"4.GV.03a":["bases"],"4.GV.03b":["bases"],"4.GV.03c":["bases"],"4.GV.03d":["bases"],"4.GV.04a":["geoesp"],"4.GV.04b":["geoesp"],"4.GV.04c":["geoesp"],"4.GV.04d":["geoesp"],"4.PS.01a":["statdesc"],"4.PS.01b":["statdesc"],"4.PS.01c":["statdesc"],"4.PS.01d":["statdesc"],"4.PS.02a":["condbayes"],"4.PS.02b":["condbayes"],"4.PS.02c":["condbayes"],"4.PS.02d":["bayes"],"4.PS.03a":["varalea"],"4.PS.03b":["varalea"],"4.PS.03c":["binomiale"],"4.PS.03d":["binomiale"],"4.PS.03e":["densite"],"4.PS.04a":["normale"],"4.PS.04b":["normale"],"4.PS.04c":["normale"],"4.PS.04d":["approxnorm"]},
 };
-
-function presentRoute() {
-if (location.hash === "#decouvrir") { screenDecouvrir(); return true; }
-if (location.hash === "#parents") { screenParents(); return true; }
-if (location.hash === "#enseignants") { screenEnseignants(); return true; }
-return false;
-}
-
-const pzExit = () => { pzStop(); history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
-
-function pzStop() { PZ.on = false; document.body.classList.remove("pz-on"); }
-window.addEventListener("hashchange", () => { if (!/^#(decouvrir|parents|enseignants)$/.test(location.hash)) pzStop(); });
-
-
-function pzBind(root) {
-const secs = () => Array.from(root.querySelectorAll(".pz-s"));
-const cur = () => { const y = window.scrollY + window.innerHeight * 0.35; let k = 0; secs().forEach((s, i) => { if (s.offsetTop <= y) k = i; }); return k; };
-const goto = (k) => { const S = secs(); k = Math.max(0, Math.min(S.length - 1, k)); S[k].scrollIntoView({ behavior: "smooth", block: "start" }); };
-root.querySelectorAll(".pz-play").forEach((b) => (b.onclick = () => {
-PZ.on = !PZ.on; document.body.classList.toggle("pz-on", PZ.on);
-root.querySelectorAll(".pz-play").forEach((x) => (x.textContent = PZ.on ? "■ Quitter la présentation" : "▶ Présenter"));
-if (PZ.on) { goto(0); if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); }
-else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-}));
-root.querySelectorAll(".pz-next").forEach((b) => (b.onclick = () => goto(cur() + 1)));
-document.onkeydown = (e) => {
-if (!PZ.on || !/^#(decouvrir|parents|enseignants)$/.test(location.hash)) return;
-if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); goto(cur() + 1); }
-else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); goto(cur() - 1); }
-else if (e.key === "Escape") { PZ.on = false; document.body.classList.remove("pz-on"); root.querySelectorAll(".pz-play").forEach((x) => (x.textContent = "▶ Présenter")); }
-};
-root.querySelectorAll(".pz-exit").forEach((b) => (b.onclick = pzExit));
-root.querySelectorAll(".pz-anim").forEach((el) => el.classList.add("pz-wait"));
-if ("IntersectionObserver" in window) {
-const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.remove("pz-wait"); io.unobserve(en.target); } }), { threshold: 0.25 });
-root.querySelectorAll(".pz-anim").forEach((el) => io.observe(el));
-} else root.querySelectorAll(".pz-anim").forEach((el) => el.classList.remove("pz-wait"));
-}
-
-
-const pzGrades = (id) => `<div class="seg pz-grades" id="${id}">${(PZ.fr() ? [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"], [11, "1re"], [12, "Tle"]] : [[9, "9e"], [10, "10e"], [11, "11e"], [12, "Sec. II<small class=\"seg-sub\">Collège, MP</small>"]]).map(([g, l]) => `<button type="button" aria-pressed="${g === PZ.grade}" data-v="${g}">${l}</button>`).join("")}</div>`;
-
-function pzQuestion() {
-if (PZ.fr()) return pzQuestionFR();
-const keep = demoGrade; demoGrade = PZ.grade || null;
-let q; try { q = demoQuestion(); } finally { demoGrade = keep; }
-return q;
-}
-
-
-function pzTry(box) {
-const q = pzQuestion(), n = NOTIONS.find((x) => x.id === q.id), fine = window.matchMedia("(pointer: fine)").matches;
-const spec = q.spec.kind === "value" && !q.spec.sci && (Math.abs(q.spec.value) >= 1e-3 || q.spec.value === 0) && Math.abs(q.spec.value) < 1e7 ? { ...q.spec, final: true } : q.spec;
-box.innerHTML = `<div class="card tilt pz-q"><div class="qmeta"><span class="chip">${n ? esc(n.label) : "Question"}</span><button type="button" class="btn-ghost small" id="pzother">Une autre ↻</button></div>
-    <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
-    <div class="answer"><input class="ans" id="pzans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
-    <div class="preview" id="pzprev"></div>${keypadHtml(spec)}<div class="actions"><button class="btn-primary" id="pzok">Vérifier</button></div></div>
-    <div id="pzfb"></div></div>`;
-typeset(box);
-const inp = document.getElementById("pzans"), prev = document.getElementById("pzprev"), fb = document.getElementById("pzfb");
-const show = () => previewOf(inp, prev, q.spec);
-inp.oninput = show; bindKeypad(() => inp, show);
-const close = () => { inp.disabled = true; const kp = box.querySelector("#kp"); if (kp) kp.remove(); const ok = document.getElementById("pzok"); if (ok) ok.remove(); prev.remove(); };
-const go = () => {
-const v = inp.value.trim(); if (!v) return;
-const r = checkAnswer(q.spec, v);
-if (r.status === "correct") { close(); fb.innerHTML = `<div class="fb ok pop">✓ Juste ! Demain, une question un peu plus loin.</div><details class="par-fold"><summary>Voir la correction</summary><div class="sol">${q.sol}</div></details>`; typeset(fb); return; }
-if (r.status === "invalid" || r.status === "form") { fb.innerHTML = `<div class="fb hint pop">${escT(r.message || "Écris un nombre.")}</div>`; typeset(fb); return; }
-const d = diagnose(q, v);
-fb.innerHTML = `<div class="fb hint pop">${d ? escT(d) : r.status === "close" ? escT(r.message || "Presque !") : "Pas tout à fait."}</div>
-      <div class="actions"><button class="btn-primary" id="pzg">On le fait ensemble</button><button class="btn-ghost" id="pzs">Voir la solution</button></div><div id="pzgb"></div>`;
-typeset(fb);
-document.getElementById("pzs").onclick = () => { close(); fb.innerHTML = `<div class="sol">${q.sol}</div>`; typeset(fb); };
-document.getElementById("pzg").onclick = () => { close(); fb.querySelector(".actions").remove(); runGuide(q, document.getElementById("pzgb"), () => {}); };
-};
-document.getElementById("pzok").onclick = go;
-inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
-document.getElementById("pzother").onclick = () => pzTry(box);
-}
-
-
-function pzQuestionFR() {
-const g = PZ.grade || state.profile.grade, st = Engine.newState({ system: "FR", grade: g, track: "college", minutes: 5 });
-Engine.autoInit(st);
-const pool = Object.keys(st.notions).filter((id) => ["vu", "encours"].includes(st.notions[id].status) && GEN[id]);
-for (let k = 0; k < 40 && pool.length; k++) {
-const id = pool[Math.floor(Math.random() * pool.length)];
-let q; try { q = Engine.build(id, 1, 1 + Math.floor(Math.random() * 46655)); } catch (e) { continue; }
-if (q && q.spec && q.spec.kind === "value" && !q.parts && q.guide && q.guide.length) return Engine.finalize(st, id, q);
-}
-return Engine.finalize(st, "prio", Engine.build("prio", 1, 7));
-}
-
-const pzInstall = (who) => {
-const u = PZ.url(), qr = PZ.qr(u);
-return `<div class="pz-install">${qr ? `<div class="pz-qr" aria-label="QR code de l'application">${qr}</div>` : ""}
-    <div class="stack"><p class="pz-url"><b>${esc(u.replace(/^https?:\/\//, ""))}</b></p>
-    <ol class="small pz-steps"><li>Ouvrir le lien ${who === "parent" ? "sur le téléphone de votre enfant" : who === "prof" ? "sur votre téléphone" : "sur ton téléphone"} (ou scanner le QR code).</li>
-    <li><b>Android</b> : menu ⋮ → « Ajouter à l'écran d'accueil ». <b>iPhone</b> : bouton Partager → « Sur l'écran d'accueil ».</li>
-    <li>${who === "parent" ? "Choisir ensemble sa classe et le chapitre en cours : c'est prêt." : who === "prof" ? "Choisir une classe : vous voyez exactement ce que voient vos élèves." : "Choisis ta classe et le chapitre en cours : c'est parti."}</li></ol></div></div>`;
-};
-
-function screenDecouvrir() {
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">${PZ.fr() ? "Pour les élèves · de la 6e à la terminale" : "Pour les élèves · 9e à 4e, Collège et MP"}</div>
-    <h1 class="pz-big">${APP_TAGLINE_HTML}</h1>
-    <p class="muted"><b>Environ 5 minutes par jour, juste à ton niveau.</b> Une question choisie pour toi, une correction tout de suite, et l'app t'aide étape par étape quand tu bloques.</p>
-    <div class="pz-chips pz-anim"><span>📱 sur ton téléphone</span><span>🙈 sans compte, sans nom</span><span>🆓 gratuit, sans pub</span><span>📚 ${PZ.fr() ? "programmes officiels" : "plan d'études genevois"}</span></div>
-    <button type="button" class="btn-primary pz-next">Essayer tout de suite ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🎯 À toi</div><h2>Une vraie question, maintenant</h2>
-    <p class="small muted">Choisis ta classe. Réponds, ou demande « On le fait ensemble ».</p>
-    ${pzGrades("pzg1")}
-    <div id="pztry"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">⚙️ Comment ça marche</div><h2>L'app s'adapte à toi</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon trésor.</p></div>
-      <div class="card flat"><b>🪜 Pas à pas</b><p class="small">Une erreur ? L'app repère le piège (« tu as pris l'angle extérieur ? ») et te guide, une étape à la fois.</p></div>
-      <div class="card flat"><b>✨ À polir</b><p class="small">Chaque question ratée devient une pépite brute qui attend sa revanche : réussis-la du premier coup, elle est polie (deux fois de suite si tu es à l'aise).</p></div>
-      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et les notions : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔥 Et pour aller plus loin</div><h2>Pas seulement des exercices</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>⛏️ La mine</b><p class="small">Le grand problème de la semaine : un vrai défi en plusieurs étapes, avec des indices si tu bloques.</p></div>
-      <div class="card flat"><b>🔍 Trésors cachés</b><p class="small">Parie d'abord, calcule ensuite : les maths cachées dans la vie de tous les jours.</p></div>
-      <div class="card flat"><b>📜 Chercheurs d'or</b><p class="small">L'histoire des maths : Zénon, Kepler, Marie Curie, John Snow… et un défi expert pour les plus motivés.</p></div>
-      <div class="card flat"><b>🔥 Ton filon</b><p class="small">Un jour, deux jours, dix jours d'affilée : une courte séance suffit pour rester sur un bon filon.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Ta vie privée</div><h2>Ta progression reste chez toi</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Pas de compte, pas de nom, pas d'adresse mail.</li><li>✅ Tout est enregistré sur ton téléphone ; un code de sauvegarde pour changer d'appareil.</li>
-    <li>✅ Des statistiques anonymes seulement si tu es d'accord.</li><li>✅ Tes parents ne voient ta semaine que si <b>toi</b> tu leur envoies (et tu vois exactement ce qu'ils verront).</li></ul>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Installe-la</div><h2>30 secondes, et c'est parti</h2>
-    ${pzInstall("eleve")}
-    <button type="button" class="btn-primary btn-big pz-exit">Commencer</button>
-  </section>
-  </div>`);
-const root = document.getElementById("pz"), box = document.getElementById("pztry");
-pzBind(root);
-root.querySelectorAll("#pzg1 button").forEach((b) => (b.onclick = () => { PZ.grade = +b.dataset.v; root.querySelectorAll("#pzg1 button").forEach((x) => x.setAttribute("aria-pressed", x === b)); pzTry(box); }));
-pzTry(box);
-}
-
-
-function pzSolve(box) {
-const q = pzQuestion(), n = NOTIONS.find((x) => x.id === q.id), G = (q.guide || []).filter((g) => g && g.ask);
-const trap = q.traps && q.traps[0] && q.traps[0].m ? q.traps[0].m : "";
-box.innerHTML = `<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n ? esc(n.label) : "Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
-    <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
-    ${Parents.ask(q, null, "votre enfant")}
-    ${G.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si votre enfant bloque.</span><div id="pzhints" class="stack"></div><button type="button" class="btn-sec small" id="pzhint">Dévoiler l'indice 1 / ${G.length}</button></div>` : ""}
-    ${trap ? `<div class="par-diag"><b>🔎 Un piège fréquent</b><div class="small">${escT(trap)}</div></div>` : ""}
-    <details class="par-fold par-sol"><summary>🔑 La solution complète (pour vous)</summary><div class="sol">${q.sol}</div></details></div>`;
-typeset(box);
-let k = 0;
-const bt = document.getElementById("pzhint");
-if (bt) bt.onclick = () => {
-const g = G[k++], d = document.createElement("div");
-d.className = "pz-hint pop small";
-d.innerHTML = `<div>${g.ask}</div>${g.sol ? `<details class="par-fold"><summary class="small">Réponse de cette étape</summary><div class="small">${g.sol}</div></details>` : ""}`;
-document.getElementById("pzhints").appendChild(d); typeset(d);
-if (k >= G.length) bt.remove(); else bt.textContent = `Dévoiler l'indice ${k + 1} / ${G.length}`;
-};
-document.getElementById("pzother2").onclick = () => pzSolve(box);
-}
-
-function screenParents() {
-const JR = ["L", "M", "M", "J", "V", "S", "D"], ON = [1, 1, 0, 1, 0, 1, 0];
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">👪 Je suis parent</div>
-    <h1 class="pz-big">Accompagner son enfant en maths,<br><span class="mark">2 minutes</span> par semaine.</h1>
-    <p class="muted">Votre enfant s'entraîne environ 5 minutes par jour, à son niveau, sur le programme de sa classe. Vous, vous l'encouragez, et vous pouvez résoudre un problème avec lui, même sans être fort en maths.</p>
-    <div class="pz-chips pz-anim"><span>🤝 accompagner, pas surveiller</span><span>🆓 gratuit, sans compte</span><span>📚 ${PZ.fr() ? "programmes officiels, de la 6e à la terminale" : "plan d'études genevois, 9e → 4e, Collège et MP"}</span></div>
-    <button type="button" class="btn-primary pz-next">Voir comment ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📱 Côté enfant</div><h2>Environ 5 minutes par jour, juste à son niveau</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 Adapté</b><p class="small">Chaque question est choisie selon ses réussites : ni trop facile, ni décourageante.</p></div>
-      <div class="card flat"><b>🏫 Relié à la classe</b><p class="small">Il indique le chapitre en cours et la date de sa prochaine évaluation : l'app le prépare jour après jour.</p></div>
-      <div class="card flat"><b>🪜 Jamais seul face à l'erreur</b><p class="small">L'app repère l'erreur et le guide étape par étape, sans donner la réponse d'emblée.</p></div>
-      <div class="card flat"><b>✨ Il revient sur ses erreurs</b><p class="small">Ses questions ratées deviennent des pépites « à polir » : il les retente avec d'autres nombres jusqu'à les réussir.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📅 Côté parent</div><h2>Sa semaine, en un coup d'œil</h2>
-    <p class="small muted">Quand votre enfant vous envoie son lien (WhatsApp, SMS), vous voyez :</p>
-    <div class="card stack par-week pz-anim"><div class="eyebrow">📅 Exemple</div>
-      <div class="par-days">${JR.map((d, i) => `<span class="${ON[i] ? "on" : ""}">${d}</span>`).join("")}</div>
-      <p><b>4 jours de pratique sur 7.</b> Belle régularité !</p>
-      <p class="par-gems">${typeof NUG_IC === "string" ? NUG_IC : ""} Cette semaine, votre enfant a trouvé <b>38 pépites</b> et en a poli <b>2</b>.</p>
-      <div><b>Ce qui a été travaillé</b><ul class="plain par-list small"><li>• Équations du 1er degré</li><li>• Théorème de Pythagore</li></ul></div>
-      <div class="par-fete"><span>🏅</span><div><b>À fêter</b><div class="small">Une erreur corrigée : une pépite polie !</div></div></div></div>
-    <p class="small"><b>Ce que vous ne verrez pas</b> : ni notes, ni niveau, ni heures de connexion, ni liste de fautes. L'effort et les progrès, c'est tout.</p>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🤝 Résoudre ensemble</div><h2>Un problème qui lui a résisté ? Faites-le à deux.</h2>
-    <p class="small muted">Pas besoin de vous souvenir du cours : l'app vous donne les questions à poser, les indices un par un, le piège fréquent, et la solution pour vous seul. Essayez :</p>
-    ${pzGrades("pzg2")}
-    <div id="pzsolve"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">💡 Pour l'accompagner</div><h2>Trois gestes qui comptent</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>👏 Valoriser l'effort</b><p class="small">« Tu t'es entraîné 4 jours cette semaine, bravo » plutôt que « combien tu as eu ? ».</p></div>
-      <div class="card flat"><b>🗣️ Le laisser expliquer</b><p class="small">C'est en expliquant qu'on comprend. Faites l'élève, il fait le prof.</p></div>
-      <div class="card flat"><b>🤐 Ne pas donner la réponse</b><p class="small">Un indice, une question, puis on attend. La réponse trouvée seul vaut dix réponses données.</p></div>
-      <div class="card flat"><b>🎲 Un moment partagé</b><p class="small">Chaque semaine, un trésor caché (une question curieuse) à parier en famille et une histoire des maths à raconter.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🚀 Mise en route</div><h2>Trois étapes, une seule fois</h2>
-    <ol class="pz-list pz-anim"><li><b>Installez l'app sur son téléphone</b> (QR code ci-dessous).</li>
-    <li><b>Choisissez ensemble</b> sa classe, le chapitre en cours et la date de la prochaine évaluation.</li>
-    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon trésor → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
-    <p class="small muted">Plusieurs enfants ? Leurs liens se rangent côte à côte, sur votre téléphone seulement.</p>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Confidentialité</div><h2>Rien ne quitte son téléphone sans lui</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Pas de compte, pas de nom, pas d'adresse mail, pas de publicité.</li><li>✅ La progression est enregistrée sur l'appareil ; le lien qu'il vous envoie est une « photo » de sa semaine, lue sur votre téléphone sans passer par un serveur.</li>
-    <li>✅ Des statistiques anonymes d'utilisation seulement avec son accord.</li></ul>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Pour commencer</div><h2>L'app, sur le téléphone de votre enfant</h2>
-    ${pzInstall("parent")}
-    <div class="actions"><button type="button" class="btn-sec" id="pzgot">J'ai reçu un lien de mon enfant</button><button type="button" class="btn-ghost pz-exit">Retour à l'app</button></div>
-  </section>
-  </div>`);
-const root = document.getElementById("pz"), box = document.getElementById("pzsolve");
-pzBind(root);
-root.querySelectorAll("#pzg2 button").forEach((b) => (b.onclick = () => { PZ.grade = +b.dataset.v; root.querySelectorAll("#pzg2 button").forEach((x) => x.setAttribute("aria-pressed", x === b)); pzSolve(box); }));
-document.getElementById("pzgot").onclick = () => { pzStop(); location.hash = "#parent"; };
-pzSolve(box);
-}
-
-
-
-function pzCoverage() {
-
-
-const CH = (g, t, niv) => ({ system: "CH", grade: g, track: t, ...(niv ? { niv } : {}) });
-const P = PZ.fr() ? [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"], [11, "1re"], [12, "Terminale"]].map(([g, l]) => [l, { system: "FR", grade: g, track: "college" }])
-: [["9e", CH(9, "college")], ["10e", CH(10, "college")], ["11e", CH(11, "college")], ["1re Collège", CH(12, "college")], ["2e Collège", CH(13, "college")],
-["3e Coll. MA1", CH(14, "college", "N")], ["3e Coll. MA2", CH(14, "college", "R")], ["4e Coll. MA1", CH(15, "college", "N")], ["4e Coll. MA2", CH(15, "college", "R")],
-["MP 1re", CH(12, "mp")], ["MP 2e", CH(13, "mp")], ["MP 3e", CH(14, "mp")], ["MP 4e", CH(15, "mp")]];
-
-const total = (p) => {
-const ref = Engine.refOf(p), L = (typeof THEME_LABEL !== "undefined" && THEME_LABEL[ref]) || {};
-const pre = ref === "CO" ? p.grade + "C" : ref === "MATU" ? "M" + (p.grade - 11) + "C" : ref === "FR" && p.grade >= 10 ? { 10: "2", 11: "1", 12: "T" }[p.grade] : null;
-
-const ma1 = ref === "MATU" && p.grade >= 14 && p.niv !== "R", OT = typeof ORDRE_THEME !== "undefined" ? ORDRE_THEME : {};
-const inPlan = (k) => !ma1 || NOTIONS.some((n) => n.niv !== "R" && ["MATU", "MATU_ALT", "MATU_REP"].some((m) => (OT[m] || {})[n.id] === k));
-return pre ? Object.keys(L).filter((k) => k.startsWith(pre) && (pre !== "2" || k !== "2AU") && inPlan(k)).length : 0;
-};
-return P.map(([l, p]) => {
-let nw = 0, rep = 0, ch = 0, tot = 0;
-try {
-const c = Engine.catalog(p).filter((x) => x.current), isNew = (x) => (placeOf(x, p) || [0])[0] === p.grade;
-nw = c.filter(isNew).length; rep = c.length - nw; tot = total(p);
-const ref = Engine.refOf(p), pre = ref === "CO" ? "CO." + p.grade + "C" : ref === "MATU" ? "MATU.M" + (p.grade - 11) + "C" : null;
-ch = new Set(c.map((x) => x.theme).filter((k) => (pre ? k.startsWith(pre) : true))).size;
-} catch (e) {}
-return [l, nw, rep, ch, tot];
-}).filter(([, n, r]) => n + r > 0);
-}
-function pzLoop() {
-const N = [["🎯", "Question", "à son niveau"], ["✍️", "Réponse", "résultat, pas le calcul"], ["🔎", "Diagnostic", "le piège repéré"], ["🪜", "Pas à pas", "une étape à la fois"], ["✨", "À polir", "revient plus tard"]];
-const R = 112, cx = 170, cy = 150;
-const pos = N.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / N.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
-const arcs = pos.map(([x, y], i) => { const [x2, y2] = pos[(i + 1) % N.length], mx = (x + x2) / 2, my = (y + y2) / 2, k = 1.18; return `<path d="M${x.toFixed(0)} ${y.toFixed(0)} Q${(cx + (mx - cx) * k).toFixed(0)} ${(cy + (my - cy) * k).toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}" class="pz-loop-arc"/>`; }).join("");
-const nodes = pos.map(([x, y], i) => `<g class="pz-loop-n" style="--d:${i * 0.15}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="33"/><text x="${x.toFixed(0)}" y="${(y - 6).toFixed(0)}" text-anchor="middle" font-size="18">${N[i][0]}</text><text x="${x.toFixed(0)}" y="${(y + 14).toFixed(0)}" text-anchor="middle" font-size="11" font-weight="700">${N[i][1]}</text></g>`).join("");
-const legend = N.map((n) => `<li><b>${n[0]} ${n[1]}</b> : ${n[2]}</li>`).join("");
-return `<div class="pz-loop pz-anim"><svg viewBox="0 0 340 300" role="img" aria-label="Boucle d'une séance : question, réponse, diagnostic, pas à pas, pépites à polir">${arcs}${nodes}<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="13" font-weight="800" class="pz-loop-c">5 minutes</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" class="pz-loop-c">chaque jour</text></svg><ul class="plain small pz-loop-l">${legend}</ul></div>`;
-}
-
-function pzCount(root) {
-const run = (el) => { const to = +el.dataset.to, t0 = performance.now(), D = 900; const f = (t) => { const k = Math.min(1, (t - t0) / D); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString("fr-CH"); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-const els = root.querySelectorAll(".pz-num[data-to]");
-if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach((e) => (e.textContent = (+e.dataset.to).toLocaleString("fr-CH"))); return; }
-const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: 0.4 });
-els.forEach((e) => io.observe(e));
-}
-const PZ_COV_PROFILES_FR = [6, 7, 8, 9, 10, 11, 12].map((g) => ({ system: "FR", grade: g, track: "college" }));
-const PZ_COV_PROFILES = [9, 10, 11, 12, 13, 14, 15].map((g) => ({ system: "CH", grade: g, track: "college", niv: "R" })).concat([12, 13, 14, 15].map((g) => ({ system: "CH", grade: g, track: "mp" })));
-const pzCovHtml = (cov) => { const maxN = Math.max(1, ...cov.map(([, n, r]) => n + r)); return cov.map(([l, n, r, ch, tot]) => `<div class="pz-cov-r"><span>${esc(l)}</span><span class="pz-cov-b"><i style="width:${Math.round((n / maxN) * 100)}%"></i><i class="rep" style="width:${Math.round((r / maxN) * 100)}%"></i></span><span class="small">${n}${r ? " + " + r : ""} · ${ch}${tot ? " / " + tot : ""} chap.</span></div>`).join("") +
-`<p class="small muted pz-cov-leg"><span class="pz-sw"></span> nouvelles notions de l'année · <span class="pz-sw rep"></span> reprises des années précédentes · chapitres du plan couverts${PZ.fr() ? "" : " (MA1 : niveau normal, MA2 : renforcé)"}</p>`; };
-const pzNotionCount = () => {
-if (!PZ.fr()) return NOTIONS.filter((n) => n.CH || n.MP).length;
-const ids = new Set(); PZ_COV_PROFILES_FR.forEach((p) => { try { Engine.catalog(p).filter((c) => c.current).forEach((c) => ids.add(c.id)); } catch (e) {} }); return ids.size;
-};
-function screenEnseignants() {
-const cov = pzCoverage(), nNotions = pzNotionCount(), nClasses = PZ.fr() ? 7 : 11;
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">👩‍🏫 ${PZ.fr() ? "Pour les enseignant·es · collège et lycée" : "Pour les enseignant·es · secondaire I et II"}</div>
-    <h1 class="pz-big">Un entraînement quotidien,<br><span class="mark">aligné sur votre programme</span>,<br>que vos élèves font vraiment.</h1>
-    <p class="muted">Environ 5 minutes par jour sur le téléphone : des questions au niveau de chaque élève, une correction immédiate et une aide pas à pas. Pour vous, aucune préparation ni correction, et aucune donnée d'élève à gérer.</p>
-    <div class="pz-nums pz-anim"><div><span class="pz-num" id="pznn" data-to="${nNotions}">${nNotions}</span><small>notions</small></div><div><span class="pz-num" data-to="${nClasses}">${nClasses}</span><small>${PZ.fr() ? "classes, de la 6e à la terminale" : "classes, de la 9e à la 4e (CO, Collège, MP)"}</small></div><div><span class="pz-num" data-to="0">0</span><small>compte à créer</small></div></div>
-    <button type="button" class="btn-primary pz-next">Découvrir ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🧠 Les principes</div><h2>Ce que la recherche recommande, en 5 minutes</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🔁 Récupérer en mémoire</b><p class="small">Répondre à une question fixe mieux que relire. Chaque séance est faite de questions, pas de lecture.</p></div>
-      <div class="card flat"><b>📆 Espacer</b><p class="small">Une notion revient plusieurs jours plus tard, au moment où elle risque de s'oublier. Les notions des années précédentes reviennent quand c'est utile.</p></div>
-      <div class="card flat"><b>🔀 Alterner</b><p class="small">Les notions sont mélangées dans une séance : l'élève doit reconnaître la méthode, pas seulement l'appliquer.</p></div>
-      <div class="card flat"><b>⚡ Corriger tout de suite</b><p class="small">La correction est immédiate et ciblée : l'app repère l'erreur typique et la nomme.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔄 Une séance</div><h2>La boucle d'une séance</h2>
-    ${pzLoop()}
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🎯 Démonstration</div><h2>Essayez comme un élève</h2>
-    <p class="small muted">Choisissez une classe et répondez. Faites exprès une erreur classique pour voir le diagnostic, puis « On le fait ensemble ».</p>
-    ${pzGrades("pzg3")}
-    <div id="pztry"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📚 Votre programme</div><h2>${PZ.fr() ? "Les programmes, classe par classe" : "Le plan d'études, classe par classe"}</h2>
-    <p class="small muted">${PZ.fr() ? "Programmes officiels : cycle 3 (2025), cycle 4 (2026 en 5e ; 2019 en 4e et 3e), lycée (2026). Notions travaillées dans l'année :" : "Plan d'études romand (CO), plans du Collège de Genève et de la maturité professionnelle. Notions travaillées dans l'année :"}</p>
-    <div class="pz-cov pz-anim" id="pzcov">${pzCovHtml(cov)}</div>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🏫 « En ce moment en classe »</b><p class="small">L'élève reconnaît son chapitre à un exercice typique : environ 2 questions sur 3 portent alors dessus.</p></div>
-      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et les notions de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🪜 Différenciation</div><h2>Chaque élève à son niveau, sans rien régler</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>📈 Quatre niveaux par notion</b><p class="small">De l'automatisme au défi. Le niveau de l'élève (son Mathélo) suit ses réponses, et les questions aussi.</p></div>
-      <div class="card flat"><b>🧩 Élève en difficulté</b><p class="small">Le diagnostic, puis le pas à pas, le rappel de cours et une leçon active à manipuler. Il retente avec d'autres nombres.</p></div>
-      <div class="card flat"><b>🚀 Élève rapide</b><p class="small">Des défis de niveau 4, le grand problème de la semaine (« La mine »), les maths cachées (« Trésors cachés ») et l'histoire des maths (« Chercheurs d'or »).</p></div>
-      <div class="card flat"><b>🧮 Le résultat, pas le calcul</b><p class="small">Quand c'est le calcul qu'on évalue, l'élève tape le résultat sur un clavier sans opérations : la calculatrice ne fait pas le travail à sa place.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">✅ Qualité</div><h2>Des questions vérifiées, jamais deux fois les mêmes</h2>
-    <ul class="plain pz-list pz-anim"><li>🎲 <b>Valeurs tirées au hasard</b> dans des plages choisies : jamais de cas trivial (0, 1, réponse déjà dans l'énoncé).</li>
-    <li>📏 <b>Niveau calé sur les vraies évaluations</b> de chaque classe, notion par notion.</li>
-    <li>🤖 <b>Des tests automatiques</b> avant chaque mise à jour, et un élève-robot qui parcourt toutes les classes : textes, figures, réponses acceptées, affichage sur téléphone.</li>
-    <li>👍 <b>Les élèves jugent</b> : un pouce et un commentaire sur chaque question, lus et traités.</li></ul>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Données</div><h2>Rien à déclarer, rien à gérer</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Ni compte, ni nom, ni adresse mail. La progression reste sur le téléphone de l'élève.</li>
-    <li>✅ Des statistiques anonymes d'usage, seulement avec l'accord de l'élève, qu'il peut couper.</li>
-    <li>✅ Pas de publicité, pas de service tiers. Les polices et les formules sont servies par le site de l'app.</li>
-    <li>✅ Les parents ne voient la semaine de l'enfant que s'il la leur envoie.</li></ul>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🧭 Honnêtement</div><h2>Ce que l'app ne fait pas</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>Remplacer le cours</b><p class="small">Elle entraîne ce qui a été vu en classe ; elle n'introduit pas une notion à votre place.</p></div>
-      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon trésor. Pas une évaluation.</p></div>
-      <div class="card flat"><b>Suivre une classe</b><p class="small">Il n'y a pas de tableau de bord enseignant : sans compte, aucune donnée nominative ne remonte.</p></div>
-      <div class="card flat"><b>Tout évaluer</b><p class="small">Constructions, raisonnements rédigés et démonstrations restent l'affaire de la classe.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🚀 En classe</div><h2>Lancer l'app avec une classe</h2>
-    <ol class="pz-list pz-anim"><li><b>Présentez-la</b> avec la page élèves, projetable avec son QR code : <a href="#decouvrir">…/#decouvrir</a>.</li>
-    <li><b>Installez-la ensemble</b> en 5 minutes : classe, chapitre en cours, date de la prochaine évaluation.</li>
-    <li><b>Rappelez-la</b> au début d'un chapitre et une semaine avant chaque évaluation.</li>
-    <li><b>Informez les familles</b> avec la page parents : <a href="#parents">…/#parents</a>.</li></ol>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Pour l'essayer</div><h2>Ouvrez-la sur votre téléphone</h2>
-    ${pzInstall("prof")}
-    <div class="actions"><button type="button" class="btn-primary pz-exit">Essayer l'app</button></div>
-  </section>
-  </div>`);
-const root = document.getElementById("pz"), box = document.getElementById("pztry");
-pzBind(root); pzCount(root);
-
-if (typeof window.ensurePacks === "function") (PZ.fr() ? PZ_COV_PROFILES_FR : PZ_COV_PROFILES).reduce((pr, p) => pr.then(() => window.ensurePacks(p)).catch(() => {}), Promise.resolve()).then(() => {
-if (location.hash !== "#enseignants") return;
-const el = document.getElementById("pzcov"); if (el) el.innerHTML = pzCovHtml(pzCoverage());
-const nn = document.getElementById("pznn"); if (nn) { nn.dataset.to = pzNotionCount(); nn.textContent = (+nn.dataset.to).toLocaleString("fr-CH"); }
-});
-root.querySelectorAll("#pzg3 button").forEach((b) => (b.onclick = () => { PZ.grade = +b.dataset.v; root.querySelectorAll("#pzg3 button").forEach((x) => x.setAttribute("aria-pressed", x === b)); pzTry(box); }));
-pzTry(box);
-}
 

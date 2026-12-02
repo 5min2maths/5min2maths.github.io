@@ -21,7 +21,7 @@ const APP_TAGLINE_FUN_HTML = APP_TAGLINE_FUN.replace("pépite", '<span class="ma
 
 const LOGO_MARK = '<svg class="logo-mark logo-nug" viewBox="92 150 332 218" aria-hidden="true" focusable="false"><defs><linearGradient id="pgm0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient><linearGradient id="pgm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="pgm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="pgm3" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#FFB300"/></linearGradient><linearGradient id="pgm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#E07B00"/></linearGradient><linearGradient id="pgm5" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A600"/><stop offset="1" stop-color="#E07B00"/></linearGradient><linearGradient id="pgm6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8890A"/><stop offset="1" stop-color="#C96A00"/></linearGradient><clipPath id="pgmc"><polygon points="96,304.1 120,233.7 170,194.1 236,178.7 262,158.9 330,169.9 384,200.7 420,249.1 414,304.1 380,341.5 300,359.1 214,354.7 150,343.7"/></clipPath></defs><g clip-path="url(#pgmc)"><polygon points="170,194.1 236,178.7 262,158.9 330,169.9 300,229.3 206,240.3" fill="url(#pgm0)"/><polygon points="330,169.9 384,200.7 420,249.1 360,257.9 300,229.3" fill="url(#pgm1)"/><polygon points="96,304.1 120,233.7 170,194.1 206,240.3 160,295.3" fill="url(#pgm2)"/><polygon points="206,240.3 300,229.3 360,257.9 332,306.3 238,306.3" fill="url(#pgm3)"/><polygon points="360,257.9 420,249.1 414,304.1 380,341.5 332,306.3" fill="url(#pgm4)"/><polygon points="160,295.3 206,240.3 238,306.3 214,354.7 150,343.7 96,304.1" fill="url(#pgm5)"/><polygon points="238,306.3 332,306.3 380,341.5 300,359.1 214,354.7" fill="url(#pgm6)"/><path d="M224,202.9 C238,199.6 250,191.9 262,183.1 C282,172.1 300,174.3 318,178.7 L312,191.9 C292,189.7 278,191.9 262,200.7 C252,208.4 242,213.9 228,217.2Z" fill="#FFFBE6" opacity="0.95"/><path d="M338,189.7 C356,200.7 372,218.3 392,238.1 L380,244.7 C364,227.1 350,213.9 332,205.1Z" fill="#FFFBE6" opacity="0.85"/><path d="M222,262.3 C250,255.7 286,257.9 320,266.7 C300,279.9 262,282.1 230,277.7Z" fill="#FFF4BF" opacity="0.7"/><path d="M118,262.3 C128,244.7 140,233.7 156,220.5 L162,229.3 C148,242.5 138,253.5 130,271.1Z" fill="#FFFBE6" opacity="0.85"/></g><polygon points="96,304.1 120,233.7 170,194.1 236,178.7 262,158.9 330,169.9 384,200.7 420,249.1 414,304.1 380,341.5 300,359.1 214,354.7 150,343.7" fill="none" stroke="#C96A00" stroke-width="1.5" stroke-linejoin="round" opacity=".6"/></svg>';
 const LOGO_NUGGET = '<svg viewBox="0 0 512 512"><defs><linearGradient id="pgn0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient><linearGradient id="pgn1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="pgn2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC21A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="pgn3" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#FFB300"/></linearGradient><linearGradient id="pgn4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#E07B00"/></linearGradient><linearGradient id="pgn5" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A600"/><stop offset="1" stop-color="#E07B00"/></linearGradient><linearGradient id="pgn6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8890A"/><stop offset="1" stop-color="#C96A00"/></linearGradient><clipPath id="pgnc"><polygon points="96,304.1 120,233.7 170,194.1 236,178.7 262,158.9 330,169.9 384,200.7 420,249.1 414,304.1 380,341.5 300,359.1 214,354.7 150,343.7"/></clipPath></defs><ellipse cx="262" cy="382" rx="150" ry="15" fill="#000" opacity=".11"/><g clip-path="url(#pgnc)"><polygon points="170,194.1 236,178.7 262,158.9 330,169.9 300,229.3 206,240.3" fill="url(#pgn0)"/><polygon points="330,169.9 384,200.7 420,249.1 360,257.9 300,229.3" fill="url(#pgn1)"/><polygon points="96,304.1 120,233.7 170,194.1 206,240.3 160,295.3" fill="url(#pgn2)"/><polygon points="206,240.3 300,229.3 360,257.9 332,306.3 238,306.3" fill="url(#pgn3)"/><polygon points="360,257.9 420,249.1 414,304.1 380,341.5 332,306.3" fill="url(#pgn4)"/><polygon points="160,295.3 206,240.3 238,306.3 214,354.7 150,343.7 96,304.1" fill="url(#pgn5)"/><polygon points="238,306.3 332,306.3 380,341.5 300,359.1 214,354.7" fill="url(#pgn6)"/><path d="M224,202.9 C238,199.6 250,191.9 262,183.1 C282,172.1 300,174.3 318,178.7 L312,191.9 C292,189.7 278,191.9 262,200.7 C252,208.4 242,213.9 228,217.2Z" fill="#FFFBE6" opacity="0.95"/><path d="M338,189.7 C356,200.7 372,218.3 392,238.1 L380,244.7 C364,227.1 350,213.9 332,205.1Z" fill="#FFFBE6" opacity="0.85"/><path d="M222,262.3 C250,255.7 286,257.9 320,266.7 C300,279.9 262,282.1 230,277.7Z" fill="#FFF4BF" opacity="0.7"/><path d="M118,262.3 C128,244.7 140,233.7 156,220.5 L162,229.3 C148,242.5 138,253.5 130,271.1Z" fill="#FFFBE6" opacity="0.85"/><path d="M172.49 158.88 A47.27 47.27 0 0 1 219.76 206.15" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.5"/><path d="M219.76 206.15 A29.22 29.22 0 0 1 190.54 235.36" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.75"/><path d="M190.54 235.36 A18.06 18.06 0 0 1 172.49 217.31" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.9"/><path d="M172.49 217.31 A11.16 11.16 0 0 1 183.65 206.15" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.95"/><path d="M183.65 206.15 A6.90 6.90 0 0 1 190.54 213.05" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.9"/><path d="M190.54 213.05 A4.26 4.26 0 0 1 186.28 217.31" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.75"/><path d="M186.28 217.31 A2.63 2.63 0 0 1 183.65 214.67" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.6"/><path d="M183.65 214.67 A1.63 1.63 0 0 1 185.27 213.05" fill="none" stroke="#FFFDF2" stroke-width="3" stroke-linecap="round" opacity="0.45"/></g><polygon points="96,304.1 120,233.7 170,194.1 236,178.7 262,158.9 330,169.9 384,200.7 420,249.1 414,304.1 380,341.5 300,359.1 214,354.7 150,343.7" fill="none" stroke="#C96A00" stroke-width="1.5" stroke-linejoin="round" opacity=".6"/><g data-spk="" fill="#fff" stroke="#fff" stroke-linecap="round" opacity=".95"><path d="M262 161.1l30.0 0.0 M262 161.1l15.0 26.0 M262 161.1l-15.0 26.0 M262 161.1l-30.0 0.0 M262 161.1l-15.0 -26.0 M262 161.1l15.0 -26.0" stroke-width="2.2"/><path d="M262 161.1l14.3 8.2 M262 161.1l0.0 16.5 M262 161.1l-14.3 8.2 M262 161.1l-14.3 -8.2 M262 161.1l-0.0 -16.5 M262 161.1l14.3 -8.3" stroke-width="1.4"/><circle cx="262" cy="161.1" r="4.8" stroke="none"/><path d="M368 229.3l22.0 0.0 M368 229.3l11.0 19.1 M368 229.3l-11.0 19.1 M368 229.3l-22.0 0.0 M368 229.3l-11.0 -19.1 M368 229.3l11.0 -19.1" stroke-width="2.2"/><path d="M368 229.3l10.5 6.0 M368 229.3l0.0 12.1 M368 229.3l-10.5 6.0 M368 229.3l-10.5 -6.0 M368 229.3l-0.0 -12.1 M368 229.3l10.5 -6.1" stroke-width="1.4"/><circle cx="368" cy="229.3" r="3.5" stroke="none"/><path d="M206 337.1l18.0 0.0 M206 337.1l9.0 15.6 M206 337.1l-9.0 15.6 M206 337.1l-18.0 0.0 M206 337.1l-9.0 -15.6 M206 337.1l9.0 -15.6" stroke-width="2.2"/><path d="M206 337.1l8.6 4.9 M206 337.1l0.0 9.9 M206 337.1l-8.6 4.9 M206 337.1l-8.6 -4.9 M206 337.1l-0.0 -9.9 M206 337.1l8.6 -5.0" stroke-width="1.4"/><circle cx="206" cy="337.1" r="2.9" stroke="none"/></g></svg>';
-const LOGO_SQ2 = '<svg class="splash-sq2" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path transform="translate(332 84) scale(1.5)" d="M6 24 C6 4 54 4 54 26 C54 44 22 58 5 86 L58 86" fill="none" stroke="#2457d6" stroke-width="22.0" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOGO_SQ2 = '<svg class="splash-sq2" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path transform="translate(358 96) scale(1.1111111111111112)" d="M6 24 C6 4 54 4 54 26 C54 44 22 58 5 86 L58 86" fill="none" stroke="#2457d6" stroke-width="24.299999999999997" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 
 
@@ -505,9 +505,12 @@ m = unpar(m);
 if (m.t === "neg") return walk(m.a, den);
 if (m.t === "num") { if (den) dens++; else nums++; if (!den && m.v === 0) ok = false; return; }
 if (m.t === "const") { nums++; return; }
+
+
+const ex = (e) => { e = unpar(e); return e.t === "num" ? e.v : e.t === "neg" && unpar(e.a).t === "num" ? -unpar(e.a).v : null; };
+if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = den ? -1 : 1; return; }
+if (m.t === "pow" && unpar(m.a).t === "var" && ex(m.b) !== null && ex(m.b) !== 0) { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = den ? -ex(m.b) : ex(m.b); return; }
 if (den) { ok = false; return; }
-if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = 1; return; }
-if (m.t === "pow" && unpar(m.a).t === "var" && unpar(m.b).t === "num") { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = unpar(m.b).v; return; }
 if (m.t === "mul") { walk(m.a, den); walk(m.b, den); return; }
 if (m.t === "div") { walk(m.a, den); walk(m.b, true); return; }
 ok = false;
@@ -769,6 +772,80 @@ return Math.abs(d - want) > 1e-9 * Math.max(1, Math.abs(want)) && Math.abs(d - w
 
 
 
+
+
+
+
+
+const AnsShow = (() => {
+const P = (t, a) => ({ t, a }), B = (t, a, b, x) => Object.assign({ t, a, b }, x || {});
+const atom = (n) => ["num", "var", "const", "fn", "par", "pow"].includes(n.t) && !(n.t === "num" && n.v < 0);
+const isSum = (n) => n.t === "add" || n.t === "sub";
+const negOf = (n) => (n.t === "neg" ? n.a : n.t === "num" && n.v < 0 ? { t: "num", v: -n.v } : n.t === "par" && (n.a.t === "neg" || (n.a.t === "num" && n.a.v < 0)) ? negOf(n.a) : null);
+const isNum = (n, v) => n.t === "num" && Math.abs(n.v - v) < 1e-12;
+function pretty(n) {
+if (!n || typeof n !== "object") return n;
+switch (n.t) {
+case "par": { const a = pretty(n.a); return atom(a) || a.t === "div" ? a : P("par", a); }
+case "neg": { const a = pretty(n.a); if (a.t === "num") return { t: "num", v: -a.v }; if (a.t === "neg") return a.a; return P("neg", isSum(a) ? P("par", a) : a); }
+case "add": case "sub": {
+let a = pretty(n.a), b = pretty(n.b), t = n.t;
+if (isNum(a, 0)) return t === "add" ? b : pretty(P("neg", b));
+if (isNum(b, 0)) return a;
+const nb = negOf(b); if (nb) { b = nb; t = t === "add" ? "sub" : "add"; }
+if (t === "sub" && isSum(b)) b = P("par", b);
+return B(t, a, b);
+}
+case "mul": {
+let a = pretty(n.a), b = pretty(n.b);
+if (isNum(a, 1)) return b; if (isNum(b, 1)) return a;
+if (isNum(a, -1)) return pretty(P("neg", b));
+if (isSum(a)) a = P("par", a); if (isSum(b)) b = P("par", b);
+if (b.t === "neg" || (b.t === "num" && b.v < 0)) b = P("par", b);
+const bNeg = b.t === "par" && (b.a.t === "neg" || (b.a.t === "num" && b.a.v < 0));
+const imp = !bNeg && (["var", "const", "par", "fn"].includes(b.t) || (b.t === "pow" && b.a.t !== "num"));
+return B("mul", a, b, imp ? { implicit: true } : {});
+}
+case "div": { const a = Expr.unpar(pretty(n.a)), b = Expr.unpar(pretty(n.b)); if (isNum(b, 1)) return a; if (b.t === "num" && b.v < 0) return pretty(P("neg", B("div", a, { t: "num", v: -b.v }))); return B("div", a, b); }
+case "pow": { const a = pretty(n.a), b = pretty(n.b); if (isNum(b, 1)) return a; return B("pow", atom(a) && a.t !== "pow" ? a : P("par", a), b); }
+case "fn": return Object.assign({}, n, { a: pretty(n.a) });
+case "list": return Object.assign({}, n, { items: n.items.map(pretty) });
+case "eq": return B("eq", pretty(n.a), pretty(n.b));
+default: return n;
+}
+}
+const M = (t) => "\\(" + t + "\\)";
+const texOf = (src) => { try { return Expr.tex(pretty(Expr.parse(String(src)))); } catch (e) { return null; } };
+
+const numTex = (v, round) => {
+if (!isFinite(v)) return v > 0 ? "+\\infty" : "-\\infty";
+if (round) return String(+(Math.round(+(v / round).toPrecision(12)) * round).toPrecision(12)).replace(".", "{,}");
+const r = +v.toPrecision(10);
+if (Number.isInteger(r) || String(Math.abs(r)).split(".")[1].length <= 4) return milliers(r);
+for (let d = 2; d <= 100; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "-" : "") + "\\frac{" + Math.abs(Math.round(v * d)) + "}{" + d + "}";
+return String(+v.toPrecision(6)).replace(".", "{,}");
+};
+const milliers = (r) => { const [e, d] = String(Math.abs(r)).split("."); const g = Math.abs(r) >= 10000 ? e.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") : e; return (r < 0 ? "-" : "") + g + (d ? "{,}" + d : ""); };
+const OP = { "<": "<", ">": ">", "<=": "\\leq", ">=": "\\geq" };
+function html(sp) {
+if (!sp) return "";
+switch (sp.kind) {
+case "value": return isFinite(sp.value) ? M(numTex(sp.value, sp.round)) : "";
+case "expr": { const t = sp.expr ? texOf(sp.expr) : null; return t ? M(t) : ""; }
+case "set":
+if (sp.all) return "tous les nombres";
+if (!sp.values || !sp.values.length) return M("S = \\varnothing");
+return M(sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\; ; \\; "));
+case "pair": return sp.values ? M("(" + sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\, ; \\, ") + ")") : "";
+case "ineq": return isFinite(sp.value) && OP[sp.op] ? M("x " + OP[sp.op] + " " + numTex(sp.value)) : "";
+case "solset": return typeof SolSet !== "undefined" && sp.ivs ? M(SolSet.show(sp.ivs, true)) : "";
+case "choice": { const c = sp.choices || sp.options; return c && c[sp.index] != null ? String(c[sp.index]) : ""; }
+default: return "";
+}
+}
+return { html, pretty, texOf };
+})();
+
 function checkAnswer(spec, input) {
 if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
 if (spec.kind === "ineq") {
@@ -790,6 +867,15 @@ if (spec.kind === "solset") {
 let got;
 try { got = SolSet.parse(input); } catch (e) { return { status: "invalid", message: e.message }; }
 return SolSet.check(spec.ivs, got);
+}
+
+if (spec.kind === "value" && spec.pctOk && /%\s*$/.test(String(input))) {
+const raw = String(input).replace(/%\s*$/, "").trim().replace(/[\s'’]/g, "").replace(",", ".");
+if (!/^-?\d+(\.\d+)?$/.test(raw)) return { status: "invalid", message: "Écris le pourcentage avec un nombre, par exemple 86 %." };
+const p = +raw / 100;
+if (Expr.sameValue(p, spec.value) || Math.abs(p - spec.value) <= 5e-5 + 1e-12) return { status: "correct" };
+if (Math.abs(p - spec.value) <= 5e-3) return { status: "close", message: "Presque : vérifie l'arrondi du pourcentage (au centième, par exemple 33,33 %)." };
+return { status: "wrong" };
 }
 const none = NONE_RE.test(String(input));
 
@@ -1387,22 +1473,24 @@ return svg(320, 168, gg, "triangle quelconque");
 
 
 function cylinder(lr, lh) {
-const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), r0 = num(sr), h0 = num(sh);
+
+
+const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), isD = /^\s*d\b/.test(sr), r0 = num(sr) && isD ? num(sr) / 2 : num(sr), h0 = num(sh);
 let k = r0 && h0 ? h0 / r0 : 1.43; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
 const R = Math.min(80, 120 / k), H = R * k, ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, w13 = (x) => x.length * 7;
 
-const wr = w13(sr), m = R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
-const inside = !sr || (m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
+const wr = w13(sr), m = isD ? 0 : R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+const inside = !sr || (isD ? wr / 2 <= R - 4 && rim(wr / 2) >= 12.5 : m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
 const coteLeft = !inside, wh = (sh.length || 1) * 7.6;
 const lo = coteLeft ? -R - 20 - 10 - wh : -R, hi = coteLeft ? R + 6 + wr : R + 20 + 10 + wh;
 const X0 = Math.max(135, 6 - lo), W = Math.max(300, Math.ceil(X0 + hi + 6)), xl = X0 - R, xr = X0 + R;
 const A = (sw, cls, extra = "") => '<path d="M' + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 " + sw + " " + f1(xr) + " " + f1(bot) + '" class="' + cls + '" fill="none" ' + extra + "/>";
 let g = '<path d="M' + f1(xl) + " " + f1(top) + " L" + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 0 " + f1(xr) + " " + f1(bot) + " L" + f1(xr) + " " + f1(top) + ' Z" fill="var(--blue-soft)" stroke="none"/>';
 g += A(1, "f-line", 'stroke-dasharray="5 4"') + A(0, "f-line") + L(f1(xl), f1(top), f1(xl), f1(bot)) + L(f1(xr), f1(top), f1(xr), f1(bot));
-g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
+g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(isD ? f1(xl) : X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
 const cx = coteLeft ? xl - 20 : xr + 20;
 g += L(f1(cx), f1(top), f1(cx), f1(bot)) + L(f1(cx - 5), f1(top), f1(cx + 5), f1(top)) + L(f1(cx - 5), f1(bot), f1(cx + 5), f1(bot));
-const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
+const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(isD ? top - 5 : top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
 const Hs = Math.round(bot + ry + (forced ? 22 : 12));
 return svg(W, Hs, g + rT + t(f1(coteLeft ? cx - 10 : cx + 10), f1((top + bot) / 2 + 5), sh, "f-txt", coteLeft ? "end" : "start") + (forced ? noScale(W - 4, Hs - 6) : ""), "cylindre");
 }
@@ -1430,6 +1518,20 @@ function squareDisk(ls) {
 const x = 85, y = 12, s = 130;
 const g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" style="fill:var(--margin);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.6"/>' + '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s / 2 + '" class="f-shape"/>';
 return svg(300, 166, g + t(x + s / 2, y + s + 20, ls), "disque inscrit dans un carré");
+}
+
+
+function quarterSquare(ls) {
+const x = 85, y = 12, s = 130;
+const g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" style="fill:var(--margin);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.6"/>' + '<path d="M' + x + "," + (y + s) + " L" + (x + s) + "," + (y + s) + " A" + s + "," + s + " 0 0,0 " + x + "," + y + ' Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"/>' + '<circle cx="' + x + '" cy="' + (y + s) + '" r="3" class="f-dot"/>';
+return svg(300, 166, g + t(x + s / 2, y + s + 20, ls), "carré dont on a retiré un quart de disque");
+}
+
+
+function notchRect(lw, lh, lx) {
+const x = 50, y = 14, W = 210, H = 100, s = 64;
+const g = P([[x, y + H], [x + W, y + H], [x + W, y], [x + s, y], [x + s, y + s], [x, y + s]], "f-shape");
+return svg(300, H + 42, g + t(x + W / 2, y + H + 22, lw) + t(x + W + 8, y + H / 2 + 5, lh, "f-txt", "start") + t(x + s * 0.4, y + s - 7, lx, "f-accent f-txt") + t(x + s - 7, y + s * 0.4 + 5, lx, "f-accent f-txt", "end"), "rectangle dont on a retiré un carré dans un coin");
 }
 
 function capsule(ld, lL, vd, vL) {
@@ -1483,7 +1585,7 @@ if (labs.r) g += t(f1(cx + hw / 2), f1(hy - 9), labs.r, "f-accent f-txt", "middl
 return svg(300, 180, g, "boule coupée par un plan");
 }
 
-return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
+return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
 })();
 
 
@@ -1757,6 +1859,8 @@ return out; });
 for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
 if (labs.AB) g.side([B[0] * 0.55, B[1] * 0.55], [B[0] * 0.95, B[1] * 0.95], "", { inside: false }).text([B[0] * 0.78 + 0.6, B[1] * 0.78 - 0.9], labs.AB);
 if (labs.AC) g.text([C[0] * 0.78 - 0.4, C[1] * 0.78 + 0.9], labs.AC);
+
+if (labs.ABout) g.text([B[0] * 0.68 - 0.55, B[1] * 0.68 - 0.85], labs.ABout);
 return g.svg("configuration de Thalès");
 },
 
@@ -2961,7 +3065,20 @@ if (!ok) { ok = cand.find(([sx, sy]) => !busy(px + sx * 17, py + sy * 17)); if (
 
 const ax = [[0, -1, px, py - 10, "middle"], [0, 1, px, py + 18, "middle"], [-1, 0, px - 9, py + 4, "end"], [1, 0, px + 9, py + 4, "start"]].find(([sx, sy, tx0, ty0, an]) => ty0 > 12 && ty0 < H - 2 && (an !== "start" || px < W - 24) && (an !== "end" || px > 24) && !busy(px + sx * 12, py + sy * 12));
 if (ax && !ok) { g += t(ax[2], ax[3], s, "f-txt", ax[4], 12); return; }
-const o2 = ok || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+let o2 = ok || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+
+
+
+if (!ok && busy(px + o2[0] * 11, py + o2[1] * 11)) {
+const gap = (cx, cy) => { let m = 99; const sg = (o.segs || []).concat((o.polys || []).flatMap((Q) => Q.map((p, i) => [p[0], p[1], Q[(i + 1) % Q.length][0], Q[(i + 1) % Q.length][1]])));
+for (const [xa, ya, xb, yb] of sg) { const ax0 = X(xa), ay0 = Y(ya), dx = X(xb) - ax0, dy = Y(yb) - ay0, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax0) * dx + (cy - ay0) * dy) / l2)); m = Math.min(m, Math.hypot(ax0 + u * dx - cx, ay0 + u * dy - cy)); }
+for (const [ccx, ccy, r] of o.circles || []) { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r); m = Math.min(m, Math.abs(Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry) - 1) * Math.min(rx, ry)); }
+if (y0 < 0 && y1 > 0) m = Math.min(m, Math.abs(cy - Y(0))); if (x0 < 0 && x1 > 0) m = Math.min(m, Math.abs(cx - X(0)));
+if (TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])) m = 0; return m; };
+const all = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18));
+let best = null; for (const [sx, sy] of all) for (const d of [11, 17]) { const v = gap(px + sx * d, py + sy * d); if (!best || v > best[0] + 0.5) best = [v, sx, sy, d]; }
+if (best && best[0] > gap(px + o2[0] * 11, py + o2[1] * 11)) { o2 = [best[1], best[2]]; far = best[3] > 11 ? 6 : 0; }
+}
 g += t(px + o2[0] * (7 + far), o2[1] < 0 ? py - 7 - far : py + 16 + far, s, "f-txt", o2[0] > 0 ? "start" : "end", 12);
 });
 return svg(W, H, g, o.label || "graphique");
@@ -3848,7 +3965,7 @@ const hm = (m) => Math.floor(m / 60) + " h " + (m % 60 < 10 ? "0" : "") + (m % 6
 
 FINE.push(
 { id: "decread", theme: "no", label: "Lire et décomposer un nombre décimal", ex: "3{,}407 = 3 + \\frac{4}{10} + \\frac{7}{1000}", CH: [9], codes: "9NO1\\.0[123]",
-hint: "Après la virgule : dixièmes, centièmes, millièmes. « Chiffre des » et « nombre de » ne sont pas la même question.",
+hint: "Après la virgule : dixièmes, centièmes, millièmes.",
 lesson: ["Lire un nombre décimal", "Chaque chiffre a une valeur selon sa position.", "À gauche de la virgule : unités, dizaines, centaines. À droite : dixièmes, centièmes, millièmes. \\(\\frac{347}{100} = 3{,}47\\).", ["\\(5{,}28\\) : 2 est le chiffre des dixièmes", "\\(3 + \\frac{4}{10} + \\frac{7}{1000} = 3{,}407\\)"], "Dans \\(3{,}47\\), le chiffre des centièmes est 7, mais il y a 347 centièmes en tout."],
 g: [
 () => { const ds = pickN([1, 2, 3, 4, 5, 6, 7, 8, 9], 5), n = ds[0] * 10 + ds[1] + ds[2] / 10 + ds[3] / 100 + ds[4] / 1000, k = R.int(0, 4), nm = ["dizaines", "unités", "dixièmes", "centièmes", "millièmes"][k]; return QV("Dans le nombre " + M(dec(n)) + ", quel est le chiffre des " + nm + " ?", ds[k], (k < 2 ? "À gauche de la virgule : dizaines, puis unités" : "À droite de la virgule : dixièmes, centièmes, millièmes")  + ". Le chiffre des " + nm + " est " + M(ds[k]) + ".", { guide: [GS("Rangs, de gauche à droite : dizaines, unités, puis dixièmes, centièmes, millièmes. Les " + nm + " sont au combientième rang ?", k + 1, "Rang " + (k + 1) + "."), GS("Chiffre des " + nm + " ?", ds[k], M(ds[k]) + ".")], traps: [TRAP(ds[k === 0 ? 1 : k - 1], "Attention aux rangs : dizaines, unités, puis après la virgule dixièmes, centièmes, millièmes."), TRAP(ds[k === 4 ? 3 : k + 1], "Attention aux rangs : dizaines, unités, puis après la virgule dixièmes, centièmes, millièmes.")] }); },
@@ -4971,7 +5088,7 @@ rel: { label: "Nombres relatifs : multiplier, diviser, priorités", CH: [10], ag
 fracadd: { label: "Fractions : additionner, soustraire" },
 prop: { label: "Quatrième proportionnelle, règle de trois" },
 valnum: { label: "Substituer dans une expression littérale" },
-angtri: { label: "Somme des angles d'un triangle" },
+angtri: { label: "Angles des triangles et quadrilatères" },
 diagr: { label: "Diagrammes et moyennes" },
 vol: { label: "Volumes : prisme droit et cylindre", CH: [10], again: [11] },
 droites: { MP: [13, "S1"] },

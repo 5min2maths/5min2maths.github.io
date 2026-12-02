@@ -1,261 +1,448 @@
 
 
 
+(function () {
+const pk = (a) => a[Math.floor(R.rand() * a.length)];
+const nz = (a, b) => { let v; do v = R.int(a, b); while (v === 0); return v; };
+const gcd2 = (a, b) => (b ? gcd2(b, a % b) : Math.abs(a));
+const r6 = (v) => +(+v).toFixed(6);
+const par = (v) => (v < 0 ? "(" + v + ")" : String(v));
+const N = (v) => String(r6(v)).replace(".", "{,}");
 
-const REF_CO = {
-niv: ["tous"],
-th: ["Nombres et opérations", "Grandeurs et mesures", "Fonctions et algèbre", "Espace"],
-no: [""],
-c: [
-["9NO1.01", 0, 0, 0, "Lire et écrire des nombres dans le système décimal (base 10)", 9, 9, "MSN 32"],
-["9NO1.02", 0, 0, 0, "Passer de l'écriture décimale à l'écriture fractionnaire décimale et inversement", 9, 9, "MSN 32"],
-["9NO1.03", 0, 0, 0, "Décomposer un nombre décimal (unités, dixièmes, centièmes…)", 9, 9, "MSN 32"],
-["9NO1.04", 0, 0, 0, "Repérer un nombre sur une droite graduée", 9, 9, "MSN 32"],
-["9NO1.05", 0, 0, 0, "Comparer et classer des nombres décimaux", 9, 9, "MSN 32"],
-["9NO1.06", 0, 0, 0, "Encadrer un nombre décimal selon une précision donnée", 9, 9, "MSN 32"],
-["9NO1.07", 0, 0, 0, "Arrondir ou donner une approximation d'un nombre décimal", 9, 9, "MSN 32"],
-["9NO2.01", 0, 0, 0, "Connaître les livrets et le vocabulaire des opérations", 9, 9, "MSN 32"],
-["9NO2.02", 0, 0, 0, "Déterminer un ordre de grandeur du résultat d'une opération", 9, 9, "MSN 32"],
-["9NO2.03", 0, 0, 0, "Additionner et soustraire des nombres décimaux", 9, 9, "MSN 32"],
-["9NO2.04", 0, 0, 0, "Multiplier et diviser un nombre décimal par 10 / 100 / 1000 et par 0,1 / 0,01 / 0,001", 9, 9, "MSN 32"],
-["9NO2.05", 0, 0, 0, "Multiplier deux nombres décimaux", 9, 9, "MSN 32"],
-["9NO2.06", 0, 0, 0, "Diviser un nombre décimal par un nombre entier puis par un nombre décimal", 9, 9, "MSN 32"],
-["9NO2.07", 0, 0, 0, "Résoudre un problème avec des nombres décimaux", 9, 9, "MSN 32"],
-["9NO2.08", 0, 0, 0, "Utiliser les fonctions de base de la calculatrice et l'ordre de ses opérations", 9, 9, "MSN 32"],
-["9NO3.01", 0, 0, 0, "Utiliser la notation de puissance et calculer une puissance d'un nombre décimal positif", 9, 9, "MSN 32"],
-["9NO3.02", 0, 0, 0, "Calculer une expression numérique en respectant les priorités des opérations", 9, 9, "MSN 32"],
-["9NO3.03", 0, 0, 0, "Traduire un énoncé en une expression numérique", 9, 9, "MSN 32"],
-["9NO4.01", 0, 0, 0, "Donner des multiples et la liste des diviseurs d'un nombre entier (et communs)", 9, 9, "MSN 32"],
-["9NO4.02", 0, 0, 0, "Connaître et utiliser les critères de divisibilité (2, 3, 5, 9, 10, 25, 100)", 9, 9, "MSN 32"],
-["9NO4.03", 0, 0, 0, "Reconnaître un nombre premier et décomposer un nombre en produit de facteurs premiers", 9, 9, "MSN 32"],
-["9NO4.04", 0, 0, 0, "Déterminer le PGDC et le PPMC de deux nombres", 9, 9, "MSN 32"],
-["9NO4.05", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres entiers", 9, 9, "MSN 32"],
-["9NO5.01", 0, 0, 0, "Repérer un nombre relatif sur un axe gradué et un point dans un repère", 9, 9, "MSN 32"],
-["9NO5.02", 0, 0, 0, "Donner la valeur absolue, comparer et classer des nombres relatifs", 9, 9, "MSN 32"],
-["9NO5.03", 0, 0, 0, "Additionner et soustraire des nombres relatifs et simplifier l'écriture d'une somme", 9, 9, "MSN 32"],
-["9NO5.04", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres relatifs", 9, 9, "MSN 32"],
-["9NO6.01", 0, 0, 0, "Représenter une fraction (géométriquement et sur une droite)", 9, 9, "MSN 32"],
-["9NO6.02", 0, 0, 0, "Comparer, encadrer et donner une approximation d'une fraction", 9, 9, "MSN 32"],
-["9NO6.03", 0, 0, 0, "Amplifier et simplifier une fraction (fraction irréductible)", 9, 9, "MSN 32"],
-["9NO6.04", 0, 0, 0, "Passer d'une écriture à l'autre (fraction, nombre décimal, pourcentage)", 9, 9, "MSN 32"],
-["9NO6.05", 0, 0, 0, "Convertir une fraction en nombre périodique", 9, 9, "MSN 32"],
-["9NO6.06", 0, 0, 0, "Convertir un nombre périodique en fraction", 9, 9, "MSN 32"],
-["9NO6.07", 0, 0, 0, "Calculer la fraction d'un tout", 9, 9, "MSN 32"],
-["9NO6.08", 0, 0, 0, "Additionner et soustraire des fractions (y compris mentalement)", 9, 9, "MSN 32"],
-["9NO6.09", 0, 0, 0, "Résoudre un problème faisant intervenir des fractions", 9, 9, "MSN 32"],
-["9GM1.01", 0, 1, 0, "Transformer des unités de longueur (m)", 9, 9, "MSN 34"],
-["9GM1.02", 0, 1, 0, "Transformer des unités de masse (g)", 9, 9, "MSN 34"],
-["9GM1.03", 0, 1, 0, "Transformer des unités d'aire (m²)", 9, 9, "MSN 34"],
-["9GM1.04", 0, 1, 0, "Transformer des unités de volume et de capacité (m³, L)", 9, 9, "MSN 34"],
-["9GM1.05", 0, 1, 0, "Transformer des unités de temps (s, min, h) et calculer des durées", 9, 9, "MSN 34"],
-["9GM1.06", 0, 1, 0, "Résoudre un problème utilisant des unités de mesure", 9, 9, "MSN 34"],
-["9GM2.01", 0, 1, 0, "Calculer le périmètre d'un polygone", 9, 9, "MSN 34"],
-["9GM2.02", 0, 1, 0, "Calculer l'aire d'un carré, d'un rectangle et d'un triangle", 9, 9, "MSN 34"],
-["9GM2.03", 0, 1, 0, "Calculer l'aire d'un parallélogramme et d'un losange (par décomposition et par formule)", 9, 9, "MSN 34"],
-["9GM2.04", 0, 1, 0, "Calculer l'aire d'un polygone par décomposition en figures simples", 9, 9, "MSN 34"],
-["9GM3.01", 0, 1, 0, "Calculer le volume et l'aire d'un cube et d'un pavé droit", 9, 9, "MSN 34"],
-["9FA1.01", 0, 2, 0, "Reconnaître une situation et un tableau de proportionnalité", 9, 9, "MSN 33"],
-["9FA1.02", 0, 2, 0, "Calculer une quatrième proportionnelle (quantité / quantité, prix, poids…)", 9, 9, "MSN 33"],
-["9FA1.03", 0, 2, 0, "Utiliser un taux de change", 9, 9, "MSN 33"],
-["9FA1.04", 0, 2, 0, "Agrandir ou réduire une figure ou une quantité", 9, 9, "MSN 33"],
-["9FA2.01", 0, 2, 0, "Écrire une expression littérale en respectant les conventions", 9, 9, "MSN 33"],
-["9FA2.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 9, 9, "MSN 33"],
-["9FA2.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un énoncé ou d'une figure", 9, 9, "MSN 33"],
-["9DO1.01", 0, 2, 0, "Lire et interpréter un diagramme", 9, 9, "MSN 33"],
-["9DO1.02", 0, 2, 0, "Réaliser un diagramme cartésien ou en colonnes", 9, 9, "MSN 33"],
-["9ES1.01", 0, 3, 0, "Connaître le vocabulaire de base (point, droite, demi-droite, segment, longueur)", 9, 9, "MSN 31"],
-["9ES1.02", 0, 3, 0, "Reconnaître et construire des droites parallèles et perpendiculaires", 9, 9, "MSN 31"],
-["9ES1.03", 0, 3, 0, "Faire un croquis et un dessin codés", 9, 9, "MSN 31"],
-["9ES1.04", 0, 3, 0, "Connaître les propriétés de la médiatrice et de la bissectrice et savoir les construire", 9, 9, "MSN 31"],
-["9ES1.05", 0, 3, 0, "Connaître la typologie des angles (nul, aigu, droit, obtus, plat, rentrant, plein)", 9, 9, "MSN 31"],
-["9ES1.06", 0, 3, 0, "Mesurer et construire un angle avec le rapporteur", 9, 9, "MSN 31"],
-["9ES2.01", 0, 3, 0, "Connaître la définition du cercle et savoir le construire", 9, 9, "MSN 31"],
-["9ES2.02", 0, 3, 0, "Connaître les propriétés des quadrilatères particuliers (parallélogramme, losange, rectangle, carré)", 9, 9, "MSN 31"],
-["9ES2.03", 0, 3, 0, "Construire un quadrilatère particulier", 9, 9, "MSN 31"],
-["9ES3.01", 0, 3, 0, "Connaître la typologie des triangles et leurs propriétés", 9, 9, "MSN 31"],
-["9ES3.02", 0, 3, 0, "Construire un triangle", 9, 9, "MSN 31"],
-["9ES3.03", 0, 3, 0, "Construire les hauteurs d'un triangle", 9, 9, "MSN 31"],
-["9ES3.04", 0, 3, 0, "Construire le cercle circonscrit et le cercle inscrit d'un triangle", 9, 9, "MSN 31"],
-["9ES3.05", 0, 3, 0, "Construire les médianes et le centre de gravité d'un triangle", 9, 9, "MSN 31"],
-["9ES3.06", 0, 3, 0, "Connaître et utiliser la somme des angles d'un triangle", 9, 9, "MSN 31"],
-["9ES4.01", 0, 3, 0, "Reconnaître, nommer et décrire les solides (cube, pavé, prisme droit : faces, arêtes, sommets)", 9, 9, "MSN 31"],
-["9ES4.02", 0, 3, 0, "Réaliser le développement d'un cube ou d'un pavé et construire le solide", 9, 9, "MSN 31"],
-["9ES4.03", 0, 3, 0, "Représenter un cube, un pavé ou un prisme droit en perspective", 9, 9, "MSN 31"],
-["9ES5.01", 0, 3, 0, "Construire l'image d'une figure par une symétrie axiale ou centrale ou par une translation", 9, 9, "MSN 31"],
-["10NO1.01", 0, 0, 0, "Effectuer les 4 opérations avec des nombres décimaux et donner un ordre de grandeur", 10, 10, "MSN 32"],
-["10NO1.02", 0, 0, 0, "Calculer une expression numérique en respectant les priorités des opérations", 10, 10, "MSN 32"],
-["10NO1.03", 0, 0, 0, "Additionner des nombres relatifs", 10, 10, "MSN 32"],
-["10NO1.04", 0, 0, 0, "Soustraire des nombres relatifs et simplifier l'écriture d'une somme algébrique", 10, 10, "MSN 32"],
-["10NO1.05", 0, 0, 0, "Multiplier et diviser des nombres relatifs (règle des signes, produit de plusieurs facteurs)", 10, 10, "MSN 32"],
-["10NO1.06", 0, 0, 0, "Calculer une expression numérique avec des nombres relatifs en respectant les priorités", 10, 10, "MSN 32"],
-["10NO1.07", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres relatifs", 10, 10, "MSN 32"],
-["10NO2.01", 0, 0, 0, "Décomposer un nombre en produit de facteurs premiers", 10, 10, "MSN 32"],
-["10NO2.02", 0, 0, 0, "Déterminer le PGDC et le PPMC de deux nombres", 10, 10, "MSN 32"],
-["10NO2.03", 0, 0, 0, "Comparer, encadrer une fraction et la placer sur une droite graduée", 10, 10, "MSN 32"],
-["10NO2.04", 0, 0, 0, "Simplifier une fraction (la rendre irréductible) et l'amplifier", 10, 10, "MSN 32"],
-["10NO2.05", 0, 0, 0, "Passer d'une écriture à l'autre (fraction, nombre décimal, pourcentage)", 10, 10, "MSN 32"],
-["10NO2.06", 0, 0, 0, "Additionner et soustraire des fractions dans Q+", 10, 10, "MSN 32"],
-["10NO2.07", 0, 0, 0, "Additionner et soustraire mentalement des fractions simples dans Q+", 10, 10, "MSN 32"],
-["10NO2.08", 0, 0, 0, "Multiplier et diviser des fractions", 10, 10, "MSN 32"],
-["10NO2.09", 0, 0, 0, "Effectuer les 4 opérations avec des fractions dans Q", 10, 10, "MSN 32"],
-["10NO2.10", 0, 0, 0, "Convertir un nombre périodique en fraction", 10, 10, "MSN 32"],
-["10NO2.11", 0, 0, 0, "Calculer un pourcentage d'une quantité et exprimer une proportion en pourcentage", 10, 10, "MSN 32"],
-["10NO2.12", 0, 0, 0, "Résoudre un problème de fractions et de pourcentages", 10, 10, "MSN 32"],
-["10NO3.01", 0, 0, 0, "Connaître les carrés parfaits et les cubes usuels", 10, 10, "MSN 32"],
-["10NO3.02", 0, 0, 0, "Calculer une racine carrée ou cubique (exacte ou à la calculatrice)", 10, 10, "MSN 32"],
-["10NO3.03", 0, 0, 0, "Encadrer une racine entre deux entiers consécutifs et la placer sur une droite", 10, 10, "MSN 32"],
-["10NO3.04", 0, 0, 0, "Comparer et classer des nombres écrits sous forme de racines", 10, 10, "MSN 32"],
-["10NO3.05", 0, 0, 0, "Écrire un grand nombre en notation scientifique (exposants positifs)", 10, 10, "MSN 32"],
-["10NO3.06", 0, 0, 0, "Écrire un petit nombre en notation scientifique (exposants négatifs)", 10, 10, "MSN 32"],
-["10NO3.07", 0, 0, 0, "Utiliser les propriétés des puissances (produit, quotient, puissance d'une puissance)", 10, 10, "MSN 32"],
-["10NO3.08", 0, 0, 0, "Calculer avec des nombres en notation scientifique", 10, 10, "MSN 32"],
-["10GM1.01", 0, 1, 0, "Calculer le périmètre d'un cercle", 10, 10, "MSN 34"],
-["10GM1.02", 0, 1, 0, "Calculer l'aire d'un disque", 10, 10, "MSN 34"],
-["10GM1.03", 0, 1, 0, "Calculer la longueur d'un arc de cercle", 10, 10, "MSN 34"],
-["10GM1.04", 0, 1, 0, "Calculer l'aire d'un secteur circulaire", 10, 10, "MSN 34"],
-["10GM1.05", 0, 1, 0, "Calculer le périmètre et l'aire d'une surface par décomposition en figures simples", 10, 10, "MSN 34"],
-["10GM1.06", 0, 1, 0, "Calculer une grandeur manquante (hauteur d'un triangle à partir de son aire, rayon à partir du périmètre…)", 10, 10, "MSN 34"],
-["10GM2.01", 0, 1, 0, "Calculer le volume d'un prisme droit", 10, 10, "MSN 34"],
-["10GM2.02", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'un prisme droit", 10, 10, "MSN 34"],
-["10GM2.03", 0, 1, 0, "Calculer le volume d'un solide par décomposition", 10, 10, "MSN 34"],
-["10GM2.04", 0, 1, 0, "Calculer le volume d'un cylindre", 10, 10, "MSN 34"],
-["10GM2.05", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'un cylindre", 10, 10, "MSN 34"],
-["10GM2.06", 0, 1, 0, "Convertir des unités de volume et de capacité (m³, dm³, L)", 10, 10, "MSN 34"],
-["10GM2.07", 0, 1, 0, "Résoudre un problème de volumes et de contenances", 10, 10, "MSN 34"],
-["10GM3.01", 0, 1, 0, "Convertir des unités de temps (s, min, h ; écritures décimale et sexagésimale)", 10, 10, "MSN 34"],
-["10GM3.02", 0, 1, 0, "Calculer des durées et des horaires", 10, 10, "MSN 34"],
-["10GM3.03", 0, 1, 0, "Calculer une vitesse, une distance ou une durée", 10, 10, "MSN 34"],
-["10GM4.01", 0, 1, 0, "Connaître le théorème de Pythagore et identifier l'hypoténuse", 10, 10, "MSN 34"],
-["10GM4.02", 0, 1, 0, "Calculer l'hypoténuse d'un triangle rectangle", 10, 10, "MSN 34"],
-["10GM4.03", 0, 1, 0, "Calculer un côté de l'angle droit", 10, 10, "MSN 34"],
-["10GM4.04", 0, 1, 0, "Utiliser le théorème de Pythagore dans une figure plane (diagonale, hauteur, problème)", 10, 10, "MSN 34"],
-["10GM4.05", 0, 1, 0, "Utiliser le théorème de Pythagore dans l'espace (diagonale d'un pavé…)", 10, 10, "MSN 34"],
-["10FA1.01", 0, 2, 0, "Appliquer les règles et conventions d'écriture (signe ×, exposants, ordre des facteurs)", 10, 10, "MSN 33"],
-["10FA1.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 10, 10, "MSN 33"],
-["10FA1.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un énoncé de problème", 10, 10, "MSN 33"],
-["10FA1.04", 0, 2, 0, "Élaborer une expression littérale à partir d'une figure géométrique (périmètre, aire)", 10, 10, "MSN 33"],
-["10FA1.05", 0, 2, 0, "Interpréter une expression littérale (la traduire en mots, l'associer à une situation)", 10, 10, "MSN 33"],
-["10FA1.06", 0, 2, 0, "Reconnaître des expressions équivalentes", 10, 10, "MSN 33"],
-["10FA1.07", 0, 2, 0, "Réduire et ordonner une somme de monômes à coefficients entiers", 10, 10, "MSN 33"],
-["10FA1.08", 0, 2, 0, "Multiplier des monômes", 10, 10, "MSN 33"],
-["10FA1.09", 0, 2, 0, "Développer un produit d'un monôme par un polynôme (simple distributivité)", 10, 10, "MSN 33"],
-["10FA2.01", 0, 2, 0, "Vérifier si un nombre est solution d'une équation", 10, 10, "MSN 33"],
-["10FA2.02", 0, 2, 0, "Résoudre une équation du type ax + b = c avec les règles d'équivalence", 10, 10, "MSN 33"],
-["10FA2.03", 0, 2, 0, "Résoudre une équation avec l'inconnue dans les deux membres", 10, 10, "MSN 33"],
-["10FA2.04", 0, 2, 0, "Résoudre une équation avec parenthèses ou fractions simples", 10, 10, "MSN 33"],
-["10FA2.05", 0, 2, 0, "Mettre un problème en équation, le résoudre et vérifier la solution", 10, 10, "MSN 33"],
-["10FA3.01", 0, 2, 0, "Utiliser une échelle (longueur réelle, longueur sur le plan, déterminer l'échelle)", 10, 10, "MSN 33"],
-["10FA3.02", 0, 2, 0, "Calculer une augmentation ou une diminution en pourcentage", 10, 10, "MSN 33"],
-["10FA3.03", 0, 2, 0, "Retrouver une valeur initiale ou un pourcentage de variation", 10, 10, "MSN 33"],
-["10FA3.04", 0, 2, 0, "Calculer et utiliser une pente (en pourcentage et comme rapport)", 10, 10, "MSN 33"],
-["10FA3.05", 0, 2, 0, "Résoudre un problème de proportionnalité", 10, 10, "MSN 33"],
-["10FA4.01", 0, 2, 0, "Lire les coordonnées d'un point et placer des points dans un repère", 10, 10, "MSN 33"],
-["10FA4.02", 0, 2, 0, "Compléter un tableau de valeurs à partir d'une expression fonctionnelle", 10, 10, "MSN 33"],
-["10FA4.03", 0, 2, 0, "Tracer x → b, x → ax, x → ax + b (a et b dans Z)", 10, 10, "MSN 33"],
-["10FA4.04", 0, 2, 0, "Tracer x → ax² à l'aide d'un tableau de valeurs", 10, 10, "MSN 33"],
-["10FA4.05", 0, 2, 0, "Reconnaître une situation de proportionnalité sur un graphique", 10, 10, "MSN 33"],
-["10DO1.01", 0, 2, 0, "Lire et interpréter des données (tableaux, horaires, statistiques)", 10, 10, "MSN 33"],
-["10DO1.02", 0, 2, 0, "Interpréter un diagramme", 10, 10, "MSN 33"],
-["10DO1.03", 0, 2, 0, "Réaliser un diagramme circulaire", 10, 10, "MSN 33"],
-["10DO1.04", 0, 2, 0, "Réaliser un diagramme en barres", 10, 10, "MSN 33"],
-["10ES1.01", 0, 3, 0, "Reconnaître, nommer et décrire le cylindre et la pyramide", 10, 10, "MSN 31"],
-["10ES1.02", 0, 3, 0, "Réaliser le développement d'un prisme droit et construire le solide", 10, 10, "MSN 31"],
-["10ES1.03", 0, 3, 0, "Représenter un prisme droit en perspective", 10, 10, "MSN 31"],
-["10ES2.01", 0, 3, 0, "Reconnaître et décrire un polygone régulier (angles, axes de symétrie)", 10, 10, "MSN 31"],
-["10ES2.02", 0, 3, 0, "Construire un polygone régulier inscrit dans un cercle", 10, 10, "MSN 31"],
-["10ES3.01", 0, 3, 0, "Construire l'image d'une figure par une rotation (centre, angle, sens)", 10, 10, "MSN 31"],
-["10ES3.02", 0, 3, 0, "Identifier les caractéristiques d'une rotation", 10, 10, "MSN 31"],
-["10ES3.03", 0, 3, 0, "Agrandir ou réduire une figure plane par proportionnalité", 10, 10, "MSN 31"],
-["11NO1.01", 0, 0, 0, "Effectuer les 4 opérations avec des nombres relatifs", 11, 11, "MSN 32"],
-["11NO1.02", 0, 0, 0, "Additionner et soustraire des fractions", 11, 11, "MSN 32"],
-["11NO1.03", 0, 0, 0, "Multiplier et diviser des fractions", 11, 11, "MSN 32"],
-["11NO1.04", 0, 0, 0, "Calculer avec des fractions relatives en respectant les priorités", 11, 11, "MSN 32"],
-["11NO1.05", 0, 0, 0, "Calculer mentalement avec des fractions dans Q+ (4 opérations)", 11, 11, "MSN 32"],
-["11NO1.06", 0, 0, 0, "Utiliser différentes écritures d'un même nombre (fraction, décimal, pourcentage, notation scientifique)", 11, 11, "MSN 32"],
-["11NO1.07", 0, 0, 0, "Écrire un nombre en notation scientifique (exposants positifs)", 11, 11, "MSN 32"],
-["11NO1.08", 0, 0, 0, "Utiliser les propriétés des puissances (exposants entiers relatifs)", 11, 11, "MSN 32"],
-["11NO1.09", 0, 0, 0, "Calculer avec des nombres en notation scientifique", 11, 11, "MSN 32"],
-["11NO1.10", 0, 0, 0, "Simplifier une racine et calculer avec des racines (propriétés des racines)", 11, 11, "MSN 32"],
-["11NO1.11", 0, 0, 0, "Utiliser la calculatrice (priorités, puissances, racines, notation scientifique)", 11, 11, "MSN 32"],
-["11DO1.01", 0, 0, 0, "Dénombrer des possibilités (liste, tableau, arbre)", 11, 11, "MSN 32"],
-["11DO1.02", 0, 0, 0, "Réaliser une expérience aléatoire et interpréter des fréquences", 11, 11, "MSN 32"],
-["11DO1.03", 0, 0, 0, "Utiliser le vocabulaire des probabilités (issue, événement, certain, impossible)", 11, 11, "MSN 32"],
-["11DO1.04", 0, 0, 0, "Calculer une probabilité en dénombrant les cas favorables et possibles", 11, 11, "MSN 32"],
-["11GM1.01", 0, 1, 0, "Calculer l'hypoténuse ou un côté de l'angle droit (application directe)", 11, 11, "MSN 34"],
-["11GM1.02", 0, 1, 0, "Utiliser le théorème de Pythagore dans un problème (croquis, figure à compléter)", 11, 11, "MSN 34"],
-["11GM1.03", 0, 1, 0, "Utiliser la réciproque du théorème pour montrer qu'un triangle est rectangle", 11, 11, "MSN 34"],
-["11GM1.04", 0, 1, 0, "Utiliser la contraposée pour montrer qu'un triangle n'est pas rectangle", 11, 11, "MSN 34"],
-["11GM2.01", 0, 1, 0, "Calculer le volume d'un cylindre", 11, 11, "MSN 34"],
-["11GM2.02", 0, 1, 0, "Calculer le volume d'une pyramide", 11, 11, "MSN 34"],
-["11GM2.03", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'une pyramide (apothème avec Pythagore)", 11, 11, "MSN 34"],
-["11GM2.04", 0, 1, 0, "Calculer le volume d'un cône", 11, 11, "MSN 34"],
-["11GM2.05", 0, 1, 0, "Calculer le volume et l'aire d'une boule / sphère", 11, 11, "MSN 34"],
-["11GM2.06", 0, 1, 0, "Calculer le volume d'un solide composé", 11, 11, "MSN 34"],
-["11GM2.07", 0, 1, 0, "Calculer une grandeur manquante (isoler une dimension dans une formule de volume)", 11, 11, "MSN 34"],
-["11GM3.01", 0, 1, 0, "Reconnaître des figures semblables et utiliser la proportionnalité des longueurs", 11, 11, "MSN 34"],
-["11GM3.02", 0, 1, 0, "Reconnaître une configuration de Thalès (triangles emboîtés, papillon)", 11, 11, "MSN 34"],
-["11GM3.03", 0, 1, 0, "Calculer une longueur avec le théorème de Thalès", 11, 11, "MSN 34"],
-["11GM3.04", 0, 1, 0, "Utiliser la réciproque du théorème de Thalès (droites parallèles)", 11, 11, "MSN 34"],
-["11GM3.05", 0, 1, 0, "Utiliser la contraposée du théorème de Thalès", 11, 11, "MSN 34"],
-["11GM3.06", 0, 1, 0, "Résoudre un problème avec le théorème de Thalès (mesure de hauteurs…)", 11, 11, "MSN 34"],
-["11FA1.01", 0, 2, 0, "Convertir des unités composées (km/h et m/s, g/cm³ et kg/m³, L/min…)", 11, 11, "MSN 33"],
-["11FA1.02", 0, 2, 0, "Calculer une vitesse moyenne, une distance ou une durée", 11, 11, "MSN 33"],
-["11FA1.03", 0, 2, 0, "Calculer une masse volumique, une masse ou un volume", 11, 11, "MSN 33"],
-["11FA1.04", 0, 2, 0, "Calculer un débit, un volume ou une durée", 11, 11, "MSN 33"],
-["11FA1.05", 0, 2, 0, "Résoudre un problème de grandeurs quotients", 11, 11, "MSN 33"],
-["11FA2.01", 0, 2, 0, "Appliquer les règles et conventions d'écriture", 11, 11, "MSN 33"],
-["11FA2.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 11, 11, "MSN 33"],
-["11FA2.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un problème, d'une figure ou d'une expression", 11, 11, "MSN 33"],
-["11FA2.04", 0, 2, 0, "Interpréter une expression littérale", 11, 11, "MSN 33"],
-["11FA2.05", 0, 2, 0, "Reconnaître des expressions équivalentes", 11, 11, "MSN 33"],
-["11FA2.06", 0, 2, 0, "Réduire et ordonner un polynôme du 1er degré à une inconnue (coefficients entiers)", 11, 11, "MSN 33"],
-["11FA2.07", 0, 2, 0, "Réduire et ordonner un polynôme de degré ≤ 3 à 3 inconnues au plus", 11, 11, "MSN 33"],
-["11FA2.08", 0, 2, 0, "Supprimer des parenthèses précédées d'un signe + ou −", 11, 11, "MSN 33"],
-["11FA2.09", 0, 2, 0, "Développer avec la simple distributivité", 11, 11, "MSN 33"],
-["11FA2.10", 0, 2, 0, "Développer avec la double distributivité", 11, 11, "MSN 33"],
-["11FA2.11", 0, 2, 0, "Développer avec les identités remarquables", 11, 11, "MSN 33"],
-["11FA2.12", 0, 2, 0, "Factoriser par mise en évidence", 11, 11, "MSN 33"],
-["11FA2.13", 0, 2, 0, "Factoriser avec les identités remarquables et le trinôme (x + a)(x + b)", 11, 11, "MSN 33"],
-["11FA2.14", 0, 2, 0, "Utiliser le calcul littéral pour prouver une propriété simple", 11, 11, "MSN 33"],
-["11FA3.01", 0, 2, 0, "Résoudre une équation du 1er degré à une inconnue", 11, 11, "MSN 33"],
-["11FA3.02", 0, 2, 0, "Résoudre une équation du 1er degré avec parenthèses ou fractions", 11, 11, "MSN 33"],
-["11FA3.03", 0, 2, 0, "Mettre un problème en équation (1er degré) et le résoudre", 11, 11, "MSN 33"],
-["11FA3.04", 0, 2, 0, "Transformer une formule (exprimer une variable en fonction des autres)", 11, 11, "MSN 33"],
-["11FA3.05", 0, 2, 0, "Résoudre une équation produit nul", 11, 11, "MSN 33"],
-["11FA3.06", 0, 2, 0, "Résoudre une équation du 2e degré par factorisation", 11, 11, "MSN 33"],
-["11FA3.07", 0, 2, 0, "Résoudre une équation du 2e degré avec la formule de Viète", 11, 11, "MSN 33"],
-["11FA3.08", 0, 2, 0, "Mettre un problème en équation du 2e degré et le résoudre", 11, 11, "MSN 33"],
-["11FA4.01", 0, 2, 0, "Vérifier qu'un couple est solution d'un système", 11, 11, "MSN 33"],
-["11FA4.02", 0, 2, 0, "Résoudre un système de 2 équations à 2 inconnues par substitution", 11, 11, "MSN 33"],
-["11FA4.03", 0, 2, 0, "Résoudre un système de 2 équations à 2 inconnues par combinaison", 11, 11, "MSN 33"],
-["11FA4.04", 0, 2, 0, "Mettre un problème en système d'équations et le résoudre", 11, 11, "MSN 33"],
-["11FA5.01", 0, 2, 0, "Placer des points et tracer une droite ou une courbe à l'aide de points", 11, 11, "MSN 33"],
-["11FA5.02", 0, 2, 0, "Tracer x → b, ax, ax + b, ax² à l'aide d'un tableau de valeurs (a et b dans Z)", 11, 11, "MSN 33"],
-["11FA5.03", 0, 2, 0, "Tracer x → b, ax, ax + b (a et b dans Q)", 11, 11, "MSN 33"],
-["11FA5.04", 0, 2, 0, "Tracer x → ax², x → a/x, x → x³ à l'aide d'un tableau de valeurs", 11, 11, "MSN 33"],
-["11FA5.05", 0, 2, 0, "Tracer x → ax² + bx + c et x → √x", 11, 11, "MSN 33"],
-["11FA5.06", 0, 2, 0, "Interpréter la pente et l'ordonnée à l'origine d'une fonction affine", 11, 11, "MSN 33"],
-["11FA5.07", 0, 2, 0, "Trouver l'expression d'une fonction affine à partir de son graphique", 11, 11, "MSN 33"],
-["11FA5.08", 0, 2, 0, "Résoudre un problème modélisé par une fonction (lecture de graphique, image, antécédent)", 11, 11, "MSN 33"],
-["11ES1.01", 0, 3, 0, "Reconnaître, nommer et décrire le cône et la sphère", 11, 11, "MSN 31"],
-["11ES1.02", 0, 3, 0, "Réaliser le développement d'un cylindre", 11, 11, "MSN 31"],
-["11ES1.03", 0, 3, 0, "Représenter un cylindre en perspective", 11, 11, "MSN 31"],
-["11ES1.04", 0, 3, 0, "Réaliser le développement d'une pyramide régulière et la représenter en perspective", 11, 11, "MSN 31"],
-["11ES1.05", 0, 3, 0, "Repérer un point dans un repère d'axes en 3D", 11, 11, "MSN 31"],
-["11ES2.01", 0, 3, 0, "Connaître et utiliser les angles adjacents et opposés par le sommet", 11, 11, "MSN 31"],
-["11ES2.02", 0, 3, 0, "Connaître et utiliser les angles alternes-internes et correspondants (droites parallèles)", 11, 11, "MSN 31"],
-["11ES2.03", 0, 3, 0, "Connaître et utiliser les angles inscrits et au centre d'un cercle", 11, 11, "MSN 31"],
-["11ES2.04", 0, 3, 0, "Connaître et utiliser la tangente au cercle", 11, 11, "MSN 31"],
-["11ES2.05", 0, 3, 0, "Connaître et utiliser le cercle de Thalès", 11, 11, "MSN 31"],
-["11ES2.06", 0, 3, 0, "Justifier un calcul d'angle par un raisonnement déductif", 11, 11, "MSN 31"],
-["11ES3.01", 0, 3, 0, "Identifier le centre et le rapport d'une homothétie", 11, 11, "MSN 31"],
-["11ES3.02", 0, 3, 0, "Construire l'image d'une figure par une homothétie", 11, 11, "MSN 31"],
-["11ES3.03", 0, 3, 0, "Décrire et identifier une similitude", 11, 11, "MSN 31"],
-["11ES3.04", 0, 3, 0, "Construire l'image d'une figure par une similitude", 11, 11, "MSN 31"]
+const rq = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd2(n, d) || 1; return [n / g, d / g]; };
+const qa = (x, y) => rq(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+const qs = (x, y) => qa(x, [-y[0], y[1]]);
+const qm = (x, y) => rq(x[0] * y[0], x[1] * y[1]);
+const qd = (x, y) => rq(x[0] * y[1], x[1] * y[0]);
+const qv = (x) => x[0] / x[1];
+const qT = (x) => frac(x[0], x[1]);
+const fT = (n, d) => (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}";
+const fP = (n, d) => (n < 0 ? "\\left(-\\frac{" + -n + "}{" + d + "}\\right)" : "\\frac{" + n + "}{" + d + "}");
+const irr = () => { let n, d; do { d = R.int(2, 9); n = R.int(1, 2 * d); } while (gcd2(n, d) !== 1 || n === d); return [n, d]; };
+
+const irrS = () => { let n, d; do { d = R.int(2, 6); n = R.int(1, d + 2); } while (gcd2(n, d) !== 1 || n === d); return [n, d]; };
+const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; return x; };
+const TR = TRAP;
+const P = (q, parts, hints, sol) => ({ q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
+const FA = " (fraction acceptée)";
+
+
+const RE = {
+1: [
+() => { let a, b; do { a = nz(-12, 12); b = nz(-12, 12); } while (a > 0 && b > 0); const A = Math.abs(a), B = Math.abs(b), same = a * b > 0;
+return Qv("Calcule : " + M(par(a) + " + " + par(b)), a + b, M(par(a) + " + " + par(b) + " = " + (a + b)) + ".",
+{ ctx: "addition", guide: [same ? GS("Même signe : on additionne les distances à zéro. " + M(A + " + " + B) + " = ?", A + B, M(A + B) + ".") : GS("Signes contraires : la plus grande distance moins la plus petite. " + M(Math.max(A, B) + " - " + Math.min(A, B)) + " = ?", Math.abs(A - B), M(Math.abs(A - B)) + "."), GS("Résultat (avec son signe) ?", a + b, M(a + b) + ".")],
+traps: [TR(-(a + b), "Signe du résultat : celui du nombre le plus loin de zéro."), TR(A + B === Math.abs(a + b) ? a - b : (a < 0 ? -1 : 1) * (A + B), "Signes contraires : on soustrait les distances.")] }); },
+() => { const a = nz(-12, 12), b = -R.int(2, 12);
+return Qv("Calcule : " + M(par(a) + " - " + par(b)), a - b, "Soustraire un nombre négatif, c'est ajouter son opposé : " + M(par(a) + " + " + -b + " = " + (a - b)) + ".",
+{ ctx: "moins-negatif", guide: [GS("On remplace " + M("- " + par(b)) + " par " + M("+ " + -b) + ". " + M(par(a) + " + " + -b) + " = ?", a - b, M(a - b) + ".")], traps: [TR(a + b, "« − (" + b + ") » devient « + " + -b + " »."), TR(-(a - b), "Vérifie le signe du résultat.")] }); },
+() => { let a, b; do { a = nz(-9, 9); b = nz(-9, 9); } while ((a > 0 && b > 0) || Math.abs(a) === 1 || Math.abs(b) === 1); const div = R.rand() < 0.5, p = a * b;
+return div ? Qv("Calcule : " + M(par(p) + " : " + par(b)), a, "Signe : " + (p * b > 0 ? "même signe → +" : "signes contraires → −") + " ; " + M(Math.abs(p) + " : " + Math.abs(b) + " = " + Math.abs(a)) + " : " + M(a) + ".", { ctx: "division", guide: [GS("Le résultat est-il positif (1) ou négatif (−1) ?", Math.sign(a), p * b > 0 ? "Même signe : positif." : "Signes contraires : négatif."), GS("Résultat ?", a, M(a) + ".")], traps: [TR(-a, "Règle des signes : même signe → +, signes contraires → −.")] })
+: Qv("Calcule : " + M(par(a) + " \\cdot " + par(b)), p, "Signe : " + (a * b > 0 ? "même signe → +" : "signes contraires → −") + " ; " + M(Math.abs(a) + " \\cdot " + Math.abs(b) + " = " + Math.abs(p)) + " : " + M(p) + ".", { ctx: "produit", guide: [GS("Le résultat est-il positif (1) ou négatif (−1) ?", Math.sign(p), a * b > 0 ? "Même signe : positif." : "Signes contraires : négatif."), GS("Résultat ?", p, M(p) + ".")], traps: [TR(-p, "Règle des signes : même signe → +, signes contraires → −."), TR(a + b, "C'est un produit.")] }); },
+
+
+() => { const t0 = -R.int(2, 15), up = R.rand() < 0.5, d = R.int(5, 20), x = pk([["Le matin, il fait " + M(t0) + " °C. La température " + (up ? "monte" : "baisse") + " de " + M(d) + " °C. Quelle température fait-il ensuite (en °C) ?", "temperature"], ["Un plongeur est à " + M(t0) + " m (sous la surface). Il " + (up ? "remonte" : "descend") + " de " + M(d) + " m. À quelle altitude est-il ensuite (en m) ?", "plongeur"]]), v = up ? t0 + d : t0 - d; if (x[1] === "plongeur" ? up && v >= 0 : v < -25) return null;
+return Qv(x[0], v, M(t0 + (up ? " + " : " - ") + d + " = " + v) + ".",
+{ ctx: x[1], guide: [GS("Calcul " + M(par(t0) + (up ? " + " : " - ") + d) + " = ?", v, M(v) + ".")], traps: [TR(up ? -(Math.abs(t0) + d) : Math.abs(t0) - d, up ? "Monter, c'est ajouter : " + t0 + " + " + d + "." : "Descendre, c'est soustraire : on s'éloigne encore de zéro."), TR(-v, "Vérifie le signe.")] }); },
 ],
+2: [
+() => { const a = nz(-9, 9), b = R.int(2, 6), c = nz(-6, 6);
+return Qv("Calcule : " + M(par(a) + " - " + b + " \\cdot " + par(c)), a - b * c, M(par(a) + " - " + par(b * c) + " = " + (a - b * c)) + ".",
+{ ctx: "priorite", guide: [GS("D'abord le produit " + M(b + " \\cdot " + par(c)) + " ?", b * c, M(b * c) + "."), GS("Puis " + M(par(a) + " - " + par(b * c)) + " ?", a - b * c, M(a - b * c) + ".")], traps: [TR((a - b) * c, "La multiplication passe avant la soustraction."), TR(a + b * c, "Soustraire " + par(b * c) + " : attention au signe.")] }); },
+() => { let ns, ops; do { ns = [nz(-9, 9), nz(-12, 12), nz(-9, 9), nz(-12, 12)]; ops = [pk(["+", "-"]), pk(["+", "-"]), pk(["+", "-"])]; } while (ns.filter((n) => n < 0).length < 2 || !ops.some((o, i) => o === "-" && ns[i + 1] < 0)); const v = ns.reduce((s, n, i) => (i ? (ops[i - 1] === "+" ? s + n : s - n) : n), 0);
+const txt = ns.map((n, i) => (i ? " " + ops[i - 1] + " " : "") + (i ? par(n) : n)).join(""), simp = ns.map((n, i) => (i ? (ops[i - 1] === "+" ? n : -n) : n));
+return Qv("Calcule : " + M(txt), v, "On écrit tout en additions : " + M(simp.map((n, i) => (i ? (n < 0 ? " - " + -n : " + " + n) : n)).join("")) + " = " + M(v) + ".",
+{ ctx: "suite", guide: [GS("Somme des termes positifs (après avoir transformé les « − (−) ») ?", simp.filter((n) => n > 0).reduce((s, n) => s + n, 0), "Termes positifs : " + simp.filter((n) => n > 0).join(", ") + "."), GS("Somme des termes négatifs ?", simp.filter((n) => n < 0).reduce((s, n) => s + n, 0), "Termes négatifs : " + simp.filter((n) => n < 0).join(", ") + "."), GS("Résultat ?", v, M(v) + ".")], traps: [TR(ns.reduce((s, n, i) => (i ? (ops[i - 1] === "+" ? s + n : s + n) : n), 0), "« − (−a) » devient « + a » : le signe compte."), TR(-v, "Vérifie le signe final.")] }); },
+() => { const a = pk([2, 3, 4, 5]), n = pk([2, 3, 4]), neg = R.rand() < 0.5, v = neg ? -(a ** n) : (-a) ** n;
+return Qv("Calcule : " + M(neg ? "-" + a + "^" + n : "(-" + a + ")^" + n), v, neg ? "L'exposant porte seulement sur " + M(a) + " : " + M("-(" + a + "^" + n + ") = " + v) + "." : "Le négatif est multiplié " + n + " fois : " + (n % 2 ? "nombre impair de facteurs négatifs, résultat négatif" : "nombre pair de facteurs, résultat positif") + " : " + M(v) + ".",
+{ ctx: neg ? "puiss-sans-par" : "puiss-par", guide: [GS(M(a + "^" + n) + " = ?", a ** n, M(a ** n) + "."), GS("Avec le signe ?", v, M(v) + ".")], traps: [TR(-v, neg ? "Sans parenthèses, −" + a + "^" + n + " = −(" + a + "^" + n + ")." : "(−" + a + ")^" + n + " : signe + si l'exposant est pair, − s'il est impair."), TR(-a * n, "Une puissance n'est pas un produit par l'exposant.")] }); },
+() => { const lo = -R.int(3, 15), hi = R.int(2, 20), x = pk([["La température la plus basse de la journée est " + M(lo) + " °C et la plus haute " + M(hi) + " °C. Quel est l'écart de température (en °C) ?", "ecart-temp"], ["Un sous-marin est à " + M(lo * 10) + " m (sous le niveau de la mer) et un avion vole à " + M(hi * 100) + " m d'altitude. Quelle distance verticale les sépare (en m) ?", "denivele"]]), v = x[1] === "denivele" ? hi * 100 - lo * 10 : hi - lo;
+return Qv(x[0], v, "Écart = plus grand − plus petit : " + M((x[1] === "denivele" ? hi * 100 : hi) + " - " + par(x[1] === "denivele" ? lo * 10 : lo) + " = " + v) + ".",
+{ ctx: x[1], guide: [GS("Écart " + M((x[1] === "denivele" ? hi * 100 : hi) + " - " + par(x[1] === "denivele" ? lo * 10 : lo)) + " ?", v, M(v) + ".")], traps: [TR(x[1] === "denivele" ? hi * 100 + lo * 10 : hi + lo, "Soustraire un négatif, c'est ajouter : l'écart est plus grand que " + (x[1] === "denivele" ? hi * 100 : hi) + ".")] }); },
+],
+3: [
 
-q: {"9NO1.01":["decread@1","numer"],"9NO1.02":["decread@3"],"9NO1.03":["decread@12"],"9NO1.05":["deccomp"],"9NO1.06":["decarr@2"],"9NO1.07":["decarr@13"],"9NO2.02":["ordgr"],"9NO2.03":["decadd"],"9NO2.04":["dec10"],"9NO2.05":["decmul"],"9NO2.06":["decdiv"],"9NO2.07":["decprob"],"9NO3.01":["pow9"],"9NO3.02":["prio"],"9NO3.03":["tradexpr"],"9GM1.01":["ulong"],"9GM1.02":["ulong@12"],"9GM1.03":["uaire"],"9GM1.04":["uvol"],"9GM1.05":["utemps"],"9GM1.06":["ulong@3"],"9ES1.05":["angtype"],"9ES2.02":["quadri"],"9ES3.06":["angtri@12"],"9NO4.01":["multdiv"],"9NO4.02":["divcrit"],"9NO4.03":["premiers"],"9NO4.04":["arith@12"],"9NO4.05":["arith@3"],"9GM2.01":["perim"],"9GM2.02":["aire1"],"9GM2.03":["aire2"],"9GM2.04":["aire3"],"9NO5.01":["relrep@23"],"9NO5.02":["relrep@1"],"9NO5.03":["reladd@12"],"9NO5.04":["reladd@3"],"9ES4.01":["solides"],"9GM3.01":["volpave"],"9NO6.02":["fracrep"],"9NO6.03":["fracsimp"],"9NO6.04":["fracconv@1"],"9NO6.05":["fracper@12"],"9NO6.06":["fracper@3"],"9NO6.07":["fractout@12"],"9NO6.08":["fracadd@12"],"9NO6.09":["fractout@3"],"9FA1.01":["proptab"],"9FA1.02":["prop"],"9FA1.03":["change"],"9FA1.04":["agrand"],"9FA2.02":["valnum"],"9FA2.03":["litelab"],"9ES5.01":["symetries","isom"],"9DO1.01":["fctlec"],"10NO1.01":["decadd","decmul","decdiv","ordgr"],"10NO1.02":["prio@12"],"10NO1.03":["reladd@1"],"10NO1.04":["reladd@23"],"10NO1.05":["rel@1"],"10NO1.06":["rel@23","prio@3"],"10GM1.01":["disque@1"],"10GM1.02":["disque@2"],"10GM1.03":["disque@3"],"10GM1.04":["disque@3"],"10GM1.05":["aire3"],"10GM1.06":["grandmanq"],"10NO2.01":["premiers@23"],"10NO2.02":["arith"],"10NO2.03":["fracrep"],"10NO2.04":["fracsimp"],"10NO2.05":["fracconv"],"10NO2.06":["fracadd@12"],"10NO2.07":["fracadd@1"],"10NO2.08":["fracmul"],"10NO2.09":["fracops"],"10NO2.10":["fracper@3"],"10NO2.11":["pct@1"],"10NO2.12":["pct@23","fractout@3"],"10ES1.01":["solides@23"],"10GM2.01":["vol"],"10GM2.02":["airelat@1"],"10GM2.03":["voldecomp@12"],"10GM2.04":["vol"],"10GM2.05":["airelat@23"],"10GM2.06":["uvol"],"10GM2.07":["voldecomp@3"],"10GM3.01":["utemps@12"],"10GM3.02":["utemps@3"],"10GM3.03":["vitesse"],"10NO3.01":["carres@1"],"10NO3.02":["rac@1","carres@2"],"10NO3.03":["racenc@1"],"10NO3.04":["racenc@23"],"10NO3.05":["sci@1"],"10NO3.06":["sci@2"],"10NO3.07":["puiss"],"10NO3.08":["scicalc"],"10FA1.01":["litconv"],"10FA1.02":["valnum"],"10FA1.06":["litconv"],"10FA1.03":["litelab@13"],"10FA1.04":["litelab@2"],"10FA1.07":["reduire@12"],"10FA1.08":["monomes"],"10FA1.09":["distrib"],"10GM4.02":["pyth@1"],"10GM4.03":["pyth@1"],"10GM4.04":["pythfig@1","pyth@23"],"10GM4.05":["pythfig@23"],"10FA2.01":["eqverif@12"],"10FA2.02":["eq1@1"],"10FA2.03":["eq1@12"],"10FA2.04":["eqfrac"],"10FA2.05":["probeq"],"10FA3.01":["echelle"],"10FA3.02":["pctvar@1"],"10FA3.03":["pctvar@23"],"10FA3.04":["pente"],"10FA3.05":["prop"],"10FA4.01":["repere"],"10FA4.02":["tabval@12"],"10FA4.03":["affine@1"],"10FA4.05":["fctlec"],"10ES2.01":["polyreg","angtri@3"],"10ES3.01":["rotation@3"],"10ES3.02":["rotation@12"],"10ES3.03":["agrand"],"10DO1.01":["diagr@13"],"10DO1.03":["diagr@2"],"11NO1.01":["rel"],"11NO1.02":["fracadd"],"11NO1.03":["fracmul"],"11NO1.04":["fracops"],"11NO1.05":["fracadd@1","fracmul@1"],"11NO1.06":["fracconv"],"11NO1.07":["sci@1"],"11NO1.08":["puiss"],"11NO1.09":["scicalc"],"11NO1.10":["racprop"],"11GM1.01":["pyth@1"],"11GM1.02":["pyth@23","pythfig"],"11GM1.03":["pythrec"],"11GM1.04":["pythrec"],"11ES1.01":["volcone"],"11ES1.05":["repere3d"],"11GM2.01":["vol"],"11GM2.02":["volcone"],"11GM2.03":["airepyr"],"11GM2.04":["volcone"],"11GM2.05":["volcone"],"11GM2.06":["volcomp"],"11GM2.07":["volmanq"],"11FA1.01":["ucomp@12"],"11FA1.02":["vitesse"],"11FA1.03":["gquot@12"],"11FA1.04":["gquot@3"],"11FA1.05":["ucomp@3"],"11FA2.02":["valnum"],"11FA2.03":["litelab"],"11FA2.06":["reduire@1"],"11FA2.07":["reduire@23"],"11FA2.08":["parenth"],"11FA2.09":["distrib@1"],"11FA2.10":["distrib@23"],"11FA2.11":["idrem"],"11FA2.12":["factor@1"],"11FA2.13":["factor@23"],"11FA2.14":["demoalg"],"11FA3.01":["eq1@1"],"11FA3.02":["eqfrac","eq1@2"],"11FA3.03":["probeq"],"11FA3.04":["formule"],"11FA3.05":["eq2"],"11FA3.06":["eq2fact"],"11FA3.07":["eq2disc"],"11FA3.08":["probeq2"],"11ES2.01":["angles"],"11ES2.02":["angles"],"11ES2.03":["angles"],"11ES2.05":["cercthales"],"11ES2.06":["angles"],"11GM3.01":["thales","simil"],"11GM3.02":["thales"],"11GM3.03":["thales"],"11GM3.04":["thalesrec"],"11GM3.05":["thalesrec"],"11GM3.06":["thales"],"11FA4.01":["sys2"],"11FA4.02":["sys2"],"11FA4.03":["sys2"],"11FA4.04":["sysprob"],"11FA5.01":["repere"],"11FA5.02":["tabval","repere"],"11FA5.03":["affine"],"11FA5.04":["tabval","fctlec"],"11FA5.05":["tabval","repere"],"11FA5.06":["affine","tabval"],"11FA5.07":["affine"],"11FA5.08":["fctlec","affine"],"11ES3.01":["simil"],"11ES3.02":["simil"],"11ES3.03":["simil"],"11ES3.04":["simil"],"11DO1.01":["denombr"],"11DO1.02":["proba"],"11DO1.03":["proba"],"11DO1.04":["proba"]},
+() => { const a = pk([2, 3]), n = pk([2, 3]), b = nz(-5, 5), c = -R.int(2, 6), k = pk([3, 5]), t1 = (-a) ** n, t2 = b * c, t3 = (-1) ** k, v = t1 - t2 + t3;
+return Qv("Calcule : " + M("(-" + a + ")^" + n + " - " + par(b) + " \\cdot " + par(c) + " + (-1)^" + k), v,
+M("(-" + a + ")^" + n + " = " + t1) + ", " + M(par(b) + " \\cdot " + par(c) + " = " + t2) + ", " + M("(-1)^" + k + " = " + t3) + " ; " + M(t1 + " - " + par(t2) + " + " + par(t3) + " = " + v) + ".",
+{ ctx: "puiss-prio", guide: [GS(M("(-" + a + ")^" + n) + " = ?", t1, M(t1) + (n % 2 ? " (exposant impair : négatif)." : " (exposant pair : positif).")), GS(M(par(b) + " \\cdot " + par(c)) + " = ?", t2, M(t2) + "."), GS("Résultat ?", v, M(v) + ".")],
+traps: [TR(-(a ** n) - t2 + t3, "(−" + a + ")^" + n + " : les parenthèses comptent."), TR(t1 + t2 + t3, "Soustraire " + par(t2) + " : attention au signe."), TR(t1 - t2 - t3, "(−1)^" + k + " = −1 (exposant impair).")] }); },
 
-f: {"9ES3.06":{"angtri":["quadrilatere","isocele","triangle","sommet","parallelogramme","exterieur","proportion","trois-egaux","trapeze","ecarts"]},"10ES2.01":{"angtri":["polygone","nb-cotes"]},"10GM2.01":{"vol":["pave","aquarium","trapeze","bac","prisme"]},"10GM2.04":{"vol":["tuyau","airecyl","cylindre","canette","verre","conserve"]},"11GM2.01":{"vol":["tuyau","airecyl","cylindre","canette","verre","conserve"]},"11ES1.01":{"volcone":["sphere-boule","revol-diametre","revolution","section-forme","generatrice","section-rayon","rayon-depuis-g","coupe-axiale","section-distance"]},"11GM2.02":{"volcone":["pyr","pyrrect","pyrcube"]},"11GM2.04":{"volcone":["cone","conegen","cornet","erreur"]},"11GM2.05":{"volcone":["boule","demiboule","boule3","sphere"]},"11GM3.01":{"simil":["cote","rapport","erreur","kdepuisaire","aire","maquette","aire-perimetre","semblables-oui-non"],"thales":["semblables","semblables-aire"]},"11GM3.02":{"thales":["egalite","papillon","papillon-dec","papillon-somme"]},"11GM3.03":{"thales":["DE","AE","DB","decimal","erreur","trapeze","equation","papillon","papillon-dec","papillon-somme"]},"11GM3.04":{"thalesrec":["AC","AB","decimaux","EC","prouver-calculer","papillon","papillon-BC","para-oui-non"]},"11GM3.05":{"thalesrec":["contraposee","compter","compter-decimaux","toit","etagere","para-oui-non","para-somme","papillon-oui-non"]},"11GM3.06":{"thales":["arbre","immeuble","mat","homme-ombre","riviere","etang","puits"]},"11ES3.01":{"simil":["rapport-dist","rapport-classe","rapport-grille","rapport-para","projection-projecteur","projection-ombre","projection-stenope","centre-grille","centre-calc"]},"11ES3.02":{"simil":["image-origine","image-centre","image-antecedent","distance-AA","image-triangle","longueur-image","proprietes","aire-retour"]},"11ES3.03":{"simil":["semblables-oui-non","simi-rapport","composee","cote","rapport","aire","kdepuisaire","erreur","maquette","aire-perimetre"]},"11ES3.04":{"simil":["simi-image","composee-plus"]},"11DO1.01":{"denombr":["menu","tenue","pizza","cadenas","code","sequences","questionnaire","menu-contrainte","podium","election","livres","file","relais","code-diff","jetons-liste","nombres-sans-remise","des-compte","seq-k","nombres-remise","des-ou","poignees","diagonales","tournoi","tournoi-ar","complement"]},"11DO1.02":{"proba":["frequence","frequence-attendue","estimer-composition"]},"11DO1.03":{"proba":["vocabulaire","vrai-faux","somme-un","tombola","ampoules","defauts","erreur"]},"11DO1.04":{"proba":["urne","de-pair","de-mult3","de-premier","de-sup4","mot","cartes","urne-ajout","tableau-et","tableau-ou","venn","venn-seul","tableau-pct","somme","produit","pieces","remise","sans-remise-2e","sans-remise-rr","sans-remise-rv","meme-couleur","au-moins-de2","au-moins-pieces3","au-moins-de3","nombres-proba","strategie"]},"11ES2.01":{"angles":["oppose","adjacent","plat-trois","plat","tri-exterieur"]},"11ES2.02":{"angles":["correspondants","alternes","co-internes","alternes-externes","deux-etapes","equation","chaine-proprietes","para-triangle","para-iso"]},"11ES2.03":{"angles":["centre","inscrit","meme-arc","iso-rayons","isocele","inscrit-base","inscrit-obtus","meme-arc-tri","quadri-inscrit","chaine-cercle","chaine-diametre","equation-cercle"]},"11ES2.05":{"cercthales":["thales-sommet","angle","decoupe","cote","circonscrit","aire","milieu","rectangle-oc","angle-chaine","sur-cercle"]},"11ES2.06":{"angles":["propriete","paralleles-ou-non","chaine-cercle","chaine-diametre","para-iso","tri-exterieur","meme-arc-tri"]},"11FA4.01":{"sys2":["verif","special","verif-param","lecture-graphe"]},"11FA4.02":{"sys2":["subst","subst-x","subst-isoler","cinema","piscine","droite"]},"11FA4.03":{"sys2":["addition","combin","fraction","ordonner","erreur","fracsys","abonnement"]},"10FA4.05":{"fctlec":["reco-tableau","reco-situation","reco-graphe","coef-graphe"]},"11FA5.01":{"repere":["sur-courbe","ordonnee-point","point-tableau","sommet-lu","abscisse-point","intrus-tableau","coupe-axes","param-point","sommet-tableau","inter-calc","inter-lu"]},"11FA5.02":{"tabval":["image-frac","image-quad","antecedent","image-frac2","antecedent-frac","image-quad-frac"],"repere":["point-tableau","intrus-tableau","sommet-tableau"]},"11FA5.03":{"affine":["coef-expr","type-fonction","trace-pente","pente-lue"]},"11FA5.04":{"tabval":["image-puiss","expr-tableau"],"fctlec":["type-graphe","type-tableau"]},"11FA5.05":{"tabval":["image-quad","image-quad-frac","image-racine","autre-antecedent"],"repere":["sommet-tableau","sommet-lu"]},"11FA5.06":{"affine":["interpreter","situation-tableau","situation-2pts","coef-expr"],"tabval":["situation-coef","pourcent"]},"11FA5.07":{"affine":["pente-lue","expr-graphe","expr-graphe-frac","f0-donne","deux-points","deux-points-frac"]},"11FA5.08":{"fctlec":["image-lue","antecedents-lus","nb-antecedents","inter-lue","eq-k-lue","eq-graph-verif","situation-lecture","tarifs","volumes-egaux"],"affine":["tarifs-egal"]}},
+() => { const a = nz(-6, 6), b = R.int(1, 6), c = R.int(7, 12), d = pk([2, 3, -2]), e = nz(-9, 9), in1 = b - c, in2 = a - in1 * d, v = -in2 + e;
+return Qv("Calcule : " + M("-[" + a + " - (" + b + " - " + c + ") \\cdot " + par(d) + "] + " + par(e)), v,
+M(b + " - " + c + " = " + in1) + " ; " + M(a + " - " + par(in1) + " \\cdot " + par(d) + " = " + a + " - " + par(in1 * d) + " = " + in2) + " ; " + M("-" + par(in2) + " + " + par(e) + " = " + v) + ".",
+{ ctx: "crochets", guide: [GS("D'abord la parenthèse " + M(b + " - " + c) + " ?", in1, M(in1) + "."), GS("Puis le crochet " + M("[" + a + " - " + par(in1) + " \\cdot " + par(d) + "]") + " ?", in2, M(in2) + "."), GS("Résultat ?", v, M("-" + par(in2) + " + " + par(e) + " = " + v) + ".")],
+traps: [TR(in2 + e, "Le signe − devant le crochet change le signe de tout le crochet."), TR(-((a - in1) * d) + e, "La multiplication passe avant la soustraction dans le crochet.")] }); },
+() => { const a = nz(-6, 6), b = nz(-6, 6), c = nz(-6, 6), d = nz(-6, 6), e = pk([2, -2, 3, -3, 4]); const t = (a - b) * (c - d); if (t % e || a === b || c === d) return null;  const v = t / e;
+return Qv("Calcule : " + M("\\frac{(" + a + " - " + par(b) + ") \\cdot (" + c + " - " + par(d) + ")}{" + e + "}"), v, M("(" + (a - b) + ") \\cdot (" + (c - d) + ") = " + t) + ", puis " + M(t + " : " + par(e) + " = " + v) + ".",
+{ ctx: "fraction-rel", guide: [GS(M(a + " - " + par(b)) + " ?", a - b, M(a - b) + "."), GS(M(c + " - " + par(d)) + " ?", c - d, M(c - d) + "."), GS("Résultat ?", v, M(v) + ".")], traps: [TR(-v, "Compte les facteurs négatifs pour le signe."), TR(((a + b) * (c + d)) / e, "Soustraire un négatif, c'est ajouter.")] }); },
+() => { const x = -R.int(1, 4), a = pk([2, 3, -1]), b = nz(-5, 5), c = nz(-6, 6), v = a * x * x + b * x + c;
+return Qv("Calcule la valeur de " + M((a === 1 ? "" : a === -1 ? "-" : a) + "x^2" + (b < 0 ? " - " + -b : " + " + b) + "x" + (c < 0 ? " - " + -c : " + " + c)) + " pour " + M("x = " + x) + ".", v, M(a + " \\cdot " + par(x) + "^2" + (b < 0 ? " - " + -b : " + " + b) + " \\cdot " + par(x) + (c < 0 ? " - " + -c : " + " + c) + " = " + a * x * x + (b * x < 0 ? " - " + -b * x : " + " + b * x) + (c < 0 ? " - " + -c : " + " + c) + " = " + v) + ".",
+{ ctx: "valeur-x", guide: [GS(M(par(x) + "^2") + " ?", x * x, M(x * x) + " (positif)."), GS(M(b + " \\cdot " + par(x)) + " ?", b * x, M(b * x) + "."), GS("Résultat ?", v, M(v) + ".")], traps: [TR(-a * x * x + b * x + c, "(" + x + ")² = " + x * x + " est positif."), TR(a * x * x - b * x + c, "Attention au signe de " + b + " · (" + x + ").")] }); },
+() => { const ts = Array.from({ length: pk([4, 5]) }, () => R.int(-8, 6)), s = ts.reduce((a, b) => a + b, 0); if (s % ts.length || Math.abs(s / ts.length) <= 1) return null; const v = s / ts.length;
+return Qv("Températures relevées à midi pendant " + M(ts.length) + " jours : " + ts.map((t) => M(t)).join(" ; ") + " (en °C). Quelle est la température moyenne ?", v, "Somme " + M(s) + ", divisée par " + M(ts.length) + " : " + M(v) + " °C.",
+{ ctx: "moyenne", guide: [GS("Somme des températures ?", s, M(s) + "."), GS("Moyenne ?", v, M(s + " : " + ts.length + " = " + v) + ".")], traps: [TR(ts.reduce((a, b) => a + Math.abs(b), 0) / ts.length, "Les températures négatives se soustraient."), TR(-v, "Vérifie le signe de la somme.")] }); },
+() => { const a = R.int(2, 6), b = R.int(2, 5), c = R.int(2, 4), sgn = [pk([1, -1]), pk([1, -1]), pk([1, -1])], A = sgn[0] * a * b * c, v = (A / (sgn[1] * b)) * (sgn[2] * c);
+return Qv("Calcule : " + M(par(A) + " : " + par(sgn[1] * b) + " \\cdot " + par(sgn[2] * c)), v, "Division et multiplication ont la même priorité : on les effectue dans l'ordre, de gauche à droite. " + M(par(A) + " : " + par(sgn[1] * b) + " = " + A / (sgn[1] * b)) + ", puis " + M(par(A / (sgn[1] * b)) + " \\cdot " + par(sgn[2] * c) + " = " + v) + ".",
+{ ctx: "gauche-droite", guide: [GS("· et : ont la même priorité : on commence par la gauche. La division d'abord ?", A / (sgn[1] * b), M(A / (sgn[1] * b)) + "."), GS("Puis la multiplication ?", v, M(v) + ".")], traps: [TR(A / (sgn[1] * b * sgn[2] * c), "Multiplications et divisions : de gauche à droite."), TR(-v, "Compte les signes négatifs.")] }); },
+],
 };
+
+
+const FO = {
+1: [
+() => { let b, e; do { b = R.int(2, 6); e = R.int(2, 8); } while (b === e); const a = R.int(1, b - 1), c = R.int(1, 2 * e), n = a * e - c * b, d = b * e; if (n >= 0 || gcd2(a, b) !== 1 || gcd2(c, e) !== 1) return null;
+return Qv("Calcule et simplifie : " + M(fT(a, b) + " - " + fT(c, e)) + FA, n / d, M("\\frac{" + a * e + "}{" + d + "} - \\frac{" + c * b + "}{" + d + "} = " + frac(n, d)) + " : le résultat est négatif.",
+{ ctx: "diff-negative", guide: [GS("Dénominateur commun " + M(b + " \\cdot " + e) + " ?", d, M(d) + "."), GS("Numérateur " + M(a * e + " - " + c * b) + " ?", n, M(n) + "."), GS("Résultat simplifié" + FA + " ?", n / d, M(frac(n, d)) + ".")], traps: [TR(-n / d, "Le résultat est négatif : la 2e fraction est plus grande."), TR((a - c) / (b - e || 1), "On ne soustrait pas les dénominateurs.")] }); },
+() => { const [a, b] = irr(), [c, e] = irr(), x = rq(-a * c, b * e);
+return Qv("Calcule et simplifie : " + M(fP(-a, b) + " \\cdot " + fT(c, e)) + FA, qv(x), "Signe − ; " + M("\\frac{" + a + " \\cdot " + c + "}{" + b + " \\cdot " + e + "} = " + qT([a * c, b * e])) + " : " + M(qT(x)) + ".",
+{ ctx: "produit", guide: [GS("Signe : positif (1) ou négatif (−1) ?", -1, "Négatif fois positif : négatif."), GS("Résultat" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(-qv(x), "Négatif fois positif : le résultat est négatif."), TR(-(a * e) / (b * c), "Pour multiplier, on ne prend pas l'inverse.")] }); },
+() => { const [a, b] = irr(), [c, e] = irr(), x = qd([-a, b], [c, e]);
+return Qv("Calcule et simplifie : " + M(fP(-a, b) + " : " + fT(c, e)) + FA, qv(x), "Diviser, c'est multiplier par l'inverse : " + M(fP(-a, b) + " \\cdot \\frac{" + e + "}{" + c + "} = " + qT(x)) + ".",
+{ ctx: "quotient", guide: [GS("Inverse de " + M(fT(c, e)) + FA + " ?", e / c, M("\\frac{" + e + "}{" + c + "}") + "."), GS("Résultat" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(-(a * c) / (b * e), "Diviser, c'est multiplier par l'INVERSE."), TR(-qv(x), "Négatif divisé par positif : négatif.")] }); },
+],
+2: [
+() => { const [a, b] = irr(), [c, e] = irr(), [f, g] = irr(), sgn = pk([1, -1]), x = qa([a, b], qm([sgn * c, e], [f, g]));
+return Qv("Calcule et simplifie : " + M(fT(a, b) + (sgn < 0 ? " - " : " + ") + fT(c, e) + " \\cdot " + fT(f, g)) + FA, qv(x), "Le produit d'abord : " + M(fT(c, e) + " \\cdot " + fT(f, g) + " = " + qT(qm([c, e], [f, g]))) + ", puis " + M(qT(x)) + ".",
+{ ctx: "priorite", guide: [GS("Produit " + M(fT(c, e) + " \\cdot " + fT(f, g)) + FA + " ?", qv(qm([c, e], [f, g])), M(qT(qm([c, e], [f, g]))) + "."), GS("Résultat" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(qv(qm(qa([a, b], [sgn * c, e]), [f, g])), "La multiplication passe avant l'addition.")] }); },
+() => { const [a, b] = irr(), [c, e] = irr(), [f, g] = irr(), x = qs([a, b], qs([c, e], [f, g]));
+return Qv("Calcule et simplifie : " + M(fT(a, b) + " - \\left(" + fT(c, e) + " - " + fT(f, g) + "\\right)") + FA, qv(x), "Parenthèse : " + M(qT(qs([c, e], [f, g]))) + " ; puis " + M(fT(a, b) + " - " + (qv(qs([c, e], [f, g])) < 0 ? "\\left(" + qT(qs([c, e], [f, g])) + "\\right)" : qT(qs([c, e], [f, g]))) + " = " + qT(x)) + ".",
+{ ctx: "parenthese", guide: [GS("Parenthèse" + FA + " ?", qv(qs([c, e], [f, g])), M(qT(qs([c, e], [f, g]))) + "."), GS("Résultat" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(qv(qs(qs([a, b], [c, e]), [f, g])), "Le « − » devant la parenthèse change le signe de " + fT(f, g).replace(/\\frac\{(\d+)\}\{(\d+)\}/, "$1/$2") + ".")] }); },
+() => { const [a, b] = irr(), [c, d] = irr(), k = pk([2, 3, -2, 4]), x = qd(qs([a, b], [c, d]), [k, 1]);
+return Qv("Calcule et simplifie : " + M("\\left(" + fT(a, b) + " - " + fT(c, d) + "\\right) : " + par(k)) + FA, qv(x), "Parenthèse : " + M(qT(qs([a, b], [c, d]))) + ", divisée par " + M(par(k)) + " : " + M(qT(x)) + ".",
+{ ctx: "div-entier", guide: [GS("Parenthèse" + FA + " ?", qv(qs([a, b], [c, d])), M(qT(qs([a, b], [c, d]))) + "."), GS("Divisée par " + M(par(k)) + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(qv(qm(qs([a, b], [c, d]), [k, 1])), "Diviser par " + k + ", c'est multiplier par 1/" + k + "."), TR(-qv(x), "Attention au signe.")] }); },
+],
+3: [
+() => { const [a, b] = irrS(), [c, d] = irrS(), [e, f] = irrS(), [g, h] = irrS(), num = qs([a, b], [c, d]), den = qa([e, f], [g, h]); if (num[0] === 0) return null; const x = qd(num, den); if (Math.abs(x[0]) > 60 || Math.abs(x[1]) > 60) return null;
+return Qv("Calcule et simplifie : " + M("\\dfrac{" + fT(a, b) + " - " + fT(c, d) + "}{" + fT(e, f) + " + " + fT(g, h) + "}") + FA, qv(x), "Numérateur " + M(qT(num)) + ", dénominateur " + M(qT(den)) + " ; quotient " + M(qT(x)) + ".",
+{ ctx: "fraction-etagee", guide: [GS("Numérateur" + FA + " ?", qv(num), M(qT(num)) + "."), GS("Dénominateur" + FA + " ?", qv(den), M(qT(den)) + "."), GS("Quotient" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(qv(qm(num, den)), "Une fraction de fractions est un quotient : multiplie par l'inverse du dénominateur.")] }); },
+() => { const [a, b] = irrS(), [c, d] = irrS(), x = qs(qm([-a, b], [-a, b]), [c, d]);
+return Qv("Calcule et simplifie : " + M("\\left(" + fT(-a, b) + "\\right)^2 - " + fT(c, d)) + FA, qv(x), M("\\left(" + fT(-a, b) + "\\right)^2 = " + fT(a * a, b * b)) + " (positif) ; puis " + M(qT(x)) + ".",
+{ ctx: "carre", guide: [GS("Carré" + FA + " ?", (a * a) / (b * b), M(fT(a * a, b * b)) + "."), GS("Résultat" + FA + " ?", qv(x), M(qT(x)) + ".")], traps: [TR(qv(qs([-a * a, b * b], [c, d])), "Le carré d'un nombre négatif est positif."), TR(qv(qs([2 * a, b], [c, d])), "Au carré, on multiplie le nombre par lui-même (pas par 2).")] }); },
+() => { const [p1, q1] = pk([[1, 3], [1, 4], [2, 5], [1, 5]]), [p2, q2] = pk([[1, 2], [1, 3], [3, 4], [2, 3]]), rest = qm(qs([1, 1], [p1, q1]), qs([1, 1], [p2, q2])), V = pk([60, 120, 240, 300]), v = qv(rest) * V; if (!Number.isInteger(v)) return null;
+return Qv("Un réservoir contient " + M(V) + " L. On utilise " + M(fT(p1, q1)) + " du contenu, puis " + M(fT(p2, q2)) + " de ce qui reste. Combien de litres reste-t-il ?", v, "Il reste " + M("\\left(1 - " + fT(p1, q1) + "\\right) \\cdot \\left(1 - " + fT(p2, q2) + "\\right) = " + qT(rest)) + " du contenu, soit " + M(v) + " L.",
+{ ctx: "reservoir", guide: [GS("Fraction restante après le 1er prélèvement" + FA + " ?", 1 - p1 / q1, M(qT(qs([1, 1], [p1, q1]))) + "."), GS("Fraction finale" + FA + " ?", qv(rest), M(qT(rest)) + "."), GS("Litres restants ?", v, M(v) + " L.")], traps: [TR(V * (1 - p1 / q1 - p2 / q2), "« De ce qui reste » : la 2e fraction porte sur le reste, pas sur le tout."), TR(V * qv(qm([p1, q1], [p2, q2])), "On demande ce qui RESTE.")] }); },
+],
+};
+
+
+const CUB = (k) => (k < 0 ? "(" + k + ")" : k) + "^3";
+const RA0 = {
+1: [
+() => { const k = R.int(2, 20);
+return Qv("Calcule " + M("\\sqrt{" + k * k + "}") + ".", k, M("\\sqrt{" + k * k + "} = " + k) + " car " + M(k + "^2 = " + k * k) + ".",
+{ ctx: "carre-parfait", guide: [GS("Essaie " + M(k - 1) + " : " + M((k - 1) + "^2") + " = ?", (k - 1) ** 2, M((k - 1) ** 2) + " : un peu moins que " + M(k * k) + "."), GS("Donc " + M("\\sqrt{" + k * k + "}") + " = ?", k, M(k) + ".")], traps: [TR((k * k) / 2, "La racine n'est pas la moitié."), TR(k * k, "Il faut le nombre qui, au carré, donne " + k * k + ".")] }); },
+() => { const [k, kind] = pk([[pk([3, 4, 5, 6, 7, 8, 9]) / 10, "dec"], [pk([1, 2, 3]) / 10, "dec"], [0, "frac"]]); if (kind === "frac") { const n = R.int(1, 6), d = n + R.int(1, 6); return Qv("Calcule " + M("\\sqrt{\\frac{" + n * n + "}{" + d * d + "}}") + FA + ".", n / d, M("\\frac{\\sqrt{" + n * n + "}}{\\sqrt{" + d * d + "}} = \\frac{" + n + "}{" + d + "}") + ".", { ctx: "racine-fraction", guide: [GS(M("\\sqrt{" + n * n + "}") + " ?", n, M(n) + "."), GS(M("\\sqrt{" + d * d + "}") + " ?", d, M(d) + "."), GS("Résultat" + FA + " ?", n / d, M("\\frac{" + n + "}{" + d + "}") + ".")], traps: [TR((n * n) / (d * d) / 2, "On prend la racine du numérateur et du dénominateur."), TR(n * n / d, "Racine du dénominateur aussi.")] }); }
+const sq = r6(k * k);
+return Qv("Calcule " + M("\\sqrt{" + N(sq) + "}") + ".", k, M(N(k) + "^2 = " + N(sq)) + ", donc " + M("\\sqrt{" + N(sq) + "} = " + N(k)) + ".",
+{ ctx: "racine-decimal", guide: [GS(M(N(sq)) + " = " + M(N(sq * 100)) + " : 100. Racine de " + M(N(sq * 100)) + " ?", r6(k * 10), M(N(k * 10)) + "."), GS("Divisée par 10 (racine de 100) ?", k, M(N(k)) + ".")], traps: [TR(r6(Math.sqrt(sq * 10)), "Attention à la virgule : vérifie en élevant au carré."), TR(r6(k / 10), "Vérifie : " + N(k / 10) + "² = " + N(k * k / 100) + ".")] }); },
+() => { const s = R.int(4, 15), x = pk([["Un jardin carré a une aire de " + M(s * s) + " m². Quelle est la longueur de son côté (en m) ?", "jardin"], ["Un carrelage carré a une aire de " + M(s * s) + " cm². Combien mesure son côté (en cm) ?", "carrelage"], ["Un terrain carré a une aire de " + M(s * s * 100) + " m². Quelle est la longueur de son côté (en m) ?", "terrain"]]), v = x[1] === "terrain" ? s * 10 : s;
+return Qv(x[0], v, "Côté " + M("= \\sqrt{" + (x[1] === "terrain" ? s * s * 100 : s * s) + "} = " + v) + ".",
+{ ctx: x[1], fig: FIG.areaSquare("aire " + (x[1] === "terrain" ? s * s * 100 : s * s)), guide: [GS("Côté = racine de l'aire : ?", v, M(v) + ".")], traps: [TR((x[1] === "terrain" ? s * s * 100 : s * s) / 4, "Diviser par 4 donne le côté à partir du PÉRIMÈTRE, pas de l'aire."), TR((x[1] === "terrain" ? s * s * 100 : s * s) / 2, "La racine n'est pas la moitié.")] }); },
+() => { const k = pk([2, 3, 4, 5, 6, 7, 8, 9, 10]) * (R.rand() < 0.35 ? -1 : 1), v = k ** 3;
+return Qv("Calcule " + M("\\sqrt[3]{" + TH(v) + "}") + ".", k, M(CUB(k) + " = " + TH(v)) + ", donc " + M("\\sqrt[3]{" + TH(v) + "} = " + k) + (k < 0 ? " : la racine cubique d'un nombre négatif est négative." : "."),
+{ ctx: k < 0 ? "racine-cubique-neg" : "racine-cubique", guide: [GS("Quel nombre, multiplié trois fois par lui-même, donne " + M(TH(v)) + " ? Essaie " + M(Math.abs(k)) + " : " + M(Math.abs(k) + "^3") + " = ?", Math.abs(k) ** 3, M(TH(Math.abs(k) ** 3)) + "."), GS("Donc la racine cubique (attention au signe) ?", k, M(k) + ".")],
+traps: [TR(r6(v / 3), "La racine cubique n'est pas le tiers : on cherche le nombre dont le cube vaut " + TH(v) + "."), TR(-k, "Le cube garde le signe : " + M(CUB(k) + " = " + TH(v)) + ".")] }); },
+() => { const k = pk([3, 4, 5, 6, 8, 10, 12, 15, 20]), V = k ** 3, x = pk([["Une boîte cubique a un volume de " + M(TH(V) + "\\text{ cm}^3") + ". Combien mesure son arête (en cm) ?", "boite"], ["Un dé géant a un volume de " + M(TH(V) + "\\text{ cm}^3") + ". Quelle est la longueur de son arête (en cm) ?", "de"], ["Un aquarium cubique contient " + M(TH(V / 1000)) + " L quand il est plein (" + M("1\\text{ L} = 1\\,000\\text{ cm}^3") + "). Quelle est son arête intérieure (en cm) ?", "aquarium"]]);
+if (x[1] === "aquarium" && V % 1000) return RA0[1][0]();
+return Qv(x[0], k, "Arête " + M("= \\sqrt[3]{" + TH(V) + "} = " + k) + " cm, car " + M(k + "^3 = " + TH(V)) + ".",
+{ ctx: "arete-" + x[1], guide: [GS("Volume en cm³ ?", V, M(TH(V)) + " cm³."), GS("Arête = racine cubique du volume :", k, M(k) + " cm.")], traps: [TR(r6(V / 3), "Le volume n'est pas trois fois l'arête : on prend la racine cubique."), TR(r6(Math.sqrt(V)), "Racine cubique, pas racine carrée : le volume est un cube.")] }); },
+],
+2: [
+() => { const n = pk([20, 40, 70, 100, 150, 300, 500, 888, 1400, 2000, 3000]) * (R.rand() < 0.3 ? -1 : 1), lo = Math.floor(Math.cbrt(n)), lo2 = Number.isInteger(Math.cbrt(n)) ? null : lo;
+if (lo2 === null) return RA0[2][0]();
+return Qv("Sans calculatrice, " + M("\\sqrt[3]{" + TH(n) + "}") + " est compris entre deux entiers consécutifs. Donne le plus petit.", lo, M(CUB(lo) + " = " + TH(lo ** 3) + " < " + TH(n) + " < " + TH((lo + 1) ** 3) + " = " + CUB(lo + 1)) + ", donc " + M(lo + " < \\sqrt[3]{" + TH(n) + "} < " + (lo + 1)) + ".",
+{ ctx: n < 0 ? "encadrer-cubique-neg" : "encadrer-cubique", guide: [GS("Le cube de " + M(lo + 1) + " ?", (lo + 1) ** 3, M(TH((lo + 1) ** 3)) + "."), GS("Le cube de " + M(lo) + " ?", lo ** 3, M(TH(lo ** 3)) + "."), GS("Plus petit entier ?", lo, M(lo) + ".")],
+traps: [TR(lo + 1, "C'est le plus grand des deux entiers."), TR(Math.floor(Math.sqrt(Math.abs(n))), "Racine cubique, pas racine carrée.")] }); },
+() => { const [c, m] = pk([[2, 3], [2, 5], [3, 2], [3, 4], [4, 2], [5, 2], [6, 5], [2, 7], [3, 5]]), n = c ** 3 * m;
+return Qv("On écrit " + M("\\sqrt[3]{" + TH(n) + "} = a\\sqrt[3]{" + m + "}") + ". Que vaut " + M("a") + " ?", c, M("\\sqrt[3]{" + TH(n) + "} = \\sqrt[3]{" + c ** 3 + " \\cdot " + m + "} = " + c + "\\sqrt[3]{" + m + "}") + ".",
+{ ctx: "extraire-cubique", guide: [GS(M(TH(n) + " \\div " + m) + " ?", c ** 3, M(c ** 3) + ", un cube parfait."), GS("Racine cubique de " + M(c ** 3) + " ?", c, M(c) + ".")], traps: [TR(c ** 3, "On sort la racine cubique de " + c ** 3 + ", pas le nombre lui-même."), TR(n / m / 2, "C'est un cube, pas un carré : cherche le nombre dont le cube vaut " + c ** 3 + ".")] }); },
+() => { const k = R.int(2, 7), m = pk([2, 3, 5, 6, 7]);
+return Qv("Écris " + M("\\sqrt{" + k * k * m + "}") + " sous la forme " + M("a\\sqrt{b}") + " (touche √).", k * Math.sqrt(m), M("\\sqrt{" + k * k + " \\cdot " + m + "} = " + k + "\\sqrt{" + m + "}") + ".",
+{ ctx: "simplifier", radical: true, canon: k + "√" + m, hint: "Écris le nombre sous la racine comme un produit dont un facteur est le plus grand carré parfait possible, puis sors sa racine." , guide: [GS("Plus grand carré parfait qui divise " + M(k * k * m) + " ?", k * k, M(k * k * m + " = " + k * k + " \\cdot " + m) + "."), GSR("Résultat ?", k * Math.sqrt(m), M(k + "\\sqrt{" + m + "}") + ".")], traps: [TR(k * k * Math.sqrt(m), "On sort la racine du carré : √" + k * k + " = " + k + "."), TR(m * Math.sqrt(k * k), "Le facteur qui sort est la racine du carré parfait.")] }); },
+() => { const [a, b, r] = pk([[2, 8, 4], [3, 12, 6], [2, 18, 6], [3, 27, 9], [5, 20, 10], [2, 32, 8], [6, 24, 12], [3, 48, 12]]), sw = R.rand() < 0.5;
+return Qv("Calcule " + M("\\sqrt{" + (sw ? b : a) + "} \\cdot \\sqrt{" + (sw ? a : b) + "}") + ".", r, M("\\sqrt{" + a + " \\cdot " + b + "} = \\sqrt{" + a * b + "} = " + r) + ".",
+{ ctx: "produit-entier", guide: [GS("Produit sous la racine " + M(a + " \\cdot " + b) + " ?", a * b, M(a * b) + "."), GS("Racine ?", r, M(r) + ".")], traps: [TR(r6(Math.sqrt(a) + Math.sqrt(b)), "√a · √b = √(a · b), pas √a + √b."), TR(a * b, "N'oublie pas la racine.")] }); },
+() => { const [n, d, r] = pk([[72, 2, 6], [75, 3, 5], [98, 2, 7], [48, 3, 4], [80, 5, 4], [128, 2, 8], [63, 7, 3], [50, 2, 5]]);
+return Qv("Calcule " + M("\\frac{\\sqrt{" + n + "}}{\\sqrt{" + d + "}}") + ".", r, M("\\sqrt{\\frac{" + n + "}{" + d + "}} = \\sqrt{" + n / d + "} = " + r) + ".",
+{ ctx: "quotient", guide: [GS(M(n + " : " + d) + " ?", n / d, M(n / d) + "."), GS("Racine ?", r, M(r) + ".")], traps: [TR(n / d, "N'oublie pas la racine."), TR(r6(Math.sqrt(n) - Math.sqrt(d)), "√a : √b = √(a : b).")] }); },
+],
+3: [
+() => { const m = pk([2, 3, 5]), a = R.int(2, 4), b = R.int(2, 5);
+return Qv("Simplifie : " + M("\\sqrt{" + a * a * m + "} + \\sqrt{" + b * b * m + "}") + " (forme " + M("a\\sqrt{b}") + ").", (a + b) * Math.sqrt(m), M(a + "\\sqrt{" + m + "} + " + b + "\\sqrt{" + m + "} = " + (a + b) + "\\sqrt{" + m + "}") + ".",
+{ ctx: "somme", radical: true, canon: (a + b) + "√" + m, guide: [GSR("Première racine simplifiée ?", a * Math.sqrt(m), M(a + "\\sqrt{" + m + "}") + "."), GSR("Seconde ?", b * Math.sqrt(m), M(b + "\\sqrt{" + m + "}") + "."), GSR("Somme ?", (a + b) * Math.sqrt(m), M((a + b) + "\\sqrt{" + m + "}") + ".")], traps: [TR(r6(Math.sqrt(a * a * m + b * b * m)), "√x + √y n'est pas √(x + y) : simplifie chaque racine d'abord.")] }); },
+() => { const k = R.int(2, 6), m = pk([2, 3, 5, 7]), v = k * k * m;
+return Qv("Calcule " + M("\\left(" + k + "\\sqrt{" + m + "}\\right)^2") + ".", v, M(k + "^2 \\cdot \\left(\\sqrt{" + m + "}\\right)^2 = " + k * k + " \\cdot " + m + " = " + v) + ".",
+{ ctx: "carre-radical", guide: [GS(M(k + "^2") + " ?", k * k, M(k * k) + "."), GS(M("\\left(\\sqrt{" + m + "}\\right)^2") + " ?", m, M(m) + "."), GS("Produit ?", v, M(v) + ".")], traps: [TR(k * m, "Le " + k + " est aussi élevé au carré."), TR(2 * k * m, "Au carré, on multiplie par lui-même.")] }); },
+() => { const c = R.int(2, 12), x = pk([["la diagonale d'un carré de côté " + M(c) + " cm", 2, "diag-carre"], ["la diagonale d'un rectangle de " + M(c) + " cm sur " + M(c) + " cm", 2, "diag-carre"], ["la hauteur d'un triangle équilatéral de côté " + M(2 * c) + " cm", 3, "hauteur"]]), v = c * Math.sqrt(x[1]);
+return Qv("Calcule la valeur exacte de " + x[0] + " (forme " + M("a\\sqrt{b}") + ").", v, x[2] === "hauteur" ? M("h^2 = " + (2 * c) + "^2 - " + c + "^2 = " + 3 * c * c) + ", donc " + M("h = " + c + "\\sqrt{3}") + " cm." : M("d^2 = " + c + "^2 + " + c + "^2 = " + 2 * c * c) + ", donc " + M("d = " + c + "\\sqrt{2}") + " cm.",
+{ ctx: x[2], radical: true, canon: c + "√" + x[1], guide: [GS("Pythagore : carré de la longueur cherchée ?", x[1] * c * c, M(x[1] * c * c) + "."), GSR("Valeur exacte ?", v, M(c + "\\sqrt{" + x[1] + "}") + ".")], traps: [TR(x[1] * c, "On prend la racine de " + x[1] * c * c + " : " + c + "√" + x[1] + "."), TR(r6(c * x[1] / 2), "Utilise Pythagore.")] }); },
+() => { const [a, b, r] = pk([[4, 16, 4], [2, 32, 4], [9, 3, 3], [25, 5, 5], [3, 72, 6], [2, 4, 2], [4, 54, 6], [5, 200, 10]]), sw = R.rand() < 0.5;
+return Qv("Calcule " + M("\\sqrt[3]{" + (sw ? b : a) + "} \\cdot \\sqrt[3]{" + (sw ? a : b) + "}") + ".", r, M("\\sqrt[3]{" + a + " \\cdot " + b + "} = \\sqrt[3]{" + a * b + "} = " + r) + ".",
+{ ctx: "produit-cubique", guide: [GS("Produit sous la racine " + M(a + " \\cdot " + b) + " ?", a * b, M(a * b) + "."), GS("Racine cubique ?", r, M(r) + " car " + M(r + "^3 = " + a * b) + ".")], traps: [TR(r6(Math.cbrt(a) + Math.cbrt(b)), "On multiplie les racines, on n'additionne pas."), TR(a * b, "N'oublie pas la racine cubique du produit.")] }); },
+() => { const s2 = R.int(3, 12), c = R.int(2, 6) * (R.rand() < 0.6 ? -1 : 1), v = s2 + c;
+if (v === 0 || v === 1) return RA0[3][RA0[3].length - 1]();
+return Qv("Calcule " + M("\\sqrt{" + s2 * s2 + "} + \\sqrt[3]{" + TH(c ** 3) + "}") + ".", v, M(s2 + (c < 0 ? " - " + -c : " + " + c) + " = " + v) + ", car " + M(CUB(c) + " = " + TH(c ** 3)) + ".",
+{ ctx: "carree-cubique", guide: [GS(M("\\sqrt{" + s2 * s2 + "}") + " ?", s2, M(s2) + "."), GS(M("\\sqrt[3]{" + TH(c ** 3) + "}") + " ?", c, M(c) + "."), GS("Somme ?", v, M(v) + ".")], traps: [TR(s2 - c, "La racine cubique d'un négatif est négative : " + M("\\sqrt[3]{" + TH(c ** 3) + "} = " + c) + ".")] }); },
+],
+};
+
+
+
+
+
+
+const cubeSimple = () => { const k = pk([2, 3, 4, 5, 6, 10]), v = k ** 3;
+return Qv("Calcule " + M("\\sqrt[3]{" + TH(v) + "}") + ".", k, M(k + "^3 = " + TH(v)) + ", donc " + M("\\sqrt[3]{" + TH(v) + "} = " + k) + ".",
+{ ctx: "racine-cubique", guide: [GS("Le cube de " + M(k) + " (" + M(k + " \\cdot " + k + " \\cdot " + k) + ") ?", v, M(TH(v)) + "."), GS("Donc la racine cubique ?", k, M(k) + ".")],
+traps: [TR(r6(v / 3), "La racine cubique n'est pas le tiers : on cherche le nombre dont le cube vaut " + TH(v) + "."), TR(r6(Math.sqrt(v)), "Racine cubique, pas racine carrée.")] }); };
+const RA = {
+1: [RA0[1][0], RA0[1][1], RA0[1][2], cubeSimple],
+2: [
+() => { const n = R.int(20, 300), f = Math.floor(Math.sqrt(n)); if (f * f === n) return RA[2][0]();
+return Qv("Sans calculatrice, " + M("\\sqrt{" + n + "}") + " est compris entre deux entiers consécutifs. Donne le plus petit.", f, M(f + "^2 = " + f * f + " < " + n + " < " + (f + 1) ** 2 + " = " + (f + 1) + "^2") + ", donc " + M(f + " < \\sqrt{" + n + "} < " + (f + 1)) + ".",
+{ ctx: "encadrer", guide: [GS("Plus grand entier dont le carré est inférieur à " + M(n) + " ?", f, M(f + "^2 = " + f * f) + "."), GS("Donc le plus petit des deux entiers ?", f, M(f) + ".")], traps: [TR(f + 1, "C'est le plus grand des deux entiers."), TR(Math.round(n / 2), "La racine n'est pas la moitié.")] }); },
+() => { const s2 = R.int(6, 25), A = s2 * s2, x = pk([["Une salle carrée a une aire de " + M(A) + " m². Quel est son périmètre (en m) ?", "salle"], ["Un tapis carré mesure " + M(A) + " dm². Quelle longueur de galon faut-il pour en faire le tour (en dm) ?", "tapis"], ["Un champ carré a une aire de " + M(A) + " a (" + M("1\\text{ a} = 100\\text{ m}^2") + "). Quel est son périmètre (en m) ?", "champ"]]);
+const side = x[1] === "champ" ? s2 * 10 : s2, per = 4 * side;
+return Qv(x[0], per, "Côté " + M("= \\sqrt{" + (x[1] === "champ" ? A * 100 : A) + "} = " + side) + " ; périmètre " + M("4 \\cdot " + side + " = " + per) + ".",
+{ ctx: "perimetre-" + x[1], guide: [GS("Côté (racine de l'aire) ?", side, M(side) + "."), GS("Périmètre ?", per, M(per) + ".")], traps: [TR(A / 4, "Le côté se trouve avec la racine carrée, pas en divisant l'aire par 4."), TR(side, "C'est le côté ; on demande le tour complet.")] }); },
+RA0[1][4],
+],
+3: [
+() => { const [a, b] = pk([[2, 8], [3, 12], [4, 9], [2, 18], [5, 20], [3, 27], [4, 25], [8, 18]]), c = Math.sqrt(a * b), x = pk([["un rectangle de " + M(a) + " m sur " + M(b) + " m", "rectangle"], ["une terrasse rectangulaire de " + M(a) + " m sur " + M(b) + " m", "terrasse"]]);
+return Qv("Un carré a la même aire que " + x[0] + ". Quel est le côté du carré (en m) ?", c, "Aire " + M(a + " \\cdot " + b + " = " + a * b) + " m² ; côté " + M("\\sqrt{" + a * b + "} = " + c) + " m.",
+{ ctx: "meme-aire-" + x[1], guide: [GS("Aire du rectangle ?", a * b, M(a * b) + " m²."), GS("Côté du carré (racine de l'aire) ?", c, M(c) + " m.")], traps: [TR((a + b) / 2, "La moyenne des côtés ne donne pas la même aire."), TR(a * b, "C'est l'aire ; le côté est sa racine.")] }); },
+() => { const [p1, p2, q] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]);
+return Qv("Deux carrés ont des côtés de " + M(p1) + " cm et " + M(p2) + " cm. Quel est le côté d'un carré dont l'aire est la somme de leurs aires (en cm) ?", q, "Aires " + M(p1 * p1 + " + " + p2 * p2 + " = " + q * q) + " cm² ; côté " + M("\\sqrt{" + q * q + "} = " + q) + " cm.",
+{ ctx: "deux-carres", guide: [GS("Somme des aires ?", q * q, M(q * q) + " cm²."), GS("Côté (racine) ?", q, M(q) + " cm.")], traps: [TR(p1 + p2, "On additionne les aires, pas les côtés.")] }); },
+() => { const k = pk([3, 4, 5, 6, 10]), V = k ** 3, A = 6 * k * k;
+return Qv("Un cube a un volume de " + M(TH(V) + "\\text{ cm}^3") + ". Quelle est l'aire totale de ses six faces (en cm²) ?", A, "Arête " + M("\\sqrt[3]{" + TH(V) + "} = " + k) + " cm ; une face " + M(k + "^2 = " + k * k) + " cm² ; six faces " + M(TH(A)) + " cm².",
+{ ctx: "cube-aire", guide: [GS("Arête (racine cubique du volume) ?", k, M(k) + " cm."), GS("Aire d'une face ?", k * k, M(k * k) + " cm²."), GS("Aire totale ?", A, M(TH(A)) + " cm².")], traps: [TR(k * k, "C'est une seule face : le cube en a six.")] }); },
+],
+};
+
+const RP = {
+1: [RA0[1][3], RA0[2][3], RA0[3][1]],
+2: [RA0[2][2], RA0[2][4], RA0[2][1], RA0[2][0]],
+3: [RA0[3][0], RA0[3][2], RA0[3][3], RA0[3][4]],
+};
+
+
+
+const SQF = [2, 3, 5, 6, 7, 10, 11];
+const twoP = () => { const p = pk([2, 3, 5, 7]); let q; do q = pk([2, 3, 5, 7, 11]); while (q === p); return [p, q]; };
+const rT = (k, m) => (k === 1 ? "" : k === -1 ? "-" : k) + "\\sqrt{" + m + "}";
+RP[2].push(() => { let k, m; do { k = R.int(8, 22); m = pk(SQF); } while (k * k * m > 3000);
+const n = k * k * m;
+return Qv("Écris " + M("\\sqrt{" + TH(n) + "}") + " sous la forme " + M("a\\sqrt{b}") + ", avec " + M("b") + " le plus petit possible (touche √).", k * Math.sqrt(m), M("\\sqrt{" + TH(n) + "} = \\sqrt{" + k * k + " \\cdot " + m + "} = " + k + "\\sqrt{" + m + "}") + ".",
+{ ctx: "extraire-grand", radical: true, canon: k + "√" + m,
+guide: [GS("Plus grand carré parfait qui divise " + M(TH(n)) + " ?", k * k, M(TH(n) + " = " + k * k + " \\cdot " + m) + "."), GS("Racine de ce carré parfait ?", k, M("\\sqrt{" + k * k + "} = " + k) + "."), GSR("Résultat ?", k * Math.sqrt(m), M(k + "\\sqrt{" + m + "}") + ".")],
+traps: [TR(k * k * Math.sqrt(m), "On sort la racine du carré parfait : " + M("\\sqrt{" + k * k + "} = " + k) + ", pas " + k * k + "."), TR(m * k, "Le facteur qui sort est la racine du carré parfait ; " + m + " reste sous la racine.")] }); });
+RP[2].push(() => { let c, m; do { c = pk([2, 3, 4, 5, 6, 10, 20]); m = pk([2, 3, 4, 5, 6, 7, 9]); } while (c ** 3 * m > 100000);
+const s = R.rand() < 0.5 ? -1 : 1, n = s * c ** 3 * m, a = s * c;
+return Qv("On écrit " + M("\\sqrt[3]{" + TH(n) + "} = a\\sqrt[3]{" + m + "}") + ". Que vaut " + M("a") + " ?", a,
+M("\\sqrt[3]{" + TH(n) + "} = \\sqrt[3]{" + (s < 0 ? "(" + TH(-(c ** 3)) + ")" : TH(c ** 3)) + " \\cdot " + m + "} = " + a + "\\sqrt[3]{" + m + "}") + (s < 0 ? " : la racine cubique d'un nombre négatif est négative." : "."),
+{ ctx: s < 0 ? "extraire-cubique-neg" : "extraire-cubique-grand",
+guide: [GS("Plus grand cube parfait qui divise " + M(TH(c ** 3 * m)) + " ?", c ** 3, M(TH(c ** 3 * m) + " = " + TH(c ** 3) + " \\cdot " + m) + "."), GS("Racine cubique de ce cube, avec le signe ?", a, M(a) + ".")],
+traps: [TR(-a, s < 0 ? "La racine cubique d'un nombre négatif est négative." : "Le nombre est positif : sa racine cubique aussi."), TR(s * c * c, "On cherche un cube parfait (" + c + " · " + c + " · " + c + "), pas un carré.")] }); });
+RP[3].push(() => { const m = pk([2, 3, 5, 6, 7]); let ks, cs, tot;
+do { ks = [R.int(2, 10), R.int(2, 10), R.int(2, 10)]; cs = [0, 1, 2].map(() => pk([2, 3, 4, 5, 6, 7]) * (R.rand() < 0.5 ? -1 : 1)); tot = cs[0] * ks[0] + cs[1] * ks[1] + cs[2] * ks[2]; }
+while (new Set(ks).size < 3 || ks.some((k) => k * k * m > 1000) || Math.abs(tot) < 2);
+const term = (i) => (i ? (cs[i] < 0 ? " - " : " + ") : cs[i] < 0 ? "-" : "") + Math.abs(cs[i]) + "\\sqrt{" + ks[i] * ks[i] * m + "}";
+const simp = (i) => (i ? (cs[i] * ks[i] < 0 ? " - " : " + ") : cs[i] * ks[i] < 0 ? "-" : "") + Math.abs(cs[i] * ks[i]) + "\\sqrt{" + m + "}";
+const E = term(0) + term(1) + term(2);
+return Qv("Écris " + M(E) + " sous la forme " + M("a\\sqrt{b}") + ", avec " + M("b") + " le plus petit possible.", tot * Math.sqrt(m),
+M(E + " = " + simp(0) + simp(1) + simp(2) + " = " + rT(tot, m)) + " : on simplifie chaque racine, puis on additionne les racines semblables.",
+{ ctx: "somme-coef", radical: true, canon: tot + "√" + m,
+guide: [GSR("Simplifie le premier terme " + M(term(0)) + " :", cs[0] * ks[0] * Math.sqrt(m), M(rT(cs[0] * ks[0], m)) + "."),
+GS("Les trois termes sont des multiples de " + M("\\sqrt{" + m + "}") + ". Somme des nombres devant " + M("\\sqrt{" + m + "}") + " ?", tot, M(cs[0] * ks[0] + (cs[1] * ks[1] < 0 ? " - " : " + ") + Math.abs(cs[1] * ks[1]) + (cs[2] * ks[2] < 0 ? " - " : " + ") + Math.abs(cs[2] * ks[2]) + " = " + tot) + "."),
+GSR("Résultat ?", tot * Math.sqrt(m), M(rT(tot, m)) + ".")],
+traps: [TR((cs[0] + ks[0] + cs[1] + ks[1] + cs[2] + ks[2]) * Math.sqrt(m), "Le nombre qui sort de la racine se MULTIPLIE par le coefficient : " + M(Math.abs(cs[0]) + "\\sqrt{" + ks[0] * ks[0] * m + "} = " + Math.abs(cs[0]) + " \\cdot " + ks[0] + "\\sqrt{" + m + "}") + "."),
+TR((Math.abs(cs[0] * ks[0]) + Math.abs(cs[1] * ks[1]) + Math.abs(cs[2] * ks[2])) * Math.sqrt(m), "Attention aux signes « − » devant les termes.")] }); });
+RP[3].push(() => { const [p, q] = twoP(), a = R.int(2, 6), b = R.int(2, 6), c = pk([1, 2, 3]), A = a * a * p, B = b * b * q, k = c * a * b;
+return Qv("Calcule " + M(rT(c, A) + " \\cdot \\sqrt{" + B + "}") + " et écris le résultat sous la forme " + M("a\\sqrt{b}") + ", avec " + M("b") + " le plus petit possible.", k * Math.sqrt(p * q),
+M("\\sqrt{" + A + "} = " + a + "\\sqrt{" + p + "}") + " et " + M("\\sqrt{" + B + "} = " + b + "\\sqrt{" + q + "}") + " ; " + M((c > 1 ? c + " \\cdot " : "") + a + " \\cdot " + b + " \\cdot \\sqrt{" + p + " \\cdot " + q + "} = " + k + "\\sqrt{" + p * q + "}") + ".",
+{ ctx: "produit-radicaux", radical: true, canon: k + "√" + p * q,
+guide: [GSR("Simplifie " + M("\\sqrt{" + A + "}") + " :", a * Math.sqrt(p), M(a + "\\sqrt{" + p + "}") + "."), GSR("Simplifie " + M("\\sqrt{" + B + "}") + " :", b * Math.sqrt(q), M(b + "\\sqrt{" + q + "}") + "."),
+GSR("Multiplie les nombres devant, et les racines entre elles :", k * Math.sqrt(p * q), M(k + "\\sqrt{" + p * q + "}") + ".")],
+traps: [TR(k * p * q, M("\\sqrt{" + p + "} \\cdot \\sqrt{" + q + "} = \\sqrt{" + p * q + "}") + " : la racine reste."), TR(k * (Math.sqrt(p) + Math.sqrt(q)), "On multiplie les racines, on ne les additionne pas.")] }); });
+RP[3].push(() => { let p, q, a, N0; do { [p, q] = twoP(); a = R.int(2, 5); N0 = a * a * p * q; } while (N0 > 1500);
+const [c, d] = pk([[1, 1], [2, 1], [6, 2], [4, 2], [6, 3], [9, 3], [10, 5]]), f = c / d;
+return Qv("Écris " + M("\\frac{" + rT(c, N0) + "}{" + rT(d, p) + "}") + " sous la forme " + M("a\\sqrt{b}") + ", avec " + M("b") + " le plus petit possible.", f * a * Math.sqrt(q),
+M("\\frac{" + rT(c, N0) + "}{" + rT(d, p) + "} = " + (f !== 1 ? f + " \\cdot " : "") + "\\sqrt{\\frac{" + N0 + "}{" + p + "}} = " + (f !== 1 ? f + " \\cdot " : "") + "\\sqrt{" + a * a * q + "} = " + f * a + "\\sqrt{" + q + "}") + ".",
+{ ctx: "quotient-radicaux", radical: true, canon: f * a + "√" + q,
+guide: [...(f !== 1 ? [GS("Quotient des nombres devant les racines " + M(c + " \\div " + d) + " ?", f, M(f) + ".")] : []), GS("Quotient sous la racine " + M(N0 + " \\div " + p) + " ?", a * a * q, M(a * a * q) + "."),
+GSR("Simplifie et termine :", f * a * Math.sqrt(q), M(f * a + "\\sqrt{" + q + "}") + ".")],
+traps: [TR(f * a * q, "La racine de " + q + " reste : " + M("\\sqrt{" + a * a * q + "} = " + a + "\\sqrt{" + q + "}") + "."), TR(f * a * a * Math.sqrt(q), "On sort la racine de " + a * a + ", soit " + a + ".")] }); });
+
+
+const TH = (v) => { let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
+const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25], [12, 16, 20]];
+const CA = {
+1: [
+() => { const k = R.int(6, 15);
+return Qv("Calcule : " + M("\\sqrt{" + k * k + "}"), k, M(k + "^2 = " + k * k) + ", donc " + M("\\sqrt{" + k * k + "} = " + k) + ".",
+{ ctx: "racine", guide: [GS("Quel est le carré de " + M(k - 1) + " ?", (k - 1) ** 2, M((k - 1) ** 2) + " : trop petit."), GS("Et le carré de " + M(k) + " ?", k * k, M(k * k) + " : c'est le nombre sous la racine."), GS(M("\\sqrt{" + k * k + "}") + " = ?", k, M(k) + ".")],
+traps: [TR((k * k) / 2, "La racine carrée n'est pas la moitié : on cherche le nombre qui, multiplié par lui-même, donne " + k * k + "."), TR(k + 1, M((k + 1) + "^2 = " + (k + 1) ** 2) + ", trop grand.")] }); },
+() => { const k = R.int(11, 19);
+return Qv("Calcule de tête : " + M(k + "^2"), k * k, M(k + "^2 = " + k + " \\cdot " + k + " = " + k + " \\cdot 10 + " + k + " \\cdot " + (k - 10) + " = " + 10 * k + " + " + k * (k - 10) + " = " + k * k) + ".",
+{ ctx: "carre", guide: [GS(M(k + " \\cdot 10") + " = ?", 10 * k, M(10 * k) + "."), GS(M(k + " \\cdot " + (k - 10)) + " = ?", k * (k - 10), M(k * (k - 10)) + "."), GS(M(k + "^2") + " = ?", k * k, M(10 * k + " + " + k * (k - 10) + " = " + k * k) + ".")],
+traps: [TR(2 * k, M(k + "^2") + ", c'est " + k + " · " + k + ", pas " + k + " · 2."), TR(100 + (k - 10) ** 2, "(10 + " + (k - 10) + ")² n'est pas 10² + " + (k - 10) + "² : il manque le double produit.")] }); },
+() => { const k = pk([2, 3, 4, 5, 6, 10]);
+return Qv("Calcule : " + M("\\sqrt[3]{" + TH(k ** 3) + "}"), k, M(k + "^3 = " + k + " \\cdot " + k + " \\cdot " + k + " = " + TH(k ** 3)) + ", donc " + M("\\sqrt[3]{" + TH(k ** 3) + "} = " + k) + ".",
+{ ctx: "cube", guide: [GS("Quel est le cube de " + M(k) + " (" + M(k + " \\cdot " + k + " \\cdot " + k) + ") ?", k ** 3, M(TH(k ** 3)) + "."), GS(M("\\sqrt[3]{" + TH(k ** 3) + "}") + " = ?", k, M(k) + ".")],
+traps: [TR(k ** 3 / 3, "La racine cubique n'est pas le tiers : on cherche le nombre dont le cube vaut " + k ** 3 + "."), TR(Math.sqrt(k ** 3), "Racine cubique, pas racine carrée.")] }); },
+() => { const k = R.int(5, 15), c = pk([["Un carré a une aire de " + M(k * k + "\\text{ cm}^2") + ". Quelle est la longueur de son côté (en cm) ?", "aire"], ["Un potager carré mesure " + M(k * k + "\\text{ m}^2") + ". Quelle longueur de clôture faut-il pour un seul de ses côtés (en m) ?", "potager"], ["On veut ranger " + M(k * k) + " chaises en un carré parfait (autant de rangées que de chaises par rangée). Combien de chaises par rangée ?", "chaises"]]);
+return Qv(c[0], k, "Côté " + M("= \\sqrt{" + k * k + "} = " + k) + " (car " + M(k + "^2 = " + k * k) + ").",
+{ ctx: c[1], guide: [GS("Le côté au carré donne " + M(k * k) + " : côté " + M("= \\sqrt{" + k * k + "}") + " = ?", k, M(k) + ".")],
+traps: [TR((k * k) / 4, "On ne divise pas par 4 (ça, c'est pour le périmètre)."), TR((k * k) / 2, "La racine n'est pas la moitié.")] }); },
+],
+2: [
+() => { const a = pk([4, 9, 16, 25, 36, 49]), b = pk([4, 9, 25, 64, 81, 100].filter((x) => x !== a)), v = Math.sqrt(a * b);
+return Qv("Calcule : " + M("\\sqrt{" + a + " \\cdot " + b + "}"), v, M("\\sqrt{" + a + " \\cdot " + b + "} = \\sqrt{" + a + "} \\cdot \\sqrt{" + b + "} = " + Math.sqrt(a) + " \\cdot " + Math.sqrt(b) + " = " + v) + ".",
+{ ctx: "produit", guide: [GS(M("\\sqrt{" + a + "}") + " = ?", Math.sqrt(a), M(Math.sqrt(a)) + "."), GS(M("\\sqrt{" + b + "}") + " = ?", Math.sqrt(b), M(Math.sqrt(b)) + "."), GS("Produit ?", v, M(Math.sqrt(a) + " \\cdot " + Math.sqrt(b) + " = " + v) + ".")],
+traps: [TR(Math.sqrt(a) + Math.sqrt(b), "√(a · b) = √a · √b : on multiplie, on n'additionne pas."), TR(a * b, "N'oublie pas la racine.")] }); },
+() => { const k = pk([2, 3, 4, 5, 6, 7, 8, 9, 11, 12]), big = k > 9, n = big ? k * k / 100 : k * k / 100, v = k / 10;
+return Qv("Calcule : " + M("\\sqrt{" + N(n) + "}"), v, M(N(n) + " = \\frac{" + k * k + "}{100}") + ", donc " + M("\\sqrt{" + N(n) + "} = \\frac{" + k + "}{10} = " + N(v)) + ".",
+{ ctx: "decimal", guide: [GS("Écris " + M(N(n)) + " en centièmes : " + M(N(n) + " = \\frac{?}{100}") + ". Numérateur ?", k * k, M(k * k) + "."), GS(M("\\sqrt{" + k * k + "}") + " = ?", k, M(k) + "."), GS(M("\\sqrt{" + N(n) + "} = \\frac{" + k + "}{\\sqrt{100}}") + " = ?", v, M(N(v)) + ".")],
+traps: [TR(k / 100, M("\\sqrt{100} = 10") + ", pas 100 : " + M("\\sqrt{" + N(n) + "} = " + N(v)) + "."), TR(n / 2, "La racine n'est pas la moitié.")] }); },
+() => { const [a, b, c] = pk(TRIP);
+return Qv("Calcule : " + M("\\sqrt{" + a + "^2 + " + b + "^2}"), c, M("\\sqrt{" + a * a + " + " + b * b + "} = \\sqrt{" + c * c + "} = " + c) + ".",
+{ ctx: "somme-carres", guide: [GS(M(a + "^2 + " + b + "^2") + " = ?", c * c, M(a * a + " + " + b * b + " = " + c * c) + "."), GS(M("\\sqrt{" + c * c + "}") + " = ?", c, M(c) + ".")],
+traps: [TR(a + b, "√(a² + b²) ≠ a + b : on calcule d'abord la somme sous la racine."), TR(c * c, "N'oublie pas la racine.")] }); },
+() => { const [p, q] = pk([[1, 4], [4, 9], [9, 16], [1, 9], [16, 25], [4, 25], [9, 49], [25, 36]]), v = Math.sqrt(p) / Math.sqrt(q);
+return Qv("Calcule : " + M("\\sqrt{\\frac{" + p + "}{" + q + "}}") + FA + ".", v, M("\\frac{\\sqrt{" + p + "}}{\\sqrt{" + q + "}} = \\frac{" + Math.sqrt(p) + "}{" + Math.sqrt(q) + "}") + ".",
+{ ctx: "fraction", canon: Math.sqrt(p) + "/" + Math.sqrt(q), guide: [GS("Racine du numérateur ?", Math.sqrt(p), M(Math.sqrt(p)) + "."), GS("Racine du dénominateur ?", Math.sqrt(q), M(Math.sqrt(q)) + "."), GS(M("\\sqrt{\\frac{" + p + "}{" + q + "}}") + " = ?", v, M("\\frac{" + Math.sqrt(p) + "}{" + Math.sqrt(q) + "}") + ".")],
+traps: [TR(p / q / 2, "La racine n'est pas la moitié."), TR(p / Math.sqrt(q), "Il faut prendre la racine du numérateur aussi.")] }); },
+],
+3: [
+() => { const k = pk([2, 3, 4, 5]), neg = R.rand() < 0.5, dec = !neg, v = neg ? -k : k / 10, n = neg ? -(k ** 3) : (k ** 3) / 1000;
+return Qv("Calcule : " + M("\\sqrt[3]{" + N(n) + "}"), v, neg ? M("(" + -k + ")^3 = " + -(k ** 3)) + " : la racine cubique d'un nombre négatif existe, " + M("\\sqrt[3]{" + n + "} = " + -k) + "." : M(N(n) + " = \\frac{" + k ** 3 + "}{1000}") + " et " + M("\\sqrt[3]{1000} = 10") + " : " + M("\\sqrt[3]{" + N(n) + "} = " + N(v)) + ".",
+{ ctx: neg ? "cube-negatif" : "cube-decimal", guide: neg ? [GS("Cube de " + M(k) + " ?", k ** 3, M(k ** 3) + "."), GS("Un cube garde le signe : " + M("(" + -k + ")^3") + " = ?", -(k ** 3), M(-(k ** 3)) + "."), GS(M("\\sqrt[3]{" + n + "}") + " = ?", v, M(v) + ".")] : [GS(M(N(n)) + " en millièmes : numérateur ?", k ** 3, M(N(n) + " = \\frac{" + k ** 3 + "}{1000}") + "."), GS(M("\\sqrt[3]{" + k ** 3 + "}") + " = ?", k, M(k) + "."), GS(M("\\sqrt[3]{" + N(n) + "}") + " = ?", v, M(N(v)) + " (car " + M("\\sqrt[3]{1000} = 10") + ").")],
+traps: neg ? [TR(k, "Le cube d'un négatif est négatif : la racine cubique de " + n + " est négative.")] : [TR(k / 100, M("\\sqrt[3]{1000} = 10") + ", donc on divise par 10."), TR(k / 1000, "La racine cubique de 1000 est 10, pas 1000.")] }); },
+() => { const n = R.int(30, 400), f = Math.floor(Math.sqrt(n)); if (f * f === n) return null; const v = (f + 1) ** 2;
+return Qv("Quel est le plus petit carré parfait strictement supérieur à " + M(n) + " ?", v, M(f + "^2 = " + f * f + " < " + n + " < " + (f + 1) + "^2 = " + v) + " : c'est " + M(v) + ".",
+{ ctx: "encadrer", guide: [GS("Plus grand entier dont le carré est inférieur à " + M(n) + " ?", f, M(f + "^2 = " + f * f) + "."), GS("Carré suivant, " + M((f + 1) + "^2") + " = ?", v, M(v) + ".")],
+traps: [TR(f * f, M(f * f) + " est plus petit que " + n + "."), TR(f + 1, "On demande le carré parfait, pas sa racine.")] }); },
+() => { const k = pk([2, 3, 4, 5, 6, 10]), V = k ** 3, A = 6 * k * k, c = pk([["Un dé cubique a un volume de " + M(TH(V) + "\\text{ cm}^3") + ". Quelle est l'aire totale de ses six faces (en cm²) ?", "de"], ["Une boîte cubique contient exactement " + M(TH(V) + "\\text{ cm}^3") + ". Combien de cm² de carton faut-il pour ses six faces ?", "boite"], ["Un bloc de glace cubique a un volume de " + M(TH(V) + "\\text{ dm}^3") + ". Quelle est l'aire de ses six faces (en dm²) ?", "glace"]]);
+return Qv(c[0], A, "Arête " + M("= \\sqrt[3]{" + TH(V) + "} = " + k) + " ; une face : " + M(k + "^2 = " + k * k) + " ; six faces : " + M("6 \\cdot " + k * k + " = " + A) + ".",
+{ ctx: "cube-" + c[1], guide: [GS("Arête " + M("= \\sqrt[3]{" + TH(V) + "}") + " = ?", k, M(k) + "."), GS("Aire d'une face ?", k * k, M(k + "^2 = " + k * k) + "."), GS("Aire des six faces ?", A, M("6 \\cdot " + k * k + " = " + A) + ".")],
+traps: [TR(k * k, "C'est l'aire d'une seule face ; un cube en a six."), TR(V / 6, "On passe par l'arête : racine cubique du volume.")] }); },
+() => { const [a, b, v] = pk([[2, 8, 4], [3, 12, 6], [2, 18, 6], [5, 20, 10], [3, 27, 9], [2, 32, 8], [6, 24, 12]]);
+return Qv("Calcule : " + M("\\sqrt{" + a + "} \\cdot \\sqrt{" + b + "}"), v, M("\\sqrt{" + a + "} \\cdot \\sqrt{" + b + "} = \\sqrt{" + a + " \\cdot " + b + "} = \\sqrt{" + a * b + "} = " + v) + ".",
+{ ctx: "produit-racines", guide: [GS("On regroupe sous une seule racine : " + M(a + " \\cdot " + b) + " = ?", a * b, M(a * b) + "."), GS(M("\\sqrt{" + a * b + "}") + " = ?", v, M(v) + ".")],
+traps: [TR(Math.sqrt(a + b), "√a · √b = √(a · b), pas √(a + b)."), TR(a * b, "N'oublie pas la racine.")] }); },
+],
+};
+
+CA[2] = [CA[2][1], CA[2][2], () => { const k = R.int(11, 30), v = k * k;
+return Qv("Quel nombre positif a pour carré " + M(TH(v)) + " ?", k, M(k + "^2 = " + TH(v)) + ", donc " + M("\\sqrt{" + TH(v) + "} = " + k) + ".",
+{ ctx: "carre-3chiffres", guide: [GS("Le carré de " + M(Math.floor(k / 10) * 10) + " ?", (Math.floor(k / 10) * 10) ** 2, M((Math.floor(k / 10) * 10) ** 2) + " : on est proche."), GS("Le nombre ?", k, M(k) + ".")], traps: [TR(v / 2, "On cherche le nombre qui, multiplié par lui-même, donne " + TH(v) + ".")] }); }];
+CA[3] = [CA[3][1], CA[3][2], () => { const [a, b, c] = pk(TRIP), A = c * c;
+return Qv("Calcule " + M("\\sqrt{" + a + "^2 + " + b + "^2}") + ".", c, M(a + "^2 + " + b + "^2 = " + a * a + " + " + b * b + " = " + A) + ", et " + M("\\sqrt{" + A + "} = " + c) + ".",
+{ ctx: "racine-somme", guide: [GS("Somme sous la racine ?", A, M(A) + "."), GS("Racine ?", c, M(c) + ".")], traps: [TR(a + b, "La racine d'une somme n'est pas la somme des racines.")] }); }];
+
+
+const PV = {
+1: [
+() => { const t = pk([5, 10, 15, 20, 25, 30, 50]), p = 20 * R.int(2, 15), inc = (p * t) / 100, v = p + inc, c = pk([["Un article coûte", "son prix augmente"], ["Un abonnement de fitness coûte", "son prix augmente"], ["Une place de concert coûte", "le prix augmente"]]);
+return Qv(c[0] + " " + M(p) + " CHF ; " + c[1] + " de " + M(t + "\\,\\%") + ". Nouveau prix (en CHF) ?", v, "Augmentation : " + M("\\frac{" + t + "}{100} \\cdot " + p + " = " + N(inc)) + " CHF ; nouveau prix " + M(p + " + " + N(inc) + " = " + N(v)) + " CHF.",
+{ ctx: "hausse", guide: [GS("Montant de l'augmentation : " + M(t + "\\,\\%") + " de " + M(p) + " = ?", inc, M(N(inc)) + " CHF."), GS("Nouveau prix ?", v, M(p + " + " + N(inc) + " = " + N(v)) + " CHF.")],
+traps: [TR(inc, "C'est l'augmentation ; il faut l'ajouter au prix de départ."), TR(p + t, "On ajoute " + t + " %, pas " + t + " CHF.")] }); },
+() => { const t = pk([10, 15, 20, 25, 30, 40]), p = 20 * R.int(2, 15), red = (p * t) / 100, v = p - red, c = pk([["Un jean à", "est soldé"], ["Un vélo à", "bénéficie d'une réduction"], ["Une console à", "est en promotion"]]);
+return Qv(c[0] + " " + M(p) + " CHF " + c[1] + " de " + M(t + "\\,\\%") + ". Combien le paie-t-on (en CHF) ?", v, "Réduction : " + M("\\frac{" + t + "}{100} \\cdot " + p + " = " + N(red)) + " CHF ; prix " + M(p + " - " + N(red) + " = " + N(v)) + " CHF.",
+{ ctx: "baisse", guide: [GS("Montant de la réduction ?", red, M(N(red)) + " CHF."), GS("Prix payé ?", v, M(p + " - " + N(red) + " = " + N(v)) + " CHF.")],
+traps: [TR(red, "C'est la réduction ; il faut la retirer du prix."), TR(p - t, "On retire " + t + " %, pas " + t + " CHF.")] }); },
+() => { const t = pk([3, 5, 8, 12, 15, 20, 25, 40, 60]), up = R.rand() < 0.5, v = 1 + (up ? t : -t) / 100;
+return Qv((up ? "Augmenter" : "Diminuer") + " une quantité de " + M(t + "\\,\\%") + " revient à la multiplier par quel nombre ?", v, M("100\\,\\% " + (up ? "+ " : "- ") + t + "\\,\\% = " + (100 + (up ? t : -t)) + "\\,\\%") + ", soit " + M(N(v)) + ".",
+{ ctx: "coefficient", guide: [GS("On garde 100 % de la quantité, " + (up ? "plus" : "moins") + " " + M(t + "\\,\\%") + " : combien de % au total ?", 100 + (up ? t : -t), M(100 + (up ? t : -t) + "\\,\\%") + "."), GS("En nombre décimal (÷ 100) ?", v, M(N(v)) + ".")],
+traps: [TR(t / 100, "Multiplier par " + N(t / 100) + " donnerait seulement le montant de la variation."), TR(1 + (up ? -t : t) / 100, up ? "Augmenter : le coefficient est plus grand que 1." : "Diminuer : le coefficient est plus petit que 1.")] }); },
+],
+2: [
+() => { const a = 20 * R.int(2, 15), t = pk([-40, -25, -20, -10, 10, 15, 20, 25, 50, 75]), b = (a * (100 + t)) / 100, c = pk(["Le prix d'un article passe", "Le nombre d'abonnés d'une chaîne passe", "La fréquentation d'une piscine passe"]);
+return Qv(c + " de " + M(a) + " à " + M(N(b)) + ". Quel est le pourcentage de variation ? (Réponds par un nombre, négatif pour une baisse.)", t, "Variation : " + M(N(b) + " - " + a + " = " + N(b - a)) + " ; " + M("\\frac{" + N(b - a) + "}{" + a + "} = " + N(t / 100)) + ", soit " + M(t + "\\,\\%") + ".",
+{ ctx: "taux", guide: [GS("Variation (arrivée − départ) ?", b - a, M(N(b - a)) + "."), GS("On divise par la valeur de départ " + M(a) + " : ?", t / 100, M(N(t / 100)) + "."), GS("En pour cent ?", t, M(t + "\\,\\%") + ".")],
+traps: [TR(r6(((b - a) / b) * 100), "Le pourcentage se calcule sur la valeur de DÉPART, pas d'arrivée."), TR(-t, "Attention au signe : " + (t > 0 ? "c'est une hausse." : "c'est une baisse."))] }); },
+() => { const t = pk([10, 20, 25, 50, 60, 5]), p = 20 * R.int(2, 12), np = r6(p * (1 + t / 100));
+return Qv("Après une augmentation de " + M(t + "\\,\\%") + ", un article coûte " + M(N(np)) + " CHF. Quel était son prix avant (en CHF) ?", p, "Le prix a été multiplié par " + M(N(1 + t / 100)) + " ; on divise : " + M(N(np) + " \\div " + N(1 + t / 100) + " = " + p) + " CHF.",
+{ ctx: "avant-hausse", guide: [GS("Par quel nombre le prix de départ a-t-il été multiplié ?", 1 + t / 100, M(N(1 + t / 100)) + "."), GS("Prix de départ " + M("= " + N(np) + " \\div " + N(1 + t / 100)) + " = ?", p, M(p) + " CHF.")],
+traps: [TR(r6(np * (1 - t / 100)), "On ne retire pas " + t + " % du nouveau prix : la hausse portait sur l'ancien."), TR(r6(np - t), "Ce sont des pourcents, pas des francs.")] }); },
+() => { const c = pk([["Un loyer mensuel de", "augmente de", 1, [1200, 1500, 1800, 2000, 2400]], ["Un salaire mensuel de", "augmente de", 1, [4000, 4500, 5000, 6000]], ["La facture d'électricité annuelle de", "baisse de", -1, [800, 900, 1200, 1500]]]), p = pk(c[3]), t = pk([2, 3, 4, 5, 8]), v = r6(p * (1 + (c[2] * t) / 100));
+return Qv(c[0] + " " + M(TH(p)) + " CHF " + c[1] + " " + M(t + "\\,\\%") + ". Nouveau montant (en CHF) ?", v, M(TH(p) + " \\cdot " + N(1 + (c[2] * t) / 100) + " = " + TH(v)) + " CHF.",
+{ ctx: "quotidien", guide: [GS("Coefficient multiplicateur ?", 1 + (c[2] * t) / 100, M(N(1 + (c[2] * t) / 100)) + "."), GS("Nouveau montant ?", v, M(TH(p) + " \\cdot " + N(1 + (c[2] * t) / 100) + " = " + TH(v)) + " CHF.")],
+traps: [TR(r6((p * t) / 100), "C'est seulement la variation."), TR(r6(p * (1 - (c[2] * t) / 100)), c[2] > 0 ? "Le montant augmente." : "Le montant baisse.")] }); },
+],
+3: [
+
+() => { const a = pk([8, 12, 15, 20, 25, 30]), b = pk([5, 10, 15, 20, 25, 40]), v = r6(((1 + a / 100) * (1 - b / 100) - 1) * 100); if (v === 0 || a === b && R.rand() < 0.3) return null;
+return Qv("Un prix augmente de " + M(a + "\\,\\%") + ", puis baisse de " + M(b + "\\,\\%") + ". Quelle est la variation globale en pour cent ? (Négatif pour une baisse.)", v, "Coefficients " + M(N(1 + a / 100)) + " puis " + M(N(1 - b / 100)) + " ; " + M(N(1 + a / 100) + " \\cdot " + N(1 - b / 100) + " = " + N(r6((1 + a / 100) * (1 - b / 100)))) + ", soit " + M((v > 0 ? "+" : "") + N(v) + "\\,\\%") + ".",
+{ ctx: "successives", guide: [GS("Coefficient de la hausse ?", 1 + a / 100, M(N(1 + a / 100)) + "."), GS("Coefficient de la baisse ?", 1 - b / 100, M(N(1 - b / 100)) + "."), GS("Coefficient global (produit) ?", r6((1 + a / 100) * (1 - b / 100)), M(N(r6((1 + a / 100) * (1 - b / 100)))) + "."), GS("Variation en % ?", v, M(N(v) + "\\,\\%") + ".")],
+traps: [TR(a - b, "Les pourcentages ne s'additionnent pas : la baisse porte sur le prix déjà augmenté."), TR(-v, "Attention au signe.")] }); },
+() => { const t = pk([6, 8, 12, 15, 18, 35]), x = 5 * R.int(30, 199), y = r6(x * (1 - t / 100)); if (x % 100 === 0) return null;
+return Qv("Après une baisse de " + M(t + "\\,\\%") + ", un prix vaut " + M(Number.isInteger(y) ? TH(y) : y.toFixed(2).replace(".", "{,}")) + " CHF. Quel était le prix de départ (en CHF) ?", x, M(N(y) + " \\div " + N(1 - t / 100) + " = " + x) + " CHF (on divise, on n'ajoute pas " + t + " %).",
+{ ctx: "avant-baisse", guide: [GS("Coefficient de la baisse ?", 1 - t / 100, M(N(1 - t / 100)) + "."), GS("Prix de départ " + M("= " + N(y) + " \\div " + N(1 - t / 100)) + " = ?", x, M(x) + " CHF.")],
+traps: [TR(r6(y * (1 + t / 100)), "Ajouter " + t + " % au prix soldé ne redonne pas le prix de départ."), TR(r6(y + t), "Ce sont des pourcents, pas des francs.")] }); },
+() => { const ht = 10 * R.int(3, 60), ttc = r6(ht * 1.081), ask = pk(["ht", "tva"]), C = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".", "{,}"));
+return Qv("En Suisse, la TVA normale est de " + M("8{,}1\\,\\%") + ". Un appareil coûte " + M(C(ttc)) + " CHF TVA comprise. " + (ask === "ht" ? "Quel est son prix hors taxe (en CHF) ?" : "Quel est le montant de la TVA (en CHF) ?"), ask === "ht" ? ht : r6(ttc - ht), "Prix hors taxe " + M("= " + C(ttc) + " \\div 1{,}081 = " + ht) + " CHF" + (ask === "tva" ? " ; TVA " + M("= " + C(ttc) + " - " + ht + " = " + C(r6(ttc - ht))) + " CHF" : "") + ".",
+{ ctx: "tva-" + ask, guide: [GS("Coefficient de la TVA ?", 1.081, M("1 + 0{,}081 = 1{,}081") + "."), GS("Prix hors taxe ?", ht, M(C(ttc) + " \\div 1{,}081 = " + ht) + " CHF.")].concat(ask === "tva" ? [GS("Montant de la TVA ?", r6(ttc - ht), M(C(ttc) + " - " + ht + " = " + C(r6(ttc - ht))) + " CHF.")] : []),
+traps: [TR(r6(ttc * (1 - 0.081)), "Retirer 8,1 % du prix TTC ne donne pas le prix HT : la TVA est calculée sur le prix HT."), TR(r6(ttc * 0.081), "La TVA se calcule sur le prix hors taxe, pas sur le prix TTC.")] }); },
+],
+};
+
+const PROBS = {
+carres: [() => P("Un carrelage carré est formé de 196 dalles carrées identiques de 30 cm de côté.", [["a) Nombre de dalles sur un côté", 14], ["b) Côté du carrelage (m)", 4.2], ["c) Aire du carrelage (m²)", 17.64]], ["√196.", "14 · 0,3 m."], "a) " + M("\\sqrt{196} = 14") + " ; b) " + M("14 \\cdot 0{,}3 = 4{,}2") + " m ; c) " + M("4{,}2^2 = 17{,}64") + " m².")],
+pctvar: [() => P("Un vélo coûte 800 CHF. Il augmente de 10 %, puis il est soldé à −20 %.", [["a) Prix après la hausse (CHF)", 880], ["b) Prix soldé (CHF)", 704], ["c) Variation globale (%, négatif pour une baisse)", -12]], ["800 · 1,1.", "880 · 0,8."], "a) 880 ; b) 704 ; c) " + M("1{,}1 \\cdot 0{,}8 = 0{,}88") + " : " + M("-12\\,\\%") + " (et non −10 %).")],
+rel: [() => P("À Genève, la température passe de −6 °C à 7 h à +9 °C à 14 h, puis baisse de 11 °C jusqu'à minuit.", [["a) Hausse entre 7 h et 14 h (°C)", 15], ["b) Température à minuit (°C)", -2], ["c) Moyenne des trois relevés (°C)", 1 / 3]], ["9 − (−6).", "9 − 11."], "a) " + M("9 - (-6) = 15") + " ; b) " + M("9 - 11 = -2") + " ; c) " + M("\\frac{-6 + 9 - 2}{3} = \\frac{1}{3}") + ".")],
+fracops: [  () => P("On considère les deux calculs " + M("A = \\frac{1}{2} - \\frac{3}{4} \\cdot \\frac{2}{3}") + " et " + M("B = \\left(\\frac{1}{2} - \\frac{3}{4}\\right) \\cdot \\frac{2}{3}") + " : ce sont les mêmes nombres, seule la parenthèse change. Donne chaque résultat sous la forme d'une fraction irréductible ou d'un nombre entier.", [["a) Calcule A.", 0], ["b) Calcule B.", -1 / 6], ["c) Calcule la différence A − B.", 1 / 6]], ["A : le produit d'abord.", "B : la parenthèse d'abord."], "a) " + M("\\frac{1}{2} - \\frac{1}{2} = 0") + " ; b) " + M("-\\frac{1}{4} \\cdot \\frac{2}{3} = -\\frac{1}{6}") + " ; c) " + M("\\frac{1}{6}") + ".")],
+racprop: [() => P("Un carré a une aire de 50 cm².", [["a) Son côté vaut a√2 : a ?", 5], ["b) Sa diagonale (cm)", 10], ["c) Aire du carré construit sur la diagonale (cm²)", 100]], ["√50 = √(25 · 2).", "Diagonale = côté · √2."], "a) " + M("5\\sqrt{2}") + " ; b) " + M("5\\sqrt{2} \\cdot \\sqrt{2} = 10") + " ; c) " + M("100") + ".")],
+};
+
+
+const camarade = () => pk(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
+RA[2].push(() => { let [a, b, c] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]]); if (R.rand() < 0.5) [a, b] = [b, a]; const w = camarade();
+return Qv(w + " écrit : « " + M("\\sqrt{" + a * a + " + " + b * b + "} = \\sqrt{" + a * a + "} + \\sqrt{" + b * b + "} = " + a + " + " + b + " = " + (a + b)) + " ». Trouve l'erreur, puis calcule correctement " + M("\\sqrt{" + a * a + " + " + b * b + "}") + ".", c,
+"Erreur : la racine d'une somme n'est pas la somme des racines. On calcule d'abord sous la racine : " + M("\\sqrt{" + a * a + " + " + b * b + "} = \\sqrt{" + c * c + "} = " + c) + ". (Contrôle : " + M(c + "^2 = " + c * c) + ", alors que " + M((a + b) + "^2 = " + (a + b) * (a + b)) + ".)",
+{ ctx: "erreur", guide: [GS("D'abord sous la racine : " + M(a * a + " + " + b * b) + " = ?", c * c, M(c * c) + "."), GS(M("\\sqrt{" + c * c + "}") + " = ?", c, M(c) + ", car " + M(c + "^2 = " + c * c) + ".")],
+traps: [TR(a + b, "C'est le résultat de " + w + " : " + M("\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}") + ".")] }); });
+PV[2].push(() => { const t = pk([10, 20, 30, 40, 50]), p = pk([80, 120, 160, 200, 240, 400, 480]), p1 = r6(p * (1 + t / 100)), red = r6(p1 * t / 100), v = r6(p1 - red), w = camarade(), c = pk([["Le prix d'un vélo", "velo"], ["Le prix d'une trottinette", "trottinette"], ["Le prix d'un abonnement", "abonnement"]]);
+return Qv(c[0] + " de " + M(p) + " CHF augmente de " + M(t + "\\,\\%") + ", puis baisse de " + M(t + "\\,\\%") + ". " + w + " affirme : « +" + t + " % puis −" + t + " %, ça s'annule : on revient à " + M(p) + " CHF ». Trouve l'erreur, puis donne le prix final (en CHF).", v,
+"Erreur : la baisse se calcule sur le <b>nouveau</b> prix, plus grand. Hausse : " + M(p + " \\cdot " + N(1 + t / 100) + " = " + N(p1)) + " CHF ; baisse : " + M(N(p1) + " \\cdot " + N(1 - t / 100) + " = " + N(v)) + " CHF, moins que le prix de départ.",
+{ ctx: "erreur", guide: [GS("Prix après la hausse de " + M(t + "\\,\\%") + " ?", p1, M(p + " \\cdot " + N(1 + t / 100) + " = " + N(p1)) + " CHF."), GS("Montant de la baisse : " + M(t + "\\,\\%") + " de " + M(N(p1)) + " ?", red, M(N(red)) + " CHF (plus que la hausse de " + M(N(r6(p * t / 100))) + " CHF)."), GS("Prix final ?", v, M(N(p1) + " - " + N(red) + " = " + N(v)) + " CHF.")],
+traps: [TR(p, "C'est l'affirmation de " + w + " : les deux " + t + " % ne portent pas sur le même prix."), TR(p1, "C'est le prix après la hausse ; il reste la baisse.")] }); });
+const ALL = { rel: RE, fracops: FO, rac: RA, racprop: RP, carres: CA, pctvar: PV };
+for (const [id, lv] of Object.entries(ALL)) {
+GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
+if (typeof VAR !== "undefined") VAR[id] = {};
+if (typeof PROB !== "undefined") delete PROB[id];
+PROB_EXTRA[id] = PROBS[id];
+}
+Object.assign(HINTS_EXTRA, {
+rel: "Addition : même signe → on additionne les distances ; signes contraires → on soustrait. Soustraire, c'est ajouter l'opposé. Produit et quotient : même signe → +, signes contraires → −.",
+fracops: "Signe d'abord, puis priorités : × et : avant + et −. Diviser, c'est multiplier par l'inverse. Simplifie à la fin (ou avant de multiplier).",
+rac: "La racine carrée de a est le nombre positif dont le carré vaut a : √49 = 7. Pour l'encadrer, cherche les carrés parfaits voisins : 7² = 49 < 55 < 64 = 8². La racine cubique de a est le nombre dont le cube vaut a : ∛125 = 5.",
+racprop: "√(a · b) = √a · √b et √(a ÷ b) = √a ÷ √b ; sors les carrés parfaits : √72 = √(36 · 2) = 6√2. On additionne seulement des racines semblables : 2√3 + 5√3 = 7√3. Mais √(a + b) ≠ √a + √b. Racine cubique : ∛(−8) = −2, ∛1080 = ∛(216 · 5) = 6∛5.",
+carres: "Carrés à connaître de 1 à 20 ; la racine carrée « défait » le carré, la racine cubique « défait » le cube. Attention : √(a + b) n'est pas √a + √b.",
+pctvar: "+t % : multiplier par 1 + t/100 ; −t % : par 1 − t/100. Pour revenir au départ, on divise. Variations successives : on multiplie les coefficients.",
+});
+if (typeof COMPS !== "undefined") Object.assign(COMPS, {
+rel: ["Additionner, soustraire, multiplier", "Priorités, puissances, écarts", "Expressions, moyennes, enchaînements"],
+fracops: ["Différence négative, produit, quotient", "Priorités, parenthèses", "Fractions étagées, carrés, problèmes"],
+rac: ["Carrés parfaits, décimaux, côté d'un carré, cubes parfaits", "Encadrer, périmètre à partir de l'aire, arête d'un cube", "Même aire, somme d'aires, aire d'un cube"],
+racprop: ["Racine cubique (aussi négative), produits, carré d'une racine", "Extraire (aussi de grands nombres), quotients, racine cubique (aussi négative), encadrer", "Sommes de racines (avec coefficients), produits et quotients de radicaux, longueurs exactes, √ + ∛"],
+carres: ["Racines, carrés, cubes, côté d'un carré", "Décimaux, sommes de carrés, carrés à 3 chiffres", "Encadrer, aire d'un cube, racine d'une somme"],
+pctvar: ["Hausse, réduction, coefficient", "Taux de variation, prix avant hausse, quotidien", "Variations successives, prix avant baisse, TVA"],
+});
+})();
+
+
+
+
+(function () {
+if (typeof VARX === "undefined") return;
+for (const id of ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]) for (const lv of [1, 2, 3]) {
+const f = () => (typeof NO11 === "function" ? NO11(id, lv) : null); f.co = [11]; f.only = true;
+VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+}
+})();
 
