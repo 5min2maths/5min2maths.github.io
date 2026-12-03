@@ -32,7 +32,7 @@ else mere();
 
 function charge(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.body.appendChild(s); }); }
 
-function cleDe(p) { return p.system === "FR" ? (p.grade === 6 ? "FR6" : p.grade <= 9 ? "FRc" : "FRl") : p.grade + (p.track === "mp" && p.grade >= 12 ? "mp" : ""); }
+function cleDe(p) { return p.system === "FR" ? (p.grade === 6 ? "FR6" : p.grade === 7 ? "FR5" : p.grade <= 9 ? "FRc" : "FRl") : p.grade + (p.track === "mp" && p.grade >= 12 ? "mp" : ""); }
 function segsDe(p) { return p ? POIDS.classes[cleDe(p)] : POIDS.commun; }
 
 /* Page fille : une classe, ses segments dans l'ordre, puis toutes les notions du catalogue. */
