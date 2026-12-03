@@ -70,6 +70,30 @@
   const keys = Object.keys(found), byScr = {};
   for (const k of keys) { const [pr, sc, lab] = k.split(" | "); const s = sc.startsWith("question") ? "questions" : sc; (byScr[pr + " · " + s] = byScr[pr + " · " + s] || new Set()).add(lab); }
   const detail = DETAIL;
+  /* 03.12 soir (/contenu, 6e française « prête pour le test », morceau fr6 de src/fr_act.js) : formes de 6e (q.fr = [6]) jamais
+     servies hors de la 6e française ; en 6e, chaque notion prête : ≥ 3 techniques (TECH de 6e) et ≥ 4 formes par niveau, aucun
+     résultat négatif, ni « irréductible » ; Jour J : chaque attendu de 6e rattaché (REF_FR) a sa ligne et une question. */
+  const f6 = [];
+  try {
+    if (typeof PRETFR6 === "undefined" || PRETFR6.length < 20) f6.push("PRETFR6 absent ou incomplet");
+    else {
+      const st6 = Engine.newState({ system: "FR", grade: 6, track: "college", minutes: 5 }); Engine.autoInit(st6); const sv = state; state = st6;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      for (const id of PRETFR6) { const T = TECH[id]; if (!T || T.length < 3) { f6.push(id + " : TECH de 6e absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st6, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f6.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(6))) f6.push(id + "@" + d + " forme hors du morceau fr6 " + q.ctx); if (q.spec && q.spec.kind === "value" && q.spec.value < 0) f6.push(id + "@" + d + " résultat négatif");
+            if (/irréductible/.test(q.q)) f6.push(id + "@" + d + " « irréductible » en 6e"); }
+          if (fm.size < 4 || tk.size < 3) f6.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const ids = Engine.catalog(st6.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const r of Referentiel.list(st6.profile, 6)) { if (!Referentiel.plan(st6.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f6.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f6.push("Jour J : pas de question " + r.code); }
+      state = sv;
+      for (const P of [{ system: "CH", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 7, track: "college" }, { system: "FR", grade: 10, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        for (const id of PRETFR6) for (const d of [1, 2, 3]) for (let sd = 1; sd <= 6; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(6)) f6.push("forme de 6e servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+    }
+  } catch (e) { f6.push("EXC " + e.message); }
+  if (f6.length) errs.push("ÉCHEC 6e française : " + [...new Set(f6)].slice(0, 12).join(" ; "));
   const out = (keys.length || errs.length ? "ÉCHEC " + keys.length + " marqueurs de l'autre système\n" : "ok séparation France / romand\n") + errs.join("\n") + "\n" +
     Object.entries(byScr).map(([k, v]) => k + " : " + [...v].join(", ")).join("\n") + (detail ? "\n\n" + keys.map((k) => k + " → « " + found[k] + " »").join("\n") : "");
   document.getElementById("out").textContent = out;

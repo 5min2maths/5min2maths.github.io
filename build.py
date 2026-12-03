@@ -157,7 +157,8 @@ CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des c
 # 02.12 (DECOUPE_0212) : paquets découpés, ajoutés aux classes qui s'en servent.
 for _c in CLASSES:
     CLASSES[_c] = CLASSES[_c] + (["10p"] if _c != "9" else []) + (["13n"] if _c in ("13", "14", "15", "13mp", "14mp", "15mp", "FRc", "FRl") else []) \
-        + (["13c"] if _c in ("13", "14", "15", "14mp", "15mp", "FRc", "FRl") else []) + (["mp34"] if _c in ("14mp", "15mp", "FRc", "FRl") else []) + (["frx"] if _c in ("FRc", "FRl") else []) + (["fr6"] if _c == "FRc" else [])
+        + (["13c"] if _c in ("13", "14", "15", "14mp", "15mp", "FRc", "FRl") else []) + (["mp34"] if _c in ("14mp", "15mp", "FRc", "FRl") else []) + (["frx"] if _c in ("FRc", "FRl") else [])
+CLASSES["FR6"] = CLASSES["FRc"] + ["fr6"]  # 03.12 soir (/contenu) : 6e française = collège français + formes de 6e (morceau « fr6 » de fr_act.js), 6e seule
 TOUS = list(CLASSES)
 assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
 # 29.11 (/entretien poids) : un fichier source peut être découpé en MORCEAUX consécutifs par des lignes
@@ -195,6 +196,8 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "variantes.js@3": ["9", "10", "11", "12", "13mp", "FRc", "FRl"],
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
 }
+for _v in RETIRE_0212.values():  # 03.12 soir : la 6e française (FR6) perd les mêmes morceaux que le collège français
+    if "FRc" in _v: _v.append("FR6")
 def retire(k, sans):
     assert k and k != "x" and all(c in CLASSES for c in sans), (k, sans)
     e = k + "-" + "-".join(sans)
@@ -249,7 +252,7 @@ loader = """<script>
   window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
-    if (p.system === "FR") { var f = +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
+    if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
     var g = +p.grade, k = g + (p.track === "mp" && g >= 12 ? "mp" : "");
     return C[k] ? k : null;
   }

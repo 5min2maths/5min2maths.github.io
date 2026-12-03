@@ -57,7 +57,7 @@ def cle(p):
     if not p:
         return None
     if p["system"] == "FR":
-        return "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée
+        return "FR6" if p["grade"] == 6 else "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
     return str(p["grade"]) + ("mp" if p.get("track") == "mp" and p["grade"] >= 12 else "")
 
 
@@ -142,7 +142,8 @@ function empreinte(profil, pas) {
       /* 01.12 : VAR / VARX : seulement les variantes utilisables par la classe (même règle que le moteur, src/engine.js :
          une fonction marquée f.co ne sert qu'aux classes du CO listées) ; une variante réservée à la 10e posée dans le paquet
          « 10s » est inerte en 9e et en 11e, sa présence dans les sources n'y change rien. */
-      else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade));
+      /* 03.12 soir (/contenu, 6e française) : même règle pour f.fr (classes françaises, morceau « fr6 » de fr_act.js). */
+      else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && (f.co || f.fr)) || (f.co ? profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade) : profil.system === "FR" && f.fr.includes(profil.grade));
         const use = (k) => Object.fromEntries(Object.entries(v[k] || {}).map(([lv, a]) => [lv, Array.isArray(a) ? a.filter(own) : a]).filter(([, a]) => !Array.isArray(a) || a.length)); /* niveaux vides retirés */
         out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Object.keys(use(k)).length).sort().map((k) => k + "=" + J(use(k))).join("\n")); }
       /* 01.12 soir (/contenu, défis de 9e dans le paquet 9s) : PROBX, même règle : un défi dont la fonction porte f.co ne sert
