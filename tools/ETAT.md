@@ -239,6 +239,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## DÉCIDÉ le 03.12 soir : FRANCE
+- Travail France dès le 04.12 : collège 6e–3e d'abord, puis lycée 2nde–Tle, au standard « prêt pour le test » (même méthode que le
+  Collège : formes propres à la classe, niveaux = difficulté, Jour J, séparation FR / romand testée). Ouverture publique CLASSE PAR
+  CLASSE quand elle est prête (aujourd'hui : France cachée, aperçu …/#france). Suisse prioritaire pour les démarches d'ouverture.
+
 ## PUBLIÉ le 03.12 à 10 h (bb958cc), suite complète 117 pages verte du premier coup
 - Collège entier « prêt pour le test » : 1re (02.12), 2e, 3e (ch. 2–6), 4e (ch. 1–7). Mes compétences notées par forme (334 lignes).
 - À DÉCIDER (enseignant) : 2e (ch. 2 vide ; ineqgraph ; trigeq en radians ; tarifs par morceaux ; absval) ; 3e (ch. 1 prérequis ;
