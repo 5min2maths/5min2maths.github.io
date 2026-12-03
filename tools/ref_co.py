@@ -118,6 +118,11 @@ LIENS = {
 PAVE_PRISME = ["pave", "aquarium", "trapeze", "bac", "prisme"]
 CYL = ["tuyau", "airecyl", "cylindre", "canette", "verre", "conserve"]
 FORMES = {
+    # 03.12 (/contenu, Mes compétences : lignes qui partageaient une notion entière, sonde tests/_partage.html)
+    "11NO1.02": { "fracadd": ["jardin", "budget", "negatif", "trois", "erreur", "pied", "ppcm", "manquant", "parmoins", "grand-ppcm", "grand-ppcm3", "rel3"] },
+    "11NO1.03": { "fracmul": ["erreur", "recette", "bouteilles", "signes", "parentier", "ruban", "division", "puiss-frac", "etagee", "priofrac", "heritage", "parendiv", "etagee-prio"] },
+    "11GM2.03": { "airepyr": ["tot", "apo", "lat", "toit", "tente", "lath", "aire-apotheme", "arete", "aire-volume", "louvre", "ardoises", "boite"] },
+    "11FA1.02": { "vitesse": ["voiture", "car", "estim-car", "escargot", "quelle-formule", "aviron", "estim-camion", "train", "velo", "chenille", "glacier", "estim-tgv", "estim-voiture", "bus", "bateau", "orage", "400m", "lumiere-mars", "erreur", "montagne", "circuit", "flojo", "1500m", "bolt"] },
     # 01.12 d : 10e ch. 7 à 9 (formes de 10e, src/riche_10.js)
     "10FA1.01": {"litconv": ["parenthese-carre", "moins-carre", "ecriture-courte", "carre-coef"]},
     "10FA1.05": {"litconv": ["interp", "interp-sit"]},
@@ -261,7 +266,7 @@ RICHE10 = ROOT / "src" / "riche_10.js"
 # rattachées en plus : 9NO1.04 (droite graduée), 9NO2.01 (vocabulaire des opérations), 9NO2.08 (calculatrice), 9ES1.04
 # (bissectrice), 9ES3.01 (triangles particuliers), 9FA2.01 (conventions d'écriture). 9NO1.01 sans numer (numération : 10e).
 LIENS9 = {
-    "9NO1.01": ["decread"], "9NO1.02": ["decread"], "9NO1.03": ["decread"], "9NO1.04": ["deccomp"], "9NO1.05": ["deccomp"],
+    "9NO1.01": ["decread", "numer"], "9NO1.02": ["decread"], "9NO1.03": ["decread"], "9NO1.04": ["deccomp"], "9NO1.05": ["deccomp"],
     "9NO1.06": ["decarr"], "9NO1.07": ["decarr"],
     "9NO2.01": ["tradexpr"], "9NO2.02": ["ordgr"], "9NO2.03": ["decadd"], "9NO2.04": ["dec10"], "9NO2.05": ["decmul"],
     "9NO2.06": ["decdiv"], "9NO2.07": ["decprob"], "9NO2.08": ["prio"],
@@ -280,6 +285,9 @@ LIENS9 = {
     "9ES5.01": ["symetries", "isom"], "9DO1.01": ["diagr", "fctlec"],
 }
 FORMES9 = {
+    # 03.12 (/contenu, Mes compétences : lignes qui partageaient une notion entière)
+    "9GM1.04": { "uvol": ["cap", "vol-cap", "vol", "somme-cap", "intrus"] },
+    "9GM1.05": { "utemps": ["cuisine", "jeu", "conv", "train", "batterie", "match", "car", "rando", "video", "course", "gps", "appli", "film", "musique", "natation", "train-h", "marathon-s", "conv-s", "erreur", "car-h", "avion-h", "trajet", "concert", "film-s", "concert-s", "hms", "geneve-dec", "rando-dec", "serie-dec"] },
     "9NO1.01": {"decread": ["rang", "virgule"]},
     "9NO1.02": {"decread": ["frac-dec", "dec-frac", "nb-parts"]},
     "9NO1.03": {"decread": ["decomp-mots", "decomp-frac", "decomp-dizaines", "decomp-produits", "ajout", "milliemes"]},

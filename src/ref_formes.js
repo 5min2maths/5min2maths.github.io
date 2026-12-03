@@ -174,16 +174,7 @@ const REF_FORMES = {
   },
   /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
      30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
-  CO: {
-    /* 03.12 (/contenu, « Mes compétences » : tester compétence par compétence) : lignes qui partageaient une notion entière avec
-       une ligne « problème » ou « calcul mental » (sonde tests/_partage.html) */
-    "9GM1.04": { uvol: ["cap", "vol-cap", "vol", "somme-cap", "intrus"] },
-    "9GM1.05": { utemps: ["cuisine", "jeu", "conv", "train", "batterie", "match", "car", "rando", "video", "course", "gps", "appli", "film", "musique", "natation", "train-h", "marathon-s", "conv-s", "erreur", "car-h", "avion-h", "trajet", "concert", "film-s", "concert-s", "hms", "geneve-dec", "rando-dec", "serie-dec"] },
-    "11NO1.02": { fracadd: ["jardin", "budget", "negatif", "trois", "erreur", "pied", "ppcm", "manquant", "parmoins", "grand-ppcm", "grand-ppcm3", "rel3"] },
-    "11NO1.03": { fracmul: ["erreur", "recette", "bouteilles", "signes", "parentier", "ruban", "division", "puiss-frac", "etagee", "priofrac", "heritage", "parendiv", "etagee-prio"] },
-    "11GM2.03": { airepyr: ["tot", "apo", "lat", "toit", "tente", "lath", "aire-apotheme", "arete", "aire-volume", "louvre", "ardoises", "boite"] },
-    "11FA1.02": { vitesse: ["voiture", "car", "estim-car", "escargot", "quelle-formule", "aviron", "estim-camion", "train", "velo", "chenille", "glacier", "estim-tgv", "estim-voiture", "bus", "bateau", "orage", "400m", "lumiere-mars", "erreur", "montagne", "circuit", "flojo", "1500m", "bolt"] },
-  },
+  CO: {},
 };
 (function () {
   const D = { MATU: typeof REF_MATU !== "undefined" ? REF_MATU : null, FR: typeof REF_FR !== "undefined" ? REF_FR : null, CO: typeof REF_CO !== "undefined" ? REF_CO : null };
