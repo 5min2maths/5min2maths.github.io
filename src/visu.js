@@ -496,13 +496,13 @@ const VISU = (() => {
         const yb = cy + (r / 2) * u, yt = cy - (r / 2) * u;
         const xa = cx + dx - (Lg / 2) * u, xb = cx + dx + (Lg / 2) * u;
         g += L(xa, yb + 12, xb, yb + 12, "f-blue", 1.4) + L(xa, yb + 8, xa, yb + 16, "f-blue", 1.4) + L(xb, yb + 8, xb, yb + 16, "f-blue", 1.4)
-          + T(cx, yb + 28, "≈ πr = 4π (un demi-périmètre)", "middle", 11, "f-txt f-blue")
+          + T(cx, yb + 28, "≈ πr (un demi-périmètre)" /* 03.12 : sans « 4π » (enseignant) */, "middle", 11, "f-txt f-blue")
           + L(xa - 8, yt, xa - 8, yb, "f-blue", 1.4) + T(xa - 11, cy + 4, "r", "end", 12, "f-txt f-blue");
       } else if (st.p <= 0) g += L(cx, cy, cx + R, cy, "f-blue", 1.6) + T(cx + R / 2, cy - 5, "r = 4", "middle", 11, "f-txt f-blue");
       svg.innerHTML = g;
       ctl.Lg = Lg; ctl.aire = n * (th / 2) * r * r; // somme des aires des secteurs = πr²
       out.innerHTML = `<div>${n} parts : la somme de leurs aires reste celle du disque</div>`
-        + (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr = 4π ≈ ${nb(4 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 4)</div>`
+        + (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr ≈ ${nb(4 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 4)</div>`
           + `<div class="small muted">plus il y a de parts, plus c'est un vrai rectangle${n < 32 ? " : essaie " + (n * 2) + " parts" : ""}</div>`
           + `<div><b class="vz-v">Aire = πr × r = πr²</b> = 16π ≈ ${nb(16 * Math.PI)}</div>` : `<div class="small muted">${st.p > 0 ? "les parts se rangent tête-bêche…" : "le disque de rayon 4 est découpé"}</div>`);
       if (+rg.value !== st.p) rg.value = st.p;
