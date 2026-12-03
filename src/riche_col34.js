@@ -905,7 +905,7 @@
    difficulté (1 = automatismes de 4e, 2 et 3 = niveau des épreuves semestrielles 4MA1 / 4MA2, 4 = défis existants au niveau
    de la maturité) ; chaque niveau mélange au moins 3 techniques (TECH de 4e par accesseurs) et 4 formes ; formes existantes
    reprises par leur ctx (old) ; toujours des COPIES. Les notions entières MA2 gardent leur champ niv "R" (absentes en MA1).
-   Étalons : tools/niveau_34c.md (épreuves 4MA1 / 4MA2 de Sismondi, déc. 2023 ; écrits de maturité 2013 et 2014 ; oral de 4e). */
+   Étalons : tools/niveau_34c.md (épreuves semestrielles 4MA1 / 4MA2, déc. 2023 ; écrits de maturité 2013 et 2014 ; oral de 4e). */
 (function () {
   if (typeof VARX === "undefined" || typeof TRX === "undefined") return;
   const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX } = TRX;
@@ -960,7 +960,7 @@
     return QX("Donne la primitive " + M("F") + " de " + M("f(x) = " + fT(a) + "\\cos\\left(\\frac{x}{" + m + "}\\right) + " + (c === 1 ? "" : c) + "e^{" + k + "x}") + " qui vérifie " + M("F(0) = 0") + ".", ans,
       "Une primitive de " + M("\\cos\\left(\\frac{x}{" + m + "}\\right)") + " est " + M(m + "\\sin\\left(\\frac{x}{" + m + "}\\right)") + " (on divise par " + M("\\frac{1}{" + m + "}") + ") et une primitive de " + M("e^{" + k + "x}") + " est " + M("\\frac{1}{" + k + "}e^{" + k + "x}") + ". " + M("F(x) = " + fT(am) + "\\sin\\left(\\frac{x}{" + m + "}\\right) + " + fT(ck) + "e^{" + k + "x} + C") + " et " + M("F(0) = " + fT(ck) + " + C = 0") + " : " + M("C = " + fT(-ck)) + ", donc " + M("F(x) = " + fT(am) + "\\sin\\left(\\frac{x}{" + m + "}\\right) + " + fT(ck) + "\\left(e^{" + k + "x} - 1\\right)") + ".",
       { ctx: "trig-exp", guide: [GX("Une primitive de " + M(fT(a) + "\\cos\\left(\\frac{x}{" + m + "}\\right)") + " ?", fS(am) + "*sin(x/" + m + ")", M(fT(am) + "\\sin\\left(\\frac{x}{" + m + "}\\right)") + "."), GX("Une primitive de " + M((c === 1 ? "" : c) + "e^{" + k + "x}") + " ?", fS(ck) + "*exp(" + k + "x)", M(fT(ck) + "e^{" + k + "x}") + "."), GX(M("F(x)") + " (avec " + M("F(0) = 0") + ") ?", ans, M(fT(am) + "\\sin\\left(\\frac{x}{" + m + "}\\right) + " + fT(ck) + "\\left(e^{" + k + "x} - 1\\right)") + ".")],
-        traps: [TX(fS(a / m) + "*sin(x/" + m + ") + " + fS(ck) + "*(exp(" + k + "x) - 1)", "La dérivée de x/" + m + " est 1/" + m + " : on DIVISE par 1/" + m + ", donc on multiplie par " + m + "."), TX(fS(am) + "*sin(x/" + m + ") + " + fS(ck) + "*exp(" + k + "x)", "Avec F(0) = 0, il faut une constante : e⁰ = 1."), TX(fS(-am) + "*sin(x/" + m + ") + " + fS(ck) + "*(exp(" + k + "x) - 1)", "La primitive de cos est sin (sans signe −).")] }); };
+        traps: [TX(fS(a / m) + "*sin(x/" + m + ") + " + fS(ck) + "*(exp(" + k + "x) - 1)", "La dérivée de x/" + m + " est 1/" + m + " : on DIVISE par 1/" + m + ", donc on multiplie par " + m + "."), TX(fS(am) + "*sin(x/" + m + ") + " + fS(ck) + "*exp(" + k + "x)", "Avec F(0) = 0, il faut une constante (car e⁰ = 1)."), TX(fS(-am) + "*sin(x/" + m + ") + " + fS(ck) + "*(exp(" + k + "x) - 1)", "La primitive de cos est sin (sans signe −).")] }); };
   /* E-4.1-1 (4) : 12/(4x − 3) */
   const lnAffine = () => { const a = pk([2, 3, 4, 5]), b = pk([1, 2, 3, 5]), kk = pk([1, 2, 3]), k = a * kk, m = pk([2, 3, 5, 7]); if (b % a === 0) return null; const x1 = (m + b) / a, v = kk * Math.log(m);
     return QN("Soit " + M("F") + " la primitive de " + M("f(x) = \\frac{" + k + "}{" + a + "x - " + b + "}") + " (pour " + M("x > " + fT(b / a)) + ") telle que " + M("F\\left(" + fT((1 + b) / a) + "\\right) = 0") + ". Calcule " + M("F\\left(" + fT(x1) + "\\right)") + " (valeur exacte).", v,
@@ -995,7 +995,7 @@
   add("integrale", 3, [old("integrale", 3, ["affine-puissance"]), sinPuiss, nombreC, old("integrale", 3, ["debit"]), old("integrale", 3, ["borne-quadratique", "borne-cube"])]);
   T15.integrale = [["Intégrale et aire ; propriétés (Chasles, linéarité)", ["aire-trapeze", "constante", "chasles", "bornes-inversees", "linearite"]], ["Calculer une intégrale avec une primitive", ["polynome", "racine", "inverse-carre", "cosinus-constante", "sinus", "cosinus-2x", "affine-puissance", "u-prime-u-n"]],
     ["Valeur moyenne ; théorème de la moyenne", ["moyenne", "moyenne-temperature", "nombre-c"]], ["Problèmes (vitesse, débit, borne inconnue)", ["freinage", "debit", "borne-quadratique", "borne-cube"]]];
-  C15L.integrale = ["Aire, Chasles, linéarité, polynômes, sinus", "Racines, cos, valeur moyenne, cos · sinⁿ, freinage", "Composée affine, cos · sinⁿ, nombre c de la moyenne, débit, borne"];
+  C15L.integrale = ["Aire, Chasles, linéarité, polynômes, sinus, valeur moyenne", "Racines, cos, valeur moyenne, cos · sinⁿ, freinage", "Composée affine, cos · sinⁿ, nombre c de la moyenne, débit, borne"];
 
   /* ---------- aireint ---------- */
   /* E-4.1-3 : f(x) = x, g(x) = x/4, h(x) = 4/x */
@@ -1022,7 +1022,7 @@
     const cT = "\\frac{" + cn + "}{" + cd + "}";
     return QN("En tournant autour de l'axe des abscisses, le graphe de " + M("f(x) = " + cT + "\\sqrt{x^2(" + L + " - x)}") + " entre " + M("x = 0") + " et " + M("x = " + L) + " engendre un solide en forme d'œuf. Calcule son volume (valeur exacte).", v * Math.PI,
       M("f(x)^2 = " + fT(c2) + "\\left(" + L + "x^2 - x^3\\right)") + ". Volume " + M("= \\pi \\cdot " + fT(c2) + "\\int_0^{" + L + "} \\left(" + L + "x^2 - x^3\\right) dx = \\pi \\cdot " + fT(c2) + "\\left(" + fT(L ** 4 / 3) + " - " + fT(L ** 4 / 4) + "\\right) = " + piT(v)) + ".",
-      { ctx: "oeuf", canon: piS(v), guide: [GX("Développe " + M("f(x)^2") + ".", fS(c2 * L) + "x^2 - " + fS(c2) + "x^3", M(fT(c2 * L) + "x^2 - " + fT(c2) + "x^3") + "."), GR(M("\\int_0^{" + L + "} \\left(" + L + "x^2 - x^3\\right) dx") + " ?", L ** 4 / 12, M(fT(L ** 4 / 12)) + "."), GR("Volume ?", v * Math.PI, M(piT(v)) + ".")],
+      { ctx: "oeuf", canon: piS(v), guide: [GX("Développe " + M("f(x)^2") + ".", "(" + fS(c2 * L) + ")*x^2 - (" + fS(c2) + ")*x^3", M(fT(c2 * L) + "x^2 - " + fT(c2) + "x^3") + "."), GR(M("\\int_0^{" + L + "} \\left(" + L + "x^2 - x^3\\right) dx") + " ?", L ** 4 / 12, M(fT(L ** 4 / 12)) + "."), GR("Volume ?", v * Math.PI, M(piT(v)) + ".")],
         traps: [TR((Math.PI * L ** 4) / 12, "f(x)² contient aussi le facteur (" + cn + "/" + cd + ")² = " + fS(c2) + "."), TR(v, "N'oublie pas le facteur π."), TR((Math.PI * cn * L ** 4) / (12 * cd), "On élève f au carré : le coefficient devient (" + cn + "/" + cd + ")².")] }); };
   add("volrev", 1, [old("volrev", 1, ["cylindre"]), old("volrev", 1, ["cone"]), old("volrev", 1, ["paraboloide"]), old("volrev", 2, ["corolle"]), old("volrev", 3, ["parametre-cone"])]);
   add("volrev", 2, [old("volrev", 1, ["tronc-cone"]), old("volrev", 2, ["boule", "demi-boule"]), old("volrev", 2, ["trompette"]), anneauRacine, old("volrev", 3, ["parametre-borne"])]);
@@ -1052,7 +1052,7 @@
     return QN("Calcule " + M("\\int_0^{\\frac{e^{" + n + "} - 1}{" + a + "}} \\frac{\\ln(" + a + "x + 1)}{" + a + "x + 1}\\,dx") + " avec la substitution " + M("u = \\ln(" + a + "x + 1)") + ".", v,
       M("u = \\ln(" + a + "x + 1)") + ", " + M("du = \\frac{" + a + "}{" + a + "x + 1}\\,dx") + " : l'intégrale devient " + M("\\frac{1}{" + a + "}\\int_0^{" + n + "} u\\,du = \\frac{1}{" + a + "} \\cdot \\frac{" + n * n + "}{2} = " + fT(v)) + " (bornes : " + M("x = 0 \\Rightarrow u = 0") + ", " + M("x = \\frac{e^{" + n + "} - 1}{" + a + "} \\Rightarrow u = " + n) + ").",
       { ctx: "ln-sur-affine", guide: [GR("Nouvelle borne supérieure (valeur de " + M("u") + ") ?", n, M(n) + "."), GR("Facteur devant " + M("\\int u\\,du") + " ?", 1 / a, M("\\frac{1}{" + a + "}") + " (car " + M("dx = \\frac{" + a + "x + 1}{" + a + "}\\,du") + ")."), GR("Intégrale ?", v, M(fT(v)) + ".")],
-        traps: [TR((n * n) / 2, "du = " + a + "/(" + a + "x + 1) dx : il reste un facteur 1/" + a + "."), TR(n / a, "∫u du = u²/2."), TR(((Math.exp(n) - 1) / a) ** 2 / 2 / a, "Change aussi les bornes : u va de 0 à " + n + ".")] }); };
+        traps: [TR((n * n) / 2, "Comme du = " + a + "/(" + a + "x + 1) dx, il reste un facteur 1/" + a + "."), TR(n / a, "∫u du = u²/2."), TR(((Math.exp(n) - 1) / a) ** 2 / 2 / a, "Change aussi les bornes : u va de 0 à " + n + ".")] }); };
   /* S4B Ex. 1b3 : substitution x = r·sin t */
   const r3 = (c) => { const d = TRX.den(r6(c)), n = Math.round(c * d); return (n === 1 ? "" : n) + "√3" + (d === 1 ? "" : "/" + d); };
   const sinT = () => { const r = pk([1, 2, 3, 4]), w = pk(["moitie", "entier", "racine2"]), r2 = r * r;
@@ -1060,7 +1060,7 @@
     return QN("Calcule " + M("\\int_0^{" + ubT + "} \\sqrt{" + r2 + " - x^2}\\,dx") + " avec le changement de variable " + M("x = " + (r === 1 ? "" : r) + "\\sin t") + " (valeur exacte).", val,
       M("dx = " + (r === 1 ? "" : r) + "\\cos t\\,dt") + ", " + M("\\sqrt{" + r2 + " - x^2} = " + (r === 1 ? "" : r) + "\\cos t") + " ; " + M("t") + " va de 0 à " + M(tT) + ". L'intégrale devient " + M((r2 === 1 ? "" : r2) + "\\int_0^{" + tT + "} \\cos^2 t\\,dt = \\frac{" + r2 + "}{2}\\left[t + \\frac{\\sin 2t}{2}\\right]_0^{" + tT + "}") + ", soit " + M(can.replace(/π/g, "\\pi").replace(/√3/g, "\\sqrt{3}")) + ".",
       { ctx: "sin-t", canon: can, guide: [GR("Nouvelle borne supérieure " + M("t") + " (en radians) ?", w === "entier" ? Math.PI / 2 : w === "moitie" ? Math.PI / 6 : Math.PI / 4, M(tT) + "."), GR("Après substitution, l'intégrale s'écrit " + M("c\\int \\cos^2 t\\,dt") + ". Que vaut " + M("c") + " ?", r2, M(r2) + "."), GR("Intégrale ?", val, M(can.replace(/π/g, "\\pi").replace(/√3/g, "\\sqrt{3}")) + ".")],
-        traps: [TR(w === "entier" ? r2 * Math.PI / 2 : w === "moitie" ? r2 * Math.PI / 6 : r2 * Math.PI / 4, "cos²t vaut (1 + cos 2t)/2 : il faut diviser par 2 et garder le terme en sin 2t."), TR(val / r, "dx = " + r + " cos t dt : le facteur est " + r2 + ", pas " + r + "."), TR(w === "entier" ? r : w === "moitie" ? r / 2 : r * Math.SQRT2 / 2, "Change aussi les bornes (en t), puis intègre cos²t.")] }); };
+        traps: [TR(w === "entier" ? r2 * Math.PI / 2 : w === "moitie" ? r2 * Math.PI / 6 : r2 * Math.PI / 4, "cos²t vaut (1 + cos 2t)/2 : il faut diviser par 2 et garder le terme en sin 2t."), TR(val / r, "Comme dx = " + r + " cos t dt, le facteur est " + r2 + ", pas " + r + "."), TR(w === "entier" ? r : w === "moitie" ? r / 2 : r * Math.SQRT2 / 2, "Change aussi les bornes (en t), puis intègre cos²t.")] }); };
   add("intsubst", 1, [old("intsubst", 1, ["affine-puissance"]), old("intsubst", 1, ["racine-affine"]), old("intsubst", 1, ["u-prime-puissance"]), old("intsubst", 2, ["trigo"])]);
   add("intsubst", 2, [old("intsubst", 2, ["x-sur-quadratique"]), old("intsubst", 2, ["un-sur-xlnx"]), old("intsubst", 2, ["trigo"]), lnSurAffine, old("intsubst", 1, ["racine-affine"])]);
   add("intsubst", 3, [old("intsubst", 3, ["x-sur-racine", "x-racine"]), old("intsubst", 3, ["exp-sur-exp"]), sinT, lnSurAffine]);
@@ -1090,7 +1090,7 @@
     return QR(who + " " + M(fT(A)) + " " + objet + " après " + M(t1) + " " + unit + " et " + M(fT(B)) + " après " + M(t1 + dt) + " " + unit + ". Avec le modèle " + M("N(t) = N_0\\,e^{kt}") + ", combien y en avait-il au départ (arrondi à l'unité) ?", N0, 1,
       M("\\frac{N(" + (t1 + dt) + ")}{N(" + t1 + ")} = e^{" + dt + "k} = " + nb2(ratio)) + ", donc " + M("k = \\frac{\\ln(" + nb2(ratio) + ")}{" + dt + "} \\approx " + nb2(+k.toFixed(4))) + ". Puis " + M("N_0 = " + A + "\\,e^{-" + t1 + "k} \\approx " + Math.round(N0)) + ".",
       { ctx: "deux-mesures", guide: [GR("Que vaut " + M("e^{" + dt + "k}") + " (quotient des deux mesures) ?", ratio, M(nb2(ratio)) + "."), GR(M("k") + " (au dix-millième) ?", k, M(nb2(+k.toFixed(4))) + ".", 0.0001), GR(M("N_0") + " (à l'unité) ?", N0, M(Math.round(N0)) + ".", 1)],
-        traps: [TR(A, "C'est la valeur à t = " + t1 + ", pas au départ."), TR(A - (B - A) / dt * t1, "La croissance est exponentielle, pas linéaire."), TR(A * Math.exp(k * t1), "On remonte le temps : N₀ = N(" + t1 + ")·e^(−" + t1 + "k).")] }); };
+        traps: [TR(A, "C'est la valeur à t = " + t1 + ", pas au départ."), A - ((B - A) / dt) * t1 > 0 ? TR(A - ((B - A) / dt) * t1, "La croissance est exponentielle, pas linéaire.") : null, TR(A * Math.exp(k * t1), "On remonte le temps : N₀ = N(" + t1 + ")·e^(−" + t1 + "k).")] }); };
   add("croissance", 1, [old("croissance", 1, ["demi-vie-*"]), old("croissance", 1, ["doublement", "taux-doublement"]), old("croissance", 1, ["vitesse-*"]), old("croissance", 3, ["limitee-valeur-*", "refroidissement-temperature"])]);
   add("croissance", 2, [old("croissance", 2, ["seuil"]), old("croissance", 2, ["carbone14", "medicament-temps"]), old("croissance", 2, ["taux-bactéries", "taux-levures", "taux-abonnés"]), old("croissance", 3, ["refroidissement-temps", "limitee-ventes", "limitee-rumeur", "limitee-mots"])]);
   add("croissance", 3, [old("croissance", 3, ["doublement-annuel"]), old("croissance", 3, ["taux-continu"]), old("croissance", 3, ["limitee-ventes", "limitee-rumeur", "limitee-mots", "refroidissement-temps"]), deuxMesures]);
@@ -1115,7 +1115,7 @@
     return QN("Soit " + M("f(x) = " + a + "x\\,e^{-" + bT + "}") + ". En quelle abscisse " + M("f") + " atteint-elle son maximum ?", x,
       M("f'(x) = " + a + "e^{-" + bT + "} + " + a + "x \\cdot \\left(-" + fT(2 * b) + "x\\right)e^{-" + bT + "} = " + a + "e^{-" + bT + "}\\left(1 - " + fT(2 * b) + "x^2\\right)") + ". " + M("f' = 0") + " pour " + M("x^2 = " + fT(1 / (2 * b))) + " ; " + M("f'") + " passe de + à − en " + M("x = " + fT(x)) + " : c'est le maximum.",
       { ctx: "gauss-max", guide: [GR("On écrit " + M("f'(x) = " + a + "e^{-" + bT + "}(1 - kx^2)") + ". Que vaut " + M("k") + " ?", 2 * b, M(fT(2 * b)) + "."), GR("Valeur de " + M("x^2") + " qui annule " + M("f'") + " ?", 1 / (2 * b), M(fT(1 / (2 * b))) + "."), GR("Abscisse du maximum ?", x, M(fT(x)) + ".")],
-        traps: [TR(-x, "En x = −" + fT(x) + ", f est minimale (f est impaire)."), TR(1 / (2 * b), "C'est x² ; prends la racine carrée."), TR(1 / b, "Dérivée de e^(−bx²) = −2bx·e^(−bx²).")] }); };
+        traps: [TR(-x, "En x = −" + fS(x) + ", f est minimale (f est impaire)."), TR(1 / (2 * b), "C'est x² ; prends la racine carrée."), TR(1 / b, "Dérivée de e^(−bx²) = −2bx·e^(−bx²).")] }); };
   /* E-4.2-3 / S4A Ex. 8d : F est-elle une primitive de f ? */
   const verifPrim = () => { const n = pk([2, 3, 4]), juste = R.rand() < 0.5, q = juste ? n : pk([n + 1, n - 1 || 2].filter((x) => x !== n)), dn = juste ? n + 1 : pk([n + 1, 2 * n]), fq = q === 1 ? "" : q;
     const fT2 = "\\frac{1 - " + fq + "\\ln(x)}{x^{" + dn + "}}", Fd = "\\frac{1 - " + (n === 1 ? "" : n) + "\\ln(x)}{x^{" + (n + 1) + "}}", ok = juste && dn === n + 1;
@@ -1128,7 +1128,7 @@
   add("etudelnexp", 3, [old("etudelnexp", 3, ["zero-ln-quadratique"]), old("etudelnexp", 3, ["min-exp-param"]), old("etudelnexp", 3, ["min-xn-ln"]), polyExp, gaussMax, verifPrim]);
   T15.etudelnexp = [["Domaine, zéros", ["domaine-ln", "zero-ln", "zero-ln-quadratique"]], ["Limites (croissances comparées)", ["lim-ln-x", "lim-exp-puissance"]],
     ["Dérivée et extremums", ["min-affine-exp", "max-ln-sur-x", "min-xlnx", "min-exp-param", "min-xn-ln", "extremums-poly-exp", "gauss-max"]], ["Vrai ou faux justifié (primitive)", ["verif-primitive"]]];
-  C15L.etudelnexp = ["Domaine de ln, zéro, croissances comparées, minimum de (x + b)eˣ", "Extremum de ln(kx) ÷ x, x ln x, (a − x)² ÷ eˣ ; (ln x)² ; vrai ou faux", "Minimum avec paramètre, xⁿ ln x, (a − x)² ÷ eˣ, x·e^(−bx²), vrai ou faux"];
+  C15L.etudelnexp = ["Domaine de ln, zéro, croissances comparées, minimum de (x + b)eˣ", "Extremum de ln(kx) ÷ x, x ln x, (a − x)² ÷ eˣ ; (ln x)² ; vrai ou faux", "(ln x)², minimum avec paramètre, xⁿ ln x, (a − x)² ÷ eˣ, x·e^(−bx²), vrai ou faux"];
 
   /* ---------- eqdiff (MA2) ---------- */
   /* S4B Ex. 7a : xy' − 3y = 2x⁴ − 3x², y(−1) = 10 */
@@ -1138,7 +1138,7 @@
     return QN("On résout " + M("xy' - " + n + "y = " + rhs) + " avec " + M("y(" + x0 + ") = " + y0) + ". Les solutions s'écrivent " + M("y(x) = Cx^{" + n + "} + " + "\\alpha x^{" + (n + 1) + "} + \\beta " + (n === 2 ? "x" : "x^{" + (n - 1) + "}")) + ". Que vaut la constante " + M("C") + " ?", C,
       "Homogène : " + M("xy' = " + n + "y") + " donne " + M("y = Cx^{" + n + "}") + ". Particulière : avec " + M("y = \\alpha x^{" + (n + 1) + "} + \\beta " + (n === 2 ? "x" : "x^{" + (n - 1) + "}")) + ", " + M("xy' - " + n + "y = \\alpha x^{" + (n + 1) + "} - \\beta " + (n === 2 ? "x" : "x^{" + (n - 1) + "}")) + ", d'où " + M("\\alpha = " + al) + ", " + M("\\beta = " + be) + ". Condition : " + M(C === 0 ? "" : "C \\cdot (" + x0 + ")^{" + n + "} + " + fT(al * x0 ** (n + 1) + be * x0 ** (n - 1)) + " = " + y0) + ", donc " + M("C = " + C) + ". Solution : " + M("y = " + C + "x^{" + n + "} + " + yp) + ".",
       { ctx: "x-y-prime", guide: [GR(M("\\alpha") + " (coefficient de " + M("x^{" + (n + 1) + "}") + " de la solution particulière) ?", al, M("\\alpha (" + (n + 1) + " - " + n + ") = " + al) + "."), GR(M("\\beta") + " ?", be, M("\\beta (" + (n - 1) + " - " + n + ") = -\\beta") + " doit valoir " + M(-be) + "."), GR(M("C") + " ?", C, M(C) + ".")],
-        traps: [TR(y0, "C n'est pas y(" + x0 + ") : il faut retirer la solution particulière."), TR((y0 - al * x0 ** (n + 1) + be * x0 ** (n - 1)) / x0 ** n, "Attention au signe de β : −βxⁿ⁻¹ dans le second membre donne +βxⁿ⁻¹ dans y."), TR(-C, "(" + x0 + ")^" + n + " : attention au signe.")] }); };
+        traps: [TR(y0, "C n'est pas y(" + x0 + ") : il faut retirer la solution particulière."), TR((y0 - al * x0 ** (n + 1) + be * x0 ** (n - 1)) / x0 ** n, "Attention au signe de β : −βxⁿ⁻¹ dans le second membre donne +βxⁿ⁻¹ dans y."), x0 < 0 ? TR(-C, "(" + x0 + ")^" + n + " : attention au signe.") : null] }); };
   add("eqdiff", 1, [old("eqdiff", 1, ["y-egal-ky"]), old("eqdiff", 1, ["verifier"]), old("eqdiff", 1, ["trouver-k"]), old("eqdiff", 2, ["ay-plus-b"])]);
   add("eqdiff", 2, [old("eqdiff", 2, ["equilibre"]), old("eqdiff", 2, ["separable-xy"]), old("eqdiff", 2, ["ay-plus-b", "ay-plus-f-donnee"]), old("eqdiff", 3, ["refroidissement"])]);
   add("eqdiff", 3, [old("eqdiff", 3, ["separable-y2"]), old("eqdiff", 3, ["ay-plus-f-affine", "ay-plus-f-exp"]), old("eqdiff", 3, ["chute", "refroidissement"]), xyPrime]);
@@ -1261,7 +1261,7 @@
   add("statdesc", 2, [old("statdesc", 2, ["effectif-inconnu"]), old("statdesc", 2, ["mediane-classes"]), old("statdesc", 2, ["affine-s-*", "affine-m-*"]), old("statdesc", 3, ["centree-reduite"])]);
   add("statdesc", 3, [old("statdesc", 2, ["affine-s-*"]), old("statdesc", 3, ["deux-groupes"]), old("statdesc", 3, ["ajout-valeur"]), old("statdesc", 3, ["centree-reduite"]), old("statdesc", 2, ["mediane-classes"])]);
   T15.statdesc = [["Moyenne et médiane d'une série en classes", ["moyenne-classes", "mediane-classes", "effectif-inconnu"]], ["Écart-type ; formule de König", ["ecart-type-*", "konig-*"]], ["Transformation affine des données", ["affine-*"]], ["Comparer, regrouper, valeur centrée réduite", ["deux-groupes", "ajout-valeur", "centree-reduite"]]];
-  C15L.statdesc = ["Moyenne d'une série en classes, écart-type, König, moyenne après transformation", "Effectif inconnu, médiane interpolée, transformation affine, valeur centrée réduite", "Deux groupes, ajout d'une valeur, valeur centrée réduite, médiane interpolée"];
+  C15L.statdesc = ["Moyenne d'une série en classes, écart-type, König, moyenne après transformation", "Effectif inconnu, médiane interpolée, transformation affine, valeur centrée réduite", "Écart-type après transformation, deux groupes, ajout d'une valeur, valeur centrée réduite, médiane interpolée"];
 
   /* ---------- bayes (MA2) ---------- */
   add("bayes", 1, [old("bayes", 1, ["arbre-*"]), old("bayes", 1, ["tableau-*"]), old("bayes", 1, ["formule"]), old("bayes", 2, ["effectifs"])]);

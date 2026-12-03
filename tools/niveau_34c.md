@@ -183,3 +183,22 @@ horizontales), E-3.5-1 et E-3.5-2 (machines), E-3.5-3 (au moins une somme donné
 répétées, factorielles, incompatibles, arbre à deux branches, point de partage, alignement avec paramètre, position de deux droites.
 Le reste = formes du 24–25.11 réparties par difficulté (une forme peut servir à deux niveaux voisins).
 Non traité : chapitre 1 « Prérequis » (notions de 2e reprises : polyfact, expo et log n'ont qu'une forme par niveau en 3e).
+
+## 7. 4e « prête pour le test » (03.12.2026, /contenu ; rapport `archive/contenu_4c_03-12.md`)
+
+Chapitres 1 à 7 de 4e (28 notions, dont 10 MA2 entières : intparties, intsubst, eqdiff, densite, approxnorm, les 3 notions
+des complexes, les 2 des suites et séries) au standard : morceau « 15o » de `src/riche_col34.js` (4e Collège seule), VARX `f.co = [15]`,
+`f.only`, `PRET15` ; niveaux = difficulté (1 = automatismes de 4e, 2–3 = épreuves 4MA1 / 4MA2 de Sismondi, déc. 2023,
+4 = défis existants au niveau de la maturité, présents pour les 28 notions) ; ≥ 3 techniques et ≥ 4 formes par niveau
+(contrôle `chapPret15`, `tests/ref_matu.js`, MA2 et MA1) ; TECH et COMPS de 4e.
+Formes nouvelles (25) tirées des étalons : E-4.1-1 (5x² + 3/x³, (c − kx)ⁿ, cos(x/m) + eᵏˣ, k/(ax − b)), S4A Ex. 3b
+(cos x · sinⁿ x), E-4.1-2 (nombre c du théorème de la moyenne), E-4.1-3 (aire entre x, x/m² et k/x = k ln m), solide creux
+entre √(ax) et x, E-4.1-4 (œuf c·√(x²(L − x))), E-4.1-5 ((ax + b) sin x par parties ; x = r sin t), S4B Ex. 1a
+(ln(ax + 1)/(ax + 1)), ln(x + a) − ln(x − b) = ln k, E-4.2-4 (modèle à partir de deux mesures), E-4.2-1 et S4B Ex. 5
+(extremums de (a − x)²/eˣ et (b − x²)/eˣ), E-4.2-2 (maximum de a·x·e^(−bx²)), E-4.2-3 / S4A Ex. 8d (vrai ou faux : F
+primitive de f), S4B Ex. 7a (xy' − ny = αxⁿ⁺¹ − βxⁿ⁻¹), E-4.3-1 (A·X = B), E-4.3-3 (puissances d'un cisaillement),
+E-4.3-2 (projection orthogonale sur y = mx), E-4.4-1 (stylos de 4 couleurs, Bayes), E-4.4-3 (mise équitable), E-4.4-4
+(exactement k fois une somme de deux dés), S4B Ex. 7b (z(az² + bz + c) = 0).
+Le reste = formes du 24–25.11 réparties par difficulté (une forme de niveau 2 peut servir au niveau 1 quand il fallait
+une 3e technique : ex. valeur moyenne, probabilités totales, équation du 1er degré dans ℂ).
+Non traité : statistique descriptive sans nouvelle forme (étalon E-4.4-5 tiré du référentiel, aucune épreuve sur le disque).
