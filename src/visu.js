@@ -158,7 +158,7 @@ const VISU = (() => {
   Object.assign(VISU.TITRES, { idrem: "Identités remarquables en aires", pyth: "Pythagore en déplaçant des triangles" });
 })();
 
-// @paquet 14 — débit et rotation (3e–4e Collège)
+// @paquet 14 — débit, rotation et dérivée (3e–4e Collège ; dérivée : nbderive et tangente, 3e Collège, 03.12 soir)
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 1. Débit → intégrale ----------
@@ -276,9 +276,56 @@ const VISU = (() => {
     const ctl = { st, set, mode: (m) => { box.querySelector('.vz-mode button[data-m="' + m + '"]').click(); }, kind: "revol" }; box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { debit, revol });
-  Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol" });
-  Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution" });
+  // ---------- 8. Dérivée : la sécante entre a et a + h devient la tangente quand h tend vers 0 (03.12 soir) ----------
+  // f(x) = 0,5x² en a = 1,5 ou a = −1 (pente de la sécante a + h ÷ 2, de la tangente a) : jamais les valeurs des défis.
+  const deriv = (box) => {
+    const f = (x) => 0.5 * x * x, MO = { p: 1.5, n: -1 };
+    const st = { s: calme() ? 100 : 0, m: "p" };
+    const hOf = (s) => { const x = 2 * Math.pow(10, (-3 * s) / 100), e = Math.pow(10, Math.floor(Math.log10(x)) - 1); return +(Math.round(x / e) * e).toFixed(6); }; // 2 chiffres significatifs, h affiché exact ; // s = 0 → h = 2 ; s = 100 → h = 0,002 (affiché « h → 0 »)
+    box.innerHTML = `<p class="vz-sens">Rapproche B de A : la sécante (AB) devient la tangente, sa pente devient le nombre dérivé.</p>
+      <div class="seg vz-mode" role="group" aria-label="point A">${Object.entries(MO).map(([k, a], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">a = ${nb(a)}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 268" role="img" aria-label="sécante à la parabole qui devient la tangente"></svg>
+      ${ctlHtml({ lab: "Rapprocher B de A (h → 0)", min: 0, max: 100, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const u = 28, X = (x) => 160 + (x - 0.8) * u, Y = (y) => 254 - (y + 1) * u, x0 = -4.4, x1 = 5.2, y0 = -1, y1 = 8;
+    // droite de pente m passant par (xa, ya), coupée au cadre du repère
+    const droite = (xa, ya, m, cls, w, dash) => {
+      let pts = [[x0, ya + m * (x0 - xa)], [x1, ya + m * (x1 - xa)]];
+      if (Math.abs(m) > 1e-12) pts = pts.map(([x, y]) => (y > y1 ? [xa + (y1 - ya) / m, y1] : y < y0 ? [xa + (y0 - ya) / m, y0] : [x, y]));
+      return L(X(pts[0][0]), Y(pts[0][1]), X(pts[1][0]), Y(pts[1][1]), cls, w, dash);
+    };
+    const ctl = { st, kind: "deriv", f, hOf };
+    const draw = () => {
+      const a = MO[st.m], h = hOf(st.s), fa = f(a), fb = f(a + h), m = (fb - fa) / h, fin = st.s >= 100;
+      let g = "";
+      for (let i = -4; i <= 5; i++) g += L(X(i), Y(y0), X(i), Y(y1), "f-grid", 0.6);
+      for (let j = y0; j <= y1; j++) g += L(X(x0), Y(j), X(x1), Y(j), "f-grid", 0.6);
+      g += L(X(x0), Y(0), X(x1), Y(0), "f-line", 1.2) + L(X(0), Y(y0), X(0), Y(y1), "f-line", 1.2) + T(X(1), Y(0) + 13, "1", "middle", 10) + T(X(0) - 4, Y(1) + 4, "1", "end", 10);
+      const cb = []; for (let x = -4; x <= 4 + 1e-9; x += 0.1) cb.push([X(x), Y(f(x))]);
+      g += `<polyline points="${P(cb)}" class="f-line" fill="none" stroke-width="2"/>` + T(X(5.1), Y(1.5), "f(x) = 0,5x²", "end", 11, "f-txt vz-lab");
+      if (fin) g += droite(a, fa, a, "f-blue", 2.4);
+      else g += `<g class="vz-sec" data-m="${((Y(fa) - Y(fb)) / (X(a + h) - X(a))).toFixed(9)}">` + droite(a, fa, m, "f-accent", 2.2) + `</g>`;
+      // petit triangle de pente sur la sécante : de A, +h en x et +(f(a + h) − f(a)) en y
+      if (!fin && h > 0.6) g += L(X(a), Y(fa), X(a + h), Y(fa), "f-blue", 1.4, "4 3") + L(X(a + h), Y(fa), X(a + h), Y(fb), "f-blue", 1.4, "4 3") + T((X(a) + X(a + h)) / 2, Y(fa) + 13, "h", "middle", 11, "f-txt f-blue");
+      g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(fa).toFixed(1)}" r="4.5" class="f-dot"/>` + T(X(a) - 6, Y(fa) - 6, "A", "end", 12, "f-txt vz-lab");
+      if (!fin) g += `<circle cx="${X(a + h).toFixed(1)}" cy="${Y(fb).toFixed(1)}" r="4" class="f-dot"/>` + (h > 0.3 ? T(X(a + h) + 6, Y(fb) + 4, "B", "start", 12, "f-txt vz-lab") : "");
+      svg.innerHTML = g;
+      const hs = nb(h, 4);
+      out.innerHTML = `<div>A(${nb(a)} ; ${nb(fa, 3)}) ; ${fin ? "h → 0" : `h = <b class="vz-h">${hs}</b>`}</div>`
+        + (fin ? `<div>B est collé à A : la sécante est devenue la <b>tangente</b> en A</div><div><b class="vz-v">pente de la tangente = f'(${nb(a)}) = <span class="vz-m">${nb(a)}</span></b></div>`
+          : `<div>pente de la sécante (AB) : (f(${nb(a)} + h) − f(${nb(a)})) ÷ h = <b class="vz-m">${nb(m, 6)}</b></div><div class="small muted">h diminue : la pente s'approche d'un nombre…</div>`);
+      if (+rg.value !== st.s) rg.value = st.s;
+    };
+    const set = (v) => { st.s = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
+    box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.m = bt.dataset.m; set(calme() ? 100 : 0); }));
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 100, dur: 7, pas: 1 }, () => st.s, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { debit, revol, deriv });
+  Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
+  Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente" });
 })();
 
 // @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite
