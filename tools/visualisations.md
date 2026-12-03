@@ -1,0 +1,73 @@
+# Visualisations animées — liste à prévoir (03.12.2026)
+
+Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
+(pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
+calculs vérifiés sur le dessin (tests/visu.html), paquet de la classe, planche montrée avant publication. Code : src/visu.js.
+
+Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
+
+## Déjà faites (10)
+| Lien | Idée | Leçons |
+|---|---|---|
+| #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
+| #v-pyth | Pythagore : carrés réarrangés | pyth (10e–11e) |
+| #v-agrand | agrandir de k : longueurs × k, aires × k², volumes × k³ | thales, simil, agrand |
+| #v-pyrcube | 3 pyramides remplissent le cube : ⅓ | volcone |
+| #v-pente | même escalier partout : +1 → +a | affine, pente |
+| #v-disque | parts tête-bêche → presque-rectangle πr × r | disque |
+| #v-balance | équation = balance, ÷ 2 explicite | eq1, eqverif |
+| #v-deriv | la sécante devient la tangente | nbderive, tangente (3e Coll.) |
+| #v-debit | aire sous le débit = volume (primitive) | integrale, primitives (4e Coll.) |
+| #v-revol | rotation : cylindre, cône = ⅓, par disques | volrev (4e Coll.) |
+
+## CO 11e (★★★, classe pilote)
+1. **Factorisation = rectangle à reconstituer** : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
+2. **Système = deux droites qui se croisent** : curseurs sur les deux équations, le point d'intersection = la solution ; parallèles → aucune. [sys2, sysprob]
+3. **Volume de la boule (Archimède)** : cylindre, cône et demi-boule de même rayon et hauteur : rapports 1 : 2 : 3 en eau versée. [volcone, vol]
+4. **Probabilité = fréquence à long terme** : on lance un dé 10, 100, 1000 fois ; la fréquence se stabilise. [proba, denombr]
+5. **Arbre de probabilités** : on suit une branche, les probabilités se multiplient ; somme des branches = 1. [proba]
+6. **Homothétie** : centre O, point M, curseur k (y compris négatif) : M' sur la droite OM, OM' = |k| · OM. [simil]
+7. **Notation scientifique = zoom sur les puissances de 10** : de l'atome à la galaxie, l'exposant compte les décalages de la virgule. [sci]
+8. **Fonction : tableau → points → courbe** : on remplit un tableau de valeurs, les points se placent, la courbe apparaît (linéaire, affine, x²). [tabval, fctlec]
+
+## Collège 1re–2e (★★★)
+9. **Parabole et ses paramètres** : curseurs a, b, c (et forme canonique a, h, k) ; sommet, ouverture, zéros qui apparaissent / disparaissent (Δ). [f2, f2formes, eq2disc]
+10. **Cercle trigonométrique** : un point tourne ; cos = abscisse, sin = ordonnée ; la courbe sinus se déroule à côté. [trigo, trigfn]
+11. **Vecteurs** : addition par la règle du parallélogramme / Chasles, multiplication par un réel. [vect]
+12. **Réciproque = symétrie par rapport à y = x** (et exp / ln). [fct, log]
+13. **Croissance exponentielle vs linéaire** : doubler chaque jour contre +10 par jour ; le croisement. [expo, croissance]
+14. **Suite géométrique : 1/2 + 1/4 + 1/8 + …** : un carré rempli par moitiés successives → somme 1. [suitegeom, serie]
+15. **Valeur absolue = distance** sur la droite graduée. [absval]
+
+## Collège 3e–4e (★★)
+16. **Limite = zoom** : on zoome sur la courbe près d'un point (trou, asymptote). [limites]
+17. **Planche de Galton → loi binomiale → cloche** (loi normale en 4e). [binomiale, normale]
+18. **Rectangles de Riemann** : l'aire sous la courbe approchée par 4, 8, 16… rectangles. [integrale]
+19. **Multiplier par i = tourner d'un quart de tour** (nombres complexes). [cplx*]
+20. **Matrice = transformation du plan** : le carré unité devient un parallélogramme ; aire × det. [matrices, appllin]
+21. **Probabilité conditionnelle = carré unité découpé** (Bayes). [condbayes]
+
+## CO 9e–10e (★★)
+22. **Fractions = parts** : barre ou tarte, fractions égales qui se superposent, somme avec dénominateur commun. [fracadd, fracsimp]
+23. **Droite graduée qui zoome** : décimaux entre deux entiers, dixièmes, centièmes. [deccomp, decarr]
+24. **Relatifs** : thermomètre / ascenseur, ajouter un négatif = descendre. [reladd]
+25. **Aire du parallélogramme / du triangle** : découpage et recollement → rectangle ; triangle = moitié. [aire1]
+26. **Somme des angles d'un triangle = 180°** : les trois coins déchirés se recollent en angle plat. [angtri]
+27. **Symétrie = pliage** ; **rotation** avec curseur d'angle. [symetries, isom, rotation]
+28. **Proportionnalité** : tableau ↔ droite passant par l'origine (et ce qui casse quand ce n'est pas proportionnel). [prop, proptab]
+29. **Pourcentage = barre de 100** ; hausse puis baisse ≠ retour au départ. [pct, pctvar]
+30. **Volume du prisme = empilement de tranches** (aire de base × hauteur). [vol]
+31. **PGDC = le plus grand carré qui pave le rectangle** (algorithme d'Euclide en carrés). [arith]
+32. **Puissances = doublements** (grain de riz sur l'échiquier). [puiss]
+33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc]
+
+## France
+Reprendre les mêmes visualisations là où la notion existe en France (fractions, relatifs, Pythagore, Thalès, fonctions,
+probabilités…), avec le vocabulaire français ; propres à la France : **6e** fractions-partage et nombre décimal sur la droite,
+**2nde** vecteurs et coordonnées, **1re** dérivée et second degré, **Tle** convexité (tangentes au-dessus / au-dessous).
+
+## Ordre proposé
+1. 11e : factorisation, système, Archimède, probabilité = fréquence (★★★, avant les chapitres de janvier–février).
+2. Collège : parabole, cercle trigonométrique, vecteurs, exp vs linéaire.
+3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
+4. Collège 3e–4e et France.
