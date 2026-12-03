@@ -280,3 +280,60 @@ const VISU = (() => {
   Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol" });
   Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution" });
 })();
+
+// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès)
+(() => {
+  const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
+  // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
+  // Triangle ABC (AB = 5, AC = 3, BC = 4, aire 6) agrandi depuis A (configuration de Thalès) ; pavé 2 × 1 × 1 (volume 2)
+  // agrandi depuis un coin ; pour k entier, le pavé agrandi est quadrillé : on y compte k³ petits pavés.
+  const agrand = (box) => {
+    const A = [0, 0], B = [5, 0], C = [1.8, 2.4], AIRE = 6, PV = [2, 1, 1], VOL = 2;
+    const st = { k: calme() ? 2 : 0.5 };
+    box.innerHTML = `<p class="vz-sens">Agrandir de k : les longueurs sont multipliées par k, les aires par k², les volumes par k³.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="triangle et pavé agrandis du facteur k"></svg>
+      ${ctlHtml({ lab: "Facteur k", min: 0.5, max: 2.5, step: 0.1, val: st.k })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const u = 18, X = (x) => 40 + x * u, Y = (y) => 128 - y * u;
+    const v = 26, ox = 40, oy = 290, pr = (x, y, z) => [ox + (x + z * 0.45) * v, oy - (y + z * 0.32) * v];
+    const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const ctl = { st, kind: "agrand", tri: (k) => [A, [B[0] * k, 0], [C[0] * k, C[1] * k]], AIRE, VOL };
+    const pave = (a, b, c, cls, op, grille) => {
+      const f = (pts) => `<polygon points="${P(pts.map((q) => pr(...q)))}" class="${cls}"${op < 1 ? ` opacity="${op}"` : ""}/>`;
+      let g = f([[0, 0, 0], [a, 0, 0], [a, b, 0], [0, b, 0]]) + f([[0, b, 0], [a, b, 0], [a, b, c], [0, b, c]]) + f([[a, 0, 0], [a, 0, c], [a, b, c], [a, b, 0]]);
+      if (grille) { // k entier : traits de découpe des faces visibles (k³ petits pavés 2 × 1 × 1)
+        const n = grille, ln = (p, q) => { const [x1, y1] = pr(...p), [x2, y2] = pr(...q); return L(x1.toFixed(1), y1.toFixed(1), x2.toFixed(1), y2.toFixed(1), "f-grid", 0.9); };
+        for (let i = 1; i < n; i++) {
+          const x = (a * i) / n, y = (b * i) / n, z = (c * i) / n;
+          g += ln([x, 0, 0], [x, b, 0]) + ln([x, b, 0], [x, b, c]) + ln([0, y, 0], [a, y, 0]) + ln([a, y, 0], [a, y, c]) + ln([0, b, z], [a, b, z]) + ln([a, 0, z], [a, b, z]);
+        }
+      }
+      return g;
+    };
+    const draw = () => {
+      const k = st.k, t0 = ctl.tri(1), t1 = ctl.tri(k), sc = (t) => t.map(([x, y]) => [X(x), Y(y)]);
+      let g = `<polygon points="${P(sc(t1))}" class="vz-ab vz-k" data-pts="${t1.map((p) => p.join(",")).join(" ")}"/>`
+        + `<polygon points="${P(sc(t0))}" class="vz-a vz-1"/>`;
+      g += T(X(0) - 6, Y(0) + 4, "A", "end", 11) + T(X(5) + 2, Y(0) + 13, "B", "middle", 11) + T(X(1.8) - 4, Y(2.4) - 3, "C", "end", 11);
+      if (Math.abs(k - 1) > 0.05) g += T(X(5 * k) + 3, Y(0) + 13, "B'", "start", 11, "f-txt vz-lab") + T(X(1.8 * k) + 2, Y(2.4 * k) - 4, "C'", "start", 11, "f-txt vz-lab");
+      const ki = Math.abs(k - Math.round(k)) < 1e-9 && k >= 2 ? Math.round(k) : 0;
+      g += pave(PV[0] * k, PV[1] * k, PV[2] * k, "vz-ab", 0.85, ki) + pave(PV[0], PV[1], PV[2], "vz-a", 1, 0);
+      svg.innerHTML = g;
+      const r = d(t1[0], t1[1]) / d(t0[0], t0[1]), ai = AIRE * k * k, vo = VOL * k ** 3;
+      ctl.r = [d(t1[0], t1[1]) / d(t0[0], t0[1]), d(t1[0], t1[2]) / d(t0[0], t0[2]), d(t1[1], t1[2]) / d(t0[1], t0[2])];
+      out.innerHTML = `<div>k = <b>${nb(k, 1)}</b></div>`
+        + `<div>longueurs : A'B' = ${nb(5 * k)}, A'C' = ${nb(3 * k)}, B'C' = ${nb(4 * k)} ; A'B' ÷ AB = A'C' ÷ AC = B'C' ÷ BC = <b>${nb(r)}</b></div>`
+        + `<div>aire du triangle : 6 → <b class="vz-ai">${nb(ai)}</b> = 6 × ${nb(k, 1)}² (× ${nb(k * k)})</div>`
+        + `<div>volume du pavé 2 × 1 × 1 : 2 → <b class="vz-vo">${nb(vo, 3)}</b> = 2 × ${nb(k, 1)}³ (× ${nb(k ** 3, 3)})</div>`
+        + (ki ? `<div class="small vz-fin">Compte : le grand pavé contient ${ki} × ${ki} × ${ki} = ${ki ** 3} petits pavés.</div>` : "")
+        + (k >= 2.5 - 1e-9 ? `<div><b class="vz-v">Longueurs × k, aires × k², volumes × k³.</b></div>` : "");
+      if (+rg.value !== k) rg.value = k;
+    };
+    const set = (x) => { st.k = Math.max(0.5, Math.min(2.5, Math.round(+x * 10) / 10)); draw(); };
+    ctl.set = set; draw(); anime(box, { min: 0.5, max: 2.5, dur: 8, pas: 0.1 }, () => st.k, set);
+    box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { agrand });
+  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand" });
+  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes" });
+})();
