@@ -163,6 +163,10 @@
     chapPret13("2e ch. 6 Composition et réciproque", "M2C06", ["recip", "absval", "morceaux", "compo", "bijection", "decomp"],
       ["2.FO.01a", "2.FO.01b", "2.FO.01c", "2.FO.02a", "2.FO.02b", "2.FO.03a", "2.FO.03b", "2.FO.03c", "2.FO.05a", "2.FO.05b", "2.FO.05c"]);
     chapPret13("2e ch. 7 Logarithmes", "M2C07", ["log", "logbase"], ["2.FO.10c", "2.FO.10d", "2.FO.10e", "2.FO.11b", "2.FO.11c"]);
+    chapPret13("2e ch. 8 Trigonométrie du triangle quelconque", "M2C08", ["sinlaw", "triaire"], ["2.GE.02a", "2.GE.02b", "2.GE.02c", "2.GE.02d", "2.GE.02e"]);
+    chapPret13("2e ch. 9 Fonctions trigonométriques", "M2C09", ["trigfn", "trigcercle", "trigeq", "trigassoc", "trigeq2"],
+      ["2.FO.07a", "2.FO.07b", "2.FO.07c", "2.FO.07d", "2.FO.07e", "2.FO.08a", "2.FO.08b", "2.FO.08c", "2.FO.09b", "2.FO.09c", "2.FO.12b"]);
+    chapPret13("2e ch. 10 Géométrie vectorielle", "M2C10", ["vecteurs"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

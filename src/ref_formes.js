@@ -136,6 +136,15 @@ const REF_FORMES = {
     "2.FO.03c": { recip: ["verif-recip", "compo-recip", "recip-n2-0"] },
     "2.FO.05a": { absval: ["eq-simple", "eq-lin", "isoler", "impossible", "preimage", "verif", "abs-carre", "abs-somme-eq"] },
     "2.FO.05b": { absval: ["distance-inf", "inequation", "distance-sup", "plus-proche"] },
+    "2.GE.02a": { sinlaw: ["sinus-cote", "sinus-angle", "troisieme-angle", "v27-sin-ballon", "ambigu", "bouee", "deux-visees"] },
+    "2.GE.02b": { sinlaw: ["cosinus-exact", "cosinus-cote", "bateaux", "sentiers", "parallelogramme", "erreur", "mediane-cos", "angle-exact", "angle-obtus", "cosinus-angle"] },
+    "2.GE.02c": { sinlaw: ["resolution", "cosinus-puis-sinus", "ambigu"] },
+    "2.FO.07a": { trigcercle: ["deg-rad", "rad-deg", "arc", "rad-tours", "tours", "quadrant"] },
+    "2.FO.07b": { trigcercle: ["coord-axe", "coordonnees", "coord-rad", "angle-cos", "angle-sin"] },
+    "2.FO.07c": { trigcercle: ["exact-simple", "sin-exact", "cos-exact", "tan-exact"] },
+    "2.FO.07d": { trigassoc: ["reference", "assoc-sin180-alpha", "assoc-cos180-alpha", "assoc-sin180+alpha", "assoc-sin-alpha", "assoc-cos-alpha", "assoc-cos360-alpha", "assoc-deux", "assoc-rad", "compl-simple", "complementaire", "combinaison"] },
+    "2.FO.07e": { trigassoc: ["pythagore", "tan", "obtus", "quadrant-1", "quadrant-4", "expression"] },
+    "2.FO.12b": { trigeq2: ["modele-max-bassin", "modele-min-serre", "modele-max-serre", "modele-min-bassin", "periode-min", "periode-h", "sinusoide-d", "sinusoide-a", "roue-max", "roue-min", "valeur-modele", "port-hauteur", "port-heure", "port-equation"] },
   /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
      30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
   CO: {},
@@ -153,7 +162,8 @@ const REF_FORMES = {
   const LIENS = { MATU: { "2.GE.03b": ["droites"], "2.GE.03c": ["droites"], "2.GE.04b": ["cercle"], "2.GE.05a": ["cercle"], "2.GE.05b": ["cercle", "cercletan"], "2.AL.01b": ["polydiv"], "2.AL.01c": ["polydiv"],
     "2.AL.01d": ["polyfact"], "2.AL.01e": ["polyfact"], "2.AL.02b": ["fracrat"], "2.AL.02c": ["fracrat"], "2.AL.02d": ["fracrat"], "2.AL.03a": ["eqrat"], "2.AL.03b": ["eqrat"], "2.FO.06b": ["homog"],
     "2.FO.11a": ["expo"], "2.FO.10c": ["log"], "2.FO.10d": ["log"], "2.FO.11b": ["log"],
-    "2.FO.03a": ["recip"], "2.FO.03b": ["recip"], "2.FO.03c": ["recip"] } };
+    "2.FO.03a": ["recip"], "2.FO.03b": ["recip"], "2.FO.03c": ["recip"],
+    "2.GE.02a": ["sinlaw"], "2.GE.02b": ["sinlaw"], "2.GE.02c": ["sinlaw"], "2.FO.07a": ["trigcercle"], "2.FO.07b": ["trigcercle"], "2.FO.07c": ["trigcercle"] } };
   for (const k in LIENS) { const R = D[k]; if (!R || !R.q) continue; for (const code in LIENS[k]) R.q[code] = LIENS[k][code]; }
   /* 30.11 : les rattachements propres au CO (polygones réguliers, preuve en algèbre) sont dans tools/ref_co.py. */
 })();

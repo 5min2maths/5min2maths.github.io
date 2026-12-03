@@ -542,7 +542,7 @@
   const L13 = {}, T13 = {}, C13L = {};
   /* copie : une forme d'origine peut renvoyer un objet partagé (on ne marque jamais l'original d'un co ou d'un ctx de 2e) */
   const C13 = (f) => () => { const q = f(); return q ? Object.assign({}, q, { co: [13] }) : q; };
-  const add = (id, lv, fns) => { (L13[id] = L13[id] || {})[lv] = C13(() => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E13 = globalThis.__E13 || []).push(id + lv + " " + e.message); } if (q) return q; } return GEN[id](lv); }); };
+  const add = (id, lv, fns) => { (L13[id] = L13[id] || {})[lv] = C13(() => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) return q; } return GEN[id](lv); }); };
   const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
   /* forme existante par son ctx (« abc* » = préfixe) */
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
@@ -1461,6 +1461,170 @@
   T13.decomp = [["Trouver la fonction intérieure g", ["dec-g-puiss", "v27-dec2-rac", "v27-dec3-g"]], ["Trouver la fonction extérieure f", ["v27-dec-f", "v27-dec2-f", "dec-f-frac", "dec-f-canon", "v27-dec3-somme"]],
     ["Ordre de composition, trois fonctions, extremum par décomposition", ["dec-ordre", "dec-trois", "dec-max"]]];
   C13L.decomp = ["Intérieur d'une puissance ou d'une racine, extérieur, ordre de composition", "Extérieur d'une fraction, intérieur, trois fonctions", "Forme canonique, somme, intérieur, maximum par décomposition"];
+
+  /* =================== Chapitre 8. Trigonométrie du triangle quelconque (2.GE.01–02 ; étalons E8.1–E8.3) =================== */
+  const DG = Math.PI / 180, sn = (a) => Math.sin(a * DG), cs = (a) => Math.cos(a * DG), dg = (v) => nb(v) + "°";
+  /* ---------- sinlaw ---------- */
+  const cosExact = () => { const [a, b, c] = pk([[5, 8, 7], [3, 8, 7], [8, 15, 13], [5, 3, 7], [16, 10, 14], [6, 10, 14]]), g = a * a + b * b - c * c === a * b ? 60 : 120;
+    return QN("Dans le triangle " + M("ABC") + ", " + M("a = " + a) + ", " + M("b = " + b) + " et l'angle compris " + M("\\gamma = " + g + "°") + ". Calcule " + M("c") + " (valeur exacte).", c,
+      "Théorème du cosinus : " + M("c^2 = " + a + "^2 + " + b + "^2 - 2 \\cdot " + a + " \\cdot " + b + " \\cdot \\cos " + g + "° = " + (a * a + b * b) + (g === 60 ? " - " + a * b : " + " + a * b) + " = " + c * c) + ", " + M("c = " + c) + ".",
+      { ctx: "cosinus-exact", guide: [GR(M("c^2") + " ?", c * c, M(c * c) + ".")], traps: [TR(Math.sqrt(a * a + b * b), "Pythagore ne vaut que pour un angle droit : il manque " + M("-2ab\\cos\\gamma") + "."), TR(c * c, "C'est " + M("c^2") + ".")] }); };
+  const angleExact = () => { const [a, b, c, g] = pk([[5, 8, 7, 60], [3, 8, 7, 60], [8, 15, 13, 60], [3, 5, 7, 120], [5, 16, 19, 120]]); /* γ opposé à c */ const C = (a * a + b * b - c * c) / (2 * a * b);
+    return QN("Un triangle a pour côtés " + M("a = " + a) + ", " + M("b = " + b) + " et " + M("c = " + c) + ". Calcule l'angle " + M("\\gamma") + " opposé à " + M("c") + " (en degrés, valeur exacte).", g,
+      M("\\cos\\gamma = " + fr("a^2 + b^2 - c^2", "2ab") + " = " + fr(a * a + b * b - c * c, 2 * a * b) + " = " + fT(C)) + ", donc " + M("\\gamma = " + g + "°") + ".",
+      { ctx: "angle-exact", guide: [GR(M("\\cos\\gamma") + " ?", C, M(fT(C)) + ".")], traps: [TR(180 - g, "Le signe de " + M("\\cos\\gamma") + " décide : " + (C > 0 ? "positif, angle aigu." : "négatif, angle obtus."))] }); };
+  const ambigu = () => { for (let t = 0; t < 40; t++) { const al = pk([30, 35, 40, 42, 45, 50]), a = ri(5, 9), b = a + ri(1, 4); const s = (b * sn(al)) / a; if (s >= 0.97) continue; const b1 = Math.asin(s) / DG, b2 = 180 - b1; if (al + b2 >= 179) continue;
+      return QR("Dans le triangle " + M("ABC") + ", " + M("a = " + a) + ", " + M("b = " + b) + " et " + M("\\alpha = " + al + "°") + ". Deux triangles conviennent (cas ambigu). Donne la plus grande valeur possible de " + M("\\beta") + " (au dixième de degré).", b2, 0.1,
+        "Théorème du sinus : " + M("\\sin\\beta = " + fr(b + " \\sin " + al + "°", a) + " \\approx " + nb(Math.round(s * 1000) / 1000)) + " ; " + M("\\beta \\approx " + dg(Math.round(b1 * 10) / 10)) + " ou " + M("\\beta \\approx 180° - " + dg(Math.round(b1 * 10) / 10) + " = " + dg(Math.round(b2 * 10) / 10)) + " (possible, car " + M(al + "° + " + dg(Math.round(b2 * 10) / 10) + " < 180°") + ").",
+        { ctx: "ambigu", guide: [GR("Valeur aiguë de " + M("\\beta") + " (au dixième) ?", b1, M(dg(Math.round(b1 * 10) / 10)) + ".", 0.1)], traps: [TR(b1, "C'est la solution aiguë ; l'angle obtus " + M("180° - \\beta") + " convient aussi.")] }); } return null; };
+  const angleObtus = () => { for (let t = 0; t < 30; t++) { const a = ri(4, 9), b = ri(4, 9), c = ri(Math.max(a, b) + 2, a + b - 1); const C = (a * a + b * b - c * c) / (2 * a * b); if (C >= -0.05) continue; const g = Math.acos(C) / DG;
+      return QR("Un triangle a pour côtés " + M("a = " + a) + " cm, " + M("b = " + b) + " cm et " + M("c = " + c) + " cm. Calcule son plus grand angle " + M("\\gamma") + " (au dixième de degré).", g, 0.1,
+        "Le plus grand angle est opposé au plus grand côté " + M("c") + " : " + M("\\cos\\gamma = " + fr(a * a + b * b - c * c, 2 * a * b) + " \\approx " + nb(Math.round(C * 1000) / 1000)) + " (négatif : angle obtus), " + M("\\gamma \\approx " + dg(Math.round(g * 10) / 10)) + ".",
+        { ctx: "angle-obtus", guide: [GR(M("\\cos\\gamma") + " (au millième) ?", C, M(nb(Math.round(C * 1000) / 1000)) + ".", 0.001)], traps: [TR(180 - g, M("\\cos\\gamma < 0") + " : l'angle est obtus."), TR(Math.acos(Math.abs(C)) / DG, "Garde le signe moins de " + M("\\cos\\gamma") + ".")] }); } return null; };
+  const deuxVisees = () => { const d = pk([50, 80, 100, 120, 150]), al = pk([25, 28, 30, 32, 35]), be = al + pk([10, 15, 20, 25]); const h = (d * sn(al) * sn(be)) / sn(be - al);
+    return QR("Pour mesurer la hauteur d'une tour, on vise son sommet depuis un point " + M("A") + " (angle d'élévation " + M(al + "°") + "), puis on avance de " + M(d) + " m vers la tour jusqu'en " + M("B") + " (angle d'élévation " + M(be + "°") + "). Quelle est la hauteur de la tour (en m, au dixième) ?", h, 0.1,
+      "Dans le triangle " + M("ABS") + " (" + M("S") + " désigne le sommet de la tour), l'angle en " + M("S") + " vaut " + M(be + "° - " + al + "° = " + (be - al) + "°") + ". Sinus : " + M("BS = " + fr(d + " \\sin " + al + "°", "\\sin " + (be - al) + "°") + " \\approx " + nb(Math.round((d * sn(al)) / sn(be - al) * 10) / 10)) + " m ; hauteur " + M("BS \\sin " + be + "° \\approx " + nb(Math.round(h * 10) / 10)) + " m.",
+      { ctx: "deux-visees", guide: [GR("Angle au sommet du triangle " + M("ABS") + " (en degrés) ?", be - al, M(be - al) + "°."), GR(M("BS") + " (au dixième) ?", (d * sn(al)) / sn(be - al), M(nb(Math.round((d * sn(al)) / sn(be - al) * 10) / 10)) + " m.", 0.1)], traps: [TR(d * Math.tan(al * DG), "On ne connaît pas la distance de " + M("A") + " au pied de la tour : passe par le triangle " + M("ABS") + ".")] }); };
+  const medianeCos = () => { for (let t = 0; t < 30; t++) { const a = ri(5, 12), b = ri(5, 12), c = ri(Math.abs(a - b) + 2, a + b - 2); const m = Math.sqrt((2 * a * a + 2 * b * b - c * c) / 4);
+      return QR("Dans le triangle " + M("ABC") + ", " + M("a = BC = " + a) + ", " + M("b = AC = " + b) + " et " + M("c = AB = " + c) + ". Calcule la longueur de la médiane issue de " + M("C") + " (au centième).", m, 0.01,
+        "Angle " + M("\\alpha") + " par le cosinus : " + M("\\cos\\alpha = " + fr(b * b + c * c - a * a, 2 * b * c)) + " ; dans le triangle " + M("AMC") + " (" + M("M") + " milieu de " + M("[AB]") + ", " + M("AM = " + nb(c / 2)) + ") : " + M("CM^2 = " + b * b + " + " + nb((c * c) / 4) + " - 2 \\cdot " + b + " \\cdot " + nb(c / 2) + " \\cos\\alpha") + ", " + M("CM \\approx " + nb(Math.round(m * 100) / 100)) + ".",
+        { ctx: "mediane-cos", guide: [GR(M("\\cos\\alpha") + " (au millième) ?", (b * b + c * c - a * a) / (2 * b * c), M(nb(Math.round(((b * b + c * c - a * a) / (2 * b * c)) * 1000) / 1000)) + ".", 0.001)], traps: [TR((a + b) / 2, "La médiane n'est pas la moyenne des deux côtés.")] }); } return null; };
+  add("sinlaw", 1, [old("sinlaw", 1, ["sinus-cote"]), old("sinlaw", 1, ["sinus-angle"]), old("sinlaw", 1, ["troisieme-angle", "v27-sin-ballon"]), cosExact, angleExact]);
+  add("sinlaw", 2, [ambigu, old("sinlaw", 2, ["cosinus-cote"]), old("sinlaw", 2, ["bateaux", "sentiers", "parallelogramme"]), old("sinlaw", 2, ["erreur"]), angleObtus]);
+  add("sinlaw", 3, [old("sinlaw", 3, ["cosinus-angle"]), old("sinlaw", 3, ["cosinus-puis-sinus"]), old("sinlaw", 3, ["resolution"]), old("sinlaw", 3, ["bouee"]), deuxVisees, medianeCos]);
+  T13.sinlaw = [["Théorème du sinus (côté, angle, cas ambigu, distance inaccessible)", ["sinus-cote", "sinus-angle", "troisieme-angle", "v27-sin-ballon", "ambigu", "bouee", "deux-visees"]], ["Théorème du cosinus : un côté", ["cosinus-exact", "cosinus-cote", "bateaux", "sentiers", "parallelogramme", "erreur", "mediane-cos"]],
+    ["Théorème du cosinus : un angle, résolution complète", ["angle-exact", "angle-obtus", "cosinus-angle", "cosinus-puis-sinus", "resolution"]]];
+  C13L.sinlaw = ["Sinus : côté, angle ; cosinus : côté, angle exacts", "Cas ambigu, cosinus, distances, erreur, angle obtus", "Angle par le cosinus, cosinus puis sinus, résolution, deux visées, médiane"];
+
+  /* ---------- triaire ---------- */
+  const coteAire = () => { const [g, sg] = pk([[30, 0.5], [150, 0.5], [90, 1]]), a = pk([6, 8, 10, 12]), b = pk([5, 7, 9, 11, 14]), A = 0.5 * a * b * sg;
+    return QN("Un triangle a une aire de " + M(nb(A)) + " cm². Deux de ses côtés forment un angle de " + M(g + "°") + " ; l'un mesure " + M(a) + " cm. Combien mesure l'autre (en cm) ?", b,
+      M(nb(A) + " = " + fr(1, 2) + " \\cdot " + a + " \\cdot b \\cdot \\sin " + g + "°") + " avec " + M("\\sin " + g + "° = " + (sg === 1 ? "1" : fr(1, 2))) + " : " + M("b = " + b) + " cm.", { ctx: "cote-depuis-aire", guide: [GR(M("\\sin " + g + "°") + " ?", sg, M(sg === 1 ? "1" : fr(1, 2)) + ".")], traps: [TR((2 * A) / a, "N'oublie pas le facteur " + M("\\sin " + g + "°") + ".")] }); };
+  const aireIsocele = () => { const l = pk([6, 8, 10, 12]), g = pk([40, 50, 70, 80, 100]), A = 0.5 * l * l * sn(g);
+    return QR("Un triangle isocèle a deux côtés égaux de " + M(l) + " cm qui forment un angle de " + M(g + "°") + ". Calcule son aire (en cm², au centième).", A, 0.01, M("\\mathcal{A} = " + fr(1, 2) + " \\cdot " + l + "^2 \\cdot \\sin " + g + "° \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
+      { ctx: "aire-isocele", guide: [GR("Aire (au centième) ?", A, M(nb(Math.round(A * 100) / 100)) + ".", 0.01)], traps: [TR(l * l * sn(g), "Ne pas oublier le " + M(fr(1, 2)) + "."), TR(0.5 * l * l * Math.sin(g), "Calculatrice en degrés !")] }); };
+  const losange = () => { const a = pk([5, 6, 8, 10]), g = pk([40, 50, 60, 70, 110]), A = a * a * sn(g);
+    return QR("Un losange a des côtés de " + M(a) + " cm et un angle de " + M(g + "°") + ". Calcule son aire (en cm², au centième).", A, 0.01, "Deux triangles égaux : " + M("\\mathcal{A} = 2 \\cdot " + fr(1, 2) + " \\cdot " + a + "^2 \\cdot \\sin " + g + "° \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
+      { ctx: "losange", guide: [GR("Aire d'un des deux triangles (au centième) ?", A / 2, M(nb(Math.round((A / 2) * 100) / 100)) + ".", 0.01)], traps: [TR(A / 2, "Le losange contient DEUX triangles.")] }); };
+  const aireTroisCotes = () => { for (let t = 0; t < 30; t++) { const a = ri(5, 12), b = ri(5, 12), c = ri(Math.abs(a - b) + 2, a + b - 2); const C = (a * a + b * b - c * c) / (2 * a * b), A = 0.5 * a * b * Math.sqrt(1 - C * C);
+      return QR("Un triangle a des côtés de " + M(a) + " cm, " + M(b) + " cm et " + M(c) + " cm. Calcule son aire (en cm², au centième).", A, 0.01,
+        "Angle " + M("\\gamma") + " (opposé à " + M(c) + ") par le cosinus : " + M("\\cos\\gamma = " + fr(a * a + b * b - c * c, 2 * a * b)) + ", " + M("\\gamma \\approx " + dg(Math.round((Math.acos(C) / DG) * 10) / 10)) + " ; puis " + M("\\mathcal{A} = " + fr(1, 2) + " \\cdot " + a + " \\cdot " + b + " \\cdot \\sin\\gamma \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
+        { ctx: "aire-trois-cotes", guide: [GR(M("\\gamma") + " (au dixième de degré) ?", Math.acos(C) / DG, M(dg(Math.round((Math.acos(C) / DG) * 10) / 10)) + ".", 0.1)], traps: [TR((a * b) / 2, "Ce serait l'aire d'un triangle rectangle : multiplie par " + M("\\sin\\gamma") + ".")] }); } return null; };
+  add("triaire", 1, [old("triaire", 1, ["exact"]), old("triaire", 1, ["calculatrice"]), old("triaire", 1, ["parallelogramme"]), coteAire, aireIsocele]);
+  add("triaire", 2, [old("triaire", 2, ["terrain"]), old("triaire", 2, ["equilateral"]), old("triaire", 2, ["angle-depuis-aire"]), losange]);
+  add("triaire", 3, [old("triaire", 3, ["hexagone"]), old("triaire", 3, ["randonneurs"]), old("triaire", 3, ["hauteur"]), aireTroisCotes]);
+  T13.triaire = [["Aire ½ab sin γ (exacte ou à la calculatrice)", ["exact", "calculatrice", "aire-isocele", "terrain", "aire-trois-cotes"]], ["Figures (parallélogramme, losange, triangle équilatéral, hexagone)", ["parallelogramme", "losange", "equilateral", "hexagone"]],
+    ["Problème inverse ou combiné (côté, angle, hauteur, distance)", ["cote-depuis-aire", "angle-depuis-aire", "randonneurs", "hauteur"]]];
+  C13L.triaire = ["½ab sin γ exact ou calculé, parallélogramme, côté depuis l'aire", "Terrain, triangle équilatéral, angle depuis l'aire, losange", "Hexagone, randonneurs, hauteur, aire par trois côtés"];
+
+  /* =================== Chapitre 9. Fonctions trigonométriques (2.FO.07–09, 2.FO.12b ; étalons E9.1–E9.3) =================== */
+  /* ---------- trigfn ---------- */
+  const amplitudeNeg = () => { const a = pk([2, 3, 4, 5]), b = pk([2, 3]), d = nz(-4, 4), f = pk(["sin", "cos"]);
+    return QN("Quelle est la valeur maximale de " + M("f(x) = -" + a + "\\" + f + "(" + b + "x)" + tm(d, "", false)) + " ?", a + d,
+      M("\\" + f + "(" + b + "x)") + " varie entre " + M("-1") + " et " + M("1") + " ; " + M("-" + a + "\\" + f + "(" + b + "x)") + " entre " + M(-a) + " et " + M(a) + " : maximum " + M(a + tm(d, "", false) + " = " + (a + d)) + ".",
+      { ctx: "amplitude-neg", guide: [GR("Amplitude ?", a, M(a) + ".")], traps: [TR(d - a, "Le signe « − » échange maximum et minimum, mais l'amplitude reste " + M(a) + "."), TR(-a + d + 2 * a, "Maximum = d + amplitude.")] }); };
+  const zeroRad = () => { const [c, k] = pk([[3, 2], [6, 2], [4, 2], [3, 3], [6, 3], [2, 3]]), sh = Math.PI / c, x0 = sh / k; /* sin(kx − π/c) = 0 ⇒ kx = π/c */
+    const n = 1, den = c * k;
+    return QN("Quel est le plus petit zéro strictement positif de " + M("f(x) = \\sin\\left(" + k + "x - " + fr("\\pi", c) + "\\right)") + " (x en radians) ? (valeur exacte, avec " + M("\\pi") + ")", x0,
+      M("\\sin u = 0") + " pour " + M("u = m\\pi") + " ; " + M(k + "x - " + fr("\\pi", c) + " = 0") + " donne " + M("x = " + fr("\\pi", den)) + " (plus petit positif).", { ctx: "zero-rad", canon: "π/" + den, guide: [GR("Valeur de " + M(k + "x") + " (avec π) ?", sh, M(fr("\\pi", c)) + ".")], traps: [TR(sh, "Divise encore par " + M(k) + "."), TR(-sh / k, "On cherche un zéro POSITIF.")] }); };
+  const periodeParam = () => { const [b, P, Pt] = pk([[0.5, 4 * Math.PI, "4\\pi"], [0.25, 8 * Math.PI, "8\\pi"], [3, (2 * Math.PI) / 3, fr("2\\pi", 3)], [4, Math.PI / 2, fr("\\pi", 2)], [1 / 3, 6 * Math.PI, "6\\pi"]]), a = pk([2, 3, -2]);
+    return QN("Pour quelle valeur de " + M("b > 0") + " la fonction " + M("f(x) = " + a + "\\sin(bx)") + " (x en radians) a-t-elle pour période " + M(Pt) + " ? (fraction acceptée)", b,
+      "La période de " + M("\\sin(bx)") + " est " + M(fr("2\\pi", "b")) + " : " + M(fr("2\\pi", "b") + " = " + Pt) + ", " + M("b = " + fT(b)) + ".", { ctx: "periode-param", guide: [GR(M("b") + " ?", b, M(fT(b)) + ".")], traps: [TR(1 / b, M("b = " + fr("2\\pi", "\\text{période}")) + ", pas l'inverse."), TR(Math.abs(a), "L'amplitude ne change pas la période.")] }); };
+  add("trigfn", 1, [old("trigfn", 1, ["amplitude"]), old("trigfn", 1, ["extremum"]), old("trigfn", 1, ["position-min", "position-max"]), old("trigfn", 2, ["periode-deg"])]);
+  add("trigfn", 2, [old("trigfn", 2, ["periode-rad"]), old("trigfn", 2, ["image"]), amplitudeNeg, zeroRad]);
+  add("trigfn", 3, [old("trigfn", 3, ["max-min-d", "max-min-a"]), old("trigfn", 3, ["zeros"]), old("trigfn", 3, ["min-cos", "max-sin"]), periodeParam]);
+  T13.trigfn = [["Amplitude, extremums, axe d'équilibre", ["amplitude", "extremum", "amplitude-neg", "max-min-d", "max-min-a"]], ["Période (degrés, radians)", ["periode-deg", "periode-rad", "periode-param"]],
+    ["Position des extremums, zéros, image", ["position-min", "position-max", "image", "zero-rad", "zeros", "min-cos", "max-sin"]]];
+  C13L.trigfn = ["Amplitude, extremum, position du maximum, période en degrés", "Période en radians, image, maximum avec a < 0, zéro en radians", "a et d par max et min, nombre de zéros, premier extremum, b par la période"];
+
+  /* ---------- trigcercle ---------- */
+  const EX = { 30: [["\\frac{\\sqrt{3}}{2}", Math.sqrt(3) / 2], ["\\frac{1}{2}", 0.5]], 45: [["\\frac{\\sqrt{2}}{2}", Math.SQRT1_2], ["\\frac{\\sqrt{2}}{2}", Math.SQRT1_2]], 60: [["\\frac{1}{2}", 0.5], ["\\frac{\\sqrt{3}}{2}", Math.sqrt(3) / 2]] };
+  const exactSimple = () => { const a = pk([30, 60]), f = pk(["cos", "sin"]), v = f === "cos" ? Math.cos(a * DG) : Math.sin(a * DG);
+    return QN("Donne la valeur exacte de " + M("\\" + f + " " + a + "°") + ".", v, M("\\" + f + " " + a + "° = " + (Math.abs(v - 0.5) < 1e-9 ? fr(1, 2) : fr("\\sqrt{3}", 2))) + " (triangle équilatéral coupé en deux).", { ctx: "exact-simple", canon: Math.abs(v - 0.5) < 1e-9 ? "1/2" : "√3/2", guide: [GR("Valeur ?", v, M(Math.abs(v - 0.5) < 1e-9 ? fr(1, 2) : fr("\\sqrt{3}", 2)) + ".")], traps: [TR(Math.abs(v - 0.5) < 1e-9 ? Math.sqrt(3) / 2 : 0.5, "Sinus et cosinus de " + M("30°") + " et " + M("60°") + " sont échangés.")] }); };
+  const coordAxe = () => { const a = pk([90, 180, 270, 360, -90]), P = [Math.round(Math.cos(a * DG)), Math.round(Math.sin(a * DG))];
+    return QP("Donne les coordonnées du point du cercle trigonométrique associé à l'angle " + M(a + "°") + ". Réponds « x ; y ».", P, "Le point est " + M("(\\cos(" + a + "°) \\,;\\, \\sin(" + a + "°)) = (" + P[0] + " \\,;\\, " + P[1] + ")") + " : sur un axe, à une distance 1 de l'origine.",
+      { ctx: "coord-axe", guide: [GR(M("\\cos " + a + "°") + " ?", P[0], M(P[0]) + ".")], traps: [TP([P[1], P[0]], "x = cos, y = sin.")] }); };
+  const arc = () => { const r = pk([3, 4, 5, 6, 8, 10]), [tT, tv] = pk([[fr("\\pi", 3), Math.PI / 3], [fr("2\\pi", 3), (2 * Math.PI) / 3], [fr("3\\pi", 4), (3 * Math.PI) / 4], [fr("5\\pi", 6), (5 * Math.PI) / 6], ["1{,}5", 1.5], ["2", 2]]), L = r * tv;
+    return QR("Calcule la longueur d'un arc de cercle de rayon " + M(r) + " cm et d'angle au centre " + M(tT) + " rad (en cm, au centième).", L, 0.01, "En radians, " + M("L = r\\theta = " + r + " \\cdot " + tT + " \\approx " + nb(Math.round(L * 100) / 100)) + " cm.",
+      { ctx: "arc", guide: [GR("Longueur (au centième) ?", L, M(nb(Math.round(L * 100) / 100)) + ".", 0.01)], traps: [TR((L * Math.PI) / 180, "L'angle est déjà en radians : " + M("L = r\\theta") + ".")] }); };
+  const radTours = () => { const [n, d] = pk([[17, 6], [13, 4], [11, 3], [19, 6], [9, 4], [-5, 6], [-7, 4]]), v = ((((n / d) % 2) + 2) % 2), num = Math.round(v * d);
+    return QN("Quel angle de " + M("[0 \\,;\\, 2\\pi[") + " a le même point sur le cercle trigonométrique que " + M(fr((n < 0 ? "-" : "") + Math.abs(n) + "\\pi", d)) + " ? (valeur exacte, avec " + M("\\pi") + ")", v * Math.PI,
+      "On " + (n > 0 ? "retire" : "ajoute") + " des tours de " + M("2\\pi = " + fr(2 * d + "\\pi", d)) + " : " + M(fr(num + "\\pi", d)) + ".", { ctx: "rad-tours", canon: num + "π/" + d, guide: [GR("Valeur (avec π) ?", v * Math.PI, M(fr(num + "\\pi", d)) + ".")], traps: [TR(((n / d) * Math.PI) % Math.PI, "Un tour vaut " + M("2\\pi") + ", pas " + M("\\pi") + ".")] }); };
+  add("trigcercle", 1, [old("trigcercle", 1, ["deg-rad", "rad-deg"]), old("trigcercle", 1, ["quadrant"]), exactSimple, coordAxe]);
+  add("trigcercle", 2, [old("trigcercle", 2, ["angle-cos", "angle-sin"]), old("trigcercle", 2, ["coordonnees"]), old("trigcercle", 2, ["sin-exact", "cos-exact"]), arc]);
+  add("trigcercle", 3, [old("trigcercle", 3, ["tours"]), old("trigcercle", 3, ["coord-rad"]), old("trigcercle", 3, ["tan-exact"]), radTours]);
+  T13.trigcercle = [["Degrés et radians, quadrants, tours, longueur d'arc", ["deg-rad", "rad-deg", "quadrant", "arc", "tours", "rad-tours"]], ["Valeurs exactes (sin, cos, tan)", ["exact-simple", "sin-exact", "cos-exact", "tan-exact"]],
+    ["Coordonnées d'un point du cercle, angle depuis sin ou cos", ["coord-axe", "coordonnees", "angle-cos", "angle-sin", "coord-rad"]]];
+  C13L.trigcercle = ["Conversions, quadrant, sin et cos de 30° et 60°, points sur les axes", "Angle depuis sin ou cos, coordonnées, valeurs exactes, longueur d'arc", "Tours, coordonnées en radians, tangente, angle ramené à [0 ; 2π["];
+
+  /* ---------- trigeq ---------- */
+  const sinXPlus = () => { const c = pk([10, 20, 30, 40, 50, 60]), f = pk(["sin", "cos"]), v = f === "sin" ? 90 : 0, x = (((v - c) % 360) + 360) % 360;
+    return QSet("Résous " + M("\\" + f + "(x + " + c + "°) = 1") + " pour " + M("0° \\le x < 360°") + ". (en degrés)", [x], M("\\" + f + " u = 1") + " pour " + M("u = " + v + "° + k \\cdot 360°") + " : " + M("x + " + c + "° = " + (v || 360) + "°") + ", " + M("x = " + x + "°") + ".",
+      { ctx: "sin-x-plus", guide: [GR("Angle " + M("u") + " tel que " + M("\\" + f + " u = 1") + " (entre 0° et 360°) ?", v || 360, M((v || 360) + "°") + ".")], traps: [TSt([v + c], "On SOUSTRAIT " + M(c + "°") + " pour isoler " + M("x") + ".")] }); };
+  const cosIntervalle = () => { const [k, r, f] = pk([["\\frac{1}{2}", 60, "cos"], ["\\frac{\\sqrt{2}}{2}", 45, "cos"], ["\\frac{\\sqrt{3}}{2}", 30, "cos"], ["\\frac{1}{2}", 30, "sin"], ["\\frac{\\sqrt{2}}{2}", 45, "sin"]]), sols = f === "cos" ? [r, -r, 360 - r, r - 360] : [r, 180 - r, r - 360, -180 - r];
+    return QSet("Résous " + M("\\" + f + " x = " + k) + " pour " + M("-360° \\le x < 360°") + ". (en degrés)", sols,
+      "Angle de référence " + M(r + "°") + " ; sur un tour " + M("[0° \\,;\\, 360°[") + " : " + M(zerosT(sols.filter((v) => v >= 0))) + " ; on retire un tour pour l'autre : " + M(zerosT(sols.filter((v) => v < 0))) + ". En tout " + M(zerosT(sols)) + ".",
+      { ctx: "cos-intervalle", guide: [GSet("Solutions dans " + M("[0° \\,;\\, 360°[") + " ?", sols.filter((v) => v >= 0), M(zerosT(sols.filter((v) => v >= 0))) + ".")], traps: [TSt(sols.filter((v) => v >= 0), "L'intervalle contient DEUX tours : il y a quatre solutions.")] }); };
+  add("trigeq", 1, [old("trigeq", 1, ["cos-pos", "sin-pos"]), old("trigeq", 1, ["valeurs-cles"]), old("trigeq", 2, ["isoler-sin", "isoler-cos"]), sinXPlus]);
+  add("trigeq", 2, [old("trigeq", 2, ["tan"]), old("trigeq", 2, ["2cos+1", "2sin+1"]), old("trigeq", 1, ["cos-neg", "sin-neg"]), old("trigeq", 3, ["sin=cos"])]);
+  add("trigeq", 3, [old("trigeq", 3, ["sin-kx"]), old("trigeq", 3, ["sin-egal-sin"]), old("trigeq", 3, ["carre"]), old("trigeq", 3, ["isoler2-sin", "isoler2-cos"]), cosIntervalle]);
+  T13.trigeq = [["sin x = k, cos x = k (valeurs clés, intervalle de deux tours)", ["cos-pos", "sin-pos", "valeurs-cles", "cos-neg", "sin-neg", "cos-intervalle"]], ["Isoler la fonction, tangente", ["isoler-sin", "isoler-cos", "tan", "2cos+1", "2sin+1", "isoler2-sin", "isoler2-cos"]],
+    ["sin(x + c), sin(kx), sin A = sin B, sin x = cos x, carré", ["sin-x-plus", "sin=cos", "sin-kx", "sin-egal-sin", "carre"]]];
+  C13L.trigeq = ["Valeurs clés, isoler, sin(x + c) = 1", "Tangente, 2 sin x + 1 = 0, cos et sin négatifs, sin x = cos x", "sin(kx), sin A = sin B, carré, deux tours"];
+
+  /* ---------- trigassoc ---------- */
+  const complSimple = () => { const v = pk([0.2, 0.3, 0.6, 0.75, 0.8]), f = pk(["sin", "cos"]), g = f === "sin" ? "cos" : "sin";
+    return QN("On sait que " + M("\\" + f + "\\alpha = " + nb(v)) + ". Que vaut " + M("\\" + g + "(90° - \\alpha)") + " ?", v, "Angles complémentaires : " + M("\\" + g + "(90° - \\alpha) = \\" + f + "\\alpha = " + nb(v)) + ".",
+      { ctx: "compl-simple", guide: [GR("Valeur ?", v, M(nb(v)) + ".")], traps: [TR(-v, "Pas de changement de signe : " + M("90° - \\alpha") + " est aussi un angle aigu si " + M("\\alpha") + " l'est."), TR(Math.sqrt(1 - v * v), "Avec " + M("90° - \\alpha") + ", sinus et cosinus s'échangent.")] }); };
+  const assocDeux = () => { const [s, c] = pk([[0.6, 0.8], [0.8, 0.6], [0.28, 0.96], [0.96, 0.28]]), w = pk(["cos180", "cos-180+", "sin360"]);
+    const V = w === "cos180" ? -c : w === "cos-180+" ? -c : -s, E = w === "cos180" ? "\\cos(180° - \\alpha)" : w === "cos-180+" ? "\\cos(180° + \\alpha)" : "\\sin(360° - \\alpha)";
+    return QN("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin\\alpha = " + nb(s)) + ". Calcule " + M(E) + ".", V,
+      M("\\cos\\alpha = \\sqrt{1 - " + nb(s) + "^2} = " + nb(c)) + " (angle aigu) ; " + M(E + " = " + (w === "sin360" ? "-\\sin\\alpha" : "-\\cos\\alpha") + " = " + nb(V)) + ".",
+      { ctx: "assoc-deux", guide: [GR(M("\\cos\\alpha") + " ?", c, M(nb(c)) + ".")], traps: [TR(-V, "Attention au signe de l'angle associé."), TR(w === "sin360" ? -c : -s, "Associé de " + M("\\alpha") + " : " + (w === "sin360" ? "on garde le sinus." : "on garde le cosinus."))] }); };
+  const assocRad = () => { const v = pk([0.2, 0.3, 0.4, 0.6]), V = v + v + v;
+    return QN("On sait que " + M("\\sin x = " + nb(v)) + " (x en radians). Calcule " + M("\\sin(\\pi - x) + \\cos\\left(" + fr("\\pi", 2) + " - x\\right) - \\sin(-x)") + ".", V,
+      M("\\sin(\\pi - x) = \\sin x") + ", " + M("\\cos\\left(" + fr("\\pi", 2) + " - x\\right) = \\sin x") + ", " + M("\\sin(-x) = -\\sin x") + " : " + M("3\\sin x = " + nb(V)) + ".",
+      { ctx: "assoc-rad", guide: [GR(M("\\cos\\left(" + fr("\\pi", 2) + " - x\\right)") + " ?", v, M(nb(v)) + ".")], traps: [TR(v, M("-\\sin(-x) = +\\sin x") + "."), TR(-v, "Trois termes valent " + M("\\sin x") + ".")] }); };
+  add("trigassoc", 1, [old("trigassoc", 1, ["reference"]), old("trigassoc", 1, ["assoc-sin180-alpha", "assoc-cos180-alpha", "assoc-sin180+alpha", "assoc-sin-alpha", "assoc-cos-alpha", "assoc-cos360-alpha"]), old("trigassoc", 1, ["pythagore"]), complSimple]);
+  add("trigassoc", 2, [old("trigassoc", 2, ["complementaire"]), old("trigassoc", 2, ["tan"]), old("trigassoc", 2, ["obtus"]), assocDeux]);
+  add("trigassoc", 3, [old("trigassoc", 3, ["quadrant-1", "quadrant-4"]), old("trigassoc", 3, ["expression"]), old("trigassoc", 3, ["combinaison"]), assocRad]);
+  T13.trigassoc = [["Angles associés (−α, 180° ± α, 360° − α, π − x)", ["reference", "assoc-sin180-alpha", "assoc-cos180-alpha", "assoc-sin180+alpha", "assoc-sin-alpha", "assoc-cos-alpha", "assoc-cos360-alpha", "assoc-deux", "assoc-rad"]],
+    ["Relations fondamentales (sin² + cos² = 1, tangente, quadrant)", ["pythagore", "tan", "obtus", "quadrant-1", "quadrant-4", "expression"]], ["Angles complémentaires, combinaisons", ["compl-simple", "complementaire", "combinaison"]]];
+  C13L.trigassoc = ["Angle de référence, angles associés, Pythagore, complémentaire", "90° + α, tangente, angle obtus, associé et Pythagore", "Quadrant donné, sin² − cos², combinaison, radians"];
+
+  /* ---------- trigeq2 ---------- */
+  const tripleSin = () => { const [k, r, kT] = pk([["\\frac{1}{2}", 30, "1/2"], ["\\frac{\\sqrt{2}}{2}", 45, "√2/2"], ["\\frac{\\sqrt{3}}{2}", 60, "√3/2"]]), sols = [r, 180 - r, 360 + r, 540 - r].map((u) => u / 3).filter((x) => x < 180);
+    return QSet("Résous " + M("\\sin(3x) = " + k) + " pour " + M("0° \\le x < 180°") + ". (en degrés)", sols,
+      "On pose " + M("u = 3x") + ", avec " + M("0° \\le u < 540°") + " : " + M("u = " + r + "°, " + (180 - r) + "°, " + (360 + r) + "°") + (540 - r < 540 ? " ou " + M((540 - r) + "°") : "") + " ; puis " + M("x = " + fr("u", 3)) + " : " + M(zerosT(sols)) + ".",
+      { ctx: "triple-sin", guide: [GSet("Valeurs de " + M("u") + " dans " + M("[0° \\,;\\, 540°[") + " ?", [r, 180 - r, 360 + r, 540 - r], M(zerosT([r, 180 - r, 360 + r, 540 - r])) + ".")], traps: [TSt([r / 3, (180 - r) / 3], "Avec " + M("3x") + ", l'angle " + M("u") + " fait un tour et demi : il y a plus de solutions.")] }); };
+  const valeurModele = () => { const d = pk([4, 5, 6, 8, 10]), a = pk([1, 2, 3]), w = pk([30, 15]), t = pk(w === 30 ? [1, 5, 7, 11] : [2, 10, 14, 22]), v = d + a * sn(w * t);
+    return QN("La hauteur d'eau d'un port (en m) est " + M("h(t) = " + d + " + " + (a === 1 ? "" : a) + "\\sin(" + w + "t)") + " (t en heures, angle en degrés). Calcule " + M("h(" + t + ")") + ".", v,
+      M("h(" + t + ") = " + d + " + " + (a === 1 ? "" : a + " \\cdot ") + "\\sin(" + w * t + "°) = " + d + " + " + (a === 1 ? "" : a + " \\cdot ") + (sn(w * t) < 0 ? "\\left(" + fT(sn(w * t)) + "\\right)" : fT(sn(w * t))) + " = " + nb(v)) + " m.",
+      { ctx: "valeur-modele", guide: [GR(M("\\sin(" + w * t + "°)") + " ?", sn(w * t), M(fT(sn(w * t))) + ".")], traps: [TR(d + a * Math.sin(w * t), "L'angle est en degrés."), TR(d + a, M("\\sin(" + w * t + "°)") + " ne vaut pas 1.")] }); };
+  add("trigeq2", 1, [old("trigeq2", 1, ["double-sin", "double-cos"]), old("trigeq2", 1, ["modele-max-bassin", "modele-min-serre", "modele-max-serre", "modele-min-bassin"]), old("trigeq2", 1, ["periode-min", "periode-h"]), valeurModele]);
+  add("trigeq2", 2, [tripleSin, old("trigeq2", 2, ["sinusoide-d", "sinusoide-a"]), old("trigeq2", 2, ["port-hauteur"]), old("trigeq2", 2, ["port-heure"])]);
+  add("trigeq2", 3, [old("trigeq2", 3, ["cos-bx-0"]), old("trigeq2", 3, ["roue-max", "roue-min"]), old("trigeq2", 3, ["port-equation"])]);
+  T13.trigeq2 = [["Équations sin(bx) = k, cos(bx) = k", ["double-sin", "double-cos", "triple-sin", "cos-bx-0"]], ["Modèle : amplitude, axe, période", ["modele-max-bassin", "modele-min-serre", "modele-max-serre", "modele-min-bassin", "periode-min", "periode-h", "sinusoide-d", "sinusoide-a", "roue-max", "roue-min"]],
+    ["Modèle : valeur, instant (marée, grande roue)", ["valeur-modele", "port-hauteur", "port-heure", "port-equation"]]];
+  C13L.trigeq2 = ["sin(2x) = k, maximum d'un modèle, période, valeur du modèle", "sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée", "cos(bx) = 0, grande roue, équation du port"];
+
+  /* =================== Chapitre 10. Géométrie vectorielle (étalons E10.1–E10.3) =================== */
+  const vc = (x, y) => "\\begin{pmatrix} " + fT(x) + " \\\\ " + fT(y) + " \\end{pmatrix}";
+  const combinaison = () => { const u = [nz(-5, 5), nz(-5, 5)], v = [nz(-5, 5), nz(-5, 5)], p = pk([2, 3, -2]), q = pk([2, 3, -3]), W = [p * u[0] + q * v[0], p * u[1] + q * v[1]];
+    return QP("Soit " + M("\\vec{u} = " + vc(u[0], u[1])) + " et " + M("\\vec{v} = " + vc(v[0], v[1])) + ". Donne les composantes de " + M(p + "\\vec{u}" + (q < 0 ? " - " + -q : " + " + q) + "\\vec{v}") + ". Réponds « x ; y ».", W,
+      M(p + "\\vec{u} = " + vc(p * u[0], p * u[1])) + ", " + M(q + "\\vec{v} = " + vc(q * v[0], q * v[1])) + " ; somme : " + M(vc(W[0], W[1])) + ".", { ctx: "combinaison", guide: [GR("Première composante ?", W[0], M(W[0]) + ".")], traps: [TP([p * u[0] - q * v[0], p * u[1] - q * v[1]], "Attention au signe devant " + M("\\vec{v}") + ".")] }); };
+  const orthoK = () => { const a = nz(-5, 5), b = nz(-5, 5), k0 = nz(-6, 6), m = pk([2, 3, 5, 10]); /* (a ; b)·(k ; m') = 0 */ const mp = a * k0 % b === 0 ? -(a * k0) / b : null; if (mp === null || !mp) return null;
+    return QN("Pour quelle valeur de " + M("k") + " les vecteurs " + M(vc(a, b)) + " et " + M("\\begin{pmatrix} k \\\\ " + fT(mp) + " \\end{pmatrix}") + " sont-ils orthogonaux ?", k0,
+      "Produit scalaire nul : " + M(a + "k + " + par(b) + " \\cdot " + par(mp) + " = 0") + ", " + M(a + "k = " + -b * mp) + ", " + M("k = " + k0) + ".", { ctx: "orthogonal-k", guide: [GR("Produit " + M(par(b) + " \\cdot " + par(mp)) + " ?", b * mp, M(b * mp) + ".")], traps: [TR(-k0, "Résous " + M(a + "k = " + -b * mp) + " : attention au signe."), TR((mp * a) / b, "Orthogonaux : produit scalaire NUL (pas colinéaires).")] }); };
+  const normeParam = () => { const [p, q, r] = pk([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]);
+    return QSet("Pour quelles valeurs de " + M("k") + " le vecteur " + M("\\begin{pmatrix} k \\\\ " + q + " \\end{pmatrix}") + " a-t-il une norme de " + M(r) + " ?", [p, -p],
+      M("k^2 + " + q * q + " = " + r * r) + ", " + M("k^2 = " + p * p) + ", " + M("k = " + -p) + " ou " + M("k = " + p) + ".", { ctx: "norme-param", guide: [GR(M("k^2") + " ?", p * p, M(p * p) + ".")], traps: [TSt([p], "Deux valeurs opposées conviennent."), TSt([r - q], "La norme n'est pas la somme des composantes.")] }); };
+  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, old("vecteurs", 2, ["vecteurs-n3-0"])]);
+  add("vecteurs", 2, [old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"])]);
+  add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam]);
+  T13.vecteurs = [["Composantes, points, norme", ["composantes", "v27-vec-A", "v27-vec-B", "v27-vec-jeu", "vecteurs-n2-0", "norme-param"]], ["Combinaisons, colinéarité", ["combinaison", "colineaire", "norme-combinaison"]],
+    ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]]];
+  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire", "Norme, colinéarité, orthogonalité, angle", "Colinéarité, norme d'une combinaison, angle, norme donnée"];
 
   /* ---------- registres : niveaux de 2e (VARX), TECH et COMPS de 2e (accesseurs), notions sans montée de niveau ---------- */
   globalThis.NO13 = (id, lv) => (L13[id] && L13[id][lv] ? L13[id][lv]() : null);
