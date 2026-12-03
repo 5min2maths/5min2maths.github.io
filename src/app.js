@@ -370,7 +370,7 @@ const DEMO_BASE = ["prio", "decadd", "decmul", "prop"];
 let demoGrade = null, demoSkip = [];
 /* 26.11 (revue élèves : visiteur avec l'aperçu France, accueil en classes suisses et essai en CHF) : aperçu France
    activé sur l'appareil → classes françaises et question d'essai localisée (€, ×). */
-const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : SYSTEMS.FR ? "FR" : "CH"); /* élève inscrit : son système */
+const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : "CH"); /* élève inscrit : son système ; 03.12 (enseignant : « quand je lance le site je suis sur France ? ») : sans profil, toujours la Suisse, même avec l'aperçu France activé (la France se choisit ensuite, …/#france) */
 const DEMO_GRADES = { CH: [[9, "9e"], [10, "10e"], [11, "11e"], [12, "Sec. II<small class=\"seg-sub\">Collège, MP</small>"]] /* 26.11 (revue d'un testeur : « Sec. II » obscur) */, FR: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "Lycée"]] };
 function demoPoolFor(grade) {
   if (!grade) return DEMO_BASE.map((id) => [id, 1]);

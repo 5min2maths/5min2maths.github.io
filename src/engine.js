@@ -181,6 +181,10 @@ const HORS_CO = {
     puiss: [(q) => q.d === 3 && !(q.co && q.co.includes(10))],
     monomes: [(q) => q.d === 3 && !(q.co && q.co.includes(10))], /* 01.12 d : sauf le niveau 3 de 10e (riche_10.js : trois facteurs, degré ≤ 6, produits à réduire ; ni quotient ni racine) */
   },
+  /* 03.12 (commentaire de l'auteur prio-4-3 : « pas si dur, plutôt une question de 9e ») : en 11e, pas le défi « placer des parenthèses » */
+  11: {
+    prio: ["parentheses"],
+  },
 };
 /* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre
    faut-il choisir… », « Longueur du jardin si l'allée couvre… ») : en 10e, les équations viennent au chapitre 9. */
