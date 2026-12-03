@@ -253,7 +253,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   n° 2 racine √n sans simplification au collège français. n° 3 (Chloé 2/6 du premier coup = 33 %) : règle du 02.12 (5 réponses sous
   35 %) gardée. Restent (basse) : dates à la suisse en France (n° 4), indices génériques sci (n° 5), colonBreak (n° 6), test complet long (n° 7).
 - À DÉCIDER (enseignant) : symbole de la difficulté (points bleus actuels) : planche tests/_shots/ouverture/difficulte.png
-  (A points, B mini-pépites, C gemmes bleues, D rubis, E carats). Attention : les pépites sont déjà la récompense (B ambigu).
+  → DÉCIDÉ 03.12 : C, gemmes bleues taillées (FAIT, style.css .dots ; publié le 04.12).
 - /contenu : préciser les formes des lignes du référentiel qui partagent une notion entière (3.PS.01a–e = combi, etc.).
 
 ## Écran d'ouverture (02.12 soir, master, à publier le 03.12) — À VÉRIFIER SUR LE TÉLÉPHONE DE L'ENSEIGNANT
