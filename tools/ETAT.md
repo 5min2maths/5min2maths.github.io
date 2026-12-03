@@ -262,6 +262,16 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## AXES ET IDÉES (03.12, enseignant)
+- **Visualisations = GROS AXE DE DÉVELOPPEMENT** : une par chapitre clé (classe pilote et Collège d'abord), planche avant publication.
+- **Lien de classe** (avant le gel du 20.12) : …/#classe=<classe>-<chapitre>&test=<date> règle « En ce moment en classe » et le Jour J
+  de chaque élève en un geste, rien d'envoyé.
+- **Mode enseignant**, en 3 étapes : (1, avant le gel) générateur de lien de classe + QR, mode projection (question du jour,
+  visualisation, curieuse au tableau), fiches imprimables ; (2, après l'ouverture) « Envoyer à mon prof » sur le modèle du lien
+  parents + vue de classe locale (aucun serveur) ; (3, pas cette année) tableau de bord avec serveur (direction, base légale, comptes).
+- Après l'ouverture : défi entre amis, lecture à voix haute ; rappel quotidien seulement si faisable proprement (iPhone) ;
+  fiche de synthèse imprimable du Jour J.
+
 ## IDÉE retenue (03.12) : clip vidéo de présentation de l'app — APRÈS LE GEL DU 20.12
 - 45–60 s, vertical 9:16 (+ 16:9 pour collègues / direction, GIF court) : ouverture, séance du jour, leçon active + visualisation,
   Jour J, Mon butin ; tournage automatique (Chromium sans écran, élève fictif, réponses scriptées), montage ffmpeg, titres incrustés,
