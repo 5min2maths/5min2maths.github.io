@@ -614,7 +614,10 @@ function checkAnswer(spec, input) {
       return { status: "wrong" };
     }
     if (!spec.plain && !spec.radical && roundedFrac(tree, spec.value)) return { status: "form", message: ROUNDED_FRAC };
-    if (Expr.sameValue(v, spec.value)) {
+    /* 03.12 (revue des élèves Claude, n° 1, haute : 6 · 10⁻¹² compté juste pour 6 · 10⁻¹⁴, 5 · 10⁻⁶ « très proche » de 10⁻⁵) :
+       valeur attendue très petite (|v| < 10⁻³, non nulle) : comparaison RELATIVE à la valeur (avant : écart absolu de 10⁻⁹ et 10⁻³). */
+    const tiny = spec.value !== 0 && Math.abs(spec.value) < 1e-3, same = tiny ? Math.abs(v - spec.value) <= 1e-9 * Math.abs(spec.value) : Expr.sameValue(v, spec.value);
+    if (same) {
       // Forme exigée par la consigne (audit 13.11) : notation scientifique, racine simplifiée a√b.
       const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
       if (spec.sci) {
@@ -635,7 +638,7 @@ function checkAnswer(spec, input) {
       }
       return { status: "correct" };
     }
-    if (Math.abs(v - spec.value) <= 1e-3 * Math.max(1, Math.abs(spec.value))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
+    if (!spec.sci && Math.abs(v - spec.value) <= 1e-3 * (tiny ? Math.abs(spec.value) : Math.max(1, Math.abs(spec.value)))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
     return { status: "wrong" };
   }
   if (spec.kind === "set") {

@@ -866,9 +866,9 @@ function weekRecapCard() {
 // Visite guidée (21.11) : au premier accueil, une bulle par onglet.
 // Visite guidée (21.11 ; 22.11 : adaptée à l'accueil à cases) : 3 bulles sur l'accueil, l'élément concerné surligné.
 const TOUR = [
-  [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "En classe : au rythme de ton cours (choisis ton chapitre). Libre : tous les sujets, à ton rythme. Quelques minutes suffisent."],
-  [".elo-band", "🏅 Ton grade de l'année", "Pousse, Apprenti… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
-  [".doors", "🧭 Tes rubriques", "La mine (le grand problème de la semaine), les trésors cachés (maths cachées du quotidien), les chercheurs d'or (histoire des maths), Jour J (prépare ton évaluation), tes pépites à polir (tes erreurs à retenter) et Mon butin (grades, badges, pépites)."],
+  [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "<b>En classe</b> : au rythme de ton cours (choisis ton chapitre). <b>Libre</b> : tous les sujets, à ton rythme. Quelques minutes suffisent." /* 02.12 (auteur) : rubriques en gras */],
+  [".elo-band", "🏅 Ton grade de l'année", "<b>Pousse</b>, <b>Apprenti</b>… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
+  [".doors", "🧭 Tes rubriques", "<b>La mine</b> (le grand problème de la semaine), les <b>trésors cachés</b> (maths cachées du quotidien), les <b>chercheurs d'or</b> (histoire des maths), <b>Jour J</b> (prépare ton évaluation), tes <b>pépites à polir</b> (tes erreurs à retenter) et <b>Mon butin</b> (grades, badges, pépites)."],
 ];
 let tourK = 0, doorHintCounted = false;
 function tourShow() {
@@ -1000,7 +1000,7 @@ function screenHome() {
       ${door("cur", svgI('<circle cx="10" cy="10" r="7.6"/><path d="M15.6 15.6L21.5 21.5" stroke-width="2.6"/><path d="M7.7 8.3a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.4v.5" stroke-width="2.1"/><circle cx="10" cy="14.6" r="1.15" fill="currentColor" stroke="none"/>'), "Trésors cachés", "", "") /* 27.11 : loupe « ? » (maths cachées à découvrir), ex-ampoule */}
       ${door("hist", svgI('<path d="M2 8.5c3 1.2 17 1.2 20 0"/><path d="M6.5 8.6 7.6 3.8c.3-1 1.2-1.3 2.1-.8l2.3 1.2 2.3-1.2c.9-.5 1.8-.2 2.1.8l1.1 4.8"/><circle cx="9" cy="12.3" r="1.9"/><circle cx="15" cy="12.3" r="1.9"/><path d="M10.9 12.3h2.2"/><path d="M6.3 12.5v2.2c0 4.3 2.6 7.3 5.7 7.3s5.7-3 5.7-7.3v-2.2"/><path d="M9.6 16.8c1.5.9 3.3.9 4.8 0"/>'), "Chercheurs d'or" /* 28.11 (idée de l'enseignant) : chercheur d'or, chapeau, lunettes, barbe (le parchemin ressemblait trop à Jour J) */, "", "")}
       ${door("test", svgI(TI.test), "Jour J", prep ? (left === 0 ? "aujourd'hui !" : left === 1 ? "demain" : "dans " + left + " j") : "", dots.test ? "!" : "")}
-      ${door("carnet", svgI('<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M10 4l2 16 2-16"/>'), "À polir", nC ? nC + " à polir" : "", nC || "")}
+      ${door("carnet", svgI('<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M10 4l2 16 2-16"/>'), "À polir", "", nC || "") /* 02.12 (auteur) : le nombre est déjà sur la pastille de l'icône ; sous-titre « ton carnet d'erreurs » */}
       ${door("prog", svgI(TI.prog), "Mon butin", "", dots.prog ? "!" : "")}
     </div></div>`);
     // 22.11 : 6 cases, un sujet chacune ; Curieux et Histoire ouvrent directement leur écran.
@@ -1058,6 +1058,7 @@ function screenHome() {
   if (typeof screenFiche === "function") { on("prepfiche", () => screenFiche({ test: true })); app.querySelectorAll("[data-fiche]").forEach((b) => (b.onclick = () => screenFiche({ chap: b.dataset.fiche }))); } // 22.11 : Ma fiche
   app.querySelectorAll(".pday").forEach((b) => (b.onclick = () => { app.querySelectorAll(".pday").forEach((x) => x.classList.toggle("sel", x === b)); const i = document.getElementById("pdayinfo"); if (i) i.innerHTML = b.dataset.info; }));
   on("carnetgo", () => startCarnet());
+  document.querySelectorAll("[data-cp]").forEach((b) => { b.onclick = () => startCarnet(null, +b.dataset.cp); b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } }; }); /* ligne entière : toucher la notion la polit */ /* 02.12 : polir une pépite choisie */
   updBanner("home"); /* 27.11 : nouvelle version prête */
 }
 // Glisser à gauche / à droite sur l'accueil : cadre suivant / précédent (pas sur un curseur ou un champ).
@@ -1946,9 +1947,10 @@ function carnetJumelle(code, id, d, fallback) {
 /* 27.11 (revue, n° 7 : Lucie, « Effacer mes erreurs (5 questions) » en 7:05 après une séance de 5:06) : élève en grande
    difficulté (Engine.struggling) : 3 questions au plus ; sinon 5. */
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
-function startCarnet(only) {
+function startCarnet(only, pick) {
+  const x = pick != null ? (state.carnet || [])[pick] : null; /* lu avant le ménage (carnetSweep peut décaler les indices) */
   carnetSweep(); /* 29.11 (n° 3) */
-  const plan = carnetPlan(carnetMax(), only);
+  const plan = x ? [x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : "")] /* 02.12 : une pépite choisie */ : carnetPlan(carnetMax(), only);
   if (!plan.length) return screenHome();
   session = { carnet: true, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
   nextQuestion();
@@ -1964,7 +1966,8 @@ function carnetLeft(c) {
 function carnetCard(full) {
   const c = state.carnet || [];
   if (!c.length) return full ? `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>` : "";
-  const rows = full ? `<ul class="carnet-list">${c.slice().reverse().map((x) => `<li><span>${nLab(x.id)} <span class="dots small">${[1, 2, 3].map((k) => `<i class="${k <= x.d ? "on" : ""}"></i>`).join("")}</span></span><span class="small muted">${x.ok && carnetNeed() > 1 ? "✓ 1 sur 2" : "à refaire"}</span></li>`).join("")}</ul>` : "";
+  /* 02.12 (auteur : « donner la possibilité de sélectionner quelle pépite polir ») : toucher la ligne de la notion la polit (startCarnet(null, index)) */
+  const rows = full ? `<ul class="carnet-list">${c.slice().reverse().map((x, j) => `<li role="button" tabindex="0" class="cp-row" data-cp="${c.length - 1 - j}" aria-label="Polir cette pépite : ${esc(nLab(x.id))}"><span>${nLab(x.id)} <span class="dots small">${[1, 2, 3].map((k) => `<i class="${k <= x.d ? "on" : ""}"></i>`).join("")}</span></span><span class="small muted">${x.ok && carnetNeed() > 1 ? "✓ 1 sur 2" : "à refaire"}</span><span class="cp-go" aria-hidden="true">✨</span></li>`).join("")}</ul>` : "";
   return `<div class="card stack carnet-card"><div class="eyebrow">✨ À polir</div><h3>${c.length} pépite${c.length > 1 ? "s" : ""} à polir</h3>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}${c.some((x) => x.ok > 0) && carnetNeed() > 1 ? `<p class="small">${esc(carnetLeft(c).replace(/^\d+ à polir, (dont )?/, "").replace(/^./, (m) => m.toUpperCase()))}.</p>` : ""}
     <p class="small muted">Refais-les avec d'autres nombres : ${carnetNeed() === 1 ? "une réussite du premier coup, ici ou dans tes séances, et elle est polie" : "deux réussites de suite du premier coup, et elle est polie"}.</p>${rows}
     <button class="btn-primary" id="carnetgo">✨ Polir mes pépites (${Math.min(carnetMax(), c.length)} question${Math.min(carnetMax(), c.length) > 1 ? "s" : ""})</button></div>`;

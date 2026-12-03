@@ -477,6 +477,7 @@ details.solfull summary { cursor: pointer; color: var(--blue); font-size: 0.9em;
 .carnet-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .carnet-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
 .carnet-list .dots { margin-left: 6px; }
+.carnet-list .cp-row { cursor: pointer; } .carnet-list .cp-row:active { background: var(--soft, #eef3ff); } .carnet-list .cp-go { font-size: 1.05rem; } /* 02.12 : toucher une ligne polit cette pépite */
 .prep-days { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .prep-days li { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); text-align: left; }
 .prep-days li.today { border-color: var(--blue); background: var(--blue-soft); }

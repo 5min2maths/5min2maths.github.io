@@ -902,7 +902,7 @@ const Engine = {
   // Résultat exigé ou calcul tapé permis : règle par notion et par question (CALC_*, 25.11 ; avant : tout le CO en résultat).
   finalize(state, id, q) {
     const p = state && state.profile;
-    if (q && p && p.system === "CH" && p.track !== "mp" && p.grade <= 10) { racineCO(q); racine10(id, q); } /* racine10 : 28.11, nickel 10e ch. 8 */
+    if (q && p && ((p.system === "CH" && p.track !== "mp" && p.grade <= 10) || (p.system === "FR" && p.grade <= 9))) { racineCO(q); racine10(id, q); } /* racine10 : 28.11, nickel 10e ch. 8 ; 03.12 (revue n° 2) : aussi le collège français (6e–3e) : la simplification a√b est au programme de 2nde */
     if (!q) return q;
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
