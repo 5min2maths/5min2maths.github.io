@@ -120,6 +120,13 @@ const REF_FORMES = {
     "2.AL.03b": { eqrat: ["meme-den", "v27-rat2-somme", "denominateur-commun", "etrangere", "deg2-simple", "v27-rat3-xx"] },
     "2.FO.06a": { homog: ["zero-homog", "axes", "inter-droite"] },
     "2.FO.06b": { homog: ["av", "ah", "centre", "ah-param", "param-asymptotes"] },
+    "2.FO.10a": { expo: ["meme-base-simple", "puissance-negative", "base-fraction", "deux-bases"] },
+    "2.FO.10b": { expo: ["lecture-fonction", "comparer", "doublement"] },
+    "2.FO.11a": { expo: ["meme-base-simple", "puissance-negative", "meme-base-affine", "base-fraction", "deux-bases", "coef-puissance", "somme-puissances", "changement-variable"] },
+    "2.FO.10c": { log: ["calcul", "log-fraction", "log-racine", "log-base-inverse", "v27-log-base", "eq-def"] },
+    "2.FO.10d": { log: ["prop-simple", "erreur", "exprimer", "proprietes", "v27-log-puiss"] },
+    "2.FO.11b": { log: ["resoudre-10x", "eq-exp-log"] },
+    "2.FO.11c": { log: ["eq-def", "eq-log-simple", "eq-log"] },
   /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
      30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
   CO: {},
@@ -135,7 +142,8 @@ const REF_FORMES = {
   /* 03.12 (/contenu, 2e Collège) : rattachements à TOUS les niveaux (« polydiv@2 » → « polydiv ») pour les objectifs de 2e filtrés
      par forme ci-dessus : les niveaux de 2e règlent la difficulté, la technique se retrouve à plusieurs niveaux. */
   const LIENS = { MATU: { "2.GE.03b": ["droites"], "2.GE.03c": ["droites"], "2.GE.04b": ["cercle"], "2.GE.05a": ["cercle"], "2.GE.05b": ["cercle", "cercletan"], "2.AL.01b": ["polydiv"], "2.AL.01c": ["polydiv"],
-    "2.AL.01d": ["polyfact"], "2.AL.01e": ["polyfact"], "2.AL.02b": ["fracrat"], "2.AL.02c": ["fracrat"], "2.AL.02d": ["fracrat"], "2.AL.03a": ["eqrat"], "2.AL.03b": ["eqrat"], "2.FO.06b": ["homog"] } };
+    "2.AL.01d": ["polyfact"], "2.AL.01e": ["polyfact"], "2.AL.02b": ["fracrat"], "2.AL.02c": ["fracrat"], "2.AL.02d": ["fracrat"], "2.AL.03a": ["eqrat"], "2.AL.03b": ["eqrat"], "2.FO.06b": ["homog"],
+    "2.FO.11a": ["expo"], "2.FO.10c": ["log"], "2.FO.10d": ["log"], "2.FO.11b": ["log"] } };
   for (const k in LIENS) { const R = D[k]; if (!R || !R.q) continue; for (const code in LIENS[k]) R.q[code] = LIENS[k][code]; }
   /* 30.11 : les rattachements propres au CO (polygones réguliers, preuve en algèbre) sont dans tools/ref_co.py. */
 })();
