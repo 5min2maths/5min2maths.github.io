@@ -3308,7 +3308,7 @@ function screenDailyDone(kind, back, from = "") {
   const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
   document.getElementById("ddb").onclick = back; const b0 = document.getElementById("ddb0"); if (b0) b0.onclick = back;
 }
-function screenCurious(q, back, from = "") {
+function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
   if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
   if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
   const F = CUR_FAM[q.fam] || { label: "Question curieuse", ic: "🤔" };
@@ -3328,7 +3328,7 @@ function screenCurious(q, back, from = "") {
   </div>
   <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
   ${"" /* 29.11 (commentaire de l'auteur sur cur-tva) : rappel de l'énoncé collé en haut quand on fait défiler, comme dans les problèmes (bindRecap) */}
-  <button class="btn-primary btn-big" id="cnext" hidden>${dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
+  <button class="btn-primary btn-big" id="cnext" hidden>${nextFn ? "🎲 Suivant au hasard" : dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
   pageQ = q.code; bindRecap();
   const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
@@ -3375,13 +3375,13 @@ function screenCurious(q, back, from = "") {
   };
   $("cok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
   $("cidk").onclick = () => finish(false, true);
-  $("cnext").onclick = () => openCur(back, from);
+  $("cnext").onclick = () => (nextFn ? nextFn() : openCur(back, from));
   $("cback").onclick = back; $("cback0").onclick = back;
 }
 
 // ---------------- Histoire des maths (22.11) ----------------
 // Le récit, son illustration, puis « À toi » : une application directe, deux essais, puis la réponse expliquée.
-function screenHistory(k, back) {
+function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
   /* 27.11 (commentaire de l'auteur, hist-25 : « 26 au cube … accès sur la calculatrice ») : pavé adapté. « À toi » : résultat
      seul, sauf exercice marqué calc (puissances à calculer : le calcul n'y est pas la compétence) ; « Pour aller plus loin » et
      « Défi expert » (histStep) : pavé de calcul (puissance, racine, π). */
@@ -3395,7 +3395,7 @@ function screenHistory(k, back) {
       <div class="actions"><button class="btn-primary" id="hok">Vérifier</button><button class="btn-sec" id="hidk">Voir la réponse</button></div></div><div id="hfb" aria-live="polite"></div>
       ${scratchHtml() /* 27.11 (commentaire de l'auteur, hist-21 : « zone brouillon ici aussi ») */}</div><div id="hmore"></div>
     <p class="small muted">Lien avec : ${H.lien}</p></div>
-  <button class="btn-primary btn-big" id="hnext">${dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
+  <button class="btn-primary btn-big" id="hnext">${nextFn ? "🎲 Suivant au hasard" : dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
   <button class="btn-ghost" id="hback">Retour</button>`);
   pageQ = "hist-" + k;
   typeset(app); bindScratch(null);
@@ -3419,7 +3419,7 @@ function screenHistory(k, back) {
   bindKeypad(() => inp, () => previewOf(inp, prev, spec));
   $("hok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
   $("hidk").onclick = () => finish(false);
-  $("hnext").onclick = () => openHist(back);
+  $("hnext").onclick = () => (nextFn ? nextFn() : openHist(back));
   $("hback").onclick = back; $("hback0").onclick = back;
   window.scrollTo(0, 0);
 }
@@ -3643,8 +3643,8 @@ function screenRandom(back) {
   const sys = (state.profile && state.profile.system) || "CH";
   const cur = typeof CURIEUX !== "undefined" && typeof Curieux !== "undefined" ? CURIEUX.filter((c) => !c.sys || c.sys === sys) : [];
   const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, tir = Math.floor(Math.random() * (ids.length + cur.length + nh));
-  if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back);
-  if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back);
+  if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back, "", () => screenRandom(back)); /* 03.12 (auteur : « après je ne tourne que sur des maths cachées ») */
+  if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back, () => screenRandom(back));
   let q = null;
   for (let k = 0; k < 20 && !q; k++) {
     const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);
