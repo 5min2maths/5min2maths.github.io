@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,17 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 03.12 (suite) — Mes compétences compétence par compétence + 3e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_3c_03-12.md`)
+- **Mes compétences** (commentaire de l'auteur : 5 notes en combinatoire après 3 questions) : formes précisées pour toutes les lignes
+  qui partageaient un savoir-faire (sonde `tests/_partage.html` : 334 → 0, 1re–4e et CO), 3.PS.01a–e d'abord. Bogue corrigé : le bloc
+  de 2e de `ref_formes.js` était hors de MATU (sans effet). 3e–4e : formes dans le 1er morceau de `riche_col34.js` ; CO : `tools/ref_co.py`
+  (remis d'accord avec « numer » du 01.12). Contrôle `revues_eleves` : 3 combinaisons notent 3.PS.01d seule.
+- **3e Collège, ch. 2 à 6 (28 notions)** : morceau « 14o » de `riche_col34.js`, PRET14, TECH / COMPS de 3e, 33 formes nouvelles
+  (épreuves 3MA1 / 3MA2) ; MA1 sans forme MA2 ; `chapPret14`, `corrige_valeur#jeu=c14` (3'780 questions, 0 écart). Poids 3e 1713 (plafond 1716).
+- Planches : `5min2maths-presentation/controle/{limites_continuite,derivation,derivation_theorie,combinatoire_probabilites,geometrie_vectorielle}_3c/`.
+- **À DÉCIDER** : (1) ch. 1 « Prérequis » de 3e non traité (polyfact, expo, log : 1 forme par niveau) ; (2) formes reprises à deux
+  niveaux voisins ; (3) formes 4e à revoir quand la 4e sera prête.
 
 ## /contenu 03.12 — commentaires du 02.12 + 2e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_2c_03-12.md`)
 - **Commentaires (6, lignes dans `commentaires_traites.txt`)** : QCM numérotés « 1) » au lieu de « 1 — » (tiret pris pour un moins ; perco,
