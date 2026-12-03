@@ -239,6 +239,13 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## PUBLIÉ le 03.12 à 10 h (bb958cc), suite complète 117 pages verte du premier coup
+- Collège entier « prêt pour le test » : 1re (02.12), 2e, 3e (ch. 2–6), 4e (ch. 1–7). Mes compétences notées par forme (334 lignes).
+- À DÉCIDER (enseignant) : 2e (ch. 2 vide ; ineqgraph ; trigeq en radians ; tarifs par morceaux ; absval) ; 3e (ch. 1 prérequis ;
+  formes reprises au niveau voisin) ; 4e (formes du niveau 2 reprises au niveau 1 ; chapitres sans étalon) ; symbole de la difficulté.
+- RESTE : relire les défis de niveau 4 de 4e ; registre tools/niveau.json (2e–4e) ; revue n° 5–7 (basses) ; écran d'ouverture à
+  vérifier sur le téléphone de l'enseignant.
+
 ## Fait le 03.12 (session principale, master, à publier ce soir)
 - Commentaires de l'auteur du 02.12 (écrans) : À polir (nombre sur la pastille seulement ; toucher une notion la polit) ; visite guidée
   avec rubriques en gras ; Mes compétences : une ligne du référentiel avec formes ne compte que les réponses à ses formes.
