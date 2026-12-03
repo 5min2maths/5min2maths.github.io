@@ -109,8 +109,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .qmeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-soft); }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 0.78rem; }
 .dots { display: inline-flex; gap: 3px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
-.dots i.on { background: var(--blue); }
+/* 03.12 (choix de l'enseignant, planche « difficulté », option C) : la difficulté en GEMMES bleues taillées (pierre de la mine,
+   distincte des pépites dorées qui comptent ce que l'élève gagne) au lieu de points ; silhouette par clip-path, reflet par dégradé. */
+.dots { align-items: center; }
+.dots i { width: 10px; height: 9px; display: inline-block; clip-path: polygon(22% 0, 78% 0, 100% 34%, 50% 100%, 0 34%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .55) 0 30%, transparent 31%), var(--line); }
+.dots i.on { background: linear-gradient(160deg, rgba(255, 255, 255, .45) 0 30%, transparent 31%), linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, .25) 50%, transparent 51%), var(--blue); }
 .qtext { font-size: 1.12rem; }
 .figwrap { display: flex; justify-content: center; }
 .fig { width: 100%; max-width: calc(340px * var(--fs)); height: auto; }
