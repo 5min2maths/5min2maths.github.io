@@ -281,7 +281,7 @@ const VISU = (() => {
   Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution" });
 })();
 
-// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube
+// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
@@ -375,7 +375,46 @@ const VISU = (() => {
     ctl.set = set; draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
     box.__visu = ctl; return ctl;
   };
-  Object.assign(VISU, { agrand, pyrcube });
-  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube" });
-  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube" });
+
+  // ---------- 7. Pente : un point glisse sur y = ax + b ; pour +1 en x, toujours +a en y (escaliers) ----------
+  // Droites y = 1,5x − 1 et y = −0,75x + 2 (jamais celles des défis) ; escaliers laissés à chaque abscisse entière.
+  const pente = (box) => {
+    const DR = { p: { a: 1.5, b: -1, t: "y = 1,5x − 1" }, n: { a: -0.75, b: 2, t: "y = −0,75x + 2" } };
+    const st = { x: calme() ? 2 : -2, m: "p" };
+    box.innerHTML = `<p class="vz-sens">Avance de 1 vers la droite : tu montes (ou descends) toujours de la même quantité, la pente.</p>
+      <div class="seg vz-mode" role="group" aria-label="droite">${Object.entries(DR).map(([k, d], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${d.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 272" role="img" aria-label="un point glisse sur une droite, escaliers de pente"></svg>
+      ${ctlHtml({ lab: "Abscisse du point x", min: -2, max: 3, step: 0.1, val: st.x })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const u = 24, X = (x) => 130 + x * u, Y = (y) => 148 - y * u; // x ∈ [−3 ; 5,5], y ∈ [−5 ; 6]
+    const ctl = { st, kind: "pente", DR, y: (x) => DR[st.m].a * x + DR[st.m].b };
+    const draw = () => {
+      const { a, b, t } = DR[st.m], f = (x) => a * x + b, x = st.x, y = f(x);
+      let g = "";
+      for (let i = -3; i <= 5; i++) g += L(X(i), Y(-5), X(i), Y(6), "f-grid", 0.6);
+      for (let j = -5; j <= 6; j++) g += L(X(-3), Y(j), X(5.5), Y(j), "f-grid", 0.6);
+      g += L(X(-3), Y(0), X(5.5), Y(0), "f-line", 1.2) + L(X(0), Y(-5), X(0), Y(6), "f-line", 1.2) + T(X(1), Y(0) + 13, "1", "middle", 10) + T(X(0) - 4, Y(1) + 4, "1", "end", 10) + T(X(5.4), Y(0) - 5, "x", "end", 11) + T(X(0) + 5, Y(5.7), "y", "start", 11);
+      const xa = st.m === "p" ? -2.6 : -3, xb = st.m === "p" ? 4.3 : 5.5;
+      g += L(X(xa), Y(f(xa)), X(xb), Y(f(xb)), "f-accent", 2.2) + (a > 0 ? T(X(xa) + 4, Y(f(xa)) - 6, t, "start", 11, "f-txt vz-lab") : T(X(xb) - 2, Y(f(xb)) + 16, t, "end", 11, "f-txt vz-lab"));
+      // escaliers déjà parcourus (abscisses entières), puis l'escalier du point
+      const marche = (x0, cls, w) => L(X(x0), Y(f(x0)), X(x0 + 1), Y(f(x0)), cls, w) + L(X(x0 + 1), Y(f(x0)), X(x0 + 1), Y(f(x0 + 1)), cls, w);
+      for (let i = -2; i + 1e-9 < x; i++) g += `<g class="vz-trace">${marche(i, "f-blue", 1.6)}</g>` + (x - i >= 1.5 ? T(X(i + 1) + 4, (Y(f(i)) + Y(f(i + 1))) / 2 + 4, (a > 0 ? "+" : "−") + nb(Math.abs(a)), "start", 9, "f-txt f-blue") : "");
+      g += `<g class="vz-marche" data-dx="${((X(x + 1) - X(x)) / u).toFixed(6)}" data-dy="${((Y(y) - Y(f(x + 1))) / u).toFixed(6)}">` + marche(x, "f-accent", 2.6) + `</g>`
+        + T((X(x) + X(x + 1)) / 2, Y(y) + (a > 0 ? 14 : -6), "+1", "middle", 12, "f-txt vz-lab") + T(X(x + 1) + 5, (Y(y) + Y(f(x + 1))) / 2 + 4, (a > 0 ? "+" : "−") + nb(Math.abs(a)), "start", 12, "f-txt vz-lab");
+      g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5" class="f-dot"/>` + T(X(x) - 7, Y(y) - 6, "M", "end", 12, "f-txt vz-lab");
+      svg.innerHTML = g;
+      out.innerHTML = `<div>M(${nb(x, 1)} ; <b class="vz-ym">${nb(y)}</b>) ; un pas à droite : x = ${nb(x + 1, 1)}, y = ${nb(f(x + 1))}</div>`
+        + `<div>quand x augmente de 1, y ${a > 0 ? "augmente" : "diminue"} de <b>${nb(Math.abs(a))}</b> : ${nb(f(x + 1))} − ${nb(y).replace(/^−/, "(−") + (y < 0 ? ")" : "")} = <b class="vz-dy">${nb(a)}</b></div>`
+        + (x >= 3 - 1e-9 ? `<div><b class="vz-v">Partout le même escalier : la pente est a = ${nb(a)}</b> (variation de y ÷ variation de x)</div>` : "");
+      if (+rg.value !== x) rg.value = x;
+    };
+    const set = (v) => { st.x = Math.max(-2, Math.min(3, Math.round(+v * 10) / 10)); draw(); };
+    box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.m = bt.dataset.m; set(calme() ? 2 : -2); }));
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: -2, max: 3, dur: 7, pas: 0.1 }, () => st.x, set);
+    box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { agrand, pyrcube, pente });
+  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente" });
+  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout" });
 })();
