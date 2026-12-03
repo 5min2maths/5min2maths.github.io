@@ -370,7 +370,8 @@ const DEMO_BASE = ["prio", "decadd", "decmul", "prop"];
 let demoGrade = null, demoSkip = [];
 /* 26.11 (revue élèves : visiteur avec l'aperçu France, accueil en classes suisses et essai en CHF) : aperçu France
    activé sur l'appareil → classes françaises et question d'essai localisée (€, ×). */
-const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : "CH"); /* élève inscrit : son système ; 03.12 (enseignant : « quand je lance le site je suis sur France ? ») : sans profil, toujours la Suisse, même avec l'aperçu France activé (la France se choisit ensuite, …/#france) */
+let demoPick = null; /* 03.12 : système choisi sur l'accueil (sélecteur Suisse · France, quand la France est disponible) */
+const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : demoPick === "FR" && SYSTEMS.FR ? "FR" : "CH"); /* élève inscrit : son système ; 03.12 (enseignant : « quand je lance le site je suis sur France ? ») : sans profil, toujours la Suisse, même avec l'aperçu France activé (la France se choisit ensuite, …/#france) */
 const DEMO_GRADES = { CH: [[9, "9e"], [10, "10e"], [11, "11e"], [12, "Sec. II<small class=\"seg-sub\">Collège, MP</small>"]] /* 26.11 (revue d'un testeur : « Sec. II » obscur) */, FR: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "Lycée"]] };
 function demoPoolFor(grade) {
   if (!grade) return DEMO_BASE.map((id) => [id, 1]);
@@ -403,6 +404,7 @@ function screenWelcome() {
   <p class="small muted app-spoken">${APP_NAME} se dit <i>${APP_SPOKEN}</i></p> <!-- 27.11 : nom dit, discret, au premier lancement -->
   <p class="muted"><b>Chaque jour, environ 5 minutes, à ton niveau.</b> Une question du jour choisie pour toi, une figure, une correction immédiate. Ton grade monte avec ton travail. Pas de compte, pas de nom : ta progression reste sur ton téléphone ; rien n'est envoyé sans ton accord, seulement des statistiques anonymes si tu dis oui (<a href="#" id="envoie-lien">ce que l'app envoie</a>).</p></div>
   <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app en 1 minute</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
+  ${SYSTEMS.FR && !(state && state.profile) ? `<div class="seg small" id="dsys">${[["CH", "🇨🇭 Suisse"], ["FR", "🇫🇷 France"]].map(([k, l]) => `<button aria-pressed="${demoSys() === k}" data-s="${k}">${l}</button>`).join("")}</div>` : "" /* 03.12 : choix du système (Suisse par défaut) */}
   <div class="stack"><span class="small muted">Je suis en :</span><div class="seg" id="dgrade">${DEMO_GRADES[demoSys()].map(([g, l]) => `<button aria-pressed="${g === demoGrade}" data-v="${g}">${l}</button>`).join("")}</div></div>
   <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? n.label : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
   <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -446,6 +448,7 @@ function screenWelcome() {
   document.getElementById("go").onclick = screenLevel;
   const redraw = () => { screenWelcome(); const d = document.getElementById("demo"); if (d && d.scrollIntoView) d.scrollIntoView({ block: "nearest" }); };
   document.getElementById("dskip").onclick = () => { demoSkip.push(q.id); redraw(); };
+  app.querySelectorAll("#dsys button").forEach((b) => (b.onclick = () => { demoPick = b.dataset.s; demoGrade = null; demoSkip = []; screenWelcome(); }));
   app.querySelectorAll("#dgrade button").forEach((b) => (b.onclick = () => { demoGrade = +b.dataset.v; demoSkip = []; draft.system = demoSys(); draft.grade = demoGrade; draft.fromWelcome = demoGrade; redraw(); }));
   document.getElementById("privacy").onclick = () => screenPrivacy(screenWelcome);
   document.getElementById("envoie-lien").onclick = (e) => { e.preventDefault(); screenPrivacy(screenWelcome); };

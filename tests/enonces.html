@@ -188,13 +188,16 @@ Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><p
     const w4 = (q) => String(q.q).replace(/\\\(.*?\\\)/g, " ").split(/\s+/).slice(0, 3).join(" ");
     ok(k1 && k2 && !(k2.parts && w4(k1) === w4(k2)), "problème decmul : contexte pas répété (" + w4(k1) + " / " + (k2.parts ? w4(k2) : "niveau " + k2.d) + ")");
     /* 11. France : accueil, titre, quartiles */
-    SYSTEMS.FR = SYSTEMS_HIDDEN.FR; state = null; demoGrade = null; screenWelcome();
+    SYSTEMS.FR = SYSTEMS_HIDDEN.FR; state = null; demoGrade = null; demoPick = null; screenWelcome();
+    /* 03.12 : sans profil, l'accueil reste suisse même avec l'aperçu France ; la France se choisit (sélecteur Suisse · France) */
+    ok(/9e/.test([...app.querySelectorAll("#dgrade button")].map((b) => b.textContent).join(",")) && !!app.querySelector('#dsys button[data-s="FR"]'), "accueil avec aperçu France : Suisse par défaut, sélecteur France");
+    app.querySelector('#dsys button[data-s="FR"]').click();
     const gb = [...app.querySelectorAll("#dgrade button")].map((b) => b.textContent).join(",");
     ok(gb === "6e,5e,4e,3e,Lycée" && !/CHF/.test((document.getElementById("demo") || {}).textContent || ""), "accueil avec aperçu France : classes françaises, pas de CHF (" + gb + ")");
     const g4 = [...app.querySelectorAll("#dgrade button")].find((b) => b.textContent === "4e"); g4.click();
     ok(draft.system === "FR" && draft.grade === 8, "accueil FR : « 4e » choisit la 4e française");
     for (let k = 0; k < 20; k++) { demoSkip = []; screenWelcome(); if (/CHF/.test(document.getElementById("demo").textContent)) { ok(false, "essai en CHF : " + document.getElementById("demo").textContent.slice(0, 80)); break; } }
-    delete SYSTEMS.FR; demoGrade = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 };
+    delete SYSTEMS.FR; demoGrade = null; demoPick = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 };
     fresh({ system: "FR", grade: 8, track: "college", minutes: 5 });
     const d = document.createElement("div"); d.innerHTML = '<div class="eyebrow">Je prépare mon évaluation · étape 2 sur 2 · 1 sur 8</div><p>Calcule 2 · 3</p>'; frDom(d);
     ok(!/×/.test(d.querySelector(".eyebrow").textContent) && /×/.test(d.querySelector("p").textContent), "France : « · » du titre gardé, produit en × (" + d.textContent + ")");
