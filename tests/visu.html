@@ -86,14 +86,14 @@ for(const [m,a] of [["p",1.5],["n",-1]]){DV.mode(m);let hp=Infinity;
   ok(box.querySelector(".vz-out").textContent.includes("tangente"),"deriv "+m+" : tangente non annoncée");}
 // 2 septies (03.12 soir). Aire du disque : secteurs = πr², bande tête-bêche sans trou ni chevauchement, longueur → πr
 box.innerHTML="";const DQ=VISU.disque(box);let lgp=0;
-for(const n of [8,16,32]){DQ.mode(String(n));DQ.set(100);ok(Math.abs(DQ.aire-9*Math.PI)<1e-9,"disque "+n+" : somme des aires des parts ≠ 9π");
-  const ps=DQ.parts(n,100).slice().sort((x,y)=>x.ax1-y.ax1),c=2*3*Math.sin(Math.PI/n);
+for(const n of [8,16,32]){DQ.mode(String(n));DQ.set(100);ok(Math.abs(DQ.aire-16*Math.PI)<1e-9,"disque "+n+" : somme des aires des parts ≠ 16π");
+  const ps=DQ.parts(n,100).slice().sort((x,y)=>x.ax1-y.ax1),c=2*4*Math.sin(Math.PI/n);
   ps.forEach((q,i)=>{if(i){ok(Math.abs(q.ax1-ps[i-1].ax1-c/2)<1e-9,"disque "+n+" : part "+i+" mal placée");ok(q.up!==ps[i-1].up,"disque "+n+" : parts non alternées");}
     ok(Math.abs(Math.sin(q.b1)-(q.up?1:-1))<1e-9,"disque "+n+" : part "+i+" mal orientée");});
-  ok(Math.abs(DQ.Lg-n*3*Math.sin(Math.PI/n))<1e-12&&DQ.Lg>lgp&&DQ.Lg<3*Math.PI,"disque "+n+" : longueur "+DQ.Lg);lgp=DQ.Lg;
+  ok(Math.abs(DQ.Lg-n*4*Math.sin(Math.PI/n))<1e-12&&DQ.Lg>lgp&&DQ.Lg<4*Math.PI,"disque "+n+" : longueur "+DQ.Lg);lgp=DQ.Lg;
   ok(Math.abs(num(box.querySelector(".vz-lg").textContent)-DQ.Lg)<6e-4,"disque "+n+" : longueur affichée");
   ok(box.querySelector(".vz-out").textContent.includes("πr × r = πr²")&&box.querySelectorAll("svg path").length===n,"disque "+n+" : bilan ou parts");}
-ok(Math.abs(lgp-3*Math.PI)<0.02,"disque 32 : longueur "+lgp+" trop loin de 3π");
+ok(Math.abs(lgp-4*Math.PI)<0.03,"disque 32 : longueur "+lgp+" trop loin de 4π"); /* 03.12 : r = 4 */
 // 2 octies (03.12 soir). Balance : à chaque étape, mêmes poids des deux côtés (x = 4), contenu des plateaux, x = 4 ; d'un seul côté, elle penche
 box.innerHTML="";const BA=VISU.balance(box);
 BA.ETAPES.forEach((E,k)=>{BA.set(100*k);const G=BA.plateau("g",100*k),D=BA.plateau("d",100*k);

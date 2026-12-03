@@ -463,15 +463,15 @@ const VISU = (() => {
   };
 
   // ---------- 9. Aire du disque : 8, 16, 32 parts réarrangées en presque-rectangle πr × r ----------
-  // r = 3 (jamais les valeurs des défis) ; moitié du haut en bleu (pointe en bas), moitié du bas en doré (pointe en haut).
+  // r = 4 (03.12, enseignant : avec r = 3, « 3π » se confond avec π ; jamais les valeurs des défis : 6, 15, 9) ; moitié du haut en bleu (pointe en bas), moitié du bas en doré (pointe en haut).
   const disque = (box) => {
-    const r = 3, st = { p: calme() ? 100 : 0, n: 8 };
+    const r = 4, st = { p: calme() ? 100 : 0, n: 8 };
     box.innerHTML = `<p class="vz-sens">Découpe le disque en parts et range-les tête-bêche : un presque-rectangle de longueur πr (un demi-périmètre) et de hauteur r.</p>
       <div class="seg vz-mode" role="group" aria-label="nombre de parts">${[8, 16, 32].map((n, i) => `<button type="button" data-m="${n}" aria-pressed="${!i}">${n} parts</button>`).join("")}</div>
       <svg class="fig vz-fig" viewBox="0 0 320 226" role="img" aria-label="disque découpé en parts réarrangées en presque-rectangle"></svg>
       ${ctlHtml({ lab: "Réarrangement (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-    const u = 27, cx = 160, cy = 104;
+    const u = 20, cx = 160, cy = 104; /* 03.12 : 20 px par unité pour r = 4 (même taille à l'écran qu'avant) */
     // parts : sommet (apex) et direction de la bissectrice, au départ (disque) et à l'arrivée (bande), en unités, y vers le haut
     const parts = (n, p) => {
       const th = (2 * Math.PI) / n, c = 2 * r * Math.sin(th / 2), Lg = (n / 2) * c, t = p / 100, e = t * t * (3 - 2 * t);
@@ -496,15 +496,15 @@ const VISU = (() => {
         const yb = cy + (r / 2) * u, yt = cy - (r / 2) * u;
         const xa = cx + dx - (Lg / 2) * u, xb = cx + dx + (Lg / 2) * u;
         g += L(xa, yb + 12, xb, yb + 12, "f-blue", 1.4) + L(xa, yb + 8, xa, yb + 16, "f-blue", 1.4) + L(xb, yb + 8, xb, yb + 16, "f-blue", 1.4)
-          + T(cx, yb + 28, "≈ πr = 3π (un demi-périmètre)", "middle", 11, "f-txt f-blue")
+          + T(cx, yb + 28, "≈ πr = 4π (un demi-périmètre)", "middle", 11, "f-txt f-blue")
           + L(xa - 8, yt, xa - 8, yb, "f-blue", 1.4) + T(xa - 11, cy + 4, "r", "end", 12, "f-txt f-blue");
-      } else if (st.p <= 0) g += L(cx, cy, cx + R, cy, "f-blue", 1.6) + T(cx + R / 2, cy - 5, "r = 3", "middle", 11, "f-txt f-blue");
+      } else if (st.p <= 0) g += L(cx, cy, cx + R, cy, "f-blue", 1.6) + T(cx + R / 2, cy - 5, "r = 4", "middle", 11, "f-txt f-blue");
       svg.innerHTML = g;
       ctl.Lg = Lg; ctl.aire = n * (th / 2) * r * r; // somme des aires des secteurs = πr²
       out.innerHTML = `<div>${n} parts : la somme de leurs aires reste celle du disque</div>`
-        + (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr = 3π ≈ ${nb(3 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 3)</div>`
+        + (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr = 4π ≈ ${nb(4 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 4)</div>`
           + `<div class="small muted">plus il y a de parts, plus c'est un vrai rectangle${n < 32 ? " : essaie " + (n * 2) + " parts" : ""}</div>`
-          + `<div><b class="vz-v">Aire = πr × r = πr²</b> = 9π ≈ ${nb(9 * Math.PI)}</div>` : `<div class="small muted">${st.p > 0 ? "les parts se rangent tête-bêche…" : "le disque de rayon 3 est découpé"}</div>`);
+          + `<div><b class="vz-v">Aire = πr × r = πr²</b> = 16π ≈ ${nb(16 * Math.PI)}</div>` : `<div class="small muted">${st.p > 0 ? "les parts se rangent tête-bêche…" : "le disque de rayon 4 est découpé"}</div>`);
       if (+rg.value !== st.p) rg.value = st.p;
     };
     const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
