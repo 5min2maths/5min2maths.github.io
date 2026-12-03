@@ -328,7 +328,7 @@ const VISU = (() => {
   Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente" });
 })();
 
-// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite
+// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite, aire du disque
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
@@ -461,7 +461,59 @@ const VISU = (() => {
     draw(); anime(box, { min: -2, max: 3, dur: 7, pas: 0.1 }, () => st.x, set);
     box.__visu = ctl; return ctl;
   };
-  Object.assign(VISU, { agrand, pyrcube, pente });
-  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente" });
-  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout" });
+
+  // ---------- 9. Aire du disque : 8, 16, 32 parts réarrangées en presque-rectangle πr × r ----------
+  // r = 3 (jamais les valeurs des défis) ; moitié du haut en bleu (pointe en bas), moitié du bas en doré (pointe en haut).
+  const disque = (box) => {
+    const r = 3, st = { p: calme() ? 100 : 0, n: 8 };
+    box.innerHTML = `<p class="vz-sens">Découpe le disque en parts et range-les tête-bêche : un presque-rectangle de longueur πr (un demi-périmètre) et de hauteur r.</p>
+      <div class="seg vz-mode" role="group" aria-label="nombre de parts">${[8, 16, 32].map((n, i) => `<button type="button" data-m="${n}" aria-pressed="${!i}">${n} parts</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 226" role="img" aria-label="disque découpé en parts réarrangées en presque-rectangle"></svg>
+      ${ctlHtml({ lab: "Réarrangement (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const u = 27, cx = 160, cy = 104;
+    // parts : sommet (apex) et direction de la bissectrice, au départ (disque) et à l'arrivée (bande), en unités, y vers le haut
+    const parts = (n, p) => {
+      const th = (2 * Math.PI) / n, c = 2 * r * Math.sin(th / 2), Lg = (n / 2) * c, t = p / 100, e = t * t * (3 - 2 * t);
+      return Array.from({ length: n }, (_, i) => {
+        // moitié du haut → rangée « pointe en bas » (bissectrice π/2), de gauche (angle proche de π) à droite ; moitié du bas → « pointe
+        // en haut » (bissectrice −π/2), de gauche (angle proche de π) à droite : chaque part tourne de moins d'un quart de tour
+        const up = i < n / 2, j = up ? n / 2 - 1 - i : i - n / 2;
+        const ax1 = -Lg / 2 - c / 4 + j * c + (up ? c / 2 : c), ay1 = up ? -r / 2 : r / 2;
+        const b0 = (i + 0.5) * th; let b1 = up ? Math.PI / 2 : -Math.PI / 2;
+        while (b1 - b0 > Math.PI) b1 -= 2 * Math.PI; while (b0 - b1 > Math.PI) b1 += 2 * Math.PI;
+        return { up, th, ax: ax1 * e, ay: ay1 * e, b: b0 + (b1 - b0) * e, ax1, ay1, b1 };
+      });
+    };
+    const ctl = { st, kind: "disque", r, parts };
+    const draw = () => {
+      const n = st.n, ps = parts(n, st.p), th = (2 * Math.PI) / n, R = r * u;
+      const loc = `M0,0 L${(R * Math.cos(th / 2)).toFixed(2)},${(-R * Math.sin(th / 2)).toFixed(2)} A${R},${R} 0 0 1 ${(R * Math.cos(th / 2)).toFixed(2)},${(R * Math.sin(th / 2)).toFixed(2)} Z`;
+      let g = "";
+      for (const q of ps) g += `<path d="${loc}" class="${q.up ? "vz-a" : "vz-ab"}" stroke-width="${n > 16 ? 0.8 : 1.2}" transform="translate(${(cx + q.ax * u).toFixed(2)} ${(cy - q.ay * u).toFixed(2)}) rotate(${((-q.b * 180) / Math.PI).toFixed(3)})"/>`;
+      const c = 2 * r * Math.sin(th / 2), Lg = (n / 2) * c, hh = r * Math.cos(th / 2), dx = (-c / 4) * u; // bande décalée de c ÷ 4 (centrée)
+      if (st.p >= 100) {
+        const yb = cy + (r / 2) * u, yt = cy - (r / 2) * u;
+        const xa = cx + dx - (Lg / 2) * u, xb = cx + dx + (Lg / 2) * u;
+        g += L(xa, yb + 12, xb, yb + 12, "f-blue", 1.4) + L(xa, yb + 8, xa, yb + 16, "f-blue", 1.4) + L(xb, yb + 8, xb, yb + 16, "f-blue", 1.4)
+          + T(cx, yb + 28, "≈ πr = 3π (un demi-périmètre)", "middle", 11, "f-txt f-blue")
+          + L(xa - 8, yt, xa - 8, yb, "f-blue", 1.4) + T(xa - 11, cy + 4, "r", "end", 12, "f-txt f-blue");
+      } else if (st.p <= 0) g += L(cx, cy, cx + R, cy, "f-blue", 1.6) + T(cx + R / 2, cy - 5, "r = 3", "middle", 11, "f-txt f-blue");
+      svg.innerHTML = g;
+      ctl.Lg = Lg; ctl.aire = n * (th / 2) * r * r; // somme des aires des secteurs = πr²
+      out.innerHTML = `<div>${n} parts : la somme de leurs aires reste celle du disque</div>`
+        + (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr = 3π ≈ ${nb(3 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 3)</div>`
+          + `<div class="small muted">plus il y a de parts, plus c'est un vrai rectangle${n < 32 ? " : essaie " + (n * 2) + " parts" : ""}</div>`
+          + `<div><b class="vz-v">Aire = πr × r = πr²</b> = 9π ≈ ${nb(9 * Math.PI)}</div>` : `<div class="small muted">${st.p > 0 ? "les parts se rangent tête-bêche…" : "le disque de rayon 3 est découpé"}</div>`);
+      if (+rg.value !== st.p) rg.value = st.p;
+    };
+    const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
+    box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.n = +bt.dataset.m; set(calme() ? 100 : 0); }));
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
+    box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { agrand, pyrcube, pente, disque });
+  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente", disque: "disque" });
+  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle" });
 })();
