@@ -167,3 +167,19 @@ surréservation). Aucun défi en dessous du niveau 3.
 3. Limites restantes : probaxiomes N2 (sondage, une carte de jass), vect3d N3, croissance N3 (intérêts composés) — remonter aussi ?
 4. **Loi normale sans table** : les épreuves genevoises utilisent la table numérique ; la notion se limite à la règle 68-95-99,7.
 5. derivcomp : ajouter des formes d'épreuve (sin²(7x), quotient à dénominateur au carré à simplifier) ?
+
+## 6. 3e « prête pour le test » (03.12.2026, /contenu ; rapport `archive/contenu_3c_03-12.md`)
+
+Chapitres 2 à 6 de 3e (28 notions) au standard : morceau « 14o » de `src/riche_col34.js` (3e Collège seule), VARX
+`f.co = [14]`, `f.only`, `PRET14` ; niveaux = difficulté (1 = automatismes de 3e, 2–3 = épreuves semestrielles 3MA1 / 3MA2,
+4 = défis existants) ; ≥ 3 techniques et ≥ 4 formes par niveau (contrôle `chapPret14`, `tests/ref_matu.js`) ; TECH et COMPS de 3e.
+Niveau MA1 / MA2 : formes de `HORS_MA1` (asymptote oblique) jamais tirées en MA1 (≥ 3 formes par niveau en MA1).
+Formes nouvelles (33) tirées des étalons : E-3.2-1 (Horner, cubique / trinôme), E-3.2-2 (conjuguée (c − √(c² − kx²))/x²),
+S3A Ex. 1d (tan(ax)/(bx), sin(ax)/(bx), sin(ax)/(x² + bx)), E-3.2-5 adapté MA1 (√(x² + ax) − √(x² + bx)), S3A Ex. 2
+(construire une fonction depuis ses asymptotes), E-3.2-3 (trou, asymptote horizontale de trinômes, position), E-3.2-4
+(prolongement par continuité), S3A Ex. 5 (continue ou non, trois morceaux), E-3.3-1 (quotient en h), E-3.3-2 (sin²(ax),
+(x² + p)(qx² + r)ⁿ, quotient au carré simplifié, ∛(x²) + c/x), S3A Ex. 8 / S3B Ex. 7 (vrai ou faux justifié, tangentes
+horizontales), E-3.5-1 et E-3.5-2 (machines), E-3.5-3 (au moins une somme donnée en n lancers), anagrammes à lettres
+répétées, factorielles, incompatibles, arbre à deux branches, point de partage, alignement avec paramètre, position de deux droites.
+Le reste = formes du 24–25.11 réparties par difficulté (une forme peut servir à deux niveaux voisins).
+Non traité : chapitre 1 « Prérequis » (notions de 2e reprises : polyfact, expo et log n'ont qu'une forme par niveau en 3e).

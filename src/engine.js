@@ -1006,11 +1006,13 @@ const Engine = {
     const P12 = state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 12 && typeof PRET12 !== "undefined" && PRET12.includes(id);
     /* 03.12 (/contenu, 2e Collège « prête pour le test » : morceau « 13o » de src/riche_2c.js, VARX f.co = [13], f.only) : même règle en 2e. */
     const P13 = state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 13 && typeof PRET13 !== "undefined" && PRET13.includes(id);
-    if (level === 2 && UP2[id] && !P12 && !P13 && state && state.profile && state.profile.grade >= UP2[id]) level = 3;
+    /* 03.12 (/contenu, 3e Collège « prête pour le test » : morceau « 14o » de src/riche_col34.js, VARX f.co = [14], f.only) : même règle en 3e. */
+    const P14 = state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 14 && typeof PRET14 !== "undefined" && PRET14.includes(id);
+    if (level === 2 && UP2[id] && !P12 && !P13 && !P14 && state && state.profile && state.profile.grade >= UP2[id]) level = 3;
     /* 24.11 (audit de niveau 1re Collège, tools/niveau_1c.md ; alerte de l'enseignant : « on demande à un élève de 1re ce qu'on
        demanderait à un élève de 9e ») : notions du CO reprises au Collège (1re–4e, filière gymnasiale). Leur niveau 1 est un
        automatisme de 9e–10e : au Collège, le niveau 1 tire le niveau 2 et le niveau 2 le niveau 3 ; UPC_MIN impose un niveau minimal. */
-    if (level < 3 && !P12 && !P13 && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade >= 12) {
+    if (level < 3 && !P12 && !P13 && !P14 && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade >= 12) {
       if (UPC_MIN[id]) level = Math.max(level, UPC_MIN[id]); else if (UPC.includes(id)) level += 1;
     }
     /* 25.11 (couverture France, tools/france_couverture.md) : même règle pour un profil français (le niveau 1 = automatismes
@@ -1068,6 +1070,8 @@ const Engine = {
   // Question reproductible : même notion, niveau et graine → même question.
   build(id, level, seed, prof) {
     seed = seed || Math.floor(Math.random() * 46655) + 1;
+    /* 03.12 (/contenu, 3e Collège) : profil du tirage en cours, lu par les formes réservées au niveau MA1 / MA2 (morceau 14o de src/riche_col34.js) */
+    Engine.curProf = prof || (typeof state !== "undefined" && state && state.profile) || null;
     R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0));
     const code = id + "-" + level + "-" + seed.toString(36);
     // Écritures maladroites des générateurs (audit 13.11) : « 1x » → « x », « + -2 » → « - 2 », « - -3 » → « + 3 ».
