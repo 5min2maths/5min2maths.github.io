@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -55,6 +55,26 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## /contenu 03.12 soir (suite) — restes de la 6e + 5e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr5_03-12.md`)
+- **Restes de la 6e (FAIT)** : automat sans hausse / baisse ni a² − b² ; symax, mediatrice, echelle6, proba6, motifs (sans
+  formule en n en 6e), automat au standard (TECH de 6e, ≥ 3 techniques, ≥ 4 formes) ; REF_FR 6e.NC.02, NC.17, NC.39, PF.04
+  rattachés (`tools/ref_fr.py`, SAISIR) ; Genève / Lausanne / Berne écartés en France (HORS_FR utemps et probeq, fr_couv.js).
+- **5e française** : morceau « fr5 » de `fr_act.js`, clé **FR5** = collège français + fr6 + fr5 (la 5e reprend les formes de
+  6e : niveau 1 de 5e = niveau 2 de 6e…, plus des formes de 5e) ; `PRETFR5` = les **63 notions** du catalogue courant de 5e,
+  chacune ≥ 3 techniques et ≥ 4 formes par niveau ; hors programme écarté (produit de relatifs, double distributivité,
+  ax + b = cx + d, x², moyenne pondérée, deux épreuves, angles inscrits, m/s ↔ km/h) ; Jour J de 5e : 117 attendus
+  saisissables, 117 avec une question (`JJ_REF_FR = [6, 7]`). Étalons `tools/niveau_fr5.md` ; contrôle permanent de 5e dans
+  `tests/separation.js` ; planche `5min2maths-presentation/controle/fr5/index.html` (189 captures). Libellés de 5e :
+  symetries « Symétrie axiale et demi-tour », angles « Angles et parallélisme ».
+- **Tests** : separation, france, ref_fr, corrige_valeur#jeu=fr, questions#section=qcm, test_nom, `tools/poids.py ordre` (39) : verts ;
+  poids : vert sauf « nouveau » (voir ligne suivante).
+- **Poids** : 5e FR 1653,8 Ko (plafond fr7 1656, nouveau) ; 6e FR 1621,1 (plafond 1620 → 1623) ; 4e FR et 11e inchangées.
+  **Nouvel élève 700,56 Ko > 700** : déjà 700,54 sur master 40be465 (avant ce lot) → /entretien (plafond ou allègement).
+- **À DÉCIDER** : (1) niveau 1 de 5e = niveau 2 de 6e pour les notions reprises ; (2) « simplifiée au maximum » gardé en 5e ;
+  (3) parenthèses en 5e = sommes de relatifs seulement ; (4) vitesse sans m/s ↔ km/h en 5e.
+- **RESTE** : défis de niveau 4 de 5e (et de 6e) non revus ; leçons des notions de 5e écrites à la suisse (angles : leçon
+  sur les angles inscrits, hors programme ; « · » ; vitesse en m/s) ; 4e puis 3e françaises.
+
 ## /contenu 03.12 soir — 6e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr6_03-12.md`)
 - **27 notions de 6e** (Nombres et calculs, Grandeurs et mesures, Espace et géométrie, Organisation et gestion de données)
   au standard : morceau « fr6 » de `fr_act.js` (VARX `f.fr = [6]`, `f.only`, `q.fr = [6]`), clé de chargement **FR6**
@@ -74,9 +94,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - Planche : `5min2maths-presentation/controle/fr6/index.html` (81 captures, une par notion × niveau).
 - **À DÉCIDER** : (1) « irréductible » → « simplifiée au maximum » en 6e ; (2) division par un décimal retirée en 6e ;
   (3) Jour J = intitulés officiels (longs) des attendus ; (4) aire du disque retirée en 6e.
-- **RESTE** : automat (niveau 3 : hausse / baisse, a² − b², hors 6e), symax, mediatrice, echelle6, proba6, motifs (TECH de
-  6e) ; liens REF_FR 6e.NC.02, NC.17, NC.39, PF.04 (`tools/ref_fr.py`) ; « Genève » dans utemps des autres classes FR
-  (filtre de `horsCO`) ; défis de niveau 4 de 6e non revus ; puis 5e française.
+- **RESTE** : défis de niveau 4 de 6e non revus (le reste : FAIT le 03.12 soir, section ci-dessus).
 
 ## /contenu 03.12 (4e) — 4e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_4c_03-12.md`)
 - **Ch. 1 à 7 (28 notions, dont 10 MA2 entières)** : morceau « 15o » de `riche_col34.js` (4e seule, `build.py`), VARX `f.co = [15]`,

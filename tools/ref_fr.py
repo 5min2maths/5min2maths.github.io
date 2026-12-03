@@ -39,6 +39,14 @@ LYCEE = {"AU": "Automatismes", "NC": "Nombres et calculs", "AL": "Algèbre", "GE
 ORDRE_LY = ["Automatismes", "Nombres et calculs", "Algèbre", "Algèbre et géométrie", "Géométrie", "Fonctions", "Analyse", "Probabilités et statistiques", "Algorithmique et programmation"]
 
 
+# 03.12 soir (/contenu, 6e française) : items marqués « saisie: false » dans le JSON mais bel et bien entraînés par des
+# questions de l'app (formes de 6e du morceau « fr6 », src/fr_act.js) : rattachés à leurs notions (champ « notions » du JSON).
+# 6e.NC.02 unités de numération (decread : nombre de centièmes, de dizaines…), 6e.NC.17 sens du produit de deux décimaux
+# (decmul : 0,4 × 0,3 = 0,1 × 0,1 × 12, aire d'un rectangle), 6e.NC.39 sens d'un pourcentage (pct : a % = a/100, 25 % = ¼),
+# 6e.PF.04 tableau de proportionnalité (proptab : compléter, reconnaître ; prop).
+SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04"}
+
+
 def known_ids():
     """Identifiants des notions de l'app (toutes les sources, notions françaises comprises)."""
     s = "\n".join(f.read_text(encoding="utf-8") for f in sorted((ROOT / "src").glob("*.js")) if not f.name.startswith(("ordre", "ref_")))
@@ -75,7 +83,7 @@ def items():
                 else:
                     dom = LYCEE.get(t["domaine"]) or ("Fonctions" if g == 10 else "Analyse")
                     sub = t["theme"] if t["theme"] != dom else ""
-                ns = a.get("saisie") is False or code in NS
+                ns = (a.get("saisie") is False and code not in SAISIR) or code in NS
                 want = [] if ns else list(dict.fromkeys(MAP.get(code, a.get("notions") or [])))
                 out.append({"code": code, "show": code.replace("-2019", ""), "grade": g, "classe": lab, "domaine": dom, "theme": sub,
                             "texte": a["texte"], "type": a.get("type", "attendu"), "ns": ns,

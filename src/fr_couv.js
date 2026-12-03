@@ -45,6 +45,8 @@ const HORS_FR = {
   cart: [["angle-droit", 11]],
   /* 26.11 soir (agent defisch3) : notes sur 6 (barème suisse) écartées en France ; la France a la forme « notes20 » (q.fr) */
   stats: [["notes6", 99]],
+  /* 03.12 soir (/contenu) : lieux suisses dans l'énoncé (« trajet Genève–Berne » de utemps, cycliste partie de Genève) : écartés en France */
+  utemps: [[/Genève|Lausanne|\bBerne\b/, 99]], probeq: [[/Genève|Lausanne|\bBerne\b/, 99]],
   /* 26.11 (revue p6, n° 6) : défi pct à pourcentages successifs (coefficient multiplicateur, 3e.NC) : pas avant la 3e */
   pct: [["succ-*", 9]],
   /* 1re 2026 : « le calcul effectif de la forme canonique dans le cas général n'est pas un attendu » (complétion du carré, a = 1) */
@@ -141,6 +143,9 @@ const UPFR = {
   const N = (id) => NOTIONS.find((x) => x.id === id);
   { const q = N("quartiles"); if (q) q.labelFR = [10, "Étendue, médiane"]; }
   { const q = N("droitesinter"); if (q) q.labelFR = [11, "Intersection de droites"]; }
+  /* 03.12 soir (/contenu, 5e française) : libellés de 5e (translations : 4e ; angles inscrits : hors programme du collège) */
+  { const q = N("symetries"); if (q && !q.labelFR) q.labelFR = [8, "Symétrie axiale et demi-tour"]; }
+  { const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
   /* 26.11 (audit lycée) : vocabulaire français dans les libellés (13 = toutes les classes françaises) : racines, antécédents,
      fonction affine ; « zéro » et « préimage » sont des usages suisses. */
   for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],

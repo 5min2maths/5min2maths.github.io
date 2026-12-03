@@ -97,6 +97,32 @@
     }
   } catch (e) { f6.push("EXC " + e.message); }
   if (f6.length) errs.push("ÉCHEC 6e française : " + [...new Set(f6)].slice(0, 12).join(" ; "));
+  /* 03.12 soir (/contenu, 5e française « prête pour le test », morceau fr5 de src/fr_act.js) : même contrôle en 5e (q.fr = [7]) ;
+     en 5e, aucun produit, quotient ou carré d'un nombre négatif (4e) dans l'énoncé ou le corrigé, sauf repérage et sommes. */
+  const f5 = [];
+  try {
+    if (typeof PRETFR5 === "undefined" || PRETFR5.length < 50) f5.push("PRETFR5 absent ou incomplet");
+    else {
+      const st5 = Engine.newState({ system: "FR", grade: 7, track: "college", minutes: 5 }); Engine.autoInit(st5); const sv = state; state = st5;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      const NEGX = /\(-\d[\d{},]*\)\s*(?:\\times|\\cdot|\\div|\^)|(?:\\times|\\cdot|\\div)\s*\(?-\s?\d|-\d+\^|\\frac\{-|-\\frac/, LOOSE = ["repere", "relrep", "reladd", "symetries"];
+      for (const id of PRETFR5) { const T = TECH[id]; if (!T || T.length < 3) { f5.push(id + " : TECH de 5e absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st5, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f5.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(7))) f5.push(id + "@" + d + " forme hors du morceau fr5 " + q.ctx);
+            if (!LOOSE.includes(id) && NEGX.test(String(q.q) + " " + String(q.sol || ""))) f5.push(id + "@" + d + " calcul de 4e avec un négatif " + q.ctx);
+            if (/irréductible/.test(q.q)) f5.push(id + "@" + d + " « irréductible » en 5e"); }
+          if (fm.size < 4 || tk.size < 3) f5.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const ids = Engine.catalog(st5.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const id of ids) if (!PRETFR5.includes(id)) f5.push(id + " : notion de 5e hors du morceau fr5");
+      for (const r of Referentiel.list(st5.profile, 7)) { if (!Referentiel.plan(st5.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f5.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f5.push("Jour J : pas de question " + r.code); }
+      state = sv;
+      for (const P of [{ system: "CH", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 6, track: "college" }, { system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 10, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        for (const id of PRETFR5) for (const d of [1, 2, 3]) for (let sd = 1; sd <= 4; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(7)) f5.push("forme de 5e servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+    }
+  } catch (e) { f5.push("EXC " + e.message); }
+  if (f5.length) errs.push("ÉCHEC 5e française : " + [...new Set(f5)].slice(0, 12).join(" ; "));
   const out = (keys.length || errs.length ? "ÉCHEC " + keys.length + " marqueurs de l'autre système\n" : "ok séparation France / romand\n") + errs.join("\n") + "\n" +
     Object.entries(byScr).map(([k, v]) => k + " : " + [...v].join(", ")).join("\n") + (detail ? "\n\n" + keys.map((k) => k + " → « " + found[k] + " »").join("\n") : "");
   document.getElementById("out").textContent = out;
