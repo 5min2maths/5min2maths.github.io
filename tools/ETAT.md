@@ -269,7 +269,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - RÉFÉRENTIEL FRANÇAIS (enseignant, 03.12 : « Nombres et opérations etc. est romand ») : en France, uniquement le référentiel et
   les domaines des programmes français (REF_FR, tools/ref_fr.py), DÉJÀ JUSTE pour 2026-2027 : 6e cycle 3 2025, 5e cycle 4 2026,
   4e et 3e attendus 2019 (encore en vigueur cette année : le programme 2026 entre en 5e en 2026, en 4e en 2027, en 3e en 2028),
-  lycée 2026. À la rentrée 2027 : basculer la 4e (clé « 4e-2019 » → programme 2026) ; 2028 : la 3e.
+  lycée 2026. À la rentrée 2027 : basculer la 4e (clé « 4e-2019 » → programme 2026) ; 2028 : la 3e. Vérifié sur le web le 03.12
+  (Éduscol, education.gouv.fr). ERREUR À CORRIGER : la Tle suit le programme 2026 dans REF_FR, alors que le nouveau programme de
+  Terminale n'entre en vigueur qu'en 2027-2028 → Tle 2026-2027 = programme 2019 (lycee_2019_Tle_specialite.pdf) ; 2nde et 1re 2026 : OK.
   Contrôle permanent : tests/separation.js (domaines du PER jamais en profil FR).
 
 ## PUBLIÉ le 03.12 à 10 h (bb958cc), suite complète 117 pages verte du premier coup
