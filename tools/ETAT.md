@@ -55,6 +55,29 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## /contenu 03.12 soir — 6e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr6_03-12.md`)
+- **27 notions de 6e** (Nombres et calculs, Grandeurs et mesures, Espace et géométrie, Organisation et gestion de données)
+  au standard : morceau « fr6 » de `fr_act.js` (VARX `f.fr = [6]`, `f.only`, `q.fr = [6]`), clé de chargement **FR6**
+  (6e seule, `build.py`), `PRETFR6` (sans UPFR), TECH / COMPS de 6e ; ≥ 3 techniques et ≥ 4 formes par niveau ; ≈ 150
+  formes nouvelles d'après les « Exemples de réussite » de 6e (étalons `tools/niveau_fr6.md`). Retirés en 6e (hors
+  programme) : résultats négatifs, division par un décimal, évolutions en %, produit de fractions, aire du triangle et du
+  disque, conversions d'aire hors m² / dm² / cm², angles des polygones, angle extérieur, trajet Genève–Berne ;
+  « irréductible » → « simplifiée au maximum ».
+- **Jour J de 6e** : une ligne par attendu de fin de 6e (REF_FR, `jjRefRows`, `JJ_REF_FR = [6]`) ; 77 attendus saisissables,
+  77 avec une question.
+- **Tests** : `tests/separation.js` enrichi (formes de 6e jamais servies hors de la 6e française ; en 6e ≥ 3 techniques,
+  ≥ 4 formes, aucun résultat négatif ni « irréductible », Jour J complet) ; france, separation, questions#section=qcm,
+  corrige_valeur#jeu=fr et #jeu=ch, ref_fr, ref_co, ref_matu, poids : verts (10 pages, aucun échec) ; poids : 6e FR 1617 Ko (clé FR6,
+  plafond 1620 nouveau), 4e FR 1583 inchangée, 10e 1307 et Tle FR 1989 (+1, code commun) ; `tools/poids.py ordre` :
+  vert (39 contrôles, empreintes identiques aux sources ; 6e FR comprise) (les entrées de 6e portent `f.co = []` pour rester hors des réserves old() des autres classes) ;
+  `tools/test_nom.py` vert.
+- Planche : `5min2maths-presentation/controle/fr6/index.html` (81 captures, une par notion × niveau).
+- **À DÉCIDER** : (1) « irréductible » → « simplifiée au maximum » en 6e ; (2) division par un décimal retirée en 6e ;
+  (3) Jour J = intitulés officiels (longs) des attendus ; (4) aire du disque retirée en 6e.
+- **RESTE** : automat (niveau 3 : hausse / baisse, a² − b², hors 6e), symax, mediatrice, echelle6, proba6, motifs (TECH de
+  6e) ; liens REF_FR 6e.NC.02, NC.17, NC.39, PF.04 (`tools/ref_fr.py`) ; « Genève » dans utemps des autres classes FR
+  (filtre de `horsCO`) ; défis de niveau 4 de 6e non revus ; puis 5e française.
+
 ## /contenu 03.12 (4e) — 4e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_4c_03-12.md`)
 - **Ch. 1 à 7 (28 notions, dont 10 MA2 entières)** : morceau « 15o » de `riche_col34.js` (4e seule, `build.py`), VARX `f.co = [15]`,
   `f.only`, `PRET15` (`engine.js`), TECH / COMPS de 4e ; ≥ 3 techniques et ≥ 4 formes par niveau ; 25 formes nouvelles sur les

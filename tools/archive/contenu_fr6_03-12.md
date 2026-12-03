@@ -8,9 +8,13 @@ progression du cycle 4 (2019, pour ce qui est réservé à la 5e). Étalons : `t
 
 ## Mécanisme (le même que le Collège, adapté à la France)
 
-- Morceau **« fr6 »** à la fin de `src/fr_act.js` (`build.py` : SEULS + `CLASSES["FRc"]` seulement). Une entrée VARX par
-  notion et par niveau, marquée **`f.fr = [6]`, `f.only`** ; `Engine.build` accepte désormais `f.fr` comme `f.co` (classes
-  françaises). Chaque question porte `q.fr = [6]` : `horsCO` la refuse à tout autre profil (contrôlé).
+- Morceau **« fr6 »** à la fin de `src/fr_act.js`, chargé par la 6e française seule : nouvelle clé de chargement **FR6**
+  (`build.py` : `CLASSES["FR6"]` = collège français + fr6, mêmes morceaux retirés que FRc ; chargeur : 6e → FR6 ;
+  `tools/poids.py` et `tests/poids.html` suivent). Les 5e, 4e et 3e françaises ne le chargent pas (4e FR 1583 Ko inchangée).
+- Une entrée VARX par notion et par niveau, marquée **`f.fr = [6]`, `f.co = []`, `f.only`** ; `Engine.build` accepte `f.fr`
+  comme `f.co` (classes françaises). `f.co = []` : les réserves `old()` des classes « prêtes » (9e, 10e, Collège) écartent
+  toute fonction marquée `f.co` ; sans cela elles tiraient les entrées de 6e et les tirages suisses changeaient (vu par
+  `tools/poids.py ordre`, corrigé). Chaque question porte `q.fr = [6]` : `horsCO` la refuse à tout autre profil.
 - **`PRETFR6`** (`src/engine.js`) : les notions prêtes de 6e ne passent plus par `UPFR` (niveaux propres).
 - **TECH et COMPS de 6e** par accesseurs (profil FR 6e seulement ; les autres classes lisent la valeur précédente).
 - Filtres de 6e dans le morceau : jamais de résultat négatif ; « fraction irréductible » (notion de 4e–3e) devient
@@ -41,7 +45,9 @@ vues de cubes, enquête, tableau à construire, inventer un problème, pensée i
 6e.PF.04 (tableau de proportionnalité → proptab), à ajouter dans `tools/ref_fr.py` (liens), puis régénérer REF_FR.
 
 ## Tests
-Voir ETAT (section du 03.12 soir). Contrôle permanent ajouté à `tests/separation.js` : formes de 6e jamais servies ailleurs
+france, separation, questions#section=qcm, corrige_valeur#jeu=fr et #jeu=ch, ref_fr, ref_co, ref_matu, poids : verts ;
+`tools/poids.py ordre` vert ; `tools/test_nom.py` vert. Sonde non commitée `tests/_fr6.html` (80 tirages par notion × niveau :
+techniques, formes, erreurs, résultats négatifs, NaN / undefined, fuite vers CO 9e / 11e, Collège 1re, FR 5e : 0). Contrôle permanent ajouté à `tests/separation.js` : formes de 6e jamais servies ailleurs
 (CO 9e, 11e, Collège 1re, MP 1re, FR 5e, FR 2nde) ; en 6e : ≥ 3 techniques et ≥ 4 formes par niveau, aucune forme hors du
 morceau, aucun résultat négatif, pas d'« irréductible » ; Jour J complet.
 
