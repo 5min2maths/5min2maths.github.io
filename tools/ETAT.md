@@ -262,6 +262,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## À VÉRIFIER le 04.12 matin
+- Captures des 6 visualisations (liens #v-…) : sous le logo, le slogan « Deviens (carrément) une pépite en maths ! » s'affiche en
+  rouge, police à chasse fixe (texte de l'écran d'ouverture resté visible ? ou police non chargée en headless ?) : vérifier sur
+  le site publié et sur un lien #v- ; corriger si c'est réel.
+- Fusionner agent/contenu (France : restes de 6e, 5e) ; suite complète ; publication du soir.
+
 ## AXES ET IDÉES (03.12, enseignant)
 - **Visualisations = GROS AXE DE DÉVELOPPEMENT** : une par chapitre clé (classe pilote et Collège d'abord), planche avant publication.
 - **Lien de classe** : ABANDONNÉ POUR LE MOMENT (enseignant, 03.12 soir : « inutile pour le moment ») ; idée gardée : …/#classe=<classe>-<chapitre>&test=<date> règle « En ce moment en classe » et le Jour J
