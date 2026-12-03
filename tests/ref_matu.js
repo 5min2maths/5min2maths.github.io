@@ -166,6 +166,34 @@
       ok(!leak.length, nom + " : formes de 3e servies en 2e ou en 4e Collège (" + leak.join(", ") + ")");
       out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
     };
+    const chapPret15 = (nom, chap, ids, codes) => {
+      state = Engine.newState(P(15, "R")); Engine.autoInit(state); state.placed = true;
+      const ch = Engine.catalog(state.profile).filter((c) => c.theme === "MATU." + chap).map((c) => c.id);
+      ok(ids.every((id) => ch.includes(id)), nom + " 4e : notions du chapitre (" + ch.join(" ") + ")");
+      for (const code of codes || []) { const r = Referentiel.find(state.profile, code); ok(!!r && Referentiel.plan(state.profile, r).some(([id]) => ch.includes(id)), nom + " 4e : " + code + " sans notion au chapitre"); }
+      const used = {}, miss = [];
+      for (const id of ids) { const T = TECH[id]; used[id] = new Set(); if (!T) { ok(false, id + " : pas de TECH en 4e"); continue; }
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set(); let notco = 0;
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET15.includes(id) && !(qq.co && qq.co.includes(15))) notco++; }
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(!notco, id + " " + d + " : " + notco + " questions sans co [14] (forme d'une autre classe)");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
+        for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
+      ok(!miss.length, nom + " 4e : techniques sans question au test complet : " + miss.join(", "));
+      /* MA1 : jamais de forme réservée au MA2 ; au moins 3 formes par niveau */
+      state = Engine.newState(P(15, "N")); Engine.autoInit(state); state.placed = true;
+      const cat1 = new Set(Engine.catalog(state.profile).map((c) => c.id));
+      for (const id of ids) { if (!cat1.has(id)) continue; for (const d of [1, 2, 3]) { const forms = new Set(); let hors = 0;
+        for (let s = 1; s <= 120; s++) { const qq = Engine.make(state, id, d, s); forms.add(qq.ctx); if (typeof HORS_MA1 !== "undefined" && HORS_MA1[id] && HORS_MA1[id].some((r) => r.test(String(qq.ctx || "") + " " + String(qq.q || "")))) hors++; }
+        ok(!hors, id + " " + d + " MA1 : " + hors + " formes réservées au MA2"); ok(forms.size >= 3, id + " " + d + " MA1 : " + forms.size + " formes seulement"); } }
+      const leak = [];
+      for (const [G, pr] of [[14, P(14, "R")], ["MP 4e", P(15, null, { track: "mp" })], ["FR Tle", { system: "FR", grade: 12, track: "college", minutes: 5 }]]) { state = Engine.newState(pr); Engine.autoInit(state); state.placed = true;
+        for (const id of ids) if ([1, 2, 3].some((d) => { for (let s = 1; s <= 40; s++) { let qq; try { qq = Engine.make(state, id, d, s); } catch (e) { return false; } if (qq.co && qq.co.includes(15)) return true; } return false; })) leak.push(G + ":" + id); }
+      ok(!leak.length, nom + " : formes de 4e Collège servies en 3e, en MP 4e ou en France (" + leak.join(", ") + ")");
+      out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
+    };
     chapPret12("1. Nombres", "M1C01", ["rel", "arith", "fracper", "puiss", "sci", "racprop", "fracops", "ratden"]);
     chapPret12("2. Ensembles", "M1C02", ["ensembles"]);
     chapPret12("3. Argumenter", "M1C03", ["tradalg", "contrex", "demoalg", "implication"]);
@@ -205,6 +233,18 @@
     chapPret14("3e ch. 5 Combinatoire et probabilités", "M3C05", ["combi", "probaxiomes", "probarbre"], ["3.PS.01a", "3.PS.01b", "3.PS.01c", "3.PS.01d", "3.PS.01e", "3.PS.02a", "3.PS.02b", "3.PS.02c", "3.PS.02d"]);
     chapPret14("3e ch. 6 Géométrie vectorielle", "M3C06", ["vect3d", "colin", "droite3d", "plans", "posrel", "pscal3d", "distances", "sphere", "pvect"],
       ["3.GV.01a", "3.GV.01b", "3.GV.01c", "3.GV.01d", "3.GV.02a", "3.GV.02b", "3.GV.03a", "3.GV.03c", "3.GV.03d", "3.GV.03e", "3.GV.04a", "3.GV.04b", "3.GV.04c", "3.GV.04d", "3.GV.04e", "3.GV.05a", "3.GV.05b", "3.GV.05c", "3.GV.05d", "3.GV.06a", "3.GV.06b", "3.GV.06c", "3.GV.06d"]);
+    /* 03.12 : 4e Collège (MA2 pour les notions renforcées ; contrôle MA1 dans chapPret15) */
+    chapPret15("4e ch. 1 Intégration", "M4C01", ["primitives", "integrale", "aireint", "volrev", "intparties", "intsubst"],
+      ["4.AN.01a", "4.AN.01b", "4.AN.01c", "4.AN.02a", "4.AN.02b", "4.AN.02c", "4.AN.03a", "4.AN.04a", "4.AN.04b", "4.AN.05a", "4.AN.05b", "4.AN.05c"]);
+    chapPret15("4e ch. 2 Logarithme et exponentielle", "M4C02", ["lnexp", "croissance", "etudelnexp", "eqdiff"],
+      ["4.AN.06a", "4.AN.06b", "4.AN.06c", "4.AN.06d", "4.AN.07a", "4.AN.07b", "4.AN.07c", "4.AN.08a", "4.AN.08b", "4.AN.08c", "4.AN.09a", "4.AN.09b"]);
+    chapPret15("4e ch. 3 Algèbre linéaire", "M4C03", ["matrices", "translin", "appllin", "syslin", "bases"],
+      ["4.GV.01a", "4.GV.01b", "4.GV.01c", "4.GV.01d", "4.GV.02a", "4.GV.02b", "4.GV.02c", "4.GV.02d", "4.GV.02e", "4.GV.03a", "4.GV.03b", "4.GV.03c", "4.GV.03d"]);
+    chapPret15("4e ch. 4 Probabilités et statistique", "M4C04", ["condbayes", "varalea", "binomiale", "normale", "statdesc", "bayes", "densite", "approxnorm"],
+      ["4.PS.01a", "4.PS.01b", "4.PS.01c", "4.PS.01d", "4.PS.02a", "4.PS.02b", "4.PS.02c", "4.PS.02d", "4.PS.03a", "4.PS.03b", "4.PS.03c", "4.PS.03d", "4.PS.03e", "4.PS.04a", "4.PS.04b", "4.PS.04c", "4.PS.04d"]);
+    chapPret15("4e ch. 5 Nombres complexes", "M4C05", ["cplxalg", "cplxtrig", "cplxeq"], ["4.NC.01a", "4.NC.01b", "4.NC.01c", "4.NC.02a", "4.NC.02b", "4.NC.02c", "4.NC.02d", "4.NC.03a", "4.NC.03b", "4.NC.03c", "4.NC.04a", "4.NC.04b"]);
+    chapPret15("4e ch. 6 Suites et séries", "M4C06", ["suitegeom", "serie"], ["4.AN.10a", "4.AN.10b", "4.AN.10c", "4.AN.10d", "4.AN.11a", "4.AN.11b", "4.AN.11c"]);
+    chapPret15("4e ch. 7 Géométrie dans l'espace", "M4C07", ["geoesp"], ["4.GV.04a", "4.GV.04b", "4.GV.04c", "4.GV.04d"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();
