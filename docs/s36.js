@@ -30,7 +30,7 @@ return o || "0"; };
 const pmul2 = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => (r[i + j] += x * y))); return r; };
 const prod = (...ps) => ps.reduce((a, b) => pmul2(a, b), [1]);
 const pv = (cs, x) => cs.reduce((a, c) => a * x + c, 0);
-const fac = (r) => "(" + P2([1, -r]) + ")";
+const fac = (r) => (r ? "(" + P2([1, -r]) + ")" : "x");
 const pt = (n, x, y) => n + "(" + fT(x) + " \\,;\\, " + fT(y) + ")";
 const vcT = (x, y) => "\\begin{pmatrix} " + fT(x) + " \\\\ " + fT(y) + " \\end{pmatrix}";
 const keepT = (spec, traps) => { const seen = new Set(); return (traps || []).filter((tr) => {
@@ -400,7 +400,7 @@ return QX("Effectue la division euclidienne de " + M("A(x) = " + P2(A)) + " par 
 traps: [TX(tp(Q), "C'est le quotient ; on demande le reste."), TX(tp(Rm.map((c) => -c)), "Le reste est A − B·Q : vérifie les signes des soustractions."), TX(tp([Rm[1]]), "Le reste a un degré strictement inférieur à celui du diviseur (ici : degré 1 au plus).")] }); },
 () => { const r1 = nz(-3, 3); let r2 = nz(-3, 3), s = nz(-4, 4); if (r1 === r2 || s === r1 || s === r2) return null; const c0 = -r1 * r2 * s, a = -(r1 + r2 + s), b = r1 * r2 + r1 * s + r2 * s, B = prod([1, -r1], [1, -r2]);
 return QP("Détermine " + M("a") + " et " + M("b") + " pour que " + M("P(x) = x^3 + ax^2 + bx" + sg(c0)) + " soit divisible par " + M(P2(B)) + ". Réponds « a ; b ».", [a, b],
-M(P2(B) + " = " + fac(r1) + fac(r2)) + " : " + M(r1) + " et " + M(r2) + " sont racines de " + M("P") + ". Le produit des trois racines vaut " + M(fT(-c0)) + ", donc la troisième est " + M(s) + " et " + M("P(x) = " + fac(r1) + fac(r2) + fac(s) + " = " + P2([1, a, b, c0])) + ".",
+M(P2(B) + " = " + fac(r1) + fac(r2)) + " : " + M(r1) + " et " + M(r2) + " sont racines de " + M("P") + ". Le produit des trois racines vaut " + M(fT(-c0)) + ", donc la troisième est " + M(s) + " et " + M("P(x) = " + fac(r1) + fac(r2) + fac(s) + " = " + P2([1, a, b, c0])) + " : " + M("a = " + a) + ", " + M("b = " + b) + ".",
 { ctx: "divisible-deg2", guide: [GSet("Racines de " + M(P2(B)) + " ?", [r1, r2], [r1, r2].sort((u, v) => u - v).join(" ; ") + "."), GN("On écrit " + M("P(x) = " + fac(r1) + fac(r2) + "(x - s)") + ". Le terme constant donne " + M("s") + " = ?", s, M(fT(r1 * r2) + " \\cdot (-s) = " + c0) + ", " + M("s = " + s) + "."), GP(M("a ; b") + " ?", [a, b], M("a = " + a) + ", " + M("b = " + b) + ".")],
 traps: [TP([b, a], "L'ordre est « a ; b » : a est le coefficient de x²."), TP([-a, -b], "Développe (x − r₁)(x − r₂)(x − s) en gardant les signes.")] }); },
 ];

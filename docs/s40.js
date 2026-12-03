@@ -26,7 +26,7 @@ const dS = (v) => String(r6(v)).replace(".", ",");
 
 const QC = (q, opts, sol, o) => {
 const good = o.good || 0, ord = o.fixed ? opts.map((_, i) => i) : shuf(opts.map((_, i) => i)), k = ord.indexOf(good) + 1;
-const list = ord.map((i, j) => "<br><b>" + (j + 1) + "</b> — " + opts[i][0]).join("");
+const list = ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("");
 const traps = ord.map((i, j) => (i !== good ? TR(j + 1, opts[i][1]) : null)).filter(Boolean);
 const guide = (o.guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[good][0] + ".")]);
 const x = QN(q + list + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".", Object.assign({}, o, { guide, traps }));

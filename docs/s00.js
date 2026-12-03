@@ -914,7 +914,10 @@ if (Math.abs(v - spec.value) <= (r >= 1 ? r : r * 5)) return { status: "close", 
 return { status: "wrong" };
 }
 if (!spec.plain && !spec.radical && roundedFrac(tree, spec.value)) return { status: "form", message: ROUNDED_FRAC };
-if (Expr.sameValue(v, spec.value)) {
+
+
+const tiny = spec.value !== 0 && Math.abs(spec.value) < 1e-3, same = tiny ? Math.abs(v - spec.value) <= 1e-9 * Math.abs(spec.value) : Expr.sameValue(v, spec.value);
+if (same) {
 
 const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
 if (spec.sci) {
@@ -935,7 +938,7 @@ if (!(/^-?\d+(\/\d+|\.\d+)?$/.test(raw) || (m && sqf(+m[2])))) return { status: 
 }
 return { status: "correct" };
 }
-if (Math.abs(v - spec.value) <= 1e-3 * Math.max(1, Math.abs(spec.value))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
+if (!spec.sci && Math.abs(v - spec.value) <= 1e-3 * (tiny ? Math.abs(spec.value) : Math.max(1, Math.abs(spec.value)))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
 return { status: "wrong" };
 }
 if (spec.kind === "set") {

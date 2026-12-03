@@ -4,221 +4,729 @@
 
 
 
+
+
+
 (function () {
+
 const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const frS = (v) => { for (let d = 1; d <= 40; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) { const n = Math.round(v * d); return d === 1 ? String(n).replace("-", "−") : (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; } return nb(v); };
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const esc = (s) => String(s).replace(/</g, "&lt;");
+
+const mil = (v, d = 2) => { const s = (+(+v).toFixed(d)).toString().split("."), i = s[0].replace("-", ""), neg = s[0][0] === "-";
+return (neg ? "−" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (s[1] ? "," + s[1] : ""); };
+const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
+const pw = (b, x) => (Number.isInteger(x) ? b + sup(x) : b + "^" + nb(x));
+const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const plain = (html) => `<div class="act-out">${html}</div>`;
+const tu = (x) => "tu proposes <b>" + nb(x) + "</b>";
+const parseNum = (s) => Number(String(s).replace(/,/g, ".").replace(/−/g, "-").replace(/\s|'/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
+
+const fac = (z) => (z < 0 ? "(x + " + -z + ")" : "(x − " + z + ")");
 
 
 
 
+let UID = 0;
+const graph = (o) => {
 
-const manip = (o) => (box, onWin) => {
-let step = 0, st = o.init(0), asking = false;
-box.innerHTML = `<svg class="fig manip" viewBox="0 0 ${o.W} ${o.H}" style="touch-action:none;user-select:none" role="application" aria-label="figure à manipuler"><g class="dyn"></g><g class="hdl"></g></svg>
-      <div class="act-out manip-out" aria-live="polite"></div><div class="manip-ask"></div><div class="small muted manip-note">${o.note || "Glisse les points (ou utilise les flèches du clavier). On vérifie quand tu lâches."}</div>`;
-const svg = box.querySelector("svg"), dyn = svg.querySelector(".dyn"), hdl = svg.querySelector(".hdl"), out = box.querySelector(".manip-out"), askBox = box.querySelector(".manip-ask");
-const toSvg = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const m = svg.getScreenCTM(); return m ? p.matrixTransform(m.inverse()) : { x: 0, y: 0 }; };
-const drawHandles = () => {
-hdl.innerHTML = o.handles(st, step).map((h, k) => `<g class="manip-h" data-k="${k}" tabindex="0" role="slider" aria-label="${esc(h.label || "point")}" style="cursor:grab;outline:none">
-        <circle cx="${h.x}" cy="${h.y}" r="18" fill="transparent"/>${h.glyph ? `<text x="${h.x}" y="${h.y + 11}" text-anchor="middle" font-size="34" font-weight="700" fill="${h.color || "var(--blue)"}" class="manip-glyph">${esc(h.text)}</text>` : `<circle cx="${h.x}" cy="${h.y}" r="${h.r || 8}" class="manip-dot" fill="${h.color || "var(--blue)"}" stroke="var(--paper)" stroke-width="2.5"/>${h.text ? `<text x="${h.x}" y="${h.y - 14}" text-anchor="middle" class="f-txt" font-size="12" font-weight="700">${esc(h.text)}</text>` : ""}`}</g>`).join("");
-hdl.querySelectorAll(".manip-h").forEach((g) => {
-const k = +g.dataset.k; let down = null, moved = false;
-g.addEventListener("pointerdown", (e) => { if (asking) return; down = { x: e.clientX, y: e.clientY }; moved = false; g.setPointerCapture(e.pointerId); e.preventDefault(); });
-g.addEventListener("pointermove", (e) => { if (!down) return; if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) moved = true; if (!moved) return; const p = toSvg(e); o.move(st, k, p.x, p.y, step); refresh(); });
-g.addEventListener("pointerup", () => { if (!down) return; down = null; if (!moved && o.tap) { o.tap(st, k, step); refresh(); } check(); });
-g.addEventListener("pointercancel", () => { down = null; });
-g.addEventListener("keydown", (e) => { if (asking) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-if (d) { o.nudge(st, k, d[0], d[1], step); refresh(); check(); e.preventDefault(); } else if ((e.key === " " || e.key === "Enter") && o.tap) { o.tap(st, k, step); refresh(); check(); e.preventDefault(); } });
-});
+const W = 320, m = 6, ml = m + (o.pad || 0), xr = o.xr, yr = o.yr, ux = (W - m - ml) / (xr[1] - xr[0]);
+const H = o.H || (o.eq ? Math.round((yr[1] - yr[0]) * ux + 2 * m) : 230), uy = (H - 2 * m) / (yr[1] - yr[0]);
+const X = (v) => +(ml + (v - xr[0]) * ux).toFixed(1), Y = (v) => +(H - m - (v - yr[0]) * uy).toFixed(1), id = "c34" + ++UID;
+const gx = o.gx || 1, gy = o.gy || 1, lx = o.lx || gx * 2, ly = o.ly || gy * 2, fy = o.fy || nb, fx = o.fx || nb;
+let g = "", c = "";
+for (let v = Math.ceil(xr[0] / gx) * gx; v <= xr[1] + 1e-9; v += gx) g += L(X(v), Y(yr[0]), X(v), Y(yr[1]), "f-grid", 0.7);
+for (let v = Math.ceil(yr[0] / gy) * gy; v <= yr[1] + 1e-9; v += gy) g += L(X(xr[0]), Y(v), X(xr[1]), Y(v), "f-grid", 0.7);
+const y0 = Math.min(Math.max(0, yr[0]), yr[1]), x0 = Math.min(Math.max(0, xr[0]), xr[1]);
+g += L(X(xr[0]), Y(y0), X(xr[1]), Y(y0), "f-line", 1.2) + L(X(x0), Y(yr[0]), X(x0), Y(yr[1]), "f-line", 1.2);
+
+let tk = "";
+for (let v = Math.ceil(xr[0] / lx) * lx; v <= xr[1] + 1e-9; v += lx) if (Math.abs(v) > 1e-9 && v < xr[1] - 1e-9) tk += T(X(v), Math.min(Y(y0) + 13, H - 2), fx(+v.toFixed(6)), "middle", 10, "f-txt f-tick");
+for (let v = Math.ceil(yr[0] / ly) * ly; v <= yr[1] + 1e-9; v += ly) if (Math.abs(v) > 1e-9 && v < yr[1] - 1e-9) tk += T(Math.max(X(x0) - 4, o.pad ? ml - 3 : 24), Y(v) + 3.5, fy(+v.toFixed(6)), "end", 10, "f-txt f-tick");
+
+for (const [P, cls] of o.polys || []) c += `<polygon points="${P.map(([x, y]) => X(x) + "," + Y(Math.max(yr[0], Math.min(yr[1], y)))).join(" ")}" class="${cls || "f-fill2"}" style="stroke:none;opacity:0.7"/>`;
+const span = yr[1] - yr[0];
+for (const F of o.fns || []) {
+const a = Math.max(xr[0], F.from ?? -Infinity), b = Math.min(xr[1], F.to ?? Infinity), N = 360; let d = "", prev = null;
+for (let i = 0; i <= N; i++) { const x = a + ((b - a) * i) / N, y = F.f(x);
+if (!isFinite(y) || y < yr[0] - span || y > yr[1] + span || (prev !== null && Math.abs(y - prev) > span)) { prev = null; continue; }
+d += (prev === null ? "M" : "L") + X(x) + "," + Y(y) + " "; prev = y; }
+if (d) c += `<path d="${d}" class="${F.cls || "f-blue"}" fill="none" stroke-width="${F.w || 2.4}"${F.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+}
+for (const [x, cls] of o.vl || []) c += L(X(x), Y(yr[0]), X(x), Y(yr[1]), cls || "f-accent", 1.6, "6 4");
+for (const [y, cls] of o.hl || []) c += L(X(xr[0]), Y(y), X(xr[1]), Y(y), cls || "f-accent", 1.6, "6 4");
+for (const [x1, y1, x2, y2, cls, w, dash] of o.segs || []) c += L(X(x1), Y(y1), X(x2), Y(y2), cls || "f-line", w || 1.6, dash);
+for (const [cx, cy, r, cls] of o.circles || []) c += `<ellipse cx="${X(cx)}" cy="${Y(cy)}" rx="${(r * ux).toFixed(1)}" ry="${(r * uy).toFixed(1)}" class="${cls || "f-blue"}" fill="none" stroke-width="2.4"/>`;
+for (const [x1, y1, x2, y2, cls] of o.arrows || []) {
+const p = [X(x1), Y(y1)], q = [X(x2), Y(y2)], dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy);
+if (n < 1) continue; const ex = dx / n, ey = dy / n, k = Math.min(11, n * 0.45), b = [q[0] - ex * k, q[1] - ey * k];
+c += L(p[0], p[1], b[0].toFixed(1), b[1].toFixed(1), cls || "f-blue", 2.6) + `<polygon points="${q[0]},${q[1]} ${(b[0] - ey * 5).toFixed(1)},${(b[1] + ex * 5).toFixed(1)} ${(b[0] + ey * 5).toFixed(1)},${(b[1] - ex * 5).toFixed(1)}" class="${cls === "f-accent" ? "f-headacc" : "f-head"}" style="${cls === "f-blue" || !cls ? "fill:var(--blue)" : ""}"/>`;
+}
+let p = "";
+for (const [x, y, lab, cls, pos] of o.pts || []) {
+if (x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) continue;
+p += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${cls || "f-dot"}"/>`;
+if (lab) { const left = pos === "l" || (pos !== "r" && X(x) > W - 90); p += T(X(x) + (left ? -8 : 8), Y(y) + (pos === "b" ? 16 : -7), lab, left ? "end" : "start", 12); }
+}
+return svg(W, H, `<defs><clipPath id="${id}"><rect x="${ml}" y="${m}" width="${W - m - ml}" height="${H - 2 * m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${tk}${p}`, o.lab || "repère");
 };
-const refresh = () => { dyn.innerHTML = o.draw(st, step); out.innerHTML = o.out(st, step);
 
-const hs = o.handles(st, step); hdl.querySelectorAll(".manip-h").forEach((g, k) => { const h = hs[k]; if (!h) return; g.querySelectorAll("circle").forEach((c) => { c.setAttribute("cx", h.x); c.setAttribute("cy", h.y); if (h.color && c.classList.contains("manip-dot")) c.setAttribute("fill", h.color); }); const t = g.querySelector("text"); if (t) { t.setAttribute("x", h.x); t.setAttribute("y", h.glyph ? h.y + 11 : h.y - 14); if (h.text) t.textContent = h.text; } }); };
-const win = (m) => { onWin(step, m); step++; asking = false; askBox.innerHTML = ""; if (step < o.goal.length) { st = o.init(step); drawHandles(); refresh(); } };
+
+
+const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
+const hunt0 = (o) => (box, onWin) => {
+let x = null, step = 0;
+const draw = () => {
+const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
+box.innerHTML = fig + actAnswerHtml(o.label || "Ta réponse") + (o.note ? `<div class="small muted">${o.note}</div>` : "");
+const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
+const go = () => { const v = parseNum(inp.value); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+x = v; draw(); if (!check()) { const mm = typeof o.miss === "function" ? o.miss(x, s) : o.miss; $hint(box, mm || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); } };
+actAnswerBind(box, go);
+};
+const check = () => { if (step >= o.wins.length) return false; const mm = o.wins[step](x); if (mm) { onWin(step, mm); step++; x = null; draw(); return true; } return false; };
+draw();
+};
+const W = (target, msg, tol = 1e-9) => (x) => (Math.abs(x - target) <= tol ? msg : "");
+
+
+
+
+const slide = (o) => (box, onWin) => {
+let step = 0, st = null, asking = false;
+const start = () => {
+st = Object.assign({}, o.init(step)); asking = false;
+const cs = o.ctl(step);
+box.innerHTML = `<div class="s2c-fig"></div>` + cs.map((c) => `<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("") +
+`<div class="act-out s2c-out" aria-live="polite"></div><div class="s2c-ask"></div><div class="small muted">${o.note || "Fais glisser " + (cs.length > 1 ? "les curseurs" : "le curseur") + " : on vérifie quand tu lâches."}</div>`;
+box.querySelectorAll('input[type="range"]').forEach((inp) => {
+inp.oninput = () => { if (asking) { inp.value = st[inp.dataset.k]; return; } st[inp.dataset.k] = +inp.value; refresh(); };
+inp.onchange = () => { if (asking) return; st[inp.dataset.k] = +inp.value; refresh(); check(); };
+});
+refresh();
+};
+const refresh = () => {
+box.querySelector(".s2c-fig").innerHTML = o.fig(st, step);
+box.querySelectorAll(".s2c-v").forEach((b) => (b.textContent = o.fmt ? o.fmt(b.dataset.k, st[b.dataset.k], step) : nb(st[b.dataset.k])));
+box.querySelector(".s2c-out").innerHTML = o.out(st, step);
+};
+const win = (mm) => { onWin(step, mm); step++; if (step < o.goal.length) start(); else { asking = true; box.querySelector(".s2c-ask").innerHTML = ""; } };
 const check = () => {
 if (asking || step >= o.goal.length) return;
-const m = o.goal[step](st); refresh(); if (!m) return;
+const mm = o.goal[step](st);
+if (!mm) { const t = o.miss && o.miss(st, step); if (t) $hint(box, t); else { const el = box.querySelector(".act-hint"); if (el) el.textContent = ""; } return; }
 const A = o.ask && o.ask[step];
-if (!A) { win(m); return; }
-asking = true;
-askBox.innerHTML = `<div class="act-out" style="margin-top:6px"><b>✓ ${esc(m)}</b></div><div class="small" style="margin:6px 0"><b>À toi, sans la figure :</b> ${A.q}</div>
-        ${actAnswerHtml("")}`;
-const inp = askBox.querySelector("input"), go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w)));
-if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; }
-if (near(v, A.ans)) win(A.ok); else $hint(box, A.no || "Pas encore : reprends le raisonnement de la figure."); };
-actAnswerBind(askBox, go);
+if (!A) { win(mm); return; }
+asking = true; const el = box.querySelector(".act-hint"); if (el) el.textContent = "";
+const ab = box.querySelector(".s2c-ask");
+ab.innerHTML = `<div class="act-out" style="margin-top:6px"><b>✓ ${mm}</b></div><div class="small" style="margin:6px 0"><b>À toi, sans la figure :</b> ${A.q}</div>${actAnswerHtml("")}`;
+if (typeof typeset === "function" && /\\\(/.test(A.q)) typeset(ab);
+const inp = ab.querySelector("input"), go = () => { const v = parseNum(inp.value);
+if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+if (Math.abs(v - A.ans) <= (A.tol || 1e-9)) win(A.ok); else $hint(box, A.no || "Pas encore : reprends le raisonnement de la figure."); };
+actAnswerBind(ab, go);
 };
-drawHandles(); refresh();
-
-box.__manip = { get st() { return st; }, get step() { return step; }, set(fn) { fn(st, step); refresh(); check(); } };
-};
-
-
-const grid = (X, Y, x0, x1, y0, y1, axes = true) => { let g = ""; for (let x = x0; x <= x1; x++) g += `<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="var(--line)" stroke-width=".6"/>`; for (let y = y0; y <= y1; y++) g += `<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="var(--line)" stroke-width=".6"/>`;
-if (axes) g += `<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.2"/><line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="var(--ink)" stroke-width="1.2"/>`; return g; };
-const snap = (v, s, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v / s) * s));
-
-
-{
-const U = 24, OX = 90, OY = 165, X = (x) => OX + x * U, Y = (y) => OY - y * U, A = [0, 0], B = [5, 0];
-const sq = (P, Q, outward) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], n = outward ? [dy, -dx] : [-dy, dx]; const R = [Q[0] + n[0], Q[1] + n[1]], S = [P[0] + n[0], P[1] + n[1]]; return [P, Q, R, S].map((p) => X(p[0]) + "," + Y(p[1])).join(" "); };
-const d2 = (P, Q) => (P[0] - Q[0]) ** 2 + (P[1] - Q[1]) ** 2;
-let lastC = null;
-const right = (C) => near((A[0] - C[0]) * (B[0] - C[0]) + (A[1] - C[1]) * (B[1] - C[1]), 0);
-let PYCFG;
-ACTIVE.pyth = {
-
-retiens: { regle: "L'hypoténuse est le plus grand côté, en face de l'angle droit. Dans un triangle rectangle, l'aire du carré construit sur l'hypoténuse est la somme des aires des carrés construits sur les deux autres côtés : \\(c^2 = a^2 + b^2\\). L'égalité n'est vraie que pour un angle droit : si l'angle est obtus, \\(c^2 > a^2 + b^2\\). Pour trouver une cathète, on soustrait : \\(b^2 = c^2 - a^2\\).", exemple: ["Cathètes 6 et 8 : \\(c^2 = 36 + 64 = 100\\), \\(c = 10\\).", "Hypoténuse 13, cathète 5 : \\(b^2 = 169 - 25 = 144\\), \\(b = 12\\)."] },
-
-plus: [{ d: "Triangle rectangle : l'hypoténuse mesure 13 cm et une cathète 5 cm. Longueur de l'autre cathète, en cm ?", ans: 12, ok: "Le carré de l'hypoténuse est la somme des deux autres : b² = 13² − 5² = 169 − 25 = 144, donc b = 12 cm.", no: "Cette fois, on soustrait : 13² − 5², puis la racine carrée." }],
-predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce sont les carrés qui s'additionnent, pas les côtés : tu vas le voir avec les aires des carrés." },
-defis: ["Déplace le sommet C pour que l'angle en C soit droit. Compare l'aire du grand carré à celle des deux autres.", "Trouve une autre position de C où l'angle en C est droit.", "Place C pour que l'angle en C soit plus grand qu'un angle droit (obtus). Que devient l'égalité ?"],
-play: manip(PYCFG = { W: 320, H: 300,
-note: "Glisse le point C. On vérifie quand tu le lâches.",
-init: (s) => ({ C: s === 2 ? [2.5, 3.5] : [3, 3] }),
-handles: (st) => [{ x: X(st.C[0]), y: Y(st.C[1]), label: "sommet C", text: "C" }],
-move: (st, k, px, py) => { st.C = [snap((px - OX) / U, 0.5, -1, 6), snap((OY - py) / U, 0.5, 0.5, 3.5)]; },
-nudge: (st, k, dx, dy) => { st.C = [snap(st.C[0] + dx * 0.5, 0.5, -1, 6), snap(st.C[1] + dy * 0.5, 0.5, 0.5, 3.5)]; },
-draw: (st) => { const C = st.C, a = d2(B, C), b = d2(A, C), c = d2(A, B), ok = right(C);
-return `<polygon points="${sq(A, B, true)}" fill="var(--blue-soft)" stroke="var(--blue)"/><polygon points="${sq(C, A, true)}" fill="var(--ok-soft)" stroke="var(--ok)"/><polygon points="${sq(B, C, true)}" fill="var(--warn-soft)" stroke="var(--warn)"/>
-            <polygon points="${[A, B, C].map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-            ${ok ? (() => { const u = [(A[0] - C[0]), (A[1] - C[1])], v = [(B[0] - C[0]), (B[1] - C[1])], nu = Math.hypot(...u), nv = Math.hypot(...v), s = 0.45, p1 = [C[0] + u[0] / nu * s, C[1] + u[1] / nu * s], p2 = [C[0] + u[0] / nu * s + v[0] / nv * s, C[1] + u[1] / nu * s + v[1] / nv * s], p3 = [C[0] + v[0] / nv * s, C[1] + v[1] / nv * s]; return `<polyline points="${[p1, p2, p3].map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`; })() : ""}
-            <text x="${X(A[0]) - 10}" y="${Y(A[1]) + 4}" class="f-txt" text-anchor="end">A</text><text x="${X(B[0]) + 10}" y="${Y(B[1]) + 4}" class="f-txt">B</text>
-            <text x="${X(2.5)}" y="${Y(-2.5)}" text-anchor="middle" class="f-txt" font-weight="700">${nb(c)}</text>
-            <text x="${X((A[0] + C[0]) / 2 - (C[1]) / 2)}" y="${Y((A[1] + C[1]) / 2 + C[0] / 2)}" text-anchor="middle" class="f-txt" font-weight="700">${nb(b)}</text>
-            <text x="${X((B[0] + C[0]) / 2 + (C[1]) / 2)}" y="${Y((B[1] + C[1]) / 2 + (B[0] - C[0]) / 2)}" text-anchor="middle" class="f-txt" font-weight="700">${nb(a)}</text>`; },
-out: (st) => { const a = d2(B, st.C), b = d2(A, st.C), c = d2(A, B), s = a + b;
-return `Aires des petits carrés : ${nb(b)} + ${nb(a)} = <b>${nb(s)}</b> ; grand carré : <b>${nb(c)}</b> → ${near(s, c) ? '<b class="act-ok">égalité</b>' : s > c ? "la somme dépasse" : "la somme est plus petite"}`; },
-goal: [
-(st) => (right(st.C) && (lastC = st.C.slice()) ? `Angle droit : ${nb(d2(A, st.C))} + ${nb(d2(B, st.C))} = ${nb(d2(A, B))}. La somme des aires des petits carrés égale celle du grand.` : ""),
-(st) => (right(st.C) && !(lastC && near(st.C[0], lastC[0]) && near(st.C[1], lastC[1])) ? "Une autre position, la même égalité : c'est toujours vrai quand l'angle est droit (théorème de Pythagore)." : ""),
-(st) => ((A[0] - st.C[0]) * (B[0] - st.C[0]) + (A[1] - st.C[1]) * (B[1] - st.C[1]) < -1e-9 ? "Angle obtus : la somme des deux petits carrés est plus PETITE que le grand. L'égalité n'est vraie que pour un angle droit." : ""),
-],
-ask: [
-{ q: "Un triangle rectangle a des cathètes de 6 et 8. Quelle est l'aire du carré construit sur l'hypoténuse ?", ans: 100, ok: "6² + 8² = 36 + 64 = 100 : l'hypoténuse mesure √100 = 10.", no: "Additionne les aires des carrés construits sur les cathètes : 6² + 8²." },
-{ q: "Cathètes 5 et 12 : combien mesure l'hypoténuse ?", ans: 13, ok: "25 + 144 = 169 = 13².", no: "Carrés : 25 + 144 = 169 ; puis la racine." },
-{ q: "Un triangle a des côtés 5, 7 et 9. Est-il rectangle ? Tape 1 pour oui, 0 pour non.", ans: 0, ok: "25 + 49 = 74, différent de 81 : pas d'égalité, donc pas rectangle (réciproque de Pythagore).", no: "Compare 5² + 7² et 9²." },
-] }),
+start();
 };
 
 
 
-{
-const P11 = ACTIVE.pyth, g = PYCFG.goal;
-const P10 = Object.assign({}, P11, {
-retiens: Object.assign({}, P11.retiens, { regle: "L'hypoténuse est le plus grand côté, en face de l'angle droit. Dans un triangle rectangle, l'aire du carré construit sur l'hypoténuse est la somme des aires des carrés construits sur les deux autres côtés : \\(c^2 = a^2 + b^2\\). Le théorème ne s'applique que dans un triangle rectangle. Pour trouver une cathète, on soustrait : \\(b^2 = c^2 - a^2\\)." }),
-play: manip(Object.assign({}, PYCFG, {
-goal: [g[0], g[1], (st) => ((A[0] - st.C[0]) * (B[0] - st.C[0]) + (A[1] - st.C[1]) * (B[1] - st.C[1]) < -1e-9 ? "Angle obtus : la somme des deux petits carrés n'est plus égale au grand. Le théorème de Pythagore ne s'applique que dans un triangle rectangle." : "")],
-ask: [PYCFG.ask[0], PYCFG.ask[1], { q: "Un triangle rectangle a une hypoténuse de 10 et une cathète de 6. Combien mesure l'autre cathète ?", ans: 8, ok: "Pour une cathète, on soustrait : 10² − 6² = 100 − 36 = 64, et √64 = 8.", no: "L'hypoténuse est le plus grand côté : 10² − 6², puis la racine." }] })),
+
+const fr = (v) => { for (let d = 1; d <= 12; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return d === 1 ? nb(n) : (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; } return nb(v); };
+
+
+const tanFig = (D, m) => {
+const fa = D.f(D.a), ok = m !== null && Math.abs(m - D.m) <= (D.tol || 1e-9);
+const o = { xr: D.xr, yr: D.yr, gx: D.gx, gy: D.gy, lx: D.lx, ly: D.ly, fns: [{ f: D.f }], pts: [[D.a, fa, D.lab || "", "f-dot", D.pos]], lab: "courbe et droite passant par un de ses points" };
+if (m !== null) o.fns.push({ f: (x) => m * (x - D.a) + fa, cls: ok ? "f-accent" : "f-line", w: 1.8 });
+const t = m === null ? '<span class="small">' + D.txt + "</span>" : "Droite de pente <b>" + nb(m) + "</b> : " + (ok ? '<b class="act-ok">elle frôle la courbe, c\'est la tangente</b>' : "ce n'est pas la tangente (pente " + (m > D.m ? "trop forte" : "trop faible") + ")");
+return graph(o) + plain(t);
+};
+
+const shade = (f, g, a, b) => { const P = []; for (let i = 0; i <= 60; i++) { const x = a + ((b - a) * i) / 60; P.push([x, f(x)]); } for (let i = 60; i >= 0; i--) { const x = a + ((b - a) * i) / 60; P.push([x, g(x)]); } return P; };
+const z0 = () => 0;
+
+
+
+
+
+const fq = (x) => 0.5 * x * x - 1;
+const DREF = [
+{ f: (x) => x ** 3, a: 2, m: 12, xr: [-1, 3.2], yr: [-4, 28], gy: 2, ly: 8, lab: "(2 ; 8)", txt: "f(x) = x³ et son point d'abscisse 2" },
+{ f: (x) => 1 / x, a: 2, m: -0.25, xr: [0, 5], yr: [-0.5, 4], lab: "(2 ; 0,5)", txt: "f(x) = 1/x et son point d'abscisse 2" },
+{ f: (x) => Math.sqrt(x), a: 4, m: 0.25, xr: [0, 9], yr: [-0.5, 3.5], lab: "(4 ; 2)", txt: "f(x) = √x et son point d'abscisse 4" },
+{ f: Math.sin, a: Math.PI / 3, m: 0.5, xr: [-0.5, 3.5], yr: [-1.5, 1.5], gx: 0.5, gy: 0.5, lx: 1, ly: 1, lab: "(π/3 ; √3/2)", txt: "f(x) = sin x et son point d'abscisse π/3 ≈ 1,05" },
+];
+const DREG = [
+{ f: (x) => 2 * x ** 3 - 5 * x * x + 4 * x - 7, a: 2, m: 8, xr: [-0.5, 3], yr: [-12, 6], gx: 0.5, lx: 1, gy: 2, ly: 4, lab: "(2 ; −3)", txt: "f(x) = 2x³ − 5x² + 4x − 7 et son point d'abscisse 2" },
+{ f: (x) => (x + 1) * (x - 3), a: 4, m: 6, xr: [-2, 5.5], yr: [-5, 12], lab: "(4 ; 5)", txt: "f(x) = (x + 1)(x − 3) et son point d'abscisse 4" },
+];
+const fh = (x) => x * x - 6 * x + 1;
+const regFig = (s, x) => {
+if (s < 2) return tanFig(DREG[s], x);
+const o = { xr: [-1, 7], yr: [-9, 8], fns: [{ f: fh }], pts: [], lab: "parabole et tangente au point choisi" };
+if (x === null) return graph(o) + plain('<span class="small">f(x) = x² − 6x + 1 : tape une abscisse, on trace la tangente en ce point</span>');
+const m = 2 * x - 6; o.fns.push({ f: (t) => m * (t - x) + fh(x), cls: m === 0 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([x, fh(x), "", "f-dot"]);
+return graph(o) + plain("Tangente en x = " + nb(x) + " : pente f'(" + nb(x) + ") = <b>" + nb(m) + "</b>" + (m === 0 ? ' : <b class="act-ok">horizontale</b>' : ""));
+};
+const DPQ = [
+{ f: (x) => x * x * (3 * x + 1), a: 1, m: 11, xr: [-1.5, 2], yr: [-2, 12], gx: 0.5, lx: 1, gy: 1, ly: 2, lab: "(1 ; 4)", txt: "f(x) = x²(3x + 1) et son point d'abscisse 1" },
+{ f: (x) => (2 * x + 1) / (x - 1), a: 3, m: -0.75, xr: [0, 7], yr: [-2, 10], lab: "(3 ; 3,5)", txt: "f(x) = (2x + 1) ÷ (x − 1) et son point d'abscisse 3" },
+{ f: (x) => 1 / (x * x + 1), a: 1, m: -0.5, xr: [-3, 3], yr: [-0.25, 1.25], gx: 0.5, lx: 1, gy: 0.25, ly: 0.5, lab: "(1 ; 0,5)", txt: "f(x) = 1 ÷ (x² + 1) et son point d'abscisse 1" },
+];
+
+const DCH = [
+["x = 4", "u = 2x − 5 = 3", "f = u³ = 27"],
+["x = 2", "u = 2x + 5 = 9", "f = √u = 3"],
+["x = π/4", "u = 2x = π/2", "f = cos u = 0"],
+["x = 1", "u = x² + 1 = 2", "f = u³ = 8"],
+];
+const chain = (s) => {
+const B = DCH[s], xs = [4, 108, 216], w = [84, 100, 100];
+let g = T(xs[1] + 50, 14, "intérieur", "middle", 11) + T(xs[2] + 50, 14, "extérieur", "middle", 11);
+B.forEach((t, i) => { g += `<rect x="${xs[i]}" y="22" width="${w[i]}" height="34" rx="8" class="${i ? "f-fill2" : "f-soft"}"/>` + T(xs[i] + w[i] / 2, 44, t, "middle", 12); });
+g += L(xs[0] + w[0] + 2, 39, xs[1] - 4, 39, "f-line", 1.6) + L(xs[1] + w[1] + 2, 39, xs[2] - 4, 39, "f-line", 1.6);
+return svg(320, 62, g, "chaîne de calcul : x, puis l'intérieur u, puis l'extérieur f");
+};
+
+const enclos = (x) => {
+const k = 7, Lg = 40 - 2 * x, x0 = 160 - (Lg * k) / 2;
+let g = `<rect x="0" y="4" width="320" height="14" class="f-fill2"/>` + T(160, 15, "rivière", "middle", 10);
+g += `<rect x="${x0}" y="18" width="${Lg * k}" height="${x * k}" class="f-soft"/>` + `<path d="M${x0},18 V${18 + x * k} H${x0 + Lg * k} V18" class="f-line" fill="none" stroke-width="2.4"/>`;
+g += T(160, 18 + x * k + 14, nb(Lg) + " m", "middle", 11) + T(x0 - 4, 18 + (x * k) / 2 + 4, nb(x) + " m", "end", 11);
+return svg(320, 18 + 19 * k + 20, g, "enclos rectangulaire le long d'une rivière");
+};
+
+Object.assign(ACTIVE, {
+tauxvar: {
+predict: { q: "À 8 h, il fait 4 °C ; à 14 h, il fait 19 °C. En moyenne, la température a monté de…", choices: ["2,5 °C par heure", "15 °C par heure", "3,2 °C par heure"], good: 0,
+why: "Elle a monté de 19 − 4 = 15 °C en 14 − 8 = 6 heures : 15 ÷ 6 = 2,5 °C par heure. C'est un taux de variation moyen." },
+defis: ["f(x) = x². Le point A est fixé en x = 1. Déplace B pour que le taux de variation moyen de f entre 1 et b vaille 5.", "Même fonction : règle b pour que le taux de variation moyen vaille −1."],
+play: slide({
+ctl: () => [{ k: "b", lab: "Abscisse b du point B", min: -3, max: 5, step: 0.5 }],
+init: (s) => ({ b: s ? 3 : 2.5 }),
+fig: (st) => { const b = st.b, o = { xr: [-3.5, 5.5], yr: [-2, 26], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [[1, 1, "A", "f-dot", "b"], [b, b * b, "B", "f-dot", b < 1 ? "l" : "r"]], lab: "parabole et sécante AB" };
+if (b !== 1) { o.fns.push({ f: (x) => (b + 1) * (x - 1) + 1, cls: "f-accent", w: 1.8 }); o.segs = [[1, 1, b, 1, "f-line", 1.2, "4 3"], [b, 1, b, b * b, "f-line", 1.2, "4 3"]]; }
+return graph(o); },
+out: (st) => (st.b === 1 ? "B est sur A : pas de sécante, on ne peut pas diviser par b − 1 = 0." : "Taux = (f(" + nb(st.b) + ") − f(1)) ÷ (" + nb(st.b) + " − 1) = " + nb(st.b * st.b - 1) + " ÷ " + nb(st.b - 1) + " = <b>" + nb(st.b + 1) + "</b><br><span class=\"small\">c'est la pente de la sécante AB (en rouge)</span>"),
+goal: [(st) => (st.b === 4 ? "Entre 1 et 4 : (16 − 1) ÷ (4 − 1) = 15 ÷ 3 = 5. La sécante AB monte de 5 par unité." : ""),
+(st) => (st.b === -2 ? "Entre 1 et −2 : (4 − 1) ÷ (−2 − 1) = 3 ÷ (−3) = −1. Taux négatif : la sécante descend. On garde le même ordre en haut et en bas." : "")],
+miss: (st, s) => (st.b === 1 ? "" : st.b + 1 < [5, -1][s] ? "Pente trop faible : déplace B vers la droite." : "Pente trop forte : déplace B vers la gauche."),
+ask: [null, { q: "Une voiture a parcouru s(t) = 2t² mètres après t secondes. Quelle est sa vitesse moyenne (en m/s) entre t = 1 s et t = 4 s ?", ans: 10, ok: "(s(4) − s(1)) ÷ (4 − 1) = (32 − 2) ÷ 3 = 10 m/s : une vitesse moyenne est un taux de variation moyen.", no: "Calcule s(4) et s(1), puis divise la différence par la durée 4 − 1." }] }),
+},
+nbderive: {
+predict: { q: "f(x) = x². Entre 3 et 3,1, le taux de variation moyen vaut 6,1 ; entre 3 et 3,01, il vaut 6,01. De quel nombre s'approche-t-il ?", choices: ["6", "9", "0"], good: 0,
+why: "Entre 3 et 3 + h, il vaut 6 + h : quand h devient minuscule, il s'approche de 6. C'est le nombre dérivé f'(3). (9 = f(3) est une hauteur, pas une pente.)" },
+defis: ["f(x) = x², A d'abscisse 3. Rapproche B de A : rends l'écart h le plus petit possible (sans 0).", "f(x) = 0,5x² − 1. Fais pivoter la droite autour de A(2 ; 1) jusqu'à ce qu'elle ne touche plus la courbe qu'en A."],
+play: slide({
+ctl: (s) => [s ? { k: "m", lab: "Pente de la droite", min: -2, max: 6, step: 0.5 } : { k: "h", lab: "Écart h entre A et B", min: -2, max: 2, step: 0.25 }],
+init: (s) => (s ? { m: 0 } : { h: 2 }),
+fig: (st, s) => {
+if (!s) { const h = st.h, o = { xr: [-0.5, 5.5], yr: [-1, 27], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [[3, 9, "A", "f-dot", "l"], [3 + h, (3 + h) ** 2, h ? "B" : "", "f-dot", "r"]], lab: "parabole, sécante AB" };
+if (h) o.fns.push({ f: (x) => (6 + h) * (x - 3) + 9, cls: "f-accent", w: 1.8 });
+return graph(o); }
+const m = st.m, o = { xr: [-3, 6], yr: [-3, 10], fns: [{ f: fq }, { f: (x) => m * (x - 2) + 1, cls: m === 2 ? "f-accent" : "f-line", w: 1.8 }], pts: [[2, 1, "A", "f-dot", "r"]], lab: "parabole et droite pivotant autour de A" };
+if (m !== 2) o.pts.push([2 * m - 2, fq(2 * m - 2), "", "f-fill2"]);
+return graph(o); },
+out: (st, s) => (!s ? (st.h === 0 ? "h = 0 : B est sur A, le quotient n'a plus de sens (0 ÷ 0). On s'approche sans y aller." : "(f(3 + h) − f(3)) ÷ h = (6h + h²) ÷ h = 6 + h = <b>" + nb(6 + st.h) + "</b>")
+: st.m === 2 ? 'Pente 2 : <b class="act-ok">la droite ne touche la courbe qu\'en A</b>' : "Pente " + nb(st.m) + " : la droite recoupe la courbe en x = " + nb(2 * st.m - 2)),
+goal: [(st) => (Math.abs(st.h) === 0.25 ? "Avec h = " + nb(st.h) + ", le taux vaut " + nb(6 + st.h) + " : plus h est petit, plus on s'approche de 6. Cette limite est le nombre dérivé f'(3)." : ""),
+(st) => (st.m === 2 ? "La tangente en A a une pente de 2 : f'(2) = 2. Le nombre dérivé est la pente de la tangente." : "")],
+miss: (st, s) => (s ? "La droite coupe encore la courbe en un 2e point (point clair) : continue à pivoter." : "Rapproche B de A : rends h le plus petit possible, sans 0."),
+ask: [{ q: "Que vaut alors f'(3) pour f(x) = x² ?", ans: 6, ok: "6 + h tend vers 6 quand h tend vers 0 : f'(3) = 6, la pente de la tangente en 3.", no: "Le taux vaut 6 + h : que devient-il quand h devient très petit ?" },
+{ q: "Une pierre tombe : elle a parcouru s(t) = 5t² mètres après t secondes. Sa vitesse instantanée (en m/s) à t = 2 s ?", ans: 20, ok: "(s(2 + h) − s(2)) ÷ h = (20h + 5h²) ÷ h = 20 + 5h, qui tend vers 20, donc s'(2) = 20 m/s.", no: "Calcule (s(2 + h) − s(2)) ÷ h, simplifie par h, puis fais tendre h vers 0." }] }),
+},
+derivref: {
+
+plus: [{ d: "\\(f(x) = \\cos x\\) (x en radians). Tape \\(f'\\left(\\frac{\\pi}{2}\\right)\\).", ans: -1, ok: "(cos x)' = −sin x, donc f'(π/2) = −sin(π/2) = −1 : la courbe du cosinus descend en π/2.", no: "La dérivée de cos x est −sin x : attention au signe −." }],
+
+retiens: { regle: "\\((x^n)' = n x^{n - 1}\\), aussi pour un exposant négatif ou fractionnaire. Ainsi \\(\\left(\\frac{1}{x}\\right)' = (x^{-1})' = -\\frac{1}{x^2}\\) et \\((\\sqrt{x})' = \\left(x^{\\frac{1}{2}}\\right)' = \\frac{1}{2\\sqrt{x}}\\). En radians : \\((\\sin x)' = \\cos x\\) et \\((\\cos x)' = -\\sin x\\). \\(f'(a)\\) est la pente de la tangente au point d'abscisse \\(a\\).", exemple: ["\\((x^3)' = 3x^2\\), donc la pente en 2 vaut \\(3 \\cdot 4 = 12\\).", "\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\), donc \\(f'(2) = -\\frac{1}{4}\\).", "\\((\\sin x)' = \\cos x\\), donc \\(f'\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}\\).", "\\((\\cos x)' = -\\sin x\\), donc \\(f'\\left(\\frac{\\pi}{2}\\right) = -1\\)."], piege: "Racines et inverses : écris d'abord une puissance de \\(x\\) (\\(\\sqrt{x} = x^{\\frac{1}{2}}\\), \\(\\frac{1}{x} = x^{-1}\\)), puis applique la règle." },
+predict: { q: "La dérivée de x² est 2x. Quelle est celle de x³ ?", choices: ["3x²", "2x³", "3x³"], good: 0,
+why: "On descend l'exposant devant et on le diminue de 1 : (x³)' = 3x². Règle générale : (xⁿ)' = n·xⁿ⁻¹. Une constante a pour dérivée 0." },
+defis: ["f(x) = x³. Tape la pente de la tangente au point d'abscisse 2, c'est-à-dire f'(2).", "f(x) = 1/x = x⁻¹. Tape f'(2).", "f(x) = √x = x^(1/2). Tape f'(4).", "f(x) = sin x (x en radians). Tape f'(π/3)."],
+play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DREF[s], null), show: (x, s) => tanFig(DREF[s], x),
+miss: (x, s) => ["(xⁿ)' = n·xⁿ⁻¹ : ici n = 3, puis remplace x par 2.", "Applique (xⁿ)' = n·xⁿ⁻¹ avec n = −1 : f'(x) = −x⁻² = −1/x².", "x^(1/2) se dérive en (1/2)·x^(−1/2) = 1/(2√x).", "La dérivée de sin x est cos x : calcule cos(π/3)."][s],
+wins: [W(12, "f'(x) = 3x², donc f'(2) = 3 · 4 = 12."), W(-0.25, "(x⁻¹)' = −x⁻² = −1/x², donc f'(2) = −1/4 : la courbe descend."), W(0.25, "(√x)' = 1/(2√x), donc f'(4) = 1/(2 · 2) = 1/4."), W(0.5, "(sin x)' = cos x, donc f'(π/3) = cos(π/3) = 1/2. De même, (cos x)' = −sin x.")] }),
+},
+derivregles: {
+
+retiens: { regle: "\\((u + v)' = u' + v'\\) et \\((k u)' = k u'\\). Pour un polynôme, chaque terme \\(a x^n\\) devient \\(n a x^{n - 1}\\) et la constante disparaît. Un produit peut d'abord être développé. La tangente est horizontale là où \\(f'(x) = 0\\)." },
+predict: { q: "Quelle est la dérivée de x³ + x² ?", choices: ["3x² + 2x", "6x", "3x² · 2x"], good: 0,
+why: "On dérive terme par terme : (x³)' + (x²)' = 3x² + 2x. La dérivée d'une somme est la somme des dérivées." },
+defis: ["f(x) = 2x³ − 5x² + 4x − 7. Tape la pente de la tangente en x = 2, c'est-à-dire f'(2).", "f(x) = (x + 1)(x − 3). Développe, puis tape f'(4).", "f(x) = x² − 6x + 1. En quelle abscisse la tangente est-elle horizontale ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => regFig(s, null), show: (x, s) => regFig(s, x),
+miss: (x, s) => ["Chaque terme a·xⁿ devient n·a·xⁿ⁻¹, la constante disparaît : f'(x) = 6x² − 10x + 4.", "Développe d'abord : x² − 2x − 3.", "Tangente horizontale : f'(x) = 0, avec f'(x) = 2x − 6."][s],
+wins: [W(8, "f'(x) = 6x² − 10x + 4 (le −7 disparaît), donc f'(2) = 24 − 20 + 4 = 8."), W(6, "(x + 1)(x − 3) = x² − 2x − 3, donc f'(x) = 2x − 2 et f'(4) = 6. (Le produit des dérivées, 1 · 1 = 1, serait faux.)"), W(3, "f'(x) = 2x − 6 = 0 pour x = 3 : la tangente est horizontale au sommet (3 ; −8).")] }),
+},
+derivprodquot: {
+
+retiens: { regle: "\\((uv)' = u'v + uv'\\). \\(\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}\\) (là où \\(v \\neq 0\\)) ; cas particulier \\(\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}\\)." },
+predict: { q: "Vrai ou faux : la dérivée de x · x est (x)' · (x)' = 1 · 1 = 1.", choices: ["Vrai", "Faux"], good: 1,
+why: "Faux : x · x = x², dont la dérivée est 2x. La dérivée d'un produit n'est pas le produit des dérivées : (uv)' = u'v + uv' = 1 · x + x · 1 = 2x." },
+defis: ["f(x) = x²(3x + 1). Avec (uv)' = u'v + uv', tape f'(1).", "f(x) = (2x + 1) ÷ (x − 1). Avec (u/v)' = (u'v − uv') ÷ v², tape f'(3).", "f(x) = 1 ÷ (x² + 1). Avec (1/v)' = −v' ÷ v², tape f'(1)."],
+play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DPQ[s], null), show: (x, s) => tanFig(DPQ[s], x),
+miss: (x, s) => ["u = x², u' = 2x ; v = 3x + 1, v' = 3 : calcule u'v + uv' en x = 1.", "u'v − uv' = 2(x − 1) − (2x + 1) · 1 : le second produit se soustrait en entier.", "v = x² + 1 : v(1) = 2 et v'(1) = 2."][s],
+wins: [W(11, "f'(x) = 2x(3x + 1) + x² · 3 = 9x² + 2x, donc f'(1) = 11."), W(-0.75, "f'(x) = (2(x − 1) − (2x + 1)) ÷ (x − 1)² = −3 ÷ (x − 1)², donc f'(3) = −3/4."), W(-0.5, "f'(x) = −2x ÷ (x² + 1)², donc f'(1) = −2/4 = −1/2.")] }),
+},
+derivcomp: {
+
+retiens: { regle: "\\((f(u(x)))' = f'(u(x)) \\cdot u'(x)\\) : on dérive l'extérieur en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur. Cas fréquents : \\((u^n)' = n u^{n - 1} u'\\), \\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\), \\((\\cos u)' = -u' \\sin u\\).", exemple: ["\\(\\left((x^2 + 1)^3\\right)' = 3(x^2 + 1)^2 \\cdot 2x = 6x(x^2 + 1)^2\\)", "\\((\\cos(2x))' = -2\\sin(2x)\\)", "\\(\\left(\\sqrt{2x + 5}\\right)' = \\frac{2}{2\\sqrt{2x + 5}} = \\frac{1}{\\sqrt{2x + 5}}\\)"] },
+predict: { q: "Pour dériver (3x + 1)⁵, on écrit 5(3x + 1)⁴, puis…", choices: ["on multiplie par 3", "c'est fini", "on ajoute 3"], good: 0,
+why: "On dérive l'extérieur (la puissance 5) en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur, 3 : 15(3x + 1)⁴." },
+defis: ["f(x) = (2x − 5)³. Tape f'(4).", "f(x) = √(2x + 5). Tape f'(2).", "f(x) = cos(2x). Tape f'(π/4).", "f(x) = (x² + 1)³. Tape f'(1)."],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => chain(s), show: (x, s) => chain(s) + plain(tu(x)),
+miss: (x, s) => ["(u³)' = 3u² · u' : n'oublie pas le facteur u' = 2.", "(√u)' = u' ÷ (2√u), avec u = 9 et u' = 2.", "(cos u)' = −u' · sin u, avec u = π/2 et u' = 2.", "3u² · u', avec u = 2 et u' = 2x = 2."][s],
+wins: [W(54, "Extérieur dérivé : 3u² = 3 · 3² = 27 ; intérieur : u' = 2. f'(4) = 27 · 2 = 54."), W(1 / 3, "(√u)' = u' ÷ (2√u) = 2 ÷ (2 · 3) = 1/3."), W(-2, "(cos u)' = −u' · sin u = −2 · sin(π/2) = −2."), W(24, "f'(x) = 3(x² + 1)² · 2x, donc f'(1) = 3 · 4 · 2 = 24.")] }),
+},
+tangente: {
+predict: { q: "f(3) = 9 et f'(3) = 6. La tangente au point d'abscisse 3 a pour pente…", choices: ["6", "9", "3"], good: 0,
+why: "La pente de la tangente est le nombre dérivé f'(3) = 6 ; elle passe par le point (3 ; 9)." },
+defis: ["Règle m et p pour que la droite y = mx + p soit la tangente à f(x) = x² au point d'abscisse 3.", "Même parabole : déplace le point de contact a pour que la tangente passe par P(0 ; −4)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "Abscisse a du point de contact", min: -3, max: 3, step: 0.5 }] : [{ k: "m", lab: "Pente m", min: 0, max: 8 }, { k: "p", lab: "Ordonnée à l'origine p", min: -12, max: 0 }]),
+init: (s) => (s ? { a: 1 } : { m: 2, p: 0 }),
+fig: (st, s) => {
+const o = { xr: [-3.5, 5], yr: [-12, 20], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [], lab: "parabole y = x² et une droite" };
+if (!s) { o.fns.push({ f: (x) => st.m * x + st.p, cls: st.m === 6 && st.p === -9 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([3, 9, "(3 ; 9)", "f-dot", "l"]); }
+else { const a = st.a; o.fns.push({ f: (x) => 2 * a * x - a * a, cls: a * a === 4 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([a, a * a, "", "f-dot"], [0, -4, "P", "f-fill2", "r"]); }
+return graph(o); },
+out: (st, s) => { if (s) { const a = st.a; return "Tangente en a = " + nb(a) + " : pente 2a = " + nb(2 * a) + ", y = " + nb(2 * a) + "x − " + nb(a * a) + "<br><span class=\"small\">ordonnée à l'origine : −a² = " + nb(-a * a) + "</span>"; }
+return "y = " + (st.m ? nb(st.m) + "x" : "") + (st.p < 0 ? " − " + nb(-st.p) : st.m ? "" : "0") + " ; en x = 3 : " + nb(3 * st.m + st.p) + (3 * st.m + st.p === 9 ? " (passe par le point)" : " (on veut 9)"); },
+goal: [(st) => (st.m === 6 && st.p === -9 ? "y = 6x − 9 : pente f'(3) = 6, et 6 · 3 − 9 = 9. C'est y = f'(3)(x − 3) + f(3) développé." : ""),
+(st) => (st.a * st.a === 4 ? "Avec a = " + nb(st.a) + ", la tangente y = " + nb(2 * st.a) + "x − 4 passe par (0 ; −4). Il y a deux tangentes par P : en a = 2 et en a = −2." : "")],
+miss: (st, s) => (s ? "L'ordonnée à l'origine de la tangente est −a² : on veut −4." : st.m === 6 ? "Bonne pente f'(3) = 6. Règle p pour que la droite passe par (3 ; 9) : 6 · 3 + p = 9." : 3 * st.m + st.p === 9 ? "La droite passe par (3 ; 9), mais sa pente n'est pas f'(3) : f'(x) = 2x." : ""),
+ask: [{ q: "La tangente à f(x) = √x en 100 a pour pente f'(100) = 1/20. Donne une valeur approchée de √104 avec cette tangente.", ans: 10.2, tol: 1e-6, ok: "√104 ≈ f(100) + f'(100) · 4 = 10 + 4/20 = 10,2 (la calculatrice donne 10,198…) : c'est l'approximation affine.", no: "f(100) = 10 : avance de 4 le long de la tangente, de pente 1/20." }, null] }),
+},
+variations: {
+
+retiens: { regle: "Sur un intervalle, si \\(f' > 0\\), \\(f\\) est croissante ; si \\(f' < 0\\), décroissante. Méthode : calculer \\(f'(x)\\), trouver ses zéros, regarder le signe de \\(f'\\) de part et d'autre. Si \\(f'\\) passe de + à − en \\(a\\), \\(f(a)\\) est un maximum local ; de − à +, un minimum local." },
+predict: { q: "Sur un intervalle, f'(x) > 0. Alors f est…", choices: ["croissante", "positive", "décroissante"], good: 0,
+why: "Le signe de la dérivée donne le sens de variation : f' > 0, la courbe monte. (Une fonction peut être négative et croissante.)" },
+defis: ["f(x) = x³ − 3x. Déplace le point jusqu'au maximum local : tangente horizontale, et f' passe de + à −.", "f(x) = x³. Place le point là où f'(x) = 0. Est-ce un extremum ?"],
+play: slide({
+ctl: () => [{ k: "x", lab: "Abscisse du point", min: -2.5, max: 2.5, step: 0.25 }],
+init: (s) => (s ? { x: 1.5 } : { x: 2 }),
+fig: (st, s) => { const f = s ? (t) => t ** 3 : (t) => t ** 3 - 3 * t, d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3, x = st.x;
+return graph({ xr: [-2.6, 2.6], yr: s ? [-16, 16] : [-9, 9], gx: 0.5, lx: 1, gy: s ? 4 : 2, ly: s ? 8 : 4, fns: [{ f }], segs: [[x - 0.6, f(x) - 0.6 * d, x + 0.6, f(x) + 0.6 * d, d > 0 ? "f-blue" : d < 0 ? "f-accent" : "f-line", 3]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
+out: (st, s) => { const d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3; return "f'(" + nb(st.x) + ") = <b>" + nb(d) + "</b>" + (d > 0 ? " > 0 : f monte" : d < 0 ? " < 0 : f descend" : " : tangente horizontale"); },
+goal: [(st) => (st.x === -1 ? "En −1, f' passe de + à − : f(−1) = −1 + 3 = 2 est un maximum local. f'(x) = 3(x − 1)(x + 1)." : ""),
+(st) => (st.x === 0 ? "f'(0) = 0, mais f'(x) = 3x² est positive des deux côtés : pas de changement de signe, donc pas d'extremum en 0." : "")],
+miss: (st, s) => (!s && st.x === 1 ? "Tangente horizontale, mais f' passe de − à + : c'est un minimum. Cherche le maximum." : ""),
+ask: [{ q: "Pour f(x) = x³ − 3x, quelle est la valeur du minimum local ?", ans: -2, ok: "f' passe de − à + en x = 1 : minimum local f(1) = 1 − 3 = −2. L'extremum est la valeur f(1), pas l'abscisse 1.", no: "Le minimum local est en x = 1 : calcule f(1)." },
+{ q: "g(x) = x³ − 3x² − 9x + 2. Quelle est la valeur du minimum local de g ?", ans: -25, ok: "g'(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3) passe de − à + en 3, d'où le minimum g(3) = 27 − 27 − 27 + 2 = −25.", no: "g'(x) = 3(x + 1)(x − 3) : le minimum est en x = 3, calcule g(3)." }] }),
+},
+optimderiv: {
+predict: { q: "Avec 60 m de clôture le long d'une rivière (trois côtés à clôturer), quel enclos a la plus grande aire ?", choices: ["15 m × 30 m", "20 m × 20 m", "10 m × 40 m"], good: 0,
+why: "Les trois utilisent 60 m (2 · 15 + 30, 2 · 20 + 20, 2 · 10 + 40). Aires : 450 m², 400 m², 400 m². A(x) = x(60 − 2x) est maximale pour x = 15." },
+defis: ["Enclos le long d'une rivière : 40 m de clôture pour les trois autres côtés. Règle la largeur x pour que l'aire soit maximale.", "Boîte sans couvercle : dans une feuille de 30 cm × 30 cm, on découpe un carré de côté x à chaque coin. Règle x pour que le volume soit maximal."],
+play: slide({
+ctl: (s) => [s ? { k: "x", lab: "Côté x des carrés découpés (cm)", min: 0.5, max: 14.5, step: 0.5 } : { k: "x", lab: "Largeur x (m)", min: 1, max: 19 }],
+init: (s) => ({ x: s ? 2 : 4 }),
+fig: (st, s) => { const x = st.x;
+if (!s) return enclos(x);
+return graph({ xr: [0, 15], yr: [0, 2200], pad: 26, gy: 200, ly: 1000, lx: 5, fns: [{ f: (t) => t * (30 - 2 * t) ** 2 }], segs: [[x, 0, x, x * (30 - 2 * x) ** 2, "f-line", 1.2, "4 3"]], pts: [[x, x * (30 - 2 * x) ** 2, "", "f-dot"]], fy: (v) => mil(v, 0), lab: "volume de la boîte selon x" }); },
+out: (st, s) => (s ? "V(x) = x(30 − 2x)² = " + nb(st.x) + " · " + nb(30 - 2 * st.x) + "² = <b>" + mil(st.x * (30 - 2 * st.x) ** 2, 1) + " cm³</b>" : "A(x) = x(40 − 2x) = " + st.x + " · " + (40 - 2 * st.x) + " = <b>" + st.x * (40 - 2 * st.x) + " m²</b>"),
+goal: [(st) => (st.x === 10 ? "x = 10 m : A'(x) = 40 − 4x = 0 pour x = 10. Aire maximale 10 · 20 = 200 m²." : ""),
+(st) => (st.x === 5 ? "x = 5 cm : V'(x) = (30 − 2x)(30 − 6x) = 0 pour x = 5 (x = 15 ne donne pas de boîte). Volume maximal 5 · 20² = 2'000 cm³." : "")],
+miss: (st, s) => (s ? (st.x < 5 ? "Le volume augmente encore : avance." : "Le volume diminue : recule.") : st.x < 10 ? "L'aire augmente encore : élargis." : "L'aire diminue : rétrécis."),
+ask: [{ q: "Même enclos, mais avec 60 m de clôture : quelle largeur x (en m) donne l'aire maximale ?", ans: 15, ok: "A(x) = x(60 − 2x), A'(x) = 60 − 4x = 0 pour x = 15 m (aire 15 · 30 = 450 m²).", no: "Écris A(x) = x(60 − 2x), dérive, puis résous A'(x) = 0." },
+{ q: "Même boîte dans une feuille de 24 cm × 24 cm : quel x (en cm) donne le volume maximal ?", ans: 4, ok: "V'(x) = (24 − 2x)(24 − 6x) s'annule en 4 et en 12 ; seul x = 4 donne une boîte. Volume 4 · 16² = 1'024 cm³.", no: "V(x) = x(24 − 2x)², et V'(x) = (24 − 2x)(24 − 6x)." }] }),
+},
 });
-const co10 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10;
-Object.defineProperty(ACTIVE, "pyth", { get: () => (co10() ? P10 : P11), set: () => {}, enumerable: true, configurable: true });
-}
-}
 
 
-{
-const U = 22, OX = 160, OY = 120, X = (x) => OX + x * U, Y = (y) => OY - y * U;
-const slope = (st) => (st.Q[0] === st.P[0] ? NaN : (st.Q[1] - st.P[1]) / (st.Q[0] - st.P[0]));
-const mv = (st, k, x, y) => { const p = [snap(x, 1, -6, 6), snap(y, 1, -5, 5)]; const o = k ? st.P : st.Q; if (p[0] === o[0]) return; if (k) st.Q = p; else st.P = p; };
-ACTIVE.affine = {
-
-retiens: { regle: "La pente se calcule avec deux points : \\(a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}\\) : de combien on monte quand on avance de 1. Si la droite descend, la pente est négative. L'ordonnée à l'origine est \\(b = f(0)\\).", exemple: ["Par \\((0 ; 1)\\) et \\((2 ; 5)\\) : \\(a = \\frac{4}{2} = 2\\), \\(b = 1\\).", "\\(f(x) = -x + 3\\) : pente \\(-1\\), ordonnée à l'origine 3."] },
-predict: { q: "Une droite passe par (0 ; 1) et (2 ; 5). Sa pente vaut…", choices: ["2", "4", "5"], good: 0, why: "En avançant de 2, on monte de 4 : la pente est 4 ÷ 2 = 2. La pente dit de combien on monte quand on avance de 1." },
-defis: ["Place les deux points pour obtenir une droite de pente 2.", "Obtiens une droite qui descend, de pente −1/2.", "Obtiens exactement la droite f(x) = −x + 3."],
-play: manip({ W: 320, H: 240,
-note: "Glisse les deux points. Le triangle de pente montre de combien on avance et de combien on monte.",
-init: () => ({ P: [-2, -1], Q: [1, 0] }),
-handles: (st) => [{ x: X(st.P[0]), y: Y(st.P[1]), label: "point P", text: "P" }, { x: X(st.Q[0]), y: Y(st.Q[1]), label: "point Q", text: "Q" }],
-move: (st, k, px, py) => mv(st, k, (px - OX) / U, (OY - py) / U),
-nudge: (st, k, dx, dy) => { const p = k ? st.Q : st.P; mv(st, k, p[0] + dx, p[1] + dy); },
-draw: (st) => { const a = slope(st), b = st.P[1] - a * st.P[0], f = (x) => a * x + b;
-
-const xa = a ? (-5 - b) / a : -6, xb = a ? (5 - b) / a : 6, lo = Math.max(-6, Math.min(xa, xb)), hi = Math.min(6, Math.max(xa, xb));
-return grid(X, Y, -6, 6, -5, 5) + `<line x1="${X(lo)}" y1="${Y(f(lo))}" x2="${X(hi)}" y2="${Y(f(hi))}" stroke="var(--margin)" stroke-width="2.6"/>
-            <polyline points="${X(st.P[0])},${Y(st.P[1])} ${X(st.Q[0])},${Y(st.P[1])} ${X(st.Q[0])},${Y(st.Q[1])}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 3"/>
-            <text x="${(X(st.P[0]) + X(st.Q[0])) / 2}" y="${Y(st.P[1]) + (st.Q[1] >= st.P[1] ? 15 : -6)}" text-anchor="middle" class="f-txt" font-size="12" fill="var(--blue)">avance ${nb(st.Q[0] - st.P[0])}</text>
-            <text x="${X(st.Q[0]) + 6}" y="${(Y(st.P[1]) + Y(st.Q[1])) / 2 + 4}" class="f-txt" font-size="12" fill="var(--blue)">monte ${nb(st.Q[1] - st.P[1])}</text>`; },
-out: (st) => { const a = slope(st), b = st.P[1] - a * st.P[0]; return `pente = ${nb(st.Q[1] - st.P[1])} ÷ ${nb(st.Q[0] - st.P[0])} = <b>${frS(a)}</b> ; f(x) = <b>${frS(a)}x ${b < 0 ? "− " + frS(-b) : "+ " + frS(b)}</b>`; },
-goal: [
-(st) => (near(slope(st), 2) ? "Pente 2 : à chaque pas vers la droite, la droite monte de 2." : ""),
-(st) => (near(slope(st), -0.5) ? "Pente −1/2 : en avançant de 2, on descend de 1." : ""),
-(st) => (near(slope(st), -1) && near(st.P[1] + st.P[0], 3) ? "Pente −1 et ordonnée à l'origine 3 : c'est f(x) = −x + 3." : ""),
-],
-ask: [
-{ q: "Une droite de pente 2 passe par (0 ; 1). Que vaut f(3) ?", ans: 7, ok: "f(x) = 2x + 1, donc f(3) = 7.", no: "Pars de 1 et monte de 2 à chaque pas : trois pas." },
-{ q: "Pente de la droite qui passe par (−2 ; 4) et (2 ; 2) ?", ans: -0.5, ok: "(2 − 4) ÷ (2 − (−2)) = −2 ÷ 4 = −1/2.", no: "Différence des y divisée par la différence des x, dans le même ordre." },
-{ q: "Quel est le zéro de f(x) = −x + 3 ?", ans: 3, ok: "−x + 3 = 0 donne x = 3 : la droite coupe l'axe horizontal en 3.", no: "Résous −x + 3 = 0." },
-] }),
-};
-}
 
 
-{
-const X0 = 30, X1 = 290, X = (v) => X0 + v * (X1 - X0), LY = 150, S = 0.025;
-const SETS = [[["1/2", 0.5], ["1/4", 0.25], ["3/4", 0.75]], [["0,6", 0.6], ["35 %", 0.35], ["4/5", 0.8]], [["3/8", 0.375], ["0,45", 0.45], ["1/5", 0.2]]];
-const lane = (k) => LY - 30 - k * 34;
-ACTIVE.fracconv = {
+const E = Math.E;
 
-retiens: { regle: "Fraction → décimal : on divise le numérateur par le dénominateur. Pourcentage : « pour cent », donc sur 100. Pour comparer, on écrit tout de la même manière.", exemple: ["\\(\\frac{3}{8} = 3 : 8 = 0{,}375 = 37{,}5\\,\\%\\).", "\\(\\frac{4}{5} = 0{,}8 = 80\\,\\%\\) ; \\(35\\,\\% = 0{,}35\\).", "\\(\\frac{1}{5} = 0{,}2 < \\frac{3}{8} < 0{,}45\\)."], piege: "Un nombre plus long n'est pas plus grand : \\(0{,}375 < 0{,}4\\)." },
-predict: { q: "Lequel est le plus grand : 3/8, 0,4 ou 35 % ?", choices: ["3/8", "0,4", "35 %"], good: 1, why: "3/8 = 0,375 et 35 % = 0,35 : en écriture décimale, 0,4 est le plus grand. Pour comparer, on écrit tout de la même manière." },
-defis: ["Place 1/2, 1/4 et 3/4 sur la droite.", "Place 0,6, 35 % et 4/5.", "Place 3/8, 0,45 et 1/5."],
-play: manip({ W: 320, H: 190,
-note: "Glisse chaque étiquette à sa place sur la droite (graduée en dixièmes). Elle devient verte quand elle est bien placée, au lâcher.",
-init: (s) => ({ v: SETS[s].map(() => 0), placed: SETS[s].map(() => false) }),
-handles: (st, s) => SETS[s].map(([lab], k) => ({ x: X(st.v[k]), y: lane(k), label: "étiquette " + lab, text: lab, color: st.placed[k] ? (near(st.v[k], SETS[s][k][1]) ? "var(--ok)" : "var(--bad)") : "var(--blue)" })),
-move: (st, k, px) => { st.v[k] = snap((px - X0) / (X1 - X0), S, 0, 1); st.placed[k] = false; },
-nudge: (st, k, dx) => { st.v[k] = snap(st.v[k] + dx * S, S, 0, 1); st.placed[k] = false; },
-draw: (st, s) => { let g = `<line x1="${X0}" y1="${LY}" x2="${X1}" y2="${LY}" stroke="var(--ink)" stroke-width="1.6"/>`;
-for (let i = 0; i <= 10; i++) g += `<line x1="${X(i / 10)}" y1="${LY - (i % 5 ? 5 : 9)}" x2="${X(i / 10)}" y2="${LY + (i % 5 ? 5 : 9)}" stroke="var(--ink)"/>`;
-g += `<text x="${X(0)}" y="${LY + 24}" text-anchor="middle" class="f-txt">0</text><text x="${X(1)}" y="${LY + 24}" text-anchor="middle" class="f-txt">1</text><text x="${X(0.5)}" y="${LY + 24}" text-anchor="middle" class="f-txt" font-size="11">0,5</text>`;
-st.v.forEach((v, k) => (g += `<line x1="${X(v)}" y1="${lane(k)}" x2="${X(v)}" y2="${LY}" stroke="var(--line)" stroke-dasharray="3 3"/>`));
-return g; },
-out: (st, s) => { const n = st.placed.filter((p, k) => p && near(st.v[k], SETS[s][k][1])).length; return `${n} étiquette${n > 1 ? "s" : ""} bien placée${n > 1 ? "s" : ""} sur ${SETS[s].length}`; },
-goal: [0, 1, 2].map((s) => (st) => { st.placed = st.placed.map(() => true); return SETS[s].every(([, val], k) => near(st.v[k], val)) ? ["1/4 = 0,25 et 3/4 = 0,75 : entre deux graduations des dixièmes.", "35 % = 0,35 ; 0,6 ; 4/5 = 0,8.", "1/5 = 0,2 ; 3/8 = 0,375 ; 0,45."][s] : ""; }),
-ask: [
-{ q: "Écris 3/4 en pourcentage (donne le nombre).", ans: 75, ok: "3/4 = 0,75 = 75 %.", no: "3 ÷ 4 = 0,75, puis × 100." },
-{ q: "Écris 35 % sous forme de fraction irréductible, puis tape son dénominateur.", ans: 20, ok: "35 % = 35/100 = 7/20.", no: "35/100, simplifié par 5." },
-{ q: "Quel est le plus grand : 3/8, 0,4 ou 35 % ? Tape sa valeur décimale.", ans: 0.4, ok: "3/8 = 0,375 ; 35 % = 0,35 ; le plus grand est 0,4.", no: "Écris les trois en écriture décimale." },
-] }),
-};
-}
-
-
-{
-const X = (v) => 160 + v * 21, LY = 100, SYS = [
-{ txt: "x > −1 et x ≤ 4", L: -1, Lc: false, R: 4, Rc: true, rays: true },
-{ txt: "2x − 1 > 3 et x + 4 ≤ 9", L: 2, Lc: false, R: 5, Rc: true, rays: false },
-{ txt: "−2x > 4 et x ≥ −5", L: -5, Lc: true, R: -2, Rc: false, rays: false }];
-ACTIVE.sysineq = {
-
-retiens: { regle: "On résout chaque inéquation, on représente les solutions sur une même droite graduée et on garde la partie commune (l'intersection). Crochet fermé pour ≤ et ≥ (borne comprise), ouvert pour < et >.", exemple: ["\\(x > 2\\) et \\(x \\le 5\\) : \\(S = \\,]2 \\,;\\, 5]\\).", "\\(2x - 1 > 3\\) et \\(x + 4 \\le 9\\) : \\(x > 2\\) et \\(x \\le 5\\).", "\\(-2x > 4\\) donne \\(x < -2\\) (sens retourné)."] },
-predict: { q: "x > 2 et x ≤ 5. Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. Le crochet est fermé en 5 : S = ]2 ; 5]." },
-defis: ["Système x > −1 et x ≤ 4 : place les deux crochets de l'ensemble des solutions.", "Système 2x − 1 > 3 et x + 4 ≤ 9 : résous chaque ligne, puis pose les crochets.", "Système −2x > 4 et x ≥ −5 : attention au sens de la première ligne."],
-play: manip({ W: 320, H: 150,
-note: "Glisse les deux crochets. Touche un crochet (sans le déplacer) pour l'ouvrir ou le fermer : [ inclut la borne, ] l'exclut.",
-init: () => ({ L: -6, Lc: true, R: 6, Rc: true }),
-handles: (st) => [{ x: X(st.L), y: LY, label: "borne de gauche", text: st.Lc ? "[" : "]", glyph: true }, { x: X(st.R), y: LY, label: "borne de droite", text: st.Rc ? "]" : "[", glyph: true }],
-move: (st, k, px) => { const v = snap((px - 160) / 21, 1, -7, 7); if (k) st.R = Math.max(v, st.L); else st.L = Math.min(v, st.R); },
-nudge: (st, k, dx) => { if (k) st.R = Math.max(Math.min(st.R + dx, 7), st.L); else st.L = Math.min(Math.max(st.L + dx, -7), st.R); },
-tap: (st, k) => { if (k) st.Rc = !st.Rc; else st.Lc = !st.Lc; },
-draw: (st, s) => { const S0 = SYS[s]; let g = `<text x="160" y="22" text-anchor="middle" class="f-txt" font-weight="700">${S0.txt}</text><line x1="${X(-7)}" y1="${LY}" x2="${X(7)}" y2="${LY}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for (let k = -7; k <= 7; k++) g += `<line x1="${X(k)}" y1="${LY - 5}" x2="${X(k)}" y2="${LY + 5}" stroke="var(--ink)"/>` + (k % 1 === 0 ? `<text x="${X(k)}" y="${LY + 22}" text-anchor="middle" class="f-txt" font-size="10">${String(k).replace("-", "−")}</text>` : "");
-if (S0.rays) g += `<line x1="${X(S0.L)}" y1="${LY - 30}" x2="${X(7)}" y2="${LY - 30}" stroke="var(--ok)" stroke-width="4" opacity=".6"/><text x="${X(7)}" y="${LY - 36}" text-anchor="end" class="f-txt" font-size="11">x > −1</text><line x1="${X(-7)}" y1="${LY - 44}" x2="${X(S0.R)}" y2="${LY - 44}" stroke="var(--warn)" stroke-width="4" opacity=".6"/><text x="${X(-7)}" y="${LY - 50}" class="f-txt" font-size="11">x ≤ 4</text>`;
-g += `<line x1="${X(st.L)}" y1="${LY}" x2="${X(st.R)}" y2="${LY}" stroke="var(--blue)" stroke-width="6" opacity=".55"/>`;
-return g; },
-out: (st) => `Tu proposes S = <b>${st.Lc ? "[" : "]"}${String(st.L).replace("-", "−")} ; ${String(st.R).replace("-", "−")}${st.Rc ? "]" : "["}</b>`,
-goal: [0, 1, 2].map((s) => (st) => { const S0 = SYS[s]; return st.L === S0.L && st.R === S0.R && st.Lc === S0.Lc && st.Rc === S0.Rc ? ["La partie commune des deux conditions : ]−1 ; 4] (−1 exclu, 4 inclus).", "2x > 4 donne x > 2 ; x ≤ 5 : S = ]2 ; 5].", "−2x > 4 donne x < −2 (sens retourné) ; avec x ≥ −5 : S = [−5 ; −2[."][s] : ""; }),
-ask: [
+const LNT = [
 null,
-{ q: "Combien de nombres entiers vérifient 2x − 1 > 3 et x + 4 ≤ 9 ?", ans: 3, ok: "3, 4 et 5 (2 est exclu).", no: "Compte les entiers de ]2 ; 5]." },
-{ q: "Combien de nombres entiers vérifient −2x > 4 et x ≥ −5 ?", ans: 3, ok: "−5, −4 et −3 (−2 est exclu).", no: "Compte les entiers de [−5 ; −2[." },
-] }),
+{ f: (x) => x * Math.log(x), a: E * E, m: 3, xr: [0, 10], yr: [-2, 24], gy: 2, ly: 4, lab: "(e² ; 2e²)", txt: "f(x) = x · ln x et son point d'abscisse e² ≈ 7,39" },
+{ f: (x) => Math.exp(x * x), a: 1, m: 2 * E, tol: 0.006, xr: [-1.6, 1.8], yr: [-1, 12], gx: 0.5, lx: 1, lab: "(1 ; e)", txt: "f(x) = e^(x²) et son point d'abscisse 1" },
+];
+const lnFig = (s, x) => {
+if (s === 0) { const g = (t) => Math.exp(2 * t - 1), o = { xr: [-1, 2.5], yr: [-1, 12], gx: 0.5, lx: 1, fns: [{ f: g }], hl: [[5, "f-accent"]], pts: [], lab: "courbe y = e^(2x − 1) et droite y = 5" };
+if (x !== null) o.pts.push([x, g(x), "", "f-dot"]);
+return graph(o) + plain(x === null ? '<span class="small">en bleu y = e^(2x − 1), en rouge la hauteur 5</span>' : "e^(2 · " + nb(x) + " − 1) ≈ <b>" + nb(+g(x).toFixed(3)) + "</b> (on veut 5)"); }
+if (s < 3) return tanFig(LNT[s], x);
+const o = { xr: [0, 60], yr: [-1, 5], gx: 10, lx: 20, fns: [{ f: Math.log }], pts: [[E ** 4, Math.log(E ** 4), "", "f-fill2"]], lab: "courbe y = ln x" };
+if (x !== null) o.pts.push([E ** 4, x, "", "f-dot"]);
+return graph(o) + plain(x === null ? '<span class="small">courbe y = ln x ; le point clair est en x = e⁴ ≈ 54,6</span>' : "Tu proposes ln(e⁴) = <b>" + nb(x) + "</b> : " + (x === 4 ? '<b class="act-ok">le point est sur la courbe</b>' : "le point n'est pas sur la courbe"));
 };
-}
+
+Object.assign(ACTIVE, {
+primitives: {
+
+plus: [{ d: "\\(f(x) = \\sin x\\) a pour primitives \\(F(x) = -\\cos x + C\\). Que vaut \\(C\\) si \\(F(0) = 3\\) ?", ans: 4, ok: "(−cos x)' = sin x. F(0) = −cos 0 + C = −1 + C = 3, donc C = 4.", no: "cos 0 = 1 : F(0) = −1 + C." },
+{ d: "\\(f(x) = \\frac{1}{x^2}\\) a pour primitives \\(F(x) = -\\frac{1}{x} + C\\). Que vaut \\(C\\) si \\(F(1) = 2\\) ?", ans: 3, ok: "(−1/x)' = 1/x². F(1) = −1 + C = 2, donc C = 3.", no: "F(1) = −1/1 + C." }],
+
+retiens: { regle: "\\(F\\) est une primitive de \\(f\\) si \\(F'(x) = f(x)\\). On primitive terme à terme : \\(x^n \\to \\frac{x^{n + 1}}{n + 1}\\), \\(\\cos x \\to \\sin x\\), \\(\\sin x \\to -\\cos x\\), \\(\\frac{1}{x^2} \\to -\\frac{1}{x}\\). Toutes les primitives diffèrent d'une constante \\(C\\) ; une condition (\\(F(a) = b\\)) la fixe." },
+predict: { q: "Quelle fonction a pour dérivée 2x ?", choices: ["x²", "2", "2x²"], good: 0,
+why: "(x²)' = 2x : x² est une primitive de 2x. Mais x² + 3 aussi ! Toutes les primitives diffèrent d'une constante." },
+defis: ["f(x) = 6x² − 4x + 1 a pour primitives F(x) = 2x³ − 2x² + x + C. Règle C pour que F(1) = 5.", "f(x) = cos x a pour primitives F(x) = sin x + C. Règle C pour que F(π/2) = −1."],
+play: slide({
+ctl: (s) => [s ? { k: "C", lab: "Constante C", min: -4, max: 4, step: 0.5 } : { k: "C", lab: "Constante C", min: -6, max: 6 }],
+init: (s) => ({ C: s ? 1 : 0 }),
+fig: (st, s) => { const F = s ? (x) => Math.sin(x) : (x) => 2 * x ** 3 - 2 * x * x + x, P = s ? [Math.PI / 2, -1] : [1, 5], o = s ? { xr: [-1, 6.5], yr: [-5, 5] } : { xr: [-1.5, 2.2], yr: [-8, 10], gx: 0.5, lx: 1, gy: 2, ly: 4 };
+o.fns = [-2, 2].map((d) => ({ f: (x) => F(x) + st.C + d, cls: "f-line", w: 1, dash: true })).concat([{ f: (x) => F(x) + st.C }]);
+o.pts = [[P[0], P[1], s ? "(π/2 ; −1)" : "(1 ; 5)", "f-fill2", "r"]]; o.lab = "primitives de f, décalées verticalement";
+return graph(o) + plain('<span class="small">en bleu F avec ta constante C ; en pointillés : d\'autres primitives (C ± 2)</span>'); },
+out: (st, s) => (s ? "F(π/2) = sin(π/2) + C = 1 + " + par(st.C) + " = <b>" + nb(1 + st.C) + "</b> (on veut −1)" : "F(1) = 2 − 2 + 1 + C = 1 + " + par(st.C) + " = <b>" + nb(1 + st.C) + "</b> (on veut 5)"),
+goal: [(st) => (st.C === 4 ? "F(x) = 2x³ − 2x² + x + 4 : F(1) = 1 + 4 = 5. Toutes les primitives ne diffèrent que de C ; la condition F(1) = 5 la fixe." : ""),
+(st) => (st.C === -2 ? "F(x) = sin x − 2 : F(π/2) = 1 − 2 = −1. Une primitive de cos x est sin x ; une primitive de sin x est −cos x." : "")],
+miss: (st, s) => (1 + st.C < (s ? -1 : 5) ? "La courbe passe sous le point : augmente C." : "La courbe passe au-dessus du point : diminue C."),
+ask: [{ q: "f(x) = 3x² − 4x. Sa primitive F vérifie F(0) = 5. Calcule F(3).", ans: 14, ok: "F(x) = x³ − 2x² + 5, donc F(3) = 27 − 18 + 5 = 14. Vérification : F'(x) = 3x² − 4x.", no: "Une primitive de 3x² est x³, de −4x c'est −2x² ; puis F(0) = C = 5." },
+{ q: "Une primitive de (2x + 1)³ s'écrit (2x + 1)⁴ ÷ k. Que vaut k ?", ans: 8, ok: "La dérivée de (2x + 1)⁴ est 4 · 2 · (2x + 1)³ = 8(2x + 1)³ : il faut diviser par k = 8 (par 4 et par 2).", no: "Dérive (2x + 1)⁴ : 4(2x + 1)³ · 2. Par quoi faut-il diviser pour retrouver (2x + 1)³ ?" }] }),
+},
+integrale: {
+
+retiens: { regle: "Théorème fondamental : \\(\\int_a^b f(x)\\,dx = F(b) - F(a)\\) où \\(F\\) est une primitive de \\(f\\). Si \\(f \\geq 0\\), c'est l'aire sous la courbe. Relation de Chasles : \\(\\int_a^b f + \\int_b^c f = \\int_a^c f\\) ; échanger les bornes change le signe ; \\(\\int_a^b k f = k\\int_a^b f\\).", exemple: ["\\(\\int_1^3 2x\\,dx = 3^2 - 1^2 = 8\\).", "\\(\\int_0^2 f = 3\\) et \\(\\int_2^5 f = 4\\) : \\(\\int_0^5 f = 7\\), \\(\\int_5^0 f = -7\\), \\(\\int_0^5 3f = 21\\)."] },
+
+plus: [{ d: "\\(\\int_0^2 f(x)\\,dx = 3\\) et \\(\\int_2^5 f(x)\\,dx = 4\\). Que vaut \\(\\int_0^5 f(x)\\,dx\\) ?", ans: 7, ok: "Relation de Chasles : on met bout à bout [0 ; 2] et [2 ; 5] : 3 + 4 = 7.", no: "L'intervalle [0 ; 5] est fait de [0 ; 2] et de [2 ; 5]." },
+{ d: "Même \\(f\\) : que vaut \\(\\int_5^0 f(x)\\,dx\\) ?", ans: -7, ok: "Échanger les bornes change le signe : F(0) − F(5) = −(F(5) − F(0)) = −7.", no: "Les bornes sont dans l'autre ordre : F(0) − F(5)." },
+{ d: "Même \\(f\\) : que vaut \\(\\int_0^5 3f(x)\\,dx\\) ?", ans: 21, ok: "Le facteur 3 sort de l'intégrale : 3 · 7 = 21 (linéarité).", no: "Une constante sort de l'intégrale." }],
+predict: { q: "Une primitive de 2x est x². Quelle est l'aire sous la droite y = 2x entre x = 1 et x = 3 ?", choices: ["8", "4", "9"], good: 0,
+why: "x² vaut 9 en 3 et 1 en 1 : 9 − 1 = 8 (borne du haut moins borne du bas). C'est le théorème fondamental : ∫ f = F(b) − F(a)." },
+
+
+defis: ["Règle la borne b pour que \\(\\int_1^b 2x\\,dx = 8\\)."],
+play: slide({
+ctl: () => [{ k: "b", lab: "Borne b", min: 0.5, max: 5.5, step: 0.5 }],
+init: () => ({ b: 2 }),
+fig: (st, s) => { const b = st.b;
+if (!s) return graph({ xr: [-0.5, 6], yr: [-1, 12], gy: 1, ly: 2, fns: [{ f: (x) => 2 * x }], polys: b > 1 ? [[shade((x) => 2 * x, z0, 1, b), "f-fill2"]] : [], vl: [[1, "f-line"]], lab: "aire sous y = 2x entre 1 et b" });
+const f = (x) => x - 2, P = [[shade(f, z0, 0, Math.min(b, 2)), "f-soft"]];
+if (b > 2) P.push([shade(f, z0, 2, b), "f-fill2"]);
+return graph({ xr: [-0.5, 6], yr: [-3, 4], fns: [{ f }], polys: P, lab: "y = x − 2 : partie sous l'axe (grise) et au-dessus (bleue)" }); },
+out: (st, s) => (s ? "∫₀ᵇ (x − 2) dx = [x²/2 − 2x] = " + nb(st.b * st.b / 2) + " − " + nb(2 * st.b) + " = <b>" + nb(st.b * st.b / 2 - 2 * st.b) + "</b><br><span class=\"small\">la partie sous l'axe compte négativement</span>"
+: st.b < 1 ? "b < 1 : ∫₁ᵇ = −∫ᵇ₁, on obtient " + nb(st.b * st.b - 1) : "∫₁ᵇ 2x dx = [x²]₁ᵇ = " + nb(st.b * st.b) + " − 1 = <b>" + nb(st.b * st.b - 1) + "</b>"),
+goal: [(st) => (st.b === 3 ? "∫₁³ 2x dx = 3² − 1² = 8 : c'est l'aire du trapèze coloré, calculée avec la primitive x²." : "")],
+miss: (st, s) => ((s ? st.b * st.b / 2 - 2 * st.b < 0 : st.b * st.b - 1 < 8) ? "Pas assez : augmente b." : "Trop : diminue b."),
+ask: [{ q: "Calcule \\(\\int_1^4 3x^2\\,dx\\).", ans: 63, ok: "Une primitive de 3x² est x³ : 4³ − 1³ = 64 − 1 = 63.", no: "Primitive de 3x² : x³. Puis F(4) − F(1)." }] }),
+},
+aireint: {
+predict: { q: "L'intégrale de x³ entre −1 et 1 vaut 0. L'aire entre la courbe y = x³ et l'axe des x, de −1 à 1, vaut-elle aussi 0 ?", choices: ["Non", "Oui"], good: 0,
+why: "Non : dans l'intégrale, la partie sous l'axe compte négativement et compense l'autre. Pour une aire, on prend chaque morceau en valeur absolue : 1/4 + 1/4 = 1/2." },
+defis: ["Règle la pente m de la droite y = mx pour que l'aire entre la droite et la parabole y = x² vaille 4/3.", "f(x) = x² − 2x. Règle b pour que \\(\\int_0^b f(x)\\,dx = 0\\)."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "Borne b", min: 0.5, max: 4, step: 0.5 } : { k: "m", lab: "Pente m", min: 0.5, max: 4, step: 0.5 }],
+init: (s) => (s ? { b: 2 } : { m: 1 }),
+fig: (st, s) => {
+if (!s) { const m = st.m; return graph({ xr: [-0.5, 4.5], yr: [-1, 17], gy: 1, ly: 4, fns: [{ f: (x) => x * x }, { f: (x) => m * x, cls: "f-accent", w: 2 }], polys: [[shade((x) => m * x, (x) => x * x, 0, m), "f-fill2"]], lab: "aire entre une droite et la parabole" }); }
+const f = (x) => x * x - 2 * x, b = st.b, P = [[shade(f, z0, 0, Math.min(b, 2)), "f-soft"]];
+if (b > 2) P.push([shade(f, z0, 2, b), "f-fill2"]);
+return graph({ xr: [-0.5, 4.5], yr: [-2, 6], fns: [{ f }], polys: P, lab: "y = x² − 2x : partie sous l'axe (grise) et au-dessus (bleue)" }); },
+out: (st, s) => (s ? "∫₀ᵇ (x² − 2x) dx = b³/3 − b² = <b>" + fr(st.b ** 3 / 3 - st.b * st.b) + "</b>" : "Intersections x = 0 et x = " + nb(st.m) + " ; aire = ∫₀ᵐ (mx − x²) dx = m³ ÷ 6 = <b>" + fr(st.m ** 3 / 6) + "</b>"),
+goal: [(st) => (st.m === 2 ? "m = 2 : intersections 0 et 2, aire ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3. On intègre « haut moins bas » entre les intersections." : ""),
+(st) => (st.b === 3 ? "∫₀³ (x² − 2x) dx = 9 − 9 = 0 : la partie sous l'axe (−4/3) compense celle du dessus (+4/3). L'intégrale est nulle, mais pas l'aire !" : "")],
+miss: (st, s) => (s ? (st.b ** 3 / 3 - st.b * st.b < 0 ? "Encore négatif : augmente b." : "Trop : diminue b.") : st.m ** 3 / 6 < 4 / 3 ? "Aire trop petite : augmente m." : "Aire trop grande : diminue m."),
+ask: [{ q: "Aire du domaine compris entre y = 4 − x² et y = x + 2 ?", ans: 4.5, ok: "4 − x² = x + 2 donne x = −2 ou x = 1 ; ∫₋₂¹ (−x² − x + 2) dx = 7/6 + 10/3 = 9/2.", no: "Résous 4 − x² = x + 2, puis intègre (4 − x²) − (x + 2) entre les deux solutions." },
+{ q: "Quelle est alors l'aire totale entre la courbe y = x² − 2x et l'axe des x, sur [0 ; 3] ?", ans: 8 / 3, ok: "On coupe au zéro x = 2 : |−4/3| + 4/3 = 8/3.", no: "Coupe en x = 2 (zéro de f) et additionne les valeurs absolues des deux intégrales." }] }),
+},
+volrev: {
+predict: { q: "On fait tourner la courbe de f autour de l'axe des x. Une tranche très fine du solide est…", choices: ["un disque de rayon f(x)", "un rectangle de hauteur f(x)", "un cercle de diamètre x"], good: 0,
+why: "Chaque tranche d'épaisseur dx est un disque d'aire π · f(x)² : en les empilant, V = π ∫ f(x)² dx." },
+defis: ["Le segment y = (r ÷ 3) · x, pour x de 0 à 3, tourne autour de l'axe des x : c'est un cône de hauteur 3. Règle r pour que son volume soit 4π.", "Le demi-cercle y = √(r² − x²) tourne autour de l'axe des x : c'est une boule. Règle r pour que son volume soit 36π."],
+play: slide({
+ctl: (s) => [{ k: "r", lab: "Rayon r", min: s ? 1 : 0.5, max: s ? 5 : 4, step: 0.5 }],
+init: (s) => ({ r: s ? 2 : 1 }),
+fig: (st, s) => { const r = st.r;
+if (!s) { const f = (x) => (r / 3) * x; return graph({ xr: [-0.5, 4], yr: [-4.5, 4.5], H: 250 , fns: [{ f, from: 0, to: 3 }, { f: (x) => -f(x), from: 0, to: 3, cls: "f-line", w: 1.4, dash: true }], polys: [[shade(f, (x) => -f(x), 0, 3), "f-fill2"]], segs: [[3, -r, 3, r, "f-line", 1.4, "4 3"]], lab: "profil du cône" }); }
+const f = (x) => Math.sqrt(Math.max(0, r * r - x * x));
+return graph({ xr: [-5.5, 5.5], yr: [-5.5, 5.5], eq: true , fns: [{ f, from: -r, to: r }, { f: (x) => -f(x), from: -r, to: r, cls: "f-line", w: 1.4, dash: true }], polys: [[shade(f, (x) => -f(x), -r, r), "f-fill2"]], lab: "profil de la boule" }); },
+out: (st, s) => (s ? "V = π ∫₋ᵣʳ (r² − x²) dx = (4/3)π r³ = <b>" + nb(+((4 / 3) * st.r ** 3).toFixed(2)) + " π</b>" : "V = π ∫₀³ (r x ÷ 3)² dx = π · r² ÷ 9 · 9 = <b>" + nb(st.r * st.r) + " π</b>"),
+goal: [(st) => (st.r === 2 ? "r = 2 : V = π ∫₀³ (2x/3)² dx = π · (4/9) · 9 = 4π, comme la formule du cône (1/3)π r² h = (1/3)π · 4 · 3." : ""),
+(st) => (st.r === 3 ? "r = 3 : (4/3)π · 27 = 36π. La formule de la boule vient de π ∫ (r² − x²) dx." : "")],
+miss: (st, s) => ((s ? (4 / 3) * st.r ** 3 < 36 : st.r * st.r < 4) ? "Volume trop petit : augmente r." : "Volume trop grand : diminue r."),
+ask: [{ q: "Le graphe de f(x) = √x tourne autour de l'axe des x, de x = 0 à x = 4. Volume divisé par π ?", ans: 8, ok: "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π · 8 : on intègre f(x)², ici x.", no: "On intègre f(x)² = x, pas √x : calcule ∫₀⁴ x dx." },
+{ q: "Un tube : le domaine entre R(x) = 2 et r(x) = 1, de x = 0 à x = 5, tourne autour de l'axe des x. Volume divisé par π ?", ans: 15, ok: "Solide creux : π ∫₀⁵ (2² − 1²) dx = π · 3 · 5 = 15π.", no: "Solide creux : π ∫ (R² − r²) dx, ici (4 − 1) sur une longueur 5." }] }),
+},
+lnexp: {
+
+retiens: { regle: "\\(e^x\\) et \\(\\ln\\) sont réciproques : \\(e^x = a \\iff x = \\ln a\\) (\\(a > 0\\)). \\(\\ln(ab) = \\ln a + \\ln b\\), \\(\\ln\\frac{a}{b} = \\ln a - \\ln b\\), \\(\\ln(a^n) = n\\ln a\\) et \\(\\ln 1 = 0\\). Dérivées : \\((e^x)' = e^x\\), \\((e^{u})' = u'e^{u}\\), \\((\\ln x)' = \\frac{1}{x}\\). Une primitive de \\(\\frac{1}{x}\\) est \\(\\ln x\\).", exemple: ["\\(e^{2x - 1} = 5 \\iff 2x - 1 = \\ln 5 \\iff x = \\frac{\\ln 5 + 1}{2}\\)", "\\((x\\ln x)' = \\ln x + 1\\)", "\\(\\int_1^{e^4} \\frac{dx}{x} = \\ln(e^4) - \\ln 1 = 4\\)", "\\(\\ln a = 2\\) et \\(\\ln b = 5\\) : \\(\\ln(ab) = 7\\) et \\(\\ln\\frac{b}{a} = 3\\)"] },
+
+plus: [{ d: "On sait que \\(\\ln a = 2\\) et \\(\\ln b = 5\\). Que vaut \\(\\ln(ab)\\) ?", ans: 7, ok: "ln(ab) = ln a + ln b = 2 + 5 = 7 : le logarithme transforme un produit en somme.", no: "Le logarithme d'un produit est la somme des logarithmes." },
+{ d: "Mêmes \\(a\\) et \\(b\\) : que vaut \\(\\ln\\left(\\frac{b}{a}\\right)\\) ?", ans: 3, ok: "ln(b/a) = ln b − ln a = 5 − 2 = 3 : un quotient devient une différence.", no: "Le logarithme d'un quotient est la différence des logarithmes." }],
+predict: { q: "La dérivée de eˣ est…", choices: ["eˣ", "x · eˣ⁻¹", "e"], good: 0,
+why: "eˣ est sa propre dérivée : en chaque point, la pente de la courbe égale sa hauteur. Ce n'est pas une puissance de x." },
+defis: ["Résous e^(2x − 1) = 5 (au centième).", "f(x) = x · ln x. Tape la pente de la tangente en x = e².", "f(x) = e^(x²). Tape f'(1) (au centième).", "Calcule l'intégrale de 1/x entre 1 et e⁴."],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => lnFig(s, null), show: (x, s) => lnFig(s, x),
+miss: (x, s) => ["ln et exp sont réciproques : e^(2x − 1) = 5 ⟺ 2x − 1 = ln 5.", "Produit : (x · ln x)' = 1 · ln x + x · (1/x). Et ln(e²) = 2.", "(e^u)' = u' · e^u avec u = x².", "Une primitive de 1/x est ln x : ln(e⁴) − ln 1. Rappel : ln(aⁿ) = n · ln a."][s],
+wins: [W((Math.log(5) + 1) / 2, "2x − 1 = ln 5, donc x = (ln 5 + 1) ÷ 2 ≈ 1,30.", 0.006), W(3, "(x · ln x)' = ln x + 1 ; en x = e² : 2 + 1 = 3."), W(2 * E, "f'(x) = 2x · e^(x²), donc f'(1) = 2e ≈ 5,44.", 0.006), W(4, "∫₁^(e⁴) dx/x = ln(e⁴) − ln 1 = 4 − 0 = 4.")] }),
+},
+croissance: {
+
+retiens: { regle: "Modèle \\(N(t) = N_0 e^{kt}\\) : croissance si \\(k > 0\\), décroissance si \\(k < 0\\). Pour trouver \\(t\\) : isoler \\(e^{kt}\\), puis appliquer \\(\\ln\\). Demi-vie \\(T\\) : \\(k = \\frac{\\ln 2}{T}\\) ; après 3 demi-vies, il reste \\(\\frac{1}{8}\\)." },
+predict: { q: "Une quantité double toutes les 3 heures. Après 9 heures, elle a été multipliée par…", choices: ["8", "3", "6"], good: 0,
+why: "9 heures = 3 doublements : × 2 × 2 × 2 = × 8. Une croissance exponentielle multiplie, elle n'additionne pas." },
+defis: ["Des bactéries suivent N(t) = 400 · e^(0,25t) (t en heures). Règle t pour que la population ait doublé.", "Un isotope a une demi-vie de 5 ans : Q(t) = 800 · e^(−kt) grammes, avec k = ln 2 ÷ 5. Règle t pour qu'il n'en reste que 100 g."],
+play: slide({
+ctl: (s) => [s ? { k: "t", lab: "Temps t (années)", min: 0, max: 25 } : { k: "t", lab: "Temps t (heures)", min: 0, max: 6, step: 0.1 }],
+init: (s) => ({ t: s ? 4 : 1 }),
+fig: (st, s) => { const t = st.t, f = s ? (x) => 800 * Math.exp((-Math.LN2 / 5) * x) : (x) => 400 * Math.exp(0.25 * x);
+return graph(s ? { xr: [0, 26], yr: [0, 900], pad: 22, gx: 1, lx: 5, gy: 100, ly: 200, fns: [{ f }], hl: [[100, "f-accent"]], pts: [[t, f(t), "", "f-dot"]], lab: "décroissance exponentielle" }
+: { xr: [0, 6.2], yr: [0, 1900], pad: 26, gx: 0.5, lx: 1, gy: 200, ly: 400, fns: [{ f }], hl: [[800, "f-accent"]], pts: [[t, f(t), "", "f-dot"]], lab: "croissance exponentielle", fy: (v) => mil(v, 0) }); },
+out: (st, s) => (s ? "Q(" + nb(st.t) + ") = 800 · e^(−k · " + nb(st.t) + ") ≈ <b>" + mil(800 * Math.exp((-Math.LN2 / 5) * st.t), 1) + " g</b> (on veut 100)" : "N(" + nb(st.t) + ") = 400 · e^(0,25 · " + nb(st.t) + ") ≈ <b>" + mil(400 * Math.exp(0.25 * st.t), 0) + "</b> (on veut 800)"),
+goal: [(st) => (Math.abs(st.t - 2.8) < 1e-9 ? "e^(0,25t) = 2 ⟺ t = ln 2 ÷ 0,25 ≈ 2,77 h. Le temps de doublement ne dépend pas de N₀." : ""),
+(st) => (st.t === 15 ? "15 ans = 3 demi-vies : 800 → 400 → 200 → 100 g, il reste 1/8. Calcul : e^(−kt) = 1/8 ⟺ t = ln 8 ÷ k = 15." : "")],
+miss: (st, s) => (s ? (800 * Math.exp((-Math.LN2 / 5) * st.t) > 100 ? "Il en reste trop : avance le temps." : "Il en reste moins de 100 g : recule.") : 400 * Math.exp(0.25 * st.t) < 800 ? "Pas encore doublé : avance t." : "Plus que le double : recule t."),
+ask: [{ q: "N(t) = 500 · e^(0,2t). Au bout de combien de temps atteint-on 2'000 ? (au dixième)", ans: Math.log(4) / 0.2, tol: 0.06, ok: "e^(0,2t) = 4, donc t = ln 4 ÷ 0,2 ≈ 6,9.", no: "Isole l'exponentielle : e^(0,2t) = 2'000 ÷ 500 = 4, puis applique ln." },
+{ q: "Une population augmente de 5 % par an. Son taux continu k = ln(1,05) vaut environ… (au millième)", ans: Math.log(1.05), tol: 0.0006, ok: "k = ln(1,05) ≈ 0,049, un peu moins que 0,05 : N₀ · e^(kt) = N₀ · 1,05ᵗ.", no: "Une croissance de p % par an correspond à k = ln(1 + p/100)." }] }),
+},
+});
+
+
+
+
+
+const mat = (x, y, Mx, hl = {}) => {
+const w = 66, h = 46;
+let g = `<path d="M${x + 6},${y} h-6 v${h} h6 M${x + w - 6},${y} h6 v${h} h-6" class="f-line" fill="none" stroke-width="1.6"/>`;
+if (hl.r !== undefined) g += `<rect x="${x + 3}" y="${y + 3 + hl.r * 21}" width="${w - 6}" height="19" rx="5" class="f-fill2"/>`;
+if (hl.c !== undefined) g += `<rect x="${x + 4 + hl.c * 29}" y="${y + 2}" width="${29}" height="${h - 4}" rx="5" class="f-fill2"/>`;
+Mx.forEach((row, i) => row.forEach((v, j) => { g += T(x + 18 + j * 30, y + 18 + i * 21, v, "middle", 13); }));
+return g;
+};
+const matFig = (s, x) => {
+const q = x === null ? "?" : nb(x);
+let g = "";
+if (s === 0) g = T(4, 40, "A ·", "start", 13) + mat(28, 14, [["3", "2"], ["4", "5"]], { r: 0 }) + T(108, 40, "B ·", "start", 13) + mat(132, 14, [["1", "4"], ["2", "−1"]], { c: 1 }) + T(208, 40, "=", "middle", 14) + mat(222, 14, [["…", q], ["…", "…"]]);
+if (s === 1) g = T(4, 40, "det", "start", 13) + mat(36, 14, [["3", "2"], ["4", "5"]]) + L(46, 22, 92, 52, "f-blue", 1.6) + L(92, 22, 46, 52, "f-accent", 1.6) + T(116, 40, "= " + q, "start", 14);
+if (s === 2) g = T(4, 40, "A⁻¹ = (1/7) ·", "start", 13) + mat(100, 14, [["5", "−2"], ["−4", "3"]]) + T(180, 40, "→ en haut à droite : " + q, "start", 12);
+if (s === 3) g = T(4, 22, "D", "start", 13) + mat(18, 6, [["3", "2"], ["4", "5"]]) + T(104, 22, "Dx", "start", 13) + mat(126, 6, [["12", "2"], ["23", "5"]], { c: 0 }) + T(4, 76, "x = Dx ÷ D = " + q, "start", 13);
+return svg(320, s === 3 ? 86 : 70, g, "calcul matriciel");
+};
+
+const tlFig = (s, x) => {
+const o = { xr: [-7, 7], yr: [-7, 7], eq: true , polys: [], pts: [], arrows: [], lab: "transformation linéaire du plan" };
+let t = "";
+if (s === 0) { o.arrows.push([0, 0, 4, 2, "f-line"]); o.pts.push([4, 2, "P", "f-dot", "r"]); if (x !== null) { o.pts.push([x, 4, "P' ?", "f-fill2", "r"]); o.arrows.push([0, 0, x, 4, "f-blue"]); } t = x === null ? "rotation de 90° autour de O" : x === -2 ? '<b class="act-ok">OP\' est bien OP tourné d\'un quart de tour</b>' : "OP' n'est pas OP tourné d'un quart de tour"; }
+if (s === 1) { o.polys.push([[[0, 0], [1, 0], [1, 1], [0, 1]], "f-soft"], [[[0, 0], [2, 1], [3, 4], [1, 3]], "f-fill2"]); o.xr = [-1, 5]; o.yr = [-1, 5]; t = "carré unité (gris) et son image (bleu) : (1 ; 0) ↦ (2 ; 1), (0 ; 1) ↦ (1 ; 3)" + (x === null ? "" : " ; aire proposée " + nb(x)); }
+if (s === 2) { o.pts.push([1, 2, "P", "f-dot", "r"], [1, -2, "f(P)", "f-dot", "r"]); if (x !== null) o.pts.push([3, x, "g(f(P)) ?", "f-fill2", "r"]); t = "f : symétrie d'axe Ox ; g : homothétie de rapport 3"; }
+if (s === 3) { o.xr = [-1, 13]; o.yr = [-5, 9]; o.H = 250; o.polys.push([[[0, 0], [2, 0], [0, 4]], "f-soft"], [[[0, 0], [2, 4], [12, -4]], "f-fill2"]); t = "triangle d'aire 4 (gris) et son image (bleu)" + (x === null ? "" : " ; aire proposée " + nb(x)); }
+return graph(o) + plain('<span class="small">' + t + "</span>");
+};
+
+Object.assign(ACTIVE, {
+matrices: {
+
+retiens: { regle: "Produit \\(AB\\) : chaque coefficient est « ligne de \\(A\\) × colonne de \\(B\\) » ; en général \\(AB \\neq BA\\). Déterminant \\(\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc\\). Si \\(\\det A \\neq 0\\), \\(A\\) est inversible et \\(A^{-1} = \\frac{1}{\\det A}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\). Système \\(A\\binom{x}{y} = \\binom{e}{f}\\) : \\(x = \\frac{D_x}{D}\\), \\(y = \\frac{D_y}{D}\\) (Cramer), où \\(D = \\det A\\) et \\(D_x\\) remplace la colonne des x par le second membre. \\(\\det(AB) = \\det A \\cdot \\det B\\) et, pour une matrice 2 × 2, \\(\\det(kA) = k^2 \\det A\\).", exemple: ["\\(\\det\\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix} = 15 - 8 = 7\\), inverse \\(\\frac{1}{7}\\begin{pmatrix} 5 & -2 \\\\ -4 & 3 \\end{pmatrix}\\)", "\\(\\det A = 3\\), \\(\\det B = -4\\) : \\(\\det(AB) = -12\\) ; \\(\\det A = 5\\) : \\(\\det(3A) = 9 \\cdot 5 = 45\\)"], piege: "\\(\\det(3A) \\neq 3\\det A\\) : chacune des deux lignes est multipliée par 3, donc le déterminant par \\(3^2 = 9\\)." },
+
+plus: [{ d: "\\(A\\) et \\(B\\) sont des matrices 2 × 2 avec \\(\\det A = 3\\) et \\(\\det B = -4\\). Que vaut \\(\\det(AB)\\) ?", ans: -12, ok: "Le déterminant d'un produit est le produit des déterminants : det(AB) = 3 · (−4) = −12.", no: "det(AB) = det A · det B." },
+{ d: "\\(A\\) est une matrice 2 × 2 avec \\(\\det A = 5\\). Que vaut \\(\\det(3A)\\) ?", ans: 45, ok: "3A multiplie les deux lignes par 3 : det(3A) = 3 · 3 · det A = 9 · 5 = 45, et non 15.", no: "Dans 3A, chaque coefficient est multiplié par 3 : calcule 3a · 3d − 3b · 3c." }],
+predict: { q: "Pour multiplier deux matrices, on…", choices: ["combine une ligne de la première avec une colonne de la seconde", "multiplie les coefficients placés au même endroit"], good: 0,
+why: "Chaque coefficient du produit AB vient d'une ligne de A et d'une colonne de B : on multiplie terme à terme et on additionne. Ce n'est pas coefficient par coefficient." },
+defis: ["\\(A = \\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix}\\) et \\(B = \\begin{pmatrix} 1 & 4 \\\\ 2 & -1 \\end{pmatrix}\\). Calcule le coefficient de AB en ligne 1, colonne 2.", "Calcule le déterminant de \\(A = \\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix}\\).", "Que vaut le coefficient en haut à droite de l'inverse \\(A^{-1}\\) ?", "Résous \\(3x + 2y = 12\\) et \\(4x + 5y = 23\\) avec Cramer : que vaut x ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => matFig(s, null), show: (x, s) => matFig(s, x),
+miss: (x, s) => ["Ligne 1 de A : (3 ; 2). Colonne 2 de B : (4 ; −1). Multiplie terme à terme et additionne.", "det = ad − bc : diagonale bleue moins diagonale rouge.", "A⁻¹ = (1 / det A) · (d −b ; −c a), et det A = 7.", "D = det A = 7 ; Dx remplace la colonne des x par (12 ; 23)."][s],
+wins: [W(10, "3 · 4 + 2 · (−1) = 10. (BA donnerait 1 · 2 + 4 · 5 = 22 à cette place : AB ≠ BA.)"), W(7, "det A = 3 · 5 − 2 · 4 = 15 − 8 = 7 ≠ 0 : A est inversible."), W(-2 / 7, "A⁻¹ = (1/7) · (5 −2 ; −4 3) : en haut à droite, −2/7. On échange a et d, on change le signe de b et c, on divise par det A."), W(2, "Dx = 12 · 5 − 2 · 23 = 14, donc x = 14 ÷ 7 = 2 ; de même y = (3 · 23 − 12 · 4) ÷ 7 = 3.")] }),
+},
+translin: {
+
+retiens: { regle: "L'image de \\(P(x ; y)\\) par l'application de matrice \\(A\\) est \\(A\\binom{x}{y}\\). Les colonnes de \\(A\\) sont les images de \\((1 ; 0)\\) et \\((0 ; 1)\\). Rotation de 90° autour de O \\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\), symétrie d'axe Ox \\(\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}\\), homothétie de centre O et de rapport k \\(\\begin{pmatrix} k & 0 \\\\ 0 & k \\end{pmatrix}\\). Les aires sont multipliées par \\(|\\det A|\\). Appliquer \\(f\\) (matrice A) puis \\(g\\) (matrice B) : matrice \\(BA\\)." },
+predict: { q: "La matrice (2 0 ; 0 2) agit sur tous les points du plan. Elle…", choices: ["agrandit tout du double depuis O", "fait tourner de 90°", "ne change rien"], good: 0,
+why: "(x ; y) ↦ (2x ; 2y) : c'est l'homothétie de centre O et de rapport 2. Les aires sont multipliées par det = 4." },
+defis: ["Rotation de 90° autour de O, de matrice \\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\). Abscisse de l'image de P(4 ; 2) ?", "Matrice \\(A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}\\). Aire de l'image du carré unité ?", "f = symétrie d'axe Ox, g = homothétie de centre O et de rapport 3. Ordonnée de l'image de P(1 ; 2) par g ∘ f (d'abord f) ?", "Matrice \\(\\begin{pmatrix} 1 & 3 \\\\ 2 & -1 \\end{pmatrix}\\). Un triangle d'aire 4 a pour image un triangle d'aire… ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => tlFig(s, null), show: (x, s) => tlFig(s, x),
+miss: (x, s) => ["Matrice × coordonnées : (0 · 4 − 1 · 2 ; 1 · 4 + 0 · 2).", "Les aires sont multipliées par |det A|.", "f(P) = (1 ; −2), puis g multiplie les coordonnées par 3.", "Facteur des aires : |det| = |1 · (−1) − 3 · 2|."][s],
+wins: [W(-2, "(x ; y) ↦ (−y ; x), donc (4 ; 2) ↦ (−2 ; 4). Les colonnes de la matrice sont les images de (1 ; 0) et (0 ; 1)."), W(5, "Le carré unité (aire 1) devient un parallélogramme d'aire |det A| = |2 · 3 − 1 · 1| = 5."), W(-6, "f : (1 ; 2) ↦ (1 ; −2), puis g : ↦ (3 ; −6). Matrice de g ∘ f : B · A = (3 0 ; 0 −3), dans cet ordre."), W(28, "det = 1 · (−1) − 3 · 2 = −7 : les aires sont multipliées par |−7| = 7, donc 4 · 7 = 28.")] }),
+},
+
+appllin: {
+retiens: { regle: "Le noyau de \\(f\\) est formé des vecteurs \\(\\vec v\\) tels que \\(A\\vec v = \\vec 0\\) ; il n'est pas réduit à \\(\\vec 0\\) exactement quand \\(\\det A = 0\\). Si \\(\\det A = 0\\), l'image est la droite engendrée par une colonne non nulle de \\(A\\). Dans une base \\((\\vec u ; \\vec v)\\), les composantes \\((\\alpha ; \\beta)\\) de \\(\\vec w\\) vérifient \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\).",
+exemple: ["\\(A = \\begin{pmatrix} 2 & -4 \\\\ 3 & -6 \\end{pmatrix}\\) : \\(2 - 4m = 0\\), noyau engendré par \\((1 ; 0{,}5)\\) ; image : la droite \\(y = 1{,}5x\\)."] },
+predict: { q: "La matrice \\(\\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}\\) envoie tous les points du plan…", choices: ["sur une même droite", "sur tout le plan", "sur l'origine seulement"], good: 0,
+why: "Les deux colonnes (1 ; 2) et (2 ; 4) sont colinéaires (det = 0) : toutes les images sont sur la droite y = 2x. Le plan est « écrasé », et toute une droite de vecteurs est envoyée sur 0 : c'est le noyau." },
+defis: ["\\(A = \\begin{pmatrix} 6 & -2 \\\\ 9 & -3 \\end{pmatrix}\\). Le noyau est engendré par \\((1 \\,;\\, m)\\). Que vaut \\(m\\) ?", "Pour cette même matrice, l'image est la droite \\(y = px\\). Que vaut \\(p\\) ?", "Base \\(\\vec u = (1 \\,;\\, 2)\\), \\(\\vec v = (1 \\,;\\, -1)\\). \\(\\vec w = (5 \\,;\\, 4) = \\alpha\\vec u + \\beta\\vec v\\). Que vaut \\(\\alpha\\) ?"],
+garde: [0, 2],
+play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["Première ligne : 6 · 1 + (−2) · m = 0. ", "L'image est engendrée par la première colonne (6 ; 9) : pente 9 ÷ 6. ", "Système α + β = 5 et 2α − β = 4 : additionne les deux équations. "][s] + tu(x)),
+wins: [W(3, "6 − 2m = 0, donc m = 3 : le vecteur (1 ; 3) est envoyé sur (0 ; 0)."), W(1.5, "Les colonnes (6 ; 9) et (−2 ; −3) sont colinéaires : l'image est la droite y = 1,5x."), W(3, "3α = 9, donc α = 3, puis β = 2 : (5 ; 4) = 3 · (1 ; 2) + 2 · (1 ; −1).")] }),
+},
+});
+
+
+
+
+
+const tree = (p) => {
+const t = (x, y, s, a = "start") => T(x, y, s, a, 11);
+let g = L(14, 80, 112, 36) + L(14, 80, 112, 124) + L(140, 36, 232, 16) + L(140, 36, 232, 56) + L(140, 124, 232, 104) + L(140, 124, 232, 144);
+g += t(118, 40, "M") + t(118, 128, "non M") + t(238, 20, "+") + t(238, 60, "−") + t(238, 108, "+") + t(238, 148, "−");
+g += t(40, 50, nb(p)) + t(40, 118, nb(+(1 - p).toFixed(4))) + t(170, 20, "0,99") + t(170, 58, "0,01") + t(170, 108, "0,05") + t(170, 146, "0,95");
+g += t(256, 20, "→ " + nb(+(0.99 * p).toFixed(5)), "start") + t(256, 108, "→ " + nb(+(0.05 * (1 - p)).toFixed(5)), "start");
+return svg(320, 156, g, "arbre : malade ou non, puis test positif ou négatif");
+};
+
+const bars = (B, xr, yr, extra = {}) => graph(Object.assign({ xr, yr, gy: 0.1, ly: 0.2, segs: B.map(([x, p, cls]) => [x, 0, x, p, cls || "f-blue", 12]), lab: "diagramme en barres d'une loi de probabilité" }, extra));
+const C5 = [1, 5, 10, 10, 5, 1], b5 = (k) => C5[k] * 0.3 ** k * 0.7 ** (5 - k);
+
+const PHI = { "-3": 0.15, "-2": 2.5, "-1": 16, 0: 50, 1: 84, 2: 97.5, 3: 99.85 };
+
+const dens = (z) => Math.exp(-(z * z) / 2) / Math.sqrt(2 * Math.PI);
+
+Object.assign(ACTIVE, {
+condbayes: {
+predict: { q: "Un test repère 99 % des malades, mais il est aussi positif chez 5 % des personnes saines. La maladie touche 1 personne sur 100. Ton test est positif : la probabilité d'être malade est environ…", choices: ["17 %", "99 %", "50 %"], good: 0,
+why: "Sur 10'000 personnes : 100 malades, dont 99 positifs ; 9'900 saines, dont 495 positives. 99 ÷ (99 + 495) ≈ 17 %. Il ne faut pas confondre P_M(+) = 99 % et P_+(M)." },
+defis: ["Même test. Règle la proportion p de malades (en %) : quelle est la plus petite valeur pour laquelle un test positif signifie « malade » plus d'une fois sur deux ?", "P(A) = 0,4 et P(A ∩ B) = 0,12. Règle P(B) pour que A et B soient indépendants."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "P(B)", min: 0.1, max: 0.9, step: 0.05 } : { k: "p", lab: "Proportion de malades (%)", min: 1, max: 20 }],
+init: (s) => (s ? { b: 0.5 } : { p: 1 }),
+fig: (st, s) => { if (!s) return tree(st.p / 100);
+const W = 300, H = 140, a = 0.4 * W, hb = st.b * H;
+let g = `<rect x="10" y="4" width="${W}" height="${H}" class="f-soft"/><rect x="10" y="${4 + H - hb}" width="${W}" height="${hb}" class="f-fill2" style="opacity:0.6"/><rect x="10" y="4" width="${a}" height="${H}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+g += T(10 + a / 2, 18, "A (0,4)", "middle", 11) + T(10 + W - 6, 4 + H - hb + 14, "B", "end", 11);
+return svg(320, 150, g, "univers : A à gauche, B en bas"); },
+out: (st, s) => { if (s) return "P(A) · P(B) = 0,4 · " + nb(st.b) + " = <b>" + nb(+(0.4 * st.b).toFixed(4)) + "</b> ; P(A ∩ B) = 0,12";
+const p = st.p / 100, a = 0.99 * p, b = 0.05 * (1 - p); return "P(+) = " + nb(+a.toFixed(5)) + " + " + nb(+b.toFixed(5)) + " = " + nb(+(a + b).toFixed(5)) + "<br>P(M sachant +) = " + nb(+a.toFixed(5)) + " ÷ " + nb(+(a + b).toFixed(5)) + " ≈ <b>" + nb(+((100 * a) / (a + b)).toFixed(1)) + " %</b>"; },
+goal: [(st) => (st.p === 5 ? "p = 5 % : P(M sachant +) = 0,0495 ÷ (0,0495 + 0,0475) ≈ 51 %. Avec 4 %, on n'a que 45 % : quand la maladie est rare, beaucoup de tests positifs sont de faux positifs." : ""),
+(st) => (Math.abs(st.b - 0.3) < 1e-9 ? "P(B) = 0,3 : P(A) · P(B) = 0,4 · 0,3 = 0,12 = P(A ∩ B), donc A et B sont indépendants. Et P_A(B) = 0,12 ÷ 0,4 = 0,3 = P(B) : savoir A ne change rien." : "")],
+miss: (st, s) => { if (s) return 0.4 * st.b < 0.12 ? "P(A) · P(B) est trop petit : augmente P(B)." : "P(A) · P(B) est trop grand : diminue P(B).";
+const p = st.p / 100, q = (0.99 * p) / (0.99 * p + 0.05 * (1 - p)); return q < 0.5 ? "Moins de 50 % : augmente la proportion de malades." : "Plus de 50 %, mais ce n'est pas la plus petite proportion : recule."; },
+ask: [{ q: "Avec 1 % de malades, quelle est la probabilité (en %, à l'unité) d'être malade quand le test est positif ?", ans: 100 * 0.0099 / 0.0594, tol: 0.5, ok: "Bayes : P(M) · P_M(+) ÷ P(+) = 0,0099 ÷ (0,0099 + 0,0495) ≈ 0,167, soit 17 %.", no: "P(M ∩ +) = 0,01 · 0,99 ; P(+) = 0,01 · 0,99 + 0,99 · 0,05 ; divise le premier par le second." },
+{ q: "Autre cas : P(A) = 0,4 et P(A ∩ B) = 0,1. Que vaut P_A(B) ?", ans: 0.25, ok: "P_A(B) = P(A ∩ B) ÷ P(A) = 0,1 ÷ 0,4 = 0,25.", no: "Définition : P_A(B) = P(A ∩ B) ÷ P(A)." }] }),
+},
+varalea: {
+
+retiens: { regle: "Loi de \\(X\\) : valeurs \\(x_i\\) et probabilités \\(p_i\\) (somme 1). Espérance (moyenne à long terme) \\(E(X) = \\sum x_i p_i\\) ; un jeu est équitable si l'espérance du gain est nulle. Variance \\(V(X) = E(X^2) - E(X)^2\\), écart-type \\(\\sigma(X) = \\sqrt{V(X)}\\). Changement d'échelle : \\(E(aX + b) = aE(X) + b\\) et \\(V(aX + b) = a^2V(X)\\).", exemple: ["Deux piles → 6 CHF, un pile → 2 CHF : \\(E = 6 \\cdot 0{,}25 + 2 \\cdot 0{,}5 = 2{,}5\\) ; prix d'entrée équitable 2,50 CHF.", "\\(E(X) = 4\\) : \\(E(3X + 2) = 14\\) ; \\(V(X) = 5\\) : \\(V(3X + 2) = 9 \\cdot 5 = 45\\).", "\\(V(X) = 6{,}25\\) : \\(\\sigma(X) = 2{,}5\\)."], piege: "Le « + b » décale les valeurs sans les disperser : il change l'espérance, pas la variance." },
+
+plus: [{ d: "\\(E(X) = 4\\). Que vaut \\(E(3X + 2)\\) ?", ans: 14, ok: "E(aX + b) = a · E(X) + b = 3 · 4 + 2 = 14 : chaque valeur est multipliée par 3 puis augmentée de 2, la moyenne aussi.", no: "Multiplie l'espérance par 3, puis ajoute 2." },
+{ d: "\\(V(X) = 5\\). Que vaut \\(V(3X + 2)\\) ?", ans: 45, ok: "V(aX + b) = a² · V(X) = 9 · 5 = 45 : le facteur compte au carré, le + 2 ne disperse pas.", no: "La variance est un carré d'écarts : le facteur 3 compte au carré, et le + 2 ne change rien." },
+{ d: "\\(V(X) = 6{,}25\\). Que vaut l'écart-type \\(\\sigma(X)\\) ?", ans: 2.5, ok: "σ(X) = √V(X) = √6,25 = 2,5 : l'écart-type est dans l'unité des valeurs.", no: "L'écart-type est la racine carrée de la variance." }],
+predict: { q: "On lance un dé : sur un 6, tu gagnes 12 CHF, sinon rien. En moyenne, une partie rapporte…", choices: ["2 CHF", "6 CHF", "12 CHF"], good: 0,
+why: "12 · 1/6 + 0 · 5/6 = 2 CHF : l'espérance pondère chaque gain par sa probabilité." },
+defis: ["On paie un prix d'entrée, puis on lance deux pièces : deux piles → on reçoit 6 CHF, un seul pile → 2 CHF, aucun → rien. Règle le prix pour que le jeu soit équitable (espérance du gain net nulle).", "X prend les valeurs 1, 2 et 3 avec les probabilités 0,2 ; 0,45 et p. Règle p pour que ce soit une loi de probabilité."],
+play: slide({
+ctl: (s) => [s ? { k: "p", lab: "p = P(X = 3)", min: 0.05, max: 0.6, step: 0.05 } : { k: "c", lab: "Prix d'entrée (CHF)", min: 0, max: 5, step: 0.5 }],
+init: (s) => (s ? { p: 0.15 } : { c: 1 }),
+fig: (st, s) => { if (s) return bars([[1, 0.2], [2, 0.45], [3, st.p, "f-accent"]], [0, 4], [0, 0.7]);
+const c = st.c, e = 2.5 - c; return bars([[6 - c, 0.25], [2 - c, 0.5], [-c, 0.25]], [-6, 7], [0, 0.6], { vl: [[e, "f-accent"]] }) + plain('<span class="small">barres : gain net G ; trait rouge : E(G)</span>'); },
+out: (st, s) => { if (s) { const S = 0.65 + st.p; return "Somme des probabilités : 0,2 + 0,45 + " + nb(st.p) + " = <b>" + nb(+S.toFixed(4)) + "</b>"; }
+return "G = " + nb(6 - st.c) + ", " + nb(2 - st.c) + " ou " + nb(-st.c) + " avec les probabilités 1/4, 1/2, 1/4<br>E(G) = 2,5 − " + nb(st.c) + " = <b>" + nb(2.5 - st.c) + " CHF</b>"; },
+goal: [(st) => (st.c === 2.5 ? "Prix 2,5 CHF : E(G) = 3,5 · 1/4 + (−0,5) · 1/2 + (−2,5) · 1/4 = 0. Jeu équitable : en moyenne, on ne gagne ni ne perd." : ""),
+(st) => (Math.abs(st.p - 0.35) < 1e-9 ? "0,2 + 0,45 + 0,35 = 1. Alors E(X) = 1 · 0,2 + 2 · 0,45 + 3 · 0,35 = 2,15." : "")],
+miss: (st, s) => (s ? (0.65 + st.p < 1 ? "La somme n'atteint pas 1 : augmente p." : "La somme dépasse 1 : diminue p.") : 2.5 - st.c > 0 ? "E(G) > 0 : le joueur gagne en moyenne, augmente le prix." : "E(G) < 0 : le joueur perd en moyenne, baisse le prix."),
+ask: [{ q: "Une loterie : gains 10, 0 et −2 CHF avec les probabilités 0,1 ; 0,5 et 0,4. Espérance du gain (CHF) ?", ans: 0.2, ok: "E = 10 · 0,1 + 0 · 0,5 + (−2) · 0,4 = 1 − 0,8 = 0,2 CHF.", no: "Multiplie chaque gain par sa probabilité, puis additionne." },
+{ q: "Avec cette loi, calcule V(X) = E(X²) − E(X)² (au centième).", ans: 0.5275, tol: 0.006, ok: "E(X²) = 0,2 + 1,8 + 3,15 = 5,15 ; V = 5,15 − 2,15² = 0,5275 ≈ 0,53 ; écart-type σ ≈ 0,73.", no: "E(X²) = 1² · 0,2 + 2² · 0,45 + 3² · 0,35 ; puis retire E(X)² = 2,15²." }] }),
+},
+binomiale: {
+
+retiens: { regle: "Schéma de Bernoulli : \\(n\\) épreuves identiques et indépendantes, chacune un succès avec la probabilité \\(p\\). \\(X\\) = nombre de succès suit \\(B(n \\,;\\, p)\\) : \\(P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}\\), où \\(\\binom{n}{k}\\) compte les chemins de l'arbre avec \\(k\\) succès. \\(E(X) = np\\)." },
+predict: { q: "On lance 3 fois une pièce. Combien de chemins de l'arbre donnent exactement 2 piles ?", choices: ["3", "2", "6"], good: 0,
+why: "PPF, PFP et FPP : 3 chemins, c'est le coefficient binomial (3 ; 2). Chacun a la probabilité 0,5³, donc P(X = 2) = 3 · 0,125 = 3/8." },
+defis: ["X suit la loi binomiale B(5 ; 0,3) : 5 épreuves, succès avec la probabilité 0,3. Sélectionne la valeur de k la plus probable.", "On lance un dé n fois. Règle n pour que P(au moins un 6) dépasse 50 %, avec n le plus petit possible."],
+play: slide({
+ctl: (s) => [s ? { k: "n", lab: "Nombre de lancers n", min: 1, max: 10 } : { k: "k", lab: "Nombre de succès k", min: 0, max: 5 }],
+init: (s) => (s ? { n: 1 } : { k: 4 }),
+fig: (st, s) => (s ? bars(Array.from({ length: 10 }, (_, i) => [i + 1, 1 - (5 / 6) ** (i + 1), i + 1 === st.n ? "f-accent" : "f-blue"]), [0, 11], [0, 1], { hl: [[0.5, "f-line"]], gy: 0.1, ly: 0.5 })
+: bars(C5.map((_, k) => [k, b5(k), k === st.k ? "f-accent" : "f-blue"]), [-0.8, 5.8], [0, 0.45])),
+out: (st, s) => (s ? "P(au moins un 6) = 1 − (5/6)^" + st.n + " ≈ <b>" + nb(+(1 - (5 / 6) ** st.n).toFixed(3)) + "</b>"
+: "P(X = " + st.k + ") = " + C5[st.k] + " · 0,3^" + st.k + " · 0,7^" + (5 - st.k) + " ≈ <b>" + nb(+b5(st.k).toFixed(3)) + "</b>"),
+goal: [(st) => (st.k === 1 ? "k = 1 : P(X = 1) = 5 · 0,3 · 0,7⁴ ≈ 0,360, la plus haute barre (k = 2 donne 0,309)." : ""),
+(st) => (st.n === 4 ? "n = 4 : 1 − (5/6)⁴ ≈ 0,518. Avec 3 lancers : 1 − (5/6)³ ≈ 0,421. « Au moins un » = 1 − « aucun »." : "")],
+miss: (st, s) => (s ? (1 - (5 / 6) ** st.n < 0.5 ? "Pas encore 50 % : augmente n." : "Plus de 50 %, mais il y a plus petit.") : "Ce n'est pas la plus haute barre."),
+ask: [{ q: "Toujours B(5 ; 0,3) : calcule P(X = 2) (au millième).", ans: b5(2), tol: 0.0006, ok: "10 chemins avec 2 succès : 10 · 0,3² · 0,7³ = 10 · 0,09 · 0,343 ≈ 0,309.", no: "N'oublie pas le coefficient : 10 chemins avec 2 succès, chacun de probabilité 0,3² · 0,7³." },
+{ q: "12 passagers, chacun présent avec la probabilité 0,8, indépendamment. Espérance du nombre de présents ?", ans: 9.6, ok: "E(X) = n · p = 12 · 0,8 = 9,6 ; variance n · p · (1 − p) = 1,92.", no: "Pour une loi binomiale, E(X) = n · p." }] }),
+},
+normale: {
+
+retiens: { regle: "Si \\(X\\) suit une loi normale de moyenne \\(\\mu\\) et d'écart-type \\(\\sigma\\) : \\(P(\\mu - \\sigma \\le X \\le \\mu + \\sigma) \\approx 68\\,\\%\\), \\(P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma) \\approx 95\\,\\%\\), \\(P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma) \\approx 99{,}7\\,\\%\\). Par symétrie, chaque moitié d'intervalle vaut la moitié (34 %, 47,5 %, 49,85 %) et chaque « queue » la moitié du reste (16 %, 2,5 %, 0,15 %)." },
+predict: { q: "Tailles d'adultes : moyenne 170 cm, écart-type 8 cm, loi normale. Quelle proportion mesure entre 162 et 178 cm ?", choices: ["environ 68 %", "environ 50 %", "environ 95 %"], good: 0,
+why: "162 et 178 sont à un écart-type de la moyenne : environ 68 % des personnes (règle 68-95-99,7)." },
+defis: ["Même modèle (μ = 170 cm, σ = 8 cm). Règle l'intervalle [a ; b] centré sur la moyenne qui contient environ 95 % des personnes.", "Règle maintenant un intervalle [a ; b] qui contient environ 81,5 % des personnes."],
+play: slide({
+ctl: () => [{ k: "a", lab: "Borne a (cm)", min: 146, max: 194, step: 8 }, { k: "b", lab: "Borne b (cm)", min: 146, max: 194, step: 8 }],
+init: (s) => (s ? { a: 146, b: 194 } : { a: 162, b: 178 }),
+fig: (st) => { const za = (st.a - 170) / 8, zb = (st.b - 170) / 8;
+return graph({ xr: [-3.75, 3.75], yr: [-0.03, 0.43], gx: 1, lx: 1, gy: 0.1, ly: 1, fy: () => "", fx: (v) => nb(170 + 8 * v), fns: [{ f: dens }], polys: za < zb ? [[shade(dens, z0, za, zb), "f-fill2"]] : [], vl: [[0, "f-line"]], lab: "courbe en cloche, μ = 170, σ = 8" }) + plain('<span class="small">graduations : μ − 3σ = 146, …, μ + 3σ = 194</span>'); },
+out: (st) => (st.a >= st.b ? "Choisis a plus petit que b." : "P(" + st.a + " ≤ X ≤ " + st.b + ") ≈ <b>" + nb(PHI[(st.b - 170) / 8] - PHI[(st.a - 170) / 8]) + " %</b><br><span class=\"small\">a = μ " + ((st.a - 170) / 8 < 0 ? "− " + -(st.a - 170) / 8 : "+ " + (st.a - 170) / 8) + "σ ; b = μ " + ((st.b - 170) / 8 < 0 ? "− " + -(st.b - 170) / 8 : "+ " + (st.b - 170) / 8) + "σ</span>"),
+goal: [(st) => (st.a === 154 && st.b === 186 ? "[154 ; 186] = [μ − 2σ ; μ + 2σ] : environ 95 % des personnes." : ""),
+(st) => (st.a < st.b && PHI[(st.b - 170) / 8] - PHI[(st.a - 170) / 8] === 81.5 ? "[" + st.a + " ; " + st.b + "] : on coupe à la moyenne, " + (st.a === 162 ? "34 % + 47,5 %" : "47,5 % + 34 %") + " = 81,5 %." : "")],
+miss: (st, s) => (st.a >= st.b ? "" : s ? "On peut couper à la moyenne : 34 % d'un côté (1σ), 47,5 % de l'autre (2σ)." : (st.a + st.b) / 2 !== 170 ? "L'intervalle doit être centré sur 170." : "Centré, mais pas la bonne largeur : 95 % correspond à 2 écarts-types."),
+ask: [{ q: "Quel pourcentage de personnes mesure moins de 154 cm ?", ans: 2.5, ok: "Hors de [154 ; 186], il reste 5 %, partagé également : 2,5 % de chaque côté.", no: "Ce qui reste hors de l'intervalle à 95 % se partage en deux queues égales." },
+{ q: "Sur 400 personnes, combien mesurent plus de 186 cm (environ) ?", ans: 10, ok: "P(X > 186) = 2,5 %, et 400 · 0,025 = 10 personnes.", no: "186 = μ + 2σ : au-dessus, il reste 2,5 %." }] }),
+},
+});
+
+
+
+
+const toi = (cp, wins) => hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(cp[s] + "<br>" + tu(x)), wins });
+Object.assign(ACTIVE, {
+limites: {
+retiens: { regle: "Si le dénominateur ne s'annule pas en \\(a\\), on remplace \\(x\\) par \\(a\\). Forme \\(\\frac{0}{0}\\) : on factorise le numérateur par \\((x - a)\\), on simplifie, puis on remplace \\(x\\) par \\(a\\).", exemple: ["\\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} (x + 3) = 6\\)", "\\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2} = \\lim_{x \\to 2} (x + 3) = 5\\)"], piege: "\\(\\frac{0}{0}\\) n'est pas un résultat : c'est le signal qu'il faut simplifier." },
+predict: { q: "Que vaut \\(\\frac{x^2 - 9}{x - 3}\\) pour \\(x = 3{,}001\\) ?", choices: ["environ 6", "environ 0", "on ne peut pas le calculer"], good: 0,
+why: "Pour x ≠ 3, (x² − 9) ÷ (x − 3) = x + 3 : en 3,001, elle vaut 6,001. En x = 3, on obtient 0 ÷ 0, mais la limite vaut 6." },
+defis: ["Calcule \\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\).", "Calcule \\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2}\\)."],
+play: toi(["x² − 9 = (x − 3)(x + 3) : simplifie par (x − 3), puis remplace x par 3", "x² + x − 6 = (x − 2)(x + 3) : simplifie, puis remplace x par 2"],
+[W(6, "(x − 3)(x + 3) ÷ (x − 3) = x + 3, qui vaut 6 en x = 3."), W(5, "x² + x − 6 = (x − 2)(x + 3) : il reste x + 3, qui vaut 5 en x = 2.")]),
+},
+limitinf: {
+retiens: { regle: "À l'infini, une fraction rationnelle se comporte comme le quotient de ses termes de plus haut degré. Mêmes degrés en haut et en bas : la limite est le quotient des coefficients dominants.", exemple: ["\\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5} = \\frac{6}{2} = 3\\)", "\\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7} = \\frac{3}{4}\\)"] },
+predict: { q: "Que devient \\(\\frac{6x^2 + 1}{2x^2 - 5}\\) quand \\(x\\) devient très grand (1'000, 1'000'000…) ?", choices: ["elle s'approche de 3", "elle devient énorme", "elle s'approche de 0"], good: 0,
+why: "Pour x très grand, le + 1 et le − 5 ne comptent presque plus : 6x² ÷ 2x² = 3." },
+defis: ["Calcule \\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5}\\).", "Calcule \\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7}\\) (fraction acceptée)."],
+play: toi(["Garde seulement les termes de plus haut degré : 6x² en haut, 2x² en bas", "Termes dominants : 3x en haut, 4x en bas"],
+[W(3, "6x² ÷ 2x² = 3 : les autres termes deviennent négligeables."), W(0.75, "3x ÷ 4x = 3/4, aussi en −∞ : les x se simplifient.")]),
+},
+asymptotes: {
+retiens: { regle: "Asymptote verticale \\(x = a\\) : le dénominateur s'annule en \\(a\\) (et pas le numérateur). Asymptote horizontale \\(y = b\\) : \\(b\\) est la limite de \\(f(x)\\) à l'infini.", exemple: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\) : asymptotes \\(x = 3\\) et \\(y = 2\\)."] },
+predict: { q: "\\(f(x) = \\frac{2x + 1}{x - 3}\\). Que fait la courbe près de \\(x = 3\\) ?", choices: ["elle part vers l'infini", "elle passe par 0", "elle vaut 7"], good: 0,
+why: "En x = 3, le dénominateur vaut 0 et le numérateur 7 : f(x) = 7 ÷ (très petit) devient énorme. La droite x = 3 est une asymptote verticale." },
+defis: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\). Son asymptote verticale a pour équation \\(x = a\\). Que vaut \\(a\\) ?", "Même fonction : son asymptote horizontale a pour équation \\(y = b\\). Que vaut \\(b\\) ?"],
+play: toi(["Cherche où le dénominateur x − 3 s'annule", "Limite à l'infini : 2x ÷ x"],
+[W(3, "x − 3 = 0 pour x = 3, où le numérateur vaut 7 : asymptote verticale x = 3."), W(2, "À l'infini, (2x + 1) ÷ (x − 3) ≈ 2x ÷ x = 2 : asymptote horizontale y = 2.")]),
+},
+continuite: {
+retiens: { regle: "\\(f\\) est continue en \\(a\\) si \\(\\lim_{x \\to a} f(x) = f(a)\\). Pour une fonction par morceaux, les deux formules doivent donner la même valeur au point de raccord.", exemple: ["\\(x + 1\\) si \\(x < 2\\), \\(x^2 + k\\) si \\(x \\ge 2\\) : \\(3 = 4 + k\\), donc \\(k = -1\\).", "\\(g(x) = \\frac{x^2 - 16}{x - 4} = x + 4\\) pour \\(x \\neq 4\\) : on pose \\(g(4) = 8\\)."] },
+predict: { q: "\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour que la courbe ne fasse pas de saut en 2…", choices: ["les deux formules doivent donner la même valeur en 2", "il faut k = 0", "c'est impossible"], good: 0,
+why: "À gauche, la courbe arrive à la hauteur 2 + 1 = 3 ; à droite, elle part de 4 + k. Sans saut : 4 + k = 3." },
+defis: ["\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour quelle valeur de \\(k\\) est-elle continue ?", "\\(g(x) = \\frac{x^2 - 16}{x - 4}\\) pour \\(x \\neq 4\\). Quelle valeur faut-il donner à \\(g(4)\\) pour que \\(g\\) soit continue ?"],
+play: toi(["Valeur à gauche en 2 : 2 + 1 = 3 ; valeur à droite : 4 + k", "x² − 16 = (x − 4)(x + 4) : simplifie, puis prends la limite en 4"],
+[W(-1, "4 + k = 3, donc k = −1 : les deux morceaux se rejoignent au point (2 ; 3)."), W(8, "g(x) = x + 4 pour x ≠ 4, de limite 8 : on pose g(4) = 8.")]),
+},
+etudefct: {
+retiens: { regle: "Les extremums se cherchent là où \\(f'\\) s'annule en changeant de signe : de + à −, maximum local ; de − à +, minimum local. La valeur de l'extremum est \\(f(a)\\), pas \\(a\\).", exemple: ["\\(f(x) = x^3 - 12x\\) : \\(f'(x) = 3(x - 2)(x + 2)\\), maximum local \\(f(-2) = 16\\).", "\\(g(x) = x + \\frac{9}{x}\\) (\\(x > 0\\)) : \\(g'(x) = 1 - \\frac{9}{x^2}\\), minimum \\(g(3) = 6\\)."] },
+predict: { q: "\\(f(x) = x^3 - 12x\\). Où chercher ses extremums ?", choices: ["là où f'(x) = 0", "là où f(x) = 0", "en x = 0"], good: 0,
+why: "Un extremum est un sommet ou un creux : la tangente y est horizontale, donc f'(x) = 0 (et f' change de signe)." },
+defis: ["\\(f(x) = x^3 - 12x\\). Quelle est la valeur de son maximum local ?", "\\(g(x) = x + \\frac{9}{x}\\) pour \\(x > 0\\). Quelle est la valeur de son minimum ?"],
+play: toi(["f'(x) = 3x² − 12 = 3(x − 2)(x + 2) : f' passe de + à − en −2. Calcule f(−2)", "g'(x) = 1 − 9 ÷ x² s'annule en x = 3. Calcule g(3)"],
+[W(16, "f(−2) = −8 + 24 = 16 : maximum local au point (−2 ; 16)."), W(6, "g(3) = 3 + 3 = 6 : minimum au point (3 ; 6).")]),
+},
+derivseconde: {
+retiens: { regle: "Point d'inflexion : la courbe change de concavité, \\(f''\\) s'annule en changeant de signe. \\(f'' > 0\\) : courbe tournée vers le haut (convexe) ; \\(f'' < 0\\) : vers le bas (concave).", exemple: ["\\(f(x) = x^3 - 6x^2 + 5x\\) : \\(f''(x) = 6x - 12\\), inflexion en \\(x = 2\\).", "\\(f(x) = x^4 - 6x^2\\) : \\(f''(x) = 12x^2 - 12\\), inflexions en \\(x = \\pm 1\\)."] },
+predict: { q: "La courbe de \\(f(x) = x^3\\) est tournée vers le bas pour \\(x < 0\\) et vers le haut pour \\(x > 0\\). Que vaut \\(f''(0)\\) ?", choices: ["0", "3", "6"], good: 0,
+why: "f'(x) = 3x², f''(x) = 6x : f''(0) = 0, et f'' passe de − à + en 0. C'est un point d'inflexion." },
+defis: ["\\(f(x) = x^3 - 6x^2 + 5x\\). En quelle abscisse a-t-elle un point d'inflexion ?", "\\(f(x) = x^4 - 6x^2\\). Quelle est la plus grande abscisse d'un point d'inflexion ?"],
+play: toi(["f'(x) = 3x² − 12x + 5, puis f''(x) = 6x − 12 : résous f''(x) = 0", "f''(x) = 12x² − 12 : résous f''(x) = 0"],
+[W(2, "f''(x) = 6x − 12 s'annule en 2 et change de signe : inflexion en x = 2."), W(1, "12x² − 12 = 0 pour x = −1 ou x = 1 (f'' change de signe en chacun) : la plus grande est 1.")]),
+},
+combi: {
+retiens: { regle: "L'ordre compte (podium) : \\(n(n - 1)(n - 2) \\ldots\\). L'ordre ne compte pas (groupe) : on divise par le nombre d'ordres d'un même groupe, \\(k!\\) : \\(\\binom{n}{k}\\).", exemple: ["Podium avec 6 finalistes : \\(6 \\cdot 5 \\cdot 4 = 120\\).", "3 délégués parmi 7 : \\(\\binom{7}{3} = \\frac{7 \\cdot 6 \\cdot 5}{3!} = 35\\)."] },
+predict: { q: "Trois coureurs A, B et C. Combien d'ordres d'arrivée sont possibles ?", choices: ["6", "3", "9"], good: 0,
+why: "ABC, ACB, BAC, BCA, CAB, CBA : 3 choix pour la 1re place, 2 pour la 2e, 1 pour la 3e, soit 3 · 2 · 1 = 6." },
+defis: ["6 athlètes disputent une finale. Combien de podiums (or, argent, bronze) sont possibles ?", "Combien de groupes de 3 délégués (sans rôle particulier) peut-on former dans un groupe de 7 élèves ?"],
+play: toi(["6 choix pour l'or, puis 5 pour l'argent, puis 4 pour le bronze", "Si l'ordre comptait : 7 · 6 · 5. Chaque groupe est compté 3! = 6 fois"],
+[W(120, "6 · 5 · 4 = 120 : ici l'ordre compte."), W(35, "7 · 6 · 5 = 210 ordres, divisés par 3! = 6 : 35 groupes.")]),
+},
+probaxiomes: {
+retiens: { regle: "Issues équiprobables : \\(P(A) = \\frac{\\text{cas favorables}}{\\text{cas possibles}}\\). Réunion : \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\).", exemple: ["Deux dés, somme 7 : 6 couples sur 36, \\(P = \\frac{1}{6}\\).", "\\(P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7\\)"] },
+predict: { q: "On lance deux dés et on additionne. Quelle somme est la plus probable ?", choices: ["7", "12", "elles sont toutes aussi probables"], good: 0,
+why: "7 s'obtient de 6 façons (1 + 6, 2 + 5, …, 6 + 1) ; 12 d'une seule (6 + 6). Les 36 couples sont équiprobables, pas les sommes." },
+defis: ["On lance deux dés. Probabilité d'obtenir une somme de 7 ? (fraction acceptée)", "\\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\) et \\(P(A \\cap B) = 0{,}2\\). Que vaut \\(P(A \\cup B)\\) ?"],
+play: toi(["Compte les couples (dé 1 ; dé 2) de somme 7 parmi les 36", "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"],
+[W(1 / 6, "6 couples sur 36 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1). P = 6/36 = 1/6."), W(0.7, "0,5 + 0,4 − 0,2 = 0,7 : l'intersection est retirée une fois.")]),
+},
+probarbre: {
+retiens: { regle: "Le long d'un chemin de l'arbre, on multiplie les probabilités. Avec remise, l'urne est la même au 2e tirage ; sans remise, il y a un objet de moins.", exemple: ["3 rouges, 2 bleues, avec remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{3}{5} = 0{,}36\\).", "Sans remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{2}{4} = 0{,}3\\)."] },
+predict: { q: "Une urne contient 2 boules rouges et 3 bleues. On tire deux boules avec remise. La probabilité de tirer deux rouges vaut…", choices: ["2/5 · 2/5 = 0,16", "2/5 + 2/5", "2/5"], good: 0,
+why: "Sur l'arbre, le chemin rouge puis rouge a la probabilité 2/5 · 2/5 : le long d'un chemin, on multiplie." },
+defis: ["Urne : 3 boules rouges et 2 bleues. Deux tirages avec remise : probabilité de tirer deux rouges ?", "Même urne, deux tirages sans remise : probabilité de tirer deux rouges ?"],
+play: toi(["Avec remise, chaque tirage donne rouge avec la probabilité 3/5", "Sans remise : 3/5 au 1er tirage, puis il reste 2 rouges sur 4"],
+[W(0.36, "3/5 · 3/5 = 9/25 = 0,36."), W(0.3, "3/5 · 2/4 = 6/20 = 0,3 : moins qu'avec remise.")]),
+},
+});
 })();
 
 
@@ -230,849 +738,614 @@ null,
 
 
 (function () {
-if (typeof manipLesson === "undefined" || typeof ACTIVE === "undefined") return;
-const M = MANIP, nb = M.nb, esc = M.esc, clamp = M.clamp;
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const T = (x, y, s, a = "middle", sz = 12, ex = "") => (ex = ex.replace(/ fill="([^"]+)"/, ' style="fill:$1"'), `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="f-txt" text-anchor="${a}" font-size="${sz}"${ex}>${s}</text>`);
-const term = (c, l, first) => { const s = c < 0 ? (first ? "−" : " − ") : first ? "" : " + "; const a = Math.abs(c); return s + (l ? (a === 1 ? "" : a) + l : a); };
-const poly = (ts) => { const f = ts.filter(([c]) => c !== 0); return f.length ? f.map(([c, l], i) => term(c, l, i === 0)).join("") : "0"; };
+
+const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
+const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const plain = (html) => `<div class="act-out">${html}</div>`;
+const parseNum = (s) => Number(String(s).replace(/,/g, ".").replace(/−/g, "-").replace(/\s|'/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
+
+const tri = (p) => "(" + p.map(nb).join(" ; ") + ")";
 
 
-const set = (id, o) => { Object.defineProperty(ACTIVE, id, { get: () => o, set: () => {}, enumerable: true, configurable: true }); };
+const rq = (n) => { const r = Math.sqrt(n); return Math.abs(r - Math.round(r)) < 1e-9 ? " = " + nb(Math.round(r)) : " ≈ " + nb(+r.toFixed(2)); };
+const rt = (n) => { const r = Math.sqrt(n); return Math.abs(r - Math.round(r)) < 1e-9 ? nb(Math.round(r)) : "√" + nb(n) + " ≈ " + nb(+r.toFixed(2)); };
+
+const sg = (v) => (v < 0 ? " − " + nb(-v) : " + " + nb(v));
+const par = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+const add = (a, b) => a.map((v, i) => v + b[i]), mul = (k, a) => a.map((v) => k * v), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 
-
-const TS = { x2: [40, 40], x: [40, 14], 1: [14, 14] }, LAB = { x2: "x²", x: "x", 1: "" };
-const tile = (t, s, w, h, lab) => { const [W, H] = w ? [w, h] : TS[t], neg = s < 0, L = lab != null ? lab : LAB[t];
-return `<rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="2" fill="${neg ? "var(--bad-soft)" : "var(--blue)"}" stroke="${neg ? "var(--bad)" : "var(--ink)"}" stroke-width="1.2"${neg ? ' stroke-dasharray="3 2"' : ""}/>` +
-(L || neg ? `<text y="${Math.min(H / 2 - 1, 4)}" text-anchor="middle" font-size="${H < 14 ? 10 : 12}" font-weight="700" fill="${neg ? "var(--bad)" : "#fff"}" style="pointer-events:none">${neg ? "−" : ""}${H < 14 && W < 14 ? "" : L}</text>` : ""); };
-
-
-{
-const E = [
-{ e: [[3, "x"], [4, "1"], [-1, "x"], [-2, "1"]], txt: "3x + 4 − x − 2" },
-{ e: [[2, "x2"], [3, "x"], [-1, "x2"], [-1, "x"], [-3, "1"]], txt: "2x² + 3x − x² − x − 3" },
-{ e: [[-1, "x2"], [2, "x"], [2, "x2"], [-3, "x"], [1, "1"]], txt: "−x² + 2x + 2x² − 3x + 1" }];
-const BINS = [{ x: 4, y: 150, w: 108, h: 118, t: "x2", lab: "carrés x²" }, { x: 116, y: 150, w: 104, h: 118, t: "x", lab: "barres x" }, { x: 224, y: 150, w: 92, h: 118, t: "1", lab: "unités" }];
-const lit = { x2: "x²", x: "x", 1: "" };
-const homes = (e) => { const out = [], labs = []; let x = 8, y = 26;
-e.forEach(([c, t]) => { const [w, h] = TS[t], n = Math.abs(c), gw = n * (w + 4) - 4; if (x + gw > 312) { x = 8; y += 62; }
-labs.push({ x: x + gw / 2, y, s: (c < 0 ? "− " : out.length ? "+ " : "") + (n === 1 && t !== "1" ? "" : n) + lit[t] });
-for (let i = 0; i < n; i++) out.push({ t, s: Math.sign(c), hx: x + i * (w + 4) + w / 2, hy: y + 10 + h / 2 + 4 });
-x += gw + 18; });
-return { tiles: out, labs }; };
-const layout = (st) => BINS.forEach((B, b) => { let x = B.x + 6, y = B.y + 26, rowH = 0;
-st.tiles.forEach((T0) => { if (T0.bin !== b || T0.gone) return; const [w, h] = TS[T0.t]; if (x + w > B.x + B.w - 4) { x = B.x + 6; y += rowH + 4; rowH = 0; } T0.x = x + w / 2; T0.y = y + h / 2; x += w + 4; rowH = Math.max(rowH, h); }); });
-const place = (st, i, b) => { const T0 = st.tiles[i];
-if (BINS[b].t !== T0.t) { T0.bin = -1; T0.x = T0.hx; T0.y = T0.hy; st.msg = { x2: "Un carré x²", x: "Une barre x", 1: "Une unité" }[T0.t] + " ne va pas avec les " + BINS[b].lab + " : ce ne sont pas des termes semblables."; return; }
-T0.bin = b; st.msg = "";
-const j = st.tiles.findIndex((U, k) => k !== i && U.bin === b && !U.gone && U.s === -T0.s);
-if (j >= 0) { T0.gone = st.tiles[j].gone = true; st.msg = "+" + (lit[T0.t] || "1") + " et −" + (lit[T0.t] || "1") + " s'annulent : une paire nulle, on l'enlève."; }
-layout(st); };
-const sums = (st) => { const s = { x2: 0, x: 0, 1: 0 }; st.tiles.forEach((U) => { if (U.bin >= 0 && !U.gone) s[U.t] += U.s; }); return s; };
-const want = (step) => { const s = { x2: 0, x: 0, 1: 0 }; E[step].e.forEach(([c, t]) => (s[t] += c)); return s; };
-const res = (s) => poly([[s.x2, "x²"], [s.x, "x"], [s[1], ""]]);
-set("reduire", {
-
-retiens: { exemple: ["\\(3x + 4 - x - 2 = 2x + 2\\).", "\\(2x^2 + 3x - x^2 - x - 3 = x^2 + 2x - 3\\).", "\\(-x^2 + 2x + 2x^2 - 3x + 1 = x^2 - x + 1\\)."] },
-predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
-defis: ["Range les tuiles de 3x + 4 − x − 2 dans les bacs : chaque tuile avec celles de même forme.", "Range celles de 2x² + 3x − x² − x − 3.", "Et celles de −x² + 2x + 2x² − 3x + 1."],
-play: manipLesson({ W: 320, H: 276, aria: "tuiles algébriques à ranger dans trois bacs",
-note: "Glisse chaque tuile dans le bac de sa forme (ou touche une tuile, puis un bac). Une tuile rouge et une bleue de même forme s'annulent.",
-init: (step) => { const h = homes(E[step].e); return { tiles: h.tiles.map((U) => Object.assign(U, { x: U.hx, y: U.hy, bin: -1, gone: false })), labs: h.labs, sel: -1, msg: "" }; },
-handles: (st) => BINS.map((B, b) => ({ x: B.x, y: B.y, label: "bac des " + B.lab, svg: `<rect width="${B.w}" height="${B.h}" rx="8" class="m-zone${st.sel >= 0 ? " m-zone-on" : ""}"/>` + T(B.w / 2, 17, B.lab, "middle", 12, ' font-weight="700"'), hit: { x: 0, y: 0, w: B.w, h: B.h } }))
-.concat(st.tiles.map((U, i) => ({ x: U.x, y: U.y, off: U.gone, sel: st.sel === i, label: (U.s < 0 ? "tuile négative " : "tuile ") + { x2: "x²", x: "x", 1: "1" }[U.t], svg: tile(U.t, U.s), hit: { x: -TS[U.t][0] / 2 - 6, y: -TS[U.t][1] / 2 - 7, w: TS[U.t][0] + 12, h: TS[U.t][1] + 14 } }))),
-grab: (st) => { st.msg = ""; },
-move: (st, k, p) => { if (k < 3) return; const U = st.tiles[k - 3]; U.x = clamp(p.x, 6, 314); U.y = clamp(p.y, 6, 270); },
-drop: (st, k, p) => { if (k < 3) return; const i = k - 3, b = M.zoneAt(BINS, p, 4); st.sel = -1; if (b >= 0) place(st, i, b); else { const U = st.tiles[i]; U.bin = -1; U.x = U.hx; U.y = U.hy; layout(st); } },
-tap: (st, k) => { if (k < 3) { if (st.sel >= 0) { place(st, st.sel, k); st.sel = -1; } else st.msg = "Touche d'abord une tuile, puis son bac."; return; } st.sel = st.sel === k - 3 ? -1 : k - 3; },
-draw: (st, step) => T(160, 14, E[step].txt, "middle", 14, ' font-weight="700"') + st.labs.map((l) => T(l.x, l.y + 4, l.s, "middle", 11, ' fill="var(--ink-soft)"')).join(""),
-out: (st) => { const left = st.tiles.filter((U) => U.bin < 0 && !U.gone).length; return left ? `Dans les bacs : <b>${res(sums(st))}</b> <span class="small muted">· ${left} tuile${left > 1 ? "s" : ""} à ranger</span>` : `Forme réduite : <b>${res(sums(st))}</b>`; },
-hint: (st) => st.msg,
-goal: [0, 1, 2].map((s) => (st) => (st.tiles.every((U) => U.bin >= 0 || U.gone) ? E[s].txt + " = " + res(want(s)) + " : on a regroupé les tuiles de même forme, et les paires +/− se sont annulées." : "")),
-}),
-});
+let UID = 0;
+const graph = (o) => {
+const W = 320, m = 6, ml = m + (o.pad || 0), xr = o.xr, yr = o.yr, ux = (W - m - ml) / (xr[1] - xr[0]);
+const H = o.H || 230, uy = (H - 2 * m) / (yr[1] - yr[0]);
+const X = (v) => +(ml + (v - xr[0]) * ux).toFixed(1), Y = (v) => +(H - m - (v - yr[0]) * uy).toFixed(1), id = "c34b" + ++UID;
+const gx = o.gx || 1, gy = o.gy || 1, lx = o.lx || gx * 2, ly = o.ly || gy * 2, fy = o.fy || nb, fx = o.fx || nb;
+let g = "", c = "";
+for (let v = Math.ceil(xr[0] / gx) * gx; v <= xr[1] + 1e-9; v += gx) g += L(X(v), Y(yr[0]), X(v), Y(yr[1]), "f-grid", 0.7);
+for (let v = Math.ceil(yr[0] / gy) * gy; v <= yr[1] + 1e-9; v += gy) g += L(X(xr[0]), Y(v), X(xr[1]), Y(v), "f-grid", 0.7);
+const y0 = Math.min(Math.max(0, yr[0]), yr[1]), x0 = Math.min(Math.max(0, xr[0]), xr[1]);
+g += L(X(xr[0]), Y(y0), X(xr[1]), Y(y0), "f-line", 1.2) + L(X(x0), Y(yr[0]), X(x0), Y(yr[1]), "f-line", 1.2);
+let tk = "";
+for (let v = Math.ceil(xr[0] / lx) * lx; v <= xr[1] + 1e-9; v += lx) if (Math.abs(v) > 1e-9 && v < xr[1] - 1e-9) tk += T(X(v), Math.min(Y(y0) + 13, H - 2), fx(+v.toFixed(6)), "middle", 10, "f-txt f-tick");
+for (let v = Math.ceil(yr[0] / ly) * ly; v <= yr[1] + 1e-9; v += ly) if (Math.abs(v) > 1e-9 && v < yr[1] - 1e-9) tk += T(Math.max(X(x0) - 4, o.pad ? ml - 3 : 24), Y(v) + 3.5, fy(+v.toFixed(6)), "end", 10, "f-txt f-tick");
+for (const [P, cls, op] of o.polys || []) c += `<polygon points="${P.map(([x, y]) => X(x) + "," + Y(Math.max(yr[0], Math.min(yr[1], y)))).join(" ")}" class="${cls || "f-fill2"}" style="stroke:none;opacity:${op || 0.7}"/>`;
+const span = yr[1] - yr[0];
+for (const F of o.fns || []) {
+const a = Math.max(xr[0], F.from ?? -Infinity), b = Math.min(xr[1], F.to ?? Infinity), N = 300; let d = "", prev = null;
+for (let i = 0; i <= N; i++) { const x = a + ((b - a) * i) / N, y = F.f(x);
+if (!isFinite(y) || y < yr[0] - span || y > yr[1] + span || (prev !== null && Math.abs(y - prev) > span)) { prev = null; continue; }
+d += (prev === null ? "M" : "L") + X(x) + "," + Y(y) + " "; prev = y; }
+if (d) c += `<path d="${d}" class="${F.cls || "f-blue"}" fill="none" stroke-width="${F.w || 2.4}"${F.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
 }
-
-
-
-{
-const SX = 62, SU = 26, RX = 36, RY = 38;
-const sz = (p) => (p === "x" ? SX : SU);
-const SRC = [{ t: "x2", x: 258, y: 72, w: SX, h: SX }, { t: "x", x: 258, y: 136, w: SX, h: SU }, { t: "1", x: 258, y: 180, w: SU, h: SU }];
-const NAME = { x2: "un carré x²", x: "une barre x", 1: "une unité" };
-const cells = (D) => { const out = []; let y = RY; D.left.forEach((a) => { let x = RX; D.top.forEach((b) => { const t = a === "x" && b === "x" ? "x2" : a === "x" || b === "x" ? "x" : "1"; out.push({ x, y, w: sz(b), h: sz(a), t, a, b }); x += sz(b); }); y += sz(a); }); return out; };
-const sideTxt = (ps) => { const n = ps.filter((p) => p === "x").length, u = ps.length - n; return n && u ? (n === 1 ? "" : n) + "x + " + u : n ? (n === 1 ? "" : n) + "x" : String(u); };
-const area = (D) => { const s = { x2: 0, x: 0, 1: 0 }; cells(D).forEach((c) => s[c.t]++); return poly([[s.x2, "x²"], [s.x, "x"], [s[1], ""]]); };
-const mk = (DEF, ASK) => manipLesson({ W: 320, H: (s) => Math.max(206, RY + DEF[s].left.reduce((a, p) => a + sz(p), 0) + 16), aria: "rectangle à remplir de tuiles",
-note: "Glisse une tuile de droite dans une case du rectangle. Ensuite, touche simplement les autres cases : la dernière tuile choisie s'y pose. Touche une case pleine pour la vider.",
-init: (step) => ({ cells: cells(DEF[step]).map((c) => Object.assign(c, { on: false })), sel: null, drag: null, msg: "" }),
-handles: (st) => st.cells.map((c, i) => ({ x: c.x, y: c.y, label: "case " + (i + 1) + (c.on ? " (pleine)" : " (vide)"),
-svg: c.on ? `<g transform="translate(${c.w / 2} ${c.h / 2})">${tile(c.t, 1, c.w - 2, c.h - 2, c.t === "x2" ? "x²" : c.t === "x" ? "x" : "")}</g>` : `<rect x="1" y="1" width="${c.w - 2}" height="${c.h - 2}" fill="var(--paper)" stroke="var(--line)" stroke-dasharray="3 3"/>`,
-hit: { x: 0, y: 0, w: c.w, h: c.h } }))
-.concat(SRC.map((S) => { const d = st.drag === S.t; return { x: d ? st.dx : S.x, y: d ? st.dy : S.y, sel: st.sel === S.t, label: "pièce " + { x2: "x²", x: "x", 1: "1" }[S.t] + (st.sel === S.t ? " (choisie)" : ""),
-svg: tile(S.t, 1, S.w, S.h), hit: { x: -Math.max(S.w, 40) / 2 - 2, y: -Math.max(S.h, 34) / 2 - 2, w: Math.max(S.w, 40) + 4, h: Math.max(S.h, 34) + 4 } }; })),
-grab: (st, k) => { st.msg = ""; const n = st.cells.length; if (k >= n) { st.drag = SRC[k - n].t; st.dx = SRC[k - n].x; st.dy = SRC[k - n].y; } },
-move: (st, k, p) => { if (k >= st.cells.length) { st.dx = clamp(p.x, 10, 310); st.dy = clamp(p.y, 10, 260); } },
-drop: (st, k, p) => { const n = st.cells.length; st.drag = null; if (k < n) return; const t = SRC[k - n].t; st.sel = t;
-let i = M.zoneAt(st.cells, p, 0); if (i < 0) i = M.zoneAt(st.cells, p, 10); if (i >= 0) fill(st, i, t); },
-tap: (st, k) => { const n = st.cells.length; st.drag = null; if (k >= n) { const t = SRC[k - n].t; st.sel = st.sel === t ? null : t; st.msg = st.sel ? "Touche maintenant les cases où va " + NAME[t] + "." : ""; return; }
-const c = st.cells[k]; if (c.on) { c.on = false; st.msg = ""; return; } if (!st.sel) { st.msg = "Choisis d'abord une tuile à droite : glisse-la ou touche-la."; return; } fill(st, k, st.sel); },
-draw: (st, step) => { const D = DEF[step]; let g = "", x = RX, y = RY;
-D.top.forEach((p) => { g += T(x + sz(p) / 2, RY - 8, p, "middle", 13, ' font-weight="700" fill="var(--margin)"'); x += sz(p); });
-D.left.forEach((p) => { g += T(RX - 8, y + sz(p) / 2 + 5, p, "end", 13, ' font-weight="700" fill="var(--margin)"'); y += sz(p); });
-g += `<rect x="${RX}" y="${RY}" width="${x - RX}" height="${y - RY}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-g += T(RX, 16, D.txt, "start", 14, ' font-weight="700"') + SRC.map((S) => T(S.x + (S.t === "1" ? 20 : 37), S.y + 4, { x2: "x²", x: "x", 1: "1" }[S.t], "start", 12, ' fill="var(--ink-soft)"')).join("");
-return g; },
-out: (st) => { const s = { x2: 0, x: 0, 1: 0 }; st.cells.forEach((c) => c.on && s[c.t]++); const left = st.cells.filter((c) => !c.on).length;
-return `Aire posée : <b>${poly([[s.x2, "x²"], [s.x, "x"], [s[1], ""]])}</b>${left ? ` <span class="small muted">· ${left} case${left > 1 ? "s" : ""} vide${left > 1 ? "s" : ""}</span>` : ""}`; },
-hint: (st) => st.msg,
-goal: DEF.map((D) => (st) => (st.cells.every((c) => c.on) ? D.txt + " = " + area(D) + ". " + D.msg : "")),
-ask: ASK });
-function fill(st, i, t) { const c = st.cells[i];
-if (c.on) { st.msg = "Cette case est déjà pleine."; return; }
-if (c.t !== t) { st.msg = "Cette case mesure " + c.b + " sur " + c.a + " : il y faut " + NAME[c.t] + ", pas " + NAME[t] + "."; return; }
-c.on = true; st.msg = ""; }
-const D1 = [{ top: ["x", "1", "1"], left: ["1", "1", "1"], txt: "3(x + 2)", msg: "Le 3 multiplie le x ET le 2 : 3 barres x et 6 unités." },
-{ top: ["x", "1", "1", "1"], left: ["x", "1", "1"], txt: "(x + 2)(x + 3)", msg: "Quatre morceaux : x², 3x, 2x et 6, qu'on réduit en x² + 5x + 6." },
-{ top: ["x", "1", "1", "1"], left: ["x", "x"], txt: "2x(x + 3)", msg: "2x · x = 2x² et 2x · 3 = 6x." }];
-
-
-
-const D10 = [D1[0], { top: ["x", "x", "1"], left: ["1", "1"], txt: "2(2x + 1)", msg: "Le 2 multiplie 2x ET 1 : 4 barres x et 2 unités, 4x + 2." }, D1[2]];
-const o10 = {
-retiens: { regle: "Le facteur devant la parenthèse multiplie chaque terme de la parenthèse : \\(k(a + b) = ka + kb\\). Dans le rectangle, chaque case est un produit : l'aire totale est la somme des cases.",
-exemple: ["\\(3(x + 2) = 3x + 6\\).", "\\(2(2x + 1) = 4x + 2\\).", "\\(2x(x + 3) = 2x^2 + 6x\\)."], piege: "\\(3(x + 2)\\) n'est pas \\(3x + 2\\) : le 3 multiplie aussi le 2 (six unités dans le rectangle)." },
-predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-defis: ["Remplis le rectangle 3 sur (x + 2) avec des tuiles : quelle est son aire ?", "Remplis le rectangle 2 sur (2x + 1).", "Remplis le rectangle 2x sur (x + 3)."],
-play: mk(D10, [null, { q: "Sans la figure : −2(4x − 3) = −8x + … Tape le nombre qui manque.", ans: 6, ok: "−2 · (−3) = +6 : moins par moins donne plus, −2(4x − 3) = −8x + 6.", no: "Le −2 multiplie aussi le −3 : −2 · (−3) = ?" }, null]),
+for (const [x, cls] of o.vl || []) c += L(X(x), Y(yr[0]), X(x), Y(yr[1]), cls || "f-accent", 1.6, "6 4");
+for (const [y, cls] of o.hl || []) c += L(X(xr[0]), Y(y), X(xr[1]), Y(y), cls || "f-accent", 1.6, "6 4");
+for (const [x1, y1, x2, y2, cls, w, dash] of o.segs || []) c += L(X(x1), Y(y1), X(x2), Y(y2), cls || "f-line", w || 1.6, dash);
+let p = "";
+for (const [x, y, lab, cls, pos] of o.pts || []) {
+if (x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) continue;
+p += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${cls || "f-dot"}"/>`;
+if (lab) { const left = pos === "l" || (pos !== "r" && X(x) > W - 90); p += T(X(x) + (left ? -8 : 8), Y(y) + (pos === "b" ? 16 : -7), lab, left ? "end" : "start", 12); }
+}
+for (const [x, y, t, a] of o.txt || []) p += T(X(x), Y(y), t, a || "middle", 11);
+return svg(W, H, `<defs><clipPath id="${id}"><rect x="${ml}" y="${m}" width="${W - m - ml}" height="${H - 2 * m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${tk}${p}`, o.lab || "repère");
 };
-const o11 = {
 
-retiens: { exemple: ["\\(3(x + 2) = 3x + 6\\).", "\\((x + 2)(x + 3) = x^2 + 3x + 2x + 6 = x^2 + 5x + 6\\).", "\\(2x(x + 3) = 2x^2 + 6x\\)."], piege: "Dans \\((x + 2)(x + 3)\\), il y a 4 produits (4 morceaux du rectangle) : n'oublie pas les produits « croisés »." },
-predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-defis: ["Remplis le rectangle 3 sur (x + 2) avec des tuiles : quelle est son aire ?", "Remplis le rectangle (x + 2) sur (x + 3).", "Remplis le rectangle 2x sur (x + 3)."],
-play: mk(D1, [null, { q: "Développe (x + 4)(x + 1) et réduis : tape le coefficient de x.", ans: 5, ok: "(x + 4)(x + 1) = x² + x + 4x + 4 = x² + 5x + 4.", no: "Quatre produits : x · x, x · 1, 4 · x et 4 · 1 ; puis regroupe les x." }, null]),
+
+const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
+const hunt0 = (o) => (box, onWin) => {
+let x = null, step = 0;
+const draw = () => {
+const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
+box.innerHTML = fig + actAnswerHtml(o.label || "Ta réponse") + (o.note ? `<div class="small muted">${o.note}</div>` : "");
+const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
+const go = () => { const v = parseNum(inp.value); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+x = v; draw(); if (!check()) { const mm = typeof o.miss === "function" ? o.miss(x, s) : o.miss; $hint(box, mm || "Pas encore : regarde la figure, puis recalcule."); } };
+actAnswerBind(box, go);
 };
-const co10 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10;
-Object.defineProperty(ACTIVE, "distrib", { get: () => (co10() ? o10 : o11), set: () => {}, enumerable: true, configurable: true });
-const D2 = [{ top: ["x", "1"], left: ["x", "1"], txt: "(x + 1)²", msg: "Un carré x², deux barres x et une unité : x² + 2x + 1." },
-{ top: ["x", "1", "1"], left: ["x", "1", "1"], txt: "(x + 2)²", msg: "Deux rectangles de 2x (le double produit 4x), plus 2² = 4 : x² + 4x + 4." },
-{ top: ["x", "1", "1", "1"], left: ["x", "1", "1", "1"], txt: "(x + 3)²", msg: "x² + 6x + 9 : sans les deux rectangles 3x, il manquerait le double produit." }];
-set("idrem", {
+const check = () => { if (step >= o.wins.length) return false; const mm = o.wins[step](x); if (mm) { onWin(step, mm); step++; x = null; draw(); return true; } return false; };
+draw();
+};
+const W = (target, msg, tol = 1e-9) => (x) => (Math.abs(x - target) <= tol ? msg : "");
 
-plus: [{ d: "Développe \\((x - 4)^2 = x^2 + bx + 16\\). Tape \\(b\\).", ans: -8, ok: "(a − b)² = a² − 2ab + b² : le double produit est soustrait, (x − 4)² = x² − 8x + 16.", no: "Le double produit vaut 2 · x · 4, et il est précédé du signe −." },
-{ d: "Développe \\((x + 6)(x - 6) = x^2 + c\\). Tape \\(c\\).", ans: -36, ok: "(a + b)(a − b) = a² − b² : les produits +6x et −6x s'annulent, il reste x² − 36.", no: "Développe : x · x, x · (−6), 6 · x et 6 · (−6). Les deux termes en x s'annulent." }],
 
-retiens: { regle: "\\((a + b)^2 = a^2 + 2ab + b^2\\). Le carré de côté \\(a + b\\) se découpe en \\(a^2\\), deux rectangles \\(ab\\) et \\(b^2\\) : le terme du milieu, \\(2ab\\), s'appelle le double produit. De même, \\((a - b)^2 = a^2 - 2ab + b^2\\) et \\((a + b)(a - b) = a^2 - b^2\\).", exemple: ["\\((x + 1)^2 = x^2 + 2x + 1\\).", "\\((x + 3)^2 = x^2 + 6x + 9\\).", "\\((x - 4)^2 = x^2 - 8x + 16\\).", "\\((x + 6)(x - 6) = x^2 - 36\\)."], piege: "\\((x - 4)^2 \\neq x^2 - 16\\) : il manque le double produit \\(-8x\\)." },
-predict: { q: "(x + 3)² = ?", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(x + 3)² = (x + 3)(x + 3) : 4 morceaux, x², 3x, 3x et 9. Le terme du milieu est le double produit 6x." },
-defis: ["Remplis le carré de côté x + 1.", "Remplis le carré de côté x + 2.", "Remplis le carré de côté x + 3. Compte les barres x."],
-play: mk(D2, [null, null, { q: "Sans la figure : (x + 5)² = x² + ?x + 25. Tape le coefficient de x.", ans: 10, ok: "Deux rectangles 5x : le double produit vaut 2 · 5 · x = 10x.", no: "Dans le carré, il y a DEUX rectangles 5 sur x." }]),
+
+
+const slide = (o) => (box, onWin) => {
+let step = 0, st = null, asking = false;
+const start = () => {
+st = Object.assign({}, o.init(step)); asking = false;
+const cs = o.ctl(step);
+box.innerHTML = `<div class="s2c-fig"></div>` + cs.map((c) => `<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("") +
+`<div class="act-out s2c-out" aria-live="polite"></div><div class="s2c-ask"></div><div class="small muted">${o.note || "Fais glisser " + (cs.length > 1 ? "les curseurs" : "le curseur") + " : on vérifie quand tu lâches."}</div>`;
+box.querySelectorAll('input[type="range"]').forEach((inp) => {
+inp.oninput = () => { if (asking) { inp.value = st[inp.dataset.k]; return; } st[inp.dataset.k] = +inp.value; refresh(); };
+inp.onchange = () => { if (asking) return; st[inp.dataset.k] = +inp.value; refresh(); check(); };
 });
+refresh();
+};
+const refresh = () => {
+box.querySelector(".s2c-fig").innerHTML = o.fig(st, step);
+box.querySelectorAll(".s2c-v").forEach((b) => (b.textContent = o.fmt ? o.fmt(b.dataset.k, st[b.dataset.k], step) : nb(st[b.dataset.k])));
+box.querySelector(".s2c-out").innerHTML = o.out(st, step);
+};
+const win = (mm) => { onWin(step, mm); step++; if (step < o.goal.length) start(); else { asking = true; box.querySelector(".s2c-ask").innerHTML = ""; } };
+const check = () => {
+if (asking || step >= o.goal.length) return;
+const mm = o.goal[step](st);
+if (!mm) { const t = o.miss && o.miss(st, step); if (t) $hint(box, t); else { const el = box.querySelector(".act-hint"); if (el) el.textContent = ""; } return; }
+const A = o.ask && o.ask[step];
+if (!A) { win(mm); return; }
+asking = true; const el = box.querySelector(".act-hint"); if (el) el.textContent = "";
+const ab = box.querySelector(".s2c-ask");
+ab.innerHTML = `<div class="act-out" style="margin-top:6px"><b>✓ ${mm}</b></div><div class="small" style="margin:6px 0"><b>À toi, sans la figure :</b> ${A.q}</div>${actAnswerHtml("")}`;
+if (typeof typeset === "function" && /\\\(/.test(A.q)) typeset(ab);
+const inp = ab.querySelector("input"), go = () => { const v = parseNum(inp.value);
+if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+if (Math.abs(v - A.ans) <= (A.tol || 1e-9)) win(A.ok); else $hint(box, A.no || "Pas encore : reprends le raisonnement de la figure."); };
+actAnswerBind(ab, go);
+};
+start();
+};
+
+
+
+
+
+const CA = Math.cos(Math.PI / 6), SA = Math.sin(Math.PI / 6), CB = Math.cos(Math.PI / 9), SB = Math.sin(Math.PI / 9);
+const raw = (q) => [q[1] * CA - q[0] * SA, -(q[2] * CB - (q[0] * CA + q[1] * SA) * SB)];
+const scene = (box, opt = {}) => {
+const W = 320, m = 16; let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
+for (const x of box[0]) for (const y of box[1]) for (const z of box[2]) { const [u, v] = raw([x, y, z]); a = Math.min(a, u); b = Math.max(b, u); c = Math.min(c, v); d = Math.max(d, v); }
+const s = Math.min(opt.s || 60, (W - 2 * m) / (b - a), ((opt.H || 290) - 2 * m) / (d - c)), H = Math.round((d - c) * s + 2 * m), ox = (W - (b - a) * s) / 2 - a * s, oy = m - c * s;
+const p = (q) => { const [u, v] = raw(q); return [+(ox + u * s).toFixed(1), +(oy + v * s).toFixed(1)]; };
+let back = "", g = "", top = "";
+const S = {
+p, s,
+line(A, B, cls = "f-line", w = 1.6, dash) { const u = p(A), v = p(B); g += L(u[0], u[1], v[0], v[1], cls, w, dash); return S; },
+path(Ps, cls = "f-line", w = 1.6, dash, close) { g += `<path d="${Ps.map((q, i) => (i ? "L" : "M") + p(q).join(",")).join(" ")}${close ? " Z" : ""}" class="${cls}" fill="none" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`; return S; },
+poly(Ps, cls = "f-soft", op = 0.5) { back += `<polygon points="${Ps.map((q) => p(q).join(",")).join(" ")}" class="${cls}" style="stroke:none;opacity:${op}"/>`; return S; },
+arrow(A, B, cls = "f-blue", w = 2.6) {
+const u = p(A), v = p(B), dx = v[0] - u[0], dy = v[1] - u[1], n = Math.hypot(dx, dy); if (n < 1) return S;
+const ex = dx / n, ey = dy / n, k = Math.min(11, n * 0.45), e = [v[0] - ex * k, v[1] - ey * k];
+g += L(u[0], u[1], e[0].toFixed(1), e[1].toFixed(1), cls, w) + `<polygon points="${v[0]},${v[1]} ${(e[0] - ey * 5).toFixed(1)},${(e[1] + ex * 5).toFixed(1)} ${(e[0] + ey * 5).toFixed(1)},${(e[1] - ex * 5).toFixed(1)}" class="${cls === "f-accent" ? "f-headacc" : "f-head"}" style="${cls === "f-blue" ? "fill:var(--blue)" : ""}"/>`;
+return S; },
+dot(A, lab, cls = "f-dot", pos = "r", r = 4.5) {
+const u = p(A); top += `<circle cx="${u[0]}" cy="${u[1]}" r="${r}" class="${cls}"/>`;
+if (lab) top += T(u[0] + (pos === "l" ? -8 : 8), u[1] + (pos === "b" ? 16 : -7), lab, pos === "l" ? "end" : "start", 12);
+return S; },
+text(A, t, a = "middle", sz = 11) { const u = p(A); top += T(u[0], u[1], t, a, sz); return S; },
+raw(svgPart) { g += svgPart; return S; },
+
+guides(A) { const [x, y, z] = A; if (z) S.line([x, y, 0], A, "f-line", 1, "3 3"); if (x || y) S.line([x, 0, 0], [x, y, 0], "f-line", 1, "3 3").line([0, y, 0], [x, y, 0], "f-line", 1, "3 3"); return S; },
+svg(lab) { return svg(W, H, back + g + top, lab); },
+};
+if (opt.axes !== false) {
+const N = ["x", "y", "z"];
+for (let i = 0; i < 3; i++) {
+const lo = Math.min(0, box[i][0]), hi = Math.max(0, box[i][1]), A = [0, 0, 0], B = [0, 0, 0]; A[i] = lo; B[i] = hi;
+S.line(A, B, "f-line", 1.1); const E = [0, 0, 0]; E[i] = hi; const u = p(E); top += T(u[0] + (i === 0 ? -6 : i === 1 ? 8 : 0), u[1] + (i === 2 ? -4 : i === 0 ? 12 : 4), N[i], "middle", 12);
+if (opt.ticks !== false) for (let k = Math.ceil(lo); k <= hi - 0.5; k++) { if (!k) continue; const Q = [0, 0, 0]; Q[i] = k; const q = p(Q);
+back += `<circle cx="${q[0]}" cy="${q[1]}" r="1.6" class="f-dot" style="opacity:0.55"/>`;
+if (opt.ticks === "all" || k === 1) top += T(q[0] + (i === 2 ? -6 : 0), q[1] + (i === 2 ? 3 : 12), nb(k), i === 2 ? "end" : "middle", 9, "f-txt f-tick"); }
 }
+}
+return S;
+};
+
+const clip = (A, u, box, t0 = -50, t1 = 50) => {
+for (let i = 0; i < 3; i++) {
+if (Math.abs(u[i]) < 1e-12) { if (A[i] < box[i][0] || A[i] > box[i][1]) return null; continue; }
+const a = (box[i][0] - A[i]) / u[i], b = (box[i][1] - A[i]) / u[i]; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b));
+}
+return t0 < t1 ? [add(A, mul(t0, u)), add(A, mul(t1, u))] : null;
+};
+const inBox = (P, box) => P.every((v, i) => v >= box[i][0] - 1e-9 && v <= box[i][1] + 1e-9);
 
 
-{
-const E = [[6, 9], [10, -15], [12, 18]], RX = 44, RY = 46, RH = 26, KMAX = 6;
-const txt = (p, q) => poly([[p, "x"], [q, ""]]);
-set("factor", {
 
-retiens: { regle: "Factoriser, c'est écrire un produit : l'inverse de développer. Mise en évidence : on cherche le facteur commun et on l'écrit devant, \\(ka + kb = k(a + b)\\). Factoriser au maximum : on prend le plus grand facteur commun. On vérifie en développant.", exemple: ["\\(6x + 9 = 3(2x + 3)\\).", "\\(10x - 15 = 5(2x - 3)\\).", "\\(12x + 18 = 6(2x + 3)\\)."], piege: "\\(12x + 18 = 2(6x + 9)\\) n'est pas fini : le plus grand facteur commun est 6." },
-predict: { q: "Factoriser 10x + 15, c'est l'écrire…", choices: ["comme un produit", "comme une somme plus courte"], good: 0, why: "Factoriser = écrire un produit : 10x + 15 = 5(2x + 3). C'est l'inverse de développer." },
-defis: ["Range les tuiles de 6x + 9 en rectangle : tire le bord pour choisir le nombre de rangées. Fais le plus de rangées possible.", "Même chose avec 10x − 15.", "Et avec 12x + 18, au maximum."],
-play: manipLesson({ W: 320, H: RY + KMAX * RH + 40, aria: "tuiles rangées en rectangle",
-note: "Glisse la poignée rouge vers le bas ou vers le haut (ou flèches du clavier) : les tuiles se rangent en rangées égales.",
-init: () => ({ k: 1 }),
-handles: (st) => [{ x: 160, y: RY + st.k * RH + 12, label: "nombre de rangées : " + st.k, role: "slider",
-svg: `<rect x="-38" y="-11" width="76" height="22" rx="11" fill="var(--margin)"/><text y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">⇕ ${st.k} rangée${st.k > 1 ? "s" : ""}</text>`, hit: { x: -48, y: -22, w: 96, h: 44 } }],
-move: (st, k, p) => { st.k = clamp(Math.round((p.y - 12 - RY) / RH), 1, KMAX); },
-nudge: (st, k, dx, dy) => { st.k = clamp(st.k - dy + dx, 1, KMAX); },
-draw: (st, step) => { const [p, q] = E[step], k = st.k, a = Math.floor(p / k), b = Math.floor(Math.abs(q) / k), ra = p % k, rb = Math.abs(q) % k, ok = !ra && !rb;
-const BW = 40, UW = 13, need = a * (BW + 2) + b * (UW + 2) + 8, s = Math.min(1, (300 - RX - (ok ? 0 : 50)) / need), bw = BW * s, uw = UW * s;
-let g = T(160, 18, "Aire : " + txt(p, q), "middle", 14, ' font-weight="700"'), xe = RX;
-for (let r = k; r < KMAX; r++) g += `<rect x="${RX}" y="${RY + r * RH + 2}" width="${300 - RX}" height="${RH - 4}" rx="3" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>`;
-for (let r = 0; r < k; r++) { let x = RX; const y = RY + r * RH + 2;
-for (let i = 0; i < a; i++) { g += `<rect x="${x.toFixed(1)}" y="${y}" width="${(bw).toFixed(1)}" height="${RH - 4}" rx="2" fill="var(--blue)" stroke="var(--ink)"/>`; x += bw + 2 * s; }
-const gx = x; x += 6 * s;
-for (let i = 0; i < b; i++) { g += `<rect x="${x.toFixed(1)}" y="${y + (RH - 4 - Math.min(uw, RH - 4)) / 2}" width="${uw.toFixed(1)}" height="${Math.min(uw, RH - 4).toFixed(1)}" rx="1.5" fill="${q < 0 ? "var(--bad-soft)" : "var(--blue)"}" stroke="${q < 0 ? "var(--bad)" : "var(--ink)"}"${q < 0 ? ' stroke-dasharray="2 2"' : ""}/>`; x += uw + 2 * s; }
-xe = Math.max(xe, x); if (r === 0) st._gx = gx; }
-g += `<rect x="${RX - 4}" y="${RY - 2}" width="${(xe - RX + 6).toFixed(1)}" height="${k * RH + 2}" fill="none" stroke="${ok && k > 1 ? "var(--ok)" : "var(--ink-soft)"}" stroke-width="2"${ok ? "" : ' stroke-dasharray="5 4"'}/>`;
-g += T(RX - 12, RY + (k * RH) / 2 + 6, String(k), "end", 18, ' font-weight="800" fill="var(--margin)"');
-if (ok) g += T((RX + st._gx) / 2, RY - 8, (p / k === 1 ? "" : p / k) + "x", "middle", 13, ' font-weight="700" fill="var(--margin)"') + T((st._gx + xe) / 2, RY - 8, (q < 0 ? "−" : "") + Math.abs(q) / k, "middle", 13, ' font-weight="700" fill="var(--margin)"');
-if (!ok) { let x = xe + 10, y = RY + 2; g += T(x, RY - 8, "reste", "start", 11, ' fill="var(--bad)"');
-for (let i = 0; i < ra; i++) { g += `<rect x="${x}" y="${y}" width="10" height="${RH - 6}" fill="none" stroke="var(--bad)" stroke-width="1.5"/>`; y += RH - 2; }
-for (let i = 0; i < rb; i++) { g += `<rect x="${x + 14}" y="${RY + 2 + i * 12}" width="9" height="9" fill="none" stroke="var(--bad)" stroke-width="1.5"/>`; } }
-return g; },
-out: (st, step) => { const [p, q] = E[step], k = st.k; return !(p % k) && !(q % k) ? `${txt(p, q)} = <b>${k === 1 ? "1 · (" + txt(p, q) + ")" : k + "(" + txt(p / k, q / k) + ")"}</b>` : `${k} rangées : il reste des tuiles, ${k} ne divise pas ${p % k ? p : Math.abs(q)}.`; },
-hint: (st, step) => { const [p, q] = E[step], k = st.k; if (k === 1) return "Une seule rangée, c'est toujours possible, mais ça ne met rien en évidence."; if (p % k || q % k) return "Les rangées doivent être toutes pareilles : essaie un autre nombre de rangées."; return "Rectangle complet ! Mais chaque rangée se partage encore : peux-tu faire plus de rangées ?"; },
-goal: E.map(([p, q]) => (st) => { const G = gcd(p, q); return st.k === G ? txt(p, q) + " = " + G + "(" + txt(p / G, q / G) + ") : " + G + " est le plus grand facteur commun, la parenthèse ne se factorise plus." : ""; }),
-ask: [null, null, { q: "Factorise 8x + 12 au maximum. Tape le facteur placé devant la parenthèse.", ans: 4, ok: "8x + 12 = 4(2x + 3) : 4 est le plus grand diviseur commun de 8 et 12.", no: "Cherche le plus grand nombre qui divise 8 et 12." }] }),
+
+const BV = [[0, 4], [-1, 5], [-2, 3]], A1 = [1, 2, 0];
+const BC = [[0, 5], [-1, 3], [-1, 4]], CA1 = [1, 0, 2], CB1 = [3, 1, 1];
+const BW = [[-2, 2], [-4, 4], [-3, 4]], U1 = [1, 0, 1], V1 = [0, 2, 1], W1 = [2, -2, 1];
+const BD = [[-1, 6], [-3, 1], [-1, 5]], DA = [1, 0, 4], DU = [2, -1, -2], DB = [-1, -3, 2], DV = [2, 1, 0];
+const BP = [[0, 8], [0, 4], [0, 4]], BP2 = [[0, 4.5], [0, 4.5], [0, 4.5]];
+const BR = [[-1, 5], [-1, 5], [-1, 5]];
+const BS1 = [[0, 2.2], [0, 2.2], [-3, 3]], BS2 = [[0, 1.5], [0, 1.5], [-3, 3]];
+const BDP = [[-2, 4], [-3, 3], [-2, 3]], H0 = [1, 0, 0], E1 = [1, 0, -1], E2 = [1, -2, 0], PD = [3, 1, 2];
+const BDL = [[-1, 5], [-1, 4], [0, 2]], LA = [1, 0, 0], LU = [1, 1, 0], LP = [5, 0, 1];
+const BSP = [[-5.5, 5.5], [-5.5, 5.5], [-6, 6]];
+
+const traces = (S, a, b, c, d, cls = "f-fill2") => { const P = [[d / a, 0, 0], [0, d / b, 0], [0, 0, d / c]]; S.poly(P, cls, 0.45).path(P, "f-line", 1.4, null, true); return P; };
+
+const arc = (S, u, v, r) => { const nu = Math.hypot(...u), nv = Math.hypot(...v), a = mul(1 / nu, u), b = mul(1 / nv, v), al = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))); if (al < 1e-6) return;
+const P = []; for (let i = 0; i <= 24; i++) { const t = (al * i) / 24, w = add(mul(Math.sin(al - t) / Math.sin(al), a), mul(Math.sin(t) / Math.sin(al), b)); P.push(mul(r, w)); }
+if (Math.abs(al - Math.PI) < 1e-6) return; S.path(P, "f-accent", 1.6); };
+const ang = (u, v) => (Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (Math.hypot(...u) * Math.hypot(...v))))) * 180) / Math.PI;
+
+Object.assign(ACTIVE, {
+vect3d: {
+retiens: { regle: "Dans un repère de l'espace, \\(\\overrightarrow{AB} = B - A\\) : on soustrait les coordonnées de \\(A\\) à celles de \\(B\\), une par une. La norme de \\(\\vec{u} = (a \\,;\\, b \\,;\\, c)\\) vaut \\(\\|\\vec{u}\\| = \\sqrt{a^2 + b^2 + c^2}\\) (Pythagore deux fois) : c'est la distance \\(AB\\). Le milieu de \\([AB]\\) est la moyenne des coordonnées de \\(A\\) et de \\(B\\).",
+exemple: ["\\(A(1 \\,;\\, 2 \\,;\\, 0)\\), \\(B(3 \\,;\\, -1 \\,;\\, 2)\\) : \\(\\overrightarrow{AB} = (2 \\,;\\, -3 \\,;\\, 2)\\).", "\\(\\|(1 \\,;\\, 2 \\,;\\, 2)\\| = \\sqrt{1 + 4 + 4} = 3\\).", "Milieu de \\(A(1 \\,;\\, 2 \\,;\\, -1)\\) et \\(B(3 \\,;\\, 0 \\,;\\, 4)\\) : \\(\\left(2 \\,;\\, 1 \\,;\\, \\frac{3}{2}\\right)\\)."],
+piege: "\\(\\overrightarrow{AB} = B - A\\), pas \\(A - B\\) (ce serait \\(\\overrightarrow{BA}\\)) : arrivée moins départ." },
+predict: { q: "A(1 ; 2 ; −1) et B(3 ; 0 ; 4). Les composantes du vecteur AB sont…", choices: ["(2 ; −2 ; 5)", "(4 ; 2 ; 3)", "(−2 ; 2 ; −5)"], good: 0,
+why: "On soustrait les coordonnées de A à celles de B : (3 − 1 ; 0 − 2 ; 4 − (−1)) = (2 ; −2 ; 5). (4 ; 2 ; 3) est la somme, (−2 ; 2 ; −5) le vecteur BA." },
+defis: ["A(1 ; 2 ; 0) est fixé. Déplace B pour que \\(\\overrightarrow{AB} = (2 \\,;\\, -3 \\,;\\, 2)\\).", "Déplace B pour que la distance AB vaille exactement 3, avec les trois composantes de \\(\\overrightarrow{AB}\\) non nulles."],
+play: slide({
+ctl: () => [{ k: "x", lab: "x de B", min: 0, max: 4 }, { k: "y", lab: "y de B", min: -1, max: 5 }, { k: "z", lab: "z de B", min: -2, max: 3 }],
+init: (s) => (s ? { x: 3, y: -1, z: 2 } : { x: 4, y: 4, z: 3 }),
+fig: (st) => { const B = [st.x, st.y, st.z], u = [B[0] - 1, B[1] - 2, B[2]], S = scene(BV);
+S.guides(B).path([A1, add(A1, [u[0], 0, 0]), add(A1, [u[0], u[1], 0]), B], "f-blue", 1.6, "5 4");
+if (u.some((v) => v)) S.arrow(A1, B, "f-accent");
+return S.dot(A1, "A", "f-dot", "l").dot(B, "B(" + B.map(nb).join(" ; ") + ")", "f-fill2", "r").svg("vecteur AB dans l'espace"); },
+out: (st) => { const u = [st.x - 1, st.y - 2, st.z], n2 = dot(u, u);
+return "Vecteur AB = B − A = (" + nb(st.x) + " − 1 ; " + nb(st.y) + " − 2 ; " + nb(st.z) + " − 0) = <b>" + tri(u) + "</b><br>AB = √(" + u.map((v) => par(v) + "²").join(" + ") + ") = √" + nb(n2) + "<b>" + rq(n2) + "</b>" + '<br><span class="small">en bleu : on avance selon x, puis selon y, puis selon z (Pythagore deux fois)</span>'; },
+goal: [(st) => (st.x === 3 && st.y === -1 && st.z === 2 ? "B = A + (2 ; −3 ; 2) = (3 ; −1 ; 2) : on ajoute les composantes à A, ou B − A = (2 ; −3 ; 2)." : ""),
+(st) => { const u = [st.x - 1, st.y - 2, st.z]; return dot(u, u) === 9 && u.every((v) => v) ? "AB = " + tri(u) + " : √(" + u.map((v) => v * v).join(" + ") + ") = √9 = 3. Pythagore deux fois : d'abord dans le plan horizontal, puis avec la hauteur." : ""; }],
+miss: (st, s) => { const u = [st.x - 1, st.y - 2, st.z];
+if (s === 0) { const k = [0, 1, 2].find((i) => u[i] !== [2, -3, 2][i]); return "Composante en " + "xyz"[k] + " : " + nb(u[k]) + " au lieu de " + nb([2, -3, 2][k]) + "."; }
+return dot(u, u) === 9 ? "AB = 3, mais une composante est nulle. Cherche trois carrés non nuls dont la somme fait 9." : "AB² = " + nb(dot(u, u)) + " : il faut AB² = 9."; },
+ask: [null, { q: "A(1 ; 2 ; −1) et B(3 ; 0 ; 4). Tape la cote (troisième coordonnée) du milieu de [AB].", ans: 1.5, ok: "(−1 + 4) ÷ 2 = 3/2 : le milieu est (2 ; 1 ; 3/2), la moyenne des coordonnées.", no: "Milieu : moyenne des deux cotes, (−1 + 4) ÷ 2." }] }),
+},
+
+colin: {
+retiens: { regle: "\\(\\vec{u}\\) et \\(\\vec{v}\\) sont colinéaires s'il existe \\(k\\) tel que \\(\\vec{v} = k\\,\\vec{u}\\) : les trois rapports de composantes sont égaux. \\(A\\), \\(B\\), \\(C\\) sont alignés si \\(\\overrightarrow{AC} = t\\,\\overrightarrow{AB}\\). Trois vecteurs sont coplanaires si l'un est combinaison des deux autres : \\(\\vec{w} = \\alpha\\vec{u} + \\beta\\vec{v}\\) ; deux composantes donnent \\(\\alpha\\) et \\(\\beta\\), la troisième vérifie.",
+exemple: ["\\((2 \\,;\\, -1 \\,;\\, 3)\\) et \\((6 \\,;\\, -3 \\,;\\, 8)\\) ne sont pas colinéaires : \\(\\frac{8}{3} \\neq 3\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 2)\\), \\(B(3 \\,;\\, 1 \\,;\\, 1)\\), \\(C(5 \\,;\\, 2 \\,;\\, 0)\\) : \\(\\overrightarrow{AC} = 2\\,\\overrightarrow{AB}\\), alignés.", "\\((2 \\,;\\, -2 \\,;\\, 1) = 2(1 \\,;\\, 0 \\,;\\, 1) - (0 \\,;\\, 2 \\,;\\, 1)\\) : coplanaires."],
+piege: "Deux équations suffisent à trouver \\(\\alpha\\) et \\(\\beta\\) (ou \\(k\\)) ; il faut toujours vérifier la troisième." },
+predict: { q: "Les vecteurs (2 ; −1 ; 3) et (6 ; −3 ; 8) sont-ils colinéaires ?", choices: ["Oui", "Non"], good: 1,
+why: "6 = 3 · 2 et −3 = 3 · (−1), mais 8 ≠ 3 · 3 = 9. Les trois rapports doivent être égaux : ils ne le sont pas." },
+defis: ["A(1 ; 0 ; 2) et B(3 ; 1 ; 1) sont fixés. Le point C a pour abscisse 5 : règle ses deux autres coordonnées pour que A, B et C soient alignés.", "\\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 2 \\,;\\, 1)\\). Règle \\(\\alpha\\) et \\(\\beta\\) pour que \\(\\alpha\\vec{u} + \\beta\\vec{v}\\) arrive sur \\(\\vec{w} = (2 \\,;\\, -2 \\,;\\, 1)\\)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "α", min: -2, max: 2 }, { k: "b", lab: "β", min: -2, max: 2 }] : [{ k: "y", lab: "y de C", min: -1, max: 3 }, { k: "z", lab: "z de C", min: -1, max: 4 }]),
+init: (s) => (s ? { a: 1, b: 1 } : { y: 0, z: 3 }),
+fig: (st, s) => {
+if (!s) { const C = [5, st.y, st.z], S = scene(BC), seg = clip(CA1, [2, 1, -1], BC, -1, 2.5);
+if (seg) S.line(seg[0], seg[1], "f-line", 1.2, "6 4");
+return S.guides(C).arrow(CA1, CB1, "f-blue").arrow(CA1, C, "f-accent", 2).dot(CA1, "A", "f-dot", "l").dot(CB1, "B", "f-dot", "r").dot(C, "C", "f-fill2", "r").svg("points A, B et C dans l'espace"); }
+const S = scene(BW), R = add(mul(st.a, U1), mul(st.b, V1)), k = 2.2;
+S.poly([add(mul(-k, U1), mul(-k, V1)), add(mul(k, U1), mul(-k, V1)), add(mul(k, U1), mul(k, V1)), add(mul(-k, U1), mul(k, V1))], "f-soft", 0.45);
+S.arrow([0, 0, 0], U1, "f-blue").arrow([0, 0, 0], V1, "f-blue").path([[0, 0, 0], mul(st.a, U1), R], "f-line", 1.4, "5 4");
+if (R.some((v) => v)) S.arrow([0, 0, 0], R, "f-accent", 2.2);
+return S.dot(W1, "w", "f-fill2", "r").text(add(U1, [0, 0, 0.3]), "u").text(add(V1, [0, 0.2, 0.3]), "v").svg("vecteurs u, v, et la combinaison αu + βv dans le plan qu'ils engendrent"); },
+out: (st, s) => {
+if (s) { const R = add(mul(st.a, U1), mul(st.b, V1)); return "αu + βv = " + nb(st.a) + " · (1 ; 0 ; 1) " + sg(st.b).trim() + " · (0 ; 2 ; 1) = <b>" + tri(R) + "</b><br>" + '<span class="small">le plan clair contient toutes les combinaisons de u et de v</span>'; }
+const AC = [4, st.y, st.z - 2], r = [4 / 2, AC[1] / 1, AC[2] / -1];
+return "Vecteur AB = (2 ; 1 ; −1), vecteur AC = " + tri(AC) + "<br>Rapports : 4 ÷ 2 = <b>2</b> ; " + nb(AC[1]) + " ÷ 1 = <b>" + nb(r[1]) + "</b> ; " + nb(AC[2]) + " ÷ (−1) = <b>" + nb(r[2]) + "</b>"; },
+goal: [(st) => (st.y === 2 && st.z === 0 ? "C(5 ; 2 ; 0) : vecteur AC = (4 ; 2 ; −2) = 2 · (2 ; 1 ; −1). Les trois rapports valent 2 : AC = 2·AB, les points sont alignés." : ""),
+(st) => (st.a === 2 && st.b === -1 ? "2 · (1 ; 0 ; 1) − (0 ; 2 ; 1) = (2 ; −2 ; 1), donc w est une combinaison de u et v, les trois vecteurs sont coplanaires." : "")],
+miss: (st, s) => (s ? "Composante x : α · 1 = 2 donne α ; composante y : 2β = −2 donne β. Puis vérifie z." : "Les trois rapports doivent être égaux : le premier vaut 2."),
+ask: [null, { q: "Avec les mêmes \\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 2 \\,;\\, 1)\\), le vecteur \\((3 \\,;\\, 4 \\,;\\, z)\\) est coplanaire avec eux. Tape z.", ans: 5, ok: "x : α = 3 ; y : 2β = 4, β = 2 ; donc z = α + β = 5.", no: "Trouve α avec la composante x, β avec la composante y, puis calcule la composante z de αu + βv." }] }),
+},
+
+droite3d: {
+retiens: { regle: "La droite passant par \\(A\\) et de vecteur directeur \\(\\vec{u}\\) a pour équations paramétriques \\(x = x_A + t\\,u_x\\), \\(y = y_A + t\\,u_y\\), \\(z = z_A + t\\,u_z\\) : chaque valeur de \\(t\\) donne un point. Un point est sur la droite si les trois équations donnent le même \\(t\\). La droite perce le plan \\(xOy\\) là où \\(z = 0\\). Deux droites sont sécantes s'il existe \\(t\\) et \\(s\\) qui donnent le même point.",
+exemple: ["\\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 4 - 2t\\) : \\(z = 0\\) pour \\(t = 2\\), point \\((5 \\,;\\, -2 \\,;\\, 0)\\).", "\\(P(7 \\,;\\, -3 \\,;\\, -2)\\) : \\(t = 3\\) dans les trois équations, \\(P\\) est sur la droite.", "Les deux droites se coupent en \\((3 \\,;\\, -1 \\,;\\, 2)\\), pour \\(t = 1\\) et \\(s = 2\\)."],
+piege: "Les coefficients de \\(t\\) forment le vecteur directeur ; les termes constants, le point de départ. Une seule équation vérifiée ne suffit pas." },
+predict: { q: "Droite : x = 1 + 2t, y = −t, z = 2 + 3t. Pour t = 1, on obtient le point…", choices: ["(3 ; −1 ; 5)", "(2 ; −1 ; 3)", "(1 ; 0 ; 2)"], good: 0,
+why: "On remplace t par 1 : x = 1 + 2 = 3, y = −1, z = 2 + 3 = 5. (1 ; 0 ; 2) est le point de départ (t = 0), (2 ; −1 ; 3) le vecteur directeur." },
+defis: ["Droite d₁ : x = 1 + 2t, y = −t, z = 4 − 2t. Fais glisser t pour amener le point M dans le plan xOy (z = 0).", "Droite d₂ : x = −1 + 2s, y = −3 + s, z = 2. Règle t et s pour que M (sur d₁) et N (sur d₂) soient au même endroit."],
+play: slide({
+ctl: (s) => (s ? [{ k: "t", lab: "t (point M sur d₁)", min: -0.5, max: 2.5, step: 0.5 }, { k: "s", lab: "s (point N sur d₂)", min: 0, max: 3, step: 0.5 }] : [{ k: "t", lab: "t", min: -0.5, max: 2.5, step: 0.5 }]),
+init: (s) => (s ? { t: 0, s: 0 } : { t: 0 }),
+fig: (st, s) => { const S = scene(BD), M = add(DA, mul(st.t, DU)), s1 = clip(DA, DU, BD);
+if (!s) S.poly([[-1, -3, 0], [6, -3, 0], [6, 1, 0], [-1, 1, 0]], "f-soft", 0.4);
+if (s1) S.line(s1[0], s1[1], "f-blue", 2);
+if (s) { const s2 = clip(DB, DV, BD), N = add(DB, mul(st.s, DV)); if (s2) S.line(s2[0], s2[1], "f-line", 2); S.dot(N, "N", "f-fill2", "b"); S.text(add(DB, [0, -0.4, 0.4]), "d₂"); }
+else S.guides(M);
+return S.dot(DA, "A", "f-dot", "l").dot(M, "M", "f-dot", "r").text(add(DA, mul(-0.8, DU)), "d₁").svg("droite d₁" + (s ? " et droite d₂" : " et plan xOy")); },
+out: (st, s) => { const M = add(DA, mul(st.t, DU));
+if (!s) return "M = (1 + 2t ; −t ; 4 − 2t) = <b>" + tri(M) + "</b>" + (M[2] === 0 ? " : dans le plan xOy" : " : cote " + nb(M[2]));
+const N = add(DB, mul(st.s, DV)), d = Math.hypot(M[0] - N[0], M[1] - N[1], M[2] - N[2]);
+return "M = " + tri(M) + " sur d₁<br>N = " + tri(N) + " sur d₂<br>Distance MN ≈ <b>" + nb(+d.toFixed(2)) + "</b>"; },
+goal: [(st) => (st.t === 2 ? "z = 4 − 2t = 0 pour t = 2 : M(5 ; −2 ; 0). La droite perce le plan xOy en ce point." : ""),
+(st) => (st.t === 1 && st.s === 2 ? "t = 1 et s = 2 donnent le même point (3 ; −1 ; 2) : les droites d₁ et d₂ sont sécantes." : "")],
+miss: (st, s) => (s ? (st.t === 1 ? "M est déjà sur d₂ (z = 2) : déplace N jusqu'à lui." : "Sur d₂, z vaut toujours 2 : cherche d'abord t pour que M ait aussi z = 2.") : "On veut z = 4 − 2t = 0."),
+ask: [{ q: "La droite x = 3 − t, y = 2t, z = 6 + 3t perce le plan xOy en un point. Tape son abscisse x.", ans: 5, ok: "z = 6 + 3t = 0 pour t = −2, d'où x = 3 − (−2) = 5 : le point (5 ; −4 ; 0).", no: "Cherche d'abord t avec z = 0, puis calcule x." },
+{ q: "Le point P(7 ; −3 ; −2) est-il sur d₁ ? Tape la valeur de t que donne l'équation en x, puis vérifie les deux autres.", ans: 3, ok: "1 + 2t = 7 donne t = 3 ; y = −3 ✓ ; z = 4 − 6 = −2 ✓. Les trois équations donnent le même t : P est sur d₁.", no: "x = 1 + 2t = 7 : résous en t." }] }),
+},
+
+plans: {
+retiens: { regle: "Un plan a une équation cartésienne \\(ax + by + cz = d\\) (ou \\(ax + by + cz + d = 0\\)) ; le vecteur \\(\\vec{n} = (a \\,;\\, b \\,;\\, c)\\) est orthogonal au plan (vecteur normal). Les plans parallèles ont les mêmes \\(a\\), \\(b\\), \\(c\\) : seul \\(d\\) change. Un point est dans le plan si ses coordonnées vérifient l'équation. Traces sur les axes : on annule deux coordonnées.",
+exemple: ["\\(x + 2y + 2z = d\\) passe par \\(P(2 \\,;\\, 1 \\,;\\, 1)\\) si \\(d = 2 + 2 + 2 = 6\\).", "Plan par \\((4 \\,;\\, 0 \\,;\\, 0)\\), \\((0 \\,;\\, 2 \\,;\\, 0)\\), \\((0 \\,;\\, 0 \\,;\\, 4)\\) : \\(x + 2y + z = 4\\).", "\\(2x - y + 3z - 6 = 0\\) coupe l'axe \\(Oz\\) en \\((0 \\,;\\, 0 \\,;\\, 2)\\)."],
+piege: "Pour un plan parallèle, on garde \\(a\\), \\(b\\), \\(c\\) et on recalcule \\(d\\) avec le nouveau point." },
+predict: { q: "Le plan 2x − y + 3z − 6 = 0 coupe l'axe Oz en…", choices: ["(0 ; 0 ; 2)", "(0 ; 0 ; 6)", "(0 ; 0 ; 3)"], good: 0,
+why: "Sur l'axe Oz, x = 0 et y = 0 : il reste 3z − 6 = 0, donc z = 2." },
+defis: ["Le plan π : x + 2y + 2z = d glisse parallèlement à lui-même quand d change. Règle d pour qu'il passe par P(2 ; 1 ; 1).", "Règle a, b et c pour que le plan ax + by + cz = 4 passe par les trois points (4 ; 0 ; 0), (0 ; 2 ; 0) et (0 ; 0 ; 4)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "a", min: 1, max: 4 }, { k: "b", lab: "b", min: 1, max: 4 }, { k: "c", lab: "c", min: 1, max: 4 }] : [{ k: "d", lab: "d", min: 1, max: 8 }]),
+init: (s) => (s ? { a: 2, b: 1, c: 2 } : { d: 2 }),
+fig: (st, s) => {
+if (!s) { const S = scene(BP), P = [2, 1, 1], Q = traces(S, 1, 2, 2, st.d), G = mul(1 / 3, add(add(Q[0], Q[1]), Q[2]));
+S.arrow(G, add(G, mul(0.6, [1, 2, 2])), "f-accent", 2).text(add(G, [0.6, 1.5, 1.5]), "n");
+return S.guides(P).dot(P, "P", st.d === 6 ? "f-dot" : "f-fill2", "r").svg("plan x + 2y + 2z = d et point P"); }
+const S = scene(BP2); traces(S, st.a, st.b, st.c, 4);
+return S.dot([4, 0, 0], "", "f-fill2", "l", 5).dot([0, 2, 0], "", "f-fill2", "b", 5).dot([0, 0, 4], "", "f-fill2", "l", 5).svg("plan ax + by + cz = 4 et trois points visés"); },
+out: (st, s) => {
+if (!s) { const v = 6 - st.d; return "Traces : (" + nb(st.d) + " ; 0 ; 0), (0 ; " + nb(st.d / 2) + " ; 0), (0 ; 0 ; " + nb(st.d / 2) + ")<br>Vecteur normal n = (1 ; 2 ; 2), le même pour toute valeur de d<br>P est <b>" + (v === 0 ? "dans le plan" : v > 0 ? "au-delà du plan (du côté où pointe n)" : "en deçà du plan") + "</b>"; }
+return "Traces sur les axes : (" + nb(+(4 / st.a).toFixed(2)) + " ; 0 ; 0), (0 ; " + nb(+(4 / st.b).toFixed(2)) + " ; 0), (0 ; 0 ; " + nb(+(4 / st.c).toFixed(2)) + ")<br>" + '<span class="small">sur l\'axe Ox, y = z = 0 : ax = 4, donc x = 4 ÷ a</span>'; },
+goal: [(st) => (st.d === 6 ? "En P : 2 + 2 · 1 + 2 · 1 = 6, donc d = 6. Le plan glisse sans tourner : n = (1 ; 2 ; 2) ne change pas." : ""),
+(st) => (st.a === 1 && st.b === 2 && st.c === 1 ? "x + 2y + z = 4 : (4 ; 0 ; 0) donne 4 = 4, (0 ; 2 ; 0) donne 4, (0 ; 0 ; 4) donne 4. Vecteur normal (1 ; 2 ; 1)." : "")],
+miss: (st, s) => (s ? "Chaque trace se règle seule : sur Ox, a · 4 = 4 ; sur Oy, b · 2 = 4 ; sur Oz, c · 4 = 4." : "Remplace x, y, z par les coordonnées de P dans x + 2y + 2z."),
+ask: [{ q: "Plan parallèle à 2x − y + 3z − 6 = 0 passant par A(1 ; 1 ; 1) : il s'écrit 2x − y + 3z + d = 0. Tape d.", ans: -4, ok: "2 − 1 + 3 + d = 0, donc d = −4 : 2x − y + 3z − 4 = 0. Mêmes a, b, c ; seul d change.", no: "Remplace x, y, z par 1 dans 2x − y + 3z + d = 0." },
+{ q: "Le plan 3x + 2y + 6z = 12 coupe l'axe Oy en (0 ; y ; 0). Tape y.", ans: 6, ok: "x = z = 0 : 2y = 12, y = 6.", no: "Sur l'axe Oy, x = 0 et z = 0." }] }),
+},
+
+posrel: {
+retiens: { regle: "Droite \\(A + t\\vec{u}\\) et plan de vecteur normal \\(\\vec{n}\\) : on remplace \\(x\\), \\(y\\), \\(z\\) de la droite dans l'équation du plan et on résout en \\(t\\). Si \\(\\vec{n} \\cdot \\vec{u} \\neq 0\\), la droite perce le plan en un seul point. Si \\(\\vec{n} \\cdot \\vec{u} = 0\\), elle est parallèle au plan : contenue dedans si \\(A\\) est dans le plan, sinon aucun point commun. Deux plans non parallèles se coupent selon une droite.",
+exemple: ["\\(A(1 \\,;\\, 0 \\,;\\, 0) + t(1 \\,;\\, -2 \\,;\\, 1)\\) et \\(x + y + z = 4\\) : \\(\\vec{n} \\cdot \\vec{u} = 0\\), aucun point commun.", "\\(x = 1 + t\\), \\(y = 2t\\), \\(z = 3 - t\\) et \\(x + y + z - 7 = 0\\) : \\(4 + 2t = 7\\), \\(t = \\frac{3}{2}\\)."],
+piege: "Droite parallèle au plan : \\(\\vec{u}\\) est orthogonal à \\(\\vec{n}\\) (\\(\\vec{n} \\cdot \\vec{u} = 0\\)), pas colinéaire à \\(\\vec{n}\\)." },
+predict: { q: "Deux plans distincts de l'espace, non parallèles, se coupent…", choices: ["selon une droite", "en un seul point", "jamais"], good: 0,
+why: "Deux plans qui se coupent ont toute une droite en commun (pense au sol et à un mur). Il faut trois plans pour se couper, en général, en un seul point." },
+defis: ["Plan π : x + y + z = 4. La droite d part de A(1 ; 0 ; 0) avec la direction \\(\\vec{u} = (1 \\,;\\, m \\,;\\, 1)\\). Règle m pour que d ne perce pas π.", "Règle m pour que d perce π au point d'abscisse x = 2."],
+play: slide({
+ctl: () => [{ k: "m", lab: "m", min: -4, max: 3 }],
+init: (s) => ({ m: s ? -2 : 0 }),
+fig: (st) => { const S = scene(BR), u = [1, st.m, 1], A = [1, 0, 0]; traces(S, 1, 1, 1, 4);
+const seg = clip(A, u, BR, -1, 6); if (seg) S.line(seg[0], seg[1], "f-blue", 2.2);
+S.arrow(A, add(A, u), "f-accent", 2).dot(A, "A", "f-dot", "l");
+if (st.m !== -2) { const t = 3 / (2 + st.m), I = add(A, mul(t, u)); if (inBox(I, BR)) S.dot(I, "I", "f-fill2", "r", 5.5); }
+return S.svg("plan x + y + z = 4 et droite d"); },
+out: (st) => { const nu = 2 + st.m;
+return "n = (1 ; 1 ; 1), u = (1 ; " + nb(st.m) + " ; 1) : n · u = 1 + " + par(st.m) + " + 1 = <b>" + nb(nu) + "</b><br>" + (nu === 0 ? "On remplace : (1 + t) + " + nb(st.m) + "t + t = 4 donne 1 = 4, impossible : <b>aucun point commun</b>." : "On remplace : (1 + t) + " + par(st.m) + "t + t = 4 donne " + nb(nu) + "t = 3, t = " + nb(+(3 / nu).toFixed(3)) + " : point I" + tri(add([1, 0, 0], mul(3 / nu, [1, st.m, 1])).map((v) => +v.toFixed(2)))); },
+goal: [(st) => (st.m === -2 ? "m = −2, donc n · u = 0 ; u est orthogonal à n, donc d est parallèle à π. Et A n'est pas dans π (1 + 0 + 0 ≠ 4) : aucun point commun." : ""),
+(st) => (st.m === 1 ? "m = 1 : 3t = 3, t = 1, donc I(2 ; 1 ; 1) ; on vérifie 2 + 1 + 1 = 4." : "")],
+miss: (st, s) => (s ? "x = 1 + t = 2 demande t = 1 : il faut alors (2 + m) · 1 = 3." : "La droite perce le plan tant que n · u ≠ 0."),
+ask: [{ q: "Même plan x + y + z = 4 et droite x = 2 + t, y = −1 + 2t, z = 3 − 3t. Tape \\(\\vec{n} \\cdot \\vec{u}\\).", ans: 0, ok: "n · u = 1 + 2 − 3 = 0 : parallèle. Et A(2 ; −1 ; 3) vérifie 2 − 1 + 3 = 4 : cette droite est contenue dans π.", no: "u = (1 ; 2 ; −3) et n = (1 ; 1 ; 1) : additionne les produits des composantes." },
+{ q: "La droite x = 1 + t, y = 2t, z = 3 − t perce le plan x + y + z − 7 = 0. Pour quelle valeur de t ?", ans: 1.5, ok: "(1 + t) + 2t + (3 − t) − 7 = 0 donne 2t − 3 = 0, t = 3/2 : le point (5/2 ; 3 ; 3/2).", no: "Remplace x, y, z par leurs expressions en t dans l'équation du plan." }] }),
+},
+
+pscal3d: {
+retiens: { regle: "\\(\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y + u_z v_z = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos\\alpha\\). Donc \\(\\cos\\alpha = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\, \\|\\vec{v}\\|}\\), et \\(\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0\\).",
+exemple: ["\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 + 2 - 4 = 0\\) : orthogonaux.", "\\((1 \\,;\\, 0 \\,;\\, 1)\\) et \\((0 \\,;\\, 1 \\,;\\, 1)\\) : \\(\\cos\\alpha = \\frac{1}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{1}{2}\\), \\(\\alpha = 60°\\).", "\\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) : \\(\\cos\\alpha = \\frac{3}{3\\sqrt{2}}\\), \\(\\alpha = 45°\\)."],
+piege: "Le produit scalaire est un nombre, pas un vecteur. Négatif : l'angle est obtus." },
+predict: { q: "Que vaut le produit scalaire (1 ; 2 ; 2) · (2 ; 0 ; −1) ?", choices: ["0", "(2 ; 0 ; −2)", "3"], good: 0,
+why: "On multiplie composante par composante et on additionne : 1 · 2 + 2 · 0 + 2 · (−1) = 0. Un produit scalaire nul : les vecteurs sont orthogonaux." },
+defis: ["\\(\\vec{u} = (1 \\,;\\, 2 \\,;\\, 2)\\) et \\(\\vec{v} = (2 \\,;\\, 1 \\,;\\, z)\\). Règle z pour que \\(\\vec{u}\\) et \\(\\vec{v}\\) soient orthogonaux.", "\\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 1 \\,;\\, k)\\). Règle k pour que l'angle entre \\(\\vec{u}\\) et \\(\\vec{v}\\) vaille 60°."],
+play: slide({
+ctl: (s) => [s ? { k: "k", lab: "k", min: -3, max: 3 } : { k: "z", lab: "z", min: -3, max: 3 }],
+init: (s) => (s ? { k: 3 } : { z: 2 }),
+fig: (st, s) => { const u = s ? [1, 0, 1] : [1, 2, 2], v = s ? [0, 1, st.k] : [2, 1, st.z], S = scene(s ? BS2 : BS1, { s: 34, ticks: false });
+arc(S, u, v, s ? 0.55 : 0.9);
+return S.arrow([0, 0, 0], u, "f-blue").arrow([0, 0, 0], v, "f-accent").text(add(u, [0, 0.15, 0.25]), "u").text(add(v, [0, 0.2, 0.25]), "v").svg("vecteurs u et v issus de O et leur angle"); },
+out: (st, s) => { const u = s ? [1, 0, 1] : [1, 2, 2], v = s ? [0, 1, st.k] : [2, 1, st.z], p = dot(u, v), a = ang(u, v);
+return "u · v = " + u.map((x, i) => nb(x) + " · " + par(v[i])).join(" + ") + " = <b>" + nb(p) + "</b><br>‖u‖ = " + rt(dot(u, u)) + ", ‖v‖ = " + rt(dot(v, v)) + "<br>cos α = " + nb(+(p / Math.sqrt(dot(u, u) * dot(v, v))).toFixed(3)) + ", α ≈ <b>" + nb(+a.toFixed(1)) + "°</b>" + (p < 0 ? " (obtus : produit scalaire négatif)" : p === 0 ? " (droit)" : ""); },
+goal: [(st) => (st.z === -2 ? "2 + 2 + 2z = 0 pour z = −2, donc u · v = 0 et l'angle est droit." : ""),
+(st) => (st.k === 1 ? "k = 1, donc u · v = 1, ‖u‖ = ‖v‖ = √2, cos α = 1 ÷ 2, donc α = 60°." : "")],
+miss: (st, s) => (s ? (st.k === -1 ? "120° : cos α = −1/2, le produit scalaire est négatif. Cherche cos α = +1/2." : "On veut cos α = 1/2.") : "Orthogonaux : u · v = 0."),
+ask: [{ q: "\\(\\vec{a} = (3 \\,;\\, -1 \\,;\\, 2)\\) et \\(\\vec{b} = (1 \\,;\\, k \\,;\\, -2)\\) sont orthogonaux. Tape k.", ans: -1, ok: "3 − k − 4 = 0, donc k = −1.", no: "Écris a · b = 0 et résous en k." },
+{ q: "Angle (en degrés) entre \\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) ?", ans: 45, tol: 0.5, ok: "Produit scalaire 3, normes 3 et √2 : cos α = 3 ÷ (3√2) = 1/√2, α = 45°.", no: "cos α = (u · v) ÷ (‖u‖ ‖v‖), puis la touche arccos." }] }),
+},
+
+distances: {
+retiens: { regle: "La plus courte distance d'un point à un plan ou à une droite se mesure perpendiculairement. Distance de \\(P\\) au plan \\(ax + by + cz + d = 0\\) : \\(\\frac{|ax_P + by_P + cz_P + d|}{\\sqrt{a^2 + b^2 + c^2}}\\). Distance de \\(P\\) à la droite \\(A + t\\vec{u}\\) : le pied \\(H\\) correspond à \\(t = \\frac{\\overrightarrow{AP} \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}\\), puis on calcule \\(PH\\).",
+exemple: ["\\(P(3 \\,;\\, 1 \\,;\\, 2)\\) et \\(2x + y + 2z - 2 = 0\\) : \\(\\frac{|6 + 1 + 4 - 2|}{3} = 3\\).", "\\(Q(1 \\,;\\, 1 \\,;\\, 1)\\), même plan : \\(\\frac{|2 + 1 + 2 - 2|}{3} = 1\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 0) + t(1 \\,;\\, 1 \\,;\\, 0)\\), \\(P(5 \\,;\\, 0 \\,;\\, 1)\\) : \\(t = \\frac{4}{2} = 2\\), \\(H(3 \\,;\\, 2 \\,;\\, 0)\\), \\(PH = 3\\)."],
+piege: "N'oublie ni la valeur absolue ni la racine de \\(a^2 + b^2 + c^2\\)." },
+predict: { q: "Distance de P(1 ; 1 ; 1) au plan 2x + y + 2z − 2 = 0 : on calcule |2 + 1 + 2 − 2| = 3, puis on divise par…", choices: ["3 = √(2² + 1² + 2²)", "9 = 2² + 1² + 2²", "5 = 2 + 1 + 2"], good: 0,
+why: "On divise par la norme du vecteur normal (2 ; 1 ; 2), √(4 + 1 + 4) = 3 : la distance vaut 3 ÷ 3 = 1." },
+defis: ["Le point H se promène dans le plan π : 2x + y + 2z − 2 = 0. Règle-le pour que la distance PH, avec P(3 ; 1 ; 2), soit la plus courte possible.", "H se promène maintenant sur la droite d : (1 ; 0 ; 0) + t·(1 ; 1 ; 0). Règle t pour que la distance PH, avec P(5 ; 0 ; 1), soit la plus courte possible."],
+play: slide({
+ctl: (s) => (s ? [{ k: "t", lab: "t", min: -1, max: 4, step: 0.5 }] : [{ k: "s", lab: "H : direction 1", min: -1.5, max: 1.5, step: 0.5 }, { k: "t", lab: "H : direction 2", min: -1.5, max: 1.5, step: 0.5 }]),
+init: (s) => (s ? { t: 0 } : { s: 1, t: -1 }),
+fig: (st, s) => {
+if (!s) { const S = scene(BDP, { ticks: false }), H = add(H0, add(mul(st.s, E1), mul(st.t, E2))), k = 1.6, ok = st.s === 0 && st.t === 0;
+S.poly([[-k, -k], [k, -k], [k, k], [-k, k]].map(([a, b]) => add(H0, add(mul(a, E1), mul(b, E2)))), "f-fill2", 0.4);
+return S.line(PD, H, ok ? "f-accent" : "f-line", 2.2).dot(PD, "P", "f-dot", "r").dot(H, "H", "f-fill2", "b").svg("plan π, point P et point H du plan"); }
+const S = scene(BDL, { ticks: false }), H = add(LA, mul(st.t, LU)), seg = clip(LA, LU, BDL);
+if (seg) S.line(seg[0], seg[1], "f-blue", 2);
+return S.line(LP, H, st.t === 2 ? "f-accent" : "f-line", 2.2).dot(LA, "A", "f-dot", "l").dot(LP, "P", "f-dot", "r").dot(H, "H", "f-fill2", "b").svg("droite d, point P et point H de la droite"); },
+out: (st, s) => {
+const H = s ? add(LA, mul(st.t, LU)) : add(H0, add(mul(st.s, E1), mul(st.t, E2))), P = s ? LP : PD, v = P.map((x, i) => x - H[i]);
+return "H" + tri(H) + " ; vecteur HP = " + tri(v) + "<br>PH = √" + nb(dot(v, v)) + "<b>" + rq(dot(v, v)) + "</b>"; },
+goal: [(st) => (st.s === 0 && st.t === 0 ? "PH = 3, le plus court. Alors HP = (2 ; 1 ; 2) : c'est le vecteur normal du plan, PH est perpendiculaire à π. Formule : |6 + 1 + 4 − 2| ÷ √(4 + 1 + 4) = 9 ÷ 3 = 3." : ""),
+(st) => (st.t === 2 ? "t = 2 : H(3 ; 2 ; 0), HP = (2 ; −2 ; 1) et HP · u = 2 − 2 + 0 = 0, perpendiculaire à d. PH = 3. Calcul direct : t = (AP · u) ÷ ‖u‖² = 4 ÷ 2 = 2." : "")],
+miss: (st, s) => (s ? "Le plus court : HP perpendiculaire à la direction (1 ; 1 ; 0) de d." : "Cherche la position où PH est le plus petit possible."),
+ask: [{ q: "Avec la formule : distance de Q(1 ; 1 ; 1) au même plan 2x + y + 2z − 2 = 0 ?", ans: 1, ok: "|2 + 1 + 2 − 2| ÷ √(4 + 1 + 4) = 3 ÷ 3 = 1.", no: "|ax + by + cz + d| ÷ √(a² + b² + c²), avec les coordonnées de Q." },
+{ q: "Droite (0 ; 0 ; 0) + t·(1 ; 2 ; 2) et point P(5 ; 5 ; 6) : tape la valeur de t du pied H.", ans: 3, ok: "AP · u = 5 + 10 + 12 = 27 et ‖u‖² = 9, donc t = 3, H(3 ; 6 ; 6), PH = √5.", no: "t = (AP · u) ÷ ‖u‖²." }] }),
+},
+
+sphere: {
+retiens: { regle: "La sphère de centre \\(C(a \\,;\\, b \\,;\\, c)\\) et de rayon \\(r\\) a pour équation \\((x - a)^2 + (y - b)^2 + (z - c)^2 = r^2\\). Un plan à distance \\(\\delta < r\\) du centre la coupe selon un cercle de rayon \\(\\sqrt{r^2 - \\delta^2}\\) ; si \\(\\delta = r\\), il est tangent (un seul point commun). Le plan tangent en \\(T\\) a pour vecteur normal \\(\\overrightarrow{CT}\\).",
+exemple: ["\\((x - 1)^2 + y^2 + (z + 2)^2 = 9\\) : centre \\((1 \\,;\\, 0 \\,;\\, -2)\\), rayon 3.", "Rayon 5, plan à distance 3 du centre : cercle de rayon \\(\\sqrt{25 - 9} = 4\\).", "\\(C(1 \\,;\\, 2 \\,;\\, 0)\\), \\(T(3 \\,;\\, 3 \\,;\\, 2)\\) : plan tangent \\(2x + y + 2z - 13 = 0\\)."],
+piege: "Dans \\((z + 2)^2\\), la coordonnée du centre est \\(-2\\)." },
+predict: { q: "La sphère (x − 1)² + y² + (z + 2)² = 9 a pour centre…", choices: ["(1 ; 0 ; −2)", "(−1 ; 0 ; 2)", "(1 ; 0 ; 2)"], good: 0,
+why: "(z + 2)² = (z − (−2))² : la cote du centre est −2. Centre (1 ; 0 ; −2), rayon √9 = 3." },
+defis: ["Sphère de centre O(0 ; 0 ; 0) et de rayon 5. Règle la hauteur h du plan z = h pour que la section soit un cercle de rayon 4.", "Règle h pour que le plan z = h soit tangent à la sphère."],
+play: slide({
+ctl: () => [{ k: "h", lab: "Hauteur h du plan", min: -6, max: 6 }],
+init: () => ({ h: 0 }),
+fig: (st) => { const S = scene(BSP, { ticks: false }), r = 5, h = st.h, k = 5.5, c = S.p([0, 0, 0]);
+S.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="${(r * S.s).toFixed(1)}" class="f-blue" fill="none" stroke-width="2"/>`);
+const ring = (z, rho) => { const P = []; for (let i = 0; i <= 48; i++) { const a = (i * Math.PI) / 24; P.push([rho * Math.cos(a), rho * Math.sin(a), z]); } return P; };
+S.path(ring(0, r), "f-line", 1, "4 4");
+S.poly([[-k, -k, h], [k, -k, h], [k, k, h], [-k, k, h]], "f-fill2", 0.35);
+if (Math.abs(h) < r) S.path(ring(h, Math.sqrt(r * r - h * h)), "f-accent", 2.4);
+if (Math.abs(h) === r) S.dot([0, 0, h], "", "f-dot", "r", 5);
+return S.dot([0, 0, 0], "O", "f-dot", "l", 3).line([0, 0, 0], [0, 0, h], "f-line", 1.2, "3 3").svg("sphère de rayon 5 et plan horizontal z = h"); },
+out: (st) => { const h = Math.abs(st.h);
+return "Distance du centre au plan : δ = |h| = " + nb(h) + "<br>" + (h < 5 ? "Section : cercle de rayon √(5² − " + nb(h) + "²) = √" + nb(25 - h * h) + "<b>" + rq(25 - h * h) + "</b>" : h === 5 ? "<b>Un seul point commun</b> : le plan est tangent." : "δ > 5 : <b>aucun point commun</b>."); },
+goal: [(st) => (Math.abs(st.h) === 3 ? "δ = 3 : √(25 − 9) = √16 = 4. Pythagore : rayon de la sphère² = δ² + rayon du cercle²." : ""),
+(st) => (Math.abs(st.h) === 5 ? "δ = r = 5 : le plan touche la sphère en un seul point (0 ; 0 ; " + nb(st.h) + "). Il est perpendiculaire au rayon qui y aboutit." : "")],
+miss: (st, s) => (s ? "Tangent : la distance au centre égale le rayon." : "On veut √(25 − h²) = 4."),
+ask: [{ q: "Sphère de rayon 13, plan à distance 5 du centre : rayon du cercle de section ?", ans: 12, ok: "√(13² − 5²) = √(169 − 25) = √144 = 12.", no: "√(r² − δ²)." },
+{ q: "Sphère de centre C(1 ; 2 ; 0) passant par T(3 ; 3 ; 2). Le plan tangent en T a pour vecteur normal \\(\\overrightarrow{CT} = (2 \\,;\\, 1 \\,;\\, 2)\\) : il s'écrit 2x + y + 2z + d = 0. Tape d.", ans: -13, ok: "T est dans le plan : 6 + 3 + 4 + d = 0, donc d = −13.", no: "Remplace x, y, z par les coordonnées de T." }] }),
+},
 });
-}
 
 
 
-{
-const E = [[2, 3, 0, 11, 4], [3, 2, 1, 8, 3], [4, 1, 2, 7, 3]];
-const PX = 160, PY = 46, ARM = 98, DROP = 92, TABLE = 196;
-const weight = (st, side) => st.items.reduce((s, I) => s + (I.side === side && !I.off ? (I.t === "x" ? st.X : 1) : 0), 0);
-const count = (st, side, t) => st.items.filter((I) => I.side === side && !I.off && I.t === t).length;
-const tilt = (st) => clamp((weight(st, "R") - weight(st, "L")) * 3, -15, 15);
-const ends = (st) => { const a = (tilt(st) * Math.PI) / 180, c = Math.cos(a) * ARM, s = Math.sin(a) * ARM; return { L: { x: PX - c, y: PY - s }, R: { x: PX + c, y: PY + s } }; };
-const pos = (st) => { const en = ends(st), P = [];
-["L", "R"].forEach((side) => { const e = en[side], py = e.y + DROP; let bi = 0, ui = 0, oi = 0; const nb0 = count(st, side, "x");
-st.items.forEach((I, k) => { if (I.side !== side) return;
-if (I.off) { P[k] = { x: (side === "L" ? 22 : 182) + (oi % 8) * 17, y: TABLE + 22 + Math.floor(oi / 8) * 18 + (I.t === "x" ? 0 : 0) }; oi++; return; }
-if (I.t === "x") { P[k] = { x: e.x - 45 + bi * 30, y: py - 15 }; bi++; }
-else { P[k] = { x: e.x - 46 + (ui % 7) * 15, y: py - (nb0 ? 38 : 8) - Math.floor(ui / 7) * 16 }; ui++; } }); });
-return P; };
-const side = (st, s) => poly([[count(st, s, "x"), "x"], [count(st, s, "1"), ""]]);
-const bag = (off) => `<path d="M-11,-8 Q-14,13 0,14 Q14,13 11,-8 Z" fill="${off ? "var(--grid)" : "var(--warn)"}" stroke="var(--ink)" stroke-width="1.2"/><path d="M-6,-8 L-3,-13 L3,-13 L6,-8" fill="none" stroke="var(--ink)" stroke-width="1.2"/><text y="7" text-anchor="middle" font-size="13" font-weight="800" fill="${off ? "var(--ink-soft)" : "#fff"}">x</text>`;
-const cube = (off) => `<rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="${off ? "var(--grid)" : "var(--blue)"}" stroke="var(--ink)" stroke-width="1"/>`;
-const solved = (st) => { for (const [a, b] of [["L", "R"], ["R", "L"]]) if (count(st, a, "x") === 1 && count(st, a, "1") === 0 && count(st, b, "x") === 0 && weight(st, "L") === weight(st, "R")) return true; return false; };
-set("eq1", {
 
-retiens: { exemple: ["\\(2x + 3 = 11\\), \\(2x = 8\\), \\(x = 4\\).", "\\(3x + 2 = x + 8\\), \\(2x = 6\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).", "\\(4x + 1 = 2x + 7\\), \\(2x = 6\\), \\(x = 3\\)."] },
-predict: { q: "Dans 3x + 5 = 20, on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?", choices: ["On soustrait 5 des deux côtés", "On efface le 5", "On divise par 5"], good: 0, why: "Une équation est une balance : on retire 5 des deux plateaux, 3x = 15. Le 5 ne « saute » pas : il est soustrait des deux côtés." },
-defis: ["La balance montre 2x + 3 = 11. Enlève des objets, sans la déséquilibrer, jusqu'à ce qu'un sac x reste seul : combien pèse-t-il ?", "Même jeu avec 3x + 2 = x + 8.", "Et avec 4x + 1 = 2x + 7."],
-play: manipLesson({ W: 320, H: 250, aria: "balance à deux plateaux",
-note: "Glisse un objet hors du plateau (ou touche-le) pour l'enlever ; remets-le de la même façon. Chaque sac contient le même poids inconnu x.",
-init: (step) => { const [a, b, c, d, X] = E[step], items = []; const add = (n, t, s) => { for (let i = 0; i < n; i++) items.push({ t, side: s, off: false }); };
-add(a, "x", "L"); add(b, "1", "L"); add(c, "x", "R"); add(d, "1", "R"); return { items, X, moved: null }; },
-handles: (st) => { const P = pos(st); return st.items.map((I, k) => ({ x: st.moved && st.moved.k === k ? st.moved.x : P[k].x, y: st.moved && st.moved.k === k ? st.moved.y : P[k].y, label: (I.t === "x" ? "sac x" : "cube 1") + (I.off ? " retiré" : I.side === "L" ? " sur le plateau de gauche" : " sur le plateau de droite"),
-svg: I.t === "x" ? bag(I.off) : cube(I.off), hit: I.t === "x" ? { x: -16, y: -18, w: 32, h: 36 } : { x: -11, y: -11, w: 22, h: 22 } })); },
-move: (st, k, p) => { st.moved = { k, x: clamp(p.x, 8, 312), y: clamp(p.y, 8, 244) }; },
-drop: (st, k, p) => { st.moved = null; const I = st.items[k];
-if (p.y >= TABLE - 6) { I.off = true; return; }
-const s = p.x < PX ? "L" : "R"; if (I.off || s !== I.side) { I.off = false; I.side = s; } },
-tap: (st, k) => { st.items[k].off = !st.items[k].off; },
-draw: (st) => { const en = ends(st), a = tilt(st); let g = `<rect x="6" y="${TABLE}" width="308" height="48" rx="8" fill="var(--grid)" stroke="var(--line)"/>` + T(160, TABLE + 13, "objets retirés", "middle", 11, ' fill="var(--ink-soft)"');
-g += `<path d="M${PX},${PY} L${PX - 30},${TABLE - 4} L${PX + 30},${TABLE - 4} Z" fill="var(--line)"/><line x1="${en.L.x}" y1="${en.L.y}" x2="${en.R.x}" y2="${en.R.y}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="${PX}" cy="${PY}" r="5" fill="var(--ink)"/>`;
-g += `<line x1="${PX}" y1="${PY}" x2="${PX + Math.sin((a * Math.PI) / 180) * 26}" y2="${PY - Math.cos((a * Math.PI) / 180) * 26}" stroke="${a ? "var(--bad)" : "var(--ok)"}" stroke-width="3"/>`;
-["L", "R"].forEach((s) => { const e = en[s], py = e.y + DROP; g += `<line x1="${e.x}" y1="${e.y}" x2="${e.x - 54}" y2="${py}" stroke="var(--ink-soft)"/><line x1="${e.x}" y1="${e.y}" x2="${e.x + 54}" y2="${py}" stroke="var(--ink-soft)"/><path d="M${e.x - 58},${py} L${e.x + 58},${py} L${e.x + 50},${py + 7} L${e.x - 50},${py + 7} Z" fill="var(--ink-soft)"/>`; });
-return g; },
-out: (st) => { const l = weight(st, "L"), r = weight(st, "R"); return `<b>${side(st, "L")} = ${side(st, "R")}</b> · ${l === r ? '<b class="act-ok">⚖ équilibre</b>' : "la balance penche à " + (l > r ? "gauche" : "droite")}`; },
-hint: (st) => { const l = weight(st, "L"), r = weight(st, "R");
-if (l !== r) return "La balance penche : ce que tu enlèves d'un côté, enlève-le aussi de l'autre.";
-const xl = count(st, "L", "x"), xr = count(st, "R", "x");
-if (xl && xr) return "Équilibre gardé. Il y a des sacs des deux côtés : enlève-en autant de chaque côté.";
-const kx = xl || xr, n = xl ? count(st, "R", "1") : count(st, "L", "1"), u = xl ? count(st, "L", "1") : count(st, "R", "1");
-if (u) return "Équilibre gardé. Il reste des cubes à côté des sacs : enlève-les des deux côtés.";
-if (kx > 1) return kx + " sacs pèsent autant que " + n + " cubes. Enlève un sac, puis rééquilibre avec des cubes.";
-return ""; },
-goal: E.map(([a, b, c, d, X]) => (st) => (solved(st) ? "Un sac seul équilibre " + X + " cubes : x = " + X + ". Contrôle dans " + poly([[a, "x"], [b, ""]]) + " = " + poly([[c, "x"], [d, ""]]) + " : " + (a * X + b) + " = " + (c * X + d) + ". On a fait la même chose des deux côtés à chaque étape." : "")),
-ask: [null, null, { q: "Sans la balance : résous 7 − 2x = 15. Tape x.", ans: -4, ok: "On ajoute 2x des deux côtés : 7 = 15 + 2x ; on retire 15 : −8 = 2x ; on divise par 2 : x = −4. Même idée que la balance : la même opération des deux côtés.", no: "Ajoute 2x des deux côtés, puis retire 15, puis divise par 2." }] }),
+
+const shade = (f, a, b) => { const up = [[a, 0]], dn = [[a, 0]]; for (let i = 0; i <= 80; i++) { const x = a + ((b - a) * i) / 80, y = f(x); up.push([x, Math.max(0, y)]); dn.push([x, Math.min(0, y)]); } up.push([b, 0]); dn.push([b, 0]); return [[up, "f-fill2"], [dn, "f-soft"]]; };
+
+const areaFig = (D, v) => {
+const o = { xr: D.xr, yr: D.yr, gx: D.gx, lx: D.lx, gy: D.gy, ly: D.ly, H: D.H || 200, fx: D.fx, fns: [{ f: D.f, from: D.dom }], polys: shade(D.f, D.a, D.b), vl: [[D.a, "f-line"], [D.b, "f-line"]], lab: D.lab };
+let t = '<span class="small">' + D.txt + "</span>";
+if (v !== null) { const hgt = v / (D.b - D.a), ok = Math.abs(v - D.v) <= (D.tol || 1e-9); o.segs = [[D.a, hgt, D.b, hgt, ok ? "f-accent" : "f-line", 2.2, "6 4"], [D.a, 0, D.a, hgt, ok ? "f-accent" : "f-line", 1.4, "3 3"], [D.b, 0, D.b, hgt, ok ? "f-accent" : "f-line", 1.4, "3 3"]];
+t = "Rectangle de même aire que ta réponse (" + nb(v) + ") : " + (ok ? '<b class="act-ok">il compense exactement la surface colorée</b>' : v > D.v ? "trop haut" : "trop bas"); }
+return graph(o) + plain(t);
+};
+const IP = [
+{ f: (x) => x * Math.exp(x), a: 0, b: 1, v: 1, xr: [-0.2, 1.3], yr: [-0.4, 3], gx: 0.25, lx: 0.5, gy: 0.5, ly: 1, txt: "f(x) = x·eˣ entre 0 et 1 : la surface colorée vaut l'intégrale", lab: "aire sous x·eˣ entre 0 et 1" },
+{ f: (x) => x * Math.cos(x), a: 0, b: Math.PI, v: -2, xr: [-0.3, 3.5], yr: [-3.4, 1], gx: 0.5, lx: 1, gy: 0.5, ly: 1, txt: "f(x) = x·cos x entre 0 et π : la partie sous l'axe compte négativement", lab: "aire signée sous x·cos x entre 0 et π" },
+{ f: (x) => Math.log(x), a: 1, b: Math.E, v: 1, dom: 0.05, xr: [0, 3.2], yr: [-0.6, 1.4], gx: 0.5, lx: 1, gy: 0.25, ly: 0.5, txt: "f(x) = ln x entre 1 et e", lab: "aire sous ln x entre 1 et e" },
+];
+
+const IS = [
+{ x: { f: (x) => 2 * x * (x * x + 1) ** 2, a: 0, b: 1, v: 7 / 3, xr: [-0.2, 1.3], yr: [-1, 17], gx: 0.25, lx: 0.5, gy: 2, ly: 4, H: 150, txt: "en x : 2x(x² + 1)² de 0 à 1", lab: "aire sous 2x(x² + 1)² entre 0 et 1" },
+u: { f: (u) => u * u, a: 1, b: 2, v: 7 / 3, xr: [-0.2, 2.6], yr: [-0.5, 5], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 130, txt: "en u : u² de 1 à 2 (même aire)", lab: "aire sous u² entre 1 et 2" } },
+{ x: { f: (x) => Math.sin(x) ** 2 * Math.cos(x), a: 0, b: Math.PI / 2, v: 1 / 3, xr: [-0.2, 1.8], yr: [-0.1, 0.5], gx: 0.25, lx: 0.5, gy: 0.1, ly: 0.2, H: 150, txt: "en x : sin²x · cos x de 0 à π/2", lab: "aire sous sin²x cos x entre 0 et π/2" },
+u: { f: (u) => u * u, a: 0, b: 1, v: 1 / 3, xr: [-0.2, 1.4], yr: [-0.1, 1.2], gx: 0.25, lx: 0.5, gy: 0.25, ly: 0.5, H: 130, txt: "en u : u² de 0 à 1 (même aire)", lab: "aire sous u² entre 0 et 1" } },
+{ x: { f: (x) => x * (x * x + 1) ** 3, a: 0, b: 1, v: 15 / 8, xr: [-0.2, 1.3], yr: [-1, 9], gx: 0.25, lx: 0.5, gy: 1, ly: 2, H: 150, txt: "en x : x(x² + 1)³ de 0 à 1", lab: "aire sous x(x² + 1)³ entre 0 et 1" },
+u: { f: (u) => (u ** 3) / 2, a: 1, b: 2, v: 15 / 8, xr: [-0.2, 2.6], yr: [-0.5, 4.5], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 130, txt: "en u : u³ ÷ 2 de 1 à 2 (même aire)", lab: "aire sous u³ sur 2 entre 1 et 2" } },
+];
+const isFig = (s, v) => areaFig(IS[s].x, v) + areaFig(IS[s].u, v === null ? null : v);
+
+const bars = (B, w, cls = "f-fill2") => B.map(([c, n]) => [[[c - w / 2, 0], [c + w / 2, 0], [c + w / 2, n], [c - w / 2, n]], cls, 0.75]);
+
+Object.assign(ACTIVE, {
+intparties: {
+retiens: { regle: "\\(\\int_a^b u(x)v'(x)\\,dx = \\left[u(x)v(x)\\right]_a^b - \\int_a^b u'(x)v(x)\\,dx\\). On choisit pour \\(u\\) le facteur qui devient plus simple en dérivant (\\(x\\), \\(\\ln x\\)) et pour \\(v'\\) celui dont on connaît une primitive (\\(e^x\\), \\(\\cos x\\), \\(1\\)).",
+exemple: ["\\(\\int_0^1 x e^x\\,dx = \\left[xe^x\\right]_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1\\)", "\\(\\int_0^{\\pi} x\\cos x\\,dx = \\left[x\\sin x\\right]_0^{\\pi} - \\int_0^{\\pi} \\sin x\\,dx = 0 - 2 = -2\\)", "\\(\\int_1^e \\ln x\\,dx = \\left[x\\ln x\\right]_1^e - \\int_1^e 1\\,dx = e - (e - 1) = 1\\) (\\(u = \\ln x\\), \\(v' = 1\\))"],
+piege: "C'est « \\([uv]\\) MOINS \\(\\int u'v\\) » ; on ne primitive jamais les deux facteurs séparément." },
+predict: { q: "Pour ∫ x·eˣ dx, on pose u = x et v' = eˣ (donc u' = 1 et v = eˣ). Pourquoi pas l'inverse ?", choices: ["Avec u = x, il reste ∫ 1·eˣ dx, facile", "C'est pareil", "On ne sait pas primitiver x"], good: 0,
+why: "Avec u = x, la dérivée u' = 1 fait disparaître le x : il reste ∫ eˣ dx. À l'inverse (u = eˣ, v' = x), il resterait ∫ eˣ · x²/2 dx, plus compliqué." },
+defis: ["Calcule \\(\\int_0^1 x e^x\\,dx\\) par parties.", "Calcule \\(\\int_0^{\\pi} x\\cos x\\,dx\\).", "Calcule \\(\\int_1^e \\ln x\\,dx\\) (pose \\(u = \\ln x\\), \\(v' = 1\\))."],
+play: hunt({ ask: true, label: "Valeur de l'intégrale", blank: (s) => areaFig(IP[s], null), show: (x, s) => areaFig(IP[s], x),
+miss: (x, s) => ["u = x, v' = eˣ : [x·eˣ] de 0 à 1 vaut e ; retranche ∫ eˣ dx de 0 à 1 = e − 1.", "u = x, v' = cos x : [x·sin x] de 0 à π vaut 0 ; retranche ∫ sin x dx de 0 à π = 2.", "u = ln x, v = x : [x·ln x] de 1 à e vaut e ; retranche ∫ 1 dx de 1 à e = e − 1."][s],
+wins: [W(1, "[x·eˣ] de 0 à 1 = e − 0 = e ; ∫ eˣ dx = e − 1 ; résultat e − (e − 1) = 1."), W(-2, "[x·sin x] de 0 à π = 0 ; ∫ sin x dx = [−cos x] = 2 ; résultat 0 − 2 = −2 : la partie sous l'axe l'emporte."), W(1, "[x·ln x] de 1 à e = e ; ∫ 1 dx = e − 1 ; résultat 1. Une primitive de ln x : x·ln x − x.")] }),
+},
+
+intsubst: {
+retiens: { regle: "Si l'intégrande contient \\(g(x)\\) et (à un facteur près) \\(g'(x)\\), on pose \\(u = g(x)\\), \\(du = g'(x)\\,dx\\) : \\(\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du\\). Les bornes changent avec la variable.",
+exemple: ["\\(\\int_0^1 2x(x^2 + 1)^2\\,dx = \\int_1^2 u^2\\,du = \\frac{7}{3}\\)", "\\(\\int_0^{\\frac{\\pi}{2}} \\sin^2 x\\cos x\\,dx = \\int_0^1 u^2\\,du = \\frac{1}{3}\\)", "\\(\\int_0^1 x(x^2 + 1)^3\\,dx = \\frac{1}{2}\\int_1^2 u^3\\,du = \\frac{15}{8}\\) (\\(x\\,dx = \\frac{du}{2}\\))"],
+piege: "On change les bornes, et on n'oublie pas le facteur de \\(dx\\) (\\(x\\,dx = \\frac{du}{2}\\))." },
+predict: { q: "Dans ∫ de 0 à 2 de 2x(x² + 1)² dx, on pose u = x² + 1. Quand x va de 0 à 2, u va de…", choices: ["1 à 5", "0 à 2", "0 à 4"], good: 0,
+why: "On calcule u aux bornes : u(0) = 0² + 1 = 1 et u(2) = 2² + 1 = 5. Les bornes changent avec la variable." },
+defis: ["Calcule \\(\\int_0^1 2x(x^2 + 1)^2\\,dx\\) avec \\(u = x^2 + 1\\) (fraction acceptée).", "Calcule \\(\\int_0^{\\frac{\\pi}{2}} \\sin^2 x\\cos x\\,dx\\) avec \\(u = \\sin x\\).", "Calcule \\(\\int_0^1 x(x^2 + 1)^3\\,dx\\) avec \\(u = x^2 + 1\\)."],
+play: hunt({ ask: true, label: "Valeur de l'intégrale", blank: (s) => isFig(s, null), show: (x, s) => isFig(s, x),
+miss: (x, s) => ["du = 2x dx ; u va de 1 à 2 : ∫ u² du = [u³/3] de 1 à 2.", "du = cos x dx ; u = sin x va de 0 à 1 : ∫ u² du.", "du = 2x dx, donc x dx = du/2 ; u va de 1 à 2 : ½ ∫ u³ du."][s],
+wins: [W(7 / 3, "du = 2x dx, u de 1 à 2 : ∫ u² du = (8 − 1) ÷ 3 = 7/3. Les deux surfaces ont la même aire."), W(1 / 3, "du = cos x dx, u = sin x de 0 à 1 : ∫ u² du = 1/3."), W(15 / 8, "x dx = du/2 : ½ ∫ u³ du de 1 à 2 = ½ · (16 − 1) ÷ 4 = 15/8. Sans le ½, on trouverait le double.")] }),
+},
+
+etudelnexp: {
+retiens: { regle: "\\((e^u)' = u'e^u\\) et \\((uv)' = u'v + uv'\\). Comme \\(e^x > 0\\), dans \\(f'(x) = (x - 1)e^x\\) le signe de \\(f'\\) est celui de \\(x - 1\\) : on en tire les variations et les extremums. Croissances comparées : \\(\\frac{x^n}{e^x} \\to 0\\) quand \\(x \\to +\\infty\\) (l'exponentielle l'emporte sur toute puissance).",
+exemple: ["\\(f(x) = (x - 2)e^x\\) : \\(f'(x) = (x - 1)e^x\\), minimum \\(f(1) = -e\\).", "\\(g(x) = x^2e^{-x}\\) : \\(g'(x) = x(2 - x)e^{-x}\\), maximum \\(g(2) = \\frac{4}{e^2}\\), et \\(g(x) \\to 0\\) en \\(+\\infty\\)."],
+piege: "\\(e^x\\) ne s'annule jamais : il ne donne aucun zéro de \\(f'\\) et ne change pas son signe." },
+predict: { q: "Quand x devient très grand, x³ ÷ eˣ…", choices: ["tend vers 0", "tend vers +∞", "tend vers 1"], good: 0,
+why: "L'exponentielle croît plus vite que toute puissance : pour x = 20, x³ = 8'000 mais e²⁰ ≈ 485 millions. Le quotient tend vers 0." },
+defis: ["f(x) = (x − 2)·eˣ. Déplace le point jusqu'au minimum (tangente horizontale).", "g(x) = x²·e⁻ˣ. Déplace le point jusqu'au maximum local."],
+play: slide({
+ctl: (s) => [s ? { k: "x", lab: "x", min: -0.5, max: 8, step: 0.5 } : { k: "x", lab: "x", min: -3, max: 2.5, step: 0.5 }],
+init: (s) => ({ x: s ? 4 : 2.5 }),
+fig: (st, s) => { const f = s ? (t) => t * t * Math.exp(-t) : (t) => (t - 2) * Math.exp(t), d = s ? (t) => t * (2 - t) * Math.exp(-t) : (t) => (t - 1) * Math.exp(t), x = st.x, m = d(x), w = s ? 0.9 : 0.5;
+return graph({ xr: s ? [-0.7, 8.3] : [-3.3, 2.8], yr: s ? [-0.15, 0.75] : [-3.2, 6.6], gx: s ? 1 : 0.5, lx: s ? 2 : 1, gy: s ? 0.1 : 1, ly: s ? 0.2 : 2, H: 210, fns: [{ f }], segs: [[x - w, f(x) - w * m, x + w, f(x) + w * m, Math.abs(m) < 1e-12 ? "f-accent" : "f-line", 2.6]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
+out: (st, s) => { const x = st.x, m = s ? x * (2 - x) * Math.exp(-x) : (x - 1) * Math.exp(x), sgn = Math.abs(m) < 1e-12 ? 0 : Math.sign(m);
+return (s ? "g'(x) = 2x·e⁻ˣ − x²·e⁻ˣ = x(2 − x)·e⁻ˣ" : "f'(x) = 1·eˣ + (x − 2)·eˣ = (x − 1)·eˣ") + "<br>En x = " + nb(x) + " : " + (s ? "x(2 − x) = " + nb(x * (2 - x)) : "x − 1 = " + nb(x - 1)) + " et " + (s ? "e⁻ˣ" : "eˣ") + " > 0, donc la dérivée est <b>" + (sgn > 0 ? "positive : la courbe monte" : sgn < 0 ? "négative : la courbe descend" : "nulle : tangente horizontale") + "</b>"; },
+goal: [(st) => (st.x === 1 ? "f'(x) = (x − 1)·eˣ passe de − à + en 1 (eˣ > 0 ne change pas le signe) : minimum f(1) = −e ≈ −2,72." : ""),
+(st) => (st.x === 2 ? "g' = x(2 − x)·e⁻ˣ passe de + à − en 2 : maximum local g(2) = 4e⁻² ≈ 0,54. Plus loin, g descend vers 0." : "")],
+miss: (st, s) => (s && st.x === 0 ? "Tangente horizontale, mais g' passe de − à + : c'est un minimum (g(0) = 0). Cherche le maximum." : s ? "Le signe de g' est celui de x(2 − x)." : "Le signe de f' est celui de x − 1."),
+ask: [{ q: "h(x) = (x + 3)·eˣ. Tape l'abscisse de son minimum.", ans: -4, ok: "h'(x) = eˣ + (x + 3)·eˣ = (x + 4)·eˣ, nulle en x = −4, où elle passe de − à +.", no: "Dérive le produit, mets eˣ en évidence, puis cherche le zéro de l'autre facteur." },
+{ q: "Vers quel nombre tend g(x) = x²·e⁻ˣ = x² ÷ eˣ quand x → +∞ ?", ans: 0, ok: "L'exponentielle l'emporte sur toute puissance : x² ÷ eˣ → 0. La courbe se rapproche de l'axe des x.", no: "Compare la croissance de x² et de eˣ (essaie x = 20)." }] }),
+},
+
+eqdiff: {
+retiens: { regle: "\\(y' = ky\\) a pour solutions \\(y = Ce^{kx}\\), et la condition initiale donne \\(C = y(0)\\). \\(y' = ay + b\\) : la solution constante (équilibre) est \\(y = -\\frac{b}{a}\\) (on pose \\(y' = 0\\)), et \\(y = Ce^{ax} - \\frac{b}{a}\\) ; si \\(a < 0\\), \\(y\\) tend vers l'équilibre.",
+exemple: ["\\(y' = ky\\), \\(y(0) = 3\\), \\(y(2) = 3e\\) : \\(e^{2k} = e\\), \\(k = \\frac{1}{2}\\).", "\\(T' = -0{,}5T + 10\\) : équilibre \\(T = 20\\) °C.", "\\(y' = -2y + 6\\), \\(y(0) = 1\\) : \\(y = 3 - 2e^{-2x}\\)."],
+piege: "Dans \\(y' = ay + b\\), \\(C = y(0) + \\frac{b}{a}\\), pas \\(y(0)\\) : on fixe \\(C\\) avec la condition initiale, sur la solution complète." },
+predict: { q: "Laquelle de ces fonctions vérifie y' = 2y ?", choices: ["y = e²ˣ", "y = x²", "y = 2eˣ"], good: 0,
+why: "(e²ˣ)' = 2e²ˣ = 2y. Pour y = x², y' = 2x ≠ 2x² ; pour y = 2eˣ, y' = 2eˣ = y, pas 2y." },
+defis: ["y' = ky avec y(0) = 3. Règle k pour que la solution y = 3e^{kx} passe par le point P(2 ; 3e) ≈ (2 ; 8,15).", "Refroidissement d'un café : T' = −0,5·T + b, avec T(0) = 90 °C. Règle b pour que la température se stabilise à 20 °C."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "b", min: 0, max: 20 } : { k: "k", lab: "k", min: -1, max: 1.5, step: 0.1 }],
+init: (s) => (s ? { b: 4 } : { k: 1 }),
+fig: (st, s) => {
+if (!s) { const k = st.k; return graph({ xr: [-0.5, 3.2], yr: [-0.5, 13], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 210, fns: [{ f: (x) => 3 * Math.exp(k * x) }], pts: [[0, 3, "(0 ; 3)", "f-dot", "r"], [2, 3 * Math.E, "P", Math.abs(k - 0.5) < 1e-9 ? "f-dot" : "f-fill2", "r"]], lab: "solution de y' = ky passant par (0 ; 3)" }); }
+const e = 2 * st.b; return graph({ xr: [-0.3, 10], yr: [-4, 100], gx: 1, lx: 2, gy: 10, ly: 20, H: 210, pad: 14, fns: [{ f: (x) => e + (90 - e) * Math.exp(-0.5 * x) }], hl: [[e, "f-accent"]], pts: [[0, 90, "T(0) = 90", "f-dot", "r"]], lab: "température du café au cours du temps" }); },
+out: (st, s) => {
+if (!s) return "y = 3·e^(" + nb(st.k) + "x) : y(2) = 3·e^(" + nb(2 * st.k) + ") ≈ <b>" + nb(+(3 * Math.exp(2 * st.k)).toFixed(2)) + "</b> (on veut 3e ≈ 8,15)";
+return "Équilibre : T' = 0 ⇔ −0,5·T + " + nb(st.b) + " = 0 ⇔ T = <b>" + nb(2 * st.b) + " °C</b> (pointillé)<br>" + '<span class="small">T = ' + nb(2 * st.b) + " + " + nb(90 - 2 * st.b) + "·e^(−0,5t) : l'écart à l'équilibre diminue de moitié… puis encore</span>"; },
+goal: [(st) => (Math.abs(st.k - 0.5) < 1e-9 ? "k = 1/2, donc y(2) = 3·e^(2 · 0,5) = 3e. On a résolu 3e^(2k) = 3e, donc 2k = 1." : ""),
+(st) => (st.b === 10 ? "b = 10 : l'équilibre −b/a = 10 ÷ 0,5 = 20 °C. Comme a = −0,5 < 0, la température tend vers 20 °C." : "")],
+miss: (st, s) => (s ? "La température se stabilise là où T' = 0." : "Courbe trop " + (st.k > 0.5 ? "raide" : "plate") + " : on veut y(2) = 3e."),
+ask: [{ q: "y' = ky, y(0) = 5 et y(1) = 15. Tape k (au centième).", ans: Math.log(3), tol: 0.006, ok: "5e^k = 15, e^k = 3, k = ln 3 ≈ 1,10.", no: "y = 5e^(kx) ; écris y(1) = 15 et isole e^k." },
+{ q: "\\(y' = -2y + 6\\), \\(y(0) = 1\\). La solution s'écrit \\(y = 3 + Ce^{-2x}\\). Tape C.", ans: -2, ok: "y(0) = 3 + C = 1, donc C = −2 (et non 1), d'où y = 3 − 2e^(−2x).", no: "Remplace x par 0 : y(0) = 3 + C." }] }),
+},
+
+statdesc: {
+retiens: { regle: "Série en classes : on remplace chaque classe par son centre, puis moyenne pondérée \\(\\bar x = \\frac{1}{N}\\sum n_i x_i\\). Écart-type (formule de König) : \\(\\sigma = \\sqrt{\\overline{x^2} - \\bar x^2}\\), où \\(\\overline{x^2}\\) est la moyenne des carrés. Si \\(y = ax + b\\) : \\(\\bar y = a\\bar x + b\\) et \\(\\sigma_y = |a|\\,\\sigma_x\\).",
+exemple: ["Classes \\([10 \\,;\\, 20[\\), \\([20 \\,;\\, 30[\\), \\([30 \\,;\\, 40[\\) d'effectifs 4, 6, 4 : \\(\\bar x = \\frac{15 \\cdot 4 + 25 \\cdot 6 + 35 \\cdot 4}{14} = 25\\).", "\\(\\bar x = 30\\), \\(\\overline{x^2} = 925\\) : \\(\\sigma = \\sqrt{925 - 900} = 5\\).", "\\(\\bar x = 20\\), \\(\\sigma = 5\\), \\(y = 3x + 40\\) : \\(\\bar y = 100\\), \\(\\sigma_y = 15\\)."],
+piege: "Ajouter \\(b\\) à toutes les valeurs déplace la moyenne mais ne change pas l'écart-type." },
+predict: { q: "Classes [10 ; 20[ (effectif 4) et [20 ; 30[ (effectif 6). Pour calculer la moyenne, on remplace chaque classe par…", choices: ["son centre (15 et 25)", "sa borne inférieure (10 et 20)", "son effectif"], good: 0,
+why: "Le centre représente au mieux les valeurs de la classe : \\(\\bar{x}\\) = (15 · 4 + 25 · 6) ÷ 10 = 21." },
+defis: ["Classes [10 ; 20[, [20 ; 30[, [30 ; 40[ d'effectifs 4, 6 et n. Règle n pour que la moyenne vaille 25.", "Une série a \\(\\bar{x} = 20\\) et σ = 5. On transforme chaque valeur par y = ax + b. Règle a et b pour obtenir \\(\\bar{y} = 100\\) et σ_y = 15."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "a", min: 0.5, max: 4, step: 0.5 }, { k: "b", lab: "b", min: -20, max: 60, step: 10 }] : [{ k: "n", lab: "Effectif n de [30 ; 40[", min: 0, max: 12 }]),
+init: (s) => (s ? { a: 1, b: 0 } : { n: 1 }),
+fig: (st, s) => {
+if (!s) { const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N; return graph({ xr: [5, 45], yr: [-0.5, 13], gx: 5, lx: 10, gy: 1, ly: 2, H: 190, polys: bars([[15, 4], [25, 6], [35, n]], 10), vl: [[m, "f-accent"]], txt: [[m, 12.2, "moyenne"]], lab: "histogramme des trois classes et moyenne" }); }
+const y1 = 15 * st.a + st.b, y2 = 25 * st.a + st.b, m = 20 * st.a + st.b, sd = 5 * st.a;
+return graph({ xr: [-20, 180], yr: [-0.5, 7], gx: 10, lx: 40, gy: 1, ly: 2, H: 170, polys: bars([[15, 5], [25, 5]], 3, "f-soft").concat(bars([[y1, 5], [y2, 5]], 3 * st.a)), vl: [[m, "f-accent"]], segs: [[m - sd, 6, m + sd, 6, "f-accent", 2]], txt: [[m, 6.4, "moyenne ± σ"]], lab: "série de départ (clair) et série transformée" }); },
+out: (st, s) => {
+if (s) return "<span style='text-decoration:overline'>y</span> = a·<span style='text-decoration:overline'>x</span> + b = " + nb(st.a) + " · 20 " + sg(st.b).trim() + " = <b>" + nb(20 * st.a + st.b) + "</b><br>σ_y = |a|·σ = " + nb(st.a) + " · 5 = <b>" + nb(5 * st.a) + "</b>";
+const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N, q = (225 * 4 + 625 * 6 + 1225 * n) / N, sd = Math.sqrt(q - m * m);
+return "<span style='text-decoration:overline'>x</span> = (15 · 4 + 25 · 6 + 35 · " + n + ") ÷ " + N + " = <b>" + nb(+m.toFixed(2)) + "</b><br>moyenne des carrés = (15² · 4 + 25² · 6 + 35² · " + n + ") ÷ " + N + " ≈ " + nb(+q.toFixed(2)) + "<br>σ = √(moyenne des carrés − moyenne²) ≈ <b>" + nb(+sd.toFixed(2)) + "</b>"; },
+goal: [(st) => (st.n === 4 ? "n = 4 : (60 + 150 + 140) ÷ 14 = 350 ÷ 14 = 25. Avec 4 valeurs de chaque côté, la série est symétrique autour de 25." : ""),
+(st) => (st.a === 3 && st.b === 40 ? "a = 3 étire la série (σ × 3 = 15), b = 40 la décale sans changer la dispersion : 3 · 20 + 40 = 100." : "")],
+miss: (st, s) => (s ? (st.a === 3 ? "Bon écart-type : b décale toutes les valeurs sans changer la dispersion. Règle b pour la moyenne." : "σ_y = |a| · 5 : seul a change la dispersion.") : "On veut (210 + 35n) ÷ (10 + n) = 25."),
+ask: [{ q: "Une série a pour moyenne \\(\\bar{x} = 30\\) et pour moyenne des carrés 925. Tape son écart-type σ.", ans: 5, ok: "σ = √(925 − 30²) = √25 = 5.", no: "σ = √(moyenne des carrés − moyenne²)." },
+{ q: "Températures : \\(\\bar{x}\\) = 20 °C, σ = 5 °C. En degrés Fahrenheit (y = 1,8x + 32), tape σ_y.", ans: 9, ok: "σ_y = 1,8 · 5 = 9 °F ; le + 32 ne change pas l'écart-type.", no: "σ_y = |a| · σ : le terme b n'intervient pas." }] }),
+},
 });
-}
 
 
-const pt = (cx, cy, r, a) => [cx + r * Math.cos((a * Math.PI) / 180), cy - r * Math.sin((a * Math.PI) / 180)];
-const sector = (cx, cy, r, a0, a1, col, op = 0.35) => { const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1);
-return `<path d="M${cx.toFixed(1)},${cy.toFixed(1)} L${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 ${a1 - a0 > 180 ? 1 : 0} 0 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="1.5"/>`; };
-const dot = (col, txt, r = 10) => `<circle r="${r}" fill="${col}" stroke="var(--paper)" stroke-width="2.5"/>${txt ? `<text y="-16" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">${esc(txt)}</text>` : ""}`;
-const r1 = (v) => nb(Math.round(v * 10) / 10);
 
 
-{
-const X0 = 10, LEN = 300, U = 120, DEN = [2, 3, 4, 5, 6, 8, 10, 12], RY = 104, RH = 26;
-const D = [{ a: [1, 4], b: [1, 6] }, { a: [2, 3], b: [1, 6] }, { a: [1, 3], b: [1, 4] }];
-const chip = (i) => ({ x: 46 + (i % 4) * 76, y: 172 + Math.floor(i / 4) * 44 });
-const tgt = (s) => (U * D[s].a[0]) / D[s].a[1] + (U * D[s].b[0]) / D[s].b[1];
-const sum = (st) => st.row.reduce((a, d) => a + U / d, 0);
-const lcm = (a, b) => (a * b) / gcd(a, b);
-const piece = (w, d, fill) => `<rect x="${-w / 2}" y="${-RH / 2}" width="${w}" height="${RH}" fill="${fill}" stroke="var(--ink)" stroke-width="1.2"/>` + (w >= 24 ? `<text y="4" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--ink);pointer-events:none">1/${d}</text>` : "");
-const chipSvg = (d) => `<rect x="-32" y="-18" width="64" height="36" rx="8" fill="var(--card)" stroke="var(--blue)" stroke-width="1.5"/><text y="1" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--ink)">1/${d}</text><rect x="-26" y="7" width="${(52 / d).toFixed(1)}" height="6" fill="var(--ok-soft)" stroke="var(--ink)" stroke-width=".8"/>`;
-const fr = (n, d) => n + "/" + d;
-set("fracadd", {
 
-retiens: { regle: "On cherche le plus petit multiple commun des dénominateurs. On écrit chaque fraction avec ce dénominateur (des parts toutes pareilles), on additionne les numérateurs, puis on simplifie. Pour soustraire, même méthode.", exemple: ["\\(\\frac{1}{4} + \\frac{1}{6} = \\frac{3}{12} + \\frac{2}{12} = \\frac{5}{12}\\).", "\\(\\frac{2}{3} + \\frac{1}{6} = \\frac{4}{6} + \\frac{1}{6} = \\frac{5}{6}\\).", "\\(\\frac{1}{3} + \\frac{1}{4} = \\frac{4}{12} + \\frac{3}{12} = \\frac{7}{12}\\).", "\\(\\frac{5}{6} - \\frac{3}{8} = \\frac{20}{24} - \\frac{9}{24} = \\frac{11}{24}\\)."] },
-
-plus: [{ d: "Calcule \\(\\frac{5}{6} - \\frac{3}{8} = \\frac{a}{24}\\). Tape \\(a\\).", ans: 11, ok: "5/6 = 20/24 et 3/8 = 9/24 : 20/24 − 9/24 = 11/24. Pour soustraire, même méthode que pour additionner.", no: "Écris chaque fraction en vingt-quatrièmes : 24 ÷ 6 = 4 et 24 ÷ 8 = 3." }],
-predict: { q: "Combien font 1/3 + 1/4 ?", choices: ["2/7", "7/12", "2/12"], good: 1, why: "Un tiers et un quart ne sont pas des parts de même taille : on les découpe en douzièmes, 4/12 + 3/12 = 7/12. Additionner les dénominateurs donnerait 2/7, moins qu'un tiers seul !" },
-defis: ["Sous 1/4 + 1/6, pose des pièces TOUTES PAREILLES qui font exactement la même longueur.", "Même chose sous 2/3 + 1/6.", "Et sous 1/3 + 1/4."],
-play: manipLesson({ W: 320, H: 240, aria: "barres de fractions",
-note: "Glisse une pièce dans la rangée du milieu (ou touche-la pour l'ajouter). Touche une pièce posée pour l'enlever.",
-init: () => ({ row: [], drag: null, dx: 0, dy: 0, msg: "" }),
-handles: (st) => { const hs = []; let x = X0;
-st.row.forEach((d) => { const w = LEN / d; hs.push({ x: x + w / 2, y: RY + RH / 2, label: "pièce 1/" + d + " posée (toucher pour l'enlever)", svg: piece(w, d, "var(--ok-soft)"), hit: { x: -w / 2, y: -RH / 2 - 6, w, h: RH + 12 } }); x += w; });
-DEN.forEach((d, i) => { const c = chip(i), dr = st.drag === i; hs.push({ x: dr ? st.dx : c.x, y: dr ? st.dy : c.y, label: "pièce 1/" + d, svg: dr ? piece(LEN / d, d, "var(--ok-soft)") : chipSvg(d), hit: { x: -36, y: -21, w: 72, h: 42 } }); });
-return hs; },
-grab: (st, k) => { st.msg = ""; const n = st.row.length; if (k >= n) { st.drag = k - n; const c = chip(k - n); st.dx = c.x; st.dy = c.y; } },
-move: (st, k, p) => { if (k >= st.row.length) { st.dx = clamp(p.x, 10, 310); st.dy = clamp(p.y, 10, 236); } },
-drop: (st, k, p) => { const n = st.row.length; st.drag = null; if (k < n) { if (Math.abs(p.y - (RY + RH / 2)) > 30) st.row.splice(k, 1); return; } if (Math.abs(p.y - (RY + RH / 2)) <= 34) add(st, DEN[k - n]); },
-tap: (st, k) => { const n = st.row.length; st.drag = null; if (k < n) st.row.splice(k, 1); else add(st, DEN[k - n]); },
-draw: (st, s) => { const { a, b } = D[s], wa = (LEN * a[0]) / a[1], wb = (LEN * b[0]) / b[1];
-let g = `<rect x="${X0}" y="10" width="${LEN}" height="22" fill="var(--grid)" stroke="var(--ink)" stroke-width="1.2"/>` + T(X0 + LEN / 2, 26, "1", "middle", 13, ' font-weight="700"');
-g += `<rect x="${X0}" y="52" width="${wa}" height="${RH}" fill="var(--blue)" stroke="var(--ink)"/><rect x="${X0 + wa}" y="52" width="${wb}" height="${RH}" fill="var(--warn)" stroke="var(--ink)"/>`;
-g += T(X0 + wa / 2, 69, fr(a[0], a[1]), "middle", 13, ' font-weight="700" fill="#fff"') + T(X0 + wa + wb / 2, 69, fr(b[0], b[1]), "middle", 13, ' font-weight="700" fill="#fff"') + T(X0 + wa + wb + 6, 69, "= ?", "start", 13, ' font-weight="700"');
-for (const x of [X0 + wa, X0 + wa + wb]) g += `<line x1="${x}" y1="${52}" x2="${x}" y2="${RY + RH + 6}" stroke="var(--margin)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
-g += `<rect x="${X0}" y="${RY}" width="${LEN}" height="${RH}" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>` + (st.row.length ? "" : T(X0 + LEN / 2, RY + 17, "pose tes pièces ici", "middle", 12, ' fill="var(--ink-soft)"'));
-return g; },
-out: (st, s) => { const n = st.row.length, t = tgt(s), v = sum(st); if (!n) return "Ta rangée est vide.";
-const same = st.row.every((d) => d === st.row[0]); const what = same ? `${n} × 1/${st.row[0]} = <b>${n}/${st.row[0]}</b>` : st.row.map((d) => "1/" + d).join(" + ");
-return what + " · " + (v === t ? '<b class="act-ok">même longueur</b>' : v < t ? "trop court" : "trop long"); },
-hint: (st, s) => { const v = sum(st), t = tgt(s); if (v === t && !st.row.every((d) => d === st.row[0])) return "Bonne longueur ! Mais pour écrire une seule fraction, il faut des pièces toutes pareilles."; if (v > t) return "Trop long : touche une pièce posée pour l'enlever."; return st.msg; },
-goal: D.map(({ a, b }, s) => (st) => { if (!st.row.length || sum(st) !== tgt(s) || !st.row.every((d) => d === st.row[0])) return ""; const d = st.row[0], L = lcm(a[1], b[1]);
-return `${fr(a[0], a[1])} = ${fr((a[0] * d) / a[1], d)} et ${fr(b[0], b[1])} = ${fr((b[0] * d) / b[1], d)}, donc ${fr(a[0], a[1])} + ${fr(b[0], b[1])} = ${fr(st.row.length, d)}.` + (d === L ? " " + L + " est le plus petit dénominateur commun." : " Ça marche, mais des pièces de 1/" + L + " suffisaient : " + fr(st.row.length, d) + " = " + fr((st.row.length * L) / d, L) + "."); }),
-ask: [null, null, { q: "Sans les barres : 1/6 + 3/8 = …/24. Tape le numérateur.", ans: 13, ok: "1/6 = 4/24 et 3/8 = 9/24 : 4/24 + 9/24 = 13/24.", no: "Écris chaque fraction en vingt-quatrièmes : 24 ÷ 6 = 4 et 24 ÷ 8 = 3." }] }),
+const tu = (x) => "tu proposes <b>" + nb(x) + "</b>";
+const toi = (cp, wins) => hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(cp[s] + "<br>" + tu(x)), wins });
+Object.assign(ACTIVE, {
+derivth: {
+retiens: { regle: "Rolle : si \\(f(a) = f(b)\\), il existe \\(c\\) entre \\(a\\) et \\(b\\) avec \\(f'(c) = 0\\). Lagrange : il existe \\(c\\) avec \\(f'(c) = \\frac{f(b) - f(a)}{b - a}\\), la tangente parallèle à la corde. On trouve \\(c\\) en résolvant cette équation.", exemple: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f'(c) = 2c - 6 = 0\\), \\(c = 3\\).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : corde de pente \\(\\frac{1}{4}\\), \\(\\frac{1}{2\\sqrt{c}} = \\frac{1}{4}\\), \\(c = 4\\)."], piege: "\\(c\\) n'est pas toujours le milieu de l'intervalle : pour \\(\\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\), le milieu est 5, mais \\(c = 4\\)."  },
+predict: { q: "La courbe de \\(f(x) = |x|\\) a une pointe en 0. Est-elle dérivable en 0 ?", choices: ["non : les pentes à gauche (−1) et à droite (1) diffèrent", "oui, car elle est continue", "oui, et f'(0) = 0"], good: 0,
+why: "f est continue en 0, mais ses deux demi-tangentes ont les pentes −1 et 1 : pas de tangente unique, pas de dérivée. Continue n'implique pas dérivable." },
+defis: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f(1) = f(5)\\). Trouve \\(c\\) avec \\(f'(c) = 0\\) (Rolle).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : trouve \\(c\\) où la tangente est parallèle à la corde (Lagrange)."],
+play: toi(["f'(x) = 2x − 6 : résous f'(c) = 0", "Pente de la corde : (3 − 1) ÷ (9 − 1) = 1/4 ; résous 1 ÷ (2√c) = 1/4"],
+[W(3, "2c − 6 = 0, donc c = 3 : le sommet de la parabole, entre 1 et 5."), W(4, "1 ÷ (2√c) = 1/4 donne √c = 2, donc c = 4, qui n'est pas le milieu (5) de l'intervalle.")]),
+},
+pvect: {
+retiens: { regle: "\\(\\vec u \\times \\vec v = (u_2v_3 - u_3v_2 \\,;\\, u_3v_1 - u_1v_3 \\,;\\, u_1v_2 - u_2v_1)\\) est perpendiculaire à \\(\\vec u\\) et \\(\\vec v\\). Sa norme est l'aire du parallélogramme ; l'aire du triangle en est la moitié.", exemple: ["\\((1 \\,;\\, 2 \\,;\\, 0) \\times (0 \\,;\\, 1 \\,;\\, 3) = (6 \\,;\\, -3 \\,;\\, 1)\\)", "\\(A(1 \\,;\\, 0 \\,;\\, 0)\\), \\(B(0 \\,;\\, 2 \\,;\\, 0)\\), \\(C(0 \\,;\\, 0 \\,;\\, 3)\\) : \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = (6 \\,;\\, 3 \\,;\\, 2)\\), norme 7, aire \\(\\frac{7}{2}\\)."], piege: "Triangle : la moitié de \\(\\|\\overrightarrow{AB} \\times \\overrightarrow{AC}\\|\\) ; parallélogramme : la norme entière." },
+predict: { q: "Le produit vectoriel de deux vecteurs de l'espace est…", choices: ["un vecteur perpendiculaire aux deux", "un nombre", "un vecteur parallèle au premier"], good: 0,
+why: "Contrairement au produit scalaire (un nombre), u × v est un vecteur, perpendiculaire à u et à v ; sa longueur mesure l'aire du parallélogramme construit sur u et v." },
+defis: ["\\(\\vec u = (1 \\,;\\, 2 \\,;\\, 0)\\), \\(\\vec v = (0 \\,;\\, 1 \\,;\\, 3)\\). Tape la première composante \\(u_2v_3 - u_3v_2\\) de \\(\\vec u \\times \\vec v\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 0)\\), \\(B(0 \\,;\\, 2 \\,;\\, 0)\\), \\(C(0 \\,;\\, 0 \\,;\\, 3)\\) : \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = (6 \\,;\\, 3 \\,;\\, 2)\\). Tape l'aire du triangle ABC."],
+play: toi(["u₂v₃ − u₃v₂ = 2 · 3 − 0 · 1", "Norme : √(36 + 9 + 4) = 7, puis la moitié pour un triangle"],
+[W(6, "2 · 3 − 0 · 1 = 6 ; les autres composantes : 0 · 0 − 1 · 3 = −3 et 1 · 1 − 2 · 0 = 1."), W(3.5, "‖(6 ; 3 ; 2)‖ = √49 = 7 : aire du parallélogramme 7, du triangle 3,5.")]),
+},
+syslin: {
+retiens: { regle: "Pour \\(\\begin{cases} ax + by = e \\\\ cx + dy = f \\end{cases}\\) : \\(D = ad - bc\\) ; si \\(D \\neq 0\\), \\(x = \\frac{D_x}{D}\\) avec \\(D_x = ed - bf\\) (la colonne des \\(x\\) remplacée par le second membre).", exemple: ["\\(\\begin{cases} 2x + y = 7 \\\\ x - 3y = 7 \\end{cases}\\) : \\(D = -6 - 1 = -7\\).", "\\(D_x = 7 \\cdot (-3) - 1 \\cdot 7 = -28\\), \\(x = \\frac{-28}{-7} = 4\\) (et \\(y = -1\\))."], piege: "\\(x = \\frac{D_x}{D}\\), pas \\(\\frac{D}{D_x}\\)." },
+predict: { q: "Si le déterminant D du système vaut 0…", choices: ["il n'y a pas une solution unique (aucune ou une infinité)", "la solution est x = 0, y = 0", "on ne peut rien dire"], good: 0,
+why: "D = 0 : les deux droites sont parallèles (aucune solution) ou confondues (infinité). La règle de Cramer divise par D : impossible." },
+defis: ["Système \\(\\begin{cases} 2x + y = 7 \\\\ x - 3y = 7 \\end{cases}\\). Tape son déterminant \\(D\\).", "Même système : \\(D_x = -28\\). Tape \\(x\\)."],
+play: toi(["D = ad − bc = 2 · (−3) − 1 · 1", "x = Dx ÷ D"],
+[W(-7, "D = −6 − 1 = −7 ≠ 0 : une seule solution."), W(4, "x = −28 ÷ (−7) = 4 ; vérifie : 2 · 4 + y = 7 donne y = −1.")]),
+},
+bases: {
+retiens: { regle: "\\((\\vec u \\,;\\, \\vec v)\\) est une base du plan si \\(\\det(\\vec u \\,;\\, \\vec v) \\neq 0\\). Les composantes de \\(\\vec w\\) sont les nombres \\((\\alpha \\,;\\, \\beta)\\) tels que \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\). Si le déterminant est nul, les vecteurs sont liés (colinéaires).", exemple: ["\\(\\vec u = \\binom{1}{2}\\), \\(\\vec v = \\binom{3}{1}\\), \\(\\vec w = \\binom{5}{5} = 2\\vec u + \\vec v\\) : composantes \\((2 \\,;\\, 1)\\).", "\\(\\binom{2}{3}\\) et \\(\\binom{m}{6}\\) : \\(12 - 3m = 0\\), liés pour \\(m = 4\\)."], piege: "Les composantes dépendent de la base : \\(\\binom{5}{5}\\) a pour composantes \\((2 \\,;\\, 1)\\) dans \\((\\vec u \\,;\\, \\vec v)\\)." },
+predict: { q: "\\(\\vec u = \\binom{1}{2}\\) et \\(\\vec v = \\binom{2}{4}\\) forment-ils une base du plan ?", choices: ["non : v = 2u, ils sont colinéaires", "oui, deux vecteurs suffisent toujours", "oui, car ils ne sont pas nuls"], good: 0,
+why: "v = 2u : avec u et v, on n'atteint que la droite de direction u. det(u ; v) = 4 − 4 = 0 : famille liée, pas une base." },
+defis: ["\\(\\vec u = \\binom{1}{2}\\), \\(\\vec v = \\binom{3}{1}\\), \\(\\vec w = \\binom{5}{5}\\). Tape \\(\\alpha\\) tel que \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\).", "Pour quelle valeur de \\(m\\) les vecteurs \\(\\binom{2}{3}\\) et \\(\\binom{m}{6}\\) sont-ils liés ?"],
+play: toi(["α + 3β = 5 et 2α + β = 5 : résous le système", "det = 2 · 6 − 3 · m = 0"],
+[W(2, "α = 2, β = 1 : 2u + v = (2 + 3 ; 4 + 1) = (5 ; 5)."), W(4, "12 − 3m = 0, donc m = 4 ; et alors (4 ; 6) = 2 · (2 ; 3).")]),
+},
+bayes: {
+retiens: { regle: "Bayes : \\(P_B(A) = \\frac{P(A) \\cdot P_A(B)}{P(B)}\\). Avec des effectifs : parmi les positifs, la part des vrais positifs = vrais positifs ÷ (vrais + faux positifs).", exemple: ["10'000 personnes, 1 % malades, test positif chez 90 % des malades et 5 % des sains : 90 vrais positifs, 495 faux positifs.", "\\(P_+(M) = \\frac{90}{585} \\approx 15{,}4\\,\\%\\)."], piege: "\\(P_+(M) \\neq P_M(+)\\) : un test « fiable à 90 % » peut donner surtout des fausses alertes quand la maladie est rare." },
+predict: { q: "Une maladie touche 1 % des gens ; un test détecte 90 % des malades, mais se trompe chez 5 % des gens sains. Ton test est positif. Probabilité d'être malade ?", choices: ["environ 15 %", "90 %", "95 %"], good: 0,
+why: "Sur 10'000 personnes : 100 malades dont 90 positifs, mais 9'900 sains dont 495 positifs. Parmi 585 positifs, seuls 90 sont malades : environ 15 %." },
+defis: ["10'000 personnes, 1 % malades ; le test est positif chez 90 % des malades. Combien de vrais positifs ?", "Il y a aussi 495 faux positifs. Parmi les positifs, quel pourcentage est malade (au dixième) ?"],
+play: toi(["Malades : 1 % de 10'000 = 100 ; positifs parmi eux : 90 %", "90 ÷ (90 + 495), en pour cent"],
+[W(90, "100 malades, dont 90 % positifs : 90 vrais positifs."), W(15.4, "90 ÷ 585 ≈ 0,154 : environ 15,4 % des positifs sont malades.", 0.051)]),
+},
+cplxalg: {
+retiens: { regle: "On calcule avec \\(i\\) comme avec une lettre, puis \\(i^2 = -1\\). Pour diviser, on multiplie en haut et en bas par le conjugué du dénominateur : \\((a + bi)(a - bi) = a^2 + b^2\\).", exemple: ["\\((2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2 = 5 + i\\)", "\\(\\frac{5 + 5i}{1 + 2i} = \\frac{(5 + 5i)(1 - 2i)}{5} = \\frac{15 - 5i}{5} = 3 - i\\)"], piege: "\\(-3i^2 = +3\\) : le produit des parties imaginaires change de signe." },
+predict: { q: "Que vaut \\(i^2\\), si \\(i\\) est le nombre « imaginaire » ?", choices: ["−1", "1", "i"], good: 0,
+why: "C'est la définition de i : un nombre dont le carré vaut −1. Il n'est pas réel, mais on calcule avec lui comme avec une lettre." },
+defis: ["Calcule \\((2 + 3i)(1 - i)\\) et tape sa partie réelle.", "Calcule \\(\\frac{5 + 5i}{1 + 2i}\\) et tape sa partie imaginaire."],
+play: toi(["Développe : 2 − 2i + 3i − 3i², avec i² = −1", "Multiplie en haut et en bas par 1 − 2i : dénominateur 1 + 4 = 5"],
+[W(5, "2 − 2i + 3i + 3 = 5 + i : partie réelle 5."), W(-1, "(5 + 5i)(1 − 2i) = 5 − 10i + 5i + 10 = 15 − 5i ; divisé par 5 : 3 − i, partie imaginaire −1.")]),
+},
+cplxtrig: {
+retiens: { regle: "Module \\(|a + bi| = \\sqrt{a^2 + b^2}\\). Sous forme \\(re^{i\\theta}\\), Moivre : \\((re^{i\\theta})^n = r^ne^{in\\theta}\\) : le module est élevé à la puissance, l'argument multiplié.", exemple: ["\\(|3 + 4i| = \\sqrt{9 + 16} = 5\\)", "\\(1 + i = \\sqrt{2}e^{i\\frac{\\pi}{4}}\\) : \\((1 + i)^8 = 16e^{2i\\pi} = 16\\)"], piege: "\\((1 + i)^8 \\neq 1^8 + i^8\\) : passe par le module et l'argument." },
+predict: { q: "Multiplier un nombre complexe par \\(i\\), c'est…", choices: ["tourner son point d'un quart de tour (90°)", "doubler sa distance à l'origine", "changer son signe"], good: 0,
+why: "i = e^(iπ/2) : module 1, argument π/2. Multiplier par i ajoute π/2 à l'argument sans changer le module : un quart de tour." },
+defis: ["Tape le module de \\(3 + 4i\\).", "Calcule \\((1 + i)^8\\) (c'est un nombre réel)."],
+play: toi(["√(3² + 4²)", "1 + i = √2·e^(iπ/4) : (√2)⁸ = 16 et l'argument devient 8 · π/4 = 2π"],
+[W(5, "√(9 + 16) = √25 = 5."), W(16, "(√2)⁸ = 16 et e^(2iπ) = 1 : (1 + i)⁸ = 16.")]),
+},
+cplxeq: {
+retiens: { regle: "Si \\(\\Delta < 0\\), \\(\\Delta = (i\\sqrt{-\\Delta})^2\\) et \\(z = \\frac{-b \\pm i\\sqrt{-\\Delta}}{2a}\\) : deux solutions conjuguées.", exemple: ["\\(z^2 - 4z + 13 = 0\\) : \\(\\Delta = 16 - 52 = -36 = (6i)^2\\).", "\\(z = \\frac{4 \\pm 6i}{2} = 2 \\pm 3i\\)"], piege: "Divise aussi la partie imaginaire par \\(2a\\) : \\(\\frac{6i}{2} = 3i\\)." },
+predict: { q: "L'équation \\(z^2 + 1 = 0\\) a-t-elle des solutions dans les complexes ?", choices: ["oui : i et −i", "non, un carré n'est jamais négatif", "oui : 1 et −1"], good: 0,
+why: "i² = −1 et (−i)² = −1 : i et −i sont solutions. Dans les complexes, toute équation du second degré a des solutions." },
+defis: ["\\(z^2 - 4z + 13 = 0\\) : tape le discriminant \\(\\Delta\\).", "Tape la partie imaginaire de la solution de partie imaginaire positive."],
+play: toi(["Δ = b² − 4ac = 16 − 4 · 13", "z = (4 ± 6i) ÷ 2"],
+[W(-36, "Δ = 16 − 52 = −36 < 0 : deux solutions complexes conjuguées."), W(3, "z = 2 ± 3i : partie imaginaire 3 (et −3 pour l'autre).")]),
+},
+suitegeom: {
+retiens: { regle: "Suite arithmétique : \\(u_n = u_1 + (n - 1)r\\) et \\(S_n = \\frac{n(u_1 + u_n)}{2}\\). Géométrique : \\(u_n = u_1q^{n - 1}\\) et \\(S_n = u_1\\frac{q^n - 1}{q - 1}\\).", exemple: ["\\(1 + 3 + 5 + \\ldots + 29\\) : \\(29 = 1 + (n - 1) \\cdot 2\\), \\(n = 15\\) termes.", "\\(S = \\frac{15 \\cdot (1 + 29)}{2} = 225\\)"], piege: "De \\(u_1\\) à \\(u_n\\), on ajoute la raison \\(n - 1\\) fois." },
+predict: { q: "Combien vaut \\(1 + 2 + 3 + \\ldots + 100\\) ?", choices: ["5'050", "10'000", "5'000"], good: 0,
+why: "Gauss : on groupe 1 + 100, 2 + 99, … : 50 paires de somme 101, donc 5'050 = 100 · 101 ÷ 2." },
+defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule cette somme."],
+play: toi(["u_n = 1 + (n − 1) · 2 = 29", "S = n(premier + dernier) ÷ 2"],
+[W(15, "1 + 2(n − 1) = 29 donne n = 15."), W(225, "15 · (1 + 29) ÷ 2 = 225 (c'est aussi 15²).")]),
+},
+serie: {
+retiens: { regle: "Si \\(|q| < 1\\), \\(u_0 + u_0q + u_0q^2 + \\ldots = \\frac{u_0}{1 - q}\\). Un nombre périodique est une telle série.", exemple: ["\\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots = \\frac{1}{1 - \\frac{1}{2}} = 2\\)", "\\(0{,}\\overline{36} = \\frac{36}{100} \\cdot \\frac{1}{1 - \\frac{1}{100}} = \\frac{36}{99} = \\frac{4}{11}\\)"], piege: "La formule ne vaut que pour \\(|q| < 1\\) ; sinon la somme n'a pas de limite." },
+predict: { q: "On additionne \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\ldots\\) sans fin. Le résultat…", choices: ["s'approche de 2", "devient infiniment grand", "s'approche de 1"], good: 0,
+why: "Chaque terme comble la moitié de ce qui manque pour atteindre 2 : 1, 1,5, 1,75, 1,875… La somme tend vers 2." },
+defis: ["Calcule \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots\\) (somme infinie).", "Écris \\(0{,}363636\\ldots\\) sous forme de fraction irréductible."],
+play: toi(["u₀ = 1, q = 1/2 : u₀ ÷ (1 − q)", "0,36 + 0,0036 + … : u₀ = 36/100, q = 1/100"],
+[W(2, "1 ÷ (1 − 1/2) = 2."), W(4 / 11, "(36/100) ÷ (99/100) = 36/99 = 4/11.", 0.0005)]),
+},
 });
-function add(st, d) { if (sum(st) + U / d > U) { st.msg = "Ça dépasserait 1 : enlève d'abord des pièces."; return; } st.row.push(d); st.msg = ""; }
-}
-
-
-{
-const X = (v) => 160 + v * 14, LY = 128, AY = 96;
-const D = [{ a: -5, w: 7, txt: "−5 + 7" }, { a: 3, w: -8, txt: "3 − 8" }, { a: -2, w: 6, txt: "(−2) − (−6)", ghost: -6 }];
-const sg = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
-const arrow = (x0, x1, y, col, dash) => { if (x0 === x1) return ""; const d = x1 > x0 ? -1 : 1; return `<line x1="${x0}" y1="${y}" x2="${x1 + d * 6}" y2="${y}" stroke="${col}" stroke-width="3"${dash ? ' stroke-dasharray="5 4"' : ""}/><path d="M${x1},${y} L${x1 + d * 10},${y - 6} L${x1 + d * 10},${y + 6} Z" fill="${col}"/>`; };
-set("rel", {
-
-plus: [{ d: "Calcule \\((-6) \\cdot (-7)\\).", ans: 42, ok: "Deux facteurs négatifs : le produit est positif. (−6) · (−7) = 42.", no: "Même signe : le produit est positif." },
-{ d: "Calcule \\((-48) \\div 6\\).", ans: -8, ok: "Signes contraires : le quotient est négatif. (−48) ÷ 6 = −8.", no: "Un négatif divisé par un positif : le quotient est négatif." },
-{ d: "Calcule \\((-2) \\cdot 5 - (-3) \\cdot 4\\).", ans: 2, ok: "D'abord les produits : (−2) · 5 = −10 et (−3) · 4 = −12. Puis −10 − (−12) = −10 + 12 = 2.", no: "Calcule d'abord les deux produits, puis la soustraction." }],
-
-retiens: { regle: "Sur la droite graduée, ajouter un nombre positif, c'est avancer ; ajouter un nombre négatif, c'est reculer. Soustraire un nombre, c'est additionner son opposé. Pour multiplier ou diviser : deux nombres de même signe donnent un résultat positif, deux nombres de signes contraires un résultat négatif. Les multiplications et les divisions passent avant les additions et les soustractions.", exemple: ["\\(-5 + 7 = 2\\).", "\\(3 - 8 = -5\\).", "\\((-2) - (-6) = -2 + 6 = 4\\).", "\\((-6) \\cdot (-7) = 42\\) et \\((-48) \\div 6 = -8\\).", "\\((-2) \\cdot 5 - (-3) \\cdot 4 = -10 - (-12) = -10 + 12 = 2\\)."], piege: "Soustraire \\(-6\\), c'est ajouter 6 : \\((-2) - (-6) = 4\\), pas \\(-8\\)." },
-predict: { q: "Combien font (−5) − (−8) ?", choices: ["−13", "3", "−3"], good: 1, why: "Soustraire −8, c'est ajouter 8 : −5 + 8 = 3. Sur la droite, on part de −5 et on avance de 8." },
-defis: ["Calcule −5 + 7 : étire la flèche depuis −5 (glisse le point rouge).", "Calcule 3 − 8.", "Calcule (−2) − (−6). La flèche grise montre « ajouter −6 » : soustraire, c'est faire le contraire."],
-play: manipLesson({ W: 320, H: 172, aria: "droite graduée avec une flèche",
-note: "Glisse le point rouge le long de la droite (ou flèches du clavier). On vérifie quand tu le lâches.",
-init: (s) => ({ tip: D[s].a }),
-handles: (st) => [{ x: X(st.tip), y: AY, label: "bout de la flèche, sur " + sg(st.tip), role: "slider", svg: dot("var(--margin)", ""), R: 24 }],
-move: (st, k, p) => { st.tip = clamp(Math.round((p.x - 160) / 14), -10, 10); },
-nudge: (st, k, dx, dy) => { st.tip = clamp(st.tip + dx + dy, -10, 10); },
-draw: (st, s) => { const { a, ghost } = D[s], k = st.tip - a; let g = `<line x1="8" y1="${LY}" x2="312" y2="${LY}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for (let v = -10; v <= 10; v++) g += `<line x1="${X(v)}" y1="${LY - (v % 5 ? 4 : 7)}" x2="${X(v)}" y2="${LY + (v % 5 ? 4 : 7)}" stroke="var(--ink)"/>` + (v % 2 === 0 ? T(X(v), LY + 20, String(v).replace("-", "−"), "middle", 10) : "");
-if (ghost) g += arrow(X(a), X(a + ghost), AY - 40, "var(--ink-soft)", true) + T((X(a) + X(a + ghost)) / 2, AY - 48, "ajouter " + sg(ghost), "middle", 11, ' fill="var(--ink-soft)"');
-g += `<line x1="${X(a)}" y1="${AY}" x2="${X(a)}" y2="${LY}" stroke="var(--ink-soft)" stroke-dasharray="3 3"/><circle cx="${X(a)}" cy="${LY}" r="6" fill="var(--ink)"/>` + T(X(a), LY + 34, "départ", "middle", 10, ' fill="var(--ink-soft)"');
-const col = k > 0 ? "var(--blue)" : "var(--bad)"; g += arrow(X(a), X(st.tip), AY, col);
-if (k) g += T((X(a) + X(st.tip)) / 2, AY - 10, sg(k), "middle", 14, ` font-weight="800" fill="${col}"`) + `<line x1="${X(st.tip)}" y1="${AY}" x2="${X(st.tip)}" y2="${LY}" stroke="${col}" stroke-dasharray="3 3"/><circle cx="${X(st.tip)}" cy="${LY}" r="5" fill="${col}"/>`;
-return T(8, 16, D[s].txt + " = ?", "start", 15, ' font-weight="700"') + g; },
-out: (st, s) => { const k = st.tip - D[s].a; return k ? `Flèche <b>${sg(k)}</b> : de ${sg(D[s].a).replace(/^\+/, "")} on arrive sur <b>${String(st.tip).replace("-", "−")}</b>` : "Étire la flèche : vers la droite pour ajouter un positif, vers la gauche pour un négatif."; },
-hint: (st, s) => { const k = st.tip - D[s].a, w = D[s].w; if (!k || k === w) return "";
-if (s === 2 && k === -6) return "Ça, c'est (−2) + (−6) = −8. Soustraire −6, c'est le contraire d'ajouter −6 : retourne la flèche.";
-if (k === -w) return "Bonne longueur, mauvais sens : " + (w > 0 ? "ajouter un positif, c'est aller vers la droite." : "soustraire 8, c'est aller vers la gauche.");
-return "La flèche doit mesurer " + Math.abs(w) + " graduations : elle en mesure " + Math.abs(k) + "."; },
-goal: D.map(({ a, w, txt }, s) => (st) => (st.tip - a === w ? txt + " = " + String(a + w).replace("-", "−") + [" : ajouter 7, c'est avancer de 7 vers la droite.", " : soustraire 8, c'est reculer de 8 vers la gauche.", " : soustraire −6, c'est ajouter 6. On fait le contraire de la flèche grise."][s] : "")),
-ask: [null, { q: "Sans la droite : calcule −7 + 4.", ans: -3, ok: "De −7, on avance de 4 : on arrive sur −3.", no: "Pars de −7 et avance de 4 vers la droite." }, { q: "Sans la droite : calcule (−5) − (−8).", ans: 3, ok: "Soustraire −8, c'est ajouter 8 : −5 + 8 = 3.", no: "Remplace « − (−8) » par « + 8 »." }] }),
-});
-}
-
-
-{
-const U = 21.5, OX = 30, OY = 204, X = (u) => OX + u * U, Y = (v) => OY - v * U, AB = 12;
-const geo = (st) => { const [cx, cy] = st.C, AC = Math.hypot(cx, cy), BC = Math.hypot(cx - AB, cy), t = st.d / AB; return { AC, BC, E: [cx * t, cy * t], AE: AC * t, DE: BC * t, t }; };
-set("thales", {
-predict: { q: "(DE) ∥ (BC), AD = 2, AB = 6, BC = 9. Combien mesure DE ?", choices: ["3", "5", "4,5"], good: 0, why: "Le grand triangle est 3 fois plus grand (6 ÷ 2 = 3) : DE = 9 ÷ 3 = 3. On compare des rapports, pas des différences." },
-defis: ["AB = 12 et BC = 10. Glisse D (la parallèle suit) pour que DE soit la moitié de BC.", "Glisse D pour que DE mesure 7,5.", "Déforme le triangle en déplaçant C, puis place D pour que AD = 4. Les trois rapports restent-ils égaux ?"],
-play: manipLesson({ W: 320, H: 226, aria: "triangle ABC coupé par une parallèle DE",
-note: (st, s) => (s === 2 ? "Glisse le sommet C, puis le point D." : "Glisse le point D sur [AB] : la droite (DE) reste parallèle à (BC)."),
-init: (s, prev) => ({ d: prev ? prev.d : 3, C: [6, 8], moved: false }),
-handles: (st, s) => { const g = geo(st); return [{ x: X(st.d), y: Y(0), label: "point D, AD = " + st.d, role: "slider", svg: dot("var(--margin)", "") }, { x: X(st.C[0]), y: Y(st.C[1]), off: s !== 2, label: "sommet C", svg: dot("var(--blue)", "") }]; },
-move: (st, k, p) => { if (k === 0) st.d = clamp(Math.round((p.x - OX) / U), 1, 11); else { const c = [clamp(Math.round((p.x - OX) / U), 0, 12), clamp(Math.round((OY - p.y) / U), 4, 8)]; st.C = c; st.moved = c[0] !== 6 || c[1] !== 8; } },
-nudge: (st, k, dx, dy) => { if (k === 0) st.d = clamp(st.d + dx + dy, 1, 11); else { st.C = [clamp(st.C[0] + dx, 0, 12), clamp(st.C[1] + dy, 4, 8)]; st.moved = st.C[0] !== 6 || st.C[1] !== 8; } },
-draw: (st) => { const g0 = geo(st), [cx, cy] = st.C, E = g0.E;
-let g = `<polygon points="${X(0)},${Y(0)} ${X(AB)},${Y(0)} ${X(cx)},${Y(cy)}" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="1.6"/>`;
-g += `<polygon points="${X(0)},${Y(0)} ${X(st.d)},${Y(0)} ${X(E[0])},${Y(E[1])}" fill="var(--warn-soft)" stroke="none"/>`;
-g += `<line x1="${X(AB)}" y1="${Y(0)}" x2="${X(cx)}" y2="${Y(cy)}" stroke="var(--blue)" stroke-width="3"/><line x1="${X(st.d)}" y1="${Y(0)}" x2="${X(E[0])}" y2="${Y(E[1])}" stroke="var(--margin)" stroke-width="3"/>`;
-g += `<circle cx="${X(E[0])}" cy="${Y(E[1])}" r="4" fill="var(--margin)"/>` + T(X(0) - 8, Y(0) + 4, "A", "end", 13, ' font-weight="700"') + T(X(AB) + 8, Y(0) + 4, "B", "start", 13, ' font-weight="700"') + T(X(cx), Y(cy) - 12, "C", "middle", 13, ' font-weight="700"') + T(X(st.d), Y(0) + 18, "D", "middle", 13, ' font-weight="700"') + T(X(E[0]) - 9, Y(E[1]) - 4, "E", "end", 13, ' font-weight="700"');
-g += T((X(st.d) + X(E[0])) / 2 + 6, (Y(0) + Y(E[1])) / 2, "DE = " + r1(g0.DE), "start", 11, ' fill="var(--margin)" font-weight="700"') + T((X(AB) + X(cx)) / 2 + 6, (Y(0) + Y(cy)) / 2, "BC = " + r1(g0.BC), "start", 11, ' fill="var(--blue)" font-weight="700"');
-return g; },
-out: (st) => { const g0 = geo(st), q = (a, b) => nb(Math.round((a / b) * 100) / 100);
-return `AD ÷ AB = ${st.d} ÷ ${AB} = <b>${q(st.d, AB)}</b><br>AE ÷ AC = ${r1(g0.AE)} ÷ ${r1(g0.AC)} = <b>${q(g0.AE, g0.AC)}</b><br>DE ÷ BC = ${r1(g0.DE)} ÷ ${r1(g0.BC)} = <b>${q(g0.DE, g0.BC)}</b>`; },
-goal: [(st) => (st.d === 6 ? "AD = 6, la moitié de AB : DE = 5, la moitié de BC. Les trois rapports valent 0,5." : ""),
-(st) => (st.d === 9 ? "AD ÷ AB = 9 ÷ 12 = 0,75 : DE = 0,75 · 10 = 7,5. Le petit triangle ADE est une réduction du grand." : ""),
-(st) => (st.moved && st.d === 4 ? "Quelle que soit la forme du triangle, AD ÷ AB = AE ÷ AC = DE ÷ BC (ici 1/3) dès que (DE) ∥ (BC) : c'est le théorème de Thalès." : "")],
-hint: (st, s) => (s === 2 && !st.moved && st.d === 4 ? "Déforme d'abord le triangle en déplaçant C." : ""),
-ask: [null, { q: "Nouvelle figure : AD = 4, AB = 10, BC = 15 et (DE) ∥ (BC). Combien mesure DE ?", ans: 6, ok: "AD ÷ AB = 4 ÷ 10 = 0,4, donc DE = 0,4 · 15 = 6.", no: "Les rapports sont égaux : DE ÷ 15 = 4 ÷ 10." },
-{ q: "Un bâton de 2 m a une ombre de 3 m ; au même moment, l'ombre d'un arbre mesure 15 m. Hauteur de l'arbre (en m) ?", ans: 10, ok: "15 ÷ 3 = 5 : tout est 5 fois plus grand, l'arbre mesure 2 · 5 = 10 m.", no: "Les rayons du soleil sont parallèles : c'est une configuration de Thalès, ombre ÷ ombre = hauteur ÷ hauteur." }] }),
-});
-}
-
-
-{
-const O = { x: 34, y: 262 }, S0 = 30;
-set("simil", {
-
-plus: [{ d: "Un cube est agrandi avec le rapport \\(k = 3\\). Par combien son volume est-il multiplié ?", ans: 27, ok: "Longueur, largeur et hauteur sont multipliées par 3 : le volume est multiplié par 3 · 3 · 3 = 3³ = 27.", no: "Trois dimensions sont multipliées par 3." }],
-
-retiens: { regle: "Si les longueurs sont multipliées par \\(k\\), les aires sont multipliées par \\(k^2\\) et les volumes par \\(k^3\\).", exemple: ["Rapport \\(k = 3\\) : aire multipliée par 9, volume par 27.", "Aire divisée par 4 : longueurs divisées par 2.", "Aire multipliée par 6,25 : \\(k = 2{,}5\\)."] },
-predict: { q: "On double tous les côtés d'un carré. Son aire est multipliée par…", choices: ["2", "4", "8"], good: 1, why: "Longueurs × 2, donc aire × 2 · 2 = 4 : on voit 4 copies du petit carré dans le grand." },
-defis: ["Tire le coin rouge pour que l'aire du carré soit multipliée par 9.", "Réduis le carré pour que son aire soit divisée par 4.", "Trouve le rapport k qui multiplie l'aire par 6,25."],
-play: manipLesson({ W: 320, H: 276, aria: "carré agrandi depuis le centre O",
-note: "Glisse le coin rouge le long du rayon pointillé : c'est le rapport k qui change.",
-init: () => ({ k: 1 }),
-handles: (st) => [{ x: O.x + S0 * st.k, y: O.y - S0 * st.k, label: "coin de l'image, k = " + nb(st.k), role: "slider", svg: dot("var(--margin)", "") }],
-move: (st, k, p) => { st.k = M.snap((p.x - O.x + O.y - p.y) / (2 * S0), 0.5, 0.5, 7); },
-nudge: (st, k, dx, dy) => { st.k = clamp(st.k + 0.5 * (dx + dy), 0.5, 7); },
-draw: (st) => { const k = st.k, s = S0 * k; let g = `<line x1="${O.x}" y1="${O.y}" x2="${O.x + 236}" y2="${O.y - 236}" stroke="var(--ink-soft)" stroke-dasharray="4 4"/>`;
-g += `<rect x="${O.x}" y="${O.y - s}" width="${s}" height="${s}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>`;
-for (let i = 1; i * S0 < s - 0.1; i++) g += `<line x1="${O.x + i * S0}" y1="${O.y}" x2="${O.x + i * S0}" y2="${O.y - s}" stroke="var(--blue)" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${O.x}" y1="${O.y - i * S0}" x2="${O.x + s}" y2="${O.y - i * S0}" stroke="var(--blue)" stroke-width=".8" stroke-dasharray="3 3"/>`;
-g += `<rect x="${O.x}" y="${O.y - S0}" width="${S0}" height="${S0}" fill="var(--warn)" fill-opacity=".75" stroke="var(--ink)" stroke-width="1.5"/>` + T(O.x + S0 / 2, O.y - S0 / 2 + 4, "1", "middle", 12, ' font-weight="700"');
-g += `<circle cx="${O.x}" cy="${O.y}" r="4" fill="var(--ink)"/>` + T(O.x - 6, O.y + 12, "O", "end", 13, ' font-weight="700"') + T(Math.max(O.x + 6, O.x + s / 2 - 26), O.y + 14, "côté × " + nb(k), "start", 12,  ' fill="var(--margin)" font-weight="700"');
-return g; },
-out: (st) => { const k = st.k; return `k = <b>${nb(k)}</b> : longueurs × ${nb(k)}, aire × ${nb(k)}² = <b>${nb(k * k)}</b>` + (Number.isInteger(k) ? ` <span class="small muted">(${k * k} copie${k > 1 ? "s" : ""} du petit carré)</span>` : ""); },
-goal: [(st) => (st.k === 3 ? "k = 3 : on compte 3 · 3 = 9 copies du petit carré. Longueurs × 3, aire × 3² = 9." : ""),
-(st) => (st.k === 0.5 ? "k = 0,5 : aire × 0,5² = 0,25, c'est-à-dire divisée par 4. Un rapport plus petit que 1 réduit la figure." : ""),
-(st) => (st.k === 2.5 ? "k = 2,5 car 2,5² = 6,25 : pour l'aire, on multiplie par k au carré." : "")],
-hint: (st, s) => (s === 0 && st.k === 9 ? "Aire × 81 : trop ! L'aire est multipliée par k · k." : ""),
-ask: [{ q: "Un triangle est agrandi avec le rapport k = 5. Son aire est multipliée par… ?", ans: 25, ok: "5² = 25 : l'aire est multipliée par k au carré, quelle que soit la forme.", no: "Comme pour le carré : aire × k · k." }, null,
-{ q: "Un cube est agrandi avec k = 2. Son volume est multiplié par… ?", ans: 8, ok: "Volume × k³ = 2³ = 8 : il faut 8 petits cubes pour faire le grand.", no: "Pour un volume, trois dimensions sont multipliées : k · k · k." }] }),
-});
-}
-
-
-{
-const Mx = 160, My = 130, Y1 = 80, Y2 = 180, R = 100;
-const PQ = (th) => { const t = (My - Y1) / Math.sin((th * Math.PI) / 180), c = Math.cos((th * Math.PI) / 180); return { P: [Mx + t * c, Y1], Q: [Mx - t * c, Y2] }; };
-set("angles", {
-
-plus: [{ d: "Dans un cercle de centre O, l'angle inscrit \\(\\widehat{ACB}\\) mesure 38°. Combien mesure l'angle au centre \\(\\widehat{AOB}\\) qui intercepte le même arc ?", ans: 76, ok: "L'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc : 2 · 38° = 76°.", no: "L'angle au centre est le double de l'angle inscrit." },
-{ d: "L'angle au centre \\(\\widehat{AOB}\\) mesure 130°. Combien mesure un angle inscrit \\(\\widehat{ADB}\\) qui intercepte le même arc ?", ans: 65, ok: "La moitié de l'angle au centre : 130° ÷ 2 = 65°. Tous les angles inscrits qui interceptent cet arc mesurent 65°.", no: "L'angle inscrit est la moitié de l'angle au centre." }],
-
-retiens: { regle: "Deux droites parallèles coupées par une sécante : les angles alternes-internes sont égaux ; deux angles co-intérieurs (du même côté, entre les parallèles) sont supplémentaires, leur somme vaut \\(180°\\). Une sécante perpendiculaire à l'une des parallèles l'est aussi à l'autre. Dans un cercle, l'angle au centre vaut le double d'un angle inscrit qui intercepte le même arc.", exemple: ["Un angle de 70° : son alterne-interne mesure 70°, son co-intérieur 110°.", "Triangle avec des angles de 48° et 75° : \\(180° - 48° - 75° = 57°\\) (la parallèle menée par le sommet le montre).", "Angle inscrit de 38° : l'angle au centre qui intercepte le même arc mesure \\(2 \\cdot 38° = 76°\\) ; angle au centre de 130° : angle inscrit de 65°."], piege: "Alternes-internes : de part et d'autre de la sécante, égaux ; co-intérieurs : du même côté, supplémentaires." },
-predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles du même côté (co-intérieurs) sont supplémentaires : 70° + 110° = 180°." },
-defis: ["Fais tourner la sécante (glisse le point rouge) pour que l'angle bleu en P mesure 60°. Regarde l'angle bleu en Q.", "Fais en sorte que l'angle orange mesure 50°.", "Rends la sécante perpendiculaire aux deux parallèles."],
-play: manipLesson({ W: 320, H: 226, aria: "deux parallèles coupées par une sécante",
-note: "Glisse le point rouge en arc de cercle (ou flèches du clavier) : la sécante tourne autour de son milieu.",
-init: (s, prev) => ({ th: prev ? prev.th : 110 }),
-handles: (st) => { const [x, y] = pt(Mx, My, R, st.th); return [{ x, y, label: "bout de la sécante, angle " + st.th + "°", role: "slider", svg: dot("var(--margin)", "") }]; },
-move: (st, k, p) => { st.th = M.C.circle({ x: Mx, y: My }, R, 5, 35, 145)(p).a; },
-nudge: (st, k, dx, dy) => { st.th = clamp(st.th + 5 * (dy - dx), 35, 145); },
-draw: (st) => { const th = st.th, al = 180 - th, { P, Q } = PQ(th), [ax, ay] = pt(Mx, My, R + 22, th), [bx, by] = pt(Mx, My, R + 22, th + 180);
-let g = "";
-for (const y of [Y1, Y2]) g += `<line x1="8" y1="${y}" x2="312" y2="${y}" stroke="var(--ink)" stroke-width="2"/><path d="M290,${y - 5} L298,${y} L290,${y + 5}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
-g += sector(P[0], P[1], 26, th + 180, 360, "var(--blue)") + sector(Q[0], Q[1], 26, th, 180, "var(--blue)") + sector(Q[0], Q[1], 20, 0, th, "var(--warn)");
-g += `<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="var(--margin)" stroke-width="2.4"/>`;
-const lab = (c, r, a, s, col) => { const [x, y] = pt(c[0], c[1], r, a); return T(x, y + 4, s, "middle", 12, ` font-weight="800" fill="${col}"`); };
-g += lab(P, 42, (th + 540) / 2, al + "°", "var(--blue)");
-g += lab(Q, 42, (th + 180) / 2, al + "°", "var(--blue)") + lab(Q, 36, th / 2, th + "°", "var(--warn)");
-g += T(P[0] + 4, P[1] - 8, "P", "start", 13, ' font-weight="700"') + T(Q[0] - 4, Q[1] + 18, "Q", "end", 13, ' font-weight="700"');
-return g; },
-out: (st) => `Angle bleu en P : <b>${180 - st.th}°</b> · son alterne-interne en Q : <b>${180 - st.th}°</b><br><span style="color:var(--warn)">Angle orange en Q : <b>${st.th}°</b></span> · ${180 - st.th} + ${st.th} = 180`,
-goal: [(st) => (180 - st.th === 60 ? "Les deux angles bleus restent égaux pendant que la sécante tourne : des angles alternes-internes formés par des parallèles sont égaux." : ""),
-(st) => (st.th === 50 ? "Angle orange 50°, angle bleu 130° : les angles co-intérieurs (même côté, entre les parallèles) font 180° ensemble." : ""),
-(st) => (st.th === 90 ? "Perpendiculaire à l'une, elle l'est aussi à l'autre : les quatre angles valent 90°." : "")],
-ask: [{ q: "Deux parallèles, une sécante : un angle mesure 70°. Son alterne-interne mesure… ?", ans: 70, ok: "Alternes-internes égaux : 70°.", no: "Regarde les deux angles bleus : ils restent égaux." }, { q: "Et l'angle co-intérieur d'un angle de 70° ?", ans: 110, ok: "180 − 70 = 110°.", no: "Bleu + orange = 180°." },
-{ q: "Un triangle a des angles de 48° et 75°. Combien mesure le troisième ?", ans: 57, ok: "180 − 48 − 75 = 57°. La parallèle à un côté menée par le sommet opposé montre pourquoi : alternes-internes, et un angle plat de 180°.", no: "La somme des trois angles d'un triangle vaut 180°." }] }),
-});
-}
-
-
-{
-const X = (u) => 10 + u * 20, Y = (v) => 190 - v * 20, COL = ["var(--blue)", "var(--warn)", "var(--ok)"], NAME = ["A", "B", "C"], START = [[2, 1], [13, 1], [6, 7]];
-const ang = (P) => P.map((p, i) => { const a = P[(i + 1) % 3], b = P[(i + 2) % 3], u = [a[0] - p[0], a[1] - p[1]], v = [b[0] - p[0], b[1] - p[1]];
-return (Math.acos(clamp((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v)), -1, 1)) * 180) / Math.PI; });
-const round180 = (a) => { const f = a.map(Math.floor); let r = 180 - f.reduce((s, x) => s + x, 0); a.map((x, i) => [x - Math.floor(x), i]).sort((p, q) => q[0] - p[0]).forEach(([, i]) => { if (r > 0) { f[i]++; r--; } }); return f; };
-const dir = (p, q) => (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
-const cross = (P) => (P[1][0] - P[0][0]) * (P[2][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[2][0] - P[0][0]);
-const dot2 = (P, i) => { const p = P[i], a = P[(i + 1) % 3], b = P[(i + 2) % 3]; return (a[0] - p[0]) * (b[0] - p[0]) + (a[1] - p[1]) * (b[1] - p[1]); };
-const d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
-set("angtri", {
-
-retiens: { regle: "Dans un triangle, la somme des trois angles vaut \\(180°\\) : si un angle grandit, les deux autres rétrécissent. Dans un triangle isocèle, les deux angles à la base sont égaux." },
-predict: { q: "Un triangle très aplati a un angle de 170°. La somme de ses trois angles vaut…", choices: ["180°", "plus de 180°", "ça dépend du triangle"], good: 0, why: "Quelle que soit sa forme, un triangle a 180° d'angles en tout : si un angle grandit, les deux autres rétrécissent. Ici, ils se partagent 10°." },
-defis: ["Déplace un sommet pour obtenir un angle droit.", "Fais un triangle qui a deux angles égaux.", "Fais un angle de plus de 120°. Que reste-t-il pour les deux autres ?"],
-play: manipLesson({ W: 320, H: 300, aria: "triangle dont on déplace les sommets",
-note: "Glisse les sommets (ou flèches du clavier). En bas, les trois angles sont mis bout à bout.",
-init: () => ({ P: START.map((p) => p.slice()) }),
-handles: (st) => st.P.map((p, i) => ({ x: X(p[0]), y: Y(p[1]), label: "sommet " + NAME[i], svg: dot(COL[i], "") })),
-move: (st, k, p) => { const q = [clamp(Math.round((p.x - 10) / 20), 0, 15), clamp(Math.round((190 - p.y) / 20), 0, 8)], P = st.P.map((r, i) => (i === k ? q : r)); if (cross(P) !== 0) st.P = P; },
-nudge: (st, k, dx, dy) => { const o = st.P[k], q = [clamp(o[0] + dx, 0, 15), clamp(o[1] + dy, 0, 8)], P = st.P.map((r, i) => (i === k ? q : r)); if (cross(P) !== 0) st.P = P; },
-draw: (st) => { const P = st.P, a = ang(P), A = round180(a), ccw = cross(P) > 0;
-let g = `<polygon points="${P.map((p) => X(p[0]) + "," + Y(p[1])).join(" ")}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
-P.forEach((p, i) => { const q1 = P[(i + 1) % 3], q2 = P[(i + 2) % 3], s1 = dir(p, q1), s2 = dir(p, q2); let a0 = ccw ? s1 : s2, a1 = ccw ? s2 : s1; while (a1 < a0) a1 += 360;
-g += sector(X(p[0]), Y(p[1]), 20, a0, a1, COL[i]); const [lx, ly] = pt(X(p[0]), Y(p[1]), 36, (a0 + a1) / 2); g += T(lx, ly + 4, A[i] + "°", "middle", 11, ` font-weight="800" fill="${COL[i]}"`);
-const [nx, ny] = pt(X(p[0]), Y(p[1]), 16, (a0 + a1) / 2 + 180); g += T(nx, ny + 4, NAME[i], "middle", 12, ' font-weight="700"'); });
-const cx = 160, cy = 284; let s = 180; g += `<line x1="${cx - 70}" y1="${cy}" x2="${cx + 70}" y2="${cy}" stroke="var(--ink)" stroke-width="1.5"/>`;
-A.forEach((v, i) => { g += sector(cx, cy, 48, s - v, s, COL[i], 0.45); const [lx, ly] = pt(cx, cy, 34, s - v / 2); if (v >= 14) g += T(lx, ly + 4, v + "°", "middle", 10, ` font-weight="700"`); s -= v; });
-g += T(cx + 74, cy - 2, "180°", "start", 11, ' font-weight="700"');
-return g; },
-out: (st) => { const A = round180(ang(st.P)); return `${A[0]}° + ${A[1]}° + ${A[2]}° = <b>180°</b>`; },
-goal: [(st) => ([0, 1, 2].some((i) => dot2(st.P, i) === 0) ? "Un angle droit : les deux autres se partagent les 90° qui restent." : ""),
-(st) => { const [a, b, c] = [d2(st.P[1], st.P[2]), d2(st.P[0], st.P[2]), d2(st.P[0], st.P[1])]; return a === b || b === c || a === c ? "Deux côtés de même longueur, deux angles égaux : un triangle isocèle." : ""; },
-(st) => { const A = round180(ang(st.P)), m = Math.max(...A); return m > 120 ? "Un angle de " + m + "° : il ne reste que " + (180 - m) + "° pour les deux autres. La somme reste 180°." : ""; }],
-ask: [{ q: "Un triangle rectangle a un angle de 35°. Combien mesure le troisième angle ?", ans: 55, ok: "90 + 35 = 125, et 180 − 125 = 55°.", no: "Les trois angles font 180°, dont 90° pour l'angle droit." }, null,
-{ q: "Un quadrilatère se découpe en deux triangles par une diagonale. Quelle est la somme de ses angles (en degrés) ?", ans: 360, ok: "2 · 180° = 360°.", no: "Chaque triangle apporte 180°." }] }),
-});
-}
-
-
-{
-const BX = (i) => 52 + i * 54, BW = 36, Y0 = 204, SC = 7, VALS = [12, 18, 9, 21];
-const pill = (txt) => `<rect x="-20" y="-11" width="40" height="22" rx="11" fill="var(--margin)"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${txt}</text>`;
-const bars = (st) => st.v.concat(st.v5 === null ? [] : [st.v5]);
-set("diagr", {
-
-retiens: { regle: "Moyenne : on additionne toutes les valeurs et on divise par leur nombre. Sur un diagramme en barres, c'est la hauteur où ce qui dépasse comble exactement les trous.", exemple: ["12, 18, 9, 21 : moyenne \\(\\frac{60}{4} = 15\\).", "Pour 16 de moyenne en 5 matchs : \\(5 \\cdot 16 = 80\\), donc \\(80 - 60 = 20\\) points."], piege: "Notes 6 ; 6 ; 3 : le 6 compte deux fois, la moyenne est 5, pas \\((6 + 3) \\div 2 = 4{,}5\\)." },
-predict: { q: "Trois notes : 6 ; 6 ; 3. Quelle est la moyenne ?", choices: ["4,5", "5", "6"], good: 1, why: "(6 + 6 + 3) ÷ 3 = 15 ÷ 3 = 5. Le 6 compte deux fois : ce n'est pas (6 + 3) ÷ 2 = 4,5." },
-defis: ["Une joueuse de basket marque 12, 18, 9 et 21 points en 4 matchs. Tire les barres à la bonne hauteur.", "Glisse la ligne rouge à la hauteur où ce qui dépasse comble exactement les trous : c'est la moyenne.", "Un 5e match : combien doit-elle marquer pour que sa moyenne monte à 16 ?"],
-play: manipLesson({ W: 320, H: 236, aria: "diagramme en barres",
-note: (st, s) => ["Glisse le haut de chaque barre (ou flèches du clavier).", "Glisse la ligne rouge vers le haut ou vers le bas.", "Glisse la 5e barre."][s],
-init: (s) => ({ v: s === 0 ? [5, 5, 5, 5] : VALS.slice(), m: 8, v5: s === 2 ? 4 : null }),
-handles: (st, s) => s === 0 ? st.v.map((v, i) => ({ x: BX(i) + BW / 2, y: Y0 - v * SC, label: "barre du match " + (i + 1) + " : " + v, role: "slider", svg: pill(v), hit: { x: -26, y: -22, w: 52, h: 44 } }))
-: s === 1 ? [{ x: 296, y: Y0 - st.m * SC, label: "ligne de la moyenne : " + st.m, role: "slider", svg: pill(st.m), hit: { x: -26, y: -22, w: 52, h: 44 } }]
-: [{ x: BX(4) + BW / 2, y: Y0 - st.v5 * SC, label: "barre du match 5 : " + st.v5, role: "slider", svg: pill(st.v5), hit: { x: -26, y: -22, w: 52, h: 44 } }],
-move: (st, k, p, s) => { const v = clamp(Math.round((Y0 - p.y) / SC), 0, 25); if (s === 0) st.v[k] = v; else if (s === 1) st.m = v; else st.v5 = v; },
-nudge: (st, k, dx, dy, s) => { const d = dy || dx; if (s === 0) st.v[k] = clamp(st.v[k] + d, 0, 25); else if (s === 1) st.m = clamp(st.m + d, 0, 25); else st.v5 = clamp(st.v5 + d, 0, 25); },
-draw: (st, s) => { let g = ""; for (let v = 0; v <= 25; v += 5) g += `<line x1="30" y1="${Y0 - v * SC}" x2="312" y2="${Y0 - v * SC}" stroke="var(--line)"/>` + T(24, Y0 - v * SC + 4, v, "end", 10);
-const B = bars(st);
-B.forEach((v, i) => { g += `<rect x="${BX(i)}" y="${Y0 - v * SC}" width="${BW}" height="${v * SC}" fill="${i === 4 ? "var(--warn)" : "var(--blue)"}" fill-opacity=".85"/>` + T(BX(i) + BW / 2, Y0 + 14, "match " + (i + 1), "middle", 10);
-if (s === 1) { const m = st.m; if (v > m) g += `<rect x="${BX(i)}" y="${Y0 - v * SC}" width="${BW}" height="${(v - m) * SC}" fill="var(--ok)" fill-opacity=".8"/>`; else if (v < m) g += `<rect x="${BX(i)}" y="${Y0 - m * SC}" width="${BW}" height="${(m - v) * SC}" fill="var(--bad-soft)" stroke="var(--bad)" stroke-dasharray="3 2"/>`; } });
-if (s === 1) g += `<line x1="30" y1="${Y0 - st.m * SC}" x2="276" y2="${Y0 - st.m * SC}" stroke="var(--margin)" stroke-width="2.5"/>`;
-if (s === 2) g += `<line x1="30" y1="${Y0 - 16 * SC}" x2="312" y2="${Y0 - 16 * SC}" stroke="var(--margin)" stroke-width="1.5" stroke-dasharray="6 4"/>` + T(312, Y0 - 16 * SC - 5, "16", "end", 11, ' fill="var(--margin)" font-weight="700"');
-g += `<line x1="30" y1="${Y0}" x2="312" y2="${Y0}" stroke="var(--ink)" stroke-width="1.5"/>`;
-return g; },
-out: (st, s) => { if (s === 0) return "Tes barres : " + st.v.join(" · ") + ' <span class="small muted">(à obtenir : 12 · 18 · 9 · 21)</span>';
-if (s === 1) { const up = VALS.map((v) => Math.max(0, v - st.m)).filter((x) => x), dn = VALS.map((v) => Math.max(0, st.m - v)).filter((x) => x), su = up.reduce((a, b) => a + b, 0), sd = dn.reduce((a, b) => a + b, 0);
-return `<span style="color:var(--ok)">Dépasse : ${up.join(" + ") || "0"} = <b>${su}</b></span> · <span style="color:var(--bad)">Manque : ${dn.join(" + ") || "0"} = <b>${sd}</b></span>`; }
-const t = 60 + st.v5; return `Moyenne : (60 + ${st.v5}) ÷ 5 = ${t} ÷ 5 = <b>${nb(t / 5)}</b>`; },
-hint: (st, s) => { if (s === 0) { const i = st.v.findIndex((v, j) => v !== VALS[j]); return i >= 0 ? "Regarde le match " + (i + 1) + " : " + VALS[i] + " points." : ""; }
-if (s === 1) { const su = VALS.reduce((a, v) => a + Math.max(0, v - st.m), 0), sd = VALS.reduce((a, v) => a + Math.max(0, st.m - v), 0); return su > sd ? "Ce qui dépasse est plus grand que les trous : monte la ligne." : su < sd ? "Les trous sont plus grands que ce qui dépasse : descends la ligne." : ""; }
-return st.v5 > 20 ? "La moyenne dépasse 16 : moins haut." : st.v5 < 20 ? "La moyenne est sous 16 : plus haut." : ""; },
-goal: [(st) => (st.v.every((v, j) => v === VALS[j]) ? "Le diagramme est construit : une barre par match, la hauteur est le nombre de points." : ""),
-(st) => (st.m === 15 ? "À 15, ce qui dépasse (3 + 6 = 9) comble exactement les trous (3 + 6 = 9). Le calcul donne la même chose : (12 + 18 + 9 + 21) ÷ 4 = 60 ÷ 4 = 15." : ""),
-(st) => (st.v5 === 20 ? "Avec 20 points, le total vaut 80 et 80 ÷ 5 = 16. Pour une moyenne de 16 en 5 matchs, il faut 16 · 5 = 80 points en tout : 80 − 60 = 20." : "")],
-ask: [null, null, { q: "Notes d'un test : 3 élèves ont 4, 5 élèves ont 5 et 2 élèves ont 6. Quelle est la moyenne de la classe ?", ans: 4.9, ok: "(3 · 4 + 5 · 5 + 2 · 6) ÷ 10 = 49 ÷ 10 = 4,9.", no: "Somme de toutes les notes (12 + 25 + 12) divisée par le nombre d'élèves (10)." }] }),
-});
-}
-
-
-{
-const c = 15, ca = 13, sa = 7.5, OX = 150, OY = 114, N2 = ca * ca + sa * sa;
-const P = (x, y, z) => [OX + (x - y) * ca, OY + (x + y) * sa - z * c], pp = (...q) => q.map((v) => { const [x, y] = P(...v); return x.toFixed(1) + "," + y.toFixed(1); }).join(" ");
-const ln = (a, b) => { const [x1, y1] = P(...a), [x2, y2] = P(...b); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--ink)" stroke-width=".7"/>`; };
-const arrowSvg = (a) => `<circle r="12" fill="var(--margin)" stroke="var(--paper)" stroke-width="2.5"/><path d="M-6,0 L6,0 M-6,0 L-3,-3 M-6,0 L-3,3 M6,0 L3,-3 M6,0 L3,3" stroke="#fff" stroke-width="1.8" fill="none" transform="rotate(${a})"/>`;
-set("vol", {
-
-plus: [{ d: "Cylindre de rayon 2 cm et de hauteur 5 cm : \\(V = A_{\\text{base}} \\cdot h = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 20, ok: "La base est un disque d'aire π · 2² = 4π cm² ; 4π · 5 = 20π cm³, environ 62,8 cm³.", no: "Aire du disque : π · r², puis multiplie par la hauteur." },
-{ d: "Prisme droit : sa base est un triangle de base 6 cm et de hauteur 4 cm, et il est long de 10 cm. Volume, en cm³ ?", ans: 120, ok: "Aire de la base : 6 · 4 ÷ 2 = 12 cm² ; 12 · 10 = 120 cm³. Toujours aire de la base × hauteur.", no: "Aire du triangle : base · hauteur ÷ 2, puis multiplie par 10." }],
-
-retiens: { regle: "On empile des couches identiques à la base : volume = aire de la base × hauteur. Pavé : \\(a \\cdot b \\cdot c\\). Même formule pour un prisme droit et pour un cylindre, dont la base est un disque d'aire \\(\\pi r^2\\).", exemple: ["Cylindre \\(r = 2\\), \\(h = 5\\) : \\(V = \\pi \\cdot 4 \\cdot 5 = 20\\pi \\approx 62{,}8\\ \\text{cm}^3\\).", "Prisme à base triangulaire (6 sur 4), long de 10 : \\(V = 12 \\cdot 10 = 120\\ \\text{cm}^3\\).", "Base 4 × 3 : 12 cubes par couche, 3 couches, \\(36\\ \\text{cm}^3\\).", "\\(24\\ \\text{cm}^3\\) de hauteur 2 : base de 12, par exemple 4 × 3.", "Autre pavé de \\(24\\ \\text{cm}^3\\) : \\(2 \\cdot 3 \\cdot 4\\) ou \\(6 \\cdot 4 \\cdot 1\\)."], piege: "Un même volume peut avoir plusieurs formes : \\(24 = 4 \\cdot 3 \\cdot 2 = 6 \\cdot 4 \\cdot 1\\)." },
-predict: { q: "Combien de cubes de 1 cm³ faut-il pour remplir un pavé de 4 cm × 3 cm × 2 cm ?", choices: ["9", "24", "14"], good: 1, why: "Une couche de 4 · 3 = 12 cubes, et 2 couches : 24 cm³. Volume = aire de la base × hauteur." },
-defis: ["Base 4 × 3 : monte le pavé jusqu'à 36 cm³.", "Fabrique un pavé de 24 cm³ de hauteur 2.", "Fabrique un autre pavé de 24 cm³, qui n'a pas une hauteur de 2."],
-play: manipLesson({ W: 320, H: 214, aria: "pavé formé de petits cubes",
-note: "Glisse les trois poignées rouges : longueur (à droite), largeur (à gauche), hauteur (en haut).",
-init: (s, prev) => (s === 0 ? { L: 4, l: 3, h: 1 } : s === 1 ? { L: 2, l: 2, h: 1 } : Object.assign({}, prev)),
-handles: (st) => { const a = P(st.L + 0.8, 0, 0), b = P(0, st.l + 0.8, 0), t = P(st.L / 2, st.l / 2, st.h);
-return [{ x: a[0], y: a[1], label: "longueur " + st.L, role: "slider", svg: arrowSvg(30) }, { x: b[0], y: b[1], label: "largeur " + st.l, role: "slider", svg: arrowSvg(-30) }, { x: t[0], y: t[1] - 16, label: "hauteur " + st.h, role: "slider", svg: arrowSvg(90) }]; },
-move: (st, k, p) => { const dx = p.x - OX, dy = p.y - OY;
-if (k === 0) st.L = clamp(Math.round((dx * ca + dy * sa) / N2 - 0.8), 1, 6);
-else if (k === 1) st.l = clamp(Math.round((-dx * ca + dy * sa) / N2 - 0.8), 1, 6);
-else st.h = clamp(Math.round((P(st.L / 2, st.l / 2, 0)[1] - (p.y + 16)) / c), 1, 6); },
-nudge: (st, k, dx, dy) => { const d = dx + dy; if (k === 0) st.L = clamp(st.L + d, 1, 6); else if (k === 1) st.l = clamp(st.l + d, 1, 6); else st.h = clamp(st.h + d, 1, 6); },
-draw: (st) => { const { L, l, h } = st; let g = `<polygon points="${pp([0, 0, 0], [L, 0, 0], [L, l, 0], [0, l, 0])}" fill="none" stroke="var(--line)"/>`;
-g += `<polygon points="${pp([0, 0, h], [L, 0, h], [L, l, h], [0, l, h])}" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
-g += `<polygon points="${pp([L, 0, 0], [L, l, 0], [L, l, h], [L, 0, h])}" fill="var(--blue)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1.4"/>`;
-g += `<polygon points="${pp([0, l, 0], [L, l, 0], [L, l, h], [0, l, h])}" fill="var(--blue)" fill-opacity=".8" stroke="var(--ink)" stroke-width="1.4"/>`;
-for (let i = 1; i < L; i++) g += ln([i, 0, h], [i, l, h]) + ln([i, l, 0], [i, l, h]);
-for (let j = 1; j < l; j++) g += ln([0, j, h], [L, j, h]) + ln([L, j, 0], [L, j, h]);
-for (let z = 1; z < h; z++) g += ln([L, 0, z], [L, l, z]) + ln([0, l, z], [L, l, z]);
-const lab = (q, s, dx, dy) => { const [x, y] = P(...q); return T(x + dx, y + dy, s, "middle", 12, ' font-weight="700" fill="var(--margin)"'); };
-g += lab([L / 2, l, 0], L, 8, 16) + lab([L, l / 2, 0], l, -8, 16) + lab([L, l, h / 2], h, 14, 4);
-return g; },
-out: (st) => { const { L, l, h } = st; return `V = ${L} · ${l} · ${h} = <b>${L * l * h} cm³</b> <span class="small muted">(${h} couche${h > 1 ? "s" : ""} de ${L * l} cubes)</span>`; },
-hint: (st, s) => (s === 0 && (st.L !== 4 || st.l !== 3) ? "Garde la base 4 × 3 : change seulement la hauteur." : s > 0 && st.L * st.l * st.h > 24 ? "Plus de 24 cm³ : trop grand." : ""),
-goal: [(st) => (st.L === 4 && st.l === 3 && st.h === 3 ? "3 couches de 4 · 3 = 12 cubes : 36 cm³. Volume = aire de la base × hauteur." : ""),
-(st) => (st.h === 2 && st.L * st.l * st.h === 24 ? "Base de " + st.L * st.l + " cubes, 2 couches : 24 cm³. Il fallait une base de 12 (" + st.L + " × " + st.l + ")." : ""),
-(st) => (st.h !== 2 && st.L * st.l * st.h === 24 ? st.L + " · " + st.l + " · " + st.h + " = 24 : des pavés de formes différentes peuvent avoir le même volume." : "")],
-ask: [null, null, { q: "Un prisme a une base triangulaire d'aire 6 cm² et un volume de 48 cm³. Quelle est sa longueur (en cm) ?", ans: 8, ok: "Volume = aire de la base × longueur : 48 ÷ 6 = 8 cm.", no: "Comme pour le pavé : volume = aire de la base × hauteur." }] }),
-});
-}
-
-{
-const U = 18, OX = 104, OY = 196, X = (x) => OX + x * U, Y = (y) => OY - y * U, XR = [-5, 11], YR = [-4, 10];
-const S = [{ f: [[-1, 10], [1, -2]], sol: [6, 4] }, { f: [[2, 1], [-1, 7]], sol: [2, 5] }, { f: [[1, 3], [-2, -3]], sol: [-2, 1] }];
-const eqt = ([m, p]) => "y = " + poly([[m, "x"], [p, ""]]);
-const on = ([m, p], P) => P[1] === m * P[0] + p;
-const val = ([m, p], x) => m * x + p;
-const COLS = ["var(--blue)", "var(--warn)"];
-set("sys2", {
-
-plus: [{ d: "Système \\(x + y = 11\\) et \\(x - y = 3\\) : additionne les deux équations pour faire disparaître \\(y\\). Que vaut \\(x\\) ?", ans: 7, ok: "(x + y) + (x − y) = 11 + 3, soit 2x = 14 : x = 7, puis y = 11 − 7 = 4. C'est la méthode par combinaison.", no: "Les y s'annulent : il reste 2x = 11 + 3." },
-{ d: "Système \\(y = 2x\\) et \\(x + y = 15\\) : remplace \\(y\\) par \\(2x\\) dans la 2e équation. Que vaut \\(x\\) ?", ans: 5, ok: "x + 2x = 15, donc 3x = 15 et x = 5 ; puis y = 2 · 5 = 10. C'est la méthode par substitution.", no: "x + 2x = 15 : résous cette équation." }],
-
-retiens: { regle: "La solution d'un système de deux équations est un couple \\((x ; y)\\) qui vérifie les deux équations : c'est le point d'intersection des deux droites. En additionnant les deux équations, une inconnue peut disparaître (méthode par combinaison). Si une équation donne une inconnue isolée, on la remplace dans l'autre (méthode par substitution).", exemple: ["\\(y = 2x\\) et \\(x + y = 15\\) : \\(x + 2x = 15\\), donc \\(x = 5\\) et \\(y = 10\\).", "\\(\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}\\) En additionnant, \\(2x = 12\\), \\(x = 6\\), \\(y = 4\\).", "\\(y = -x + 10\\) et \\(y = x - 2\\) se coupent en \\((6 ; 4)\\).", "\\(y = 2x + 1\\) et \\(y = -x + 7\\) se coupent en \\((2 ; 5)\\)."] },
-predict: { q: "x + y = 8 et x − y = 2. Que vaut x ?", choices: ["5", "4", "3"], good: 0, why: "En additionnant les deux équations, les y disparaissent : 2x = 10, donc x = 5 (et y = 3). 4 et 4 font bien 8, mais 4 − 4 ne fait pas 2." },
-defis: ["y = −x + 10 et y = x − 2 : place le point P pour que ses coordonnées vérifient les DEUX équations.", "Même chose pour y = 2x + 1 et y = −x + 7.", "Et pour y = x + 3 et y = −2x − 3."],
-play: manipLesson({ W: 320, H: 290, aria: "deux droites et un point à placer",
-note: "Glisse le point P sur le quadrillage (ou flèches du clavier). Une équation s'allume quand P est sur sa droite.",
-init: () => ({ P: [0, 0] }),
-handles: (st) => [{ x: X(st.P[0]), y: Y(st.P[1]), label: "point P (" + st.P.join(" ; ") + ")", svg: dot("var(--margin)", "P") }],
-move: (st, k, p) => { st.P = [clamp(Math.round((p.x - OX) / U), XR[0], XR[1]), clamp(Math.round((OY - p.y) / U), YR[0], YR[1])]; },
-nudge: (st, k, dx, dy) => { st.P = [clamp(st.P[0] + dx, XR[0], XR[1]), clamp(st.P[1] + dy, YR[0], YR[1])]; },
-draw: (st, s) => { let g = "";
-for (let x = XR[0]; x <= XR[1]; x++) g += `<line x1="${X(x)}" y1="${Y(YR[0])}" x2="${X(x)}" y2="${Y(YR[1])}" stroke="var(--line)" stroke-width="${x ? 0.6 : 1.4}"${x ? "" : ' style="stroke:var(--ink)"'}/>`;
-for (let y = YR[0]; y <= YR[1]; y++) g += `<line x1="${X(XR[0])}" y1="${Y(y)}" x2="${X(XR[1])}" y2="${Y(y)}" stroke="var(--line)" stroke-width="${y ? 0.6 : 1.4}"${y ? "" : ' style="stroke:var(--ink)"'}/>`;
-g += T(X(1), Y(0) + 12, "1", "middle", 9) + T(X(0) - 4, Y(1) + 3, "1", "end", 9);
-S[s].f.forEach((F, i) => { const lit = on(F, st.P), [m, q] = F; let a = XR[0], b = XR[1]; if (m) { const u = (YR[0] - q) / m, v = (YR[1] - q) / m; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); }
-g += `<line x1="${X(a)}" y1="${Y(val(F, a))}" x2="${X(b)}" y2="${Y(val(F, b))}" stroke="${COLS[i]}" stroke-width="${lit ? 4 : 2.2}"/>` + T(X(b) - 4, Y(val(F, b)) + (m > 0 ? 14 : -6), eqt(F), "end", 11, ` font-weight="700" fill="${COLS[i]}"`); });
-const [px, py] = st.P; g += `<line x1="${X(px)}" y1="${Y(py)}" x2="${X(px)}" y2="${Y(0)}" stroke="var(--margin)" stroke-dasharray="3 3"/><line x1="${X(px)}" y1="${Y(py)}" x2="${X(0)}" y2="${Y(py)}" stroke="var(--margin)" stroke-dasharray="3 3"/>`;
-return g; },
-out: (st, s) => { const [x, y] = st.P, n = (v) => String(v).replace("-", "−"); return `P(${n(x)} ; ${n(y)})<br>` + S[s].f.map((F, i) => { const v = val(F, x); return `<span style="color:${COLS[i]}">${eqt(F)}</span> : pour x = ${n(x)}, y = ${n(v)} ${v === y ? '<b class="act-ok">✓ P est dessus</b>' : ""}`; }).join("<br>"); },
-hint: (st, s) => { const a = on(S[s].f[0], st.P), b = on(S[s].f[1], st.P); return a !== b ? "P est sur une seule droite : ses coordonnées vérifient une équation, pas l'autre." : ""; },
-goal: S.map(({ f, sol }) => (st) => (on(f[0], st.P) && on(f[1], st.P) ? "P(" + sol.join(" ; ").replace(/-/g, "−") + ") est sur les deux droites : c'est la solution du système, x = " + String(sol[0]).replace("-", "−") + " et y = " + String(sol[1]).replace("-", "−") + ". Par le calcul : " + eqt(f[0]).slice(4) + " = " + eqt(f[1]).slice(4) + "." : "")),
-ask: [null, null, { q: "Sans la figure : x + y = 10 et x − y = 2. Tape y.", ans: 4, ok: "En additionnant : 2x = 12, x = 6 ; puis y = 10 − 6 = 4.", no: "Additionne les deux équations : les y disparaissent." }] }),
-});
-}
-
-
-{
-const X0 = 22, W = 276, XM = (m) => X0 + (W * m) / 60;
-set("utemps", {
-
-retiens: { regle: "\\(1\\ \\text{h} = 60\\ \\text{min}\\) : une heure n'a pas 100 minutes. Pour passer des minutes aux heures décimales, on divise par 60. Pour passer des heures décimales aux minutes, on multiplie la partie décimale par 60. Pour une durée entre deux horaires, on passe par l'heure ronde.", exemple: ["\\(45\\ \\text{min} = \\frac{45}{60}\\ \\text{h} = 0{,}75\\ \\text{h}\\).", "\\(0{,}2\\ \\text{h} = 0{,}2 \\cdot 60 = 12\\ \\text{min}\\).", "\\(0{,}35\\ \\text{h} = 21\\ \\text{min}\\).", "De 8 h 47 à 10 h 15 : 13 min jusqu'à 9 h, puis 1 h 15 min, soit 88 min."] },
-
-plus: [{ d: "Un train part à 8 h 47 et arrive à 10 h 15. Durée du trajet, en minutes ?", ans: 88, ok: "De 8 h 47 à 9 h : 13 min ; de 9 h à 10 h 15 : 75 min. 13 + 75 = 88 min, soit 1 h 28 min.", no: "Passe par 9 h : combien de minutes de 8 h 47 à 9 h, puis de 9 h à 10 h 15 ?" }],
-predict: { q: "Un film dure 1,5 h. Combien de temps est-ce ?", choices: ["1 h 50 min", "1 h 30 min", "1 h 05 min"], good: 1, why: "0,5 h, c'est une demi-heure : la moitié de 60 min, donc 30 min. Une heure n'a pas 100 minutes." },
-defis: ["Tire la barre jusqu'à 0,75 h.", "Combien de minutes font 0,2 h ? Tire la barre.", "Trouve la durée qui s'écrit 0,35 h."],
-play: manipLesson({ W: 320, H: 128, aria: "barre d'une heure",
-note: "Glisse le bout rouge de la barre (ou flèches du clavier, minute par minute). En haut les minutes, en bas les heures décimales.",
-init: () => ({ m: 10 }),
-handles: (st) => [{ x: XM(st.m), y: 56, label: st.m + " minutes", role: "slider", svg: `<rect x="-7" y="-24" width="14" height="48" rx="7" fill="var(--margin)" stroke="var(--paper)" stroke-width="2"/>`, hit: { x: -22, y: -30, w: 44, h: 60 } }],
-move: (st, k, p) => { st.m = clamp(Math.round(((p.x - X0) / W) * 60), 0, 60); },
-nudge: (st, k, dx, dy) => { st.m = clamp(st.m + dx + dy, 0, 60); },
-draw: (st) => { let g = `<rect x="${X0}" y="38" width="${W}" height="36" rx="6" fill="var(--grid)" stroke="var(--ink)" stroke-width="1.2"/><rect x="${X0}" y="38" width="${(XM(st.m) - X0).toFixed(1)}" height="36" rx="6" fill="var(--blue)"/>`;
-for (let k = 0; k <= 60; k += 5) g += `<line x1="${XM(k)}" y1="${k % 15 ? 32 : 26}" x2="${XM(k)}" y2="38" stroke="var(--ink)"/>` + (k % 15 === 0 ? T(XM(k), 20, k + " min", "middle", 10) : "");
-for (let h = 0; h <= 10; h++) g += `<line x1="${X0 + (W * h) / 10}" y1="74" x2="${X0 + (W * h) / 10}" y2="${h % 5 ? 80 : 86}" stroke="var(--warn)"/>` + (h % 5 === 0 || h === 2 ? "" : "") + (h % 5 === 0 ? T(X0 + (W * h) / 10, 98, nb(h / 10) + " h", "middle", 10, ' fill="var(--warn)"') : "");
-g += T(X0 + (W * 0.25), 98, "0,25 h", "middle", 9, ' fill="var(--warn)"') + T(X0 + (W * 0.75), 98, "0,75 h", "middle", 9, ' fill="var(--warn)"');
-return g + T(160, 120, "les heures décimales comptent en dixièmes d'heure (6 min chacun)", "middle", 10, ' fill="var(--ink-soft)"'); },
-out: (st) => `<b>${st.m} min</b> = ${st.m} ÷ 60 h = <b>${nb(+(st.m / 60).toFixed(4))} h</b>`,
-hint: (st, s) => (s === 0 && st.m === 50 ? "0,75 h, ce n'est pas 50 min : ce sont les trois quarts de 60 minutes." : ""),
-goal: [(st) => (st.m === 45 ? "45 min = 45 ÷ 60 = 0,75 h : trois quarts d'heure." : ""), (st) => (st.m === 12 ? "0,2 h = 0,2 · 60 = 12 min (deux dixièmes d'heure, de 6 min chacun)." : ""), (st) => (st.m === 21 ? "0,35 h = 0,35 · 60 = 21 min. Des heures vers les minutes, on multiplie par 60." : "")],
-ask: [null, null, { q: "Écris 1 h 24 min en heures décimales.", ans: 1.4, ok: "24 ÷ 60 = 0,4 : 1 h 24 min = 1,4 h.", no: "Divise les minutes par 60, puis ajoute l'heure entière." }] }),
-});
-}
-
-
-{
-const O = { x: 160, y: 128 }, R = 100, A = [60, 128], B = [260, 128];
-const PHI = (p) => { let a = (Math.atan2(O.y - p.y, p.x - O.x) * 180) / Math.PI; if (a < 0) a = a < -90 ? 180 : 0; return clamp(Math.round(a / 2) * 2, 6, 174); };
-const unit = (P, Q) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
-set("cercthales", {
-
-retiens: { regle: "Si \\([AB]\\) est un diamètre et \\(C\\) un point du cercle, le triangle \\(ABC\\) est rectangle en \\(C\\) (cercle de Thalès). L'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc.", exemple: ["\\([AB]\\) diamètre et \\(\\widehat{A} = 35°\\) : l'angle en \\(C\\) est droit, donc \\(\\widehat{B} = 90° - 35° = 55°\\).", "Angle au centre \\(\\widehat{BOC} = 100°\\) : l'angle en \\(A\\) mesure 50°.", "Angle au centre 140° : angle inscrit 70°."], piege: "L'angle droit est en \\(C\\), sur le cercle, pas au centre." },
-predict: { q: "Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…", choices: ["90°", "60°", "ça dépend de C"], good: 0, why: "C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit." },
-defis: ["[AB] est un diamètre. Glisse C sur le cercle pour que l'angle en A mesure 35°. Regarde l'angle en C.", "Place C pour que le triangle ABC soit isocèle en C (CA = CB).", "Place C pour que l'angle au centre BOC mesure 100°. Compare-le à l'angle en A."],
-play: manipLesson({ W: 320, H: 236, aria: "triangle ABC inscrit dans un cercle de diamètre AB",
-note: "Glisse le point C le long du cercle (ou flèches du clavier, 2° par appui). A et B restent aux deux bouts du diamètre ; AB = 10.",
-init: (s) => ({ phi: [130, 40, 60][s] }),
-handles: (st) => { const [x, y] = pt(O.x, O.y, R, st.phi); return [{ x, y, label: "point C, angle en A " + st.phi / 2 + "°", role: "slider", svg: dot("var(--margin)", "C") }]; },
-move: (st, k, p) => { st.phi = PHI(p); },
-nudge: (st, k, dx, dy) => { st.phi = clamp(st.phi + 2 * (dy - dx), 6, 174); },
-draw: (st, s) => { const a = st.phi / 2, b = 90 - a, C = pt(O.x, O.y, R, st.phi), u = unit(C, A), v = unit(C, B), q = 11;
-let g = `<circle cx="${O.x}" cy="${O.y}" r="${R}" fill="none" stroke="var(--ink-soft)" stroke-width="1.5"/>`;
-g += `<polygon points="${A.join(",")} ${C[0].toFixed(1)},${C[1].toFixed(1)} ${B.join(",")}" fill="var(--blue)" fill-opacity="0.08" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
-if (s === 2) { const [lx, ly] = pt(O.x, O.y, 46, st.phi / 2); g += sector(O.x, O.y, 30, 0, st.phi, "var(--warn)") + `<line x1="${O.x}" y1="${O.y}" x2="${C[0].toFixed(1)}" y2="${C[1].toFixed(1)}" stroke="var(--warn)" stroke-width="2"/>` + T(lx, ly + 4, st.phi + "°", "middle", 12, ' font-weight="800" fill="var(--warn)"'); }
-g += sector(A[0], A[1], 34, 0, a, "var(--blue)") + sector(B[0], B[1], 34, 180 - b, 180, "var(--ok)");
-g += `<path d="M${(C[0] + u[0] * q).toFixed(1)},${(C[1] + u[1] * q).toFixed(1)} L${(C[0] + (u[0] + v[0]) * q).toFixed(1)},${(C[1] + (u[1] + v[1]) * q).toFixed(1)} L${(C[0] + v[0] * q).toFixed(1)},${(C[1] + v[1] * q).toFixed(1)}" fill="none" stroke="var(--margin)" stroke-width="2"/>`;
-const [ax, ay] = pt(A[0], A[1], 50, a / 2), [bx, by] = pt(B[0], B[1], 50, 180 - b / 2), w = Math.hypot(u[0] + v[0], u[1] + v[1]) || 1;
-g += T(ax, ay + 4, a + "°", "middle", 12, ' font-weight="800" fill="var(--blue)"') + T(bx, by + 4, b + "°", "middle", 12, ' font-weight="800" fill="var(--ok)"');
-g += T(C[0] + ((u[0] + v[0]) / w) * 30, C[1] + ((u[1] + v[1]) / w) * 30 + 4, "90°", "middle", 12, ' font-weight="800" fill="var(--margin)"');
-g += `<circle cx="${O.x}" cy="${O.y}" r="3" fill="var(--ink)"/>` + T(O.x, O.y + 17, "O", "middle", 12, ' font-weight="700"');
-return g + T(A[0] - 8, A[1] + 5, "A", "end", 13, ' font-weight="700"') + T(B[0] + 8, B[1] + 5, "B", "start", 13, ' font-weight="700"'); },
-out: (st, s) => { const a = st.phi / 2, b = 90 - a, r = (Math.PI * a) / 180;
-return `Angle en A : <b style="color:var(--blue)">${a}°</b> · en B : <b style="color:var(--ok)">${b}°</b> · en C : <b style="color:var(--margin)">90°</b><br>CA ≈ ${r1(10 * Math.cos(r))} · CB ≈ ${r1(10 * Math.sin(r))}` + (s === 2 ? `<br>Angle au centre BOC : <b style="color:var(--warn)">${st.phi}°</b> = 2 · ${a}°` : ""); },
-hint: (st, s) => (s === 0 ? (st.phi === 110 ? "C'est l'angle en B qui mesure 35° : l'angle en A est l'angle bleu, au bout gauche du diamètre." : "L'angle en C reste à 90°, où que soit C. Il faut que l'angle bleu, en A, mesure 35°.")
-: s === 1 ? "Isocèle en C : CA = CB, donc les angles en A et en B sont égaux. Combien chacun, si ensemble ils font 90° ?"
-: "L'angle orange, au centre, vaut toujours le double de l'angle bleu en A : ici " + st.phi + "° = 2 · " + st.phi / 2 + "°."),
-goal: [(st) => (st.phi === 70 ? "Angle en A 35°, angle en C toujours 90° : l'angle en B vaut 90 − 35 = 55°. Où que soit C sur le cercle, l'angle ACB est droit (cercle de Thalès)." : ""),
-(st) => (st.phi === 90 ? "C en haut du cercle : CA = CB ≈ 7,1 et deux angles de 45°. Le triangle est rectangle ET isocèle en C." : ""),
-(st) => (st.phi === 100 ? "Angle au centre 100°, angle en A 50° : l'angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc BC." : "")],
-ask: [{ q: "[AB] est un diamètre, C est sur le cercle et l'angle en A mesure 25°. Combien mesure l'angle en B ?", ans: 65, ok: "Angle droit en C : 90 − 25 = 65°.", no: "L'angle en C vaut 90°, donc A + B = 90°." },
-{ q: "Diamètre AB = 10 et AC = 6 : calcule BC.", ans: 8, ok: "Le triangle est rectangle en C : BC² = 10² − 6² = 64, BC = 8.", no: "Rectangle en C, d'hypoténuse [AB] : Pythagore." },
-{ q: "Un angle au centre mesure 140°. Combien mesure l'angle inscrit qui intercepte le même arc ?", ans: 70, ok: "La moitié de l'angle au centre : 70°.", no: "L'angle inscrit vaut la moitié de l'angle au centre." }] }),
-});
-}
-
-
-
-{
-const COL = { r: "var(--bad)", b: "var(--blue)", v: "var(--ok)" }, NOM = { r: "rouge", b: "bleue", v: "verte" }, LET = { r: "R", b: "B", v: "V" };
-const URN = { x: 16, y: 44, w: 160, h: 160 }, MAXB = 12, GX = 16, GW = 288, GY = 216;
-const STEPS = [{ c: ["r", "b"], start: ["r", "r", "r"] }, { c: ["r", "b"], start: ["r", "r", "b", "b", "b", "b"] }, { c: ["r", "b", "v"], start: ["r", "b", "v"] }];
-const cnt = (st, c) => st.balls.filter((x) => x === c).length;
-const fr = (n, d) => { const g = gcd(n, d) || 1; return n + "/" + d + (g > 1 ? " = " + n / g + "/" + d / g : ""); };
-const pl = (n, c) => n + " " + NOM[c] + (n > 1 ? "s" : "");
-const slot = (i) => ({ x: URN.x + 26 + (i % 4) * 36, y: URN.y + URN.h - 24 - Math.floor(i / 4) * 34 });
-const src = (j) => ({ x: 252, y: 72 + j * 52 });
-const ball = (c, r = 13) => `<circle r="${r}" fill="${COL[c]}" stroke="var(--paper)" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="pointer-events:none">${LET[c]}</text>`;
-const add = (st, c) => { if (st.balls.length >= MAXB) { st.msg = "L'urne est pleine (12 boules) : enlève des boules."; return; } st.balls.push(c); st.msg = ""; };
-set("proba", {
-
-plus: [{ d: "Urne : 3 rouges et 2 bleues. On tire deux boules l'une après l'autre, sans remise ; sur l'arbre, on multiplie le long d'une branche. \\(P(\\text{deux rouges}) = \\frac{a}{10}\\) : tape \\(a\\).", ans: 3, ok: "1er tirage : 3/5. Il reste 2 rouges sur 4 boules : 2/4. 3/5 · 2/4 = 6/20 = 3/10.", no: "Après une rouge, il reste 4 boules, dont 2 rouges." }],
-
-retiens: { regle: "Quand toutes les issues ont la même chance, \\(P = \\frac{\\text{nombre de cas favorables}}{\\text{nombre de cas possibles}}\\). Pour deux tirages successifs, on multiplie les probabilités le long d'une branche de l'arbre ; sans remise, il reste une boule de moins.", exemple: ["3 rouges et 3 autres boules : \\(P(\\text{rouge}) = \\frac{3}{6} = \\frac{1}{2}\\).", "3 rouges et 2 bleues, deux tirages sans remise : \\(P(\\text{deux rouges}) = \\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{3}{10}\\).", "2 rouges sur 5 boules : \\(P(\\text{rouge}) = \\frac{2}{5}\\).", "3 rouges, 1 verte, 2 bleues : \\(P(\\text{rouge}) = \\frac{1}{2}\\), \\(P(\\text{verte}) = \\frac{1}{6}\\)."], piege: "Ajouter une boule d'une autre couleur change le nombre de cas possibles : \\(\\frac{2}{3}\\) devient \\(\\frac{2}{4}\\)." },
-predict: { q: "Une urne contient 2 boules rouges et 1 bleue. On ajoute une boule bleue. La probabilité de tirer une rouge…", choices: ["augmente", "diminue", "ne change pas"], good: 1, why: "Avant : 2 rouges sur 3 boules, 2/3. Après : 2 rouges sur 4 boules, 2/4 = 1/2. Les rouges n'ont pas changé, mais le nombre de cas possibles a augmenté." },
-defis: ["L'urne contient 3 rouges. Ajoute ou enlève des boules pour que P(rouge) = 1/2.", "Nouvelle urne : obtiens P(rouge) = 2/5.", "Avec trois couleurs : obtiens P(rouge) = 1/2 et P(verte) = 1/6."],
-play: manipLesson({ W: 320, H: 236, aria: "urne à remplir de boules de couleur",
-note: "Glisse une boule de droite dans l'urne (ou touche-la) pour l'ajouter ; glisse une boule hors de l'urne (ou touche-la) pour l'enlever. On tire une boule au hasard.",
-init: (s) => ({ balls: STEPS[s].start.slice(), drag: -1, dx: 0, dy: 0, msg: "" }),
-handles: (st, s) => { const cs = STEPS[s].c;
-return cs.map((c, j) => { const P = src(j), d = st.drag === j; return { x: d ? st.dx : P.x, y: d ? st.dy : P.y, label: "ajouter une boule " + NOM[c], svg: ball(c, 15), hit: { x: -26, y: -24, w: 52, h: 48 } }; })
-.concat(st.balls.map((c, i) => { const P = slot(i), d = st.drag === cs.length + i; return { x: d ? st.dx : P.x, y: d ? st.dy : P.y, label: "boule " + NOM[c] + " dans l'urne : la toucher pour l'enlever", svg: ball(c), hit: { x: -17, y: -17, w: 34, h: 34 } }; })); },
-grab: (st, k, s) => { st.msg = ""; st.drag = k; const cs = STEPS[s].c, P = k < cs.length ? src(k) : slot(k - cs.length); st.dx = P.x; st.dy = P.y; },
-move: (st, k, p) => { st.dx = clamp(p.x, 10, 310); st.dy = clamp(p.y, 10, 230); },
-drop: (st, k, p, s) => { st.drag = -1; const cs = STEPS[s].c, inUrn = M.zoneAt([URN], p, 6) === 0;
-if (k < cs.length) { if (inUrn) add(st, cs[k]); else st.msg = "Pour l'ajouter, lâche la boule dans l'urne (ou touche-la simplement)."; }
-else if (!inUrn) st.balls.splice(k - cs.length, 1); },
-tap: (st, k, s) => { st.drag = -1; const cs = STEPS[s].c; if (k < cs.length) add(st, cs[k]); else { st.balls.splice(k - cs.length, 1); st.msg = ""; } },
-draw: (st, s) => { const n = st.balls.length, cs = STEPS[s].c;
-let g = `<path d="M${URN.x},${URN.y} L${URN.x},${URN.y + URN.h - 8} Q${URN.x},${URN.y + URN.h} ${URN.x + 8},${URN.y + URN.h} L${URN.x + URN.w - 8},${URN.y + URN.h} Q${URN.x + URN.w},${URN.y + URN.h} ${URN.x + URN.w},${URN.y + URN.h - 8} L${URN.x + URN.w},${URN.y}" fill="var(--grid)" stroke="var(--ink)" stroke-width="2.5"/>`;
-g += T(URN.x + URN.w / 2, 30, "urne : " + n + " boule" + (n > 1 ? "s" : ""), "middle", 13, ' font-weight="700"');
-cs.forEach((c, j) => { g += T(src(j).x, src(j).y + 30, "+ " + NOM[c], "middle", 11, ' fill="var(--ink-soft)"'); });
-g += T(252, 30, "réserve", "middle", 12, ' fill="var(--ink-soft)"');
-let x = GX; g += `<rect x="${GX}" y="${GY}" width="${GW}" height="14" rx="3" fill="var(--grid)" stroke="var(--line)"/>`;
-if (n) cs.forEach((c) => { const w = (GW * cnt(st, c)) / n; if (w > 0) g += `<rect x="${x.toFixed(1)}" y="${GY}" width="${w.toFixed(1)}" height="14" fill="${COL[c]}" stroke="var(--paper)"/>`; x += w; });
-return g; },
-out: (st, s) => { const n = st.balls.length, cs = STEPS[s].c; if (!n) return "L'urne est vide : ajoute des boules.";
-return "Dans l'urne : " + cs.map((c) => pl(cnt(st, c), c)).join(", ") + " (" + n + " boules)<br>" + cs.filter((c) => c !== "b" || s < 2).map((c) => `P(${NOM[c]}) = <b>${fr(cnt(st, c), n)}</b>`).join(" · "); },
-hint: (st, s) => { if (st.msg) return st.msg; const n = st.balls.length, r = cnt(st, "r"), b = cnt(st, "b"), v = cnt(st, "v"); if (!n) return "Ajoute des boules dans l'urne.";
-if (s === 1 && 5 * r === 2 * b && r) return r + " rouges pour " + b + " bleues, cela fait " + n + " boules : P(rouge) = " + r + "/" + n + ". Il faut 2 rouges sur 5 boules EN TOUT.";
-const t = [1 / 2, 2 / 5, 1 / 2][s], pr = r / n;
-if (Math.abs(pr - t) > 1e-9) return pr > t ? "P(rouge) est trop grande : trop de rouges par rapport au total. Ajoute d'autres couleurs (ou enlève des rouges)." : "P(rouge) est trop petite : ajoute des rouges (ou enlève d'autres boules).";
-return "P(rouge) = 1/2 est atteinte. Pour P(verte) = 1/6, il faut 1 verte pour 6 boules en tout" + (v * 6 > n ? " : il y a trop de vertes." : " : il manque des vertes (ou il y a trop d'autres boules)."); },
-goal: [(st) => { const n = st.balls.length, r = cnt(st, "r"); return n && 2 * r === n ? r + " rouges sur " + n + " boules : P(rouge) = " + fr(r, n) + ". Une chance sur deux : autant de rouges que d'autres boules." : ""; },
-(st) => { const n = st.balls.length, r = cnt(st, "r"); return n && 5 * r === 2 * n ? "P(rouge) = " + fr(r, n) + " : " + r + " rouges sur " + n + " boules. On compare les rouges à TOUTES les boules, pas aux bleues seulement." : ""; },
-(st) => { const n = st.balls.length, r = cnt(st, "r"), v = cnt(st, "v"); return n && 2 * r === n && 6 * v === n ? "P(rouge) = 1/2, P(verte) = 1/6, donc P(bleue) = 1 − 1/2 − 1/6 = 1/3 (" + cnt(st, "b") + " sur " + n + ") : la somme des probabilités vaut 1." : ""; }],
-ask: [{ q: "Une urne contient 4 rouges et 6 bleues. Probabilité de tirer une bleue ? (fraction ou nombre décimal)", ans: 0.6, ok: "6 bleues sur 10 boules : 6/10 = 0,6.", no: "Cas favorables (les bleues) sur cas possibles (toutes les boules)." }, null,
-{ q: "Urne de 3 rouges et 2 bleues : on tire deux boules sans remise. P(deux rouges) ? (fraction)", ans: 0.3, ok: "3/5 · 2/4 = 6/20 = 3/10.", no: "Au premier tirage 3/5 ; au deuxième, il reste 2 rouges sur 4 boules : multiplie." }] }),
-});
-}
-
-
-
-{
-const X = (x) => 36 + x * 22, Y = (y) => 200 - y * 5.5, YM = 32, KX = 214;
-const slope = (st) => (st.Q[1] - st.p) / st.Q[0];
-const seg = (m, p, col, w, dash) => { let lo = 0, hi = 12; if (m) { const a = -p / m, b = (YM - p) / m; lo = Math.max(0, Math.min(a, b)); hi = Math.min(12, Math.max(a, b)); } else if (p < 0 || p > YM) return "";
-return lo < hi ? `<line x1="${X(lo).toFixed(1)}" y1="${Y(m * lo + p).toFixed(1)}" x2="${X(hi).toFixed(1)}" y2="${Y(m * hi + p).toFixed(1)}" stroke="${col}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 4"' : ""}/>` : ""; };
-const eqn = (m, p) => "y = " + poly([[+m.toFixed(2), "x"], [p, ""]]).replace(".", ",");
-const sq = (col) => `<rect x="-9" y="-9" width="18" height="18" rx="4" fill="${col}" stroke="var(--paper)" stroke-width="2.5"/>`;
-const line2 = (st, s) => { const col = s === 2 ? "var(--margin)" : "var(--blue)";
-return [{ x: X(0), y: Y(st.p), label: "ordonnée à l'origine : " + st.p + " CHF", role: "slider", svg: sq(col) }, { x: X(st.Q[0]), y: Y(st.Q[1]), label: "point de la droite : " + st.Q[0] + " km, " + st.Q[1] + " CHF", svg: dot(col, "") }]; };
-set("modaff", {
-
-retiens: { exemple: ["Taxi A : \\(C(n) = 6 + 2n\\) ; taxi B : \\(C(n) = 3n\\).", "\\(6 + 2n = 3n \\iff n = 6\\) : même prix pour 6 km."] },
-predict: { q: "Taxi A : 6 CHF + 2 CHF/km. Taxi B : 3 CHF/km. Pour 10 km, le moins cher est…", choices: ["A", "B", "ils coûtent pareil"], good: 0, why: "A : 6 + 20 = 26 CHF ; B : 30 CHF. Au-delà de 6 km, la part fixe de A est « remboursée »." },
-defis: ["Règle la droite du taxi A : 6 CHF de prise en charge, puis 2 CHF par km.", "Glisse le repère : pour combien de km les deux taxis coûtent-ils le même prix ?", "Taxi C : 12 CHF de prise en charge, et le même prix que B pour 8 km. Règle sa droite."],
-play: manipLesson({ W: 320, H: 236, aria: "graphique prix en fonction des kilomètres",
-note: (st, s) => (s === 1 ? "Glisse le repère rouge le long de l'axe des km (ou flèches du clavier)." : "Glisse le carré sur l'axe vertical (prise en charge) et le point rond (un autre point de la droite) ; flèches du clavier aussi."),
-init: (s) => (s === 1 ? { x: 2 } : s === 0 ? { p: 2, Q: [4, 8] } : { p: 3, Q: [5, 10] }),
-handles: (st, s) => (s === 1 ? [{ x: X(st.x), y: KX, label: "repère à " + st.x + " km", role: "slider", svg: `<rect x="-26" y="-11" width="52" height="22" rx="11" fill="var(--margin)"/><text y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">⇔ ${st.x} km</text>`, hit: { x: -34, y: -22, w: 68, h: 44 } }] : line2(st, s)),
-move: (st, k, p, s) => { if (s === 1) { st.x = clamp(Math.round((p.x - 36) / 22), 0, 12); return; }
-const y = clamp(Math.round((200 - p.y) / 5.5), 0, YM); if (k === 0) st.p = Math.min(y, 30); else st.Q = [clamp(Math.round((p.x - 36) / 22), 1, 12), y]; },
-nudge: (st, k, dx, dy, s) => { if (s === 1) { st.x = clamp(st.x + dx + dy, 0, 12); return; } if (k === 0) st.p = clamp(st.p + dy, 0, 30); else st.Q = [clamp(st.Q[0] + dx, 1, 12), clamp(st.Q[1] + dy, 0, YM)]; },
-draw: (st, s) => { let g = "";
-for (let x = 0; x <= 12; x++) g += `<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(YM)}" stroke="var(--line)" stroke-width="${x ? 0.6 : 1.6}"${x ? "" : ' style="stroke:var(--ink)"'}/>` + (x % 2 === 0 ? T(X(x), Y(0) + 13, String(x), "middle", 10) : "");
-for (let y = 0; y <= YM; y += 2) g += `<line x1="${X(0)}" y1="${Y(y)}" x2="${X(12)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="${y ? (y % 10 ? 0.4 : 0.9) : 1.6}"${y ? "" : ' style="stroke:var(--ink)"'}/>` + (y % 10 === 0 ? T(X(0) - 5, Y(y) + 4, String(y), "end", 10) : "");
-g += T(X(12), Y(0) + 26, "km", "end", 10, ' fill="var(--ink-soft)"') + T(X(0) + 4, 12, "prix (CHF)", "start", 10, ' fill="var(--ink-soft)"');
-g += seg(3, 0, "var(--warn)", 2.6) + T(X(10.3), Y(31), "B : 3x", "end", 11, ' font-weight="700" fill="var(--warn)"');
-if (s === 0) { const m = slope(st); g += seg(m, st.p, "var(--blue)", 2.8);
-const ty = Y(st.p + m); if (m >= 0 && st.p + m <= YM) g += `<path d="M${X(0)},${Y(st.p)} L${X(1)},${Y(st.p)} L${X(1)},${ty.toFixed(1)}" fill="none" stroke="var(--margin)" stroke-width="1.6" stroke-dasharray="3 2"/>` + T(X(1) + 4, (Y(st.p) + ty) / 2 + 4, "+" + nb(Math.round(m * 100) / 100), "start", 11, ' font-weight="700" fill="var(--margin)"');
-return g; }
-g += seg(2, 6, "var(--blue)", s === 2 ? 1.8 : 2.8) + T(X(12), Y(30) + 14, "A : 2x + 6", "end", 11, ' font-weight="700" fill="var(--blue)"');
-if (s === 1) { const a = 6 + 2 * st.x, b = 3 * st.x;
-g += `<line x1="${X(st.x)}" y1="${Y(0)}" x2="${X(st.x)}" y2="${Y(YM)}" stroke="var(--margin)" stroke-dasharray="4 3"/>`;
-g += `<circle cx="${X(st.x)}" cy="${Y(a)}" r="5" fill="var(--blue)"/><circle cx="${X(st.x)}" cy="${Y(b)}" r="5" fill="var(--warn)"/>`;
-g += T(X(st.x) - 7, Y(a) + (a >= b ? -6 : 14), a + " CHF", "end", 11, ' font-weight="700" fill="var(--blue)"') + T(X(st.x) + 7, Y(b) + (b > a ? -6 : 14), b + " CHF", "start", 11, ' font-weight="700" fill="var(--warn)"');
-return g; }
-return g + seg(slope(st), st.p, "var(--margin)", 2.8) + `<circle cx="${X(8)}" cy="${Y(24)}" r="4" fill="none" stroke="var(--warn)" stroke-width="2"/>`; },
-out: (st, s) => { if (s === 1) { const a = 6 + 2 * st.x, b = 3 * st.x; return `À <b>${st.x} km</b> : A = 6 + 2 · ${st.x} = <b style="color:var(--blue)">${a} CHF</b> · B = 3 · ${st.x} = <b style="color:var(--warn)">${b} CHF</b>`; }
-const m = slope(st), ex = Math.abs(m * 100 - Math.round(m * 100)) < 1e-9;
-return `Prise en charge : <b>${st.p} CHF</b> · par km : <b>${ex ? "" : "≈ "}${nb(Math.round(m * 100) / 100)} CHF</b><br>Taxi ${s === 2 ? "C" : "A"} : ${eqn(Math.round(m * 100) / 100, st.p)}`; },
-hint: (st, s) => { if (s === 1) { const d = 6 - st.x; return "À " + st.x + " km, A − B = " + nb(d) + " CHF. La part fixe de A (6 CHF) est « remboursée » de 1 CHF par km, car B coûte 1 CHF de plus par km."; }
-const m = slope(st);
-if (s === 0) return st.p !== 6 ? "La prise en charge se paie même pour 0 km : c'est le point de la droite sur l'axe vertical." : "Pente actuelle : " + nb(Math.round(m * 100) / 100) + " CHF par km. Chaque km de plus doit ajouter 2 CHF : place le point rond en conséquence.";
-return st.p !== 12 ? "La prise en charge de C (12 CHF) se lit à 0 km, sur l'axe vertical." : "C doit coûter autant que B à 8 km : B(8) = 3 · 8 = 24 CHF. Fais passer la droite par ce point (cercle orange)."; },
-goal: [(st) => (st.p === 6 && Math.abs(slope(st) - 2) < 1e-9 ? "y = 2x + 6 : l'ordonnée à l'origine 6 est la prise en charge (prix pour 0 km), la pente 2 est le prix de chaque km." : ""),
-(st) => (st.x === 6 ? "À 6 km, les deux droites se croisent : 6 + 2 · 6 = 18 = 3 · 6 CHF. Avant, B est moins cher ; après, c'est A. Par le calcul : 6 + 2x = 3x, donc x = 6." : ""),
-(st) => (st.p === 12 && Math.abs(8 * slope(st) + 12 - 24) < 1e-9 ? "Taxi C : y = 1,5x + 12. Par (0 ; 12) et (8 ; 24) : pente = (24 − 12) ÷ 8 = 1,5 CHF par km." : "")],
-ask: [{ q: "Avec le taxi A (6 CHF + 2 CHF/km), combien coûtent 15 km (en CHF) ?", ans: 36, ok: "6 + 2 · 15 = 36 CHF.", no: "Prise en charge + prix du km × nombre de km." },
-{ q: "Taxi D : 10 CHF + 1 CHF/km. Pour combien de km coûte-t-il autant que B (3 CHF/km) ?", ans: 5, ok: "10 + x = 3x, donc 2x = 10 et x = 5 km.", no: "Écris 10 + x = 3x, puis isole x." },
-{ q: "Un taxi prend 8 CHF de prise en charge et coûte autant que B (3 CHF/km) pour 4 km. Combien coûte chaque km (en CHF) ?", ans: 1, ok: "B(4) = 12 CHF : 8 + 4m = 12, donc m = 1 CHF par km.", no: "Prix de B pour 4 km, moins la prise en charge, divisé par 4." }] }),
-});
-}
-
-
-
-{
-const X = (x) => 160 + x * 20, Y = (y) => 150 - y * 12, XR = 7, YB = -5, YT = 11;
-const TG = [{ S: [4, 4], txt: "y = x² − 8x + 20" }, { S: [-3, -4], txt: "y = x² + 6x + 5" }, { S: [3, -4], txt: "zéros : 1 et 5" }];
-const sg = (v) => (v < 0 ? "− " + -v : "+ " + v);
-const canon = (h, k) => "y = " + (h ? "(x " + sg(-h) + ")²" : "x²") + (k ? " " + sg(k) : "");
-const devel = (h, k) => "y = " + poly([[1, "x²"], [-2 * h, "x"], [h * h + k, ""]]);
-const curve = (h, k, col, w, dash) => { const d = Math.sqrt(YT + 0.5 - k), a = Math.max(-XR - 0.5, h - d), b = Math.min(XR + 0.5, h + d), P = [];
-for (let i = 0; i <= 60; i++) { const x = a + ((b - a) * i) / 60, y = (x - h) ** 2 + k; if (y >= YB - 0.5) P.push(X(x).toFixed(1) + "," + Y(y).toFixed(1)); }
-return `<polyline points="${P.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ' stroke-dasharray="7 5"' : ""}/>`; };
-set("f2formes", {
-predict: { q: "(x − 2)² + 3 a pour sommet…", choices: ["(2 ; 3)", "(−2 ; 3)", "(3 ; 2)"], good: 0, why: "Forme canonique a(x − h)² + k : sommet (h ; k) = (2 ; 3)." },
-defis: ["Tire le sommet de la parabole bleue pour la poser exactement sur la parabole pointillée y = x² − 8x + 20.", "Même chose avec y = x² + 6x + 5.", "Place le sommet pour que la parabole coupe l'axe des x en 1 et en 5."],
-play: manipLesson({ W: 320, H: 226, aria: "parabole dont on déplace le sommet",
-note: "Glisse le sommet S (ou flèches du clavier) : toute la parabole se déplace sans changer de forme. Sous la figure, les deux écritures de la même fonction.",
-init: (s) => ({ S: [[0, 0], [1, 2], [0, -2]][s] }),
-handles: (st) => [{ x: X(st.S[0]), y: Y(st.S[1]), label: "sommet S (" + st.S.join(" ; ") + ")", svg: dot("var(--margin)", "S") }],
-move: (st, k, p) => { st.S = [clamp(Math.round((p.x - 160) / 20), -6, 6), clamp(Math.round((150 - p.y) / 12), YB, 10)]; },
-nudge: (st, k, dx, dy) => { st.S = [clamp(st.S[0] + dx, -6, 6), clamp(st.S[1] + dy, YB, 10)]; },
-draw: (st, s) => { let g = "";
-for (let x = -XR; x <= XR; x++) g += `<line x1="${X(x)}" y1="${Y(YB)}" x2="${X(x)}" y2="${Y(YT)}" stroke="var(--line)" stroke-width="${x ? 0.5 : 1.5}"${x ? "" : ' style="stroke:var(--ink)"'}/>` + (x && x % 2 === 0 ? T(X(x), Y(0) + 12, String(x).replace("-", "−"), "middle", 9) : "");
-for (let y = YB; y <= YT; y++) g += `<line x1="${X(-XR)}" y1="${Y(y)}" x2="${X(XR)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="${y ? 0.5 : 1.5}"${y ? "" : ' style="stroke:var(--ink)"'}/>` + (y && y % 2 === 0 ? T(X(0) - 4, Y(y) + 3, String(y).replace("-", "−"), "end", 9) : "");
-const t = TG[s];
-if (s < 2) g += curve(t.S[0], t.S[1], "var(--ink-soft)", 3, true);
-else g += [1, 5].map((z) => `<circle cx="${X(z)}" cy="${Y(0)}" r="6" fill="none" stroke="var(--warn)" stroke-width="2.5"/>`).join("");
-const [h, k] = st.S; g += `<line x1="${X(h)}" y1="${Y(YB)}" x2="${X(h)}" y2="${Y(YT)}" stroke="var(--margin)" stroke-width="1" stroke-dasharray="3 3"/>` + curve(h, k, "var(--blue)", 2.6);
-return g + `<rect x="${X(XR) - 150}" y="2" width="150" height="17" rx="4" fill="var(--paper)" opacity="0.85"/>` + T(X(XR) - 4, 15, (s < 2 ? "cible : " : "") + t.txt, "end", 11, ` font-weight="700" fill="${s < 2 ? "var(--ink-soft)" : "var(--warn)"}"`); },
-out: (st) => { const [h, k] = st.S; return `Sommet <b>S(${String(h).replace("-", "−")} ; ${String(k).replace("-", "−")})</b><br>${canon(h, k)}<br>= <b>${devel(h, k)}</b>`; },
-hint: (st, s) => { const [h, k] = st.S, [H, K] = TG[s].S;
-if (s === 2) return h !== 3 ? "L'axe de symétrie (pointillé rouge) passe au milieu des deux zéros 1 et 5." : "Bon axe de symétrie : monte ou descends le sommet jusqu'à ce que la parabole passe par 1 et par 5.";
-if (h === H) return "Bon coefficient de x (−2h) : il reste à monter ou descendre le sommet. Compare la constante à celle de la cible.";
-if (k === K) return "Bonne hauteur du sommet : déplace-le vers la gauche ou la droite. Le coefficient de x vaut −2h.";
-return "Les deux paraboles ont la même forme : fais coïncider les sommets. Compare la forme développée à la cible."; },
-goal: [(st) => (st.S[0] === 4 && st.S[1] === 4 ? "Les deux paraboles coïncident : x² − 8x + 20 = (x − 4)² + 4. Sommet (4 ; 4) : h = 8 ÷ 2 et k = 20 − 4²." : ""),
-(st) => (st.S[0] === -3 && st.S[1] === -4 ? "x² + 6x + 5 = (x + 3)² − 4 : sommet (−3 ; −4). Avec h = −3, (x − h)² s'écrit (x + 3)²." : ""),
-(st) => (st.S[0] === 3 && st.S[1] === -4 ? "(x − 3)² − 4 = x² − 6x + 5 = (x − 1)(x − 5) : le sommet est au milieu des zéros (x = 3), et f(3) = −4." : "")],
-ask: [{ q: "Sans la figure : x² − 10x + 27 = (x − h)² + k. Tape k.", ans: 2, ok: "h = 10 ÷ 2 = 5 ; (x − 5)² = x² − 10x + 25, donc k = 27 − 25 = 2.", no: "h est la moitié de 10 ; développe (x − h)² et compare sa constante à 27." },
-{ q: "Développe (x + 2)² − 7 : tape la constante.", ans: -3, ok: "(x + 2)² = x² + 4x + 4 ; 4 − 7 = −3.", no: "(x + 2)² = x² + 4x + 4 : il reste à enlever 7." },
-{ q: "La parabole y = (x − 2)² − 9 coupe l'axe des x en −1 et en… ?", ans: 5, ok: "Les zéros sont symétriques autour de x = 2 : 2 − 3 = −1 et 2 + 3 = 5.", no: "Le sommet est au milieu des zéros : −1 est à 3 unités à gauche de 2." }] }),
-});
-}
-
-
-
-{
-const X0 = 24, BASE = 196, LPX = 270, EX = 5;
-const SPEC = [{ L: 300, H: 40 }, { L: 250, H: 34 }, { h: 0.9, LM: 25 }];
-const sx = (s, st) => (s < 2 ? LPX / SPEC[s].L : LPX / SPEC[2].LM);
-const dims = (st, s) => (s < 2 ? { L: SPEC[s].L, h: st.h } : { L: st.L, h: 0.9 });
-const pc = (h, L) => Math.round((h / L) * 10000) / 100;
-set("pente", {
-predict: { q: "Un panneau indique une pente de 100 %. La route est…", choices: ["verticale", "inclinée à 45°", "impossible à construire"], good: 1, why: "100 % : on monte de 100 m pour 100 m à l'horizontale. Dénivelé = distance horizontale : c'est la diagonale d'un carré, un angle de 45°." },
-defis: ["Sur 300 m à l'horizontale, tire le bout de la route pour faire une pente de 6 %.", "Sur 250 m à l'horizontale, fais une pente de 12 %.", "Une rampe monte de 0,9 m. Tire son bout pour que sa pente soit de 6 %."],
-play: manipLesson({ W: 320, H: 230, aria: "route en pente dont on tire le bout",
-note: (st, s) => (s < 2 ? "Glisse le bout de la route vers le haut ou le bas (ou flèches du clavier, 1 m par appui)." : "Glisse le bout de la rampe vers la gauche ou la droite (ou flèches du clavier, 0,5 m par appui).") + " Les hauteurs sont dessinées 5 fois plus grandes.",
-init: (s) => (s < 2 ? { h: 10 } : { L: 8 }),
-handles: (st, s) => { const { L, h } = dims(st, s), k = sx(s); return [{ x: X0 + L * k, y: BASE - h * k * EX, label: s < 2 ? "montée : " + h + " m" : "longueur horizontale : " + nb(L) + " m", role: "slider", svg: dot("var(--margin)", "") }]; },
-move: (st, k, p, s) => { const q = sx(s); if (s < 2) st.h = clamp(Math.round((BASE - p.y) / (q * EX)), 0, SPEC[s].H); else st.L = clamp(Math.round(((p.x - X0) / q) * 2) / 2, 2, SPEC[2].LM); },
-nudge: (st, k, dx, dy, s) => { if (s < 2) st.h = clamp(st.h + dy + dx, 0, SPEC[s].H); else st.L = clamp(st.L + 0.5 * (dx + dy), 2, SPEC[2].LM); },
-draw: (st, s) => { const { L, h } = dims(st, s), k = sx(s), xe = X0 + L * k, ye = BASE - h * k * EX;
-let g = `<line x1="4" y1="${BASE}" x2="316" y2="${BASE}" stroke="var(--ink-soft)" stroke-width="1.5"/>`;
-g += `<polygon points="${X0},${BASE} ${xe.toFixed(1)},${BASE} ${xe.toFixed(1)},${ye.toFixed(1)}" fill="var(--grid)"/>`;
-if (s < 2) for (let d = 100; d < L; d += 100) { const yd = BASE - ((h * d) / L) * k * EX; g += `<line x1="${X0 + d * k}" y1="${BASE}" x2="${X0 + d * k}" y2="${yd.toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="3 2"/>` + T(X0 + d * k, BASE + 12, d + " m", "middle", 9, ' fill="var(--ok)"') + (h ? T(X0 + d * k - 3, yd - 5, "+" + r1((h * d) / L) + " m", "end", 10, ' font-weight="700" fill="var(--ok)"') : ""); }
-g += `<line x1="${X0}" y1="${BASE}" x2="${xe.toFixed(1)}" y2="${ye.toFixed(1)}" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
-g += `<line x1="${xe.toFixed(1)}" y1="${BASE}" x2="${xe.toFixed(1)}" y2="${ye.toFixed(1)}" stroke="var(--margin)" stroke-width="2" stroke-dasharray="4 3"/>`;
-g += T(xe > 250 ? xe - 10 : xe + 10, (BASE + ye) / 2 + 4, nb(h) + " m", xe > 250 ? "end" : "start", 12, ' font-weight="800" fill="var(--margin)"');
-g += T((X0 + xe) / 2, BASE + 26, nb(L) + " m à l'horizontale", "middle", 11, ' font-weight="700"');
-return g + T(X0, 16, "pente : " + nb(pc(h, L)) + " %", "start", 14, ' font-weight="800"'); },
-out: (st, s) => { const { L, h } = dims(st, s), p = pc(h, L), ex = Math.abs((h / L) * 10000 - Math.round((h / L) * 10000)) < 1e-6;
-return `Montée <b>${nb(h)} m</b> pour <b>${nb(L)} m</b> : pente = ${nb(h)} ÷ ${nb(L)} ${ex ? "=" : "≈"} ${nb(p / 100)} = <b>${nb(p)} %</b><br><span class="small muted">angle réel ≈ ${r1((Math.atan(h / L) * 180) / Math.PI)}°</span>`; },
-hint: (st, s) => { if (s === 0) return st.h === 6 ? "6 m pour 300 m, c'est 2 % seulement : 6 % veut dire 6 m pour CHAQUE 100 m (repères verts)." : "Regarde les repères verts tous les 100 m : la route doit y monter de 6 m de plus.";
-if (s === 1) return st.h === 12 ? "12 m pour 250 m, c'est 4,8 % : 12 % veut dire 12 m pour chaque 100 m, donc plus de 12 m sur 250 m." : "Pente 12 % : 12 m de montée par 100 m à l'horizontale. Combien pour 250 m ?";
-return "Pente = montée ÷ horizontale : 0,9 ÷ " + nb(st.L) + " doit valoir 0,06." + (st.L < 15 ? " Ta rampe est trop raide : allonge-la." : " Ta rampe est trop douce : raccourcis-la."); },
-goal: [(st) => (st.h === 18 ? "18 ÷ 300 = 0,06 = 6 % : la route monte de 6 m pour chaque 100 m à l'horizontale." : ""),
-(st) => (st.h === 30 ? "12 % de 250 m : 0,12 · 250 = 30 m de montée (12 m par 100 m)." : ""),
-(st) => (st.L === 15 ? "0,9 ÷ 15 = 0,06 = 6 % : une rampe peu pentue doit être longue." : "")],
-ask: [{ q: "Une route monte de 45 m pour 900 m à l'horizontale. Sa pente, en % ?", ans: 5, ok: "45 ÷ 900 = 0,05 = 5 %.", no: "Montée ÷ distance horizontale, puis en pour cent (× 100)." }, null,
-{ q: "Une pente de 100 % fait un angle de combien de degrés avec l'horizontale ?", ans: 45, ok: "100 % : on monte d'autant qu'on avance, c'est la diagonale d'un carré : 45°.", no: "100 % : montée = distance horizontale. Quel triangle est-ce ?" }] }),
-});
-}
 })();
 

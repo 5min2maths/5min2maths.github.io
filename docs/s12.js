@@ -375,7 +375,13 @@ cids,
 
 
 note(st, r) {
-const recs = cids(r).map((c) => (st.comps || {})[c]).filter((x) => x && x.r && x.r.length);
+
+
+
+const fk = (c) => (typeof formKey === "function" ? formKey({ ctx: c }) : c);
+const recs = cids(r).map((c) => { const x = (st.comps || {})[c], F = r.forms && r.forms[c.split(":")[0]];
+if (!x || !F || !Array.isArray(x.e)) return x; const K = new Set(F.map(fk)), e = x.e.filter((y) => Array.isArray(y) && (!y[3] || K.has(y[3])));
+const old = x.r.slice(0, Math.max(0, x.r.length - x.e.length));  return { ...x, r: old.concat(e.map((y) => y[2])), n: old.length + e.length, e, hi: !!x.hi && !e.length ? x.hi : e.some((y) => y[1] >= 2) || (!!x.hi && old.length > 0) }; }).filter((x) => x && x.r && x.r.length);
 if (!recs.length) return null;
 recs.sort((a, b) => String(a.last || "").localeCompare(String(b.last || "")));
 
