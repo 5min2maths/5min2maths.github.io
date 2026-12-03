@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,20 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 03.12 (4e) — 4e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_4c_03-12.md`)
+- **Ch. 1 à 7 (28 notions, dont 10 MA2 entières)** : morceau « 15o » de `riche_col34.js` (4e seule, `build.py`), VARX `f.co = [15]`,
+  `f.only`, `PRET15` (`engine.js`), TECH / COMPS de 4e ; ≥ 3 techniques et ≥ 4 formes par niveau ; 25 formes nouvelles sur les
+  épreuves 4MA1 / 4MA2 et les écrits de maturité (5x² + 3/x³, (c − kx)ⁿ, k/(ax − b), nombre c de la moyenne, aire x / x/4 / 4/x,
+  œuf, (ax + b) sin x, x = r sin t, deux mesures, (a − x)²/eˣ, x·e^(−bx²), vrai ou faux primitive, xy' − ny, A·X = B, cisaillement,
+  projection, stylos, mise équitable, somme de deux dés, z(az² + bz + c)…) ; formes des lignes 4.* (Mes compétences) revues.
+- **Tests** : `chapPret15` (ref_matu : MA2, MA1, aucune forme de 4e en 3e, MP 4e, France), nouveau `corrige_valeur#jeu=c15`
+  (3'915 questions, 0 écart, contre-épreuve 97,1 %), c14, ch, defis, rouge&n=4, questions qcm et figs_travail_eleve, trouve_erreur,
+  ref_co, revues_eleves, parcours dec27 : verts ; poids vert (4e 1811 → 1832, plafond 1835 nouveau ; 11e 1408 par arrondi,
+  plafond +1 ; autres classes identiques à master) ; `tools/poids.py ordre` vert ; `tools/test_nom.py` vert.
+- Planches : `5min2maths-presentation/controle/{integration,logarithme_exponentielle,algebre_lineaire,probabilites_statistique,nombres_complexes}_4c/` (25 captures).
+- **À DÉCIDER** : (1) formes de niveau 2 reprises au niveau 1 pour avoir 3 techniques (valeur moyenne, probabilités totales,
+  Moivre…) ; (2) statistique descriptive, suites et séries, géométrie dans l'espace : formes réparties, aucune nouvelle (pas d'étalon d'épreuve).
 
 ## /contenu 03.12 (suite) — Mes compétences compétence par compétence + 3e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_3c_03-12.md`)
 - **Mes compétences** (commentaire de l'auteur : 5 notes en combinatoire après 3 questions) : formes précisées pour toutes les lignes
