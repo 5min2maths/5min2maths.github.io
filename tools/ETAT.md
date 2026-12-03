@@ -196,6 +196,16 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## Fait le 03.12 (session principale, master, à publier ce soir)
+- Commentaires de l'auteur du 02.12 (écrans) : À polir (nombre sur la pastille seulement ; toucher une notion la polit) ; visite guidée
+  avec rubriques en gras ; Mes compétences : une ligne du référentiel avec formes ne compte que les réponses à ses formes.
+- Revue du 03.12 : n° 1 (haute) très petites valeurs comparées relativement, plus de « très proche » en notation scientifique ;
+  n° 2 racine √n sans simplification au collège français. n° 3 (Chloé 2/6 du premier coup = 33 %) : règle du 02.12 (5 réponses sous
+  35 %) gardée. Restent (basse) : dates à la suisse en France (n° 4), indices génériques sci (n° 5), colonBreak (n° 6), test complet long (n° 7).
+- À DÉCIDER (enseignant) : symbole de la difficulté (points bleus actuels) : planche tests/_shots/ouverture/difficulte.png
+  (A points, B mini-pépites, C gemmes bleues, D rubis, E carats). Attention : les pépites sont déjà la récompense (B ambigu).
+- /contenu : préciser les formes des lignes du référentiel qui partagent une notion entière (3.PS.01a–e = combi, etc.).
+
 ## Écran d'ouverture (02.12 soir, master, à publier le 03.12) — À VÉRIFIER SUR LE TÉLÉPHONE DE L'ENSEIGNANT
 - Retour de l'enseignant (app installée) : « le texte est en haut », « pas fluide », « le logo ne vient pas s'inscrire sur le statique de
   départ ». Fait : placement recalculé à chaque changement de taille (innerHeight provisoire au lancement) ; animation qui part du
