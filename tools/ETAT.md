@@ -492,6 +492,17 @@ de niveau 3. 6. absval : niveaux de 1re : OUI.
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
   l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
 
+## Six visualisations de plus (03.12 soir, /app, branche `agent/app`, NON FUSIONNÉ, 45d0bf3 → 1365356) — rapport `archive/app_visu6_03-12.md`
+
+- **agrand** (#v-agrand ; thales, simil, agrand : longueurs × k, aires × k², volumes × k³), **pyrcube** (#v-pyrcube ; volcone :
+  3 pyramides = cube), **pente** (#v-pente ; affine, pente : +1 en x → +a en y, escaliers), **disque** (#v-disque ; 8/16/32 parts
+  → πr × r), **balance** (#v-balance ; eq1, eqverif : même chose des deux côtés, case « d'un seul côté » qui penche) dans le
+  morceau « cos » de visu.js (9e–11e seulement) ; **deriv** (#v-deriv ; nbderive, tangente : sécante → tangente) dans le morceau 14.
+- Tests : visu (calculs lus sur le dessin, 16 leçons + 10 liens à 360 px), poids (9e +6, 10e +7, 11e +7, 3e +1, Tle FR +1 ;
+  « nouveau » 701 > 700 déjà rouge sur master), poids.py ordre, test_nom. Planche `5min2maths-presentation/controle/visu_6/index.html`
+  (à montrer à l'enseignant avant de publier).
+- À décider : poids des visualisations au premier chargement (à la demande ?), airepyr / vol / repere / litelab / tauxvar sans visualisation.
+
 ## Visualisations animées, pilote (30.11 soir ; FUSIONNÉ le 01.12, a9dd7fc ; identités et Pythagore ajoutés le 01.12, e1e7e18)
 
 Principe directeur de l'enseignant (30.11) : « visualiser pour comprendre ». `src/visu.js` (paquet « 14 », 6 Ko gzip) :
