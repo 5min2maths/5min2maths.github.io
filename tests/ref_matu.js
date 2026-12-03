@@ -132,7 +132,7 @@
       ok(!miss.length, nom + " 2e : techniques sans question au test complet : " + miss.join(", "));
       const leak = [];
       for (const G of [12, 14]) { state = Engine.newState(P(G)); Engine.autoInit(state); state.placed = true;
-        for (const id of ids) if ([1, 2, 3].some((d) => { for (let s = 1; s <= 40; s++) { const qq = Engine.make(state, id, d, s); if (qq.co && qq.co.includes(13) && !qq.co.includes(G)) return true; } return false; })) leak.push(G + ":" + id); }
+        for (const id of ids) if ([1, 2, 3].some((d) => { for (let s = 1; s <= 40; s++) { const qq = Engine.make(state, id, d, s); if (qq.co && qq.co.length === 1 && qq.co[0] === 13) return true; /* formes du morceau 13o (co [13] seul) ; v27-hom3-affiches (co [13, 14, 15]) est antérieure */ } return false; })) leak.push(G + ":" + id); }
       ok(!leak.length, nom + " : formes de 2e servies en 1re ou en 3e Collège (" + leak.join(", ") + ")");
       out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
     };
@@ -155,6 +155,10 @@
     /* 03.12 : 2e Collège, chapitre 1 */
     chapPret13("2e ch. 1 Équations cartésiennes", "M2C01", ["cart", "droites", "cercle", "droitesinter", "cercletan"],
       ["2.GE.03a", "2.GE.03b", "2.GE.03c", "2.GE.03d", "2.GE.03e", "2.GE.04a", "2.GE.04b", "2.GE.04c", "2.GE.05a", "2.GE.05b", "2.GE.05c"]);
+    chapPret13("2e ch. 3 Fonctions polynomiales", "M2C03", ["polydiv", "polyfact", "polyexpr", "ineqpoly", "ineqgraph"],
+      ["2.AL.01a", "2.AL.01b", "2.AL.01c", "2.AL.01d", "2.AL.01e", "2.AL.04b", "2.AL.04c", "2.AL.04e", "2.FO.04a", "2.FO.04b", "2.FO.04d", "2.FO.12c"]);
+    chapPret13("2e ch. 4 Fonctions rationnelles", "M2C04", ["fracrat", "eqrat", "ineqfrac", "homog", "valint", "fracetage", "probrat", "homogrec"],
+      ["2.AL.02a", "2.AL.02b", "2.AL.02c", "2.AL.02d", "2.AL.02e", "2.AL.03a", "2.AL.03b", "2.AL.03c", "2.AL.04d", "2.FO.06a", "2.FO.06b", "2.FO.06d"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

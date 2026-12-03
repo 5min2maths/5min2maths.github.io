@@ -96,6 +96,30 @@ const REF_FORMES = {
     "3e.EG.05": { simil: ["cote", "hom-k", "hom-kneg", "homothetie"] },
     "3e.EG.07": { simil: ["hom-k", "hom-image", "hom-OA", "hom-longueur", "hom-centre", "hom-neg", "hom-kneg", "hom-aire", "homothetie", "hom-trouve-centre"] },
   },
+  /* ---------- Collège de Genève, 2e (REF_MATU) — 03.12 (/contenu, 2e « prête pour le test ») : niveaux = difficulté, techniques
+     mélangées à chaque niveau (morceau 13o de src/riche_2c.js) : chaque objectif tire ses formes, à tous les niveaux (REF_LIENS). */
+    "2.GE.03b": { droites: ["cartesienne-reduite", "inter-axes", "deux-points", "point-sur-droite", "vecteur-directeur"] },
+    "2.GE.03c": { droites: ["pente-perp", "perpendiculaire", "parallele", "parametre", "perp-cart"] },
+    "2.GE.03d": { droitesinter: ["deux-points-inter", "inter-reduites", "inter-frac", "parallele-param"] },
+    "2.GE.03e": { droitesinter: ["mediane", "mediatrice", "hauteur", "orthocentre", "circ-centre"] },
+    "2.GE.04a": { cercle: ["equation-c", "centre-rayon", "param-c"] },
+    "2.GE.04b": { cercle: ["centre-rayon", "rayon-dev", "centre-dev", "rayon-tangent"] },
+    "2.GE.04c": { cercletan: ["v27-cer-diam", "v27-cer-P", "diam-r2", "centre-axe", "deux-axes"] },
+    "2.GE.05a": { cercle: ["inter-axe-x", "inter-droite", "inter-dev"] },
+    "2.GE.05b": { cercle: ["position-droite", "point-position"], cercletan: ["v27-cer2-axe", "v27-cer2-deux", "tan-droite-h", "tangent-oblique"] },
+    "2.GE.05c": { cercletan: ["tan-pts-horiz", "tan-equation", "pente-tan", "v27-tan-centre", "v27-tan-h"] },
+    "2.AL.01a": { polydiv: ["div-x2", "quotient-reste", "div-deg2-reste", "division-deg2", "horner-2x"] },
+    "2.AL.01b": { polydiv: ["quotient-xa", "quotient-reste", "horner-2x"] },
+    "2.AL.01c": { polydiv: ["reste-xa", "racine-test", "param-k", "reste-puissance", "reste-deux", "divisible-deg2"] },
+    "2.AL.01d": { polyfact: ["racine-donnee", "racine-evidente", "racine-frac", "factor-complet"] },
+    "2.AL.01e": { polyfact: ["factor-complet", "factor-deg4", "deg4-rationnelles", "racine-frac"] },
+    "2.AL.02b": { fracrat: ["diff-carres", "trinome", "evidence", "oppose", "evidence-diff", "deux-trinomes", "carre-parfait"] },
+    "2.AL.02c": { fracrat: ["produit-simple", "quotient-frac", "produit", "division"] },
+    "2.AL.02d": { fracrat: ["somme-meme-den", "somme-deux", "difference"] },
+    "2.AL.03a": { eqrat: ["proportion-simple", "v27-rat-x", "v27-rat-lin", "v27-rat2-x", "produit-croix", "v27-rat3-lin", "x-egal-k-sur-x"] },
+    "2.AL.03b": { eqrat: ["meme-den", "v27-rat2-somme", "denominateur-commun", "etrangere", "deg2-simple", "v27-rat3-xx"] },
+    "2.FO.06a": { homog: ["zero-homog", "axes", "inter-droite"] },
+    "2.FO.06b": { homog: ["av", "ah", "centre", "ah-param", "param-asymptotes"] },
   /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
      30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
   CO: {},
@@ -108,5 +132,10 @@ const REF_FORMES = {
     R.f = R.f || {};
     for (const code in REF_FORMES[k]) R.f[code] = Object.assign({}, R.f[code] || {}, REF_FORMES[k][code]);
   }
+  /* 03.12 (/contenu, 2e Collège) : rattachements à TOUS les niveaux (« polydiv@2 » → « polydiv ») pour les objectifs de 2e filtrés
+     par forme ci-dessus : les niveaux de 2e règlent la difficulté, la technique se retrouve à plusieurs niveaux. */
+  const LIENS = { MATU: { "2.GE.03b": ["droites"], "2.GE.03c": ["droites"], "2.GE.04b": ["cercle"], "2.GE.05a": ["cercle"], "2.GE.05b": ["cercle", "cercletan"], "2.AL.01b": ["polydiv"], "2.AL.01c": ["polydiv"],
+    "2.AL.01d": ["polyfact"], "2.AL.01e": ["polyfact"], "2.AL.02b": ["fracrat"], "2.AL.02c": ["fracrat"], "2.AL.02d": ["fracrat"], "2.AL.03a": ["eqrat"], "2.AL.03b": ["eqrat"], "2.FO.06b": ["homog"] } };
+  for (const k in LIENS) { const R = D[k]; if (!R || !R.q) continue; for (const code in LIENS[k]) R.q[code] = LIENS[k][code]; }
   /* 30.11 : les rattachements propres au CO (polygones réguliers, preuve en algèbre) sont dans tools/ref_co.py. */
 })();
