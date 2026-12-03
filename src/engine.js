@@ -1303,7 +1303,7 @@ const Engine = {
   weak4(state) { return !!(state && state.profile && state.elo) && (this.struggling(state) || this.belowClass(state)); },
   shortProb(state, id) {
     const c = (this._short = this._short || {}), k = [state.profile.system, state.profile.grade, state.profile.track, state.profile.niv, id].join("|");
-    if (!(k in c)) { c[k] = false; for (let s = 1; s <= 24 && !c[k]; s++) { try { const q = this.build(id, 4, s); if (q && q.d === 4 && Array.isArray(q.parts) && q.parts.length >= 2 && q.parts.length <= 3 && !horsCO(state, id, q)) c[k] = true; } catch (e) { break; } } }
+    if (!(k in c)) { c[k] = false; for (let s = 1; s <= 24 && !c[k]; s++) { try { const q = this.build(id, 4, s, state && state.profile); if (q && q.d === 4 && Array.isArray(q.parts) && q.parts.length >= 2 && q.parts.length <= 3 && !horsCO(state, id, q)) c[k] = true; } catch (e) { break; } } }
     return c[k];
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
@@ -1799,12 +1799,13 @@ const Engine = {
   /* durée estimée (min) : lecture + 2 min par partie ; un grand problème ≈ 10–15 min */
   probMinutes(q) { return Math.round(1.5 + this.probProse(q).length / 250 + 2 * ((q && q.parts) || []).length); },
   /* problèmes distincts (un code par forme : contexte, sinon début de l'énoncé) d'une notion, par sorte, pour ce profil ; mis en cache */
+  /* 03.12 : grands problèmes et problèmes de la semaine tirés avec le profil de l'élève (défis réservés à sa classe, PROBX) */
   probCodes(state, id, kind) {
     const p = state.profile, c = (this._pc = this._pc || {}), k = [p.system, p.grade, p.track, p.niv, id].join("|");
     if (!(k in c)) {
       const out = { grand: [], riche: [], court: [] }, seen = new Set();
       for (let s = 1; s <= this.GRAND.seeds; s++) {
-        let q; try { q = this.build(id, 4, s); } catch (e) { break; }
+        let q; try { q = this.build(id, 4, s, state && state.profile); } catch (e) { break; }
         const kd = this.probKind(state, id, q); if (!kd) continue;
         const f = q.ctx || qForm(q).slice(0, 60); if (seen.has(kd + f)) continue; seen.add(kd + f);
         out[kd].push(q.code);
@@ -1874,8 +1875,8 @@ const Engine = {
     const n = +week.split("-")[1], id = best[n % best.length];
     const pool = poolOf(id, kind), fresh = freshOf(id, kind), L = fresh.length ? fresh : pool;
     let code = L[n % L.length];
-    if (used.has(code)) { const q0 = this.fromCode(code), f0 = q0 && (q0.ctx || qForm(q0).slice(0, 60)), kd0 = q0 && this.probKind(state, id, q0);
-      for (let s = this.GRAND.seeds + 1 + n; s <= this.GRAND.seeds + 400; s += 7) { let q; try { q = this.build(id, 4, s); } catch (e) { break; }
+    if (used.has(code)) { const q0 = this.fromCode(code, state && state.profile), f0 = q0 && (q0.ctx || qForm(q0).slice(0, 60)), kd0 = q0 && this.probKind(state, id, q0);
+      for (let s = this.GRAND.seeds + 1 + n; s <= this.GRAND.seeds + 400; s += 7) { let q; try { q = this.build(id, 4, s, state && state.profile); } catch (e) { break; }
         if (q && !used.has(q.code) && this.probKind(state, id, q) === kd0 && (q.ctx || qForm(q).slice(0, 60)) === f0) { code = q.code; break; } } }
     state.weeklyPick = { week, id, v: 5, now: nowSig, code, g: kind };
     const e = H.find((x) => x.w === week); if (e) Object.assign(e, { id, c: code, g: kind }); else H.push({ w: week, id, c: code, g: kind, done: false });
@@ -1887,7 +1888,7 @@ const Engine = {
   weeklyQuestion(state) {
     const id = this.weeklyProblem(state); if (!id) return null;
     const c = state.weeklyPick && state.weeklyPick.code;
-    let q = c ? this.fromCode(c) : null;
+    let q = c ? this.fromCode(c, state && state.profile) : null;
     if (!q) { q = this.make(state, id, 4, undefined, false); return q && q.d === 4 ? this.weeklyAid(state, q) : q; } /* choix v4 d'avant le 28.11 */
     return this.weeklyAid(state, this.finalize(state, id, q));
   },
@@ -1927,7 +1928,7 @@ const Engine = {
     const H = this.weeklySync(state), week = this.weekId(), cur = state.weeklyPick && state.weeklyPick.week === week ? state.weeklyPick.code : null;
     const log = state.digLog || {}, lim = addDays(day(), -14), recentDug = (c) => !!(log[c] && log[c] >= lim);
     const lab = (id) => { const x = NOTIONS.find((k) => k.id === id); return x ? x.label : id; };
-    const item = (code, kind, extra) => { let q = null; try { q = this.fromCode(code); } catch (e) { q = null; } if (!q || !this.probKind(state, q.id, q)) return null;
+    const item = (code, kind, extra) => { let q = null; try { q = this.fromCode(code, state && state.profile); } catch (e) { q = null; } if (!q || !this.probKind(state, q.id, q)) return null;
       return { code, id: q.id, kind, label: lab(q.id), parts: q.parts.length, minutes: this.probMinutes(q), ...(extra || {}) }; };
     const out = [], seen = new Set(cur ? [cur] : []), push = (x) => { if (x && !seen.has(x.code) && !recentDug(x.code)) { seen.add(x.code); out.push(x); } };
     const past = H.filter((e) => e.w !== week && e.c).reverse(), histC = new Set(H.map((e) => e.c));
@@ -1944,7 +1945,7 @@ const Engine = {
     return out.slice(0, n);
   },
   digQuestion(state, code) {
-    let q = null; try { q = this.fromCode(code); } catch (e) { q = null; }
+    let q = null; try { q = this.fromCode(code, state && state.profile); } catch (e) { q = null; }
     if (!q || q.d !== 4 || !q.parts) return null;
     return { ...this.weeklyAid(state, this.finalize(state, q.id, q)), dig: true };
   },
