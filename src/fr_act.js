@@ -823,7 +823,7 @@
   /* ---------- registres : niveaux de 6e (VARX), TECH et COMPS de 6e (accesseurs) ---------- */
   globalThis.NOFR6 = (id, lv) => (L6[id] && L6[id][lv] ? L6[id][lv]() : null);
   globalThis.PRETFR6 = (globalThis.PRETFR6 || []).concat(Object.keys(L6).filter((id) => GEN[id]));
-  for (const id of Object.keys(L6)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { const f = () => NOFR6(id, lv); f.fr = [6]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+  for (const id of Object.keys(L6)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { const f = () => NOFR6(id, lv); f.fr = [6]; f.co = []; /* f.co vide : les réserves (pool) des autres classes, qui écartent toute fonction marquée f.co, ne la tirent jamais */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
   const getter = (O, id, v6) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof6() ? v6 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T6)) { if (typeof TECH !== "undefined") getter(TECH, id, T6[id]); if (typeof COMPS !== "undefined" && C6[id]) getter(COMPS, id, C6[id]); }

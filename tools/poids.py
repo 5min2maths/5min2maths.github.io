@@ -143,7 +143,7 @@ function empreinte(profil, pas) {
          une fonction marquée f.co ne sert qu'aux classes du CO listées) ; une variante réservée à la 10e posée dans le paquet
          « 10s » est inerte en 9e et en 11e, sa présence dans les sources n'y change rien. */
       /* 03.12 soir (/contenu, 6e française) : même règle pour f.fr (classes françaises, morceau « fr6 » de fr_act.js). */
-      else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && (f.co || f.fr)) || (f.co ? profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade) : profil.system === "FR" && f.fr.includes(profil.grade));
+      else if (n === "VAR" || n === "VARX") { const own = (f) => !(f && (f.co || f.fr)) || (!!f.co && profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade)) || (!!f.fr && profil.system === "FR" && f.fr.includes(profil.grade));
         const use = (k) => Object.fromEntries(Object.entries(v[k] || {}).map(([lv, a]) => [lv, Array.isArray(a) ? a.filter(own) : a]).filter(([, a]) => !Array.isArray(a) || a.length)); /* niveaux vides retirés */
         out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Object.keys(use(k)).length).sort().map((k) => k + "=" + J(use(k))).join("\n")); }
       /* 01.12 soir (/contenu, défis de 9e dans le paquet 9s) : PROBX, même règle : un défi dont la fonction porte f.co ne sert

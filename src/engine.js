@@ -1103,7 +1103,7 @@ const Engine = {
          tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
          autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
       /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
-      if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && (f.co ? P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade) : P0.system === "FR" && f.fr.includes(P0.grade))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
+      if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
       const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
       q = vk ? vs[vk - 1]() : GEN[id](level);
       q.q = tidy(q.q); q.sol = tidy(q.sol);
