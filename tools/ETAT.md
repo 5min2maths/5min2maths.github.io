@@ -244,8 +244,9 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Collège : formes propres à la classe, niveaux = difficulté, Jour J, séparation FR / romand testée). Ouverture publique CLASSE PAR
   CLASSE quand elle est prête (aujourd'hui : France cachée, aperçu …/#france). Suisse prioritaire pour les démarches d'ouverture.
 - RÉFÉRENTIEL FRANÇAIS (enseignant, 03.12 : « Nombres et opérations etc. est romand ») : en France, uniquement le référentiel et
-  les domaines des programmes français (REF_FR, tools/ref_fr.py). À METTRE À JOUR d'abord : 4e et 3e suivent encore les attendus 2019 →
-  programme cycle 4 2026 (c4_2026_programme_annexe2.pdf, BO n° 10 du 05.03.2026), comme la 5e ; lycée 2026 déjà en place.
+  les domaines des programmes français (REF_FR, tools/ref_fr.py), DÉJÀ JUSTE pour 2026-2027 : 6e cycle 3 2025, 5e cycle 4 2026,
+  4e et 3e attendus 2019 (encore en vigueur cette année : le programme 2026 entre en 5e en 2026, en 4e en 2027, en 3e en 2028),
+  lycée 2026. À la rentrée 2027 : basculer la 4e (clé « 4e-2019 » → programme 2026) ; 2028 : la 3e.
   Contrôle permanent : tests/separation.js (domaines du PER jamais en profil FR).
 
 ## PUBLIÉ le 03.12 à 10 h (bb958cc), suite complète 117 pages verte du premier coup
