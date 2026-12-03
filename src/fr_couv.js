@@ -45,6 +45,8 @@ const HORS_FR = {
   cart: [["angle-droit", 11]],
   /* 26.11 soir (agent defisch3) : notes sur 6 (barème suisse) écartées en France ; la France a la forme « notes20 » (q.fr) */
   stats: [["notes6", 99]],
+  /* 03.12 soir (/contenu) : lieux suisses dans l'énoncé (« trajet Genève–Berne » de utemps, cycliste partie de Genève) : écartés en France */
+  utemps: [[/Genève|Lausanne|\bBerne\b/, 99]], probeq: [[/Genève|Lausanne|\bBerne\b/, 99]],
   /* 26.11 (revue p6, n° 6) : défi pct à pourcentages successifs (coefficient multiplicateur, 3e.NC) : pas avant la 3e */
   pct: [["succ-*", 9]],
   /* 1re 2026 : « le calcul effectif de la forme canonique dans le cas général n'est pas un attendu » (complétion du carré, a = 1) */
