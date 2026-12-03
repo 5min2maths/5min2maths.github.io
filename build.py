@@ -144,7 +144,7 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "13o", "14o", "15o", "cos", "10p", "13n", "13c", "mp34", "frx"]  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 03.12 (/contenu) : « 15o » = 4e Collège seule (morceau de riche_col34.js)  # 03.12 (/contenu) : « 13o » = 2e Collège seule (morceau de riche_2c.js) ; « 14o » = 3e Collège seule (morceau de riche_col34.js)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
+SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "13o", "14o", "15o", "cos", "10p", "13n", "13c", "mp34", "frx", "fr6"]  # 03.12 soir (/contenu) : « fr6 » = 6e française seule (morceau de fr_act.js)  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 03.12 (/contenu) : « 15o » = 4e Collège seule (morceau de riche_col34.js)  # 03.12 (/contenu) : « 13o » = 2e Collège seule (morceau de riche_2c.js) ; « 14o » = 3e Collège seule (morceau de riche_col34.js)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
@@ -157,7 +157,7 @@ CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des c
 # 02.12 (DECOUPE_0212) : paquets découpés, ajoutés aux classes qui s'en servent.
 for _c in CLASSES:
     CLASSES[_c] = CLASSES[_c] + (["10p"] if _c != "9" else []) + (["13n"] if _c in ("13", "14", "15", "13mp", "14mp", "15mp", "FRc", "FRl") else []) \
-        + (["13c"] if _c in ("13", "14", "15", "14mp", "15mp", "FRc", "FRl") else []) + (["mp34"] if _c in ("14mp", "15mp", "FRc", "FRl") else []) + (["frx"] if _c in ("FRc", "FRl") else [])
+        + (["13c"] if _c in ("13", "14", "15", "14mp", "15mp", "FRc", "FRl") else []) + (["mp34"] if _c in ("14mp", "15mp", "FRc", "FRl") else []) + (["frx"] if _c in ("FRc", "FRl") else []) + (["fr6"] if _c == "FRc" else [])
 TOUS = list(CLASSES)
 assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
 # 29.11 (/entretien poids) : un fichier source peut être découpé en MORCEAUX consécutifs par des lignes

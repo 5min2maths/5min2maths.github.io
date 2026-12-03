@@ -92,8 +92,13 @@ function jjRows(id) {
    lieu des techniques ou savoir-faire de chaque notion. Ligne = { cid: "ref:<code>", id (1re notion de l'évaluation qui
    la travaille), label, pairs: [[notion, niveau]…] (Referentiel.plan, restreint aux notions de l'évaluation), forms }.
    Une notion qui ne sert aucune compétence garde ses lignes (jjRows). null hors CO. */
+/* 03.12 soir (/contenu, 6e française « prête pour le test ») : même chose en 6e française, une ligne par ATTENDU de fin de 6e
+   (REF_FR, src/ref_fr.js) touché par les notions de l'évaluation ; les autres classes françaises gardent leurs lignes. */
+const JJ_REF_FR = [6];
 function jjRefRows(ids) {
-  if (typeof Referentiel === "undefined" || !state || !state.profile || Referentiel.of(state.profile) !== "CO") return null;
+  if (typeof Referentiel === "undefined" || !state || !state.profile) return null;
+  const sy = Referentiel.of(state.profile);
+  if (sy !== "CO" && !(sy === "FR" && JJ_REF_FR.includes(state.profile.grade))) return null;
   const p = state.profile, seen = new Set(), out = [];
   for (const y of Referentiel.years(p).slice().reverse()) for (const r of Referentiel.list(p, y)) {
     if (seen.has(r.code)) continue; seen.add(r.code);

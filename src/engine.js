@@ -1024,7 +1024,9 @@ const Engine = {
     /* 25.11 (couverture France, tools/france_couverture.md) : même règle pour un profil français (le niveau 1 = automatismes
        de l'année) : UPFR (src/fr_couv.js) = { classe FR : { notion : niveau minimal } } pour les notions reprises d'une année
        inférieure, calibré sur le DNB (partie 1) et l'épreuve anticipée de 1re. Sans effet pour un profil suisse. */
-    if (level < 3 && state && state.profile && state.profile.system === "FR" && typeof UPFR !== "undefined" && UPFR[state.profile.grade] && UPFR[state.profile.grade][id]) level = Math.max(level, UPFR[state.profile.grade][id]);
+    /* 03.12 soir (/contenu) : notions « prêtes » de 6e française (PRETFR6, morceau « fr6 » de src/fr_act.js) : niveaux propres, sans UPFR. */
+    const PF6 = state && state.profile && state.profile.system === "FR" && state.profile.grade === 6 && typeof PRETFR6 !== "undefined" && PRETFR6.includes(id);
+    if (level < 3 && !PF6 && state && state.profile && state.profile.system === "FR" && typeof UPFR !== "undefined" && UPFR[state.profile.grade] && UPFR[state.profile.grade][id]) level = Math.max(level, UPFR[state.profile.grade][id]);
     /* 25.11 (audit France) : profil français, énoncé propre à la Suisse (horsCO) : graine suivante (le code suit la question). */
     if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed, state.profile); for (let k = 1; k <= 100 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977, state.profile); /* 26.11 p3 : 40 graines (formes hors programme FR filtrées par le texte) ; 29.11 : 100 (factor 11e : 7 formes par niveau, une seule au programme de 5e FR) */
       /* 26.11 (revue p5, n° 1 : carnet de 4e FR « Factorise x² − 64 ») : aucune forme du niveau au programme de la classe → niveau inférieur */
@@ -1100,7 +1102,8 @@ const Engine = {
       /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
          tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
          autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
-      if (vs.some((f) => f.co)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)), mine = vs.filter((f) => f.co && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !f.co || own(f)); }
+      /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
+      if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && (f.co ? P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade) : P0.system === "FR" && f.fr.includes(P0.grade))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
       const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
       q = vk ? vs[vk - 1]() : GEN[id](level);
       q.q = tidy(q.q); q.sol = tidy(q.sol);
