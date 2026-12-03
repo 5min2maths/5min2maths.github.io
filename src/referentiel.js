@@ -135,7 +135,13 @@ const Referentiel = (() => {
     /* Note 1–6 d'une compétence officielle : les 8 dernières réponses aux questions rattachées (toutes notions
        et niveaux confondus ; ordre approché par le jour de la dernière réponse de chaque savoir-faire). */
     note(st, r) {
-      const recs = cids(r).map((c) => (st.comps || {})[c]).filter((x) => x && x.r && x.r.length);
+      /* 03.12 (commentaire de l'auteur, page-mes-competences : « 5 notes en analyse combinatoire après 3 questions ; tester compétence
+         par compétence ») : une ligne qui précise ses formes (r.forms) ne compte que les réponses à ces formes (journal rec.e,
+         forme = formKey(ctx)) ; sinon, comme avant, toutes les réponses des savoir-faire rattachés. */
+      const fk = (c) => (typeof formKey === "function" ? formKey({ ctx: c }) : c);
+      const recs = cids(r).map((c) => { const x = (st.comps || {})[c], F = r.forms && r.forms[c.split(":")[0]];
+        if (!x || !F || !Array.isArray(x.e)) return x; const K = new Set(F.map(fk)), e = x.e.filter((y) => Array.isArray(y) && (!y[3] || K.has(y[3]))); /* forme inconnue ("") : comptée */
+        const old = x.r.slice(0, Math.max(0, x.r.length - x.e.length)); /* réponses d'avant le journal (29.11) : gardées */ return { ...x, r: old.concat(e.map((y) => y[2])), n: old.length + e.length, e, hi: !!x.hi && !e.length ? x.hi : e.some((y) => y[1] >= 2) || (!!x.hi && old.length > 0) }; }).filter((x) => x && x.r && x.r.length);
       if (!recs.length) return null;
       recs.sort((a, b) => String(a.last || "").localeCompare(String(b.last || "")));
       /* 29.11 : journaux des savoir-faire réunis (règle de la note 6, compSix), dans l'ordre des jours */

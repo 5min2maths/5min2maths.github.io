@@ -520,6 +520,14 @@ fresh({ system: "CH", grade: 10, track: "college" }); { let k0 = 0; setAll(state
     if (p.length && !String(p[0]).startsWith("PROB:")) { n++; if (Engine.lessonDue(state, String(p[0]).split("|")[0])) neuf++; } }
   ok(n > 0 && neuf === 0, "01.12 : Défi sur une notion nouvelle (" + neuf + "/" + n + ")"); log.push("défi sur notion vue " + (n - neuf) + "/" + n); }
 
+/* 03.12 (auteur, page-mes-competences) : une ligne du référentiel qui précise ses formes ne compte que les réponses à ces formes */
+{ const r = Referentiel.find({ system: "CH", grade: 12, track: "college" }, "1.AL.02b");
+  if (r && r.forms && r.forms.idrem) { const cid = compOf("idrem", 2), d0 = day(), mk = (c) => [d0, 2, 1, formKey({ ctx: c })];
+    const st1 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk("autre"), mk("autre"), mk("autre")] } } };
+    ok(Referentiel.note(st1, r) === null, "03.12 : 3 réponses à une autre forme notent la ligne 1.AL.02b");
+    const st2 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk(r.forms.idrem[0]), mk(r.forms.idrem[0]), mk(r.forms.idrem[0])] } } };
+    ok(Referentiel.note(st2, r) !== null, "03.12 : 3 réponses à la forme de la ligne ne la notent pas"); log.push("notes par forme ok"); }
+  else ok(false, "03.12 : ligne 1.AL.02b sans formes"); }
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");
 
