@@ -539,13 +539,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Note nécessaire au 3e test", value: x },
         reveal: "Pour une moyenne de " + N(t).replace("{,}", ",") + " sur 3 tests, il faut " + M("3 \\cdot " + N(t) + " = " + N(3 * t)) + " points en tout. Tu en as " + M(N(n1) + " + " + N(n2) + " = " + N(n1 + n2)) + ". Il manque " + M(N(3 * t) + " - " + N(n1 + n2) + " = " + N(x)) + "." };
     } });
-  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre × hauteur) puis la proportionnalité (litres par m²).",
+  /* 03.12 (commentaire cur-peinture-9zt : « mettre le plafond pour coller plus au réel ») : murs ET plafond ; choix du pari
+     autour de la bonne réponse (le nombre de pots dépasse 5 avec le plafond). */
+  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre × hauteur) et du plafond (longueur × largeur), puis la proportionnalité (litres par m²).",
     make() {
-      const [L, l] = pk([[4, 3], [5, 4], [3, 3], [4.5, 3.5]]), h = 2.5, S = 2 * (L + l) * h, lit = (2 * S) / 10, pots = Math.ceil(lit / 2.5);
-      return { titre: "Repeindre ta chambre", q: "Ta chambre mesure " + M(N(L) + "\\ \\text{m} \\times " + N(l) + "\\ \\text{m}") + ", avec " + M("2{,}5\\ \\text{m}") + " de hauteur. Tu repeins les quatre murs (on oublie la fenêtre et la porte), en deux couches. Un litre de peinture couvre " + M("10\\ \\text{m}^2") + " ; la peinture se vend en pots de " + M("2{,}5\\ \\text{L}") + ".",
-        bet: { q: "Combien de pots faut-il acheter ?", choices: ["2", "3", "4", "5"], good: pots - 2 },
-        calc: { label: "Aire des quatre murs (en m²)", value: S },
-        reveal: "Les quatre murs, déroulés, forment un rectangle : périmètre × hauteur = " + M(N(2 * (L + l)) + " \\cdot 2{,}5 = " + N(S)) + " m². Deux couches : " + M(N(2 * S)) + " m², donc " + M(N(lit)) + " litres, soit " + M(N(lit) + " \\div 2{,}5 = " + N(lit / 2.5)) + " → " + pots + " pots (on arrondit vers le haut)." };
+      const [L, l] = pk([[4, 3], [3.5, 3], [3, 3], [4.5, 3.5]]), h = 2.5, Sm = 2 * (L + l) * h, Sp = L * l, S = Sm + Sp, lit = (2 * S) / 10, pots = Math.ceil(lit / 2.5 - 1e-9), o = pk([1, 2]);
+      return { titre: "Repeindre ta chambre", q: "Ta chambre mesure " + M(N(L) + "\\ \\text{m} \\times " + N(l) + "\\ \\text{m}") + ", avec " + M("2{,}5\\ \\text{m}") + " de hauteur. Tu repeins les quatre murs et le plafond (on oublie la fenêtre et la porte), en deux couches. Un litre de peinture couvre " + M("10\\ \\text{m}^2") + " ; la peinture se vend en pots de " + M("2{,}5\\ \\text{L}") + ".",
+        bet: { q: "Combien de pots faut-il acheter ?", choices: [0, 1, 2, 3].map((i) => String(pots - o + i)), good: o },
+        calc: { label: "Aire à peindre, murs et plafond (en m²)", value: S },
+        reveal: "Les quatre murs, déroulés, forment un rectangle : périmètre × hauteur = " + M(N(2 * (L + l)) + " \\cdot 2{,}5 = " + N(Sm)) + " m². Le plafond : " + M(N(L) + " \\cdot " + N(l) + " = " + N(Sp)) + " m², en tout " + M(N(S)) + " m². Deux couches : " + M(N(2 * S)) + " m², donc " + M(N(lit)) + " litres, soit " + M(N(lit) + " \\div 2{,}5 = " + N(lit / 2.5)) + " → " + pots + " pots (on arrondit vers le haut)." };
     } });
 
   // ===================== 3e série (26.11, « d'autres entrées ») =====================

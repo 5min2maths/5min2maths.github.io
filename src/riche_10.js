@@ -1402,7 +1402,7 @@
   const shf = (a) => a.map((v) => [R.rand(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   /* choix numérotés (comme perco.js) : opts = [[proposition, explication si choisie à tort]…], la bonne en premier */
   const QC = (q, opts, sol, ctx) => { const ord = shf(opts.map((_, i) => i)), k = ord.indexOf(0) + 1;
-    const x = tQN(q + ord.map((i, j) => "<br><b>" + (j + 1) + "</b> — " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+    const x = tQN(q + ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
       { ctx, guide: [tGR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + ".")], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
     x.choix = opts.length; x.shownOk = true; x.co = [10]; return x; };
   /* monôme : c et puissances { x: 2, y: 1 } → TeX (−6x^{2}y) et correcteur (-6*x^2*y) */

@@ -546,7 +546,7 @@ try {
     if (q5.ctx === "paren-rel") { const m = /(\d+)\(x - (\d+)\) pour x = (-\d+)/.exec(t5); if (!m || q5.spec.value !== +m[1] * (+m[3] - +m[2])) bad.push(q5.code); }
     const q6 = Engine.build("litconv", 3, s);
     if (q6.ctx === "equiv-deuxsimples") { const t = String(q6.q), m = /(\d+)\(([a-z]) ([+-]) (\d+)\) - (\d+)\(\2 ([+-]) (\d+)\)/.exec(t.replace(/\\\(|\\\)/g, ""));
-      const opts = [...t.matchAll(/<b>(\d)<\/b> — \\\((-?\d*)([a-z]) ([+-]) (\d+)\\\)/g)].map((o) => [+o[1], (o[2] === "" ? 1 : o[2] === "-" ? -1 : +o[2]), (o[4] === "-" ? -1 : 1) * +o[5]]);
+      const opts = [...t.matchAll(/<b>(\d)\)<\/b>&nbsp; \\\((-?\d*)([a-z]) ([+-]) (\d+)\\\)/g)].map((o) => [+o[1], (o[2] === "" ? 1 : o[2] === "-" ? -1 : +o[2]), (o[4] === "-" ? -1 : 1) * +o[5]]);
       if (!m || opts.length !== 4) bad.push(q6.code + "?"); else { const a = +m[1], b = (m[3] === "-" ? -1 : 1) * +m[4], c = +m[5], d = (m[6] === "-" ? -1 : 1) * +m[7], g = opts.filter((o) => o[1] === a - c && o[2] === a * b - c * d);
         if (g.length !== 1 || g[0][0] !== q6.spec.value) bad.push(q6.code); } }
   }

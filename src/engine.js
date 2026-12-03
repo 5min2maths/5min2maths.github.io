@@ -332,6 +332,7 @@ const CALC_NON = [
   "ulong", "uaire", "uvol", "utemps", "ucomp",
   "trigcercle", "trigassoc", "trigrel",
   "valnum", "eq1", "eqfrac", "probeq", "eqverif", "eqspec", "structexpr", "fimg", "progcalc", "log", "logbase", "expo",
+  "syslin", /* 03.12 (commentaire syslin-1-vy8 : « ne pas accepter de calcul ici ») : déterminant et solutions = la compétence */
 ];
 const CALC_OUI = [
   "diagr", "pct", "denombr", "stats", "statfreq", "quartiles", "statdesc", "combi", "probaxiomes", "probarbre", "condbayes",
