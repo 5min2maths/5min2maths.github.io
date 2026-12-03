@@ -262,6 +262,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
+## IDÉE retenue (03.12) : clip vidéo de présentation de l'app — APRÈS LE GEL DU 20.12
+- 45–60 s, vertical 9:16 (+ 16:9 pour collègues / direction, GIF court) : ouverture, séance du jour, leçon active + visualisation,
+  Jour J, Mon butin ; tournage automatique (Chromium sans écran, élève fictif, réponses scriptées), montage ffmpeg, titres incrustés,
+  musique libre, sous-titres (voix de l'enseignant en option). Données fictives seulement, contenu validé. ≈ ½ journée d'agent (/app).
+
 ## DÉCIDÉ le 03.12 soir : FRANCE
 - Travail France dès le 04.12 : collège 6e–3e d'abord, puis lycée 2nde–Tle, au standard « prêt pour le test » (même méthode que le
   Collège : formes propres à la classe, niveaux = difficulté, Jour J, séparation FR / romand testée). Ouverture publique CLASSE PAR
