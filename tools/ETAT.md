@@ -271,6 +271,12 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   parents + vue de classe locale (aucun serveur) ; (3, pas cette année) tableau de bord avec serveur (direction, base légale, comptes).
 - Après l'ouverture : défi entre amis, lecture à voix haute ; rappel quotidien seulement si faisable proprement (iPhone) ;
   fiche de synthèse imprimable du Jour J.
+- **Fun (retenus par l'enseignant le 03.12, « top »)**, juste après l'ouverture : (1) collection de minéraux rares (vitrine dans
+  Mon butin, une pierre = un vrai accomplissement : notion maîtrisée, trésor caché…) ; (2) la mine qui se creuse (coupe dessinée,
+  une galerie par séance / chapitre maîtrisé, décor révélé) ; (3) surprises dosées (pépite rare au bilan, 1 fois par semaine au
+  plus) ; (4) outils du mineur cosmétiques (pioche, lampe, wagonnet). Garde-fous : pas de perte culpabilisante, pas de classement
+  entre élèves, pas de notifications insistantes, rien qui pousse à dépasser 5 minutes. En réserve : événement de la semaine,
+  série éclair facultative.
 
 ## IDÉE retenue (03.12) : clip vidéo de présentation de l'app — APRÈS LE GEL DU 20.12
 - 45–60 s, vertical 9:16 (+ 16:9 pour collègues / direction, GIF court) : ouverture, séance du jour, leçon active + visualisation,
