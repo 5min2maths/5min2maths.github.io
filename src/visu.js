@@ -328,7 +328,7 @@ const VISU = (() => {
   Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente" });
 })();
 
-// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite, aire du disque
+// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite, aire du disque, équation = balance
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
@@ -513,7 +513,66 @@ const VISU = (() => {
     draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
     box.__visu = ctl; return ctl;
   };
-  Object.assign(VISU, { agrand, pyrcube, pente, disque });
-  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente", disque: "disque" });
-  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle" });
+
+  // ---------- 10. Équation = balance : 3x + 2 = x + 10, on fait la même chose des deux côtés jusqu'à x = 4 ----------
+  // Étapes : − x, − 2, ÷ 2 (x = 4, jamais la solution d'un défi). Option « d'un seul côté » : la balance penche.
+  const balance = (box) => {
+    const XV = 4, ETAPES = [ // état après l'étape : [boîtes x, unités] à gauche et à droite
+      { g: [3, 2], d: [1, 10], eq: "3x + 2 = x + 10", op: "" },
+      { g: [2, 2], d: [0, 10], eq: "2x + 2 = 10", op: "− x des deux côtés" },
+      { g: [2, 0], d: [0, 8], eq: "2x = 8", op: "− 2 des deux côtés" },
+      { g: [1, 0], d: [0, 4], eq: "x = 4", op: "÷ 2 des deux côtés : on garde la moitié de chaque plateau" }];
+    const st = { p: calme() ? 300 : 0, seul: false };
+    box.innerHTML = `<p class="vz-sens">Une équation est une balance en équilibre : ce qu'on fait d'un côté, on le fait de l'autre.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="balance à deux plateaux : boîtes x et poids de 1"></svg>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.p })}
+      <label class="vz-chk small"><input type="checkbox" class="vz-seul"> Et si on ne le fait qu'à gauche ?</label><div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    // contenu d'un plateau à l'instant p : chaque objet a une opacité (il disparaît pendant son étape)
+    const plateau = (cote, p) => {
+      const k = Math.min(3, Math.floor(p / 100)), t = p >= 300 ? 0 : (p % 100) / 100, A = ETAPES[k], B = ETAPES[Math.min(3, k + 1)];
+      const garde = st.seul && cote === "d"; // option : rien n'est retiré à droite
+      const [b0, u0] = garde ? ETAPES[0].d : A[cote], [b1, u1] = garde ? ETAPES[0].d : B[cote];
+      const it = []; for (let i = 0; i < b0; i++) it.push({ x: 1, o: i < b1 ? 1 : 1 - t }); for (let i = 0; i < u0; i++) it.push({ x: 0, o: i < u1 ? 1 : 1 - t });
+      return it.filter((q) => q.o > 0.001);
+    };
+    const poids = (it) => it.reduce((s, q) => s + (q.o >= 1 ? (q.x ? XV : 1) : 0), 0);
+    const ctl = { st, kind: "balance", ETAPES, XV, plateau, poids };
+    const draw = () => {
+      const p = st.p, G = plateau("g", p), D = plateau("d", p), wg = poids(G), wd = poids(D);
+      const ang = Math.max(-14, Math.min(14, (wd - wg) * 2.5)); ctl.ang = ang; // > 0 : penche à droite
+      const cx = 160, cy = 58, Lb = 98, ra = (ang * Math.PI) / 180, ex = Lb * Math.cos(ra), ey = Lb * Math.sin(ra);
+      let g = `<polygon points="${P([[cx, cy], [cx - 22, 206], [cx + 22, 206]])}" class="f-soft"/>` + L(cx - ex, cy - ey, cx + ex, cy + ey, "f-line", 4) + `<circle cx="${cx}" cy="${cy}" r="5" class="f-dot"/>`;
+      const pan = (px, py, it) => {
+        const yb = py + 70; let s = L(px, py, px - 52, yb, "f-grid", 1.2) + L(px, py, px + 52, yb, "f-grid", 1.2) + L(px - 56, yb, px + 56, yb, "f-line", 3);
+        // boîtes x (23 px) puis poids de 1 (14 px), rangés de gauche à droite, par rangées
+        let x = px - 52, y = yb - 2, hRow = 0;
+        for (const q of it) {
+          const w = q.x ? 23 : 14; if (x + w > px + 53) { x = px - 52; y -= hRow + 2; hRow = 0; }
+          const dy = q.o < 1 ? -(1 - q.o) * 18 : 0, op = q.o < 1 ? ` opacity="${q.o.toFixed(2)}"` : "";
+          s += q.x ? `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="3" class="vz-ab vz-bx"/>` + T(x + w / 2 - 0.5, y - w / 2 + 4 + dy, "x", "middle", 12, "f-txt vz-lab") + "</g>"
+            : `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="2" class="vz-a vz-un"/>` + T(x + w / 2 - 0.5, y - w / 2 + 3 + dy, "1", "middle", 8, "f-txt") + "</g>";
+          x += w; hRow = Math.max(hRow, w);
+        }
+        return s;
+      };
+      g += pan(cx - ex, cy - ey, G) + pan(cx + ex, cy + ey, D);
+      svg.innerHTML = g;
+      const k = Math.min(3, Math.floor(p / 100)), fin = p >= 300, E = ETAPES[k], N = ETAPES[Math.min(3, k + 1)];
+      out.innerHTML = st.seul
+        ? `<div>on retire seulement à gauche : ${Math.abs(ang) < 1e-9 ? "équilibre" : `<b>la balance penche</b> (gauche ${wg}, droite ${wd} si x = ${XV})`}</div><div class="small vz-fin">Ce n'est plus la même équation : il faut faire la même chose des deux côtés.</div>`
+        : `<div class="vz-eq"><b>${E.eq}</b></div>`
+          + (fin ? `<div>vérification : 3 · 4 + 2 = 14 et 4 + 10 = 14 ✓ <b class="vz-v">la balance est restée en équilibre</b></div>`
+            : `<div class="small muted">${p % 100 ? "on fait : " + N.op + "…" : k ? "étape " + k + " (" + E.op + ") : toujours en équilibre" : "équilibre : les deux plateaux pèsent autant"}</div>`);
+      if (+rg.value !== p) rg.value = p;
+    };
+    const set = (v) => { st.p = Math.max(0, Math.min(300, Math.round(+v))); draw(); };
+    box.querySelector(".vz-seul").onchange = (e) => { st.seul = e.target.checked; draw(); };
+    ctl.set = set; ctl.seul = (b) => { const c = box.querySelector(".vz-seul"); c.checked = b; c.dispatchEvent(new Event("change")); };
+    draw(); anime(box, { min: 0, max: 300, dur: 9, pas: 1 }, () => st.p, set);
+    box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { agrand, pyrcube, pente, disque, balance });
+  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance" });
+  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre" });
 })();
