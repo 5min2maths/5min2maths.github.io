@@ -64,7 +64,10 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   chacune ≥ 3 techniques et ≥ 4 formes par niveau ; hors programme écarté (produit de relatifs, double distributivité,
   ax + b = cx + d, x², moyenne pondérée, deux épreuves, angles inscrits, m/s ↔ km/h) ; Jour J de 5e : 117 attendus
   saisissables, 117 avec une question (`JJ_REF_FR = [6, 7]`). Étalons `tools/niveau_fr5.md` ; contrôle permanent de 5e dans
-  `tests/separation.js` ; planche `5min2maths-presentation/controle/fr5/index.html`.
+  `tests/separation.js` ; planche `5min2maths-presentation/controle/fr5/index.html` (189 captures). Libellés de 5e :
+  symetries « Symétrie axiale et demi-tour », angles « Angles et parallélisme ».
+- **Tests** : separation, france, ref_fr, corrige_valeur#jeu=fr, questions#section=qcm, test_nom, `tools/poids.py ordre` (39) : verts ;
+  poids : vert sauf « nouveau » (voir ligne suivante).
 - **Poids** : 5e FR 1653,8 Ko (plafond fr7 1656, nouveau) ; 6e FR 1621,1 (plafond 1620 → 1623) ; 4e FR et 11e inchangées.
   **Nouvel élève 700,56 Ko > 700** : déjà 700,54 sur master 40be465 (avant ce lot) → /entretien (plafond ou allègement).
 - **À DÉCIDER** : (1) niveau 1 de 5e = niveau 2 de 6e pour les notions reprises ; (2) « simplifiée au maximum » gardé en 5e ;

@@ -41,6 +41,10 @@ rien recopié) : programme du cycle 4 2026 (annexe 2, partie 5e) et « Exemples 
 distributivité, ax + b = cx + d, réduire x² ou xy, moyenne pondérée, cumuls de notes suisses, deux épreuves (deux dés,
 tirages successifs), angles inscrits, 10⁴ comme puissance de 10, vitesse en m/s ↔ km/h (record du 400 m).
 
+Libellés de 5e (labelFR, src/fr_couv.js) : symetries « Symétrie axiale et demi-tour » (au lieu de « Symétries et
+translations dans un repère », translations : 4e) ; angles « Angles et parallélisme » (au lieu de « Angles : parallèles,
+cercle »). eqverif : jamais de nombre négatif à tester dans x².
+
 ### Jour J de 5e
 117 attendus saisissables (rattachés à une notion du catalogue), 117 avec une ligne et une question. 34 non rattachés :
 non saisissables (construire, démontrer, programmer, représenter, recueillir des données…).
@@ -49,7 +53,9 @@ non saisissables (construire, démontrer, programmer, représenter, recueillir d
 - `tests/separation.js` : contrôle permanent de 5e (formes de 5e jamais servies en CH 9e, 11e, 1re, MP 1re, FR 6e, 4e,
   2nde ; en 5e : ≥ 3 techniques, ≥ 4 formes par niveau, aucune forme hors du morceau, aucun calcul de 4e avec un négatif,
   pas d'« irréductible », tout le catalogue courant dans le morceau, Jour J complet).
-- Résultats : voir `tools/ETAT.md` (section du 03.12 soir, 5e française).
+- Résultats (sources du dernier commit, docs/ reconstruit) : separation, france, ref_fr, corrige_valeur#jeu=fr,
+  questions#section=qcm, tools/test_nom.py : verts ; tools/poids.py ordre : vert (39 contrôles, dont fr6 et fr7) ;
+  poids : vert sauf « nouveau » (701 Ko arrondi, déjà sur master, voir Poids).
 - Sondes non commitées : `tests/_frg.html` (sonde par classe, `#g=7`), `tests/_inv5.html` (inventaire des formes),
   `tests/_dbg5.html`, `tests/_geneve.html`, `tests/_cap_fr5.html`, `tests/_fr5codes.html`.
 
@@ -60,7 +66,7 @@ inchangée ; 11e 1408,47 (inchangée : le filtre des lieux suisses est dans le p
 par /entretien (plafond ou allègement du code commun).
 
 ## Planche 360 px
-`~/Projets/5min2maths-presentation/controle/fr5/index.html` (une capture par notion × niveau).
+`~/Projets/5min2maths-presentation/controle/fr5/index.html` : 189 captures, une par notion × niveau (63 × 3).
 
 ## À décider (enseignant)
 1. Notions reprises de la 6e : niveau 1 de 5e = niveau 2 de 6e (acquis de fin de 6e) : d'accord ?
@@ -70,6 +76,8 @@ par /entretien (plafond ou allègement du code commun).
 
 ## Reste à faire
 - Défis de niveau 4 de 5e non revus (existants, programme de 5e à vérifier).
+- Libellés : « Équations du 1er degré » (5e : ax = c et x + b = c) et quelques autres libellés de notions partagées à revoir
+  pour la 5e.
 - Leçons des notions de 5e : textes suisses (« · » pour ×, angles inscrits dans la leçon d'angles, vitesse en m/s) à relire
   pour la 5e (la leçon d'angles parle d'angles au centre et inscrits).
 - 4e et 3e françaises au standard (mêmes méthode ; 4e : programme 2019 cette année).

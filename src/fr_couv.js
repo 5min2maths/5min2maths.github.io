@@ -143,6 +143,9 @@ const UPFR = {
   const N = (id) => NOTIONS.find((x) => x.id === id);
   { const q = N("quartiles"); if (q) q.labelFR = [10, "Étendue, médiane"]; }
   { const q = N("droitesinter"); if (q) q.labelFR = [11, "Intersection de droites"]; }
+  /* 03.12 soir (/contenu, 5e française) : libellés de 5e (translations : 4e ; angles inscrits : hors programme du collège) */
+  { const q = N("symetries"); if (q && !q.labelFR) q.labelFR = [8, "Symétrie axiale et demi-tour"]; }
+  { const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
   /* 26.11 (audit lycée) : vocabulaire français dans les libellés (13 = toutes les classes françaises) : racines, antécédents,
      fonction affine ; « zéro » et « préimage » sont des usages suisses. */
   for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],
