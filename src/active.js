@@ -407,7 +407,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     reveal($("s2"));
     A.play($("play"), (k, msg) => {
       const more = k + 1 < A.defis.length;
-      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`;
+      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb")); /* 03.12 (commentaire lecon-racprop : « même dans le texte en vert les racines ne sont pas complètes ») : formules du message de réussite */
       if (typeof sig !== "undefined" && sig && sig.ev === "lecon") sigAide(sig, "f");
       // 25.11 soir (revue d'un testeur : « ✓ 2,75 convient… » s'affichait sous la figure, hors de vue) : le retour est placé
       // au-dessus de la consigne (#gfb avant #goal), là où l'élève regarde quand l'écran revient sur la consigne.
