@@ -281,7 +281,7 @@ const VISU = (() => {
   Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution" });
 })();
 
-// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès)
+// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
@@ -333,7 +333,49 @@ const VISU = (() => {
     ctl.set = set; draw(); anime(box, { min: 0.5, max: 2.5, dur: 8, pas: 0.1 }, () => st.k, set);
     box.__visu = ctl; return ctl;
   };
-  Object.assign(VISU, { agrand });
-  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand" });
-  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes" });
+
+  // ---------- 6. Pyramide = ⅓ du cube : trois pyramides égales (sommet commun S) remplissent le cube ----------
+  // Cube d'arête 6 (216) ; S = coin avant haut gauche ; chaque pyramide a pour base une face sans S (droite, dessous,
+  // fond) : base 6 × 6 = 36, hauteur 6, mêmes base et hauteur que le cube, donc 216 ÷ 3 = 72 chacune.
+  const pyrcube = (box) => {
+    const a = 6, S = [0, a, 0];
+    // base : face x = a, y = 0, z = a ; i = axe fixe ; dir = sens de l'éclatement
+    const PY = [{ i: 2, cls: "vz-b", dir: [0, 0, 1], nom: "fond" }, { i: 1, c: 0, cls: "vz-ab", dir: [0, -1, 0], nom: "dessous" }, { i: 0, cls: "vz-a", dir: [1, 0, 0], nom: "droite" }];
+    PY[0].c = a; PY[2].c = a;
+    const base = (q) => { const o = [0, 1, 2].filter((j) => j !== q.i), out = []; for (const [u, w] of [[0, 0], [a, 0], [a, a], [0, a]]) { const v = [0, 0, 0]; v[q.i] = q.c; v[o[0]] = u; v[o[1]] = w; out.push(v); } return out; };
+    const st = { p: calme() ? 100 : 0 };
+    box.innerHTML = `<p class="vz-sens">Trois pyramides de même base et même hauteur que le cube le remplissent exactement.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="trois pyramides qui s'assemblent en un cube"></svg>
+      ${ctlHtml({ lab: "Assemblage (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const v = 16, ox = 0, oy = 0, pr = ([x, y, z]) => [ox + (x + 0.5 * z) * v, oy - (y + 0.36 * z) * v];
+    // pyramides en 3D (pour les tests) : sommet et base, décalés de (1 − p) · 0,9 a selon dir
+    const pyr = (p) => PY.map((q) => { const d = (1 - p / 100) * 0.65 * a, sh = (P3) => P3.map((t, j) => t + q.dir[j] * d); return { S: sh(S), B: base(q).map(sh), i: q.i, cls: q.cls }; });
+    const ctl = { st, kind: "pyrcube", a, pyr };
+    const draw = () => {
+      const p = st.p, PP = pyr(p); let g = "";
+      // cadrage : le groupe reste centré pendant l'assemblage (boîte englobante des points projetés)
+      const pts = PP.flatMap((q) => [q.S, ...q.B]).map(pr), xs = pts.map((t) => t[0]), ys = pts.map((t) => t[1]);
+      const dx = 160 - (Math.min(...xs) + Math.max(...xs)) / 2, dy = 131 - (Math.min(...ys) + Math.max(...ys)) / 2, pq = (t) => { const [x, y] = pr(t); return [x + dx, y + dy]; };
+      if (p >= 100) g += [[[0, 0, 0], [a, 0, 0], [a, a, 0], [0, a, 0]], [[0, a, 0], [a, a, 0], [a, a, a], [0, a, a]], [[a, 0, 0], [a, 0, a], [a, a, a], [a, a, 0]]].map((f) => `<polygon points="${P(f.map(pq))}" class="vz-reste"/>`).join("");
+      for (const q of PP) {
+        const faces = [q.B].concat(q.B.map((b, j) => [q.S, b, q.B[(j + 1) % 4]]));
+        g += `<g class="vz-pyr">` + faces.map((f) => `<polygon points="${P(f.map(pq))}" class="${q.cls}" fill-opacity="0.55"/>`).join("") + `</g>`;
+        const [sx, sy] = pq(q.S); g += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3" class="f-dot"/>` + (p < 100 ? T(sx - 5, sy - 4, "S", "end", 11, "f-txt vz-lab") : "");
+      }
+      if (p >= 100) { const [sx, sy] = pq(S); g += T(sx - 6, sy - 4, "S", "end", 12, "f-txt vz-lab"); }
+      svg.innerHTML = g;
+      out.innerHTML = `<div>cube d'arête 6 : V = 6 × 6 × 6 = <b>216</b></div>`
+        + `<div>chaque pyramide : base 6 × 6 = 36 (une face du cube), hauteur 6 (une arête), sommet S</div>`
+        + (p >= 100 ? `<div>les trois pyramides sont égales et remplissent le cube : V = 216 ÷ 3 = <b class="vz-pv">72</b></div><div><b class="vz-v">V pyramide = ⅓ × aire de la base × hauteur</b> = ⅓ × 36 × 6 = 72</div>`
+          : `<div class="small muted">${p > 0 ? "elles s'approchent…" : "trois pyramides séparées (fond, dessous, droite)"}</div>`);
+      if (+rg.value !== p) rg.value = p;
+    };
+    const set = (x) => { st.p = Math.max(0, Math.min(100, Math.round(+x))); draw(); };
+    ctl.set = set; draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
+    box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { agrand, pyrcube });
+  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube" });
+  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube" });
 })();
