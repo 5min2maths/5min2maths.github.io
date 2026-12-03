@@ -160,6 +160,8 @@
     chapPret13("2e ch. 4 Fonctions rationnelles", "M2C04", ["fracrat", "eqrat", "ineqfrac", "homog", "valint", "fracetage", "probrat", "homogrec"],
       ["2.AL.02a", "2.AL.02b", "2.AL.02c", "2.AL.02d", "2.AL.02e", "2.AL.03a", "2.AL.03b", "2.AL.03c", "2.AL.04d", "2.FO.06a", "2.FO.06b", "2.FO.06d"]);
     chapPret13("2e ch. 5 Exponentielles", "M2C05", ["expo", "modexp", "expfrac"], ["2.FO.10a", "2.FO.10b", "2.FO.11a", "2.FO.12a"]);
+    chapPret13("2e ch. 6 Composition et réciproque", "M2C06", ["recip", "absval", "morceaux", "compo", "bijection", "decomp"],
+      ["2.FO.01a", "2.FO.01b", "2.FO.01c", "2.FO.02a", "2.FO.02b", "2.FO.03a", "2.FO.03b", "2.FO.03c", "2.FO.05a", "2.FO.05b", "2.FO.05c"]);
     chapPret13("2e ch. 7 Logarithmes", "M2C07", ["log", "logbase"], ["2.FO.10c", "2.FO.10d", "2.FO.10e", "2.FO.11b", "2.FO.11c"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
