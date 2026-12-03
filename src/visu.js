@@ -543,8 +543,13 @@ const VISU = (() => {
       const ang = Math.max(-14, Math.min(14, (wd - wg) * 2.5)); ctl.ang = ang; // > 0 : penche à droite
       const cx = 160, cy = 58, Lb = 98, ra = (ang * Math.PI) / 180, ex = Lb * Math.cos(ra), ey = Lb * Math.sin(ra);
       let g = `<polygon points="${P([[cx, cy], [cx - 22, 206], [cx + 22, 206]])}" class="f-soft"/>` + L(cx - ex, cy - ey, cx + ex, cy + ey, "f-line", 4) + `<circle cx="${cx}" cy="${cy}" r="5" class="f-dot"/>`;
+      /* 03.12 (enseignant : « la division par 2 mériterait d'être explicite ») : pendant l'étape ÷ 2, chaque plateau est partagé en
+         2 parts égales (trait pointillé entre la part gardée et la part retirée, « ÷ 2 » au-dessus) */
+      const div = !st.seul && p > 200 && p < 300;
       const pan = (px, py, it) => {
         const yb = py + 70; let s = L(px, py, px - 52, yb, "f-grid", 1.2) + L(px, py, px + 52, yb, "f-grid", 1.2) + L(px - 56, yb, px + 56, yb, "f-line", 3);
+        if (div) s += T(px, py + 12, "÷ 2", "middle", 13, "f-accent f-txt");
+        const half = Math.ceil(it.length / 2); let cut = null;
         // boîtes x (23 px) puis poids de 1 (14 px), rangés de gauche à droite, par rangées
         let x = px - 52, y = yb - 2, hRow = 0;
         for (const q of it) {
@@ -553,7 +558,9 @@ const VISU = (() => {
           s += q.x ? `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="3" class="vz-ab vz-bx"/>` + T(x + w / 2 - 0.5, y - w / 2 + 4 + dy, "x", "middle", 12, "f-txt vz-lab") + "</g>"
             : `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="2" class="vz-a vz-un"/>` + T(x + w / 2 - 0.5, y - w / 2 + 3 + dy, "1", "middle", 8, "f-txt") + "</g>";
           x += w; hRow = Math.max(hRow, w);
+          if (div && it.indexOf(q) === half - 1) cut = [x, y];
         }
+        if (div && cut && it.length > 1) s += `<line x1="${cut[0].toFixed(1)}" y1="${(cut[1] - 28).toFixed(1)}" x2="${cut[0].toFixed(1)}" y2="${(yb + 2).toFixed(1)}" class="f-accent" stroke-width="1.6" stroke-dasharray="3 3"/>`;
         return s;
       };
       g += pan(cx - ex, cy - ey, G) + pan(cx + ex, cy + ey, D);
@@ -563,6 +570,7 @@ const VISU = (() => {
         ? `<div>on retire seulement à gauche : ${Math.abs(ang) < 1e-9 ? "équilibre" : `<b>la balance penche</b> (gauche ${wg}, droite ${wd} si x = ${XV})`}</div><div class="small vz-fin">Ce n'est plus la même équation : il faut faire la même chose des deux côtés.</div>`
         : `<div class="vz-eq"><b>${E.eq}</b></div>`
           + (fin ? `<div>vérification : 3 · 4 + 2 = 14 et 4 + 10 = 14 ✓ <b class="vz-v">la balance est restée en équilibre</b></div>`
+            : div ? `<div class="small"><b>÷ 2</b> : on partage chaque plateau en 2 parts égales et on en garde une : <b>2x → x</b> et <b>8 → 4</b>. Toujours en équilibre.</div>`
             : `<div class="small muted">${p % 100 ? "on fait : " + N.op + "…" : k ? "étape " + k + " (" + E.op + ") : toujours en équilibre" : "équilibre : les deux plateaux pèsent autant"}</div>`);
       if (+rg.value !== p) rg.value = p;
     };
