@@ -9,11 +9,14 @@
   const FR_MARK = [[/€/, "€"], [/brevet|\bDNB\b/i, "brevet"], [/lycée|\b2nde\b|\bTle\b|terminale/i, "lycée"], [/Éducation nationale|académie|Bulletin officiel/i, "institution FR"], [/\bBO\b/, "institution FR"],
     [/\bPGCD\b|\bPPCM\b/, "vocabulaire FR"], [/maîtrise (insuffisante|fragile|satisfaisante)|\bLSU\b/i, "LSU"], [/collégien/i, "collégien"], [/épreuve anticipée/i, "épreuve anticipée"]];
   const PROFILES = [["FR 6e", { system: "FR", grade: 6, track: "college" }], ["FR 3e", { system: "FR", grade: 9, track: "college" }], ["FR 2nde", { system: "FR", grade: 10, track: "college" }], ["FR Tle", { system: "FR", grade: 12, track: "college" }],
-    ["CH 9e", { system: "CH", grade: 9, track: "college" }], ["CH 11e", { system: "CH", grade: 11, track: "college" }], ["CH Col 1re", { system: "CH", grade: 12, track: "college" }], ["CH MP 2e", { system: "CH", grade: 13, track: "mp" }]];
+    ["CH 9e", { system: "CH", grade: 9, track: "college" }], ["CH 11e", { system: "CH", grade: 11, track: "college" }], ["CH Col 1re", { system: "CH", grade: 12, track: "college" }], ["CH Col 2e", { system: "CH", grade: 13, track: "college" }], ["CH Col 3e", { system: "CH", grade: 14, track: "college" }], ["CH Col 4e", { system: "CH", grade: 15, track: "college" }], /* 03.12 */ ["CH MP 2e", { system: "CH", grade: 13, track: "mp" }]];
   const found = {}, add = (prof, scr, lab, ctx) => { const k = prof + " | " + scr + " | " + lab; if (!found[k]) found[k] = ctx; };
   const scan = (prof, scr, fr) => {
     const t = app.innerText || app.textContent;
     for (const [re, lab] of fr ? CH_MARK : FR_MARK) { const m = re.exec(t); if (m) add(prof, scr, lab, Array.from(t.slice(Math.max(0, m.index - 50), m.index + 50)).filter((c) => !/^[\ud800-\udfff]$/.test(c)).join("").replace(/\s+/g, " ")); }
+    /* 03.12 (enseignant : « pour le Collège suisse, on utilise Nombres et opérations… : cohérent ? ») : les domaines du PER sont ceux
+       du CO seulement ; au Collège et en MP, jamais « Nombres et opérations » ni « Fonctions et algèbre » (thèmes du référentiel du Collège) */
+    if (/^CH (Col|MP)/.test(prof)) { const m = /Nombres et opérations|Fonctions et algèbre/.exec(t); if (m) add(prof, scr, "domaine du PER hors du CO", t.slice(Math.max(0, m.index - 50), m.index + 50).replace(/\s+/g, " ")); }
   };
   const SCREENS = [
     ["accueil", () => { homeTab = "today"; screenHome(); }], ["problème", () => { homeTab = "prob"; screenHome(); }], ["évaluation", () => { homeTab = "test"; screenHome(); }],
