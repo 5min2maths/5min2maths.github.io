@@ -259,7 +259,10 @@ function horsCO(state, id, q) {
   if (q && (q.co || q.mp) && p && !(p.system === "CH" && (p.track === "mp" ? (q.mp || []) : (q.co || [])).includes(p.grade))) return true;
   /* 25.11 (audit France, tools/france.md) : profil français : énoncés propres à la Suisse (change EUR ↔ CHF, « en Suisse »,
      TVA suisse) écartés du tirage ; frLocal (CHF → €) les rendrait absurdes (« 1 € = 0,95 € »). */
-  if (q && p && p.system === "FR") { const t = String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ") + " " + (q.guide || []).map((g) => g.ask || "").join(" "); if (/\bEUR\b|Suisse|suisse|CHF[\s\S]*(€|\beuros?\b)|(€|\beuros?\b)[\s\S]*CHF/.test(t)) return true; }
+  if (q && p && p.system === "FR") { const t = String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ") + " " + (q.guide || []).map((g) => g.ask || "").join(" "); if (/\bEUR\b|Suisse|suisse|CHF[\s\S]*(€|\beuros?\b)|(€|\beuros?\b)[\s\S]*CHF/.test(t)) return true;
+    /* 03.12 soir (/contenu, reste de la 6e française) : lieux suisses dans l'énoncé (« trajet Genève–Berne », utemps 9e) : écartés
+       pour toutes les classes françaises (FR_QWORDS les remplaçait à l'affichage seulement, pas dans le pas à pas ni le corrigé). */
+    if (/Genève|Lausanne|\bBerne\b/.test(t + " " + String(q.sol || ""))) return true; }
   /* 25.11 (couverture France, tools/france_couverture.md) : forme réservée à certaines classes françaises (q.fr = classes FR) ;
      formes d'une notion partagée hors programme d'une classe française (HORS_FR, src/fr_couv.js : [ctx | RegExp | fonction,
      première classe FR où la forme est permise]). Sans effet pour un profil suisse, sauf q.fr (forme propre à la France). */
