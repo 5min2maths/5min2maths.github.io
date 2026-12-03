@@ -193,7 +193,7 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
 - **Jour J tiré sans profil** (src/qcm.js) : les formes réservées à la classe (tout le « prêt pour le test » 9e–11e) n'y sortaient
   jamais → corrigé (Engine.build(…, profil)) ; même chose pour la question de démonstration de l'accueil et de la présentation FR.
   ref_co passe de 45 s à 181 s (plus de tirages) : à surveiller.
-- FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours. RESTE sans profil : les
+- FAIT : Engine.fromCode(code, profil) (liens #q-…, codes des commentaires) avec le profil en cours ; FAIT 03.12 : grands problèmes et mine avec profil. (Ancienne note :) les
   grands problèmes (Engine.build(id, 4, s) dans engine.js l. 1301, 1802, 1873) → /entretien.
 
 ## Fait le 03.12 (session principale, master, à publier ce soir)
