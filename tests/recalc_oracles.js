@@ -2368,6 +2368,8 @@ const RECALC = (() => {
   DX("appllin", /pour matrice A = pmatrix/, (g, lab, txt, x) => { const m = /pmatrix\} (-?\d+) & (-?\d+) \\\\ (-?\d+) & (-?\d+) \\end/.exec(x.raw); if (!m) return null; const [a, b, c, d] = m.slice(1).map(Number), det = a * d - b * c;
     const S = lm(lab, /triangle d'aire (\d+(?:,\d+)?)/), im = /dont l'image est \((-?\d+) ; (-?\d+)\)/.exec(txt);
     if (im) { const p = nn(im[1]), q = nn(im[2]); return pick(lab, { a: det, b: (p * d - b * q) / det, c: (a * q - p * c) / det }); }
+    /* 03.12 : problème de la matrice de rang 1 (appllin-4, matrice écrite en pmatrix depuis le 03.12 ; avant : « (a ; b | c ; d) » en texte) */
+    if (det === 0 && !S && b !== 0 && a !== 0) return pick(lab, { a: -a / b, b: c / a, c: a + b, d: c + d });
     return pick(lab, { a: det, b: Math.abs(det), c: S ? Math.abs(det) * S[0] : null }); });
   DF("condbayes", rx("Une maladie touche # % de la population\\. Un test est positif chez # % des malades et chez # % des personnes saines"), (g, lab) => { const [pi, se, fp] = g.map((t) => nn(t) / 100), pT = pi * se + (1 - pi) * fp;
     return pick(lab, { a: 100 * pT, b: (100 * pi * se) / pT, c: (100 * pi * se * se) / (pi * se * se + (1 - pi) * fp * fp) }); });

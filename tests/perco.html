@@ -92,7 +92,7 @@ for (const id of ["isom", "ensco", "fctlec", "litconv", "simil", "volcone"]) for
   for (let s = 1; s <= 200; s++) { const q = Engine.build(id, d, s); if (!q.choix) continue; nch++;
     const k = q.spec.value; if (!(Number.isInteger(k) && k >= 1 && k <= q.choix)) fail(q.code + " numéro attendu hors des propositions");
     const nums = new Set((q.traps || []).map((t) => t.v)); for (let j = 1; j <= q.choix; j++) if (j !== k && !nums.has(j)) fail(q.code + " proposition " + j + " sans explication");
-    if ((q.q.match(/<br><b>\d+<\/b>/g) || []).length !== q.choix && !/Tape son numéro/.test(q.q)) fail(q.code + " propositions mal numérotées");
+    if ((q.q.match(/<br><b>\d+\)?<\/b>/g /* 03.12 : « 1) » (sans tiret) */) || []).length !== q.choix && !/Tape son numéro/.test(q.q)) fail(q.code + " propositions mal numérotées");
     if (trivialQ(q, 0) || answerShown(q)) fail(q.code + " question à choix jugée triviale"); }
   if (["isom", "ensco", "fctlec", "litconv"].includes(id) && d < 3 && !nch && id !== "numer") out.push("  (info) " + id + " N" + d + " : aucune question à choix");
 }
