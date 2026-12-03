@@ -144,12 +144,12 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "cos", "10p", "13n", "13c", "mp34", "frx"]  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
+SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "13o", "cos", "10p", "13n", "13c", "mp34", "frx"]  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 03.12 (/contenu) : « 13o » = 2e Collège seule (morceau de riche_2c.js)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
     "9": ["9", "9s", "10", "11", "12", "cos"], "10": ["9", "10", "10s", "11", "12", "cos"], "11": ["9", "10", "11", "11s", "11o", "12", "cos"],
-    "12": ["9", "10", "11", "12", "13", "11s", "12s", "12o"], "13": ["9", "10", "11", "12", "13", "11s", "12s"],
+    "12": ["9", "10", "11", "12", "13", "11s", "12s", "12o"], "13": ["9", "10", "11", "12", "13", "11s", "12s", "13o"],
     "14": ["9", "10", "11", "12", "13", "14", "11s", "12s"], "15": ["9", "10", "11", "12", "13", "14", "15", "11s", "12s"],
     "12mp": ["9", "10", "11", "12", "mp", "11s", "12s"], "13mp": ["9", "10", "11", "12", "13", "mp", "fr", "11s", "12s"],
     "14mp": ["9", "10", "11", "12", "13", "14", "mp", "fr", "11s", "12s"], "15mp": NIV + ["11s", "12s"], "FRc": NIV + ["11s", "12s"], "FRl": NIV + ["11s", "12s"],  # 02.12 : France collège (6e–3e) / lycée (2nde–Tle)

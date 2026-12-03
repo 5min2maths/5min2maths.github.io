@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,24 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 03.12 — commentaires du 02.12 + 2e Collège « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_2c_03-12.md`)
+- **Commentaires (6, lignes dans `commentaires_traites.txt`)** : QCM numérotés « 1) » au lieu de « 1 — » (tiret pris pour un moins ; perco,
+  riche_9, riche_10) ; paren3 : équation seule sur sa ligne ; syslin en résultat seul (`CALC_NON`) ; peinture : murs + plafond ;
+  appllin / matrices : matrice en pmatrix (pas un problème de rendu) ; statdesc : `\bar{x}` au lieu du caractère combinant.
+- **2e Collège, ch. 1 et 3 à 10 (37 notions)** au standard « prêt pour le test » : morceau « 13o » de `src/riche_2c.js` (2e seule,
+  `build.py`), VARX `f.co = [13]`, `f.only`, `PRET13` (`src/engine.js`), TECH / COMPS de 2e, ~190 formes nouvelles sur les étalons
+  2MA1 / 2MA2 ; objectifs 2.* filtrés par forme et rattachés à tous les niveaux (`src/ref_formes.js`) ; 2e : 72 objectifs sur 78
+  avec questions (+1). Ch. 2 (Raisonner en géométrie) toujours vide.
+- **Tests** : `chapPret13` (ref_matu, 9 chapitres), nouveau `corrige_valeur#jeu=c13` (3'330 questions, 0 écart, contre-épreuve 93,5 %),
+  ch, c12, defis, rouge&n=4, questions#section=qcm et figs_travail_eleve, trouve_erreur, ref_co, parcours dec27 et niv10, explo,
+  hc_contenu, act_col34b, calculatrice : verts ; poids vert après plafonds (2e 1587 nouveau, mesure 1584 = +54 Ko gzip ; fr12
+  1985) ; `tools/poids.py ordre` vert ; `tools/test_nom.py` vert. 1re, 3e–4e, MP et France : tirages inchangés (chapPret13 vérifie).
+- Planches 360 px : `5min2maths-presentation/controle/{equations_cartesiennes,polynomiales,rationnelles,exponentielles,composition,
+  logarithmes,triangle_quelconque,fonctions_trigo,vecteurs}_2c/index.html`.
+- **À DÉCIDER** : (1) ch. 2 vide ; (2) ineqgraph : formes graphiques reprises à deux niveaux voisins faute de nouveaux graphes ;
+  (3) trigonométrie en radians (quelques formes ajoutées, trigeq / trigeq2 restent en degrés) ; (4) tarifs de morceaux (niveau 11e)
+  gardés aux niveaux 1–2 de 2e ? (5) absval de 2e sans les formes de 9e–10e (droite graduée, altitude, température).
 
 ## /contenu 02.12 fin d'après-midi — décisions 1re (2, 5) et 1re Collège 2e semestre (ch. 7 à 10) « prêt pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_1c_s2_02-12.md`)
 - **Décision 2** : puissances littérales, l'élève écrit aᵐbⁿ (`src/expr.js` : exposant négatif = monôme réduit). **Décision 5** :

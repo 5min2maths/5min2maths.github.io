@@ -112,6 +112,30 @@
       ok(!leak.length, nom + " : formes de 1re servies en 2e Collège (" + leak.join(", ") + ")");
       out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
     };
+    /* 03.12 (/contenu, 2e Collège « prête pour le test », morceau « 13o » de src/riche_2c.js) : même contrôle pour la 2e (PRET13, co [13]) ;
+       la 1re et la 3e Collège ne reçoivent aucune forme de 2e. */
+    const chapPret13 = (nom, chap, ids, codes) => {
+      state = Engine.newState(P(13)); Engine.autoInit(state); state.placed = true;
+      const ch = Engine.catalog(state.profile).filter((c) => c.theme === "MATU." + chap).map((c) => c.id);
+      ok(ids.every((id) => ch.includes(id)), nom + " 2e : notions du chapitre (" + ch.join(" ") + ")");
+      for (const code of codes || []) { const r = Referentiel.find(state.profile, code); ok(!!r && Referentiel.plan(state.profile, r).some(([id]) => ch.includes(id)), nom + " 2e : " + code + " sans notion au chapitre"); }
+      const used = {}, miss = [];
+      for (const id of ids) { const T = TECH[id]; used[id] = new Set(); if (!T) { ok(false, id + " : pas de TECH en 2e"); continue; }
+        for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set(); let notco = 0;
+          for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET13.includes(id) && !(qq.co && qq.co.includes(13))) notco++; }
+          ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
+          ok(!notco, id + " " + d + " : " + notco + " questions sans co [13] (forme d'une autre classe)");
+          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+        const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
+        for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
+      ok(!miss.length, nom + " 2e : techniques sans question au test complet : " + miss.join(", "));
+      const leak = [];
+      for (const G of [12, 14]) { state = Engine.newState(P(G)); Engine.autoInit(state); state.placed = true;
+        for (const id of ids) if ([1, 2, 3].some((d) => { for (let s = 1; s <= 40; s++) { const qq = Engine.make(state, id, d, s); if (qq.co && qq.co.length === 1 && qq.co[0] === 13) return true; /* formes du morceau 13o (co [13] seul) ; v27-hom3-affiches (co [13, 14, 15]) est antérieure */ } return false; })) leak.push(G + ":" + id); }
+      ok(!leak.length, nom + " : formes de 2e servies en 1re ou en 3e Collège (" + leak.join(", ") + ")");
+      out.push(nom + " : " + ids.map((id) => id + " " + used[id].size).join(", "));
+    };
     chapPret12("1. Nombres", "M1C01", ["rel", "arith", "fracper", "puiss", "sci", "racprop", "fracops", "ratden"]);
     chapPret12("2. Ensembles", "M1C02", ["ensembles"]);
     chapPret12("3. Argumenter", "M1C03", ["tradalg", "contrex", "demoalg", "implication"]);
@@ -128,6 +152,21 @@
       ["1.GE.03a", "1.GE.03b", "1.GE.03c", "1.GE.03d", "1.GE.03e", "1.GE.03f", "1.GE.04b", "1.GE.04c", "1.GE.04d"]);
     chapPret12("9. Cercles", "M1C09", ["angtri", "angles", "cercthales"], ["1.GE.01a", "1.GE.01b", "1.GE.01c", "1.GE.01d"]);
     chapPret12("10. Trigonométrie", "M1C10", ["trigo", "trigexact", "trigrel"], ["1.GE.05a", "1.GE.05b", "1.GE.05c", "1.GE.05d", "1.GE.05e", "1.GE.06a", "1.GE.06b"]);
+    /* 03.12 : 2e Collège, chapitre 1 */
+    chapPret13("2e ch. 1 Équations cartésiennes", "M2C01", ["cart", "droites", "cercle", "droitesinter", "cercletan"],
+      ["2.GE.03a", "2.GE.03b", "2.GE.03c", "2.GE.03d", "2.GE.03e", "2.GE.04a", "2.GE.04b", "2.GE.04c", "2.GE.05a", "2.GE.05b", "2.GE.05c"]);
+    chapPret13("2e ch. 3 Fonctions polynomiales", "M2C03", ["polydiv", "polyfact", "polyexpr", "ineqpoly", "ineqgraph"],
+      ["2.AL.01a", "2.AL.01b", "2.AL.01c", "2.AL.01d", "2.AL.01e", "2.AL.04b", "2.AL.04c", "2.AL.04e", "2.FO.04a", "2.FO.04b", "2.FO.04d", "2.FO.12c"]);
+    chapPret13("2e ch. 4 Fonctions rationnelles", "M2C04", ["fracrat", "eqrat", "ineqfrac", "homog", "valint", "fracetage", "probrat", "homogrec"],
+      ["2.AL.02a", "2.AL.02b", "2.AL.02c", "2.AL.02d", "2.AL.02e", "2.AL.03a", "2.AL.03b", "2.AL.03c", "2.AL.04d", "2.FO.06a", "2.FO.06b", "2.FO.06d"]);
+    chapPret13("2e ch. 5 Exponentielles", "M2C05", ["expo", "modexp", "expfrac"], ["2.FO.10a", "2.FO.10b", "2.FO.11a", "2.FO.12a"]);
+    chapPret13("2e ch. 6 Composition et réciproque", "M2C06", ["recip", "absval", "morceaux", "compo", "bijection", "decomp"],
+      ["2.FO.01a", "2.FO.01b", "2.FO.01c", "2.FO.02a", "2.FO.02b", "2.FO.03a", "2.FO.03b", "2.FO.03c", "2.FO.05a", "2.FO.05b", "2.FO.05c"]);
+    chapPret13("2e ch. 7 Logarithmes", "M2C07", ["log", "logbase"], ["2.FO.10c", "2.FO.10d", "2.FO.10e", "2.FO.11b", "2.FO.11c"]);
+    chapPret13("2e ch. 8 Trigonométrie du triangle quelconque", "M2C08", ["sinlaw", "triaire"], ["2.GE.02a", "2.GE.02b", "2.GE.02c", "2.GE.02d", "2.GE.02e"]);
+    chapPret13("2e ch. 9 Fonctions trigonométriques", "M2C09", ["trigfn", "trigcercle", "trigeq", "trigassoc", "trigeq2"],
+      ["2.FO.07a", "2.FO.07b", "2.FO.07c", "2.FO.07d", "2.FO.07e", "2.FO.08a", "2.FO.08b", "2.FO.08c", "2.FO.09b", "2.FO.09c", "2.FO.12b"]);
+    chapPret13("2e ch. 10 Géométrie vectorielle", "M2C10", ["vecteurs"]);
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

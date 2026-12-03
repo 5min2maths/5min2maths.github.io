@@ -777,7 +777,7 @@ const RICHU = (() => {
   const shf = (a) => a.map((v) => [R.rand(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   /* choix numérotés : opts = [[proposition, explication si choisie à tort]…], la bonne en premier ; fixed : ordre gardé */
   const QC = (q, opts, sol, ctx, fixed) => { const ord = fixed ? opts.map((_, i) => i) : shf(opts.map((_, i) => i)), k = ord.indexOf(0) + 1;
-    const x = TRX.QN(q + ord.map((i, j) => "<br><b>" + (j + 1) + "</b> — " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+    const x = TRX.QN(q + ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
       { ctx, guide: [TRX.GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + ".")], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
     x.choix = opts.length; x.shownOk = true; x.co = [9]; return x; };
   /* formes existantes de la 9e (VAR / VARX des autres classes exclus, ni les niveaux de 9e eux-mêmes) */
