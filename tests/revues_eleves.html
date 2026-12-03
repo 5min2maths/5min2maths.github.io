@@ -528,6 +528,15 @@ fresh({ system: "CH", grade: 10, track: "college" }); { let k0 = 0; setAll(state
     const st2 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk(r.forms.idrem[0]), mk(r.forms.idrem[0]), mk(r.forms.idrem[0])] } } };
     ok(Referentiel.note(st2, r) !== null, "03.12 : 3 réponses à la forme de la ligne ne la notent pas"); log.push("notes par forme ok"); }
   else ok(false, "03.12 : ligne 1.AL.02b sans formes"); }
+/* 03.12 (auteur : « 5 notes en analyse combinatoire après 3 questions ») : en 3e, 3 réponses à des combinaisons notent 3.PS.01d, pas 3.PS.01a–c ;
+   et toutes les lignes de 3e qui partagent une notion précisent leurs formes */
+{ const P3 = { system: "CH", grade: 14, track: "college", niv: "R" }, f = (c) => Referentiel.find(P3, c), cid = compOf("combi", 1), d0 = day(), mk = (c) => [d0, 1, 1, formKey({ ctx: c })];
+  const st3 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk("groupe-jass"), mk("groupe-loto"), mk("groupe-livres")] } } };
+  const notes = ["3.PS.01a", "3.PS.01b", "3.PS.01c", "3.PS.01d", "3.PS.01e"].map((c) => (f(c) ? Referentiel.note(st3, f(c)) : "absente"));
+  ok(notes[3] !== null && notes[0] === null && notes[1] === null && notes[2] === null && notes[4] === null, "03.12 : 3 combinaisons notent " + notes.join(" / ") + " (attendu : 3.PS.01d seule)");
+  const L = Referentiel.list(P3).filter(Referentiel.hasQuestions), by = {}; for (const r of L) for (const c of Referentiel.cids(r)) (by[c] = by[c] || []).push(r);
+  const sans = Object.keys(by).filter((c) => by[c].length > 1 && by[c].some((r) => !r.forms || !r.forms[c.split(":")[0]]));
+  ok(!sans.length, "03.12 : savoir-faire de 3e partagés sans formes : " + sans.join(", ")); log.push("3e : notes par forme ok"); }
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");
 

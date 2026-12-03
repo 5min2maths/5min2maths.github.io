@@ -330,7 +330,7 @@
 })();
 
 /* 03.12 (/contenu, 3e Collège « prête pour le test » ; commentaire de l'auteur sur « Mes compétences » : « 5 notes en analyse
-   combinatoire après 3 questions ; tester compétence par compétence ») : formes de chaque ligne de 3e qui partage une notion
+   combinatoire après 3 questions ; tester compétence par compétence ») : formes de chaque ligne de 3e et de 4e qui partage une notion
    avec une autre ligne (comme REF_FORMES de src/ref_formes.js, mais ici, dans le paquet de 3e–4e (src/riche_col34.js, chargé après src/ref_matu.js), pour ne rien ajouter au
    premier chargement des autres classes). Lu par Referentiel.note (« Mes compétences ») et Referentiel.plan (« Me tester »). */
 (function () {
@@ -341,8 +341,8 @@
     "3.AN.01d": { asymptotes: ["verticale", "horizontale", "lecture-verticale", "lecture-horizontale", "ah-forme-k", "deux-verticales", "trou", "centre", "ah-trinomes", "position-ah", "croise", "une-seule-verticale", "construire-ab", "trou-point"] },
     "3.AN.01e": { asymptotes: ["oblique"] },
     "3.AN.02a": { continuite: ["lecture-saut", "lecture-hauteur", "continue-oui-non", "discontinuite"] },
-    "3.AN.02b": { continuite: ["affine-morceaux", "parabole-droite", "parametre-deux-cotes", "trois-morceaux", "parametre-carres", "prolongement", "prolongement-racine", "prolong-param", "discontinuite", "tarif-km", "tarif-h", "tarif-k", "tarif-"] },
-    "3.AN.03b": { nbderive: ["tangente-lue", "derivee-nulle", "eq-tangente-val", "eq-tangente-der", "pente-parabole", "vitesse-instantanee"] },
+    "3.AN.02b": { continuite: ["affine-morceaux", "parabole-droite", "parametre-deux-cotes", "trois-morceaux", "parametre-carres", "prolongement", "prolongement-racine", "prolong-param", "discontinuite", "tarif-km", "tarif-h"] },
+    "3.AN.03b": { nbderive: ["tangente-lue", "derivee-nulle", "eq-tangente-val", "pente-parabole", "vitesse-instantanee"] },
     "3.AN.04a": { nbderive: ["definition-x2", "definition-x2b", "definition-inverse", "definition-cube", "definition-racine", "quotient-h-expr"] },
     "3.AN.03c": { tangente: ["parabole", "donnees", "cubique", "hyperbole", "ordonnee-origine", "point-pente", "tangentes-origine"] },
     "3.AN.03d": { tangente: ["approx-racine", "newton"] },
@@ -352,7 +352,7 @@
     "3.AN.05c": { derivprodquot: ["inverse-affine", "quotient-affines", "quotient-valeur", "quotient-degre2", "quotient-carre", "tangentes-horizontales", "medicament-t", "medicament-C"] },
     "3.AN.05d": { derivcomp: ["racine-affine", "trigo-sin", "trigo-cos", "puissance-affine", "racine-carre", "inverse-puissance", "racine-expression", "sin-carre", "grande-roue", "maree"] },
     "3.AN.05e": { derivcomp: ["puissance-affine", "puissance-carre", "produit-composee", "produit-puissance"] },
-    "3.AN.07a": { variations: ["decroissance", "cubique-symetrique", "racine-double", "signe-derivee"] },
+    "3.AN.07a": { variations: ["decroissance", "cubique-symetrique", "racine-double"] },
     "3.AN.07b": { variations: ["cubique-max", "somme-inverse-abs", "somme-inverse-val", "rationnelle-min", "parametre-extremum", "degre4", "cubique-symetrique"] },
     "3.AN.07c": { etudefct: ["zeros-cubique", "maximum-cubique", "bicarree", "quartique-palier", "nombre-solutions"] },
     "3.AN.07d": { etudefct: ["domaine", "rationnelle-bosse", "x-plus-inverse", "rationnelle-oblique-max", "rationnelle-oblique-min"] },
@@ -395,11 +395,85 @@
     "3.PS.02a": { probaxiomes: ["au-moins-un-six", "au-moins-un-as", "incompatibles"] },
     "3.PS.02b": { probaxiomes: ["simultane-mixte", "simultane-deux", "tous-differents-lettres", "tous-differents-chiffres", "tous-differents-anniversaires", "jass", "deux-des-produit", "deux-des-six", "deux-des-somme", "deux-des-ecart", "machines-panne"] },
     "3.PS.02c": { probaxiomes: ["reunion", "intersection", "sondage-lecture", "sondage-animaux", "sondage-loisirs", "a-seulement", "de-truque-pair", "de-truque-six", "de-truque-petit", "incompatibles"] },
+    /* 4e (formes du 03.12 ; à revoir quand la 4e sera « prête pour le test ») */
+    "4.AN.01a": { primitives: ["verifier"] },
+    "4.AN.01b": { primitives: ["polynome", "inverse-carre", "affine-puissance", "puissance-rac", "cosinus", "puissance-xrac", "simplifier"] },
+    "4.AN.01c": { primitives: ["condition", "pente-donnee", "position-drone", "cout-marginal", "position-ascenseur", "position-chariot"] },
+    "4.AN.02a": { integrale: ["aire-trapeze", "constante"] },
+    "4.AN.02b": { integrale: ["chasles", "bornes-inversees", "linearite"] },
+    "4.AN.02c": { integrale: ["moyenne-temperature", "moyenne"] },
+    "4.AN.03a": { integrale: ["polynome", "racine", "inverse-carre", "cosinus-constante", "sinus", "cosinus-2x", "affine-puissance", "borne-quadratique", "borne-cube", "freinage", "debit"] },
+    "4.AN.05a": { aireint: ["sous-courbe", "parabole-axe", "changement-signe", "cubique-impaire", "parametre-borne"] },
+    "4.AN.05b": { aireint: ["droite-parabole", "deux-paraboles", "parabole-droite", "racine-droite", "corde", "parametre-droite"] },
+    "4.AN.06a": { lnexp: ["derivee-ln", "integrale-inverse", "ln-puissance", "ln-affine", "ln-somme"] },
+    "4.AN.06b": { lnexp: ["exp-simple", "exp-affine", "derivee-exp", "integrale-exp"] },
+    "4.AN.06c": { lnexp: ["produit-ln", "produit-exp", "ln-compose", "exp-quadratique", "exp-compose", "produit-x2ln", "u-prime-exp", "u-prime-sur-u", "integrale-inverse", "integrale-exp"] },
+    "4.AN.06d": { lnexp: ["minimum-ln", "maximum-exp", "tangente-ln", "tangente-exp", "ln-sur-x"] },
+    "4.AN.07a": { croissance: ["vitesse-bacteries", "vitesse-placement", "vitesse-ville", "taux-bactéries", "taux-levures", "taux-abonnés", "seuil", "medicament-temps", "taux-continu"] },
+    "4.AN.07b": { croissance: ["demi-vie-jours", "demi-vie-ans", "demi-vie-heures", "taux-doublement", "doublement", "carbone14", "doublement-annuel"] },
+    "4.AN.07c": { croissance: ["limitee-valeur-ventes", "limitee-ventes", "refroidissement-temperature", "limitee-rumeur", "refroidissement-temps", "limitee-valeur-mots", "limitee-valeur-rumeur", "limitee-mots"] },
+    "4.AN.08a": { eqdiff: ["verifier"] },
+    "4.AN.08b": { eqdiff: ["y-egal-ky", "separable-xy", "ay-plus-b", "separable-y2", "equilibre"] },
+    "4.AN.08c": { eqdiff: ["trouver-k", "ay-plus-f-donnee", "ay-plus-f-affine", "ay-plus-f-exp"] },
+    "4.AN.09a": { eqdiff: ["refroidissement", "chute", "equilibre"] },
+    "4.AN.09b": { eqdiff: ["refroidissement", "chute", "trouver-k"] },
+    "4.AN.10a": { suitegeom: ["arith-terme", "raison-arith", "somme-arith-epargne", "somme-arith-gradins", "somme-arith-course"] },
+    "4.AN.10b": { suitegeom: ["geo-terme", "raison-geo", "somme-geo-grains", "somme-geo-message", "somme-geo-plante", "seuil", "nombre-termes"] },
+    "4.AN.10c": { suitegeom: ["seuil", "arithmetico-geometrique", "epargne"] },
+    "4.AN.10d": { serie: ["somme-infinie", "balle", "periodique", "periodique-decale", "flocon", "carres-imbriques"] },
+    "4.AN.11a": { serie: ["dalembert", "rang-precision", "telescopique", "telescopique-2"] },
+    "4.AN.11b": { serie: ["parametre", "maclaurin-geo"] },
+    "4.AN.11c": { serie: ["maclaurin-exp", "maclaurin-ln", "maclaurin-geo"] },
+    "4.NC.01a": { cplxalg: ["conjugue", "conjugue-equation"] },
+    "4.NC.01b": { cplxalg: ["somme", "produit", "puissance-i", "cube", "racine-carree", "equation-lineaire"] },
+    "4.NC.01c": { cplxalg: ["inverse-re", "quotient", "inverse-im"] },
+    "4.NC.02a": { cplxtrig: ["module", "argument"] },
+    "4.NC.02b": { cplxtrig: ["forme-algebrique-4", "forme-algebrique-3"] },
+    "4.NC.02c": { cplxtrig: ["argument-puissance", "moivre"] },
+    "4.NC.02d": { cplxtrig: ["argument-puissance", "moivre", "module-produit", "argument-produit", "argument-quotient", "module-quotient", "argument-quotient-puissances", "plus-petit-n-positif", "partie-puissance-3", "plus-petit-n-reel", "partie-puissance-6"] },
+    "4.NC.03a": { cplxeq: ["lieu-mediatrice", "lieu-cercle"] },
+    "4.NC.03b": { cplxeq: ["lieu-mediatrice", "lieu-cercle"] },
+    "4.NC.03c": { cplxeq: ["racines-n-argument"] },
+    "4.NC.04a": { cplxeq: ["trinome", "discriminant", "carre-negatif", "coefficients-b", "coefficients-c", "trinome-a", "autre-racine"] },
+    "4.NC.04b": { cplxeq: ["racine-cubique", "racines-n-argument", "racines-n-module"] },
+    "4.NC.04c": { cplxeq: ["racines-n-module"] },
+    "4.GV.01a": { translin: ["image-point", "colonnes", "antecedent"] },
+    "4.GV.01b": { translin: ["symdiag", "homothetie", "rot90", "rot-90", "rotation-angle"] },
+    "4.GV.01c": { translin: ["composition", "aire-composee"] },
+    "4.GV.01d": { translin: ["aire-image", "aire-composee", "aire-parametre"] },
+    "4.GV.02a": { appllin: ["composantes-vers-canonique", "image", "composantes", "changement-base", "image-par-base"] },
+    "4.GV.02d": { appllin: ["noyau", "det-nul", "image-appartient", "parametre-noyau"] },
+    "4.GV.02b": { matrices: ["matrice-vecteur", "combinaison", "produit", "carre"] },
+    "4.GV.02c": { matrices: ["determinant", "inverse", "non-inversible", "det-produit", "det-multiple", "det-inverse"] },
+    "4.GV.02e": { matrices: ["cramer"] },
+    "4.GV.03a": { bases: ["appartenance"] },
+    "4.GV.03b": { bases: ["liee-plan", "liee-espace", "combinaison-coplanaire"] },
+    "4.GV.03c": { bases: ["dimension", "liee-espace"] },
+    "4.GV.03d": { bases: ["composantes-plan", "vers-usuelle", "composantes-espace", "changement-base"] },
+    "4.GV.04a": { geoesp: ["perspective-dessin", "perspective-reelle"] },
+    "4.GV.04b": { geoesp: ["section-triangle", "section-diagonale", "section-parallele-pyr", "section-hexagone"] },
+    "4.GV.04c": { geoesp: ["diag-pave", "diag-cube", "angle-arete-base", "angle-diag-base", "angle-faces"] },
+    "4.GV.04d": { geoesp: ["vol-pyr-apotheme", "tronc-cone"] },
+    "4.PS.01a": { statdesc: ["moyenne-classes", "effectif-inconnu"] },
+    "4.PS.01b": { statdesc: ["moyenne-classes", "mediane-classes", "effectif-inconnu", "affine-m-CHF", "affine-m-points", "affine-m-°C", "ajout-valeur"] },
+    "4.PS.01c": { statdesc: ["ecart-type-buts", "konig-V", "konig-s", "ecart-type-points", "ecart-type-nombre", "affine-s-CHF", "affine-s-points", "affine-s-°C"] },
+    "4.PS.01d": { statdesc: ["deux-groupes", "centree-reduite"] },
+    "4.PS.02a": { condbayes: ["arbre-contraire", "tableau-transport", "tableau-colonne-transport", "arbre-produit", "tableau-colonne-lunettes", "tableau-sport", "tableau-colonne-sport", "tableau-lunettes", "definition", "definition-b", "urne-second", "urne-mixte", "urne-deux"] },
+    "4.PS.02b": { condbayes: ["probas-totales-defaut", "probas-totales-tennis", "probas-totales-retard", "machines-ampoules", "machines-téléphones", "machines-pièces"] },
+    "4.PS.02c": { condbayes: ["independance-union", "independance-aucun", "independance-inter", "independance-inconnue"] },
+    "4.PS.02d": { condbayes: ["test-maladie", "test-virus", "test-allergie", "machines-ampoules", "machines-téléphones", "machines-pièces"] },
+    "4.PS.03a": { varalea: ["loi-manquante", "jeu-de", "valeur-inconnue"] },
+    "4.PS.03b": { varalea: ["esperance", "ecart-type-ticket", "variance", "jeu-equitable", "transformation-E", "urne-esperance", "transformation-V", "transformation-s"] },
+    "4.PS.03c": { binomiale: ["au-moins-un-grele", "au-moins-un-de", "loi-germe", "loi-touche", "loi-réussit", "au-moins-un-spam", "au-plus-un", "coefficient-buts", "coefficient-réponses", "coefficient-pile", "au-moins-deux", "qcm-hasard", "taille-minimale"] },
+    "4.PS.03d": { binomiale: ["esperance-lancers", "esperance-graines", "esperance-vols", "esperance-questions", "ecart-type", "variance", "retrouver-p", "retrouver-n"] },
+    "4.PS.04a": { normale: ["demi-intervalle", "queue", "trouver-mu", "trouver-sigma"] },
+    "4.PS.04b": { normale: ["centrer-reduire", "intervalle-asymetrique", "conditionnelle", "seuil", "effectif", "union-queues"] },
+    "4.PS.04c": { normale: ["intervalle-centre-trajet", "intervalle-centre-qi", "intervalle-centre-taille", "intervalle-centre-ampoule", "intervalle-centre-pates", "demi-intervalle", "queue", "effectif"] },
   };
   REF_MATU.f = REF_MATU.f || {};
   for (const c in F) REF_MATU.f[c] = Object.assign({}, REF_MATU.f[c] || {}, F[c]);
   /* la projection orthogonale (pscal3d) relève aussi de 3.GV.04d */
-  if (REF_MATU.q) REF_MATU.q["3.GV.04d"] = ["distances", "pscal3d"];
+  if (REF_MATU.q) { REF_MATU.q["3.GV.04d"] = ["distances", "pscal3d"]; REF_MATU.q["4.PS.02d"] = ["bayes", "condbayes"]; /* les formes « Bayes » de condbayes relèvent de 4.PS.02d */ }
 })();
 
 // @paquet 14o — 03.12 (/contenu, 3e Collège « prête pour le test ») : formes de 3e par niveau (VARX f.co = [14], f.only), 3e Collège seule
@@ -670,10 +744,12 @@
   const vraiFaux = () => { const [s, v, why] = pk(VF_DER);
     return choose("Cette affirmation est-elle vraie ou fausse ?<br>« " + s + " »", [["vraie", v, why], ["fausse", !v, why]], why, { ctx: "vrai-faux-derivabilite" }); };
   /* S3A Ex. 8b : f(x) = ax³ + bx² + cx + d a-t-elle une tangente horizontale ? (discriminant de f') */
-  const tanHoriz = () => { for (let t = 0; t < 40; t++) { const a = pk([1, 2, 3, -1, -2]), b = nz(-6, 6), c = nz(-6, 6), d = ri(-5, 5), D = 4 * b * b - 12 * a * c, n = D > 0 ? 2 : D === 0 ? 1 : 0; if (n === 1) continue;
-      return QN("Combien de points de la courbe de " + M("f(x) = " + P2([a, b, c, d])) + " ont une tangente horizontale ?", n,
-        M("f'(x) = " + P2([3 * a, 2 * b, c])) + " ; " + M("\\Delta = " + (2 * b) + "^2 - 4 \\cdot " + par(3 * a) + " \\cdot " + par(c) + " = " + D) + (n ? " > 0 : deux zéros de " + M("f'") + ", deux tangentes horizontales." : " < 0 : " + M("f'") + " ne s'annule jamais, aucune tangente horizontale."),
-        { ctx: "tangente-horizontale-delta", guide: [GX("Dérivée " + M("f'(x)") + " ?", P2([3 * a, 2 * b, c]).replace(/[{}]/g, ""), M(P2([3 * a, 2 * b, c])) + "."), GR("Discriminant de " + M("f'") + " ?", D, M(D) + ".")], traps: [TR(n ? 0 : 2, "Calcule le discriminant de f'(x) = 0."), TR(3, "f' est de degré 2 : au plus deux zéros.")] }); } return null; };
+  const tanHoriz = () => { for (let t = 0; t < 40; t++) { const p = ri(-4, 3), q = p + pk([2, 4, 6]), a = pk([1, -1, 2]), d = ri(-6, 6); /* f'(x) = 3a(x − p)(x − q) */
+      const cs = [a, -1.5 * a * (p + q), 3 * a * p * q, d]; if (!cs.every((c) => Number.isInteger(c)) || !cs[1] || !cs[2]) continue;
+      return QSet("En quelles abscisses la courbe de " + M("f(x) = " + P2(cs)) + " a-t-elle une tangente horizontale ? (séparées par « ; »)", [p, q],
+        M("f'(x) = " + P2([3 * a, 2 * cs[1], cs[2]]) + " = " + (3 * a === 1 ? "" : 3 * a === -1 ? "-" : 3 * a) + "(" + xm(p) + ")(" + xm(q) + ")") + " : " + M("f'(x) = 0") + " pour " + M("x = " + p) + " ou " + M("x = " + q) + " (Rolle : entre deux points de même hauteur, il y a une tangente horizontale).",
+        { ctx: "tangente-horizontale-delta", guide: [GX("Dérivée " + M("f'(x)") + " ?", P2([3 * a, 2 * cs[1], cs[2]]).replace(/[{}]/g, ""), M(P2([3 * a, 2 * cs[1], cs[2]])) + "."), GSet("Zéros de " + M("f'") + " ?", [p, q], M(p + " \\,;\\, " + q) + ".")],
+          traps: [TSt([-p, -q], "Attention aux signes des zéros de f'."), TSt([p], "f' est de degré 2 : cherche ses deux zéros.")] }); } return null; };
   add("derivth", 1, [old("derivth", 1, ["valeur-absolue-carre"]), old("derivth", 1, ["valeur-absolue-affine"]), old("derivth", 1, ["demi-tangentes"]), old("derivth", 1, ["rolle"]), vraiFaux]);
   add("derivth", 2, [old("derivth", 2, ["lagrange-cube"]), old("derivth", 2, ["raccord-derivable"]), old("derivth", 2, ["lagrange-inverse"]), old("derivth", 2, ["lagrange-racine"]), tanHoriz, vraiFaux]);
   add("derivth", 3, [old("derivth", 3, ["rolle-cubique"]), old("derivth", 3, ["radar-taf"]), old("derivth", 3, ["majoration"]), old("derivth", 3, ["angle-demi-tangentes"])]);
