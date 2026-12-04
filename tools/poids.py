@@ -57,7 +57,7 @@ def cle(p):
     if not p:
         return None
     if p["system"] == "FR":
-        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FR4" if p["grade"] == 8 else "FR3" if p["grade"] == 9 else "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
+        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FR4" if p["grade"] == 8 else "FR3" if p["grade"] == 9 else "FRc" if p["grade"] <= 9 else "FR10" if p["grade"] == 10 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
     return str(p["grade"]) + ("mp" if p.get("track") == "mp" and p["grade"] >= 12 else "")
 
 
@@ -148,7 +148,8 @@ function empreinte(profil, pas) {
         out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Object.keys(use(k)).length).sort().map((k) => k + "=" + J(use(k))).join("\n")); }
       /* 01.12 soir (/contenu, défis de 9e dans le paquet 9s) : PROBX, même règle : un défi dont la fonction porte f.co ne sert
          qu'aux classes listées (src/riche_9.js, PX9). */
-      else if (n === "PROBX") { const own = (f) => !(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade));
+      /* 04.12 après-midi (/contenu, défis du collège français) : un défi dont la fonction porte f.fr ne sert qu'aux classes FR listées */
+      else if (n === "PROBX") { const own = (f) => (!(f && f.co) || (profil.system === "CH" && profil.track !== "mp" && f.co.includes(profil.grade))) && (!(f && f.fr) || (profil.system === "FR" && f.fr.includes(profil.grade)));
         out.regc[n] = H(Object.keys(v).filter((k) => S.has(k) && Array.isArray(v[k]) && v[k].some(own)).sort().map((k) => k + "=" + J(v[k].filter(own))).join("\n")); }
       else out.regc[n] = H(Object.keys(v).filter((k) => S.has(k)).sort().map((k) => k + "=" + J(v[k])).join("\n"));
     } }

@@ -5,7 +5,7 @@ Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
 Dernière mise à jour : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
-Dernière mise à jour : 04.12.2026 (agent /contenu, 3e française « prête pour le test ») ; avant : 04.12.2026 (agent /contenu, 4e française « prête pour le test ») ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 04.12.2026 après-midi (agent /contenu, restes du collège français + 2nde française « prête pour le test ») ; avant : 04.12.2026 (agent /contenu, 3e française « prête pour le test ») ; avant : 04.12.2026 (agent /contenu, 4e française « prête pour le test ») ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -55,6 +55,27 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 04.12 après-midi — restes du collège français + 2nde française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr2nde_04-12.md`)
+- **Collège (restes)** : défis de niveau 4 hors programme écartés en 6e, 5e, 4e (HORS_FR, bloc « frx » de `src/fr_act.js` : double
+  distributivité, f(x), exposant négatif d'une base ≠ 10, deux épreuves, ax + b = cx + d en 5e, division par un décimal en 6e, angles
+  inscrits, milieu par le calcul…) ; **défis propres** (PROBX `f.fr`, `f.only`, `Engine.build`) : 6e decdiv, 5e eq1, 4e lectgraph et
+  distrib, **3e fimg et lectgraph (type brevet)** ; leçons du collège réécrites (`LESSON_FR_G` : angles 5e, lectgraph 4e et 3e, affine
+  3e « coefficient directeur », pyth sans 2√5 ; « Cathète » en tête de phrase ; « · » → « × » dans les leçons) ; **ratio remis en 4e**
+  (FR_HIDE[8] = cercthales, milieux).
+- **2nde** (programme 2026) : référentiel corrigé (**12 automatismes AU.19–AU.30 manquaient**, extraction du PDF) ; morceau « fr10 »,
+  clé **FR10** ; `PRETFR10` = **43 notions** (≥ 3 techniques, ≥ 4 formes par niveau ; niveau 1 = automatismes ; ≈ 45 formes
+  nouvelles) ; `FR_HIDE[10]` retire 16 doublons ; `FR_SHOW[10]` (nouveau) reprend pyth, thales, trigo ; hors programme écarté (forme
+  canonique, trinôme, systèmes, perpendiculaires, probabilités totales) ; défis de 2nde pour fimg et lectgraph ; Jour J de 2nde
+  (`JJ_REF_FR` + 10) ; étalons `tools/niveau_fr2nde.md` ; contrôle permanent dans `tests/separation.js`.
+- **Tests** : separation, france, fr2nde, frplace, ref_fr (567 items), corrige_valeur#jeu=fr et #jeu=frl, questions#section=qcm, trous,
+  poids, `tools/poids.py ordre`, test_nom : verts. Poids : 2nde FR **2017 Ko** (plafond fr10 2020, nouveau) ; 6e FR 1621, 5e FR 1655,
+  4e FR 1685, 3e FR 1711 (plafonds +3) ; Tle FR 1987 ; Suisse : 3e Collège et MP 1re +1 (moteur).
+- Planche : `5min2maths-presentation/controle/fr2nde/index.html` (une capture par notion × niveau, défis compris).
+- **À DÉCIDER** : (1) catalogue de 2nde réduit à 43 notions (16 retirées) ; (2) probabilités totales écartées en 2nde ; (3) milieu par
+  le calcul retiré des défis du collège ; (4) notions sans défi au programme (niveau 3 à la place) : écrire des défis ou accepter.
+- **RESTE** : défis de 2nde (decarr, multdiv, rac) et de 5e (probeq, reduire, parenth) ; leçons de 2nde à relire ; figures (histogramme,
+  globe, diagramme en barres).
 
 ## /contenu 04.12 (suite) — 3e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr3_04-12.md`)
 - **Référentiel** : attendus de fin de 3e **2019** (programme 2020, repères 2019 ; le programme 2026 n'entre en 3e qu'en 2028-2029) ;

@@ -143,7 +143,8 @@
           if (fm.size < 4 || tk.size < 3) f4.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st4.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR4.includes(id)) f4.push(id + " : notion de 4e hors du morceau fr4");
-      for (const id of ["cercthales", "milieux", "ratio"]) if (ids.includes(id)) f4.push(id + " : notion retirée de la 4e (FR_HIDE) encore au catalogue");
+      for (const id of ["cercthales", "milieux"]) if (ids.includes(id)) f4.push(id + " : notion retirée de la 4e (FR_HIDE) encore au catalogue");
+      if (!ids.includes("ratio")) f4.push("ratio absent de la 4e (programme 2020, remis le 04.12)");
       for (const r of Referentiel.list(st4.profile, 8)) { if (!Referentiel.plan(st4.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f4.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f4.push("Jour J : pas de question " + r.code); }
       state = sv;
       for (const P of [{ system: "CH", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 6, track: "college" }, { system: "FR", grade: 7, track: "college" }, { system: "FR", grade: 9, track: "college" }, { system: "FR", grade: 10, track: "college" }]) {
@@ -188,6 +189,56 @@
     }
   } catch (e) { f3.push("EXC " + e.message); }
   if (f3.length) errs.push("ÉCHEC 3e française : " + [...new Set(f3)].slice(0, 12).join(" ; "));
+  /* 04.12 après-midi (/contenu, 2nde française « prête pour le test », morceau fr10 de src/fr_act.js ; référentiel : programme 2026,
+     capacités attendues et automatismes) : même contrôle en 2nde (q.fr = [10]) ; ni forme canonique, ni discriminant, ni trinôme, ni
+     système, ni produit scalaire, ni racine cubique, ni probabilités totales ; notions retirées (FR_HIDE[10]) absentes ; Jour J
+     complet ; défis de fimg et lectgraph propres à la 2nde ; formes de 2nde jamais servies ailleurs. */
+  const f10 = [];
+  try {
+    if (typeof PRETFR10 === "undefined" || PRETFR10.length < 35) f10.push("PRETFR10 absent ou incomplet");
+    else {
+      const st10 = Engine.newState({ system: "FR", grade: 10, track: "college", minutes: 5 }); Engine.autoInit(st10); const sv = state; state = st10;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      const H10 = /forme canonique|discriminant|\\Delta\b|trinôme|syst[èe]me d'équations|produit scalaire|\\sqrt\[3\]|racine cubique|probabilités totales|\bJass\b/;
+      for (const id of PRETFR10) { const T = TECH[id]; if (!T || T.length < 3) { f10.push(id + " : TECH de 2nde absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st10, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f10.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(10))) f10.push(id + "@" + d + " forme hors du morceau fr10 " + q.ctx);
+            if (H10.test(String(q.q) + " " + String(q.sol || ""))) f10.push(id + "@" + d + " hors programme de 2nde " + q.ctx); }
+          if (fm.size < 4 || tk.size < 3) f10.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const ids = Engine.catalog(st10.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const id of ids) if (!PRETFR10.includes(id)) f10.push(id + " : notion de 2nde hors du morceau fr10");
+      for (const id of (FR_HIDE[10] || [])) if (ids.includes(id)) f10.push(id + " : notion retirée de la 2nde (FR_HIDE) encore au catalogue");
+      for (const r of Referentiel.list(st10.profile, 10)) { if (!Referentiel.plan(st10.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f10.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f10.push("Jour J : pas de question " + r.code); }
+      if (Referentiel.list(st10.profile, 10).filter((r) => /^2nde\.AU\./.test(r.code)).length < 30) f10.push("automatismes de 2nde incomplets (AU.01–AU.30)");
+      for (const id of ["fimg", "lectgraph"]) for (let sd = 1; sd <= 10; sd++) { const q = Engine.make(st10, id, 4, sd); const t = String(q.q) + " " + String(q.sol || "") + " " + (q.parts || []).map((x) => x.label).join(" "); if (q.d === 4 && !(q.fr && q.fr.includes(10))) f10.push("défi commun servi en 2nde : " + id + " " + q.ctx); if (/a\(x - h\)\^2|forme canonique|exactement un antécédent/.test(t)) f10.push("défi hors programme de 2nde : " + id + " " + q.ctx); }
+      state = sv;
+      for (const P of [{ system: "CH", grade: 10, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 9, track: "college" }, { system: "FR", grade: 11, track: "college" }, { system: "FR", grade: 12, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        for (const id of PRETFR10) for (const d of [1, 2, 3, 4]) for (let sd = 1; sd <= 2; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(10) && !q.fr.includes(P.grade)) f10.push("forme de 2nde servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+    }
+  } catch (e) { f10.push("EXC " + e.message); }
+  if (f10.length) errs.push("ÉCHEC 2nde française : " + [...new Set(f10)].slice(0, 12).join(" ; "));
+  /* 04.12 après-midi (/contenu, restes du collège français) : défis (niveau 4) du collège revus (HORS_FR de src/fr_couv.js, défis
+     propres à une classe : PROBX f.fr) : défis de 6e de decdiv, de 5e de eq1, de 4e de lectgraph et distrib, de 3e de fimg et
+     lectgraph ; aucun défi hors programme servi (division par un décimal en 6e, ax + b = cx + d, opposé d'une somme, angles
+     inscrits, deux épreuves en 5e, f(x), double distributivité, exposant négatif d'une base ≠ 10 en 4e, milieu par le calcul). */
+  const fd = [];
+  try {
+    const own = { 6: ["decdiv"], 7: ["eq1"], 8: ["lectgraph", "distrib"], 9: ["fimg", "lectgraph"] };
+    const HD = { 6: /\\div \d+\{,\}\d|en fonction de n|\(n - 2\)|\)\(\d+ - \d/, 7: /\\times \(-\d|\d+t = \d+ - \d+t|\d+x\s*[+-]\s*\d+ = \d+x|angle inscrit|angle au centre|sans remise|deux dés|\d+x - \(\d+x/, 8: /f\(x\)|\)\s*\(\s*x\s*[+-]|\(x \+ \d+\)\(x|(?:^|[^0-9])[2-9]\^\{-\d|sans remise|deux dés|irréductible|x_B = 2/, 9: /f\(f\(|f\(x\) \\[lg]e\b|g\(x\) \\[lg]e\b|x_B = 2|forme canonique/ };
+    const sv = state;
+    for (const G of [6, 7, 8, 9]) { const so = Engine.newState({ system: "FR", grade: G, track: "college", minutes: 5 }); Engine.autoInit(so); state = so;
+      const ids = Engine.catalog(so.profile).filter((c) => c.current).map((c) => c.id);
+      for (const id of ids) for (let sd = 1; sd <= 8; sd++) { let q; try { q = Engine.make(so, id, 4, sd); } catch (e) { fd.push("EXC défi " + G + " " + id + " " + e.message); continue; }
+        if (!q || q.d !== 4) continue; const t = String(q.q) + " " + String(q.sol || "") + " " + (q.parts || []).map((x) => x.label).join(" ");
+        if (HD[G].test(t)) fd.push("défi hors programme en " + G + " : " + id + " " + q.ctx + " « " + (t.match(HD[G]) || [""])[0] + " »"); }
+      for (const id of own[G]) { let n = 0; for (let sd = 1; sd <= 6; sd++) { const q = Engine.make(so, id, 4, sd); if (q && q.d === 4 && q.fr && q.fr.includes(G)) n++; } if (n < 6) fd.push(id + " : défi propre à la classe " + G + " absent (" + n + "/6)"); } }
+    for (const P of [{ system: "CH", grade: 10, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "FR", grade: 10, track: "college" }]) { const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so); state = so;
+      for (const id of ["decdiv", "eq1", "lectgraph", "distrib", "fimg"]) for (let sd = 1; sd <= 6; sd++) { let q; try { q = Engine.make(so, id, 4, sd); } catch (e) { continue; } if (q && q.fr && !q.fr.includes(P.grade)) fd.push("défi du collège français servi en " + JSON.stringify(P) + " : " + id); } }
+    state = sv;
+  } catch (e) { fd.push("EXC " + e.message); }
+  if (fd.length) errs.push("ÉCHEC défis du collège français : " + [...new Set(fd)].slice(0, 12).join(" ; "));
   const out = (keys.length || errs.length ? "ÉCHEC " + keys.length + " marqueurs de l'autre système\n" : "ok séparation France / romand\n") + errs.join("\n") + "\n" +
     Object.entries(byScr).map(([k, v]) => k + " : " + [...v].join(", ")).join("\n") + (detail ? "\n\n" + keys.map((k) => k + " → « " + found[k] + " »").join("\n") : "");
   document.getElementById("out").textContent = out;

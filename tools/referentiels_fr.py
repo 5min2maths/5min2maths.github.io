@@ -167,7 +167,10 @@ def parse_lycee(text, classe):
                 grp = ""
                 while i < len(L):
                     t = L[i].strip()
-                    if t in doms: break
+                    # 04.12 (/contenu, 2nde) : en 2nde, les automatismes ont aussi des groupes « Géométrie », « Statistiques »,
+                    # « Probabilités » (titres homonymes des domaines) : on ne s'arrête qu'au vrai domaine, suivi de « Objectifs ».
+                    # 1re et Tle inchangées (leur découpage reste celui d'avant).
+                    if t in doms and not (classe == "2nde" and not any(L[j].strip() == "Objectifs" for j in range(i + 1, min(i + 4, len(L))))): break
                     if t and not t.startswith("−") and len(t) < 50 and not t.endswith((".", ";", ":")) and not L[i].startswith("   "):
                         grp = t
                     elif t.startswith("−"):
@@ -298,7 +301,9 @@ FIXES = [("3 × 3 × 3 × 3 = 34", "3 × 3 × 3 × 3 = 3⁴"), ("2² = 4 ; 23 = 
          ("10² = 100 ; 103 = 1 000", "10² = 100 ; 10³ = 1 000"), ("𝑥2 = a", "𝑥² = a"), ("Il factorise une expression du type a - b", "Il factorise une expression du type a² − b²"),
          ("a 2 + 2ab + b 2 = (a + b) 2 a 2 – 2ab + b 2 = (a – b) 2 a 2 – b 2 = (a – b) (a + b)", "a² + 2ab + b² = (a + b)², a² – 2ab + b² = (a – b)², a² – b² = (a – b)(a + b)"),
          ("équations de la forme x = a", "équations de la forme x² = a"), ("ln q n = n ln q", "ln qⁿ = n ln q"),
-         ("t ↦ eat", "t ↦ e^(at)"), ("t ↦ e–kt et t ↦ ekt", "t ↦ e^(–kt) et t ↦ e^(kt)"), ("un+1 = ƒ (un)", "u(n+1) = ƒ(u(n))")]
+         ("t ↦ eat", "t ↦ e^(at)"), ("t ↦ e–kt et t ↦ ekt", "t ↦ e^(–kt) et t ↦ e^(kt)"), ("un+1 = ƒ (un)", "u(n+1) = ƒ(u(n))"),
+         # 04.12 (/contenu, 2nde) : fraction Card(A)/Card(Ω) des automatismes de probabilités, aplatie sur deux lignes
+         ("composent. Card(A)", "composent"), ("Utiliser la relation P(A) = dans le cas de l’équiprobabilité. Card(Ω)", "Utiliser la relation P(A) = Card(A) / Card(Ω) dans le cas de l’équiprobabilité")]
 
 # ---------------- Correspondance attendus → notions de l'app ----------------
 # notion → liste de (motif sur la classe, motif sur le texte de l'attendu), insensible à la casse.

@@ -145,7 +145,7 @@ NIV = ["9", "10", "11", "12", "13", "14", "15", "mp", "fr"]
 # 29.11 (/entretien poids) : paquets propres à UNE classe (banques RICH à grades, invisibles ailleurs : richChapter,
 # src/riche.js) : « 9s » = 9e seule, « 10s » = 10e seule ; ni la France ni les autres classes ne les chargent (tout le code,
 # liens #q-…, les a toujours).
-SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "13o", "14o", "15o", "cos", "10p", "13n", "13c", "mp34", "frx", "fr6", "fr5", "fr4", "fr3"]  # 04.12 (/contenu) : « fr3 » = 3e française seule (morceau de fr_act.js, chargé avec fr6, fr5, fr4)  # 03.12 soir (/contenu) : « fr5 » = 5e française seule (morceau de fr_act.js, chargé avec fr6) ; « fr6 » = 6e française seule (morceau de fr_act.js)  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 03.12 (/contenu) : « 15o » = 4e Collège seule (morceau de riche_col34.js)  # 03.12 (/contenu) : « 13o » = 2e Collège seule (morceau de riche_2c.js) ; « 14o » = 3e Collège seule (morceau de riche_col34.js)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
+SEULS = ["9s", "10s", "11s", "11o", "12s", "12o", "13o", "14o", "15o", "cos", "10p", "13n", "13c", "mp34", "frx", "fr6", "fr5", "fr4", "fr3", "fr10"]  # 04.12 après-midi (/contenu) : « fr10 » = 2nde française seule (morceau de fr_act.js)  # 04.12 (/contenu) : « fr3 » = 3e française seule (morceau de fr_act.js, chargé avec fr6, fr5, fr4)  # 03.12 soir (/contenu) : « fr5 » = 5e française seule (morceau de fr_act.js, chargé avec fr6) ; « fr6 » = 6e française seule (morceau de fr_act.js)  # 02.12 : 10p, 13n, 13c, mp34, frx (DECOUPE_0212)  # 03.12 (/contenu) : « 15o » = 4e Collège seule (morceau de riche_col34.js)  # 03.12 (/contenu) : « 13o » = 2e Collège seule (morceau de riche_2c.js) ; « 14o » = 3e Collège seule (morceau de riche_col34.js)  # 02.12 (/contenu) : « 12o » = 1re Collège seule (formes « prêtes pour le test », morceau de riche_1c.js)  # 30.11 : « 12s » = à partir de la 1re (Collège, MP, France), jamais en 9e–11e ; « cos » = CO 9e–11e seulement (REF_CO)
 CLASSES = {  # mesures du 27.11 (tools/poids.md) : paquets de la classe et des classes inférieures (chargeur du 24.11), plus
     # ceux qui redéfinissent ses notions : 10, 11, 12 en 9e–11e (ch10_no, ch11_*, ch1c_*) ; 13 en 1re (ch2c.js : absval) ;
     # fr en MP 2e–4e (fr_couv.js : quartiles). Vérifié par tools/poids.py ordre (suite de tests).
@@ -162,6 +162,7 @@ for _c in CLASSES:
 CLASSES["FR5"] = CLASSES["FRc"] + ["fr6", "fr5"]  # 03.12 soir (/contenu) : 5e française = collège français + formes de 6e (reprises) + formes de 5e (morceau « fr5 »)
 CLASSES["FR4"] = CLASSES["FRc"] + ["fr6", "fr5", "fr4"]  # 04.12 (/contenu) : 4e française = collège français + formes de 6e et de 5e (reprises) + formes de 4e (morceau « fr4 »)
 CLASSES["FR3"] = CLASSES["FRc"] + ["fr6", "fr5", "fr4", "fr3"]  # 04.12 (/contenu) : 3e française = collège français + formes de 6e, 5e et 4e (reprises) + formes de 3e (morceau « fr3 »)
+CLASSES["FR10"] = CLASSES["FRl"] + ["fr10"]  # 04.12 après-midi (/contenu) : 2nde française = lycée français + formes de 2nde (morceau « fr10 » de fr_act.js)
 CLASSES["FR6"] = CLASSES["FRc"] + ["fr6"]  # 03.12 soir (/contenu) : 6e française = collège français + formes de 6e (morceau « fr6 » de fr_act.js), 6e seule
 TOUS = list(CLASSES)
 assert all(set(v) <= set(NIV + SEULS) for v in CLASSES.values())
@@ -202,6 +203,7 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
 }
 for _v in RETIRE_0212.values():  # 03.12 soir : la 6e française (FR6) perd les mêmes morceaux que le collège français
     if "FRc" in _v: _v.extend(["FR6", "FR5", "FR4", "FR3"])
+    if "FRl" in _v: _v.extend(["FR10"])  # 04.12 après-midi : la 2nde française perd les mêmes morceaux que le lycée français
 def retire(k, sans):
     assert k and k != "x" and all(c in CLASSES for c in sans), (k, sans)
     e = k + "-" + "-".join(sans)
@@ -258,7 +260,7 @@ loader = """<script>
   window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
-    if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade === 7 && C.FR5 ? "FR5" : +p.grade === 8 && C.FR4 ? "FR4" : +p.grade === 9 && C.FR3 ? "FR3" : +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
+    if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade === 7 && C.FR5 ? "FR5" : +p.grade === 8 && C.FR4 ? "FR4" : +p.grade === 9 && C.FR3 ? "FR3" : +p.grade <= 9 ? "FRc" : +p.grade === 10 && C.FR10 ? "FR10" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
     var g = +p.grade, k = g + (p.track === "mp" && g >= 12 ? "mp" : "");
     return C[k] ? k : null;
   }

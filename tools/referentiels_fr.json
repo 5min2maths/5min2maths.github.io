@@ -7088,6 +7088,115 @@
         "affine"
        ],
        "groupe": "Fonctions et représentations"
+      },
+      {
+       "code": "2nde.AU.19",
+       "texte": "Sur une droite graduée, repérer ou placer un point dont l’abscisse est un nombre relatif",
+       "type": "automatisme",
+       "notions": [],
+       "groupe": "Géométrie"
+      },
+      {
+       "code": "2nde.AU.20",
+       "texte": "Dans le plan muni d’un repère orthogonal, lire les coordonnées d’un point donné, placer un point de coordonnées données",
+       "type": "automatisme",
+       "notions": [],
+       "groupe": "Géométrie"
+      },
+      {
+       "code": "2nde.AU.21",
+       "texte": "Calculer des périmètres (polygone et cercle), aires (rectangle, triangle et disque) et des volumes (pavé droit, prisme, cylindre, pyramide, cône et boule)",
+       "type": "automatisme",
+       "notions": [
+        "disque",
+        "aire1",
+        "vol"
+       ],
+       "groupe": "Géométrie"
+      },
+      {
+       "code": "2nde.AU.22",
+       "texte": "Application simple du théorème de Pythagore, du théorème de Thalès",
+       "type": "automatisme",
+       "notions": [
+        "pyth",
+        "thales"
+       ],
+       "groupe": "Géométrie"
+      },
+      {
+       "code": "2nde.AU.23",
+       "texte": "Connaitre et utiliser les lignes trigonométriques dans le triangle rectangle : cosinus, sinus, tangente",
+       "type": "automatisme",
+       "notions": [
+        "trigo"
+       ],
+       "groupe": "Géométrie"
+      },
+      {
+       "code": "2nde.AU.24",
+       "texte": "Lire et commenter des graphiques usuels : • diagramme en barres ; • diagramme circulaire, semi-circulaire ; • courbe, nuage de points (diagramme cartésien)",
+       "type": "automatisme",
+       "notions": [
+        "diagr"
+       ],
+       "groupe": "Statistiques",
+       "saisie": false
+      },
+      {
+       "code": "2nde.AU.25",
+       "texte": "Calculer et interpréter des indicateurs statistiques (moyenne, médiane, quartiles) pour une série statistique (selon la façon dont elle est présentée : données brutes, données regroupées par classes, représentations graphiques)",
+       "type": "automatisme",
+       "notions": [
+        "quartiles"
+       ],
+       "groupe": "Statistiques"
+      },
+      {
+       "code": "2nde.AU.26",
+       "texte": "Comparer des distributions à l’aide de boites à moustaches",
+       "type": "automatisme",
+       "notions": [
+        "quartiles"
+       ],
+       "groupe": "Statistiques",
+       "saisie": false
+      },
+      {
+       "code": "2nde.AU.27",
+       "texte": "Savoir qu’une probabilité est un nombre entre 0 et 1",
+       "type": "automatisme",
+       "notions": [
+        "proba"
+       ],
+       "groupe": "Probabilités"
+      },
+      {
+       "code": "2nde.AU.28",
+       "texte": "Savoir calculer la probabilité de l’évènement contraire",
+       "type": "automatisme",
+       "notions": [
+        "proba"
+       ],
+       "groupe": "Probabilités"
+      },
+      {
+       "code": "2nde.AU.29",
+       "texte": "Calculer la probabilité d’un évènement comme somme des probabilités des issues qui le composent",
+       "type": "automatisme",
+       "notions": [
+        "proba"
+       ],
+       "groupe": "Probabilités"
+      },
+      {
+       "code": "2nde.AU.30",
+       "texte": "Utiliser la relation P(A) = Card(A) / Card(Ω) dans le cas de l’équiprobabilité",
+       "type": "automatisme",
+       "notions": [
+        "proba"
+       ],
+       "groupe": "Probabilités"
       }
      ]
     },
