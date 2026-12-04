@@ -51,6 +51,7 @@ const VISU = (() => {
       moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
       distance: "Valeur absolue : une distance sur la droite graduée",
       limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
+      galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -61,8 +62,8 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
-// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom)
-Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf" });
+// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche)
+Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1696,5 +1697,87 @@ VISU._h = (() => {
   };
   const limiteinf = (box) => limite(box, "inf");
 
-  Object.assign(VISU, { limite, limiteinf });
+  // ---------- 17. Planche de Galton → loi binomiale → courbe en cloche ----------
+  // Planche : 8 rangées de clous, gauche ou droite avec 1/2 ; case k = nombre de « droite » ; C(8 ; k) chemins ; 400 billes
+  // (série à graine fixe : tests reproductibles). Cloche : barres de B(n ; 1/2), n de 1 à 40, à l'échelle d'un écart-type,
+  // et la courbe de la loi normale de même μ et σ. Toujours p = 1/2 (défis de binomiale : B(5 ; 0,3), dé ; jamais de
+  // pourcentage de la règle 68-95-99,7 : défis et prédiction de normale).
+  const rng = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const Cnk = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
+  const binom = (n, k) => Cnk(n, k) / 2 ** n, phi = (t) => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI);
+  const galton = (box, m0 = "planche") => {
+    const n = 8, NMAX = 400, s = 24, CX = 160, BASE = 240, SU = 44, HS = 480, r0 = rng(11);
+    const paths = Array.from({ length: NMAX }, () => Array.from({ length: n }, () => (r0() < 0.5 ? 0 : 1)));
+    const st = { m: m0, N: calme() ? NMAX : 0, n: calme() ? 30 : 1 };
+    box.innerHTML = `<p class="vz-sens">Chaque bille rebondit au hasard ; ensemble, elles dessinent toujours la même forme.</p>
+      ${modes("vue", [["planche", "Planche de Galton"], ["cloche", "Vers la cloche"]], m0)}
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="planche de Galton et histogramme des billes"></svg>
+      ${ctlHtml({ lab: "Billes", min: 0, max: NMAX, step: 1, val: m0 === "planche" ? st.N : st.n })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const o = { min: 0, max: NMAX, dur: 10, pas: 1 };
+    const bx = (k) => CX + (k - n / 2) * s; // centre de la case k
+    const ctl = { st, kind: m0 === "planche" ? "galton" : "cloche", paths, n, s, CX, BASE, SU, HS, bx, binom, phi };
+    // écart le plus grand entre le haut des barres (σ · P(X = k)) et la cloche φ((k − μ) ÷ σ), à l'échelle de la figure
+    ctl.ecart = (m) => { const sg = Math.sqrt(m) / 2; let e = 0; for (let k = 0; k <= m; k++) e = Math.max(e, Math.abs(sg * binom(m, k) - phi((k - m / 2) / sg))); return e; };
+    const draw = () => {
+      let g = "", txt = "";
+      if (st.m === "planche") {
+        const N = st.N, cnt = Array(n + 1).fill(0);
+        for (let i = 0; i < N; i++) cnt[paths[i].reduce((a, b) => a + b, 0)]++;
+        const S = 105 / Math.max(1, ...cnt, (N * Cnk(n, n / 2)) / 2 ** n);
+        ctl.S = S; ctl.cnt = cnt;
+        for (let r = 0; r < n; r++) for (let j = 0; j <= r; j++) g += `<circle cx="${(CX + (j - r / 2) * s).toFixed(1)}" cy="${16 + 13 * r}" r="2.6" class="f-dot vz-clou"/>`;
+        for (let k = 0; k <= n + 1; k++) g += L(CX + (k - n / 2 - 0.5) * s, 118, CX + (k - n / 2 - 0.5) * s, BASE, "f-grid", 1);
+        g += L(CX - (n / 2 + 0.5) * s, BASE, CX + (n / 2 + 0.5) * s, BASE, "f-line", 1.4);
+        for (let k = 0; k <= n; k++) {
+          const h = cnt[k] * S, e = (N * Cnk(n, k) / 2 ** n) * S;
+          if (cnt[k]) g += `<rect x="${(bx(k) - s / 2 + 2).toFixed(1)}" y="${(BASE - h).toFixed(2)}" width="${s - 4}" height="${h.toFixed(2)}" class="vz-a vz-bin" data-k="${k}" data-c="${cnt[k]}"/>`;
+          if (N) g += `<line x1="${(bx(k) - s / 2 + 1).toFixed(1)}" y1="${(BASE - e).toFixed(2)}" x2="${(bx(k) + s / 2 - 1).toFixed(1)}" y2="${(BASE - e).toFixed(2)}" class="f-accent vz-att" stroke-width="2" data-k="${k}"/>`;
+          g += T(bx(k), BASE + 13, String(Cnk(n, k)), "middle", 10, "f-txt vz-cnk");
+        }
+        g += T(CX - (n / 2 + 0.5) * s - 4, BASE + 13, "chemins", "end", 9, "f-txt muted");
+        let ch = "";
+        if (N) { // la dernière bille : son chemin à travers les clous, puis sa case
+          const b = paths[N - 1], pts = [[CX, 3]]; let j = 0;
+          for (let r = 0; r < n; r++) { pts.push([CX + (j - r / 2) * s, 16 + 13 * r - 6]); j += b[r]; }
+          pts.push([bx(j), 116]);
+          g += `<polyline points="${P(pts)}" class="vz-courbe vz-chemin" fill="none" stroke-width="2" data-k="${j}"/><circle cx="${bx(j)}" cy="116" r="5" class="vz-bille" style="fill:var(--gold-deep)"/>`;
+          ch = b.map((x) => (x ? "D" : "G")).join(" ");
+          ctl.dernier = j;
+        }
+        lab.textContent = "Billes : " + N;
+        txt = `<div class="small">① à chaque rangée de clous, la bille part à gauche (G) ou à droite (D) : une chance sur deux</div>`
+          + (N ? `<div class="small">② bille n° ${N} : ${ch} : <b>${ctl.dernier} fois D</b>, elle tombe dans la case ${ctl.dernier} (on compte les cases à partir de 0)</div>` : `<div class="small">② lance les billes (▶) ou fais glisser le curseur</div>`)
+          + `<div class="small">③ case k : il faut k fois D sur ${n} rangées. Il y a C(${n} ; k) chemins (nombres sous les cases), chacun de probabilité (1/2)<sup>${n}</sup> = 1/256 : le nombre X de D suit la <b>loi binomiale B(${n} ; 1/2)</b>, P(X = k) = C(${n} ; k) ÷ 256</div>`
+          + (N >= 100 ? `<div>④ avec ${N} billes, les barres arrivent près des traits rouges (${N} × P(X = k)) : <b class="vz-v">beaucoup de chemins mènent au milieu, un seul à chaque bord</b>.</div>` : "");
+      } else {
+        const m = st.n, sg = Math.sqrt(m) / 2, w = SU / sg, X = (k) => CX + ((k - m / 2) / sg) * SU;
+        g += L(10, BASE, 310, BASE, "f-line", 1.4);
+        for (let k = 0; k <= m; k++) { const x = X(k); if (x - w / 2 < 8 || x + w / 2 > 312) continue;
+          const h = sg * binom(m, k) * HS; g += `<rect x="${(x - w / 2 + (w > 4 ? 0.5 : 0)).toFixed(2)}" y="${(BASE - h).toFixed(2)}" width="${(w - (w > 4 ? 1 : 0)).toFixed(2)}" height="${h.toFixed(2)}" class="vz-a vz-bar" data-k="${k}"/>`; }
+        const cb = []; for (let t = -3.4; t <= 3.4001; t += 0.05) cb.push([CX + t * SU, BASE - phi(t) * HS]);
+        g += `<polyline points="${P(cb)}" class="vz-courbe vz-cloche" fill="none" stroke-width="2.4"/>`;
+        g += L(CX, BASE, CX, BASE + 5, "f-line", 1.4) + T(CX, BASE + 16, "μ", "middle", 12, "f-txt vz-lab");
+        g += L(CX, 36, CX + SU, 36, "f-accent", 1.6) + L(CX, 31, CX, 41, "f-accent", 1.6) + L(CX + SU, 31, CX + SU, 41, "f-accent", 1.6) + T(CX + SU / 2, 28, "σ", "middle", 12, "f-txt f-accent");
+        lab.textContent = "Nombre d'épreuves n = " + m;
+        const sgt = Number.isInteger(sg) ? nb(sg) : "≈ " + nb(sg);
+        txt = `<div class="small">① ${m} épreuve${m > 1 ? "s" : ""}, succès avec la probabilité 1/2 : les barres donnent P(X = k) pour X ∼ B(${m} ; 1/2)</div>`
+          + `<div class="small">② centre μ = np = ${nb(m / 2)} ; largeur σ = √(np(1 − p)) = √${m} ÷ 2 ${Number.isInteger(sg) ? "= " : ""}${sgt}</div>`
+          + `<div class="small">③ on dessine toujours à la même échelle (une largeur σ) : plus n est grand, plus les barres épousent la courbe en cloche</div>`
+          + (m >= 20 ? `<div>④ <b class="vz-v">pour n grand, la loi binomiale ressemble à la loi normale de moyenne μ et d'écart-type σ</b> : la courbe en cloche.</div>` : "");
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const v = st.m === "planche" ? st.N : st.n; if (+rg.value !== v) rg.value = v;
+    };
+    const set = (v) => { if (st.m === "planche") st.N = Math.max(0, Math.min(NMAX, Math.round(+v))); else st.n = Math.max(1, Math.min(40, Math.round(+v))); draw(); };
+    const mode = (m) => { st.m = m; press(box, ".vz-mode", m); const pl = m === "planche";
+      rg.min = o.min = pl ? 0 : 1; rg.max = o.max = pl ? NMAX : 40; o.dur = pl ? 10 : 8; rg.setAttribute("aria-label", pl ? "Billes" : "Nombre d'épreuves n"); draw(); };
+    segOn(box, ".vz-mode", mode);
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    mode(m0); anime(box, o, () => (st.m === "planche" ? st.N : st.n), set);
+    box.__visu = ctl; return ctl;
+  };
+  const cloche = (box) => galton(box, "cloche");
+
+  Object.assign(VISU, { limite, limiteinf, galton, cloche });
 })();
