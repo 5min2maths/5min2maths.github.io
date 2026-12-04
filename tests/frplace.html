@@ -19,7 +19,8 @@ try {
   /* Notions « de l'année » : celles de la classe, plus les automatismes repris (againFR) ; jamais une notion d'une classe supérieure. */
   for (const g of [10, 11, 12]) { const c = cat(g);
     for (const x of c) { const n = NOTIONS.find((y) => y.id === x.id); ok(n.FR[0] <= g, g + " : notion d'une classe supérieure au catalogue : " + x.id); }
-    for (const id of PLACE[g]) ok(c.some((x) => x.id === id && x.current), g + " : " + id + " n'est pas « de l'année »");
+    /* 04.12 après-midi (/contenu, 2nde « prête pour le test ») : ineq, racinv, probaxiomes, doublons d'ineq1, fref, proba / probcond, retirés du catalogue de 2nde (FR_HIDE[10]) */
+    for (const id of PLACE[g]) if (!(typeof FR_HIDE !== "undefined" && (FR_HIDE[g] || []).includes(id))) ok(c.some((x) => x.id === id && x.current), g + " : " + id + " n'est pas « de l'année »");
     log.push(["2nde", "1re", "Tle"][g - 10] + " : " + c.length + " notions, " + c.filter((x) => x.current).length + " de l'année"); }
   /* Hors programme français (ou écrites à la suisse) : jamais au catalogue du lycée */
   const HP = ["vecteurs", "sinlaw", "recip", "expo", "modexp", "trigcercle", "trigassoc", "trigfn", "trigeq", "log", "sys2", "sys3", "sysprob", "sysgraph"];

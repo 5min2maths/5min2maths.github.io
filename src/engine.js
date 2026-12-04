@@ -551,7 +551,9 @@ const Engine = {
       const coYear = this.coChap(profile, n.id, true);
       // 22.11 (seconde FR) : « again » liste des années suisses ; pour la France, on lit againFR (sinon une notion reprise en 10e
       // suisse devenait « de l'année » en 2nde, grade 10 aussi).
-      const again = sesa || coYear || (profile.track !== "mp" && ((profile.system === "FR" ? n.againFR : n.again) || []).includes(profile.grade));
+      /* 04.12 après-midi (/contenu, 2nde française) : FR_SHOW[classe] = notions d'une classe antérieure reprises comme « de l'année » dans une
+         classe française (automatismes de géométrie de 2nde : pyth, thales, trigo ; morceau fr10 de fr_act.js) */
+      const again = sesa || coYear || (profile.track !== "mp" && ((profile.system === "FR" ? n.againFR : n.again) || []).includes(profile.grade)) || (profile.system === "FR" && typeof FR_SHOW !== "undefined" && (FR_SHOW[profile.grade] || []).includes(n.id));
       /* 28.11 (nickel 10e, ch. 7) : exemple de la notion propre à la classe (TXT_CO : « Développer » sans double distributivité en 10e) */
       const tc = txtCO(profile, n.id), ex = tc && tc.ex ? tc.ex : n.ex;
       /* 26.11 : libellé du collège français (fr_couv.js) ; 29.11 : libellé propre à la classe (TXT_CO, « Prouver en algèbre » en 11e) */
@@ -940,7 +942,7 @@ const Engine = {
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */
-    if (p && p.system === "FR" && typeof FR_NOTES === "function") { const r = FR_NOTES(id, q); if (r) q = r; }
+    if (p && p.system === "FR" && typeof FR_NOTES === "function") { const r = FR_NOTES(id, q); if (r) q = q.fr && !r.fr ? Object.assign(r, { fr: q.fr }) : r; } /* 04.12 (/contenu) : la forme remplacée garde sa classe (q.fr, 2nde) */
     /* 26.11 (revue p3, n° 1, trace de Théo : piège « −1/a, c'est pour perpendiculaire » en 2nde) : profil français, un message
        de piège ou un indice qui parle d'un contenu hors programme de la classe est retiré (le retour générique reste). */
     if (p && p.system === "FR" && p.grade) {
@@ -1091,7 +1093,12 @@ const Engine = {
       /* 26.11 (revue p3, n° 11 : « 2(x + 2)(x) », « (x)(x − 6) = 0 ») : facteur x écrit en tête, sans parenthèses */
       .replace(/(^|[^\w)}'′\\])(-?(?:\d+|[ak])?)((?:\([^()]*\)){2,})/g, (m, b, c, g) => { const fs = g.match(/\([^()]*\)/g); if (fs.filter((f) => f === "(x)").length !== 1 || fs.length < 2 || /\\|∘/.test(g)) return m; return b + c + "x" + fs.filter((f) => f !== "(x)").join(""); });
     /* 25.11 : PROBX (variantes.js, audit 9e–10e) = défis ajoutés, réservés à certaines classes (p.co). */
-    if (level === 4 && hasProb(id)) { const p = moneyQ(R.pick(probList(id).concat(((typeof PROBX !== "undefined" && PROBX[id]) || []).filter((f) => !f.co || !prof || (prof.system === "CH" && prof.track !== "mp" && f.co.includes(prof.grade)))))()); /* 01.12 soir : un défi dont la fonction porte f.co (9e, paquet 9s) n'entre pas dans le tirage d'une autre classe (comme en ligne, où le paquet n'est pas chargé) */ /* 26.11 : TeX visible hors formule (plainTeX, generators.js) */
+    /* 04.12 (/contenu, défis du collège français) : un défi dont la fonction porte f.fr (classes FR) n'entre que dans le tirage de ces
+       classes ; f.only : pour elles, seuls ces défis (les autres défis de la notion sont hors programme). Sans effet ailleurs. */
+    const frOwn = (f) => !!(f.fr && prof && prof.system === "FR" && f.fr.includes(prof.grade));
+    let pl = level === 4 && hasProb(id) ? probList(id).concat(((typeof PROBX !== "undefined" && PROBX[id]) || []).filter((f) => (!f.co || !prof || (prof.system === "CH" && prof.track !== "mp" && f.co.includes(prof.grade))) && (!f.fr || frOwn(f)))) : [];
+    if (pl.some((f) => f.only && frOwn(f))) pl = pl.filter((f) => f.only && frOwn(f));
+    if (pl.length) { const p = moneyQ(R.pick(pl)()); /* 01.12 soir : un défi dont la fonction porte f.co (9e, paquet 9s) n'entre pas dans le tirage d'une autre classe (comme en ligne, où le paquet n'est pas chargé) */ /* 26.11 : TeX visible hors formule (plainTeX, generators.js) */
       const P = { ...p, q: tidy(plainTeX(p.q)), sol: tidy(plainTeX(p.sol)), hints: (p.hints || []).map(plainTeX) }; if (p.parts) P.parts = p.parts.map((x) => ({ ...x, label: plainTeX(x.label) }));
       return { ...P, id, d: 4, seed, code, spec: { kind: "multi" }, hint: P.hints[0] }; }
     // Pas de question triviale (règle du 14.11 : la trivialité fait décrocher) : tirage refait, de façon

@@ -284,6 +284,9 @@ function frDom(el) {
       const nx = n.nextSibling && n.nextSibling.nodeType === 1 ? n.nextSibling.textContent : "";
       if (/^[\d?(]/.test(nx)) r = r.replace(/(\d|\))\s·\s*$/, "$1 × ");
       if (/^\s*·\s\d/.test(r) && !n.previousSibling) r = r.replace(/^(\s*)·\s/, "$1× ");
+      /* 04.12 après-midi (/contenu, leçons du collège français) : dans une leçon, « · » entre deux termes est toujours un produit
+         (« base · hauteur ÷ 2 », « π · r² », « x² · x³ », « ⅓ · base », « 10³ · 10⁵ ») : en France, « × ». */
+      r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, "$1 × ");
     }
     if (r !== v) n.nodeValue = r; }
 }
@@ -1820,13 +1823,20 @@ function sentences(t) {
    leçon du collège français pour une notion dont le libellé change avant la 2nde (labelFR, src/fr_couv.js). */
 const LESSON_FR_COL = { quartiles: L_("Étendue et médiane", "Deux nombres pour résumer une série.", "Trie d'abord la série. Étendue : la plus grande valeur moins la plus petite. Médiane : la valeur du milieu ; avec un effectif pair, la moyenne des deux valeurs centrales.",
   ["2, 3, 5, 8, 9 : étendue \\(9 - 2 = 7\\), médiane \\(5\\)", "4, 6, 9, 13 : médiane \\(\\frac{6 + 9}{2} = 7{,}5\\)"], "Chercher la médiane sans avoir trié la série.") };
+/* 04.12 après-midi (/contenu, restes du collège français) : leçons écrites pour une classe du collège français, quand la leçon
+   commune est écrite à la suisse ou hors programme de la classe (angles inscrits en 5e ; f(x), « zéros », variations en 4e ;
+   « pente » en 3e ; racine simplifiée 2√5 en 4e–3e). LESSON_FR_G[id] = [{ g: classes FR, L: leçon, act: garder la leçon
+   active (Manipule), écrite sans ces mots }]. Sans l'entrée act, ni leçon active ni figure de la leçon commune. Suisse et
+   autres classes françaises inchangées. */
+const frG = (id) => { const E = typeof LESSON_FR_G !== "undefined" && LESSON_FR_G[id], p = state && state.profile; return (E && p && p.system === "FR" && E.find((e) => e.g.includes(p.grade))) || null; };
 const frCol = (id) => { const n = LESSON_FR_COL[id] && state && state.profile && state.profile.system === "FR" && NOTIONS.find((x) => x.id === id); return !!(n && n.labelFR && state.profile.grade < n.labelFR[0]); };
-const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : LESSONS[id]);
-const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frCol(id);
+const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : frG(id) ? frG(id).L : LESSONS[id]);
+const frNoAct = (id) => frCol(id) || !!(frG(id) && !frG(id).act);
+const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frNoAct(id);
 function lessonBody(id) {
   const L = lessonOf(id);
   if (!L) return "";
-  const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frCol(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
+  const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
   const act = activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
   return `<p>${L.intro}</p>${act || fig}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>

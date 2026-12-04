@@ -38,10 +38,11 @@ const HORS_FR = {
   eq2fact: [["ramener-zero", 11], ["trinome", 11], ["trinome-simple", 11], ["erreur", 11], ["facteur-num", 11]],
   fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11],
     /* 04.12 (/contenu, 3e française) : défis de fimg = composée f(f(x)) et forme canonique (2nde) ; défis de lectgraph =
-       inéquations f(x) ≤ g(x) lues sur un graphique (2nde) : hors des attendus 2019 de 3e (la 3e passe au niveau 3). En 3e
-       seulement (Engine.curProf, profil du tirage en cours, posé par Engine.build) : les autres classes ne changent pas. */
-    [(q) => q.d === 4 && typeof Engine !== "undefined" && !!Engine.curProf && Engine.curProf.grade === 9, 99]],
-  lectgraph: [[(q) => q.d === 4 && typeof Engine !== "undefined" && !!Engine.curProf && Engine.curProf.grade === 9 && ["infeg", "supeg", "inf", "sup"].includes(q.ctx), 99]],
+       inéquations f(x) ≤ g(x) lues sur un graphique (2nde) : hors des attendus 2019 de 3e. 04.12 après-midi (/contenu, restes du
+       collège) : écartés avant la 2nde (seule la 3e les servait), la 3e a ses défis (q.fr = [9], morceau fr3 de fr_act.js). */
+    [(q) => q.d === 4 && !q.fr, 11]],
+  /* 04.12 après-midi : idem en 2nde (forme canonique a(x − h)² + k, trinôme : 1re) ; la 2nde a ses défis (q.fr = [10], morceau fr10) */
+  lectgraph: [[(q) => q.d === 4 && !q.fr && ["infeg", "supeg", "inf", "sup"].includes(q.ctx), 11]],
   /* 04.12 (/contenu, rapport fr4 « Reste ») : défis de volcone qui parlent de boule ou de sphère (volume d'une boule : 3e.GM.01) : pas avant la 3e */
   volcone: [[(q) => q.d === 4 && /\bboules?\b|sphère/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ")), 9]],
   /* équations avec radical (√x = x − 12, solutions parasites) : hors programme français ; 12/x = x − 1 : trinôme (1re) */

@@ -45,7 +45,11 @@ ORDRE_LY = ["Automatismes", "Nombres et calculs", "Algèbre", "Algèbre et géom
 # (decmul : 0,4 × 0,3 = 0,1 × 0,1 × 12, aire d'un rectangle), 6e.NC.39 sens d'un pourcentage (pct : a % = a/100, 25 % = ¼),
 # 6e.PF.04 tableau de proportionnalité (proptab : compléter, reconnaître ; prop).
 # 04.12 (/contenu, 3e française) : 3e-2019.NC.05 décomposer en produit de facteurs premiers (premiers, formes de 3e « decomp3 »).
-SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05"}
+# 04.12 après-midi (/contenu, 2nde) : lire des graphiques usuels (statfreq : diagramme circulaire ; lectgraph : courbes), comparer des
+# boîtes à moustaches (quartiles : lire une boîte), représenter un intervalle, appartenance (ensembles), lire les coordonnées d'un
+# vecteur (vect3e, « lire »), f(x) = k et f(x) < k (fref, lectgraph), compléter un tableau croisé (probcond, « case-manquante »),
+# lire, compléter un programme (algopy) : entraînés par des questions de l'app.
+SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05", "2nde.AU.24", "2nde.AU.26", "2nde.NC.04", "2nde.GE.02", "2nde.AN.04", "2nde.SP.08", "2nde.AP.05"}
 
 
 def known_ids():

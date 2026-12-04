@@ -6,8 +6,8 @@
   const out = [], bad = [];
   const ok = (c, m) => { if (!c) bad.push(m); };
   /* Comptes du JSON (25.11) : 6e 94 (cycle 3 2025) ; 5e 151 (cycle 4 2026) ; 4e 64 et 3e 53 (attendus 2019) ;
-     2nde 79, 1re 60, Tle 54 (programmes 2026, automatismes compris). */
-  const EXP = [["6e", 6, 94], ["5e", 7, 151], ["4e", 8, 64], ["3e", 9, 53], ["2nde", 10, 79], ["1re", 11, 60], ["Tle", 12, 54]];
+     2nde 91, 1re 60, Tle 54 (programmes 2026, automatismes compris ; 04.12 : 2nde + 12 automatismes de géométrie, statistiques, probabilités, AU.19–AU.30). */
+  const EXP = [["6e", 6, 94], ["5e", 7, 151], ["4e", 8, 64], ["3e", 9, 53], ["2nde", 10, 91], ["1re", 11, 60], ["Tle", 12, 54]];
   const OLDS = { 6: 0, 7: 1, 8: 1, 9: 1, 10: 1, 11: 2, 12: 3 };
   const P = (grade) => ({ system: "FR", grade, track: "college", minutes: 5 });
   const overflow = () => {
@@ -17,7 +17,7 @@
   };
   const fresh = (p) => { state = Engine.newState(p); Engine.autoInit(state); state.placed = true; };
   try {
-    ok(REF_FR.c.length === 555, "555 items dans REF_FR (" + REF_FR.c.length + ")");
+    ok(REF_FR.c.length === 567, "567 items dans REF_FR (" + REF_FR.c.length + ")");
     const ids = new Set(NOTIONS.map((n) => n.id));
     for (const [lab, g, n] of EXP) {
       const p = P(g), L = Referentiel.list(p);
