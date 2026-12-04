@@ -5,7 +5,7 @@ Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
 Dernière mise à jour : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
-Dernière mise à jour : 04.12.2026 (agent /contenu, 4e française « prête pour le test ») ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 04.12.2026 (agent /contenu, 3e française « prête pour le test ») ; avant : 04.12.2026 (agent /contenu, 4e française « prête pour le test ») ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -55,6 +55,30 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 04.12 (suite) — 3e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr3_04-12.md`)
+- **Référentiel** : attendus de fin de 3e **2019** (programme 2020, repères 2019 ; le programme 2026 n'entre en 3e qu'en 2028-2029) ;
+  étalon du niveau 3 et des défis : le brevet. Étalons `tools/niveau_fr3.md`.
+- **Morceau « fr3 »** de `fr_act.js`, clé **FR3** = collège français + fr6 + fr5 + fr4 + fr3 (la 3e reprend les formes de 4e : niveau 1
+  de 3e = niveau 2 de 4e…) ; `PRETFR3` = les **57 notions** du catalogue de 3e, chacune ≥ 3 techniques et ≥ 4 formes par niveau ;
+  ≈ 45 formes nouvelles (exposants négatifs, balle qui rebondit, décomposition, ampoules et engrenages, irréductible, côté au
+  millimètre, bactéries, histogrammes, deux enfants, urne avec remise, stabilisation des fréquences, notation g(3) = 15,
+  antécédents par le calcul, signes de a et b, linéarité, × 0,85 = − 15 %, récupérateur d'eau rentable, pavé évidé, boîte de
+  trois boules, débit d'un fleuve, temps de réaction, sections planes, latitude et longitude, rotations sans coordonnées, quel
+  rapport vaut cos / sin / tan). « irréductible » (pas « simplifiée au maximum ») ; « coefficient directeur » (pas « pente »).
+- **Hors programme écarté** : quartiles, inéquations, systèmes, vecteurs, arbres, ∩ / ∪, racine cubique, a√b, tableau de variations,
+  composée, tangente, images de points par une rotation ou une homothétie, aire de la sphère. **Catalogue** : `FR_HIDE[9]` retire
+  cercthales, milieux, ineq1, vecgeo ; **ratio gardé** (au programme 2020). Libellés de 3e : `labelG[9]`.
+- **Jour J de 3e** : `JJ_REF_FR = [6, 7, 8, 9]` ; 40 attendus saisissables, 40 avec une question (EG.03 → repere ; NC.05 saisissable).
+- **Défis** : fimg (composée) et lectgraph (inéquations) non servis en 3e ; **4e : défis de volcone avec une boule retirés** (« Reste » fr4).
+- **Tests** : separation (contrôle permanent de 3e), france, ref_fr, corrige_valeur#jeu=fr, questions#section=qcm, poids,
+  `tools/poids.py ordre`, test_nom : verts. Poids : 3e FR 1700 Ko (plafond fr9 1703, nouveau) ; autres classes inchangées.
+- Planche : `5min2maths-presentation/controle/fr3/index.html` (171 captures, une par notion × niveau).
+- **À DÉCIDER** : (1) cercthales, milieux, ineq1, vecgeo hors de la 3e ; (2) **ratio** gardé en 3e (programme 2020) — le remettre en
+  4e aussi ? ; (3) rotations / homothéties sans coordonnées, aire de la sphère retirée ; (4) pas de défi fimg / lectgraph en 3e.
+- **RESTE** : défis de 4e hors programme signalés (lectgraph f(x), fracconv, puiss, distrib, progcalc, structexpr, automat,
+  quartiles : sonde `_def34.html#g=8`) ; défis de 3e pour fimg et lectgraph ; figures (histogramme, globe) ; leçons de 3e
+  écrites à la suisse ; 2nde puis lycée.
 
 ## /contenu 04.12 — 4e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr4_04-12.md`)
 - **Référentiel** : attendus de fin de 4e **2019** (programme 2020, repères 2019 ; le programme 2026 n'entre en 4e qu'en 2027-2028).
