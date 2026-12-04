@@ -1236,6 +1236,8 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .fig .vz-vv { stroke: var(--gold-deep); fill: var(--gold-deep); }
 .fig .vz-vs { stroke: var(--margin); fill: var(--margin); }
 .fig .vz-copie { opacity: 0.6; }
+.fig .vz-p { fill: var(--blue); }
+.fig .vz-milieu { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
 .fig text.vz-vu { fill: var(--blue); stroke: var(--card); }
 .fig text.vz-vv { fill: var(--gold-deep); stroke: var(--card); }
 .fig text.vz-vs { fill: var(--margin); stroke: var(--card); }

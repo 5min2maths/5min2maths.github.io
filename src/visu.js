@@ -46,6 +46,7 @@ const VISU = (() => {
       factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
       arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
       parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
+      reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -63,8 +64,9 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
-// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs
-Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs" });
+// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque
+Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
+  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1375,5 +1377,55 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { parabole, cercletrig, vecteurs });
+  // ---------- 12. Réciproque = symétrie par rapport à y = x : on échange les coordonnées ----------
+  // f(x) = 0,5x + 2 (réciproque 2x − 4), x² sur x ≥ 0 (√x), eˣ (ln x). Jamais les fonctions des défis (2x + 1, 3x − 4,
+  // x³ + 1, 2x + 3, 3x − 6, 5x + 2, 2ˣ). Le curseur promène P sur la courbe de f ; son image P' laisse une trace : f⁻¹.
+  const FR = {
+    aff: { t: "0,5x + 2", f: (x) => 0.5 * x + 2, g: (x) => 2 * x - 4, a0: -3, a1: 7, inv: "f⁻¹(x) = 2x − 4", fn: "f(x) = 0,5x + 2", lf: [-2.6, 1.4, "start"], lg: [1.4, -2.4, "start"] },
+    car: { t: "x² (x ≥ 0)", f: (x) => x * x, g: Math.sqrt, a0: 0, a1: 2.6, inv: "f⁻¹(x) = √x", fn: "f(x) = x², pour x ≥ 0", lf: [2.2, 6.2, "end"], lg: [6, 2.9, "middle"] },
+    exp: { t: "eˣ", f: Math.exp, g: Math.log, a0: -3, a1: 1.9, inv: "f⁻¹(x) = ln x", fn: "f(x) = eˣ", lf: [1.45, 5.8, "end"], lg: [6, 2.3, "middle"] } }; // lf, lg : place des noms f et f⁻¹
+  const reciproque = (box, m0 = "aff", kind = "reciproque") => {
+    const st = { m: m0, t: calme() ? 100 : 45 };
+    const XA = -3, XB = 7, u = 28, X = (x) => 18 + (x - XA) * u, Y = (y) => 8 + (XB - y) * u;
+    box.innerHTML = `<p class="vz-sens">La réciproque défait ce que fait f. Sur le graphique, on échange x et y : c'est un reflet dans le miroir y = x.</p>
+      <div class="seg vz-mode" role="group" aria-label="fonction">${Object.entries(FR).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === m0}">${v.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 296" role="img" aria-label="courbe d'une fonction et de sa réciproque, symétriques par rapport à la droite y = x"></svg>
+      ${ctlHtml({ lab: "Le point P parcourt la courbe de f", min: 0, max: 100, step: 1, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const ctl = { st, kind, FR, X, Y, a: () => { const F = FR[st.m]; return Math.round((F.a0 + ((F.a1 - F.a0) * st.t) / 100) * 100) / 100; } }; // a au centième (lu exactement)
+    const ex = (v) => Math.abs(v - Math.round(v * 100) / 100) < 1e-9; // exact au centième : « = », sinon « ≈ »
+    const draw = () => {
+      const F = FR[st.m], a = ctl.a(), b = F.f(a), t = st.t;
+      let g = grille(X, Y, XA, XB, XA, XB);
+      g += T(X(1), Y(0) + 12, "1", "middle", 9, "f-txt muted f-tick") + T(X(0) - 4, Y(1) + 3, "1", "end", 9, "f-txt muted f-tick");
+      g += L(X(XA), Y(XA), X(XB), Y(XB), "f-line", 1.4, "6 4") + T(X(-2.2) + 8, Y(-2.2) + 4, "y = x", "start", 11, "f-txt vz-lab f-halo-t");
+      for (const pts of courbe(F.f, X, Y, F.a0, F.a1, XA, XB)) g += `<polyline points="${P(pts)}" class="f-blue vz-f" stroke-width="2.6" fill="none"/>`;
+      // trace de f⁻¹ : images (f(s) ; s) des points déjà parcourus
+      const tr = []; for (let i = 0; i <= 120; i++) { const s = F.a0 + ((a - F.a0) * i) / 120; tr.push([X(F.f(s)), Y(s)]); }
+      if (t > 0) g += `<polyline points="${P(tr)}" class="f-accent vz-finv" stroke-width="2.6" fill="none"/>`;
+      if (t >= 100) g += T(X(F.lg[0]), Y(F.lg[1]), "f⁻¹", F.lg[2], 13, "f-txt f-accent f-halo-t");
+      g += T(X(F.lf[0]), Y(F.lf[1]), "f", F.lf[2], 13, "f-txt f-blue f-halo-t");
+      // P, P', le segment PP' et son milieu sur y = x
+      const m = (a + b) / 2;
+      g += L(X(a), Y(b), X(b), Y(a), "f-grid", 1.4, "3 3") + `<rect x="${(X(m) - 3).toFixed(1)}" y="${(Y(m) - 3).toFixed(1)}" width="6" height="6" class="vz-milieu" data-x="${+m.toFixed(9)}" transform="rotate(45 ${X(m).toFixed(1)} ${Y(m).toFixed(1)})"/>`;
+      g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="5" class="vz-p" data-x="${+a.toFixed(9)}" data-y="${+b.toFixed(9)}"/>` + T(X(a) - 8, Y(b) - 7, "P", "end", 13, "f-txt vz-lab f-halo-t");
+      g += `<circle cx="${X(b).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="5" class="f-dot vz-p2" data-x="${+b.toFixed(9)}" data-y="${+a.toFixed(9)}"/>` + T(X(b) + 8, Y(a) + 14, "P'", "start", 13, "f-txt vz-lab f-halo-t");
+      svg.innerHTML = g;
+      const c = (v) => (ex(v) ? "" : "≈ ") + nb(v), A = c(a), B = c(b);
+      out.innerHTML = `<div class="small">① la courbe de <b>${F.fn}</b> et le miroir : la droite y = x</div>`
+        + `<div class="small">② P est sur la courbe de f : <b>P(${A} ; ${B})</b>, car f(${A}) ${ex(b) ? "=" : "≈"} ${nb(b)}</div>`
+        + `<div class="small">③ on échange les coordonnées : <b>P'(${B} ; ${A})</b>, donc f⁻¹(${B}) ${ex(a) ? "=" : "≈"} ${nb(a)}. P et P' sont symétriques : la droite y = x coupe [PP'] en son milieu, à angle droit</div>`
+        + (t >= 100 ? `<div><b class="vz-v">Tous les points P' forment la courbe de ${F.inv} : le reflet de celle de f.</b></div>` : `<div class="small muted">④ fais avancer P : la trace de P' dessine la courbe de f⁻¹</div>`)
+        + (st.m === "car" ? `<div class="small">On garde x ≥ 0 : sinon deux nombres ont le même carré (2² = (−2)² = 4) et on ne saurait pas revenir.</div>` : "");
+      if (+rg.value !== t) rg.value = t;
+    };
+    const set = (v) => { st.t = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 100, dur: 8, pas: 1 }, () => st.t, set);
+    box.__visu = ctl; return ctl;
+  };
+  const expln = (box) => reciproque(box, "exp", "expln");
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln });
 })();
