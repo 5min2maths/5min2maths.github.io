@@ -383,7 +383,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
   <button class="btn-primary btn-big" id="go" hidden>${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
   const $ = (s) => document.getElementById(s);
   if (inSess) $("lstop").onclick = sessStop;
-  if (vz) VISU[vz]($("vz"));
+  if (vz) VISU.mount($("vz"), vz); /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
   const reveal = (el) => { el.hidden = false; el.classList.add("pop"); setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
   const finish = () => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3")); typeset($("s3")); } $("go").hidden = false; };
   // Défi : formules \( … \) rendues (ex. fractions, 22.11), sinon texte brut.

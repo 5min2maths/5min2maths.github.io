@@ -1217,3 +1217,8 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 /* 02.12 : sujet blanc d'évaluation bilan en trois niveaux (★ application directe, ★★ enchaînements, ★★★ problèmes) */
 .evc-st { color: var(--gold-ink); font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
 .evc-lv-h { margin: 6px 0 0; font-size: 1rem; border-left: 4px solid var(--gold); padding-left: 8px; }
+/* 04.12 : factorisation (tuile en trop), système, Archimède (filet versé), fréquence (courbe) ; choix entre deux visualisations */
+.fig .vz-trop { stroke: var(--bad); stroke-width: 2.4; }
+.fig .vz-verse { stroke: var(--blue); stroke-width: 4; opacity: 0.6; stroke-linecap: round; }
+.fig .vz-courbe { stroke: var(--gold-deep); stroke-width: 2; }
+.vz-quel button { min-height: 44px; }
