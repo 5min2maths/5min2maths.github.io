@@ -45,7 +45,7 @@ const VISU = (() => {
       agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre",
       factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
       arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
-      parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin",
+      parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -63,8 +63,8 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
-// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique
-Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig" });
+// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs
+Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1288,5 +1288,92 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { parabole, cercletrig });
+  // ---------- 11. Vecteurs : somme (parallélogramme, Chasles), produit par un réel k (négatif compris) ----------
+  // Somme : u = (5 ; 1), v = (2 ; 4) ; k · u : u = (2 ; 1), k de −2 à 2 (jamais les vecteurs des défis de la leçon vecteurs :
+  // (1 ; 3), (4 ; 1), A(−2 ; −1) → B(3 ; 3), (2 ; 3)).
+  // Somme : étapes 0 à 300 (① les deux vecteurs ② on les recopie bout à bout ③ la diagonale / le raccourci ④ les composantes).
+  const vecteurs = (box) => {
+    const U = [5, 1], V = [2, 4], W = [2, 1], A = [1, 1], O2 = [5, 3], st = { m: "para", p: calme() ? 300 : 0, k: calme() ? 2 : -2 };
+    const XA = -1, XB = 11, YA = -1, YB = 7, u = 26, X = (x) => 4 + (x - XA) * u, Y = (y) => 6 + (YB - y) * u;
+    const vec = (t) => `<span class="vz-vec">${t}</span>`;
+    box.innerHTML = `<p class="vz-sens">Un vecteur, c'est un déplacement : une direction, un sens, une longueur. On peut le déplacer sans le changer.</p>
+      <div class="seg vz-mode" role="group" aria-label="opération">${[["para", "Parallélogramme"], ["chasles", "Chasles"], ["k", "k · u"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="vecteurs dans un quadrillage"></svg>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "vecteurs", U, V, W, A, O2, X, Y };
+    const cl = (v) => Math.max(0, Math.min(1, v)), ease = (e) => e * e * (3 - 2 * e);
+    // flèche de p à q (en unités) ; data-id, data-a (origine), data-b (extrémité) pour les tests
+    const fl = (p, q, cls, w, id) => { const x1 = X(p[0]), y1 = Y(p[1]), x2 = X(q[0]), y2 = Y(q[1]), d = Math.hypot(x2 - x1, y2 - y1);
+      const dat = id ? ` data-id="${id}" data-a="${p.map((z) => +z.toFixed(9))}" data-b="${q.map((z) => +z.toFixed(9))}"` : "";
+      if (d < 1) return `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.5" class="${cls} vz-fl"${dat}/>`;
+      const ex = (x2 - x1) / d, ey = (y2 - y1) / d, hl = Math.min(11, d * 0.45), hw = hl * 0.5, bx = x2 - ex * hl, by = y2 - ey * hl;
+      return `<g class="vz-fl"${dat}><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="${cls}" stroke-width="${w}"/><polygon points="${P([[x2, y2], [bx - ey * hw, by + ex * hw], [bx + ey * hw, by - ex * hw]])}" class="${cls}" stroke-width="1"/></g>`; };
+    // nom d'un vecteur dans la figure : lettres et petite flèche au-dessus
+    const nom = (x, y, t, cls) => { const w = t.length * 6.4; return T(x, y, t, "middle", 13, "f-txt vz-lab f-halo-t " + cls) + `<g class="${cls}">` + L(x - w / 2, y - 13, x + w / 2, y - 13, cls, 1.3) + `<polygon points="${P([[x + w / 2 + 3, y - 13], [x + w / 2 - 2, y - 16], [x + w / 2 - 2, y - 10]])}" class="${cls}"/></g>`; };
+    const add = (p, q, t = 1) => [p[0] + t * q[0], p[1] + t * q[1]];
+    const pt = (p, n, dx, dy) => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" class="f-dot"/>` + T(X(p[0]) + dx, Y(p[1]) + dy, n, "middle", 12, "f-txt vz-lab f-halo-t");
+    const mode = (m) => {
+      st.m = m; press(box, ".vz-mode", m);
+      const k = m === "k"; rg.min = k ? -2 : 0; rg.max = k ? 2 : 300; rg.step = k ? 0.5 : 1; o.min = +rg.min; o.max = +rg.max; o.pas = k ? 0.5 : 1;
+      if (!k) st.p = calme() ? 300 : 0; draw(); };
+    const draw = () => {
+      let g = "";
+      for (let i = XA; i <= XB; i++) g += L(X(i), Y(YA), X(i), Y(YB), "f-grid", 0.5);
+      for (let j = YA; j <= YB; j++) g += L(X(XA), Y(j), X(XB), Y(j), "f-grid", 0.5);
+      let txt = "";
+      if (st.m === "k") {
+        const k = st.k, ku = [k * W[0], k * W[1]];
+        g += fl(O2, add(O2, W), "vz-vu", 2, "u") + nom(X(O2[0] + 1), Y(O2[1] + 0.5) - 10, "u", "vz-vu");
+        if (k) g += fl(O2, add(O2, ku), "vz-vs", 3.6, "ku") + nom(X(O2[0] + ku[0] / 2) + 16 * (k < 0 ? -1 : 1), Y(O2[1] + ku[1] / 2) + 22, "k·u", "vz-vs");
+        g += pt(O2, "", 0, 0);
+        const kt = nb(k), ak = Math.abs(k);
+        lab.textContent = "k = " + kt;
+        txt = `<div class="small">① ${vec("u")} = (${W[0]} ; ${W[1]})</div>`
+          + `<div class="small">② on multiplie chaque composante par k = ${kt} : k · ${vec("u")} = (${kt} · ${W[0]} ; ${kt} · ${W[1]}) = <b class="vz-ku">(${nb(ku[0])} ; ${nb(ku[1])})</b></div>`
+          + (k === 0 ? `<div>k = 0 : le vecteur nul, aucun déplacement.</div>`
+            : `<div>③ ${k > 0 ? "k > 0 : même sens que " + vec("u") : "k < 0 : <b>sens contraire</b> de " + vec("u")}, même direction ; longueur × ${nb(ak)}${ak > 1 ? " (plus long)" : ak < 1 ? " (plus court)" : " (même longueur)"}</div>`);
+      } else {
+        const p = st.p, e1 = ease(cl(p / 100)), e2 = ease(cl((p - 100) / 100)), fin = p >= 200, B = add(A, U), C = add(B, V), S = add(U, V);
+        lab.textContent = "Étapes";
+        if (st.m === "para") {
+          const D = add(A, V);
+          if (p > 0) { g += fl(add(A, U, e1), add(add(A, U, e1), V), "vz-vv vz-copie", 2, "v2") + fl(add(A, V, e1), add(add(A, V, e1), U), "vz-vu vz-copie", 2, "u2"); }
+          g += fl(A, B, "vz-vu", 2.6, "u") + fl(A, D, "vz-vv", 2.6, "v");
+          if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
+          g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "u", "vz-vu") + nom(X(A[0] + V[0] / 2) - 14, Y(A[1] + V[1] / 2), "v", "vz-vv");
+          if (fin) g += nom(X(A[0] + 3.5) - 6, Y(A[1] + 2.5) - 8, "u + v", "vz-vs");
+          g += pt(A, "A", -9, 4);
+          const L1 = ["① " + vec("u") + " et " + vec("v") + " partent du même point A",
+            "② on recopie " + vec("v") + " au bout de " + vec("u") + ", et " + vec("u") + " au bout de " + vec("v") + " : un parallélogramme",
+            "③ la diagonale issue de A, c'est " + vec("u") + " + " + vec("v")];
+          txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
+        } else {
+          const vb = add(A, U, e1);
+          g += fl(A, B, "vz-vu", 2.6, "u") + fl(vb, add(vb, V), "vz-vv", 2.6, "v");
+          if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
+          g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "AB", "vz-vu") + nom(X(vb[0] + V[0] / 2) + 18, Y(vb[1] + V[1] / 2) + 4, "BC", "vz-vv");
+          if (fin) g += nom(X(A[0] + 3.5) - 16, Y(A[1] + 2.5) - 8, "AC", "vz-vs");
+          g += pt(A, "A", -9, 4) + pt(B, "B", 9, 14) + (p >= 100 ? pt(C, "C", 0, -9) : "");
+          const L1 = ["① " + vec("AB") + " = " + vec("u") + " : on va de A à B",
+            "② on place " + vec("v") + " au bout de " + vec("u") + " : " + vec("BC") + " = " + vec("v") + ", on va de B à C",
+            "③ de A à C directement : " + vec("AB") + " + " + vec("BC") + " = " + vec("AC") + " (relation de Chasles)"];
+          txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
+        }
+        if (fin) txt += `<div class="small">④ composantes : ${vec("u")} + ${vec("v")} = (${U[0]} + ${V[0]} ; ${U[1]} + ${V[1]}) = <b class="vz-somme">(${S[0]} ; ${S[1]})</b> : ${S[0]} carreaux à droite, ${S[1]} vers le haut</div>`
+          + `<div><b class="vz-v">${st.m === "para" ? "Les deux chemins (u puis v, v puis u) arrivent au même point" : "Bout à bout : on enchaîne les déplacements"} : ${vec("u")} + ${vec("v")} = (${S[0]} ; ${S[1]})</b></div>`;
+        else if (p <= 0) txt += `<div class="small muted">${vec("u")} = (${U[0]} ; ${U[1]}), ${vec("v")} = (${V[0]} ; ${V[1]}). ▶ ou le curseur</div>`;
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const val = st.m === "k" ? st.k : st.p; if (+rg.value !== val) rg.value = val;
+    };
+    const set = (v) => { if (st.m === "k") st.k = Math.max(-2, Math.min(2, Math.round(+v * 2) / 2)); else st.p = Math.max(0, Math.min(300, Math.round(+v))); draw(); };
+    const o = { min: 0, max: 300, dur: 8, pas: 1 };
+    segOn(box, ".vz-mode", mode);
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, o, () => (st.m === "k" ? st.k : st.p), set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs });
 })();

@@ -277,8 +277,31 @@ for(const m of ["sin","cos"]){CT.mode(m);const f=m==="sin"?Math.sin:Math.cos;
   const sg=(x)=>Math.abs(x)<1e-9?"= 0":x>0?"> 0":"< 0";ok(box.querySelector(".vz-sc").textContent===sg(c)&&box.querySelector(".vz-ss").textContent===sg(s),"trigo "+t+" : signes");
   ok(/① .*② .*③ .*④ /.test(o),"trigo "+t+" : étapes");}}
 CT.mode("sin");CT.set(120);ok(/2e quadrant/.test(box.querySelector(".vz-out").textContent),"trigo 120° : 2e quadrant");CT.set(360);ok(/Période 360°/.test(box.querySelector(".vz-out").textContent),"trigo 360° : période");
+// 2 novodecies (04.12 soir). Vecteurs : flèches lues sur le dessin (origine, extrémité) ; une copie déplacée garde ses
+// composantes ; parallélogramme et bout à bout : extrémité = A + u + v ; k · u (k de −2 à 2) ; dans le quadrillage
+box.innerHTML="";const VE=VISU.vecteurs(box);
+{const fls=()=>{const o={};box.querySelectorAll("svg [data-id]").forEach((e)=>{o[e.dataset.id]={a:e.dataset.a.split(",").map(Number),b:e.dataset.b.split(",").map(Number)};});return o;};
+ const dv=(f)=>[f.b[0]-f.a[0],f.b[1]-f.a[1]],eq=(p,q)=>Math.abs(p[0]-q[0])<1e-9&&Math.abs(p[1]-q[1])<1e-9;
+ const U=VE.U,V=VE.V,A=VE.A;ok(![U,V,VE.W].some((w)=>["1,3","4,1","2,3","5,4"].includes(w.join())),"vecteurs : u ou v = vecteur d'un défi");
+ for(const m of ["para","chasles"]){VE.mode(m);
+  for(const p of [0,30,50,100,150,200,300]){VE.set(p);const F=fls();
+   ok(F.u&&eq(F.u.a,A)&&eq(dv(F.u),U),"vecteurs "+m+" "+p+" : u");ok(F.v&&eq(dv(F.v),V),"vecteurs "+m+" "+p+" : v déplacé mais pas changé");
+   if(m==="para"){ok(eq(F.v.a,A),"vecteurs para : v part de A");if(p>0)ok(F.u2&&F.v2&&eq(dv(F.u2),U)&&eq(dv(F.v2),V),"vecteurs para "+p+" : copies ≠ u, v");}
+   else if(p>=100)ok(eq(F.v.a,[A[0]+U[0],A[1]+U[1]]),"vecteurs bout à bout "+p+" : v doit partir de B");
+   if(p>=200){ok(F.s&&eq(F.s.a,A)&&eq(F.s.b,[A[0]+U[0]+V[0],A[1]+U[1]+V[1]]),"vecteurs "+m+" "+p+" : u + v ≠ A → A + u + v");
+     if(m==="para")ok(eq(F.u2.b,F.s.b)&&eq(F.v2.b,F.s.b),"vecteurs para : les copies n'arrivent pas au bout de la diagonale");else ok(eq(F.v.b,F.s.b),"vecteurs bout à bout : C ≠ extrémité de v");
+     ok(box.querySelector(".vz-somme").textContent==="("+(U[0]+V[0])+" ; "+(U[1]+V[1])+")","vecteurs "+m+" : somme affichée");}
+   else ok(!box.querySelector(".vz-somme"),"vecteurs "+m+" "+p+" : somme affichée trop tôt");
+   Object.values(F).forEach((f)=>[f.a,f.b].forEach((q)=>ok(q[0]>=-1&&q[0]<=11&&q[1]>=-1&&q[1]<=7,"vecteurs "+m+" : flèche hors du quadrillage")));}}
+ VE.mode("k");for(let k=-2;k<=2;k+=0.5){VE.set(k);const F=fls();ok(VE.st.k===k,"vecteurs k = "+k);
+  if(k){const W=VE.W;ok(F.ku&&eq(F.ku.a,F.u.a)&&eq(dv(F.u),W)&&eq(dv(F.ku),[k*W[0],k*W[1]]),"vecteurs k = "+k+" : k·u ≠ ("+k*W[0]+" ; "+k*W[1]+")");
+   ok(box.querySelector(".vz-ku").textContent==="("+String(k*W[0]).replace(".",",").replace("-","−")+" ; "+String(k*W[1]).replace(".",",").replace("-","−")+")","vecteurs k = "+k+" : composantes affichées");
+   ok((k<0)===/sens contraire/.test(box.querySelector(".vz-out").textContent),"vecteurs k = "+k+" : sens");
+   [F.ku.a,F.ku.b].forEach((q)=>ok(q[0]>=-1&&q[0]<=11&&q[1]>=-1&&q[1]<=7,"vecteurs k = "+k+" : hors du quadrillage"));}
+  else ok(!F.ku&&/vecteur nul/.test(box.querySelector(".vz-out").textContent),"vecteurs k = 0 : vecteur nul");}
+ VE.mode("para");ok(VE.st.p===0&&box.querySelector(".vz-ctl input").max==="300","vecteurs : retour aux étapes");}
 // 3. Dans les leçons actives et par lien, à 360 px
-for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"],["idrem","idrem"],["pyth","pyth"],["thales","agrand"],["simil","agrand"],["agrand","agrand"],["volcone","pyrcube"],["affine","pente"],["pente","pente"],["nbderive","deriv"],["tangente","deriv"],["disque","disque"],["eq1","balance"],["eqverif","balance"],["factor","factor"],["sys2","systeme"],["sysprob","systeme"],["vol","archimede"],["proba","frequence"],["simil","agrand"],["sci","sci"],["tabval","tableau"],["f2","parabole"],["f2formes","parabole"],["eq2disc","parabole"],["trigcercle","cercletrig"],["trigfn","cercletrig"],["trigassoc","cercletrig"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
+for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"],["idrem","idrem"],["pyth","pyth"],["thales","agrand"],["simil","agrand"],["agrand","agrand"],["volcone","pyrcube"],["affine","pente"],["pente","pente"],["nbderive","deriv"],["tangente","deriv"],["disque","disque"],["eq1","balance"],["eqverif","balance"],["factor","factor"],["sys2","systeme"],["sysprob","systeme"],["vol","archimede"],["proba","frequence"],["simil","agrand"],["sci","sci"],["tabval","tableau"],["f2","parabole"],["f2formes","parabole"],["eq2disc","parabole"],["trigcercle","cercletrig"],["trigfn","cercletrig"],["trigassoc","cercletrig"],["vecteurs","vecteurs"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
   ok(vz&&vz.__visu&&vz.__visu.kind===k,id+" : visualisation "+k+" absente");ok(/Visualise/.test(document.querySelector(".vz-step .act-h").textContent),id+" : titre « Visualise »");
   ok(document.querySelector(".vz-step").compareDocumentPosition(document.getElementById("pc"))&Node.DOCUMENT_POSITION_FOLLOWING,id+" : la visualisation doit venir avant « Devine »");
   dans360(id);if(k==="revol"){vz.__visu.mode("cone");const c=vz.querySelector(".vz-disks");c.checked=true;c.dispatchEvent(new Event("change"));dans360(id+" cône disques");}}
@@ -289,13 +312,13 @@ for(const [id,k] of [["proba","arbre"],["simil","homothetie"]]){screenLesson(id,
 for(const m of ["aff","car"]){screenLesson("tabval",()=>{});const v=document.getElementById("vz").__visu;v.mode(m);v.set(800);dans360("tabval "+m);}
 for(const i of [0,9]){screenLesson("sci",()=>{});document.getElementById("vz").__visu.objet(i);dans360("sci objet "+i);}
 screenLesson("lnexp",()=>{});ok(!document.getElementById("vz"),"lnexp : pas de visualisation attendue");
-for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig","vecteurs"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
 // 4. Animation : ▶ fait avancer le temps
 history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
 ok(pl,"bouton ▶ absent");if(pl)pl.click();
 return new Promise((res)=>setTimeout(()=>{ok(vz.__visu.st.t>0,"animation : le temps n'avance pas ("+vz.__visu.st.t+")");
   const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-  pre.textContent=(log.length?log.join("\n"):"ok visu : parabole (10 + 4 paramètres : courbe, sommet, Δ, zéros, canonique), cercle trigonométrique (2 courbes × 25 angles), trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), factorisation (rectangle pavé, trou, en trop), système (8 cas, parallèles, confondues), Archimède (eau dessinée, ⅓ puis 1), fréquence (barres, 10/100/1000, graine), arbre (avec / sans remise : nœuds, produits, somme 1), homothétie (10 valeurs de k, point et figure), notation scientifique (10 objets : écriture, sauts, mantisse, axe), tableau → courbe (3 fonctions, 7 points, courbe), 24 leçons + 18 liens à 360 px, animation");res();},1500));
+  pre.textContent=(log.length?log.join("\n"):"ok visu : parabole (10 + 4 paramètres : courbe, sommet, Δ, zéros, canonique), cercle trigonométrique (2 courbes × 25 angles), vecteurs (parallélogramme, bout à bout, k · u), trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), factorisation (rectangle pavé, trou, en trop), système (8 cas, parallèles, confondues), Archimède (eau dessinée, ⅓ puis 1), fréquence (barres, 10/100/1000, graine), arbre (avec / sans remise : nœuds, produits, somme 1), homothétie (10 valeurs de k, point et figure), notation scientifique (10 objets : écriture, sauts, mantisse, axe), tableau → courbe (3 fonctions, 7 points, courbe), 24 leçons + 18 liens à 360 px, animation");res();},1500));
 });
 /* Aperçu à 360 px pour les captures : visu.html#section=visu_vue&id=debit&v=4 (v = t ou angle ; m=cone ; d=1 disques) */
 Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {

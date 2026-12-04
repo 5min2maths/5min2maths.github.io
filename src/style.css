@@ -1232,3 +1232,12 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .vz-charge { margin: 0; }
 /* 04.12 soir : visualisations du Collège (parabole : zéros verts ; cercle trigonométrique, vecteurs, réciproque…) */
 .fig .vz-zero { fill: var(--ok); stroke: var(--card); stroke-width: 1.5; }
+.fig .vz-vu { stroke: var(--blue); fill: var(--blue); }
+.fig .vz-vv { stroke: var(--gold-deep); fill: var(--gold-deep); }
+.fig .vz-vs { stroke: var(--margin); fill: var(--margin); }
+.fig .vz-copie { opacity: 0.6; }
+.fig text.vz-vu { fill: var(--blue); stroke: var(--card); }
+.fig text.vz-vv { fill: var(--gold-deep); stroke: var(--card); }
+.fig text.vz-vs { fill: var(--margin); stroke: var(--card); }
+.vz-vec { position: relative; display: inline-block; font-weight: 700; }
+.vz-vec::before { content: "→"; position: absolute; left: 0; right: 0; top: -0.72em; font-size: 0.75em; line-height: 1; text-align: center; }
