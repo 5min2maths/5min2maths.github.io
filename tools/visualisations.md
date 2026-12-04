@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -6,7 +6,7 @@ calculs vérifiés sur le dessin (tests/visu.html), paquet de la classe, planche
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (10)
+## Déjà faites (14)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -19,12 +19,16 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-deriv | la sécante devient la tangente | nbderive, tangente (3e Coll.) |
 | #v-debit | aire sous le débit = volume (primitive) | integrale, primitives (4e Coll.) |
 | #v-revol | rotation : cylindre, cône = ⅓, par disques | volrev (4e Coll.) |
+| #v-factor | tuiles de x² + 5x + 6 rangées en rectangle (x + 2)(x + 3) ; x² + 5x + 5 : trou, puis en trop (04.12) | factor |
+| #v-systeme | x + 2y = 8 et y = mx + p (2 curseurs) : point S vérifié, parallèles, confondues (04.12) | sys2, sysprob |
+| #v-archimede | cône, demi-boule, cylindre (rayon r, hauteur r) : eau versée, ⅓ puis ⅔ → boule ⁴⁄₃ πr³ (04.12) | volcone (avec la pyramide), vol |
+| #v-frequence | dé lancé 10, 100, 1000 fois (graine fixe) : fréquences → 1/6 (04.12) | proba |
 
 ## CO 11e (★★★, classe pilote)
-1. **Factorisation = rectangle à reconstituer** : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
-2. **Système = deux droites qui se croisent** : curseurs sur les deux équations, le point d'intersection = la solution ; parallèles → aucune. [sys2, sysprob]
-3. **Volume de la boule (Archimède)** : cylindre, cône et demi-boule de même rayon et hauteur : rapports 1 : 2 : 3 en eau versée. [volcone, vol]
-4. **Probabilité = fréquence à long terme** : on lance un dé 10, 100, 1000 fois ; la fréquence se stabilise. [proba, denombr]
+1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
+2. ~~**Système = deux droites qui se croisent**~~ FAIT 04.12 : curseurs sur les deux équations, le point d'intersection = la solution ; parallèles → aucune. [sys2, sysprob]
+3. ~~**Volume de la boule (Archimède)**~~ FAIT 04.12 : cylindre, cône et demi-boule de même rayon et hauteur : rapports 1 : 2 : 3 en eau versée. [volcone, vol]
+4. ~~**Probabilité = fréquence à long terme**~~ FAIT 04.12 (proba ; denombr sans) : on lance un dé 10, 100, 1000 fois ; la fréquence se stabilise. [proba, denombr]
 5. **Arbre de probabilités** : on suit une branche, les probabilités se multiplient ; somme des branches = 1. [proba]
 6. **Homothétie** : centre O, point M, curseur k (y compris négatif) : M' sur la droite OM, OM' = |k| · OM. [simil]
 7. **Notation scientifique = zoom sur les puissances de 10** : de l'atome à la galaxie, l'exposant compte les décalages de la virgule. [sci]
@@ -67,7 +71,7 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 **2nde** vecteurs et coordonnées, **1re** dérivée et second degré, **Tle** convexité (tangentes au-dessus / au-dessous).
 
 ## Ordre proposé
-1. 11e : factorisation, système, Archimède, probabilité = fréquence (★★★, avant les chapitres de janvier–février).
+1. ~~11e : factorisation, système, Archimède, probabilité = fréquence~~ (faites le 04.12) ; suite 11e : arbre de probabilités, homothétie, notation scientifique, tableau → courbe.
 2. Collège : parabole, cercle trigonométrique, vecteurs, exp vs linéaire.
 3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
 4. Collège 3e–4e et France.
