@@ -48,6 +48,7 @@ const VISU = (() => {
       parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
       reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
       expolin: "Doubler contre ajouter : exponentielle et linéaire",
+      moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -65,9 +66,11 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
-// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire
+// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …)
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
-  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin" });
+  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
+  suitegeom: "moities", serie: "quarts" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1138,7 +1141,8 @@ VISU._h = (() => {
 })();
 
 // ---------- Collège 1re–4e et MP — 04.12 soir : visualisations ★★★ du Collège (tools/visualisations.md n° 9 à 15) : parabole,
-// cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire, exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
+// cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
 // table « 12s » (à partir de la 1re : Collège, MP, France ; jamais en 9e–11e). Règles de l'enseignant : étapes explicites,
 // pas de valeur qui se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px,
 // calculs vérifiés sur le dessin (tests/visu.html).
@@ -1474,5 +1478,60 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin });
+  // ---------- 14. Suite géométrique : 1/2 + 1/4 + 1/8 + … = 1 (un carré rempli par moitiés) ; 1/4 + 1/16 + … = 1/3 ----------
+  // Moitiés : chaque morceau est la moitié de ce qui reste (en spirale : gauche, haut, droite, bas). Quarts : on partage ce
+  // qui reste en 4 ; un quart bleu, un or, un vert : trois couleurs égales qui remplissent le carré, chacune → 1/3.
+  // Leçon serie : quarts seulement (« quarts ») : ses défis demandent 1 + 1/2 + 1/4 + … (= 2), que les moitiés donneraient.
+  const geom = (box, seul) => {
+    const NM = { moities: 8, quarts: 5 }, st = { m: seul ? "quarts" : "moities" }, S = 200, X0 = 60, Y0 = 6, X = (x) => X0 + x * S, Y = (y) => Y0 + y * S;
+    box.innerHTML = `<p class="vz-sens">On ajoute des morceaux de plus en plus petits, sans fin. La somme ne devient pas infinie : elle s'approche d'un nombre.</p>
+      ${seul ? "" : `<div class="seg vz-mode" role="group" aria-label="suite">${[["moities", "1/2 + 1/4 + …"], ["quarts", "1/4 + 1/16 + …"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>`}
+      <svg class="fig vz-fig" viewBox="0 0 320 212" role="img" aria-label="carré d'aire 1 rempli par des morceaux de plus en plus petits"></svg>
+      ${ctlHtml({ lab: "Nombre de morceaux", min: 0, max: NM[st.m], step: 1, val: 0 })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    let N = NM[st.m]; st.n = calme() ? N : 0; // 8 moitiés (reste 1/256), 5 quarts (reste 1/1024) : pas de nombres géants
+    // morceaux des n premières étapes : { c (couleur : t = terme de la somme, o, v), r: [x0, y0, x1, y1] en unités (y vers le bas) }, et le reste
+    const morceaux = (n, m = st.m) => { const out = []; let [x0, y0, x1, y1] = [0, 0, 1, 1];
+      for (let k = 1; k <= n; k++) {
+        if (m === "moities") { const d = (k - 1) % 4, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+          if (d === 0) { out.push({ c: "t", k, r: [x0, y0, xm, y1] }); x0 = xm; } else if (d === 1) { out.push({ c: "t", k, r: [x0, y0, x1, ym] }); y0 = ym; }
+          else if (d === 2) { out.push({ c: "t", k, r: [xm, y0, x1, y1] }); x1 = xm; } else { out.push({ c: "t", k, r: [x0, ym, x1, y1] }); y1 = ym; } }
+        else { const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+          out.push({ c: "t", k, r: [x0, ym, xm, y1] }, { c: "o", k, r: [x0, y0, xm, ym] }, { c: "v", k, r: [xm, ym, x1, y1] }); x0 = xm; y1 = ym; } }
+      return { P: out, reste: [x0, y0, x1, y1] }; };
+    const ctl = { st, kind: seul ? "quarts" : "moities", morceaux, get N() { return N; } };
+    const draw = () => {
+      const n = st.n, M = morceaux(n), q = st.m === "quarts", b = q ? 4 : 2, Db = b ** n;
+      let g = `<rect x="${X(0)}" y="${Y(0)}" width="${S}" height="${S}" class="vz-cadre"/>`;
+      for (const p of M.P) { const [x0, y0, x1, y1] = p.r, w = (x1 - x0) * S, h = (y1 - y0) * S;
+        g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" class="${p.c === "t" ? (q || p.k % 2 ? "vz-a" : "vz-c2") : p.c === "o" ? "vz-ab" : "vz-b"} vz-morceau" data-c="${p.c}" data-r="${p.r.map((z) => +z.toFixed(12))}"/>`;
+        const sz = Math.min(13, Math.min(w, h * 2) / 3.2);
+        if (p.c === "t" && sz >= 7.5) g += T(X((x0 + x1) / 2), Y((y0 + y1) / 2) + sz * 0.36, "1/" + b ** p.k, "middle", sz, "f-txt vz-lab"); }
+      if (n) { const [x0, y0, x1, y1] = M.reste; g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${((x1 - x0) * S).toFixed(2)}" height="${((y1 - y0) * S).toFixed(2)}" class="vz-moins vz-reste-g"/>`; }
+      g += T(X(0) - 6, Y(0.5) + 4, "1", "end", 12, "f-txt muted");
+      svg.innerHTML = g;
+      lab.textContent = n + " morceau" + (n > 1 ? "x" : "") + (q ? " bleu" + (n > 1 ? "s" : "") : "");
+      const termes = n <= 4 ? Array.from({ length: n }, (_, i) => "1/" + b ** (i + 1)).join(" + ") : `1/${b} + 1/${b * b} + … + 1/${f(Db)}`;
+      const num = q ? (Db - 1) / 3 : Db - 1;
+      let t;
+      if (!q) t = [`① on colorie la moitié du carré : 1/2`, `② puis la moitié de ce qui reste, et ainsi de suite : chaque morceau est la moitié du précédent`,
+        n ? `③ ${n} morceau${n > 1 ? "x" : ""} : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>, juste la taille du dernier morceau` : ""];
+      else t = [`① on partage le carré en 4 : un quart bleu, un quart or, un quart vert ; le 4e quart reste`, `② on recommence dans le quart qui reste : 1/16 bleu, 1/16 or, 1/16 vert…`,
+        n ? `③ bleu = or = vert à chaque étape ; bleu : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>` : ""];
+      out.innerHTML = t.slice(0, n ? 3 : 1).map((x) => `<div class="small">${x}</div>`).join("")
+        + (n >= N ? `<div><b class="vz-v">${q ? "Les trois couleurs, égales, remplissent tout le carré : 1/4 + 1/16 + 1/64 + … = 1/3" : "Le reste devient aussi petit qu'on veut : 1/2 + 1/4 + 1/8 + … = 1"}</b></div>`
+          : n ? `<div class="small muted">④ ${q ? "chaque couleur s'approche de 1/3" : "la somme s'approche de 1 sans jamais le dépasser"}</div>` : `<div class="small muted">▶ ou le curseur : un morceau à la fois</div>`);
+      if (+rg.value !== n) rg.value = n;
+    };
+    const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
+    const o = { min: 0, max: N, dur: 8, pas: 1 };
+    if (!seul) segOn(box, ".vz-mode", (m) => { st.m = m; N = o.max = NM[m]; rg.max = N; st.n = Math.min(st.n, N); draw(); });
+    ctl.set = set; ctl.mode = (m) => { const bt = box.querySelector('.vz-mode button[data-m="' + m + '"]'); if (bt) bt.click(); };
+    draw(); anime(box, o, () => st.n, set);
+    box.__visu = ctl; return ctl;
+  };
+  const moities = (box) => geom(box, false), quarts = (box) => geom(box, true);
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts });
 })();
