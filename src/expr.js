@@ -622,6 +622,10 @@ function checkAnswer(spec, input) {
       const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
       if (spec.sci) {
         const m = raw.match(/^(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?$/), a = m ? Math.abs(+m[1]) : 0;
+        /* 04.12 (commentaire de l'enseignant sur sci-1-x9r : « le calculateur donne la valeur décimale ») : un calcul recopié de
+           l'énoncé (0,00205*10^-1) n'est pas une réponse : on ne dit pas « la valeur est juste », on demande le résultat. */
+        const calcul = !m && !/^-?\d+(\.\d+)?$/.test(raw) && !/^10\^\(?-?\d+\)?$/.test(raw);
+        if (calcul) return { status: "form", calc: true, message: "Donne le résultat, pas le calcul : un seul nombre a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
         if (!(m && a >= 1 && a < 10) && !(/^-?\d+(\.\d+)?$/.test(raw) && Math.abs(v) >= 1 && Math.abs(v) < 10)) return { status: "form", message: "La valeur est juste ; écris-la en notation scientifique : a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
       }
       /* 26.11 (revue élèves, A11 : 12,2262409946 accepté pour 120√3/17) : racine exacte demandée (spec.radical, pas d'arrondi prévu) :

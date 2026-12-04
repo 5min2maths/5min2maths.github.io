@@ -220,9 +220,11 @@ const GF = {
   },
   // Cercle de diamètre [AB] et point C du cercle (angle en degrés depuis A), angles et côtés optionnels.
   // 28.11 (audit des figures) : lACO / lBCO = angles en C de part et d'autre du rayon [OC] (sans équerre en C).
-  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "" } = {}) {
+  /* 04.12 (commentaire de l'enseignant sur cercthales-1-o64 : « il ne faut pas marquer l'angle droit dans ce genre de cas ! C'est
+     une propriété à connaître ») : plus d'équerre en C dans les questions ; seulement dans la leçon (right: true). */
+  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false } = {}) {
     const t = (cAng * Math.PI) / 180, g = GEO().pt("A", -1, 0).pt("B", 1, 0).pt("C", Math.cos(t), Math.sin(t)).circle([0, 0], 1, "f-soft").poly(["A", "B", "C"]);
-    if (!lACO && !lBCO) g.right("C", "A", "B");
+    if (right && !lACO && !lBCO) g.right("C", "A", "B");
     g.side("A", "C", lAC).side("B", "C", lBC).side("A", "B", lAB, { inside: true });
     if (lA) g.angle("A", "B", "C", lA, { r: 24 });
     if (lB) g.angle("B", "C", "A", lB, { r: 24 });
@@ -233,7 +235,8 @@ const GF = {
   },
   // Tangente issue d'un point P extérieur : rayon r, distance OP = d.
   // 28.11 (audit des figures) : lP / lO = angles en P et en O ; both = les deux tangentes (T et T'), sans le segment [OP].
-  tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false } = {}) {
+  /* 04.12 : même règle que diam (angle droit entre tangente et rayon = propriété à utiliser) : équerre seulement dans la leçon (right: true). */
+  tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false, right = false } = {}) {
     const ang = Math.acos(r / d), T = [r * Math.cos(ang), r * Math.sin(ang)];
     /* 30.11 (lot figures 2 : P à 1,08 r, triangle OTP minuscule dans un grand disque, « ? » de l'angle en O posé près de P) :
        si P est proche du cercle, seul un arc du cercle autour de T (et T') est tracé : le triangle occupe la figure. */
@@ -241,8 +244,9 @@ const GF = {
     if (!arcOnly) g.circle([0, 0], r, "f-soft");
     else { const a0 = both ? -ang - 0.6 : -0.45, a1 = ang + 0.6, n = 24, A = []; for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; A.push([r * Math.cos(t), r * Math.sin(t)]); }
       g.add(...A).under((Tr) => '<path d="M' + A.map((p) => Tr.X(p) + "," + Tr.Y(p)).join(" L") + '" class="f-soft" style="fill:none"/>'); }
-    g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).right("T", "O", "P").dot("O");
-    if (both) g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).right("T'", "O", "P").seg("O", "P", { dash: true });
+    g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).dot("O");
+    if (right) g.right("T", "O", "P");
+    if (both) { g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).seg("O", "P", { dash: true }); if (right) g.right("T'", "O", "P"); }
     g.side("O", "T", lr).side("O", "P", both ? "" : ld).side("P", "T", lt);
     if (both && ld) g.text([d * 0.62, 0], ld, 0, -6);
     if (lP) g.angle("P", "O", "T", lP, { r: 16 });
