@@ -58,6 +58,24 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
 
+## /app 04.12 — relecture : Visualise après Devine, commentaires de l'enseignant, parcours avec erreurs (branche agent/app, À FUSIONNER ; rapport `archive/app_relecture_04-12.md`)
+
+- **« 👁 Visualise » APRÈS « Devine »** (décision du 04.12) dans toutes les leçons actives : cachée et non montée avant la
+  prédiction, puis Devine → Visualise → Manipule / défis → Retiens ; en séance (short) Devine → Visualise → Retiens ; idem en
+  relecture. Test visu (54 leçons, ordre et visibilité, short et review).
+- **Bonus du bilan** : « 🔍 Bonus : un trésor caché » seulement s'il en reste un aujourd'hui ; sinon une histoire des
+  Chercheurs d'or s'il en reste une ; sinon rien (commentaire 08:38).
+- **ensco** : ℕ et ℤ n'étaient pas séparés dans « À retenir » de la leçon (« 0, 1, 2, 3… ℤ : ») ; une puce par ensemble (08:24).
+- **À polir** (revue n° 3) : la reprise, la question rejouée et une erreur de la même séance ne polissent plus la pépite.
+- **En-tête** (revue n° 6) : la notion de la leçon garde « Nouvelle notion » toute la séance (plus de « Révision · 2 sur 4 ·
+  nouvelles valeurs » pour la même question).
+- **À DÉCIDER : « Pas encore vu en classe »** (commentaire 08:19) : le bouton existe dans « ⋯ » (notion, 21 jours) mais pas
+  en révision d'évaluation, et le choix d'un chapitre rouvre la notion ; proposition (bouton visible, retrait du programme
+  d'évaluation avec Annuler, variante par forme, garde-fous contre l'évitement) dans le rapport § 4.
+- Tests : visu, seance, interface, ergo, actives, actives_11, act_*, manip, perco verts ; revues_eleves : 2 échecs
+  **déjà présents sur master** avant ces changements (decisions26 et p5_26_11 : libellé « Médiane » en 4e FR, quartiles en
+  2nde FR — travail /contenu France), à reprendre par /contenu. test_nom ok.
+
 ## /contenu 04.12 après-midi — restes du collège français + 2nde française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr2nde_04-12.md`)
 - **Collège (restes)** : défis de niveau 4 hors programme écartés en 6e, 5e, 4e (HORS_FR, bloc « frx » de `src/fr_act.js` : double
   distributivité, f(x), exposant négatif d'une base ≠ 10, deux épreuves, ax + b = cx + d en 5e, division par un décimal en 6e, angles
