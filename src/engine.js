@@ -925,6 +925,8 @@ const Engine = {
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
     (q.guide || []).forEach((g) => mark(g.spec, txt0 + " " + (g.ask || ""), g.calcul || q.calcul, true));
+    /* 04.12 (commentaire limites-1-usy : « calcul accepté, pas de calcul à faire ici ») : niveau 1 des limites (lecture, polynôme) : résultat seul */
+    if (id === "limites" && q.d === 1 && q.spec && q.spec.kind === "value" && !q.spec.sci) q.spec.final = true;
     /* 01.12 (commentaire de l'auteur croissance-4 : « Ajouter ln à la calculatrice ») : question qui passe par ln ou e^…
        (énoncé ou corrigé) et calcul permis : touches « ln » et « eˣ » au clavier de calcul (keysFor, src/app.js). */
     if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && ((sp.kind === "value" && !sp.final && !sp.sci) || sp.kind === "expr")) sp.lnKeys = true; }); /* 02.12 (commentaire de l'auteur lnexp-1 : « pas de touche e ») : aussi les réponses en expression (dérivées, primitives) */
