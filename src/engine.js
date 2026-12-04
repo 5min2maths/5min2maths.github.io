@@ -962,7 +962,8 @@ const Engine = {
          d'arrondi prévu : un décimal de calculatrice est refusé (checkAnswer, src/expr.js) ; un décimal exact reste accepté. */
       if (sp.kind === "value" && !sp.round && /valeur exacte/i.test(txt) && !/approch|arrondi/i.test(txt)) sp.exact = true;
       /* 26.11 (revue p5, n° 14 : « … sous forme de fraction irréductible » acceptait 0,9375) : fraction demandée (spec.frac) */
-      if (!step && sp.kind === "value" && !sp.round && isFinite(sp.value) && !Number.isInteger(sp.value) && /fraction irréductible|sous forme (?:de|d'une) fraction/i.test(txt)) sp.frac = true;
+      /* 04.12 : formulation française (« fraction simplifiée au maximum », src/fr_act.js voc4–voc6) reconnue aussi */
+      if (!step && sp.kind === "value" && !sp.round && isFinite(sp.value) && !Number.isInteger(sp.value) && /fraction irréductible|fractions? simplifiées? au maximum|simplifie au maximum la fraction|sous forme (?:de|d'une) fraction/i.test(txt)) sp.frac = true;
       if (sp.kind !== "value" || sp.sci || sp.final) return;
       /* 02.12 (log-4 : « valeur exacte avec log ») : une valeur exacte demandée avec log ou ln s'écrit avec log ou ln (« log(3000) ») : pas de « résultat seul » */
       if (calcPermis(id, txt, sp, own) === false && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }

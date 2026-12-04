@@ -154,10 +154,10 @@ try {
     let qt = 0, med = 0, n = 0;
     for (const lv of [1, 2, 3, 4]) for (let k = 0; k < 25; k++) { const q = Engine.make(state, "quartiles", lv); n++; const t = q.q + " " + (q.parts || []).map((p) => p.label).join(" ");
       if (/quartile|Q_1|Q_3|moustache/i.test(t)) qt++; if (/médiane/i.test(t)) med++; }
-    ok(cq && cq.label === "Étendue, médiane" && !qt && med >= 40, "5. FR " + (g === 8 ? "4e" : "3e") + " : libellé « " + (cq && cq.label) + " », " + qt + " question(s) à quartiles, " + med + " sur " + n + " sur la médiane");
+    ok(cq && cq.label === (g === 8 ? "Médiane" : "Étendue, médiane") /* 04.12 : 4e = médiane seule (4e.DP.02), étendue en 3e */ && !qt && med >= 40, "5. FR " + (g === 8 ? "4e" : "3e") + " : libellé « " + (cq && cq.label) + " », " + qt + " question(s) à quartiles, " + med + " sur " + n + " sur la médiane");
   }
   fresh({ system: "FR", grade: 10, track: "college", minutes: 5 });
-  { let qt = 0, fr = 0; for (const lv of [2, 3]) for (let k = 0; k < 20; k++) { const q = Engine.make(state, "quartiles", lv); if (/quartile|Q_1|Q_3|moustache/i.test(q.q)) qt++; if (q.fr) fr++; }
+  { let qt = 0, fr = 0; for (const lv of [2, 3]) for (let k = 0; k < 20; k++) { const q = Engine.make(state, "quartiles", lv); if (/quartile|Q_1|Q_3|moustache/i.test(q.q)) qt++; if (q.fr && q.fr.some((g) => g < 10)) fr++; } /* 04.12 : formes f.fr = [10] (2nde) permises, pas celles du collège */
     ok(qt >= 30 && !fr, "5. FR 2nde : quartiles gardés (" + qt + "/40), aucune forme réservée au collège"); }
   for (const prof of [{ system: "CH", grade: 13, track: "mp", minutes: 5 }, { system: "CH", grade: 15, track: "college", minutes: 5 }]) {
     fresh(prof); if (!state.notions.quartiles) continue;
@@ -322,7 +322,7 @@ try {
 
   /* ---- 7. quartiles en France : indice et libellé ---- */
   fresh(FR(8));
-  ok(nLabel("quartiles") === "Étendue, médiane" && nLab("quartiles") === "Étendue, médiane", "4e FR : libellé « " + nLab("quartiles") + " »");
+  ok(nLabel("quartiles") === "Médiane" && nLab("quartiles") === "Médiane", "4e FR : libellé « " + nLab("quartiles") + " »");
   for (let k = 1; k <= 20; k++) { const q = Engine.make(state, "quartiles", 1, k); ok(!/quartile|Q1|Q3|Q_1/i.test(String(q.hint) + " " + (q.hints || []).join(" ")), "4e FR, indice quartiles : " + q.hint); }
   fresh(FR(10)); ok(/quartile/i.test(Engine.make(state, "quartiles", 1, 3).hint || HINTS.quartiles), "2nde : indice des quartiles perdu");
 
@@ -374,7 +374,7 @@ try {
 
   /* ---- 14. fraction irréductible exigée ---- */
   ok(checkAnswer({ kind: "value", value: 15 / 16, frac: true }, "0,9375").status === "form" && checkAnswer({ kind: "value", value: 15 / 16, frac: true }, "15/16").status === "correct", "0,9375 accepté pour une fraction irréductible");
-  fresh(FR(8)); { let m = 0; for (let k = 1; k <= 30; k++) { const q = Engine.make(state, "fracmul", 2, k); if (/fraction irréductible/.test(q.q) && !Number.isInteger(q.spec.value)) { m++; ok(q.spec.frac, "fracmul : spec.frac absent (" + q.code + ")"); } } ok(m > 0, "fracmul : aucune consigne « fraction irréductible »"); }
+  fresh(FR(8)); { let m = 0; for (let k = 1; k <= 30; k++) { const q = Engine.make(state, "fracmul", 2, k); if (/fraction irréductible|simplifiée au maximum/.test(q.q) /* 04.12 : formulation française */ && !Number.isInteger(q.spec.value)) { m++; ok(q.spec.frac, "fracmul : spec.frac absent (" + q.code + ")"); } } ok(m > 0, "fracmul : aucune consigne « fraction irréductible »"); }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 14).join("\n") : "ok revue p5 (14 points) : " + log.join(" | ");
 });
