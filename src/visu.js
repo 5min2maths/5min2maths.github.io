@@ -47,6 +47,7 @@ const VISU = (() => {
       arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
       parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
       reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
+      expolin: "Doubler contre ajouter : exponentielle et linéaire",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -64,9 +65,9 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
-// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque
+// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
-  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln" });
+  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1137,7 +1138,7 @@ VISU._h = (() => {
 })();
 
 // ---------- Collège 1re–4e et MP — 04.12 soir : visualisations ★★★ du Collège (tools/visualisations.md n° 9 à 15) : parabole,
-// cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
+// cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire, exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
 // table « 12s » (à partir de la 1re : Collège, MP, France ; jamais en 9e–11e). Règles de l'enseignant : étapes explicites,
 // pas de valeur qui se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px,
 // calculs vérifiés sur le dessin (tests/visu.html).
@@ -1427,5 +1428,51 @@ VISU._h = (() => {
   };
   const expln = (box) => reciproque(box, "exp", "expln");
 
-  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln });
+  // ---------- 13. Croissance exponentielle contre linéaire : doubler chaque jour contre ajouter 10 (ou 50) par jour ----------
+  // A part de 100 et gagne d par jour ; B part de 1 et double chaque jour. Jamais les valeurs des défis (1'000 CHF à 5 %,
+  // bactéries ×2 toutes les 3 h, demi-vie de 5 ou 8 jours, 400 · e^(0,25t)). Jour 0 à 10, échelle fixe (0 à 1'100).
+  const expolin = (box) => {
+    const st = { n: calme() ? 10 : 0, d: 10 }, N = 10, VM = 1100, X = (n) => 52 + n * 25.6, Y = (v) => 218 - (v * 196) / VM;
+    const A = (n) => 100 + st.d * n, B = (n) => 2 ** n, croise = () => { for (let n = 0; n <= N; n++) if (B(n) > A(n)) return n; return null; };
+    box.innerHTML = `<p class="vz-sens">Ajouter chaque jour, c'est une croissance linéaire. Doubler chaque jour, c'est une croissance exponentielle : lente au début, puis explosive.</p>
+      <div class="seg vz-mode" role="group" aria-label="croissance de A">${[["10", "A : + 10 par jour"], ["50", "A : + 50 par jour"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="diagramme en bâtons : jour après jour, A gagne une quantité fixe, B double"></svg>
+      ${ctlHtml({ lab: "Jour", min: 0, max: N, step: 1, val: st.n })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "expolin", A, B, croise, X, Y, VM };
+    const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    const draw = () => {
+      const n = st.n, c = croise(), d = st.d;
+      let g = "";
+      for (const v of [250, 500, 750, 1000]) g += L(X(-0.6), Y(v), X(N) + 12, Y(v), "f-grid", 0.6) + T(X(-0.6) - 3, Y(v) + 3, f(v), "end", 9, "f-txt muted f-tick");
+      g += L(X(-0.6), Y(0), X(N) + 12, Y(0), "f-line", 1.2);
+      for (let k = 0; k <= N; k++) g += T(X(k), Y(0) + 13, String(k), "middle", 9, "f-txt muted f-tick");
+      g += T(X(N) + 12, Y(0) + 26, "jour", "end", 10, "f-txt muted");
+      for (let k = 0; k <= n; k++) {
+        const ha = Y(0) - Y(A(k)), hb = Y(0) - Y(B(k));
+        g += `<rect x="${(X(k) - 10).toFixed(1)}" y="${Y(A(k)).toFixed(1)}" width="9.5" height="${ha.toFixed(1)}" class="vz-a vz-barA" data-n="${k}" data-v="${A(k)}"/>`;
+        g += `<rect x="${(X(k) + 0.5).toFixed(1)}" y="${Y(B(k)).toFixed(1)}" width="9.5" height="${Math.max(0.4, hb).toFixed(1)}" class="vz-ab vz-barB" data-n="${k}" data-v="${B(k)}"/>`;
+      }
+      // valeurs du jour en cours au-dessus des bâtons
+      g += T(X(n) - 5, Y(A(n)) - 5, f(A(n)), "middle", 10, "f-txt f-blue f-halo-t") + T(X(n) + (n >= 9 ? 11 : 6), Math.min(Y(B(n)), Y(A(n)) - 14) - 5, f(B(n)), n >= 9 ? "end" : "middle", 10, "f-txt vz-lab f-halo-t");
+      if (c !== null && n >= c) g += L(X(c), Y(0) + 18, X(c), Y(VM), "f-accent", 1.4, "4 3") + T(X(c) - 4, Y(880), "B dépasse A", "end", 10, "f-txt f-accent f-halo-t");
+      g += `<rect x="58" y="6" width="10" height="10" class="vz-a"/>` + T(72, 15, "A : 100, puis + " + d + " par jour", "start", 10) + `<rect x="58" y="22" width="10" height="10" class="vz-ab"/>` + T(72, 31, "B : 1, puis × 2 chaque jour", "start", 10);
+      svg.innerHTML = g;
+      lab.textContent = "Jour " + n;
+      const hier = n ? `<div class="small">③ du jour ${n - 1} au jour ${n} : A ${f(A(n - 1))} + ${d} = <b class="vz-va">${f(A(n))}</b> ; B ${f(B(n - 1))} × 2 = <b class="vz-vb">${f(B(n))}</b></div>`
+        : `<div class="small">③ jour 0 : A = <b class="vz-va">100</b>, B = <b class="vz-vb">1</b> : B est cent fois plus petit</div>`;
+      out.innerHTML = `<div class="small">① A ajoute ${d} chaque jour : A = 100 + ${d} · n (linéaire)</div><div class="small">② B double chaque jour : B = 2ⁿ (exponentielle)</div>` + hier
+        + (c === null || n < c ? `<div class="small muted">④ A est encore devant${n >= 4 ? ", mais B gagne de plus en plus vite" : " : B semble ne rien faire"}</div>`
+          : `<div>④ <b>jour ${c} : B dépasse A</b> (${f(B(c))} > ${f(A(c))})${n > c ? ", et l'écart se creuse chaque jour" : ""}</div>`)
+        + (n >= N ? `<div><b class="vz-v">Doubler finit toujours par dépasser ajouter, même en partant de beaucoup plus bas.</b></div>` : "");
+      if (+rg.value !== n) rg.value = n;
+    };
+    const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.d = +m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: N, dur: 10, pas: 1 }, () => st.n, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin });
 })();
