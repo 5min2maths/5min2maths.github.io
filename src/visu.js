@@ -50,6 +50,7 @@ const VISU = (() => {
       expolin: "Doubler contre ajouter : exponentielle et linéaire",
       moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
       distance: "Valeur absolue : une distance sur la droite graduée",
+      limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -60,6 +61,8 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
+// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom)
+Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1601,4 +1604,97 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts, distance });
+})();
+
+// ---------- Collège 3e–4e (★★) — 04.12 : visualisations n° 16 à 21 de tools/visualisations.md : limite (zoom), planche de
+// Galton → loi binomiale → cloche, rectangles de Riemann, multiplier par i, matrice = transformation du plan, Bayes. Leçons
+// dans la table « 14 » (3e–4e Collège, MP 3e–4e, France lycée). Règles de l'enseignant : étapes explicites, pas de valeur qui
+// se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px, calculs vérifiés
+// sur le dessin (tests/visu.html).
+(() => {
+  const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
+  const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
+  const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
+  const modes = (lab, ms, m0) => `<div class="seg vz-mode" role="group" aria-label="${lab}">${ms.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === m0}">${t}</button>`).join("")}</div>`;
+  // nombre avec ' pour les milliers (partie entière seulement) : 1'002, −998, 2,001
+  const fm = (v, d = 4) => { const [i, f] = nb(v, d).split(","); return i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (f ? "," + f : ""); };
+  let NCLIP = 0; // identifiants des zones de découpe (plusieurs visualisations dans la page de test)
+
+  // ---------- 16. Limite = zoom : un trou (0 ÷ 0), une asymptote verticale, vers l'infini ----------
+  // f(x) = (x² − x − 2) ÷ (x − 2) : trou en (2 ; 3) ; g(x) = (2x − 1) ÷ (x − 1) = 2 + 1 ÷ (x − 1) : asymptotes x = 1 et y = 2.
+  // Jamais les fonctions des défis (limites : (x² − 9) ÷ (x − 3), (x² + x − 6) ÷ (x − 2) ; limitinf : (6x² + x − 1) ÷ (2x² + 5),
+  // (3x − 4) ÷ (4x + 7)). Zoom z de 0 à 3 : fenêtre × 10^−z (trou, asymptote) ou × 10^z (infini) ; valeurs aux pas 1, 0,1…
+  const LIM = {
+    trou: { f: (x) => (x * x - x - 2) / (x - 2), nom: "f", a: 2, L: 3 },
+    asym: { f: (x) => (2 * x - 1) / (x - 1), nom: "g", a: 1 },
+    inf: { f: (x) => (2 * x - 1) / (x - 1), nom: "g", a: 1, L: 2 },
+  };
+  const limite = (box, m0 = "trou") => {
+    const st = { m: m0, z: calme() ? 2 : 0 }, W = 280, H = 190, X0 = 32, Y0 = 8, idc = "vzlim" + ++NCLIP;
+    box.innerHTML = `<p class="vz-sens">Une limite, c'est ce que fait la courbe tout près d'un point, ou très loin : on zoome pour voir.</p>
+      ${modes("situation", [["trou", "Trou"], ["asym", "Asymptote"], ["inf", "Vers l'infini"]], m0)}
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="courbe vue de plus en plus près, ou de plus en plus loin"></svg>
+      ${ctlHtml({ lab: "Zoom", min: 0, max: 3, step: 0.05, val: st.z })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    // fenêtre [x0 ; x1] × [y0 ; y1] du mode et du zoom
+    const win = () => { const z = st.z, F = LIM[st.m];
+      if (st.m === "trou") { const w = 3 * 10 ** -z, h = (w * H) / W; return { x0: F.a - w, x1: F.a + w, y0: F.L - h, y1: F.L + h }; }
+      if (st.m === "asym") { const w = 3 * 10 ** -z; return { x0: F.a - w, x1: F.a + w, y0: -8, y1: 12 }; }
+      const w = 12 * 10 ** z; return { x0: 1 - w, x1: 1 + w, y0: -4, y1: 8 }; };
+    const k = () => Math.min(3, Math.floor(st.z + 1e-9)); // nombre de décades de zoom franchies
+    const ctl = { st, kind: m0 === "inf" ? "limiteinf" : "limite", LIM, win, W, H, X0, Y0 };
+    const draw = () => {
+      const F = LIM[st.m], { x0, x1, y0, y1 } = win(), X = (x) => X0 + ((x - x0) / (x1 - x0)) * W, Y = (y) => Y0 + ((y1 - y) / (y1 - y0)) * H;
+      ctl.X = X; ctl.Y = Y; ctl.inv = (px, py) => [x0 + ((px - X0) / W) * (x1 - x0), y1 - ((py - Y0) / H) * (y1 - y0)];
+      let g = `<defs><clipPath id="${idc}"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}"/></clipPath></defs><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" class="f-grid" fill="none" stroke-width="1"/>`;
+      // graduations : le point étudié et ± h (h = puissance de 10 qui tient dans la fenêtre)
+      const kk = k(), h = st.m === "inf" ? 10 ** (kk + 1) : 10 ** -kk, cx = st.m === "inf" ? 1 : F.a;
+      for (const x of [cx - h, cx, cx + h]) if (x >= x0 && x <= x1) g += L(X(x), Y0 + H, X(x), Y0 + H + 4, "f-line", 1) + (st.m === "inf" && x === cx ? "" : T(X(x), Y0 + H + 14, fm(x), "middle", 9, "f-txt muted f-tick"));
+      const ys = st.m === "trou" ? [F.L - h * 0.5, F.L, F.L + h * 0.5].filter((y) => y > y0 && y < y1) : st.m === "asym" ? [-5, 2, 10] : [0, 2, 6];
+      for (const y of ys) g += L(X0 - 4, Y(y), X0, Y(y), "f-line", 1) + T(X0 - 6, Y(y) + 3, fm(y), "end", 9, "f-txt muted f-tick");
+      g += `<g clip-path="url(#${idc})">`;
+      if (y0 < 0 && y1 > 0) g += L(X0, Y(0), X0 + W, Y(0), "f-line", 1);
+      if (x0 < 0 && x1 > 0) g += L(X(0), Y0, X(0), Y0 + H, "f-line", 1);
+      // asymptotes en pointillé
+      if (st.m !== "trou") g += `<line x1="${X(1).toFixed(2)}" y1="${Y0}" x2="${X(1).toFixed(2)}" y2="${Y0 + H}" class="f-accent vz-asv" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+      if (st.m === "inf") g += `<line x1="${X0}" y1="${Y(2).toFixed(2)}" x2="${X0 + W}" y2="${Y(2).toFixed(2)}" class="f-accent vz-ash" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+      // la courbe : 600 points, coupée à x = a (trou ou asymptote) et hors de la fenêtre (marge)
+      const N = 600, my = (y1 - y0) * 0.6; let cur = [], vu = 0;
+      const fin = () => { if (cur.length > 1) { g += `<polyline points="${P(cur)}" class="f-blue vz-lim" fill="none" stroke-width="2.4"/>`; vu += cur.length; } cur = []; };
+      for (let i = 0; i <= N; i++) { const x = x0 + ((x1 - x0) * i) / N;
+        if (i && (x - F.a) * (x0 + ((x1 - x0) * (i - 1)) / N - F.a) <= 0 && st.m !== "trou") fin();
+        const y = F.f(x); if (!isFinite(y) || y < y0 - my || y > y1 + my) { fin(); continue; } cur.push([X(x), Y(y)]); }
+      fin(); g += "</g>";
+      if (st.m === "trou") g += `<circle cx="${X(F.a).toFixed(2)}" cy="${Y(F.L).toFixed(2)}" r="4.5" class="vz-trou" style="fill:var(--card);stroke:var(--blue)" stroke-width="2" data-x="${F.a}" data-y="${F.L}"/>`;
+      if (st.m === "asym" && !vu) g += T(X0 + W - 6, Y0 + 14, "↑ la courbe est plus haut", "end", 10, "f-txt vz-lab f-halo-t") + T(X0 + 6, Y0 + H - 6, "↓ et plus bas", "start", 10, "f-txt vz-lab f-halo-t");
+      svg.innerHTML = g; ctl.vu = vu;
+      // tableau de valeurs : h = 1, 0,1, … (trou, asymptote) ou x − 1 = 10, 100, … (infini)
+      const lignes = [];
+      for (let j = 0; j <= kk; j++) { const d = st.m === "inf" ? 10 ** (j + 1) : 10 ** -j, xa = cx - d, xb = cx + d;
+        lignes.push(`<div class="small vz-val" data-x="${xa},${xb}">${F.nom}(${fm(xa)}) = <b>${fm(F.f(xa))}</b> ; ${F.nom}(${fm(xb)}) = <b>${fm(F.f(xb))}</b></div>`); }
+      ctl.lignes = lignes.length;
+      const zoom = (st.m === "inf" ? "on dézoome" : "on zoome") + (kk ? " (× " + fm(10 ** kk) + ")" : "");
+      lab.textContent = (st.m === "inf" ? "Dézoom" : "Zoom") + (kk ? " × " + fm(10 ** kk) : "");
+      let txt = "";
+      if (st.m === "trou") txt = `<div class="small">① f(x) = (x² − x − 2) ÷ (x − 2) : en x = 2, on obtient 0 ÷ 0. <b>f(2) n'existe pas</b> : la courbe a un trou.</div>`
+        + `<div class="small">② ${zoom} autour du trou : la fenêtre se resserre, le trou reste</div><div class="small">③ on calcule f de part et d'autre de 2 :</div>${lignes.join("")}`
+        + (kk >= 2 ? `<div>④ des deux côtés, f(x) s'approche de 3 : <b class="vz-v">la limite de f(x) quand x tend vers 2 vaut 3</b>, même si f(2) n'existe pas.</div><div class="small vz-fin">Pourquoi : x² − x − 2 = (x − 2)(x + 1), donc f(x) = x + 1 pour x ≠ 2.</div>` : "");
+      else if (st.m === "asym") txt = `<div class="small">① g(x) = (2x − 1) ÷ (x − 1) : en x = 1, on obtient 1 ÷ 0, impossible. <b>g(1) n'existe pas</b>.</div>`
+        + `<div class="small">② ${zoom} autour de x = 1 : la courbe s'échappe par le haut et par le bas</div><div class="small">③ on calcule g de part et d'autre de 1 :</div>${lignes.join("")}`
+        + (kk >= 2 ? `<div>④ à droite de 1, g(x) devient aussi grand qu'on veut (+∞) ; à gauche, aussi négatif qu'on veut (−∞) : <b class="vz-v">la droite x = 1 est une asymptote verticale</b>.</div>` : "");
+      else txt = `<div class="small">① même g(x) = (2x − 1) ÷ (x − 1) ; on regarde très loin, quand x devient très grand (ou très négatif).</div>`
+        + `<div class="small">② ${zoom} : la courbe se colle à la droite y = 2</div><div class="small">③ on calcule g loin de 1 :</div>${lignes.join("")}`
+        + (kk >= 2 ? `<div>④ g(x) s'approche de 2 : <b class="vz-v">la limite de g(x) en +∞ et en −∞ vaut 2</b> ; la droite y = 2 est une asymptote horizontale.</div><div class="small vz-fin">Pourquoi : g(x) = 2 + 1 ÷ (x − 1), et 1 ÷ (x − 1) devient minuscule.</div>` : "");
+      out.innerHTML = txt;
+      if (+rg.value !== st.z) rg.value = st.z;
+    };
+    const set = (v) => { st.z = Math.max(0, Math.min(3, Math.round(+v * 20) / 20)); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; st.z = calme() ? 2 : 0; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 3, dur: 8, pas: 0.05 }, () => st.z, set);
+    box.__visu = ctl; return ctl;
+  };
+  const limiteinf = (box) => limite(box, "inf");
+
+  Object.assign(VISU, { limite, limiteinf });
 })();
