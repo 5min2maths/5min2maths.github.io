@@ -35,6 +35,9 @@ cases.push(["86 %", { kind: "value", value: 0.86, pctOk: true }, "correct"], ["8
   ["33 %", { kind: "value", value: 1 / 3, pctOk: true }, "close"], ["43 %", { kind: "value", value: 0.86, pctOk: true }, "wrong"], ["43/50", { kind: "value", value: 0.86, pctOk: true }, "correct"], ["86 %", { kind: "value", value: 0.86 }, "invalid"]);
 // 03.12 (revue n° 1) : très petites valeurs comparées relativement ; pas de « très proche » en notation scientifique
 cases.push(["6*10^-12", { kind: "value", value: 6e-14, sci: true }, "wrong"], ["6*10^-14", { kind: "value", value: 6e-14, sci: true }, "correct"], ["5*10^-6", { kind: "value", value: 1e-5, sci: true }, "wrong"], ["1*10^-5", { kind: "value", value: 1e-5, sci: true }, "correct"], ["0,00001", { kind: "value", value: 1e-5 }, "correct"], ["0,00002", { kind: "value", value: 1e-5 }, "wrong"]);
+// 04.12 (robot) : valeur exacte « p ± q√r » acceptée si la racine est simplifiée
+cases.push(["6+2√7", { kind: "value", value: 6 + 2 * Math.sqrt(7), radical: true }, "correct"], ["√2+1", { kind: "value", value: Math.sqrt(2) + 1, radical: true }, "correct"], ["5-2√6", { kind: "value", value: 5 - 2 * Math.sqrt(6), radical: true }, "correct"],
+  ["6+√28", { kind: "value", value: 6 + Math.sqrt(28), radical: true }, "form"], ["2√3-1", { kind: "value", value: 2 * Math.sqrt(3) - 1, radical: true }, "correct"]);
 // Contrôles de forme (audit 13.11)
 // 29.11 (décision de l'enseignant) : mise en évidence « pas au maximum » (2(10x + 4) pour 4(5x + 2)) = forme, pas correct
 cases.push(["2(10x+4)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "form"], ["4(5x+2)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "correct"],

@@ -32,7 +32,7 @@ const frx = (v) => { if (Math.abs(v * 1e6 - Math.round(v * 1e6)) < 1e-6) return 
 /* 27.11 : fraction demandée (spec.frac, « sous forme de fraction irréductible ») : le robot répond par la fraction, pas par
    le décimal (31 « réponses justes refusées » du 27.11 : faux positifs, le décimal est refusé sans compter faux, à juste titre). */
 const frq = (v) => { for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return n + "/" + d; } return frx(v); };
-const answerOf = (q, sp) => { sp = sp || q.spec; if (q && q.canon && sp === q.spec) return String(q.canon);
+const answerOf = (q, sp) => { sp = sp || q.spec; if (q && q.canon && sp === q.spec && !/[\\{}]/.test(String(q.canon))) return String(q.canon); /* 04.12 : canon écrit en TeX (\frac, a^{-9}) : un élève ne le tape pas, on tape la réponse au clavier */
   if (sp.kind === "value" && sp.frac && !Number.isInteger(sp.value)) return frq(sp.value);
   if (sp.kind === "value" && !sp.round && Math.abs(sp.value * 400 - Math.round(sp.value * 400)) > 1e-6 && !/\//.test(frx(sp.value))) { const e = exact(sp); if (e) return e; }
   if (sp.kind === "value") return sp.radical ? exact(sp) || frx(sp.value) : sp.round ? String(+(+sp.value).toFixed(Math.max(0, -Math.floor(Math.log10(sp.round))))) : frx(sp.value);

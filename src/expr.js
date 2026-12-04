@@ -634,6 +634,11 @@ function checkAnswer(spec, input) {
         // a√b, et aussi a√b/c, (a√b)/c, a/√b (20.11 : √21/5 ou √2/2 étaient refusés) ; « sqrt » tapé au clavier = √.
         const rr = raw.replace(/sqrt/gi, "√").replace(/^\((.*)\)(\/\d+)$/, "$1$2");
         const m = rr.match(/^-?(\d*)\*?√\(?(\d+)\)?(?:\/(\d+))?$/) || rr.match(/^-?(\d+)\/√\(?(\d+)\)?$/), sqf = (n) => { for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return false; return true; };
+        /* 04.12 (robot : « 6+2√7 », « 32+10√7 », « √2+1 » refusés avec « simplifie ») : somme d'un rationnel et d'une racine simplifiée,
+           p ± q√r ou q√r ± p, éventuellement le tout sur un entier : ((p ± q√r)/s) ; chaque radicande sans facteur carré. */
+        const rad = "(\\d*)\\*?√\\(?(\\d+)\\)?", rat = "\\d+(?:\\/\\d+)?";
+        const ms = rr.match(new RegExp("^\\(?-?" + rat + "[+-]" + rad + "\\)?(?:\\/\\d+)?$")) || rr.match(new RegExp("^\\(?-?" + rad + "[+-]" + rat + "\\)?(?:\\/\\d+)?$"));
+        if (ms && sqf(+ms[2]) && +ms[2] > 1) return { status: "correct" };
         if (!(/^-?\d+(\/\d+|\.\d+)?$/.test(raw) || (m && sqf(+m[2])))) return { status: "form", message: "La valeur est juste ; simplifie : écris a√b avec b le plus petit possible (par exemple 6√3)." };
       }
       return { status: "correct" };
