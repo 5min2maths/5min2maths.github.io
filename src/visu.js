@@ -45,7 +45,7 @@ const VISU = (() => {
       agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre",
       factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
       arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
-      parabole: "Parabole : ouverture, sommet, zéros",
+      parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -63,8 +63,8 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
-// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole
-Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole" });
+// @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique
+Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1229,5 +1229,64 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { parabole });
+  // ---------- 10. Cercle trigonométrique : M tourne ; cos = abscisse, sin = ordonnée ; la courbe se déroule à côté ----------
+  // Pas de valeurs numériques de cos et sin (les défis demandent cos 120°, sin(180° + α)…) : on lit des longueurs et des signes.
+  // Pas de radians (défis de trigcercle : π/6, 135° = k · π/4). θ de 0° à 360° par 5° ; ▶ fait un tour complet.
+  const cercletrig = (box) => {
+    const st = { t: calme() ? 120 : 0, m: "sin" }, R = 56, CX = 64, CY = 80, GX = 136, GW = 176, gx = (t) => GX + (t / 360) * GW;
+    box.innerHTML = `<p class="vz-sens">Le point M tourne sur un cercle de rayon 1. Son abscisse, c'est le cosinus ; son ordonnée, c'est le sinus.</p>
+      <div class="seg vz-mode" role="group" aria-label="courbe">${[["sin", "Sinus"], ["cos", "Cosinus"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 160" role="img" aria-label="cercle trigonométrique et courbe qui se déroule"></svg>
+      ${ctlHtml({ lab: "Angle θ", min: 0, max: 360, step: 5, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "cercletrig", R, CX, CY, GX, GW };
+    const draw = () => {
+      const t = st.t, r = (t * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), mx = CX + R * c, my = CY - R * s, sinM = st.m === "sin";
+      const f = sinM ? Math.sin : Math.cos, v = sinM ? s : c;
+      let g = "";
+      // cercle et axes
+      g += L(CX - R - 8, CY, CX + R + 8, CY, "f-line", 1.2) + L(CX, CY - R - 8, CX, CY + R + 8, "f-line", 1.2);
+      g += `<circle cx="${CX}" cy="${CY}" r="${R}" class="f-grid vz-cercle" stroke-width="1.6" fill="none"/>`;
+      g += T(CX + R + 3, CY + 12, "1", "start", 9, "f-txt muted f-tick") + T(CX - R - 3, CY + 12, "−1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY - R - 2, "1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY + R + 9, "−1", "end", 9, "f-txt muted f-tick");
+      // arc de l'angle θ (depuis (1 ; 0), sens inverse des aiguilles d'une montre)
+      if (t > 0 && t < 360) { const ra = 15; g += `<path d="M ${CX + ra} ${CY} A ${ra} ${ra} 0 ${t > 180 ? 1 : 0} 0 ${(CX + ra * c).toFixed(1)} ${(CY - ra * s).toFixed(1)}" class="f-accent" fill="none" stroke-width="1.6"/>`; }
+      g += L(CX, CY, mx, my, "f-line", 1.4);
+      // projections : cos sur l'axe horizontal (bleu), sin sur l'axe vertical (or)
+      g += L(mx, my, mx, CY, "f-grid", 1.2, "3 3") + L(mx, my, CX, my, "f-grid", 1.2, "3 3");
+      g += `<line x1="${CX}" y1="${CY}" x2="${mx.toFixed(2)}" y2="${CY}" class="f-blue vz-cos" stroke-width="${sinM ? 3.4 : 4.4}" data-v="${+c.toFixed(9)}"/>`;
+      g += `<line x1="${CX}" y1="${CY}" x2="${CX}" y2="${my.toFixed(2)}" class="vz-courbe vz-sin" stroke-width="${sinM ? 4.4 : 3.4}" data-v="${+s.toFixed(9)}"/>`;
+      g += `<circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="5" class="f-dot vz-m" data-x="${+c.toFixed(9)}" data-y="${+s.toFixed(9)}"/>` + T(mx - 11 * c - 9 * s, my + 11 * s - 9 * c + 4, "M", "middle", 12, "f-txt vz-lab f-halo-t"); /* « M » à l'intérieur du cercle, à côté du rayon (jamais coupé au bord) */
+      // graphe : θ de 0 à 360° en abscisse, même unité verticale que le cercle (rayon 1 = R px)
+      g += L(GX, CY, GX + GW + 4, CY, "f-line", 1.2) + L(GX, CY - R - 8, GX, CY + R + 8, "f-line", 1.2) + L(GX - 3, CY - R, GX + GW, CY - R, "f-grid", 0.6, "2 3") + L(GX - 3, CY + R, GX + GW, CY + R, "f-grid", 0.6, "2 3");
+      for (const a of [90, 180, 270, 360]) g += L(gx(a), CY - 3, gx(a), CY + 3, "f-line", 1.2) + T(gx(a), CY + 14, a + "°", "middle", 9, "f-txt muted f-tick");
+      g += T(GX + GW, CY - R - 12, "θ ↦ " + (sinM ? "sin θ" : "cos θ"), "end", 11, sinM ? "f-txt vz-lab" : "f-txt f-blue");
+      // la courbe déroulée de 0 à θ, la suite en pointillé pâle
+      const pts = (a0, a1) => { const q = []; for (let a = a0; a <= a1 + 1e-9; a += 2.5) q.push([gx(a), CY - R * f((a * Math.PI) / 180)]); return q; };
+      g += `<polyline points="${P(pts(0, 360))}" class="f-grid" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+      if (t > 0) g += `<polyline points="${P(pts(0, t))}" class="${sinM ? "vz-courbe" : "f-blue"} vz-trace" fill="none" stroke-width="2.4"/>`;
+      // report de la valeur au-dessus de θ : pour le sinus, le trait horizontal part de M (même hauteur) ;
+      // pour le cosinus, la longueur horizontale du cercle est redressée verticalement sur le graphe
+      const px = gx(t), py = CY - R * v;
+      if (sinM) g += L(mx, my, px, py, "f-grid", 1.2, "4 3");
+      g += `<line x1="${px.toFixed(2)}" y1="${CY}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="${sinM ? "vz-courbe" : "f-blue"} vz-report" stroke-width="3" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
+      g += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4" class="f-dot vz-pc" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
+      svg.innerHTML = g;
+      const sg = (x) => (Math.abs(x) < 1e-9 ? "= 0" : x > 0 ? "> 0" : "< 0"), q = t % 90 === 0 ? 0 : Math.floor((t % 360) / 90) + 1;
+      const ou = (x, pos, neg) => (Math.abs(x) < 1e-9 ? "sur l'axe" : x > 0 ? pos : neg);
+      lab.textContent = "Angle θ = " + t + "°";
+      out.innerHTML = `<div class="small">① M a tourné de <b>θ = ${t}°</b> depuis le point (1 ; 0), dans le sens inverse des aiguilles d'une montre${q ? " (" + q + "e quadrant)" : ""}</div>`
+        + `<div class="small">② on projette M sur l'axe horizontal : <b>cos θ</b> = abscisse de M, ${ou(c, "à droite de O", "à gauche de O")} : cos θ <span class="vz-sc">${sg(c)}</span></div>`
+        + `<div class="small">③ on projette M sur l'axe vertical : <b>sin θ</b> = ordonnée de M, ${ou(s, "au-dessus de O", "au-dessous de O")} : sin θ <span class="vz-ss">${sg(s)}</span></div>`
+        + `<div class="small">④ on reporte ${sinM ? "sin θ" : "cos θ"} sur le graphe, à la verticale de θ : la courbe se déroule</div>`
+        + (t >= 360 ? `<div><b class="vz-v">Un tour complet : M revient au départ, la courbe recommence. Période 360°.</b></div>` : `<div class="small muted">cos θ et sin θ restent entre −1 et 1 : M ne sort jamais du cercle.</div>`);
+      if (+rg.value !== t) rg.value = t;
+    };
+    const set = (v) => { st.t = Math.max(0, Math.min(360, Math.round(+v / 5) * 5)); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 360, dur: 10, pas: 5 }, () => st.t, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { parabole, cercletrig });
 })();
