@@ -25,8 +25,9 @@ MAP = {
     # 5e (2026)
     "5e.NC.11": ["tradexpr", "progcalc"], "5e.EG.05": ["empil"], "5e.EG.20": ["bissec6"], "5e.EG.31": ["hauteurs5"], "5e.EG.29": ["aire1", "hauteurs5"], "5e.PF.11": ["tabform5"], "5e.PF.12": ["tabform5"], "5e.PF.14": ["tabform5", "lectgraph"], "5e.PF.15": ["tabform5"], "5e.EG.06": ["empil"], "5e.EG.25": ["mediatrice"], "5e.EG.28": ["mediatrice"], "5e.NC.33": ["automat"], "5e.NC.47": ["automat"], "5e.NC.55": ["motifs"], "5e.NC.56": ["motifs"], "5e.NC.57": ["motifs"], "5e.NC.58": ["automat"], "5e.NC.62": ["structexpr"],
     # 4e (attendus 2019)
-    "4e-2019.NC.21": ["premiers"], "4e-2019.NC.22": ["structexpr"], "4e-2019.NC.25": ["probeq", "progcalc"], "4e-2019.EG.07": ["thales4e", "cos4e", "pyth"],
-    "4e-2019.PF.04": ["prop", "agrand", "ratio"],
+    "4e-2019.NC.21": ["premiers"], "4e-2019.NC.22": ["structexpr"], "4e-2019.NC.25": ["probeq", "progcalc"],
+    "4e-2019.PF.04": ["prop", "agrand", "thales4e"],  # 04.12 : ratio retiré (programme 2026 de 4e, pas 2019) ; Thalès (triangles emboîtés)
+    "4e-2019.EG.05": ["repere"], "4e-2019.EG.07": ["thales4e", "cos4e", "pyth", "pythrec"], "4e-2019.NC.16": ["agrand", "pyth", "pythfig", "carres", "racenc"],  # 04.12 : se repérer dans un pavé droit (repere, formes de 4e) ; réciproque de Pythagore
     # 3e (attendus 2019)
     "3e-2019.NC.02": ["fracops", "autodnb"], "3e-2019.NC.07": ["premiers", "divcrit"], "3e-2019.NC.10": ["idrem", "factor", "autodnb"],
     "3e-2019.PF.01": ["linfn"], "3e-2019.PF.12": ["linfn"], "3e-2019.PF.09": ["affine", "linfn"], "3e-2019.PF.02": ["pctvar", "linfn"],
@@ -62,7 +63,7 @@ PARTIEL = {"2nde.AN.12", "6e.NC.42", "6e.NC.26", "3e-2019.NC.07", "2nde.AP.08", 
 # Attendu couvert en partie seulement tant que la notion indiquée manque (notions créées par agent/frfin, 25.11 au soir)
 SANS = {"1re.AN.09": "posrelc", "2nde.NC.10": "compdiff"}
 # Non saisissables en plus de ceux du JSON : Python (listes) en Tle
-NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04"}
+NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04", "4e-2019.PI.07"}  # 04.12 : bloc personnalisé (programmation), non saisissable
 
 
 def load(path):

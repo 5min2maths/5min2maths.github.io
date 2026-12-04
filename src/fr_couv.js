@@ -146,6 +146,8 @@ const UPFR = {
   /* 03.12 soir (/contenu, 5e française) : libellés de 5e (translations : 4e ; angles inscrits : hors programme du collège) */
   { const q = N("symetries"); if (q && !q.labelFR) q.labelFR = [8, "Symétrie axiale et demi-tour"]; }
   { const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
+  /* 04.12 (/contenu, 4e française) : libellés de 4e (n.labelG[8], Engine.catalog) : contenus de 2019 seulement */
+  for (const [id, lab] of [["quartiles", "Médiane"], ["symetries", "Translation, symétries"], ["lectgraph", "Lire et interpréter un graphique"], ["repere", "Repérage dans le plan et dans un pavé droit"], ["volcone", "Volumes de la pyramide et du cône"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 8: lab }); }
   /* 26.11 (audit lycée) : vocabulaire français dans les libellés (13 = toutes les classes françaises) : racines, antécédents,
      fonction affine ; « zéro » et « préimage » sont des usages suisses. */
   for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],
