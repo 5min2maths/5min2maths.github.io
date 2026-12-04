@@ -100,8 +100,8 @@ async def scenario(port, url):
         # factor (11e) affiche « Chargement… » puis l'animation ; le code de la classe reste valable (pas de rechargement).
         Z = D.get("Z") or []
         sansxz = lambda L: [i for i in L if i not in D["X"] and i not in Z]
-        ok(Z and not any(i in a1 for i in Z) and val(await ev("typeof VISU === 'object' && !VISU._h && typeof VISU.factor === 'undefined' && VISU.lesson.factor === 'factor'")),
-           "élève de 11e : registre des visualisations au premier écran, pas leur code (%d segment(s) « v »)" % len(Z))
+        ok(Z and not any(i in a1 for i in Z) and val(await ev("typeof VISU === 'object' && !VISU._h && typeof VISU.factor === 'undefined' && VISU.lesson.factor === 'factor' && VISU.lesson.f2 === undefined")),
+           "élève de 11e : registre des visualisations au premier écran, pas leur code ni les leçons du Collège (%d segment(s) « v »)" % len(Z))
         vz = val(await ev("new Promise((ok) => { screenLesson('factor', () => screenHome(), false, false); const ch = /Chargement/.test((document.getElementById('vz') || {}).textContent || ''); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok((ch ? 'c' : '-') + 'v'); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
         ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
         ok(vz == "cv" and all(i in ap for i in Z) and sansxz(ap) == D["C"]["11"] and val(await ev("window.packsOk(state.profile)")),
@@ -133,6 +133,11 @@ async def scenario(port, url):
             ok(r and at == D["C"][k] and g == "%d%s" % (prof[1], prof[2]) and pl and q == "1" * len(ids),
                "changement de classe → %s : rechargement avec ses %s segments, profil %s, positionnement %s, questions %s" % (k, len(at or []), g, pl, q))
             await erreurs()
+            if k == "13":  # 04.12, Collège (/app) : visualisations du Collège (table « 12s ») : leçon vecteurs, animation à la demande
+                vz = val(await ev("new Promise((ok) => { screenLesson('vecteurs', () => screenHome(), false, false); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+                ok(vz == "vecteurs", "élève de 2e Collège : leçon vecteurs, visualisation du Collège (paquet v à la demande) (%s)" % vz)
+                await ev("screenHome(), 1")
+                await erreurs()
         cur = val(await ev("(() => { const p = { system: 'CH', grade: 14, track: 'mp' }, cur = Engine.catalog(p).filter((c) => c.current).map((c) => c.id); return cur.includes('eqabs') && cur.includes('similmp') && !cur.includes('tauxvar') ? 'c' : '-'; })()"))
         ok(cur == "c", "élève de MP 3e : notions MP 3e de l'année")
 

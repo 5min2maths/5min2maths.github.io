@@ -45,6 +45,11 @@ const VISU = (() => {
       agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre",
       factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
       arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
+      parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
+      reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
+      expolin: "Doubler contre ajouter : exponentielle et linéaire",
+      moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
+      distance: "Valeur absolue : une distance sur la droite graduée",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -61,6 +66,12 @@ Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "r
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
+
+// @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
+Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
+  recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
+  suitegeom: "moities", serie: "quarts", absval: "distance", vabs: "distance" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1128,4 +1139,466 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { arbre, homothetie, sci, tableau });
+})();
+
+// ---------- Collège 1re–4e et MP — 04.12, Collège : visualisations ★★★ du Collège (tools/visualisations.md n° 9 à 15) : parabole,
+// cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue, exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
+// table « 12s » (à partir de la 1re : Collège, MP, France ; jamais en 9e–11e). Règles de l'enseignant : étapes explicites,
+// pas de valeur qui se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px,
+// calculs vérifiés sur le dessin (tests/visu.html).
+(() => {
+  const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
+  const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
+  const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
+  const par = (v, d = 2) => (v < 0 ? "(" + nb(v, d) + ")" : nb(v, d)); // nombre négatif entre parenthèses dans un calcul
+  // terme signé d'un polynôme : « + 3x », « − x », « + 2 » (premier terme sans « + »)
+  const terme = (c, s, first) => { if (!c) return ""; const a = Math.abs(c), v = s && a === 1 ? "" : nb(a, 3); return (first ? (c < 0 ? "−" : "") : c < 0 ? " − " : " + ") + v + s; };
+  const poly = (a, b, c) => (terme(a, "x²", true) + terme(b, "x", !a) + terme(c, "", !a && !b)) || "0";
+  const poly3 = (a, b, c) => poly(+(+a).toFixed(3), +(+b).toFixed(3), +(+c).toFixed(3)); // forme canonique : c peut avoir 3 décimales (0,5 · 1,5² = 1,125)
+  // une courbe y = f(x) dans un cadre [x0 ; x1] × [y0 ; y1] : morceaux de polylignes (coupés hors du cadre)
+  const courbe = (f, X, Y, x0, x1, y0, y1, n = 240) => { const out = []; let cur = [];
+    for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, y = f(x);
+      if (isFinite(y) && y >= y0 && y <= y1) cur.push([X(x), Y(y)]); else { if (cur.length > 1) out.push(cur); cur = []; } }
+    if (cur.length > 1) out.push(cur); return out; };
+  const grille = (X, Y, x0, x1, y0, y1, pas = 1) => { let g = "";
+    for (let i = Math.ceil(x0); i <= x1; i += pas) g += L(X(i), Y(y0), X(i), Y(y1), "f-grid", 0.5);
+    for (let j = Math.ceil(y0); j <= y1; j += pas) g += L(X(x0), Y(j), X(x1), Y(j), "f-grid", 0.5);
+    return g + L(X(x0), Y(0), X(x1), Y(0), "f-line", 1.2) + L(X(0), Y(y0), X(0), Y(y1), "f-line", 1.2); };
+
+  // ---------- 9. Parabole et ses paramètres : a, b, c (ou a, h, k) ; ouverture, sommet, Δ et zéros ----------
+  // Départ y = x² + 2x − 3 (sommet (−1 ; −4), zéros −3 et 1) : jamais les paraboles des défis (x² − 4x + 3, x² − 6x + 5,
+  // x² − 8x + 20, (x + 3)² − 4, x² − 4x + c). ▶ fait glisser c (ou k) de −6 à 6 : deux zéros, un seul, aucun.
+  const parabole = (box) => {
+    const st = { m: "abc", a: 1, b: 2, c: -3, h: -1, k: -4 };
+    const XA = -10, XB = 10, YA = -8, YB = 8, u = 15, X = (x) => 10 + (x - XA) * u, Y = (y) => 6 + (YB - y) * u;
+    box.innerHTML = `<p class="vz-sens">Bouge un paramètre et regarde ce qui change : l'ouverture, le sommet, les zéros (là où la parabole coupe l'axe des x).</p>
+      <div class="seg vz-mode" role="group" aria-label="écriture">${[["abc", "y = ax² + bx + c"], ["can", "y = a(x − h)² + k"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 252" role="img" aria-label="parabole dans un repère, son sommet et ses zéros"></svg>
+      <label class="vz-range vz-p1"><span class="small muted">a</span><input type="range" min="-2" max="2" step="0.5" value="1" aria-label="a"></label>
+      <label class="vz-range vz-p2"><span class="small muted">b</span><input type="range" min="-6" max="6" step="1" value="2" aria-label="b"></label>
+      ${ctlHtml({ lab: "c", min: -6, max: 6, step: 1, val: st.c })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), r1 = box.querySelector(".vz-p1 input"), r2 = box.querySelector(".vz-p2 input"), r3 = box.querySelector(".vz-ctl input");
+    const l1 = box.querySelector(".vz-p1 span"), l2 = box.querySelector(".vz-p2 span"), l3 = box.querySelector(".vz-ctl .vz-range span");
+    // coefficients a, b, c de la parabole affichée (dans les deux écritures)
+    const coef = () => st.m === "abc" ? [st.a, st.b, st.c] : [st.a, -2 * st.a * st.h, st.a * st.h * st.h + st.k];
+    const ctl = { st, kind: "parabole", coef, X, Y };
+    const draw = () => {
+      const [a, b, c] = coef(), f = (x) => a * x * x + b * x + c, cs = st.m === "can";
+      let g = grille(X, Y, XA, XB, YA, YB);
+      for (const i of [-8, -4, 4, 8]) g += T(X(i), Y(0) + 12, nb(i), "middle", 9, "f-txt muted f-tick");
+      for (const j of [-4, 4]) g += T(X(0) - 4, Y(j) + 3, nb(j), "end", 9, "f-txt muted f-tick");
+      for (const pts of courbe(f, X, Y, XA, XB, YA - 0.5, YB + 0.5)) g += `<polyline points="${P(pts)}" class="f-blue vz-parab" stroke-width="2.4" fill="none"/>`;
+      let txt = "";
+      if (!a) {
+        txt = `<div>a = 0 : y = ${poly(0, b, c)}, il n'y a plus de x² : <b>ce n'est plus une parabole</b>${b ? ", c'est une droite" : ""}.</div>`;
+      } else {
+        const h = -b / (2 * a), k = f(h), D = b * b - 4 * a * c, dans = h >= XA && h <= XB && k >= YA && k <= YB;
+        g += L(X(h), Y(YA), X(h), Y(YB), "f-grid", 1.2, "5 4");
+        const zs = Math.abs(D) < 1e-9 ? [h] : D > 0 ? [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((s, t) => s - t) : [];
+        for (const z of zs) if (z >= XA && z <= XB) g += `<circle cx="${X(z).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="5" class="vz-zero" data-x="${+z.toFixed(9)}"/>`;
+        if (dans) g += `<circle cx="${X(h).toFixed(1)}" cy="${Y(k).toFixed(1)}" r="5" class="f-dot vz-sommet" data-x="${+h.toFixed(9)}" data-y="${+k.toFixed(9)}"/>` + T(X(h) + 8, Y(k) + (a > 0 ? 16 : -8), "S", "start", 13, "f-txt vz-lab f-halo-t");
+        const ent = (v) => Math.abs(v - Math.round(v * 100) / 100) < 1e-7, /* valeur exacte au centième près : « = », sinon « ≈ » */ zt = (z) => (ent(z) ? "= " : "≈ ") + nb(z);
+        const eq = cs ? `y = ${a === 1 ? "" : a === -1 ? "−" : nb(a)}${st.h ? "(x " + (st.h > 0 ? "− " : "+ ") + nb(Math.abs(st.h)) + ")²" : "x²"}${st.k ? (st.k > 0 ? " + " : " − ") + nb(Math.abs(st.k)) : ""}` : "y = " + poly(a, b, c);
+        txt = `<div class="vz-eq"><b>${eq}</b>${cs ? ` <span class="small muted">(développée : y = ${poly3(a, b, c)})</span>` : ""}</div>`
+          + `<div class="small">① a = ${nb(a)} ${a > 0 ? "> 0 : ouverte vers le haut ∪" : "< 0 : ouverte vers le bas ∩"}${Math.abs(a) > 1 ? ", plus étroite que x²" : Math.abs(a) < 1 ? ", plus large que x²" : ""}</div>`
+          + (cs ? `<div class="small">② le sommet se lit dans l'écriture : <b>S(${nb(st.h)} ; ${nb(st.k)})</b>${dans ? "" : " (hors de la figure)"}</div>`
+            : `<div class="small">② sommet : x = −b ÷ (2a) = ${nb(-b)} ÷ ${par(2 * a)} = ${nb(h)}, y = ${nb(k)} : <b>S(${nb(h)} ; ${nb(k)})</b>${dans ? "" : " (hors de la figure)"}</div>`)
+          + `<div class="small">③ Δ = b² − 4ac = ${par(b, 3)}² − 4 · ${par(a)} · ${par(c, 3)} = <b class="vz-delta">${nb(D, 4)}</b></div>`
+          + `<div>${D > 1e-9 ? `Δ > 0 : <b>deux zéros</b>, x₁ ${zt(zs[0])} et x₂ ${zt(zs[1])}`
+            : Math.abs(D) < 1e-9 ? `Δ = 0 : <b>un seul zéro</b>, x = ${nb(h)} : le sommet touche l'axe des x`
+            : `Δ < 0 : <b>aucun zéro</b> : la parabole ne touche pas l'axe des x`}</div>`;
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const v = cs ? [st.a, st.h, st.k] : [st.a, st.b, st.c], nm = cs ? ["a", "h", "k"] : ["a", "b", "c"];
+      [l1, l2, l3].forEach((e, i) => (e.textContent = nm[i] + " = " + nb(v[i])));
+      if (+r1.value !== v[0]) r1.value = v[0]; if (+r2.value !== v[1]) r2.value = v[1]; if (+r3.value !== v[2]) r3.value = v[2];
+    };
+    const q = (v, p, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v / p) * p)) + 0; // valeur sur la grille du curseur
+    // set(a, b, c) (ou set(a, h, k) en forme canonique) ; un seul argument = le paramètre animé (c ou k)
+    const set = (...v) => {
+      if (v.length === 1) { if (st.m === "abc") st.c = q(v[0], 1, -6, 6); else st.k = q(v[0], 0.5, -6, 6); }
+      else { st.a = q(v[0], 0.5, -2, 2); if (st.m === "abc") { st.b = q(v[1], 1, -6, 6); st.c = q(v[2], 1, -6, 6); } else { st.h = q(v[1], 0.5, -4, 4); st.k = q(v[2], 0.5, -6, 6); } }
+      draw(); };
+    // changer d'écriture : même parabole quand elle tombe sur les crans des curseurs (sinon la plus proche)
+    const mode = (m) => {
+      if (m === st.m) return;
+      if (m === "can" && st.a) { st.h = q(-st.b / (2 * st.a), 0.5, -4, 4); st.k = q(st.c - (st.b * st.b) / (4 * st.a), 0.5, -6, 6); }
+      if (m === "abc") { const [, b, c] = coef(); st.b = q(b, 1, -6, 6); st.c = q(c, 1, -6, 6); }
+      st.m = m; press(box, ".vz-mode", m);
+      const can = m === "can"; r2.setAttribute("aria-label", can ? "h" : "b"); r3.setAttribute("aria-label", can ? "k" : "c");
+      r2.min = can ? -4 : -6; r2.max = can ? 4 : 6; r2.step = can ? 0.5 : 1; r3.step = can ? 0.5 : 1;
+      draw(); };
+    segOn(box, ".vz-mode", mode);
+    r1.addEventListener("input", () => { st.a = q(r1.value, 0.5, -2, 2); draw(); });
+    r2.addEventListener("input", () => { if (st.m === "abc") st.b = q(r2.value, 1, -6, 6); else st.h = q(r2.value, 0.5, -4, 4); draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: -6, max: 6, dur: 8, pas: 0.5 }, () => (st.m === "abc" ? st.c : st.k), set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 10. Cercle trigonométrique : M tourne ; cos = abscisse, sin = ordonnée ; la courbe se déroule à côté ----------
+  // Pas de valeurs numériques de cos et sin (les défis demandent cos 120°, sin(180° + α)…) : on lit des longueurs et des signes.
+  // Pas de radians (défis de trigcercle : π/6, 135° = k · π/4). θ de 0° à 360° par 5° ; ▶ fait un tour complet.
+  const cercletrig = (box) => {
+    const st = { t: calme() ? 120 : 0, m: "sin" }, R = 56, CX = 64, CY = 80, GX = 136, GW = 176, gx = (t) => GX + (t / 360) * GW;
+    box.innerHTML = `<p class="vz-sens">Le point M tourne sur un cercle de rayon 1. Son abscisse, c'est le cosinus ; son ordonnée, c'est le sinus.</p>
+      <div class="seg vz-mode" role="group" aria-label="courbe">${[["sin", "Sinus"], ["cos", "Cosinus"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 160" role="img" aria-label="cercle trigonométrique et courbe qui se déroule"></svg>
+      ${ctlHtml({ lab: "Angle θ", min: 0, max: 360, step: 5, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "cercletrig", R, CX, CY, GX, GW };
+    const draw = () => {
+      const t = st.t, r = (t * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), mx = CX + R * c, my = CY - R * s, sinM = st.m === "sin";
+      const f = sinM ? Math.sin : Math.cos, v = sinM ? s : c;
+      let g = "";
+      // cercle et axes
+      g += L(CX - R - 8, CY, CX + R + 8, CY, "f-line", 1.2) + L(CX, CY - R - 8, CX, CY + R + 8, "f-line", 1.2);
+      g += `<circle cx="${CX}" cy="${CY}" r="${R}" class="f-grid vz-cercle" stroke-width="1.6" fill="none"/>`;
+      g += T(CX + R + 3, CY + 12, "1", "start", 9, "f-txt muted f-tick") + T(CX - R - 3, CY + 12, "−1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY - R - 2, "1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY + R + 9, "−1", "end", 9, "f-txt muted f-tick");
+      // arc de l'angle θ (depuis (1 ; 0), sens inverse des aiguilles d'une montre)
+      if (t > 0 && t < 360) { const ra = 15; g += `<path d="M ${CX + ra} ${CY} A ${ra} ${ra} 0 ${t > 180 ? 1 : 0} 0 ${(CX + ra * c).toFixed(1)} ${(CY - ra * s).toFixed(1)}" class="f-accent" fill="none" stroke-width="1.6"/>`; }
+      g += L(CX, CY, mx, my, "f-line", 1.4);
+      // projections : cos sur l'axe horizontal (bleu), sin sur l'axe vertical (or)
+      g += L(mx, my, mx, CY, "f-grid", 1.2, "3 3") + L(mx, my, CX, my, "f-grid", 1.2, "3 3");
+      g += `<line x1="${CX}" y1="${CY}" x2="${mx.toFixed(2)}" y2="${CY}" class="f-blue vz-cos" stroke-width="${sinM ? 3.4 : 4.4}" data-v="${+c.toFixed(9)}"/>`;
+      g += `<line x1="${CX}" y1="${CY}" x2="${CX}" y2="${my.toFixed(2)}" class="vz-courbe vz-sin" stroke-width="${sinM ? 4.4 : 3.4}" data-v="${+s.toFixed(9)}"/>`;
+      g += `<circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="5" class="f-dot vz-m" data-x="${+c.toFixed(9)}" data-y="${+s.toFixed(9)}"/>` + T(mx - 11 * c - 9 * s, my + 11 * s - 9 * c + 4, "M", "middle", 12, "f-txt vz-lab f-halo-t"); /* « M » à l'intérieur du cercle, à côté du rayon (jamais coupé au bord) */
+      // graphe : θ de 0 à 360° en abscisse, même unité verticale que le cercle (rayon 1 = R px)
+      g += L(GX, CY, GX + GW + 4, CY, "f-line", 1.2) + L(GX, CY - R - 8, GX, CY + R + 8, "f-line", 1.2) + L(GX - 3, CY - R, GX + GW, CY - R, "f-grid", 0.6, "2 3") + L(GX - 3, CY + R, GX + GW, CY + R, "f-grid", 0.6, "2 3");
+      for (const a of [90, 180, 270, 360]) g += L(gx(a), CY - 3, gx(a), CY + 3, "f-line", 1.2) + T(gx(a), CY + 14, a + "°", "middle", 9, "f-txt muted f-tick");
+      g += T(GX + GW, CY - R - 12, "θ ↦ " + (sinM ? "sin θ" : "cos θ"), "end", 11, sinM ? "f-txt vz-lab" : "f-txt f-blue");
+      // la courbe déroulée de 0 à θ, la suite en pointillé pâle
+      const pts = (a0, a1) => { const q = []; for (let a = a0; a <= a1 + 1e-9; a += 2.5) q.push([gx(a), CY - R * f((a * Math.PI) / 180)]); return q; };
+      g += `<polyline points="${P(pts(0, 360))}" class="f-grid" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+      if (t > 0) g += `<polyline points="${P(pts(0, t))}" class="${sinM ? "vz-courbe" : "f-blue"} vz-trace" fill="none" stroke-width="2.4"/>`;
+      // report de la valeur au-dessus de θ : pour le sinus, le trait horizontal part de M (même hauteur) ;
+      // pour le cosinus, la longueur horizontale du cercle est redressée verticalement sur le graphe
+      const px = gx(t), py = CY - R * v;
+      if (sinM) g += L(mx, my, px, py, "f-grid", 1.2, "4 3");
+      g += `<line x1="${px.toFixed(2)}" y1="${CY}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="${sinM ? "vz-courbe" : "f-blue"} vz-report" stroke-width="3" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
+      g += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4" class="f-dot vz-pc" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
+      svg.innerHTML = g;
+      const sg = (x) => (Math.abs(x) < 1e-9 ? "= 0" : x > 0 ? "> 0" : "< 0"), q = t % 90 === 0 ? 0 : Math.floor((t % 360) / 90) + 1;
+      const ou = (x, pos, neg) => (Math.abs(x) < 1e-9 ? "sur l'axe" : x > 0 ? pos : neg);
+      lab.textContent = "Angle θ = " + t + "°";
+      out.innerHTML = `<div class="small">① M a tourné de <b>θ = ${t}°</b> depuis le point (1 ; 0), dans le sens inverse des aiguilles d'une montre${q ? " (" + q + "e quadrant)" : ""}</div>`
+        + `<div class="small">② on projette M sur l'axe horizontal : <b>cos θ</b> = abscisse de M, ${ou(c, "à droite de O", "à gauche de O")} : cos θ <span class="vz-sc">${sg(c)}</span></div>`
+        + `<div class="small">③ on projette M sur l'axe vertical : <b>sin θ</b> = ordonnée de M, ${ou(s, "au-dessus de O", "au-dessous de O")} : sin θ <span class="vz-ss">${sg(s)}</span></div>`
+        + `<div class="small">④ on reporte ${sinM ? "sin θ" : "cos θ"} sur le graphe, à la verticale de θ : la courbe se déroule</div>`
+        + (t >= 360 ? `<div><b class="vz-v">Un tour complet : M revient au départ, la courbe recommence. Période 360°.</b></div>` : `<div class="small muted">cos θ et sin θ restent entre −1 et 1 : M ne sort jamais du cercle.</div>`);
+      if (+rg.value !== t) rg.value = t;
+    };
+    const set = (v) => { st.t = Math.max(0, Math.min(360, Math.round(+v / 5) * 5)); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 360, dur: 10, pas: 5 }, () => st.t, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 11. Vecteurs : somme (parallélogramme, Chasles), produit par un réel k (négatif compris) ----------
+  // Somme : u = (5 ; 1), v = (2 ; 4) ; k · u : u = (2 ; 1), k de −2 à 2 (jamais les vecteurs des défis de la leçon vecteurs :
+  // (1 ; 3), (4 ; 1), A(−2 ; −1) → B(3 ; 3), (2 ; 3)).
+  // Somme : étapes 0 à 300 (① les deux vecteurs ② on les recopie bout à bout ③ la diagonale / le raccourci ④ les composantes).
+  const vecteurs = (box) => {
+    const U = [5, 1], V = [2, 4], W = [2, 1], A = [1, 1], O2 = [5, 3], st = { m: "para", p: calme() ? 300 : 0, k: calme() ? 2 : -2 };
+    const XA = -1, XB = 11, YA = -1, YB = 7, u = 26, X = (x) => 4 + (x - XA) * u, Y = (y) => 6 + (YB - y) * u;
+    const vec = (t) => `<span class="vz-vec">${t}</span>`;
+    box.innerHTML = `<p class="vz-sens">Un vecteur, c'est un déplacement : une direction, un sens, une longueur. On peut le déplacer sans le changer.</p>
+      <div class="seg vz-mode" role="group" aria-label="opération">${[["para", "Parallélogramme"], ["chasles", "Chasles"], ["k", "k · u"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="vecteurs dans un quadrillage"></svg>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "vecteurs", U, V, W, A, O2, X, Y };
+    const cl = (v) => Math.max(0, Math.min(1, v)), ease = (e) => e * e * (3 - 2 * e);
+    // flèche de p à q (en unités) ; data-id, data-a (origine), data-b (extrémité) pour les tests
+    const fl = (p, q, cls, w, id) => { const x1 = X(p[0]), y1 = Y(p[1]), x2 = X(q[0]), y2 = Y(q[1]), d = Math.hypot(x2 - x1, y2 - y1);
+      const dat = id ? ` data-id="${id}" data-a="${p.map((z) => +z.toFixed(9))}" data-b="${q.map((z) => +z.toFixed(9))}"` : "";
+      if (d < 1) return `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.5" class="${cls} vz-fl"${dat}/>`;
+      const ex = (x2 - x1) / d, ey = (y2 - y1) / d, hl = Math.min(11, d * 0.45), hw = hl * 0.5, bx = x2 - ex * hl, by = y2 - ey * hl;
+      return `<g class="vz-fl"${dat}><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="${cls}" stroke-width="${w}"/><polygon points="${P([[x2, y2], [bx - ey * hw, by + ex * hw], [bx + ey * hw, by - ex * hw]])}" class="${cls}" stroke-width="1"/></g>`; };
+    // nom d'un vecteur dans la figure : lettres et petite flèche au-dessus
+    const nom = (x, y, t, cls) => { const w = t.length * 6.4; return T(x, y, t, "middle", 13, "f-txt vz-lab f-halo-t " + cls) + `<g class="${cls}">` + L(x - w / 2, y - 13, x + w / 2, y - 13, cls, 1.3) + `<polygon points="${P([[x + w / 2 + 3, y - 13], [x + w / 2 - 2, y - 16], [x + w / 2 - 2, y - 10]])}" class="${cls}"/></g>`; };
+    const add = (p, q, t = 1) => [p[0] + t * q[0], p[1] + t * q[1]];
+    const pt = (p, n, dx, dy) => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" class="f-dot"/>` + T(X(p[0]) + dx, Y(p[1]) + dy, n, "middle", 12, "f-txt vz-lab f-halo-t");
+    const mode = (m) => {
+      st.m = m; press(box, ".vz-mode", m);
+      const k = m === "k"; rg.min = k ? -2 : 0; rg.max = k ? 2 : 300; rg.step = k ? 0.5 : 1; o.min = +rg.min; o.max = +rg.max; o.pas = k ? 0.5 : 1;
+      if (!k) st.p = calme() ? 300 : 0; draw(); };
+    const draw = () => {
+      let g = "";
+      for (let i = XA; i <= XB; i++) g += L(X(i), Y(YA), X(i), Y(YB), "f-grid", 0.5);
+      for (let j = YA; j <= YB; j++) g += L(X(XA), Y(j), X(XB), Y(j), "f-grid", 0.5);
+      let txt = "";
+      if (st.m === "k") {
+        const k = st.k, ku = [k * W[0], k * W[1]];
+        g += fl(O2, add(O2, W), "vz-vu", 2, "u") + nom(X(O2[0] + 1), Y(O2[1] + 0.5) - 10, "u", "vz-vu");
+        if (k) g += fl(O2, add(O2, ku), "vz-vs", 3.6, "ku") + nom(X(O2[0] + ku[0] / 2) + 16 * (k < 0 ? -1 : 1), Y(O2[1] + ku[1] / 2) + 22, "k·u", "vz-vs");
+        g += pt(O2, "", 0, 0);
+        const kt = nb(k), ak = Math.abs(k);
+        lab.textContent = "k = " + kt;
+        txt = `<div class="small">① ${vec("u")} = (${W[0]} ; ${W[1]})</div>`
+          + `<div class="small">② on multiplie chaque composante par k = ${kt} : k · ${vec("u")} = (${kt} · ${W[0]} ; ${kt} · ${W[1]}) = <b class="vz-ku">(${nb(ku[0])} ; ${nb(ku[1])})</b></div>`
+          + (k === 0 ? `<div>k = 0 : le vecteur nul, aucun déplacement.</div>`
+            : `<div>③ ${k > 0 ? "k > 0 : même sens que " + vec("u") : "k < 0 : <b>sens contraire</b> de " + vec("u")}, même direction ; longueur × ${nb(ak)}${ak > 1 ? " (plus long)" : ak < 1 ? " (plus court)" : " (même longueur)"}</div>`);
+      } else {
+        const p = st.p, e1 = ease(cl(p / 100)), e2 = ease(cl((p - 100) / 100)), fin = p >= 200, B = add(A, U), C = add(B, V), S = add(U, V);
+        lab.textContent = "Étapes";
+        if (st.m === "para") {
+          const D = add(A, V);
+          if (p > 0) { g += fl(add(A, U, e1), add(add(A, U, e1), V), "vz-vv vz-copie", 2, "v2") + fl(add(A, V, e1), add(add(A, V, e1), U), "vz-vu vz-copie", 2, "u2"); }
+          g += fl(A, B, "vz-vu", 2.6, "u") + fl(A, D, "vz-vv", 2.6, "v");
+          if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
+          g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "u", "vz-vu") + nom(X(A[0] + V[0] / 2) - 14, Y(A[1] + V[1] / 2), "v", "vz-vv");
+          if (fin) g += nom(X(A[0] + 3.5) - 6, Y(A[1] + 2.5) - 8, "u + v", "vz-vs");
+          g += pt(A, "A", -9, 4);
+          const L1 = ["① " + vec("u") + " et " + vec("v") + " partent du même point A",
+            "② on recopie " + vec("v") + " au bout de " + vec("u") + ", et " + vec("u") + " au bout de " + vec("v") + " : un parallélogramme",
+            "③ la diagonale issue de A, c'est " + vec("u") + " + " + vec("v")];
+          txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
+        } else {
+          const vb = add(A, U, e1);
+          g += fl(A, B, "vz-vu", 2.6, "u") + fl(vb, add(vb, V), "vz-vv", 2.6, "v");
+          if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
+          g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "AB", "vz-vu") + nom(X(vb[0] + V[0] / 2) + 18, Y(vb[1] + V[1] / 2) + 4, "BC", "vz-vv");
+          if (fin) g += nom(X(A[0] + 3.5) - 16, Y(A[1] + 2.5) - 8, "AC", "vz-vs");
+          g += pt(A, "A", -9, 4) + pt(B, "B", 9, 14) + (p >= 100 ? pt(C, "C", 0, -9) : "");
+          const L1 = ["① " + vec("AB") + " = " + vec("u") + " : on va de A à B",
+            "② on place " + vec("v") + " au bout de " + vec("u") + " : " + vec("BC") + " = " + vec("v") + ", on va de B à C",
+            "③ de A à C directement : " + vec("AB") + " + " + vec("BC") + " = " + vec("AC") + " (relation de Chasles)"];
+          txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
+        }
+        if (fin) txt += `<div class="small">④ composantes : ${vec("u")} + ${vec("v")} = (${U[0]} + ${V[0]} ; ${U[1]} + ${V[1]}) = <b class="vz-somme">(${S[0]} ; ${S[1]})</b> : ${S[0]} carreaux à droite, ${S[1]} vers le haut</div>`
+          + `<div><b class="vz-v">${st.m === "para" ? "Les deux chemins (u puis v, v puis u) arrivent au même point" : "Bout à bout : on enchaîne les déplacements"} : ${vec("u")} + ${vec("v")} = (${S[0]} ; ${S[1]})</b></div>`;
+        else if (p <= 0) txt += `<div class="small muted">${vec("u")} = (${U[0]} ; ${U[1]}), ${vec("v")} = (${V[0]} ; ${V[1]}). ▶ ou le curseur</div>`;
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const val = st.m === "k" ? st.k : st.p; if (+rg.value !== val) rg.value = val;
+    };
+    const set = (v) => { if (st.m === "k") st.k = Math.max(-2, Math.min(2, Math.round(+v * 2) / 2)); else st.p = Math.max(0, Math.min(300, Math.round(+v))); draw(); };
+    const o = { min: 0, max: 300, dur: 8, pas: 1 };
+    segOn(box, ".vz-mode", mode);
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, o, () => (st.m === "k" ? st.k : st.p), set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 12. Réciproque = symétrie par rapport à y = x : on échange les coordonnées ----------
+  // f(x) = 0,5x + 2 (réciproque 2x − 4), x² sur x ≥ 0 (√x), eˣ (ln x). Jamais les fonctions des défis (2x + 1, 3x − 4,
+  // x³ + 1, 2x + 3, 3x − 6, 5x + 2, 2ˣ). Le curseur promène P sur la courbe de f ; son image P' laisse une trace : f⁻¹.
+  const FR = {
+    aff: { t: "0,5x + 2", f: (x) => 0.5 * x + 2, g: (x) => 2 * x - 4, a0: -3, a1: 7, inv: "f⁻¹(x) = 2x − 4", fn: "f(x) = 0,5x + 2", lf: [-2.6, 1.4, "start"], lg: [1.4, -2.4, "start"] },
+    car: { t: "x² (x ≥ 0)", f: (x) => x * x, g: Math.sqrt, a0: 0, a1: 2.6, inv: "f⁻¹(x) = √x", fn: "f(x) = x², pour x ≥ 0", lf: [2.2, 6.2, "end"], lg: [6, 2.9, "middle"] },
+    exp: { t: "eˣ", f: Math.exp, g: Math.log, a0: -3, a1: 1.9, inv: "f⁻¹(x) = ln x", fn: "f(x) = eˣ", lf: [1.45, 5.8, "end"], lg: [6, 2.3, "middle"] } }; // lf, lg : place des noms f et f⁻¹
+  const reciproque = (box, m0 = "aff", kind = "reciproque") => {
+    const st = { m: m0, t: calme() ? 100 : 45 };
+    const XA = -3, XB = 7, u = 28, X = (x) => 18 + (x - XA) * u, Y = (y) => 8 + (XB - y) * u;
+    box.innerHTML = `<p class="vz-sens">La réciproque défait ce que fait f. Sur le graphique, on échange x et y : c'est un reflet dans le miroir y = x.</p>
+      <div class="seg vz-mode" role="group" aria-label="fonction">${Object.entries(FR).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === m0}">${v.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 296" role="img" aria-label="courbe d'une fonction et de sa réciproque, symétriques par rapport à la droite y = x"></svg>
+      ${ctlHtml({ lab: "Le point P parcourt la courbe de f", min: 0, max: 100, step: 1, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const ctl = { st, kind, FR, X, Y, a: () => { const F = FR[st.m]; return Math.round((F.a0 + ((F.a1 - F.a0) * st.t) / 100) * 100) / 100; } }; // a au centième (lu exactement)
+    const ex = (v) => Math.abs(v - Math.round(v * 100) / 100) < 1e-9; // exact au centième : « = », sinon « ≈ »
+    const draw = () => {
+      const F = FR[st.m], a = ctl.a(), b = F.f(a), t = st.t;
+      let g = grille(X, Y, XA, XB, XA, XB);
+      g += T(X(1), Y(0) + 12, "1", "middle", 9, "f-txt muted f-tick") + T(X(0) - 4, Y(1) + 3, "1", "end", 9, "f-txt muted f-tick");
+      g += L(X(XA), Y(XA), X(XB), Y(XB), "f-line", 1.4, "6 4") + T(X(-2.2) + 8, Y(-2.2) + 4, "y = x", "start", 11, "f-txt vz-lab f-halo-t");
+      for (const pts of courbe(F.f, X, Y, F.a0, F.a1, XA, XB)) g += `<polyline points="${P(pts)}" class="f-blue vz-f" stroke-width="2.6" fill="none"/>`;
+      // trace de f⁻¹ : images (f(s) ; s) des points déjà parcourus
+      const tr = []; for (let i = 0; i <= 120; i++) { const s = F.a0 + ((a - F.a0) * i) / 120; tr.push([X(F.f(s)), Y(s)]); }
+      if (t > 0) g += `<polyline points="${P(tr)}" class="f-accent vz-finv" stroke-width="2.6" fill="none"/>`;
+      if (t >= 100) g += T(X(F.lg[0]), Y(F.lg[1]), "f⁻¹", F.lg[2], 13, "f-txt f-accent f-halo-t");
+      g += T(X(F.lf[0]), Y(F.lf[1]), "f", F.lf[2], 13, "f-txt f-blue f-halo-t");
+      // P, P', le segment PP' et son milieu sur y = x
+      const m = (a + b) / 2;
+      g += L(X(a), Y(b), X(b), Y(a), "f-grid", 1.4, "3 3") + `<rect x="${(X(m) - 3).toFixed(1)}" y="${(Y(m) - 3).toFixed(1)}" width="6" height="6" class="vz-milieu" data-x="${+m.toFixed(9)}" transform="rotate(45 ${X(m).toFixed(1)} ${Y(m).toFixed(1)})"/>`;
+      g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="5" class="vz-p" data-x="${+a.toFixed(9)}" data-y="${+b.toFixed(9)}"/>` + T(X(a) - 8, Y(b) - 7, "P", "end", 13, "f-txt vz-lab f-halo-t");
+      g += `<circle cx="${X(b).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="5" class="f-dot vz-p2" data-x="${+b.toFixed(9)}" data-y="${+a.toFixed(9)}"/>` + T(X(b) + 8, Y(a) + 14, "P'", "start", 13, "f-txt vz-lab f-halo-t");
+      svg.innerHTML = g;
+      const c = (v) => (ex(v) ? "" : "≈ ") + nb(v), A = c(a), B = c(b);
+      out.innerHTML = `<div class="small">① la courbe de <b>${F.fn}</b> et le miroir : la droite y = x</div>`
+        + `<div class="small">② P est sur la courbe de f : <b>P(${A} ; ${B})</b>, car f(${A}) ${ex(b) ? "=" : "≈"} ${nb(b)}</div>`
+        + `<div class="small">③ on échange les coordonnées : <b>P'(${B} ; ${A})</b>, donc f⁻¹(${B}) ${ex(a) ? "=" : "≈"} ${nb(a)}. P et P' sont symétriques : la droite y = x coupe [PP'] en son milieu, à angle droit</div>`
+        + (t >= 100 ? `<div><b class="vz-v">Tous les points P' forment la courbe de ${F.inv} : le reflet de celle de f.</b></div>` : `<div class="small muted">④ fais avancer P : la trace de P' dessine la courbe de f⁻¹</div>`)
+        + (st.m === "car" ? `<div class="small">On garde x ≥ 0 : sinon deux nombres ont le même carré (2² = (−2)² = 4) et on ne saurait pas revenir.</div>` : "");
+      if (+rg.value !== t) rg.value = t;
+    };
+    const set = (v) => { st.t = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 100, dur: 8, pas: 1 }, () => st.t, set);
+    box.__visu = ctl; return ctl;
+  };
+  const expln = (box) => reciproque(box, "exp", "expln");
+
+  // ---------- 13. Croissance exponentielle contre linéaire : doubler chaque jour contre ajouter 10 (ou 50) par jour ----------
+  // A part de 100 et gagne d par jour ; B part de 1 et double chaque jour. Jamais les valeurs des défis (1'000 CHF à 5 %,
+  // bactéries ×2 toutes les 3 h, demi-vie de 5 ou 8 jours, 400 · e^(0,25t)). Jour 0 à 10, échelle fixe (0 à 1'100).
+  const expolin = (box) => {
+    const st = { n: calme() ? 10 : 0, d: 10 }, N = 10, VM = 1100, X = (n) => 52 + n * 25.6, Y = (v) => 218 - (v * 196) / VM;
+    const A = (n) => 100 + st.d * n, B = (n) => 2 ** n, croise = () => { for (let n = 0; n <= N; n++) if (B(n) > A(n)) return n; return null; };
+    box.innerHTML = `<p class="vz-sens">Ajouter chaque jour, c'est une croissance linéaire. Doubler chaque jour, c'est une croissance exponentielle : lente au début, puis explosive.</p>
+      <div class="seg vz-mode" role="group" aria-label="croissance de A">${[["10", "A : + 10 par jour"], ["50", "A : + 50 par jour"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="diagramme en bâtons : jour après jour, A gagne une quantité fixe, B double"></svg>
+      ${ctlHtml({ lab: "Jour", min: 0, max: N, step: 1, val: st.n })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "expolin", A, B, croise, X, Y, VM };
+    const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    const draw = () => {
+      const n = st.n, c = croise(), d = st.d;
+      let g = "";
+      for (const v of [250, 500, 750, 1000]) g += L(X(-0.6), Y(v), X(N) + 12, Y(v), "f-grid", 0.6) + T(X(-0.6) - 3, Y(v) + 3, f(v), "end", 9, "f-txt muted f-tick");
+      g += L(X(-0.6), Y(0), X(N) + 12, Y(0), "f-line", 1.2);
+      for (let k = 0; k <= N; k++) g += T(X(k), Y(0) + 13, String(k), "middle", 9, "f-txt muted f-tick");
+      g += T(X(N) + 12, Y(0) + 26, "jour", "end", 10, "f-txt muted");
+      for (let k = 0; k <= n; k++) {
+        const ha = Y(0) - Y(A(k)), hb = Y(0) - Y(B(k));
+        g += `<rect x="${(X(k) - 10).toFixed(1)}" y="${Y(A(k)).toFixed(1)}" width="9.5" height="${ha.toFixed(1)}" class="vz-a vz-barA" data-n="${k}" data-v="${A(k)}"/>`;
+        g += `<rect x="${(X(k) + 0.5).toFixed(1)}" y="${Y(B(k)).toFixed(1)}" width="9.5" height="${Math.max(0.4, hb).toFixed(1)}" class="vz-ab vz-barB" data-n="${k}" data-v="${B(k)}"/>`;
+      }
+      // valeurs du jour en cours au-dessus des bâtons
+      g += T(X(n) - 5, Y(A(n)) - 5, f(A(n)), "middle", 10, "f-txt f-blue f-halo-t") + T(X(n) + (n >= 9 ? 11 : 6), Math.min(Y(B(n)), Y(A(n)) - 14) - 5, f(B(n)), n >= 9 ? "end" : "middle", 10, "f-txt vz-lab f-halo-t");
+      if (c !== null && n >= c) g += L(X(c), Y(0) + 18, X(c), Y(VM), "f-accent", 1.4, "4 3") + T(X(c) - 4, Y(880), "B dépasse A", "end", 10, "f-txt f-accent f-halo-t");
+      g += `<rect x="58" y="6" width="10" height="10" class="vz-a"/>` + T(72, 15, "A : 100, puis + " + d + " par jour", "start", 10) + `<rect x="58" y="22" width="10" height="10" class="vz-ab"/>` + T(72, 31, "B : 1, puis × 2 chaque jour", "start", 10);
+      svg.innerHTML = g;
+      lab.textContent = "Jour " + n;
+      const hier = n ? `<div class="small">③ du jour ${n - 1} au jour ${n} : A ${f(A(n - 1))} + ${d} = <b class="vz-va">${f(A(n))}</b> ; B ${f(B(n - 1))} × 2 = <b class="vz-vb">${f(B(n))}</b></div>`
+        : `<div class="small">③ jour 0 : A = <b class="vz-va">100</b>, B = <b class="vz-vb">1</b> : B est cent fois plus petit</div>`;
+      out.innerHTML = `<div class="small">① A ajoute ${d} chaque jour : A = 100 + ${d} · n (linéaire)</div><div class="small">② B double chaque jour : B = 2ⁿ (exponentielle)</div>` + hier
+        + (c === null || n < c ? `<div class="small muted">④ A est encore devant${n >= 4 ? ", mais B gagne de plus en plus vite" : " : B semble ne rien faire"}</div>`
+          : `<div>④ <b>jour ${c} : B dépasse A</b> (${f(B(c))} > ${f(A(c))})${n > c ? ", et l'écart se creuse chaque jour" : ""}</div>`)
+        + (n >= N ? `<div><b class="vz-v">Doubler finit toujours par dépasser ajouter, même en partant de beaucoup plus bas.</b></div>` : "");
+      if (+rg.value !== n) rg.value = n;
+    };
+    const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.d = +m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: N, dur: 10, pas: 1 }, () => st.n, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 14. Suite géométrique : 1/2 + 1/4 + 1/8 + … = 1 (un carré rempli par moitiés) ; 1/4 + 1/16 + … = 1/3 ----------
+  // Moitiés : chaque morceau est la moitié de ce qui reste (en spirale : gauche, haut, droite, bas). Quarts : on partage ce
+  // qui reste en 4 ; un quart bleu, un or, un vert : trois couleurs égales qui remplissent le carré, chacune → 1/3.
+  // Leçon serie : quarts seulement (« quarts ») : ses défis demandent 1 + 1/2 + 1/4 + … (= 2), que les moitiés donneraient.
+  const geom = (box, seul) => {
+    const NM = { moities: 8, quarts: 5 }, st = { m: seul ? "quarts" : "moities" }, S = 200, X0 = 60, Y0 = 6, X = (x) => X0 + x * S, Y = (y) => Y0 + y * S;
+    box.innerHTML = `<p class="vz-sens">On ajoute des morceaux de plus en plus petits, sans fin. La somme ne devient pas infinie : elle s'approche d'un nombre.</p>
+      ${seul ? "" : `<div class="seg vz-mode" role="group" aria-label="suite">${[["moities", "1/2 + 1/4 + …"], ["quarts", "1/4 + 1/16 + …"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>`}
+      <svg class="fig vz-fig" viewBox="0 0 320 212" role="img" aria-label="carré d'aire 1 rempli par des morceaux de plus en plus petits"></svg>
+      ${ctlHtml({ lab: "Nombre de morceaux", min: 0, max: NM[st.m], step: 1, val: 0 })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    let N = NM[st.m]; st.n = calme() ? N : 0; // 8 moitiés (reste 1/256), 5 quarts (reste 1/1024) : pas de nombres géants
+    // morceaux des n premières étapes : { c (couleur : t = terme de la somme, o, v), r: [x0, y0, x1, y1] en unités (y vers le bas) }, et le reste
+    const morceaux = (n, m = st.m) => { const out = []; let [x0, y0, x1, y1] = [0, 0, 1, 1];
+      for (let k = 1; k <= n; k++) {
+        if (m === "moities") { const d = (k - 1) % 4, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+          if (d === 0) { out.push({ c: "t", k, r: [x0, y0, xm, y1] }); x0 = xm; } else if (d === 1) { out.push({ c: "t", k, r: [x0, y0, x1, ym] }); y0 = ym; }
+          else if (d === 2) { out.push({ c: "t", k, r: [xm, y0, x1, y1] }); x1 = xm; } else { out.push({ c: "t", k, r: [x0, ym, x1, y1] }); y1 = ym; } }
+        else { const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
+          out.push({ c: "t", k, r: [x0, ym, xm, y1] }, { c: "o", k, r: [x0, y0, xm, ym] }, { c: "v", k, r: [xm, ym, x1, y1] }); x0 = xm; y1 = ym; } }
+      return { P: out, reste: [x0, y0, x1, y1] }; };
+    const ctl = { st, kind: seul ? "quarts" : "moities", morceaux, get N() { return N; } };
+    const draw = () => {
+      const n = st.n, M = morceaux(n), q = st.m === "quarts", b = q ? 4 : 2, Db = b ** n;
+      let g = `<rect x="${X(0)}" y="${Y(0)}" width="${S}" height="${S}" class="vz-cadre"/>`;
+      for (const p of M.P) { const [x0, y0, x1, y1] = p.r, w = (x1 - x0) * S, h = (y1 - y0) * S;
+        g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" class="${p.c === "t" ? (q || p.k % 2 ? "vz-a" : "vz-c2") : p.c === "o" ? "vz-ab" : "vz-b"} vz-morceau" data-c="${p.c}" data-r="${p.r.map((z) => +z.toFixed(12))}"/>`;
+        const sz = Math.min(13, Math.min(w, h * 2) / 3.2);
+        if (p.c === "t" && sz >= 7.5) g += T(X((x0 + x1) / 2), Y((y0 + y1) / 2) + sz * 0.36, "1/" + b ** p.k, "middle", sz, "f-txt vz-lab"); }
+      if (n) { const [x0, y0, x1, y1] = M.reste; g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${((x1 - x0) * S).toFixed(2)}" height="${((y1 - y0) * S).toFixed(2)}" class="vz-moins vz-reste-g"/>`; }
+      g += T(X(0) - 6, Y(0.5) + 4, "1", "end", 12, "f-txt muted");
+      svg.innerHTML = g;
+      lab.textContent = n + " morceau" + (n > 1 ? "x" : "") + (q ? " bleu" + (n > 1 ? "s" : "") : "");
+      const termes = n <= 4 ? Array.from({ length: n }, (_, i) => "1/" + b ** (i + 1)).join(" + ") : `1/${b} + 1/${b * b} + … + 1/${f(Db)}`;
+      const num = q ? (Db - 1) / 3 : Db - 1;
+      let t;
+      if (!q) t = [`① on colorie la moitié du carré : 1/2`, `② puis la moitié de ce qui reste, et ainsi de suite : chaque morceau est la moitié du précédent`,
+        n ? `③ ${n} morceau${n > 1 ? "x" : ""} : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>, juste la taille du dernier morceau` : ""];
+      else t = [`① on partage le carré en 4 : un quart bleu, un quart or, un quart vert ; le 4e quart reste`, `② on recommence dans le quart qui reste : 1/16 bleu, 1/16 or, 1/16 vert…`,
+        n ? `③ bleu = or = vert à chaque étape ; bleu : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>` : ""];
+      out.innerHTML = t.slice(0, n ? 3 : 1).map((x) => `<div class="small">${x}</div>`).join("")
+        + (n >= N ? `<div><b class="vz-v">${q ? "Les trois couleurs, égales, remplissent tout le carré : 1/4 + 1/16 + 1/64 + … = 1/3" : "Le reste devient aussi petit qu'on veut : 1/2 + 1/4 + 1/8 + … = 1"}</b></div>`
+          : n ? `<div class="small muted">④ ${q ? "chaque couleur s'approche de 1/3" : "la somme s'approche de 1 sans jamais le dépasser"}</div>` : `<div class="small muted">▶ ou le curseur : un morceau à la fois</div>`);
+      if (+rg.value !== n) rg.value = n;
+    };
+    const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
+    const o = { min: 0, max: N, dur: 8, pas: 1 };
+    if (!seul) segOn(box, ".vz-mode", (m) => { st.m = m; N = o.max = NM[m]; rg.max = N; st.n = Math.min(st.n, N); draw(); });
+    ctl.set = set; ctl.mode = (m) => { const bt = box.querySelector('.vz-mode button[data-m="' + m + '"]'); if (bt) bt.click(); };
+    draw(); anime(box, o, () => st.n, set);
+    box.__visu = ctl; return ctl;
+  };
+  const moities = (box) => geom(box, false), quarts = (box) => geom(box, true);
+
+  // ---------- 15. Valeur absolue = distance sur la droite graduée ----------
+  // |a| = distance de a à 0 ; |a − b| = distance entre a et b ; |x − c| = r : les x à distance r de c (2, 1 ou 0 solution).
+  // Départs −5 ; −1 et 5 ; |x − 1| = 3 (jamais les défis : |x − 2| = 5 ou 6, −4 et 6 ou 7, |3 − 8|, |2 − 9|).
+  const distance = (box) => {
+    const st = { m: "zero", a: calme() ? -5 : -7, b: 5, c: 1, r: 3 }, XA = -8, XB = 8, u = 18.5, X = (x) => 12 + (x - XA) * u, Y0 = 60;
+    box.innerHTML = `<p class="vz-sens">La valeur absolue, c'est une distance sur la droite graduée : elle n'est jamais négative.</p>
+      <div class="seg vz-mode" role="group" aria-label="situation">${[["zero", "|a|"], ["deux", "|a − b|"], ["eq", "|x − c| = r"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 104" role="img" aria-label="droite graduée et distance entre deux nombres"></svg>
+      <label class="vz-range vz-p2" style="display:none"><span class="small muted">b</span><input type="range" min="-7" max="7" step="1" value="5" aria-label="b"></label>
+      ${ctlHtml({ lab: "a", min: -7, max: 7, step: 1, val: st.a })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const w2 = box.querySelector(".vz-p2"), r2 = w2.querySelector("input"), l2 = w2.querySelector("span");
+    const ctl = { st, kind: "distance", X, Y0 };
+    const o = { min: -7, max: 7, dur: 7, pas: 1 };
+    const s = (v) => nb(v), sp = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+    const pt = (x, nom, cls, id) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="5.5" class="${cls} vz-pt" data-id="${id}" data-x="${x}"/>` + T(X(x), Y0 - 30, nom, "middle", 12, "f-txt vz-lab f-halo-t");
+    // sauts d'une graduation (arcs) de p vers q, numérotés ; data-n = nombre de sauts
+    const sauts = (p, q, cls, haut = true) => { const n = Math.abs(q - p), d = Math.sign(q - p); let g = `<g class="vz-sauts" data-n="${n}">`;
+      for (let i = 0; i < n; i++) { const x1 = X(p + i * d), x2 = X(p + (i + 1) * d), h = haut ? -1 : 1;
+        g += `<path d="M ${x1.toFixed(1)} ${Y0 + h * 3} Q ${((x1 + x2) / 2).toFixed(1)} ${Y0 + h * 17} ${x2.toFixed(1)} ${Y0 + h * 3}" class="${cls}" fill="none" stroke-width="1.6"/>`;
+        if (n <= 8 || i === n - 1) g += T((x1 + x2) / 2, Y0 + h * (haut ? 19 : 26), String(i + 1), "middle", 8, "f-txt muted"); }
+      return g + "</g>"; };
+    const draw = () => {
+      let g = L(X(XA) - 4, Y0, X(XB) + 4, Y0, "f-line", 1.4);
+      for (let x = XA; x <= XB; x++) g += L(X(x), Y0 - (x ? 4 : 6), X(x), Y0 + (x ? 4 : 6), "f-line", x ? 1 : 1.8) + (x % 2 === 0 ? T(X(x), Y0 + 26, s(x), "middle", 9, "f-txt muted f-tick") : "");
+      let txt = "";
+      if (st.m === "zero") {
+        const a = st.a;
+        g += sauts(0, a, "f-accent") + pt(0, "0", "vz-pt-m", "0") + pt(a, "a", "f-dot", "a");
+        lab.textContent = "a = " + s(a);
+        txt = `<div class="small">① a = ${s(a)} sur la droite graduée</div><div class="small">② sa distance à 0 : on compte les graduations, <b>${Math.abs(a)}</b></div>`
+          + `<div>③ <b class="vz-res">|${s(a)}| = ${Math.abs(a)}</b>${a < 0 ? " : on enlève le signe moins, la distance est positive" : a ? " : a est positif, |a| = a" : " : 0 est à distance 0 de lui-même"}</div>`;
+      } else if (st.m === "deux") {
+        const { a, b } = st, d = Math.abs(a - b);
+        g += sauts(a, b, "f-accent") + pt(a, "a", "f-dot", "a") + pt(b, "b", "vz-pt-m", "b");
+        lab.textContent = "a = " + s(a); l2.textContent = "b = " + s(b);
+        txt = `<div class="small">① a = ${s(a)} et b = ${s(b)}</div><div class="small">② on compte les graduations de l'un à l'autre : <b>${d}</b></div>`
+          + `<div>③ <b class="vz-res">|a − b| = |${s(a)} − ${sp(b)}| = |${s(a - b)}| = ${d}</b></div><div class="small">et dans l'autre sens : |b − a| = |${s(b)} − ${sp(a)}| = |${s(b - a)}| = ${d} : la même distance</div>`;
+      } else {
+        const { c, r } = st, xs = r > 0 ? [c - r, c + r] : r === 0 ? [c] : [];
+        const eq = `|x ${c < 0 ? "+ " + s(-c) : c ? "− " + s(c) : ""}| = ${s(r)}`.replace("|x | ", "|x| ");
+        if (r > 0) g += sauts(c, c - r, "f-accent") + sauts(c, c + r, "f-accent");
+        g += pt(c, "c", "vz-pt-m", "c") + xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="6" class="vz-zero vz-sol" data-x="${x}"/>` + T(X(x), Y0 + 40, "x = " + s(x), "middle", 11, "f-txt vz-lab f-halo-t")).join("");
+        lab.textContent = "r = " + s(r); l2.textContent = "c = " + s(c);
+        txt = `<div><b>${eq}</b></div><div class="small">① |x − c| = r : la distance de x à c = ${s(c)} vaut r = ${s(r)}</div>`
+          + (r > 0 ? `<div class="small">② on part de ${s(c)} et on avance de ${s(r)} graduations, à gauche puis à droite</div><div>③ <b class="vz-res">deux solutions : x = ${s(c - r)} et x = ${s(c + r)}</b></div>`
+            : r === 0 ? `<div class="small">② distance 0 : x est c lui-même</div><div>③ <b class="vz-res">une seule solution : x = ${s(c)}</b></div>`
+            : `<div class="small">② une distance n'est jamais négative</div><div>③ <b class="vz-res">aucune solution</b></div>`);
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const v = st.m === "eq" ? st.r : st.a, v2 = st.m === "eq" ? st.c : st.b;
+      if (+rg.value !== v) rg.value = v; if (+r2.value !== v2) r2.value = v2;
+    };
+    const mode = (m) => {
+      st.m = m; press(box, ".vz-mode", m); w2.style.display = m === "zero" ? "none" : "";
+      const e = m === "eq"; rg.min = o.min = e ? -2 : -7; rg.max = o.max = e ? 6 : 7; r2.min = e ? -2 : -7; r2.max = e ? 2 : 7;
+      r2.setAttribute("aria-label", e ? "c" : "b"); rg.setAttribute("aria-label", e ? "r" : "a"); draw(); };
+    const set = (v, w) => { if (st.m === "eq") { st.r = Math.max(-2, Math.min(6, Math.round(+v))); if (w !== undefined) st.c = Math.max(-2, Math.min(2, Math.round(+w))); }
+      else { st.a = Math.max(-7, Math.min(7, Math.round(+v))); if (w !== undefined) st.b = Math.max(-7, Math.min(7, Math.round(+w))); } draw(); };
+    r2.addEventListener("input", () => { if (st.m === "eq") st.c = Math.max(-2, Math.min(2, Math.round(+r2.value))); else st.b = Math.round(+r2.value); draw(); });
+    segOn(box, ".vz-mode", mode);
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, o, () => (st.m === "eq" ? st.r : st.a), set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts, distance });
 })();
