@@ -517,6 +517,15 @@ de niveau 3. 6. absval : niveaux de 1re : OUI.
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
   l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
 
+## Quatre visualisations de 11e (04.12, /app, branche `agent/app`, NON FUSIONNÉ) — rapport `archive/app_visu11_04-12.md`
+
+- **factor** (#v-factor : tuiles x² + 5x + 6 → (x + 2)(x + 3) en 4 étapes ; x² + 5x + 5 : trou, puis en trop, pas de rectangle),
+  **systeme** (#v-systeme ; sys2, sysprob : x + 2y = 8 et y = mx + p, 2 curseurs, S vérifié, parallèles, confondues),
+  **archimede** (#v-archimede ; volcone avec choix pyramide / Archimède, vol : cône ⅓ + demi-boule ⅔ = cylindre → ⁴⁄₃ πr³),
+  **frequence** (#v-frequence ; proba : dé 10 → 1000 lancers, graine fixe, → 1/6). Morceau « cos » ; `VISU.mount` (plusieurs
+  visualisations par leçon). Tests visu (21 leçons + 14 liens), poids (9e +4, 10e +7, 11e +7, 3e +1, Tle FR +1), ordre, test_nom.
+  Planche `5min2maths-presentation/controle/visu_11e/index.html` (à montrer avant de publier).
+
 ## Six visualisations de plus (03.12 soir, /app, branche `agent/app`, NON FUSIONNÉ, 45d0bf3 → 1365356) — rapport `archive/app_visu6_03-12.md`
 
 - **agrand** (#v-agrand ; thales, simil, agrand : longueurs × k, aires × k², volumes × k³), **pyrcube** (#v-pyrcube ; volcone :

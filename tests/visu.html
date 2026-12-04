@@ -104,25 +104,86 @@ BA.ETAPES.forEach((E,k)=>{BA.set(100*k);const G=BA.plateau("g",100*k),D=BA.plate
 ok(box.querySelector(".vz-out").textContent.includes("3 · 4 + 2 = 14 et 4 + 10 = 14"),"balance : vérification absente");
 BA.set(50);ok(BA.ang===0,"balance à mi-étape : doit rester en équilibre");
 BA.seul(true);BA.set(100);ok(BA.ang!==0&&/penche/.test(box.querySelector(".vz-out").textContent),"balance d'un seul côté : doit pencher");BA.seul(false);
+// 2 nonies (04.12). Factorisation : les tuiles dessinées (data-r, en unités) remplissent le rectangle (x + 2)(x + 3) sans
+// chevauchement ; x² + 5x + 5 : un trou (2 + 3), puis une unité en trop (1 + 4) ; étapes affichées une à une
+box.innerHTML="";const FA=VISU.factor(box),XF=FA.XL;
+const tuiles=()=>[...box.querySelectorAll("svg .vz-tuile")].map((e)=>({k:e.dataset.k,r:e.dataset.r.split(",").map(Number),trop:e.classList.contains("vz-trop")}));
+const inter=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+const aR=(a)=>(a[2]-a[0])*(a[3]-a[1]),dansR=(a,W,H)=>a[0]>=-1e-9&&a[1]>=-1e-9&&a[2]<=W+1e-9&&a[3]<=H+1e-9;
+const pave=(ts,W,H,nom)=>{ts.forEach((t)=>ok(dansR(t.r,W,H),nom+" : tuile "+t.k+" hors du rectangle "+t.r));
+  for(let i=0;i<ts.length;i++)for(let j=i+1;j<ts.length;j++)ok(inter(ts[i].r,ts[j].r)<1e-9,nom+" : tuiles "+i+" et "+j+" se chevauchent");
+  return ts.reduce((s,t)=>s+aR(t.r),0);};
+FA.set(400);{const ts=tuiles();ok(ts.filter((t)=>t.k==="sq").length===1&&ts.filter((t)=>t.k==="x").length===5&&ts.filter((t)=>t.k==="1").length===6,"factor : 1 carré, 5 barres, 6 unités attendus");
+  ts.forEach((t)=>ok(Math.abs(aR(t.r)-(t.k==="sq"?XF*XF:t.k==="x"?XF:1))<1e-9,"factor : aire d'une tuile "+t.k));
+  const A=pave(ts,XF+2,XF+3,"factor (x + 2)(x + 3)");ok(Math.abs(A-(XF+2)*(XF+3))<1e-9,"factor : les tuiles ne remplissent pas le rectangle ("+A+")");
+  const t=box.querySelector(".vz-out").textContent;ok(t.includes("x² + 5x + 6 = (x + 2)(x + 3)")&&t.includes("2 × 3 = 6")&&t.includes("2 + 3 = 5"),"factor : étapes ou bilan absents");}
+FA.set(0);ok(!/\(x \+ 2\)\(x \+ 3\)/.test(box.querySelector(".vz-out").textContent),"factor 0 : la réponse ne doit pas être donnée");
+FA.set(200);{const t=box.querySelector(".vz-out").textContent;ok(t.includes("②")&&!t.includes("③"),"factor 200 : étape ② seule attendue");}
+FA.mode("non");FA.set(200);{const ts=tuiles();ok(ts.filter((t)=>t.k==="1").length===5,"factor non : 5 unités");
+  const A=pave(ts,XF+2,XF+3,"factor non 2 + 3");ok(Math.abs(A-((XF+2)*(XF+3)-1))<1e-9,"factor non 2 + 3 : il doit manquer exactement une unité");
+  ok(box.querySelector("svg .vz-trou")&&/un trou/.test(box.querySelector(".vz-out").textContent),"factor non 2 + 3 : trou absent");}
+FA.set(300);{const ts=tuiles(),hors=ts.filter((t)=>!dansR(t.r,XF+1,XF+4));ok(hors.length===1&&hors[0].k==="1"&&hors[0].trop,"factor non 1 + 4 : une unité en trop attendue");
+  const A=pave(ts.filter((t)=>dansR(t.r,XF+1,XF+4)),XF+1,XF+4,"factor non 1 + 4");ok(Math.abs(A-(XF+1)*(XF+4))<1e-9,"factor non 1 + 4 : rectangle (x + 1)(x + 4) non rempli");
+  ok(!box.querySelector("svg .vz-trou"),"factor non 1 + 4 : plus de trou");}
+FA.set(400);ok(/Pas de rectangle/.test(box.querySelector(".vz-out").textContent),"factor non : conclusion absente");
+// 2 decies (04.12). Système : extrémités des droites dessinées sur chaque équation ; point S dessiné sur les deux ; parallèles, confondues
+box.innerHTML="";const SY=VISU.systeme(box);
+const nf=(s)=>{s=String(s).replace("−","-");return s.includes("/")?s.split("/").map((v)=>+v.replace(",",".")).reduce((a,b)=>a/b):num(s);};
+for(const [m,p] of [[2,-1],[1,0],[0,3],[-1,-1],[3,6],[-2,2],[0.5,1],[1.5,-3]]){SY.set(m,p);const dr=[...box.querySelectorAll("svg .vz-dr")];ok(dr.length===2,"système "+m+","+p+" : 2 droites");
+  dr.forEach((e)=>e.dataset.pts.split(" ").map((q)=>q.split(",").map(Number)).forEach(([x,y])=>ok(e.dataset.d==="1"?Math.abs(x+2*y-8)<1e-7:Math.abs(y-m*x-p)<1e-7,"système "+m+","+p+" : droite "+e.dataset.d+" mal tracée")));
+  const D=1+2*m,x=(8-2*p)/D,y=m*x+p,c=box.querySelector("svg .vz-sol"),dedans=x>=-3&&x<=9&&y>=-3&&y<=7;
+  ok(!!c===dedans,"système "+m+","+p+" : point S "+(dedans?"absent":"en trop"));
+  if(c){const cx=+c.dataset.x,cy=+c.dataset.y;ok(Math.abs(cx+2*cy-8)<1e-7&&Math.abs(cy-m*cx-p)<1e-7,"système "+m+","+p+" : S n'est pas sur les deux droites");}
+  ok(Math.abs(nf(box.querySelector(".vz-sx").textContent)-x)<1e-9&&Math.abs(nf(box.querySelector(".vz-sy").textContent)-y)<1e-9,"système "+m+","+p+" : S affiché "+box.querySelector(".vz-sx").textContent+" ; "+box.querySelector(".vz-sy").textContent);
+  ok(/Une seule solution/.test(box.querySelector(".vz-out").textContent),"système "+m+","+p+" : « une seule solution »");}
+SY.set(2,-1);ok(box.querySelector(".vz-out").textContent.includes("(1) 2 + 2 · 3 = 8 ✓ ; (2) 3 = 2 · 2 − 1 ✓"),"système (2 ; 3) : vérification dans les deux équations absente");
+SY.mode("par");ok(!box.querySelector("svg .vz-sol")&&/Aucune solution/.test(box.querySelector(".vz-out").textContent),"système parallèles : aucune solution");
+for(const p of [-3,0,3,6]){SY.set(-0.5,p);ok(/Aucune solution/.test(box.querySelector(".vz-out").textContent),"système m = −0,5, p = "+p+" : aucune solution");}
+SY.mode("conf");{const dr=[...box.querySelectorAll("svg .vz-dr")];ok(dr.length===2&&dr[0].dataset.pts===dr[1].dataset.pts&&/infinité/.test(box.querySelector(".vz-out").textContent),"système confondues : même droite, une infinité");}
+// 2 undecies (04.12). Archimède : volume d'eau lu sur le dessin (profondeur) = volume attendu ; versements sans perte ; ⅓ puis 1
+box.innerHTML="";const AR=VISU.archimede(box);
+ok(Math.abs(AR.vC(1)-1/3)<1e-12&&Math.abs(AR.vB(1)-2/3)<1e-12,"archimède : cône ⅓, demi-boule ⅔ (en πr³)");
+for(const p of [0,40,80,100,140,180,200,250,300,340,380,400]){AR.set(p);const V=AR.vols(p),vu={cone:0,bol:0,cyl:0};
+  box.querySelectorAll("svg .vz-niv").forEach((e)=>{const d=+e.dataset.d;vu[e.dataset.c]=e.dataset.c==="cone"?AR.vC(d):e.dataset.c==="bol"?AR.vB(d):d;});
+  for(const c of ["cone","bol","cyl"])ok(Math.abs(vu[c]-V[c])<1e-5,"archimède p="+p+" : eau dessinée dans "+c+" "+vu[c]+" ≠ "+V[c]);
+  if(p>=100&&p<=200)ok(Math.abs(V.cone+V.cyl-1/3)<1e-12,"archimède p="+p+" : le cône versé se perd");
+  if(p>=300)ok(Math.abs(V.bol+V.cyl-1)<1e-12,"archimède p="+p+" : la demi-boule versée se perd");}
+AR.set(200);ok(Math.abs(AR.vols(200).cyl-1/3)<1e-12&&/au tiers/.test(box.querySelector(".vz-out").textContent),"archimède 200 : cylindre au tiers");
+AR.set(400);{const t=box.querySelector(".vz-out").textContent;ok(Math.abs(AR.vols(400).cyl-1)<1e-12&&t.includes("1 : 2 : 3")&&t.includes("⁴⁄₃ πr³"),"archimède 400 : bilan");}
+AR.set(0);ok(!/⁴⁄₃/.test(box.querySelector(".vz-out").textContent),"archimède 0 : la conclusion ne doit pas être donnée");
+// 2 duodecies (04.12). Fréquence : barres dessinées = décompte de la série (graine fixe), fréquence du 6 affichée, stabilisation à 1000
+box.innerHTML="";const FQ=VISU.frequence(box),LS0=FQ.lancers().slice();
+ok(LS0.length===1000&&LS0.every((v)=>v>=1&&v<=6&&Number.isInteger(v)),"fréquence : 1000 lancers entre 1 et 6");
+for(const n of [10,100,1000]){FQ.n(n);ok(FQ.nOf(FQ.st.s)===n,"fréquence : n = "+n);const br=[...box.querySelectorAll("svg .vz-barre")];ok(br.length===6,"fréquence : 6 barres");
+  const cnt=[0,0,0,0,0,0,0];LS0.slice(0,n).forEach((v)=>cnt[v]++);
+  br.forEach((e)=>{const k=+e.dataset.face;ok(+e.dataset.n===cnt[k],"fréquence n="+n+" : barre "+k);ok(Math.abs(+e.getAttribute("height")-Math.min(cnt[k]/n,0.55)*200)<0.06,"fréquence n="+n+" : hauteur de la barre "+k);});
+  ok(br.reduce((s,e)=>s+ +e.dataset.n,0)===n,"fréquence n="+n+" : somme des effectifs");
+  ok(Math.abs(num(box.querySelector(".vz-f6").textContent)-cnt[6]/n)<6e-4,"fréquence n="+n+" : fréquence du 6 affichée");
+  if(n===1000)for(let k=1;k<=6;k++)ok(Math.abs(cnt[k]/n-1/6)<0.04,"fréquence 1000 : face "+k+" loin de 1/6 ("+cnt[k]/n+")");}
+ok(/1\/6 ≈ 0,167/.test(box.querySelector(".vz-out").textContent),"fréquence 1000 : bilan absent");
+{const b2=document.createElement("div");app.appendChild(b2);ok(VISU.frequence(b2).lancers().join()===LS0.join(),"fréquence : même graine, même série");b2.remove();}
+FQ.autre();ok(FQ.lancers().join()!==LS0.join(),"fréquence : « une autre série » doit changer la série");
 // 3. Dans les leçons actives et par lien, à 360 px
-for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"],["idrem","idrem"],["pyth","pyth"],["thales","agrand"],["simil","agrand"],["agrand","agrand"],["volcone","pyrcube"],["affine","pente"],["pente","pente"],["nbderive","deriv"],["tangente","deriv"],["disque","disque"],["eq1","balance"],["eqverif","balance"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
+for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","revol"],["idrem","idrem"],["pyth","pyth"],["thales","agrand"],["simil","agrand"],["agrand","agrand"],["volcone","pyrcube"],["affine","pente"],["pente","pente"],["nbderive","deriv"],["tangente","deriv"],["disque","disque"],["eq1","balance"],["eqverif","balance"],["factor","factor"],["sys2","systeme"],["sysprob","systeme"],["vol","archimede"],["proba","frequence"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz");
   ok(vz&&vz.__visu&&vz.__visu.kind===k,id+" : visualisation "+k+" absente");ok(/Visualise/.test(document.querySelector(".vz-step .act-h").textContent),id+" : titre « Visualise »");
   ok(document.querySelector(".vz-step").compareDocumentPosition(document.getElementById("pc"))&Node.DOCUMENT_POSITION_FOLLOWING,id+" : la visualisation doit venir avant « Devine »");
   dans360(id);if(k==="revol"){vz.__visu.mode("cone");const c=vz.querySelector(".vz-disks");c.checked=true;c.dispatchEvent(new Event("change"));dans360(id+" cône disques");}}
+/* 04.12 : volcone a deux visualisations (pyramide, Archimède) : choix en tête */
+screenLesson("volcone",()=>{});{const vz=document.getElementById("vz"),b=vz.querySelector('.vz-quel button[data-v="archimede"]');ok(b,"volcone : choix Archimède absent");if(b){b.click();ok(vz.__visu.kind==="archimede"&&b.getAttribute("aria-pressed")==="true","volcone : Archimède non affiché");dans360("volcone archimède");}}
 screenLesson("lnexp",()=>{});ok(!document.getElementById("vz"),"lnexp : pas de visualisation attendue");
-for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
 // 4. Animation : ▶ fait avancer le temps
 history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
 ok(pl,"bouton ▶ absent");if(pl)pl.click();
 return new Promise((res)=>setTimeout(()=>{ok(vz.__visu.st.t>0,"animation : le temps n'avance pas ("+vz.__visu.st.t+")");
   const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-  pre.textContent=(log.length?log.join("\n"):"ok visu : trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), 16 leçons + 10 liens à 360 px, animation");res();},1500));
+  pre.textContent=(log.length?log.join("\n"):"ok visu : trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), factorisation (rectangle pavé, trou, en trop), système (8 cas, parallèles, confondues), Archimède (eau dessinée, ⅓ puis 1), fréquence (barres, 10/100/1000, graine), 21 leçons + 14 liens à 360 px, animation");res();},1500));
 });
 /* Aperçu à 360 px pour les captures : visu.html#section=visu_vue&id=debit&v=4 (v = t ou angle ; m=cone ; d=1 disques) */
 Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {
-  const k=Lot.param("id")||"debit",pm=Lot.param("m"),pd=Lot.param("d"),pv=Lot.param("v"),ps=Lot.param("seul");history.replaceState(null,"","#v-"+k);showCode();const c=document.getElementById("vz").__visu;
+  const k=Lot.param("id")||"debit",pm=Lot.param("m"),pd=Lot.param("d"),pv=Lot.param("v"),ps=Lot.param("seul"),pp=Lot.param("p");history.replaceState(null,"","#v-"+k);showCode();const c=document.getElementById("vz").__visu;
   if(pm)c.mode(pm);if(pd){const x=document.querySelector(".vz-disks");x.checked=true;x.dispatchEvent(new Event("change"));}
-  if(pv!==null)c.set(+pv);if(ps)c.seul(true);
+  if(pv!==null)(pp!==null?c.set(+pv,+pp):c.set(+pv));if(ps)c.seul(true);
 });
 Lot.lance();
 </script>
