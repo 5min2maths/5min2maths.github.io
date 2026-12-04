@@ -44,8 +44,9 @@ const VISU = (() => {
       debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente",
       agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre",
       factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
+      arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
     },
-    COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)" },
+    COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
 })();
 
@@ -56,9 +57,10 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
-// système, Archimède, fréquence (04.12)
-Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
-  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: "frequence" });
+// système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
+// n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
+Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
+  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -865,3 +867,265 @@ VISU._h = (() => {
   Object.assign(VISU, { factor, systeme, archimede, frequence });
 })();
 
+// ---------- cos — 04.12 après-midi : quatre visualisations de 11e (suite) : arbre de probabilités, homothétie, notation
+// scientifique (zoom sur les puissances de 10), tableau de valeurs → points → courbe. Règles de l'enseignant (03.12) : étapes
+// explicites, pas de valeur qui se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi.
+(() => {
+  const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
+  const cl = (v) => Math.max(0, Math.min(1, v));
+  const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
+  const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
+  const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const sup = (n) => String(n).split("").map((c) => SUP[c]).join("");
+  const fr = (q) => q[0] + "/" + q[1];
+
+  // ---------- 15. Arbre de probabilités : on suit une branche, les probabilités se multiplient ; somme des branches = 1 ----------
+  // Urne : 3 rouges, 2 vertes ; deux tirages, avec ou sans remise (pas de dés : les défis de la leçon proba portent sur deux dés).
+  // Étapes (0 à 400) : ① 1er tirage ② 2e tirage ③ la branche choisie : produit ④ toutes les branches : somme = 1.
+  const arbre = (box) => {
+    const NR = 3, NV = 2, N = 5, st = { s: calme() ? 400 : 0, m: "avec", b: "RV" };
+    const BR = ["RR", "RV", "VR", "VV"], NOM = { R: "rouge", V: "verte" };
+    // probabilités en fractions non simplifiées [numérateur, dénominateur] (même dénominateur à chaque niveau : la somme se lit)
+    const p1 = (c) => [c === "R" ? NR : NV, N];
+    const p2 = (a, c) => { if (st.m === "avec") return p1(c); const r = NR - (a === "R"), v = NV - (a === "V"); return [c === "R" ? r : v, N - 1]; };
+    const prod = (b) => { const x = p1(b[0]), y = p2(b[0], b[1]); return [x[0] * y[0], x[1] * y[1]]; };
+    box.innerHTML = `<p class="vz-sens">Sur une branche, on multiplie les probabilités. Toutes les branches ensemble font 1 : c'est certain.</p>
+      <div class="seg vz-mode" role="group" aria-label="tirage">${[["avec", "Avec remise"], ["sans", "Sans remise"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="arbre de probabilités de deux tirages dans une urne"></svg>
+      <div class="seg vz-br" role="group" aria-label="branche suivie">${BR.map((b) => `<button type="button" data-m="${b}" aria-pressed="${b === st.b}" aria-label="${NOM[b[0]]} puis ${NOM[b[1]]}">${b[0]} → ${b[1]}</button>`).join("")}</div>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const ctl = { st, kind: "arbre", BR, p1, p2, prod };
+    const X0 = 22, X1 = 122, X2 = 218, Y0 = 150, Y1 = { R: 92, V: 208 }, Y2 = { RR: 64, RV: 120, VR: 180, VV: 236 };
+    const boule = (x, y, c, r = 10) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c === "R" ? "vz-rouge" : "vz-verte"}"/>` + T(x, y + 4, c, "middle", 11, "vz-on");
+    const draw = () => {
+      const k = Math.min(4, Math.floor((st.s + 30) / 100)), op = (j) => cl((st.s - 100 * j + 30) / 30); // étape j : apparaît de 100j − 30 à 100j
+      let g = "";
+      // l'urne (en haut à gauche) : 3 rouges, 2 vertes ; sans remise, après le 1er tirage, il en reste 4
+      g += `<rect x="8" y="6" width="112" height="34" rx="9" class="vz-cadre"/>`;
+      for (let i = 0; i < N; i++) g += boule(24 + i * 20, 23, i < NR ? "R" : "V", 8);
+      g += T(128, 20, "urne : " + NR + " rouges, " + NV + " vertes", "start", 11) + T(128, 34, "2 tirages, " + (st.m === "avec" ? "avec remise" : "sans remise"), "start", 11);
+      g += `<circle cx="${X0}" cy="${Y0}" r="5" class="f-dot"/>`;
+      const br = (x1, y1, x2, y2, q, id, on) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${on ? "f-accent" : "f-line"} vz-branche" stroke-width="${on ? 3.2 : 1.5}" data-id="${id}" data-p="${fr(q)}"/>`
+        + T((x1 + x2) / 2 - 4, (y1 + y2) / 2 + (y2 < y1 ? -6 : 15), fr(q), "middle", 12, "f-txt vz-lab f-halo-t" + (on ? " f-accent" : ""));
+      const suivie = (id) => k >= 3 && st.b.startsWith(id);
+      if (k >= 1) g += `<g opacity="${op(1).toFixed(2)}">` + ["R", "V"].map((a) => br(X0, Y0, X1 - 11, Y1[a], p1(a), a, suivie(a)) + boule(X1, Y1[a], a)).join("") + `</g>`;
+      if (k >= 2) g += `<g opacity="${op(2).toFixed(2)}">` + BR.map((b) => br(X1 + 11, Y1[b[0]], X2 - 11, Y2[b], p2(b[0], b[1]), b, suivie(b)) + boule(X2, Y2[b], b[1])).join("") + `</g>`;
+      for (const b of BR) {
+        const vis = k >= 4 || (k >= 3 && b === st.b);
+        if (vis) g += `<g opacity="${(k >= 4 && b !== st.b ? op(4) : k >= 3 ? op(3) : 1).toFixed(2)}" class="vz-feuille" data-b="${b}" data-prod="${fr(prod(b))}">` + T(X2 + 15, Y2[b] + 4, fr(p1(b[0])) + " · " + fr(p2(b[0], b[1])) + " = ", "start", 10, "f-txt") + T(318, Y2[b] + 4, fr(prod(b)), "end", 12, "f-txt vz-lab" + (b === st.b ? " f-accent" : "")) + `</g>`;
+      }
+      g += T(X1, Y0 + 4, "1er tirage", "middle", 10, "f-txt muted") + T(X2, Y0 + 4, "2e tirage", "middle", 10, "f-txt muted");
+      svg.innerHTML = g;
+      const q = prod(st.b), a = st.b[0], c = st.b[1], tot = BR.map(prod), D = tot[0][1];
+      const lignes = [
+        `① 1er tirage : ${fr(p1("R"))} pour une rouge, ${fr(p1("V"))} pour une verte ; ${fr(p1("R"))} + ${fr(p1("V"))} = 1`,
+        st.m === "avec" ? `② 2e tirage, avec remise : l'urne est la même, ${fr(p1("R"))} et ${fr(p1("V"))} sur chaque branche`
+          : `② 2e tirage, sans remise : il reste ${N - 1} boules ; après une rouge ${fr(p2("R", "R"))} et ${fr(p2("R", "V"))}, après une verte ${fr(p2("V", "R"))} et ${fr(p2("V", "V"))}`,
+        `③ ${NOM[a]} puis ${NOM[c]} : on suit la branche et on multiplie, ${fr(p1(a))} · ${fr(p2(a, c))} = <b class="vz-prod">${fr(q)}</b>`,
+        `④ toutes les branches : ${tot.map(fr).join(" + ")} = <span class="vz-somme">${D}/${D}</span> = <b>1</b>`];
+      out.innerHTML = lignes.slice(0, k).map((t, i) => `<div${i === k - 1 ? "" : ' class="small muted"'}>${t}</div>`).join("")
+        + (k >= 4 ? `<div><b class="vz-v">Sur une branche : on multiplie. Toutes les issues ensemble : la somme vaut 1.</b></div>` : k ? "" : `<div class="small muted">Que se passe-t-il au 1er tirage ? ▶ ou le curseur</div>`);
+      if (+rg.value !== st.s) rg.value = st.s;
+    };
+    const set = (v) => { st.s = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    segOn(box, ".vz-br", (b) => { st.b = b; if (st.s < 300) st.s = 300; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(); ctl.branche = (b) => box.querySelector('.vz-br button[data-m="' + b + '"]').click();
+    draw(); anime(box, { min: 0, max: 400, dur: 8, pas: 1 }, () => st.s, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 16. Homothétie : centre O, rapport k (négatif compris) ----------
+  // Un point : la droite (OM) graduée (O = 0, M = 1) ; M' est à la graduation k, donc OM' = |k| · OM, du même côté que M si
+  // k > 0, de l'autre côté de O si k < 0. Une figure : triangle ABC et son image (côtés parallèles, longueurs × |k|).
+  const homothetie = (box) => {
+    const M = [2, 1], TRI = { A: [1, 0.5], B: [2, 0.5], C: [1.5, 1.5] }, st = { k: calme() ? 2 : -2, m: "point" };
+    box.innerHTML = `<p class="vz-sens">L'image M' est sur la droite OM, à |k| fois la distance OM : du côté de M si k est positif, de l'autre côté de O si k est négatif.</p>
+      <div class="seg vz-mode" role="group" aria-label="objet">${[["point", "Un point"], ["fig", "Une figure"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 228" role="img" aria-label="homothétie de centre O et de rapport k"></svg>
+      ${ctlHtml({ lab: "Rapport k", min: -2, max: 3, step: 0.5, val: st.k })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const u = 24, X = (x) => 136 + x * u, Y = (y) => 132 - y * u; // x ∈ [−5,5 ; 7,5], y ∈ [−3,5 ; 5,3]
+    const im = (p) => [st.k * p[0], st.k * p[1]];
+    const ctl = { st, kind: "homothetie", M, TRI, im };
+    const pt = (p, nom, cls, dx = 7, dy = -7, id = "") => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5" class="${cls}"${id ? ` data-id="${id}" data-x="${+p[0].toFixed(9)}" data-y="${+p[1].toFixed(9)}"` : ""}/>` + T(X(p[0]) + dx, Y(p[1]) + dy, nom, dx < 0 ? "end" : "start", 13, "f-txt vz-lab f-halo-t");
+    const draw = () => {
+      const k = st.k, ak = Math.abs(k);
+      let g = "";
+      for (let i = -5; i <= 7; i++) g += L(X(i), Y(-3.5), X(i), Y(5.3), "f-grid", 0.5);
+      for (let j = -3; j <= 5; j++) g += L(X(-5.5), Y(j), X(7.5), Y(j), "f-grid", 0.5);
+      if (st.m === "point") {
+        // droite (OM) graduée : graduation t au point t · M
+        const a = -2.6, b = 3.5;
+        g += L(X(a * M[0]), Y(a * M[1]), X(b * M[0]), Y(b * M[1]), "f-line", 1.3);
+        const nx = -M[1], ny = M[0], nn = Math.hypot(nx, ny);
+        for (let t = -2.5; t <= 3.01; t += 0.5) { const x = X(t * M[0]), y = Y(t * M[1]), e = Number.isInteger(t) ? 6 : 3.5;
+          g += L(x - (nx / nn) * e, y + (ny / nn) * e, x + (nx / nn) * e, y - (ny / nn) * e, "f-line", 1.2);
+          if (Number.isInteger(t) && t !== 0 && t !== 1) g += T(x + 9, y + 15, nb(t), "middle", 10, "f-txt muted f-tick vz-grad"); }
+        g += T(X(0) + 9, Y(0) + 15, "0", "middle", 10, "f-txt muted f-tick") + T(X(M[0]) + 9, Y(M[1]) + 15, "1", "middle", 10, "f-txt muted f-tick");
+        if (k) g += L(X(0), Y(0), X(k * M[0]), Y(k * M[1]), "f-accent", 3.2);
+        g += pt([0, 0], "O", "f-dot vz-centre", -8, -7) + pt(M, "M", "vz-pt-m", -8, -8, "M");
+        if (k) g += pt(im(M), "M'", "f-dot vz-img", 8, -8, "M'");
+      } else {
+        const ks = Object.keys(TRI), Q = (p) => P(ks.map((n) => [X(p(TRI[n])[0]), Y(p(TRI[n])[1])]));
+        for (const n of ks) { const p = TRI[n], q = im(p), far = (s) => [s * p[0], s * p[1]], t0 = Math.min(0, k) - 0.3, t1 = Math.max(1, k) + 0.3;
+          g += L(X(far(t0)[0]), Y(far(t0)[1]), X(far(t1)[0]), Y(far(t1)[1]), "f-grid", 1.1, "4 3"); }
+        g += `<polygon points="${Q((p) => p)}" class="vz-a"/>`;
+        if (k) g += `<polygon points="${Q(im)}" class="vz-ab vz-imgfig"/>`;
+        g += pt([0, 0], "O", "f-dot vz-centre", -8, -7);
+        for (const n of ks) { g += pt(TRI[n], n, "vz-pt-m", n === "C" ? -7 : 6, n === "C" ? -7 : 14, n); if (k) { const q = im(TRI[n]); g += pt(q, n + "'", "f-dot vz-img", 7, k < 0 ? 14 : -7, n + "'"); } }
+      }
+      svg.innerHTML = g;
+      const kt = nb(k), cote = k > 0 ? "du même côté que M" : "de l'autre côté de O";
+      const nat = k === 0 ? "" : ak > 1 ? "agrandissement" : ak < 1 ? "réduction" : k === 1 ? "rien ne bouge" : "même taille, demi-tour autour de O";
+      out.innerHTML = k === 0
+        ? `<div>k = 0 : tous les points vont en O. On ne prend jamais k = 0 pour une homothétie.</div>`
+        : st.m === "point"
+          ? `<div class="small">① la droite (OM) ② on la gradue : O = 0, M = 1 ③ M' est à la graduation <b>${kt}</b></div>`
+            + `<div>k = ${kt} : M' est ${cote}, <b>OM' = ${k < 0 ? "|" + kt + "| · OM = " : ""}${nb(ak)} · OM</b>${nat ? " (" + nat + ")" : ""}</div>`
+          : `<div class="small">chaque sommet : sur la droite qui le relie à O, à la graduation k = ${kt}</div>`
+            + `<div>côtés de l'image parallèles à ceux de ABC, longueurs × <b>${nb(ak)}</b>${k < 0 ? " ; k < 0 : la figure a fait un demi-tour autour de O" : ""}${nat && k > 0 ? " (" + nat + ")" : ""}</div>`;
+      if (+rg.value !== k) rg.value = k;
+    };
+    const set = (v) => { st.k = Math.max(-2, Math.min(3, Math.round(+v * 2) / 2)); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: -2, max: 3, dur: 8, pas: 0.5 }, () => st.k, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 17. Notation scientifique : zoom de l'atome à la galaxie ; l'exposant compte les déplacements de la virgule ----------
+  // Chaque objet : a · 10ⁿ m (valeurs arrondies, jamais celles des défis de la leçon sci : 4,5 · 10⁶, 4,5 · 10⁻⁴, 4,5 · 10²).
+  // Pour chaque objet (100 crans du curseur) : le nombre écrit en entier, puis la virgule saute rang par rang jusqu'après le
+  // premier chiffre non nul ; n = nombre de sauts (vers la gauche : positif ; vers la droite : négatif).
+  const OBJ = [["un atome", "⚛️", "1", -10], ["un virus", "🦠", "1,2", -7], ["un globule rouge", "🩸", "7", -6], ["une feuille de papier (épaisseur)", "📄", "1", -4],
+    ["une fourmi", "🐜", "3", -3], ["un élève", "🧍", "1,6", 0], ["le Mont Blanc (altitude)", "🏔️", "4,8", 3], ["la Terre (diamètre)", "🌍", "1,27", 7],
+    ["la distance Terre–Soleil", "☀️", "1,5", 11], ["la Voie lactée (diamètre)", "🌌", "1", 21]].map(([nom, ic, a, n]) => ({ nom, ic, a, n }));
+  const sci = (box) => {
+    const K = OBJ.length, st = { s: calme() ? 790 : 0 };
+    box.innerHTML = `<p class="vz-sens">Chaque cran du zoom multiplie par 10. L'exposant compte de combien de rangs la virgule se déplace.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="échelle des puissances de 10 et déplacement de la virgule"></svg>
+      ${ctlHtml({ lab: "Zoom : de l'atome à la galaxie", min: 0, max: K * 100 - 1, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    // écriture décimale : chiffres (sans virgule) et position de la virgule (nombre de chiffres avant elle)
+    const ecrit = (o) => { const d = o.a.replace(",", ""), apres = d.length - 1; // a = d[0], d[1..] après la virgule
+      if (o.n >= 0) { const ch = d.padEnd(Math.max(d.length, o.n + 1), "0"); return { ch, c0: o.n + 1, c1: 1 }; }
+      return { ch: "0".repeat(-o.n) + d, c0: 1, c1: -o.n + 1, apres }; };
+    const val = (ch, c) => +(ch.slice(0, c) + "." + ch.slice(c));
+    const LX = (n) => 18 + (n + 10) * 9.2; // axe des puissances : 10⁻¹⁰ … 10²¹
+    const ctl = { st, kind: "sci", OBJ, ecrit, val, LX };
+    const milliers = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+    const decimal = (o) => { const e = ecrit(o), ent = e.ch.slice(0, e.c0).replace(/^0+(?=\d)/, ""), dec = e.ch.slice(e.c0).replace(/0+$/, ""); return milliers(ent) + (dec ? "," + dec : ""); };
+    const draw = () => {
+      const i = Math.min(K - 1, Math.floor(st.s / 100)), o = OBJ[i], p = (st.s - 100 * i) / 100, e = ecrit(o), N = Math.abs(o.n);
+      const j = Math.min(N, Math.floor(cl((p - 0.15) / 0.6) * N + 1e-9)), c = o.n >= 0 ? e.c0 - j : e.c0 + j;
+      let g = "";
+      // 1. l'axe des puissances de 10
+      g += L(LX(-10), 40, LX(21), 40, "f-line", 1.3);
+      for (let n = -10; n <= 21; n++) g += L(LX(n), 36, LX(n), 44, "f-line", n % 5 ? 0.8 : 1.4);
+      for (const n of [-10, -5, 0, 5, 10, 15, 20]) g += T(LX(n), 58, "10" + sup(n), "middle", 10, "f-txt muted");
+      for (const [q, ob] of OBJ.entries()) { const lv = Math.log10(+ob.a.replace(",", ".")) + ob.n;
+        g += `<circle cx="${LX(lv).toFixed(1)}" cy="40" r="${q === i ? 6 : 3}" class="${q === i ? "f-dot" : "vz-pt-m"} vz-obj" data-i="${q}" data-lv="${lv.toFixed(6)}"/>`; }
+      { const lv = Math.log10(+o.a.replace(",", ".")) + o.n; g += T(Math.max(14, Math.min(306, LX(lv))), 26, o.ic, "middle", 18, "f-txt vz-ic"); }
+      g += T(160, 76, "chaque cran : × 10", "middle", 10, "f-txt muted");
+      // 2. l'objet et sa taille
+      g += T(160, 100, o.nom, "middle", 13, "f-txt vz-lab") + T(160, 118, `≈ ${decimal(o)} m`, "middle", 13, "f-txt");
+      // 3. les chiffres et la virgule qui saute
+      const n = e.ch.length, w = Math.min(18, 300 / (n + 1)), x0 = 160 - (n * w) / 2, y = 176;
+      for (let k = 0; k < n; k++) {
+        const gris = o.n < 0 && k < c - 1 && j === N; // zéros de tête devenus inutiles
+        g += `<rect x="${(x0 + k * w + 0.5).toFixed(1)}" y="${y - 16}" width="${(w - 1).toFixed(1)}" height="22" rx="3" class="vz-face"${gris ? ' opacity="0.35"' : ""}/>`
+          + T(x0 + k * w + w / 2, y, e.ch[k], "middle", Math.min(14, w * 0.9), "f-txt vz-ch");
+      }
+      // départ de la virgule (pâle), sauts déjà faits (arcs numérotés), virgule actuelle
+      const vx = (cc) => x0 + cc * w;
+      if (j) g += T(vx(e.c0), y + 8, ",", "middle", 18, "f-txt muted");
+      for (let s = 0; s < j; s++) { const a = o.n >= 0 ? e.c0 - s : e.c0 + s, b = o.n >= 0 ? a - 1 : a + 1, xa = vx(a), xb = vx(b), xm = (xa + xb) / 2;
+        g += `<path d="M${xa.toFixed(1)} ${y - 19} Q${xm.toFixed(1)} ${y - 34} ${xb.toFixed(1)} ${y - 19}" class="f-jump vz-saut"/>`;
+        if (w >= 12 || (s + 1) % 5 === 0 || s === j - 1) g += T(xm, y - 31, s + 1, "middle", 8, "f-txt f-accent"); }
+      g += `<g class="vz-virg" data-c="${c}">` + T(vx(c), y + 8, ",", "middle", 22, "f-txt f-accent") + `</g>`;
+      g += T(160, 222, j === N ? `${o.a} · 10${sup(o.n)} m` : "", "middle", 16, "f-txt vz-lab vz-res");
+      g += T(160, 244, N === 0 ? "la virgule est déjà après le premier chiffre : 10⁰ = 1" : j < N ? (j ? j + " rang" + (j > 1 ? "s" : "") + " vers la " + (o.n > 0 ? "gauche" : "droite") + "…" : "la virgule va se placer après le premier chiffre non nul") : N + " rang" + (N > 1 ? "s" : "") + " vers la " + (o.n > 0 ? "gauche : exposant positif" : "droite : exposant négatif"), "middle", 11, "f-txt muted");
+      svg.innerHTML = g;
+      out.innerHTML = `<div class="small">① on écrit le nombre : ${decimal(o)} m ② on déplace la virgule jusqu'après le premier chiffre non nul ③ on compte les rangs</div>`
+        + (j === N ? `<div><b class="vz-v">${decimal(o)} = ${o.a} · 10<sup>${String(o.n).replace("-", "−")}</sup></b>${N ? " : " + N + " rang" + (N > 1 ? "s" : "") + (o.n > 0 ? " vers la gauche (grand nombre : exposant positif)" : " vers la droite (plus petit que 1 : exposant négatif)") : ""}</div>` : "");
+      if (+rg.value !== st.s) rg.value = st.s;
+    };
+    const set = (v) => { st.s = Math.max(0, Math.min(K * 100 - 1, Math.round(+v))); draw(); };
+    ctl.set = set; ctl.objet = (i, fin = true) => set(100 * i + (fin ? 99 : 0));
+    draw(); anime(box, { min: 0, max: K * 100 - 1, dur: 30, pas: 1 }, () => st.s, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 18. Tableau de valeurs → points → courbe (linéaire, affine, x²) ----------
+  // f(x) = 2x, f(x) = −x + 2, f(x) = x² pour x = −3 … 3 (pas les fonctions des défis de tabval : 2x − 3). Étapes (0 à 800) :
+  // une colonne du tableau par étape, le point part de sa case et se pose dans le repère ; ⑧ on relie (x² : d'abord des
+  // valeurs intermédiaires, la courbe est arrondie, pas des segments).
+  const FCT = { lin: { t: "f(x) = 2x", f: (x) => 2 * x, c: (x) => "2 · " + par(x) }, aff: { t: "f(x) = −x + 2", f: (x) => -x + 2, c: (x) => "−" + par(x) + " + 2" }, car: { t: "f(x) = x²", f: (x) => x * x, c: (x) => par(x) + "²" } };
+  const par = (x) => (x < 0 ? "(" + nb(x) + ")" : nb(x));
+  const tableau = (box) => {
+    const XS = [-3, -2, -1, 0, 1, 2, 3], st = { s: calme() ? 800 : 0, m: "lin" };
+    box.innerHTML = `<p class="vz-sens">Chaque colonne du tableau donne un point (x ; f(x)). Les points dessinent la courbe de la fonction.</p>
+      <div class="seg vz-mode" role="group" aria-label="fonction">${Object.entries(FCT).map(([k, o], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${o.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 296" role="img" aria-label="tableau de valeurs, points dans un repère, courbe"></svg>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 800, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const CW = 36, CX = (i) => 50 + i * CW, X = (x) => 158 + x * 38, Y = (y) => 196 - y * 10; // repère : x ∈ [−3,5 ; 3,5], y ∈ [−7 ; 9,5]
+    const ctl = { st, kind: "tableau", XS, FCT, X, Y };
+    const draw = () => {
+      const F = FCT[st.m], k = Math.min(8, Math.floor(st.s / 100)), p = (st.s - 100 * k) / 100;
+      let g = "";
+      // tableau : x en haut, f(x) en dessous ; la colonne k−1 se remplit à l'étape k
+      g += `<rect x="8" y="6" width="${CX(7) - 8 + 2}" height="44" rx="4" class="vz-cadre"/>` + L(8, 28, CX(7) + 2, 28, "f-line", 0.8) + L(CX(0) - 2, 6, CX(0) - 2, 50, "f-line", 0.8);
+      g += T(29, 22, "x", "middle", 12, "f-txt vz-lab") + T(29, 44, "f(x)", "middle", 11, "f-txt vz-lab");
+      for (const [i, x] of XS.entries()) {
+        const fait = i < k, cour = i === k - 1 || (i === k && k < 7 && p > 0);
+        g += T(CX(i) + CW / 2 - 2, 22, nb(x), "middle", 12, "f-txt");
+        g += `<text x="${CX(i) + CW / 2 - 2}" y="44" class="f-txt vz-cell${cour && fait ? " f-accent" : ""}" text-anchor="middle" font-size="12" data-x="${x}">${fait ? nb(F.f(x)) : ""}</text>`;
+      }
+      // repère
+      for (let x = -3; x <= 3; x++) g += L(X(x), Y(-7), X(x), Y(9.5), "f-grid", 0.5);
+      for (let y = -6; y <= 9; y++) g += L(X(-3.5), Y(y), X(3.5), Y(y), "f-grid", y % 3 ? 0.35 : 0.6);
+      g += L(X(-3.5), Y(0), X(3.5), Y(0), "f-line", 1.2) + L(X(0), Y(-7), X(0), Y(9.5), "f-line", 1.2);
+      for (const x of [-3, -2, -1, 1, 2, 3]) g += T(X(x), Y(0) + 13, nb(x), "middle", 9, "f-txt muted f-tick");
+      for (const y of [-6, -3, 3, 6, 9]) g += T(X(0) - 5, Y(y) + 3, nb(y), "end", 9, "f-txt muted f-tick");
+      // points posés (le point courant part de sa case du tableau)
+      for (const [i, x] of XS.entries()) {
+        if (i >= k) break;
+        const vol = i === k - 1 && k <= 7 ? cl(p / 0.55) : 1, x1 = X(x), y1 = Y(F.f(x)), x0 = CX(i) + CW / 2 - 2, y0 = 40;
+        const cx = x0 + (x1 - x0) * vol, cy = y0 + (y1 - y0) * vol;
+        if (vol < 1) g += L(x0, y0 + 4, cx, cy, "f-accent", 1.2, "3 3");
+        g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" class="f-dot vz-point"${vol === 1 ? ` data-x="${x}" data-y="${F.f(x)}"` : ""}/>`;
+      }
+      // ⑧ on relie
+      if (k >= 7 && st.s > 700) {
+        const q = cl((st.s - 700) / 100);
+        if (st.m === "car") {
+          const mid = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5];
+          for (const x of mid) if (q > 0.1) g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(x * x).toFixed(1)}" r="3" class="vz-pt-m vz-inter" data-x="${x}" data-y="${x * x}"/>`;
+        }
+        if (q > (st.m === "car" ? 0.45 : 0.1)) {
+          const t = cl((q - (st.m === "car" ? 0.45 : 0.1)) / 0.5), xb = -3 + 6 * t, pts = [];
+          for (let x = -3; x <= xb + 1e-9; x += 0.1) pts.push([X(x), Y(F.f(x))]);
+          if (pts.length > 1) g += `<polyline points="${P(pts)}" class="vz-courbe" fill="none" data-m="${st.m}"/>`;
+        }
+      }
+      g += T(160, 76, F.t, "middle", 13, "f-txt vz-lab");
+      svg.innerHTML = g;
+      const x = XS[Math.min(6, Math.max(0, k - 1))];
+      out.innerHTML = k === 0 ? `<div class="small muted">On calcule f(x) pour chaque x du tableau. ▶ ou le curseur</div>`
+        : k <= 7 ? `<div>x = ${nb(x)} : f(${nb(x)}) = ${F.c(x)} = <b>${nb(F.f(x))}</b> → point <b>(${nb(x)} ; ${nb(F.f(x))})</b></div>`
+          : `<div>${st.m === "car" ? "Avec des valeurs entre les points (x = 0,5 ; 1,5…), on voit que la courbe est arrondie : on ne relie pas à la règle." : "Les points sont alignés : on les relie à la règle."}</div>`
+            + `<div><b class="vz-v">${st.m === "lin" ? "Une droite qui passe par l'origine : fonction linéaire." : st.m === "aff" ? "Une droite qui coupe l'axe vertical en 2 (f(0) = 2) : fonction affine." : "Pas une droite : une parabole (fonction du 2e degré)."}</b></div>`;
+      if (+rg.value !== st.s) rg.value = st.s;
+    };
+    const set = (v) => { st.s = Math.max(0, Math.min(800, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; set(calme() ? 800 : 0); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 800, dur: 12, pas: 1 }, () => st.s, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { arbre, homothetie, sci, tableau });
+})();

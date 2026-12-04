@@ -1222,3 +1222,11 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .fig .vz-verse { stroke: var(--blue); stroke-width: 4; opacity: 0.6; stroke-linecap: round; }
 .fig .vz-courbe { stroke: var(--gold-deep); stroke-width: 2; }
 .vz-quel button { min-height: 44px; }
+/* 04.12 après-midi : arbre de probabilités (boules rouges / vertes), homothétie (points de départ creux), textes pâles, choix de branche */
+.fig .vz-rouge { fill: #d9443a; }
+.fig .vz-verte { fill: #2b8f50; }
+.fig text.vz-on { fill: #fff; font-family: var(--font-body); font-weight: 700; }
+.fig .vz-pt-m { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.fig text.muted { fill: var(--ink-soft); }
+.vz-br button { min-height: 44px; }
+.vz-charge { margin: 0; }

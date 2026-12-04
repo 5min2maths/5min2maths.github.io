@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -516,6 +516,18 @@ de niveau 3. 6. absval : niveaux de 1re : OUI.
   année et hors du polycopié de théorie (formes calées sur l'évaluation et le dossier des années précédentes) ; réunion /
   intersection, tableaux en % et « sachant que » (salarié de 50 ans ou plus → homme) gardés au niveau 3 comme dans
   l'évaluation ; réponse en fraction ou en décimal exact, le % n'est pas reconnu par le correcteur (l'évaluation l'accepte) : à ajouter ?
+
+## Visualisations à la demande + quatre de 11e (04.12 après-midi, /app, branche `agent/app`, NON FUSIONNÉ) — rapport `archive/app_visu11b_04-12.md`
+
+- **Étape 1, commit séparé (peut être écartée seule)** : code des animations dans le paquet « v » (src/visu.js, morceau
+  `// @paquet v`), chargé à la 1re ouverture (« 👁 Visualise », lien #v-…) par le chargeur (`loadPack("v")`, liste Z de build.py) ;
+  registre (titres, VISU.mount / load) commun ; #v-… = code de la classe + v (plus tout le code). 11e 1'422 → 1'406 Ko gzip,
+  9e −15, 10e −16, 3e–4e −8, France −8 ; nouvel élève +1 ; paquet v 26 Ko gzip (18 visualisations). Contrôles : poids.py ordre
+  (39 ok), test_paquets (23 ok), test_hors_ligne (visualisation hors ligne), poids (plafonds = mesure + 2). tools/poids.md.
+- Système : le bouton du cas suit les curseurs bougés à la main.
+- **arbre** (#v-arbre ; proba, 2e choix), **homothetie** (#v-homothetie ; simil, 2e choix), **sci** (#v-sci ; sci : atome →
+  Voie lactée, la virgule saute), **tableau** (#v-tableau ; tabval ; fctlec mappée, sans leçon active). Tests visu (24 leçons +
+  18 liens à 360 px). Planche `5min2maths-presentation/controle/visu_11e_b/index.html` (à montrer avant de publier).
 
 ## Quatre visualisations de 11e (04.12, /app, branche `agent/app`, NON FUSIONNÉ) — rapport `archive/app_visu11_04-12.md`
 

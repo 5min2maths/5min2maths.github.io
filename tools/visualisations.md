@@ -1,12 +1,16 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12 après-midi)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
-calculs vérifiés sur le dessin (tests/visu.html), paquet de la classe, planche montrée avant publication. Code : src/visu.js.
+calculs vérifiés sur le dessin (tests/visu.html), planche montrée avant publication. Code : src/visu.js.
+04.12 : code des animations chargé à la demande (paquet « v », tools/poids.md § « Visualisations à la demande ») : une
+nouvelle visualisation ne pèse plus sur le premier écran. Ajouter une visualisation : sa fonction dans le morceau « v »
+(`Object.assign(VISU, …)`), son titre dans `VISU.TITRES` (registre en tête de visu.js), sa ou ses leçons dans la table
+`VISU.lesson` du paquet des classes concernées (« 11 », « 14 », « cos »), ses tests dans tests/visu.html.
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (14)
+## Déjà faites (18)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -23,16 +27,20 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-systeme | x + 2y = 8 et y = mx + p (2 curseurs) : point S vérifié, parallèles, confondues (04.12) | sys2, sysprob |
 | #v-archimede | cône, demi-boule, cylindre (rayon r, hauteur r) : eau versée, ⅓ puis ⅔ → boule ⁴⁄₃ πr³ (04.12) | volcone (avec la pyramide), vol |
 | #v-frequence | dé lancé 10, 100, 1000 fois (graine fixe) : fréquences → 1/6 (04.12) | proba |
+| #v-arbre | urne 3 rouges, 2 vertes, 2 tirages avec / sans remise : produit sur une branche, somme des branches = 1 (04.12) | proba (choix « Arbre ») |
+| #v-homothetie | droite (OM) graduée O = 0, M = 1 : M' à la graduation k (−2 à 3) ; triangle et image (04.12) | simil (choix « Homothétie ») |
+| #v-sci | de l'atome (10⁻¹⁰ m) à la Voie lactée (10²¹ m) : la virgule saute rang par rang, n = nombre de sauts (04.12) | sci |
+| #v-tableau | f(x) = 2x, −x + 2, x² : colonne → point → courbe ; x² : valeurs intermédiaires (04.12) | tabval (fctlec : pas encore de leçon active) |
 
 ## CO 11e (★★★, classe pilote)
 1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
 2. ~~**Système = deux droites qui se croisent**~~ FAIT 04.12 : curseurs sur les deux équations, le point d'intersection = la solution ; parallèles → aucune. [sys2, sysprob]
 3. ~~**Volume de la boule (Archimède)**~~ FAIT 04.12 : cylindre, cône et demi-boule de même rayon et hauteur : rapports 1 : 2 : 3 en eau versée. [volcone, vol]
 4. ~~**Probabilité = fréquence à long terme**~~ FAIT 04.12 (proba ; denombr sans) : on lance un dé 10, 100, 1000 fois ; la fréquence se stabilise. [proba, denombr]
-5. **Arbre de probabilités** : on suit une branche, les probabilités se multiplient ; somme des branches = 1. [proba]
-6. **Homothétie** : centre O, point M, curseur k (y compris négatif) : M' sur la droite OM, OM' = |k| · OM. [simil]
-7. **Notation scientifique = zoom sur les puissances de 10** : de l'atome à la galaxie, l'exposant compte les décalages de la virgule. [sci]
-8. **Fonction : tableau → points → courbe** : on remplit un tableau de valeurs, les points se placent, la courbe apparaît (linéaire, affine, x²). [tabval, fctlec]
+5. ~~**Arbre de probabilités**~~ FAIT 04.12 : on suit une branche, les probabilités se multiplient ; somme des branches = 1. [proba]
+6. ~~**Homothétie**~~ FAIT 04.12 : centre O, point M, curseur k (y compris négatif) : M' sur la droite OM, OM' = |k| · OM. [simil]
+7. ~~**Notation scientifique = zoom sur les puissances de 10**~~ FAIT 04.12 : de l'atome à la galaxie, l'exposant compte les décalages de la virgule. [sci]
+8. ~~**Fonction : tableau → points → courbe**~~ FAIT 04.12 : on remplit un tableau de valeurs, les points se placent, la courbe apparaît (linéaire, affine, x²). [tabval, fctlec]
 
 ## Collège 1re–2e (★★★)
 9. **Parabole et ses paramètres** : curseurs a, b, c (et forme canonique a, h, k) ; sommet, ouverture, zéros qui apparaissent / disparaissent (Δ). [f2, f2formes, eq2disc]
@@ -71,7 +79,7 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 **2nde** vecteurs et coordonnées, **1re** dérivée et second degré, **Tle** convexité (tangentes au-dessus / au-dessous).
 
 ## Ordre proposé
-1. ~~11e : factorisation, système, Archimède, probabilité = fréquence~~ (faites le 04.12) ; suite 11e : arbre de probabilités, homothétie, notation scientifique, tableau → courbe.
+1. ~~11e : factorisation, système, Archimède, probabilité = fréquence, arbre de probabilités, homothétie, notation scientifique, tableau → courbe~~ (toutes faites le 04.12).
 2. Collège : parabole, cercle trigonométrique, vecteurs, exp vs linéaire.
 3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
 4. Collège 3e–4e et France.
