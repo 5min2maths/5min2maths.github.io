@@ -296,7 +296,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Calcule " + M("1 + 2 + 3 + \\dots + " + n), value: v },
         reveal: "Écris la somme deux fois, à l'endroit et à l'envers : " + M("(1 + " + n + ") + (2 + " + (n - 1) + ") + \\dots") + ". Chaque paire vaut " + M(n + 1) + ", et il y a " + M(n) + " paires : " + M(n + " \\cdot " + (n + 1) + " = " + N(n * (n + 1))) + ". C'est le double de la somme : " + M(N(n * (n + 1)) + " \\div 2 = " + N(v)) + "." };
     } });
-  add({ key: "carres", fam: "enigme", uses: [], outil: "le dénombrement méthodique : on compte les carrés taille par taille (1 × 1, 2 × 2, …).",
+  add({ key: "carres", fam: "enigme", uses: [], outil: "le dénombrement méthodique : on compte les carrés taille par taille (1 · 1, 2 · 2, …).",
     make() {
       const k = pk([3, 4, 5]), v = (k * (k + 1) * (2 * k + 1)) / 6, s = 150 / k;
       let g = ""; for (let i = 0; i <= k; i++) g += '<line x1="' + (75 + i * s) + '" y1="10" x2="' + (75 + i * s) + '" y2="160" class="f-line"/><line x1="75" y1="' + (10 + i * s) + '" x2="225" y2="' + (10 + i * s) + '" class="f-line"/>';
@@ -349,7 +349,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Quantité de " + ing + " pour " + p + " personnes (en " + u + ")", value: r6(v), round: 0.1 },
         reveal: "On passe par une personne : " + M(q0 + " \\div " + base + (Number.isInteger(q0 / base) ? " = " + q0 / base : " \\approx " + N(q0 / base, 2))) + " " + u + " chacune. Pour " + p + " : " + M(q0 + " \\div " + base + " \\cdot " + p + " = " + N(v, 1)) + " " + u + ". Le seuil du pari ajoutait 50 " + u + " par personne de plus : ce n'est pas proportionnel !" };
     } });
-  add({ key: "pente", fam: "quotidien", uses: ["echelle"], outil: "la pente en % : dénivelé ÷ distance horizontale × 100.",
+  add({ key: "pente", fam: "quotidien", uses: ["echelle"], outil: "la pente en % : dénivelé ÷ distance horizontale · 100.",
     make() {
       const p = pk([8, 10, 12, 15]), d = pk([1.5, 2, 2.5, 3]), v = (p / 100) * d * 1000;
       return { titre: "Le panneau de montagne", q: "Un panneau annonce une pente de " + pc(p) + " sur " + M(N(d) + "\\ \\text{km}") + " (distance horizontale).",
@@ -442,7 +442,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Probabilité d'obtenir " + k + " fois de suite " + what[1] + " (fraction)", value: 1 / 2 ** k },
         reveal: "Chaque lancer a une chance sur deux : " + M("\\left(\\frac{1}{2}\\right)^{" + k + "} = \\frac{1}{" + 2 ** k + "}") + ". Une telle série est rare… mais une fois qu'elle a eu lieu, le lancer suivant reste à " + M("\\frac{1}{2}") + " : " + what[0] + " ne se souvient de rien. Croire le contraire, c'est « l'erreur du joueur »." };
     } });
-  add({ key: "photo", fam: "paradoxe", uses: [], outil: "l'agrandissement : si chaque côté est multiplié par k, l'aire est multipliée par k × k.",
+  add({ key: "photo", fam: "paradoxe", uses: [], outil: "l'agrandissement : si chaque côté est multiplié par k, l'aire est multipliée par k · k.",
     make() {
       const [a, b] = pk([[10, 15], [9, 13], [13, 18]]), k = pk([2, 3]);
       return { titre: "Le poster", q: "Tu fais agrandir une photo de " + M(a) + " cm sur " + M(b) + " cm pour en faire un poster : chaque côté est multiplié par " + M(k) + ".",
@@ -523,7 +523,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur réelle du sentier (en km)", value: km },
         reveal: M(d + " \\cdot 50\\text{'}000 = " + N(d * 50000)) + " cm = " + M(N(km)) + " km. À 4 km/h : " + M(N(km) + " \\div 4 = " + N(h, 3)) + " h, soit environ " + Math.floor(h) + " h " + String(Math.round((h % 1) * 60)).padStart(2, "0") + " (sans les pauses ni la montée !)." };
     } });
-  add({ key: "addition", fam: "quotidien", uses: ["pct"], outil: "les pourcentages et la distributivité : (T × 1,1) ÷ k = (T ÷ k) × 1,1.",
+  add({ key: "addition", fam: "quotidien", uses: ["pct"], outil: "les pourcentages et la distributivité : (T · 1,1) ÷ k = (T ÷ k) · 1,1.",
     make() {
       const T = pk([63.2, 87.6, 124.8, 146.4]), k = pk([3, 4, 5]), v = (T * 1.1) / k;
       return { titre: "Partager l'addition", q: "Au restaurant, l'addition est de " + chf(T) + " pour " + M(k) + " amis. Vous voulez ajouter " + pc(10) + " de pourboire et partager équitablement.",
@@ -531,7 +531,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien paie chacun ? (en CHF, au centime)", value: r6(v), round: 0.01 },
         reveal: "Avant : " + M(N(T) + " \\cdot 1{,}1 = " + N(T * 1.1)) + ", puis " + M("\\div " + k) + " : " + M(N(v, 2)) + " CHF. Après : " + M(N(T) + " \\div " + k + " = " + N(T / k, 2)) + ", puis " + M("\\cdot 1{,}1") + " : le même résultat. Multiplier et diviser, l'ordre n'y change rien." };
     } });
-  add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 × la moyenne visée.",
+  add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 · la moyenne visée.",
     make() {
       const c = pk([[4, 4.5, 4.5], [3.5, 4, 4.5], [5, 4.5, 5], [4.5, 5.5, 5], [3.5, 5, 4.5], [5.5, 5, 5.5]]), [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
       return { titre: "La note qu'il te faut", q: "Tu as eu " + M(N(n1)) + " et " + M(N(n2)) + " aux deux premiers tests (même poids). Tu vises une moyenne de " + M(N(t)) + " avec le 3e test.",
@@ -541,7 +541,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   /* 03.12 (commentaire cur-peinture-9zt : « mettre le plafond pour coller plus au réel ») : murs ET plafond ; choix du pari
      autour de la bonne réponse (le nombre de pots dépasse 5 avec le plafond). */
-  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre × hauteur) et du plafond (longueur × largeur), puis la proportionnalité (litres par m²).",
+  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre · hauteur) et du plafond (longueur · largeur), puis la proportionnalité (litres par m²).",
     make() {
       const [L, l] = pk([[4, 3], [3.5, 3], [3, 3], [4.5, 3.5]]), h = 2.5, Sm = 2 * (L + l) * h, Sp = L * l, S = Sm + Sp, lit = (2 * S) / 10, pots = Math.ceil(lit / 2.5 - 1e-9), o = pk([1, 2]);
       return { titre: "Repeindre ta chambre", q: "Ta chambre mesure " + M(N(L) + "\\ \\text{m} \\times " + N(l) + "\\ \\text{m}") + ", avec " + M("2{,}5\\ \\text{m}") + " de hauteur. Tu repeins les quatre murs et le plafond (on oublie la fenêtre et la porte), en deux couches. Un litre de peinture couvre " + M("10\\ \\text{m}^2") + " ; la peinture se vend en pots de " + M("2{,}5\\ \\text{L}") + ".",
