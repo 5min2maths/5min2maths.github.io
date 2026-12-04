@@ -49,6 +49,7 @@ const VISU = (() => {
       reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
       expolin: "Doubler contre ajouter : exponentielle et linéaire",
       moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
+      distance: "Valeur absolue : une distance sur la droite graduée",
     },
     COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -67,10 +68,10 @@ Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], 
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: "sci", tabval: "tableau", fctlec: "tableau" });
 
 // @paquet 12s — 04.12 soir : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
-// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …)
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
   recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
-  suitegeom: "moities", serie: "quarts" });
+  suitegeom: "moities", serie: "quarts", absval: "distance", vabs: "distance" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -1142,7 +1143,7 @@ VISU._h = (() => {
 
 // ---------- Collège 1re–4e et MP — 04.12 soir : visualisations ★★★ du Collège (tools/visualisations.md n° 9 à 15) : parabole,
 // cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
-// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
+// suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue, exponentielle contre linéaire, 1/2 + 1/4 + …, valeur absolue. Leçons dans la
 // table « 12s » (à partir de la 1re : Collège, MP, France ; jamais en 9e–11e). Règles de l'enseignant : étapes explicites,
 // pas de valeur qui se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px,
 // calculs vérifiés sur le dessin (tests/visu.html).
@@ -1533,5 +1534,71 @@ VISU._h = (() => {
   };
   const moities = (box) => geom(box, false), quarts = (box) => geom(box, true);
 
-  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts });
+  // ---------- 15. Valeur absolue = distance sur la droite graduée ----------
+  // |a| = distance de a à 0 ; |a − b| = distance entre a et b ; |x − c| = r : les x à distance r de c (2, 1 ou 0 solution).
+  // Départs −5 ; −1 et 5 ; |x − 1| = 3 (jamais les défis : |x − 2| = 5 ou 6, −4 et 6 ou 7, |3 − 8|, |2 − 9|).
+  const distance = (box) => {
+    const st = { m: "zero", a: calme() ? -5 : -7, b: 5, c: 1, r: 3 }, XA = -8, XB = 8, u = 18.5, X = (x) => 12 + (x - XA) * u, Y0 = 60;
+    box.innerHTML = `<p class="vz-sens">La valeur absolue, c'est une distance sur la droite graduée : elle n'est jamais négative.</p>
+      <div class="seg vz-mode" role="group" aria-label="situation">${[["zero", "|a|"], ["deux", "|a − b|"], ["eq", "|x − c| = r"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 104" role="img" aria-label="droite graduée et distance entre deux nombres"></svg>
+      <label class="vz-range vz-p2" style="display:none"><span class="small muted">b</span><input type="range" min="-7" max="7" step="1" value="5" aria-label="b"></label>
+      ${ctlHtml({ lab: "a", min: -7, max: 7, step: 1, val: st.a })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const w2 = box.querySelector(".vz-p2"), r2 = w2.querySelector("input"), l2 = w2.querySelector("span");
+    const ctl = { st, kind: "distance", X, Y0 };
+    const o = { min: -7, max: 7, dur: 7, pas: 1 };
+    const s = (v) => nb(v), sp = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+    const pt = (x, nom, cls, id) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="5.5" class="${cls} vz-pt" data-id="${id}" data-x="${x}"/>` + T(X(x), Y0 - 30, nom, "middle", 12, "f-txt vz-lab f-halo-t");
+    // sauts d'une graduation (arcs) de p vers q, numérotés ; data-n = nombre de sauts
+    const sauts = (p, q, cls, haut = true) => { const n = Math.abs(q - p), d = Math.sign(q - p); let g = `<g class="vz-sauts" data-n="${n}">`;
+      for (let i = 0; i < n; i++) { const x1 = X(p + i * d), x2 = X(p + (i + 1) * d), h = haut ? -1 : 1;
+        g += `<path d="M ${x1.toFixed(1)} ${Y0 + h * 3} Q ${((x1 + x2) / 2).toFixed(1)} ${Y0 + h * 17} ${x2.toFixed(1)} ${Y0 + h * 3}" class="${cls}" fill="none" stroke-width="1.6"/>`;
+        if (n <= 8 || i === n - 1) g += T((x1 + x2) / 2, Y0 + h * (haut ? 19 : 26), String(i + 1), "middle", 8, "f-txt muted"); }
+      return g + "</g>"; };
+    const draw = () => {
+      let g = L(X(XA) - 4, Y0, X(XB) + 4, Y0, "f-line", 1.4);
+      for (let x = XA; x <= XB; x++) g += L(X(x), Y0 - (x ? 4 : 6), X(x), Y0 + (x ? 4 : 6), "f-line", x ? 1 : 1.8) + (x % 2 === 0 ? T(X(x), Y0 + 26, s(x), "middle", 9, "f-txt muted f-tick") : "");
+      let txt = "";
+      if (st.m === "zero") {
+        const a = st.a;
+        g += sauts(0, a, "f-accent") + pt(0, "0", "vz-pt-m", "0") + pt(a, "a", "f-dot", "a");
+        lab.textContent = "a = " + s(a);
+        txt = `<div class="small">① a = ${s(a)} sur la droite graduée</div><div class="small">② sa distance à 0 : on compte les graduations, <b>${Math.abs(a)}</b></div>`
+          + `<div>③ <b class="vz-res">|${s(a)}| = ${Math.abs(a)}</b>${a < 0 ? " : on enlève le signe moins, la distance est positive" : a ? " : a est positif, |a| = a" : " : 0 est à distance 0 de lui-même"}</div>`;
+      } else if (st.m === "deux") {
+        const { a, b } = st, d = Math.abs(a - b);
+        g += sauts(a, b, "f-accent") + pt(a, "a", "f-dot", "a") + pt(b, "b", "vz-pt-m", "b");
+        lab.textContent = "a = " + s(a); l2.textContent = "b = " + s(b);
+        txt = `<div class="small">① a = ${s(a)} et b = ${s(b)}</div><div class="small">② on compte les graduations de l'un à l'autre : <b>${d}</b></div>`
+          + `<div>③ <b class="vz-res">|a − b| = |${s(a)} − ${sp(b)}| = |${s(a - b)}| = ${d}</b></div><div class="small">et dans l'autre sens : |b − a| = |${s(b)} − ${sp(a)}| = |${s(b - a)}| = ${d} : la même distance</div>`;
+      } else {
+        const { c, r } = st, xs = r > 0 ? [c - r, c + r] : r === 0 ? [c] : [];
+        const eq = `|x ${c < 0 ? "+ " + s(-c) : c ? "− " + s(c) : ""}| = ${s(r)}`.replace("|x | ", "|x| ");
+        if (r > 0) g += sauts(c, c - r, "f-accent") + sauts(c, c + r, "f-accent");
+        g += pt(c, "c", "vz-pt-m", "c") + xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="6" class="vz-zero vz-sol" data-x="${x}"/>` + T(X(x), Y0 + 40, "x = " + s(x), "middle", 11, "f-txt vz-lab f-halo-t")).join("");
+        lab.textContent = "r = " + s(r); l2.textContent = "c = " + s(c);
+        txt = `<div><b>${eq}</b></div><div class="small">① |x − c| = r : la distance de x à c = ${s(c)} vaut r = ${s(r)}</div>`
+          + (r > 0 ? `<div class="small">② on part de ${s(c)} et on avance de ${s(r)} graduations, à gauche puis à droite</div><div>③ <b class="vz-res">deux solutions : x = ${s(c - r)} et x = ${s(c + r)}</b></div>`
+            : r === 0 ? `<div class="small">② distance 0 : x est c lui-même</div><div>③ <b class="vz-res">une seule solution : x = ${s(c)}</b></div>`
+            : `<div class="small">② une distance n'est jamais négative</div><div>③ <b class="vz-res">aucune solution</b></div>`);
+      }
+      svg.innerHTML = g; out.innerHTML = txt;
+      const v = st.m === "eq" ? st.r : st.a, v2 = st.m === "eq" ? st.c : st.b;
+      if (+rg.value !== v) rg.value = v; if (+r2.value !== v2) r2.value = v2;
+    };
+    const mode = (m) => {
+      st.m = m; press(box, ".vz-mode", m); w2.style.display = m === "zero" ? "none" : "";
+      const e = m === "eq"; rg.min = o.min = e ? -2 : -7; rg.max = o.max = e ? 6 : 7; r2.min = e ? -2 : -7; r2.max = e ? 2 : 7;
+      r2.setAttribute("aria-label", e ? "c" : "b"); rg.setAttribute("aria-label", e ? "r" : "a"); draw(); };
+    const set = (v, w) => { if (st.m === "eq") { st.r = Math.max(-2, Math.min(6, Math.round(+v))); if (w !== undefined) st.c = Math.max(-2, Math.min(2, Math.round(+w))); }
+      else { st.a = Math.max(-7, Math.min(7, Math.round(+v))); if (w !== undefined) st.b = Math.max(-7, Math.min(7, Math.round(+w))); } draw(); };
+    r2.addEventListener("input", () => { if (st.m === "eq") st.c = Math.max(-2, Math.min(2, Math.round(+r2.value))); else st.b = Math.round(+r2.value); draw(); });
+    segOn(box, ".vz-mode", mode);
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, o, () => (st.m === "eq" ? st.r : st.a), set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts, distance });
 })();
