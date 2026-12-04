@@ -138,6 +138,11 @@ async def scenario(port, url):
                 ok(vz == "vecteurs", "élève de 2e Collège : leçon vecteurs, visualisation du Collège (paquet v à la demande) (%s)" % vz)
                 await ev("screenHome(), 1")
                 await erreurs()
+            if k == "15":  # 04.12, Collège 3e–4e (/app) : visualisations n° 16 à 21 (table « 14 ») : leçon binomiale → planche de Galton
+                vz = val(await ev("new Promise((ok) => { screenLesson('binomiale', () => screenHome(), false, false); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+                ok(vz == "galton", "élève de 4e Collège : leçon binomiale, planche de Galton (paquet v à la demande) (%s)" % vz)
+                await ev("screenHome(), 1")
+                await erreurs()
         cur = val(await ev("(() => { const p = { system: 'CH', grade: 14, track: 'mp' }, cur = Engine.catalog(p).filter((c) => c.current).map((c) => c.id); return cur.includes('eqabs') && cur.includes('similmp') && !cur.includes('tauxvar') ? 'c' : '-'; })()"))
         ok(cur == "c", "élève de MP 3e : notions MP 3e de l'année")
 

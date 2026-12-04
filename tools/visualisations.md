@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -7,11 +7,11 @@ calculs vérifiés sur le dessin (tests/visu.html), planche montrée avant publi
 nouvelle visualisation ne pèse plus sur le premier écran. Ajouter une visualisation : sa fonction dans le morceau « v »
 (`Object.assign(VISU, …)`), son titre dans `VISU.TITRES` (registre en tête de visu.js), sa ou ses leçons dans la table
 `VISU.lesson` du paquet des classes concernées (« 11 », « 14 », « cos » ; « 12s » = à partir de la 1re : Collège, MP, France,
-jamais en 9e–11e), ses tests dans tests/visu.html.
+jamais en 9e–11e ; « 14 » = 3e–4e Collège, MP 3e–4e, France), ses tests dans tests/visu.html.
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (27 liens)
+## Déjà faites (35 liens)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -41,6 +41,14 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-moities | carré rempli par moitiés : 1/2 + 1/4 + … → 1 ; et par quarts → 1/3 (04.12, Collège) | suitegeom |
 | #v-quarts | quarts seuls : bleu = or = vert → 1/3 (les défis de serie demandent 1 + 1/2 + … = 2) (04.12, Collège) | serie |
 | #v-distance | \|a\|, \|a − b\| = \|b − a\| (graduations comptées), \|x − c\| = r : 2, 1, 0 solution (04.12, Collège) | absval, vabs |
+| #v-limite | zoom : trou de (x² − x − 2) ÷ (x − 2) en (2 ; 3), asymptote x = 1 de (2x − 1) ÷ (x − 1) (la courbe quitte la fenêtre), vers l'infini → 2 ; valeurs à 1, 0,1, 0,01… (04.12, Collège 3e–4e) | limites |
+| #v-limiteinf | la même, départ « Vers l'infini » (dézoom) (04.12, Collège 3e–4e) | limitinf |
+| #v-galton | planche de Galton, 8 rangées, 400 billes (série fixe) : case = nombre de D, C(8 ; k) chemins, B(8 ; 1/2) ; choix « Vers la cloche » (04.12, Collège 3e–4e) | binomiale |
+| #v-cloche | B(n ; 1/2), n de 1 à 40, à l'échelle d'un écart-type, et la cloche de même μ, σ ; sans les pourcentages 68-95-99,7 (04.12, Collège 3e–4e) | normale |
+| #v-riemann | y = x² ÷ 4 sur [0 ; 6] (aire 18) : 4, 8, 16 rectangles, bord gauche / droit, écart divisé par 2 (04.12, Collège 3e–4e) | integrale (choix « Rectangles », avec le débit) |
+| #v-foisi | 1 et z = 3 + i multipliés par i : quarts de tour, i² = −1, i⁴ = 1, même distance à O (04.12, Collège 3e–4e) | cplxalg, cplxtrig, cplxeq |
+| #v-matrice | carré unité → parallélogramme, quadrillage transformé, colonnes = images de e₁, e₂, aire × \|det\| : étire (det 3), glisse (1), miroir (−3), écrase (0) (04.12, Collège 3e–4e) | matrices, translin, appllin |
+| #v-bayes | carré unité découpé : malades p (2–50 %), test 80 % / 10 % faux positifs, aires = produits, on garde les +, P(M sachant +) (04.12, Collège 3e–4e) | condbayes, bayes |
 
 ## CO 11e (★★★, classe pilote)
 1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
@@ -62,12 +70,12 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 15. ~~**Valeur absolue = distance**~~ FAIT 04.12, Collège sur la droite graduée. [absval]
 
 ## Collège 3e–4e (★★)
-16. **Limite = zoom** : on zoome sur la courbe près d'un point (trou, asymptote). [limites]
-17. **Planche de Galton → loi binomiale → cloche** (loi normale en 4e). [binomiale, normale]
-18. **Rectangles de Riemann** : l'aire sous la courbe approchée par 4, 8, 16… rectangles. [integrale]
-19. **Multiplier par i = tourner d'un quart de tour** (nombres complexes). [cplx*]
-20. **Matrice = transformation du plan** : le carré unité devient un parallélogramme ; aire × det. [matrices, appllin]
-21. **Probabilité conditionnelle = carré unité découpé** (Bayes). [condbayes]
+16. ~~**Limite = zoom**~~ FAIT 04.12 : on zoome sur la courbe près d'un point (trou, asymptote) ; dézoom vers l'infini. [limites, limitinf]
+17. ~~**Planche de Galton → loi binomiale → cloche**~~ FAIT 04.12 (loi normale en 4e : départ sur la cloche). [binomiale, normale]
+18. ~~**Rectangles de Riemann**~~ FAIT 04.12 : l'aire sous y = x² ÷ 4 approchée par 4, 8, 16 rectangles. [integrale]
+19. ~~**Multiplier par i = tourner d'un quart de tour**~~ FAIT 04.12 (nombres complexes). [cplxalg, cplxtrig, cplxeq]
+20. ~~**Matrice = transformation du plan**~~ FAIT 04.12 : le carré unité devient un parallélogramme ; aire × |det|. [matrices, translin, appllin]
+21. ~~**Probabilité conditionnelle = carré unité découpé**~~ FAIT 04.12 (Bayes). [condbayes, bayes]
 
 ## CO 9e–10e (★★)
 22. **Fractions = parts** : barre ou tarte, fractions égales qui se superposent, somme avec dénominateur commun. [fracadd, fracsimp]
@@ -92,4 +100,4 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 1. ~~11e : factorisation, système, Archimède, probabilité = fréquence, arbre de probabilités, homothétie, notation scientifique, tableau → courbe~~ (toutes faites le 04.12).
 2. ~~Collège : parabole, cercle trigonométrique, vecteurs, réciproque, exp vs linéaire, suite géométrique, valeur absolue~~ (toutes faites le 04.12, Collège).
 3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
-4. Collège 3e–4e et France.
+4. ~~Collège 3e–4e~~ (toutes faites le 04.12) ; France.

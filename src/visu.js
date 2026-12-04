@@ -1614,7 +1614,7 @@ VISU._h = (() => {
 
 // ---------- Collège 3e–4e (★★) — 04.12 : visualisations n° 16 à 21 de tools/visualisations.md : limite (zoom), planche de
 // Galton → loi binomiale → cloche, rectangles de Riemann, multiplier par i, matrice = transformation du plan, Bayes. Leçons
-// dans la table « 14 » (3e–4e Collège, MP 3e–4e, France lycée). Règles de l'enseignant : étapes explicites, pas de valeur qui
+// dans la table « 14 » (chargée en 3e–4e Collège, MP 3e–4e et France). Règles de l'enseignant : étapes explicites, pas de valeur qui
 // se confond avec une constante, pas d'affichage numérique inutile, jamais la réponse d'un défi, 360 px, calculs vérifiés
 // sur le dessin (tests/visu.html).
 (() => {
