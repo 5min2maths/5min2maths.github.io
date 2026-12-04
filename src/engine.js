@@ -1412,6 +1412,9 @@ const Engine = {
     if (!state.today || state.today.date !== today) state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state)) /* revue p5, n° 5 */ ? state.tomorrow.f : this.chooseFormat(state) };
     /* revue p6, n° 15 : format tiré avant la fin du positionnement : pas de défi ce jour-là */
     if (state.today.f === "defi" && state.placedOn === today && !state.today.choisi) state.today.f = this.chooseFormat(state, ["defi"]); /* 01.12 (enseignant) : sauf si l'élève l'a choisi par « Changer » */
+    /* 04.12 (revue n° 7, suite du 01.12 n° 5) : Défi tiré d'office alors qu'aucune notion avec un problème n'a sa leçon déjà vue
+       (début, sans positionnement) : la séance du jour passe en Automatismes au lieu d'un défi sur une notion nouvelle. */
+    if (state.today.f === "defi" && !state.today.choisi && !((state.now && state.now.ids) || []).length && !this.eligible(state).some((id) => !this.lessonDue(state, id) && hasProb(id))) state.today.f = "auto";
     return state.today.f;
   },
   // Format de demain, choisi dès aujourd'hui et annoncé au bilan (21.11).
