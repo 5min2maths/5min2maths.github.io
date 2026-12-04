@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 04.12.2026 (agent /contenu, 4e française « prête pour le test ») ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 
 ## Agents (structure du 28.11)
 
@@ -54,6 +54,26 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   Chercheurs d'or : un nouveau par jour (+1 si récolte faite)**, écran « demain », reprise, collection ; thème clair /
   sombre dans Réglages ; « Une erreur corrigée : une pépite polie ! ». Stock à ce rythme : histoires ≈ 1,5 mois, trésors
   ≈ 2–3 mois → en écrire d'autres avant mars 2027 (ou faire revenir les anciens).
+
+## /contenu 04.12 — 4e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr4_04-12.md`)
+- **Référentiel** : attendus de fin de 4e **2019** (programme 2020, repères 2019 ; le programme 2026 n'entre en 4e qu'en 2027-2028).
+  Étalons `tools/niveau_fr4.md`.
+- **Morceau « fr4 »** de `fr_act.js`, clé **FR4** = collège français + fr6 + fr5 + fr4 (la 4e reprend les formes de 5e : niveau 1
+  de 4e = niveau 2 de 5e…) ; `PRETFR4` = les **57 notions** du catalogue de 4e, chacune ≥ 3 techniques et ≥ 4 formes par niveau ;
+  ≈ 70 formes nouvelles (relatifs décimaux, signe d'un produit, inverse, 10⁻ⁿ, nombres premiers et bouquets, racines à la
+  calculatrice, Pythagore arrondi, réciproques de Pythagore et de Thalès, angle d'une échelle, × k² et × k³, pyramide et patron
+  du cône, translation, repérage dans un pavé droit, médiane d'un tableau, osselet, cible, loi d'Ohm, graphiques de grandeurs…).
+- **Hors programme 2019 écarté** : double distributivité, identités, base ≠ 10 à exposant négatif, a√b, racine cubique, boule et
+  sections, étendue, quartiles, deux épreuves, f(x) / image / antécédent, prix de départ après évolution, « irréductible ».
+  **Catalogue** : `FR_HIDE[8]` retire cercthales, milieux, ratio de la 4e (3e inchangée). Libellés de 4e : `labelG[8]` (fr_couv.js).
+- **Jour J de 4e** : `JJ_REF_FR = [6, 7, 8]` ; 49 attendus saisissables, 49 avec une question (REF_FR : PF.04 sans ratio, EG.05 →
+  repere, EG.07 + pythrec, NC.16 + carres / racenc, PI.07 non saisissable).
+- **Tests** : separation (contrôle permanent de 4e), france, ref_fr, corrige_valeur#jeu=fr, questions#section=qcm, poids,
+  `tools/poids.py ordre`, test_nom : verts. Poids : 4e FR 1683 Ko (plafond fr8 1585 → 1686) ; Tle FR plafond 1990 → 1992.
+- Planche : `5min2maths-presentation/controle/fr4/index.html`.
+- **À DÉCIDER** : (1) cercthales, milieux, ratio hors de la 4e cette année ; (2) Pythagore arrondi au lieu de a√b ; (3) « graphique »
+  au lieu de fonction / image / antécédent en 4e ; (4) hausse / baisse en % gardée, prix de départ retiré.
+- **RESTE** : défis de niveau 4 de 4e (certains volcone : boule) ; leçons de 4e écrites à la suisse ; 3e française.
 
 ## /contenu 03.12 soir (suite) — restes de la 6e + 5e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr5_03-12.md`)
 - **Restes de la 6e (FAIT)** : automat sans hausse / baisse ni a² − b² ; symax, mediatrice, echelle6, proba6, motifs (sans

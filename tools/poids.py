@@ -57,7 +57,7 @@ def cle(p):
     if not p:
         return None
     if p["system"] == "FR":
-        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
+        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FR4" if p["grade"] == 8 else "FRc" if p["grade"] <= 9 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
     return str(p["grade"]) + ("mp" if p.get("track") == "mp" and p["grade"] >= 12 else "")
 
 
@@ -136,9 +136,9 @@ function empreinte(profil, pas) {
      diffère déjà des sources pour les autres classes (à revoir). */
     for (const n of ["NOTIONS", "LESSONS", "LESSONS_V2", "ACTIVE", "RICH", "VAR", "VARX", "PROBX", "HINTS", "PREREQ", "GEN", "PROB", "COMPS", "PROB_EXTRA", "HINTS_EXTRA", "LESSONS_EXTRA"]) {
       const v = G(n); if (v === undefined || v === null) continue;
-      /* NOTIONS : pour une classe suisse, sans les champs propres à la France (FR, againFR, labelFR : lus seulement pour
+      /* NOTIONS : pour une classe suisse, sans les champs propres à la France (FR, againFR, labelFR, labelG (04.12) : lus seulement pour
          un profil France, src/engine.js) ; les fichiers fr_* les posent aussi sur les notions suisses. */
-      if (Array.isArray(v)) out.regc[n] = H(J(v.filter((x) => x && S.has(x.id)).map((x) => profil.system === "FR" ? x : Object.fromEntries(Object.entries(x).filter(([k]) => !["FR", "againFR", "labelFR"].includes(k))))));
+      if (Array.isArray(v)) out.regc[n] = H(J(v.filter((x) => x && S.has(x.id)).map((x) => profil.system === "FR" ? x : Object.fromEntries(Object.entries(x).filter(([k]) => !["FR", "againFR", "labelFR", "labelG"].includes(k))))));
       /* 01.12 : VAR / VARX : seulement les variantes utilisables par la classe (même règle que le moteur, src/engine.js :
          une fonction marquée f.co ne sert qu'aux classes du CO listées) ; une variante réservée à la 10e posée dans le paquet
          « 10s » est inerte en 9e et en 11e, sa présence dans les sources n'y change rien. */

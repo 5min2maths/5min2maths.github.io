@@ -539,7 +539,7 @@ const Engine = {
        les notions niv: "R" (MA2, niveau renforcé) ne sont proposées qu'aux élèves de MA2. Sans choix : MA1. */
     const ma1 = profile.system === "CH" && profile.track !== "mp" && profile.grade >= 14 && profile.niv !== "R";
     /* 27.11 (agent primaire) : automatismes de fin de primaire (n.prim, src/primaire.js) jamais au catalogue : servis par PRIM.inject seulement */
-    return NOTIONS.filter((n) => { const pl = placeOf(n, profile); return pl && pl[0] <= profile.grade && !(ma1 && n.niv === "R") && !n.prim; }).map((n) => {
+    return NOTIONS.filter((n) => { const pl = placeOf(n, profile); return pl && pl[0] <= profile.grade && !(ma1 && n.niv === "R") && !n.prim && !(profile.system === "FR" && typeof FR_HIDE !== "undefined" && (FR_HIDE[profile.grade] || []).includes(n.id)); }).map((n) => {
       const [g] = placeOf(n, profile);
       // Matu : une notion est « de l'année » si son chapitre Sésamath est celui de l'année (Ma1 = 1re, Ma2 = 2e).
       /* 25.11 (audit France) : chapitres Sésamath du Collège de Genève pour les profils suisses seulement (une Tle française, grade 12,
@@ -555,7 +555,8 @@ const Engine = {
       /* 28.11 (nickel 10e, ch. 7) : exemple de la notion propre à la classe (TXT_CO : « Développer » sans double distributivité en 10e) */
       const tc = txtCO(profile, n.id), ex = tc && tc.ex ? tc.ex : n.ex;
       /* 26.11 : libellé du collège français (fr_couv.js) ; 29.11 : libellé propre à la classe (TXT_CO, « Prouver en algèbre » en 11e) */
-      const label = tc && tc.label ? tc.label : profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
+      /* 04.12 : labelG = libellé propre à une classe française ; FR_HIDE (filtre ci-dessus, morceau fr4 de fr_act.js) = notions retirées d'une classe française */
+      const label = tc && tc.label ? tc.label : profile.system === "FR" && n.labelG && n.labelG[profile.grade] ? n.labelG[profile.grade] : profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
       return { ...n, label, ex, theme: this.themeKey(profile, n.id), defaultStatus: g < profile.grade ? "vu" : "avenir", current: g === profile.grade || again, again };
     });
   },
