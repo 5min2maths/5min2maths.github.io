@@ -139,6 +139,12 @@ for(const [m,p] of [[2,-1],[1,0],[0,3],[-1,-1],[3,6],[-2,2],[0.5,1],[1.5,-3]]){S
 SY.set(2,-1);ok(box.querySelector(".vz-out").textContent.includes("(1) 2 + 2 · 3 = 8 ✓ ; (2) 3 = 2 · 2 − 1 ✓"),"système (2 ; 3) : vérification dans les deux équations absente");
 SY.mode("par");ok(!box.querySelector("svg .vz-sol")&&/Aucune solution/.test(box.querySelector(".vz-out").textContent),"système parallèles : aucune solution");
 for(const p of [-3,0,3,6]){SY.set(-0.5,p);ok(/Aucune solution/.test(box.querySelector(".vz-out").textContent),"système m = −0,5, p = "+p+" : aucune solution");}
+/* 04.12 après-midi (enseignant) : le bouton du cas suit les curseurs bougés à la main (événements input des deux curseurs) */
+{const prs=()=>[...box.querySelectorAll(".vz-mode button")].filter((b)=>b.getAttribute("aria-pressed")==="true").map((b)=>b.dataset.m).join(),rgM=box.querySelector(".vz-ctl input"),rgP=box.querySelector(".vz-p input"),main=(m,p)=>{rgP.value=p;rgP.dispatchEvent(new Event("input"));rgM.value=m;rgM.dispatchEvent(new Event("input"));};
+ SY.mode("une");main(-0.5,2);ok(prs()==="par","système : curseurs à la main → parallèles, bouton "+prs());
+ main(-0.5,4);ok(prs()==="conf","système : curseurs à la main → confondues, bouton "+prs());
+ main(1,0);ok(prs()==="une","système : curseurs à la main → une solution, bouton "+prs());
+ SY.mode("conf");main(1,4);ok(prs()==="une","système : de confondues, curseurs à la main → une solution, bouton "+prs());}
 SY.mode("conf");{const dr=[...box.querySelectorAll("svg .vz-dr")];ok(dr.length===2&&dr[0].dataset.pts===dr[1].dataset.pts&&/infinité/.test(box.querySelector(".vz-out").textContent),"système confondues : même droite, une infinité");}
 // 2 undecies (04.12). Archimède : volume d'eau lu sur le dessin (profondeur) = volume attendu ; versements sans perte ; ⅓ puis 1
 box.innerHTML="";const AR=VISU.archimede(box);

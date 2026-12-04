@@ -749,6 +749,9 @@ VISU._h = (() => {
       } else if (par) txt = `<div>Même pente −0,5, mais pas la même ordonnée à l'origine (4 et ${nb(p)}) : <b>les droites sont parallèles</b>, elles ne se coupent jamais.</div><div><b class="vz-v">Aucune solution</b></div>`;
       else txt = `<div>x + 2y = 8 s'écrit aussi y = −0,5x + 4 : <b>c'est la même droite</b>. Chacun de ses points est sur les deux droites.</div><div><b class="vz-v">Une infinité de solutions</b></div>`;
       svg.innerHTML = g; out.innerHTML = txt;
+      // 04.12 après-midi (enseignant) : le bouton du cas suit aussi les curseurs bougés à la main
+      const cas = par ? "par" : conf ? "conf" : "une";
+      box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === cas)));
       sys.innerHTML = `<div class="vz-eq"><b>(1) x + 2y = 8</b> et <b>(2) ${terme(m, p)}</b></div>`;
       if (+rg.value !== m) rg.value = m; if (+rp.value !== p) rp.value = p;
     };
@@ -861,3 +864,4 @@ VISU._h = (() => {
 
   Object.assign(VISU, { factor, systeme, archimede, frequence });
 })();
+
