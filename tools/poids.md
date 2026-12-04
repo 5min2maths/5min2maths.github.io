@@ -225,3 +225,31 @@ d'avant, TECH (grille du Jour J) compris. Fichiers d'écran que l'empreinte ne v
 Coût du découpage : plus de segments compressés séparément (11e 26 → 47) ; 2e–4e Collège +5 à +7 Ko.
 Reste au-dessus du 28.11 matin : la 11e (+49 Ko), dont le contenu propre a grandi depuis (chapitres « prêts pour le
 test », 11o ≈ 85 Ko de formes de 11e, nécessaires au premier écran).
+
+## Visualisations à la demande (04.12, /app ; rapport tools/archive/app_visu11b_04-12.md)
+
+La liste des visualisations animées (src/visu.js, tools/visualisations.md) va grandir : leur code ne doit plus peser sur le
+premier écran. `src/visu.js` est découpé en morceaux :
+- **registre** (code commun, paquet `""` dans `paquet()`) : `VISU.TITRES` (tous les liens #v-…), `VISU.COURT`, `VISU.mount`,
+  `VISU.load` ; un nouvel élève l'a aussi (lien #v-… sans profil) ;
+- **tables leçon → visualisation** `VISU.lesson` : morceaux « 11 », « 14 », « cos » (mêmes classes qu'avant) ;
+- **code des animations** (`VISU._h`, `VISU.<nom>`) : morceau `// @paquet v`, paquet **« v »** : jamais avant le premier
+  écran ; `window.loadPack("v")` (chargeur de build.py, liste `Z`, comme « x » mais sans chargement en arrière-plan) à la
+  première ouverture d'une visualisation : « 👁 Visualise » d'une leçon (`VISU.mount` : « Chargement de l'animation… », puis
+  l'animation ; hors ligne sans le paquet : message et « Réessayer ») ou lien `#v-…` (n'exige plus tout le code : code de la
+  classe + paquet v). `packsOk` ignore x et v (pas de rechargement). Service worker : précaché comme tous les segments.
+- Pages de test et dist/ : fichier entier, `VISU.mount` rend le contrôleur tout de suite (aucun changement pour les tests).
+
+| Premier chargement (Ko gzip) | Avant | Après |
+|---|---|---|
+| Nouvel élève | 701 | 702 |
+| 9e / 10e / 11e | 1'107 / 1'321 / 1'422 | 1'092 / 1'305 / 1'406 |
+| 1re / 2e / 3e / 4e Collège | 1'517 / 1'586 / 1'718 / 1'835 | 1'514 / 1'584 / 1'710 / 1'827 |
+| MP 2e | 1'452 | 1'449 |
+| France 6e / 5e / 4e / Tle | 1'623 / 1'656 / 1'585 / 1'991 | 1'615 / 1'648 / 1'578 / 1'983 |
+
+Paquet v : 69 Ko brut, 20 Ko gzip (14 visualisations) ; chaque nouvelle visualisation s'y ajoute sans toucher au premier écran.
+Contrôles : `tools/poids.py ordre` (39 ok, empreintes identiques), `tools/test_paquets.py` (+ leçon factor « Chargement… »
+puis animation, liens #v-debit / #v-archimede en 11e = code de la classe + v, #v-pyth depuis l'app ouverte et pour un nouvel
+élève), `tools/test_hors_ligne.py` (+ visualisation hors ligne depuis le cache), `tests/poids.html` (plafonds = mesure + 2,
+paquet v jamais au premier écran, registre commun), `tests/visu.html`.

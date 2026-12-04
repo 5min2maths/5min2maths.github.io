@@ -3670,7 +3670,7 @@ function showCode() {
   /* 27.11 (agent ordre) : liens vers une question ou une leçon, présentations, espace parent et mode auteur ont besoin de
      tout le code (toutes classes, dans l'ordre des sources) : si la page ne l'a pas (adresse changée dans l'app ouverte),
      ensurePacks la recharge avec tout le code (docs/ seulement ; dans dist/ et les pages de test, tout est déjà là). */
-  if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|v-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
+  if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
     window.ensurePacks(null).catch(() => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); toast("Pas de connexion : cette page n'est pas encore sur cet appareil."); });
     return true;
   }
@@ -3685,7 +3685,7 @@ function showCode() {
   if (mv && typeof VISU !== "undefined" && VISU.TITRES[mv[1]]) {
     const backV = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
     h(`${brand}<div class="eyebrow">👁 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
-    VISU[mv[1]](document.getElementById("vz")); document.getElementById("vzback").onclick = backV;
+    VISU.mount(document.getElementById("vz"), mv[1]); document.getElementById("vzback").onclick = backV; /* 04.12 : code chargé à la demande (paquet « v ») */
     return true;
   }
   const m = /^#q-(.+)$/.exec(location.hash);

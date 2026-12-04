@@ -1,19 +1,68 @@
 // Visualisations animées (pilote du 30.11, principe directeur de l'enseignant : « la force de l'application serait de
 // visualiser pour comprendre » ; « une compréhension en profondeur des concepts, pas juste des applications bêtes et
 // méchantes »). SVG maison, sans bibliothèque, lisible à 360 px, couleurs par variables (thèmes clair et sombre).
-//   VISU.debit(box) : un robinet dont le débit augmente (d(t) = 2 + 0,5t) remplit une cuve ; l'aire sous le débit
-//                     (trapèze) = volume ; le petit graphe trace V(t), la primitive, au fur et à mesure.
-//   VISU.revol(box) : le graphe de f tourne autour de l'axe des x (pseudo-3D par ellipses) : f constante → cylindre,
-//                     f(x) = x ÷ 2 → cône ; option « voir les disques » (V = π ∫ f(x)² dx, somme de disques).
-// Affichées en tête des leçons actives (VISU.lesson : integrale, primitives → debit ; volrev → revol, active.js) et par
-// lien direct …/#v-debit, …/#v-revol (showCode, app.js). prefers-reduced-motion : pas de bouton ▶, le curseur seul.
-// Jamais la réponse d'un défi : les valeurs (2 + 0,5t sur [0 ; 8], r = 2, h = 4) diffèrent de celles des leçons.
-// Chaque fonction rend un contrôleur (aussi dans box.__visu) : set(valeur), st, pour les tests (tests/manip.html, « visu »).
-// Paquets (build.py, marqueur « // @paquet ») : outils et identités / Pythagore dans « 11 » (01.12, CO), débit et rotation dans
-// « 14 » (3e–4e Collège). VISU._h : outils communs ; VISU.lesson : leçon active → visualisation ; VISU.TITRES : lien …/#v-<nom>.
-//   VISU.idrem(box) : (a + b)², (a − b)², (a + b)(a − b) en aires (a = 5, b = 2), pièce par pièce.
-//   VISU.pyth(box)  : quatre triangles rectangles glissent dans un carré de côté a + b : c² devient a² + b².
+// Affichées en tête des leçons actives (VISU.lesson[id], src/active.js) et par lien direct …/#v-<nom> (showCode, app.js).
+// prefers-reduced-motion : pas de bouton ▶, le curseur seul. Jamais la réponse d'un défi. Chaque fonction VISU.<nom>(box)
+// rend un contrôleur (aussi dans box.__visu) : set(valeur), st, pour les tests (tests/visu.html). Liste : tools/visualisations.md.
+// 04.12 (/app, chargement à la demande ; tools/poids.md § « Visualisations à la demande ») : le PREMIER ÉCRAN ne charge que
+// ce registre (code commun) : VISU.TITRES, VISU.COURT, VISU.mount, VISU.load, et les tables VISU.lesson (leçon → visualisation,
+// rangées dans le paquet des classes concernées, comme avant). Le code des animations (VISU._h et VISU.<nom>) est dans le
+// paquet « v » (marqueur « // @paquet v » plus bas), chargé par le chargeur de segments (window.loadPack("v"), build.py) à la
+// première ouverture d'une visualisation (« 👁 Visualise » d'une leçon, lien #v-…), depuis le cache hors ligne s'il y est
+// (service worker : tous les segments précachés). Pages de test et dist/ : fichier entier, tout est là tout de suite.
 const VISU = (() => {
+  const pret = (ks) => ks.every((k) => typeof VISU[k] === "function");
+  // Code des animations : déjà là, ou paquet « v » (une seule fois ; échec → nouvel essai possible).
+  const load = (ks) => (VISU._h && (!ks || pret(ks)) ? Promise.resolve()
+    : typeof window.loadPack === "function" ? window.loadPack("v") : Promise.reject(new Error("visualisations absentes")));
+  // 04.12 : une leçon peut avoir plusieurs visualisations (VISU.lesson[id] = tableau, ex. volcone : pyramide, Archimède) :
+  // un choix en tête (noms courts VISU.COURT), la première affichée ; box.__visu = celle qui est affichée.
+  const monte = (box, v) => {
+    if (!Array.isArray(v)) return VISU[v](box);
+    box.innerHTML = `<div class="seg vz-quel" role="group" aria-label="visualisation">${v.map((k, i) => `<button type="button" data-v="${k}" aria-pressed="${!i}">${VISU.COURT[k] || VISU.TITRES[k]}</button>`).join("")}</div><div class="stack vz-in"></div>`;
+    const inn = box.querySelector(".vz-in"), go = (k) => { box.querySelectorAll(".vz-quel button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === k))); box.__visu = VISU[k](inn); return box.__visu; };
+    box.querySelectorAll(".vz-quel button").forEach((b) => (b.onclick = () => go(b.dataset.v)));
+    box.__vizs = v; return go(v[0]);
+  };
+  // Code présent : rend le contrôleur tout de suite. Sinon : « Chargement… », puis la visualisation (box.__visuP : promesse
+  // du contrôleur) ; hors ligne sans le paquet : message et « Réessayer ».
+  const mount = (box, v) => {
+    const ks = Array.isArray(v) ? v : [v];
+    if (pret(ks)) return monte(box, v);
+    box.innerHTML = `<p class="small muted vz-charge" role="status">Chargement de l'animation…</p>`;
+    box.__visuP = load(ks).then(() => (box.isConnected && pret(ks) ? monte(box, v) : null), () => {
+      box.innerHTML = `<p class="small muted vz-charge" role="status">Pas de connexion : l'animation n'est pas encore sur cet appareil.</p><button type="button" class="btn-ghost small vz-reessai">Réessayer</button>`;
+      box.querySelector(".vz-reessai").onclick = () => mount(box, v);
+      return null;
+    });
+    return null;
+  };
+  return {
+    lesson: {}, mount, load,
+    TITRES: {  // liens …/#v-<nom> et titres (registre complet, toutes classes : un lien direct marche partout)
+      idrem: "Identités remarquables en aires", pyth: "Pythagore en déplaçant des triangles",
+      debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente",
+      agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre",
+      factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
+    },
+    COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)" },
+  };
+})();
+
+// @paquet 11 — leçons du CO et au-delà (01.12) : identités remarquables, Pythagore
+Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
+
+// @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
+Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
+
+// @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
+// système, Archimède, fréquence (04.12)
+Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
+  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: "frequence" });
+
+// @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
+// Outils communs : VISU._h.
+VISU._h = (() => {
   const nb = (v, d = 2) => String(+(+v).toFixed(d)).replace(".", ",").replace("-", "−");
   const T = (x, y, s, a = "middle", sz = 11, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
   const L = (x1, y1, x2, y2, cls = "f-line", w = 1.5, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
@@ -45,20 +94,11 @@ const VISU = (() => {
     rg.addEventListener("input", () => { stop(); set(+rg.value); });
     return { stop };
   };
-
-  // 04.12 : une leçon peut avoir plusieurs visualisations (VISU.lesson[id] = tableau, ex. volcone : pyramide, Archimède) :
-  // un choix en tête (noms courts VISU.COURT), la première affichée ; box.__visu = celle qui est affichée.
-  const mount = (box, v) => {
-    if (!Array.isArray(v)) return VISU[v](box);
-    box.innerHTML = `<div class="seg vz-quel" role="group" aria-label="visualisation">${v.map((k, i) => `<button type="button" data-v="${k}" aria-pressed="${!i}">${VISU.COURT[k] || VISU.TITRES[k]}</button>`).join("")}</div><div class="stack vz-in"></div>`;
-    const inn = box.querySelector(".vz-in"), go = (k) => { box.querySelectorAll(".vz-quel button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === k))); box.__visu = VISU[k](inn); return box.__visu; };
-    box.querySelectorAll(".vz-quel button").forEach((b) => (b.onclick = () => go(b.dataset.v)));
-    box.__vizs = v; return go(v[0]);
-  };
-  return { _h: { nb, T, L, P, calme, ctlHtml, anime }, lesson: {}, TITRES: {}, COURT: {}, mount };
+  return { nb, T, L, P, calme, ctlHtml, anime };
 })();
 
-// ---------- 3. Identités remarquables, 4. Pythagore (paquet « 11 » : CO 9e–11e et au-delà ; 01.12) ----------
+
+// ---------- 3. Identités remarquables, 4. Pythagore (leçons : paquet « 11 », CO 9e–11e et au-delà ; 01.12) ----------
 // Programme de l'enseignant (30.11 soir) : « visualisation identités remarquables (rectangles animés) puis Pythagore (carrés) ».
 // Toujours a = 5, b = 2 (identités) et des triangles 3-4-5 / 2-5 (Pythagore) : jamais les valeurs d'un défi.
 (() => {
@@ -163,11 +203,9 @@ const VISU = (() => {
   };
 
   Object.assign(VISU, { idrem, pyth });
-  Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
-  Object.assign(VISU.TITRES, { idrem: "Identités remarquables en aires", pyth: "Pythagore en déplaçant des triangles" });
 })();
 
-// @paquet 14 — débit, rotation et dérivée (3e–4e Collège ; dérivée : nbderive et tangente, 3e Collège, 03.12 soir)
+// ---------- 14 — débit, rotation et dérivée (3e–4e Collège ; dérivée : nbderive et tangente, 3e Collège, 03.12 soir)
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 1. Débit → intégrale ----------
@@ -333,11 +371,9 @@ const VISU = (() => {
   };
 
   Object.assign(VISU, { debit, revol, deriv });
-  Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
-  Object.assign(VISU.TITRES, { debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente" });
 })();
 
-// @paquet cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite, aire du disque, équation = balance
+// ---------- cos — 03.12 soir : visualisations du CO seulement (9e–11e) : agrandissement (Thalès), pyramide = ⅓ du cube, pente d'une droite, aire du disque, équation = balance
 (() => {
   const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
   // ---------- 5. Agrandissement : longueurs × k, aires × k², volumes × k³ ----------
@@ -590,11 +626,9 @@ const VISU = (() => {
     box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { agrand, pyrcube, pente, disque, balance });
-  Object.assign(VISU.lesson, { thales: "agrand", simil: "agrand", agrand: "agrand", volcone: "pyrcube", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance" });
-  Object.assign(VISU.TITRES, { agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "Équation : une balance en équilibre" });
 })();
 
-// @paquet cos — 04.12 : quatre visualisations de 11e (★★★, chapitres de janvier–février) : factorisation en rectangle,
+// ---------- cos — 04.12 : quatre visualisations de 11e (★★★, chapitres de janvier–février) : factorisation en rectangle,
 // système = deux droites, Archimède (cône, demi-boule, cylindre), fréquence → probabilité. Remarques de l'enseignant (03.12)
 // appliquées : étapes explicites, valeurs qui ne se confondent pas avec π, pas d'affichage numérique inutile.
 (() => {
@@ -826,7 +860,4 @@ const VISU = (() => {
   };
 
   Object.assign(VISU, { factor, systeme, archimede, frequence });
-  Object.assign(VISU.lesson, { factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: "frequence" });
-  Object.assign(VISU.TITRES, { factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé" });
-  Object.assign(VISU.COURT, { pyrcube: "Pyramide", archimede: "Boule (Archimède)" });
 })();

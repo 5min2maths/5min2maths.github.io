@@ -102,7 +102,8 @@ def paquet(f):
     if f in ("histoire.js", "curieux.js", "presente.js"): return "x"
     if f in DECOUPE_0212: return DECOUPE_0212[f]
     if f.startswith("fr_"): return "fr"
-    if f == "visu.js": return "11"  # 01.12 : outils et visualisations du CO (identités, Pythagore) ; débit et rotation : morceau « // @paquet 14 »
+    if f == "visu.js": return ""  # 04.12 (/app, visualisations à la demande) : registre (titres, VISU.mount) commun ; tables leçon → visualisation
+    # dans les morceaux « 11 », « 14 », « cos » ; code des animations : morceau « // @paquet v » (à la demande, comme « x »)
     if f in ("ch3c_ana.js", "act_col34.js", "act_col34b.js", "riche_col34.js"): return "14"  # 24.11 (25.11 : act_col34b.js, 2e série) : leçons actives et séries riches de 3e–4e Collège (paquet 14 : chargé en 3e et en 4e)
     if f == "ch3c_geo.js": return "14"  # 24.11 (agent c3geo) : géométrie vectorielle de l'espace, 3e Collège
     if f.startswith("ch4c"): return "15"  # 24.11 : 4e du Collège
@@ -217,7 +218,7 @@ def morceaux(f):
     for j, (a, k) in enumerate(bornes):
         b = bornes[j + 1][0] if j + 1 < len(bornes) else len(t)
         k = paquet(f) if k == "-" else k
-        assert k in ["", "x"] + NIV + SEULS, (f, k)  # 02.12 : « x » = à la demande (sujet blanc EVACOM, src/riche_11c.js)
+        assert k in ["", "x", "v"] + NIV + SEULS, (f, k)  # 02.12 : « x » = à la demande (sujet blanc EVACOM, src/riche_11c.js)
         n = f if j == 0 else "%s@%d" % (f, j)
         if n in RETIRE_0212: k = retire(k, RETIRE_0212[n])
         if t[a:b].strip(): out.append((n, k, t[a:b]))
@@ -225,7 +226,7 @@ def morceaux(f):
 PIECES = [m for f in JS if f != "app.js" for m in morceaux(f)]
 TEXTE = {n: x for n, _, x in PIECES}
 def groupe(k):  # k = étiquette de paquet (d'un fichier ou d'un morceau)
-    if k in ("", "x"): return k
+    if k in ("", "x", "v"): return k  # 04.12 : « v » = visualisations, à la demande
     return ",".join(c for c in TOUS if k in CLASSES[c])  # paquets requis par les mêmes classes : un seul groupe
     # (un paquet requis par toutes les classes reste hors du code commun : pas chargé pour l'écran d'entrée d'un nouvel élève)
 SEG = []  # [nom publié, groupe, fichiers (morceaux : « fichier@n »)]
@@ -234,9 +235,10 @@ for f, k, _ in PIECES:  # app.js = start.js
     if SEG and SEG[-1][1] == g: SEG[-1][2].append(f)
     else: SEG.append([None, g, [f]])
 for i, s in enumerate(SEG): s[0] = "s%02d.js" % i
-SEGS_DE = {c: [i for i, s in enumerate(SEG) if s[1] == "" or (s[1] not in ("", "x") and c in s[1].split(","))] for c in TOUS}
+SEGS_DE = {c: [i for i, s in enumerate(SEG) if s[1] == "" or (s[1] not in ("", "x", "v") and c in s[1].split(","))] for c in TOUS}
 COMMUN = [i for i, s in enumerate(SEG) if s[1] == ""]
 XS = [i for i, s in enumerate(SEG) if s[1] == "x"]
+ZS = [i for i, s in enumerate(SEG) if s[1] == "v"]  # 04.12 : code des visualisations (src/visu.js), chargé à la première ouverture
 TOUT = list(range(len(SEG)))
 for c in TOUS:  # chaque classe : exactement les sources de ses paquets, dans l'ordre de JS
     assert [f for i in SEGS_DE[c] for f in SEG[i][2]] == [n for n, k, _ in PIECES if k == "" or k in CLASSES[c]], c
@@ -247,10 +249,11 @@ assert 'const BUILD = "dev";' in app_js
 loader = """<script>
 (function () {
   // Chargement dans l'ordre des sources (27.11, agent ordre ; build.py, tools/poids.md). S = segments (ordre de JS),
-  // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève).
-  var V = "%(v)s", S = %(S)s, C = %(C)s, X = %(X)s, U = %(U)s, T = [], done = [], mode = "";
+  // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève),
+  // Z = paquet « v » (04.12 : code des visualisations, chargé à la première ouverture d'une visualisation, VISU.load).
+  var V = "%(v)s", S = %(S)s, C = %(C)s, X = %(X)s, U = %(U)s, Z = %(Z)s, T = [], done = [], mode = "";
   for (var i = 0; i < S.length; i++) T.push(i);
-  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U }; // pour les tests
+  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
     if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade === 7 && C.FR5 ? "FR5" : +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
@@ -258,7 +261,7 @@ loader = """<script>
     return C[k] ? k : null;
   }
   function segs(p) { var k = cle(p); return k ? C[k] : T; } // classe inconnue : tout (= sources complètes)
-  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0; }); }
+  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0 && Z.indexOf(i) < 0; }); } // paquets à la demande (x, v) : hors du code de la classe
   function url(i) { return S[i] + "?v=" + V; }
   // Code exécuté identique à celui des sources pour cette classe (tout, ou exactement ses segments, dans l'ordre).
   window.packsOk = function (p) { if (mode === "tout") return true; var a = sansX(done), b = sansX(segs(p)); return a.length === b.length && a.every(function (x, j) { return x === b[j]; }); };
@@ -283,18 +286,19 @@ loader = """<script>
       return new Promise(function () {});
     });
   };
-  // Paquet « x » à la demande, ajouté à la fin (indépendant du reste : rien ne le redéfinit, il ne redéfinit rien).
-  var px = null;
+  // Paquets « x » et « v » à la demande, ajoutés à la fin (indépendants du reste : rien ne les redéfinit, ils ne redéfinissent rien).
+  var pk = {};
   window.loadPack = function (k) {
-    if (k !== "x") return Promise.reject(new Error("paquet " + k));
-    if (!px) px = charge(X).then(function () { try { window.dispatchEvent(new Event("m2m-pack")); } catch (e) {} }, function (e) { px = null; throw e; });
-    return px;
+    var L = k === "x" ? X : k === "v" ? Z : null;
+    if (!L) return Promise.reject(new Error("paquet " + k));
+    if (!pk[k]) pk[k] = charge(L).then(function () { if (k === "x") try { window.dispatchEvent(new Event("m2m-pack")); } catch (e) {} }, function (e) { pk[k] = null; throw e; });
+    return pk[k];
   };
   var st = null, o = null;
   try { st = JSON.parse(localStorage.getItem("5m2m.v1")); } catch (e) {}
   try { o = JSON.parse(sessionStorage.getItem("m2m-ordre")); sessionStorage.removeItem("m2m-ordre"); } catch (e) {}
   var first;
-  if ((o && o.tout) || /^#(q-|l-|v-|auteur|decouvrir|parents?\\b|enseignants)/.test(location.hash)) first = T;
+  if ((o && o.tout) || /^#(q-|l-|auteur|decouvrir|parents?\\b|enseignants)/.test(location.hash)) first = T; // 04.12 : #v-… = code de la classe + paquet « v »
   else if (o && o.p && cle(o.p)) { window.__reprise = o.p; first = segs(o.p); }
   else first = st && st.profile ? segs(st.profile) : U;
   if (first === T) mode = "tout";
@@ -340,7 +344,7 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
     # provisoire : le placement est refait à chaque changement de taille (et à la première image) tant que l'écran est là.
     'd.dataset.t0=performance.now();var L=function(){if(!d.isConnected)return;var W=innerWidth,H=innerHeight;if(H<200||W<200)return;var t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
     'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"};L();requestAnimationFrame(L);addEventListener("resize",L)})()</script>\n')
-docs_body = splash_boot + '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "mj": MJ}
+docs_body = splash_boot + '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "mj": MJ}
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "index.html").write_text(
     '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
@@ -369,7 +373,7 @@ SW = SW.replace('"./start.js?v=__VERSION__",', '"./start.js?v=__VERSION__",\n  '
 # segments (fichiers, groupe), segments de chaque classe.
 import gzip
 POIDS = {"files": {f.name: [len(b), len(gzip.compress(b, 9))] for f in sorted((ROOT / "docs").glob("*.js")) + [ROOT / "docs" / "index.html"] for b in [f.read_bytes()]},
-         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "commun": COMMUN, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
+         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "v": ZS, "commun": COMMUN, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
 (ROOT / "tests" / "_poids_data.js").write_text("window.POIDS = " + _json.dumps(POIDS) + ";\n")
 for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "favicon.svg"):  # 27.11 : logo Pépite² (tools/logo/gen_logos.py)
     shutil.copy(SRC / "pwa" / f, ROOT / "docs" / f)

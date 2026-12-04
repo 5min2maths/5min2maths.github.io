@@ -9,6 +9,7 @@ Pilote un Chromium réel (protocole DevTools, outils de tools/mesure_chargement.
      positionnement démarre, les questions du niveau se construisent ;
   4. choix de classe d'un nouvel élève depuis l'écran de classe (bouton) : rechargement, positionnement ;
   5. liens #q-expo-2-3 (au démarrage et depuis l'app ouverte) et #decouvrir : tout le code, dans l'ordre ;
+  2 bis (04.12). visualisations : code (paquet « v ») chargé à l'ouverture d'une leçon ou d'un lien #v-… ;
   6. aucune erreur JavaScript.
 Usage : python3 tools/test_paquets.py   (sortie : « ok … » / « ÉCHEC … », code de retour 1 en cas d'échec)
 """
@@ -95,6 +96,31 @@ async def scenario(port, url):
         await ev("screenHome(), 1")
         await erreurs()
 
+        # 2 bis. 04.12 (/app) : visualisations à la demande (paquet « v », src/visu.js) : absentes du premier écran ; la leçon
+        # factor (11e) affiche « Chargement… » puis l'animation ; le code de la classe reste valable (pas de rechargement).
+        Z = D.get("Z") or []
+        sansxz = lambda L: [i for i in L if i not in D["X"] and i not in Z]
+        ok(Z and not any(i in a1 for i in Z) and val(await ev("typeof VISU === 'object' && !VISU._h && typeof VISU.factor === 'undefined' && VISU.lesson.factor === 'factor'")),
+           "élève de 11e : registre des visualisations au premier écran, pas leur code (%d segment(s) « v »)" % len(Z))
+        vz = val(await ev("new Promise((ok) => { screenLesson('factor', () => screenHome(), false, false); const ch = /Chargement/.test((document.getElementById('vz') || {}).textContent || ''); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok((ch ? 'c' : '-') + 'v'); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+        ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
+        ok(vz == "cv" and all(i in ap for i in Z) and sansxz(ap) == D["C"]["11"] and val(await ev("window.packsOk(state.profile)")),
+           "élève de 11e : leçon factor, « Chargement… » puis l'animation (paquet v à la demande), code de la classe inchangé (" + str(vz) + ")")
+        await ev("screenHome(), 1")
+        await erreurs()
+        for lien, k in (("#v-debit", "11"), ("#v-archimede", "11")):
+            await charge(url + lien, "window.__packsAtStart && document.querySelector('#vz svg') ? 1 : null")
+            at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+            t = val(await ev("document.querySelector('#app h2') ? document.querySelector('#app h2').textContent : ''"))
+            ok(at == D["C"][k] and t and val(await ev("!!document.getElementById('vz').__visu")),
+               "lien %s (élève de 11e) : code de la classe (%d segments, pas tout le code) + paquet v, l'animation s'affiche (%s)" % (lien, len(at or []), t))
+            await erreurs()
+        await ev("location.hash = '#v-pyth', 1")
+        r = await cdp.attendre("document.querySelector('#vz svg') && /Pythagore/.test(document.querySelector('#app h2').textContent) ? 1 : null")
+        ok(r, "lien #v-pyth depuis l'app ouverte : l'animation s'affiche sans rechargement")
+        await ev("history.replaceState(null, '', location.pathname), screenHome(), 1")
+        await erreurs()
+
         # 3. changement de classe : rechargement avec le code de la classe, positionnement, questions
         for prof, k, ids in ((("CH", 13, "college"), "13", ["expo", "eqrat", "polydiv"]), (("CH", 15, "college"), "15", ["primitives", "lnexp", "binomiale"]),
                              (("CH", 14, "mp"), "14mp", ["eqabs", "logdef", "volmp", "coordmp", "sinusmp"])):
@@ -137,6 +163,13 @@ async def scenario(port, url):
         await charge(url + "#decouvrir", "window.__packsAtStart && typeof screenDecouvrir === 'function' && document.querySelector('#app') && document.querySelector('#app').textContent.length > 20 ? 1 : null")
         at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
         ok(at == tout, "…/#decouvrir : tout le code dans l'ordre avant l'écran")
+        await erreurs()
+
+        # 5 bis (04.12). nouvel élève, lien #v-pyth : code commun + paquet v
+        await ev("localStorage.clear(), sessionStorage.clear(), 1")
+        await charge(url + "#v-pyth", "window.__packsAtStart && document.querySelector('#vz svg') ? 1 : null")
+        at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+        ok(at == D["U"], "nouvel élève, lien #v-pyth : code commun seul avant l'écran, puis l'animation (paquet v)")
         await erreurs()
 
         # 6. erreurs JavaScript

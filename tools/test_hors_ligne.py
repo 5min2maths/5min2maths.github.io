@@ -88,6 +88,9 @@ async def scenario(port, url):
         await ev("ensurePacks({ system: 'CH', grade: 13, track: 'college', minutes: 5 }, true), 1")
         hc = await cdp.attendre("!window.__ancien && window.__packsAtStart && state && state.profile && state.profile.grade === 13 && state.placement ? JSON.stringify(window.__packsAtStart) : null", 40)
         ok(bool(hc) and json.loads(hc) == val(await ev("window.__ordre.C['13']")), "hors ligne : changement de classe (2e Collège), code de la classe depuis le cache")
+        # 04.12 (/app) : hors ligne, visualisation (paquet « v » à la demande) ouverte depuis le cache
+        vz = val(await ev("(async () => { const a = typeof VISU.pyth; const d = document.createElement('div'); document.body.appendChild(d); VISU.mount(d, 'pyth'); await d.__visuP; const r = a + '|' + !!d.querySelector('svg'); d.remove(); return r; })()"))
+        ok(vz == "undefined|true", "hors ligne : visualisation chargée à la demande depuis le cache (" + str(vz) + ")")
         await cdp.call("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
 
         # Mentions légales : lien direct, Réglages, écran « Ce que l'app envoie »
