@@ -526,7 +526,7 @@ de niveau 3. 6. absval : niveaux de 1re : OUI.
   contre ×2 / jour, croisement jour 8), **moities** / **quarts** (#v-moities ; suitegeom — #v-quarts seul ; serie, dont les
   défis demandent 1 + 1/2 + … = 2), **distance** (#v-distance ; absval, vabs).
 - Leçons dans la nouvelle table `// @paquet 12s` de src/visu.js (1re et au-delà, jamais en 9e–11e) ; code dans le paquet v
-  (26 → 36 Ko gzip, hors premier écran) ; premier écran inchangé. Contrôles : visu (tous les modes à 360 px), poids.py ordre
+  (26 → 36 Ko gzip, hors premier écran) ; premier écran : 9e–11e inchangés, 1re et au-delà +1 Ko gzip au plus. Contrôles : visu (tous les modes à 360 px), poids.py ordre
   (39 ok), test_paquets (24 ok, + leçon vecteurs en 2e Collège), poids, test_nom.
 - Planche `5min2maths-presentation/controle/visu_college/index.html` (à montrer avant de publier). **À décider** : trigo
   (triangle rectangle) sans le cercle ; serie en quarts seulement ; degrés seulement ; « zéros » aussi pour les profils France.

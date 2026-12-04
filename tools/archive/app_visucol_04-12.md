@@ -39,9 +39,9 @@ suivante). Code des animations dans le paquet « v » (chargé à la demande) ; 
 - `tools/poids.py ordre` : 39 ok (toutes classes, premier écran et après x, tout le code, nouvel élève).
 - `tools/test_paquets.py` : 24 ok (+ élève de 2e Collège : leçon vecteurs, animation à la demande ; 11e : la table du
   Collège n'est pas chargée).
-- `tests/poids.html` vert. Premier écran **inchangé** (1re Collège 1'515, 2e 1'584, 11e 1'407 Ko gzip…) : seules les
-  tables leçon → visualisation (quelques lignes, paquet « 12s ») sont au premier écran ; paquet v (hors premier écran)
-  26 → 36 Ko gzip (27 liens).
+- `tests/poids.html` vert. Premier écran : 9e–11e et nouvel élève inchangés ; 1re 1'515, 2e 1'584 → 1'585, 3e 1'710 →
+  1'711, 4e 1'827 → 1'828, MP 2e 1'449 → 1'450, France +0 à +1 Ko gzip (seuls le registre des titres et les tables
+  leçon → visualisation du paquet « 12s » sont au premier écran) ; paquet v (hors premier écran) 26 → 36 Ko gzip (27 liens).
 - `tools/test_nom.py` ok à chaque commit.
 
 Captures : `tests/_shots/app/visucol/` ; planche `~/Projets/5min2maths-presentation/controle/visu_college/index.html`.
