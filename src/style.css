@@ -1230,7 +1230,7 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .fig text.muted { fill: var(--ink-soft); }
 .vz-br button { min-height: 44px; }
 .vz-charge { margin: 0; }
-/* 04.12 soir : visualisations du Collège (parabole : zéros verts ; cercle trigonométrique, vecteurs, réciproque…) */
+/* 04.12, Collège : visualisations du Collège (parabole : zéros verts ; cercle trigonométrique, vecteurs, réciproque…) */
 .fig .vz-zero { fill: var(--ok); stroke: var(--card); stroke-width: 1.5; }
 .fig .vz-vu { stroke: var(--blue); fill: var(--blue); }
 .fig .vz-vv { stroke: var(--gold-deep); fill: var(--gold-deep); }

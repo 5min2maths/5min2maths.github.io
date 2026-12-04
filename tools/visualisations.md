@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12 après-midi)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -6,11 +6,12 @@ calculs vérifiés sur le dessin (tests/visu.html), planche montrée avant publi
 04.12 : code des animations chargé à la demande (paquet « v », tools/poids.md § « Visualisations à la demande ») : une
 nouvelle visualisation ne pèse plus sur le premier écran. Ajouter une visualisation : sa fonction dans le morceau « v »
 (`Object.assign(VISU, …)`), son titre dans `VISU.TITRES` (registre en tête de visu.js), sa ou ses leçons dans la table
-`VISU.lesson` du paquet des classes concernées (« 11 », « 14 », « cos »), ses tests dans tests/visu.html.
+`VISU.lesson` du paquet des classes concernées (« 11 », « 14 », « cos » ; « 12s » = à partir de la 1re : Collège, MP, France,
+jamais en 9e–11e), ses tests dans tests/visu.html.
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (18)
+## Déjà faites (27 liens)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -31,6 +32,15 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-homothetie | droite (OM) graduée O = 0, M = 1 : M' à la graduation k (−2 à 3) ; triangle et image (04.12) | simil (choix « Homothétie ») |
 | #v-sci | de l'atome (10⁻¹⁰ m) à la Voie lactée (10²¹ m) : la virgule saute rang par rang, n = nombre de sauts (04.12) | sci |
 | #v-tableau | f(x) = 2x, −x + 2, x² : colonne → point → courbe ; x² : valeurs intermédiaires (04.12) | tabval (fctlec : pas encore de leçon active) |
+| #v-parabole | curseurs a, b, c ou a, h, k ; ouverture, sommet, Δ et zéros (2 / 1 / 0) ; ▶ fait glisser c (04.12, Collège) | f2, f2formes, eq2disc |
+| #v-cercletrig | M tourne, cos = abscisse et sin = ordonnée projetées, la courbe se déroule ; sans valeurs ni radians (04.12, Collège) | trigcercle, trigfn, trigassoc |
+| #v-vecteurs | parallélogramme, Chasles (AB + BC = AC), k · u de −2 à 2 (04.12, Collège) | vecteurs |
+| #v-reciproque | P sur f, P' = coordonnées échangées, trace = f⁻¹ ; 0,5x + 2, x² (x ≥ 0), eˣ (04.12, Collège) | recip, recipaff |
+| #v-expln | la même, départ sur eˣ ↔ ln x (04.12, Collège) | log, lnexp |
+| #v-expolin | +10 (ou +50) par jour contre ×2 par jour, bâtons, croisement jour 8 (ou 10) (04.12, Collège) | expo, croissance, modexp |
+| #v-moities | carré rempli par moitiés : 1/2 + 1/4 + … → 1 ; et par quarts → 1/3 (04.12, Collège) | suitegeom |
+| #v-quarts | quarts seuls : bleu = or = vert → 1/3 (les défis de serie demandent 1 + 1/2 + … = 2) (04.12, Collège) | serie |
+| #v-distance | \|a\|, \|a − b\| = \|b − a\| (graduations comptées), \|x − c\| = r : 2, 1, 0 solution (04.12, Collège) | absval, vabs |
 
 ## CO 11e (★★★, classe pilote)
 1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
@@ -43,13 +53,13 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 8. ~~**Fonction : tableau → points → courbe**~~ FAIT 04.12 : on remplit un tableau de valeurs, les points se placent, la courbe apparaît (linéaire, affine, x²). [tabval, fctlec]
 
 ## Collège 1re–2e (★★★)
-9. **Parabole et ses paramètres** : curseurs a, b, c (et forme canonique a, h, k) ; sommet, ouverture, zéros qui apparaissent / disparaissent (Δ). [f2, f2formes, eq2disc]
-10. **Cercle trigonométrique** : un point tourne ; cos = abscisse, sin = ordonnée ; la courbe sinus se déroule à côté. [trigo, trigfn]
-11. **Vecteurs** : addition par la règle du parallélogramme / Chasles, multiplication par un réel. [vect]
-12. **Réciproque = symétrie par rapport à y = x** (et exp / ln). [fct, log]
-13. **Croissance exponentielle vs linéaire** : doubler chaque jour contre +10 par jour ; le croisement. [expo, croissance]
-14. **Suite géométrique : 1/2 + 1/4 + 1/8 + …** : un carré rempli par moitiés successives → somme 1. [suitegeom, serie]
-15. **Valeur absolue = distance** sur la droite graduée. [absval]
+9. ~~**Parabole et ses paramètres**~~ FAIT 04.12, Collège : curseurs a, b, c (et forme canonique a, h, k) ; sommet, ouverture, zéros qui apparaissent / disparaissent (Δ). [f2, f2formes, eq2disc]
+10. ~~**Cercle trigonométrique**~~ FAIT 04.12, Collège : un point tourne ; cos = abscisse, sin = ordonnée ; la courbe sinus se déroule à côté. [trigo, trigfn]
+11. ~~**Vecteurs**~~ FAIT 04.12, Collège : addition par la règle du parallélogramme / Chasles, multiplication par un réel. [vect]
+12. ~~**Réciproque = symétrie par rapport à y = x**~~ FAIT 04.12, Collège (et exp / ln). [fct, log]
+13. ~~**Croissance exponentielle vs linéaire**~~ FAIT 04.12, Collège : doubler chaque jour contre +10 par jour ; le croisement. [expo, croissance]
+14. ~~**Suite géométrique : 1/2 + 1/4 + 1/8 + …**~~ FAIT 04.12, Collège : un carré rempli par moitiés successives → somme 1. [suitegeom, serie]
+15. ~~**Valeur absolue = distance**~~ FAIT 04.12, Collège sur la droite graduée. [absval]
 
 ## Collège 3e–4e (★★)
 16. **Limite = zoom** : on zoome sur la courbe près d'un point (trou, asymptote). [limites]
@@ -80,6 +90,6 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 
 ## Ordre proposé
 1. ~~11e : factorisation, système, Archimède, probabilité = fréquence, arbre de probabilités, homothétie, notation scientifique, tableau → courbe~~ (toutes faites le 04.12).
-2. Collège : parabole, cercle trigonométrique, vecteurs, exp vs linéaire.
+2. ~~Collège : parabole, cercle trigonométrique, vecteurs, réciproque, exp vs linéaire, suite géométrique, valeur absolue~~ (toutes faites le 04.12, Collège).
 3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
 4. Collège 3e–4e et France.

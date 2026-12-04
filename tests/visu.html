@@ -230,7 +230,7 @@ for(const [m,f] of [["lin",(x)=>2*x],["aff",(x)=>-x+2],["car",(x)=>x*x]]){TB.mod
   if(cb)cb.getAttribute("points").trim().split(/\s+/).forEach((q)=>{const [a,b]=q.split(",").map(Number),x=(a-158)/38,y=(196-b)/10;ok(Math.abs(y-f(x))<0.06,"tableau "+m+" : courbe hors de f en x = "+x.toFixed(2));});
   const it=[...box.querySelectorAll("svg .vz-inter")];ok(m==="car"?it.length===6&&it.every((c)=>{const [x,y]=inv(c);return Math.abs(y-x*x)<0.01;}):!it.length,"tableau "+m+" : points intermédiaires");
   ok((m==="lin"?/linéaire/:m==="aff"?/affine/:/parabole/).test(box.querySelector(".vz-out").textContent),"tableau "+m+" : conclusion");}
-// 2 septdecies (04.12 soir). Parabole : courbe = f lue sur le dessin, sommet (−b/2a ; f(−b/2a)), zéros = 2 / 1 / 0 selon Δ, Δ affiché,
+// 2 septdecies (04.12, Collège). Parabole : courbe = f lue sur le dessin, sommet (−b/2a ; f(−b/2a)), zéros = 2 / 1 / 0 selon Δ, Δ affiché,
 // forme canonique (même parabole, développée), a = 0, départ hors des défis, ▶ fait glisser c
 box.innerHTML="";const PA=VISU.parabole(box);
 {const inv=(q)=>{const [a,b]=q.split(",").map(Number);return [(a-10)/15-10,8-(b-6)/15];};
@@ -258,7 +258,7 @@ box.innerHTML="";const PA=VISU.parabole(box);
    const S=box.querySelector("svg .vz-sommet");ok(S&&+S.dataset.x===h&&Math.abs(+S.dataset.y-k)<1e-9,"parabole canonique : sommet lu (h ; k)");}
  PA.set(0.5,1.5,-2);ok(/x₁ = −0,5 et x₂ = 3,5/.test(box.querySelector(".vz-out").textContent)&&/− 0,875/.test(box.querySelector(".vz-out").textContent),"parabole canonique (0,5 ; 1,5 ; −2) : zéros exacts −0,5 et 3,5, c = −0,875");
  PA.set(1,-1,-4);PA.mode("abc");ok(PA.coef().join()==="1,2,-3","parabole : retour en a, b, c : même parabole");}
-// 2 octodecies (04.12 soir). Cercle trigonométrique : M = (cos θ ; sin θ) sur le dessin, projections, report sur le graphe,
+// 2 octodecies (04.12, Collège). Cercle trigonométrique : M = (cos θ ; sin θ) sur le dessin, projections, report sur le graphe,
 // courbe déroulée = sin (ou cos) de 0 à θ, signes, aucune valeur numérique de cos ou sin (défis : cos 120°…), un tour = 360°
 box.innerHTML="";const CT=VISU.cercletrig(box);
 for(const m of ["sin","cos"]){CT.mode(m);const f=m==="sin"?Math.sin:Math.cos;
@@ -277,7 +277,7 @@ for(const m of ["sin","cos"]){CT.mode(m);const f=m==="sin"?Math.sin:Math.cos;
   const sg=(x)=>Math.abs(x)<1e-9?"= 0":x>0?"> 0":"< 0";ok(box.querySelector(".vz-sc").textContent===sg(c)&&box.querySelector(".vz-ss").textContent===sg(s),"trigo "+t+" : signes");
   ok(/① .*② .*③ .*④ /.test(o),"trigo "+t+" : étapes");}}
 CT.mode("sin");CT.set(120);ok(/2e quadrant/.test(box.querySelector(".vz-out").textContent),"trigo 120° : 2e quadrant");CT.set(360);ok(/Période 360°/.test(box.querySelector(".vz-out").textContent),"trigo 360° : période");
-// 2 novodecies (04.12 soir). Vecteurs : flèches lues sur le dessin (origine, extrémité) ; une copie déplacée garde ses
+// 2 novodecies (04.12, Collège). Vecteurs : flèches lues sur le dessin (origine, extrémité) ; une copie déplacée garde ses
 // composantes ; parallélogramme et bout à bout : extrémité = A + u + v ; k · u (k de −2 à 2) ; dans le quadrillage
 box.innerHTML="";const VE=VISU.vecteurs(box);
 {const fls=()=>{const o={};box.querySelectorAll("svg [data-id]").forEach((e)=>{o[e.dataset.id]={a:e.dataset.a.split(",").map(Number),b:e.dataset.b.split(",").map(Number)};});return o;};
@@ -300,7 +300,7 @@ box.innerHTML="";const VE=VISU.vecteurs(box);
    [F.ku.a,F.ku.b].forEach((q)=>ok(q[0]>=-1&&q[0]<=11&&q[1]>=-1&&q[1]<=7,"vecteurs k = "+k+" : hors du quadrillage"));}
   else ok(!F.ku&&/vecteur nul/.test(box.querySelector(".vz-out").textContent),"vecteurs k = 0 : vecteur nul");}
  VE.mode("para");ok(VE.st.p===0&&box.querySelector(".vz-ctl input").max==="300","vecteurs : retour aux étapes");}
-// 2 vicies (04.12 soir). Réciproque : P = (a ; f(a)) et P' = (f(a) ; a) lus sur le dessin, milieu de [PP'] sur y = x, PP' ⟂ y = x,
+// 2 vicies (04.12, Collège). Réciproque : P = (a ; f(a)) et P' = (f(a) ; a) lus sur le dessin, milieu de [PP'] sur y = x, PP' ⟂ y = x,
 // courbe de f = f, trace de P' = f⁻¹ (affine, √x, ln), formules et textes ; expln part sur eˣ
 box.innerHTML="";const RE=VISU.reciproque(box);
 {const inv=(x,y)=>[(x-18)/28-3,7-(y-8)/28],gp=(sel)=>{const e=box.querySelector("svg "+sel);return inv(+e.getAttribute("cx"),+e.getAttribute("cy"));};
@@ -320,7 +320,7 @@ box.innerHTML="";const RE=VISU.reciproque(box);
   ok(box.querySelector(".vz-out").textContent.includes(F.inv),"réciproque "+m+" : formule de f⁻¹ à la fin");}
  for(const f of [(x)=>2*x+1,(x)=>3*x-4,(x)=>2*x+3,(x)=>3*x-6,(x)=>5*x+2])ok(Math.abs(RE.FR.aff.f(1)-f(1))+Math.abs(RE.FR.aff.f(2)-f(2))>1e-9,"réciproque : fonction d'un défi");
  box.innerHTML="";const EL=VISU.expln(box);ok(EL.kind==="expln"&&EL.st.m==="exp"&&box.querySelector('.vz-mode button[data-m="exp"]').getAttribute("aria-pressed")==="true","expln : départ sur eˣ");}
-// 2 unvicies (04.12 soir). Exponentielle contre linéaire : bâtons = valeurs (hauteur lue), A = 100 + d·n, B = 2ⁿ, jour du
+// 2 unvicies (04.12, Collège). Exponentielle contre linéaire : bâtons = valeurs (hauteur lue), A = 100 + d·n, B = 2ⁿ, jour du
 // croisement (+10 : jour 8, 256 > 180 ; +50 : jour 10, 1'024 > 600), textes
 box.innerHTML="";const EX=VISU.expolin(box);
 for(const [m,d,c] of [["10",10,8],["50",50,10]]){EX.mode(m);ok(EX.croise()===c,"expolin +"+d+" : croisement au jour "+EX.croise()+" au lieu de "+c);
@@ -332,7 +332,7 @@ for(const [m,d,c] of [["10",10,8],["50",50,10]]){EX.mode(m);ok(EX.croise()===c,"
   ok((n>=c)===/B dépasse A/.test(o.textContent),"expolin +"+d+" jour "+n+" : annonce du croisement");
   if(n>=c)ok(o.textContent.includes("jour "+c+" : B dépasse A ("+String(2**c).replace(/\B(?=(\d{3})+(?!\d))/g,"'")+" > "+(100+d*c)+")"),"expolin +"+d+" : texte du croisement");
   ok(2**(n)<=1100||n>10,"expolin : hors de l'échelle");}}
-// 2 duovicies (04.12 soir). Suite géométrique : morceaux lus sur le dessin (aires), disjoints, dans le carré ; somme bleue = Sₙ ;
+// 2 duovicies (04.12, Collège). Suite géométrique : morceaux lus sur le dessin (aires), disjoints, dans le carré ; somme bleue = Sₙ ;
 // reste = 1 − (tout le colorié) = dernier morceau (moitiés) ; quarts : bleu = or = vert ; textes ; « quarts » seul pour serie
 box.innerHTML="";const GM=VISU.moities(box);
 {const lire=()=>[...box.querySelectorAll("svg .vz-morceau")].map((e)=>({c:e.dataset.c,r:e.dataset.r.split(",").map(Number)})),ar=(r)=>(r[2]-r[0])*(r[3]-r[1]);
@@ -352,7 +352,7 @@ box.innerHTML="";const GM=VISU.moities(box);
   ok(new RegExp(m==="quarts"?"= 1/3":"= 1$").test(box.querySelector(".vz-v").textContent.trim()),m+" : conclusion");}
  box.innerHTML="";const GQ=VISU.quarts(box);ok(GQ.kind==="quarts"&&GQ.st.m==="quarts"&&!box.querySelector(".vz-mode"),"quarts : seul, sans choix des moitiés");
  GQ.set(GQ.N);ok(!/1\/2 \+ 1\/4|= 1$|= 2\b/.test(box.querySelector(".vz-out").textContent),"quarts (leçon serie) : ne doit pas donner 1/2 + 1/4 + … = 1 (défi 1 + 1/2 + … = 2)");}
-// 2 tervicies (04.12 soir). Valeur absolue : points lus sur la droite (abscisse = valeur), nombre de sauts = distance,
+// 2 tervicies (04.12, Collège). Valeur absolue : points lus sur la droite (abscisse = valeur), nombre de sauts = distance,
 // |a − b| = |b − a|, |x − c| = r : 2 / 1 / 0 solution(s) en c ± r, textes ; départs hors des défis
 box.innerHTML="";const DI=VISU.distance(box);
 {const px=(id)=>{const e=box.querySelector('svg .vz-pt[data-id="'+id+'"]');return e?(+e.getAttribute("cx")-DI.X(0))/18.5:null;};
@@ -376,8 +376,11 @@ screenLesson("volcone",()=>{});{const vz=document.getElementById("vz"),b=vz.quer
 /* 04.12 après-midi : proba (fréquence, arbre) et simil (agrandir, homothétie) ont deux visualisations */
 for(const [id,k] of [["proba","arbre"],["simil","homothetie"]]){screenLesson(id,()=>{});const vz=document.getElementById("vz"),b=vz.querySelector('.vz-quel button[data-v="'+k+'"]');ok(b,id+" : choix "+k+" absent");if(b){b.click();ok(vz.__visu.kind===k&&b.getAttribute("aria-pressed")==="true",id+" : "+k+" non affiché");dans360(id+" "+k);for(const m of (k==="homothetie"?["fig"]:["sans"])){vz.__visu.mode(m);vz.__visu.set(k==="homothetie"?-2:400);dans360(id+" "+k+" "+m);}}}
 for(const m of ["aff","car"]){screenLesson("tabval",()=>{});const v=document.getElementById("vz").__visu;v.mode(m);v.set(800);dans360("tabval "+m);}
+/* 04.12, Collège : visualisations du Collège, tous les modes à 360 px (valeurs extrêmes) */
+for(const [id,ms,v] of [["f2",["abc","can"],[-2,-6,6]],["trigfn",["sin","cos"],[250]],["vecteurs",["para","chasles","k"],[300]],["recip",["aff","car","exp"],[100]],["expo",["10","50"],[10]],["suitegeom",["moities","quarts"],[8]],["serie",[null],[5]],["absval",["zero","deux","eq"],[-7,7]]]){
+  screenLesson(id,()=>{});const c=document.getElementById("vz").__visu;for(const m of ms){if(m)c.mode(m);c.set(...(id==="vecteurs"&&m==="k"?[-2]:id==="absval"&&m==="eq"?[6,2]:v));dans360(id+" "+(m||""));}}
 for(const i of [0,9]){screenLesson("sci",()=>{});document.getElementById("vz").__visu.objet(i);dans360("sci objet "+i);}
-screenLesson("etudefct",()=>{});ok(!document.getElementById("vz"),"etudefct : pas de visualisation attendue"); /* 04.12 soir : lnexp a désormais la visualisation exp / ln */
+screenLesson("etudefct",()=>{});ok(!document.getElementById("vz"),"etudefct : pas de visualisation attendue"); /* 04.12, Collège : lnexp a désormais la visualisation exp / ln */
 for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig","vecteurs","reciproque","expln","expolin","moities","quarts","distance"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
 // 4. Animation : ▶ fait avancer le temps
 history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
@@ -391,7 +394,7 @@ Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;mar
   const k=Lot.param("id")||"debit",pm=Lot.param("m"),pd=Lot.param("d"),pv=Lot.param("v"),ps=Lot.param("seul"),pp=Lot.param("p"),pa=Lot.param("args");history.replaceState(null,"","#v-"+k);showCode();const c=document.getElementById("vz").__visu;
   if(pm)c.mode(pm);if(pd){const x=document.querySelector(".vz-disks");x.checked=true;x.dispatchEvent(new Event("change"));}
   if(pv!==null)(pp!==null?c.set(+pv,+pp):c.set(+pv));if(ps)c.seul(true);
-  if(pa)c.set(...pa.split(",").map(Number)); /* 04.12 soir : args=1,2,-3 (parabole : a, b, c) */
+  if(pa)c.set(...pa.split(",").map(Number)); /* 04.12, Collège : args=1,2,-3 (parabole : a, b, c) */
 });
 Lot.lance();
 </script>
