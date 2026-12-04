@@ -17,7 +17,7 @@ Référentiel et vocabulaire français seulement (REF_FR clé « 4e-2019 », dom
   maximum » (le mot est de 3e). Formes où la réponse se lit dans l'énoncé (tableau d'effectifs, longueur conservée) : `shownOk`.
 - **Catalogue** : `FR_HIDE[8]` (morceau fr4, lu par `Engine.catalog`) retire de la 4e **cercthales, milieux, ratio**
   (droite des milieux et ratios : programme 2026 de 4e ; cercle de Thalès / tangente : hors programme). 3e inchangée.
-- **Libellés de 4e** (`n.labelG[8]`, posé dans `fr_couv.js`, lu par `Engine.catalog`) : quartiles « Médiane », symetries
+- **Libellés de 4e** (`n.labelG[8]`, posé dans `fr_couv.js`, lu par `Engine.catalog` et `nLabel` de `app.js`) : quartiles « Médiane », symetries
   « Translation, symétries », lectgraph « Lire et interpréter un graphique », repere « Repérage dans le plan et dans un pavé
   droit », volcone « Volumes de la pyramide et du cône ».
 - **Jour J** : `JJ_REF_FR = [6, 7, 8]` ; une ligne par attendu de 4e. REF_FR (`tools/france_couverture.py`, `tools/ref_fr.py`) :
@@ -48,7 +48,7 @@ quadri, progcalc, structexpr, automat, empil, tabform5, hauteurs5, statfreq, dia
   `tests/_txt4.html`, `tests/_dbg4.html`, `tests/_cap_fr4.html`, `tests/_fr4codes.html`.
 
 ## Planche 360 px
-`~/Projets/5min2maths-presentation/controle/fr4/index.html` : une capture par notion × niveau (forme de 4e de préférence).
+`~/Projets/5min2maths-presentation/controle/fr4/index.html` : 171 captures, une par notion × niveau.
 
 ## À décider (enseignant)
 1. cercthales, milieux, ratio retirés du catalogue de 4e cette année (à remettre en 2027 avec le programme 2026) : d'accord ?
@@ -58,5 +58,6 @@ quadri, progcalc, structexpr, automat, empil, tabform5, hauteurs5, statfreq, dia
 
 ## Reste à faire
 - Défis de niveau 4 de 4e non revus (existants ; certains volcone parlent de boule).
+- Figures à ajouter : pavé droit repéré (repere, formes pave3d), triangles des formes Pythagore arrondies, réciproque de Thalès.
 - Leçons des notions de 4e écrites à la suisse (cathète, « · », f(x) dans lectgraph) à relire pour la 4e.
 - 3e française (attendus 2019) au standard, même méthode ; à la rentrée 2027, basculer la 4e sur le programme 2026.

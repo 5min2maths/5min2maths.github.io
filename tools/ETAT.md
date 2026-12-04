@@ -70,10 +70,11 @@ Détail des lots du jour : `archive/etat_29-11_detail.md` et rapports `archive/*
   repere, EG.07 + pythrec, NC.16 + carres / racenc, PI.07 non saisissable).
 - **Tests** : separation (contrôle permanent de 4e), france, ref_fr, corrige_valeur#jeu=fr, questions#section=qcm, poids,
   `tools/poids.py ordre`, test_nom : verts. Poids : 4e FR 1683 Ko (plafond fr8 1585 → 1686) ; Tle FR plafond 1990 → 1992.
-- Planche : `5min2maths-presentation/controle/fr4/index.html`.
+- Planche : `5min2maths-presentation/controle/fr4/index.html` (171 captures, une par notion × niveau).
 - **À DÉCIDER** : (1) cercthales, milieux, ratio hors de la 4e cette année ; (2) Pythagore arrondi au lieu de a√b ; (3) « graphique »
   au lieu de fonction / image / antécédent en 4e ; (4) hausse / baisse en % gardée, prix de départ retiré.
-- **RESTE** : défis de niveau 4 de 4e (certains volcone : boule) ; leçons de 4e écrites à la suisse ; 3e française.
+- **RESTE** : défis de niveau 4 de 4e (certains volcone : boule) ; figures (pavé repéré, Pythagore arrondi, réciproque de Thalès) ;
+  leçons de 4e écrites à la suisse (cathète, f(x)) ; 3e française.
 
 ## /contenu 03.12 soir (suite) — restes de la 6e + 5e française « prête pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_fr5_03-12.md`)
 - **Restes de la 6e (FAIT)** : automat sans hausse / baisse ni a² − b² ; symax, mediatrice, echelle6, proba6, motifs (sans
