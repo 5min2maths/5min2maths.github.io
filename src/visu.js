@@ -52,8 +52,9 @@ const VISU = (() => {
       distance: "Valeur absolue : une distance sur la droite graduée",
       limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
       galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
+      riemann: "Aire sous la courbe : des rectangles de plus en plus fins",
     },
-    COURT: { pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
+    COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
 })();
 
@@ -61,9 +62,9 @@ const VISU = (() => {
 Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
-Object.assign(VISU.lesson, { integrale: "debit", primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
-// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche)
-Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche" });
+Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
+// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles)
+Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"] });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1779,5 +1780,47 @@ VISU._h = (() => {
   };
   const cloche = (box) => galton(box, "cloche");
 
-  Object.assign(VISU, { limite, limiteinf, galton, cloche });
+  // ---------- 18. Rectangles de Riemann : l'aire sous la courbe approchée par 4, 8 puis 16 rectangles ----------
+  // f(x) = x² ÷ 4 sur [0 ; 6] (aire exacte 6³ ÷ 12 = 18) : ni le débit de #v-debit, ni les fonctions des défis d'integrale
+  // (2x, x − 2 ; réponse 8) et d'aireint (x², mx, x² − 2x). Rectangles à gauche (sous la courbe) ou à droite (au-dessus).
+  const RF = (x) => (x * x) / 4, RA = 0, RB = 6, REX = 18, RN = [4, 8, 16];
+  const riemann = (box) => {
+    const st = { m: "g", i: calme() ? 2 : 0 }, X = (x) => 34 + x * 45, Y = (y) => 196 - y * 19;
+    box.innerHTML = `<p class="vz-sens">Une aire sous une courbe, on peut la remplir de rectangles : plus ils sont fins, plus c'est précis.</p>
+      ${modes("hauteur des rectangles", [["g", "Bord gauche"], ["d", "Bord droit"]], "g")}
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="rectangles sous la courbe y = x² ÷ 4"></svg>
+      ${ctlHtml({ lab: "Rectangles", min: 0, max: 2, step: 1, val: st.i })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const somme = (n, m) => { const dx = (RB - RA) / n; let t = 0; for (let j = 0; j < n; j++) t += RF(RA + (j + (m === "d" ? 1 : 0)) * dx); return t * dx; };
+    const ctl = { st, kind: "riemann", X, Y, f: RF, somme, EX: REX, N: RN };
+    const draw = () => {
+      const n = RN[st.i], dx = (RB - RA) / n, d = st.m === "d";
+      let g = "";
+      for (let x = 0; x <= 6; x++) g += L(X(x), Y(0), X(x), Y(0) + 4, "f-line", 1) + T(X(x), Y(0) + 15, String(x), "middle", 9, "f-txt muted f-tick");
+      for (const y of [3, 6, 9]) g += L(X(0) - 4, Y(y), X(6) + 4, Y(y), "f-grid", 0.6) + T(X(0) - 7, Y(y) + 3, String(y), "end", 9, "f-txt muted f-tick");
+      for (let j = 0; j < n; j++) { const a = RA + j * dx, h = RF(d ? a + dx : a);
+        if (h > 0) g += `<rect x="${X(a).toFixed(2)}" y="${Y(h).toFixed(2)}" width="${(dx * 45).toFixed(2)}" height="${(h * 19).toFixed(2)}" class="${d ? "vz-ab" : "vz-a"} vz-rect" data-r="${a},${a + dx},${h}"/>`; }
+      g += L(X(0), Y(0), X(6) + 8, Y(0), "f-line", 1.4) + L(X(0), Y(0), X(0), Y(9.6), "f-line", 1.4);
+      const cb = []; for (let k = 0; k <= 120; k++) { const x = (6.2 * k) / 120; cb.push([X(x), Y(RF(x))]); }
+      g += `<polyline points="${P(cb)}" class="f-blue vz-rc" fill="none" stroke-width="2.6"/>` + T(X(1), Y(7.5), "y = x² ÷ 4", "start", 12, "f-txt f-blue f-halo-t");
+      svg.innerHTML = g;
+      const S = somme(n, st.m), dxs = nb(dx, 3), pts = [0, 1].map((j) => "f(" + nb(RA + (j + (d ? 1 : 0)) * dx, 3) + ")").join(" + ") + " + … + f(" + nb(RA + (n - (d ? 0 : 1)) * dx, 3) + ")";
+      const tab = RN.slice(0, st.i + 1).map((k) => `n = ${k} : ≈ ${nb(somme(k, st.m), 2)}`).join(" ; ");
+      lab.textContent = "Rectangles : n = " + n;
+      out.innerHTML = `<div class="small">① on découpe [0 ; 6] en <b>n = ${n}</b> bandes de largeur 6 ÷ ${n} = ${dxs}</div>`
+        + `<div class="small">② hauteur de chaque rectangle : f au bord ${d ? "droit" : "gauche"} de sa bande ; ${d ? "les rectangles dépassent la courbe (trop)" : "les rectangles restent sous la courbe (pas assez)"}</div>`
+        + `<div class="small">③ somme des aires : ${dxs} × (${pts}) <b>≈ <span class="vz-s">${nb(S, 2)}</span></b></div>`
+        + `<div class="small">④ aire exacte (primitive x³ ÷ 12) : 6³ ÷ 12 = <b>18</b> ; écart ≈ <span class="vz-e">${nb(Math.abs(S - REX), 2)}</span></div>`
+        + `<div class="small muted vz-tab">${tab}</div>`
+        + (st.i === 2 ? `<div><b class="vz-v">En doublant n, l'écart est à peu près divisé par 2 : à la limite, la somme des rectangles devient l'intégrale, l'aire exacte.</b></div>` : "");
+      if (+rg.value !== st.i) rg.value = st.i;
+    };
+    const set = (v) => { st.i = Math.max(0, Math.min(2, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 2, dur: 4, pas: 1 }, () => st.i, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann });
 })();
