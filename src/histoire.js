@@ -395,7 +395,7 @@
       txt: "Vers 300 av. J.-C., à Alexandrie, Euclide rassemble dans les <i>Éléments</i> les mathématiques de son temps. Il n'y a ni lettres ni signe « = » : tout se dit avec des figures. La proposition 4 du livre II affirme : « Si une droite est coupée au hasard, le carré construit sur la droite entière est égal aux carrés construits sur les deux parties, plus deux fois le rectangle formé par les deux parties. » C'est notre identité (a + b)² = a² + 2ab + b², lue sur un dessin : un grand carré découpé en deux carrés et deux rectangles. Pendant près de deux mille ans, on a appris l'algèbre ainsi, par la géométrie.",
       fig: () => svg(300, 140, `<rect x="80" y="15" width="80" height="80" class="f-shape"/><rect x="160" y="15" width="35" height="80" class="f-fill2"/><rect x="80" y="95" width="80" height="35" class="f-fill2"/><rect x="160" y="95" width="35" height="35" class="f-soft"/>${T(120, 60, "a²")}${T(177, 60, "ab", 'font-size="12"')}${T(120, 117, "ab", 'font-size="12"')}${T(177, 117, "b²", 'font-size="12"')}`, "carré de côté a + b découpé en a², b² et deux rectangles ab"),
       ex: () => { const b = pk([4, 5, 6, 7, 8, 9]);
-        return { q: `Par quel nombre \\(k\\) positif faut-il remplacer le trou pour que \\(x^2 + kx + ${b * b}\\) soit le carré \\((x + ${b})^2\\), comme dans la figure d'Euclide ?`, value: 2 * b,
+        return { q: `Quel nombre positif \\(k\\) faut-il choisir pour que \\(x^2 + kx + ${b * b}\\) soit égal au carré \\((x + ${b})^2\\), comme dans la figure d'Euclide ?`, value: 2 * b,
           sol: `\\((x + ${b})^2 = x^2 + 2 \\cdot ${b} \\cdot x + ${b * b}\\) : les deux rectangles valent ensemble \\(${2 * b}x\\), donc \\(k = ${2 * b}\\).` }; } },
     { t: "Anecdote", titre: "Euclide construit une racine carrée", lien: "Théorème de la hauteur", ids: ["euclide"], need: ["euclide"],
       txt: "Comment dessiner un segment de longueur √(a · b) avec une règle et un compas ? Euclide l'explique dans les <i>Éléments</i> (livre VI, proposition 13) : on met bout à bout deux segments de longueurs a et b, on trace le demi-cercle qui a leur somme pour diamètre, puis la perpendiculaire au point de jonction. La hauteur h obtenue vérifie h² = a · b : c'est le théorème de la hauteur, qui découle des triangles semblables (livre VI, proposition 8). Avec a = 1, on construit √b ; et les Grecs pouvaient ainsi transformer n'importe quel rectangle en un carré de même aire.",
@@ -657,7 +657,8 @@
       plus: () => ({ intro: "Fermat : \\(a^3 + b^3 = c^3\\) n'a pas de solution en entiers positifs. Mais avec trois cubes, c'est possible, et certains « ratés » sont tout près.",
         steps: [{ q: "\\(3^3 + 4^3 + 5^3\\) = ?", value: 216, sol: "\\(27 + 64 + 125 = 216\\)." },
           { q: "C'est le cube de quel nombre ?", value: 6, sol: "\\(6^3 = 216\\)." },
-          { q: "\\(6^3 + 8^3\\) = ?", value: 728, sol: "\\(216 + 512 = 728 = 9^3 - 1\\) : il ne manque que 1 !" }] }) },
+          /* 04.12 (commentaire de l'enseignant sur hist-32 : « étape 3/3 redondante avec la question initiale », qui fait déjà calculer 6³ + 8³) */
+          { q: "Le raté de l'histoire : \\(6^3 + 8^3 = 728\\). Ajoute un troisième cube, \\(1^3\\) : \\(1^3 + 6^3 + 8^3\\) est le cube de quel nombre ?", value: 9, sol: "\\(1 + 216 + 512 = 729 = 9^3\\) : avec trois cubes, le « raté » devient juste." }] }) },
     "Les grains de blé de l'échiquier": {
       plus: () => { const k = ri(8, 16);
         return { intro: "1 grain sur la première case, 2 sur la deuxième, 4 sur la troisième… on double à chaque case.",

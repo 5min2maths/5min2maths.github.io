@@ -132,6 +132,48 @@ const HORS_MA1 = { asymptotes: [/oblique/i], etudefct: [/oblique/i] };
    qui sortent du cours de MP 1re (Chap04 : définitions, points de concours, G aux 2/3, triangle isocèle) : la formule du
    rayon du cercle inscrit r = (a + b − c)/2 et l'angle BHC à l'orthocentre (quadrilatère à deux angles droits). Par ctx. */
 const HORS_MP = { droitesrem: ["inscrit", "orthocentre"] };
+/* 04.12 (audit « élève qui se trompe beaucoup », tools/archive/contenu_robustesse_04-12.md ; enseignant : « parfois [l'aide]
+   semble déconnectée du problème ») : l'indice d'une question sans indice propre est celui de la NOTION, écrit pour toutes ses
+   formes (cercle de Thalès : « … La tangente est perpendiculaire au rayon » sous une question sans tangente ; racines :
+   « Racine cubique : ∛(−8) = −2 » sous un quotient de racines carrées). hintFit garde les phrases de cet indice qui
+   parlent de la question : une phrase qui cite une forme (marqueur, 1re expression) absente de l'énoncé, du pas à pas et
+   du corrigé (2e expression) est retirée ; si aucune ne reste, l'indice est gardé tel quel. Même table dans
+   tests/questions.html#section=retours (contrôle permanent). */
+const HINT_MARKERS = [
+  [/tangente/i, /tangent/i],
+  [/cubique|∛|\bcubes?\b/i, /sqrt\[3\]|cubique|\bcubes?\b|\^\{?3\b|³|∛|volume/i],
+  [/\bmilieu/i, /milieu/i],
+  [/angle au centre/i, /centre/i],
+  [/correspondants|alternes/i, /parallèle|∥|\\parallel|correspondant|alterne/i],
+  [/opposés par le sommet/i, /sommet|sécantes|se coupent|se croisent|opposé/i],
+  [/période de \d|période :/i, /période|périodique|\\overline|\\ldots|…|\.\.\./i],
+  [/√\(a \+ b\)/, /(sqrt|√)[\s\S]*\+|\+[\s\S]*(sqrt|√)/],
+  [/romain|IV = 4/i, /romain|\b[IVXLCDM]{2,}\b/],
+  [/poignées de main|pour des paires/i, /poignée|paire|match|rencontre|diagonale|segment|duo|binôme|deux à deux/i],
+  [/au moins un/i, /au moins/i],
+  [/heures décimales|1 h 45/i, /\bh\b|\bmin\b|minute|heure|durée/i],
+  [/1 L = |\bcL\b|litre/i, /\bL\b|litre|\bcL\b|\bdL\b|\bmL\b|contenance|capacité/i],
+  [/boule : V|sphère : A/i, /boule|sphère|bille|ballon|globe|balle/i],
+  [/pyramide et cône :/i, /pyramide|cône|cornet/i],
+  [/pour revenir au départ/i, /avant|initial|départ|ancien|d'origine/i],
+  [/variations successives/i, /puis|successi|deux hausses|deux baisses|ensuite|chaque année|ans\b|années/i],
+  [/exposant négatif/i, /\^\{?[-−]|exposant négatif|inverse/i],
+  [/pour une préimage|antécédent/i, /antécédent|préimage|pour quel|quelle valeur de/i],
+  [/masse volumique|ρ/i, /masse volumique|densité|ρ|kg\/|g\/cm/i],
+  [/débit/i, /débit|par minute|par seconde|par heure|L\/min|\/h\b|\/s\b|robinet|pompe|remplir|vider/i],
+  [/km\/h → m\/s|3,6/i, /km\/h|m\/s/i],
+  [/pour cent = sur 100/i, /%|pour ?cent/i],
+  [/agrandissement de rapport/i, /multipli|agrandi|réduction|rapport|échelle/i],
+  [/racines semblables|on additionne seulement/i, /\+|somme|−|-/],
+];
+function hintFit(h, q) {
+  if (typeof h !== "string" || !q) return h;
+  const parts = h.split(/(?<=[.?!])\s+/);
+  if (parts.length < 2) return h;
+  const ctx = [q.q, q.sol, ...((q.guide || []).map((g) => g.ask)), ...((q.parts || []).map((p) => p.label))].join(" ");
+  const keep = parts.filter((s) => HINT_MARKERS.every(([m, need]) => !m.test(s) || need.test(ctx)));
+  return keep.length ? keep.join(" ") : h;
+}
 const HORS_CO = {
   /* 9e : relatifs sans multiplication ni division, fractions dans Q+ (addition, soustraction), périodes d'un chiffre
      (tiers, neuvièmes) ; réduction d'expressions et polygones réguliers en 10e. */
@@ -183,7 +225,7 @@ const HORS_CO = {
   },
   /* 03.12 (commentaire de l'auteur prio-4-3 : « pas si dur, plutôt une question de 9e ») : en 11e, pas le défi « placer des parenthèses » */
   11: {
-    prio: ["parentheses"],
+    prio: ["parentheses", "musee", "anniversaire"], /* 04.12 (commentaire prio-4-3 : « surtout en 11e ») : défis de 9e écartés ; défi de 11e : src/defis_910.js */
   },
 };
 /* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre
@@ -1134,7 +1176,7 @@ const Engine = {
       q.spec = { ...q.spec, sci: true };
       if (!q.canon) { const e = Math.floor(Math.log10(Math.abs(q.spec.value)) + 1e-9), a = +(q.spec.value / 10 ** e).toFixed(8); q.canon = String(a).replace(".", ",") + "*10^" + e; }
     }
-    return { ...q, id, d: level, seed, code, hint: plainTeX(q.hint || HINTS[id]) };
+    return { ...q, id, d: level, seed, code, hint: plainTeX(q.hint || hintFit(HINTS[id], q)) };
   },
   // 25.11 : forme hors programme pour la classe de l'élève (HORS_CO, 9e–10e) ; utilisé aussi par les sujets et les QCM.
   horsCO(state, id, q) { return horsCO(state, id, q); },

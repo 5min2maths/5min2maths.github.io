@@ -346,8 +346,8 @@ const LESSONS_V2 = {
     ["\\(\\sqrt{144} = 12\\) car \\(12^2 = 144\\).", "\\(7^2 = 49 < 55 < 64 = 8^2\\), donc \\(7 < \\sqrt{55} < 8\\).", "\\(\\sqrt[3]{125} = 5\\) car \\(5^3 = 125\\)."],
     "\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\), mais \\(\\sqrt{9} + \\sqrt{16} = 7\\) : on calcule d'abord sous la racine."],
   racprop: ["Racines : propriétés", "Les racines se multiplient et se divisent, mais ne s'additionnent pas n'importe comment.",
-    "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) et \\(\\sqrt{a \\div b} = \\sqrt{a} \\div \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}\\). \\(\\left(\\sqrt{a}\\right)^2 = a\\). La racine cubique existe aussi pour un négatif (\\(\\sqrt[3]{-8} = -2\\)) et suit les mêmes règles pour le produit : on sort les cubes parfaits.",
-    ["\\(\\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{36} = 6\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{1080} = \\sqrt[3]{216 \\cdot 5} = 6\\sqrt[3]{5}\\)."],
+    "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) et \\(\\sqrt{a \\div b} = \\sqrt{a} \\div \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}\\). \\(\\left(\\sqrt{a}\\right)^2 = a\\). La racine cubique existe aussi pour un négatif (\\(\\sqrt[3]{-8} = -2\\)) et suit les mêmes règles pour le produit : on sort les cubes parfaits. Pour encadrer une racine cubique, on cherche les cubes parfaits voisins ; avec un nombre négatif, on encadre sans le signe, puis on le remet (l'ordre s'inverse).",
+    ["\\(\\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{36} = 6\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{1080} = \\sqrt[3]{216 \\cdot 5} = 6\\sqrt[3]{5}\\).", "\\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\) et \\(-5 < \\sqrt[3]{-100} < -4\\)."],
     "\\(\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}\\) : \\(\\sqrt{9 + 16} = 5\\), mais \\(\\sqrt{9} + \\sqrt{16} = 7\\)."],
   disque: ["Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
     "Périmètre du cercle : \\(2\\pi r\\). Aire du disque : \\(\\pi r^2\\). Pour un arc ou un secteur d'angle \\(\\alpha\\), on prend la fraction \\(\\frac{\\alpha}{360°}\\) du cercle entier.",
@@ -478,7 +478,7 @@ const LESSON_FIGS_V2 = {
   volcomp: () => GF.profile("cone", 6, 5, 3, { r: "r", h1: "h", h2: "h'" }),
   volmanq: () => FIG.cylinder("r", "h"),
   probeq2: () => GF.rect(8, 5, { lw: "x + 3", lh: "x" }),
-  cercthales: () => GF.diam(70, {}),
+  cercthales: () => GF.diam(70, { right: true }), /* 04.12 : équerre dans la leçon seulement */
   idrem: () => {
     const a = 3, b = 1.6, g = GEO().add([0, 0], [a + b, a + b]);
     g.poly([[0, 0], [a, 0], [a, a], [0, a]], "f-shape").poly([[a, 0], [a + b, 0], [a + b, a], [a, a]], "f-fill2").poly([[0, a], [a, a], [a, a + b], [0, a + b]], "f-fill2").poly([[a, a], [a + b, a], [a + b, a + b], [a, a + b]], "f-shape2");

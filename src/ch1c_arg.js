@@ -324,7 +324,7 @@
           return QN("Programme : « Choisis un nombre " + M("x \\neq 0") + ". Calcule le carré de " + M("x + " + a) + ", soustrais le carré de " + M("x - " + a) + ", puis divise par " + M("x") + ". » Démontre que le résultat ne dépend pas de " + M("x") + ". Quel est-il ?", 4 * a,
             M("\\frac{(x + " + a + ")^2 - (x - " + a + ")^2}{x} = \\frac{" + 4 * a + "x}{x} = " + 4 * a) + ".",
             { ctx: "prog-carres", guide: [GS("Développe et réduis " + M("(x + " + a + ")^2 - (x - " + a + ")^2") + " : on obtient " + M("c \\cdot x") + ". Que vaut " + M("c") + " ?", 4 * a, M(4 * a + "x") + "."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")],
-              traps: [TR(2 * a, "Les deux doubles produits s'ajoutent : " + 2 * a + "x − (−" + 2 * a + "x) = " + 4 * a + "x."), TR(2 * a * a, "Les carrés " + a * a + " s'annulent.")] }); }
+              traps: [TR(2 * a, "Les deux doubles produits ne s'annulent pas : soustraire un terme négatif, c'est l'ajouter."), TR(2 * a * a, "Les carrés " + a * a + " s'annulent.")] }); }
         const a = ri(3, 30), b = pk([2, 3, 4, 5]), c = pk([2, 5, 10, 3, 4].filter((z) => (a * b) % z === 0 && z !== b)); if (!c) return null; const res = (a * b) / c; if ([a, b, c, 0, 1].includes(res)) return null;
         return QN("Programme : « Choisis un nombre. Ajoute " + M(a) + ". Multiplie par " + M(b) + ". Soustrais " + M(b) + " fois le nombre de départ. Divise par " + M(c) + ". » Démontre que le résultat est toujours le même. Quel est-il ?", res,
           M("\\frac{" + b + "(x + " + a + ") - " + b + "x}{" + c + "} = \\frac{" + b * a + "}{" + c + "} = " + res) + " : le nombre de départ disparaît.",

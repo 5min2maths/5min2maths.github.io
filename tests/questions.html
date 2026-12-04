@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Questions : réponses finales acceptées, touche π, pièges (erreurs typiques), QCM de préparation, nombres et noms des figures.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11, figs_transfo11.
+     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11, figs_transfo11, retours.
      Une seule section : questions.html#section=final -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -236,6 +236,46 @@ Lot.section("figs_transfo11", { html: `<pre id="out">en cours</pre>` }, function
     }
   } catch (e) { fails.push("EXC " + e.message + " " + e.stack); } finally { FIG.plot = F0; GEO = G0; state = keep; }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + " figure(s) infidèle(s)\n" + fails.slice(0, 20).join("\n") : "ok") + "\n" + n + " questions, " + figs + " figures contrôlées : " + nPairs + " images, " + nTxt + " coordonnées écrites, " + nLen + " figures cotées, " + nAns + " réponses";
+});
+/* ======== retours (04.12, /contenu, audit « élève qui se trompe beaucoup », tools/archive/contenu_robustesse_04-12.md) ======== */
+Lot.section("retours", { html: `<pre id="out">en cours</pre>` }, function () {
+/* Ce que voit un élève qui se trompe (11e et 1re Collège, notions de la classe, niveaux 1 à 4) :
+   1. message de piège sans la réponse : la réponse attendue n'y est pas donnée (« = −7 », « x = 4 », ou toutes les
+      solutions qui manquent à l'élève ; la solution 0 perdue en divisant par x est l'erreur elle-même : admise) ;
+   2. indice de la forme posée : aucune phrase de l'indice ne cite une forme absente de la question (table HINT_MARKERS
+      de src/engine.js, la même que hintFit) ;
+   3. pas à pas et défis sans étape vide. */
+const fails = [], ok = (c, m) => { if (!c && fails.length < 40) fails.push(m); };
+const norm = (t) => String(t == null ? "" : t).replace(/<[^>]*>/g, " ").replace(/\\text\{['’]\}/g, "").replace(/\{,\}/g, ",").replace(/\\[,;!]/g, "").replace(/['’ ]/g, "").replace(/ /g, " ").replace(/\\iff|⟺|\\Leftrightarrow/g, "=");
+const nums = (t) => new Set((norm(t).match(/-?\d+(?:,\d+)?/g) || []));
+const nf = (v) => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(+v.toFixed(6)).replace(".", ",");
+const esc = (x) => x.replace(/[-\\^$*+?.()|[\]{}]/g, "\\$&");
+let n = 0, nt = 0, nh = 0, ng = 0;
+try {
+  for (const g of [11, 12]) {
+    const st = Engine.newState({ system: "CH", grade: g, track: "college", minutes: 5 });
+    for (const c of Engine.catalog(st.profile).filter((x) => x.current)) {
+      const id = c.id; if (!GEN[id]) continue;
+      for (const d of [1, 2, 3, 4]) { if (d === 4 && !hasProb(id)) continue;
+        for (let s = 1; s <= 6; s++) {
+          let q; try { q = Engine.build(id, d, s, st.profile); if (!q || Engine.horsCO(st, id, q)) continue; q = Engine.finalize(st, id, q); } catch (e) { fails.push("EXC " + g + "e " + id + "-" + d + "-" + s + " " + e.message); continue; }
+          n++; const tag = g + "e " + q.code + " ", sp = q.spec || {}, qn = nums(q.q);
+          /* 1. pièges */
+          for (const t of q.traps || []) { nt++; const m = norm(t.m);
+            if (sp.kind === "value" && isFinite(sp.value)) { const a = nf(sp.value);
+              ok(["0", "1", "-1"].includes(a) || qn.has(a) || !new RegExp("(=|donne|vaut|est)\\s*\\(?\\s*" + esc(a) + "(?![\\d,])").test(m), tag + "piège qui donne la réponse " + a + " : " + t.m); }
+            if (sp.kind === "set" && (sp.values || []).length) { const have = new Set((t.s || []).map(nf)), need = sp.values.map(nf).filter((x) => !have.has(x) && x !== "0"), mn = nums(m);
+              ok(!need.length || !need.every((x) => mn.has(x)) || need.every((x) => qn.has(x)), tag + "piège qui donne les solutions manquantes " + need.join(" ; ") + " : " + t.m); } }
+          /* 2. indice */
+          const ctx = [q.q, q.sol, ...(q.guide || []).map((x) => x.ask), ...(q.parts || []).map((p) => p.label)].join(" ");
+          for (const h of [q.hint, ...(q.hints || [])].filter(Boolean)) { nh++;
+            for (const ph of String(h).split(/(?<=[.?!])\s+/)) for (const [mk, need] of HINT_MARKERS) ok(!mk.test(ph) || need.test(ctx), tag + "indice qui cite une forme absente (" + mk.source + ") : " + ph); }
+          /* 3. étapes */
+          for (const [k, x] of (q.guide || []).entries()) { ng++; ok(String(x.ask || "").replace(/[\s?:=. ]/g, "") !== "", tag + "étape " + (k + 1) + " vide"); }
+          for (const [k, p] of (q.parts || []).entries()) { ng++; ok(String(p.label || "").replace(/[\s?:=. ]/g, "") !== "", tag + "partie " + (k + 1) + " sans consigne"); }
+        } } } }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC retours (" + fails.length + ")\n" + fails.join("\n") : "ok retours : " + n + " questions (11e, 1re Collège), " + nt + " pièges sans la réponse, " + nh + " indices de la forme posée, " + ng + " étapes non vides";
 });
 Lot.lance();
 </script>

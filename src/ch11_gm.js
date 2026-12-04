@@ -564,7 +564,7 @@
     pythfig: "Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (a² + b² + c²), hauteur d'une pyramide.",
     pythrec: "Compare le carré du plus grand côté avec la somme des carrés des deux autres : égalité → rectangle ; sinon, pas rectangle.",
     vol: "Prisme et cylindre : V = aire de la base × hauteur. 1 L = 1 dm³ = 1000 cm³, 1 cL = 10 cm³.",
-    volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r².",
+    volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r². Agrandissement de rapport k : les aires sont multipliées par k², les volumes par k³.", /* 04.12 : phrase des agrandissements (hintFit garde celle de la question) */
     airepyr: "Aire latérale d'une pyramide régulière : 4 triangles de base c et de hauteur l'apothème (si l'apothème n'est pas donné : Pythagore avec le demi-côté).",
     volcomp: "Découpe le solide en solides simples, calcule chaque volume (garde π), puis additionne ou soustrais.",
     volmanq: "Écris la formule du volume, remplace ce que tu connais, puis isole la dimension cherchée.",
