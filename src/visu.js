@@ -53,7 +53,7 @@ const VISU = (() => {
       limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
       galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
       riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
-      matrice: "Matrice : le carré unité devient un parallélogramme",
+      matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
     },
     COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -65,9 +65,10 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
 // 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles),
-// multiplier par i (nombres complexes), matrice = transformation du plan
+// multiplier par i (nombres complexes), matrice = transformation du plan, Bayes = carré unité découpé
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
-  cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice" });
+  cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice",
+  condbayes: "bayes", bayes: "bayes" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1936,5 +1937,62 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi, matrice });
+  // ---------- 21. Bayes = le carré unité découpé ----------
+  // Carré d'aire 1 = toute la population ; largeur p = malades ; dans chaque bande, la part « test positif » (80 % des malades,
+  // 10 % des sains). Aire d'un morceau = produit ; on garde les « + » ; P(M sachant +) = bleu ÷ (bleu + or). Départ p = 10 %
+  // (≈ 47 %). Jamais les nombres des défis (condbayes : 99 % / 5 %, 1 % → 17 %, seuil 5 % ; P(A) = 0,4 et 0,12 ; bayes : 1 %,
+  // 90 % / 5 %, 15,4 %).
+  const BSE = 0.8, BFP = 0.1;
+  const bayes = (box) => {
+    const st = { s: calme() ? 300 : 0, p: 10 }, C = 180, X0 = 8, Y0 = 24, X = (x) => X0 + x * C, Y = (y) => Y0 + y * C;
+    box.innerHTML = `<p class="vz-sens">Une probabilité, c'est une aire : découpe le carré et compare les morceaux.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="carré unité découpé : malades et sains, test positif ou négatif"></svg>
+      <label class="vz-range vz-p2"><span class="small muted">Malades</span><input type="range" min="2" max="50" step="1" value="10" aria-label="proportion de malades (%)"></label>
+      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), r2 = box.querySelector(".vz-p2 input"), l2 = box.querySelector(".vz-p2 span");
+    const cl = (v) => Math.max(0, Math.min(1, v));
+    const ctl = { st, kind: "bayes", SE: BSE, FP: BFP, X, Y, C };
+    const draw = () => {
+      const p = st.p / 100, s = st.s, e1 = cl(s / 100 + 0.6), e2 = cl((s - 100) / 60), e3 = cl((s - 200) / 60), fin = s >= 300;
+      const mp = p * BSE, sp = (1 - p) * BFP, q = mp / (mp + sp);
+      // morceaux (x0, y0, x1, y1 dans le carré unité) : « + » en haut de chaque bande
+      const M = [["mp", 0, 0, p, s >= 100 ? BSE : 1, "vz-a"], ["sp", p, 0, 1, s >= 100 ? BFP : 1, s >= 100 ? "vz-ab" : "f-soft"]];
+      if (s >= 100) M.push(["mm", 0, BSE, p, 1, "vz-a"], ["sm", p, BFP, 1, 1, "f-soft"]);
+      let g = "";
+      // opacités : les « − » s'effacent à l'étape ③ ; malades négatifs plus pâles que les positifs
+      const OP = { mp: s < 100 ? 0.55 : 1, sp: 1, mm: 0.35 * (1 - 0.8 * e3), sm: 1 - 0.8 * e3 };
+      for (const [id, x0, y0, x1, y1, cls] of M) g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${((x1 - x0) * C).toFixed(2)}" height="${((y1 - y0) * C).toFixed(2)}" class="${cls} vz-bm" data-id="${id}" data-r="${x0},${y0},${x1},${y1}" opacity="${OP[id].toFixed(2)}"/>`;
+      g += `<rect x="${X0}" y="${Y0}" width="${C}" height="${C}" class="f-line" fill="none" stroke-width="1.6"/>`;
+      g += `<line x1="${X(p).toFixed(2)}" y1="${Y0}" x2="${X(p).toFixed(2)}" y2="${Y0 + C}" class="f-line" stroke-width="1.6" opacity="${e1.toFixed(2)}"/>`;
+      // noms des bandes au-dessus du carré (« sains » décalé si la bande des malades est étroite)
+      g += T(X0, Y0 - 6, "malades", "start", 10, "f-txt f-blue") + T(Math.max(X(p) + 4, X0 + 50), Y0 - 6, "sains", "start", 10, "f-txt muted");
+      if (s >= 100) { g += L(X0, Y(BSE), X(p), Y(BSE), "f-line", 1.2, "3 2") + L(X(p), Y(BFP), X0 + C, Y(BFP), "f-line", 1.2, "3 2");
+        // signe du test dans chaque morceau assez grand (+ en haut, − en bas)
+        for (const [x0, y0, x1, y1, sg] of [[0, 0, p, BSE, "+"], [0, BSE, p, 1, "−"], [p, 0, 1, BFP, "+"], [p, BFP, 1, 1, "−"]])
+          if ((x1 - x0) * C >= 10 && (y1 - y0) * C >= 12) g += T((X(x0) + X(x1)) / 2, (Y(y0) + Y(y1)) / 2 + 4, sg, "middle", 12, "f-txt" + (sg === "+" ? " vz-lab" : " muted"));
+        g += T(X0 + C + 6, Y0 + 10, "+ : test positif", "start", 9, "f-txt muted") + T(X0 + C + 6, Y0 + 22, "− : test négatif", "start", 9, "f-txt muted"); }
+      if (fin) { // les positifs seuls, mis bout à bout : bleu (malades) et or (sains)
+        const bx = 214, bw = 98, by = 150, bh = 26;
+        g += T(bx, by - 8, "les positifs :", "start", 10, "f-txt");
+        g += `<rect x="${bx}" y="${by}" width="${(bw * q).toFixed(2)}" height="${bh}" class="vz-a vz-barre" data-id="m" data-w="${+(q).toFixed(9)}"/><rect x="${(bx + bw * q).toFixed(2)}" y="${by}" width="${(bw * (1 - q)).toFixed(2)}" height="${bh}" class="vz-ab vz-barre" data-id="s"/>`
+          + T(bx, by + bh + 13, "malades " + Math.round(100 * q) + " %", "start", 10, "f-txt f-blue"); }
+      svg.innerHTML = g;
+      const pc = nb(p, 2), sc = nb(1 - p, 2), a = +mp.toFixed(4), b = +sp.toFixed(4), pct = Math.round(100 * q);
+      l2.textContent = "Malades : " + st.p + " %";
+      out.innerHTML = `<div class="small">① le carré d'aire 1, c'est toute la population ; on le coupe : <b>malades</b> à gauche (${st.p} %), sains à droite (${100 - st.p} %)</div>`
+        + (s >= 100 ? `<div class="small">② on coupe chaque bande selon le test : positif chez 80 % des malades, et chez 10 % des sains (faux positifs). Aire d'un morceau = produit : P(M et +) = ${pc} × 0,8 = <b class="vz-mp">${nb(a, 4)}</b> ; P(S et +) = ${sc} × 0,1 = <b class="vz-sp">${nb(b, 4)}</b></div>` : "")
+        + (s >= 200 ? `<div class="small">③ ton test est positif : on ne garde que les morceaux « + », les autres s'effacent</div>` : "")
+        + (fin ? `<div>④ P(M sachant +) = bleu ÷ (bleu + or) = ${nb(a, 4)} ÷ (${nb(a, 4)} + ${nb(b, 4)}) ≈ <b class="vz-q">${pct} %</b></div>`
+          + `<div class="small">sur 1'000 personnes : ${fm(1000 * mp, 1)} vrais positifs, ${fm(1000 * sp, 1)} faux positifs</div>`
+          + `<div><b class="vz-v">${q < 0.5 ? "Moins d'une chance sur deux d'être malade, malgré le test positif" : "Plus d'une chance sur deux d'être malade"} : les faux positifs viennent de la grande bande des sains ; plus la maladie est rare, plus ils pèsent.</b></div>` : "");
+      if (+rg.value !== s) rg.value = s; if (+r2.value !== st.p) r2.value = st.p;
+    };
+    const set = (v, w) => { st.s = Math.max(0, Math.min(300, Math.round(+v))); if (w !== undefined) st.p = Math.max(2, Math.min(50, Math.round(+w))); draw(); };
+    r2.addEventListener("input", () => { st.p = Math.max(2, Math.min(50, Math.round(+r2.value))); draw(); });
+    ctl.set = set;
+    draw(); anime(box, { min: 0, max: 300, dur: 8, pas: 1 }, () => st.s, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi, matrice, bayes });
 })();
