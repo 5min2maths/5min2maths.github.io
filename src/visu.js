@@ -52,7 +52,7 @@ const VISU = (() => {
       distance: "Valeur absolue : une distance sur la droite graduée",
       limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
       galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
-      riemann: "Aire sous la courbe : des rectangles de plus en plus fins",
+      riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
     },
     COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -63,8 +63,10 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
-// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles)
-Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"] });
+// 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles),
+// multiplier par i (nombres complexes)
+Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
+  cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1822,5 +1824,58 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann });
+  // ---------- 19. Multiplier par i = tourner d'un quart de tour ----------
+  // z = 3 + i et le point 1 multipliés par i, quart de tour après quart de tour (t de 0 à 4) : i, i² = −1, i³ = −i, i⁴ = 1 ;
+  // même distance à O (cercle pointillé), angle droit entre z et iz. Jamais les nombres des défis (cplxalg : (2 + 3i)(1 − i),
+  // (5 + 5i) ÷ (1 + 2i) ; cplxtrig : |3 + 4i|, (1 + i)⁸ ; cplxeq : z² − 4z + 13), pas de module ni d'argument chiffrés.
+  const foisi = (box) => {
+    const Z = [3, 1], st = { t: calme() ? 1 : 0 }, O = [160, 118], u = 29, X = (x) => O[0] + x * u, Y = (y) => O[1] - y * u;
+    const NOMS = ["z", "iz", "i²z = −z", "i³z = −iz"], UN = ["1", "i", "i² = −1", "i³ = −i"];
+    const cz = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], ip = (q) => [[1, 0], [0, 1], [-1, 0], [0, -1]][((q % 4) + 4) % 4];
+    const ec = ([a, b]) => { const re = a ? nb(a) : "", im = b === 0 ? "" : (b === 1 ? "i" : b === -1 ? "−i" : nb(b) + "i"); return re && im ? re + (b > 0 ? " + " : " − ") + im.replace("−", "") : re || im || "0"; };
+    box.innerHTML = `<p class="vz-sens">On multiplie par i, encore et encore : regarde où vont les points.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="plan des nombres complexes : le point z tourne autour de O"></svg>
+      ${ctlHtml({ lab: "Multiplications par i", min: 0, max: 4, step: 0.05, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
+    const ctl = { st, kind: "foisi", Z, O, u, X, Y, cz, ip };
+    const draw = () => {
+      const t = st.t, q = Math.floor(t + 1e-9), th = (t * Math.PI) / 2, rot = [Math.cos(th), Math.sin(th)], w = cz(Z, rot), r = Math.hypot(...Z);
+      let g = "";
+      for (let x = -5; x <= 5; x++) g += L(X(x), Y(-3.9), X(x), Y(3.9), "f-grid", 0.5);
+      for (let y = -3; y <= 3; y++) g += L(X(-5.3), Y(y), X(5.3), Y(y), "f-grid", 0.5);
+      g += L(X(-5.3), O[1], X(5.3), O[1], "f-line", 1.3) + L(O[0], Y(-3.9), O[0], Y(3.9), "f-line", 1.3);
+      g += T(X(1), O[1] + 12, "1", "middle", 10, "f-txt muted f-tick") + T(O[0] - 4, Y(1) + 3, "i", "end", 10, "f-txt muted f-tick") + T(O[0] - 5, O[1] + 12, "O", "end", 10, "f-txt muted f-tick");
+      g += `<circle cx="${O[0]}" cy="${O[1]}" r="${(r * u).toFixed(2)}" class="f-grid" fill="none" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      // arc parcouru par z, de son angle de départ à + t quarts de tour
+      const a0 = Math.atan2(Z[1], Z[0]), arc = []; for (let k = 0; k <= 80; k++) { const a = a0 + (th * k) / 80; arc.push([X(r * Math.cos(a)), Y(r * Math.sin(a))]); }
+      if (t > 0) g += `<polyline points="${P(arc)}" class="vz-courbe" fill="none" stroke-width="1.6" stroke-dasharray="2 3"/>`;
+      // positions atteintes à chaque quart de tour (z, iz, −z, −iz) et le point 1 (1, i, −1, −i)
+      for (let k = 0; k <= Math.min(q, 3); k++) { const p = cz(Z, ip(k)), e = ip(k), lx = X(p[0] * 1.18), ly = Y(p[1] * 1.18);
+        g += `<circle cx="${X(p[0]).toFixed(2)}" cy="${Y(p[1]).toFixed(2)}" r="3.5" class="f-blue vz-q" style="fill:var(--blue-soft)" stroke-width="1.5" data-q="${k}" data-x="${p[0]}" data-y="${p[1]}"/>` + T(lx, ly + 4, NOMS[k], p[0] > 0.5 ? "start" : p[0] < -0.5 ? "end" : "middle", 11, "f-txt f-blue f-halo-t");
+        if (k === 2) g += T(X(-1) - 2, O[1] - 8, UN[2], "end", 11, "f-txt vz-lab f-halo-t");
+        if (k === 3) g += T(O[0] + 7, Y(-1) + 4, UN[3], "start", 11, "f-txt vz-lab f-halo-t"); }
+      if (t >= 1 - 1e-9) { // angle droit entre z et iz
+        const e1 = [Z[0] / r, Z[1] / r], e2 = [-e1[1], e1[0]], c = 10;
+        g += `<polyline points="${P([[O[0] + c * e1[0], O[1] - c * e1[1]], [O[0] + c * (e1[0] + e2[0]), O[1] - c * (e1[1] + e2[1])], [O[0] + c * e2[0], O[1] - c * e2[1]]])}" class="f-line vz-droit" fill="none" stroke-width="1.2"/>`; }
+      g += L(O[0], O[1], X(w[0]), Y(w[1]), "f-blue", 2.2) + `<circle cx="${X(w[0]).toFixed(2)}" cy="${Y(w[1]).toFixed(2)}" r="5.5" class="f-dot vz-w" style="fill:var(--blue)" data-x="${+w[0].toFixed(9)}" data-y="${+w[1].toFixed(9)}"/>`;
+      g += L(O[0], O[1], X(rot[0]), Y(rot[1]), "vz-courbe", 2.2) + `<circle cx="${X(rot[0]).toFixed(2)}" cy="${Y(rot[1]).toFixed(2)}" r="4.5" class="vz-un" style="fill:var(--gold-deep)" data-x="${+rot[0].toFixed(9)}" data-y="${+rot[1].toFixed(9)}"/>`;
+      if (t === 0) g += T(X(Z[0]) + 9, Y(Z[1]) - 6, "z = 3 + i", "start", 11, "f-txt f-blue f-halo-t");
+      svg.innerHTML = g;
+      lab.textContent = "Multiplications par i : " + (Number.isInteger(t) ? t : nb(t, 2)) + " (" + Math.round(t * 90) + "°)";
+      const sz = (k) => ec(cz(Z, ip(k)));
+      out.innerHTML = `<div class="small">① deux points : <b>1</b> (or) et <b>z = 3 + i</b> (bleu), le point (3 ; 1)</div>`
+        + (q >= 1 ? `<div class="small">② × i : 1 devient <b>i</b> ; z devient i(3 + i) = 3i + i² = <b class="vz-z1">${sz(1)}</b>. Les deux ont tourné d'<b>un quart de tour</b> (90°) autour de O, sans changer de distance à O</div>` : "")
+        + (q >= 2 ? `<div class="small">③ × i encore : i · i arrive en <b>−1</b> : deux quarts de tour, c'est un demi-tour : voilà pourquoi <b>i² = −1</b>. Et z devient <b class="vz-z2">${sz(2)}</b> = −z</div>` : "")
+        + (q >= 3 ? `<div class="small">④ × i : 1 arrive en −i, z en <b class="vz-z3">${sz(3)}</b></div>` : "")
+        + (q >= 4 ? `<div>⑤ quatre quarts de tour : retour au départ, <b>i⁴ = 1</b>. <b class="vz-v">Multiplier par i, c'est tourner d'un quart de tour autour de O.</b></div>`
+          : q < 1 ? `<div class="small muted">${t > 0 ? "on tourne… " + Math.round(t * 90) + "°" : "Lance (▶) ou fais glisser le curseur."}</div>` : "");
+      if (+rg.value !== t) rg.value = t;
+    };
+    const set = (v) => { st.t = Math.max(0, Math.min(4, Math.round(+v * 20) / 20)); draw(); };
+    ctl.set = set; ctl.ec = ec;
+    draw(); anime(box, { min: 0, max: 4, dur: 10, pas: 0.05 }, () => st.t, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi });
 })();
