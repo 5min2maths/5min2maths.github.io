@@ -2344,7 +2344,11 @@ function nextQuestion(redo) {
   }
   q.kind = kind;
   const ST = sessStep(session), nTxt = ST.pos + " sur " + ST.total;
-  const fmtLab = session.fmt && FORMATS[session.fmt] ? (newNotion(id) && session.lessonShown === id /* 26.11 (lot) : seulement avec sa leçon (l'accueil annonçait « Révision ») */ ? "Nouvelle notion" : FORMATS[session.fmt].label) /* 26.11 : notion d'une année précédente jamais travaillée : pas « Nouvelle notion ». 26.11 soir (revue des élèves testeurs, n° 3 : « 1 sur 4 » seul) : la séance Révision garde son libellé, comme les autres formats ; il nomme la séance, pas la notion. */ : "";
+  /* 04.12 (revue des élèves Claude, n° 6 : « Nouvelle notion · 2 sur 4 » → « 🧠 Révision · 2 sur 4 · nouvelles valeurs » pour
+     la même question reprise : newNotion devient faux dès la première réponse) : la notion de la leçon garde « Nouvelle
+     notion » pour toute la séance (question reprise, question rejouée juste après). */
+  if (session.lessonShown === id && newNotion(id)) session.newLab = id;
+  const fmtLab = session.fmt && FORMATS[session.fmt] ? (session.lessonShown === id && session.newLab === id /* 26.11 (lot) : seulement avec sa leçon (l'accueil annonçait « Révision ») */ ? "Nouvelle notion" : FORMATS[session.fmt].label) /* 26.11 : notion d'une année précédente jamais travaillée : pas « Nouvelle notion ». 26.11 soir (revue des élèves testeurs, n° 3 : « 1 sur 4 » seul) : la séance Révision garde son libellé, comme les autres formats ; il nomme la séance, pas la notion. */ : "";
   const qOpt = {
     track: sessionInfo().fmt || "seance", redo: !!redo,
     /* 26.11 (revue p4, n° 3 et 4 : reprises en chaîne, 3 fois la même erreur au carnet ; série d'automatismes de 6 créneaux
@@ -2369,9 +2373,11 @@ function nextQuestion(redo) {
       const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial, q); /* 29.11 : q = forme de la question (règle de maîtrise) */
       // Carnet d'erreurs (20.11) : séance « carnet » → progression ; ailleurs, une question ratée y entre.
       if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); } /* 28.11 : messages du carnet d'erreurs → « À polir » */
-      else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans)) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
+      else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans) && (session.carnetNew = [...(session.carnetNew || []), id])) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
       /* 27.11 (n° 28) : élève en grande difficulté : une réussite du premier coup en séance efface les erreurs de la notion */
-      else if (res.solved && res.tries === 1 && !q.parts && !session.weekly) { const k = carnetSessionOk(id, q.d); if (k) { session.fixedN = (session.fixedN || 0) + k; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet * k); toast("✨ Polie ! " + (k > 1 ? k + " pépites polies" : "Une pépite de plus") + " ✓", 2200, "shine"); } }
+      /* 04.12 (revue des élèves Claude, n° 3 : pépite « polie » par la question rejouée juste après l'erreur, puis ratée de
+         nouveau) : ni la reprise (« nouvelles valeurs ») ni la question rejouée, ni une erreur rangée pendant cette séance. */
+      else if (res.solved && res.tries === 1 && !q.parts && !session.weekly && !redo && !(session.replayQ && session.replayAt === session.i) && !(session.carnetNew || []).includes(id)) { const k = carnetSessionOk(id, q.d); if (k) { session.fixedN = (session.fixedN || 0) + k; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet * k); toast("✨ Polie ! " + (k > 1 ? k + " pépites polies" : "Une pépite de plus") + " ✓", 2200, "shine"); } }
       /* 27.11 (décision de l'enseignant, n° 27) : rejouer au lieu d'ajouter (Engine.replayNext) : élève en grande difficulté,
          question pas réussie du premier coup → la suivante prévue devient la même notion, d'autres nombres, un niveau en
          dessous ; une fois par séance ; le total « n sur N » ne change pas. Elle passe avant la remédiation et l'allègement. */
@@ -3273,7 +3279,11 @@ function withX(f) {
   if (xReady()) return f();
   window.loadPack("x").then(f, () => toast("Pas de connexion : cette partie de l'app n'est pas encore sur cet appareil. Réessaie une fois connecté."));
 }
-const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>' : "");
+/* 04.12 (commentaire de l'enseignant, page-accueil : « Bonus : trésor caché » affiché alors que les trésors du jour étaient
+   déjà ouverts, « promesse non tenue ») : le bouton n'apparaît que s'il reste un trésor caché à découvrir AUJOURD'HUI
+   (dailyLeft) ; sinon, une histoire des Chercheurs d'or s'il en reste une aujourd'hui ; sinon rien. */
+const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length && dailyLeft("cur") ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>'
+  : typeof Histoire !== "undefined" && dailyLeft("hist") ? '<button class="btn-primary" id="curbonus" data-b="hist">📜 Bonus : une histoire de Chercheurs d\'or</button>' : "");
 // Carte de l'onglet « Problème » : la question curieuse (en tête, avant le problème de la semaine).
 function curiousCard() {
   if (typeof Curieux === "undefined" || !Curieux.available(state).length) return "";
@@ -3634,7 +3644,7 @@ function screenSummary() {
   if (nb || newGrade || nivUp) setTimeout(bigMoment, 250); /* 28.11 : étincelles dorées, grands moments seulement */ { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
   updBanner("bilan"); ypCount(); /* 28.11 (animations, n° 2) : pépites qui défilent */
   document.getElementById("home").onclick = () => { homeTab = "today"; screenHome(); }; /* 28.11 (testeur : après le problème de la semaine, « Retour à l'accueil » rouvrait la page du problème) */
-  const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => openCur(screenHome, "bilan"); };
+  const bindCur = () => { const b = document.getElementById("curbonus"); if (b) b.onclick = () => (b.dataset.b === "hist" ? openHist(screenHome) : openCur(screenHome, "bilan")); };
   bindCur();
   /* 27.11 (agent poids) : paquet « x » pas encore arrivé (séance très rapide après l'ouverture) : le bouton apparaît à son arrivée */
   if (!xReady()) window.loadPack("x").then(() => { const sl = document.getElementById("curslot"); if (sl) { sl.outerHTML = curBonus(); bindCur(); } }, () => {});

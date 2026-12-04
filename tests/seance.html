@@ -111,6 +111,22 @@ answer(false);
 ok((state.carnet||[]).length===1&&state.carnet[0].id==="prio"&&state.carnet[0].d===2,"1 ajout "+JSON.stringify(state.carnet));
 document.getElementById("nx").click();
 ok(/À polir/.test(app.textContent),"1 bilan mentionne « À polir »"); /* 27.11 (univers Pépite, libellés renommés : carnet → « À polir », série → filon, points → pépites) */
+/* 1 bis (04.12, revue des élèves Claude n° 3) : élève en grande difficulté, question ratée puis rejouée juste après (nouvelles
+   valeurs) et réussie : la pépite n'est PAS polie (elle reste à refaire) ; l'en-tête garde le même libellé. */
+{const st0=Engine.struggling,c0=state.carnet,s0=session;Engine.struggling=()=>true;try{state.carnet=[];
+ session={fmt:"",plan:["prio|1","fracadd|1"],i:0,score:0,answered:0,start:Date.now(),elo0:state.elo.r,ids:new Set(),pinged:true};nextQuestion();answer(false);
+ ok((state.carnet||[]).length===1,"1bis erreur rangée "+JSON.stringify(state.carnet));ok(session.replayAt===1&&/^prio\|/.test(session.plan[1]),"1bis question rejouée "+session.plan.join());
+ document.getElementById("nx").click();ok(/nouvelles valeurs/i.test(app.textContent),"1bis en-tête « nouvelles valeurs »");answer(true);
+ ok((state.carnet||[]).length===1&&state.carnet[0].ok===0&&!session.fixedN,"1bis la question rejouée a poli la pépite "+JSON.stringify(state.carnet)+" fixedN="+session.fixedN);
+}finally{Engine.struggling=st0;state.carnet=c0;session=s0;}}
+/* 04.12 (commentaire de l'enseignant, page-accueil : « Bonus : trésor caché » alors que les trésors du jour étaient faits) :
+   le bonus n'est proposé que s'il reste un trésor aujourd'hui ; sinon une histoire s'il en reste une ; sinon rien. */
+{const stub=typeof Curieux==="undefined";if(stub){window.Curieux={available:()=>["x"]};window.Histoire={};} /* page sans le paquet x : bouchons */
+ const d0=state.daily;
+ state.daily={date:day(),cur:[],hist:[]};ok(/trésor caché/.test(curBonus()),"bonus : trésor attendu "+curBonus());
+ state.daily={date:day(),cur:Array(dailyMax()).fill("x"),hist:[]};ok(!/trésor/.test(curBonus())&&(typeof Histoire==="undefined"||/histoire/.test(curBonus())),"bonus : trésors du jour faits, promesse non tenue "+curBonus());
+ state.daily={date:day(),cur:Array(dailyMax()).fill("x"),hist:Array(dailyMax()).fill(0)};ok(curBonus()==="","bonus : plus rien aujourd'hui, bouton attendu absent "+curBonus());
+ state.daily=d0;if(stub){delete window.Curieux;delete window.Histoire;}}
 // 2. accueil et Progrès
 homeTab="today";screenHome();ok(((app.querySelector('.door[data-door="carnet"] .door-badge')||{}).textContent||"")==="1"&&!/1 à polir/.test((app.querySelector('.door[data-door="carnet"]')||{}).textContent||""),"2 case Carnet de l'accueil : nombre sur la pastille seulement (02.12)");
 homeTab="carnet";screenHome();ok(!!document.getElementById("carnetgo")&&/à refaire/.test(app.textContent),"2 page Carnet");

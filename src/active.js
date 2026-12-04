@@ -366,13 +366,13 @@ function activeLesson(id, L0, cont, review, opts = {}) {
   const A0 = ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
   const tail = lessonBody(id), fb = tail.slice(tail.indexOf('<div class="lfb"'));
   const short = !!opts.short && !review, optLab = X.mode === "guide" ? "S'entraîner : " + X.defis.length + " question" + (X.defis.length > 1 ? "s" : "") + " (facultatif)" : "Essayer sur la figure (facultatif)";
-  const vz = typeof VISU !== "undefined" && VISU.lesson[id]; /* 30.11 : « 👁 Visualise » en tête (débit → intégrale, rotation → volume) */
+  const vz = typeof VISU !== "undefined" && VISU.lesson[id]; /* 30.11 : « 👁 Visualise » (débit → intégrale, rotation → volume) */
   const inSess = !review && typeof session !== "undefined" && session && session.plan && session.i < session.plan.length && typeof sessStopHtml === "function"; /* 29.11 : sortie de séance (app.js, sessStop) */
   h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon · à toi de jouer" : opts.eyebrow || "Nouvelle notion · à toi de jouer"}</div>
   <div class="card pop lesson-card stack"><h2>${L.titre}</h2>
-    ${vz ? `<div class="act-step vz-step"><div class="act-h">👁 Visualise</div><div id="vz" class="stack"></div></div>` : "" /* 30.11 : visualisation animée (src/visu.js) */}
     <div class="act-step"><div class="act-h"><span class="act-n">1</span> Devine</div><p>${P.q}</p>${P.fig ? `<div class="figwrap">${P.fig}</div>` : ""}
       <div class="seg" id="pc">${predOrder(P.choices.length).map((i) => `<button type="button" data-i="${i}">${P.choices[i]}</button>`).join("")}</div><div id="pfb" aria-live="polite"></div></div>
+    ${vz ? `<div class="act-step vz-step" id="s1v" hidden><div class="act-h">👁 Visualise</div><div id="vz" class="stack"></div></div>` : "" /* 30.11 : visualisation animée (src/visu.js) ; 04.12 : APRÈS « Devine » */}
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
       <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
@@ -383,9 +383,14 @@ function activeLesson(id, L0, cont, review, opts = {}) {
   <button class="btn-primary btn-big" id="go" hidden>${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
   const $ = (s) => document.getElementById(s);
   if (inSess) $("lstop").onclick = sessStop;
-  if (vz) VISU.mount($("vz"), vz); /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
-  const reveal = (el) => { el.hidden = false; el.classList.add("pop"); setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
-  const finish = () => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3")); typeset($("s3")); } $("go").hidden = false; };
+  /* 04.12 (décision de l'enseignant) : « 👁 Visualise » vient APRÈS « Devine » : l'élève prédit d'abord, la visualisation
+     montre ensuite le pourquoi (avant, en tête, elle donnait la réponse de la prédiction : cplxtrig, cplxalg, appllin…).
+     Elle n'est montée et affichée qu'une fois la prédiction faite ; l'écran défile jusqu'à elle (pas jusqu'aux défis ni
+     jusqu'à « Retiens », qui s'ouvrent en dessous). */
+  let vzOn = false;
+  const showVz = () => { if (!vz || vzOn) return false; vzOn = true; const s = $("s1v"); s.hidden = false; s.classList.add("pop"); VISU.mount($("vz"), vz); setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); return true; }; /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
+  const reveal = (el, still) => { el.hidden = false; el.classList.add("pop"); if (!still) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+  const finish = (still) => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3"), still); typeset($("s3")); } $("go").hidden = false; };
   // Défi : formules \( … \) rendues (ex. fractions, 22.11), sinon texte brut.
   /* 26.11 (revue p3, n° 5 : « Défi 1 × 5 m de tissu », profil FR) : le séparateur de l'en-tête n'est pas un point médian en
      France (la localisation · → × le prenait pour un produit). */
@@ -399,12 +404,13 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     if (!ok) b.classList.add("act-wrong");
     $("pfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"}">${ok ? "Exact !" : "Pas tout à fait."} ${P.why}</div>`; typeset($("pfb"));
     if (started) return; started = true;
-    if (short) { finish(); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
-    play();
+    const v = showVz();
+    if (short) { finish(v); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
+    play(v);
   }));
-  function play() {
+  function play(still) {
     setGoal(X.lab(0) + goalSep() + A.defis[0]);
-    reveal($("s2"));
+    reveal($("s2"), still);
     A.play($("play"), (k, msg) => {
       const more = k + 1 < A.defis.length;
       $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb")); /* 03.12 (commentaire lecon-racprop : « même dans le texte en vert les racines ne sont pas complètes ») : formules du message de réussite */
