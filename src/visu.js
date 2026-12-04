@@ -53,6 +53,7 @@ const VISU = (() => {
       limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
       galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
       riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
+      matrice: "Matrice : le carré unité devient un parallélogramme",
     },
     COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -64,9 +65,9 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
 // 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles),
-// multiplier par i (nombres complexes)
+// multiplier par i (nombres complexes), matrice = transformation du plan
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
-  cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi" });
+  cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice" });
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -1877,5 +1878,63 @@ VISU._h = (() => {
     box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi });
+  // ---------- 20. Matrice = transformation du plan : le carré unité devient un parallélogramme, aire × |det| ----------
+  // M(t) = (1 − t) I + t A, t de 0 à 1 : le quadrillage, e₁ et e₂ (colonnes de A), le carré unité. Quatre matrices :
+  // étire (2 1 ; 1 2), det 3 ; glisse (1 2 ; 0 1), det 1 ; miroir (1 2 ; 2 1), det −3, figure retournée ; écrase (2 1 ; 2 1), det 0.
+  // Jamais les matrices des défis (matrices : (3 2 ; 4 5), (1 4 ; 2 −1) ; translin : rotation, (2 1 ; 1 3), symétrie d'axe Ox,
+  // homothétie de rapport 3, (1 3 ; 2 −1) ; appllin : (6 −2 ; 9 −3), (1 2 ; 2 4)).
+  const MATS = { et: [[2, 1], [1, 2]], gl: [[1, 2], [0, 1]], re: [[1, 2], [2, 1]], ec: [[2, 1], [2, 1]] };
+  const matrice = (box) => {
+    const st = { m: "et", p: calme() ? 100 : 0 }, u = 50, X = (x) => 92 + x * u, Y = (y) => 196 - y * u;
+    box.innerHTML = `<p class="vz-sens">Une matrice déplace tous les points du plan à la fois : regarde ce que devient le carré unité.</p>
+      ${modes("matrice", [["et", "Étire"], ["gl", "Glisse"], ["re", "Miroir"], ["ec", "Écrase"]], "et")}
+      <svg class="fig vz-fig" viewBox="0 0 320 232" role="img" aria-label="quadrillage transformé par une matrice : le carré unité devient un parallélogramme"></svg>
+      ${ctlHtml({ lab: "Transformation (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
+    const Mt = () => { const A = MATS[st.m], t = st.p / 100; return [[1 - t + t * A[0][0], t * A[0][1]], [t * A[1][0], 1 - t + t * A[1][1]]]; };
+    const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
+    const fl = (q, cls, id) => { const x1 = X(0), y1 = Y(0), x2 = X(q[0]), y2 = Y(q[1]), d = Math.hypot(x2 - x1, y2 - y1);
+      if (d < 2) return ""; const ex = (x2 - x1) / d, ey = (y2 - y1) / d, hl = Math.min(11, d * 0.4), bx = x2 - ex * hl, by = y2 - ey * hl;
+      return `<g class="vz-fl" data-id="${id}" data-b="${q.map((z) => +z.toFixed(9))}"><line x1="${x1}" y1="${y1}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" class="${cls}" stroke-width="3"/><polygon points="${P([[x2, y2], [bx - ey * hl * 0.5, by + ex * hl * 0.5], [bx + ey * hl * 0.5, by - ex * hl * 0.5]])}" class="${cls}" style="fill:currentColor" stroke-width="1"/></g>`; };
+    const coupe = (x1, y1, x2, y2, x0 = 4, X1 = 316, y0 = 4, Y1 = 228) => { let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+      for (const [p, q] of [[-dx, x1 - x0], [dx, X1 - x1], [-dy, y1 - y0], [dy, Y1 - y1]]) {
+        if (Math.abs(p) < 1e-12) { if (q < 0) return null; continue; }
+        const r = q / p; if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; } }
+      return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy]; };
+    const ctl = { st, kind: "matrice", MATS, Mt, ap, X, Y, u };
+    const draw = () => {
+      const A = MATS[st.m], M = Mt(), dA = A[0][0] * A[1][1] - A[0][1] * A[1][0], fin = st.p >= 100;
+      let g = "";
+      for (let i = -1; i <= 4; i++) g += L(X(i), 4, X(i), 228, "f-grid", 0.4);
+      for (let j = 0; j <= 3; j++) g += L(4, Y(j), 316, Y(j), "f-grid", 0.4);
+      // quadrillage transformé : images des droites x = i et y = j, coupées au cadre [4 ; 316] × [4 ; 228] (Liang-Barsky :
+      // un trait masqué par une découpe garderait sa vraie largeur et déborderait de l'écran à 360 px)
+      for (let i = -3; i <= 6; i++) for (const [p0, p1, k] of [[[i, -3], [i, 6], "x"], [[-3, i], [6, i], "y"]]) { const a = ap(M, p0), b = ap(M, p1), c = coupe(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]));
+        if (c) g += `<line x1="${c[0].toFixed(2)}" y1="${c[1].toFixed(2)}" x2="${c[2].toFixed(2)}" y2="${c[3].toFixed(2)}" class="f-blue vz-gr" stroke-width="${i === 0 ? 1.4 : 0.7}" opacity="${i === 0 ? 0.9 : 0.45}" data-l="${k}${i}"/>`; }
+      g += L(X(-1.4), Y(0), X(4.4), Y(0), "f-line", 1.2) + L(X(0), Y(-0.6), X(0), Y(3.8), "f-line", 1.2);
+      g += `<rect x="${X(0)}" y="${Y(1)}" width="${u}" height="${u}" class="f-line" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+      const sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map((q) => ap(M, q));
+      g += `<polygon points="${P(sq.map(([x, y]) => [X(x), Y(y)]))}" class="vz-a vz-img" opacity="0.85" data-pts="${sq.map((q) => q.map((z) => +z.toFixed(9)).join(",")).join(" ")}"/>`;
+      g += `<g style="color:var(--blue)">${fl(sq[1], "f-blue", "e1")}</g><g style="color:var(--gold-deep)">${fl(sq[3], "vz-courbe", "e2")}</g>`;
+      // la matrice A, colonnes colorées comme e₁ (bleu) et e₂ (or)
+      g += `<rect x="4" y="6" width="72" height="44" rx="6" style="fill:var(--card)" stroke="none" opacity="0.92"/>` + T(8, 32, "A =", "start", 12, "f-txt")
+        + `<path d="M 36 12 q -5 0 -5 5 v 22 q 0 5 5 5 M 72 12 q 5 0 5 5 v 22 q 0 5 -5 5" class="f-line" fill="none" stroke-width="1.3"/>`
+        + T(45, 25, nb(A[0][0]), "middle", 12, "f-txt f-blue") + T(45, 41, nb(A[1][0]), "middle", 12, "f-txt f-blue") + T(63, 25, nb(A[0][1]), "middle", 12, "f-txt vz-lab") + T(63, 41, nb(A[1][1]), "middle", 12, "f-txt vz-lab");
+      svg.innerHTML = g;
+      const [[a, b], [c, d]] = A, pr = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+      out.innerHTML = `<div class="small">① le carré unité (pointillé) : côtés e₁ = (1 ; 0) en bleu et e₂ = (0 ; 1) en or, aire 1</div>`
+        + (st.p > 0 ? `<div class="small">② A envoie e₁ sur sa 1re colonne <b class="f-blue">(${nb(a)} ; ${nb(c)})</b> et e₂ sur sa 2e colonne <b>(${nb(b)} ; ${nb(d)})</b></div>`
+          + `<div class="small">③ tout le quadrillage suit : les droites restent droites et parallèles, le carré devient un parallélogramme${fin && !dA ? ", ici tout aplati" : ""}</div>` : `<div class="small muted">Lance (▶) ou fais glisser le curseur.</div>`)
+        + (fin ? `<div class="small">④ aire du parallélogramme = |det A| = |ad − bc| = |${nb(a)} · ${nb(d)} − ${nb(b)} · ${pr(c)}| = <b class="vz-det">${nb(Math.abs(dA))}</b></div>`
+          + `<div><b class="vz-v">${dA === 0 ? "det A = 0 : tout le plan est écrasé sur une droite, les aires deviennent 0 : A n'a pas d'inverse." : dA === 1 || dA === -1 ? "Les aires ne changent pas : la figure glisse, mais garde son aire." : "A multiplie toutes les aires par " + nb(Math.abs(dA)) + "."}</b>${dA < 0 ? " det A < 0 : la figure est aussi <b>retournée</b> (e₁ et e₂ ont échangé leur côté)." : ""}</div>` : "");
+      if (+rg.value !== st.p) rg.value = st.p;
+    };
+    const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.m = m; st.p = calme() ? 100 : 0; draw(); });
+    ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
+    draw(); anime(box, { min: 0, max: 100, dur: 5, pas: 1 }, () => st.p, set);
+    box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi, matrice });
 })();
