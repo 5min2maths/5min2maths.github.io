@@ -90,6 +90,8 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 31. **PGDC = le plus grand carré qui pave le rectangle** (algorithme d'Euclide en carrés). [arith]
 32. **Puissances = doublements** (grain de riz sur l'échiquier). [puiss]
 33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc]
+34. **Arbre de factorisation = pommier** (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
+35. **La racine est une prison** (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
 
 ## France
 Reprendre les mêmes visualisations là où la notion existe en France (fractions, relatifs, Pythagore, Thalès, fonctions,
