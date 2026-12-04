@@ -143,7 +143,7 @@ const FR_WORDS = [
 [/\bapprentis\b/g, "élèves"],
 
 
-[/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] , [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"],
+[/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] , [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] ,
 [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
 [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
 
@@ -934,6 +934,11 @@ if (spec.radical) {
 
 const rr = raw.replace(/sqrt/gi, "√").replace(/^\((.*)\)(\/\d+)$/, "$1$2");
 const m = rr.match(/^-?(\d*)\*?√\(?(\d+)\)?(?:\/(\d+))?$/) || rr.match(/^-?(\d+)\/√\(?(\d+)\)?$/), sqf = (n) => { for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return false; return true; };
+
+
+const rad = "(\\d*)\\*?√\\(?(\\d+)\\)?", rat = "\\d+(?:\\/\\d+)?";
+const ms = rr.match(new RegExp("^\\(?-?" + rat + "[+-]" + rad + "\\)?(?:\\/\\d+)?$")) || rr.match(new RegExp("^\\(?-?" + rad + "[+-]" + rat + "\\)?(?:\\/\\d+)?$"));
+if (ms && sqf(+ms[2]) && +ms[2] > 1) return { status: "correct" };
 if (!(/^-?\d+(\/\d+|\.\d+)?$/.test(raw) || (m && sqf(+m[2])))) return { status: "form", message: "La valeur est juste ; simplifie : écris a√b avec b le plus petit possible (par exemple 6√3)." };
 }
 return { status: "correct" };

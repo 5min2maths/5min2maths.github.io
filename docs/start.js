@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "31e1567fd6";
+const BUILD = "b3f7796877";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -284,6 +284,9 @@ if (n.parentNode.closest && n.parentNode.closest(".act-inline, .lesson-card, .ac
 const nx = n.nextSibling && n.nextSibling.nodeType === 1 ? n.nextSibling.textContent : "";
 if (/^[\d?(]/.test(nx)) r = r.replace(/(\d|\))\s·\s*$/, "$1 × ");
 if (/^\s*·\s\d/.test(r) && !n.previousSibling) r = r.replace(/^(\s*)·\s/, "$1× ");
+
+
+r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, "$1 × ");
 }
 if (r !== v) n.nodeValue = r; }
 }
@@ -370,7 +373,8 @@ const DEMO_BASE = ["prio", "decadd", "decmul", "prop"];
 let demoGrade = null, demoSkip = [];
 
 
-const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : SYSTEMS.FR ? "FR" : "CH");
+let demoPick = null;
+const demoSys = () => (state && state.profile ? (state.profile.system === "FR" ? "FR" : "CH") : demoPick === "FR" && SYSTEMS.FR ? "FR" : "CH");
 const DEMO_GRADES = { CH: [[9, "9e"], [10, "10e"], [11, "11e"], [12, "Sec. II<small class=\"seg-sub\">Collège, MP</small>"]] , FR: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "Lycée"]] };
 function demoPoolFor(grade) {
 if (!grade) return DEMO_BASE.map((id) => [id, 1]);
@@ -403,6 +407,7 @@ h(`${brand}
   <p class="small muted app-spoken">${APP_NAME} se dit <i>${APP_SPOKEN}</i></p> <!-- 27.11 : nom dit, discret, au premier lancement -->
   <p class="muted"><b>Chaque jour, environ 5 minutes, à ton niveau.</b> Une question du jour choisie pour toi, une figure, une correction immédiate. Ton grade monte avec ton travail. Pas de compte, pas de nom : ta progression reste sur ton téléphone ; rien n'est envoyé sans ton accord, seulement des statistiques anonymes si tu dis oui (<a href="#" id="envoie-lien">ce que l'app envoie</a>).</p></div>
   <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app en 1 minute</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
+  ${SYSTEMS.FR && !(state && state.profile) ? `<div class="seg small" id="dsys">${[["CH", "🇨🇭 Suisse"], ["FR", "🇫🇷 France"]].map(([k, l]) => `<button aria-pressed="${demoSys() === k}" data-s="${k}">${l}</button>`).join("")}</div>` : "" }
   <div class="stack"><span class="small muted">Je suis en :</span><div class="seg" id="dgrade">${DEMO_GRADES[demoSys()].map(([g, l]) => `<button aria-pressed="${g === demoGrade}" data-v="${g}">${l}</button>`).join("")}</div></div>
   <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? n.label : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
   <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
@@ -446,6 +451,7 @@ inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
 document.getElementById("go").onclick = screenLevel;
 const redraw = () => { screenWelcome(); const d = document.getElementById("demo"); if (d && d.scrollIntoView) d.scrollIntoView({ block: "nearest" }); };
 document.getElementById("dskip").onclick = () => { demoSkip.push(q.id); redraw(); };
+app.querySelectorAll("#dsys button").forEach((b) => (b.onclick = () => { demoPick = b.dataset.s; demoGrade = null; demoSkip = []; screenWelcome(); }));
 app.querySelectorAll("#dgrade button").forEach((b) => (b.onclick = () => { demoGrade = +b.dataset.v; demoSkip = []; draft.system = demoSys(); draft.grade = demoGrade; draft.fromWelcome = demoGrade; redraw(); }));
 document.getElementById("privacy").onclick = () => screenPrivacy(screenWelcome);
 document.getElementById("envoie-lien").onclick = (e) => { e.preventDefault(); screenPrivacy(screenWelcome); };
@@ -1637,7 +1643,7 @@ $("st4").innerHTML = `<h3>Grades atteints (appareils)</h3>${L.length ? `<table c
 }
 
 
-const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; return p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; };
+const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; };
 function nowCard() {
 if (!Engine.nowActive(state)) return `<div class="stack now-in"><div class="eyebrow">📚 En ce moment en classe</div>
     <p class="small">Dis-moi ce que tu étudies en classe en ce moment : tes séances s'y concentreront.</p><button class="btn-primary btn-big" id="nowpick">Choisir mon chapitre</button></div>`;
@@ -1817,13 +1823,20 @@ return out;
 
 const LESSON_FR_COL = { quartiles: L_("Étendue et médiane", "Deux nombres pour résumer une série.", "Trie d'abord la série. Étendue : la plus grande valeur moins la plus petite. Médiane : la valeur du milieu ; avec un effectif pair, la moyenne des deux valeurs centrales.",
 ["2, 3, 5, 8, 9 : étendue \\(9 - 2 = 7\\), médiane \\(5\\)", "4, 6, 9, 13 : médiane \\(\\frac{6 + 9}{2} = 7{,}5\\)"], "Chercher la médiane sans avoir trié la série.") };
+
+
+
+
+
+const frG = (id) => { const E = typeof LESSON_FR_G !== "undefined" && LESSON_FR_G[id], p = state && state.profile; return (E && p && p.system === "FR" && E.find((e) => e.g.includes(p.grade))) || null; };
 const frCol = (id) => { const n = LESSON_FR_COL[id] && state && state.profile && state.profile.system === "FR" && NOTIONS.find((x) => x.id === id); return !!(n && n.labelFR && state.profile.grade < n.labelFR[0]); };
-const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : LESSONS[id]);
-const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frCol(id);
+const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : frG(id) ? frG(id).L : LESSONS[id]);
+const frNoAct = (id) => frCol(id) || !!(frG(id) && !frG(id).act);
+const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frNoAct(id);
 function lessonBody(id) {
 const L = lessonOf(id);
 if (!L) return "";
-const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frCol(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
+const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
 const act = activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
 return `<p>${L.intro}</p>${act || fig}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>
@@ -3305,7 +3318,7 @@ app.querySelectorAll("[data-dd]").forEach((b) => (b.onclick = () => { const v = 
 const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
 document.getElementById("ddb").onclick = back; const b0 = document.getElementById("ddb0"); if (b0) b0.onclick = back;
 }
-function screenCurious(q, back, from = "") {
+function screenCurious(q, back, from = "", nextFn) {
 if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
 if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
 const F = CUR_FAM[q.fam] || { label: "Question curieuse", ic: "🤔" };
@@ -3325,7 +3338,7 @@ h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · 
   </div>
   <button type="button" class="qrecap" id="qrecap" hidden aria-expanded="false"><span class="qr-tag">📌 Énoncé</span><span class="qr-txt">${boldData(q.q)}</span></button>
   ${"" }
-  <button class="btn-primary btn-big" id="cnext" hidden>${dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
+  <button class="btn-primary btn-big" id="cnext" hidden>${nextFn ? "🎲 Suivant au hasard" : dailyLeft("cur") ? "Un autre trésor caché" : "Le prochain trésor : demain"}</button>
   <button class="btn-ghost" id="cback">Retour</button>`);
 pageQ = q.code; bindRecap();
 const S = from ? sigOpen({ ev: "q", code: q.code, d: 0, kind: "curieux", fmt: from }) : null;
@@ -3372,13 +3385,13 @@ $("cfb").innerHTML = `<div class="fb hint pop">${r.status === "close" ? escT(r.m
 };
 $("cok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
 $("cidk").onclick = () => finish(false, true);
-$("cnext").onclick = () => openCur(back, from);
+$("cnext").onclick = () => (nextFn ? nextFn() : openCur(back, from));
 $("cback").onclick = back; $("cback0").onclick = back;
 }
 
 
 
-function screenHistory(k, back) {
+function screenHistory(k, back, nextFn) {
 
 
 
@@ -3392,7 +3405,7 @@ h(`${brand}${backTop("hback0")}<div class="eyebrow">📜 Chercheurs d'or · ${H.
       <div class="actions"><button class="btn-primary" id="hok">Vérifier</button><button class="btn-sec" id="hidk">Voir la réponse</button></div></div><div id="hfb" aria-live="polite"></div>
       ${scratchHtml() }</div><div id="hmore"></div>
     <p class="small muted">Lien avec : ${H.lien}</p></div>
-  <button class="btn-primary btn-big" id="hnext">${dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
+  <button class="btn-primary btn-big" id="hnext">${nextFn ? "🎲 Suivant au hasard" : dailyLeft("hist") ? "Une autre histoire" : "La prochaine histoire : demain"}</button>
   <button class="btn-ghost" id="hback">Retour</button>`);
 pageQ = "hist-" + k;
 typeset(app); bindScratch(null);
@@ -3416,7 +3429,7 @@ inp.oninput = () => previewOf(inp, prev, spec);
 bindKeypad(() => inp, () => previewOf(inp, prev, spec));
 $("hok").onclick = go; inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
 $("hidk").onclick = () => finish(false);
-$("hnext").onclick = () => openHist(back);
+$("hnext").onclick = () => (nextFn ? nextFn() : openHist(back));
 $("hback").onclick = back; $("hback0").onclick = back;
 window.scrollTo(0, 0);
 }
@@ -3640,8 +3653,8 @@ if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
 const sys = (state.profile && state.profile.system) || "CH";
 const cur = typeof CURIEUX !== "undefined" && typeof Curieux !== "undefined" ? CURIEUX.filter((c) => !c.sys || c.sys === sys) : [];
 const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, tir = Math.floor(Math.random() * (ids.length + cur.length + nh));
-if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back);
-if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back);
+if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back, "", () => screenRandom(back));
+if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back, () => screenRandom(back));
 let q = null;
 for (let k = 0; k < 20 && !q; k++) {
 const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);
@@ -3667,7 +3680,7 @@ return true;
 
 
 
-if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|v-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
+if (typeof window.__m2mMode === "function" && window.__m2mMode() !== "tout" && /^#(q-|l-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) {
 window.ensurePacks(null).catch(() => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); toast("Pas de connexion : cette page n'est pas encore sur cet appareil."); });
 return true;
 }
@@ -3682,7 +3695,7 @@ const mv = /^#v-([a-z]+)$/.exec(location.hash);
 if (mv && typeof VISU !== "undefined" && VISU.TITRES[mv[1]]) {
 const backV = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
 h(`${brand}<div class="eyebrow">👁 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
-VISU[mv[1]](document.getElementById("vz")); document.getElementById("vzback").onclick = backV;
+VISU.mount(document.getElementById("vz"), mv[1]); document.getElementById("vzback").onclick = backV;
 return true;
 }
 const m = /^#q-(.+)$/.exec(location.hash);

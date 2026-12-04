@@ -36,7 +36,15 @@ quartiles: [[/quartile|Q_1|Q_3|moustache/i, 10]],
 
 
 eq2fact: [["ramener-zero", 11], ["trinome", 11], ["trinome-simple", 11], ["erreur", 11], ["facteur-num", 11]],
-fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11]],
+fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11],
+
+
+
+[(q) => q.d === 4 && !q.fr, 11]],
+
+lectgraph: [[(q) => q.d === 4 && !q.fr && ["infeg", "supeg", "inf", "sup"].includes(q.ctx), 11]],
+
+volcone: [[(q) => q.d === 4 && /\bboules?\b|sphère/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ")), 9]],
 
 racinv: [["sqrt-lin", 99], ["sqrt-param", 99], ["inv-aff", 11]],
 
@@ -45,6 +53,8 @@ droites: [["systeme", 11]],
 cart: [["angle-droit", 11]],
 
 stats: [["notes6", 99]],
+
+utemps: [[/Genève|Lausanne|\bBerne\b/, 99]], probeq: [[/Genève|Lausanne|\bBerne\b/, 99]],
 
 pct: [["succ-*", 9]],
 
@@ -141,6 +151,13 @@ pct: 2, puiss: 2, rac: 3, distrib: 2, eq1: 2, affine: 2, racenc: 2, pctvar: 2, p
 const N = (id) => NOTIONS.find((x) => x.id === id);
 { const q = N("quartiles"); if (q) q.labelFR = [10, "Étendue, médiane"]; }
 { const q = N("droitesinter"); if (q) q.labelFR = [11, "Intersection de droites"]; }
+
+{ const q = N("symetries"); if (q && !q.labelFR) q.labelFR = [8, "Symétrie axiale et demi-tour"]; }
+{ const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
+
+for (const [id, lab] of [["quartiles", "Médiane"], ["symetries", "Translation, symétries"], ["lectgraph", "Lire et interpréter un graphique"], ["repere", "Repérage dans le plan et dans un pavé droit"], ["volcone", "Volumes de la pyramide et du cône"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 8: lab }); }
+
+for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents"], ["proba2", "Probabilités : contraire, deux épreuves"], ["simil", "Triangles semblables, homothéties"], ["diagr", "Histogrammes, diagrammes et moyennes"], ["repere", "Se repérer dans le plan, dans un pavé droit, sur une sphère"], ["eq2fact", "Équations x² = a, factoriser pour résoudre"], ["idrem", "Développer (a + b)(a − b), (a + b)², (a − b)²"], ["solides", "Solides : éléments, patrons, sections planes"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 9: lab }); }
 
 
 for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],

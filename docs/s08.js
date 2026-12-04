@@ -32,7 +32,7 @@ return CX(cx, PB("Un nombre est formé de " + X(d) + " dizaines, " + X(u) + " un
 "a) " + M(10 * d + " + " + u + " + " + N(t / 10) + " + " + N(m / 1000) + " = " + N(n)) + ". b) " + ce + ". c) " + X(r) + " (chiffre des millièmes : " + (m % 10) + ")."));
 }
 if (cx === "chrono") {
-const [sp, lo, hi] = pk([["Au slalom", 48, 75], ["Au 100 m nage libre", 56, 85], ["Au 400 m", 55, 72]]), nm = who();
+const [sp, lo, hi] = pk([["En luge", 44, 55], ["En luge double", 40, 50], ["Au kilomètre contre la montre (cyclisme sur piste)", 58, 70]]) , nm = who();
 let T; do { T = ri(lo, hi) * 1000 + ri(101, 999); } while (T % 10 < 2 || Math.floor(T / 10) % 10 < 2);
 const t = T / 1000, ce = Math.floor(T / 10) % 10, dx = Math.floor(T / 100), r = Math.round(T / 10) / 100;
 return CX(cx, PB(sp + ", le chronomètre électronique affiche pour " + nm + " : " + X(t) + " s.",

@@ -1334,9 +1334,9 @@ suitegeom: {
 retiens: { regle: "Suite arithmétique : \\(u_n = u_1 + (n - 1)r\\) et \\(S_n = \\frac{n(u_1 + u_n)}{2}\\). Géométrique : \\(u_n = u_1q^{n - 1}\\) et \\(S_n = u_1\\frac{q^n - 1}{q - 1}\\).", exemple: ["\\(1 + 3 + 5 + \\ldots + 29\\) : \\(29 = 1 + (n - 1) \\cdot 2\\), \\(n = 15\\) termes.", "\\(S = \\frac{15 \\cdot (1 + 29)}{2} = 225\\)"], piege: "De \\(u_1\\) à \\(u_n\\), on ajoute la raison \\(n - 1\\) fois." },
 predict: { q: "Combien vaut \\(1 + 2 + 3 + \\ldots + 100\\) ?", choices: ["5'050", "10'000", "5'000"], good: 0,
 why: "Gauss : on groupe 1 + 100, 2 + 99, … : 50 paires de somme 101, donc 5'050 = 100 · 101 ÷ 2." },
-defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule cette somme."],
+defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule la somme \\(1 + 3 + 5 + \\ldots + 29\\)."],
 play: toi(["u_n = 1 + (n − 1) · 2 = 29", "S = n(premier + dernier) ÷ 2"],
-[W(15, "1 + 2(n − 1) = 29 donne n = 15."), W(225, "15 · (1 + 29) ÷ 2 = 225 (c'est aussi 15²).")]),
+[W(15, "\\(1 + 2(n - 1) = 29\\) donne \\(n = 15\\)."), W(225, "\\(\\frac{15 \\cdot (1 + 29)}{2} = 225\\) (c'est aussi \\(15^2\\)).")]),
 },
 serie: {
 retiens: { regle: "Si \\(|q| < 1\\), \\(u_0 + u_0q + u_0q^2 + \\ldots = \\frac{u_0}{1 - q}\\). Un nombre périodique est une telle série.", exemple: ["\\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots = \\frac{1}{1 - \\frac{1}{2}} = 2\\)", "\\(0{,}\\overline{36} = \\frac{36}{100} \\cdot \\frac{1}{1 - \\frac{1}{100}} = \\frac{36}{99} = \\frac{4}{11}\\)"], piege: "La formule ne vaut que pour \\(|q| < 1\\) ; sinon la somme n'a pas de limite." },

@@ -1707,7 +1707,7 @@ h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ?
   <button class="btn-primary btn-big" id="go" hidden>${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
 const $ = (s) => document.getElementById(s);
 if (inSess) $("lstop").onclick = sessStop;
-if (vz) VISU[vz]($("vz"));
+if (vz) VISU.mount($("vz"), vz);
 const reveal = (el) => { el.hidden = false; el.classList.add("pop"); setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
 const finish = () => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3")); typeset($("s3")); } $("go").hidden = false; };
 
@@ -1731,7 +1731,7 @@ setGoal(X.lab(0) + goalSep() + A.defis[0]);
 reveal($("s2"));
 A.play($("play"), (k, msg) => {
 const more = k + 1 < A.defis.length;
-$("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`;
+$("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb"));
 if (typeof sig !== "undefined" && sig && sig.ev === "lecon") sigAide(sig, "f");
 
 

@@ -72,31 +72,31 @@ return svg(320, 96, g, "segments de longueurs √12 et √27"); };
 
 Object.assign(ACTIVE, {
 rac: {
-predict: { q: "Combien vaut √(9 + 16) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine, √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !" },
+predict: { q: "Combien vaut \\(\\sqrt{9 + 16}\\) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine : \\(\\sqrt{25} = 5\\). Ce n'est pas \\(\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7\\) !" },
 defis: ["Agrandis le carré jusqu'à une aire de 49.", "Maintenant c'est un cube : agrandis-le jusqu'à un volume de 125.", "Retour au carré : quel est le plus grand côté entier dont l'aire reste sous 50 ?"],
 play: hunt({ label: "Côté", start: 2, min: 1, max: 8,
 show: (x, s) => s === 1 ? cube(x, "f-fill") + plain("arête " + x + " → volume " + x + "³ = " + x + " · " + x + " · " + x + " = <b>" + x ** 3 + "</b>")
 : square(x, s === 2 && x * x > 50 ? "f-fill2" : "f-fill") + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")),
-wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7. La racine carrée donne le côté du carré."),
-W(5, "Arête 5 : 5 · 5 · 5 = 125, donc ∛125 = 5. La racine cubique donne l'arête du cube."),
-W(7, "7² = 49 < 50 < 64 = 8² : donc √50 est entre 7 et 8.")] }),
+wins: [W(7, "Côté 7 : \\(7^2 = 49\\), donc \\(\\sqrt{49} = 7\\). La racine carrée donne le côté du carré."),
+W(5, "Arête 5 : \\(5 \\cdot 5 \\cdot 5 = 125\\), donc \\(\\sqrt[3]{125} = 5\\). La racine cubique donne l'arête du cube."),
+W(7, "\\(7^2 = 49 < 50 < 64 = 8^2\\), donc \\(\\sqrt{50}\\) est entre 7 et 8.")] }),
 },
 racprop: {
 
 retiens: { regle: "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\). La racine cubique suit la même règle pour le produit : \\(\\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{ab}\\).", exemple: ["\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} = 4\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\)."] },
-predict: { q: "Laquelle de ces égalités est vraie ?", choices: ["√9 · √16 = √(9 · 16)", "√9 + √16 = √(9 + 16)", "les deux"], good: 0,
-why: "√9 · √16 = 3 · 4 = 12, et √144 = 12 aussi. Mais √9 + √16 = 7, alors que √25 = 5. La racine d'un produit est le produit des racines ; pour une somme, ça ne marche pas." },
-defis: ["Le rectangle a pour côtés √2 et √8. Calcule son aire √2 · √8.", "Un carré a une aire de 72. Son côté s'écrit a√2 : trouve a.", "√12 + √27 = a√3 : trouve a.", "Même règle du produit pour les racines cubiques : calcule ∛2 · ∛4."],
+predict: { q: "Laquelle de ces égalités est vraie ?", choices: ["\\(\\sqrt{9} \\cdot \\sqrt{16} = \\sqrt{9 \\cdot 16}\\)", "\\(\\sqrt{9} + \\sqrt{16} = \\sqrt{9 + 16}\\)", "les deux"], good: 0,
+why: "\\(\\sqrt{9} \\cdot \\sqrt{16} = 3 \\cdot 4 = 12\\), et \\(\\sqrt{144} = 12\\) aussi. Mais \\(\\sqrt{9} + \\sqrt{16} = 7\\), alors que \\(\\sqrt{25} = 5\\). La racine d'un produit est le produit des racines ; pour une somme, ça ne marche pas." },
+defis: ["Le rectangle a pour côtés \\(\\sqrt{2}\\) et \\(\\sqrt{8}\\). Calcule son aire \\(\\sqrt{2} \\cdot \\sqrt{8}\\).", "Un carré a une aire de 72. Son côté s'écrit \\(a\\sqrt{2}\\) : trouve \\(a\\).", "\\(\\sqrt{12} + \\sqrt{27} = a\\sqrt{3}\\) : trouve \\(a\\).", "Même règle du produit pour les racines cubiques : calcule \\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4}\\)."],
 play: hunt({ ask: true, label: "Ta réponse",
 blank: (s) => [rect28(null), sq72(null), seg3(null), plain("∛2 · ∛4 = ?")][s],
 show: (x, s) => [rect28(x) + plain("tu proposes " + nb(x) + " ; " + nb(x) + "² = " + nb(x * x) + " (il faut 2 · 8 = 16)"),
 sq72(x) + plain(nb(x) + " × " + nb(x) + " carrés d'aire 2 = " + nb(2 * x * x) + " (il faut 72)"),
 seg3(x) + plain("√12 + √27 ≈ 8,66 ; " + nb(x) + "√3 ≈ " + nb(+(x * Math.sqrt(3)).toFixed(2))),
 plain("tu proposes " + nb(x) + " ; " + nb(x) + "³ = " + nb(x ** 3) + " (il faut 2 · 4 = 8)")][s],
-wins: [W(4, "√2 · √8 = √(2 · 8) = √16 = 4. Le produit de deux racines est la racine du produit."),
-W(6, "72 = 36 · 2, donc √72 = √36 · √2 = 6√2. On sort le plus grand carré parfait (36 carrés d'aire 2)."),
-W(5, "√12 = 2√3 et √27 = 3√3, donc la somme vaut 5√3. On n'additionne que des racines semblables."),
-W(2, "∛2 · ∛4 = ∛8 = 2, car 2³ = 8. La racine cubique suit la même règle pour le produit.")] }),
+wins: [W(4, "\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{2 \\cdot 8} = \\sqrt{16} = 4\\). Le produit de deux racines est la racine du produit."),
+W(6, "\\(72 = 36 \\cdot 2\\), donc \\(\\sqrt{72} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}\\). On sort le plus grand carré parfait (36 carrés d'aire 2)."),
+W(5, "\\(\\sqrt{12} = 2\\sqrt{3}\\) et \\(\\sqrt{27} = 3\\sqrt{3}\\), donc la somme vaut \\(5\\sqrt{3}\\). On n'additionne que des racines semblables."),
+W(2, "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\), car \\(2^3 = 8\\). La racine cubique suit la même règle pour le produit.")] }),
 },
 });
 })();

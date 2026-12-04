@@ -135,8 +135,12 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .qmeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-soft); }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 0.78rem; }
 .dots { display: inline-flex; gap: 3px; }
-.dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: inline-block; }
-.dots i.on { background: var(--blue); }
+/* 03.12 (choix de l'enseignant, planche « difficulté », option C) : la difficulté en GEMMES bleues taillées (pierre de la mine,
+   distincte des pépites dorées qui comptent ce que l'élève gagne) au lieu de points ; silhouette par clip-path, reflet par dégradé. */
+.dots { align-items: center; }
+.dots i { width: 10px; height: 9px; display: inline-block; clip-path: polygon(22% 0, 78% 0, 100% 34%, 50% 100%, 0 34%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .55) 0 30%, transparent 31%), var(--line); }
+.dots i.on { background: linear-gradient(160deg, rgba(255, 255, 255, .45) 0 30%, transparent 31%), linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, .25) 50%, transparent 51%), var(--blue); }
 .qtext { font-size: 1.12rem; }
 .figwrap { display: flex; justify-content: center; }
 .fig { width: 100%; max-width: calc(340px * var(--fs)); height: auto; }
@@ -1239,6 +1243,34 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 /* 02.12 : sujet blanc d'évaluation bilan en trois niveaux (★ application directe, ★★ enchaînements, ★★★ problèmes) */
 .evc-st { color: var(--gold-ink); font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
 .evc-lv-h { margin: 6px 0 0; font-size: 1rem; border-left: 4px solid var(--gold); padding-left: 8px; }
+/* 04.12 : factorisation (tuile en trop), système, Archimède (filet versé), fréquence (courbe) ; choix entre deux visualisations */
+.fig .vz-trop { stroke: var(--bad); stroke-width: 2.4; }
+.fig .vz-verse { stroke: var(--blue); stroke-width: 4; opacity: 0.6; stroke-linecap: round; }
+.fig .vz-courbe { stroke: var(--gold-deep); stroke-width: 2; }
+.vz-quel button { min-height: 44px; }
+/* 04.12 après-midi : arbre de probabilités (boules rouges / vertes), homothétie (points de départ creux), textes pâles, choix de branche */
+.fig .vz-rouge { fill: #d9443a; }
+.fig .vz-verte { fill: #2b8f50; }
+.fig text.vz-on { fill: #fff; font-family: var(--font-body); font-weight: 700; }
+.fig .vz-pt-m { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.fig text.muted { fill: var(--ink-soft); }
+.vz-br button { min-height: 44px; }
+.vz-charge { margin: 0; }
+/* 04.12, Collège : visualisations du Collège (parabole : zéros verts ; cercle trigonométrique, vecteurs, réciproque…) */
+.fig .vz-zero { fill: var(--ok); stroke: var(--card); stroke-width: 1.5; }
+.fig .vz-vu { stroke: var(--blue); fill: var(--blue); }
+.fig .vz-vv { stroke: var(--gold-deep); fill: var(--gold-deep); }
+.fig .vz-vs { stroke: var(--margin); fill: var(--margin); }
+.fig .vz-copie { opacity: 0.6; }
+.fig .vz-p { fill: var(--blue); }
+.fig .vz-c2 { fill: var(--blue); fill-opacity: 0.38; stroke: var(--blue); stroke-width: 1.2; }
+.fig .vz-morceau { stroke-width: 1; }
+.fig .vz-milieu { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+.fig text.vz-vu { fill: var(--blue); stroke: var(--card); }
+.fig text.vz-vv { fill: var(--gold-deep); stroke: var(--card); }
+.fig text.vz-vs { fill: var(--margin); stroke: var(--card); }
+.vz-vec { position: relative; display: inline-block; font-weight: 700; }
+.vz-vec::before { content: "→"; position: absolute; left: 0; right: 0; top: -0.72em; font-size: 0.75em; line-height: 1; text-align: center; }
 
 /* ---------------- Espace parent (24.11, src/parents.js) ---------------- */
 .par-list { margin: 4px 0 8px; padding: 0; list-style: none; display: grid; gap: 4px; }
@@ -1350,18 +1382,19 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "glo
 <script>
 (function () {
   // Chargement dans l'ordre des sources (27.11, agent ordre ; build.py, tools/poids.md). S = segments (ordre de JS),
-  // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève).
-  var V = "31e1567fd6", S = ["s00.js","s01.js","s02.js","s03.js","s04.js","s05.js","s06.js","s07.js","s08.js","s09.js","s10.js","s11.js","s12.js","s13.js","s14.js","s15.js","s16.js","s17.js","s18.js","s19.js","s20.js","s21.js","s22.js","s23.js","s24.js","s25.js","s26.js","s27.js","s28.js","s29.js","s30.js","s31.js","s32.js","s33.js","s34.js","s35.js","s36.js","s37.js","s38.js","s39.js","s40.js","s41.js","s42.js","s43.js","s44.js","s45.js","s46.js","s47.js","s48.js","s49.js","s50.js","s51.js","s52.js","s53.js","s54.js","s55.js","s56.js","s57.js","s58.js","s59.js","s60.js","s61.js","s62.js","s63.js","s64.js","s65.js","s66.js","s67.js","s68.js","s69.js","s70.js","s71.js","s72.js","s73.js","s74.js","s75.js","s76.js","s77.js","s78.js","s79.js","s80.js","s81.js","s82.js","s83.js","s84.js","s85.js","s86.js","s87.js","s88.js","s89.js","s90.js","s91.js"], C = {"9":[0,1,4,5,6,8,10,12,13,17,20,24,26,28,40,41,50,52,53,61,62,63,65,74,75,77,79,81,86,88,90],"10":[0,1,2,4,5,6,7,8,10,12,13,14,16,17,18,20,23,24,26,27,28,40,50,52,53,54,61,63,64,65,74,75,76,77,78,79,80,81,86,88,90],"11":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,23,24,26,27,28,37,39,40,50,52,53,54,55,57,61,63,65,74,75,76,77,78,79,80,81,86,88,90],"12":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,36,37,38,39,40,48,52,53,54,58,59,60,61,63,65,67,74,75,76,77,78,79,80,81,86,88,90],"13":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,68,74,75,76,77,78,79,80,81,82,84,86,88,90],"14":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,33,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,69,70,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90],"15":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,33,34,35,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,69,71,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90],"12mp":[0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,37,38,39,40,48,51,52,53,54,58,60,61,63,65,66,74,75,76,77,78,79,80,81,86,88,90],"13mp":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,36,40,43,47,48,51,52,53,54,58,60,61,63,65,66,74,75,76,77,78,79,80,81,82,86,88,90],"14mp":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33,36,37,38,39,40,43,47,48,51,52,53,54,58,60,61,63,65,66,67,69,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90],"15mp":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33,34,35,36,37,38,39,40,43,47,48,51,52,53,54,58,60,61,63,65,66,67,69,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90],"FRc":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,89,90],"FRl":[0,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,36,40,42,43,44,45,46,47,48,49,51,52,53,54,58,60,61,63,65,67,69,74,75,76,77,78,79,80,81,82,84,85,86,87,88,89,90]}, X = [56,73,91], U = [0,4,6,12,40,52,65,74,88,90], T = [], done = [], mode = "";
+  // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève),
+  // Z = paquet « v » (04.12 : code des visualisations, chargé à la première ouverture d'une visualisation, VISU.load).
+  var V = "b3f7796877", S = ["s00.js","s01.js","s02.js","s03.js","s04.js","s05.js","s06.js","s07.js","s08.js","s09.js","s10.js","s11.js","s12.js","s13.js","s14.js","s15.js","s16.js","s17.js","s18.js","s19.js","s20.js","s21.js","s22.js","s23.js","s24.js","s25.js","s26.js","s27.js","s28.js","s29.js","s30.js","s31.js","s32.js","s33.js","s34.js","s35.js","s36.js","s37.js","s38.js","s39.js","s40.js","s41.js","s42.js","s43.js","s44.js","s45.js","s46.js","s47.js","s48.js","s49.js","s50.js","s51.js","s52.js","s53.js","s54.js","s55.js","s56.js","s57.js","s58.js","s59.js","s60.js","s61.js","s62.js","s63.js","s64.js","s65.js","s66.js","s67.js","s68.js","s69.js","s70.js","s71.js","s72.js","s73.js","s74.js","s75.js","s76.js","s77.js","s78.js","s79.js","s80.js","s81.js","s82.js","s83.js","s84.js","s85.js","s86.js","s87.js","s88.js","s89.js","s90.js","s91.js","s92.js","s93.js","s94.js","s95.js","s96.js","s97.js","s98.js","s99.js","s100.js"], C = {"9":[0,1,4,5,6,8,10,12,13,17,20,24,26,28,40,41,50,52,53,61,62,63,65,74,75,77,79,81,86,87,89,92,99],"10":[0,1,2,4,5,6,7,8,10,12,13,14,16,17,18,20,23,24,26,27,28,40,50,52,53,54,61,63,64,65,74,75,76,77,78,79,80,81,86,87,89,92,99],"11":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,23,24,26,27,28,37,39,40,50,52,53,54,55,57,61,63,65,74,75,76,77,78,79,80,81,86,87,89,92,99],"12":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,36,37,38,39,40,48,52,53,54,58,59,60,61,63,65,67,74,75,76,77,78,79,80,81,86,87,90,92,99],"13":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,68,74,75,76,77,78,79,80,81,82,84,86,87,90,92,99],"14":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,33,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,69,70,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90,92,99],"15":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,33,34,35,36,37,38,39,40,48,52,53,54,58,60,61,63,65,67,69,71,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90,92,99],"12mp":[0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,37,38,39,40,48,51,52,53,54,58,60,61,63,65,66,74,75,76,77,78,79,80,81,86,87,90,92,99],"13mp":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,36,40,43,47,48,51,52,53,54,58,60,61,63,65,66,74,75,76,77,78,79,80,81,82,86,87,90,92,99],"14mp":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33,36,37,38,39,40,43,47,48,51,52,53,54,58,60,61,63,65,66,67,69,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90,92,99],"15mp":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33,34,35,36,37,38,39,40,43,47,48,51,52,53,54,58,60,61,63,65,66,67,69,72,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,90,92,99],"FRc":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,90,92,93,99],"FRl":[0,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,36,40,42,43,44,45,46,47,48,49,51,52,53,54,58,60,61,63,65,67,69,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90,92,93,99],"FR5":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,90,92,93,94,95,99],"FR4":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,90,92,93,94,95,96,99],"FR3":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,90,92,93,94,95,96,97,99],"FR10":[0,1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34,36,40,42,43,44,45,46,47,48,49,51,52,53,54,58,60,61,63,65,67,69,74,75,76,77,78,79,80,81,82,84,85,86,87,88,90,92,93,98,99],"FR6":[0,1,2,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,32,40,42,43,44,46,47,48,49,51,52,53,54,58,60,61,63,65,74,75,76,77,78,79,80,81,82,86,87,88,90,92,93,94,99]}, X = [56,73,100], U = [0,4,6,12,40,52,65,74,86,92,99], Z = [91], T = [], done = [], mode = "";
   for (var i = 0; i < S.length; i++) T.push(i);
-  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U }; // pour les tests
+  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
-    if (p.system === "FR") { var f = +p.grade <= 9 ? "FRc" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
+    if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade === 7 && C.FR5 ? "FR5" : +p.grade === 8 && C.FR4 ? "FR4" : +p.grade === 9 && C.FR3 ? "FR3" : +p.grade <= 9 ? "FRc" : +p.grade === 10 && C.FR10 ? "FR10" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
     var g = +p.grade, k = g + (p.track === "mp" && g >= 12 ? "mp" : "");
     return C[k] ? k : null;
   }
   function segs(p) { var k = cle(p); return k ? C[k] : T; } // classe inconnue : tout (= sources complètes)
-  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0; }); }
+  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0 && Z.indexOf(i) < 0; }); } // paquets à la demande (x, v) : hors du code de la classe
   function url(i) { return S[i] + "?v=" + V; }
   // Code exécuté identique à celui des sources pour cette classe (tout, ou exactement ses segments, dans l'ordre).
   window.packsOk = function (p) { if (mode === "tout") return true; var a = sansX(done), b = sansX(segs(p)); return a.length === b.length && a.every(function (x, j) { return x === b[j]; }); };
@@ -1386,18 +1419,19 @@ window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "glo
       return new Promise(function () {});
     });
   };
-  // Paquet « x » à la demande, ajouté à la fin (indépendant du reste : rien ne le redéfinit, il ne redéfinit rien).
-  var px = null;
+  // Paquets « x » et « v » à la demande, ajoutés à la fin (indépendants du reste : rien ne les redéfinit, ils ne redéfinissent rien).
+  var pk = {};
   window.loadPack = function (k) {
-    if (k !== "x") return Promise.reject(new Error("paquet " + k));
-    if (!px) px = charge(X).then(function () { try { window.dispatchEvent(new Event("m2m-pack")); } catch (e) {} }, function (e) { px = null; throw e; });
-    return px;
+    var L = k === "x" ? X : k === "v" ? Z : null;
+    if (!L) return Promise.reject(new Error("paquet " + k));
+    if (!pk[k]) pk[k] = charge(L).then(function () { if (k === "x") try { window.dispatchEvent(new Event("m2m-pack")); } catch (e) {} }, function (e) { pk[k] = null; throw e; });
+    return pk[k];
   };
   var st = null, o = null;
   try { st = JSON.parse(localStorage.getItem("5m2m.v1")); } catch (e) {}
   try { o = JSON.parse(sessionStorage.getItem("m2m-ordre")); sessionStorage.removeItem("m2m-ordre"); } catch (e) {}
   var first;
-  if ((o && o.tout) || /^#(q-|l-|v-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) first = T;
+  if ((o && o.tout) || /^#(q-|l-|auteur|decouvrir|parents?\b|enseignants)/.test(location.hash)) first = T; // 04.12 : #v-… = code de la classe + paquet « v »
   else if (o && o.p && cle(o.p)) { window.__reprise = o.p; first = segs(o.p); }
   else first = st && st.profile ? segs(st.profile) : U;
   if (first === T) mode = "tout";
