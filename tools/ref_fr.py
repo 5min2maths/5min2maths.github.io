@@ -44,7 +44,8 @@ ORDRE_LY = ["Automatismes", "Nombres et calculs", "Algèbre", "Algèbre et géom
 # 6e.NC.02 unités de numération (decread : nombre de centièmes, de dizaines…), 6e.NC.17 sens du produit de deux décimaux
 # (decmul : 0,4 × 0,3 = 0,1 × 0,1 × 12, aire d'un rectangle), 6e.NC.39 sens d'un pourcentage (pct : a % = a/100, 25 % = ¼),
 # 6e.PF.04 tableau de proportionnalité (proptab : compléter, reconnaître ; prop).
-SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04"}
+# 04.12 (/contenu, 3e française) : 3e-2019.NC.05 décomposer en produit de facteurs premiers (premiers, formes de 3e « decomp3 »).
+SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05"}
 
 
 def known_ids():

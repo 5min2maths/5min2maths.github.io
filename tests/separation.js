@@ -153,6 +153,41 @@
     }
   } catch (e) { f4.push("EXC " + e.message); }
   if (f4.length) errs.push("ÉCHEC 4e française : " + [...new Set(f4)].slice(0, 12).join(" ; "));
+  /* 04.12 (/contenu, 3e française « prête pour le test », morceau fr3 de src/fr_act.js ; référentiel : attendus 2019) : même
+     contrôle en 3e (q.fr = [9]) ; en 3e, ni quartiles, ni inéquations, ni vecteurs, ni réunion / intersection d'événements, ni
+     racine cubique ou simplifiée (3√5), ni tableau de variations, ni composée, ni tangente à un cercle ; « irréductible » (pas
+     « simplifiée au maximum ») ; notions retirées (FR_HIDE[9]) absentes ; défis de fimg et lectgraph hors programme non servis
+     en 3e ; défis de volcone sans boule en 4e. */
+  const f3 = [];
+  try {
+    if (typeof PRETFR3 === "undefined" || PRETFR3.length < 50) f3.push("PRETFR3 absent ou incomplet");
+    else {
+      const st3 = Engine.newState({ system: "FR", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(st3); const sv = state; state = st3;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      const H3 = /[Qq]uartile|\\cap\b|\\cup\b|arbre (?:de probabilit|pondéré)|vecteur|\\vec\b|\\overrightarrow|\\sqrt\[3\]|racine cubique|\d\s*\\sqrt|tableau de variations|in[ée]quation|discriminant|forme canonique|f\(f\(|\\circ\b|tangente (?:en|à|au)\b|tangentes\b|syst[èe]me d'équations|aire d'une sphère/;
+      for (const id of PRETFR3) { const T = TECH[id]; if (!T || T.length < 3) { f3.push(id + " : TECH de 3e absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st3, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f3.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(9))) f3.push(id + "@" + d + " forme hors du morceau fr3 " + q.ctx);
+            if (H3.test(String(q.q) + " " + String(q.sol || ""))) f3.push(id + "@" + d + " hors programme de 3e " + q.ctx);
+            if (/simplifiée au maximum/.test(q.q)) f3.push(id + "@" + d + " « simplifiée au maximum » en 3e (irréductible)"); }
+          if (fm.size < 4 || tk.size < 3) f3.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const ids = Engine.catalog(st3.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const id of ids) if (!PRETFR3.includes(id)) f3.push(id + " : notion de 3e hors du morceau fr3");
+      for (const id of ["cercthales", "milieux", "ineq1", "vecgeo"]) if (ids.includes(id)) f3.push(id + " : notion retirée de la 3e (FR_HIDE) encore au catalogue");
+      for (const r of Referentiel.list(st3.profile, 9)) { if (!Referentiel.plan(st3.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f3.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f3.push("Jour J : pas de question " + r.code); }
+      for (const id of ["fimg", "lectgraph"]) for (let sd = 1; sd <= 12; sd++) { const q = Engine.make(st3, id, 4, sd); const t = String(q.q) + " " + String(q.sol || "") + " " + (q.parts || []).map((x) => x.label).join(" "); if (/f\(f\(|\\cup|\\le\b|\\ge\b/.test(t)) f3.push("défi hors programme de 3e servi : " + id + " " + q.ctx); }
+      state = sv;
+      const st4 = Engine.newState({ system: "FR", grade: 8, track: "college", minutes: 5 }); Engine.autoInit(st4); state = st4;
+      for (let sd = 1; sd <= 20; sd++) { const q = Engine.make(st4, "volcone", 4, sd); const t = String(q.q) + " " + (q.parts || []).map((x) => x.label).join(" "); if (q.d === 4 && /\bboules?\b|sphère/.test(t)) f3.push("défi de volcone avec une boule servi en 4e (" + q.ctx + ")"); }
+      state = sv;
+      for (const P of [{ system: "CH", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 6, track: "college" }, { system: "FR", grade: 7, track: "college" }, { system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 10, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        for (const id of PRETFR3) for (const d of [1, 2, 3]) for (let sd = 1; sd <= 3; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(9) && !q.fr.includes(P.grade)) f3.push("forme de 3e servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+      if (!Engine.catalog({ system: "FR", grade: 10, track: "college" }).some((c) => c.id === "ineq1")) f3.push("ineq1 retiré aussi de la 2nde");
+    }
+  } catch (e) { f3.push("EXC " + e.message); }
+  if (f3.length) errs.push("ÉCHEC 3e française : " + [...new Set(f3)].slice(0, 12).join(" ; "));
   const out = (keys.length || errs.length ? "ÉCHEC " + keys.length + " marqueurs de l'autre système\n" : "ok séparation France / romand\n") + errs.join("\n") + "\n" +
     Object.entries(byScr).map(([k, v]) => k + " : " + [...v].join(", ")).join("\n") + (detail ? "\n\n" + keys.map((k) => k + " → « " + found[k] + " »").join("\n") : "");
   document.getElementById("out").textContent = out;

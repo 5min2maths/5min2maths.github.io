@@ -31,6 +31,10 @@ MAP = {
     # 3e (attendus 2019)
     "3e-2019.NC.02": ["fracops", "autodnb"], "3e-2019.NC.07": ["premiers", "divcrit"], "3e-2019.NC.10": ["idrem", "factor", "autodnb"],
     "3e-2019.PF.01": ["linfn"], "3e-2019.PF.12": ["linfn"], "3e-2019.PF.09": ["affine", "linfn"], "3e-2019.PF.02": ["pctvar", "linfn"],
+    # 04.12 (/contenu, 3e française « prête pour le test ») : se repérer sur une sphère (repere, formes de 3e) ; deux épreuves (proba2) ;
+    # proportionnalité en géométrie (Thalès, triangles semblables, homothéties) ; passer d'une représentation d'une fonction à une autre
+    "3e-2019.EG.03": ["repere"], "3e-2019.DP.04": ["proba", "proba2"], "3e-2019.PF.03": ["prop", "thales", "simil"],
+    "3e-2019.PF.05": ["fimg", "tabval", "lectgraph"], "3e-2019.PF.06": ["fimg", "tabval", "lectgraph"], "3e-2019.PF.07": ["fimg", "tabval", "lectgraph"],
     # 2nde (2026)
     "2nde.AP.03": ["algopy"], "2nde.AP.06": ["algopy"], "2nde.AP.07": ["algopy", "stats"], "2nde.AP.08": ["algopy"], "2nde.NC.10": ["ratio", "tauxevol", "compdiff"], "2nde.AU.01": ["compdiff"],
     "2nde.GE.01": ["vect3e"], "2nde.GE.02": ["vect3e"], "2nde.GE.03": ["vect3e"], "2nde.GE.05": ["vect3e"], "2nde.GE.06": ["vect3e", "vecgeo"], "2nde.GE.07": ["vect3e", "cart"],
@@ -58,12 +62,12 @@ MAP = {
     "Tle.SP.01": ["probarbre", "binom"], "Tle.SP.02": ["binom", "binomiale"], "Tle.SP.03": ["binom", "binomiale"], "Tle.SP.06": ["sommeva"], "Tle.SP.07": ["sommeva"],
 }
 # Couverture partielle (la notion ne traite qu'une partie de l'attendu)
-PARTIEL = {"2nde.AN.12", "6e.NC.42", "6e.NC.26", "3e-2019.NC.07", "2nde.AP.08", "1re.AN.05", "6e.EG.02", "6e.EG.17", "5e.EG.28", "1re.AN.13", "1re.GE.08", "1re.SP.04", "2nde.SP.10",
+PARTIEL = {"2nde.AN.12", "6e.NC.42", "6e.NC.26", "2nde.AP.08", "1re.AN.05", "6e.EG.02", "6e.EG.17", "5e.EG.28", "1re.AN.13", "1re.GE.08", "1re.SP.04", "2nde.SP.10",
            "Tle.AG.06", "Tle.AG.12", "Tle.AN.12"}  # 25.11 (agent trous) : Tle.AN.21 complet (y' = ay + f, eqdiff)
 # Attendu couvert en partie seulement tant que la notion indiquée manque (notions créées par agent/frfin, 25.11 au soir)
 SANS = {"1re.AN.09": "posrelc", "2nde.NC.10": "compdiff"}
 # Non saisissables en plus de ceux du JSON : Python (listes) en Tle
-NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04", "4e-2019.PI.07"}  # 04.12 : bloc personnalisé (programmation), non saisissable
+NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04", "4e-2019.PI.07", "3e-2019.PI.07"}  # 04.12 : bloc personnalisé (programmation), non saisissable
 
 
 def load(path):

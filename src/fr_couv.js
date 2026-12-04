@@ -36,7 +36,14 @@ const HORS_FR = {
   /* 26.11 (audit lycée, tools/archive/audit_fr_lycee_26-11.md) : 2nde 2026 = produit nul, x² = a, forme factorisée donnée ; la
      factorisation d'un trinôme (racines par somme et produit, discriminant) et la forme canonique sont de 1re (1re.AL). */
   eq2fact: [["ramener-zero", 11], ["trinome", 11], ["trinome-simple", 11], ["erreur", 11], ["facteur-num", 11]],
-  fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11]],
+  fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11],
+    /* 04.12 (/contenu, 3e française) : défis de fimg = composée f(f(x)) et forme canonique (2nde) ; défis de lectgraph =
+       inéquations f(x) ≤ g(x) lues sur un graphique (2nde) : hors des attendus 2019 de 3e (la 3e passe au niveau 3). En 3e
+       seulement (Engine.curProf, profil du tirage en cours, posé par Engine.build) : les autres classes ne changent pas. */
+    [(q) => q.d === 4 && typeof Engine !== "undefined" && !!Engine.curProf && Engine.curProf.grade === 9, 99]],
+  lectgraph: [[(q) => q.d === 4 && typeof Engine !== "undefined" && !!Engine.curProf && Engine.curProf.grade === 9 && ["infeg", "supeg", "inf", "sup"].includes(q.ctx), 99]],
+  /* 04.12 (/contenu, rapport fr4 « Reste ») : défis de volcone qui parlent de boule ou de sphère (volume d'une boule : 3e.GM.01) : pas avant la 3e */
+  volcone: [[(q) => q.d === 4 && /\bboules?\b|sphère/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ")), 9]],
   /* équations avec radical (√x = x − 12, solutions parasites) : hors programme français ; 12/x = x − 1 : trinôme (1re) */
   racinv: [["sqrt-lin", 99], ["sqrt-param", 99], ["inv-aff", 11]],
   /* systèmes linéaires retirés du programme de 2nde 2026 : intersection de droites données par leur équation réduite (droitesinter) */
@@ -148,6 +155,8 @@ const UPFR = {
   { const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
   /* 04.12 (/contenu, 4e française) : libellés de 4e (n.labelG[8], Engine.catalog) : contenus de 2019 seulement */
   for (const [id, lab] of [["quartiles", "Médiane"], ["symetries", "Translation, symétries"], ["lectgraph", "Lire et interpréter un graphique"], ["repere", "Repérage dans le plan et dans un pavé droit"], ["volcone", "Volumes de la pyramide et du cône"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 8: lab }); }
+  /* 04.12 (/contenu, 3e française) : libellés de 3e (attendus 2019 : ni variations, ni réunion d'événements) */
+  for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents"], ["proba2", "Probabilités : contraire, deux épreuves"], ["simil", "Triangles semblables, homothéties"], ["diagr", "Histogrammes, diagrammes et moyennes"], ["repere", "Se repérer dans le plan, dans un pavé droit, sur une sphère"], ["eq2fact", "Équations x² = a, factoriser pour résoudre"], ["idrem", "Développer (a + b)(a − b), (a + b)², (a − b)²"], ["solides", "Solides : éléments, patrons, sections planes"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 9: lab }); }
   /* 26.11 (audit lycée) : vocabulaire français dans les libellés (13 = toutes les classes françaises) : racines, antécédents,
      fonction affine ; « zéro » et « préimage » sont des usages suisses. */
   for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],
