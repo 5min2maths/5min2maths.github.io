@@ -101,3 +101,31 @@ classes, segments, empreinte) ; `tools/test_nom.py` ok.
 Poids : 10e 1311, fr10 2022, fr12 1993 Ko (+1 à +2 : code commun, leçon prio de 11e, test complet, carte
 d'installation, registre des visualisations ; les animations sont dans le paquet « v ») → plafonds 1313 / 2024 / 1995
 (tests/poids.html, mesure + 2 comme d'habitude). Les autres classes sont sous leur plafond.
+
+## 6. Décisions de l'enseignant du 05.12 (faites le même jour)
+
+**Grande difficulté = proposition B.** `Engine.adapt(state, ok1, sc)` tient aussi `state.last2` (1 / 0,5 / 0 : réussite au
+1er coup, réussite après, échec ; problèmes : 0,5 si au moins la moitié) ; `struggling` lit `Engine.last2(state)`, qui
+reprend `last1` quand `last2` ne lui correspond pas (ancien élève, état fabriqué par un test). La difficulté servie
+(tadj, recentRate, underFloor, belowClass) ne change pas. Simulation refaite avec les mêmes graines (part signalée après
+10 / 30 réponses) :
+
+| profil | avant | après (B) |
+|---|---|---|
+| fort (1er coup 85 %) | 1 % / 1 % | 0 % / 0 % |
+| assez bon (70 %, 2e essai 70 %) | 8 % / 27 % | 1 % / 2 % |
+| moyen (55 %, 70 %) | 28 % / 81 % | 3 % / 17 % |
+| type Chloé (40 %, 75 %) | 61 % / 99 % | 6 % / 49 % |
+| faible (30 %, 40 %) | 81 % / 100 % | 46 % / 99 % |
+| très faible (15 %, 25 %) | 98 % / 100 % | 88 % / 100 % |
+
+Dans l'app (tests/eleves.html, élève simulé de 9e en difficulté) : séances sans aucune réussite 17 sur 48 avant, 11 sur 38
+après. La page eleves échoue déjà sur master (« 9e difficulte : réussite au 1er essai hors de la zone utile : 30 % »),
+inchangé par ce lot. parcours#section=niv10 (formes de valnum) échoue parfois au hasard, aussi sans ce lot.
+
+**Pommier → prison en 11e seulement.** Visualise de racprop (et de rac quand l'élève est en 11e ou au-delà) propose
+« Pommier » puis « Prison » ; après la cueillette, « 🔒 Les pommes entrent en prison » ouvre la prison avec le nombre
+cueilli (360 : 6 prisonniers, cases de 35 unités → √360 = 6√10 ; 252 → 6√7 ; 1000 → 10√10). Le bouton n'existe que si
+la prison est proposée à côté : 9e (premiers), 10e (rac, arith) et le lien #v-pommier n'en ont pas. Captures 360 px :
+`controle/visu_pommier_prison/3a–3c`. Tests : visu (11e racprop et rac : bouton, prison de 360, 6√10 ; 10e rac, 9e
+premiers, 10e arith, lien seul : pas de bouton).
