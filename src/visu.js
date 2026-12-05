@@ -2768,8 +2768,8 @@ VISU._h = (() => {
       if (al) g += `<polygon points="${P([[X(0), Y(HA)], [X(0), G], [X(oA), G]])}" class="vz-c" style="opacity:.35"/><polygon points="${P([[X(pB), Y(HB)], [X(pB), G], [X(oA), G]])}" class="vz-ab" style="opacity:.7"/>`;
       g += T(X(0) + 30, Y(HA) + 4, al ? "arbre : " + nb(HB * oA / oB, 1) + " m" : "arbre : ? m", "start", 11, "f-txt vz-lab");
       g += T(X(pB) - 5, Y(HB) + 8, "1,2 m", "end", 10, "f-txt");
-      g += T(X(oA / 2), G + 16, "ombre " + nb(oA, 1) + " m", "middle", 10, "f-txt");
-      g += T(cl(X(pB + oB / 2), 60, 290), G + 30, "ombre " + nb(oB, 1) + " m", "middle", 10, "f-txt");
+      g += T(X(oA / 2), G + 16, "ombre " + nb(oA, 2) + " m", "middle", 10, "f-txt");
+      g += T(cl(X(pB + oB / 2), 60, 290), G + 30, "ombre " + nb(oB, 2) + " m", "middle", 10, "f-txt");
       svg.innerHTML = g;
       let t = `<div>bâton : 1,2 ÷ ${nb(oB, 2)} = <b>${nb(HB / oB, 2)}</b> ; arbre : ? ÷ ${nb(oA, 2)} = même rapport</div>`;
       t += al ? `<div>La pointe des deux ombres coïncide : deux triangles emboîtés, côtés parallèles (configuration de Thalès).</div><div><b class="vz-v">hauteur de l'arbre = 1,2 × ${nb(oA, 2)} ÷ ${nb(oB, 2)} = ${nb(HB * oA / oB, 1)} m</b> : on l'a mesurée sans y grimper.</div>`
@@ -2791,7 +2791,7 @@ VISU._h = (() => {
     const st = { a: 62, on: [false, true, false] };
     box.innerHTML = `<p class="vz-sens">Même angle, échelles de longueurs différentes : les rapports des côtés ne dépendent que de l'angle.</p>
       <div class="seg vz-ech" role="group" aria-label="échelles">${LS.map((l, i) => `<button type="button" data-i="${i}" aria-pressed="${st.on[i]}">${l} m</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 240" role="img" aria-label="échelles appuyées contre un mur"></svg>
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="échelles appuyées contre un mur"></svg>
       ${range("vz-al", "Angle avec le sol", 15, 80, 1, st.a)}<div class="vz-out" aria-live="polite"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ra = box.querySelector(".vz-al input");
     const ctl = { st, kind: "echelle", LS };
@@ -2799,6 +2799,7 @@ VISU._h = (() => {
     const draw = () => {
       const r = (st.a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
       let g = `<rect x="${XM}" y="20" width="16" height="${G - 20}" class="f-soft"/>` + L(10, G, XM + 16, G, "f-line", 2);
+      let lastY = G + 30; const pieds = [];
       LS.forEach((l, i) => {
         if (!st.on[i]) return;
         const x0 = XM - l * c * u, y1 = G - l * s * u, nx = -s * 4, ny = -c * 4; // deux montants écartés de 8 px
@@ -2806,12 +2807,15 @@ VISU._h = (() => {
         g += `<line x1="${(x0 + nx).toFixed(1)}" y1="${(G + ny).toFixed(1)}" x2="${(XM + nx).toFixed(1)}" y2="${(y1 + ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:2.4"/><line x1="${(x0 - nx).toFixed(1)}" y1="${(G - ny).toFixed(1)}" x2="${(XM - nx).toFixed(1)}" y2="${(y1 - ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:2.4"/>`;
         for (let k = 1; k < l * 4; k++) { const f = k / (l * 4), xm = x0 + (XM - x0) * f, ym = G + (y1 - G) * f; g += `<line x1="${(xm + nx).toFixed(1)}" y1="${(ym + ny).toFixed(1)}" x2="${(xm - nx).toFixed(1)}" y2="${(ym - ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:1.4"/>`; }
         g += `</g>` + L(XM - 2, y1, XM - 2, G, "f-grid", 1, "3 3");
-        g += T(x0 - 2, G + 14, nb(l * c, 2), "middle", 10, "f-txt");
-        g += T(XM + 20, y1 + 4, nb(l * s, 2), "start", 10, "f-txt");
+        // 05.12 (enseignant : étiquettes qui se chevauchaient) : hauteurs écartées d'au moins 13 px, pieds sur deux lignes si proches
+        const yh = Math.min(y1 + 4, lastY - 13); lastY = yh;
+        const yp = G + 14 + 12 * pieds.filter((x) => Math.abs(x - x0) < 30).length; pieds.push(x0);
+        g += T(x0 - 2, yp, nb(l * c, 2), "middle", 10, "f-txt");
+        g += T(XM + 20, yh, nb(l * s, 2), "start", 10, "f-txt");
       });
       const lmax = Math.max(...LS.filter((_, i) => st.on[i]), 2), x0 = XM - lmax * c * u;
       g += `<path d="M${(x0 + 30).toFixed(1)},${G} A30,30 0 0 0 ${(x0 + 30 * c).toFixed(1)},${(G - 30 * s).toFixed(1)}" class="f-accent" stroke-width="1.6"/>` + T(x0 + 36, G - 8, "α", "start", 13, "f-accent f-txt");
-      g += T(14, G + 14, "pied (adjacent)", "start", 9, "f-txt muted") + T(XM + 16, 14, "hauteur (opposé)", "end", 9, "f-txt muted");
+      g += T(14, G - 6, "pied (adjacent)", "start", 9, "f-txt muted") + T(XM + 16, 14, "hauteur (opposé)", "end", 9, "f-txt muted");
       svg.innerHTML = g;
       const rows = LS.filter((_, i) => st.on[i]).map((l) => `<tr><td>${l} m</td><td>${nb(l * s, 2)}</td><td>${nb(l * c, 2)}</td><td><b>${nb(s, 3)}</b></td><td><b>${nb(c, 3)}</b></td><td><b>${nb(s / c, 3)}</b></td></tr>`).join("");
       out.innerHTML = `<table class="small" style="border-collapse:collapse;width:100%;text-align:center"><tr><th>échelle</th><th>haut.</th><th>pied</th><th>h ÷ é</th><th>p ÷ é</th><th>h ÷ p</th></tr>${rows}</table>`
