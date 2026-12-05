@@ -243,20 +243,20 @@
     airepyr: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pyramide régulière à base carrée de côté \\(c\\) : la hauteur \\(h\\), le demi-côté \\(\\frac{c}{2}\\) et l'apothème \\(a\\) (la hauteur d'une face) forment un triangle rectangle : \\(a^2 = h^2 + \\left(\\frac{c}{2}\\right)^2\\). Aire latérale : 4 triangles de base \\(c\\) et de hauteur \\(a\\) ; aire totale : on ajoute la base \\(c^2\\).", exemple: ["\\(c = 6\\), \\(h = 4\\) : \\(a = \\sqrt{16 + 9} = 5\\).", "\\(c = 10\\), \\(h = 12\\) : \\(a = \\sqrt{144 + 25} = 13\\).", "\\(c = 6\\), \\(a = 5\\) : aire latérale \\(4 \\cdot \\frac{6 \\cdot 5}{2} = 60\\), aire totale \\(60 + 36 = 96\\)."] },
-      /* 24.11 : aire latérale et aire totale (notion « Aire d'une pyramide, apothème ») */
-      plus: [{ d: "Pyramide du « Devine » : base carrée de 6 cm, apothème 5 cm. Aire latérale (les 4 faces triangulaires), en cm² ?", ans: 60, ok: "Une face : 6 · 5 ÷ 2 = 15 cm². Quatre faces : 4 · 15 = 60 cm². L'apothème est la hauteur de chaque face.", no: "Chaque face est un triangle de base 6 et de hauteur 5 (l'apothème)." },
-        /* 25.11 (revue : ce défi se contentait d'ajouter la base ; le piège du cours est hauteur ou apothème) : une
-           application qui mêle les deux, la hauteur est donnée et l'apothème est à calculer. */
-        { d: "Nouvelle pyramide : base carrée de 12 cm, hauteur 8 cm. Aire totale (4 faces et base), en cm² ?", ans: 384, ok: "Apothème : √(8² + 6²) = 10 cm (pas la hauteur 8 !). Quatre faces : 4 · 12 · 10 ÷ 2 = 240 cm². Plus la base 12 · 12 = 144 cm² : 384 cm².", no: "La hauteur d'une face est l'apothème, pas la hauteur 8 de la pyramide : calcule d'abord l'apothème avec Pythagore (8 et la moitié de 12)." }],
+      /* 05.12 (vote 👎 leçon airepyr ; audit du 04.12 : les 3 défis demandaient tous l'apothème, alors que les questions de 11e
+         demandent surtout l'aire latérale et l'aire totale) : défis en escalier apothème → aire latérale → aire totale ; « plus » =
+         une application (toit), sans reprendre les nombres des défis. */
+      plus: [{ d: "Un toit en forme de pyramide régulière à base carrée de 12 m a une hauteur de 8 m. Combien de m² de tuiles pour couvrir ses 4 faces ?", ans: 240, ok: "Apothème : √(8² + 6²) = 10 m (pas la hauteur 8 !). Une face : 12 · 10 ÷ 2 = 60 m² ; quatre faces : 240 m². Pas de base : un toit n'a pas de plancher à couvrir.", no: "La hauteur d'une face est l'apothème, pas la hauteur 8 du toit : calcule d'abord l'apothème avec Pythagore (8 et la moitié de 12)." }],
       predict: { q: "Une pyramide à base carrée de 6 cm a une hauteur de 4 cm. Son apothème a (la hauteur d'une face triangulaire, en bleu) mesure…", fig: pyrFig(6, 4), choices: ["4 cm", "5 cm", "7 cm"], good: 1, why: "Hauteur, demi-côté et apothème forment un triangle rectangle : √(4² + 3²) = √25 = 5. L'apothème est plus long que la hauteur." },
-      // Défis (22.11) : même tâche à chaque fois (trouver l'apothème), sans reprendre la pyramide du « Devine » ; l'aire latérale n'apparaît qu'une fois l'apothème juste.
-      defis: ["Nouvelle pyramide : base 10 cm, hauteur 12 cm. Tape l'apothème.", "Base 16 cm, hauteur 6 cm. Tape l'apothème.", "Base 8 cm, hauteur 3 cm. Tape l'apothème."],
-      play: hunt({ ask: true, label: "Apothème", start: 3, min: 1, max: 20,
-        blank: (s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s]; return pyrFig(c, h); },
-        show: (x, s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s], t = h * h + (c / 2) ** 2;
-          return pyrFig(c, h, x) + `<div class="act-out">hauteur² + demi-côté² = ${h}² + ${c / 2}² = ${t} ; apothème² = ${x}² = ${x * x} → ${ok(t === x * x, x * x < t)}${t === x * x ? `<br>aire latérale : 4 · (${c} · ${x}) ÷ 2 = <b>${2 * c * x} cm²</b>` : ""}</div>`; },
-        note: "Sous l'apothème, il y a le demi-côté de la base.",
-        wins: [W(13, "√(144 + 25) = 13 ; aire latérale 2 · 10 · 13 = 260 cm²."), W(10, "√(36 + 64) = 10 ; aire latérale 2 · 16 · 10 = 320 cm²."), W(5, "√(9 + 16) = 5 ; aire latérale 2 · 8 · 5 = 80 cm².")] }),
+      defis: ["Nouvelle pyramide : base 10 cm, hauteur 12 cm. Tape l'apothème (en cm).", "Base 16 cm, apothème 10 cm. Tape l'aire latérale : les 4 faces triangulaires (en cm²).", "Base 8 cm, hauteur 3 cm. Tape l'aire totale : les 4 faces et la base (en cm²)."],
+      play: hunt({ ask: true, label: "Ta réponse", start: 3, min: 1, max: 400,
+        blank: (s) => { const [c, h, a] = [[10, 12], [16, 6, 10], [8, 3]][s]; return pyrFig(c, h, a); },
+        show: (x, s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s], t = h * h + (c / 2) ** 2, a = Math.sqrt(t), lat = 2 * c * a, tot = lat + c * c;
+          if (s === 0) return pyrFig(c, h, x) + `<div class="act-out">hauteur² + demi-côté² = ${h}² + ${c / 2}² = ${t} ; apothème² = ${x}² = ${x * x} → ${ok(t === x * x, x * x < t)}${t === x * x ? `<br>aire latérale : 4 · (${c} · ${x}) ÷ 2 = <b>${lat} cm²</b>` : ""}</div>`;
+          if (s === 1) return pyrFig(c, h, a) + `<div class="act-out">aire latérale ${x} cm² → ${ok(x === lat, x < lat)}${x === lat ? `<br>une face : ${c} · ${a} ÷ 2 = ${lat / 4} cm² ; quatre faces : <b>${lat} cm²</b>` : x === lat / 4 ? "<br>ça, c'est une seule face" : x === 2 * lat ? "<br>une face est un triangle : base · hauteur ÷ 2" : ""}</div>`;
+          return pyrFig(c, h, x === tot ? a : null) + `<div class="act-out">aire totale ${x} cm² → ${ok(x === tot, x < tot)}${x === tot ? `<br>apothème ${a} ; 4 faces : ${lat} cm² ; base : ${c * c} cm² ; total <b>${tot} cm²</b>` : x === lat ? "<br>ça, ce sont les 4 faces : ajoute la base" : x === 2 * c * h + c * c ? "<br>la hauteur d'une face est l'apothème, pas la hauteur de la pyramide" : ""}</div>`; },
+        note: "Sous l'apothème, il y a le demi-côté de la base. Une face est un triangle de base le côté et de hauteur l'apothème.",
+        wins: [W(13, "√(144 + 25) = 13 : l'apothème est plus long que la hauteur."), W(320, "Une face : 16 · 10 ÷ 2 = 80 cm² ; quatre faces : 320 cm²."), W(144, "Apothème √(9 + 16) = 5 ; 4 faces : 4 · 8 · 5 ÷ 2 = 80 cm² ; base 64 cm² ; total 144 cm².")] }),
     },
     volcomp: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */

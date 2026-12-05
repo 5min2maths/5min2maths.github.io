@@ -195,6 +195,13 @@ const FIG = (() => {
     if (lh) b += L(155, 125, 150, 20, "f-accent", 'stroke-dasharray="5 4"');
     if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M118.0,140.0 L120.0,128.2 L132.0,128.2" class="f-line" fill="none"/>' + t(111, 115, o.apo, "f-blue f-txt", "middle", 13); /* 30.11 : contre l'apothème (était à 15 px) ; angle droit tracé le long de la base ET de l'apothème (avant : petit carré vertical, « angle droit pas clair », enseignant 30.11) */
     if (o.edge) b += t(187, 104, o.edge, "f-txt", "start", 13);
+    /* 05.12 (signaux : volcone 2, pyramide SABCD par l'apothème, 75 % d'échec) : o.letters = sommets S, A, B, C (D est caché derrière la face avant), centre O de la base,
+       milieu M de [AB] et hauteur [SO] en pointillé (sans valeur), comme l'énoncé les nomme ; la cote de la base passe à droite de M. */
+    if (o.letters) {
+      b += L(150, 20, 155, 125, "f-line", 'stroke-dasharray="5 4"') + L(155, 125, 130, 140, "f-line", 'stroke-dasharray="3 3"') + '<circle cx="155" cy="125" r="2.2" class="f-dot"/>';
+      b += t(150, 13, "S", "f-txt", "middle", 13) + t(54, 146, "A", "f-txt", "end", 13) + t(206, 148, "B", "f-txt", "start", 13) + t(256, 112, "C", "f-txt", "start", 13) + t(164, 125, "O", "f-txt", "start", 13) + t(130, 155, "M", "f-txt", "middle", 13);
+      return svg(300, 162, b + t(98, 157, lc), "pyramide SABCD, apothème SM et hauteur SO");
+    }
     // 24.11 (galerie : « h = … » coupait l'arête de droite) : à gauche de la hauteur, dans le bas de la face avant.
     return svg(300, 162, b + t(130, 158, lc) + (lh ? (o.apo ? t(157, 134, lh, "f-accent f-txt", "start", 12) : t(147, 112, lh, "f-accent f-txt", "end")) : ""), o.apo ? "pyramide et apothème" : "pyramide");
   }

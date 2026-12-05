@@ -105,7 +105,7 @@
       () => { const g = 2 * R.int(2, 12);
         return Qv("Dans un triangle, le centre de gravité " + M("G") + " est à " + M(g) + " cm du sommet " + M("B") + ". Quelle est la longueur de la médiane issue de " + M("B") + " (en cm) ?", (3 * g) / 2, M("BG = \\frac{2}{3} BM") + ", donc " + M("BM = \\frac{3}{2} \\cdot " + g + " = " + (3 * g) / 2) + " cm.",
           { ctx: "mediane", guide: [GS("Un tiers de la médiane (" + M("BG : 2") + ") ?", g / 2, M(g / 2) + " cm."), GS("Médiane ?", (3 * g) / 2, M((3 * g) / 2) + " cm.")], traps: [TR(3 * g, "BG vaut les 2/3 de la médiane, pas 1/3."), TR(2 * g, "G n'est pas au milieu de la médiane.")] }); },
-      () => { const B = R.int(35, 80);
+      () => { const B = R.int(35, 65); /* 05.12 (robot, droitesrem-2-nmd, B = 78°) : au-delà de 65°, H tombe contre B (« 78° » coupé par la hauteur, angle BAH trop fin pour son arc) */
         return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{B} = " + B + "°") + ". On trace la hauteur issue de " + M("A") + ", qui coupe " + M("[BC]") + " en " + M("H") + ". Que mesure " + M("\\widehat{BAH}") + " (en degrés) ?", 90 - B, "Le triangle " + M("ABH") + " est rectangle en " + M("H") + " : " + M("180° - 90° - " + B + "° = " + (90 - B) + "°") + ".",
           { ctx: "hauteur", fig: GF.footH(B, B + "°", "?"), guide: [GS("Angle en " + M("H") + " ?", 90, "90° : la hauteur est perpendiculaire."), GS(M("\\widehat{BAH}") + " ?", 90 - B, M(90 - B) + "°.")], traps: [TR(180 - B, "Le triangle ABH a aussi un angle droit en H."), TR(B, "Ce n'est pas l'angle en B.")] }); },
     ],

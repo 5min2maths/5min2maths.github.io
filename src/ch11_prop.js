@@ -65,7 +65,7 @@
         if (min < 20) return UTEMPS[2][3]();
         return Qv(c[0] + " " + Q(v, "h") + ". Combien de minutes cela fait-il ?", min, M(N(v) + " \\cdot 60 = " + min) + " min, soit " + hmT(min) + ".",
           { ctx: c[1], guide: [GS("Une heure = 60 min. Calcule " + M(N(v) + " \\cdot 60") + ".", min, M(N(v) + " \\cdot 60 = " + min) + " min.")],
-            traps: [TRAP(60 * h + k, "La partie décimale est une fraction d'heure : " + N(r6(k / 10)).replace("{,}", ",") + " h = " + 6 * k + " min, pas " + k + " min."), TRAP(60 * h + 10 * k, "0,1 h = 6 min (un dixième de 60), pas 10 min.")] }); },
+            traps: [TRAP(60 * h + k, "La partie décimale est une fraction d'heure : " + N(r6(k / 10)).replace("{,}", ",") + " h, c'est " + N(r6(k / 10)).replace("{,}", ",") + " · 60 min, pas " + k + " min."), TRAP(60 * h + 10 * k, "0,1 h = 6 min (un dixième de 60), pas 10 min.")] }); },
     ],
     3: [
       () => { const h = R.int(1, 3), m = R.int(4, 58), s = R.int(4, 58), t = 3600 * h + 60 * m + s, c = pickBy([["Un concert est enregistré pendant", "concert"], ["Un marathonien termine en", "marathon"], ["Le film le plus long de la soirée dure", "film"]]);
