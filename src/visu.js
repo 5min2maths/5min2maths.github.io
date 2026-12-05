@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -112,7 +112,7 @@ VISU.lesson.statdesc = "equilibre";
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
-Object.assign(VISU.lesson, { aire1: "decoupe", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
+Object.assign(VISU.lesson, { aire1: "decoupe", prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3561,5 +3561,50 @@ VISU._h = (() => {
     draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts });
+  // ---------- 28. Proportionnalité : tableau ↔ points alignés avec l'origine (et ce qui casse sinon) ----------
+  // Deux situations : glaces à 3 CHF la boule (proportionnel) et location de vélo 5 CHF + 2 CHF par heure (pas proportionnel).
+  // L'élève choisit une quantité (curseur) et la note : la colonne s'ajoute au tableau (avec le quotient prix ÷ quantité),
+  // le point se place. Proportionnel : quotient constant, points alignés avec l'origine ; sinon la droite coupe l'axe en 5.
+  // Jamais les croissants (Devine de prop), le tissu, l'essence, le taxi 6 + 2 (Devine de proptab).
+  const propor = (box) => {
+    const SIT = { g: { nom: "glaces", u: "boules", f: (x) => 3 * x, t: "3 CHF la boule" }, v: { nom: "vélo", u: "heures", f: (x) => 5 + 2 * x, t: "5 CHF + 2 CHF par heure" } };
+    const X = (x) => 40 + x * 40, Y = (y) => 196 - y * 9;
+    const st = { m: "g", x: 2, notes: [] };
+    box.innerHTML = `<p class="vz-sens">Proportionnel : le prix ÷ la quantité ne change jamais, et les points sont alignés avec l'origine.</p>
+      ${modes("vz-mode", "situation", [["g", "🍦 3 CHF la boule"], ["v", "🚲 vélo : 5 CHF + 2 CHF/h"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 218" role="img" aria-label="graphique du prix en fonction de la quantité"></svg>
+      ${range("vz-x", "Quantité", 1, 6, 1, st.x)}<div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-note">📌 Noter dans le tableau</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const S = () => SIT[st.m], chf = (v) => nb(v, 2);
+    const ctl = { st, kind: "propor", SIT };
+    const draw = () => {
+      const s = S(), N = st.notes.slice().sort((a, b) => a - b);
+      let g = "";
+      for (let x = 0; x <= 6; x++) g += L(X(x), Y(0), X(x), Y(20), "f-grid", 0.6) + T(X(x), Y(0) + 14, x, "middle", 10);
+      for (let y = 5; y <= 20; y += 5) g += L(X(0), Y(y), X(6.5), Y(y), "f-grid", 0.6) + T(X(0) - 5, Y(y) + 4, y, "end", 10);
+      g += L(X(0), Y(0), X(6.6), Y(0), "f-line", 1.4) + L(X(0), Y(0), X(0), Y(21), "f-line", 1.4) + T(X(6.6), Y(0) - 5, s.u, "end", 10, "f-txt muted") + T(X(0) + 4, Y(20.5), "CHF", "start", 10, "f-txt muted");
+      // droite passant par les points notés, prolongée jusqu'à l'axe vertical
+      if (N.length >= 2) g += `<line x1="${X(0)}" y1="${Y(s.f(0)).toFixed(1)}" x2="${X(6.3)}" y2="${Y(s.f(6.3)).toFixed(1)}" class="vz-droite" style="stroke:${st.m === "g" ? VERT : ROUGE};stroke-width:2;stroke-dasharray:6 4"/>`
+        + (st.m === "v" ? `<circle cx="${X(0)}" cy="${Y(5)}" r="5" style="fill:${ROUGE}"/>` + TC(X(0) + 8, Y(5) + 16, "à 0 h : déjà 5 CHF", 11, ROUGE, 800, "start") : `<circle cx="${X(0)}" cy="${Y(0)}" r="5" style="fill:${VERT}"/>` + TC(X(0) + 8, Y(0) - 8, "origine", 11, VERT, 800, "start"));
+      for (const x of N) g += `<circle cx="${X(x)}" cy="${Y(s.f(x)).toFixed(1)}" r="5" class="f-dot vz-pt" data-xy="${x},${s.f(x)}"/>`;
+      g += `<circle cx="${X(st.x)}" cy="${Y(s.f(st.x)).toFixed(1)}" r="7" style="fill:none;stroke:var(--gold-deep);stroke-width:2"/>`;
+      svg.innerHTML = g;
+      const cell = (v, b) => `<td style="padding:3px 5px;border:1px solid var(--line)${b ? ";font-weight:800" : ""}">${v}</td>`;
+      let t = `<div>${s.nom} : ${s.t} ; ${st.x} ${s.u} → <b>${chf(s.f(st.x))} CHF</b></div>`;
+      if (N.length) t += `<table class="small vz-tab" style="border-collapse:collapse;width:100%;text-align:center"><tr><th style="text-align:left">${s.u}</th>${N.map((x) => cell(x)).join("")}</tr><tr><th style="text-align:left">prix</th>${N.map((x) => cell(chf(s.f(x)))).join("")}</tr><tr><th style="text-align:left">prix ÷ ${s.u}</th>${N.map((x) => cell(nb(s.f(x) / x, 2), 1)).join("")}</tr></table>`;
+      if (N.length >= 3) t += st.m === "g" ? `<div><b class="vz-v">Proportionnel</b> : prix ÷ boules = 3 à chaque colonne (le coefficient), et les points sont alignés avec l'origine. Deux fois plus de boules, deux fois plus cher.</div>`
+        : `<div><b class="vz-v">Pas proportionnel</b> : prix ÷ heures change d'une colonne à l'autre ; les points sont alignés, mais la droite ne passe pas par l'origine (5 CHF déjà payés). ${N.includes(2) && N.includes(4) ? "2 h → 9 CHF, 4 h → 13 CHF : deux fois plus d'heures, mais pas deux fois plus cher." : "Compare 2 h et 4 h."}</div>`;
+      else t += `<div class="small muted">Choisis une quantité et note-la dans le tableau (au moins 3 colonnes).</div>`;
+      out.innerHTML = t;
+      if (+rx.value !== st.x) rx.value = st.x;
+    };
+    const set = (x) => { st.x = cl(Math.round(+x), 1, 6); draw(); };
+    const note = () => { if (st.notes.includes(st.x)) return false; st.notes.push(st.x); draw(); return true; };
+    const mode = (m) => { st.m = m; st.notes = []; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rx.addEventListener("input", () => set(rx.value)); box.querySelector(".vz-note").onclick = note;
+    Object.assign(ctl, { set, note, mode, ajoute: (...xs) => { for (const x of xs) { set(x); note(); } } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor });
 })();
