@@ -3783,10 +3783,14 @@ VISU._h = (() => {
       const [a, b] = EUC[st.i], C = carres(a, b), k = Math.min(280 / a, 164 / b), x0 = (320 - a * k) / 2, y0 = 8, fin = st.n === C.length, g0 = C[C.length - 1][2];
       const cotes = [...new Set(C.map((c) => c[2]))];
       let g = `<rect x="${x0.toFixed(1)}" y="${y0}" width="${(a * k).toFixed(1)}" height="${(b * k).toFixed(1)}" style="fill:var(--line);fill-opacity:0.35"/>`;
+      // 06.12 : étiquettes APRÈS le quadrillage, sur un halo de la couleur du carré (le pointillé passait sur le « 8 » au centre)
+      let lab = "";
       C.slice(0, st.n).forEach(([x, y, s], j) => { const c = COL[cotes.indexOf(s) % COL.length], px = x0 + x * k, py = y0 + y * k, fz = Math.min(15, (s * k) / 2.4);
-        g += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${(s * k).toFixed(1)}" height="${(s * k).toFixed(1)}" class="vz-carre" data-r="${x},${y},${s}" style="fill:${c};fill-opacity:${j === st.n - 1 && !fin ? 0.75 : 0.45};stroke:#fff;stroke-width:1.5"/>`
-          + (fz >= 7 ? TC(px + (s * k) / 2, py + (s * k) / 2 + fz * 0.35, s, fz, "var(--ink)", 800) : ""); });
+        g += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${(s * k).toFixed(1)}" height="${(s * k).toFixed(1)}" class="vz-carre" data-r="${x},${y},${s}" style="fill:${c};fill-opacity:${j === st.n - 1 && !fin ? 0.75 : 0.45};stroke:#fff;stroke-width:1.5"/>`;
+        if (fz >= 7) { const cx = px + (s * k) / 2, cy = py + (s * k) / 2, hw = fz * 0.42 * String(s).length + 3, hh = fz * 0.62;
+          lab += `<rect x="${(cx - hw).toFixed(1)}" y="${(cy - hh).toFixed(1)}" width="${(2 * hw).toFixed(1)}" height="${(2 * hh).toFixed(1)}" rx="3" style="fill:#fff;fill-opacity:0.85"/>` + TC(cx, cy + fz * 0.35, s, fz, "var(--ink)", 800); } });
       if (st.gr && fin) for (let u = g0; u < Math.max(a, b); u += g0) { if (u < a) g += L((x0 + u * k).toFixed(1), y0, (x0 + u * k).toFixed(1), (y0 + b * k).toFixed(1), "f-line", 0.8, "3 2"); if (u < b) g += L(x0.toFixed(1), (y0 + u * k).toFixed(1), (x0 + a * k).toFixed(1), (y0 + u * k).toFixed(1), "f-line", 0.8, "3 2"); }
+      g += lab;
       g += `<rect x="${x0.toFixed(1)}" y="${y0}" width="${(a * k).toFixed(1)}" height="${(b * k).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
       g += TC(x0 + (a * k) / 2, y0 + b * k + 14, a, 11, "var(--ink)", 700) + TC(x0 - 4, y0 + (b * k) / 2 + 4, b, 11, "var(--ink)", 700, "end");
       svg.innerHTML = g;
@@ -3857,7 +3861,7 @@ VISU._h = (() => {
   // cavalière, faces cachées par l'ordre de dessin. Jamais le pavé 4 × 3 × 2 ni 24 (Devine de vol), ni les bases 4 × 3,
   // 5 × 2, triangle de 6 cm² et les volumes 36, 70, 48 (défis) : aucun multiple ≤ 8 de 7,5, 11 ou 15 n'en fait partie.
   const PRI = { tri: { nom: "triangle", pts: [[0, 0], [5, 0], [1.5, 3]], A: 7.5, calc: "5 · 3 ÷ 2 = 7,5" },
-    L: { nom: "en L", pts: [[0, 0], [4, 0], [4, 2], [1, 2], [1, 5], [0, 5]], A: 11, calc: "4 · 2 + 1 · 3 = 11" },
+    L: { nom: "en L", pts: [[0, 0], [5, 0], [5, 1], [3, 1], [3, 3], [0, 3]], A: 11, calc: "5 · 1 + 3 · 2 = 11" }, // 06.12 : L peu profond (le bras de 5 cm en profondeur semblait flotter)
     trap: { nom: "trapèze", pts: [[0, 0], [7, 0], [5, 3], [2, 3]], A: 15, calc: "(7 + 3) · 3 ÷ 2 = 15" } };
   const tranches = (box) => {
     const ox = 0.6 * Math.cos(0.7), oy = 0.6 * Math.sin(0.7), HM = 6;
