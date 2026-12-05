@@ -341,8 +341,10 @@ function nbspQuotes(el) {
   const L = []; for (let n = w.nextNode(); n; n = w.nextNode()) L.push(n);
   for (const n of L) {
     if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
-    const re = /(\S*[ \u00a0]+[:;!?]+)/g; if (!re.test(n.nodeValue) || (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains("nobr"))) continue;
-    const parts = n.nodeValue.split(/(\S*[ \u00a0]+[:;!?]+)/g), f = document.createDocumentFragment();
+    const re = /(\S*[ \u00a0]+[:;!?]+)/g; if (!re.test(n.nodeValue) || (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains("nobr")) || (n.parentNode && n.parentNode.parentNode && n.parentNode.parentNode.nodeType === 1 && n.parentNode.querySelector && n.parentNode.querySelector(":scope > .nobr"))) continue;
+    // un seul <span> enveloppe tout le nœud : dans un parent en flex ou grid, le texte reste UN seul élément (sinon « ✓ » et
+    // « Juste ! » passaient sur deux lignes)
+    const parts = n.nodeValue.split(/(\S*[ \u00a0]+[:;!?]+)/g), f = document.createElement("span");
     parts.forEach((t, i) => { if (!t) return; if (i % 2) { const sp = document.createElement("span"); sp.className = "nobr"; sp.style.whiteSpace = "nowrap"; sp.textContent = t; f.appendChild(sp); } else f.appendChild(document.createTextNode(t)); });
     n.parentNode.replaceChild(f, n);
   }
