@@ -66,6 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -92,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -111,7 +112,7 @@ VISU.lesson.statdesc = "equilibre";
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
-Object.assign(VISU.lesson, { disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
+Object.assign(VISU.lesson, { aire1: "decoupe", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3409,5 +3410,105 @@ VISU._h = (() => {
     Object.assign(ctl, { set, ajoute, retire, charge: (n) => { st.n = n.slice(); draw(); } }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre });
+  // ======================= 06.12 (lot 2, CO 9e–10e, tools/visualisations.md n° 22 à 33) =======================
+  const VERT = "#2b8f50";
+  // ---------- 26. Somme des angles d'un triangle : les trois coins déchirés se recollent en angle plat ----------
+  // L'élève déforme le triangle (sommet C à glisser), puis « ✂ Déchirer les coins » : les trois coins se posent côte à côte
+  // sur une droite et forment un demi-tour (180°), quelle que soit la forme. Leçon angtri (Devine : pentagone 540°) : le
+  // triangle est la brique de (n − 2) · 180°.
+  const coins = (box) => {
+    const A = [40, 186], B = [280, 186], M = [160, 280];
+    const st = { C: [118, 54], dechire: false };
+    box.innerHTML = `<p class="vz-sens">Déchire les trois coins d'un triangle et recolle-les côte à côte : ils forment toujours un angle plat, 180°.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="un triangle dont on déchire les coins" style="touch-action:pan-y"></svg>
+      <div class="seg vz-act" style="justify-content:center"></div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act");
+    const dir = (p, q) => (Math.atan2(p[1] - q[1], q[0] - p[0]) * 180) / Math.PI; // direction de p vers q (degrés, y vers le haut)
+    const norm = (a) => ((a % 360) + 360) % 360;
+    // angle intérieur au sommet P entre les côtés vers Q et R : [début, fin] dans le sens trigonométrique
+    const coin = (P, Q, R) => { let a1 = norm(dir(P, Q)), a2 = norm(dir(P, R)); let d = norm(a2 - a1); if (d > 180) { [a1, a2] = [a2, a1]; d = 360 - d; } return { a1, d }; };
+    const angles = () => { const C = st.C; return { A: coin(A, B, C), B: coin(B, C, A), C: coin(C, A, B) }; };
+    const ctl = { st, kind: "coins", angles };
+    const COL = { A: OR, B: BLEU, C: VERT };
+    const draw = () => {
+      const C = st.C, an = angles(), r = 26;
+      let g = `<polygon points="${P([A, B, C])}" style="fill:var(--line);fill-opacity:.25;stroke:var(--ink);stroke-width:1.6"/>`;
+      const lab = { A, B, C };
+      for (const k of ["A", "B", "C"]) { const p = lab[k], { a1, d } = an[k];
+        g += `<path d="${secteur(p[0], p[1], r, a1, a1 + d)}" class="vz-coin" data-k="${k}" data-deg="${d.toFixed(6)}" style="fill:${COL[k]};fill-opacity:${st.dechire ? 0.12 : 0.7};stroke:${COL[k]};stroke-dasharray:${st.dechire ? "3 3" : "0"}"/>`;
+        const [lx, ly] = arcPt(p[0], p[1], r + 14, a1 + d / 2); g += TC(lx, ly + 4, k, 12, COL[k], 800); }
+      // poignée C
+      g += `<g data-h="C" style="cursor:grab;touch-action:none"><circle cx="${C[0]}" cy="${C[1]}" r="20" fill="transparent"/><circle cx="${C[0]}" cy="${C[1]}" r="7" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+      // les coins recollés sur la droite : B puis C puis A, de 0° à 180°
+      g += L(10, M[1], 310, M[1], "f-line", 1.6);
+      if (st.dechire) { let a = 0; const R0 = 44;
+        for (const k of ["B", "C", "A"]) { const d = an[k].d; g += `<path d="${secteur(M[0], M[1], R0, a, a + d)}" class="vz-recolle" data-a="${a.toFixed(6)}" data-d="${d.toFixed(6)}" style="fill:${COL[k]};fill-opacity:.75;stroke:#fff;stroke-width:1.5"/>`;
+          const [lx, ly] = arcPt(M[0], M[1], R0 + 13, a + d / 2); g += TC(lx, ly + 4, k, 12, COL[k], 800); a += d; }
+        g += TC(M[0], M[1] + 16, "angle plat : 180°", 11, "var(--ink)", 800); }
+      svg.innerHTML = g;
+      act.innerHTML = st.dechire ? `<button type="button" class="vz-recoud">↩ Remettre les coins</button>` : `<button type="button" class="vz-dechire">✂ Déchirer les coins</button>`;
+      act.querySelector("button").onclick = () => (st.dechire ? remet() : dechire());
+      const m = (k) => Math.round(an[k].d), s = m("A") + m("B") + m("C");
+      out.innerHTML = st.dechire ? `<div>${m("A")}° + ${m("B")}° + ${m("C")}° = <b class="vz-v">180°</b>${s !== 180 ? " (arrondis)" : ""} : les trois coins remplissent exactement un demi-tour.</div><div class="small muted">Change la forme (glisse le sommet doré) : les coins changent, la somme reste 180°.</div>`
+        : `<div>Angles : A ≈ ${m("A")}°, B ≈ ${m("B")}°, C ≈ ${m("C")}°.</div><div class="small muted">Glisse le sommet doré pour changer le triangle, puis déchire les coins : que forment-ils ensemble ?</div>`;
+    };
+    const dechire = () => { st.dechire = true; draw(); }, remet = () => { st.dechire = false; draw(); };
+    const set = (x, y) => { st.C = [cl(Math.round(+x), 12, 308), cl(Math.round(+y), 30, 160)]; draw(); };
+    poignees(svg, (id, x, y) => set(x, y));
+    Object.assign(ctl, { set, dechire, remet }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 25. Aire du parallélogramme et du triangle : découper, déplacer ----------
+  // Parallélogramme base 6, hauteur 4 (décalage 2) : on coupe le triangle de gauche le long de la hauteur, on le glisse à droite
+  // → rectangle 6 × 4. Triangle (même base, même hauteur) : une copie tourne d'un demi-tour autour du milieu d'un côté → le
+  // parallélogramme : le triangle en est la moitié. Valeurs ≠ défis d'aire1 (8 × 3,5 ; 9 et 6 ; 5 et 12).
+  const decoupe = (box) => {
+    const u = 28, X0 = 34, Y0 = 210, bs = 6, h = 4, dc = 2; // la copie qui tourne reste dans le cadre (rayon ≈ 4,5 carreaux)
+    const st = { m: "para", coupe: false, p: 0 };
+    box.innerHTML = `<p class="vz-sens">Découpe et déplace : un parallélogramme devient un rectangle de même base et même hauteur ; deux triangles identiques font un parallélogramme.</p>
+      ${modes("vz-mode", "figure", [["para", "Parallélogramme"], ["tri", "Triangle"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 278" role="img" aria-label="figure découpée et recomposée"></svg>
+      <div class="seg vz-act" style="justify-content:center"></div>${range("vz-p", "Déplace le morceau", 0, 100, 1, 0)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act"), rp = box.querySelector(".vz-p input");
+    const X = (x) => X0 + x * u, Y = (y) => Y0 - y * u, S = (pts) => pts.map(([x, y]) => [X(x), Y(y)]);
+    const aireP = (pts) => { let s = 0; for (let i = 0; i < pts.length; i++) { const [a, b] = pts[i], [c, d] = pts[(i + 1) % pts.length]; s += a * d - b * c; } return Math.abs(s) / 2; };
+    // morceaux en unités
+    const morceaux = () => {
+      const t = st.p / 100;
+      if (st.m === "para") { const fixe = [[dc, 0], [bs, 0], [bs + dc, h], [dc, h]], tri = [[0, 0], [dc, 0], [dc, h]].map(([x, y]) => [x + bs * t, y]); return { fixe, mob: tri }; }
+      const T3 = [[0, 0], [bs, 0], [dc, h]], Mi = [(bs + dc) / 2, h / 2], th = Math.PI * t; // copie : demi-tour autour du milieu de [BC]
+      const rot = ([x, y]) => { const dx = x - Mi[0], dy = y - Mi[1]; return [Mi[0] + dx * Math.cos(th) - dy * Math.sin(th), Mi[1] + dx * Math.sin(th) + dy * Math.cos(th)]; };
+      return { fixe: T3, mob: st.coupe ? T3.map(rot) : null };
+    };
+    const ctl = { st, kind: "decoupe", morceaux, aireP };
+    const draw = () => {
+      const { fixe, mob } = morceaux(), fin = st.p >= 100;
+      let g = "";
+      for (let i = 0; i <= 8; i++) g += L(X(i), Y(0), X(i), Y(h + 0.6), "f-grid", 0.5);
+      for (let j = 0; j <= h; j++) g += L(X(0), Y(j), X(8.4), Y(j), "f-grid", 0.5);
+      if (st.m === "para" && !st.coupe) g += `<polygon points="${P(S([[0, 0], [bs, 0], [bs + dc, h], [dc, h]]))}" class="vz-a vz-piece" data-aire="${bs * h}"/>`;
+      else { g += `<polygon points="${P(S(fixe))}" class="vz-a vz-piece" data-aire="${aireP(fixe)}"/>`; if (mob) g += `<polygon points="${P(S(mob))}" class="vz-ab vz-piece vz-mob" data-pts="${mob.map((q) => q.map((z) => +z.toFixed(6)).join(",")).join(" ")}" data-aire="${aireP(mob)}"/>`; }
+      if (st.m === "para") { g += L(X(dc), Y(0), X(dc), Y(h), "f-accent", 1.6, st.coupe ? "" : "4 3"); g += TC(X(dc) + 5, Y(h / 2), "h = 4", 11, ROUGE, 800, "start"); }
+      else g += L(X(dc), Y(0), X(dc), Y(h), "f-accent", 1.4, "4 3") + TC(X(dc) + 5, Y(h / 2), "h = 4", 11, ROUGE, 800, "start");
+      g += TC(X(bs / 2 + (st.m === "para" && st.coupe ? dc * (st.p / 100) : 0)), Y(0) + 16, "base 6", 11, BLEU, 800);
+      svg.innerHTML = g;
+      act.innerHTML = st.coupe ? `<button type="button" class="vz-rejoue">🔁 Recommencer</button>` : st.m === "para" ? `<button type="button" class="vz-coupe">✂ Couper le long de la hauteur</button>` : `<button type="button" class="vz-coupe">📄 Copier le triangle</button>`;
+      act.querySelector("button").onclick = () => (st.coupe ? (Object.assign(st, { coupe: false, p: 0 }), draw()) : coupe());
+      rp.disabled = !st.coupe;
+      let t = "";
+      if (st.m === "para") t = !st.coupe ? `<div class="small muted">Coupe le parallélogramme le long de la hauteur, puis déplace le morceau.</div>`
+        : fin ? `<div>C'est un rectangle de base 6 et de hauteur 4 : <b class="vz-v">aire = base · hauteur = 6 · 4 = 24</b> (carreaux), comme le parallélogramme : rien n'a été ajouté ni enlevé.</div>` : `<div class="small muted">Glisse le triangle jusqu'au bout…</div>`;
+      else t = !st.coupe ? `<div>Triangle de base 6 et de hauteur 4. <span class="small muted">Copie-le, puis fais tourner la copie.</span></div>`
+        : fin ? `<div>Les deux triangles identiques forment un parallélogramme de base 6 et de hauteur 4 (aire 6 · 4 = 24).</div><div><b class="vz-v">Aire du triangle = base · hauteur ÷ 2 = 24 ÷ 2 = 12</b></div>` : `<div class="small muted">La copie tourne d'un demi-tour autour du milieu d'un côté…</div>`;
+      out.innerHTML = t;
+      if (+rp.value !== st.p) rp.value = st.p;
+    };
+    const coupe = () => { st.coupe = true; st.p = 0; draw(); };
+    const set = (p) => { if (!st.coupe) return false; st.p = cl(Math.round(+p), 0, 100); draw(); return true; };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); Object.assign(st, { coupe: false, p: 0 }); draw(); };
+    segOn(box, ".vz-mode", mode); rp.addEventListener("input", () => set(rp.value));
+    Object.assign(ctl, { set, coupe, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe });
 })();
