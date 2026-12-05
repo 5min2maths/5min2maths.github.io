@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique",
     },
-    COURT: { mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -110,7 +110,7 @@ VISU.lesson.statdesc = "equilibre";
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
-  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
+  factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
 Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
@@ -4129,5 +4129,47 @@ VISU._h = (() => {
     Object.assign(ctl, { effectif, ranger: range_, geant }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane });
+  // ---------- 39. Deux trains, un graphique : distance–temps, le croisement des droites = la rencontre ----------
+  // Genève – Lausanne (63 km). Train bleu depuis Genève à 90 km/h (1,5 km/min), train rouge depuis Lausanne à 120 km/h
+  // (2 km/min), ensemble ou 7 min plus tard. L'élève fait avancer l'horloge (curseur) : les trains roulent sur la voie (en
+  // haut) et tracent leur droite sur le graphique ; ils se croisent là où les droites se coupent (18 min et 27 km ; 22 min et
+  // 33 km). Jamais x + y = 8 / x − y = 2, ni les droites des défis de sys2, ni les têtes et pattes de sysprob.
+  const TRN = { ens: { r0: 0 }, tard: { r0: 7 } };
+  const trains = (box) => {
+    const D = 63, TM = 40, gx = (t) => 40 + t * 6.6, gy = (d) => 204 - d * 2.15, vx = (d) => 30 + d * (270 / D);
+    const st = { m: "ens", t: 6 };
+    box.innerHTML = `<p class="vz-sens">Chaque train trace sa droite (distance depuis Genève en fonction du temps) : ils se croisent là où les droites se coupent.</p>
+      ${modes("vz-mode", "départs", [["ens", "Départs ensemble"], ["tard", "Rouge part 7 min après"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 230" role="img" aria-label="deux trains et leur graphique distance-temps"></svg>
+      ${range("vz-t", "Temps (min)", 0, TM, 1, st.t)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-t input");
+    const dB = (t) => 1.5 * t, dR = (t) => D - 2 * Math.max(0, t - TRN[st.m].r0);
+    const rdv = () => { const r0 = TRN[st.m].r0, t = (D + 2 * r0) / 3.5; return [t, 1.5 * t]; };
+    const ctl = { st, kind: "trains", dB, dR, rdv };
+    const draw = () => {
+      const t = st.t, [tr, drv] = rdv(), vu = t >= tr - 1e-9;
+      let g = L(vx(0), 22, vx(D), 22, "f-line", 3) + TC(vx(0), 12, "Genève", 10, "var(--ink)", 800, "start") + TC(vx(D), 12, "Lausanne", 10, "var(--ink)", 800, "end");
+      const tB = cl(dB(t), 0, D), tR = cl(dR(t), 0, D);
+      g += `<rect x="${(vx(tB) - 9).toFixed(1)}" y="26" width="18" height="9" rx="3" class="vz-train" data-d="${tB}" style="fill:${BLEU}"/><rect x="${(vx(tR) - 9).toFixed(1)}" y="26" width="18" height="9" rx="3" class="vz-train" data-d="${tR}" style="fill:${ROUGE}"/>`;
+      // graphique
+      for (let m = 0; m <= TM; m += 10) g += L(gx(m), gy(0), gx(m), gy(D), "f-grid", 0.6) + T(gx(m), gy(0) + 13, m, "middle", 9);
+      for (const d of [0, 20, 40, 63]) g += L(gx(0), gy(d), gx(TM), gy(d), "f-grid", 0.6) + T(gx(0) - 4, gy(d) + 3, d, "end", 9);
+      g += T((gx(0) + gx(TM)) / 2, gy(0) + 24, "temps (min)", "middle", 9, "f-txt muted") + T(gx(0) + 3, gy(D) - 5, "km depuis Genève", "start", 9, "f-txt muted");
+      const ligne = (f, col) => { let d = ""; for (let s = 0; s <= t; s += 0.5) { const v = f(s); if (v < 0 || v > D) break; d += (d ? "L" : "M") + gx(s).toFixed(1) + "," + gy(v).toFixed(1); } return d ? `<path d="${d}" style="fill:none;stroke:${col};stroke-width:2.4"/>` : ""; };
+      g += ligne(dB, BLEU) + ligne(dR, ROUGE);
+      g += `<circle cx="${gx(t).toFixed(1)}" cy="${gy(tB).toFixed(1)}" r="4.5" class="vz-gb" style="fill:${BLEU}"/><circle cx="${gx(t).toFixed(1)}" cy="${gy(tR).toFixed(1)}" r="4.5" class="vz-gr" style="fill:${ROUGE}"/>`;
+      if (vu) g += `<circle cx="${gx(tr).toFixed(1)}" cy="${gy(drv).toFixed(1)}" r="7" class="vz-rdv" style="fill:none;stroke:${OR};stroke-width:2.5"/>` + L(gx(tr).toFixed(1), gy(drv).toFixed(1), gx(tr).toFixed(1), gy(0), "f-accent", 1, "3 3") + L(gx(0), gy(drv).toFixed(1), gx(tr).toFixed(1), gy(drv).toFixed(1), "f-accent", 1, "3 3");
+      svg.innerHTML = g;
+      const f = (v) => nb(v, 1), r0 = TRN[st.m].r0;
+      out.innerHTML = `<div>À ${t} min : bleu à <b>${f(tB)} km</b> de Genève (1,5 · ${t}) ; rouge à <b>${f(tR)} km</b> (${r0 && t < r0 ? "pas encore parti" : `63 − 2 · ${r0 ? "(" + t + " − 7)" : t}`}).</div>`
+        + (vu ? `<div><b class="vz-v">Rencontre à ${f(tr)} min, à ${f(drv)} km de Genève</b> : le point où les deux droites se coupent.</div>` : `<div class="small muted">Fais avancer le temps jusqu'à ce que les trains se croisent.</div>`);
+      if (+rt.value !== t) rt.value = t;
+    };
+    const set = (t) => { st.t = cl(Math.round(+t), 0, TM); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rt.addEventListener("input", () => set(rt.value));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains });
 })();
