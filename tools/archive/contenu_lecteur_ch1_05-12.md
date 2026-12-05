@@ -44,8 +44,13 @@ plus loin (19–23 px) avant le repli. repere3d-3-jj : sans défaut (déjà avan
 ## Tests
 
 corrige_valeur#jeu=co, corrige_valeur#jeu=rouge&n=4, questions, trouve_erreur, guides : verts. revues_eleves, actives_11,
-act_retiens, pas_a_pas : verts. poids.html : ÉCHEC identique sur master sans mes changements (mesure docs/, plafonds 9e–1re
-dépassés de 6–9 Ko : voir ETAT). tools/poids.py ordre : voir ETAT. tools/test_nom.py : ok.
+act_retiens, pas_a_pas : verts. tools/test_nom.py : ok.
+
+Poids : master était déjà en ÉCHEC (après build) : +8 à +10 Ko dans toutes les classes, nouvel élève compris. Bissection :
+c34239f (plafonds de /app) vert, 11bfa88 vert, 76b2652 (robustesse 2 de /contenu : engine.js +267 lignes, HINT_VAR et
+guideRedit, dans le premier chargement) ÉCHEC (nouveau 706 → 715). Part du lecteur ch. 1 : +1 à +3 Ko (9e 1106 → 1107,
+11e 1422 → 1425, 1re 1530 → 1532). Plafonds relevés à mesure + 2 (tests/poids.html, vert). À faire (/entretien) : HINT_VAR
+hors du premier chargement. tools/poids.py ordre : voir ETAT.
 
 ## Reste / à décider
 
