@@ -50,7 +50,8 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   (ancien code : `git show c70c16f:src/visu.js`). app.js : lien #v- avec chiffres. Captures : `5min2maths-presentation/controle/visu_11e_05-12/`.
   **À montrer à l'enseignant avant publication.**
 - tools/visualisations.md : n° 36–41 + « Validées le 05.12 (à faire) » n° 7–22 ; 8, 9, 10, 16 déjà faites (à vérifier) ; 13 trigo hors 11e CO ;
-  21 #v-venn et 22 #v-corde : session principale. Suite /app : n° 7 (Thalès = ombre) puis 13 (trigo = échelle).
+  21 #v-venn et 22 #v-corde : session principale. **Faites aussi : n° 7 #v-ombre** (Thalès = ombre au soleil, leçon thales en 11e) **et n° 13 #v-echelle**
+  (trigo = échelle contre le mur, leçon trigo, Collège 1re et MP). Restent : 11, 12, 14, 15, 17, 18, 19, 20.
 - Tests : visu, actives, actives_11, seance, interface verts ; poids.py ordre 25 ok ; test_nom ok. **tests/poids.html ÉCHOUE déjà sur la base c70c16f** (9e 1106 > 1097, 10e 1321 > 1313, 11e 1422 > 1412, 1re 1530 > 1521…) : dépassement venu de la fusion /contenu robustesse 2, PAS des visualisations (mesure avant/après : +0 à +1 Ko, code dans le paquet « v ») ; plafonds à relever par la session principale avant publication.
 
 ## /app 05.12 — pommier, racine-prison, revue du 05.12, prio en 11e, cercletan, installation Android (branche agent/app, À FUSIONNER ; rapport `archive/app_visu_05-12.md`)

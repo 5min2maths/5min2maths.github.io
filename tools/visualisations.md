@@ -114,13 +114,13 @@ L'élève MANIPULE (boutons, curseur, toucher), une image mentale par visualisat
 L'enseignant valide toutes les idées proposées le 05.12 au matin. Ids vérifiés dans les sources (`id: "…"`) ; doublons signalés.
 | N° | Visualisation : image mentale | Notions | Remarque |
 |---|---|---|---|
-| 7 | Thalès = ombre au soleil : bâton et arbre, rayons parallèles, rapport constant | thales (11e) | nouveau ; #v-agrand et #v-homothetie déjà sur thales/simil |
+| 7 | Thalès = ombre au soleil : bâton et arbre, rayons parallèles, rapport constant | thales (11e) | **FAIT 05.12 : #v-ombre** (arbre 6 m caché, bâton 1,2 m, curseurs soleil et bâton ; pointes alignées → triangles emboîtés, hauteur retrouvée ; leçon thales : choix « Ombre au soleil » puis « Agrandir ») ; nouveau ; #v-agrand et #v-homothetie déjà sur thales/simil |
 | 8 | Agrandissement : aires × k², volumes × k³ (cube de sucres doublé = 8 sucres) | simil, volcone | **déjà faite (à vérifier) : #v-agrand** ; **doublon de #v-agrand** (k³ petits pavés déjà comptés) : au plus une variante « sucres » |
 | 9 | Pyramide = 1/3 du prisme : sable versé 3 fois | volcone | **déjà faite (à vérifier) : #v-pyrcube** ; **proche de #v-pyrcube** (3 pyramides remplissent le cube) et #v-archimede (eau versée) |
 | 10 | Aire du disque = pizza en parts tête-bêche → rectangle πr × r | disque (10e) | **déjà faite (à vérifier) : #v-disque** ; **doublon de #v-disque** ; l'id « cercle » = équation du cercle (Collège), pas l'aire |
 | 11 | Périmètre = la roue qui fait un tour : un peu plus de 3 diamètres = π | disque (10e) | nouveau ; id « cercle » inadapté (voir n° 10) |
 | 12 | Angles et parallèles : sécante qui tourne, alternes-internes jumeaux de même couleur | angles (11e) | nouveau |
-| 13 | Trigonométrie = échelle contre un mur : même angle, rapport constant | trigo (Collège 1re, MP) | nouveau ; **trigo n'est pas une notion de 11e au CO** (absente de l'ordre CO) ; #v-cercletrig = cercle, pas le triangle |
+| 13 | Trigonométrie = échelle contre un mur : même angle, rapport constant | trigo (Collège 1re, MP) | **FAIT 05.12 : #v-echelle** (échelles 2, 3, 4 m au même angle, tableau des rapports, sin / cos / tan ; leçon trigo, Collège 1re et MP) ; nouveau ; **trigo n'est pas une notion de 11e au CO** (absente de l'ordre CO) ; #v-cercletrig = cercle, pas le triangle |
 | 14 | Rotation au papier calque (punaise au centre) | rotation (10e), isom (9e) | nouveau |
 | 15 | Fonction affine = compteur de taxi : prise en charge = ordonnée à l'origine, prix au km = pente | affine (10e–11e) | l'id « fctaff » n'existe pas → affine ; proche de #v-pente / #v-tableau |
 | 16 | La pente est un escalier : marche de 1 → on monte de m ; curseurs m et p | pente, affine | **déjà faite (à vérifier) : #v-pente** ; **doublon de #v-pente** (« même escalier partout : +1 → +a ») : ajouter le curseur p au besoin |

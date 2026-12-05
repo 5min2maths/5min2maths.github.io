@@ -57,9 +57,11 @@ const VISU = (() => {
       pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
       // 05.12 (mission du 05.12, n° 36 à 41) : manipulations de 11e ; #v-idrem = #v-identites (même visualisation)
       rectangle4: "La double distributivité est un rectangle découpé en 4", identites: "Identités remarquables en aires",
-      tuyaux: "Un programme de calcul est une suite de tuyaux", unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
+      tuyaux: "Un programme de calcul est une suite de tuyaux",
+      ombre: "Thalès : l'ombre au soleil", echelle: "Trigonométrie : l'échelle contre le mur", /* 05.12 (idées validées n° 7 et 13) */
+      unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
     },
-    COURT: { pommier: "Pommier", prison: "Prison", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités" },
+    COURT: { pommier: "Pommier", prison: "Prison", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +95,7 @@ Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
-Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
+Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
@@ -101,6 +103,8 @@ Object.assign(VISU.lesson, { thales: "agrand", simil: ["agrand", "homothetie"], 
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
   recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
   suitegeom: "moities", serie: "quarts", absval: "distance", vabs: "distance" });
+// 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
+Object.assign(VISU.lesson, { trigo: "echelle" });
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -2560,4 +2564,110 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { balance, rectangle4, identites, idrem: identites, tuyaux, unites, restes });
+})();
+
+// ---------- 05.12 (/app, idées validées le 05.12, tools/visualisations.md n° 7 et 13) : Thalès = l'ombre au soleil ;
+// trigonométrie = l'échelle contre le mur. L'élève manipule (curseurs, choix) ; pas de ▶ ; aucune règle CSS ajoutée.
+(() => {
+  const { nb, T, L, P } = VISU._h;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const range = (cls, lab, min, max, step, val) => `<label class="vz-range ${cls}"><span class="small muted">${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"></label>`;
+
+  // ---------- 7. Thalès = l'ombre au soleil ----------
+  // Arbre de hauteur inconnue (6 m) et bâton de 1,2 m (jamais le défi de thales : bâton 2 m, ombre 3 m, arbre 15 m d'ombre).
+  // Rayons du soleil parallèles : à un instant donné, hauteur ÷ ombre est le même pour l'arbre et le bâton. L'élève règle la
+  // hauteur du soleil et déplace le bâton : quand la pointe de son ombre touche celle de l'arbre, les deux triangles
+  // s'emboîtent (configuration de Thalès) et la hauteur de l'arbre se calcule sans y grimper.
+  const ombre = (box) => {
+    const HA = 6, HB = 1.2, K = HA / HB, u = 22, X0 = 40, G = 214;
+    const st = { th: 40, p: 3 };
+    box.innerHTML = `<p class="vz-sens">Les rayons du soleil sont parallèles : à un instant donné, hauteur ÷ ombre est le même pour tous les objets.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="un arbre et un bâton au soleil, leurs ombres"></svg>
+      ${range("vz-th", "Hauteur du soleil", 30, 70, 1, st.th)}${range("vz-pb", "Place le bâton", 0, 12, 0.1, st.p)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-th input"), rp = box.querySelector(".vz-pb input");
+    const X = (m) => X0 + m * u, Y = (m) => G - m * u;
+    const ctl = { st, kind: "ombre", HA, HB };
+    const calc = () => { const t = Math.tan((st.th * Math.PI) / 180); return { oA: HA / t, oB: HB / t, t }; };
+    const aligne = () => { const { oA, oB } = calc(); return Math.abs(st.p + oB - oA) < 0.12; };
+    const draw = () => {
+      const { oA, oB } = calc(), al = aligne(), pB = st.p;
+      let g = L(0, G, 320, G, "f-line", 2);
+      // rayons parallèles (venant d'en haut à gauche), dont ceux qui passent par le haut de l'arbre et du bâton
+      const dx = Math.cos((st.th * Math.PI) / 180), dy = Math.sin((st.th * Math.PI) / 180);
+      for (let k = -6; k <= 8; k++) { // rayon x = x1 + y · dx / dy, coupé au cadre [0 ; 320] × [0 ; G]
+        const x1 = X(k * 2.2), xa = Math.max(0, x1), ya = ((xa - x1) * dy) / dx, xb = Math.min(320, x1 + (G / dy) * dx), yb = ((xb - x1) * dy) / dx;
+        if (ya < G && xb > xa) g += L(xa.toFixed(1), ya.toFixed(1), xb.toFixed(1), yb.toFixed(1), "f-grid", 0.8, "3 4"); }
+      g += `<circle cx="14" cy="14" r="11" style="fill:#f4c430;stroke:#d89b00"/>`;
+      // ombres au sol
+      g += `<line x1="${X(0)}" y1="${G}" x2="${X(oA).toFixed(1)}" y2="${G}" style="stroke:#555;stroke-width:6;opacity:.45" class="vz-ombreA"/>`;
+      g += `<line x1="${X(pB).toFixed(1)}" y1="${G - 3}" x2="${X(pB + oB).toFixed(1)}" y2="${G - 3}" style="stroke:#333;stroke-width:4;opacity:.6" class="vz-ombreB"/>`;
+      // rayons qui rasent le haut de l'arbre et du bâton
+      g += L(X(0), Y(HA), X(oA).toFixed(1), G, "f-accent", 1.6) + L(X(pB).toFixed(1), Y(HB), X(pB + oB).toFixed(1), G, "f-accent", 1.6);
+      // l'arbre : tronc et feuillage ; le bâton
+      g += `<rect x="${X(0) - 4}" y="${Y(HA * 0.55).toFixed(1)}" width="8" height="${(HA * 0.55 * u).toFixed(1)}" style="fill:#8a5a2b"/><ellipse cx="${X(0)}" cy="${Y(HA * 0.78).toFixed(1)}" rx="26" ry="${(HA * 0.23 * u).toFixed(1)}" style="fill:#3f9a4a;opacity:.85"/>`;
+      g += L(X(0), Y(HA), X(0), G, "f-blue", 1.2, "2 2");
+      g += `<line x1="${X(pB).toFixed(1)}" y1="${Y(HB).toFixed(1)}" x2="${X(pB).toFixed(1)}" y2="${G}" style="stroke:#8a5a2b;stroke-width:4;stroke-linecap:round" class="vz-baton"/>`;
+      if (al) g += `<polygon points="${P([[X(0), Y(HA)], [X(0), G], [X(oA), G]])}" class="vz-c" style="opacity:.35"/><polygon points="${P([[X(pB), Y(HB)], [X(pB), G], [X(oA), G]])}" class="vz-ab" style="opacity:.7"/>`;
+      g += T(X(0) + 30, Y(HA) + 4, al ? "arbre : " + nb(HB * oA / oB, 1) + " m" : "arbre : ? m", "start", 11, "f-txt vz-lab");
+      g += T(X(pB) - 5, Y(HB) + 8, "1,2 m", "end", 10, "f-txt");
+      g += T(X(oA / 2), G + 16, "ombre " + nb(oA, 1) + " m", "middle", 10, "f-txt");
+      g += T(cl(X(pB + oB / 2), 60, 290), G + 30, "ombre " + nb(oB, 1) + " m", "middle", 10, "f-txt");
+      svg.innerHTML = g;
+      let t = `<div>bâton : 1,2 ÷ ${nb(oB, 2)} = <b>${nb(HB / oB, 2)}</b> ; arbre : ? ÷ ${nb(oA, 2)} = même rapport</div>`;
+      t += al ? `<div>La pointe des deux ombres coïncide : deux triangles emboîtés, côtés parallèles (configuration de Thalès).</div><div><b class="vz-v">hauteur de l'arbre = 1,2 × ${nb(oA, 2)} ÷ ${nb(oB, 2)} = ${nb(HB * oA / oB, 1)} m</b> : on l'a mesurée sans y grimper.</div>`
+        : `<div class="small muted">Change la hauteur du soleil : les ombres changent, mais 1,2 ÷ ombre du bâton reste égal à hauteur de l'arbre ÷ ombre de l'arbre. Puis place le bâton pour que la pointe de son ombre touche celle de l'arbre.</div>`;
+      out.innerHTML = t;
+      if (+rt.value !== st.th) rt.value = st.th; if (+rp.value !== st.p) rp.value = st.p;
+    };
+    const set = (th, p) => { if (th !== undefined) st.th = cl(Math.round(+th), 30, 70); if (p !== undefined) st.p = cl(Math.round(+p * 10) / 10, 0, 12); draw(); };
+    rt.addEventListener("input", () => set(rt.value)); rp.addEventListener("input", () => set(undefined, rp.value));
+    Object.assign(ctl, { set, calc, aligne }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 13. Trigonométrie = l'échelle contre le mur ----------
+  // Trois échelles (2 m, 3 m, 4 m) au même angle α avec le sol : triangles semblables, donc hauteur ÷ échelle (sin), pied ÷
+  // échelle (cos) et hauteur ÷ pied (tan) ne dépendent que de α. L'élève règle α et choisit les échelles. Jamais 30° ni 45°
+  // comme angle de départ (défis de trigo).
+  const echelle = (box) => {
+    const LS = [2, 3, 4], u = 46, XM = 262, G = 222;
+    const st = { a: 62, on: [false, true, false] };
+    box.innerHTML = `<p class="vz-sens">Même angle, échelles de longueurs différentes : les rapports des côtés ne dépendent que de l'angle.</p>
+      <div class="seg vz-ech" role="group" aria-label="échelles">${LS.map((l, i) => `<button type="button" data-i="${i}" aria-pressed="${st.on[i]}">${l} m</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 240" role="img" aria-label="échelles appuyées contre un mur"></svg>
+      ${range("vz-al", "Angle avec le sol", 15, 80, 1, st.a)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ra = box.querySelector(".vz-al input");
+    const ctl = { st, kind: "echelle", LS };
+    const COUL = ["#2a7de1", "#d89b00", "#2b8f50"];
+    const draw = () => {
+      const r = (st.a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+      let g = `<rect x="${XM}" y="20" width="16" height="${G - 20}" class="f-soft"/>` + L(10, G, XM + 16, G, "f-line", 2);
+      LS.forEach((l, i) => {
+        if (!st.on[i]) return;
+        const x0 = XM - l * c * u, y1 = G - l * s * u, nx = -s * 4, ny = -c * 4; // deux montants écartés de 8 px
+        g += `<g class="vz-echelle" data-l="${l}" data-h="${+(l * s).toFixed(6)}" data-p="${+(l * c).toFixed(6)}">`;
+        g += `<line x1="${(x0 + nx).toFixed(1)}" y1="${(G + ny).toFixed(1)}" x2="${(XM + nx).toFixed(1)}" y2="${(y1 + ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:2.4"/><line x1="${(x0 - nx).toFixed(1)}" y1="${(G - ny).toFixed(1)}" x2="${(XM - nx).toFixed(1)}" y2="${(y1 - ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:2.4"/>`;
+        for (let k = 1; k < l * 4; k++) { const f = k / (l * 4), xm = x0 + (XM - x0) * f, ym = G + (y1 - G) * f; g += `<line x1="${(xm + nx).toFixed(1)}" y1="${(ym + ny).toFixed(1)}" x2="${(xm - nx).toFixed(1)}" y2="${(ym - ny).toFixed(1)}" style="stroke:${COUL[i]};stroke-width:1.4"/>`; }
+        g += `</g>` + L(XM - 2, y1, XM - 2, G, "f-grid", 1, "3 3");
+        g += T(x0 - 2, G + 14, nb(l * c, 2), "middle", 10, "f-txt");
+        g += T(XM + 20, y1 + 4, nb(l * s, 2), "start", 10, "f-txt");
+      });
+      const lmax = Math.max(...LS.filter((_, i) => st.on[i]), 2), x0 = XM - lmax * c * u;
+      g += `<path d="M${(x0 + 30).toFixed(1)},${G} A30,30 0 0 0 ${(x0 + 30 * c).toFixed(1)},${(G - 30 * s).toFixed(1)}" class="f-accent" stroke-width="1.6"/>` + T(x0 + 36, G - 8, "α", "start", 13, "f-accent f-txt");
+      g += T(14, G + 14, "pied (adjacent)", "start", 9, "f-txt muted") + T(XM + 16, 14, "hauteur (opposé)", "end", 9, "f-txt muted");
+      svg.innerHTML = g;
+      const rows = LS.filter((_, i) => st.on[i]).map((l) => `<tr><td>${l} m</td><td>${nb(l * s, 2)}</td><td>${nb(l * c, 2)}</td><td><b>${nb(s, 3)}</b></td><td><b>${nb(c, 3)}</b></td><td><b>${nb(s / c, 3)}</b></td></tr>`).join("");
+      out.innerHTML = `<table class="small" style="border-collapse:collapse;width:100%;text-align:center"><tr><th>échelle</th><th>haut.</th><th>pied</th><th>h ÷ é</th><th>p ÷ é</th><th>h ÷ p</th></tr>${rows}</table>`
+        + (st.on.filter(Boolean).length > 1 ? `<div>Même angle α = ${st.a}° : les rapports sont les mêmes pour toutes les échelles (triangles semblables).</div>` : `<div class="small muted">Ajoute une autre échelle (2 m, 3 m, 4 m) : ses rapports seront-ils différents ?</div>`)
+        + `<div><b class="vz-v">sin α = opposé ÷ hypoténuse = ${nb(s, 3)} ; cos α = adjacent ÷ hypoténuse = ${nb(c, 3)} ; tan α = opposé ÷ adjacent = ${nb(s / c, 3)}</b></div>`
+        + `<div class="small muted">Change l'angle : les rapports changent. Ils ne dépendent QUE de l'angle.</div>`;
+      if (+ra.value !== st.a) ra.value = st.a;
+    };
+    const set = (a) => { st.a = cl(Math.round(+a), 15, 80); draw(); };
+    const bascule = (i) => { const n = st.on.filter(Boolean).length; if (st.on[i] && n === 1) return false; st.on[i] = !st.on[i]; box.querySelectorAll(".vz-ech button").forEach((b) => b.setAttribute("aria-pressed", String(st.on[+b.dataset.i]))); draw(); return true; };
+    box.querySelectorAll(".vz-ech button").forEach((b) => (b.onclick = () => bascule(+b.dataset.i)));
+    ra.addEventListener("input", () => set(ra.value));
+    Object.assign(ctl, { set, bascule }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { ombre, echelle });
 })();

@@ -49,6 +49,15 @@ Valeurs jamais celles des défis : eq1 (solutions 5, 4, −4), distrib ((x + 2)(
 ## Tests
 visu, actives, actives_11, seance, interface : verts ; tools/poids.py ordre : 25 ok ; test_nom : ok. tests/poids.html : ÉCHEC des plafonds (9e 1106 > 1097, 10e 1321 > 1313, 11e 1422 > 1412, 1re 1530 > 1521…) IDENTIQUE sur la base c70c16f (fusion /contenu robustesse 2) : les visualisations ajoutent 0 à 1 Ko au premier écran (mesure `poids.py taille` avant / après).
 
+## Suite (même jour) : idées validées n° 7 et 13
+- **#v-ombre — Thalès = l'ombre au soleil** [thales, 11e ; choix « Ombre au soleil » avant « Agrandir »] : arbre de hauteur cachée
+  (6 m), bâton de 1,2 m (jamais le défi : bâton 2 m, ombre 3 m) ; curseurs « Hauteur du soleil » (30°–70°) et « Place le bâton » ;
+  rayons parallèles ; quand la pointe des ombres coïncide, triangles emboîtés et « hauteur de l'arbre = 1,2 × oA ÷ oB = 6 m ».
+- **#v-echelle — trigonométrie = l'échelle contre le mur** [trigo : Collège 1re, MP ; pas au CO] : échelles 2, 3, 4 m (boutons),
+  curseur d'angle 15°–80° (départ 62°, jamais 30° ni 45°) ; tableau hauteur, pied, h ÷ é, p ÷ é, h ÷ p identiques → sin, cos, tan.
+- Tests visu (rapports et ombres dessinées pour 4 soleils, alignement → 6 m ; 3 échelles × 4 angles), leçons thales et trigo,
+  liens, 360 px. Captures 7a–7b, 8a–8b.
+
 ## Reste
 - Montrer les captures à l'enseignant avant publication (changement visible : balance et identités deviennent des manipulations).
-- Idées validées n° 7 (Thalès = ombre) et 13 (trigo = échelle) : demain (13 ne touche pas la 11e du CO).
+- Idées validées restantes : 11, 12, 14, 15, 17, 18, 19, 20 (21 et 22 : session principale).
