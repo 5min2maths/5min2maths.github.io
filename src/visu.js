@@ -65,6 +65,7 @@ const VISU = (() => {
       // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
       rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
+      calque: "Rotation : le papier calque et la punaise",
     },
     COURT: { film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -111,6 +112,8 @@ Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "hom
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir (idée validée n° 11) : disque (10e) : la roue (périmètre, comme la question Devine) puis les parts (aire)
 VISU.lesson.disque = ["roue", "disque"];
+// rotation (10e ; « isom » n'a pas de leçon active) : le papier calque et la punaise (idée n° 14)
+VISU.lesson.rotation = "calque";
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3173,5 +3176,82 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode: (m) => { presse(box, ".vz-mode", m); st.d = +m; set(0); } }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue });
+  // ---------- 14. Rotation : le papier calque et la punaise ----------
+  // Un drapeau sur la feuille. L'élève décalque le drapeau, plante la punaise en O (centre de rotation), puis fait tourner le
+  // calque (curseur ou glisser sur la figure). Chaque point tourne sur un cercle de centre O : OA = OA', même angle pour
+  // tous ; le drapeau garde sa forme et sa taille. Sans punaise, le calque refuse de tourner. Angle positif = sens inverse
+  // des aiguilles d'une montre (comme la leçon rotation) ; départ 0°, pas de cible (les défis demandent 90°, −60°, −120°).
+  const calque = (box) => {
+    const POS = { a: [150, 132], s: [205, 162] }, DR = [[205, 162], [205, 100], [247, 114], [205, 126]];
+    const st = { o: "a", calque: false, punaise: false, a: 0 };
+    box.innerHTML = `<p class="vz-sens">Une rotation, c'est un papier calque qui tourne autour d'une punaise : chaque point tourne autour du centre O, du même angle.</p>
+      ${modes("vz-mode", "punaise", [["a", "punaise à côté"], ["s", "punaise au pied du drapeau"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 264" role="img" aria-label="un drapeau, un papier calque et une punaise"></svg>
+      ${range("vz-ang", "Tourne le calque (°)", -180, 180, 5, 0)}
+      <div class="seg vz-act" style="justify-content:center"></div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ang input"), act = box.querySelector(".vz-act");
+    const O = () => POS[st.o];
+    const tourne = ([x, y], a) => { const [ox, oy] = O(), r = (a * Math.PI) / 180, dx = x - ox, dy = oy - y; return [ox + dx * Math.cos(r) - dy * Math.sin(r), oy - (dx * Math.sin(r) + dy * Math.cos(r))]; };
+    const image = () => DR.map((p) => tourne(p, st.a));
+    const ctl = { st, kind: "calque", image, DR, O };
+    const draw = () => {
+      const [ox, oy] = O(), A = DR[2], Ap = tourne(A, st.a), a = st.a;
+      let g = "";
+      // la feuille (quadrillage léger) et le drapeau d'origine
+      for (let x = 20; x < 320; x += 20) g += L(x, 0, x, 264, "f-grid", 0.5);
+      for (let y = 12; y < 264; y += 20) g += L(0, y, 320, y, "f-grid", 0.5);
+      const drap = (pts, st2) => `<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[1][0].toFixed(1)}" y2="${pts[1][1].toFixed(1)}" style="stroke:${st2.c};stroke-width:3;stroke-linecap:round${st2.d ? ";stroke-dasharray:5 3" : ""}"/><polygon points="${P([pts[1], pts[2], pts[3]])}" style="fill:${st2.f};stroke:${st2.c};stroke-width:1.6${st2.d ? ";stroke-dasharray:5 3" : ""}"/>`;
+      g += drap(DR, { c: BLEU, f: "rgba(42,125,225,.35)" }) + TC(A[0] + 8, A[1] + 4, "A", 12, BLEU, 800, "start");
+      // le calque : feuille transparente qui tourne autour de O, avec le drapeau décalqué
+      if (st.calque) {
+        const xs = DR.map((p) => p[0]).concat(ox), ys = DR.map((p) => p[1]).concat(oy), x0 = Math.min(...xs) - 18, y0 = Math.min(...ys) - 18, x1 = Math.max(...xs) + 18, y1 = Math.max(...ys) + 18;
+        g += `<g class="vz-calque" transform="rotate(${(-a).toFixed(2)} ${ox} ${oy})"><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="3" style="fill:#fffbe8;fill-opacity:.55;stroke:#b9a46a;stroke-width:1.2;stroke-dasharray:6 4"/>${drap(DR, { c: OR, f: "rgba(216,155,0,.25)", d: true })}</g>`;
+      }
+      // après rotation : trajet de A (arc de centre O), OA et OA', angle
+      if (st.punaise && Math.abs(a) >= 5) {
+        const r = Math.hypot(A[0] - ox, A[1] - oy), a0 = (Math.atan2(oy - A[1], A[0] - ox) * 180) / Math.PI, a1 = a0 + a, lo = Math.min(a0, a1), hi = Math.max(a0, a1);
+        const [x1, y1] = arcPt(ox, oy, r, lo), [x2, y2] = arcPt(ox, oy, r, hi);
+        g += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 ${hi - lo > 180 ? 1 : 0} 0 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" class="vz-trajet" style="stroke:${ROUGE};stroke-width:1.6;stroke-dasharray:4 3"/>`;
+        g += L(ox, oy, A[0], A[1], "f-grid", 1.4, "2 3") + L(ox, oy, Ap[0].toFixed(1), Ap[1].toFixed(1), "f-grid", 1.4, "2 3");
+        const rr = Math.min(28, r * 0.45), [x3, y3] = arcPt(ox, oy, rr, lo), [x4, y4] = arcPt(ox, oy, rr, hi), [lx, ly] = arcPt(ox, oy, rr + 16, (lo + hi) / 2);
+        g += `<path d="M${x3.toFixed(1)},${y3.toFixed(1)} A${rr},${rr} 0 ${hi - lo > 180 ? 1 : 0} 0 ${x4.toFixed(1)},${y4.toFixed(1)}" fill="none" style="stroke:${ROUGE};stroke-width:2"/>`;
+        g += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="12" style="fill:${ROUGE};font-weight:800;font-family:var(--font-body);paint-order:stroke;stroke:var(--card,#fff);stroke-width:3px">${a > 0 ? "+" : "−"}${Math.abs(a)}°</text>`;
+        g += TC(Ap[0] + 8, Ap[1] + 4, "A'", 12, "#9a6b00", 800, "start");
+      }
+      // la punaise en O
+      if (st.punaise) g += `<circle cx="${ox}" cy="${oy + 2}" r="7" style="fill:#000;opacity:.15"/><circle cx="${ox}" cy="${oy}" r="6.5" style="fill:${ROUGE};stroke:#8f1d1a;stroke-width:1.5"/><circle cx="${ox - 2}" cy="${oy - 2}" r="2" style="fill:#fff;opacity:.7"/>`;
+      else g += `<circle cx="${ox}" cy="${oy}" r="3" class="f-dot"/>`;
+      g += TC(ox - 10, oy + 18, "O", 12, "var(--ink)", 800);
+      svg.innerHTML = g;
+      act.innerHTML = !st.calque ? `<button type="button" class="vz-decalque">📄 Décalquer le drapeau</button>` : !st.punaise ? `<button type="button" class="vz-plante">📌 Planter la punaise en O</button>` : `<button type="button" class="vz-rejoue">🔁 Recommencer</button>`;
+      const on = (c, f) => { const b = act.querySelector(c); if (b) b.onclick = f; };
+      on(".vz-decalque", () => decalque()); on(".vz-plante", () => plante()); on(".vz-rejoue", () => { Object.assign(st, { calque: false, punaise: false, a: 0 }); draw(); });
+      let t = "";
+      if (!st.calque) t = `<div class="small muted">Décalque d'abord le drapeau sur le papier calque.</div>`;
+      else if (!st.punaise) t = st.essai ? `<div class="small">Sans punaise, le calque glisse dans tous les sens : plante d'abord la punaise en O.</div>` : `<div class="small muted">Plante la punaise en O : c'est le centre de rotation.</div>`;
+      else if (Math.abs(a) < 5) t = `<div class="small muted">Tourne le calque (curseur, ou glisse sur la figure).</div>`;
+      else {
+        const OA = Math.hypot(A[0] - ox, A[1] - oy) / 20, OAp = Math.hypot(Ap[0] - ox, Ap[1] - oy) / 20;
+        t = `<div>Angle de rotation : <b>${a > 0 ? "+" : "−"}${Math.abs(a)}°</b>, ${a > 0 ? "sens inverse des aiguilles d'une montre" : "sens des aiguilles d'une montre"}.</div>`
+          + `<div>A tourne sur un cercle de centre O : <b>OA = OA' = ${nb(OA, 1)}</b> carreaux${Math.abs(OA - OAp) < 1e-6 ? "" : " (!)"}.</div>`
+          + `<div class="small vz-fin">${st.o === "s" ? "La punaise est au pied du drapeau : ce point ne bouge pas. " : ""}Le drapeau tourné a la même forme et la même taille, il n'est pas retourné : le centre O est le seul point qui ne bouge pas.</div>`;
+      }
+      out.innerHTML = t;
+      if (+rg.value !== a) rg.value = a;
+    };
+    const decalque = () => { st.calque = true; draw(); };
+    const plante = () => { if (!st.calque) return false; st.punaise = true; st.essai = false; draw(); return true; };
+    const set = (v) => { if (!st.punaise) { st.a = 0; st.essai = st.calque; draw(); return false; } st.a = cl(Math.round(+v), -180, 180); draw(); return true; };
+    segOn(box, ".vz-mode", (m) => { st.o = m; Object.assign(st, { calque: false, punaise: false, a: 0 }); draw(); });
+    rg.addEventListener("input", () => set(rg.value));
+    // glisser sur la figure (calque punaisé) : l'angle suit le doigt autour de O
+    let prise = null;
+    svg.addEventListener("pointerdown", (e) => { if (!st.punaise) return; const [x, y] = ptSvg(svg, e), [ox, oy] = O(); prise = { b: (Math.atan2(oy - y, x - ox) * 180) / Math.PI, a: st.a }; try { svg.setPointerCapture(e.pointerId); } catch (er) { /* rien */ } svg.style.touchAction = "none"; e.preventDefault(); });
+    svg.addEventListener("pointermove", (e) => { if (!prise) return; const [x, y] = ptSvg(svg, e), [ox, oy] = O(); let d = (Math.atan2(oy - y, x - ox) * 180) / Math.PI - prise.b; while (d > 180) d -= 360; while (d < -180) d += 360; set(cl(prise.a + d, -180, 180)); });
+    const fin = () => { prise = null; }; svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+    Object.assign(ctl, { set, decalque, plante, mode: (m) => { presse(box, ".vz-mode", m); st.o = m; Object.assign(st, { calque: false, punaise: false, a: 0 }); draw(); } });
+    draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque });
 })();
