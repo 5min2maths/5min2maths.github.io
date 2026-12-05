@@ -64,9 +64,9 @@ const VISU = (() => {
       unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
       // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
-      rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?",
+      rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
     },
-    COURT: { film: "Film à l'envers", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -109,6 +109,8 @@ Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
+// 05.12 soir (idée validée n° 11) : disque (10e) : la roue (périmètre, comme la question Devine) puis les parts (aire)
+VISU.lesson.disque = ["roue", "disque"];
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3123,5 +3125,53 @@ VISU._h = (() => {
     draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans });
+  // ---------- 11. Périmètre du cercle : la roue qui fait un tour ----------
+  // Une roue au pneu peint roule sur le sol (curseur, ou glisser la roue) : la peinture se dépose, le sol est gradué en
+  // diamètres. Un tour complet : un peu plus de 3 diamètres (≈ 3,14) = π ; même rapport pour les deux roues. Diamètres 40 et
+  // 60 cm (jamais 70 cm, roue de la leçon disque, ni le rayon 6 des défis).
+  const roue = (box) => {
+    const K = 1.3, X0 = 16, G = 132;
+    const st = { d: 60, s: 0 };
+    box.innerHTML = `<p class="vz-sens">Une roue qui fait un tour avance de son périmètre : un peu plus de 3 diamètres. Ce nombre, c'est π.</p>
+      ${modes("vz-mode", "roue", [["60", "roue de 60 cm"], ["40", "roue de 40 cm"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 176" role="img" aria-label="une roue peinte qui roule sur le sol" style="touch-action:pan-y"></svg>
+      ${range("vz-tour", "Fais rouler la roue (ou glisse-la)", 0, 1, 0.01, 0)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-tour input");
+    const ctl = { st, kind: "roue" };
+    const draw = () => {
+      const D = st.d * K, r = D / 2, Pp = Math.PI * D, av = st.s * Pp, cx = X0 + av, cy = G - r, psi = st.s * 360, fin = st.s >= 1 - 1e-9;
+      let g = L(4, G, 316, G, "f-line", 2);
+      // sol gradué en diamètres
+      for (let k = 1; X0 + k * D < 316; k++) g += L(X0 + k * D, G - 5, X0 + k * D, G + 22, "f-blue", 1.4) + TC(X0 + k * D, G + 34, k + " d", 11, BLEU, 700);
+      g += L(X0, G - 5, X0, G + 22, "f-blue", 1.4) + TC(X0, G + 34, "0", 11, BLEU, 700);
+      // les diamètres posés bout à bout (bleu clair, sous le sol)
+      for (let k = 0; X0 + (k + 1) * D < 316; k++) g += `<rect x="${(X0 + k * D + 1).toFixed(1)}" y="${G + 8}" width="${(D - 2).toFixed(1)}" height="6" rx="2" style="fill:${BLEU};opacity:${k % 2 ? 0.25 : 0.45}"/>`;
+      // peinture déposée au sol
+      if (av > 0.3) g += `<line x1="${X0}" y1="${G - 1.5}" x2="${cx.toFixed(1)}" y2="${G - 1.5}" class="vz-peint" data-l="${(av / D).toFixed(6)}" style="stroke:${OR};stroke-width:5;stroke-linecap:butt"/>`;
+      // la roue : pneu gris, partie encore peinte (angles d'écran de −90° à 270° − ψ), rayons, valve
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" style="fill:var(--card,#fff);stroke:var(--ink-soft);stroke-width:6"/>`;
+      if (psi < 0.5) g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" style="stroke:${OR};stroke-width:6"/>`;
+      else if (!fin) { const a1 = -90, a2 = 270 - psi, [x1, y1] = arcPt(cx, cy, r, a1), [x2, y2] = arcPt(cx, cy, r, a2);
+        g += `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} A${r.toFixed(1)},${r.toFixed(1)} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" style="stroke:${OR};stroke-width:6"/>`; }
+      for (let k = 0; k < 6; k++) { const [x, y] = arcPt(cx, cy, r - 4, -90 - psi + k * 60); g += L(cx.toFixed(1), cy.toFixed(1), x.toFixed(1), y.toFixed(1), "f-grid", 1); }
+      const [vx, vy] = arcPt(cx, cy, r, -90 - psi); g += `<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4" style="fill:${ROUGE}"/>`;
+      // diamètre de la roue
+      g += L((cx - r).toFixed(1), cy.toFixed(1), (cx + r).toFixed(1), cy.toFixed(1), "f-blue", 2) + TC(cx, cy - 6, "d = " + st.d + " cm", 11, BLEU, 800);
+      g += `<g data-h="roue" style="cursor:grab"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="transparent"/></g>`;
+      svg.innerHTML = g;
+      const cm = (st.s * Math.PI * st.d);
+      let t = `<div>${fin ? "Un tour complet" : nb(st.s * 100, 0) + " % d'un tour"} : peinture au sol <b>${nb(cm, 1)} cm</b>, soit ${nb(cm / st.d, 2)} diamètres.</div>`;
+      if (fin) t += `<div>Un peu plus de 3 diamètres : ${st.d} + ${st.d} + ${st.d} = ${3 * st.d} cm, plus un petit bout (${nb(cm - 3 * st.d, 1)} cm).</div><div>périmètre ÷ diamètre = ${nb(cm, 1)} ÷ ${st.d} ≈ <b>3,14</b> : c'est le nombre <b>π</b>.</div><div><b class="vz-v">Périmètre du cercle = π · d</b></div><div class="small muted">Change de roue : le périmètre change, le rapport reste π.</div>`;
+      else t += `<div class="small muted">Fais faire un tour complet à la roue (la valve rouge revient en bas) : combien de diamètres ?</div>`;
+      out.innerHTML = t;
+      if (+rg.value !== st.s) rg.value = st.s;
+    };
+    const set = (s) => { st.s = cl(Math.round(+s * 100) / 100, 0, 1); draw(); };
+    segOn(box, ".vz-mode", (m) => { st.d = +m; set(0); });
+    rg.addEventListener("input", () => set(rg.value));
+    poignees(svg, (id, x) => set((x - X0) / (Math.PI * st.d * K)));
+    Object.assign(ctl, { set, mode: (m) => { presse(box, ".vz-mode", m); st.d = +m; set(0); } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue });
 })();
