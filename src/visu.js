@@ -56,7 +56,7 @@ const VISU = (() => {
       matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
       pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
     },
-    COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
+    COURT: { pommier: "Pommier", prison: "Prison", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
 })();
 
@@ -65,7 +65,12 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 // 05.12 (demandes de l'enseignant du 04.12, n° 34 et 35) : le pommier (arith, premiers : 9e, 10e, 1re, MP) et la racine-prison
 // (rac, racprop : 10e, 11e, 1re, MP, 3e France) ; paquet « 11 », chargé par toutes les classes. La notion de décomposition
 // en facteurs premiers s'appelle « premiers » (« decomp » = décomposer une fonction, 2e Collège).
-Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", rac: "prison", racprop: "prison" });
+// 05.12 (décision de l'enseignant) : en 11e (racprop, et rac servie en 11e), Visualise propose le pommier PUIS la prison ; après
+// la cueillette, « 🔒 Les pommes entrent en prison » ouvre la prison avec le nombre cueilli (√360 = 6√10). Ailleurs (9e premiers,
+// 10e rac) : une seule visualisation, pas de bouton (le bouton n'existe que si la prison est proposée à côté du pommier).
+Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
+Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
+  get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
@@ -2063,11 +2068,13 @@ VISU._h = (() => {
         ps.forEach((v, i) => { g += pomme(x0 + i * w, G + 22, v, "vz-panier", true); }); }
       svg.setAttribute("viewBox", `0 0 320 ${H}`); svg.innerHTML = g;
       // boutons ÷ p (seulement tant qu'il reste un noeud qui pousse)
-      bt.innerHTML = fini() ? (st.cueilli ? `<button type="button" class="vz-autre">🔁 Recommencer autrement</button>` : `<button type="button" class="vz-cueille">🧺 Cueillir les pommes</button>`)
+      const versP = vers(); // 05.12 : prison proposée à côté (11e) → les pommes cueillies peuvent entrer en prison
+      bt.innerHTML = fini() ? (st.cueilli ? `<button type="button" class="vz-autre">🔁 Recommencer autrement</button>${versP ? `<button type="button" class="vz-prison">🔒 Les pommes entrent en prison</button>` : ""}` : `<button type="button" class="vz-cueille">🧺 Cueillir les pommes</button>`)
         : PR.map((p) => `<button type="button" data-p="${p}" aria-label="diviser ${cur()} par ${p}">÷ ${p}</button>`).join("");
       bt.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => divise(+b.dataset.p)));
       if (bt.querySelector(".vz-cueille")) bt.querySelector(".vz-cueille").onclick = () => cueille();
       if (bt.querySelector(".vz-autre")) bt.querySelector(".vz-autre").onclick = () => autre();
+      if (bt.querySelector(".vz-prison")) bt.querySelector(".vz-prison").onclick = () => enPrison();
       // texte : l'égalité en cours, puis la cueillette
       const egal = st.div.length ? `${st.n} = ${st.div.map((d) => d.p).join(" · ")} · ${fini() ? "<b>" + cur() + "</b>" : cur()}` : "";
       let t = st.msg ? `<div class="small vz-msg">${st.msg}</div>` : "";
@@ -2088,10 +2095,13 @@ VISU._h = (() => {
       if (x % p) { st.msg = `${x} n'est pas divisible par ${p} : cette branche ne pousse pas. Essaie un autre nombre premier.`; draw(); return false; }
       st.msg = ""; st.div.push({ p, r: x / p }); draw(); return true;
     };
+    // boîte à choix (monte, VISU.mount) qui propose aussi la prison : seulement en 11e (VISU.lesson de racprop et rac)
+    const vers = () => { const o = box.parentElement; return o && Array.isArray(o.__vizs) && o.__vizs.includes("prison") && o.querySelector('.vz-quel button[data-v="prison"]') ? o : null; };
+    const enPrison = () => { const o = vers(); if (!o || !st.cueilli) return null; const n = st.n; o.querySelector('.vz-quel button[data-v="prison"]').click(); const P = o.__visu; if (P && P.charge) P.charge(n); return P; };
     const cueille = () => { if (!fini() || st.cueilli) return false; st.cueilli = true; st.runs.push(st.div.map((d) => d.p).join(",")); draw(); return true; };
     const autre = () => { st.div = []; st.cueilli = false; st.msg = ""; draw(); };
     box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.n = +b.dataset.m; st.runs = []; autre(); }));
-    Object.assign(ctl, { divise, cueille, autre, mode: (n) => box.querySelector('.vz-mode button[data-m="' + n + '"]').click(), set: () => {} });
+    Object.assign(ctl, { divise, cueille, autre, enPrison, vers, mode: (n) => box.querySelector('.vz-mode button[data-m="' + n + '"]').click(), set: () => {} });
     draw(); box.__visu = ctl; return ctl;
   };
 
@@ -2124,7 +2134,7 @@ VISU._h = (() => {
     const draw = () => {
       nbx.innerHTML = nombres().map((v) => `<button type="button" data-n="${v}" aria-pressed="${v === st.n}">${RAD[st.m]}${v}</button>`).join("");
       nbx.querySelectorAll("button").forEach((b) => (b.onclick = () => { charge(+b.dataset.n); draw(); }));
-      const n = st.dedans.length, x0 = 100, w = 41, Y0 = 30, Y1 = 150, cy = 98; // 5 cases : 100 + 5 · 41 + 6 = 311 < 320
+      const n = st.dedans.length, x0 = 100, w = n > 5 ? Math.floor(210 / n) : 41, Y0 = 30, Y1 = 150, cy = 98; // 5 cases : 100 + 5 · 41 + 6 = 311 < 320 ; 6 (√360, pommes cueillies) : 35
       let g = "";
       // devant la racine : les libérés (cercles bleus) et leur produit
       st.dehors.forEach((v, i) => { const x = st.dehors.length > 1 ? 15 + i * 36 : 40, nouveau = i === st.dehors.length - 1 && st.parti;
