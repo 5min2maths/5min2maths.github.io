@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../src/style.css">
+<!-- Dossier du LECTEUR CRITIQUE (05.12, tools/lecteur_critique.sh) : pour un chapitre d une classe, tout ce que voit un élève
+     qui se trompe : énoncé, figure (textes, équerres), indice, message du piège, réponse fausse quelconque, pas à pas, corrigé ;
+     leçon active : Devine (réponse fausse et son retour), Visualise, Manipule / défis, Retiens. Sélection des questions = celle de
+     la fiche de relecture de l enseignant (tools/fiche_relecture.py) : 2 par niveau (formes différentes, pièges d abord) + 1 défi.
+     Usage : tests/_lecture.html#classe=11&chap=1  (chap = rang du chapitre de l année, 1 = premier) ; sans chap : liste des chapitres. -->
+<body style="width:360px"><main id="app" style="width:360px"></main><pre id="out">en cours</pre>
+<script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script>
+setTimeout(async () => {
+const O = [], say = (s) => O.push(s), out = () => { document.getElementById("out").textContent = O.join("\n"); };
+try {
+const H = new URLSearchParams(location.hash.slice(1)), g = +(H.get("classe") || 11), chap = +(H.get("chap") || 0);
+const P = g >= 12 ? { system: "CH", grade: g, track: "college", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
+state = Engine.newState(P); Engine.autoInit(state); state.placed = true; state.tourDone = true;
+const txt = (s) => { const d = document.createElement("div"); d.innerHTML = String(s || ""); d.querySelectorAll("svg").forEach((x) => x.remove()); return d.textContent.replace(/\\\(|\\\)/g, "").replace(/\s+/g, " ").trim(); };
+const figInfo = (f) => { if (!f) return "aucune"; const d = document.createElement("div"); d.innerHTML = f; const t = [...d.querySelectorAll("text")].map((x) => x.textContent.trim()).filter(Boolean);
+  const eq = [...d.querySelectorAll("polyline")].filter((p) => (p.getAttribute("fill") === "none") && (p.getAttribute("points") || "").trim().split(/\s+/).length === 3).length;
+  return "étiquettes [" + t.join(" | ") + "] ; équerres (marques d'angle droit probables) : " + eq; };
+const cat = Engine.catalog(P).filter((c) => c.current), chs = Engine.themeOrder(cat, P).filter((th) => !/^\d+e · /.test(Engine.themeLabel(th, P)));
+if (!chap) { chs.forEach((th, i) => say((i + 1) + ". " + Engine.themeLabel(th, P))); out(); return; }
+const th = chs[chap - 1], ids = cat.filter((c) => c.theme === th).sort((a, b) => Engine.rank(P, a.id) - Engine.rank(P, b.id));
+say("# Dossier de lecture · classe " + g + " · " + Engine.themeLabel(th, P) + " (" + ids.length + " notions)");
+for (const c of ids) {
+  say("\n## Notion " + c.id + " · " + c.label);
+  // Leçon active : Devine faux, puis ce qui s'affiche.
+  if (typeof ACTIVE !== "undefined" && ACTIVE[c.id]) {
+    try { screenLesson(c.id, () => 0, false, false); await new Promise((r) => setTimeout(r, 200));
+      const A = ACTIVE[c.id], P0 = A.predict, wrong = [...document.querySelectorAll("#pc button")].find((b) => +b.dataset.i !== P0.good);
+      say("### Leçon active\nDevine : " + txt(P0.q) + " · choix : " + P0.choices.map(txt).join(" / ") + " · bon : " + txt(P0.choices[P0.good]));
+      if (wrong) { wrong.click(); await new Promise((r) => setTimeout(r, 300)); say("Réponse FAUSSE « " + txt(wrong.innerHTML) + " » → retour : " + txt((document.getElementById("pfb") || {}).innerHTML)); }
+      const vz = document.querySelector(".vz-step"); say("Visualise : " + (vz ? (vz.hidden ? "présente mais cachée" : txt(vz.innerHTML).slice(0, 400)) : "aucune"));
+      say("Écran complet de la leçon après la prédiction : " + txt(document.getElementById("app").innerHTML).slice(0, 2500));
+    } catch (e) { say("Leçon : EXC " + e.message); }
+  } else if (typeof LESSONS !== "undefined" && LESSONS[c.id]) { try { say("### Rappel de cours (leçon simple)\n" + txt(lessonBody(c.id)).slice(0, 1500)); } catch (e) { say("Rappel : EXC " + e.message); } }
+  else say("### Pas de leçon");
+  for (const d of [1, 2, 3, 4]) {
+    if (d === 4 && !hasProb(c.id)) continue;
+    const forms = new Map();
+    for (let s = 1; s <= 90; s++) { let q; try { q = Engine.build(c.id, d, s, P); q = Engine.finalize(state, c.id, q); } catch (e) { continue; }
+      try { if (Engine.horsCO(state, c.id, q)) continue; } catch (e) {}
+      const k = d === 4 ? txt(q.q).slice(0, 50) : formKey(q);
+      if (!forms.has(k) || (!(forms.get(k).traps || []).length && (q.traps || []).length)) forms.set(k, q); }
+    const L = [...forms.values()], pick = L.filter((q) => (q.traps || []).length).concat(L.filter((q) => !(q.traps || []).length)).slice(0, d === 4 ? 1 : 2);
+    for (const q of pick) {
+      say("\n### q-" + q.code + " · " + (d === 4 ? "défi" : "niveau " + d) + " (" + forms.size + " formes à ce niveau)");
+      say("Énoncé : " + txt(q.q)); say("Figure : " + figInfo(q.fig));
+      if (q.parts) say("Parties : " + q.parts.map((p) => txt(p.label) + " → " + (p.spec && p.spec.value != null ? p.spec.value : JSON.stringify(p.spec && (p.spec.values || p.spec.expr) || ""))).join(" ; "));
+      say("Réponse attendue : " + (q.canon != null ? txt(q.canon) : q.spec && q.spec.value != null ? String(q.spec.value).replace(".", ",") : JSON.stringify(q.spec || {}).slice(0, 120)));
+      say("Indice : " + txt(q.hint) + ((q.hints || []).length ? " · indices propres : " + q.hints.map(txt).join(" / ") : ""));
+      for (const t of (q.traps || []).slice(0, 3)) { const a = t.v != null ? String(+(+t.v).toPrecision(10)).replace(".", ",") : t.e || (t.s && [].concat(t.s).join(" ; ")) || (t.none ? "aucune" : t.all ? "tous" : "");
+        let m = null; try { m = diagPlus(q, a, q.q); } catch (e) {} say("Piège : l'élève tape « " + a + " » → message affiché : " + (m ? txt(m) : "AUCUN MESSAGE (seulement « pas encore »)") + (m && txt(m) !== txt(t.m) ? " [message prévu : " + txt(t.m) + "]" : "")); }
+      for (const w of ["7", "-3"]) { let m = null; try { m = diagPlus(q, w, q.q); } catch (e) {} say("Réponse quelconque « " + w + " » → " + (m ? txt(m) : "aucun message particulier")); }
+      if ((q.guide || []).length) q.guide.forEach((s, i) => say("Pas à pas " + (i + 1) + "/" + q.guide.length + " : " + txt(s.ask) + " → " + txt(s.sol)));
+      else say("Pas à pas : aucun");
+      say("Corrigé : " + txt(q.sol));
+    }
+  }
+}
+} catch (e) { say("EXC " + e.message + " " + e.stack); }
+out();
+}, 100);
+</script>
