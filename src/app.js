@@ -336,7 +336,16 @@ function nbspQuotes(el) {
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|MJX-CONTAINER)$/i.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
   // 05.12 (enseignant, sur l'accueil : « prêt·e⏎: bonne chance », « ça casse la lecture ») : de même, « : ; ! ? » ne
   // commencent jamais une ligne — l'espace qui les précède devient insécable fine.
-  for (let n = w.nextNode(); n; n = w.nextNode()) if (/[«»:;!?]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»").replace(/[ \u00a0]+([:;!?])/g, "\u202f$1"); if (v !== n.nodeValue) n.nodeValue = v; }
+  // Le texte n'est pas modifié (les comparaisons de texte restent valables) : le dernier mot et « : » sont mis dans un
+  // <span class="nobr"> (white-space: nowrap).
+  const L = []; for (let n = w.nextNode(); n; n = w.nextNode()) L.push(n);
+  for (const n of L) {
+    if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
+    const re = /(\S*[ \u00a0]+[:;!?]+)/g; if (!re.test(n.nodeValue) || (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains("nobr"))) continue;
+    const parts = n.nodeValue.split(/(\S*[ \u00a0]+[:;!?]+)/g), f = document.createDocumentFragment();
+    parts.forEach((t, i) => { if (!t) return; if (i % 2) { const sp = document.createElement("span"); sp.className = "nobr"; sp.style.whiteSpace = "nowrap"; sp.textContent = t; f.appendChild(sp); } else f.appendChild(document.createTextNode(t)); });
+    n.parentNode.replaceChild(f, n);
+  }
 }
 function typeset(el) {
   try { frDom(el); } catch (e) {}
