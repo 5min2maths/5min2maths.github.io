@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Revues des élèves joués et décisions de l'enseignant (26.11) : corrections contrôlées une à une (problèmes, indices, séance Révision, corrigés, bilan, carnet, séries, bouton Vérifier, contextes…).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue26, decisions26, p5_26_11, p6_26_11.
+     (mécanisme : tests/lot.js). Sections : revue26, decisions26, p5_26_11, p6_26_11, retours (05.12 : ce que voit un élève qui se trompe, 9e à 2e Collège, 4e et 3e FR).
      Une seule section : revues_eleves.html#section=revue26 -->
 <body><main id="app"></main>
 <script>try {
@@ -571,6 +571,51 @@ const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length +
 document.getElementById("out").textContent = out.join("\n");
 
 } catch (e) { document.getElementById("out").textContent = "EXC " + e.message + "\n" + e.stack; }
+});
+/* ======== retours (04.12, /contenu, audit « élève qui se trompe beaucoup », tools/archive/contenu_robustesse_04-12.md ;
+   05.12 : déplacée de questions.html, qui ne charge pas toutes les sources — riche_9, riche_10, riche_2c, fr_*… —, et étendue
+   à 9e, 10e, 2e Collège, 4e et 3e françaises ; archive/contenu_robustesse2_05-12.md) ======== */
+Lot.section("retours", { html: `<pre id="out">en cours</pre>` }, function () {
+/* Ce que voit un élève qui se trompe (11e et 1re Collège, notions de la classe, niveaux 1 à 4) :
+   1. message de piège sans la réponse : la réponse attendue n'y est pas donnée (« = −7 », « x = 4 », ou toutes les
+      solutions qui manquent à l'élève ; la solution 0 perdue en divisant par x est l'erreur elle-même : admise) ;
+   2. indice de la forme posée : aucune phrase de l'indice ne cite une forme absente de la question (table HINT_MARKERS
+      de src/engine.js, la même que hintFit) ;
+   3. pas à pas et défis sans étape vide. */
+const fails = [], ok = (c, m) => { if (!c && fails.length < (/tous/.test(location.hash) ? 5000 : 40)) fails.push(m); };
+const norm = (t) => String(t == null ? "" : t).replace(/<[^>]*>/g, " ").replace(/\\text\{['’]\}/g, "").replace(/\{,\}/g, ",").replace(/\\[,;!]/g, "").replace(/['’ ]/g, "").replace(/ /g, " ").replace(/\\iff|⟺|\\Leftrightarrow/g, "=");
+const nums = (t) => new Set((norm(t).match(/-?\d+(?:,\d+)?/g) || []));
+const nf = (v) => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(+v.toFixed(6)).replace(".", ",");
+const esc = (x) => x.replace(/[-\\^$*+?.()|[\]{}]/g, "\\$&");
+let n = 0, nt = 0, nh = 0, ng = 0;
+const want = (/classes=([\w,]+)/.exec(location.hash) || [, "9,10,11,12,13,f8,f9"])[1].split(",");
+try {
+  /* 05.12 (/contenu, robustesse 2) : aussi 9e, 10e, 2e Collège, 4e et 3e françaises (#classes=… pour une partie) */
+  const PROF = { 9: { system: "CH", grade: 9 }, 10: { system: "CH", grade: 10 }, 11: { system: "CH", grade: 11, track: "college" }, 12: { system: "CH", grade: 12, track: "college" }, 13: { system: "CH", grade: 13, track: "college" }, f8: { system: "FR", grade: 8, track: "college" }, f9: { system: "FR", grade: 9, track: "college" } };
+  for (const g of want) {
+    const st = Engine.newState(Object.assign({ minutes: 5 }, PROF[g]));
+    for (const c of Engine.catalog(st.profile).filter((x) => x.current)) {
+      const id = c.id; if (!GEN[id]) continue;
+      for (const d of [1, 2, 3, 4]) { if (d === 4 && !hasProb(id)) continue;
+        for (let s = 1; s <= 6; s++) {
+          let q; try { q = Engine.build(id, d, s, st.profile); if (!q || Engine.horsCO(st, id, q)) continue; q = Engine.finalize(st, id, q); } catch (e) { fails.push("EXC " + g + " " + id + "-" + d + "-" + s + " " + e.message); continue; }
+          n++; const tag = g + " " + q.code + " [" + q.ctx + "] ", sp = q.spec || {}, qn = nums(q.q);
+          /* 1. pièges */
+          for (const t of q.traps || []) { nt++; const m = norm(t.m);
+            if (sp.kind === "value" && isFinite(sp.value)) { const a = nf(sp.value);
+              ok(["0", "1", "-1"].includes(a) || qn.has(a) || !new RegExp("(=|donne|vaut|est)\\s*\\(?\\s*" + esc(a) + "(?![\\d,])").test(m), tag + "piège qui donne la réponse " + a + " : " + t.m); }
+            if (sp.kind === "set" && (sp.values || []).length) { const have = new Set((t.s || []).map(nf)), need = sp.values.map(nf).filter((x) => !have.has(x) && x !== "0"), mn = nums(m);
+              ok(!need.length || !need.every((x) => mn.has(x)) || need.every((x) => qn.has(x)), tag + "piège qui donne les solutions manquantes " + need.join(" ; ") + " : " + t.m); } }
+          /* 2. indice */
+          const ctx = [q.q, q.sol, ...(q.guide || []).map((x) => x.ask), ...(q.parts || []).map((p) => p.label)].join(" ");
+          for (const h of (d === 4 ? [] : [q.hint]).filter(Boolean)) { nh++; /* défis (niveau 4) : indices écrits pour le défi */ /* 05.12 : l'indice du 1er essai seulement ; les indices des défis (q.hints, « a) … ») sont écrits pour leur partie */
+            for (const ph of String(h).split(/(?<=[.?!])\s+/)) for (const [mk, need] of HINT_MARKERS) ok(!mk.test(ph) || need.test(ctx), tag + "indice qui cite une forme absente (" + mk.source + ") : " + ph); }
+          /* 3. étapes */
+          for (const [k, x] of (q.guide || []).entries()) { ng++; ok(String(x.ask || "").replace(/[\s?:=. ]/g, "") !== "", tag + "étape " + (k + 1) + " vide"); }
+          for (const [k, p] of (q.parts || []).entries()) { ng++; ok(String(p.label || "").replace(/[\s?:=. ]/g, "") !== "", tag + "partie " + (k + 1) + " sans consigne"); }
+        } } } }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC retours (" + fails.length + ")\n" + fails.join("\n") : "ok retours : " + n + " questions (" + want.join(", ") + "), " + nt + " pièges sans la réponse, " + nh + " indices de la forme posée, " + ng + " étapes non vides";
 });
 Lot.lance();
 </script>

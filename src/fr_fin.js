@@ -872,7 +872,7 @@
         return QN(progT(["Ajouter " + a + ".", "Multiplier le résultat par " + b + ".", "Soustraire " + b + " fois le nombre de départ."]) + "<br>Prouve que le résultat est toujours le même, quel que soit le nombre choisi : quel est ce résultat ?", v,
           "Avec " + M("x") + " au départ : " + M(b + "(x + " + a + ") - " + b + "x = " + b + "x + " + v + " - " + b + "x = " + v) + ". Le résultat vaut toujours " + M(v) + ".",
           { ctx: "prouver-constant", guide: [GX("Résultat en fonction de " + M("x") + ", avant de réduire ?", b + "*(x+" + a + ")-" + b + "*x", M(b + "(x + " + a + ") - " + b + "x") + "."), GR("Résultat réduit ?", v, M(v) + ".")],
-            traps: [TR(a, "Développe " + b + "(x + " + a + ") : " + b + " × " + a + " = " + v + "."), TR(v + b, "On soustrait " + b + "x : les x disparaissent.")] }); },
+            traps: [TR(a, "Développe " + b + "(x + " + a + ") : le " + b + " multiplie aussi le " + a + "."), TR(v + b, "On soustrait " + b + "x : les x disparaissent.")] }); },
       () => { const k = R.int(2, 9), b = R.int(2, 7), c = k * b;
         return QN(progT(["Ajouter un nombre " + M("k") + ".", "Multiplier le résultat par " + b + "."]) + "<br>En partant de " + M("x") + ", on obtient " + M(b + "x + " + c) + ". Que vaut " + M("k") + " ?", k,
           M(b + "(x + k) = " + b + "x + " + b + "k") + " ; il faut " + M(b + "k = " + c) + ", donc " + M("k = " + k) + ".",

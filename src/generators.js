@@ -668,7 +668,7 @@ Object.assign(GEN, {
     }
     if (d === 2) {
       const b = R.pick([2, 3]), k = R.nz(-3, 3); let n; do n = R.int(2, b === 2 ? 6 : 5); while (Math.abs(n - k) <= 1); // 24.11 : x = n − k jamais 0 ni ±1 (robot) ; boucle toujours finie (n jusqu'à 5 pour la base 3)
-      return { guide: [GS(M(b ** n) + " = " + M(b + "^{?}") + " : exposant ?", n, M(b + "^{" + n + "}") + "."), GS("Donc " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + " : x = ?", n - k, M("x = " + (n - k)) + ".")], q: "Résous : " + M(b + "^{x " + (k < 0 ? "- " + -k : "+ " + k) + "} = " + b ** n) + ".", spec: { kind: "value", value: n - k }, traps: [TRAP(n + k, "Attention au signe en isolant x : de " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", on tire " + M("x = " + (n - k)) + "."), TRAP(n, "C'est la valeur de l'exposant entier. Il reste à isoler x.")], sol: M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", donc " + M("x = " + (n - k)) + "." };
+      return { guide: [GS(M(b ** n) + " = " + M(b + "^{?}") + " : exposant ?", n, M(b + "^{" + n + "}") + "."), GS("Donc " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + " : x = ?", n - k, M("x = " + (n - k)) + ".")], q: "Résous : " + M(b + "^{x " + (k < 0 ? "- " + -k : "+ " + k) + "} = " + b ** n) + ".", spec: { kind: "value", value: n - k }, traps: [TRAP(n + k, "Attention au signe en isolant x : on " + (k < 0 ? "ajoute " + -k : "soustrait " + k) + " des deux côtés."), TRAP(n, "C'est la valeur de l'exposant entier. Il reste à isoler x.")], sol: M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", donc " + M("x = " + (n - k)) + "." };
     }
     const C = 1000 * R.int(1, 9), t = R.pick([1, 1.5, 2, 2.5, 3]), n = R.int(3, 12);
     const v = C * Math.pow(1 + t / 100, n);

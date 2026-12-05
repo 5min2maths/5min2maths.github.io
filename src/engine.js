@@ -165,6 +165,12 @@ const HINT_MARKERS = [
   [/pour cent = sur 100/i, /%|pour ?cent/i],
   [/agrandissement de rapport/i, /multipli|agrandi|réduction|rapport|échelle/i],
   [/racines semblables|on additionne seulement/i, /\+|somme|−|-/],
+  /* 05.12 (retours étendus à 9e, 10e, 2e Collège, 4e et 3e françaises) */
+  [/centre de gravité/i, /gravité|médiane/i],
+  [/cercle circonscrit/i, /circonscrit/i],
+  [/\bPente\b/, /pente|coefficient directeur|tangente|Δ|droite/i],
+  [/^Distance :/, /distance|longueur|périmètre|rayon|cercle/i],
+  [/diagonales qui se coupent|diagonales d'un|diagonales sont/i, /diagonale/i],
 ];
 function hintFit(h, q) {
   if (typeof h !== "string" || !q) return h;
@@ -173,6 +179,254 @@ function hintFit(h, q) {
   const ctx = [q.q, q.sol, ...((q.guide || []).map((g) => g.ask)), ...((q.parts || []).map((p) => p.label))].join(" ");
   const keep = parts.filter((s) => HINT_MARKERS.every(([m, need]) => !m.test(s) || need.test(ctx)));
   return keep.length ? keep.join(" ") : h;
+}
+/* 05.12 (revue des élèves Claude du 05.12, n° 6, et reste de l'audit du 04.12 : « une phrase par variante ») : indice PROPRE À LA
+   FORME posée, choisi par son ctx (1re expression régulière qui convient), pour les notions dont l'indice général couvre plusieurs
+   formes (relatifs, probabilités, critères de divisibilité…). Priorité : indice écrit dans la question > HINT_VAR > hintFit(HINTS).
+   Une phrase de méthode, jamais la réponse ; les mêmes ctx servent en 9e, 10e, 11e, au Collège et en France. */
+const HINT_VAR = {
+  rel: [
+    [/^addition$/, "Même signe : on additionne les distances à zéro et on garde le signe ; signes contraires : on les soustrait, et le résultat prend le signe du nombre le plus éloigné de zéro."],
+    [/^temperature$/, "Une hausse s'ajoute, une baisse se soustrait : avance ou recule sur l'axe des nombres, en passant par zéro."],
+    [/^moins-negatif$/, "Soustraire un nombre, c'est ajouter son opposé : a − (−b) = a + b."],
+    [/^(suite|dec-somme)$/, "Remplace chaque soustraction par l'addition de l'opposé, puis regroupe les positifs d'un côté et les négatifs de l'autre."],
+    [/^moyenne$/, "Additionne toutes les valeurs avec leur signe, puis divise par le nombre de valeurs."],
+    [/^(produit|division|prod-signes|dec-rel|dec-produit|dec-division2?|signe-produit)$/, "Même signe : produit (ou quotient) positif ; signes contraires : négatif. Avec plusieurs facteurs, compte les signes −."],
+    [/^gauche-droite$/, "· et : ont la même priorité : on calcule de gauche à droite, avec la règle des signes."],
+    [/^fraction-rel$/, "Calcule séparément le numérateur et le dénominateur, puis divise avec la règle des signes."],
+    [/^(priorite|eval-prio|crochets|imbrique)$/, "D'abord l'intérieur des parenthèses (des plus intérieures aux crochets), puis · et :, enfin + et − ; garde le signe de chaque nombre."],
+    [/^puiss/, "(−a)² : l'exposant porte sur −a ; −a² : seulement sur a, le − reste devant. Exposant pair : positif ; impair : le signe reste."],
+    [/^valeur-/, "Remplace chaque lettre par sa valeur entre parenthèses, puis respecte les priorités : puissances, puis · et :, puis + et −."],
+    [/^placer-par$/, "Essaie les placements possibles des parenthèses et recalcule chaque fois en respectant les priorités."],
+  ],
+  proba: [
+    [/^(ampoules|tombola)$/, "Combien de cas réalisent l'événement demandé ? Divise par le nombre total de cas (ou utilise 1 − P du contraire)."],
+    [/^(contraire4|somme-un|osselet)$/, "Les probabilités de toutes les issues possibles ont pour somme 1."],
+    [/^(de-|cartes$|mot$|issues$|urne$|vocab)/, "Compte les cas favorables, puis divise par le nombre de cas possibles (tous équiprobables)."],
+    [/^cible$/, "Probabilité d'atteindre une zone = aire de la zone ÷ aire totale de la cible."],
+    [/^(frequence|freq-|estimer)/, "Fréquence = nombre de fois où l'événement s'est produit ÷ nombre d'essais ; sur beaucoup d'essais, elle se rapproche de la probabilité."],
+    [/^(vrai-faux|echelle-proba)/, "Une probabilité est entre 0 (impossible) et 1 (certain) ; ½ : une chance sur deux."],
+    [/^au-moins/, "« Au moins un » : calcule plutôt la probabilité de l'événement contraire (« aucun »), puis fais 1 − P."],
+    [/^(somme|produit)$/, "Deux dés : 36 issues équiprobables ; compte dans le tableau les cases qui conviennent."],
+    [/^(pieces|deux-enfants)$/, "Fais l'arbre (2 branches à chaque étage) : toutes les issues sont équiprobables ; compte celles qui conviennent."],
+    [/^(remise|urne-remise|nombres-proba)$/, "Avec remise, le 2e tirage se fait dans les mêmes conditions que le 1er : on multiplie les probabilités le long d'un chemin de l'arbre."],
+    [/^sans-remise/, "Sans remise, il reste une boule de moins au 2e tirage : on multiplie les probabilités le long du chemin."],
+    [/^meme-couleur$/, "Plusieurs chemins réalisent l'événement : calcule chacun (produit le long du chemin), puis additionne."],
+    [/^(tableau|venn|defauts)/, "Lis l'effectif (ou le pourcentage) de l'événement, puis divise par le total ; avec « ou », ne compte pas deux fois ceux qui sont dans les deux."],
+    [/^urne-ajout$/, "Écris la nouvelle probabilité avec l'inconnue (au total aussi), puis résous l'équation."],
+    [/^strategie$/, "Calcule la probabilité de réussir avec chaque choix, puis compare."],
+  ],
+  divcrit: [
+    [/-3$/, "Par 3 : la somme des chiffres doit être un multiple de 3."],
+    [/-9$/, "Par 9 : la somme des chiffres doit être un multiple de 9."],
+    [/-6$/, "Par 6 : il faut être pair (divisible par 2) et divisible par 3 (somme des chiffres)."],
+    [/-4$/, "Par 4 : regarde seulement le nombre formé par les deux derniers chiffres."],
+    [/-25$/, "Par 25 : le nombre se termine par 00, 25, 50 ou 75."],
+    [/^compte-15$/, "Par 3 et par 5 : il se termine par 0 ou 5, et la somme de ses chiffres est un multiple de 3."],
+    [/^(plus-petit|compte-intervalle)/, "Divisible par des nombres premiers entre eux = divisible par leur produit : cherche les multiples de ce produit."],
+    [/^conjonction$/, "Ils repartent ensemble après une durée multiple des deux périodes : cherche le plus petit multiple commun."],
+    [/^engrenage$/, "Les dents marquées se retrouvent après un nombre de dents multiple des deux nombres de dents : cherche le plus petit multiple commun."],
+  ],
+  racprop: [
+    [/^(simplifier|extraire-grand)$/, "Cherche le plus grand carré parfait qui divise le nombre sous la racine : √(a² · b) = a√b."],
+    [/^extraire-cubique/, "Cherche le plus grand cube parfait qui divise le nombre : ∛(a³ · b) = a∛b (le signe reste)."],
+    [/^somme/, "Simplifie chaque racine, puis additionne seulement les racines semblables (même nombre sous la racine)."],
+    [/^(produit-radicaux|produit-cubique|quotient|quotient-radicaux|prod-quot)$/, "√a · √b = √(a · b) et √a ÷ √b = √(a ÷ b) : regroupe sous une seule racine, puis simplifie."],
+    [/^carre-radical$/, "(a√b)² = a² · b."],
+    [/^(carree-cubique|racine-cubique-neg)$/, "Racine carrée : le nombre positif dont le carré vaut le nombre ; racine cubique : le nombre dont le cube vaut le nombre (elle garde le signe)."],
+    [/^(dev-carre2?|produit-somme|aire-conj)$/, "Développe comme avec des lettres (identités remarquables), en sachant que (√a)² = a."],
+    [/^(diag-carre|hauteur)$/, "Pythagore donne le carré de la longueur ; écris ensuite sa racine sous la forme a√b."],
+  ],
+  rac: [
+    [/^(carre-parfait|racine-decimal)$/, "Cherche le nombre positif dont le carré donne le nombre sous la racine."],
+    [/^racine-fraction$/, "√(a/b) = √a / √b : prends la racine du numérateur et celle du dénominateur."],
+    [/^(racine-cubique|arete-)/, "Racine cubique : quel nombre, multiplié trois fois par lui-même, donne ce nombre ? (Volume d'un cube = arête³.)"],
+    [/^(carrelage|jardin|terrain|arrondi-mm)$/, "L'aire d'un carré est côté² : le côté est la racine carrée de l'aire."],
+    [/^perimetre-/, "Le côté est la racine carrée de l'aire (dans la bonne unité) ; le périmètre vaut 4 côtés."],
+    [/^cube-aire$/, "L'arête est la racine cubique du volume ; l'aire totale compte 6 faces carrées."],
+    [/^(deux-carres|meme-aire)/, "Calcule d'abord l'aire du carré cherché, puis prends sa racine carrée."],
+    [/^encadrer$/, "Cherche les deux carrés parfaits consécutifs qui encadrent le nombre."],
+    [/^erreur$/, "√(a + b) n'est pas √a + √b : calcule d'abord sous la racine."],
+    [/^rac-calc$/, "Touche √ de la calculatrice, puis arrondis au centième."],
+  ],
+  carres: [
+    [/^(carre|cube-dec)$/, "Le carré d'un nombre, c'est ce nombre multiplié par lui-même ; un décimal au carré a deux fois plus de décimales."],
+    [/^(racine|carre-3chiffres|def-racine|aire|chaises|potager)$/, "Cherche le nombre positif dont le carré vaut ce nombre (pense aux carrés de 1 à 20)."],
+    [/^decimal/, "La racine carrée d'un décimal a deux fois moins de décimales que lui."],
+    [/^cube$/, "Racine cubique : quel nombre, multiplié trois fois par lui-même, donne ce nombre ?"],
+    [/^cube-/, "L'arête est la racine cubique du volume ; l'aire totale compte 6 faces carrées."],
+    [/^(somme-carres|racine-somme)$/, "Calcule d'abord sous la racine (les carrés, puis leur somme), et seulement ensuite la racine."],
+    [/^(encadrer|carre-parfait)$/, "Liste les carrés parfaits voisins et compare."],
+    [/^perim-carre$/, "Le côté est la racine carrée de l'aire ; le périmètre vaut 4 côtés."],
+  ],
+  angles: [
+    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-internes supplémentaires (180°)."],
+    [/^(plat|plat-trois|adjacent)$/, "Des angles adjacents qui forment un angle plat ont pour somme 180°."],
+    [/^oppose$/, "Deux angles opposés par le sommet sont égaux."],
+    [/^propriete$/, "Regarde la position des deux angles : un sommet commun ? un côté commun ? forment-ils ensemble un angle plat ?"],
+    [/^tri-exterieur$/, "L'angle extérieur et l'angle intérieur voisin forment un angle plat ; la somme des angles du triangle vaut 180°."],
+    [/^(iso-rayons|isocele|inscrit-base|iso-bissectrice)$/, "Deux rayons sont égaux : le triangle est isocèle, ses angles à la base sont égaux ; la somme des angles vaut 180°."],
+    [/^(centre|inscrit|inscrit-obtus|meme-arc|meme-arc-tri|quadri-inscrit|chaine-cercle|chaine-diametre|equation-cercle|e91)$/, "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc ; deux angles inscrits sur le même arc sont égaux."],
+  ],
+  volcone: [
+    [/^pyr-apotheme$/, "La hauteur SO n'est pas donnée : calcule-la avec Pythagore dans le triangle SOM (OM = demi-côté), puis V = ⅓ · aire de la base · hauteur."],
+    [/^(pyr|pyrrect|pyrcube)$/, "Pyramide : V = ⅓ · aire de la base · hauteur."],
+    [/^(cone|cornet|erreur|cone-approx)$/, "Cône : V = ⅓ · π r² · h, avec r le rayon (la moitié du diamètre)."],
+    [/^(conegen|rayon-depuis-g|generatrice)$/, "Rayon, hauteur et génératrice forment un triangle rectangle (la génératrice est l'hypoténuse) : Pythagore."],
+    [/^(boule|demiboule|boule-diam)$/, "Boule : V = ⁴⁄₃ π r³, avec r le rayon (la moitié du diamètre)."],
+    [/^sphere$/, "Sphère (la surface) : A = 4 π r²."],
+    [/^sphere-aire-vol/, "De l'aire 4 π r², retrouve r ; puis V = ⁴⁄₃ π r³."],
+    [/(-k|^agrand-.*|^cube|^boule3)$/, "Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³."],
+    [/^(revolution|revol-diametre|coupe-axiale|sphere-boule)$/, "Imagine la figure qui tourne autour de l'axe : le côté sur l'axe devient la hauteur, l'autre côté le rayon."],
+    [/^section-distance$/, "Le rayon de la boule, le rayon de la section et la distance au centre forment un triangle rectangle : Pythagore."],
+  ],
+  puiss: [
+    [/^(prod|pp|quot|quot-inv|quotneg|dix|mix|expo-relatifs|base-commune|dix-produit|manquant|egales-puiss|ecrire-p3|ecrire-puiss)$/, "Même base : produit → on additionne les exposants ; quotient → on les soustrait ; puissance d'une puissance → on les multiplie."],
+    [/^(negexp|fracneg|sommeneg|inverse-somme|p10dec|dixneg|ecrire-inv)$/, "Exposant négatif : a⁻ⁿ = 1 ÷ aⁿ (l'inverse) ; pour une fraction, on la retourne."],
+    [/^signe$/, "Exposant impair : le signe − reste ; exposant pair : le résultat est positif."],
+    [/^(astuce|decomp|dix-mix)$/, "Regroupe les facteurs de même exposant : aⁿ · bⁿ = (a · b)ⁿ ; cherche des produits qui font 10 ou 100."],
+    [/^lettres/, "Traite chaque lettre séparément : additionne, soustrais ou multiplie ses exposants."],
+    [/^(mise-en-evidence|somme-egale)$/, "Des puissances qui s'additionnent : mets en évidence la plus petite (aⁿ + aⁿ + aⁿ = 3 · aⁿ)."],
+    [/^puiss-frac$/, "(a/b)ⁿ = aⁿ / bⁿ."],
+    [/^cmp10$/, "Compare d'abord les puissances de 10, puis les nombres devant."],
+  ],
+  pctvar: [
+    [/^(hausse|quotidien)$/, "Augmenter de t % : multiplier par 1 + t/100."],
+    [/^baisse$/, "Diminuer de t % : multiplier par 1 − t/100."],
+    [/^(coefficient|coef-taux)$/, "Augmenter de t % = multiplier par 1 + t/100 ; diminuer de t % = multiplier par 1 − t/100."],
+    [/^(avant-|tva-ht)/, "Pour retrouver la valeur de départ, on divise par le coefficient (on ne retire pas le même pourcentage)."],
+    [/^(successives|erreur|retour|depart2)$/, "Variations successives : la 2e porte sur la nouvelle valeur ; on multiplie les coefficients."],
+    [/^(taux|affaire)$/, "Taux de variation = (nouvelle valeur − ancienne) ÷ ancienne, en %."],
+    [/^tva-tva$/, "Prix TVA comprise = prix hors TVA · (1 + taux) : trouve d'abord le prix hors TVA."],
+  ],
+  fracconv: [
+    [/^(f2d3?|mixte-dec)$/, "Fraction → décimal : divise le numérateur par le dénominateur (ou amène le dénominateur à 10, 100, 1000…)."],
+    [/^(d2f|p2f)$/, "Décimal ou pourcentage → fraction : sur 10, 100, 1000… (t % = t/100), puis simplifie."],
+    [/^(p2d|f2p3?)$/, "Pour cent = sur 100."],
+    [/^(per1|permixte|per-pct|per-quot)$/, "Période d'un chiffre : sur 9 ; de deux chiffres : sur 99. Écris d'abord chaque nombre en fraction."],
+    [/^compare3?$/, "Écris tous les nombres sous la même forme (décimale), puis compare."],
+    [/^(pct-de|pdefrac|pct-dec)$/, "t % de a = t/100 · a : écris le pourcentage en fraction, puis calcule."],
+    [/^(sport|test)$/, "Pourcentage = part ÷ total · 100."],
+    [/^soldes$/, "Deux baisses successives : multiplie les coefficients (la 2e porte sur le nouveau prix)."],
+    [/^partie-entiere$/, "Divise : le quotient entier est la partie entière, le reste est le numérateur."],
+  ],
+  simil: [
+    [/^(aire|kdepuisaire|aire-perimetre|erreur|aire-volume|maquette|aire-retour)$/, "Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³."],
+    [/^(cote|rapport|perimetre|carte|simi-rapport|semblables-oui-non)$/, "Le rapport est longueur image ÷ longueur de départ, pour deux côtés homologues (qui se correspondent) ; toutes les longueurs sont multipliées par ce rapport."],
+    [/^composee/, "Des homothéties de même centre qui se suivent : on multiplie leurs rapports."],
+    [/^(image-origine|image-antecedent|hom-neg|hom-centre|hom-repere|hom-trouve-centre|centre-calc)$/, "Avec des coordonnées : le vecteur centre → image vaut k fois le vecteur centre → point."],
+    [/^(distance-AA|longueur-image|hom-|homothetie|image-|rapport-|proprietes|projection-|centre-grille|simi-image)/, "Homothétie de rapport k : les longueurs sont multipliées par |k| ; k > 0 : l'image est du même côté du centre, k < 0 : de l'autre côté."],
+  ],
+  quadri: [
+    [/^para-angles$/, "Dans un parallélogramme, deux angles voisins (consécutifs) ont pour somme 180°."],
+    [/^nature-quadri/, "Pars du parallélogramme et ajoute les propriétés : angle droit → rectangle, côtés égaux → losange, les deux → carré."],
+    [/^rect-diag/, "Les diagonales d'un rectangle ont la même longueur et se coupent en leur milieu : les 4 demi-diagonales sont égales."],
+    [/^para-cote/, "Dans un parallélogramme, les côtés opposés sont égaux : le périmètre compte deux fois chaque longueur."],
+    [/^(plus-de|multiple)$/, "Dans un parallélogramme, deux angles voisins ont pour somme 180°."],
+    [/^(diag-long|rect-diag)$/, "Les diagonales d'un rectangle sont de même longueur et se coupent en leur milieu : les 4 demi-diagonales sont égales."],
+    [/^losange-diag$/, "Les diagonales d'un losange sont perpendiculaires et sont aussi les bissectrices de ses angles."],
+    [/^proprietes$/, "Chaque quadrilatère particulier ajoute des propriétés à celles du parallélogramme : rectangle (diagonales de même longueur), losange (diagonales perpendiculaires), carré (les deux)."],
+  ],
+  polyreg: [
+    [/^(centre|centre-nom|roue|n-centre)$/, "Les angles au centre d'un polygone régulier se partagent le tour complet : 360° divisés par le nombre de côtés."],
+    [/^(interieur|n-interieur|possible|pavage|deduction)$/, "Découpe le polygone en triangles isocèles depuis son centre : leurs angles au sommet se partagent 360°, et l'angle entre deux côtés voisins vaut 180° moins cet angle."],
+    [/^(somme|n-somme)$/, "Depuis un sommet, les diagonales découpent un polygone à n côtés en n − 2 triangles : somme des angles = (n − 2) · 180°."],
+    [/^aire-apotheme$/, "Le polygone se découpe en triangles depuis le centre : chacun a pour base un côté et pour hauteur l'apothème."],
+  ],
+  cercletan: [
+    [/^v27-cer-diam$/, "Le rayon est la moitié du diamètre : calcule d'abord la longueur AB."],
+    [/^diam-r2$/, "Le centre est le milieu du diamètre [AB] ; le rayon est la moitié de AB."],
+    [/^v27-cer-P$/, "Le rayon est la distance du centre au point P : r² = (xP − a)² + (yP − b)²."],
+    [/^(v27-cer2-axe|deux-axes)$/, "Un cercle tangent à un axe : le rayon est la distance du centre à cet axe (sa coordonnée, sans le signe)."],
+    [/^tan-pts-horiz$/, "Les tangentes horizontales touchent le cercle tout en haut et tout en bas : à la verticale du centre, à un rayon de distance."],
+    [/^(tan-equation|pente-tan|v27-tan-centre|v27-tan-h)$/, "La tangente en T est perpendiculaire au rayon [CT] : sa pente est l'opposée de l'inverse de la pente de CT."],
+    [/^v27-cer2-deux$/, "Deux cercles tangents extérieurement : la distance entre les centres vaut la somme des rayons."],
+    [/^centre-axe$/, "Le centre est à la même distance de A et de B : écris CA² = CB² avec C(x ; 0)."],
+    [/^(tan-droite-h|tangent-oblique)$/, "Une droite est tangente si sa distance au centre vaut le rayon : d = |ax₀ + by₀ + c| ÷ √(a² + b²)."],
+  ],
+  expfrac: [
+    [/^(puiss-simple|rac-somme|racine-vers-puiss|produit-racines2|quotient-racines4)$/, "a^(1/n) est la racine n-ième de a ; a^(p/n) = (racine n-ième de a)^p ; puis les règles habituelles des exposants."],
+    [/^(puiss-frac-base|puiss-negative-frac|calcul-mixte)$/, "Un exposant négatif donne l'inverse ; a^(p/n) = (racine n-ième de a)^p."],
+    [/^x-puiss/, "Élève les deux membres à l'exposant inverse (le réciproque de la fraction) pour isoler x."],
+  ],
+  droitesrem: [
+    [/^(GM|isocele-G)$/, "Le centre de gravité est aux 2/3 de chaque médiane depuis le sommet, donc à 1/3 depuis le milieu du côté."],
+    [/^(CG|mediane)$/, "Le centre de gravité est aux 2/3 de chaque médiane depuis le sommet."],
+    [/^(hauteur|hauteur-angle|orthocentre)$/, "Une hauteur est perpendiculaire au côté : elle forme des triangles rectangles, où la somme des deux angles aigus vaut 90°."],
+    [/^bissectrices$/, "Les bissectrices coupent les angles en deux ; dans le triangle BIC, la somme des angles vaut 180°."],
+    [/^circonscrit$/, "Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l'hypoténuse."],
+    [/^(equi-inscrit|equilateral-R)$/, "Dans un triangle équilatéral, les quatre centres sont confondus : ce point est aux 2/3 de chaque hauteur depuis le sommet."],
+    [/^mediatrice-pythagore$/, "Un point de la médiatrice est à égale distance de A et de B ; la médiatrice coupe [AB] en son milieu, à angle droit."],
+  ],
+  cart: [
+    [/^(cart-n1|v27-phare|perimetre|distance-param)/, "Distance : AB = √((xB − xA)² + (yB − yA)²)."],
+    [/^(cart-n2|v27-cart-inv)/, "Milieu : moyenne des coordonnées des extrémités."],
+    [/^symetrique$/, "A et son symétrique A' sont de part et d'autre de B, à la même distance : à A, ajoute deux fois le vecteur AB."],
+    [/^parallelogramme$/, "Dans le parallélogramme ABCD, le vecteur AD est égal au vecteur BC : D = A + vecteur BC."],
+    [/^partage$/, "Vecteur AP = k · vecteur AB : ajoute à A la fraction voulue de chaque composante de AB."],
+    [/^(centre-gravite|gravite-inverse)$/, "Centre de gravité : moyenne des coordonnées des trois sommets."],
+    [/^aire-determinant$/, "Aire du triangle = moitié de la valeur absolue du déterminant des vecteurs AB et AC."],
+    [/^angle-droit$/, "Rectangle en A : les vecteurs AB et AC sont orthogonaux, leur produit scalaire est nul."],
+    [/^equidistant$/, "À égale distance : PA² = PB² ; les termes en x² s'éliminent."],
+  ],
+  quartiles: [
+    [/^etendue$/, "Étendue = plus grande valeur − plus petite valeur."],
+    [/^med-moy$/, "Moyenne : somme des valeurs ÷ effectif ; médiane : la valeur centrale de la série triée."],
+    [/^mediane-sens$/, "La médiane partage la série triée en deux : au moins la moitié des valeurs au-dessous, au moins la moitié au-dessus."],
+    [/^(mediane|temperature)/, "Trie la série ; la médiane est la valeur centrale (effectif pair : la moyenne des deux valeurs centrales)."],
+  ],
+  fimg: [
+    [/^notation$/, "f(a) = b : a est le nombre de départ (son antécédent), b est son image."],
+    [/^(lire-image|image-poly|erreur)$/, "Image : remplace x par le nombre, avec des parenthèses (sur un graphique : la hauteur du point d'abscisse donnée)."],
+    [/^ordonnee-origine$/, "Ordonnée à l'origine : c'est f(0)."],
+    [/^parametre$/, "Trouve d'abord a grâce à l'égalité donnée, puis calcule l'image demandée."],
+    [/^lire-preimages$/, "Repère la hauteur demandée sur l'axe vertical : les solutions sont les abscisses des points de la courbe à cette hauteur."],
+    [/^(preimage|antecedent)/, "Antécédent : résous f(x) = valeur (sur un graphique : les abscisses des points à cette hauteur) ; il peut y en avoir plusieurs."],
+    [/^aire-fonction$/, "Écris l'aire avec x (la largeur se déduit du périmètre), puis calcule ce qui est demandé."],
+  ],
+  lectgraph: [
+    [/^(lg-y|lire-image|ordonnee)$/, "Pars de la valeur sur l'axe horizontal, monte jusqu'à la courbe, puis lis la hauteur sur l'axe vertical."],
+    [/^(lg-x|lire-antecedent|nb-solutions)$/, "Pars de la hauteur donnée sur l'axe vertical et va horizontalement jusqu'à la courbe : les solutions sont les abscisses de ces points."],
+    [/^f-egal-g$/, "Les solutions de f(x) = g(x) sont les abscisses des points où les deux courbes se coupent."],
+    [/^nb-zeros$/, "Les zéros sont les abscisses des points où la courbe coupe l'axe horizontal."],
+    [/^(lg-max|valeur-max|valeur-min|max-intervalle)$/, "Cherche le point le plus haut (ou le plus bas) de la courbe, puis lis sa hauteur sur l'axe vertical."],
+    [/^lg-max-t$/, "Cherche le point le plus haut de la courbe, puis lis son abscisse (l'instant) sur l'axe horizontal."],
+    [/^lg-depart$/, "Au départ, le temps vaut 0 : lis la hauteur du point d'abscisse 0."],
+    [/^lg-duree$/, "Repère sur l'axe horizontal l'instant du début et celui de la fin, puis fais la différence."],
+    [/^lg-prop$/, "Des grandeurs proportionnelles donnent des points alignés avec l'origine."],
+  ],
+  numer: [
+    [/^egypte/, "Chaque symbole a une valeur : additionne les valeurs de tous les symboles."],
+    [/^positionnel$/, "En base 10, un chiffre vaut selon sa position : unités, dizaines, centaines, milliers…"],
+    [/^romain/, "En romain, on additionne les symboles, sauf un symbole placé avant un plus grand : il se soustrait."],
+    [/^(binaire|bits)/, "En binaire, chaque position vaut le double de la précédente : 1, 2, 4, 8, 16…"],
+    [/^base60$/, "En base 60, chaque position vaut 60 fois la précédente (comme heures, minutes, secondes)."],
+  ],
+};
+/* lectgraph (France) : l'indice écrit dans la question est lui-même général (« Antécédents de 0… Valeurs… f(x) = k… ») : la variante passe devant. */
+const HINT_VAR_AVANT = new Set(["lectgraph"]);
+function hintVar(id, q) {
+  const L = HINT_VAR[id]; if (!L || !q || q.ctx == null) return null;
+  for (const [re, h] of L) if (re.test(String(q.ctx))) return h;
+  return null;
+}
+/* 05.12 (/contenu, audit du 04.12 : « pas à pas d'une seule étape qui répètent la question ») : une étape unique qui ne fait que
+   redemander la réponse (« Numéro de la bonne réponse », « Exprime i », « Combien ? », « Intersection », « Résultat en l »…) n'aide
+   pas : le guide est retiré et l'appli montre la correction pas à pas (splitSol, src/app.js). Étape redite = sans formule
+   (ni =, ÷, ×, fraction, racine, f(…)) et, une fois ôtés les mots de consigne, au plus 3 mots ou que des mots de l'énoncé ; et l'étape demande la réponse finale (guideFinale). */
+const GUIDE_CONSIGNE = /expression de [a-z]\([a-z]\)|num[ée]ro (de la bonne (r[ée]ponse|formule|propri[ée]t[ée])|du couple)|[ée]cris son num[ée]ro|fraction accept[ée]e|valeur exacte|touche|au centi[èe]me|au dixi[èe]me|r[ée]sultat|en (degr[ée]s|cm|mm|dm|km|m|l|kg|g|chf|s|min|h)\b|\?|:/g;
+/* L'étape unique demande-t-elle la réponse finale ? (sinon c'est une étape intermédiaire utile : « Côté (cm) », « Dénominateur commun »…) */
+function guideFinale(a, b) {
+  if (!a || !b) return false;
+  if (a.kind === "value" && b.kind === "value") return Math.abs(a.value - b.value) < 1e-9;
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function guideRedit(ask, qq) {
+  const raw = String(ask || "").replace(/\\\(|\\\)/g, "").toLowerCase().replace(GUIDE_CONSIGNE, " ").replace(/\(\s*[,;.]*\s*\)/g, " ");
+  if (/[=÷×·√^/<>≤≥]|[a-z0-9]\(|\\(frac|sqrt|cdot|div|times|le|ge|neq)/.test(raw)) return false;
+  const words = (t) => (String(t || "").replace(/<[^>]*>/g, " ").replace(/\\[a-zA-Z]+/g, " ").toLowerCase().match(/[a-zà-ÿ]{2,}/g) || []);
+  const w = words(raw), inQ = new Set(words(qq));
+  return w.length <= 3 || w.filter((x) => x.length >= 4).every((x) => inQ.has(x));
 }
 const HORS_CO = {
   /* 9e : relatifs sans multiplication ni division, fractions dans Q+ (addition, soustraction), périodes d'un chiffre
@@ -954,6 +1208,8 @@ const Engine = {
     const p = state && state.profile;
     if (q && p && ((p.system === "CH" && p.track !== "mp" && p.grade <= 10) || (p.system === "FR" && p.grade <= 9))) { racineCO(q); racine10(id, q); } /* racine10 : 28.11, nickel 10e ch. 8 ; 03.12 (revue n° 2) : aussi le collège français (6e–3e) : la simplification a√b est au programme de 2nde */
     if (!q) return q;
+    /* 05.12 : étape unique qui redemande la réponse (guideRedit) : retirée ici, au service (build garde le guide pour les contrôles) */
+    if (q.guide && q.guide.length === 1 && guideFinale(q.guide[0].spec, q.spec) && guideRedit(q.guide[0].ask, q.q)) { q = { ...q }; delete q.guide; }
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
       if (!sp) return;
@@ -1177,7 +1433,7 @@ const Engine = {
       q.spec = { ...q.spec, sci: true };
       if (!q.canon) { const e = Math.floor(Math.log10(Math.abs(q.spec.value)) + 1e-9), a = +(q.spec.value / 10 ** e).toFixed(8); q.canon = String(a).replace(".", ",") + "*10^" + e; }
     }
-    return { ...q, id, d: level, seed, code, hint: plainTeX(q.hint || hintFit(HINTS[id], q)) };
+    return { ...q, id, d: level, seed, code, hint: plainTeX((HINT_VAR_AVANT.has(id) && hintVar(id, q)) || q.hint || hintVar(id, q) || hintFit(HINTS[id], q)) };
   },
   // 25.11 : forme hors programme pour la classe de l'élève (HORS_CO, 9e–10e) ; utilisé aussi par les sujets et les QCM.
   horsCO(state, id, q) { return horsCO(state, id, q); },
