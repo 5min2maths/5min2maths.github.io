@@ -37,7 +37,13 @@ const colonBreak = (s) => {
        vraie phrase (3 mots au moins) précède la formule ; sinon le « : » reste sur la ligne. */
     const phrase = i > 0 && (String(parts[i - 2] || "").split(/[.;!?]|<br>/).pop().match(/\p{L}{2,}/gu) || []).length >= 3;
     /* 26.11 (revue p3, n° 7 : « en divisant par x⏎« x = 5 » ») : un « : » avant une citation reste « : ». */
-    if (i > 0 && !depth) t = t.replace(/^\s*:\s+(?=«)/, " : ").replace(/^\s*:\s+(?=[^\s«])/, BR).replace(/^\s*:\s*$/, i + 1 < parts.length && phrase ? BR : " : "); /* juste après une formule (26.11 soir, n° 9 : espace après « : ») */
+    /* 05.12 (revue des élèves du 05.12, n° 7 : « 6x et le nombre −1 ⏎ 6x − 1. », le « : » disparaissait) : entre deux formules,
+       le « : » n'est remplacé par le retour à la ligne qu'après une phrase TERMINÉE par un énoncé complet (égalité, inégalité :
+       « \(x = 3\) : \(9 = 9\) », règle du 16.11). Après un simple terme (« le nombre \(-1\) : \(6x - 1\) », « On simplifie
+       par \(3\) : \(\frac{3}{12} = …\) »), le « : » reste en fin de ligne, PUIS on passe à la ligne : rien ne disparaît, et
+       « 3 : 3/12 » ne se lit plus comme une division (essai d'un « : » sur la ligne : 587 corrigés relus comme des divisions). */
+    const rel = i > 0 && /=|<|>|\\[lg]e|\\neq|\\iff|\\Rightarrow|\\approx|[≤≥≠≈]/.test(String(parts[i - 1] || ""));
+    if (i > 0 && !depth) t = t.replace(/^\s*:\s+(?=«)/, " : ").replace(/^\s*:\s+(?=[^\s«])/, BR).replace(/^\s*:\s*$/, i + 1 < parts.length && phrase ? (rel ? BR : "\u00a0:" + BR) : " : "); /* juste après une formule (26.11 soir, n° 9 : espace après « : ») */
     t = outQ(t, (u) => {
       u = u.replace(/(^|[.!?]\s+|<br>)([^.!?<:«»]*?=[^.!?<:«»]*?[0-9A-Za-zÀ-ÿ²³⁴)\]]) : (?=\S)/g, "$1$2" + BR); /* « x = 3 : … » */
       // « Divisibles par 9 : 117, 126 » se lit « 9 ÷ 117 » : on garde les deux-points et on passe à la ligne.

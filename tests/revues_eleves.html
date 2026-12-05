@@ -427,6 +427,17 @@ for (const pr of [{ system: "FR", grade: 6, track: "college" }, { system: "CH", 
   ok(Engine.weeklyProblem(state) === null, "2 : " + pr.system + "-" + pr.grade + " : rien de travaillé, pas de Problème");
 }
 log.push("2 : " + n2 + " états");
+/* 05.12 (revue du 05.12, n° 3 : Noah, juin de 11e, Problème de 9e « 2/5 en nombre décimal ») : notions de l'année validées au
+   positionnement (« vu », sans séance) et reprises travaillées → le Problème est pris dans l'année */
+let n2b = 0;
+for (const pr of [{ system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 10, track: "college" }, { system: "FR", grade: 9, track: "college" }]) {
+  for (const r of [800, 1100, 1400]) {
+    fresh(pr); setAll(state, (id) => yrOf(id) === pr.grade ? { status: "vu", seen: 0, m: 0.6 } : { status: "vu", seen: 3, m: 0.8 }); state.elo.r = r; delete state.weeklyPick;
+    const id = Engine.weeklyProblem(state); n2b++;
+    ok(id && yrOf(id) === pr.grade, "2 bis : " + pr.system + "-" + pr.grade + ", Mathélo " + r + " : Problème " + id + "@" + (id && yrOf(id)) + " au lieu d'une notion de l'année");
+  }
+}
+log.push("2 bis : " + n2b + " profils (année validée au positionnement)");
 
 /* tirages de défis */
 const draws = (pr, id, d, n, f) => { fresh(pr); for (let k = 1; k <= n; k++) { const q = Engine.make(state, id, d); if (q) f(q, k); } };
@@ -537,6 +548,25 @@ fresh({ system: "CH", grade: 10, track: "college" }); { let k0 = 0; setAll(state
   const L = Referentiel.list(P3).filter(Referentiel.hasQuestions), by = {}; for (const r of L) for (const c of Referentiel.cids(r)) (by[c] = by[c] || []).push(r);
   const sans = Object.keys(by).filter((c) => by[c].length > 1 && by[c].some((r) => !r.forms || !r.forms[c.split(":")[0]]));
   ok(!sans.length, "03.12 : savoir-faire de 3e partagés sans formes : " + sans.join(", ")); log.push("3e : notes par forme ok"); }
+/* 05.12 (revue du 05.12, n° 7 : « 6x et le nombre −1 ⏎ 6x − 1. », « : » disparu) : après un simple terme, « : » gardé en fin de
+   ligne puis retour ; après une égalité (phrase terminée), retour seul (règle du 16.11) */
+{ const a = colonBreak("Les \\(x\\) : \\(2x + 4x = 6x\\) et le nombre \\(-1\\) : \\(6x - 1\\).");
+  ok(/\(-1\\\)\u00a0:<br>\\\(6x - 1/.test(a), "05.12 : « le nombre −1 : 6x − 1 » → " + a);
+  const b = colonBreak("On vérifie avec \\(x = 3\\) : \\(9 = 9\\).");
+  ok(/x = 3\\\)<br>\\\(9 = 9/.test(b), "05.12 : après une égalité, retour seul → " + b); log.push("colonBreak n° 7 ok"); }
+/* 05.12 (revue du 05.12, n° 5 : tâche unique du jour J−3 « Test complet · 7 questions ») : lancée comme tâche du jour, 5 questions
+   au plus, puis « Étape du jour faite ✓ » (étape cochée) ; la suite se reprend quand on veut, depuis Jour J (sans limite) */
+{ fresh({ system: "CH", grade: 11, track: "college" }); const ids = Engine.catalog(state.profile).filter((c) => c.current && state.notions[c.id]).map((c) => c.id).slice(0, 6);
+  state.prep = { ids, date: addDays(day(), 3), start: addDays(day(), -4), log: {} }; state.fullTest = null; const n = ftState(true).rows.length;
+  ok(prepKind() === "complet", "05.12 : J−3 → test complet attendu (" + prepKind() + ")");
+  ok(/5 questions au plus/.test(prepTask("complet").text), "05.12 : carte J−3 sans « 5 questions au plus »");
+  startPrepTask("complet"); const t0 = document.getElementById("app").textContent;
+  ok(n > 5 && t0.includes("Aujourd'hui : 5 questions") && !t0.includes(n + " questions,"), "05.12 : J−3 annonce " + n + " questions (" + t0.slice(0, 160) + ")");
+  document.getElementById("ftgo").click(); ftState().i = 5; ftNext();
+  const t1 = document.getElementById("app").textContent;
+  ok(/Étape du jour faite/.test(t1) && state.prep.log[day()] === "complet", "05.12 : arrêt après 5 questions et étape cochée (" + t1.slice(0, 120) + ")");
+  ok(!/Étape du jour faite/.test((screenFull(), document.getElementById("ftgo").click(), document.getElementById("app").textContent)), "05.12 : reprise depuis Jour J sans arrêt");
+  state.prep = null; state.fullTest = null; log.push("J−3 : 5 questions sur " + n); }
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");
 
