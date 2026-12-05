@@ -31,31 +31,63 @@ Décision de l'enseignant (05.12, 22 h 40) : « fais 1re et terminale, go ». Fr
 - Tests : `tests/separation.js` (profil FR 1re ; bloc f11 : standard par niveau, catalogue ⊂ PRETFR11, Jour J, formes de 1re
   jamais servies en Suisse ni en 2nde / Tle).
 
-## Tle (FAIT : référentiel ; PAS FAIT : formes propres)
+## Tle (référentiel corrigé, puis Tle « prête pour le test » après « ok aux 6, fais la terminale »)
 
 - **Erreur corrigée** : REF_FR mettait la Tle sur le programme 2026 ; elle est désormais sur le **programme 2019** (BO spécial
   n° 8 du 25.07.2019), en vigueur en 2026-2027. `tools/referentiels_fr.py` : nouveau `parse_lycee_2019` ; 52 items (AG 16,
-  AN 25, SP 7, AP 4). Le JSON ne change que pour la Tle (vérifié).
-- Le programme 2019 n'a pas les deux items « représentation graphique de sin / cos » et « parité, périodicité » : codes AN
-  décalés de 2 après AN.14 ; MAP de `france_couverture.py` et commentaires (fr_fin.js, fr_tle.js, ch4c_ana.js) réalignés.
-  REF Tle : 52 items, 41 entraînés, 11 hors saisie (Python, etc.).
-- Pas fait (manque de temps) : niveaux propres de Tle (`fr12`), retrait des limites de polynôme en un point fini, Jour J de Tle.
-- Maths complémentaires / expertes : hors périmètre (non traitées, non prévues).
+  AN 25, SP 7, AP 4). Le JSON ne change que pour la Tle (vérifié). Les 2 items « représentation graphique de sin / cos » et
+  « parité, périodicité » n'existent pas en 2019 : codes AN décalés de 2 après AN.14, MAP et commentaires réalignés.
+- **Morceau `fr12`** de fr_act.js (clé FR12 = lycée français + fr12, Tle seule) : même mécanique que la 1re (VARX f.fr = [12],
+  PRETFR12, TECH12 / COMPS12, NOFR12). 34 notions, toutes au standard (≥ 4 formes et ≥ 3 techniques par niveau) :
+  - suites, limites, continuité : suitelim, recurrence, limites, limitinf, asymptotes, continuite, tvi, compo ;
+  - dérivation, ln, trigonométrie : derivcomp, derivseconde, etudefct, lnfr, lnexp, etudelnexp, croissance, trigfr ;
+  - primitives, intégrales : primitives, eqdiff, integrale, aireint, intparties, intmaj, suiteint ;
+  - espace : vect3d, colin, droite3d, plans, posrel, pscal3d, distances ;
+  - dénombrement, probabilités : denombr, combi, binomiale (reprend les formes de binom), sommeva.
+  Formes existantes reprises par leur ctx ; un niveau qui n'avait que 3 formes est complété par une forme d'un niveau voisin
+  (choix automatique d'une technique manquante). Formes nouvelles : limites « reference-inf » (k/(x − a) à droite / à gauche,
+  (x − a)² : +∞ ou −∞, choix numéroté) et « reference-somme » (a + b/x, a + b e⁻ˣ, a + b/√x en +∞).
+- **Limites de polynôme en un point fini retirées en Tle** : HORS_FR accepte une 3e borne (première classe où la forme n'est
+  plus permise ; src/engine.js) ; règle `limites` : polynome et rationnelle-directe (quotient défini : la limite est la
+  valeur) retirées à partir de la Tle, toujours servies en Suisse (testé dans les deux sens).
+- **Jour J de Tle** (`JJ_REF_FR` + 12) par capacité du référentiel 2019 : 48 items sur 52 entraînés (les 4 hors saisie = listes
+  en Python) ; 7 capacités rattachées cette nuit (AG.03, AG.09, AN.07, AN.08, AN.09, SP.04, SP.05).
+- Pas d'automatismes en Tle 2019 (pas de liste officielle) : rien à ranger en « Automatismes ».
+- Maths complémentaires / expertes : hors périmètre (filtre HORS12 : matrices, complexes, congruences).
+- Tests : bloc Tle de `tests/separation.js`. Étalons : `tools/niveau_frtle.md`.
+
+### Décisions de Tle à soumettre à l'enseignant
+
+1. binom retirée du catalogue de Tle, ses formes fusionnées dans binomiale (deux notions avaient le même intitulé).
+2. En plus des limites de polynôme, la limite d'un quotient défini en un point fini (« rationnelle-directe », même enjeu :
+   la limite est la valeur) est retirée en Tle.
+3. Formes 0/0 en un point fini (factorisation, quantité conjuguée) gardées en Tle (niveaux 2–3) : peu présentes dans le
+   programme 2019, mais classiques en devoir (lien avec le nombre dérivé).
+4. Niveaux complétés par une forme d'un niveau voisin quand une notion n'avait que 3 formes à ce niveau (au lieu d'écrire
+   une forme nouvelle) : à juger à l'usage, priorité aux signaux des élèves.
+5. Composition de fonctions (compo) gardée au catalogue de Tle (composée, chapitre dérivation).
 
 ## Tests
 
 - `run_tests.sh separation frplace ref_fr fr2nde corrige_valeur#jeu=frl questions#section=qcm trous poids` : verts (frplace :
   « met en évidence » corrigé ; ref_fr : 565 items, Tle 52 ; questions#section=qcm rouge une fois (rotation de la grille CH 11e,
   aléatoire), vert à la relance et sur master). `--rapide` : 34 pages, aucun échec. `tools/test_nom.py` : ok.
-- france.html : seul rouge, « modaff-2-4 » (voir plus bas), déjà rouge sur master.
+- france.html : « modaff-2-4 » (voir plus bas), corrigé sur master.
+
+- **Tle** : `run_tests.sh separation ref_fr frplace fr2nde corrige_valeur#jeu=frl trous poids` : verts (8 pages écrites) après
+  un seul rouge corrigé (poids : 4e France 1705 > 1704, code commun → plafond fr8 relevé de 1 Ko) ; `--rapide` : 34 pages,
+  aucun échec ; `tools/test_nom.py` : ok.
 
 ## Poids (gzip, tools/poids.py taille)
+
+- Tle : fr12 2006 → 2018 Ko (+12, morceau fr12) ; plafond fr12 2006 → 2020 (mesure + 2). 4e France 1704 → 1705 (code commun :
+  chargeur FR12, HORS_FR à 3e borne, Jour J de Tle) : plafond fr8 relevé de 1 Ko, strict nécessaire. Autres classes inchangées.
 
 - Avant → après : fr11 (1re FR) 2006 → 2026 Ko (+20, morceau fr11) ; nouvel élève 717, 9e 1109, 10e 1325, 11e 1429, 1re Collège
   1534, fr10 2036, fr12 2006 : inchangés.
 - `tests/poids.html` : seul ajout, plafond fr11 = 2028 (mesure + 2). Aucun autre plafond relevé.
 
-## À soumettre à l'enseignant
+## Décisions de 1re : VALIDÉES par l'enseignant (05.12 nuit, « ok aux 6, fais la terminale »)
 
 1. FR_HIDE[11] : 9 notions de 2nde ou doublons retirées du catalogue de 1re (liste ci-dessus).
 2. Automatismes de 1re rangés dans un chapitre « Automatismes » (au lieu de « 2nde · … »).
@@ -66,5 +98,5 @@ Décision de l'enseignant (05.12, 22 h 40) : « fais 1re et terminale, go ». Fr
 
 ## Constat hors périmètre
 
-- `tests/france.html` (section france) : « profil CH modifié : modaff-2-4 » — finalize retire une étape du pas à pas en profil CH
-  11e ; **déjà présent sur master (9ca20dc)**, pas lié à ce travail. À voir (/entretien ou /contenu suisse).
+- `tests/france.html` (section france) : « profil CH modifié : modaff-2-4 » : corrigé sur master (f59c694, le test admet le seul
+  écart guideRedit), sans lien avec ce travail.

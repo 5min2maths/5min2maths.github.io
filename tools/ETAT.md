@@ -14,15 +14,19 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
-## /contenu 05.12 nuit — 1re et Tle françaises (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_lycee_fr_05-12.md`)
+## /contenu 05.12 nuit — 1re et Tle françaises « prêtes pour le test » (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_lycee_fr_05-12.md`)
 - **1re française « prête pour le test »** : morceau `fr11` de fr_act.js (clé FR11, 1re seule), 42 notions au standard (≥ 4 formes,
   ≥ 3 techniques par niveau), automatismes au chapitre « Automatismes », notion nouvelle `cercle`, Bernoulli n ≤ 4, Jour J par
   thème (59 capacités sur 60), 9 notions retirées (FR_HIDE[11]). Poids : 1re FR 2006 → 2026 Ko (plafond fr11 = 2028, nouveau) ;
   autres classes inchangées.
-- **Tle** : référentiel corrigé sur le programme 2019 (en vigueur en 2026-2027 ; avant : 2026 par erreur), codes AN décalés
-  après AN.14 réalignés. Formes propres de Tle, Jour J de Tle et retrait des limites de polynôme : PAS FAITS (prochaine session).
-- À soumettre : FR_HIDE[11], chapitre « Automatismes », m × m′ = −1 exclu, Bernoulli par les chemins, « coefficient directeur ».
-- Constat : france.html « profil CH modifié : modaff-2-4 » déjà rouge sur master (9ca20dc), sans lien.
+- **Tle française « prête pour le test »** (après « ok aux 6, fais la terminale ») : référentiel sur le programme 2019 (en
+  vigueur en 2026-2027 ; avant : 2026 par erreur), morceau `fr12` (clé FR12, Tle seule), 34 notions au standard, binom fusionnée
+  dans binomiale (FR_HIDE[12]), limites de polynôme / quotient défini en un point fini retirées en Tle (HORS_FR à 3e borne,
+  engine.js), formes nouvelles de limites de référence, Jour J par capacité (48 sur 52). Poids : Tle FR 2006 → 2018 Ko
+  (plafond fr12 = 2020 ; fr8 1704 → 1705, code commun, +1). Tests : ciblés verts, --rapide 34 pages vertes. À soumettre : 5 décisions de Tle (rapport, « Décisions de Tle »).
+- **VALIDÉ par l'enseignant (05.12 nuit : « ok aux 6, fais la terminale »)** : FR_HIDE[11], chapitre « Automatismes », m × m′ = −1
+  exclu, Bernoulli par les chemins, « coefficient directeur », Tle sur le programme 2019.
+- france.html « profil CH modifié : modaff-2-4 » : corrigé sur master (f59c694), sans lien avec ce travail.
 
 ## DÉCIDÉ le 05.12 au soir : /entretien POIDS — vrai budget par classe (enseignant : « oui, mets-le au programme »)
 - Constat : depuis le 30.11, chaque fusion relève les plafonds de tests/poids.html à « mesure + 2 » (≈ 30 fois) : le garde-fou suit
