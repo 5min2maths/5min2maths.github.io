@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier",
     },
     COURT: { euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3807,5 +3807,49 @@ VISU._h = (() => {
     Object.assign(ctl, { coupe, cas, grille, tout: () => { while (coupe()); } }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide });
+  // ---------- 32. Puissances = doublements : les grains de riz sur l'échiquier ----------
+  // Case 1 : 1 grain ; chaque case suivante double. L'élève touche une case : nombre de grains écrit en puissance de 2 (et en
+  // entier, BigInt), masse (1 grain ≈ 0,025 g) et une comparaison. Deuxième case touchée : de l'une à l'autre, autant de
+  // doublements que de cases d'écart, × 2ⁿ. On n'écrit jamais 2⁰ ni d'exposant négatif (Devine et défis de puiss : 2⁻³, 2⁰,
+  // 1/2, 1/8), ni 2⁵ · 2³ (défi « plus »).
+  const echiquier = (box) => {
+    const c = 32, X0 = 32, Y0 = 6, SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
+    const st = { n: 11, ref: null };
+    box.innerHTML = `<p class="vz-sens">Chaque case double le nombre de grains : l'exposant compte les doublements.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 270" role="img" aria-label="échiquier de 64 cases, les grains doublent à chaque case" style="touch-action:manipulation"></svg>
+      ${range("vz-n", "Case", 1, 64, 1, st.n)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rn = box.querySelector(".vz-n input");
+    const ent = (k) => (2n ** BigInt(k)).toString().replace(/\B(?=(\d{3})+$)/g, "'");
+    const pw = (k) => (k ? "2" + sup(k) : "1");
+    const masse = (k) => { const g = 2 ** k * 0.025, f = (v) => nb(v, v < 10 ? 1 : 0).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+      const m = g < 1000 ? f(g) + " g" : g < 1e6 ? f(g / 1000) + " kg" : g < 1e12 ? f(g / 1e6) + " t" : g < 1e15 ? f(g / 1e12) + " millions de tonnes" : f(g / 1e15) + " milliards de tonnes";
+      const an = g / 1e6 / 5.2e8; // récolte mondiale de riz ≈ 520 millions de tonnes par an
+      const cmp = k < 6 ? "à peine visible sur la balance" : k < 13 ? "une poignée de riz" : k < 17 ? "un paquet de riz" : k < 23 ? "un gros sac" : k < 28 ? "une voiture" : k < 34 ? "des camions" : k < 41 ? "un cargo" : k < 48 ? "des centaines de cargos" : k < 54 ? "la récolte de riz d'un grand pays" : "≈ " + nb(an, an < 10 ? 1 : 0) + " année" + (an >= 2 ? "s" : "") + " de récolte mondiale de riz";
+      return m + " (" + cmp + ")"; };
+    const ctl = { st, kind: "echiquier", ent };
+    const draw = () => {
+      let g = "";
+      for (let i = 0; i < 64; i++) { const r = Math.floor(i / 8), q = r % 2 ? 7 - i % 8 : i % 8, x = X0 + q * c, y = Y0 + (7 - r) * c, k = i, sel = i + 1 === st.n, rf = i + 1 === st.ref;
+        g += `<g class="vz-case" data-n="${i + 1}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${c - 1}" height="${c - 1}" style="fill:${OR};fill-opacity:${(0.1 + 0.75 * (k / 63)).toFixed(2)};stroke:${sel ? BLEU : rf ? ROUGE : "none"};stroke-width:3"/>`
+          + TC(x + c / 2 - 0.5, y + c / 2 + 4, k < 10 ? String(2 ** k) : pw(k), k < 10 ? 10 : 11, sel ? BLEU : rf ? ROUGE : "var(--ink)", sel || rf ? 800 : 600) + "</g>"; }
+      // le chemin des cases (serpentin) : flèches de rangée
+      for (let r = 0; r < 7; r++) { const x = r % 2 ? X0 - 6 : X0 + 8 * c + 5, y = Y0 + (7 - r) * c - 1; g += TC(x, y + 4, "↑", 11, "var(--muted)", 700); }
+      g += TC(X0 - 6, Y0 + 7 * c + c / 2 + 4, "→", 11, "var(--muted)", 700);
+      svg.innerHTML = g;
+      svg.querySelectorAll(".vz-case").forEach((e) => (e.onclick = () => touche(+e.dataset.n)));
+      const k = st.n - 1;
+      let t = `<div>Case ${st.n} : ${k ? `${k} doublement${k > 1 ? "s" : ""} → <b class="vz-v">${pw(k)} = ${ent(k)} grains</b>` : `<b class="vz-v">1 grain</b>, le départ`}</div><div class="small">≈ ${masse(k)}</div>`;
+      if (st.ref != null && st.ref !== st.n) { const d = Math.abs(st.n - st.ref), [p, q] = st.n > st.ref ? [st.ref, st.n] : [st.n, st.ref];
+        t += `<div>De la case ${p} à la case ${q} : ${d} doublement${d > 1 ? "s" : ""}, <b class="vz-rap">× 2${sup(d)} = × ${ent(d)}</b>${p > 1 ? ` : ${pw(p - 1)} · 2${sup(d)} = ${pw(q - 1)}` : ""}.</div>`; }
+      else t += `<div class="small muted">Touche une autre case pour comparer.</div>`;
+      out.innerHTML = t;
+      if (+rn.value !== st.n) rn.value = st.n;
+    };
+    const touche = (n) => { n = cl(Math.round(+n), 1, 64); if (n === st.n) return; st.ref = st.n; st.n = n; draw(); };
+    const set = (n) => { st.n = cl(Math.round(+n), 1, 64); st.ref = null; draw(); };
+    rn.addEventListener("input", () => set(rn.value));
+    Object.assign(ctl, { touche, set, masse }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier });
 })();
