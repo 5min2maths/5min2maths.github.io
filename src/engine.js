@@ -1269,7 +1269,12 @@ const Engine = {
   },
   /* 26.11 : réussite au 1er essai récente (null avant 8 réponses) ; cible propre à l'élève ; élève sous le plancher */
   recentRate(state) { const L = state.last1 || []; return L.length >= ADAPT.min ? L.reduce((a, b) => a + b, 0) / L.length : null; },
-  adapt(state, ok1) {
+  /* 05.12 (décision de l'enseignant, proposition B de /app, revue du 05.12 n° 4) : state.last2 = mêmes réponses, mais une
+     réussite après le 1er essai compte 0,5 (1 / 0,5 / 0, comme le score Moodle) ; sert SEULEMENT à struggling. La difficulté
+     (tadj, recentRate, underFloor) reste sur last1. Ancien élève sans last2 : repris de last1. */
+  adapt(state, ok1, sc) {
+    if (!Array.isArray(state.last2)) state.last2 = (state.last1 || []).slice();
+    state.last2 = [...state.last2, ok1 ? 1 : sc >= 0.5 ? 0.5 : 0].slice(-ADAPT.win);
     state.last1 = [...(state.last1 || []), ok1 ? 1 : 0].slice(-ADAPT.win);
     const r = this.recentRate(state); if (r === null) return;
     let a = state.tadj || 0;
@@ -1343,7 +1348,10 @@ const Engine = {
      jour) : série d'automatismes de 3 calculs le jour du positionnement, de 4 pour un élève sous le plancher, sinon 6. */
   /* 26.11 (revue p4, n° 3 : 9e très faible, série de 6 automatismes en 9:58) : 4 aussi pour un élève en grande difficulté
      encore en calibrage (au moins 5 réponses récentes, moins de 55 % justes du premier coup), avant que underFloor ne s'établisse. */
-  struggling(state) { const L = state.last1 || [], r = L.length ? L.reduce((a, b) => a + b, 0) / L.length : 1;
+  /* 05.12 (proposition B adoptée) : taux sur last2 (réussite au 2e essai = 0,5) ; simulation dans tools/archive/app_visu_05-12.md */
+  /* last2 n'est pris que s'il correspond à last1 (mêmes réponses : 1 aux mêmes places) ; sinon last1 (état d'avant, état fabriqué) */
+  last2(state) { const A = state.last1 || [], B = state.last2; return Array.isArray(B) && B.length === A.length && B.every((v, i) => (v === 1) === (A[i] === 1)) ? B : A; },
+  struggling(state) { const L = this.last2(state), r = L.length ? L.reduce((a, b) => a + b, 0) / L.length : 1;
     /* pendant le calibrage, moins de 5 réponses : positionnement arrêté sur 3 ratés (placeMiss) et pas de réussite franche depuis */
     /* 02.12 (revue des élèves Claude n° 1, décision de l'enseignant) : un élève moyen passait « en grande difficulté » après 5 à 11
        réponses (Noah 5/6, Malik 6/11) : il faut ADAPT.win (16) réponses sous ADAPT.low, ou au moins 5 avec moins de 35 % de réussite (vraie grande difficulté repérée tôt : parcours#section=r27b). */
@@ -1613,7 +1621,7 @@ const Engine = {
       s.m = Math.min(1, Math.max(0, s.m + (partial - 0.5) * 0.2));
       if (partial >= 0.99) { s.box = Math.min(5, s.box + 1); s.ok++; } else if (partial < 0.5) s.box = 0;
       s.due = addDays(day(), partial >= 0.99 ? INTERVALS[s.box] : 1);
-      this.adapt(state, partial >= 0.99 && tries <= 1);
+      this.adapt(state, partial >= 0.99 && tries <= 1, partial >= 0.5 ? 0.5 : 0);
       return partial;
     }
     const today = day();
@@ -1635,7 +1643,7 @@ const Engine = {
     s.due = addDays(today, solved && tries === 1 ? INTERVALS[s.box] : 1);
     if (s.status === "encours" && s.m > 0.7) s.status = "vu";
     const sc = solved ? (tries === 1 ? 1 : 0.5) : 0;
-    this.adapt(state, sc === 1);
+    this.adapt(state, sc === 1, sc);
     this.recordComp(state, id, d, sc, f);
     this.unlock(state);
     return sc;
