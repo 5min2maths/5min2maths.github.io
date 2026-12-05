@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte",
     },
     COURT: { batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4046,5 +4046,46 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron });
+  // ---------- 37. L'échelle de la carte : on zoome, « 1 cm = … » change, la distance réelle reste ----------
+  // Une petite région (village A, gare B à 6 km, chalet C à 4,5 km, lac, rivière). Quatre échelles (curseur) : la carte grandit
+  // ou rétrécit, la règle (1 carreau = 1 cm) mesure la distance sur la carte ; distance réelle = mesure × échelle, toujours la
+  // même. Jamais 1 : 25'000, 3 km, 1 : 200, 1 : 100 ni 4 cm → 1 km (Devine et défis d'echelle).
+  const carte = (box) => {
+    const ECH = [50000, 75000, 100000, 200000], CM = 20, O = [36, 178];
+    const PTS = { A: [0, 0], B: [6, 0], C: [2.7, 3.6] };
+    const st = { e: 0, cible: "B" };
+    box.innerHTML = `<p class="vz-sens">On zoome sur la carte : la mesure en cm change, l'échelle aussi, mais la distance réelle reste la même.</p>
+      ${modes("vz-mode", "mesurer", [["B", "A → gare B"], ["C", "A → chalet C"]], "B")}
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="carte avec une règle en centimètres"></svg>
+      ${range("vz-e", "Dézoomer →", 0, 3, 1, 0)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), re = box.querySelector(".vz-e input");
+    const mil = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, "'");
+    const ctl = { st, kind: "carte", ECH, PTS };
+    const draw = () => {
+      const E = ECH[st.e], k = (100000 / E) * CM; // pixels par km
+      const S = ([x, y]) => [O[0] + x * k, O[1] - y * k];
+      let g = `<rect x="0" y="0" width="320" height="214" style="fill:#eef5e6"/>`;
+      const [lx, ly] = S([4.4, 2.6]); g += `<ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="${(1.1 * k).toFixed(1)}" ry="${(0.6 * k).toFixed(1)}" style="fill:#a9d0f2"/>`;
+      g += `<path d="M${P([[-1, 1.6], [1, 1.2], [2.5, 1.8], [4.4, 2.6]].map(S)).replace(/ /g, " L")}" style="fill:none;stroke:#a9d0f2;stroke-width:${Math.max(2, 0.12 * k).toFixed(1)}"/>`;
+      g += `<path d="M${P([[0, 0], [2, -0.4], [4, 0.3], [6, 0]].map(S)).replace(/ /g, " L")}" style="fill:none;stroke:#c9a46a;stroke-width:3"/>`;
+      for (const [x, y] of [[0.8, 2.7], [1.3, 3.1], [0.5, 3.4], [5.2, 1.0], [5.6, 1.4]]) { const [a, b] = S([x, y]); g += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${Math.max(2.5, 0.18 * k).toFixed(1)}" style="fill:#7fb069"/>`; }
+      // règle de A vers la cible, graduée en cm
+      const T0 = S(PTS.A), T1 = S(PTS[st.cible]), dk = Math.hypot(...PTS[st.cible]), dcm = (dk * 100000) / E, ux = (T1[0] - T0[0]) / (dcm * CM), uy = (T1[1] - T0[1]) / (dcm * CM), nx = -uy, ny = ux;
+      g += `<line x1="${T0[0]}" y1="${T0[1]}" x2="${T1[0].toFixed(1)}" y2="${T1[1].toFixed(1)}" class="vz-regle" data-cm="${+dcm.toFixed(6)}" style="stroke:${OR};stroke-width:5;stroke-opacity:.85"/>`;
+      for (let i = 0; i <= Math.floor(dcm + 1e-9); i++) { const x = T0[0] + ux * i * CM, y = T0[1] + uy * i * CM; g += L((x - nx * 6).toFixed(1), (y - ny * 6).toFixed(1), (x + nx * 6).toFixed(1), (y + ny * 6).toFixed(1), "f-line", 1.2); }
+      for (const [n, p] of Object.entries(PTS)) { const [a, b] = S(p); if (a > 316 || b < 4) continue; g += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5" style="fill:${n === "A" ? ROUGE : BLEU}"/>` + TC(a, b + (n === "C" ? -9 : 17), n, 12, "var(--ink)", 800); }
+      g += `<rect x="204" y="4" width="112" height="20" rx="4" style="fill:#fff;opacity:.9"/>` + TC(260, 18, "1 : " + mil(E), 12, "var(--ink)", 800);
+      g += `<rect x="6" y="6" width="${CM}" height="6" style="fill:var(--ink)"/>` + TC(CM + 10, 13, "1 cm = " + nb(E / 100000, 2) + " km", 11, "var(--ink)", 700, "start");
+      svg.innerHTML = g;
+      out.innerHTML = `<div>Sur la carte : ${nb(dcm, 2)} cm ; ${nb(dcm, 2)} · ${mil(E)} = ${mil(Math.round(dcm * E))} cm = <b class="vz-v">${nb(dk, 1)} km</b> en vrai.</div>`
+        + `<div class="small muted">${st.e === 3 ? "Zoome (curseur vers la gauche) : " : "Dézoome (curseur vers la droite) : "}la carte change, la distance réelle reste ${nb(dk, 1)} km.</div>`;
+      if (+re.value !== st.e) re.value = st.e;
+    };
+    const set = (e) => { st.e = cl(Math.round(+e), 0, 3); draw(); };
+    const mode = (m) => { st.cible = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); re.addEventListener("input", () => set(re.value));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte });
 })();
