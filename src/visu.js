@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)",
     },
-    COURT: { pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -90,7 +90,7 @@ Object.defineProperty(VISU.lesson, "distrib", { enumerable: true, configurable: 
 Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
 // 05.12 (demandes de l'enseignant, n° 21 et 22) : PGDC et PPMC en diagramme de Venn (arith : pommier puis deux cercles) ;
 // addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
-VISU.lesson.arith = ["pommier", "venn"];
+VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
 Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage" });
@@ -3762,5 +3762,50 @@ VISU._h = (() => {
     Object.assign(ctl, { set, place, mode, im }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage });
+  // ---------- 31. PGDC = le plus grand carré qui pave le rectangle (algorithme d'Euclide en carrés) ----------
+  // L'élève coupe, un par un, le plus grand carré possible dans ce qui reste du rectangle. Le dernier carré pave tout : il
+  // pave les carrés plus grands, donc les deux côtés ; son côté est le PGDC. Divisions d'Euclide écrites à la fin, puis
+  // « Voir le quadrillage » : le petit carré pave tout le rectangle. Jamais 6 et 8, 12 × 18 (défis d'arith), 24 et 36,
+  // ni les nombres du diagramme de Venn (36 et 60, 40 et 28, 45 et 75).
+  const EUC = [[21, 15], [35, 14], [32, 20], [13, 8]];
+  const euclide = (box) => {
+    const COL = [OR, BLEU, VERT, ROUGE, "#8a5cd1"];
+    const st = { i: 0, n: 0, gr: false };
+    box.innerHTML = `<p class="vz-sens">Coupe le plus grand carré possible, encore et encore : le dernier carré pave tout le rectangle. Son côté est le PGDC.</p>
+      <div class="seg vz-mode" role="group" aria-label="rectangle">${EUC.map(([a, b], i) => `<button type="button" data-m="${i}" aria-pressed="${!i}">${a} × ${b}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 196" role="img" aria-label="rectangle découpé en carrés"></svg>
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-coupe">✂ Couper le plus grand carré</button><button type="button" class="vz-grille">Voir le quadrillage</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bc = box.querySelector(".vz-coupe"), bg = box.querySelector(".vz-grille");
+    const carres = (a, b) => { const r = []; let x = 0, y = 0, w = a, h = b; while (w > 0 && h > 0) { if (w >= h) { r.push([x, y, h]); x += h; w -= h; } else { r.push([x, y, w]); y += w; h -= w; } } return r; };
+    const ctl = { st, kind: "euclide", EUC, carres };
+    const draw = () => {
+      const [a, b] = EUC[st.i], C = carres(a, b), k = Math.min(280 / a, 164 / b), x0 = (320 - a * k) / 2, y0 = 8, fin = st.n === C.length, g0 = C[C.length - 1][2];
+      const cotes = [...new Set(C.map((c) => c[2]))];
+      let g = `<rect x="${x0.toFixed(1)}" y="${y0}" width="${(a * k).toFixed(1)}" height="${(b * k).toFixed(1)}" style="fill:var(--line);fill-opacity:0.35"/>`;
+      C.slice(0, st.n).forEach(([x, y, s], j) => { const c = COL[cotes.indexOf(s) % COL.length], px = x0 + x * k, py = y0 + y * k, fz = Math.min(15, (s * k) / 2.4);
+        g += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${(s * k).toFixed(1)}" height="${(s * k).toFixed(1)}" class="vz-carre" data-r="${x},${y},${s}" style="fill:${c};fill-opacity:${j === st.n - 1 && !fin ? 0.75 : 0.45};stroke:#fff;stroke-width:1.5"/>`
+          + (fz >= 7 ? TC(px + (s * k) / 2, py + (s * k) / 2 + fz * 0.35, s, fz, "var(--ink)", 800) : ""); });
+      if (st.gr && fin) for (let u = g0; u < Math.max(a, b); u += g0) { if (u < a) g += L((x0 + u * k).toFixed(1), y0, (x0 + u * k).toFixed(1), (y0 + b * k).toFixed(1), "f-line", 0.8, "3 2"); if (u < b) g += L(x0.toFixed(1), (y0 + u * k).toFixed(1), (x0 + a * k).toFixed(1), (y0 + u * k).toFixed(1), "f-line", 0.8, "3 2"); }
+      g += `<rect x="${x0.toFixed(1)}" y="${y0}" width="${(a * k).toFixed(1)}" height="${(b * k).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+      g += TC(x0 + (a * k) / 2, y0 + b * k + 14, a, 11, "var(--ink)", 700) + TC(x0 - 4, y0 + (b * k) / 2 + 4, b, 11, "var(--ink)", 700, "end");
+      svg.innerHTML = g;
+      // divisions d'Euclide : un groupe de carrés de même côté = une division
+      const div = []; let r0 = a, r1 = b; if (r1 > r0) [r0, r1] = [r1, r0]; while (r1) { div.push(`${r0} = ${Math.floor(r0 / r1)} · ${r1} + ${r0 % r1}`); [r0, r1] = [r1, r0 % r1]; }
+      const reste = C.length > st.n ? "Il reste un rectangle : coupe encore." : "";
+      out.innerHTML = !st.n ? `<div>Rectangle ${a} × ${b}. Quel est le plus grand carré qu'on peut y couper ?</div>`
+        : !fin ? `<div>${st.n} carré${st.n > 1 ? "s" : ""} coupé${st.n > 1 ? "s" : ""} (côtés : ${C.slice(0, st.n).map((c) => c[2]).join(" ; ")}). ${reste}</div>`
+        : `<div>Plus rien ne reste : le dernier carré, de côté ${g0}, pave les carrés plus grands, donc tout le rectangle. <b class="vz-v">PGDC(${a} ; ${b}) = ${g0}</b></div>`
+          + `<div class="small">Les divisions d'Euclide : ${div.join(" ; ")}.${g0 === 1 ? " PGDC = 1 : " + a + " et " + b + " sont premiers entre eux." : ""}</div>`
+          + (st.gr ? `<div class="small">${a} = ${a / g0} · ${g0} et ${b} = ${b / g0} · ${g0} : ${(a / g0) * (b / g0)} carrés de côté ${g0}.</div>` : "");
+      bc.disabled = fin; bg.disabled = !fin; bg.setAttribute("aria-pressed", String(st.gr));
+    };
+    const coupe = () => { const [a, b] = EUC[st.i]; if (st.n >= carres(a, b).length) return false; st.n++; draw(); return true; };
+    const cas = (i) => { st.i = cl(+i, 0, EUC.length - 1); st.n = 0; st.gr = false; presse(box, ".vz-mode", st.i); draw(); };
+    const grille = (on = !st.gr) => { const [a, b] = EUC[st.i]; if (st.n < carres(a, b).length) return false; st.gr = !!on; draw(); return true; };
+    segOn(box, ".vz-mode", cas); bc.onclick = coupe; bg.onclick = () => grille();
+    Object.assign(ctl, { coupe, cas, grille, tout: () => { while (coupe()); } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide });
 })();
