@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées",
     },
-    COURT: { euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -110,7 +110,7 @@ VISU.lesson.statdesc = "equilibre";
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
-  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
+  factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
 Object.assign(VISU.lesson, { aire1: "decoupe", prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
@@ -3851,5 +3851,53 @@ VISU._h = (() => {
     Object.assign(ctl, { touche, set, masse }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier });
+  // ---------- 30. Volume du prisme = empilement de tranches : aire de la base × hauteur ----------
+  // Trois bases qui ne sont pas des rectangles (triangle 7,5 cm², L 11 cm², trapèze 15 cm²) ; l'élève empile des tranches
+  // de 1 cm (bouton ou curseur) : chaque tranche a la forme de la base et vaut « aire de la base × 1 cm ». Perspective
+  // cavalière, faces cachées par l'ordre de dessin. Jamais le pavé 4 × 3 × 2 ni 24 (Devine de vol), ni les bases 4 × 3,
+  // 5 × 2, triangle de 6 cm² et les volumes 36, 70, 48 (défis) : aucun multiple ≤ 8 de 7,5, 11 ou 15 n'en fait partie.
+  const PRI = { tri: { nom: "triangle", pts: [[0, 0], [5, 0], [1.5, 3]], A: 7.5, calc: "5 · 3 ÷ 2 = 7,5" },
+    L: { nom: "en L", pts: [[0, 0], [4, 0], [4, 2], [1, 2], [1, 5], [0, 5]], A: 11, calc: "4 · 2 + 1 · 3 = 11" },
+    trap: { nom: "trapèze", pts: [[0, 0], [7, 0], [5, 3], [2, 3]], A: 15, calc: "(7 + 3) · 3 ÷ 2 = 15" } };
+  const tranches = (box) => {
+    const ox = 0.6 * Math.cos(0.7), oy = 0.6 * Math.sin(0.7), HM = 6;
+    const st = { m: "L", h: 3 };
+    box.innerHTML = `<p class="vz-sens">Un prisme, c'est une pile de tranches qui ont toutes la forme de la base : volume = aire de la base × hauteur.</p>
+      ${modes("vz-mode", "base", Object.entries(PRI).map(([k, b]) => [k, "Base " + b.nom]), "L")}
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="prisme fait de tranches empilées"></svg>
+      ${range("vz-h", "Hauteur (cm)", 1, HM, 1, st.h)}<div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-plus">+ Empiler une tranche</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rh = box.querySelector(".vz-h input");
+    const ctl = { st, kind: "tranches", PRI };
+    const draw = () => {
+      const B = PRI[st.m], xs = B.pts.map((p) => p[0]), zs = B.pts.map((p) => p[1]), zm = Math.max(...zs), wx = Math.max(...xs) + zm * ox;
+      const Y0 = 238, u = Math.min(250 / wx, (Y0 - 26) / (HM + zm * oy)), X0 = (320 - wx * u) / 2 + 12;
+      const pr = (x, y, z) => [X0 + (x + z * ox) * u, Y0 - (y + z * oy) * u];
+      const n = B.pts.length, aire2 = (q) => q.reduce((s, p, i) => { const r = q[(i + 1) % q.length]; return s + p[0] * r[1] - r[0] * p[1]; }, 0);
+      // faces latérales visibles : même orientation à l'écran que la face avant (arête z = 0) ; de la plus lointaine à la plus proche
+      const quad = (i, y) => { const a = B.pts[i], b = B.pts[(i + 1) % n]; return [pr(a[0], y, a[1]), pr(b[0], y, b[1]), pr(b[0], y + 1, b[1]), pr(a[0], y + 1, a[1])]; };
+      const sv = Math.sign(aire2(quad(0, 0)));
+      const vis = B.pts.map((a, i) => i).filter((i) => Math.sign(aire2(quad(i, 0))) === sv).sort((i, j) => (B.pts[j][1] + B.pts[(j + 1) % n][1]) - (B.pts[i][1] + B.pts[(i + 1) % n][1]));
+      let g = `<polygon points="${P(B.pts.map(([x, z]) => pr(x, 0, z)))}" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3"/>`;
+      for (let k = 0; k < st.h; k++) { const der = k === st.h - 1, cs = der ? "#f0d27a" : k % 2 ? "#bcd3f3" : "#cfe0f7", ct = der ? "#f8e5a8" : "#e6eefb";
+        g += `<g class="vz-tranche" data-y="${k}">`;
+        for (const i of vis) g += `<polygon points="${P(quad(i, k))}" style="fill:${cs};stroke:var(--ink);stroke-width:0.8"/>`;
+        g += `<polygon points="${P(B.pts.map(([x, z]) => pr(x, k + 1, z)))}" class="vz-dessus" style="fill:${ct};stroke:var(--ink);stroke-width:${der ? 1.4 : 0.8}"/></g>`; }
+      // cote de hauteur, à gauche ; étiquette de la tranche du dessus, au-dessus du solide
+      const [hx, hy0] = pr(0, 0, 0), [, hy1] = pr(0, st.h, 0);
+      g += L((hx - 10).toFixed(1), hy0.toFixed(1), (hx - 10).toFixed(1), hy1.toFixed(1), "f-accent", 1.4) + TC(hx - 14, (hy0 + hy1) / 2 + 4, st.h + " cm", 11, ROUGE, 800, "end");
+      const yt = Math.min(...B.pts.map(([x, z]) => pr(x, st.h, z)[1]));
+      g += TC(160, yt - 8, "1 tranche = " + nb(B.A, 1) + " cm³", 12, "#b07d00", 800);
+      svg.innerHTML = g;
+      out.innerHTML = `<div>Base ${B.nom} : aire = ${B.calc} cm² ; une tranche de 1 cm d'épaisseur = ${nb(B.A, 1)} cm³.</div>`
+        + `<div>${st.h} tranche${st.h > 1 ? "s" : ""} : <b class="vz-v">V = ${nb(B.A, 1)} · ${st.h} = ${nb(B.A * st.h, 1)} cm³</b></div>`;
+      if (+rh.value !== st.h) rh.value = st.h; box.querySelector(".vz-plus").disabled = st.h >= HM;
+    };
+    const set = (h) => { st.h = cl(Math.round(+h), 1, HM); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rh.addEventListener("input", () => set(rh.value)); box.querySelector(".vz-plus").onclick = () => set(st.h + 1);
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches });
 })();
