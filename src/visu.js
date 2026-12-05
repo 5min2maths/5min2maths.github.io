@@ -63,9 +63,9 @@ const VISU = (() => {
       ombre: "Thalès : l'ombre au soleil", echelle: "Trigonométrie : l'échelle contre le mur", /* 05.12 (idées validées n° 7 et 13) */
       unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
       // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
-      paralleles: "Angles et parallèles : les angles jumeaux",
+      paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
     },
-    COURT: { pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { film: "Film à l'envers", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -90,7 +90,8 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir (idées validées, tools/visualisations.md « Validées le 05.12 ») : angles et parallèles (angles : 11e, Collège, MP)
-Object.assign(VISU.lesson, { angles: "paralleles" });
+// relatifs (rel) : tir à la corde (addition, soustraction) puis film à l'envers (multiplication, idée n° 17)
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"] });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -2979,5 +2980,91 @@ VISU._h = (() => {
     Object.assign(ctl, { set, choisit, penche, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles });
+  // ---------- 17. (−) · (−) = le film à l'envers (multiplication des relatifs) ----------
+  // Un marcheur part de 0 sur une droite graduée en mètres. Vitesse : + (il marche vers la droite) ou − (vers la gauche) ;
+  // temps : + (film à l'endroit, on regarde où il sera) ou − (film à l'envers, on regarde où il était). Position = vitesse ·
+  // temps. Film à l'envers d'un marcheur qui va à gauche : on le voit reculer vers la droite → (−2) · (−3) = +6. Deux
+  // renversements = endroit. Le tableau des signes se remplit avec les cas joués. Jamais (−3) · (−4) (défi de rel).
+  const film = (box) => {
+    const u = 18, X0 = 160, G = 104;
+    const st = { v: 2, t: 3, vs: 1, ts: 1, s: 0, vus: {} };
+    box.innerHTML = `<p class="vz-sens">Multiplier par un négatif, c'est renverser : la marche (vers la gauche) ou le film (à l'envers). Deux renversements, et on revient à l'endroit.</p>
+      <div class="seg vz-vit" role="group" aria-label="vitesse"></div>
+      <div class="seg vz-tps" role="group" aria-label="film"></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 154" role="img" aria-label="un marcheur sur une droite graduée"></svg>
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-proj">▶ Projeter le film</button><button type="button" class="vz-de" aria-label="d'autres nombres">🎲</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bv = box.querySelector(".vz-vit"), bt = box.querySelector(".vz-tps");
+    const sg = (x) => (x < 0 ? "−" + -x : "+" + x), par = (x) => "(" + sg(x) + ")";
+    const V = () => st.vs * st.v, Tm = () => st.ts * st.t, res = () => V() * Tm();
+    const ctl = { st, kind: "film", res };
+    const boutons = () => {
+      bv.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.vs > 0}">→ droite (${sg(st.v)} m/s)</button><button type="button" data-m="-1" aria-pressed="${st.vs < 0}">← gauche (${sg(-st.v)} m/s)</button>`;
+      bt.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.ts > 0}">🎞 endroit (${sg(st.t)} s)</button><button type="button" data-m="-1" aria-pressed="${st.ts < 0}">⏪ envers (${sg(-st.t)} s)</button>`;
+      bv.querySelectorAll("button").forEach((b) => (b.onclick = () => vitesse(+b.dataset.m)));
+      bt.querySelectorAll("button").forEach((b) => (b.onclick = () => sens(+b.dataset.m)));
+    };
+    // le marcheur : regarde dans le sens de SA marche (vs) ; jambes qui se balancent
+    const marcheur = (x, ph) => {
+      const f = st.vs, sw = Math.sin(ph) * 7, col = BLEU;
+      return `<g class="vz-marcheur" data-x="${x.toFixed(2)}" data-f="${f}">`
+        + `<circle cx="${x}" cy="${G - 46}" r="7" style="fill:${col}"/>`
+        + `<circle cx="${(x + f * 3).toFixed(1)}" cy="${G - 48}" r="1.6" style="fill:#fff"/><path d="M${(x + f * 6).toFixed(1)},${G - 47} l${f * 4},2 l${-f * 4},2 Z" style="fill:${col}"/>`
+        + `<line x1="${x}" y1="${G - 39}" x2="${x}" y2="${G - 18}" style="stroke:${col};stroke-width:3.5;stroke-linecap:round"/>`
+        + `<line x1="${x}" y1="${G - 34}" x2="${(x - sw).toFixed(1)}" y2="${G - 24}" style="stroke:${col};stroke-width:2.5;stroke-linecap:round"/><line x1="${x}" y1="${G - 34}" x2="${(x + sw).toFixed(1)}" y2="${G - 24}" style="stroke:${col};stroke-width:2.5;stroke-linecap:round"/>`
+        + `<line x1="${x}" y1="${G - 18}" x2="${(x + sw).toFixed(1)}" y2="${G - 1}" style="stroke:${col};stroke-width:3;stroke-linecap:round"/><line x1="${x}" y1="${G - 18}" x2="${(x - sw).toFixed(1)}" y2="${G - 1}" style="stroke:${col};stroke-width:3;stroke-linecap:round"/></g>`;
+    };
+    const draw = () => {
+      const p = res() * st.s, x = X0 + p * u, fin = st.s >= 1;
+      let g = L(10, G, 310, G, "f-line", 2);
+      for (let k = -8; k <= 8; k++) g += L(X0 + k * u, G - 4, X0 + k * u, G + 4, "f-line", k ? 1 : 2) + (k % 2 === 0 ? T(X0 + k * u, G + 17, k ? sg(k).replace("+", "") : "0", "middle", 10) : "");
+      g += T(312, G + 30, "m", "end", 10, "f-txt muted");
+      // ce qu'on voit : flèche du déplacement à l'écran
+      if (st.s > 0 && Math.abs(p) > 0.05) { const d = Math.sign(p);
+        g += `<line x1="${X0}" y1="${G + 26}" x2="${x.toFixed(1)}" y2="${G + 26}" style="stroke:${p > 0 ? "#2b8f50" : ROUGE};stroke-width:3"/><path d="M${x.toFixed(1)},${G + 26} l${-d * 7},-5 l0,10 Z" style="fill:${p > 0 ? "#2b8f50" : ROUGE}"/>`;
+        if (fin) g += TC((X0 + x) / 2, G + 42, (p > 0 ? "+" : "−") + nb(Math.abs(p), 0) + " m", 12, p > 0 ? "#2b8f50" : ROUGE, 800); }
+      g += marcheur(x, st.s * st.t * Math.PI * 2 + Math.PI / 2); // jambes écartées au départ et à l'arrivée
+      // bandeau du film
+      const tf = Tm() * st.s;
+      g += TC(8, 16, st.ts > 0 ? "🎞 film à l'endroit" : "⏪ film à l'envers", 12, st.ts > 0 ? "var(--ink)" : ROUGE, 800, "start");
+      g += TC(312, 16, "temps " + (tf < 0 ? "−" : tf > 0 ? "+" : "") + nb(Math.abs(tf), 1) + " s", 12, "var(--ink)", 700, "end");
+      g += TC(8, 34, "il regarde " + (st.vs > 0 ? "→ (il marche vers la droite)" : "← (il marche vers la gauche)"), 10.5, BLEU, 600, "start");
+      svg.innerHTML = g;
+      // texte
+      let t = `<div>position = vitesse · temps = ${par(V())} · ${par(Tm())}${fin ? ` = <b class="vz-v">${sg(res())}</b> m` : " = ?"}</div>`;
+      if (!fin) t += `<div class="small muted">${st.s > 0 ? "le film tourne…" : "Choisis la marche et le sens du film, puis projette : où le verra-t-on ?"}</div>`;
+      else {
+        const nr = (st.vs < 0) + (st.ts < 0);
+        t += `<div class="small vz-fin">${nr === 0 ? "Il marche vers la droite, film à l'endroit : il avance vers la droite." : nr === 1 ? (st.vs < 0 ? "Il marche vers la gauche, film à l'endroit : on le voit aller à gauche." : "Il marche vers la droite, mais le film tourne à l'envers : on le voit <b>reculer</b> vers la gauche.") : "Il marche vers la gauche ET le film tourne à l'envers : on le voit reculer… vers la droite ! Deux renversements = l'endroit."} ${nr === 1 ? "Un renversement : résultat négatif." : "Résultat positif."}</div>`;
+      }
+      // tableau des signes (cas déjà projetés)
+      const cas = (a, b) => st.vus[a + "," + b];
+      const cell = (a, b) => { const c = cas(a, b); return `<td style="padding:4px 6px;border:1px solid var(--line)${c ? `;font-weight:800;color:${c.r > 0 ? "#2b8f50" : ROUGE}` : ""}">${c ? c.txt : "?"}</td>`; };
+      t += `<table class="small vz-signes" style="border-collapse:collapse;width:100%;text-align:center;margin-top:4px"><tr><th></th><th style="padding:4px">endroit (+)</th><th style="padding:4px">envers (−)</th></tr>`
+        + `<tr><th style="padding:4px;text-align:left">droite (+)</th>${cell(1, 1)}${cell(1, -1)}</tr><tr><th style="padding:4px;text-align:left">gauche (−)</th>${cell(-1, 1)}${cell(-1, -1)}</tr></table>`;
+      if (Object.keys(st.vus).length === 4) t += `<div><b class="vz-v">(+) · (+) = (+) ; (+) · (−) = (−) ; (−) · (+) = (−) ; (−) · (−) = (+)</b></div>`;
+      else t += `<div class="small muted">Projette les quatre cas pour remplir le tableau des signes.</div>`;
+      out.innerHTML = t;
+    };
+    let anim = 0;
+    const fini = () => { st.s = 1; st.vus[st.vs + "," + st.ts] = { r: res(), txt: sg(res()) }; draw(); };
+    const projette = () => {
+      cancelAnimationFrame(anim); st.s = 0;
+      if (calme()) { fini(); return; }
+      let t0 = 0; const dur = 1500;
+      const tick = (now) => { if (!box.isConnected) return; if (!t0) t0 = now; st.s = Math.min(1, (now - t0) / dur); if (st.s >= 1) { fini(); return; } draw(); anim = requestAnimationFrame(tick); };
+      anim = requestAnimationFrame(tick);
+    };
+    const vitesse = (m) => { cancelAnimationFrame(anim); st.vs = m < 0 ? -1 : 1; st.s = 0; boutons(); draw(); };
+    const sens = (m) => { cancelAnimationFrame(anim); st.ts = m < 0 ? -1 : 1; st.s = 0; boutons(); draw(); };
+    // 🎲 : vitesse 1 à 4 m/s, durée 1 à 3 s, produit ≤ 8 (la droite va de −8 à 8), jamais 1 et 1, jamais 3 et 4
+    const hasard = () => { let v, t, k = 0; do { v = 1 + Math.floor(Math.random() * 4); t = 1 + Math.floor(Math.random() * 3); } while (k++ < 50 && (v * t > 8 || (v === 1 && t === 1) || (v === st.v && t === st.t)));
+      cancelAnimationFrame(anim); Object.assign(st, { v, t, s: 0, vus: {} }); boutons(); draw(); };
+    box.querySelector(".vz-proj").onclick = projette; box.querySelector(".vz-de").onclick = hasard;
+    Object.assign(ctl, { projette: () => { cancelAnimationFrame(anim); fini(); }, vitesse, sens, hasard, set: (s) => { st.s = cl(+s, 0, 1); if (st.s >= 1) fini(); else draw(); },
+      cas: (a, b) => { vitesse(a); sens(b); ctl.projette(); } });
+    boutons(); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film });
 })();
