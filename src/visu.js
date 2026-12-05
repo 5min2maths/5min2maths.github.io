@@ -66,6 +66,7 @@ const VISU = (() => {
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
       rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
+      pctsucc: "Pourcentages successifs : +20 % puis −20 %, pas de retour au départ",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -116,6 +117,8 @@ VISU.lesson.disque = ["roue", "disque"];
 VISU.lesson.rotation = "calque";
 // affine (10e–11e) : le taxi (sens de a et b, idée n° 15) puis l'escalier (#v-pente)
 VISU.lesson.affine = ["taxi", "pente"];
+// pctvar (10e–11e) : pourcentages successifs (idée n° 18)
+VISU.lesson.pctvar = "pctsucc";
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3308,5 +3311,62 @@ VISU._h = (() => {
     Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi });
+  // ---------- 18. Pourcentages successifs : +20 % puis −20 % ≠ départ ----------
+  // Barre de 150 CHF. L'élève applique la hausse et la baisse (dans l'ordre qu'il veut) : chaque pourcentage se calcule sur
+  // la barre DU MOMENT ; la baisse de 20 % de 180 (36) est plus grande que la hausse de 20 % de 150 (30) → 144. Dans l'autre
+  // ordre : 150 → 120 → 144, même arrivée (× 1,2 · 0,8 = × 0,96). Curseur du pourcentage (10 à 50 %, de 10 en 10 : montants au centime). Jamais 10 % (Devine
+  // de pctvar) au départ ; prix 150 (défis : 80, 50, 40).
+  const pctsucc = (box) => {
+    const V0 = 150, K = 300 / 225, X0 = 10;
+    const st = { p: 20, ops: [] };
+    box.innerHTML = `<p class="vz-sens">Un pourcentage se calcule toujours sur le montant du moment : après une hausse puis une baisse du même pourcentage, on ne revient pas au départ.</p>
+      ${range("vz-p", "Pourcentage", 10, 50, 10, st.p)}
+      <div class="seg vz-act" style="justify-content:center"></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="barres de prix après une hausse et une baisse"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act"), rp = box.querySelector(".vz-p input");
+    const etapes = () => { const r = [V0]; for (const o of st.ops) { const v = r[r.length - 1]; r.push(o === "h" ? v * (1 + st.p / 100) : v * (1 - st.p / 100)); } return r; };
+    const chf = (v) => { const r = Math.round(v * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(".", ","); };
+    const ctl = { st, kind: "pctsucc", etapes };
+    const draw = () => {
+      const E = etapes(), p = st.p;
+      let g = "";
+      const ligne = (i, y) => {
+        const v = E[i], prev = i ? E[i - 1] : null, o = i ? st.ops[i - 1] : null, d = prev !== null ? Math.abs(v - prev) : 0;
+        g += T(X0, y - 6, i === 0 ? `Départ : ${chf(v)} CHF` : o === "h" ? `+${p} % de ${chf(prev)} = +${chf(d)} → ${chf(v)} CHF` : `−${p} % de ${chf(prev)} = −${chf(d)} → ${chf(v)} CHF`, "start", 11.5, "f-txt vz-lab");
+        if (i === 0 || o === "h") {
+          g += `<rect x="${X0}" y="${y}" width="${((prev ?? v) * K).toFixed(1)}" height="26" class="vz-a vz-barre" data-v="${v}"/>`;
+          if (o === "h") g += `<rect x="${(X0 + prev * K).toFixed(1)}" y="${y}" width="${(d * K).toFixed(1)}" height="26" class="vz-ab vz-morceau" data-d="${d}"/>` + TC(X0 + prev * K + (d * K) / 2, y + 18, "+" + chf(d), 11, "#7a5300", 800);
+        } else {
+          g += `<rect x="${X0}" y="${y}" width="${(v * K).toFixed(1)}" height="26" class="vz-a vz-barre" data-v="${v}"/><rect x="${(X0 + v * K).toFixed(1)}" y="${y}" width="${(d * K).toFixed(1)}" height="26" class="vz-moins vz-morceau" data-d="${-d}"/>` + TC(X0 + v * K + (d * K) / 2, y + 18, "−" + chf(d), 11, ROUGE, 800);
+        }
+      };
+      E.forEach((_, i) => ligne(i, 22 + i * 66));
+      // repère du départ
+      g += `<line x1="${X0 + V0 * K}" y1="12" x2="${X0 + V0 * K}" y2="${22 + (E.length - 1) * 66 + 34}" style="stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3"/>`;
+      svg.innerHTML = g;
+      const n = st.ops.length;
+      act.innerHTML = n >= 2 ? `<button type="button" class="vz-rejoue">🔁 Recommencer</button>`
+        : (st.ops.includes("h") ? "" : `<button type="button" data-o="h">↑ Hausse de ${p} %</button>`) + (st.ops.includes("b") ? "" : `<button type="button" data-o="b">↓ Baisse de ${p} %</button>`);
+      act.querySelectorAll("[data-o]").forEach((b) => (b.onclick = () => applique(b.dataset.o)));
+      if (act.querySelector(".vz-rejoue")) act.querySelector(".vz-rejoue").onclick = () => { st.ops = []; draw(); };
+      let t = "";
+      if (n < 2) t = `<div class="small muted">${n ? "Et maintenant l'autre : reviendra-t-on à 150 CHF ?" : "Applique une hausse et une baisse du même pourcentage, dans l'ordre que tu veux."}</div>`;
+      else {
+        const f = E[2], c1 = 1 + p / 100, c2 = 1 - p / 100, ecart = V0 - f, h1 = st.ops[0] === "h";
+        t = `<div>${chf(E[0])} → ${chf(E[1])} → <b class="vz-v">${chf(f)} CHF</b> : on ne revient pas à 150 CHF, il manque ${chf(ecart)} CHF.</div>`
+          + `<div class="small vz-fin">${h1 ? `La baisse porte sur ${chf(E[1])}, un montant plus grand que 150 : elle enlève ${chf(E[1] - f)}, plus que les ${chf(E[1] - E[0])} ajoutés.` : `La hausse porte sur ${chf(E[1])}, un montant plus petit que 150 : elle ajoute ${chf(f - E[1])}, moins que les ${chf(E[0] - E[1])} enlevés.`}</div>`
+          + `<div>Coefficients : × ${nb(c1, 2)} et × ${nb(c2, 2)}, donc × ${nb(c1 * c2, 4)} (−${nb((1 - c1 * c2) * 100, 2)} %), dans n'importe quel ordre.</div>`
+          + `<div class="small muted">Essaie l'autre ordre, ou un autre pourcentage.</div>`;
+      }
+      out.innerHTML = t;
+      if (+rp.value !== p) rp.value = p;
+    };
+    const applique = (o) => { if (st.ops.length >= 2 || st.ops.includes(o)) return false; st.ops.push(o); draw(); return true; };
+    const set = (p) => { st.p = cl(Math.round(+p / 10) * 10, 10, 50); st.ops = []; draw(); }; // multiples de 10 : montants au centime près
+    rp.addEventListener("input", () => set(rp.value));
+    Object.assign(ctl, { set, applique }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc });
 })();
