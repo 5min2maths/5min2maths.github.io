@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés",
     },
-    COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { cent: "100 carrés", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"] });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3606,5 +3606,39 @@ VISU._h = (() => {
     Object.assign(ctl, { set, note, mode, ajoute: (...xs) => { for (const x of xs) { set(x); note(); } } }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor });
+  // ---------- 29. Pourcentage = barre de 100 : 1 % = un carré = le prix ÷ 100 ----------
+  // Le prix est un carré de 100 petits carrés (100 %). L'élève choisit le pourcentage (curseur, jusqu'à 150 % : un second
+  // carré se remplit pour une hausse) ; on compte les carrés : p % de 240 = p carrés de 2,40. Prix 240, 60, 15 CHF
+  // (défis de pct : 100, 50 → 60, 100 après +25 %).
+  const cent = (box) => {
+    const PX = [240, 60, 15], c = 13.4, G1 = 12, G2 = 166, Y0 = 24;
+    const st = { prix: 240, p: 35 };
+    box.innerHTML = `<p class="vz-sens">Un pourcentage, c'est un nombre de carrés sur 100 : 1 % = un carré = le prix divisé par 100.</p>
+      ${modes("vz-mode", "prix", PX.map((v) => [String(v), v + " CHF"]), "240")}
+      <svg class="fig vz-fig" viewBox="0 0 320 178" role="img" aria-label="un carré de 100 petits carrés"></svg>
+      ${range("vz-p", "Pourcentage", 0, 150, 1, st.p)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rp = box.querySelector(".vz-p input");
+    const chf = (v) => { const r = Math.round(v * 100) / 100; return Number.isInteger(r) ? String(r).replace(/\B(?=(\d{3})+$)/g, "'") : r.toFixed(2).replace(".", ","); };
+    const ctl = { st, kind: "cent" };
+    const draw = () => {
+      const { p, prix } = st, u = prix / 100;
+      let g = TC(G1, Y0 - 8, "100 % = " + chf(prix) + " CHF", 11, BLEU, 800, "start");
+      const grille = (x0, n0, lab) => { let h = ""; for (let k = 0; k < 100; k++) { const i = k % 10, j = Math.floor(k / 10), on = n0 + k < p;
+          h += `<rect x="${(x0 + i * c).toFixed(1)}" y="${(Y0 + j * c).toFixed(1)}" width="${c - 1}" height="${c - 1}" class="vz-carre" data-on="${on ? 1 : 0}" style="fill:${on ? (n0 ? OR : BLEU) : "var(--line)"};fill-opacity:${on ? 0.8 : 0.35}"/>`; } return h + (lab ? TC(x0, Y0 - 8, lab, 11, OR, 800, "start") : ""); };
+      g += grille(G1, 0);
+      if (p > 100) g += grille(G2, 100, "en plus : " + (p - 100) + " %");
+      else g += TC(G2 + 2, Y0 + 30, "1 carré = 1 %", 12, "var(--ink)", 700, "start") + TC(G2 + 2, Y0 + 50, "= " + chf(prix) + " ÷ 100", 12, "var(--ink)", 700, "start") + TC(G2 + 2, Y0 + 70, "= " + chf(u) + " CHF", 12, BLEU, 800, "start");
+      svg.innerHTML = g;
+      out.innerHTML = `<div>${p} carrés de ${chf(u)} CHF : <b class="vz-v">${p} % de ${chf(prix)} = ${chf(p * u)} CHF</b></div>`
+        + (p > 100 ? `<div class="small">Plus de 100 % : le prix de départ entier, et encore ${p - 100} % (hausse de ${p - 100} % : ${chf(prix)} + ${chf((p - 100) * u)} = ${chf(p * u)}).</div>`
+          : `<div class="small muted">${p === 100 ? "100 % : le prix entier." : p === 50 ? "50 % : la moitié." : p === 25 ? "25 % : le quart." : p === 10 ? "10 % : une rangée, le dixième." : "Essaie 10 %, 25 %, 50 %, puis plus de 100 %."}</div>`);
+      if (+rp.value !== p) rp.value = p;
+    };
+    const set = (p) => { st.p = cl(Math.round(+p), 0, 150); draw(); };
+    const mode = (m) => { st.prix = +m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rp.addEventListener("input", () => set(rp.value));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent });
 })();
