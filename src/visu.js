@@ -55,8 +55,10 @@ const VISU = (() => {
       riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
       matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
       pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
+      corde: "Relatifs : le tir à la corde",
+      venn: "PGDC et PPMC : les pommes dans deux cercles",
     },
-    COURT: { pommier: "Pommier", prison: "Prison", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
+    COURT: { pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
 })();
 
@@ -69,6 +71,10 @@ Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
 // la cueillette, « 🔒 Les pommes entrent en prison » ouvre la prison avec le nombre cueilli (√360 = 6√10). Ailleurs (9e premiers,
 // 10e rac) : une seule visualisation, pas de bouton (le bouton n'existe que si la prison est proposée à côté du pommier).
 Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
+// 05.12 (demandes de l'enseignant, n° 21 et 22) : PGDC et PPMC en diagramme de Venn (arith : pommier puis deux cercles) ;
+// addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
+VISU.lesson.arith = ["pommier", "venn"];
+Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -2195,4 +2201,156 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { pommier, prison });
+})();
+
+// 05.12 (session principale, demandes de l'enseignant du 05.12, tools/visualisations.md n° 21 et 22) : le tir à la corde des
+// relatifs (forces vertes contre forces rouges) et le diagramme de Venn du PGDC et du PPMC (les pommes du pommier rangées
+// dans deux cercles). Comme le pommier : pas de ▶ ni de curseur, l'élève agit au toucher ; couleurs en style direct.
+(() => {
+  const { T, calme } = VISU._h;
+  const fade = (dur, de, a) => (calme() ? "" : `<animate attributeName="opacity" from="${de}" to="${a}" dur="${dur}s" fill="freeze"/>`);
+  const VERT = "#2e9a4a", ROUGE = "#d6322e";
+  const sg = (v) => (v < 0 ? "−" + -v : String(v));
+  const par = (v) => (v < 0 ? "(" + sg(v) + ")" : String(v));
+  // texte coloré (T() n'accepte qu'une classe) : chiffres blancs sur les pommes et les têtes, titres des cercles
+  const TC = (x, y, s, sz, col, w = 800) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" style="fill:${col};font-weight:${w};font-family:var(--font-body)">${s}</text>`;
+
+  // ---------- 22. Relatifs : le tir à la corde ----------
+  // Un nombre positif = des forces VERTES qui tirent la corde vers la droite ; un négatif = des forces ROUGES qui tirent vers
+  // la gauche. Additionner : une équipe arrive. Soustraire : l'équipe qui arrive CHANGE DE CAMP (soustraire, c'est ajouter
+  // l'opposé). « Tirer ! » : chaque verte annule une rouge (paires grises), le noeud part du côté des forces qui restent :
+  // c'est le résultat. Jamais les calculs des défis de reladd ((−6) + 9, (−4) + (−7), 4 − (−6)) ni de rel (−5 + 7, 3 − 8,
+  // (−2) − (−6), (−5) − (−8), −7 + 4).
+  const CORDE = [[6, "+", -4], [-2, "+", -3], [2, "−", -3], [-5, "−", 3]];
+  const INTERDITS = ["-6+9", "-4+-7", "4−-6", "-5+7", "3−8", "-2−-6", "-5−-8", "-7+4", "-3−-5"];
+  const corde = (box) => {
+    const st = { a: 6, op: "+", b: -4, change: false, tire: false, i: 0 };
+    box.innerHTML = `<p class="vz-sens">Un nombre positif, ce sont des forces vertes qui tirent vers la droite ; un négatif, des forces rouges qui tirent vers la gauche.</p>
+      <div class="seg vz-mode" role="group" aria-label="calcul">${CORDE.map(([a, o, b], i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${par(a)} ${o} ${par(b)}</button>`).join("")}<button type="button" data-i="h" aria-pressed="false" aria-label="un calcul au hasard">🎲</button></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 124" role="img" aria-label="tir à la corde : forces vertes à droite, forces rouges à gauche"></svg>
+      <div class="seg vz-act" style="justify-content:center"></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act");
+    // l'équipe qui arrive (b) : après « changer de camp », elle compte pour −b
+    const bEff = () => (st.op === "−" && st.change ? -st.b : st.b);
+    const pret = () => st.op === "+" || st.change; // prêt à tirer
+    const res = () => st.a + (st.op === "+" ? st.b : -st.b);
+    const forces = () => { // liste des forces : { s: +1 vert / −1 rouge, nouv: vient de b }
+      const f = [], add = (v, nouv) => { for (let k = 0; k < Math.abs(v); k++) f.push({ s: Math.sign(v), nouv }); };
+      add(st.a, false); add(bEff(), true); return f; };
+    const ctl = { st, kind: "corde", res, forces, pret };
+    const draw = () => {
+      const f = forces(), V = f.filter((z) => z.s > 0), R = f.filter((z) => z.s < 0), np = Math.min(V.length, R.length), r = res();
+      const dx = Math.max(V.length, R.length) > 5 ? 15 : 18, cx = 160 + (st.tire ? Math.sign(r) * Math.min(3, Math.abs(r)) * 8 : 0), Y = 58;
+      let g = "";
+      // sol et repère : la marque du milieu (0)
+      g += `<line x1="8" y1="100" x2="312" y2="100" style="stroke:var(--ink-soft);stroke-width:1.5;opacity:.5"/><line x1="160" y1="92" x2="160" y2="108" style="stroke:var(--ink);stroke-width:2"/>` + T(160, 120, "0", "middle", 11, "f-txt");
+      // la corde et le noeud (ruban)
+      g += `<line x1="10" y1="${Y}" x2="310" y2="${Y}" style="stroke:#a07a45;stroke-width:4;stroke-linecap:round"/>`;
+      g += `<g class="vz-noeud" data-x="${cx}">${st.tire && !calme() ? `<animateTransform attributeName="transform" type="translate" from="${160 - cx} 0" to="0 0" dur="0.8s" fill="freeze"/>` : ""}<rect x="${cx - 5}" y="${Y - 14}" width="10" height="28" rx="3" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:1.5"/></g>`;
+      // une force : un personnage penché, tête + corps, signe dans la tête
+      const perso = (x, s, nouv, annule, k) => { const col = s > 0 ? VERT : ROUGE, pen = s > 0 ? -8 : 8, op = annule && st.tire ? 0.22 : 1;
+        return `<g class="vz-force ${s > 0 ? "vz-vert" : "vz-rouge"}${annule && st.tire ? " vz-annule" : ""}" style="opacity:${op}">${annule && st.tire ? fade(0.6, 1, 0.22) : nouv && k === 0 && !st.tire ? fade(0.4, 0, 1) : ""}`
+          + `<line x1="${x}" y1="${Y}" x2="${x + pen}" y2="${Y + 38}" style="stroke:${col};stroke-width:3.5;stroke-linecap:round"/>`
+          + `<circle cx="${x - pen * 0.7}" cy="${Y - 17}" r="8.5" style="fill:${col};stroke:${nouv ? "var(--gold-deep)" : col};stroke-width:${nouv ? 2.5 : 1}"/>`
+          + TC(x - pen * 0.7, Y - 13, s > 0 ? "+" : "−", 12, "#fff") + "</g>"; };
+      // verts à droite du noeud, rouges à gauche ; les np premiers de chaque côté sont appariés (annulés au tir)
+      V.forEach((z, i) => { g += perso(cx + 16 + i * dx, 1, z.nouv, i < np, i); });
+      R.forEach((z, i) => { g += perso(cx - 16 - i * dx, -1, z.nouv, i < np, i); });
+      if (st.tire && np) for (let i = 0; i < np; i++) g += `<line x1="${cx - 16 - i * dx}" y1="${Y - 32 - i * 3}" x2="${cx + 16 + i * dx}" y2="${Y - 32 - i * 3}" class="vz-paire" style="stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:2 2;opacity:.6"/>`;
+      svg.innerHTML = g;
+      // boutons
+      act.innerHTML = st.tire ? `<button type="button" class="vz-rejoue">🔁 Rejouer</button>`
+        : !pret() ? `<button type="button" class="vz-camp">↔ Changer de camp</button>` : `<button type="button" class="vz-tire">💪 Tirer !</button>`;
+      if (act.querySelector(".vz-camp")) act.querySelector(".vz-camp").onclick = () => camp();
+      if (act.querySelector(".vz-tire")) act.querySelector(".vz-tire").onclick = () => tire();
+      if (act.querySelector(".vz-rejoue")) act.querySelector(".vz-rejoue").onclick = () => { st.change = false; st.tire = false; draw(); };
+      // texte
+      const calc = `${par(st.a)} ${st.op} ${par(st.b)}`, nb = Math.abs(st.b), coul = (v) => (v > 0 ? "verte" : "rouge") + (Math.abs(v) > 1 ? "s" : "");
+      const eq = st.op === "−" && st.change ? `${calc} = ${par(st.a)} + ${par(-st.b)}` : calc;
+      let t = `<div>${eq}${st.tire ? ` = <b class="vz-v">${sg(r)}</b>` : ""}</div>`;
+      if (!st.tire && st.op === "+") t += `<div class="small muted">${Math.abs(st.a)} force${Math.abs(st.a) > 1 ? "s" : ""} ${coul(st.a)} au départ ; arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or). Qui gagne ? Tire !</div>`;
+      else if (!st.tire && !st.change) t += `<div class="small muted">Arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or)… mais c'est une <b>soustraction</b> : soustraire, c'est faire changer de camp.</div>`;
+      else if (!st.tire) t += `<div class="small">Elles ont changé de camp : ${nb} ${coul(-st.b)}. Soustraire ${par(st.b)}, c'est ajouter ${par(-st.b)}. Maintenant, tire !</div>`;
+      else t += `<div class="small vz-fin">${np ? `Chaque verte annule une rouge (${np} paire${np > 1 ? "s" : ""} grise${np > 1 ? "s" : ""}). ` : "Personne en face : les forces s'ajoutent. "}${r === 0 ? "Personne ne reste : le noeud ne bouge pas, résultat 0." : `Il reste ${Math.abs(r)} force${Math.abs(r) > 1 ? "s" : ""} ${coul(r)} : le noeud part ${r > 0 ? "à droite" : "à gauche"}, résultat <b>${sg(r)}</b>.`}</div>`;
+      out.innerHTML = t;
+    };
+    const camp = () => { if (st.op !== "−" || st.change || st.tire) return false; st.change = true; draw(); return true; };
+    const tire = () => { if (!pret() || st.tire) return false; st.tire = true; draw(); return true; };
+    const charge = (a, op, b) => { Object.assign(st, { a, op, b, change: false, tire: false }); draw(); };
+    const hasard = () => { let a, o, b, k = 0; do { a = (1 + Math.floor(Math.random() * 7)) * (Math.random() < 0.5 ? -1 : 1); b = (1 + Math.floor(Math.random() * 7)) * (Math.random() < 0.5 ? -1 : 1); o = Math.random() < 0.5 ? "+" : "−"; }
+      while (k++ < 50 && (INTERDITS.includes(a + o + b) || Math.abs(a) + Math.abs(b) > 9 || (Math.sign(a) === Math.sign(o === "+" ? b : -b) && Math.abs(a) + Math.abs(b) > 7))); charge(a, o, b); };
+    box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt)));
+      if (bt.dataset.i === "h") hasard(); else charge(...CORDE[+bt.dataset.i]); }));
+    Object.assign(ctl, { camp, tire, charge, hasard, CORDE, INTERDITS, set: () => {} });
+    draw(); box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 21. PGDC et PPMC : le diagramme de Venn ----------
+  // Les pommes (facteurs premiers) de deux nombres sont rangées dans deux cercles. L'élève touche une pomme de chaque cercle
+  // portant le MÊME nombre : elles se rejoignent en une seule pomme, au milieu (facteur commun). Quand il n'y a plus de
+  // paire : PGDC = produit des pommes du milieu ; PPMC = produit de TOUTES les pommes du dessin (chaque pomme une fois).
+  // Jamais les nombres des défis d'arith (6 et 8, rectangle 12 × 18) ni l'exemple PGDC(24 ; 36).
+  const VENN = [[36, 60], [40, 28], [45, 75]];
+  const fct = (n) => { const f = []; for (let p = 2; n > 1; p++) while (n % p === 0) { f.push(p); n /= p; } return f; };
+  const prod = (l) => l.reduce((x, y) => x * y, 1);
+  const venn = (box) => {
+    const st = { A: 36, B: 60, ga: [], gb: [], mil: [], sel: null, msg: "", uid: 0, neuf: null };
+    box.innerHTML = `<p class="vz-sens">Les pommes de chaque nombre (ses facteurs premiers) dans son cercle. Une pomme commune aux deux va au milieu.</p>
+      <div class="seg vz-mode" role="group" aria-label="nombres">${VENN.map(([a, b], i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${a} et ${b}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 202" role="img" aria-label="diagramme de Venn : deux cercles qui se chevauchent, facteurs premiers"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const charge = (A, B) => { Object.assign(st, { A, B, mil: [], sel: null, msg: "", neuf: null });
+      st.ga = fct(A).map((v) => ({ v, id: ++st.uid })); st.gb = fct(B).map((v) => ({ v, id: ++st.uid })); };
+    const paire = () => st.ga.some((q) => st.gb.some((r) => r.v === q.v));
+    const vs = (l) => l.map((q) => q.v), pgdc = () => prod(vs(st.mil)), ppmc = () => prod(vs(st.ga)) * prod(vs(st.mil)) * prod(vs(st.gb));
+    const ctl = { st, kind: "venn", paire, pgdc, ppmc, fct };
+    // 6 places par zone : 2 colonnes × 3 lignes
+    const place = (zone, i) => { const xs = { a: [52, 92], m: [146, 174], b: [228, 268] }[zone]; return [xs[i % 2], 72 + Math.floor(i / 2) * 40]; };
+    const draw = () => {
+      let g = `<circle cx="110" cy="112" r="84" style="fill:${VERT};fill-opacity:.08;stroke:${VERT};stroke-width:2"/><circle cx="210" cy="112" r="84" style="fill:#1a55c4;fill-opacity:.08;stroke:#1a55c4;stroke-width:2"/>`;
+      g += TC(62, 18, "pommes de " + st.A, 13, VERT, 700) + TC(258, 18, "pommes de " + st.B, 13, "#1a55c4", 700);
+      const pomme = (x, y, q, zone) => { const on = st.sel && st.sel.id === q.id, nv = st.neuf === q.id && !calme();
+        return `<g class="vz-pomme" data-z="${zone}" data-id="${q.id}" data-v="${q.v}" role="button" tabindex="0" aria-label="pomme ${q.v}${on ? ", choisie" : ""}" style="cursor:pointer">${nv ? fade(0.5, 0, 1) : ""}`
+          + `<rect x="${x - 15}" y="${y - 22}" width="30" height="40" style="fill:transparent"/>`
+          + `<line x1="${x}" y1="${y - 14}" x2="${x + 2}" y2="${y - 20}" style="stroke:#5a3a16;stroke-width:2"/><ellipse cx="${x + 7}" cy="${y - 18}" rx="5" ry="2.6" transform="rotate(-25 ${x + 7} ${y - 18})" style="fill:#3f9a4a"/>`
+          + `<circle cx="${x}" cy="${y}" r="13" style="fill:#d6322e;stroke:${on ? "var(--gold-deep)" : "#9b1f1c"};stroke-width:${on ? 3.5 : 1.2}"/>` + TC(x, y + 5, String(q.v), 13, "#fff") + "</g>"; };
+      st.ga.forEach((q, i) => { const [x, y] = place("a", i); g += pomme(x, y, q, "a"); });
+      st.mil.forEach((q, i) => { const [x, y] = place("m", i); g += pomme(x, y, q, "m"); });
+      st.gb.forEach((q, i) => { const [x, y] = place("b", i); g += pomme(x, y, q, "b"); });
+      svg.innerHTML = g;
+      svg.querySelectorAll(".vz-pomme").forEach((e) => { const f = () => touche(+e.dataset.id); e.onclick = f; e.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); f(); } }; });
+      const fa = fct(st.A), fb = fct(st.B);
+      let t = `<div class="small">${st.A} = ${fa.join(" · ")} &nbsp; · &nbsp; ${st.B} = ${fb.join(" · ")}</div>`;
+      if (st.msg) t += `<div class="small vz-msg">${st.msg}</div>`;
+      if (paire()) t += `<div class="small muted">Touche une pomme de ${st.A} puis la même pomme chez ${st.B} : elles se rejoignent au milieu.</div>`;
+      else {
+        const tout = [...st.ga.map((q) => q.v), ...st.mil.map((q) => q.v), ...st.gb.map((q) => q.v)];
+        t += `<div>PGDC(${st.A} ; ${st.B}) = ${st.mil.length ? st.mil.map((q) => q.v).join(" · ") + " = " : ""}<b class="vz-v vz-pgdc">${pgdc()}</b> <span class="small muted">(le milieu)</span></div>`;
+        t += `<div>PPMC(${st.A} ; ${st.B}) = ${tout.join(" · ")} = <b class="vz-v vz-ppmc">${ppmc()}</b> <span class="small muted">(tout le dessin)</span></div>`;
+        t += `<div class="small vz-fin">${st.mil.length ? "Le milieu, ce que les deux nombres ont en commun : le plus grand diviseur commun. Tout le dessin, chaque pomme une seule fois : le plus petit multiple commun." : "Aucune pomme commune : le PGDC vaut 1 et le PPMC est le produit des deux nombres."}</div>`;
+      }
+      out.innerHTML = t;
+    };
+    const touche = (id) => {
+      const za = st.ga.find((q) => q.id === id), zb = st.gb.find((q) => q.id === id); st.neuf = null;
+      if (!za && !zb) { st.msg = "Cette pomme est déjà au milieu : elle appartient aux deux nombres."; st.sel = null; draw(); return false; }
+      const q = za || zb, z = za ? "a" : "b";
+      if (!st.sel || st.sel.id === id) { st.sel = st.sel && st.sel.id === id ? null : { id, z, v: q.v }; st.msg = ""; draw(); return false; }
+      if (st.sel.z === z) { st.sel = { id, z, v: q.v }; st.msg = "Choisis une pomme dans <b>l'autre</b> cercle."; draw(); return false; }
+      if (st.sel.v !== q.v) { st.msg = `Un ${st.sel.v} et un ${q.v} : ce n'est pas la même pomme, elle n'est pas commune.`; st.sel = null; draw(); return false; }
+      const ida = z === "a" ? id : st.sel.id, idb = z === "b" ? id : st.sel.id;
+      st.ga = st.ga.filter((r) => r.id !== ida); st.gb = st.gb.filter((r) => r.id !== idb);
+      const m = { v: q.v, id: ++st.uid }; st.mil.push(m); st.neuf = m.id; st.sel = null;
+      st.msg = `Un ${q.v} dans chaque nombre : une seule pomme ${q.v}, au milieu.`; draw(); return true;
+    };
+    box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); charge(...VENN[+bt.dataset.i]); draw(); }));
+    // pour les tests : toucher la i-ième pomme d'une zone
+    const tap = (zone, i) => { const l = { a: st.ga, b: st.gb, m: st.mil }[zone]; return l[i] ? touche(l[i].id) : false; };
+    Object.assign(ctl, { touche, tap, charge: (A, B) => { charge(A, B); draw(); }, VENN, set: () => {} });
+    charge(st.A, st.B); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { corde, venn });
 })();

@@ -105,3 +105,8 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 2. ~~Collège : parabole, cercle trigonométrique, vecteurs, réciproque, exp vs linéaire, suite géométrique, valeur absolue~~ (toutes faites le 04.12, Collège).
 3. CO 9e–10e : fractions, droite graduée, aire du parallélogramme, somme des angles, proportionnalité.
 4. ~~Collège 3e–4e~~ (toutes faites le 04.12) ; France.
+
+## Demandes de l'enseignant du 05.12 (faites par la session principale)
+
+- ~~**PGDC et PPMC en diagramme de Venn**~~ FAIT 05.12 : `#v-venn`. Les pommes (facteurs premiers) de deux nombres dans deux cercles ; l'élève touche une pomme de chaque cercle portant le même nombre → une seule pomme au milieu. PGDC = produit du milieu, PPMC = produit de tout le dessin. 36 et 60, 40 et 28, 45 et 75 (jamais 6 et 8, 12 × 18, 24 et 36). [arith : choix Pommier / Deux cercles]
+- ~~**Relatifs : tir à la corde**~~ FAIT 05.12 : `#v-corde`. Forces vertes (positifs) tirent à droite, rouges (négatifs) à gauche ; soustraire = l'équipe qui arrive change de camp (« ↔ Changer de camp ») ; « 💪 Tirer ! » : chaque verte annule une rouge, le noeud part du côté qui reste. 4 calculs + 🎲 (jamais les défis de reladd et rel). Source d'idée : activité de collègues (sources internes, non recopiée). [reladd, rel]

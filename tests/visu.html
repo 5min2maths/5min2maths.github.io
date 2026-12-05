@@ -556,6 +556,38 @@ box.innerHTML="";const PZ=VISU.prison(box);
  PZ.charge(54);PZ.tap(1);PZ.tap(0);ok(/Il faut trois prisonniers identiques/.test(box.querySelector(".vz-out").textContent),"prison cube : message trois identiques");
  // dans une leçon : jamais √72 (défi 2 de racprop : √72 = a√2)
  const lc=document.createElement("div");lc.className="lesson-card";box.innerHTML="";box.appendChild(lc);const PL=VISU.prison(lc);ok(PL.st.n!==72&&!PL.L2.includes(72),"prison en leçon : 72 exclu");}
+// 2 bis (05.12). Tir à la corde (n° 22) : verts contre rouges, soustraire = changer de camp ; PGDC/PPMC en Venn (n° 21)
+box.innerHTML="";const CO=VISU.corde(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ ok(CO.st.a===6&&CO.st.b===-4&&box.querySelectorAll("svg .vz-vert").length===6&&box.querySelectorAll("svg .vz-rouge").length===4,"corde : 6 + (−4) = 6 vertes, 4 rouges");
+ ok(box.querySelector(".vz-tire")&&!box.querySelector(".vz-camp"),"corde : addition → Tirer directement");
+ ok(CO.tire()&&box.querySelectorAll("svg .vz-annule").length===8&&box.querySelector(".vz-v").textContent==="2","corde : 4 paires annulées, résultat 2 ("+out()+")");
+ ok(+box.querySelector("svg .vz-noeud").dataset.x>160,"corde : le noeud part à droite");dans360("corde tirée");
+ CO.charge(2,"−",-3);ok(!CO.tire()&&box.querySelector(".vz-camp"),"corde : soustraction → changer de camp avant de tirer");
+ ok(box.querySelectorAll("svg .vz-rouge").length===3,"corde : 3 rouges arrivent");CO.camp();
+ ok(box.querySelectorAll("svg .vz-rouge").length===0&&box.querySelectorAll("svg .vz-vert").length===5&&out().includes("2 − (−3) = 2 + 3"),"corde : elles deviennent vertes, 2 − (−3) = 2 + 3");
+ CO.tire();ok(box.querySelector(".vz-v").textContent==="5"&&/Personne en face/.test(out()),"corde : 2 − (−3) = 5");
+ CO.charge(-5,"−",3);CO.camp();CO.tire();ok(box.querySelector(".vz-v").textContent==="−8"&&+box.querySelector("svg .vz-noeud").dataset.x<160,"corde : (−5) − 3 = −8, à gauche");
+ CO.charge(3,"+",-3);CO.tire();ok(box.querySelector(".vz-v").textContent==="0"&&/ne bouge pas/.test(out()),"corde : 3 + (−3) = 0");
+ for(let i=0;i<40;i++){CO.hasard();const{a,op,b}=CO.st;ok(!CO.INTERDITS.includes(a+op+b),"corde : hasard = calcul d'un défi "+a+op+b);ok(a&&b,"corde : hasard sans 0");
+   if(op==="−")CO.camp();CO.tire();ok(CO.res()===(op==="+"?a+b:a-b)&&box.querySelector(".vz-v").textContent===String(CO.res()).replace("-","−"),"corde : résultat "+a+op+b);
+   const xs=[...box.querySelectorAll("svg .vz-force circle")].map((c)=>+c.getAttribute("cx"));ok(Math.min(...xs)>=8&&Math.max(...xs)<=312,"corde : forces hors du cadre "+a+op+b);}
+ for(const[a,o,b]of CO.CORDE)ok(!CO.INTERDITS.includes(a+o+b),"corde : préréglage = défi");}
+box.innerHTML="";const VN=VISU.venn(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ ok(VN.st.A===36&&VN.st.B===60&&box.querySelectorAll("svg .vz-pomme[data-z=a]").length===4&&box.querySelectorAll("svg .vz-pomme[data-z=b]").length===4,"venn : 36 et 60, 4 pommes chacun");
+ ok(!box.querySelector(".vz-pgdc"),"venn : PGDC caché tant qu'il reste des paires");
+ VN.tap("a",0);ok(!VN.tap("a",1)&&/autre/.test(out()),"venn : deux pommes du même cercle → message");
+ VN.st.sel=null;VN.tap("a",0);ok(!VN.tap("b",3)&&/pas la même pomme/.test(out()),"venn : 2 et 5 → message");
+ VN.tap("a",0);ok(VN.tap("b",0)&&VN.st.mil.map((q)=>q.v).join()==="2","venn : 2 et 2 → au milieu");
+ VN.tap("a",0);VN.tap("b",0);VN.tap("a",0);VN.tap("b",0);ok(!VN.paire()&&VN.st.mil.map((q)=>q.v).join()==="2,2,3","venn : milieu 2, 2, 3");
+ ok(box.querySelector(".vz-pgdc").textContent==="12"&&box.querySelector(".vz-ppmc").textContent==="180","venn : PGDC 12, PPMC 180 ("+out()+")");dans360("venn 36 et 60");
+ for(const[A,B]of VN.VENN){VN.charge(A,B);let g=0;while(VN.paire()&&g++<20){const q=VN.st.ga.find((x)=>VN.st.gb.some((y)=>y.v===x.v));VN.touche(q.id);VN.touche(VN.st.gb.find((y)=>y.v===q.v).id);}
+   const gcd=(x,y)=>y?gcd(y,x%y):x;ok(VN.pgdc()===gcd(A,B)&&VN.ppmc()===A*B/gcd(A,B),"venn "+A+" et "+B+" : PGDC "+VN.pgdc()+", PPMC "+VN.ppmc());
+   ok(![[6,8],[12,18],[24,36]].some(([x,y])=>x===A&&y===B),"venn : nombres d'un défi");
+   const xs=[...box.querySelectorAll("svg .vz-pomme circle")].map((c)=>[+c.getAttribute("cx"),+c.getAttribute("cy")]);
+   for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)ok(Math.hypot(xs[i][0]-xs[j][0],xs[i][1]-xs[j][1])>=26,"venn : pommes superposées "+A+" "+B);}
+ ok(Array.isArray(VISU.lesson.arith)&&VISU.lesson.arith.join()==="pommier,venn"&&VISU.lesson.reladd==="corde"&&VISU.lesson.rel==="corde","venn/corde : leçons arith, reladd, rel");}
 // 3. Dans les leçons actives et par lien, à 360 px
 /* 04.12 (décision de l'enseignant) : « 👁 Visualise » APRÈS « Devine » : cachée et non montée avant la prédiction, puis
    affichée entre « Devine » et les défis. SL(id) : ouvre la leçon, vérifie l'état d'avant, fait la prédiction (1er choix). */
@@ -598,7 +630,7 @@ screenLesson("etudefct",()=>{});ok(!document.getElementById("vz"),"etudefct : pa
 for(const [id,rv,op] of [["cplxtrig",false,{short:true}],["appllin",false,{short:true}],["cplxalg",true,{}],["integrale",true,{}]]){SL(id,rv,op);const vz=document.getElementById("vz");ok(vz.__visu,id+(rv?" relecture":" séance")+" : visualisation absente");
   const st=[...document.querySelectorAll(".lesson-card > .act-step")].filter((e)=>!e.hidden).map((e)=>e.id||"devine");ok(st[0]==="devine"&&st[1]==="s1v"&&st[st.length-1]===(op.short?"s3":"s2"),id+(rv?" relecture":" séance")+" : ordre "+st.join(" → "));
   ok(op.short?document.getElementById("s2").hidden:!document.getElementById("s2").hidden,id+" : défis "+(op.short?"facultatifs":"attendus"));}
-for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig","vecteurs","reciproque","expln","expolin","moities","quarts","distance","limite","limiteinf","galton","cloche","riemann","foisi","matrice","bayes","pommier","prison"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+for(const k of ["debit","revol","idrem","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig","vecteurs","reciproque","expln","expolin","moities","quarts","distance","limite","limiteinf","galton","cloche","riemann","foisi","matrice","bayes","pommier","prison","corde","venn"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
 // 4. Animation : ▶ fait avancer le temps
 history.replaceState(null,"","#v-debit");showCode();history.replaceState(null,"",location.pathname);const vz=document.getElementById("vz"),pl=vz.querySelector(".vz-play");
 ok(pl,"bouton ▶ absent");if(pl)pl.click();
@@ -613,7 +645,9 @@ Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;mar
   if(pv!==null)(pp!==null?c.set(+pv,+pp):c.set(+pv));if(ps)c.seul(true);
   if(pa)c.set(...pa.split(",").map(Number)); /* 04.12, Collège : args=1,2,-3 (parabole : a, b, c) */
   /* 05.12 : pommier et prison (au toucher) : act=d2,d3,c,a (diviser, cueillir, autre chemin) ; act=m3,n54,t0,t1 (mode, nombre, toucher) ; lecon=1 */
-  if(pact)for(const a of pact.split(",")){const x=a.slice(1);if(a[0]==="d")c.divise(+x);else if(a==="c")c.cueille();else if(a==="a")c.autre();else if(a[0]==="m")c.mode(x);else if(a[0]==="n")c.charge(+x);else if(a[0]==="t")c.tap(+x);else if(a[0]==="N")c.mode(+x);}
+  if(pact)for(const a of pact.split(",")){const x=a.slice(1);if(a[0]==="d")c.divise(+x);else if(a==="c")c.cueille();else if(a==="a")c.autre();else if(a[0]==="m")c.mode(x);else if(a[0]==="n")c.charge(+x);else if(a[0]==="t")c.tap(+x);else if(a[0]==="N")c.mode(+x);
+    /* 05.12 : corde (Q2 = préréglage n° 2, K = changer de camp, T = tirer) ; venn (va0 = toucher la pomme 0 du cercle a ; V1 = paire de nombres n° 1) */
+    else if(a[0]==="Q")c.charge(...c.CORDE[+x]);else if(a==="K")c.camp();else if(a==="T")c.tire();else if(a[0]==="v")c.tap(a[1],+a.slice(2));else if(a[0]==="V")c.charge(...c.VENN[+x]);}
 });
 Lot.lance();
 </script>
