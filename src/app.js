@@ -329,12 +329,14 @@ function splitLongMath(el) {
   }
 }
 /* 28.11 (commentaire de l'auteur : « ne pas ouvrir des guillemets en fin de ligne pour poursuivre sur la ligne suivante ») :
-   typographie française, espace insécable fine après « et avant » (et avant ; ! ? déjà gérés ailleurs) : le guillemet reste
+   typographie française, espace insécable fine après « et avant » (et avant : ; ! ?, 05.12) : le guillemet reste
    collé à son mot. Sur les nœuds texte seulement (jamais dans les formules ni le code). */
 function nbspQuotes(el) {
   if (!el || !document.createTreeWalker) return;
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|MJX-CONTAINER)$/i.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
-  for (let n = w.nextNode(); n; n = w.nextNode()) if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
+  // 05.12 (enseignant, sur l'accueil : « prêt·e⏎: bonne chance », « ça casse la lecture ») : de même, « : ; ! ? » ne
+  // commencent jamais une ligne — l'espace qui les précède devient insécable fine.
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (/[«»:;!?]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»").replace(/[ \u00a0]+([:;!?])/g, "\u202f$1"); if (v !== n.nodeValue) n.nodeValue = v; }
 }
 function typeset(el) {
   try { frDom(el); } catch (e) {}
