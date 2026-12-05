@@ -64,6 +64,14 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tests : visu, actives, seance verts ; suite rapide (34 pages) verte SAUF **tests/poids.html : +1 Ko au-dessus du plafond pour 13, fr8, fr9, fr12** (1604 > 1603, 1705 > 1704, 1731 > 1730, 2007 > 2006 ; ces classes étaient pile au plafond, le registre des 8 titres et leçons ajoute < 1 Ko, déjà compacté) : plafonds NON relevés, à trancher à la fusion (/entretien ou session principale). test_nom ok.
 - Poids : premier écran +0 à +1 Ko gzip (11e 1429 Ko inchangé) ; paquet « v » (à la demande) 232 → 278 Ko brut, 67,7 → 80,5 Ko gzip.
 - Captures 360 px (25, planche `5min2maths-presentation/controle/visu_05-12_soir/index.html`). **À montrer à l'enseignant avant publication.**
+- **Partie 2 (même soir, après 21 h autorisé) : CO 9e–10e (★★), dix de plus, un commit chacune (coins + découpe ensemble)** :
+  **#v-coins** (n° 26, angtri) ; **#v-decoupe** (n° 25, aire1) ; **#v-parts** (n° 22, fracadd, fracsimp) ; **#v-propor** (n° 28, prop,
+  proptab) ; **#v-cent** (n° 29, pct : 100 carrés puis hausse et baisse) ; **#v-graduee** (n° 23, deccomp, decarr : droite qui zoome) ;
+  **#v-pliage** (n° 27, symetries : Oy, Ox, centre O) ; **#v-euclide** (n° 31, arith : 3e choix, carrés d'Euclide) ; **#v-echiquier**
+  (n° 32, puiss) ; **#v-tranches** (n° 30, vol : tranches puis Archimède). **n° 33 non faite** : couverte par le Manipule de rac
+  (carré d'aire 49 / 81, √50 entre 7 et 8), et elle donnerait la réponse du Devine de racenc. n° 24 : couvert par #v-corde.
+  Paquet « v » 278 → 322 Ko brut, 80,5 → 92,5 Ko gzip ; premier écran +0 à +1 Ko ; suite rapide verte sauf poids.html : +1 Ko sur 9, 12, 13, 13mp, fr8, fr9, fr12
+  (plafonds non relevés, à trancher). test_nom ok. Captures (26) : planche `5min2maths-presentation/controle/visu_06-12/index.html`. **À montrer avant publication.**
 
 ## /contenu 05.12 après-midi — lecteur critique, chapitre 2 de 11e (Pythagore ; branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch2_05-12.md`)
 - **9 remarques fondées, corrigées ; 1 FAUX SIGNAL (n° 10)** : le « : » de « (24 − 8) : 2 = 8 » est DANS une formule M() : colonBreak ne touche

@@ -68,3 +68,44 @@ La page visu.html entière passait donc pour verte. Piste : un résultat vide n'
 - **Montrer la planche à l'enseignant avant publication.**
 - n° 16 : trancher (curseurs m, p dans #v-pente ou non).
 - Médiane (« élèves rangés par taille ») si stats MP reprend.
+
+# Partie 2 — visualisations CO 9e–10e (★★), même soir (après 21 h, autorisé par l'enseignant)
+
+Même branche agent/app, une visualisation par commit (sauf coins + découpe, ensemble dans 2fbf17e). Captures
+`~/Projets/5min2maths-presentation/controle/visu_06-12/` (26 png, 360 px) et planche `index.html`. **À montrer à l'enseignant.**
+
+## Vérification préalable (ce qui existait)
+- angtri, aire1, fracadd / fracsimp, prop / proptab, pct, deccomp / decarr, symetries, puiss : aucune visualisation.
+- arith : pommier et deux cercles (Venn) ; Euclide en carrés non couvert → 3e choix.
+- vol : seulement Archimède (boule) ; le Manipule de vol empile déjà des couches (2D, rectangles) → tranches 3D à bases non
+  rectangulaires, proposées avant Archimède.
+- **n° 33 (racine = côté du carré) NON FAITE** : le Manipule de rac fait déjà « agrandis le carré jusqu'à l'aire 49 / 81, √50
+  entre 7 et 8 », et racenc a pour Devine « √50 entre 7 et 8 » (la visualisation donnerait sa réponse).
+- n° 24 (relatifs) : couvert par #v-corde (05.12), pas refait.
+
+## Faites (lien …/#v-<id>, leçon, phrase-titre)
+| n° | id | leçons | phrase-titre (p.vz-sens) | commit |
+|---|---|---|---|---|
+| 26 | coins | angtri | les trois coins déchirés recollés font un angle plat | 2fbf17e |
+| 25 | decoupe | aire1 | découper et déplacer ne change pas l'aire | 2fbf17e |
+| 22 | parts | fracadd, fracsimp | redécouper jusqu'à des parts de même taille | 8c08b03 |
+| 28 | propor | prop, proptab | prix ÷ quantité constant, points alignés avec l'origine | eb6a95e |
+| 29 | cent | pct (puis pctsucc) | un pourcentage = un nombre de carrés sur 100 | e44b37a |
+| 23 | graduee | deccomp, decarr | entre deux graduations, on peut toujours zoomer | 74d6abd |
+| 27 | pliage | symetries | on plie la feuille le long de l'axe (centre O : demi-tour) | fa4792b |
+| 31 | euclide | arith (3e choix) | le dernier carré pave tout ; son côté est le PGDC | 02672dc |
+| 32 | echiquier | puiss | chaque case double : l'exposant compte les doublements | 1699c1c |
+| 30 | tranches | vol (puis archimede) | une pile de tranches de la forme de la base | 4a02515 |
+
+Nombres choisis hors Devine et défis (vérifié par test quand c'est mesurable) : graduée 6,5 / 6,47 et 8,637 ; pliage P(2 ; 1) ;
+Euclide 21 × 15, 35 × 14, 32 × 20, 13 × 8 ; échiquier sans 2⁰ ni exposant négatif ; tranches 7,5, 11, 15 cm² (aucun volume
+24, 36, 48, 70) ; cent 240, 60, 15 CHF.
+
+## Tests et poids
+- tests/visu.html : un bloc par visualisation (positions recalculées, refus, aires, PGDC, BigInt, chevauchements, 360 px),
+  leçons (premier choix et second choix), liens #v-… ; résultat écrit vérifié à chaque étape (pas de faux vert).
+- Paquet « v » (s91.js, à la demande) : 278 378 → 322 246 octets brut, 80 462 → 92 507 gzip (+44 Ko brut, +12 Ko gzip pour
+  les 10 visualisations). Premier écran : +0 à +1 Ko gzip (registre : titres, noms courts, tables de leçons ; 11e 1429 Ko inchangé).
+- Suite rapide (34 pages) : verte SAUF **tests/poids.html, +1 Ko au-dessus du plafond pour 9 (1110 > 1109), 12 (1535 > 1534),
+  13 (1604 > 1603), 13mp (1470 > 1469), fr8 (1705 > 1704), fr9 (1731 > 1730), fr12 (2007 > 2006)** ; plafonds NON relevés
+  (consigne), à trancher à la fusion. test_nom : ok.

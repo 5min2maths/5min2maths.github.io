@@ -88,18 +88,18 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 21. ~~**Probabilité conditionnelle = carré unité découpé**~~ FAIT 04.12 (Bayes). [condbayes, bayes]
 
 ## CO 9e–10e (★★)
-22. **Fractions = parts** : barre ou tarte, fractions égales qui se superposent, somme avec dénominateur commun. [fracadd, fracsimp]
-23. **Droite graduée qui zoome** : décimaux entre deux entiers, dixièmes, centièmes. [deccomp, decarr]
-24. **Relatifs** : thermomètre / ascenseur, ajouter un négatif = descendre. [reladd]
-25. **Aire du parallélogramme / du triangle** : découpage et recollement → rectangle ; triangle = moitié. [aire1]
-26. **Somme des angles d'un triangle = 180°** : les trois coins déchirés se recollent en angle plat. [angtri]
-27. **Symétrie = pliage** ; **rotation** avec curseur d'angle. [symetries, isom, rotation] — rotation FAITE le 05.12 soir (#v-calque, leçon rotation) ; symétrie = pliage reste à faire.
-28. **Proportionnalité** : tableau ↔ droite passant par l'origine (et ce qui casse quand ce n'est pas proportionnel). [prop, proptab]
-29. **Pourcentage = barre de 100** ; hausse puis baisse ≠ retour au départ. [pct, pctvar] — hausse puis baisse FAITE le 05.12 soir (#v-pctsucc, leçon pctvar) ; barre de 100 (pct) reste à faire.
-30. **Volume du prisme = empilement de tranches** (aire de base × hauteur). [vol]
-31. **PGDC = le plus grand carré qui pave le rectangle** (algorithme d'Euclide en carrés). [arith]
-32. **Puissances = doublements** (grain de riz sur l'échiquier). [puiss]
-33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc]
+22. ~~**Fractions = parts**~~ FAIT 05.12 soir (#v-parts) : barres à redécouper (× k) jusqu'à des parts de même taille ; égalité qui se superpose, somme bout à bout. [fracadd, fracsimp]
+23. ~~**Droite graduée qui zoome**~~ FAIT 05.12 soir (#v-graduee) : toucher un intervalle pour zoomer (dixièmes → millièmes) ; comparer 6,5 et 6,47, arrondir 8,637. [deccomp, decarr]
+24. **Relatifs** : thermomètre / ascenseur, ajouter un négatif = descendre. [reladd] — couvert depuis le 05.12 par #v-corde (tir à la corde, reladd et rel) : pas refait.
+25. ~~**Aire du parallélogramme / du triangle**~~ FAIT 05.12 soir (#v-decoupe) : couper, glisser le triangle → rectangle 6 × 4 ; triangle + copie tournée = parallélogramme. [aire1]
+26. ~~**Somme des angles d'un triangle = 180°**~~ FAIT 05.12 soir (#v-coins) : sommet à glisser, « Déchirer les coins » → angle plat. [angtri]
+27. ~~**Symétrie = pliage** ; **rotation** avec curseur d'angle~~. [symetries, isom, rotation] — rotation FAITE le 05.12 soir (#v-calque, leçon rotation) ; symétrie = pliage FAITE le 05.12 soir (#v-pliage, leçon symetries : axes Oy, Ox, centre O = demi-tour ; isom n'a pas de leçon active).
+28. ~~**Proportionnalité**~~ FAIT 05.12 soir (#v-propor) : noter des quantités, tableau avec prix ÷ quantité, points ; glaces (par l'origine) contre vélo 5 + 2x. [prop, proptab]
+29. ~~**Pourcentage = barre de 100** ; hausse puis baisse ≠ retour au départ~~. [pct, pctvar] — hausse puis baisse FAITE le 05.12 soir (#v-pctsucc, leçon pctvar) ; barre de 100 FAITE le 05.12 soir (#v-cent, leçon pct : 100 carrés puis hausse et baisse).
+30. ~~**Volume du prisme = empilement de tranches**~~ FAIT 05.12 soir (#v-tranches) : bases triangle, L, trapèze en perspective, tranches de 1 cm à empiler ; leçon vol : tranches puis Archimède. (Le Manipule de vol empilait déjà des couches, en 2D et pour des rectangles.) [vol]
+31. ~~**PGDC = le plus grand carré qui pave le rectangle**~~ FAIT 05.12 soir (#v-euclide) : couper un à un le plus grand carré ; divisions d'Euclide, quadrillage final ; arith : 3e choix après pommier et deux cercles. [arith]
+32. ~~**Puissances = doublements**~~ FAIT 05.12 soir (#v-echiquier) : toucher une case, 2ⁿ grains exacts, masse ; deux cases : × 2^écart ; jamais 2⁰ ni exposant négatif (Devine, défis). [puiss]
+33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc] — NON FAITE (05.12 soir) : déjà couverte par le Manipule de rac (agrandir le carré jusqu'à l'aire 49 / 81, √50 entre 7 et 8) et le Devine de racenc ; une visualisation redirait la même chose (et donnerait la réponse de racenc).
 34. ~~**Arbre de factorisation = pommier**~~ FAIT 05.12 (#v-pommier, leçons arith et premiers) (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
 35. ~~**La racine est une prison**~~ FAIT 05.12 (#v-prison, leçons rac et racprop ; le branchement pommier → prison reste à faire) (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
 
