@@ -334,16 +334,21 @@ function splitLongMath(el) {
 function nbspQuotes(el) {
   if (!el || !document.createTreeWalker) return;
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA|CODE|MJX-CONTAINER)$/i.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
-  // 05.12 (enseignant, sur l'accueil : « prêt·e⏎: bonne chance », « ça casse la lecture ») : de même, « : ; ! ? » ne
-  // commencent jamais une ligne — l'espace qui les précède devient insécable fine.
-  // Le texte n'est pas modifié (les comparaisons de texte restent valables) : le dernier mot et « : » sont mis dans un
-  // <span class="nobr"> (white-space: nowrap).
+  const L = []; for (let n = w.nextNode(); n; n = w.nextNode()) L.push(n);
+  for (const n of L) if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
+  nobrPunct(el, true);
+}
+/* 05.12 (enseignant, sur l'accueil : « prêt·e⏎: bonne chance », « ça casse la lecture ») : « : ; ! ? » ne commencent
+   jamais une ligne. Le texte n'est pas modifié (les comparaisons de texte restent valables) : le dernier mot et la
+   ponctuation sont mis dans un <span class="nobr"> (nowrap), le tout dans un seul <span> (parent en flex : un seul élément).
+   Jamais à l'intérieur d'une formule : avant MathJax, les nœuds qui contiennent du TeX sont laissés (sinon la formule est
+   coupée en morceaux et s'affiche en TeX brut) ; ils sont traités après la mise en forme (typeset → nobrPunct(el, false)). */
+function nobrPunct(el, avantTeX) {
+  if (!el || !document.createTreeWalker) return;
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => { const p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/i.test(p.nodeName) || (p.closest && p.closest("mjx-container, .nobr")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   const L = []; for (let n = w.nextNode(); n; n = w.nextNode()) L.push(n);
   for (const n of L) {
-    if (/[«»]/.test(n.nodeValue)) { const v = n.nodeValue.replace(/«[ \u00a0]+/g, "«\u202f").replace(/[ \u00a0]+»/g, "\u202f»"); if (v !== n.nodeValue) n.nodeValue = v; }
-    const re = /(\S*[ \u00a0]+[:;!?]+)/g; if (!re.test(n.nodeValue) || (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains("nobr")) || (n.parentNode && n.parentNode.parentNode && n.parentNode.parentNode.nodeType === 1 && n.parentNode.querySelector && n.parentNode.querySelector(":scope > .nobr"))) continue;
-    // un seul <span> enveloppe tout le nœud : dans un parent en flex ou grid, le texte reste UN seul élément (sinon « ✓ » et
-    // « Juste ! » passaient sur deux lignes)
+    if (!/\S[ \u00a0]+[:;!?]/.test(n.nodeValue) || (avantTeX && /\\[()[\]]|\$\$/.test(n.nodeValue))) continue;
     const parts = n.nodeValue.split(/(\S*[ \u00a0]+[:;!?]+)/g), f = document.createElement("span");
     parts.forEach((t, i) => { if (!t) return; if (i % 2) { const sp = document.createElement("span"); sp.className = "nobr"; sp.style.whiteSpace = "nowrap"; sp.textContent = t; f.appendChild(sp); } else f.appendChild(document.createTextNode(t)); });
     n.parentNode.replaceChild(f, n);
@@ -353,7 +358,7 @@ function typeset(el) {
   try { frDom(el); } catch (e) {}
   try { nbspQuotes(el); } catch (e) {}
   try { splitLongMath(el); } catch (e) {}
-  const go = () => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([el]).then(() => glueDots(el)).catch(() => {}) : setTimeout(go, 150);
+  const go = () => window.MathJax && MathJax.typesetPromise ? MathJax.typesetPromise([el]).then(() => { glueDots(el); try { nobrPunct(el, false); } catch (e) {} }).catch(() => {}) : setTimeout(go, 150);
   go();
 }
 /* 26.11 soir (présentation, corrigé des monômes : point final seul sur une ligne) : une formule et la ponctuation qui la suit
