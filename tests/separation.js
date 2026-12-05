@@ -249,6 +249,40 @@
     }
   } catch (e) { f11.push("EXC " + e.message); }
   if (f11.length) errs.push("ÉCHEC 1re française : " + [...new Set(f11)].slice(0, 12).join(" ; "));
+  /* 05.12 nuit (suite, /contenu, Tle française « prête pour le test », morceau fr12 de fr_act.js, programme 2019) : chaque notion du
+     catalogue de Tle a ses niveaux propres (q.fr = [12]), au moins 4 formes et 3 techniques par niveau, rien des maths expertes ;
+     binom retirée (FR_HIDE[12], formes reprises dans binomiale) ; limites de polynôme (ou de quotient défini) en un point fini
+     jamais servies en Tle (HORS_FR à borne haute) mais toujours servies en Suisse ; Jour J complet ; formes de Tle jamais servies ailleurs. */
+  const f12 = [];
+  try {
+    if (typeof PRETFR12 === "undefined" || PRETFR12.length < 34) f12.push("PRETFR12 absent ou incomplet");
+    else {
+      const st12 = Engine.newState({ system: "FR", grade: 12, track: "college", minutes: 5 }); Engine.autoInit(st12); const sv = state; state = st12;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      const H12 = /\bmatrices?\b|nombres? complexes?|\\equiv|\bcongru|\bmodulo\b/;
+      for (const id of PRETFR12) { const T = TECH[id]; if (!T || T.length < 3) { f12.push(id + " : TECH de Tle absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st12, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f12.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(12))) f12.push(id + "@" + d + " forme hors du morceau fr12 " + q.ctx);
+            if (H12.test(String(q.q) + " " + String(q.sol || ""))) f12.push(id + "@" + d + " hors programme de Tle " + q.ctx);
+            if (id === "limites" && (q.ctx === "polynome" || q.ctx === "rationnelle-directe")) f12.push("limite en un point fini (= la valeur) servie en Tle"); }
+          if (fm.size < 4 || tk.size < 3) f12.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const cat = Engine.catalog(st12.profile).filter((c) => c.current), ids = cat.map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const id of ids) if (!PRETFR12.includes(id)) f12.push(id + " : notion de Tle hors du morceau fr12");
+      for (const id of (FR_HIDE[12] || [])) if (ids.includes(id)) f12.push(id + " : notion retirée de la Tle (FR_HIDE) encore au catalogue");
+      for (const r of Referentiel.list(st12.profile, 12)) { if (!Referentiel.plan(st12.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f12.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f12.push("Jour J : pas de question " + r.code); }
+      if (Referentiel.list(st12.profile, 12).filter((r) => Referentiel.plan(st12.profile, r).some(([i]) => ids.includes(i))).length < 45) f12.push("Tle : moins de 45 capacités entraînées par le catalogue");
+      /* mécanisme HORS_FR à borne haute : écarté en Tle française, permis en Suisse (forme de la notion partagée) */
+      if (!(HORS_FR.limites || []).some(([r, g, h]) => r === "polynome" && h === 12)) f12.push("règle HORS_FR limites / polynome absente");
+      if (!Engine.horsCO(st12, "limites", { ctx: "polynome", q: "" })) f12.push("HORS_FR : limite de polynôme non écartée en Tle");
+      state = sv;
+      for (const P of [{ system: "CH", grade: 13, track: "college" }, { system: "CH", grade: 14, track: "college" }, { system: "CH", grade: 13, track: "mp" }, { system: "FR", grade: 10, track: "college" }, { system: "FR", grade: 11, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        if (P.system === "CH" && Engine.horsCO(so, "limites", { ctx: "polynome", q: "" })) f12.push("HORS_FR : limite de polynôme écartée en " + JSON.stringify(P));
+        for (const id of PRETFR12) for (const d of [1, 2, 3, 4]) for (let sd = 1; sd <= 2; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(12) && !q.fr.includes(P.grade)) f12.push("forme de Tle servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+    }
+  } catch (e) { f12.push("EXC " + e.message); }
+  if (f12.length) errs.push("ÉCHEC Tle française : " + [...new Set(f12)].slice(0, 12).join(" ; "));
   /* 04.12 après-midi (/contenu, restes du collège français) : défis (niveau 4) du collège revus (HORS_FR de src/fr_couv.js, défis
      propres à une classe : PROBX f.fr) : défis de 6e de decdiv, de 5e de eq1, de 4e de lectgraph et distrib, de 3e de fimg et
      lectgraph ; aucun défi hors programme servi (division par un décimal en 6e, ax + b = cx + d, opposé d'une somme, angles

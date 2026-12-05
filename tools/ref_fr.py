@@ -50,7 +50,7 @@ ORDRE_LY = ["Automatismes", "Nombres et calculs", "Algèbre", "Algèbre et géom
 # boîtes à moustaches (quartiles : lire une boîte), représenter un intervalle, appartenance (ensembles), lire les coordonnées d'un
 # vecteur (vect3e, « lire »), f(x) = k et f(x) < k (fref, lectgraph), compléter un tableau croisé (probcond, « case-manquante »),
 # lire, compléter un programme (algopy) : entraînés par des questions de l'app.
-SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05", "2nde.AU.24", "2nde.AU.26", "2nde.NC.04", "2nde.GE.02", "2nde.AN.04", "2nde.SP.08", "2nde.AP.05", "1re.AL.03", "1re.AL.06", "1re.AN.03", "1re.GE.01", "1re.SP.02", "1re.SP.03", "1re.SP.05", "1re.SP.06"}  # 05.12 nuit : capacités de 1re entraînées par des questions
+SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05", "2nde.AU.24", "2nde.AU.26", "2nde.NC.04", "2nde.GE.02", "2nde.AN.04", "2nde.SP.08", "2nde.AP.05", "1re.AL.03", "1re.AL.06", "1re.AN.03", "1re.GE.01", "1re.SP.02", "1re.SP.03", "1re.SP.05", "1re.SP.06", "Tle.AG.03", "Tle.AG.09", "Tle.AN.07", "Tle.AN.08", "Tle.AN.09", "Tle.SP.04", "Tle.SP.05"}  # 05.12 nuit : capacités de 1re et de Tle entraînées par des questions
 
 
 def known_ids():

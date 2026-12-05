@@ -76,11 +76,15 @@ MAP = {
     "Tle.AN.14": ["lnfr", "etudelnexp", "croissance"], "Tle.AN.15": ["trigfr"], "Tle.AN.16": ["trigfr"],
     "Tle.AN.17": ["primitives"], "Tle.AN.18": ["eqdiff"], "Tle.AN.19": ["eqdiff"], "Tle.AN.20": ["integrale"], "Tle.AN.21": ["integrale", "intparties"],
     "Tle.AN.22": ["intmaj"], "Tle.AN.23": ["aireint"], "Tle.AN.24": ["suiteint"], "Tle.AN.25": ["integrale"],  # 05.12 nuit : Tle sur le programme 2019 (2 items de trigo en moins, codes décalés)
-    "Tle.SP.01": ["probarbre", "binom"], "Tle.SP.02": ["binom", "binomiale"], "Tle.SP.03": ["binom", "binomiale"], "Tle.SP.06": ["sommeva"], "Tle.SP.07": ["sommeva"],
+    "Tle.SP.01": ["probarbre", "binomiale"], "Tle.SP.02": ["binomiale"], "Tle.SP.03": ["binomiale"],  # 05.12 nuit : binom retirée en Tle (formes reprises dans binomiale)
+    "Tle.SP.06": ["sommeva"], "Tle.SP.07": ["sommeva"],
+    # 05.12 nuit (Tle française « prête pour le test ») : capacités de Tle 2019 rattachées aux notions qui les entraînent
+    "Tle.AG.03": ["vect3d", "colin"], "Tle.AG.09": ["pscal3d", "distances"], "Tle.AN.07": ["etudefct", "etudelnexp", "derivcomp"],
+    "Tle.AN.08": ["derivseconde"], "Tle.AN.09": ["etudefct", "derivseconde"], "Tle.SP.04": ["binomiale"], "Tle.SP.05": ["sommeva"],
 }
 # Couverture partielle (la notion ne traite qu'une partie de l'attendu)
 PARTIEL = {"2nde.AN.12", "2nde.AU.20", "6e.NC.42", "6e.NC.26", "2nde.AP.08", "1re.AN.05", "6e.EG.02", "6e.EG.17", "5e.EG.28", "1re.AN.13", "1re.GE.08", "1re.SP.04", "2nde.SP.10",
-           "Tle.AG.06", "Tle.AG.12", "Tle.AN.12"}  # 25.11 (agent trous) : Tle.AN.19 (ex-AN.21) complet (y' = ay + f, eqdiff)
+           "Tle.AG.06", "Tle.AG.12", "Tle.AN.12", "Tle.AN.08", "Tle.AN.09"}  # 25.11 (agent trous) : Tle.AN.19 (ex-AN.21) complet (y' = ay + f, eqdiff)
 # Attendu couvert en partie seulement tant que la notion indiquée manque (notions créées par agent/frfin, 25.11 au soir)
 SANS = {"1re.AN.09": "posrelc"}  # 04.12 : 2nde.NC.10 complet (compdiff, tauxevol)
 # Non saisissables en plus de ceux du JSON : Python (listes) en Tle
