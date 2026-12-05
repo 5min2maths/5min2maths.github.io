@@ -94,7 +94,7 @@ function jjRows(id) {
    Une notion qui ne sert aucune compétence garde ses lignes (jjRows). null hors CO. */
 /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même chose en 6e française, une ligne par ATTENDU de fin de 6e
    (REF_FR, src/ref_fr.js) touché par les notions de l'évaluation ; les autres classes françaises gardent leurs lignes. */
-const JJ_REF_FR = [6, 7, 8, 9, 10]; /* 04.12 après-midi : 2nde (capacités attendues et automatismes 2026) */
+const JJ_REF_FR = [6, 7, 8, 9, 10, 11]; /* 05.12 nuit : 1re (capacités attendues et automatismes 2026) */ /* 04.12 après-midi : 2nde (capacités attendues et automatismes 2026) */
 function jjRefRows(ids) {
   if (typeof Referentiel === "undefined" || !state || !state.profile) return null;
   const sy = Referentiel.of(state.profile);

@@ -3095,3 +3095,136 @@ function frDefis(G) {
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof10() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T10)) { if (typeof TECH !== "undefined" && T10[id] && T10[id].length) getter(TECH, id, T10[id]); if (typeof COMPS !== "undefined" && C10[id]) getter(COMPS, id, C10[id]); }
 })();
+// @paquet fr11 — 05.12 nuit (/contenu, 1re française « prête pour le test ») : formes de 1re par niveau (VARX f.fr = [11], f.only), 1re française seule
+/* 05.12 nuit (/contenu, mission « 1re et Tle françaises », décision de l'enseignant du 05.12 à 22 h 40 ; rapport
+   tools/archive/contenu_lycee_fr_05-12.md ; étalons tools/niveau_fr1re.md). Référentiel : programme de spécialité de mathématiques
+   de 1re 2026 (en vigueur en 2026-2027) : capacités attendues des chapitres (suites, second degré, dérivation, variations,
+   exponentielle, trigonométrie, produit scalaire, géométrie repérée, probabilités conditionnelles, variables aléatoires) ET
+   automatismes de 1re (évolutions, produit nul, signe, développer / factoriser, lectures graphiques, droites, statistiques,
+   probabilités conditionnelles). Même mécanisme que la 2nde (morceau « fr10 ») : une entrée VARX par niveau, réservée à la 1re
+   française (f.fr = [11], f.co = [], f.only ; q.fr = [11]) ; niveau 1 = automatismes de 1re (une ou deux étapes), niveaux 2 et 3
+   = capacités attendues (exercices types d'évaluation de 1re), niveau 4 = défis existants. Au moins 3 techniques et 4 formes par
+   niveau. Hors programme de 1re 2026 écartés : logarithme, primitives et intégrales, limites formelles, loi binomiale, dérivées de
+   sin et cos, exposants fractionnaires, racine cubique, coefficients directeurs perpendiculaires (m·m' = −1). Clé de chargement
+   FR11 = lycée français + fr11 (build.py). Notions retirées du catalogue de 1re (FR_HIDE[11]) : doublons ou contenus de 2nde. */
+(function () {
+  if (typeof VARX === "undefined" || typeof TRX === "undefined" || typeof GEN === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR } = TRX;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const ri = (a, b) => R.int(a, b);
+  const TR = (v, m) => ({ v, m });
+  const N = (v) => { const s = String(+(+v).toFixed(6)), neg = s.startsWith("-"), [i, f] = s.replace("-", "").split("."); return (neg ? "-" : "") + (+i >= 1000 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : i) + (f ? "{,}" + f : ""); };
+  const NP = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
+  const sg = (v) => (v < 0 ? " - " + N(-v) : " + " + N(v));
+  const sh = (a) => a.map((x) => [R.rand(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+  const L11 = {}, T11 = {}, C11 = {};
+  const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "FR" && p.grade === 11); };
+  /* « pente » d'une droite → « coefficient directeur » (vocabulaire du lycée français ; « pente d'une sécante, d'une tangente » reste) */
+  const fx = (t) => (typeof t === "string" ? t.replace(/\b([Ll])is (?:sa|la) pente\b/g, "$1is le coefficient directeur").replace(/\bsa pente\b/g, "son coefficient directeur").replace(/\b([Ll])a pente de la droite\b/g, (m, a) => (a === "L" ? "L" : "l") + "e coefficient directeur de la droite") : t);
+  const C11q = (f) => () => { const q = f(); if (!q) return q; const o = Object.assign({}, q, { fr: [11], q: fx(q.q), sol: fx(q.sol) }); if (q.guide) o.guide = q.guide.map((g) => Object.assign({}, g, { ask: fx(g.ask), sol: fx(g.sol) })); return o; };
+  /* hors programme de 1re (2026), repéré dans l'énoncé ou le corrigé */
+  const HORS11 = /\\ln\b|\bln\s*\(|logarithme|primitive|intégrale|\\int\b|\\sqrt\[3\]|racine cubique|\\binom|loi binomiale|\\cos'|\\sin'|x\^\{\d\/\d\}|x\^\{\\frac|\bJass\b|\bjass\b/;
+  const ST11 = { profile: { system: "FR", grade: 11, track: "college" } };
+  const horsFR11 = (id, q) => { if (typeof horsCO !== "function") return false; const h = Object.assign({}, q); delete h.fr; try { return !!horsCO(ST11, id, h); } catch (e) { return false; } };
+  const okId = (id, q) => !!q && !HORS11.test(String(q.q) + " " + String(q.sol || "")) && !horsFR11(id, q);
+  let CUR = null;
+  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E11 = globalThis.__E11 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
+  const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co && !f.fr), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co && !f.fr));
+  const hit = (ctxs) => (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+  const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), h = hit(ctxs); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && h(q.ctx) && okId(CUR || id, q)) return q; } return null; };
+  const gen = (id, lv, ctx, re, no) => () => { const fs = pool(id, lv); for (let t = 0; t < 120; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && !q.ctx && okId(CUR || id, q) && (!re || re.test(q.q)) && (!no || !no.test(q.q))) return Object.assign({}, q, { ctx }); } return null; };
+  const V = (q, v, sol, ctx, guide, traps) => QN(q, v, sol, { ctx, guide: guide || [], traps: traps || [], canon: String(r6(v)).replace(".", ",") });
+  const VF = (q, v, sol, ctx, guide, traps) => QN(q, v, sol, { ctx, guide: guide || [], traps: traps || [], canon: fS(v) });
+  const VR = (q, v, rd, sol, ctx, guide, traps) => QR(q, v, rd, sol, { ctx, guide: guide || [], traps: traps || [] });
+  const VS = (q, vals, sol, ctx, guide) => QSet(q, vals, sol, { ctx, guide: guide || [], traps: [] });
+  const VP = (q, vals, sol, ctx, guide, traps) => QP(q, vals, sol, { ctx, guide: guide || [], traps: traps || [] });
+  const choose = (q, opts, sol, ctx, guide) => { const k = opts.findIndex((x) => x[1]) + 1;
+    const x = QN(q + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".", { ctx, canon: String(k), guide: guide || [], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2] || "Relis la situation."))).filter(Boolean) });
+    return Object.assign(x, { choix: opts.length, shownOk: true }); };
+  const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T11[id] = tech; C11[id] = comps; };
+
+  /* =================== Automatismes de 1re (évolutions, calcul algébrique, fonctions, statistiques, probabilités) =================== */
+  /* ---------- tauxevol (AU.01–AU.04) ---------- */
+  own("tauxevol", { 1: [old("tauxevol", 1, ["taux-vers-cm", "cm-vers-taux"]), old("tauxevol", 1, ["taux-deux-valeurs", "quotient", "difference"]), old("pctvar", 1, ["hausse", "baisse"]), old("pctvar", 2, ["avant-hausse"]), old("tauxevol", 2, ["successives"]), old("tauxevol", 3, ["reciproque"])],
+    2: [old("tauxevol", 2, ["valeur-initiale"]), old("tauxevol", 2, ["successives"]), old("pctvar", 2, ["taux", "quotidien"]), old("tauxevol", 3, ["reciproque"]), old("pctvar", 3, ["tva-ht", "tva-tva"]), old("pctvar", 2, ["erreur"])],
+    3: [old("tauxevol", 3, ["repetees"]), old("tauxevol", 3, ["taux-inconnu"]), old("tauxevol", 3, ["reciproque"]), old("pctvar", 3, ["avant-baisse"]), old("tauxevol", 2, ["pourcentage-de-pourcentage"])] },
+    [["Appliquer un taux : valeur finale ou initiale", ["taux-vers-cm", "cm-vers-taux", "hausse", "baisse", "avant-hausse", "avant-baisse", "valeur-initiale", "pourcentage-de-pourcentage", "tva-ht", "tva-tva"]], ["Calculer un taux d'évolution", ["taux-deux-valeurs", "quotient", "difference", "taux", "quotidien", "erreur", "taux-inconnu"]], ["Évolutions successives", ["successives", "repetees"]], ["Taux d'évolution réciproque", ["reciproque"]]],
+    ["Coefficient multiplicateur, taux entre deux valeurs, valeur initiale, deux évolutions, taux réciproque", "Valeur initiale, évolutions successives, taux réciproque, TVA, erreur", "Évolutions répétées, taux inconnu, taux réciproque, pourcentage de pourcentage"]);
+  /* ---------- eq2 (AU.05) : équation produit nul ---------- */
+  own("eq2", { 1: [old("eq2", 1, ["x-facteur"]), old("eq2", 1, ["facteur-frac", "a-moins-x"]), old("eq2", 1, ["deux-facteurs"]), old("eq2", 1, ["carre-nul1"]), old("eq2", 1, ["construire1"])],
+    2: [old("eq2", 2, ["facteur-positif"]), old("eq2", 2, ["ramener-x"]), old("eq2", 2, ["carre-nul"]), old("eq2", 2, ["erreur"]), old("eq2", 2, ["trois-facteurs"]), old("eq2", 2, ["construire-eq"]), old("eq2", 2, ["difference-carres"])],
+    3: [old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["construire"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["pas-zero"]), old("eq2", 2, ["difference-carres"])] },
+    [["Produit nul : deux ou trois facteurs", ["x-facteur", "facteur-frac", "a-moins-x", "deux-facteurs", "trois-facteurs", "trois-mix", "facteur-positif"]], ["Se ramener à un produit nul (factoriser d'abord)", ["ramener-x", "difference-carres", "carre-ramener", "carre-nul1", "carre-nul", "simplifier-interdit", "pas-zero"]], ["Construire une équation, repérer une erreur", ["construire1", "construire-eq", "construire", "erreur"]]],
+    ["x(x − 3) = 0, (2x − 1)(x + 4) = 0, carré nul, construire une équation", "Facteur toujours positif, ramener à 0, trois facteurs, a² − b², erreur", "Trois facteurs, ne pas diviser par x, carré à ramener, construire"]);
+  /* ---------- affzero (AU.06) : signe d'une expression du 1er degré, d'un produit factorisé ---------- */
+  own("affzero", { 1: [old("affzero", 1, ["signe+"]), old("affzero", 2, ["signe-"]), old("affzero", 2, ["zerofrac"]), old("tabsignes", 2, ["produit"]), old("tabsignes", 2, ["produit-negatif"]), old("affzero", 3, ["fg"])],
+    2: [old("affzero", 2, ["large"]), old("tabsignes", 2, ["factoriser"]), old("tabsignes", 3, ["quotient"]), old("affzero", 3, ["develop"]), old("tabsignes", 2, ["produit-negatif"])],
+    3: [old("affzero", 3, ["trottinette"]), old("affzero", 3, ["fg"]), old("tabsignes", 3, ["quotient-negatif"]), old("tabsignes", 3, ["ramener"]), old("affzero", 3, ["develop"])] },
+    [["Signe d'une expression du premier degré", ["signe+", "signe-", "zero", "zerofrac", "large", "reservoir", "bougie", "trottinette"]], ["Signe d'un produit factorisé (tableau de signes)", ["produit", "produit-negatif", "factoriser", "develop"]], ["Signe d'un quotient ; comparer deux fonctions", ["quotient", "quotient-negatif", "ramener", "fg"]]],
+    ["Signe de ax + b, racine fractionnaire, signe d'un produit, comparer f et g", "Inégalité large, factoriser puis étudier le signe, quotient, développer", "Problème concret, comparer f et g, quotient, ramener à 0"]);
+  /* ---------- distrib, idrem, factor (AU.07) ---------- */
+  own("distrib", { 1: [old("distrib", 2, ["double"]), old("distrib", 1, ["double1"]), old("distrib", 2, ["double2"]), old("distrib", 3, ["deuxdev"]), old("distrib", 2, ["trinome"])],
+    2: [old("distrib", 2, ["double2"]), old("distrib", 3, ["difference"]), old("distrib", 3, ["deuxdev"]), old("distrib", 2, ["erreur"]), old("distrib", 3, ["degre3"])],
+    3: [old("distrib", 3, ["degre3"]), old("distrib", 3, ["difference"]), old("distrib", 3, ["deuxdev"]), old("distrib", 2, ["double2"]), old("distrib", 2, ["erreur"])] },
+    [["Simple distributivité, erreur de signe", ["trinome", "erreur", "simple", "negatif", "lettre", "deuxsimples"]], ["Double distributivité", ["double", "double1", "double2", "deuxlettres"]], ["Développer et réduire une somme de produits", ["difference", "deuxdev", "troisdev", "dec-deux"]], ["Produit de degré 3", ["degre3"]]],
+    ["(x + 3)(2x − 5), différence de produits, x(3x − 8)", "Double distributivité, différence de produits, erreur, degré 3", "Degré 3, différence de deux produits, trois produits, deux lettres"]);
+  own("idrem", { 1: [old("idrem", 2, ["coef", "deuxlettres"]), old("idrem", 2, ["diff2"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"]), old("idrem", 1, ["diff"])],
+    2: [old("idrem", 2, ["diff2"]), old("idrem", 2, ["coef", "deuxlettres"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"]), old("idrem", 3, ["mental"])],
+    3: [old("idrem", 3, ["racines"]), old("idrem", 3, ["mental"]), old("idrem", 3, ["diffcarres"]), old("idrem", 3, ["completer"])] },
+    [["(a + b)², (a − b)²", ["coef", "deuxlettres", "completer", "plus", "moins"]], ["(a + b)(a − b)", ["diff", "diff2", "diffcarres"]], ["Repérer une erreur", ["erreur"]], ["Calcul mental, radicaux", ["mental", "racines"]]],
+    ["(3x − 2)², (2x + 5)(2x − 5), compléter, erreur", "Identités avec coefficients, compléter un carré, erreur, calcul mental", "(2√2 − 5√3)(2√2 + 5√3), 51², (x + 6)² − (x − 2)², compléter"]);
+  own("factor", { 1: [old("factor", 2, ["lettre2"]), old("factor", 2, ["carre2"]), old("factor", 2, ["diffcarres-inv", "diffcarres2"]), old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome"])],
+    2: [old("factor", 2, ["trinome-pos"]), old("factor", 2, ["methode"]), old("factor", 2, ["erreur-mise"]), old("factor", 2, ["diffcarres2"]), old("factor", 2, ["parenthese"]), old("factor", 3, ["maximal"])],
+    3: [old("factor", 3, ["maximal-carre"]), old("factor", 3, ["maximal"]), old("factor", 3, ["binome-identite"]), old("factor", 3, ["cube"]), old("factor", 3, ["trinome-complete", "trinome-max"]), old("factor", 3, ["erreur"])] },
+    [["Facteur commun", ["nombre", "lettre", "lettre2", "erreur-mise", "parenthese", "maximal1", "maximal", "cube"]], ["Identité a² − b²", ["diffcarres", "diffcarres2", "diffcarres-inv", "erreur-id", "binome-identite"]], ["Carré parfait (a ± b)²", ["carre", "carre2", "maximal-carre"]], ["Trinôme : racines, méthode", ["trinome", "trinome-pos", "methode", "trinome-complete", "trinome-max", "erreur"]]],
+    ["10x³ − 15x², 9x² − 6x + 1, 36 − x², facteur entre parenthèses, x² + 5x + 6", "Trinôme, méthode, erreur, a² − b², facteur entre parenthèses", "Factorisation complète, (x − 5)² − 4, x³ − 4x, trinôme, erreur"]);
+  /* ---------- lectgraph, tabvar (AU.08, AU.09) ---------- */
+  own("lectgraph", { 1: [old("lectgraph", 1, ["lire-antecedent"]), old("lectgraph", 1, ["nb-zeros", "zero"]), old("lectgraph", 2, ["nb-solutions"]), old("lectgraph", 2, ["decroissance", "valeur-max", "valeur-min"]), old("lectgraph", 3, ["signe-graph"])],
+    2: [old("lectgraph", 2, ["nb-solutions"]), old("lectgraph", 2, ["min-intervalle", "max-local"]), old("lectgraph", 3, ["f-egal-g"]), old("lectgraph", 3, ["signe-graph"]), old("lectgraph", 3, ["variations"]), old("lectgraph", 3, ["f-de-f"])],
+    3: [old("lectgraph", 3, ["f-sup-g"]), old("lectgraph", 3, ["f-de-f"]), old("lectgraph", 3, ["f-egal-g"]), old("lectgraph", 3, ["variations"]), old("lectgraph", 3, ["signe-graph"])] },
+    [["Lire images et antécédents", ["ordonnee", "lire-antecedent", "lire-image", "f-de-f"]], ["Résoudre graphiquement f(x) = k, f(x) < k, f(x) = g(x)", ["nb-zeros", "zero", "nb-solutions", "f-sup-g", "f-egal-g"]], ["Signe et variations lus sur la courbe", ["signe-graph", "variations", "decroissance", "valeur-max", "valeur-min", "min-intervalle", "max-local", "symetrie"]]],
+    ["Antécédents, racines, nombre de solutions, extremum, signe lu", "Nombre de solutions, extremum sur un intervalle, f(x) = g(x), signe, variations", "f(x) ≥ g(x), f(f(x)), f(x) = g(x), variations, signe"]);
+  own("tabvar", { 1: [old("tabvar", 1, ["minimum", "maximum"]), old("tabvar", 1, ["comparer"]), old("tabvar", 1, ["decroissante", "croissante"]), old("tabvar", 2, ["nb-solutions"]), old("tabvar", 2, ["zeros"])],
+    2: [old("tabvar", 2, ["nb-solutions"]), old("tabvar", 2, ["extremum-partiel"]), old("tabvar", 2, ["zeros"]), old("tabvar", 3, ["image-intervalle"]), old("tabvar", 1, ["comparer"])],
+    3: [old("tabvar", 3, ["nb-solutions-partiel"]), old("tabvar", 3, ["canonique"]), old("tabvar", 3, ["image-intervalle"]), old("tabvar", 2, ["extremum-partiel"]), old("tabvar", 2, ["nb-solutions"])] },
+    [["Lire un tableau de variations (sens, extremums)", ["minimum", "maximum", "decroissante", "croissante", "extremum-partiel"]], ["Comparer des images, encadrer", ["comparer", "image-intervalle"]], ["Nombre de solutions de f(x) = k, signe", ["nb-solutions", "nb-solutions-partiel", "zeros"]], ["Tableau d'un trinôme (forme canonique)", ["canonique"]]],
+    ["Extremum, comparer deux images, sens de variation, nombre de solutions", "Nombre de solutions, extremum sur un intervalle, encadrer f(x), comparer", "Solutions sur un intervalle, tableau d'un trinôme, encadrer f(x), extremum"]);
+  /* ---------- droites (AU.10–AU.12) : coefficient directeur, équation réduite, équation cartésienne ---------- */
+  own("droites", { 1: [old("affine", 1, ["pente"]), old("affine", 2, ["expression-lue"]), old("affine", 1, ["b-lu"]), old("droites", 1, ["vecteur-directeur"]), old("droites", 1, ["cartesienne-reduite"])],
+    2: [old("affine", 2, ["pente-fraction"]), old("affine", 2, ["graphe"]), old("droites", 2, ["parallele"]), old("affine", 2, ["expression-lue"]), old("droites", 3, ["point-sur-droite"])],
+    3: [old("droites", 3, ["bougie", "taxi"]), old("droites", 3, ["point-sur-droite"]), old("droites", 3, ["systeme"]), old("droites", 2, ["parallele"]), old("affine", 2, ["pente-fraction"])] },
+    [["Coefficient directeur à partir de deux points", ["pente", "pente-fraction"]], ["Lire l'équation réduite d'une droite", ["expression-lue", "b-lu", "graphe"]], ["Équation cartésienne, vecteur directeur", ["vecteur-directeur", "cartesienne-reduite", "parametre", "point-sur-droite"]], ["Droites parallèles, point d'intersection", ["parallele", "systeme", "bougie", "taxi"]]],
+    ["Coefficient directeur par deux points, équation réduite lue, vecteur directeur, équation cartésienne → réduite", "Coefficient directeur fractionnaire, droite tracée, parallèles, équation réduite lue, point sur une droite", "Intersection de deux droites (problème), point sur une droite, parallèles"]);
+  /* ---------- stats, quartiles (AU.13–AU.15) ---------- */
+  own("stats", { 1: [old("stats", 1, ["ponderee"]), old("stats", 2, ["valeur-manquante"]), old("stats", 2, ["mediane-tableau"]), old("stats", 2, ["mediane-pair", "mediane-impair"]), old("stats", 3, ["decalage-moyenne"])],
+    2: [old("stats", 2, ["valeur-manquante"]), old("stats", 2, ["mediane-tableau"]), old("stats", 3, ["ecart-type"]), old("stats", 3, ["transformation"]), old("stats", 3, ["decalage-moyenne"])],
+    3: [old("stats", 3, ["ecart-type"]), old("stats", 3, ["transformation"]), old("stats", 3, ["decalage-sigma"]), old("stats", 3, ["decalage-moyenne"]), old("stats", 2, ["valeur-manquante"])] },
+    [["Moyenne (pondérée), valeur manquante", ["moyenne", "ponderee", "ponderee-20", "valeur-manquante", "note-manquante-20"]], ["Médiane, mode", ["mode", "mode-20", "mediane-tableau", "mediane-pair", "mediane-impair"]], ["Écart type", ["ecart-type"]], ["Effet d'une transformation (décalage, coefficient)", ["transformation", "decalage-sigma", "decalage-moyenne"]]],
+    ["Moyenne pondérée, valeur manquante, médiane d'un tableau, décalage", "Valeur manquante, médiane, écart type, transformation affine", "Écart type, transformation, décalage de la moyenne et de l'écart type"]);
+  own("quartiles", { 1: [old("quartiles", 2, ["quartile-Q1", "quartile-Q3"]), old("quartiles", 2, ["lecture-boite"]), old("quartiles", 2, ["mediane-paire"]), old("quartiles", 1, ["q1"]), old("quartiles", 1, ["etendue"])],
+    2: [old("quartiles", 2, ["quartile-Q3"]), old("quartiles", 2, ["lecture-boite"]), old("quartiles", 2, ["boite"]), old("quartiles", 2, ["salaires"]), old("quartiles", 3, ["mediane-effectifs"])],
+    3: [old("quartiles", 3, ["valeur-extreme"]), old("quartiles", 3, ["eiq", "eiq-15"]), old("quartiles", 3, ["mediane-effectifs"]), old("quartiles", 3, ["mediane-ajout"]), old("quartiles", 2, ["boite"])] },
+    [["Médiane d'une série", ["mediane-triee", "mediane-5", "mediane-sens", "mediane-trajet", "mediane-paire", "mediane-temp", "mediane-ajout", "mediane-effectifs"]], ["Quartiles, écart interquartile, étendue", ["q1", "quartile-Q3", "quartile-Q1", "salaires", "eiq", "eiq-15", "valeur-extreme", "etendue", "max", "temperature"]], ["Lire un diagramme en boîte", ["lecture-boite", "boite"]]],
+    ["Quartiles, diagramme en boîte, médiane d'un nombre pair de valeurs, étendue", "Q3, diagramme en boîte, salaires, médiane d'un tableau d'effectifs", "Valeur extrême, écart interquartile, médiane d'un tableau, ajout d'une valeur"]);
+  /* ---------- probcond (AU.16, AU.17) ---------- */
+  own("probcond", { 1: [old("probcond", 1, ["conditionnelle"]), old("probcond", 1, ["marginale", "case-manquante"]), old("probcond", 2, ["pab-tableau"]), old("probcond", 2, ["arbre-inter"]), old("probcond", 3, ["definition"])],
+    2: [old("probcond", 2, ["arbre-inter"]), old("probcond", 2, ["pab-tableau"]), old("probcond", 2, ["arbre-totale"]), old("probcond", 3, ["pba-tableau"]), old("probcond", 3, ["definition"])],
+    3: [old("probcond", 3, ["pba-tableau"]), old("probcond", 3, ["faux-positifs"]), old("probcond", 3, ["definition"]), old("probcond", 2, ["arbre-totale"])] },
+    [["Tableau croisé : probabilités, probabilités conditionnelles", ["case-manquante", "conditionnelle", "marginale", "pab-tableau", "pba-tableau"]], ["Arbre pondéré : intersection, probabilités totales", ["arbre-inter", "arbre-totale", "faux-positifs"]], ["Distinguer P(A ∩ B), P_A(B), P_B(A)", ["definition"]]],
+    ["Probabilité conditionnelle lue dans un tableau, marginale, P(A ∩ B), arbre", "Arbre : intersection et probabilités totales, P_B(A) dans un tableau, définition", "P_B(A) dans un tableau, faux positifs, définition, probabilités totales"]);
+
+  /* ---------- registres : niveaux de 1re (VARX), TECH et COMPS de 1re (accesseurs) ; notions retirées du catalogue de 1re ---------- */
+  /* doublons d'une notion de 1re gardée (évolutions → tauxevol ; probabilités totales → condbayes ; variable aléatoire → vaesp) ou
+     contenus de 2nde sans capacité propre en 1re (pourcentages, puissances, fractions, images, inéquations du 1er degré, comparer) */
+  globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 11: ["pct", "puiss", "fracops", "pctvar", "fimg", "ineq1", "compdiff", "probtot", "varalea"] });
+  /* automatismes de 1re rangés au chapitre « Automatismes » (et non « 2nde · Fonctions »…) : Engine.themeKey lit FR_THEME_G */
+  globalThis.FR_THEME_G = Object.assign(globalThis.FR_THEME_G || {}, { 11: { tauxevol: "2AU", eq2: "2AU", affzero: "2AU", distrib: "2AU", idrem: "2AU", factor: "2AU", lectgraph: "2AU", tabvar: "2AU", droites: "2AU", stats: "2AU", quartiles: "2AU", probcond: "2AU" } });
+  globalThis.NOFR11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
+  globalThis.TECH11 = T11; globalThis.COMPS11 = C11;
+  globalThis.PRETFR11 = (globalThis.PRETFR11 || []).concat(Object.keys(L11).filter((id) => GEN[id]));
+  if (typeof UPFR !== "undefined" && UPFR[11]) for (const id of Object.keys(L11)) delete UPFR[11][id]; /* niveaux propres à la 1re : plus de niveau minimal relevé */
+  for (const id of Object.keys(L11)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L11[id][lv]) continue; const f = () => NOFR11(id, lv); f.fr = [11]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+  const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
+  for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined" && T11[id] && T11[id].length) getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined" && C11[id]) getter(COMPS, id, C11[id]); }
+})();

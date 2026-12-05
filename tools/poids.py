@@ -57,7 +57,7 @@ def cle(p):
     if not p:
         return None
     if p["system"] == "FR":
-        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FR4" if p["grade"] == 8 else "FR3" if p["grade"] == 9 else "FRc" if p["grade"] <= 9 else "FR10" if p["grade"] == 10 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
+        return "FR6" if p["grade"] == 6 else "FR5" if p["grade"] == 7 else "FR4" if p["grade"] == 8 else "FR3" if p["grade"] == 9 else "FRc" if p["grade"] <= 9 else "FR10" if p["grade"] == 10 else "FR11" if p["grade"] == 11 else "FRl"  # 02.12 : France collège / lycée ; 03.12 soir : 6e seule (FR6)
     return str(p["grade"]) + ("mp" if p.get("track") == "mp" and p["grade"] >= 12 else "")
 
 

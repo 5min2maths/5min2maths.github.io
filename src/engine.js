@@ -882,6 +882,8 @@ const Engine = {
        à un élève du CO, pas à un collégien français ni au Collège de Genève) : jamais les 4 domaines du PER hors du CO.
        France, collège : domaines des programmes (Nombres et calculs…) ; lycée, notion du collège : idem, « Collège · ».
        Collège de Genève et MP : notion venue du CO → son chapitre du CO (« CO 10e · 6. Puissances et racines »). */
+    /* 05.12 nuit (/contenu, 1re française) : FR_THEME_G[classe][notion] = chapitre propre à une classe française (automatismes de 1re rangés en « Automatismes ») */
+    if (ref === "FR" && typeof FR_THEME_G !== "undefined" && FR_THEME_G[profile.grade] && FR_THEME_G[profile.grade][id]) return "FR." + FR_THEME_G[profile.grade][id];
     if (ref === "FR" && (!k || profile.grade <= 9)) return "FRD." + frDomain(id);
     if (k) return ref + "." + k;
     const by = typeof ORDRE_THEME !== "undefined" && (ORDRE_THEME.CO_BY || {})[id];
