@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu",
     },
-    COURT: { batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: ["equilibre", "mediane"], quartiles: "mediane", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4087,5 +4087,47 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte });
+  // ---------- 38. La médiane : les élèves rangés par taille, celui du milieu ----------
+  // Des élèves (barres, taille en cm) arrivent dans le désordre ; « Ranger par taille » les trie ; la médiane est celui du
+  // milieu (impair) ou entre les deux du milieu (pair). « + / − un élève » change l'effectif ; « Un basketteur arrive »
+  // (205 cm) : la moyenne bouge, la médiane presque pas. Jamais la série 2 ; 3 ; 100 (Devine de stats) ni la série des défis
+  // de quartiles (2 ; 4 ; 5 ; 7 ; 9 ; 12 ; 15).
+  const TAILLES = [158, 147, 170, 152, 165, 161, 149, 175, 156];
+  const mediane = (box) => {
+    const st = { n: 7, tri: false, geant: false };
+    box.innerHTML = `<p class="vz-sens">La médiane, c'est l'élève du milieu quand la classe est rangée par taille : autant de plus petits que de plus grands.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="élèves représentés par des barres de leur taille"></svg>
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-tri">Ranger par taille</button><button type="button" class="vz-moins">− un élève</button><button type="button" class="vz-plus">+ un élève</button><button type="button" class="vz-geant">🏀 Un basketteur</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const serie = () => { const s = TAILLES.slice(0, st.n); if (st.geant) s.push(205); return s; };
+    const ctl = { st, kind: "mediane", serie };
+    const draw = () => {
+      const s = serie(), N = s.length, ord = s.map((v, i) => [v, i]), tri = ord.slice().sort((p, q) => p[0] - q[0]);
+      const vue = st.tri ? tri : ord, w = Math.min(32, 258 / N), x0 = 56, Y = (v) => 188 - (v - 120) * 1.85;
+      const m1 = Math.floor((N - 1) / 2), m2 = Math.floor(N / 2), med = (tri[m1][0] + tri[m2][0]) / 2, moy = s.reduce((a, b) => a + b, 0) / N;
+      let g = "";
+      vue.forEach(([v, i], j) => { const mil = st.tri && (j === m1 || j === m2), x = x0 + j * w;
+        g += `<rect x="${(x + 2).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(w - 4).toFixed(1)}" height="${(188 - Y(v)).toFixed(1)}" rx="4" class="vz-eleve" data-v="${v}" data-mil="${mil ? 1 : 0}" style="fill:${mil ? OR : v === 205 ? ROUGE : BLEU};fill-opacity:${mil ? 0.9 : 0.55}"/>`
+          + `<circle cx="${(x + w / 2).toFixed(1)}" cy="${(Y(v) - 7).toFixed(1)}" r="${Math.min(6, w / 4).toFixed(1)}" style="fill:${mil ? OR : v === 205 ? ROUGE : BLEU}"/>` + TC(x + w / 2, 202, v, 9, "var(--ink)", mil ? 800 : 600); });
+      // étiquettes à gauche des barres (colonne 0–52) ; la moyenne au-dessus de sa ligne, la médiane au-dessous
+      if (st.tri) { g += L(x0 - 4, Y(med).toFixed(1), x0 + N * w + 4, Y(med).toFixed(1), "f-accent", 1.6, "5 3") + TC(52, Y(med) + 10, "médiane", 10, "#b07d00", 800, "end");
+        if (st.geant) g += L(x0 - 4, Y(moy).toFixed(1), x0 + N * w + 4, Y(moy).toFixed(1), "f-line", 1.2, "2 3") + TC(52, Math.min(Y(moy), Y(med) - 4) - 3, "moyenne", 10, "var(--ink)", 700, "end"); }
+      svg.innerHTML = g;
+      const f = (v) => nb(v, 1);
+      out.innerHTML = !st.tri ? `<div>${N} élèves dans le désordre. Range-les par taille pour trouver celui du milieu.</div>`
+        : (N % 2 ? `<div>${N} élèves : ${m1} plus petits, ${m1} plus grands ; le ${m1 + 1}e est au milieu : <b class="vz-v">médiane = ${f(med)} cm</b></div>`
+          : `<div>${N} élèves : pas d'élève tout seul au milieu, on prend entre le ${m1 + 1}e et le ${m2 + 1}e : <b class="vz-v">médiane = (${tri[m1][0]} + ${tri[m2][0]}) ÷ 2 = ${f(med)} cm</b></div>`)
+          + (st.geant ? `<div class="small">Avec le basketteur : moyenne ${f(moy)} cm, tirée vers le haut ; la médiane, elle, a juste glissé d'une place.</div>` : "");
+      box.querySelector(".vz-tri").setAttribute("aria-pressed", String(st.tri)); box.querySelector(".vz-geant").setAttribute("aria-pressed", String(st.geant));
+      box.querySelector(".vz-moins").disabled = st.n <= 4; box.querySelector(".vz-plus").disabled = st.n >= TAILLES.length;
+    };
+    const effectif = (n) => { st.n = cl(Math.round(+n), 4, TAILLES.length); draw(); };
+    const range_ = (on = !st.tri) => { st.tri = !!on; draw(); };
+    const geant = (on = !st.geant) => { st.geant = !!on; draw(); };
+    box.querySelector(".vz-tri").onclick = () => range_(); box.querySelector(".vz-moins").onclick = () => effectif(st.n - 1); box.querySelector(".vz-plus").onclick = () => effectif(st.n + 1); box.querySelector(".vz-geant").onclick = () => geant();
+    Object.assign(ctl, { effectif, ranger: range_, geant }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane });
 })();
