@@ -152,7 +152,11 @@
     },
     carres: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\).", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)"] },
+      retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\). Sous une racine, on calcule d'abord ce qui est dessous. Cube : \\(a^3 = a \\cdot a \\cdot a\\), et la racine cubique le défait.", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)", "\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\), pas \\(6 + 8\\)", "\\(\\sqrt[3]{64} = 4\\) car \\(4 \\cdot 4 \\cdot 4 = 64\\)"] },
+      /* 05.12 (/contenu, audit du 04.12 : leçon partielle) : les questions de 11e demandent aussi √(a² + b²), des cubes et des racines cubiques) */
+      plus: [{ d: "Calcule \\(\\sqrt{6^2 + 8^2}\\).", ans: 10, ok: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce n'est pas 6 + 8 = 14 : on calcule d'abord sous la racine.", no: "Calcule d'abord ce qui est sous la racine : 6² + 8², puis prends la racine." },
+        { d: "Calcule \\(\\sqrt[3]{64}\\) : quel nombre, multiplié trois fois par lui-même, donne 64 ?", ans: 4, ok: "4 · 4 · 4 = 64 : la racine cubique de 64 vaut 4.", no: "Essaie 2 · 2 · 2, puis 3 · 3 · 3, puis 4 · 4 · 4…" },
+        { d: "Un dé cubique a un volume de \\(64\\ \\text{cm}^3\\). Quelle est l'aire totale de ses six faces (en cm²) ?", ans: 96, ok: "Arête : 4 cm (4 · 4 · 4 = 64, la question d'avant) ; une face : 16 cm² ; six faces : 96 cm².", no: "Trouve d'abord l'arête (quel nombre au cube donne 64 ?), puis l'aire d'une face, puis multiplie par 6." }],
       predict: { q: "Combien vaut 0,3² ?", choices: ["0,9", "0,09", "0,6"], good: 1, why: "0,3 · 0,3 = 0,09 : deux chiffres après la virgule. Élever au carré, c'est multiplier par lui-même, pas par 2 ni par 3." },
       defis: ["Quel nombre positif a pour carré 144 ?", "Quel nombre positif a pour carré 121 ?", "Quel est le plus grand entier dont le carré est inférieur à 200 ?"],
       play: hunt({ ask: true, label: "Ta réponse",

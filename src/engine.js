@@ -410,6 +410,24 @@ function hintVar(id, q) {
   for (const [re, h] of L) if (re.test(String(q.ctx))) return h;
   return null;
 }
+/* 05.12 (/contenu, audit du 04.12 : « pas à pas d'une seule étape qui répètent la question ») : une étape unique qui ne fait que
+   redemander la réponse (« Numéro de la bonne réponse », « Exprime i », « Combien ? », « Intersection », « Résultat en l »…) n'aide
+   pas : le guide est retiré et l'appli montre la correction pas à pas (splitSol, src/app.js). Étape redite = sans formule
+   (ni =, ÷, ×, fraction, racine, f(…)) et, une fois ôtés les mots de consigne, au plus 3 mots ou que des mots de l'énoncé ; et l'étape demande la réponse finale (guideFinale). */
+const GUIDE_CONSIGNE = /expression de [a-z]\([a-z]\)|num[ée]ro (de la bonne (r[ée]ponse|formule|propri[ée]t[ée])|du couple)|[ée]cris son num[ée]ro|fraction accept[ée]e|valeur exacte|touche|au centi[èe]me|au dixi[èe]me|r[ée]sultat|en (degr[ée]s|cm|mm|dm|km|m|l|kg|g|chf|s|min|h)\b|\?|:/g;
+/* L'étape unique demande-t-elle la réponse finale ? (sinon c'est une étape intermédiaire utile : « Côté (cm) », « Dénominateur commun »…) */
+function guideFinale(a, b) {
+  if (!a || !b) return false;
+  if (a.kind === "value" && b.kind === "value") return Math.abs(a.value - b.value) < 1e-9;
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function guideRedit(ask, qq) {
+  const raw = String(ask || "").replace(/\\\(|\\\)/g, "").toLowerCase().replace(GUIDE_CONSIGNE, " ").replace(/\(\s*[,;.]*\s*\)/g, " ");
+  if (/[=÷×·√^/<>≤≥]|[a-z0-9]\(|\\(frac|sqrt|cdot|div|times|le|ge|neq)/.test(raw)) return false;
+  const words = (t) => (String(t || "").replace(/<[^>]*>/g, " ").replace(/\\[a-zA-Z]+/g, " ").toLowerCase().match(/[a-zà-ÿ]{2,}/g) || []);
+  const w = words(raw), inQ = new Set(words(qq));
+  return w.length <= 3 || w.filter((x) => x.length >= 4).every((x) => inQ.has(x));
+}
 const HORS_CO = {
   /* 9e : relatifs sans multiplication ni division, fractions dans Q+ (addition, soustraction), périodes d'un chiffre
      (tiers, neuvièmes) ; réduction d'expressions et polygones réguliers en 10e. */
@@ -1190,6 +1208,8 @@ const Engine = {
     const p = state && state.profile;
     if (q && p && ((p.system === "CH" && p.track !== "mp" && p.grade <= 10) || (p.system === "FR" && p.grade <= 9))) { racineCO(q); racine10(id, q); } /* racine10 : 28.11, nickel 10e ch. 8 ; 03.12 (revue n° 2) : aussi le collège français (6e–3e) : la simplification a√b est au programme de 2nde */
     if (!q) return q;
+    /* 05.12 : étape unique qui redemande la réponse (guideRedit) : retirée ici, au service (build garde le guide pour les contrôles) */
+    if (q.guide && q.guide.length === 1 && guideFinale(q.guide[0].spec, q.spec) && guideRedit(q.guide[0].ask, q.q)) { q = { ...q }; delete q.guide; }
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
       if (!sp) return;
