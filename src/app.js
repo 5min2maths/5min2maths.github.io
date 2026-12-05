@@ -136,7 +136,7 @@ const app = document.getElementById("app");
 try {
   if (location.hash === "#france") localStorage.setItem("m2m-france", "1");
   else if (location.hash === "#france-off") localStorage.removeItem("m2m-france");
-  if (localStorage.getItem("m2m-france") === "1" && !SYSTEMS.FR) SYSTEMS.FR = SYSTEMS_HIDDEN.FR;
+  if (localStorage.getItem("m2m-france") === "1") SYSTEMS.FR = SYSTEMS_HIDDEN.FR; /* 05.12 soir : France visible pour tous (classes prêtes) ; l'aperçu ajoute 1re et Tle */
 } catch (e) {}
 /* 27.11 (robustesse, migrations) : remise à niveau d'un état enregistré par une version plus ancienne de l'app, en un seul
    endroit (aussi appelée par tests/migration.html) : système masqué, voie MP au CO, champs de base manquants ou abîmés
