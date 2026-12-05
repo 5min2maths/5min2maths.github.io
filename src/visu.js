@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome",
     },
-    COURT: { cent: "100 carrés", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"] });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3640,5 +3640,71 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent });
+  // ---------- 23. Droite graduée qui zoome : entre deux graduations, dix plus petites (dixièmes, centièmes, millièmes) ----------
+  // En haut, l'intervalle « parent » (l'intervalle choisi en doré) ; en bas, le même intervalle agrandi, coupé en 10.
+  // L'élève touche un des 10 intervalles pour zoomer (jusqu'aux millièmes), ◀ pour revenir. Deux missions : comparer 6,5 et
+  // 6,47 (le plus long n'est pas le plus grand) ; arrondir 8,637 (au dixième : 8,6 ; au centième : 8,64, milieu en pointillé).
+  // Jamais 4,5 / 4,12 (Devine de deccomp), 2,7–2,8, 0,09–0,1, 3,07… (défis), 7,96 (Devine de decarr), 3,476, 12,738, 59,97.
+  const graduee = (box) => {
+    const MIS = { cmp: { n: 6, pts: [[6.5, BLEU], [6.47, ROUGE]] }, arr: { n: 8, pts: [[8.637, ROUGE]] } };
+    const X0 = 20, W = 280, YP = 36, YZ = 112;
+    const st = { m: "cmp", n: 6, L: 0 };
+    box.innerHTML = `<p class="vz-sens">Entre deux graduations, on peut toujours zoomer : dix graduations plus petites apparaissent.</p>
+      ${modes("vz-mode", "mission", [["cmp", "Comparer 6,5 et 6,47"], ["arr", "Arrondir 8,637"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 160" role="img" aria-label="droite graduée agrandie"></svg>
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-dez">◀ Dézoomer</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const f = (v, d) => (d <= 0 ? String(Math.round(v)) : v.toFixed(d).replace(".", ","));
+    const ctl = { st, kind: "graduee", MIS };
+    const draw = () => {
+      const { n } = st, lv = st.L, p10 = 10 ** lv, lo = n / p10, w = 1 / p10, pn = Math.floor(n / 10), plo = pn * 10 / p10, k = n % 10;
+      const XZ = (v) => X0 + ((v - lo) / w) * W, XP = (v) => X0 + ((v - plo) / (10 * w)) * W;
+      const pts = MIS[st.m].pts;
+      let g = `<polygon points="${P([[XP(lo), YP], [XP(lo + w), YP], [X0 + W, YZ], [X0, YZ]])}" style="fill:${OR};fill-opacity:0.14"/>`;
+      // ligne parent
+      g += L(X0, YP, X0 + W, YP, "f-line", 1.4);
+      for (let i = 0; i <= 10; i++) g += L(XP(plo + i * w).toFixed(1), YP - 5, XP(plo + i * w).toFixed(1), YP + 5, "f-line", 1);
+      g += `<line x1="${XP(lo).toFixed(1)}" y1="${YP}" x2="${XP(lo + w).toFixed(1)}" y2="${YP}" style="stroke:${OR};stroke-width:5"/>`;
+      g += T(X0, YP - 10, f(plo, lv - 1), "middle", 10) + T(X0 + W, YP - 10, f(plo + 10 * w, lv - 1), "middle", 10);
+      if (k > 1) g += TC(XP(lo), YP - 10, f(lo, lv), 10, OR, 800); if (k < 8) g += TC(XP(lo + w), YP - 10, f(lo + w, lv), 10, OR, 800);
+      for (const [v, c] of pts) if (v >= plo - 1e-9 && v <= plo + 10 * w + 1e-9) g += `<circle cx="${XP(v).toFixed(1)}" cy="${YP}" r="3.5" style="fill:${c}"/>`;
+      // ligne agrandie : 10 intervalles touchables
+      for (let i = 0; i < 10; i++) g += `<rect x="${XZ(lo + i * w / 10).toFixed(1)}" y="${YZ - 22}" width="${(W / 10).toFixed(1)}" height="44" data-i="${i}" class="vz-int" style="fill:transparent;cursor:${lv < 2 ? "pointer" : "default"}"/>`;
+      g += L(X0, YZ, X0 + W, YZ, "f-line", 2);
+      for (let i = 0; i <= 10; i++) { const x = XZ(lo + i * w / 10), bout = i === 0 || i === 10;
+        g += L(x.toFixed(1), YZ - (bout ? 9 : i === 5 ? 7 : 5), x.toFixed(1), YZ + (bout ? 9 : i === 5 ? 7 : 5), "f-line", bout ? 1.8 : 1.1);
+        const s = f(lo + i * w / 10, bout && lv === 0 ? 0 : lv + 1);
+        g += bout ? TC(x, YZ + 22, s, 11, "var(--ink)", 800) : T(x.toFixed(1), YZ + (i % 2 ? 18 : 31), s, "middle", 9, "f-txt muted"); }
+      if (st.m === "arr") { const mid = lo + (Math.floor((8.637 - lo) / (w / 10) + 1e-9) + 0.5) * w / 10;
+        if (mid > lo && mid < lo + w) g += L(XZ(mid).toFixed(1), YZ - 16, XZ(mid).toFixed(1), YZ + 8, "f-accent", 1.2, "3 3") + TC(XZ(mid), YZ - 19, "milieu " + f(mid, lv + 2), 9, ROUGE, 700); }
+      pts.forEach(([v, c], j) => { if (v < lo - 1e-9 || v > lo + w + 1e-9) return; const x = XZ(v);
+        g += `<circle cx="${x.toFixed(1)}" cy="${YZ}" r="5.5" class="vz-mark" data-v="${v}" style="fill:${c};stroke:#fff;stroke-width:1.5"/>` + TC(x, YZ - (st.m === "arr" ? 32 : 14 + 14 * j), f(v, 3).replace(/0+$/, ""), 12, c, 800); });
+      svg.innerHTML = g;
+      svg.querySelectorAll(".vz-int").forEach((r) => (r.onclick = () => zoom(+r.dataset.i)));
+      // texte
+      const unite = ["dixièmes", "centièmes", "millièmes"][lv], a = f(lo, lv), b = f(lo + w, lv);
+      let t = `<div>Entre ${a} et ${b} : 10 ${unite}${lv ? ` (${a} = ${f(lo, lv + 1)} et ${b} = ${f(lo + w, lv + 1)})` : ""}.</div>`;
+      if (st.m === "cmp") {
+        t += lv === 0 ? `<div class="small muted">Touche l'intervalle où se trouve 6,47 pour zoomer.</div><div>6,47 est à gauche de 6,5 : <b class="vz-v">6,47 &lt; 6,5</b>, même s'il a plus de chiffres.</div>`
+          : lo <= 6.47 && 6.47 < lo + w ? `<div>6,5 = 6,50 et 6,47 : 47 centièmes, c'est moins que 50 centièmes : <b class="vz-v">6,47 &lt; 6,50</b>.</div>`
+          : `<div class="small muted">6,47 n'est pas dans cet intervalle : dézoome.</div>`;
+      } else {
+        const v = 8.637, pas = w / 10;
+        if (v >= lo && v < lo + w) { const g0 = lo + Math.floor((v - lo) / pas + 1e-9) * pas, g1 = g0 + pas, r = v - g0 < g1 - v ? g0 : g1;
+          t += `<div>8,637 est entre ${f(g0, lv + 1)} et ${f(g1, lv + 1)}, plus près de ${f(r, lv + 1)} : <b class="vz-v">arrondi au ${["dixième", "centième", "millième"][lv]} : ${f(r, lv + 1)}</b>.</div>`
+            + (lv < 2 ? `<div class="small muted">Zoome sur cet intervalle pour arrondir au ${["centième", "millième"][lv]}.</div>` : `<div class="small muted">Aux millièmes, 8,637 tombe pile sur une graduation.</div>`);
+        } else t += `<div class="small muted">8,637 n'est pas dans cet intervalle : dézoome.</div>`;
+      }
+      out.innerHTML = t;
+      box.querySelector(".vz-dez").disabled = lv === 0;
+    };
+    const zoom = (i) => { if (st.L >= 2) return false; st.n = st.n * 10 + cl(Math.round(+i), 0, 9); st.L++; draw(); return true; };
+    const dezoom = () => { if (!st.L) return false; st.n = Math.floor(st.n / 10); st.L--; draw(); return true; };
+    const mode = (m) => { st.m = m; st.n = MIS[m].n; st.L = 0; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); box.querySelector(".vz-dez").onclick = dezoom;
+    Object.assign(ctl, { zoom, dezoom, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee });
 })();
