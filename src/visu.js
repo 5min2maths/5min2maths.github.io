@@ -64,6 +64,7 @@ const VISU = (() => {
       unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
       // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
+      rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?",
     },
     COURT: { film: "Film à l'envers", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -91,7 +92,7 @@ VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir (idées validées, tools/visualisations.md « Validées le 05.12 ») : angles et parallèles (angles : 11e, Collège, MP)
 // relatifs (rel) : tir à la corde (addition, soustraction) puis film à l'envers (multiplication, idée n° 17)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"] });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3066,5 +3067,61 @@ VISU._h = (() => {
     boutons(); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film });
+  // ---------- 20. Diviser par une fraction : combien de morceaux dans le ruban ? ----------
+  // Un ruban de longueur a (unités graduées en 1/q) ; l'élève coupe des morceaux de p/q un à un (« ✂ Couper », ou toucher le
+  // ruban). a ÷ p/q = nombre de morceaux : on compte les 1/q (a · q), puis on les groupe par p (÷ p) → a · q/p. Dernier
+  // morceau partiel : 2 ÷ 3/4 = 2 et 2/3 de morceau = 8/3. Jamais les défis de fracmul (3/4 ÷ 1/8, 2/3 ÷ 4/9).
+  const rubans = (box) => {
+    const CAS = [[2, 1, 4], [2, 2, 3], [3, 3, 4], [2, 3, 4]], U = 96, X0 = 14, Y = 56, H = 36;
+    const FR = { 4: "quarts", 3: "tiers" };
+    const st = { i: 0, n: 0 };
+    box.innerHTML = `<p class="vz-sens">Diviser par une fraction, c'est compter combien de morceaux de cette taille il y a dans le ruban.</p>
+      <div class="seg vz-mode" role="group" aria-label="division">${CAS.map(([a, p, q], i) => `<button type="button" data-m="${i}" aria-pressed="${!i}">${a} ÷ ${p}/${q}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 150" role="img" aria-label="un ruban découpé en morceaux"></svg>
+      <div class="seg vz-act" style="justify-content:center"></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act");
+    const cas = () => { const [a, p, q] = CAS[st.i], N = (a * q) / p, ent = Math.floor(N + 1e-9); return { a, p, q, N, ent, part: N - ent, max: Math.ceil(N - 1e-9) }; };
+    const pgcd = (x, y) => (y ? pgcd(y, x % y) : x), frac = (n, d) => { const g = pgcd(n, d); return d / g === 1 ? String(n / g) : n / g + "/" + d / g; };
+    const ctl = { st, kind: "rubans", cas, CAS };
+    const draw = () => {
+      const { a, p, q, N, ent, part, max } = cas(), fin = st.n >= max, w = (p / q) * U;
+      let g = "";
+      // ruban entier (fond) et graduations : unités (traits forts, nombres), 1/q (traits fins)
+      g += `<rect x="${X0}" y="${Y}" width="${a * U}" height="${H}" rx="3" style="fill:var(--line);opacity:.35"/>`;
+      // morceaux coupés
+      for (let k = 0; k < st.n; k++) {
+        const x = X0 + k * w, pl = k === ent && part > 1e-9, ww = pl ? part * w : w, c = k % 2 ? BLEU : OR;
+        g += `<rect x="${x.toFixed(1)}" y="${Y}" width="${ww.toFixed(1)}" height="${H}" class="vz-morceau" data-w="${(ww / U).toFixed(6)}" style="fill:${c};fill-opacity:${pl ? 0.3 : 0.75};stroke:${c};stroke-width:1.5${pl ? ";stroke-dasharray:4 3" : ""}"/>`;
+        if (!pl) g += TC(x + w / 2, Y + H / 2 + 5, k + 1, 13, "#fff", 800);
+        else g += TC(x + ww / 2, Y + H / 2 + 5, frac(Math.round(part * p), p), 11, "var(--ink)", 800);
+      }
+      for (let j = 0; j <= a * q; j++) { const x = X0 + (j * U) / q, fort = j % q === 0; g += L(x.toFixed(1), Y - (fort ? 8 : 3), x.toFixed(1), Y + H + (fort ? 8 : 3), "f-line", fort ? 2 : 0.9); if (fort) g += T(x.toFixed(1), Y + H + 22, j / q, "middle", 12); }
+      // le morceau à couper (modèle), au-dessus
+      g += `<rect x="${X0}" y="12" width="${w.toFixed(1)}" height="20" rx="2" style="fill:${OR};fill-opacity:.75;stroke:${OR}"/>` + T(X0 + w + 6, 27, `un morceau = ${p}/${q}`, "start", 12, "f-txt vz-lab");
+      // fin : les 1/q comptés, puis groupés par p
+      if (fin) { g += T(X0, Y + H + 44, p === 1 ? `${a} unités = ${a * q} ${FR[q]} = ${a * q} morceaux` : `${a} unités = ${a * q} ${FR[q]} ; par paquets de ${p} : ${frac(a * q, p)} morceaux`, "start", 11, "f-txt"); }
+      svg.innerHTML = g;
+      act.innerHTML = fin ? `<button type="button" class="vz-rejoue">🔁 Recommencer</button>` : `<button type="button" class="vz-coupe">✂ Couper un morceau de ${p}/${q}</button><button type="button" class="vz-tout">Tout couper</button>`;
+      if (act.querySelector(".vz-coupe")) act.querySelector(".vz-coupe").onclick = () => coupe();
+      if (act.querySelector(".vz-tout")) act.querySelector(".vz-tout").onclick = () => { while (coupe()) { /* jusqu'au bout */ } };
+      if (act.querySelector(".vz-rejoue")) act.querySelector(".vz-rejoue").onclick = () => { st.n = 0; draw(); };
+      let t = `<div>Combien de morceaux de ${p}/${q} dans un ruban de ${a} ? ${fin ? "" : `<b>${st.n}</b> coupé${st.n > 1 ? "s" : ""}…`}</div>`;
+      if (fin) {
+        const inv = frac(q, p);
+        t += part > 1e-9 ? `<div>${ent} morceaux entiers et ${frac(Math.round(part * p), p)} de morceau : <b class="vz-v">${a} ÷ ${p}/${q} = ${frac(a * q, p)}</b></div>` : `<div><b class="vz-v">${a} ÷ ${p}/${q} = ${frac(a * q, p)}</b> morceaux</div>`;
+        t += p === 1 ? `<div class="small vz-fin">Dans chaque unité, il y a ${q} ${FR[q] || "morceaux"} : ${a} ÷ 1/${q} = ${a} · ${q}. Diviser par 1/${q}, c'est multiplier par ${q}.</div>`
+          : `<div class="small vz-fin">On compte les ${FR[q] || "1/" + q} (${a} · ${q} = ${a * q}), puis on les groupe par ${p} (${a * q} ÷ ${p}) : ${a} ÷ ${p}/${q} = ${a} · ${q}/${p}. Diviser par ${p}/${q}, c'est multiplier par son inverse ${inv}.</div>`;
+      } else t += `<div class="small muted">Coupe (ou touche le ruban) : un morceau de plus à chaque fois.</div>`;
+      out.innerHTML = t;
+    };
+    const coupe = () => { if (st.n >= cas().max) return false; st.n++; draw(); return true; };
+    const charge = (i) => { st.i = cl(+i, 0, CAS.length - 1); st.n = 0; presse(box, ".vz-mode", st.i); draw(); };
+    segOn(box, ".vz-mode", (m) => charge(+m));
+    svg.addEventListener("click", (e) => { const [x, y] = ptSvg(svg, e); if (y > Y - 12 && y < Y + H + 12) coupe(); });
+    Object.assign(ctl, { coupe, charge, set: (n) => { st.n = cl(Math.round(+n), 0, cas().max); draw(); } });
+    draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans });
 })();
