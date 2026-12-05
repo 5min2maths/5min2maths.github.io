@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille",
     },
-    COURT: { cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3706,5 +3706,61 @@ VISU._h = (() => {
     Object.assign(ctl, { zoom, dezoom, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee });
+  // ---------- 27. Symétrie = pliage : on plie la feuille le long de l'axe, le drapeau se décalque de l'autre côté ----------
+  // Un drapeau (asymétrique, pour voir qu'il est retourné) au pied P, déplaçable sur le quadrillage (poignée dorée).
+  // Curseur « plier » 0 → 180° : la moitié de feuille tourne autour de l'axe (Oy ou Ox), le décalque rouge arrive sur l'image ;
+  // symétrie de centre O : demi-tour autour de O. À 180° : P et P′, le segment PP′ et son milieu sur l'axe (ou en O).
+  // Jamais A(4 ; 1) (Devine), B(−2 ; 3), C(3 ; 2), D(−1 ; −2) (défis) comme départ : P(2 ; 1).
+  const pliage = (box) => {
+    const FL = [[0, 0], [0, 3], [2, 2.4], [0, 1.8]], X = (v) => 150 + v * 24, Y = (v) => 136 - v * 24;
+    const st = { m: "v", a: 2, b: 1, t: 0 };
+    box.innerHTML = `<p class="vz-sens">Symétrie axiale : on plie la feuille le long de l'axe, la figure se décalque de l'autre côté, à la même distance.</p>
+      ${modes("vz-mode", "symétrie", [["v", "Axe Oy"], ["h", "Axe Ox"], ["c", "Centre O"]])}
+      <svg class="fig vz-fig" viewBox="0 0 300 272" role="img" aria-label="un drapeau sur un quadrillage et son image" style="touch-action:none"></svg>
+      ${range("vz-t", "Plier", 0, 180, 5, 0)}<div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-tout">Plier jusqu'au bout</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-t input");
+    const z = (v) => String(Math.round(v * 1e9) / 1e9 + 0).replace("-", "−"), co = (x, y) => `(${z(x)} ; ${z(y)})`;
+    // image au temps t (degrés) du point (x ; y)
+    const im = (x, y, t) => { const r = (t * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+      return st.m === "v" ? [x * c, y] : st.m === "h" ? [x, y * c] : [x * c - y * s, x * s + y * c]; };
+    const ctl = { st, kind: "pliage" };
+    const drap = (pts, col, op, cls) => `<g class="${cls}" data-pts="${pts.map((p) => p.map((v) => +v.toFixed(6)).join(",")).join(";")}"><line x1="${X(pts[0][0]).toFixed(1)}" y1="${Y(pts[0][1]).toFixed(1)}" x2="${X(pts[1][0]).toFixed(1)}" y2="${Y(pts[1][1]).toFixed(1)}" style="stroke:${col};stroke-width:3;stroke-opacity:${op}"/>`
+      + `<polygon points="${P([pts[1], pts[2], pts[3]].map(([x, y]) => [X(x), Y(y)]))}" style="fill:${col};fill-opacity:${0.55 * op};stroke:${col};stroke-width:1.4;stroke-opacity:${op}"/></g>`;
+    const draw = () => {
+      const { a, b, t, m } = st, fin = t === 180, pts = FL.map(([x, y]) => [a + x, b + y]), cp = pts.map(([x, y]) => im(x, y, t));
+      let g = "";
+      for (let v = -5; v <= 5; v++) g += L(X(v), Y(-5), X(v), Y(5), "f-grid", 0.7) + L(X(-5), Y(v), X(5), Y(v), "f-grid", 0.7);
+      // la moitié de feuille qui se plie (axiale) ; le côté de la figure
+      if (m !== "c" && t > 0 && !fin) { const sg = m === "v" ? Math.sign(a + 1) || 1 : Math.sign(b + 1) || 1, e = 5.3 * sg * Math.cos((t * Math.PI) / 180);
+        g += m === "v" ? `<rect x="${Math.min(X(0), X(e)).toFixed(1)}" y="${Y(5.3)}" width="${Math.abs(X(e) - X(0)).toFixed(1)}" height="${(10.6 * 24).toFixed(1)}" style="fill:${OR};fill-opacity:${t > 90 ? 0.22 : 0.12}"/>`
+          : `<rect x="${X(-5.3)}" y="${Math.min(Y(0), Y(e)).toFixed(1)}" width="${(10.6 * 24).toFixed(1)}" height="${Math.abs(Y(e) - Y(0)).toFixed(1)}" style="fill:${OR};fill-opacity:${t > 90 ? 0.22 : 0.12}"/>`; }
+      g += L(X(-5.5), Y(0), X(5.5), Y(0), m === "h" ? "f-accent" : "f-line", m === "h" ? 2.6 : 1.3) + L(X(0), Y(5.5), X(0), Y(-5.5), m === "v" ? "f-accent" : "f-line", m === "v" ? 2.6 : 1.3);
+      g += T(X(5.5), Y(0) - 5, "x", "end", 11) + T(X(0) + 5, Y(5.5) + 9, "y", "start", 11) + T(X(0) - 4, Y(0) + 13, "O", "end", 11);
+      if (m === "c") { g += `<circle cx="${X(0)}" cy="${Y(0)}" r="4.5" style="fill:${ROUGE}"/>`;
+        if (t > 0) { const r = Math.hypot(a, b), a0 = (Math.atan2(b, a) * 180) / Math.PI; g += `<path d="${secteur(X(0), Y(0), r * 24, a0, a0 + t).replace(/^M[^L]*L/, "M")}" style="fill:none;stroke:${ROUGE};stroke-width:1.2;stroke-dasharray:3 3"/>`; } }
+      g += drap(pts, BLEU, 1, "vz-fig0");
+      if (t > 0) g += drap(cp, ROUGE, m !== "c" && t > 90 && !fin ? 0.6 : 1, "vz-copie");
+      if (fin) { const [xp, yp] = cp[0], mx = (a + xp) / 2, my = (b + yp) / 2;
+        g += L(X(a), Y(b), X(xp).toFixed(1), Y(yp).toFixed(1), "f-accent", 1.3, "5 4") + `<circle cx="${X(mx).toFixed(1)}" cy="${Y(my).toFixed(1)}" r="3.5" class="vz-milieu" style="fill:var(--ink)"/>`
+          + `<circle cx="${X(xp).toFixed(1)}" cy="${Y(yp).toFixed(1)}" r="4" style="fill:${ROUGE}"/>` + TC(X(xp) + (xp < 0 ? -7 : 7), Y(yp) + (yp > b || (yp === b && b < 0) ? -8 : 15), "P′", 13, ROUGE, 800, xp < 0 ? "end" : "start"); }
+      g += `<g data-h="P" class="vz-poig" style="cursor:grab;touch-action:none"><circle cx="${X(a)}" cy="${Y(b)}" r="20" fill="transparent"/><circle cx="${X(a)}" cy="${Y(b)}" r="8" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>` + TC(X(a) + (a < 0 ? -11 : 11), Y(b) + 15, "P", 13, BLEU, 800, a < 0 ? "end" : "start");
+      svg.innerHTML = g;
+      const [xp, yp] = im(a, b, 180), dist = m === "v" ? Math.abs(a) : m === "h" ? Math.abs(b) : null;
+      out.innerHTML = fin ? `<div>P${co(a, b)} → <b class="vz-v">P′${co(xp, yp)}</b></div><div class="small">${m === "v" ? `Même hauteur ; même distance à l'axe (${z(dist)} carreau${dist > 1 ? "x" : ""}), de l'autre côté. Le drapeau est retourné.`
+          : m === "h" ? `Même abscisse ; même distance à l'axe (${z(dist)} carreau${dist > 1 ? "x" : ""}), de l'autre côté. Le drapeau est retourné.`
+          : "Demi-tour autour de O : O est le milieu de PP′. Le drapeau n'est pas retourné, il a la tête en bas."}</div>`
+        : `<div>P${co(a, b)} ; ${t ? "on plie… " + t + "°" : "déplace le drapeau (poignée dorée), puis plie."}</div><div class="small muted">${m === "c" ? "Centre O : on fait un demi-tour (180°) autour de O." : "La feuille tourne autour de l'axe comme une page de livre."}</div>`;
+      if (+rt.value !== t) rt.value = t;
+    };
+    const set = (t) => { st.t = cl(Math.round(+t / 5) * 5, 0, 180); draw(); };
+    const place = (a, b) => { const na = cl(Math.round(+a), -5, 3), nb2 = cl(Math.round(+b), -5, 2); if (na === st.a && nb2 === st.b) return; st.a = na; st.b = nb2; draw(); };
+    const mode = (m) => { st.m = m; st.t = 0; presse(box, ".vz-mode", m); box.querySelector(".vz-sens").textContent = m === "c" ? "Symétrie centrale : un demi-tour autour de O ; O est le milieu entre la figure et son image." : SENS; draw(); };
+    const SENS = box.querySelector(".vz-sens").textContent;
+    segOn(box, ".vz-mode", mode); rt.addEventListener("input", () => set(rt.value)); box.querySelector(".vz-tout").onclick = () => set(180);
+    poignees(svg, (id, x, y) => place((x - 150) / 24, (136 - y) / 24));
+    Object.assign(ctl, { set, place, mode, im }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage });
 })();
