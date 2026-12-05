@@ -8,7 +8,7 @@
     [/\bPGDC|\bPPMC|cathète/, "vocabulaire suisse"], [/notes? de 1 à 6|note \(1 à 6\)|notes? sur 6|échelle de 1 à 6|notes suisses/, "notes 1–6"] /* 25.11 : « dé numéroté de 1 à 6 » n'est pas une note suisse */, [/Sésamath|HarmoS|plan d'études/i, "référentiel suisse"], [/Nombres et opérations|Fonctions et algèbre/, "domaine du PER"] /* 03.12 (enseignant : « Nombres et opérations, etc. est romand ») */];
   const FR_MARK = [[/€/, "€"], [/brevet|\bDNB\b/i, "brevet"], [/lycée|\b2nde\b|\bTle\b|terminale/i, "lycée"], [/Éducation nationale|académie|Bulletin officiel/i, "institution FR"], [/\bBO\b/, "institution FR"],
     [/\bPGCD\b|\bPPCM\b/, "vocabulaire FR"], [/maîtrise (insuffisante|fragile|satisfaisante)|\bLSU\b/i, "LSU"], [/collégien/i, "collégien"], [/épreuve anticipée/i, "épreuve anticipée"]];
-  const PROFILES = [["FR 6e", { system: "FR", grade: 6, track: "college" }], ["FR 3e", { system: "FR", grade: 9, track: "college" }], ["FR 2nde", { system: "FR", grade: 10, track: "college" }], ["FR Tle", { system: "FR", grade: 12, track: "college" }],
+  const PROFILES = [["FR 6e", { system: "FR", grade: 6, track: "college" }], ["FR 3e", { system: "FR", grade: 9, track: "college" }], ["FR 2nde", { system: "FR", grade: 10, track: "college" }], ["FR 1re", { system: "FR", grade: 11, track: "college" }], ["FR Tle", { system: "FR", grade: 12, track: "college" }],
     ["CH 9e", { system: "CH", grade: 9, track: "college" }], ["CH 11e", { system: "CH", grade: 11, track: "college" }], ["CH Col 1re", { system: "CH", grade: 12, track: "college" }], ["CH Col 2e", { system: "CH", grade: 13, track: "college" }], ["CH Col 3e", { system: "CH", grade: 14, track: "college" }], ["CH Col 4e", { system: "CH", grade: 15, track: "college" }], /* 03.12 */ ["CH MP 2e", { system: "CH", grade: 13, track: "mp" }]];
   const found = {}, add = (prof, scr, lab, ctx) => { const k = prof + " | " + scr + " | " + lab; if (!found[k]) found[k] = ctx; };
   const scan = (prof, scr, fr) => {
@@ -219,6 +219,36 @@
     }
   } catch (e) { f10.push("EXC " + e.message); }
   if (f10.length) errs.push("ÉCHEC 2nde française : " + [...new Set(f10)].slice(0, 12).join(" ; "));
+  /* 05.12 nuit (/contenu, 1re française « prête pour le test », morceau fr11 de src/fr_act.js ; référentiel : programme de spécialité 2026,
+     capacités attendues et automatismes) : même contrôle en 1re (q.fr = [11]) ; ni logarithme, ni primitive ni intégrale, ni loi
+     binomiale, ni racine cubique, ni exposant fractionnaire ; notions retirées (FR_HIDE[11]) absentes ; automatismes rangés en
+     « Automatismes » ; Jour J complet ; formes de 1re jamais servies ailleurs. */
+  const f11 = [];
+  try {
+    if (typeof PRETFR11 === "undefined" || PRETFR11.length < 40) f11.push("PRETFR11 absent ou incomplet");
+    else {
+      const st11 = Engine.newState({ system: "FR", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(st11); const sv = state; state = st11;
+      const hitT = (T, c) => T.findIndex((x) => x[1].some((k) => (k.endsWith("*") ? String(c || "").startsWith(k.slice(0, -1)) : k === c)));
+      const H11 = /\\ln\b|logarithme|primitive|intégrale|\\int\b|\\sqrt\[3\]|racine cubique|\\binom|loi binomiale|x\^\{\d\/\d\}|perpendiculaire à \\\(y =|\bJass\b/;
+      for (const id of PRETFR11) { const T = TECH[id]; if (!T || T.length < 3) { f11.push(id + " : TECH de 1re absent"); continue; }
+        for (const d of [1, 2, 3]) { const fm = new Set(), tk = new Set();
+          for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st11, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f11.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
+            if (!(q.fr && q.fr.includes(11))) f11.push(id + "@" + d + " forme hors du morceau fr11 " + q.ctx);
+            if (H11.test(String(q.q) + " " + String(q.sol || ""))) f11.push(id + "@" + d + " hors programme de 1re " + q.ctx); }
+          if (fm.size < 4 || tk.size < 3) f11.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+      const cat = Engine.catalog(st11.profile).filter((c) => c.current), ids = cat.map((c) => c.id), rows = jjRefRows(ids) || [];
+      for (const id of ids) if (!PRETFR11.includes(id)) f11.push(id + " : notion de 1re hors du morceau fr11");
+      for (const id of (FR_HIDE[11] || [])) if (ids.includes(id)) f11.push(id + " : notion retirée de la 1re (FR_HIDE) encore au catalogue");
+      for (const c of cat) if (/^2nde · /.test(Engine.themeLabel(c.theme, st11.profile))) f11.push(c.id + " : chapitre « " + Engine.themeLabel(c.theme, st11.profile) + " » en 1re (automatisme attendu)");
+      for (const r of Referentiel.list(st11.profile, 11)) { if (!Referentiel.plan(st11.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f11.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f11.push("Jour J : pas de question " + r.code); }
+      if (Referentiel.list(st11.profile, 11).filter((r) => Referentiel.plan(st11.profile, r).some(([i]) => ids.includes(i))).length < 55) f11.push("1re : moins de 55 capacités entraînées par le catalogue");
+      state = sv;
+      for (const P of [{ system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 13, track: "college" }, { system: "CH", grade: 13, track: "mp" }, { system: "FR", grade: 10, track: "college" }, { system: "FR", grade: 12, track: "college" }]) {
+        const so = Engine.newState(Object.assign({ minutes: 5 }, P)); Engine.autoInit(so);
+        for (const id of PRETFR11) for (const d of [1, 2, 3, 4]) for (let sd = 1; sd <= 2; sd++) { let q; try { q = Engine.make(so, id, d, sd); } catch (e) { continue; } if (q && q.fr && q.fr.includes(11) && !q.fr.includes(P.grade)) f11.push("forme de 1re servie en " + JSON.stringify(P) + " : " + id + "@" + d); } }
+    }
+  } catch (e) { f11.push("EXC " + e.message); }
+  if (f11.length) errs.push("ÉCHEC 1re française : " + [...new Set(f11)].slice(0, 12).join(" ; "));
   /* 04.12 après-midi (/contenu, restes du collège français) : défis (niveau 4) du collège revus (HORS_FR de src/fr_couv.js, défis
      propres à une classe : PROBX f.fr) : défis de 6e de decdiv, de 5e de eq1, de 4e de lectgraph et distrib, de 3e de fimg et
      lectgraph ; aucun défi hors programme servi (division par un décimal en 6e, ax + b = cx + d, opposé d'une somme, angles
