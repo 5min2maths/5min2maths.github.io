@@ -7,6 +7,23 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ; avant : 05.12.2026 après-midi (agent /app, six manipulations de 11e, Thalès, trigo ; session principale : #v-corde, #v-venn) ; avant : 05.12.2026 (agent /contenu, lecteur critique ch. 1 de 11e) ; avant : 05.12.2026 (agent /app, pommier, racine-prison, revue du 05.12) ; avant : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+## DÉCIDÉ le 05.12 à 22 h 40 : 1re ET Tle FRANÇAISES MAINTENANT (enseignant : « fais 1re et terminale, go »)
+- Avance la décision du 05.12 après-midi (1re et Tle APRÈS l'ouverture suisse de janvier) : on PRÉPARE la 1re puis la Tle françaises
+  dès ce soir (/contenu, branche agent/contenu), au standard « prête pour le test » (même méthode que le collège et la 2nde).
+- La France reste FERMÉE au public (aperçu …/#france seulement) ; rien d'autre ne change (priorité suisse jusqu'au gel du 20.12).
+- Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
+  fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
+
+## /contenu 05.12 nuit — 1re et Tle françaises (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_lycee_fr_05-12.md`)
+- **1re française « prête pour le test »** : morceau `fr11` de fr_act.js (clé FR11, 1re seule), 42 notions au standard (≥ 4 formes,
+  ≥ 3 techniques par niveau), automatismes au chapitre « Automatismes », notion nouvelle `cercle`, Bernoulli n ≤ 4, Jour J par
+  thème (59 capacités sur 60), 9 notions retirées (FR_HIDE[11]). Poids : 1re FR 2006 → 2026 Ko (plafond fr11 = 2028, nouveau) ;
+  autres classes inchangées.
+- **Tle** : référentiel corrigé sur le programme 2019 (en vigueur en 2026-2027 ; avant : 2026 par erreur), codes AN décalés
+  après AN.14 réalignés. Formes propres de Tle, Jour J de Tle et retrait des limites de polynôme : PAS FAITS (prochaine session).
+- À soumettre : FR_HIDE[11], chapitre « Automatismes », m × m′ = −1 exclu, Bernoulli par les chemins, « coefficient directeur ».
+- Constat : france.html « profil CH modifié : modaff-2-4 » déjà rouge sur master (9ca20dc), sans lien.
+
 ## DÉCIDÉ le 05.12 au soir : /entretien POIDS — vrai budget par classe (enseignant : « oui, mets-le au programme »)
 - Constat : depuis le 30.11, chaque fusion relève les plafonds de tests/poids.html à « mesure + 2 » (≈ 30 fois) : le garde-fou suit
   le poids au lieu de le limiter. Premier chargement gzip : nouvel élève ≈ 0,7 Mo, 9e ≈ 1,1, 11e ≈ 1,4, 4e Collège ≈ 1,8, France lycée ≈ 2 Mo.
