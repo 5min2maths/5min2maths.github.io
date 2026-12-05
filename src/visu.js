@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente",
     },
-    COURT: { tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -112,7 +112,7 @@ VISU.lesson.statdesc = "equilibre";
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
-Object.assign(VISU.lesson, { aire1: "decoupe", prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
+Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3903,5 +3903,55 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches });
+  // ---------- 34. Même périmètre, aire différente : la corde de 20 m ----------
+  // Rectangle : l'élève fait glisser la longueur (curseur ou poignée) ; largeur = 10 − longueur, l'aire se lit sur le
+  // graphique (le carré 5 × 5 gagne, 25 m²). « Autres formes » : triangle équilatéral, carré, hexagone, disque de même
+  // périmètre 20 m, plus c'est rond, plus c'est grand. Jamais 7,5 × 4, le carré de 34 cm ni le jardin en L (défis de perim).
+  const enclos = (box) => {
+    const k = 11.5, G = { x0: 172, x1: 312, y0: 128, y1: 14 };
+    const st = { m: "rect", L: 8 };
+    box.innerHTML = `<p class="vz-sens">Même corde, même périmètre, mais pas la même aire : plus l'enclos est « carré », plus il est grand.</p>
+      ${modes("vz-mode", "forme", [["rect", "Rectangles"], ["formes", "Autres formes"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 156" role="img" aria-label="enclos fermé par une corde de 20 m" style="touch-action:none"></svg>
+      ${range("vz-L", "Longueur (m)", 0.5, 9.5, 0.5, st.L)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rL = box.querySelector(".vz-L input"), lab = box.querySelector(".vz-L");
+    const GX = (L) => G.x0 + (L / 10) * (G.x1 - G.x0), GY = (a) => G.y0 - (a / 25) * (G.y0 - G.y1);
+    const FORMES = [["triangle", 3, 100 / (3 * Math.sqrt(3))], ["carré", 4, 25], ["hexagone", 6, (3 * Math.sqrt(3) / 2) * (20 / 6) ** 2], ["disque", 0, 100 / Math.PI]];
+    const ctl = { st, kind: "enclos", FORMES };
+    const draw = () => {
+      let g = "";
+      if (st.m === "rect") {
+        const Lo = st.L, l = 10 - Lo, A = Lo * l, x = 12, y = 140 - l * k;
+        g += `<rect x="${x}" y="${y.toFixed(1)}" width="${(Lo * k).toFixed(1)}" height="${(l * k).toFixed(1)}" class="vz-enclos" data-a="${A}" style="fill:${VERT};fill-opacity:0.25;stroke:#8a5a2b;stroke-width:3"/>`;
+        g += TC(x + (Lo * k) / 2, 152, nb(Lo, 1) + " m", 11, "var(--ink)", 700) + TC(x + Lo * k + 4, y + (l * k) / 2 + 4, nb(l, 1) + " m", 11, "var(--ink)", 700, "start");
+        if (l * k > 18 && Lo * k > 64) g += TC(x + (Lo * k) / 2, y + (l * k) / 2 + 5, nb(A, 2) + " m²", 13, VERT, 800);
+        g += `<g data-h="L" style="cursor:ew-resize;touch-action:none"><circle cx="${(x + Lo * k).toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/><circle cx="${(x + Lo * k).toFixed(1)}" cy="${y.toFixed(1)}" r="7" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+        // graphique aire(longueur)
+        g += L(G.x0, G.y0, G.x1 + 4, G.y0, "f-line", 1.2) + L(G.x0, G.y0, G.x0, G.y1 - 4, "f-line", 1.2) + T((G.x0 + G.x1) / 2, G.y0 + 25, "longueur (m)", "middle", 9, "f-txt muted") + T(G.x0 + 3, G.y1 - 6, "aire (m²)", "start", 9, "f-txt muted");
+        for (const v of [5, 10]) g += T(GX(v), G.y0 + 13, v, "middle", 9); for (const a of [10, 20, 25]) g += T(G.x0 - 3, GY(a) + 3, a, "end", 9) + L(G.x0, GY(a), G.x1, GY(a), "f-grid", 0.6);
+        let d = ""; for (let t = 0; t <= 100; t++) { const v = t / 10; d += (t ? "L" : "M") + GX(v).toFixed(1) + "," + GY(v * (10 - v)).toFixed(1); }
+        g += `<path d="${d}" style="fill:none;stroke:${VERT};stroke-width:2"/><circle cx="${GX(Lo).toFixed(1)}" cy="${GY(A).toFixed(1)}" r="5" class="vz-gpt" style="fill:${OR};stroke:#fff;stroke-width:1.5"/>`;
+        out.innerHTML = `<div>${nb(Lo, 1)} m + ${nb(l, 1)} m + ${nb(Lo, 1)} m + ${nb(l, 1)} m = 20 m ; aire ${nb(Lo, 1)} · ${nb(l, 1)} = <b class="vz-v">${nb(A, 2)} m²</b></div>`
+          + `<div class="small ${Lo === 5 ? "" : "muted"}">${Lo === 5 ? "Le carré 5 × 5 : 25 m², la plus grande aire de tous les rectangles de périmètre 20 m." : "Même périmètre pour tous ; cherche l'aire la plus grande."}</div>`;
+      } else {
+        const xs = [42, 120, 198, 276], cy = 62, s = 6.6;
+        FORMES.forEach(([nom, n, A], i) => { const cx = xs[i];
+          if (n) { const R = (20 / n) / (2 * Math.sin(Math.PI / n)) * s, a0 = n === 4 ? 45 : 90; g += `<polygon points="${P([...Array(n)].map((_, j) => arcPt(cx, cy, R, a0 + (360 * j) / n)))}" class="vz-forme" data-a="${A}" style="fill:${VERT};fill-opacity:0.25;stroke:#8a5a2b;stroke-width:2.5"/>`; }
+          else g += `<circle cx="${cx}" cy="${cy}" r="${((20 / (2 * Math.PI)) * s).toFixed(1)}" class="vz-forme" data-a="${A}" style="fill:${VERT};fill-opacity:0.25;stroke:#8a5a2b;stroke-width:2.5"/>`;
+          g += TC(cx, 112, nom, 11, "var(--ink)", 700) + TC(cx, 128, (Number.isInteger(A) ? "" : "≈ ") + nb(A, 1) + " m²", 12, VERT, 800);
+          g += `<rect x="${cx - 30}" y="138" width="${((A / 32) * 60).toFixed(1)}" height="8" style="fill:${VERT};fill-opacity:0.6"/>`; });
+        out.innerHTML = `<div>Quatre enclos fermés par la même corde de 20 m : <b class="vz-v">plus la forme est ronde, plus l'aire est grande</b> (le disque : ≈ 31,8 m²).</div>`;
+      }
+      lab.style.display = st.m === "rect" ? "" : "none";
+      svg.innerHTML = g;
+      if (+rL.value !== st.L) rL.value = st.L;
+    };
+    const set = (L) => { st.L = cl(Math.round(+L * 2) / 2, 0.5, 9.5); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rL.addEventListener("input", () => set(rL.value));
+    poignees(svg, (id, x) => set((x - 12) / k));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos });
 })();
