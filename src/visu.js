@@ -62,6 +62,8 @@ const VISU = (() => {
       tuyaux: "Un programme de calcul est une suite de tuyaux",
       ombre: "Thalès : l'ombre au soleil", echelle: "Trigonométrie : l'échelle contre le mur", /* 05.12 (idées validées n° 7 et 13) */
       unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
+      // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
+      paralleles: "Angles et parallèles : les angles jumeaux",
     },
     COURT: { pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -87,6 +89,8 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 // addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
+// 05.12 soir (idées validées, tools/visualisations.md « Validées le 05.12 ») : angles et parallèles (angles : 11e, Collège, MP)
+Object.assign(VISU.lesson, { angles: "paralleles" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -2865,4 +2869,115 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { ombre, echelle });
+})();
+
+// ---------- 05.12 soir (/app, idées validées le 05.12, tools/visualisations.md « Validées le 05.12 » n° 11, 12, 14, 15, 17,
+// 18, 19, 20) : angles et parallèles, film à l'envers, rubans, roue, papier calque, taxi, pourcentages successifs, point
+// d'équilibre. L'élève MANIPULE (boutons, curseur, toucher, poignées) ; une image mentale par visualisation (sa phrase-titre) ;
+// aucune règle CSS ajoutée (styles en ligne, comme le pommier et la corde).
+(() => {
+  const { nb, T, L, P, calme } = VISU._h;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const range = (cls, lab, min, max, step, val) => `<label class="vz-range ${cls}"><span class="small muted">${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"></label>`;
+  const modes = (cls, lab, M, d0 = M[0][0]) => `<div class="seg ${cls}" role="group" aria-label="${lab}">${M.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === d0}">${t}</button>`).join("")}</div>`;
+  const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((b) => (b.onclick = () => { box.querySelectorAll(sel + " button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); cb(b.dataset.m); }));
+  const presse = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === String(m))));
+  const ptSvg = (svg, e) => { const m = svg.getScreenCTM(); if (!m) return [0, 0]; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [p.x, p.y]; };
+  // texte coloré (T() n'accepte qu'une classe)
+  const TC = (x, y, s, sz, col, w = 700, a = "middle") => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a}" font-size="${sz}" style="fill:${col};font-weight:${w};font-family:var(--font-body)">${s}</text>`;
+  const OR = "#d89b00", BLEU = "#2a7de1", ROUGE = "#d6322e";
+  // glisser une poignée [data-h] du SVG (souris, doigt) : cb(id, x, y) en coordonnées du SVG
+  const poignees = (svg, cb) => {
+    let drag = null;
+    svg.addEventListener("pointerdown", (e) => { const h = e.target.closest && e.target.closest("[data-h]"); if (!h) return; drag = h.dataset.h; try { svg.setPointerCapture(e.pointerId); } catch (er) { /* rien */ } e.preventDefault(); cb(drag, ...ptSvg(svg, e), true); });
+    svg.addEventListener("pointermove", (e) => { if (drag) cb(drag, ...ptSvg(svg, e), false); });
+    const fin = () => { drag = null; }; svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+  };
+  const arcPt = (cx, cy, r, a) => [cx + r * Math.cos((a * Math.PI) / 180), cy - r * Math.sin((a * Math.PI) / 180)];
+  // secteur angulaire de a1 à a2 (degrés, sens inverse des aiguilles d'une montre, y vers le haut)
+  const secteur = (cx, cy, r, a1, a2) => { const [x1, y1] = arcPt(cx, cy, r, a1), [x2, y2] = arcPt(cx, cy, r, a2);
+    return `M${cx.toFixed(1)},${cy.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${a2 - a1 > 180 ? 1 : 0} 0 ${x2.toFixed(1)},${y2.toFixed(1)} Z`; };
+
+  // ---------- 12. Angles et parallèles : la sécante tourne, les angles jumeaux restent égaux ----------
+  // Deux parallèles d₁, d₂ coupées par une sécante qui tourne autour d'un point entre elles (poignée dorée ou curseur).
+  // Angles numérotés 0–3 au croisement du haut (I₁), 4–7 au croisement du bas (I₂), dans le sens inverse des aiguilles d'une
+  // montre depuis la droite : 0 = [d → sécante haut], 1 = [sécante haut → d], 2 = [d → sécante bas], 3 = [sécante bas → d].
+  // Correspondants : i et i + 4 ; alternes-internes : 2 et 4, 3 et 5. « Pencher d₂ » : plus de parallèles, plus de jumeaux.
+  // Départ 58° (jamais 70°, valeur de la leçon angles).
+  const paralleles = (box) => {
+    const Y1 = 70, Y2 = 158, CX = 160, CY = 114, PH = 14;
+    const st = { th: 58, m: "ai", sel: 2, penche: false };
+    box.innerHTML = `<p class="vz-sens">Avec deux parallèles, la sécante fait des angles jumeaux : alternes-internes et correspondants ont toujours la même mesure.</p>
+      ${modes("vz-mode", "paires d'angles", [["ai", "Alternes-internes"], ["co", "Correspondants"], ["tous", "Tous"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 230" role="img" aria-label="deux droites parallèles coupées par une sécante"></svg>
+      ${range("vz-th", "Tourne la sécante (ou glisse la poignée dorée)", 25, 155, 1, st.th)}
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-penche">↗ Pencher d₂</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-th input"), bp = box.querySelector(".vz-penche");
+    const phi = () => (st.penche ? PH : 0);
+    // croisements de la sécante (direction θ, passant par (CX, CY)) avec d₁ (y = Y1) et d₂ (passe par (CX, Y2), direction φ)
+    const points = () => { const r = (st.th * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), tp = Math.tan((phi() * Math.PI) / 180);
+      const t1 = (CY - Y1) / s, t2 = (Y2 - CY) / (c * tp - s);
+      return [[CX + c * t1, Y1], [CX + c * t2, CY - s * t2]]; };
+    // bornes des 8 angles (degrés) et mesures
+    const bornes = () => { const th = st.th, f = phi();
+      return [[0, th], [th, 180], [180, 180 + th], [180 + th, 360], [f, th], [th, 180 + f], [180 + f, 180 + th], [180 + th, 360 + f]]; };
+    const mesures = () => bornes().map(([a, b]) => Math.round((b - a) * 1000) / 1000);
+    const jumeau = (i, m = st.m) => (m === "co" ? (i + 4) % 8 : m === "ai" ? ({ 2: 4, 3: 5, 4: 2, 5: 3 })[i] : undefined);
+    const ctl = { st, kind: "paralleles", mesures, jumeau, points };
+    const draw = () => {
+      const [I1, I2] = points(), B = bornes(), M = mesures(), f = phi(), tw = jumeau(st.sel);
+      let g = "";
+      // droites : d₁ horizontale ; d₂ horizontale ou penchée (passe par (CX, Y2))
+      const fr = (f * Math.PI) / 180, d2 = (x) => Y2 - (x - CX) * Math.tan(fr);
+      g += L(4, Y1, 316, Y1, "f-line", 2) + L(4, d2(4).toFixed(1), 316, d2(316).toFixed(1), "f-line", 2);
+      g += TC(8, Y1 - 6, "d₁", 12, "var(--ink)", 700, "start") + TC(8, d2(8) - 6, "d₂", 12, "var(--ink)", 700, "start");
+      if (!st.penche) for (const y of [Y1, Y2]) g += `<path d="M286,${y - 5} L293,${y} L286,${y + 5}" fill="none" style="stroke:var(--ink);stroke-width:1.6"/>`;
+      // secteurs : couleur selon le mode ; zone de toucher plus grande (transparente)
+      const coul = (i) => { if (st.m === "tous") return i % 2 ? BLEU : OR; return i === st.sel || i === tw ? OR : null; };
+      B.forEach(([a, b], i) => {
+        const [px, py] = i < 4 ? I1 : I2, c = coul(i), h = (a + b) / 2, half = ((b - a) * Math.PI) / 360;
+        g += `<path d="${secteur(px, py, 40, a, b)}" fill="transparent" data-i="${i}" style="cursor:pointer"/>`;
+        g += `<path d="${secteur(px, py, 22, a, b)}" class="vz-ang" data-i="${i}" data-deg="${M[i]}" style="cursor:pointer;fill:${c || "var(--line)"};fill-opacity:${c ? 0.6 : 0.28};stroke:${c || "none"};stroke-width:1.2"/>`;
+        if (c) { const rl = cl(13 / Math.sin(half), 32, 64), [lx, ly] = arcPt(px, py, rl, h);
+          g += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="11.5" class="vz-mes" style="fill:${c === OR ? "#9a6b00" : c};font-weight:800;font-family:var(--font-body);paint-order:stroke;stroke:var(--card,#fff);stroke-width:3px">${nb(M[i], 0)}°</text>`; }
+      });
+      // sécante et poignée (bout du haut)
+      // sécante coupée au cadre (x de 2 à 318, y de 12 à 222) : t dans [tB ; tH]
+      const r = (st.th * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+      let tH = (CY - 12) / s, tB = (CY - 222) / s;
+      if (Math.abs(c) > 1e-9) { const ta = (2 - CX) / c, tb = (318 - CX) / c; tH = Math.min(tH, Math.max(ta, tb)); tB = Math.max(tB, Math.min(ta, tb)); }
+      const hx = CX + c * tH, hy = CY - s * tH;
+      g += L((CX + c * tB).toFixed(1), (CY - s * tB).toFixed(1), hx.toFixed(1), hy.toFixed(1), "f-accent", 2.4);
+      g += `<circle cx="${I1[0].toFixed(1)}" cy="${I1[1].toFixed(1)}" r="2.6" class="f-dot"/><circle cx="${I2[0].toFixed(1)}" cy="${I2[1].toFixed(1)}" r="2.6" class="f-dot"/>`;
+      g += `<g data-h="sec" style="cursor:grab;touch-action:none"><circle cx="${cl(hx, 12, 308).toFixed(1)}" cy="${cl(hy, 12, 60).toFixed(1)}" r="20" fill="transparent"/><circle cx="${cl(hx, 12, 308).toFixed(1)}" cy="${cl(hy, 12, 60).toFixed(1)}" r="8" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+      svg.innerHTML = g;
+      // texte
+      const a = M[st.sel], b = tw !== undefined ? M[tw] : null, eg = b !== null && Math.abs(a - b) < 1e-9;
+      let t = "";
+      if (st.m === "tous") t = st.penche ? `<div>Droites penchées : en haut ${nb(M[0], 0)}° et ${nb(M[1], 0)}°, en bas ${nb(M[4], 0)}° et ${nb(M[5], 0)}°. Les mesures ne se recopient plus d'un croisement à l'autre.</div>`
+        : `<div>Avec des parallèles, seulement <b>deux mesures</b> : <b style="color:#9a6b00">${nb(M[0], 0)}°</b> (or) et <b style="color:${BLEU}">${nb(M[1], 0)}°</b> (bleu), et ${nb(M[0], 0)}° + ${nb(M[1], 0)}° = 180°.</div><div class="small muted">Le croisement du bas est une copie de celui du haut, glissée le long de la sécante.</div>`;
+      else if (b === null) t = `<div class="small">Cet angle est à l'extérieur des deux droites : touche un angle <b>entre</b> d₁ et d₂.</div>`;
+      else {
+        t = st.m === "ai" ? `<div>Angles <b>alternes-internes</b> : entre les deux droites, de part et d'autre de la sécante.</div>` : `<div>Angles <b>correspondants</b> : à la même place aux deux croisements.</div>`;
+        t += eg ? `<div><b class="vz-v">${nb(a, 0)}° et ${nb(b, 0)}°</b> : des jumeaux. Tourne la sécante : ils changent ensemble.</div>`
+          : `<div><b>${nb(a, 0)}° et ${nb(b, 0)}°</b> : ce ne sont plus des jumeaux. L'égalité vient des parallèles.</div>`;
+      }
+      t += `<div class="small muted">Touche un angle de la figure pour voir son jumeau.</div>`;
+      out.innerHTML = t;
+      bp.textContent = st.penche ? "↔ Remettre d₂ parallèle" : "↗ Pencher d₂";
+      if (+rg.value !== st.th) rg.value = st.th;
+    };
+    const set = (th) => { st.th = cl(Math.round(+th), 25, 155); draw(); };
+    const choisit = (i) => { st.sel = cl(Math.round(+i), 0, 7); draw(); return jumeau(st.sel) !== undefined; };
+    const penche = (v) => { st.penche = v === undefined ? !st.penche : !!v; draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); if (m !== "tous" && jumeau(st.sel) === undefined) st.sel = 2; draw(); };
+    segOn(box, ".vz-mode", mode);
+    rg.addEventListener("input", () => set(rg.value)); bp.onclick = () => penche();
+    svg.addEventListener("click", (e) => { const z = e.target.closest && e.target.closest("[data-i]"); if (z) choisit(+z.dataset.i); });
+    poignees(svg, (id, x, y) => { let a = (Math.atan2(CY - y, x - CX) * 180) / Math.PI; if (a < 0) a += 180; set(a); });
+    Object.assign(ctl, { set, choisit, penche, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles });
 })();
