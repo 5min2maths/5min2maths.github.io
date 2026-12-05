@@ -464,7 +464,7 @@ const r = pk([12, 14, 15, 16]), v = r * 0.5 * 1440;
 return { titre: "L'air que tu respires", q: "Au repos, tu respires environ " + M(r) + " fois par minute, et chaque inspiration fait entrer environ " + M("0{,}5\\ \\text{L}") + " d'air.",
 bet: { q: "En une journée, tu respires environ…", choices: ["100 litres d'air", "1'000 litres d'air", "10'000 litres d'air"], good: 2 },
 calc: { label: "Litres d'air respirés en un jour", value: v, range: [v * 0.95, v * 1.05] },
-reveal: M(r + " \\cdot 0{,}5 = " + N(r * 0.5)) + " litre" + (r * 0.5 > 1 ? "s" : "") + " par minute ; une journée a " + M("24 \\cdot 60 = 1\\text{'}440") + " minutes : " + M(N(r * 0.5) + " \\cdot 1\\text{'}440 = " + N(v)) + " litres, de quoi remplir une petite piscine gonflable chaque jour." };
+reveal: M(r + " \\cdot 0{,}5 = " + N(r * 0.5)) + " litre" + (r * 0.5 > 1 ? "s" : "") + " par minute ; une journée a " + M("24 \\cdot 60 = 1\\text{'}440") + " minutes : " + M(N(r * 0.5) + " \\cdot 1\\text{'}440 = " + N(v)) + " litres chaque jour : de quoi remplir plus de " + M(Math.floor(v / 1500) * 10) + " baignoires de 150 litres." };
 } });
 add({ key: "file", fam: "fermi", uses: ["decmul"], outil: "la multiplication et la comparaison de longueurs.",
 make() {

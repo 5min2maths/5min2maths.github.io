@@ -7,6 +7,12 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 05.12.2026 (agent /app, pommier, racine-prison, revue du 05.12) ; avant : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+## À FAIRE /entretien (relevé le 05.12) : dist/ (fichier unique) plante au démarrage
+- « Uncaught ReferenceError: Cannot access 'state' before initialization » : dans un seul <script>, `typeof state !== "undefined"`
+  lit `state` (let d'app.js) dans sa zone morte (ex. prof12 de riche_1c.js, lu par un getter de TECH au chargement). docs/ (segments,
+  un <script> par segment) n'est PAS touché. Piste : dist/ en un <script> par fichier source, comme docs/, ou garde try/catch.
+- Vidéo de présentation : tournée sur une copie de docs/ servie en local (~/Projets/5min2maths-presentation/video/), pas sur dist/.
+
 ## DÉCIDÉ le 05.12 : PRIORITÉ SUISSE jusqu'au gel du 20.12 (enseignant)
 - ≈ 80 % Suisse : relecture de l'enseignant (fiche), lecteur critique quotidien, corrections, contrôle permanent `retours` étendu
   à 9e, 10e, Collège. ≈ 20 % France en ENTRETIEN : les 3 À FAIRE du collège (Jour J 6e intitulés courts, aire du disque à vérifier,

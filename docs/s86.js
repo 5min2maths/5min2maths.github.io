@@ -54,6 +54,7 @@ limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoo
 galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
 riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
 matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
+pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
 },
 COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
 };

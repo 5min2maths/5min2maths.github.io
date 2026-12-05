@@ -144,8 +144,10 @@ return Qv("Résous : " + M("\\frac{" + L(a, b) + "}{" + c + "} = \\frac{" + L(d,
 traps: [TV((e - b) / k, "Le facteur multiplie toute la parenthèse : " + M(f + "(" + L(a, b) + ") = " + L(f * a, f * b)) + "."), TV((c * e - f * b) / (f * a + c * d), "Pour regrouper les " + M("x") + ", on soustrait " + M(L(c * d, 0)) + " des deux côtés.")] }); },
 () => { const [a, c] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5], [6, 4], [3, 2], [5, 2]]), l = lcm(a, c), k = nz(-3, 4), s = l * k, b = s / a - s / c;
 if (b === 0) return EQF[2][2]();
-return Qv("Résous : " + M("\\frac{x}{" + a + "}" + sgn(-b) + " = \\frac{x}{" + c + "}") + ".", s, "On multiplie par " + l + " : " + M(l / a + "x" + sgn(-l * b) + " = " + l / c + "x") + ", donc " + M(L(l / a - l / c, 0) + " = " + l * b) + " et " + M("x = " + s) + ".",
-{ ctx: "xdeuxcotes", guide: [GS("Par quel nombre (le plus petit) multiplier les deux membres ?", l, M(l) + "."), GS("Après la multiplication, regroupe les " + M("x") + " à gauche : " + M(L(l / a - l / c, 0) + " = \\ ?"), l * b, M(l + " \\cdot " + P(b) + " = " + l * b) + "."), GS(M("x = \\ ?"), s, M("x = " + s) + ".")],
+
+const kx = l / a - l / c, un = kx === 1;
+return Qv("Résous : " + M("\\frac{x}{" + a + "}" + sgn(-b) + " = \\frac{x}{" + c + "}") + ".", s, "On multiplie par " + l + " : " + M(l / a + "x" + sgn(-l * b) + " = " + l / c + "x") + ", donc " + (un ? M("x = " + s) : M(L(kx, 0) + " = " + l * b) + " et " + M("x = " + s)) + ".",
+{ ctx: "xdeuxcotes", guide: [GS("Par quel nombre (le plus petit) multiplier les deux membres ?", l, M(l) + "."), un ? GS("Après la multiplication, regroupe les " + M("x") + " à gauche : " + M("x = \\ ?"), s, M(l + " \\cdot " + P(b) + " = " + l * b) + ", donc " + M("x = " + s) + ".") : GS("Après la multiplication, regroupe les " + M("x") + " à gauche : " + M(L(kx, 0) + " = \\ ?"), l * b, M(l + " \\cdot " + P(b) + " = " + l * b) + "."), ...(un ? [] : [GS(M("x = \\ ?"), s, M("x = " + s) + ".")])],
 traps: [TV(b / (l / a - l / c), "Le nombre " + M(tn(-b)) + " doit aussi être multiplié par " + l + ".")] }); },
 ],
 3: [

@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "cb94eb2c67";
+const BUILD = "6bad830a31";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -1164,10 +1164,16 @@ window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); }
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installHow = () => isIOS() ? "Dans Safari : touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>." : "Dans le menu du navigateur (<b>⋮</b> en haut à droite) : <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
+
+
+
+
+const androidAutre = () => /android/i.test(navigator.userAgent) && /OPR\/|Firefox|FxiOS|DuckDuckGo|Brave/.test(navigator.userAgent);
+const INSTALL_CHROME = "Pour une vraie icône d'app, ouvre ce site dans <b>Chrome</b>, puis menu <b>⋮</b> → <b>« Installer l'application »</b>. Ta progression ne suit pas d'un navigateur à l'autre : sauvegarde-la d'abord (Réglages → Sauvegarder ou transférer).";
 function installCard(where) {
 if (isStandalone() || UI.installed) return "";
 return `<div class="card flat stack install-card"><div class="ic-row"><span class="ic">📲</span><div><b>Mets l'app sur ton écran d'accueil</b><div class="small muted">Un toucher et ta question du jour est là, comme une vraie application. Rien à télécharger d'un store.</div></div></div>
-    ${installEvt ? '<button class="btn-primary" id="instgo">Installer</button>' : `<p class="small">${installHow()}</p>`}${where === "bilan" ? '<button class="btn-ghost small" id="instno">Plus tard</button>' : ""}</div>`;
+    ${installEvt ? '<button class="btn-primary" id="instgo">Installer</button>' : `<p class="small">${installHow()}</p>`}${androidAutre() ? `<p class="small install-chrome">${INSTALL_CHROME}</p>` : ""}${where === "bilan" ? '<button class="btn-ghost small" id="instno">Plus tard</button>' : ""}</div>`;
 }
 function bindInstall(after) {
 const g = document.getElementById("instgo"), n = document.getElementById("instno");
@@ -1995,7 +2001,7 @@ const PREP_TASK = {
 autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
 revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
 mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
-complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Une question par compétence de ton évaluation, au niveau d'une vraie évaluation. Tu peux faire une pause et reprendre plus tard." },
+complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Aujourd'hui, 5 questions au plus : une par compétence de ton évaluation, au niveau d'une vraie évaluation. La suite du test quand tu veux." },
 apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
 tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" , text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
 jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
@@ -2056,7 +2062,7 @@ const ids = state.prep.ids.filter((id) => state.notions[id]);
 if (kind === "autoeval") return screenQcm();
 if (kind === "apres") { const A = typeof atState === "function" ? atState() : null; return A && A.runs.length ? atTest() : screenQcm(); }
 if (kind === "mock") return typeof screenMock === "function" ? screenMock() : screenHome();
-if (kind === "complet") return typeof screenFull === "function" ? screenFull() : screenHome();
+if (kind === "complet") return typeof screenFull === "function" ? screenFull(true) : screenHome();
 let plan;
 if (kind === "revision") { const c = carnetPlan(2, ids); plan = c.concat(Engine.planPrep(state).slice(c.length)); }
 else if (kind === "tour") plan = tourPlan().plan;
