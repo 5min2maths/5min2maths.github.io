@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe",
     },
-    COURT: { trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -98,7 +98,7 @@ Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
-Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
+Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: ["deriv", "loupe"], tangente: "deriv" });
 // 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles),
 // multiplier par i (nombres complexes), matrice = transformation du plan, Bayes = carré unité découpé
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
@@ -4171,5 +4171,44 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains });
+  // ---------- 40. La loupe sur la courbe : en zoomant, la courbe devient droite ; sa pente = le nombre dérivé ----------
+  // f(x) = 0,25x³ − x + 2, trois points (a = −1, 0, 2). Curseur de zoom ×1 → ×256 autour du point : le carré pointillé montre
+  // ce que la loupe va agrandir ; la pente « de ce qu'on voit » (corde de part et d'autre du point, sur la largeur de la
+  // fenêtre) s'approche de f'(a). Complète #v-deriv (sécante → tangente) : ici, on ne trace aucune droite, on zoome.
+  // Jamais x², 0,5x² − 1, A d'abscisse 3 (Devine et défis de nbderive et tangente).
+  const loupe = (box) => {
+    const f = (x) => 0.25 * x ** 3 - x + 2, fp = (x) => 0.75 * x * x - 1, AS = [-1, 0, 2], ZM = [1, 4, 16, 64, 256];
+    const st = { a: 2, z: 0 };
+    box.innerHTML = `<p class="vz-sens">Zoome sur un point de la courbe : elle finit par ressembler à une droite, dont la pente est le nombre dérivé.</p>
+      ${modes("vz-mode", "point", AS.map((a) => [String(a), "a = " + nb(a)]), "2")}
+      <svg class="fig vz-fig" viewBox="0 0 320 220" role="img" aria-label="courbe vue à la loupe"></svg>
+      ${range("vz-z", "Loupe", 0, 4, 1, 0)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rz = box.querySelector(".vz-z input");
+    const ctl = { st, kind: "loupe", f, fp };
+    const pente = () => { const w = 3 / ZM[st.z], a = st.a; return (f(a + w) - f(a - w)) / (2 * w); };
+    const draw = () => {
+      const a = st.a, Z = ZM[st.z], w = 3 / Z, u = 140 / w, cx = 160, cy = 110, X = (x) => cx + (x - a) * u, Y = (y) => cy - (y - f(a)) * u;
+      let g = `<defs><clipPath id="vz-lp"><rect x="8" y="4" width="304" height="212"/></clipPath></defs><g clip-path="url(#vz-lp)">`;
+      // quadrillage à la bonne échelle (pas = puissance de 10 adaptée)
+      const pas = 10 ** Math.floor(Math.log10(w)), x0 = Math.ceil((a - 1.2 * w) / pas) * pas;
+      for (let x = x0; x < a + 1.2 * w; x += pas) g += L(X(x).toFixed(1), 0, X(x).toFixed(1), 220, "f-grid", 0.5);
+      const y0 = Math.ceil((f(a) - 0.9 * w) / pas) * pas; for (let y = y0; y < f(a) + 0.9 * w; y += pas) g += L(0, Y(y).toFixed(1), 320, Y(y).toFixed(1), "f-grid", 0.5);
+      let d = ""; for (let i = 0; i <= 160; i++) { const x = a - 1.2 * w + (2.4 * w * i) / 160, y = Y(f(x)); d += (i ? "L" : "M") + X(x).toFixed(1) + "," + cl(y, -500, 700).toFixed(1); }
+      g += `<path d="${d}" class="vz-courbe" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      if (st.z < 4) g += `<rect x="${cx - 35}" y="${cy - 35}" width="70" height="70" style="fill:none;stroke:${OR};stroke-width:1.6;stroke-dasharray:5 4"/>`;
+      g += `<circle cx="${cx}" cy="${cy}" r="5" style="fill:${ROUGE}"/></g>` + TC(cx + 10, cy + 20, "A", 13, ROUGE, 800, "start");
+      g += `<rect x="236" y="6" width="78" height="20" rx="4" style="fill:#fff;opacity:.9"/>` + TC(275, 20, "zoom × " + Z, 12, "var(--ink)", 800);
+      svg.innerHTML = g;
+      const p = pente(), fin = st.z === 4;
+      out.innerHTML = `<div>Pente de ce qu'on voit (largeur ${nb(2 * w, 4)}) : <b>${nb(p, 4)}</b></div>`
+        + (fin ? `<div>À ce zoom, la courbe est une droite : <b class="vz-v">f′(${nb(a)}) = ${nb(fp(a), 2)}</b>, la pente de la tangente en A.</div>` : `<div class="small muted">Zoome (curseur) : le carré doré est ce que la loupe va agrandir.</div>`);
+      if (+rz.value !== st.z) rz.value = st.z;
+    };
+    const set = (z) => { st.z = cl(Math.round(+z), 0, 4); draw(); };
+    const mode = (m) => { st.a = +m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rz.addEventListener("input", () => set(rz.value));
+    Object.assign(ctl, { set, mode, pente }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe });
 })();
