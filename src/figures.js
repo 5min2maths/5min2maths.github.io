@@ -150,7 +150,9 @@ const FIG = (() => {
   // Pavé droit en perspective cavalière ; la = largeur (devant), lb = profondeur, lc = hauteur.
   // 24.11 (galerie) : à l'échelle des trois dimensions quand elles sont toutes données (un cube a l'air d'un cube,
   // l'arête de 1 cm est la plus courte) ; arête mini 22 px, avec « pas à l'échelle » si on a dû forcer. Sinon forme d'origine.
-  function box(la, lb, lc) {
+  /* 05.12 (lecteur critique ch. 2, n° 9 : « diagonale [AG] » sans aucun sommet sur la figure) : o = { A, G } place A (avant, en bas à
+     gauche) et G (arrière, en haut à droite) et trace la diagonale [AG] en pointillé (sa longueur n'est jamais écrite). */
+  function box(la, lb, lc, o) {
     const va = num(la), vb = num(lb), vc = num(lc);
     let w = 150, h = 80, dx = 50, dy = -36, forced = false;
     if (va && vb && vc) {
@@ -161,6 +163,11 @@ const FIG = (() => {
     let b = '<rect x="' + x + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" class="f-shape"/>';
     b += P([[x, y], [x + dx, y + dy], [x + w + dx, y + dy], [x + w, y]].map((p) => p.map(f1)), "f-shape2") + P([[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]].map((p) => p.map(f1)), "f-shape2");
     b += t(f1(x + w / 2), f1(y + h + 18), la) + t(f1(x + w + dx / 2 + 10), f1(y + h + dy / 2 + 6), lb, "f-txt", "start") + t(x - 8, f1(y + h / 2 + 4), lc, "f-txt", "end");
+    if (o && (o.A || o.G)) {
+      b += L(x, f1(y + h), f1(x + w + dx), f1(y + dy), "f-accent", 'stroke-dasharray="5 4"');
+      if (o.A) b += t(x - 4, f1(y + h + 15), o.A, "f-txt", "end", 13);
+      if (o.G) b += t(f1(x + w + dx + 5), f1(y + dy - 2), o.G, "f-txt", "start", 13);
+    }
     return svg(300, Math.round(y + h + 28), b + (forced ? noScale(296, Math.round(y + h + 24)) : ""), "pavé");
   }
   // Cube en perspective cavalière (face avant carrée, fuyantes à 45°, réduction 0,5) ; arêtes cachées en pointillé.

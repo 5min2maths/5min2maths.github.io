@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Questions : réponses finales acceptées, touche π, pièges (erreurs typiques), QCM de préparation, nombres et noms des figures.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, qcm, figs_nombres, figs_noms, figs_angles11, figs_transfo11 (la section retours est passée le 05.12 dans revues_eleves.html : elle a besoin de toutes les sources).
+     (mécanisme : tests/lot.js). Sections : final, pi_keys, pieges, pyth11, qcm, figs_nombres, figs_noms, figs_angles11, figs_transfo11 (la section retours est passée le 05.12 dans revues_eleves.html : elle a besoin de toutes les sources).
      Une seule section : questions.html#section=final -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -236,6 +236,55 @@ Lot.section("figs_transfo11", { html: `<pre id="out">en cours</pre>` }, function
     }
   } catch (e) { fails.push("EXC " + e.message + " " + e.stack); } finally { FIG.plot = F0; GEO = G0; state = keep; }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + " figure(s) infidèle(s)\n" + fails.slice(0, 20).join("\n") : "ok") + "\n" + n + " questions, " + figs + " figures contrôlées : " + nPairs + " images, " + nTxt + " coordonnées écrites, " + nLen + " figures cotées, " + nAns + " réponses";
+});
+/* ======== pyth11 (05.12, lecteur critique du chapitre 2 de 11e : Pythagore, réciproque, figures) ======== */
+Lot.section("pyth11", { html: `<pre id="out">en cours</pre>` }, function () {
+// n° 1 : messages des choix sans le sommet de l'angle droit, un par erreur ; n° 3 : pas de message de calcul générique pour un numéro
+// de choix ou un comptage ; n° 7 : indices du repère ; n° 8 : niveau 3 ≠ niveau 2, cadre = réciproque (corrigés recalculés) ;
+// n° 9 : sommets A et G sur le pavé ; leçons (n° 2, 4, 5, 6).
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, keep = state, info = [];
+try {
+  state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state);
+  const forms = {}, seen = {};
+  const optOf = (q) => { const o = {}; for (const m of q.q.matchAll(/\((\d)\) ([^<]*)/g)) o[+m[1]] = m[2]; return o; };
+  for (const id of ["pyth", "pythfig", "pythrec"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 250; s++) {
+    let q; try { q = Engine.build(id, d, s, state.profile); } catch (e) { fails.push(id + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q || !q.spec) continue; (forms[id + d] = forms[id + d] || new Set()).add(q.ctx); seen[q.ctx] = (seen[q.ctx] || 0) + 1;
+    const T = q.traps || [];
+    if (q.choix) {
+      const O = optOf(q), good = O[q.spec.value];
+      ok(good, q.code + " option juste introuvable");
+      for (const t of T) { ok(!/rectangle en/.test(t.m), q.code + " le message du choix " + t.v + " nomme un sommet : " + t.m); if (good && /rectangle en/.test(good)) ok(!t.m.includes(good.replace(/^oui, /, "")), q.code + " message qui donne la réponse : " + t.m); }
+      if (/^repere-rect|^rac-sommet/.test(q.ctx)) ok(T.length === 3, q.code + " " + T.length + " messages de choix (3 attendus)");
+    }
+    if (q.choix || q.compte) for (const v of ["-3", "7", "-" + q.spec.value, String(q.spec.value * 10)]) { const m = diagPlus(q, v); ok(!m || T.some((t) => t.m === m), q.code + " « " + v + " » → message générique : " + m); }
+    if (/^repere/.test(q.ctx)) ok(q.hint && /écart des abscisses/.test(q.hint) && !/en face de l'angle droit/.test(q.hint), q.code + " indice du repère : " + q.hint);
+    if (q.ctx === "pave-exact") ok(/>A</.test(q.fig || "") && />G</.test(q.fig || ""), q.code + " pavé sans A ni G");
+    if (q.ctx === "cadre") { const m = q.q.match(/mesurer \\\((\d+)\\\) cm sur \\\((\d+)\\\) cm.*?diagonale\s*:\s*\\\((\d+)\\\)/);
+      if (!m) fails.push(q.code + " cadre illisible : " + q.q.slice(0, 200)); else { const S = m[1] ** 2 + m[2] ** 2, D = m[3] ** 2, k = D === S ? 1 : D > S ? 2 : 3; ok(q.spec.value === k, q.code + " cadre : réponse " + q.spec.value + " au lieu de " + k); ok(q.hint && !/Compare le carré du plus grand côté/.test(q.hint), q.code + " indice du cadre"); } }
+    if (q.ctx === "rac-sommet") { const sq = {}; for (const m of q.q.matchAll(/\\\(([A-Z]{2}) = (\d*)(?:\\sqrt\{(\d+)\})?\\\)/g)) sq[m[1]] = m[3] ? (+(m[2] || 1)) ** 2 * +m[3] : (+m[2]) ** 2;
+      const ks = Object.keys(sq); if (ks.length !== 3) { fails.push(q.code + " côtés illisibles"); continue; }
+      const L = ks.map((k) => sq[k]).sort((a, b) => a - b), right = L[0] + L[1] === L[2], big = ks.find((k) => sq[k] === L[2]), name = q.q.match(/Le triangle \\\(([A-Z]{3})\\\)/)[1], at = [...name].find((c) => !big.includes(c));
+      const O = optOf(q), exp = +Object.keys(O).find((i) => right ? /rectangle en/.test(O[i]) && O[i].includes("(" + at + "\\)") : /^non/.test(O[i]));
+      ok(q.spec.value === exp, q.code + " rac-sommet : réponse " + q.spec.value + " au lieu de " + exp); }
+    if (q.ctx === "repere-inv") { const m = q.q.match(/A\((-?\d+) \\,;\\, (-?\d+)\).*B\(x \\,;\\, (-?\d+)\).*AB = (\d+)/);
+      if (!m) fails.push(q.code + " repère illisible"); else { const x = +m[1] + Math.sqrt(m[4] ** 2 - (m[3] - m[2]) ** 2); ok(Math.abs(q.spec.value - x) < 1e-9 && x !== 0, q.code + " repere-inv : " + q.spec.value + " au lieu de " + x); } }
+  }
+  for (const id of ["pyth", "pythrec"]) ok([...forms[id + 3]].some((c) => !forms[id + 2].has(c)), id + " : le niveau 3 n'a aucune forme absente du niveau 2");
+  ok(forms.pyth3.has("repere-inv") && !forms.pyth3.has("repere"), "pyth 3 : repere-inv au lieu de repere " + [...forms.pyth3]);
+  ok(forms.pythrec3.has("rac-sommet") && forms.pythrec3.has("cadre") && !forms.pythrec3.has("repere-rect2"), "pythrec 3 : " + [...forms.pythrec3]);
+  // leçons
+  ok(/6 · 8 = 48/.test(ACTIVE.pyth.predict.why) && /6 · 8 = 48/.test(ACTIVE.pythfig.predict.why), "Devine : 48 = produit non expliqué");
+  const X = actPrep(ACTIVE.pyth); ok(X.defis.some((d) => /repère/.test(d)), "pyth 11e : pas de question sur le repère");
+  ok(/écart des abscisses/.test(ACTIVE.pyth.retiens.regle) && ACTIVE.pyth.retiens.exemple.some((e) => /sqrt\{37\}/.test(e)), "pyth 11e : Retiens sans le repère");
+  const F = actPrep(ACTIVE.pythfig); ok(F.defis.some((d) => /isocèle/.test(d)), "pythfig : pas de question avec soustraction"); ok(/on soustrait/.test(ACTIVE.pythfig.retiens.regle), "pythfig : Retiens sans soustraction");
+  const Rr = actPrep(ACTIVE.pythrec); ok(Rr.defis.some((d) => /rectangle \?/.test(d)) && Rr.defis.some((d) => /sqrt\{50\}/.test(d)), "pythrec : pas de question de réciproque");
+  ok(/en face du plus grand côté/.test(ACTIVE.pythrec.retiens.regle) && !/74 et 81/.test(ACTIVE.pythrec.retiens.piege || ""), "pythrec : Retiens sans la place de l'angle droit");
+  state = Engine.newState({ system: "CH", grade: 10, track: "college", minutes: 5 }); Engine.autoInit(state);
+  ok(!actPrep(ACTIVE.pyth).defis.some((d) => /repère/.test(d)), "pyth 10e : question du repère (réservée à la 11e)");
+  info.push("formes : " + ["pyth3", "pythrec3", "pythfig3"].map((k) => k + " " + [...forms[k]].join("/")).join(" · "));
+} catch (e) { fails.push("EXC " + e.stack); } finally { state = keep; }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>

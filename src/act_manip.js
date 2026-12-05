@@ -74,7 +74,7 @@
       retiens: { regle: "L'hypoténuse est le plus grand côté, en face de l'angle droit. Dans un triangle rectangle, l'aire du carré construit sur l'hypoténuse est la somme des aires des carrés construits sur les deux autres côtés : \\(c^2 = a^2 + b^2\\). L'égalité n'est vraie que pour un angle droit : si l'angle est obtus, \\(c^2 > a^2 + b^2\\). Pour trouver une cathète, on soustrait : \\(b^2 = c^2 - a^2\\).", exemple: ["Cathètes 6 et 8 : \\(c^2 = 36 + 64 = 100\\), \\(c = 10\\).", "Hypoténuse 13, cathète 5 : \\(b^2 = 169 - 25 = 144\\), \\(b = 12\\)."] },
       /* 24.11 : calcul d'une cathète, en défi court */
       plus: [{ d: "Triangle rectangle : l'hypoténuse mesure 13 cm et une cathète 5 cm. Longueur de l'autre cathète, en cm ?", ans: 12, ok: "Le carré de l'hypoténuse est la somme des deux autres : b² = 13² − 5² = 169 − 25 = 144, donc b = 12 cm.", no: "Cette fois, on soustrait : 13² − 5², puis la racine carrée." }],
-      predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce sont les carrés qui s'additionnent, pas les côtés : tu vas le voir avec les aires des carrés." },
+      predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ni 6 + 8 = 14 (on additionne les carrés, pas les côtés), ni 6 · 8 = 48 (c'est une aire, pas une longueur) : tu vas le voir avec les aires des carrés." }, /* 05.12 (lecteur critique ch. 2, n° 4) : 48 = produit, expliqué */
       defis: ["Déplace le sommet C pour que l'angle en C soit droit. Compare l'aire du grand carré à celle des deux autres.", "Trouve une autre position de C où l'angle en C est droit.", "Place C pour que l'angle en C soit plus grand qu'un angle droit (obtus). Que devient l'égalité ?"],
       play: manip(PYCFG = { W: 320, H: 300,
         note: "Glisse le point C. On vérifie quand tu le lâches.",
@@ -115,7 +115,14 @@
           ask: [PYCFG.ask[0], PYCFG.ask[1], { q: "Un triangle rectangle a une hypoténuse de 10 et une cathète de 6. Combien mesure l'autre cathète ?", ans: 8, ok: "Pour une cathète, on soustrait : 10² − 6² = 100 − 36 = 64, et √64 = 8.", no: "L'hypoténuse est le plus grand côté : 10² − 6², puis la racine." }] })),
       });
       const co10 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10;
-      Object.defineProperty(ACTIVE, "pyth", { get: () => (co10() ? P10 : P11), set: () => {}, enumerable: true, configurable: true });
+      /* 05.12 (lecteur critique ch. 2, n° 5 : la leçon ne préparait ni la distance dans un repère, niveaux 2–3 de 11e) : en 11e CO,
+         une question « plus » (A(0 ; 2), B(6 ; 3)) et le Retiens qui la reprend. Autres classes : inchangé. */
+      const co11 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 11;
+      const P11e = Object.assign({}, P11, {
+        retiens: Object.assign({}, P11.retiens, { regle: P11.retiens.regle + " Dans un repère, on trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées.",
+          exemple: P11.retiens.exemple.concat(["\\(A(0 \\,;\\, 2)\\), \\(B(6 \\,;\\, 3)\\) : écarts 6 et 1, \\(AB^2 = 36 + 1 = 37\\), \\(AB = \\sqrt{37}\\)."]) }),
+        plus: (P11.plus || []).concat([{ d: "Dans un repère, \\(A(0 \\,;\\, 2)\\) et \\(B(6 \\,;\\, 3)\\). Trace le triangle rectangle des écarts : combien vaut \\(AB^2\\) ?", ans: 37, ok: "Écart des abscisses 6, écart des ordonnées 1 : AB² = 6² + 1² = 37, donc AB = √37.", no: "Écart des abscisses : 6 − 0 ; écart des ordonnées : 3 − 2. Puis la somme de leurs carrés." }]) });
+      Object.defineProperty(ACTIVE, "pyth", { get: () => (co10() ? P10 : co11() ? P11e : P11), set: () => {}, enumerable: true, configurable: true });
     }
   }
 

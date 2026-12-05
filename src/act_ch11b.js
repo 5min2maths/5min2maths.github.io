@@ -39,7 +39,7 @@
     pythrec: ["La réciproque de Pythagore", "Pythagore sert aussi à savoir si un triangle est rectangle.",
       "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas. C'est le principe de l'équerre des maçons : 3, 4, 5 (ou 60, 80, 100 cm).",
       ["5, 12, 13 : \\(25 + 144 = 169 = 13^2\\), rectangle.", "5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "1,5 ; 2 ; 2,5 : \\(2{,}25 + 4 = 6{,}25\\), rectangle."],
-      "Une égalité « presque » vraie ne suffit pas : 74 et 81, ce n'est pas égal."],
+      "Une égalité « presque » vraie ne suffit pas : 10, 11, 15 donne 221 et 225, ce n'est pas égal."],
     vol: ["Volumes des prismes et cylindres", "Volume = aire de la base × hauteur.",
       "On empile des couches identiques à la base. Pavé : \\(a \\cdot b \\cdot c\\). Prisme : aire du triangle (ou du trapèze) de base × longueur. Cylindre : \\(\\pi r^2 h\\). Contenances : \\(1\\ \\text{L} = 1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3\\), \\(1\\ \\text{cL} = 10\\ \\text{cm}^3\\).",
       ["Pavé 4 × 3 × 3 : 12 cubes par couche, 3 couches, \\(36\\ \\text{cm}^3\\).", "Prisme de base triangulaire (base 6, hauteur 4), long de 10 : \\(12 \\cdot 10 = 120\\).", "Cylindre \\(r = 3\\), \\(h = 5\\) : \\(45\\pi \\approx 141{,}4\\)."],
@@ -199,8 +199,11 @@
     },
     pythfig: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Diagonale d'un rectangle : les deux côtés et la diagonale forment un triangle rectangle. Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\).", exemple: ["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "La diagonale est l'hypoténuse : on additionne les carrés, puis on prend la racine." },
-      predict: { q: "Un rectangle mesure 6 cm sur 8 cm. Sa diagonale mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "La diagonale coupe le rectangle en deux triangles rectangles : √(36 + 64) = √100 = 10." },
+      /* 05.12 (lecteur critique ch. 2, n° 6 : leçon et Retiens qu'en additions, alors que la moitié des questions soustrait) :
+         questions gardées = hauteur du triangle isocèle (soustraction) et pavé ; la diagonale du rectangle est dans « Devine ». */
+      garde: [1, 2],
+      retiens: { regle: "Diagonale d'un rectangle : les deux côtés et la diagonale forment un triangle rectangle. Hauteur d'un triangle isocèle : elle coupe la base en son milieu, et le côté est l'hypoténuse : \\(h^2 = \\text{côté}^2 - (\\text{demi-base})^2\\) (on soustrait). Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\).", exemple: ["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Isocèle 10, 10, base 12 : \\(h = \\sqrt{100 - 36} = 8\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "Repère l'hypoténuse (en face de l'angle droit) : si on la cherche, on additionne les carrés ; si on la connaît, on soustrait." },
+      predict: { q: "Un rectangle mesure 6 cm sur 8 cm. Sa diagonale mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "La diagonale coupe le rectangle en deux triangles rectangles : √(36 + 64) = √100 = 10. Ni 6 + 8 = 14, ni 6 · 8 = 48 (c'est l'aire du rectangle, pas une longueur)." },
       defis: ["Rectangle 9 × 12 : trouve la diagonale.", "Triangle isocèle de côtés 10, 10 et de base 12 : trouve la hauteur.", "Pavé 2 × 3 × 6 : trouve la grande diagonale."],
       play: hunt({ ask: true, label: "Longueur", start: 5, min: 1, max: 20,
         show: (x, s) => { const L = [["Triangle (9 ; 12 ; diagonale) : 9² + 12² = 225", 225, x * x, "diagonale² = " + x * x], ["Triangle (demi-base 6 ; hauteur ; côté 10) : 6² + h² = " + (36 + x * x), 100, 36 + x * x, "côté² = 100"], ["Pavé : 2² + 3² + 6² = 49", 49, x * x, "diagonale² = " + x * x]][s];
@@ -209,7 +212,12 @@
     },
     pythrec: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas.", exemple: ["5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "6, 8, 10 : \\(36 + 64 = 100 = 10^2\\), rectangle.", "20, 21, 29 : \\(400 + 441 = 841 = 29^2\\), rectangle."] },
+      /* 05.12 (lecteur critique ch. 2, n° 2 : questions de la leçon = théorème direct, Retiens muet sur la place de l'angle droit,
+         « 74 et 81 » pas « presque » égaux) : une question de réciproque (10, 11, 15) et une « en quel sommet » (5, 5, √50). */
+      garde: [0],
+      plus: [{ d: "Côtés 10, 11 et 15 : le triangle est-il rectangle ? Tape 1 pour oui, 0 pour non.", ans: 0, ok: "10² + 11² = 100 + 121 = 221, et 15² = 225 : presque, mais pas égal, donc pas rectangle.", no: "Compare 15² à 10² + 11², exactement." },
+        { d: "Triangle \\(ABC\\) : \\(AB = 5\\), \\(BC = 5\\), \\(AC = \\sqrt{50}\\). Calcule \\(AB^2 + BC^2\\).", ans: 50, ok: "25 + 25 = 50 = (√50)² : rectangle. L'angle droit est en B, en face du plus grand côté [AC].", no: "AB² = 25 et BC² = 25 : additionne-les, puis compare à AC² = (√50)² = 50." }],
+      retiens: { regle: "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque), et l'angle droit est en face du plus grand côté ; sinon, il ne l'est pas.", exemple: ["6, 8, 10 : \\(36 + 64 = 100 = 10^2\\), rectangle.", "\\(AB = 5\\), \\(BC = 5\\), \\(AC = \\sqrt{50}\\) : \\(25 + 25 = 50\\), rectangle en \\(B\\) (en face de \\([AC]\\)).", "10, 11, 15 : \\(100 + 121 = 221 \\neq 225\\), pas rectangle."], piege: "Une égalité « presque » vraie ne suffit pas : 221 et 225, ce n'est pas égal." },
       predict: { q: "Un triangle de côtés 5, 7 et 9 est-il rectangle ?", choices: ["Oui", "Non", "On ne peut pas savoir"], good: 1, why: "5² + 7² = 25 + 49 = 74, mais 9² = 81. Pas d'égalité : il n'est pas rectangle." },
       defis: ["Côtés 6, 8 et x (le plus grand) : trouve x pour que le triangle soit rectangle.", "Côtés 7, x et 25 (25 le plus grand) : trouve x.", "Côtés 20, 21 et x (le plus grand) : trouve x."],
       play: hunt({ ask: true, label: "x", start: 10, min: 1, max: 40,

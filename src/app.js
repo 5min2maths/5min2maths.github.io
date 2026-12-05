@@ -2973,7 +2973,7 @@ function renderQuestion(q, opt) {
    oublie 8²) : diagnostic des erreurs typiques (diagnose), puis un nombre de l'énoncé recopié au lieu du calcul complet. */
 function diagPlus(q, v, text) {
   const d = diagnose(q, v); if (d) return d;
-  if (!q.spec || q.spec.kind !== "value") return null;
+  if (!q.spec || q.spec.kind !== "value" || q.choix || q.compte) return null; /* 05.12 (lecteur ch. 2, n° 3) : un numéro de choix ou un comptage n'est pas un « nombre de départ » recopié */
   let x; try { x = Expr.evaluate(Expr.parse(String(v))); } catch (e) { return null; }
   /* 05.12 (lecteur critique, calibrage ch. 1, n° 8 : « 7 est un des nombres de départ » pour le 7 de 2,7, de 10^{-7} ou pour
      4 + 3 = 7, résultat intermédiaire juste) : on compare à des NOMBRES ENTIERS de l'énoncé, jamais à des morceaux.

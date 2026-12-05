@@ -21,7 +21,7 @@
   const Qv = (q, value, sol, o = {}) => {
     const spec = Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}, o.radical ? { radical: true } : {});
     const x = { q, spec, sol, guide: o.guide, traps: keep(value, o.traps, o.round), ctx: o.ctx };
-    if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon;
+    if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint; /* 05.12 (lecteur critique ch. 2, n° 7) : indice propre à la forme */
     return x;
   };
   const GSR = (ask, value, sol) => ({ ask, spec: { kind: "value", value, radical: true }, sol });
@@ -35,6 +35,8 @@
   const RT = (a, b, la, lb, lc, names) => GF.rightTri(a, b, { la, lb, lc, ...(names ? { names } : {}) });
 
   // ===================== pyth : théorème de Pythagore =====================
+  /* 05.12 (lecteur critique ch. 2, n° 7) : dans un repère, ni triangle ni angle droit visibles : l'indice dit comment les faire apparaître. */
+  const HREP = "Trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées, et le segment cherché est l'hypoténuse.";
   const radHyp = () => { let a, b, n; do { a = R.int(1, 9); b = R.int(2, 9); n = a * a + b * b; } while (a >= b || Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.5); return [a, b, n]; };
   const radCat = () => { let c, a, n; do { c = R.int(4, 12); a = R.int(1, c - 1); n = c * c - a * a; } while (Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.5); return [c, a, n]; };
   const PYTH = {
@@ -73,7 +75,7 @@
       () => { let x1, y1, x2, y2, n; do { x1 = R.int(-5, 5); y1 = R.int(-5, 5); x2 = R.int(-5, 6); y2 = R.int(-5, 6); n = (x2 - x1) ** 2 + (y2 - y1) ** 2; } while (x1 === x2 || y1 === y2 || Number.isInteger(Math.sqrt(n)) && R.rand() < 0.6);
         const [k, m] = simp(n), dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1);
         return Qv("Dans un repère orthonormé (unité : 1 cm), " + M("A(" + x1 + " \\,;\\, " + y1 + ")") + " et " + M("B(" + x2 + " \\,;\\, " + y2 + ")") + ". Calcule la distance " + M("AB") + EXA + ".", k * Math.sqrt(m), "Écart horizontal " + M(dx) + ", écart vertical " + M(dy) + " : " + M("AB^2 = " + dx + "^2 + " + dy + "^2 = " + n) + ", donc " + M("AB = " + rT(k, m)) + " cm.",
-          { radical: true, canon: rC(k, m), ctx: "repere", guide: [GS("Écart horizontal entre " + M("A") + " et " + M("B") + " (différence des abscisses, positive) ?", dx, M("|" + x2 + " - " + (x1 < 0 ? "(" + x1 + ")" : x1) + "| = " + dx) + "."), GS("Écart vertical ?", dy, M(dy) + "."), GS(M("AB^2 = " + dx + "^2 + " + dy + "^2") + " = ?", n, M(n) + "."), GSR(M("AB") + " = ?", k * Math.sqrt(m), M(rT(k, m)) + ".")],
+          { radical: true, canon: rC(k, m), ctx: "repere", hint: HREP, guide: [GS("Écart horizontal entre " + M("A") + " et " + M("B") + " (différence des abscisses, positive) ?", dx, M("|" + x2 + " - " + (x1 < 0 ? "(" + x1 + ")" : x1) + "| = " + dx) + "."), GS("Écart vertical ?", dy, M(dy) + "."), GS(M("AB^2 = " + dx + "^2 + " + dy + "^2") + " = ?", n, M(n) + "."), GSR(M("AB") + " = ?", k * Math.sqrt(m), M(rT(k, m)) + ".")],
             traps: [TR(dx + dy, "On additionne les carrés des écarts, puis on prend la racine."), TR(Math.sqrt((x2 + x1) ** 2 + (y2 + y1) ** 2), "Les écarts sont des différences de coordonnées, pas des sommes.")] }); },
     ],
     3: [
@@ -147,7 +149,7 @@
       () => { let a, b, c, n; do { a = R.int(1, 6); b = R.int(2, 7); c = R.int(2, 8); n = a * a + b * b + c * c; } while (Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.4);
         const [k, m] = simp(n);
         return Qv("Un pavé droit " + M("ABCDEFGH") + " a pour dimensions " + M(a) + " cm, " + M(b) + " cm et " + M(c) + " cm. Calcule la longueur de la diagonale " + M("[AG]") + EXA + ".", k * Math.sqrt(m), M("AG^2 = " + a + "^2 + " + b + "^2 + " + c + "^2 = " + n) + ", donc " + M("AG = " + rT(k, m)) + " cm.",
-          { radical: true, canon: rC(k, m), ctx: "pave-exact", fig: FIG.box(a + " cm", b + " cm", c + " cm"), guide: [GS("Diagonale de la base au carré : " + M(a + "^2 + " + b + "^2") + " = ?", a * a + b * b, M(a * a + b * b) + "."), GS(M("AG^2") + " = ?", n, M(n) + "."), GSR(M("AG") + " = ? (simplifiée)", k * Math.sqrt(m), M(rT(k, m)) + " cm.")],
+          { radical: true, canon: rC(k, m), ctx: "pave-exact", fig: FIG.box(a + " cm", b + " cm", c + " cm", { A: "A", G: "G" }) /* 05.12 (lecteur critique ch. 2, n° 9) : sommets A et G et diagonale [AG] sur la figure */, guide: [GS("Diagonale de la base au carré : " + M(a + "^2 + " + b + "^2") + " = ?", a * a + b * b, M(a * a + b * b) + "."), GS("Avec la hauteur : " + M("AG^2 = " + (a * a + b * b) + " + " + c + "^2") + " = ?", n, M(n) + "."), GSR(M("AG") + " = ? (simplifiée)", k * Math.sqrt(m), M(rT(k, m)) + " cm.")],
             traps: [TR(a + b + c, "On additionne les carrés des trois dimensions."), TR(Math.sqrt(a * a + b * b), "C'est la diagonale de la base seulement.")] }); },
       () => { const c = 35.4, h = 21.6, a = Math.sqrt(h * h + (c / 2) ** 2);
         return Qv("La pyramide du Louvre, à Paris, est une pyramide régulière à base carrée de côté " + cm(c, "m") + " et de hauteur " + cm(h, "m") + ". Calcule son apothème (hauteur d'une face triangulaire, en m, arrondie au centième).", a,
@@ -167,10 +169,11 @@
             traps: [TR(a * a + c * c, "Le plus grand côté est " + M(c) + " : on additionne les carrés des deux autres."), TR(a + b, "On additionne les carrés.")] }); },
       /* 01.12 (commentaire de testeur pythrec-1 : « attention avec les triplets comme 3 4 4 ») : le triangle non rectangle garde
          trois longueurs toutes différentes (3-4-5 → 3-4-6, jamais 3-4-4 ; 5-12-13 → 5-12-14). */
+      /* 05.12 (lecteur critique ch. 2, n° 3) : réponse = un comptage (q.compte) : pas de message automatique « signe » ou « nombre de départ ». */
       () => { const ts = [0, 1, 2, 3].map(() => { const t = trip(); if (R.rand() < 0.5) return t; const c = [t[2] - 1, t[2] + 1].filter((x) => x !== t[0] && x !== t[1] && x < t[0] + t[1]); return [t[0], t[1], pk(c)]; }), ok = ts.filter((t) => t[0] ** 2 + t[1] ** 2 === t[2] ** 2).length;
-        return Qv("Combien de ces triangles sont rectangles ? Côtés (en cm) : " + ts.map((t) => M("(" + t.join(" \\,;\\, ") + ")")).join(", "), ok, ts.map((t) => M(t[0] ** 2 + " + " + t[1] ** 2 + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " = " : " \\neq ") + t[2] ** 2)).join(" ; ") + " : " + ok + " rectangle" + (ok > 1 ? "s" : "") + ".",
+        return Object.assign(Qv("Combien de ces triangles sont rectangles ? Côtés (en cm) : " + ts.map((t) => M("(" + t.join(" \\,;\\, ") + ")")).join(", "), ok, ts.map((t) => M(t[0] ** 2 + " + " + t[1] ** 2 + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " = " : " \\neq ") + t[2] ** 2)).join(" ; ") + " : " + ok + " rectangle" + (ok > 1 ? "s" : "") + ".",
           { ctx: "compter", guide: [...ts.slice(0, 2).map((t, i) => GS("Triangle " + (i + 1) + " : " + M(t[0] + "^2 + " + t[1] + "^2") + " = ? (à comparer avec " + M(t[2] + "^2 = " + t[2] ** 2) + ")", t[0] ** 2 + t[1] ** 2, M(t[0] ** 2 + t[1] ** 2) + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " : rectangle." : " : pas rectangle."))), GS("Fais de même pour les deux autres. Nombre de triangles rectangles ?", ok, ok + ".")],
-            traps: [TR(4, "Un triangle n'est rectangle que si l'égalité est exacte."), TR(ok + 1, "Vérifie chaque égalité exactement : un écart d'une unité suffit à rendre le triangle non rectangle.")] }); },
+            traps: [TR(4, "Un triangle n'est rectangle que si l'égalité est exacte."), TR(ok + 1, "Vérifie chaque égalité exactement : un écart d'une unité suffit à rendre le triangle non rectangle.")] }), { compte: true }); },
       /* 25.11 (revue : « 3, 4 et 4 cm » avec le calcul 4² − (3² + 4²) déjà écrit : trop guidé, sans plus grand côté net) :
          le plus grand côté dépasse nettement les deux autres, les côtés sont dans le désordre, et le calcul n'est pas
          écrit : l'élève repère le plus grand côté et compare son carré à la somme des deux autres. */
@@ -187,7 +190,7 @@
       () => { const [p, q, r] = trip(15), x0 = R.int(-4, 2), y0 = R.int(-4, 2);
         const A = [x0, y0], B = [x0 + p, y0], C = [x0 + p, y0 + q], ab2 = p * p, bc2 = q * q, ac2 = p * p + q * q;
         return Qv("Dans un repère, " + M("A(" + A[0] + " \\,;\\, " + A[1] + ")") + ", " + M("B(" + B[0] + " \\,;\\, " + B[1] + ")") + " et " + M("C(" + C[0] + " \\,;\\, " + C[1] + ")") + ". Calcule " + M("AC^2") + ".", ac2, "Écarts " + M(p) + " et " + M(q) + " : " + M("AC^2 = " + p + "^2 + " + q + "^2 = " + ac2) + ". Et " + M("AB^2 + BC^2 = " + ab2 + " + " + bc2 + " = " + ac2) + " : le triangle est rectangle en " + M("B") + ".",
-          { ctx: "repere", guide: [GS("Écart horizontal entre " + M("A") + " et " + M("C") + " ?", p, M(p) + "."), GS("Écart vertical ?", q, M(q) + "."), GS(M("AC^2") + " = ?", ac2, M(ac2) + ".")],
+          { ctx: "repere", hint: HREP, guide: [GS("Écart horizontal entre " + M("A") + " et " + M("C") + " ?", p, M(p) + "."), GS("Écart vertical ?", q, M(q) + "."), GS(M("AC^2") + " = ?", ac2, M(ac2) + ".")],
             traps: [TR(p + q, "On additionne les carrés des écarts."), TR(Math.sqrt(ac2), "On demande " + M("AC^2") + ", pas " + M("AC") + ".")] }); },
       () => { const [a, b, c] = trip(30), k = pk([1, 2, 3]);
         return Qv("On veut qu'un triangle de côtés " + M(a * k) + " cm, " + M(b * k) + " cm et " + M("x") + " cm soit rectangle, " + M("x") + " étant le plus grand côté. Quelle doit être la valeur de " + M("x") + " (en cm) ?", c * k, M("x^2 = " + a * k + "^2 + " + b * k + "^2 = " + (c * k) ** 2) + ", donc " + M("x = " + c * k) + " cm.",
@@ -202,9 +205,22 @@
         return Qv("Un triangle a pour côtés " + M("\\sqrt{" + n1 + "}") + " cm, " + M("\\sqrt{" + n2 + "}") + " cm et " + M(Math.sqrt(n3) % 1 ? "\\sqrt{" + n3 + "}" : Math.sqrt(n3)) + " cm. Calcule la somme des carrés des deux plus petits côtés.", n1 + n2, M("(\\sqrt{" + n1 + "})^2 + (\\sqrt{" + n2 + "})^2 = " + n1 + " + " + n2 + " = " + (n1 + n2)) + ", égal au carré du plus grand côté : rectangle.",
           { ctx: "racines", guide: [GS(M("(\\sqrt{" + n1 + "})^2") + " = ?", n1, "Le carré d'une racine redonne le nombre : " + M(n1) + "."), GS("Somme des deux carrés ?", n1 + n2, M(n1 + n2) + ".")],
             traps: [TR(Math.sqrt(n1) + Math.sqrt(n2), "On additionne les carrés : " + M("(\\sqrt{" + n1 + "})^2 = " + n1) + "."), TR(2 * n1 + 2 * n2, "Le carré de " + M("\\sqrt{" + n1 + "}") + " est " + M(n1) + ", pas " + M(2 * n1) + ".")] }); },
-      () => { const L = pk([120, 150, 200, 90]), l = pk([50, 80, 60, 40]), d = Math.sqrt(L * L + l * l), dm = rd(d, 1) + pk([2, 3, -2, -3]);
-        return Qv("Un cadre rectangulaire doit mesurer " + M(L) + " cm sur " + M(l) + " cm. Le menuisier mesure une diagonale de " + M(dm) + " cm. Quelle devrait être la diagonale d'un cadre bien d'équerre (en cm, au dixième) ?", d, M("\\sqrt{" + L + "^2 + " + l + "^2} \\approx " + N(rd(d, 0.1))) + " cm : avec " + M(dm) + " cm, les angles ne sont pas droits.",
-          { round: 0.1, ctx: "cadre", fig: GF.rect(L, l, { lw: L + " cm", lh: l + " cm", diag: "?" }), guide: [GS(M(L + "^2 + " + l + "^2") + " = ?", L * L + l * l, M(L * L + l * l) + "."), GS("Diagonale au dixième ?", d, M(N(rd(d, 0.1))) + " cm.", 0.1)], traps: [TR(dm, "C'est la mesure du menuisier ; on demande la diagonale théorique."), TR(L + l, "On additionne les carrés.")] }); },
+      /* 05.12 (lecteur critique ch. 2, n° 8 : « Quelle devrait être la diagonale d'un cadre bien d'équerre ? » était un calcul
+         direct, plus facile que le niveau 2) : vraie question de RÉCIPROQUE. Le menuisier mesure la diagonale ; l'élève compare
+         son carré à L² + l² et conclut (d'équerre, trop longue, trop courte). Pièges : diagonale entière qui « tombe juste »
+         (90 × 80 → 120 cm, mais 14'400 ≠ 14'500), écart d'un ou deux cm sur un triplet (« presque » ne suffit pas). */
+      () => { const [L, l, c] = pk([[60, 80, 100], [90, 120, 150], [120, 160, 200], [80, 150, 170], [50, 120, 130], [45, 60, 75], [105, 140, 175], [72, 96, 120]]), x = R.rand();
+        let A = L, B = l, dm = c;
+        if (x < 0.35) dm = c; else if (x < 0.7) dm = c + pk([-2, -1, 1, 2]); else { [A, B] = pk([[90, 80], [130, 50], [150, 60], [200, 80], [70, 40], [110, 60]]); dm = Math.round(Math.sqrt(A * A + B * B)); }
+        const S = A * A + B * B, D = dm * dm, k = D === S ? 1 : D > S ? 2 : 3;
+        const opts = ["oui, le cadre est d'équerre (angles droits)", "non : la diagonale est trop longue", "non : la diagonale est trop courte"];
+        const msg = ["Compare exactement les deux carrés : « presque égal » ne suffit pas, il faut l'égalité.", "Compare dans le bon sens : le carré de la diagonale mesurée est-il plus grand ou plus petit que la somme des deux autres ?", "Calcule le carré de la diagonale mesurée et la somme des carrés des deux côtés : sont-ils égaux ?"];
+        const q = Qv("Un cadre rectangulaire doit mesurer " + M(A) + " cm sur " + M(B) + " cm. Pour vérifier les angles, le menuisier mesure une diagonale : " + M(dm) + " cm. Le cadre est-il d'équerre ?" + opts.map((o, i) => "<br>(" + (i + 1) + ") " + o).join("") + "<br>Écris son numéro.", k,
+          "Réponse (" + k + ") : " + M(A + "^2 + " + B + "^2 = " + N(S)) + " et " + M(dm + "^2 = " + N(D)) + (k === 1 ? " : égalité, les angles sont droits (réciproque de Pythagore)." : " : pas d'égalité, les angles ne sont pas droits (la diagonale est trop " + (k === 2 ? "longue" : "courte") + ")."),
+          { ctx: "cadre", /* pas de figure : un rectangle dessiné affirmerait les angles droits */ hint: "Si le cadre est d'équerre, sa diagonale est l'hypoténuse : diagonale² = " + A + "² + " + B + "². Compare avec le carré de la mesure.",
+            guide: [GS(M(A + "^2 + " + B + "^2") + " = ?", S, M(N(S)) + "."), GS("Carré de la diagonale mesurée : " + M(dm + "^2") + " = ?", D, M(N(D)) + (D === S ? " : égal." : D > S ? " : plus grand." : " : plus petit.")), GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1] + ".")],
+            traps: [1, 2, 3].filter((i) => i !== k).map((i) => TR(i, "(" + i + ") : " + (i === 1 ? msg[0] : k === 1 ? msg[2] : msg[1]))) });
+        return Object.assign(q, { choix: 3, shownOk: true }); },
     ],
   };
 
