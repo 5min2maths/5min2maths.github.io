@@ -2169,6 +2169,14 @@ VISU._h = (() => {
       // verts à droite du noeud, rouges à gauche ; les np premiers de chaque côté sont appariés (annulés au tir)
       V.forEach((z, i) => { g += perso(cx + 16 + i * dx, 1, z.nouv, i < np, i); });
       R.forEach((z, i) => { g += perso(cx - 16 - i * dx, -1, z.nouv, i < np, i); });
+      // 05.12 soir (enseignant : « dans 6 + (−4), on s'attend à voir le 6 à gauche ») : la place vient du sens de traction,
+      // pas de l'ordre d'écriture — chaque équipe porte son nombre (couleur de l'équipe), et une flèche dit où elle tire.
+      const etiq = (lst, x1, x2, v) => { if (!lst) return; const xm = (x1 + x2) / 2; g += TC(xm.toFixed(1), 13, (v > 0 ? "+" : "−") + Math.abs(v), 15, v > 0 ? VERT : ROUGE, 800); };
+      const grp = (L, side) => { const na = L.filter((z) => !z.nouv).length, nb = L.length - na, pos = (i) => (side > 0 ? cx + 16 + i * dx : cx - 16 - i * dx);
+        if (na) etiq(na, pos(0), pos(na - 1), side * na); if (nb) etiq(nb, pos(na), pos(na + nb - 1), side * nb); };
+      grp(V, 1); grp(R, -1);
+      if (V.length) g += TC(290, 117, "tire →", 12, VERT, 700);
+      if (R.length) g += TC(30, 117, "← tire", 12, ROUGE, 700);
       if (st.tire && np) for (let i = 0; i < np; i++) g += `<line x1="${cx - 16 - i * dx}" y1="${Y - 32 - i * 3}" x2="${cx + 16 + i * dx}" y2="${Y - 32 - i * 3}" class="vz-paire" style="stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:2 2;opacity:.6"/>`;
       svg.innerHTML = g;
       // boutons
@@ -2179,7 +2187,8 @@ VISU._h = (() => {
       if (act.querySelector(".vz-rejoue")) act.querySelector(".vz-rejoue").onclick = () => { st.change = false; st.tire = false; draw(); };
       // texte
       const calc = `${par(st.a)} ${st.op} ${par(st.b)}`, nb = Math.abs(st.b), coul = (v) => (v > 0 ? "verte" : "rouge") + (Math.abs(v) > 1 ? "s" : "");
-      const eq = st.op === "−" && st.change ? `${calc} = ${par(st.a)} + ${par(-st.b)}` : calc;
+      const cz = (v) => `<b style="color:${v > 0 ? VERT : ROUGE}">${par(v)}</b>`, calcC = `${cz(st.a)} ${st.op} ${cz(st.b)}`;
+      const eq = st.op === "−" && st.change ? `${calcC} = ${cz(st.a)} + ${cz(-st.b)}` : calcC;
       let t = `<div>${eq}${st.tire ? ` = <b class="vz-v">${sg(r)}</b>` : ""}</div>`;
       if (!st.tire && st.op === "+") t += `<div class="small muted">${Math.abs(st.a)} force${Math.abs(st.a) > 1 ? "s" : ""} ${coul(st.a)} au départ ; arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or). Qui gagne ? Tire !</div>`;
       else if (!st.tire && !st.change) t += `<div class="small muted">Arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or)… mais c'est une <b>soustraction</b> : soustraire, c'est faire changer de camp.</div>`;
