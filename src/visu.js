@@ -65,9 +65,9 @@ const VISU = (() => {
       // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
       rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
-      calque: "Rotation : le papier calque et la punaise",
+      calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
     },
-    COURT: { film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -114,6 +114,8 @@ Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "hom
 VISU.lesson.disque = ["roue", "disque"];
 // rotation (10e ; « isom » n'a pas de leçon active) : le papier calque et la punaise (idée n° 14)
 VISU.lesson.rotation = "calque";
+// affine (10e–11e) : le taxi (sens de a et b, idée n° 15) puis l'escalier (#v-pente)
+VISU.lesson.affine = ["taxi", "pente"];
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3253,5 +3255,58 @@ VISU._h = (() => {
     draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque });
+  // ---------- 15. Fonction affine : le compteur du taxi ----------
+  // Le taxi roule (curseur « Roule ») : le compteur affiche le prix, le point (km ; CHF) se place, la droite se dessine.
+  // À 0 km on paie déjà la prise en charge (ordonnée à l'origine b) ; chaque km ajoute le prix au km (pente a). L'élève
+  // change b (la droite monte, même pente) et a (elle se redresse). Départ 6 CHF + 2,50 CHF/km (pentes des défis d'affine :
+  // 2, 3, −0,5 ; ordonnées 1 et −2). #v-pente = l'escalier, #v-tableau = tableau → points ; ici, le sens de a et b.
+  const taxi = (box) => {
+    const X = (k) => 40 + k * 22, Y = (c) => 252 - c * 3.2, KM = 12;
+    const st = { km: 0, b: 6, a: 2.5 };
+    box.innerHTML = `<p class="vz-sens">Le compteur du taxi est une fonction affine : la prise en charge, c'est l'ordonnée à l'origine ; le prix au km, c'est la pente.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 276" role="img" aria-label="un taxi, son compteur et le graphique du prix"></svg>
+      ${range("vz-km", "Roule (km)", 0, KM, 0.5, 0)}${range("vz-b", "Prise en charge (CHF)", 0, 10, 0.5, st.b)}${range("vz-a", "Prix au km (CHF)", 1, 3.5, 0.1, st.a)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-km input"), rb = box.querySelector(".vz-b input"), ra = box.querySelector(".vz-a input");
+    const chf = (v) => v.toFixed(2).replace(".", ","), f = (x) => st.a * x + st.b;
+    const ctl = { st, kind: "taxi", f };
+    const draw = () => {
+      const { km, a, b } = st, y = f(km);
+      let g = "";
+      // route et taxi
+      g += L(X(0), 40, X(KM), 40, "f-line", 1.2, "6 4");
+      const tx = X(km);
+      g += `<g class="vz-taxi" data-km="${km}"><rect x="${(tx - 16).toFixed(1)}" y="20" width="32" height="14" rx="4" style="fill:#f4c430;stroke:#b8860b"/><rect x="${(tx - 8).toFixed(1)}" y="13" width="16" height="8" rx="2" style="fill:#f4c430;stroke:#b8860b"/>`
+        + `<circle cx="${(tx - 9).toFixed(1)}" cy="36" r="4" style="fill:#333"/><circle cx="${(tx + 9).toFixed(1)}" cy="36" r="4" style="fill:#333"/><text x="${tx.toFixed(1)}" y="31" text-anchor="middle" font-size="7.5" style="font-weight:800;fill:#333;font-family:var(--font-body)">TAXI</text></g>`;
+      // compteur
+      g += `<rect x="206" y="52" width="108" height="30" rx="5" style="fill:#1d2733"/><text x="306" y="73" text-anchor="end" class="vz-compteur" font-size="17" style="fill:#7cf29c;font-weight:800;font-family:ui-monospace,monospace">${chf(y)} CHF</text>`;
+      // repère : km (0–12), CHF (0–60)
+      for (let k = 0; k <= KM; k += 2) g += L(X(k), Y(0), X(k), Y(60), "f-grid", 0.6) + T(X(k), Y(0) + 14, k, "middle", 10);
+      for (let c = 10; c <= 60; c += 10) g += L(X(0), Y(c), X(KM), Y(c), "f-grid", 0.6) + T(X(0) - 5, Y(c) + 4, c, "end", 10);
+      g += L(X(0), Y(0), X(KM) + 4, Y(0), "f-line", 1.4) + L(X(0), Y(0), X(0), Y(62), "f-line", 1.4) + T(X(KM) + 2, Y(0) - 5, "km", "end", 10, "f-txt muted") + T(X(0) + 4, Y(62) + 4, "CHF", "start", 10, "f-txt muted");
+      // la droite jusqu'au taxi, points à chaque km entier
+      if (km > 0) g += L(X(0), Y(b).toFixed(1), X(km), Y(y).toFixed(1), "f-accent", 2.4);
+      for (let k = 1; k <= km + 1e-9; k++) g += `<circle cx="${X(k)}" cy="${Y(f(k)).toFixed(1)}" r="2.6" class="f-dot"/>`;
+      // prise en charge = ordonnée à l'origine
+      g += `<circle cx="${X(0)}" cy="${Y(b).toFixed(1)}" r="5" class="vz-b0" style="fill:${ROUGE}"/>` + TC(X(0) + 8, Y(b) + 14, "prise en charge " + chf(b).replace(",00", ""), 10.5, ROUGE, 800, "start");
+      // une marche : +1 km → +a CHF (dernier km entier parcouru)
+      const k1 = Math.floor(km + 1e-9) - 1;
+      if (k1 >= 0) { const x0 = X(k1), x1 = X(k1 + 1), y0 = Y(f(k1)), y1 = Y(f(k1 + 1));
+        g += L(x0, y0.toFixed(1), x1, y0.toFixed(1), "f-blue", 2) + L(x1, y0.toFixed(1), x1, y1.toFixed(1), "f-blue", 2)
+          + TC((x0 + x1) / 2, y0 + 13, "+1 km", 10, BLEU, 800) + (x1 > 270 ? TC(x1 - 5, (y0 + y1) / 2 + 4, "+" + chf(a), 10.5, BLEU, 800, "end") : TC(x1 + 4, (y0 + y1) / 2 + 4, "+" + chf(a), 10.5, BLEU, 800, "start")); }
+      g += `<circle cx="${tx.toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5" class="f-dot vz-pt" data-xy="${km},${+y.toFixed(6)}"/>`;
+      svg.innerHTML = g;
+      out.innerHTML = `<div>prix = ${chf(a)} · x + ${chf(b)} (x en km) ; à ${nb(km, 1)} km : <b>${chf(y)} CHF</b></div>`
+        + `<div>À 0 km, on paie déjà <b style="color:${ROUGE}">${chf(b)} CHF</b> : la droite coupe l'axe vertical en ${nb(b, 1)}, c'est l'<b>ordonnée à l'origine</b>.</div>`
+        + `<div>Chaque km ajoute <b style="color:${BLEU}">${chf(a)} CHF</b> : c'est la <b>pente</b>.</div>`
+        + (km >= 3 ? `<div><b class="vz-v">f(x) = ax + b : a = prix au km (pente), b = prise en charge (ordonnée à l'origine)</b></div><div class="small muted">Change la prise en charge : la droite monte ou descend, sans changer de pente. Change le prix au km : elle se redresse.</div>`
+          : `<div class="small muted">Fais rouler le taxi.</div>`);
+      if (+rk.value !== km) rk.value = km; if (+rb.value !== b) rb.value = b; if (+ra.value !== a) ra.value = a;
+    };
+    const set = (km, b, a) => { if (km !== undefined && km !== null) st.km = cl(Math.round(+km * 2) / 2, 0, KM); if (b !== undefined && b !== null) st.b = cl(Math.round(+b * 2) / 2, 0, 10); if (a !== undefined && a !== null) st.a = cl(Math.round(+a * 10) / 10, 1, 3.5); draw(); };
+    rk.addEventListener("input", () => set(rk.value)); rb.addEventListener("input", () => set(null, rb.value)); ra.addEventListener("input", () => set(null, null, ra.value));
+    Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi });
 })();
