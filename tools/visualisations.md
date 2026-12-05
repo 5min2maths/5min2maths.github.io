@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e ; 05.12 soir : idées validées faites)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -11,7 +11,7 @@ jamais en 9e–11e ; « 14 » = 3e–4e Collège, MP 3e–4e, France), ses tests
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (37 liens)
+## Déjà faites (45 liens au 05.12 soir ; + #v-ombre, #v-echelle, #v-corde, #v-venn, six manipulations : voir plus bas)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -51,6 +51,14 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-bayes | carré unité découpé : malades p (2–50 %), test 80 % / 10 % faux positifs, aires = produits, on garde les +, P(M sachant +) (04.12, Collège 3e–4e) | condbayes, bayes |
 | #v-pommier | arbre de factorisation = pommier : l'élève divise par 2, 3, 5 ou 7 (boutons) ; la branche se dédouble, un premier devient une pomme rouge ; on cueille : 360 = 2³ · 3² · 5 (aussi 252, 1000) ; « Recommencer autrement » : autre chemin, mêmes pommes (unicité) ; pas de ▶ (c'est l'élève qui fait pousser) (05.12, demande de l'enseignant) | arith, premiers (la notion « decomp » est la décomposition de fonctions, 2e Collège) |
 | #v-prison | la racine est une prison : √72 = √(2 · 2 · 2 · 3 · 3), l'élève touche deux prisonniers identiques → l'un sort, l'autre se sacrifie ; 2 · 3 = 6 devant : 6√2 ; ∛ : trois identiques (∛54 = 3∛2, ∛250, ∛24) ; deux différents → « Il faut deux prisonniers identiques » ; en leçon, 72 remplacé par 48 (défi 2 de racprop : √72 = a√2) (05.12, demande de l'enseignant) | rac, racprop |
+| #v-paralleles | angles et parallèles : la sécante tourne, alternes-internes et correspondants jumeaux (même couleur, même mesure) ; d₂ penchée = plus de jumeaux (05.12 soir) | angles |
+| #v-film | (−) · (−) = film à l'envers : marcheur → / ←, film à l'endroit / à l'envers, tableau des signes (05.12 soir) | rel (choix « Film à l'envers » après le tir à la corde) |
+| #v-rubans | diviser par une fraction = compter les morceaux du ruban : 2 ÷ 1/4 = 8, 2 ÷ 2/3 = 3, 3 ÷ 3/4 = 4, 2 ÷ 3/4 = 8/3 (05.12 soir) | fracmul |
+| #v-roue | périmètre = la roue peinte qui fait un tour : un peu plus de 3 diamètres = π (05.12 soir) | disque (choix « Périmètre (roue) » puis « Aire (parts) ») |
+| #v-calque | rotation au papier calque, punaise en O : OA = OA', angle signé (05.12 soir) | rotation |
+| #v-taxi | fonction affine = compteur du taxi : prise en charge = ordonnée à l'origine, prix au km = pente (05.12 soir) | affine (choix « Taxi » puis « Escalier ») |
+| #v-pctsucc | pourcentages successifs : 150 → 180 → 144, dans les deux ordres, × 0,96 (05.12 soir) | pctvar |
+| #v-equilibre | la moyenne = point d'équilibre d'une règle (3, 4, 4, 9, 10 → 6), cubes ajoutés / retirés (05.12 soir) | diagr, stats (MP), statdesc (4e Coll.) |
 
 ## CO 11e (★★★, classe pilote)
 1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
@@ -85,9 +93,9 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 24. **Relatifs** : thermomètre / ascenseur, ajouter un négatif = descendre. [reladd]
 25. **Aire du parallélogramme / du triangle** : découpage et recollement → rectangle ; triangle = moitié. [aire1]
 26. **Somme des angles d'un triangle = 180°** : les trois coins déchirés se recollent en angle plat. [angtri]
-27. **Symétrie = pliage** ; **rotation** avec curseur d'angle. [symetries, isom, rotation]
+27. **Symétrie = pliage** ; **rotation** avec curseur d'angle. [symetries, isom, rotation] — rotation FAITE le 05.12 soir (#v-calque, leçon rotation) ; symétrie = pliage reste à faire.
 28. **Proportionnalité** : tableau ↔ droite passant par l'origine (et ce qui casse quand ce n'est pas proportionnel). [prop, proptab]
-29. **Pourcentage = barre de 100** ; hausse puis baisse ≠ retour au départ. [pct, pctvar]
+29. **Pourcentage = barre de 100** ; hausse puis baisse ≠ retour au départ. [pct, pctvar] — hausse puis baisse FAITE le 05.12 soir (#v-pctsucc, leçon pctvar) ; barre de 100 (pct) reste à faire.
 30. **Volume du prisme = empilement de tranches** (aire de base × hauteur). [vol]
 31. **PGDC = le plus grand carré qui pave le rectangle** (algorithme d'Euclide en carrés). [arith]
 32. **Puissances = doublements** (grain de riz sur l'échiquier). [puiss]
@@ -110,24 +118,24 @@ L'élève MANIPULE (boutons, curseur, toucher), une image mentale par visualisat
 41. **#v-restes : un décimal périodique, c'est la roue des restes** [fracconv] : division posée 1 ÷ 7, restes sur une roue 0–6 ;
     un reste qui revient → les chiffres se répètent (0,142857…) ; 1/3 : un seul reste ; retour 0,3̄ = 1/3, 0,1̄ = 1/9.
 
-## Validées le 05.12 (à faire)
+## Validées le 05.12 (toutes faites ou vérifiées le 05.12 au soir, branche agent/app, captures `5min2maths-presentation/controle/visu_05-12_soir/index.html`)
 L'enseignant valide toutes les idées proposées le 05.12 au matin. Ids vérifiés dans les sources (`id: "…"`) ; doublons signalés.
 | N° | Visualisation : image mentale | Notions | Remarque |
 |---|---|---|---|
 | 7 | Thalès = ombre au soleil : bâton et arbre, rayons parallèles, rapport constant | thales (11e) | **FAIT 05.12 : #v-ombre** (arbre 6 m caché, bâton 1,2 m, curseurs soleil et bâton ; pointes alignées → triangles emboîtés, hauteur retrouvée ; leçon thales : choix « Ombre au soleil » puis « Agrandir ») ; nouveau ; #v-agrand et #v-homothetie déjà sur thales/simil |
-| 8 | Agrandissement : aires × k², volumes × k³ (cube de sucres doublé = 8 sucres) | simil, volcone | **déjà faite (à vérifier) : #v-agrand** ; **doublon de #v-agrand** (k³ petits pavés déjà comptés) : au plus une variante « sucres » |
-| 9 | Pyramide = 1/3 du prisme : sable versé 3 fois | volcone | **déjà faite (à vérifier) : #v-pyrcube** ; **proche de #v-pyrcube** (3 pyramides remplissent le cube) et #v-archimede (eau versée) |
-| 10 | Aire du disque = pizza en parts tête-bêche → rectangle πr × r | disque (10e) | **déjà faite (à vérifier) : #v-disque** ; **doublon de #v-disque** ; l'id « cercle » = équation du cercle (Collège), pas l'aire |
-| 11 | Périmètre = la roue qui fait un tour : un peu plus de 3 diamètres = π | disque (10e) | nouveau ; id « cercle » inadapté (voir n° 10) |
-| 12 | Angles et parallèles : sécante qui tourne, alternes-internes jumeaux de même couleur | angles (11e) | nouveau |
+| 8 | Agrandissement : aires × k², volumes × k³ (cube de sucres doublé = 8 sucres) | simil, volcone | **déjà faite, VÉRIFIÉE le 05.12 soir : #v-agrand couvre l'idée** (curseur k ; pour k = 2, le pavé agrandi est quadrillé : on y compte 2 × 2 × 2 = 8 petits pavés ; longueurs × k, aire × k², volume × k³) ; une variante « sucres » n'apporterait rien de plus |
+| 9 | Pyramide = 1/3 du prisme : sable versé 3 fois | volcone | **déjà faite, VÉRIFIÉE le 05.12 soir : l'image du ⅓ est couverte** par #v-pyrcube (3 pyramides égales remplissent le cube) et, pour le versement, par #v-archimede (cône versé dans le cylindre) ; le « sable versé 3 fois » dans un prisme quelconque n'existe pas : pas nécessaire tant que la leçon volcone travaille sur le cube / cylindre |
+| 10 | Aire du disque = pizza en parts tête-bêche → rectangle πr × r | disque (10e) | **déjà faite, VÉRIFIÉE le 05.12 soir : #v-disque couvre exactement l'idée** (8, 16, 32 parts, bande πr × r) ; dans la leçon disque, choix « Aire (parts) » après la roue |
+| 11 | Périmètre = la roue qui fait un tour : un peu plus de 3 diamètres = π | disque (10e) | **FAIT 05.12 soir : #v-roue (lien `…/#v-roue`)** (roue peinte de 60 ou 40 cm, curseur ou roue à glisser ; la peinture se dépose sur un sol gradué en diamètres ; un tour = 3 d + un petit bout, périmètre ÷ diamètre ≈ 3,14 = π) ; leçon disque : « Périmètre (roue) » puis « Aire (parts) » |
+| 12 | Angles et parallèles : sécante qui tourne, alternes-internes jumeaux de même couleur | angles (11e) | **FAIT 05.12 soir : #v-paralleles (lien `…/#v-paralleles`)** (sécante à tourner, curseur ou poignée dorée ; Alternes-internes / Correspondants / Tous ; l'élève touche un angle, son jumeau s'allume, même mesure ; « Pencher d₂ » : plus de jumeaux) ; leçon angles (11e, Collège, MP) ; départ 58° (jamais 70°) |
 | 13 | Trigonométrie = échelle contre un mur : même angle, rapport constant | trigo (Collège 1re, MP) | **FAIT 05.12 : #v-echelle** (échelles 2, 3, 4 m au même angle, tableau des rapports, sin / cos / tan ; leçon trigo, Collège 1re et MP) ; nouveau ; **trigo n'est pas une notion de 11e au CO** (absente de l'ordre CO) ; #v-cercletrig = cercle, pas le triangle |
-| 14 | Rotation au papier calque (punaise au centre) | rotation (10e), isom (9e) | nouveau |
-| 15 | Fonction affine = compteur de taxi : prise en charge = ordonnée à l'origine, prix au km = pente | affine (10e–11e) | l'id « fctaff » n'existe pas → affine ; proche de #v-pente / #v-tableau |
-| 16 | La pente est un escalier : marche de 1 → on monte de m ; curseurs m et p | pente, affine | **déjà faite (à vérifier) : #v-pente** ; **doublon de #v-pente** (« même escalier partout : +1 → +a ») : ajouter le curseur p au besoin |
-| 17 | (−) × (−) = film à l'envers (multiplication des relatifs SEULEMENT, depuis le 05.12 : l'addition et la soustraction passent au n° 22) | rel (10e–11e) | nouveau |
-| 18 | Pourcentages successifs : barre +20 % puis −20 % ≠ départ | pctvar (10e) | nouveau (= n° 29 de la liste CO 9e–10e) |
-| 19 | Moyenne = point d'équilibre d'une règle ; médiane = élèves rangés par taille | stats, quartiles (MP) | nouveau ; pas de notion de statistiques au CO dans l'app |
-| 20 | Diviser par une fraction : combien de quarts dans 2 ? (rubans) | fracmul (10e–11e) | nouveau (proche du n° 22 « fractions = parts ») |
+| 14 | Rotation au papier calque (punaise au centre) | rotation (10e), isom (9e) | **FAIT 05.12 soir : #v-calque (lien `…/#v-calque`)** (décalquer, planter la punaise en O, tourner au curseur ou au doigt ; arc de A à A', OA = OA', angle signé ; punaise à côté ou au pied du drapeau ; sans punaise, refus) ; leçon rotation ; **isom n'a pas de leçon active** (notion de perco.js) : pas de rattachement |
+| 15 | Fonction affine = compteur de taxi : prise en charge = ordonnée à l'origine, prix au km = pente | affine (10e–11e) | **FAIT 05.12 soir : #v-taxi (lien `…/#v-taxi`)** (le taxi roule, compteur en CHF, point et droite, marche +1 km → +a ; curseurs prise en charge et prix au km) ; leçon affine : « Taxi » puis « Escalier » (#v-pente) ; pas de doublon : #v-pente = l'escalier, #v-tableau = tableau → points |
+| 16 | La pente est un escalier : marche de 1 → on monte de m ; curseurs m et p | pente, affine | **déjà faite, VÉRIFIÉE le 05.12 soir : #v-pente couvre l'escalier** (deux droites fixes, le point glisse, +1 → +a) mais **sans curseurs m et p** ; ces curseurs sont dans #v-taxi (prix au km = pente, prise en charge = ordonnée à l'origine), proposé avant l'escalier dans la leçon affine : ajustement de #v-pente jugé inutile (à trancher par l'enseignant) |
+| 17 | (−) × (−) = film à l'envers (multiplication des relatifs SEULEMENT, depuis le 05.12 : l'addition et la soustraction passent au n° 22) | rel (10e–11e) | **FAIT 05.12 soir : #v-film (lien `…/#v-film`)** (marcheur → droite (+) ou ← gauche (−), film à l'endroit (+) ou à l'envers (−), « ▶ Projeter » ; il regarde toujours dans le sens de SA marche, à l'envers on le voit reculer ; tableau des signes rempli par l'élève ; 🎲 autres nombres) ; leçon rel : « Tir à la corde » puis « Film à l'envers » |
+| 18 | Pourcentages successifs : barre +20 % puis −20 % ≠ départ | pctvar (10e) | **FAIT 05.12 soir : #v-pctsucc (lien `…/#v-pctsucc`)** (barre de 150 CHF ; hausse et baisse dans l'ordre choisi par l'élève : 150 → 180 → 144, ou 150 → 120 → 144 ; × 1,2 · 0,8 = × 0,96 ; curseur 10 à 50 %) ; leçon pctvar |
+| 19 | Moyenne = point d'équilibre d'une règle ; médiane = élèves rangés par taille | stats, quartiles (MP) | **FAIT 05.12 soir (moyenne seulement) : #v-equilibre (lien `…/#v-equilibre`)** — une notion de statistiques existe au CO : **diagr « Diagrammes et moyennes » (9e, reprise en 10e)** ; règle 0–10, cubes 3, 4, 4, 9, 10, pivot à déplacer, équilibre en 6 = moyenne, écarts qui se compensent ; cubes ajoutés / retirés au toucher ; leçons diagr, stats (MP), statdesc (4e Collège). La médiane (« élèves rangés par taille ») n'est pas faite (stats MP en suspens) |
+| 20 | Diviser par une fraction : combien de quarts dans 2 ? (rubans) | fracmul (10e–11e) | **FAIT 05.12 soir : #v-rubans (lien `…/#v-rubans`)** (l'élève coupe des morceaux : 2 ÷ 1/4 = 8, 2 ÷ 2/3 = 3, 3 ÷ 3/4 = 4, 2 ÷ 3/4 = 8/3 avec un morceau partiel ; compter les 1/q puis grouper par p = multiplier par l'inverse) ; leçon fracmul |
 | 21 | PGDC et PPMC en diagramme de Venn : les facteurs premiers sont les pommes du pommier (360 = 2·2·2·3·3·5, 84 = 2·2·3·7) rangées dans deux cercles qui se chevauchent, communs au centre ; PGDC = produit du centre, PPMC = produit de tout le diagramme ; l'élève fait glisser les pommes ou touche une paire identique pour la mettre au centre ; depuis le pommier : « 🍎 Comparer avec un autre nombre » | arith (9e–10e) | EN COURS par la session principale (#v-venn, 05.12) ; attention : 84 est la valeur d'un défi de premiers (le pommier l'évite), prendre un autre second nombre en leçon |
 | 22 | Relatifs = tir à la corde : forces vertes (positifs, tirent à droite) contre forces rouges (négatifs, à gauche) ; une paire vert + rouge s'annule et disparaît : (+5) + (−3) → il reste +2 ; soustraire = RETOURNER les forces qu'on retire : (+2) − (−3) = retirer 3 rouges = ajouter 3 verts, donc − (−3) = + 3 ; des forces, pas des températures ni des étages (gênent pour additionner un négatif) ; l'élève construit le calcul, ajoute ou retire des forces, touche « Tirer ! » | reladd (9e), rel (10e–11e) | EN COURS par la session principale (#v-corde, 05.12) ; validé le 05.12, d'après un dossier de didactique interne de l'enseignant, non recopié) ; remplace le n° 17 pour l'addition et la soustraction ; après les six de 11e et la trigonométrie |
 

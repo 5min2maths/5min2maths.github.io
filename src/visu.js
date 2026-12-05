@@ -62,11 +62,10 @@ const VISU = (() => {
       tuyaux: "Un programme de calcul est une suite de tuyaux",
       ombre: "Thalès : l'ombre au soleil", echelle: "Trigonométrie : l'échelle contre le mur", /* 05.12 (idées validées n° 7 et 13) */
       unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
-      // 05.12 soir (idées validées n° 11, 12, 14, 15, 17, 18, 19, 20)
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
-      rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
+      rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
-      pctsucc: "Pourcentages successifs : +20 % puis −20 %, pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
+      pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -92,9 +91,8 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 // addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
-// 05.12 soir (idées validées, tools/visualisations.md « Validées le 05.12 ») : angles et parallèles (angles : 11e, Collège, MP)
-// relatifs (rel) : tir à la corde (addition, soustraction) puis film à l'envers (multiplication, idée n° 17)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre" }); // stats : MP (moyenne, médiane)
+// 05.12 soir : idées validées (tools/visualisations.md)
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -105,7 +103,6 @@ Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "de
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
   cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice",
   condbayes: "bayes", bayes: "bayes" });
-// 05.12 soir (idée n° 19) : statdesc (4e Collège, moyenne pondérée) : la moyenne = point d'équilibre (effectifs = piles de cubes)
 VISU.lesson.statdesc = "equilibre";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
@@ -113,16 +110,8 @@ VISU.lesson.statdesc = "equilibre";
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: "systeme", sysprob: "systeme", volcone: ["pyrcube", "archimede"], vol: "archimede", proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
-// 05.12 soir (idée validée n° 11) : disque (10e) : la roue (périmètre, comme la question Devine) puis les parts (aire)
-VISU.lesson.disque = ["roue", "disque"];
-// rotation (10e ; « isom » n'a pas de leçon active) : le papier calque et la punaise (idée n° 14)
-VISU.lesson.rotation = "calque";
-// affine (10e–11e) : le taxi (sens de a et b, idée n° 15) puis l'escalier (#v-pente)
-VISU.lesson.affine = ["taxi", "pente"];
-// pctvar (10e–11e) : pourcentages successifs (idée n° 18)
-VISU.lesson.pctvar = "pctsucc";
-// diagr (« Diagrammes et moyennes », 9e–10e) : la moyenne = point d'équilibre (idée n° 19)
-VISU.lesson.diagr = "equilibre";
+// 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
+Object.assign(VISU.lesson, { disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
