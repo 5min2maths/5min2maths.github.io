@@ -66,7 +66,7 @@ const VISU = (() => {
       paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
       rubans: "Diviser par une fraction : combien de morceaux dans le ruban ?", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
-      pctsucc: "Pourcentages successifs : +20 % puis −20 %, pas de retour au départ",
+      pctsucc: "Pourcentages successifs : +20 % puis −20 %, pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -94,7 +94,7 @@ VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir (idées validées, tools/visualisations.md « Validées le 05.12 ») : angles et parallèles (angles : 11e, Collège, MP)
 // relatifs (rel) : tir à la corde (addition, soustraction) puis film à l'envers (multiplication, idée n° 17)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre" }); // stats : MP (moyenne, médiane)
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -105,6 +105,8 @@ Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "de
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
   cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice",
   condbayes: "bayes", bayes: "bayes" });
+// 05.12 soir (idée n° 19) : statdesc (4e Collège, moyenne pondérée) : la moyenne = point d'équilibre (effectifs = piles de cubes)
+VISU.lesson.statdesc = "equilibre";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -119,6 +121,8 @@ VISU.lesson.rotation = "calque";
 VISU.lesson.affine = ["taxi", "pente"];
 // pctvar (10e–11e) : pourcentages successifs (idée n° 18)
 VISU.lesson.pctvar = "pctsucc";
+// diagr (« Diagrammes et moyennes », 9e–10e) : la moyenne = point d'équilibre (idée n° 19)
+VISU.lesson.diagr = "equilibre";
 
 // @paquet 12s — 04.12, Collège : Collège 1re–4e et MP (à partir de la 1re, jamais en 9e–11e) : parabole, cercle trigonométrique, vecteurs, réciproque, exponentielle contre linéaire,
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
@@ -3368,5 +3372,53 @@ VISU._h = (() => {
     Object.assign(ctl, { set, applique }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc });
+  // ---------- 19. La moyenne est le point d'équilibre d'une règle ----------
+  // Une règle graduée de 0 à 10 ; des cubes posés aux valeurs (3, 4, 4, 9, 10 : moyenne 6, pas au milieu des valeurs ni de la
+  // règle). L'élève déplace le pivot (curseur ou triangle à glisser) : la règle penche du côté où les écarts l'emportent ;
+  // équilibre quand le pivot est sur la moyenne (somme des écarts = 0). Toucher une graduation ajoute un cube, toucher une
+  // pile en retire un. Jamais les séries des défis de diagr (6 ; 6 ; 3, basket, notes 4/5/6) ni de stats (4 ; 5 ; 9).
+  const equilibre = (box) => {
+    const X0 = 24, U = 27, YR = 132, C = 16;
+    const st = { f: 5, n: [0, 0, 0, 1, 2, 0, 0, 0, 0, 1, 1] };
+    box.innerHTML = `<p class="vz-sens">La moyenne est le point d'équilibre : posée sur la moyenne, la règle tient en équilibre, les écarts à gauche et à droite se compensent.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 196" role="img" aria-label="une règle graduée avec des cubes, posée sur un pivot" style="touch-action:pan-y"></svg>
+      ${range("vz-f", "Déplace le pivot (ou glisse le triangle)", 0, 10, 0.1, st.f)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rf = box.querySelector(".vz-f input");
+    const vals = () => st.n.flatMap((k, v) => Array(k).fill(v)), moy = () => { const V = vals(); return V.reduce((a, b) => a + b, 0) / V.length; };
+    const ecarts = () => vals().map((v) => v - st.f), somme = () => ecarts().reduce((a, b) => a + b, 0);
+    const equil = () => Math.abs(st.f - moy()) <= 0.05 + 1e-9;
+    const ctl = { st, kind: "equilibre", moy, somme, equil, vals };
+    const draw = () => {
+      const S = somme(), eq = equil(), deg = eq ? 0 : cl(S * 2.2, -12, 12), px = X0 + st.f * U, V = vals();
+      let g = L(4, 186, 316, 186, "f-line", 1.5);
+      // pivot (triangle à glisser)
+      g += `<g data-h="pivot" style="cursor:grab;touch-action:none"><rect x="${(px - 22).toFixed(1)}" y="${YR + 2}" width="44" height="52" fill="transparent"/><polygon points="${P([[px, YR + 4], [px - 15, 186], [px + 15, 186]])}" class="vz-pivot" style="fill:${eq ? "#2b8f50" : "var(--ink-soft)"};stroke:var(--ink);stroke-width:1.2"/></g>`;
+      g += TC(px, YR + 46, nb(st.f, 1), 12, "#fff", 800);
+      // la règle et les cubes tournent autour du pivot
+      g += `<g class="vz-regle" data-deg="${deg.toFixed(3)}" transform="rotate(${deg.toFixed(2)} ${px.toFixed(1)} ${YR})">`;
+      g += `<rect x="${X0 - 10}" y="${YR - 4}" width="${10 * U + 20}" height="8" rx="2" style="fill:#e8c98a;stroke:#a07a45;stroke-width:1.2"/>`;
+      for (let v = 0; v <= 10; v++) g += L(X0 + v * U, YR - 4, X0 + v * U, YR + 1, "f-line", 1) + `<text x="${X0 + v * U}" y="${YR + 15}" text-anchor="middle" font-size="10" class="f-txt">${v}</text>`;
+      st.n.forEach((k, v) => { for (let j = 0; j < k; j++) g += `<rect x="${X0 + v * U - C / 2}" y="${YR - 4 - (j + 1) * (C + 1)}" width="${C}" height="${C}" rx="2" class="vz-cube" data-v="${v}" style="fill:${BLEU};fill-opacity:.8;stroke:#1d4f99;cursor:pointer"/>`; });
+      for (let v = 0; v <= 10; v++) g += `<rect x="${X0 + v * U - U / 2}" y="${YR - 62}" width="${U}" height="78" fill="transparent" data-v="${v}" class="vz-case" style="cursor:pointer"/>`;
+      g += `</g>`;
+      svg.innerHTML = g;
+      const ec = ecarts().map((e) => (e > 0 ? "+" : e < 0 ? "−" : "") + nb(Math.abs(e), 1)).join(" ; "), Sg = (S > 0 ? "+" : S < 0 ? "−" : "") + nb(Math.abs(S), 1);
+      let t = `<div>Valeurs : ${V.join(" ; ")} (${V.length} cubes). Pivot en <b>${nb(st.f, 1)}</b>.</div><div class="small">écarts au pivot : ${ec} ; somme ${Sg}</div>`;
+      if (eq) { const sum = V.reduce((a, b) => a + b, 0);
+        t += `<div><b class="vz-v">Équilibre en ${nb(moy(), 2)}</b> : les écarts à gauche et à droite se compensent.</div><div>moyenne = somme ÷ effectif = ${sum} ÷ ${V.length} = ${nb(moy(), 2)}</div>`
+          + `<div class="small muted">Touche la règle pour ajouter un cube, touche une pile pour en retirer un : où est le nouvel équilibre ?</div>`; }
+      else t += `<div class="small muted">La règle penche ${S > 0 ? "à droite" : "à gauche"} : les écarts ${S > 0 ? "à droite" : "à gauche"} l'emportent. Déplace le pivot jusqu'à l'équilibre.</div>`;
+      out.innerHTML = t;
+      if (+rf.value !== st.f) rf.value = st.f;
+    };
+    const set = (f) => { st.f = cl(Math.round(+f * 10) / 10, 0, 10); draw(); };
+    const ajoute = (v) => { if (st.n[v] >= 4 || vals().length >= 10) return false; st.n[v]++; draw(); return true; };
+    const retire = (v) => { if (!st.n[v] || vals().length <= 1) return false; st.n[v]--; draw(); return true; };
+    svg.addEventListener("click", (e) => { const c = e.target.closest && e.target.closest("[data-v]"); if (!c) return; const v = +c.dataset.v; if (st.n[v] && c.classList.contains("vz-cube")) retire(v); else ajoute(v); });
+    rf.addEventListener("input", () => set(rf.value));
+    poignees(svg, (id, x) => set((x - X0) / U));
+    Object.assign(ctl, { set, ajoute, retire, charge: (n) => { st.n = n.slice(); draw(); } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre });
 })();
