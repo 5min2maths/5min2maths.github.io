@@ -54,6 +54,7 @@ const VISU = (() => {
       galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
       riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
       matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
+      pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
     },
     COURT: { debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie" },
   };
@@ -61,6 +62,10 @@ const VISU = (() => {
 
 // @paquet 11 — leçons du CO et au-delà (01.12) : identités remarquables, Pythagore
 Object.assign(VISU.lesson, { idrem: "idrem", pyth: "pyth" });
+// 05.12 (demandes de l'enseignant du 04.12, n° 34 et 35) : le pommier (arith, premiers : 9e, 10e, 1re, MP) et la racine-prison
+// (rac, racprop : 10e, 11e, 1re, MP, 3e France) ; paquet « 11 », chargé par toutes les classes. La notion de décomposition
+// en facteurs premiers s'appelle « premiers » (« decomp » = décomposer une fonction, 2e Collège).
+Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", rac: "prison", racprop: "prison" });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: "deriv", tangente: "deriv" });
@@ -1995,4 +2000,189 @@ VISU._h = (() => {
   };
 
   Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi, matrice, bayes });
+})();
+
+// 05.12 (/app, demandes de l'enseignant du 04.12, tools/visualisations.md n° 34 et 35) : le pommier (arbre de
+// factorisation) et la racine-prison. Pas de ▶ ni de curseur : c'est l'élève qui fait pousser l'arbre et libère les
+// prisonniers, au toucher (boutons ÷ p, prisonniers touchés). Couleurs nature (tronc, feuillage, pommes) en style
+// direct dans le SVG : aucune règle CSS ajoutée (le premier écran ne grossit pas).
+(() => {
+  const { T, calme } = VISU._h;
+  const isP = (x) => { if (x < 2) return false; for (let k = 2; k * k <= x; k++) if (x % k === 0) return false; return true; };
+  const facteurs = (n) => { const f = []; for (let p = 2; n > 1; p++) while (n % p === 0) { f.push(p); n /= p; } return f; };
+  // 2 · 2 · 2 · 3 · 3 · 5 → 2³ · 3² · 5 (exposants en caractères, comme ailleurs dans les visualisations)
+  const SUP = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
+  const puissTxt = (ls) => { const c = new Map(); [...ls].sort((a, b) => a - b).forEach((x) => c.set(x, (c.get(x) || 0) + 1)); return [...c].map(([p, k]) => p + (k > 1 ? SUP[k] : "")).join(" · "); };
+  const fade = (dur, de, a) => (calme() ? "" : `<animate attributeName="opacity" from="${de}" to="${a}" dur="${dur}s" fill="freeze"/>`);
+
+  // ---------- 34. Arbre de factorisation = pommier ----------
+  // Le nombre au pied du tronc ; à chaque noeud, l'élève divise par un nombre premier (boutons ÷ 2, 3, 5, 7) : la branche
+  // se dédouble, le facteur premier devient une pomme rouge (elle ne pousse plus), le quotient continue le tronc. Quand
+  // le haut du tronc est premier, c'est la dernière pomme. On cueille : 360 = 2³ · 3² · 5. « Recommencer autrement » :
+  // un autre ordre de divisions donne les mêmes pommes (unicité). Jamais 84 ni 90 (défis de premiers) ; arith : PPMC
+  // et PGDC (6 et 8, 12 × 18).
+  const POM = [360, 252, 1000], PR = [2, 3, 5, 7];
+  const COUL = { tronc: "#8a5a2b", feuil: "#3f9a4a", pomme: "#d6322e", queue: "#5a3a16" };
+  const pommier = (box) => {
+    const st = { n: POM[0], div: [], cueilli: false, runs: [], msg: "" };
+    box.innerHTML = `<p class="vz-sens">Chaque branche se divise par un nombre premier. Un nombre premier devient une pomme : il ne pousse plus.</p>
+      <div class="seg vz-mode" role="group" aria-label="nombre">${POM.map((v, i) => `<button type="button" data-m="${v}" aria-pressed="${!i}">${v}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="pommier : arbre de factorisation"></svg>
+      <div class="seg vz-div" role="group" aria-label="diviser par" style="justify-content:center"></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bt = box.querySelector(".vz-div");
+    const cur = () => st.div.length ? st.div[st.div.length - 1].r : st.n;
+    const fini = () => isP(cur());
+    const pommes = () => fini() ? st.div.map((d) => d.p).concat(cur()) : st.div.map((d) => d.p);
+    const ctl = { st, kind: "pommier", isP, facteurs, cur, fini, pommes };
+    const draw = () => {
+      // l'arbre grandit : la figure s'allonge d'un étage à chaque division (pas de grand vide au départ)
+      const k = st.div.length, nn = k + 1, dy = 44, H = 104 + (nn - 1) * dy + (st.cueilli ? 52 : 0), G = H - (st.cueilli ? 52 : 14);
+      const X = (i) => 160 + (i % 2 ? 9 : -9), Y = (i) => G - 34 - i * dy;
+      const cote = (i) => (i % 2 ? 1 : -1); // côté de la pomme de la division i : gauche, droite, gauche… (le tronc penche de l'autre côté)
+      const PX = (i) => X(i) + cote(i) * 74, PY = (i) => Y(i) - dy * 0.55;
+      let g = "";
+      // feuillage : il grandit avec l'arbre (un disque vert pâle par étage, derrière tout)
+      for (let i = 1; i < nn; i++) g += `<circle cx="${X(i)}" cy="${(Y(i) - 4).toFixed(1)}" r="${Math.min(52, 40 + 4 * i)}" style="fill:${COUL.feuil};opacity:0.22"/>`;
+      for (let i = 0; i < k; i++) g += `<circle cx="${PX(i)}" cy="${PY(i).toFixed(1)}" r="30" style="fill:${COUL.feuil};opacity:0.22"/>`;
+      // sol, tronc, branches
+      g += `<line x1="70" y1="${G}" x2="250" y2="${G}" style="stroke:${COUL.queue};stroke-width:2;opacity:.5"/>`;
+      g += `<path d="M${X(0)},${Y(0)}${Array.from({ length: k }, (_, i) => ` L${X(i + 1)},${Y(i + 1).toFixed(1)}`).join("")}" style="fill:none;stroke:${COUL.tronc};stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>`;
+      g += `<polygon points="140,${G} 180,${G} ${X(0) + 5},${Y(0)} ${X(0) - 5},${Y(0)}" style="fill:${COUL.tronc}"/>`; // pied du tronc, évasé
+      for (let i = 0; i < k; i++) g += `<line x1="${X(i)}" y1="${Y(i)}" x2="${PX(i)}" y2="${PY(i).toFixed(1)}" class="vz-branche" style="stroke:${COUL.tronc};stroke-width:5;stroke-linecap:round"/>`;
+      // une pomme : rouge, queue et petite feuille, le nombre en blanc
+      const pomme = (x, y, v, cls, anim) => `<g class="${cls}" data-v="${v}">${anim ? fade(0.5, 0, 1) : ""}<line x1="${x}" y1="${y - 14}" x2="${x + 2}" y2="${y - 21}" style="stroke:${COUL.queue};stroke-width:2"/><ellipse cx="${x + 7}" cy="${y - 19}" rx="5" ry="2.5" style="fill:${COUL.feuil}"/><circle cx="${x}" cy="${y}" r="15" style="fill:${COUL.pomme};stroke:#8f1d1a;stroke-width:1"/>` + T(x, y + 5, String(v), "middle", v > 9 ? 12 : 14, "f-txt vz-on") + "</g>";
+      const noeud = (x, y, v, on) => { const w = 12 + 8.4 * String(v).length; return `<g class="vz-noeud" data-v="${v}"><rect x="${(x - w / 2).toFixed(1)}" y="${y - 13}" width="${w.toFixed(1)}" height="26" rx="8" style="fill:var(--card);stroke:${on ? "var(--blue)" : COUL.tronc};stroke-width:${on ? 2.6 : 1.6}"/>` + T(x, y + 5, String(v), "middle", 14, "f-txt vz-lab") + "</g>"; };
+      if (!st.cueilli) for (let i = 0; i < k; i++) g += pomme(PX(i), PY(i), st.div[i].p, "vz-pomme", i === k - 1);
+      for (let i = 0; i < nn; i++) { const v = i ? st.div[i - 1].r : st.n;
+        if (i === nn - 1 && fini() && nn > 1) { if (!st.cueilli) g += pomme(X(i), Y(i) - 4, v, "vz-pomme", true); }
+        else g += noeud(X(i), Y(i), v, i === nn - 1 && !fini()); }
+      // panier : les pommes cueillies, rangées
+      if (st.cueilli) { const ps = pommes().sort((a, b) => a - b), w = 36, x0 = 160 - ((ps.length - 1) * w) / 2;
+        g += `<path d="M${x0 - 26},${G + 12} L${x0 + (ps.length - 1) * w + 26},${G + 12} L${x0 + (ps.length - 1) * w + 14},${G + 46} L${x0 - 14},${G + 46} Z" style="fill:#c79a5b;stroke:${COUL.tronc};stroke-width:1.5"/>`;
+        ps.forEach((v, i) => { g += pomme(x0 + i * w, G + 22, v, "vz-panier", true); }); }
+      svg.setAttribute("viewBox", `0 0 320 ${H}`); svg.innerHTML = g;
+      // boutons ÷ p (seulement tant qu'il reste un noeud qui pousse)
+      bt.innerHTML = fini() ? (st.cueilli ? `<button type="button" class="vz-autre">🔁 Recommencer autrement</button>` : `<button type="button" class="vz-cueille">🧺 Cueillir les pommes</button>`)
+        : PR.map((p) => `<button type="button" data-p="${p}" aria-label="diviser ${cur()} par ${p}">÷ ${p}</button>`).join("");
+      bt.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => divise(+b.dataset.p)));
+      if (bt.querySelector(".vz-cueille")) bt.querySelector(".vz-cueille").onclick = () => cueille();
+      if (bt.querySelector(".vz-autre")) bt.querySelector(".vz-autre").onclick = () => autre();
+      // texte : l'égalité en cours, puis la cueillette
+      const egal = st.div.length ? `${st.n} = ${st.div.map((d) => d.p).join(" · ")} · ${fini() ? "<b>" + cur() + "</b>" : cur()}` : "";
+      let t = st.msg ? `<div class="small vz-msg">${st.msg}</div>` : "";
+      if (!st.div.length) t += `<div class="small muted">Touche un nombre premier qui divise <b>${st.n}</b> : la branche se dédouble.</div>`;
+      else if (!fini()) t += `<div>${egal}</div><div class="small muted">${cur()} n'est pas premier : il pousse encore. Divise-le.</div>`;
+      else if (!st.cueilli) t += `<div>${egal}</div><div class="small">${cur()} est premier : c'est la dernière pomme. Il ne reste que des pommes : cueille-les !</div>`;
+      else {
+        t += `<div>${st.n} = ${pommes().sort((a, b) => a - b).join(" · ")} = <b class="vz-v">${puissTxt(pommes())}</b></div>`;
+        const ordre = st.div.map((d) => d.p).join(","), av = st.runs.slice(0, -1);
+        if (!av.length) t += `<div class="small">Les pommes, ce sont les facteurs premiers de ${st.n}. Recommence en divisant dans un autre ordre : obtiendras-tu d'autres pommes ?</div>`;
+        else if (av.some((r) => r === ordre)) t += `<div class="small">Même chemin que la fois d'avant : commence par une autre division.</div>`;
+        else t += `<div class="small vz-fin"><b>Autre chemin, mêmes pommes !</b> Quel que soit l'ordre des divisions, on cueille toujours ${puissTxt(pommes())} : la décomposition en facteurs premiers est unique.</div>`;
+      }
+      out.innerHTML = t;
+    };
+    const divise = (p) => {
+      const x = cur(); if (st.cueilli || fini()) return false;
+      if (x % p) { st.msg = `${x} n'est pas divisible par ${p} : cette branche ne pousse pas. Essaie un autre nombre premier.`; draw(); return false; }
+      st.msg = ""; st.div.push({ p, r: x / p }); draw(); return true;
+    };
+    const cueille = () => { if (!fini() || st.cueilli) return false; st.cueilli = true; st.runs.push(st.div.map((d) => d.p).join(",")); draw(); return true; };
+    const autre = () => { st.div = []; st.cueilli = false; st.msg = ""; draw(); };
+    box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.n = +b.dataset.m; st.runs = []; autre(); }));
+    Object.assign(ctl, { divise, cueille, autre, mode: (n) => box.querySelector('.vz-mode button[data-m="' + n + '"]').click(), set: () => {} });
+    draw(); box.__visu = ctl; return ctl;
+  };
+
+  // ---------- 35. La racine est une prison ----------
+  // Sous le radical, les facteurs premiers sont les prisonniers : √72 = √(2 · 2 · 2 · 3 · 3). L'élève touche deux
+  // prisonniers IDENTIQUES (trois pour la racine cubique) : l'un se libère et passe devant la racine, l'autre (les
+  // autres) se sacrifie et disparaît, car √(2 · 2) = 2. Ceux qui sont sortis se multiplient : √72 = 6√2 ; ∛54 = 3∛2.
+  // Deux prisonniers différents : « Il faut deux prisonniers identiques ». Décor sobre (barreaux). Au plus 5 prisonniers
+  // (cases de 41 unités, zones tactiles ≈ 38 × 110 px à 360 px). Dans une leçon (racprop : le défi 2 demande √72 = a√2),
+  // 72 est remplacé par 48 : jamais la réponse d'un défi.
+  const PRI = { 2: [72, 180, 200], 3: [54, 250, 24] };
+  const RAD = { 2: "√", 3: "∛" };
+  const prison = (box) => {
+    const lecon = !!(box.closest && box.closest(".lesson-card"));
+    const L2 = lecon ? [48, 180, 200] : PRI[2];
+    const st = { m: 2, n: L2[0], dedans: [], dehors: [], sel: [], msg: "", parti: null, uid: 0 };
+    const nombres = () => (st.m === 2 ? L2 : PRI[3]);
+    box.innerHTML = `<p class="vz-sens">Sous la racine, les facteurs premiers sont des prisonniers. Deux prisonniers identiques : l'un sort, l'autre se sacrifie.</p>
+      <div class="seg vz-mode" role="group" aria-label="racine"><button type="button" data-m="2" aria-pressed="true">√ carrée : 2 identiques</button><button type="button" data-m="3" aria-pressed="false">∛ cubique : 3 identiques</button></div>
+      <div class="seg vz-nb" role="group" aria-label="nombre sous la racine"></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 176" role="img" aria-label="racine dessinée comme une prison, facteurs premiers derrière les barreaux"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), nbx = box.querySelector(".vz-nb");
+    const reste = () => st.dedans.reduce((a, q) => a * q.v, 1), devant = () => st.dehors.reduce((a, v) => a * v, 1);
+    // encore un groupe de m prisonniers identiques ?
+    const groupe = () => { const c = {}; st.dedans.forEach((q) => (c[q.v] = (c[q.v] || 0) + 1)); return Object.keys(c).some((v) => c[v] >= st.m); };
+    const ecrit = (a, r) => (r === 1 ? String(a) : (a === 1 ? "" : a) + RAD[st.m] + r); // 6√2, √2, 6
+    const ctl = { st, kind: "prison", reste, devant, groupe, ecrit, PRI, L2 };
+    const charge = (n) => { st.n = n; st.dedans = facteurs(n).map((v) => ({ v, id: ++st.uid })); st.dehors = []; st.sel = []; st.msg = ""; st.parti = null; st.etapes = []; };
+    const draw = () => {
+      nbx.innerHTML = nombres().map((v) => `<button type="button" data-n="${v}" aria-pressed="${v === st.n}">${RAD[st.m]}${v}</button>`).join("");
+      nbx.querySelectorAll("button").forEach((b) => (b.onclick = () => { charge(+b.dataset.n); draw(); }));
+      const n = st.dedans.length, x0 = 100, w = 41, Y0 = 30, Y1 = 150, cy = 98; // 5 cases : 100 + 5 · 41 + 6 = 311 < 320
+      let g = "";
+      // devant la racine : les libérés (cercles bleus) et leur produit
+      st.dehors.forEach((v, i) => { const x = st.dehors.length > 1 ? 15 + i * 36 : 40, nouveau = i === st.dehors.length - 1 && st.parti;
+        g += `<g class="vz-libre" data-v="${v}">${nouveau ? fade(0.5, 0, 1) : ""}<circle cx="${x}" cy="${cy}" r="13" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:2"/>` + T(x, cy + 5, String(v), "middle", 14, "f-txt vz-lab") + "</g>";
+        if (i) g += T(x - 18, cy + 5, "·", "middle", 16, "f-txt"); });
+      if (st.dehors.length > 1) g += T(33, cy + 34, "= " + devant(), "middle", 13, "f-txt f-blue");
+      // la prison : le radical, toit, sol, barreaux
+      const xr = x0 + Math.max(1, n) * w + 6;
+      g += `<path d="M70,${cy + 4} L78,${cy - 2} L90,${Y1} L${x0 - 6},${Y0} L${Math.max(xr, x0 + 60)},${Y0}" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
+      if (st.m === 3) g += T(76, cy - 12, "3", "middle", 12, "f-txt vz-lab");
+      g += `<line x1="${x0 - 2}" y1="${Y1}" x2="${Math.max(xr, x0 + 60)}" y2="${Y1}" style="stroke:var(--ink-soft);stroke-width:2"/>`;
+      for (let i = 0; i <= Math.max(1, n); i++) g += `<line x1="${x0 + i * w}" y1="${Y0 + 3}" x2="${x0 + i * w}" y2="${Y1}" class="vz-barreau" style="stroke:var(--ink-soft);stroke-width:2.5;opacity:.55"/>`;
+      // le sacrifié (les sacrifiés) : un fantôme qui s'efface
+      if (st.parti && !calme()) st.parti.fant.forEach((i) => { const x = x0 + w / 2 + Math.min(i, Math.max(0, n - 1)) * w; g += `<g style="pointer-events:none"><circle cx="${x}" cy="${cy}" r="15" style="fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:3 3">${fade(0.9, 0.9, 0)}</circle></g>`; });
+      // les prisonniers (zones tactiles : la case entière entre deux barreaux)
+      st.dedans.forEach((q, i) => { const x = x0 + w / 2 + i * w, on = st.sel.includes(q.id);
+        g += `<g class="vz-pris" data-id="${q.id}" data-v="${q.v}" role="button" tabindex="0" aria-label="prisonnier ${q.v}${on ? ", choisi" : ""}" style="cursor:pointer"><rect x="${x - w / 2 + 2}" y="${Y0 + 4}" width="${w - 4}" height="${Y1 - Y0 - 6}" style="fill:${on ? "var(--gold-soft)" : "transparent"}"/>`
+          + `<circle cx="${x}" cy="${cy - 22}" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/><circle cx="${x}" cy="${cy + 6}" r="15" style="fill:var(--card);stroke:${on ? "var(--gold-deep)" : "var(--ink)"};stroke-width:${on ? 3 : 1.6}"/>`
+          + T(x, cy + 11, String(q.v), "middle", 14, "f-txt vz-lab") + "</g>"; });
+      if (!n) g += T(x0 + 30, cy + 5, "vide", "middle", 12, "f-txt muted");
+      svg.innerHTML = g;
+      svg.querySelectorAll(".vz-pris").forEach((e) => { e.onclick = () => touche(+e.dataset.id); e.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); touche(+e.dataset.id); } }; });
+      // texte
+      const f0 = facteurs(st.n), r = reste(), a = devant(), R = RAD[st.m];
+      let t = `<div>${R}${st.n} = ${R}(${f0.join(" · ")})</div>`;
+      st.etapes.forEach((e) => { t += `<div>= ${e}</div>`; });
+      if (st.msg) t += `<div class="small vz-msg">${st.msg}</div>`;
+      if (groupe()) t += `<div class="small muted">Touche ${st.m === 2 ? "deux" : "trois"} prisonniers identiques.</div>`;
+      else if (st.dehors.length) t += `<div><b class="vz-v">${R}${st.n} = ${ecrit(a, r)}</b></div><div class="small vz-fin">${r === 1 ? "Tout le monde est sorti : " + st.n + " est un " + (st.m === 2 ? "carré" : "cube") + " parfait." : "Plus de " + (st.m === 2 ? "paire" : "groupe de trois") + " : " + (st.dedans.length > 1 ? "ceux qui restent restent" : "le " + r + " reste") + " sous la racine. " + (st.dehors.length > 1 ? "Ceux qui sont sortis se multiplient devant : " + st.dehors.join(" · ") + " = " + a + "." : "Le " + a + " sorti reste devant.")}</div>`;
+      else t += `<div class="small">Aucun groupe de ${st.m === 2 ? "deux" : "trois"} : ${R}${st.n} ne se simplifie pas.</div>`;
+      out.innerHTML = t;
+    };
+    // toucher un prisonnier : on le choisit ; m identiques choisis → l'un sort, les autres disparaissent
+    const touche = (id) => {
+      const q = st.dedans.find((z) => z.id === id); if (!q) return false;
+      st.parti = null;
+      if (st.sel.includes(id)) { st.sel = st.sel.filter((z) => z !== id); st.msg = ""; draw(); return false; }
+      const v0 = st.sel.length ? st.dedans.find((z) => z.id === st.sel[0]).v : q.v;
+      if (q.v !== v0) { st.sel = []; st.msg = `Il faut ${st.m === 2 ? "deux" : "trois"} prisonniers identiques : un ${v0} et un ${q.v}, ça ne marche pas.`; draw(); return false; }
+      st.sel.push(id); st.msg = "";
+      if (st.sel.length < st.m) { if (st.m === 3) st.msg = st.sel.length === 1 ? "" : `Encore un ${q.v} !`; draw(); return false; }
+      const idx = st.sel.map((z) => st.dedans.findIndex((p) => p.id === z)).sort((a, b) => a - b);
+      st.dedans = st.dedans.filter((z) => !st.sel.includes(z.id)); st.sel = []; st.dehors.push(q.v);
+      st.parti = { v: q.v, fant: idx };
+      const R = RAD[st.m], r = reste(), a = devant();
+      // étape écrite : 2√(2 · 3 · 3), puis 2 · 3 · √2 (et enfin 6√2) ; un seul sorti : 3∛2 directement
+      const sous = r === 1 ? "" : R + (st.dedans.length > 1 ? "(" + st.dedans.map((z) => z.v).join(" · ") + ")" : r);
+      st.etapes.push(st.dehors.length > 1 ? st.dehors.join(" · ") + (sous ? " · " + sous : "") : (sous ? a + sous : String(a)));
+      st.msg = st.dehors.length === 1 ? `${R}(${Array(st.m).fill(q.v).join(" · ")}) = ${q.v} : un ${q.v} sort devant la racine, ${st.m === 2 ? "l'autre se sacrifie" : "les deux autres se sacrifient"}.` : `Un ${q.v} de plus sort devant la racine.`;
+      if (!groupe() && st.dehors.length > 1) st.etapes.push(ecrit(a, r));
+      draw(); return true;
+    };
+    box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.m = +b.dataset.m; charge(nombres()[0]); draw(); }));
+    Object.assign(ctl, { touche, charge: (n) => { charge(n); draw(); }, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(),
+      // pour les tests : toucher le prisonnier n° i (dans l'ordre affiché)
+      tap: (i) => touche(st.dedans[i] && st.dedans[i].id), set: () => {} });
+    charge(st.n); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { pommier, prison });
 })();

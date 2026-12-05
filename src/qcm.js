@@ -390,24 +390,39 @@ function ftCap(all) {
   return all.filter((r) => pick.includes(r));
 }
 /* 30.11 soir : plus de durée affichée (ftMin retiré ; FT_SEC gardé pour mémoire) */
-function screenFull() {
+/* 05.12 (revue des élèves Claude du 05.12, n° 5 : tâche unique du jour J−3 « Test complet · 7 questions ») : lancé comme
+   tâche du jour (programme du Jour J, startPrepTask("complet") → screenFull(true)), le test complet s'arrête après FT_DAY
+   questions : l'étape du jour est faite, la suite se reprend quand l'élève veut (Jour J → Test complet), sans limite. */
+const FT_DAY = 5;
+let ftStop = null; // indice de la question où s'arrête la part du jour (null : test complet ouvert depuis la page Jour J)
+function screenFull(dayTask) {
   if (!Engine.prepActive(state)) return screenHome();
-  const F = ftState(), n = F.rows.length;
+  const F = ftState(), n = F.rows.length, part = dayTask && n - F.i > FT_DAY ? FT_DAY : 0;
   if (F.done && F.i >= n) return ftGrid();
   h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet ${state.prep.ids.length > 1 ? "de l'évaluation" : "de la notion"}</h2>
-  <div class="card stack"><p>${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
-  <p class="small muted">Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras à la question où tu t'es arrêté·e. À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
+  <div class="card stack"><p>${part ? `Aujourd'hui : <b>${part} questions</b> (le test en compte ${n}), <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.` : `${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.`}</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
+  <p class="small muted">${part ? "La suite du test se fait quand tu veux, dans Jour J : tu reprendras à la question suivante." : "Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras à la question où tu t'es arrêté·e."} À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
   ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b>.</p>` : ""}</div>
   <button class="btn-primary btn-big" id="ftgo">${F.i > 0 ? "Reprendre (question " + (F.i + 1) + " sur " + n + ")" : "Commencer"}</button>
   ${F.i > 0 ? '<button class="btn-ghost" id="ftnew">Recommencer depuis le début</button>' : ""}
   <button class="btn-ghost" id="back">Retour</button>`);
-  document.getElementById("ftgo").onclick = () => ftNext();
-  const nw = document.getElementById("ftnew"); if (nw) nw.onclick = () => { ftState(true); save(); ftNext(); };
-  document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
+  document.getElementById("ftgo").onclick = () => { ftStop = part ? F.i + part : null; ftNext(); };
+  const nw = document.getElementById("ftnew"); if (nw) nw.onclick = () => { const G = ftState(true); ftStop = dayTask && G.rows.length > FT_DAY ? FT_DAY : null; save(); ftNext(); };
+  document.getElementById("back").onclick = () => { ftStop = null; homeTab = "test"; screenHome(); };
 }
 function ftNext() {
   const F = ftState(), n = F.rows.length;
-  if (F.i >= n) { F.done = day(); if (typeof prepMark === "function") prepMark("complet"); save(); return ftGrid(true); }
+  if (F.i >= n) { ftStop = null; F.done = day(); if (typeof prepMark === "function") prepMark("complet"); save(); return ftGrid(true); }
+  if (ftStop !== null && F.i >= ftStop) { // part du jour faite : étape cochée, la suite plus tard
+    ftStop = null; if (typeof prepMark === "function") prepMark("complet"); save();
+    const ok = Object.values(F.res).filter((x) => x === 1).length;
+    h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Étape du jour faite ✓</h2>
+    <div class="card stack"><p>${F.i} questions sur ${n} : <b>${ok}</b> juste${ok > 1 ? "s" : ""}.</p><p class="small muted">Il en reste ${n - F.i}. Reprends le test complet quand tu veux, dans Jour J : il te dira tout ce qui reste à revoir.</p></div>
+    <button class="btn-primary" id="fthome">Retour à l'accueil</button><button class="btn-ghost" id="ftmore">Continuer le test maintenant</button>`);
+    document.getElementById("fthome").onclick = () => screenHome();
+    document.getElementById("ftmore").onclick = () => ftNext();
+    return;
+  }
   const row = F.rows[F.i], q = jjBuild(row, [2, 3, 1]);
   if (!q) { F.i++; save(); return ftNext(); }
   F.lvs[row.cid] = q.d; (F.qid = F.qid || {})[row.cid] = q.id || row.id; save();

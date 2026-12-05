@@ -1903,7 +1903,13 @@ const Engine = {
     const week = this.weekId(), H = this.weeklySync(state);
     /* 26.11 (revue p6, n° 2 : Hugo 6e, leçon « 0,5 × 0,5 » puis un problème de niveau 4 sur une notion jamais travaillée) :
        seulement une notion déjà travaillée (seen, maîtrise > 0) ou du chapitre « en classe » ; jamais de leçon avant. */
-    const worked = (id) => { const s = state.notions[id]; return this.nowHas(state, id) || (s && s.seen > 0 && s.m > 0); };
+    /* 05.12 (revue des élèves du 05.12, n° 3 : Noah, juin de 11e, Problème « fraction 2/5 en nombre décimal », notion de 9e,
+       alors que ses notions de 11e étaient « vu » au positionnement sans séance) : une notion DE L'ANNÉE validée au
+       positionnement (statut « vu ») compte comme travaillée (pas de leçon à faire avant) ; elle passe ainsi avant les reprises.
+       Les reprises (notions des années précédentes) ne restent qu'en dernier recours, quand aucune notion de l'année n'a de
+       problème (début d'année). */
+    const g = state.profile.grade, yr = (id) => { try { const p = placeOf(NOTIONS.find((n) => n.id === id), state.profile); return p ? p[0] : g; } catch (e) { return g; } };
+    const worked = (id) => { const s = state.notions[id]; return this.nowHas(state, id) || (s && s.seen > 0 && s.m > 0) || (s && s.status === "vu" && yr(id) === g); };
     const ids = this.eligible(state).filter((id) => hasProb(id) && worked(id));
     if (!ids.length) return null;
     /* revue p6, n° 1 (Yanis, Emma : problème tiré à l'accueil avant le choix du chapitre « en classe ») : le choix de la semaine
@@ -1914,7 +1920,6 @@ const Engine = {
     const r = state.elo.r, m = (id) => (state.notions[id] || {}).m || 0;
     // 24.11 (auteur en 4e : « une factorisation vraiment simple ») : un vrai défi. Notions de l'année ou de l'année
     // précédente d'abord (les plus anciennes pénalisées) ; difficulté visée au-dessus du Mathélo (+150), plus faciles pénalisées.
-    const g = state.profile.grade, yr = (id) => { try { const p = placeOf(NOTIONS.find((n) => n.id === id), state.profile); return p ? p[0] : g; } catch (e) { return g; } };
     /* 26.11 (revue p4, n° 7) : notion de l'année (catalogue, current) avant toute autre. Rangs (revue p6, n° 1) : 0 = notion de
        l'année (placeOf = classe) du chapitre « en classe », 1 = autre notion de l'année, 2 = reprise du chapitre en classe,
        3 = reprise du catalogue de l'année, 4 = autre. L'écart d'année est pénalisé dès 1 an. */

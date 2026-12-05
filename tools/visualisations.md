@@ -11,7 +11,7 @@ jamais en 9e–11e ; « 14 » = 3e–4e Collège, MP 3e–4e, France), ses tests
 
 Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant l'ouverture ; ★★ = CO 9e–10e ; ★ = plus tard.
 
-## Déjà faites (35 liens)
+## Déjà faites (37 liens)
 | Lien | Idée | Leçons |
 |---|---|---|
 | #v-idrem | identités remarquables : rectangles qui se recomposent | idrem (11e) |
@@ -49,6 +49,8 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 | #v-foisi | 1 et z = 3 + i multipliés par i : quarts de tour, i² = −1, i⁴ = 1, même distance à O (04.12, Collège 3e–4e) | cplxalg, cplxtrig, cplxeq |
 | #v-matrice | carré unité → parallélogramme, quadrillage transformé, colonnes = images de e₁, e₂, aire × \|det\| : étire (det 3), glisse (1), miroir (−3), écrase (0) (04.12, Collège 3e–4e) | matrices, translin, appllin |
 | #v-bayes | carré unité découpé : malades p (2–50 %), test 80 % / 10 % faux positifs, aires = produits, on garde les +, P(M sachant +) (04.12, Collège 3e–4e) | condbayes, bayes |
+| #v-pommier | arbre de factorisation = pommier : l'élève divise par 2, 3, 5 ou 7 (boutons) ; la branche se dédouble, un premier devient une pomme rouge ; on cueille : 360 = 2³ · 3² · 5 (aussi 252, 1000) ; « Recommencer autrement » : autre chemin, mêmes pommes (unicité) ; pas de ▶ (c'est l'élève qui fait pousser) (05.12, demande de l'enseignant) | arith, premiers (la notion « decomp » est la décomposition de fonctions, 2e Collège) |
+| #v-prison | la racine est une prison : √72 = √(2 · 2 · 2 · 3 · 3), l'élève touche deux prisonniers identiques → l'un sort, l'autre se sacrifie ; 2 · 3 = 6 devant : 6√2 ; ∛ : trois identiques (∛54 = 3∛2, ∛250, ∛24) ; deux différents → « Il faut deux prisonniers identiques » ; en leçon, 72 remplacé par 48 (défi 2 de racprop : √72 = a√2) (05.12, demande de l'enseignant) | rac, racprop |
 
 ## CO 11e (★★★, classe pilote)
 1. ~~**Factorisation = rectangle à reconstituer**~~ FAIT 04.12 : x² + 5x + 6 en tuiles (carré, barres, unités) → rectangle (x + 2)(x + 3). [factor]
@@ -90,8 +92,8 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 31. **PGDC = le plus grand carré qui pave le rectangle** (algorithme d'Euclide en carrés). [arith]
 32. **Puissances = doublements** (grain de riz sur l'échiquier). [puiss]
 33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc]
-34. **Arbre de factorisation = pommier** (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
-35. **La racine est une prison** (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
+34. ~~**Arbre de factorisation = pommier**~~ FAIT 05.12 (#v-pommier, leçons arith et premiers) (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
+35. ~~**La racine est une prison**~~ FAIT 05.12 (#v-prison, leçons rac et racprop ; le branchement pommier → prison reste à faire) (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
 
 ## France
 Reprendre les mêmes visualisations là où la notion existe en France (fractions, relatifs, Pythagore, Thalès, fonctions,

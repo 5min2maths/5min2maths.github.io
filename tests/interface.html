@@ -119,6 +119,16 @@ state.history.push({date:day(),n:1,score:1});ok(/écran d'accueil/.test(returnCa
 UI.installLater=day();ok(returnCard()==="","9 « plus tard » : plus rien");
 state.history.unshift({date:addDays(day(),-2),n:1,score:1});ok(!/rappel/.test(returnCard()),"9 plus de carte rappel");
 screenSettings();ok(!/Un rappel chaque jour/.test(app.textContent),"9 pas de rappel dans les réglages");
+// 9 bis (05.12) : Android hors Chrome (Opera…) → conseil d'ouvrir dans Chrome ; Chrome Android et iPhone → rien
+{const ua0=Object.getOwnPropertyDescriptor(Navigator.prototype,"userAgent"),setUA=(u)=>Object.defineProperty(navigator,"userAgent",{get:()=>u,configurable:true});
+ const UAS={opera:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 OPR/85.0.0.0",
+  firefox:"Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0",
+  chrome:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+  samsung:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36",
+  iphone:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/132.0 Mobile/15E148 Safari/605.1.15"};
+ try{for(const [k,u] of Object.entries(UAS)){setUA(u);delete UI.installed;const c=installCard("bilan"),oui=/ouvre ce site dans <b>Chrome<\/b>/.test(c)&&/Sauvegarder ou transférer/.test(c);
+   ok(oui===(k==="opera"||k==="firefox"),"9 bis install "+k+" : conseil Chrome "+(oui?"affiché":"absent"));}}
+ finally{delete navigator.userAgent;if(navigator.userAgent!==(ua0&&ua0.get.call(navigator)))fails.push("9 bis : UA non rétabli");}}
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
