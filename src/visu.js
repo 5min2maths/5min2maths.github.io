@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille",
     },
     COURT: { taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn"];
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3510,5 +3510,56 @@ VISU._h = (() => {
     Object.assign(ctl, { set, coupe, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe });
+  // ---------- 22. Fractions = parts d'une barre : découper pour avoir des parts de même taille ----------
+  // Deux barres (a/b en haut, c/d en bas). L'élève redécoupe chaque part en k (− / +) : quand les parts ont la même taille,
+  // « égales » se voit (même longueur coloriée) et « additionner » devient possible (mettre bout à bout). Jamais 1/3 + 1/4
+  // (Devine de fracadd), 1/4 et 1/6, 2/3 et 3/5, 3/8 et 5/12 (défis), 2/3 et 4/6, 3/4 → 12 (fracsimp).
+  const parts = (box) => {
+    const CAS = [["+", 1, 2, 1, 3], ["+", 1, 4, 3, 8], ["+", 2, 7, 1, 2], ["=", 3, 5, 6, 10], ["=", 4, 6, 6, 9]];
+    const W = 280, X0 = 20, Y1 = 30, Y2 = 104, Y3 = 192, H = 34;
+    const st = { i: 0, k1: 1, k2: 1, bout: false };
+    box.innerHTML = `<p class="vz-sens">On ne compare et on n'additionne que des parts de même taille : redécoupe les parts jusqu'à ce qu'elles soient pareilles.</p>
+      <div class="seg vz-mode" role="group" aria-label="calcul">${CAS.map(([o, a, b, c, d], i) => `<button type="button" data-m="${i}" aria-pressed="${!i}">${a}/${b} ${o === "+" ? "+" : "et"} ${c}/${d}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="deux barres partagées en parts"></svg>
+      <div class="seg vz-k" style="justify-content:center"></div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bk = box.querySelector(".vz-k");
+    const cas = () => { const [o, a, b, c, d] = CAS[st.i]; return { o, a, b, c, d, n1: b * st.k1, n2: d * st.k2 }; };
+    const pareil = () => { const { n1, n2 } = cas(); return n1 === n2; };
+    const pgcd = (x, y) => (y ? pgcd(y, x % y) : x);
+    const ctl = { st, kind: "parts", cas, pareil, CAS };
+    const barre = (y, num, den, k, col, lab) => {
+      const n = den * k, w = W / n; let g = TC(X0, y - 6, lab, 12, col, 800, "start");
+      for (let j = 0; j < n; j++) g += `<rect x="${(X0 + j * w).toFixed(2)}" y="${y}" width="${w.toFixed(2)}" height="${H}" class="vz-part" data-c="${j < num * k ? 1 : 0}" style="fill:${j < num * k ? col : "var(--card,#fff)"};fill-opacity:${j < num * k ? 0.7 : 1};stroke:var(--ink);stroke-width:${j % k === 0 ? 1.6 : 0.6}"/>`;
+      return g;
+    };
+    const draw = () => {
+      const { o, a, b, c, d, n1, n2 } = cas(), eg = pareil();
+      let g = barre(Y1, a, b, st.k1, OR, `${a}/${b}${st.k1 > 1 ? " = " + a * st.k1 + "/" + n1 : ""}`) + barre(Y2, c, d, st.k2, BLEU, `${c}/${d}${st.k2 > 1 ? " = " + c * st.k2 + "/" + n2 : ""}`);
+      // bouts des parties coloriées (superposition)
+      const e1 = X0 + (W * a) / b, e2 = X0 + (W * c) / d;
+      g += L(e1, Y1, e1, Y2 + H + 6, o === "=" ? "f-accent" : "f-grid", 1.4, "4 3") + (o === "=" ? L(e2, Y2 - 6, e2, Y2 + H + 6, "f-accent", 1.4, "4 3") : "");
+      if (o === "+" && st.bout) { const n = n1, w = W / n, p = a * st.k1, q = c * st.k2;
+        g += TC(X0, Y3 - 6, `somme = ${p + q}/${n}`, 12, "var(--ink)", 800, "start");
+        for (let j = 0; j < n; j++) g += `<rect x="${(X0 + j * w).toFixed(2)}" y="${Y3}" width="${w.toFixed(2)}" height="${H}" class="vz-somme" data-c="${j < p ? 1 : j < p + q ? 2 : 0}" style="fill:${j < p ? OR : j < p + q ? BLEU : "var(--card,#fff)"};fill-opacity:.7;stroke:var(--ink);stroke-width:0.8"/>`; }
+      svg.innerHTML = g;
+      const stp = (id, k, lab) => `<span class="small" style="display:inline-flex;align-items:center;gap:4px">${lab}<span class="act-stepper"><button type="button" data-s="${id}" data-d="-1" aria-label="moins">−</button><b>× ${k}</b><button type="button" data-s="${id}" data-d="1" aria-label="plus">+</button></span></span>`;
+      bk.innerHTML = stp("k1", st.k1, "haut") + stp("k2", st.k2, "bas") + (o === "+" && eg && !st.bout ? `<button type="button" class="vz-bout">➕ Mettre bout à bout</button>` : "");
+      bk.querySelectorAll("[data-s]").forEach((x) => (x.onclick = () => decoupe(x.dataset.s, st[x.dataset.s] + +x.dataset.d)));
+      if (bk.querySelector(".vz-bout")) bk.querySelector(".vz-bout").onclick = () => bout();
+      let t = `<div>Parts : en haut ${n1}, en bas ${n2} ${eg ? "— <b>même taille !</b>" : "— pas la même taille."}</div>`;
+      if (o === "=") t += eg ? `<div><b class="vz-v">${a}/${b} = ${a * st.k1}/${n1} = ${c * st.k2}/${n2} = ${c}/${d}</b> : même nombre de parts de même taille, les deux parties coloriées se superposent.</div>`
+        : `<div class="small muted">Les bouts coloriés s'arrêtent-ils au même endroit ? Redécoupe (× 2, × 3…) pour le prouver avec des parts égales.</div>`;
+      else if (st.bout) { const p = a * st.k1 + c * st.k2, gg = pgcd(p, n1); t += `<div><b class="vz-v">${a}/${b} + ${c}/${d} = ${a * st.k1}/${n1} + ${c * st.k2}/${n2} = ${p}/${n1}${gg > 1 ? " = " + p / gg + "/" + n1 / gg : ""}</b> : on additionne des parts de même taille, le dénominateur reste ${n1}.</div>`; }
+      else t += `<div class="small muted">${eg ? "Les parts sont pareilles : mets les morceaux coloriés bout à bout." : "Pour additionner, il faut des parts de même taille : redécoupe chaque barre."}</div>`;
+      out.innerHTML = t;
+    };
+    const decoupe = (id, k) => { st[id] = cl(Math.round(+k), 1, 7); st.bout = false; draw(); };
+    const bout = () => { if (!pareil() || cas().o !== "+") return false; st.bout = true; draw(); return true; };
+    const charge = (i) => { Object.assign(st, { i: cl(+i, 0, CAS.length - 1), k1: 1, k2: 1, bout: false }); presse(box, ".vz-mode", st.i); draw(); };
+    segOn(box, ".vz-mode", (m) => charge(+m));
+    Object.assign(ctl, { decoupe, bout, charge, set: (k1, k2) => { st.k1 = cl(+k1, 1, 7); st.k2 = cl(+k2, 1, 7); st.bout = false; draw(); } });
+    draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts });
 })();
