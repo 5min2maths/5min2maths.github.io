@@ -95,6 +95,42 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 34. ~~**Arbre de factorisation = pommier**~~ FAIT 05.12 (#v-pommier, leçons arith et premiers) (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
 35. ~~**La racine est une prison**~~ FAIT 05.12 (#v-prison, leçons rac et racprop ; le branchement pommier → prison reste à faire) (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
 
+## 11e — six manipulations demandées le 05.12 (agent /app, en cours)
+L'élève MANIPULE (boutons, curseur, toucher), une image mentale par visualisation (sa phrase-titre).
+36. **#v-balance refaite : l'équation est une balance** [eq1, eqverif] : 3x + 2 = x + 8 ; l'élève applique −1, −x, ÷ 2… aux DEUX côtés
+    (ou à un seul : la balance penche, « Tu as changé un seul côté ») jusqu'à x = 3. Remplace l'animation du 03.12 (même lien).
+37. **#v-rectangle4 : la double distributivité est un rectangle découpé en 4** [distrib en 11e ; 3e France] : l'élève tire les côtés
+    (a + b) et (c + d) ; les 4 aires ac, ad, bc, bd s'allument une à une, la somme s'écrit. Sens développer (#v-factor = factoriser).
+38. **#v-identites : les identités remarquables** [idrem] : trois onglets, (a + b)² carré qui grandit (2 rectangles ab),
+    (a − b)² carré rogné (b² retiré deux fois, rendu une fois), a² − b² coin découpé replié en (a + b)(a − b). Remplace #v-idrem (alias).
+39. **#v-tuyaux : un programme de calcul est une suite de tuyaux** [valnum, reduire ; progcalc en France] : deux programmes côte à côte,
+    curseur x, même sortie toujours → 2(3x + 1) = 6x + 2 ; contre-exemple (x + 3)² ≠ x² + 9 : un x suffit.
+40. **#v-unites : les unités d'aire et de volume** [uaire, uvol ; sci en 11e] : 1 m² = 10 × 10 dm² (× 100), 1 m³ = 1 000 dm³ (cube
+    éclaté), bouton longueur / aire / volume : × 10, × 100, × 1 000.
+41. **#v-restes : un décimal périodique, c'est la roue des restes** [fracconv] : division posée 1 ÷ 7, restes sur une roue 0–6 ;
+    un reste qui revient → les chiffres se répètent (0,142857…) ; 1/3 : un seul reste ; retour 0,3̄ = 1/3, 0,1̄ = 1/9.
+
+## Validées le 05.12 (à faire)
+L'enseignant valide toutes les idées proposées le 05.12 au matin. Ids vérifiés dans les sources (`id: "…"`) ; doublons signalés.
+| N° | Visualisation : image mentale | Notions | Remarque |
+|---|---|---|---|
+| 7 | Thalès = ombre au soleil : bâton et arbre, rayons parallèles, rapport constant | thales (11e) | nouveau ; #v-agrand et #v-homothetie déjà sur thales/simil |
+| 8 | Agrandissement : aires × k², volumes × k³ (cube de sucres doublé = 8 sucres) | simil, volcone | **déjà faite (à vérifier) : #v-agrand** ; **doublon de #v-agrand** (k³ petits pavés déjà comptés) : au plus une variante « sucres » |
+| 9 | Pyramide = 1/3 du prisme : sable versé 3 fois | volcone | **déjà faite (à vérifier) : #v-pyrcube** ; **proche de #v-pyrcube** (3 pyramides remplissent le cube) et #v-archimede (eau versée) |
+| 10 | Aire du disque = pizza en parts tête-bêche → rectangle πr × r | disque (10e) | **déjà faite (à vérifier) : #v-disque** ; **doublon de #v-disque** ; l'id « cercle » = équation du cercle (Collège), pas l'aire |
+| 11 | Périmètre = la roue qui fait un tour : un peu plus de 3 diamètres = π | disque (10e) | nouveau ; id « cercle » inadapté (voir n° 10) |
+| 12 | Angles et parallèles : sécante qui tourne, alternes-internes jumeaux de même couleur | angles (11e) | nouveau |
+| 13 | Trigonométrie = échelle contre un mur : même angle, rapport constant | trigo (Collège 1re, MP) | nouveau ; **trigo n'est pas une notion de 11e au CO** (absente de l'ordre CO) ; #v-cercletrig = cercle, pas le triangle |
+| 14 | Rotation au papier calque (punaise au centre) | rotation (10e), isom (9e) | nouveau |
+| 15 | Fonction affine = compteur de taxi : prise en charge = ordonnée à l'origine, prix au km = pente | affine (10e–11e) | l'id « fctaff » n'existe pas → affine ; proche de #v-pente / #v-tableau |
+| 16 | La pente est un escalier : marche de 1 → on monte de m ; curseurs m et p | pente, affine | **déjà faite (à vérifier) : #v-pente** ; **doublon de #v-pente** (« même escalier partout : +1 → +a ») : ajouter le curseur p au besoin |
+| 17 | (−) × (−) = film à l'envers (multiplication des relatifs SEULEMENT, depuis le 05.12 : l'addition et la soustraction passent au n° 22) | rel (10e–11e) | nouveau |
+| 18 | Pourcentages successifs : barre +20 % puis −20 % ≠ départ | pctvar (10e) | nouveau (= n° 29 de la liste CO 9e–10e) |
+| 19 | Moyenne = point d'équilibre d'une règle ; médiane = élèves rangés par taille | stats, quartiles (MP) | nouveau ; pas de notion de statistiques au CO dans l'app |
+| 20 | Diviser par une fraction : combien de quarts dans 2 ? (rubans) | fracmul (10e–11e) | nouveau (proche du n° 22 « fractions = parts ») |
+| 21 | PGDC et PPMC en diagramme de Venn : les facteurs premiers sont les pommes du pommier (360 = 2·2·2·3·3·5, 84 = 2·2·3·7) rangées dans deux cercles qui se chevauchent, communs au centre ; PGDC = produit du centre, PPMC = produit de tout le diagramme ; l'élève fait glisser les pommes ou touche une paire identique pour la mettre au centre ; depuis le pommier : « 🍎 Comparer avec un autre nombre » | arith (9e–10e) | EN COURS par la session principale (#v-venn, 05.12) ; attention : 84 est la valeur d'un défi de premiers (le pommier l'évite), prendre un autre second nombre en leçon |
+| 22 | Relatifs = tir à la corde : forces vertes (positifs, tirent à droite) contre forces rouges (négatifs, à gauche) ; une paire vert + rouge s'annule et disparaît : (+5) + (−3) → il reste +2 ; soustraire = RETOURNER les forces qu'on retire : (+2) − (−3) = retirer 3 rouges = ajouter 3 verts, donc − (−3) = + 3 ; des forces, pas des températures ni des étages (gênent pour additionner un négatif) ; l'élève construit le calcul, ajoute ou retire des forces, touche « Tirer ! » | reladd (9e), rel (10e–11e) | EN COURS par la session principale (#v-corde, 05.12) ; validé le 05.12, d'après un dossier de didactique interne de l'enseignant, non recopié) ; remplace le n° 17 pour l'addition et la soustraction ; après les six de 11e et la trigonométrie |
+
 ## France
 Reprendre les mêmes visualisations là où la notion existe en France (fractions, relatifs, Pythagore, Thalès, fonctions,
 probabilités…), avec le vocabulaire français ; propres à la France : **6e** fractions-partage et nombre décimal sur la droite,

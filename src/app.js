@@ -3707,7 +3707,7 @@ function showCode() {
   const ml = /^#l-([a-z0-9]+)$/.exec(location.hash);
   if (ml && typeof LESSONS !== "undefined" && LESSONS[ml[1]]) { screenLesson(ml[1], () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); }, false, false); return true; }
   // Visualisation animée seule (30.11, pour l'enseignant) : …/#v-debit, …/#v-revol (src/visu.js).
-  const mv = /^#v-([a-z]+)$/.exec(location.hash);
+  const mv = /^#v-([a-z0-9]+)$/.exec(location.hash); /* 05.12 : chiffres permis (#v-rectangle4) */
   if (mv && typeof VISU !== "undefined" && VISU.TITRES[mv[1]]) {
     const backV = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
     h(`${brand}<div class="eyebrow">👁 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
