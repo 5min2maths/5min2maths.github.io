@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "b3f7796877";
+const BUILD = "cb94eb2c67";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -2344,7 +2344,11 @@ if (c && !lessonEcho(id, c)) { q = c; break; }
 }
 q.kind = kind;
 const ST = sessStep(session), nTxt = ST.pos + " sur " + ST.total;
-const fmtLab = session.fmt && FORMATS[session.fmt] ? (newNotion(id) && session.lessonShown === id  ? "Nouvelle notion" : FORMATS[session.fmt].label)  : "";
+
+
+
+if (session.lessonShown === id && newNotion(id)) session.newLab = id;
+const fmtLab = session.fmt && FORMATS[session.fmt] ? (session.lessonShown === id && session.newLab === id  ? "Nouvelle notion" : FORMATS[session.fmt].label)  : "";
 const qOpt = {
 track: sessionInfo().fmt || "seance", redo: !!redo,
 
@@ -2369,9 +2373,11 @@ onDone: (res) => {
 const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial, q);
 
 if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); }
-else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans)) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
+else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans) && (session.carnetNew = [...(session.carnetNew || []), id])) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
 
-else if (res.solved && res.tries === 1 && !q.parts && !session.weekly) { const k = carnetSessionOk(id, q.d); if (k) { session.fixedN = (session.fixedN || 0) + k; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet * k); toast("✨ Polie ! " + (k > 1 ? k + " pépites polies" : "Une pépite de plus") + " ✓", 2200, "shine"); } }
+
+
+else if (res.solved && res.tries === 1 && !q.parts && !session.weekly && !redo && !(session.replayQ && session.replayAt === session.i) && !(session.carnetNew || []).includes(id)) { const k = carnetSessionOk(id, q.d); if (k) { session.fixedN = (session.fixedN || 0) + k; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet * k); toast("✨ Polie ! " + (k > 1 ? k + " pépites polies" : "Une pépite de plus") + " ✓", 2200, "shine"); } }
 
 
 
@@ -2529,7 +2535,7 @@ if (spec && spec.kind === "set" && NONE_RE.test(v)) return "\\(S = \\varnothing\
 const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
 
 const plain = /^-?\d+([.,]\d+)?$/.test(v.replace(/\s|'/g, ""));
-return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && spec.final) ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
+return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && (spec.final || spec.sci)) ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
 }
 function previewOf(inp, prev, spec) {
 const v = inp.value.trim();
@@ -3273,7 +3279,11 @@ function withX(f) {
 if (xReady()) return f();
 window.loadPack("x").then(f, () => toast("Pas de connexion : cette partie de l'app n'est pas encore sur cet appareil. Réessaie une fois connecté."));
 }
-const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>' : "");
+
+
+
+const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length && dailyLeft("cur") ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>'
+: typeof Histoire !== "undefined" && dailyLeft("hist") ? '<button class="btn-primary" id="curbonus" data-b="hist">📜 Bonus : une histoire de Chercheurs d\'or</button>' : "");
 
 function curiousCard() {
 if (typeof Curieux === "undefined" || !Curieux.available(state).length) return "";
@@ -3634,7 +3644,7 @@ if (document.getElementById("again")) document.getElementById("again").onclick =
 if (nb || newGrade || nivUp) setTimeout(bigMoment, 250);  { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
 updBanner("bilan"); ypCount();
 document.getElementById("home").onclick = () => { homeTab = "today"; screenHome(); };
-const bindCur = () => { if (document.getElementById("curbonus")) document.getElementById("curbonus").onclick = () => openCur(screenHome, "bilan"); };
+const bindCur = () => { const b = document.getElementById("curbonus"); if (b) b.onclick = () => (b.dataset.b === "hist" ? openHist(screenHome) : openCur(screenHome, "bilan")); };
 bindCur();
 
 if (!xReady()) window.loadPack("x").then(() => { const sl = document.getElementById("curslot"); if (sl) { sl.outerHTML = curBonus(); bindCur(); } }, () => {});

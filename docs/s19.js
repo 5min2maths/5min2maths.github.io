@@ -5,7 +5,7 @@
 (function () {
 const pk = (a) => a[Math.floor(R.rand() * a.length)];
 const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(t.v) && seen.add(t.v)); };
-const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; return x; };
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; if (o.hint) x.hint = o.hint;  return x; };
 const TR = TRAP;
 const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value, round]) => ({ label, spec: Object.assign({ kind: "value", value }, round ? { round } : {}) })), hints, sol });
 const deg = (v) => M(v + "°");
@@ -308,7 +308,7 @@ return Qv("Un triangle " + M("ABC") + " est rectangle en " + M("C") + ", avec " 
 
 () => { const p = R.int(32, 100), th = rad(90 - p / 2), dd = 1 / Math.sin(rad(p / 2));
 const fig = GEO().circle([0, 0], 1, "f-soft").pt("O", 0, 0).dot("O").pt("P", dd, 0).pt("T", Math.cos(th), Math.sin(th)).pt("U", Math.cos(th), -Math.sin(th), false).text([Math.cos(th), -Math.sin(th)], "T'", 10, 14)
-.seg("O", "T").seg("O", "U").seg("P", "T").seg("P", "U").right("T", "O", "P").right("U", "O", "P").angle("P", "T", "U", "", { r: 16 }).text([dd, 0], p + "°", 18, -14) .angle("O", "U", "T", "?", { r: 16 }).svg("deux tangentes issues de P");
+.seg("O", "T").seg("O", "U").seg("P", "T").seg("P", "U") .angle("P", "T", "U", "", { r: 16 }).text([dd, 0], p + "°", 18, -14) .angle("O", "U", "T", "?", { r: 16 }).svg("deux tangentes issues de P");
 return Qv("Les droites " + M("(PT)") + " et " + M("(PT')") + " sont tangentes en " + M("T") + " et " + M("T'") + " au cercle de centre " + M("O") + ". " + M("\\widehat{TPT'} = " + p + "°") + ". Combien mesure l'angle " + M("\\widehat{TOT'}") + " ?", 180 - p,
 "Une tangente est perpendiculaire au rayon : " + M("\\widehat{OTP} = \\widehat{OT'P} = 90°") + ". La somme des angles du quadrilatère " + M("OTPT'") + " vaut " + M("360°") + " : " + M("\\widehat{TOT'} = 360° - 90° - 90° - " + p + "° = " + (180 - p) + "°") + ".",
 { ctx: "tangentes-angle", fig, guide: [GS("Angle entre une tangente et le rayon au point de contact ?", 90, "90°."), GS("Somme des angles d'un quadrilatère ?", 360, "360°."), GS(M("\\widehat{TOT'}") + " = ?", 180 - p, M("360° - 90° - 90° - " + p + "° = " + (180 - p) + "°") + ".")],
@@ -803,7 +803,7 @@ const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
 const F = (a, b) => { const g = gcd(a, b), p = a / g, q = b / g; return q === 1 ? String(p) : "\\frac{" + p + "}{" + q + "}"; };
 const FS = (a, b) => (gcd(a, b) > 1 ? "\\frac{" + a + "}{" + b + "} = " + F(a, b) : F(a, b));
 const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; return x; };
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.hint) x.hint = o.hint;  return x; };
 const TR = TRAP;
 const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
 const FA = " (fraction acceptée)";

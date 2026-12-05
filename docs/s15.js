@@ -291,7 +291,7 @@ return { co: [11], ctx: "autre-solution", q: "L'équation " + M(T + " = 0") + " 
 spec: { kind: "value", value: r2 },
 sol: "Le terme constant de " + M("(" + xm(r1) + ")(x - r)") + " est " + M(Pn(-r1) + " \\cdot (-r) = " + r1 + "r") + " : " + M(r1 + "r = " + Pp) + ", donc " + M("r = " + r2) + ". Contrôle : " + M("(" + xm(r1) + ")(" + xm(r2) + ") = " + T) + ".",
 guide: [GS("Développe " + M("(" + xm(r1) + ")(x - r)") + " : le terme constant vaut " + M(r1 + "r") + ". Il doit valoir " + M(Pp) + " : " + M("r = \\ ?"), r2, M(r1 + "r = " + Pp) + ", " + M("r = " + r2) + ".")],
-traps: [{ v: -r2, m: "Les solutions sont les nombres qui annulent les facteurs : " + M(xm(r2) + " = 0") + " donne " + M("x = " + r2) + "." }, { v: Pp, m: "C'est le produit des deux solutions : divise par " + M(r1) + "." }, { v: S, m: "C'est la somme des deux solutions." }].filter((t) => t.v !== r2) }; };
+traps: [{ v: -r2, m: "Les solutions sont les nombres qui annulent les facteurs : attention au signe." }, { v: Pp, m: "C'est le produit des deux solutions : divise par " + M(r1) + "." }, { v: S, m: "C'est la somme des deux solutions." }].filter((t) => t.v !== r2) }; };
 VARX.eq2disc = VARX.eq2disc || {};
 VARX.eq2disc[3] = (VARX.eq2disc[3] || []).concat([AUTRE, G3, G3, G3, G3, G3]);
 }

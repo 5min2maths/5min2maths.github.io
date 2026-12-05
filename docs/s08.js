@@ -766,5 +766,17 @@ return CX(cx, PB(q,
 ["Rotation de 90° autour de l'origine : (x ; y) devient (−y ; x). Fais un dessin pour vérifier.", "c) Travaille avec le déplacement de C vers A, fais-le tourner de 90°, puis repars de C."],
 "a) " + P2(r90[0], r90[1]) + ". b) " + P2(r180[0], r180[1]) + " (symétrie de centre O). c) De C à A : " + M("(" + S(u) + "\\,;\\," + S(v) + ")") + " ; tourné de 90° : " + M("(" + S(-v) + "\\,;\\," + S(u) + ")") + " ; image : " + P2(rc[0], rc[1]) + "."));
 });
+
+
+
+PX("prio", [11], () => {
+let a, b, c, d, e; do { a = ri(2, 5); b = ri(2, 4); c = ri(1, 6); d = c + ri(2, 4); e = ri(2, 3); } while (a === d - c);
+const k = (c - d) ** 2, juste = -(a * a) + b * k, faux = a * a + b * k;
+const ex = "-" + a + "^2 + " + b + " \\cdot (" + c + " - " + d + ")^2";
+return CX("erreur-carre", PB("Lina calcule " + M(ex) + " et trouve " + X(faux) + ". Son calcul contient une erreur classique.",
+[["a) Combien vaut " + M("(" + c + " - " + d + ")^2") + " ?", k], ["b) Combien vaut " + M("-" + a + "^2") + " ? (attention : l'exposant ne porte que sur " + a + ")", -(a * a)], ["c) Le bon résultat ?", juste], ["d) Et " + M("(-" + a + ")^" + e) + " ?", (-a) ** e]],
+["Parenthèses d'abord, puis puissances, puis · et ÷, enfin + et −.", "Dans " + M("-" + a + "^2") + ", l'exposant porte seulement sur " + a + " ; dans " + M("(-" + a + ")^2") + ", il porte sur " + M("-" + a) + "."],
+"a) " + M("(" + (c - d) + ")^2 = " + k) + ". b) " + M("-" + a + "^2 = -" + a * a) + " (Lina a calculé " + M("(-" + a + ")^2 = " + a * a) + "). c) " + M("-" + a * a + " + " + b + " \\cdot " + k + " = " + N(juste)) + ". d) " + M("(-" + a + ")^" + e + " = " + N((-a) ** e)) + (e % 2 ? " : exposant impair, le signe reste." : " : exposant pair, le résultat est positif.")));
+});
 })();
 

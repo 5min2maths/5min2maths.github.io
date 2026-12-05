@@ -922,6 +922,10 @@ if (same) {
 const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
 if (spec.sci) {
 const m = raw.match(/^(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?$/), a = m ? Math.abs(+m[1]) : 0;
+
+
+const calcul = !m && !/^-?\d+(\.\d+)?$/.test(raw) && !/^10\^\(?-?\d+\)?$/.test(raw);
+if (calcul) return { status: "form", calc: true, message: "Donne le résultat, pas le calcul : un seul nombre a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
 if (!(m && a >= 1 && a < 10) && !(/^-?\d+(\.\d+)?$/.test(raw) && Math.abs(v) >= 1 && Math.abs(v) < 10)) return { status: "form", message: "La valeur est juste ; écris-la en notation scientifique : a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
 }
 
@@ -1818,9 +1822,11 @@ return g.dot("O").svg("angles autour d'un point");
 },
 
 
-diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "" } = {}) {
+
+
+diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false } = {}) {
 const t = (cAng * Math.PI) / 180, g = GEO().pt("A", -1, 0).pt("B", 1, 0).pt("C", Math.cos(t), Math.sin(t)).circle([0, 0], 1, "f-soft").poly(["A", "B", "C"]);
-if (!lACO && !lBCO) g.right("C", "A", "B");
+if (right && !lACO && !lBCO) g.right("C", "A", "B");
 g.side("A", "C", lAC).side("B", "C", lBC).side("A", "B", lAB, { inside: true });
 if (lA) g.angle("A", "B", "C", lA, { r: 24 });
 if (lB) g.angle("B", "C", "A", lB, { r: 24 });
@@ -1831,7 +1837,8 @@ return g.svg("cercle de Thalès", 300, 190, "f-halo");
 },
 
 
-tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false } = {}) {
+
+tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false, right = false } = {}) {
 const ang = Math.acos(r / d), T = [r * Math.cos(ang), r * Math.sin(ang)];
 
 
@@ -1839,8 +1846,9 @@ const g = GEO(), arcOnly = d < 1.6 * r;
 if (!arcOnly) g.circle([0, 0], r, "f-soft");
 else { const a0 = both ? -ang - 0.6 : -0.45, a1 = ang + 0.6, n = 24, A = []; for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; A.push([r * Math.cos(t), r * Math.sin(t)]); }
 g.add(...A).under((Tr) => '<path d="M' + A.map((p) => Tr.X(p) + "," + Tr.Y(p)).join(" L") + '" class="f-soft" style="fill:none"/>'); }
-g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).right("T", "O", "P").dot("O");
-if (both) g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).right("T'", "O", "P").seg("O", "P", { dash: true });
+g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).dot("O");
+if (right) g.right("T", "O", "P");
+if (both) { g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).seg("O", "P", { dash: true }); if (right) g.right("T'", "O", "P"); }
 g.side("O", "T", lr).side("O", "P", both ? "" : ld).side("P", "T", lt);
 if (both && ld) g.text([d * 0.62, 0], ld, 0, -6);
 if (lP) g.angle("P", "O", "T", lP, { r: 16 });

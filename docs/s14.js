@@ -215,7 +215,7 @@ traps: [TV(b, "On développe : " + M(a + "(x + " + b + ") = " + a + "x + " + a *
 () => { const c = R.int(2, 5), b = R.int(1, 6), a = nz(-9, 9), m = 2 * c; if (a === 2 * b) return SPE[3][1]();
 return Qv("Pour quelle valeur de " + M("m") + " l'équation " + M("mx" + sgn(a) + " = 2(" + L(c, b) + ")") + " n'a-t-elle aucune solution ?", m, M("mx" + sgn(a) + " = " + L(2 * c, 2 * b)) + " ; si " + M("m = " + m) + ", les " + M("x") + " s'éliminent et il reste " + M(a + " = " + 2 * b) + ", faux : aucune solution.",
 { ctx: "param-aucune", guide: [GS("Développe le membre de droite : coefficient de " + M("x") + " ?", 2 * c, M("2(" + L(c, b) + ") = " + L(2 * c, 2 * b)) + "."), GS("Les " + M("x") + " s'éliminent si " + M("m = \\ ?"), m, "Avec " + M("m = " + m) + " : " + M(a + " = " + 2 * b) + " est faux, donc aucune solution.")],
-traps: [TV(c, "Développe d'abord : " + M("2(" + L(c, b) + ") = " + L(2 * c, 2 * b)) + ".")] }); },
+traps: [TV(c, "Développe d'abord : le 2 multiplie chaque terme de la parenthèse.")] }); },
 () => { let a, b, c, d; do { a = nz(-6, 6); b = nz(-6, 6); c = nz(-6, 6); d = nz(-6, 6); } while (a + b === c + d || a + b === 0); const k = a + b - c - d, s = (c * d - a * b) / k;
 return Qs("Résous : " + M("(" + L(1, a) + ")(" + L(1, b) + ") = (" + L(1, c) + ")(" + L(1, d) + ")") + " (valeur exacte)." + ASKS, [s], M(T2(1, a + b, a * b) + " = " + T2(1, c + d, c * d)) + " : " + M(L(k, 0) + " = " + (c * d - a * b)) + ", donc " + M("x = " + tn(s)) + ".",
 { ctx: "produits-unique", guide: [GS("Développe : les " + M("x^2") + " s'éliminent. Coefficient de " + M("x") + " après regroupement à gauche ?", k, M((a + b) + " - " + P(c + d) + " = " + k) + "."), GSet("Solution ?", [s], M(L(k, 0) + " = " + (c * d - a * b)) + ", " + M("x = " + tn(s)) + ".")],
@@ -346,13 +346,13 @@ const E2F = {
 () => { const k = R.int(2, 12), c = pk([0, R.int(1, 20)]), v = pk(["x", "t", "u"]);
 return Qs("Résous : " + M(v + "^2" + (c ? " + " + c : "") + " = " + (k * k + c)) + "." + ASK, [-k, k], M(v + "^2 = " + k * k) + ", donc " + M(v + " = " + k) + " ou " + M(v + " = -" + k) + " : " + SS([-k, k]) + ".",
 { ctx: "direct", guide: [GS(M(v + "^2 = \\ ?"), k * k, M(v + "^2 = " + k * k) + "."), GSet("Quels nombres ont " + k * k + " pour carré ?", [-k, k], M(k) + " et " + M(-k) + " : " + M("(-" + k + ")^2 = " + k * k) + " aussi.")],
-traps: [TS([k], "N'oublie pas la solution négative : " + M("(-" + k + ")^2 = " + k * k) + "."), TS([-(k * k), k * k], "C'est " + M(v + "^2") + " qui vaut " + k * k + " : il faut encore prendre la racine carrée.")] }); },
+traps: [TS([k], "Il manque une solution : un nombre négatif a le même carré."), TS([-(k * k), k * k], "C'est " + M(v + "^2") + " qui vaut " + k * k + " : il faut encore prendre la racine carrée.")] }); },
 () => { const [p, q] = pk([[3, 2], [5, 2], [2, 3], [4, 3], [5, 3], [3, 4], [5, 4], [1, 2], [1, 3], [7, 2]]);
 return Qs("Résous : " + M(q * q + "x^2 = " + p * p) + " (valeurs exactes)." + ASK, [-p / q, p / q], M("x^2 = " + frac(p * p, q * q)) + ", donc " + M("x = \\pm " + frac(p, q)) + " : " + SS([-p / q, p / q]) + ".",
 { ctx: "direct-frac", guide: [GS(M("x^2 = \\ ?"), (p * p) / (q * q), M(frac(p * p, q * q)) + "."), GSet("Solutions ?", [-p / q, p / q], M("\\pm\\sqrt{" + frac(p * p, q * q) + "} = \\pm " + frac(p, q)) + ".")],
-traps: [TS([p / q], "Il y a deux solutions : " + M(frac(p, q)) + " et " + M("-" + frac(p, q)) + "."), TS([-(p * p) / (q * q), (p * p) / (q * q)], "C'est " + M("x^2") + " : prends la racine carrée.")] }); },
+traps: [TS([p / q], "Il y a deux solutions : un nombre et son opposé ont le même carré."), TS([-(p * p) / (q * q), (p * p) / (q * q)], "C'est " + M("x^2") + " : prends la racine carrée.")] }); },
 () => { const c = R.int(1, 12);
-if (R.rand() < 0.4) { const r = R.int(2, 9); return Qs("Résous : " + M("x^2 + " + c + " = " + (r * r + c)) + "." + ASK, [-r, r], M("x^2 = " + r * r) + " : " + SS([-r, r]) + ".", { ctx: "direct-plus", guide: [GS(M("x^2 = \\ ?"), r * r, M(r * r) + "."), GSet("Solutions ?", [-r, r], M("\\pm " + r) + ".")], traps: [TS([r], "Et " + M(-r) + " ? Son carré vaut aussi " + r * r + "."), TN(M("x^2 = " + r * r) + " est positif : il y a deux solutions.")] }); }
+if (R.rand() < 0.4) { const r = R.int(2, 9); return Qs("Résous : " + M("x^2 + " + c + " = " + (r * r + c)) + "." + ASK, [-r, r], M("x^2 = " + r * r) + " : " + SS([-r, r]) + ".", { ctx: "direct-plus", guide: [GS(M("x^2 = \\ ?"), r * r, M(r * r) + "."), GSet("Solutions ?", [-r, r], M("\\pm " + r) + ".")], traps: [TS([r], "Il manque une solution : un autre nombre a aussi pour carré " + r * r + "."), TN(M("x^2 = " + r * r) + " est positif : il y a deux solutions.")] }); }
 const K = pk([1, 4, 9, 16, 25, 36, 2, 5, 7]), rhs = c - K;
 return Qs("Résous : " + M("x^2 + " + c + " = " + rhs) + "." + ASK, [], M("x^2 = " + (rhs - c)) + " : un carré n'est jamais négatif. Aucune solution, " + M("S = \\varnothing") + ".",
 { ctx: "direct-plus", guide: [GS(M("x^2 = \\ ?"), rhs - c, M(rhs + " - " + c + " = " + (rhs - c)) + "."), GSet("Un carré peut-il valoir " + (rhs - c) + " ? Solutions ?", [], "Aucune : un carré est toujours positif ou nul.")],
@@ -360,13 +360,13 @@ traps: [TS([-Math.sqrt(K), Math.sqrt(K)], "Vérifie : " + M("(" + rt(K) + ")^2 =
 () => { const k = nz(-12, 12), v = pk(["x", "y", "t"]);
 return Qs("Résous : " + M(v + "^2 = " + k + v) + "." + ASK, [0, k], "On ramène tout à gauche : " + M(v + "^2 " + (k < 0 ? "+ " + -k : "- " + k) + v + " = 0") + ", soit " + M(v + "(" + xm(k, v) + ") = 0") + " : " + M(v + " = 0") + " ou " + M(v + " = " + k) + ".",
 { ctx: "evidence", guide: [GS("Ramène à 0 et mets " + M(v) + " en évidence : " + M(v + "(" + v + " - \\ ?) = 0") + ". Le nombre ?", k, M(v + "(" + xm(k, v) + ") = 0") + "."), GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [0, k], M(v + " = 0") + " ou " + M(v + " = " + k) + ".")],
-traps: [TS([k], "Tu as divisé par " + M(v) + " : tu as perdu la solution " + M(v + " = 0") + ". On ne divise jamais par l'inconnue.")] }); },
+traps: [TS([k], "Tu as divisé par " + M(v) + " : s'il vaut 0, tu as perdu une solution. On ne divise jamais par l'inconnue.")] }); },
 ],
 2: [
 () => { const g = R.int(2, 7), p = R.int(1, 5), q = pk([1, 2, 3, 4, 5, 6].filter((v) => G(v, p) === 1 && v !== p)), s = pk([1, -1]), v = pk(["x", "t", "z"]);
 return Qs("Résous : " + M(g * q + v + "^2 " + (s > 0 ? "+ " : "- ") + g * p + v + " = 0") + " (valeurs exactes)." + ASK, [0, (-s * p) / q], M(g + v + "(" + q + v + (s > 0 ? " + " : " - ") + p + ") = 0") + " : " + M(v + " = 0") + " ou " + M(v + " = " + tn((-s * p) / q)) + ".",
 { ctx: "evidence-frac", guide: [GS("Plus grand facteur numérique commun ?", g, M(g) + " (avec " + M(v) + ") : " + M(g + v + "(" + q + v + (s > 0 ? " + " : " - ") + p + ")") + "."), GSet("Solutions ?", [0, (-s * p) / q], M(v + " = 0") + " ou " + M(q + v + (s > 0 ? " + " : " - ") + p + " = 0 \\iff " + v + " = " + tn((-s * p) / q)) + ".")],
-traps: [TS([(-s * p) / q], "Et le facteur " + M(g + v) + " ? Il s'annule pour " + M(v + " = 0") + "."), TS([0, (s * p) / q], "Attention au signe : " + M(q + v + (s > 0 ? " + " : " - ") + p + " = 0") + " donne " + M(v + " = " + tn((-s * p) / q)) + ".")] }); },
+traps: [TS([(-s * p) / q], "Et le facteur " + M(g + v) + " ? Il peut aussi être nul."), TS([0, (s * p) / q], "Attention au signe : résous " + M(q + v + (s > 0 ? " + " : " - ") + p + " = 0") + " en isolant " + M(v) + ".")] }); },
 () => { const a = nz(-7, 7), b = R.int(1, 9);
 return Qs("Résous : " + M("(" + L(1, a) + ")^2 = " + b * b) + "." + ASK, [-a - b, -a + b], M(L(1, a) + " = " + b) + " ou " + M(L(1, a) + " = -" + b) + ", donc " + M("x = " + (b - a)) + " ou " + M("x = " + (-b - a)) + ".",
 { ctx: "carre-egal", guide: [GS(M(L(1, a) + " = \\pm \\ ?") + " (le nombre positif)", b, M("\\sqrt{" + b * b + "} = " + b) + "."), GSet("Résous " + M(L(1, a) + " = " + b) + " et " + M(L(1, a) + " = -" + b) + " :", [-a - b, -a + b], M("x = " + (b - a)) + " ou " + M("x = " + (-b - a)) + ".")],
@@ -374,11 +374,11 @@ traps: [TS([b - a], "Il y a deux cas : " + M(L(1, a) + " = " + b) + " <b>ou</b> 
 () => { let p, q; do { p = nz(-9, 9); q = nz(-9, 9); } while (p === q || p === -q);
 return Qs("Résous : " + M(T2(1, -(p + q), p * q) + " = 0") + "." + ASK, [p, q], "Deux nombres de somme " + M(-(p + q)) + " et de produit " + M(p * q) + " : " + M(-p) + " et " + M(-q) + ". " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + ", donc " + SS([p, q]) + ".",
 { ctx: "trinome", guide: [GS("Factorise " + M("(x + a)(x + b)") + " : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(-p) + " et " + M(-q) + "."), GSet("Solutions de " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " ?", [p, q], SS([p, q]) + " : les solutions sont les <b>opposés</b> des nombres trouvés.")],
-traps: [TS([-p, -q], "Ce sont les nombres de la factorisation : " + M("x " + (p < 0 ? "+ " + -p : "- " + p) + " = 0") + " donne " + M("x = " + p) + ". Les solutions sont leurs opposés.")] }); },
+traps: [TS([-p, -q], "Ce sont les nombres de la factorisation, pas les solutions : chaque facteur nul donne une solution de signe contraire.")] }); },
 () => { const a = nz(-9, 9);
 return Qs("Résous : " + M(T2(1, -2 * a, a * a) + " = 0") + "." + ASK, [a], M("(" + xm(a) + ")^2 = 0") + " : une seule solution, " + M("x = " + a) + ".",
 { ctx: "carre-parfait", guide: [GS("C'est un carré parfait " + M("(x - a)^2") + " : " + M("a = \\ ?"), a, M("(" + xm(a) + ")^2 = " + T2(1, -2 * a, a * a)) + "."), GSet("Solutions ?", [a], M("x = " + a) + " (solution double).")],
-traps: [TS([-a, a], M("(" + xm(a) + ")^2 = 0") + " seulement si " + M(xm(a) + " = 0") + " : une seule solution."), TS([-a], "Attention au signe : " + M(xm(a) + " = 0 \\iff x = " + a) + ".")] }); },
+traps: [TS([-a, a], M("(" + xm(a) + ")^2 = 0") + " seulement si " + M(xm(a) + " = 0") + " : une seule solution."), TS([-a], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { let p, q; do { p = R.int(2, 9); q = -R.int(2, 9); } while (p === -q); const b = -(p + q), c = -p * q;
 return Qs("Résous : " + M("x^2" + sgn(b) + "x = " + c) + "." + ASK, [p, q], "On ramène à 0 : " + M(T2(1, b, -c) + " = 0") + ", soit " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + SS([p, q]) + ".",
 { ctx: "ramener-zero", guide: [GS("Ramène à 0 : " + M("x^2" + sgn(b) + "x - \\ ? = 0") + ". Le nombre ?", c, M(T2(1, b, -c) + " = 0") + "."), GS("Deux nombres de produit " + M(-c) + " et de somme " + M(b) + " : le plus petit ?", Math.min(-p, -q), M(-p) + " et " + M(-q) + "."), GSet("Solutions ?", [p, q], SS([p, q]) + ".")],
@@ -388,7 +388,7 @@ traps: [TS([c, c - b], "Le produit nul ne marche qu'avec 0 de l'autre côté : "
 () => { const a = nz(-7, 7), b = nz(-6, 6), c = nz(-6, 6); if (b + c === -a || b + c === 0) return E2F[3][0]();
 return Qs("Résous : " + M("(" + L(1, a) + ")(" + L(2, -b) + ") - (" + L(1, a) + ")(" + L(1, c) + ") = 0") + "." + ASK, [-a, b + c], "Facteur commun " + M("(" + L(1, a) + ")") + " : " + M("(" + L(1, a) + ")[(" + L(2, -b) + ") - (" + L(1, c) + ")] = (" + L(1, a) + ")(" + L(1, -b - c) + ") = 0") + " : " + SS([-a, b + c]) + ".",
 { ctx: "facteur-commun", guide: [GS("Mets " + M("(" + L(1, a) + ")") + " en évidence. Il reste " + M("(" + L(2, -b) + ") - (" + L(1, c) + ") = x - \\ ?"), b + c, M(L(1, -b - c)) + "."), GSet("Solutions ?", [-a, b + c], SS([-a, b + c]) + ".")],
-traps: [TS([b + c], "Tu as divisé par " + M("(" + L(1, a) + ")") + " : tu as perdu la solution " + M("x = " + -a) + "."), TS([-a, b - c], "Attention : " + M("-(" + L(1, c) + ") = " + L(-1, -c)) + ".")] }); },
+traps: [TS([b + c], "Tu as divisé par " + M("(" + L(1, a) + ")") + " : s'il vaut 0, tu as perdu une solution."), TS([-a, b - c], "Attention : " + M("-(" + L(1, c) + ") = " + L(-1, -c)) + ".")] }); },
 () => { const [a, c] = pk([[3, 1], [2, 1], [3, 2], [4, 1], [5, 3]]); let r1, r2, b, d, ok = false;
 for (let t = 0; t < 60 && !ok; t++) { r1 = nz(-6, 6); r2 = nz(-6, 6); const A = (a - c) * r1, B = -(a + c) * r2; if ((A + B) % 2) continue; d = (A + B) / 2; b = (B - A) / 2; ok = r1 !== r2 && b !== 0 && d !== 0 && b !== d; }
 if (!ok) return E2F[3][1]();
@@ -412,7 +412,7 @@ traps: [TS([c, c + a], "C'est l'erreur de " + w + " : un produit égal à " + c 
 E2F[1].push(() => { let p, q; const s = pk([1, -1]); do { p = R.int(1, 6); q = R.int(1, 6); } while (p === q || p * q === p + q); p *= s; q *= s;
 return Qs("Résous en factorisant : " + M(T2(1, -(p + q), p * q) + " = 0") + "." + ASK, [p, q], "Deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + " : " + M(-p) + " et " + M(-q) + ". " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + ", donc " + SS([p, q]) + ".",
 { ctx: "trinome-simple", guide: [GS("Factorise : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(-p) + " et " + M(-q) + " : " + M("(" + xm(p) + ")(" + xm(q) + ")") + "."), GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [p, q], SS([p, q]) + ".")],
-traps: [TS([-p, -q], "Ce sont les nombres de la factorisation : " + M(xm(p) + " = 0") + " donne " + M("x = " + p) + ". Les solutions sont leurs opposés.")] }); });
+traps: [TS([-p, -q], "Ce sont les nombres de la factorisation, pas les solutions : chaque facteur nul donne une solution de signe contraire.")] }); });
 
 
 const EPN = {
@@ -428,7 +428,7 @@ traps: [TS([a / (s * b), -c], "Tu as inversé : " + M(a + "x = " + s * b) + " do
 () => { const a = nz(-9, 9), v = pk(["x", "t", "y"]);
 return Qs("Résous : " + M(v + "(" + L(1, a, v) + ") = 0") + "." + ASK, [0, -a], M(v + " = 0") + " ou " + M(L(1, a, v) + " = 0") + " : " + SS([0, -a]) + ".",
 { ctx: "x-facteur", guide: [GS("Le facteur " + M(v) + " est nul pour " + M(v + " = \\ ?"), 0, M(v + " = 0") + " est une solution."), GSet("Toutes les solutions ?", [0, -a], SS([0, -a]) + ".")],
-traps: [TS([-a], "Le facteur " + M(v) + " peut aussi valoir 0 : " + M(v + " = 0") + " est une solution."), TS([0, a], "Attention au signe : " + M(L(1, a, v) + " = 0 \\iff " + v + " = " + -a) + ".")] }); },
+traps: [TS([-a], "Il manque une solution : le facteur " + M(v) + " peut aussi valoir 0."), TS([0, a], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const a = R.int(2, 9), b = nz(-9, 9); if (b === -a) return EPN[1][3]();
 return Qs("Résous : " + M("(" + a + " - x)(" + L(1, b) + ") = 0") + "." + ASK, [a, -b], M(a + " - x = 0 \\iff x = " + a) + " ; " + M(L(1, b) + " = 0 \\iff x = " + -b) + ".",
 { ctx: "a-moins-x", guide: [GS(M(a + " - x = 0 \\iff x = \\ ?"), a, M("x = " + a) + "."), GSet("Toutes les solutions ?", [a, -b], SS([a, -b]) + ".")],
@@ -442,15 +442,15 @@ traps: [TS([a, -d], "Il y a trois facteurs : " + M(L(b, c) + " = 0") + " donne a
 () => { const k = R.int(2, 9), b = nz(-9, 9);
 return Qs("Résous : " + M(k + "(" + xm(b) + ")^2 = 0") + "." + ASK, [b], M(k) + " ne vaut jamais 0 ; " + M("(" + xm(b) + ")^2 = 0 \\iff x = " + b) + " : une seule solution.",
 { ctx: "carre-nul", guide: [GSet("Quels facteurs peuvent s'annuler ? Solutions ?", [b], M(xm(b) + " = 0") + " : " + M("x = " + b) + ". Le facteur " + k + " ne s'annule jamais.")],
-traps: [TS([-b, b], "Un carré est nul seulement si le nombre est nul : " + M(xm(b) + " = 0") + ", une seule solution."), TS([0, b], "Le facteur " + k + " n'est jamais nul : il ne donne pas " + M("x = 0") + "."), TS([-b], "Attention au signe : " + M(xm(b) + " = 0 \\iff x = " + b) + ".")] }); },
+traps: [TS([-b, b], "Un carré est nul seulement si le nombre est nul : " + M(xm(b) + " = 0") + ", une seule solution."), TS([0, b], "Le facteur " + k + " n'est jamais nul : il ne donne pas " + M("x = 0") + "."), TS([-b], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const k = pk([1, 4, 9, 16, 25]), a = nz(-9, 9);
 return Qs("Résous : " + M("(x^2 + " + k + ")(" + xm(a) + ") = 0") + "." + ASK, [a], M("x^2 + " + k) + " est toujours positif (au moins " + k + ") : il ne s'annule jamais. Seule solution : " + M("x = " + a) + ".",
 { ctx: "facteur-positif", guide: [GS("Combien de solutions a " + M("x^2 + " + k + " = 0") + " ?", 0, "Aucune : " + M("x^2 = -" + k) + " est impossible."), GSet("Solutions de l'équation ?", [a], M("x = " + a) + ".")],
-traps: [TS([a, -Math.sqrt(k), Math.sqrt(k)], M("x^2 + " + k + " = 0") + " donne " + M("x^2 = -" + k) + ", impossible ; ce n'est pas " + M("x^2 - " + k) + "."), TS([-a], "Attention au signe : " + M(xm(a) + " = 0 \\iff x = " + a) + ".")] }); },
+traps: [TS([a, -Math.sqrt(k), Math.sqrt(k)], M("x^2 + " + k + " = 0") + " donne " + M("x^2 = -" + k) + ", impossible ; ce n'est pas " + M("x^2 - " + k) + "."), TS([-a], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const k = R.int(2, 8), a = nz(-9, 9); if (Math.abs(a) === k) return EPN[2][3]();
 return Qs("Résous : " + M("(x^2 - " + k * k + ")(" + L(1, a) + ") = 0") + "." + ASK, [-k, k, -a], M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " : trois solutions, " + SS([-k, k, -a]) + ".",
 { ctx: "difference-carres", guide: [GS(M("x^2 - " + k * k + " = 0") + " : la solution positive ?", k, M("x = \\pm " + k) + "."), GSet("Toutes les solutions ?", [-k, k, -a], SS([-k, k, -a]) + ".")],
-traps: [TS([k, -a], M("x^2 = " + k * k) + " a deux solutions : " + M(k) + " et " + M(-k) + ".")] }); },
+traps: [TS([k, -a], M("x^2 = " + k * k) + " a deux solutions : un nombre et son opposé.")] }); },
 ],
 3: [
 () => { let a, b, r1, r2, c; for (let t = 0; t < 80; t++) { a = nz(-6, 6); b = nz(-6, 6); r1 = nz(-8, 8); r2 = a - b - r1; c = -a * b - r1 * r2; if (c !== 0 && r1 !== r2 && r2 !== 0 && ![a, -b].includes(r1) && ![a, -b].includes(r2)) break; c = 0; }
@@ -465,7 +465,7 @@ traps: [TS([b + c], "Tu as simplifié par " + M("(" + xm(a) + ")") + " : interdi
 () => { let r1, r2; do { r1 = nz(-8, 8); r2 = nz(-8, 8); } while (r1 === r2 || r1 === -r2);
 return Qv("L'équation " + M("x^2 + bx + c = 0") + " a pour solutions " + M(r1) + " et " + M(r2) + ". Que vaut " + M("c") + " ?", r1 * r2, "Elle s'écrit " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + ", soit " + M(T2(1, -(r1 + r2), r1 * r2) + " = 0") + " : " + M("c = " + r1 * r2) + ".",
 { ctx: "construire", guide: [GS("Elle s'écrit " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + ". Développe : coefficient " + M("b") + " ?", -(r1 + r2), M("b = " + -(r1 + r2)) + "."), GS("Terme constant " + M("c") + " ?", r1 * r2, M(P(-r1) + " \\cdot " + P(-r2) + " = " + r1 * r2) + ".")],
-traps: [TV(-r1 * r2, M("(" + xm(r1) + ")(" + xm(r2) + ")") + " : le terme constant est " + M(P(-r1) + " \\cdot " + P(-r2) + " = " + r1 * r2) + "."), TV(r1 + r2, "C'est en lien avec la somme des solutions ; " + M("c") + " est leur produit.")] }); },
+traps: [TV(-r1 * r2, "Attention au signe : dans " + M("(x - a)(x - b)") + ", le terme constant est le produit " + M("(-a) \\cdot (-b)") + "."), TV(r1 + r2, "C'est en lien avec la somme des solutions ; " + M("c") + " est leur produit.")] }); },
 ],
 };
 
@@ -601,12 +601,12 @@ EPN[1].push(
 () => { const a = nz(-9, 9), v = pk(["x", "t", "y"]);
 return Qs("Résous : " + M("(" + xm(a, v) + ")^2 = 0") + "." + ASK, [a], M("(" + xm(a, v) + ")^2 = (" + xm(a, v) + ")(" + xm(a, v) + ")") + " : les deux facteurs sont égaux, ils s'annulent pour la même valeur. Une seule solution : " + SS([a]) + ".",
 { ctx: "carre-nul1", guide: [GS("Le carré est nul quand " + M(xm(a, v) + " = 0") + ", soit " + M(v + " = \\ ?"), a, M(v + " = " + a) + "."), GSet("Toutes les solutions ?", [a], SS([a]) + " : une seule.")],
-traps: [TS([-a, a], "Un carré est nul seulement si ce qui est au carré est nul : " + M(xm(a, v) + " = 0") + ", une seule solution."), TS([-a], "Attention au signe : " + M(xm(a, v) + " = 0 \\iff " + v + " = " + a) + ".")] }); },
+traps: [TS([-a, a], "Un carré est nul seulement si ce qui est au carré est nul : " + M(xm(a, v) + " = 0") + ", une seule solution."), TS([-a], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { let r1, r2; do { r1 = nz(-9, 9); r2 = -R.int(1, 9); } while (r1 === r2 || r1 === -r2);
 return Object.assign(Qv("On veut une équation produit nul dont les solutions sont " + M(r1) + " et " + M(r2) + ". Complète : " + M("(" + xm(r1) + ")(x + c) = 0") + ". Que vaut " + M("c") + " ?", -r2,
 "Le facteur " + M("x + c") + " doit s'annuler pour " + M("x = " + r2) + " : " + M(r2 + " + c = 0") + ", donc " + M("c = " + -r2) + ". L'équation " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + " a bien pour solutions " + M(r1) + " et " + M(r2) + ".",
 { ctx: "construire1", guide: [GS("Le facteur " + M("x + c") + " doit valoir 0 pour " + M("x = " + r2) + " : " + M(r2 + " + c = 0") + ", donc " + M("c = \\ ?"), -r2, M("c = " + -r2) + ".")],
-traps: [TV(r2, "Avec " + M("c = " + r2) + ", le facteur " + M("x - " + -r2) + " s'annule pour " + M("x = " + -r2) + " : il faut l'opposé.")] }), { shownOk: true  }); },
+traps: [TV(r2, "Avec cette valeur de " + M("c") + ", le facteur s'annule pour l'opposé du nombre voulu : attention au signe.")] }), { shownOk: true  }); },
 );
 
 EPN[2].push(
@@ -619,24 +619,24 @@ q.spec.form = "reduced"; return q; },
 () => { let a, k; do { a = nz(-9, 9); k = nz(-9, 9); } while (k === a); const v = pk(["x", "t", "y"]), r = k - a;
 return Qs("Résous : " + M(v + "(" + L(1, a, v) + ") = " + L(k, 0, v)) + "." + ASK, [0, r], "On développe et on ramène tout à gauche : " + M(v + "^2" + sgn(a - k) + v + " = 0") + ", soit " + M(v + "(" + L(1, a - k, v) + ") = 0") + " : " + SS([0, r]) + ".",
 { ctx: "ramener-x", guide: [GS("Développe et ramène à 0 : " + M(v + "^2 + b" + v + " = 0") + ". Que vaut " + M("b") + " ?", a - k, M(a + " - " + P(k) + " = " + (a - k)) + "."), GSet("Mets " + M(v) + " en évidence et résous :", [0, r], M(v + "(" + L(1, a - k, v) + ") = 0") + " : " + SS([0, r]) + ".")],
-traps: [TS([r], "Tu as divisé par " + M(v) + " : tu as perdu la solution " + M(v + " = 0") + ". On ramène à 0 et on met en évidence."), TS([0, -a], "Ce sont les solutions de " + M(v + "(" + L(1, a, v) + ") = 0") + " ; ici, le membre de droite n'est pas 0.")] }); },
+traps: [TS([r], "Tu as divisé par " + M(v) + " : s'il vaut 0, tu as perdu une solution. On ramène à 0 et on met en évidence."), TS([0, -a], "Ce sont les solutions de " + M(v + "(" + L(1, a, v) + ") = 0") + " ; ici, le membre de droite n'est pas 0.")] }); },
 );
 
 EPN[3].push(
 () => { let a, k; do { a = nz(-7, 7); k = nz(-6, 6); } while (k === a); const r = k - a;
 return Qs("Résous : " + M("(" + L(1, a) + ")^2 = " + L(k, k * a)) + "." + ASK, [-a, r], M(L(k, k * a) + " = " + k + "(" + L(1, a) + ")") + " : on ramène à 0 et on met " + M("(" + L(1, a) + ")") + " en évidence, " + M("(" + L(1, a) + ")[(" + L(1, a) + ") - " + P(k) + "] = (" + L(1, a) + ")(" + L(1, a - k) + ") = 0") + " : " + SS([-a, r]) + ".",
 { ctx: "carre-ramener", guide: [GS("Mets un nombre en évidence à droite : " + M(L(k, k * a) + " = \\ ? \\cdot (" + L(1, a) + ")") + ". Le nombre ?", k, M(k + "(" + L(1, a) + ")") + "."), GSet("Ramène à 0, mets " + M("(" + L(1, a) + ")") + " en évidence et résous :", [-a, r], M("(" + L(1, a) + ")(" + L(1, a - k) + ") = 0") + " : " + SS([-a, r]) + ".")],
-traps: [TS([r], "Tu as divisé par " + M("(" + L(1, a) + ")") + " : il peut valoir 0, tu as perdu " + M("x = " + -a) + "."), TS([-a, a - k], "Attention au signe : " + M(L(1, a - k) + " = 0 \\iff x = " + r) + ".")] }); },
+traps: [TS([r], "Tu as divisé par " + M("(" + L(1, a) + ")") + " : il peut valoir 0, et tu as perdu une solution."), TS([-a, a - k], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const k = R.int(2, 7), m = pk([1, 2, 4, 5, 9]);
 return Qs("Résous : " + M("x(x^2 - " + k * k + ")(x^2 + " + m + ") = 0") + "." + ASK, [-k, 0, k], "Trois facteurs : " + M("x = 0") + " ; " + M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " donne " + M("x = \\pm " + k) + " ; " + M("x^2 + " + m) + " vaut au moins " + m + " : il ne s'annule jamais. " + SS([-k, 0, k]) + ".",
 { ctx: "trois-mix", guide: [GS("Combien de solutions a " + M("x^2 + " + m + " = 0") + " ?", 0, "Aucune : " + M("x^2 = -" + m) + " est impossible (un carré n'est jamais négatif)."), GSet("Toutes les solutions de l'équation ?", [-k, 0, k], SS([-k, 0, k]) + ".")],
-traps: [TS([-k, k], "Le facteur " + M("x") + " s'annule aussi : " + M("x = 0") + "."), TS([0, k], M("x^2 = " + k * k) + " a deux solutions : " + M(k) + " et " + M(-k) + "."), TS([-k, 0, k, -Math.sqrt(m), Math.sqrt(m)], M("x^2 + " + m + " = 0") + " n'a pas de solution : un carré n'est jamais négatif.")] }); },
+traps: [TS([-k, k], "Il manque une solution : le facteur " + M("x") + " peut aussi être nul."), TS([0, k], M("x^2 = " + k * k) + " a deux solutions : un nombre et son opposé."), TS([-k, 0, k, -Math.sqrt(m), Math.sqrt(m)], M("x^2 + " + m + " = 0") + " n'a pas de solution : un carré n'est jamais négatif.")] }); },
 );
 
 E2F[1].push(() => { const k = R.int(4, 12);
 return Qs("Résous en factorisant (différence de deux carrés) : " + M("x^2 - " + k * k + " = 0") + "." + ASK, [-k, k], M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " : " + M("x - " + k + " = 0") + " ou " + M("x + " + k + " = 0") + ", donc " + SS([-k, k]) + ".",
 { ctx: "diffcarres1", guide: [{ ask: "Factorise " + M("x^2 - " + k * k) + " :", spec: { kind: "expr", expr: "(x-" + k + ")*(x+" + k + ")", form: "product" }, sol: M("x^2 - " + k + "^2 = (x - " + k + ")(x + " + k + ")") + "." }, GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [-k, k], SS([-k, k]) + ".")],
-traps: [TS([k], "Le facteur " + M("x + " + k) + " s'annule aussi : " + M("x = -" + k) + "."), TS([-k * k, k * k], M(k * k + " = " + k + "^2") + " : la factorisation est " + M("(x - " + k + ")(x + " + k + ")") + ".")] }); });
+traps: [TS([k], "Il manque une solution : le facteur " + M("x + " + k) + " peut aussi être nul."), TS([-k * k, k * k], "Ce sont des carrés, pas les solutions : " + M(k * k) + " est un carré parfait, factorise avec " + M("a^2 - b^2 = (a - b)(a + b)") + ".")] }); });
 E2F[2].push(() => {
 const k = R.int(3, 11), a = R.int(2, 6), b = nz(-9, 9); let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q);
 const T = { evidence: [M(T2(a, b, 0) + " = 0"), "en mettant " + M("x") + " en évidence", "deux termes qui contiennent tous les deux " + M("x") + ", et 0 de l'autre côté : " + M("x(" + L(a, b) + ") = 0")],
@@ -653,12 +653,12 @@ E2F[3].push(
 const nk = Math.sqrt(n + k);
 return Qs("Résous : " + M("\\frac{x^2 - " + k + "}{" + m + "} = " + n) + "." + ASK, [-s, s], "On multiplie par " + m + " : " + M("x^2 - " + k + " = " + m * n) + ", donc " + M("x^2 = " + s * s) + " et " + SS([-s, s]) + ".",
 { ctx: "frac-coef", guide: [GS("Multiplie par " + m + ", puis isole " + M("x^2") + " : " + M("x^2 = \\ ?"), s * s, M(m * n + " + " + k + " = " + s * s) + "."), GSet("Solutions ?", [-s, s], SS([-s, s]) + ".")],
-traps: [TS([s], "N'oublie pas la solution négative : " + M("(-" + s + ")^2 = " + s * s) + ".")].concat(Number.isInteger(nk) && nk !== s ? [TS([-nk, nk], "Multiplie d'abord les deux membres par " + m + " : " + M("x^2 - " + k + " = " + m * n) + ".")] : []) }); },
+traps: [TS([s], "Il manque une solution : un nombre négatif a le même carré.")].concat(Number.isInteger(nk) && nk !== s ? [TS([-nk, nk], "Multiplie d'abord les deux membres par " + m + " : " + M("x^2 - " + k + " = " + m * n) + ".")] : []) }); },
 () => { const k = pk([2, 3, 4, 5]), q = nz(-6, 6), b = 2 * k * q, c = k * q * q, v = R.rand() < 0.5;
 const eq = v ? M(L(b, 0) + " + " + c + " + " + k + "x^2 = 0") : M(k + "x^2 + " + c + " = " + L(-b, 0));
 return Qs("Résous : " + eq + "." + ASK, [-q], "On ordonne" + (v ? "" : " et on ramène à 0") + " : " + M(T2(k, b, c) + " = 0") + ", puis on met " + k + " en évidence : " + M(k + "(" + T2(1, 2 * q, q * q) + ") = " + k + "(" + L(1, q) + ")^2 = 0") + ". Une seule solution : " + SS([-q]) + ".",
 { ctx: "carre-desordre", guide: [GS("Ordonne et ramène à 0 (" + M("ax^2 + bx + c = 0") + "). Quel nombre peut-on mettre en évidence ?", k, M(k + "(" + T2(1, 2 * q, q * q) + ")") + "."), GSet("Reconnais un carré parfait et résous :", [-q], M("(" + L(1, q) + ")^2 = 0") + " : " + SS([-q]) + ".")],
-traps: [TS([-q, q], "C'est un carré parfait : " + M("(" + L(1, q) + ")^2 = 0") + " n'a qu'une solution."), TS([q], "Attention au signe : " + M(L(1, q) + " = 0 \\iff x = " + -q) + ".")] }); },
+traps: [TS([-q, q], "C'est un carré parfait : " + M("(" + L(1, q) + ")^2 = 0") + " n'a qu'une solution."), TS([q], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 );
 
 DIS[1].push(() => { const w = pk([0, 1, 2]); let a, b, c;
@@ -702,7 +702,7 @@ PRQ2[1].push(
 return Qs(w + " pense à un nombre. Le carré de ce nombre, multiplié par " + m + ", donne " + (k === 1 ? "le nombre de départ" : k + " fois le nombre de départ") + ". Quels nombres " + w + " a-t-" + (FEM[w] ? "elle" : "il") + " pu choisir ?" + ex + ASK, [0, r],
 M(m + "x^2 = " + (k === 1 ? "" : k) + "x") + ", soit " + M(m + "x^2 - " + (k === 1 ? "" : k) + "x = 0") + " et " + M("x(" + m + "x - " + k + ") = 0") + " : " + M("x = 0") + " ou " + M("x = " + tn(r)) + ". Les deux conviennent (pour 0 : " + M(m + " \\cdot 0^2 = 0 = " + k + " \\cdot 0") + ").",
 { ctx: "pense-nombre", guide: [GS("Équation " + M(m + "x^2 = " + (k === 1 ? "" : k) + "x") + ". Ramène à 0 et mets " + M("x") + " en évidence : " + M("x(" + m + "x - \\ ?) = 0") + ". Le nombre ?", k, M("x(" + m + "x - " + k + ") = 0") + "."), GSet("Solutions ?", [0, r], M("x = 0") + " ou " + M("x = " + tn(r)) + " : les deux conviennent.")],
-traps: [TS([r], "0 convient aussi : " + M(m + " \\cdot 0^2 = 0") + " et " + M(k + " \\cdot 0 = 0") + ". Tu as divisé par " + M("x") + ", qui peut valoir 0."), TS([0, m / k], M(m + "x = " + k) + " donne " + M("x = " + frac(k, m)) + ".")] }); },
+traps: [TS([r], "0 convient aussi : " + M(m + " \\cdot 0^2 = 0") + " et " + M(k + " \\cdot 0 = 0") + ". Tu as divisé par " + M("x") + ", qui peut valoir 0."), TS([0, m / k], "Isole " + M("x") + " dans " + M(m + "x = " + k) + " : on divise par " + M(m) + ", pas par " + M(k) + ".")] }); },
 () => { const [suj, dex, bord, b] = pk([["Une terrasse carrée est entourée", "de la terrasse", "une plate-bande", 1], ["Un bassin carré est entouré", "du bassin", "une allée", 2], ["Une pelouse carrée est entourée", "de la pelouse", "un chemin", 1], ["Une piscine carrée est entourée", "de la piscine", "une plage dallée", 2]]);
 const x = R.int(3, 12), s = x + 2 * b, T = s * s;
 return Qv(suj + " d'" + bord + " de " + b + " m de large. Avec " + (bord.startsWith("une") ? "elle" : "lui") + ", l'ensemble forme un carré de " + T + " m². Quel est le côté " + dex + " (en m) ?", x,
@@ -763,11 +763,11 @@ traps: [TS([-k, k], "Tu as divisé par " + M("x") + " : tu perds " + M("x = 0") 
 () => { const b = nz(-9, 9);
 return Qs("Résous : " + M("x^3" + sgn(b) + "x^2 = 0") + "." + ASK, [0, -b], M("x^2(x" + sgn(b) + ") = 0") + " : " + M("x = 0") + " (solution double) ou " + M("x = " + -b) + ".",
 { ctx: "x2-evidence", guide: [GS("Mets " + M("x^2") + " en évidence : " + M("x^2(x + \\ ?)") + ". Le nombre ?", b, M("x^2(x" + sgn(b) + ")") + "."), GSet("Solutions ?", [0, -b], SS([0, -b]) + ".")],
-traps: [TS([-b], M("x^2 = 0") + " donne aussi une solution : " + M("x = 0") + "."), TS([0, b], "Attention au signe : " + M("x" + sgn(b) + " = 0 \\iff x = " + -b) + ".")] }); },
+traps: [TS([-b], M("x^2 = 0") + " donne aussi une solution : " + M("x = 0") + "."), TS([0, b], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const a = nz(-6, 6), b = R.int(1, 6); if (Math.abs(a) === b) return EQ3[1][2]();
 return Qs("Résous : " + M("(" + xm(a) + ")(x^2 - " + b * b + ") = 0") + "." + ASK, [a, -b, b], M("(" + xm(a) + ")(x - " + b + ")(x + " + b + ") = 0") + " : " + SS([a, -b, b]) + ".",
 { ctx: "produit", guide: [GS("Factorise " + M("x^2 - " + b * b) + " : la racine positive ?", b, M("(x - " + b + ")(x + " + b + ")") + "."), GSet("Solutions ?", [a, -b, b], SS([a, -b, b]) + ".")],
-traps: [TS([a, b], M("x^2 = " + b * b) + " a deux solutions : " + M(b) + " et " + M(-b) + ".")] }); },
+traps: [TS([a, b], M("x^2 = " + b * b) + " a deux solutions : un nombre et son opposé.")] }); },
 () => { const a = pk([2, 3, 5]), k = R.int(2, 7);
 return Qs("Résous : " + M(a + "x^3 = " + a * k * k + "x") + "." + ASK, [-k, 0, k], "On ramène à 0 : " + M(a + "x(x^2 - " + k * k + ") = 0") + " : " + SS([-k, 0, k]) + ".",
 { ctx: "ramener", guide: [GS("Ramène à 0 et mets " + M(a + "x") + " en évidence : " + M(a + "x(x^2 - \\ ?)") + ". Le nombre ?", k * k, M(a * k * k + " : " + a + " = " + k * k) + "."), GSet("Solutions ?", [-k, 0, k], SS([-k, 0, k]) + ".")],
@@ -785,7 +785,7 @@ traps: [TS([-Math.sqrt(k), 0, Math.sqrt(k)], M("x^2 + " + k + " = 0") + " n'a pa
 () => { const a = nz(-7, 7);
 return Qs("Résous : " + M(poly([1, -2 * a, a * a, 0]) + " = 0") + "." + ASK, [0, a], M("x(" + T2(1, -2 * a, a * a) + ") = x(" + xm(a) + ")^2 = 0") + " : " + SS([0, a]) + ".",
 { ctx: "carre-parfait", guide: [GS("Après " + M("x") + " en évidence, " + M(T2(1, -2 * a, a * a)) + " est le carré " + M("(x - a)^2") + " : " + M("a = \\ ?"), a, M("(" + xm(a) + ")^2") + "."), GSet("Solutions ?", [0, a], SS([0, a]) + ".")],
-traps: [TS([-a, 0, a], M("(" + xm(a) + ")^2 = 0") + " seulement pour " + M("x = " + a) + "."), TS([a], "Et " + M("x = 0") + " ?")] }); },
+traps: [TS([-a, 0, a], "Un carré est nul seulement si le nombre est nul : " + M("(" + xm(a) + ")^2 = 0") + " n'a qu'une solution."), TS([a], "Et " + M("x = 0") + " ?")] }); },
 () => { const k = nz(-9, 9);
 return Qs("Résous : " + M("x^3 = " + k + "x^2") + "." + ASK, [0, k], M("x^2(" + xm(k) + ") = 0") + " : " + SS([0, k]) + ".",
 { ctx: "x2-ramener", guide: [GSet("Ramène à 0 et mets " + M("x^2") + " en évidence : " + M("x^2(" + xm(k) + ") = 0") + ". Solutions ?", [0, k], SS([0, k]) + ".")],
@@ -795,7 +795,7 @@ traps: [TS([k], "Diviser par " + M("x^2") + " fait perdre " + M("x = 0") + ".")]
 () => { const a = nz(-6, 6), b = R.int(1, 6); if (Math.abs(a) === b) return EQ3[3][0]();
 return Qs("Résous : " + M(poly([1, a, -b * b, -a * b * b]) + " = 0") + "." + ASK, [-a, -b, b], "Par groupements : " + M("x^2(" + L(1, a) + ") - " + b * b + "(" + L(1, a) + ") = (" + L(1, a) + ")(x^2 - " + b * b + ")") + " : " + SS([-a, -b, b]) + ".",
 { ctx: "groupements", guide: [GS("Groupe : " + M("x^2(" + L(1, a) + ") - k(" + L(1, a) + ")") + ". " + M("k = \\ ?"), b * b, M(b * b) + "."), GSet("Solutions ?", [-a, -b, b], SS([-a, -b, b]) + ".")],
-traps: [TS([-a], "Le facteur " + M("x^2 - " + b * b) + " donne aussi deux solutions."), TS([a, -b, b], "Attention au signe : " + M(L(1, a) + " = 0 \\iff x = " + -a) + ".")] }); },
+traps: [TS([-a], "Le facteur " + M("x^2 - " + b * b) + " donne aussi deux solutions."), TS([a, -b, b], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
 () => { const k = pk([2, 3, 5]); let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q);
 return Qs("Résous : " + M(poly([k, -k * (p + q), k * p * q, 0]) + " = 0") + "." + ASK, [0, p, q], M(k + "x(" + T2(1, -(p + q), p * q) + ") = " + k + "x(" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + SS([0, p, q]) + ".",
 { ctx: "facteur-num", guide: [GS("Facteur commun numérique ?", k, M(k + "x") + " en évidence."), GS("Deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + " : le plus petit ?", Math.min(-p, -q), M(-p) + " et " + M(-q) + "."), GSet("Solutions ?", [0, p, q], SS([0, p, q]) + ".")],
@@ -825,7 +825,7 @@ traps: [TS([-p, p], M("x^2 = 0") + " donne aussi " + M("x = 0") + ".")] }); },
 () => { const k = R.int(2, 4);
 return Qs("Résous : " + M("x^4 = " + k ** 4) + "." + ASK, [-k, k], M("x^4 - " + k ** 4 + " = (x^2 - " + k * k + ")(x^2 + " + k * k + ") = 0") + " ; " + M("x^2 = -" + k * k) + " est impossible, donc " + M("x = \\pm " + k) + ".",
 { ctx: "puissance4", guide: [GS(M("(x^2)^2 = " + k ** 4) + " : la valeur positive de " + M("x^2") + " ?", k * k, M("x^2 = " + k * k) + " (et " + M("x^2 = -" + k * k) + " est impossible)."), GSet("Solutions ?", [-k, k], SS([-k, k]) + ".")],
-traps: [TS([k], "Et " + M(-k) + " ? " + M("(-" + k + ")^4 = " + k ** 4) + "."), TS([-k * k, k * k], "Ce sont les valeurs de " + M("x^2") + " (et " + M("-" + k * k) + " est impossible).")] }); },
+traps: [TS([k], "Il manque des solutions : un nombre négatif a la même puissance 4."), TS([-k * k, k * k], "Ce sont les valeurs de " + M("x^2") + " (et " + M("-" + k * k) + " est impossible).")] }); },
 ],
 2: [
 () => { const p = R.int(1, 5), n = R.int(1, 6);
@@ -897,7 +897,7 @@ traps: [TS([r, p], "Vérifie " + M("x = " + p) + " : " + M("\\sqrt{" + (p + a) +
 if (s === null) return IRR[2][0]();
 return Qs("Résous : " + M("\\sqrt{" + L(a, b) + "} = \\sqrt{" + L(c, d) + "}") + "." + ASK, [s], "Au carré : " + M(L(a, b) + " = " + L(c, d)) + ", donc " + M("x = " + s) + ". Vérification : les deux radicandes valent " + M(a * s + b) + " (positif).",
 { ctx: "deux-racines", guide: [GS("Au carré : " + M(L(a, b) + " = " + L(c, d)) + ". " + M("x = \\ ?"), s, M(L(a - c, 0) + " = " + (d - b)) + ", " + M("x = " + s) + "."), GSet("Les radicandes sont-ils positifs pour cette valeur ? Solutions ?", [s], "Oui (" + M(a * s + b) + ") : " + SS([s]) + ".")],
-traps: [TN("Pour " + M("x = " + s) + ", les radicandes valent " + M(a * s + b) + " : la solution convient.")] }); },
+traps: [TN("Il y a une solution qui convient : élève au carré, résous, puis vérifie que les radicandes sont positifs.")] }); },
 () => { const b = R.int(1, 5), x0 = R.int(-b + 1, 8), a = 2 * b * x0 + b * b; if (a <= 0) return IRR[2][2]();
 return Qs("Résous : " + M("\\sqrt{x^2 + " + a + "} = x + " + b) + "." + ASK, [x0], "Au carré : " + M("x^2 + " + a + " = x^2 + " + 2 * b + "x + " + b * b) + ", donc " + M(2 * b + "x = " + (a - b * b)) + " et " + M("x = " + x0) + ". Vérification : " + M("x + " + b + " = " + (x0 + b) + " \\ge 0") + ".",
 { ctx: "carres-elimines", guide: [GS("Au carré, les " + M("x^2") + " s'éliminent : " + M(2 * b + "x = \\ ?"), a - b * b, M(a + " - " + b * b + " = " + (a - b * b)) + "."), GSet("Solution (vérifiée) ?", [x0], M("x = " + x0) + ".")],

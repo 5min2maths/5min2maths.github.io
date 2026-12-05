@@ -83,20 +83,22 @@ W(7, "\\(7^2 = 49 < 50 < 64 = 8^2\\), donc \\(\\sqrt{50}\\) est entre 7 et 8.")]
 },
 racprop: {
 
-retiens: { regle: "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\). La racine cubique suit la même règle pour le produit : \\(\\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{ab}\\).", exemple: ["\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} = 4\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\)."] },
+retiens: { regle: "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\). La racine cubique suit la même règle pour le produit : \\(\\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{ab}\\). Pour encadrer une racine cubique, on cherche les cubes voisins : \\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(-5 < \\sqrt[3]{-100} < -4\\).", exemple: ["\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} = 4\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\)."] },
 predict: { q: "Laquelle de ces égalités est vraie ?", choices: ["\\(\\sqrt{9} \\cdot \\sqrt{16} = \\sqrt{9 \\cdot 16}\\)", "\\(\\sqrt{9} + \\sqrt{16} = \\sqrt{9 + 16}\\)", "les deux"], good: 0,
 why: "\\(\\sqrt{9} \\cdot \\sqrt{16} = 3 \\cdot 4 = 12\\), et \\(\\sqrt{144} = 12\\) aussi. Mais \\(\\sqrt{9} + \\sqrt{16} = 7\\), alors que \\(\\sqrt{25} = 5\\). La racine d'un produit est le produit des racines ; pour une somme, ça ne marche pas." },
-defis: ["Le rectangle a pour côtés \\(\\sqrt{2}\\) et \\(\\sqrt{8}\\). Calcule son aire \\(\\sqrt{2} \\cdot \\sqrt{8}\\).", "Un carré a une aire de 72. Son côté s'écrit \\(a\\sqrt{2}\\) : trouve \\(a\\).", "\\(\\sqrt{12} + \\sqrt{27} = a\\sqrt{3}\\) : trouve \\(a\\).", "Même règle du produit pour les racines cubiques : calcule \\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4}\\)."],
+defis: ["Le rectangle a pour côtés \\(\\sqrt{2}\\) et \\(\\sqrt{8}\\). Calcule son aire \\(\\sqrt{2} \\cdot \\sqrt{8}\\).", "Un carré a une aire de 72. Son côté s'écrit \\(a\\sqrt{2}\\) : trouve \\(a\\).", "\\(\\sqrt{12} + \\sqrt{27} = a\\sqrt{3}\\) : trouve \\(a\\).", "Même règle du produit pour les racines cubiques : calcule \\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4}\\).",  "Encadrer : \\(\\sqrt[3]{-100}\\) est entre deux entiers consécutifs. Essaie des cubes et donne le plus petit des deux."],
 play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => [rect28(null), sq72(null), seg3(null), plain("∛2 · ∛4 = ?")][s],
+blank: (s) => [rect28(null), sq72(null), seg3(null), plain("∛2 · ∛4 = ?"), plain("Laisse le signe de côté : quel cube est juste en dessous de 100 ? Puis remets le « − ».")][s],
 show: (x, s) => [rect28(x) + plain("tu proposes " + nb(x) + " ; " + nb(x) + "² = " + nb(x * x) + " (il faut 2 · 8 = 16)"),
 sq72(x) + plain(nb(x) + " × " + nb(x) + " carrés d'aire 2 = " + nb(2 * x * x) + " (il faut 72)"),
 seg3(x) + plain("√12 + √27 ≈ 8,66 ; " + nb(x) + "√3 ≈ " + nb(+(x * Math.sqrt(3)).toFixed(2))),
-plain("tu proposes " + nb(x) + " ; " + nb(x) + "³ = " + nb(x ** 3) + " (il faut 2 · 4 = 8)")][s],
+plain("tu proposes " + nb(x) + " ; " + nb(x) + "³ = " + nb(x ** 3) + " (il faut 2 · 4 = 8)"),
+plain("(" + nb(x) + ")³ = " + nb(x ** 3) + (x ** 3 <= -100 ? " : en dessous de −100" : " : au-dessus de −100") + (Number.isInteger(x) && x < 0 ? " ; et (" + nb(x + 1) + ")³ = " + nb((x + 1) ** 3) : ""))][s],
 wins: [W(4, "\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{2 \\cdot 8} = \\sqrt{16} = 4\\). Le produit de deux racines est la racine du produit."),
 W(6, "\\(72 = 36 \\cdot 2\\), donc \\(\\sqrt{72} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}\\). On sort le plus grand carré parfait (36 carrés d'aire 2)."),
 W(5, "\\(\\sqrt{12} = 2\\sqrt{3}\\) et \\(\\sqrt{27} = 3\\sqrt{3}\\), donc la somme vaut \\(5\\sqrt{3}\\). On n'additionne que des racines semblables."),
-W(2, "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\), car \\(2^3 = 8\\). La racine cubique suit la même règle pour le produit.")] }),
+W(2, "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\), car \\(2^3 = 8\\). La racine cubique suit la même règle pour le produit."),
+W(-5, "\\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\). Avec le signe : \\(-5 < \\sqrt[3]{-100} < -4\\) (l'ordre s'inverse). Le plus petit est \\(-5\\).")] }),
 },
 });
 })();

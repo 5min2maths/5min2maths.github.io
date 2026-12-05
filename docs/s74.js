@@ -889,8 +889,8 @@ rac: ["Les racines carrées", "\\(\\sqrt{a}\\) est le nombre positif dont le car
 ["\\(\\sqrt{144} = 12\\) car \\(12^2 = 144\\).", "\\(7^2 = 49 < 55 < 64 = 8^2\\), donc \\(7 < \\sqrt{55} < 8\\).", "\\(\\sqrt[3]{125} = 5\\) car \\(5^3 = 125\\)."],
 "\\(\\sqrt{9 + 16} = \\sqrt{25} = 5\\), mais \\(\\sqrt{9} + \\sqrt{16} = 7\\) : on calcule d'abord sous la racine."],
 racprop: ["Racines : propriétés", "Les racines se multiplient et se divisent, mais ne s'additionnent pas n'importe comment.",
-"\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) et \\(\\sqrt{a \\div b} = \\sqrt{a} \\div \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}\\). \\(\\left(\\sqrt{a}\\right)^2 = a\\). La racine cubique existe aussi pour un négatif (\\(\\sqrt[3]{-8} = -2\\)) et suit les mêmes règles pour le produit : on sort les cubes parfaits.",
-["\\(\\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{36} = 6\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{1080} = \\sqrt[3]{216 \\cdot 5} = 6\\sqrt[3]{5}\\)."],
+"\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) et \\(\\sqrt{a \\div b} = \\sqrt{a} \\div \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 5\\sqrt{3} = 7\\sqrt{3}\\). \\(\\left(\\sqrt{a}\\right)^2 = a\\). La racine cubique existe aussi pour un négatif (\\(\\sqrt[3]{-8} = -2\\)) et suit les mêmes règles pour le produit : on sort les cubes parfaits. Pour encadrer une racine cubique, on cherche les cubes parfaits voisins ; avec un nombre négatif, on encadre sans le signe, puis on le remet (l'ordre s'inverse).",
+["\\(\\sqrt{12} \\cdot \\sqrt{3} = \\sqrt{36} = 6\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{1080} = \\sqrt[3]{216 \\cdot 5} = 6\\sqrt[3]{5}\\).", "\\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\) et \\(-5 < \\sqrt[3]{-100} < -4\\)."],
 "\\(\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}\\) : \\(\\sqrt{9 + 16} = 5\\), mais \\(\\sqrt{9} + \\sqrt{16} = 7\\)."],
 disque: ["Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
 "Périmètre du cercle : \\(2\\pi r\\). Aire du disque : \\(\\pi r^2\\). Pour un arc ou un secteur d'angle \\(\\alpha\\), on prend la fraction \\(\\frac{\\alpha}{360°}\\) du cercle entier.",
@@ -1021,7 +1021,7 @@ airepyr: () => FIG.pyramid("c", "h"),
 volcomp: () => GF.profile("cone", 6, 5, 3, { r: "r", h1: "h", h2: "h'" }),
 volmanq: () => FIG.cylinder("r", "h"),
 probeq2: () => GF.rect(8, 5, { lw: "x + 3", lh: "x" }),
-cercthales: () => GF.diam(70, {}),
+cercthales: () => GF.diam(70, { right: true }),
 idrem: () => {
 const a = 3, b = 1.6, g = GEO().add([0, 0], [a + b, a + b]);
 g.poly([[0, 0], [a, 0], [a, a], [0, a]], "f-shape").poly([[a, 0], [a + b, 0], [a + b, a], [a, a]], "f-fill2").poly([[0, a], [a, a], [a, a + b], [0, a + b]], "f-fill2").poly([[a, a], [a + b, a], [a + b, a + b], [a, a + b]], "f-shape2");
@@ -1694,9 +1694,9 @@ const vz = typeof VISU !== "undefined" && VISU.lesson[id];
 const inSess = !review && typeof session !== "undefined" && session && session.plan && session.i < session.plan.length && typeof sessStopHtml === "function";
 h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon · à toi de jouer" : opts.eyebrow || "Nouvelle notion · à toi de jouer"}</div>
   <div class="card pop lesson-card stack"><h2>${L.titre}</h2>
-    ${vz ? `<div class="act-step vz-step"><div class="act-h">👁 Visualise</div><div id="vz" class="stack"></div></div>` : "" }
     <div class="act-step"><div class="act-h"><span class="act-n">1</span> Devine</div><p>${P.q}</p>${P.fig ? `<div class="figwrap">${P.fig}</div>` : ""}
       <div class="seg" id="pc">${predOrder(P.choices.length).map((i) => `<button type="button" data-i="${i}">${P.choices[i]}</button>`).join("")}</div><div id="pfb" aria-live="polite"></div></div>
+    ${vz ? `<div class="act-step vz-step" id="s1v" hidden><div class="act-h">👁 Visualise</div><div id="vz" class="stack"></div></div>` : "" }
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
       <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
@@ -1707,9 +1707,14 @@ h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ?
   <button class="btn-primary btn-big" id="go" hidden>${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
 const $ = (s) => document.getElementById(s);
 if (inSess) $("lstop").onclick = sessStop;
-if (vz) VISU.mount($("vz"), vz);
-const reveal = (el) => { el.hidden = false; el.classList.add("pop"); setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
-const finish = () => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3")); typeset($("s3")); } $("go").hidden = false; };
+
+
+
+
+let vzOn = false;
+const showVz = () => { if (!vz || vzOn) return false; vzOn = true; const s = $("s1v"); s.hidden = false; s.classList.add("pop"); VISU.mount($("vz"), vz); setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); return true; };
+const reveal = (el, still) => { el.hidden = false; el.classList.add("pop"); if (!still) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+const finish = (still) => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3"), still); typeset($("s3")); } $("go").hidden = false; };
 
 
 
@@ -1723,12 +1728,13 @@ app.querySelectorAll("#pc button").forEach((x) => { x.disabled = true; if (+x.da
 if (!ok) b.classList.add("act-wrong");
 $("pfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"}">${ok ? "Exact !" : "Pas tout à fait."} ${P.why}</div>`; typeset($("pfb"));
 if (started) return; started = true;
-if (short) { finish(); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
-play();
+const v = showVz();
+if (short) { finish(v); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
+play(v);
 }));
-function play() {
+function play(still) {
 setGoal(X.lab(0) + goalSep() + A.defis[0]);
-reveal($("s2"));
+reveal($("s2"), still);
 A.play($("play"), (k, msg) => {
 const more = k + 1 < A.defis.length;
 $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb"));

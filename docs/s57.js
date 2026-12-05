@@ -72,10 +72,10 @@ return Qv("Le point " + M("A(" + x + " \\,;\\, ?)") + " est sur la courbe de " +
 { ctx: "ordonnee-point", guide: [GS(M((a === 1 ? "" : a + " \\cdot ") + "(" + x + ")^2") + " = ? (un carré est positif)", a * x * x, M(a * x * x) + "."), GS(M(b + " \\cdot (" + x + ")") + " = ?", b * x, M(b * x) + "."), GS("Ordonnée " + M("f(" + x + ")") + " = ?", y, M(y) + ".")],
 traps: [TR(-a * x * x + b * x + c, "(" + x + ")² = " + x * x + " : le carré d'un nombre négatif est positif."), TR(a * x * x - b * x + c, "Attention au signe de " + b + " · (" + x + ")."), TR(x, "On demande l'ordonnée (l'image), pas l'abscisse.")] }); };
 const pointTableau = () => { const [p, q] = pk([[2, 3], [-2, 3], [3, 4], [-3, 4], [1, 2], [-1, 2], [3, 2], [-5, 2]]), a = p / q, b = nz2(-5, 5), x = q * pk([-2, -1, 2]), y = a * x + b; if (Math.abs(y) < 2 || Math.abs(x) === Math.abs(y)) return null;
-return Qp("Pour représenter " + M("f(x) = " + lin(a, b)) + ", on calcule un tableau de valeurs. Quel point faut-il placer pour la colonne " + M("x = " + x) + " ? Réponds « x ; y ».", [x, y],
+return Qp("Pour représenter " + M("f(x) = " + lin(a, b)) + ", on calcule un tableau de valeurs. Quel couple de valeurs " + M("(x\\,;\\,y)") + " obtient-on dans la colonne " + M("x = " + x) + " ? Réponds « x ; y ».", [x, y],
 M("f(" + x + ") = " + subL(a, b, x) + " = " + fT(a * x) + sg(b) + " = " + fT(y)) + " : on place " + pt("", x, y) + ".",
-{ ctx: "point-tableau", guide: [GS(M(fT(a) + " \\cdot " + pT(x)) + " = ?", a * x, M(fT(a * x)) + "."), GS(M("f(" + x + ")") + " = ?", y, M(fT(y)) + "."), GP("Point à placer « x ; y » ?", [x, y], pt("", x, y) + ".")],
-traps: [TP([y, x], "L'abscisse (x) s'écrit en premier."), TP([x, a * x], "N'oublie pas l'ordonnée à l'origine " + fT(b) + "."), TP([x, -a * x + b], "Attention au signe du produit.")] }); };
+{ ctx: "point-tableau", guide: [GS(M(fT(a) + " \\cdot " + pT(x)) + " = ?", a * x, M(fT(a * x)) + "."), GS(M("f(" + x + ")") + " = ?", y, M(fT(y)) + "."), GP("Couple de valeurs « x ; y » ?", [x, y], pt("", x, y) + " : c'est le point à placer.")],
+traps: [TP([y, x], "La valeur de x s'écrit en premier."), TP([x, a * x], "N'oublie pas l'ordonnée à l'origine " + fT(b) + "."), TP([x, -a * x + b], "Attention au signe du produit.")] }); };
 const sommetLu = () => { const s = pk([1, -1]), h = nz(-3, 3), k = s > 0 ? nz2(-5, -1) : R.int(2, 5); if (Math.abs(h) === Math.abs(k)) return null;
 const f = (x) => s * (x - h) ** 2 + k, P2 = [h - 2, h + 2].map((x) => [x, f(x), ""]);
 return Qp("La courbe représente la fonction quadratique " + M("f") + ". Lis les coordonnées de son sommet " + M("S") + " (le point le plus " + (s > 0 ? "bas" : "haut") + "). Réponds « x ; y ».", [h, k],
@@ -1143,7 +1143,7 @@ const MW = (tex) => { const out = []; let d = 0, cur = ""; for (let k = 0; k < t
 const rest = tex.slice(k); const m = d === 0 && /^ (\\cdot|\\div|\+|-) /.exec(rest); if (m) { out.push(cur + " " + m[1]); cur = ""; k += m[0].length - 1; continue; } cur += ch; }
 out.push(cur); return out.map((x) => M(x.trim())).join(" "); };
 const keep = (value, traps) => { const seen = new Set(), k = (v) => v.toPrecision(8); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 * Math.max(1e-300, Math.min(1, Math.abs(value))) && !seen.has(k(t.v)) && seen.add(k(t.v))); };
-const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [11] }; if (o.canon) x.canon = o.canon; return x; };
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [11] }; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint;  return x; };
 const QF = (q, x, sol, o = {}) => Qv(q, qv(x), sol, Object.assign({ canon: qS(x) }, o));
 const IRR = " Donne le résultat sous forme de fraction irréductible (ou d'entier).";
 

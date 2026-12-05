@@ -14,7 +14,7 @@ try {
 const H = new URLSearchParams(location.hash.slice(1)), g = +(H.get("classe") || 11), chap = +(H.get("chap") || 0);
 const P = g >= 12 ? { system: "CH", grade: g, track: "college", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
 state = Engine.newState(P); Engine.autoInit(state); state.placed = true; state.tourDone = true;
-const txt = (s) => { const d = document.createElement("div"); d.innerHTML = String(s || ""); d.querySelectorAll("svg").forEach((x) => x.remove()); return d.textContent.replace(/\\\(|\\\)/g, "").replace(/\s+/g, " ").trim(); };
+const txt = (s) => { const d = document.createElement("div"); d.innerHTML = String(s || "").replace(/<br\s*\/?>\u2063?/gi, " ⏎ ").replace(/<\/(p|div|li)>/gi, " $&"); d.querySelectorAll("svg").forEach((x) => x.remove()); return d.textContent.replace(/\\\(|\\\)/g, "").replace(/\s+/g, " ").trim(); };
 const figInfo = (f) => { if (!f) return "aucune"; const d = document.createElement("div"); d.innerHTML = f; const t = [...d.querySelectorAll("text")].map((x) => x.textContent.trim()).filter(Boolean);
   const eq = [...d.querySelectorAll("polyline")].filter((p) => (p.getAttribute("fill") === "none") && (p.getAttribute("points") || "").trim().split(/\s+/).length === 3).length;
   return "étiquettes [" + t.join(" | ") + "] ; équerres (marques d'angle droit probables) : " + eq; };
@@ -49,7 +49,8 @@ for (const c of ids) {
       if (q.parts) say("Parties : " + q.parts.map((p) => txt(p.label) + " → " + (p.spec && p.spec.value != null ? p.spec.value : JSON.stringify(p.spec && (p.spec.values || p.spec.expr) || ""))).join(" ; "));
       say("Réponse attendue : " + (q.canon != null ? txt(q.canon) : q.spec && q.spec.value != null ? String(q.spec.value).replace(".", ",") : JSON.stringify(q.spec || {}).slice(0, 120)));
       say("Indice : " + txt(q.hint) + ((q.hints || []).length ? " · indices propres : " + q.hints.map(txt).join(" / ") : ""));
-      for (const t of (q.traps || []).slice(0, 3)) { const a = t.v != null ? String(+(+t.v).toPrecision(10)).replace(".", ",") : t.e || (t.s && [].concat(t.s).join(" ; ")) || (t.none ? "aucune" : t.all ? "tous" : "");
+      for (const t of (q.traps || []).slice(0, 3)) { const sciF = (v) => { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9); return String(+(v / 10 ** e).toFixed(6)).replace(".", ",") + "*10^" + e; }; /* 05.12 : piège d une notation scientifique tapé comme l élève (m*10^e) */
+        const a = t.v != null ? (q.spec && q.spec.sci && +t.v ? sciF(+t.v) : String(+(+t.v).toPrecision(10)).replace(".", ",")) : t.e || (t.s && [].concat(t.s).join(" ; ")) || (t.none ? "aucune" : t.all ? "tous" : "");
         let m = null; try { m = diagPlus(q, a, q.q); } catch (e) {} say("Piège : l'élève tape « " + a + " » → message affiché : " + (m ? txt(m) : "AUCUN MESSAGE (seulement « pas encore »)") + (m && txt(m) !== txt(t.m) ? " [message prévu : " + txt(t.m) + "]" : "")); }
       for (const w of ["7", "-3"]) { let m = null; try { m = diagPlus(q, w, q.q); } catch (e) {} say("Réponse quelconque « " + w + " » → " + (m ? txt(m) : "aucun message particulier")); }
       if ((q.guide || []).length) q.guide.forEach((s, i) => say("Pas à pas " + (i + 1) + "/" + q.guide.length + " : " + txt(s.ask) + " → " + txt(s.sol)));
