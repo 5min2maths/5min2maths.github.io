@@ -17,6 +17,8 @@ CH=${2:-$(cat "$ST" 2>/dev/null || echo 1)}
 SRC=${3:-$R/../5min2maths-wt/quotidien}
 D=${LECT_NOM:-$(date +%F)}   # LECT_NOM : autre nom de sortie (calibrage)
 OUT="$R/suivi/lectures"; mkdir -p "$OUT" "$R/suivi/relecture"
+# 05.12 : jeton durable pour les tâches automatiques (claude setup-token), gardé hors du dépôt
+[ -r /home/jj/.config/pepite/claude_token ] && export CLAUDE_CODE_OAUTH_TOKEN=$(cat /home/jj/.config/pepite/claude_token)
 C=$(ls -d /home/jj/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -V | tail -1)
 [ -x "$C" ] || { echo "$D : binaire claude introuvable" >> "$OUT/erreurs.log"; exit 1; }
 if [ -z "${3:-}" ]; then   # copie jetable remise sur master (comme les élèves Claude)

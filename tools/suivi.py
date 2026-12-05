@@ -113,7 +113,7 @@ def traites():
         for l in TRAITES.read_text().splitlines():
             if l.strip() and not l.startswith("#"):
                 t, _, note = l.partition("|")
-                out[t.strip()] = note.strip()
+                out[t.strip()[:19]] = note.strip()  # 05.12 : clé à la seconde (horodatages avec ou sans millisecondes)
     return out
 
 
@@ -147,12 +147,12 @@ def onglet_commentaires(wb, comms, bold, head_fill):
     for x in sorted(comms, key=lambda x: str(x.get("recu", "")), reverse=True):
         recu = str(x.get("recu", ""))
         k_tr, k_fait, k_rem = keep.get(recu, (None, None, None))
-        fait_txt = T.get(recu) or k_fait or ("traité (détail dans le journal git)" if recu in T else "")
-        tr = "oui" if recu in T else (k_tr or "non")
+        fait_txt = T.get(recu[:19]) or k_fait or ("traité (détail dans le journal git)" if recu[:19] in T else "")
+        tr = "oui" if recu[:19] in T else (k_tr or "non")
         if tr != "oui":
             n_non += 1
         ws.append([recu[:16].replace("T", " "), x.get("classe", ""), x.get("code", ""), " ".join(str(x.get("commentaire", "")).split()),
-                   tr, fait_txt if (recu in T or fait_txt) else "", k_rem or ""])
+                   tr, fait_txt if (recu[:19] in T or fait_txt) else "", k_rem or ""])
     dv = DataValidation(type="list", formula1='"oui,non,sans suite"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(f"E2:E{max(2, ws.max_row)}")

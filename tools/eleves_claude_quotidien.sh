@@ -9,6 +9,8 @@ set -u
 R=/home/jj/Projets/5min2maths
 W=/home/jj/Projets/5min2maths-wt/quotidien
 D=$(date +%F)
+# 05.12 : jeton durable pour les tâches automatiques (claude setup-token), gardé hors du dépôt
+[ -r /home/jj/.config/pepite/claude_token ] && export CLAUDE_CODE_OAUTH_TOKEN=$(cat /home/jj/.config/pepite/claude_token)
 C=$(ls -d /home/jj/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -V | tail -1)
 [ -x "$C" ] || { echo "$D : binaire claude introuvable" >> "$R/suivi/revues/erreurs.log"; exit 1; }
 mkdir -p "$R/suivi/revues"
