@@ -342,10 +342,12 @@ function nbspQuotes(el) {
    jamais une ligne. Le texte n'est pas modifié (les comparaisons de texte restent valables) : le dernier mot et la
    ponctuation sont mis dans un <span class="nobr"> (nowrap), le tout dans un seul <span> (parent en flex : un seul élément).
    Jamais à l'intérieur d'une formule : avant MathJax, les nœuds qui contiennent du TeX sont laissés (sinon la formule est
-   coupée en morceaux et s'affiche en TeX brut) ; ils sont traités après la mise en forme (typeset → nobrPunct(el, false)). */
+   coupée en morceaux et s'affiche en TeX brut) ; ils sont traités après la mise en forme (typeset → nobrPunct(el, false)).
+   05.12 soir (/app) : jamais dans un SVG : un <span> HTML dans un <text> n'est pas dessiné (« arbre : ? m » de #v-ombre, « 1 : 50 »
+   des échelles… disparaissaient) ; un texte de SVG ne passe pas à la ligne de toute façon. */
 function nobrPunct(el, avantTeX) {
   if (!el || !document.createTreeWalker) return;
-  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => { const p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/i.test(p.nodeName) || (p.closest && p.closest("mjx-container, .nobr")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => { const p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|CODE)$/i.test(p.nodeName) || (p.closest && p.closest("mjx-container, .nobr, svg")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
   const L = []; for (let n = w.nextNode(); n; n = w.nextNode()) L.push(n);
   for (const n of L) {
     if (!/\S[ \u00a0]+[:;!?]/.test(n.nodeValue) || (avantTeX && /\\[()[\]]|\$\$/.test(n.nodeValue))) continue;
