@@ -109,3 +109,36 @@ Euclide 21 × 15, 35 × 14, 32 × 20, 13 × 8 ; échiquier sans 2⁰ ni exposant
 - Suite rapide (34 pages) : verte SAUF **tests/poids.html, +1 Ko au-dessus du plafond pour 9 (1110 > 1109), 12 (1535 > 1534),
   13 (1604 > 1603), 13mp (1470 > 1469), fr8 (1705 > 1704), fr9 (1731 > 1730), fr12 (2007 > 2006)** ; plafonds NON relevés
   (consigne), à trancher à la fusion. test_nom : ok.
+
+# Partie 3 — lot 3 (validé le 05.12 au soir, « lance tout en visu »)
+
+Même branche, partie du commit e054341 de la session principale (Euclide sur halo, base en L 5 · 1 + 3 · 2), non écrasé.
+Captures `~/Projets/5min2maths-presentation/controle/visu_06-12_lot3/` (26 png) et planche `index.html`. **À montrer.**
+
+| n° | id | leçons | phrase-titre (p.vz-sens) | commit |
+|---|---|---|---|---|
+| 34 | enclos | perim ; aire1 (2e) | même corde, même périmètre, pas la même aire | 6e7a313 |
+| 35 | batons | angtri (2e) | les petits bâtons ne ferment que s'ils sont plus longs que le grand | 5b8485e |
+| 36 | patron | solides, volpave | chaque arête colorée vient se coller à sa jumelle | b95b726 |
+| 37 | carte | echelle | la mesure et l'échelle changent, la distance réelle reste | ac7827e |
+| 38 | mediane | stats (2e), quartiles | l'élève du milieu, autant de plus petits que de plus grands | 30f6268 |
+| 39 | trains | sysprob, sys2 (2e) | ils se croisent là où les droites se coupent | 4bfe0ae |
+| 40 | loupe | nbderive (2e) | en zoomant, la courbe devient une droite de pente f′(a) | c7c8e81 |
+| 41 | convexe | derivseconde | convexe : au-dessus des tangentes ; inflexion : la tangente traverse | dc66730 |
+| 42 | toile | suitegeom (2e) | on monte à la courbe, on revient sur y = x : converge ou s'enfuit | 0984568 |
+
+- **Couverture vérifiée** : n° 43 Galton = #v-galton (binomiale, id partagé avec la Tle FR) : pas refaite. n° 40 : #v-deriv
+  (sécante → tangente) et #v-limite (zoom sur trou / asymptote) ne montrent pas la courbe qui devient droite : faite, en 2e choix.
+- **Rattachements faute de notion** : construction de triangles (aucune leçon au CO) → angtri ; médiane (aucune notion CO, diagr =
+  moyenne) → stats MP et quartiles ; suites récurrentes (aucune leçon active en 1re–Tle FR : suitedef, suitelim, recurrence n'en
+  ont pas) → suitegeom (Collège) et le lien #v-toile ; à rattacher aux leçons FR le jour où elles existent. Aucun fichier fr_*.js
+  touché. Vocabulaire commun aux deux systèmes (convexe, concave, point d'inflexion, nombre dérivé, médiane, échelle).
+- Nombres hors Devine et défis : enclos (pas 7,5 × 4, ni 34 cm, ni le L) ; bâtons ; carte (pas 1 : 25'000, 3 km, 1 : 200, 1 : 100) ;
+  médiane (pas 2 ; 3 ; 100, ni la série des quartiles) ; trains (ni x + y = 8, ni les droites de sys2, ni têtes et pattes) ; loupe
+  (ni x², ni 0,5x² − 1, ni A d'abscisse 3) ; convexe (ni x³, ni les fonctions des défis, inflexion en 0,5 et non 1 ou 2).
+- Un faux pas corrigé : #v-trains a d'abord été commité avec un chevauchement d'étiquettes (test rouge) ; corrigé par --amend
+  avant tout autre commit (4bfe0ae, vert).
+- Poids : paquet « v » 322 → 357 Ko brut, 92,5 → 102,0 Ko gzip (+9,5 Ko gzip pour 9 visualisations). Premier écran : registre +1 Ko
+  (10 : 1326 > 1325, fr6 1641 > 1640, fr7 1675 > 1674, fr10 2037 > 2036 s'ajoutent aux classes déjà à +1) ; plafonds NON relevés.
+- Tests : visu vert à chaque commit (résultat écrit vérifié) ; suite rapide (34 pages) verte sauf tests/poids.html (+1 Ko au-dessus
+  des plafonds, mêmes classes qu'en partie 2 plus 10, 14, fr6, fr7, fr10). test_nom : ok.

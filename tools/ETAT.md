@@ -72,6 +72,13 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   (carré d'aire 49 / 81, √50 entre 7 et 8), et elle donnerait la réponse du Devine de racenc. n° 24 : couvert par #v-corde.
   Paquet « v » 278 → 322 Ko brut, 80,5 → 92,5 Ko gzip ; premier écran +0 à +1 Ko ; suite rapide verte sauf poids.html : +1 Ko sur 9, 12, 13, 13mp, fr8, fr9, fr12
   (plafonds non relevés, à trancher). test_nom ok. Captures (26) : planche `5min2maths-presentation/controle/visu_06-12/index.html`. **À montrer avant publication.**
+- **Partie 3 (lot 3 validé le 05.12 au soir, n° 34–43 de tools/visualisations.md ; un commit chacune)** : **#v-enclos** (perim ; aire1 2e
+  choix), **#v-batons** (angtri 2e choix : pas de leçon de construction de triangles), **#v-patron** (solides, volpave), **#v-carte**
+  (echelle), **#v-mediane** (stats 2e choix, quartiles : aucune notion CO ne porte la médiane), **#v-trains** (sysprob 1er, sys2 2e),
+  **#v-loupe** (nbderive 2e, distincte de #v-deriv), **#v-convexe** (derivseconde), **#v-toile** (suitegeom 2e ; pas de leçon active de
+  suites récurrentes FR). **n° 43 non refaite** : #v-galton (binomiale, aussi Tle FR). Base : e054341 (session principale) conservé.
+  Paquet « v » 322 → 357 Ko brut, 92,5 → 102 Ko gzip ; premier écran : +1 Ko de plus (10 : 1326, fr6 1641, fr7 1675, fr10 2037 passent
+  aussi au-dessus de leurs plafonds ; non relevés). Planche `5min2maths-presentation/controle/visu_06-12_lot3/index.html` (26 captures).
 
 ## /contenu 05.12 après-midi — lecteur critique, chapitre 2 de 11e (Pythagore ; branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch2_05-12.md`)
 - **9 remarques fondées, corrigées ; 1 FAUX SIGNAL (n° 10)** : le « : » de « (24 − 8) : 2 = 8 » est DANS une formule M() : colonBreak ne touche
