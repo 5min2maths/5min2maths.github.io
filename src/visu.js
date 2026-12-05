@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
     },
-    COURT: { loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -118,7 +118,7 @@ Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", propt
 // suite géométrique (serie : quarts seulement, ses défis demandent 1 + 1/2 + 1/4 + …), valeur absolue
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
   recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
-  suitegeom: "moities", serie: "quarts", absval: "distance", vabs: "distance" });
+  suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
 
@@ -4249,5 +4249,45 @@ VISU._h = (() => {
     Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe, convexe });
+  // ---------- 42. Suite récurrente en escalier (toile d'araignée) : u(n+1) = f(u(n)), convergence ou fuite ----------
+  // Trois fonctions affines (0,5x + 3 : escalier vers 6 ; −0,6x + 8 : spirale vers 5 ; 1,5x − 2 : fuite loin de 4). L'élève
+  // choisit u₀ (curseur) puis avance terme par terme : monter (ou descendre) jusqu'à la courbe = calculer f(uₙ), aller à
+  // la droite y = x = reporter uₙ₊₁ sur l'axe. Les termes s'écrivent sous le graphique.
+  const TOI = { a: { m: 0.5, p: 3, t: "0,5x + 3" }, b: { m: -0.6, p: 8, t: "−0,6x + 8" }, c: { m: 1.5, p: -2, t: "1,5x − 2" } };
+  const toile = (box) => {
+    const X = (x) => 24 + x * 24, Y = (y) => 206 - y * 16.5, N = 12;
+    const st = { m: "a", u0: 1, n: 0 };
+    box.innerHTML = `<p class="vz-sens">uₙ₊₁ = f(uₙ) : on monte jusqu'à la courbe, on revient sur la droite y = x, et on recommence. L'escalier converge… ou s'enfuit.</p>
+      ${modes("vz-mode", "fonction", Object.entries(TOI).map(([k, o]) => [k, "f(x) = " + o.t]))}
+      <svg class="fig vz-fig" viewBox="0 0 320 216" role="img" aria-label="escalier d'une suite récurrente"></svg>
+      ${range("vz-u", "u₀", 0, 12, 0.5, st.u0)}<div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-pas">Terme suivant →</button><button type="button" class="vz-raz">Recommencer</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ru = box.querySelector(".vz-u input");
+    const termes = () => { const o = TOI[st.m], u = [st.u0]; for (let i = 0; i < st.n; i++) u.push(o.m * u[i] + o.p); return u; };
+    const ctl = { st, kind: "toile", TOI, termes };
+    const draw = () => {
+      const o = TOI[st.m], u = termes(), lp = o.p / (1 - o.m);
+      let g = `<defs><clipPath id="vz-toi"><rect x="24" y="6" width="290" height="200"/></clipPath></defs>`;
+      for (let v = 0; v <= 12; v += 2) g += L(X(v), Y(0), X(v), Y(12), "f-grid", 0.5) + T(X(v), Y(0) + 12, v, "middle", 9) + L(X(0), Y(v), X(12), Y(v), "f-grid", 0.5) + (v ? T(X(0) - 4, Y(v) + 3, v, "end", 9) : "");
+      g += `<g clip-path="url(#vz-toi)">` + L(X(0), Y(0), X(12), Y(12), "f-line", 1.4, "5 4") + L(X(0), Y(o.p).toFixed(1), X(12), Y(o.m * 12 + o.p).toFixed(1), "f-blue", 2.4);
+      let d = `M${X(u[0]).toFixed(1)},${Y(0)}`; for (let i = 0; i < st.n; i++) d += ` L${X(u[i]).toFixed(1)},${Y(u[i + 1]).toFixed(1)} L${X(u[i + 1]).toFixed(1)},${Y(u[i + 1]).toFixed(1)}`;
+      g += `<path d="${d}" class="vz-escalier" style="fill:none;stroke:${OR};stroke-width:2"/>`;
+      g += `<circle cx="${X(lp).toFixed(1)}" cy="${Y(lp).toFixed(1)}" r="4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/></g>`;
+      u.slice(-1).forEach((v) => { if (v >= 0 && v <= 12) g += `<circle cx="${X(v).toFixed(1)}" cy="${Y(0)}" r="4.5" style="fill:${ROUGE}"/>`; });
+      g += TC(X(10.4) + 6, Y(10.4) + 12, "y = x", 10, "var(--muted)", 700, "start");
+      svg.innerHTML = g;
+      const f = (v) => nb(v, 3), dern = u[u.length - 1], loin = Math.abs(dern - lp) > 8;
+      out.innerHTML = `<div class="small">${u.map((v, i) => `u<sub>${i}</sub> = ${f(v)}`).join(" ; ")}</div>`
+        + (st.n >= 5 || loin ? `<div><b class="vz-v">${o.m > 1 || o.m < -1 ? (Math.abs(st.u0 - lp) < 1e-9 ? `Partie de ${nb(lp)}, la suite y reste (point fixe) ; ailleurs, elle s'enfuit.` : "La suite s'enfuit : chaque marche est plus grande que la précédente.") : `La suite converge vers ${nb(lp)}, là où la courbe coupe la droite y = x${o.m < 0 ? " (en spirale)" : ""}.`}</b></div>` : `<div class="small muted">Avance terme par terme (au moins 5 termes).</div>`);
+      box.querySelector(".vz-pas").disabled = st.n >= N || loin;
+      if (+ru.value !== st.u0) ru.value = st.u0;
+    };
+    const pas = () => { const u = termes(); if (st.n >= N || Math.abs(u[u.length - 1] - TOI[st.m].p / (1 - TOI[st.m].m)) > 8) return false; st.n++; draw(); return true; };
+    const depart = (u0) => { st.u0 = cl(Math.round(+u0 * 2) / 2, 0, 12); st.n = 0; draw(); };
+    const mode = (m) => { st.m = m; st.n = 0; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); ru.addEventListener("input", () => depart(ru.value)); box.querySelector(".vz-pas").onclick = pas; box.querySelector(".vz-raz").onclick = () => depart(st.u0);
+    Object.assign(ctl, { pas, depart, mode, tout: () => { while (pas()); } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe, convexe, toile });
 })();
