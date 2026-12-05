@@ -2028,23 +2028,31 @@ VISU._h = (() => {
     const draw = () => {
       nbx.innerHTML = nombres().map((v) => `<button type="button" data-n="${v}" aria-pressed="${v === st.n}">${RAD[st.m]}${v}</button>`).join("");
       nbx.querySelectorAll("button").forEach((b) => (b.onclick = () => { charge(+b.dataset.n); draw(); }));
-      const n = st.dedans.length, x0 = 100, w = n > 5 ? Math.floor(210 / n) : 41, Y0 = 30, Y1 = 150, cy = 98; // 5 cases : 100 + 5 · 41 + 6 = 311 < 320 ; 6 (√360, pommes cueillies) : 35
+      // 05.12 (enseignant : « on voit le sacrifice et la libération simultanément ? ») : pendant la libération (st.anim de 0 à 1,
+      // 0,8 s), la prison garde son ancienne disposition ; le libéré glisse hors des barreaux jusque devant la racine pendant
+      // que le sacrifié (les sacrifiés) grisent, rétrécissent et s'effacent dans leur cellule, en même temps.
+      const anim = !!(st.parti && st.parti.oldN && st.anim < 1 && !calme()), e = anim ? 1 - (1 - st.anim) * (1 - st.anim) : 1;
+      const n = st.dedans.length, N = anim ? st.parti.oldN : n, x0 = 100, w = N > 5 ? Math.floor(210 / N) : 41, Y0 = 30, Y1 = 150, cy = 98;
+      const px = (k) => x0 + w / 2 + k * w; // 5 cases : 100 + 5 · 41 + 6 = 311 < 320 ; 6 (√360, pommes cueillies) : 35
       let g = "";
       // devant la racine : les libérés (cercles bleus) et leur produit
-      st.dehors.forEach((v, i) => { const x = st.dehors.length > 1 ? 15 + i * 36 : 40, nouveau = i === st.dehors.length - 1 && st.parti;
-        g += `<g class="vz-libre" data-v="${v}">${nouveau ? fade(0.5, 0, 1) : ""}<circle cx="${x}" cy="${cy}" r="13" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:2"/>` + T(x, cy + 5, String(v), "middle", 14, "f-txt vz-lab") + "</g>";
+      st.dehors.forEach((v, i) => { const xf = st.dehors.length > 1 ? 15 + i * 36 : 40, nouveau = anim && i === st.dehors.length - 1;
+        const x = nouveau ? px(st.parti.lib) + (xf - px(st.parti.lib)) * e : xf, y = nouveau ? cy + 6 - 6 * e - 78 * Math.sin(Math.PI * e) : cy; // de sa cellule à devant la racine, par-dessus le radical
+        g += `<g class="vz-libre" data-v="${v}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:2"/>` + T(x.toFixed(1), (y + 5).toFixed(1), String(v), "middle", 14, "f-txt vz-lab") + "</g>";
         if (i) g += T(x - 18, cy + 5, "·", "middle", 16, "f-txt"); });
-      if (st.dehors.length > 1) g += T(33, cy + 34, "= " + devant(), "middle", 13, "f-txt f-blue");
+      if (st.dehors.length > 1 && !anim) g += T(33, cy + 34, "= " + devant(), "middle", 13, "f-txt f-blue");
       // la prison : le radical, toit, sol, barreaux
-      const xr = x0 + Math.max(1, n) * w + 6;
+      const xr = x0 + Math.max(1, N) * w + 6;
       g += `<path d="M70,${cy + 4} L78,${cy - 2} L90,${Y1} L${x0 - 6},${Y0} L${Math.max(xr, x0 + 60)},${Y0}" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
       if (st.m === 3) g += T(76, cy - 12, "3", "middle", 12, "f-txt vz-lab");
       g += `<line x1="${x0 - 2}" y1="${Y1}" x2="${Math.max(xr, x0 + 60)}" y2="${Y1}" style="stroke:var(--ink-soft);stroke-width:2"/>`;
-      for (let i = 0; i <= Math.max(1, n); i++) g += `<line x1="${x0 + i * w}" y1="${Y0 + 3}" x2="${x0 + i * w}" y2="${Y1}" class="vz-barreau" style="stroke:var(--ink-soft);stroke-width:2.5;opacity:.55"/>`;
-      // le sacrifié (les sacrifiés) : un fantôme qui s'efface
-      if (st.parti && !calme()) st.parti.fant.forEach((i) => { const x = x0 + w / 2 + Math.min(i, Math.max(0, n - 1)) * w; g += `<g style="pointer-events:none"><circle cx="${x}" cy="${cy}" r="15" style="fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:3 3">${fade(0.9, 0.9, 0)}</circle></g>`; });
+      for (let i = 0; i <= Math.max(1, N); i++) g += `<line x1="${x0 + i * w}" y1="${Y0 + 3}" x2="${x0 + i * w}" y2="${Y1}" class="vz-barreau" style="stroke:var(--ink-soft);stroke-width:2.5;opacity:.55"/>`;
+      // le sacrifié (les sacrifiés) : gris, il rétrécit et s'efface dans sa cellule, pendant que le libéré sort
+      if (anim) st.parti.sac.forEach((k) => { const x = px(k), o = (1 - e).toFixed(2), r = 15 * (1 - 0.55 * e);
+        g += `<g class="vz-sacrifie" style="pointer-events:none;opacity:${o}"><circle cx="${x}" cy="${cy - 22}" r="${(9 * (1 - 0.55 * e)).toFixed(1)}" style="fill:var(--card);stroke:var(--ink-soft);stroke-width:1.4"/><circle cx="${x}" cy="${cy + 6}" r="${r.toFixed(1)}" style="fill:var(--line);stroke:var(--ink-soft);stroke-width:1.4"/>`
+          + T(x, cy + 11, String(st.parti.v), "middle", 14 * (1 - 0.4 * e), "f-txt muted") + T(x, Y1 - 8, "se sacrifie", "middle", 9, "f-txt muted") + "</g>"; });
       // les prisonniers (zones tactiles : la case entière entre deux barreaux)
-      st.dedans.forEach((q, i) => { const x = x0 + w / 2 + i * w, on = st.sel.includes(q.id);
+      st.dedans.forEach((q, i) => { const x = px(anim ? st.parti.old[q.id] : i), on = st.sel.includes(q.id);
         g += `<g class="vz-pris" data-id="${q.id}" data-v="${q.v}" role="button" tabindex="0" aria-label="prisonnier ${q.v}${on ? ", choisi" : ""}" style="cursor:pointer"><rect x="${x - w / 2 + 2}" y="${Y0 + 4}" width="${w - 4}" height="${Y1 - Y0 - 6}" style="fill:${on ? "var(--gold-soft)" : "transparent"}"/>`
           + `<circle cx="${x}" cy="${cy - 22}" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/><circle cx="${x}" cy="${cy + 6}" r="15" style="fill:var(--card);stroke:${on ? "var(--gold-deep)" : "var(--ink)"};stroke-width:${on ? 3 : 1.6}"/>`
           + T(x, cy + 11, String(q.v), "middle", 14, "f-txt vz-lab") + "</g>"; });
@@ -2062,6 +2070,10 @@ VISU._h = (() => {
       out.innerHTML = t;
     };
     // toucher un prisonnier : on le choisit ; m identiques choisis → l'un sort, les autres disparaissent
+    // animation de la libération (0,8 s) ; avance(p) la fige à un instant (tests, film : une image par instant)
+    const lance = () => { if (calme()) { st.anim = 1; return; } const t0 = performance.now();
+      const pas = (now) => { if (st.fige || !box.isConnected || !st.parti) return; st.anim = Math.min(1, (now - t0) / 800); draw(); if (st.anim < 1) requestAnimationFrame(pas); };
+      requestAnimationFrame(pas); };
     const touche = (id) => {
       const q = st.dedans.find((z) => z.id === id); if (!q) return false;
       st.parti = null;
@@ -2071,8 +2083,11 @@ VISU._h = (() => {
       st.sel.push(id); st.msg = "";
       if (st.sel.length < st.m) { if (st.m === 3) st.msg = st.sel.length === 1 ? "" : `Encore un ${q.v} !`; draw(); return false; }
       const idx = st.sel.map((z) => st.dedans.findIndex((p) => p.id === z)).sort((a, b) => a - b);
+      const old = {}; st.dedans.forEach((z, k) => (old[z.id] = k));
+      const ks = st.sel.map((z) => old[z]).sort((x, y) => x - y); // sort celui qui est le plus près de la racine ; les autres se sacrifient
+      st.parti = { v: q.v, fant: idx, oldN: st.dedans.length, old, lib: ks[0], sac: ks.slice(1) };
       st.dedans = st.dedans.filter((z) => !st.sel.includes(z.id)); st.sel = []; st.dehors.push(q.v);
-      st.parti = { v: q.v, fant: idx };
+      st.anim = 0; lance();
       const R = RAD[st.m], r = reste(), a = devant();
       // étape écrite : 2√(2 · 3 · 3), puis 2 · 3 · √2 (et enfin 6√2) ; un seul sorti : 3∛2 directement
       const sous = r === 1 ? "" : R + (st.dedans.length > 1 ? "(" + st.dedans.map((z) => z.v).join(" · ") + ")" : r);
@@ -2082,7 +2097,7 @@ VISU._h = (() => {
       draw(); return true;
     };
     box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.m = +b.dataset.m; charge(nombres()[0]); draw(); }));
-    Object.assign(ctl, { touche, charge: (n) => { charge(n); draw(); }, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(),
+    Object.assign(ctl, { avance: (p) => { st.fige = true; st.anim = Math.max(0, Math.min(1, p)); draw(); }, touche, charge: (n) => { charge(n); draw(); }, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(),
       // pour les tests : toucher le prisonnier n° i (dans l'ordre affiché)
       tap: (i) => touche(st.dedans[i] && st.dedans[i].id), set: () => {} });
     charge(st.n); draw(); box.__visu = ctl; return ctl;
