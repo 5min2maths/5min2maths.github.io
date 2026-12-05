@@ -286,6 +286,7 @@ if (typeof HORS_FR !== "undefined") (function () { /* paquet « frx » (France s
   const d4 = (f) => (q) => q.d === 4 && !q.fr && f(q) /* q.fr : défi propre à une classe française, jamais écarté ici */, cx = (...c) => d4((q) => c.includes(q.ctx));
   const txt = (q) => [q.q, q.sol, ...(q.parts || []).map((x) => x.label)].map((t) => String(t || "")).join(" ");
   const add = (id, rules) => { HORS_FR[id] = (HORS_FR[id] || []).concat(rules); };
+  add("limites", [["polynome", 0, 12], ["rationnelle-directe", 0, 12]]); /* 05.12 : 3e borne = classe où la forme cesse ; limite = valeur : pas en Tle */
   add("angtri", [[cx("polygone"), 10]]); /* angle d'un polygone régulier, (n − 2) × 180° : hors collège */
   add("decdiv", [[d4(() => true), 7]]); /* division par un décimal (9,30 ÷ 0,75 ; 18 ÷ 1,25) : 5e */
   add("fracconv", [[cx("magasins"), 9] /* évolutions successives : 3e */, [cx("periodique"), 9] /* 99x = 27, « irréductible » : 3e */]);
@@ -3471,4 +3472,119 @@ function frDefis(G) {
   const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined" && T11[id] && T11[id].length) getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined" && C11[id]) getter(COMPS, id, C11[id]); }
+})();
+// @paquet fr12 — 05.12 nuit (/contenu, Tle française « prête pour le test ») : formes de Tle par niveau (VARX f.fr = [12], f.only), Tle française seule
+/* 05.12 nuit (/contenu, décision de l'enseignant : « ok aux 6, fais la terminale » ; rapport tools/archive/contenu_lycee_fr_05-12.md ;
+   étalons tools/niveau_frtle.md). Référentiel : programme de spécialité de mathématiques de Tle générale 2019 (BO spécial n° 8 du
+   25.07.2019), en vigueur en 2026-2027 : suites et récurrence, limites de suites et de fonctions, continuité (TVI), dérivation
+   (composée), convexité, logarithme népérien, sinus et cosinus, primitives et équations différentielles, intégrales, espace
+   (vecteurs, droites et plans, produit scalaire, représentations paramétriques, équations cartésiennes), dénombrement, loi
+   binomiale, sommes de variables aléatoires et concentration. Pas de liste d'automatismes en Tle 2019 : niveau 1 = application
+   directe (une ou deux étapes), niveaux 2 et 3 = exercices types d'évaluation de Tle, niveau 4 = défis existants. Même mécanisme
+   que la 1re (morceau « fr11 ») : une entrée VARX par niveau (f.fr = [12], f.co = [], f.only ; q.fr = [12]) ; au moins 3
+   techniques et 4 formes par niveau ; les formes existantes sont reprises par leur ctx, une forme d'un niveau voisin complète
+   un niveau qui n'en avait que 3. Limites de polynôme (ou de quotient défini) en un point fini (= la valeur) retirées en Tle
+   (HORS_FR à bornes, src/fr_couv.js). Hors programme de Tle spécialité écartés : matrices, nombres complexes, congruences,
+   graphes (maths expertes). Clé de chargement FR12 = lycée français + fr12 (build.py). binom retirée (FR_HIDE[12]) : ses formes
+   sont reprises dans binomiale (une seule notion « Loi binomiale »). */
+(function () {
+  if (typeof VARX === "undefined" || typeof TRX === "undefined" || typeof GEN === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR } = TRX;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const ri = (a, b) => R.int(a, b);
+  const TR = (v, m) => ({ v, m });
+  const N = (v) => { const s = String(+(+v).toFixed(6)), neg = s.startsWith("-"), [i, f] = s.replace("-", "").split("."); return (neg ? "-" : "") + (+i >= 1000 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : i) + (f ? "{,}" + f : ""); };
+  const NP = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
+  const sg = (v) => (v < 0 ? " - " + N(-v) : " + " + N(v));
+  const sh = (a) => a.map((x) => [R.rand(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+  const L12 = {}, T12 = {}, C12 = {};
+  const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "FR" && p.grade === 12); };
+  const fx = (t) => t;
+  const C12q = (f) => () => { const q = f(); if (!q) return q; const o = Object.assign({}, q, { fr: [12], q: fx(q.q), sol: fx(q.sol) }); if (q.guide) o.guide = q.guide.map((g) => Object.assign({}, g, { ask: fx(g.ask), sol: fx(g.sol) })); return o; };
+  /* hors programme de Tle spécialité (maths expertes), repéré dans l'énoncé ou le corrigé */
+  const HORS12 = /\bmatrices?\b|nombres? complexes?|\\equiv|\bcongru|\bmodulo\b|\bgraphe orienté|\bJass\b|\bjass\b/;
+  const ST12 = { profile: { system: "FR", grade: 12, track: "college" } };
+  const horsFR12 = (id, q) => { if (typeof horsCO !== "function") return false; const h = Object.assign({}, q); delete h.fr; try { return !!horsCO(ST12, id, h); } catch (e) { return false; } };
+  const okId = (id, q) => !!q && !HORS12.test(String(q.q) + " " + String(q.sol || "")) && !horsFR12(id, q);
+  let CUR = null;
+  const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = C12q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E12 = globalThis.__E12 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
+  const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co && !f.fr), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co && !f.fr));
+  const hit = (ctxs) => (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+  const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), h = hit(ctxs); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && h(q.ctx) && okId(CUR || id, q)) return q; } return null; };
+  const gen = (id, lv, ctx, re, no) => () => { const fs = pool(id, lv); for (let t = 0; t < 120; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && !q.ctx && okId(CUR || id, q) && (!re || re.test(q.q)) && (!no || !no.test(q.q))) return Object.assign({}, q, { ctx }); } return null; };
+  const V = (q, v, sol, ctx, guide, traps) => QN(q, v, sol, { ctx, guide: guide || [], traps: traps || [], canon: String(r6(v)).replace(".", ",") });
+  const VF = (q, v, sol, ctx, guide, traps) => QN(q, v, sol, { ctx, guide: guide || [], traps: traps || [], canon: fS(v) });
+  const VR = (q, v, rd, sol, ctx, guide, traps) => QR(q, v, rd, sol, { ctx, guide: guide || [], traps: traps || [] });
+  const VS = (q, vals, sol, ctx, guide) => QSet(q, vals, sol, { ctx, guide: guide || [], traps: [] });
+  const VP = (q, vals, sol, ctx, guide, traps) => QP(q, vals, sol, { ctx, guide: guide || [], traps: traps || [] });
+  const choose = (q, opts, sol, ctx, guide) => { const k = opts.findIndex((x) => x[1]) + 1;
+    const x = QN(q + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".", { ctx, canon: String(k), guide: guide || [], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2] || "Relis la situation."))).filter(Boolean) });
+    return Object.assign(x, { choix: opts.length, shownOk: true }); };
+  const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T12[id] = tech; C12[id] = comps; };
+  /* ---------- limites (Tle.AN.04) : limites des fonctions de référence et opérations (niveau 1, à la place des limites de
+     polynôme en un point fini, où la limite est la valeur) ---------- */
+  const limRefInf = () => { const a = pk([1, -1]) * ri(1, 5), k = pk([1, -1]) * ri(1, 9), sq = R.rand() < 0.4, right = R.rand() < 0.5;
+    const den = sq ? "(x" + sg(-a) + ")^2" : "x" + sg(-a), side = sq ? "" : ",\\; x " + (right ? "\\gt" : "\\lt") + " " + a;
+    const sDen = sq ? 1 : right ? 1 : -1, pos = k * sDen > 0;
+    const opts = [["\\(+\\infty\\)", pos, "Regarde le signe du dénominateur près de " + a + " (" + (sq ? "un carré est positif" : "x " + (right ? "&gt;" : "&lt;") + " " + a + ", donc x" + sg(-a) + (right ? " &gt; 0" : " &lt; 0")) + ") et celui de " + k + "."],
+      ["\\(-\\infty\\)", !pos, "Regarde le signe du dénominateur près de " + a + " et celui de " + k + "."], ["\\(0\\)", false, "Le dénominateur tend vers 0 : le quotient ne tend pas vers 0, il devient très grand en valeur absolue."], ["\\(" + k + "\\)", false, "Le dénominateur ne tend pas vers 1 : il tend vers 0."]];
+    return choose("Que vaut " + M("\\lim_{x \\to " + a + side + "} \\frac{" + k + "}{" + den + "}") + " ?", opts,
+      "Le numérateur vaut " + M(k) + " et le dénominateur tend vers 0 en restant " + (sDen > 0 ? "positif" : "négatif") + " : la limite est " + M(pos ? "+\\infty" : "-\\infty") + ".", "reference-inf",
+      [GR("Le dénominateur tend vers 0 par valeurs positives (tape 1) ou négatives (tape −1) ?", sDen, sq ? "Un carré est positif." : (right ? "x &gt; " : "x &lt; ") + a + ", donc " + M("x" + sg(-a)) + (right ? " &gt; 0." : " &lt; 0."))]); };
+  const limRefSomme = () => { const a = pk([1, -1]) * ri(1, 9), b = pk([1, -1]) * ri(2, 9), t = ri(0, 2), B = Math.abs(b);
+    const eB = ["\\frac{" + B + "}{x}", B + "\\mathrm{e}^{-x}", "\\frac{" + B + "}{\\sqrt{x}}"][t], why = ["\\frac{1}{x}", "\\mathrm{e}^{-x}", "\\frac{1}{\\sqrt{x}}"][t];
+    return V("Calcule " + M("\\lim_{x \\to +\\infty} \\left(" + a + (b < 0 ? " - " : " + ") + eB + "\\right)") + ".", a,
+      M(why) + " tend vers 0 quand " + M("x \\to +\\infty") + ", donc " + M(eB) + " aussi : la limite est " + M(a) + ".", "reference-somme",
+      [GR("Vers quoi tend " + M(eB) + " ?", 0, M(why + " \\to 0") + ", donc " + M(eB + " \\to 0") + ".")], [TR(a + b, "Le second terme ne tend pas vers " + b + " : il tend vers 0."), TR(b, "C'est la constante " + a + " qui reste.")]); };
+  own("suitelim", { 1: [old("suitelim", 1, ["quotient-puissance"]), old("suitelim", 1, ["quotient-affine"]), old("suitelim", 1, ["geo-limite"]), old("suitelim", 2, ["arith-geo"])],
+    2: [old("suitelim", 2, ["quotient-carre"]), old("suitelim", 2, ["balle"]), old("suitelim", 2, ["arith-geo"]), old("suitelim", 2, ["doses"])],
+    3: [old("suitelim", 3, ["croissance-comparee"]), old("suitelim", 3, ["seuil-limite"]), old("suitelim", 3, ["suite-auxiliaire"]), old("suitelim", 2, ["quotient-carre"])] },
+    [["Limite d'une suite par opérations (quotients, termes dominants)", ["quotient-puissance", "quotient-affine", "quotient-carre"]], ["Limite d'une suite géométrique q^n", ["geo-limite", "balle", "doses"]], ["Suite arithmético-géométrique, suite auxiliaire", ["arith-geo", "suite-auxiliaire"]], ["Croissances comparées, seuil", ["croissance-comparee", "seuil-limite"]]],
+    ["Limite d'une suite par opérations (quotients, termes dominants) ; Limite d'une suite géométrique q^n ; Suite arithmético-géométrique, suite auxiliaire", "Limite d'une suite par opérations (quotients, termes dominants) ; Limite d'une suite géométrique q^n ; Suite arithmético-géométrique, suite auxiliaire", "Croissances comparées, seuil ; Suite arithmético-géométrique, suite auxiliaire ; Limite d'une suite par opérations (quotients, termes dominants)"]);
+  own("recurrence", { 1: [old("recurrence", 1, ["heredite-somme-carres"]), old("recurrence", 1, ["heredite-geometrique"]), old("recurrence", 1, ["conjecture-formule"]), old("recurrence", 1, ["heredite-somme-impairs"]), old("recurrence", 1, ["heredite-somme-entiers"]), old("recurrence", 2, ["majorant-racine6"])],
+    2: [old("recurrence", 2, ["majorant-racine6"]), old("recurrence", 2, ["conjecture-arithmetico"]), old("recurrence", 2, ["majorant-racine10"]), old("recurrence", 2, ["majorant-racine8"]), old("recurrence", 2, ["majorant-affine"]), old("recurrence", 1, ["heredite-somme-carres"])],
+    3: [old("recurrence", 3, ["borne-minorant"]), old("recurrence", 3, ["borne-majorant"]), old("recurrence", 3, ["suite-auxiliaire"]), old("recurrence", 3, ["rang-initial-2n-n2"]), old("recurrence", 3, ["rang-initial-3n-n3"]), old("recurrence", 3, ["rang-initial-2n-n3"]), old("recurrence", 3, ["rang-initial-fact"]), old("recurrence", 2, ["conjecture-arithmetico"])] },
+    [["Hérédité d'une formule (somme, terme général)", ["heredite-geometrique", "heredite-somme-carres", "heredite-somme-entiers", "heredite-somme-impairs"]], ["Conjecturer une formule à partir des premiers termes", ["conjecture-arithmetico", "conjecture-formule"]], ["Majorer, minorer une suite par récurrence", ["majorant-affine", "majorant-racine10", "majorant-racine6", "majorant-racine8", "borne-majorant", "borne-minorant"]], ["Rang initial, suite auxiliaire", ["rang-initial-2n-n2", "rang-initial-2n-n3", "rang-initial-3n-n3", "rang-initial-fact", "suite-auxiliaire"]]],
+    ["Hérédité d'une formule (somme, terme général) ; Conjecturer une formule à partir des premiers termes ; Majorer, minorer une suite par récurrence", "Majorer, minorer une suite par récurrence ; Conjecturer une formule à partir des premiers termes ; Hérédité d'une formule (somme, terme général)", "Majorer, minorer une suite par récurrence ; Rang initial, suite auxiliaire ; Conjecturer une formule à partir des premiers termes"]);
+  own("limites", { 1: [old("limites", 1, ["lecture-gauche"]), old("limites", 1, ["lecture-droite"]), limRefInf, limRefSomme, old("limites", 2, ["deux-factorisations"])],
+    2: [old("limites", 2, ["deux-factorisations"]), old("limites", 2, ["cube"]), old("limites", 2, ["factorisation"]), old("limites", 1, ["lecture-gauche"]), old("limites", 3, ["parametre"])],
+    3: [old("limites", 3, ["parametre"]), old("limites", 3, ["conjuguee"]), old("limites", 3, ["fractions-etagees"]), old("limites", 1, ["lecture-gauche"])] },
+    [["Lire une limite sur un graphique", ["lecture-gauche", "lecture-droite"]], ["Limites des fonctions de référence, opérations", ["reference-inf", "reference-somme"]], ["Lever une forme 0/0 en factorisant", ["deux-factorisations", "cube", "factorisation", "fractions-etagees"]], ["Lever une forme indéterminée par la quantité conjuguée", ["conjuguee"]], ["Limite avec paramètre", ["parametre"]]],
+    ["Lire une limite sur un graphique ; Limites des fonctions de référence, opérations ; Lever une forme 0/0 en factorisant", "Lever une forme 0/0 en factorisant ; Lire une limite sur un graphique ; Limite avec paramètre", "Limite avec paramètre ; Lever une forme indéterminée par la quantité conjuguée ; Lever une forme 0/0 en factorisant ; Lire une limite sur un graphique"]);
+  own("limitinf", { 1: [old("limitinf", 1, ["degres-egaux"]), old("limitinf", 1, ["concentration"]), old("limitinf", 1, ["parachutiste"]), old("limitinf", 1, ["tableau-valeurs"]), old("limitinf", 1, ["abonnes"]), old("limitinf", 3, ["parametre-infini"])],
+    2: [old("limitinf", 2, ["produit"]), old("limitinf", 2, ["carre"]), old("limitinf", 2, ["difference"]), old("limitinf", 1, ["concentration"]), old("limitinf", 3, ["parametre-infini"])],
+    3: [old("limitinf", 3, ["parametre-infini"]), old("limitinf", 3, ["conjuguee-infini"]), old("limitinf", 2, ["produit"]), old("limitinf", 2, ["carre"])] },
+    [["Limite à l'infini : termes de plus haut degré", ["degres-egaux", "produit", "carre", "difference"]], ["Limite d'un modèle (concentration, vitesse, abonnés)", ["concentration", "parachutiste", "abonnes", "tableau-valeurs"]], ["Quantité conjuguée à l'infini", ["conjuguee-infini"]], ["Paramètre fixé par une limite", ["parametre-infini"]]],
+    ["Limite à l'infini : termes de plus haut degré ; Limite d'un modèle (concentration, vitesse, abonnés) ; Paramètre fixé par une limite", "Limite à l'infini : termes de plus haut degré ; Limite d'un modèle (concentration, vitesse, abonnés) ; Paramètre fixé par une limite", "Paramètre fixé par une limite ; Quantité conjuguée à l'infini ; Limite à l'infini : termes de plus haut degré"]);
+  own("asymptotes", { 1: [old("asymptotes", 1, ["horizontale"]), old("asymptotes", 1, ["verticale"]), old("asymptotes", 1, ["lecture-horizontale"]), old("asymptotes", 1, ["lecture-verticale"]), old("asymptotes", 2, ["centre"])],
+    2: [old("asymptotes", 2, ["centre"]), old("asymptotes", 2, ["trou"]), old("asymptotes", 2, ["deux-verticales"]), old("asymptotes", 1, ["horizontale"])],
+    3: [old("asymptotes", 3, ["une-seule-verticale"]), old("asymptotes", 3, ["croise"]), old("asymptotes", 2, ["centre"]), old("asymptotes", 2, ["trou"])] },
+    [["Asymptote horizontale", ["horizontale", "lecture-horizontale", "croise"]], ["Asymptote verticale", ["verticale", "lecture-verticale", "deux-verticales", "une-seule-verticale", "trou"]], ["Centre de symétrie, intersection des asymptotes", ["centre"]]],
+    ["Asymptote horizontale ; Asymptote verticale ; Centre de symétrie, intersection des asymptotes", "Centre de symétrie, intersection des asymptotes ; Asymptote verticale ; Asymptote horizontale", "Asymptote verticale ; Asymptote horizontale ; Centre de symétrie, intersection des asymptotes"]);
+  own("continuite", { 1: [old("continuite", 1, ["affine-morceaux"]), old("continuite", 1, ["prolongement"]), old("continuite", 1, ["lecture-saut"]), old("continuite", 1, ["lecture-hauteur"])],
+    2: [old("continuite", 2, ["parametre-deux-cotes"]), old("continuite", 2, ["tarif-Go"]), old("continuite", 2, ["parabole-droite"]), old("continuite", 2, ["tarif-kWh"]), old("continuite", 2, ["tarif-km"]), old("continuite", 2, ["tarif-h"]), old("continuite", 1, ["prolongement"])],
+    3: [old("continuite", 3, ["trois-morceaux"]), old("continuite", 3, ["prolongement-racine"]), old("continuite", 3, ["parametre-carres"]), old("continuite", 2, ["parametre-deux-cotes"])] },
+    [["Continuité lue sur un graphique", ["lecture-saut", "lecture-hauteur"]], ["Fonction définie par morceaux : continuité en un point", ["affine-morceaux", "parabole-droite", "trois-morceaux"]], ["Paramètre qui rend la fonction continue (tarifs)", ["parametre-deux-cotes", "parametre-carres", "tarif-Go", "tarif-h", "tarif-kWh", "tarif-km"]], ["Prolongement par continuité", ["prolongement", "prolongement-racine"]]],
+    ["Fonction définie par morceaux : continuité en un point ; Prolongement par continuité ; Continuité lue sur un graphique", "Paramètre qui rend la fonction continue (tarifs) ; Fonction définie par morceaux : continuité en un point ; Prolongement par continuité", "Fonction définie par morceaux : continuité en un point ; Prolongement par continuité ; Paramètre qui rend la fonction continue (tarifs)"]);
+  own("tvi", { 1: [old("tvi", 1, ["entiers-atteints"]), old("tvi", 1, ["encadrement-cube"]), old("tvi", 1, ["dichotomie"]), old("tvi", 2, ["balayage"]), old("tvi", 3, ["ln-x"])],
+    2: [old("tvi", 2, ["balayage"]), old("tvi", 2, ["tableau-limites"]), old("tvi", 2, ["encadrement-exp"]), old("tvi", 3, ["ln-x"])],
+    3: [old("tvi", 3, ["ln-x"]), old("tvi", 3, ["nb-cubique"]), old("tvi", 3, ["point-fixe"]), old("tvi", 2, ["balayage"])] },
+    [["Théorème des valeurs intermédiaires : valeurs atteintes", ["entiers-atteints", "tableau-limites"]], ["Encadrer une solution (balayage, dichotomie)", ["encadrement-cube", "dichotomie", "balayage", "encadrement-exp"]], ["Nombre de solutions d'une équation f(x) = k", ["nb-cubique", "ln-x"]], ["Point fixe d'une suite récurrente", ["point-fixe"]]],
+    ["Théorème des valeurs intermédiaires : valeurs atteintes ; Encadrer une solution (balayage, dichotomie) ; Nombre de solutions d'une équation f(x) = k", "Encadrer une solution (balayage, dichotomie) ; Théorème des valeurs intermédiaires : valeurs atteintes ; Nombre de solutions d'une équation f(x) = k", "Nombre de solutions d'une équation f(x) = k ; Point fixe d'une suite récurrente ; Encadrer une solution (balayage, dichotomie)"]);
+  own("compo", { 1: [old("compo", 1, ["v27-compo-tab"]), gen("compo", 1, "compo-image"), old("compo", 1, ["v27-compo-temp"]), old("compo", 1, ["v27-compo-expr"]), old("compo", 3, ["domaine-racine"])],
+    2: [old("compo", 2, ["compo-n3-0"]), old("compo", 2, ["compo-n2-0"]), old("compo", 2, ["v27-compo-ff"]), old("compo", 3, ["domaine-racine"])],
+    3: [old("compo", 3, ["domaine-racine"]), old("compo", 3, ["domaine-composee"]), old("compo", 3, ["homographique-affine"]), old("compo", 2, ["compo-n3-0"])] },
+    [["Calculer une image par une composée", ["v27-compo-tab", "v27-compo-temp", "compo-image", "compo-n3-0"]], ["Expression d'une composée", ["v27-compo-expr", "compo-n2-0", "v27-compo-ff", "homographique-affine"]], ["Ensemble de définition d'une composée", ["domaine-racine", "domaine-composee"]]],
+    ["Calculer une image par une composée ; Expression d'une composée ; Ensemble de définition d'une composée", "Calculer une image par une composée ; Expression d'une composée ; Ensemble de définition d'une composée", "Ensemble de définition d'une composée ; Expression d'une composée ; Calculer une image par une composée"]);
+  /* ---------- registres : niveaux de Tle (VARX), TECH et COMPS de Tle (accesseurs) ; notions retirées du catalogue de Tle ---------- */
+  /* binom : doublon de binomiale (même intitulé « Loi binomiale ») ; ses formes sont reprises dans binomiale */
+  globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 12: ["binom"] });
+  globalThis.NOFR12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+  globalThis.TECH12 = T12; globalThis.COMPS12 = C12;
+  globalThis.PRETFR12 = (globalThis.PRETFR12 || []).concat(Object.keys(L12).filter((id) => GEN[id]));
+  if (typeof UPFR !== "undefined" && UPFR[12]) for (const id of Object.keys(L12)) delete UPFR[12][id]; /* niveaux propres à la Tle : plus de niveau minimal relevé */
+  for (const id of Object.keys(L12)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L12[id][lv]) continue; const f = () => NOFR12(id, lv); f.fr = [12]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+  const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
+  for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined" && T12[id] && T12[id].length) getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12[id]) getter(COMPS, id, C12[id]); }
 })();
