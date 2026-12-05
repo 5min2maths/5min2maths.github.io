@@ -66,9 +66,9 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?",
     },
-    COURT: { enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: "coins", fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3953,5 +3953,50 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos });
+  // ---------- 35. Peut-on fermer le triangle ? trois bâtons qui pivotent (inégalité triangulaire) ----------
+  // Le plus long bâton est posé ; les deux autres pivotent autour de ses bouts (poignées dorées ou curseurs d'angle). Les
+  // bouts se rejoignent seulement si les deux petits bâtons ensemble dépassent le grand : 3 + 4 < 8 (il manque 1), 3 + 5 = 8
+  // (triangle aplati), 5 + 6 > 8 (fermé). « Les cercles » : tous les endroits que chaque bout peut atteindre.
+  const BAT = [[3, 4, 8], [3, 5, 8], [5, 6, 8]];
+  const batons = (box) => {
+    const u = 32, AX = 32, AY = 200, D = Math.PI / 180;
+    const st = { i: 0, al: 60, be: 50, cer: false };
+    box.innerHTML = `<p class="vz-sens">Les deux petits bâtons ne ferment le triangle que si, mis bout à bout, ils sont plus longs que le grand.</p>
+      <div class="seg vz-mode" role="group" aria-label="bâtons">${BAT.map((b, i) => `<button type="button" data-m="${i}" aria-pressed="${!i}">${b.join(", ")}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 230" role="img" aria-label="trois bâtons : peut-on fermer le triangle ?" style="touch-action:none"></svg>
+      <div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-ferme">Fermer au mieux</button><button type="button" class="vz-cer">Les cercles</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const ctl = { st, kind: "batons", BAT };
+    const bouts = () => { const [a, b, c] = BAT[st.i]; return [[a * Math.cos(st.al * D), a * Math.sin(st.al * D)], [c - b * Math.cos(st.be * D), b * Math.sin(st.be * D)]]; };
+    const X = (x) => AX + x * u, Y = (y) => AY - y * u;
+    const draw = () => {
+      const [a, b, c] = BAT[st.i], [ta, tb] = bouts(), d = Math.hypot(ta[0] - tb[0], ta[1] - tb[1]), fer = d < 0.12 && ta[1] > 0.3; // à plat, ce n'est pas un triangle
+      let g = "";
+      if (st.cer) g += `<circle cx="${X(0)}" cy="${Y(0)}" r="${a * u}" style="fill:none;stroke:${BLEU};stroke-width:1.2;stroke-dasharray:4 4;opacity:.7"/><circle cx="${X(c)}" cy="${Y(0)}" r="${b * u}" style="fill:none;stroke:${ROUGE};stroke-width:1.2;stroke-dasharray:4 4;opacity:.7"/>`;
+      if (fer) g += `<polygon points="${P([[X(0), Y(0)], [X(c), Y(0)], [X(ta[0]), Y(ta[1])]])}" style="fill:${VERT};fill-opacity:0.18"/>`;
+      // le grand bâton, juste sous les pivots (à plat, les petits bâtons restent visibles au-dessus)
+      g += `<line x1="${X(0)}" y1="${Y(0) + 7}" x2="${X(c)}" y2="${Y(0) + 7}" style="stroke:var(--ink);stroke-width:6;stroke-linecap:round"/>` + TC(X(c / 2), Y(0) + 24, c, 12, "var(--ink)", 800);
+      const stick = (x0, y0, [x, y], col, lab, id) => `<line x1="${X(x0)}" y1="${Y(y0)}" x2="${X(x).toFixed(1)}" y2="${Y(y).toFixed(1)}" class="vz-baton" data-b="${id}" style="stroke:${col};stroke-width:6;stroke-linecap:round"/>`
+        + TC(X((x0 + x) / 2) + (id === "a" ? -10 : 10), Y((y0 + y) / 2) - 6, lab, 12, col, 800, id === "a" ? "end" : "start")
+        + `<g data-h="${id}" style="cursor:grab;touch-action:none"><circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="18" fill="transparent"/><circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="6" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+      g += stick(0, 0, ta, BLEU, a, "a") + stick(c, 0, tb, ROUGE, b, "b");
+      svg.innerHTML = g;
+      const s = a + b;
+      out.innerHTML = fer ? `<div><b class="vz-v">Fermé !</b> ${a} + ${b} = ${s} &gt; ${c} : le triangle existe.</div>`
+        : `<div>Écart entre les deux bouts : <b>${nb(d, 1)}</b>.</div>` + (st.vu ? `<div><b class="vz-v">${s < c ? `Impossible : ${a} + ${b} = ${s} &lt; ${c}, même à plat il manque ${c - s}.` : s === c ? `${a} + ${b} = ${c} : les bouts se touchent seulement à plat, le triangle est aplati.` : ""}</b></div>` : `<div class="small muted">Fais tourner les bâtons (poignées), puis « Fermer au mieux ».</div>`);
+    };
+    const set = (al, be) => { st.al = cl(+al, 0, 90); st.be = cl(+be, 0, 90); draw(); }; // angles jusqu'à 90° : les bâtons restent dans le cadre
+    const ferme = () => { const [a, b, c] = BAT[st.i]; st.vu = true;
+      if (a + b > c) { const al = Math.acos((a * a + c * c - b * b) / (2 * a * c)) / D, be = Math.acos((b * b + c * c - a * a) / (2 * b * c)) / D; set(al, be); } else set(0, 0);
+      return a + b > c; };
+    const cas = (i) => { st.i = cl(+i, 0, BAT.length - 1); st.al = 60; st.be = 50; st.vu = false; presse(box, ".vz-mode", st.i); draw(); };
+    segOn(box, ".vz-mode", cas); box.querySelector(".vz-ferme").onclick = ferme;
+    box.querySelector(".vz-cer").onclick = () => { st.cer = !st.cer; box.querySelector(".vz-cer").setAttribute("aria-pressed", String(st.cer)); draw(); };
+    poignees(svg, (id, x, y) => { const [, , c] = BAT[st.i], px = (x - AX) / u, py = Math.max(0, (AY - y) / u);
+      if (id === "a") set(Math.atan2(py, px) / D, st.be); else set(st.al, Math.atan2(py, c - px) / D); });
+    Object.assign(ctl, { set, ferme, cas, bouts, cercles: (on) => { st.cer = !!on; draw(); } }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons });
 })();
