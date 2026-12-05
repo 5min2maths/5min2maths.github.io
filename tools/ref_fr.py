@@ -6,7 +6,8 @@ chaque système a SON référentiel et SES dénominations ; séparation complèt
 - 6e : attendus de fin d'année du cycle 3 (programme 2025, BO n° 16 du 17.04.2025) ;
 - 5e : attendus du cycle 4 (programme 2026, BO n° 10 du 05.03.2026) ;
 - 4e et 3e : attendus de fin d'année 2019 (programme 2020), en vigueur en 2026-2027 ;
-- 2nde, 1re (spécialité), Tle (spécialité) : capacités attendues des programmes 2026 et liste des automatismes.
+- 2nde, 1re (spécialité) : capacités attendues des programmes 2026 et liste des automatismes ;
+- Tle (spécialité) : capacités attendues du programme 2019, en vigueur en 2026-2027 (05.12 nuit : erreur corrigée, avant programme 2026).
 Source : tools/referentiels_fr.json (tools/referentiels_fr.py, textes officiels publics de l'Éducation nationale).
 
 Rattachement item ↔ notions de l'app : table MAP de tools/france_couverture.py quand elle existe (plus récente), sinon
@@ -49,7 +50,7 @@ ORDRE_LY = ["Automatismes", "Nombres et calculs", "Algèbre", "Algèbre et géom
 # boîtes à moustaches (quartiles : lire une boîte), représenter un intervalle, appartenance (ensembles), lire les coordonnées d'un
 # vecteur (vect3e, « lire »), f(x) = k et f(x) < k (fref, lectgraph), compléter un tableau croisé (probcond, « case-manquante »),
 # lire, compléter un programme (algopy) : entraînés par des questions de l'app.
-SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05", "2nde.AU.24", "2nde.AU.26", "2nde.NC.04", "2nde.GE.02", "2nde.AN.04", "2nde.SP.08", "2nde.AP.05"}
+SAISIR = {"6e.NC.02", "6e.NC.17", "6e.NC.39", "6e.PF.04", "3e-2019.NC.05", "2nde.AU.24", "2nde.AU.26", "2nde.NC.04", "2nde.GE.02", "2nde.AN.04", "2nde.SP.08", "2nde.AP.05", "1re.AL.03", "1re.AL.06", "1re.AN.03", "1re.GE.01", "1re.SP.02", "1re.SP.03", "1re.SP.05", "1re.SP.06"}  # 05.12 nuit : capacités de 1re entraînées par des questions
 
 
 def known_ids():
@@ -115,7 +116,7 @@ def main():
     js = ("// Généré par tools/ref_fr.py (25.11) : référentiel France de « Mes compétences » (profils France, 6e à Tle).\n"
           "// Source : programmes officiels de mathématiques de l'Éducation nationale (textes publics) : cycle 3 2025\n"
           "// (BO n° 16 du 17.04.2025) en 6e ; cycle 4 2026 (BO n° 10 du 05.03.2026) en 5e ; attendus de fin d'année 2019\n"
-          "// en 4e et 3e ; programmes 2026 de 2nde, 1re et Tle spécialité (BO n° 14 du 02.04.2026), capacités attendues\n"
+          "// en 4e et 3e ; programmes 2026 de 2nde et 1re spécialité (BO n° 14 du 02.04.2026) ; Tle spécialité : programme 2019\n// (BO spécial n° 8 du 25.07.2019, en vigueur en 2026-2027), capacités attendues\n"
           "// et automatismes. Extraction : tools/referentiels_fr.json. Codes classe.domaine.rang (pas de codes officiels).\n"
           "// Ligne : code, type (0 attendu, 1 automatisme), domaine, thème ou chapitre, intitulé officiel, classe (6 = 6e … 12 = Tle).\n"
           "const REF_FR = {\n  niv: [\"attendu\", \"automatisme\"],\n"

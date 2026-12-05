@@ -511,7 +511,7 @@
   };
   function GSet2(ask, vals) { return { ask, spec: { kind: "set", values: [...new Set(vals)] }, sol: vals.map((v) => M(F(v))).join(" ; ") + "." }; }
 
-  // ======================= intmaj : majorer, encadrer une intégrale (Tle.AN.24) =======================
+  // ======================= intmaj : majorer, encadrer une intégrale (Tle.AN.22) =======================
   const IM = {
     1: [
       () => { const a = R.int(-2, 3), b = a + R.int(2, 5), m = R.int(1, 4), Mx = m + R.int(2, 5), up = R.rand() < 0.5, v = (up ? Mx : m) * (b - a);
@@ -566,7 +566,7 @@
     ],
   };
 
-  // ======================= suiteint : suites d'intégrales (Tle.AN.26) =======================
+  // ======================= suiteint : suites d'intégrales (Tle.AN.24) =======================
   const SI = {
     1: [
       () => { const b = pk([2, 3]), n = pk([2, 3, 4]), v = b ** (n + 1) / (n + 1);
