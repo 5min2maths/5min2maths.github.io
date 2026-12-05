@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse",
     },
     COURT: { loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -98,7 +98,7 @@ Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
-Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: ["deriv", "loupe"], tangente: "deriv" });
+Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: ["deriv", "loupe"], tangente: "deriv", derivseconde: "convexe" });
 // 04.12 (Collège 3e–4e, tools/visualisations.md n° 16 à 21) : limite (zoom), planche de Galton (binomiale ; normale : départ sur la cloche), rectangles de Riemann (integrale : choix Débit / Rectangles),
 // multiplier par i (nombres complexes), matrice = transformation du plan, Bayes = carré unité découpé
 Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale: "galton", normale: "cloche", integrale: ["debit", "riemann"],
@@ -4210,5 +4210,44 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode, pente }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe });
+  // ---------- 41. Convexité : la tangente qui glisse reste au-dessous (convexe) ou au-dessus (concave) ; inflexion = elle traverse ----------
+  // f(x) = 0,25(x − 0,5)³ − (x − 0,5) + 2 : concave avant 0,5, convexe après, point d'inflexion en 0,5. L'élève fait glisser le
+  // point de contact (curseur ou poignée) ; l'écart entre la courbe et la tangente est coloré (vert : courbe au-dessus, rouge :
+  // au-dessous). Jamais x³ (Devine), x³ − 6x² + 5x ni x⁴ − 6x² (défis de derivseconde), ni les abscisses 2 et 1.
+  const convexe = (box) => {
+    const c0 = 0.5, f = (x) => 0.25 * (x - c0) ** 3 - (x - c0) + 2, fp = (x) => 0.75 * (x - c0) ** 2 - 1, fs = (x) => 1.5 * (x - c0);
+    const XA = -2.5, XB = 3.5, X = (x) => 16 + (x - XA) * 48, Y = (y) => 204 - (y + 2) * 24;
+    const st = { a: 2.5 };
+    box.innerHTML = `<p class="vz-sens">Convexe : la courbe reste au-dessus de ses tangentes ; concave : au-dessous. Au point d'inflexion, la tangente traverse la courbe.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="tangente qui glisse le long d'une courbe" style="touch-action:none"></svg>
+      ${range("vz-a", "Point de contact a", -2, 3, 0.25, st.a)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ra = box.querySelector(".vz-a input");
+    const ctl = { st, kind: "convexe", f, fp, fs };
+    const draw = () => {
+      const a = st.a, ya = f(a), m = fp(a), t = (x) => ya + m * (x - a), N = 120;
+      let g = `<defs><clipPath id="vz-cvx"><rect x="0" y="0" width="320" height="214"/></clipPath></defs><g clip-path="url(#vz-cvx)">`;
+      for (let x = -2; x <= 3; x++) g += L(X(x), 0, X(x), 214, "f-grid", 0.5) + T(X(x), Y(0) + 13, String(x).replace("-", "−"), "middle", 9);
+      for (let y = -1; y <= 6; y++) g += L(0, Y(y), 320, Y(y), "f-grid", 0.5);
+      g += L(0, Y(0), 320, Y(0), "f-line", 1) + L(X(0), 0, X(0), 214, "f-line", 1);
+      // écart courbe – tangente, coloré selon le côté (fenêtre de ±1,6 autour de a)
+      // fenêtre limitée à l'intervalle de convexité qui contient a (au-delà de l'inflexion, la courbe repasse de l'autre côté)
+      const lo = Math.max(XA, a - 1.6, a > c0 ? c0 : -Infinity), hi = Math.min(XB, a + 1.6, a < c0 ? c0 : Infinity);
+      for (let i = 0; i < N; i++) { const x1 = lo + ((hi - lo) * i) / N, x2 = lo + ((hi - lo) * (i + 1)) / N, xm = (x1 + x2) / 2, d = f(xm) - t(xm);
+        if (Math.abs(d) < 1e-9) continue; g += `<polygon points="${P([[X(x1), Y(f(x1))], [X(x2), Y(f(x2))], [X(x2), Y(t(x2))], [X(x1), Y(t(x1))]])}" class="vz-ecart" data-s="${d > 0 ? 1 : -1}" style="fill:${d > 0 ? VERT : ROUGE};fill-opacity:0.28"/>`; }
+      let d = ""; for (let i = 0; i <= 150; i++) { const x = XA + ((XB - XA) * i) / 150; d += (i ? "L" : "M") + X(x).toFixed(1) + "," + Y(f(x)).toFixed(1); }
+      g += `<path d="${d}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>` + L(X(XA).toFixed(1), Y(t(XA)).toFixed(1), X(XB).toFixed(1), Y(t(XB)).toFixed(1), "f-accent", 2);
+      g += `<circle cx="${X(c0)}" cy="${Y(f(c0)).toFixed(1)}" r="3" style="fill:var(--ink)"/></g>`;
+      g += `<g data-h="a" style="cursor:grab;touch-action:none"><circle cx="${X(a).toFixed(1)}" cy="${Y(ya).toFixed(1)}" r="18" fill="transparent"/><circle cx="${X(a).toFixed(1)}" cy="${Y(ya).toFixed(1)}" r="7" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+      svg.innerHTML = g;
+      const s = fs(a), etat = Math.abs(s) < 1e-9 ? "inflexion" : s > 0 ? "convexe" : "concave";
+      out.innerHTML = `<div>En a = ${nb(a)} : f″(a) = ${etat === "inflexion" ? "0" : nb(s, 3) + (s > 0 ? " &gt; 0" : " &lt; 0")}.</div>`
+        + `<div><b class="vz-v">${etat === "convexe" ? "Convexe ici : la courbe est au-dessus de la tangente (vert)." : etat === "concave" ? "Concave ici : la courbe est au-dessous de la tangente (rouge)." : "Point d'inflexion : la tangente traverse la courbe (rouge d'un côté, vert de l'autre)."}</b></div>`;
+      if (+ra.value !== a) ra.value = a;
+    };
+    const set = (a) => { st.a = cl(Math.round(+a * 4) / 4, -2, 3); draw(); };
+    ra.addEventListener("input", () => set(ra.value)); poignees(svg, (id, x) => set(XA + (x - 16) / 48));
+    Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe, convexe });
 })();
