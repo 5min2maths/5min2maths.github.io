@@ -2292,9 +2292,9 @@ const DEFIS = (() => {
       do { b = pk([2, 3, 4, 5, 6]); a = ri(1, b - 1); d = pk([2, 3, 4]); c = ri(1, d - 1); f = pk([3, 4, 6]); e = ri(1, f - 1); p = (a / b) * (c / d); T = a / b + p + e / f; }
       while (gcd(a, b) !== 1 || gcd(c, d) !== 1 || gcd(e, f) !== 1 || !Number.isInteger(+(p * 60).toFixed(9)) || !Number.isInteger(+(T * 60).toFixed(9)) || T >= 3);
       const F = (n, m) => "\\frac{" + n + "}{" + m + "}", nm = pk(["Lina", "Noé", "Mia", "Tom", "Zoé", "Sam"]);
-      return CXP("temps", P("Mercredi, " + nm + " fait ses devoirs pendant " + M(F(a, b)) + " h, puis joue du piano pendant les " + M(F(c, d)) + " de ce temps, et enfin s'entraîne au basket pendant " + M(F(e, f)) + " h.",
+      return CXP("temps", P("Mercredi, " + nm + " fait ses devoirs pendant " + M(F(a, b)) + " h, puis joue du piano pendant " + (c === 1 ? (d === 2 ? "la moitié" : "le " + ({ 3: "tiers", 4: "quart", 5: "cinquième", 6: "sixième" }[d] || M(F(c, d)))) : "les " + M(F(c, d))) + " de ce temps, et enfin s'entraîne au basket pendant " + M(F(e, f)) + " h.",
         [["a) Durée du piano (h, fraction)", p], ["b) Durée totale des trois activités (h, fraction)", T], ["c) Durée totale en minutes", Math.round(T * 60)]],
-        ["« Les " + c + "/" + d + " de ce temps » : une multiplication de fractions.", "b) Dénominateur commun pour additionner. c) 1 h = 60 min."],
+        ["« " + c + "/" + d + " de ce temps » : une multiplication de fractions." /* 05.12 : « la moitié », « le tiers » au lieu de « les 1/2 » */, "b) Dénominateur commun pour additionner. c) 1 h = 60 min."],
         "a) " + M(F(c, d) + " \\cdot " + F(a, b) + " = " + fx(p)) + " h. b) " + M(F(a, b) + " + " + fx(p) + " + " + F(e, f) + " = " + fx(T)) + " h. c) " + M(fx(T) + " \\cdot 60 = " + Math.round(T * 60)) + " min."));
     });
   ADD("divcrit", "45-36",

@@ -145,11 +145,12 @@
     },
     puiss: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
+      retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\). Même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)", "\\(2^6 \\cdot 5^6 = (2 \\cdot 5)^6 = 10^6\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
       /* 24.11 : règles de calcul et −3², essentielles à la notion, en défis courts */
       plus: [{ d: "\\(2^5 \\cdot 2^3 = 2^n\\). Tape \\(n\\).", ans: 8, ok: "5 facteurs 2, puis 3 autres : 8 facteurs. On garde la base et on additionne les exposants : 2⁸.", no: "Compte les facteurs 2 : 5, puis encore 3." },
         { d: "\\(7^9 \\div 7^4 = 7^n\\). Tape \\(n\\).", ans: 5, ok: "4 facteurs 7 se simplifient : il en reste 9 − 4 = 5. On soustrait les exposants : 7⁵.", no: "Diviser par 7⁴ enlève 4 facteurs 7." },
         { d: "\\((5^3)^4 = 5^n\\). Tape \\(n\\).", ans: 12, ok: "(5³)⁴ = 5³ · 5³ · 5³ · 5³ : 4 fois 3 facteurs, soit 5¹². On multiplie les exposants.", no: "C'est 5³ écrit 4 fois." },
+        { d: "\\(2^6 \\cdot 5^6 = 10^n\\). Tape \\(n\\).", ans: 6, ok: "Même exposant : on regroupe les bases. 2⁶ · 5⁶ = (2 · 5)⁶ = 10⁶.", no: "Écris 2⁶ · 5⁶ comme six fois (2 · 5)." } /* 05.12 (lecteur critique, n° 6) : a^n · b^n = (ab)^n, clé des niveaux 2–3 */,
         { d: "Calcule \\(-3^2\\).", ans: -9, ok: "Le carré ne porte que sur 3 : −3² = −(3 · 3) = −9. Avec des parenthèses, (−3)² = 9.", no: "Sans parenthèses, l'exposant ne s'applique pas au signe −." }],
       predict: { q: "Que vaut 2⁻³ ?", choices: ["−8", "1/8", "−6"], good: 1, why: "Chaque fois que l'exposant baisse de 1, on divise par 2 : 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8." },
       defis: ["Descends l'escalier jusqu'à 2⁰. Que vaut-il ?", "Trouve l'exposant qui donne 1/2.", "Trouve l'exposant qui donne 1/8."],
@@ -160,7 +161,11 @@
     },
     sci: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On place la virgule après le premier chiffre non nul : c'est \\(a\\), entre 1 et 10. L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1.", exemple: ["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(450 = 4{,}5 \\cdot 10^2\\).", "\\(0{,}00052 = 5{,}2 \\cdot 10^{-4}\\)."] },
+      retiens: { regle: "On place la virgule après le premier chiffre non nul : c'est \\(a\\), entre 1 et 10. L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1. Pour convertir, on multiplie par une puissance de 10 : \\(1\\ \\text{km} = 10^3\\ \\text{m}\\), \\(1\\ \\text{nm} = 10^{-9}\\ \\text{m}\\) ; pour des aires l'exposant double, pour des volumes il triple.", exemple: ["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(450 = 4{,}5 \\cdot 10^2\\).", "\\(0{,}00052 = 5{,}2 \\cdot 10^{-4}\\).", "\\(680\\ \\text{nm} = 680 \\cdot 10^{-9}\\ \\text{m} = 6{,}8 \\cdot 10^{-7}\\ \\text{m}\\).", "\\(1\\ \\text{km}^2 = (10^3\\ \\text{m})^2 = 10^6\\ \\text{m}^2\\)."] },
+      /* 05.12 (lecteur critique, calibrage ch. 1, n° 5) : la moitié des questions sont des conversions d'unités ; trois défis les préparent */
+      plus: [{ d: "\\(1\\ \\text{km} = 10^n\\ \\text{m}\\). Tape \\(n\\).", ans: 3, ok: "1 km = 1000 m = 10³ m.", no: "Combien de mètres dans un kilomètre ? Compte les zéros." },
+        { d: "\\(1\\ \\text{km}^2 = 10^n\\ \\text{m}^2\\). Tape \\(n\\).", ans: 6, ok: "Un carré de 1 km de côté : 10³ m · 10³ m = 10⁶ m². Pour une aire, l'exposant double.", no: "1 km² est un carré de 1000 m sur 1000 m." },
+        { d: "\\(680\\ \\text{nm} = 6{,}8 \\cdot 10^n\\ \\text{m}\\) (\\(1\\ \\text{nm} = 10^{-9}\\ \\text{m}\\)). Tape \\(n\\).", ans: -7, ok: "680 · 10⁻⁹ = 6,8 · 10² · 10⁻⁹ = 6,8 · 10⁻⁷ m.", no: "Écris d'abord 680 = 6,8 · 10², puis additionne les exposants." }],
       predict: { q: "0,00052 en notation scientifique, c'est…", choices: ["5,2 · 10⁴", "5,2 · 10⁻⁴", "52 · 10⁻⁵"], good: 1, why: "La virgule recule de 4 rangs pour arriver à 5,2 : le nombre est plus petit que 1, l'exposant est négatif, −4. 52 · 10⁻⁵ est juste en valeur, mais 52 n'est pas entre 1 et 10." },
       defis: ["Écris 4'500'000 sous la forme 4,5 · 10ⁿ.", "Écris 0,00045 sous la forme 4,5 · 10ⁿ.", "Écris 450 sous la forme 4,5 · 10ⁿ."],
       play: hunt({ ask: true, label: "Exposant n", start: 0, min: -8, max: 9,
@@ -171,7 +176,7 @@
     },
     scicalc: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Produit : on multiplie les nombres devant et on additionne les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.", exemple: ["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\)."] },
+      retiens: { regle: "Produit : on multiplie les nombres devant et on additionne les exposants. Quotient : on divise les nombres devant et on soustrait les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.", exemple: ["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\).", "\\((4 \\cdot 10^3) \\div (8 \\cdot 10^{-2}) = 0{,}5 \\cdot 10^5 = 5 \\cdot 10^4\\)."] } /* 05.12 (lecteur critique, n° 6) : le quotient, présent dans les défis et dans la moitié des questions */,
       predict: { q: "(2 · 10³) · (4 · 10⁵) = ?", choices: ["8 · 10⁸", "8 · 10¹⁵", "6 · 10⁸"], good: 0, why: "On multiplie les nombres (2 · 4 = 8) et on additionne les exposants (3 + 5 = 8) : 10³ · 10⁵, c'est 3 + 5 facteurs 10." },
       defis: ["(3 · 10⁴) · (2 · 10⁵) = 6 · 10ⁿ : trouve n.", "(4 · 10³) ÷ (8 · 10⁻²) = 5 · 10ⁿ : trouve n.", "(5 · 10⁶) · (4 · 10²) = 2 · 10ⁿ : trouve n."],
       play: hunt({ ask: true, label: "n", start: 5, min: -4, max: 14,

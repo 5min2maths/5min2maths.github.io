@@ -15,7 +15,11 @@
     for (const [k, v] of Object.entries(o.more || {})) pts[k] = tr(v);
     const edges = [["O", "x"], ["O", "y"], ["O", "z"], ["A", "B"], ["B", "C"], ["D", "E"], ["E", "F"], ["F", "G"], ["G", "D"], ["A", "E"], ["B", "F"], ["C", "G"]];
     const marks = o.noDims ? [] : [["O", "A", String(a), -10, 4], ["O", "C", String(b), 0, 14], ["O", "D", String(c), -10, 0]];
-    return solid({ pts, edges, accent: o.accent || [], marks, dots: o.dots || [], labels: (o.labels || ["O", "A", "B", "C", "D", "E", "F", "G"]).concat(["x", "y", "z"]), lab: "pavé dans un repère de l'espace" });
+    /* 05.12 (« O » et « F » superposés, repere3d-3-9z : pavé long et bas, F se projetait sur O) : fuyante choisie pour que
+       deux sommets ne tombent jamais au même endroit du dessin */
+    const sep = (k) => { const R2 = Object.values(pts).map((p) => [p[0] + k * p[1], p[2] + k * p[1]]); let m = Infinity; for (let i = 0; i < R2.length; i++) for (let j = i + 1; j < R2.length; j++) m = Math.min(m, Math.hypot(R2[i][0] - R2[j][0], R2[i][1] - R2[j][1])); return m; };
+    const kk = [0.5 * Math.SQRT1_2, 0.55, 0.25].find((k) => sep(k) >= 0.9) || 0.5 * Math.SQRT1_2;
+    return solid({ k: kk, pts, edges, accent: o.accent || [], marks, dots: o.dots || [], labels: (o.labels || ["O", "A", "B", "C", "D", "E", "F", "G"]).concat(["x", "y", "z"]), lab: "pavé dans un repère de l'espace" });
   };
   const dims = () => { const a = R.int(2, 6), b = R.int(2, 7), c = R.int(2, 5); return a === b && b === c ? [a, b + 1, c] : [a, b, c]; };
   const RP = {

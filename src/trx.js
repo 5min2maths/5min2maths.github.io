@@ -92,7 +92,7 @@ const TRX = (function () {
      accent: [[A, B]] (segments mis en valeur), polys: [[noms…]] (section, remplie), labels: noms à écrire, axes: bool,
      marks: [[nom, texte]] (cotes au milieu d'un segment [A, B] : [[A, B, texte]]), W, H, lab } */
   const solid = (o) => {
-    const k = 0.5 * Math.SQRT1_2, raw = (p) => [p[0] + k * p[1], -(p[2] + k * p[1])], P0 = o.pts;
+    const k = o.k || 0.5 * Math.SQRT1_2 /* 05.12 : o.k = autre fuyante (repere3d, sommets confondus) */, raw = (p) => [p[0] + k * p[1], -(p[2] + k * p[1])], P0 = o.pts;
     const all = Object.values(P0).map(raw).concat(o.extra ? o.extra.map(raw) : []);
     const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
     const Wm = o.W || 300, mg = 26, s = Math.min((Wm - 2 * mg) / Math.max(x1 - x0, 1e-9), ((o.H || 210) - 2 * mg) / Math.max(y1 - y0, 1e-9));
@@ -112,6 +112,8 @@ const TRX = (function () {
     /* 30.11 (lot figures 2 : cotes « 3 », « 2 » du pavé posées sur une arête parallèle ou sur la diagonale en couleur) : chaque
        cote près du milieu de son arête, à la place demandée si elle est libre, sinon de part et d'autre de l'arête (8 à 16 px),
        un peu plus haut ou plus bas le long de l'arête ; les noms des sommets évitent ensuite les cotes. */
+    /* 05.12 (« 5 » coupé par un point, repere3d-1-4m) : les points marqués sont des obstacles pour les cotes et les noms */
+    for (const n of o.dots || []) { const A = Q(n); placed.push([A[0] - 4.5, A[1] - 4.5, A[0] + 4.5, A[1] + 4.5]); }
     for (const [a, b, t, dx = 0, dy = 0] of marks) {
       const A = Q(a), B = Q(b), el = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, e = [(B[0] - A[0]) / el, (B[1] - A[1]) / el], nn = [-e[1], e[0]], w = 7 * String(t).length + 2;
       const box = (x, y) => [x - w / 2, y - 10, x + w / 2, y + 1], cand = [[dx, dy]];
@@ -123,6 +125,8 @@ const TRX = (function () {
     for (const n of o.labels || Object.keys(P0)) {
       const A = Q(n), a0 = Math.atan2(A[1] - cy, A[0] - cx), w = 9 * n.length + 2; let best = null;
       for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [11, 15]) { const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 11, x + w / 2, y + 3]; if (!best && !hits(b)) best = [x, y, b]; } }
+      /* 05.12 (« O » coupé par un trait, repere3d-3-jj) : place libre un peu plus loin avant le repli */
+      for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [19, 23]) { const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 11, x + w / 2, y + 3]; if (!best && !hits(b)) best = [x, y, b]; } }
       if (!best) { const x = A[0] + 11 * Math.cos(a0), y = A[1] + 11 * Math.sin(a0) + 4; best = [x, y, [x - w / 2, y - 10, x + w / 2, y]]; }
       placed.push(best[2]); g += tx(best[0], best[1], n, "middle", 13);
     }

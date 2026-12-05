@@ -2975,7 +2975,16 @@ function diagPlus(q, v, text) {
   const d = diagnose(q, v); if (d) return d;
   if (!q.spec || q.spec.kind !== "value") return null;
   let x; try { x = Expr.evaluate(Expr.parse(String(v))); } catch (e) { return null; }
-  const nums = (String(text || q.q || "").replace(/<[^>]*>/g, " ").match(/\d+(?:[.,]\d+)?/g) || []).map((t) => +t.replace(",", "."));
+  /* 05.12 (lecteur critique, calibrage ch. 1, n° 8 : « 7 est un des nombres de départ » pour le 7 de 2,7, de 10^{-7} ou pour
+     4 + 3 = 7, résultat intermédiaire juste) : on compare à des NOMBRES ENTIERS de l'énoncé, jamais à des morceaux.
+     Décimaux TeX (2{,}7) et milliers (6\text{'}000) recollés ; exposants, fractions et racines ôtés (leurs nombres ne sont pas
+     « de départ ») ; dans une citation « … » (calcul d'un élève fictif), seul ce qui précède le premier « = » compte ; le signe
+     collé au nombre est gardé (-7 n'est pas 7). */
+  const src = String(text || q.q || "").replace(/<[^>]*>/g, " ").replace(/\{,\}/g, ",").replace(/(\d)(?:\\text\{['’]\}|['’])(?=\d{3})/g, "$1")
+    .replace(/«([^»]*)»/g, (m, c) => " " + c.split("=")[0] + " ")
+    .replace(/\\d?frac\{[^{}]*\}\{[^{}]*\}/g, " ").replace(/\\sqrt(?:\[\d+\])?\{[^{}]*\}/g, " ").replace(/\^\{[^{}]*\}|\^-?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, " ").replace(/\d+\s*\/\s*\d+/g, " ");
+  const nums = [], re = /(^|[^\d,.])([-−]?)(\d+(?:[.,]\d+)?)(?!\d)/g; let m;
+  while ((m = re.exec(src))) nums.push((m[2] && !/[\p{L}\d)\]}]/u.test(m[1]) ? -1 : 1) * +m[3].replace(",", ".")); /* « −7 » unaire (après espace, « ( », « ; ») : négatif ; « x-2 » : 2 */
   return isFinite(x) && Math.abs(x - q.spec.value) > 1e-9 && nums.some((n) => Math.abs(n - x) < 1e-9) ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de départ, pas le résultat (n'oublie aucun terme)." : null;
 }
 // « On le fait ensemble » : une sous-question à la fois ; juste ou non, on montre l'étape et on continue.
