@@ -66,7 +66,7 @@ const VISU = (() => {
       rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
-      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?",
+      coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie",
     },
     COURT: { batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -93,7 +93,7 @@ Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["p
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos" });
+Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: "equilibre", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -3998,5 +3998,53 @@ VISU._h = (() => {
     Object.assign(ctl, { set, ferme, cas, bouts, cercles: (on) => { st.cer = !!on; draw(); } }); draw(); box.__visu = ctl; return ctl;
   };
 
-  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons });
+  // ---------- 36. Le patron qui se plie : cube ou pavé, les arêtes de même couleur se rejoignent ----------
+  // Patron en croix (fond au milieu, couvercle attaché à l'arrière). Curseur « Plier » 0 → 90° : chaque face tourne autour
+  // de sa charnière, le couvercle tourne deux fois (autour de l'arrière, qui tourne lui-même). Les 7 paires d'arêtes qui se
+  // collent ont la même couleur. Vue axonométrique, faces triées de la plus lointaine à la plus proche. Pas de nombres de
+  // faces / sommets / arêtes (défis de solides), pas de cube d'arête 5 ni de pavé 8 × 5 × 3 (volpave).
+  const PAT = { cube: [2, 2, 2], pave: [3, 2, 1.4] };
+  const patron = (box) => {
+    const D = Math.PI / 180, phi = 28 * D, k1 = 0.55, k2 = 0.85, COLS = ["#d6322e", "#2a7de1", "#2b8f50", "#8a5cd1", "#d89b00", "#e05fa8", "#1aa3a3"];
+    const st = { m: "cube", t: 0 };
+    box.innerHTML = `<p class="vz-sens">On plie le patron : chaque arête colorée vient se coller à l'arête de même couleur.</p>
+      ${modes("vz-mode", "solide", [["cube", "Cube"], ["pave", "Pavé"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 230" role="img" aria-label="patron qui se plie en solide"></svg>
+      ${range("vz-t", "Plier", 0, 90, 5, 0)}<div class="seg vz-act" style="justify-content:center"><button type="button" class="vz-tout">Plier jusqu'au bout</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-t input");
+    // faces : (s, t) ∈ [0 ; 1]² → point 3D, pour l'angle th
+    const faces = (th) => { const [a, b, h] = PAT[st.m], c = Math.cos(th * D), sn = Math.sin(th * D), c2 = Math.cos(2 * th * D), s2 = Math.sin(2 * th * D);
+      return { fond: (s, t) => [s * a, t * b, 0], avant: (s, t) => [s * a, -t * h * c, t * h * sn], arriere: (s, t) => [s * a, b + t * h * c, t * h * sn],
+        gauche: (s, t) => [-t * h * c, s * b, t * h * sn], droite: (s, t) => [a + t * h * c, s * b, t * h * sn], dessus: (s, t) => [s * a, b + h * c + t * b * c2, h * sn + t * b * s2] }; };
+    // paires d'arêtes à coller : [face, (s,t) début, (s,t) fin]
+    const PAIRES = [[["avant", [0, 0], [0, 1]], ["gauche", [0, 0], [0, 1]]], [["avant", [1, 0], [1, 1]], ["droite", [0, 0], [0, 1]]], [["arriere", [0, 0], [0, 1]], ["gauche", [1, 0], [1, 1]]],
+      [["arriere", [1, 0], [1, 1]], ["droite", [1, 0], [1, 1]]], [["dessus", [0, 1], [1, 1]], ["avant", [0, 1], [1, 1]]], [["dessus", [0, 0], [0, 1]], ["gauche", [0, 1], [1, 1]]], [["dessus", [1, 0], [1, 1]], ["droite", [0, 1], [1, 1]]]];
+    const rot = ([x, y, z]) => [x * Math.cos(phi) - y * Math.sin(phi), x * Math.sin(phi) + y * Math.cos(phi), z];
+    const scr = (p, S) => { const [xr, yr, z] = rot(p); return [S.cx + xr * S.u, S.cy + (yr * k1 - z * k2) * S.u]; };
+    const echelle = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const th of [0, 45, 90]) for (const f of Object.values(faces(th))) for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const [xr, yr, z] = rot(f(s, t)); const Y = yr * k1 - z * k2; x0 = Math.min(x0, xr); x1 = Math.max(x1, xr); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      const u = Math.min(296 / (x1 - x0), 214 / (y1 - y0)); return { u, cx: 160 - ((x0 + x1) / 2) * u, cy: 115 - ((y0 + y1) / 2) * u }; };
+    const ctl = { st, kind: "patron", PAT, faces, PAIRES };
+    const draw = () => {
+      const S = echelle(), F = faces(st.t), fin = st.t === 90;
+      const prof = (f) => { let d = 0; for (const [s, t] of [[0.5, 0.5]]) { const [, yr, z] = rot(F[f](s, t)); d = yr * k2 + z * k1; } return d; };
+      const ordre = Object.keys(F).sort((p, q) => prof(p) - prof(q));
+      let g = "";
+      for (const f of ordre) {
+        g += `<polygon points="${P([[0, 0], [1, 0], [1, 1], [0, 1]].map(([s, t]) => scr(F[f](s, t), S)))}" class="vz-face" data-f="${f}" style="fill:${f === "fond" ? "#e6eefb" : "#f6f0de"};fill-opacity:0.92;stroke:var(--ink);stroke-width:1"/>`;
+        PAIRES.forEach((pr, i) => pr.forEach(([ff, a, b]) => { if (ff !== f) return; const A = scr(F[f](...a), S), B = scr(F[f](...b), S);
+          g += `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" class="vz-arete" data-p="${i}" style="stroke:${COLS[i]};stroke-width:4;stroke-linecap:round"/>`; }));
+      }
+      svg.innerHTML = g;
+      out.innerHTML = fin ? `<div><b class="vz-v">Fermé !</b> Chaque arête colorée est collée à sa jumelle : le patron est devenu ${st.m === "cube" ? "un cube" : "un pavé"}.</div>`
+        : `<div>${st.t ? "On plie… " + st.t + "°" : "Le patron à plat : 6 faces."} <span class="small muted">Repère les arêtes de même couleur : elles vont se rejoindre.</span></div>`;
+      if (+rt.value !== st.t) rt.value = st.t;
+    };
+    const set = (t) => { st.t = cl(Math.round(+t / 5) * 5, 0, 90); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rt.addEventListener("input", () => set(rt.value)); box.querySelector(".vz-tout").onclick = () => set(90);
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+
+  Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron });
 })();
