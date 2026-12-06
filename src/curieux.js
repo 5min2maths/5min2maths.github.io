@@ -3073,6 +3073,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Hauteur atteinte (en m, au centième)", value: v, round: 0.01 },
         reveal: M(L + " \\cdot \\sin(75°) \\approx " + N(v)) + " m. Et le pied de l'échelle est à " + M(L + " \\cdot \\cos(75°) \\approx " + N(e)) + " m du mur : environ le quart de sa longueur, ce que les artisans retiennent comme « un pas pour quatre »." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 58) =====================
+  add({ key: "etoile5", fam: "enigme", uses: ["angles"], outil: "les angles : la somme des angles d'un triangle vaut 180° ; un angle extérieur d'un triangle vaut la somme des deux angles intérieurs non adjacents.",
+    make() {
+      const reg = pk([true, false]), v = reg ? 36 : 180;
+      return { titre: "Les pointes de l'étoile", q: "On dessine une étoile à 5 branches d'un seul trait, en reliant chaque sommet d'un pentagone au deuxième sommet suivant, comme sur de nombreux drapeaux." + (reg ? " Le pentagone est régulier : les 5 pointes sont égales." : " On additionne les angles des 5 pointes."),
+        bet: { q: "La somme des angles des 5 pointes vaut…", choices: ["moins de 360°", "exactement 360°", "plus de 360°"], good: 0 },
+        calc: { label: reg ? "Angle d'une pointe (en degrés)" : "Somme des angles des 5 pointes (en degrés)", value: v },
+        reveal: "En regroupant les angles des pointes grâce aux angles extérieurs des petits triangles, on retrouve les trois angles d'un seul triangle : la somme vaut " + M("180°") + ", pour <b>toute</b> étoile tracée ainsi, même déformée. " + (reg ? "Les 5 pointes étant égales, chacune mesure " + M("180° \\div 5 = 36°") + "." : "Dans l'étoile régulière, chaque pointe mesure donc " + M("36°") + ".") };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
