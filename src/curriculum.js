@@ -159,6 +159,8 @@ const FR_WORDS = [
   [/\b([Mm])ise en évidence d(?:e |')/g, (m, a) => (a === "M" ? "F" : "f") + "actorisation par "],
   [/\b([Mm])ise en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "acteur commun"], [/\b([Mm])ets en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actorise"],
   [/\b([Aa])près ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, "$1près factorisation par $2"], [/\b([Mm])ettre en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actoriser"], [/\b([Mm])et(s|tre|) ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, (m, a, t, x) => (a === "M" ? "F" : "f") + "actorise" + (t === "tre" ? "r" : "") + " par " + x] /* 26.11 soir : aussi « on met (x + 4) en évidence » */, [/\bmettant en évidence\b/g, "factorisant"], [/\b([Oo]n) met en évidence\b/g, "$1 factorise"] /* 05.12 nuit : « on met en évidence. » sans complément (eq2, 1re) */, [/\bmis en évidence\b/g, "mis en facteur"],
+  /* 07.12 nuit (testeur lycée FR) : « zéros » devenus « racines » mais « (séparés par « ; ») » resté au masculin ; « axe des x » */
+  [/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
   /* 07.12 nuit (testeur collège FR) : libellés suisses (« monômes », « fonction du premier degré ») */
   [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré\b/g, "$1onction affine"], [/\b([Ff])onctions du premier degré\b/g, "$1onctions affines"],
   /* 07.12 nuit (testeur collège FR) : « amplifier » une fraction est du vocabulaire suisse et belge ; en France, on parle de
