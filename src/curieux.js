@@ -2722,6 +2722,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien de fois moins éclairée ?", value: v },
         reveal: "Distance multipliée par " + k + ", éclairage divisé par " + M(k + "^2 = " + v) + ". La même lumière se répartit sur une surface " + v + " fois plus grande. Pour bien lire, rapproche-toi plutôt que de changer d'ampoule !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 35) =====================
+  add({ key: "systemesolaire", fam: "fermi", uses: ["echelle"], outil: "l'échelle : toutes les longueurs sont divisées par le même nombre ; distance réduite = diamètre réduit × (distance réelle ÷ diamètre réel).",
+    make() {
+      const b = pk([20, 30, 50]), v = Math.round((b * 107.6) / 100);
+      return { titre: "Le système solaire dans la cour", q: "Le Soleil a un diamètre d'environ " + M("1{,}39\\ \\text{million de km}") + " et la Terre est à environ " + M("150\\ \\text{millions de km}") + " de lui. Dans une maquette, le Soleil est un ballon de " + M(b + "\\ \\text{cm}") + " de diamètre.",
+        bet: { q: "À quelle distance du ballon faut-il placer la Terre ?", choices: ["À environ 1 m", "À plusieurs dizaines de mètres", "À plusieurs kilomètres"], good: 1 },
+        calc: { label: "Distance Soleil–Terre dans la maquette (en m)", value: v, range: [v - 1, v + 1] },
+        reveal: "La distance vaut " + M("\\frac{150}{1{,}39} \\approx 108") + " diamètres du Soleil. Dans la maquette : " + M(b + "\\ \\text{cm} \\cdot 108 \\approx " + N(b * 108) + "\\ \\text{cm}") + ", soit environ " + T(v) + " m. Et la Terre ne serait qu'une bille de " + M(N(Math.round(b * 100 / 109) / 10) + "\\ \\text{mm}") + ". L'espace est surtout… vide." };
+    } });
+  add({ key: "livreaudio", fam: "paradoxe", uses: ["prop"], outil: "la proportionnalité inverse : à vitesse multipliée par k, la durée est divisée par k (et non diminuée de k − 1 fois la durée).",
+    make() {
+      const h = pk([6, 9, 12]), [k, lab] = pk([[1.5, "1,5"], [2, "2"], [1.25, "1,25"]]), v = Math.round((h / k) * 100) / 100;
+      return { titre: "Le livre audio en accéléré", q: "Un livre audio dure " + h + " heures. Tu l'écoutes à la vitesse « × " + lab + " ».",
+        bet: { q: "Quel temps gagnes-tu ?", choices: [k === 2 ? "La moitié du temps" : "Exactement " + pc(Math.round((k - 1) * 100)) + " du temps", k === 2 ? "Moins de la moitié" : "Moins que ça", "Plus que ça"], good: k === 2 ? 0 : 1 },
+        calc: { label: "Durée d'écoute (en heures, au centième)", value: v, round: 0.01 },
+        reveal: "La durée est divisée par " + lab + " : " + M(h + " \\div " + N(k) + (Number.isInteger(h / k) ? " = " : " \\approx ") + N(v)) + " h. Tu gagnes " + M(N(Math.round((h - h / k) * 100) / 100)) + " h, soit " + pc(Math.round((1 - 1 / k) * 1000) / 10) + " du temps" + (k === 2 ? "." : ", et non " + pc(Math.round((k - 1) * 100)) + ".") };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
