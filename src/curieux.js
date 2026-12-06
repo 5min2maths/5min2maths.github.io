@@ -1947,6 +1947,47 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Retard total (en minutes, au dixième)", value: v, round: 0.1 },
         reveal: M(N(s) + " \\cdot " + N(j) + " = " + N(s * j)) + " s, soit " + M(N(s * j) + " \\div 60 \\approx " + N(v)) + " min. Les montres certifiées « chronomètre » ne doivent pas s'écarter de plus de quelques secondes par jour." };
     } });
+  // ===================== 06.12 soir (session principale, lot 7) =====================
+  add({ key: "deuxenfants", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : on liste toutes les issues également probables, puis on ne garde que celles qui respectent l'information donnée.",
+    make() {
+      const n = pk([2, 3]), tot = 2 ** n - 1, v = Math.round((1000 / tot)) / 10;
+      return { titre: "Au moins une fille", q: "Une famille a " + n + " enfants. On sait seulement qu'il y a <b>au moins une fille</b> parmi eux. On suppose que chaque enfant est une fille ou un garçon avec la même probabilité, indépendamment des autres.",
+        bet: { q: "Quelle est la probabilité que " + (n === 2 ? "les deux soient des filles" : "les trois soient des filles") + " ?", choices: [n === 2 ? "Une chance sur deux" : "Une chance sur quatre", n === 2 ? "Une chance sur trois" : "Une chance sur sept", n === 2 ? "Une chance sur quatre" : "Une chance sur huit"], good: 1 },
+        calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Il y a " + M("2^{" + n + "} = " + (2 ** n)) + " issues également probables (" + (n === 2 ? "FF, FG, GF, GG" : "FFF, FFG, FGF, GFF, FGG, GFG, GGF, GGG") + "). « Au moins une fille » élimine seulement " + (n === 2 ? "GG" : "GGG") + " : il en reste " + tot + ", dont une seule avec que des filles. Probabilité : " + M("\\frac{1}{" + tot + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ". L'information « au moins une » change tout." };
+    } });
+  add({ key: "sangjour", fam: "fermi", uses: ["decmul"], outil: "la multiplication : volume par battement × battements par minute × minutes par jour.",
+    make() {
+      const ml = pk([60, 70, 80]), b = pk([60, 70, 80]), v = Math.round((ml * b * 1440) / 1000);
+      return { titre: "La pompe infatigable", q: "À chaque battement, ton cœur envoie environ " + M(N(ml) + "\\ \\text{mL}") + " de sang dans ton corps. Au repos, il bat environ " + b + " fois par minute.",
+        bet: { q: "Combien de sang ton cœur pompe-t-il en une journée ?", choices: ["Environ une baignoire (quelques centaines de litres)", "Plusieurs milliers de litres", "Quelques dizaines de litres"], good: 1 },
+        calc: { label: "Volume pompé en 24 h (en litres)", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
+        reveal: "Par minute : " + M(N(ml) + " \\cdot " + b + " = " + N(ml * b)) + " mL. Par jour (1'440 minutes) : " + M(N(ml * b) + " \\cdot 1\\text{'}440 = " + N(ml * b * 1440)) + " mL, soit environ " + T(v) + " L. Pourtant, ton corps ne contient que 5 litres de sang environ : c'est toujours le même qui tourne, plus de mille fois par jour !" };
+    } });
+  add({ key: "rectangles", fam: "enigme", uses: [], outil: "le dénombrement : un rectangle est choisi par 2 lignes verticales et 2 lignes horizontales du quadrillage.",
+    make() {
+      const [c, l] = pk([[2, 2], [3, 2], [3, 3], [4, 2], [4, 3]]), C = ((c + 1) * c) / 2, L = ((l + 1) * l) / 2, v = C * L;
+      return { titre: "Combien de rectangles ?", q: "On dessine un quadrillage de " + c + " cases de large et " + l + " cases de haut. On compte <b>tous</b> les rectangles qu'on peut voir, petits et grands (une case seule, deux cases côte à côte, le grand rectangle entier…).",
+        bet: { q: "Combien y en a-t-il ?", choices: ["Autant que de cases : " + c * l, "Un peu plus que de cases", "Bien plus que le double du nombre de cases"], good: 2 },
+        calc: { label: "Nombre total de rectangles", value: v },
+        reveal: "Un rectangle est déterminé par 2 des " + (c + 1) + " lignes verticales (" + C + " choix) et 2 des " + (l + 1) + " lignes horizontales (" + L + " choix) : " + M(N(C) + " \\cdot " + N(L) + " = " + N(v)) + " rectangles. Les carrés comptent aussi : un carré est un rectangle !" };
+    } });
+  add({ key: "verreocean", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : comparer deux nombres gigantesques en comparant leurs exposants.",
+    make() {
+      const mL = pk([200, 250, 300]), mol = (mL / 18) * 6.02e23, e = Math.floor(Math.log10(mol)), verres = 1.3e21 / (mL / 1000), ev = Math.floor(Math.log10(verres));
+      return { titre: "Un verre contre l'océan", q: "Un verre contient " + M(N(mL) + "\\ \\text{mL}") + " d'eau, soit environ " + M(N(mL / 18, 1) + "\\ \\text{moles}") + " de molécules (une mole = " + M("6{,}02 \\cdot 10^{23}") + " molécules). Les océans contiennent environ " + M("1{,}3 \\cdot 10^{21}") + " litres d'eau.",
+        bet: { q: "Qu'y a-t-il le plus ?", choices: ["De verres d'eau dans les océans", "De molécules d'eau dans un seul verre", "À peu près autant des deux"], good: 1 },
+        calc: { label: "Molécules dans le verre : écris-les sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: "Molécules : " + M(N(mL / 18, 1) + " \\cdot 6{,}02 \\cdot 10^{23} \\approx " + N(mol / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + ". Verres dans les océans : " + M("1{,}3 \\cdot 10^{21} \\div " + N(mL / 1000) + " \\approx " + N(verres / 10 ** ev, 1) + " \\cdot 10^{" + ev + "}") + ". Il y a environ " + (e - ev === 3 ? "mille" : "des milliers de") + " fois plus de molécules dans un verre que de verres dans les océans !" };
+    } });
+  add({ key: "cups", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : convertir une unité de mesure, c'est multiplier par un coefficient fixe (1 cup ≈ 2,4 dL).",
+    make() {
+      const [q, ing] = pk([[1.5, "de farine"], [0.75, "de sucre"], [2, "de lait"], [1.25, "de flocons d'avoine"], [0.5, "d'huile"]]), v = Math.round(q * 2.4 * 100) / 100;
+      return { titre: "La recette américaine", q: "Une recette américaine de pancakes demande " + M(N(q)) + " cup " + ing + ". Une « cup » est une tasse de mesure d'environ " + M("2{,}4\\ \\text{dL}") + ". Ton verre doseur est gradué en décilitres.",
+        bet: { q: "Combien de décilitres faut-il mesurer ?", choices: ["Le même nombre : " + N(q) + " dL", "Environ " + Math.round(q * 2.4) + " à " + (Math.round(q * 2.4) + 1) + " dL", "Plus de " + Math.round(q * 2.4 * 4) + " dL"].map((s) => s.replace("{,}", ",")), good: 1 },
+        calc: { label: "Quantité à mesurer (en dL, au centième)", value: v, round: 0.01 },
+        reveal: M(N(q) + " \\cdot 2{,}4 = " + N(v)) + " dL. Attention, en cuisine, la cup mesure un volume, pas une masse : une cup de farine pèse bien moins qu'une cup de sucre." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
