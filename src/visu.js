@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -171,6 +171,8 @@ VISU.lesson.trigeq = "horizontale";
 VISU.lesson.racinv = "hyperbole";
 // 06.12 soir (lot 6) : équation du cercle et distance (cercle, cart : 2e Collège, 2nde et 1re France) : Pythagore du point qui tourne
 Object.assign(VISU.lesson, { cercle: "pythcercle", cart: "pythcercle" });
+// 06.12 soir (lot 6) : triangle quelconque (triaire, sinlaw : 2e Collège, MP) : la charnière
+Object.assign(VISU.lesson, { triaire: "kashi", sinlaw: "kashi" });
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5653,4 +5655,55 @@ VISU._h = (() => {
     Object.assign(ctl, { setT, setH, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { deroule });
+
+  // ---------- L6-6. Triangle quelconque : la charnière (triaire : aire ½·a·b·sin γ ; sinlaw : c² = a² + b² − 2ab·cos γ) ----------
+  // Deux côtés fixes a = 7 (CB, à plat) et b = 5 (CA) articulés en C ; l'élève ouvre l'angle γ (curseur ou poignée en A).
+  // Mode Aire : la hauteur issue de A tombe sur la droite CB, h = b·sin γ ; aire = ½·a·h. Mode Côté : c² comparé à a² + b²,
+  // l'écart est −2ab·cos γ (nul à 90° : Pythagore). Jamais 6 et 8 à 30°, 10 et 4, 6 et 6, 5 et 8, 3 et 4 (Devine et défis).
+  const kashi = (box) => {
+    const A7 = 7, B5 = 5, U = 19, C0 = [126, 176], Dg = Math.PI / 180;
+    const st = { m: "aire", g: 60, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Deux côtés et l'angle entre eux suffisent : l'angle ouvre la charnière, il fixe la hauteur et le troisième côté.</p>
+      ${modes("vz-m", "Ce qu'on calcule", [["aire", "Aire"], ["cote", "Côté c"]], "aire")}
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="triangle à charnière : côtés 7 et 5, angle gamma" style="touch-action:none"></svg>
+      ${range("vz-g", "Angle γ (°)", 15, 165, 5, st.g)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-g input");
+    const val = () => { const g = st.g * Dg, h = B5 * Math.sin(g), c2 = A7 * A7 + B5 * B5 - 2 * A7 * B5 * Math.cos(g); return { h, aire: 0.5 * A7 * h, c2, c: Math.sqrt(c2), corr: -2 * A7 * B5 * Math.cos(g) }; };
+    const ctl = { st, kind: "kashi", val };
+    const draw = () => {
+      const g = st.g * Dg, v = val(), fx = FX(), C = C0, B = [C0[0] + A7 * U, C0[1]], A = [C0[0] + B5 * U * Math.cos(g), C0[1] - B5 * U * Math.sin(g)], H = [A[0], C0[1]];
+      let gg = "";
+      gg += L(Math.min(H[0], C[0]) - 10, C[1], B[0] + 8, C[1], "f-grid", 1);
+      gg += `<polygon points="${P([A, B, C])}" class="vz-tri" style="fill:${OR};fill-opacity:${st.m === "aire" ? 0.25 : 0.1};stroke:none"/>`;
+      // angle γ en C
+      const ar = []; for (let k = 0; k <= 20; k++) { const t = (g * k) / 20; ar.push([C[0] + 22 * Math.cos(t), C[1] - 22 * Math.sin(t)]); }
+      gg += `<polyline points="${P(ar)}" style="fill:none;stroke:${ROUGE};stroke-width:2"/>`;
+      if (st.m === "aire") {
+        gg += seg(A, H, VERT, 2.4, "5 3", "vz-h");
+        if (Math.abs(st.g - 90) > 0.1) { const s = H[0] > C[0] ? -1 : 1; gg += `<polyline points="${P([[H[0] + s * 7, H[1]], [H[0] + s * 7, H[1] - 7], [H[0], H[1] - 7]])}" style="fill:none;stroke:var(--ink);stroke-width:1"/>`; }
+        const gauche = st.g > 90, hx = gauche ? Math.max(A[0] - 6, 46) : A[0] + 9, hy = (A[1] + H[1]) / 2 + 1;
+        gg += fond(gauche ? hx - 44 : hx - 3, hy - 11, 46, 14) + TC(hx, hy, "h ≈ " + nb(v.h, 1), 11, VERT, 800, gauche ? "end" : "start");
+      } else gg += seg(A, B, ROUGE, 3, "", "vz-c") + fond((A[0] + B[0]) / 2 + 4, (A[1] + B[1]) / 2 - 18, 44, 14) + TC((A[0] + B[0]) / 2 + 8, (A[1] + B[1]) / 2 - 7, "c ≈ " + nb(v.c, 1), 11, ROUGE, 800, "start");
+      gg += seg(C, B, BLEU, 3, "", "vz-a") + seg(C, A, ORF, 3, "", "vz-b");
+      gg += TC((C[0] + B[0]) / 2, C[1] + 15, "a = 7", 11, BLEU, 800) + TC(C[0] - 6, C[1] + 15, "C", 12, "var(--ink)", 800) + TC(B[0] + 4, B[1] + 15, "B", 12, "var(--ink)", 800);
+      const mb = [(C[0] + A[0]) / 2, (C[1] + A[1]) / 2], bd = st.m === "aire" && st.g > 90; gg += fond(bd ? mb[0] + 4 : mb[0] - 44, mb[1] - 12, 38, 14) + TC(bd ? mb[0] + 8 : mb[0] - 8, mb[1] - 1, "b = 5", 11, ORF, 800, bd ? "start" : "end");
+      gg += TC(C[0] + 30 * Math.cos(g / 2), C[1] - 30 * Math.sin(g / 2) + 4, "γ", 12, ROUGE, 800) + poig("A", ...A) + TC(A[0], A[1] - 12, "A", 12, "var(--ink)", 800);
+      svg.innerHTML = gg;
+      st.vus.add(st.g < 90 ? "aigu" : st.g > 90 ? "obtus" : "droit");
+      const fin = st.vus.size >= 3;
+      out.innerHTML = (st.m === "aire"
+        ? `<div>h = b ${fx} sin γ = 5 ${fx} sin ${st.g}° ≈ <b style="color:${VERT}">${nb(v.h, 2)}</b></div><div>Aire = ½ ${fx} a ${fx} h = ½ ${fx} 7 ${fx} 5 ${fx} sin ${st.g}° ≈ <b class="vz-v">${nb(v.aire, 2)}</b></div>`
+        : `<div>a² + b² = 49 + 25 = 74 ; correction −2ab ${fx} cos γ = −70 ${fx} cos ${st.g}° ≈ <b>${nb(v.corr, 2)}</b></div><div>c² = 74 ${v.corr < -1e-9 ? "−" : "+"} ${nb(Math.abs(v.corr), 2)} ≈ <b class="vz-v">${nb(v.c2, 2)}</b>, c ≈ ${nb(v.c, 2)}</div>`)
+        + (fin ? `<div class="small vz-fin">${st.m === "aire" ? `<b>Aire = ½ ${fx} a ${fx} b ${fx} sin γ</b> : la hauteur vaut b ${fx} sin γ. Elle est la plus grande à 90°, et γ et 180° − γ donnent la même aire.` : `<b>c² = a² + b² − 2ab ${fx} cos γ</b> : à 90°, cos γ = 0 et on retrouve Pythagore ; angle aigu, c² < a² + b² ; angle obtus, c² > a² + b².`}</div>`
+          : `<div class="small muted">Ouvre la charnière : angle aigu, droit, obtus.</div>`);
+      if (+rg.value !== st.g) rg.value = st.g;
+    };
+    const setG = (x) => { st.g = cl(Math.round(+x / 5) * 5, 15, 165); draw(); };
+    const mode = (m) => { st.m = m; st.vus = new Set(); presse(box, ".vz-m", m); draw(); };
+    segOn(box, ".vz-m", (m) => { st.m = m; st.vus = new Set(); draw(); }); rg.addEventListener("input", () => setG(rg.value));
+    poignees(svg, (id, x, y) => setG((Math.atan2(C0[1] - y, x - C0[0]) * 180) / Math.PI));
+    Object.assign(ctl, { setG, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { kashi });
 })();

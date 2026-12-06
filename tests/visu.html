@@ -1209,8 +1209,18 @@ box.innerHTML="";const L6de=VISU.deroule(box);
    if(m==="pr"&&t===1)ok(fs.map((f)=>Math.round(+f.getAttribute("width")/16)).join()==="4,5,3","déroulé : faces 4, 5, 3");
    if(t===1)ok(box.querySelector(".vz-v").textContent===(m==="pr"?String(12*h):4*h+"π"),"déroulé "+m+" h="+h+" : aire "+out());L5("déroulé "+m+" "+h+" "+t);}}
  ok(box.querySelector(".vz-fin"),"déroulé : bilan après les deux solides");ok(!/\b(240|88π|120π|54|60) ?(cm|m)?²/.test(box.textContent),"déroulé : valeur des défis");ok(VISU.lesson.airelat==="deroule","déroulé : leçon airelat");}
+// L6-6. Charnière : sommet A à 5 de C, angle γ mesuré sur le dessin ; h = 5 sin γ ; aire ; c² = 74 − 70 cos γ = AB² mesuré
+box.innerHTML="";const L6ka=VISU.kashi(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["aire","cote"]){L6ka.mode(m);for(const g of [15,45,60,90,120,165]){L6ka.setG(g);const a=box.querySelector("svg .vz-a"),b=box.querySelector("svg .vz-b");
+   ok(Math.abs(lg(a)-7*19)<0.2&&Math.abs(lg(b)-5*19)<0.2,"charnière : côtés 7 et 5");const ua=[a.getAttribute("x2")-a.getAttribute("x1"),a.getAttribute("y2")-a.getAttribute("y1")],ub=[b.getAttribute("x2")-b.getAttribute("x1"),b.getAttribute("y2")-b.getAttribute("y1")];
+   ok(Math.abs(Math.acos((ua[0]*ub[0]+ua[1]*ub[1])/lg(a)/lg(b))*180/Math.PI-g)<0.2,"charnière : angle dessiné ≠ "+g);const v=L6ka.val();
+   if(m==="aire"){const h=box.querySelector("svg .vz-h");ok(Math.abs(lg(h)-5*19*Math.sin(g*Math.PI/180))<0.2&&Math.abs(v.aire-17.5*Math.sin(g*Math.PI/180))<1e-9,"charnière : hauteur");ok(box.querySelector(".vz-v").textContent===VISU._h.nb(v.aire,2),"charnière : aire affichée");}
+   else{const c=box.querySelector("svg .vz-c");ok(Math.abs(lg(c)/19-v.c)<0.02&&Math.abs(v.c2-(74-70*Math.cos(g*Math.PI/180)))<1e-9,"charnière : c mesuré");ok(g!==90||Math.abs(v.c2-74)<1e-9,"charnière : Pythagore à 90°");}
+   L5("charnière "+m+" "+g);}ok(box.querySelector(".vz-fin"),"charnière "+m+" : bilan");}
+ ok(!/\b(6 et 8|10 et 4|3 et 4)\b/.test(box.textContent),"charnière : valeurs des défis");ok(VISU.lesson.triaire==="kashi"&&VISU.lesson.sinlaw==="kashi","charnière : leçons triaire et sinlaw");}
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…
