@@ -2480,6 +2480,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Énergie reçue (en unités)", value: v },
         reveal: (k === 2 ? "Plantes → herbivore : une étape" : k === 3 ? "Plantes → herbivore → petit carnivore : deux étapes" : "Plantes → herbivore → petit carnivore → prédateur : trois étapes") + ", donc " + M(N(E) + " \\cdot 0{,}1^{" + (k - 1) + "} = " + N(E / 10 ** (k - 1))) + ". " + "C'est pourquoi il y a bien moins de prédateurs que d'herbivores." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 25) =====================
+  add({ key: "gateau3d", fam: "enigme", uses: [], outil: "la régularité : en coupant dans l'espace, chaque nouvelle coupe plane traverse les morceaux déjà découpés ; on compte 2, 4, 8, 15, 26…",
+    make() {
+      const n = pk([3, 4, 5]), v = (n ** 3 + 5 * n + 6) / 6, p = (n * (n + 1)) / 2 + 1;
+      return { titre: "Couper un gâteau en hauteur aussi", q: "Avec des coupes bien droites, sur une feuille de papier ronde, " + n + " coupes donnent au plus " + p + " morceaux. Mais un gâteau est épais : on peut aussi le couper à l'horizontale ! Avec " + n + " coupes planes (sans déplacer les morceaux)…",
+        bet: { q: "Combien de morceaux au maximum ?", choices: ["Toujours " + p, "Plus de " + p, "Moins de " + p], good: 1 },
+        calc: { label: "Nombre maximal de morceaux", value: v },
+        reveal: "Dans l'espace : 1 coupe → 2, 2 coupes → 4, 3 coupes → 8 (deux coupes verticales en croix et une horizontale), 4 coupes → 15, 5 coupes → 26. Avec " + n + " coupes : " + v + " morceaux. La formule : " + M("\\frac{n^3 + 5n + 6}{6}") + "." };
+    } });
+  add({ key: "bocal", fam: "fermi", uses: ["vol"], outil: "le volume et les pourcentages : les bonbons n'occupent qu'environ 65 % du bocal (il reste des trous) ; nombre = volume occupé ÷ volume d'un bonbon.",
+    make() {
+      const V = pk([1, 2, 3]), b = pk([2, 3, 4]), v = Math.round((V * 1000 * 0.65) / b);
+      return { titre: "Combien de bonbons dans le bocal ?", q: "À la fête de l'école, il faut deviner le nombre de bonbons dans un bocal de " + M(V + "\\ \\text{L}") + ". Chaque bonbon occupe environ " + M(b + "\\ \\text{cm}^3") + ". Entre des objets ronds, il reste des vides : seuls " + pc(65) + " environ du volume sont remplis.",
+        bet: { q: "Quelle est la meilleure estimation ?", choices: ["Environ " + Math.round(V * 1000 / b / 10) * 10 + ", sans tenir compte des vides", "Environ " + Math.round(v / 10) * 10, "Environ " + Math.round(V * 100 / b)], good: 1 },
+        calc: { label: "Nombre de bonbons estimé", value: v, range: [Math.round(v * 0.95), Math.round(v * 1.05)] },
+        reveal: M(V + "\\ \\text{L} = " + N(V * 1000) + "\\ \\text{cm}^3") + ", dont " + pc(65) + " remplis : " + M(N(V * 1000) + " \\cdot 0{,}65 = " + N(V * 650)) + " cm³. Divisé par " + b + " : environ " + T(v) + " bonbons. Les gagnants de ces concours font exactement ce calcul !" };
+    } });
+  add({ key: "cible", fam: "paradoxe", uses: ["disque"], outil: "l'aire du disque : πr² ; un anneau de rayons r et R a pour aire π(R² − r²) ; la proportion ne dépend pas de π.",
+    make() {
+      const n = pk([3, 4, 5, 6]), v = Math.round(((n * n - (n - 1) * (n - 1)) / (n * n)) * 1000) / 10;
+      return { titre: "La cible", q: "Une cible est formée de " + n + " anneaux de même largeur autour d'un disque central (rayons 1, 2, …, " + n + " fois la largeur). Une fléchette lancée au hasard atterrit quelque part sur la cible.",
+        bet: { q: "Quelle est la probabilité qu'elle tombe dans l'anneau extérieur ?", choices: ["Une chance sur " + n + ", comme les autres zones", "Plus d'une chance sur " + n, "Moins d'une chance sur " + n], good: 1 },
+        calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Aire de la cible : " + M("\\pi \\cdot " + n + "^2") + " ; aire de l'anneau extérieur : " + M("\\pi \\cdot (" + n + "^2 - " + (n - 1) + "^2) = \\pi \\cdot " + (2 * n - 1)) + ". Probabilité : " + M("\\frac{" + (2 * n - 1) + "}{" + n * n + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ", contre " + pc(Math.round(1000 / (n * n)) / 10) + " seulement pour le centre. Les anneaux extérieurs sont bien plus grands qu'ils n'en ont l'air." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
