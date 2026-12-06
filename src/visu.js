@@ -94,8 +94,7 @@ Object.defineProperty(VISU.lesson, "distrib", { enumerable: true, configurable: 
 // la cueillette, « 🔒 Les pommes entrent en prison » ouvre la prison avec le nombre cueilli (√360 = 6√10). Ailleurs (9e premiers,
 // 10e rac) : une seule visualisation, pas de bouton (le bouton n'existe que si la prison est proposée à côté du pommier).
 Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
-// 06.12 soir (lot 7) : décomposition en facteurs premiers (premiers : 9e CO, 4e France) : le pommier, puis les carrés rangés en
-// rectangles (un nombre premier : une seule rangée). Pas sur multdiv : sa leçon range déjà 12 et 18 jetons (le geste est le défi).
+// lot 7 (multdiv : non, le geste est le défi)
 VISU.lesson.premiers = ["pommier", "diviseurs"];
 // 05.12 (demandes de l'enseignant, n° 21 et 22) : PGDC et PPMC en diagramme de Venn (arith : pommier puis deux cercles) ;
 // addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
@@ -129,11 +128,9 @@ VISU.lesson.hauteurs5 = "hauteurs";
 VISU.lesson.statfreq = "camembert";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
-// 06.12 soir (lot 7) : angles inscrits et au centre (angles : 11e CO, Collège) : après les parallèles ; en France, les angles
-// inscrits sont hors programme du collège (fr_act.js) : parallèles seulement.
+// lot 7 : angles inscrits hors programme en France
 Object.defineProperty(VISU.lesson, "angles", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? "paralleles" : ["paralleles", "inscrit"]) });
-// 06.12 soir (lot 7) : quartiles (MP, 3e et 2nde France) : la médiane, puis la boîte à moustaches qu'on déforme
 VISU.lesson.quartiles = ["mediane", "boite"];
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
@@ -157,8 +154,7 @@ VISU.lesson.eqdiff = "champ";
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
-  factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede", "cone"] /* lot 7 : + cône déroulé */, vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
-// 06.12 soir (lot 7) : ensembles de nombres (ensco : 9e CO) : ranger dans le plus petit ensemble
+  factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede", "cone"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 VISU.lesson.ensco = "ensembles";
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
 Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
@@ -168,11 +164,9 @@ Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", propt
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
   recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
   suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
-// 06.12 soir (lot 7) : forme canonique (f2formes : 1re Collège, 1re France) : la parabole, puis compléter le carré en tuiles
 VISU.lesson.f2formes = ["parabole", "carre"];
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
-// 06.12 soir (lot 7) : les rapports ne dépendent que de l'angle (triangles semblables)
 VISU.lesson.trigo = ["echelle", "trigsim"];
 // 06.12 (lot 4) : inéquations (ineq : 1re Collège, MP, 2nde France) : multiplier par un négatif retourne la droite
 VISU.lesson.ineq = "miroir";
