@@ -2697,6 +2697,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée (en années, arrondie)", value: v, range: [Math.round(v * 0.97), Math.round(v * 1.03)] },
         reveal: "Secondes : " + M(n + " \\cdot 10^9 \\div " + r + (r > 1 ? " = " + N(n / r, 1) + " \\cdot 10^9" : "")) + ". Années : " + M("\\div 3{,}15 \\cdot 10^7 \\approx " + N(v)) + ". Il faudrait environ " + T(v) + " ans !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 34) =====================
+  add({ key: "jeude", fam: "arnaque", uses: ["proba"], outil: "la moyenne des gains (espérance) : chaque face d'un dé équilibré sort en moyenne 1 fois sur 6 ; gain moyen = (1 + 2 + … + 6) ÷ 6 = 3,5.",
+    make() {
+      const m = pk([4, 5]), n = pk([20, 50, 100]), v = (m - 3.5) * n;
+      return { titre: "Le stand du dé", q: "À la kermesse, un stand propose : tu mises " + m + " jetons, tu lances un dé, et tu récupères autant de jetons que le nombre affiché. « Tu peux gagner jusqu'à 6 jetons ! » Tu joues " + n + " fois.",
+        bet: { q: "En moyenne, sur toutes ces parties…", choices: ["tu gagnes des jetons", "tu en perds", "c'est équilibré"], good: 1 },
+        calc: { label: "Jetons perdus en moyenne sur " + n + " parties", value: v },
+        reveal: "En moyenne, un lancer rapporte " + M("\\frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5") + " jetons, pour une mise de " + m + ". Tu perds donc " + M(N(m - 3.5)) + " jeton par partie en moyenne, soit environ " + M(N(m - 3.5) + " \\cdot " + n + " = " + N(v)) + " jetons. Le stand gagne toujours à la longue : c'est le principe de tous les jeux d'argent." };
+    } });
+  add({ key: "attente", fam: "paradoxe", uses: ["diagr"], outil: "la moyenne : si tu arrives au hasard, ton attente est répartie entre 0 et l'intervalle ; elle vaut en moyenne la moitié de l'intervalle.",
+    make() {
+      const t = pk([8, 10, 12, 15, 20]), v = t / 2;
+      return { titre: "Attendre le bus", q: "Un bus passe exactement toutes les " + t + " minutes. Tu arrives à l'arrêt à un moment au hasard, sans regarder l'horaire.",
+        bet: { q: "Combien de temps attends-tu en moyenne ?", choices: [t + " minutes", "La moitié : " + M(N(v)) + " minutes", "Presque rien, il y a souvent un bus"], good: 1 },
+        calc: { label: "Attente moyenne (en minutes)", value: v, round: 0.1 },
+        reveal: "Selon le moment où tu arrives, tu attends entre 0 et " + t + " minutes, et toutes ces durées sont aussi probables : en moyenne " + M("\\frac{0 + " + t + "}{2} = " + N(v)) + " minutes. Si les bus arrivent irrégulièrement (deux collés, puis un long trou), l'attente moyenne s'allonge : tu as plus de chances d'arriver pendant le long trou !" };
+    } });
+  add({ key: "lampe", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : l'éclairage reçu diminue comme le carré de la distance à la lampe ; distance × k donne éclairage ÷ k².",
+    make() {
+      const d = pk([1, 2]), k = pk([2, 3, 4]), v = k * k;
+      return { titre: "Lire plus loin de la lampe", q: "Tu lis à " + M(d + "\\ \\text{m}") + " d'une lampe. Tu t'éloignes jusqu'à " + M(d * k + "\\ \\text{m}") + ". La lumière qui arrive sur ta page diminue comme le carré de la distance.",
+        bet: { q: "Ta page est éclairée…", choices: [k + " fois moins", "bien plus que " + k + " fois moins", "un peu moins"], good: 1 },
+        calc: { label: "Combien de fois moins éclairée ?", value: v },
+        reveal: "Distance multipliée par " + k + ", éclairage divisé par " + M(k + "^2 = " + v) + ". La même lumière se répartit sur une surface " + v + " fois plus grande. Pour bien lire, rapproche-toi plutôt que de changer d'ampoule !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
@@ -2715,6 +2740,8 @@ const Curieux = {
     return CURIEUX.filter((c) => (!c.sys || c.sys === sys) && c.uses.every((id) => {
       if (state && state.notions && state.notions[id]) return ["vu", "encours"].includes(state.notions[id].status);
       const n = NOTIONS.find((x) => x.id === id), g = state && state.profile ? state.profile.grade : 9;
+      /* 06.12 nuit (vérification France) : profil français → année du programme français (n.FR), sinon l'année suisse */
+      if (sys === "FR" && n && Array.isArray(n.FR)) return n.FR[0] < g;
       return n && n.CH && n.CH[0] < g;
     }));
   },
