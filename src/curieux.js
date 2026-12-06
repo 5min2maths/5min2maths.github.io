@@ -2111,6 +2111,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Énergie de la batterie (en kWh)", value: v, round: 0.1 },
         reveal: M("\\frac{" + N(c) + " \\cdot " + N(d) + "}{100} = " + N(v)) + " kWh. Par temps froid, la consommation augmente et l'autonomie baisse : avec " + M(N(c * 1.3, 1) + "\\ \\text{kWh}") + " aux 100 km, la même batterie ne tient plus que " + M(N(Math.round(v / (c * 1.3) * 100)) + "\\ \\text{km}") + " environ." };
     } });
+  // ===================== 06.12 soir (session principale, lot 11) =====================
+  add({ key: "iceberg", fam: "paradoxe", uses: ["pct"], outil: "les pourcentages : la part immergée d'un objet qui flotte = masse volumique de l'objet ÷ masse volumique du liquide.",
+    make() {
+      const g = pk([910, 917, 920]), w = pk([1020, 1025, 1028]), v = Math.round((1 - g / w) * 1000) / 10;
+      return { titre: "La pointe de l'iceberg", q: "La glace a une masse volumique d'environ " + M(N(g) + "\\ \\text{kg/m}^3") + ", l'eau de mer d'environ " + M(N(w) + "\\ \\text{kg/m}^3") + ". Pour un objet qui flotte, la part immergée est égale au quotient de ces deux masses volumiques.",
+        bet: { q: "Quelle part d'un iceberg dépasse de l'eau ?", choices: ["Environ la moitié", "Environ un dixième", "Environ un tiers"], good: 1 },
+        calc: { label: "Part visible (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Part immergée : " + M("\\frac{" + N(g) + "}{" + N(w) + "} \\approx " + N(g / w, 3)) + ", soit environ " + pc(Math.round(1000 * g / w) / 10) + ". Il ne reste que " + pc(v) + " au-dessus de l'eau : d'où l'expression « la partie visible de l'iceberg »." };
+    } });
+  add({ key: "anagrammes", fam: "enigme", uses: [], outil: "le dénombrement : n objets différents se rangent de n × (n − 1) × … × 2 × 1 façons (factorielle).",
+    make() {
+      const w = pk(["CHAT", "LIVRE", "MATHS", "NOMBRE", "PLANTE"]), n = w.length; let v = 1; for (let i = 2; i <= n; i++) v *= i;
+      return { titre: "Mélanger les lettres", q: "On écrit les " + n + " lettres du mot <b>" + w + "</b> dans tous les ordres possibles, même ceux qui ne veulent rien dire (" + w.split("").reverse().join("") + ", par exemple).",
+        bet: { q: "Combien de « mots » obtient-on ?", choices: ["Moins de 50", "Entre 50 et 500", "Plus de 500"], good: v < 50 ? 0 : v <= 500 ? 1 : 2 },
+        calc: { label: "Nombre d'ordres possibles", value: v },
+        reveal: "Il y a " + n + " choix pour la 1re lettre, " + (n - 1) + " pour la 2e, et ainsi de suite : " + M(Array.from({ length: n }, (_, i) => n - i).join(" \\cdot ") + " = " + N(v)) + ". Ajouter une seule lettre multiplie le nombre de mots par la nouvelle longueur !" };
+    } });
+  add({ key: "melange", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : n! = 1 × 2 × … × n devient vite gigantesque ; on lit sa taille dans l'exposant de 10.",
+    make() {
+      const n = pk([32, 36, 52]); let L = 0; for (let i = 2; i <= n; i++) L += Math.log10(i); const e = Math.floor(L), a = 10 ** (L - e);
+      return { titre: "Un mélange jamais vu", q: "Un jeu de " + n + " cartes peut être rangé dans " + M(n + "! = 1 \\cdot 2 \\cdot 3 \\cdot \\ldots \\cdot " + n) + " ordres différents. Tu le mélanges bien.",
+        bet: { q: "Ce nombre d'ordres possibles est…", choices: ["de l'ordre du million", "plus grand que le nombre de grains de sable de toutes les plages de la Terre", "à peu près le nombre d'humains sur Terre"], good: 1 },
+        calc: { label: "Écris " + n + "! sous la forme a · 10ⁿ. Que vaut l'exposant ?", value: e },
+        reveal: M(n + "! \\approx " + N(a, 1) + " \\cdot 10^{" + e + "}") + ". Les grains de sable des plages, c'est environ " + M("10^{19}") + ". Ton mélange est donc très probablement un ordre que personne n'a jamais obtenu dans toute l'histoire des cartes !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
