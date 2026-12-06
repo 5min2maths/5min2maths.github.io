@@ -2471,13 +2471,14 @@ function screenEvacomResult() {
       ok = R.rand() < 0.7; const W = ok ? w : [w[0] + pk([-1, 1]), w[1]]; const pts = [V, [V[0] + u[0], V[1] + u[1]], [V[0] + W[0], V[1] + W[1]]];
       if (pts.some(([x, y]) => Math.abs(x) > 8 || Math.abs(y) > 8)) continue; const r = R.int(0, 2); P = [pts[r], pts[(r + 1) % 3], pts[(r + 2) % 3]]; break; }
     if (!P) return null;
+    if (hard) { P = P.map(([x, y]) => [x / 2, y / 2]); if (P.flat().filter((x) => !Number.isInteger(x)).length < 2) return null; } /* 06.12 (ref_co) : niveau 3 = coordonnées demi-entières (carrés de décimaux), plus seulement le ctx du niveau 2 */
     const d2 = (X, Y) => (X[0] - Y[0]) ** 2 + (X[1] - Y[1]) ** 2, ab = d2(P[0], P[1]), bc = d2(P[1], P[2]), ac = d2(P[0], P[2]), S = [[ab, C], [bc, A], [ac, B]].sort((x, y) => x[0] - y[0]);
-    const right = S[0][0] + S[1][0] === S[2][0], at = right ? S[2][1] : null; if (!right && Math.abs(S[0][0] + S[1][0] - S[2][0]) > 6) return null;
-    const pt = (n, X) => M(n + "(" + X[0] + " \\,;\\, " + X[1] + ")");
+    const right = S[0][0] + S[1][0] === S[2][0], at = right ? S[2][1] : null; if (!right && Math.abs(S[0][0] + S[1][0] - S[2][0]) > (hard ? 1.5 : 6)) return null;
+    const pt = (n, X) => M(n + "(" + D(X[0]) + " \\,;\\, " + D(X[1]) + ")");
     const opts = rectOpts(A, B, C, [[ab, C], [bc, A], [ac, B]]).opts;
     return choose("Dans un repère orthonormé, " + pt(A, P[0]) + ", " + pt(B, P[1]) + " et " + pt(C, P[2]) + ". Calcule " + M(A + B + "^2") + ", " + M(B + C + "^2") + " et " + M(A + C + "^2") + " (inutile de calculer les longueurs), puis dis si le triangle " + M(A + B + C) + " est rectangle.", opts,
-      M(A + B + "^2 = " + ab) + ", " + M(B + C + "^2 = " + bc) + ", " + M(A + C + "^2 = " + ac) + ". " + (right ? M(S[0][0] + " + " + S[1][0] + " = " + S[2][0]) + " : réciproque, rectangle en " + M(at) + " (sommet opposé au plus grand côté)." : M(S[0][0] + " + " + S[1][0] + " = " + (S[0][0] + S[1][0]) + " \\neq " + S[2][0]) + " : contraposée, il n'est pas rectangle."),
-      { ctx: hard ? "repere-rect2" : "repere-rect", hint: HRR, guide: [GS(M(A + B + "^2") + " = (différence des x)² + (différence des y)² = ?", ab, M("(" + (P[1][0] - P[0][0]) + ")^2 + (" + (P[1][1] - P[0][1]) + ")^2 = " + ab) + "."), GS(M(B + C + "^2") + " = ?", bc, M(bc) + "."), GS(M(A + C + "^2") + " = ?", ac, M(ac) + "."), GS("Somme des deux plus petits carrés ?", S[0][0] + S[1][0], M(S[0][0] + " + " + S[1][0] + " = " + (S[0][0] + S[1][0])) + (right ? ", égal au plus grand carré." : ", différent du plus grand carré (" + S[2][0] + ")."))] }); };
+      M(A + B + "^2 = " + D(ab)) + ", " + M(B + C + "^2 = " + D(bc)) + ", " + M(A + C + "^2 = " + D(ac)) + ". " + (right ? M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[2][0])) + " : réciproque, rectangle en " + M(at) + " (sommet opposé au plus grand côté)." : M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[0][0] + S[1][0]) + " \\neq " + D(S[2][0])) + " : contraposée, il n'est pas rectangle."),
+      { ctx: hard ? "repere-rect2" : "repere-rect", hint: HRR, guide: [GS(M(A + B + "^2") + " = (différence des x)² + (différence des y)² = ?", ab, M("(" + D(P[1][0] - P[0][0]) + ")^2 + (" + D(P[1][1] - P[0][1]) + ")^2 = " + D(ab)) + "."), GS(M(B + C + "^2") + " = ?", bc, M(D(bc)) + "."), GS(M(A + C + "^2") + " = ?", ac, M(D(ac)) + "."), GS("Somme des deux plus petits carrés ?", S[0][0] + S[1][0], M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[0][0] + S[1][0])) + (right ? ", égal au plus grand carré." : ", différent du plus grand carré (" + D(S[2][0]) + ")."))] }); };
 
   /* 05.12 (lecteur critique ch. 2, n° 8 : le niveau 3 de pythrec recopiait la forme « repère » du niveau 2) : côtés en valeurs
      exactes a√b, rectangle ? en quel sommet ? Le carré de a√b (a² · b) et la position de l'angle droit (en face du plus grand
@@ -2556,7 +2557,7 @@ function screenEvacomResult() {
   add("pythfig", 3, [trapIso(3), hexagone(3), old("pythfig", 3, ["pyrhaut", "louvre"]), old("pythfig", 3, ["conehaut", "pave-exact"])]);
   add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), quelTheoreme]);
   add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
-  add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
+  add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
     pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
     pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
