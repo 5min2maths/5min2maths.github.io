@@ -2985,6 +2985,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Par combien l'intensité est-elle multipliée ?", value: v },
         reveal: "Écart : " + (b - a) + " dB, soit " + (b - a) / 10 + " fois 10 dB : " + M("10^{" + (b - a) / 10 + "} = " + N(v)) + ". L'intensité est multipliée par " + T(v) + " ! C'est pourquoi on protège ses oreilles au-delà de 85 dB : quelques décibels de plus abîment beaucoup plus." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 50) =====================
+  add({ key: "baleine", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions : 1 tonne = 1'000 kg ; nombre d'élèves = masse de la baleine ÷ masse d'un élève.",
+    make() {
+      const t = pk([120, 150, 170]), m = pk([45, 50, 60]), v = Math.round((t * 1000) / m);
+      return { titre: "Plus lourd qu'une école", q: "La baleine bleue est le plus gros animal ayant jamais vécu : elle peut mesurer 30 m de long et peser environ " + M(t + "\\ \\text{t}") + " (tonnes). Un élève pèse environ " + M(m + "\\ \\text{kg}") + ".",
+        bet: { q: "Combien d'élèves faudrait-il pour faire le même poids ?", choices: ["Une classe (environ 25)", "Quelques centaines", "Plusieurs milliers"], good: 2 },
+        calc: { label: "Nombre d'élèves (arrondi à l'unité)", value: v, range: [v - 1, v + 1] },
+        reveal: M(t + "\\ \\text{t} = " + N(t * 1000) + "\\ \\text{kg}") + ", et " + M(N(t * 1000) + " \\div " + m + " \\approx " + N(v)) + " élèves : plusieurs écoles entières ! Son cœur seul pèse environ 180 kg, autant que trois ou quatre élèves." };
+    } });
+  add({ key: "proxima", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : une année-lumière vaut environ 9,46 · 10¹² km ; on multiplie les mantisses et on ajoute les exposants.",
+    make() {
+      const [d, nom] = pk([[4.24, "Proxima du Centaure, l'étoile la plus proche du Soleil, est"], [8.6, "Sirius, l'étoile la plus brillante de notre ciel, est"], [25, "Véga est"], [11.4, "Procyon est"]]), km = d * 9.46e12, e = Math.floor(Math.log10(km)), ans = km / 900, ea = Math.floor(Math.log10(ans / 8766));
+      return { titre: "Un voyage vers les étoiles", q: "La lumière parcourt environ " + M("9{,}46 \\cdot 10^{12}\\ \\text{km}") + " en un an : c'est une année-lumière. " + nom + " à environ " + M(N(d) + "\\ \\text{années-lumière}") + ".",
+        bet: { q: "En avion de ligne (environ 900 km/h), combien de temps durerait le voyage ?", choices: ["Quelques années", "Quelques siècles", "Des millions d'années"], good: 2 },
+        calc: { label: "Distance en km : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: M(N(d) + " \\cdot 9{,}46 \\cdot 10^{12} \\approx " + N(km / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " km. En avion à 900 km/h, il faudrait environ " + M(N(km / 900 / 8766 / 10 ** ea, 1) + " \\cdot 10^{" + ea + "}") + " années (une année ≈ 8'766 heures). Même la plus proche des étoiles est incroyablement loin." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
