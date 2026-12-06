@@ -1882,6 +1882,71 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Distance jusqu'aux " + obj + " (en m, au dixième)", value: v, round: 0.1 },
         reveal: "Saut : " + M(k + " \\cdot " + N(w) + " = " + N(k * w)) + " m. Les deux triangles (yeux–pouce et pouce–" + obj + ") sont semblables : " + M("\\frac{D}{" + N(k * w) + "} = \\frac{" + bras + "}{" + N(yeux) + "}") + ", donc " + M("D \\approx " + N(v)) + " m. Le rapport bras / écart des yeux vaut environ 10 chez presque tout le monde : distance ≈ 10 fois le saut." };
     } });
+  // ===================== 06.12 soir (session principale, lot 6 : surtout « Maths de tous les jours ») =====================
+  add({ key: "moule", fam: "quotidien", uses: ["disque"], outil: "l'aire du disque : la quantité suit l'aire, donc le carré du diamètre, pas le diamètre lui-même.",
+    make() {
+      const a = pk([18, 20, 22]), b = a + pk([4, 6, 8]), f = r6((b / a) ** 2), v = Math.round((f - 1) * 100), d = Math.round(((b - a) / a) * 100);
+      return { titre: "Le grand moule", q: "Une recette de gâteau est prévue pour un moule rond de " + M(N(a) + "\\ \\text{cm}") + " de diamètre. Tu n'as qu'un moule de " + M(N(b) + "\\ \\text{cm}") + ", et tu veux la même épaisseur de gâteau.",
+        bet: { q: "Le diamètre augmente d'environ " + pc(d) + ". Les ingrédients doivent augmenter…", choices: ["d'environ " + pc(d) + " aussi", "de nettement plus que " + pc(d), "de nettement moins que " + pc(d)], good: 1 },
+        calc: { label: "Augmentation des ingrédients (en %, à l'unité)", value: v, round: 1 },
+        reveal: "La quantité de pâte suit l'aire du disque, " + M("\\pi r^2") + " : elle est multipliée par " + M("\\left(\\frac{" + b + "}{" + a + "}\\right)^2 \\approx " + N(f, 2)) + ", soit environ " + pc(v) + " de plus. Quand les longueurs augmentent d'un facteur k, les aires augmentent de k²." };
+    } });
+  add({ key: "echelle4", fam: "quotidien", uses: ["pyth"], outil: "le théorème de Pythagore : l'échelle est l'hypoténuse, le mur et le sol les deux autres côtés.",
+    make() {
+      const L = pk([3, 4, 5, 6, 8]), d = L / 4, h = Math.round(Math.sqrt(L * L - d * d) * 100) / 100;
+      return { titre: "La règle du quart", q: "Règle de sécurité : le pied d'une échelle doit être à environ un quart de sa longueur du mur. Ton échelle mesure " + M(N(L) + "\\ \\text{m}") + " ; tu poses donc son pied à " + M(N(d) + "\\ \\text{m}") + " du mur.",
+        bet: { q: "Jusqu'où l'échelle monte-t-elle sur le mur ?", choices: ["Environ les trois quarts de sa longueur", "Presque toute sa longueur", "À peu près la moitié de sa longueur"], good: 1 },
+        calc: { label: "Hauteur atteinte sur le mur (en m, au centième)", value: h, round: 0.01 },
+        reveal: "Pythagore : " + M("h = \\sqrt{" + N(L) + "^2 - " + N(d) + "^2} = \\sqrt{" + N(L * L - d * d) + "} \\approx " + N(h)) + " m, soit environ " + pc(Math.round((h / L) * 100)) + " de la longueur de l'échelle. Écarter le pied d'un quart ne fait presque rien perdre en hauteur." };
+    } });
+  add({ key: "autoroute", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : durée = distance ÷ vitesse ; rouler un peu plus vite fait gagner bien peu de temps sur un trajet court.",
+    make() {
+      const d = pk([30, 40, 45, 60]), t1 = (d / 110) * 60, t2 = (d / 120) * 60, v = Math.round((t1 - t2) * 10) / 10;
+      return { titre: "Rouler plus vite", q: "Sur un trajet de " + M(N(d) + "\\ \\text{km}") + ", une conductrice hésite entre rouler à " + M("110\\ \\text{km/h}") + " ou à " + M("120\\ \\text{km/h}") + " (vitesses constantes).",
+        bet: { q: "En roulant à 120 au lieu de 110, elle gagne environ…", choices: ["10 minutes", "5 minutes", "moins de 3 minutes"], good: 2 },
+        calc: { label: "Temps gagné (en minutes, au dixième)", value: v, round: 0.1 },
+        reveal: "À 110 : " + M("\\frac{" + d + "}{110} \\cdot 60 \\approx " + N(t1, 1)) + " min. À 120 : " + M("\\frac{" + d + "}{120} \\cdot 60 = " + N(t2, 1)) + " min. Gain : environ " + T(v) + " min, alors que la consommation d'essence et le risque d'accident, eux, augmentent nettement." };
+    } });
+  add({ key: "bougies", fam: "enigme", uses: [], outil: "la somme 1 + 2 + … + n = n(n + 1) ÷ 2, l'astuce du petit Gauss : on associe le premier et le dernier, le deuxième et l'avant-dernier…",
+    make() {
+      const n = pk([11, 12, 13, 14, 15, 16]), v = (n * (n + 1)) / 2;
+      return { titre: "Toutes les bougies", q: "À chaque anniversaire, depuis le premier, on souffle autant de bougies que son âge. Le jour de tes " + n + " ans, tu te demandes combien de bougies tu as soufflées en tout.",
+        bet: { q: "En tout, depuis tes 1 an, tu as soufflé…", choices: ["moins de 100 bougies", "entre 100 et 130 bougies", "plus de 130 bougies"], good: v < 100 ? 0 : v <= 130 ? 1 : 2 },
+        calc: { label: "Nombre total de bougies", value: v },
+        reveal: M("1 + 2 + \\dots + " + n) + " : on associe 1 et " + n + ", 2 et " + (n - 1) + "… chaque paire vaut " + (n + 1) + ". Les " + n + " nombres forment " + N(n / 2) + " paires de ce genre : " + M("\\frac{" + n + " \\cdot " + (n + 1) + "}{2} = " + N(v)) + " bougies." };
+    } });
+  add({ key: "batterie", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité par morceaux : la charge est régulière jusqu'à 80 %, puis bien plus lente.",
+    make() {
+      const a = pk([40, 48, 60]), b = pk([30, 40, 45]), m1 = (50 * a) / 80, m2 = (30 * a) / 80 + b, v = Math.round(m2 * 10) / 10;
+      return { titre: "Les derniers 20 %", q: "Un téléphone charge régulièrement de 0 % à 80 % en " + M(N(a) + "\\ \\text{min}") + ". Pour protéger la batterie, il ralentit ensuite : de 80 % à 100 %, il met " + M(N(b) + "\\ \\text{min}") + ".",
+        bet: { q: "Passer de 50 % à 100 % prend…", choices: ["autant de temps que de 0 % à 50 %", "plus de temps que de 0 % à 50 %", "moins de temps que de 0 % à 50 %"], good: 1 },
+        calc: { label: "Durée de la charge de 50 % à 100 % (en minutes, au dixième)", value: v, round: 0.1 },
+        reveal: "Jusqu'à 80 %, chaque % prend " + M("\\frac{" + a + "}{80}") + " min : de 0 % à 50 %, " + M("50 \\cdot \\frac{" + a + "}{80} = " + N(m1, 1)) + " min. De 50 % à 100 % : " + M("30 \\cdot \\frac{" + a + "}{80} + " + b + " = " + N(v, 1)) + " min, bien plus. D'où le conseil : un téléphone se recharge vite… jusqu'à 80 %." };
+    } });
+  add({ key: "film24", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : nombre d'images = images par seconde × durée en secondes (on convertit d'abord les heures).",
+    make() {
+      const [f, lab] = pk([[24, "un film de cinéma, à 24 images par seconde"], [25, "un film à la télévision européenne, à 25 images par seconde"], [30, "une vidéo de téléphone, à 30 images par seconde"]]), m = pk([90, 100, 110, 120]), v = f * m * 60;
+      return { titre: "Toutes ces images", q: "Une vidéo n'est qu'une suite d'images fixes qui défilent très vite. Tu regardes " + lab + ", qui dure " + M(N(m) + "\\ \\text{min}") + ".",
+        bet: { q: "Combien d'images fixes as-tu vues ?", choices: ["Environ " + T(Math.round(v / 10000) * 1000), "Environ " + T(Math.round(v / 1000) * 1000), "Environ " + T(Math.round(v / 100) * 1000)], good: 1 },
+        calc: { label: "Nombre d'images", value: v },
+        reveal: M(N(m) + "\\ \\text{min} = " + N(m * 60) + "\\ \\text{s}") + ", donc " + M(N(f) + " \\cdot " + N(m * 60) + " = " + N(v)) + " images. Ton cerveau les fond en un mouvement continu." };
+    } });
+  add({ key: "mp3", fam: "quotidien", uses: ["decmul"], outil: "les unités du numérique : 1 octet = 8 bits, et un débit en kilobits par seconde se multiplie par la durée.",
+    make() {
+      const k = pk([128, 160, 192, 256, 320]), s = pk([150, 180, 210, 240]), v = Math.round((k * 1000 * s) / 8 / 1e6 * 100) / 100;
+      return { titre: "Le poids d'une chanson", q: "Une chanson de " + M(N(Math.floor(s / 60)) + "\\ \\text{min}\\ " + (s % 60 ? N(s % 60) + "\\ \\text{s}" : "")) + " est enregistrée en MP3 à " + M(N(k) + "\\ \\text{kbit/s}") + " (kilobits par seconde). 1 octet = 8 bits ; 1 Mo = " + M("1\\text{'}000\\text{'}000") + " octets.",
+        bet: { q: "Quelle place prend-elle environ ?", choices: ["Quelques dixièmes de Mo", "Quelques Mo", "Quelques dizaines de Mo"], good: 1 },
+        calc: { label: "Taille du fichier (en Mo, au centième)", value: v, round: 0.01 },
+        reveal: M(N(k) + "\\ \\text{kbit/s} \\cdot " + N(s) + "\\ \\text{s} = " + N(k * s) + "\\ \\text{kbit}") + ", soit " + M(N(k * s * 1000) + " \\div 8 = " + N(k * s * 125)) + " octets, environ " + T(v) + " Mo. Le piège : les bits et les octets, qui diffèrent d'un facteur 8." };
+    } });
+  add({ key: "montre", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : un petit écart régulier, multiplié par un grand nombre de jours, devient grand.",
+    make() {
+      let s, j; do { s = pk([2, 3, 5, 8, 10]); j = pk([30, 90, 365]); } while (s * j < 120); const v = Math.round(((s * j) / 60) * 10) / 10;
+      return { titre: "La montre qui retarde", q: "Une montre mécanique retarde de " + M(N(s) + "\\ \\text{s}") + " par jour. Personne ne la remet à l'heure pendant " + (j === 365 ? "un an (365 jours)" : M(N(j)) + " jours") + ".",
+        bet: { q: "À la fin, quel est son retard ?", choices: ["Moins d'une minute", "Quelques minutes, voire plus", "Plus d'une heure"], good: s * j > 3600 ? 2 : 1 },
+        calc: { label: "Retard total (en minutes, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(s) + " \\cdot " + N(j) + " = " + N(s * j)) + " s, soit " + M(N(s * j) + " \\div 60 \\approx " + N(v)) + " min. Les montres certifiées « chronomètre » ne doivent pas s'écarter de plus de quelques secondes par jour." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
