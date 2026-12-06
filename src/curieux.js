@@ -2849,6 +2849,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Masse d'une boule pleine (en g, à la dizaine)", value: v, range: [v - 30, v + 30] },
         reveal: "Volume : " + M("\\frac{4}{3} \\pi \\cdot " + N(r) + "^3 \\approx " + N(V, 1)) + " cm³. Masse si elle était pleine : " + M(N(V, 1) + " \\cdot 7{,}8 \\approx " + N(v)) + " g, plus du double de 700 g. Les boules sont donc creuses : un calcul de volume suffit à le savoir sans la scier !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 42) =====================
+  add({ key: "pommeeau", fam: "quotidien", uses: ["pct"], outil: "les pourcentages : masse d'eau = masse totale × pourcentage d'eau ÷ 100.",
+    make() {
+      const [f, p] = pk([["une pomme", 85], ["une tranche de pastèque", 92], ["un concombre", 95], ["une banane", 75]]), m = pk([150, 200, 250]), v = (m * p) / 100;
+      return { titre: "Croquer de l'eau", q: "Tu manges " + f + " de " + M(m + "\\ \\text{g}") + ". Elle contient environ " + pc(p) + " d'eau.",
+        bet: { q: "Combien de grammes d'eau bois-tu en la mangeant ?", choices: ["Quelques grammes", "Plus de la moitié de sa masse", "Rien, c'est un aliment solide"], good: 1 },
+        calc: { label: "Masse d'eau (en g)", value: v, round: 0.1 },
+        reveal: M(m + " \\cdot " + N(p / 100) + " = " + N(v)) + " g d'eau, soit presque un verre. Les fruits et légumes fournissent une bonne partie de l'eau dont le corps a besoin." };
+    } });
+  add({ key: "parking", fam: "fermi", uses: ["decdiv"], outil: "la division : nombre de places = aire disponible ÷ aire occupée par une place (allées comprises) ; 1 hectare = 10'000 m².",
+    make() {
+      const ha = pk([1, 2]), p = pk([25, 30]), v = Math.round((ha * 10000) / p);
+      return { titre: "Le parking d'un hectare", q: "Un parking couvre " + ha + " hectare" + (ha > 1 ? "s" : "") + " (1 ha = " + M("10\\text{'}000\\ \\text{m}^2") + "). Une voiture garée occupe environ " + M(p + "\\ \\text{m}^2") + ", en comptant sa part des allées pour circuler.",
+        bet: { q: "Combien de voitures peut-on y garer ?", choices: ["Une cinquantaine", "Plusieurs centaines", "Plus de dix mille"], good: 1 },
+        calc: { label: "Nombre de places", value: v, range: [v - 2, v + 2] },
+        reveal: M(N(ha * 10000) + " \\div " + p + (Number.isInteger((ha * 10000) / p) ? " = " : " \\approx ") + N(v)) + " places. Un terrain de football (environ 0,7 ha) garerait donc environ " + T(Math.round(7000 / p)) + " voitures." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
