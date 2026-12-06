@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -103,6 +103,8 @@ Object.assign(VISU.lesson, { eq2: "produit", eq2fact: "produit" });
 VISU.lesson.cercthales = "equerre";
 // 06.12 (lot 4) : réciproque de Pythagore (pythrec : 11e CO, 4e France) : la charnière
 VISU.lesson.pythrec = "charniere";
+// 06.12 (lot 4) : dénombrer (denombr : 11e CO, Tle France) : les tenues en tableau
+VISU.lesson.denombr = "tenues";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4515,4 +4517,60 @@ VISU._h = (() => {
     Object.assign(ctl, { set, cas }); st.vus = []; draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { charniere });
+  // ---------- L4-4. Dénombrer : les tenues forment un tableau ----------
+  // L'élève ajoute ou retire des t-shirts (colonnes), des pantalons (rangées), puis des casquettes (le tableau entier est
+  // recopié une fois par casquette). Chaque case = une tenue, dessinée. Un pantalon de plus = une rangée de plus = autant de
+  // tenues que de t-shirts (pas « + 1 ») : on multiplie. Départ 2 t-shirts, 3 pantalons ; au plus 4 t-shirts, 3 pantalons,
+  // 2 casquettes ; jamais 2 casquettes × 5 t-shirts (Devine) ni 3 t-shirts × 4 pantalons (défi 1 de denombr).
+  const TSH = ["#e4572e", "#2a7de1", "#2e9a4a", "#8a5cd1"], PAN = ["#34495e", "#a0522d", "#8e9aa6"], CAS = ["#f4c430", "#e05fa8"];
+  const tenues = (box) => {
+    const st = { t: 2, p: 3, c: 0, der: null };
+    box.innerHTML = `<p class="vz-sens">Chaque t-shirt va avec chaque pantalon : les tenues forment un tableau, on multiplie.</p>
+      <div class="seg vz-act" style="justify-content:center;flex-wrap:wrap">
+        <button type="button" data-a="t+">+ 👕</button><button type="button" data-a="t-">− 👕</button><button type="button" data-a="p+">+ 👖</button><button type="button" data-a="p-">− 👖</button><button type="button" data-a="c+">+ 🧢</button><button type="button" data-a="c-">− 🧢</button></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 244" role="img" aria-label="tableau des tenues : t-shirts en colonnes, pantalons en rangées"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const MAX = { t: 4, p: 3, c: 2 }, MIN = { t: 1, p: 1, c: 0 };
+    const total = () => st.t * st.p * Math.max(1, st.c);
+    const ctl = { st, kind: "tenues", total };
+    const tenue = (x, y, w, h, ct, cp, cc) => {
+      const cx = x + w / 2, s = Math.min(w / 30, h / 44);
+      let g = "";
+      if (cc) g += `<path d="M${(cx - 8 * s).toFixed(1)},${(y + 9 * s).toFixed(1)} a${(8 * s).toFixed(1)},${(7 * s).toFixed(1)} 0 0 1 ${(16 * s).toFixed(1)},0 l${(5 * s).toFixed(1)},0 z" style="fill:${cc}"/>`;
+      const y0 = y + 11 * s;
+      g += `<polygon points="${P([[cx - 7 * s, y0], [cx + 7 * s, y0], [cx + 12 * s, y0 + 5 * s], [cx + 9 * s, y0 + 9 * s], [cx + 7 * s, y0 + 7 * s], [cx + 7 * s, y0 + 17 * s], [cx - 7 * s, y0 + 17 * s], [cx - 7 * s, y0 + 7 * s], [cx - 9 * s, y0 + 9 * s], [cx - 12 * s, y0 + 5 * s]])}" style="fill:${ct}"/>`;
+      g += `<polygon points="${P([[cx - 7 * s, y0 + 18 * s], [cx + 7 * s, y0 + 18 * s], [cx + 7 * s, y0 + 32 * s], [cx + 1.5 * s, y0 + 32 * s], [cx, y0 + 23 * s], [cx - 1.5 * s, y0 + 32 * s], [cx - 7 * s, y0 + 32 * s]])}" style="fill:${cp}"/>`;
+      return `<g class="vz-tenue">${g}</g>`;
+    };
+    const draw = () => {
+      const nb_ = Math.max(1, st.c), gap = 10, W = (300 - (nb_ - 1) * gap) / nb_, cw = Math.min(52, (W - 14) / st.t), ch = Math.min(60, 162 / st.p);
+      let g = "";
+      for (let k = 0; k < nb_; k++) {
+        const bx = 10 + k * (W + gap), x0 = bx + 14 + (W - 14 - cw * st.t) / 2, y0 = 34;
+        if (st.c) g += `<rect x="${bx.toFixed(1)}" y="4" width="${W.toFixed(1)}" height="${(y0 + ch * st.p + 6).toFixed(1)}" rx="6" style="fill:${CAS[k]};fill-opacity:.12;stroke:${CAS[k]};stroke-width:1.5"/>`;
+        for (let i = 0; i < st.t; i++) g += `<rect x="${(x0 + i * cw + cw / 2 - 7).toFixed(1)}" y="${y0 - 16}" width="14" height="9" rx="2" style="fill:${TSH[i]}"/>`;
+        for (let j = 0; j < st.p; j++) g += `<rect x="${(x0 - 13).toFixed(1)}" y="${(y0 + j * ch + ch / 2 - 6).toFixed(1)}" width="9" height="12" rx="2" style="fill:${PAN[j]}"/>`;
+        for (let i = 0; i < st.t; i++) for (let j = 0; j < st.p; j++) {
+          const nouv = (st.der === "t+" && i === st.t - 1) || (st.der === "p+" && j === st.p - 1) || (st.der === "c+" && k === st.c - 1);
+          g += `<rect x="${(x0 + i * cw + 1).toFixed(1)}" y="${(y0 + j * ch + 1).toFixed(1)}" width="${(cw - 2).toFixed(1)}" height="${(ch - 2).toFixed(1)}" rx="3" style="fill:${nouv ? "rgba(216,155,0,.22)" : "transparent"};stroke:var(--line)"/>` + tenue(x0 + i * cw, y0 + j * ch + 2, cw, ch - 4, TSH[i], PAN[j], st.c ? CAS[k] : null);
+        }
+      }
+      const yb = 34 + ch * st.p + 30;
+      g += T(160, Math.min(yb, 238), `${st.t} t-shirt${st.t > 1 ? "s" : ""} · ${st.p} pantalon${st.p > 1 ? "s" : ""}${st.c ? ` · ${st.c} casquette${st.c > 1 ? "s" : ""}` : ""} = ${total()} tenue${total() > 1 ? "s" : ""}`, "middle", 13, "f-txt vz-lab");
+      svg.innerHTML = g;
+      const n = total(), calc = st.c ? `${st.t} · ${st.p} · ${st.c}` : `${st.t} · ${st.p}`;
+      const msg = { "t+": `Un t-shirt de plus : une colonne de plus, donc <b>${st.p * Math.max(1, st.c)} tenues de plus</b> (une par pantalon${st.c ? " et par casquette" : ""}), pas 1.`,
+        "p+": `Un pantalon de plus : une rangée de plus, donc <b>${st.t * Math.max(1, st.c)} tenues de plus</b> (une par t-shirt${st.c ? " et par casquette" : ""}), pas 1.`,
+        "c+": st.c === 1 ? "Une casquette pour toutes les tenues : le nombre ne change pas encore." : `Une casquette de plus : <b>tout le tableau est recopié</b>, le nombre de tenues est multiplié.`,
+        "t-": "Un t-shirt de moins : une colonne entière disparaît.", "p-": "Un pantalon de moins : une rangée entière disparaît.", "c-": "Une casquette de moins : un tableau de moins." }[st.der] || "Ajoute un t-shirt, un pantalon, puis des casquettes.";
+      out.innerHTML = `<div>${calc} = <b class="vz-v">${n} tenue${n > 1 ? "s" : ""}</b></div><div class="small">${msg}</div>`
+        + (st.c >= 2 ? `<div class="small vz-fin">Choix successifs : on multiplie les nombres de possibilités (c'est aussi un arbre : ${st.c} branches, puis ${st.t}, puis ${st.p}).</div>` : "");
+      box.querySelectorAll(".vz-act button").forEach((b) => { const [k, sgn] = [b.dataset.a[0], b.dataset.a[1]]; b.disabled = sgn === "+" ? st[k] >= MAX[k] : st[k] <= MIN[k]; });
+    };
+    const act = (a) => { const k = a[0], d = a[1] === "+" ? 1 : -1; if (st[k] + d > MAX[k] || st[k] + d < MIN[k]) return false; st[k] += d; st.der = a; draw(); return true; };
+    box.querySelectorAll(".vz-act button").forEach((b) => (b.onclick = () => act(b.dataset.a)));
+    Object.assign(ctl, { act, set: () => {} }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { tenues });
 })();
