@@ -946,7 +946,7 @@ for(const [id,k] of [["integrale","debit"],["primitives","debit"],["volrev","rev
        let k=0;while(z.groupe()&&k++<10){const c2={};z.st.dedans.forEach((q)=>(c2[q.v]=c2[q.v]||[]).push(q.id));const v=Object.keys(c2).find((x)=>c2[x].length>=2);c2[v].slice(0,2).forEach((i)=>z.touche(i));}
        ok(vz.querySelector(".vz-v")&&vz.querySelector(".vz-v").textContent==="√360 = 6√10",g+"e "+id+" : √360 = 6√10 attendu");}}}
  P(10);SL("rac");{const vz=document.getElementById("vz");ok(vz.__visu&&vz.__visu.kind==="prison"&&!vz.querySelector(".vz-quel"),"10e rac : prison seule attendue");}
- P(9);SL("premiers");{const vz=document.getElementById("vz"),c=vz.__visu;ok(c&&c.kind==="pommier"&&!vz.querySelector(".vz-quel"),"9e premiers : pommier seul");if(c){cueil(c);ok(!vz.querySelector(".vz-prison"),"9e premiers : pas de bouton prison");}}
+ P(9);SL("premiers");{const vz=document.getElementById("vz"),c=vz.__visu;ok(c&&c.kind==="pommier"&&[...vz.querySelectorAll(".vz-quel button")].map((x)=>x.dataset.v).join()==="pommier,diviseurs","9e premiers : pommier puis rangées (lot 7)");if(c){cueil(c);ok(!vz.querySelector(".vz-prison"),"9e premiers : pas de bouton prison");}}
  P(10);SL("arith");{const vz=document.getElementById("vz"),c=vz.__visu;if(c){cueil(c);ok(!vz.querySelector(".vz-prison"),"10e arith : pas de bouton prison");}}
  }finally{state=st0;}
  box.innerHTML="";const PO2=VISU.pommier(box);cueil(PO2);ok(!box.querySelector(".vz-prison"),"#v-pommier seul : pas de bouton prison");}
@@ -1270,11 +1270,20 @@ box.innerHTML="";const L7in=VISU.inscrit(box);
  L7in.st.m=90;L7in.setAB("a",215);L7in.setAB("b",325);for(const t of [60,100,140])L7in.setM(t);L7in.setAB("a",220);ok(!!box.querySelector(".vz-fin"),"inscrit : bilan");
  const n0=L7in.st.a;L7in.setAB("a",L7in.st.m+3);ok(L7in.st.a===n0,"inscrit : A collé à M accepté");
  const st0=state;try{state=Engine.newState({system:"CH",grade:11,track:"co"});ok(JSON.stringify(VISU.lesson.angles)==='["paralleles","inscrit"]',"inscrit : leçon angles (CH)");state=Engine.newState({system:"FR",grade:7,track:"college"});ok(VISU.lesson.angles==="paralleles","inscrit : pas en France");}finally{state=st0;}}
+// L7-2. Diviseurs : n carrés dessinés, trous = r · ⌈n ÷ r⌉ − n, plein ⇔ r divise n ; tous les rectangles → premier ⇔ 2 diviseurs
+box.innerHTML="";const L7dv=VISU.diviseurs(box);
+{ok(![12,18,84,90,91].includes(L7dv.st.n),"diviseurs : départ = défi");const pr=(n)=>{for(let k=2;k*k<=n;k++)if(n%k===0)return false;return n>1;};
+ for(let n=2;n<=36;n++){L7dv.setN(n);for(let r=1;r<=n;r++){L7dv.setR(r);const sq=box.querySelectorAll("svg .vz-sq").length,tr=box.querySelectorAll("svg .vz-trou").length;
+   ok(sq===n&&tr===r*Math.ceil(n/r)-n,"diviseurs "+n+" en "+r+" : "+sq+" carrés, "+tr+" trous");ok(/✓/.test(box.querySelector(".vz-out div").textContent)===(n%r===0),"diviseurs "+n+" / "+r+" : plein");
+   if([2,13,20,24,36].includes(n)&&[1,2,r===n?r:5].includes(r))L5("diviseurs "+n+" en "+r);}
+  const t=box.querySelector(".vz-tout");ok(t&&(/premier/.test(t.textContent)===pr(n)),"diviseurs "+n+" : premier "+pr(n));
+  if(!pr(n))ok(t.textContent.includes(L7dv.divs(n).join(", ")),"diviseurs "+n+" : liste");}
+ ok(!!box.querySelector(".vz-fin"),"diviseurs : bilan");}
 // lot 7 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; choix en tête ; et par lien #v-…
-const L7LEC=[[11,"angles","paralleles,inscrit"],/* ensco (perco.js, absent de cette page) : visu_fr.html */];
+const L7LEC=[[11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],/* ensco (perco.js, absent de cette page) : visu_fr.html */];
 {const st0=state;try{for(const [g,id,att] of L7LEC){state=Engine.newState({system:"CH",grade:g,track:g>=15?"mp":"college"});SL(id);const vz=document.getElementById("vz"),bs=[...vz.querySelectorAll(".vz-quel button")],ks=bs.length?bs.map((b)=>b.dataset.v):[vz.__visu&&vz.__visu.kind];
   ok(ks.join()===att,"lot 7 "+g+" "+id+" : "+ks.join()+" ≠ "+att);const last=att.split(",").pop();if(bs.length)bs[bs.length-1].click();ok(vz.__visu&&vz.__visu.kind===last,"lot 7 "+id+" : "+last+" absente");dans360("lot 7 "+id);}}finally{state=st0;}
- for(const k of ["inscrit"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
+ for(const k of ["inscrit","diviseurs"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");

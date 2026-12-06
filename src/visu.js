@@ -69,9 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles",
     },
-    COURT: { inscrit: "Angle inscrit", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -94,6 +94,9 @@ Object.defineProperty(VISU.lesson, "distrib", { enumerable: true, configurable: 
 // la cueillette, « 🔒 Les pommes entrent en prison » ouvre la prison avec le nombre cueilli (√360 = 6√10). Ailleurs (9e premiers,
 // 10e rac) : une seule visualisation, pas de bouton (le bouton n'existe que si la prison est proposée à côté du pommier).
 Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
+// 06.12 soir (lot 7) : décomposition en facteurs premiers (premiers : 9e CO, 4e France) : le pommier, puis les carrés rangés en
+// rectangles (un nombre premier : une seule rangée). Pas sur multdiv : sa leçon range déjà 12 et 18 jetons (le geste est le défi).
+VISU.lesson.premiers = ["pommier", "diviseurs"];
 // 05.12 (demandes de l'enseignant, n° 21 et 22) : PGDC et PPMC en diagramme de Venn (arith : pommier puis deux cercles) ;
 // addition et soustraction des relatifs en tir à la corde (reladd 9e–10e ; rel, dont les défis sont aussi des additions)
 VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Euclide (n° 31)
@@ -5980,4 +5983,43 @@ VISU._h = (() => {
     Object.assign(ctl, { setM, setAB }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { inscrit });
+
+  // ---------- L7-2. Diviseurs : ranger n carrés en rectangles (premiers : 9e CO, 4e France ; après le pommier) ----------
+  // n de 2 à 36 (départ 20), nombre de rangées r : rangées pleines → r et n ÷ r sont des diviseurs ; sinon il manque des carrés
+  // (en pointillés). Un nombre premier : une seule rangée. Jamais 84, 90 ni 91 (défis, Devine), ni 12 ou 18 (défis de multdiv).
+  const diviseurs = (box) => {
+    const st = { n: 20, r: 3, trouv: {}, fini: new Set() };
+    box.innerHTML = `<p class="vz-sens">Un diviseur de n, c'est un nombre de rangées qui tombe juste quand on range n carrés en rectangle.</p>
+      ${range("vz-n", "Nombre de carrés n", 2, 36, 1, st.n)}${range("vz-r", "Nombre de rangées", 1, 36, 1, st.r)}
+      <svg class="fig vz-fig" viewBox="0 0 320 170" role="img" aria-label="carrés rangés en rangées"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rn = box.querySelector(".vz-n input"), rr = box.querySelector(".vz-r input");
+    const divs = (n) => { const d = []; for (let k = 1; k <= n; k++) if (n % k === 0) d.push(k); return d; };
+    const paires = (n) => divs(n).filter((d) => d * d <= n).map((d) => [d, n / d]);
+    const ctl = { st, kind: "diviseurs", divs, paires };
+    const draw = () => {
+      const { n, r } = st, c = Math.ceil(n / r), plein = n % r === 0, sz = Math.min(24, 300 / c, 160 / r), x0 = (320 - c * sz) / 2, y0 = (170 - r * sz) / 2, fx = FX();
+      let g = "";
+      for (let k = 0; k < r * c; k++) { const i = Math.floor(k / c), j = k % c, x = x0 + j * sz + 1, y = y0 + i * sz + 1;
+        g += k < n ? `<rect class="vz-sq" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(sz - 2).toFixed(1)}" height="${(sz - 2).toFixed(1)}" rx="2" style="fill:${plein ? VERT : BLEU};fill-opacity:.55"/>`
+          : `<rect class="vz-trou" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(sz - 2).toFixed(1)}" height="${(sz - 2).toFixed(1)}" rx="2" style="fill:none;stroke:${ROUGE};stroke-width:1.5;stroke-dasharray:3 2"/>`; }
+      svg.innerHTML = g;
+      if (plein) { const t = st.trouv[n] || (st.trouv[n] = new Set()); t.add(Math.min(r, n / r)); }
+      const P = paires(n), T = st.trouv[n] || new Set(), tout = P.every(([a]) => T.has(a)), prem = P.length === 1;
+      if (tout) st.fini.add(prem ? "p" : "c");
+      const liste = P.filter(([a]) => T.has(a)).map(([a, b]) => `<b>${a} ${fx} ${b}</b>`).join(", ");
+      const fin = st.fini.has("p") && st.fini.has("c");
+      out.innerHTML = (plein ? `<div>${r} ${r > 1 ? "rangées" : "rangée"} de ${n / r} : <b class="vz-v">${n} = ${r} ${fx} ${n / r}</b> ✓</div>`
+          : `<div>${r} rangées : la dernière n'est pas pleine, il manque <b class="vz-v">${r * c - n}</b> ${r * c - n > 1 ? "carrés" : "carré"} ; ${r} ne divise pas ${n}.</div>`)
+        + `<div class="small">Rectangles trouvés pour ${n} : ${liste || "aucun pour l'instant"}${tout ? ` <b class="vz-tout">✓ Tous trouvés. ${prem ? `${n} est premier : une seule rangée possible.` : `${n} a ${divs(n).length} diviseurs : ${divs(n).join(", ")}.`}</b>` : ""}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Un nombre premier n'a que deux diviseurs, 1 et lui-même : on ne peut le ranger qu'en une seule rangée.</b> Les autres se rangent en plusieurs rectangles ; chaque rectangle donne deux diviseurs.</div>`
+          : `<div class="small muted">Trouve tous les rectangles d'un nombre, puis cherche un nombre qui ne se range qu'en une rangée.</div>`);
+      if (+rn.value !== n) rn.value = n; rr.max = n; if (+rr.value !== r) rr.value = r;
+    };
+    const setN = (v) => { st.n = cl(Math.round(+v), 2, 36); st.r = cl(st.r, 1, st.n); draw(); };
+    const setR = (v) => { st.r = cl(Math.round(+v), 1, st.n); draw(); };
+    rn.addEventListener("input", () => setN(rn.value)); rr.addEventListener("input", () => setR(rr.value));
+    Object.assign(ctl, { setN, setR }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { diviseurs });
 })();

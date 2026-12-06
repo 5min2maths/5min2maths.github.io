@@ -30,7 +30,8 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"],
    /* lot 4 : nouvelles visualisations aussi servies en France */ [9,"eq2","produit"],[9,"eq2fact","produit"],[8,"cercthales","equerre"],[8,"pythrec","charniere"],[12,"denombr","tenues"],[10,"ineq","miroir"],
    /* lot 5 */ [11,"ineq2","signe"],[11,"tauxvar","fantome"],[10,"racinv","hyperbole"],[10,"probaxiomes","reunion"],[7,"quadri","diagonales"],
-   /* lot 6 */ [7,"statfreq","camembert"],[7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
+   /* lot 6 */ [7,"statfreq","camembert"],[7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"],
+   /* lot 7 (angles en 5e : leçon sans « Devine », accesseur vérifié dans visu.html) */ [8,"premiers","pommier,diviseurs"],]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
  state=Engine.newState({system:"FR",grade:6,track:"college"});SL("proptab");frDom(document.querySelector(".lesson-card"));ok(/€/.test(document.getElementById("vz").textContent),"FR proptab : prix en euros attendus");
@@ -38,7 +39,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],
    [11,"eq2","produit"],[11,"cercthales","equerre"],[11,"pythrec","charniere"],[11,"denombr","tenues"],[12,"ineq","miroir"],[12,"transf","decale"],[12,"trigexact","exactes"],[12,"droitesrem","gravite"],
    /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"],[12,"racinv","hyperbole"],[14,"probaxiomes","reunion"],[9,"quadri","diagonales"],
-   /* lot 7 */ [11,"angles","paralleles,inscrit"],
+   /* lot 7 */ [11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],
    /* lot 6 */ [14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"],[13,"ineqgraph","signe"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  /* lot 5 : produit écrit « × » en France, « · » en Suisse, dans le texte même de la visualisation (FX), avant toute localisation */
