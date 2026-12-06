@@ -86,6 +86,7 @@ try {
   ok(horsCO(stF, "prop", { q: "Au taux 1 EUR = 0,95 CHF, combien ?" }), "horsCO : change non écarté en FR");
   ok(!horsCO({ profile: { system: "CH", grade: 9, track: "college" } }, "prop", { q: "1 EUR = 0,95 CHF" }), "horsCO : profil CH touché");
   /* 07.12 nuit (testeurs France, 3e ronde) : facteur −x entre parenthèses (tabsignes), « la moitié » (proba6), corrigé écrit (motifs ; tabform5 : tests/trous.html), vitesses vraisemblables (autodnb), usages scolaires suisses */
+  ok(frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x") === "Parallèles si n · u = 0 ; aire a × b ; 3 × x", "produit scalaire n · u en France : " + frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x"));
   ok(frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski.") === "Une classe part en sortie scolaire. En classe de neige, ils sont en classe de neige.", "camp de ski / course d'école : " + frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski."));
   { const F = (g) => { const st = { profile: { system: "FR", grade: g, track: g >= 10 ? "lycee" : "college", minutes: 5 } }; return (id, d, s) => { try { return Engine.make(st, id, d, s); } catch (e) { if (s === 1) ok(false, "FR-" + g + " " + id + " : " + e.message); return { q: "", sol: "", spec: {} }; } }; };
     const f10 = F(10), f6 = F(6), f7 = F(7), f9 = F(9); let n = 0;
