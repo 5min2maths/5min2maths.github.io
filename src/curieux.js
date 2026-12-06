@@ -2388,6 +2388,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Supplément payé sur toute la durée (abonnement avec téléphone − abonnement sans)", value: (r - 10) * m },
         reveal: "Sur " + m + " mois : " + M(r + " \\cdot " + m + " = " + N(tot)) + " contre " + M("10 \\cdot " + m + " = " + 10 * m) + ". Différence : " + M(N(tot) + " - " + 10 * m + " = " + N((r - 10) * m)) + ", " + ((r - 10) * m > p ? "plus que le prix du téléphone acheté seul (" + P(p) + ") !" : "à comparer au prix du téléphone acheté seul (" + P(p) + ").") + " Rien n'est gratuit : on paie simplement en plusieurs fois." };
     } });
+  // ===================== 06.12 soir (session principale, lot 22) =====================
+  add({ key: "dominos", fam: "enigme", uses: [], outil: "le dénombrement sans répétition des paires : on compte les dominos dont le plus petit nombre vaut 0, puis 1, puis 2…",
+    make() {
+      const n = pk([4, 6, 9, 12]), v = ((n + 1) * (n + 2)) / 2;
+      return { titre: "Le jeu de dominos", q: "Chaque domino porte deux nombres de points, de 0 à " + n + " (les doubles comme " + n + "-" + n + " existent). Un jeu complet contient chaque domino une seule fois : 2-5 et 5-2, c'est le même domino.",
+        bet: { q: "Combien de dominos contient le jeu complet ?", choices: ["Moins de " + (n + 1) * 2, "Entre " + (n + 1) * 2 + " et " + (n + 1) * (n + 1), "Exactement " + (n + 1) * (n + 1)], good: 1 },
+        calc: { label: "Nombre de dominos", value: v },
+        reveal: "Dominos dont le plus petit nombre vaut 0 : " + (n + 1) + " ; qui commencent à 1 : " + n + " ; à 2 : " + (n - 1) + " ; … ; et enfin le double " + n + "-" + n + ". Total : " + M("1 + 2 + \\dots + " + (n + 1) + " = " + v) + ". Le jeu classique (0 à 6) en compte 28." };
+    } });
+  add({ key: "sprint", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : distance ÷ durée donne des m/s ; on multiplie par 3,6 pour passer en km/h.",
+    make() {
+      const [t, lab] = pk([[9.58, "le record du monde"], [10.5, "un très bon sprinteur"], [13, "un élève rapide"], [15, "un élève qui court tranquillement"]]), v = Math.round((100 / t) * 3.6 * 10) / 10;
+      return { titre: "Le 100 mètres", q: "Sur 100 m, " + lab + " correspond à un temps de " + M(N(t) + "\\ \\text{s}") + ". Sur une route en ville, la vitesse est souvent limitée à " + M("30\\ \\text{km/h}") + ".",
+        bet: { q: "Ce coureur serait-il en excès de vitesse dans une zone 30 ?", choices: ["Oui", "Non"], good: v > 30 ? 0 : 1 },
+        calc: { label: "Vitesse moyenne (en km/h, au dixième)", value: v, round: 0.1 },
+        reveal: M("100 \\div " + N(t) + " \\approx " + N(100 / t, 2)) + " m/s, et " + M(N(100 / t, 2) + " \\cdot 3{,}6 \\approx " + N(v)) + " km/h. " + (v > 30 ? "Plus que 30 km/h en moyenne : et en pointe, le recordman dépasse même 44 km/h !" : "Moins de 30 km/h : pas d'amende pour cette fois.") };
+    } });
+  add({ key: "partsgateau", fam: "quotidien", uses: ["angles"], outil: "les angles : un tour complet fait 360° ; pour n parts égales, chaque part fait 360° ÷ n.",
+    make() {
+      const n = pk([7, 9, 11, 12]), v = Math.round((360 / n) * 10) / 10;
+      return { titre: "Couper le gâteau d'anniversaire", q: "Vous êtes " + n + " autour d'un gâteau rond et tout le monde veut une part égale. Tu coupes depuis le centre.",
+        bet: { q: "Quel angle doit faire chaque part au centre ?", choices: ["Un angle droit", "Moins de 60°", "Plus de 90°"], good: 1 },
+        calc: { label: "Angle de chaque part (en degrés, au dixième)", value: v, round: 0.1 },
+        reveal: M("360 \\div " + n + (Number.isInteger(360 / n) ? " = " : " \\approx ") + N(v)) + "°. " + (Number.isInteger(360 / n) ? "" : "Pas facile à couper à l'œil ! ") + "Astuce : avec " + (n === 12 ? "12, on coupe comme le cadran d'une horloge (une part par heure)." : "un nombre de parts qui divise 360 (6, 8, 10, 12…), le partage est plus simple.") };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
