@@ -2286,6 +2286,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée (en minutes)", value: v },
         reveal: "Après k étapes, " + M(p + "^k") + " nouvelles personnes l'apprennent. Il faut " + M(p + "^{" + k + "} = " + N(p ** k)) + " (alors que " + M(p + "^{" + (k - 1) + "} = " + N(p ** (k - 1))) + " ne suffit pas) : " + k + " étapes, soit " + M(k + " \\cdot " + m + " = " + v) + " minutes. La croissance exponentielle est foudroyante." };
     } });
+  // ===================== 06.12 soir (session principale, lot 18) =====================
+  add({ key: "puzzle", fam: "enigme", uses: [], outil: "le dénombrement sur un rectangle : pièces du bord = 2 × (largeur + hauteur) − 4, car les 4 coins seraient comptés deux fois.",
+    make() {
+      const [a, b] = pk([[20, 15], [25, 20], [40, 25], [50, 40]]), v = 2 * (a + b) - 4;
+      return { titre: "Le bord du puzzle", q: "Un puzzle de " + T(a * b) + " pièces forme un rectangle de " + a + " pièces de large et " + b + " pièces de haut. On commence toujours par le bord…",
+        bet: { q: "Combien de pièces forment le bord ?", choices: ["Environ la moitié des pièces", "Moins d'une pièce sur quatre", "Exactement " + 2 * (a + b)], good: 1 },
+        calc: { label: "Nombre de pièces du bord", value: v },
+        reveal: "Deux côtés de " + a + " et deux côtés de " + b + " : " + M("2 \\cdot (" + a + " + " + b + ") = " + 2 * (a + b)) + ", mais les 4 coins ont été comptés deux fois : " + M(2 * (a + b) + " - 4 = " + v) + ". C'est seulement " + pc(Math.round((1000 * v) / (a * b)) / 10) + " du puzzle : le plus dur reste à faire !" };
+    } });
+  add({ key: "cartable", fam: "quotidien", uses: ["pct"], outil: "les pourcentages : part = masse du cartable ÷ masse de l'élève × 100.",
+    make() {
+      const m = pk([40, 45, 50, 55]), c = pk([6, 7, 8, 9]), v = Math.round((1000 * c) / m) / 10;
+      return { titre: "Le cartable trop lourd", q: "Les médecins recommandent qu'un cartable ne dépasse pas environ " + pc(10) + " de la masse de l'élève. Tu pèses " + M(m + "\\ \\text{kg}") + " et ton cartable, ce matin, " + M(c + "\\ \\text{kg}") + ".",
+        bet: { q: "Ton cartable respecte-t-il la recommandation ?", choices: ["Oui", "Non, il est trop lourd", "Impossible à dire sans calculatrice"], good: v <= 10 ? 0 : 1 },
+        calc: { label: "Part de ta masse (en %, au dixième)", value: v, round: 0.1 },
+        reveal: M("\\frac{" + c + "}{" + m + "} \\approx " + N(c / m, 3)) + ", soit " + pc(v) + ". La limite serait " + M(N(m / 10) + "\\ \\text{kg}") + (v > 10 ? " : il faudrait retirer " + M(N(c - m / 10) + "\\ \\text{kg}") + " (les livres qui restent à la maison ?)." : " : c'est bon !") };
+    } });
+  add({ key: "hanoi", fam: "enigme", uses: ["puiss"], outil: "les puissances de 2 : déplacer n disques demande 2ⁿ − 1 coups (on double le travail et on ajoute un coup à chaque disque).",
+    make() {
+      const n = pk([5, 6, 7, 8, 10]), v = 2 ** n - 1;
+      return { titre: "La tour de Hanoï", q: "Une tour de " + n + " disques de tailles différentes doit passer d'un piquet à un autre, en utilisant un troisième piquet. On déplace un seul disque à la fois, et jamais un grand disque sur un plus petit.",
+        bet: { q: "Combien de coups faut-il au minimum ?", choices: ["Moins de 50", "Entre 50 et 200", "Plus de 200"], good: v < 50 ? 0 : v <= 200 ? 1 : 2 },
+        calc: { label: "Nombre minimal de coups", value: v },
+        reveal: "Pour déplacer n disques : on déplace les n − 1 du dessus, puis le grand, puis à nouveau les n − 1. Les nombres de coups : 1, 3, 7, 15, 31… soit " + M("2^{" + n + "} - 1 = " + N(v)) + ". La légende parle de 64 disques : à un coup par seconde, il faudrait des centaines de milliards d'années !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
