@@ -250,7 +250,7 @@
   } catch (e) { f11.push("EXC " + e.message); }
   if (f11.length) errs.push("ÉCHEC 1re française : " + [...new Set(f11)].slice(0, 12).join(" ; "));
   /* 05.12 nuit (suite, /contenu, Tle française « prête pour le test », morceau fr12 de fr_act.js, programme 2019) : chaque notion du
-     catalogue de Tle a ses niveaux propres (q.fr = [12]), au moins 4 formes et 3 techniques par niveau, rien des maths expertes ;
+     catalogue de Tle a ses niveaux propres (q.fr = [12]), au moins 3 formes propres par niveau (06.12), rien des maths expertes ;
      binom retirée (FR_HIDE[12], formes reprises dans binomiale) ; limites de polynôme (ou de quotient défini) en un point fini
      jamais servies en Tle (HORS_FR à borne haute) mais toujours servies en Suisse ; Jour J complet ; formes de Tle jamais servies ailleurs. */
   const f12 = [];
@@ -266,7 +266,7 @@
             if (!(q.fr && q.fr.includes(12))) f12.push(id + "@" + d + " forme hors du morceau fr12 " + q.ctx);
             if (H12.test(String(q.q) + " " + String(q.sol || ""))) f12.push(id + "@" + d + " hors programme de Tle " + q.ctx);
             if (id === "limites" && (q.ctx === "polynome" || q.ctx === "rationnelle-directe")) f12.push("limite en un point fini (= la valeur) servie en Tle"); }
-          if (fm.size < 4 || tk.size < 3) f12.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (fm.size < 3) f12.push(id + "@" + d + " : " + fm.size + " formes"); } } /* 06.12 (enseignant) : formes propres au niveau, pas d'emprunt : au moins 3 formes, chacune rattachée à une technique */
       const cat = Engine.catalog(st12.profile).filter((c) => c.current), ids = cat.map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR12.includes(id)) f12.push(id + " : notion de Tle hors du morceau fr12");
       for (const id of (FR_HIDE[12] || [])) if (ids.includes(id)) f12.push(id + " : notion retirée de la Tle (FR_HIDE) encore au catalogue");
