@@ -19,6 +19,14 @@ const S = (q, inp) => checkAnswer(q.spec, inp).status;
   ok(q.spec.pctOk && S(q, "86 %") === "correct" && S(q, "43/50") === "correct", "proba : 86 % refusé");
   ok(typeof keysFor !== "function" || keysFor(q.spec).includes('data-k="%"'), "proba : pas de touche %");
   const r = fin("prop", V("Quel est le prix de 3 kg ?", 0.86), 12); ok(!r.spec.pctOk, "prop : % accepté hors probabilités"); }
+/* 0 ter. 06.12 (parcours /contenu, décision de l'enseignant) : une unité tapée après le nombre est ignorée (réponses numériques) */
+{ const C = (v, inp) => checkAnswer({ kind: "value", value: v }, inp).status;
+  [[8, "8 km"], [8, "8km"], [46.88, "46,88 CHF"], [6.25, "6,25 min"], [78.5, "78,5 cm"], [12, "12 m²"], [12, "12 m2"], [3.5, "3,5 L"], [45, "45°"], [90, "90 km/h"], [1200, "1'200 Fr."], [7, "7 jours"], [2.4, "2,4 kg"], [30, "30 €"]]
+    .forEach(([v, s]) => ok(C(v, s) === "correct", "unité : « " + s + " » refusé"));
+  ok(C(8, "9 km") === "wrong", "unité : mauvaise valeur acceptée");
+  ok(C(8, "8 km 5") !== "correct", "unité : unité au milieu acceptée");
+  ok(stripUnit("5 x") === "5 x" && stripUnit("km") === "km", "unité : lettre seule ou sans nombre retirée");
+  const q = fin("proba", V("Quelle est la probabilité de tirer une boule rouge ?", 0.86), 12); ok(S(q, "86 %") === "correct", "unité : % des probabilités cassé"); }
 /* 0 bis. 02.12 (lnexp-1 : « pas de touche e ») : réponse en expression avec e ou ln → touches eˣ et ln au clavier, et « 6e^(2x) » accepté */
 { const q = Engine.finalize(st(15), "lnexp", { q: "Dérive \\(f(x) = 3e^{2x}\\).", sol: "", spec: { kind: "expr", expr: "6*exp(2*x)" } });
   ok(q.spec.lnKeys, "lnexp expr : pas de lnKeys");

@@ -1255,3 +1255,8 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .at-full summary::after { content: " ⓘ"; color: var(--muted, #888); font-size: 0.85em; }
 .at-full[open] summary::after { content: ""; }
 .at-full > span { display: block; margin-top: 4px; }
+
+/* 06.12 : drapeaux dessinés (FLAG, app.js) au choix du système et dans l'en-tête de l'accueil */
+.flag { height: 0.95em; width: auto; vertical-align: -0.12em; margin-right: 0.35em; border-radius: 2px; }
+.home-flag { display: inline-flex; align-items: center; }
+.home-flag .flag { height: 16px; margin: 0; }

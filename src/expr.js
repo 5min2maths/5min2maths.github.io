@@ -432,6 +432,11 @@ function diagnose(q, input) {
 
 // Saisie d'un ensemble de solutions (16.11) : « x = 3 ou x = -2 », « x1 = 3 ; x2 = -2 », « S = {3 ; -2} » sont lus comme « 3 ; -2 ».
 /* 25.11 : Ø, ø, ⌀ (sosies de ∅) et { } acceptés pour « aucune ». */
+/* 06.12 (parcours /contenu : « 8 km », « 46,88 CHF », « 78,5 cm » refusés ; décision de l'enseignant « ok pour les unités, fais-le
+   dès que possible ») : une unité courante tapée après un nombre est ignorée pour les réponses numériques (kind "value").
+   Une seule unité, en fin de réponse, après un chiffre, π, √ ou une parenthèse ; « % » garde son traitement (pctOk). */
+const UNIT_RE = /^(.*[\dπ)²³])\s*(km\/h|m\/s|km\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)\.?\s*$/;
+function stripUnit(s) { const m = String(s).trim().match(UNIT_RE); return m && /\d/.test(m[1]) ? m[1].trim() : String(s); }
 const NONE_RE = /aucun|∅|Ø|ø|⌀|vide|pas de solution|impossible|\{\s*\}/i, ALL_RE = /\btou[st]e?s?\b|ℝ|\bR\b|infinit/;
 const setInput = (input) => String(input).replace(/\bou\b/gi, ";").replace(/\b[a-zA-Z]\w*\s*=(?!=)/g, " ").replace(/[{}]/g, " ").replace(/^\s*;|;\s*$/g, "").trim();
 /* 25.11 : forme « résultat final » (spec.final). Renvoie null si la réponse est un résultat, sinon le message à afficher
@@ -551,6 +556,7 @@ const AnsShow = (() => {
 })();
 
 function checkAnswer(spec, input) {
+  if (spec.kind === "value" && !(spec.pctOk && /%\s*$/.test(String(input)))) input = stripUnit(input);
   if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
   if (spec.kind === "ineq") {
     const m = String(input).replace(/≤/g, "<=").replace(/≥/g, ">=").match(/^\s*x\s*(<=|>=|<|>)\s*(.+)$/i);
