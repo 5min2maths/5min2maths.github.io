@@ -3028,6 +3028,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de rouleaux à acheter", value: v },
         reveal: "Tour de la pièce : " + M("2 \\cdot (" + L + " + " + l + ") = " + P) + " m, soit " + M(P + " \\div 0{,}53 \\approx " + N(P / 0.53, 1)) + ", donc " + b + " bandes. Un rouleau donne " + M("10 \\div " + N(h) + " \\approx " + N(10 / h, 1)) + ", donc " + pr + " bandes entières (la chute ne sert à rien). Rouleaux : " + M(b + " \\div " + pr + " \\approx " + N(b / pr, 1)) + ", donc " + v + ". Par les surfaces (un rouleau couvre " + M("10 \\cdot 0{,}53 = 5{,}3\\ \\text{m}^2") + "), on trouverait seulement " + M(N(P * h) + " \\div " + N(5.3) + " \\approx " + N(P * h / 5.3, 1)) + " : les chutes coûtent cher !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 53) =====================
+  add({ key: "stationspatiale", fam: "fermi", uses: ["disque"], outil: "le périmètre du cercle : 2πr ; vitesse = distance ÷ durée, avec la durée en heures.",
+    make() {
+      const h = pk([400, 410, 420]), P = pk([92, 93]), r = 6371 + h, L = 2 * Math.PI * r, v = Math.round(L / (P / 60) / 100) * 100;
+      return { titre: "Le tour du monde en " + P + " minutes", q: "La Station spatiale internationale tourne autour de la Terre à environ " + M(h + "\\ \\text{km}") + " d'altitude. Elle fait un tour complet en " + P + " minutes. Le rayon de la Terre vaut environ " + M("6\\text{'}371\\ \\text{km}") + ".",
+        bet: { q: "À quelle vitesse va-t-elle ?", choices: ["Comme un avion (environ 900 km/h)", "Comme une balle de fusil (environ 3'000 km/h)", "Bien plus vite que ça"], good: 2 },
+        calc: { label: "Vitesse (en km/h, arrondie à la centaine)", value: v, range: [v - 200, v + 200] },
+        reveal: "Rayon de l'orbite : " + M("6\\text{'}371 + " + h + " = " + N(r)) + " km. Un tour : " + M("2\\pi \\cdot " + N(r) + " \\approx " + N(Math.round(L))) + " km, en " + M("\\frac{" + P + "}{60}") + " h. Vitesse : environ " + T(v) + " km/h ! Les astronautes voient environ 16 levers de soleil par jour." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
