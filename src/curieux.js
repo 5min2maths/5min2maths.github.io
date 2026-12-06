@@ -3118,6 +3118,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Volume estimé (en m³, arrondi à l'unité)", value: v, range: [v - 5, v + 5] },
         reveal: "Rayon : " + M("7{,}7 \\div 2 = 3{,}85") + " m. " + (forme === "cone" ? "Cône : " + M("\\frac{\\pi \\cdot 3{,}85^2 \\cdot 84}{3} \\approx " + N(vc)) : "Cylindre : " + M("\\pi \\cdot 3{,}85^2 \\cdot 84 \\approx " + N(vy))) + " m³. Les botanistes mesurent environ 1'490 m³ : le vrai tronc est entre le cône et le cylindre. C'est l'arbre le plus volumineux connu." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 63) =====================
+  add({ key: "airaltitude", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : si une quantité est divisée par 2 tous les 5'500 m, à l'altitude h elle est multipliée par (1/2) puissance (h ÷ 5'500).",
+    make() {
+      const [h, lab] = pk([[8849, "au sommet de l'Everest (8'849 m)"], [11000, "à l'altitude d'un avion de ligne (11'000 m)"], [4808, "au sommet du mont Blanc (4'808 m)"]]), f = 0.5 ** (h / 5500), v = Math.round(f * 100);
+      return { titre: "L'air se raréfie", q: "Plus on monte, moins il y a d'air : la pression de l'air (et la quantité d'oxygène qu'on respire à chaque inspiration) est divisée par 2 environ tous les " + M("5\\text{'}500\\ \\text{m}") + ". On compare avec le bord de la mer, " + lab + ".",
+        bet: { q: "Que reste-t-il de l'air du bord de mer ?", choices: ["Presque tout (plus de 80 %)", "Entre un quart et deux tiers", "Presque rien (moins de 5 %)"], good: 1 },
+        calc: { label: "Part de l'air du bord de mer (en %, arrondie à l'unité)", value: v, range: [v - 1, v + 1] },
+        reveal: M(N(h) + " \\div 5\\text{'}500 \\approx " + N(h / 5500, 2)) + " fois la moitié : " + M("\\left(\\frac{1}{2}\\right)^{" + N(h / 5500, 2) + "} \\approx " + N(f, 2)) + ", soit environ " + pc(v) + ". " + (h > 8000 ? "C'est pourquoi les alpinistes de l'Everest emportent souvent de l'oxygène, et pourquoi la cabine d'un avion est pressurisée." : "C'est pourquoi on s'essouffle vite en haute montagne.") };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
