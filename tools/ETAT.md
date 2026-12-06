@@ -7,6 +7,10 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+
+## Session principale 06.12 après-midi — poids
+- Fusion /contenu « rappels par technique » : premier chargement +4 à +10 Ko gzip (11e 1444, 4e 1863, Tle FR 2034) ; plafonds = mesures (signalé). **/entretien poids** : vrai budget par classe AVANT le 20.12 (RAPPEL_X pourrait passer en chargement différé à l'ouverture d'une question).
+- Histoires 115, Trésors cachés 119 (session principale) ; /contenu : lot d'histoires suivant (histoire.js seul).
 ## /app 06.12 soir — visualisations, lot 6 (branche agent/app, À FUSIONNER le 07.12 ; rapport `archive/app_visu_06-12_lot6.md`)
 - Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-lagrange (derivth 3e Collège), #v-pythcercle (cercle,
   cart : 2e Collège, 2nde et 1re FR), #v-champ (eqdiff : 4e Collège, Tle FR), #v-pizza (polyreg 10e), #v-deroule (airelat 10e),
