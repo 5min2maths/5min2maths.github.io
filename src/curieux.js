@@ -3154,6 +3154,24 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien d'étapes faut-il pour arriver au nombre qui ne bouge plus ?", value: n },
         reveal: steps.join(" ; ") + ". On arrive à 6174 en " + n + " étape" + (n > 1 ? "s" : "") + " : 7641 − 1467 = 6174, il ne bouge plus. C'est vrai pour tous les nombres à 4 chiffres qui ne sont pas faits d'un seul chiffre répété : au plus 7 étapes (constante de Kaprekar)." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 66) =====================
+  add({ key: "syracuse", fam: "enigme", uses: [], outil: "le calcul et la régularité : nombre pair → on le divise par 2 ; impair → on le multiplie par 3 et on ajoute 1.",
+    make() {
+      const s = pk([6, 7, 9, 11, 12, 15, 27]); let x = s, n = 0, mx = s; const L = [s];
+      while (x !== 1) { x = x % 2 ? 3 * x + 1 : x / 2; n++; mx = Math.max(mx, x); if (L.length < 12) L.push(x); }
+      return { titre: "La suite de Syracuse", q: "Choisis le nombre " + s + ". S'il est pair, divise-le par 2 ; s'il est impair, multiplie-le par 3 et ajoute 1. Recommence avec le résultat, jusqu'à tomber sur 1.",
+        bet: { q: "Combien d'étapes faut-il pour arriver à 1 ?", choices: ["Moins de 10", "Entre 10 et 30", "Plus de 30"], good: n < 10 ? 0 : n <= 30 ? 1 : 2 },
+        calc: { label: "Nombre d'étapes jusqu'à 1", value: n },
+        reveal: L.join(" → ") + (n + 1 > L.length ? " → … → 1" : "") + " : " + n + " étapes, en montant jusqu'à " + T(mx) + (s === 27 ? " (oui, en partant de 27 !)" : "") + ". Tous les nombres essayés, jusqu'à des milliards de milliards, finissent par tomber sur 1. Mais personne n'a jamais su le démontrer : c'est un problème ouvert." };
+    } });
+  add({ key: "nombreparfait", fam: "enigme", uses: ["multdiv"], outil: "les diviseurs : on liste tous les diviseurs d'un nombre (sauf lui-même) et on les additionne.",
+    make() {
+      const n = pk([28, 12, 20, 496, 18, 24]), D = []; for (let d = 1; d < n; d++) if (n % d === 0) D.push(d); const v = D.reduce((a, b) => a + b, 0);
+      return { titre: "Les nombres parfaits", q: "Les Grecs appelaient « parfait » un nombre égal à la somme de ses diviseurs autres que lui-même. Par exemple, les diviseurs de 6 autres que 6 sont 1, 2 et 3, et " + M("1 + 2 + 3 = 6") + ". On regarde le nombre " + N(n).replace("{,}", ",") + ".",
+        bet: { q: "Ce nombre est-il parfait ?", choices: ["Oui", "Non, la somme est plus petite", "Non, la somme est plus grande"], good: v === n ? 0 : v < n ? 1 : 2 },
+        calc: { label: "Somme de ses diviseurs autres que lui-même", value: v },
+        reveal: "Diviseurs : " + D.join(", ") + ". Somme : " + T(v) + (v === n ? " : il est parfait !" : v < n ? ", plus petite que " + n + " (on dit « déficient »)." : ", plus grande que " + n + " (on dit « abondant »).") + " On ne connaît qu'une cinquantaine de nombres parfaits : 6, 28, 496, 8'128… et on ne sait toujours pas s'il en existe un impair." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
