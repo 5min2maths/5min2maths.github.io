@@ -3037,6 +3037,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Vitesse (en km/h, arrondie à la centaine)", value: v, range: [v - 200, v + 200] },
         reveal: "Rayon de l'orbite : " + M("6\\text{'}371 + " + h + " = " + N(r)) + " km. Un tour : " + M("2\\pi \\cdot " + N(r) + " \\approx " + N(Math.round(L))) + " km, en " + M("\\frac{" + P + "}{60}") + " h. Vitesse : environ " + T(v) + " km/h ! Les astronautes voient environ 16 levers de soleil par jour." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 54) =====================
+  add({ key: "poussiereespace", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : pour comparer deux masses, on divise les mantisses et on soustrait les exposants.",
+    make() {
+      const t = pk([40, 50, 100]), ans = t * 365, y = pk([1e6, 1e9]), tot = ans * y, ratio = tot / 6e21, e = Math.floor(Math.log10(ratio));
+      return { titre: "La Terre grossit", q: "Chaque jour, la Terre reçoit environ " + M(t + "\\ \\text{tonnes}") + " de poussières venues de l'espace (débris de comètes et d'astéroïdes, minuscules pour la plupart). La masse de la Terre vaut environ " + M("6 \\cdot 10^{21}\\ \\text{tonnes}") + ". On imagine que cela dure " + (y === 1e6 ? "un million" : "un milliard") + " d'années.",
+        bet: { q: "La Terre aurait-elle grossi de façon visible ?", choices: ["Oui, de plusieurs pour cent", "Non, c'est une part infime de sa masse", "Elle aurait doublé"], good: 1 },
+        calc: { label: "Part de la masse de la Terre : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: "Par an : " + M(t + " \\cdot 365 = " + N(ans)) + " tonnes. En " + (y === 1e6 ? M("10^{6}") : M("10^{9}")) + " ans : environ " + M(N(tot / 10 ** Math.floor(Math.log10(tot)), 2) + " \\cdot 10^{" + Math.floor(Math.log10(tot)) + "}") + " tonnes. Part de la masse de la Terre : " + M("\\approx " + N(ratio / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + ". Même en un milliard d'années, c'est presque rien !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
