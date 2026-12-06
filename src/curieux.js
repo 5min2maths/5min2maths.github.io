@@ -2455,6 +2455,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Pression totale (en bar, au dixième)", value: v, round: 0.1 },
         reveal: M("1 + \\frac{" + d + "}{10} = " + N(v)) + " bar. Il ne faut pas oublier l'air au-dessus de l'eau ! À cette pression, l'air de ses poumons occupe environ " + M(N(Math.round(100 / v)) + "\\,\\%") + " de son volume à la surface : c'est pourquoi on ne remonte jamais en retenant sa respiration." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 24) =====================
+  add({ key: "allumettes", fam: "enigme", uses: [], outil: "le dénombrement organisé : une grille n × n a n + 1 lignes horizontales de n allumettes, et autant de colonnes verticales.",
+    make() {
+      const n = pk([3, 4, 5, 10]), v = 2 * n * (n + 1);
+      return { titre: "La grille d'allumettes", q: "Avec des allumettes, on forme une grille carrée de " + n + " × " + n + " petits carrés (chaque côté d'un petit carré est une allumette, et deux carrés voisins partagent leur allumette).",
+        bet: { q: "Combien faut-il d'allumettes ?", choices: ["4 par carré : " + 4 * n * n, "Moins que ça", "Plus que ça"], good: 1 },
+        calc: { label: "Nombre d'allumettes", value: v },
+        reveal: "Horizontalement : " + (n + 1) + " lignes de " + n + " allumettes ; verticalement, pareil. Total : " + M("2 \\cdot " + (n + 1) + " \\cdot " + n + " = " + v) + ". Compter 4 allumettes par carré compte deux fois toutes celles de l'intérieur !" };
+    } });
+  add({ key: "cafe", fam: "paradoxe", uses: ["expo"], outil: "la croissance exponentielle décroissante : à chaque minute, l'écart avec la pièce est multiplié par le même nombre (ici 0,9).",
+    make() {
+      const t = pk([5, 8, 10]), v = Math.round((20 + 70 * 0.9 ** t) * 10) / 10;
+      return { titre: "Le chocolat chaud qui refroidit", q: "Un chocolat chaud à " + M("90\\,°\\text{C}") + " refroidit dans une pièce à " + M("20\\,°\\text{C}") + ". Chaque minute, l'écart entre sa température et celle de la pièce diminue de " + pc(10) + ". Il a perdu 7 degrés pendant la première minute.",
+        bet: { q: "Quelle est sa température après " + t + " minutes ?", choices: ["Il perd 7 degrés par minute : " + M(N(90 - 7 * t)) + " °C", "Plus chaud que ça", "Plus froid que ça"], good: 1 },
+        calc: { label: "Température après " + t + " minutes (en °C, au dixième)", value: v, round: 0.1 },
+        reveal: "L'écart vaut d'abord 70 degrés, puis il est multiplié par 0,9 chaque minute : " + M("20 + 70 \\cdot 0{,}9^{" + t + "} \\approx " + N(v)) + " °C. Plus il est proche de la température de la pièce, plus il refroidit lentement : il n'arrive jamais tout à fait à 20 °C." };
+    } });
+  add({ key: "chainealim", fam: "fermi", uses: ["puiss"], outil: "les puissances : à chaque niveau de la chaîne alimentaire, environ 10 % seulement de l'énergie passe au niveau suivant ; on multiplie par 0,1 à chaque étape.",
+    make() {
+      const [k, lab] = pk([[2, "un herbivore qui mange ces plantes"], [3, "un petit carnivore qui mange ces herbivores"], [4, "un grand prédateur au sommet de la chaîne"]]), E = pk([100000, 1000000]), v = E / 10 ** (k - 1);
+      return { titre: "La pyramide de l'énergie", q: "Des plantes captent " + T(E) + " unités d'énergie du Soleil. À chaque niveau de la chaîne alimentaire, environ " + pc(10) + " de l'énergie passe au niveau suivant (le reste sert à vivre, bouger, se chauffer).",
+        bet: { q: "Combien d'unités en reçoit " + lab + " ?", choices: ["Environ la moitié", "Une toute petite fraction", "Presque tout"], good: 1 },
+        calc: { label: "Énergie reçue (en unités)", value: v },
+        reveal: (k === 2 ? "Plantes → herbivore : une étape" : k === 3 ? "Plantes → herbivore → petit carnivore : deux étapes" : "Plantes → herbivore → petit carnivore → prédateur : trois étapes") + ", donc " + M(N(E) + " \\cdot 0{,}1^{" + (k - 1) + "} = " + N(E / 10 ** (k - 1))) + ". " + "C'est pourquoi il y a bien moins de prédateurs que d'herbivores." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
