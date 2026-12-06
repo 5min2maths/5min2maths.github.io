@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -155,6 +155,8 @@ VISU.lesson.sysineq = "zones";
 VISU.lesson.graphefct = "verticale";
 // 06.12 (lot 5) : équations trigonométriques (trigeq : 2e Collège, MP) : une hauteur, deux points, et ça recommence
 VISU.lesson.trigeq = "horizontale";
+// 06.12 (lot 5) : fonctions racine et inverse (racinv : 1re Collège, 2nde France) : le rectangle qui garde son aire
+VISU.lesson.racinv = "hyperbole";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5227,4 +5229,45 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); set(st.k); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { horizontale });
+
+  // ---------- L5-8. Fonction inverse : le rectangle qui garde son aire (racinv : 1re Collège, 2nde France) ----------
+  // P glisse sur la courbe de f(x) = 6/x (x > 0) : le rectangle de O à P change de forme, jamais d'aire (x · f(x) = 6). « × 2 » :
+  // le rectangle devient deux fois plus large et deux fois moins haut (l'ancien reste en pointillés). Jamais 12/x (Devine,
+  // Retiens, défis f(3) = 4, préimage de 4) ni √x = 9.
+  const hyperbole = (box) => {
+    const K = 6, X = (x) => 34 + x * 34, Y = (y) => 196 - y * 21, UX = 34, UY = 21;
+    const st = { x: 2, av: null, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Sous la courbe de f(x) = 6/x, tous les rectangles ont la même aire : quand x double, f(x) est divisé par 2.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 212" role="img" aria-label="courbe de la fonction inverse et rectangle d'aire constante" style="touch-action:none"></svg>
+      ${range("vz-x", "Fais glisser P (x)", 0.75, 8, 0.25, st.x)}
+      <div class="seg" style="justify-content:center">${bouton("vz-d2", "x ÷ 2")}${bouton("vz-f2", "x × 2")}</div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const ctl = { st, kind: "hyperbole", f: (x) => K / x };
+    const draw = () => {
+      const x = st.x, y = K / x, fx = FX();
+      let g = "";
+      for (let v = 1; v <= 8; v++) g += L(X(v), Y(0), X(v), Y(8.6), "f-grid", 0.5) + T(X(v), Y(0) + 12, v, "middle", 9.5, "f-txt muted");
+      for (let v = 1; v <= 8; v++) g += L(X(0), Y(v), X(8.2), Y(v), "f-grid", 0.5) + T(X(0) - 4, Y(v) + 3, v, "end", 9.5, "f-txt muted");
+      g += L(X(0), Y(0), X(8.4), Y(0), "f-line", 1.3) + L(X(0), Y(0), X(0), Y(8.8), "f-line", 1.3);
+      if (st.av) g += `<rect x="${X(0)}" y="${Y(K / st.av).toFixed(1)}" width="${(st.av * UX).toFixed(1)}" height="${((K / st.av) * UY).toFixed(1)}" class="vz-avant" style="fill:none;stroke:#8e9aa6;stroke-width:1.6;stroke-dasharray:5 3"/>`;
+      g += `<rect x="${X(0)}" y="${Y(y).toFixed(1)}" width="${(x * UX).toFixed(1)}" height="${(y * UY).toFixed(1)}" class="vz-rect5" data-x="${x}" data-y="${y}" style="fill:${OR};fill-opacity:.3;stroke:${ORF};stroke-width:1.8"/>`;
+      const pts = []; for (let t = 0.69; t <= 8.21; t += 0.03) pts.push([X(t), Y(K / t)]);
+      g += `<polyline points="${P(pts)}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      if (x * UX > 50 && y * UY > 22) g += TC(X(x / 2), Y(y / 2) + 5, "aire 6", 13, ORF, 800);
+      g += poig("p", X(x), Y(y)) + TC(Math.min(X(x) + 9, 300), Math.max(Y(y) - 8, 12), "P", 12, "var(--ink)", 800, X(x) + 9 > 300 ? "end" : "start");
+      svg.innerHTML = g;
+      const fin = st.vus.length >= 2;
+      out.innerHTML = `<div>x = <b>${nb(x)}</b>, f(x) = 6 ÷ ${nb(x)} = <b>${nb(y, 3)}</b> : rectangle ${nb(x)} ${fx} ${nb(y, 3)}, aire <b class="vz-v">${nb(x * y)}</b></div>`
+        + (st.av ? `<div class="small">avant : ${nb(st.av)} ${fx} ${nb(K / st.av, 3)} ; ${x > st.av ? "x × 2 : deux fois plus large, deux fois moins haut" : "x ÷ 2 : deux fois moins large, deux fois plus haut"}, même aire.</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>x ${fx} f(x) = 6 pour tout x : si x est multiplié par 2, f(x) est divisé par 2.</b> La courbe s'approche des axes sans jamais les toucher : 0 n'a pas d'image, et f(x) n'est jamais 0.</div>`
+          : `<div class="small muted">Fais glisser P, puis essaie « x × 2 » et « x ÷ 2 ».</div>`);
+      if (+rx.value !== x) rx.value = x;
+    };
+    const set = (x) => { st.x = cl(Math.round(+x * 4) / 4, 0.75, 8); st.av = null; draw(); };
+    const fois = (k) => { const n = st.x * k; if (n < 0.75 || n > 8) return false; st.av = st.x; st.x = n; if (!st.vus.includes(k)) st.vus.push(k); draw(); return true; };
+    rx.addEventListener("input", () => set(rx.value)); box.querySelector(".vz-f2").onclick = () => fois(2); box.querySelector(".vz-d2").onclick = () => fois(0.5);
+    poignees(svg, (id, x) => set((x - 34) / UX));
+    Object.assign(ctl, { set, fois }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { hyperbole });
 })();
