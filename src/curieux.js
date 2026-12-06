@@ -2413,6 +2413,48 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Angle de chaque part (en degrés, au dixième)", value: v, round: 0.1 },
         reveal: M("360 \\div " + n + (Number.isInteger(360 / n) ? " = " : " \\approx ") + N(v)) + "°. " + (Number.isInteger(360 / n) ? "" : "Pas facile à couper à l'œil ! ") + "Astuce : avec " + (n === 12 ? "12, on coupe comme le cadran d'une horloge (une part par heure)." : "un nombre de parts qui divise 360 (6, 8, 10, 12…), le partage est plus simple.") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 23) =====================
+  add({ key: "drapeau3", fam: "enigme", uses: [], outil: "le dénombrement par étapes : on multiplie le nombre de choix de chaque bande (principe multiplicatif).",
+    make() {
+      const k = pk([3, 4, 5, 6]), v = k * (k - 1) * (k - 1);
+      return { titre: "Inventer un drapeau", q: "Tu dessines un drapeau à 3 bandes verticales. Tu disposes de " + k + " couleurs, et deux bandes <b>voisines</b> doivent être de couleurs différentes (la 1re et la 3e peuvent être pareilles).",
+        bet: { q: "Combien de drapeaux différents peux-tu créer ?", choices: ["Moins de " + 3 * k, "Entre " + 3 * k + " et " + k * k * k, "Exactement " + k * k * k], good: 1 },
+        calc: { label: "Nombre de drapeaux", value: v },
+        reveal: "1re bande : " + k + " choix. 2e : " + (k - 1) + " (pas la même que la 1re). 3e : " + (k - 1) + " (pas la même que la 2e). Total : " + M(k + " \\cdot " + (k - 1) + " \\cdot " + (k - 1) + " = " + v) + ". Si les trois couleurs devaient être toutes différentes : " + M(k + " \\cdot " + (k - 1) + " \\cdot " + (k - 2) + " = " + k * (k - 1) * (k - 2)) + " seulement." };
+    } });
+  add({ key: "motdepasse", fam: "paradoxe", uses: ["sci"], outil: "les puissances et la notation scientifique : avec 26 lettres et n caractères, il y a 26ⁿ mots de passe possibles.",
+    make() {
+      const n = pk([6, 8, 10, 12]), L = n * Math.log10(26), e = Math.floor(L), a = 10 ** (L - e), s = 10 ** (L - 9), j = s / 86400;
+      const dur = s < 60 ? "moins d'une minute" : s < 86400 ? "quelques heures au plus" : j < 365 ? "environ " + Math.round(j) + " jours" : "plus de " + T(Math.floor(j / 365)) + " ans";
+      return { titre: "Le mot de passe en minuscules", q: "Ton mot de passe est formé de " + n + " lettres minuscules (26 possibilités par caractère). Un pirate fait tester par son ordinateur un milliard de mots de passe par seconde.",
+        bet: { q: "Combien de temps lui faut-il, au pire, pour tous les essayer ?", choices: ["Moins d'une minute", "Entre une minute et un an", "Plus d'un an"], good: s < 60 ? 0 : j <= 365 ? 1 : 2 },
+        calc: { label: "Nombre de mots de passe : écris-le sous la forme a · 10ⁿ. Que vaut l'exposant ?", value: e },
+        reveal: M("26^{" + n + "} \\approx " + N(a, 1) + " \\cdot 10^{" + e + "}") + " mots de passe. À " + M("10^9") + " par seconde, il faut au pire " + dur + ". Chaque caractère de plus multiplie ce temps par 26 : la longueur protège bien plus qu'un mot compliqué mais court." };
+    } });
+  add({ key: "autruche", fam: "fermi", uses: ["decdiv"], outil: "la division : nombre d'œufs de poule = masse de l'œuf d'autruche ÷ masse d'un œuf de poule, dans la même unité.",
+    make() {
+      const A = pk([1.4, 1.5, 1.8]), p = pk([50, 60]), v = Math.round((A * 1000) / p);
+      return { titre: "L'omelette géante", q: "Un œuf d'autruche pèse environ " + M(N(A) + "\\ \\text{kg}") + ", un œuf de poule environ " + M(p + "\\ \\text{g}") + ".",
+        bet: { q: "Un œuf d'autruche équivaut à combien d'œufs de poule ?", choices: ["Environ 5", "Environ 25 à 35", "Plus de 100"], good: 1 },
+        calc: { label: "Nombre d'œufs de poule (arrondi)", value: v, range: [v - 1, v + 1] },
+        reveal: M(N(A) + "\\ \\text{kg} = " + N(A * 1000) + "\\ \\text{g}") + ", et " + M(N(A * 1000) + " \\div " + p + " \\approx " + N(v)) + ". Une seule omelette nourrit toute une famille, mais il faut environ une heure pour cuire l'œuf dur !" };
+    } });
+  add({ key: "recuppluie", fam: "quotidien", uses: ["vol"], outil: "le volume : 1 mm de pluie sur 1 m², c'est 1 L ; litres = aire du toit (m²) × hauteur de pluie (mm).",
+    make() {
+      const S = pk([80, 100, 120, 150]), h = pk([5, 12, 20, 30]), v = S * h;
+      return { titre: "Récupérer l'eau du toit", q: "Il tombe " + M(h + "\\ \\text{mm}") + " de pluie sur un toit de " + M(S + "\\ \\text{m}^2") + ". Toute l'eau est récupérée dans une citerne.",
+        bet: { q: "Combien de litres récupère-t-on ?", choices: ["Quelques litres", "Plusieurs centaines ou milliers de litres", "Plus d'un million de litres"], good: 1 },
+        calc: { label: "Volume récupéré (en L)", value: v },
+        reveal: "Volume : " + M(S + "\\ \\text{m}^2 \\cdot " + N(h / 1000) + "\\ \\text{m} = " + N(v / 1000) + "\\ \\text{m}^3") + ", soit " + M(N(v) + "\\ \\text{L}") + ". Assez pour arroser un jardin pendant des semaines : un millimètre de pluie, ça paraît peu, mais sur un toit entier…" };
+    } });
+  add({ key: "plongee", fam: "quotidien", uses: ["affine"], outil: "la fonction affine : pression = 1 bar (l'air) + 1 bar par tranche de 10 m d'eau.",
+    make() {
+      const d = pk([15, 25, 30, 35, 40]), v = 1 + d / 10;
+      return { titre: "Sous l'eau", q: "À la surface, l'air exerce une pression d'environ 1 bar. Sous l'eau, la pression augmente d'environ 1 bar tous les 10 mètres. Une plongeuse descend à " + M(d + "\\ \\text{m}") + ".",
+        bet: { q: "La pression qu'elle subit est…", choices: ["d'environ " + M(N(d / 10)) + " bar", "plus que ça", "moins que ça"], good: 1 },
+        calc: { label: "Pression totale (en bar, au dixième)", value: v, round: 0.1 },
+        reveal: M("1 + \\frac{" + d + "}{10} = " + N(v)) + " bar. Il ne faut pas oublier l'air au-dessus de l'eau ! À cette pression, l'air de ses poumons occupe environ " + M(N(Math.round(100 / v)) + "\\,\\%") + " de son volume à la surface : c'est pourquoi on ne remonte jamais en retenant sa respiration." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
