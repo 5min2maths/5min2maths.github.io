@@ -69,7 +69,7 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles",
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ",
     },
     COURT: { inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -156,6 +156,8 @@ VISU.lesson.eqdiff = "champ";
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
+// 06.12 soir (lot 7) : ensembles de nombres (ensco : 9e CO) : ranger dans le plus petit ensemble
+VISU.lesson.ensco = "ensembles";
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
 Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
@@ -6022,4 +6024,51 @@ VISU._h = (() => {
     Object.assign(ctl, { setN, setR }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { diviseurs });
+
+  // ---------- L7-3. Ensembles de nombres : ranger chaque nombre dans le plus petit ensemble (ensco : 9e CO) ----------
+  // Cases emboîtées ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ; on touche un nombre puis une case (dans la figure ou par les boutons). Trop petit : « il n'y est
+  // pas » ; trop grand : « il y est, mais ce n'est pas le plus petit ». Jamais −7, 12/4, 2,5, 0, −9/3, 2/3 ni 5/11 (défis, Devine).
+  const ensembles = (box) => {
+    const NB = [["7", 0, "7 est un entier positif"], ["−4", 1, "−4 est un entier, mais négatif"], ["½", 2, "½ = 0,5 n'est pas entier, mais c'est un quotient d'entiers (1 ÷ 2)"],
+      ["0,25", 2, "0,25 = 25 ÷ 100 = ¼ : un quotient d'entiers"], ["√2", 3, "√2 = 1,41421356… : ses décimales ne s'arrêtent pas et ne se répètent pas"],
+      ["π", 3, "π = 3,14159265… : ses décimales ne s'arrêtent pas et ne se répètent pas"], ["√9", 0, "√9 = 3 : un entier positif"], ["0,333…", 2, "0,333… = ⅓ : une écriture périodique, donc un quotient d'entiers"]];
+    const Z = [["ℕ", "naturels"], ["ℤ", "relatifs"], ["ℚ", "rationnels"], ["ℝ", "réels"]];
+    const RC = [[52, 124, 216, 92], [36, 86, 248, 142], [20, 48, 280, 192], [4, 4, 312, 248]], COL = [VERT, BLEU, OR, ROUGE];
+    const st = { sel: null, pl: {}, msg: "" };
+    box.innerHTML = `<p class="vz-sens">Chaque ensemble contient le précédent : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ. Range chaque nombre dans le plus petit qui le contient.</p>
+      <div class="seg vz-pool" role="group" aria-label="nombres à ranger">${NB.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="false">${x[0]}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 256" role="img" aria-label="ensembles emboîtés N, Z, Q, R"></svg>
+      <div class="seg vz-zones" role="group" aria-label="ranger dans">${Z.map((z, k) => `<button type="button" data-z="${k}">${z[0]} ${z[1]}</button>`).join("")}</div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const ctl = { st, kind: "ensembles", NB };
+    const draw = () => {
+      let g = "";
+      for (let k = 3; k >= 0; k--) { const [x, y, w, h] = RC[k]; g += `<rect data-z="${k}" class="vz-zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" style="fill:${COL[k]};fill-opacity:.09;stroke:${COL[k]};stroke-width:2;cursor:pointer"/>`
+        + TC(x + 10, y + 22, Z[k][0], 17, COL[k], 800, "start") + TC(x + 28, y + 21, Z[k][1], 10.5, "var(--ink-soft)", 700, "start"); }
+      for (let k = 0; k < 4; k++) { const [x, y] = RC[k], L2 = NB.map((n, i) => i).filter((i) => st.pl[i] === k);
+        L2.forEach((i, j) => { const cx = x + 112 + (j % 3) * 50, cy = y + 16 + Math.floor(j / 3) * 30 + (k === 0 ? 10 : 0);
+          g += `<g class="vz-pose" data-i="${i}" style="pointer-events:none"><rect x="${cx - 22}" y="${cy - 11}" width="44" height="22" rx="11" style="fill:#fff;stroke:${COL[k]};stroke-width:1.6"/>${TC(cx, cy + 4.5, NB[i][0], 12, "var(--ink)", 800)}</g>`; }); }
+      svg.innerHTML = g;
+      box.querySelectorAll(".vz-pool button").forEach((b) => { const i = +b.dataset.i; b.style.display = st.pl[i] !== undefined ? "none" : ""; b.setAttribute("aria-pressed", String(st.sel === i)); });
+      const fin = Object.keys(st.pl).length === NB.length;
+      out.innerHTML = (st.msg ? `<div class="vz-msg">${st.msg}</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ : un nombre de ℕ est aussi dans ℤ, ℚ et ℝ.</b> On simplifie d'abord (√9 = 3), puis on le range dans le plus petit ensemble : entier positif → ℕ, entier négatif → ℤ, quotient d'entiers (décimal ou périodique) → ℚ, sinon (√2, π) → ℝ.</div>`
+          : `<div class="small muted">${st.sel === null ? "Touche un nombre, puis la case où il va." : "Touche maintenant la case (ℕ, ℤ, ℚ ou ℝ) pour " + NB[st.sel][0] + "."}</div>`);
+    };
+    const pick = (i) => { st.sel = st.pl[i] === undefined ? i : null; st.msg = ""; draw(); };
+    const pose = (k) => {
+      if (st.sel === null) { st.msg = "Touche d'abord un nombre."; draw(); return null; }
+      const [t, s, why] = NB[st.sel];
+      if (k === s) { st.pl[st.sel] = k; st.msg = `✓ ${t} va dans ${Z[k][0]} : ${why}.`; st.sel = null; }
+      else if (k < s) st.msg = `Non : ${why} ; ${t} n'est pas dans ${Z[k][0]}.`;
+      else st.msg = `${t} est bien dans ${Z[k][0]}, mais ce n'est pas le plus petit ensemble : ${why}.`;
+      draw(); return k === s;
+    };
+    box.querySelectorAll(".vz-pool button").forEach((b) => (b.onclick = () => pick(+b.dataset.i)));
+    box.querySelectorAll(".vz-zones button").forEach((b) => (b.onclick = () => pose(+b.dataset.z)));
+    svg.addEventListener("click", (e) => { const z = e.target.closest && e.target.closest("[data-z]"); if (z) pose(+z.dataset.z); });
+    Object.assign(ctl, { pick, pose }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { ensembles });
 })();
