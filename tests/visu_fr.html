@@ -46,7 +46,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
 const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-pre.textContent=log.length?log.join("\n"):"ok visu_fr : 39 leçons françaises (dont 6 du lot 4, 5 du lot 5 et 5 du lot 6) (choix, localisation, 360 px), 40 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5 et 13 du lot 6 après « Devine »), × / · par profil";
+pre.textContent=log.length?log.join("\n"):"ok visu_fr : 42 leçons françaises (dont 6 du lot 4, 5 du lot 5 et 8 du lot 6) (choix, localisation, 360 px), 40 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5 et 13 du lot 6 après « Devine »), × / · par profil";
 });
 /* Aperçu à 360 px pour les captures (profil français, dans la leçon, localisée) : visu_fr.html#section=visu_fr_vue&g=6&id=proptab&v=propor&act=Xset:3 */
 Lot.section("visu_fr_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {

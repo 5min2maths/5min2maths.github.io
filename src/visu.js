@@ -5574,7 +5574,7 @@ VISU._h = (() => {
   // à chaque sommet, deux demi-angles de base de deux parts voisines se rejoignent : angle intérieur = 180° − angle au centre.
   // L'élève choisit n et écarte les parts (curseur). n = 5, 6 et 9 jamais proposés (défis : 72°, 108°, 140° ; Devine : 120°).
   const pizza = (box) => {
-    const NS = [3, 4, 7, 8, 10, 12], cx = 160, cy = 104, R = 78;
+    const NS = [3, 4, 7, 8, 10, 12], cx = 198, cy = 104, R = 78; // centre à droite : la légende (en haut à gauche) reste libre même parts écartées
     const st = { n: 8, e: 0, vus: new Set() };
     box.innerHTML = `<p class="vz-sens">Un polygone régulier, c'est une pizza : n parts égales autour du centre. Les angles au centre font un tour ; à chaque sommet, deux bords de parts se rejoignent.</p>
       ${modes("vz-n", "Nombre de côtés", NS.map((n) => [String(n), String(n)]), "8")}
