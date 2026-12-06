@@ -4,8 +4,23 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 06.12.2026 (fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
+Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
+
+## /app 06.12 — visualisations, lot 5 (branche agent/app, À FUSIONNER demain, PAS dans la publication du 06.12 ; rapport `archive/app_visu_06-12_lot5.md`)
+- Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-apotheme (airepyr 11e), #v-signe (ineq2 : 1re Collège,
+  1re FR), #v-hauteur (euclide 1re Collège), #v-fantome (tauxvar : 3e Collège, 1re FR), #v-zones (sysineq 1re Collège, une
+  inconnue : pas de demi-plans), #v-verticale (graphefct 1re Collège), #v-horizontale (trigeq 2e Collège, MP), #v-hyperbole
+  (racinv : 1re Collège, 2nde FR), #v-reunion (probaxiomes : 3e Collège, 2nde FR), #v-diagonales (quadri : 9e CO, 5e FR).
+  Détail, trous écartés : tools/visualisations.md § « Lot 5 ». Planche : `5min2maths-presentation/controle/visu_06-12_lot5/index.html`
+  (**à montrer à l'enseignant avant publication**).
+- Tests : visu.html et visu_fr.html verts. **Défaut des tests corrigé** : les tests du lot 4 mesuraient une boîte détachée de la
+  page (dans360, chev et getBBox valaient 0) ; trois défauts du lot 4 trouvés et corrigés (#v-exactes « 1 » rogné, #v-decale
+  étiquettes superposées) ; nouveau contrôle dansSvg : aucun texte hors du viewBox.
+- **Poids, SIGNALÉ (plafonds non relevés)** : premier écran +1 Ko gzip pour nouveau (718 → 719), 14 (1732 → 1733), 15 (1849 → 1850),
+  13mp (1471 → 1472), fr8 (1707 → 1708), fr9 (1733 → 1734) : registre des titres et tables des leçons (10 entrées). 11 (1432) et
+  12 (1537) dépassaient DÉJÀ sur master (1431, 1536) : pas le lot 5. tests/poids.html rouge pour ces 8 classes : à trancher à
+  la fusion. Paquet « v » (à la demande) : 391 → 440 Ko brut, 111 → 125 Ko gzip.
 
 ## DÉCIDÉ le 05.12 à 22 h 40 : 1re ET Tle FRANÇAISES MAINTENANT (enseignant : « fais 1re et terminale, go »)
 - Avance la décision du 05.12 après-midi (1re et Tle APRÈS l'ouverture suisse de janvier) : on PRÉPARE la 1re puis la Tle françaises
