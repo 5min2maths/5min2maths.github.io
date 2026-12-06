@@ -23,7 +23,9 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   vigueur en 2026-2027 ; avant : 2026 par erreur), morceau `fr12` (clé FR12, Tle seule), 34 notions au standard, binom fusionnée
   dans binomiale (FR_HIDE[12]), limites de polynôme / quotient défini en un point fini retirées en Tle (HORS_FR à 3e borne,
   engine.js), formes nouvelles de limites de référence, Jour J par capacité (48 sur 52). Poids : Tle FR 2006 → 2018 Ko
-  (plafond fr12 = 2020 ; fr8 1704 → 1705, code commun, +1). Tests : ciblés verts, --rapide 34 pages vertes. À soumettre : 5 décisions de Tle (rapport, « Décisions de Tle »).
+  (plafond fr12 = 2020 ; fr8 1704 → 1705, code commun, +1). 5 décisions de Tle VALIDÉES (06.12) ; n° 4 remplacée le 06.12 :
+  plus d'emprunt à un niveau voisin (83 retirés), formes propres écrites là où un niveau en avait moins de 3 (limitinf@3
+  comparaison-cos, asymptotes@3 parametres-asymptotes, etudefct@3 cout-moyen ; limites@1 reference-inf / -somme du 05.12).
 - **VALIDÉ par l'enseignant (05.12 nuit : « ok aux 6, fais la terminale »)** : FR_HIDE[11], chapitre « Automatismes », m × m′ = −1
   exclu, Bernoulli par les chemins, « coefficient directeur », Tle sur le programme 2019.
 - france.html « profil CH modifié : modaff-2-4 » : corrigé sur master (f59c694), sans lien avec ce travail.

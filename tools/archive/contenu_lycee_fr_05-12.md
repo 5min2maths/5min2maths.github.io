@@ -56,7 +56,23 @@ Décision de l'enseignant (05.12, 22 h 40) : « fais 1re et terminale, go ». Fr
 - Maths complémentaires / expertes : hors périmètre (filtre HORS12 : matrices, complexes, congruences).
 - Tests : bloc Tle de `tests/separation.js`. Étalons : `tools/niveau_frtle.md`.
 
-### Décisions de Tle à soumettre à l'enseignant
+### 06.12 : formes propres, plus d'emprunt (décision de l'enseignant sur la décision n° 4)
+
+- Les 83 emprunts à un niveau voisin sont retirés : chaque niveau ne sert plus que ses propres formes (au moins 3).
+- Niveaux qui avaient moins de 3 formes propres → formes nouvelles (standard complet : pas à pas, pièges vérifiés, ctx,
+  technique) :
+  - limites@1 (2 formes propres après le retrait des limites en un point fini) → reference-inf (k/(x − a) à droite ou à
+    gauche, (x − a)² : choix +∞ / −∞ / 0 / k), reference-somme (a + b/x, a + b e⁻ˣ, a + b/√x en +∞) ;
+  - limitinf@3 (2) → comparaison-cos (lim (ax + b cos x)/(cx + d) en +∞ : encadrement du cosinus, gendarmes) ;
+  - asymptotes@3 (2) → parametres-asymptotes (f(x) = (ax + b)/(x + k) : asymptotes et f(0) donnés, retrouver b) ;
+  - etudefct@3 (2) → cout-moyen (coût moyen C(x) = ax + c + b/x : dérivée, minimum).
+- Test (separation, bloc Tle) : au moins 3 formes propres par niveau, chacune rattachée à une technique ; le seuil de
+  « 3 techniques par niveau » est abandonné en Tle (il n'était atteint que par les emprunts).
+- Poids : fr12 2019 Ko après la fusion de master (plafond 2020, inchangé, non dépassé).
+
+### Décisions de Tle : VALIDÉES par l'enseignant (06.12), n° 4 remplacée par les formes propres ci-dessus
+
+### (pour mémoire) décisions soumises le 05.12
 
 1. binom retirée du catalogue de Tle, ses formes fusionnées dans binomiale (deux notions avaient le même intitulé).
 2. En plus des limites de polynôme, la limite d'un quotient défini en un point fini (« rationnelle-directe », même enjeu :
