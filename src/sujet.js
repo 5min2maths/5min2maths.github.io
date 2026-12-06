@@ -107,11 +107,21 @@ function mockVF(it, q) {
 }
 /* 26.11 (revue élèves, A9 : « Vrai ou faux ? » sur un « Trouve l'erreur ») : titre selon la question réelle. */
 const mockTitle = (x) => (x.q.parts ? "Problème" : x.vf ? "Vrai ou faux ?" : /Trouve l.erreur/.test(x.q.q || "") ? "Trouve l'erreur" : "Question");
+/* 07.12 (testeur France « Je prépare », 4e ronde, n° 8 : « Tape le numéro… », « (tape la fraction) », « touche √ » sur papier) :
+   consignes de saisie au clavier retirées ou réécrites pour le sujet sur feuille. */
+const paperTxt = (t) => typeof t !== "string" ? t : t
+  .replace(/Tape le numéro de la bonne (?:proposition|réponse)\.?/g, "Entoure la bonne réponse.")
+  .replace(/\s*\((?:tape|touche)[^()]*\)/gi, "")
+  .replace(/\s*Tape «[^»]*»(?:\s*ou\s*«[^»]*»)*(?:\s*et\s*«[^»]*»)*\s*\.?/g, "")
+  .replace(/[,;]?\s*touche [^\s.;,)]+ pour [^.;)]*/g, "")
+  .replace(/(?<![\wÀ-ÿ])Tape(?![\wÀ-ÿ])/g, "Écris").replace(/(?<![\wÀ-ÿ])tape(?![\wÀ-ÿ])/g, "écris");
+const paperQ = (q) => (q && typeof q === "object" ? { ...q, q: paperTxt(q.q), parts: Array.isArray(q.parts) ? q.parts.map((x) => ({ ...x, label: paperTxt(x.label) })) : q.parts } : q);
 function mockQuestions() {
   return state.mock.items.map((it) => {
-    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]()); return { ...it, id: q.id, q, pts: q.pts }; }
+    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = paperQ(moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]())); return { ...it, id: q.id, q, pts: q.pts }; }
     let q = Engine.make(state, it.id, it.d, it.seed);
     if (it.vf) { const f = mockVF(it, q); if (f) q = f; else it = { ...it, vf: false }; }
+    q = paperQ(q);
     return { ...it, q, pts: q.parts ? 2 * q.parts.length : it.vf ? 2 : it.part === "A" ? it.d : Math.min(it.d, 4) };
   });
 }

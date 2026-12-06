@@ -112,6 +112,9 @@ try {
   { const C = [["Il compare, range et encadre des nombres décimaux.", "Comparer, ranger et encadrer des nombres décimaux."], ["Il utilise le théorème de Pythagore, il calcule une longueur.", "Utiliser le théorème de Pythagore, calculer une longueur."],
       ["Il étudie une fonction et sa courbe.", "Étudier une fonction et sa courbe."], ["Il exprime ses résultats.", "Exprimer mes résultats."], ["Il reconnaît une situation, comme le prix.", "Reconnaître une situation, comme le prix."]];
     for (const [a, b] of C) ok(jjSais(a) === b, "jjSais « " + a + " » → « " + jjSais(a) + " »"); }
+  { const C = [["Quel est le résultat ? Tape le numéro de la bonne proposition.", "Quel est le résultat ? Entoure la bonne réponse."], ["a) Fraction des voix (tape la fraction)", "a) Fraction des voix"],
+      ["Donne f'(x). Tape « exp(…) » ou « e^(…) ».", "Donne f'(x)."], ["À la dernière étape, écris x.", "À la dernière étape, écris x."], ["Racine exacte, touche √ pour une racine.", "Racine exacte."]];
+    for (const [a, b] of C) ok(paperTxt(a) === b, "sujet papier « " + a + " » → « " + paperTxt(a) + " »"); }
   { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
   { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
