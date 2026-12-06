@@ -168,7 +168,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien de paires d'élèves différentes peut-on former dans cette classe ?", value: pairs },
         reveal: "Chaque élève forme une paire avec les " + (n - 1) + " autres : " + M("\\frac{" + n + " \\cdot " + (n - 1) + "}{2} = " + pairs) + " paires (on divise par 2, car la paire A-B est la même que B-A). Chacune a une petite chance d'être « gagnante », mais il y en a beaucoup : la probabilité vaut environ " + pc(p, 0) + ". Teste avec ta classe !" };
     } });
-  add({ key: "pliage", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : chaque pliage multiplie l'épaisseur par 2, donc k pliages par 2^k.",
+  add({ key: "pliage", sys: "CH", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : chaque pliage multiplie l'épaisseur par 2, donc k pliages par 2^k.",
     make() {
       const k = pk([8, 10, 12]), e = 0.01 * 2 ** k, lune = (0.1 * 2 ** 42) / 1e6;
       return { titre: "Plier une feuille", q: "Une feuille de papier a une épaisseur de " + M("0{,}1\\ \\text{mm}") + ". À chaque pliage en deux, son épaisseur double. (En vrai, on ne réussit pas plus de 7 ou 8 pliages.)",
@@ -246,7 +246,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien " + (what[2] === "ans" ? "d'années" : "de jours") + " ? (au dixième)", value: Math.round(v * 10) / 10, range: [v * 0.92, v * 1.08] },
         reveal: what[2] === "ans" ? "Une année : " + M("3600 \\cdot 24 \\cdot 365 = 31\\text{'}536\\text{'}000") + " s. " + M("10^9 \\div 31\\text{'}536\\text{'}000 \\approx " + N(v, 1)) + " ans. Un milliard, c'est mille fois un million !" : "Un jour : " + M("3600 \\cdot 24 = 86\\text{'}400") + " s. " + M("1\\text{'}000\\text{'}000 \\div 86\\text{'}400 \\approx " + N(v, 1)) + " jours. Et un milliard de secondes ? Environ 32 ans !" };
     } });
-  add({ key: "pas", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions (km → m).",
+  add({ key: "pas", sys: "CH", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions (km → m).",
     make() {
       const [trip, d] = pk([["de Genève à Lausanne", 60], ["de Genève à Nyon", 25], ["de Lausanne à Montreux", 28]]), p = pk([0.6, 0.7, 0.75]), v = (d * 1000) / p;
       return { titre: "À pied !", q: "Tu marches " + trip + " (environ " + M(d + "\\ \\text{km}") + "). Un de tes pas mesure environ " + M(N(p) + "\\ \\text{m}") + ".",
@@ -1258,7 +1258,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
       return { titre: "Des mois offerts", q: "Un abonnement coûte " + chf(m) + " par mois. La publicité : « Abonnement annuel : " + (k === 1 ? "1 mois offert" : k + " mois offerts") + ", soit " + dit + " % de réduction ! »",
         bet: { q: "Cette publicité dit-elle vrai ?", choices: ["Oui, c'est bien " + dit + " %", "Arnaque : la réduction est plus petite", "Arnaque : la réduction est plus grande"], good: 1 },
         calc: { label: "Réduction réelle (en %, au dixième)", value: v, round: 0.1 },
-        reveal: "On paie " + (12 - k) + " mois sur 12 : on économise " + M("\\frac{" + k + "}{12} \\approx " + N(k / 12, 3)) + " du prix, soit " + pc(v) + ", pas " + dit + " %. En francs : " + M(N(k) + " \\cdot " + N(m)) + " = " + chf(r6(k * m)) + " économisés sur " + chf(r6(12 * m)) + "." };
+        reveal: "On paie " + (12 - k) + " mois sur 12 : on économise " + M("\\frac{" + k + "}{12} \\approx " + N(k / 12, 3)) + " du prix, soit " + pc(v) + ", pas " + dit + " %. Concrètement : " + M(N(k) + " \\cdot " + N(m)) + " = " + chf(r6(k * m)) + " économisés sur " + chf(r6(12 * m)) + "." };
     } });
   add({ key: "risque", fam: "arnaque", uses: ["pct", "proba"], outil: "les probabilités : un risque « doublé » peut rester minuscule ; on compare toujours les nombres de cas (risque absolu).",
     make() {
@@ -1540,7 +1540,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   // classique de Sam Loyd, Cyclopedia of Puzzles, 1914).
 
   // ---- Vrai ou arnaque ? ----
-  add({ key: "pyramide", fam: "arnaque", uses: ["puiss"], outil: "les puissances : à chaque niveau, le nombre de recrues est multiplié par le même nombre.",
+  add({ key: "pyramide", sys: "CH", fam: "arnaque", uses: ["puiss"], outil: "les puissances : à chaque niveau, le nombre de recrues est multiplié par le même nombre.",
     make() {
       const k = pk([3, 4, 5, 6]); let n = 1; while (k ** n <= 8.1e9) n++;
       return { titre: "Gagne de l'argent en recrutant", q: "Un message promet : « Paie 100 CHF pour entrer, puis recrute " + k + " personnes qui paient aussi : tu récupères leur argent. Elles en recrutent " + k + " chacune, et ainsi de suite. Tout le monde gagne ! » Le fondateur recrute les " + k + " premières (niveau 1), qui en recrutent " + k * k + " (niveau 2)…",
@@ -1556,7 +1556,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre moyen d'années (au millier près)", value: v, round: 1000 },
         reveal: "Par an : " + M("104 \\cdot " + t + " = " + 104 * t) + " grilles. En moyenne, il faut jouer " + M("31\\text{'}474\\text{'}716") + " grilles, donc " + M("31\\text{'}474\\text{'}716 \\div " + 104 * t + " \\approx " + N(v)) + " ans. Aucune méthode ne change la probabilité d'un tirage au hasard : chaque grille a exactement la même chance." };
     } });
-  add({ key: "eaurobinet", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : ramener deux prix à la même quantité (le mètre cube) pour les comparer.",
+  add({ key: "eaurobinet", sys: "CH", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : ramener deux prix à la même quantité (le mètre cube) pour les comparer.",
     make() {
       const P = pk([0.6, 0.8, 0.95, 1.2]), vol = pk([1.5, 0.5]), perM3 = (P / vol) * 1000, v = Math.round(perM3 / 2 / 10) * 10;
       return { titre: "L'eau « bon marché »", q: "Une bouteille d'eau de " + M(N(vol) + "\\ \\text{L}") + " coûte " + chf(P) + " au magasin. En Suisse, l'eau du robinet, contrôlée et potable, coûte environ " + chf(2) + " le mètre cube (" + M("1\\text{'}000\\ \\text{L}") + ").",
@@ -1712,7 +1712,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Arête du cube (en m)", value: Math.round(c), range: [Math.round(c * 0.85), Math.round(c * 1.15)] },
         reveal: "Masse : " + M("8{,}1 \\cdot 10^9 \\cdot " + m + " \\approx " + N(+(8.1 * m / 100).toFixed(2)) + " \\cdot 10^{11}\\ \\text{kg}") + ", soit environ " + M(N(Math.round(V / 1e6)) + "\\ \\text{millions de m}^3") + ". Arête : " + M("\\sqrt[3]{" + N(Math.round(V / 1e6)) + " \\cdot 10^6} \\approx " + N(Math.round(c))) + " m. Toute l'humanité tiendrait dans un cube moins haut que le Burj Khalifa (828 m)." };
     } });
-  add({ key: "pluiesuisse", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'une « couche » : surface · hauteur, avec des unités converties en mètres.",
+  add({ key: "pluiesuisse", sys: "CH", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'une « couche » : surface · hauteur, avec des unités converties en mètres.",
     make() {
       const h = pk([1.3, 1.4, 1.5]), V = 41285e6 * h, v = Math.round(V / 1e9);
       return { titre: "Toute la pluie d'une année", q: "La Suisse a une surface de " + M("41\\text{'}285\\ \\text{km}^2") + ". En moyenne, il y tombe chaque année environ " + M(N(h * 1000) + "\\ \\text{mm}") + " de pluie et de neige (fondue).",
@@ -1736,7 +1736,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de balles (estimation)", value: v, range: [Math.round(v * 0.8 / 1000) * 1000, Math.round(v * 1.2 / 1000) * 1000] },
         reveal: "Salle : " + M(Lr + " \\cdot " + lr + " \\cdot " + hr + " = " + Vs) + " m³. Une balle : " + M("\\frac{4}{3} \\pi \\cdot 0{,}0335^3 \\approx 0{,}000157") + " m³. Balles : " + M(Vs + " \\cdot 0{,}64 \\div 0{,}000157 \\approx " + N(v)) + ". La compacité de 64 % est celle d'un empilement au hasard ; bien rangées (comme les oranges au marché), on atteint 74 %." };
     } });
-  add({ key: "humanitedebout", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et la conversion des aires : 1 km² = 1'000'000 m².",
+  add({ key: "humanitedebout", sys: "CH", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et la conversion des aires : 1 km² = 1'000'000 m².",
     make() {
       const d = pk([2, 3, 4]), A = 8.1e9 / d / 1e6, v = Math.round(A / 10) * 10;
       return { titre: "Toute l'humanité debout", q: "On réunit les 8,1 milliards d'humains debout, serrés comme dans un concert : " + d + " personnes par mètre carré. Le canton de Vaud mesure " + M("3\\text{'}212\\ \\text{km}^2") + ", celui de Genève " + M("282\\ \\text{km}^2") + ".",
@@ -1752,7 +1752,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée de lecture (en années)", value: v, range: [Math.round(v * 0.85 * 10) / 10, Math.round(v * 1.15 * 10) / 10] },
         reveal: "Mots : " + M("2{,}6 \\cdot 10^6 \\cdot " + mo + " \\approx " + N(+(2.6 * mo / 1000).toFixed(2)) + " \\cdot 10^9") + ". Minutes : " + M("\\div " + vit) + ", environ " + M(N(Math.round(min / 1e5) / 10) + "\\ \\text{millions}") + ". En années : " + M("\\div 60 \\div 24 \\div 365 \\approx " + N(v)) + ". Et pendant ce temps, des milliers d'articles nouveaux s'écrivent chaque semaine…" };
     } });
-  add({ key: "eauvie", fam: "fermi", uses: ["vol"], outil: "les conversions de volume : 1 m³ = 1'000 L.",
+  add({ key: "eauvie", sys: "CH", fam: "fermi", uses: ["vol"], outil: "les conversions de volume : 1 m³ = 1'000 L.",
     make() {
       const b = pk([1.5, 2]), y = pk([80, 85]), Lt = b * 365 * y, v = Math.round(Lt / 1000);
       return { titre: "Toute l'eau que tu boiras", q: "On boit environ " + M(N(b) + "\\ \\text{L}") + " par jour (boissons et soupes comprises). Une vie dure environ " + y + " ans.",
@@ -1760,7 +1760,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Volume bu en une vie (en m³)", value: v, range: [Math.round(v * 0.85), Math.round(v * 1.15)] },
         reveal: M(N(b) + " \\cdot 365 \\cdot " + y + " = " + N(Lt)) + " L, soit environ " + M(N(v)) + " m³ (" + M("1\\ \\text{m}^3 = 1\\text{'}000\\ \\text{L}") + "). Un grand camion-citerne transporte environ 30 m³ : une vie de boissons tient dans un ou deux camions. Une baignoire, c'est environ " + M("0{,}2") + " m³." };
     } });
-  add({ key: "neigetoit", fam: "fermi", uses: ["vol"], outil: "le volume d'une couche (surface · épaisseur) et la masse volumique : masse = volume · masse volumique.",
+  add({ key: "neigetoit", sys: "CH", fam: "fermi", uses: ["vol"], outil: "le volume d'une couche (surface · épaisseur) et la masse volumique : masse = volume · masse volumique.",
     make() {
       const A = pk([80, 100, 120, 150]), h = pk([0.3, 0.5, 0.8]), [q, rho] = pk([["fraîche et légère", 100], ["tassée", 250], ["mouillée", 400]]), v = Math.round((A * h * rho) / 100) / 10;
       return { titre: "Le poids de la neige sur le toit", q: "Un toit de chalet a une surface de " + M(A + "\\ \\text{m}^2") + ". Il porte " + M(N(h * 100) + "\\ \\text{cm}") + " de neige " + q + ", dont un mètre cube pèse environ " + M(rho + "\\ \\text{kg}") + ".",
@@ -2882,6 +2882,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         bet: { q: "L'air au-dessus de cette surface pèse comme…", choices: ["Une plume", "Un sac de courses", "Plusieurs tonnes"], good: 2 },
         calc: { label: "Masse d'air équivalente (en kg)", value: v, range: [v - 20, v + 20] },
         reveal: M("101\\text{'}300 \\cdot " + N(S) + " \\div 10 \\approx " + N(v)) + " kg : plusieurs tonnes ! Si nous ne sommes pas écrasés, c'est que l'air pousse dans toutes les directions, et que notre corps pousse aussi de l'intérieur." };
+    } });
+  // ===================== 07.12 nuit (session principale, lot 44) =====================
+  add({ key: "braquet", fam: "quotidien", uses: ["prop", "disque"], outil: "les rapports et le périmètre du cercle : tours de roue = dents du plateau ÷ dents du pignon ; distance = tours × π × diamètre.",
+    make() {
+      const [p, g] = pk([[48, 12], [50, 25], [52, 13], [34, 17], [44, 11]]), d = pk([0.68, 0.7]), t = p / g, v = Math.round(t * Math.PI * d * 100) / 100;
+      return { titre: "Un tour de pédale", q: "Sur un vélo, le plateau (à l'avant) a " + p + " dents et le pignon (sur la roue arrière) en a " + g + ". La roue mesure " + M(N(d) + "\\ \\text{m}") + " de diamètre, pneu compris. Tu fais <b>un seul</b> tour de pédale.",
+        bet: { q: "De combien avance le vélo ?", choices: ["D'environ un tour de roue", "De plusieurs tours de roue", "D'une fraction de tour de roue"], good: 1 },
+        calc: { label: "Distance parcourue (en m, au centième)", value: v, round: 0.01 },
+        reveal: "Quand le plateau fait un tour, " + p + " dents passent dans la chaîne : le pignon fait " + M(N(p) + " \\div " + g + " = " + N(t)) + " tours, et la roue avec lui. Un tour de roue : " + M("\\pi \\cdot " + N(d) + " \\approx " + N(Math.PI * d, 2)) + " m. Donc " + M(N(t) + " \\cdot " + N(Math.PI * d, 2) + " \\approx " + N(v)) + " m par tour de pédale. Changer de vitesse, c'est changer ce rapport." };
+    } });
+  add({ key: "blondel", fam: "quotidien", uses: ["eq1"], outil: "une équation du premier degré : la règle 2h + g = 63 donne g quand on connaît h.",
+    make() {
+      const h = pk([16, 17, 18, 19]), H = pk([270, 288, 306]), v = 63 - 2 * h, n = Math.round(H / h), hr = Math.round((H / n) * 10) / 10;
+      return { titre: "L'escalier confortable", q: "Les architectes utilisent depuis le XVIIe siècle la règle de Blondel : un escalier est confortable si " + M("2h + g \\approx 63\\ \\text{cm}") + ", où " + M("h") + " est la hauteur d'une marche et " + M("g") + " sa profondeur (le « giron »). On veut des marches de " + M(N(h) + "\\ \\text{cm}") + " de haut.",
+        bet: { q: "Quelle profondeur faut-il prévoir ?", choices: ["Moins de 20 cm", "Entre 20 et 35 cm", "Plus de 35 cm"], good: 1 },
+        calc: { label: "Profondeur de la marche g (en cm)", value: v },
+        reveal: M("2 \\cdot " + h + " + g = 63") + ", donc " + M("g = 63 - " + 2 * h + " = " + v) + " cm. La règle vient du pas humain : monter une marche « coûte » deux fois plus qu'avancer. Pour monter " + M(N(H) + "\\ \\text{cm}") + " d'un étage, il faudrait " + M(N(H) + " \\div " + h + " \\approx " + N(H / h, 1)) + ", soit " + n + " marches (de " + M(N(hr) + "\\ \\text{cm}") + " chacune en réalité)." };
     } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
