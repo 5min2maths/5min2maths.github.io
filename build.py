@@ -202,6 +202,8 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "riche_mp34.js": ["FRc", "FRl"],
     "variantes.js@3": ["9", "10", "11", "12", "13mp", "FRc", "FRl"],
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
+    "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France
+    "lessons2.js@4": ["FRc", "FRl"],  # idem, 2e–4e Collège
 }
 for _v in RETIRE_0212.values():  # 03.12 soir : la 6e française (FR6) perd les mêmes morceaux que le collège français
     if "FRc" in _v: _v.extend(["FR6", "FR5", "FR4", "FR3"])
