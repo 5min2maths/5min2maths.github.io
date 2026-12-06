@@ -3391,7 +3391,8 @@ function curiousCard() {
    ouvert, il compte (le rouvrir le même jour ne coûte rien : bouton « Reprendre ») ; les déjà découverts restent consultables
    (relire ne compte pas). Les liens partagés (#q-cur-…) et le « secret du logo » ne passent pas par ici. */
 function dailyList(kind) { const t = day(); if (!state.daily || state.daily.date !== t) state.daily = { date: t, cur: [], hist: [] }; return state.daily[kind] || (state.daily[kind] = []); }
-function dailyMax() { const t = day(); return 1 + ((state.history || []).some((x) => x && x.date === t && x.n > 0) ? 1 : 0); }
+/* 06.12 (enseignant : « on autorise 2 par jour, il faudra limiter à 1 par jour ») : plus de bonus après la récolte. */
+function dailyMax() { return 1; }
 function dailyLeft(kind) { return !!state && dailyList(kind).length < dailyMax(); }
 function openCur(back, from = "") {
   if (typeof Curieux === "undefined") return back();
@@ -3403,7 +3404,7 @@ function openHist(back, k0) {
   return screenDailyDone("hist", back);
 }
 function screenDailyDone(kind, back, from = "") {
-  const cur = kind === "cur", L = dailyList(kind), bonus = dailyMax() === 1;
+  const cur = kind === "cur", L = dailyList(kind), bonus = false; /* 06.12 : plus de déblocage par la récolte */
   const curT = (key) => { try { const q = Curieux.build(key); return q ? q.titre || "Trésor" : ""; } catch (e) { return ""; } };
   const item = (x, i, pre) => cur ? (curT(x) ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(curT(x))}</button>` : "") : HISTOIRE[x] ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(HISTOIRE[x].titre)}</button>` : "";
   const all = cur ? (state.curSeen || []).filter((x) => !L.includes(x)).slice().reverse() : HISTOIRE.map((H, k) => k).filter((k) => (state.histSeen || []).includes(HISTOIRE[k].titre) && !L.includes(k));
