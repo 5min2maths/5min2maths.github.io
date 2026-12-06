@@ -3002,6 +3002,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Distance en km : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
         reveal: M(N(d) + " \\cdot 9{,}46 \\cdot 10^{12} \\approx " + N(km / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " km. En avion à 900 km/h, il faudrait environ " + M(N(km / 900 / 8766 / 10 ** ea, 1) + " \\cdot 10^{" + ea + "}") + " années (une année ≈ 8'766 heures). Même la plus proche des étoiles est incroyablement loin." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 51) =====================
+  add({ key: "echiquier", fam: "paradoxe", uses: ["puiss", "sci"], outil: "les puissances de 2 : la case n reçoit 2ⁿ⁻¹ grains ; le total des n premières cases vaut 2ⁿ − 1.",
+    make() {
+      const n = pk([20, 30, 40, 64]), tot = 2 ** n - 1, e = Math.floor(Math.log10(tot));
+      return { titre: "Les grains de l'échiquier", q: "Selon une légende, l'inventeur des échecs demanda au roi : « 1 grain de riz sur la 1re case, 2 sur la 2e, 4 sur la 3e, et ainsi de suite en doublant à chaque case. » Le roi accepta en riant. On compte les grains des " + n + (n === 64 ? " cases de l'échiquier." : " premières cases."),
+        bet: { q: "Combien de grains en tout ?", choices: ["Quelques milliers", "Quelques millions", "Bien plus que ça"], good: n === 20 ? 1 : 2 },
+        calc: { label: "Nombre total de grains : écris-le sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: "Total : " + M("1 + 2 + 4 + \\dots + 2^{" + (n - 1) + "} = 2^{" + n + "} - 1 \\approx " + N(tot / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " grains. " + (n === 64 ? "Avec environ 50 grains par gramme, cela fait des centaines de milliards de tonnes : plusieurs siècles de toute la production mondiale de riz !" : "Et ce n'est que le début : chaque case de plus double presque le total.") };
+    } });
+  add({ key: "carats", fam: "quotidien", uses: ["fracmul"], outil: "les fractions : un or à k carats contient k/24 d'or pur ; masse d'or = k/24 × masse du bijou.",
+    make() {
+      const k = pk([9, 14, 18, 22]), m = pk([4, 6, 8, 12]), v = Math.round((k / 24) * m * 100) / 100;
+      return { titre: "L'or à " + k + " carats", q: "L'or pur est trop mou pour faire des bijoux : on le mélange à d'autres métaux. Les bijoutiers mesurent la pureté en carats : l'or pur fait 24 carats, et un or à " + k + " carats contient " + M("\\frac{" + k + "}{24}") + " d'or pur. Une bague en or " + k + " carats pèse " + M(m + "\\ \\text{g}") + ".",
+        bet: { q: "Quelle masse d'or pur contient-elle ?", choices: ["Exactement " + m + " g", "Moins de " + m + " g", "Plus de " + m + " g"], good: 1 },
+        calc: { label: "Masse d'or pur (en g, au centième)", value: v, round: 0.01 },
+        reveal: M("\\frac{" + k + "}{24} \\cdot " + m + " = " + N(v)) + " g, soit " + pc(Math.round((k / 24) * 1000) / 10) + " de la bague. Attention, le carat des bijoutiers n'a rien à voir avec le carat des diamants, qui est une masse (0,2 g)." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
