@@ -180,12 +180,23 @@ function screenMock() {
   document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
 }
 
+/* 07.12 (testeur France « Je prépare », 4e ronde, n° 7 : corrigé sans numéros alors que le sujet est numéroté) : mêmes
+   repères que le sujet (Question n en A, Exercice k a), b)… en B ; num compte un exercice comme le sujet). */
+function mockLabels(qs) {
+  let num = 0; const exs = [], sub = {};
+  return qs.map((x) => {
+    if (x.part === "A") return "Question " + ++num;
+    if (x.part === "B") { if (!exs.includes(x.ex)) { exs.push(x.ex); num++; } const k = exs.indexOf(x.ex) + 1, j = (sub[x.ex] = (sub[x.ex] || 0) + 1) - 1;
+      return "Exercice " + k + (x.q.titre ? " · " + x.q.titre : " " + String.fromCharCode(97 + j) + ") · " + nLabel(x.id)); }
+    return x.q.titre || (x.vf || x.part === "C" ? mockTitle(x) : x.q.parts ? "Problème" : "Question");
+  });
+}
 function screenMockCorr() {
-  const qs = mockQuestions(), marks = qs.map(() => null);
+  const qs = mockQuestions(), marks = qs.map(() => null), LB = mockLabels(qs);
   const partName = { A: "A. Automatismes", B: "B. Exercices", C: "C. Raisonnement" };
   h(`${brand}<div class="eyebrow">Sujet de préparation · corrigé</div><h2>Corrige-toi</h2>
   <p class="small muted">Compare avec ta feuille et coche honnêtement, question par question. Pour « Vrai ou faux », la justification compte : sans justification juste, coche « en partie ».</p>
-  <div class="mock-list">${qs.map((x, i) => `${i === 0 || qs[i - 1].part !== x.part ? `<h3>${partName[x.part]}</h3>` : ""}<div class="mock-q card flat"><div class="spread"><b>${x.q.titre ? x.q.titre : x.part === "B" ? "Exercice · " + nLabel(x.id) : x.vf || x.part === "C" ? mockTitle(x) : x.q.parts ? "Problème" : "Question"}</b></div>
+  <div class="mock-list">${qs.map((x, i) => `${i === 0 || qs[i - 1].part !== x.part ? `<h3>${partName[x.part]}</h3>` : ""}<div class="mock-q card flat"><div class="spread"><b>${LB[i]}</b></div>
     <div class="small">${x.q.q}</div>
     <div class="rule"><b>Corrigé</b> · ${x.q.sol || ""}</div>
     <div class="seg mock-mark" data-i="${i}"><button type="button" data-v="1">✓ Juste</button><button type="button" data-v="0.5">½ En partie</button><button type="button" data-v="0">✗ Faux</button></div></div>`).join("")}</div>
