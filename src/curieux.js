@@ -2328,6 +2328,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée du tour (en jours, au dixième)", value: v, round: 0.1 },
         reveal: M("40\\text{'}000 \\div " + N(s) + (Number.isInteger(h) ? " = " : " \\approx ") + N(h, 1)) + " heures, soit " + M(N(h, 1) + " \\div 24 \\approx " + N(v)) + " jours. En vrai, il faudrait aussi traverser les océans… à la nage pour le marcheur !" };
     } });
+  // ===================== 06.12 soir (session principale, lot 20) =====================
+  add({ key: "granderoue", fam: "quotidien", uses: ["disque"], outil: "le périmètre du cercle : π × diamètre ; vitesse = distance ÷ durée.",
+    make() {
+      const d = pk([50, 60, 80, 120]), t = pk([10, 15, 20, 30]), P = Math.PI * d, v = Math.round((P / t) * 10) / 10;
+      return { titre: "La grande roue", q: "Une grande roue de " + M(d + "\\ \\text{m}") + " de diamètre fait un tour complet en " + t + " minutes. Tu es assis dans une nacelle, au bord de la roue.",
+        bet: { q: "À quelle vitesse ta nacelle se déplace-t-elle ?", choices: ["Moins vite qu'une personne qui marche", "Comme une voiture en ville", "Comme une voiture sur autoroute"], good: 0 },
+        calc: { label: "Vitesse de la nacelle (en m par minute, au dixième)", value: v, round: 0.1 },
+        reveal: "Un tour : " + M("\\pi \\cdot " + d + " \\approx " + N(P, 1)) + " m. En " + t + " minutes : " + M(N(P, 1) + " \\div " + t + " \\approx " + N(v)) + " m par minute, soit environ " + M(N(v * 60 / 1000, 1) + "\\ \\text{km/h}") + ". Un marcheur va à environ 5 km/h : la roue est bien plus lente, et c'est voulu !" };
+    } });
+  add({ key: "aquarium", fam: "quotidien", uses: ["vol"], outil: "le volume du pavé et les conversions : 1 dm³ = 1 L, et un litre d'eau pèse 1 kg.",
+    make() {
+      const [L, l, h] = pk([[60, 30, 35], [80, 35, 40], [100, 40, 50], [120, 40, 50]]), v = (L * l * h) / 1000;
+      return { titre: "L'aquarium sur l'étagère", q: "Tu veux poser un aquarium de " + M(L + "\\ \\text{cm}") + " de long, " + M(l + "\\ \\text{cm}") + " de large et " + M(h + "\\ \\text{cm}") + " de haut, rempli d'eau, sur une étagère qui supporte " + M("50\\ \\text{kg}") + ".",
+        bet: { q: "L'étagère va-t-elle tenir ?", choices: ["Oui, sans problème", "Non, l'eau seule est trop lourde"], good: v <= 50 ? 0 : 1 },
+        calc: { label: "Masse de l'eau (en kg)", value: v },
+        reveal: "Volume : " + M(L + " \\cdot " + l + " \\cdot " + h + " = " + N(L * l * h)) + " cm³, soit " + M(N(v) + "\\ \\text{dm}^3 = " + N(v) + "\\ \\text{L}") + ". L'eau pèse donc environ " + M(N(v) + "\\ \\text{kg}") + ", sans compter le verre, le sable et les décorations. Un aquarium se pose sur un meuble prévu pour !" };
+    } });
+  add({ key: "monanniv", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : la probabilité que personne ne partage TA date est (364/365)ⁿ ; on prend le contraire.",
+    make() {
+      const n = pk([20, 25, 30]), v = Math.round((1 - (364 / 365) ** n) * 1000) / 10;
+      return { titre: "Le même jour que toi", q: "On sait qu'avec " + n + " personnes, il est probable que <b>deux d'entre elles</b> aient le même anniversaire. Mais toi, dans une classe de " + n + " autres élèves, quelle chance as-tu que quelqu'un soit né <b>le même jour que toi</b> ?",
+        bet: { q: "Cette probabilité est…", choices: ["Plus d'une chance sur deux, comme pour deux élèves quelconques", "Moins d'une chance sur dix", "Environ une chance sur trois"], good: 1 },
+        calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Chaque élève a " + M("\\frac{364}{365}") + " de chances de ne pas être né ton jour. Pour les " + n + " : " + M("\\left(\\frac{364}{365}\\right)^{" + n + "} \\approx " + N(1 - v / 100, 3)) + ". Donc quelqu'un partage ta date avec une probabilité d'environ " + pc(v) + " seulement. Le paradoxe des anniversaires vient de toutes les <b>paires</b> possibles, pas d'une date fixée." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
