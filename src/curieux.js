@@ -3190,6 +3190,25 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Somme des diviseurs de " + T(a) + " (sans " + T(a) + ")", value: v },
         reveal: "Les diviseurs : " + D.map((d) => T(d)).join(" ; ") + ". Leur somme vaut " + T(v) + ". Et si tu additionnes les diviseurs de " + T(b) + " (sans lui-même), tu retombes sur " + T(a) + " ! Ces deux nombres sont <b>amis</b> : chacun est la somme des diviseurs de l'autre. Le couple " + T(220) + " et " + T(284) + " est connu depuis l'Antiquité ; " + T(1184) + " et " + T(1210) + " n'a été trouvé qu'en 1866, par un garçon italien de 16 ans, Niccolò Paganini (pas le violoniste)." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 68) =====================
+  add({ key: "tour1089", fam: "enigme", uses: ["arith"], outil: "l'écriture en base dix : abc = 100a + 10b + c ; la différence entre abc et cba vaut 99 × (a − c), toujours un multiple de 99.",
+    make() {
+      let a, b, c; do { a = pk([3, 4, 5, 6, 7, 8, 9]); b = pk([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); c = pk([1, 2, 3, 4, 5, 6]); } while (a - c < 2);
+      const n = 100 * a + 10 * b + c, r = 100 * c + 10 * b + a, d = n - r, ds = String(d).padStart(3, "0"), dr = +ds.split("").reverse().join(""), v = d + dr;
+      return { titre: "Le tour du 1089", q: "Un magicien te demande de choisir un nombre à trois chiffres dont le premier et le dernier chiffre diffèrent d'au moins 2, par exemple " + T(n) + ". Retourne-le (" + T(r) + "), puis soustrais le plus petit du plus grand. Retourne le résultat et ajoute-le au résultat lui-même. Le magicien a écrit sa prédiction à l'avance.",
+        bet: { q: "Comment le magicien peut-il connaître le résultat ?", choices: ["Il ne peut pas, ça dépend du nombre choisi", "Le résultat est toujours le même", "Il a de la chance une fois sur dix"], good: 1 },
+        calc: { label: "Résultat final avec " + T(n), value: v },
+        reveal: M(N(n) + " - " + N(r) + " = " + N(d)) + ", retourné : " + ds.split("").reverse().join("") + ", et " + M(N(d) + " + " + N(dr) + " = " + N(v)) + ". Avec n'importe quel nombre, on trouve toujours " + T(1089) + " ! La raison : la différence vaut " + M("99 \\cdot " + (a - c)) + ", donc c'est toujours 198, 297, 396, 495, 594, 693, 792 ou 891, et chacun ajouté à son retourné donne " + T(1089) + "." };
+    } });
+  add({ key: "tournesol", fam: "paradoxe", uses: [], outil: "la suite de Fibonacci : chaque nombre est la somme des deux précédents (1, 1, 2, 3, 5, 8, 13…).",
+    make() {
+      const F = [1, 1]; while (F.length < 14) F.push(F[F.length - 1] + F[F.length - 2]);
+      const [x, y] = pk([[21, 34], [34, 55], [55, 89]]), v = x + y, i = F.indexOf(y);
+      return { titre: "Les spirales du tournesol", q: "Au cœur d'un tournesol, les graines dessinent des spirales. On en compte " + x + " qui tournent dans un sens et " + y + " dans l'autre. Sur une pomme de pin ou un ananas, on trouve d'autres paires, comme 5 et 8 ou 8 et 13.",
+        bet: { q: "Ces nombres sont-ils le fruit du hasard ?", choices: ["Oui, chaque fleur est différente", "Non, ils suivent une règle précise", "Ils sont toujours pairs"], good: 1 },
+        calc: { label: "Nombre de spirales d'un tournesol plus grand (qui suit " + x + " et " + y + ")", value: v },
+        reveal: "Ce sont des nombres de Fibonacci : " + F.slice(0, i + 2).join(", ") + "… Chacun est la somme des deux précédents : " + M(x + " + " + y + " = " + v) + ". En poussant chaque nouvelle graine d'un angle constant d'environ 137,5° par rapport à la précédente, la plante remplit son cœur sans laisser de trou, et ces nombres apparaissent d'eux-mêmes." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
