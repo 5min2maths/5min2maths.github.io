@@ -2672,6 +2672,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée d'un aller-retour (en s, au centième)", value: v, round: 0.01 },
         reveal: M("2\\sqrt{" + N(L) + "} \\approx " + N(v)) + " s. Avec des cordes 4 fois plus longues : " + M("2\\sqrt{4L} = 2 \\cdot 2\\sqrt{L}") + ", soit 2 fois plus longtemps. Et la masse de l'enfant n'y change rien !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 33) =====================
+  add({ key: "ecluse", fam: "fermi", uses: ["vol"], outil: "le volume du pavé : longueur × largeur × hauteur ; 1 m³ = 1'000 L.",
+    make() {
+      const [L, l] = pk([[100, 12], [85, 12], [190, 24], [40, 6]]), h = pk([3, 5, 8]), v = L * l * h;
+      return { titre: "Le bateau dans l'écluse", q: "Pour faire descendre un bateau, une écluse vide son bassin de " + M(L + "\\ \\text{m}") + " de long et " + M(l + "\\ \\text{m}") + " de large : l'eau baisse de " + M(h + "\\ \\text{m}") + ".",
+        bet: { q: "Combien d'eau part à chaque passage ?", choices: ["L'équivalent de quelques baignoires", "Des milliers de mètres cubes", "Des milliards de litres"], good: 1 },
+        calc: { label: "Volume vidé (en m³)", value: v },
+        reveal: M(L + " \\cdot " + l + " \\cdot " + h + " = " + N(v)) + " m³, soit " + M(N(v * 1000)) + " litres, à chaque bateau. Et pourtant aucune pompe : l'eau descend toute seule, par gravité." };
+    } });
+  add({ key: "ballonsonde", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : si le volume d'une sphère est multiplié par k, son diamètre est multiplié par ∛k (racine cubique).",
+    make() {
+      const k = pk([8, 27, 64, 125]), r = Math.round(Math.cbrt(k)), d = pk([2, 3]);
+      return { titre: "Le ballon-sonde qui gonfle", q: "Un ballon-sonde météo part avec un diamètre de " + M(d + "\\ \\text{m}") + ". En montant, l'air autour devient si rare que le volume du ballon est multiplié par " + k + ".",
+        bet: { q: "Son diamètre est multiplié par…", choices: [String(k), "beaucoup moins : " + r, String(Math.round(k / 2))], good: 1 },
+        calc: { label: "Diamètre en altitude (en m)", value: d * r },
+        reveal: "Le volume d'une sphère est proportionnel au cube du diamètre. Volume × " + k + " donne diamètre × " + M("\\sqrt[3]{" + k + "} = " + r) + ", car " + M(r + "^3 = " + k) + ". Le ballon passe de " + d + " m à " + M(d + " \\cdot " + r + " = " + d * r) + " m, puis il éclate et l'instrument redescend en parachute." };
+    } });
+  add({ key: "neurones", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et les conversions : nombre ÷ (secondes par an) donne des années.",
+    make() {
+      const n = pk([86, 100]), r = pk([2, 5, 10]), v = Math.round((n * 1e9) / r / 31536000);
+      return { titre: "Compter ses neurones", q: "Ton cerveau compte environ " + M(n + " \\cdot 10^9") + " neurones. Tu décides de les compter, à raison de " + r + " par seconde, jour et nuit, sans pause. Une année dure environ " + M("3{,}15 \\cdot 10^7") + " secondes.",
+        bet: { q: "Combien de temps te faudrait-il ?", choices: ["Quelques semaines", "Une vie entière", "Des centaines d'années ou plus"], good: 2 },
+        calc: { label: "Durée (en années, arrondie)", value: v, range: [Math.round(v * 0.97), Math.round(v * 1.03)] },
+        reveal: "Secondes : " + M(n + " \\cdot 10^9 \\div " + r + (r > 1 ? " = " + N(n / r, 1) + " \\cdot 10^9" : "")) + ". Années : " + M("\\div 3{,}15 \\cdot 10^7 \\approx " + N(v)) + ". Il faudrait environ " + T(v) + " ans !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
