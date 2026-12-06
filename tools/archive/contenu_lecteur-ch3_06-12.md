@@ -21,7 +21,8 @@ on resserre plutôt qu'on n'enrichit (aucune Manipule ni forme nouvelle).
 - Fusion de master 0dbfab7 (grades_annee).
 - ref_co : sci niveau 3 avait perdu la technique « écrire en notation scientifique » le 05.12 (renorm-petit remplacé par conv-renorm) :
   renorm-petit rétabli à côté de conv-renorm (vraie forme de niveau 3 : facteur < 1, l'exposant diminue). pythrec niveau 3 :
-  repereRect(true) (repere-rect2) ajoutée : 3 techniques, et la forme de TECH est de nouveau servie.
+  repereRect(true) (repere-rect2) ajoutée et rendue vraiment de niveau 3 (coordonnées demi-entières, carrés de décimaux ;
+  le 05.12 elle avait été retirée car identique au niveau 2) : 3 techniques, forme de TECH servie ; test questions#pyth11 adapté.
 - recalcul_frl : l'énoncé « versements » (src/fr_lycee.js) a « 5 % : 120 € » ; la regex de l'oracle n'acceptait pas le « : »
   (37 non reconnus) ; le désaccord venait du même énoncé. Vert après correction.
 

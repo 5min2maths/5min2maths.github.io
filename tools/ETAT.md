@@ -16,7 +16,7 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 
 ## /contenu 06.12 — tests rouges de master + lecteur critique, chapitre 3 de 11e (3D) (branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch3_06-12.md`)
 - Master 0dbfab7 fusionné (grades_annee).
-- ref_co : sci niveau 3 = conv-renorm + renorm-petit (rétabli) + somme + conversions ; pythrec niveau 3 + repereRect(true) (repere-rect2 servie).
+- ref_co : sci niveau 3 = conv-renorm + renorm-petit (rétabli) + somme + conversions ; pythrec niveau 3 + repereRect(true) (repere-rect2) rendue vraiment plus difficile (coordonnées demi-entières ; le 05.12 elle ne changeait que le ctx).
 - recalcul_frl : oracle des versements (suitesomme-3) accepte le « : » après le pourcentage (37 non reconnus + le désaccord).
 - Lecteur ch. 3 : 9 remarques sur 10 corrigées (indices par forme, pièges, corrigés, niveau 3 resserré, Retiens complétés) ;
   n° 5 repere3d-3-1 (milieu) GARDÉE : seule forme de milieu au niveau 3 (À DÉCIDER : forme nouvelle ou retrait) ;
