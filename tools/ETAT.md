@@ -30,6 +30,10 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   exécuté après le premier écran à chaque ouverture) ; (3) écrans rarement ouverts hors de start.js (6,6 Ko) : demande d'abord
   une liste commune des sources pour les 67 pages de test.
 - **Pour /contenu** : `HINT_VAR.vol` (riche_11c.js, lecteur ch. 3) n'est jamais posé (exécuté avant engine.js) : voir le rapport.
+- **Tests** : suite rapide (55 pages, dont poids avec les nouveaux plafonds et les 4 pages d'aperçu) verte sauf explo (trésor 1850,
+  déjà corrigé sur master par 886f8ed) ; dist/ démarre dans Chromium sans erreur (accueil affiché). **Suite complète NON lancée**
+  (verrou laissé à la publication, demande de la session principale) : à passer avant la fusion, en surveillant la nouvelle règle
+  « page sans résultat = ÉCHEC » (une page muette jusqu'ici apparaîtrait rouge : la marquer `<meta name="apercu">` si c'est voulu).
 
 ## /app 06.12 fin d'après-midi — parcours élève avant publication (branche agent/app-tests, FUSIONNABLE ce soir)
 - 6 profils (CH 9e, 11e, 1re Collège ; FR 6e, 3e, Tle) × 14 écrans à 360×640 (audit automatique) + 1440×900 et mode sombre

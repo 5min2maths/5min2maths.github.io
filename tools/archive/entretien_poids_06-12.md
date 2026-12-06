@@ -19,6 +19,14 @@ dans `tools/poids.md` § « Budget par classe ».
 4. **Faux vert de run_tests.sh** (ETAT du 05.12) : une page qui n'écrit aucun résultat compte désormais ÉCHEC, sauf page
    d'aperçu déclarée `<meta name="apercu">` (badges-screen, gallery, icone-parabole, lessons-gal).
 
+## Tests
+
+- Suite rapide (55 pages) sur 3dcb95e + e1183d6 : verte sauf explo (trésor « 1850 », contenu de master, corrigé par 886f8ed).
+  poids.html vert avec les nouveaux plafonds ; pages d'aperçu marquées : vertes.
+- dist/5min2maths.html dans Chromium sans interface : accueil affiché, aucune erreur « Uncaught ».
+- `HINT_VAR.vol` absent après chargement de toutes les sources (page jetable tests/_hintvar.html) : constat confirmé.
+- Suite complète : NON lancée (verrou réservé à la publication du 06.12 soir, puis arrêt demandé). À faire avant la fusion.
+
 ## Essayé, non retenu
 
 - HINT_VAR hors de l'écran d'entrée (morceau « 9 ») : nouvel élève 722 → 715, mais chaque classe +1 à +2 Ko (segment de
