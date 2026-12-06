@@ -2572,6 +2572,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée de la montée (en s)", value: v },
         reveal: M(h + " \\div " + s + (Number.isInteger(h / s) ? " = " : " \\approx ") + v) + " s. Sa vitesse vaut " + M(s + " \\cdot 3{,}6 = " + N(s * 3.6)) + " km/h : " + (s * 3.6 > 50 ? "plus vite qu'une voiture en ville, à la verticale !" : "comme un vélo rapide, mais à la verticale !") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 29) =====================
+  add({ key: "carremagique", fam: "enigme", uses: [], outil: "la somme des entiers : 1 + 2 + … + m = m(m + 1)/2, répartie également entre les n lignes.",
+    make() {
+      const n = pk([3, 4, 5]), m = n * n, S = (m * (m + 1)) / 2, v = S / n;
+      return { titre: "Le carré magique", q: "Dans un carré magique de " + n + " × " + n + " cases, on place les nombres de 1 à " + m + ", chacun une fois, de façon que chaque ligne, chaque colonne et chaque diagonale ait la même somme.",
+        bet: { q: "Peut-on connaître cette somme sans construire le carré ?", choices: ["Non, elle dépend de la disposition", "Oui, elle est toujours la même"], good: 1 },
+        calc: { label: "Somme de chaque ligne", value: v },
+        reveal: "La somme de tous les nombres est " + M("1 + 2 + \\dots + " + m + " = \\frac{" + m + " \\cdot " + (m + 1) + "}{2} = " + S) + ". Elle se partage également entre les " + n + " lignes : " + M(S + " \\div " + n + " = " + v) + ". Pas besoin de trouver le carré pour connaître sa somme magique !" };
+    } });
+  add({ key: "correspondances", fam: "paradoxe", uses: ["proba"], outil: "les probabilités d'événements indépendants : on multiplie ; « tout se passe bien » = 0,9 × 0,9 × …",
+    make() {
+      const n = pk([4, 5, 6]), p = pk([90, 95]), v = Math.round(((p / 100) ** n) * 1000) / 10;
+      return { titre: "Les correspondances", q: "Pour un long voyage, tu prends " + n + " trains et bus à la suite. Chacun est à l'heure avec une probabilité de " + pc(p) + ", indépendamment des autres. Il suffit d'un seul retard pour rater une correspondance.",
+        bet: { q: "Quelle est la probabilité que tout se passe bien ?", choices: ["Environ " + pc(p) + ", comme chaque trajet", "Nettement moins", "Plus, car les retards se compensent"], good: 1 },
+        calc: { label: "Probabilité que tout soit à l'heure (en %, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(p / 100) + "^{" + n + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ". Le risque de rater au moins une correspondance est donc d'environ " + pc(Math.round((100 - v) * 10) / 10) + ". Chaque maillon fiable ne suffit pas : la chaîne entière l'est beaucoup moins." };
+    } });
+  add({ key: "inflation", fam: "arnaque", uses: ["pct", "puiss"], outil: "les pourcentages répétés : une hausse de t % par an multiplie le prix par (1 + t/100) chaque année.",
+    make() {
+      const t = pk([2, 3]), n = pk([10, 20, 30]), v = Math.round(((1 + t / 100) ** n - 1) * 1000) / 10;
+      return { titre: "Les prix qui montent", q: "Les prix augmentent en moyenne de " + pc(t) + " par an. Un ami affirme : « En " + n + " ans, ça ne fait que " + pc(t * n) + " de hausse. »",
+        bet: { q: "A-t-il raison ?", choices: ["Oui, " + t + " × " + n + " = " + t * n, "Non, la hausse est plus grande", "Non, la hausse est plus petite"], good: 1 },
+        calc: { label: "Hausse totale en " + n + " ans (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Chaque année, les prix sont multipliés par " + M(N(1 + t / 100)) + " : en " + n + " ans, par " + M(N(1 + t / 100) + "^{" + n + "} \\approx " + N(1 + v / 100, 3)) + ", soit une hausse de " + pc(v) + " et non " + pc(t * n) + ". Les hausses s'appliquent aussi aux hausses précédentes." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
