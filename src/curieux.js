@@ -2926,6 +2926,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Température au sommet (en °C, au dixième)", value: v, round: 0.1 },
         reveal: "Baisse : " + M(N(h) + " \\div 100 \\cdot 0{,}65 = " + N(0.65 * h / 100)) + " °C. Au sommet : " + M(T0 + " - " + N(0.65 * h / 100) + " = " + N(v)) + " °C. " + (v < 0 ? "En dessous de zéro : c'est pour cela que les hauts sommets restent enneigés même en été." : "Juste au-dessus de zéro : la neige n'est pas loin.") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 47) =====================
+  add({ key: "boitepliee", fam: "paradoxe", uses: ["vol"], outil: "le volume du pavé : en découpant des carrés de côté x aux coins d'un carré de côté c, la boîte mesure (c − 2x) × (c − 2x) × x.",
+    make() {
+      const c = pk([24, 30, 36]), x = pk([2, 3, 4, 5, 6, 8].filter((t) => t !== c / 6)), v = (c - 2 * x) ** 2 * x, vb = (c - c / 3) ** 2 * (c / 6);
+      return { titre: "La boîte en carton", q: "Dans un carré de carton de " + M(c + "\\ \\text{cm}") + " de côté, on découpe un petit carré de " + M(x + "\\ \\text{cm}") + " à chaque coin, puis on relève les bords pour faire une boîte sans couvercle.",
+        bet: { q: "Si on découpait des carrés de " + M(c / 6 + "\\ \\text{cm}") + " à la place, la boîte contiendrait…", choices: ["Plus", "Moins", "Autant"], good: 0 },
+        calc: { label: "Volume de la boîte avec des carrés de " + x + " cm (en cm³)", value: v },
+        reveal: "Le fond mesure " + M(c + " - 2 \\cdot " + x + " = " + (c - 2 * x)) + " cm de côté, et la boîte " + x + " cm de haut : " + M((c - 2 * x) + " \\cdot " + (c - 2 * x) + " \\cdot " + x + " = " + N(v)) + " cm³. Avec " + c / 6 + " cm : " + M((c - c / 3) + " \\cdot " + (c - c / 3) + " \\cdot " + c / 6 + " = " + N(vb)) + " cm³, le plus grand volume possible. Trop petit, la boîte est plate ; trop grand, le fond rétrécit : le meilleur est entre les deux (on le trouve avec les fonctions, plus tard)." };
+    } });
+  add({ key: "arbreco2", fam: "fermi", uses: ["decdiv"], outil: "la multiplication et la division avec conversions : 1 kg = 1'000 g ; nombre d'arbres = émissions ÷ absorption d'un arbre.",
+    make() {
+      const e = pk([100, 120, 150]), d = pk([8000, 10000, 12000, 15000]), a = 25, kg = (e * d) / 1000, v = Math.round(kg / a);
+      return { titre: "Combien d'arbres ?", q: "Une voiture émet environ " + M(e + "\\ \\text{g}") + " de CO₂ par kilomètre et roule " + M(N(d) + "\\ \\text{km}") + " par an. Un arbre adulte absorbe en moyenne environ " + M(a + "\\ \\text{kg}") + " de CO₂ par an (c'est une estimation : cela dépend beaucoup de l'arbre).",
+        bet: { q: "Combien d'arbres faudrait-il pour absorber le CO₂ de cette voiture ?", choices: ["Un ou deux", "Quelques dizaines", "Des milliers"], good: 1 },
+        calc: { label: "Nombre d'arbres (arrondi à l'unité)", value: v, range: [v - 1, v + 1] },
+        reveal: "Émissions : " + M(e + " \\cdot " + N(d) + " = " + N(e * d)) + " g, soit " + M(N(kg) + "\\ \\text{kg}") + " par an. Arbres : " + M(N(kg) + " \\div " + a + " \\approx " + v) + ". Toute une petite forêt pour une seule voiture !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
