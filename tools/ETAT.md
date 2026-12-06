@@ -1417,3 +1417,7 @@ déménagement.
 - **Propositions en réserve** : `parents.md`, `syntheses.md`, `confidentialite.md`.
 - **Suivi quotidien** : `suivi/revues/AAAA-MM-JJ.md` (élèves Claude), `suivi/robot/resume.txt`, `suivi/tests_nuit/dernier.txt`,
   `commentaires_traites.txt`.
+
+## Session principale 06.12 soir
+- Minéraux v3 (agent/app 2c2e0e8) : seuils ★, turquoise et diamant à 30 semaines VALIDÉS par l'enseignant. Fusion après la publication du 06.12, publication avant le gel du 20.12 ; plafonds de poids 9–13 à relever à la fusion (+1–2 Ko gzip, signalé).
+- 60 histoires fusionnées (175) ; 11 trésors (lots 3–4) ; explo, hc_contenu, enonces, poids verts.
