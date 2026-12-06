@@ -2968,6 +2968,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée en années : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
         reveal: "Une année compte environ " + M("3{,}16 \\cdot 10^{7}") + " secondes. " + M("4 \\cdot 10^{26} \\div " + (t === 1 ? "1" : t === 1000 ? "10^{3}" : "10^{6}") + " \\div (3{,}16 \\cdot 10^{7}) \\approx " + N(ans / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " ans, alors que l'Univers a environ " + M("1{,}4 \\cdot 10^{10}") + " ans. Pourtant ce code se casse facilement : en français, la lettre la plus fréquente est le E. On compte les lettres du message chiffré, et on devine. Le nombre de clés ne suffit pas à faire un bon code !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 49) =====================
+  add({ key: "richter", fam: "paradoxe", uses: ["puiss"], outil: "les puissances de 10 : sur l'échelle de magnitude, un degré de plus multiplie l'amplitude des secousses par 10.",
+    make() {
+      const a = pk([4, 5, 6]), k = pk([2, 3]), v = 10 ** k;
+      return { titre: "Un séisme de magnitude " + (a + k), q: "La magnitude d'un séisme se mesure sur une échelle où chaque degré de plus multiplie par 10 l'amplitude des secousses enregistrées par les sismographes. Un séisme de magnitude " + a + " est ressenti ; un autre atteint la magnitude " + (a + k) + ".",
+        bet: { q: "Ses secousses sont-elles environ " + String(Math.round((a + k) / a * 10) / 10).replace(".", ",") + " fois plus amples, comme le rapport des magnitudes ?", choices: ["Oui", "Non, c'est beaucoup plus", "Non, c'est moins"], good: 1 },
+        calc: { label: "Par combien l'amplitude est-elle multipliée ?", value: v },
+        reveal: k + " degrés de plus : " + M("10^{" + k + "} = " + N(v)) + ". L'amplitude est multipliée par " + T(v) + ", et l'énergie libérée encore bien plus (environ 32 fois par degré). Une échelle « à puissances de 10 » permet de ranger sur quelques chiffres des séismes minuscules et gigantesques." };
+    } });
+  add({ key: "decibels", fam: "paradoxe", uses: ["puiss"], outil: "les puissances de 10 : 10 décibels de plus, c'est un son 10 fois plus intense ; 20 dB de plus, 10² = 100 fois.",
+    make() {
+      const [a, la, b, lb] = pk([[60, "une conversation", 80, "une rue très passante"], [60, "une conversation", 90, "une tondeuse à gazon"], [70, "un aspirateur", 100, "un concert dans la salle"], [40, "une bibliothèque", 80, "une rue très passante"], [80, "une rue très passante", 110, "le pied d'une enceinte de concert"]]), v = 10 ** ((b - a) / 10);
+      return { titre: "Les décibels trompent", q: "Le volume sonore se mesure en décibels (dB) : chaque fois qu'on ajoute 10 dB, l'intensité du son est multipliée par 10. " + la[0].toUpperCase() + la.slice(1) + " fait environ " + a + " dB, " + lb + " environ " + b + " dB.",
+        bet: { q: "Le son le plus fort est-il à peu près " + String(Math.round(b / a * 10) / 10).replace(".", ",") + " fois plus intense que l'autre ?", choices: ["Oui, comme le rapport des nombres", "Non, bien plus", "Non, moins"], good: 1 },
+        calc: { label: "Par combien l'intensité est-elle multipliée ?", value: v },
+        reveal: "Écart : " + (b - a) + " dB, soit " + (b - a) / 10 + " fois 10 dB : " + M("10^{" + (b - a) / 10 + "} = " + N(v)) + ". L'intensité est multipliée par " + T(v) + " ! C'est pourquoi on protège ses oreilles au-delà de 85 dB : quelques décibels de plus abîment beaucoup plus." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
