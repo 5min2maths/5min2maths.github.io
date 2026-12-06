@@ -1187,7 +1187,7 @@ const buzz = (ok) => { if (UI.vib && navigator.vibrate) try { navigator.vibrate(
 // ---- Installer l'app (21.11, faire revenir les élèves) ----
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (UI.installed) { UI.installed = false; uiSave(); } }); /* 29.11 (commentaire de l'auteur : « il n'y a plus l'option mettre sur l'écran d'accueil ») : le navigateur ne propose l'installation que si l'app n'est PAS installée ; une app désinstallée ne garde plus la carte cachée pour toujours */
-window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); storagePersist(true); }); /* 06.12 : stockage durable redemandé à l'installation */
+window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); storagePersist(true); });
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installHow = () => isIOS() ? "Dans Safari : touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>." : "Dans le menu du navigateur (<b>⋮</b> en haut à droite) : <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
@@ -1223,9 +1223,7 @@ const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).f
 // Après la première séance terminée, une seule fois et sans message : stockage « persistant » demandé au navigateur
 // (Chrome l'accorde ou le refuse sans rien afficher ; Safari selon ses propres critères). Firefox (hors iOS) affiche une
 // demande d'autorisation : on s'abstient. Résultat gardé dans UI.persisted (1 accordé, 0 refusé, "na" sans objet).
-/* 06.12 (/app, roadmap « stockage durable sur iPhone ») : aussi à l'installation (appinstalled, ou premier lancement de l'app
-   installée, quelques secondes après le premier écran), une seule fois de plus si le navigateur ne l'avait pas encore accordé :
-   l'app installée est le cas où Chrome et WebKit l'accordent (UI.persistInst = date de cette demande). */
+/* inst : une fois de plus à l'installation (tools/stockage.md) */
 function storagePersist(inst) {
   const encore = inst && UI.persisted !== 1 && !UI.persistInst;
   if (!encore && (UI.persistAsked || sessDone() < 1)) return;
@@ -1647,8 +1645,6 @@ function restoreFromHash() {
 // ---------------- Statistiques d'usage, appareil de l'auteur (22.11) ----------------
 // Mêmes sources que le point du jour (Apps Script) : testeurs (public) et activité (clé de lecture,
 // gardée seulement sur l'appareil de l'auteur). Les appareils de l'auteur n'envoient rien : ils ne sont pas comptés.
-/* 06.12 (/app, stockage durable) : état du stockage de CET appareil (sans réseau) : demande faite, résultat, et réponse
-   actuelle du navigateur (navigator.storage.persisted). */
 function appareilStock() {
   const p = UI.persisted, txt = p === 1 ? "accordé" : p === 0 ? "refusé" : p === "na" ? "sans objet (navigateur)" : "pas encore demandé";
   return `<h3>Cet appareil</h3><p class="small">Stockage durable : <b id="st-pers">${txt}</b>${UI.persistAsked ? ` (demandé le ${ddmm(UI.persistAsked)}${UI.persistInst ? `, redemandé à l'installation le ${ddmm(UI.persistInst)}` : ""})` : ""}</p>

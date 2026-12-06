@@ -8,6 +8,12 @@ Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusio
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## /app 06.12 soir — stockage durable sur iPhone (branche agent/app-ios, À FUSIONNER ; rapport `archive/app_ios_06-12.md`)
+- Déjà en place depuis le 26.11 : persist() après la 1re séance, carte iPhone dès la 2e séance (Plus tard = 2 semaines).
+- Ajouté : une demande de plus à l'installation (appinstalled ou 1er lancement installé, une fois, sans message) ; carte
+  « Cet appareil » dans Statistiques (auteur) ; cartes vides masquées sans clé. tools/stockage.md à jour ; tests/stockage.html
+  (section 1 bis). Planche : `5min2maths-presentation/controle/ios_06-12/index.html`.
+
 ## Session principale 06.12 soir — publication 938e3cd + branche histoires-365 (À FUSIONNER le 07.12)
 - Publié à 20 h 47 (niveau rapide, 52 pages vertes + test de chargement) : 321 histoires, 208 trésors, drapeaux, unités tapées.
 - tools/test_paquets.py mis à jour (répond à Devine avant d'attendre Visualise, ordre du 04.12) : il ne tournait qu'à la publication → /entretien 07.12 le met dans la suite normale, priorité de la publication sur le verrou, petits lots.
