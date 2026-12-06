@@ -2739,6 +2739,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée d'écoute (en heures, au centième)", value: v, round: 0.01 },
         reveal: "La durée est divisée par " + lab + " : " + M(h + " \\div " + N(k) + (Number.isInteger(h / k) ? " = " : " \\approx ") + N(v)) + " h. Tu gagnes " + M(N(Math.round((h - h / k) * 100) / 100)) + " h, soit " + pc(Math.round((1 - 1 / k) * 1000) / 10) + " du temps" + (k === 2 ? "." : ", et non " + pc(Math.round((k - 1) * 100)) + ".") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 36) =====================
+  add({ key: "scotch", fam: "fermi", uses: ["disque"], outil: "l'aire de l'anneau : π(R² − r²) ; la bande déroulée a la même aire, donc longueur = aire ÷ épaisseur.",
+    make() {
+      const [R, r] = pk([[4, 3], [5, 3.8], [3.5, 2.5]]), e = pk([0.05, 0.04]), A = Math.PI * (R * R - r * r), v = Math.round(A / (e / 10) / 100);
+      return { titre: "Le rouleau de ruban adhésif", q: "Un rouleau de ruban adhésif a un rayon extérieur de " + M(N(R) + "\\ \\text{cm}") + " et un trou de rayon " + M(N(r) + "\\ \\text{cm}") + ". Le ruban est épais de " + M(N(e) + "\\ \\text{mm}") + ".",
+        bet: { q: "Quelle longueur de ruban contient le rouleau ?", choices: ["Environ 1 m", "Quelques dizaines de mètres", "Plusieurs kilomètres"], good: 1 },
+        calc: { label: "Longueur du ruban (en m)", value: v, range: [Math.round(v * 0.95), Math.round(v * 1.05)] },
+        reveal: "Vu de côté, le ruban occupe un anneau d'aire " + M("\\pi(" + N(R) + "^2 - " + N(r) + "^2) \\approx " + N(A, 1)) + " cm². Déroulé, c'est un long rectangle de même aire et de largeur " + M(N(e) + "\\ \\text{mm} = " + N(e / 10) + "\\ \\text{cm}") + " : longueur " + M("\\approx " + N(A, 1) + " \\div " + N(e / 10) + " \\approx " + N(Math.round(A / (e / 10)))) + " cm, soit environ " + T(v) + " m." };
+    } });
+  add({ key: "eolienne", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : la puissance d'une éolienne est proportionnelle au cube de la vitesse du vent.",
+    make() {
+      const [a, b] = pk([[5, 10], [4, 8], [6, 9], [5, 15]]), v = Math.round(((b / a) ** 3) * 100) / 100;
+      return { titre: "Le vent double, l'éolienne…", q: "La puissance d'une éolienne est proportionnelle au <b>cube</b> de la vitesse du vent. Le vent passe de " + M(a + "\\ \\text{m/s}") + " à " + M(b + "\\ \\text{m/s}") + ".",
+        bet: { q: "Sa puissance est multipliée par…", choices: ["autant que le vent", "beaucoup plus que le vent", "un peu plus que le vent"], good: 1 },
+        calc: { label: "Facteur de puissance (au centième)", value: v, round: 0.01 },
+        reveal: "Vent multiplié par " + M("\\frac{" + b + "}{" + a + "}") + ", puissance multipliée par " + M("\\left(\\frac{" + b + "}{" + a + "}\\right)^3 \\approx " + N(v)) + ". C'est pourquoi on installe les éoliennes là où le vent est le plus fort (en altitude, en mer) : quelques mètres par seconde de plus changent tout." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
