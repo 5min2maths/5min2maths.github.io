@@ -73,7 +73,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "De combien de % a-t-il augmenté ? (au dixième)", value: Math.round(((v2 - v1) / v1) * 1000) / 10, round: 0.1 },
         reveal: "L'axe commence à " + base + ", pas à 0 : les barres ne montrent que ce qui dépasse " + base + ". En réalité, de " + v1 + " à " + v2 + " : " + M("\\frac{" + d + "}{" + v1 + "} \\approx " + N(d / v1, 3)) + ", soit " + pc(((v2 - v1) / v1) * 100, 1) + " d'augmentation." };
     } });
-  add({ key: "pizza", fam: "arnaque", uses: ["disque"], outil: "l'aire du disque : π · r². Doubler le nombre de pizzas ne double pas le diamètre !",
+  add({ key: "pizza", fam: "arnaque", uses: ["disque"], outil: "l'aire du disque : π × r². Doubler le nombre de pizzas ne double pas le diamètre !",
     make() {
       const [D, d] = pk([[40, 28], [30, 20], [32, 22], [36, 26], [34, 24]]), A1 = Math.PI * (D / 2) ** 2, A2 = 2 * Math.PI * (d / 2) ** 2;
       return { titre: "La grande ou les deux petites ?", q: "Même prix : une pizza de " + M(D + "\\ \\text{cm}") + " de diamètre, ou deux pizzas de " + M(d + "\\ \\text{cm}") + ".",
@@ -296,7 +296,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Calcule " + M("1 + 2 + 3 + \\dots + " + n), value: v },
         reveal: "Écris la somme deux fois, à l'endroit et à l'envers : " + M("(1 + " + n + ") + (2 + " + (n - 1) + ") + \\dots") + ". Chaque paire vaut " + M(n + 1) + ", et il y a " + M(n) + " paires : " + M(n + " \\cdot " + (n + 1) + " = " + N(n * (n + 1))) + ". C'est le double de la somme : " + M(N(n * (n + 1)) + " \\div 2 = " + N(v)) + "." };
     } });
-  add({ key: "carres", fam: "enigme", uses: [], outil: "le dénombrement méthodique : on compte les carrés taille par taille (1 · 1, 2 · 2, …).",
+  add({ key: "carres", fam: "enigme", uses: [], outil: "le dénombrement méthodique : on compte les carrés taille par taille (1 × 1, 2 × 2, …).",
     make() {
       const k = pk([3, 4, 5]), v = (k * (k + 1) * (2 * k + 1)) / 6, s = 150 / k;
       let g = ""; for (let i = 0; i <= k; i++) g += '<line x1="' + (75 + i * s) + '" y1="10" x2="' + (75 + i * s) + '" y2="160" class="f-line"/><line x1="75" y1="' + (10 + i * s) + '" x2="225" y2="' + (10 + i * s) + '" class="f-line"/>';
@@ -349,7 +349,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Quantité de " + ing + " pour " + p + " personnes (en " + u + ")", value: r6(v), round: 0.1 },
         reveal: "On passe par une personne : " + M(q0 + " \\div " + base + (Number.isInteger(q0 / base) ? " = " + q0 / base : " \\approx " + N(q0 / base, 2))) + " " + u + " chacune. Pour " + p + " : " + M(q0 + " \\div " + base + " \\cdot " + p + " = " + N(v, 1)) + " " + u + ". Le seuil du pari ajoutait 50 " + u + " par personne de plus : ce n'est pas proportionnel !" };
     } });
-  add({ key: "pente", fam: "quotidien", uses: ["echelle"], outil: "la pente en % : dénivelé ÷ distance horizontale · 100.",
+  add({ key: "pente", fam: "quotidien", uses: ["echelle"], outil: "la pente en % : dénivelé ÷ distance horizontale × 100.",
     make() {
       const p = pk([8, 10, 12, 15]), d = pk([1.5, 2, 2.5, 3]), v = (p / 100) * d * 1000;
       return { titre: "Le panneau de montagne", q: "Un panneau annonce une pente de " + pc(p) + " sur " + M(N(d) + "\\ \\text{km}") + " (distance horizontale).",
@@ -442,7 +442,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Probabilité d'obtenir " + k + " fois de suite " + what[1] + " (fraction)", value: 1 / 2 ** k },
         reveal: "Chaque lancer a une chance sur deux : " + M("\\left(\\frac{1}{2}\\right)^{" + k + "} = \\frac{1}{" + 2 ** k + "}") + ". Une telle série est rare… mais une fois qu'elle a eu lieu, le lancer suivant reste à " + M("\\frac{1}{2}") + " : " + what[0] + " ne se souvient de rien. Croire le contraire, c'est « l'erreur du joueur »." };
     } });
-  add({ key: "photo", fam: "paradoxe", uses: [], outil: "l'agrandissement : si chaque côté est multiplié par k, l'aire est multipliée par k · k.",
+  add({ key: "photo", fam: "paradoxe", uses: [], outil: "l'agrandissement : si chaque côté est multiplié par k, l'aire est multipliée par k × k.",
     make() {
       const [a, b] = pk([[10, 15], [9, 13], [13, 18]]), k = pk([2, 3]);
       return { titre: "Le poster", q: "Tu fais agrandir une photo de " + M(a) + " cm sur " + M(b) + " cm pour en faire un poster : chaque côté est multiplié par " + M(k) + ".",
@@ -523,7 +523,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur réelle du sentier (en km)", value: km },
         reveal: M(d + " \\cdot 50\\text{'}000 = " + N(d * 50000)) + " cm = " + M(N(km)) + " km. À 4 km/h : " + M(N(km) + " \\div 4 = " + N(h, 3)) + " h, soit environ " + Math.floor(h) + " h " + String(Math.round((h % 1) * 60)).padStart(2, "0") + " (sans les pauses ni la montée !)." };
     } });
-  add({ key: "addition", fam: "quotidien", uses: ["pct"], outil: "les pourcentages et la distributivité : (T · 1,1) ÷ k = (T ÷ k) · 1,1.",
+  add({ key: "addition", fam: "quotidien", uses: ["pct"], outil: "les pourcentages et la distributivité : (T × 1,1) ÷ k = (T ÷ k) × 1,1.",
     make() {
       const T = pk([63.2, 87.6, 124.8, 146.4]), k = pk([3, 4, 5]), v = (T * 1.1) / k;
       return { titre: "Partager l'addition", q: "Au restaurant, l'addition est de " + chf(T) + " pour " + M(k) + " amis. Vous voulez ajouter " + pc(10) + " de pourboire et partager équitablement.",
@@ -531,7 +531,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien paie chacun ? (en CHF, au centime)", value: r6(v), round: 0.01 },
         reveal: "Avant : " + M(N(T) + " \\cdot 1{,}1 = " + N(T * 1.1)) + ", puis " + M("\\div " + k) + " : " + M(N(v, 2)) + " CHF. Après : " + M(N(T) + " \\div " + k + " = " + N(T / k, 2)) + ", puis " + M("\\cdot 1{,}1") + " : le même résultat. Multiplier et diviser, l'ordre n'y change rien." };
     } });
-  add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 · la moyenne visée.",
+  add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 × la moyenne visée.",
     make() {
       const c = pk([[4, 4.5, 4.5], [3.5, 4, 4.5], [5, 4.5, 5], [4.5, 5.5, 5], [3.5, 5, 4.5], [5.5, 5, 5.5]]), [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
       return { titre: "La note qu'il te faut", q: "Tu as eu " + M(N(n1)) + " et " + M(N(n2)) + " aux deux premiers tests (même poids). Tu vises une moyenne de " + M(N(t)) + " avec le 3e test.",
@@ -541,7 +541,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   /* 03.12 (commentaire cur-peinture-9zt : « mettre le plafond pour coller plus au réel ») : murs ET plafond ; choix du pari
      autour de la bonne réponse (le nombre de pots dépasse 5 avec le plafond). */
-  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre · hauteur) et du plafond (longueur · largeur), puis la proportionnalité (litres par m²).",
+  add({ key: "peinture", fam: "quotidien", uses: ["prop"], outil: "l'aire des murs (périmètre × hauteur) et du plafond (longueur × largeur), puis la proportionnalité (litres par m²).",
     make() {
       const [L, l] = pk([[4, 3], [3.5, 3], [3, 3], [4.5, 3.5]]), h = 2.5, Sm = 2 * (L + l) * h, Sp = L * l, S = Sm + Sp, lit = (2 * S) / 10, pots = Math.ceil(lit / 2.5 - 1e-9), o = pk([1, 2]);
       return { titre: "Repeindre ta chambre", q: "Ta chambre mesure " + M(N(L) + "\\ \\text{m} \\times " + N(l) + "\\ \\text{m}") + ", avec " + M("2{,}5\\ \\text{m}") + " de hauteur. Tu repeins les quatre murs et le plafond (on oublie la fenêtre et la porte), en deux couches. Un litre de peinture couvre " + M("10\\ \\text{m}^2") + " ; la peinture se vend en pots de " + M("2{,}5\\ \\text{L}") + ".",
@@ -591,7 +591,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Pourcentage de réussite de Sam sur tous ses tirs (au dixième)", value: r6(tB), round: 0.1 },
         reveal: "Sam : " + M("\\frac{" + (B.m2 + B.m3) + "}{" + (B.n2 + B.n3) + "} \\approx " + N(tB, 1) + "\\,\\%") + ". Alex : " + M("\\frac{" + (A.m2 + A.m3) + "}{" + (A.n2 + A.n3) + "} \\approx " + N(tA, 1) + "\\,\\%") + ". Alex tente surtout des tirs à 3 points, les plus difficiles ; Sam surtout des tirs à 2 points. Être meilleur dans chaque catégorie ne suffit pas : la répartition compte." };
     } });
-  add({ key: "orange", fam: "paradoxe", uses: ["volcone"], outil: "le volume de la boule, V = 4/3 · π · r³ : quand le rayon est multiplié par k, le volume est multiplié par k³.",
+  add({ key: "orange", fam: "paradoxe", uses: ["volcone"], outil: "le volume de la boule, V = 4/3 × π × r³ : quand le rayon est multiplié par k, le volume est multiplié par k³.",
     make() {
       const [f, D, e] = pk([["une orange", 7, 0.5], ["une orange", 8, 0.7], ["un pamplemousse", 12, 1], ["une mandarine", 6, 0.4]]), R0 = D / 2, ri = R0 - e, v = r6(100 * (1 - (ri / R0) ** 3));
       return { titre: "L'orange épluchée", q: "Tu épluches " + f + " bien " + (f.startsWith("une") ? "ronde" : "rond") + " de " + M(N(D) + "\\ \\text{cm}") + " de diamètre. Sa peau a une épaisseur de " + M(N(e) + "\\ \\text{cm}") + ".",
@@ -618,7 +618,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de photos (arrondi)", value: Math.round(v), range: [v * 0.95, v * 1.05] },
         reveal: M(G + " \\cdot 1\\text{'}000 = " + N(G * 1000)) + " Mo, puis " + M(N(G * 1000) + " \\div " + N(p) + " \\approx " + N(Math.round(v))) + " photos. Une vidéo, elle, remplit la mémoire bien plus vite." };
     } });
-  add({ key: "hirondelle", fam: "enigme", uses: ["vitesse"], outil: "la vitesse : inutile de suivre les allers-retours, il suffit de connaître la durée du vol (distance = vitesse · durée).",
+  add({ key: "hirondelle", fam: "enigme", uses: ["vitesse"], outil: "la vitesse : inutile de suivre les allers-retours, il suffit de connaître la durée du vol (distance = vitesse × durée).",
     make() {
       const v = pk([12, 20]), D = pk([12, 18, 24, 30, 36]), [w, a] = pk([[50, "Une hirondelle"], [30, "Un petit drone"]]), t = D / (2 * v), d = r6(w * t);
       return { titre: "L'hirondelle et les deux cyclistes", q: "Deux cyclistes sont à " + M(D + "\\ \\text{km}") + " l'un de l'autre et roulent l'un vers l'autre, chacun à " + M(v + "\\ \\text{km/h}") + ". " + a + " part du premier, vole à " + M(w + "\\ \\text{km/h}") + " jusqu'au second, fait demi-tour, et ainsi de suite jusqu'à ce que les cyclistes se croisent.",
@@ -634,7 +634,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre minimal de traversées", value: 7 },
         reveal: "1. " + c + " passe ; 2. retour à vide ; 3. " + l + " passe ; 4. on <b>ramène</b> " + c + " ; 5. " + x + " passe ; 6. retour à vide ; 7. " + c + " passe. Total : 7 traversées. Cette énigme figure déjà dans un recueil d'Alcuin, un savant de l'époque de Charlemagne, vers l'an 800." };
     } });
-  add({ key: "cadenas", fam: "enigme", uses: ["puiss"], outil: "le dénombrement : 10 chiffres possibles sur chaque roue, donc 10 · 10 · 10 = 10³ codes pour 3 roues.",
+  add({ key: "cadenas", fam: "enigme", uses: ["puiss"], outil: "le dénombrement : 10 chiffres possibles sur chaque roue, donc 10 × 10 × 10 = 10³ codes pour 3 roues.",
     make() {
       const n = pk([3, 4]), s = pk([2, 3, 5]), codes = 10 ** n, m = r6((codes * s) / 60);
       return { titre: "Le cadenas à code", q: "Tu as oublié le code de ton cadenas : " + M(n) + " roues, chacune avec les chiffres de 0 à 9. Tu essaies les codes un par un, un toutes les " + M(s) + " secondes.",
@@ -790,7 +790,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Fais le tour avec le nombre " + x + " : combien vaut A − B ?", value: a * a },
         reveal: "A = " + M("(" + x + " + " + a + ")^2 = " + N((x + a) ** 2)) + " et B = " + M("(" + x + " + " + 2 * a + ") \\cdot " + x + " = " + N(x * (x + 2 * a))) + ", donc " + M("A - B = " + a * a) + ". Avec " + M("x") + " : " + M("(x + " + a + ")^2 - x(x + " + 2 * a + ") = x^2 + " + 2 * a + "x + " + a * a + " - x^2 - " + 2 * a + "x = " + a * a) + ". Le nombre choisi disparaît : le résultat est toujours " + a * a + "." };
     } });
-  add({ key: "cadre", fam: "paradoxe", uses: ["probeq2"], outil: "un problème du 2e degré : (L + 2x)(l + 2x) = 2 · L · l, puis la formule (ou la factorisation).",
+  add({ key: "cadre", fam: "paradoxe", uses: ["probeq2"], outil: "un problème du 2e degré : (L + 2x)(l + 2x) = 2 × L × l, puis la formule (ou la factorisation).",
     make() {
       const [l, L] = pk([[12, 18], [16, 24], [20, 30], [24, 36], [28, 42]]), x = l / 4, b = (L + l) / 2, c = (L * l) / 4;
       return { titre: "Le cadre aussi grand que la photo", q: "Tu encadres une photo de " + M(l + "\\ \\text{cm}") + " sur " + M(L + "\\ \\text{cm}") + " avec un cadre de même largeur " + M("x") + " tout autour. Tu veux que le cadre seul ait la même aire que la photo.",
@@ -798,7 +798,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Largeur " + M("x") + " du cadre (en cm)", value: x },
         reveal: "Photo et cadre ensemble : " + M("(" + L + " + 2x)(" + l + " + 2x) = 2 \\cdot " + L * l) + ". En développant : " + M("4x^2 + " + 2 * (L + l) + "x - " + L * l + " = 0") + ", soit " + M("x^2 + " + b + "x - " + c + " = 0") + ", donc " + M("(x - " + N(x) + ")(x + " + N(b + x) + ") = 0") + " : " + M("x = " + N(x)) + " cm (l'autre solution est négative). Un cadre étroit suffit, car il fait tout le tour." };
     } });
-  add({ key: "cornet", fam: "paradoxe", uses: ["volcone", "simil"], outil: "le volume du cône, V = π · r² · h ÷ 3, et les similitudes : à mi-hauteur, le petit cône est une réduction de rapport 1/2, donc de volume (1/2)³ = 1/8.",
+  add({ key: "cornet", fam: "paradoxe", uses: ["volcone", "simil"], outil: "le volume du cône, V = π × r² × h ÷ 3, et les similitudes : à mi-hauteur, le petit cône est une réduction de rapport 1/2, donc de volume (1/2)³ = 1/8.",
     make() {
       const [r, h] = pk([[3, 9], [4, 12], [4, 10], [5, 12], [3, 10]]), V = (Math.PI * r * r * h) / 3, v = V / 8, what = pk(["Un verre à cocktail", "Un gobelet conique en papier", "Une flûte conique"]);
       return { titre: "À moitié plein ?", q: what + " a la forme d'un cône pointe en bas : rayon " + M(r + "\\ \\text{cm}") + " en haut, profondeur " + M(h + "\\ \\text{cm}") + ". On le remplit jusqu'à la moitié de sa profondeur.",
@@ -849,7 +849,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "À quelle distance horizontale " + M("x") + " (en m) touche-t-il la colline ?", value: x },
         reveal: M((b === 1 ? "" : N(b)) + "x - " + N(c) + "x^2 = " + N(m) + "x") + " donne " + M("x(" + N(r6(b - m)) + " - " + N(c) + "x) = 0") + " : " + M("x = 0") + " (le départ) ou " + M("x = " + N(r6(b - m)) + " \\div " + N(c) + " = " + N(x)) + " m. Sur terrain plat (" + M("y = 0") + "), il irait jusqu'à " + M(N(xf)) + " m : la colline l'arrête plus tôt." };
     } });
-  add({ key: "nuages", fam: "fermi", uses: ["trigo"], outil: "la trigonométrie du triangle rectangle : hauteur = distance · tan(angle).",
+  add({ key: "nuages", fam: "fermi", uses: ["trigo"], outil: "la trigonométrie du triangle rectangle : hauteur = distance × tan(angle).",
     make() {
       const d = pk([300, 400, 500, 600]), a = pk([55, 60, 65, 70]), h = d * Math.tan((a * Math.PI) / 180);
       return { titre: "La hauteur des nuages", q: "Avant les appareils laser, on mesurait la nuit la base des nuages sur les aérodromes avec un projecteur : il éclaire verticalement, et la tache de lumière se voit sur les nuages. Un observateur, à " + M(d + "\\ \\text{m}") + " du projecteur, voit la tache sous un angle de " + M(a + "°") + " au-dessus de l'horizontale.",
@@ -857,7 +857,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Hauteur de la base des nuages (en m)", value: Math.round(h), range: [h * 0.97, h * 1.03] },
         reveal: "Projecteur, observateur et tache forment un triangle rectangle : " + M("\\tan " + a + "° = \\frac{h}{" + d + "}") + ", donc " + M("h = " + d + " \\cdot \\tan " + a + "° \\approx " + N(Math.round(h))) + " m. Une seule distance et un seul angle suffisent." };
     } });
-  add({ key: "taxis", fam: "quotidien", uses: ["modaff"], outil: "la modélisation par des fonctions du premier degré : prix = prise en charge + prix au km · distance ; les deux droites se coupent au prix égal.",
+  add({ key: "taxis", fam: "quotidien", uses: ["modaff"], outil: "la modélisation par des fonctions du premier degré : prix = prise en charge + prix au km × distance ; les deux droites se coupent au prix égal.",
     make() {
       const [A0, pA, B0, pB] = pk([[10, 3, 4, 3.5], [9, 3.2, 5, 3.7], [13, 2.8, 6, 3.3], [8, 3, 5, 3.5], [11, 2.9, 5, 3.5]]), d = r6((A0 - B0) / (pB - pA));
       let D; do D = R.int(3, 20); while (Math.abs(D - d) < 2);
@@ -875,7 +875,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         reveal: "Avec " + M("x = 0{,}" + s + s + "\\ldots") + " : " + M("100x = " + ab + "{,}" + s + s + "\\ldots") + ". En soustrayant, les décimales s'annulent : " + M("99x = " + ab) + ", donc " + M("x = \\frac{" + ab + "}{99} = \\frac{" + ab / g + "}{" + den + "}") + ". Tout nombre décimal périodique est rationnel. La même astuce montre que " + M("0{,}999\\ldots = 1") + " !" };
     } });
   // --- 2e Collège ---
-  add({ key: "chiffres2", fam: "enigme", uses: ["log"], outil: "le logarithme décimal : un entier N a ⌊log N⌋ + 1 chiffres, et log 2ⁿ = n · log 2 ≈ n · 0,30103.",
+  add({ key: "chiffres2", fam: "enigme", uses: ["log"], outil: "le logarithme décimal : un entier N a ⌊log N⌋ + 1 chiffres, et log 2ⁿ = n × log 2 ≈ n × 0,30103.",
     make() {
       const [n, ctx] = pk([[64, "le nombre de clés possibles d'un code secret de 64 bits"], [128, "le nombre d'adresses IPv6 possibles sur Internet"], [256, "le nombre de clés d'un chiffrement AES-256"], [100, "le nombre de façons de répondre à un QCM de 100 questions vrai-faux"]]), L = n * Math.log10(2), dg = Math.floor(L) + 1;
       return { titre: "Combien de chiffres ?", q: M("2^{" + n + "}") + " : c'est " + ctx + ". Aucune calculatrice ordinaire ne l'affiche en entier.",
@@ -893,7 +893,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Abscisse " + M("x") + " de ta position (en km)", value: P[0] },
         reveal: "Cercles : " + M("x^2 + y^2 = " + r1 * r1) + " et " + M("(x - " + d + ")^2 + y^2 = " + r2 * r2) + ". En soustrayant : " + M(2 * d + "x - " + d * d + " = " + (r1 * r1 - r2 * r2)) + ", donc " + M("x = " + P[0]) + ", puis " + M("y^2 = " + (r1 * r1 - P[0] * P[0])) + " et " + M("y = " + P[1]) + ". Deux cercles se coupent en deux points : il faut une troisième information. Le GPS fait de même avec des sphères autour des satellites (et un satellite de plus pour corriger l'horloge du récepteur)." };
     } });
-  add({ key: "cafeine", fam: "quotidien", uses: ["expo"], outil: "la décroissance exponentielle : avec une demi-vie de 5 h, la quantité restante vaut m₀ · (1/2)^(t/5).",
+  add({ key: "cafeine", fam: "quotidien", uses: ["expo"], outil: "la décroissance exponentielle : avec une demi-vie de 5 h, la quantité restante vaut m₀ × (1/2)^(t/5).",
     make() {
       const [D, what] = pk([[80, "un expresso"], [80, "une canette de boisson énergisante (25 cL)"], [160, "deux expressos"], [90, "une grande tasse de café filtre"]]), H = pk([15, 16, 17]), t = 22 - H, m = D * 0.5 ** (t / 5);
       return { titre: "Le café de l'après-midi", q: "À " + H + " h, un adulte boit " + what + ", soit environ " + M(D + "\\ \\text{mg}") + " de caféine. Le corps en élimine la moitié en 5 heures environ (la demi-vie varie de 3 à 7 heures selon les personnes). Il se couche à 22 h.",
@@ -985,7 +985,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée du croisement (en s, au dixième)", value: t, round: 0.1 },
         reveal: "En sens inverse, les vitesses s'additionnent : " + M(v1 + " + " + v2 + " = " + (v1 + v2)) + " km/h, soit " + M(N(v1 + v2) + " \\div 3{,}6 \\approx " + N((v1 + v2) / 3.6, 2)) + " m/s. Pour se quitter, les deux trains doivent « glisser » l'un contre l'autre de toute leur longueur : " + M("2 \\cdot " + L + " = " + 2 * L) + " m. Durée : " + M(2 * L + " \\div " + N((v1 + v2) / 3.6, 2) + " \\approx " + N(t)) + " s." };
     } });
-  add({ key: "rouevelo", fam: "fermi", uses: ["disque"], outil: "le périmètre du cercle : à chaque tour, la roue avance de π · d.",
+  add({ key: "rouevelo", fam: "fermi", uses: ["disque"], outil: "le périmètre du cercle : à chaque tour, la roue avance de π × d.",
     make() {
       const D = pk([5, 10, 20, 42.195]), d = pk([0.66, 0.7, 0.73]), n = (D * 1000) / (Math.PI * d), v = Math.round(n / 10) * 10;
       return { titre: "La roue du vélo", q: "La roue d'un vélo de route mesure environ " + M(N(d) + "\\ \\text{m}") + " de diamètre, pneu compris. Tu parcours " + (D === 42.195 ? "la distance d'un marathon, " + M("42{,}195\\ \\text{km}") : M(D + "\\ \\text{km}")) + ".",
@@ -993,7 +993,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de tours (à la dizaine près)", value: v, round: 10 },
         reveal: "Un tour fait avancer le vélo du périmètre de la roue : " + M("\\pi \\cdot " + N(d) + " \\approx " + N(Math.PI * d, 3)) + " m. Nombre de tours : " + M(N(D * 1000) + " \\div " + N(Math.PI * d, 3) + " \\approx " + N(Math.round(n))) + "." };
     } });
-  add({ key: "piscine", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé (L · l · h), la conversion 1 m³ = 1'000 L et la division.",
+  add({ key: "piscine", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé (L × l × h), la conversion 1 m³ = 1'000 L et la division.",
     make() {
       const q = pk([15, 20, 25, 30]), V = 50 * 25 * 2, j = Math.round(((V * 1000) / q / 60 / 24) * 10) / 10;
       return { titre: "Remplir la piscine au tuyau", q: "Un bassin olympique mesure 50 m sur 25 m, avec au moins 2 m de profondeur : on compte 2 m. Tu le remplis avec un tuyau d'arrosage qui débite " + M(q + "\\ \\text{L}") + " par minute, jour et nuit.",
@@ -1029,7 +1029,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de verres (à l'unité)", value: v, round: 1 },
         reveal: M(B + "\\ \\text{L} = " + N(B * 100) + "\\ \\text{cL}") + ", et " + M(N(B * 100) + " \\div " + g + " \\approx " + N(v)) + " verres. Un bain consomme autant d'eau que ce que boit une personne en deux à trois mois." };
     } });
-  add({ key: "rampe", fam: "quotidien", uses: ["pct"], outil: "la pente en % : dénivelé = pente · longueur horizontale, donc longueur = dénivelé ÷ pente.",
+  add({ key: "rampe", fam: "quotidien", uses: ["pct"], outil: "la pente en % : dénivelé = pente × longueur horizontale, donc longueur = dénivelé ÷ pente.",
     make() {
       const h = pk([12, 15, 18, 24, 30]), p = pk([6, 8]), L = Math.round(h / (p / 100)) / 100;
       return { titre: "Une rampe pour une marche", q: "Pour qu'une personne en fauteuil roulant puisse monter une marche de " + M(h + "\\ \\text{cm}") + ", on construit une rampe dont la pente ne dépasse pas " + pc(p) + ".",
@@ -1037,7 +1037,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur horizontale minimale (en m, au centième)", value: L, round: 0.01 },
         reveal: "Une pente de " + p + " % : on monte de " + p + " cm pour 100 cm à l'horizontale. " + M(h + " \\div " + N(p / 100) + " = " + N(h / (p / 100))) + " cm, soit environ " + T(L) + " m. Une seule marche demande déjà une longue rampe : c'est pourquoi les entrées sans marche comptent tant." };
     } });
-  add({ key: "monnaie", fam: "enigme", uses: [], outil: "la recherche systématique : avec deux valeurs a et b sans diviseur commun, le plus grand montant impossible vaut a · b − a − b.",
+  add({ key: "monnaie", fam: "enigme", uses: [], outil: "la recherche systématique : avec deux valeurs a et b sans diviseur commun, le plus grand montant impossible vaut a × b − a − b.",
     make() {
       const [a, b] = pk([[3, 5], [3, 7], [4, 5], [4, 7], [5, 7], [5, 8], [3, 8]]), F = a * b - a - b;
       return { titre: "Le distributeur sans monnaie", q: "Un vieux distributeur n'accepte que des jetons de " + a + " et de " + b + " points, et ne rend jamais la monnaie : il faut payer le prix exact.",
@@ -1061,7 +1061,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Hausse du prix au kilo (en %, au dixième)", value: Math.round(hausse * 10) / 10, round: 0.1 },
         reveal: "Pour un prix P, le prix au gramme passe de " + M("\\frac{P}{" + m0 + "}") + " à " + M("\\frac{P}{" + m1 + "}") + " : il est multiplié par " + M("\\frac{" + m0 + "}{" + m1 + "} \\approx " + N(m0 / m1, 3)) + ", soit une hausse d'environ " + pc(hausse, 1) + ". On appelle cela la « réduflation » : la hausse se calcule sur la nouvelle masse, plus petite, donc elle dépasse la baisse." };
     } });
-  add({ key: "fahrenheit", fam: "quotidien", uses: ["eq1"], outil: "les fonctions du premier degré : °F = 1,8 · °C + 32 ; une équation donne la température égale dans les deux échelles.",
+  add({ key: "fahrenheit", fam: "quotidien", uses: ["eq1"], outil: "les fonctions du premier degré : °F = 1,8 × °C + 32 ; une équation donne la température égale dans les deux échelles.",
     make() {
       const C = pk([20, 25, 30, 37, -10, 15]), F = r6(1.8 * C + 32);
       return { titre: "Celsius ou Fahrenheit ?", q: "Aux États-Unis, la météo annonce les températures en degrés Fahrenheit : " + M("°F = 1{,}8 \\cdot °C + 32") + ". Ici, il fait " + M(C + "\\ °C") + ".",
@@ -1086,7 +1086,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
       return { titre: "Combien de fourmis pour toi ?", q: "En 2022, des chercheurs ont estimé le nombre de fourmis sur Terre à environ " + M("2 \\cdot 10^{16}") + ". Il y a environ " + M(N(H) + " \\cdot 10^{9}") + " êtres humains.",
         bet: { q: "Combien de fourmis par être humain, environ ?", choices: ["environ 2'500", "environ 2,5 millions", "environ 2,5 milliards"], good: 1 },
         calc: { label: "Fourmis par être humain, en millions (au dixième)", value: v, round: 0.1 },
-        reveal: M("\\frac{2 \\cdot 10^{16}}{" + N(H) + " \\cdot 10^{9}} = \\frac{2}{" + N(H) + "} \\cdot 10^{7} \\approx " + N(v) + " \\cdot 10^{6}") + " : environ " + N(v) + " millions de fourmis pour chacun de nous. Leur masse totale dépasserait celle de tous les oiseaux et mammifères sauvages réunis." };
+        reveal: M("\\frac{2 \\cdot 10^{16}}{" + N(H) + " \\cdot 10^{9}} = \\frac{2}{" + N(H) + "} \\cdot 10^{7} \\approx " + N(v) + " \\cdot 10^{6}") + " : environ " + T(v) + " millions de fourmis pour chacun de nous. Leur masse totale dépasserait celle de tous les oiseaux et mammifères sauvages réunis." };
     } });
   add({ key: "rebond", fam: "paradoxe", uses: ["suitegeom"], outil: "les suites géométriques : la somme 1 + r + r² + … vaut 1/(1 − r) quand 0 < r < 1 ; une infinité de rebonds, une distance finie.",
     make() {
@@ -1201,7 +1201,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre d'années bissextiles de " + a + " à " + b + " (inclus)", value: v },
         reveal: "On compte les multiples de 4 entre " + a + " et " + b + ", puis on retire les fins de siècle non divisibles par 400 (1900, 2100, 2200 selon l'intervalle). Résultat : " + v + ". 2000 est divisible par 400 : elle était bissextile. La règle colle l'année du calendrier à celle du Soleil (environ 365,2425 jours)." };
     } });
-  add({ key: "livres", fam: "enigme", uses: [], outil: "le dénombrement : n objets se rangent de n · (n − 1) · … · 2 · 1 façons (on note n!, « factorielle n »).",
+  add({ key: "livres", fam: "enigme", uses: [], outil: "le dénombrement : n objets se rangent de n × (n − 1) × … × 2 × 1 façons (on note n!, « factorielle n »).",
     make() {
       const n = pk([4, 5, 6, 7]); let v = 1; for (let i = 2; i <= n; i++) v *= i;
       const prod = Array.from({ length: n }, (_, i) => n - i).join(" \\cdot ");
@@ -1300,7 +1300,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Coût total : imprimante et cartouches (en CHF)", value: v },
         reveal: "Cartouches : " + M(N(pages) + " \\div " + n + " = " + N(pages / n)) + ", soit " + M(N(pages / n) + " \\cdot " + C + " = " + N((pages / n) * C)) + " CHF. Total : " + M(Pi + " + " + N((pages / n) * C) + " = " + N(v)) + " CHF, soit environ " + M(N((100 * v) / pages, 1)) + " centimes par page. L'imprimante est presque donnée : le fabricant se rattrape sur l'encre." };
     } });
-  add({ key: "assurance", fam: "arnaque", uses: ["pct", "proba"], outil: "les probabilités : comparer ce que coûte l'assurance au coût moyen du risque (probabilité · coût de la réparation).",
+  add({ key: "assurance", fam: "arnaque", uses: ["pct", "proba"], outil: "les probabilités : comparer ce que coûte l'assurance au coût moyen du risque (probabilité × coût de la réparation).",
     make() {
       const m = pk([7, 8, 9, 10]), mois = 24, R0 = pk([200, 250, 300]), p = pk([10, 15, 20]), v = m * mois, moy = (R0 * p) / 100;
       return { titre: "L'assurance du téléphone", q: "Pour ton nouveau téléphone, le vendeur propose une assurance casse à " + chf(m) + " par mois pendant 2 ans. Une réparation d'écran coûte environ " + chf(R0) + ", et environ " + pc(p) + " des téléphones ont l'écran cassé en 2 ans.",
@@ -1417,7 +1417,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur poussée en " + Y + " ans (en m)", value: v, range: [v * 0.95, v * 1.05] },
         reveal: M("3{,}5 \\cdot 12 \\cdot " + Y + " = " + N(3.5 * 12 * Y)) + " mm, soit " + M(N(v)) + " m. En vrai, un ongle très long se casse ou s'enroule bien avant : les records du monde dépassent rarement un mètre par ongle." };
     } });
-  add({ key: "airclasse", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé et la masse volumique : masse = volume · masse volumique (air : environ 1,2 kg par m³).",
+  add({ key: "airclasse", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé et la masse volumique : masse = volume × masse volumique (air : environ 1,2 kg par m³).",
     make() {
       const [L, l] = pk([[8, 7], [9, 6], [10, 8], [7, 6]]), h = 3, V = L * l * h, v = r6(1.2 * V);
       return { titre: "Le poids de l'air", q: "Ta salle de classe mesure " + M(L + "\\ \\text{m} \\times " + l + "\\ \\text{m}") + ", avec " + M("3\\ \\text{m}") + " de hauteur. Un mètre cube d'air a une masse d'environ " + M("1{,}2\\ \\text{kg}") + ".",
@@ -1433,7 +1433,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Sirop à verser (en cl, au dixième)", value: v, round: 0.1 },
         reveal: "1 part de sirop et " + k + " parts d'eau : " + (k + 1) + " parts en tout. Une part : " + M(N(V * 100) + " \\div " + (k + 1) + " \\approx " + N(v)) + " cl de sirop, et le reste d'eau. Le piège : diviser par " + k + " au lieu de " + (k + 1) + "." };
     } });
-  add({ key: "pointure", fam: "quotidien", uses: ["affine"], outil: "les fonctions affines : pointure = 1,5 · (longueur du pied + 1,5) ; quand le pied grandit de 1 cm, la pointure augmente de 1,5.",
+  add({ key: "pointure", fam: "quotidien", uses: ["affine"], outil: "les fonctions affines : pointure = 1,5 × (longueur du pied + 1,5) ; quand le pied grandit de 1 cm, la pointure augmente de 1,5.",
     make() {
       const L = pk([22, 23, 24, 25, 26, 27, 28]), v = 1.5 * (L + 1.5);
       return { titre: "D'où vient la pointure ?", q: "En Europe, la pointure se compte en « points de Paris » de " + M("\\frac{2}{3}\\ \\text{cm}") + ". Une formule courante : pointure " + M("= 1{,}5 \\cdot (L + 1{,}5)") + ", où " + M("L") + " est la longueur du pied en cm (on ajoute un peu de place pour les orteils).",
@@ -1441,7 +1441,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Pointure calculée pour un pied de " + L + " cm (au centième)", value: v, round: 0.01 },
         reveal: M("1{,}5 \\cdot (" + L + " + 1{,}5) = 1{,}5 \\cdot " + N(L + 1.5) + " = " + N(v)) + ", soit une pointure d'environ " + Math.round(v) + ". C'est une fonction affine de pente 1,5 : 2 cm de plus donnent " + M("2 \\cdot 1{,}5 = 3") + " pointures de plus (un point de Paris vaut 2/3 cm, donc 3 points pour 2 cm)." };
     } });
-  add({ key: "canette", fam: "quotidien", uses: ["vol"], outil: "le volume du cylindre, V = π · r² · h (1 cm³ = 1 mL).",
+  add({ key: "canette", fam: "quotidien", uses: ["vol"], outil: "le volume du cylindre, V = π × r² × h (1 cm³ = 1 mL).",
     make() {
       const [d, h, c] = pk([[6.6, 11.5, 330], [5.8, 14.6, 330], [6.6, 16.8, 500]]), v = Math.round(Math.PI * (d / 2) ** 2 * h);
       return { titre: "Que contient vraiment une canette ?", q: "Une canette de " + M(c + "\\ \\text{mL}") + " a la forme d'un cylindre d'environ " + M(N(d) + "\\ \\text{cm}") + " de diamètre et " + M(N(h) + "\\ \\text{cm}") + " de hauteur.",
@@ -1466,7 +1466,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Largeur AB de la rivière (en m)", value: v },
         reveal: "Les triangles ABC et EDC sont semblables (angles droits en B et D, angles opposés en C) : " + M("\\frac{AB}{DE} = \\frac{BC}{DC}") + ", donc " + M("AB = " + c + " \\cdot \\frac{" + a + "}{" + b + "} = " + N(v)) + " m. Les arpenteurs utilisaient ce genre de méthode bien avant les instruments modernes." };
     } });
-  add({ key: "cerfvolant", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : hauteur = longueur de la ficelle · sinus de l'angle avec le sol.",
+  add({ key: "cerfvolant", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : hauteur = longueur de la ficelle × sinus de l'angle avec le sol.",
     make() {
       const L = pk([30, 50, 80, 100]), a = pk([35, 40, 50, 55, 65]), v = Math.round(10 * L * Math.sin((a * Math.PI) / 180)) / 10;
       return { titre: "À quelle hauteur vole le cerf-volant ?", q: "La ficelle de ton cerf-volant, bien tendue, mesure " + M(L + "\\ \\text{m}") + " et fait un angle de " + M(a + "°") + " avec le sol.",
@@ -1704,7 +1704,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
 
   // ---- Estime ! ----
-  add({ key: "cubehumains", fam: "fermi", uses: ["vol", "sci"], outil: "le volume : total = nombre de personnes · volume d'une personne ; l'arête du cube est la racine cubique.",
+  add({ key: "cubehumains", fam: "fermi", uses: ["vol", "sci"], outil: "le volume : total = nombre de personnes × volume d'une personne ; l'arête du cube est la racine cubique.",
     make() {
       const m = pk([60, 62, 65]), V = (8.1e9 * m) / 1000, c = Math.cbrt(V);
       return { titre: "Toute l'humanité dans un cube", q: "Il y a 8,1 milliards d'humains, de " + M(m + "\\ \\text{kg}") + " en moyenne (enfants compris). Le corps humain a à peu près la masse volumique de l'eau : " + M("1\\ \\text{t}") + " par " + M("\\text{m}^3") + ". On imagine tous les humains « fondus » dans un cube.",
@@ -1712,7 +1712,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Arête du cube (en m)", value: Math.round(c), range: [Math.round(c * 0.85), Math.round(c * 1.15)] },
         reveal: "Masse : " + M("8{,}1 \\cdot 10^9 \\cdot " + m + " \\approx " + N(+(8.1 * m / 100).toFixed(2)) + " \\cdot 10^{11}\\ \\text{kg}") + ", soit environ " + M(N(Math.round(V / 1e6)) + "\\ \\text{millions de m}^3") + ". Arête : " + M("\\sqrt[3]{" + N(Math.round(V / 1e6)) + " \\cdot 10^6} \\approx " + N(Math.round(c))) + " m. Toute l'humanité tiendrait dans un cube moins haut que le Burj Khalifa (828 m)." };
     } });
-  add({ key: "pluiesuisse", sys: "CH", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'une « couche » : surface · hauteur, avec des unités converties en mètres.",
+  add({ key: "pluiesuisse", sys: "CH", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'une « couche » : surface × hauteur, avec des unités converties en mètres.",
     make() {
       const h = pk([1.3, 1.4, 1.5]), V = 41285e6 * h, v = Math.round(V / 1e9);
       return { titre: "Toute la pluie d'une année", q: "La Suisse a une surface de " + M("41\\text{'}285\\ \\text{km}^2") + ". En moyenne, il y tombe chaque année environ " + M(N(h * 1000) + "\\ \\text{mm}") + " de pluie et de neige (fondue).",
@@ -1728,7 +1728,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de grains dans le paquet", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
         reveal: "Un grain : " + M(N(100 * g) + " \\div 100 = " + N(g)) + " g. Grains : " + M(N(M0) + " \\div " + N(g) + " = " + N(v)) + ". Diviser par un nombre plus petit que 1 donne un résultat plus grand que la masse : il faut beaucoup de grains très légers pour faire un paquet." };
     } });
-  add({ key: "balles", fam: "fermi", uses: ["volcone"], outil: "le volume de la boule (4/3 · π · r³) et la compacité : des boules empilées ne remplissent qu'environ 64 % de l'espace.",
+  add({ key: "balles", fam: "fermi", uses: ["volcone"], outil: "le volume de la boule (4/3 × π × r³) et la compacité : des boules empilées ne remplissent qu'environ 64 % de l'espace.",
     make() {
       const [Lr, lr, hr] = pk([[8, 7, 3], [9, 7, 3], [10, 8, 3]]), Vs = Lr * lr * hr, r = 0.0335, Vb = (4 / 3) * Math.PI * r ** 3, v = Math.round((Vs * 0.64) / Vb / 1000) * 1000;
       return { titre: "La classe pleine de balles", q: "Ta salle de classe mesure " + M(Lr + "\\ \\text{m}") + " sur " + M(lr + "\\ \\text{m}") + ", " + M(hr + "\\ \\text{m}") + " de haut. On la remplit de balles de tennis (diamètre " + M("6{,}7\\ \\text{cm}") + "). Des balles entassées au hasard n'occupent qu'environ " + pc(64) + " de l'espace.",
@@ -1760,7 +1760,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Volume bu en une vie (en m³)", value: v, range: [Math.round(v * 0.85), Math.round(v * 1.15)] },
         reveal: M(N(b) + " \\cdot 365 \\cdot " + y + " = " + N(Lt)) + " L, soit environ " + M(N(v)) + " m³ (" + M("1\\ \\text{m}^3 = 1\\text{'}000\\ \\text{L}") + "). Un grand camion-citerne transporte environ 30 m³ : une vie de boissons tient dans un ou deux camions. Une baignoire, c'est environ " + M("0{,}2") + " m³." };
     } });
-  add({ key: "neigetoit", sys: "CH", fam: "fermi", uses: ["vol"], outil: "le volume d'une couche (surface · épaisseur) et la masse volumique : masse = volume · masse volumique.",
+  add({ key: "neigetoit", sys: "CH", fam: "fermi", uses: ["vol"], outil: "le volume d'une couche (surface × épaisseur) et la masse volumique : masse = volume × masse volumique.",
     make() {
       const A = pk([80, 100, 120, 150]), h = pk([0.3, 0.5, 0.8]), [q, rho] = pk([["fraîche et légère", 100], ["tassée", 250], ["mouillée", 400]]), v = Math.round((A * h * rho) / 100) / 10;
       return { titre: "Le poids de la neige sur le toit", q: "Un toit de chalet a une surface de " + M(A + "\\ \\text{m}^2") + ". Il porte " + M(N(h * 100) + "\\ \\text{cm}") + " de neige " + q + ", dont un mètre cube pèse environ " + M(rho + "\\ \\text{kg}") + ".",
@@ -1866,7 +1866,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
 
   // ---- Maths de tous les jours ----
-  add({ key: "pise", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : décalage du sommet = hauteur · sinus de l'angle d'inclinaison.",
+  add({ key: "pise", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : décalage du sommet = hauteur × sinus de l'angle d'inclinaison.",
     make() {
       const [t, H, a] = pk([["la tour de Pise en 1990", 56, 5.5], ["la tour de Pise aujourd'hui", 56, 3.97], ["l'église de Suurhusen (Allemagne)", 27.37, 5.19]]), v = Math.round(H * Math.sin((a * Math.PI) / 180) * 100) / 100;
       return { titre: "La tour qui penche", q: "Pour " + t + " : hauteur " + M(N(H) + "\\ \\text{m}") + ", inclinaison de " + M(N(a) + "°") + " par rapport à la verticale.",
@@ -1913,7 +1913,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
       return { titre: "Toutes les bougies", q: "À chaque anniversaire, depuis le premier, on souffle autant de bougies que son âge. Le jour de tes " + n + " ans, tu te demandes combien de bougies tu as soufflées en tout.",
         bet: { q: "En tout, depuis tes 1 an, tu as soufflé…", choices: ["moins de 100 bougies", "entre 100 et 130 bougies", "plus de 130 bougies"], good: v < 100 ? 0 : v <= 130 ? 1 : 2 },
         calc: { label: "Nombre total de bougies", value: v },
-        reveal: M("1 + 2 + \\dots + " + n) + " : on associe 1 et " + n + ", 2 et " + (n - 1) + "… chaque paire vaut " + (n + 1) + ". Les " + n + " nombres forment " + N(n / 2) + " paires de ce genre : " + M("\\frac{" + n + " \\cdot " + (n + 1) + "}{2} = " + N(v)) + " bougies." };
+        reveal: M("1 + 2 + \\dots + " + n) + " : on associe 1 et " + n + ", 2 et " + (n - 1) + "… chaque paire vaut " + (n + 1) + ". Les " + n + " nombres forment " + T(n / 2) + " paires de ce genre : " + M("\\frac{" + n + " \\cdot " + (n + 1) + "}{2} = " + N(v)) + " bougies." };
     } });
   add({ key: "batterie", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité par morceaux : la charge est régulière jusqu'à 80 %, puis bien plus lente.",
     make() {
@@ -2500,7 +2500,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "cible", fam: "paradoxe", uses: ["disque"], outil: "l'aire du disque : πr² ; un anneau de rayons r et R a pour aire π(R² − r²) ; la proportion ne dépend pas de π.",
     make() {
       const n = pk([3, 4, 5, 6]), v = Math.round(((n * n - (n - 1) * (n - 1)) / (n * n)) * 1000) / 10;
-      return { titre: "La cible", q: "Une cible est formée de " + n + " anneaux de même largeur autour d'un disque central (rayons 1, 2, …, " + n + " fois la largeur). Une fléchette lancée au hasard atterrit quelque part sur la cible.",
+      return { titre: "La cible", q: "Une cible est formée d'un disque central entouré de " + (n - 1) + " anneaux de même largeur, soit " + n + " zones en tout (rayons 1, 2, …, " + n + " fois la largeur). Une fléchette lancée au hasard atterrit quelque part sur la cible.",
         bet: { q: "Quelle est la probabilité qu'elle tombe dans l'anneau extérieur ?", choices: ["Une chance sur " + n + ", comme les autres zones", "Plus d'une chance sur " + n, "Moins d'une chance sur " + n], good: 1 },
         calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Aire de la cible : " + M("\\pi \\cdot " + n + "^2") + " ; aire de l'anneau extérieur : " + M("\\pi \\cdot (" + n + "^2 - " + (n - 1) + "^2) = \\pi \\cdot " + (2 * n - 1)) + ". Probabilité : " + M("\\frac{" + (2 * n - 1) + "}{" + n * n + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ", contre " + pc(Math.round(1000 / (n * n)) / 10) + " seulement pour le centre. Les anneaux extérieurs sont bien plus grands qu'ils n'en ont l'air." };
@@ -2539,7 +2539,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur du bouchon (en km, au dixième)", value: v, round: 0.1 },
         reveal: "Par voie : " + M(N(n) + " \\div " + w + (Number.isInteger(n / w) ? " = " : " \\approx ") + N(n / w, 1)) + " voitures. Longueur : " + M(N(n / w, 1) + " \\cdot " + p + " \\approx " + N((n * p) / w, 0)) + " m, soit environ " + M(N(v) + "\\ \\text{km}") + ". Les radios trafic font ce calcul à l'envers : longueur du bouchon → nombre de voitures." };
     } });
-  add({ key: "adn", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : (a · 10ⁿ) × (b · 10ᵐ) = (a × b) · 10ⁿ⁺ᵐ ; puis on compare en divisant.",
+  add({ key: "adn", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : (a × 10ⁿ) × (b × 10ᵐ) = (a × b) × 10ⁿ⁺ᵐ ; puis on compare en divisant.",
     make() {
       const c = pk([3, 3.7]), L = c * 2e13, e = Math.floor(Math.log10(L)), a = L / 10 ** e, v = Math.round(L / 1.5e11);
       return { titre: "Le fil le plus long", q: "Chaque cellule de ton corps contient environ " + M("2\\ \\text{m}") + " d'ADN, très finement enroulé. Ton corps compte environ " + M(N(c) + " \\cdot 10^{13}") + " cellules. La distance de la Terre au Soleil est d'environ " + M("1{,}5 \\cdot 10^{11}\\ \\text{m}") + ".",
@@ -2994,7 +2994,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre d'élèves (arrondi à l'unité)", value: v, range: [v - 1, v + 1] },
         reveal: M(t + "\\ \\text{t} = " + N(t * 1000) + "\\ \\text{kg}") + ", et " + M(N(t * 1000) + " \\div " + m + " \\approx " + N(v)) + " élèves : plusieurs écoles entières ! Son cœur seul pèse environ 180 kg, autant que trois ou quatre élèves." };
     } });
-  add({ key: "proxima", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : une année-lumière vaut environ 9,46 · 10¹² km ; on multiplie les mantisses et on ajoute les exposants.",
+  add({ key: "proxima", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : une année-lumière vaut environ 9,46 × 10¹² km ; on multiplie les mantisses et on ajoute les exposants.",
     make() {
       const [d, nom] = pk([[4.24, "Proxima du Centaure, l'étoile la plus proche du Soleil, est"], [8.6, "Sirius, l'étoile la plus brillante de notre ciel, est"], [25, "Véga est"], [11.4, "Procyon est"]]), km = d * 9.46e12, e = Math.floor(Math.log10(km)), ans = km / 900, ea = Math.floor(Math.log10(ans / 8766));
       return { titre: "Un voyage vers les étoiles", q: "La lumière parcourt environ " + M("9{,}46 \\cdot 10^{12}\\ \\text{km}") + " en un an : c'est une année-lumière. " + nom + " à environ " + M(N(d) + "\\ \\text{années-lumière}") + ".",
