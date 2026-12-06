@@ -2781,6 +2781,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Part du trajet parcourue (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Il reste " + M("\\frac{1}{2^{" + n + "}} = \\frac{1}{" + 2 ** n + "}") + " du trajet, soit " + M(N(r * 100, 2) + "\\ \\text{cm}") + " : elle a parcouru " + pc(v) + ". Elle s'approche aussi près qu'on veut de la mare, sans jamais l'atteindre : la somme " + M("\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots") + " tend vers 1." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 38) =====================
+  add({ key: "pavage", fam: "enigme", uses: ["angles"], outil: "les angles : autour d'un sommet, les angles des polygones qui se touchent font 360° ; on divise 360° par l'angle d'un polygone.",
+    make() {
+      const [nom, a] = pk([["triangles équilatéraux", 60], ["carrés", 90], ["hexagones réguliers", 120]]), v = 360 / a;
+      return { titre: "Le carrelage parfait", q: "On carrelle un sol uniquement avec des " + nom + " identiques, sans trou ni chevauchement. Chaque angle de ces polygones mesure " + a + "°.",
+        bet: { q: "Combien de " + nom + " se rejoignent en chaque sommet ?", choices: ["Toujours 4, comme les carrés", "Ça dépend du polygone", "Toujours 3"], good: 1 },
+        calc: { label: "Nombre de polygones autour d'un sommet", value: v },
+        reveal: "Autour d'un sommet, les angles font un tour complet : " + M("360° \\div " + a + "° = " + v) + ". Seuls trois polygones réguliers pavent le plan ainsi : triangle (6 par sommet), carré (4) et hexagone (3). Le pentagone (108°) ne marche pas : " + M("360 \\div 108") + " n'est pas entier. Les abeilles ont choisi l'hexagone !" };
+    } });
+  add({ key: "kheops", fam: "fermi", uses: ["volcone"], outil: "le volume de la pyramide : aire de la base × hauteur ÷ 3 ; puis nombre de blocs = volume ÷ volume d'un bloc.",
+    make() {
+      const b = pk([1, 1.2, 1.5]), V = (230 * 230 * 146) / 3, v = Math.round(V / b / 1000) * 1000;
+      return { titre: "Les blocs de la grande pyramide", q: "La grande pyramide de Khéops avait une base carrée d'environ " + M("230\\ \\text{m}") + " de côté et une hauteur d'environ " + M("146\\ \\text{m}") + ". On suppose qu'elle est pleine, faite de blocs d'environ " + M(N(b) + "\\ \\text{m}^3") + " chacun.",
+        bet: { q: "Combien de blocs a-t-il fallu ?", choices: ["Quelques milliers", "Environ deux millions", "Plus d'un milliard"], good: 1 },
+        calc: { label: "Nombre de blocs (au millier près)", value: v, range: [Math.round(v * 0.97), Math.round(v * 1.03)] },
+        reveal: "Volume : " + M("\\frac{230^2 \\cdot 146}{3} \\approx " + N(Math.round(V))) + " m³. Blocs : " + M(N(Math.round(V)) + " \\div " + N(b) + " \\approx " + N(v)) + ". Construite en une vingtaine d'années, cela fait plusieurs centaines de blocs posés chaque jour !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
