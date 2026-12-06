@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -119,6 +119,8 @@ Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale
   cplxalg: "foisi", cplxtrig: "foisi", cplxeq: "foisi", matrices: "matrice", translin: "matrice", appllin: "matrice",
   condbayes: "bayes", bayes: "bayes" });
 VISU.lesson.statdesc = "equilibre";
+// 06.12 (lot 5) : taux de variation moyen (tauxvar : 3e Collège, 1re France) : la voiture fantôme
+VISU.lesson.tauxvar = "fantome";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -4952,11 +4954,11 @@ VISU._h = (() => {
   // rectangle c × p (mode « Cathète », Euclide). Ils gardent toujours la même aire. Jamais 4 et 9, 2 et 8 (Devine, défis,
   // Retiens) ni l'hypoténuse 13 (défi 2) : p + q = 12.
   const hauteur = (box) => {
-    const c = 12, s = 22, x0 = 28, yb = 142;
+    const c = 12, s = 22, x0 = 28, yb = 152;
     const st = { m: "h", p: 3, vus: [] };
     box.innerHTML = `<p class="vz-sens">Dans un triangle rectangle, le carré de la hauteur a la même aire que le rectangle des deux projections : h² = p ${FX()} q.</p>
       ${modes("vz-mode", "théorème", [["h", "Hauteur"], ["e", "Cathète (Euclide)"]])}
-      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="triangle rectangle, sa hauteur, un carré et un rectangle de même aire" style="touch-action:none"></svg>
+      <svg class="fig vz-fig" viewBox="0 0 320 272" role="img" aria-label="triangle rectangle, sa hauteur, un carré et un rectangle de même aire" style="touch-action:none"></svg>
       ${range("vz-p", "Fais glisser C (projection p)", 0.5, 11.5, 0.5, st.p)}<div class="vz-out" aria-live="polite"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rp = box.querySelector(".vz-p input");
     const ctl = { st, kind: "hauteur" };
@@ -4978,7 +4980,7 @@ VISU._h = (() => {
         : TC((A[0] + C[0]) / 2 - 6, (yb + C[1]) / 2, "AC", 12, ROUGE, 800, "end") + TC(B[0], yb + 15, "c = 12", 11, "var(--ink)", 700, "end"));
       g += poig("c", C[0], C[1]);
       // en bas : deux formes de même aire, même unité
-      const y1 = 186;
+      const y1 = 196;
       if (st.m === "h") { const u = 10, w = Math.max(p, q), t = Math.min(p, q);
         g += quad(30, y1, h, h, u, ROUGE, "vz-carre") + TC(30, y1 - 7, "carré h²", 11, ROUGE, 800, "start");
         g += quad(140, y1, w, t, u, BLEU, "vz-rectpq") + TC(140, y1 - 7, `rectangle p ${x} q`, 11, BLEU, 800, "start"); }
@@ -5001,4 +5003,58 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); st.vus = []; draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { hauteur });
+
+  // ---------- L5-4. Taux de variation moyen : la voiture fantôme (tauxvar : 3e Collège, 1re France) ----------
+  // Distance parcourue d(t) (km) d'une voiture qui ralentit au milieu du trajet. L'élève place A et B (poignées ou curseurs) puis
+  // lance le trajet (▶ ou curseur) : la voiture suit la courbe, un fantôme roule à vitesse CONSTANTE sur la sécante ; ils partent
+  // et arrivent ensemble. Vitesse du fantôme = taux de variation moyen = pente de la sécante. Jamais la température 8 h – 14 h
+  // (Devine) ni f(x) = x² (défis) ; taux toujours entre 0,3 et 2,2 km/min (jamais 2,5, 5 ni −1).
+  const dist = (t) => 0.3 * t + 0.0028 * ((t - 15) ** 3 + 3375);
+  const fantome = (box) => {
+    const X = (t) => 38 + t * 9, Y = (d) => 154 - d * 5, Xr = (d) => 70 + d * 8.2;
+    const st = { a: 4, b: 24, u: 0 };
+    box.innerHTML = `<p class="vz-sens">Le taux de variation moyen, c'est la vitesse du fantôme qui part et arrive en même temps, à vitesse constante : la pente de la sécante.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="distance parcourue en fonction du temps, sécante, voiture et fantôme" style="touch-action:none"></svg>
+      ${range("vz-a", "Départ A (min)", 0, 28, 1, st.a)}${range("vz-b", "Arrivée B (min)", 2, 30, 1, st.b)}
+      ${ctlHtml({ lab: "Trajet de A à B (%)", min: 0, max: 100, step: 1, val: 0 })}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ra = box.querySelector(".vz-a input"), rb = box.querySelector(".vz-b input"), ru = box.querySelector(".vz-ctl input");
+    const taux = () => (dist(st.b) - dist(st.a)) / (st.b - st.a), tNow = () => st.a + ((st.b - st.a) * st.u) / 100;
+    const ctl = { st, kind: "fantome", dist, taux, tNow, fant: () => dist(st.a) + taux() * (tNow() - st.a) };
+    const auto = (x, y, col, ghost, cls) => `<g class="${cls}" data-x="${x.toFixed(2)}"><rect x="${(x - 11).toFixed(1)}" y="${y - 6}" width="22" height="10" rx="3" style="fill:${ghost ? "#fff" : col};stroke:${col};stroke-width:1.6${ghost ? ";stroke-dasharray:3 2" : ""}"/>`
+      + `<circle cx="${(x - 6).toFixed(1)}" cy="${y + 5}" r="2.6" style="fill:${ghost ? "#fff" : "#333"};stroke:${col};stroke-width:1"/><circle cx="${(x + 6).toFixed(1)}" cy="${y + 5}" r="2.6" style="fill:${ghost ? "#fff" : "#333"};stroke:${col};stroke-width:1"/></g>`;
+    const draw = () => {
+      const { a, b } = st, da = dist(a), db = dist(b), r = taux(), t = tNow(), dv = dist(t), df = da + r * (t - a), fin = st.u >= 100;
+      let g = "";
+      for (let k = 0; k <= 30; k += 5) g += L(X(k), Y(0), X(k), Y(28), "f-grid", 0.6) + T(X(k), Y(0) + 12, k, "middle", 9.5, "f-txt muted");
+      for (let k = 5; k <= 25; k += 5) g += L(X(0), Y(k), X(30), Y(k), "f-grid", 0.6) + T(X(0) - 4, Y(k) + 3, k, "end", 9.5, "f-txt muted");
+      g += L(X(0), Y(0), X(30) + 4, Y(0), "f-line", 1.3) + L(X(0), Y(0), X(0), Y(28), "f-line", 1.3);
+      g += TC(X(0) + 4, 10, "distance d (km)", 10.5, "var(--ink)", 700, "start") + TC(X(30), Y(0) - 5, "t (min)", 10.5, "var(--ink)", 700, "end");
+      const pts = []; for (let i = 0; i <= 120; i++) { const tt = (30 * i) / 120; pts.push([X(tt), Y(dist(tt))]); }
+      g += `<polyline points="${P(pts)}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      g += seg([X(a), Y(da)], [X(b), Y(db)], OR, 2.6, fin ? "" : "6 4", "vz-sec");
+      g += L(X(t), Y(0), X(t), Y(Math.max(dv, df)), "f-grid", 1.2, "3 3");
+      g += pt([X(t), Y(df)], 5, "#8e9aa6", "vz-pf") + pt([X(t), Y(dv)], 5, BLEU, "vz-pv");
+      g += poig("a", X(a), Y(da)) + poig("b", X(b), Y(db)) + TC(X(a) - 9, Y(da) - 6, "A", 12, ORF, 800, "end") + TC(X(b) + (b > 26 ? -10 : 9), Y(db) + (b > 26 ? 4 : 14), "B", 12, ORF, 800, b > 26 ? "end" : "start");
+      // la route : deux voies
+      const y1 = 180, y2 = 202;
+      g += TC(4, y1 + 3, "voiture", 10.5, BLEU, 700, "start") + TC(4, y2 + 3, "fantôme", 10.5, "#6b7785", 700, "start");
+      g += L(Xr(0), y1 + 10, Xr(28), y1 + 10, "f-line", 1) + L(Xr(0), y2 + 10, Xr(28), y2 + 10, "f-line", 1);
+      g += L(Xr(da), y1 - 9, Xr(da), y2 + 11, "f-grid", 1.4, "3 2") + L(Xr(db), y1 - 9, Xr(db), y2 + 11, "f-grid", 1.4, "3 2");
+      g += auto(Xr(dv), y1, BLEU, false, "vz-voit") + auto(Xr(df), y2, "#6b7785", true, "vz-fant");
+      svg.innerHTML = g;
+      const x = FX();
+      out.innerHTML = `<div>De A à B : d(${b}) − d(${a}) = ${nb(db, 2)} − ${nb(da, 2)} = ${nb(db - da, 2)} km en ${b} − ${a} = ${b - a} min</div>`
+        + `<div>taux moyen = ${nb(db - da, 2)} ÷ ${b - a} ≈ <b class="vz-v">${nb(r, 2)}</b> km/min = pente de la sécante</div>`
+        + (fin ? `<div class="small vz-fin"><b>Le fantôme roule toujours à ${nb(r, 2)} km/min et arrive en même temps que la voiture : le taux de variation moyen est cette vitesse constante.</b> Il ne voit pas les ralentissements : c'est une moyenne entre A et B (${nb(r, 2)} ${x} ${b - a} = ${nb(db - da, 2)} km).</div>`
+          : st.u > 0 ? `<div class="small">à t = ${nb(t, 1)} min : voiture ${nb(dv, 1)} km, fantôme ${nb(df, 1)} km</div>` : `<div class="small muted">Lance le trajet (▶) : regarde la voiture et le fantôme.</div>`);
+      if (+ra.value !== a) ra.value = a; if (+rb.value !== b) rb.value = b; if (+ru.value !== st.u) ru.value = st.u;
+    };
+    const bornes = (a, b) => { a = cl(Math.round(+a), 0, 28); b = cl(Math.round(+b), 2, 30); if (b - a < 2) { if (a !== st.a) b = Math.min(30, a + 2); else a = Math.max(0, b - 2); } if (b - a < 2) a = b - 2; st.a = a; st.b = b; st.u = 0; draw(); };
+    const set = (u) => { st.u = cl(Math.round(+u), 0, 100); draw(); };
+    ra.addEventListener("input", () => bornes(ra.value, st.b)); rb.addEventListener("input", () => bornes(st.a, rb.value));
+    poignees(svg, (id, x) => { const t = (x - 38) / 9; if (id === "a") bornes(t, st.b); else bornes(st.a, t); });
+    anime(box, { min: 0, max: 100, dur: 4, pas: 1 }, () => st.u, set);
+    Object.assign(ctl, { set, bornes }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { fantome });
 })();
