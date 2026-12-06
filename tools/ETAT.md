@@ -14,6 +14,16 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 après-midi — le rappel et l'indice parlent de la question posée (branche agent/contenu ; rapport `archive/contenu_rappels_06-12.md`)
+- Inventaire notion × technique (TECH) de toutes les classes (CH 9e–4e, FR 6e–Tle) : rappel général qui couvre la technique ? indice de la forme ?
+- Rappels de technique (RAPPEL_X, src/lessons2.js, lus par rappelCtx de app.js avec un 3e élément « CH » / « FR ») : 64 suisses
+  (dont 12 au vocabulaire commun, aussi en France) et 43 français ; rangés par paquet (cos, 11s, 13c, frx ; suisses retirés de la France).
+- Indices propres à la forme (HINT_VAR) : tabval, fctlec, affine, sci (longueurs / aires / volumes / calculs), vitesse, eq1, fracadd.
+- Test permanent tests/defis9.html#section=rappel_technique (2'250 techniques ; une technique nouvelle sans rappel adapté échoue ;
+  séparation France / Suisse contrôlée).
+- Poids (signalé, plafonds NON relevés) : +5 à +11 Ko gzip en CH (9e +5, 11e +11, 1re +8, 2e–4e +10), +9 en FR, nouveau +2.
+- Reste : indices relus à la main en 11e et 1re seulement ; vocabulaire suisse dans certains rappels généraux FR (fimg).
+
 ## /contenu 06.12 soir — MA2 se distingue toujours de MA1 (branche agent/contenu, PAS dans la publication du soir, à fusionner le 07.12 ; rapport `archive/contenu_ma1-ma2_06-12.md`)
 - Avant : 1re et 2e MA2 = MA1 en tout point ; 3e–4e : différence seulement par les notions MA2 (et les obliques).
 - Fait : isMA2 ; niveau tiré +65 Mathélo pour MA2 (toutes classes) ; Jour J MA2 au niveau 3 d'abord ; 9 formes MA2 (1re : 5, 2e : 4)
