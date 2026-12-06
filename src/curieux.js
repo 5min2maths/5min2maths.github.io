@@ -3096,9 +3096,9 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     make() {
       const [a, b] = pk([[6, 12], [10, 15], [12, 24], [20, 30], [8, 24]]), v = (a * b) / (a + b);
       return { titre: "Deux robinets ensemble", q: "Le robinet d'eau chaude remplit une baignoire en " + a + " minutes. Le robinet d'eau froide la remplit en " + b + " minutes. On ouvre les deux en même temps.",
-        bet: { q: "Combien de temps faut-il ?", choices: ["La moyenne : " + (a + b) / 2 + " minutes", "Moins de " + a + " minutes", "La somme : " + (a + b) + " minutes"], good: 1 },
+        bet: { q: "Combien de temps faut-il ?", choices: ["La moyenne : " + String((a + b) / 2).replace(".", ",") + " minutes", "Moins de " + a + " minutes", "La somme : " + (a + b) + " minutes"], good: 1 },
         calc: { label: "Durée avec les deux robinets (en minutes)", value: v },
-        reveal: "En une minute, l'eau chaude remplit " + M("\\frac{1}{" + a + "}") + " de la baignoire et l'eau froide " + M("\\frac{1}{" + b + "}") + ". Ensemble : " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{" + (a + b) / gcdC(a + b, a * b) + "}{" + (a * b) / gcdC(a + b, a * b) + "}") + " par minute, donc la baignoire est pleine en " + M(N(v)) + " minutes. À deux, on va forcément plus vite que le plus rapide des deux seul !" };
+        reveal: "En une minute, l'eau chaude remplit " + M("\\frac{1}{" + a + "}") + " de la baignoire et l'eau froide " + M("\\frac{1}{" + b + "}") + ". Ensemble : " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{" + (a + b) + "}{" + a * b + "} = \\frac{1}{" + v + "}") + " par minute, donc la baignoire est pleine en " + M(N(v)) + " minutes. À deux, on va forcément plus vite que le plus rapide des deux seul !" };
     } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
