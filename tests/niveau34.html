@@ -20,7 +20,9 @@ try {
   draft = { system: "CH", grade: 14, track: "college", minutes: 5 }; screenLevel();
   ok(document.getElementById("niv"), "choix MA1 / MA2 affiché en 3e Collège");
   document.getElementById("next").click(); ok(/Choisis ton niveau/.test(document.getElementById("niverr").textContent), "niveau obligatoire");
-  draft = { system: "CH", grade: 13, track: "college", minutes: 5 }; screenLevel(); ok(!document.getElementById("niv"), "pas de choix en 2e");
+  /* 06.12 (enseignant) : choix MA1 / MA2 dès la 1re du Collège, libellé « avancé » */
+  for (const g of [12, 13]) { draft = { system: "CH", grade: g, track: "college", minutes: 5 }; screenLevel(); ok(document.getElementById("niv") && /avancé/.test(document.getElementById("niv").textContent), "choix MA1 / MA2 dès la " + (g - 11) + "e"); document.getElementById("next").click(); ok(/Choisis ton niveau/.test(document.getElementById("niverr").textContent), "niveau obligatoire en " + (g - 11) + "e"); }
+  draft = { system: "CH", grade: 11, track: "college", minutes: 5 }; screenLevel(); ok(!document.getElementById("niv"), "pas de choix en 11e CO");
   draft = { system: "CH", grade: 14, track: "mp", minutes: 5 }; screenLevel(); ok(!document.getElementById("niv"), "pas de choix en MP");
   draft = { system: "CH", grade: 15, track: "college", minutes: 5, niv: "R" }; screenLevel(); ok(document.querySelector('#niv [data-v="R"]').getAttribute("aria-pressed") === "true", "niveau gardé en changeant de classe");
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
