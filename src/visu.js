@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -136,6 +136,8 @@ Object.assign(VISU.lesson, { trigo: "echelle" });
 VISU.lesson.ineq = "miroir";
 // 06.12 (lot 4) : translation d'un graphe (transf : 1re Collège)
 VISU.lesson.transf = "decale";
+// 06.12 (lot 4) : valeurs exactes (trigexact : 1re Collège)
+VISU.lesson.trigexact = "exactes";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4674,4 +4676,68 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { decale });
+  // ---------- L4-7. Valeurs exactes : deux triangles à couper ----------
+  // Un carré de côté 1 coupé par sa diagonale (√2 par Pythagore) : 45°. Un triangle équilatéral de côté 2 coupé par sa hauteur
+  // (√3) : 30° et 60°. L'élève coupe, puis choisit un angle : côté opposé (rouge), adjacent (bleu), hypoténuse (or), et les
+  // rapports exacts sin, cos, tan. Bilan (tableau) après les trois angles. Jamais 12 · sin 30°, 20 · cos 60° ni pente en %
+  // (défis de trigexact).
+  const EXA = {
+    car: { t: "Demi-carré", ang: [45], pyth: "1² + 1² = 2 : la diagonale mesure √2" },
+    equi: { t: "Demi-équilatéral", ang: [60, 30], pyth: "2² − 1² = 3 : la hauteur mesure √3" } };
+  const VAL = { 45: { o: "1", a: "1", h: "√2", sin: "1/√2 = √2/2", cos: "1/√2 = √2/2", tan: "1/1 = 1", v: [Math.SQRT1_2, Math.SQRT1_2, 1] },
+    60: { o: "√3", a: "1", h: "2", sin: "√3/2", cos: "1/2", tan: "√3/1 = √3", v: [Math.sqrt(3) / 2, 0.5, Math.sqrt(3)] },
+    30: { o: "1", a: "√3", h: "2", sin: "1/2", cos: "√3/2", tan: "1/√3 = √3/3", v: [0.5, Math.sqrt(3) / 2, 1 / Math.sqrt(3)] } };
+  const exactes = (box) => {
+    const st = { m: "car", coupe: false, a: null, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Les valeurs exactes sortent de deux triangles : le demi-carré (45°) et le demi-triangle équilatéral (30° et 60°).</p>
+      ${modes("vz-mode", "triangle", Object.entries(EXA).map(([k, o]) => [k, o.t]))}
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="triangle coupé en deux, côtés opposé, adjacent, hypoténuse"></svg>
+      <div class="seg vz-act" style="justify-content:center;flex-wrap:wrap"></div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act");
+    const ctl = { st, kind: "exactes", EXA, VAL };
+    const seg = (p, q, col, w, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="${cls}" style="stroke:${col};stroke-width:${w};stroke-linecap:round"/>`;
+    const draw = () => {
+      let g = "";
+      const a = st.a, V = a ? VAL[a] : null, cO = ROUGE, cA = BLEU, cH = "#c99000";
+      if (st.m === "car") {
+        const A = [80, 184], B = [230, 184], C = [230, 34], D = [80, 34];
+        g += `<polygon points="${P([A, B, C, D])}" style="fill:${st.coupe ? "#eef2f7" : "rgba(42,125,225,.12)"};stroke:var(--ink);stroke-width:1.5${st.coupe ? ";stroke-dasharray:4 3" : ""}"/>`;
+        if (st.coupe) {
+          g += `<polygon points="${P([A, B, C])}" style="fill:rgba(42,125,225,.12)"/>`;
+          g += seg(A, B, a ? cA : "var(--ink)", a ? 5 : 2, "vz-adj") + seg(B, C, a ? cO : "var(--ink)", a ? 5 : 2, "vz-opp") + seg(A, C, a ? cH : "var(--ink)", a ? 5 : 2.5, "vz-hyp");
+          g += `<path d="M${B[0] - 14},${B[1]} l0,-14 l14,0" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+          g += TC((A[0] + B[0]) / 2, B[1] + 18, "1", 13, a ? cA : "var(--ink)", 800) + TC(B[0] + 10, (B[1] + C[1]) / 2 + 4, "1", 13, a ? cO : "var(--ink)", 800, "start") + TC((A[0] + C[0]) / 2 - 12, (A[1] + C[1]) / 2 - 6, "√2", 13, a ? cH : "var(--ink)", 800, "end");
+          if (a) g += `<path d="M${A[0]},${A[1]} L${A[0] + 30},${A[1]} A30,30 0 0 0 ${(A[0] + 30 * Math.cos(Math.PI / 4)).toFixed(1)},${(A[1] - 30 * Math.sin(Math.PI / 4)).toFixed(1)} Z" style="fill:${OR};fill-opacity:.45"/>` + TC(A[0] + 38, A[1] - 8, "45°", 12, "#a06d00", 800, "start");
+        } else g += TC(155, 112, "1", 13, "var(--ink)", 800) + TC(155, 200, "côté 1", 12, "var(--ink)", 700);
+      } else {
+        const h = 90 * Math.sqrt(3), A = [70, 196], B = [250, 196], C = [160, 196 - h], H = [160, 196];
+        g += `<polygon points="${P([A, B, C])}" style="fill:${st.coupe ? "#eef2f7" : "rgba(42,125,225,.12)"};stroke:var(--ink);stroke-width:1.5${st.coupe ? ";stroke-dasharray:4 3" : ""}"/>`;
+        if (st.coupe) {
+          g += `<polygon points="${P([A, H, C])}" style="fill:rgba(42,125,225,.12)"/>`;
+          const opp = a === 60 ? [H, C] : [A, H], adj = a === 60 ? [A, H] : [H, C];
+          g += seg(A, H, a ? (a === 60 ? cA : cO) : "var(--ink)", a ? 5 : 2) + seg(H, C, a ? (a === 60 ? cO : cA) : "var(--ink)", a ? 5 : 2) + seg(A, C, a ? cH : "var(--ink)", a ? 5 : 2.5);
+          g += `<g style="display:none" class="vz-meta" data-opp="${opp.flat().join(",")}" data-adj="${adj.flat().join(",")}"></g>`;
+          g += `<path d="M${H[0] - 13},${H[1]} l0,-13 l13,0" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`;
+          g += TC((A[0] + H[0]) / 2, H[1] + 17, "1", 13, a ? (a === 60 ? cA : cO) : "var(--ink)", 800) + TC(H[0] + 8, (H[1] + C[1]) / 2 + 4, "√3", 13, a ? (a === 60 ? cO : cA) : "var(--ink)", 800, "start") + TC((A[0] + C[0]) / 2 - 12, (A[1] + C[1]) / 2, "2", 13, a ? cH : "var(--ink)", 800, "end");
+          if (a === 60) g += `<path d="M${A[0]},${A[1]} L${A[0] + 30},${A[1]} A30,30 0 0 0 ${(A[0] + 15).toFixed(1)},${(A[1] - 26).toFixed(1)} Z" style="fill:${OR};fill-opacity:.45"/>` + TC(A[0] + 36, A[1] - 9, "60°", 12, "#a06d00", 800, "start");
+          if (a === 30) g += `<path d="M${C[0]},${C[1]} L${C[0]},${C[1] + 34} A34,34 0 0 1 ${(C[0] - 17).toFixed(1)},${(C[1] + 29.4).toFixed(1)} Z" style="fill:${OR};fill-opacity:.45"/>` + TC(C[0] + 8, C[1] + 50, "30°", 12, "#a06d00", 800, "start");
+        } else g += TC(110, 120, "2", 13, "var(--ink)", 800, "end") + TC(210, 120, "2", 13, "var(--ink)", 800, "start") + TC(160, 212, "2", 13, "var(--ink)", 800);
+      }
+      svg.innerHTML = g;
+      const E = EXA[st.m];
+      act.innerHTML = st.coupe ? E.ang.map((x) => `<button type="button" data-a="${x}" aria-pressed="${a === x}">Angle ${x}°</button>`).join("") : `<button type="button" class="vz-coupe">✂ Couper en deux</button>`;
+      act.querySelectorAll("button").forEach((b) => (b.onclick = () => (b.dataset.a ? angle(+b.dataset.a) : coupe())));
+      const fin = [30, 45, 60].every((x) => st.vus.includes(x));
+      out.innerHTML = !st.coupe ? `<div class="small muted">${st.m === "car" ? "Un carré de côté 1." : "Un triangle équilatéral de côté 2 : trois angles de 60°."} Coupe-le en deux.</div>`
+        : `<div>${E.pyth} (Pythagore).</div>` + (V ? `<div>Angle ${a}° : opposé <b style="color:${cO}">${V.o}</b>, adjacent <b style="color:${cA}">${V.a}</b>, hypoténuse <b style="color:${cH}">${V.h}</b></div>`
+          + `<div class="vz-v">sin ${a}° = ${V.sin} ; cos ${a}° = ${V.cos} ; tan ${a}° = ${V.tan}</div>` : `<div class="small muted">Choisis un angle du demi-triangle.</div>`)
+        + (fin ? `<div class="small vz-fin"><b>Les trois angles :</b> sin 30° = cos 60° = 1/2 ; sin 45° = cos 45° = √2/2 ; sin 60° = cos 30° = √3/2. Pas besoin d'apprendre par cœur : on redessine le demi-carré ou le demi-triangle.</div>` : "");
+    };
+    const coupe = () => { st.coupe = true; draw(); return true; };
+    const angle = (x) => { if (!st.coupe || !EXA[st.m].ang.includes(+x)) return false; st.a = +x; if (!st.vus.includes(st.a)) st.vus.push(st.a); draw(); return true; };
+    const mode = (m) => { st.m = m; st.coupe = false; st.a = null; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode);
+    Object.assign(ctl, { coupe, angle, mode, set: () => {} }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { exactes });
 })();
