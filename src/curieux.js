@@ -2866,6 +2866,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de places", value: v, range: [v - 2, v + 2] },
         reveal: M(N(ha * 10000) + " \\div " + p + (Number.isInteger((ha * 10000) / p) ? " = " : " \\approx ") + N(v)) + " places. Un terrain de football (environ 0,7 ha) garerait donc environ " + T(Math.round(7000 / p)) + " voitures." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 43) =====================
+  add({ key: "luneeloigne", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions : distance = vitesse par an × nombre d'années ; 100'000 cm = 1 km.",
+    make() {
+      const [y, lab] = pk([[66e6, "la disparition des dinosaures (66 millions d'années)"], [1e6, "un million d'années"], [300e6, "les premiers reptiles (300 millions d'années)"]]), v = Math.round((3.8 * y) / 100000);
+      return { titre: "La Lune s'en va", q: "La Lune s'éloigne de la Terre d'environ " + M("3{,}8\\ \\text{cm}") + " par an (on le mesure au laser, grâce à des miroirs déposés sur la Lune). On suppose que ce rythme est resté le même depuis " + lab + ".",
+        bet: { q: "De combien s'est-elle éloignée depuis ?", choices: ["De quelques mètres", "De quelques kilomètres ou plus", "Elle a doublé sa distance"], good: 1 },
+        calc: { label: "Éloignement (en km)", value: v, range: [Math.round(v * 0.97), Math.round(v * 1.03)] },
+        reveal: M("3{,}8 \\cdot " + N(y) + " = " + N(3.8 * y)) + " cm, soit " + M(N(3.8 * y) + " \\div 100\\text{'}000 \\approx " + N(v)) + " km. C'est peu par rapport aux 384'000 km qui nous séparent de la Lune : elle n'a pas doublé sa distance, loin de là." };
+    } });
+  add({ key: "airpoids", fam: "paradoxe", uses: ["decdiv"], outil: "la pression : force = pression × aire ; une force de 10 newtons correspond environ au poids d'1 kg.",
+    make() {
+      const S = pk([1, 0.5, 2]), v = Math.round((101300 * S) / 10);
+      return { titre: "Le poids de l'air", q: "La pression de l'air au niveau de la mer vaut environ " + M("101\\text{'}300\\ \\text{Pa}") + ", c'est-à-dire " + M("101\\text{'}300") + " newtons sur chaque mètre carré. Un poids de 10 newtons correspond environ à une masse d'1 kg. Pense à une surface de " + M(N(S) + "\\ \\text{m}^2") + ".",
+        bet: { q: "L'air au-dessus de cette surface pèse comme…", choices: ["Une plume", "Un sac de courses", "Plusieurs tonnes"], good: 2 },
+        calc: { label: "Masse d'air équivalente (en kg)", value: v, range: [v - 20, v + 20] },
+        reveal: M("101\\text{'}300 \\cdot " + N(S) + " \\div 10 \\approx " + N(v)) + " kg : plusieurs tonnes ! Si nous ne sommes pas écrasés, c'est que l'air pousse dans toutes les directions, et que notre corps pousse aussi de l'intérieur." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
