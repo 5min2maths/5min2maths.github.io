@@ -94,6 +94,8 @@ VISU.lesson.arith = ["pommier", "venn", "euclide"]; // 06.12 : + carrés d'Eucli
 Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 // 05.12 soir : idées validées (tools/visualisations.md)
 Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: ["equilibre", "mediane"], quartiles: "mediane", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
+// 06.12 (lot 4) : aire du parallélogramme (aire2 : 9e CO, 5e France) = découper et déplacer
+VISU.lesson.aire2 = "decoupe";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -121,6 +123,29 @@ Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "par
   suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
+
+// @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
+// équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
+// ci-dessus : CO 9e–11e) n'est jamais chargé en France ; « frx » ne l'est qu'en France. Les pages de test chargent tout : chaque
+// entrée est un accesseur qui rend la table française pour un profil français et la valeur suisse sinon (séparation dans les
+// deux sens). Textes : CHF → €, milliers, « · » → « × » par la localisation de la leçon (frDom, app.js) ; notation propre
+// (échelle 1/n) : frP() dans la visualisation. Valeur = fonction de la classe (6e = 6 … 3e = 9) quand le programme diffère :
+// pas d'aire du disque en 6e, pas de boule avant la 3e, arbre (deux épreuves) en 3e seulement. Écartés : factor (trinôme en
+// tuiles, hors programme du collège), affine (leçon écrite en 3e, sans « Manipule »), probarbre (l'arbre donnerait les réponses
+// des défis : même urne), aireint (aire signée, pas des rectangles), proba6 (sac de boules, pas de fréquences en 6e).
+(() => {
+  const FRV = { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", rotation: "calque", pctvar: "pctsucc", tabval: "tableau",
+    sci: ["sci", "unites"], volcone: (g) => (g >= 9 ? ["pyrcube", "archimede"] : "pyrcube"), diagr: "equilibre", vol: "tranches", eq1: "balance", eqverif: "balance",
+    proba: (g) => (g >= 9 ? ["frequence", "arbre"] : "frequence"), prop: "propor", proptab: "propor", aire1: ["decoupe", "enclos"],
+    disque: (g) => (g >= 7 ? ["roue", "disque"] : "roue"), echelle6: "carte",
+    // autres entrées de « cos » : aucune visualisation en France (comme dans la version publiée, où « cos » n'est pas chargé)
+    factor: null, affine: null, pente: null, sys2: null, sysprob: null, fctlec: null };
+  for (const [id, v] of Object.entries(FRV)) {
+    const d = Object.getOwnPropertyDescriptor(VISU.lesson, id), ch = () => (d ? (d.get ? d.get() : d.value) : undefined);
+    Object.defineProperty(VISU.lesson, id, { enumerable: true, configurable: true,
+      get: () => { const p = typeof state !== "undefined" && state && state.profile; return p && p.system === "FR" ? (typeof v === "function" ? v(+p.grade) : v) : ch(); } });
+  }
+})();
 
 // @paquet v — 04.12 : code des animations, chargé à la demande (VISU.load) ; jamais avant le premier écran.
 // Outils communs : VISU._h.
@@ -2892,6 +2917,8 @@ VISU._h = (() => {
   // texte coloré (T() n'accepte qu'une classe)
   const TC = (x, y, s, sz, col, w = 700, a = "middle") => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a}" font-size="${sz}" style="fill:${col};font-weight:${w};font-family:var(--font-body)">${s}</text>`;
   const OR = "#d89b00", BLEU = "#2a7de1", ROUGE = "#d6322e";
+  // 06.12 (lot 4) : profil français (notation propre à un système ; CHF, milliers et « · » sont localisés par frDom dans la leçon)
+  const frP = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
   // glisser une poignée [data-h] du SVG (souris, doigt) : cb(id, x, y) en coordonnées du SVG
   const poignees = (svg, cb) => {
     let drag = null;
@@ -4074,7 +4101,7 @@ VISU._h = (() => {
       g += `<line x1="${T0[0]}" y1="${T0[1]}" x2="${T1[0].toFixed(1)}" y2="${T1[1].toFixed(1)}" class="vz-regle" data-cm="${+dcm.toFixed(6)}" style="stroke:${OR};stroke-width:5;stroke-opacity:.85"/>`;
       for (let i = 0; i <= Math.floor(dcm + 1e-9); i++) { const x = T0[0] + ux * i * CM, y = T0[1] + uy * i * CM; g += L((x - nx * 6).toFixed(1), (y - ny * 6).toFixed(1), (x + nx * 6).toFixed(1), (y + ny * 6).toFixed(1), "f-line", 1.2); }
       for (const [n, p] of Object.entries(PTS)) { const [a, b] = S(p); if (a > 316 || b < 4) continue; g += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="5" style="fill:${n === "A" ? ROUGE : BLEU}"/>` + TC(a, b + (n === "C" ? -9 : 17), n, 12, "var(--ink)", 800); }
-      g += `<rect x="204" y="4" width="112" height="20" rx="4" style="fill:#fff;opacity:.9"/>` + TC(260, 18, "1 : " + mil(E), 12, "var(--ink)", 800);
+      g += `<rect x="204" y="4" width="112" height="20" rx="4" style="fill:#fff;opacity:.9"/>` + TC(260, 18, (frP() ? "1/" : "1 : ") + mil(E), 12, "var(--ink)", 800); // 06.12 : en France, échelle 1/n
       g += `<rect x="6" y="6" width="${CM}" height="6" style="fill:var(--ink)"/>` + TC(CM + 10, 13, "1 cm = " + nb(E / 100000, 2) + " km", 11, "var(--ink)", 700, "start");
       svg.innerHTML = g;
       out.innerHTML = `<div>Sur la carte : ${nb(dcm, 2)} cm ; ${nb(dcm, 2)} · ${mil(E)} = ${mil(Math.round(dcm * E))} cm = <b class="vz-v">${nb(dk, 1)} km</b> en vrai.</div>`
@@ -4291,3 +4318,4 @@ VISU._h = (() => {
 
   Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe, convexe, toile });
 })();
+
