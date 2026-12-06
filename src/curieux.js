@@ -1069,6 +1069,100 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Combien de degrés Fahrenheit font " + C + " °C ?", value: F },
         reveal: M("1{,}8 \\cdot " + (C < 0 ? "(" + C + ")" : C) + " + 32 = " + N(F)) + " °F. Et le même nombre dans les deux échelles : " + M("x = 1{,}8x + 32") + " donne " + M("-0{,}8x = 32") + ", donc " + M("x = -40") + " : −40 °C = −40 °F." };
     } });
+  // ===================== 06.12 (session principale, lot 3) =====================
+  // Faits : eau de la Terre ≈ 96,5 % d'océans, ≈ 2,5 % d'eau douce (USGS) ; fourmis ≈ 2 · 10¹⁶ (Schultheiss et al., PNAS, 2022) ;
+  // EAN-13 : poids 1 et 3 alternés, chiffre de contrôle = complément à la dizaine (GS1) ; « 10 000 pas » : podomètre japonais manpo-kei (1965).
+  add({ key: "eaudouce", fam: "fermi", uses: ["pct"], outil: "les pourcentages et les conversions (1 L = 1'000 mL) : 2,5 % d'un volume, puis une comparaison avec des objets connus.",
+    make() {
+      const B = pk([1, 1.5, 2]), v = r6(B * 1000 * 0.025);
+      return { titre: "Toute l'eau de la Terre dans une bouteille", q: "Imagine que toute l'eau de la Terre (océans, glaces, lacs, rivières, nappes souterraines) tienne dans une bouteille de " + M(N(B) + "\\ \\text{L}") + ". Environ " + pc(2.5, 1) + " de l'eau de la Terre est de l'eau douce ; le reste est salé.",
+        bet: { q: "Dans la bouteille, l'eau douce occuperait environ…", choices: ["un demi-litre", "deux ou trois cuillères à soupe", "une seule goutte"], good: 1 },
+        calc: { label: "Volume d'eau douce dans la bouteille (en mL)", value: v, round: 0.1 },
+        reveal: M(N(B * 1000) + "\\ \\text{mL} \\cdot 0{,}025 = " + N(v)) + " mL, soit deux ou trois cuillères à soupe (15 mL chacune). Et l'essentiel de cette eau douce est gelé dans les glaciers ou caché sous terre : l'eau des lacs et des rivières n'en est qu'une toute petite partie." };
+    } });
+  add({ key: "fourmis", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : diviser des puissances de 10, c'est soustraire les exposants.",
+    make() {
+      const H = pk([8, 8.2]), v = Math.round((2e16 / (H * 1e9)) / 1e5) / 10;
+      return { titre: "Combien de fourmis pour toi ?", q: "En 2022, des chercheurs ont estimé le nombre de fourmis sur Terre à environ " + M("2 \\cdot 10^{16}") + ". Il y a environ " + M(N(H) + " \\cdot 10^{9}") + " êtres humains.",
+        bet: { q: "Combien de fourmis par être humain, environ ?", choices: ["environ 2'500", "environ 2,5 millions", "environ 2,5 milliards"], good: 1 },
+        calc: { label: "Fourmis par être humain, en millions (au dixième)", value: v, round: 0.1 },
+        reveal: M("\\frac{2 \\cdot 10^{16}}{" + N(H) + " \\cdot 10^{9}} = \\frac{2}{" + N(H) + "} \\cdot 10^{7} \\approx " + N(v) + " \\cdot 10^{6}") + " : environ " + N(v) + " millions de fourmis pour chacun de nous. Leur masse totale dépasserait celle de tous les oiseaux et mammifères sauvages réunis." };
+    } });
+  add({ key: "rebond", fam: "paradoxe", uses: ["suitegeom"], outil: "les suites géométriques : la somme 1 + r + r² + … vaut 1/(1 − r) quand 0 < r < 1 ; une infinité de rebonds, une distance finie.",
+    make() {
+      const h = pk([1, 2, 3, 5]), [r, num, den] = pk([[0.5, 1, 2], [0.6, 3, 5], [0.75, 3, 4]]), D = r6((h * (1 + r)) / (1 - r));
+      return { titre: "La balle qui rebondit sans fin", q: "On lâche une balle d'une hauteur de " + M(h + "\\ \\text{m}") + ". À chaque rebond, elle remonte aux " + M("\\frac{" + num + "}{" + den + "}") + " de la hauteur précédente. En théorie, elle rebondit une infinité de fois.",
+        bet: { q: "La distance totale parcourue (montées et descentes) est…", choices: ["infinie, puisqu'il y a une infinité de rebonds", "finie", "impossible à savoir"], good: 1 },
+        calc: { label: "Distance totale parcourue (en m)", value: D },
+        reveal: "Descente : " + M(h) + " m. Puis chaque rebond fait une montée et une descente : " + M("2 \\cdot (" + N(h * r) + " + " + N(h * r * r) + " + \\ldots) = 2 \\cdot \\frac{" + N(h * r) + "}{1 - " + N(r) + "} = " + N(r6((2 * h * r) / (1 - r)))) + " m. Total : " + T(D) + " m. Une somme d'une infinité de nombres de plus en plus petits peut avoir une valeur finie : c'est ce qui répond au paradoxe d'Achille et de la tortue." };
+    } });
+  add({ key: "codebarre", fam: "quotidien", uses: ["arith"], outil: "le calcul modulo 10 : une somme pondérée (poids 1 et 3) et le complément à la dizaine supérieure.",
+    make() {
+      let d, s, c; do { d = [...Array(12)].map(() => R.int(0, 9)); s = d.reduce((a, x, i) => a + x * (i % 2 ? 3 : 1), 0); c = (10 - (s % 10)) % 10; } while (c < 2);
+      return { titre: "Le dernier chiffre du code-barres", q: "Un code-barres de 13 chiffres commence par " + M(d.join("\\,")) + ". Le 13e chiffre est un chiffre de contrôle : on additionne les 12 premiers chiffres en multipliant ceux des rangs pairs (2e, 4e…) par 3, et le chiffre de contrôle complète cette somme jusqu'à la dizaine supérieure.",
+        bet: { q: "À quoi sert ce dernier chiffre ?", choices: ["à identifier le magasin", "à détecter une erreur de lecture", "à indiquer le prix"], good: 1 },
+        calc: { label: "Quel est le chiffre de contrôle ?", value: c },
+        reveal: "Somme pondérée : " + M(d.map((x, i) => (i % 2 ? "3 \\cdot " + x : x)).join(" + ") + " = " + s) + ". La dizaine supérieure est " + (s + c) + ", donc le chiffre de contrôle est " + M(c) + ". Si la caisse lit mal un chiffre, la somme ne tombe plus juste : le lecteur bipe une erreur au lieu d'afficher un mauvais article." };
+    } });
+  add({ key: "aiguilles", fam: "enigme", uses: ["angles"], outil: "les angles : la grande aiguille tourne de 6° par minute, la petite de 0,5° par minute (30° par heure).",
+    make() {
+      let h, m, a; do { h = R.int(1, 11); m = pk([10, 15, 20, 30, 40, 45, 50]); a = Math.abs(30 * h - 5.5 * m); a = Math.min(a, 360 - a); } while (a < 5);
+      return { titre: "L'angle des aiguilles", q: "Il est " + h + " h " + m + " à une horloge à aiguilles.",
+        bet: { q: "À 3 h 15, les deux aiguilles sont-elles exactement l'une sur l'autre ?", choices: ["oui, exactement", "non : la petite a déjà avancé de 7,5°", "non : la petite a reculé"], good: 1 },
+        calc: { label: "Angle (le plus petit) entre les deux aiguilles à " + h + " h " + m + ", en degrés", value: a },
+        reveal: "Grande aiguille : " + M(m + " \\cdot 6° = " + 6 * m + "°") + " depuis le 12. Petite aiguille : " + M(h + " \\cdot 30° + " + m + " \\cdot 0{,}5° = " + N(30 * h + 0.5 * m) + "°") + ". Écart : " + M(N(Math.abs(30 * h - 5.5 * m)) + "°") + (Math.abs(30 * h - 5.5 * m) > 180 ? ", soit " + M(N(a) + "°") + " par l'autre côté" : "") + ". La petite aiguille avance pendant que les minutes passent : à 3 h 15, elle n'est plus pile sur le 3." };
+    } });
+  add({ key: "dixmillepas", fam: "quotidien", uses: ["decmul"], outil: "la multiplication et les conversions de longueurs (m → km).",
+    make() {
+      const n = pk([6000, 8000, 10000, 12000]), p = pk([0.6, 0.65, 0.7, 0.75]), v = Math.round((n * p) / 100) / 10;
+      return { titre: "Les 10'000 pas", q: "On conseille souvent de marcher 10'000 pas par jour. Ce chiffre rond vient d'un podomètre japonais vendu en 1965 sous le nom de « compteur de 10'000 pas ». Aujourd'hui, ta montre en compte " + T(n) + ", avec des pas d'environ " + M(N(p) + "\\ \\text{m}") + ".",
+        bet: { q: "Quelle distance as-tu parcourue, environ ?", choices: ["moins de 2 km", "entre 3 et 10 km", "plus de 15 km"], good: 1 },
+        calc: { label: "Distance parcourue (en km, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(n) + " \\cdot " + N(p) + " = " + N(n * p)) + " m, soit environ " + T(v) + " km. Des études récentes montrent que les bienfaits de la marche commencent bien avant 10'000 pas : le chiffre rond était surtout un nom commercial." };
+    } });
+  // ===================== 06.12 (session principale, lot 4) =====================
+  // Faits : pesanteur lunaire ≈ 1/6 de la terrestre (1,62 contre 9,81 m/s²) ; Full HD 1920 × 1080, 4K UHD 3840 × 2160 ; une goutte ≈ 0,05 mL (ordre de grandeur).
+  add({ key: "pluieweekend", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : « au moins un » se calcule par l'événement contraire, 1 − P(aucun) ; on n'additionne pas les pourcentages.",
+    make() {
+      const p = pk([40, 50, 60, 70]), v = r6(100 - (100 - p) ** 2 / 100);
+      return { titre: "Pluie samedi ou dimanche ?", q: "La météo annonce " + pc(p) + " de risque de pluie samedi, et " + pc(p) + " dimanche. On suppose que la pluie d'un jour ne dépend pas de celle de l'autre.",
+        bet: { q: "Le risque qu'il pleuve au moins un des deux jours est…", choices: [pc(2 * p), pc(p), "entre " + pc(p) + " et " + pc(100)], good: 2 },
+        calc: { label: "Probabilité qu'il pleuve au moins un jour (en %)", value: v },
+        reveal: "Pas de pluie samedi : " + pc(100 - p) + ", et pas de pluie dimanche non plus : " + M(N((100 - p) / 100) + " \\cdot " + N((100 - p) / 100) + " = " + N(r6(((100 - p) / 100) ** 2))) + ". Au moins un jour de pluie : " + M("1 - " + N(r6(((100 - p) / 100) ** 2)) + " = " + N(v / 100)) + ", soit " + pc(v) + ". Additionner donnerait " + pc(2 * p) + (2 * p > 100 ? ", plus que 100 % : impossible" : "") + "." };
+    } });
+  add({ key: "sautlune", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité inverse : une pesanteur 6 fois plus faible permet de sauter environ 6 fois plus haut.",
+    make() {
+      const h = pk([30, 40, 45, 50, 60]), v = 6 * h;
+      return { titre: "Sauter sur la Lune", q: "Sur la Lune, la pesanteur est environ 6 fois plus faible que sur la Terre. Sur la Terre, tu sautes à " + M(h + "\\ \\text{cm}") + " de hauteur (sans combinaison spatiale !).",
+        bet: { q: "Sur la Lune, ta masse (en kg)…", choices: ["est divisée par 6", "ne change pas", "augmente"], good: 1 },
+        calc: { label: "Hauteur de ton saut sur la Lune, environ (en cm)", value: v },
+        reveal: "Avec le même élan, on monte environ 6 fois plus haut : " + M("6 \\cdot " + h + " = " + v) + " cm. Ta masse (la quantité de matière) ne change pas ; c'est ton poids, la force qui t'attire vers le sol, qui est divisé par 6. Les astronautes d'Apollo, avec leurs lourdes combinaisons, sautaient beaucoup moins haut." };
+    } });
+  add({ key: "batons", fam: "enigme", uses: [], outil: "l'inégalité triangulaire : chaque côté d'un triangle est plus petit que la somme des deux autres, et plus grand que leur différence.",
+    make() {
+      let a, b; do { a = R.int(4, 12); b = R.int(4, 12); } while (a === b);
+      const lo = Math.abs(a - b) + 1, hi = a + b - 1, v = hi - lo + 1;
+      return { titre: "Le triangle impossible", q: "Tu as deux bâtons de " + M(a + "\\ \\text{cm}") + " et " + M(b + "\\ \\text{cm}") + ". Tu cherches un troisième bâton, de longueur entière en cm, pour former un triangle.",
+        bet: { q: "Peut-on former un triangle avec des bâtons de 3 cm, 4 cm et 9 cm ?", choices: ["oui, toujours", "non", "oui, mais aplati"], good: 1 },
+        calc: { label: "Combien de longueurs entières possibles pour le troisième bâton ?", value: v },
+        reveal: "Le troisième côté doit être plus long que " + M(Math.abs(a - b)) + " cm (sinon les deux petits ne se rejoignent pas) et plus court que " + M(a + b) + " cm. Longueurs entières possibles : de " + lo + " à " + hi + ", soit " + v + ". Avec 3, 4 et 9 cm : " + M("3 + 4 < 9") + ", impossible." };
+    } });
+  add({ key: "pixels", fam: "fermi", uses: ["decmul"], outil: "la multiplication et l'aire d'un rectangle : doubler la largeur et la hauteur multiplie le nombre de pixels par 4.",
+    make() {
+      const [nom, w, h] = pk([["Full HD", 1920, 1080], ["4K", 3840, 2160], ["HD", 1280, 720], ["QHD", 2560, 1440]]), v = Math.round((w * h) / 1e4) / 100;
+      return { titre: "Combien de pixels ?", q: "Un écran " + nom + " affiche " + T(w) + " pixels en largeur et " + T(h) + " en hauteur.",
+        bet: { q: "Un écran 4K (3'840 × 2'160) a combien de fois plus de pixels qu'un écran Full HD (1'920 × 1'080) ?", choices: ["2 fois plus", "4 fois plus", "8 fois plus"], good: 1 },
+        calc: { label: "Nombre de pixels de l'écran " + nom + ", en millions (au centième)", value: v, round: 0.01 },
+        reveal: M(N(w) + " \\cdot " + N(h) + " = " + N(w * h)) + " pixels, soit environ " + T(v) + " millions. La 4K double la largeur ET la hauteur du Full HD : " + M("2 \\cdot 2 = 4") + " fois plus de pixels." };
+    } });
+  add({ key: "robinet", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de durées et de volumes (1 L = 1'000 mL, 1 jour = 86'400 s).",
+    make() {
+      const k = pk([1, 2, 3]), v = Math.round(((86400 * k * 0.05) / 1000) * 365);
+      return { titre: "Le robinet qui goutte", q: "Un robinet mal fermé laisse tomber " + (k === 1 ? "une goutte" : k + " gouttes") + " par seconde. Une goutte, c'est environ " + M("0{,}05\\ \\text{mL}") + ".",
+        bet: { q: "En un an, ce robinet perd environ…", choices: ["un seau d'eau", "une baignoire", "plusieurs baignoires"], good: 2 },
+        calc: { label: "Eau perdue en un an (en L, à l'unité)", value: v, round: 1 },
+        reveal: "Par jour : " + M(N(86400 * k) + " \\cdot 0{,}05 = " + N(86400 * k * 0.05)) + " mL, soit " + M(N((86400 * k * 0.05) / 1000)) + " L. Par an : " + M(N((86400 * k * 0.05) / 1000) + " \\cdot 365 \\approx " + N(v)) + " L, " + (v > 300 ? "plusieurs" : "une ou deux") + " baignoires (environ 150 L chacune). Une goutte, ce n'est rien ; des millions de gouttes, c'est beaucoup." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
