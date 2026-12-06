@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -127,6 +127,8 @@ VISU.lesson.tauxvar = "fantome";
 VISU.lesson.probaxiomes = "reunion";
 // 06.12 soir (lot 6) : théorèmes de Rolle et de Lagrange (derivth : 3e Collège) : la tangente parallèle à la corde
 VISU.lesson.derivth = "lagrange";
+// 06.12 soir (lot 6) : équations différentielles (eqdiff : 4e Collège, Tle France) : le champ de directions
+VISU.lesson.eqdiff = "champ";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -5494,4 +5496,55 @@ VISU._h = (() => {
     quart(); Object.assign(ctl, { setT, setR, setC }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { pythcercle });
+
+  // ---------- L6-3. Équation différentielle : le champ de directions (eqdiff : 4e Collège, Tle France) ----------
+  // En chaque point, un petit trait de pente y' = a·y + b. L'élève pose le point de départ y(0) (poignée sur l'axe) : la
+  // solution suit les traits. Deux équations : y' = −0,8y + 4 (équilibre 5 : toutes les solutions y tendent) et y' = 0,4y
+  // (y = y(0)·e^{0,4x} : on s'éloigne de 0). Les anciennes courbes restent en gris. Jamais y' = 2y (Devine), k = 0,5, le café
+  // (−0,5T, 20 °C), −2y + 6, −0,5T + 10 (défis et exemples).
+  const champ = (box) => {
+    const X = (x) => 30 + x * 45, Y = (y) => 202 - y * 17.5;
+    const EQ = { eq: { a: -0.8, b: 4 }, cr: { a: 0.4, b: 0 } };
+    const st = { m: "eq", y0: 1, traces: [], vus: { eq: new Set(), cr: new Set() } };
+    box.innerHTML = `<p class="vz-sens">Une équation différentielle donne la pente en chaque point : la solution suit les petits traits, comme un bouchon sur le courant.</p>
+      ${modes("vz-m", "Équation", [["eq", "y' = −0,8y + 4"], ["cr", "y' = 0,4y"]], "eq")}
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="champ de directions et courbe solution" style="touch-action:none"></svg>
+      ${range("vz-y0", "Départ y(0)", 0, 10, 0.5, st.y0)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ry = box.querySelector(".vz-y0 input");
+    const fp = (y) => { const { a, b } = EQ[st.m]; return a * y + b; };
+    const sol = (y0, x) => { const { a, b } = EQ[st.m]; const e = -b / a; return b ? e + (y0 - e) * Math.exp(a * x) : y0 * Math.exp(a * x); };
+    const ctl = { st, kind: "champ", fp, sol };
+    const courbe = (y0, col, w, cls) => { const p = []; for (let x = 0; x <= 6.0001; x += 0.05) { const y = sol(y0, x); if (y > 10.6 || y < -0.6) break; p.push([X(x), Y(y)]); } return p.length > 1 ? `<polyline${cls ? ` class="${cls}"` : ""} points="${P(p)}" style="fill:none;stroke:${col};stroke-width:${w}"/>` : ""; };
+    const draw = () => {
+      const fx = FX(), { a, b } = EQ[st.m], e = b ? -b / a : 0;
+      let g = "";
+      for (let v = 1; v <= 6; v++) g += T(X(v), Y(0) + 12, v, "middle", 9.5, "f-txt muted");
+      for (let v = 2; v <= 10; v += 2) g += T(X(0) - 4, Y(v) + 3, v, "end", 9.5, "f-txt muted");
+      g += L(X(0), Y(0), X(6.3), Y(0), "f-line", 1.3) + L(X(0), Y(0), X(0), Y(10.5), "f-line", 1.3);
+      // champ : traits de longueur fixe (12 px), pente y' (en unités du repère)
+      for (let x = 0.5; x <= 6; x += 0.5) for (let y = 0.5; y <= 10; y += 1) {
+        const s = fp(y), ux = 45, uy = -17.5 * s, n = Math.hypot(ux, uy), dx = (6 * ux) / n, dy = (6 * uy) / n;
+        g += `<line x1="${(X(x) - dx).toFixed(1)}" y1="${(Y(y) - dy).toFixed(1)}" x2="${(X(x) + dx).toFixed(1)}" y2="${(Y(y) + dy).toFixed(1)}" class="vz-fl" data-p="${s}" style="stroke:${GRIS};stroke-width:1.4;stroke-linecap:round"/>`;
+      }
+      if (b) g += seg([X(0), Y(e)], [X(6.2), Y(e)], VERT, 1.6, "6 4", "vz-equi") + TC(X(6.2), Y(e) - 5, "équilibre", 10, VERT, 800, "end");
+      for (const y0 of st.traces) g += courbe(y0, "#b9c2cc", 1.8, "vz-trace");
+      g += courbe(st.y0, BLEU, 2.8, "vz-sol") + poig("y0", X(0), Y(st.y0));
+      svg.innerHTML = g;
+      const v = st.vus[st.m], fin = st.m === "eq" ? [...v].some((y) => y > e) && [...v].some((y) => y < e) && v.size >= 3 : v.size >= 3;
+      const eqT = st.m === "eq" ? `y' = −0,8 ${fx} y + 4` : `y' = 0,4 ${fx} y`;
+      out.innerHTML = `<div>${eqT} : au départ, y = <b>${nb(st.y0)}</b>, pente y' = <b class="vz-v">${nb(fp(st.y0))}</b>${fp(st.y0) === 0 ? " : la courbe reste plate" : fp(st.y0) > 0 ? " : la courbe monte" : " : la courbe descend"}</div>`
+        + (fin ? (st.m === "eq" ? `<div class="small vz-fin"><b>y' = 0 quand −0,8 ${fx} y + 4 = 0, c'est-à-dire y = 5 : la solution constante (l'équilibre).</b> Au-dessus, la pente est négative, au-dessous positive : toutes les solutions s'en approchent, y = 5 + (y(0) − 5) ${fx} e<sup>−0,8x</sup>.</div>`
+          : `<div class="small vz-fin"><b>y' = 0,4 ${fx} y : plus y est grand, plus ça monte vite.</b> Les solutions sont y = y(0) ${fx} e<sup>0,4x</sup> : on s'éloigne de 0 (seule y(0) = 0 reste à 0).</div>`)
+          : `<div class="small muted">Pose plusieurs départs (au-dessus et au-dessous de la ligne verte s'il y en a une) : les anciennes courbes restent en gris.</div>`);
+      if (+ry.value !== st.y0) ry.value = st.y0;
+    };
+    const setY = (y, garde) => { y = Math.round(cl(+y, 0, 10) * 2) / 2; if (garde && y !== st.y0 && !st.traces.includes(st.y0)) st.traces = [...st.traces, st.y0].slice(-4); st.y0 = y; st.vus[st.m].add(y); draw(); };
+    ry.addEventListener("change", () => setY(ry.value, true)); ry.addEventListener("input", () => setY(ry.value, false));
+    segOn(box, ".vz-m", (m) => { st.m = m; st.traces = []; st.vus[m].add(st.y0); draw(); });
+    poignees(svg, (id, x, y, debut) => setY((202 - y) / 17.5, debut));
+    const mode = (m) => { st.m = m; presse(box, ".vz-m", m); st.traces = []; st.vus[m].add(st.y0); draw(); };
+    st.vus.eq.add(st.y0); Object.assign(ctl, { setY, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { champ });
 })();

@@ -1182,8 +1182,18 @@ box.innerHTML="";const L6pc=VISU.pythcercle(box);
  L6pc.setC(1,-1);L6pc.setR(3);for(const t of [10,100,190,280])L6pc.setT(t);L6pc.setC(0,1);ok(!!box.querySelector(".vz-fin"),"cercle : bilan");
  for(const [a,b,r] of [[-3,2,4],[2,-1,3],[-1,2,5],[3,-2,4]])ok(!(L6pc.st.a===a&&L6pc.st.b===b&&L6pc.st.r===r),"cercle : départ = Devine ou défi");
  ok(VISU.lesson.cercle==="pythcercle"&&VISU.lesson.cart==="pythcercle","cercle : leçons cercle et cart");}
+// L6-3. Champ : chaque trait a la pente de l'équation ; la solution exacte suit le champ (pente numérique = y') ; équilibre 5
+box.innerHTML="";const L6ch=VISU.champ(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["eq","cr"]){L6ch.mode(m);const fls=[...box.querySelectorAll("svg .vz-fl")];ok(fls.length===12*10,"champ "+m+" : "+fls.length+" traits");
+  fls.forEach((l)=>{const x1=+l.getAttribute("x1"),y1=+l.getAttribute("y1"),x2=+l.getAttribute("x2"),y2=+l.getAttribute("y2"),yy=(202-(y1+y2)/2)/17.5;ok(Math.abs(Math.atan2(-(y2-y1),x2-x1)-Math.atan2(17.5*L6ch.fp(yy),45))<0.03,"champ "+m+" : trait de mauvaise pente");});
+  for(const y0 of [0,1,2.5,5,7,9.5]){L6ch.setY(y0,true);const h=1e-5;for(const x of [0,0.7,2,3.5]){const s=(L6ch.sol(y0,x+h)-L6ch.sol(y0,x-h))/(2*h);ok(Math.abs(s-L6ch.fp(L6ch.sol(y0,x)))<1e-5,"champ "+m+" : la solution ne suit pas le champ");}
+   ok(Math.abs(L6ch.sol(y0,0)-y0)<1e-12,"champ : y(0)");ok(num(box.querySelector(".vz-v").textContent)===+L6ch.fp(y0).toFixed(2),"champ : pente affichée");L5("champ "+m+" "+y0);}
+  ok(box.querySelectorAll("svg .vz-trace").length<=4,"champ : 4 anciennes courbes au plus");ok(box.querySelector(".vz-fin"),"champ "+m+" : bilan");}
+ L6ch.mode("eq");ok(L6ch.fp(5)===0&&box.querySelector("svg .vz-equi"),"champ : équilibre y = 5");ok(Math.abs(L6ch.sol(1,30)-5)<1e-6&&Math.abs(L6ch.sol(9,30)-5)<1e-6,"champ : les solutions tendent vers 5");
+ ok(!/y' = 2y|−0,5|20 °C|−2y \+ 6/.test(box.textContent),"champ : jamais le Devine ni les défis");ok(VISU.lesson.eqdiff==="champ","champ : leçon eqdiff");}
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…
