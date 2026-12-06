@@ -3172,6 +3172,24 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Somme de ses diviseurs autres que lui-même", value: v },
         reveal: "Diviseurs : " + D.join(", ") + ". Somme : " + T(v) + (v === n ? " : il est parfait !" : v < n ? ", plus petite que " + n + " (on dit « déficient »)." : ", plus grande que " + n + " (on dit « abondant »).") + " On ne connaît qu'une cinquantaine de nombres parfaits : 6, 28, 496, 8'128… et on ne sait toujours pas s'il en existe un impair." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 67) =====================
+  add({ key: "goldbach", fam: "enigme", uses: ["multdiv"], outil: "les nombres premiers : on essaie chaque premier p ≤ n ÷ 2 et on regarde si n − p est aussi premier.",
+    make() {
+      const n = pk([20, 24, 30, 36, 40, 48, 60]), pr = (x) => { if (x < 2) return false; for (let d = 2; d * d <= x; d++) if (x % d === 0) return false; return true; }, W = [];
+      for (let p = 2; p <= n / 2; p++) if (pr(p) && pr(n - p)) W.push(p + " + " + (n - p)); const v = W.length;
+      return { titre: "La conjecture de Goldbach", q: "En 1742, Christian Goldbach écrit à Euler que tout nombre pair plus grand que 2 semble être la somme de deux nombres premiers (par exemple " + M("10 = 3 + 7 = 5 + 5") + "). On cherche toutes les façons d'écrire " + n + " ainsi (sans compter l'ordre : 3 + 7 et 7 + 3, c'est pareil).",
+        bet: { q: "Combien de façons y a-t-il ?", choices: ["Une seule", "Quelques-unes (2 à 6)", "Plus de 6"], good: v === 1 ? 0 : v <= 6 ? 1 : 2 },
+        calc: { label: "Nombre de façons d'écrire " + n + " comme somme de deux premiers", value: v },
+        reveal: n + " = " + W.join(" = ") + " : " + v + " façons. Plus le nombre pair est grand, plus il y a de façons. On l'a vérifié par ordinateur jusqu'à " + M("4 \\cdot 10^{18}") + ", mais personne ne l'a démontré : près de trois siècles plus tard, c'est toujours une conjecture !" };
+    } });
+  add({ key: "nombresamis", fam: "enigme", uses: ["multdiv"], outil: "les diviseurs : on cherche tous les nombres qui divisent n sans reste (sauf n lui-même), par paires d et n ÷ d, puis on les additionne.",
+    make() {
+      const [a, b] = pk([[220, 284], [1184, 1210], [2620, 2924]]), D = []; for (let d = 1; d < a; d++) if (a % d === 0) D.push(d); const v = D.reduce((x, y) => x + y, 0);
+      return { titre: "Des nombres amis", q: "Pythagore aurait dit qu'un ami est « un autre moi-même ». Prends le nombre " + T(a) + " et additionne tous ses diviseurs, sauf " + T(a) + " lui-même.",
+        bet: { q: "Que vaut cette somme, comparée à " + T(a) + " ?", choices: ["Plus petite", "Exactement " + T(a), "Plus grande"], good: 2 },
+        calc: { label: "Somme des diviseurs de " + T(a) + " (sans " + T(a) + ")", value: v },
+        reveal: "Les diviseurs : " + D.map((d) => T(d)).join(" ; ") + ". Leur somme vaut " + T(v) + ". Et si tu additionnes les diviseurs de " + T(b) + " (sans lui-même), tu retombes sur " + T(a) + " ! Ces deux nombres sont <b>amis</b> : chacun est la somme des diviseurs de l'autre. Le couple " + T(220) + " et " + T(284) + " est connu depuis l'Antiquité ; " + T(1184) + " et " + T(1210) + " n'a été trouvé qu'en 1866, par un garçon italien de 16 ans, Niccolò Paganini (pas le violoniste)." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
