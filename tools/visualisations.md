@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e ; 05.12 soir : idées validées faites)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e ; 05.12 soir : idées validées faites ; 06.12 : lot 4 et France)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -101,7 +101,7 @@ Priorité : ★★★ = chapitres de la classe pilote (11e) et du Collège avant
 32. ~~**Puissances = doublements**~~ FAIT 05.12 soir (#v-echiquier) : toucher une case, 2ⁿ grains exacts, masse ; deux cases : × 2^écart ; jamais 2⁰ ni exposant négatif (Devine, défis). [puiss]
 33. **Racine carrée = côté du carré d'aire n** ; encadrer √50 entre 7 et 8. [rac, racenc] — NON FAITE (05.12 soir) : déjà couverte par le Manipule de rac (agrandir le carré jusqu'à l'aire 49 / 81, √50 entre 7 et 8) et le Devine de racenc ; une visualisation redirait la même chose (et donnerait la réponse de racenc).
 34. ~~**Arbre de factorisation = pommier**~~ FAIT 05.12 (#v-pommier, leçons arith et premiers) (demande de l'enseignant, 04.12, d'après son document de cours de 9e) : le nombre est au tronc, chaque branche se divise en deux facteurs, un nombre composé pousse encore, un nombre premier devient une **pomme rouge** qui ne se divise plus ; à la fin on cueille les pommes → produit de facteurs premiers (360 = 2³ · 3² · 5). L'élève choisit la division à chaque nœud : deux chemins différents donnent les mêmes pommes (unicité). Pommier dessiné en SVG maison (pas l'image du document). [arith, decomp]
-35. ~~**La racine est une prison**~~ FAIT 05.12 (#v-prison, leçons rac et racprop ; le branchement pommier → prison reste à faire) (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
+35. ~~**La racine est une prison**~~ FAIT 05.12 (#v-prison, leçons rac et racprop ; branchement pommier → prison FAIT le 05.12 en 11e : bouton « 🔒 Les pommes entrent en prison » après la cueillette, vérifié le 06.12, test dans visu.html) (demande de l'enseignant, 04.12) : sous le radical, les facteurs premiers sont des prisonniers (√72 = √(2·2·2·3·3)) ; il faut **deux prisonniers identiques** pour qu'un se libère, l'autre se sacrifie → 2·3 sortent, un 2 reste : 6√2. Racine cubique : il en faut **trois** (∛54 = ∛(2·3·3·3) = 3∛2). L'élève regroupe les paires (ou triplets) à la main ; ceux qui sortent se multiplient devant. Se branche sur le pommier (n° 34) : les pommes cueillies entrent en prison. [rac, racprop]
 
 ## 11e — six manipulations demandées le 05.12 (agent /app, en cours)
 L'élève MANIPULE (boutons, curseur, toucher), une image mentale par visualisation (sa phrase-titre).
@@ -168,3 +168,42 @@ probabilités…), avec le vocabulaire français ; propres à la France : **6e**
 
 - ~~**PGDC et PPMC en diagramme de Venn**~~ FAIT 05.12 : `#v-venn`. Les pommes (facteurs premiers) de deux nombres dans deux cercles ; l'élève touche une pomme de chaque cercle portant le même nombre → une seule pomme au milieu. PGDC = produit du milieu, PPMC = produit de tout le dessin. 36 et 60, 40 et 28, 45 et 75 (jamais 6 et 8, 12 × 18, 24 et 36). [arith : choix Pommier / Deux cercles]
 - ~~**Relatifs : tir à la corde**~~ FAIT 05.12 : `#v-corde`. Forces vertes (positifs) tirent à droite, rouges (négatifs) à gauche ; soustraire = l'équipe qui arrive change de camp (« ↔ Changer de camp ») ; « 💪 Tirer ! » : chaque verte annule une rouge, le noeud part du côté qui reste. 4 calculs + 🎲 (jamais les défis de reladd et rel). Source d'idée : activité de collègues (sources internes, non recopiée). [reladd, rel]
+
+## Lot 4 (06.12, « on arrive à en construire d'autres ? » ; élargi le même jour à la France) — branche agent/app
+Inventaire des trous : sonde non commitée `tests/_trous_visu.html` (toutes les sources dans l'ordre de build.py : notions par
+classe CH et FR, leçon active ou non, visualisation visible ou non dans le profil). Captures : `5min2maths-presentation/controle/visu_06-12_lot4/index.html`.
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-produit | un rectangle dont les côtés sont les facteurs (signés) ne s'aplatit (aire 0) que si un côté vaut 0 ; (x − 3)(x + 1), (2x − 5)(x + 2) | eq2, eq2fact (11e CO, 3e France) |
+| #v-equerre | une équerre appuyée sur deux clous A et B : son coin dessine le cercle de diamètre [AB] ; point libre : obtus dedans, droit dessus, aigu dehors (la réciproque ; le Manipule de cercthales fait déjà glisser C sur le cercle) | cercthales (11e CO, 4e France) |
+| #v-charniere | deux côtés 9 et 12 (puis 5 et 12) articulés : barres a² + b² contre c², égalité pile à 90°, aigu / obtus | pythrec (11e CO, 4e France) |
+| #v-tenues | t-shirts en colonnes, pantalons en rangées, casquettes = tableau recopié : « + 1 pantalon » = + 1 rangée entière | denombr (11e CO, Tle France) |
+| #v-miroir | a < b et leurs images k · a, k · b : k < 0, les flèches se croisent, l'ordre se retourne ; + k ne retourne jamais | ineq (1re Collège, MP, 2nde France) |
+| #v-decale | x² ou \|x\| et f(x − a) + b : sommet à glisser, P(1 ; f(1)) → P′(1 + a ; f(1) + b), « − a » retarde x donc à droite | transf (1re Collège) |
+| #v-exactes | carré de côté 1 coupé (√2), équilatéral de côté 2 coupé (√3) : sin, cos, tan exacts de 30°, 45°, 60° | trigexact (1re Collège) |
+| #v-gravite | triangle à déformer : les trois médianes se croisent toujours en G, chaque médiane en trois parts égales (2 + 1) | droitesrem (1re Collège) |
+
+### Branchements France (visualisations existantes, paquet « frx » de visu.js : accesseurs, valeur suisse inchangée)
+thales (ombre, agrandir), simil (agrandir, homothétie), agrand, rotation (calque), pctvar (pourcentages successifs), tabval
+(tableau), sci (atome → galaxie, unités), volcone (pyramide ; + Archimède en 3e seulement : boule), diagr (moyenne), vol
+(tranches seulement : pas de cône ni de boule en 5e), eq1, eqverif (balance), proba (fréquence ; + arbre en 3e : deux épreuves),
+prop, proptab (proportionnalité), aire1 (découpe, enclos), disque (roue ; + aire en parts dès la 5e : pas d'aire du disque en 6e),
+echelle6 (carte). Et aire2 → #v-decoupe (9e CO et 5e France, paquet « 11 »). Textes localisés par la leçon (frDom) : € et non
+CHF, milliers 50 000, × et non ·, PGCD ; échelle « 1/50 000 » en France (frP() dans #v-carte). Test : tests/visu_fr.html.
+
+### Trous écartés (06.12)
+- **Drill habillé ou calcul pur** : 9e opérations sur les décimaux, conversions d'unités (ulong, utemps, ucomp), critères de
+  divisibilité, priorités ; 10e scicalc, monomes, eqfrac, carres ; 11e parenth, volcomp, volmanq, gquot ; 1re polyop, factor2,
+  eq3, bicarre, eqirr, ineqfrac, ratden, eqspec, fracrat.
+- **Déjà couverts** : thalesrec (#v-ombre, #v-agrand), sysgraph et inter (#v-systeme), modaff (#v-taxi), f2expr, f2trois,
+  trinfact (#v-parabole), trigrel (#v-cercletrig), racenc (n° 33, décision du 05.12).
+- **optim** : #v-enclos porterait l'image (corde de 20 m, carré de 25 m²) mais donnerait les réponses des défis d'optim
+  (20 m, largeur 5, 25 m²) : pas branché.
+- **France** : factor (trinôme en tuiles, hors programme du collège), affine en 3e (leçon écrite, pas de Manipule), probarbre
+  (même urne que ses défis), aireint (aire signée, pas des rectangles), proba6 (sac de boules, pas de fréquences en 6e), symax
+  (#v-pliage travaille dans un repère avec des négatifs), tabform5 (notation f(x) avant la 3e), quartiles et angles (leçons écrites).
+- **Plus tard (idées qui portent le sens, non faites faute de temps)** : airepyr (le triangle rectangle caché dans la pyramide :
+  hauteur, apothème, demi-côté), ineq2 (signe d'une parabole), euclide 1re (hauteur et projections : h² = p · q en aires),
+  tauxvar 1re France (pente de la sécante), sysineq (demi-plans).
