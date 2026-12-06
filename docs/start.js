@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "aceae22ce1";
+const BUILD = "eacea575ad";
 const ERR_MAX = 5;
 var errMem = null;
 

@@ -8,6 +8,11 @@ Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusio
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## Session principale 06.12 soir — publication 938e3cd + branche histoires-365 (À FUSIONNER le 07.12)
+- Publié à 20 h 47 (niveau rapide, 52 pages vertes + test de chargement) : 321 histoires, 208 trésors, drapeaux, unités tapées.
+- tools/test_paquets.py mis à jour (répond à Devine avant d'attendre Visualise, ordre du 04.12) : il ne tournait qu'à la publication → /entretien 07.12 le met dans la suite normale, priorité de la publication sur le verrou, petits lots.
+- Branche `histoires-365` (worktree `../5min2maths-wt/h365`) : 365 histoires, 272 trésors (lots 6 à 22, clés CH/FR séparées pour « téléphone gratuit »), fusion agent/app-visu7. Balayages par tirages propres (valeur ≠ 0/1, pas de point décimal). Reste : suite complète, puis fusion et publication en petits lots.
+
 ## /entretien 06.12 soir — budget de poids par classe (branche agent/entretien, À FUSIONNER ; rapport `archive/entretien_poids_06-12.md`)
 - **Fait** : plafonds de `tests/poids.html` = mesure du 06.12 soir + **MARGE_KO = 15 Ko** (toutes les classes) jusqu'au gel du
   20.12 ; règle en tête : **plus de relèvement à la fusion**, dépassement = alléger ailleurs ou décision de l'enseignant notée dans
