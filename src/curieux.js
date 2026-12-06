@@ -3064,6 +3064,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Plus grande longueur possible dans la valise (en cm, au dixième)", value: d, round: 0.1 },
         reveal: "Diagonale du fond : " + M("\\sqrt{" + L + "^2 + " + l + "^2} \\approx " + N(Math.sqrt(L * L + l * l), 1)) + " cm. Puis, de ce coin jusqu'au coin opposé du couvercle : " + M("\\sqrt{" + L + "^2 + " + l + "^2 + " + h + "^2} \\approx " + N(d)) + " cm. Un objet de " + u + " cm, plus long que la valise, y entre en biais !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 57) =====================
+  add({ key: "echelle75", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie dans le triangle rectangle : hauteur atteinte = longueur × sin(angle) ; écart au pied = longueur × cos(angle).",
+    make() {
+      const L = pk([3, 4, 5, 6]), a = 75, v = Math.round(L * Math.sin((a * Math.PI) / 180) * 100) / 100, e = Math.round(L * Math.cos((a * Math.PI) / 180) * 100) / 100;
+      return { titre: "La règle des 75°", q: "Pour qu'une échelle ne glisse pas et ne bascule pas en arrière, on conseille de l'incliner d'environ " + M("75°") + " par rapport au sol. Tu as une échelle de " + M(L + "\\ \\text{m}") + ", posée contre un mur vertical.",
+        bet: { q: "À quelle hauteur atteint-elle le mur ?", choices: ["Exactement " + L + " m", "Un peu moins de " + L + " m", "Environ la moitié"], good: 1 },
+        calc: { label: "Hauteur atteinte (en m, au centième)", value: v, round: 0.01 },
+        reveal: M(L + " \\cdot \\sin(75°) \\approx " + N(v)) + " m. Et le pied de l'échelle est à " + M(L + " \\cdot \\cos(75°) \\approx " + N(e)) + " m du mur : environ le quart de sa longueur, ce que les artisans retiennent comme « un pas pour quatre »." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
