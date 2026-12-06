@@ -3176,7 +3176,7 @@ VISU._h = (() => {
   // diamètres. Un tour complet : un peu plus de 3 diamètres (≈ 3,14) = π ; même rapport pour les deux roues. Diamètres 40 et
   // 60 cm (jamais 70 cm, roue de la leçon disque, ni le rayon 6 des défis).
   const roue = (box) => {
-    const K = 1.3, X0 = 16, G = 132;
+    const K = 1.2, X0 = 40, G = 132; /* 06.12 (enseignant : « la roue est rognée au départ ») : départ à X0 ≥ rayon + 4, échelle 1,3 → 1,2 pour que le tour complet tienne aussi à droite */
     const st = { d: 60, s: 0 };
     box.innerHTML = `<p class="vz-sens">Une roue qui fait un tour avance de son périmètre : un peu plus de 3 diamètres. Ce nombre, c'est π.</p>
       ${modes("vz-mode", "roue", [["60", "roue de 60 cm"], ["40", "roue de 40 cm"]])}
