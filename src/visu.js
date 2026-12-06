@@ -4670,8 +4670,8 @@ VISU._h = (() => {
       const P0 = [1, f(1)], P1 = [1 + a, f(1) + b];
       if (a || b) s_ += `<line x1="${X(P0[0])}" y1="${Y(P0[1])}" x2="${X(P1[0])}" y2="${Y(P1[1])}" style="stroke:${OR};stroke-width:2;stroke-dasharray:4 3"/>`;
       s_ += `<circle cx="${X(P0[0])}" cy="${Y(P0[1])}" r="4.5" style="fill:#8e9aa6"/>` + `<circle cx="${X(P1[0])}" cy="${Y(P1[1])}" r="5" class="vz-p1" data-xy="${P1}" style="fill:${OR}"/>`;
-      s_ += TC(X(P0[0]) + 7, Y(P0[1]) + 4, "P", 11, "#6b7785", 800, "start") + TC(X(P1[0]) + 7, Y(P1[1]) - 5, "P′", 11, "#a06d00", 800, "start");
-      s_ += poig("s", X(a), Y(b)) + TC(X(a) - 9, Y(b) + 19, `(${nb(a)} ; ${nb(b)})`, 11, BLEU, 800, "end");
+      s_ += TC(X(P0[0]) + 7, Y(P0[1]) + 4, "P", 11, "#6b7785", 800, "start") + (a || b ? TC(X(P1[0]) + 7, Y(P1[1]) < 34 ? Y(P1[1]) + 22 : Y(P1[1]) - 5, "P′", 11, "#a06d00", 800, "start") : ""); // 06.12 : P′ confondu avec P, une seule étiquette
+      s_ += poig("s", X(a), Y(b)) + TC(X(a) - 9, Y(b) + (b === 0 ? -10 : 19), `(${nb(a)} ; ${nb(b)})`, 11, BLEU, 800, "end"); // 06.12 (lot 5) : sur l'axe, au-dessus (chevauchait la graduation −2)
       s_ += `<rect x="168" y="3" width="148" height="20" rx="4" style="fill:#fff;opacity:.85"/>` + TC(312, 18, "g(x) = " + expr(), 13, BLEU, 800, "end");
       svg.innerHTML = s_;
       const sensA = a > 0 ? `de ${a} vers la droite` : a < 0 ? `de ${-a} vers la gauche` : "", sensB = b > 0 ? `de ${b} vers le haut` : b < 0 ? `de ${-b} vers le bas` : "";
@@ -4702,7 +4702,7 @@ VISU._h = (() => {
     const st = { m: "car", coupe: false, a: null, vus: [] };
     box.innerHTML = `<p class="vz-sens">Les valeurs exactes sortent de deux triangles : le demi-carré (45°) et le demi-triangle équilatéral (30° et 60°).</p>
       ${modes("vz-mode", "triangle", Object.entries(EXA).map(([k, o]) => [k, o.t]))}
-      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="triangle coupé en deux, côtés opposé, adjacent, hypoténuse"></svg>
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="triangle coupé en deux, côtés opposé, adjacent, hypoténuse"></svg>
       <div class="seg vz-act" style="justify-content:center;flex-wrap:wrap"></div><div class="vz-out" aria-live="polite"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), act = box.querySelector(".vz-act");
     const ctl = { st, kind: "exactes", EXA, VAL };
