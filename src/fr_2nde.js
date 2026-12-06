@@ -199,7 +199,9 @@
     }
     return ivs;
   }
-  const facT = ([a, b]) => (b === 0 ? lin(a, 0) : "(" + lin(a, b) + ")");
+  /* 07.12 (testeur lycée FR, 3e ronde, n° 1 : « (x + 2)-x ≤ 0 » se lisait comme une différence) : un facteur ax négatif
+     est entre parenthèses (« (x + 2)(−x) ») ; la règle tidy de build remet le facteur x seul en tête. */
+  const facT = ([a, b]) => (b === 0 ? (a < 0 ? "(" + lin(a, 0) + ")" : lin(a, 0)) : "(" + lin(a, b) + ")");
   const facS = ([a, b]) => lin(a, b).replace(/\{,\}/g, ",").replace(/ - /g, " − ").replace(/^-/, "−");
   const facZ = () => { const a = pk([1, 1, 1, 2, 3, -1, -2]), z = R.int(-6, 6); return [a, -a * z]; };
   const zero = ([a, b]) => r9(-b / a);

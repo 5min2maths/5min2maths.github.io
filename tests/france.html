@@ -85,6 +85,15 @@ try {
   }
   ok(horsCO(stF, "prop", { q: "Au taux 1 EUR = 0,95 CHF, combien ?" }), "horsCO : change non écarté en FR");
   ok(!horsCO({ profile: { system: "CH", grade: 9, track: "college" } }, "prop", { q: "1 EUR = 0,95 CHF" }), "horsCO : profil CH touché");
+  /* 07.12 nuit (testeurs France, 3e ronde) : facteur −x entre parenthèses (tabsignes), « la moitié » (proba6), corrigé écrit (motifs ; tabform5 : tests/trous.html), vitesses vraisemblables (autodnb), usages scolaires suisses */
+  ok(frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski.") === "Une classe part en sortie scolaire. En classe de neige, ils sont en classe de neige.", "camp de ski / course d'école : " + frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski."));
+  { const F = (g) => { const st = { profile: { system: "FR", grade: g, track: g >= 10 ? "lycee" : "college", minutes: 5 } }; return (id, d, s) => { try { return Engine.make(st, id, d, s); } catch (e) { if (s === 1) ok(false, "FR-" + g + " " + id + " : " + e.message); return { q: "", sol: "", spec: {} }; } }; };
+    const f10 = F(10), f6 = F(6), f7 = F(7), f9 = F(9); let n = 0;
+    for (let s = 1; s <= 60; s++) {
+      const a = f10("tabsignes", 3, s); if (/\)\s*-\d*x\s*(?:[<>]|\\[lg]e)/.test(a.q)) ok(false, "tabsignes −x sans parenthèses : " + a.q.slice(0, 90));
+      const b = f6("proba6", 4, s); ok(!/le\s+du total/.test(b.sol), "proba6 « le  du total » : " + b.sol.slice(0, 120));
+      const m = f6("motifs", 3, s); ok(!/\d\. \d+\. /.test(m.sol), "motifs corrigé collé : " + m.sol);
+      const t = f9("autodnb", 3, s); const mm = /(coureuse|cycliste)[^.]*?parcourt[^.]*?/.exec(t.q); if (mm) { n++; ok(t.spec.value <= (mm[1] === "coureuse" ? 16 : 30), "vitesse invraisemblable : " + t.q.slice(0, 100) + " → " + t.spec.value); } } }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
   { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
       ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "\\approx 34{,}29"]];

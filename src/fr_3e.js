@@ -246,7 +246,9 @@
           "Coefficients : " + M(N(rnd(1 + (d1 * t1) / 100)) + X + N(rnd(1 + (d2 * t2) / 100)) + " = " + N(rnd(k))) + ", soit une évolution de " + M(N(v) + "\\,\\%") + ".",
           { ctx: "evolutions", guide: [GR("Coefficient global ?", rnd(k), M(N(rnd(k))) + "."), GR("Taux global (%) ?", v, M(N(v)) + ".")],
             traps: [TR(d1 * t1 + d2 * t2, "Les pourcentages ne s'ajoutent pas : on multiplie les coefficients."), TR(rnd(k), "Le coefficient " + N(rnd(k)).replace("{,}", ",") + " correspond à " + N(v).replace("{,}", ",") + " %.")] }); },
-      () => { const [dist, mins] = pk([[45, 36], [30, 24], [12, 15], [60, 45], [90, 72], [25, 20], [18, 12]]), v = dist / (mins / 60), c = pk(["Un cycliste", "Un bus", "Une coureuse de trail", "Un TER"]);
+      () => { /* 07.12 (testeur collège FR, 3e ronde, n° 1 : coureuse de trail à 48–75 km/h) : couples (km, min) selon le sujet, vitesses vraisemblables */
+        const [c, D] = pk([["Une coureuse de trail", [[3, 15], [6, 30], [9, 45], [6, 36], [8, 48], [3, 12]]], ["Un cycliste", [[6, 15], [12, 30], [18, 45], [10, 24], [12, 36], [16, 48]]],
+          ["Un bus", [[15, 36], [18, 24], [24, 36], [30, 45], [10, 15]]], ["Un TER", [[45, 36], [90, 72], [60, 45], [30, 24], [24, 15]]]]), [dist, mins] = pk(D), v = dist / (mins / 60);
         return QN(SC + c.toLowerCase() + " parcourt " + M(dist + "\\ \\text{km}") + " en " + M(mins + "\\ \\text{min}") + ". Quelle est sa vitesse moyenne en km/h ?", v,
           M(mins + "\\ \\text{min} = \\frac{" + mins + "}{60}\\ \\text{h} = " + N(mins / 60) + "\\ \\text{h}") + " ; " + M("v = \\frac{" + dist + "}{" + N(mins / 60) + "} = " + N(v)) + " km/h.",
           { ctx: "vitesse", guide: [GR("Durée en heures ?", mins / 60, M(N(mins / 60)) + " h."), GR("Vitesse (km/h) ?", v, M(N(v)) + " km/h.")],

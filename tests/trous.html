@@ -24,6 +24,8 @@ for (const id of ids) {
       let q; try { q = Engine.build(id, d, s); } catch (e) { fail(id + "-" + d + "-" + s + " exception " + e.message); continue; }
       n++; forms.add(qForm(q)); if (q.ctx) ctx.add(q.ctx);
       const t = txt(q);
+      /* 07.12 (testeur collège FR, 3e ronde, n° 3) : corrigé de tabform5 qui n'écrivait aucun calcul (« d'abord : = 20 ») */
+      if (id === "tabform5" && /d'abord : \\\(= |priorités : \\\(\d+\\\)\.$/.test(q.sol)) fail(q.code + " corrigé sans calcul : " + q.sol);
       { const plainTxt = t.replace(/\\\(.*?\\\)/g, " "); const dv = [...plainTxt.matchAll(/.{0,25}(\d|\)) : (\d|\().{0,10}/g)].map((m) => m[0]).find((s) => !/h \d{1,2} : \d/.test(s)); if (dv) fail(q.code + " division « : » en texte simple (écrire ÷) : " + dv); }
       { const pl = t.replace(/\\\(.*?\\\)/g, " "); const bad = pl.match(/.{0,30}(\{,\}|\\frac|\\cdot|\^\{).{0,10}/); if (bad) fail(q.code + " TeX hors formule : " + bad[0]); }
       if (/undefined|NaN|Infinity|\[object/.test(t)) fail(q.code + " texte : " + t.match(/.{0,40}(undefined|NaN|Infinity|\[object).{0,20}/)[0]);
