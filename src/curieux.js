@@ -2269,6 +2269,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre total de triangles", value: v },
         reveal: "En comptant taille par taille, et sans oublier les triangles pointe en bas, on trouve " + v + " triangles. La formule (pour un côté partagé en n) : " + M("\\frac{n(n+2)(2n+1)}{8}") + ", arrondi à l'entier inférieur. Le grand triangle lui-même compte aussi !" };
     } });
+  // ===================== 06.12 soir (session principale, lot 17) =====================
+  add({ key: "achille", fam: "paradoxe", uses: ["vitesse"], outil: "la vitesse relative : l'écart se réduit chaque seconde de la différence des vitesses ; durée = écart ÷ différence.",
+    make() {
+      const d = pk([90, 100, 180]), a = pk([7, 10]), v = Math.round((d / (a - 1)) * 10) / 10;
+      return { titre: "Achille et la tortue", q: "Un coureur file à " + M(a + "\\ \\text{m/s}") + ", une tortue (très rapide) avance à " + M("1\\ \\text{m/s}") + ". La tortue part avec " + M(d + "\\ \\text{m}") + " d'avance. Un philosophe grec affirmait : « Quand le coureur arrive où était la tortue, elle a encore avancé ; il ne la rattrapera donc jamais ! »",
+        bet: { q: "Le coureur rattrape-t-il la tortue ?", choices: ["Jamais, le philosophe a raison", "Oui, en moins d'une minute", "Oui, mais après plusieurs minutes"], good: 1 },
+        calc: { label: "Instant où il la rattrape (en s, au dixième)", value: v, round: 0.1 },
+        reveal: "Chaque seconde, l'écart diminue de " + M(a + " - 1 = " + (a - 1)) + " m. Il faut " + M("\\frac{" + d + "}{" + (a - 1) + "} " + (Number.isInteger(d / (a - 1)) ? "=" : "\\approx") + " " + N(v)) + " s. Le raisonnement du philosophe découpe ce temps fini en une infinité de morceaux de plus en plus petits, dont la somme reste finie !" };
+    } });
+  add({ key: "rumeur", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : si chaque personne prévient 3 nouvelles personnes, le nombre de nouveaux informés est multiplié par 3 à chaque étape (3, 9, 27…).",
+    make() {
+      const [Nn, lab] = pk([[1e6, "un million"], [1e7, "dix millions"], [1e8, "cent millions"]]), p = pk([3, 4]), m = pk([10, 15]); let k = 0, s = 1; while (s < Nn) { k++; s = p ** k; } const v = k * m;
+      return { titre: "La rumeur qui galope", q: "Une personne lance une rumeur. Toutes les " + m + " minutes, chaque personne qui vient de l'apprendre la répète à " + p + " personnes qui ne la connaissaient pas.",
+        bet: { q: "Combien de temps faut-il pour qu'une seule étape touche " + lab + " de nouvelles personnes ?", choices: ["Moins d'une journée", "Plusieurs semaines", "Plusieurs années"], good: 0 },
+        calc: { label: "Durée (en minutes)", value: v },
+        reveal: "Après k étapes, " + M(p + "^k") + " nouvelles personnes l'apprennent. Il faut " + M(p + "^{" + k + "} = " + N(p ** k)) + " (alors que " + M(p + "^{" + (k - 1) + "} = " + N(p ** (k - 1))) + " ne suffit pas) : " + k + " étapes, soit " + M(k + " \\cdot " + m + " = " + v) + " minutes. La croissance exponentielle est foudroyante." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
