@@ -1158,6 +1158,22 @@ box.innerHTML="";const L5di=VISU.diagonales(box);
    ok(!!box.querySelector("svg .vz-droit")===(pr.per&&pr.coupe)&&box.querySelectorAll("svg .vz-tick").length===(pr.mil&&pr.coupe?(pr.lon?4:6):0),"diagonales "+att+" : marques");
    ok(!/\d/.test(out().replace(/[☑☐]/g,"")),"diagonales : aucune longueur ni angle affichés");L5("diagonales "+att);}
  ok(/les trois → carré/.test(out()),"diagonales : bilan après les 4");ok(!L5di.place("A",...L5di.st.C),"diagonales : deux extrémités confondues refusées");ok(VISU.lesson.quadri==="diagonales","diagonales : leçon quadri");}
+// ===== 06.12 soir lot 6 : même contrôle que le lot 5 (calcul sur le dessin, dansSvg, chevauchements, 360 px, leçon branchée)
+// L6-1. Lagrange : solutions exactes f'(c) = pente de la corde, tangente verte seulement là ; Rolle c = 2 ; bilan après les deux
+box.innerHTML="";const L6la=VISU.lagrange(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [a,b] of [[0.5,5.5],[0,5],[1,4],[1.5,6],[0,6],[2,3]]){L6la.st.a=0;L6la.st.b=6;L6la.setAB("a",a);L6la.setAB("b",b);ok(L6la.st.a===a&&L6la.st.b===b,"lagrange : a, b "+a+" "+b);
+  const m=L6la.pente(),S=L6la.sols();ok(S.length>=1,"lagrange ["+a+" ; "+b+"] : aucune solution (Lagrange)");
+  for(const c of S){ok(c>a&&c<b&&Math.abs(L6la.d(c)-m)<1e-9,"lagrange : c = "+c+" faux");L6la.setC(c+0.05);ok(Math.abs(L6la.st.c-c)<1e-12&&L6la.par()!==undefined,"lagrange : aimant vers c");
+   const t=box.querySelector("svg .vz-tan");ok(t&&t.getAttribute("style").includes("stroke:"+VISU._h4.VERT+";"),"lagrange : tangente verte");L5("lagrange "+a+" "+b+" c="+c);}
+  L6la.setC((a+b)/2+0.31);if(L6la.par()===undefined)ok(!box.querySelector(".vz-par")&&!box.querySelector("svg .vz-tan").getAttribute("style").includes("stroke:"+VISU._h4.VERT+";"),"lagrange : « parallèles » sans l'être");}
+ L6la.rolle();ok(L6la.st.a===1&&L6la.st.b===4&&Math.abs(L6la.f(1)-L6la.f(4))<1e-12&&L6la.sols().length===1&&Math.abs(L6la.sols()[0]-2)<1e-12,"lagrange : Rolle c = 2");
+ L6la.setC(2.03);ok(L6la.st.c===2&&!!box.querySelector(".vz-par"),"lagrange : Rolle trouvé");L6la.setAB("a",0.5);L6la.setAB("b",5.5);L6la.setC(L6la.sols()[0]);ok(/Lagrange : entre a et b/.test(out()),"lagrange : bilan");
+ ok(!/x² − 6x|√x|\|x\|/.test(box.textContent),"lagrange : jamais les fonctions des défis ni du Devine");ok(VISU.lesson.derivth==="lagrange","lagrange : leçon derivth");}
+// lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
+const L6LEC=[[14,"derivth","lagrange"]];
+{const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
+ for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…
 {const st0=state;try{for(const [g,id,k] of [[11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[14,"probaxiomes","reunion"]]  /* graphefct (ch1c_trous.js, absent de cette page) : tests/visu_fr.html */){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");
   ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 5 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 5 "+id);}}finally{state=st0;}

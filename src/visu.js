@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -125,6 +125,8 @@ VISU.lesson.statdesc = "equilibre";
 VISU.lesson.tauxvar = "fantome";
 // 06.12 (lot 5) : probabilités, contraire et réunion (probaxiomes : 3e Collège, 2nde France) : le milieu compté deux fois
 VISU.lesson.probaxiomes = "reunion";
+// 06.12 soir (lot 6) : théorèmes de Rolle et de Lagrange (derivth : 3e Collège) : la tangente parallèle à la corde
+VISU.lesson.derivth = "lagrange";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -5370,4 +5372,74 @@ VISU._h = (() => {
     Object.assign(ctl, { place, set: (x) => place("A", x, st.A[1]) }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { diagonales });
+})();
+
+// ---------- 06.12 soir (/app, lot 6 : « encore plus de visualisations ») : d'abord les « Portent le sens, gardés pour plus tard »
+// du lot 5, puis les visualisations « déjà couvertes » à brancher après vérification contre les défis, puis de nouveaux trous.
+// Mêmes règles : l'élève MANIPULE ; une phrase-titre ; aucune règle CSS ; jamais les valeurs du Devine ni des défis de la leçon ;
+// textes par profil (× en France, · en Suisse). Liste : tools/visualisations.md (lot 6).
+(() => {
+  const { nb, T, L, P, calme } = VISU._h;
+  const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
+  const fr = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
+  const FX = () => (fr() ? "×" : "·");
+  const ORF = "#a06d00", GRIS = "#8e9aa6";
+  const bouton = (cls, t) => `<button type="button" class="btn-ghost small ${cls}">${t}</button>`;
+  const seg = (p, q, col, w, dash, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""} style="stroke:${col};stroke-width:${w};stroke-linecap:round${dash ? `;stroke-dasharray:${dash}` : ""}"/>`;
+  const pt = (p, r, col, cls = "") => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"${cls ? ` class="${cls}"` : ""} style="fill:${col}"/>`;
+  const fond = (x, y, w, h) => `<rect x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${w}" height="${h}" rx="3" style="fill:#fff;opacity:.85"/>`;
+
+  // ---------- L6-1. Lagrange et Rolle : la tangente parallèle à la corde (derivth : 3e Collège) ----------
+  // Courbe fixe f(x) = (x³ − 9x² + 24x) ÷ 4 sur [0 ; 6] ; l'élève place a et b (poignées A et B, pas de 0,5), puis promène C
+  // sur la courbe entre les deux : la tangente en C tourne ; quand elle est parallèle à la corde, elle devient verte (c exact :
+  // f'(c) = 3(c² − 6c + 8) ÷ 4 = m, c = 3 ± √(1 + 4m/3)). « Rolle » : a = 1, b = 4, f(a) = f(b) = 4, corde horizontale, c = 2.
+  // Jamais x² − 6x + 1 sur [1 ; 5] ni √x sur [1 ; 9] (défis), ni |x| (Devine).
+  const lagrange = (box) => {
+    const f = (x) => (x * x * x - 9 * x * x + 24 * x) / 4, d = (x) => (3 * x * x - 18 * x + 24) / 4;
+    const X = (x) => 28 + x * 46, Y = (y) => 196 - y * 19;
+    const st = { a: 0.5, b: 5.5, c: 2.5, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Entre A et B, il y a toujours un point où la tangente est parallèle à la corde : là, f'(c) est la pente de la corde.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="courbe, corde AB et tangente au point C" style="touch-action:none"></svg>
+      ${range("vz-c", "Promène C sur la courbe", 0, 6, 0.01, st.c)}
+      <div class="seg" style="justify-content:center">${bouton("vz-rolle", "Rolle : f(a) = f(b)")}${bouton("vz-autre", "Autre corde")}</div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rc = box.querySelector(".vz-c input");
+    const pente = () => (f(st.b) - f(st.a)) / (st.b - st.a);
+    const sols = () => { const m = pente(), q = 1 + (4 * m) / 3; if (q < 0) return []; const r = Math.sqrt(q); return [3 - r, 3 + r].filter((c, i, A) => c > st.a + 1e-9 && c < st.b - 1e-9 && A.indexOf(c) === i); };
+    const par = () => sols().find((c) => Math.abs(c - st.c) < 1e-6);
+    const ctl = { st, kind: "lagrange", f, d, pente, sols };
+    const draw = () => {
+      const { a, b, c } = st, m = pente(), A = [X(a), Y(f(a))], B = [X(b), Y(f(b))], C = [X(c), Y(f(c))], ok = par() !== undefined, fx = FX();
+      let g = "";
+      for (let v = 1; v <= 6; v++) g += L(X(v), Y(0), X(v), Y(9.6), "f-grid", 0.5) + T(X(v), Y(0) + 12, v, "middle", 9.5, "f-txt muted");
+      for (let v = 2; v <= 8; v += 2) g += L(X(0), Y(v), X(6.3), Y(v), "f-grid", 0.5) + T(X(0) - 4, Y(v) + 3, v, "end", 9.5, "f-txt muted");
+      g += L(X(0), Y(0), X(6.4), Y(0), "f-line", 1.3) + L(X(0), Y(0), X(0), Y(9.8), "f-line", 1.3);
+      const pts = []; for (let t = 0; t <= 6.0001; t += 0.05) pts.push([X(t), Y(f(t))]);
+      g += `<polyline points="${P(pts)}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      // corde (prolongée en pointillés) et tangente en C (même longueur visible, verte si parallèle)
+      const ext = (p, sl, k) => { const ux = 46, uy = -19 * sl, n = Math.hypot(ux, uy), dx = ux / n, dy = uy / n; let t = k; /* rogné au cadre (4 … 316, 4 … 210) */ if (p[0] + t * dx > 316) t = (316 - p[0]) / dx; if (p[0] + t * dx < 4) t = (4 - p[0]) / dx; if (p[1] + t * dy > 210) t = (210 - p[1]) / dy; if (p[1] + t * dy < 4) t = (4 - p[1]) / dy; return [p[0] + t * dx, p[1] + t * dy]; };
+      g += seg(ext(A, m, -30), A, GRIS, 1.4, "4 3") + seg(B, ext(B, m, 30), GRIS, 1.4, "4 3") + seg(A, B, ORF, 2.4, "", "vz-corde");
+      g += seg(ext(C, d(c), -62), ext(C, d(c), 62), ok ? VERT : ROUGE, ok ? 3 : 2.2, ok ? "" : "6 4", "vz-tan");
+      g += poig("A", ...A) + poig("B", ...B) + poig("C", ...C);
+      g += TC(A[0] - 10, A[1] - 9, "A", 12, "var(--ink)", 800) + TC(B[0] + (B[0] > 290 ? -12 : 10), B[1] - 9, "B", 12, "var(--ink)", 800) + TC(C[0], C[1] + (f(c) > 7 ? 20 : -12), "C", 12, ok ? VERT : ROUGE, 800);
+      svg.innerHTML = g;
+      const fin = st.vus.includes("r") && st.vus.includes("l");
+      out.innerHTML = `<div>Corde : pente (f(b) − f(a)) ÷ (b − a) = (${nb(f(b), 3)} − ${nb(f(a), 3)}) ÷ ${nb(b - a)} = <b>${nb(m, 3)}</b></div>`
+        + `<div>Tangente en C (c = ${nb(c, 2)}) : f'(c) = <b class="vz-v">${nb(d(c), 3)}</b>${ok ? ` <b class="vz-par">= pente de la corde : parallèles</b>` : ""}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Lagrange : entre a et b, il existe c avec f'(c) = (f(b) − f(a)) ÷ (b − a).</b> Rolle en est le cas f(a) = f(b) : corde horizontale, donc tangente horizontale, f'(c) = 0. On trouve c en résolvant f'(c) = pente de la corde ; parfois il y a deux points.</div>`
+          : `<div class="small muted">${ok ? (st.vus.includes("r") ? "Bravo. Essaie « Autre corde » ou déplace A et B." : "Bravo. Essaie maintenant « Rolle ».") : "Promène C jusqu'à ce que la tangente soit parallèle à la corde. Tu peux aussi déplacer A et B."}</div>`);
+      if (Math.abs(+rc.value - c) > 1e-9) rc.value = c;
+    };
+    const note = () => { if (par() !== undefined) { const k = Math.abs(f(st.a) - f(st.b)) < 1e-9 ? "r" : "l"; if (!st.vus.includes(k)) st.vus.push(k); } };
+    // C : aimanté sur la solution à moins de 0,08 ; sinon au centième
+    const setC = (c) => { c = cl(+c, st.a + 0.05, st.b - 0.05); const s = sols().find((z) => Math.abs(z - c) < 0.08); st.c = s !== undefined ? s : Math.round(c * 100) / 100; note(); draw(); };
+    const setAB = (k, x) => { x = Math.round(cl(+x, 0, 6) * 2) / 2; if (k === "a" && x > st.b - 1) x = st.b - 1; if (k === "b" && x < st.a + 1) x = st.a + 1; st[k] = x; st.c = cl(st.c, st.a + 0.05, st.b - 0.05); setC(st.c); };
+    const rolle = () => { st.a = 1; st.b = 4; setC(1.6); };
+    const autre = () => { const L2 = [[0, 5], [0.5, 6], [1.5, 6], [0, 6]], k = L2.findIndex(([a, b]) => a === st.a && b === st.b); [st.a, st.b] = L2[(k + 1) % L2.length]; setC((st.a + st.b) / 2); };
+    rc.addEventListener("input", () => setC(rc.value));
+    box.querySelector(".vz-rolle").onclick = rolle; box.querySelector(".vz-autre").onclick = autre;
+    poignees(svg, (id, x) => (id === "C" ? setC((x - 28) / 46) : setAB(id === "A" ? "a" : "b", (x - 28) / 46)));
+    Object.assign(ctl, { setC, setAB, rolle, autre, par }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { lagrange });
 })();
