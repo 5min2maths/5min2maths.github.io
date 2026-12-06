@@ -2522,6 +2522,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur du saut (en m)", value: v, range: [v - 2, v + 2] },
         reveal: M(s + "\\ \\text{cm} = " + s * 10 + "\\ \\text{mm}") + " : la puce saute " + M(s * 10 + " \\div " + t + (Number.isInteger(r) ? " = " : " \\approx ") + N(r, 1)) + " fois sa taille. Pour toi : " + M(N(r, 1) + " \\cdot " + N(h / 100) + " \\approx " + v) + " m, la longueur d'un terrain de football ou plus !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 27) =====================
+  add({ key: "panneau", fam: "quotidien", uses: ["decmul"], outil: "l'énergie : puissance (W) × durée (h) = énergie (Wh) ; 1 kWh = 1'000 Wh.",
+    make() {
+      const n = pk([6, 8, 10, 12]), P = pk([400, 450]), h = pk([3, 4]), v = Math.round((n * P * h * 365) / 1000);
+      return { titre: "Les panneaux sur le toit", q: "Un toit porte " + n + " panneaux solaires de " + M(P + "\\ \\text{W}") + " chacun. Sur l'année, ils produisent en moyenne comme s'ils fonctionnaient à pleine puissance " + h + " heures par jour.",
+        bet: { q: "Quelle énergie produisent-ils en un an ?", choices: ["Quelques centaines de kWh", "Plusieurs milliers de kWh", "Plus d'un million de kWh"], good: 1 },
+        calc: { label: "Énergie par an (en kWh)", value: v, range: [v - 2, v + 2] },
+        reveal: "Puissance totale : " + M(n + " \\cdot " + P + " = " + N(n * P)) + " W. Par jour : " + M(N(n * P) + " \\cdot " + h + " = " + N(n * P * h)) + " Wh. Par an : " + M(N(n * P * h) + " \\cdot 365 \\div 1\\text{'}000 \\approx " + N(v)) + " kWh, à peu près la consommation d'électricité d'une famille." };
+    } });
+  add({ key: "bouchon", fam: "fermi", uses: ["decmul"], outil: "la multiplication et la division : longueur du bouchon = nombre de voitures × place occupée par une voiture ÷ nombre de voies.",
+    make() {
+      const n = pk([1000, 2000, 3000, 5000]), p = pk([6, 7]), w = pk([2, 3]), v = Math.round((n * p) / w / 100) / 10;
+      return { titre: "Le bouchon des vacances", q: "Le jour des départs, " + T(n) + " voitures attendent à l'arrêt avant un tunnel, sur une autoroute à " + w + " voies. À l'arrêt, chaque voiture occupe environ " + M(p + "\\ \\text{m}") + " (sa longueur plus l'espace avec celle de devant).",
+        bet: { q: "Quelle est la longueur du bouchon ?", choices: ["Quelques centaines de mètres", "Plusieurs kilomètres", "Plus de 100 km"], good: 1 },
+        calc: { label: "Longueur du bouchon (en km, au dixième)", value: v, round: 0.1 },
+        reveal: "Par voie : " + M(N(n) + " \\div " + w + (Number.isInteger(n / w) ? " = " : " \\approx ") + N(n / w, 1)) + " voitures. Longueur : " + M(N(n / w, 1) + " \\cdot " + p + " \\approx " + N((n * p) / w, 0)) + " m, soit environ " + M(N(v) + "\\ \\text{km}") + ". Les radios trafic font ce calcul à l'envers : longueur du bouchon → nombre de voitures." };
+    } });
+  add({ key: "adn", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : (a · 10ⁿ) × (b · 10ᵐ) = (a × b) · 10ⁿ⁺ᵐ ; puis on compare en divisant.",
+    make() {
+      const c = pk([3, 3.7]), L = c * 2e13, e = Math.floor(Math.log10(L)), a = L / 10 ** e, v = Math.round(L / 1.5e11);
+      return { titre: "Le fil le plus long", q: "Chaque cellule de ton corps contient environ " + M("2\\ \\text{m}") + " d'ADN, très finement enroulé. Ton corps compte environ " + M(N(c) + " \\cdot 10^{13}") + " cellules. La distance de la Terre au Soleil est d'environ " + M("1{,}5 \\cdot 10^{11}\\ \\text{m}") + ".",
+        bet: { q: "Mis bout à bout, ton ADN irait…", choices: ["jusqu'au plafond", "jusqu'à la Lune, environ", "plusieurs centaines de fois jusqu'au Soleil"], good: 2 },
+        calc: { label: "Nombre de trajets Terre–Soleil (arrondi)", value: v, range: [Math.round(v * 0.95), Math.round(v * 1.05)] },
+        reveal: "Longueur totale : " + M("2 \\cdot " + N(c) + " \\cdot 10^{13} = " + N(a, 1) + " \\cdot 10^{" + e + "}") + " m. Divisée par " + M("1{,}5 \\cdot 10^{11}") + " : environ " + T(v) + " trajets Terre–Soleil ! Tout cela tient dans un corps grâce à un enroulement extraordinaire." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
