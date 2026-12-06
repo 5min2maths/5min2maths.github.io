@@ -42,6 +42,37 @@ await sec("persist", async () => {
   window.__UA = CHROME;
 });
 
+// ---------- 1 bis (06.12). À l'installation : une demande de plus si pas encore accordé ; état dans les Statistiques (auteur) ----------
+await sec("persist installation", async () => {
+  window.__UA = CHROME; fresh(); window.__persist = 0;
+  window.dispatchEvent(new Event("appinstalled")); await tick(); await tick();
+  if (window.__persist !== 1) fail("installation : persist non demandé (" + window.__persist + ")");
+  if (!UI.installed || !UI.persistInst || UI.persisted !== 1) fail("installation : indicateurs " + JSON.stringify([UI.installed, UI.persistInst, UI.persisted]));
+  window.dispatchEvent(new Event("appinstalled")); await tick(); endSession(); await tick();
+  if (window.__persist !== 1) fail("installation : redemandé (" + window.__persist + " demandes)");
+  // Refusé dans le navigateur, puis app installée : une seule nouvelle demande.
+  fresh(); window.__persist = 0; UI.persistAsked = addDays(today, -5); UI.persisted = 0;
+  storagePersist(); if (window.__persist) fail("refusé : redemandé sans installation");
+  storagePersist(true); await tick(); await tick();
+  if (window.__persist !== 1 || UI.persisted !== 1) fail("refusé puis installée : pas de nouvelle demande");
+  UI.persisted = 0; storagePersist(true); storagePersist(); if (window.__persist !== 1) fail("refusé puis installée : plus d'une nouvelle demande");
+  // Déjà accordé : rien.
+  fresh(); window.__persist = 0; UI.persistAsked = today; UI.persisted = 1; storagePersist(true); if (window.__persist) fail("accordé : redemandé à l'installation");
+  // Sans message à l'élève.
+  screenHome(); if (/persist|stockage durable/i.test(app.textContent)) fail("installation : message affiché à l'élève");
+  // Statistiques (auteur) : état gardé et réponse actuelle du navigateur, sans réseau.
+  const f0 = window.fetch; window.fetch = () => Promise.reject(new Error("hors ligne"));
+  try {
+    fresh(); UI.persistAsked = addDays(today, -3); UI.persisted = 1; UI.persistInst = today; screenStats(screenSettings); await tick(); await tick();
+    const t = ((document.getElementById("st0") || {}).textContent || "").replace(/[\u00a0\u202f]/g, " ");
+    if (!/Stockage durable : accordé \(demandé le .+, redemandé à l'installation le /.test(t)) fail("statistiques : « " + t.slice(0, 160) + " »");
+    if ((document.getElementById("st-pnow") || {}).textContent !== "persistant") fail("statistiques : réponse du navigateur absente");
+    fresh(); screenStats(screenSettings); await tick();
+    if (!/Stockage durable : pas encore demandé/.test(document.getElementById("st0").textContent)) fail("statistiques : « pas encore demandé » absent");
+    fresh(); UI.persistAsked = today; UI.persisted = "na"; screenStats(screenSettings); if (!/sans objet/.test(document.getElementById("st0").textContent)) fail("statistiques : « sans objet » absent");
+  } finally { window.fetch = f0; }
+});
+
 // ---------- 2. Carte iPhone : iOS hors app installée, dès la 2e séance, sous la séance, rythme de 2 semaines ----------
 await sec("carte iOS", async () => {
   const card = () => app.querySelector(".ios-store");
@@ -136,6 +167,6 @@ await sec("nom", () => {
 });
 
 state = null; try { localStorage.clear(); } catch (e) {}
-parent.postMessage("st:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK stockage (persist une fois, carte iPhone, code de sauvegarde complet, nom centralisé) · " + OUT.join(" · ")), "*");
+parent.postMessage("st:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK stockage (persist une fois, puis une fois à l'installation, état dans les Statistiques, carte iPhone, code de sauvegarde complet, nom centralisé) · " + OUT.join(" · ")), "*");
 });
 </script>

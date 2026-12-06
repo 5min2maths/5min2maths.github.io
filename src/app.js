@@ -1187,7 +1187,7 @@ const buzz = (ok) => { if (UI.vib && navigator.vibrate) try { navigator.vibrate(
 // ---- Installer l'app (21.11, faire revenir les élèves) ----
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (UI.installed) { UI.installed = false; uiSave(); } }); /* 29.11 (commentaire de l'auteur : « il n'y a plus l'option mettre sur l'écran d'accueil ») : le navigateur ne propose l'installation que si l'app n'est PAS installée ; une app désinstallée ne garde plus la carte cachée pour toujours */
-window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); });
+window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); storagePersist(true); }); /* 06.12 : stockage durable redemandé à l'installation */
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installHow = () => isIOS() ? "Dans Safari : touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>." : "Dans le menu du navigateur (<b>⋮</b> en haut à droite) : <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
@@ -1223,14 +1223,20 @@ const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).f
 // Après la première séance terminée, une seule fois et sans message : stockage « persistant » demandé au navigateur
 // (Chrome l'accorde ou le refuse sans rien afficher ; Safari selon ses propres critères). Firefox (hors iOS) affiche une
 // demande d'autorisation : on s'abstient. Résultat gardé dans UI.persisted (1 accordé, 0 refusé, "na" sans objet).
-function storagePersist() {
-  if (UI.persistAsked || sessDone() < 1) return;
-  UI.persistAsked = day();
+/* 06.12 (/app, roadmap « stockage durable sur iPhone ») : aussi à l'installation (appinstalled, ou premier lancement de l'app
+   installée, quelques secondes après le premier écran), une seule fois de plus si le navigateur ne l'avait pas encore accordé :
+   l'app installée est le cas où Chrome et WebKit l'accordent (UI.persistInst = date de cette demande). */
+function storagePersist(inst) {
+  const encore = inst && UI.persisted !== 1 && !UI.persistInst;
+  if (!encore && (UI.persistAsked || sessDone() < 1)) return;
+  if (encore) UI.persistInst = day();
+  UI.persistAsked = UI.persistAsked || day();
   const S = navigator.storage;
   if (!S || typeof S.persist !== "function" || (/firefox/i.test(navigator.userAgent) && !isIOS())) { UI.persisted = "na"; uiSave(); return; }
   uiSave();
   try { S.persist().then((g) => (typeof S.persisted === "function" ? S.persisted() : g)).then((p) => { UI.persisted = p ? 1 : 0; uiSave(); }, () => {}); } catch (e) {}
 }
+if (isStandalone()) setTimeout(() => { try { storagePersist(true); } catch (e) {} }, 6000);
 // iPhone / iPad dans le navigateur (pas l'app installée) : Safari peut effacer les données d'un site après 7 jours sans
 // visite. Dès la 2e séance terminée, une carte sous la séance (installer, ou garder son code), puis au plus toutes les 2 semaines.
 const iosRisk = () => isIOS() && !isStandalone() && !UI.installed;
@@ -1641,18 +1647,28 @@ function restoreFromHash() {
 // ---------------- Statistiques d'usage, appareil de l'auteur (22.11) ----------------
 // Mêmes sources que le point du jour (Apps Script) : testeurs (public) et activité (clé de lecture,
 // gardée seulement sur l'appareil de l'auteur). Les appareils de l'auteur n'envoient rien : ils ne sont pas comptés.
+/* 06.12 (/app, stockage durable) : état du stockage de CET appareil (sans réseau) : demande faite, résultat, et réponse
+   actuelle du navigateur (navigator.storage.persisted). */
+function appareilStock() {
+  const p = UI.persisted, txt = p === 1 ? "accordé" : p === 0 ? "refusé" : p === "na" ? "sans objet (navigateur)" : "pas encore demandé";
+  return `<h3>Cet appareil</h3><p class="small">Stockage durable : <b id="st-pers">${txt}</b>${UI.persistAsked ? ` (demandé le ${ddmm(UI.persistAsked)}${UI.persistInst ? `, redemandé à l'installation le ${ddmm(UI.persistInst)}` : ""})` : ""}</p>
+    <p class="small">Réponse actuelle du navigateur : <b id="st-pnow">…</b></p><p class="small">App installée : <b>${isStandalone() ? "oui" : UI.installed ? "oui (ouverte ici dans le navigateur)" : "non"}</b>${isIOS() ? " ; iPhone / iPad" : ""}</p>`;
+}
 function screenStats(back) {
   const cle = (() => { try { return localStorage.getItem("m2m-cle") || ""; } catch (e) { return ""; } })();
   const get = (q) => fetch(VOTE_ENDPOINT + "?" + q).then((r) => r.json());
   const tile = (n, l) => `<div class="st-tile"><b>${n}</b><span class="small muted">${l}</span></div>`;
   const fr = (d) => ddmm(d);
   h(`${brand}<div class="eyebrow">Appareil de l'auteur</div><h2>Statistiques d'usage</h2>
+  <div class="card flat stack" id="st0">${appareilStock()}</div>
   <div class="card stack" id="st1"><p class="small muted">Chargement…</p></div>
   <div class="card stack" id="st2" ${cle ? "" : "hidden"}></div><div class="card stack" id="st4" ${cle ? "" : "hidden"}></div>
   ${cle ? "" : '<div class="card flat"><p class="small">Pour voir l\'activité par jour, ouvre une fois le lien <code>…/#auteur-cle=CLÉ</code> sur cet appareil (clé de lecture de l\'Apps Script).</p></div>'}
   <button class="btn-sec" id="streload">Actualiser</button><button class="btn-primary btn-big" id="stback">Retour</button>`);
   const $ = (x) => document.getElementById(x);
   $("stback").onclick = back; $("streload").onclick = () => screenStats(back);
+  { const S = navigator.storage, put = (t) => { if ($("st-pnow")) $("st-pnow").textContent = t; };
+    if (S && typeof S.persisted === "function") S.persisted().then((v) => put(v ? "persistant" : "au mieux (peut être vidé)"), () => put("inconnue")); else put("fonction absente"); }
   if (!VOTE_ENDPOINT) { $("st1").innerHTML = "<p>Pas de point de collecte configuré.</p>"; return; }
   get("testeurs=1").then((t) => {
     $("st1").innerHTML = `<h3>Testeurs</h3><div class="st-tiles">${tile(t.testeurs_total, "appareils en tout")}${tile(t.actifs_7_jours, "actifs sur 7 jours")}${tile(t.actifs_aujourdhui, "aujourd'hui")}${tile(t.seances_terminees, "séances terminées")}</div>`;
