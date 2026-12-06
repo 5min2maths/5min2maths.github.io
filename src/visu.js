@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -132,6 +132,8 @@ Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "par
   suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
+// 06.12 (lot 4) : inéquations (ineq : 1re Collège, MP, 2nde France) : multiplier par un négatif retourne la droite
+VISU.lesson.ineq = "miroir";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4573,4 +4575,53 @@ VISU._h = (() => {
     Object.assign(ctl, { act, set: () => {} }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { tenues });
+  // ---------- L4-5. Inéquations : multiplier par un négatif retourne la droite ----------
+  // Deux nombres a < b (points bleu et rouge) sur la droite du haut ; l'élève choisit k (curseur) : leurs images k · a et k · b
+  // sur la droite du bas, reliées par des flèches. k > 0 : les flèches ne se croisent pas, l'ordre reste ; k < 0 : elles se
+  // croisent, l'ordre se retourne ; k = 0 : tout arrive en 0. Mode « + k » : une translation ne retourne jamais. Paires (−1 ; 2)
+  // et (1 ; 3) ; jamais −3x > 12, −2x > 6, 3x − 4 ≤ 11, 5 − x < 2 (Devine et défis d'ineq).
+  const MIR = [[-1, 2], [1, 3]];
+  const miroir = (box) => {
+    const u = 15.5, X = (v) => 160 + v * u, Y1 = 74, Y2 = 176;
+    const st = { op: "f", k: 2, i: 0, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Multiplier par un nombre négatif fait faire un demi-tour à la droite : le plus petit devient le plus grand.</p>
+      ${modes("vz-mode", "opération", [["f", "× k"], ["p", "+ k"]])}
+      ${modes("vz-ab", "nombres", MIR.map((m, i) => [String(i), `a = ${nb(m[0])}, b = ${nb(m[1])}`]), "0")}
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="deux nombres et leurs images sur une droite graduée"></svg>
+      ${range("vz-k", "k", -3, 3, 0.5, st.k)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-k input"), lk = box.querySelector(".vz-k span");
+    const im = (v) => (st.op === "f" ? st.k * v : st.k + v);
+    const ctl = { st, kind: "miroir", MIR, im };
+    const cmp = (x, y) => (x < y ? "&lt;" : x > y ? "&gt;" : "=");
+    const draw = () => {
+      const [a, b] = MIR[st.i], ia = im(a), ib = im(b), sens = ia < ib ? "garde" : ia > ib ? "retourne" : "nul";
+      let g = "";
+      for (const [y, lab] of [[Y1, "avant"], [Y2, "après"]]) {
+        g += L(X(-9.6), y, X(9.6), y, "f-line", 1.4);
+        for (let v = -9; v <= 9; v++) g += L(X(v), y - (v % 5 ? 3 : 5), X(v), y + (v % 5 ? 3 : 5), "f-line", 1) + (v % 3 ? "" : T(X(v), y + 17, nb(v), "middle", 10));
+        g += T(6, y - 10, lab, "start", 11, "f-txt muted");
+      }
+      const fl = (x1, x2, col) => `<line x1="${X(x1).toFixed(1)}" y1="${Y1 + 7}" x2="${X(x2).toFixed(1)}" y2="${Y2 - 9}" class="vz-fleche" style="stroke:${col};stroke-width:2;opacity:.75"/>`
+        + `<path d="M${X(x2).toFixed(1)},${Y2 - 6} l-4,-8 h8 z" style="fill:${col}"/>`;
+      g += fl(a, ia, BLEU) + fl(b, ib, ROUGE);
+      g += `<circle cx="${X(a)}" cy="${Y1}" r="6" style="fill:${BLEU}"/><circle cx="${X(b)}" cy="${Y1}" r="6" style="fill:${ROUGE}"/>`
+        + `<circle cx="${X(ia).toFixed(1)}" cy="${Y2}" r="6" class="vz-im" data-v="${ia}" style="fill:${BLEU}"/><circle cx="${X(ib).toFixed(1)}" cy="${Y2}" r="6" class="vz-im" data-v="${ib}" style="fill:${ROUGE};${ia === ib ? "opacity:.6" : ""}"/>`;
+      g += TC(X(a), Y1 - 11, "a", 12, BLEU, 800) + TC(X(b), Y1 - 11, "b", 12, ROUGE, 800);
+      g += TC(250, 30, `${nb(a)} &lt; ${nb(b)}`, 14, "var(--ink)", 800) + TC(250, Y2 + 38, `${nb(ia)} ${cmp(ia, ib)} ${nb(ib)}`, 14, sens === "retourne" ? ROUGE : sens === "nul" ? OR : VERT, 800);
+      svg.innerHTML = g;
+      const opT = st.op === "f" ? `× ${st.k < 0 ? "(" + nb(st.k) + ")" : nb(st.k)}` : `${st.k < 0 ? "− " + nb(-st.k) : "+ " + nb(st.k)}`;
+      const fin = st.vus.includes("retourne") && st.vus.includes("garde");
+      out.innerHTML = `<div>${nb(a)} &lt; ${nb(b)} ; ${opT} : ${nb(ia)} ${cmp(ia, ib)} ${nb(ib)} → <b style="color:${sens === "retourne" ? ROUGE : sens === "nul" ? OR : VERT}">${sens === "retourne" ? "l'ordre se retourne" : sens === "nul" ? "les deux arrivent en 0 : plus d'inégalité" : "l'ordre reste"}</b>.</div>`
+        + (st.op === "p" ? `<div class="small muted">Ajouter (ou soustraire) un nombre fait glisser la droite : l'ordre ne change jamais.</div>` : sens === "retourne" ? `<div class="small muted">Les flèches se croisent : le plus petit est devenu le plus grand.</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b class="vz-v">Multiplier ou diviser les deux membres par un nombre négatif retourne le sens de l'inégalité</b> ; par un nombre positif, ou en ajoutant, le sens reste.</div>` : "");
+      if (+rk.value !== st.k) rk.value = st.k;
+    };
+    const set = (k) => { st.k = st.op === "f" ? cl(Math.round(+k * 2) / 2, -3, 3) : cl(Math.round(+k), -5, 5); if (st.op === "f" && st.k) { const z = st.k < 0 ? "retourne" : "garde"; if (!st.vus.includes(z)) st.vus.push(z); } draw(); };
+    const mode = (m) => { st.op = m; presse(box, ".vz-mode", m); rk.min = m === "f" ? -3 : -5; rk.max = m === "f" ? 3 : 5; rk.step = m === "f" ? 0.5 : 1; lk.textContent = m === "f" ? "k (on multiplie)" : "k (on ajoute)"; set(m === "f" ? 2 : 3); };
+    const paire = (i) => { st.i = cl(+i, 0, MIR.length - 1); presse(box, ".vz-ab", st.i); draw(); };
+    segOn(box, ".vz-mode", mode); segOn(box, ".vz-ab", paire); rk.addEventListener("input", () => set(rk.value));
+    lk.textContent = "k (on multiplie)";
+    Object.assign(ctl, { set, mode, paire }); st.vus = []; set(st.k); st.vus = []; draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { miroir });
 })();
