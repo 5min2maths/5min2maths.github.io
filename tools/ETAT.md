@@ -64,6 +64,8 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   (signature sans les parties, carnetJumelle) ; (3) milliers « 20'000 » dans une formule (mille() de variantes.js) lus comme
   un prime par MathJax → correctif global dans M() ?
 - Tests : explo, hc_contenu, enonces, pas_a_pas, guides, frcollege, france, ecrans verts ; test_nom ok.
+- 2e passage (17 h–18 h) : CH 3e–4e Coll., MP 2e, FR 6e, 4e, Tle sur 10 jours ; toutes les histoires (217) et tous les trésors (182) × 50 ;
+  Jour J joué dans l'interface pour 56 thèmes (toutes classes) : tout se termine, bilan juste. Corrigé : #q-cur-patates (révélation « 66,666667 » → « ≈ 66,7 »).
 
 ## /contenu 06.12 soir — 34 Trésors cachés, lot 2 (branche agent/contenu ; rapport `archive/contenu_tresors2_06-12.md`)
 - src/curieux.js seulement : 148 → 182 trésors. Arnaque +9 (17 → 26), paradoxe +9 (27 → 36), Estime +5, Tous les jours +7, Énigme +4.

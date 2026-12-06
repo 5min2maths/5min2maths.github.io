@@ -59,3 +59,23 @@ aucun NaN, point décimal ni message incohérent ; retours et indices pertinents
 
 ## Tests
 explo, hc_contenu, enonces, pas_a_pas, guides, frcollege, france, ecrans : verts. tools/test_nom.py ok.
+
+## Deuxième passage (06.12, 17 h – 18 h)
+Profils ajoutés : CH 3e et 4e Collège (MA1 et MA2), MP 2e, FR 6e, 4e, Tle ; faible / moyen / fort, **10 jours**, 2 graines :
+2 093 questions de séance, 372 À polir, 4 133 étapes de pas à pas.
+« À toi » : **toutes** les histoires (217) et **tous** les trésors (182), 50 tirages chacun (10 850 + 9 100 tirages) :
+réponse juste acceptée, corrigé (ou révélation) contenant la valeur attendue (virgule, milliers, arrondi ou fraction égale).
+Jour J **dans l'interface** (screenFull → Commencer → chaque question → bilan ftGrid → « Réviser ») pour chaque thème de chaque
+classe CH 9e–4e (MA1 et MA2), MP 2e, FR 6e–Tle : 56 thèmes, 854 questions.
+
+- Corrigé : `#q-cur-patates` : la révélation écrivait « 2 ÷ 0,03 = 66,666667 kg » alors que la réponse attendue est au dixième →
+  « ≈ 66,7 » (valeur exacte gardée quand elle tombe juste au dixième). Seule révélation incohérente sur les 182 trésors.
+- Jour J : les 56 tests complets se terminent, le bilan « N justes sur M » s'affiche avec le bon total, « Réviser ces compétences »
+  ouvre bien une question ; aucune compétence sans question, aucun blocage.
+- Histoires : corrigé cohérent avec la valeur dans les 10 850 tirages ; aucune réponse juste refusée.
+- Séances 3e–4e Coll., MP 2e, FR 6e, 4e, Tle : aucun NaN, point décimal, niveau supérieur ni réponse juste refusée (les refus relevés
+  par l'outil sont des valeurs exactes demandées — ln, √ — ou des fractions arrondies par l'outil). Rien de grave en MP.
+- À polir, forme introuvable (déjà « à décider ») : aussi `formule` (vitesse → droite…), `recurrence` (Tle), `eq1-3` lit-e.
+- Remarque mineure : `#q-colin-4-2xh` (4e Coll. MA2) donne m = 0 et n = 0 (C(4 ; 0 ; 0)) ; juste, mais deux réponses nulles.
+
+Tests : explo, hc_contenu verts.
