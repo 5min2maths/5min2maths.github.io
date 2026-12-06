@@ -2622,6 +2622,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre d'œufs", value: v },
         reveal: "Une poule et demie pond un œuf et demi en un jour et demi, donc <b>une</b> poule pond <b>un</b> œuf en un jour et demi, soit " + M("\\frac{2}{3}") + " d'œuf par jour. " + n + " poules pendant " + n + " jours : " + M(n + " \\cdot " + n + " \\cdot \\frac{2}{3} = " + v) + " œufs. Le piège : deux grandeurs changent à la fois." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 31) =====================
+  add({ key: "noeuds", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : 1 nœud = 1 mille marin par heure ≈ 1,852 km/h ; on multiplie par ce coefficient.",
+    make() {
+      const k = pk([12, 20, 25, 30]), v = Math.round(k * 1.852 * 10) / 10;
+      return { titre: "La vitesse en nœuds", q: "Sur un bateau, la vitesse s'exprime en <b>nœuds</b> : 1 nœud vaut environ " + M("1{,}852\\ \\text{km/h}") + ". Un ferry file à " + k + " nœuds.",
+        bet: { q: "Va-t-il plus vite qu'une voiture qui roule à " + M("50\\ \\text{km/h}") + " ?", choices: ["Oui", "Non"], good: v > 50 ? 0 : 1 },
+        calc: { label: "Vitesse du ferry (en km/h, au dixième)", value: v, round: 0.1 },
+        reveal: M(k + " \\cdot 1{,}852 \\approx " + N(v)) + " km/h. Autrefois, on mesurait cette vitesse avec une corde à nœuds réguliers jetée à l'eau : on comptait combien de nœuds filaient pendant un temps donné, d'où le nom !" };
+    } });
+  add({ key: "echellebateau", fam: "enigme", uses: [], outil: "le bon modèle avant le calcul : un bateau flotte, il monte avec l'eau.",
+    make() {
+      const k = pk([5, 6, 8]), e = pk([20, 25, 30]), m = pk([2, 3, 4]);
+      return { titre: "L'échelle du bateau", q: "Une échelle de corde pend le long d'un bateau amarré au port. " + k + " barreaux sont hors de l'eau, espacés de " + M(e + "\\ \\text{cm}") + ". La marée monte de " + M(m * e + "\\ \\text{cm}") + " pendant l'heure suivante.",
+        bet: { q: "Combien de barreaux seront hors de l'eau après une heure ?", choices: [(k - m) + " barreaux", k + " barreaux", (k + m) + " barreaux"], good: 1 },
+        calc: { label: "Barreaux hors de l'eau", value: k },
+        reveal: "Le piège : " + M(m * e + " \\div " + e + " = " + m) + " barreaux noyés, il en resterait " + (k - m) + "… Mais le bateau flotte : il monte avec la marée, et l'échelle avec lui. Il reste " + k + " barreaux hors de l'eau. Avant de calculer, on vérifie que le calcul a un sens !" };
+    } });
+  add({ key: "chiffrespuiss", fam: "paradoxe", uses: ["log"], outil: "le logarithme décimal : un entier N a ⌊log N⌋ + 1 chiffres, et log(2ⁿ) = n × log 2 ≈ n × 0,301.",
+    make() {
+      const n = pk([50, 64, 100, 200]), v = Math.floor(n * Math.log10(2)) + 1;
+      return { titre: "Combien de chiffres ?", q: "On calcule " + M("2^{" + n + "}") + " (2 multiplié " + n + " fois par lui-même). On sait que " + M("\\log 2 \\approx 0{,}301") + ".",
+        bet: { q: "Combien de chiffres a ce nombre ?", choices: ["Environ " + n, "Environ " + Math.round(n / 3), "Environ " + Math.round(n / 10)], good: 1 },
+        calc: { label: "Nombre de chiffres de 2^" + n, value: v },
+        reveal: M("\\log(2^{" + n + "}) = " + n + " \\cdot \\log 2 \\approx " + N(n * Math.log10(2), 2)) + ", donc " + M("2^{" + n + "} \\approx 10^{" + N(n * Math.log10(2), 2) + "}") + " : il a " + v + " chiffres. Chaque fois qu'on double 10 fois, on gagne environ 3 chiffres, car " + M("2^{10} = 1\\text{'}024 \\approx 10^3") + "." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
