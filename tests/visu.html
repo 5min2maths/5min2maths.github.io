@@ -1238,6 +1238,16 @@ box.innerHTML="";const L6co=VISU.compas(box);
    ok(box.querySelector(".vz-ou").textContent===(w==="sur"?"sur le cercle":w==="dans"?"dans le disque (à l'intérieur)":"hors du disque"),"compas : texte");L5("compas r"+r+" "+x+","+y);}
  L6co.setR(3);for(let i=0;i<5;i++)L6co.plante();box.querySelectorAll("svg .vz-plant").forEach((p)=>ok(Math.abs(Math.hypot(+p.getAttribute("cx")-160,+p.getAttribute("cy")-110)-60)<0.2,"compas : point planté hors du cercle"));
  L6co.setM(0,0.5);L6co.setM(6,4);ok(box.querySelector(".vz-fin"),"compas : bilan");ok(!/\b4,5\b/.test(box.textContent),"compas : rayon du défi");ok(VISU.lesson.cercle6==="compas","compas : leçon cercle6");}
+// L6-9. Hauteurs : pied = projection orthogonale (angle droit sur le dessin), base × hauteur ÷ 2 = même aire pour les 3 bases
+box.innerHTML="";const L6ha=VISU.hauteurs(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [x,y] of [[3,4],[0,5],[9,2],[4,1],[1,6],[5,1],[4,6],[8,1]]){L6ha.setA(x,y);const aires=[];
+  for(const b of ["BC","CA","AB"]){L6ha.base(b);const G=L6ha.geo(),h=box.querySelector("svg .vz-haut"),ba=box.querySelector("svg .vz-base");
+   const u=[ba.getAttribute("x2")-ba.getAttribute("x1"),ba.getAttribute("y2")-ba.getAttribute("y1")],v=[h.getAttribute("x2")-h.getAttribute("x1"),h.getAttribute("y2")-h.getAttribute("y1")];
+   ok(Math.abs(u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v)<0.01,"hauteurs "+x+","+y+" "+b+" : pas perpendiculaire");ok(Math.abs(lg(h)/26-G.h)<0.02,"hauteurs : longueur");
+   ok(!!box.querySelector("svg .vz-prol")===(G.t<-1e-9||G.t>1+1e-9),"hauteurs : prolongement");ok(+h.getAttribute("y2")<=206&&+h.getAttribute("y2")>=0&&+h.getAttribute("x2")>=0&&+h.getAttribute("x2")<=320,"hauteurs "+x+","+y+" "+b+" : pied hors du cadre");aires.push(G.base*G.h/2);L5("hauteurs "+x+","+y+" "+b);}
+  ok(aires.every((a)=>Math.abs(a-4.5*y)<1e-9),"hauteurs "+x+","+y+" : aires "+aires);}
+ ok(box.querySelector(".vz-fin"),"hauteurs : bilan");ok(VISU.lesson.hauteurs5==="hauteurs","hauteurs : leçon hauteurs5");}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");

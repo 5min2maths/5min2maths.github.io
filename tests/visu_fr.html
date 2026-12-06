@@ -30,7 +30,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"],
    /* lot 4 : nouvelles visualisations aussi servies en France */ [9,"eq2","produit"],[9,"eq2fact","produit"],[8,"cercthales","equerre"],[8,"pythrec","charniere"],[12,"denombr","tenues"],[10,"ineq","miroir"],
    /* lot 5 */ [11,"ineq2","signe"],[11,"tauxvar","fantome"],[10,"racinv","hyperbole"],[10,"probaxiomes","reunion"],[7,"quadri","diagonales"],
-   /* lot 6 */ [6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
+   /* lot 6 */ [7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
  state=Engine.newState({system:"FR",grade:6,track:"college"});SL("proptab");frDom(document.querySelector(".lesson-card"));ok(/€/.test(document.getElementById("vz").textContent),"FR proptab : prix en euros attendus");

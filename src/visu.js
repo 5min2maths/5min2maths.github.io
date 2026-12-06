@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -119,6 +119,8 @@ VISU.lesson.polyreg = "pizza";
 VISU.lesson.airelat = "deroule";
 // 06.12 soir (lot 6) : cercle et disque (cercle6 : 6e France) : le compas
 VISU.lesson.cercle6 = "compas";
+// 06.12 soir (lot 6) : hauteurs d'un triangle (hauteurs5 : 5e France) : une seule aire
+VISU.lesson.hauteurs5 = "hauteurs";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5810,4 +5812,52 @@ VISU._h = (() => {
     Object.assign(ctl, { setM, setR, plante }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { compas });
+
+  // ---------- L6-9. Les trois hauteurs : trois bases, une seule aire (hauteurs5 : 5e France) ----------
+  // Triangle ABC, BC = 9 fixe ; l'élève déplace A (poignée, nœuds du quadrillage) et choisit la base (BC, CA, AB). La hauteur
+  // tombe perpendiculairement sur la droite qui porte la base (prolongée en pointillés si le pied est dehors : triangle obtus).
+  // base × hauteur ÷ 2 donne toujours la même aire. Jamais BC = 8 et 5, AB = 10, ni 6 et 7 (Devine et défis).
+  const hauteurs = (box) => {
+    const U = 26, X0 = 34, Y0 = 186, B = [0, 0], C = [9, 0];
+    const st = { A: [3, 4], b: "BC", vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Chaque côté peut servir de base : sa hauteur tombe à angle droit depuis le sommet opposé. Base × hauteur ÷ 2 donne toujours la même aire.</p>
+      ${modes("vz-b", "Base", [["BC", "Base BC"], ["CA", "Base CA"], ["AB", "Base AB"]], "BC")}
+      <svg class="fig vz-fig" viewBox="0 0 320 206" role="img" aria-label="triangle ABC et une de ses hauteurs" style="touch-action:none"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const S = (p) => [X0 + p[0] * U, Y0 - p[1] * U];
+    const pied = (P0, Q, R) => { const ux = R[0] - Q[0], uy = R[1] - Q[1], t = ((P0[0] - Q[0]) * ux + (P0[1] - Q[1]) * uy) / (ux * ux + uy * uy); return { H: [Q[0] + t * ux, Q[1] + t * uy], t }; };
+    const geo = () => { const A = st.A, T = { BC: [A, B, C], CA: [B, C, A], AB: [C, A, B] }[st.b], [S0, Q, R] = T, { H, t } = pied(S0, Q, R);
+      return { S0, Q, R, H, t, base: Math.hypot(R[0] - Q[0], R[1] - Q[1]), h: Math.hypot(S0[0] - H[0], S0[1] - H[1]), aire: Math.abs((C[0] - B[0]) * (A[1] - B[1]) - (A[0] - B[0]) * (C[1] - B[1])) / 2 }; };
+    const ctl = { st, kind: "hauteurs", geo };
+    const draw = () => {
+      const G = geo(), fx = FX(), A = st.A;
+      let g = "";
+      for (let x = 0; x <= 10; x++) g += L(S([x, 0])[0], S([0, -0.3])[1], S([x, 0])[0], S([0, 6.6])[1], "f-grid", 0.5);
+      for (let y = 0; y <= 6; y++) g += L(S([-1, 0])[0], S([0, y])[1], S([10.6, 0])[0], S([0, y])[1], "f-grid", 0.5);
+      g += `<polygon points="${P([S(A), S(B), S(C)])}" class="vz-tri" style="fill:${OR};fill-opacity:.22;stroke:var(--ink);stroke-width:1.6"/>`;
+      // côté de base en bleu, prolongé si le pied tombe dehors
+      g += seg(S(G.Q), S(G.R), BLEU, 3.4, "", "vz-base");
+      if (G.t < 0) g += seg(S(G.H), S(G.Q), BLEU, 1.4, "4 3", "vz-prol"); if (G.t > 1) g += seg(S(G.R), S(G.H), BLEU, 1.4, "4 3", "vz-prol");
+      g += seg(S(G.S0), S(G.H), VERT, 2.6, "", "vz-haut");
+      // angle droit au pied
+      const ux = (G.R[0] - G.Q[0]) / G.base, uy = (G.R[1] - G.Q[1]) / G.base, vx = (G.S0[0] - G.H[0]) / (G.h || 1), vy = (G.S0[1] - G.H[1]) / (G.h || 1), e = 0.28;
+      if (G.h > 0.4) g += `<polyline class="vz-droit" points="${P([S([G.H[0] + e * ux, G.H[1] + e * uy]), S([G.H[0] + e * ux + e * vx, G.H[1] + e * uy + e * vy]), S([G.H[0] + e * vx, G.H[1] + e * vy])])}" style="fill:none;stroke:var(--ink);stroke-width:1"/>`;
+      for (const [n, p, dx, dy] of [["B", B, -12, 14], ["C", C, 10, 14]]) g += TC(S(p)[0] + dx, S(p)[1] + dy, n, 12, "var(--ink)", 800);
+      g += poig("A", ...S(A)) + TC(S(A)[0], Math.max(S(A)[1] - 12, 12), "A", 12, "var(--ink)", 800);
+      svg.innerHTML = g;
+      st.vus.add(st.b);
+      const fin = st.vus.size >= 3;
+      out.innerHTML = `<div>Base ${st.b} ≈ <b style="color:${BLEU}">${nb(G.base, 2)}</b>, hauteur ≈ <b style="color:${VERT}">${nb(G.h, 2)}</b> : ${nb(G.base, 2)} ${fx} ${nb(G.h, 2)} ÷ 2 ≈ <b class="vz-v">${nb((G.base * G.h) / 2, 2)}</b></div>`
+        + (G.t < 0 || G.t > 1 ? `<div class="small">Le pied de la hauteur tombe hors du côté : on prolonge la base (triangle obtus).</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>Un triangle a trois hauteurs, une par côté ; base ${fx} hauteur ÷ 2 donne toujours la même aire</b> (ici ${nb(G.aire, 2)} carreaux).</div>`
+          : `<div class="small muted">Change de base : l'aire change-t-elle ? Déplace A pour rendre le triangle obtus.</div>`);
+    };
+    const setA = (x, y) => { const X = Math.round(cl(+x, 0, 9)), Y = Math.round(cl(+y, 1, 6)); /* angle obtus possible en A seulement : les pieds restent dans le cadre */ st.A = [X, Y]; draw(); };
+    const base = (b) => { st.b = b; presse(box, ".vz-b", b); draw(); };
+    segOn(box, ".vz-b", (b) => { st.b = b; draw(); });
+    poignees(svg, (id, x, y) => setA((x - X0) / U, (Y0 - y) / U));
+    Object.assign(ctl, { setA, base }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { hauteurs });
 })();
