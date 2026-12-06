@@ -1001,6 +1001,74 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée du remplissage (en jours, au dixième)", value: j, round: 0.1 },
         reveal: "Volume : " + M("50 \\cdot 25 \\cdot 2 = " + N(V)) + " m³, soit " + M(N(V * 1000)) + " L. Minutes : " + M(N(V * 1000) + " \\div " + q + " \\approx " + N(Math.round((V * 1000) / q))) + ". Jours : on divise par 60 puis par 24, environ " + T(j) + " jours. Les piscines se remplissent avec de grosses conduites, bien plus rapides qu'un tuyau." };
     } });
+  // ===================== 06.12 (session principale, lot 2) =====================
+  // Faits : marathon 42,195 km ; format A (ISO 216 : rapport √2, A0 = 1 m²) ; règle d'auto-école « distance de freinage ≈ (v/10)² m »
+  // sur route sèche (ordre de grandeur) ; °F = 1,8 · °C + 32.
+  add({ key: "marathon", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse et les conversions de durées : allure = durée ÷ distance, en minutes et secondes par km.",
+    make() {
+      const H = pk([3, 3.5, 4, 4.5, 5]), s = Math.round((H * 3600) / 42.195), m = Math.floor(s / 60), r = s % 60;
+      const ht = H % 1 ? Math.floor(H) + " h 30" : H + " h";
+      return { titre: "Courir un marathon", q: "Un marathon mesure " + M("42{,}195\\ \\text{km}") + ". Une coureuse veut le finir en " + ht + ", à vitesse constante.",
+        bet: { q: "Elle doit courir chaque kilomètre en environ…", choices: [Math.max(2, m - 2) + " min", m + " min " + r + " s", m + 2 + " min"], good: 1 },
+        calc: { label: "Durée d'un kilomètre, en secondes (à l'unité)", value: s, round: 1 },
+        reveal: ht + " = " + M(N(H * 3600)) + " s. " + M(N(H * 3600) + " \\div 42{,}195 \\approx " + s) + " s par km, soit " + m + " min " + r + " s. Les coureurs appellent cela l'« allure ». Le record du monde masculin se court à moins de 3 min par km." };
+    } });
+  add({ key: "papiera4", fam: "enigme", uses: ["rac"], outil: "les racines carrées et les rapports : dans le format A, longueur ÷ largeur = √2, et chaque format est la moitié du précédent.",
+    make() {
+      const [a, b] = pk([[0, 4], [1, 4], [2, 5], [0, 6], [3, 6], [1, 5]]), v = 2 ** (b - a);
+      return { titre: "Le secret de la feuille A4", q: "Une feuille A" + a + " pliée en deux donne deux feuilles A" + (a + 1) + ", de même forme : le rapport longueur ÷ largeur ne change pas. La feuille A0 a une aire de 1 m².",
+        bet: { q: "Quel rapport longueur ÷ largeur permet ce miracle ?", choices: ["2", "√2 ≈ 1,414", "1,5"], good: 1 },
+        calc: { label: "Combien de feuilles A" + b + " obtient-on en découpant une feuille A" + a + " ?", value: v },
+        reveal: "Chaque pliage coupe l'aire en deux : de A" + a + " à A" + b + ", il y a " + (b - a) + " pliages, soit " + M("2^{" + (b - a) + "} = " + v) + " feuilles. Pour garder la même forme, il faut " + M("\\frac{L}{l} = \\frac{l}{L/2}") + ", donc " + M("L^2 = 2l^2") + " et " + M("\\frac{L}{l} = \\sqrt{2}") + ". C'est la norme ISO 216 : une feuille A4 mesure 21 cm sur 29,7 cm, et " + M("29{,}7 \\div 21 \\approx 1{,}414") + "." };
+    } });
+  add({ key: "baignoire", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions de volumes (1 L = 100 cL).",
+    make() {
+      const B = pk([120, 150, 180]), g = pk([20, 25, 33]), v = Math.round((B * 100) / g);
+      return { titre: "La baignoire au verre", q: "Une baignoire pleine contient environ " + M(B + "\\ \\text{L}") + " d'eau. Tu la remplis avec un verre de " + M(g + "\\ \\text{cL}") + ".",
+        bet: { q: "Combien de verres faut-il ?", choices: ["environ 60", "environ 600", "environ 6'000"], good: 1 },
+        calc: { label: "Nombre de verres (à l'unité)", value: v, round: 1 },
+        reveal: M(B + "\\ \\text{L} = " + N(B * 100) + "\\ \\text{cL}") + ", et " + M(N(B * 100) + " \\div " + g + " \\approx " + N(v)) + " verres. Un bain consomme autant d'eau que ce que boit une personne en deux à trois mois." };
+    } });
+  add({ key: "rampe", fam: "quotidien", uses: ["pct"], outil: "la pente en % : dénivelé = pente · longueur horizontale, donc longueur = dénivelé ÷ pente.",
+    make() {
+      const h = pk([12, 15, 18, 24, 30]), p = pk([6, 8]), L = Math.round(h / (p / 100)) / 100;
+      return { titre: "Une rampe pour une marche", q: "Pour qu'une personne en fauteuil roulant puisse monter une marche de " + M(h + "\\ \\text{cm}") + ", on construit une rampe dont la pente ne dépasse pas " + pc(p) + ".",
+        bet: { q: "Quelle longueur horizontale faut-il au moins ?", choices: ["moins de 1 m", "de 1 m à 2 m", "plus de 2 m"], good: L > 2 ? 2 : 1 },
+        calc: { label: "Longueur horizontale minimale (en m, au centième)", value: L, round: 0.01 },
+        reveal: "Une pente de " + p + " % : on monte de " + p + " cm pour 100 cm à l'horizontale. " + M(h + " \\div " + N(p / 100) + " = " + N(h / (p / 100))) + " cm, soit environ " + T(L) + " m. Une seule marche demande déjà une longue rampe : c'est pourquoi les entrées sans marche comptent tant." };
+    } });
+  add({ key: "monnaie", fam: "enigme", uses: [], outil: "la recherche systématique : avec deux valeurs a et b sans diviseur commun, le plus grand montant impossible vaut a · b − a − b.",
+    make() {
+      const [a, b] = pk([[3, 5], [3, 7], [4, 5], [4, 7], [5, 7], [5, 8], [3, 8]]), F = a * b - a - b;
+      return { titre: "Le distributeur sans monnaie", q: "Un vieux distributeur n'accepte que des jetons de " + a + " et de " + b + " points, et ne rend jamais la monnaie : il faut payer le prix exact.",
+        bet: { q: "À partir d'un certain prix, peut-on toujours payer exactement ?", choices: ["Non, il y aura toujours des trous", "Oui, à partir d'un certain prix, tout est possible", "Seulement les multiples de " + a], good: 1 },
+        calc: { label: "Quel est le plus grand prix (en points) impossible à payer exactement ?", value: F },
+        reveal: "En essayant : " + F + " est impossible, mais " + (F + 1) + ", " + (F + 2) + ", …, " + (F + a) + " sont tous possibles, et en ajoutant des jetons de " + a + ", on atteint ensuite tous les prix. La formule " + M("a \\cdot b - a - b = " + a + " \\cdot " + b + " - " + a + " - " + b + " = " + F) + " a été trouvée au XIX<sup>e</sup> siècle par l'Anglais James Joseph Sylvester." };
+    } });
+  add({ key: "freinage", fam: "paradoxe", uses: ["puiss"], outil: "les carrés : la distance de freinage est proportionnelle au carré de la vitesse ; deux fois plus vite, quatre fois plus loin.",
+    make() {
+      const v = pk([60, 70, 80, 90, 110, 120]), d = (v / 10) ** 2;
+      return { titre: "Freiner deux fois plus vite ?", q: "Les auto-écoles donnent une règle simple : sur route sèche, la distance de freinage (en m) vaut environ le carré de la vitesse (en km/h) divisée par 10.",
+        bet: { q: "En roulant à 100 km/h au lieu de 50 km/h, la distance de freinage est…", choices: ["deux fois plus longue", "trois fois plus longue", "quatre fois plus longue"], good: 2 },
+        calc: { label: "Distance de freinage à " + v + " km/h (en m)", value: d },
+        reveal: M("\\left(\\frac{" + v + "}{10}\\right)^2 = " + v / 10 + "^2 = " + d) + " m. À 50 km/h : " + M("5^2 = 25") + " m ; à 100 km/h : " + M("10^2 = 100") + " m, quatre fois plus. Et il faut encore ajouter la distance parcourue pendant le temps de réaction, avant même de toucher la pédale." };
+    } });
+  add({ key: "chocolat", fam: "arnaque", uses: ["pct"], outil: "les pourcentages et le prix au kilo : même prix pour moins de produit, c'est une hausse cachée, calculée sur la nouvelle masse.",
+    make() {
+      const [m0, m1] = pk([[100, 90], [200, 180], [250, 200], [150, 125], [500, 450], [400, 360]]), red = r6(100 - (100 * m1) / m0), hausse = r6((100 * m0) / m1 - 100);
+      return { titre: "La tablette qui rétrécit", q: "Une tablette de chocolat passe de " + M(m0 + "\\ \\text{g}") + " à " + M(m1 + "\\ \\text{g}") + ", au même prix. L'emballage, lui, n'a presque pas changé.",
+        bet: { q: "La masse baisse de " + pc(red, 1) + ". Le prix au kilo augmente…", choices: ["de " + pc(red, 1) + " aussi", "de plus de " + pc(red, 1), "de moins de " + pc(red, 1)], good: 1 },
+        calc: { label: "Hausse du prix au kilo (en %, au dixième)", value: Math.round(hausse * 10) / 10, round: 0.1 },
+        reveal: "Pour un prix P, le prix au gramme passe de " + M("\\frac{P}{" + m0 + "}") + " à " + M("\\frac{P}{" + m1 + "}") + " : il est multiplié par " + M("\\frac{" + m0 + "}{" + m1 + "} \\approx " + N(m0 / m1, 3)) + ", soit une hausse d'environ " + pc(hausse, 1) + ". On appelle cela la « réduflation » : la hausse se calcule sur la nouvelle masse, plus petite, donc elle dépasse la baisse." };
+    } });
+  add({ key: "fahrenheit", fam: "quotidien", uses: ["eq1"], outil: "les fonctions du premier degré : °F = 1,8 · °C + 32 ; une équation donne la température égale dans les deux échelles.",
+    make() {
+      const C = pk([20, 25, 30, 37, -10, 15]), F = r6(1.8 * C + 32);
+      return { titre: "Celsius ou Fahrenheit ?", q: "Aux États-Unis, la météo annonce les températures en degrés Fahrenheit : " + M("°F = 1{,}8 \\cdot °C + 32") + ". Ici, il fait " + M(C + "\\ °C") + ".",
+        bet: { q: "Existe-t-il une température qui s'écrit avec le même nombre dans les deux échelles ?", choices: ["Non, jamais", "Oui, une seule", "Oui, toutes les températures négatives"], good: 1 },
+        calc: { label: "Combien de degrés Fahrenheit font " + C + " °C ?", value: F },
+        reveal: M("1{,}8 \\cdot " + (C < 0 ? "(" + C + ")" : C) + " + 32 = " + N(F)) + " °F. Et le même nombre dans les deux échelles : " + M("x = 1{,}8x + 32") + " donne " + M("-0{,}8x = 32") + ", donc " + M("x = -40") + " : −40 °C = −40 °F." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
