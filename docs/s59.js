@@ -260,7 +260,7 @@ return Qv(a + " " + M(sciT(x)) + " " + u + ", " + b + " " + M(sciT(y)) + " " + u
 { ctx: "fois-plus", round: 1, guide: [GS("Quotient des mantisses ?", r6(x / 10 ** Math.floor(Math.log10(x) + 1e-9) / (y / 10 ** Math.floor(Math.log10(y) + 1e-9))), "On divise les mantisses."), GS("Résultat arrondi à l'unité ?", v, M(v) + ".", 1)], traps: [TR(Math.round(y / x * 1e6) / 1e6, "On divise le PLUS GRAND par le plus petit.")] }); };
 const lumiere = () => { const [nom, d] = pk([["le Soleil", 1.5e8], ["Mars (au plus proche)", 5.4e7], ["Jupiter (au plus proche)", 6.3e8], ["la Lune", 3.84e5], ["Vénus (au plus proche)", 4.2e7]]), c = 3e5, v = d / c, rd = v < 10 ? 0.1 : 1, vv = v < 10 ? Math.round(v * 10) / 10 : Math.round(v);
 return Qv("La lumière parcourt environ " + M("3 \\cdot 10^{5}") + " km par seconde. La distance de la Terre à " + nom + " vaut environ " + M(sciT(d)) + " km. Combien de secondes la lumière met-elle pour parcourir cette distance ? " + (v < 10 ? "Arrondis au dixième." : "Arrondis à l'unité."), vv,
-M("t = \\frac{d}{v} = \\frac{" + sciT(d) + "}{3 \\cdot 10^{5}} \\approx " + D(vv)) + " s.", { ctx: "lumiere", round: rd, guide: [GS("Durée = distance : vitesse, en secondes ?", vv, M(D(vv)) + " s.", rd)], traps: [TR(Math.round(d / 3e8 * 1000) / 1000, "Distance en km et vitesse en km/s : pas de conversion en mètres.")] }); };
+M("t = \\frac{d}{v} = \\frac{" + sciT(d) + "}{3 \\cdot 10^{5}} \\approx " + D(vv)) + " s.", { ctx: "lumiere", round: rd, guide: [GS("Durée = distance ÷ vitesse, en secondes ?", vv, M(D(vv)) + " s.", rd)], traps: [TR(Math.round(d / 3e8 * 1000) / 1000, "Distance en km et vitesse en km/s : pas de conversion en mètres.")] }); };
 const convVitesse = () => { const [nom, x] = pk([["La lumière se déplace à environ", 3e8], ["Le son se propage dans l'air à environ", 3.4e2], ["La Terre tourne autour du Soleil à environ", 3e4], ["Un signal nerveux se propage à environ", 1.2e2]]), v = x * 3.6;
 return Qv(nom + " " + M(sciT(x)) + " m/s. Exprime cette vitesse en km/h, en notation scientifique.", v, M("1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}") + " : " + M(sciT(x) + " \\cdot 3{,}6 = " + sciT(v)) + " km/h.", { ctx: "conv-vitesse", canon: sciC(v), guide: [GS("Combien de km/h pour 1 m/s ?", 3.6, M("\\frac{3600}{1000} = 3{,}6") + "."), GS("Mantisse du résultat ?", r6(v / 10 ** Math.floor(Math.log10(v) + 1e-9)), M(sciT(v)) + "."), GS("Résultat (km/h) ?", v, M(sciT(v)) + " km/h.")], traps: [TR(x / 3.6, "Des m/s aux km/h, on MULTIPLIE par 3,6.")] }); };
 add("sci", 1, [old("sci", 2, ["renorm"]), old("sci", 2, ["comparer"]), old("sci", 2, ["mg", "um", "nm"]), produitSci]);
@@ -347,7 +347,7 @@ if (ctx === "coef-den") return Qv("Rends rationnel le dénominateur : " + M("\\f
 { ctx, radical: true, canon: (d === 1 ? p + "√" + c : p + "√" + c + "/" + d), guide: [GS("Dénominateur après multiplication par " + M("\\sqrt{" + c + "}") + " ?", b * c, M(b + " \\cdot " + c + " = " + b * c) + "."), GSR("Résultat simplifié ?", val, M(tx) + ".")], traps: [TR(a * Math.sqrt(c) / b, M("\\sqrt{" + c + "} \\cdot \\sqrt{" + c + "} = " + c) + " : le dénominateur devient " + b * c + ".")] });
 const A = a * pk([2, 3]); const g3 = g2(A, b * c), p3 = A / g3, d3 = b * c / g3, val3 = A / (b * Math.sqrt(c)), tx3 = d3 === 1 ? rT(p3, c) : "\\frac{" + rT(p3, c) + "}{" + d3 + "}";
 return Qv("Un rectangle a une aire de " + M(A) + " cm² et une longueur de " + M(b + "\\sqrt{" + c + "}") + " cm. Calcule sa largeur, en valeur exacte, sans racine au dénominateur.", val3, M("\\ell = \\frac{" + A + "}{" + b + "\\sqrt{" + c + "}} = \\frac{" + A + "\\sqrt{" + c + "}}{" + b * c + "} = " + tx3) + " cm.",
-{ ctx, radical: true, canon: (d3 === 1 ? p3 + "√" + c : p3 + "√" + c + "/" + d3), guide: [GS("Largeur = aire : longueur ; dénominateur après multiplication par " + M("\\sqrt{" + c + "}") + " ?", b * c, M(b * c) + "."), GSR("Largeur ?", val3, M(tx3) + " cm.")], traps: [TR(A * b * Math.sqrt(c), "Largeur = aire DIVISÉE par la longueur.")] }); } return null; };
+{ ctx, radical: true, canon: (d3 === 1 ? p3 + "√" + c : p3 + "√" + c + "/" + d3), guide: [GS("Largeur = aire ÷ longueur ; dénominateur après multiplication par " + M("\\sqrt{" + c + "}") + " ?", b * c, M(b * c) + "."), GSR("Largeur ?", val3, M(tx3) + " cm.")], traps: [TR(A * b * Math.sqrt(c), "Largeur = aire DIVISÉE par la longueur.")] }); } return null; };
 const conjSimple = () => { for (let t = 0; t < 30; t++) { const b = ri(1, 4), a = b * b + 1, s = pk([1, -1]); const val = 1 / (Math.sqrt(a) - s * b), res = Math.sqrt(a) + s * b;
 return Qv("Rends rationnel le dénominateur de " + M("\\frac{1}{\\sqrt{" + a + "} " + (s > 0 ? "-" : "+") + " " + b + "}") + " (valeur exacte).", val, "On multiplie par le conjugué " + M("\\sqrt{" + a + "} " + (s > 0 ? "+" : "-") + " " + b) + " : dénominateur " + M("(\\sqrt{" + a + "})^2 - " + b + "^2 = " + a + " - " + b * b + " = 1") + ", donc " + M("\\sqrt{" + a + "} " + (s > 0 ? "+" : "-") + " " + b) + ".",
 { ctx: "conj-simple", radical: true, canon: "√" + a + (s > 0 ? "+" : "-") + b, guide: [GS("Dénominateur après multiplication par le conjugué ?", 1, M(a + " - " + b * b + " = 1") + "."), GSR("Résultat ?", res, M("\\sqrt{" + a + "} " + (s > 0 ? "+" : "-") + " " + b) + ".")], traps: [TR(Math.sqrt(a) - s * b, "On multiplie par le CONJUGUÉ : le signe change.")] }); } return null; };
@@ -1722,5 +1722,78 @@ const prof12 = () => { const p = typeof state !== "undefined" && state && state.
 const getter = (O2, id, v12) => { if (!O2) return; const d0 = Object.getOwnPropertyDescriptor(O2, id), prev = () => (d0 ? (d0.get ? d0.get.call(O2) : d0.value) : undefined);
 Object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O2, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
 for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
+})();
+
+
+
+
+(function () {
+if (typeof VARX === "undefined" || typeof solsetSpec === "undefined" || typeof signSet === "undefined") return;
+const pk = (a) => a[Math.floor(R.rand() * a.length)], ri = (a, b) => R.int(a, b), nz = (a, b) => R.nz(a, b);
+const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const isInt = (v) => Math.abs(v - Math.round(v)) < 1e-9, rT = (v) => ratT(v);
+const L = (a, b, v = "x") => (a === 1 ? "" : a === -1 ? "-" : a) + v + (b ? (b > 0 ? " + " + b : " - " + -b) : "");
+const xm = (r) => (r > 0 ? "x - " + rT(r) : "x + " + rT(-r));
+const setT = (vs) => M("S = \\{" + vs.slice().sort((a, b) => a - b).map(rT).join(" \\,;\\, ") + "\\}");
+const ASK = " Donne toutes les solutions, séparées par « ; » (∅ ou « aucune » s'il n'y en a pas).";
+const TR = (v, m) => ({ v, m }), TSet = (vals, m) => ({ spec: { kind: "set", values: vals }, m });
+const Qv = (q, value, sol, o) => ({ q, spec: { kind: "value", value }, sol, guide: o.guide, traps: (o.traps || []).filter((t) => isFinite(t.v) && Math.abs(t.v - value) > 1e-9), ctx: o.ctx });
+const GS = (ask, v, sol) => ({ ask, spec: { kind: "value", value: v }, sol });
+const GSet = (ask, vals, sol) => ({ ask, spec: { kind: "set", values: vals }, sol });
+const GX = (ask, expr, sol, form) => ({ ask, spec: Object.assign({ kind: "expr", expr }, form ? { form } : {}), sol });
+const OPT = { "<": "<", "<=": "\\le", ">": ">", ">=": "\\ge" }, FLIP = { "<": ">", "<=": ">=", ">": "<", ">=": "<=" };
+
+
+const ineqDesordre = () => { for (let t = 0; t < 80; t++) { const a = pk([4, 6, 8, 9, 10, 12]), dv = [2, 3, 4, 5, 6].filter((d) => a % d === 0).concat([1]);
+const r1 = nz(-6, 6) / pk(dv), r2 = nz(-6, 6) / pk(dv); if (r1 >= r2 || (isInt(r1) && isInt(r2))) continue;
+const b = -a * (r1 + r2), c = a * r1 * r2; if (!isInt(b) || !isInt(c) || Math.round(b) === 0 || Math.round(c) === 0 || Math.abs(b) > 30 || Math.abs(c) > 40) continue;
+const B = Math.round(b), C = Math.round(c), op = pk(Object.keys(OPT)), f = (x) => a * (x - r1) * (x - r2), ivs = signSet(f, [r1, r2], [], FLIP[op]);
+
+return { q: "Résous " + M(L(-B, -C) + " " + OPT[op] + " " + a + "x^2") + ".", spec: solsetSpec(ivs), canon: SolSet.show(ivs, false), ctx: "coef-a",
+sol: "Tout du même côté : " + M(a + "x^2 " + (B > 0 ? "+ " : "- ") + Math.abs(B) + "x " + (C > 0 ? "+ " : "- ") + Math.abs(C) + " " + OPT[FLIP[op]] + " 0") + ". " + M("\\Delta = " + (B * B - 4 * a * C)) + ", zéros " + M(rT(r1)) + " et " + M(rT(r2)) + " ; " + M("a = " + a + " > 0") + " : négatif entre les zéros. " + M("S = " + SolSet.show(ivs)) + ".",
+guide: [GS("Tout à gauche, sous la forme " + M(a + "x^2 + bx + c") + " : que vaut " + M("b") + " ?", B, M("b = " + B) + "."), GSet("Zéros du trinôme ?", [r1, r2], setT([r1, r2]) + "."), { ask: "Ensemble des solutions ?", spec: solsetSpec(ivs), sol: M("S = " + SolSet.show(ivs)) + "." }],
+traps: [{ spec: solsetSpec(signSet((x) => -f(x), [r1, r2], [], FLIP[op])), m: "En passant " + M(a + "x^2") + " à gauche, le trinôme a " + M("a = " + a + " > 0") + " : il est négatif ENTRE ses zéros." }, { spec: solsetSpec(signSet((x) => a * (x + r1) * (x + r2), [-r2, -r1], [], FLIP[op])), m: "Vérifie le signe des zéros : remplace " + M("x") + " par " + M(rT(r1)) + " dans le trinôme, il doit s'annuler." }] }; } return null; };
+
+const eqCarreDev = () => { for (let t = 0; t < 80; t++) { const a = pk([2, 3, 4]), p = nz(-3, 3), r1 = nz(-4, 4), r2 = nz(-7, 7) / a; if (isInt(r2) || r1 === r2) continue;
+const b = a * (r1 + r2) - 2 * a * p, c = a * p * p - a * r1 * r2; if (!isInt(b) || !isInt(c) || Math.round(b) === 0 || Math.round(c) === 0) continue;
+const B = Math.round(b), C = Math.round(c), b2 = -2 * a * p - B, c2 = a * p * p - C, D = b2 * b2 - 4 * a * c2;
+return { q: "Résous " + M(a + "(" + L(1, -p) + ")^2 = " + L(B, C)) + "." + ASK, spec: { kind: "set", values: [r1, r2] }, ctx: "developper",
+sol: "Développer : " + M(a + "x^2 " + (-2 * a * p > 0 ? "+ " : "- ") + Math.abs(2 * a * p) + "x + " + a * p * p + " = " + L(B, C)) + ", donc " + M(a + "x^2 " + (b2 > 0 ? "+ " : "- ") + Math.abs(b2) + "x " + (c2 > 0 ? "+ " : "- ") + Math.abs(c2) + " = 0") + " ; " + M("\\Delta = " + D) + " : " + setT([r1, r2]) + ".",
+guide: [GS("Après développement, tout à gauche (" + M(a + "x^2 + bx + c = 0") + ") : que vaut " + M("c") + " ?", c2, M("c = " + a * p * p + " - (" + C + ") = " + c2) + "."), GS(M("\\Delta") + " ?", D, M("\\Delta = " + D) + "."), GSet("Solutions ?", [r1, r2], setT([r1, r2]) + ".")],
+traps: [TSet([-r1, -r2], "Les solutions sont " + M("\\frac{-b \\pm \\sqrt{\\Delta}}{2a}") + " : attention au signe de " + M("-b") + "."), TSet([r1], "Il y a deux solutions (" + M("\\Delta > 0") + ").")] }; } return null; };
+
+const tripleProduit = () => { const k = pk([2, 3]), m = pk([1, 3, 5]), v = pk(["a", "x", "y"]), k2 = k * k, m2 = m * m;
+const e = k2 * k2 + "*" + v + "^4-" + m2 * m2;
+return { q: "Développe et réduis : " + M("(" + k + v + " + " + m + ")(" + k2 + v + "^2 + " + m2 + ")(" + k + v + " - " + m + ")") + ".", spec: { kind: "expr", expr: e, form: "reduced" }, canon: e, ctx: "trois-facteurs",
+sol: "On regroupe le 1er et le 3e facteur : " + M("(" + k + v + " + " + m + ")(" + k + v + " - " + m + ") = " + k2 + v + "^2 - " + m2) + " ; puis " + M("(" + k2 + v + "^2 - " + m2 + ")(" + k2 + v + "^2 + " + m2 + ") = " + k2 * k2 + v + "^4 - " + m2 * m2) + ".",
+guide: [GX("D'abord " + M("(" + k + v + " + " + m + ")(" + k + v + " - " + m + ")") + " ?", k2 + "*" + v + "^2-" + m2, M(k2 + v + "^2 - " + m2) + "."), GX("Résultat réduit ?", e, M(k2 * k2 + v + "^4 - " + m2 * m2) + ".")],
+traps: [{ e: k2 * k2 + "*" + v + "^4+" + m2 * m2, m: "Le produit " + M("(A - B)(A + B)") + " donne " + M("A^2 - B^2") + " : un « − »." }, m > 1 ? { e: k2 * k2 + "*" + v + "^4-" + m2, m: M("(" + m2 + ")^2 = " + m2 * m2) + "." } : null].filter(Boolean) }; };
+
+const evidenceTrinome = () => { for (let t = 0; t < 80; t++) { const u = pk([2, 3]), v = nz(-5, 5); if (g2(u, v) !== 1) continue; const r1 = nz(-6, 6), r2 = -u - r1; if (!r2 || r1 === r2 || r1 * u === -v || r2 * u === -v) continue;
+const e = r1 * r2 - v; if (!e) continue; const A = "(" + L(u, v) + ")", AF = "(" + u + "x" + (v > 0 ? "+" : "") + v + ")", fx = (r) => "(x" + (r > 0 ? "-" + r : "+" + -r) + ")", ans = AF + fx(r1) + fx(r2);
+return { q: "Factorise au maximum : " + M(A + "^2 + " + A + "(x^2 " + (e > 0 ? "+ " : "- ") + Math.abs(e) + ")") + ".", spec: { kind: "expr", expr: ans, form: "product", minFactors: 3 }, canon: ans, ctx: "mise-en-evidence",
+sol: "Facteur commun " + M(A) + " : " + M(A + "\\left[" + A + " + (x^2 " + (e > 0 ? "+ " : "- ") + Math.abs(e) + ")\\right] = " + A + "(x^2 + " + u + "x " + (v + e > 0 ? "+ " : "- ") + Math.abs(v + e) + ")") + " ; somme " + M(-u) + ", produit " + M(v + e) + " : " + M(A + "(" + xm(r1) + ")(" + xm(r2) + ")") + ".",
+guide: [GX("Après la mise en évidence de " + M(A), A + "*(x^2+" + u + "*x+(" + (v + e) + "))", M(A + "(x^2 + " + u + "x " + (v + e > 0 ? "+ " : "- ") + Math.abs(v + e) + ")") + ".", "product"), GX("Factorisation complète", ans, M(A + "(" + xm(r1) + ")(" + xm(r2) + ")") + ".", "product")],
+traps: [{ e: AF + fx(-r1) + fx(-r2), m: "Un zéro " + M("r") + " donne le facteur " + M("(x - r)") + "." }] }; } return null; };
+
+const consecutifs = () => { const n = ri(3, 9);
+if (R.rand() < 0.5) { const k = n * n - 2 * n - 3;
+return Qv("Trois entiers naturels consécutifs sont tels que le carré du plus petit " + (k ? "dépasse de " + M(k) + " la somme des deux autres" : "est égal à la somme des deux autres") + ". Quel est le plus petit ?", n,
+"Avec " + M("n") + " le plus petit : " + M("n^2 = (n + 1) + (n + 2)" + (k ? " + " + k : "")) + ", " + M("n^2 - 2n - " + (3 + k) + " = 0") + ", " + M("(n - " + n + ")(n + " + (n - 2) + ") = 0") + " ; " + M(2 - n) + " n'est pas un entier naturel : " + M("n = " + n) + ".",
+{ ctx: "consecutifs", guide: [GS("Équation " + M("n^2 - 2n - c = 0") + " : que vaut " + M("c") + " ?", 3 + k, M("c = " + (3 + k)) + "."), GS("Solution entière naturelle ?", n, M(n) + " (l'autre, " + M(2 - n) + ", est négative).")],
+traps: [TR(2 - n, "C'est l'autre solution de l'équation, mais elle est négative : pas un entier naturel."), TR(n + 1, "On demande le plus petit des trois.")] }); }
+const k = n * n - 2 * n - 6;
+return Qv("Trois entiers naturels consécutifs sont tels que le produit des deux plus petits " + (k > 0 ? "dépasse de " + M(k) + " le triple du plus grand" : k < 0 ? "est inférieur de " + M(-k) + " au triple du plus grand" : "est égal au triple du plus grand") + ". Quel est le plus petit ?", n,
+"Avec " + M("n") + " le plus petit : " + M("n(n + 1) = 3(n + 2)" + (k > 0 ? " + " + k : k < 0 ? " - " + -k : "")) + ", " + M("n^2 - 2n - " + (6 + k) + " = 0") + ", " + M("(n - " + n + ")(n + " + (n - 2) + ") = 0") + " : " + M("n = " + n) + ".",
+{ ctx: "consecutifs", guide: [GS("Équation " + M("n^2 - 2n - c = 0") + " : que vaut " + M("c") + " ?", 6 + k, M("c = " + (6 + k)) + "."), GS("Solution entière naturelle ?", n, M(n) + ".")],
+traps: [TR(2 - n, "Solution négative : pas un entier naturel."), TR(n + 2, "On demande le plus petit des trois.")] }); };
+
+const MA2 = { ineq2: { 3: [ineqDesordre] }, eq2disc: { 3: [eqCarreDev] }, polyop: { 3: [tripleProduit] }, factor2: { 3: [evidenceTrinome] }, probeq2: { 3: [consecutifs] } };
+for (const [id, lvs] of Object.entries(MA2)) for (const [lv, fns] of Object.entries(lvs)) {
+const base = ((VARX[id] && VARX[id][lv]) || []).find((f) => f.co && f.co.includes(12) && f.only); if (!base) continue;
+const f = () => { if (R.rand() < 0.5) return base(); for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) return Object.assign(q, { co: [12], ma2: true }); } return base(); };
+f.co = [12]; f.only = true; f.ma2 = true; VARX[id][lv] = VARX[id][lv].concat([f]);
+}
+globalThis.MA2_FORMES = Object.assign(globalThis.MA2_FORMES || {}, { 12: Object.keys(MA2) });
 })();
 
