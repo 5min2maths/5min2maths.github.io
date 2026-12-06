@@ -12,7 +12,9 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - 6 profils (CH 9e, 11e, 1re Collège ; FR 6e, 3e, Tle) × 14 écrans à 360×640 (audit automatique) + 1440×900 et mode sombre
   (captures) : accueil, séance avec erreurs (retours, pas à pas, Manipule, bilan), Jour J, mine, Mon butin, Réglages + Plus de
   défi, deux derniers récits, trésors reduflation / bus / horizon / change. Aucun NaN, TeX brut, débordement ni mélange FR/CH.
-- Corrigé : icône de « Nouveaux badges » tassée quand le critère est long (flex-shrink: 0).
+- Corrigé : icône de « Nouveaux badges » tassée quand le critère est long (flex-shrink: 0) ; trésor « pointure » (lot 2
+  /contenu) : ℓ → L, revues_eleves était rouge sur master. docs/ périmé (s93.js absent) faisait échouer poids : reconstruire.
+- Mesure du chargement (tools/mesure_chargement.py) : non aboutie, coupée au bout de 400 s.
 - **À décider** : carrés `.pm-sq` de la carte de progression (Mon butin) à 17–18 px, sous les 44 px tactiles (design à revoir).
   Planche : `5min2maths-presentation/controle/test_app_06-12/index.html`.
 
