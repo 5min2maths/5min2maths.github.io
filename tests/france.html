@@ -41,7 +41,10 @@ try {
   for (const id of ["pct", "prop", "fimg", "factor", "arith", "pctvar", "modaff", "sci"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 6; s++) {
     const raw = Engine.build(id, d, s), q = Engine.finalize({ profile: { system: "CH", grade: 11, track: "college" } }, id, JSON.parse(JSON.stringify(raw)));
     const T = (x) => [x.q, x.sol, x.hint, ...(x.guide || []).flatMap((g) => [g.ask, g.sol]), ...(x.hints || []), ...(x.traps || []).map((t) => t.m)].join(" | ");
-    ok(T(q) === T(raw), "profil CH modifié : " + raw.code); nCH++;
+    /* 05.12 soir : depuis la robustesse 2, finalize retire pour TOUS les profils une étape unique qui redemande la réponse
+       (guideRedit, engine.js) : seul écart permis, un guide d'une seule étape absent au service ; tout le reste identique. */
+    const ref = raw.guide && raw.guide.length === 1 && !q.guide ? { ...raw, guide: undefined } : raw;
+    ok(T(q) === T(ref), "profil CH modifié : " + raw.code); nCH++;
   }
   log.push("profils suisses inchangés : " + nCH + " questions");
   // 3. Questions d'un profil français, 6e → Tle : tout le catalogue, niveaux 1 à 3 (et défis), 3 graines

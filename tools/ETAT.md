@@ -46,6 +46,12 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   d'aperçu, sans résultat écrit) » (vu 2 fois le 05.12 soir par /app, const déclaré deux fois dans visu.html) → compter en échec
   toute page de test qui n'écrit pas de résultat.
 
+## DÉCIDÉ le 05.12 au soir (enseignant) : FRANCE VISIBLE + 1re et Tle lancées
+- « Dans l'app on doit voir les deux profils, Suisse et France » : France dans le choix de l'école (commit sur master), classes prêtes
+  seulement (6e–3e, 2nde) ; 1re et Tle par l'aperçu …/#france tant qu'elles ne sont pas prêtes (agent /contenu lancé le 05.12 à 22 h 40).
+- tests/france.html « profil CH modifié : modaff-2-4 » : CORRIGÉ le 05.12 soir (le test ignorait que finalize retire, pour tous les
+  profils, une étape unique qui redemande la réponse — guideRedit, robustesse 2 ; seul écart désormais permis). Vert.
+
 ## DÉCIDÉ le 05.12 : PRIORITÉ SUISSE jusqu'au gel du 20.12 (enseignant)
 - ≈ 80 % Suisse : relecture de l'enseignant (fiche), lecteur critique quotidien, corrections, contrôle permanent `retours` étendu
   à 9e, 10e, Collège. ≈ 20 % France en ENTRETIEN : les 3 À FAIRE du collège (Jour J 6e intitulés courts, aire du disque à vérifier,
