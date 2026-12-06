@@ -2353,6 +2353,41 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Chaque élève a " + M("\\frac{364}{365}") + " de chances de ne pas être né ton jour. Pour les " + n + " : " + M("\\left(\\frac{364}{365}\\right)^{" + n + "} \\approx " + N(1 - v / 100, 3)) + ". Donc quelqu'un partage ta date avec une probabilité d'environ " + pc(v) + " seulement. Le paradoxe des anniversaires vient de toutes les <b>paires</b> possibles, pas d'une date fixée." };
     } });
+  // ===================== 06.12 soir (session principale, lot 21) =====================
+  add({ key: "sablier", fam: "enigme", uses: [], outil: "la logique des durées : on retourne un sablier dès qu'il est vide, et on compte ce qui reste dans l'autre.",
+    make() {
+      const [a, b] = pk([[7, 4], [7, 3], [5, 3], [11, 7]]), v = a - b;
+      return { titre: "Deux sabliers", q: "Tu as un sablier de " + a + " minutes et un sablier de " + b + " minutes. Tu les retournes tous les deux en même temps. Quand celui de " + b + " minutes est vide, combien de minutes reste-t-il dans celui de " + a + " minutes ?",
+        bet: { q: "Peut-on mesurer exactement " + (2 * a - b) + " minutes avec ces deux sabliers ?", choices: ["Oui, avec ces deux sabliers", "Non, il faudrait un troisième sablier"], good: 0 },
+        calc: { label: "Minutes restantes dans le grand sablier", value: v },
+        reveal: "Quand le petit sablier est vide, " + b + " minutes sont passées : il reste " + M(a + " - " + b + " = " + v) + " minutes dans le grand. En attendant qu'il se vide, on mesure " + v + " minutes ; si on le retourne alors, on obtient " + M(v + " + " + a + " = " + (a + v)) + " minutes en tout. Avec deux durées, on fabrique leurs différences et leurs sommes." };
+    } });
+  add({ key: "glacier", fam: "fermi", uses: ["decdiv"], outil: "la division : vitesse moyenne de recul = recul total ÷ nombre d'années.",
+    make() {
+      const [d, y] = pk([[1500, 50], [2400, 60], [1000, 40], [1800, 100]]), v = d / y;
+      return { titre: "Le glacier qui recule", q: "Un glacier alpin a reculé d'environ " + M(N(d) + "\\ \\text{m}") + " en " + y + " ans. On suppose qu'il a reculé au même rythme chaque année.",
+        bet: { q: "De combien recule-t-il chaque année ?", choices: ["De quelques centimètres", "De plusieurs dizaines de mètres", "De plusieurs kilomètres"], good: 1 },
+        calc: { label: "Recul moyen par an (en m)", value: v },
+        reveal: M(N(d) + " \\div " + y + " = " + N(v)) + " m par an, soit environ " + M(N(Math.round(v / 365 * 1000) / 10, 1) + "\\ \\text{cm}") + " par jour en moyenne. En réalité, le recul s'accélère depuis quelques décennies." };
+    } });
+  add({ key: "telephone", sys: "CH", fam: "arnaque", uses: ["decmul"], outil: "la multiplication : coût total = mensualité × nombre de mois, puis on compare au prix comptant.",
+    make() {
+      const P = chf;
+      const p = pk([600, 800, 1000]), m = pk([24, 36]), r = pk([30, 35, 40]), tot = r * m;
+      return { titre: "Le téléphone « gratuit »", q: "Un forfait annonce un téléphone à " + P(0) + " (au lieu de " + P(p) + " à l'achat), avec un abonnement à " + P(r) + " par mois pendant " + m + " mois. Un forfait sans téléphone, avec les mêmes services, coûte " + P(10) + " par mois.",
+        bet: { q: "Le téléphone est-il vraiment gratuit ?", choices: ["Oui, c'est écrit 0", "Non, on le paie dans l'abonnement"], good: 1 },
+        calc: { label: "Supplément payé sur toute la durée (abonnement avec téléphone − abonnement sans)", value: (r - 10) * m },
+        reveal: "Sur " + m + " mois : " + M(r + " \\cdot " + m + " = " + N(tot)) + " contre " + M("10 \\cdot " + m + " = " + 10 * m) + ". Différence : " + M(N(tot) + " - " + 10 * m + " = " + N((r - 10) * m)) + ", " + ((r - 10) * m > p ? "plus que le prix du téléphone acheté seul (" + P(p) + ") !" : "à comparer au prix du téléphone acheté seul (" + P(p) + ").") + " Rien n'est gratuit : on paie simplement en plusieurs fois." };
+    } });
+  add({ key: "telephonefr", sys: "FR", fam: "arnaque", uses: ["decmul"], outil: "la multiplication : coût total = mensualité × nombre de mois, puis on compare au prix comptant.",
+    make() {
+      const P = (x) => T(x) + " €";
+      const p = pk([600, 800, 1000]), m = pk([24, 36]), r = pk([30, 35, 40]), tot = r * m;
+      return { titre: "Le téléphone « gratuit »", q: "Un forfait annonce un téléphone à " + P(0) + " (au lieu de " + P(p) + " à l'achat), avec un abonnement à " + P(r) + " par mois pendant " + m + " mois. Un forfait sans téléphone, avec les mêmes services, coûte " + P(10) + " par mois.",
+        bet: { q: "Le téléphone est-il vraiment gratuit ?", choices: ["Oui, c'est écrit 0", "Non, on le paie dans l'abonnement"], good: 1 },
+        calc: { label: "Supplément payé sur toute la durée (abonnement avec téléphone − abonnement sans)", value: (r - 10) * m },
+        reveal: "Sur " + m + " mois : " + M(r + " \\cdot " + m + " = " + N(tot)) + " contre " + M("10 \\cdot " + m + " = " + 10 * m) + ". Différence : " + M(N(tot) + " - " + 10 * m + " = " + N((r - 10) * m)) + ", " + ((r - 10) * m > p ? "plus que le prix du téléphone acheté seul (" + P(p) + ") !" : "à comparer au prix du téléphone acheté seul (" + P(p) + ").") + " Rien n'est gratuit : on paie simplement en plusieurs fois." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
