@@ -2547,6 +2547,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de trajets Terre–Soleil (arrondi)", value: v, range: [Math.round(v * 0.95), Math.round(v * 1.05)] },
         reveal: "Longueur totale : " + M("2 \\cdot " + N(c) + " \\cdot 10^{13} = " + N(a, 1) + " \\cdot 10^{" + e + "}") + " m. Divisée par " + M("1{,}5 \\cdot 10^{11}") + " : environ " + T(v) + " trajets Terre–Soleil ! Tout cela tient dans un corps grâce à un enroulement extraordinaire." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 28) =====================
+  add({ key: "douzejours", fam: "enigme", uses: [], outil: "les sommes cumulées : le jour k on reçoit 1 + 2 + … + k cadeaux ; on additionne ces nombres triangulaires.",
+    make() {
+      const n = pk([5, 8, 10, 12]), v = (n * (n + 1) * (n + 2)) / 6, tri = []; for (let k = 1; k <= Math.min(n, 5); k++) tri.push((k * (k + 1)) / 2);
+      return { titre: "Les " + n + " jours de cadeaux", q: "Une vieille chanson raconte : le 1er jour, on reçoit 1 cadeau ; le 2e jour, 2 nouveaux cadeaux <b>plus</b> encore 1 comme la veille ; le 3e jour, 3 + 2 + 1… et ainsi de suite pendant " + n + " jours.",
+        bet: { q: "Combien de cadeaux reçoit-on en tout ?", choices: ["Moins de 50", "Entre 50 et 200", "Plus de 200"], good: v < 50 ? 0 : v <= 200 ? 1 : 2 },
+        calc: { label: "Nombre total de cadeaux", value: v },
+        reveal: "Par jour : " + tri.join(", ") + (n > 5 ? "…" : "") + " (les nombres triangulaires). En tout : " + M("\\frac{" + n + " \\cdot " + (n + 1) + " \\cdot " + (n + 2) + "}{6} = " + v) + " cadeaux." + (n === 12 ? " Avec 12 jours : 364, presque un par jour de l'année !" : "") };
+    } });
+  add({ key: "brique", fam: "arnaque", uses: ["vol"], outil: "le volume du pavé : longueur × largeur × hauteur ; 1 L = 1'000 cm³.",
+    make() {
+      const [a, b, c] = pk([[7, 7, 20.5], [9.5, 6.5, 16.5], [6, 9.5, 17.5]]), v = Math.round(a * b * c * 10) / 10;
+      return { titre: "La brique de lait", q: "Une brique de lait « 1 litre » mesure environ " + M(N(a) + "\\ \\text{cm}") + " × " + M(N(b) + "\\ \\text{cm}") + " × " + M(N(c) + "\\ \\text{cm}") + ".",
+        bet: { q: "La brique peut-elle vraiment contenir un litre ?", choices: ["Non, elle est trop petite", "Oui, à peu près exactement", "Elle pourrait contenir 2 litres"], good: 1 },
+        calc: { label: "Volume de la brique (en cm³, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(a) + " \\cdot " + N(b) + " \\cdot " + N(c) + " \\approx " + N(v)) + " cm³, et " + M("1\\ \\text{L} = 1\\text{'}000\\ \\text{cm}^3") + ". Le carton est épais de quelques dixièmes de millimètre et la brique n'est jamais remplie jusqu'en haut : le compte est bon !" };
+    } });
+  add({ key: "ascenseur", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : durée = distance ÷ vitesse ; 1 km/h ≈ 0,28 m/s, ou 1 m/s = 3,6 km/h.",
+    make() {
+      const h = pk([300, 450, 500]), s = pk([6, 10, 15]), v = Math.round(h / s);
+      return { titre: "L'ascenseur du gratte-ciel", q: "L'ascenseur d'un gratte-ciel monte jusqu'à l'observatoire, à " + M(h + "\\ \\text{m}") + " de hauteur, à la vitesse de " + M(s + "\\ \\text{m/s}") + " (on oublie les phases d'accélération).",
+        bet: { q: "Combien de temps dure la montée ?", choices: ["Moins d'une minute et demie", "Environ 5 minutes", "Plus de 10 minutes"], good: 0 },
+        calc: { label: "Durée de la montée (en s)", value: v },
+        reveal: M(h + " \\div " + s + (Number.isInteger(h / s) ? " = " : " \\approx ") + v) + " s. Sa vitesse vaut " + M(s + " \\cdot 3{,}6 = " + N(s * 3.6)) + " km/h : " + (s * 3.6 > 50 ? "plus vite qu'une voiture en ville, à la verticale !" : "comme un vélo rapide, mais à la verticale !") };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
