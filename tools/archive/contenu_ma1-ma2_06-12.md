@@ -51,11 +51,39 @@ question, réponse attendue acceptée, aucun piège juste ; en 3e–4e, notions 
 ## 5. À décider / suite
 
 - Valeur de MA2_ELO (65) : prudente ; à relever si les élèves MA2 trouvent le niveau trop bas.
-- 3e–4e : formes MA2 propres aux chapitres communs (au-delà des obliques) : non faites ; la différence y passe par le niveau
-  tiré et le Jour J. À faire avec les épreuves 3MA2 / 4MA2 si l'enseignant le souhaite.
+- MA2_ELO = 65 validé par l'enseignant (06.12). 3e–4e : formes MA2 faites le soir même (§ 7).
 
 ## 6. Tests et poids
 
 - --rapide (47 pages) : seul poids en échec avant relèvement ; ref_matu, niveau34 verts.
 - Poids (signalé, plafonds relevés avec commentaire) : nouvel élève 718 → 719 (engine.js), 1re 1537 → 1539 (formes MA2, 12o),
   2e 1606 → 1608 (13o), 4e FR 1707 → 1708 (engine.js, qcm.js).
+
+## 7. 3e–4e : formes réservées au MA2 (06.12 soir, après « oui » de l'enseignant)
+
+Même mécanisme qu'en 1re–2e (VARX f.ma2, morceaux 14o et 15o de src/riche_col34.js) : une fois sur deux la forme commune de
+la classe, sinon la forme MA2 ; MA1 et sans choix : rien ne change. Niveau 3, une forme au moins par chapitre commun :
+
+| Classe | Chapitre | Notion@niveau | Forme (ctx) | Modèle |
+|---|---|---|---|---|
+| 3e | 1. Prérequis | ineqpoly@3 | inéquation de degré 3, racine entière évidente + racine demi-entière (racine-evidente) | épreuves 3MA2 |
+| 3e | 2. Limites et continuité | limites@3 | 0/0 par la conjuguée, (√(a² ± kx²) − a)/x² (conjuguee) | E-3.2-2 |
+| 3e | 2. Limites et continuité | limitinf@3 | ∞ − ∞, √(x² + bx + c) − x → ±b/2, sans carré parfait (conjuguee-infini) | E-3.2-5 |
+| 3e | 3. Dérivation | derivcomp@3 | f'(1) de (x² + a)(bx² + c)ⁿ (produit-composee) | E-3.3-2 |
+| 3e | 4. Dérivation (théorie) | derivth@3 | raccord dérivable ax² + b / k/x, réponse « a ; b » (raccord-derivable) | épreuves 3MA2 |
+| 3e | 5. Combinatoire et probabilités | probaxiomes@3 | au moins une machine défectueuse, sans remise (au-moins-un-as) | E-3.5-2 |
+| 3e | 6. Géométrie vectorielle | distances@3 | projeté orthogonal d'un point sur un plan (point-plan) | E-3.6-2 |
+| 4e | 1. Intégration | aireint@3 | aire par intégration par parties : x ln x, x² ln x, x e^(−x), ln x (sous-courbe) | programme 4e MA2 (IPP) |
+| 4e | 2. Logarithme et exponentielle | etudelnexp@3 | maximum de (x − p)² e^(kx) (extremums-poly-exp) | E-4.2-1 |
+| 4e | 3. Algèbre linéaire | matrices@3 | A · X = B, X = A⁻¹B (det A = 1), pièges BA⁻¹ et AB (equation-matricielle) | E-4.3-1 |
+| 4e | 4. Probabilités et statistique | varalea@3 | espérance du gain net, deux boules sans remise (esperance) | E-4.4-3 |
+
+Chaque forme : pas à pas (guide), pièges vérifiés (jamais égaux à la réponse), réponse attendue acceptée (sondes : 2 tirages
+par forme relus, affichage des fractions et des signes corrigé). Première version de l'aire en 4e (trois courbes) écartée :
+MA1 l'a déjà au niveau 3 ; remplacée par l'intégration par parties, propre au MA2.
+
+Test (tests/niveau34.html) : contrôle b) étendu à 12–15 ; en 3e et 4e, chaque chapitre commun a au moins une notion à forme
+MA2 (MA2_FORMES), servie au MA2 et jamais à MA1.
+
+Tests : --rapide (47 pages), niveau34, ref_matu verts ; poids en échec avant relèvement (signalé, plafonds relevés
+avec commentaire) : 3e 1732 → 1736 Ko, 4e 1849 → 1852 Ko (morceaux 14o / 15o).

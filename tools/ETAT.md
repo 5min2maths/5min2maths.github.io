@@ -19,7 +19,9 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Fait : isMA2 ; niveau tiré +65 Mathélo pour MA2 (toutes classes) ; Jour J MA2 au niveau 3 d'abord ; 9 formes MA2 (1re : 5, 2e : 4)
   sur les épreuves 1MA2 / 2MA2 (VARX f.ma2) ; MA1 et sans choix : questions identiques à avant. Test : tests/niveau34.html.
 - Poids (signalé) : nouveau 718 → 719, 1re 1537 → 1539, 2e 1606 → 1608, fr8 1707 → 1708.
-- À décider : valeur de MA2_ELO ; formes MA2 propres en 3e–4e (chapitres communs) avec les épreuves 3MA2 / 4MA2.
+- MA2_ELO = 65 validé (06.12). 3e–4e (même soir) : 11 formes MA2 au niveau 3, au moins une par chapitre commun (3e : 7,
+  4e : 4, dont l'intégration par parties), sur les épreuves 3MA2 / 4MA2 ; test étendu (chaque chapitre commun couvert).
+- Poids (signalé) : 3e 1732 → 1736, 4e 1849 → 1852 (morceaux 14o / 15o).
 
 ## /contenu 06.12 — tests rouges de master + lecteur critique, chapitre 3 de 11e (3D) (branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch3_06-12.md`)
 - Master 0dbfab7 fusionné (grades_annee).
