@@ -3514,7 +3514,7 @@ function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » impo
   let tries = 0;
   const finish = (ok) => {
     inp.disabled = true; ["kp", "hok", "hidk"].forEach((x) => $(x) && $(x).remove()); prev.remove();
-    $("hfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"} pop">${ok ? "✓ Juste !" : "Réponse : " + String(E.value).replace(/\B(?=(\d{3})+(?!\d))/g, "'")}<div class="sol">${E.sol}</div></div>`;
+    $("hfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"} pop">${ok ? "✓ Juste !" : "Réponse : " + histFmt(E.value) /* 06.12 (/contenu, parcours) : virgule décimale, comme histStep */}<div class="sol">${E.sol}</div></div>`;
     typeset($("hfb"));
     histMore(H, $("hmore"));
   };

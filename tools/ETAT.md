@@ -54,6 +54,17 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 soir — le contenu en parcours d'élèves (branche agent/contenu, À FUSIONNER avant la publication ; rapport `archive/contenu_parcours_06-12.md`)
+- Séances simulées (Engine, 9 profils CH 9e–2e Coll. et FR 5e–1re × faible/moyen/fort, 5 jours, beaucoup d'erreurs) + À polir,
+  Jour J, « À toi » des 20 dernières histoires et 40 derniers trésors : ≈ 6 000 questions contrôlées (outil tests/_parcours_contenu, non suivi).
+- Corrigé : #q-eq1-1-ybf (étape « Divise » inutile quand le coefficient vaut 1) ; #q-proba6-4-lml (« on en tire une » bille,
+  virgule TeX) ; Chercheurs d'or « Réponse : 78.5 » → « 78,5 » (screenHistory, histFmt).
+- **À décider** : (1) unités tapées refusées partout (« 8 km » : « pas de lettre » ; histoires : « pas le calcul ») → enlever une
+  unité connue en fin de réponse dans checkAnswer ? (2) À polir sur une question à parties : la jumelle change de forme
+  (signature sans les parties, carnetJumelle) ; (3) milliers « 20'000 » dans une formule (mille() de variantes.js) lus comme
+  un prime par MathJax → correctif global dans M() ?
+- Tests : explo, hc_contenu, enonces, pas_a_pas, guides, frcollege, france, ecrans verts ; test_nom ok.
+
 ## /contenu 06.12 soir — 34 Trésors cachés, lot 2 (branche agent/contenu ; rapport `archive/contenu_tresors2_06-12.md`)
 - src/curieux.js seulement : 148 → 182 trésors. Arnaque +9 (17 → 26), paradoxe +9 (27 → 36), Estime +5, Tous les jours +7, Énigme +4.
 - uses variés : pct, proba, simil, diagr, prop, disque, pyth, puiss, vitesse, trigo, sci, vol, decmul, affine, sys2, thales, eq1.
