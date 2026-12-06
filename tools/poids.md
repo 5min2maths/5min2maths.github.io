@@ -253,3 +253,63 @@ Contrôles : `tools/poids.py ordre` (39 ok, empreintes identiques), `tools/test_
 puis animation, liens #v-debit / #v-archimede en 11e = code de la classe + v, #v-pyth depuis l'app ouverte et pour un nouvel
 élève), `tools/test_hors_ligne.py` (+ visualisation hors ligne depuis le cache), `tests/poids.html` (plafonds = mesure + 2,
 paquet v jamais au premier écran, registre commun), `tests/visu.html`.
+
+## Budget par classe (06.12 soir, /entretien poids ; rapport tools/archive/entretien_poids_06-12.md)
+
+Constat : du 29.11 au 06.12, `tests/poids.html` a été modifié ≈ 60 fois, presque toujours pour relever un plafond à
+« mesure + 1 » ou « + 2 » : le garde-fou suivait le poids au lieu de le limiter. Désormais :
+
+- **Plafond = mesure du 06.12 soir + MARGE_KO** (15 Ko gzip, la même pour toutes les classes), valable jusqu'au gel du 20.12.
+  `tests/poids.html` affiche la marge restante de chaque classe (« 11 1445 Ko (reste 15) »).
+- **Plus de relèvement à la fusion.** Une fusion consomme la marge. Marge épuisée : alléger ailleurs (pistes ci-dessous), ou
+  décision explicite de l'enseignant, notée ICI (tableau « Décisions »), jamais en commentaire dans tests/poids.html.
+- Au gel du 20.12 : nouvelle mesure, nouveau budget (en principe plus serré : la marge sert aux corrections d'avant l'ouverture).
+
+### Mesures (premier chargement, Ko gzip, index.html + segments de la classe + start.js)
+
+| Classe | 01.12 soir (38f5e15) | 02.12 après découpage (a8a3b84) | 06.12 soir (91005f6) | Depuis le 02.12 | Plafond (budget) |
+|---|---|---|---|---|---|
+| Nouvel élève | 696 | 697 | 722 | +25 | 737 |
+| 9e | 1'451 | 1'089 | 1'118 | +29 | 1'133 |
+| 10e | 1'479 | 1'303 | 1'333 | +30 | 1'348 |
+| 11e | 1'533 | 1'404 | 1'445 | +41 | 1'460 |
+| 1re Collège | 1'520 | 1'433 | 1'549 | +116 | 1'564 |
+| 2e Collège | 1'520 | 1'528 | 1'620 | +92 | 1'635 |
+| 3e Collège | 1'679 | 1'687 | 1'748 | +61 | 1'763 |
+| 4e Collège | 1'794 | 1'802 | 1'864 | +62 | 1'879 |
+| MP 1re / 2e | 1'571 / 1'894 | 1'461 / 1'446 | 1'496 / 1'481 | +35 | 1'511 / 1'496 |
+| MP 3e / 4e | 2'052 / 2'167 | 1'836 / 1'952 | 1'875 / 1'990 | +39 / +38 | 1'890 / 2'005 |
+| France 6e / 5e / 4e / 3e | 2'168 (tout) | 1'578 (collège) | 1'655 / 1'689 / 1'720 / 1'745 | 4e : +142 | 1'670 / 1'704 / 1'735 / 1'760 |
+| France 2nde / 1re / Tle | 2'168 (tout) | 1'979 (lycée) | 2'051 / 2'041 / 2'034 | Tle : +55 | 2'066 / 2'056 / 2'049 |
+
+### Ce qui a grossi depuis le 02.12 (gzip par morceau, minifié)
+
+- **Code commun (toutes les classes et l'écran d'entrée) : +23 Ko.** `engine.js` +10,5 (HINT_VAR, indices par forme :
+  8,6 ; guideRedit 1,3 ; MA2), registre de `visu.js` +3,4, `start.js` (app.js) +2,9, `ref_formes.js` +2,5, puis
+  expr, active, act_manip, act_manip2, qcm (≈ +0,6 chacun).
+- **Contenu propre à une classe** (le reste) : 1re Collège `riche_1c.js` +81 (morceau 12o, « prête pour le test ») ;
+  2e `riche_2c.js` +54 (13o) ; 3e–4e `riche_col34.js` +50 (14o / 15o) ; France `fr_act.js` +188 en tout (morceaux fr6 à
+  fr12) ; 11e : rappels de technique `lessons2.js` (RAPPEL_X, morceaux cos / 11s) +8,6 et `riche_11c.js` +4.
+- Hors premier chargement : paquet « x » 292 Ko gzip (histoires 167, trésors 77, sujet blanc EVACOM 31, présentations 11),
+  paquet « v » 141 Ko gzip (visualisations).
+
+### Essais du 06.12 soir
+
+- **HINT_VAR hors de l'écran d'entrée** (morceau « 9 » d'engine.js, chargé par toutes les classes) : nouvel élève −7 Ko,
+  mais **+1 à +2 Ko pour chaque classe** (un segment compressé de plus au milieu du code commun). Non retenu : HINT_VAR
+  sert aux indices de toutes les classes ; seul l'écran d'entrée y gagnerait.
+- **Écrans rarement ouverts** (Ce que l'app envoie, Mentions légales, Statistiques de l'auteur : 6,6 Ko gzip de start.js)
+  vers le paquet « x » (withX) : faisable, mais 67 pages de test listent les sources à la main (pas de liste commune) : il
+  faudrait ajouter le nouveau fichier à chacune, avec des conflits probables avec les branches des autres agents. Reporté.
+
+### Pistes pour tenir le budget (à décider)
+
+1. **Chapitres chargés à la demande** (le vrai levier, ≈ 50 % du premier chargement d'une classe = contenu de chapitres) :
+   les générateurs d'un chapitre non travaillé arriveraient après le premier écran, comme « x ». Change le comportement (une
+   séance peut servir n'importe quel chapitre) : décision de l'enseignant, chantier après le 20.12.
+2. **Paquet « x » découpé** : x1 = histoires (167 Ko gzip, 321 récits ; ≈ 190 à 365), chargé seulement à l'ouverture
+   (case Histoire, Explorer au hasard, espace parent) ; x2 = trésors (77 Ko, 208 ; ≈ 135 à 365) + présentations + EVACOM,
+   en arrière-plan comme aujourd'hui (bonus du bilan). Aujourd'hui tout « x » (≈ 770 Ko brut) est téléchargé puis EXÉCUTÉ
+   à chaque ouverture de l'app, après le premier écran. Lieux à adapter : withX / xReady (src/app.js), screenRandom,
+   parents.js (HISTOIRE), le chargeur (Z, liste par paquet), tools/poids.py, tests/poids.html, test_paquets.
+3. Écrans rarement ouverts hors de start.js (ci-dessus) : d'abord une liste commune des sources pour les pages de test.
