@@ -32,8 +32,6 @@ function richPlan(ch, ids, level) {
   /* 25.11 (audit de niveau 11e) : minA = niveau minimal des automatismes (banques de 11e dont les notions viennent de 9e-10e ; voir UP11 dans engine.js). */
   const dA = ({ facile: [1, 1, 1, 1], standard: [1, 2, 1, 2], exigeant: [2, 2, 3, 2] }[level] || [1, 2, 1, 2]).map((d) => Math.max(d, C.minA || 1));
   // Automatismes tirés parmi toutes les notions révisées (16.11 : avec 8 ou 12 notions, les 4 premières revenaient toujours).
-  R.seed(mockSeed()); const pickA = mine.length > dA.length ? shuffle(mine.slice()).slice(0, dA.length).sort((a, b) => mine.indexOf(a) - mine.indexOf(b)) : mine;
-  dA.forEach((d, k) => items.push({ part: "A", id: pickA[k % pickA.length], d, seed: mockSeed() }));
   const lvOk = { facile: (l) => l <= 2, standard: () => true, exigeant: (l) => l >= 2 }[level] || (() => true);
   /* 26.11 p3 (n° 1) : seulement les notions choisies par l'élève (le « cercle déguisé » sortait pour « Distance et milieu ·
      Équations de droites ») et, pour un profil français, seulement ce qui est au programme de la classe (richOkFR). Il
@@ -52,6 +50,12 @@ function richPlan(ch, ids, level) {
   exB.forEach((x, j) => items.push({ part: "B", ex: j, rich: ch, kind: "ex", k: x.k, id: x.id, d: 3, seed: mockSeed() }));
   const used = new Set(exB.map((x) => x.id)), rest = ids.filter((id) => !used.has(id)).concat(ids.filter((id) => used.has(id)));
   for (let j = exB.length, r = 0; j < 3 && r < rest.length; j++, r++) [2, 3].forEach((d) => items.push({ part: "B", ex: j, id: rest[r], d, seed: mockSeed() }));
+  /* 07.12 (testeur lycée FR, 3e ronde, n° 2, grave : fref, tabvar, affzero, lnfr… jamais tirées) : automatismes tirés d'abord
+     parmi les notions choisies que la partie B ne couvre pas (toutes, pas seulement celles de la banque riche), 4 à 6 questions. */
+  { const inB = new Set(items.map((x) => x.id)); R.seed(mockSeed());
+    const unc = shuffle(ids.filter((id) => !inB.has(id))), oth = shuffle(ids.filter((id) => inB.has(id)));
+    const pickA = unc.concat(oth).slice(0, Math.max(dA.length, Math.min(unc.length, 6))).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+    items.unshift(...pickA.map((id, k) => ({ part: "A", id, d: dA[k % dA.length], seed: mockSeed() }))); }
   const rs = shuffle(probe(C.raison, "raison")).slice(0, 2);
   rs.forEach((x) => items.push({ part: "C", rich: ch, kind: "raison", k: x.k, id: x.id, d: 3, seed: mockSeed() }));
   if (!rs.length) ids.slice(0, 2).forEach((id) => items.push({ part: "C", id, d: 2, seed: mockSeed(), vf: true }));
@@ -61,10 +65,15 @@ function mockPlan(ids, level = "standard") {
   const ch = typeof richChapter === "function" && richChapter(ids);
   if (ch) return richPlan(ch, ids, level);
   const L = MOCK_LV[level] || MOCK_LV.standard, items = [], n = ids.length;
-  // A. Automatismes : une question courte par notion, 5 au plus.
-  ids.slice(0, 5).forEach((id) => items.push({ part: "A", id, d: L.A, seed: mockSeed() }));
+  /* 07.12 (testeur lycée FR, 3e ronde, n° 2, grave) : avant, A = les 5 premières notions et B = les 4 premières, toujours :
+     au-delà de la 5e, une notion n'était jamais tirée. Maintenant B = 4 notions au hasard, A = les autres d'abord (5 à 8
+     questions) : jusqu'à 12 notions, chacune apparaît dans chaque sujet ; au-delà, elles tournent d'un sujet à l'autre. */
+  R.seed(mockSeed()); const S = shuffle(ids.slice()), Bids = S.slice(0, 4).sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), restA = S.slice(4);
+  const Aids = restA.concat(Bids).slice(0, Math.max(5, Math.min(restA.length, 8))).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+  // A. Automatismes : une question courte par notion.
+  Aids.forEach((id) => items.push({ part: "A", id, d: L.A, seed: mockSeed() }));
   // B. Exercices : un par notion (4 au plus), sous-questions de difficulté croissante (4 = défi).
-  ids.slice(0, 4).forEach((id, ex) => L.B(n).forEach((d) => items.push({ part: "B", ex, id, d: d === 4 && typeof hasProb === "function" && hasProb(id) ? 3 : d, seed: mockSeed() })));
+  Bids.forEach((id, ex) => L.B(n).forEach((d) => items.push({ part: "B", ex, id, d: d === 4 && typeof hasProb === "function" && hasProb(id) ? 3 : d, seed: mockSeed() })));
   // C. Raisonnement : « Vrai ou faux ? Justifie » (1 ou 2) et un problème en plusieurs étapes si la notion en a un.
   ids.slice(0, n >= 3 ? 2 : 1).forEach((id, k) => items.push({ part: "C", id: ids[(k + 1) % n], d: L.vf, seed: mockSeed(), vf: true }));
   const pid = L.prob && ids.find((id) => typeof hasProb === "function" && hasProb(id));

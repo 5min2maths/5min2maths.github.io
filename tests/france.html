@@ -95,6 +95,18 @@ try {
       const b = f6("proba6", 4, s); ok(!/le\s+du total/.test(b.sol), "proba6 « le  du total » : " + b.sol.slice(0, 120));
       const m = f6("motifs", 3, s); ok(!/\d\. \d+\. /.test(m.sol), "motifs corrigé collé : " + m.sol);
       const t = f9("autodnb", 3, s); const mm = /(coureuse|cycliste)[^.]*?parcourt[^.]*?/.exec(t.q); if (mm) { n++; ok(t.spec.value <= (mm[1] === "coureuse" ? 16 : 30), "vitesse invraisemblable : " + t.q.slice(0, 100) + " → " + t.spec.value); } } }
+  /* 07.12 nuit (testeur lycée FR, 3e ronde, n° 2, grave) : sujet de préparation, chaque notion choisie du chapitre tirée
+     (avant : A = 5 premières, B = 4 premières, ou A seulement dans la banque riche : fref, tabvar, lnfr… jamais). 30 sujets
+     par chapitre (notions groupées par thème du catalogue), France 2nde–Tle et Suisse 11e / 1re Collège. */
+  { const keep = typeof state !== "undefined" ? state : null; let nCh = 0;
+    for (const p of [{ system: "FR", grade: 10, track: "lycee" }, { system: "FR", grade: 11, track: "lycee" }, { system: "FR", grade: 12, track: "lycee" }, { system: "FR", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "co" }, { system: "CH", grade: 12, track: "college" }]) {
+      const prof = { ...p, minutes: 5 }, by = {}; state = { profile: prof };
+      for (const c of Engine.catalog(prof)) (by[c.theme] = by[c.theme] || []).push(c.id);
+      for (const [th, ids] of Object.entries(by)) { if (ids.length < 2) continue; nCh++; const seen = new Set();
+        for (let k = 0; k < 30; k++) for (const lev of ["standard", "exigeant"]) for (const x of mockPlan(ids, lev)) seen.add(x.id);
+        const miss = ids.filter((id) => !seen.has(id));
+        ok(!miss.length, "sujet " + p.system + "-" + p.grade + " « " + th + " » (" + ids.length + " notions) : jamais tirées " + miss.join(", ")); } }
+    state = keep; ok(nCh > 15, "sujets : chapitres contrôlés " + nCh); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
   { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
       ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "\\approx 34{,}29"]];
