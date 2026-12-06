@@ -46,6 +46,8 @@ const Backup = {
       ...(s.prep && s.autotest && s.autotest.key === (s.prep.ids || []).join() ? { at: [s.autotest.avant || {}, (s.autotest.runs || []).map((x) => [x.date, x.r])] } : {}),
       ...(s.prep && s.mock && s.mock.items ? { mk: s.mock } : {}),
       ma,
+      /* 06.12 (minéraux, facultatif : les anciens codes restent lisibles) */
+      ...(typeof Mineraux !== "undefined" && Mineraux.pack(s, off) ? { mi: Mineraux.pack(s, off) } : {}),
     };
   },
   F: ["tourDone", "eloSeen", "firstDone"],
@@ -99,6 +101,7 @@ const Backup = {
     if (s.prep && Array.isArray(s.prep.ids) && Array.isArray(o.at)) s.autotest = { key: s.prep.ids.join(), rows: null, avant: o.at[0] || {}, runs: (o.at[1] || []).map(([date, r]) => ({ date, r: r || {} })) };
     if (s.prep && o.mk && Array.isArray(o.mk.items)) s.mock = o.mk;
     if (o.a) s.a11y = { fs: +o.a.fs || 1, font: o.a.font ? 1 : 0, hc: o.a.hc ? 1 : 0 }; // réglages de lecture (24.11)
+    if (o.mi && typeof Mineraux !== "undefined") Mineraux.unpack(s, o.mi, on);
     s.placed = true;
     Engine.migrate(s);
     return s;

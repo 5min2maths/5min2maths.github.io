@@ -483,13 +483,14 @@ function screenWelcome() {
    points de l'année gardés, puis positionnement. 27.11 (agent ordre) : fonction à part, aussi appelée au démarrage quand
    la page a été rechargée pour exécuter le code de la nouvelle classe (window.__reprise, chargeur de docs/index.html). */
 function setProfile(prof) {
-  const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo;
+  const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo, keepM = state && state.mineraux;
   state = Engine.newState(prof);
   if (keepY) state.yp = keepY; /* 25.11 : points de l'année archivés par ypSync (autre classe → départ Pousse, retour → points rendus) */
   ypSync(state); /* nouvel élève : départ à 0, avant les questions du positionnement */
   if (keepN) state.gradeNo = keepN;
   if (keep) state.comps = keep; /* changement de classe : les notes des compétences restent */
   if (keepA) state.a11y = keepA; /* et les réglages de lecture */
+  if (keepM) state.mineraux = keepM; /* 06.12 : un minéral trouvé ne se perd jamais, même au changement de classe */
   Engine.autoInit(state);
   save(); startPlacement();
 }
@@ -953,7 +954,7 @@ function screenHome() {
   // 22.11 : accueil à cases (maquette design/maquette_accueil.html) ; chaque case ouvre une page « ← Accueil ».
   panels.carnet = () => carnetCard(true) || `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>`;
   // 22.11 : « Ma fiche » (src/fiche.js) : une fiche par chapitre derrière Progrès. Retirée le 23.11 (branche archive/fiche) : inactif sans fiche.js.
-  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${themeMapCard()}${compsCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
+  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${themeMapCard()}${compsCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
   if (!panels[homeTab]) homeTab = "today";
   const fc = flameChip; flameChip = false; /* 28.11 (animations, n° 4) : la flamme de l'en-tête grossit une fois après la hausse du filon */
   const head = `<div class="spread home-head">${brand}<span class="row" style="gap:6px"><span class="streak-chip${fc && alive && s.count ? " flame-up" : ""}" title="${alive && s.count ? "Ton filon : jours d'affilée" : "une séance aujourd'hui et ton filon repart à 1"}${s.best > 1 ? " · record " + s.best : ""}">${alive && s.count ? '<span class="chip-fl" aria-hidden="true">🔥</span> <b>' + s.count + "</b> j" : "✏️" /* 27.11 (revue, n° 6) : série perdue : l'icône seule, plus de « 0 j » au-dessus de « Content de te revoir ! » */}</span><span class="small muted hh-cl" title="Ta classe"><span class="hh-w">Classe </span>${classTag(state.profile) /* 26.11 (revue élèves, B9 : « Classe 2e MP » et « MP 2e ») : même forme partout */}</span><button class="btn-ghost gear" id="settings" aria-label="Réglages">⚙️</button></span></div>`;
@@ -961,6 +962,7 @@ function screenHome() {
     const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon butin" }; /* 27.11 : portes d'entrée de l'app */
     h(`${head}<button type="button" class="btn-ghost back-home" id="hb">← Accueil</button><h2 class="sub-title">${T[homeTab]}</h2>
     <div class="home-panel" data-tab="${homeTab}">${panels[homeTab]()}</div>`);
+    if (homeTab === "prog") minBind();
     document.getElementById("hb").onclick = () => { homeTab = "today"; screenHome(); };
   } else {
     const mode = state.homeMode === "libre" ? "libre" : "classe", nC = (state.carnet || []).length;
@@ -1401,6 +1403,31 @@ function screenCompsRef() {
     nextQuestion();
   }));
   document.getElementById("back").onclick = screenHome; document.getElementById("backtop").onclick = screenHome;
+}
+
+// ---------------- Minéraux (06.12, src/mineraux.js) ----------------
+/* Vitrine dans Mon butin : le dessin est dans le paquet « x » (chargé après le premier écran) ; s'il n'est pas encore là,
+   une place réservée, remplie à son arrivée. Sans src/mineraux.js (pages de test partielles) : rien. */
+function minCard() {
+  if (typeof Mineraux === "undefined") return "";
+  return typeof MinVue !== "undefined" ? MinVue.section(state) : '<div id="minslot"></div>';
+}
+function minBind() {
+  if (typeof Mineraux === "undefined") return;
+  if (typeof MinVue !== "undefined") { const r = document.querySelector(".min-sec"); if (r) MinVue.bind(r); return; }
+  if (typeof window.loadPack === "function") window.loadPack("x").then(() => { const sl = document.getElementById("minslot"); if (sl && typeof MinVue !== "undefined") { sl.outerHTML = MinVue.section(state); MinVue.bind(document.querySelector(".min-sec")); } }, () => {});
+}
+/* Fin de séance : compteurs (pépites polies, problème de la semaine), minéraux gagnés, un seul message bref par séance
+   (jamais une fenêtre qui bloque). Le message attend le paquet « x » s'il n'est pas encore chargé. */
+function minAward() {
+  if (typeof Mineraux === "undefined" || !state || !session || session.minDone) return;
+  session.minDone = true;
+  if (session.fixedN) Mineraux.onPolish(state, session.fixedN);
+  if (session.weekly) Mineraux.onWeekly(state, weekKey());
+  const fresh = Mineraux.check(state); save();
+  if (!fresh.length) return;
+  const go = () => setTimeout(() => MinVue.toast(fresh), 900);
+  if (typeof MinVue !== "undefined") go(); else if (typeof window.loadPack === "function") window.loadPack("x").then(go, () => {});
 }
 
 // ---------------- Badges ----------------
@@ -3462,6 +3489,7 @@ function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suiv
     return { status: "wrong" };
   };
   const finish = (calcOk, idk) => {
+    if (calcOk && state && typeof Mineraux !== "undefined") { Mineraux.onCur(state); save(); } /* 06.12 : minéraux (trésors trouvés) */
     if (S) { S.issue = calcOk ? (tries === 0 ? "ok1" : "ok2") : idk && tries === 0 ? "idk" : "faux"; S.essais = tries + (calcOk ? 1 : 0); S.sec = sigSec(S); if (idk) sigAide(S, "s"); }
     inp.disabled = true; ["kp", "cok", "cidk"].forEach((x) => $(x) && $(x).remove()); prev.remove();
     app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });
@@ -3671,6 +3699,7 @@ function screenSummary() {
   if (state && session && session.answered && !session.prep && !session.weekly && !session.carnet) { state.fmtDone = day(); save(); }
   ping("session", { ...sessionInfo(), n: session.answered, score: session.score, min: Math.max(1, Math.round((Date.now() - session.start) / 6e4)) });
   Badges.check(state); save();
+  minAward(); /* 06.12 : minéraux (un message bref par séance au plus) */
   const nb = newBadgesCard();
   const n = session.answered, sc = session.score, d = state.elo.r - session.elo0;
   /* 25.11 : grade de l'année. Séance finie (3 questions au moins, sauf problème de la semaine) : +10, deux fois par jour au plus. */

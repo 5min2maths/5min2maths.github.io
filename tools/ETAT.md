@@ -7,6 +7,17 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+## /app 06.12 après-midi — collection de minéraux rares, partie 1 du plan « côté fun » (branche agent/app, À VALIDER puis FUSIONNER ; PAS de publication avant le gel du 20.12 sans accord ; rapport `archive/app_mineraux_06-12.md`)
+- 19 minéraux réels (★ à ★★★★★), chacun gagné par un vrai accomplissement calculé sur l'état existant (filon record, jours
+  d'entraînement, pépites polies, trésors cachés, problèmes de la semaine, histoires, Jour J, compétence remontée, notions
+  maîtrisées). **Règles à valider par l'enseignant** : tools/mineraux.md. Planche : `5min2maths-presentation/controle/mineraux_06-12/index.html`.
+- Vitrine repliée dans Mon butin (sous « Mon niveau ») : silhouettes grises avec la règle en clair, pierres trouvées en couleur
+  avec leur date ; un seul message bref par séance à la fin (role=status, 4 s). Rien ne se perd (records, changement de
+  classe, sauvegarde par code : champ `mi` facultatif). Données : `state.mineraux` (facultatif, aucune clé m2m-* touchée).
+- Code : src/mineraux.js (dessin et vitrine : paquet « x » ; règles et compteurs : commun). Test permanent tests/mineraux.html.
+- **Poids** : premier écran +5 Ko brut, +1 à 2 Ko gzip par classe (même nombre de segments) ; paquet x +13 Ko brut / 5 Ko gzip.
+  Plafonds NON relevés (à régler à la fusion).
+
 ## /app 06.12 soir — visualisations, lot 6 (branche agent/app, À FUSIONNER le 07.12 ; rapport `archive/app_visu_06-12_lot6.md`)
 - Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-lagrange (derivth 3e Collège), #v-pythcercle (cercle,
   cart : 2e Collège, 2nde et 1re FR), #v-champ (eqdiff : 4e Collège, Tle FR), #v-pizza (polyreg 10e), #v-deroule (airelat 10e),
