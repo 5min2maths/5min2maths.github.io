@@ -1662,7 +1662,7 @@ function screenStats(back) {
   h(`${brand}<div class="eyebrow">Appareil de l'auteur</div><h2>Statistiques d'usage</h2>
   <div class="card flat stack" id="st0">${appareilStock()}</div>
   <div class="card stack" id="st1"><p class="small muted">Chargement…</p></div>
-  <div class="card stack" id="st2" ${cle ? "" : "hidden"}></div><div class="card stack" id="st4" ${cle ? "" : "hidden"}></div>
+  <div class="card stack" id="st2" ${cle ? "" : 'style="display:none"'}></div><div class="card stack" id="st4" ${cle ? "" : 'style="display:none"'}></div>
   ${cle ? "" : '<div class="card flat"><p class="small">Pour voir l\'activité par jour, ouvre une fois le lien <code>…/#auteur-cle=CLÉ</code> sur cet appareil (clé de lecture de l\'Apps Script).</p></div>'}
   <button class="btn-sec" id="streload">Actualiser</button><button class="btn-primary btn-big" id="stback">Retour</button>`);
   const $ = (x) => document.getElementById(x);
