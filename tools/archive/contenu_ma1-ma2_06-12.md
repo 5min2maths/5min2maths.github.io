@@ -53,3 +53,9 @@ question, réponse attendue acceptée, aucun piège juste ; en 3e–4e, notions 
 - Valeur de MA2_ELO (65) : prudente ; à relever si les élèves MA2 trouvent le niveau trop bas.
 - 3e–4e : formes MA2 propres aux chapitres communs (au-delà des obliques) : non faites ; la différence y passe par le niveau
   tiré et le Jour J. À faire avec les épreuves 3MA2 / 4MA2 si l'enseignant le souhaite.
+
+## 6. Tests et poids
+
+- --rapide (47 pages) : seul poids en échec avant relèvement ; ref_matu, niveau34 verts.
+- Poids (signalé, plafonds relevés avec commentaire) : nouvel élève 718 → 719 (engine.js), 1re 1537 → 1539 (formes MA2, 12o),
+  2e 1606 → 1608 (13o), 4e FR 1707 → 1708 (engine.js, qcm.js).
