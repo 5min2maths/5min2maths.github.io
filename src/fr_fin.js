@@ -913,7 +913,13 @@
         "Le devoir compte comme deux notes : " + M("\\frac{" + sum(xs) + " + 2x}{" + (n + 2) + "} = " + t) + ", donc " + M(sum(xs) + " + 2x = " + t * (n + 2)) + " et " + M("x = " + v) + ".",
         { ctx: "coefficient-20", guide: [GR("Somme visée (" + (n + 2) + " notes) ?", t * (n + 2), M(t * (n + 2)) + "."), GR(M("2x") + " ?", x, M(x) + "."), GR(M("x") + " ?", v, M(v) + ".")], traps: [TR(x, "C'est 2x : divise par 2."), TR(t * (n + 1) - sum(xs), "Le devoir compte double : " + (n + 2) + " notes en tout.")] }); },
   };
-  const NDEF = () => P("Les notes de Yanis (sur 20) : 11 ; 14 ; 9 ; 15 ; 12. Le prochain devoir compte double.", [["a) Moyenne actuelle", 12.2], ["b) Médiane actuelle", 12], ["c) Note à obtenir au devoir double pour finir avec 13 de moyenne", 15]], ["Un devoir qui compte double compte comme deux notes : 7 notes en tout.", "Somme visée : 7 × 13 = 91 ; 61 + 2x = 91."], "a) " + M("\\frac{61}{5} = 12{,}2") + " ; b) série triée 9, 11, 12, 14, 15 : médiane " + M("12") + " ; c) " + M("61 + 2x = 91") + ", " + M("x = 15") + ".");
+  /* 07.12 (testeur lycée FR, 3e ronde, n° 8 : le même problème de Yanis 15 fois sur 21) : notes, prénom et moyenne visée tirés */
+  const NDEF = () => { let xs, S, t, x;
+    for (let k = 0; k < 300; k++) { xs = [0, 0, 0, 0, 0].map(() => R.int(7, 17)); S = sum(xs); t = R.int(11, 15); x = (7 * t - S) / 2; if (Number.isInteger(x) && x >= 10 && x <= 19 && t * 5 > S && new Set(xs).size >= 4) break; }
+    const who = pk(["Yanis", "Léa", "Inès", "Tom", "Mia", "Noé"]), so = xs.slice().sort((a, b) => a - b), mo = S / 5;
+    return P("Les notes " + (/^[AEIOUÉÈ]/.test(who) ? "d'" : "de ") + who + " (sur 20) : " + xs.join(" ; ") + ". Le prochain devoir compte double.", [["a) Moyenne actuelle", mo], ["b) Médiane actuelle", so[2]], ["c) Note à obtenir au devoir double pour finir avec " + t + " de moyenne", x]],
+      ["Un devoir qui compte double compte comme deux notes : 7 notes en tout.", "Somme visée : 7 × " + t + " = " + 7 * t + " ; " + S + " + 2x = " + 7 * t + "."],
+      "a) " + M("\\frac{" + S + "}{5} = " + N(mo)) + " ; b) série triée " + so.join(", ") + " : médiane " + M(so[2]) + " ; c) " + M(S + " + 2x = " + 7 * t) + ", " + M("x = " + x) + "."); };
   const NMAP = { statfreq: ["mode", "cumul"], stats: ["pond", "manque", "mode"], diagr: ["pond", "pond"], probeq: ["manque", "equation"], eq1: ["manque"], ineq: ["manque"] };
   window.FR_NOTES = function (id, q) {
     if (!q || !NMAP[id]) return null;
