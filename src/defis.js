@@ -1753,7 +1753,7 @@ const DEFIS = (() => {
           "a) " + M(CHF(tx) + " \\cdot " + D(h) + " = " + CHF(u)) + " CHF. b) " + M(CHF(u) + " \\cdot " + n + " = " + CHF(t)) + " CHF. c) " + M(B + " - " + CHF(t) + " = " + CHF(r)) + " CHF."), { ctx: "location" });
       },
       () => { /* job d'été : salaire horaire · heures */
-        const sh = pk([13.5, 14.5, 15.5, 16.5, 17.5]), hj = pk([3.5, 4.5, 5.5]), nj = ri(3, 5), hs = pk([1.5, 2.5]), w = pk([["Lina", "elle"], ["Noé", "il"], ["Inès", "elle"], ["Yanis", "il"], ["Mia", "elle"], ["Tom", "il"]]);
+        const frP = typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR" /* 07.12 (testeur collège FR, 3e ronde, n° 13) : salaire français vraisemblable (SMIC ≈ 12 €) */, sh = frP ? pk([10.5, 11, 11.5, 12]) : pk([13.5, 14.5, 15.5, 16.5, 17.5]), hj = pk([3.5, 4.5, 5.5]), nj = ri(3, 5), hs = pk([1.5, 2.5]), w = pk([["Lina", "elle"], ["Noé", "il"], ["Inès", "elle"], ["Yanis", "il"], ["Mia", "elle"], ["Tom", "il"]]);
         const g = r2c(sh * hj), gs = r2c(g * nj), gt = r2c(gs + sh * hs);
         return Object.assign(P(w[0] + " a un job d'été payé " + M(CHF(sh)) + " CHF de l'heure. Pendant " + nj + " jours, " + w[1] + " travaille " + M(D(hj) + " \\text{ h}") + " par jour, puis encore " + M(D(hs) + " \\text{ h}") + " le samedi.",
           [["a) Salaire d'une journée (CHF, au centime)", g, 0.01], ["b) Salaire des " + nj + " journées (CHF, au centime)", gs, 0.01], ["c) Salaire total avec le samedi (CHF, au centime)", gt, 0.01]],

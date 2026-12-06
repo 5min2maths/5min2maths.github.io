@@ -66,10 +66,10 @@ function mockPlan(ids, level = "standard") {
   if (ch) return richPlan(ch, ids, level);
   const L = MOCK_LV[level] || MOCK_LV.standard, items = [], n = ids.length;
   /* 07.12 (testeur lycée FR, 3e ronde, n° 2, grave) : avant, A = les 5 premières notions et B = les 4 premières, toujours :
-     au-delà de la 5e, une notion n'était jamais tirée. Maintenant B = 4 notions au hasard, A = les autres d'abord (5 à 8
-     questions) : jusqu'à 12 notions, chacune apparaît dans chaque sujet ; au-delà, elles tournent d'un sujet à l'autre. */
+     au-delà de la 5e, une notion n'était jamais tirée. Maintenant B = 4 notions au hasard, A = les autres d'abord (5 à 6
+     questions) : jusqu'à 10 notions, chacune apparaît dans chaque sujet ; au-delà, elles tournent d'un sujet à l'autre. */
   R.seed(mockSeed()); const S = shuffle(ids.slice()), Bids = S.slice(0, 4).sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), restA = S.slice(4);
-  const Aids = restA.concat(Bids).slice(0, Math.max(5, Math.min(restA.length, 8))).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+  const Aids = restA.concat(Bids).slice(0, Math.max(5, Math.min(restA.length, 6))) /* 07.12 (testeur Suisse, n° 5 : jusqu'à « environ 80 min ») : 6 au plus */.sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
   // A. Automatismes : une question courte par notion.
   Aids.forEach((id) => items.push({ part: "A", id, d: L.A, seed: mockSeed() }));
   // B. Exercices : un par notion (4 au plus), sous-questions de difficulté croissante (4 = défi).
@@ -107,11 +107,21 @@ function mockVF(it, q) {
 }
 /* 26.11 (revue élèves, A9 : « Vrai ou faux ? » sur un « Trouve l'erreur ») : titre selon la question réelle. */
 const mockTitle = (x) => (x.q.parts ? "Problème" : x.vf ? "Vrai ou faux ?" : /Trouve l.erreur/.test(x.q.q || "") ? "Trouve l'erreur" : "Question");
+/* 07.12 (testeur France « Je prépare », 4e ronde, n° 8 : « Tape le numéro… », « (tape la fraction) », « touche √ » sur papier) :
+   consignes de saisie au clavier retirées ou réécrites pour le sujet sur feuille. */
+const paperTxt = (t) => typeof t !== "string" ? t : t
+  .replace(/Tape le numéro de la bonne (?:proposition|réponse)\.?/g, "Entoure la bonne réponse.")
+  .replace(/\s*\((?:tape|touche)[^()]*\)/gi, "")
+  .replace(/\s*Tape «[^»]*»(?:\s*ou\s*«[^»]*»)*(?:\s*et\s*«[^»]*»)*\s*\.?/g, "")
+  .replace(/[,;]?\s*touche [^\s.;,)]+ pour [^.;)]*/g, "")
+  .replace(/(?<![\wÀ-ÿ])Tape(?![\wÀ-ÿ])/g, "Écris").replace(/(?<![\wÀ-ÿ])tape(?![\wÀ-ÿ])/g, "écris");
+const paperQ = (q) => (q && typeof q === "object" ? { ...q, q: paperTxt(q.q), parts: Array.isArray(q.parts) ? q.parts.map((x) => ({ ...x, label: paperTxt(x.label) })) : q.parts } : q);
 function mockQuestions() {
   return state.mock.items.map((it) => {
-    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]()); return { ...it, id: q.id, q, pts: q.pts }; }
+    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = paperQ(moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]())); return { ...it, id: q.id, q, pts: q.pts }; }
     let q = Engine.make(state, it.id, it.d, it.seed);
     if (it.vf) { const f = mockVF(it, q); if (f) q = f; else it = { ...it, vf: false }; }
+    q = paperQ(q);
     return { ...it, q, pts: q.parts ? 2 * q.parts.length : it.vf ? 2 : it.part === "A" ? it.d : Math.min(it.d, 4) };
   });
 }
@@ -170,12 +180,23 @@ function screenMock() {
   document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
 }
 
+/* 07.12 (testeur France « Je prépare », 4e ronde, n° 7 : corrigé sans numéros alors que le sujet est numéroté) : mêmes
+   repères que le sujet (Question n en A, Exercice k a), b)… en B ; num compte un exercice comme le sujet). */
+function mockLabels(qs) {
+  let num = 0; const exs = [], sub = {};
+  return qs.map((x) => {
+    if (x.part === "A") return "Question " + ++num;
+    if (x.part === "B") { if (!exs.includes(x.ex)) { exs.push(x.ex); num++; } const k = exs.indexOf(x.ex) + 1, j = (sub[x.ex] = (sub[x.ex] || 0) + 1) - 1;
+      return "Exercice " + k + (x.q.titre ? " · " + x.q.titre : " " + String.fromCharCode(97 + j) + ") · " + nLabel(x.id)); }
+    return x.q.titre || (x.vf || x.part === "C" ? mockTitle(x) : x.q.parts ? "Problème" : "Question");
+  });
+}
 function screenMockCorr() {
-  const qs = mockQuestions(), marks = qs.map(() => null);
+  const qs = mockQuestions(), marks = qs.map(() => null), LB = mockLabels(qs);
   const partName = { A: "A. Automatismes", B: "B. Exercices", C: "C. Raisonnement" };
   h(`${brand}<div class="eyebrow">Sujet de préparation · corrigé</div><h2>Corrige-toi</h2>
   <p class="small muted">Compare avec ta feuille et coche honnêtement, question par question. Pour « Vrai ou faux », la justification compte : sans justification juste, coche « en partie ».</p>
-  <div class="mock-list">${qs.map((x, i) => `${i === 0 || qs[i - 1].part !== x.part ? `<h3>${partName[x.part]}</h3>` : ""}<div class="mock-q card flat"><div class="spread"><b>${x.q.titre ? x.q.titre : x.part === "B" ? "Exercice · " + nLabel(x.id) : x.vf || x.part === "C" ? mockTitle(x) : x.q.parts ? "Problème" : "Question"}</b></div>
+  <div class="mock-list">${qs.map((x, i) => `${i === 0 || qs[i - 1].part !== x.part ? `<h3>${partName[x.part]}</h3>` : ""}<div class="mock-q card flat"><div class="spread"><b>${LB[i]}</b></div>
     <div class="small">${x.q.q}</div>
     <div class="rule"><b>Corrigé</b> · ${x.q.sol || ""}</div>
     <div class="seg mock-mark" data-i="${i}"><button type="button" data-v="1">✓ Juste</button><button type="button" data-v="0.5">½ En partie</button><button type="button" data-v="0">✗ Faux</button></div></div>`).join("")}</div>

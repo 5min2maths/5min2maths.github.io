@@ -76,7 +76,7 @@ function frDomain(id) {
    vue dans les 2 dernières questions (toutes notions confondues, state.recentCalc) est évitée quand c'est possible. */
 const CALC_FAM = { "arith-geo": "ag", "suite-auxiliaire": "ag", "borne-majorant": "ag", "borne-minorant": "ag", "majorant-affine": "ag", "conjecture-arithmetico": "ag",
   "heredite-geometrique": "ag", doses: "sg", balle: "sg", "point-fixe": "pfr" };
-const calcFam = (q) => (q && q.ctx ? CALC_FAM[q.ctx] || (/^majorant-racine/.test(q.ctx) ? "pfr" : null) : null);
+const calcFam = (q) => (q && q.ctx && /^(suitelim|recurrence|suitedef|suitegeo|suitearith|suiteslim|limsuite)/.test(String(q.code || q.id || "")) ? CALC_FAM[q.ctx] || (/^majorant-racine/.test(q.ctx) ? "pfr" : null) : null); /* 07.12 (testeur Suisse, n° 6) : contexte « balle » des projectiles (ineq2, f2trois) hors des suites */
 const TARGET = { drill: -300, app: -100, defi: 80, defi4: 80, rev: -150 }; // écart visé au Mathélo (≈ 85 %, 65 %, 40 % de réussite)
 /* 06.12 (décision de l'enseignant) : option « Plus de défi » des Réglages, pour tous les profils (state.profile.plusDefi).
    La cible de niveau monte d'un cran (+130 Mathélo = un niveau d'item), en plus du MA2 s'il y a lieu. Seulement la cible :
@@ -852,16 +852,22 @@ function masteryProof(att) {
 }
 
 /* 07.12 nuit : décimaux de calculatrice des corrigés (« = 58,3333333333 » → « ≈ 58,33 »), voir finalize */
-const APPROX_SKIP = new Set(["q", "spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value", "choices", "fig", "svg"]);
-const longPeriodic = (f) => { const g = f.slice(0, -1); return /(\d)\1\1$/.test(g) || /(\d\d)\1$/.test(g) || /(\d\d\d)\1$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
+/* 07.12 (testeur Suisse, non-régression, n° 2 : « 10^{-6} ≈ 0,000001 ») : une suite de zéros n'est pas une période */
+const longPeriodic = (f) => { const g = f.slice(0, -1); return /([1-9])\1\1$/.test(g) || /(\d\d)\1$/.test(g) && !/00$/.test(g) || /(\d\d\d)\1$/.test(f) && !/000$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
 const approxNum = (neg, i, f, sep) => { const x = +(i + "." + f), lz = (f.match(/^0*/) || [""])[0].length, k = x >= 10 ? 2 : x >= 1 ? 3 : Math.max(4, lz + 3), r = String(+x.toFixed(k)).split("."); return neg + r[0] + (r[1] ? sep + r[1] : ""); };
 const longOk = (i, f) => longPeriodic(f) || f.replace(/^0+/, "").length >= 8;
-const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d)/g, (all, op, sp, neg, i, f) => (longOk(i, f) ? "≈" + (sp || " ") + approxNum(neg, i, f, ",") : all)) : s)
-  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => (longOk(i, f) ? "\\(\\approx " + approxNum(neg, i, f, "{,}") + "\\)" : all)).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{])/g, (all, op, sp, neg, i, f) => {
+const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d|\s*(?:…|\.\.\.))/g, (all, op, sp, neg, i, f) => (longOk(i, f) ? "≈" + (sp || " ") + approxNum(neg, i, f, ",") : all)) : s)
+  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => (longOk(i, f) ? "\\(\\approx " + approxNum(neg, i, f, "{,}") + "\\)" : all)).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{]|\s*(?:\\[lc]?dots|…|\.\.\.))/g, (all, op, sp, neg, i, f) => {
   return longOk(i, f) ? "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}") : all;
 }));
-const approxLong = (v, d = 0) => typeof v === "string" ? approxStr(v) : d > 6 || !v || typeof v !== "object" ? v : Array.isArray(v) ? v.map((x) => approxLong(x, d + 1))
-  : Object.getPrototypeOf(v) !== Object.prototype ? v : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, APPROX_SKIP.has(k) ? x : approxLong(x, d + 1)]));
+/* 07.12 (testeur Suisse, non-régression, n° 1 : énoncé et consigne d'étape de fracper touchés) : seulement les textes de corrigé —
+   sol, hint, hints, messages des pièges, sol des étapes et des parties. Jamais l'énoncé, les consignes ni les réponses. */
+const approxLong = (q) => { if (!q || typeof q !== "object") return q; const A = (t) => (typeof t === "string" ? approxStr(t) : t), r = { ...q };
+  if ("sol" in q) r.sol = A(q.sol); if ("hint" in q) r.hint = A(q.hint); if (Array.isArray(q.hints)) r.hints = q.hints.map(A);
+  if (Array.isArray(q.traps)) r.traps = q.traps.map((t) => (t && typeof t === "object" ? { ...t, m: A(t.m) } : t));
+  if (Array.isArray(q.guide)) r.guide = q.guide.map((g) => (g && typeof g === "object" ? { ...g, sol: A(g.sol) } : g));
+  if (Array.isArray(q.parts)) r.parts = q.parts.map((x) => (x && typeof x === "object" && "sol" in x ? { ...x, sol: A(x.sol) } : x));
+  return r; };
 const Engine = {
   newState(profile) {
     const h = harmos(profile.system, profile.grade);

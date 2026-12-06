@@ -378,8 +378,11 @@ function frDefis(G) {
     return V("Combien de millions y a-t-il en tout dans " + g + " milliards " + m + " millions ?", g * 1000 + m, M(g) + " milliards = " + M(N(g * 1000)) + " millions ; " + M(N(g * 1000) + " + " + m + " = " + N(g * 1000 + m)) + " millions (" + M(N(v)) + ").", "milliards", [GR("Combien de millions dans un milliard ?", 1000, M("1\\,000") + ".")], [TR(g * 100 + m, "Un milliard = 1 000 millions."), TR(g + m, "Il faut convertir les milliards en millions.")]); };
   const grandsChiffre = () => { const v = ri(1, 9) * 1e9 + ri(0, 999) * 1e6 + ri(100, 999) * 1e3 + ri(0, 999), r = pk([["millions", 1e6], ["centaines de millions", 1e8], ["dizaines de milliers", 1e4], ["milliards", 1e9]]);
     return V("Dans le nombre " + M(N(v)) + ", quel est le chiffre des " + r[0] + " ?", Math.floor(v / r[1]) % 10, "Le chiffre des " + r[0] + " est " + M(Math.floor(v / r[1]) % 10) + ".", "grands", [], [TR(Math.floor(v / r[1]), "On demande un CHIFFRE, pas le nombre de " + r[0] + ".")]); };
-  const milliardsConv = () => { const x = ri(11, 99) / 10, v = Math.round(x * 1000);
-    return V("Un pays compte " + M(N(x)) + " milliards d'habitants (en estimation). Combien de millions d'habitants cela fait-il ?", v, M(N(x) + " \\times 1\\,000 = " + N(v)) + " millions.", "milliards-conv", [], [TR(x * 100, "1 milliard = 1 000 millions."), TR(x * 1e6, "On demande le nombre de MILLIONS.")]); };
+  /* 07.12 (testeur collège FR, 3e ronde, n° 10 : « Un pays compte 9,8 milliards d'habitants ») : contextes vraisemblables */
+  const milliardsConv = () => { const [a, b, deb, un] = pk([[94, 99, "La Terre pourrait compter environ ", " milliards d'habitants en 2050 (estimation). Combien de millions d'habitants cela fait-il ?"],
+      [25, 35, "Un cœur humain bat environ ", " milliards de fois au cours d'une vie. Combien de millions de battements cela fait-il ?"], [11, 30, "Un réseau social annonce ", " milliards d'utilisateurs. Combien de millions d'utilisateurs cela fait-il ?"],
+      [12, 16, "Environ ", " milliards de téléphones portables sont vendus chaque année dans le monde. Combien de millions cela fait-il ?"]]), x = ri(a, b) / 10, v = Math.round(x * 1000);
+    return V(deb + M(N(x)) + un, v, M(N(x) + " \\times 1\\,000 = " + N(v)) + " millions.", "milliards-conv", [], [TR(x * 100, "1 milliard = 1 000 millions."), TR(x * 1e6, "On demande le nombre de MILLIONS.")]); };
   add("decread", 1, [gen("decread", 1, "rang-chiffre"), nbCentiemes, fracDec, grandsChiffre]);
   add("decread", 2, [gen("decread", 2, "decompo"), nbDizaines, sommeFrac, grands]);
   add("decread", 3, [unitesMel, nbMilliemes, milliardsConv, gen("decread", 3, "frac-dec3")]);
