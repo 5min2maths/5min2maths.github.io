@@ -705,7 +705,7 @@ function itemRating(profile, id, d) {
 // Échelle de référence (sans données partagées) : Mathélo typique en fin d'année par niveau HarmoS.
 const ELO_REF = [[8, 850], [9, 1000], [10, 1150], [11, 1300], [12, 1450], [13, 1600], [14, 1750], [15, 1900]]; // 22.11 : 3e et 4e du Collège
 function eloLabel(profile, r) {
-  const sys = SYSTEMS[profile.system] || (typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[profile.system]) || { grades: [] }; // 22.11 : France masquée dans l'interface
+  const sys = (typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[profile.system]) || SYSTEMS[profile.system] || { grades: [] }; // 22.11 : France masquée ; 06.12 : liste complète d'abord (SYSTEMS.FR = classes prêtes seulement)
   const name = (h) => { const g = sys.grades.find(([gg]) => harmos(profile.system, gg) === h); return g ? g[1] : h === 12 ? (profile.system === "FR" ? "2nde" : "1re du Collège") : h === 13 ? (profile.system === "FR" ? "1re" : "2e du Collège") : h === 14 || h === 15 ? (h - 11) + "e du Collège" : h + "e"; };
   let lvl = ELO_REF[0];
   for (const ref of ELO_REF) if (r >= ref[1] - 75) lvl = ref;

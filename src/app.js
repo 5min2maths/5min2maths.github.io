@@ -253,7 +253,7 @@ const escT = (s) => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, "<$1$2>");
 /* 24.11 (audit ergonomie) : écrans longs (grades, réglages, compétences, curieux, histoire) : leur « Retour » n'était
    qu'en bas, après tout le défilement ; même bouton en haut, comme le « ← Accueil » des pages de l'accueil. */
 const backTop = (id = "backtop") => `<button type="button" class="btn-ghost back-home" id="${id}">← Retour</button>`;
-const gradeName = (p) => ((SYSTEMS[p.system] || SYSTEMS_HIDDEN[p.system] || { grades: [] }).grades.find(([g]) => g === p.grade) || [0, ""])[1]; /* 25.11 : profil d'un système masqué (France) */
+const gradeName = (p) => ((SYSTEMS_HIDDEN[p.system] || SYSTEMS[p.system] || { grades: [] }).grades.find(([g]) => g === p.grade) || [0, ""])[1]; /* 25.11 : profil d'un système masqué (France) ; 06.12 : liste COMPLÈTE d'abord (SYSTEMS.FR n'a que les classes prêtes, la Tle de l'aperçu n'avait plus de nom) */
 /* 26.11 : nom centralisé (src/curriculum.js). 27.11 : logo (pépite) devant le nom ; variante C du logo (tools/logo/) : la
    pépite tient lieu de ² (le ² reste lu par les lecteurs d'écran). */
 /* 27.11 (décision de l'enseignant) : nom accessible APP_SPOKEN (nom dit) ; nom affiché + logo lus comme une image nommée (role img, pas d'élément sr-only : les tests de débordement le signaleraient). */
