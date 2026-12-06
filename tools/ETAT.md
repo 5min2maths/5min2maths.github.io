@@ -54,6 +54,13 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 soir — 34 Trésors cachés, lot 2 (branche agent/contenu ; rapport `archive/contenu_tresors2_06-12.md`)
+- src/curieux.js seulement : 148 → 182 trésors. Arnaque +9 (17 → 26), paradoxe +9 (27 → 36), Estime +5, Tous les jours +7, Énigme +4.
+- uses variés : pct, proba, simil, diagr, prop, disque, pyth, puiss, vitesse, trigo, sci, vol, decmul, affine, sys2, thales, eq1.
+  Accessibles dès la 9e : mots, clignements, ongles, chemins, diagonales ; tous neutres (pas de sys), montants en CHF via chf().
+- Tests : explo, hc_contenu, enonces ; tools/test_nom.py ok. Captures 360 px (10) : 5min2maths-presentation/controle/tresors_06-12_lot2/.
+- Poids : curieux.js 54,6 → 67,3 Ko gzip (+12,6), paquet « x » (à la demande).
+
 ## /contenu 06.12 fin d'après-midi — 60 histoires nouvelles (branche agent/contenu ; rapport `archive/contenu_histoires_06-12.md`)
 - src/histoire.js seulement : 115 → 175 récits (22 portraits, 17 événements, 21 anecdotes), 5 groupes sourcés (9e à 13e séries).
   Aucune personne ni aucun événement déjà racontés. 12 femmes, 14 récits hors d'Europe, 12 suisses ou en Suisse, 17 du XXIe siècle.
