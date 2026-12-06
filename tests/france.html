@@ -86,7 +86,7 @@ try {
   ok(horsCO(stF, "prop", { q: "Au taux 1 EUR = 0,95 CHF, combien ?" }), "horsCO : change non écarté en FR");
   ok(!horsCO({ profile: { system: "CH", grade: 9, track: "college" } }, "prop", { q: "1 EUR = 0,95 CHF" }), "horsCO : profil CH touché");
   /* 07.12 nuit (testeur collège FR : « Tu marches de Lyon à Nyon », « En Suisse, l'eau du robinet… ») : trésors cachés servis en France */
-  { const SW = /Suisse|suisse|Genève|Nyon|Lausanne|Montreux|Léman|Vaud|Valais|Cervin|canton|CFF|\bCHF\b|\bSIA\b/; let nT = 0;
+  { const SW = /Suisse|suisse|Swiss|Genève|Nyon|Lausanne|Montreux|Léman|Vaud|Valais|Cervin|canton|CFF|\bCHF\b|\bSIA\b/; let nT = 0;
     for (const c of CURIEUX.filter((c) => !c.sys || c.sys === "FR")) for (const sd of [1, 2, 3]) { const b = Curieux.build(c.key, sd); if (!b) continue; nT++;
       const t = frLocal([b.titre, b.q, b.reveal, b.bet.q, ...b.bet.choices, b.calc.label, c.outil].join(" ")); const m = SW.exec(t);
       ok(!m, "trésor suisse en France : cur-" + c.key + " « " + (m ? t.slice(Math.max(0, m.index - 40), m.index + 40) : "") + " »"); if (m) break; }

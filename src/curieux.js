@@ -396,7 +396,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "petits", fam: "arnaque", uses: ["pct"], outil: "les pourcentages sur de petits nombres : +100 % peut ne représenter que quelques cas.",
     make() {
       const [a, b] = pk([[2, 3], [2, 4], [3, 4], [3, 6], [4, 5], [4, 6]]), rel = ((b - a) / a) * 100, n = pk([450, 600, 800]);
-      const what = pk(["élèves se sont cassé le bras en gym", "vélos ont été volés devant l'école", "élèves se sont perdus en course d'école"]);
+      const what = pk(["élèves se sont cassé le bras en gym", "vélos ont été volés devant l'école", "élèves se sont tordu la cheville à la récréation"]);
       return { titre: "Le titre qui fait peur", q: "Dans un établissement de " + M(N(n)) + " élèves, " + M(a) + " " + what + " l'an dernier, " + M(b) + " cette année. Le journal local titre : « Hausse de " + dc(rel) + " % ! »",
         bet: { q: "Faut-il s'inquiéter ?", choices: ["Oui : c'est une hausse énorme", "Pas forcément : sur de si petits nombres, le % exagère", "Non : c'est en fait une baisse"], good: 1 },
         calc: { label: "Vérifie : de combien de % le nombre a-t-il augmenté ? (au dixième)", value: Math.round(rel * 10) / 10, round: 0.1 },
@@ -1548,7 +1548,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "À quel niveau faudrait-il plus de nouveaux membres qu'il n'y a d'humains sur Terre (8,1 milliards) ?", value: n },
         reveal: "Le niveau " + M("n") + " compte " + M(k + "^n") + " nouveaux membres. " + M(k + "^{" + (n - 1) + "} \\approx " + N(+(k ** (n - 1) / 1e9).toFixed(1)) + "\\ \\text{milliards}") + ", mais " + M(k + "^{" + n + "} \\approx " + N(+(k ** n / 1e9).toFixed(1)) + "\\ \\text{milliards}") + " : au niveau " + n + ", il faudrait plus que l'humanité entière. Bien avant, plus personne ne peut être recruté, et les derniers entrés (la grande majorité) perdent leur argent. C'est pour cela que ces systèmes « pyramidaux » sont interdits en Suisse." };
     } });
-  add({ key: "lotto", fam: "arnaque", uses: ["proba", "sci"], outil: "les probabilités : une chance sur 31'474'716, même jouée chaque semaine, reste minuscule.",
+  add({ key: "lotto", fam: "arnaque", sys: "CH", uses: ["proba", "sci"], outil: "les probabilités : une chance sur 31'474'716, même jouée chaque semaine, reste minuscule.",
     make() {
       const t = pk([1, 2, 4, 10]), v = Math.round(31474716 / (104 * t) / 1000) * 1000;
       return { titre: "Le système pour gagner au loto", q: "Au Swiss Loto, on coche 6 numéros sur 42 et un numéro chance sur 6. Le gros lot : une chance sur " + M("31\\text{'}474\\text{'}716") + " par grille. Un site vend une « méthode » : jouer " + (t === 1 ? "une grille" : t + " grilles") + " à chaque tirage, sans jamais abandonner. Il y a deux tirages par semaine (mercredi et samedi), donc 104 par an.",
@@ -1640,7 +1640,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     make() {
       const L = pk([55, 60, 65, 70]), v = Math.round((L * 10 * 3474) / 384400 * 10) / 10;
       return { titre: "Cacher la pleine lune", q: "La Lune a un diamètre de " + M("3\\text{'}474\\ \\text{km}") + " et se trouve à environ " + M("384\\text{'}400\\ \\text{km}") + ". Tu tends le bras : un objet tenu à " + M(L + "\\ \\text{cm}") + " de ton œil peut la cacher exactement.",
-        bet: { q: "Que faut-il tenir au bout de ton bras pour cacher la pleine lune ?", choices: ["Une assiette", "Une pièce de 5 CHF", "Un petit pois"], good: 2 },
+        bet: { q: "Que faut-il tenir au bout de ton bras pour cacher la pleine lune ?", choices: ["Une assiette", "Une grosse pièce de monnaie", "Un petit pois"], good: 2 },
         calc: { label: "Diamètre de l'objet (en mm, au dixième)", value: v, round: 0.1 },
         reveal: "Les rayons qui partent de ton œil forment deux triangles emboîtés : " + M("\\frac{d}{3\\text{'}474\\ \\text{km}} = \\frac{" + L * 10 + "\\ \\text{mm}}{384\\text{'}400\\ \\text{km}}") + ". " + M("d = " + L * 10 + " \\cdot \\frac{3\\text{'}474}{384\\text{'}400} \\approx " + N(v)) + " mm : un petit pois suffit. La Lune paraît énorme à l'horizon, mais c'est une illusion du cerveau." };
     } });
