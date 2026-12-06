@@ -8,6 +8,17 @@ Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusio
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## /app 06.12 soir — visualisations, lot 7 (branche agent/app-visu7, À FUSIONNER ; rapport `archive/app_visu_06-12_lot7.md`)
+- Sept nouvelles, un commit chacune, après « Devine » : #v-inscrit (angles, Suisse seulement), #v-diviseurs (premiers, après
+  le pommier), #v-ensembles (ensco 9e), #v-carre (f2formes, Collège et 1re FR), #v-cone (volcone 11e), #v-trigsim (trigo),
+  #v-boite (quartiles ; 2nde FR). Écartés : multdiv (le geste est le défi), airelat (pas de cône en 10e), ensembles
+  Collège/2nde (intervalles). Détail : tools/visualisations.md § « Lot 7 ».
+  Planche : `5min2maths-presentation/controle/visu_06-12_lot7/index.html` (**à montrer à l'enseignant**).
+- Tests visu.html et visu_fr.html verts à chaque commit (mesures sur le dessin, 360 px, départs ≠ défis).
+- **Poids (signalé, plafonds non relevés)** : master dépasse déjà de 1 Ko gzip (9e, 11e, 13e–15e) ; le lot 7 ajoute < 1 Ko
+  (titres et branchements au premier écran) : 10e et 12e passent aussi à +1 Ko. explo.html rouge (« Le chiffre de Vigenère »,
+  contenu de master, sans lien avec le lot 7).
+
 ## /app 06.12 fin d'après-midi — parcours élève avant publication (branche agent/app-tests, FUSIONNABLE ce soir)
 - 6 profils (CH 9e, 11e, 1re Collège ; FR 6e, 3e, Tle) × 14 écrans à 360×640 (audit automatique) + 1440×900 et mode sombre
   (captures) : accueil, séance avec erreurs (retours, pas à pas, Manipule, bilan), Jour J, mine, Mon butin, Réglages + Plus de
