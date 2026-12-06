@@ -1,0 +1,89 @@
+<!doctype html><meta charset="utf-8"><meta name="budget" content="90000"><link rel="stylesheet" href="../src/style.css">
+<main id="app" style="display:none"></main><pre id="out">en cours</pre>
+<script>
+/* Horloge simulée : les séances se déroulent jour après jour (septembre → mi-décembre). */
+const _D = Date; let OFF = 0;
+class FD extends _D { constructor(...a) { if (!a.length) super(_D.now() + OFF); else super(...a); } static now() { return _D.now() + OFF; } }
+window.Date = FD;
+window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
+window.fetch = () => Promise.resolve(new Response("{}")); if (navigator.sendBeacon) navigator.sendBeacon = () => true;
+window.ensurePacks = () => Promise.resolve();
+</script>
+<!-- 01.12 (/contenu faibles) : liste complète des sources, dans l'ordre de build.py (il manquait primaire.js, perco.js, ref_*.js… : la 9e en grande difficulté n'avait pas ses rappels) --><script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script>window.SIM_NO_AUTO = true;</script><script src="eleves.js"></script>
+<script>
+/* 06.12 (décision de l'enseignant) : option « Plus de défi » des Réglages (state.profile.plusDefi, src/engine.js plusDefiElo).
+   Garde-fou permanent :
+   A. difficulty() : avec l'option, niveau jamais plus bas, plus haut en moyenne, jamais au-delà de 4 ; tadj rendu intact ;
+      sans l'option (clé absente ou false), exactement le même résultat que la recherche brute.
+   B. planSlots() (plan du jour) : niveau moyen plus haut avec l'option, à graine égale.
+   C. Sans l'option, rien ne change : même graine → même parcours simulé (clé absente ou plusDefi: false), préparation du
+      test identique avec ou sans l'option.
+   D. Un élève en difficulté redescend quand même : élève faible régulier simulé avec l'option, ajustement propre (tadj)
+      qui descend, question plus facile après deux échecs (easeNext) toujours servie, réussite au 1er essai ≥ 50 %. */
+(function () {
+  const fails = [], log = [], t0 = _D.now();
+  let sd = 1; const R = () => { sd = (sd * 1103515245 + 12345) % 2147483648; return sd / 2147483648; };
+  const seeded = (g, f) => { const mr = Math.random; sd = g; Math.random = R; try { return f(); } finally { Math.random = mr; } };
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+  const fresh = (prof, extra) => { const st = Engine.newState({ ...prof, minutes: 5, ...(extra || {}) }); Engine.autoInit(st); st.placed = true; Engine.unlock(st); return st; };
+  try {
+    const CL = [["9e", SimEleves.CLASSES["9e"]], ["11e", SimEleves.CLASSES["11e"]], ["1re MA2", { ...SimEleves.CLASSES["1re"], niv: "R" }], ["2e", SimEleves.CLASSES["2e"]], ["MP1", SimEleves.CLASSES["MP1"]],
+      ["FR 4e", { system: "FR", grade: 11, track: "college" }], ["FR 2nde", { system: "FR", grade: 13, track: "college" }]];
+    /* A. difficulty() */
+    for (const [nm, prof] of CL) {
+      const off = fresh(prof), on = fresh(prof, { plusDefi: true }), no = fresh(prof, { plusDefi: false }), ids = Engine.eligible(off).filter((id) => on.notions[id]).slice(0, 25);
+      if (!ids.length) { fails.push(nm + " : aucune notion"); continue; }
+      const dOff = [], dOn = [], cap = difficultyCap(prof); let lower = 0, over = 0, diffNo = 0, tad = 0, exact = 0, nEx = 0;
+      for (const id of ids) {
+        /* cibles placées entre les niveaux d'item 1 et 3 (m = 0,5 : sans correction de maîtrise) : un cran de plus exactement,
+           au plafond de la classe près ; le tirage du niveau 4 (même graine) donne 4 des deux côtés */
+        const i1 = itemRating(prof, id, 1);
+        for (const dt of [-60, 0, 60, 130, 190, 260]) for (const m of [0.2, 0.5, 0.9]) {
+          for (const st of [off, on, no]) { st.notions[id].m = m; st.elo.r = i1 + dt + 150; }
+          const a = seeded(11, () => Engine.difficulty(off, id)), b = seeded(11, () => Engine.difficulty(on, id)), c = seeded(11, () => Engine.difficulty(no, id)), r = seeded(11, () => Engine.difficulty(off, id, true));
+          if (on.tadj !== undefined) tad++;
+          dOff.push(a); dOn.push(b); if (b < a) lower++; if (b > 4) over++; if (a !== r || c !== a) diffNo++;
+          if (m === 0.5) { nEx++; if (b !== (a === 4 ? 4 : Math.min(cap, a + 1))) exact++; }
+        }
+      }
+      if (lower) fails.push(nm + " : " + lower + " niveaux plus bas avec l'option");
+      if (over) fails.push(nm + " : niveau > 4");
+      if (diffNo) fails.push(nm + " : sans l'option, " + diffNo + " niveaux différents de la recherche brute");
+      if (tad) fails.push(nm + " : tadj laissé dans l'état après difficulty()");
+      if (exact) fails.push(nm + " : " + exact + "/" + nEx + " cas sans le cran de plus attendu");
+      if (!(avg(dOn) > avg(dOff))) fails.push(nm + " : difficulty() pas plus haut (" + avg(dOff).toFixed(2) + " → " + avg(dOn).toFixed(2) + ")");
+      log.push(nm + " difficulty " + avg(dOff).toFixed(2) + " → " + avg(dOn).toFixed(2));
+      /* C. préparation du test : identique */
+      const ps = Engine.eligible(off).slice(0, 4); off.prep = { ids: ps, date: "2099-01-01" }; on.prep = { ids: ps, date: "2099-01-01" };
+      for (const id of ps) on.notions[id].m = off.notions[id].m;
+      if (seeded(5, () => Engine.planPrep(off)).join() !== seeded(5, () => Engine.planPrep(on)).join()) fails.push(nm + " : préparation du test changée par l'option");
+    }
+    /* B. plan du jour (planSlots) d'un élève moyen après 5 semaines simulées : même état, même graine, avec et sans l'option */
+    for (const cl of ["9e", "11e", "1re", "2e", "MP1"]) {
+      SimEleves.simulate(cl, "moyen_regulier", { semaines: 5, graine: 3 });
+      const off = JSON.parse(JSON.stringify(state)), on = JSON.parse(JSON.stringify(state)); on.profile.plusDefi = true;
+      const lv = (st) => { const L = []; for (let g = 1; g <= 40; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(st)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return L; };
+      const pOff = lv(off), pOn = lv(on);
+      if (Math.max(...pOn) > 4) fails.push(cl + " : plan au-delà du niveau 4");
+      if (avg(pOff) < 3 && avg(pOn) <= avg(pOff) + 0.1) fails.push(cl + " : plan du jour pas plus haut (" + avg(pOff).toFixed(2) + " → " + avg(pOn).toFixed(2) + ")");
+      log.push(cl + " plan " + avg(pOff).toFixed(2) + " → " + avg(pOn).toFixed(2) + (avg(pOff) >= 3 ? " (déjà au plafond : non contrôlé)" : ""));
+    }
+    /* C. sans l'option, même graine → même parcours */
+    const J = (r) => JSON.stringify([r.q, r.ok1, r.lv, r.elo, r.sessions, r.eased, r.remed, r.secAvg]);
+    const s0 = SimEleves.simulate("11e", "moyen_regulier", { semaines: 3, graine: 9 }), s1 = SimEleves.simulate("11e", "moyen_regulier", { semaines: 3, graine: 9, prof: { plusDefi: false } });
+    if (J(s0) !== J(s1)) fails.push("sans l'option : parcours différent avec plusDefi: false");
+    /* D. élève en difficulté, avec l'option */
+    const w0 = SimEleves.simulate("11e", "faible_regulier", { semaines: 8, graine: 7 }), wd = SimEleves.simulate("11e", "faible_regulier", { semaines: 8, graine: 7, prof: { plusDefi: true } }), tw = state.tadj || 0;
+    log.push("faible sans " + SimEleves.line(w0)); log.push("faible avec " + SimEleves.line(wd) + " · tadj " + tw);
+    if (wd.err.length) fails.push("faible avec option : erreurs " + wd.err.join(" ; "));
+    if (!(tw < 0)) fails.push("faible avec option : tadj " + tw + " (attendu < 0, l'app redescend)");
+    if (!wd.eased) fails.push("faible avec option : aucune question allégée (easeNext)");
+    if (wd.ok1 < 0.5) fails.push("faible avec option : réussite au 1er essai " + Math.round(wd.ok1 * 100) + " % (< 50 %)");
+    const f0 = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7 }), fd = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7, prof: { plusDefi: true } });
+    log.push("fort sans " + SimEleves.line(f0)); log.push("fort avec " + SimEleves.line(fd));
+    if (fd.hi <= f0.hi) fails.push("fort : pas plus de niveaux 3–4 avec l'option (" + Math.round(f0.hi * 100) + " → " + Math.round(fd.hi * 100) + " %)");
+  } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+  document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") : "ok plus de défi") + " (" + Math.round((_D.now() - t0) / 1000) + " s)\n" + log.join("\n");
+})();
+</script>

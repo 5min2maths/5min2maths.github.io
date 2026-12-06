@@ -7,6 +7,14 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+## /app 06.12 — option « Plus de défi » (branche agent/app, À FUSIONNER avec le lot 5 ; rapport `archive/app_plusdefi_06-12.md`)
+- Réglages, carte « Mes questions » : « Plus de défi » Non / Oui, Non par défaut, une phrase ; rien à l'inscription ; clé
+  `state.profile.plusDefi`. Moteur : +130 sur la cible (plan du jour, difficulty()), pas sur tadj ni les garde-fous ;
+  préparation du test et Jour J inchangés ; plafond 4. Sans l'option : parcours simulés identiques (même graine).
+- **Fusion avec agent/contenu : pas de conflit attendu** (la ligne MA2_ELO de difficulty() n'est pas touchée ; cumul MA2 + défi
+  automatique). Test permanent tests/plusdefi.html (lié à src/engine.js dans tools/tests_rapides.txt).
+- Captures 360 px CH / FR / sombre : `5min2maths-presentation/controle/plusdefi_06-12/`. **Poids SIGNALÉ** : +1 Ko gzip au-dessus du plafond pour 9, 10, 13, fr11, fr12 (en plus des 8 du lot 5) : poids.html rouge pour 13 classes, plafonds non relevés, à trancher à la fusion. --rapide : 47 pages vertes sauf poids.html.
+
 ## /app 06.12 — visualisations, lot 5 (branche agent/app, À FUSIONNER demain, PAS dans la publication du 06.12 ; rapport `archive/app_visu_06-12_lot5.md`)
 - Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-apotheme (airepyr 11e), #v-signe (ineq2 : 1re Collège,
   1re FR), #v-hauteur (euclide 1re Collège), #v-fantome (tauxvar : 3e Collège, 1re FR), #v-zones (sysineq 1re Collège, une

@@ -531,7 +531,7 @@ function screenLevel() {
        même programme (le catalogue ne distingue N / R qu'en 3e–4e, Engine.catalog). */
     const needNiv = draft.system === "CH" && draft.grade >= 12 && draft.track === "college";
     if (needNiv && !draft.niv) { document.getElementById("niverr").textContent = "Choisis ton niveau : MA1 (normal) ou MA2 (avancé)."; document.getElementById("niv").scrollIntoView({ block: "center" }); return; }
-    const prof = { system: draft.system, grade: draft.grade, track: draft.system === "CH" && draft.grade >= 12 ? draft.track : "college", minutes: draft.minutes, ...(needNiv ? { niv: draft.niv } : {}) };
+    const prof = { system: draft.system, grade: draft.grade, track: draft.system === "CH" && draft.grade >= 12 ? draft.track : "college", minutes: draft.minutes, ...(needNiv ? { niv: draft.niv } : {}), ...(draft.plusDefi ? { plusDefi: true } : {}) /* 06.12 : « Plus de défi » garde son réglage au changement de classe */ };
     const go = () => setProfile(prof);
     // 24.11 (chargement par niveau) : les notions de la classe choisie sont chargées d'abord si besoin (docs/ seulement).
     // 27.11 (agent ordre) : si le code exécuté n'est pas exactement celui de la classe, ensurePacks recharge la page avec
@@ -1259,6 +1259,9 @@ function screenSettings() {
     <span class="small muted" id="st-l">Statistiques anonymes pour améliorer l'app</span><div class="seg" id="statsset" role="group" aria-labelledby="st-l"><button aria-pressed="${statsOk()}" data-v="1">J'aide</button><button aria-pressed="${!statsOk()}" data-v="0">Ne rien envoyer</button></div>
     <span class="small muted">Vibrer à chaque réponse (téléphone)</span><div class="seg" id="vib"><button aria-pressed="${UI.vib}" data-v="1">Oui</button><button aria-pressed="${!UI.vib}" data-v="0">Non</button></div>${ecranOpt ? `
     <span class="small muted" id="ecran-l">Mise en page (cet appareil)</span><div class="seg" id="ecran" role="group" aria-labelledby="ecran-l">${ECRANS.map(([v, l]) => `<button aria-pressed="${(UI.ecran || "auto") === v}" data-v="${v}">${l}</button>`).join("")}</div>` : ""}</div>
+  <div class="card flat stack"><h3>Mes questions</h3> <!-- 06.12 (décision de l'enseignant) : « Plus de défi », pour tous, éteint par défaut -->
+    <span class="small muted" id="pd-l">Plus de défi</span><div class="seg" id="plusdefi" role="group" aria-labelledby="pd-l"><button aria-pressed="${!state.profile.plusDefi}" data-v="0">Non</button><button aria-pressed="${!!state.profile.plusDefi}" data-v="1">Oui</button></div>
+    <p class="small muted" id="pd-x">Des questions un cran plus difficiles. Si ça coince, l'app redescend d'elle-même.</p></div>
   ${installCard("")}
   <button class="btn-sec" id="backup">💾 Sauvegarder ou transférer ma progression</button><button class="btn-sec" id="level">Changer de classe ou d'école</button><button class="btn-sec" id="tuto">🧭 Prendre en main (pavé, brouillon)</button><button class="btn-sec" id="present" onclick="location.hash='#decouvrir'">📣 Présenter l'app (élèves)</button><button class="btn-sec" onclick="location.hash='#parents'">👪 Présenter l'app (parents)</button><button class="btn-sec" id="privacy">🔒 Ce que l'app envoie</button><button class="btn-ghost small" id="legal">Mentions légales et confidentialité</button>
   ${isAuthor() ? '<button class="btn-primary" id="stats">📊 Statistiques d\'usage (auteur)</button><button class="btn-sec" id="hasard">🎲 Explorer au hasard (auteur)</button>' : ""}
@@ -1274,6 +1277,7 @@ function screenSettings() {
   app.querySelectorAll("#ecran button").forEach((b) => (b.onclick = () => { UI.ecran = b.dataset.v; uiSave(); ecranApply(); screenSettings(); const f = document.querySelector(`#ecran button[data-v="${b.dataset.v}"]`); if (f) f.focus(); }));
   app.querySelectorAll("#vib button").forEach((b) => (b.onclick = () => { UI.vib = b.dataset.v === "1"; uiSave(); if (UI.vib) buzz(true); screenSettings(); }));
   app.querySelectorAll("#themeset button").forEach((b) => (b.onclick = () => { themeSet(b.dataset.v); screenSettings(); }));
+  app.querySelectorAll("#plusdefi button").forEach((b) => (b.onclick = () => { const p = { ...state.profile }; if (b.dataset.v === "1") p.plusDefi = true; else delete p.plusDefi; state.profile = p; save(); screenSettings(); const f = document.querySelector(`#plusdefi button[data-v="${b.dataset.v}"]`); if (f) f.focus(); }));
   app.querySelectorAll("#statsset button").forEach((b) => (b.onclick = () => { statsSet(b.dataset.v === "1"); screenSettings(); }));
   document.getElementById("privacy").onclick = () => screenPrivacy(screenSettings);
   document.getElementById("legal").onclick = () => screenLegal(screenSettings);

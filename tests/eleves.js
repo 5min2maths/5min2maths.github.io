@@ -41,12 +41,12 @@
     return { a: w === null ? "0" : String(w === 0 ? 3 : rnd() < 0.5 ? -w : w + 1).replace(".", ","), typ: false };
   };
 
-  /* cl : classe ; pname : profil ; o : { semaines, classe (chapitre « en classe » fixé), graine, debut } */
+  /* cl : classe ; pname : profil ; o : { semaines, classe (chapitre « en classe » fixé), graine, debut, prof (clés de profil en plus) } */
   function simulate(cl, pname, o = {}) {
     const pr = PROFILS[pname], prof = CLASSES[cl], WEEKS = o.semaines || 14, withNow = !!o.classe;
     seed = o.graine || 7;
     OFF = new _D(o.debut || "2026-08-31T08:00:00") - _D.now();
-    state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state); state.placed = true;
+    state = Engine.newState({ ...prof, minutes: 5, ...(o.prof || {}) }); /* 06.12 : o.prof = clés de profil en plus (plusDefi, niv…) */ Engine.autoInit(state); state.placed = true;
     const elo0 = state.elo.r, A = ref(prof) + pr.gap, skill = {}, lastSeen = {};
     const sk = (id) => (skill[id] === undefined ? (skill[id] = A + (rnd() - 0.5) * 160) : skill[id]);
     const R = { q: 0, ok1: 0, lv: [0, 0, 0, 0, 0], frustr: 0, sessions: 0, lessons: 0, easy: 0, remed: 0, eased: 0, old: 0, dk: 0, abandons: 0,
