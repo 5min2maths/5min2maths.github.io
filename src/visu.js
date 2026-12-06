@@ -69,9 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque",
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque",
     },
-    COURT: { carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -155,7 +155,7 @@ VISU.lesson.eqdiff = "champ";
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
 // n'a pas encore de leçon active : la visualisation y apparaîtra dès qu'elle en aura une)
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
-  factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
+  factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede", "cone"] /* lot 7 : + cône déroulé */, vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 // 06.12 soir (lot 7) : ensembles de nombres (ensco : 9e CO) : ranger dans le plus petit ensemble
 VISU.lesson.ensco = "ensembles";
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
@@ -6121,4 +6121,46 @@ VISU._h = (() => {
     Object.assign(ctl, { setB, etape, setX }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { carre });
+
+  // ---------- L7-5. Le cône déroulé : un secteur de disque (volcone : 11e CO ; après la pyramide et Archimède) ----------
+  // r (rayon de la base) et g (génératrice) réglables, g > r ; même échelle pour le cône et le secteur. L'arc du secteur = le périmètre
+  // de la base : angle = 360° · r ÷ g, aire latérale = π · r · g. Départ r = 2, g = 6 (120°) : jamais r = 3, h = 4 (leçon).
+  const cone = (box) => {
+    const U = 8.5, C0 = [222, 112], st = { r: 2, g: 6, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Déroulé, un cône devient une part de disque : son arc a la longueur du tour de la base.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 200" role="img" aria-label="cône et son patron : un secteur de disque"></svg>
+      ${range("vz-r", "Rayon de la base r", 1, 5, 0.5, st.r)}${range("vz-g", "Génératrice g", 2, 10, 0.5, st.g)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rr = box.querySelector(".vz-r input"), rg = box.querySelector(".vz-g input");
+    const theta = () => (360 * st.r) / st.g;
+    const ctl = { st, kind: "cone", theta, U, C0 };
+    const draw = () => {
+      const { r, g } = st, h = Math.sqrt(g * g - r * r), th = theta(), fx = FX(), R = g * U;
+      const A = [64, 186 - h * U - r * U * 0.3 - 6], B = [64, A[1] + h * U];
+      let s = `<ellipse cx="${B[0]}" cy="${B[1].toFixed(1)}" rx="${(r * U).toFixed(1)}" ry="${(r * U * 0.3).toFixed(1)}" style="fill:${OR};fill-opacity:.25;stroke:${ORF};stroke-width:2"/>`;
+      s += seg(A, [B[0] - r * U, B[1]], BLEU, 2.2) + seg(A, [B[0] + r * U, B[1]], BLEU, 2.2, "", "vz-gc") + seg(A, B, GRIS, 1.2, "4 3") + seg(B, [B[0] + r * U, B[1]], ORF, 2, "", "vz-rc");
+      s += TC(B[0] + (r * U) / 2, B[1] - 5, "r", 12, ORF, 800) + TC(A[0] + (r * U) / 2 + 10, (A[1] + B[1]) / 2, "g", 12, BLEU, 800, "start");
+      // secteur : symétrique autour de la verticale, ouvert vers le haut
+      const a0 = -90 - th / 2, pts = [], n = Math.max(6, Math.ceil(th / 4));
+      for (let i = 0; i <= n; i++) { const t = rad(a0 + (th * i) / n); pts.push([C0[0] + R * Math.cos(t), C0[1] + R * Math.sin(t)]); }
+      s += `<circle cx="${C0[0]}" cy="${C0[1]}" r="${R.toFixed(1)}" style="fill:none;stroke:${GRIS};stroke-width:1.2;stroke-dasharray:4 4"/>`;
+      s += `<path class="vz-sect" data-th="${th}" d="M${C0[0]},${C0[1]} L${pts.map((p) => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" L")} Z" style="fill:${BLEU};fill-opacity:.18;stroke:${BLEU};stroke-width:2"/>`;
+      s += `<polyline class="vz-arc" points="${pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" style="fill:none;stroke:${ORF};stroke-width:3.5"/>`;
+      const e0 = [Math.cos(rad(a0)), Math.sin(rad(a0))], gm = [C0[0] + (R / 2) * e0[0] + 11 * e0[1], C0[1] + (R / 2) * e0[1] - 11 * e0[0] + 4];
+      s += TC(gm[0], gm[1], "g", 12, BLEU, 800) + TC(C0[0], C0[1] - R - 8, nb(th, 1) + "°", 11.5, "var(--ink)", 800);
+      svg.innerHTML = s;
+      st.vus.add(r + "," + g);
+      const fin = st.vus.size >= 4;
+      out.innerHTML = `<div>Arc du secteur = tour de la base : <b style="color:${ORF}">2π ${fx} ${nb(r)} ≈ ${nb(2 * Math.PI * r, 2)}</b> ; tour complet du disque de rayon g : 2π ${fx} ${nb(g)} ≈ ${nb(2 * Math.PI * g, 2)}</div>`
+        + `<div>Angle : 360° ${fx} ${nb(r)} ÷ ${nb(g)} = <b class="vz-v">${nb(th, 1)}°</b> ; aire latérale : π ${fx} ${nb(r)} ${fx} ${nb(g)} = <b class="vz-al">${nb(r * g, 2)}π</b> ≈ ${nb(Math.PI * r * g, 1)}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Le patron d'un cône : un disque pour la base et un secteur de rayon g dont l'arc mesure 2πr.</b> La part du disque est r ÷ g : angle 360° ${fx} r ÷ g, aire latérale (r ÷ g) ${fx} πg² = πrg. Plus g est grand, plus le cône est pointu et le secteur étroit.</div>`
+          : `<div class="small muted">Change r et g : quand l'angle atteint-il 180° ? Et si g est à peine plus grand que r ?</div>`);
+      if (+rr.value !== r) rr.value = r; if (+rg.value !== g) rg.value = g;
+    };
+    const setR = (v) => { st.r = cl(Math.round(+v * 2) / 2, 1, 5); if (st.g < st.r + 0.5) st.g = st.r + 0.5; draw(); };
+    const setG = (v) => { st.g = cl(Math.round(+v * 2) / 2, Math.max(2, st.r + 0.5), 10); draw(); };
+    rr.addEventListener("input", () => setR(rr.value)); rg.addEventListener("input", () => setG(rg.value));
+    Object.assign(ctl, { setR, setG }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { cone });
 })();
