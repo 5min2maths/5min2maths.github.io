@@ -7,7 +7,7 @@ automatismes de 2e, jamais ceux d'une année inférieure. Registre : `tools/nive
 ## Sources (données, usage interne)
 
 - Programme du Collège de Genève 2021, maths p. 80–84 : `~/DATA/Enseignement/Sources/Officiel/sism_college_geneve/programme_cdg_2021.txt`
-  (2e MA1 et MA2 : **même programme**, texte commun « 2e MA1 et MA2 » ; MA2 = plus d'heures en 3e–4e seulement).
+  (2e MA1 et MA2 : **même programme**, texte commun « 2e MA1 et MA2 » ; MA2 = plus d'heures en 3e–4e ; niveau choisi dès la 1re, et MA2 doit toujours se distinguer de MA1 dans l'app : décisions de l'enseignant du 06.12).
 - PEC 2024 (CDIP), `Officiel/College_GE/` : cadre général (arithmétique-algèbre, analyse, géométrie, stochastique), pas de
   répartition par année.
 - Épreuves regroupées de 2e, Collège Sismondi : **2MA1 du 11.12.2023** (90', polynômes, fractions rationnelles, vecteurs)
