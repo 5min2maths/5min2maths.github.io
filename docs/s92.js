@@ -1,0 +1,77 @@
+
+
+
+
+
+
+
+
+
+
+
+
+const VISU = (() => {
+const pret = (ks) => ks.every((k) => typeof VISU[k] === "function");
+
+const load = (ks) => (VISU._h && (!ks || pret(ks)) ? Promise.resolve()
+: typeof window.loadPack === "function" ? window.loadPack("v") : Promise.reject(new Error("visualisations absentes")));
+
+
+const monte = (box, v) => {
+if (!Array.isArray(v)) return VISU[v](box);
+box.innerHTML = `<div class="seg vz-quel" role="group" aria-label="visualisation">${v.map((k, i) => `<button type="button" data-v="${k}" aria-pressed="${!i}">${VISU.COURT[k] || VISU.TITRES[k]}</button>`).join("")}</div><div class="stack vz-in"></div>`;
+const inn = box.querySelector(".vz-in"), go = (k) => { box.querySelectorAll(".vz-quel button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === k))); box.__visu = VISU[k](inn); return box.__visu; };
+box.querySelectorAll(".vz-quel button").forEach((b) => (b.onclick = () => go(b.dataset.v)));
+box.__vizs = v; return go(v[0]);
+};
+
+
+const mount = (box, v) => {
+const ks = Array.isArray(v) ? v : [v];
+if (pret(ks)) return monte(box, v);
+box.innerHTML = `<p class="small muted vz-charge" role="status">Chargement de l'animation…</p>`;
+box.__visuP = load(ks).then(() => (box.isConnected && pret(ks) ? monte(box, v) : null), () => {
+box.innerHTML = `<p class="small muted vz-charge" role="status">Pas de connexion : l'animation n'est pas encore sur cet appareil.</p><button type="button" class="btn-ghost small vz-reessai">Réessayer</button>`;
+box.querySelector(".vz-reessai").onclick = () => mount(box, v);
+return null;
+});
+return null;
+};
+return {
+lesson: {}, mount, load,
+TITRES: {
+idrem: "Identités remarquables en aires", pyth: "Pythagore en déplaçant des triangles",
+debit: "Débit d'eau et intégrale", revol: "Solide de révolution", deriv: "Dérivée : la sécante devient la tangente",
+agrand: "Agrandir : longueurs, aires, volumes", pyrcube: "Pyramide : le tiers du cube", pente: "Pente : le même escalier partout", disque: "Aire du disque : des parts en rectangle", balance: "L'équation est une balance",
+factor: "Factoriser : ranger les tuiles en rectangle", systeme: "Système : deux droites qui se croisent", archimede: "Archimède : cône, demi-boule, cylindre", frequence: "Fréquence et probabilité : lancer un dé",
+arbre: "Arbre de probabilités : on multiplie sur une branche", homothetie: "Homothétie : centre O, rapport k", sci: "Notation scientifique : de l'atome à la galaxie", tableau: "Tableau de valeurs → points → courbe",
+parabole: "Parabole : ouverture, sommet, zéros", cercletrig: "Cercle trigonométrique : cos et sin", vecteurs: "Vecteurs : somme et multiplication par un réel",
+reciproque: "Réciproque : le reflet dans la droite y = x", expln: "Exponentielle et logarithme : le reflet dans y = x",
+expolin: "Doubler contre ajouter : exponentielle et linéaire",
+moities: "1/2 + 1/4 + 1/8 + … : un carré rempli par moitiés", quarts: "1/4 + 1/16 + … : trois couleurs égales",
+distance: "Valeur absolue : une distance sur la droite graduée",
+limite: "Limite : zoomer sur la courbe", limiteinf: "Limite à l'infini : dézoomer",
+galton: "Planche de Galton : la loi binomiale", cloche: "Loi binomiale → courbe en cloche",
+riemann: "Aire sous la courbe : des rectangles de plus en plus fins", foisi: "Multiplier par i : un quart de tour",
+matrice: "Matrice : le carré unité devient un parallélogramme", bayes: "Bayes : le carré unité découpé",
+pommier: "Le pommier : un arbre de factorisation", prison: "La racine est une prison",
+corde: "Relatifs : le tir à la corde",
+venn: "PGDC et PPMC : les pommes dans deux cercles",
+
+rectangle4: "La double distributivité est un rectangle découpé en 4", identites: "Identités remarquables en aires",
+tuyaux: "Un programme de calcul est une suite de tuyaux",
+ombre: "Thalès : l'ombre au soleil", echelle: "Trigonométrie : l'échelle contre le mur",
+unites: "Unités d'aire et de volume : × 100, × 1'000", restes: "Un décimal périodique, c'est la roue des restes",
+paralleles: "Angles et parallèles : les angles jumeaux", film: "(−) · (−) : le film à l'envers",
+rubans: "Diviser par une fraction : les rubans", roue: "Le périmètre du cercle : la roue qui fait un tour",
+calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
+pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
+coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
+produit: "Produit nul : le rectangle qui s'aplatit",  equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
+apotheme: "Pyramide : le triangle rectangle caché",  signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde",
+},
+COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+};
+})();
+
+

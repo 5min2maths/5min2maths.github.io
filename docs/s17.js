@@ -69,14 +69,14 @@ traps: [TR((a * b - c) * d, "Après " + M(a * b) + ", tu as fait la soustraction
 return Qv("Calcule : " + M(a + " - " + b + " : " + c), a - k, M(a + " - " + k + " = " + (a - k)) + " : la division passe avant la soustraction.",
 { ctx: "div", guide: [GS("D'abord la division : " + M(b + " : " + c) + " = ?", k, M(b + " : " + c + " = " + k) + "."), GS("Puis " + M(a + " - " + k) + " = ?", a - k, M(a - k) + ".")],
 traps: [TR((a - b) / c, "Tu as soustrait avant de diviser. La division passe avant la soustraction.")] }); },
-() => { const a = R.int(2, 9), b = R.int(3, 8), c = R.int(2, 9), x = pk([
+() => { const b = R.int(3, 8), c = R.int(3, 9), a = pk([2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v !== c)) , x = pk([
 ["Léa achète " + b + " cahiers à " + c + " CHF et une gomme à " + a + " CHF.", "achat", b + " cahiers", "la gomme", "un nombre de cahiers", "Seuls les " + b + " cahiers coûtent " + c + " CHF chacun"],
 ["À la piscine, une famille paie " + b + " entrées à " + c + " CHF et une glace à " + a + " CHF.", "piscine", b + " entrées", "la glace", "un nombre d'entrées", "Seules les " + b + " entrées coûtent " + c + " CHF chacune"] ,
 
 ["Un taxi facture " + a + " CHF de prise en charge, puis " + c + " CHF par kilomètre. La course fait " + b + " km.", "taxi", b + " km", "la prise en charge", "un nombre de kilomètres", "Seuls les " + b + " km coûtent " + c + " CHF chacun"]]);
 return Qv(x[0] + " Écris le calcul en une seule ligne, puis calcule le prix total (en CHF).", a + b * c, "Calcul : " + M(a + " + " + b + " \\cdot " + c + " = " + a + " + " + b * c + " = " + (a + b * c)) + " CHF.",
 { ctx: x[1], guide: [GS("Prix des " + x[2] + " : " + M(b + " \\cdot " + c) + " = ?", b * c, M(b * c) + " CHF."), GS("Ajoute les " + a + " CHF de " + x[3] + " : total ?", a + b * c, M(b * c + " + " + a + " = " + (a + b * c)) + " CHF.")],
-traps: [TR(a + b + c, "On ne peut pas additionner " + x[4] + " et un prix : multiplie d'abord " + b + " par " + c + "."), TR((a + b) * c, x[5] + " : " + M(a + " + " + b + " \\cdot " + c) + ".")] }); },
+traps: [TR(a + b + c, "On ne peut pas additionner " + x[4] + " et un prix : multiplie d'abord " + b + " par " + c + "."), TR((a + b) * c, x[5] + " ; " + x[3] + " ne se multiplie pas.") ] }); },
 ],
 2: [
 () => { const a = R.int(20, 45), b = R.int(2, 6), c = R.int(6, 9), e = R.int(1, 4), v = a - b * (c - e);
@@ -171,7 +171,7 @@ const used = qa([a, b], [c, e]), res = qs([1, 1], used), x = pk([
 ["Dans un jardin, " + M(fT(a, b)) + " de la surface est un potager et " + M(fT(c, e)) + " une pelouse. Le reste est une terrasse. Quelle fraction occupe la terrasse ?", "jardin"]]);
 return Qv(x[0] + " (fraction irréductible)", qv(res), M("1 - \\left(" + fT(a, b) + " + " + fT(c, e) + "\\right) = 1 - " + qT(used) + " = " + qT(res)) + ".",
 { ctx: x[1], guide: [GS("Fraction déjà utilisée : " + M(fT(a, b) + " + " + fT(c, e)) + " = ?", qv(used), M(qT(used)) + "."), GS("Le tout vaut 1 : reste " + M("1 - " + qT(used)) + " = ?", qv(res), M(qT(res)) + ".")],
-traps: [TR(qv(used), "C'est la partie déjà utilisée ; on demande ce qui reste : " + M("1 - " + qT(used)) + "."), TR(1 - (a + c) / (b + e), "On n'additionne pas les dénominateurs.")] }); },
+traps: [TR(qv(used), "C'est la partie déjà utilisée ; on demande ce qui reste.") , TR(1 - (a + c) / (b + e), "On n'additionne pas les dénominateurs.")] }); },
 ],
 3: [
 () => { const [b, e, h] = pk(TRIPLES), a = irr(b), c = irr(e), g = irr(h), A = -a, res = qs(qa([A, b], [c, e]), [g, h]);
@@ -187,7 +187,7 @@ traps: [TR(qv(qs(qs([a, b], [c, e]), [g, h])), "Le « − » devant la parenthè
 const res = qs([c, e], [a, b]);
 return Qv("Quelle fraction faut-il ajouter à " + M(fT(a, b)) + " pour obtenir " + M(fT(c, e)) + " ? (fraction irréductible)", qv(res), M(fT(c, e) + " - " + fT(a, b) + " = " + qT(res)) + ". Vérification : " + M(fT(a, b) + " + " + qT(res) + " = " + fT(c, e)) + ".",
 { ctx: "manquant", guide: [GS("On cherche " + M("x") + " tel que " + M(fT(a, b) + " + x = " + fT(c, e)) + ". Donc " + M("x = " + fT(c, e) + " - " + fT(a, b)) + ". Dénominateur commun ?", lcm(b, e), M(lcm(b, e)) + "."), GS("Calcule " + M(fT(c, e) + " - " + fT(a, b)) + " : résultat ?", qv(res), M(qT(res)) + ".")],
-traps: [TR(a / b + c / e, "Tu as additionné les deux fractions. On cherche l'écart entre elles : " + M(fT(c, e) + " - " + fT(a, b)) + "."), TR(-qv(res), "Dans l'ordre : on part de " + M(fT(a, b)) + " pour arriver à " + M(fT(c, e)) + " (plus grand), on ajoute donc une quantité positive.")] }); },
+traps: [TR(a / b + c / e, "Tu as additionné les deux fractions. On cherche l'écart entre elles."), TR(-qv(res), "Vérifie le sens de la soustraction.") ] }); },
 ],
 };
 
@@ -476,6 +476,12 @@ traps: [TR(r12(x[0] * 10 ** (x[3] / (x[1].includes("³") ? 3 : 2))), "Pour des "
 return Qv("Calcule et donne le résultat en notation scientifique : " + M(S(m1, e1) + " + " + S(m2, e2)), v, "Pour additionner, on écrit les deux nombres avec la même puissance de 10 (ou en décimal) : " + M(N(sv(m1, e1)) + " + " + N(sv(m2, e2)) + " = " + N(v) + " = " + S(mm, ee)) + ".",
 { sci: true, ctx: "somme", guide: [GS("Écris " + M(S(m1, e1)) + " en nombre décimal.", sv(m1, e1), M(N(sv(m1, e1))) + "."), GS("Et " + M(S(m2, e2)) + " ?", sv(m2, e2), M(N(sv(m2, e2))) + "."), GSci("Additionne et écris en notation scientifique.", v, M(N(v) + " = " + S(mm, ee)) + ".")],
 traps: [TR(sv(m1 + m2, e1 + e2), "Pour une somme, on n'additionne pas les exposants : il faut la même puissance de 10."), TR(sv(m1 + m2, e1), "Les puissances de 10 sont différentes : on ne peut pas additionner directement les nombres devant.")] }); },
+
+
+() => { const x = pk([[[0.036, 0.25, 0.0045], "km²", "m²", 6, 2], [[4500, 25000, 360], "cm³", "m³", -6, 3], [[0.8, 0.045, 0.12], "km³", "m³", 9, 3], [[25000, 4800, 720], "mm²", "m²", -6, 2], [[0.0045, 0.32], "km²", "cm²", 10, 2], [[360, 4500], "mm³", "dm³", -6, 3]]), a = pk(x[0]), v = r12(a * 10 ** x[3]), [mm, ee] = norm(v), [ma, ea] = norm(a), ul = (t) => t.replace(/[²³]/, "");
+return Qv("Convertis " + M(N(a)) + " " + x[1] + " en " + x[2] + ". Écris le résultat en notation scientifique.", v, M("1" + u(ul(x[1])) + " = 10^{" + x[3] / x[4] + "}" + u(ul(x[2]))) + ", donc 1 " + x[1] + " " + M("= 10^{" + x[3] + "}") + " " + x[2] + " ; " + M(N(a) + " = " + S(ma, ea)) + " ; " + M(S(ma, ea) + " \\cdot 10^{" + x[3] + "} = " + S(mm, ee)) + " " + x[2] + ".",
+{ sci: true, ctx: "conv-renorm", guide: [GS("Combien de " + x[2] + " dans 1 " + x[1] + " ? Donne l'exposant de 10 (pense " + (x[4] === 3 ? "au cube" : "au carré") + ").", x[3], M("10^{" + x[3] + "}") + " : l'exposant de la conversion des longueurs, multiplié par " + x[4] + "."), GS("Écris " + M(N(a)) + " en notation scientifique : " + M(N(ma) + " \\cdot 10^{" + box + "}") + ". Exposant ?", ea, M(N(a) + " = " + S(ma, ea)) + "."), GSci("Résultat en notation scientifique ?", v, M(S(mm, ee)) + " " + x[2] + ".")],
+traps: [TR(r12(a * 10 ** (x[3] / x[4])), "Pour des " + (x[4] === 3 ? "volumes, l'exposant est triplé" : "aires, l'exposant est doublé") + " : 1 " + x[1] + " = " + M("10^{" + x[3] + "}") + " " + x[2] + "."), TR(r12(a * 10 ** -x[3]), "Tu as converti dans le mauvais sens."), TR(sv(ma, x[3]), "Le nombre de départ n'est pas entre 1 et 10 : écris-le d'abord en notation scientifique.")] }); },
 () => { const m = pk([6, 4.5, 3, 2.4, 8, 7.2]), e = ne1(-4, 9), sh = R.int(1, 3);
 if (e - sh === 0 || e - sh === 1) return null;
 const shownM = r12(m / 10 ** sh), v = sv(m, e - sh);
@@ -534,8 +540,8 @@ return Qv(x[0] + " Réponds en notation scientifique.", v, M("(" + S(x[1], x[2])
 3: [
 () => { const x = pk([["la Terre au Soleil", 1.5, 8], ["la Terre à la Lune", 3.84, 5], ["la Terre à Mars (au plus près)", 5.4, 7], ["Jupiter au Soleil", 7.8, 8], ["la Terre à Vénus (au plus près)", 3.9, 7]]), [v, mm, ee] = SC(x[1], x[2], 3, 5, "/");
 return Qv("La lumière parcourt " + M(S(3, 5)) + " km par seconde. La distance de " + x[0] + " vaut environ " + M(S(x[1], x[2])) + " km. Combien de secondes la lumière met-elle pour la parcourir ? (notation scientifique)", v,
-"Durée = distance : vitesse = " + M("(" + S(x[1], x[2]) + ") : (" + S(3, 5) + ") = " + S(mm, ee)) + " s" + (ee >= 2 ? " (environ " + N(Math.round(v / 60)) + " min)" : "") + ".",
-{ sci: true, ctx: "lumiere", guide: [GS("Durée = distance : vitesse. Les nombres devant : " + M(N(x[1]) + " : 3") + " = ?", r12(x[1] / 3), M(N(r12(x[1] / 3))) + "."), GS("Les puissances : exposant de " + M("10^{" + x[2] + "} : 10^{5}") + " ?", x[2] - 5, M(x[2] - 5) + "."), GSci("La durée en secondes, en notation scientifique ?", v, M(S(mm, ee)) + " s.")],
+"Durée = distance ÷ vitesse = " + M("(" + S(x[1], x[2]) + ") : (" + S(3, 5) + ") = " + S(mm, ee)) + " s" + (ee >= 2 ? " (environ " + N(Math.round(v / 60)) + " min)" : "") + ".",
+{ sci: true, ctx: "lumiere", guide: [GS("Durée = distance ÷ vitesse. Les nombres devant : " + M(N(x[1]) + " : 3") + " = ?", r12(x[1] / 3), M(N(r12(x[1] / 3))) + "."), GS("Les puissances : exposant de " + M("10^{" + x[2] + "} : 10^{5}") + " ?", x[2] - 5, M(x[2] - 5) + "."), GSci("La durée en secondes, en notation scientifique ?", v, M(S(mm, ee)) + " s.")],
 traps: [TR(sv(x[1] * 3, x[2] + 5), "Durée = distance divisée par la vitesse, pas multipliée."), TR(sv(r12(x[1] / 3), x[2] - 5), "Le nombre devant doit être entre 1 et 10 : réécris " + M(N(r12(x[1] / 3))) + ".")] }); },
 () => { const x = pk([["une baleine bleue", 1.5, 5, "une fourmi", 3, -6, "fourmi"], ["un éléphant", 6, 3, "une abeille", 1.2, -4, "abeille"], ["la Terre", 6, 24, "la Lune", 7.5, 22, "terrelune"], ["un camion", 4, 4, "un grain de riz", 2.5, -5, "riz"]]), [v, mm, ee] = SC(x[1], x[2], x[4], x[5], "/");
 return Qv(("La masse de " + x[0]).replace(/de un /, "d'un ").replace(/de une /, "d'une ").replace(/de la /, "de la ") + " est d'environ " + M(S(x[1], x[2])) + " kg, celle " + ("de " + x[3]).replace(/^de un /, "d'un ").replace(/^de une /, "d'une ") + " d'environ " + M(S(x[4], x[5])) + " kg. Combien de fois " + x[0] + " est-elle plus lourde ? (notation scientifique)".replace(/est-elle plus lourde/, x[0].startsWith("un ") ? "est-il plus lourd" : "est-elle plus lourde"), v,
@@ -636,8 +642,8 @@ puiss: [
 ],
 sci: [
 () => P("Un atome d'hydrogène a un diamètre d'environ " + M("1{,}06 \\cdot 10^{-10}") + " m.",
-[["a) Ce diamètre en nm (1 nm = 10⁻⁹ m)", 0.106], ["b) Combien d'atomes alignés pour faire 1 mm ? (arrondi au million)", 1e-3 / 1.06e-10, 1e6]],
-["a) Divise par 10⁻⁹.", "b) 10⁻³ ÷ (1,06 · 10⁻¹⁰)."], "a) " + M("0{,}106") + " nm ; b) " + M("\\frac{10^{-3}}{1{,}06 \\cdot 10^{-10}} \\approx 9{,}4 \\cdot 10^6") + " atomes."),
+[["a) Ce diamètre en nm (1 nm = 10⁻⁹ m)", 0.106], ["b) Combien d'atomes alignés pour faire 1 mm ? (arrondi à la centaine de milliers)", 1e-3 / 1.06e-10, 1e5]],
+["a) Divise par 10⁻⁹.", "b) 10⁻³ ÷ (1,06 · 10⁻¹⁰)."], "a) " + M("0{,}106") + " nm ; b) " + M("\\frac{10^{-3}}{1{,}06 \\cdot 10^{-10}} \\approx 9{,}4 \\cdot 10^6 = 9\\text{'}400\\text{'}000") + " atomes (arrondi à la centaine de milliers)."),
 () => P("La Terre a un rayon d'environ " + M("6{,}4 \\cdot 10^3") + " km.", [["a) Rayon en m (nombre entier)", 6400000], ["b) Circonférence de l'équateur en km (2πr, arrondie au millier)", 2 * Math.PI * 6400, 1000]],
 ["1 km = 10³ m.", "b) 2 · π · 6400."], "a) " + M("6{,}4 \\cdot 10^6 = 6\\text{'}400\\text{'}000") + " m ; b) " + M("2\\pi \\cdot 6400 \\approx 40\\text{'}000") + " km."),
 ],

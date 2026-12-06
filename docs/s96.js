@@ -1,0 +1,39 @@
+
+
+Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
+recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
+suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
+
+Object.assign(VISU.lesson, { trigo: "echelle" });
+
+VISU.lesson.ineq = "miroir";
+
+VISU.lesson.transf = "decale";
+
+VISU.lesson.trigexact = "exactes";
+
+VISU.lesson.droitesrem = "gravite";
+
+VISU.lesson.ineq2 = "signe";
+
+VISU.lesson.euclide = "hauteur";
+
+VISU.lesson.sysineq = "zones";
+
+VISU.lesson.graphefct = "verticale";
+
+VISU.lesson.trigeq = "horizontale";
+
+VISU.lesson.racinv = "hyperbole";
+
+
+
+Object.assign(VISU.lesson, { compo: "tuyaux", ineqgraph: "signe" });
+
+Object.assign(VISU.lesson, { cercle: "pythcercle", cart: "pythcercle" });
+
+Object.assign(VISU.lesson, { triaire: "kashi", sinlaw: "kashi" });
+
+VISU.lesson.bijection = "regleh";
+
+
