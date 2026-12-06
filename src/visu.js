@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -173,6 +173,8 @@ VISU.lesson.racinv = "hyperbole";
 Object.assign(VISU.lesson, { cercle: "pythcercle", cart: "pythcercle" });
 // 06.12 soir (lot 6) : triangle quelconque (triaire, sinlaw : 2e Collège, MP) : la charnière
 Object.assign(VISU.lesson, { triaire: "kashi", sinlaw: "kashi" });
+// 06.12 soir (lot 6) : injection, bijection (bijection : 2e Collège) : la règle horizontale
+VISU.lesson.bijection = "regleh";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5706,4 +5708,51 @@ VISU._h = (() => {
     Object.assign(ctl, { setG, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { kashi });
+
+  // ---------- L6-7. Bijection : la règle horizontale (bijection : 2e Collège) ----------
+  // f(x) = (x³ − 12x) ÷ 4 ; l'élève promène une droite horizontale y = k (poignée à droite) et règle l'intervalle [m ; M]
+  // (poignées sur l'axe des x, pas de 0,5). Points de rencontre comptés ; injective sur [m ; M] si aucune droite ne coupe
+  // deux fois : c'est le cas si [m ; M] évite les deux bosses (−2 et 2). Jamais les paraboles des défis ni x² (Devine).
+  const regleh = (box) => {
+    const f = (x) => (x * x * x - 12 * x) / 4, X = (x) => 160 + x * 32, Y = (y) => 108 - y * 13;
+    const st = { m: -4, M: 4, k: 1, inj: new Set() };
+    box.innerHTML = `<p class="vz-sens">Une fonction est injective si chaque droite horizontale coupe la courbe au plus une fois : chaque image a un seul antécédent.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 216" role="img" aria-label="courbe et droite horizontale" style="touch-action:none"></svg>
+      ${range("vz-k", "Droite horizontale y = k", -6, 6, 0.5, st.k)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-k input");
+    // racines de f(x) = k dans [m ; M] (dichotomie sur les trois branches monotones)
+    const ant = (k) => { const r = [], br = [[-6, -2], [-2, 2], [2, 6]]; for (const [a, b] of br) { const lo = Math.max(a, st.m), hi = Math.min(b, st.M); if (lo > hi) continue; const ga = f(lo) - k, gb = f(hi) - k; if (ga * gb > 0) continue;
+      let u = lo, v = hi; for (let i = 0; i < 60; i++) { const w = (u + v) / 2; if ((f(u) - k) * (f(w) - k) <= 0) v = w; else u = w; } const z = (u + v) / 2; if (!r.some((q) => Math.abs(q - z) < 1e-6)) r.push(z); } return r.sort((p, q) => p - q); };
+    const injective = () => !(st.m < -2 && st.M > -2) && !(st.m < 2 && st.M > 2) && !(st.m < -2 && st.M > 2);
+    const ctl = { st, kind: "regleh", f, ant, injective };
+    const draw = () => {
+      const R = ant(st.k), inj = injective();
+      let g = "";
+      for (let v = -4; v <= 4; v++) if (v) g += T(X(v), Y(0) + 12, nb(v), "middle", 9, "f-txt muted");
+      g += L(X(-4.6), Y(0), X(4.6), Y(0), "f-line", 1.2) + L(X(0), Y(-7.6), X(0), Y(7.6), "f-line", 1.2);
+      const pts = (a, b) => { const p = []; for (let x = a; x <= b + 1e-9; x += 0.05) p.push([X(x), Y(f(x))]); return P(p); };
+      g += `<polyline points="${pts(-4.4, 4.4)}" style="fill:none;stroke:#c8d0d8;stroke-width:2"/>`;
+      g += `<polyline points="${pts(st.m, st.M)}" class="vz-dom" style="fill:none;stroke:${BLEU};stroke-width:3"/>`;
+      g += seg([X(st.m), Y(0)], [X(st.M), Y(0)], BLEU, 5, "", "vz-int");
+      g += seg([X(-4.6), Y(st.k)], [X(4.6), Y(st.k)], R.length > 1 ? ROUGE : VERT, 2, "6 4", "vz-hz");
+      for (const z of R) g += pt([X(z), Y(st.k)], 5, R.length > 1 ? ROUGE : VERT, "vz-pt");
+      g += poig("m", X(st.m), Y(0)) + poig("M", X(st.M), Y(0)) + poig("k", 300, Y(st.k));
+      g += TC(Math.min(Math.max(X(st.m), 10), 300), Y(0) + 26, "m", 11, BLEU, 800) + TC(Math.min(Math.max(X(st.M), 10), 300), Y(0) + 26, "M", 11, BLEU, 800);
+      svg.innerHTML = g;
+      if (inj) st.inj.add(st.m + ";" + st.M);
+      const fin = st.inj.size >= 2;
+      out.innerHTML = `<div>Sur [${nb(st.m)} ; ${nb(st.M)}], la droite y = ${nb(st.k)} coupe la courbe <b class="vz-v">${R.length}</b> fois${R.length > 1 ? " : deux nombres ont la même image" : ""}.</div>`
+        + `<div>${inj ? `<b style="color:${VERT}">Injective sur [${nb(st.m)} ; ${nb(st.M)}]</b> : aucune droite ne coupe deux fois.` : `Pas injective sur [${nb(st.m)} ; ${nb(st.M)}] : une bosse de la courbe est dans l'intervalle.`}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Pour rendre une fonction injective, on restreint son ensemble de départ à un morceau où elle ne fait que monter ou que descendre.</b> Ici, les bosses sont en x = −2 et x = 2.</div>`
+          : `<div class="small muted">Déplace m et M (sur l'axe) pour que plus aucune droite horizontale ne coupe deux fois.</div>`);
+      if (+rk.value !== st.k) rk.value = st.k;
+    };
+    const setK = (k) => { st.k = cl(Math.round(+k * 2) / 2, -6, 6); draw(); };
+    const setI = (id, x) => { x = Math.round(cl(+x, -4, 4) * 2) / 2; if (id === "m") st.m = Math.min(x, st.M - 0.5); else st.M = Math.max(x, st.m + 0.5); draw(); };
+    rk.addEventListener("input", () => setK(rk.value));
+    poignees(svg, (id, x, y) => (id === "k" ? setK((108 - y) / 13) : setI(id, (x - 160) / 32)));
+    Object.assign(ctl, { setK, setI }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { regleh });
 })();
