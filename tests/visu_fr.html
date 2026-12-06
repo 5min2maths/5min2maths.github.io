@@ -27,17 +27,28 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  try{
  for(const [g,id,att] of [[9,"thales","ombre,agrand"],[9,"simil","agrand,homothetie"],[8,"agrand","agrand"],[9,"rotation","calque"],[9,"pctvar","pctsucc"],[9,"tabval","tableau"],[8,"sci","sci,unites"],
    [8,"volcone","pyrcube"],[9,"volcone","pyrcube,archimede"],[7,"diagr","equilibre"],[7,"vol","tranches"],[7,"eq1","balance"],[7,"eqverif","balance"],[7,"proba","frequence"],[9,"proba","frequence,arbre"],
-   [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"]]){
+   [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"],
+   /* lot 4 : nouvelles visualisations aussi servies en France */ [9,"eq2","produit"],[9,"eq2fact","produit"],[8,"cercthales","equerre"],[8,"pythrec","charniere"],[12,"denombr","tenues"],[10,"ineq","miroir"]]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
  state=Engine.newState({system:"FR",grade:6,track:"college"});SL("proptab");frDom(document.querySelector(".lesson-card"));ok(/€/.test(document.getElementById("vz").textContent),"FR proptab : prix en euros attendus");
  SL("echelle6");frDom(document.querySelector(".lesson-card"));ok(/1\/50\u202f000/.test(document.getElementById("vz").textContent),"FR echelle6 : échelle 1/50 000 attendue");
- for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"]]){
+ for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],
+   [11,"eq2","produit"],[11,"cercthales","equerre"],[11,"pythrec","charniere"],[11,"denombr","tenues"],[12,"ineq","miroir"],[12,"transf","decale"],[12,"trigexact","exactes"],[12,"droitesrem","gravite"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
 const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-pre.textContent=log.length?log.join("\n"):"ok visu_fr : 23 leçons françaises (choix, localisation, 360 px), 9 suisses (sans euro)";
+pre.textContent=log.length?log.join("\n"):"ok visu_fr : 29 leçons françaises (dont 6 du lot 4) (choix, localisation, 360 px), 17 suisses (sans euro, dont les 8 du lot 4 après « Devine »)";
+});
+/* Aperçu à 360 px pour les captures (profil français, dans la leçon, localisée) : visu_fr.html#section=visu_fr_vue&g=6&id=proptab&v=propor&act=Xset:3 */
+Lot.section("visu_fr_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {
+  const g=+(Lot.param("g")||9),id=Lot.param("id"),v=Lot.param("v"),pact=Lot.param("act"),sy=Lot.param("sys")||"FR";state=Engine.newState({system:sy,grade:g,track:"college"});
+  screenLesson(id,()=>{},false,true,{});document.querySelector("#pc button").click();const vz=document.getElementById("vz");
+  if(v){const b=vz.querySelector('.vz-quel button[data-v="'+v+'"]');if(b)b.click();}const c=vz.__visu;
+  if(pact)for(const a of pact.split(",")){const x=a.slice(1);if(a[0]==="X"){const [f,...r]=x.split(":");c[f](...r.map((z)=>z!==""&&!isNaN(+z)?+z:z));}}
+  document.querySelectorAll(".lesson-card > .act-step, .lesson-card > h2").forEach((e)=>{if(e.id!=="s1v")e.style.display="none";});
+  if(sy==="FR")frDom(document.querySelector(".lesson-card"));
 });
 Lot.lance();
 </script>
