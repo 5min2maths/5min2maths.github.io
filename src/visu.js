@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -101,6 +101,8 @@ VISU.lesson.aire2 = "decoupe";
 Object.assign(VISU.lesson, { eq2: "produit", eq2fact: "produit" });
 // 06.12 (lot 4) : cercle de Thalès (cercthales : 11e CO, 4e France), réciproque : l'équerre qui glisse
 VISU.lesson.cercthales = "equerre";
+// 06.12 (lot 4) : réciproque de Pythagore (pythrec : 11e CO, 4e France) : la charnière
+VISU.lesson.pythrec = "charniere";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4462,4 +4464,55 @@ VISU._h = (() => {
     Object.assign(ctl, { set, place, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { equerre });
+  // ---------- L4-3. Réciproque de Pythagore : la charnière ----------
+  // Deux côtés fixes a et b articulés en C (charnière) ; l'élève ouvre ou ferme l'angle γ (poignée en A ou curseur). Le
+  // troisième côté c change ; barres : a² + b² (bleu + orange) contre c² (or). c² < a² + b² : γ aigu ; c² = a² + b² pile à 90° ;
+  // c² > a² + b² : γ obtus. Côtés 9 et 12 (c = 15) puis 5 et 12 (c = 13) ; jamais 6-8, 7-25, 20-21 (défis de pythrec),
+  // 5-7-9 (Devine), 10-11-15 ni 5-5 (questions de la leçon).
+  const CHA = [[9, 12], [5, 12]];
+  const charniere = (box) => {
+    const D = Math.PI / 180, G0 = 40, G1 = 140;
+    const st = { i: 0, g: 70, vus: [] };
+    box.innerHTML = `<p class="vz-sens">On ouvre la charnière : l'angle est droit pile quand c² = a² + b² ; plus fermé, c² est plus petit ; plus ouvert, plus grand.</p>
+      ${modes("vz-mode", "côtés", CHA.map((c, i) => [String(i), `a = ${c[0]}, b = ${c[1]}`]), "0")}
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="triangle articulé et comparaison de c² avec a² + b²" style="touch-action:none"></svg>
+      ${range("vz-g", "Ouvre la charnière (angle en C)", G0, G1, 1, st.g)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-g input");
+    const c2 = () => { const [a, b] = CHA[st.i]; return st.g === 90 ? a * a + b * b : a * a + b * b - 2 * a * b * Math.cos(st.g * D); };
+    const ech = () => { const [a, b] = CHA[st.i], x0 = b * Math.cos(G1 * D), u = Math.min(290 / (a - x0), 128 / b); return { u, cx: 160 - ((a + x0) / 2) * u, cy: 146 }; };
+    const ctl = { st, kind: "charniere", CHA, c2 };
+    const draw = () => {
+      const [a, b] = CHA[st.i], { u, cx, cy } = ech(), C = [cx, cy], B = [cx + a * u, cy], A = [cx + b * Math.cos(st.g * D) * u, cy - b * Math.sin(st.g * D) * u];
+      const s2 = a * a + b * b, k2 = c2(), cas = st.g === 90 ? "droit" : st.g < 90 ? "aigu" : "obtus", col = cas === "droit" ? VERT : cas === "aigu" ? BLEU : ROUGE;
+      let g = `<polygon points="${P([A, B, C])}" style="fill:${col};fill-opacity:.1;stroke:none"/>`;
+      g += `<line x1="${C[0].toFixed(1)}" y1="${C[1]}" x2="${B[0].toFixed(1)}" y2="${B[1]}" style="stroke:${BLEU};stroke-width:5;stroke-linecap:round"/>`
+        + `<line x1="${C[0].toFixed(1)}" y1="${C[1]}" x2="${A[0].toFixed(1)}" y2="${A[1].toFixed(1)}" style="stroke:${OR};stroke-width:5;stroke-linecap:round"/>`
+        + `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1]}" class="vz-c" style="stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 3"/>`;
+      // angle en C
+      if (cas === "droit") g += `<path d="M${(C[0] + 14).toFixed(1)},${C[1]} l0,-14 l-14,0" style="fill:none;stroke:${VERT};stroke-width:2.2"/>`;
+      else { const r = 22, pe = [C[0] + r * Math.cos(st.g * D), C[1] - r * Math.sin(st.g * D)]; g += `<path d="M${C[0].toFixed(1)},${C[1]} L${(C[0] + r).toFixed(1)},${C[1]} A${r},${r} 0 0 0 ${pe[0].toFixed(1)},${pe[1].toFixed(1)} Z" style="fill:${col};fill-opacity:.35;stroke:${col};stroke-width:1.5"/>`; }
+      g += TC(C[0] + 30 * Math.cos((st.g / 2) * D) + 4, C[1] - 30 * Math.sin((st.g / 2) * D) + 4, st.g + "°", 12, col, 800, "start");
+      g += TC((C[0] + B[0]) / 2, C[1] + 17, "a = " + a, 12, BLEU, 800) + TC((C[0] + A[0]) / 2 - 8, (C[1] + A[1]) / 2, "b = " + b, 12, "#a06d00", 800, "end");
+      const m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; g += TC(m[0] + 8, m[1] - 6, "c " + (Number.isInteger(Math.sqrt(k2)) && cas === "droit" ? "= " + Math.sqrt(k2) : "≈ " + nb(Math.sqrt(k2), 1)), 12, "var(--ink)", 800, "start");
+      g += TC(C[0] - 4, C[1] + 16, "C", 12, "var(--ink)", 800, "end") + poig("a", A[0], A[1]);
+      // barres : a² + b² contre c²
+      const K = 286 / (a * a + b * b + 2 * a * b * Math.cos((180 - G1) * D)), X0 = 16, y1 = 184, y2 = 226;
+      g += `<rect x="${X0}" y="${y1}" width="${(a * a * K).toFixed(1)}" height="18" style="fill:${BLEU};fill-opacity:.75"/><rect x="${(X0 + a * a * K).toFixed(1)}" y="${y1}" width="${(b * b * K).toFixed(1)}" height="18" style="fill:${OR};fill-opacity:.75"/>`
+        + T(X0, y1 - 5, `a² + b² = ${a * a} + ${b * b} = ${s2}`, "start", 11.5, "f-txt");
+      g += `<rect x="${X0}" y="${y2}" width="${(k2 * K).toFixed(1)}" height="18" class="vz-barc" data-c2="${+k2.toFixed(6)}" style="fill:var(--gold);stroke:var(--gold-deep)"/>` + T(X0, y2 - 5, `c² ${cas === "droit" ? "=" : "≈"} ${nb(k2, 1)}`, "start", 11.5, "f-txt");
+      g += L(X0 + s2 * K, y1 - 2, X0 + s2 * K, y2 + 22, "f-line", 1.4, "4 3");
+      svg.innerHTML = g;
+      const fin = ["aigu", "droit", "obtus"].every((x) => st.vus.includes(x));
+      out.innerHTML = `<div>Angle en C : <b style="color:${col}">${st.g}°</b> ; c² ${cas === "droit" ? "=" : cas === "aigu" ? "&lt;" : "&gt;"} a² + b² (${nb(k2, 1)} ${cas === "droit" ? "=" : cas === "aigu" ? "&lt;" : "&gt;"} ${s2}) : angle <b style="color:${col}">${cas}</b>.</div>`
+        + (fin ? `<div class="small vz-fin"><b class="vz-v">c² = a² + b² seulement quand l'angle en face de c est droit.</b> C'est la réciproque de Pythagore : on calcule c² et a² + b² ; égaux → rectangle ; c² plus petit → aigu ; c² plus grand → obtus.</div>`
+          : `<div class="small muted">Trouve l'angle où la barre de c² arrive pile au trait (${st.vus.length} / 3 cas vus : aigu, droit, obtus).</div>`);
+      if (+rg.value !== st.g) rg.value = st.g;
+    };
+    const set = (g) => { st.g = cl(Math.round(+g), G0, G1); const cas = st.g === 90 ? "droit" : st.g < 90 ? "aigu" : "obtus"; if (!st.vus.includes(cas)) st.vus.push(cas); draw(); };
+    const cas = (i) => { st.i = cl(+i, 0, CHA.length - 1); st.vus = []; presse(box, ".vz-mode", st.i); set(70); };
+    segOn(box, ".vz-mode", cas); rg.addEventListener("input", () => set(rg.value));
+    poignees(svg, (id, x, y) => { const { cx, cy } = ech(); set(Math.atan2(cy - y, x - cx) / D); });
+    Object.assign(ctl, { set, cas }); st.vus = []; draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { charniere });
 })();
