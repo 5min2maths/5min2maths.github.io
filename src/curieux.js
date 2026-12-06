@@ -1668,7 +1668,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Aire d'un vrai triangle de 13 sur 5 (en carreaux)", value: 32.5, round: 0.1 },
         reveal: "Les pièces font " + M("12 + 5 + 7 + 8 = 32") + " carreaux, mais un vrai triangle de 13 sur 5 aurait " + M("\\frac{13 \\cdot 5}{2} = 32{,}5") + " carreaux. Les pentes des deux petits triangles diffèrent : " + M("\\frac{3}{8} = 0{,}375") + " et " + M("\\frac{2}{5} = 0{,}4") + ". Le « grand côté » est légèrement cassé, vers l'intérieur dans une figure, vers l'extérieur dans l'autre : la différence est le carreau manquant (P. Curry, 1953)." };
     } });
-  add({ key: "maquetteh0", fam: "paradoxe", uses: ["simil", "vol"], outil: "les similitudes : réduire les longueurs d'un rapport k divise les volumes (et les masses) par k au cube.",
+  add({ key: "maquetteh0", sys: "CH", fam: "paradoxe", uses: ["simil", "vol"], outil: "les similitudes : réduire les longueurs d'un rapport k divise les volumes (et les masses) par k au cube.",
     make() {
       const [nom, s] = pk([["H0", 87], ["N", 160], ["0", 45]]), Lm = Math.round((18500 / s) * 10) / 10, v = Math.round(84e6 / s ** 3);
       return { titre: "La locomotive miniature", q: "Une locomotive Re 460 des CFF mesure " + M("18{,}5\\ \\text{m}") + " et pèse " + M("84\\ \\text{t}") + ". Sa maquette à l'échelle « " + nom + " » (" + M("1\\,:\\," + s) + ") mesure " + M(N(Lm) + "\\ \\text{mm}") + ". On imagine la maquette en métal plein, comme la vraie.",
@@ -2916,6 +2916,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         bet: { q: "Qui a le meilleur pourcentage de réussite ?", choices: ["Léo", "Sam", "C'est pareil"], good: pa > pb ? 0 : pa < pb ? 1 : 2 },
         calc: { label: "Écart entre les deux pourcentages (en points, au dixième)", value: v, round: 0.1 },
         reveal: "Léo : " + M("\\frac{" + a + "}{" + n + "} = " + N(pa) + "\\ \\%") + ". Sam : " + M("\\frac{" + b + "}{" + m + "} = " + N(pb) + "\\ \\%") + ". Écart : " + M(N(v)) + " points. Compter les ratés ne suffit pas : il faut tenir compte du nombre d'essais." };
+    } });
+  // ===================== 07.12 nuit (session principale, lot 46) =====================
+  add({ key: "altitude", fam: "quotidien", uses: ["rel"], outil: "les nombres relatifs : la température baisse d'environ 0,65 °C par 100 m de montée ; on soustrait la baisse.",
+    make() {
+      const T0 = pk([12, 15, 18, 20, 22]), h = pk([2500, 3000, 3500, 4000, 4500]), v = Math.round((T0 - 0.65 * h / 100) * 10) / 10;
+      return { titre: "Plus haut, plus froid", q: "En montagne, dans un air sec, la température baisse d'environ " + M("0{,}65\\ \\text{°C}") + " chaque fois qu'on monte de 100 m. Au bord de la mer, il fait " + M(T0 + "\\ \\text{°C}") + ". Un alpiniste est au même moment sur un sommet à " + M(N(h) + "\\ \\text{m}") + " d'altitude.",
+        bet: { q: "Quelle température y fait-il ?", choices: ["Il fait encore plus de 10 °C", "Il fait autour de 0 °C, ou en dessous", "Il fait la même chose qu'en bas"], good: 1 },
+        calc: { label: "Température au sommet (en °C, au dixième)", value: v, round: 0.1 },
+        reveal: "Baisse : " + M(N(h) + " \\div 100 \\cdot 0{,}65 = " + N(0.65 * h / 100)) + " °C. Au sommet : " + M(T0 + " - " + N(0.65 * h / 100) + " = " + N(v)) + " °C. " + (v < 0 ? "En dessous de zéro : c'est pour cela que les hauts sommets restent enneigés même en été." : "Juste au-dessus de zéro : la neige n'est pas loin.") };
     } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
