@@ -72,8 +72,11 @@ function qcmNear(g, good, q) {
   else if (/\\cdot 10\^/.test(good)) { const e = Math.floor(Math.log10(Math.abs(g)) + 1e-12), m = g / 10 ** e; [m * 10 ** (e + 1), m * 10 ** (e - 1), (m + 1) * 10 ** e, m * 10 ** (e + 2)].forEach((x) => out.push(x)); }
   else if (/\\frac/.test(good)) { const f = ratio(g); if (f) { const [n, d] = f; [[n + 1, d], [n - 1, d], [n, d + 1], [d, n], [n + d, d], [n, d - 1]].forEach(([x, y]) => y && out.push(x / y)); } }
   else {
-    const dec = /\{,\}(\d+)/.exec(good), u = dec ? 10 ** -dec[1].length : Math.max(1, 10 ** (Math.floor(Math.log10(Math.abs(g) || 1)) - 1));
-    [g + u, g - u, g + 2 * u, g - 2 * u, g + 10 * u, g - 10 * u, g + 3 * u].forEach((x) => out.push(+x.toFixed(10)));
+    /* 07.12 (testeur France « Je prépare », 4e ronde, n° 3 : « Environ quel pourcentage… » avec 49 et 50 proposés) : question
+       d'estimation (« environ », pourcentage multiple de 5) : écarts de 10 au moins, sinon deux réponses défendables */
+    const est = Number.isInteger(g) && g % 5 === 0 && /\b[Ee]nviron\b|pourcentage|\\?%/.test(String((q && q.q) || ""));
+    const dec = /\{,\}(\d+)/.exec(good), u = est ? 10 : dec ? 10 ** -dec[1].length : Math.max(1, 10 ** (Math.floor(Math.log10(Math.abs(g) || 1)) - 1));
+    (est ? [g + u, g - u, g + 2 * u, g - 2 * u, g + 3 * u, g + 5 * u].filter((x) => x >= 0 && (!/pourcentage|\\?%/.test(String((q && q.q) || "")) || x <= 100)) : [g + u, g - u, g + 2 * u, g - 2 * u, g + 10 * u, g - 10 * u, g + 3 * u]).forEach((x) => out.push(+x.toFixed(10)));
   }
   if (neg && g !== 0) out.push(-g);
   return shuffle(out.filter((x) => isFinite(x) && (neg || x >= 0 || g < 0)));
@@ -417,14 +420,29 @@ function ftState(fresh) {
    du plan d'études (lignes du référentiel, CO), puis les niveaux (une ligne par notion et par niveau pas encore couvert),
    puis le reste, dans l'ordre de atAll ; l'ordre du cours est rétabli ensuite (ftState). */
 const FT_MAX = 24;
+/* 07.12 (testeur France « Je prépare », 4e ronde, n° 1 et 2, graves : « échelle » absente 5 fois sur 12, trigonométrie de 3e 5 fois
+   sur 20) : les lignes du référentiel passaient avant les notions, et une notion sans ligne propre ne sortait que si jjBuild
+   tirait son couple dans une ligne partagée. Maintenant : 1. chaque notion d'abord (une ligne du référentiel qui la contient,
+   RESTREINTE à cette notion si elle est partagée ; sa ligne propre si le référentiel ne la contient pas) ; 2. les autres lignes du référentiel ; 3. les niveaux ; 4. le reste. */
 function ftCap(all) {
-  if (all.length <= FT_MAX) return all;
-  const pick = [], cov = new Set(), key = (r) => r.id + "|" + (r.lv || 0);
-  const take = (r) => { if (pick.length < FT_MAX && !pick.includes(r)) { pick.push(r); cov.add(key(r)); } };
-  all.filter((r) => r.pairs).forEach(take);
+  const pick = [], cov = new Set(), key = (r) => r.id + "|" + (r.lv || 0), src = new Map();
+  const take = (r, from) => { if (pick.length < FT_MAX && !pick.includes(r) && !pick.some((x) => x.cid === r.cid)) { pick.push(r); cov.add(key(r)); src.set(r, from || r); return true; } return false; };
+  const ids = []; all.forEach((r) => (r.pairs ? r.pairs.map(([i]) => i) : [r.id]).forEach((i) => { if (i && !ids.includes(i)) ids.push(i); }));
+  const used = new Set();
+  for (const n of ids) {
+    /* compétence du plan d'études d'abord (règle du 30.11) : une ligne du référentiel qui contient la notion (la sienne seule,
+       sinon une ligne partagée restreinte à elle) ; la ligne propre de la notion seulement si aucune ligne du référentiel ne la contient */
+    const one = all.find((r) => r.pairs && r.pairs.length && r.pairs.every(([i]) => i === n));
+    if (one) { take(one); used.add(one); continue; }
+    const sh = all.find((r) => r.pairs && !used.has(r) && r.pairs.some(([i]) => i === n)) || all.find((r) => r.pairs && r.pairs.some(([i]) => i === n));
+    if (!sh) { const own = all.find((r) => !r.pairs && r.id === n); if (own) { take(own); used.add(own); } continue; }
+    const c = { ...sh, cid: used.has(sh) ? sh.cid + "@" + n : sh.cid, id: n, pairs: sh.pairs.filter(([i]) => i === n) };
+    if (take(c, sh)) used.add(sh);
+  }
+  all.filter((r) => r.pairs && !used.has(r)).forEach((r) => take(r));
   all.filter((r) => !r.pairs).forEach((r) => { if (!cov.has(key(r))) take(r); });
-  all.forEach(take);
-  return all.filter((r) => pick.includes(r));
+  all.forEach((r) => { if (!used.has(r)) take(r); });
+  return pick.sort((a, b) => all.indexOf(src.get(a)) - all.indexOf(src.get(b)));
 }
 /* 30.11 soir : plus de durée affichée (ftMin retiré ; FT_SEC gardé pour mémoire) */
 /* 05.12 (revue des élèves Claude du 05.12, n° 5 : tâche unique du jour J−3 « Test complet · 7 questions ») : lancé comme

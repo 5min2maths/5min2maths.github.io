@@ -17,6 +17,18 @@
   };
   const fresh = (p) => { state = Engine.newState(p); Engine.autoInit(state); state.placed = true; };
   try {
+    /* 07.12 nuit (testeur France « Je prépare », 4e ronde, n° 1–2, graves) : test complet, chaque notion choisie a sa ligne garantie
+       (ligne propre, ou ligne du référentiel RESTREINTE à elle ; avant : « échelle » absente 5 fois sur 12, 16 questions sur 24 en proba) */
+    { const keep = typeof state !== "undefined" ? state : null; let nCh = 0;
+      for (const p of [{ system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 9, track: "college" }, { system: "FR", grade: 10, track: "lycee" }, { system: "CH", grade: 11, track: "co" }]) {
+        const prof = { ...p, minutes: 5 }, by = {}; state = { profile: prof, prep: null };
+        for (const c of Engine.catalog(prof)) (by[c.theme] = by[c.theme] || []).push(c.id);
+        const sets = []; for (const [th, L] of Object.entries(by)) { if (L.length < 2) continue; if (L.length <= 16) sets.push([th, L]); else for (let k = 0; k + 4 <= L.length; k += 8) sets.push([th + " [" + k + "]", L.slice(k, k + 16)]); }
+        for (const [th, ids] of sets) { let all; try { all = atAll(ids); } catch (e) { ok(false, "atAll " + th + " : " + e.message); continue; }
+          const can = new Set(all.flatMap((r) => (r.pairs ? r.pairs.map(([i]) => i) : [r.id]))), rows = ftCap(all), sure = new Set(rows.filter((r) => !r.pairs || r.pairs.every(([i]) => i === r.id)).map((r) => r.id));
+          const miss = [...can].filter((i) => !sure.has(i)); nCh++;
+          ok(rows.length <= FT_MAX && (!miss.length || can.size > FT_MAX), "test complet " + p.system + "-" + p.grade + " « " + th + " » : notions sans question garantie " + miss.join(", ") + " (" + rows.length + " lignes)"); } }
+      state = keep; ok(nCh > 8, "tests complets contrôlés : " + nCh); }
     ok(REF_FR.c.length === 565, "565 items dans REF_FR (" + REF_FR.c.length + ")");
     const ids = new Set(NOTIONS.map((n) => n.id));
     for (const [lab, g, n] of EXP) {
@@ -111,7 +123,9 @@
     xs = overflow(); ok(!xs.length, "6e Jour J : débordement à 360 px (officiels dépliés) : " + xs.slice(0, 3).join(" | "));
     fresh(P(7));
     const L5 = Referentiel.list(state.profile).filter((r) => (r.links || []).length), R5 = jjRefRows([...new Set(L5.flatMap((r) => r.links))]);
-    ok(R5 && R5.length && R5.every((r) => !r.full), "5e : intitulés officiels inchangés (pas de repli)");
+    /* 07.12 nuit : depuis les rondes 1–2 des testeurs France, un intitulé officiel > 100 caractères est raccourci (jjCourt) et « Il … » est mis
+       à l'infinitif sous « Je sais… » (jjSais) : l'officiel reste alors au toucher (full). Sinon, intitulé officiel tel quel. */
+    ok(R5 && R5.length && R5.every((r) => !r.full || (r.label !== r.full && r.label.length <= r.full.length + 20)), "5e : intitulés officiels inchangés, ou raccourcis / à l'infinitif avec l'officiel au toucher");
     /* Profils suisses inchangés : Collège = REF_MATU (98 en 1re), CO et MP = compétences par notion. */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");

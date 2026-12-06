@@ -137,7 +137,11 @@
       { const ids3 = cat.filter((c) => /^CO\.11C0[567]$/.test(c.theme)).map((c) => c.id); state.prep = { ids: ids3, date: addDays(day(), 6) }; state.fullTest = null;
         const all3 = atAll(ids3), F3 = ftState(true), ref3 = all3.filter((r) => r.pairs), h3 = new Set(F3.rows.map((r) => r.cid));
         ok(all3.length > FT_MAX && F3.rows.length === FT_MAX, "test complet de 3 chapitres : " + F3.rows.length + " questions sur " + all3.length + " lignes (24 au plus)");
-        ok(ref3.slice(0, FT_MAX).every((r) => h3.has(r.cid)), "test complet : compétences du plan d'études d'abord");
+        /* 07.12 nuit (ftCap : chaque notion d'abord, par une ligne du référentiel) : toutes les questions sont des compétences du plan
+           d'études tant qu'il en reste (aucune ligne de niveau à la place), et chaque notion du référentiel est interrogée */
+        ok(ref3.length < FT_MAX || F3.rows.every((r) => r.pairs), "test complet : compétences du plan d'études d'abord");
+        { const inRef = new Set(ref3.flatMap((r) => r.pairs.map(([i]) => i))), sure = new Set(F3.rows.filter((r) => r.pairs && r.pairs.every(([i]) => i === r.id)).map((r) => r.id));
+          ok(inRef.size > FT_MAX || [...inRef].every((i) => sure.has(i)), "test complet : notions sans question garantie " + [...inRef].filter((i) => !sure.has(i)).join(", ")); }
         const ord = F3.rows.map((r) => ids3.indexOf(r.id)); ok(ord.every((v, i) => !i || v >= ord[i - 1]), "test complet : ordre du cours conservé");
         state.prep = null; state.fullTest = null; }
       const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);

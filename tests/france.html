@@ -107,6 +107,9 @@ try {
         const miss = ids.filter((id) => !seen.has(id));
         ok(!miss.length, "sujet " + p.system + "-" + p.grade + " « " + th + " » (" + ids.length + " notions) : jamais tirées " + miss.join(", ")); } }
     state = keep; ok(nCh > 15, "sujets : chapitres contrôlés " + nCh); }
+  /* 07.12 nuit (testeur France « Je prépare », 4e ronde, n° 1–2, graves) : test complet, chaque notion du chapitre a sa ligne
+     garantie (ligne propre, ou ligne du référentiel restreinte à elle) ; QCM d'estimation sans choix à ±1 (n° 3) */
+  { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
   { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
       ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "\\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
