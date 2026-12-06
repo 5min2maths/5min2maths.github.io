@@ -126,7 +126,7 @@ const SYSTEMS = {
   // 24.11 : aussi MP 3e et 4e (grade 14, 15, track « mp » : src/ch_mp3.js, src/ch_mp4.js) ; le moteur distingue par la filière (placeOf).
   // 05.12 soir (enseignant : « dans l'app on doit voir les deux profils, Suisse et France ») : France proposée, classes PRÊTES
   // seulement (collège 6e–3e et 2nde) ; 1re et Tle en préparation, visibles par l'aperçu …/#france (SYSTEMS_HIDDEN.FR complet).
-  FR: { label: "France", grades: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"]] },
+  FR: { label: "France", grades: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"], [11, "1re"], [12, "Tle"]] }, /* 06.12 (enseignant) : 1re et Tle « prêtes pour le test », visibles */
 };
 // 22.11 : systèmes définis mais pas proposés dans l'interface (France : collège rendu jouable, ouverture à décider).
 // Sert au moteur (Mathélo, libellés de classe) et aux tests avec des profils { system: "FR", grade: 6…9 }.
