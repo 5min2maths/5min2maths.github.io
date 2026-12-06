@@ -2815,6 +2815,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Pourcentage de jus dans le mélange (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Jus pur : " + M(a + " \\cdot " + N(p / 100) + " + " + b + " \\cdot " + N(q / 100) + " = " + N((a * p + b * q) / 100)) + " L, dans " + (a + b) + " L de mélange : " + M(N((a * p + b * q) / 100) + " \\div " + (a + b) + (Number.isInteger(v * 10) ? " = " : " \\approx ") + N(v / 100, 3)) + ", soit " + pc(v) + ". La bouteille la plus grosse pèse plus lourd dans la moyenne." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 40) =====================
+  add({ key: "vache", fam: "fermi", uses: ["decdiv"], outil: "la division : nombre de verres = volume total ÷ volume d'un verre, dans la même unité.",
+    make() {
+      const L = pk([20, 25, 30, 35]), c = pk([2, 2.5]), v = Math.round((L * 10) / c);
+      return { titre: "La vache laitière", q: "Une vache laitière donne environ " + M(L + "\\ \\text{L}") + " de lait par jour. Un verre contient " + M(N(c) + "\\ \\text{dL}") + ".",
+        bet: { q: "Combien de verres de lait par jour et par vache ?", choices: ["Une dizaine", "Une centaine environ", "Plus de mille"], good: 1 },
+        calc: { label: "Nombre de verres", value: v },
+        reveal: M(L + "\\ \\text{L} = " + L * 10 + "\\ \\text{dL}") + ", et " + M(L * 10 + " \\div " + N(c) + " = " + v) + " verres. De quoi servir une grande école chaque jour… avec une seule vache !" };
+    } });
+  add({ key: "carreenergie", fam: "paradoxe", uses: ["decdiv"], outil: "l'énergie : pour monter d'une hauteur h, il faut une énergie masse × 10 × h (en joules, masse en kg, h en m) ; donc h = énergie ÷ (masse × 10).",
+    make() {
+      const k = pk([20, 25, 30]), m = pk([40, 50, 60]), E = k * 4184, v = Math.round(E / (m * 10));
+      return { titre: "Un carré de chocolat pour grimper", q: "Un carré de chocolat apporte environ " + k + " kilocalories, soit " + M(N(E) + "\\ \\text{J}") + ". Pour monter de h mètres, une personne de m kilos doit fournir environ " + M("m \\cdot 10 \\cdot h") + " joules. Tu pèses " + m + " kg.",
+        bet: { q: "En théorie, de combien de mètres un carré te permet-il de monter ?", choices: ["De quelques marches", "D'un immeuble entier ou plus", "D'un sommet des Alpes"], good: 1 },
+        calc: { label: "Hauteur (en m)", value: v, range: [v - 2, v + 2] },
+        reveal: M("h = \\frac{" + N(E) + "}{" + m + " \\cdot 10} \\approx " + N(v)) + " m. En réalité, le corps n'utilise qu'environ un quart de cette énergie pour grimper (le reste chauffe) : environ " + M(N(Math.round(v / 4))) + " m, ce qui reste une bonne tour !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
