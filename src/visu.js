@@ -81,6 +81,9 @@ Object.assign(VISU.lesson, { idrem: "identites", pyth: "pyth" });
 // restes (fracconv : 9e–11e, 3e France). Double distributivité (rectangle4) : PAS en 10e (plan de cheminement : simple
 // distributivité seulement, comme la leçon distrib) ; 11e et au-delà (Collège, MP), France à partir de la 3e.
 Object.assign(VISU.lesson, { valnum: "tuyaux", reduire: "tuyaux", progcalc: "tuyaux", uaire: "unites", uvol: "unites", fracconv: "restes" });
+// 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
+// = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
+Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
 Object.defineProperty(VISU.lesson, "distrib", { enumerable: true, configurable: true,
   get: () => { const p = typeof state !== "undefined" && state && state.profile; return !p || +p.grade >= (p.system === "FR" ? 9 : 11) ? "rectangle4" : undefined; } });
 // 05.12 (demandes de l'enseignant du 04.12, n° 34 et 35) : le pommier (arith, premiers : 9e, 10e, 1re, MP) et la racine-prison
@@ -169,6 +172,10 @@ VISU.lesson.graphefct = "verticale";
 VISU.lesson.trigeq = "horizontale";
 // 06.12 (lot 5) : fonctions racine et inverse (racinv : 1re Collège, 2nde France) : le rectangle qui garde son aire
 VISU.lesson.racinv = "hyperbole";
+// 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis) : composer des fonctions (compo : 2e Collège, Tle France) = tuyaux
+// à la suite ; résoudre graphiquement (ineqgraph : 2e Collège) = signe de la parabole (zéros −2 et 3, −1 et 4, 2 : jamais −2 et 2
+// ni −1 et 3 des défis). Écartés : homog (decale n'a pas la fonction inverse), asymptotes (limite affiche y = 2, réponse d'un défi).
+Object.assign(VISU.lesson, { compo: "tuyaux", ineqgraph: "signe" });
 // 06.12 soir (lot 6) : équation du cercle et distance (cercle, cart : 2e Collège, 2nde et 1re France) : Pythagore du point qui tourne
 Object.assign(VISU.lesson, { cercle: "pythcercle", cart: "pythcercle" });
 // 06.12 soir (lot 6) : triangle quelconque (triaire, sinlaw : 2e Collège, MP) : la charnière

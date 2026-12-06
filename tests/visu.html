@@ -1230,8 +1230,11 @@ box.innerHTML="";const L6rh=VISU.regleh(box);
    ok(box.querySelectorAll("svg .vz-pt").length===R.length&&box.querySelector(".vz-v").textContent===String(R.length),"règle h : points dessinés");L5("règle h "+m+" "+M+" "+k);}
   const att=!(m<-2&&M>-2)&&!(m<2&&M>2);ok(L6rh.injective()===att,"règle h : injectivité "+m+" "+M);}
  ok(box.querySelector(".vz-fin"),"règle h : bilan");ok(!/x²/.test(box.textContent),"règle h : jamais x²");ok(VISU.lesson.bijection==="regleh","règle h : leçon bijection");}
+// lot 6 : visualisations existantes branchées après vérification contre les défis
+ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
+ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…

@@ -29,22 +29,24 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    [8,"volcone","pyrcube"],[9,"volcone","pyrcube,archimede"],[7,"diagr","equilibre"],[7,"vol","tranches"],[7,"eq1","balance"],[7,"eqverif","balance"],[7,"proba","frequence"],[9,"proba","frequence,arbre"],
    [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"],
    /* lot 4 : nouvelles visualisations aussi servies en France */ [9,"eq2","produit"],[9,"eq2fact","produit"],[8,"cercthales","equerre"],[8,"pythrec","charniere"],[12,"denombr","tenues"],[10,"ineq","miroir"],
-   /* lot 5 */ [11,"ineq2","signe"],[11,"tauxvar","fantome"],[10,"racinv","hyperbole"],[10,"probaxiomes","reunion"],[7,"quadri","diagonales"]]){
+   /* lot 5 */ [11,"ineq2","signe"],[11,"tauxvar","fantome"],[10,"racinv","hyperbole"],[10,"probaxiomes","reunion"],[7,"quadri","diagonales"],
+   /* lot 6 */ [10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
  state=Engine.newState({system:"FR",grade:6,track:"college"});SL("proptab");frDom(document.querySelector(".lesson-card"));ok(/€/.test(document.getElementById("vz").textContent),"FR proptab : prix en euros attendus");
  SL("echelle6");frDom(document.querySelector(".lesson-card"));ok(/1\/50\u202f000/.test(document.getElementById("vz").textContent),"FR echelle6 : échelle 1/50 000 attendue");
  for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],
    [11,"eq2","produit"],[11,"cercthales","equerre"],[11,"pythrec","charniere"],[11,"denombr","tenues"],[12,"ineq","miroir"],[12,"transf","decale"],[12,"trigexact","exactes"],[12,"droitesrem","gravite"],
-   /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"],[12,"racinv","hyperbole"],[14,"probaxiomes","reunion"],[9,"quadri","diagonales"]]){
+   /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"],[12,"racinv","hyperbole"],[14,"probaxiomes","reunion"],[9,"quadri","diagonales"],
+   /* lot 6 */ [14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"],[13,"ineqgraph","signe"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  /* lot 5 : produit écrit « × » en France, « · » en Suisse, dans le texte même de la visualisation (FX), avant toute localisation */
- for(const [sy,g,id,re] of [["FR",10,"racinv",/\d × \d/],["CH",12,"racinv",/\d · \d/],["FR",11,"tauxvar",/×/],["CH",14,"tauxvar",/·/]]){state=Engine.newState({system:sy,grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");if(id==="tauxvar")vz.__visu.set(100);
+ for(const [sy,g,id,re] of [["FR",10,"racinv",/\d × \d/],["CH",12,"racinv",/\d · \d/],["FR",11,"tauxvar",/×/],["CH",14,"tauxvar",/·/],/* lot 6 */["FR",12,"eqdiff",/0,8 × y/],["CH",15,"eqdiff",/0,8 · y/],["CH",13,"triaire",/7 · 5/]]){state=Engine.newState({system:sy,grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");if(id==="tauxvar")vz.__visu.set(100);
    ok(re.test(vz.textContent)&&!(sy==="FR"?/\d · \d/:/\d × \d/).test(vz.textContent),sy+" "+id+" : signe du produit « "+vz.textContent.slice(-200)+" »");}
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
 const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-pre.textContent=log.length?log.join("\n"):"ok visu_fr : 34 leçons françaises (dont 6 du lot 4 et 5 du lot 5) (choix, localisation, 360 px), 27 suisses (sans euro, dont les 8 du lot 4 et 10 du lot 5 après « Devine »), × / · par profil";
+pre.textContent=log.length?log.join("\n"):"ok visu_fr : 39 leçons françaises (dont 6 du lot 4, 5 du lot 5 et 5 du lot 6) (choix, localisation, 360 px), 40 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5 et 13 du lot 6 après « Devine »), × / · par profil";
 });
 /* Aperçu à 360 px pour les captures (profil français, dans la leçon, localisée) : visu_fr.html#section=visu_fr_vue&g=6&id=proptab&v=propor&act=Xset:3 */
 Lot.section("visu_fr_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {
