@@ -3109,6 +3109,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Distance du guépard (en m, arrondie à l'unité)", value: v, range: [v - 2, v + 2] },
         reveal: M(V + "\\ \\text{km/h} = " + V + " \\div 3{,}6 \\approx " + N(ms, 1) + "\\ \\text{m/s}") + ". En " + M("9{,}58\\ \\text{s}") + " : " + M(N(ms, 1) + " \\cdot 9{,}58 \\approx " + N(v)) + " m, presque trois fois la distance de Bolt. Mais le guépard ne tient cette vitesse que quelques secondes ; sur un marathon, l'humain gagnerait !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 62) =====================
+  add({ key: "sequoia", fam: "fermi", uses: ["volcone"], outil: "le volume du cône : V = π × r² × h ÷ 3 ; un tronc qui s'affine ressemble plus à un cône qu'à un cylindre.",
+    make() {
+      const forme = pk(["cone", "cyl"]), r = 3.85, h = 84, vc = Math.round((Math.PI * r * r * h) / 3), vy = Math.round(Math.PI * r * r * h), v = forme === "cone" ? vc : vy;
+      return { titre: "Le plus gros arbre du monde", q: "Le séquoia géant « General Sherman », en Californie, mesure environ " + M("84\\ \\text{m}") + " de haut, et son tronc a environ " + M("7{,}7\\ \\text{m}") + " de diamètre à la base. On estime le volume de son tronc en l'imaginant comme " + (forme === "cone" ? "un cône." : "un cylindre (ce qui le surestime, car le tronc s'affine vers le haut)."),
+        bet: { q: "Avec ce calcul, le tronc dépasse-t-il le volume d'une piscine olympique (environ 2'500 m³) ?", choices: ["Oui", "Non"], good: v > 2500 ? 0 : 1 },
+        calc: { label: "Volume estimé (en m³, arrondi à l'unité)", value: v, range: [v - 5, v + 5] },
+        reveal: "Rayon : " + M("7{,}7 \\div 2 = 3{,}85") + " m. " + (forme === "cone" ? "Cône : " + M("\\frac{\\pi \\cdot 3{,}85^2 \\cdot 84}{3} \\approx " + N(vc)) : "Cylindre : " + M("\\pi \\cdot 3{,}85^2 \\cdot 84 \\approx " + N(vy))) + " m³. Les botanistes mesurent environ 1'490 m³ : le vrai tronc est entre le cône et le cylindre. C'est l'arbre le plus volumineux connu." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
