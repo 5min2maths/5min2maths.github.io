@@ -69,9 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque",
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent",
     },
-    COURT: { cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { trigsim: "Agrandir le triangle", echelle: "Échelle", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -170,6 +170,8 @@ Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "par
 VISU.lesson.f2formes = ["parabole", "carre"];
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
+// 06.12 soir (lot 7) : les rapports ne dépendent que de l'angle (triangles semblables)
+VISU.lesson.trigo = ["echelle", "trigsim"];
 // 06.12 (lot 4) : inéquations (ineq : 1re Collège, MP, 2nde France) : multiplier par un négatif retourne la droite
 VISU.lesson.ineq = "miroir";
 // 06.12 (lot 4) : translation d'un graphe (transf : 1re Collège)
@@ -6163,4 +6165,44 @@ VISU._h = (() => {
     Object.assign(ctl, { setR, setG }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { cone });
+
+  // ---------- L7-6. Trigonométrie : agrandir le triangle, les rapports restent (trigo : 1re Collège, MP ; après l'échelle) ----------
+  // Angle α fixe (35°, 50° ou 65° : jamais 30°, 45° ni cos α = 0,6 des défis), hypoténuse de 2 à 10 : les côtés changent, les
+  // rapports opp ÷ hyp, adj ÷ hyp, opp ÷ adj restent ; les triangles déjà vus restent dessinés (agrandissements de sommet A).
+  const trigsim = (box) => {
+    const U = 16, A = [34, 178], st = { a: 35, k: 4, vus: {} };
+    box.innerHTML = `<p class="vz-sens">Pour un même angle, un grand ou un petit triangle rectangle a les mêmes rapports de côtés : ce sont sin, cos et tan.</p>
+      ${modes("vz-a", "angle", [["35", "α = 35°"], ["50", "α = 50°"], ["65", "α = 65°"]], "35")}
+      <svg class="fig vz-fig" viewBox="0 0 320 196" role="img" aria-label="triangles rectangles semblables d'angle alpha"></svg>
+      ${range("vz-k", "Agrandir : hypoténuse", 2, 10, 1, st.k)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-k input");
+    const cotes = (k = st.k) => ({ hyp: k, opp: k * Math.sin(rad(st.a)), adj: k * Math.cos(rad(st.a)) });
+    const ctl = { st, kind: "trigsim", cotes, U, A };
+    const draw = () => {
+      const { hyp, opp, adj } = cotes(), C = [A[0] + adj * U, A[1]], B = [C[0], A[1] - opp * U], fx = FX();
+      (st.vus[st.a] || (st.vus[st.a] = new Set())).add(st.k);
+      let g = "";
+      for (const k of st.vus[st.a]) { if (k === st.k) continue; const c = cotes(k); g += `<polygon class="vz-ombre" points="${A[0]},${A[1]} ${(A[0] + c.adj * U).toFixed(1)},${A[1]} ${(A[0] + c.adj * U).toFixed(1)},${(A[1] - c.opp * U).toFixed(1)}" style="fill:none;stroke:${GRIS};stroke-width:1.2;stroke-dasharray:4 3"/>`; }
+      g += `<polygon points="${A[0]},${A[1]} ${C[0].toFixed(1)},${C[1]} ${B[0].toFixed(1)},${B[1].toFixed(1)}" style="fill:${BLEU};fill-opacity:.12;stroke:none"/>`;
+      g += seg(A, B, "var(--ink)", 2.6, "", "vz-hyp") + seg(B, C, ROUGE, 2.6, "", "vz-opp") + seg(A, C, VERT, 2.6, "", "vz-adj");
+      g += `<polyline points="${(C[0] - 9).toFixed(1)},${C[1]} ${(C[0] - 9).toFixed(1)},${C[1] - 9} ${C[0].toFixed(1)},${C[1] - 9}" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>`;
+      const p = []; for (let i = 0; i <= 10; i++) { const t = rad((st.a * i) / 10); p.push((A[0] + 22 * Math.cos(t)).toFixed(1) + "," + (A[1] - 22 * Math.sin(t)).toFixed(1)); }
+      g += `<polyline points="${p.join(" ")}" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>` + TC(A[0] - 7, A[1] - 3, "α", 13, "var(--ink)", 800, "end");
+      g += TC(C[0] + 7, (B[1] + C[1]) / 2 + 4, "opp", 11, ROUGE, 800, "start") + TC((A[0] + C[0]) / 2, A[1] + 14, "adj", 11, VERT, 800);
+      svg.innerHTML = g;
+      const vus = st.vus[st.a].size, nA = Object.keys(st.vus).filter((a) => st.vus[a].size >= 2).length, fin = vus >= 3 && Object.keys(st.vus).length >= 2 && nA >= 1;
+      const n3 = (v) => v.toFixed(3).replace(".", ",");
+      out.innerHTML = `<div>α = ${st.a}° : hyp = <b>${nb(hyp, 2)}</b>, <span style="color:${ROUGE}">opp ≈ <b>${nb(opp, 2)}</b></span>, <span style="color:${VERT}">adj ≈ <b>${nb(adj, 2)}</b></span></div>`
+        + `<div>opp ÷ hyp ≈ <b class="vz-sin">${n3(Math.sin(rad(st.a)))}</b> ; adj ÷ hyp ≈ <b class="vz-cos">${n3(Math.cos(rad(st.a)))}</b> ; opp ÷ adj ≈ <b class="vz-tan">${n3(Math.tan(rad(st.a)))}</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>Les rapports ne dépendent que de l'angle : sin α = opp ÷ hyp, cos α = adj ÷ hyp, tan α = opp ÷ adj.</b> Les triangles d'un même angle sont des agrandissements les uns des autres (triangles semblables) : on peut donc calculer un côté avec un seul côté et l'angle, par exemple opp = hyp ${fx} sin α.</div>`
+          : `<div class="small muted">${vus < 3 ? "Agrandis le triangle : les côtés changent-ils ? Et les rapports ?" : "Change d'angle : les rapports changent, mais restent fixes quand on agrandit."}</div>`);
+      if (+rk.value !== st.k) rk.value = st.k;
+    };
+    const setK = (v) => { st.k = cl(Math.round(+v), 2, 10); draw(); };
+    const angle = (a) => { st.a = [35, 50, 65].includes(+a) ? +a : 35; presse(box, ".vz-a", st.a); draw(); };
+    segOn(box, ".vz-a", (m) => angle(m)); rk.addEventListener("input", () => setK(rk.value));
+    Object.assign(ctl, { setK, angle }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { trigsim });
 })();

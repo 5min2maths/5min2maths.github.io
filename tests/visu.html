@@ -1309,11 +1309,18 @@ box.innerHTML="";const L7co=VISU.cone(box);
   ok(Math.abs(d-th)<0.2,"cône r="+R+" g="+G+" : angle dessiné "+d.toFixed(2)+" ≠ "+th);ok(Math.abs(Math.hypot(p0[0]-c[0],p0[1]-c[1])-G*L7co.U)<0.05,"cône : rayon du secteur = g");
   ok(Math.abs(th/360*2*Math.PI*G-2*Math.PI*R)<1e-9,"cône : arc = 2πr");ok(box.querySelector(".vz-al").textContent===nbd(R*G)+"π","cône : aire latérale");L5("cône r"+R+" g"+G);}
  ok(!!box.querySelector(".vz-fin"),"cône : bilan");}
+// L7-6. Trigonométrie : côtés dessinés = hyp · sin, hyp · cos ; rapports affichés identiques quand on agrandit ; angles ≠ défis
+box.innerHTML="";const L7tr=VISU.trigsim(box);
+{const lg7=(c)=>lg(box.querySelector("svg .vz-"+c))/L7tr.U;
+ for(const a of [35,50,65]){L7tr.angle(a);const txt=[];for(let k=2;k<=10;k++){L7tr.setK(k);ok(Math.abs(lg7("hyp")-k)<0.01&&Math.abs(lg7("opp")-k*Math.sin(a*Math.PI/180))<0.01&&Math.abs(lg7("adj")-k*Math.cos(a*Math.PI/180))<0.01,"trigo "+a+"° k="+k+" : côtés dessinés");
+   txt.push(["sin","cos","tan"].map((c)=>box.querySelector(".vz-"+c).textContent).join());const o=box.querySelector("svg .vz-opp"),h=box.querySelector("svg .vz-hyp");ok(Math.abs(L7ang(h,box.querySelector("svg .vz-adj"))-a)<0.2,"trigo : angle dessiné");L5("trigo "+a+" "+k);}
+  ok(new Set(txt).size===1,"trigo "+a+"° : les rapports changent en agrandissant");ok(box.querySelectorAll("svg .vz-ombre").length===8,"trigo : triangles déjà vus");}
+ ok(!!box.querySelector(".vz-fin"),"trigo : bilan");L7tr.angle(30);ok(L7tr.st.a!==30,"trigo : 30° (défi) proposé");}
 // lot 7 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; choix en tête ; et par lien #v-…
-const L7LEC=[[11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],/* ensco (perco.js, absent de cette page) : visu_fr.html */[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],];
+const L7LEC=[[11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],/* ensco (perco.js, absent de cette page) : visu_fr.html */[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],[12,"trigo","echelle,trigsim"],];
 {const st0=state;try{for(const [g,id,att] of L7LEC){state=Engine.newState({system:"CH",grade:g,track:g>=15?"mp":"college"});SL(id);const vz=document.getElementById("vz"),bs=[...vz.querySelectorAll(".vz-quel button")],ks=bs.length?bs.map((b)=>b.dataset.v):[vz.__visu&&vz.__visu.kind];
   ok(ks.join()===att,"lot 7 "+g+" "+id+" : "+ks.join()+" ≠ "+att);const last=att.split(",").pop();if(bs.length)bs[bs.length-1].click();ok(vz.__visu&&vz.__visu.kind===last,"lot 7 "+id+" : "+last+" absente");dans360("lot 7 "+id);}}finally{state=st0;}
- for(const k of ["inscrit","diviseurs","ensembles","carre","cone"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
+ for(const k of ["inscrit","diviseurs","ensembles","carre","cone","trigsim"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");
