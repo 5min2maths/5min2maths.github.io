@@ -1192,8 +1192,17 @@ box.innerHTML="";const L6ch=VISU.champ(box);
   ok(box.querySelectorAll("svg .vz-trace").length<=4,"champ : 4 anciennes courbes au plus");ok(box.querySelector(".vz-fin"),"champ "+m+" : bilan");}
  L6ch.mode("eq");ok(L6ch.fp(5)===0&&box.querySelector("svg .vz-equi"),"champ : équilibre y = 5");ok(Math.abs(L6ch.sol(1,30)-5)<1e-6&&Math.abs(L6ch.sol(9,30)-5)<1e-6,"champ : les solutions tendent vers 5");
  ok(!/y' = 2y|−0,5|20 °C|−2y \+ 6/.test(box.textContent),"champ : jamais le Devine ni les défis");ok(VISU.lesson.eqdiff==="champ","champ : leçon eqdiff");}
+// L6-4. Pizza : n parts, angle au centre mesuré sur le dessin, deux demi-angles de base = angle intérieur ; jamais 5, 6, 9
+box.innerHTML="";const L6pz=VISU.pizza(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const n of L6pz.NS)for(const e of [0,0.5,1]){ok(L6pz.setN(n),"pizza : n = "+n);L6pz.setE(e);const ps=[...box.querySelectorAll("svg .vz-part")];ok(ps.length===n,"pizza "+n+" : "+ps.length+" parts");
+   const pts=ps[0].getAttribute("points").split(" ").map((s)=>s.split(",").map(Number)),[O,A,B]=pts,ang=(V,p,q)=>{const u=[p[0]-V[0],p[1]-V[1]],v=[q[0]-V[0],q[1]-V[1]];return Math.acos((u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v))*180/Math.PI;};
+   ok(Math.abs(ang(O,A,B)-360/n)<0.2,"pizza "+n+" : angle au centre dessiné "+ang(O,A,B));ok(Math.abs(2*ang(B,O,A)-(180-360/n))<0.3,"pizza "+n+" : deux angles de base ≠ angle intérieur");
+   ok(box.querySelector(".vz-v").textContent===VISU._h.nb(360/n,2)+"°"&&box.querySelector(".vz-ai").textContent===VISU._h.nb(180-360/n,2)+"°","pizza "+n+" : valeurs");ok(box.querySelectorAll("svg .vz-ab").length===2,"pizza : deux demi-angles");L5("pizza "+n+" "+e);}
+ for(const n of [5,6,9])ok(!L6pz.setN(n)&&!box.querySelector('.vz-n button[data-m="'+n+'"]'),"pizza : n = "+n+" proposé (défi ou Devine)");ok(!/\b(72|108|140)°/.test(box.textContent),"pizza : valeur des défis");
+ ok(box.querySelector(".vz-fin"),"pizza : bilan");ok(VISU.lesson.polyreg==="pizza","pizza : leçon polyreg");}
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…

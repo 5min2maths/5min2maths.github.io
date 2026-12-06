@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -110,6 +110,8 @@ VISU.lesson.denombr = "tenues";
 VISU.lesson.airepyr = "apotheme";
 // 06.12 (lot 5) : quadrilatères particuliers (quadri : 9e CO, 5e France) : ce sont les diagonales qui décident
 VISU.lesson.quadri = "diagonales";
+// 06.12 soir (lot 6) : polygones réguliers (polyreg : 10e CO) : les parts de pizza
+VISU.lesson.polyreg = "pizza";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5547,4 +5549,49 @@ VISU._h = (() => {
     st.vus.eq.add(st.y0); Object.assign(ctl, { setY, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { champ });
+
+  // ---------- L6-4. Polygone régulier : les parts de pizza (polyreg : 10e CO, 5e France) ----------
+  // Polygone régulier à n côtés découpé du centre en n triangles isocèles (« parts ») : n angles au centre font un tour, 360 ÷ n ;
+  // à chaque sommet, deux demi-angles de base de deux parts voisines se rejoignent : angle intérieur = 180° − angle au centre.
+  // L'élève choisit n et écarte les parts (curseur). n = 5, 6 et 9 jamais proposés (défis : 72°, 108°, 140° ; Devine : 120°).
+  const pizza = (box) => {
+    const NS = [3, 4, 7, 8, 10, 12], cx = 160, cy = 104, R = 78;
+    const st = { n: 8, e: 0, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Un polygone régulier, c'est une pizza : n parts égales autour du centre. Les angles au centre font un tour ; à chaque sommet, deux bords de parts se rejoignent.</p>
+      ${modes("vz-n", "Nombre de côtés", NS.map((n) => [String(n), String(n)]), "8")}
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="polygone régulier découpé en triangles depuis le centre" style="touch-action:none"></svg>
+      ${range("vz-e", "Écarter les parts", 0, 1, 0.05, st.e)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), re = box.querySelector(".vz-e input");
+    const ctl = { st, kind: "pizza", NS, centre: () => 360 / st.n, interieur: () => 180 - 360 / st.n };
+    const arc = (c, r, a0, a1, col, cls) => { const p = []; for (let k = 0; k <= 16; k++) { const a = a0 + ((a1 - a0) * k) / 16; p.push([c[0] + r * Math.cos(a), c[1] - r * Math.sin(a)]); } return `<path${cls ? ` class="${cls}"` : ""} d="M${c[0].toFixed(1)},${c[1].toFixed(1)} L${P(p).replace(/ /g, " L")} Z" style="fill:${col};fill-opacity:.45;stroke:${col};stroke-width:1"/>`; };
+    // secteur au sommet V entre les directions V→p et V→q (le plus petit angle)
+    const arcV = (V, p, q, r, col, cls) => { const t1 = Math.atan2(-(p[1] - V[1]), p[0] - V[0]); let dt = Math.atan2(-(q[1] - V[1]), q[0] - V[0]) - t1; while (dt > Math.PI) dt -= 2 * Math.PI; while (dt < -Math.PI) dt += 2 * Math.PI; return arc(V, r, t1, t1 + dt, col, cls); };
+    const draw = () => {
+      const n = st.n, a = (2 * Math.PI) / n, off = Math.PI / 2 - a / 2, gap = 14 * st.e, ac = 360 / n, ai = 180 - ac;
+      let g = "";
+      for (let k = 0; k < n; k++) {
+        const m = off + a * k + a / 2, d = [gap * Math.cos(m), -gap * Math.sin(m)], O = [cx + d[0], cy + d[1]];
+        const A = [O[0] + R * Math.cos(off + a * k), O[1] - R * Math.sin(off + a * k)], B = [O[0] + R * Math.cos(off + a * (k + 1)), O[1] - R * Math.sin(off + a * (k + 1))];
+        g += `<polygon points="${P([O, A, B])}" class="vz-part" style="fill:${k % 2 ? "#fff3d6" : "#ffe8b0"};stroke:${ORF};stroke-width:1.4"/>`;
+        if (k === 0) g += arc(O, 18, off, off + a, ROUGE, "vz-ac");
+        // les deux demi-angles de base qui se rejoignent au sommet commun des parts 0 et 1 (en haut à gauche)
+        if (k === 0) g += arcV(B, O, A, 16, VERT, "vz-ab");
+        if (k === 1) g += arcV(A, O, B, 16, VERT, "vz-ab");
+      }
+      g += fond(8, 6, 116, 34) + TC(12, 20, "au centre : " + nb(ac, 2) + "°", 11.5, ROUGE, 800, "start") + TC(12, 35, "au sommet : " + nb(ai, 2) + "°", 11.5, VERT, 800, "start");
+      svg.innerHTML = g;
+      const fx = FX(), fin = st.vus.size >= 3;
+      out.innerHTML = `<div>${n} parts : angle au centre = 360° ÷ ${n} = <b style="color:${ROUGE}" class="vz-v">${nb(ac, 2)}°</b></div>`
+        + `<div>Chaque part est isocèle : ses deux angles de base valent (180° − ${nb(ac, 2)}°) ÷ 2. Au sommet, deux d'entre eux se rejoignent : angle intérieur = 180° − ${nb(ac, 2)}° = <b style="color:${VERT}" class="vz-ai">${nb(ai, 2)}°</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>Angle au centre = 360° ÷ n ; angle intérieur = 180° − angle au centre.</b> Plus il y a de côtés, plus l'angle au centre est petit et l'angle intérieur proche de 180° : le polygone ressemble à un cercle. (n ${fx} angle au centre = 360°.)</div>`
+          : `<div class="small muted">Change le nombre de côtés et écarte les parts : au sommet, les deux angles verts forment l'angle intérieur.</div>`);
+      if (+re.value !== st.e) re.value = st.e;
+    };
+    const setN = (n) => { n = +n; if (!NS.includes(n)) return false; st.n = n; st.vus.add(n); presse(box, ".vz-n", n); draw(); return true; };
+    const setE = (e) => { st.e = cl(+e, 0, 1); draw(); };
+    segOn(box, ".vz-n", (m) => setN(m)); re.addEventListener("input", () => setE(re.value));
+    st.vus.add(st.n); Object.assign(ctl, { setN, setE }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { pizza });
 })();
