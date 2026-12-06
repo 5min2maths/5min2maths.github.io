@@ -1227,6 +1227,297 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Probabilité de deviner en 3 essais au hasard (en %)", value: v },
         reveal: "Codes possibles : " + M("10^{" + n + "} = " + N(codes)) + ". Trois essais au hasard : " + M("\\dfrac{3}{" + N(codes) + "}") + ", soit " + pc(v) + ". Deux chiffres de plus multiplient le nombre de codes par 100. Mais un code « 1234 » ou une date de naissance se devine bien plus vite : le hasard ne protège que si on l'utilise." };
     } });
+  // ===================== 06.12 (agent /contenu, lot 2 de trésors : arnaques et paradoxes d'abord) =====================
+  // Sources : réduflation (Office fédéral de
+  // la consommation, Banque de France 2023) ; risque relatif / absolu (G. Gigerenzer, Calculated Risks, 2002) ; moyenne pondérée,
+  // coût par page des imprimantes (Which?, 2023 ; tests de consommateurs) ; paradoxe de l'inspection (S. Feld, 1991 ; A. Downey, Probably Overthinking It, 2023) ;
+  // paradoxe de la pièce qui roule (question du SAT de mai 1982, corrigée par le College Board) ; paradoxe de l'escalier ;
+  // problème du chevalier de Méré (lettres Pascal–Fermat, 1654) ; pont qui se bombe (exercice classique de dilatation) ;
+  // pente en % = tan de l'angle (signalisation routière) ; rue la plus raide (Ffordd Pen Llech, Guinness 2019, environ 37 %).
+  add({ key: "reduflation", fam: "arnaque", uses: ["pct"], outil: "les pourcentages et le prix au kilo : quand la quantité baisse à prix égal, le prix au kilo monte de plus que la quantité perdue.",
+    make() {
+      const [obj, m0, m1] = pk([["paquet de biscuits", 250, 200], ["paquet de café", 500, 450], ["lot de yaourts", 600, 500], ["sachet de chips", 175, 150], ["paquet de céréales", 750, 600]]);
+      const P = pk([2.5, 3.2, 3.9, 4.5, 5.8]), perte = Math.round((1000 * (m0 - m1)) / m0) / 10, v = Math.round(1000 * (m0 / m1 - 1)) / 10;
+      return { titre: "Le paquet qui rétrécit", q: "Un " + obj + " coûte toujours " + chf(P) + ", mais il contient maintenant " + M(N(m1) + "\\ \\text{g}") + " au lieu de " + M(N(m0) + "\\ \\text{g}") + ". Le fabricant : « Nos prix n'ont pas bougé ! »",
+        bet: { q: "La quantité baisse de " + N(perte).replace("{,}", ",") + " %. Le prix au kilo augmente…", choices: ["de moins de " + N(perte).replace("{,}", ",") + " %", "d'exactement " + N(perte).replace("{,}", ",") + " %", "de plus de " + N(perte).replace("{,}", ",") + " %"], good: 2 },
+        calc: { label: "Hausse du prix au kilo (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Prix au kilo avant : " + M(N(P) + " \\div " + N(m0 / 1000) + " \\approx " + N(P / (m0 / 1000), 2)) + " ; après : " + M(N(P) + " \\div " + N(m1 / 1000) + " \\approx " + N(P / (m1 / 1000), 2)) + ". Rapport : " + M("\\frac{" + m0 + "}{" + m1 + "} \\approx " + N(m0 / m1, 3)) + ", soit " + pc(v) + " de plus. On appelle cela la « réduflation » : regarder le prix au kilo, toujours affiché en magasin." };
+    } });
+  add({ key: "inverse", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : « p % de plus » et « p % de moins » ne se calculent pas sur la même base.",
+    make() {
+      const p = pk([20, 25, 50, 60, 100]), B = pk([8, 10, 12, 20]), A = (B * (100 + p)) / 100, v = Math.round((1000 * p) / (100 + p)) / 10;
+      const obj = pk([["téléphone", "d'autonomie", "h"], ["trottinette", "d'autonomie", "km"], ["ordinateur portable", "d'autonomie", "h"]]);
+      return { titre: "Plus pour l'un, moins pour l'autre", q: "Le " + obj[0] + " A a " + pc(p) + " " + obj[1] + " de plus que le B : " + M(N(A) + "\\ \\text{" + obj[2] + "}") + " contre " + M(N(B) + "\\ \\text{" + obj[2] + "}") + ". Le vendeur : « Donc le B a " + p + " % de moins que le A. »",
+        bet: { q: "Le vendeur a-t-il raison ?", choices: ["Oui, c'est symétrique", "Non : le B a moins de " + p + " % de moins", "Non : le B a plus de " + p + " % de moins"], good: 1 },
+        calc: { label: "De combien de % le B est-il en dessous du A ? (au dixième)", value: v, round: 0.1 },
+        reveal: "L'écart vaut " + M(N(A) + " - " + N(B) + " = " + N(A - B)) + ". Par rapport au B (la base du « de plus ») : " + M(N(A - B) + " \\div " + N(B)) + " = " + pc(p) + ". Par rapport au A (la base du « de moins ») : " + M(N(A - B) + " \\div " + N(A) + " \\approx " + N((A - B) / A, 3)) + ", soit " + pc(v) + ". Même écart, bases différentes." };
+    } });
+  add({ key: "moisofferts", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : la réduction se calcule sur le total de l'année (12 mois), pas sur 10.",
+    make() {
+      const k = pk([1, 2, 3]), dit = 10 * k, v = Math.round((1000 * k) / 12) / 10, m = pk([9.9, 12.9, 15, 19.9]);
+      return { titre: "Des mois offerts", q: "Un abonnement coûte " + chf(m) + " par mois. La publicité : « Abonnement annuel : " + (k === 1 ? "1 mois offert" : k + " mois offerts") + ", soit " + dit + " % de réduction ! »",
+        bet: { q: "Cette publicité dit-elle vrai ?", choices: ["Oui, c'est bien " + dit + " %", "Arnaque : la réduction est plus petite", "Arnaque : la réduction est plus grande"], good: 1 },
+        calc: { label: "Réduction réelle (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "On paie " + (12 - k) + " mois sur 12 : on économise " + M("\\frac{" + k + "}{12} \\approx " + N(k / 12, 3)) + " du prix, soit " + pc(v) + ", pas " + dit + " %. En francs : " + M(N(k) + " \\cdot " + N(m)) + " = " + chf(r6(k * m)) + " économisés sur " + chf(r6(12 * m)) + "." };
+    } });
+  add({ key: "risque", fam: "arnaque", uses: ["pct", "proba"], outil: "les probabilités : un risque « doublé » peut rester minuscule ; on compare toujours les nombres de cas (risque absolu).",
+    make() {
+      const a = pk([2, 3, 5, 8]), n = pk([20000, 50000, 100000]), v = (n * a) / 10000;
+      return { titre: "Risque doublé !", q: "Un article titre : « Ce médicament DOUBLE le risque d'un effet secondaire ! » L'étude dit : cet effet touche " + a + " personnes sur " + M("10\\text{'}000") + " sans le médicament, et " + 2 * a + " sur " + M("10\\text{'}000") + " avec.",
+        bet: { q: "« Risque doublé » veut dire ici…", choices: ["qu'une personne sur deux sera touchée", "que le risque passe de " + N(a / 100).replace("{,}", ",") + " % à " + N(a / 50).replace("{,}", ",") + " %", "que le médicament est dangereux pour tout le monde"], good: 1 },
+        calc: { label: "Si " + T(n) + " personnes prennent le médicament, combien de cas en plus qu'avant ?", value: v },
+        reveal: "Avant : " + M(N(n) + " \\cdot \\frac{" + a + "}{10\\text{'}000} = " + N(v)) + " cas ; après : " + M(N(2 * v)) + " cas. Il y a " + M(N(v)) + " cas de plus sur " + T(n) + " personnes. Le risque relatif double (+100 %), mais le risque absolu passe de " + N(a / 100).replace("{,}", ",") + " % à " + N(a / 50).replace("{,}", ",") + " % : il faut les deux chiffres pour juger." };
+    } });
+  add({ key: "testeurs", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : un pourcentage calculé sur très peu de personnes change beaucoup dès qu'une seule personne change d'avis.",
+    make() {
+      const [n, p] = pk([[5, 80], [5, 60], [10, 70], [10, 90], [20, 85], [25, 92]]), v = (n * p) / 100, s = Math.round(1000 / n) / 10;
+      return { titre: "Recommandé par " + p + " % des testeurs", q: "Sur la boîte : « " + p + " % des testeurs recommandent ce produit ! » En tout petit : « étude menée auprès de " + n + " personnes ».",
+        bet: { q: "Ce chiffre prouve-t-il que le produit est bon ?", choices: ["Oui, " + p + " %, c'est beaucoup", "Non : avec si peu de testeurs, le hasard pèse lourd", "Non : " + p + " %, c'est trop peu"], good: 1 },
+        calc: { label: "Combien de testeurs recommandent le produit ?", value: v },
+        reveal: M(N(n) + " \\cdot " + N(p / 100) + " = " + N(v)) + " personnes. Si une seule personne avait changé d'avis, le pourcentage aurait bougé de " + M("100 \\div " + n + " = " + N(s)) + " points. Un sondage sérieux interroge en général plus de " + M("1\\text{'}000") + " personnes, choisies au hasard." };
+    } });
+  add({ key: "tapis", fam: "arnaque", uses: ["simil"], outil: "l'agrandissement : quand les longueurs sont multipliées par 2, l'aire est multipliée par 4.",
+    make() {
+      const [a, b] = pk([[1, 1.5], [1.2, 1.8], [0.8, 1.2], [1.4, 2]]), P = pk([60, 80, 90, 120]), v = Math.round((3 * P * 100) / (4 * a * b)) / 100;
+      return { titre: "Deux fois plus grand, trois fois plus cher", q: "Un tapis de " + M(N(a) + "\\ \\text{m} \\times " + N(b) + "\\ \\text{m}") + " coûte " + chf(P) + ". Le modèle « deux fois plus grand », de " + M(N(2 * a) + "\\ \\text{m} \\times " + N(2 * b) + "\\ \\text{m}") + ", coûte " + chf(3 * P) + ". Un client râle : « 3 fois plus cher pour 2 fois plus grand, c'est du vol ! »",
+        bet: { q: "Le grand tapis est-il trop cher ?", choices: ["Oui : il coûte 3 fois plus pour 2 fois plus de tapis", "Non : il a 4 fois plus de surface, son m² est moins cher", "C'est exactement le même prix au m²"], good: 1 },
+        calc: { label: "Prix d'un m² du grand tapis (en CHF, au centime)", value: v, round: 0.01 },
+        reveal: "Petit : " + M(N(a) + " \\cdot " + N(b) + " = " + N(a * b)) + " m². Grand : " + M(N(2 * a) + " \\cdot " + N(2 * b) + " = " + N(4 * a * b)) + " m², 4 fois plus. Prix du m² : " + M(N(3 * P) + " \\div " + N(4 * a * b) + " \\approx " + N(v)) + " CHF pour le grand, contre " + M(N(P) + " \\div " + N(a * b) + " \\approx " + N(P / (a * b), 2)) + " CHF pour le petit." };
+    } });
+  add({ key: "moyclasses", fam: "arnaque", uses: ["diagr"], outil: "la moyenne pondérée : la moyenne de deux groupes de tailles différentes n'est pas la moyenne des deux moyennes.",
+    make() {
+      const nA = pk([24, 22, 20]), nB = pk([8, 10, 12]), mA = pk([28, 31, 34]), mB = pk([38, 41, 44]), v = Math.round((100 * (nA * mA + nB * mB)) / (nA + nB)) / 100, fausse = (mA + mB) / 2;
+      return { titre: "La moyenne de l'école", q: "À un concours noté sur 50 points, les " + nA + " élèves de la classe A ont une moyenne de " + M(N(mA)) + ", les " + nB + " élèves de la classe B une moyenne de " + M(N(mB)) + ". Le journal de l'école annonce : « Moyenne générale : " + N(fausse).replace("{,}", ",") + " ! »",
+        bet: { q: "La vraie moyenne de tous les élèves est…", choices: ["bien " + N(fausse).replace("{,}", ",") + ", la moyenne des deux moyennes", "plus proche de la moyenne de la classe A (la plus nombreuse)", "plus proche de la moyenne de la classe B"], good: 1 },
+        calc: { label: "Vraie moyenne de tous les élèves (au centième)", value: v, round: 0.01 },
+        reveal: "Total des points : " + M(nA + " \\cdot " + mA + " + " + nB + " \\cdot " + mB + " = " + N(nA * mA + nB * mB)) + " ; nombre d'élèves : " + (nA + nB) + ". Moyenne : " + M(N(nA * mA + nB * mB) + " \\div " + (nA + nB) + " \\approx " + N(v)) + ". La grande classe pèse plus : chaque élève compte autant, pas chaque classe." };
+    } });
+  add({ key: "encre", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : le vrai coût d'une imprimante, c'est le coût par page, cartouches comprises, sur toute sa durée de vie.",
+    make() {
+      const [Pi, C, n] = pk([[49, 25, 200], [59, 32, 250], [39, 28, 160], [79, 35, 400]]), pages = pk([1000, 1500, 2000]), v = Math.round(Pi + (pages / n) * C);
+      return { titre: "L'imprimante bon marché", q: "Une imprimante coûte seulement " + chf(Pi) + ". Une cartouche d'encre coûte " + chf(C) + " et imprime environ " + M(N(n)) + " pages. Tu comptes imprimer " + T(pages) + " pages pendant sa vie.",
+        bet: { q: "Sur toute la durée, ce qui coûte le plus cher, c'est…", choices: ["l'imprimante", "l'encre", "les deux à peu près autant"], good: 1 },
+        calc: { label: "Coût total : imprimante et cartouches (en CHF)", value: v },
+        reveal: "Cartouches : " + M(N(pages) + " \\div " + n + " = " + N(pages / n)) + ", soit " + M(N(pages / n) + " \\cdot " + C + " = " + N((pages / n) * C)) + " CHF. Total : " + M(Pi + " + " + N((pages / n) * C) + " = " + N(v)) + " CHF, soit environ " + M(N((100 * v) / pages, 1)) + " centimes par page. L'imprimante est presque donnée : le fabricant se rattrape sur l'encre." };
+    } });
+  add({ key: "assurance", fam: "arnaque", uses: ["pct", "proba"], outil: "les probabilités : comparer ce que coûte l'assurance au coût moyen du risque (probabilité · coût de la réparation).",
+    make() {
+      const m = pk([7, 8, 9, 10]), mois = 24, R0 = pk([200, 250, 300]), p = pk([10, 15, 20]), v = m * mois, moy = (R0 * p) / 100;
+      return { titre: "L'assurance du téléphone", q: "Pour ton nouveau téléphone, le vendeur propose une assurance casse à " + chf(m) + " par mois pendant 2 ans. Une réparation d'écran coûte environ " + chf(R0) + ", et environ " + pc(p) + " des téléphones ont l'écran cassé en 2 ans.",
+        bet: { q: "En moyenne, cette assurance est…", choices: ["une bonne affaire pour toi", "une bonne affaire pour l'assureur", "sans gagnant ni perdant"], good: 1 },
+        calc: { label: "Prix total de l'assurance sur 2 ans (en CHF)", value: v },
+        reveal: "Assurance : " + M(m + " \\cdot 24 = " + N(v)) + " CHF. Coût moyen d'une casse : " + M(N(p / 100) + " \\cdot " + R0 + " = " + N(moy)) + " CHF par téléphone. En moyenne, on paie " + M(N(v / moy, 1)) + " fois plus que le risque : c'est ainsi que les assureurs gagnent de l'argent. Une assurance protège d'une perte trop lourde, pas d'une petite réparation." };
+    } });
+  add({ key: "bus", fam: "paradoxe", uses: ["proba"], outil: "la moyenne pondérée par la durée : en arrivant au hasard, on tombe plus souvent dans les longs intervalles (paradoxe de l'inspection).",
+    make() {
+      const a = pk([4, 5, 6, 8]), b = 20 - a, v = Math.round((100 * (a * a + b * b)) / (2 * (a + b))) / 100;
+      return { titre: "Le bus en retard", q: "À ton arrêt, il passe un bus toutes les 10 minutes en moyenne, mais irrégulièrement : les écarts entre deux bus valent tour à tour " + M(a + "\\ \\text{min}") + " et " + M(b + "\\ \\text{min}") + ". Tu arrives à l'arrêt au hasard.",
+        bet: { q: "En moyenne, tu attends…", choices: ["5 minutes, la moitié de 10", "plus de 5 minutes", "moins de 5 minutes"], good: 1 },
+        calc: { label: "Attente moyenne (en min, au centième)", value: v, round: 0.01 },
+        reveal: "Sur 20 minutes, tu tombes dans l'écart de " + b + " min avec la probabilité " + M("\\frac{" + b + "}{20}") + " (attente moyenne " + M(N(b / 2)) + " min), et dans celui de " + a + " min avec la probabilité " + M("\\frac{" + a + "}{20}") + " (attente moyenne " + M(N(a / 2)) + " min). " + M("\\frac{" + b + "}{20} \\cdot " + N(b / 2) + " + \\frac{" + a + "}{20} \\cdot " + N(a / 2) + " \\approx " + N(v)) + " min. On arrive plus souvent pendant les longs trous : c'est pourquoi on a l'impression que le bus est toujours en retard." };
+    } });
+  add({ key: "pieceroule", fam: "paradoxe", uses: ["disque"], outil: "le périmètre du cercle : le centre de la pièce qui roule parcourt un cercle de rayon (R + r), pas de rayon R.",
+    make() {
+      const k = pk([2, 3, 4, 5]), v = k + 1;
+      return { titre: "La pièce qui roule", q: "On fait rouler, sans glisser, une pièce de monnaie tout autour d'une autre pièce identique, posée à plat, jusqu'à revenir au départ.",
+        bet: { q: "Combien de tours sur elle-même la pièce qui roule a-t-elle faits ?", choices: ["1 tour", "2 tours", "un demi-tour"], good: 1 },
+        calc: { label: "Et autour d'un disque de rayon " + k + " fois plus grand que la pièce : combien de tours ?", value: v },
+        reveal: "Le centre de la pièce (rayon r) tourne autour du disque (rayon " + k + "r) sur un cercle de rayon " + M(k + "r + r = " + v + "r") + ". Il parcourt " + M("2\\pi \\cdot " + v + "r") + ", et chaque tour de la pièce correspond à " + M("2\\pi r") + " : " + M(v) + " tours, un de plus qu'on ne le croit. En 1982, une question de ce type dans l'examen américain SAT n'avait pas la bonne réponse parmi les choix proposés : un élève l'a remarqué." };
+    } });
+  add({ key: "escalier", fam: "paradoxe", uses: ["pyth"], outil: "le théorème de Pythagore, et une mise en garde : une ligne en escalier, même très fine, garde sa longueur ; elle ne tend pas vers la diagonale.",
+    make() {
+      const [a, b, c] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), n = pk([10, 100, 1000]);
+      return { titre: "L'escalier infini", q: "Un chemin descend d'un coin à l'autre d'un pré rectangulaire de " + M(a + "\\ \\text{m} \\times " + b + "\\ \\text{m}") + " en " + M(N(n)) + " petites marches (un bout horizontal, un bout vertical, et ainsi de suite).",
+        bet: { q: "Avec des marches de plus en plus petites, la longueur du chemin…", choices: ["se rapproche de la diagonale", "reste toujours égale à " + (a + b) + " m", "devient infinie"], good: 1 },
+        calc: { label: "Longueur de la diagonale du pré (en m)", value: c },
+        reveal: "Tous les bouts horizontaux ensemble font " + a + " m, tous les bouts verticaux " + b + " m : le chemin mesure " + M(a + " + " + b + " = " + (a + b)) + " m, quel que soit le nombre de marches. La diagonale mesure " + M("\\sqrt{" + a + "^2 + " + b + "^2} = " + c) + " m. L'escalier ressemble de plus en plus à la diagonale, mais sa longueur ne change pas : « ressembler » ne suffit pas en maths." };
+    } });
+  add({ key: "mere", fam: "paradoxe", uses: ["proba", "puiss"], outil: "les probabilités : « au moins une fois » se calcule par l'événement contraire, 1 − (probabilité de ne jamais réussir).",
+    make() {
+      const two = R.rand() < 0.5, v = two ? Math.round(1000 * (1 - (35 / 36) ** 24)) / 10 : Math.round(1000 * (1 - (5 / 6) ** 4)) / 10;
+      return { titre: "Le pari du chevalier de Méré", q: "Au XVII<sup>e</sup> siècle, le chevalier de Méré, joueur passionné, pose deux paris : obtenir au moins un 6 en lançant 4 fois un dé, ou obtenir au moins un double 6 en lançant 24 fois deux dés. Il pense que c'est la même chose. Pascal et Fermat lui répondent en 1654.",
+        bet: { q: two ? "Obtenir au moins un double 6 en 24 lancers de deux dés : est-ce plus d'une chance sur deux ?" : "Obtenir au moins un 6 en 4 lancers d'un dé : est-ce plus d'une chance sur deux ?", choices: ["plus d'une chance sur deux", "exactement une chance sur deux", "moins d'une chance sur deux"], good: two ? 2 : 0 },
+        calc: { label: (two ? "Probabilité d'au moins un double 6 en 24 lancers" : "Probabilité d'au moins un 6 en 4 lancers") + " (en %, au dixième)", value: v, round: 0.1 },
+        reveal: two ? "Pas de double 6 en un lancer : " + M("\\frac{35}{36}") + " ; en 24 lancers : " + M("\\left(\\frac{35}{36}\\right)^{24} \\approx 0{,}509") + ". Au moins un double 6 : " + M("1 - 0{,}509 \\approx 0{,}491") + ", soit " + pc(v) + " : un peu moins d'une chance sur deux, alors que l'autre pari (un 6 en 4 lancers) gagne dans 51,8 % des cas." : "Pas de 6 en un lancer : " + M("\\frac{5}{6}") + " ; en 4 lancers : " + M("\\left(\\frac{5}{6}\\right)^{4} \\approx 0{,}482") + ". Au moins un 6 : " + M("1 - 0{,}482 \\approx 0{,}518") + ", soit " + pc(v) + " : un peu plus d'une chance sur deux, alors que l'autre pari (un double 6 en 24 lancers) ne gagne que dans 49,1 % des cas." };
+    } });
+  add({ key: "trainlong", fam: "paradoxe", uses: ["vitesse"], outil: "la vitesse : pour sortir entièrement, l'arrière du train doit parcourir la longueur du tunnel PLUS la longueur du train.",
+    make() {
+      const L = pk([200, 300, 400]), Tu = pk([1000, 1500, 2000]), v = pk([72, 90, 108]), ms = v / 3.6, t = Math.round((10 * (L + Tu)) / ms) / 10;
+      return { titre: "Le train dans le tunnel", q: "Un train de " + M(L + "\\ \\text{m}") + " roule à " + M(v + "\\ \\text{km/h}") + " (soit " + M(N(ms) + "\\ \\text{m/s}") + ") et traverse un tunnel de " + M(N(Tu) + "\\ \\text{m}") + ".",
+        bet: { q: "Entre l'entrée de la locomotive dans le tunnel et la sortie du dernier wagon, le train parcourt…", choices: [N(Tu).replace("\\text{'}", "'") + " m", N(Tu + L).replace("\\text{'}", "'") + " m", N(Tu - L).replace("\\text{'}", "'") + " m"], good: 1 },
+        calc: { label: "Durée de la traversée complète (en s, au dixième)", value: t, round: 0.1 },
+        reveal: "La locomotive parcourt le tunnel (" + T(Tu) + " m), puis le train doit encore en sortir entièrement (" + L + " m) : " + M(N(Tu) + " + " + L + " = " + N(Tu + L)) + " m. Durée : " + M(N(Tu + L) + " \\div " + N(ms) + " \\approx " + N(t)) + " s." };
+    } });
+  add({ key: "pontbombe", fam: "paradoxe", uses: ["pyth"], outil: "le théorème de Pythagore : un tout petit allongement de l'hypoténuse peut produire une grande hauteur.",
+    make() {
+      const d = pk([0.5, 1, 2]), h = Math.round(10 * Math.sqrt((500 + d / 2) ** 2 - 500 ** 2)) / 10;
+      return { titre: "Le rail qui se bombe", q: "Un rail de " + M("1\\ \\text{km}") + ", fixé à ses deux bouts, s'allonge de " + M(N(d * 100) + "\\ \\text{cm}") + " sous l'effet de la chaleur. On imagine qu'il se soulève en son milieu en formant deux segments droits.",
+        bet: { q: "De combien le milieu du rail se soulève-t-il ?", choices: ["de quelques centimètres", "d'environ un mètre", "de plus de 10 mètres"], good: 2 },
+        calc: { label: "Hauteur du milieu (en m, au dixième)", value: h, round: 0.1 },
+        reveal: "Chaque moitié est l'hypoténuse d'un triangle rectangle : base " + M("500\\ \\text{m}") + ", hypoténuse " + M(N(500 + d / 2) + "\\ \\text{m}") + ". " + M("h = \\sqrt{" + N(500 + d / 2) + "^2 - 500^2} \\approx " + N(h)) + " m ! C'est pourquoi on laisse des joints de dilatation entre les rails et dans les ponts." };
+    } });
+  add({ key: "pente100", fam: "paradoxe", uses: ["trigo"], outil: "la trigonométrie : une pente en % est la tangente de l'angle (montée ÷ distance horizontale), pas une fraction d'angle droit.",
+    make() {
+      const p = pk([10, 15, 25, 35, 50, 100]), v = Math.round((10 * Math.atan(p / 100) * 180) / Math.PI) / 10;
+      return { titre: "Une pente à 100 %", q: "Sur les panneaux routiers, une pente de " + pc(p) + " veut dire qu'on monte de " + M(p + "\\ \\text{m}") + " pour " + M("100\\ \\text{m}") + " parcourus à l'horizontale.",
+        bet: { q: "Une pente de 100 %, c'est…", choices: ["un mur vertical (90°)", "un angle de 45°", "un angle de 60°"], good: 1 },
+        calc: { label: "Angle d'une pente de " + p + " % avec l'horizontale (en degrés, au dixième)", value: v, round: 0.1 },
+        reveal: M("\\tan \\alpha = \\frac{" + p + "}{100}") + ", donc " + M("\\alpha \\approx " + N(v)) + "°. Une pente de 100 % monte de 100 m pour 100 m : c'est 45°, pas un mur. La rue la plus raide du monde, au pays de Galles, fait environ 37 %, soit à peine plus de 20°." };
+    } });
+  add({ key: "cuilleres", fam: "paradoxe", uses: ["prop"], outil: "la proportionnalité et un raisonnement de conservation : chaque verre garde son volume, donc ce qui est parti est remplacé par autant de l'autre liquide.",
+    make() {
+      const V = pk([200, 250, 300]), s = pk([10, 20, 25, 50]), v = Math.round((100 * s * V) / (V + s)) / 100;
+      return { titre: "L'eau et le sirop", q: "Un verre contient " + M(V + "\\ \\text{mL}") + " d'eau, un autre " + M(V + "\\ \\text{mL}") + " de sirop pur. On verse une cuillère de " + M(s + "\\ \\text{mL}") + " de sirop dans l'eau, on mélange bien, puis on reverse une cuillère de " + M(s + "\\ \\text{mL}") + " de ce mélange dans le sirop.",
+        bet: { q: "À la fin, y a-t-il plus de sirop dans l'eau ou plus d'eau dans le sirop ?", choices: ["plus de sirop dans l'eau", "plus d'eau dans le sirop", "exactement autant"], good: 2 },
+        calc: { label: "Quantité d'eau dans le verre de sirop à la fin (en mL, au centième)", value: v, round: 0.01 },
+        reveal: "La cuillère reprise contient de l'eau dans la proportion " + M("\\frac{" + V + "}{" + (V + s) + "}") + " : " + M(s + " \\cdot \\frac{" + V + "}{" + (V + s) + "} \\approx " + N(v)) + " mL d'eau. Le verre d'eau a retrouvé " + M(V + "\\ \\text{mL}") + " : il lui manque donc exactement " + M(N(v)) + " mL d'eau, remplacés par autant de sirop. Pas besoin de calcul : chaque verre a gardé son volume." };
+    } });
+  add({ key: "capital", fam: "paradoxe", uses: ["puiss"], outil: "les exponentielles : (1 + 1/n)^n grandit quand n augmente, mais ne dépasse jamais e ≈ 2,718.",
+    make() {
+      const [n, lab] = pk([[2, "tous les six mois"], [4, "tous les trois mois"], [12, "tous les mois"], [52, "toutes les semaines"], [365, "tous les jours"]]), v = Math.round(10000 * (1 + 1 / n) ** n) / 100;
+      return { titre: "Des intérêts de plus en plus souvent", q: "Une banque imaginaire offre 100 % d'intérêts par an : " + chf(100) + " deviennent " + chf(200) + ". Une autre propose de verser les intérêts " + lab + " (" + M("\\frac{100}{" + n + "}\\ \\%") + " à chaque fois), en les ajoutant au capital.",
+        bet: { q: "Si l'on versait les intérêts chaque seconde, au bout d'un an on aurait…", choices: ["une somme infinie", "moins de 272 CHF", "plus de 1 million de CHF"], good: 1 },
+        calc: { label: "Capital au bout d'un an avec ce versement (en CHF, au centime)", value: v, round: 0.01 },
+        reveal: M("100 \\cdot \\left(1 + \\frac{1}{" + n + "}\\right)^{" + n + "} \\approx " + N(v)) + " CHF. Plus les versements sont fréquents, plus on gagne… mais de moins en moins : on ne dépasse jamais " + M("100 \\cdot e \\approx 271{,}83") + " CHF. C'est ainsi que Jacques Bernoulli a découvert le nombre e en 1683." };
+    } });
+  // Sources (suite) : M. Mehl et al., « Are women really more talkative than men? », Science 317 (2007), environ 16'000 mots par
+  // jour ; fréquence de clignement au repos 15 à 20 par minute (manuels d'ophtalmologie) ; pousse des ongles des mains environ
+  // 3,5 mm par mois (S. Yaemsiri et al., J. Am. Acad. Dermatol. 63, 2010) ; masse volumique de l'air ≈ 1,2 kg/m³ à 20 °C ;
+  // grain de sable moyen ≈ 1 mm³ (ordre de grandeur) ; pointure européenne (point de Paris = 2/3 cm) ; canette standard
+  // 33 cl ≈ 6,6 cm × 11,5 cm.
+  add({ key: "sable", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'un pavé et les puissances de 10 : 1 m³ contient un milliard de mm³.",
+    make() {
+      const L = pk([500, 1000, 2000]), l = pk([20, 40, 50]), p = 2, V = L * l * p;
+      return { titre: "Les grains d'une plage", q: "Une plage mesure " + M(N(L) + "\\ \\text{m}") + " de long et " + M(l + "\\ \\text{m}") + " de large, avec du sable sur " + M("2\\ \\text{m}") + " de profondeur. Un grain de sable occupe environ " + M("1\\ \\text{mm}^3") + ".",
+        bet: { q: "Combien de grains de sable sur cette plage ?", choices: ["environ un million", "environ un milliard", "environ cent mille milliards", "plus qu'il n'y a d'atomes dans l'Univers"], good: 2 },
+        calc: { label: "Volume de sable (en m³)", value: V, range: [V * 0.95, V * 1.05] },
+        reveal: M(N(L) + " \\cdot " + l + " \\cdot 2 = " + N(V)) + " m³. Un mètre cube, c'est " + M("1\\text{'}000 \\cdot 1\\text{'}000 \\cdot 1\\text{'}000 = 10^9") + " mm³ : la plage contient environ " + M(N(V / 10 ** Math.floor(Math.log10(V))) + " \\cdot 10^{" + (Math.floor(Math.log10(V)) + 9) + "}") + " grains, des centaines de milliers de milliards. Mais il y a environ " + M("10^{80}") + " atomes dans l'Univers : beaucoup plus que tous les grains de sable de la Terre." };
+    } });
+  add({ key: "mots", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les ordres de grandeur (mots par jour → par an → sur une vie).",
+    make() {
+      const Y = pk([10, 20, 50, 80]), v = Math.round((16000 * 365 * Y) / 1e6);
+      return { titre: "Les mots d'une vie", q: "Une étude a enregistré des étudiants pendant plusieurs jours : chacun prononce en moyenne environ " + M("16\\text{'}000") + " mots par jour.",
+        bet: { q: "En 80 ans à ce rythme, combien de mots une personne prononce-t-elle ?", choices: ["environ 5 millions", "environ 50 millions", "environ 500 millions", "environ 5 milliards"], good: 2 },
+        calc: { label: "Mots prononcés en " + Y + " ans (en millions, à l'unité)", value: v, range: [v * 0.95, v * 1.05] },
+        reveal: M("16\\text{'}000 \\cdot 365 \\cdot " + Y + " = " + N(16000 * 365 * Y)) + ", environ " + T(v) + " millions de mots. Un roman compte environ " + M("100\\text{'}000") + " mots : en " + Y + " ans, on en « dit » plus de " + T(Math.floor((16000 * 365 * Y) / 100000)) + "." };
+    } });
+  add({ key: "clignements", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de durées (minutes → heures → jours → années).",
+    make() {
+      const b = pk([15, 18, 20]), v = b * 60 * 16 * 365;
+      return { titre: "Un clin d'œil", q: "Au repos, on cligne des yeux environ " + M(b) + " fois par minute, et on est éveillé environ " + M("16\\ \\text{h}") + " par jour. Chaque clignement dure environ " + M("0{,}1\\ \\text{s}") + ".",
+        bet: { q: "Pendant une journée éveillée, tes yeux restent fermés à cause des clignements environ…", choices: ["quelques secondes", "quelques minutes", "plus de 20 minutes"], good: 2 },
+        calc: { label: "Nombre de clignements en un an (16 h par jour, 365 jours)", value: v, range: [v * 0.95, v * 1.05] },
+        reveal: M(b + " \\cdot 60 \\cdot 16 \\cdot 365 = " + N(v)) + " clignements par an. Par jour : " + M(b + " \\cdot 60 \\cdot 16 = " + N(b * 960)) + " clignements de " + M("0{,}1") + " s, soit " + M(N(b * 96)) + " s, environ " + M(N(b * 1.6)) + " minutes les yeux fermés sans t'en rendre compte." };
+    } });
+  add({ key: "ongles", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de longueurs (mm → m).",
+    make() {
+      const Y = pk([10, 30, 50, 80]), v = r6((3.5 * 12 * Y) / 1000);
+      return { titre: "Si on ne les coupait jamais", q: "Un ongle de la main pousse d'environ " + M("3{,}5\\ \\text{mm}") + " par mois.",
+        bet: { q: "En 80 ans, s'il n'était jamais coupé ni cassé, un ongle aurait poussé d'environ…", choices: ["30 cm", "3 m", "30 m"], good: 1 },
+        calc: { label: "Longueur poussée en " + Y + " ans (en m)", value: v, range: [v * 0.95, v * 1.05] },
+        reveal: M("3{,}5 \\cdot 12 \\cdot " + Y + " = " + N(3.5 * 12 * Y)) + " mm, soit " + M(N(v)) + " m. En vrai, un ongle très long se casse ou s'enroule bien avant : les records du monde dépassent rarement un mètre par ongle." };
+    } });
+  add({ key: "airclasse", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé et la masse volumique : masse = volume · masse volumique (air : environ 1,2 kg par m³).",
+    make() {
+      const [L, l] = pk([[8, 7], [9, 6], [10, 8], [7, 6]]), h = 3, V = L * l * h, v = r6(1.2 * V);
+      return { titre: "Le poids de l'air", q: "Ta salle de classe mesure " + M(L + "\\ \\text{m} \\times " + l + "\\ \\text{m}") + ", avec " + M("3\\ \\text{m}") + " de hauteur. Un mètre cube d'air a une masse d'environ " + M("1{,}2\\ \\text{kg}") + ".",
+        bet: { q: "L'air de la classe a une masse d'environ…", choices: ["moins de 1 kg", "à peu près celle d'un élève", "celle de trois élèves ou plus"], good: 2 },
+        calc: { label: "Masse de l'air de la classe (en kg)", value: v, range: [v * 0.95, v * 1.05] },
+        reveal: "Volume : " + M(L + " \\cdot " + l + " \\cdot 3 = " + V) + " m³. Masse : " + M(N(V) + " \\cdot 1{,}2 = " + N(v)) + " kg, autant que trois ou quatre élèves ! On ne la sent pas, car l'air pousse de tous les côtés à la fois." };
+    } });
+  add({ key: "sirop", fam: "quotidien", uses: ["prop"], outil: "les proportions : « 1 volume pour k volumes » fait 1 part sur (k + 1) parts au total.",
+    make() {
+      const k = pk([5, 6, 7, 9]), V = pk([1.5, 2, 3]), v = Math.round((1000 * V) / (k + 1)) / 10;
+      return { titre: "Le sirop bien dosé", q: "Sur la bouteille de sirop : « 1 volume de sirop pour " + k + " volumes d'eau ». Tu prépares une carafe de " + M(N(V) + "\\ \\text{L}") + " de boisson.",
+        bet: { q: "Quelle fraction de la carafe est du sirop ?", choices: ["un " + ["", "", "", "", "", "cinquième", "sixième", "septième", "", "neuvième"][k], "un " + ["", "", "", "", "", "", "sixième", "septième", "huitième", "", "dixième"][k + 1], "on ne peut pas savoir"], good: 1 },
+        calc: { label: "Sirop à verser (en cl, au dixième)", value: v, round: 0.1 },
+        reveal: "1 part de sirop et " + k + " parts d'eau : " + (k + 1) + " parts en tout. Une part : " + M(N(V * 100) + " \\div " + (k + 1) + " \\approx " + N(v)) + " cl de sirop, et le reste d'eau. Le piège : diviser par " + k + " au lieu de " + (k + 1) + "." };
+    } });
+  add({ key: "pointure", fam: "quotidien", uses: ["affine"], outil: "les fonctions affines : pointure = 1,5 · (longueur du pied + 1,5) ; quand le pied grandit de 1 cm, la pointure augmente de 1,5.",
+    make() {
+      const L = pk([22, 23, 24, 25, 26, 27, 28]), v = 1.5 * (L + 1.5);
+      return { titre: "D'où vient la pointure ?", q: "En Europe, la pointure se compte en « points de Paris » de " + M("\\frac{2}{3}\\ \\text{cm}") + ". Une formule courante : pointure " + M("= 1{,}5 \\cdot (\\ell + 1{,}5)") + ", où " + M("\\ell") + " est la longueur du pied en cm (on ajoute un peu de place pour les orteils).",
+        bet: { q: "Si ton pied s'allonge de 2 cm, ta pointure augmente de…", choices: ["2", "3", "4"], good: 1 },
+        calc: { label: "Pointure calculée pour un pied de " + L + " cm (au centième)", value: v, round: 0.01 },
+        reveal: M("1{,}5 \\cdot (" + L + " + 1{,}5) = 1{,}5 \\cdot " + N(L + 1.5) + " = " + N(v)) + ", soit une pointure d'environ " + Math.round(v) + ". C'est une fonction affine de pente 1,5 : 2 cm de plus donnent " + M("2 \\cdot 1{,}5 = 3") + " pointures de plus (un point de Paris vaut 2/3 cm, donc 3 points pour 2 cm)." };
+    } });
+  add({ key: "canette", fam: "quotidien", uses: ["vol"], outil: "le volume du cylindre, V = π · r² · h (1 cm³ = 1 mL).",
+    make() {
+      const [d, h, c] = pk([[6.6, 11.5, 330], [5.8, 14.6, 330], [6.6, 16.8, 500]]), v = Math.round(Math.PI * (d / 2) ** 2 * h);
+      return { titre: "Que contient vraiment une canette ?", q: "Une canette de " + M(c + "\\ \\text{mL}") + " a la forme d'un cylindre d'environ " + M(N(d) + "\\ \\text{cm}") + " de diamètre et " + M(N(h) + "\\ \\text{cm}") + " de hauteur.",
+        bet: { q: "Le cylindre de ces dimensions peut contenir…", choices: ["exactement " + c + " mL", "nettement plus que " + c + " mL", "moins de " + c + " mL"], good: 1 },
+        calc: { label: "Volume du cylindre (en cm³, à l'unité)", value: v, round: 1 },
+        reveal: "Rayon : " + M(N(d / 2)) + " cm. " + M("V = \\pi \\cdot " + N(d / 2) + "^2 \\cdot " + N(h) + " \\approx " + N(v)) + " cm³, soit " + M(N(v)) + " mL. La vraie canette contient moins : ses bords sont arrondis et rétrécis en haut et en bas, et on laisse un peu d'air pour la mousse." };
+    } });
+  add({ key: "entrees", fam: "quotidien", uses: ["sys2"], outil: "un système de deux équations : une pour le nombre de personnes, une pour le montant payé.",
+    make() {
+      const [a, b] = pk([[16, 10], [15, 9], [18, 12], [14, 8]]); let x, y; do { x = R.int(2, 12); y = R.int(2, 12); } while (x === y);
+      const n = x + y, S = a * x + b * y;
+      return { titre: "Combien d'adultes au cinéma ?", q: "Au cinéma, une place adulte coûte " + chf(a) + " et une place enfant " + chf(b) + ". Un groupe de " + n + " personnes paie " + chf(S) + " en tout.",
+        bet: { q: "Dans ce groupe, il y a…", choices: ["plus d'adultes que d'enfants", "plus d'enfants que d'adultes"], good: x > y ? 0 : 1 },
+        calc: { label: "Nombre d'adultes dans le groupe", value: x },
+        reveal: M("\\begin{cases} x + y = " + n + " \\\\ " + a + "x + " + b + "y = " + N(S) + " \\end{cases}") + ". On remplace " + M("y = " + n + " - x") + " : " + M(a + "x + " + b + "(" + n + " - x) = " + N(S)) + ", donc " + M((a - b) + "x = " + N(S - b * n)) + " et " + M("x = " + x) + " adultes, " + y + " enfants. Astuce : si tous étaient des enfants, on paierait " + chf(b * n) + " ; chaque adulte ajoute " + chf(a - b) + "." };
+    } });
+  add({ key: "riviere", fam: "quotidien", uses: ["thales"], outil: "le théorème de Thalès : deux triangles emboîtés ont des côtés proportionnels.",
+    make() {
+      const a = pk([30, 40, 60, 80]), b = pk([5, 10]), c = pk([4, 6, 8]), v = (a * c) / b;
+      return { titre: "Mesurer une rivière sans la traverser", q: "En face de toi, un arbre A sur l'autre rive. Tu plantes un piquet B au bord de l'eau, juste en face de l'arbre, puis tu longes la rive sur " + M(a + "\\ \\text{m}") + " jusqu'à un piquet C, et encore " + M(b + "\\ \\text{m}") + " jusqu'à un point D. De D, tu t'éloignes de la rivière perpendiculairement, jusqu'au point E où le piquet C cache l'arbre : " + M("DE = " + c + "\\ \\text{m}") + ".",
+        bet: { q: "Peut-on calculer la largeur AB de la rivière avec ces seules mesures ?", choices: ["Non, il faut traverser", "Oui, avec des triangles semblables", "Seulement avec un GPS"], good: 1 },
+        calc: { label: "Largeur AB de la rivière (en m)", value: v },
+        reveal: "Les triangles ABC et EDC sont semblables (angles droits en B et D, angles opposés en C) : " + M("\\frac{AB}{DE} = \\frac{BC}{DC}") + ", donc " + M("AB = " + c + " \\cdot \\frac{" + a + "}{" + b + "} = " + N(v)) + " m. Les arpenteurs utilisaient ce genre de méthode bien avant les instruments modernes." };
+    } });
+  add({ key: "cerfvolant", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : hauteur = longueur de la ficelle · sinus de l'angle avec le sol.",
+    make() {
+      const L = pk([30, 50, 80, 100]), a = pk([35, 40, 50, 55, 65]), v = Math.round(10 * L * Math.sin((a * Math.PI) / 180)) / 10;
+      return { titre: "À quelle hauteur vole le cerf-volant ?", q: "La ficelle de ton cerf-volant, bien tendue, mesure " + M(L + "\\ \\text{m}") + " et fait un angle de " + M(a + "°") + " avec le sol.",
+        bet: { q: "Avec 50 m de ficelle tendue à 30°, le cerf-volant est à combien de mètres au-dessus de ta main ?", choices: ["50 m", "25 m", "40 m"], good: 1 },
+        calc: { label: "Hauteur au-dessus de ta main (en m, au dixième)", value: v, round: 0.1 },
+        reveal: "La ficelle est l'hypoténuse : " + M("h = " + L + " \\cdot \\sin " + a + "° \\approx " + N(v)) + " m. Et à 30° : " + M("\\sin 30° = 0{,}5") + ", donc exactement la moitié de la ficelle, 25 m. (En vrai, la ficelle s'incurve un peu : le cerf-volant est un peu plus bas.)" };
+    } });
+  add({ key: "location", fam: "quotidien", uses: ["eq1"], outil: "une équation du 1er degré : on cherche la durée pour laquelle les deux tarifs coûtent autant, puis on compare.",
+    make() {
+      let f, p, q; do { f = pk([10, 12, 15, 20, 24]); p = pk([2, 3]); q = p + pk([2, 3, 4, 5]); } while (f % (q - p) !== 0 || f / (q - p) < 2);
+      const h = f / (q - p), d = pk([2, 8]), good = d < h ? 1 : 0;
+      return { titre: "Louer un vélo", q: "Deux loueurs de vélos : le A demande " + chf(f) + " de frais fixes, puis " + chf(p) + " par heure ; le B ne demande pas de frais fixes, mais " + chf(q) + " par heure.",
+        bet: { q: "Pour une balade de " + d + " heures, lequel est le moins cher ?", choices: ["le loueur A", "le loueur B"], good },
+        calc: { label: "Pour combien d'heures les deux tarifs coûtent-ils autant ?", value: h },
+        reveal: M(f + " + " + p + "x = " + q + "x") + ", donc " + M((q - p) + "x = " + f) + " et " + M("x = " + h) + " heures. En dessous de " + h + " h, le B est moins cher ; au-delà, le A gagne. Pour " + d + " h : A coûte " + chf(f + p * d) + ", B coûte " + chf(q * d) + "." };
+    } });
+  add({ key: "ages", fam: "enigme", uses: ["eq1"], outil: "une équation du 1er degré : on écrit les deux âges dans n années et on traduit la phrase.",
+    make() {
+      const [k, m] = pk([[4, 3], [3, 2], [5, 3]]); let c; do { c = pk([4, 6, 8, 10, 12]); } while (((k - m) * c) % (m - 1) !== 0);
+      const n = ((k - m) * c) / (m - 1);
+      return { titre: "L'âge de l'enfant", q: "Aujourd'hui, une mère a " + k + " fois l'âge de son enfant. Dans " + n + " ans, elle n'aura plus que " + m + " fois son âge.",
+        bet: { q: "Avec les années, le rapport « âge de la mère ÷ âge de l'enfant »…", choices: ["augmente", "diminue", "reste le même"], good: 1 },
+        calc: { label: "Quel âge a l'enfant aujourd'hui ?", value: c },
+        reveal: "Enfant : x ans, mère : " + k + "x. Dans " + n + " ans : " + M(k + "x + " + n + " = " + m + "(x + " + n + ")") + ", donc " + M(k + "x + " + n + " = " + m + "x + " + m * n) + " et " + M("x = " + c) + ". La mère a " + k * c + " ans. L'écart d'âge reste fixe (" + (k - 1) * c + " ans), donc le rapport des âges diminue et se rapproche de 1." };
+    } });
+  add({ key: "chemins", fam: "enigme", uses: [], outil: "le dénombrement : le nombre de chemins vers un carrefour est la somme des chemins vers les deux carrefours d'avant (comme dans le triangle de Pascal).",
+    make() {
+      let m, n; do { m = R.int(2, 5); n = R.int(2, 5); } while (m === 3 && n === 3);
+      const C = (a, b) => { let r = 1; for (let i = 1; i <= b; i++) r = (r * (a - b + i)) / i; return r; }, v = C(m + n, m);
+      return { titre: "Les plus courts chemins", q: "Un quartier forme un quadrillage de " + m + " pâtés de maisons vers l'est et " + n + " vers le nord. Tu vas du coin sud-ouest au coin nord-est en n'allant que vers l'est ou vers le nord.",
+        bet: { q: "Dans un quadrillage de 3 × 3 pâtés, combien de chemins les plus courts ?", choices: ["9", "20", "27"], good: 1 },
+        calc: { label: "Nombre de plus courts chemins pour " + m + " × " + n + " pâtés", value: v },
+        reveal: "Chaque chemin compte " + (m + n) + " déplacements, dont " + m + " vers l'est : il suffit de choisir lesquels. En écrivant à chaque carrefour la somme des nombres du carrefour au sud et de celui à l'ouest, on obtient " + M(N(v)) + ". Pour 3 × 3, on trouve 20." };
+    } });
+  add({ key: "dernierchiffre", fam: "enigme", uses: ["puiss"], outil: "les puissances : les derniers chiffres des puissances successives se répètent en cycle (ici de longueur 4 au plus).",
+    make() {
+      let a, n, v; do { a = pk([2, 3, 7, 8]); n = R.int(20, 2026); const cyc = [1, 2, 3, 4].map((e) => a ** e % 10); v = cyc[(n - 1) % 4]; } while (v === 1);
+      const cyc = [1, 2, 3, 4].map((e) => a ** e % 10);
+      return { titre: "Le dernier chiffre", q: "Le nombre " + M(a + "^{" + n + "}") + " a des centaines de chiffres. On cherche seulement son dernier chiffre.",
+        bet: { q: "Pour le trouver, faut-il calculer tout le nombre ?", choices: ["Oui, c'est obligatoire", "Non : les derniers chiffres se répètent"], good: 1 },
+        calc: { label: "Dernier chiffre de " + a + "^" + n, value: v },
+        reveal: "Derniers chiffres de " + M(a + "^1, " + a + "^2, " + a + "^3, " + a + "^4") + " : " + cyc.join(", ") + ", puis le cycle recommence. " + M(n + " = 4 \\cdot " + Math.floor((n - 1) / 4) + " + " + (((n - 1) % 4) + 1)) + " : le dernier chiffre est le " + (((n - 1) % 4) + 1) + "<sup>e</sup> du cycle, " + v + "." };
+    } });
+  add({ key: "diagonales", fam: "enigme", uses: [], outil: "le dénombrement : chaque sommet est relié à n − 3 autres par une diagonale, et chaque diagonale est comptée deux fois.",
+    make() {
+      const n = pk([6, 7, 8, 9, 10, 12, 15]), v = (n * (n - 3)) / 2;
+      return { titre: "Combien de diagonales ?", q: "Un polygone convexe a " + n + " côtés. Une diagonale relie deux sommets qui ne sont pas voisins.",
+        bet: { q: "Un polygone à 20 côtés a combien de diagonales ?", choices: ["40", "170", "400"], good: 1 },
+        calc: { label: "Nombre de diagonales du polygone à " + n + " côtés", value: v },
+        reveal: "Depuis chaque sommet, on peut tracer une diagonale vers tous les sommets sauf lui-même et ses deux voisins : " + (n - 3) + " diagonales. " + M("\\frac{" + n + " \\cdot " + (n - 3) + "}{2} = " + v) + " (on divise par 2, car chaque diagonale a deux bouts). Pour 20 côtés : " + M("\\frac{20 \\cdot 17}{2} = 170") + "." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
