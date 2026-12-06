@@ -50,6 +50,15 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 fin d'après-midi — 60 histoires nouvelles (branche agent/contenu ; rapport `archive/contenu_histoires_06-12.md`)
+- src/histoire.js seulement : 115 → 175 récits (22 portraits, 17 événements, 21 anecdotes), 5 groupes sourcés (9e à 13e séries).
+  Aucune personne ni aucun événement déjà racontés. 12 femmes, 14 récits hors d'Europe, 12 suisses ou en Suisse, 17 du XXIe siècle.
+- Chaque récit : ids déclarés, need = notion qui ouvre le niveau (jamais vide ; 14 sans need = tous niveaux), « À toi » jamais 0 ni 1,
+  figure en code. Accessibilité contrôlée sur 16 profils (CH 9e–4e, MP, FR 6e–Tle) : chaque récit visible quelque part.
+- Tests : explo, hc_contenu, enonces verts (+ syntaxe, test_nom) ; contrôle de lot (tests/_hist_new.html, non suivi) : 200 tirages par récit.
+- Poids : histoire.js 73,5 → 108,3 Ko gzip (+34,8), paquet « x » (chargé à la demande) ; pas de premier écran touché. À découper
+  par /entretien si le paquet « x » devient gênant (p. ex. histoires en deux paquets).
+
 ## /contenu 06.12 après-midi — le rappel et l'indice parlent de la question posée (branche agent/contenu ; rapport `archive/contenu_rappels_06-12.md`)
 - Inventaire notion × technique (TECH) de toutes les classes (CH 9e–4e, FR 6e–Tle) : rappel général qui couvre la technique ? indice de la forme ?
 - Rappels de technique (RAPPEL_X, src/lessons2.js, lus par rappelCtx de app.js avec un 3e élément « CH » / « FR ») : 64 suisses
