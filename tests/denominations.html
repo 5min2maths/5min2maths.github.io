@@ -17,6 +17,11 @@ try {
     ok(!bad.length, l + " : libellés hors référentiel " + bad.join(", "));
     if (p.system === "FR") ok(![...labs].some((t) => /^CO |^\d+e · /.test(t)), l + " : chapitre suisse " + [...labs].filter((t) => /^CO |^\d+e · /.test(t)).join(", "));
     if (p.system === "FR" && p.grade <= 9) ok([...labs].every((t) => /^(Nombres et calculs|Organisation et gestion de données, fonctions|Grandeurs et mesures|Espace et géométrie|Algorithmique et programmation)$/.test(t)), l + " : domaines du collège français " + [...labs].join(", "));
+    /* 06.12 nuit (commentaire de l'auteur, page-ton-point-de-depart, 3e française) : écran « Ton point de départ » (themeLevels) */
+    { const st = Engine.newState({ ...p, track: p.track || "college", minutes: 5 }); Engine.autoInit(st); for (const s of Object.values(st.notions)) if (s.status !== "vu" && s.status !== "encours") s.status = "vu";
+      const tl = Object.keys(Engine.themeLevels(st)).map((k) => Engine.themeLabel(k, p)); ok(tl.length && !tl.some((t) => !t || /undefined/.test(t) || per(t)), l + " : point de départ " + tl.join(" | "));
+      /* 07.12 nuit (testeur lycée FR) : en 2nde–Tle, des chapitres du lycée, pas seulement « Collège · … » */
+      if (p.system === "FR" && p.grade >= 10) ok(tl.some((t) => !/^Collège · /.test(t)), l + " : point de départ du lycée tout en Collège · " + tl.join(" | ")); }
     /* carte de progression */
     state = Engine.newState({ ...p, track: p.track || "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
     app.innerHTML = themeMapCard();

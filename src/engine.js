@@ -71,6 +71,12 @@ function frDomain(id) {
   if (/diagramme|moyenne|médiane|statist|probab|proportion|pourcentage|fonction|graphique|tableau|échelle|vitesse|débit|grandeurs quotients/i.test(L)) return "OGD";
   return { no: "NC", fa: "NC", gm: "GM", es: "EG" }[n.theme] || "NC";
 }
+/* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée FR 2e ronde : le même calcul de suite revenait 6 à 8 fois sur 20,
+   jusqu'à 5 de suite, sous deux notions et sept étiquettes) : FAMILLE DE CALCUL, commune à toutes les notions ; dans make, une famille
+   vue dans les 2 dernières questions (toutes notions confondues, state.recentCalc) est évitée quand c'est possible. */
+const CALC_FAM = { "arith-geo": "ag", "suite-auxiliaire": "ag", "borne-majorant": "ag", "borne-minorant": "ag", "majorant-affine": "ag", "conjecture-arithmetico": "ag",
+  "heredite-geometrique": "ag", doses: "sg", balle: "sg", "point-fixe": "pfr" };
+const calcFam = (q) => (q && q.ctx ? CALC_FAM[q.ctx] || (/^majorant-racine/.test(q.ctx) ? "pfr" : null) : null);
 const TARGET = { drill: -300, app: -100, defi: 80, defi4: 80, rev: -150 }; // écart visé au Mathélo (≈ 85 %, 65 %, 40 % de réussite)
 /* 06.12 (décision de l'enseignant) : option « Plus de défi » des Réglages, pour tous les profils (state.profile.plusDefi).
    La cible de niveau monte d'un cran (+130 Mathélo = un niveau d'item), en plus du MA2 s'il y a lieu. Seulement la cible :
@@ -1383,6 +1389,7 @@ const Engine = {
     /* 27.11 (décision de l'enseignant, n° 24 : Hugo, 6e FR faible, défi du jour en 4 parties, 6 min) : élève sous la moyenne
        de sa classe (belowClass, comme autoN) ou en grande difficulté : un problème de 2 ou 3 parties au plus (shortProb). */
     const short4 = level === 4 && this.weak4(state), long4 = (x) => short4 && !!x && x.d === 4 && Array.isArray(x.parts) && x.parts.length > 3;
+    const calcs = (state.recentCalc = state.recentCalc || []);
     let found = false, fresh1 = null, lastOk = null, lv = level;
     /* 25.11 : une forme hors programme de la classe (HORS_CO, 9e–10e) est refaite ; si le niveau n'a plus aucune forme
        du programme (défi d'une autre année), on descend d'un niveau. */
@@ -1391,7 +1398,7 @@ const Engine = {
       q = this.build(id, lv, undefined, state && state.profile);
       if (horsCO(state, id, q) || long4(q)) continue;
       k++; lastOk = q;
-      const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q) && !(vary && this.twinToday(state, { ...q, id })); /* 29.11 : pas de jumelle du jour (séance ordinaire : « Refaire » et la question rejouée cherchent au contraire la forme proche) */
+      const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q) && !(calcFam(q) && calcs.slice(-2).includes(calcFam(q))) && !(vary && this.twinToday(state, { ...q, id })); /* 29.11 : pas de jumelle du jour (séance ordinaire : « Refaire » et la question rejouée cherchent au contraire la forme proche) */
       if (fresh && !forms.includes(qForm(q))) found = true;
       else if (fresh && !fresh1) fresh1 = q;
     }
@@ -1406,6 +1413,7 @@ const Engine = {
        (aire3, fracrep…), ces formes restaient « vues » indéfiniment et n'étaient presque plus tirées (1 fois sur 60). */
     state.recentCtx[id] = [...ctxs, q.ctx || ""].slice(-2);
     state.recentForm[id] = [...forms, qForm(q)].slice(-2);
+    state.recentCalc = [...calcs, calcFam(q) || ""].slice(-3);
     return keep(this.finalize(state, id, q));
   },
   // Question reproductible : même notion, niveau et graine → même question.
@@ -2331,7 +2339,12 @@ const Engine = {
     const out = {};
     for (const [id, s] of Object.entries(state.notions)) {
       if (s.status !== "vu" && s.status !== "encours") continue;
-      const th = NOTIONS.find((n) => n.id === id).theme;
+      /* 06.12 nuit (commentaire de l'auteur, page-ton-point-de-depart, 3e française : « les noms de thèmes sont ceux de Suisse ») :
+         domaines du PER au CO seulement ; France → domaines des programmes (Nombres et calculs…) ; Collège, MP → chapitre du référentiel. */
+      const p = state.profile || {}, co = p.system !== "FR" && !(p.track === "mp") && (p.grade || 9) <= 11;
+      let th = NOTIONS.find((n) => n.id === id).theme;
+      /* 07.12 nuit (testeur lycée FR : « Collège · Nombres et calculs » en 2nde–Tle) : themeKey traite aussi la France (domaines au collège, chapitres au lycée). */
+      if (!co) { try { th = this.themeKey(p, id) || th; } catch (e) {} }
       (out[th] = out[th] || []).push(s.m);
     }
     return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]));

@@ -119,7 +119,9 @@ try {
   state = Engine.newState({ system: "CH", grade: 12, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
   for (let s = 1; s < 400 && n < 5; s++) { let q; try { q = Engine.make(state, "racprop", 1, s); } catch (e) { continue; }
     if (q && /^encadrer-cubique/.test(q.ctx || "")) { n++; const h = lessonDetails(q.id, q); if (!/encadrer une racine cubique/.test(h) || h.indexOf("rappel-ctx") > h.indexOf("Les racines")) f.push("rappel non adapté " + q.id); }
-    else if (q && q.ctx && !/^encadrer/.test(q.ctx) && /rappel-ctx/.test(lessonDetails(q.id, q))) f.push("rappel d'encadrement sur " + q.ctx); }
+    /* 06.12 nuit (commentaire de l'auteur, racprop-2-aqy : « le rappel ne va pas ») : CHAQUE forme a son rappel propre (RAPPEL_X,
+       lessons2.js), jamais celui de l'encadrement hors encadrement. */
+    else if (q && q.ctx && !/^encadrer/.test(q.ctx)) { const h = lessonDetails(q.id, q); if (/Pour cette question : encadrer une racine cubique/.test(h)) f.push("rappel d'encadrement sur " + q.ctx); else if (!/rappel-ctx/.test(h)) f.push("pas de rappel propre pour " + q.ctx); } }
   if (n < 2) f.push("trop peu de questions d'encadrement tirées : " + n);
 } catch (e) { f.push("EXC " + e.message); }
 document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.join(" | ") : "ok rappel propre à la forme (" + n + " encadrements)";

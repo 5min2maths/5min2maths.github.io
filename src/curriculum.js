@@ -159,6 +159,20 @@ const FR_WORDS = [
   [/\b([Mm])ise en évidence d(?:e |')/g, (m, a) => (a === "M" ? "F" : "f") + "actorisation par "],
   [/\b([Mm])ise en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "acteur commun"], [/\b([Mm])ets en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actorise"],
   [/\b([Aa])près ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, "$1près factorisation par $2"], [/\b([Mm])ettre en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actoriser"], [/\b([Mm])et(s|tre|) ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, (m, a, t, x) => (a === "M" ? "F" : "f") + "actorise" + (t === "tre" ? "r" : "") + " par " + x] /* 26.11 soir : aussi « on met (x + 4) en évidence » */, [/\bmettant en évidence\b/g, "factorisant"], [/\b([Oo]n) met en évidence\b/g, "$1 factorise"] /* 05.12 nuit : « on met en évidence. » sans complément (eq2, 1re) */, [/\bmis en évidence\b/g, "mis en facteur"],
+  /* 07.12 nuit (testeur lycée FR) : « zéros » devenus « racines » mais « (séparés par « ; ») » resté au masculin ; « axe des x » */
+  [/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
+  /* 07.12 nuit (testeur collège FR) : libellés suisses (« monômes », « fonction du premier degré ») */
+  [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré(?![a-zé])/g, "$1onction affine"], [/\b([Ff])onctions du premier degré(?![a-zé])/g, "$1onctions affines"], /* \b après « é » ne marche pas sans drapeau u (2e ronde) */ [/(?<![\wÀ-ÿ])([ÉE])cris le monôme\b/g, "$1cris l'expression"], [/\bce monôme\b/g, "cette expression"],
+  /* 07.12 nuit (testeur collège FR) : « amplifier » une fraction est du vocabulaire suisse et belge ; en France, on parle de
+     fractions égales et on multiplie le numérateur et le dénominateur par un même nombre. */
+  [/\bAmplifier et simplifier une fraction\b/g, "Fractions égales, simplifier une fraction"], [/\bAmplifier une fraction\b/g, "Écrire une fraction égale"],
+  [/\b([Aa])mplifier, c'est multiplier\b/g, (m, a) => (a === "A" ? "É" : "é") + "crire une fraction égale, c'est multiplier"], [/\bAmplifier, /g, "Fractions égales, "],
+  [/\b(?:le )?facteur d'amplification\b/g, "le nombre par lequel on a multiplié"], [/ \(amplifier\)/g, ""],
+  [/\(amplifiée par /g, "(numérateur et dénominateur multipliés par "], [/\ba-t-on amplifié /g, "a-t-on multiplié le numérateur et le dénominateur de "],
+  [/\ben amplifiant\b/g, "en multipliant le numérateur et le dénominateur par un même nombre"],
+  [/\b([Oo]n|[Pp]uis) amplifie (la|chaque)\b/g, "$1 multiplie le numérateur et le dénominateur de $2"], [/\bAmplifie (la|\\\()/g, "Multiplie le numérateur et le dénominateur de $1"],
+  [/\b([Oo]n|[Pp]uis) amplifie\b/g, "$1 multiplie le numérateur et le dénominateur"], [/\bamplifier par\b/g, "multiplier le numérateur et le dénominateur par"],
+  [/\bAmplifier\b/g, "Fractions égales"], [/\bamplifier\b/g, "multiplier le numérateur et le dénominateur"], [/\bAmplifie\b/g, "Multiplie le numérateur et le dénominateur"], [/\bamplifie\b/g, "multiplie le numérateur et le dénominateur"],
   /* 26.11 (audit lycée, tools/archive/audit_fr_lycee_26-11.md) : « graphe » → courbe (représentative), « axe horizontal / vertical »
      → axe des abscisses / des ordonnées, « composantes » d'un vecteur → coordonnées, « zéro(s) » d'une fonction → racine(s)
      (au lycée seulement : FR_ZERO ci-dessous). */
@@ -199,11 +213,15 @@ const FR_ZERO_COL = [
 const frZeroCol = (t) => FR_ZERO_COL.reduce((a, [re, by]) => a.replace(re, by), t);
 function frThouPart(t, tex) {
   return tex ? frTimes(t.replace(/\\text\{['’]\}/g, "\\,").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\\,"))
-    : t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?)\s·\s(?=[\d(?]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Z])\s·\s(?=[\d(]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1$2 × "); /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
+    : t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1$2 × "); /* 07.12 nuit (testeur collège FR) : aussi π · r², n · …, r² · h */ /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
 }
 /* 25.11 (décision de l'enseignant) : en France, le produit s'écrit × et non avec le point médian. Le produit scalaire
    (formule avec \vec ou \overrightarrow) garde son point. */
-function frTimes(t) { return /\\vec|\\overrightarrow/.test(t) ? t : t.replace(/\\cdot(?![a-zA-Z])/g, "\\times"); }
+/* 07.12 nuit (testeur lycée FR, M1) : coefficients et exposants 1 laissés par les générateurs (« e^{1} », « −1 × 3^n », « \frac{-1\pi}{3} »,
+   « + (−1) × 2π », « 2a x^{1} ») ; pas « a^{1} = a » seul (règle des puissances). */
+const FR_UN = [[/\be\^\{1\}/g, "e"], [/(\d|[a-z])( ?)x\^\{1\}(?![\d])/g, "$1$2x"], [/(^|[=(]\s*)-1 \\(?:times|cdot) (?=\d+\^)/g, "$1-"], [/(^|[=(]\s*)1 \\(?:times|cdot) (?=\d+\^)/g, "$1"],
+  [/\\frac\{-1\\pi\}/g, "-\\frac{\\pi}"], [/\\frac\{1\\pi\}/g, "\\frac{\\pi}"], [/\+ \(-1\) \\(?:times|cdot) /g, "- "], [/\\frac\{-1 \\(?:times|cdot) /g, "-\\frac{"]];
+function frTimes(t) { t = FR_UN.reduce((a, [re, by]) => a.replace(re, by), t); return /\\vec|\\overrightarrow/.test(t) ? t : t.replace(/\\cdot(?![a-zA-Z])/g, "\\times"); }
 const frWords = (t) => FR_WORDS.reduce((a, [re, by]) => a.replace(re, by), t);
 /* formule seule (préfiltre MathJax) */
 function frLocalPart(t, tex) { return frWords(frThouPart(t, tex)); }

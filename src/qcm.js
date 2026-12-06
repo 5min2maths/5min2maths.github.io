@@ -106,12 +106,33 @@ function jjRefRows(ids) {
     const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
     if (!ps.length) continue;
     /* 06.12 (décision de l'enseignant du 05.12) : 6e française, intitulé COURT (REF_FR_COURT, fr_college.js), l'officiel au toucher (jjLabel) */
-    const court = sy === "FR" && p.grade === 6 && typeof REF_FR_COURT !== "undefined" && REF_FR_COURT[r.code];
+    const lab = sy === "FR" ? jjSais(r.label) : r.label, court = (sy === "FR" && p.grade === 6 && typeof REF_FR_COURT !== "undefined" && REF_FR_COURT[r.code]) || (sy === "FR" && (jjCourt(lab) || (lab !== r.label ? lab : null)));
     out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: court || r.label, full: court ? r.label : null, pairs: ps, forms: r.forms || null });
   }
   return out;
 }
 // 06.12 : intitulé d'une ligne de grille ; intitulé court (6e française) → l'officiel se déplie au toucher.
+/* 07.12 nuit (testeur lycée FR : 100 intitulés officiels sur 203 dépassent 100 caractères, jusqu'à 487, en 2nde–Tle) : intitulé
+   raccourci automatiquement (jusqu'au premier « ; », « : » ou « ( », sinon coupé au mot vers 90 caractères), l'officiel au toucher.
+   null si l'intitulé est déjà court. */
+/* 07.12 nuit (testeur collège FR, 2e ronde : « Je sais… Il utilise les puissances de 10 », 114 intitulés de 4e–3e) : sous « Je sais… »,
+   l'attendu « Il <verbe> … » devient « <Verbe à l'infinitif> … ». */
+const JJ_INF = { "résout": "résoudre", "écrit": "écrire", "construit": "construire", "lit": "lire", "reconnaît": "reconnaître", "met": "mettre", "connaît": "connaître",
+  "introduit": "introduire", "sait": "savoir", "produit": "produire", "comprend": "comprendre", "fait": "faire", "mène": "mener", "gère": "gérer", "intègre": "intégrer",
+  "interprète": "interpréter", "repère": "repérer", "complète": "compléter", "réduit": "réduire", "établit": "établir", "choisit": "choisir", "définit": "définir" };
+function jjSais(L) {
+  const m = /^(?:Il|Elle) (s'|se )?([^\s,]+)(.*)$/s.exec(String(L || "")); if (!m) return L;
+  const v = JJ_INF[m[2]] || (/e$/.test(m[2]) ? m[2] + "r" : null); if (!v) return L;
+  const t = (m[1] || "") + v + m[3].replace(/\bses\b/g, "mes").replace(/\bson\b/g, "mon").replace(/\bsa\b/g, "ma");
+  return t[0].toUpperCase() + t.slice(1);
+}
+function jjCourt(L) {
+  L = String(L || "").replace(/\u{1D465}/gu, "x"); if (L.length <= 100) return null;
+  /* 07.12 nuit (2e ronde : « À partir des connaissances suivantes … ») : une tête « … suivantes : » annonce une liste ; on garde la liste */
+  const h = /^(.{0,80}?(?:suivantes?|suivants?|ci-dessous))\s*:\s*(.+)$/s.exec(L); if (h) { const r = h[2][0].toUpperCase() + h[2].slice(1); return r.length <= 100 ? r : jjCourt(r) || r; }
+  const m = /^(.{25,}?)\s*(?:;|\s:\s|\s\(|\.\s)/.exec(L); let c = m && m[1].length <= 95 ? m[1] : L.slice(0, 90).replace(/\s+\S*$/, "");
+  c = c.replace(/[,;:\s]+$/, ""); return c.length < L.length ? c + " …" : null;
+}
 const jjLabel = (r) => (r.full ? `<details class="at-full"><summary>${r.label}</summary><span class="small muted">${r.full}</span></details>` : r.label);
 /* 30.11 soir (décision de l'enseignant) : lignes retirées du Jour J d'une classe du CO, définies dans le paquet de la classe
    (globalThis.JJ_HORS[année] = { codes : compétences du référentiel, ids : notions sans ligne propre }) ; 11e : isométries
@@ -165,11 +186,23 @@ function qcmMake(id, d, row) {
     const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
     const tol = Math.max(q.spec.round ? q.spec.round : 0, 1e-9 * Math.max(1, Math.abs(g)));
     const negOk = qcmNegOk(q, g);
-    const take = (v, m) => { if (wrong.length >= 3 || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
+    /* 07.12 nuit (testeur lycée FR : « combien de solutions » avec 5 et sans 0, probabilités > 1, « 14 solutions », distance −10,
+       0,0267 à côté de 0,027, « valeur exacte » demandée avec des choix en ≈) : un choix faux reste une valeur POSSIBLE de la
+       réponse, et nettement différente de la bonne. */
+    const qt = String(q.q || "").replace(/<[^>]+>/g, ""), isInt = Number.isInteger(g);
+    if (/valeur exacte|forme exacte/i.test(qt) && /^\\approx/.test(good)) continue;
+    const dom = q.choix ? Array.from({ length: q.choix }, (_, i) => (q.choix0 ? i : i + 1)) : /\b0, 1 ou 2\b/.test(qt) ? [0, 1, 2] : null;
+    const isProb = g >= 0 && g <= 1 && (/probabilit/i.test(qt) || /\bP\s*(?:_\{?\w+\}?)?\s*\\?(?:left)?\(/.test(qt) && !/\bP\s*\(\s*-?\d|P\(x\)/.test(qt)) && !/%/.test(good); /* 2e ronde : P(…) sans le mot probabilité */
+    const isCount = isInt && g >= 0 && /\bcombien\b|\bnombre de\b/i.test(qt) && !/\\frac|\{,\}/.test(good);
+    const noNeg = g >= 0 && /distance|longueur|aire\b|volume|périmètre|rayon|diamètre|variance|écart[- ]type|\\sigma|V\(X\)/i.test(qt);
+    const possible = (v) => (!dom || dom.includes(v)) && (!isProb || (v >= 0 && v <= 1)) && (!isCount || (Number.isInteger(v) && v >= 0 && v <= 2 * g + 2)) && (!noNeg || v >= 0)
+      && (isInt || Math.abs(v - g) >= Math.max(2 * (q.spec.round || 0), 0.03 * Math.abs(g)));
+    const take = (v, m) => { if (wrong.length >= 3 || !possible(v) || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
     for (const tr of q.traps || []) take(tr.v, tr.m);
-    if (!wrong.length) continue; // au moins une vraie erreur typique, avec son diagnostic
+    if (!wrong.length && !dom) continue; // au moins une vraie erreur typique, avec son diagnostic (sauf petite liste de valeurs possibles)
     for (const v of qcmNear(g, good, q)) take(v, "");
-    if (wrong.length < 3) continue;
+    if (dom) for (const v of dom) take(v, ""); /* toutes les valeurs possibles (0, 1, 2 solutions…) */
+    if (wrong.length < Math.min(3, dom ? dom.length - 1 : 3)) continue;
     const choices = shuffle([{ f: good, ok: true }, ...wrong]);
     return { id: q.id || id, d: q.d, q, choices };
   }
@@ -405,7 +438,7 @@ function screenFull(dayTask) {
   if (F.done && F.i >= n) return ftGrid();
   h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet ${state.prep.ids.length > 1 ? "de l'évaluation" : "de la notion"}</h2>
   <div class="card stack"><p>${part ? `Aujourd'hui : <b>${part} questions</b> (le test en compte ${n}), <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.` : `${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.`}</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
-  <p class="small muted">${part ? "La suite du test se fait quand tu veux, dans Jour J : tu reprendras à la question suivante." : "Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras à la question où tu t'es arrêté·e."} À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
+  <p class="small muted">${part ? "La suite du test se fait quand tu veux, dans Jour J : tu reprendras à la question suivante." : "Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras là où tu en étais."} À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
   ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b>.</p>` : ""}</div>
   <button class="btn-primary btn-big" id="ftgo">${F.i > 0 ? "Reprendre (question " + (F.i + 1) + " sur " + n + ")" : "Commencer"}</button>
   ${F.i > 0 ? '<button class="btn-ghost" id="ftnew">Recommencer depuis le début</button>' : ""}

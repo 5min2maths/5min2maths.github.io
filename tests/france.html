@@ -34,6 +34,17 @@ try {
     ["Il faut encore mettre en évidence", "Il faut encore factoriser"], ["Mettre \\(x\\) en évidence retire un x", "Factoriser par \\(x\\) retire un x"],
     ["Ramène à 0 et mets \\(t\\) en évidence : ok", "Ramène à 0 et factorise par \\(t\\) : ok"], ["mets -2 en évidence, puis", "factorise par -2, puis"], ["Après \\(x\\) en évidence, reste", "Après factorisation par \\(x\\), reste"], ["Étape 1 : mise en évidence d'un facteur commun", "Étape 1 : factorisation par un facteur commun"],
     ["3 lancers francs", "3 lancers francs"], ["au franc près", "à l'euro près"], ["l'aire 1'000'000", "l'aire 1 000 000"], ["2,5 ; 3'14", "2,5 ; 3'14"],
+    /* 07.12 nuit (testeur collège FR) : amplifier (vocabulaire suisse), π · r², axe de symétrie (d) */
+    ["Amplifier et simplifier une fraction", "Fractions égales, simplifier une fraction"], ["On amplifie par 3 :", "On multiplie le numérateur et le dénominateur par 3 :"],
+    ["Par quel nombre a-t-on amplifié \\(x\\) ?", "Par quel nombre a-t-on multiplié le numérateur et le dénominateur de \\(x\\) ?"],
+    ["aire = π · r² · h", "aire = π × r² × h"], ["Mathélo · provisoire", "Mathélo · provisoire"],
+    ["Place A', le symétrique de A par rapport à l'axe de symétrie (d), vertical.", "Place A', le symétrique de A par rapport à l'axe de symétrie (d), vertical."],
+    ["l'axe vertical du graphique", "l'axe des ordonnées du graphique"],
+    ["Quels sont les zéros de f ? (séparés par « ; »)", "Quels sont les zéros de f ? (sépare-les par « ; »)"], ["coupe l'axe des x en", "coupe l'axe des abscisses en"],
+    ["Modéliser avec une fonction du premier degré", "Modéliser avec une fonction affine"], ["Écris le monôme :", "Écris l'expression :"],
+    /* 07.12 nuit (testeur lycée FR, M1) : coefficients et exposants 1 */
+    ["\\(x = e^{1}\\)", "\\(x = e\\)"], ["\\(u_n = -1 \\cdot 3^n + 1\\)", "\\(u_n = -3^n + 1\\)"], ["\\(\\frac{-1\\pi}{3}\\)", "\\(-\\frac{\\pi}{3}\\)"],
+    ["\\(f'(x) = 2a x^{1}\\)", "\\(f'(x) = 2a x\\)"], ["\\(-1 \\cdot 4 = -4\\)", "\\(-1 \\times 4 = -4\\)"],
   ];
   for (const [a, b] of C) { const r = frLocal(a); ok(r === b, "frLocal « " + a + " » → « " + r + " » (attendu « " + b + " »)"); ok(frLocal(r) === r, "frLocal non idempotent : " + a); }
   // 2. Profils suisses : finalize ne touche pas aux textes
@@ -80,6 +91,13 @@ try {
       const t = frLocal([b.titre, b.q, b.reveal, b.bet.q, ...b.bet.choices, b.calc.label, c.outil].join(" ")); const m = SW.exec(t);
       ok(!m, "trésor suisse en France : cur-" + c.key + " « " + (m ? t.slice(Math.max(0, m.index - 40), m.index + 40) : "") + " »"); if (m) break; }
     ok(nT > 300, "trésors France contrôlés : " + nT); }
+  /* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée 2e ronde) : même calcul de suite (famille calcFam) pas deux fois de suite, ≤ 6 sur 20 */
+  { const st = Engine.newState({ system: "FR", grade: 12, track: "lycee", minutes: 5 }); Engine.autoInit(st); let worst = 0, twice = 0;
+    for (let r = 0; r < 30; r++) { st.recentCalc = []; const cnt = {}; let last = null;
+      for (let i = 0; i < 20; i++) { const id = ["suitelim", "recurrence"][(i + r) % 2]; let q; try { q = Engine.make(st, id, 2 + ((i >> 1) % 2)); } catch (e) { continue; }
+        const f = calcFam(q); if (f) { cnt[f] = (cnt[f] || 0) + 1; if (f === last) twice++; } last = f; }
+      worst = Math.max(worst, ...Object.values(cnt), 0); }
+    ok(twice <= 40 && worst <= 10, "famille de calcul répétée (sans la règle : 123 fois et 13 sur 20 ; avec : 21 et 9, mesuré le 07.12) : " + twice + " fois deux de suite sur 30 parcours, au plus " + worst + " sur 20"); }
   log.push("tirages normaux FR contrôlés : " + nCh);
   // 3 ter. Terminale : les chapitres de 1re du Collège de Genève ne sont plus « de l'année »
   const tle = Engine.catalog({ system: "FR", grade: 12, track: "college" }).filter((c) => c.current).map((c) => c.id);

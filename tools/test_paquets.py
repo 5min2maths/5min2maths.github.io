@@ -102,7 +102,7 @@ async def scenario(port, url):
         sansxz = lambda L: [i for i in L if i not in D["X"] and i not in Z]
         ok(Z and not any(i in a1 for i in Z) and val(await ev("typeof VISU === 'object' && !VISU._h && typeof VISU.factor === 'undefined' && VISU.lesson.factor === 'factor' && VISU.lesson.f2 === undefined")),
            "élève de 11e : registre des visualisations au premier écran, pas leur code ni les leçons du Collège (%d segment(s) « v »)" % len(Z))
-        vz = val(await ev("new Promise((ok) => { screenLesson('factor', () => screenHome(), false, false); const ch = /Chargement/.test((document.getElementById('vz') || {}).textContent || ''); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok((ch ? 'c' : '-') + 'v'); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+        vz = val(await ev("new Promise((ok) => { screenLesson('factor', () => screenHome(), false, false); const pb = document.querySelector('#pc button'); if (pb) pb.click(); /* 06.12 : Visualise vient après Devine (8b20c08, 04.12) : on répond d'abord */ const ch = /Chargement/.test((document.getElementById('vz') || {}).textContent || ''); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok((ch ? 'c' : '-') + 'v'); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
         ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
         ok(vz == "cv" and all(i in ap for i in Z) and sansxz(ap) == D["C"]["11"] and val(await ev("window.packsOk(state.profile)")),
            "élève de 11e : leçon factor, « Chargement… » puis l'animation (paquet v à la demande), code de la classe inchangé (" + str(vz) + ")")
@@ -134,12 +134,12 @@ async def scenario(port, url):
                "changement de classe → %s : rechargement avec ses %s segments, profil %s, positionnement %s, questions %s" % (k, len(at or []), g, pl, q))
             await erreurs()
             if k == "13":  # 04.12, Collège (/app) : visualisations du Collège (table « 12s ») : leçon vecteurs, animation à la demande
-                vz = val(await ev("new Promise((ok) => { screenLesson('vecteurs', () => screenHome(), false, false); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+                vz = val(await ev("new Promise((ok) => { screenLesson('vecteurs', () => screenHome(), false, false); const pb = document.querySelector('#pc button'); if (pb) pb.click(); /* 06.12 : Visualise vient après Devine (8b20c08, 04.12) : on répond d'abord */ const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
                 ok(vz == "vecteurs", "élève de 2e Collège : leçon vecteurs, visualisation du Collège (paquet v à la demande) (%s)" % vz)
                 await ev("screenHome(), 1")
                 await erreurs()
             if k == "15":  # 04.12, Collège 3e–4e (/app) : visualisations n° 16 à 21 (table « 14 ») : leçon binomiale → planche de Galton
-                vz = val(await ev("new Promise((ok) => { screenLesson('binomiale', () => screenHome(), false, false); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
+                vz = val(await ev("new Promise((ok) => { screenLesson('binomiale', () => screenHome(), false, false); const pb = document.querySelector('#pc button'); if (pb) pb.click(); /* 06.12 : Visualise vient après Devine (8b20c08, 04.12) : on répond d'abord */ const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok(z.__visu.kind); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
                 ok(vz == "galton", "élève de 4e Collège : leçon binomiale, planche de Galton (paquet v à la demande) (%s)" % vz)
                 await ev("screenHome(), 1")
                 await erreurs()
