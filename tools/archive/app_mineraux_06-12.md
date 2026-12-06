@@ -24,6 +24,14 @@ préparation). Nouvelles mesures : série de 10 difficultés 3 d'affilée du pre
 recoupements badge par badge : tools/mineraux.md. Test « A bis » : tous les badges faciles → aucun minéral. Vitrine vide :
 phrase sobre proposée (« Les minéraux récompensent le travail régulier : le premier demande quelques semaines… »).
 
+## Version 3 (06.12, « on pourrait le faire exprès »)
+Audit de chaque règle contre l'erreur volontaire : retirés les pépites polies (quartz 30, tourmaline 100) et les
+compétences remontées (topaze 3, lapis-lazuli 8). Nouveaux : quartz = retenir 5 notions (réussie du premier coup 4 semaines
+après la maîtrise), lapis-lazuli = retenir 20 notions, topaze = difficulté 3 du premier coup dans 15 notions différentes,
+tourmaline = 8 compétences tenues à 5 ou plus (FR : bien maîtrisées) 4 semaines de suite ; turquoise = 40 trésors
+DIFFÉRENTS. Test « G » : 35 jours simulés, l'élève qui rate exprès gagne un sous-ensemble de ce que gagne l'honnête (il perd
+l'agate et la tourmaline). Table : tools/mineraux.md.
+
 ## Poids
 Premier écran : +5 Ko brut, +1 à 2 Ko gzip par classe (ex. 11e CO 1434 → 1436 Ko gzip), même nombre de segments ;
 paquet x : +13 Ko brut / 5 Ko gzip. Plafonds non relevés.

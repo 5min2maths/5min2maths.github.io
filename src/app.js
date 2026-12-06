@@ -1417,12 +1417,11 @@ function minBind() {
   if (typeof MinVue !== "undefined") { const r = document.querySelector(".min-sec"); if (r) MinVue.bind(r); return; }
   if (typeof window.loadPack === "function") window.loadPack("x").then(() => { const sl = document.getElementById("minslot"); if (sl && typeof MinVue !== "undefined") { sl.outerHTML = MinVue.section(state); MinVue.bind(document.querySelector(".min-sec")); } }, () => {});
 }
-/* Fin de séance : compteurs (pépites polies, problème de la semaine), minéraux gagnés, un seul message bref par séance
+/* Fin de séance : compteur du problème de la semaine, minéraux gagnés, un seul message bref par séance
    (jamais une fenêtre qui bloque). Le message attend le paquet « x » s'il n'est pas encore chargé. */
 function minAward() {
   if (typeof Mineraux === "undefined" || !state || !session || session.minDone) return;
   session.minDone = true;
-  if (session.fixedN) Mineraux.onPolish(state, session.fixedN);
   if (session.weekly) Mineraux.onWeekly(state, weekKey());
   const fresh = Mineraux.check(state); save();
   if (!fresh.length) return;
@@ -3489,7 +3488,7 @@ function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suiv
     return { status: "wrong" };
   };
   const finish = (calcOk, idk) => {
-    if (calcOk && state && typeof Mineraux !== "undefined") { Mineraux.onCur(state); save(); } /* 06.12 : minéraux (trésors trouvés) */
+    if (calcOk && state && typeof Mineraux !== "undefined") { Mineraux.onCur(state, q.key); save(); } /* 06.12 : minéraux (trésors différents trouvés) */
     if (S) { S.issue = calcOk ? (tries === 0 ? "ok1" : "ok2") : idk && tries === 0 ? "idk" : "faux"; S.essais = tries + (calcOk ? 1 : 0); S.sec = sigSec(S); if (idk) sigAide(S, "s"); }
     inp.disabled = true; ["kp", "cok", "cidk"].forEach((x) => $(x) && $(x).remove()); prev.remove();
     app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });

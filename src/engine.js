@@ -1892,7 +1892,7 @@ const Engine = {
     masteryLog(s, d, (partial !== undefined ? partial >= 0.99 && tries <= 1 : solved && tries === 1) ? 1 : (partial !== undefined ? partial >= 0.5 : solved) ? 0.5 : 0, f);
     s.fails = (partial !== undefined ? partial < 0.5 : !solved) ? (s.fails || 0) + 1 : solved && tries === 1 ? 0 : s.fails || 0;
     if (typeof Badges !== "undefined") Badges.onAnswer(state, id, d, tries, solved, partial);
-    if (typeof Mineraux !== "undefined") Mineraux.onAnswer(state, d, partial !== undefined ? partial >= 0.99 : solved && tries === 1); /* 06.12 : minéraux (série de difficulté 3) */
+    if (typeof Mineraux !== "undefined") Mineraux.onAnswer(state, d, partial !== undefined ? partial >= 0.99 : solved && tries === 1, id); /* 06.12 : minéraux (difficulté 3, rétention) */
     if (partial !== undefined) { // problème : score partiel 0..1
       this.recordComp(state, id, d, partial, f);
       s.seen++;

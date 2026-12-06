@@ -8,15 +8,17 @@ Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusio
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 ## /app 06.12 après-midi — collection de minéraux rares, partie 1 du plan « côté fun » (branche agent/app, VERSION 2 À VALIDER puis FUSIONNER ; PAS de publication avant le gel du 20.12 sans accord ; rapport `archive/app_mineraux_06-12.md`)
-- **Version 2 (décision de l'enseignant, 06.12)** : aucun recoupement avec les badges, durs dès le premier (les badges = le
-  facile, les minéraux = le travail dur et régulier). 19 minéraux : ★ = plusieurs semaines (30 pépites polies, 5 problèmes
-  de la semaine, filon 14, 15 notions maîtrisées) … ★★★★★ diamant = 30 semaines à 3 jours (une année). Table complète et
-  contrôle des recoupements : tools/mineraux.md. Test « A bis » : un élève avec TOUS les badges faciles n'a aucun minéral.
+- **Version 3 (décisions de l'enseignant, 06.12)** : aucun recoupement avec les badges, durs dès le premier, et rien qui
+  récompense l'erreur volontaire (« on pourrait le faire exprès ») : plus de pépites polies ni de compétences remontées ;
+  rétention (notion réussie du premier coup 4 semaines après sa maîtrise : quartz 5, lapis-lazuli 20), difficulté 3 du
+  premier coup dans 15 notions (topaze), 8 compétences tenues à 5 ou plus 4 semaines (tourmaline), trésors DIFFÉRENTS.
+  ★ = plusieurs semaines … ★★★★★ diamant = 30 semaines à 3 jours. Table, audit et recoupements : tools/mineraux.md.
+  Tests « A bis » (tous les badges faciles → aucun minéral) et « G » (élève qui rate exprès → rien de plus qu'un honnête).
 - Vitrine repliée dans Mon butin : silhouettes grises avec règle et progression, phrase sobre dans le cas vide ; pierres
   trouvées en couleur avec leur date ; un seul message bref par séance. Rien ne se perd (records, listes qui ne font que
   grandir, changement de classe, sauvegarde par code : champ `mi` facultatif). Données : `state.mineraux` (facultatif).
-- Code : src/mineraux.js (dessin et vitrine : paquet « x » ; règles et compteurs : commun), série de difficulté 3 comptée
-  dans Engine.record. Test permanent tests/mineraux.html. Planche : `5min2maths-presentation/controle/mineraux_06-12/index.html`.
+- Code : src/mineraux.js (dessin et vitrine : paquet « x » ; règles et compteurs : commun), série de difficulté 3 et rétention
+  comptées dans Engine.record. Test permanent tests/mineraux.html. Planche : `5min2maths-presentation/controle/mineraux_06-12/index.html`.
 - **Poids** : premier écran +5 Ko brut, +1 à 2 Ko gzip par classe (même nombre de segments) ; paquet x +13 Ko brut / 5 Ko gzip.
   Plafonds NON relevés (à régler à la fusion).
 
