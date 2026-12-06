@@ -2136,6 +2136,39 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Écris " + n + "! sous la forme a · 10ⁿ. Que vaut l'exposant ?", value: e },
         reveal: M(n + "! \\approx " + N(a, 1) + " \\cdot 10^{" + e + "}") + ". Les grains de sable des plages, c'est environ " + M("10^{19}") + ". Ton mélange est donc très probablement un ordre que personne n'a jamais obtenu dans toute l'histoire des cartes !" };
     } });
+  // ===================== 06.12 soir (session principale, lot 12) =====================
+  add({ key: "escalator", fam: "enigme", uses: [], outil: "les débits qui s'additionnent : en 1 seconde, on fait 1/a du trajet grâce à l'escalator et 1/b grâce à ses jambes.",
+    make() {
+      const [a, b] = pk([[60, 30], [60, 40], [90, 60], [120, 60], [40, 60]]), v = (a * b) / (a + b);
+      return { titre: "Marcher sur l'escalator", q: "Immobile sur un escalator, tu montes en " + a + " secondes. À pied, sur le même escalator à l'arrêt, tu montes en " + b + " secondes. Aujourd'hui, l'escalator fonctionne et tu marches dessus.",
+        bet: { q: "Combien de temps mets-tu ?", choices: ["La moyenne : " + (a + b) / 2 + " s", "Moins de " + Math.min(a, b) + " s", "La somme : " + (a + b) + " s"], good: 1 },
+        calc: { label: "Durée de la montée (en s)", value: v },
+        reveal: "En 1 seconde, l'escalator fait " + M("\\frac{1}{" + a + "}") + " du trajet et tes jambes " + M("\\frac{1}{" + b + "}") + ". Ensemble : " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{" + (a + b) + "}{" + a * b + "} = \\frac{1}{" + v + "}") + ". Il faut donc " + v + " secondes, moins que chacun des deux seul : les efforts s'additionnent." };
+    } });
+  add({ key: "miroir", fam: "paradoxe", uses: ["thales"], outil: "le théorème de Thalès (ou la droite des milieux) : le rayon qui va de tes pieds au miroir puis à tes yeux touche le miroir à mi-hauteur.",
+    make() {
+      const h = pk([150, 160, 170, 180]), y = h - pk([10, 12]), v = h / 2;
+      return { titre: "Se voir en entier", q: "Tu mesures " + M(N(h) + "\\ \\text{cm}") + " et tes yeux sont à " + M(N(y) + "\\ \\text{cm}") + " du sol. Tu veux te voir des pieds à la tête dans un miroir fixé bien droit au mur.",
+        bet: { q: "Quelle hauteur de miroir faut-il au minimum ?", choices: ["Ta taille entière", "La moitié de ta taille", "Ça dépend de la distance au miroir"], good: 1 },
+        calc: { label: "Hauteur minimale du miroir (en cm)", value: v },
+        reveal: "Le rayon venu des pieds touche le miroir à mi-hauteur des yeux (" + M(N(y / 2) + "\\ \\text{cm}") + "), celui venu du sommet du crâne à mi-chemin entre le crâne et les yeux. Hauteur utile : " + M("\\frac{" + N(h) + "}{2} = " + N(v)) + " cm, et cela ne dépend pas de la distance au miroir ! Recule : tu ne te verras pas plus grand." };
+    } });
+  add({ key: "rouleau", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions : longueur = nombre de feuilles × longueur d'une feuille ; 100 cm = 1 m.",
+    make() {
+      const f = pk([150, 200, 250]), l = pk([11, 12, 13]), r = pk([4, 6, 8]), v = (f * l * r) / 100;
+      return { titre: "Le rouleau qui se déroule", q: "Un rouleau de papier toilette compte " + f + " feuilles de " + M(N(l) + "\\ \\text{cm}") + ". Une famille en utilise " + r + " par semaine.",
+        bet: { q: "Quelle longueur de papier la famille déroule-t-elle chaque semaine ?", choices: ["Une dizaine de mètres", "Une centaine de mètres ou plus", "Plus d'un kilomètre"], good: 1 },
+        calc: { label: "Longueur par semaine (en m)", value: v },
+        reveal: "Un rouleau : " + M(f + " \\cdot " + l + " = " + N(f * l)) + " cm, soit " + M(N(f * l / 100) + "\\ \\text{m}") + ". Par semaine : " + M(N(f * l / 100) + " \\cdot " + r + " = " + N(v)) + " m. En un an, plus de " + T(Math.floor(v * 52 / 1000)) + " km !" };
+    } });
+  add({ key: "trainavion", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : durée = distance ÷ vitesse, puis on ajoute les temps d'accès et d'attente.",
+    make() {
+      const d = pk([400, 500, 600]), vt = pk([200, 250]), ta = Math.round((d / vt) * 60) + 20, tv = Math.round((d / 750) * 60) + 150;
+      return { titre: "Le train ou l'avion ?", q: "Deux villes sont à " + M(N(d) + "\\ \\text{km}") + ". Le train roule en moyenne à " + M(N(vt) + "\\ \\text{km/h}") + " de centre-ville à centre-ville, avec 20 minutes pour aller à la gare. L'avion vole à " + M("750\\ \\text{km/h}") + ", mais il faut compter 2 h 30 pour les trajets vers les aéroports, les contrôles et l'attente.",
+        bet: { q: "Qui arrive le premier ?", choices: ["L'avion, bien plus rapide", "Le train", "Ils arrivent ensemble"], good: ta < tv ? 1 : ta > tv ? 0 : 2 },
+        calc: { label: "Durée totale en train (en minutes)", value: ta },
+        reveal: "Train : " + M("\\frac{" + d + "}{" + vt + "} = " + N(d / vt, 2)) + " h, soit " + (ta - 20) + " min, plus 20 : " + ta + " min. Avion : " + (tv - 150) + " min de vol plus 150 : " + tv + " min. Sur ces distances, ce sont les temps d'accès qui décident, pas la vitesse de pointe." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
