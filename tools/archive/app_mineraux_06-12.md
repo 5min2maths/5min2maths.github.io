@@ -16,6 +16,14 @@ Rien de publié.
 - Défaut trouvé en capture et corrigé : « difficulté 3 · 0 / 10 » devenait « 3 × 0 » en France (localisation du produit) :
   la progression est sur sa propre ligne ; contrôle ajouté au test.
 
+## Version 2 (06.12, décision de l'enseignant)
+« Pas de recoupement avec les badges », « durs dès le début », « les badges pour le facile, les minéraux pour le travail dur
+et régulier ». Règles faciles retirées (3 jours, 3 pépites, 3 trésors, filon 3 / 7, jours au total, histoires, un sujet de
+préparation). Nouvelles mesures : série de 10 difficultés 3 d'affilée du premier coup, tests complets réussis à plusieurs
+évaluations, compétences remontées plusieurs fois, semaines à 3 jours d'entraînement (10 / 20 / 30). Table et contrôle des
+recoupements badge par badge : tools/mineraux.md. Test « A bis » : tous les badges faciles → aucun minéral. Vitrine vide :
+phrase sobre proposée (« Les minéraux récompensent le travail régulier : le premier demande quelques semaines… »).
+
 ## Poids
 Premier écran : +5 Ko brut, +1 à 2 Ko gzip par classe (ex. 11e CO 1434 → 1436 Ko gzip), même nombre de segments ;
 paquet x : +13 Ko brut / 5 Ko gzip. Plafonds non relevés.

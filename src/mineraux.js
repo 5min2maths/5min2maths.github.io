@@ -15,26 +15,27 @@ const MinVue = {
   noms() { if (!this.nm) { this.nm = 1; for (const x of Mineraux.L) if (this.T[x.id]) [x.nom, x.court, x.regle] = this.T[x.id]; } },
   // noms, règle courte (sous la pierre), règle complète (au toucher) ; le lapis-lazuli a sa règle par système
   T: {
-    quartz: ["Quartz", "Entraîne-toi 3 jours", "S'entraîner 3 jours (pas forcément de suite)."],
-    pyrite: ["Pyrite", "Garde ton filon 3 jours", "Garder ton filon 3 jours."],
-    fluorite: ["Fluorite", "Polis 3 pépites", "Polir 3 pépites dans « À polir »."],
-    calcite: ["Calcite", "Trouve 3 trésors cachés", "Trouver 3 trésors cachés (réponse juste)."],
-    amethyste: ["Améthyste", "Garde ton filon 7 jours", "Garder ton filon 7 jours."],
-    malachite: ["Malachite", "Finis un problème de la semaine", "Finir un problème de la semaine (La mine)."],
-    topaze: ["Topaze", "Lis 5 histoires", "Lire 5 histoires des Chercheurs d'or."],
-    agate: ["Agate", "Réussis 10 questions de difficulté 3", "Réussir 10 questions de difficulté 3 du premier coup."],
-    citrine: ["Citrine", "Finis un sujet de préparation", "Faire un sujet de préparation jusqu'au bout (Jour J)."],
-    azurite: ["Azurite", "Finis 4 problèmes de la semaine", "Finir 4 problèmes de la semaine (La mine)."],
-    tourmaline: ["Tourmaline", "Polis 25 pépites", "Polir 25 pépites dans « À polir »."],
-    lapis: ["Lapis-lazuli", "Fais remonter une compétence fragile", (fr) => (fr ? "Faire remonter une compétence très fragile jusqu'à bien maîtrisée." : "Faire remonter une compétence de 3 ou moins à 5 ou plus.")],
-    opale: ["Opale", "Réussis un test complet", "Réussir au moins 80 % d'un test complet de Jour J."],
-    turquoise: ["Turquoise", "Trouve 15 trésors cachés", "Trouver 15 trésors cachés (réponse juste)."],
-    grenat: ["Grenat", "Entraîne-toi 30 jours", "S'entraîner 30 jours (pas forcément de suite)."],
-    emeraude: ["Émeraude", "Garde ton filon 21 jours", "Garder ton filon 21 jours (le joker de filon compte)."],
-    saphir: ["Saphir", "Maîtrise 10 notions", "Maîtriser 10 notions (réussies plusieurs jours différents)."],
-    rubis: ["Rubis", "Entraîne-toi 60 jours", "S'entraîner 60 jours (pas forcément de suite)."],
-    diamant: ["Diamant", "Entraîne-toi 100 jours", "S'entraîner 100 jours (pas forcément de suite)."],
+    quartz: ["Quartz", "Polis 30 pépites", "Polir 30 pépites dans « À polir » (erreurs retentées et réussies)."],
+    pyrite: ["Pyrite", "Finis 5 problèmes de la semaine", "Finir le problème de la semaine (La mine) 5 semaines différentes."],
+    fluorite: ["Fluorite", "Garde ton filon 14 jours", "Garder ton filon 14 jours (le joker de filon compte)."],
+    calcite: ["Calcite", "Maîtrise 15 notions", "Maîtriser 15 notions (chacune réussie plusieurs jours différents)."],
+    amethyste: ["Améthyste", "Garde ton filon 30 jours", "Garder ton filon 30 jours (le joker de filon compte)."],
+    malachite: ["Malachite", "Finis 10 problèmes de la semaine", "Finir le problème de la semaine (La mine) 10 semaines différentes."],
+    agate: ["Agate", "10 difficultés 3 d'affilée", "Réussir 10 questions de difficulté 3 de suite, chacune du premier coup (un raté ou un 2e essai en difficulté 3 remet la série à zéro ; ta meilleure série est gardée)."],
+    topaze: ["Topaze", "Fais remonter 3 compétences", (fr) => (fr ? "Faire remonter 3 compétences différentes de très fragile à bien maîtrisée." : "Faire remonter 3 compétences différentes de 3 ou moins à 5 ou plus.")],
+    citrine: ["Citrine", "2 tests complets réussis", "Réussir au moins 80 % au test complet de Jour J, pour 2 évaluations différentes."],
+    turquoise: ["Turquoise", "Trouve 40 trésors cachés", "Trouver 40 trésors cachés (réponse juste)."],
+    azurite: ["Azurite", "10 semaines à 3 jours", "S'entraîner au moins 3 jours dans une même semaine, 10 semaines (pas forcément de suite)."],
+    tourmaline: ["Tourmaline", "Polis 100 pépites", "Polir 100 pépites dans « À polir »."],
+    lapis: ["Lapis-lazuli", "Fais remonter 8 compétences", (fr) => (fr ? "Faire remonter 8 compétences différentes de très fragile à bien maîtrisée." : "Faire remonter 8 compétences différentes de 3 ou moins à 5 ou plus.")],
+    opale: ["Opale", "4 tests complets réussis", "Réussir au moins 80 % au test complet de Jour J, pour 4 évaluations différentes."],
+    grenat: ["Grenat", "Maîtrise 40 notions", "Maîtriser 40 notions (chacune réussie plusieurs jours différents)."],
+    emeraude: ["Émeraude", "Garde ton filon 60 jours", "Garder ton filon 60 jours (le joker de filon compte)."],
+    saphir: ["Saphir", "Finis 20 problèmes de la semaine", "Finir le problème de la semaine (La mine) 20 semaines différentes."],
+    rubis: ["Rubis", "20 semaines à 3 jours", "S'entraîner au moins 3 jours dans une même semaine, 20 semaines (pas forcément de suite)."],
+    diamant: ["Diamant", "30 semaines à 3 jours", "S'entraîner au moins 3 jours dans une même semaine, 30 semaines : une année entière de travail régulier."],
   },
+
   // palettes [sombre, moyen, clair]
   PAL: {
     quartz: ["#b9c6d2", "#e3eaf1", "#ffffff"], pyrite: ["#8a7424", "#c9ae45", "#efe08f"], fluorite: ["#4f8f6a", "#8fd1a6", "#d6c2f2"],
@@ -121,7 +122,7 @@ const MinVue = {
       return `<button type="button" class="min${on ? "" : " off"}" data-id="${x.id}" data-info="${esc(info)}" aria-label="${esc(info)}">${this.svg(x.id, on, 56)}<span class="min-n">${x.nom}</span><span class="min-r" aria-hidden="true">${this.stars(x.r)}</span><span class="small muted min-c">${on ? ddmm(got[x.id]) : esc(x.court)}</span>${!on && p[1] > 1 ? `<span class="small muted min-c">${p[0]} / ${p[1]}</span>` : ""}</button>`;
     };
     return `<details class="card flat stack min-sec"${open ? " open" : ""}><summary class="spread"><h3>🪨 Ma vitrine de minéraux</h3><span class="min-mini">${last.map((x) => this.svg(x.id, true, 28)).join("")}<b>${k} / ${L.length}</b></span></summary>
-  <p class="small muted">Des pierres rares, trouvées par ton travail : chacune a sa règle. Une pierre trouvée reste dans ta vitrine pour toujours.</p>
+  <p class="small muted">${k ? "Des pierres rares, trouvées par ton travail régulier. Une pierre trouvée reste dans ta vitrine pour toujours." : "Les minéraux récompensent le travail régulier : le premier demande quelques semaines. Sous chaque pierre, sa règle et où tu en es ; rien de ce que tu fais ne se perd."}</p>
   <div class="min-grid">${L.map(cell).join("")}</div>
   <p class="small muted min-info" aria-live="polite">Touche une pierre pour savoir comment la trouver.</p></details>`;
   },
@@ -143,26 +144,28 @@ const MinVue = {
 };
 // @paquet - (code commun : règles, compteurs, sauvegarde)
 const MINERAUX = [
-  // [id, rareté 1–5 (★), mesure (contexte) → [où, cible]] ; noms et règles en clair : paquet « x » (MinVue.T, plus bas)
-  ["quartz", 1, (c) => [c.days, 3]],
-  ["pyrite", 1, (c) => [c.best, 3]],
-  ["fluorite", 1, (c) => [c.pol, 3]],
-  ["calcite", 1, (c) => [c.cur, 3]],
-  ["amethyste", 2, (c) => [c.best, 7]],
-  ["malachite", 2, (c) => [c.wk, 1]],
-  ["topaze", 2, (c) => [c.hist, 5]],
-  ["agate", 2, (c) => [c.d3, 10]],
-  ["citrine", 2, (c) => [c.mk, 1]],
-  ["azurite", 3, (c) => [c.wk, 4]],
-  ["tourmaline", 3, (c) => [c.pol, 25]],
-  ["lapis", 3, (c) => [c.pente, 1]],
-  ["opale", 3, (c) => [c.ft, 1]],
-  ["turquoise", 3, (c) => [c.cur, 15]],
-  ["grenat", 3, (c) => [c.days, 30]],
-  ["emeraude", 4, (c) => [c.best, 21]],
-  ["saphir", 4, (c) => [c.mx, 10]],
-  ["rubis", 4, (c) => [c.days, 60]],
-  ["diamant", 5, (c) => [c.days, 100]],
+  // [id, rareté 1–5 (★), mesure (contexte) → [où, cible]] ; noms et règles en clair : paquet « x » (MinVue.T, plus haut).
+  // 06.12 (décision de l'enseignant) : AUCUN recoupement avec les badges (src/badges.js : les badges récompensent le facile),
+  // des minéraux durs dès le premier : plusieurs semaines de travail régulier ou un résultat exigeant (tools/mineraux.md).
+  ["quartz", 1, (c) => [c.pol, 30]],
+  ["pyrite", 1, (c) => [c.wk, 5]],
+  ["fluorite", 1, (c) => [c.best, 14]],
+  ["calcite", 1, (c) => [c.mx, 15]],
+  ["amethyste", 2, (c) => [c.best, 30]],
+  ["malachite", 2, (c) => [c.wk, 10]],
+  ["agate", 2, (c) => [c.d3s, 10]],
+  ["topaze", 2, (c) => [c.pe, 3]],
+  ["citrine", 2, (c) => [c.ft, 2]],
+  ["turquoise", 2, (c) => [c.cur, 40]],
+  ["azurite", 3, (c) => [c.w3, 10]],
+  ["tourmaline", 3, (c) => [c.pol, 100]],
+  ["lapis", 3, (c) => [c.pe, 8]],
+  ["opale", 3, (c) => [c.ft, 4]],
+  ["grenat", 3, (c) => [c.mx, 40]],
+  ["emeraude", 4, (c) => [c.best, 60]],
+  ["saphir", 4, (c) => [c.wk, 20]],
+  ["rubis", 4, (c) => [c.w3, 20]],
+  ["diamant", 5, (c) => [c.w3, 30]],
 ];
 const Mineraux = {
   L: MINERAUX.map(([id, r, f]) => ({ id, nom: id, r, court: "", regle: "", f })),
@@ -173,19 +176,23 @@ const Mineraux = {
     return m;
   },
   regle(x, state) { return typeof x.regle === "function" ? x.regle(!!(state && state.profile && state.profile.system === "FR")) : x.regle; },
-  // Contexte : records et cumuls seulement (jamais une série en cours, qui pourrait retomber).
+  // Contexte : records et cumuls seulement (jamais une série en cours, qui pourrait retomber) ; les listes (semaines,
+  // évaluations, compétences) ne font que grandir.
   ctx(state) {
     const m = this.of(state), n = m.n, b = typeof Badges !== "undefined" ? Badges.bc(state) : {}, st = state.streak || {};
+    const add = (k, v) => { const L = (n[k] = Array.isArray(n[k]) ? n[k] : []); if (v && !L.includes(v)) L.push(v); return L; };
     const wh = Array.isArray(state.weeklyHist) ? state.weeklyHist.filter((e) => e && e.done).length : 0;
     const co = Array.isArray(state.carnetOut) ? state.carnetOut.length : 0;
-    // Jour J : test complet terminé avec au moins 80 % de réponses justes ; sujet de préparation fini (mémorisés : ils changent à chaque évaluation)
+    // semaines d'au moins 3 jours (bc.weeks ne garde que 60 jours : liste propre, qui ne fait que grandir)
+    for (const [w, k] of Object.entries(b.weeks || {})) if (k >= 3) add("w3", w);
+    // Jour J : test complet terminé avec au moins 80 % de réponses justes, une fois par évaluation (clé = notions de l'évaluation)
     const FT = state.fullTest;
-    if (FT && FT.done && Array.isArray(FT.rows) && FT.rows.length && Object.values(FT.res || {}).filter((x) => x === 1).length >= 0.8 * FT.rows.length) n.ft = 1;
-    if (state.mock && state.mock.done) n.mk = 1;
+    if (FT && FT.done && Array.isArray(FT.rows) && FT.rows.length && Object.values(FT.res || {}).filter((x) => x === 1).length >= 0.8 * FT.rows.length) add("ftK", String(FT.key || FT.start || "?"));
+    // compétences remontées : 3 ou moins (très fragile) puis 5 ou plus (bien maîtrisée), chacune comptée une fois
+    if (typeof compNote === "function") for (const cid of Object.keys(b.low || {})) { const v = compNote((state.comps || {})[cid]); if (v !== null && v >= 5) add("pe", cid); }
     const mx = Object.values(state.notions || {}).filter((x) => x && (typeof Engine !== "undefined" && Engine.mastered ? Engine.mastered(x) : x.mx)).length;
-    return { days: +b.days || 0, best: Math.max(+st.best || 0, +st.count || 0), pol: Math.max(+n.pol || 0, co), cur: +n.cur || 0,
-      hist: Array.isArray(state.histSeen) ? state.histSeen.length : 0, wk: Math.max(+n.wk || 0, wh), d3: +b.d3 || 0, mk: +n.mk || 0, ft: +n.ft || 0,
-      pente: b.pente ? 1 : 0, mx };
+    return { best: Math.max(+st.best || 0, +st.count || 0), pol: Math.max(+n.pol || 0, co), cur: +n.cur || 0, wk: Math.max(+n.wk || 0, wh),
+      d3s: +n.d3b || 0, ft: add("ftK").length, pe: add("pe").length, w3: add("w3").length, mx };
   },
   prog(state, x, c) { const [a, t] = x.f(c || this.ctx(state)); return [Math.min(a, t), t]; },
   // Minéraux nouvellement gagnés (ajoutés à got avec la date du jour) ; un minéral gagné n'est jamais retiré.
@@ -197,6 +204,8 @@ const Mineraux = {
   },
   // ---- Événements (compteurs cumulés) ----
   onPolish(state, k) { if (!(k > 0)) return; const n = this.of(state).n; if (!(+n.pol >= 0)) n.pol = Math.max(0, (Array.isArray(state.carnetOut) ? state.carnetOut.length : 0) - k); n.pol += k; }, // départ : pépites polies des 7 derniers jours (seule trace d'avant)
+  // série de questions de difficulté 3 (ou plus) réussies du premier coup ; la meilleure série est gardée (d3b)
+  onAnswer(state, d, first) { if (!(d >= 3)) return; const n = this.of(state).n; n.d3s = first ? (+n.d3s || 0) + 1 : 0; n.d3b = Math.max(+n.d3b || 0, n.d3s); },
   onCur(state) { const n = this.of(state).n; n.cur = (+n.cur || 0) + 1; },
   onWeekly(state, wk) { const n = this.of(state).n; if (n.wkL !== wk) { n.wk = (+n.wk || 0) + 1; n.wkL = wk; } },
   // Sauvegarde par code (backup.js) : [minéraux gagnés en jours relatifs, compteurs]
