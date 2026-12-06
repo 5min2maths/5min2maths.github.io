@@ -2194,6 +2194,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée du 1er au " + b + "e étage (en s)", value: v },
         reveal: "Du 1er au " + a + "e, on monte " + (a - 1) + " étages, soit " + M(N(t / (a - 1), 2)) + " s par étage. Du 1er au " + b + "e, on en monte " + (b - 1) + " : " + M("\\frac{" + t + "}{" + (a - 1) + "} \\cdot " + (b - 1) + " = " + N(v)) + " s. Ce qui compte, ce sont les intervalles, pas les numéros (comme les piquets d'une clôture)." };
     } });
+  // ===================== 06.12 soir (session principale, lot 14) =====================
+  add({ key: "chute", fam: "paradoxe", uses: ["rac"], outil: "la racine carrée : la hauteur de chute vaut environ 5 × t² ; pour une hauteur k fois plus grande, la durée n'est multipliée que par √k.",
+    make() {
+      const [t1, k] = pk([[1, 4], [2, 4], [1, 9], [2, 9], [1, 16]]), h1 = 5 * t1 * t1, h2 = h1 * k, v = t1 * Math.sqrt(k);
+      return { titre: "Une chute " + k + " fois plus haute", q: "Sans frottement de l'air, un caillou lâché tombe d'une hauteur d'environ " + M("5 \\cdot t^2") + " mètres en t secondes. Lâché de " + M(N(h1) + "\\ \\text{m}") + ", il touche le sol en " + t1 + " s. On le lâche maintenant de " + M(N(h2) + "\\ \\text{m}") + ".",
+        bet: { q: "Combien de temps dure la chute ?", choices: [k + " fois plus : " + t1 * k + " s", "Bien moins que " + k + " fois plus", "Un peu plus que " + k + " fois plus"], good: 1 },
+        calc: { label: "Durée de la chute (en s)", value: v },
+        reveal: M("5 \\cdot t^2 = " + N(h2)) + " donne " + M("t^2 = " + N(h2 / 5)) + ", donc " + M("t = \\sqrt{" + N(h2 / 5) + "} = " + N(v)) + " s. Hauteur multipliée par " + k + ", durée multipliée par " + M("\\sqrt{" + k + "} = " + Math.sqrt(k)) + " seulement : le caillou va de plus en plus vite." };
+    } });
+  add({ key: "pelouse", fam: "quotidien", uses: ["puiss"], outil: "les aires : si les longueurs sont multipliées par k, l'aire (et le temps de tonte) est multipliée par k².",
+    make() {
+      const c = pk([10, 12, 15]), k = pk([2, 3]), t = pk([10, 15, 20]), v = t * k * k;
+      return { titre: "Tondre la grande pelouse", q: "Il te faut " + t + " minutes pour tondre une pelouse carrée de " + M(N(c) + "\\ \\text{m}") + " de côté. Le voisin te propose de tondre la sienne, carrée aussi, mais de " + M(N(c * k) + "\\ \\text{m}") + " de côté.",
+        bet: { q: "Combien de temps faut-il prévoir ?", choices: [k + " fois plus : " + t * k + " minutes", "Bien plus : " + v + " minutes", "Un peu plus que " + t * k + " minutes"], good: 1 },
+        calc: { label: "Durée de la tonte (en minutes)", value: v },
+        reveal: "Aires : " + M(N(c) + "^2 = " + N(c * c)) + " m² et " + M(N(c * k) + "^2 = " + N(c * c * k * k)) + " m², soit " + M(k + "^2 = " + k * k) + " fois plus. Durée : " + M(t + " \\cdot " + k * k + " = " + v) + " minutes. Négocie le prix en conséquence !" };
+    } });
+  add({ key: "gel", fam: "quotidien", uses: ["pct"], outil: "les pourcentages : en gelant, l'eau augmente son volume d'environ 9 % ; nouveau volume = ancien × 1,09.",
+    make() {
+      const m = pk([330, 500, 750, 1000, 1500]), v = Math.round(m * 1.09);
+      return { titre: "La bouteille au congélateur", q: "Une bouteille en verre est remplie de " + M(N(m) + "\\ \\text{mL}") + " d'eau, presque jusqu'au bouchon, et oubliée au congélateur. En gelant, l'eau augmente son volume d'environ " + pc(9) + ".",
+        bet: { q: "Que se passe-t-il ?", choices: ["Rien, la glace prend la même place", "La bouteille risque d'éclater", "La glace prend moins de place"], good: 1 },
+        calc: { label: "Volume de la glace (en mL)", value: v, range: [v - 2, v + 2] },
+        reveal: M(N(m) + " \\cdot 1{,}09 \\approx " + N(v)) + " mL : il faudrait " + T(v - m) + " mL de place en plus, et le verre ne s'étire pas. C'est aussi pour cela que la glace flotte et que le gel fait éclater les roches et les conduites d'eau." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
