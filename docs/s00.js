@@ -125,6 +125,8 @@ CH: { label: "Suisse romande", grades: [[9, "9e"], [10, "10e"], [11, "11e"], [12
 
 
 
+
+FR: { label: "France", grades: [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"], [11, "1re"], [12, "Tle"]] },
 };
 
 
@@ -156,7 +158,7 @@ const FR_WORDS = [
 [/\b([Ff])actorise \(mise en évidence\)/g, "$1actorise (facteur commun)"],
 [/\b([Mm])ise en évidence d(?:e |')/g, (m, a) => (a === "M" ? "F" : "f") + "actorisation par "],
 [/\b([Mm])ise en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "acteur commun"], [/\b([Mm])ets en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actorise"],
-[/\b([Aa])près ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, "$1près factorisation par $2"], [/\b([Mm])ettre en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actoriser"], [/\b([Mm])et(s|tre|) ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, (m, a, t, x) => (a === "M" ? "F" : "f") + "actorise" + (t === "tre" ? "r" : "") + " par " + x] , [/\bmettant en évidence\b/g, "factorisant"], [/\bmis en évidence\b/g, "mis en facteur"],
+[/\b([Aa])près ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, "$1près factorisation par $2"], [/\b([Mm])ettre en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actoriser"], [/\b([Mm])et(s|tre|) ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, (m, a, t, x) => (a === "M" ? "F" : "f") + "actorise" + (t === "tre" ? "r" : "") + " par " + x] , [/\bmettant en évidence\b/g, "factorisant"], [/\b([Oo]n) met en évidence\b/g, "$1 factorise"] , [/\bmis en évidence\b/g, "mis en facteur"],
 
 
 
@@ -714,9 +716,13 @@ if (!spec || spec.kind !== "value") return null;
 let v; try { const t = Expr.parse(input); if (Expr.vars(t).size) return null; v = Expr.evaluate(t); } catch (e) { return null; }
 if (!isFinite(v)) return null;
 const w = spec.value, tol = (x, y) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 : 0, 1e-6 * (Math.abs(y) >= 1 ? Math.abs(y) : Math.max(Math.abs(y), 1e-300)));
-for (const tr of q.traps || []) if (tol(v, tr.v)) return tr.m;
+{ let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return best.m; }
+
+
+if (q.choix || q.compte) return null;
 if (w !== 0 && tol(v, -w)) return "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
-for (const k of [1, 2, 3]) if (w !== 0 && (tol(v, w * 10 ** k) || tol(v, w / 10 ** k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
+const tolK = (x, y, f) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 * f : 0, 1e-6 * Math.max(Math.abs(y), 1e-300));
+for (const k of [1, 2, 3]) if (w !== 0 && (tolK(v, w * 10 ** k, 10 ** k) || tolK(v, w / 10 ** k, 10 ** -k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
 if (w !== 0 && Math.abs(w) !== 1 && tol(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";
 
 
@@ -728,6 +734,11 @@ return null;
 
 
 
+
+
+
+const UNIT_RE = /^(.*[\dπ)²³])\s*(km\/h|m\/s|km\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)\.?\s*$/;
+function stripUnit(s) { const m = String(s).trim().match(UNIT_RE); return m && /\d/.test(m[1]) ? m[1].trim() : String(s); }
 const NONE_RE = /aucun|∅|Ø|ø|⌀|vide|pas de solution|impossible|\{\s*\}/i, ALL_RE = /\btou[st]e?s?\b|ℝ|\bR\b|infinit/;
 const setInput = (input) => String(input).replace(/\bou\b/gi, ";").replace(/\b[a-zA-Z]\w*\s*=(?!=)/g, " ").replace(/[{}]/g, " ").replace(/^\s*;|;\s*$/g, "").trim();
 
@@ -847,6 +858,7 @@ return { html, pretty, texOf };
 })();
 
 function checkAnswer(spec, input) {
+if (spec.kind === "value" && !(spec.pctOk && /%\s*$/.test(String(input)))) input = stripUnit(input);
 if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
 if (spec.kind === "ineq") {
 const m = String(input).replace(/≤/g, "<=").replace(/≥/g, ">=").match(/^\s*x\s*(<=|>=|<|>)\s*(.+)$/i);
@@ -1149,7 +1161,9 @@ return svg(300, 160, '<rect x="80" y="14" width="130" height="130" class="f-shap
 
 
 
-function box(la, lb, lc) {
+
+
+function box(la, lb, lc, o) {
 const va = num(la), vb = num(lb), vc = num(lc);
 let w = 150, h = 80, dx = 50, dy = -36, forced = false;
 if (va && vb && vc) {
@@ -1160,6 +1174,11 @@ const x = 60, y = 14 - dy;
 let b = '<rect x="' + x + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" class="f-shape"/>';
 b += P([[x, y], [x + dx, y + dy], [x + w + dx, y + dy], [x + w, y]].map((p) => p.map(f1)), "f-shape2") + P([[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]].map((p) => p.map(f1)), "f-shape2");
 b += t(f1(x + w / 2), f1(y + h + 18), la) + t(f1(x + w + dx / 2 + 10), f1(y + h + dy / 2 + 6), lb, "f-txt", "start") + t(x - 8, f1(y + h / 2 + 4), lc, "f-txt", "end");
+if (o && (o.A || o.G)) {
+b += L(x, f1(y + h), f1(x + w + dx), f1(y + dy), "f-accent", 'stroke-dasharray="5 4"');
+if (o.A) b += t(x - 4, f1(y + h + 15), o.A, "f-txt", "end", 13);
+if (o.G) b += t(f1(x + w + dx + 5), f1(y + dy - 2), o.G, "f-txt", "start", 13);
+}
 return svg(300, Math.round(y + h + 28), b + (forced ? noScale(296, Math.round(y + h + 24)) : ""), "pavé");
 }
 
@@ -3310,7 +3329,7 @@ const g = R.pick([2, 3, 4, 5, 6, 7, 8, 9, 12, 15]);
 let p, q; do { p = R.int(2, 9); q = R.int(2, 9); } while (p === q || gcd(p, q) !== 1);
 if (d === 1) return { q: "Détermine le PGDC de " + M(g * p) + " et " + M(g * q) + ".", spec: { kind: "value", value: g }, traps: [TRAP(g * p * q, "Ça, c'est le PPMC (le plus petit multiple commun). Le PGDC est le plus grand nombre qui divise les deux."), TRAP(g * p * g * q, "C'est le produit des deux nombres. Le PGDC est un diviseur commun : il est plus petit que chacun d'eux.")], sol: M(g * p + " = " + g + " \\cdot " + p) + " et " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + ".", guide: pgdcGuide(g * p, g * q, g) };
 if (d === 2) return { q: "Détermine le PPMC de " + M(g * p) + " et " + M(g * q) + ".", spec: { kind: "value", value: g * p * q }, traps: [TRAP(g, "Ça, c'est le PGDC (le plus grand diviseur commun). Le PPMC est le plus petit multiple commun : il est plus grand que les deux nombres."), TRAP(g * p * g * q, "Le produit est bien un multiple commun, mais pas le plus petit : divise-le par le PGDC.")], sol: "PPMC " + M("= \\frac{" + g * p + " \\cdot " + g * q + "}{\\text{PGDC}} = \\frac{" + g * p * g * q + "}{" + g + "} = " + g * p * q) + ".",
-guide: [GS("D'abord le PGDC de " + M(g * p) + " et " + M(g * q) + " : ?", g, M(g * p + " = " + g + " \\cdot " + p) + ", " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + "."), GS("Le produit des deux nombres : " + M(g * p + " \\cdot " + g * q) + " = ?", g * p * g * q, M(g * p + " \\cdot " + g * q + " = " + g * p * g * q) + "."), GS("PPMC = produit : PGDC. Combien ?", g * p * q, M(g * p * g * q + " : " + g + " = " + g * p * q) + ".")] };
+guide: [GS("D'abord le PGDC de " + M(g * p) + " et " + M(g * q) + " : ?", g, M(g * p + " = " + g + " \\cdot " + p) + ", " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + "."), GS("Le produit des deux nombres : " + M(g * p + " \\cdot " + g * q) + " = ?", g * p * g * q, M(g * p + " \\cdot " + g * q + " = " + g * p * g * q) + "."), GS("PPMC = produit ÷ PGDC. Combien ?", g * p * q, M(g * p * g * q + " : " + g + " = " + g * p * q) + ".")] };
 if (R.rand() < 0.5) {
 const a = R.pick([6, 8, 9, 10, 12, 15]), b = R.pick([4, 6, 10, 14, 16, 20]); if (a === b) return GEN.arith(3);
 const l = (a * b) / gcd(a, b);
@@ -3324,7 +3343,7 @@ diagr(d) {
 if (d === 1) {
 const n = R.pick([4, 5, 6]), xs = Array.from({ length: n }, () => R.int(2, 20)), sum = xs.reduce((a, b) => a + b, 0);
 if ((sum * 2) % n) return GEN.diagr(1);
-return { guide: [GS("Somme des valeurs ?", sum, M(xs.join(" + ") + " = " + sum) + "."), GS("Moyenne = somme : nombre de valeurs (" + n + ") ?", sum / n, M(sum + " : " + n + " = " + dec(sum / n)) + ".")], q: "Calcule la moyenne de la série : " + M(xs.join(" ; ")) + ".", spec: { kind: "value", value: sum / n },
+return { guide: [GS("Somme des valeurs ?", sum, M(xs.join(" + ") + " = " + sum) + "."), GS("Moyenne = somme ÷ nombre de valeurs (" + n + ") ?", sum / n, M(sum + " : " + n + " = " + dec(sum / n)) + ".")], q: "Calcule la moyenne de la série : " + M(xs.join(" ; ")) + ".", spec: { kind: "value", value: sum / n },
 traps: [TRAP(sum, "C'est la somme des valeurs. Pour la moyenne, divise-la par le nombre de valeurs (" + n + ")."), TRAP(((s) => n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2)([...xs].sort((x, y) => x - y)), "Ça, c'est la médiane (la valeur du milieu). La moyenne, c'est la somme des valeurs divisée par leur nombre.")], sol: M("\\frac{" + xs.join(" + ") + "}{" + n + "} = \\frac{" + sum + "}{" + n + "} = " + dec(sum / n)) + "." };
 }
 if (d === 2) {
@@ -4262,7 +4281,7 @@ g: [
 hint: "Dans un agrandissement, toutes les longueurs sont multipliées par le même nombre : image ÷ départ.",
 lesson: ["Agrandir, réduire", "Un agrandissement garde la forme : toutes les longueurs sont multipliées par le même nombre.", "Facteur \\(= \\frac{\\text{longueur image}}{\\text{longueur de départ}}\\). Plus grand que 1 : agrandissement ; plus petit que 1 : réduction.", ["\\(4\\ \\text{cm} \\to 10\\ \\text{cm}\\) : facteur \\(2{,}5\\)", "Avec ce facteur, \\(6\\ \\text{cm} \\to 15\\ \\text{cm}\\)"], "On multiplie, on n'ajoute pas : ajouter 6 cm à chaque côté déforme la figure."],
 g: [
-() => { const k = R.pick([1.5, 2, 2.5, 3, 0.5, 4]), a = 2 * R.int(2, 8); return QV("Sur une photocopie, une longueur de " + M(a) + " cm devient " + M(dec(fx(a * k))) + " cm. Par quel nombre les longueurs ont-elles été multipliées ?", k, M(dec(fx(a * k)) + " : " + a + " = " + dec(k)) + ".", { guide: [GS("Facteur = nouvelle longueur : ancienne longueur = " + M(dec(fx(a * k)) + " : " + a) + " = ?", k, M(dec(k)) + ".")], traps: [TRAP(fx(a * k - a), "On cherche un facteur (on divise), pas une différence."), TRAP(fx(1 / k), "Dans l'autre sens : nouvelle longueur : ancienne longueur.")]}); },
+() => { const k = R.pick([1.5, 2, 2.5, 3, 0.5, 4]), a = 2 * R.int(2, 8); return QV("Sur une photocopie, une longueur de " + M(a) + " cm devient " + M(dec(fx(a * k))) + " cm. Par quel nombre les longueurs ont-elles été multipliées ?", k, M(dec(fx(a * k)) + " : " + a + " = " + dec(k)) + ".", { guide: [GS("Facteur = nouvelle longueur ÷ ancienne longueur = " + M(dec(fx(a * k)) + " : " + a) + " = ?", k, M(dec(k)) + ".")], traps: [TRAP(fx(a * k - a), "On cherche un facteur (on divise), pas une différence."), TRAP(fx(1 / k), "Dans l'autre sens : nouvelle longueur : ancienne longueur.")]}); },
 () => { const k = R.pick([1.5, 2.5, 3, 4]), a = 2 * R.int(2, 6), b = a + 2 * R.int(1, 4); return QV("On agrandit une photo de " + M(a) + " cm sur " + M(b) + " cm : sa largeur passe de " + M(a) + " cm à " + M(fx(a * k)) + " cm. Quelle est sa nouvelle longueur (en cm) ?", fx(b * k), "Facteur : " + M(fx(a * k) + " : " + a + " = " + dec(k)) + ". Longueur : " + M(b + " \\cdot " + dec(k) + " = " + dec(fx(b * k))) + " cm.", { guide: [GS("Facteur : " + M(fx(a * k) + " : " + a) + " = ?", k, M(dec(k)) + "."), GS("Nouvelle longueur : " + M(b + " \\cdot " + dec(k)) + " = ?", fx(b * k), M(dec(fx(b * k))) + " cm.")], traps: [TRAP(fx(b + (a * k - a)), "Agrandir, c'est multiplier toutes les longueurs par le même nombre, pas ajouter."), TRAP(fx(b * k * k), "Calcule d'abord le facteur : " + M(fx(a * k) + " : " + a) + ".")] }); },
 () => { const [n, d] = R.pick([[3, 4], [2, 3], [3, 5], [2, 5], [5, 4], [4, 3]]), a = d * R.int(2, 5), b = d * R.int(6, 9); return QV("On transforme un plan : un segment de " + M(a) + " cm devient un segment de " + M(a * n / d) + " cm. Que devient un segment de " + M(b) + " cm (en cm) ?", b * n / d, "Facteur : " + M("\\frac{" + a * n / d + "}{" + a + "} = \\frac{" + n + "}{" + d + "}") + ". " + M(b + " \\cdot \\frac{" + n + "}{" + d + "} = " + b * n / d) + " cm.", { guide: [GS("Facteur (nouveau : ancien) " + M(a * n / d + " : " + a) + " = ? (fraction)", n / d, M("\\frac{" + n + "}{" + d + "}") + "."), GS("Nouveau segment : " + M(b + " \\cdot \\frac{" + n + "}{" + d + "}") + " = ?", b * n / d, M(b * n / d) + " cm.")], traps: [TRAP(b + (a * n / d - a), "On multiplie toutes les longueurs par le même nombre, on n'ajoute pas."), TRAP(b * d / n, "Le facteur est " + n + "/" + d + " (nouveau : ancien), pas l'inverse.")] }); },
 ] },
@@ -4403,9 +4422,9 @@ g: [
 hint: "Pente = dénivelé ÷ distance horizontale. Une pente de 8 % : on monte de 8 m pour 100 m à l'horizontale.",
 lesson: ["La pente", "La pente mesure l'inclinaison d'une route.", "Pente \\(= \\frac{\\text{dénivelé}}{\\text{distance horizontale}}\\), souvent en pourcentage. \\(8\\,\\%\\) : 8 m de montée pour 100 m à l'horizontale.", ["12 m de dénivelé sur 200 m : \\(\\frac{12}{200} = 6\\,\\%\\)", "Pente de \\(8\\,\\%\\) sur 250 m : \\(0{,}08 \\cdot 250 = 20\\) m"], "Les deux longueurs doivent être dans la même unité."],
 g: [
-() => { const t = R.int(3, 15), d = 100 * R.int(2, 8); return QV("Une route monte de " + M(t * d / 100) + " m pour une distance horizontale de " + M(d) + " m. Quelle est sa pente, en pour cent (donne seulement le nombre) ?", t, M("\\frac{" + t * d / 100 + "}{" + d + "} = " + dec(t / 100) + " = " + t + "\\,\\%") + ".", { guide: [GS("Rapport montée : distance horizontale " + M(t * d / 100 + " : " + d) + " = ? (nombre décimal)", t / 100, M(dec(t / 100)) + "."), GS("En pour cent (· 100) ?", t, M(t + "\\,\\%") + ".")], traps: [TRAP(t / 100, "Une pente en pour cent : on multiplie le rapport par 100."), TRAP(Math.round((t * d) / 100), "C'est la montée ; la pente = montée : distance horizontale.")] }); },
+() => { const t = R.int(3, 15), d = 100 * R.int(2, 8); return QV("Une route monte de " + M(t * d / 100) + " m pour une distance horizontale de " + M(d) + " m. Quelle est sa pente, en pour cent (donne seulement le nombre) ?", t, M("\\frac{" + t * d / 100 + "}{" + d + "} = " + dec(t / 100) + " = " + t + "\\,\\%") + ".", { guide: [GS("Rapport montée : distance horizontale " + M(t * d / 100 + " : " + d) + " = ? (nombre décimal)", t / 100, M(dec(t / 100)) + "."), GS("En pour cent (· 100) ?", t, M(t + "\\,\\%") + ".")], traps: [TRAP(t / 100, "Une pente en pour cent : on multiplie le rapport par 100."), TRAP(Math.round((t * d) / 100), "C'est la montée ; la pente = montée ÷ distance horizontale.")] }); },
 () => { const t = R.int(4, 18), d = 50 * R.int(3, 12); return QV("Une route a une pente de " + M(t + "\\,\\%") + ". De combien de mètres monte-t-on pour une distance horizontale de " + M(d) + " m ?", t * d / 100, M(dec(t / 100) + " \\cdot " + d + " = " + dec(t * d / 100)) + " m.", { guide: [GS("Pente " + t + " % en nombre décimal ?", t / 100, M(dec(t / 100)) + "."), GS("Montée = pente · distance : " + M(dec(t / 100) + " \\cdot " + d) + " = ?", t * d / 100, M(dec(t * d / 100)) + " m.")], traps: [TRAP(t * d, "La pente " + t + " % = " + dec(t / 100) + " : on multiplie par " + dec(t / 100) + ", pas par " + t + "."), TRAP(d / t, "Montée = pente · distance horizontale.")] }); },
-() => { const t = R.pick([4, 5, 6, 8, 10, 12]), h = R.pick([0.3, 0.6, 0.9, 1.2, 1.5, 2.4, 3]); return QV("Une rampe d'accès doit avoir une pente de " + M(t + "\\,\\%") + ". Elle doit permettre de monter de " + M(dec(h)) + " m. Quelle doit être sa longueur horizontale (en m) ?", fx(h / (t / 100)), M("\\frac{" + dec(h) + "}{d} = " + dec(t / 100)) + ", donc " + M("d = " + dec(h) + " : " + dec(t / 100) + " = " + dec(fx(h / (t / 100)))) + " m.", { guide: [GS("Pente " + t + " % en nombre décimal ?", t / 100, M(dec(t / 100)) + "."), GS("Distance = montée : pente : " + M(dec(h) + " : " + dec(t / 100)) + " = ?", fx(h / (t / 100)), M(dec(fx(h / (t / 100)))) + " m.")], traps: [TRAP(fx(h * (t / 100)), "Distance = montée : pente."), TRAP(fx(h / t), "La pente " + t + " % = " + dec(t / 100) + ".")] }); },
+() => { const t = R.pick([4, 5, 6, 8, 10, 12]), h = R.pick([0.3, 0.6, 0.9, 1.2, 1.5, 2.4, 3]); return QV("Une rampe d'accès doit avoir une pente de " + M(t + "\\,\\%") + ". Elle doit permettre de monter de " + M(dec(h)) + " m. Quelle doit être sa longueur horizontale (en m) ?", fx(h / (t / 100)), M("\\frac{" + dec(h) + "}{d} = " + dec(t / 100)) + ", donc " + M("d = " + dec(h) + " : " + dec(t / 100) + " = " + dec(fx(h / (t / 100)))) + " m.", { guide: [GS("Pente " + t + " % en nombre décimal ?", t / 100, M(dec(t / 100)) + "."), GS("Distance = montée ÷ pente : " + M(dec(h) + " : " + dec(t / 100)) + " = ?", fx(h / (t / 100)), M(dec(fx(h / (t / 100)))) + " m.")], traps: [TRAP(fx(h * (t / 100)), "Distance = montée ÷ pente."), TRAP(fx(h / t), "La pente " + t + " % = " + dec(t / 100) + ".")] }); },
 ] },
 { id: "repere", theme: "fa", label: "Se repérer dans le plan", ex: "A(-3 \\, ; 2)", CH: [10], again: [11], codes: "9NO5\\.01|10FA4\\.01|11FA5\\.01",
 hint: "Coordonnées (x ; y) : d'abord l'abscisse (horizontale), puis l'ordonnée (verticale).",

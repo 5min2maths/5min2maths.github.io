@@ -1,1069 +1,732 @@
 
 
-VISU._h = (() => {
-const nb = (v, d = 2) => String(+(+v).toFixed(d)).replace(".", ",").replace("-", "−");
-const T = (x, y, s, a = "middle", sz = 11, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.5, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
-const P = (pts) => pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
-const calme = () => { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } };
-
-
-const ctlHtml = (o) => `<div class="vz-ctl">${calme() ? "" : `<button type="button" class="vz-play" aria-label="Lancer l'animation">▶</button>`}
-    <label class="vz-range"><span class="small muted">${o.lab}</span><input type="range" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.val}" aria-label="${o.lab}"></label></div>`;
-
-const anime = (box, o, get, set) => {
-const btn = box.querySelector(".vz-play"), rg = box.querySelector(".vz-ctl input");
-let on = false, last = 0, cur = 0;
-const snap = (v) => Math.round(v / o.pas) * o.pas;
-const stop = () => { on = false; if (btn) { btn.textContent = "▶"; btn.setAttribute("aria-label", "Lancer l'animation"); } };
-const tick = (now) => {
-if (!on) return;
-if (!box.isConnected) { stop(); return; }
-const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
-cur += (dt * (o.max - o.min)) / o.dur;
-if (cur >= o.max) { set(o.max); stop(); return; }
-set(+snap(cur).toFixed(6)); requestAnimationFrame(tick);
-};
-if (btn) btn.onclick = () => {
-if (on) { stop(); return; }
-if (get() >= o.max - 1e-9) set(o.min);
-cur = get(); on = true; last = 0; btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Mettre en pause"); requestAnimationFrame(tick);
-};
-rg.addEventListener("input", () => { stop(); set(+rg.value); });
-return { stop };
-};
-return { nb, T, L, P, calme, ctlHtml, anime };
-})();
 
 
 
 
 
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-const cl = (v) => Math.max(0, Math.min(1, v));
-const R = (X, Y, x0, y0, x1, y1, cls, op = 1) => `<rect x="${X(x0).toFixed(1)}" y="${Y(y1).toFixed(1)}" width="${(X(x1) - X(x0)).toFixed(1)}" height="${(Y(y0) - Y(y1)).toFixed(1)}" class="${cls}"${op < 1 ? ` opacity="${op.toFixed(2)}"` : ""}/>`;
-const seg = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((b) => (b.onclick = () => { box.querySelectorAll(sel + " button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); cb(b.dataset.m); }));
 
 
-const idrem = (box) => {
-const a = 5, b = 2, u = 25, X = (x) => 58 + x * u, Y = (y) => 198 - y * u;
-const MODES = { plus: "(a + b)²", moins: "(a − b)²", diff: "(a + b)(a − b)" };
-const st = { p: calme() ? 100 : 0, m: "plus" };
-box.innerHTML = `<p class="vz-sens">Un produit, c'est une aire : regarde les morceaux du carré.</p>
-      <div class="seg vz-mode" role="group" aria-label="identité">${Object.entries(MODES).map(([k, v], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${v}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="aires des morceaux d'un carré de côté a + b ou a − b"></svg>
-      ${ctlHtml({ lab: "Construction (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const lab = (x, y, t, sz = 13, cls = "f-txt vz-lab") => T(X(x), Y(y) + sz * 0.35, t, "middle", sz, cls);
-const cote = (x0, x1, y, t) => L(X(x0) + 1, Y(y), X(x1) - 1, Y(y), "f-grid", 1.2) + L(X(x0), Y(y) - 4, X(x0), Y(y) + 4, "f-grid", 1.2) + L(X(x1), Y(y) - 4, X(x1), Y(y) + 4, "f-grid", 1.2) + T((X(x0) + X(x1)) / 2, Y(y) + 14, t, "middle", 11);
-const coteV = (y0, y1, x, t) => L(X(x), Y(y0) - 1, X(x), Y(y1) + 1, "f-grid", 1.2) + L(X(x) - 4, Y(y0), X(x) + 4, Y(y0), "f-grid", 1.2) + L(X(x) - 4, Y(y1), X(x) + 4, Y(y1), "f-grid", 1.2) + T(X(x) - 6, (Y(y0) + Y(y1)) / 2 + 4, t, "end", 11);
-const draw = () => {
-const p = st.p / 100; let g = "", txt = "";
-if (st.m === "plus") {
-const s1 = cl(p * 4), s2 = cl(p * 4 - 1), s3 = cl(p * 4 - 2), s4 = cl(p * 4 - 3);
-g += R(X, Y, 0, 0, a + b, a + b, "vz-cadre");
-if (s1 > 0) g += R(X, Y, 0, 0, a, a, "vz-a", s1) + (s1 > 0.6 ? lab(a / 2, a / 2, "a²") + lab(a / 2, a / 2 - 0.8, "25", 11, "f-txt") : "");
-if (s2 > 0) g += `<g transform="translate(${((1 - s2) * 40).toFixed(1)} 0)">` + R(X, Y, a, 0, a + b, a, "vz-ab", s2) + (s2 > 0.6 ? lab(a + b / 2, a / 2, "ab") + lab(a + b / 2, a / 2 - 0.8, "10", 11, "f-txt") : "") + "</g>";
-if (s3 > 0) g += `<g transform="translate(0 ${(-(1 - s3) * 30).toFixed(1)})">` + R(X, Y, 0, a, a, a + b, "vz-ab", s3) + (s3 > 0.6 ? lab(a / 2, a + b / 2 + 0.25, "ab") + lab(a / 2 + 1.3, a + b / 2 + 0.25, "10", 11, "f-txt") : "") + "</g>";
-if (s4 > 0) g += R(X, Y, a + b / 2 - (b / 2) * s4, a + b / 2 - (b / 2) * s4, a + b / 2 + (b / 2) * s4, a + b / 2 + (b / 2) * s4, "vz-b") + (s4 > 0.6 ? lab(a + b / 2, a + b / 2 + 0.25, "b²") + lab(a + b / 2, a + b / 2 - 0.6, "4", 11, "f-txt") : "");
-g += cote(0, a, -0.6, "a = 5") + cote(a, a + b, -0.6, "b = 2") + coteV(0, a, -0.4, "a") + coteV(a, a + b, -0.4, "b");
-const t = [s1 >= 1 && "a² = 25", s2 >= 1 && "ab = 10", s3 >= 1 && "ab = 10", s4 >= 1 && "b² = 4"].filter(Boolean);
-txt = `<div>côté a + b = 7 : aire (a + b)² = 7² = <b>49</b></div><div>morceaux : ${t.length ? t.join(" + ") : "…"}</div>`
-+ (p >= 1 ? `<div><b class="vz-v">(a + b)² = a² + 2ab + b²</b> : 25 + 10 + 10 + 4 = 49</div><div class="small vz-fin">Piège : a² + b² = 25 + 4 = 29, pas 49. Il manque les deux rectangles ab.</div>` : "");
-} else if (st.m === "moins") {
-const s1 = cl(p * 3), s2 = cl(p * 3 - 1), s3 = cl(p * 3 - 2);
-g += R(X, Y, 0, 0, a, a, "vz-a");
-if (s1 > 0) g += R(X, Y, a - b, 0, a, a, "vz-moins", s1) + (s1 > 0.6 ? lab(a - b / 2, a / 2 + 0.6, "− ab") : "");
-if (s2 > 0) g += R(X, Y, 0, 0, a, b, "vz-moins", s2) + (s2 > 0.6 ? lab((a - b) / 2, b / 2, "− ab") : "");
-if (s2 > 0.6 && s3 < 1) g += lab(a - b / 2, b / 2 + 0.2, "2 fois", 10, "f-txt");
-if (s3 > 0) g += R(X, Y, a - b, 0, a, b, "vz-b", s3) + (s3 > 0.6 ? lab(a - b / 2, b / 2, "+ b²", 12) : "");
-g += `<rect x="${X(0).toFixed(1)}" y="${Y(a).toFixed(1)}" width="${((a - b) * u).toFixed(1)}" height="${((a - b) * u).toFixed(1)}" class="vz-reste"${p >= 1 ? "" : ' opacity="0"'}/>` + (p >= 1 ? lab((a - b) / 2, b + (a - b) / 2, "(a − b)²", 12) : "");
-g += cote(0, a - b, -0.6, "a − b = 3") + cote(a - b, a, -0.6, "b = 2") + coteV(0, a, -0.4, "a = 5");
-txt = `<div>on part du carré a² = 25</div><div>${s1 >= 1 ? "− ab = 10" : ""}${s2 >= 1 ? " ; − ab = 10 : le coin b² est retiré deux fois" : ""}${s3 >= 1 ? " ; on le rend : + b² = 4" : ""}</div>`
-+ (p >= 1 ? `<div><b class="vz-v">(a − b)² = a² − 2ab + b²</b> : 25 − 10 − 10 + 4 = 9 = 3²</div>` : "");
-} else {
-const s1 = cl(p / 0.3), s2 = cl((p - 0.35) / 0.65);
+(function () {
 
-g += R(X, Y, 0, 0, a - b, a, "vz-a");
-if (s1 < 1) g += R(X, Y, a - b, a - b, a, a, "vz-a", 1 - s1) + R(X, Y, a - b, a - b, a, a, "vz-moins", s1) + (s1 > 0.4 ? lab(a - b / 2, a - b / 2, "− b²", 12) : "");
-const c0 = [a - b / 2, (a - b) / 2], c1 = [(a - b) / 2, a + b / 2], c = [c0[0] + (c1[0] - c0[0]) * s2, c0[1] + (c1[1] - c0[1]) * s2], th = (-Math.PI / 2) * s2;
-const pts = [[-b / 2, -(a - b) / 2], [b / 2, -(a - b) / 2], [b / 2, (a - b) / 2], [-b / 2, (a - b) / 2]].map(([x, y]) => [X(c[0] + x * Math.cos(th) - y * Math.sin(th)), Y(c[1] + x * Math.sin(th) + y * Math.cos(th))]);
-g += `<polygon points="${P(pts)}" class="vz-ab"/>` + (s2 > 0 && s2 < 1 ? "" : lab(c[0], c[1], s2 >= 1 ? "b(a − b)" : "", 11));
-if (s2 >= 1) g += `<rect x="${X(0).toFixed(1)}" y="${Y(a + b).toFixed(1)}" width="${((a - b) * u).toFixed(1)}" height="${((a + b) * u).toFixed(1)}" class="vz-reste"/>` + coteV(0, a + b, -0.4, "a + b = 7");
-else g += coteV(0, a, -0.4, "a = 5");
-g += cote(0, a - b, -0.6, "a − b = 3") + (s2 < 1 ? cote(a - b, a, -0.6, "b") : "");
-txt = `<div>a² − b² = 25 − 4 = <b>21</b> : le carré sans son coin</div>`
-+ (p >= 1 ? `<div>on déplace la bande : un rectangle 3 × 7 = 21</div><div><b class="vz-v">(a + b)(a − b) = a² − b²</b></div>` : `<div class="small muted">${s1 >= 1 ? "la bande de droite tourne et se pose en haut…" : "on enlève le coin b²…"}</div>`);
+const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
+
+const mil = (v, d = 2) => { const s = (+(+v).toFixed(d)).toString().split("."), i = s[0].replace("-", ""), neg = s[0][0] === "-";
+return (neg ? "−" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (s[1] ? "," + s[1] : ""); };
+const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
+const pw = (b, x) => (Number.isInteger(x) ? b + sup(x) : b + "^" + nb(x));
+const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const plain = (html) => `<div class="act-out">${html}</div>`;
+const tu = (x) => "tu proposes <b>" + nb(x) + "</b>";
+const parseNum = (s) => Number(String(s).replace(/,/g, ".").replace(/−/g, "-").replace(/\s|'/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
+
+const fac = (z) => (z < 0 ? "(x + " + -z + ")" : "(x − " + z + ")");
+
+
+
+
+let UID = 0;
+const graph = (o) => {
+
+const W = 320, m = 6, ml = m + (o.pad || 0), xr = o.xr, yr = o.yr, ux = (W - m - ml) / (xr[1] - xr[0]);
+const H = o.H || (o.eq ? Math.round((yr[1] - yr[0]) * ux + 2 * m) : 230), uy = (H - 2 * m) / (yr[1] - yr[0]);
+const X = (v) => +(ml + (v - xr[0]) * ux).toFixed(1), Y = (v) => +(H - m - (v - yr[0]) * uy).toFixed(1), id = "c34" + ++UID;
+const gx = o.gx || 1, gy = o.gy || 1, lx = o.lx || gx * 2, ly = o.ly || gy * 2, fy = o.fy || nb, fx = o.fx || nb;
+let g = "", c = "";
+for (let v = Math.ceil(xr[0] / gx) * gx; v <= xr[1] + 1e-9; v += gx) g += L(X(v), Y(yr[0]), X(v), Y(yr[1]), "f-grid", 0.7);
+for (let v = Math.ceil(yr[0] / gy) * gy; v <= yr[1] + 1e-9; v += gy) g += L(X(xr[0]), Y(v), X(xr[1]), Y(v), "f-grid", 0.7);
+const y0 = Math.min(Math.max(0, yr[0]), yr[1]), x0 = Math.min(Math.max(0, xr[0]), xr[1]);
+g += L(X(xr[0]), Y(y0), X(xr[1]), Y(y0), "f-line", 1.2) + L(X(x0), Y(yr[0]), X(x0), Y(yr[1]), "f-line", 1.2);
+
+let tk = "";
+for (let v = Math.ceil(xr[0] / lx) * lx; v <= xr[1] + 1e-9; v += lx) if (Math.abs(v) > 1e-9 && v < xr[1] - 1e-9) tk += T(X(v), Math.min(Y(y0) + 13, H - 2), fx(+v.toFixed(6)), "middle", 10, "f-txt f-tick");
+for (let v = Math.ceil(yr[0] / ly) * ly; v <= yr[1] + 1e-9; v += ly) if (Math.abs(v) > 1e-9 && v < yr[1] - 1e-9) tk += T(Math.max(X(x0) - 4, o.pad ? ml - 3 : 24), Y(v) + 3.5, fy(+v.toFixed(6)), "end", 10, "f-txt f-tick");
+
+for (const [P, cls] of o.polys || []) c += `<polygon points="${P.map(([x, y]) => X(x) + "," + Y(Math.max(yr[0], Math.min(yr[1], y)))).join(" ")}" class="${cls || "f-fill2"}" style="stroke:none;opacity:0.7"/>`;
+const span = yr[1] - yr[0];
+for (const F of o.fns || []) {
+const a = Math.max(xr[0], F.from ?? -Infinity), b = Math.min(xr[1], F.to ?? Infinity), N = 360; let d = "", prev = null;
+for (let i = 0; i <= N; i++) { const x = a + ((b - a) * i) / N, y = F.f(x);
+if (!isFinite(y) || y < yr[0] - span || y > yr[1] + span || (prev !== null && Math.abs(y - prev) > span)) { prev = null; continue; }
+d += (prev === null ? "M" : "L") + X(x) + "," + Y(y) + " "; prev = y; }
+if (d) c += `<path d="${d}" class="${F.cls || "f-blue"}" fill="none" stroke-width="${F.w || 2.4}"${F.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
 }
-svg.innerHTML = g; out.innerHTML = txt;
-if (+rg.value !== st.p) rg.value = st.p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-seg(box, ".vz-mode", (m) => { st.m = m; set(calme() ? 100 : 0); });
-draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
-const ctl = { st, set, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(), kind: "idrem" }; box.__visu = ctl; return ctl;
-};
-
-
-const pyth = (box) => {
-const FORMES = { t34: [3, 4], t25: [2, 5] };
-const st = { p: calme() ? 100 : 0, m: "t34" };
-box.innerHTML = `<p class="vz-sens">Même grand carré, mêmes quatre triangles : la place libre garde la même aire.</p>
-      <div class="seg vz-mode" role="group" aria-label="triangle"><button type="button" data-m="t34" aria-pressed="true">a = 3, b = 4</button><button type="button" data-m="t25" aria-pressed="false">a = 2, b = 5</button></div>
-      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="quatre triangles rectangles déplacés dans un carré de côté a + b"></svg>
-      ${ctlHtml({ lab: "Déplacement des triangles (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const draw = () => {
-const [a, b] = FORMES[st.m], s = a + b, u = 182 / s, X = (x) => 69 + x * u, Y = (y) => 210 - y * u, p = st.p / 100;
-const k1 = cl(p * 3), k3 = cl(p * 3 - 1), k4 = cl(p * 3 - 2);
-
-const tri = (pts, dx, dy) => `<polygon points="${P(pts.map(([x, y]) => [X(x + dx), Y(y + dy)]))}" class="vz-tri"/>`;
-let g = R(X, Y, 0, 0, s, s, "vz-cadre");
-
-const f0 = 1 - cl(p * 1.5), f1 = cl(p * 3 - 2);
-if (f0 > 0) g += `<polygon points="${P([[a, 0], [s, a], [b, s], [0, b]].map(([x, y]) => [X(x), Y(y)]))}" class="vz-c" opacity="${f0.toFixed(2)}"/>` + T(X(s / 2), Y(s / 2) + 5, "c²", "middle", 15, "f-txt vz-lab");
-if (f1 > 0) g += R(X, Y, 0, 0, a, a, "vz-a", f1) + R(X, Y, a, a, s, s, "vz-b", f1) + (f1 > 0.7 ? T(X(a / 2), Y(a / 2) + 5, "a²", "middle", 14, "f-txt vz-lab") + T(X(a + b / 2), Y(a + b / 2) + 5, "b²", "middle", 14, "f-txt vz-lab") : "");
-g += tri([[a, 0], [s, 0], [s, a]], 0, 0) + tri([[0, 0], [a, 0], [0, b]], 0, a * k1) + tri([[s, a], [s, s], [b, s]], -b * k3, 0) + tri([[b, s], [0, s], [0, b]], a * k4, -b * k4);
-if (f0 > 0.5) g += T(X(a / 2), Y(0) + 14, "a", "middle", 11) + T(X(a + b / 2), Y(0) + 14, "b", "middle", 11) + T((X(a) + X(s)) / 2 + 8, (Y(0) + Y(a)) / 2 + 4, "c", "start", 12, "f-txt vz-lab");
-else g += T(X(a / 2), Y(0) + 14, "a", "middle", 11) + T(X(a + b / 2), Y(0) + 14, "b", "middle", 11);
-svg.innerHTML = g;
-const c2 = a * a + b * b, c = Math.sqrt(c2);
-out.innerHTML = `<div>grand carré : côté a + b = ${s}, aire ${s * s} ; quatre triangles : 4 · ${a} · ${b} ÷ 2 = ${2 * a * b}</div>`
-+ `<div>place libre : ${s * s} − ${2 * a * b} = <b>${c2}</b>${p <= 0 ? " = c² (le carré incliné)" : p >= 1 ? ` = a² + b² = ${a * a} + ${b * b}` : " (elle change de forme, pas d'aire)"}</div>`
-+ (p >= 1 ? `<div><b class="vz-v">c² = a² + b²</b> : c² = ${c2}, c = ${Number.isInteger(c) ? c : "√" + c2 + " ≈ " + nb(c, 2)}</div>` : "");
-if (+rg.value !== st.p) rg.value = st.p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-seg(box, ".vz-mode", (m) => { st.m = m; set(calme() ? 100 : 0); });
-draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
-const ctl = { st, set, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(), kind: "pyth" }; box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { idrem, pyth });
-})();
-
-
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-
-const debit = (box) => {
-const a = 2, b = 0.5, TM = 8, d = (t) => a + b * t, V = (t) => a * t + (b * t * t) / 2, CAP = 40;
-const st = { t: calme() ? 4 : 0 };
-
-const X = (t) => 34 + t * 23.5, Yd = (v) => 166 - v * 20, Yv = (v) => 330 - v * 3.4;
-const cx0 = 248, cx1 = 308, cy0 = 54, cy1 = 166, Yc = (v) => cy1 - (v / CAP) * (cy1 - cy0);
-box.innerHTML = `<p class="vz-sens">L'aire sous le débit, c'est le volume.</p><svg class="fig vz-fig" viewBox="0 0 320 352" role="img" aria-label="débit d'un robinet, aire sous la courbe et volume dans la cuve"></svg>
-      ${ctlHtml({ lab: "Temps t (min)", min: 0, max: TM, step: 0.1, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const draw = () => {
-const t = st.t, dt = d(t), vt = V(t);
-let g = "";
-
-for (let k = 0; k <= TM; k++) g += L(X(k), Yd(0), X(k), Yd(7), "f-grid", 0.6);
-for (let k = 0; k <= 7; k++) g += L(X(0), Yd(k), X(TM), Yd(k), "f-grid", 0.6);
-g += L(X(0), Yd(0), X(TM) + 4, Yd(0)) + L(X(0), Yd(0), X(0), Yd(7) - 4);
-for (let k = 0; k <= TM; k += 2) g += T(X(k), Yd(0) + 13, k);
-for (let k = 2; k <= 6; k += 2) g += T(X(0) - 5, Yd(k) + 4, k, "end");
-g += T(X(0) + 4, 14, "débit d (L/min)", "start", 11, "f-txt vz-lab");
-
-if (t > 0) g += `<polygon class="f-fill2 vz-trap" data-pts="0,0 0,${a} ${t},${dt} ${t},0" points="${P([[X(0), Yd(0)], [X(0), Yd(a)], [X(t), Yd(dt)], [X(t), Yd(0)]])}"/>`;
-if (t > 1.2) g += T((X(0) + X(t)) / 2, Yd(0) - 10, "aire = " + nb(vt, 1), "middle", 11, "f-txt f-blue");
-
-g += L(X(0), Yd(a), X(t), Yd(dt), "f-accent", 2.6);
-g += `<circle cx="${X(t)}" cy="${Yd(dt)}" r="4" class="f-dot"/>`;
-g += L(X(t), Yd(dt), X(t), Yv(0), "f-grid", 1.2, "3 3");
-
-g += `<rect x="${cx0}" y="${Yc(vt).toFixed(1)}" width="${cx1 - cx0}" height="${(cy1 - Yc(vt)).toFixed(1)}" class="vz-eau"/>`;
-g += `<path d="M${cx0} ${cy0 - 6} V${cy1} H${cx1} V${cy0 - 6}" class="f-line" stroke-width="2" fill="none"/>`;
-for (let k = 10; k <= CAP; k += 10) g += L(cx1 - 8, Yc(k), cx1, Yc(k), "f-line", 1) + T(cx1 + 2, Yc(k) + 4, k, "start", 9);
-g += T((cx0 + cx1) / 2, cy1 + 14, "cuve (L)", "middle", 10);
-g += `<path d="M316 18 H282 V30" class="f-line" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-if (t < TM) g += `<rect x="${(282 - dt * 0.7).toFixed(1)}" y="33" width="${(dt * 1.4).toFixed(1)}" height="${(Yc(vt) - 33).toFixed(1)}" class="vz-filet"/>`;
-
-for (let k = 0; k <= TM; k++) g += L(X(k), Yv(0), X(k), Yv(35), "f-grid", 0.6);
-for (let k = 0; k <= 30; k += 10) g += L(X(0), Yv(k), X(TM), Yv(k), "f-grid", 0.6) + (k ? T(X(0) - 5, Yv(k) + 4, k, "end") : "");
-g += L(X(0), Yv(0), X(TM) + 4, Yv(0)) + L(X(0), Yv(0), X(0), Yv(35) - 4);
-for (let k = 0; k <= TM; k += 2) g += T(X(k), Yv(0) + 13, k);
-g += T(X(TM) + 2, Yv(0) - 4, "t", "end", 11, "f-txt vz-lab") + T(X(TM) + 2, Yd(0) - 4, "t", "end", 11, "f-txt vz-lab");
-g += T(X(0) + 4, Yv(35) + 2, "volume V (L)", "start", 11, "f-txt vz-lab");
-const pts = []; for (let i = 0; i <= 40; i++) { const s = (t * i) / 40; pts.push([X(s), Yv(V(s))]); }
-if (t > 0) g += `<polyline points="${P(pts)}" class="f-line vz-prim" fill="none" stroke-width="2.4"/>`;
-g += `<circle cx="${X(t)}" cy="${Yv(vt)}" r="4" class="f-dot"/>`;
-svg.innerHTML = g;
-out.innerHTML = `<div>t = <b>${nb(t)}</b> min · débit d(${nb(t)}) = <b>${nb(dt)}</b> L/min</div>
-        <div>aire du trapèze = (${nb(a)} + ${nb(dt)}) ÷ 2 · ${nb(t)} ${Math.abs(vt - +vt.toFixed(2)) < 1e-9 ? "=" : "≈"} <b class="vz-v">${nb(vt)}</b> → V(${nb(t)}) = <b>${nb(vt)} L</b> dans la cuve</div>
-        ${t >= TM - 1e-9 ? `<div class="small vz-fin">La courbe du bas monte de plus en plus vite : sa pente à chaque instant, c'est le débit. V est une primitive de d : on l'obtient en accumulant l'aire sous d.</div>` : `<div class="small muted">la courbe du bas : V(t), le volume accumulé depuis t = 0</div>`}`;
-if (+rg.value !== +t.toFixed(1)) rg.value = t;
-};
-const set = (v) => { st.t = Math.max(0, Math.min(TM, +v)); draw(); };
-draw(); anime(box, { min: 0, max: TM, dur: 7, pas: 0.1 }, () => st.t, set);
-const ctl = { st, set, d, V, kind: "debit" }; box.__visu = ctl; return ctl;
-};
-
-
-const revol = (box) => {
-const H = 4, MODES = { cyl: { f: () => 2, lab: "f(x) = 2", nom: "cylindre" }, cone: { f: (x) => x / 2, lab: "f(x) = x ÷ 2", nom: "cône" } };
-const st = { a: calme() ? 270 : 0, m: "cyl", disks: false, n: 4 };
-const s = 38, k = 0.34, X = (x) => 46 + x * s, Y0 = 112;
-
-const Q = (x, r, ph) => { const p = (ph * Math.PI) / 180; return [X(x) - k * s * r * Math.sin(p), Y0 - s * r * Math.cos(p)]; };
-const arc = (x, r, p0, p1, cls, w, dash) => { if (p1 <= p0 || r <= 0) return ""; const pts = []; for (let p = p0; p < p1; p += 5) pts.push(Q(x, r, p)); pts.push(Q(x, r, p1));
-return `<polyline points="${P(pts)}" class="${cls}" fill="none" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`; };
-box.innerHTML = `<p class="vz-sens">Le graphe tourne autour de l'axe des x : il dessine un solide.</p>
-      <div class="seg vz-mode" role="group" aria-label="fonction"><button type="button" data-m="cyl" aria-pressed="true">f(x) = 2</button><button type="button" data-m="cone" aria-pressed="false">f(x) = x ÷ 2</button></div>
-      <svg class="fig vz-fig" viewBox="0 0 320 228" role="img" aria-label="rotation du graphe de f autour de l'axe des x"></svg>
-      ${ctlHtml({ lab: "Angle de rotation (°)", min: 0, max: 360, step: 5, val: st.a })}
-      <label class="vz-chk"><input type="checkbox" class="vz-disks"> voir les disques</label>
-      <div class="vz-nd" hidden>${'<div class="act-stepper"><button type="button" data-n="-1" aria-label="moins de disques">−</button><b class="vz-n"></b><button type="button" data-n="1" aria-label="plus de disques">+</button></div>'}</div>
-      <div class="vz-out"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const draw = () => {
-const M = MODES[st.m], f = M.f, a = st.a, r = f(H);
-let g = L(X(-0.6), Y0, X(H + 1.6), Y0, "f-line", 1.4) + `<path d="M${X(H + 1.6)} ${Y0} l-7 -4 v8 z" class="f-txt"/>` + T(X(H + 1.6), Y0 + 16, "x", "end", 12, "f-txt vz-lab");
-
-const NX = st.m === "cyl" ? 1 : 8;
-if (!st.disks) for (let p = 0; p < a; p += 10) { const p1 = Math.min(a, p + 10);
-for (let i = 0; i < NX; i++) { const x0 = (H * i) / NX, x1 = (H * (i + 1)) / NX; g += `<polygon points="${P([Q(x0, f(x0), p), Q(x1, f(x1), p), Q(x1, f(x1), p1), Q(x0, f(x0), p1)])}" class="vz-surf"/>`; } }
-
-const cerc = (x) => { const rr = f(x); return arc(x, rr, 0, Math.min(a, 180), "vz-cercle", 1.6) + arc(x, rr, 180, Math.max(180, a), "vz-cercle", 1.3, x < H ? "4 3" : ""); };
-if (st.disks) {
-const n = st.n, dx = H / n; let v = 0;
-for (let i = 0; i < n; i++) { const x0 = i * dx, x1 = x0 + dx, rr = f(x0 + dx / 2); v += rr * rr * dx;
-g += `<polygon points="${P([Q(x0, rr, 0), Q(x1, rr, 0), Q(x1, rr, 180), Q(x0, rr, 180)])}" class="vz-disque"/>` + arc(x0, rr, 0, 180, "vz-cercle", 1.2);
-g += `<ellipse cx="${X(x1)}" cy="${Y0}" rx="${(k * s * rr).toFixed(1)}" ry="${(s * rr).toFixed(1)}" class="vz-disque vz-face"/>`; }
-st.somme = v;
-} else { g += cerc(H); if (st.m === "cyl") g += cerc(0); }
-
-if (!st.disks) for (let p = 45; p < a; p += 45) g += `<polyline points="${P([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => Q((H * i) / 8, f((H * i) / 8), p)))}" class="vz-gen" fill="none"/>`;
-g += `<polyline points="${P([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => Q((H * i) / 8, f((H * i) / 8), 0)))}" class="f-line" fill="none" stroke-width="2"/>`;
-g += `<polyline points="${P([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => Q((H * i) / 8, f((H * i) / 8), a)))}" class="f-accent vz-profil" fill="none" stroke-width="3"/>`;
-if (st.m === "cyl") g += L(...Q(0, 0, 0), ...Q(0, f(0), a), "f-accent", 2) + L(...Q(H, 0, 0), ...Q(H, r, a), "f-accent", 2);
-else g += L(...Q(H, 0, 0), ...Q(H, r, a), "f-accent", 2);
-
-g += T(X(H / 2), 222, "h = " + H, "middle", 11) + L(X(0), 210, X(H), 210, "f-grid", 1.2) + L(X(0), 205, X(0), 215, "f-grid", 1.2) + L(X(H), 205, X(H), 215, "f-grid", 1.2);
-g += L(X(H) + 26, Y0, X(H) + 26, Y0 - s * r, "f-grid", 1.2) + T(X(H) + 30, Y0 - (s * r) / 2 + 4, "r = " + nb(r), "start", 11);
-g += T(X(0) - 2, 16, M.lab + (st.m === "cyl" ? "" : " : à x = " + H + ", f = " + nb(r)), "start", 11, "f-txt vz-lab");
-svg.innerHTML = g;
-const cyl = st.m === "cyl", Vex = cyl ? 4 * H : (H ** 3) / 12;
-out.innerHTML = `<div>angle : <b>${a}°</b>${a >= 360 ? ` · un tour complet : un <b>${M.nom}</b>` : ""}</div>`
-+ (cyl ? `<div>V = π r² h = π · 2² · ${H} = <b>${nb(Vex)}π</b> ≈ ${nb(Math.PI * Vex)}</div><div>V = π ∫₀⁴ f(x)² dx = π ∫₀⁴ 2² dx = π · 4 · ${H} = ${nb(Vex)}π</div>`
-: `<div>V = π ∫₀⁴ (x ÷ 2)² dx = π ∫₀⁴ x²/4 dx = π · 4³/12 = <b>16π/3</b> ≈ ${nb(Math.PI * Vex)}</div><div class="small">le tiers du cylindre de même rayon et de même hauteur (16π) : V = (1/3) π r² h</div>`)
-+ (st.disks ? `<div class="small vz-somme">${st.n} disques d'épaisseur ${nb(H / st.n)} : π · somme des f(xᵢ)² · ${nb(H / st.n)} = <b>${nb(st.somme, 3)}π</b>${Math.abs(st.somme - Vex) < 1e-9 ? " (exact : tous les disques ont le rayon 2)" : " ≈ " + nb(Vex, 3) + "π avec plus de disques"}</div>` : `<div class="small muted">chaque tranche fine est un disque d'aire π f(x)² : V = π ∫ f(x)² dx</div>`);
-box.querySelector(".vz-n").textContent = st.n + " disques";
-if (+rg.value !== a) rg.value = a;
-};
-const set = (v) => { st.a = Math.max(0, Math.min(360, Math.round(+v))); draw(); };
-box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { st.m = b.dataset.m; box.querySelectorAll(".vz-mode button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
-box.querySelector(".vz-disks").onchange = (e) => { st.disks = e.target.checked; box.querySelector(".vz-nd").hidden = !st.disks; draw(); };
-box.querySelectorAll(".vz-nd button").forEach((b) => (b.onclick = () => { st.n = Math.max(2, Math.min(32, +b.dataset.n > 0 ? st.n * 2 : st.n / 2)); draw(); }));
-draw(); anime(box, { min: 0, max: 360, dur: 5, pas: 1 }, () => st.a, set);
-const ctl = { st, set, mode: (m) => { box.querySelector('.vz-mode button[data-m="' + m + '"]').click(); }, kind: "revol" }; box.__visu = ctl; return ctl;
-};
-
-
-
-const deriv = (box) => {
-const f = (x) => 0.5 * x * x, MO = { p: 1.5, n: -1 };
-const st = { s: calme() ? 100 : 0, m: "p" };
-const hOf = (s) => { const x = 2 * Math.pow(10, (-3 * s) / 100), e = Math.pow(10, Math.floor(Math.log10(x)) - 1); return +(Math.round(x / e) * e).toFixed(6); };
-box.innerHTML = `<p class="vz-sens">Rapproche B de A : la sécante (AB) devient la tangente, sa pente devient le nombre dérivé.</p>
-      <div class="seg vz-mode" role="group" aria-label="point A">${Object.entries(MO).map(([k, a], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">a = ${nb(a)}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 268" role="img" aria-label="sécante à la parabole qui devient la tangente"></svg>
-      ${ctlHtml({ lab: "Rapprocher B de A (h → 0)", min: 0, max: 100, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const u = 28, X = (x) => 160 + (x - 0.8) * u, Y = (y) => 254 - (y + 1) * u, x0 = -4.4, x1 = 5.2, y0 = -1, y1 = 8;
-
-const droite = (xa, ya, m, cls, w, dash) => {
-let pts = [[x0, ya + m * (x0 - xa)], [x1, ya + m * (x1 - xa)]];
-if (Math.abs(m) > 1e-12) pts = pts.map(([x, y]) => (y > y1 ? [xa + (y1 - ya) / m, y1] : y < y0 ? [xa + (y0 - ya) / m, y0] : [x, y]));
-return L(X(pts[0][0]), Y(pts[0][1]), X(pts[1][0]), Y(pts[1][1]), cls, w, dash);
-};
-const ctl = { st, kind: "deriv", f, hOf };
-const draw = () => {
-const a = MO[st.m], h = hOf(st.s), fa = f(a), fb = f(a + h), m = (fb - fa) / h, fin = st.s >= 100;
-let g = "";
-for (let i = -4; i <= 5; i++) g += L(X(i), Y(y0), X(i), Y(y1), "f-grid", 0.6);
-for (let j = y0; j <= y1; j++) g += L(X(x0), Y(j), X(x1), Y(j), "f-grid", 0.6);
-g += L(X(x0), Y(0), X(x1), Y(0), "f-line", 1.2) + L(X(0), Y(y0), X(0), Y(y1), "f-line", 1.2) + T(X(1), Y(0) + 13, "1", "middle", 10) + T(X(0) - 4, Y(1) + 4, "1", "end", 10);
-const cb = []; for (let x = -4; x <= 4 + 1e-9; x += 0.1) cb.push([X(x), Y(f(x))]);
-g += `<polyline points="${P(cb)}" class="f-line" fill="none" stroke-width="2"/>` + T(X(5.1), Y(1.5), "f(x) = 0,5x²", "end", 11, "f-txt vz-lab");
-if (fin) g += droite(a, fa, a, "f-blue", 2.4);
-else g += `<g class="vz-sec" data-m="${((Y(fa) - Y(fb)) / (X(a + h) - X(a))).toFixed(9)}">` + droite(a, fa, m, "f-accent", 2.2) + `</g>`;
-
-if (!fin && h > 0.6) g += L(X(a), Y(fa), X(a + h), Y(fa), "f-blue", 1.4, "4 3") + L(X(a + h), Y(fa), X(a + h), Y(fb), "f-blue", 1.4, "4 3") + T((X(a) + X(a + h)) / 2, Y(fa) + 13, "h", "middle", 11, "f-txt f-blue");
-g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(fa).toFixed(1)}" r="4.5" class="f-dot"/>` + T(X(a) - 6, Y(fa) - 6, "A", "end", 12, "f-txt vz-lab");
-if (!fin) g += `<circle cx="${X(a + h).toFixed(1)}" cy="${Y(fb).toFixed(1)}" r="4" class="f-dot"/>` + (h > 0.3 ? T(X(a + h) + 6, Y(fb) + 4, "B", "start", 12, "f-txt vz-lab") : "");
-svg.innerHTML = g;
-const hs = nb(h, 4);
-out.innerHTML = `<div>A(${nb(a)} ; ${nb(fa, 3)}) ; ${fin ? "h → 0" : `h = <b class="vz-h">${hs}</b>`}</div>`
-+ (fin ? `<div>B est collé à A : la sécante est devenue la <b>tangente</b> en A</div><div><b class="vz-v">pente de la tangente = f'(${nb(a)}) = <span class="vz-m">${nb(a)}</span></b></div>`
-: `<div>pente de la sécante (AB) : (f(${nb(a)} + h) − f(${nb(a)})) ÷ h = <b class="vz-m">${nb(m, 6)}</b></div><div class="small muted">h diminue : la pente s'approche d'un nombre…</div>`);
-if (+rg.value !== st.s) rg.value = st.s;
-};
-const set = (v) => { st.s = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.m = bt.dataset.m; set(calme() ? 100 : 0); }));
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 100, dur: 7, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { debit, revol, deriv });
-})();
-
-
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-
-
-
-const agrand = (box) => {
-const A = [0, 0], B = [5, 0], C = [1.8, 2.4], AIRE = 6, PV = [2, 1, 1], VOL = 2;
-const st = { k: calme() ? 2 : 0.5 };
-box.innerHTML = `<p class="vz-sens">Agrandir de k : les longueurs sont multipliées par k, les aires par k², les volumes par k³.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="triangle et pavé agrandis du facteur k"></svg>
-      ${ctlHtml({ lab: "Facteur k", min: 0.5, max: 2.5, step: 0.1, val: st.k })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const u = 18, X = (x) => 40 + x * u, Y = (y) => 128 - y * u;
-const v = 26, ox = 40, oy = 290, pr = (x, y, z) => [ox + (x + z * 0.45) * v, oy - (y + z * 0.32) * v];
-const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
-const ctl = { st, kind: "agrand", tri: (k) => [A, [B[0] * k, 0], [C[0] * k, C[1] * k]], AIRE, VOL };
-const pave = (a, b, c, cls, op, grille) => {
-const f = (pts) => `<polygon points="${P(pts.map((q) => pr(...q)))}" class="${cls}"${op < 1 ? ` opacity="${op}"` : ""}/>`;
-let g = f([[0, 0, 0], [a, 0, 0], [a, b, 0], [0, b, 0]]) + f([[0, b, 0], [a, b, 0], [a, b, c], [0, b, c]]) + f([[a, 0, 0], [a, 0, c], [a, b, c], [a, b, 0]]);
-if (grille) {
-const n = grille, ln = (p, q) => { const [x1, y1] = pr(...p), [x2, y2] = pr(...q); return L(x1.toFixed(1), y1.toFixed(1), x2.toFixed(1), y2.toFixed(1), "f-grid", 0.9); };
-for (let i = 1; i < n; i++) {
-const x = (a * i) / n, y = (b * i) / n, z = (c * i) / n;
-g += ln([x, 0, 0], [x, b, 0]) + ln([x, b, 0], [x, b, c]) + ln([0, y, 0], [a, y, 0]) + ln([a, y, 0], [a, y, c]) + ln([0, b, z], [a, b, z]) + ln([a, 0, z], [a, b, z]);
+for (const [x, cls] of o.vl || []) c += L(X(x), Y(yr[0]), X(x), Y(yr[1]), cls || "f-accent", 1.6, "6 4");
+for (const [y, cls] of o.hl || []) c += L(X(xr[0]), Y(y), X(xr[1]), Y(y), cls || "f-accent", 1.6, "6 4");
+for (const [x1, y1, x2, y2, cls, w, dash] of o.segs || []) c += L(X(x1), Y(y1), X(x2), Y(y2), cls || "f-line", w || 1.6, dash);
+for (const [cx, cy, r, cls] of o.circles || []) c += `<ellipse cx="${X(cx)}" cy="${Y(cy)}" rx="${(r * ux).toFixed(1)}" ry="${(r * uy).toFixed(1)}" class="${cls || "f-blue"}" fill="none" stroke-width="2.4"/>`;
+for (const [x1, y1, x2, y2, cls] of o.arrows || []) {
+const p = [X(x1), Y(y1)], q = [X(x2), Y(y2)], dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy);
+if (n < 1) continue; const ex = dx / n, ey = dy / n, k = Math.min(11, n * 0.45), b = [q[0] - ex * k, q[1] - ey * k];
+c += L(p[0], p[1], b[0].toFixed(1), b[1].toFixed(1), cls || "f-blue", 2.6) + `<polygon points="${q[0]},${q[1]} ${(b[0] - ey * 5).toFixed(1)},${(b[1] + ex * 5).toFixed(1)} ${(b[0] + ey * 5).toFixed(1)},${(b[1] - ex * 5).toFixed(1)}" class="${cls === "f-accent" ? "f-headacc" : "f-head"}" style="${cls === "f-blue" || !cls ? "fill:var(--blue)" : ""}"/>`;
 }
+let p = "";
+for (const [x, y, lab, cls, pos] of o.pts || []) {
+if (x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) continue;
+p += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${cls || "f-dot"}"/>`;
+if (lab) { const left = pos === "l" || (pos !== "r" && X(x) > W - 90); p += T(X(x) + (left ? -8 : 8), Y(y) + (pos === "b" ? 16 : -7), lab, left ? "end" : "start", 12); }
 }
+return svg(W, H, `<defs><clipPath id="${id}"><rect x="${ml}" y="${m}" width="${W - m - ml}" height="${H - 2 * m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${tk}${p}`, o.lab || "repère");
+};
+
+
+
+const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
+const hunt0 = (o) => (box, onWin) => {
+let x = null, step = 0;
+const draw = () => {
+const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
+box.innerHTML = fig + actAnswerHtml(o.label || "Ta réponse") + (o.note ? `<div class="small muted">${o.note}</div>` : "");
+const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
+const go = () => { const v = parseNum(inp.value); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+x = v; draw(); if (!check()) { const mm = typeof o.miss === "function" ? o.miss(x, s) : o.miss; $hint(box, mm || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); } };
+actAnswerBind(box, go);
+};
+const check = () => { if (step >= o.wins.length) return false; const mm = o.wins[step](x); if (mm) { onWin(step, mm); step++; x = null; draw(); return true; } return false; };
+draw();
+};
+const W = (target, msg, tol = 1e-9) => (x) => (Math.abs(x - target) <= tol ? msg : "");
+
+
+
+
+const slide = (o) => (box, onWin) => {
+let step = 0, st = null, asking = false;
+const start = () => {
+st = Object.assign({}, o.init(step)); asking = false;
+const cs = o.ctl(step);
+box.innerHTML = `<div class="s2c-fig"></div>` + cs.map((c) => `<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("") +
+`<div class="act-out s2c-out" aria-live="polite"></div><div class="s2c-ask"></div><div class="small muted">${o.note || "Fais glisser " + (cs.length > 1 ? "les curseurs" : "le curseur") + " : on vérifie quand tu lâches."}</div>`;
+box.querySelectorAll('input[type="range"]').forEach((inp) => {
+inp.oninput = () => { if (asking) { inp.value = st[inp.dataset.k]; return; } st[inp.dataset.k] = +inp.value; refresh(); };
+inp.onchange = () => { if (asking) return; st[inp.dataset.k] = +inp.value; refresh(); check(); };
+});
+refresh();
+};
+const refresh = () => {
+box.querySelector(".s2c-fig").innerHTML = o.fig(st, step);
+box.querySelectorAll(".s2c-v").forEach((b) => (b.textContent = o.fmt ? o.fmt(b.dataset.k, st[b.dataset.k], step) : nb(st[b.dataset.k])));
+box.querySelector(".s2c-out").innerHTML = o.out(st, step);
+};
+const win = (mm) => { onWin(step, mm); step++; if (step < o.goal.length) start(); else { asking = true; box.querySelector(".s2c-ask").innerHTML = ""; } };
+const check = () => {
+if (asking || step >= o.goal.length) return;
+const mm = o.goal[step](st);
+if (!mm) { const t = o.miss && o.miss(st, step); if (t) $hint(box, t); else { const el = box.querySelector(".act-hint"); if (el) el.textContent = ""; } return; }
+const A = o.ask && o.ask[step];
+if (!A) { win(mm); return; }
+asking = true; const el = box.querySelector(".act-hint"); if (el) el.textContent = "";
+const ab = box.querySelector(".s2c-ask");
+ab.innerHTML = `<div class="act-out" style="margin-top:6px"><b>✓ ${mm}</b></div><div class="small" style="margin:6px 0"><b>À toi, sans la figure :</b> ${A.q}</div>${actAnswerHtml("")}`;
+if (typeof typeset === "function" && /\\\(/.test(A.q)) typeset(ab);
+const inp = ab.querySelector("input"), go = () => { const v = parseNum(inp.value);
+if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+if (Math.abs(v - A.ans) <= (A.tol || 1e-9)) win(A.ok); else $hint(box, A.no || "Pas encore : reprends le raisonnement de la figure."); };
+actAnswerBind(ab, go);
+};
+start();
+};
+
+
+
+
+const fr = (v) => { for (let d = 1; d <= 12; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return d === 1 ? nb(n) : (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; } return nb(v); };
+
+
+const tanFig = (D, m) => {
+const fa = D.f(D.a), ok = m !== null && Math.abs(m - D.m) <= (D.tol || 1e-9);
+const o = { xr: D.xr, yr: D.yr, gx: D.gx, gy: D.gy, lx: D.lx, ly: D.ly, fns: [{ f: D.f }], pts: [[D.a, fa, D.lab || "", "f-dot", D.pos]], lab: "courbe et droite passant par un de ses points" };
+if (m !== null) o.fns.push({ f: (x) => m * (x - D.a) + fa, cls: ok ? "f-accent" : "f-line", w: 1.8 });
+const t = m === null ? '<span class="small">' + D.txt + "</span>" : "Droite de pente <b>" + nb(m) + "</b> : " + (ok ? '<b class="act-ok">elle frôle la courbe, c\'est la tangente</b>' : "ce n'est pas la tangente (pente " + (m > D.m ? "trop forte" : "trop faible") + ")");
+return graph(o) + plain(t);
+};
+
+const shade = (f, g, a, b) => { const P = []; for (let i = 0; i <= 60; i++) { const x = a + ((b - a) * i) / 60; P.push([x, f(x)]); } for (let i = 60; i >= 0; i--) { const x = a + ((b - a) * i) / 60; P.push([x, g(x)]); } return P; };
+const z0 = () => 0;
+
+
+
+
+
+const fq = (x) => 0.5 * x * x - 1;
+const DREF = [
+{ f: (x) => x ** 3, a: 2, m: 12, xr: [-1, 3.2], yr: [-4, 28], gy: 2, ly: 8, lab: "(2 ; 8)", txt: "f(x) = x³ et son point d'abscisse 2" },
+{ f: (x) => 1 / x, a: 2, m: -0.25, xr: [0, 5], yr: [-0.5, 4], lab: "(2 ; 0,5)", txt: "f(x) = 1/x et son point d'abscisse 2" },
+{ f: (x) => Math.sqrt(x), a: 4, m: 0.25, xr: [0, 9], yr: [-0.5, 3.5], lab: "(4 ; 2)", txt: "f(x) = √x et son point d'abscisse 4" },
+{ f: Math.sin, a: Math.PI / 3, m: 0.5, xr: [-0.5, 3.5], yr: [-1.5, 1.5], gx: 0.5, gy: 0.5, lx: 1, ly: 1, lab: "(π/3 ; √3/2)", txt: "f(x) = sin x et son point d'abscisse π/3 ≈ 1,05" },
+];
+const DREG = [
+{ f: (x) => 2 * x ** 3 - 5 * x * x + 4 * x - 7, a: 2, m: 8, xr: [-0.5, 3], yr: [-12, 6], gx: 0.5, lx: 1, gy: 2, ly: 4, lab: "(2 ; −3)", txt: "f(x) = 2x³ − 5x² + 4x − 7 et son point d'abscisse 2" },
+{ f: (x) => (x + 1) * (x - 3), a: 4, m: 6, xr: [-2, 5.5], yr: [-5, 12], lab: "(4 ; 5)", txt: "f(x) = (x + 1)(x − 3) et son point d'abscisse 4" },
+];
+const fh = (x) => x * x - 6 * x + 1;
+const regFig = (s, x) => {
+if (s < 2) return tanFig(DREG[s], x);
+const o = { xr: [-1, 7], yr: [-9, 8], fns: [{ f: fh }], pts: [], lab: "parabole et tangente au point choisi" };
+if (x === null) return graph(o) + plain('<span class="small">f(x) = x² − 6x + 1 : tape une abscisse, on trace la tangente en ce point</span>');
+const m = 2 * x - 6; o.fns.push({ f: (t) => m * (t - x) + fh(x), cls: m === 0 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([x, fh(x), "", "f-dot"]);
+return graph(o) + plain("Tangente en x = " + nb(x) + " : pente f'(" + nb(x) + ") = <b>" + nb(m) + "</b>" + (m === 0 ? ' : <b class="act-ok">horizontale</b>' : ""));
+};
+const DPQ = [
+{ f: (x) => x * x * (3 * x + 1), a: 1, m: 11, xr: [-1.5, 2], yr: [-2, 12], gx: 0.5, lx: 1, gy: 1, ly: 2, lab: "(1 ; 4)", txt: "f(x) = x²(3x + 1) et son point d'abscisse 1" },
+{ f: (x) => (2 * x + 1) / (x - 1), a: 3, m: -0.75, xr: [0, 7], yr: [-2, 10], lab: "(3 ; 3,5)", txt: "f(x) = (2x + 1) ÷ (x − 1) et son point d'abscisse 3" },
+{ f: (x) => 1 / (x * x + 1), a: 1, m: -0.5, xr: [-3, 3], yr: [-0.25, 1.25], gx: 0.5, lx: 1, gy: 0.25, ly: 0.5, lab: "(1 ; 0,5)", txt: "f(x) = 1 ÷ (x² + 1) et son point d'abscisse 1" },
+];
+
+const DCH = [
+["x = 4", "u = 2x − 5 = 3", "f = u³ = 27"],
+["x = 2", "u = 2x + 5 = 9", "f = √u = 3"],
+["x = π/4", "u = 2x = π/2", "f = cos u = 0"],
+["x = 1", "u = x² + 1 = 2", "f = u³ = 8"],
+];
+const chain = (s) => {
+const B = DCH[s], xs = [4, 108, 216], w = [84, 100, 100];
+let g = T(xs[1] + 50, 14, "intérieur", "middle", 11) + T(xs[2] + 50, 14, "extérieur", "middle", 11);
+B.forEach((t, i) => { g += `<rect x="${xs[i]}" y="22" width="${w[i]}" height="34" rx="8" class="${i ? "f-fill2" : "f-soft"}"/>` + T(xs[i] + w[i] / 2, 44, t, "middle", 12); });
+g += L(xs[0] + w[0] + 2, 39, xs[1] - 4, 39, "f-line", 1.6) + L(xs[1] + w[1] + 2, 39, xs[2] - 4, 39, "f-line", 1.6);
+return svg(320, 62, g, "chaîne de calcul : x, puis l'intérieur u, puis l'extérieur f");
+};
+
+const enclos = (x) => {
+const k = 7, Lg = 40 - 2 * x, x0 = 160 - (Lg * k) / 2;
+let g = `<rect x="0" y="4" width="320" height="14" class="f-fill2"/>` + T(160, 15, "rivière", "middle", 10);
+g += `<rect x="${x0}" y="18" width="${Lg * k}" height="${x * k}" class="f-soft"/>` + `<path d="M${x0},18 V${18 + x * k} H${x0 + Lg * k} V18" class="f-line" fill="none" stroke-width="2.4"/>`;
+g += T(160, 18 + x * k + 14, nb(Lg) + " m", "middle", 11) + T(x0 - 4, 18 + (x * k) / 2 + 4, nb(x) + " m", "end", 11);
+return svg(320, 18 + 19 * k + 20, g, "enclos rectangulaire le long d'une rivière");
+};
+
+Object.assign(ACTIVE, {
+tauxvar: {
+predict: { q: "À 8 h, il fait 4 °C ; à 14 h, il fait 19 °C. En moyenne, la température a monté de…", choices: ["2,5 °C par heure", "15 °C par heure", "3,2 °C par heure"], good: 0,
+why: "Elle a monté de 19 − 4 = 15 °C en 14 − 8 = 6 heures : 15 ÷ 6 = 2,5 °C par heure. C'est un taux de variation moyen." },
+defis: ["f(x) = x². Le point A est fixé en x = 1. Déplace B pour que le taux de variation moyen de f entre 1 et b vaille 5.", "Même fonction : règle b pour que le taux de variation moyen vaille −1."],
+play: slide({
+ctl: () => [{ k: "b", lab: "Abscisse b du point B", min: -3, max: 5, step: 0.5 }],
+init: (s) => ({ b: s ? 3 : 2.5 }),
+fig: (st) => { const b = st.b, o = { xr: [-3.5, 5.5], yr: [-2, 26], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [[1, 1, "A", "f-dot", "b"], [b, b * b, "B", "f-dot", b < 1 ? "l" : "r"]], lab: "parabole et sécante AB" };
+if (b !== 1) { o.fns.push({ f: (x) => (b + 1) * (x - 1) + 1, cls: "f-accent", w: 1.8 }); o.segs = [[1, 1, b, 1, "f-line", 1.2, "4 3"], [b, 1, b, b * b, "f-line", 1.2, "4 3"]]; }
+return graph(o); },
+out: (st) => (st.b === 1 ? "B est sur A : pas de sécante, on ne peut pas diviser par b − 1 = 0." : "Taux = (f(" + nb(st.b) + ") − f(1)) ÷ (" + nb(st.b) + " − 1) = " + nb(st.b * st.b - 1) + " ÷ " + nb(st.b - 1) + " = <b>" + nb(st.b + 1) + "</b><br><span class=\"small\">c'est la pente de la sécante AB (en rouge)</span>"),
+goal: [(st) => (st.b === 4 ? "Entre 1 et 4 : (16 − 1) ÷ (4 − 1) = 15 ÷ 3 = 5. La sécante AB monte de 5 par unité." : ""),
+(st) => (st.b === -2 ? "Entre 1 et −2 : (4 − 1) ÷ (−2 − 1) = 3 ÷ (−3) = −1. Taux négatif : la sécante descend. On garde le même ordre en haut et en bas." : "")],
+miss: (st, s) => (st.b === 1 ? "" : st.b + 1 < [5, -1][s] ? "Pente trop faible : déplace B vers la droite." : "Pente trop forte : déplace B vers la gauche."),
+ask: [null, { q: "Une voiture a parcouru s(t) = 2t² mètres après t secondes. Quelle est sa vitesse moyenne (en m/s) entre t = 1 s et t = 4 s ?", ans: 10, ok: "(s(4) − s(1)) ÷ (4 − 1) = (32 − 2) ÷ 3 = 10 m/s : une vitesse moyenne est un taux de variation moyen.", no: "Calcule s(4) et s(1), puis divise la différence par la durée 4 − 1." }] }),
+},
+nbderive: {
+predict: { q: "f(x) = x². Entre 3 et 3,1, le taux de variation moyen vaut 6,1 ; entre 3 et 3,01, il vaut 6,01. De quel nombre s'approche-t-il ?", choices: ["6", "9", "0"], good: 0,
+why: "Entre 3 et 3 + h, il vaut 6 + h : quand h devient minuscule, il s'approche de 6. C'est le nombre dérivé f'(3). (9 = f(3) est une hauteur, pas une pente.)" },
+defis: ["f(x) = x², A d'abscisse 3. Rapproche B de A : rends l'écart h le plus petit possible (sans 0).", "f(x) = 0,5x² − 1. Fais pivoter la droite autour de A(2 ; 1) jusqu'à ce qu'elle ne touche plus la courbe qu'en A."],
+play: slide({
+ctl: (s) => [s ? { k: "m", lab: "Pente de la droite", min: -2, max: 6, step: 0.5 } : { k: "h", lab: "Écart h entre A et B", min: -2, max: 2, step: 0.25 }],
+init: (s) => (s ? { m: 0 } : { h: 2 }),
+fig: (st, s) => {
+if (!s) { const h = st.h, o = { xr: [-0.5, 5.5], yr: [-1, 27], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [[3, 9, "A", "f-dot", "l"], [3 + h, (3 + h) ** 2, h ? "B" : "", "f-dot", "r"]], lab: "parabole, sécante AB" };
+if (h) o.fns.push({ f: (x) => (6 + h) * (x - 3) + 9, cls: "f-accent", w: 1.8 });
+return graph(o); }
+const m = st.m, o = { xr: [-3, 6], yr: [-3, 10], fns: [{ f: fq }, { f: (x) => m * (x - 2) + 1, cls: m === 2 ? "f-accent" : "f-line", w: 1.8 }], pts: [[2, 1, "A", "f-dot", "r"]], lab: "parabole et droite pivotant autour de A" };
+if (m !== 2) o.pts.push([2 * m - 2, fq(2 * m - 2), "", "f-fill2"]);
+return graph(o); },
+out: (st, s) => (!s ? (st.h === 0 ? "h = 0 : B est sur A, le quotient n'a plus de sens (0 ÷ 0). On s'approche sans y aller." : "(f(3 + h) − f(3)) ÷ h = (6h + h²) ÷ h = 6 + h = <b>" + nb(6 + st.h) + "</b>")
+: st.m === 2 ? 'Pente 2 : <b class="act-ok">la droite ne touche la courbe qu\'en A</b>' : "Pente " + nb(st.m) + " : la droite recoupe la courbe en x = " + nb(2 * st.m - 2)),
+goal: [(st) => (Math.abs(st.h) === 0.25 ? "Avec h = " + nb(st.h) + ", le taux vaut " + nb(6 + st.h) + " : plus h est petit, plus on s'approche de 6. Cette limite est le nombre dérivé f'(3)." : ""),
+(st) => (st.m === 2 ? "La tangente en A a une pente de 2 : f'(2) = 2. Le nombre dérivé est la pente de la tangente." : "")],
+miss: (st, s) => (s ? "La droite coupe encore la courbe en un 2e point (point clair) : continue à pivoter." : "Rapproche B de A : rends h le plus petit possible, sans 0."),
+ask: [{ q: "Que vaut alors f'(3) pour f(x) = x² ?", ans: 6, ok: "6 + h tend vers 6 quand h tend vers 0 : f'(3) = 6, la pente de la tangente en 3.", no: "Le taux vaut 6 + h : que devient-il quand h devient très petit ?" },
+{ q: "Une pierre tombe : elle a parcouru s(t) = 5t² mètres après t secondes. Sa vitesse instantanée (en m/s) à t = 2 s ?", ans: 20, ok: "(s(2 + h) − s(2)) ÷ h = (20h + 5h²) ÷ h = 20 + 5h, qui tend vers 20, donc s'(2) = 20 m/s.", no: "Calcule (s(2 + h) − s(2)) ÷ h, simplifie par h, puis fais tendre h vers 0." }] }),
+},
+derivref: {
+
+plus: [{ d: "\\(f(x) = \\cos x\\) (x en radians). Tape \\(f'\\left(\\frac{\\pi}{2}\\right)\\).", ans: -1, ok: "(cos x)' = −sin x, donc f'(π/2) = −sin(π/2) = −1 : la courbe du cosinus descend en π/2.", no: "La dérivée de cos x est −sin x : attention au signe −." }],
+
+retiens: { regle: "\\((x^n)' = n x^{n - 1}\\), aussi pour un exposant négatif ou fractionnaire. Ainsi \\(\\left(\\frac{1}{x}\\right)' = (x^{-1})' = -\\frac{1}{x^2}\\) et \\((\\sqrt{x})' = \\left(x^{\\frac{1}{2}}\\right)' = \\frac{1}{2\\sqrt{x}}\\). En radians : \\((\\sin x)' = \\cos x\\) et \\((\\cos x)' = -\\sin x\\). \\(f'(a)\\) est la pente de la tangente au point d'abscisse \\(a\\).", exemple: ["\\((x^3)' = 3x^2\\), donc la pente en 2 vaut \\(3 \\cdot 4 = 12\\).", "\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\), donc \\(f'(2) = -\\frac{1}{4}\\).", "\\((\\sin x)' = \\cos x\\), donc \\(f'\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}\\).", "\\((\\cos x)' = -\\sin x\\), donc \\(f'\\left(\\frac{\\pi}{2}\\right) = -1\\)."], piege: "Racines et inverses : écris d'abord une puissance de \\(x\\) (\\(\\sqrt{x} = x^{\\frac{1}{2}}\\), \\(\\frac{1}{x} = x^{-1}\\)), puis applique la règle." },
+predict: { q: "La dérivée de x² est 2x. Quelle est celle de x³ ?", choices: ["3x²", "2x³", "3x³"], good: 0,
+why: "On descend l'exposant devant et on le diminue de 1 : (x³)' = 3x². Règle générale : (xⁿ)' = n·xⁿ⁻¹. Une constante a pour dérivée 0." },
+defis: ["f(x) = x³. Tape la pente de la tangente au point d'abscisse 2, c'est-à-dire f'(2).", "f(x) = 1/x = x⁻¹. Tape f'(2).", "f(x) = √x = x^(1/2). Tape f'(4).", "f(x) = sin x (x en radians). Tape f'(π/3)."],
+play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DREF[s], null), show: (x, s) => tanFig(DREF[s], x),
+miss: (x, s) => ["(xⁿ)' = n·xⁿ⁻¹ : ici n = 3, puis remplace x par 2.", "Applique (xⁿ)' = n·xⁿ⁻¹ avec n = −1 : f'(x) = −x⁻² = −1/x².", "x^(1/2) se dérive en (1/2)·x^(−1/2) = 1/(2√x).", "La dérivée de sin x est cos x : calcule cos(π/3)."][s],
+wins: [W(12, "f'(x) = 3x², donc f'(2) = 3 · 4 = 12."), W(-0.25, "(x⁻¹)' = −x⁻² = −1/x², donc f'(2) = −1/4 : la courbe descend."), W(0.25, "(√x)' = 1/(2√x), donc f'(4) = 1/(2 · 2) = 1/4."), W(0.5, "(sin x)' = cos x, donc f'(π/3) = cos(π/3) = 1/2. De même, (cos x)' = −sin x.")] }),
+},
+derivregles: {
+
+retiens: { regle: "\\((u + v)' = u' + v'\\) et \\((k u)' = k u'\\). Pour un polynôme, chaque terme \\(a x^n\\) devient \\(n a x^{n - 1}\\) et la constante disparaît. Un produit peut d'abord être développé. La tangente est horizontale là où \\(f'(x) = 0\\)." },
+predict: { q: "Quelle est la dérivée de x³ + x² ?", choices: ["3x² + 2x", "6x", "3x² · 2x"], good: 0,
+why: "On dérive terme par terme : (x³)' + (x²)' = 3x² + 2x. La dérivée d'une somme est la somme des dérivées." },
+defis: ["f(x) = 2x³ − 5x² + 4x − 7. Tape la pente de la tangente en x = 2, c'est-à-dire f'(2).", "f(x) = (x + 1)(x − 3). Développe, puis tape f'(4).", "f(x) = x² − 6x + 1. En quelle abscisse la tangente est-elle horizontale ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => regFig(s, null), show: (x, s) => regFig(s, x),
+miss: (x, s) => ["Chaque terme a·xⁿ devient n·a·xⁿ⁻¹, la constante disparaît : f'(x) = 6x² − 10x + 4.", "Développe d'abord : x² − 2x − 3.", "Tangente horizontale : f'(x) = 0, avec f'(x) = 2x − 6."][s],
+wins: [W(8, "f'(x) = 6x² − 10x + 4 (le −7 disparaît), donc f'(2) = 24 − 20 + 4 = 8."), W(6, "(x + 1)(x − 3) = x² − 2x − 3, donc f'(x) = 2x − 2 et f'(4) = 6. (Le produit des dérivées, 1 · 1 = 1, serait faux.)"), W(3, "f'(x) = 2x − 6 = 0 pour x = 3 : la tangente est horizontale au sommet (3 ; −8).")] }),
+},
+derivprodquot: {
+
+retiens: { regle: "\\((uv)' = u'v + uv'\\). \\(\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}\\) (là où \\(v \\neq 0\\)) ; cas particulier \\(\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}\\)." },
+predict: { q: "Vrai ou faux : la dérivée de x · x est (x)' · (x)' = 1 · 1 = 1.", choices: ["Vrai", "Faux"], good: 1,
+why: "Faux : x · x = x², dont la dérivée est 2x. La dérivée d'un produit n'est pas le produit des dérivées : (uv)' = u'v + uv' = 1 · x + x · 1 = 2x." },
+defis: ["f(x) = x²(3x + 1). Avec (uv)' = u'v + uv', tape f'(1).", "f(x) = (2x + 1) ÷ (x − 1). Avec (u/v)' = (u'v − uv') ÷ v², tape f'(3).", "f(x) = 1 ÷ (x² + 1). Avec (1/v)' = −v' ÷ v², tape f'(1)."],
+play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DPQ[s], null), show: (x, s) => tanFig(DPQ[s], x),
+miss: (x, s) => ["u = x², u' = 2x ; v = 3x + 1, v' = 3 : calcule u'v + uv' en x = 1.", "u'v − uv' = 2(x − 1) − (2x + 1) · 1 : le second produit se soustrait en entier.", "v = x² + 1 : v(1) = 2 et v'(1) = 2."][s],
+wins: [W(11, "f'(x) = 2x(3x + 1) + x² · 3 = 9x² + 2x, donc f'(1) = 11."), W(-0.75, "f'(x) = (2(x − 1) − (2x + 1)) ÷ (x − 1)² = −3 ÷ (x − 1)², donc f'(3) = −3/4."), W(-0.5, "f'(x) = −2x ÷ (x² + 1)², donc f'(1) = −2/4 = −1/2.")] }),
+},
+derivcomp: {
+
+retiens: { regle: "\\((f(u(x)))' = f'(u(x)) \\cdot u'(x)\\) : on dérive l'extérieur en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur. Cas fréquents : \\((u^n)' = n u^{n - 1} u'\\), \\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\), \\((\\cos u)' = -u' \\sin u\\).", exemple: ["\\(\\left((x^2 + 1)^3\\right)' = 3(x^2 + 1)^2 \\cdot 2x = 6x(x^2 + 1)^2\\)", "\\((\\cos(2x))' = -2\\sin(2x)\\)", "\\(\\left(\\sqrt{2x + 5}\\right)' = \\frac{2}{2\\sqrt{2x + 5}} = \\frac{1}{\\sqrt{2x + 5}}\\)"] },
+predict: { q: "Pour dériver (3x + 1)⁵, on écrit 5(3x + 1)⁴, puis…", choices: ["on multiplie par 3", "c'est fini", "on ajoute 3"], good: 0,
+why: "On dérive l'extérieur (la puissance 5) en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur, 3 : 15(3x + 1)⁴." },
+defis: ["f(x) = (2x − 5)³. Tape f'(4).", "f(x) = √(2x + 5). Tape f'(2).", "f(x) = cos(2x). Tape f'(π/4).", "f(x) = (x² + 1)³. Tape f'(1)."],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => chain(s), show: (x, s) => chain(s) + plain(tu(x)),
+miss: (x, s) => ["(u³)' = 3u² · u' : n'oublie pas le facteur u' = 2.", "(√u)' = u' ÷ (2√u), avec u = 9 et u' = 2.", "(cos u)' = −u' · sin u, avec u = π/2 et u' = 2.", "3u² · u', avec u = 2 et u' = 2x = 2."][s],
+wins: [W(54, "Extérieur dérivé : 3u² = 3 · 3² = 27 ; intérieur : u' = 2. f'(4) = 27 · 2 = 54."), W(1 / 3, "(√u)' = u' ÷ (2√u) = 2 ÷ (2 · 3) = 1/3."), W(-2, "(cos u)' = −u' · sin u = −2 · sin(π/2) = −2."), W(24, "f'(x) = 3(x² + 1)² · 2x, donc f'(1) = 3 · 4 · 2 = 24.")] }),
+},
+tangente: {
+predict: { q: "f(3) = 9 et f'(3) = 6. La tangente au point d'abscisse 3 a pour pente…", choices: ["6", "9", "3"], good: 0,
+why: "La pente de la tangente est le nombre dérivé f'(3) = 6 ; elle passe par le point (3 ; 9)." },
+defis: ["Règle m et p pour que la droite y = mx + p soit la tangente à f(x) = x² au point d'abscisse 3.", "Même parabole : déplace le point de contact a pour que la tangente passe par P(0 ; −4)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "Abscisse a du point de contact", min: -3, max: 3, step: 0.5 }] : [{ k: "m", lab: "Pente m", min: 0, max: 8 }, { k: "p", lab: "Ordonnée à l'origine p", min: -12, max: 0 }]),
+init: (s) => (s ? { a: 1 } : { m: 2, p: 0 }),
+fig: (st, s) => {
+const o = { xr: [-3.5, 5], yr: [-12, 20], gy: 2, ly: 4, fns: [{ f: (x) => x * x }], pts: [], lab: "parabole y = x² et une droite" };
+if (!s) { o.fns.push({ f: (x) => st.m * x + st.p, cls: st.m === 6 && st.p === -9 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([3, 9, "(3 ; 9)", "f-dot", "l"]); }
+else { const a = st.a; o.fns.push({ f: (x) => 2 * a * x - a * a, cls: a * a === 4 ? "f-accent" : "f-line", w: 1.8 }); o.pts.push([a, a * a, "", "f-dot"], [0, -4, "P", "f-fill2", "r"]); }
+return graph(o); },
+out: (st, s) => { if (s) { const a = st.a; return "Tangente en a = " + nb(a) + " : pente 2a = " + nb(2 * a) + ", y = " + nb(2 * a) + "x − " + nb(a * a) + "<br><span class=\"small\">ordonnée à l'origine : −a² = " + nb(-a * a) + "</span>"; }
+return "y = " + (st.m ? nb(st.m) + "x" : "") + (st.p < 0 ? " − " + nb(-st.p) : st.m ? "" : "0") + " ; en x = 3 : " + nb(3 * st.m + st.p) + (3 * st.m + st.p === 9 ? " (passe par le point)" : " (on veut 9)"); },
+goal: [(st) => (st.m === 6 && st.p === -9 ? "y = 6x − 9 : pente f'(3) = 6, et 6 · 3 − 9 = 9. C'est y = f'(3)(x − 3) + f(3) développé." : ""),
+(st) => (st.a * st.a === 4 ? "Avec a = " + nb(st.a) + ", la tangente y = " + nb(2 * st.a) + "x − 4 passe par (0 ; −4). Il y a deux tangentes par P : en a = 2 et en a = −2." : "")],
+miss: (st, s) => (s ? "L'ordonnée à l'origine de la tangente est −a² : on veut −4." : st.m === 6 ? "Bonne pente f'(3) = 6. Règle p pour que la droite passe par (3 ; 9) : 6 · 3 + p = 9." : 3 * st.m + st.p === 9 ? "La droite passe par (3 ; 9), mais sa pente n'est pas f'(3) : f'(x) = 2x." : ""),
+ask: [{ q: "La tangente à f(x) = √x en 100 a pour pente f'(100) = 1/20. Donne une valeur approchée de √104 avec cette tangente.", ans: 10.2, tol: 1e-6, ok: "√104 ≈ f(100) + f'(100) · 4 = 10 + 4/20 = 10,2 (la calculatrice donne 10,198…) : c'est l'approximation affine.", no: "f(100) = 10 : avance de 4 le long de la tangente, de pente 1/20." }, null] }),
+},
+variations: {
+
+retiens: { regle: "Sur un intervalle, si \\(f' > 0\\), \\(f\\) est croissante ; si \\(f' < 0\\), décroissante. Méthode : calculer \\(f'(x)\\), trouver ses zéros, regarder le signe de \\(f'\\) de part et d'autre. Si \\(f'\\) passe de + à − en \\(a\\), \\(f(a)\\) est un maximum local ; de − à +, un minimum local." },
+predict: { q: "Sur un intervalle, f'(x) > 0. Alors f est…", choices: ["croissante", "positive", "décroissante"], good: 0,
+why: "Le signe de la dérivée donne le sens de variation : f' > 0, la courbe monte. (Une fonction peut être négative et croissante.)" },
+defis: ["f(x) = x³ − 3x. Déplace le point jusqu'au maximum local : tangente horizontale, et f' passe de + à −.", "f(x) = x³. Place le point là où f'(x) = 0. Est-ce un extremum ?"],
+play: slide({
+ctl: () => [{ k: "x", lab: "Abscisse du point", min: -2.5, max: 2.5, step: 0.25 }],
+init: (s) => (s ? { x: 1.5 } : { x: 2 }),
+fig: (st, s) => { const f = s ? (t) => t ** 3 : (t) => t ** 3 - 3 * t, d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3, x = st.x;
+return graph({ xr: [-2.6, 2.6], yr: s ? [-16, 16] : [-9, 9], gx: 0.5, lx: 1, gy: s ? 4 : 2, ly: s ? 8 : 4, fns: [{ f }], segs: [[x - 0.6, f(x) - 0.6 * d, x + 0.6, f(x) + 0.6 * d, d > 0 ? "f-blue" : d < 0 ? "f-accent" : "f-line", 3]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
+out: (st, s) => { const d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3; return "f'(" + nb(st.x) + ") = <b>" + nb(d) + "</b>" + (d > 0 ? " > 0 : f monte" : d < 0 ? " < 0 : f descend" : " : tangente horizontale"); },
+goal: [(st) => (st.x === -1 ? "En −1, f' passe de + à − : f(−1) = −1 + 3 = 2 est un maximum local. f'(x) = 3(x − 1)(x + 1)." : ""),
+(st) => (st.x === 0 ? "f'(0) = 0, mais f'(x) = 3x² est positive des deux côtés : pas de changement de signe, donc pas d'extremum en 0." : "")],
+miss: (st, s) => (!s && st.x === 1 ? "Tangente horizontale, mais f' passe de − à + : c'est un minimum. Cherche le maximum." : ""),
+ask: [{ q: "Pour f(x) = x³ − 3x, quelle est la valeur du minimum local ?", ans: -2, ok: "f' passe de − à + en x = 1 : minimum local f(1) = 1 − 3 = −2. L'extremum est la valeur f(1), pas l'abscisse 1.", no: "Le minimum local est en x = 1 : calcule f(1)." },
+{ q: "g(x) = x³ − 3x² − 9x + 2. Quelle est la valeur du minimum local de g ?", ans: -25, ok: "g'(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3) passe de − à + en 3, d'où le minimum g(3) = 27 − 27 − 27 + 2 = −25.", no: "g'(x) = 3(x + 1)(x − 3) : le minimum est en x = 3, calcule g(3)." }] }),
+},
+optimderiv: {
+predict: { q: "Avec 60 m de clôture le long d'une rivière (trois côtés à clôturer), quel enclos a la plus grande aire ?", choices: ["15 m × 30 m", "20 m × 20 m", "10 m × 40 m"], good: 0,
+why: "Les trois utilisent 60 m (2 · 15 + 30, 2 · 20 + 20, 2 · 10 + 40). Aires : 450 m², 400 m², 400 m². A(x) = x(60 − 2x) est maximale pour x = 15." },
+defis: ["Enclos le long d'une rivière : 40 m de clôture pour les trois autres côtés. Règle la largeur x pour que l'aire soit maximale.", "Boîte sans couvercle : dans une feuille de 30 cm × 30 cm, on découpe un carré de côté x à chaque coin. Règle x pour que le volume soit maximal."],
+play: slide({
+ctl: (s) => [s ? { k: "x", lab: "Côté x des carrés découpés (cm)", min: 0.5, max: 14.5, step: 0.5 } : { k: "x", lab: "Largeur x (m)", min: 1, max: 19 }],
+init: (s) => ({ x: s ? 2 : 4 }),
+fig: (st, s) => { const x = st.x;
+if (!s) return enclos(x);
+return graph({ xr: [0, 15], yr: [0, 2200], pad: 26, gy: 200, ly: 1000, lx: 5, fns: [{ f: (t) => t * (30 - 2 * t) ** 2 }], segs: [[x, 0, x, x * (30 - 2 * x) ** 2, "f-line", 1.2, "4 3"]], pts: [[x, x * (30 - 2 * x) ** 2, "", "f-dot"]], fy: (v) => mil(v, 0), lab: "volume de la boîte selon x" }); },
+out: (st, s) => (s ? "V(x) = x(30 − 2x)² = " + nb(st.x) + " · " + nb(30 - 2 * st.x) + "² = <b>" + mil(st.x * (30 - 2 * st.x) ** 2, 1) + " cm³</b>" : "A(x) = x(40 − 2x) = " + st.x + " · " + (40 - 2 * st.x) + " = <b>" + st.x * (40 - 2 * st.x) + " m²</b>"),
+goal: [(st) => (st.x === 10 ? "x = 10 m : A'(x) = 40 − 4x = 0 pour x = 10. Aire maximale 10 · 20 = 200 m²." : ""),
+(st) => (st.x === 5 ? "x = 5 cm : V'(x) = (30 − 2x)(30 − 6x) = 0 pour x = 5 (x = 15 ne donne pas de boîte). Volume maximal 5 · 20² = 2'000 cm³." : "")],
+miss: (st, s) => (s ? (st.x < 5 ? "Le volume augmente encore : avance." : "Le volume diminue : recule.") : st.x < 10 ? "L'aire augmente encore : élargis." : "L'aire diminue : rétrécis."),
+ask: [{ q: "Même enclos, mais avec 60 m de clôture : quelle largeur x (en m) donne l'aire maximale ?", ans: 15, ok: "A(x) = x(60 − 2x), A'(x) = 60 − 4x = 0 pour x = 15 m (aire 15 · 30 = 450 m²).", no: "Écris A(x) = x(60 − 2x), dérive, puis résous A'(x) = 0." },
+{ q: "Même boîte dans une feuille de 24 cm × 24 cm : quel x (en cm) donne le volume maximal ?", ans: 4, ok: "V'(x) = (24 − 2x)(24 − 6x) s'annule en 4 et en 12 ; seul x = 4 donne une boîte. Volume 4 · 16² = 1'024 cm³.", no: "V(x) = x(24 − 2x)², et V'(x) = (24 − 2x)(24 − 6x)." }] }),
+},
+});
+
+
+
+
+const E = Math.E;
+
+const LNT = [
+null,
+{ f: (x) => x * Math.log(x), a: E * E, m: 3, xr: [0, 10], yr: [-2, 24], gy: 2, ly: 4, lab: "(e² ; 2e²)", txt: "f(x) = x · ln x et son point d'abscisse e² ≈ 7,39" },
+{ f: (x) => Math.exp(x * x), a: 1, m: 2 * E, tol: 0.006, xr: [-1.6, 1.8], yr: [-1, 12], gx: 0.5, lx: 1, lab: "(1 ; e)", txt: "f(x) = e^(x²) et son point d'abscisse 1" },
+];
+const lnFig = (s, x) => {
+if (s === 0) { const g = (t) => Math.exp(2 * t - 1), o = { xr: [-1, 2.5], yr: [-1, 12], gx: 0.5, lx: 1, fns: [{ f: g }], hl: [[5, "f-accent"]], pts: [], lab: "courbe y = e^(2x − 1) et droite y = 5" };
+if (x !== null) o.pts.push([x, g(x), "", "f-dot"]);
+return graph(o) + plain(x === null ? '<span class="small">en bleu y = e^(2x − 1), en rouge la hauteur 5</span>' : "e^(2 · " + nb(x) + " − 1) ≈ <b>" + nb(+g(x).toFixed(3)) + "</b> (on veut 5)"); }
+if (s < 3) return tanFig(LNT[s], x);
+const o = { xr: [0, 60], yr: [-1, 5], gx: 10, lx: 20, fns: [{ f: Math.log }], pts: [[E ** 4, Math.log(E ** 4), "", "f-fill2"]], lab: "courbe y = ln x" };
+if (x !== null) o.pts.push([E ** 4, x, "", "f-dot"]);
+return graph(o) + plain(x === null ? '<span class="small">courbe y = ln x ; le point clair est en x = e⁴ ≈ 54,6</span>' : "Tu proposes ln(e⁴) = <b>" + nb(x) + "</b> : " + (x === 4 ? '<b class="act-ok">le point est sur la courbe</b>' : "le point n'est pas sur la courbe"));
+};
+
+Object.assign(ACTIVE, {
+primitives: {
+
+plus: [{ d: "\\(f(x) = \\sin x\\) a pour primitives \\(F(x) = -\\cos x + C\\). Que vaut \\(C\\) si \\(F(0) = 3\\) ?", ans: 4, ok: "(−cos x)' = sin x. F(0) = −cos 0 + C = −1 + C = 3, donc C = 4.", no: "cos 0 = 1 : F(0) = −1 + C." },
+{ d: "\\(f(x) = \\frac{1}{x^2}\\) a pour primitives \\(F(x) = -\\frac{1}{x} + C\\). Que vaut \\(C\\) si \\(F(1) = 2\\) ?", ans: 3, ok: "(−1/x)' = 1/x². F(1) = −1 + C = 2, donc C = 3.", no: "F(1) = −1/1 + C." }],
+
+retiens: { regle: "\\(F\\) est une primitive de \\(f\\) si \\(F'(x) = f(x)\\). On primitive terme à terme : \\(x^n \\to \\frac{x^{n + 1}}{n + 1}\\), \\(\\cos x \\to \\sin x\\), \\(\\sin x \\to -\\cos x\\), \\(\\frac{1}{x^2} \\to -\\frac{1}{x}\\). Toutes les primitives diffèrent d'une constante \\(C\\) ; une condition (\\(F(a) = b\\)) la fixe." },
+predict: { q: "Quelle fonction a pour dérivée 2x ?", choices: ["x²", "2", "2x²"], good: 0,
+why: "(x²)' = 2x : x² est une primitive de 2x. Mais x² + 3 aussi ! Toutes les primitives diffèrent d'une constante." },
+defis: ["f(x) = 6x² − 4x + 1 a pour primitives F(x) = 2x³ − 2x² + x + C. Règle C pour que F(1) = 5.", "f(x) = cos x a pour primitives F(x) = sin x + C. Règle C pour que F(π/2) = −1."],
+play: slide({
+ctl: (s) => [s ? { k: "C", lab: "Constante C", min: -4, max: 4, step: 0.5 } : { k: "C", lab: "Constante C", min: -6, max: 6 }],
+init: (s) => ({ C: s ? 1 : 0 }),
+fig: (st, s) => { const F = s ? (x) => Math.sin(x) : (x) => 2 * x ** 3 - 2 * x * x + x, P = s ? [Math.PI / 2, -1] : [1, 5], o = s ? { xr: [-1, 6.5], yr: [-5, 5] } : { xr: [-1.5, 2.2], yr: [-8, 10], gx: 0.5, lx: 1, gy: 2, ly: 4 };
+o.fns = [-2, 2].map((d) => ({ f: (x) => F(x) + st.C + d, cls: "f-line", w: 1, dash: true })).concat([{ f: (x) => F(x) + st.C }]);
+o.pts = [[P[0], P[1], s ? "(π/2 ; −1)" : "(1 ; 5)", "f-fill2", "r"]]; o.lab = "primitives de f, décalées verticalement";
+return graph(o) + plain('<span class="small">en bleu F avec ta constante C ; en pointillés : d\'autres primitives (C ± 2)</span>'); },
+out: (st, s) => (s ? "F(π/2) = sin(π/2) + C = 1 + " + par(st.C) + " = <b>" + nb(1 + st.C) + "</b> (on veut −1)" : "F(1) = 2 − 2 + 1 + C = 1 + " + par(st.C) + " = <b>" + nb(1 + st.C) + "</b> (on veut 5)"),
+goal: [(st) => (st.C === 4 ? "F(x) = 2x³ − 2x² + x + 4 : F(1) = 1 + 4 = 5. Toutes les primitives ne diffèrent que de C ; la condition F(1) = 5 la fixe." : ""),
+(st) => (st.C === -2 ? "F(x) = sin x − 2 : F(π/2) = 1 − 2 = −1. Une primitive de cos x est sin x ; une primitive de sin x est −cos x." : "")],
+miss: (st, s) => (1 + st.C < (s ? -1 : 5) ? "La courbe passe sous le point : augmente C." : "La courbe passe au-dessus du point : diminue C."),
+ask: [{ q: "f(x) = 3x² − 4x. Sa primitive F vérifie F(0) = 5. Calcule F(3).", ans: 14, ok: "F(x) = x³ − 2x² + 5, donc F(3) = 27 − 18 + 5 = 14. Vérification : F'(x) = 3x² − 4x.", no: "Une primitive de 3x² est x³, de −4x c'est −2x² ; puis F(0) = C = 5." },
+{ q: "Une primitive de (2x + 1)³ s'écrit (2x + 1)⁴ ÷ k. Que vaut k ?", ans: 8, ok: "La dérivée de (2x + 1)⁴ est 4 · 2 · (2x + 1)³ = 8(2x + 1)³ : il faut diviser par k = 8 (par 4 et par 2).", no: "Dérive (2x + 1)⁴ : 4(2x + 1)³ · 2. Par quoi faut-il diviser pour retrouver (2x + 1)³ ?" }] }),
+},
+integrale: {
+
+retiens: { regle: "Théorème fondamental : \\(\\int_a^b f(x)\\,dx = F(b) - F(a)\\) où \\(F\\) est une primitive de \\(f\\). Si \\(f \\geq 0\\), c'est l'aire sous la courbe. Relation de Chasles : \\(\\int_a^b f + \\int_b^c f = \\int_a^c f\\) ; échanger les bornes change le signe ; \\(\\int_a^b k f = k\\int_a^b f\\).", exemple: ["\\(\\int_1^3 2x\\,dx = 3^2 - 1^2 = 8\\).", "\\(\\int_0^2 f = 3\\) et \\(\\int_2^5 f = 4\\) : \\(\\int_0^5 f = 7\\), \\(\\int_5^0 f = -7\\), \\(\\int_0^5 3f = 21\\)."] },
+
+plus: [{ d: "\\(\\int_0^2 f(x)\\,dx = 3\\) et \\(\\int_2^5 f(x)\\,dx = 4\\). Que vaut \\(\\int_0^5 f(x)\\,dx\\) ?", ans: 7, ok: "Relation de Chasles : on met bout à bout [0 ; 2] et [2 ; 5] : 3 + 4 = 7.", no: "L'intervalle [0 ; 5] est fait de [0 ; 2] et de [2 ; 5]." },
+{ d: "Même \\(f\\) : que vaut \\(\\int_5^0 f(x)\\,dx\\) ?", ans: -7, ok: "Échanger les bornes change le signe : F(0) − F(5) = −(F(5) − F(0)) = −7.", no: "Les bornes sont dans l'autre ordre : F(0) − F(5)." },
+{ d: "Même \\(f\\) : que vaut \\(\\int_0^5 3f(x)\\,dx\\) ?", ans: 21, ok: "Le facteur 3 sort de l'intégrale : 3 · 7 = 21 (linéarité).", no: "Une constante sort de l'intégrale." }],
+predict: { q: "Une primitive de 2x est x². Quelle est l'aire sous la droite y = 2x entre x = 1 et x = 3 ?", choices: ["8", "4", "9"], good: 0,
+why: "x² vaut 9 en 3 et 1 en 1 : 9 − 1 = 8 (borne du haut moins borne du bas). C'est le théorème fondamental : ∫ f = F(b) − F(a)." },
+
+
+defis: ["Règle la borne b pour que \\(\\int_1^b 2x\\,dx = 8\\)."],
+play: slide({
+ctl: () => [{ k: "b", lab: "Borne b", min: 0.5, max: 5.5, step: 0.5 }],
+init: () => ({ b: 2 }),
+fig: (st, s) => { const b = st.b;
+if (!s) return graph({ xr: [-0.5, 6], yr: [-1, 12], gy: 1, ly: 2, fns: [{ f: (x) => 2 * x }], polys: b > 1 ? [[shade((x) => 2 * x, z0, 1, b), "f-fill2"]] : [], vl: [[1, "f-line"]], lab: "aire sous y = 2x entre 1 et b" });
+const f = (x) => x - 2, P = [[shade(f, z0, 0, Math.min(b, 2)), "f-soft"]];
+if (b > 2) P.push([shade(f, z0, 2, b), "f-fill2"]);
+return graph({ xr: [-0.5, 6], yr: [-3, 4], fns: [{ f }], polys: P, lab: "y = x − 2 : partie sous l'axe (grise) et au-dessus (bleue)" }); },
+out: (st, s) => (s ? "∫₀ᵇ (x − 2) dx = [x²/2 − 2x] = " + nb(st.b * st.b / 2) + " − " + nb(2 * st.b) + " = <b>" + nb(st.b * st.b / 2 - 2 * st.b) + "</b><br><span class=\"small\">la partie sous l'axe compte négativement</span>"
+: st.b < 1 ? "b < 1 : ∫₁ᵇ = −∫ᵇ₁, on obtient " + nb(st.b * st.b - 1) : "∫₁ᵇ 2x dx = [x²]₁ᵇ = " + nb(st.b * st.b) + " − 1 = <b>" + nb(st.b * st.b - 1) + "</b>"),
+goal: [(st) => (st.b === 3 ? "∫₁³ 2x dx = 3² − 1² = 8 : c'est l'aire du trapèze coloré, calculée avec la primitive x²." : "")],
+miss: (st, s) => ((s ? st.b * st.b / 2 - 2 * st.b < 0 : st.b * st.b - 1 < 8) ? "Pas assez : augmente b." : "Trop : diminue b."),
+ask: [{ q: "Calcule \\(\\int_1^4 3x^2\\,dx\\).", ans: 63, ok: "Une primitive de 3x² est x³ : 4³ − 1³ = 64 − 1 = 63.", no: "Primitive de 3x² : x³. Puis F(4) − F(1)." }] }),
+},
+aireint: {
+predict: { q: "L'intégrale de x³ entre −1 et 1 vaut 0. L'aire entre la courbe y = x³ et l'axe des x, de −1 à 1, vaut-elle aussi 0 ?", choices: ["Non", "Oui"], good: 0,
+why: "Non : dans l'intégrale, la partie sous l'axe compte négativement et compense l'autre. Pour une aire, on prend chaque morceau en valeur absolue : 1/4 + 1/4 = 1/2." },
+defis: ["Règle la pente m de la droite y = mx pour que l'aire entre la droite et la parabole y = x² vaille 4/3.", "f(x) = x² − 2x. Règle b pour que \\(\\int_0^b f(x)\\,dx = 0\\)."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "Borne b", min: 0.5, max: 4, step: 0.5 } : { k: "m", lab: "Pente m", min: 0.5, max: 4, step: 0.5 }],
+init: (s) => (s ? { b: 2 } : { m: 1 }),
+fig: (st, s) => {
+if (!s) { const m = st.m; return graph({ xr: [-0.5, 4.5], yr: [-1, 17], gy: 1, ly: 4, fns: [{ f: (x) => x * x }, { f: (x) => m * x, cls: "f-accent", w: 2 }], polys: [[shade((x) => m * x, (x) => x * x, 0, m), "f-fill2"]], lab: "aire entre une droite et la parabole" }); }
+const f = (x) => x * x - 2 * x, b = st.b, P = [[shade(f, z0, 0, Math.min(b, 2)), "f-soft"]];
+if (b > 2) P.push([shade(f, z0, 2, b), "f-fill2"]);
+return graph({ xr: [-0.5, 4.5], yr: [-2, 6], fns: [{ f }], polys: P, lab: "y = x² − 2x : partie sous l'axe (grise) et au-dessus (bleue)" }); },
+out: (st, s) => (s ? "∫₀ᵇ (x² − 2x) dx = b³/3 − b² = <b>" + fr(st.b ** 3 / 3 - st.b * st.b) + "</b>" : "Intersections x = 0 et x = " + nb(st.m) + " ; aire = ∫₀ᵐ (mx − x²) dx = m³ ÷ 6 = <b>" + fr(st.m ** 3 / 6) + "</b>"),
+goal: [(st) => (st.m === 2 ? "m = 2 : intersections 0 et 2, aire ∫₀² (2x − x²) dx = 4 − 8/3 = 4/3. On intègre « haut moins bas » entre les intersections." : ""),
+(st) => (st.b === 3 ? "∫₀³ (x² − 2x) dx = 9 − 9 = 0 : la partie sous l'axe (−4/3) compense celle du dessus (+4/3). L'intégrale est nulle, mais pas l'aire !" : "")],
+miss: (st, s) => (s ? (st.b ** 3 / 3 - st.b * st.b < 0 ? "Encore négatif : augmente b." : "Trop : diminue b.") : st.m ** 3 / 6 < 4 / 3 ? "Aire trop petite : augmente m." : "Aire trop grande : diminue m."),
+ask: [{ q: "Aire du domaine compris entre y = 4 − x² et y = x + 2 ?", ans: 4.5, ok: "4 − x² = x + 2 donne x = −2 ou x = 1 ; ∫₋₂¹ (−x² − x + 2) dx = 7/6 + 10/3 = 9/2.", no: "Résous 4 − x² = x + 2, puis intègre (4 − x²) − (x + 2) entre les deux solutions." },
+{ q: "Quelle est alors l'aire totale entre la courbe y = x² − 2x et l'axe des x, sur [0 ; 3] ?", ans: 8 / 3, ok: "On coupe au zéro x = 2 : |−4/3| + 4/3 = 8/3.", no: "Coupe en x = 2 (zéro de f) et additionne les valeurs absolues des deux intégrales." }] }),
+},
+volrev: {
+predict: { q: "On fait tourner la courbe de f autour de l'axe des x. Une tranche très fine du solide est…", choices: ["un disque de rayon f(x)", "un rectangle de hauteur f(x)", "un cercle de diamètre x"], good: 0,
+why: "Chaque tranche d'épaisseur dx est un disque d'aire π · f(x)² : en les empilant, V = π ∫ f(x)² dx." },
+defis: ["Le segment y = (r ÷ 3) · x, pour x de 0 à 3, tourne autour de l'axe des x : c'est un cône de hauteur 3. Règle r pour que son volume soit 4π.", "Le demi-cercle y = √(r² − x²) tourne autour de l'axe des x : c'est une boule. Règle r pour que son volume soit 36π."],
+play: slide({
+ctl: (s) => [{ k: "r", lab: "Rayon r", min: s ? 1 : 0.5, max: s ? 5 : 4, step: 0.5 }],
+init: (s) => ({ r: s ? 2 : 1 }),
+fig: (st, s) => { const r = st.r;
+if (!s) { const f = (x) => (r / 3) * x; return graph({ xr: [-0.5, 4], yr: [-4.5, 4.5], H: 250 , fns: [{ f, from: 0, to: 3 }, { f: (x) => -f(x), from: 0, to: 3, cls: "f-line", w: 1.4, dash: true }], polys: [[shade(f, (x) => -f(x), 0, 3), "f-fill2"]], segs: [[3, -r, 3, r, "f-line", 1.4, "4 3"]], lab: "profil du cône" }); }
+const f = (x) => Math.sqrt(Math.max(0, r * r - x * x));
+return graph({ xr: [-5.5, 5.5], yr: [-5.5, 5.5], eq: true , fns: [{ f, from: -r, to: r }, { f: (x) => -f(x), from: -r, to: r, cls: "f-line", w: 1.4, dash: true }], polys: [[shade(f, (x) => -f(x), -r, r), "f-fill2"]], lab: "profil de la boule" }); },
+out: (st, s) => (s ? "V = π ∫₋ᵣʳ (r² − x²) dx = (4/3)π r³ = <b>" + nb(+((4 / 3) * st.r ** 3).toFixed(2)) + " π</b>" : "V = π ∫₀³ (r x ÷ 3)² dx = π · r² ÷ 9 · 9 = <b>" + nb(st.r * st.r) + " π</b>"),
+goal: [(st) => (st.r === 2 ? "r = 2 : V = π ∫₀³ (2x/3)² dx = π · (4/9) · 9 = 4π, comme la formule du cône (1/3)π r² h = (1/3)π · 4 · 3." : ""),
+(st) => (st.r === 3 ? "r = 3 : (4/3)π · 27 = 36π. La formule de la boule vient de π ∫ (r² − x²) dx." : "")],
+miss: (st, s) => ((s ? (4 / 3) * st.r ** 3 < 36 : st.r * st.r < 4) ? "Volume trop petit : augmente r." : "Volume trop grand : diminue r."),
+ask: [{ q: "Le graphe de f(x) = √x tourne autour de l'axe des x, de x = 0 à x = 4. Volume divisé par π ?", ans: 8, ok: "V = π ∫₀⁴ (√x)² dx = π ∫₀⁴ x dx = π · 8 : on intègre f(x)², ici x.", no: "On intègre f(x)² = x, pas √x : calcule ∫₀⁴ x dx." },
+{ q: "Un tube : le domaine entre R(x) = 2 et r(x) = 1, de x = 0 à x = 5, tourne autour de l'axe des x. Volume divisé par π ?", ans: 15, ok: "Solide creux : π ∫₀⁵ (2² − 1²) dx = π · 3 · 5 = 15π.", no: "Solide creux : π ∫ (R² − r²) dx, ici (4 − 1) sur une longueur 5." }] }),
+},
+lnexp: {
+
+retiens: { regle: "\\(e^x\\) et \\(\\ln\\) sont réciproques : \\(e^x = a \\iff x = \\ln a\\) (\\(a > 0\\)). \\(\\ln(ab) = \\ln a + \\ln b\\), \\(\\ln\\frac{a}{b} = \\ln a - \\ln b\\), \\(\\ln(a^n) = n\\ln a\\) et \\(\\ln 1 = 0\\). Dérivées : \\((e^x)' = e^x\\), \\((e^{u})' = u'e^{u}\\), \\((\\ln x)' = \\frac{1}{x}\\). Une primitive de \\(\\frac{1}{x}\\) est \\(\\ln x\\).", exemple: ["\\(e^{2x - 1} = 5 \\iff 2x - 1 = \\ln 5 \\iff x = \\frac{\\ln 5 + 1}{2}\\)", "\\((x\\ln x)' = \\ln x + 1\\)", "\\(\\int_1^{e^4} \\frac{dx}{x} = \\ln(e^4) - \\ln 1 = 4\\)", "\\(\\ln a = 2\\) et \\(\\ln b = 5\\) : \\(\\ln(ab) = 7\\) et \\(\\ln\\frac{b}{a} = 3\\)"] },
+
+plus: [{ d: "On sait que \\(\\ln a = 2\\) et \\(\\ln b = 5\\). Que vaut \\(\\ln(ab)\\) ?", ans: 7, ok: "ln(ab) = ln a + ln b = 2 + 5 = 7 : le logarithme transforme un produit en somme.", no: "Le logarithme d'un produit est la somme des logarithmes." },
+{ d: "Mêmes \\(a\\) et \\(b\\) : que vaut \\(\\ln\\left(\\frac{b}{a}\\right)\\) ?", ans: 3, ok: "ln(b/a) = ln b − ln a = 5 − 2 = 3 : un quotient devient une différence.", no: "Le logarithme d'un quotient est la différence des logarithmes." }],
+predict: { q: "La dérivée de eˣ est…", choices: ["eˣ", "x · eˣ⁻¹", "e"], good: 0,
+why: "eˣ est sa propre dérivée : en chaque point, la pente de la courbe égale sa hauteur. Ce n'est pas une puissance de x." },
+defis: ["Résous e^(2x − 1) = 5 (au centième).", "f(x) = x · ln x. Tape la pente de la tangente en x = e².", "f(x) = e^(x²). Tape f'(1) (au centième).", "Calcule l'intégrale de 1/x entre 1 et e⁴."],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => lnFig(s, null), show: (x, s) => lnFig(s, x),
+miss: (x, s) => ["ln et exp sont réciproques : e^(2x − 1) = 5 ⟺ 2x − 1 = ln 5.", "Produit : (x · ln x)' = 1 · ln x + x · (1/x). Et ln(e²) = 2.", "(e^u)' = u' · e^u avec u = x².", "Une primitive de 1/x est ln x : ln(e⁴) − ln 1. Rappel : ln(aⁿ) = n · ln a."][s],
+wins: [W((Math.log(5) + 1) / 2, "2x − 1 = ln 5, donc x = (ln 5 + 1) ÷ 2 ≈ 1,30.", 0.006), W(3, "(x · ln x)' = ln x + 1 ; en x = e² : 2 + 1 = 3."), W(2 * E, "f'(x) = 2x · e^(x²), donc f'(1) = 2e ≈ 5,44.", 0.006), W(4, "∫₁^(e⁴) dx/x = ln(e⁴) − ln 1 = 4 − 0 = 4.")] }),
+},
+croissance: {
+
+retiens: { regle: "Modèle \\(N(t) = N_0 e^{kt}\\) : croissance si \\(k > 0\\), décroissance si \\(k < 0\\). Pour trouver \\(t\\) : isoler \\(e^{kt}\\), puis appliquer \\(\\ln\\). Demi-vie \\(T\\) : \\(k = \\frac{\\ln 2}{T}\\) ; après 3 demi-vies, il reste \\(\\frac{1}{8}\\)." },
+predict: { q: "Une quantité double toutes les 3 heures. Après 9 heures, elle a été multipliée par…", choices: ["8", "3", "6"], good: 0,
+why: "9 heures = 3 doublements : × 2 × 2 × 2 = × 8. Une croissance exponentielle multiplie, elle n'additionne pas." },
+defis: ["Des bactéries suivent N(t) = 400 · e^(0,25t) (t en heures). Règle t pour que la population ait doublé.", "Un isotope a une demi-vie de 5 ans : Q(t) = 800 · e^(−kt) grammes, avec k = ln 2 ÷ 5. Règle t pour qu'il n'en reste que 100 g."],
+play: slide({
+ctl: (s) => [s ? { k: "t", lab: "Temps t (années)", min: 0, max: 25 } : { k: "t", lab: "Temps t (heures)", min: 0, max: 6, step: 0.1 }],
+init: (s) => ({ t: s ? 4 : 1 }),
+fig: (st, s) => { const t = st.t, f = s ? (x) => 800 * Math.exp((-Math.LN2 / 5) * x) : (x) => 400 * Math.exp(0.25 * x);
+return graph(s ? { xr: [0, 26], yr: [0, 900], pad: 22, gx: 1, lx: 5, gy: 100, ly: 200, fns: [{ f }], hl: [[100, "f-accent"]], pts: [[t, f(t), "", "f-dot"]], lab: "décroissance exponentielle" }
+: { xr: [0, 6.2], yr: [0, 1900], pad: 26, gx: 0.5, lx: 1, gy: 200, ly: 400, fns: [{ f }], hl: [[800, "f-accent"]], pts: [[t, f(t), "", "f-dot"]], lab: "croissance exponentielle", fy: (v) => mil(v, 0) }); },
+out: (st, s) => (s ? "Q(" + nb(st.t) + ") = 800 · e^(−k · " + nb(st.t) + ") ≈ <b>" + mil(800 * Math.exp((-Math.LN2 / 5) * st.t), 1) + " g</b> (on veut 100)" : "N(" + nb(st.t) + ") = 400 · e^(0,25 · " + nb(st.t) + ") ≈ <b>" + mil(400 * Math.exp(0.25 * st.t), 0) + "</b> (on veut 800)"),
+goal: [(st) => (Math.abs(st.t - 2.8) < 1e-9 ? "e^(0,25t) = 2 ⟺ t = ln 2 ÷ 0,25 ≈ 2,77 h. Le temps de doublement ne dépend pas de N₀." : ""),
+(st) => (st.t === 15 ? "15 ans = 3 demi-vies : 800 → 400 → 200 → 100 g, il reste 1/8. Calcul : e^(−kt) = 1/8 ⟺ t = ln 8 ÷ k = 15." : "")],
+miss: (st, s) => (s ? (800 * Math.exp((-Math.LN2 / 5) * st.t) > 100 ? "Il en reste trop : avance le temps." : "Il en reste moins de 100 g : recule.") : 400 * Math.exp(0.25 * st.t) < 800 ? "Pas encore doublé : avance t." : "Plus que le double : recule t."),
+ask: [{ q: "N(t) = 500 · e^(0,2t). Au bout de combien de temps atteint-on 2'000 ? (au dixième)", ans: Math.log(4) / 0.2, tol: 0.06, ok: "e^(0,2t) = 4, donc t = ln 4 ÷ 0,2 ≈ 6,9.", no: "Isole l'exponentielle : e^(0,2t) = 2'000 ÷ 500 = 4, puis applique ln." },
+{ q: "Une population augmente de 5 % par an. Son taux continu k = ln(1,05) vaut environ… (au millième)", ans: Math.log(1.05), tol: 0.0006, ok: "k = ln(1,05) ≈ 0,049, un peu moins que 0,05 : N₀ · e^(kt) = N₀ · 1,05ᵗ.", no: "Une croissance de p % par an correspond à k = ln(1 + p/100)." }] }),
+},
+});
+
+
+
+
+
+const mat = (x, y, Mx, hl = {}) => {
+const w = 66, h = 46;
+let g = `<path d="M${x + 6},${y} h-6 v${h} h6 M${x + w - 6},${y} h6 v${h} h-6" class="f-line" fill="none" stroke-width="1.6"/>`;
+if (hl.r !== undefined) g += `<rect x="${x + 3}" y="${y + 3 + hl.r * 21}" width="${w - 6}" height="19" rx="5" class="f-fill2"/>`;
+if (hl.c !== undefined) g += `<rect x="${x + 4 + hl.c * 29}" y="${y + 2}" width="${29}" height="${h - 4}" rx="5" class="f-fill2"/>`;
+Mx.forEach((row, i) => row.forEach((v, j) => { g += T(x + 18 + j * 30, y + 18 + i * 21, v, "middle", 13); }));
 return g;
 };
-const draw = () => {
-const k = st.k, t0 = ctl.tri(1), t1 = ctl.tri(k), sc = (t) => t.map(([x, y]) => [X(x), Y(y)]);
-let g = `<polygon points="${P(sc(t1))}" class="vz-ab vz-k" data-pts="${t1.map((p) => p.join(",")).join(" ")}"/>`
-+ `<polygon points="${P(sc(t0))}" class="vz-a vz-1"/>`;
-g += T(X(0) - 6, Y(0) + 4, "A", "end", 11) + T(X(5) + 2, Y(0) + 13, "B", "middle", 11) + T(X(1.8) - 4, Y(2.4) - 3, "C", "end", 11);
-if (Math.abs(k - 1) > 0.05) g += T(X(5 * k) + 3, Y(0) + 13, "B'", "start", 11, "f-txt vz-lab") + T(X(1.8 * k) + 2, Y(2.4 * k) - 4, "C'", "start", 11, "f-txt vz-lab");
-const ki = Math.abs(k - Math.round(k)) < 1e-9 && k >= 2 ? Math.round(k) : 0;
-g += pave(PV[0] * k, PV[1] * k, PV[2] * k, "vz-ab", 0.85, ki) + pave(PV[0], PV[1], PV[2], "vz-a", 1, 0);
-svg.innerHTML = g;
-const r = d(t1[0], t1[1]) / d(t0[0], t0[1]), ai = AIRE * k * k, vo = VOL * k ** 3;
-ctl.r = [d(t1[0], t1[1]) / d(t0[0], t0[1]), d(t1[0], t1[2]) / d(t0[0], t0[2]), d(t1[1], t1[2]) / d(t0[1], t0[2])];
-out.innerHTML = `<div>k = <b>${nb(k, 1)}</b></div>`
-+ `<div>longueurs : A'B' = ${nb(5 * k)}, A'C' = ${nb(3 * k)}, B'C' = ${nb(4 * k)} ; A'B' ÷ AB = A'C' ÷ AC = B'C' ÷ BC = <b>${nb(r)}</b></div>`
-+ `<div>aire du triangle : 6 → <b class="vz-ai">${nb(ai)}</b> = 6 × ${nb(k, 1)}² (× ${nb(k * k)})</div>`
-+ `<div>volume du pavé 2 × 1 × 1 : 2 → <b class="vz-vo">${nb(vo, 3)}</b> = 2 × ${nb(k, 1)}³ (× ${nb(k ** 3, 3)})</div>`
-+ (ki ? `<div class="small vz-fin">Compte : le grand pavé contient ${ki} × ${ki} × ${ki} = ${ki ** 3} petits pavés.</div>` : "")
-+ (k >= 2.5 - 1e-9 ? `<div><b class="vz-v">Longueurs × k, aires × k², volumes × k³.</b></div>` : "");
-if (+rg.value !== k) rg.value = k;
-};
-const set = (x) => { st.k = Math.max(0.5, Math.min(2.5, Math.round(+x * 10) / 10)); draw(); };
-ctl.set = set; draw(); anime(box, { min: 0.5, max: 2.5, dur: 8, pas: 0.1 }, () => st.k, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const pyrcube = (box) => {
-const a = 6, S = [0, a, 0];
-
-const PY = [{ i: 2, cls: "vz-b", dir: [0, 0, 1], nom: "fond" }, { i: 1, c: 0, cls: "vz-ab", dir: [0, -1, 0], nom: "dessous" }, { i: 0, cls: "vz-a", dir: [1, 0, 0], nom: "droite" }];
-PY[0].c = a; PY[2].c = a;
-const base = (q) => { const o = [0, 1, 2].filter((j) => j !== q.i), out = []; for (const [u, w] of [[0, 0], [a, 0], [a, a], [0, a]]) { const v = [0, 0, 0]; v[q.i] = q.c; v[o[0]] = u; v[o[1]] = w; out.push(v); } return out; };
-const st = { p: calme() ? 100 : 0 };
-box.innerHTML = `<p class="vz-sens">Trois pyramides de même base et même hauteur que le cube le remplissent exactement.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="trois pyramides qui s'assemblent en un cube"></svg>
-      ${ctlHtml({ lab: "Assemblage (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const v = 16, ox = 0, oy = 0, pr = ([x, y, z]) => [ox + (x + 0.5 * z) * v, oy - (y + 0.36 * z) * v];
-
-const pyr = (p) => PY.map((q) => { const d = (1 - p / 100) * 0.65 * a, sh = (P3) => P3.map((t, j) => t + q.dir[j] * d); return { S: sh(S), B: base(q).map(sh), i: q.i, cls: q.cls }; });
-const ctl = { st, kind: "pyrcube", a, pyr };
-const draw = () => {
-const p = st.p, PP = pyr(p); let g = "";
-
-const pts = PP.flatMap((q) => [q.S, ...q.B]).map(pr), xs = pts.map((t) => t[0]), ys = pts.map((t) => t[1]);
-const dx = 160 - (Math.min(...xs) + Math.max(...xs)) / 2, dy = 131 - (Math.min(...ys) + Math.max(...ys)) / 2, pq = (t) => { const [x, y] = pr(t); return [x + dx, y + dy]; };
-if (p >= 100) g += [[[0, 0, 0], [a, 0, 0], [a, a, 0], [0, a, 0]], [[0, a, 0], [a, a, 0], [a, a, a], [0, a, a]], [[a, 0, 0], [a, 0, a], [a, a, a], [a, a, 0]]].map((f) => `<polygon points="${P(f.map(pq))}" class="vz-reste"/>`).join("");
-for (const q of PP) {
-const faces = [q.B].concat(q.B.map((b, j) => [q.S, b, q.B[(j + 1) % 4]]));
-g += `<g class="vz-pyr">` + faces.map((f) => `<polygon points="${P(f.map(pq))}" class="${q.cls}" fill-opacity="0.55"/>`).join("") + `</g>`;
-const [sx, sy] = pq(q.S); g += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3" class="f-dot"/>` + (p < 100 ? T(sx - 5, sy - 4, "S", "end", 11, "f-txt vz-lab") : "");
-}
-if (p >= 100) { const [sx, sy] = pq(S); g += T(sx - 6, sy - 4, "S", "end", 12, "f-txt vz-lab"); }
-svg.innerHTML = g;
-out.innerHTML = `<div>cube d'arête 6 : V = 6 × 6 × 6 = <b>216</b></div>`
-+ `<div>chaque pyramide : base 6 × 6 = 36 (une face du cube), hauteur 6 (une arête), sommet S</div>`
-+ (p >= 100 ? `<div>les trois pyramides sont égales et remplissent le cube : V = 216 ÷ 3 = <b class="vz-pv">72</b></div><div><b class="vz-v">V pyramide = ⅓ × aire de la base × hauteur</b> = ⅓ × 36 × 6 = 72</div>`
-: `<div class="small muted">${p > 0 ? "elles s'approchent…" : "trois pyramides séparées (fond, dessous, droite)"}</div>`);
-if (+rg.value !== p) rg.value = p;
-};
-const set = (x) => { st.p = Math.max(0, Math.min(100, Math.round(+x))); draw(); };
-ctl.set = set; draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-const pente = (box) => {
-const DR = { p: { a: 1.5, b: -1, t: "y = 1,5x − 1" }, n: { a: -0.75, b: 2, t: "y = −0,75x + 2" } };
-const st = { x: calme() ? 2 : -2, m: "p" };
-box.innerHTML = `<p class="vz-sens">Avance de 1 vers la droite : tu montes (ou descends) toujours de la même quantité, la pente.</p>
-      <div class="seg vz-mode" role="group" aria-label="droite">${Object.entries(DR).map(([k, d], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${d.t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 272" role="img" aria-label="un point glisse sur une droite, escaliers de pente"></svg>
-      ${ctlHtml({ lab: "Abscisse du point x", min: -2, max: 3, step: 0.1, val: st.x })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const u = 24, X = (x) => 130 + x * u, Y = (y) => 148 - y * u;
-const ctl = { st, kind: "pente", DR, y: (x) => DR[st.m].a * x + DR[st.m].b };
-const draw = () => {
-const { a, b, t } = DR[st.m], f = (x) => a * x + b, x = st.x, y = f(x);
+const matFig = (s, x) => {
+const q = x === null ? "?" : nb(x);
 let g = "";
-for (let i = -3; i <= 5; i++) g += L(X(i), Y(-5), X(i), Y(6), "f-grid", 0.6);
-for (let j = -5; j <= 6; j++) g += L(X(-3), Y(j), X(5.5), Y(j), "f-grid", 0.6);
-g += L(X(-3), Y(0), X(5.5), Y(0), "f-line", 1.2) + L(X(0), Y(-5), X(0), Y(6), "f-line", 1.2) + T(X(1), Y(0) + 13, "1", "middle", 10) + T(X(0) - 4, Y(1) + 4, "1", "end", 10) + T(X(5.4), Y(0) - 5, "x", "end", 11) + T(X(0) + 5, Y(5.7), "y", "start", 11);
-const xa = st.m === "p" ? -2.6 : -3, xb = st.m === "p" ? 4.3 : 5.5;
-g += L(X(xa), Y(f(xa)), X(xb), Y(f(xb)), "f-accent", 2.2) + (a > 0 ? T(X(xa) + 4, Y(f(xa)) - 6, t, "start", 11, "f-txt vz-lab") : T(X(xb) - 2, Y(f(xb)) + 16, t, "end", 11, "f-txt vz-lab"));
-
-const marche = (x0, cls, w) => L(X(x0), Y(f(x0)), X(x0 + 1), Y(f(x0)), cls, w) + L(X(x0 + 1), Y(f(x0)), X(x0 + 1), Y(f(x0 + 1)), cls, w);
-for (let i = -2; i + 1e-9 < x; i++) g += `<g class="vz-trace">${marche(i, "f-blue", 1.6)}</g>` + (x - i >= 1.5 ? T(X(i + 1) + 4, (Y(f(i)) + Y(f(i + 1))) / 2 + 4, (a > 0 ? "+" : "−") + nb(Math.abs(a)), "start", 9, "f-txt f-blue") : "");
-g += `<g class="vz-marche" data-dx="${((X(x + 1) - X(x)) / u).toFixed(6)}" data-dy="${((Y(y) - Y(f(x + 1))) / u).toFixed(6)}">` + marche(x, "f-accent", 2.6) + `</g>`
-+ T((X(x) + X(x + 1)) / 2, Y(y) + (a > 0 ? 14 : -6), "+1", "middle", 12, "f-txt vz-lab") + T(X(x + 1) + 5, (Y(y) + Y(f(x + 1))) / 2 + 4, (a > 0 ? "+" : "−") + nb(Math.abs(a)), "start", 12, "f-txt vz-lab");
-g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5" class="f-dot"/>` + T(X(x) - 7, Y(y) - 6, "M", "end", 12, "f-txt vz-lab");
-svg.innerHTML = g;
-out.innerHTML = `<div>M(${nb(x, 1)} ; <b class="vz-ym">${nb(y)}</b>) ; un pas à droite : x = ${nb(x + 1, 1)}, y = ${nb(f(x + 1))}</div>`
-+ `<div>quand x augmente de 1, y ${a > 0 ? "augmente" : "diminue"} de <b>${nb(Math.abs(a))}</b> : ${nb(f(x + 1))} − ${nb(y).replace(/^−/, "(−") + (y < 0 ? ")" : "")} = <b class="vz-dy">${nb(a)}</b></div>`
-+ (x >= 3 - 1e-9 ? `<div><b class="vz-v">Partout le même escalier : la pente est a = ${nb(a)}</b> (variation de y ÷ variation de x)</div>` : "");
-if (+rg.value !== x) rg.value = x;
-};
-const set = (v) => { st.x = Math.max(-2, Math.min(3, Math.round(+v * 10) / 10)); draw(); };
-box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.m = bt.dataset.m; set(calme() ? 2 : -2); }));
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: -2, max: 3, dur: 7, pas: 0.1 }, () => st.x, set);
-box.__visu = ctl; return ctl;
+if (s === 0) g = T(4, 40, "A ·", "start", 13) + mat(28, 14, [["3", "2"], ["4", "5"]], { r: 0 }) + T(108, 40, "B ·", "start", 13) + mat(132, 14, [["1", "4"], ["2", "−1"]], { c: 1 }) + T(208, 40, "=", "middle", 14) + mat(222, 14, [["…", q], ["…", "…"]]);
+if (s === 1) g = T(4, 40, "det", "start", 13) + mat(36, 14, [["3", "2"], ["4", "5"]]) + L(46, 22, 92, 52, "f-blue", 1.6) + L(92, 22, 46, 52, "f-accent", 1.6) + T(116, 40, "= " + q, "start", 14);
+if (s === 2) g = T(4, 40, "A⁻¹ = (1/7) ·", "start", 13) + mat(100, 14, [["5", "−2"], ["−4", "3"]]) + T(180, 40, "→ en haut à droite : " + q, "start", 12);
+if (s === 3) g = T(4, 22, "D", "start", 13) + mat(18, 6, [["3", "2"], ["4", "5"]]) + T(104, 22, "Dx", "start", 13) + mat(126, 6, [["12", "2"], ["23", "5"]], { c: 0 }) + T(4, 76, "x = Dx ÷ D = " + q, "start", 13);
+return svg(320, s === 3 ? 86 : 70, g, "calcul matriciel");
 };
 
+const tlFig = (s, x) => {
+const o = { xr: [-7, 7], yr: [-7, 7], eq: true , polys: [], pts: [], arrows: [], lab: "transformation linéaire du plan" };
+let t = "";
+if (s === 0) { o.arrows.push([0, 0, 4, 2, "f-line"]); o.pts.push([4, 2, "P", "f-dot", "r"]); if (x !== null) { o.pts.push([x, 4, "P' ?", "f-fill2", "r"]); o.arrows.push([0, 0, x, 4, "f-blue"]); } t = x === null ? "rotation de 90° autour de O" : x === -2 ? '<b class="act-ok">OP\' est bien OP tourné d\'un quart de tour</b>' : "OP' n'est pas OP tourné d'un quart de tour"; }
+if (s === 1) { o.polys.push([[[0, 0], [1, 0], [1, 1], [0, 1]], "f-soft"], [[[0, 0], [2, 1], [3, 4], [1, 3]], "f-fill2"]); o.xr = [-1, 5]; o.yr = [-1, 5]; t = "carré unité (gris) et son image (bleu) : (1 ; 0) ↦ (2 ; 1), (0 ; 1) ↦ (1 ; 3)" + (x === null ? "" : " ; aire proposée " + nb(x)); }
+if (s === 2) { o.pts.push([1, 2, "P", "f-dot", "r"], [1, -2, "f(P)", "f-dot", "r"]); if (x !== null) o.pts.push([3, x, "g(f(P)) ?", "f-fill2", "r"]); t = "f : symétrie d'axe Ox ; g : homothétie de rapport 3"; }
+if (s === 3) { o.xr = [-1, 13]; o.yr = [-5, 9]; o.H = 250; o.polys.push([[[0, 0], [2, 0], [0, 4]], "f-soft"], [[[0, 0], [2, 4], [12, -4]], "f-fill2"]); t = "triangle d'aire 4 (gris) et son image (bleu)" + (x === null ? "" : " ; aire proposée " + nb(x)); }
+return graph(o) + plain('<span class="small">' + t + "</span>");
+};
 
+Object.assign(ACTIVE, {
+matrices: {
 
-const disque = (box) => {
-const r = 4, st = { p: calme() ? 100 : 0, n: 8 };
-box.innerHTML = `<p class="vz-sens">Découpe le disque en parts et range-les tête-bêche : un presque-rectangle de longueur πr (un demi-périmètre) et de hauteur r.</p>
-      <div class="seg vz-mode" role="group" aria-label="nombre de parts">${[8, 16, 32].map((n, i) => `<button type="button" data-m="${n}" aria-pressed="${!i}">${n} parts</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 226" role="img" aria-label="disque découpé en parts réarrangées en presque-rectangle"></svg>
-      ${ctlHtml({ lab: "Réarrangement (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const u = 20, cx = 160, cy = 104;
+retiens: { regle: "Produit \\(AB\\) : chaque coefficient est « ligne de \\(A\\) × colonne de \\(B\\) » ; en général \\(AB \\neq BA\\). Déterminant \\(\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc\\). Si \\(\\det A \\neq 0\\), \\(A\\) est inversible et \\(A^{-1} = \\frac{1}{\\det A}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\). Système \\(A\\binom{x}{y} = \\binom{e}{f}\\) : \\(x = \\frac{D_x}{D}\\), \\(y = \\frac{D_y}{D}\\) (Cramer), où \\(D = \\det A\\) et \\(D_x\\) remplace la colonne des x par le second membre. \\(\\det(AB) = \\det A \\cdot \\det B\\) et, pour une matrice 2 × 2, \\(\\det(kA) = k^2 \\det A\\).", exemple: ["\\(\\det\\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix} = 15 - 8 = 7\\), inverse \\(\\frac{1}{7}\\begin{pmatrix} 5 & -2 \\\\ -4 & 3 \\end{pmatrix}\\)", "\\(\\det A = 3\\), \\(\\det B = -4\\) : \\(\\det(AB) = -12\\) ; \\(\\det A = 5\\) : \\(\\det(3A) = 9 \\cdot 5 = 45\\)"], piege: "\\(\\det(3A) \\neq 3\\det A\\) : chacune des deux lignes est multipliée par 3, donc le déterminant par \\(3^2 = 9\\)." },
 
-const parts = (n, p) => {
-const th = (2 * Math.PI) / n, c = 2 * r * Math.sin(th / 2), Lg = (n / 2) * c, t = p / 100, e = t * t * (3 - 2 * t);
-return Array.from({ length: n }, (_, i) => {
+plus: [{ d: "\\(A\\) et \\(B\\) sont des matrices 2 × 2 avec \\(\\det A = 3\\) et \\(\\det B = -4\\). Que vaut \\(\\det(AB)\\) ?", ans: -12, ok: "Le déterminant d'un produit est le produit des déterminants : det(AB) = 3 · (−4) = −12.", no: "det(AB) = det A · det B." },
+{ d: "\\(A\\) est une matrice 2 × 2 avec \\(\\det A = 5\\). Que vaut \\(\\det(3A)\\) ?", ans: 45, ok: "3A multiplie les deux lignes par 3 : det(3A) = 3 · 3 · det A = 9 · 5 = 45, et non 15.", no: "Dans 3A, chaque coefficient est multiplié par 3 : calcule 3a · 3d − 3b · 3c." }],
+predict: { q: "Pour multiplier deux matrices, on…", choices: ["combine une ligne de la première avec une colonne de la seconde", "multiplie les coefficients placés au même endroit"], good: 0,
+why: "Chaque coefficient du produit AB vient d'une ligne de A et d'une colonne de B : on multiplie terme à terme et on additionne. Ce n'est pas coefficient par coefficient." },
+defis: ["\\(A = \\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix}\\) et \\(B = \\begin{pmatrix} 1 & 4 \\\\ 2 & -1 \\end{pmatrix}\\). Calcule le coefficient de AB en ligne 1, colonne 2.", "Calcule le déterminant de \\(A = \\begin{pmatrix} 3 & 2 \\\\ 4 & 5 \\end{pmatrix}\\).", "Que vaut le coefficient en haut à droite de l'inverse \\(A^{-1}\\) ?", "Résous \\(3x + 2y = 12\\) et \\(4x + 5y = 23\\) avec Cramer : que vaut x ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => matFig(s, null), show: (x, s) => matFig(s, x),
+miss: (x, s) => ["Ligne 1 de A : (3 ; 2). Colonne 2 de B : (4 ; −1). Multiplie terme à terme et additionne.", "det = ad − bc : diagonale bleue moins diagonale rouge.", "A⁻¹ = (1 / det A) · (d −b ; −c a), et det A = 7.", "D = det A = 7 ; Dx remplace la colonne des x par (12 ; 23)."][s],
+wins: [W(10, "3 · 4 + 2 · (−1) = 10. (BA donnerait 1 · 2 + 4 · 5 = 22 à cette place : AB ≠ BA.)"), W(7, "det A = 3 · 5 − 2 · 4 = 15 − 8 = 7 ≠ 0 : A est inversible."), W(-2 / 7, "A⁻¹ = (1/7) · (5 −2 ; −4 3) : en haut à droite, −2/7. On échange a et d, on change le signe de b et c, on divise par det A."), W(2, "Dx = 12 · 5 − 2 · 23 = 14, donc x = 14 ÷ 7 = 2 ; de même y = (3 · 23 − 12 · 4) ÷ 7 = 3.")] }),
+},
+translin: {
 
+retiens: { regle: "L'image de \\(P(x ; y)\\) par l'application de matrice \\(A\\) est \\(A\\binom{x}{y}\\). Les colonnes de \\(A\\) sont les images de \\((1 ; 0)\\) et \\((0 ; 1)\\). Rotation de 90° autour de O \\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\), symétrie d'axe Ox \\(\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}\\), homothétie de centre O et de rapport k \\(\\begin{pmatrix} k & 0 \\\\ 0 & k \\end{pmatrix}\\). Les aires sont multipliées par \\(|\\det A|\\). Appliquer \\(f\\) (matrice A) puis \\(g\\) (matrice B) : matrice \\(BA\\)." },
+predict: { q: "La matrice (2 0 ; 0 2) agit sur tous les points du plan. Elle…", choices: ["agrandit tout du double depuis O", "fait tourner de 90°", "ne change rien"], good: 0,
+why: "(x ; y) ↦ (2x ; 2y) : c'est l'homothétie de centre O et de rapport 2. Les aires sont multipliées par det = 4." },
+defis: ["Rotation de 90° autour de O, de matrice \\(\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\). Abscisse de l'image de P(4 ; 2) ?", "Matrice \\(A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}\\). Aire de l'image du carré unité ?", "f = symétrie d'axe Ox, g = homothétie de centre O et de rapport 3. Ordonnée de l'image de P(1 ; 2) par g ∘ f (d'abord f) ?", "Matrice \\(\\begin{pmatrix} 1 & 3 \\\\ 2 & -1 \\end{pmatrix}\\). Un triangle d'aire 4 a pour image un triangle d'aire… ?"],
+play: hunt({ ask: true, label: "Ta réponse", blank: (s) => tlFig(s, null), show: (x, s) => tlFig(s, x),
+miss: (x, s) => ["Matrice × coordonnées : (0 · 4 − 1 · 2 ; 1 · 4 + 0 · 2).", "Les aires sont multipliées par |det A|.", "f(P) = (1 ; −2), puis g multiplie les coordonnées par 3.", "Facteur des aires : |det| = |1 · (−1) − 3 · 2|."][s],
+wins: [W(-2, "(x ; y) ↦ (−y ; x), donc (4 ; 2) ↦ (−2 ; 4). Les colonnes de la matrice sont les images de (1 ; 0) et (0 ; 1)."), W(5, "Le carré unité (aire 1) devient un parallélogramme d'aire |det A| = |2 · 3 − 1 · 1| = 5."), W(-6, "f : (1 ; 2) ↦ (1 ; −2), puis g : ↦ (3 ; −6). Matrice de g ∘ f : B · A = (3 0 ; 0 −3), dans cet ordre."), W(28, "det = 1 · (−1) − 3 · 2 = −7 : les aires sont multipliées par |−7| = 7, donc 4 · 7 = 28.")] }),
+},
 
-const up = i < n / 2, j = up ? n / 2 - 1 - i : i - n / 2;
-const ax1 = -Lg / 2 - c / 4 + j * c + (up ? c / 2 : c), ay1 = up ? -r / 2 : r / 2;
-const b0 = (i + 0.5) * th; let b1 = up ? Math.PI / 2 : -Math.PI / 2;
-while (b1 - b0 > Math.PI) b1 -= 2 * Math.PI; while (b0 - b1 > Math.PI) b1 += 2 * Math.PI;
-return { up, th, ax: ax1 * e, ay: ay1 * e, b: b0 + (b1 - b0) * e, ax1, ay1, b1 };
+appllin: {
+retiens: { regle: "Le noyau de \\(f\\) est formé des vecteurs \\(\\vec v\\) tels que \\(A\\vec v = \\vec 0\\) ; il n'est pas réduit à \\(\\vec 0\\) exactement quand \\(\\det A = 0\\). Si \\(\\det A = 0\\), l'image est la droite engendrée par une colonne non nulle de \\(A\\). Dans une base \\((\\vec u ; \\vec v)\\), les composantes \\((\\alpha ; \\beta)\\) de \\(\\vec w\\) vérifient \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\).",
+exemple: ["\\(A = \\begin{pmatrix} 2 & -4 \\\\ 3 & -6 \\end{pmatrix}\\) : \\(2 - 4m = 0\\), noyau engendré par \\((1 ; 0{,}5)\\) ; image : la droite \\(y = 1{,}5x\\)."] },
+predict: { q: "La matrice \\(\\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}\\) envoie tous les points du plan…", choices: ["sur une même droite", "sur tout le plan", "sur l'origine seulement"], good: 0,
+why: "Les deux colonnes (1 ; 2) et (2 ; 4) sont colinéaires (det = 0) : toutes les images sont sur la droite y = 2x. Le plan est « écrasé », et toute une droite de vecteurs est envoyée sur 0 : c'est le noyau." },
+defis: ["\\(A = \\begin{pmatrix} 6 & -2 \\\\ 9 & -3 \\end{pmatrix}\\). Le noyau est engendré par \\((1 \\,;\\, m)\\). Que vaut \\(m\\) ?", "Pour cette même matrice, l'image est la droite \\(y = px\\). Que vaut \\(p\\) ?", "Base \\(\\vec u = (1 \\,;\\, 2)\\), \\(\\vec v = (1 \\,;\\, -1)\\). \\(\\vec w = (5 \\,;\\, 4) = \\alpha\\vec u + \\beta\\vec v\\). Que vaut \\(\\alpha\\) ?"],
+garde: [0, 2],
+play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["Première ligne : 6 · 1 + (−2) · m = 0. ", "L'image est engendrée par la première colonne (6 ; 9) : pente 9 ÷ 6. ", "Système α + β = 5 et 2α − β = 4 : additionne les deux équations. "][s] + tu(x)),
+wins: [W(3, "6 − 2m = 0, donc m = 3 : le vecteur (1 ; 3) est envoyé sur (0 ; 0)."), W(1.5, "Les colonnes (6 ; 9) et (−2 ; −3) sont colinéaires : l'image est la droite y = 1,5x."), W(3, "3α = 9, donc α = 3, puis β = 2 : (5 ; 4) = 3 · (1 ; 2) + 2 · (1 ; −1).")] }),
+},
 });
-};
-const ctl = { st, kind: "disque", r, parts };
-const draw = () => {
-const n = st.n, ps = parts(n, st.p), th = (2 * Math.PI) / n, R = r * u;
-const loc = `M0,0 L${(R * Math.cos(th / 2)).toFixed(2)},${(-R * Math.sin(th / 2)).toFixed(2)} A${R},${R} 0 0 1 ${(R * Math.cos(th / 2)).toFixed(2)},${(R * Math.sin(th / 2)).toFixed(2)} Z`;
-let g = "";
-for (const q of ps) g += `<path d="${loc}" class="${q.up ? "vz-a" : "vz-ab"}" stroke-width="${n > 16 ? 0.8 : 1.2}" transform="translate(${(cx + q.ax * u).toFixed(2)} ${(cy - q.ay * u).toFixed(2)}) rotate(${((-q.b * 180) / Math.PI).toFixed(3)})"/>`;
-const c = 2 * r * Math.sin(th / 2), Lg = (n / 2) * c, hh = r * Math.cos(th / 2), dx = (-c / 4) * u;
-if (st.p >= 100) {
-const yb = cy + (r / 2) * u, yt = cy - (r / 2) * u;
-const xa = cx + dx - (Lg / 2) * u, xb = cx + dx + (Lg / 2) * u;
-g += L(xa, yb + 12, xb, yb + 12, "f-blue", 1.4) + L(xa, yb + 8, xa, yb + 16, "f-blue", 1.4) + L(xb, yb + 8, xb, yb + 16, "f-blue", 1.4)
-+ T(cx, yb + 28, "≈ πr (un demi-périmètre)" , "middle", 11, "f-txt f-blue")
-+ L(xa - 8, yt, xa - 8, yb, "f-blue", 1.4) + T(xa - 11, cy + 4, "r", "end", 12, "f-txt f-blue");
-} else if (st.p <= 0) g += L(cx, cy, cx + R, cy, "f-blue", 1.6) + T(cx + R / 2, cy - 5, "r = 4", "middle", 11, "f-txt f-blue");
-svg.innerHTML = g;
-ctl.Lg = Lg; ctl.aire = n * (th / 2) * r * r;
-out.innerHTML = `<div>${n} parts : la somme de leurs aires reste celle du disque</div>`
-+ (st.p >= 100 ? `<div>longueur de la bande : ${n / 2} cordes = <b class="vz-lg">${nb(Lg, 3)}</b> (πr ≈ ${nb(4 * Math.PI, 3)}) ; hauteur ≈ ${nb(hh, 3)} (r = 4)</div>`
-+ `<div class="small muted">plus il y a de parts, plus c'est un vrai rectangle${n < 32 ? " : essaie " + (n * 2) + " parts" : ""}</div>`
-+ `<div><b class="vz-v">Aire = πr × r = πr²</b> = 16π ≈ ${nb(16 * Math.PI)}</div>` : `<div class="small muted">${st.p > 0 ? "les parts se rangent tête-bêche…" : "le disque de rayon 4 est découpé"}</div>`);
-if (+rg.value !== st.p) rg.value = st.p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); st.n = +bt.dataset.m; set(calme() ? 100 : 0); }));
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 100, dur: 6, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
+
+
+
+
+
+const tree = (p) => {
+const t = (x, y, s, a = "start") => T(x, y, s, a, 11);
+let g = L(14, 80, 112, 36) + L(14, 80, 112, 124) + L(140, 36, 232, 16) + L(140, 36, 232, 56) + L(140, 124, 232, 104) + L(140, 124, 232, 144);
+g += t(118, 40, "M") + t(118, 128, "non M") + t(238, 20, "+") + t(238, 60, "−") + t(238, 108, "+") + t(238, 148, "−");
+g += t(40, 50, nb(p)) + t(40, 118, nb(+(1 - p).toFixed(4))) + t(170, 20, "0,99") + t(170, 58, "0,01") + t(170, 108, "0,05") + t(170, 146, "0,95");
+g += t(256, 20, "→ " + nb(+(0.99 * p).toFixed(5)), "start") + t(256, 108, "→ " + nb(+(0.05 * (1 - p)).toFixed(5)), "start");
+return svg(320, 156, g, "arbre : malade ou non, puis test positif ou négatif");
 };
 
-
-
-const balance = (box) => {
-const XV = 4, ETAPES = [
-{ g: [3, 2], d: [1, 10], eq: "3x + 2 = x + 10", op: "" },
-{ g: [2, 2], d: [0, 10], eq: "2x + 2 = 10", op: "− x des deux côtés" },
-{ g: [2, 0], d: [0, 8], eq: "2x = 8", op: "− 2 des deux côtés" },
-{ g: [1, 0], d: [0, 4], eq: "x = 4", op: "÷ 2 des deux côtés : on garde la moitié de chaque plateau" }];
-const st = { p: calme() ? 300 : 0, seul: false };
-box.innerHTML = `<p class="vz-sens">Une équation est une balance en équilibre : ce qu'on fait d'un côté, on le fait de l'autre.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="balance à deux plateaux : boîtes x et poids de 1"></svg>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.p })}
-      <label class="vz-chk small"><input type="checkbox" class="vz-seul"> Et si on ne le fait qu'à gauche ?</label><div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-
-const plateau = (cote, p) => {
-const k = Math.min(3, Math.floor(p / 100)), t = p >= 300 ? 0 : (p % 100) / 100, A = ETAPES[k], B = ETAPES[Math.min(3, k + 1)];
-const garde = st.seul && cote === "d";
-const [b0, u0] = garde ? ETAPES[0].d : A[cote], [b1, u1] = garde ? ETAPES[0].d : B[cote];
-const it = []; for (let i = 0; i < b0; i++) it.push({ x: 1, o: i < b1 ? 1 : 1 - t }); for (let i = 0; i < u0; i++) it.push({ x: 0, o: i < u1 ? 1 : 1 - t });
-return it.filter((q) => q.o > 0.001);
-};
-const poids = (it) => it.reduce((s, q) => s + (q.o >= 1 ? (q.x ? XV : 1) : 0), 0);
-const ctl = { st, kind: "balance", ETAPES, XV, plateau, poids };
-const draw = () => {
-const p = st.p, G = plateau("g", p), D = plateau("d", p), wg = poids(G), wd = poids(D);
-const ang = Math.max(-14, Math.min(14, (wd - wg) * 2.5)); ctl.ang = ang;
-const cx = 160, cy = 58, Lb = 98, ra = (ang * Math.PI) / 180, ex = Lb * Math.cos(ra), ey = Lb * Math.sin(ra);
-let g = `<polygon points="${P([[cx, cy], [cx - 22, 206], [cx + 22, 206]])}" class="f-soft"/>` + L(cx - ex, cy - ey, cx + ex, cy + ey, "f-line", 4) + `<circle cx="${cx}" cy="${cy}" r="5" class="f-dot"/>`;
-
-
-const div = !st.seul && p > 200 && p < 300;
-const pan = (px, py, it) => {
-const yb = py + 70; let s = L(px, py, px - 52, yb, "f-grid", 1.2) + L(px, py, px + 52, yb, "f-grid", 1.2) + L(px - 56, yb, px + 56, yb, "f-line", 3);
-if (div) s += T(px, py + 12, "÷ 2", "middle", 13, "f-accent f-txt");
-const half = Math.ceil(it.length / 2); let cut = null;
-
-let x = px - 52, y = yb - 2, hRow = 0;
-for (const q of it) {
-const w = q.x ? 23 : 14; if (x + w > px + 53) { x = px - 52; y -= hRow + 2; hRow = 0; }
-const dy = q.o < 1 ? -(1 - q.o) * 18 : 0, op = q.o < 1 ? ` opacity="${q.o.toFixed(2)}"` : "";
-s += q.x ? `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="3" class="vz-ab vz-bx"/>` + T(x + w / 2 - 0.5, y - w / 2 + 4 + dy, "x", "middle", 12, "f-txt vz-lab") + "</g>"
-: `<g${op}><rect x="${x.toFixed(1)}" y="${(y - w + dy).toFixed(1)}" width="${w - 1}" height="${w - 1}" rx="2" class="vz-a vz-un"/>` + T(x + w / 2 - 0.5, y - w / 2 + 3 + dy, "1", "middle", 8, "f-txt") + "</g>";
-x += w; hRow = Math.max(hRow, w);
-if (div && it.indexOf(q) === half - 1) cut = [x, y];
-}
-if (div && cut && it.length > 1) s += `<line x1="${cut[0].toFixed(1)}" y1="${(cut[1] - 28).toFixed(1)}" x2="${cut[0].toFixed(1)}" y2="${(yb + 2).toFixed(1)}" class="f-accent" stroke-width="1.6" stroke-dasharray="3 3"/>`;
-return s;
-};
-g += pan(cx - ex, cy - ey, G) + pan(cx + ex, cy + ey, D);
-svg.innerHTML = g;
-const k = Math.min(3, Math.floor(p / 100)), fin = p >= 300, E = ETAPES[k], N = ETAPES[Math.min(3, k + 1)];
-out.innerHTML = st.seul
-? `<div>on retire seulement à gauche : ${Math.abs(ang) < 1e-9 ? "équilibre" : `<b>la balance penche</b> (gauche ${wg}, droite ${wd} si x = ${XV})`}</div><div class="small vz-fin">Ce n'est plus la même équation : il faut faire la même chose des deux côtés.</div>`
-: `<div class="vz-eq"><b>${E.eq}</b></div>`
-+ (fin ? `<div>vérification : 3 · 4 + 2 = 14 et 4 + 10 = 14 ✓ <b class="vz-v">la balance est restée en équilibre</b></div>`
-: div ? `<div class="small"><b>÷ 2</b> : on partage chaque plateau en 2 parts égales et on en garde une : <b>2x → x</b> et <b>8 → 4</b>. Toujours en équilibre.</div>`
-: `<div class="small muted">${p % 100 ? "on fait : " + N.op + "…" : k ? "étape " + k + " (" + E.op + ") : toujours en équilibre" : "équilibre : les deux plateaux pèsent autant"}</div>`);
-if (+rg.value !== p) rg.value = p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(300, Math.round(+v))); draw(); };
-box.querySelector(".vz-seul").onchange = (e) => { st.seul = e.target.checked; draw(); };
-ctl.set = set; ctl.seul = (b) => { const c = box.querySelector(".vz-seul"); c.checked = b; c.dispatchEvent(new Event("change")); };
-draw(); anime(box, { min: 0, max: 300, dur: 9, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
-};
-Object.assign(VISU, { agrand, pyrcube, pente, disque, balance });
-})();
-
-
-
-
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-const cl = (v) => Math.max(0, Math.min(1, v));
-const segBind = (box, cb) => box.querySelectorAll(".vz-mode button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
-
-
-
-
-
-const factor = (box) => {
-const XL = 3.4, u = 20, O = [42, 24];
-const MODES = { ok: { t: "x² + 5x + 6", n: 6 }, non: { t: "x² + 5x + 5", n: 5 } };
-const st = { p: calme() ? 400 : 0, m: "ok" };
-box.innerHTML = `<p class="vz-sens">Factoriser, c'est ranger toutes les tuiles en un seul rectangle : ses côtés sont les facteurs.</p>
-      <div class="seg vz-mode" role="group" aria-label="expression">${Object.entries(MODES).map(([k, v], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${v.t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="tuiles x carré, x et 1 rangées en rectangle"></svg>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-
-const H = (cx, cy) => ({ cx, cy, w: XL, h: 1, rot: 0 }), V = (cx, cy) => ({ cx, cy, w: XL, h: 1, rot: 90 }), U = (cx, cy) => ({ cx, cy, w: 1, h: 1, rot: 0 });
-const reserve = (n) => ({ sq: { cx: 6.2 + XL / 2, cy: XL / 2, w: XL, h: XL, rot: 0 }, bars: [0, 1, 2, 3, 4].map((j) => H(6.2 + XL / 2, 4.3 + j * 1.15 + 0.5)), units: Array.from({ length: n }, (_, i) => U(10.3 + (i % 3) * 1.15 + 0.5, (i / 3 | 0) * 1.15 + 0.5)) });
-
-const range = (n, a, b) => { const bars = []; for (let i = 0; i < a; i++) bars.push(V(XL + i + 0.5, XL / 2)); for (let j = 0; j < b; j++) bars.push(H(XL / 2, XL + j + 0.5));
-const units = []; for (let k = 0; k < n; k++) units.push(k < a * b ? U(XL + (k % a) + 0.5, XL + (k / a | 0) + 0.5) : U(XL + a + 1.3 + (k - a * b) * 1.15, XL + 0.5));
-return { sq: { cx: XL / 2, cy: XL / 2, w: XL, h: XL, rot: 0 }, bars, units }; };
-const etats = (m) => { const n = MODES[m].n, R0 = reserve(n);
-if (m === "ok") { const R = range(n, 2, 3); return [R0, { ...R0, sq: R.sq }, { ...R, units: R0.units }, R, R]; }
-const R2 = range(n, 2, 3), R3 = range(n, 1, 4); return [R0, { ...R0, sq: R2.sq }, R2, R3, R3]; };
-const mix = (A, B, e) => ({ cx: A.cx + (B.cx - A.cx) * e, cy: A.cy + (B.cy - A.cy) * e, w: A.w, h: A.h, rot: A.rot + (B.rot - A.rot) * e });
-
-const tiles = (p, m = st.m) => { const E = etats(m), s = Math.min(4, Math.max(1, Math.ceil(p / 100) || 1)), e = cl((p - 100 * (s - 1)) / 60), A = E[s - 1], B = E[s];
-const ease = e * e * (3 - 2 * e), out = [{ k: "sq", ...mix(A.sq, B.sq, ease) }];
-A.bars.forEach((q, i) => out.push({ k: "x", ...mix(q, B.bars[i], ease) })); A.units.forEach((q, i) => out.push({ k: "1", ...mix(q, B.units[i], ease) }));
-return out.map((q) => { const r = Math.abs(Math.sin((q.rot * Math.PI) / 180)) > 0.5, w = r ? q.h : q.w, h = r ? q.w : q.h; return { ...q, x0: q.cx - w / 2, y0: q.cy - h / 2, x1: q.cx + w / 2, y1: q.cy + h / 2 }; }); };
-const ctl = { st, kind: "factor", XL, tiles, MODES };
-const draw = () => {
-const p = st.p, m = st.m, n = MODES[m].n, TT = tiles(p), X = (x) => O[0] + x * u, Y = (y) => O[1] + y * u;
-const fait = (s) => p >= 100 * (s - 1) + 60;
-let g = "";
-for (const q of TT) {
-const cls = q.k === "sq" ? "vz-a" : q.k === "x" ? "vz-ab" : "vz-b", w = q.w * u, h = q.h * u;
-const trop = q.k === "1" && m === "non" && fait(3) && q.x0 > 1 + XL + 0.2;
-g += `<g transform="translate(${X(q.cx).toFixed(1)} ${Y(q.cy).toFixed(1)}) rotate(${q.rot.toFixed(1)})"><rect x="${(-w / 2).toFixed(1)}" y="${(-h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" class="${cls}${trop ? " vz-trop" : ""} vz-tuile" data-k="${q.k}" data-r="${[q.x0, q.y0, q.x1, q.y1].map((v) => +v.toFixed(6)).join(",")}"/>`
-+ (q.k === "sq" ? T(0, 5, "x²", "middle", 14, "f-txt vz-lab") : q.k === "x" ? `<g transform="rotate(${(-q.rot).toFixed(1)})">` + T(0, 4, "x", "middle", 11, "f-txt") + "</g>" : "")  + "</g>";
-}
-
-if (m === "non" && fait(3) === false && p >= 160) g += `<rect x="${X(XL + 1).toFixed(1)}" y="${Y(XL + 2).toFixed(1)}" width="${u}" height="${u}" class="vz-moins vz-trou"/>` + T(X(XL + 2) + 4, Y(XL + 2.5) + 4, "trou", "start", 11, "f-txt vz-lab");
-if (m === "non" && fait(3)) g += T(X(XL + 2.3), Y(XL + 1.5) + 8, "en trop", "middle", 11, "f-txt vz-lab");
-
-if (m === "ok" && fait(4)) {
-g += `<rect x="${X(0)}" y="${Y(0)}" width="${((XL + 2) * u).toFixed(1)}" height="${((XL + 3) * u).toFixed(1)}" class="vz-reste"/>`;
-g += T(X(XL / 2), Y(0) - 6, "x", "middle", 12, "f-txt vz-lab") + T(X(XL + 1), Y(0) - 6, "2", "middle", 12, "f-txt vz-lab")
-+ T(X(0) - 6, Y(XL / 2) + 4, "x", "end", 12, "f-txt vz-lab") + T(X(0) - 6, Y(XL + 1.5) + 4, "3", "end", 12, "f-txt vz-lab")
-+ T(X((XL + 2) / 2), Y(XL + 3) + 16, "x + 2", "middle", 12, "f-txt f-blue") + `<text x="${X(0) - 22}" y="${Y((XL + 3) / 2)}" class="f-txt f-blue" text-anchor="middle" font-size="12" transform="rotate(-90 ${X(0) - 22} ${Y((XL + 3) / 2)})">x + 3</text>`;
-}
-if (p <= 0) g += T(X(1.6), Y(2.2), "?", "middle", 28, "f-txt vz-lab");
-svg.innerHTML = g;
-const E = m === "ok"
-? [`${MODES.ok.t} : 1 carré x², <b>5</b> barres x et <b>6</b> unités`, "① le carré x² dans le coin", "② les 5 barres partagées : <b>2</b> à droite, <b>3</b> en bas (2 + 3 = 5)", "③ les 6 unités remplissent le coin : <b>2 × 3 = 6</b> ✓", "④ un rectangle de côtés <b>x + 2</b> et <b>x + 3</b>"]
-: [`${MODES.non.t} : 1 carré x², <b>5</b> barres x et <b>5</b> unités`, "① le carré x² dans le coin", "② 2 + 3 barres : le coin demande 2 × 3 = 6 unités, il n'y en a que 5 : <b>un trou</b>", "③ 1 + 4 barres : le coin demande 1 × 4 = 4 unités : <b>une en trop</b>", "④ 0 + 5 : coin vide, 5 en trop. Aucun partage de 5 n'a 5 pour produit"];
-const k = [1, 2, 3, 4].filter(fait).length;
-out.innerHTML = `<div>${E[0]}</div>` + E.slice(1, k + 1).map((t) => `<div class="small">${t}</div>`).join("")
-+ (k >= 4 ? (m === "ok" ? `<div><b class="vz-v">x² + 5x + 6 = (x + 2)(x + 3)</b></div><div class="small vz-fin">On cherche deux nombres de somme 5 (les barres) et de produit 6 (les unités) : 2 et 3.</div>`
-: `<div><b class="vz-v">Pas de rectangle</b> : x² + 5x + 5 ne se factorise pas en (x + a)(x + b) avec des entiers.</div>`) : k ? "" : `<div class="small muted">Peut-on les ranger en un seul rectangle ?</div>`);
-if (+rg.value !== p) rg.value = p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
-segBind(box, (m) => { st.m = m; set(calme() ? 400 : 0); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 400, dur: 10, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const systeme = (box) => {
-const PRE = { une: [2, -1], par: [-0.5, 1], conf: [-0.5, 4] };
-const st = { m: 2, p: -1 };
-box.innerHTML = `<p class="vz-sens">Chaque équation est une droite. La solution du système, c'est le point commun aux deux droites.</p>
-      <div class="seg vz-mode" role="group" aria-label="cas">${[["une", "Une solution"], ["par", "Parallèles"], ["conf", "Confondues"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <div class="vz-sys"></div>
-      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="deux droites dans un repère et leur point d'intersection"></svg>
-      ${ctlHtml({ lab: "Pente m de la droite y = mx + p", min: -2, max: 3, step: 0.5, val: st.m })}
-      <label class="vz-range vz-p"><span class="small muted">Ordonnée à l'origine p</span><input type="range" min="-3" max="6" step="1" value="${st.p}" aria-label="ordonnée à l'origine p"></label>
-      <div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), rp = box.querySelector(".vz-p input"), sys = box.querySelector(".vz-sys");
-const XA = -3, XB = 9, YA = -3, YB = 7, u = 24, X = (x) => 16 + (x - XA) * u, Y = (y) => 250 - (y - YA) * u;
-
-const clip = (a, b, c) => { const pts = [];
-if (b) for (const x of [XA, XB]) { const y = (c - a * x) / b; if (y >= YA - 1e-9 && y <= YB + 1e-9) pts.push([x, y]); }
-if (a) for (const y of [YA, YB]) { const x = (c - b * y) / a; if (x >= XA - 1e-9 && x <= XB + 1e-9) pts.push([x, y]); }
-pts.sort((s, t) => s[0] - t[0] || s[1] - t[1]); return pts.length >= 2 ? [pts[0], pts[pts.length - 1]] : null; };
-const terme = (m, p) => { const mx = m === 0 ? "" : (m === 1 ? "x" : m === -1 ? "−x" : nb(m) + "x"); const pp = p === 0 ? "" : (mx ? (p > 0 ? " + " : " − ") + nb(Math.abs(p)) : nb(p)); return "y = " + (mx + pp || "0"); };
-const frac = (N, D) => { if (D < 0) { N = -N; D = -D; } const g = (a, b) => (b ? g(b, a % b) : Math.abs(a)), k = g(N, D) || 1; N /= k; D /= k; return D === 1 ? nb(N) : (N < 0 ? "−" : "") + Math.abs(N) + "/" + D; };
-const ctl = { st, kind: "systeme", PRE };
-const draw = () => {
-const { m, p } = st; let g = "";
-for (let i = XA; i <= XB; i++) g += L(X(i), Y(YA), X(i), Y(YB), "f-grid", 0.6);
-for (let j = YA; j <= YB; j++) g += L(X(XA), Y(j), X(XB), Y(j), "f-grid", 0.6);
-g += L(X(XA), Y(0), X(XB), Y(0), "f-line", 1.2) + L(X(0), Y(YA), X(0), Y(YB), "f-line", 1.2) + T(X(1), Y(0) + 13, "1", "middle", 10) + T(X(0) - 4, Y(1) + 4, "1", "end", 10);
-const d1 = clip(1, 2, 8), d2 = clip(-m, 1, p), seg = (d, cls, w, nom, dash) => `<line x1="${X(d[0][0]).toFixed(1)}" y1="${Y(d[0][1]).toFixed(1)}" x2="${X(d[1][0]).toFixed(1)}" y2="${Y(d[1][1]).toFixed(1)}" class="${cls} vz-dr" data-d="${nom}" data-pts="${d.map((q) => q.map((v) => +v.toFixed(9)).join(",")).join(" ")}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
-const D = 1 + 2 * m, conf = Math.abs(D) < 1e-9 && p === 4, par = Math.abs(D) < 1e-9 && !conf;
-if (d1) g += seg(d1, "f-blue", 2.6, "1");
-if (d2) g += seg(d2, "f-accent", conf ? 2.6 : 2.2, "2", conf ? "7 6" : "");
-g += T(X(XB) - 2, Y(YB) + 12, "(1) x + 2y = 8", "end", 11, "f-txt f-blue") + T(X(XB) - 2, Y(YB) + 26, "(2) " + terme(m, p), "end", 11, "f-accent f-txt");
-let txt = "";
-if (!par && !conf) {
-const N = 8 - 2 * p, x = N / D, y = m * x + p, dedans = x >= XA && x <= XB && y >= YA && y <= YB, ent = Number.isInteger(+x.toFixed(9)) && Number.isInteger(+y.toFixed(9));
-if (dedans) g += L(X(x), Y(y), X(x), Y(0), "f-grid", 1.2, "3 3") + L(X(x), Y(y), X(0), Y(y), "f-grid", 1.2, "3 3") + `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="5.5" class="f-dot vz-sol" data-x="${+x.toFixed(9)}" data-y="${+y.toFixed(9)}"/>` + T(X(x) + 8, Y(y) - 8, "S", "start", 13, "f-txt vz-lab");
-const xs = ent ? nb(x) : frac(N, D), ys = ent ? nb(y) : frac(m * 2 * N + 2 * p * D, 2 * D);
-txt = `<div>Les droites se coupent en un seul point : <b>S(<span class="vz-sx">${xs}</span> ; <span class="vz-sy">${ys}</span>)</b>${dedans ? "" : " (hors de la figure)"}</div>`
-+ (ent ? `<div class="small">S est sur les deux droites : (1) ${nb(x)} + 2 · ${nb(y).replace(/^−.*/, "($&)")} = 8 ✓ ; (2) ${nb(y)} = ${m === 1 ? "" : nb(m).replace(/^−.*/, "($&)") + " · "}${nb(x).replace(/^−.*/, "($&)")}${p ? (p > 0 ? " + " : " − ") + nb(Math.abs(p)) : ""} ✓</div>`
-: `<div class="small muted">coordonnées pas entières : difficiles à lire sur le dessin, le calcul les donne exactement</div>`)
-+ `<div><b class="vz-v">Une seule solution : x = ${xs}, y = ${ys}</b></div>`;
-} else if (par) txt = `<div>Même pente −0,5, mais pas la même ordonnée à l'origine (4 et ${nb(p)}) : <b>les droites sont parallèles</b>, elles ne se coupent jamais.</div><div><b class="vz-v">Aucune solution</b></div>`;
-else txt = `<div>x + 2y = 8 s'écrit aussi y = −0,5x + 4 : <b>c'est la même droite</b>. Chacun de ses points est sur les deux droites.</div><div><b class="vz-v">Une infinité de solutions</b></div>`;
-svg.innerHTML = g; out.innerHTML = txt;
-
-const cas = par ? "par" : conf ? "conf" : "une";
-box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === cas)));
-sys.innerHTML = `<div class="vz-eq"><b>(1) x + 2y = 8</b> et <b>(2) ${terme(m, p)}</b></div>`;
-if (+rg.value !== m) rg.value = m; if (+rp.value !== p) rp.value = p;
-};
-const set = (v, q) => { st.m = Math.max(-2, Math.min(3, Math.round(+v * 2) / 2)); if (q !== undefined) st.p = Math.max(-3, Math.min(6, Math.round(+q))); draw(); };
-rp.addEventListener("input", () => set(st.m, +rp.value));
-segBind(box, (k) => set(...PRE[k]));
-ctl.set = set; ctl.mode = (k) => box.querySelector('.vz-mode button[data-m="' + k + '"]').click();
-draw(); anime(box, { min: -2, max: 3, dur: 8, pas: 0.5 }, () => st.m, (v) => set(v));
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const archimede = (box) => {
-const R = 44, ry = 0.3, yt = 74, C = { cone: 58, cyl: 160, bol: 262 };
-const vC = (d) => d ** 3 / 3, vB = (d) => (d * d * (3 - d)) / 3;
-const inv = (f, v, max) => { let a = 0, b = max; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(c) < v) a = c; else b = c; } return (a + b) / 2; };
-const st = { p: calme() ? 400 : 0 };
-box.innerHTML = `<p class="vz-sens">Même rayon r, même hauteur r : on compare les volumes en versant de l'eau.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 170" role="img" aria-label="cône, cylindre et demi-boule de même rayon et même hauteur ; on verse de l'eau"></svg>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-
-const vols = (p) => { const e = (s) => cl((p - 100 * (s - 1)) / 80);
-const cone = (e(1) - e(2)) / 3, bol = (2 * (e(3) - e(4))) / 3, cyl = e(2) / 3 + (2 * e(4)) / 3; return { cone, bol, cyl, verse: e(2) > 0 && e(2) < 1 ? "cone" : e(4) > 0 && e(4) < 1 ? "bol" : "" }; };
-const ctl = { st, kind: "archimede", vols, vC, vB };
-const ell = (cx, cy, rx, cls, extra = "") => `<ellipse cx="${cx}" cy="${cy.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx * ry).toFixed(1)}" class="${cls}"${extra}/>`;
-const draw = () => {
-const p = st.p, V = vols(p); let g = "";
-const dC = inv(vC, V.cone, 1), dB = inv(vB, V.bol, 1), dY = V.cyl, yb = yt + R;
-
-let x = C.cone;
-if (dC > 1e-4) { const s = dC * R, ys = yb - s; g += `<path d="M${x - s} ${ys.toFixed(1)} L${x} ${yb} L${x + s} ${ys.toFixed(1)} A${s.toFixed(1)} ${(s * ry).toFixed(1)} 0 0 1 ${x - s} ${ys.toFixed(1)} Z" class="vz-eau vz-niv" data-c="cone" data-d="${dC.toFixed(6)}"/>` + ell(x, ys, s, "vz-eau"); }
-g += `<path d="M${x - R} ${yt} L${x} ${yb} L${x + R} ${yt}" class="f-line" stroke-width="2" fill="none"/>` + ell(x, yt, R, "f-line", ' fill="none" stroke-width="2"');
-
-x = C.cyl;
-if (dY > 1e-4) { const ys = yb - dY * R; g += `<path d="M${x - R} ${ys.toFixed(1)} V${yb} A${R} ${R * ry} 0 0 0 ${x + R} ${yb} V${ys.toFixed(1)} Z" class="vz-eau vz-niv" data-c="cyl" data-d="${dY.toFixed(6)}"/>` + ell(x, ys, R, "vz-eau"); }
-g += `<path d="M${x - R} ${yt} V${yb} A${R} ${R * ry} 0 0 0 ${x + R} ${yb} V${yt}" class="f-line" stroke-width="2" fill="none"/>` + ell(x, yt, R, "f-line", ' fill="none" stroke-width="2"');
-for (const [f, t] of [[1 / 3, "⅓"], [2 / 3, "⅔"]]) { const y = yb - f * R; g += L(x + R - 9, y, x + R + 3, y, "f-line", 1.2) + T(x + R + 5, y + 4, t, "start", 11); }
-
-x = C.bol;
-if (dB > 1e-4) { const s = Math.sqrt(Math.max(0, 1 - (1 - dB) ** 2)) * R, ys = yb - dB * R; g += `<path d="M${(x - s).toFixed(1)} ${ys.toFixed(1)} A${R} ${R} 0 0 0 ${(x + s).toFixed(1)} ${ys.toFixed(1)} A${s.toFixed(1)} ${(s * ry).toFixed(1)} 0 0 1 ${(x - s).toFixed(1)} ${ys.toFixed(1)} Z" class="vz-eau vz-niv" data-c="bol" data-d="${dB.toFixed(6)}"/>` + ell(x, ys, s, "vz-eau"); }
-g += `<path d="M${x - R} ${yt} A${R} ${R} 0 0 0 ${x + R} ${yt}" class="f-line" stroke-width="2" fill="none"/>` + ell(x, yt, R, "f-line", ' fill="none" stroke-width="2"');
-
-g += L(C.cyl, yt, C.cyl + R, yt, "f-blue", 1.4) + T(C.cyl + R / 2, yt - 4, "r", "middle", 12, "f-txt f-blue") + L(C.cyl - R - 6, yt, C.cyl - R - 6, yb, "f-blue", 1.4) + T(C.cyl - R - 9, (yt + yb) / 2 + 4, "r", "end", 12, "f-txt f-blue");
-g += L(C.cone, yt, C.cone + R, yt, "f-blue", 1.2) + L(C.bol, yt, C.bol + R, yt, "f-blue", 1.2) + T(C.bol, yt + R / 2 + 2, "r", "middle", 11, "f-txt f-blue") + L(C.bol, yt, C.bol, yb, "f-blue", 1.2, "3 3");
-
-if (V.verse) { const sx = V.verse === "cone" ? C.cone + R * 0.6 : C.bol - R * 0.6, ex = C.cyl + (V.verse === "cone" ? -12 : 12); g += `<path d="M${sx} ${yt - 4} Q${(sx + ex) / 2} 14 ${ex} ${yt - 8} V${(yb - V.cyl * R).toFixed(1)}" class="vz-verse" fill="none"/>`; }
-g += T(C.cone, 160, "cône", "middle", 12, "f-txt vz-lab") + T(C.cyl, 160, "cylindre", "middle", 12, "f-txt vz-lab") + T(C.bol, 160, "demi-boule", "middle", 12, "f-txt vz-lab");
-svg.innerHTML = g;
-const f = (s) => p >= 100 * (s - 1) + 80;
-const E = ["① on remplit le cône", "② on le verse dans le cylindre : il le remplit <b>au tiers</b>", "③ on remplit la demi-boule", "④ on la verse dans le cylindre : elle remplit <b>les deux tiers</b> qui restaient"];
-const k = [1, 2, 3, 4].filter(f).length;
-out.innerHTML = (k ? E.slice(0, k).map((t) => `<div class="small">${t}</div>`).join("") : `<div class="small muted">trois récipients vides, de même rayon r et de même hauteur r</div>`)
-+ (k >= 4 ? `<div>cylindre : πr² × r = <b>πr³</b> ; cône : <b>⅓ πr³</b> ; demi-boule : <b>⅔ πr³</b> (rapports 1 : 2 : 3)</div><div><b class="vz-v">Boule = 2 × ⅔ πr³ = ⁴⁄₃ πr³</b></div>` : "");
-if (+rg.value !== p) rg.value = p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
-ctl.set = set; draw(); anime(box, { min: 0, max: 400, dur: 10, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const frequence = (box) => {
-const NMAX = 1000, st = { s: calme() ? 300 : 100, graine: 7 };
-const serie = (g) => { let a = g >>> 0; const r = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-return Array.from({ length: NMAX }, () => 1 + Math.floor(r() * 6)); };
-let LS = serie(st.graine);
-const nOf = (s) => Math.round(10 ** (s / 100));
-box.innerHTML = `<p class="vz-sens">Plus on lance le dé, plus la fréquence de chaque face se rapproche de 1/6 : c'est la probabilité.</p>
-      <div class="seg vz-mode" role="group" aria-label="nombre de lancers">${[10, 100, 1000].map((n, i) => `<button type="button" data-m="${n}" aria-pressed="${!i}">${n} lancers</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="fréquences des faces d'un dé et fréquence du 6 selon le nombre de lancers"></svg>
-      ${ctlHtml({ lab: "Nombre de lancers", min: 100, max: 300, step: 1, val: st.s })}
-      <button type="button" class="btn-ghost small vz-autre">🎲 Une autre série</button><div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const ctl = { st, kind: "frequence", nOf, lancers: () => LS };
-const YF = (f) => 128 - f * 200;
-const XL = (n) => 40 + (Math.log10(n) - 1) * 130, YL = (f) => 284 - f * 300;
-const draw = () => {
-const n = nOf(st.s), cnt = [0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < n; i++) cnt[LS[i]]++;
-let g = "";
-for (const f of [0.1, 0.2, 0.3, 0.4, 0.5]) g += L(34, YF(f), 312, YF(f), "f-grid", 0.6) + T(30, YF(f) + 4, nb(f, 1), "end", 9);
-g += L(34, YF(0), 312, YF(0), "f-line", 1.2) + L(34, YF(1 / 6), 312, YF(1 / 6), "f-accent", 1.6, "6 4") + T(312, YF(1 / 6) - 4, "1/6", "end", 11, "f-accent f-txt");
-for (let k = 1; k <= 6; k++) { const x = 40 + (k - 1) * 46, f = cnt[k] / n, h = Math.min(f, 0.55) * 200;
-g += `<rect x="${x}" y="${(YF(0) - h).toFixed(1)}" width="34" height="${h.toFixed(1)}" class="${k === 6 ? "vz-ab" : "vz-a"} vz-barre" data-face="${k}" data-n="${cnt[k]}" data-f="${f}"/>` + T(x + 17, YF(0) + 15, k, "middle", 13, "f-txt" + (k === 6 ? " vz-lab" : "")); }
-g += T(34, 10, "fréquence de chaque face", "start", 11, "f-txt vz-lab");
-
-for (const f of [0.1, 0.2, 0.3]) g += L(40, YL(f), 300, YL(f), "f-grid", 0.6) + T(36, YL(f) + 4, nb(f, 1), "end", 9);
-for (const m of [10, 100, 1000]) g += L(XL(m), YL(0), XL(m), YL(0.36), "f-grid", 0.6) + T(XL(m), YL(0) + 13, m, "middle", 9);
-g += L(40, YL(0), 300, YL(0), "f-line", 1.2) + L(40, YL(1 / 6), 300, YL(1 / 6), "f-accent", 1.6, "6 4") + T(40, 166, "fréquence du 6 selon le nombre de lancers", "start", 11, "f-txt vz-lab");
-const pts = []; let c6 = 0; for (let i = 1; i <= n; i++) { if (LS[i - 1] === 6) c6++; if (i >= 10) pts.push([XL(i), YL(Math.min(c6 / i, 0.4))]); }
-if (pts.length > 1) g += `<polyline points="${P(pts.filter((q, i) => i % Math.max(1, Math.floor(pts.length / 300)) === 0 || i === pts.length - 1))}" class="vz-courbe" fill="none"/>`;
-g += `<circle cx="${XL(n).toFixed(1)}" cy="${YL(Math.min(cnt[6] / n, 0.4)).toFixed(1)}" r="4.5" class="f-dot"/>`;
-svg.innerHTML = g;
-out.innerHTML = `<div><b>${n}</b> lancers : le 6 est sorti <b>${cnt[6]}</b> fois → fréquence ${cnt[6]} ÷ ${n} ≈ <b class="vz-f6">${nb(cnt[6] / n, 3)}</b></div>`
-+ (n >= NMAX ? `<div><b class="vz-v">Sur un grand nombre de lancers, la fréquence se stabilise autour de la probabilité 1/6 ≈ 0,167.</b></div><div class="small vz-fin">Avec peu de lancers, elle peut en être loin : la probabilité ne prédit pas un lancer, elle décrit le long terme.</div>`
-: `<div class="small muted">${n <= 10 ? "avec 10 lancers, les fréquences sont très irrégulières" : "les barres se rapprochent de la ligne 1/6…"}</div>`);
-if (+rg.value !== st.s) rg.value = st.s;
-};
-const set = (v) => { st.s = Math.max(100, Math.min(300, Math.round(+v))); draw(); };
-segBind(box, (m) => set(Math.round(100 * Math.log10(+m))));
-box.querySelector(".vz-autre").onclick = () => { st.graine++; LS = serie(st.graine); draw(); };
-ctl.set = set; ctl.n = (m) => set(Math.round(100 * Math.log10(m))); ctl.autre = () => box.querySelector(".vz-autre").click();
-draw(); anime(box, { min: 100, max: 300, dur: 8, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { factor, systeme, archimede, frequence });
-})();
-
-
-
-
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-const cl = (v) => Math.max(0, Math.min(1, v));
-const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
-const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c]).join("");
-const fr = (q) => q[0] + "/" + q[1];
-
-
-
-
-const arbre = (box) => {
-const NR = 3, NV = 2, N = 5, st = { s: calme() ? 400 : 0, m: "avec", b: "RV" };
-const BR = ["RR", "RV", "VR", "VV"], NOM = { R: "rouge", V: "verte" };
-
-const p1 = (c) => [c === "R" ? NR : NV, N];
-const p2 = (a, c) => { if (st.m === "avec") return p1(c); const r = NR - (a === "R"), v = NV - (a === "V"); return [c === "R" ? r : v, N - 1]; };
-const prod = (b) => { const x = p1(b[0]), y = p2(b[0], b[1]); return [x[0] * y[0], x[1] * y[1]]; };
-box.innerHTML = `<p class="vz-sens">Sur une branche, on multiplie les probabilités. Toutes les branches ensemble font 1 : c'est certain.</p>
-      <div class="seg vz-mode" role="group" aria-label="tirage">${[["avec", "Avec remise"], ["sans", "Sans remise"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="arbre de probabilités de deux tirages dans une urne"></svg>
-      <div class="seg vz-br" role="group" aria-label="branche suivie">${BR.map((b) => `<button type="button" data-m="${b}" aria-pressed="${b === st.b}" aria-label="${NOM[b[0]]} puis ${NOM[b[1]]}">${b[0]} → ${b[1]}</button>`).join("")}</div>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const ctl = { st, kind: "arbre", BR, p1, p2, prod };
-const X0 = 22, X1 = 122, X2 = 218, Y0 = 150, Y1 = { R: 92, V: 208 }, Y2 = { RR: 64, RV: 120, VR: 180, VV: 236 };
-const boule = (x, y, c, r = 10) => `<circle cx="${x}" cy="${y}" r="${r}" class="${c === "R" ? "vz-rouge" : "vz-verte"}"/>` + T(x, y + 4, c, "middle", 11, "vz-on");
-const draw = () => {
-const k = Math.min(4, Math.floor((st.s + 30) / 100)), op = (j) => cl((st.s - 100 * j + 30) / 30);
-let g = "";
-
-g += `<rect x="8" y="6" width="112" height="34" rx="9" class="vz-cadre"/>`;
-for (let i = 0; i < N; i++) g += boule(24 + i * 20, 23, i < NR ? "R" : "V", 8);
-g += T(128, 20, "urne : " + NR + " rouges, " + NV + " vertes", "start", 11) + T(128, 34, "2 tirages, " + (st.m === "avec" ? "avec remise" : "sans remise"), "start", 11);
-g += `<circle cx="${X0}" cy="${Y0}" r="5" class="f-dot"/>`;
-const br = (x1, y1, x2, y2, q, id, on) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${on ? "f-accent" : "f-line"} vz-branche" stroke-width="${on ? 3.2 : 1.5}" data-id="${id}" data-p="${fr(q)}"/>`
-+ T((x1 + x2) / 2 - 4, (y1 + y2) / 2 + (y2 < y1 ? -6 : 15), fr(q), "middle", 12, "f-txt vz-lab f-halo-t" + (on ? " f-accent" : ""));
-const suivie = (id) => k >= 3 && st.b.startsWith(id);
-if (k >= 1) g += `<g opacity="${op(1).toFixed(2)}">` + ["R", "V"].map((a) => br(X0, Y0, X1 - 11, Y1[a], p1(a), a, suivie(a)) + boule(X1, Y1[a], a)).join("") + `</g>`;
-if (k >= 2) g += `<g opacity="${op(2).toFixed(2)}">` + BR.map((b) => br(X1 + 11, Y1[b[0]], X2 - 11, Y2[b], p2(b[0], b[1]), b, suivie(b)) + boule(X2, Y2[b], b[1])).join("") + `</g>`;
-for (const b of BR) {
-const vis = k >= 4 || (k >= 3 && b === st.b);
-if (vis) g += `<g opacity="${(k >= 4 && b !== st.b ? op(4) : k >= 3 ? op(3) : 1).toFixed(2)}" class="vz-feuille" data-b="${b}" data-prod="${fr(prod(b))}">` + T(X2 + 15, Y2[b] + 4, fr(p1(b[0])) + " · " + fr(p2(b[0], b[1])) + " = ", "start", 10, "f-txt") + T(318, Y2[b] + 4, fr(prod(b)), "end", 12, "f-txt vz-lab" + (b === st.b ? " f-accent" : "")) + `</g>`;
-}
-g += T(X1, Y0 + 4, "1er tirage", "middle", 10, "f-txt muted") + T(X2, Y0 + 4, "2e tirage", "middle", 10, "f-txt muted");
-svg.innerHTML = g;
-const q = prod(st.b), a = st.b[0], c = st.b[1], tot = BR.map(prod), D = tot[0][1];
-const lignes = [
-`① 1er tirage : ${fr(p1("R"))} pour une rouge, ${fr(p1("V"))} pour une verte ; ${fr(p1("R"))} + ${fr(p1("V"))} = 1`,
-st.m === "avec" ? `② 2e tirage, avec remise : l'urne est la même, ${fr(p1("R"))} et ${fr(p1("V"))} sur chaque branche`
-: `② 2e tirage, sans remise : il reste ${N - 1} boules ; après une rouge ${fr(p2("R", "R"))} et ${fr(p2("R", "V"))}, après une verte ${fr(p2("V", "R"))} et ${fr(p2("V", "V"))}`,
-`③ ${NOM[a]} puis ${NOM[c]} : on suit la branche et on multiplie, ${fr(p1(a))} · ${fr(p2(a, c))} = <b class="vz-prod">${fr(q)}</b>`,
-`④ toutes les branches : ${tot.map(fr).join(" + ")} = <span class="vz-somme">${D}/${D}</span> = <b>1</b>`];
-out.innerHTML = lignes.slice(0, k).map((t, i) => `<div${i === k - 1 ? "" : ' class="small muted"'}>${t}</div>`).join("")
-+ (k >= 4 ? `<div><b class="vz-v">Sur une branche : on multiplie. Toutes les issues ensemble : la somme vaut 1.</b></div>` : k ? "" : `<div class="small muted">Que se passe-t-il au 1er tirage ? ▶ ou le curseur</div>`);
-if (+rg.value !== st.s) rg.value = st.s;
-};
-const set = (v) => { st.s = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
-segOn(box, ".vz-br", (b) => { st.b = b; if (st.s < 300) st.s = 300; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(); ctl.branche = (b) => box.querySelector('.vz-br button[data-m="' + b + '"]').click();
-draw(); anime(box, { min: 0, max: 400, dur: 8, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const homothetie = (box) => {
-const M = [2, 1], TRI = { A: [1, 0.5], B: [2, 0.5], C: [1.5, 1.5] }, st = { k: calme() ? 2 : -2, m: "point" };
-box.innerHTML = `<p class="vz-sens">L'image M' est sur la droite OM, à |k| fois la distance OM : du côté de M si k est positif, de l'autre côté de O si k est négatif.</p>
-      <div class="seg vz-mode" role="group" aria-label="objet">${[["point", "Un point"], ["fig", "Une figure"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 228" role="img" aria-label="homothétie de centre O et de rapport k"></svg>
-      ${ctlHtml({ lab: "Rapport k", min: -2, max: 3, step: 0.5, val: st.k })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const u = 24, X = (x) => 136 + x * u, Y = (y) => 132 - y * u;
-const im = (p) => [st.k * p[0], st.k * p[1]];
-const ctl = { st, kind: "homothetie", M, TRI, im };
-const pt = (p, nom, cls, dx = 7, dy = -7, id = "") => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5" class="${cls}"${id ? ` data-id="${id}" data-x="${+p[0].toFixed(9)}" data-y="${+p[1].toFixed(9)}"` : ""}/>` + T(X(p[0]) + dx, Y(p[1]) + dy, nom, dx < 0 ? "end" : "start", 13, "f-txt vz-lab f-halo-t");
-const draw = () => {
-const k = st.k, ak = Math.abs(k);
-let g = "";
-for (let i = -5; i <= 7; i++) g += L(X(i), Y(-3.5), X(i), Y(5.3), "f-grid", 0.5);
-for (let j = -3; j <= 5; j++) g += L(X(-5.5), Y(j), X(7.5), Y(j), "f-grid", 0.5);
-if (st.m === "point") {
-
-const a = -2.6, b = 3.5;
-g += L(X(a * M[0]), Y(a * M[1]), X(b * M[0]), Y(b * M[1]), "f-line", 1.3);
-const nx = -M[1], ny = M[0], nn = Math.hypot(nx, ny);
-for (let t = -2.5; t <= 3.01; t += 0.5) { const x = X(t * M[0]), y = Y(t * M[1]), e = Number.isInteger(t) ? 6 : 3.5;
-g += L(x - (nx / nn) * e, y + (ny / nn) * e, x + (nx / nn) * e, y - (ny / nn) * e, "f-line", 1.2);
-if (Number.isInteger(t) && t !== 0 && t !== 1) g += T(x + 9, y + 15, nb(t), "middle", 10, "f-txt muted f-tick vz-grad"); }
-g += T(X(0) + 9, Y(0) + 15, "0", "middle", 10, "f-txt muted f-tick") + T(X(M[0]) + 9, Y(M[1]) + 15, "1", "middle", 10, "f-txt muted f-tick");
-if (k) g += L(X(0), Y(0), X(k * M[0]), Y(k * M[1]), "f-accent", 3.2);
-g += pt([0, 0], "O", "f-dot vz-centre", -8, -7) + pt(M, "M", "vz-pt-m", -8, -8, "M");
-if (k) g += pt(im(M), "M'", "f-dot vz-img", 8, -8, "M'");
-} else {
-const ks = Object.keys(TRI), Q = (p) => P(ks.map((n) => [X(p(TRI[n])[0]), Y(p(TRI[n])[1])]));
-for (const n of ks) { const p = TRI[n], q = im(p), far = (s) => [s * p[0], s * p[1]], t0 = Math.min(0, k) - 0.3, t1 = Math.max(1, k) + 0.3;
-g += L(X(far(t0)[0]), Y(far(t0)[1]), X(far(t1)[0]), Y(far(t1)[1]), "f-grid", 1.1, "4 3"); }
-g += `<polygon points="${Q((p) => p)}" class="vz-a"/>`;
-if (k) g += `<polygon points="${Q(im)}" class="vz-ab vz-imgfig"/>`;
-g += pt([0, 0], "O", "f-dot vz-centre", -8, -7);
-for (const n of ks) { g += pt(TRI[n], n, "vz-pt-m", n === "C" ? -7 : 6, n === "C" ? -7 : 14, n); if (k) { const q = im(TRI[n]); g += pt(q, n + "'", "f-dot vz-img", 7, k < 0 ? 14 : -7, n + "'"); } }
-}
-svg.innerHTML = g;
-const kt = nb(k), cote = k > 0 ? "du même côté que M" : "de l'autre côté de O";
-const nat = k === 0 ? "" : ak > 1 ? "agrandissement" : ak < 1 ? "réduction" : k === 1 ? "rien ne bouge" : "même taille, demi-tour autour de O";
-out.innerHTML = k === 0
-? `<div>k = 0 : tous les points vont en O. On ne prend jamais k = 0 pour une homothétie.</div>`
-: st.m === "point"
-? `<div class="small">① la droite (OM) ② on la gradue : O = 0, M = 1 ③ M' est à la graduation <b>${kt}</b></div>`
-+ `<div>k = ${kt} : M' est ${cote}, <b>OM' = ${k < 0 ? "|" + kt + "| · OM = " : ""}${nb(ak)} · OM</b>${nat ? " (" + nat + ")" : ""}</div>`
-: `<div class="small">chaque sommet : sur la droite qui le relie à O, à la graduation k = ${kt}</div>`
-+ `<div>côtés de l'image parallèles à ceux de ABC, longueurs × <b>${nb(ak)}</b>${k < 0 ? " ; k < 0 : la figure a fait un demi-tour autour de O" : ""}${nat && k > 0 ? " (" + nat + ")" : ""}</div>`;
-if (+rg.value !== k) rg.value = k;
-};
-const set = (v) => { st.k = Math.max(-2, Math.min(3, Math.round(+v * 2) / 2)); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: -2, max: 3, dur: 8, pas: 0.5 }, () => st.k, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-const OBJ = [["un atome", "⚛️", "1", -10], ["un virus", "🦠", "1,2", -7], ["un globule rouge", "🩸", "7", -6], ["une feuille de papier (épaisseur)", "📄", "1", -4],
-["une fourmi", "🐜", "3", -3], ["un élève", "🧍", "1,6", 0], ["le Mont Blanc (altitude)", "🏔️", "4,8", 3], ["la Terre (diamètre)", "🌍", "1,27", 7],
-["la distance Terre–Soleil", "☀️", "1,5", 11], ["la Voie lactée (diamètre)", "🌌", "1", 21]].map(([nom, ic, a, n]) => ({ nom, ic, a, n }));
-const sci = (box) => {
-const K = OBJ.length, st = { s: calme() ? 790 : 0 };
-box.innerHTML = `<p class="vz-sens">Chaque cran du zoom multiplie par 10. L'exposant compte de combien de rangs la virgule se déplace.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="échelle des puissances de 10 et déplacement de la virgule"></svg>
-      ${ctlHtml({ lab: "Zoom : de l'atome à la galaxie", min: 0, max: K * 100 - 1, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-
-const ecrit = (o) => { const d = o.a.replace(",", ""), apres = d.length - 1;
-if (o.n >= 0) { const ch = d.padEnd(Math.max(d.length, o.n + 1), "0"); return { ch, c0: o.n + 1, c1: 1 }; }
-return { ch: "0".repeat(-o.n) + d, c0: 1, c1: -o.n + 1, apres }; };
-const val = (ch, c) => +(ch.slice(0, c) + "." + ch.slice(c));
-const LX = (n) => 18 + (n + 10) * 9.2;
-const ctl = { st, kind: "sci", OBJ, ecrit, val, LX };
-const milliers = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, "'");
-const decimal = (o) => { const e = ecrit(o), ent = e.ch.slice(0, e.c0).replace(/^0+(?=\d)/, ""), dec = e.ch.slice(e.c0).replace(/0+$/, ""); return milliers(ent) + (dec ? "," + dec : ""); };
-const draw = () => {
-const i = Math.min(K - 1, Math.floor(st.s / 100)), o = OBJ[i], p = (st.s - 100 * i) / 100, e = ecrit(o), N = Math.abs(o.n);
-const j = Math.min(N, Math.floor(cl((p - 0.15) / 0.6) * N + 1e-9)), c = o.n >= 0 ? e.c0 - j : e.c0 + j;
-let g = "";
-
-g += L(LX(-10), 40, LX(21), 40, "f-line", 1.3);
-for (let n = -10; n <= 21; n++) g += L(LX(n), 36, LX(n), 44, "f-line", n % 5 ? 0.8 : 1.4);
-for (const n of [-10, -5, 0, 5, 10, 15, 20]) g += T(LX(n), 58, "10" + sup(n), "middle", 10, "f-txt muted");
-for (const [q, ob] of OBJ.entries()) { const lv = Math.log10(+ob.a.replace(",", ".")) + ob.n;
-g += `<circle cx="${LX(lv).toFixed(1)}" cy="40" r="${q === i ? 6 : 3}" class="${q === i ? "f-dot" : "vz-pt-m"} vz-obj" data-i="${q}" data-lv="${lv.toFixed(6)}"/>`; }
-{ const lv = Math.log10(+o.a.replace(",", ".")) + o.n; g += T(Math.max(14, Math.min(306, LX(lv))), 26, o.ic, "middle", 18, "f-txt vz-ic"); }
-g += T(160, 76, "chaque cran : × 10", "middle", 10, "f-txt muted");
-
-g += T(160, 100, o.nom, "middle", 13, "f-txt vz-lab") + T(160, 118, `≈ ${decimal(o)} m`, "middle", 13, "f-txt");
-
-const n = e.ch.length, w = Math.min(18, 300 / (n + 1)), x0 = 160 - (n * w) / 2, y = 176;
-for (let k = 0; k < n; k++) {
-const gris = o.n < 0 && k < c - 1 && j === N;
-g += `<rect x="${(x0 + k * w + 0.5).toFixed(1)}" y="${y - 16}" width="${(w - 1).toFixed(1)}" height="22" rx="3" class="vz-face"${gris ? ' opacity="0.35"' : ""}/>`
-+ T(x0 + k * w + w / 2, y, e.ch[k], "middle", Math.min(14, w * 0.9), "f-txt vz-ch");
-}
-
-const vx = (cc) => x0 + cc * w;
-if (j) g += T(vx(e.c0), y + 8, ",", "middle", 18, "f-txt muted");
-for (let s = 0; s < j; s++) { const a = o.n >= 0 ? e.c0 - s : e.c0 + s, b = o.n >= 0 ? a - 1 : a + 1, xa = vx(a), xb = vx(b), xm = (xa + xb) / 2;
-g += `<path d="M${xa.toFixed(1)} ${y - 19} Q${xm.toFixed(1)} ${y - 34} ${xb.toFixed(1)} ${y - 19}" class="f-jump vz-saut"/>`;
-if (w >= 12 || (s + 1) % 5 === 0 || s === j - 1) g += T(xm, y - 31, s + 1, "middle", 8, "f-txt f-accent"); }
-g += `<g class="vz-virg" data-c="${c}">` + T(vx(c), y + 8, ",", "middle", 22, "f-txt f-accent") + `</g>`;
-g += T(160, 222, j === N ? `${o.a} · 10${sup(o.n)} m` : "", "middle", 16, "f-txt vz-lab vz-res");
-g += T(160, 244, N === 0 ? "la virgule est déjà après le premier chiffre : 10⁰ = 1" : j < N ? (j ? j + " rang" + (j > 1 ? "s" : "") + " vers la " + (o.n > 0 ? "gauche" : "droite") + "…" : "la virgule va se placer après le premier chiffre non nul") : N + " rang" + (N > 1 ? "s" : "") + " vers la " + (o.n > 0 ? "gauche : exposant positif" : "droite : exposant négatif"), "middle", 11, "f-txt muted");
-svg.innerHTML = g;
-out.innerHTML = `<div class="small">① on écrit le nombre : ${decimal(o)} m ② on déplace la virgule jusqu'après le premier chiffre non nul ③ on compte les rangs</div>`
-+ (j === N ? `<div><b class="vz-v">${decimal(o)} = ${o.a} · 10<sup>${String(o.n).replace("-", "−")}</sup></b>${N ? " : " + N + " rang" + (N > 1 ? "s" : "") + (o.n > 0 ? " vers la gauche (grand nombre : exposant positif)" : " vers la droite (plus petit que 1 : exposant négatif)") : ""}</div>` : "");
-if (+rg.value !== st.s) rg.value = st.s;
-};
-const set = (v) => { st.s = Math.max(0, Math.min(K * 100 - 1, Math.round(+v))); draw(); };
-ctl.set = set; ctl.objet = (i, fin = true) => set(100 * i + (fin ? 99 : 0));
-draw(); anime(box, { min: 0, max: K * 100 - 1, dur: 30, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-const FCT = { lin: { t: "f(x) = 2x", f: (x) => 2 * x, c: (x) => "2 · " + par(x) }, aff: { t: "f(x) = −x + 2", f: (x) => -x + 2, c: (x) => "−" + par(x) + " + 2" }, car: { t: "f(x) = x²", f: (x) => x * x, c: (x) => par(x) + "²" } };
-const par = (x) => (x < 0 ? "(" + nb(x) + ")" : nb(x));
-const tableau = (box) => {
-const XS = [-3, -2, -1, 0, 1, 2, 3], st = { s: calme() ? 800 : 0, m: "lin" };
-box.innerHTML = `<p class="vz-sens">Chaque colonne du tableau donne un point (x ; f(x)). Les points dessinent la courbe de la fonction.</p>
-      <div class="seg vz-mode" role="group" aria-label="fonction">${Object.entries(FCT).map(([k, o], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${o.t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 296" role="img" aria-label="tableau de valeurs, points dans un repère, courbe"></svg>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 800, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const CW = 36, CX = (i) => 50 + i * CW, X = (x) => 158 + x * 38, Y = (y) => 196 - y * 10;
-const ctl = { st, kind: "tableau", XS, FCT, X, Y };
-const draw = () => {
-const F = FCT[st.m], k = Math.min(8, Math.floor(st.s / 100)), p = (st.s - 100 * k) / 100;
-let g = "";
-
-g += `<rect x="8" y="6" width="${CX(7) - 8 + 2}" height="44" rx="4" class="vz-cadre"/>` + L(8, 28, CX(7) + 2, 28, "f-line", 0.8) + L(CX(0) - 2, 6, CX(0) - 2, 50, "f-line", 0.8);
-g += T(29, 22, "x", "middle", 12, "f-txt vz-lab") + T(29, 44, "f(x)", "middle", 11, "f-txt vz-lab");
-for (const [i, x] of XS.entries()) {
-const fait = i < k, cour = i === k - 1 || (i === k && k < 7 && p > 0);
-g += T(CX(i) + CW / 2 - 2, 22, nb(x), "middle", 12, "f-txt");
-g += `<text x="${CX(i) + CW / 2 - 2}" y="44" class="f-txt vz-cell${cour && fait ? " f-accent" : ""}" text-anchor="middle" font-size="12" data-x="${x}">${fait ? nb(F.f(x)) : ""}</text>`;
-}
-
-for (let x = -3; x <= 3; x++) g += L(X(x), Y(-7), X(x), Y(9.5), "f-grid", 0.5);
-for (let y = -6; y <= 9; y++) g += L(X(-3.5), Y(y), X(3.5), Y(y), "f-grid", y % 3 ? 0.35 : 0.6);
-g += L(X(-3.5), Y(0), X(3.5), Y(0), "f-line", 1.2) + L(X(0), Y(-7), X(0), Y(9.5), "f-line", 1.2);
-for (const x of [-3, -2, -1, 1, 2, 3]) g += T(X(x), Y(0) + 13, nb(x), "middle", 9, "f-txt muted f-tick");
-for (const y of [-6, -3, 3, 6, 9]) g += T(X(0) - 5, Y(y) + 3, nb(y), "end", 9, "f-txt muted f-tick");
-
-for (const [i, x] of XS.entries()) {
-if (i >= k) break;
-const vol = i === k - 1 && k <= 7 ? cl(p / 0.55) : 1, x1 = X(x), y1 = Y(F.f(x)), x0 = CX(i) + CW / 2 - 2, y0 = 40;
-const cx = x0 + (x1 - x0) * vol, cy = y0 + (y1 - y0) * vol;
-if (vol < 1) g += L(x0, y0 + 4, cx, cy, "f-accent", 1.2, "3 3");
-g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" class="f-dot vz-point"${vol === 1 ? ` data-x="${x}" data-y="${F.f(x)}"` : ""}/>`;
-}
-
-if (k >= 7 && st.s > 700) {
-const q = cl((st.s - 700) / 100);
-if (st.m === "car") {
-const mid = [-2.5, -1.5, -0.5, 0.5, 1.5, 2.5];
-for (const x of mid) if (q > 0.1) g += `<circle cx="${X(x).toFixed(1)}" cy="${Y(x * x).toFixed(1)}" r="3" class="vz-pt-m vz-inter" data-x="${x}" data-y="${x * x}"/>`;
-}
-if (q > (st.m === "car" ? 0.45 : 0.1)) {
-const t = cl((q - (st.m === "car" ? 0.45 : 0.1)) / 0.5), xb = -3 + 6 * t, pts = [];
-for (let x = -3; x <= xb + 1e-9; x += 0.1) pts.push([X(x), Y(F.f(x))]);
-if (pts.length > 1) g += `<polyline points="${P(pts)}" class="vz-courbe" fill="none" data-m="${st.m}"/>`;
-}
-}
-g += T(160, 76, F.t, "middle", 13, "f-txt vz-lab");
-svg.innerHTML = g;
-const x = XS[Math.min(6, Math.max(0, k - 1))];
-out.innerHTML = k === 0 ? `<div class="small muted">On calcule f(x) pour chaque x du tableau. ▶ ou le curseur</div>`
-: k <= 7 ? `<div>x = ${nb(x)} : f(${nb(x)}) = ${F.c(x)} = <b>${nb(F.f(x))}</b> → point <b>(${nb(x)} ; ${nb(F.f(x))})</b></div>`
-: `<div>${st.m === "car" ? "Avec des valeurs entre les points (x = 0,5 ; 1,5…), on voit que la courbe est arrondie : on ne relie pas à la règle." : "Les points sont alignés : on les relie à la règle."}</div>`
-+ `<div><b class="vz-v">${st.m === "lin" ? "Une droite qui passe par l'origine : fonction linéaire." : st.m === "aff" ? "Une droite qui coupe l'axe vertical en 2 (f(0) = 2) : fonction affine." : "Pas une droite : une parabole (fonction du 2e degré)."}</b></div>`;
-if (+rg.value !== st.s) rg.value = st.s;
-};
-const set = (v) => { st.s = Math.max(0, Math.min(800, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; set(calme() ? 800 : 0); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 800, dur: 12, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { arbre, homothetie, sci, tableau });
+const bars = (B, xr, yr, extra = {}) => graph(Object.assign({ xr, yr, gy: 0.1, ly: 0.2, segs: B.map(([x, p, cls]) => [x, 0, x, p, cls || "f-blue", 12]), lab: "diagramme en barres d'une loi de probabilité" }, extra));
+const C5 = [1, 5, 10, 10, 5, 1], b5 = (k) => C5[k] * 0.3 ** k * 0.7 ** (5 - k);
+
+const PHI = { "-3": 0.15, "-2": 2.5, "-1": 16, 0: 50, 1: 84, 2: 97.5, 3: 99.85 };
+
+const dens = (z) => Math.exp(-(z * z) / 2) / Math.sqrt(2 * Math.PI);
+
+Object.assign(ACTIVE, {
+condbayes: {
+predict: { q: "Un test repère 99 % des malades, mais il est aussi positif chez 5 % des personnes saines. La maladie touche 1 personne sur 100. Ton test est positif : la probabilité d'être malade est environ…", choices: ["17 %", "99 %", "50 %"], good: 0,
+why: "Sur 10'000 personnes : 100 malades, dont 99 positifs ; 9'900 saines, dont 495 positives. 99 ÷ (99 + 495) ≈ 17 %. Il ne faut pas confondre P_M(+) = 99 % et P_+(M)." },
+defis: ["Même test. Règle la proportion p de malades (en %) : quelle est la plus petite valeur pour laquelle un test positif signifie « malade » plus d'une fois sur deux ?", "P(A) = 0,4 et P(A ∩ B) = 0,12. Règle P(B) pour que A et B soient indépendants."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "P(B)", min: 0.1, max: 0.9, step: 0.05 } : { k: "p", lab: "Proportion de malades (%)", min: 1, max: 20 }],
+init: (s) => (s ? { b: 0.5 } : { p: 1 }),
+fig: (st, s) => { if (!s) return tree(st.p / 100);
+const W = 300, H = 140, a = 0.4 * W, hb = st.b * H;
+let g = `<rect x="10" y="4" width="${W}" height="${H}" class="f-soft"/><rect x="10" y="${4 + H - hb}" width="${W}" height="${hb}" class="f-fill2" style="opacity:0.6"/><rect x="10" y="4" width="${a}" height="${H}" fill="none" stroke="var(--accent)" stroke-width="2.4"/>`;
+g += T(10 + a / 2, 18, "A (0,4)", "middle", 11) + T(10 + W - 6, 4 + H - hb + 14, "B", "end", 11);
+return svg(320, 150, g, "univers : A à gauche, B en bas"); },
+out: (st, s) => { if (s) return "P(A) · P(B) = 0,4 · " + nb(st.b) + " = <b>" + nb(+(0.4 * st.b).toFixed(4)) + "</b> ; P(A ∩ B) = 0,12";
+const p = st.p / 100, a = 0.99 * p, b = 0.05 * (1 - p); return "P(+) = " + nb(+a.toFixed(5)) + " + " + nb(+b.toFixed(5)) + " = " + nb(+(a + b).toFixed(5)) + "<br>P(M sachant +) = " + nb(+a.toFixed(5)) + " ÷ " + nb(+(a + b).toFixed(5)) + " ≈ <b>" + nb(+((100 * a) / (a + b)).toFixed(1)) + " %</b>"; },
+goal: [(st) => (st.p === 5 ? "p = 5 % : P(M sachant +) = 0,0495 ÷ (0,0495 + 0,0475) ≈ 51 %. Avec 4 %, on n'a que 45 % : quand la maladie est rare, beaucoup de tests positifs sont de faux positifs." : ""),
+(st) => (Math.abs(st.b - 0.3) < 1e-9 ? "P(B) = 0,3 : P(A) · P(B) = 0,4 · 0,3 = 0,12 = P(A ∩ B), donc A et B sont indépendants. Et P_A(B) = 0,12 ÷ 0,4 = 0,3 = P(B) : savoir A ne change rien." : "")],
+miss: (st, s) => { if (s) return 0.4 * st.b < 0.12 ? "P(A) · P(B) est trop petit : augmente P(B)." : "P(A) · P(B) est trop grand : diminue P(B).";
+const p = st.p / 100, q = (0.99 * p) / (0.99 * p + 0.05 * (1 - p)); return q < 0.5 ? "Moins de 50 % : augmente la proportion de malades." : "Plus de 50 %, mais ce n'est pas la plus petite proportion : recule."; },
+ask: [{ q: "Avec 1 % de malades, quelle est la probabilité (en %, à l'unité) d'être malade quand le test est positif ?", ans: 100 * 0.0099 / 0.0594, tol: 0.5, ok: "Bayes : P(M) · P_M(+) ÷ P(+) = 0,0099 ÷ (0,0099 + 0,0495) ≈ 0,167, soit 17 %.", no: "P(M ∩ +) = 0,01 · 0,99 ; P(+) = 0,01 · 0,99 + 0,99 · 0,05 ; divise le premier par le second." },
+{ q: "Autre cas : P(A) = 0,4 et P(A ∩ B) = 0,1. Que vaut P_A(B) ?", ans: 0.25, ok: "P_A(B) = P(A ∩ B) ÷ P(A) = 0,1 ÷ 0,4 = 0,25.", no: "Définition : P_A(B) = P(A ∩ B) ÷ P(A)." }] }),
+},
+varalea: {
+
+retiens: { regle: "Loi de \\(X\\) : valeurs \\(x_i\\) et probabilités \\(p_i\\) (somme 1). Espérance (moyenne à long terme) \\(E(X) = \\sum x_i p_i\\) ; un jeu est équitable si l'espérance du gain est nulle. Variance \\(V(X) = E(X^2) - E(X)^2\\), écart-type \\(\\sigma(X) = \\sqrt{V(X)}\\). Changement d'échelle : \\(E(aX + b) = aE(X) + b\\) et \\(V(aX + b) = a^2V(X)\\).", exemple: ["Deux piles → 6 CHF, un pile → 2 CHF : \\(E = 6 \\cdot 0{,}25 + 2 \\cdot 0{,}5 = 2{,}5\\) ; prix d'entrée équitable 2,50 CHF.", "\\(E(X) = 4\\) : \\(E(3X + 2) = 14\\) ; \\(V(X) = 5\\) : \\(V(3X + 2) = 9 \\cdot 5 = 45\\).", "\\(V(X) = 6{,}25\\) : \\(\\sigma(X) = 2{,}5\\)."], piege: "Le « + b » décale les valeurs sans les disperser : il change l'espérance, pas la variance." },
+
+plus: [{ d: "\\(E(X) = 4\\). Que vaut \\(E(3X + 2)\\) ?", ans: 14, ok: "E(aX + b) = a · E(X) + b = 3 · 4 + 2 = 14 : chaque valeur est multipliée par 3 puis augmentée de 2, la moyenne aussi.", no: "Multiplie l'espérance par 3, puis ajoute 2." },
+{ d: "\\(V(X) = 5\\). Que vaut \\(V(3X + 2)\\) ?", ans: 45, ok: "V(aX + b) = a² · V(X) = 9 · 5 = 45 : le facteur compte au carré, le + 2 ne disperse pas.", no: "La variance est un carré d'écarts : le facteur 3 compte au carré, et le + 2 ne change rien." },
+{ d: "\\(V(X) = 6{,}25\\). Que vaut l'écart-type \\(\\sigma(X)\\) ?", ans: 2.5, ok: "σ(X) = √V(X) = √6,25 = 2,5 : l'écart-type est dans l'unité des valeurs.", no: "L'écart-type est la racine carrée de la variance." }],
+predict: { q: "On lance un dé : sur un 6, tu gagnes 12 CHF, sinon rien. En moyenne, une partie rapporte…", choices: ["2 CHF", "6 CHF", "12 CHF"], good: 0,
+why: "12 · 1/6 + 0 · 5/6 = 2 CHF : l'espérance pondère chaque gain par sa probabilité." },
+defis: ["On paie un prix d'entrée, puis on lance deux pièces : deux piles → on reçoit 6 CHF, un seul pile → 2 CHF, aucun → rien. Règle le prix pour que le jeu soit équitable (espérance du gain net nulle).", "X prend les valeurs 1, 2 et 3 avec les probabilités 0,2 ; 0,45 et p. Règle p pour que ce soit une loi de probabilité."],
+play: slide({
+ctl: (s) => [s ? { k: "p", lab: "p = P(X = 3)", min: 0.05, max: 0.6, step: 0.05 } : { k: "c", lab: "Prix d'entrée (CHF)", min: 0, max: 5, step: 0.5 }],
+init: (s) => (s ? { p: 0.15 } : { c: 1 }),
+fig: (st, s) => { if (s) return bars([[1, 0.2], [2, 0.45], [3, st.p, "f-accent"]], [0, 4], [0, 0.7]);
+const c = st.c, e = 2.5 - c; return bars([[6 - c, 0.25], [2 - c, 0.5], [-c, 0.25]], [-6, 7], [0, 0.6], { vl: [[e, "f-accent"]] }) + plain('<span class="small">barres : gain net G ; trait rouge : E(G)</span>'); },
+out: (st, s) => { if (s) { const S = 0.65 + st.p; return "Somme des probabilités : 0,2 + 0,45 + " + nb(st.p) + " = <b>" + nb(+S.toFixed(4)) + "</b>"; }
+return "G = " + nb(6 - st.c) + ", " + nb(2 - st.c) + " ou " + nb(-st.c) + " avec les probabilités 1/4, 1/2, 1/4<br>E(G) = 2,5 − " + nb(st.c) + " = <b>" + nb(2.5 - st.c) + " CHF</b>"; },
+goal: [(st) => (st.c === 2.5 ? "Prix 2,5 CHF : E(G) = 3,5 · 1/4 + (−0,5) · 1/2 + (−2,5) · 1/4 = 0. Jeu équitable : en moyenne, on ne gagne ni ne perd." : ""),
+(st) => (Math.abs(st.p - 0.35) < 1e-9 ? "0,2 + 0,45 + 0,35 = 1. Alors E(X) = 1 · 0,2 + 2 · 0,45 + 3 · 0,35 = 2,15." : "")],
+miss: (st, s) => (s ? (0.65 + st.p < 1 ? "La somme n'atteint pas 1 : augmente p." : "La somme dépasse 1 : diminue p.") : 2.5 - st.c > 0 ? "E(G) > 0 : le joueur gagne en moyenne, augmente le prix." : "E(G) < 0 : le joueur perd en moyenne, baisse le prix."),
+ask: [{ q: "Une loterie : gains 10, 0 et −2 CHF avec les probabilités 0,1 ; 0,5 et 0,4. Espérance du gain (CHF) ?", ans: 0.2, ok: "E = 10 · 0,1 + 0 · 0,5 + (−2) · 0,4 = 1 − 0,8 = 0,2 CHF.", no: "Multiplie chaque gain par sa probabilité, puis additionne." },
+{ q: "Avec cette loi, calcule V(X) = E(X²) − E(X)² (au centième).", ans: 0.5275, tol: 0.006, ok: "E(X²) = 0,2 + 1,8 + 3,15 = 5,15 ; V = 5,15 − 2,15² = 0,5275 ≈ 0,53 ; écart-type σ ≈ 0,73.", no: "E(X²) = 1² · 0,2 + 2² · 0,45 + 3² · 0,35 ; puis retire E(X)² = 2,15²." }] }),
+},
+binomiale: {
+
+retiens: { regle: "Schéma de Bernoulli : \\(n\\) épreuves identiques et indépendantes, chacune un succès avec la probabilité \\(p\\). \\(X\\) = nombre de succès suit \\(B(n \\,;\\, p)\\) : \\(P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}\\), où \\(\\binom{n}{k}\\) compte les chemins de l'arbre avec \\(k\\) succès. \\(E(X) = np\\)." },
+predict: { q: "On lance 3 fois une pièce. Combien de chemins de l'arbre donnent exactement 2 piles ?", choices: ["3", "2", "6"], good: 0,
+why: "PPF, PFP et FPP : 3 chemins, c'est le coefficient binomial (3 ; 2). Chacun a la probabilité 0,5³, donc P(X = 2) = 3 · 0,125 = 3/8." },
+defis: ["X suit la loi binomiale B(5 ; 0,3) : 5 épreuves, succès avec la probabilité 0,3. Sélectionne la valeur de k la plus probable.", "On lance un dé n fois. Règle n pour que P(au moins un 6) dépasse 50 %, avec n le plus petit possible."],
+play: slide({
+ctl: (s) => [s ? { k: "n", lab: "Nombre de lancers n", min: 1, max: 10 } : { k: "k", lab: "Nombre de succès k", min: 0, max: 5 }],
+init: (s) => (s ? { n: 1 } : { k: 4 }),
+fig: (st, s) => (s ? bars(Array.from({ length: 10 }, (_, i) => [i + 1, 1 - (5 / 6) ** (i + 1), i + 1 === st.n ? "f-accent" : "f-blue"]), [0, 11], [0, 1], { hl: [[0.5, "f-line"]], gy: 0.1, ly: 0.5 })
+: bars(C5.map((_, k) => [k, b5(k), k === st.k ? "f-accent" : "f-blue"]), [-0.8, 5.8], [0, 0.45])),
+out: (st, s) => (s ? "P(au moins un 6) = 1 − (5/6)^" + st.n + " ≈ <b>" + nb(+(1 - (5 / 6) ** st.n).toFixed(3)) + "</b>"
+: "P(X = " + st.k + ") = " + C5[st.k] + " · 0,3^" + st.k + " · 0,7^" + (5 - st.k) + " ≈ <b>" + nb(+b5(st.k).toFixed(3)) + "</b>"),
+goal: [(st) => (st.k === 1 ? "k = 1 : P(X = 1) = 5 · 0,3 · 0,7⁴ ≈ 0,360, la plus haute barre (k = 2 donne 0,309)." : ""),
+(st) => (st.n === 4 ? "n = 4 : 1 − (5/6)⁴ ≈ 0,518. Avec 3 lancers : 1 − (5/6)³ ≈ 0,421. « Au moins un » = 1 − « aucun »." : "")],
+miss: (st, s) => (s ? (1 - (5 / 6) ** st.n < 0.5 ? "Pas encore 50 % : augmente n." : "Plus de 50 %, mais il y a plus petit.") : "Ce n'est pas la plus haute barre."),
+ask: [{ q: "Toujours B(5 ; 0,3) : calcule P(X = 2) (au millième).", ans: b5(2), tol: 0.0006, ok: "10 chemins avec 2 succès : 10 · 0,3² · 0,7³ = 10 · 0,09 · 0,343 ≈ 0,309.", no: "N'oublie pas le coefficient : 10 chemins avec 2 succès, chacun de probabilité 0,3² · 0,7³." },
+{ q: "12 passagers, chacun présent avec la probabilité 0,8, indépendamment. Espérance du nombre de présents ?", ans: 9.6, ok: "E(X) = n · p = 12 · 0,8 = 9,6 ; variance n · p · (1 − p) = 1,92.", no: "Pour une loi binomiale, E(X) = n · p." }] }),
+},
+normale: {
+
+retiens: { regle: "Si \\(X\\) suit une loi normale de moyenne \\(\\mu\\) et d'écart-type \\(\\sigma\\) : \\(P(\\mu - \\sigma \\le X \\le \\mu + \\sigma) \\approx 68\\,\\%\\), \\(P(\\mu - 2\\sigma \\le X \\le \\mu + 2\\sigma) \\approx 95\\,\\%\\), \\(P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma) \\approx 99{,}7\\,\\%\\). Par symétrie, chaque moitié d'intervalle vaut la moitié (34 %, 47,5 %, 49,85 %) et chaque « queue » la moitié du reste (16 %, 2,5 %, 0,15 %)." },
+predict: { q: "Tailles d'adultes : moyenne 170 cm, écart-type 8 cm, loi normale. Quelle proportion mesure entre 162 et 178 cm ?", choices: ["environ 68 %", "environ 50 %", "environ 95 %"], good: 0,
+why: "162 et 178 sont à un écart-type de la moyenne : environ 68 % des personnes (règle 68-95-99,7)." },
+defis: ["Même modèle (μ = 170 cm, σ = 8 cm). Règle l'intervalle [a ; b] centré sur la moyenne qui contient environ 95 % des personnes.", "Règle maintenant un intervalle [a ; b] qui contient environ 81,5 % des personnes."],
+play: slide({
+ctl: () => [{ k: "a", lab: "Borne a (cm)", min: 146, max: 194, step: 8 }, { k: "b", lab: "Borne b (cm)", min: 146, max: 194, step: 8 }],
+init: (s) => (s ? { a: 146, b: 194 } : { a: 162, b: 178 }),
+fig: (st) => { const za = (st.a - 170) / 8, zb = (st.b - 170) / 8;
+return graph({ xr: [-3.75, 3.75], yr: [-0.03, 0.43], gx: 1, lx: 1, gy: 0.1, ly: 1, fy: () => "", fx: (v) => nb(170 + 8 * v), fns: [{ f: dens }], polys: za < zb ? [[shade(dens, z0, za, zb), "f-fill2"]] : [], vl: [[0, "f-line"]], lab: "courbe en cloche, μ = 170, σ = 8" }) + plain('<span class="small">graduations : μ − 3σ = 146, …, μ + 3σ = 194</span>'); },
+out: (st) => (st.a >= st.b ? "Choisis a plus petit que b." : "P(" + st.a + " ≤ X ≤ " + st.b + ") ≈ <b>" + nb(PHI[(st.b - 170) / 8] - PHI[(st.a - 170) / 8]) + " %</b><br><span class=\"small\">a = μ " + ((st.a - 170) / 8 < 0 ? "− " + -(st.a - 170) / 8 : "+ " + (st.a - 170) / 8) + "σ ; b = μ " + ((st.b - 170) / 8 < 0 ? "− " + -(st.b - 170) / 8 : "+ " + (st.b - 170) / 8) + "σ</span>"),
+goal: [(st) => (st.a === 154 && st.b === 186 ? "[154 ; 186] = [μ − 2σ ; μ + 2σ] : environ 95 % des personnes." : ""),
+(st) => (st.a < st.b && PHI[(st.b - 170) / 8] - PHI[(st.a - 170) / 8] === 81.5 ? "[" + st.a + " ; " + st.b + "] : on coupe à la moyenne, " + (st.a === 162 ? "34 % + 47,5 %" : "47,5 % + 34 %") + " = 81,5 %." : "")],
+miss: (st, s) => (st.a >= st.b ? "" : s ? "On peut couper à la moyenne : 34 % d'un côté (1σ), 47,5 % de l'autre (2σ)." : (st.a + st.b) / 2 !== 170 ? "L'intervalle doit être centré sur 170." : "Centré, mais pas la bonne largeur : 95 % correspond à 2 écarts-types."),
+ask: [{ q: "Quel pourcentage de personnes mesure moins de 154 cm ?", ans: 2.5, ok: "Hors de [154 ; 186], il reste 5 %, partagé également : 2,5 % de chaque côté.", no: "Ce qui reste hors de l'intervalle à 95 % se partage en deux queues égales." },
+{ q: "Sur 400 personnes, combien mesurent plus de 186 cm (environ) ?", ans: 10, ok: "P(X > 186) = 2,5 %, et 400 · 0,025 = 10 personnes.", no: "186 = μ + 2σ : au-dessus, il reste 2,5 %." }] }),
+},
+});
+
+
+
+
+const toi = (cp, wins) => hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(cp[s] + "<br>" + tu(x)), wins });
+Object.assign(ACTIVE, {
+limites: {
+retiens: { regle: "Si le dénominateur ne s'annule pas en \\(a\\), on remplace \\(x\\) par \\(a\\). Forme \\(\\frac{0}{0}\\) : on factorise le numérateur par \\((x - a)\\), on simplifie, puis on remplace \\(x\\) par \\(a\\).", exemple: ["\\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} (x + 3) = 6\\)", "\\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2} = \\lim_{x \\to 2} (x + 3) = 5\\)"], piege: "\\(\\frac{0}{0}\\) n'est pas un résultat : c'est le signal qu'il faut simplifier." },
+predict: { q: "Que vaut \\(\\frac{x^2 - 9}{x - 3}\\) pour \\(x = 3{,}001\\) ?", choices: ["environ 6", "environ 0", "on ne peut pas le calculer"], good: 0,
+why: "Pour x ≠ 3, (x² − 9) ÷ (x − 3) = x + 3 : en 3,001, elle vaut 6,001. En x = 3, on obtient 0 ÷ 0, mais la limite vaut 6." },
+defis: ["Calcule \\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\).", "Calcule \\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2}\\)."],
+play: toi(["x² − 9 = (x − 3)(x + 3) : simplifie par (x − 3), puis remplace x par 3", "x² + x − 6 = (x − 2)(x + 3) : simplifie, puis remplace x par 2"],
+[W(6, "(x − 3)(x + 3) ÷ (x − 3) = x + 3, qui vaut 6 en x = 3."), W(5, "x² + x − 6 = (x − 2)(x + 3) : il reste x + 3, qui vaut 5 en x = 2.")]),
+},
+limitinf: {
+retiens: { regle: "À l'infini, une fraction rationnelle se comporte comme le quotient de ses termes de plus haut degré. Mêmes degrés en haut et en bas : la limite est le quotient des coefficients dominants.", exemple: ["\\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5} = \\frac{6}{2} = 3\\)", "\\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7} = \\frac{3}{4}\\)"] },
+predict: { q: "Que devient \\(\\frac{6x^2 + 1}{2x^2 - 5}\\) quand \\(x\\) devient très grand (1'000, 1'000'000…) ?", choices: ["elle s'approche de 3", "elle devient énorme", "elle s'approche de 0"], good: 0,
+why: "Pour x très grand, le + 1 et le − 5 ne comptent presque plus : 6x² ÷ 2x² = 3." },
+defis: ["Calcule \\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5}\\).", "Calcule \\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7}\\) (fraction acceptée)."],
+play: toi(["Garde seulement les termes de plus haut degré : 6x² en haut, 2x² en bas", "Termes dominants : 3x en haut, 4x en bas"],
+[W(3, "6x² ÷ 2x² = 3 : les autres termes deviennent négligeables."), W(0.75, "3x ÷ 4x = 3/4, aussi en −∞ : les x se simplifient.")]),
+},
+asymptotes: {
+retiens: { regle: "Asymptote verticale \\(x = a\\) : le dénominateur s'annule en \\(a\\) (et pas le numérateur). Asymptote horizontale \\(y = b\\) : \\(b\\) est la limite de \\(f(x)\\) à l'infini.", exemple: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\) : asymptotes \\(x = 3\\) et \\(y = 2\\)."] },
+predict: { q: "\\(f(x) = \\frac{2x + 1}{x - 3}\\). Que fait la courbe près de \\(x = 3\\) ?", choices: ["elle part vers l'infini", "elle passe par 0", "elle vaut 7"], good: 0,
+why: "En x = 3, le dénominateur vaut 0 et le numérateur 7 : f(x) = 7 ÷ (très petit) devient énorme. La droite x = 3 est une asymptote verticale." },
+defis: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\). Son asymptote verticale a pour équation \\(x = a\\). Que vaut \\(a\\) ?", "Même fonction : son asymptote horizontale a pour équation \\(y = b\\). Que vaut \\(b\\) ?"],
+play: toi(["Cherche où le dénominateur x − 3 s'annule", "Limite à l'infini : 2x ÷ x"],
+[W(3, "x − 3 = 0 pour x = 3, où le numérateur vaut 7 : asymptote verticale x = 3."), W(2, "À l'infini, (2x + 1) ÷ (x − 3) ≈ 2x ÷ x = 2 : asymptote horizontale y = 2.")]),
+},
+continuite: {
+retiens: { regle: "\\(f\\) est continue en \\(a\\) si \\(\\lim_{x \\to a} f(x) = f(a)\\). Pour une fonction par morceaux, les deux formules doivent donner la même valeur au point de raccord.", exemple: ["\\(x + 1\\) si \\(x < 2\\), \\(x^2 + k\\) si \\(x \\ge 2\\) : \\(3 = 4 + k\\), donc \\(k = -1\\).", "\\(g(x) = \\frac{x^2 - 16}{x - 4} = x + 4\\) pour \\(x \\neq 4\\) : on pose \\(g(4) = 8\\)."] },
+predict: { q: "\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour que la courbe ne fasse pas de saut en 2…", choices: ["les deux formules doivent donner la même valeur en 2", "il faut k = 0", "c'est impossible"], good: 0,
+why: "À gauche, la courbe arrive à la hauteur 2 + 1 = 3 ; à droite, elle part de 4 + k. Sans saut : 4 + k = 3." },
+defis: ["\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour quelle valeur de \\(k\\) est-elle continue ?", "\\(g(x) = \\frac{x^2 - 16}{x - 4}\\) pour \\(x \\neq 4\\). Quelle valeur faut-il donner à \\(g(4)\\) pour que \\(g\\) soit continue ?"],
+play: toi(["Valeur à gauche en 2 : 2 + 1 = 3 ; valeur à droite : 4 + k", "x² − 16 = (x − 4)(x + 4) : simplifie, puis prends la limite en 4"],
+[W(-1, "4 + k = 3, donc k = −1 : les deux morceaux se rejoignent au point (2 ; 3)."), W(8, "g(x) = x + 4 pour x ≠ 4, de limite 8 : on pose g(4) = 8.")]),
+},
+etudefct: {
+retiens: { regle: "Les extremums se cherchent là où \\(f'\\) s'annule en changeant de signe : de + à −, maximum local ; de − à +, minimum local. La valeur de l'extremum est \\(f(a)\\), pas \\(a\\).", exemple: ["\\(f(x) = x^3 - 12x\\) : \\(f'(x) = 3(x - 2)(x + 2)\\), maximum local \\(f(-2) = 16\\).", "\\(g(x) = x + \\frac{9}{x}\\) (\\(x > 0\\)) : \\(g'(x) = 1 - \\frac{9}{x^2}\\), minimum \\(g(3) = 6\\)."] },
+predict: { q: "\\(f(x) = x^3 - 12x\\). Où chercher ses extremums ?", choices: ["là où f'(x) = 0", "là où f(x) = 0", "en x = 0"], good: 0,
+why: "Un extremum est un sommet ou un creux : la tangente y est horizontale, donc f'(x) = 0 (et f' change de signe)." },
+defis: ["\\(f(x) = x^3 - 12x\\). Quelle est la valeur de son maximum local ?", "\\(g(x) = x + \\frac{9}{x}\\) pour \\(x > 0\\). Quelle est la valeur de son minimum ?"],
+play: toi(["f'(x) = 3x² − 12 = 3(x − 2)(x + 2) : f' passe de + à − en −2. Calcule f(−2)", "g'(x) = 1 − 9 ÷ x² s'annule en x = 3. Calcule g(3)"],
+[W(16, "f(−2) = −8 + 24 = 16 : maximum local au point (−2 ; 16)."), W(6, "g(3) = 3 + 3 = 6 : minimum au point (3 ; 6).")]),
+},
+derivseconde: {
+retiens: { regle: "Point d'inflexion : la courbe change de concavité, \\(f''\\) s'annule en changeant de signe. \\(f'' > 0\\) : courbe tournée vers le haut (convexe) ; \\(f'' < 0\\) : vers le bas (concave).", exemple: ["\\(f(x) = x^3 - 6x^2 + 5x\\) : \\(f''(x) = 6x - 12\\), inflexion en \\(x = 2\\).", "\\(f(x) = x^4 - 6x^2\\) : \\(f''(x) = 12x^2 - 12\\), inflexions en \\(x = \\pm 1\\)."] },
+predict: { q: "La courbe de \\(f(x) = x^3\\) est tournée vers le bas pour \\(x < 0\\) et vers le haut pour \\(x > 0\\). Que vaut \\(f''(0)\\) ?", choices: ["0", "3", "6"], good: 0,
+why: "f'(x) = 3x², f''(x) = 6x : f''(0) = 0, et f'' passe de − à + en 0. C'est un point d'inflexion." },
+defis: ["\\(f(x) = x^3 - 6x^2 + 5x\\). En quelle abscisse a-t-elle un point d'inflexion ?", "\\(f(x) = x^4 - 6x^2\\). Quelle est la plus grande abscisse d'un point d'inflexion ?"],
+play: toi(["f'(x) = 3x² − 12x + 5, puis f''(x) = 6x − 12 : résous f''(x) = 0", "f''(x) = 12x² − 12 : résous f''(x) = 0"],
+[W(2, "f''(x) = 6x − 12 s'annule en 2 et change de signe : inflexion en x = 2."), W(1, "12x² − 12 = 0 pour x = −1 ou x = 1 (f'' change de signe en chacun) : la plus grande est 1.")]),
+},
+combi: {
+retiens: { regle: "L'ordre compte (podium) : \\(n(n - 1)(n - 2) \\ldots\\). L'ordre ne compte pas (groupe) : on divise par le nombre d'ordres d'un même groupe, \\(k!\\) : \\(\\binom{n}{k}\\).", exemple: ["Podium avec 6 finalistes : \\(6 \\cdot 5 \\cdot 4 = 120\\).", "3 délégués parmi 7 : \\(\\binom{7}{3} = \\frac{7 \\cdot 6 \\cdot 5}{3!} = 35\\)."] },
+predict: { q: "Trois coureurs A, B et C. Combien d'ordres d'arrivée sont possibles ?", choices: ["6", "3", "9"], good: 0,
+why: "ABC, ACB, BAC, BCA, CAB, CBA : 3 choix pour la 1re place, 2 pour la 2e, 1 pour la 3e, soit 3 · 2 · 1 = 6." },
+defis: ["6 athlètes disputent une finale. Combien de podiums (or, argent, bronze) sont possibles ?", "Combien de groupes de 3 délégués (sans rôle particulier) peut-on former dans un groupe de 7 élèves ?"],
+play: toi(["6 choix pour l'or, puis 5 pour l'argent, puis 4 pour le bronze", "Si l'ordre comptait : 7 · 6 · 5. Chaque groupe est compté 3! = 6 fois"],
+[W(120, "6 · 5 · 4 = 120 : ici l'ordre compte."), W(35, "7 · 6 · 5 = 210 ordres, divisés par 3! = 6 : 35 groupes.")]),
+},
+probaxiomes: {
+retiens: { regle: "Issues équiprobables : \\(P(A) = \\frac{\\text{cas favorables}}{\\text{cas possibles}}\\). Réunion : \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\).", exemple: ["Deux dés, somme 7 : 6 couples sur 36, \\(P = \\frac{1}{6}\\).", "\\(P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7\\)"] },
+predict: { q: "On lance deux dés et on additionne. Quelle somme est la plus probable ?", choices: ["7", "12", "elles sont toutes aussi probables"], good: 0,
+why: "7 s'obtient de 6 façons (1 + 6, 2 + 5, …, 6 + 1) ; 12 d'une seule (6 + 6). Les 36 couples sont équiprobables, pas les sommes." },
+defis: ["On lance deux dés. Probabilité d'obtenir une somme de 7 ? (fraction acceptée)", "\\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\) et \\(P(A \\cap B) = 0{,}2\\). Que vaut \\(P(A \\cup B)\\) ?"],
+play: toi(["Compte les couples (dé 1 ; dé 2) de somme 7 parmi les 36", "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"],
+[W(1 / 6, "6 couples sur 36 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1). P = 6/36 = 1/6."), W(0.7, "0,5 + 0,4 − 0,2 = 0,7 : l'intersection est retirée une fois.")]),
+},
+probarbre: {
+retiens: { regle: "Le long d'un chemin de l'arbre, on multiplie les probabilités. Avec remise, l'urne est la même au 2e tirage ; sans remise, il y a un objet de moins.", exemple: ["3 rouges, 2 bleues, avec remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{3}{5} = 0{,}36\\).", "Sans remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{2}{4} = 0{,}3\\)."] },
+predict: { q: "Une urne contient 2 boules rouges et 3 bleues. On tire deux boules avec remise. La probabilité de tirer deux rouges vaut…", choices: ["2/5 · 2/5 = 0,16", "2/5 + 2/5", "2/5"], good: 0,
+why: "Sur l'arbre, le chemin rouge puis rouge a la probabilité 2/5 · 2/5 : le long d'un chemin, on multiplie." },
+defis: ["Urne : 3 boules rouges et 2 bleues. Deux tirages avec remise : probabilité de tirer deux rouges ?", "Même urne, deux tirages sans remise : probabilité de tirer deux rouges ?"],
+play: toi(["Avec remise, chaque tirage donne rouge avec la probabilité 3/5", "Sans remise : 3/5 au 1er tirage, puis il reste 2 rouges sur 4"],
+[W(0.36, "3/5 · 3/5 = 9/25 = 0,36."), W(0.3, "3/5 · 2/4 = 6/20 = 0,3 : moins qu'avec remise.")]),
+},
+});
 })();
 
 
@@ -1072,1029 +735,617 @@ Object.assign(VISU, { arbre, homothetie, sci, tableau });
 
 
 
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
-const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
-const par = (v, d = 2) => (v < 0 ? "(" + nb(v, d) + ")" : nb(v, d));
-
-const terme = (c, s, first) => { if (!c) return ""; const a = Math.abs(c), v = s && a === 1 ? "" : nb(a, 3); return (first ? (c < 0 ? "−" : "") : c < 0 ? " − " : " + ") + v + s; };
-const poly = (a, b, c) => (terme(a, "x²", true) + terme(b, "x", !a) + terme(c, "", !a && !b)) || "0";
-const poly3 = (a, b, c) => poly(+(+a).toFixed(3), +(+b).toFixed(3), +(+c).toFixed(3));
-
-const courbe = (f, X, Y, x0, x1, y0, y1, n = 240) => { const out = []; let cur = [];
-for (let i = 0; i <= n; i++) { const x = x0 + ((x1 - x0) * i) / n, y = f(x);
-if (isFinite(y) && y >= y0 && y <= y1) cur.push([X(x), Y(y)]); else { if (cur.length > 1) out.push(cur); cur = []; } }
-if (cur.length > 1) out.push(cur); return out; };
-const grille = (X, Y, x0, x1, y0, y1, pas = 1) => { let g = "";
-for (let i = Math.ceil(x0); i <= x1; i += pas) g += L(X(i), Y(y0), X(i), Y(y1), "f-grid", 0.5);
-for (let j = Math.ceil(y0); j <= y1; j += pas) g += L(X(x0), Y(j), X(x1), Y(j), "f-grid", 0.5);
-return g + L(X(x0), Y(0), X(x1), Y(0), "f-line", 1.2) + L(X(0), Y(y0), X(0), Y(y1), "f-line", 1.2); };
 
 
+(function () {
+
+const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
+const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+const plain = (html) => `<div class="act-out">${html}</div>`;
+const parseNum = (s) => Number(String(s).replace(/,/g, ".").replace(/−/g, "-").replace(/\s|'/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/, (m, u, w) => String(u / w)));
+
+const tri = (p) => "(" + p.map(nb).join(" ; ") + ")";
 
 
-const parabole = (box) => {
-const st = { m: "abc", a: 1, b: 2, c: -3, h: -1, k: -4 };
-const XA = -10, XB = 10, YA = -8, YB = 8, u = 15, X = (x) => 10 + (x - XA) * u, Y = (y) => 6 + (YB - y) * u;
-box.innerHTML = `<p class="vz-sens">Bouge un paramètre et regarde ce qui change : l'ouverture, le sommet, les zéros (là où la parabole coupe l'axe des x).</p>
-      <div class="seg vz-mode" role="group" aria-label="écriture">${[["abc", "y = ax² + bx + c"], ["can", "y = a(x − h)² + k"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 252" role="img" aria-label="parabole dans un repère, son sommet et ses zéros"></svg>
-      <label class="vz-range vz-p1"><span class="small muted">a</span><input type="range" min="-2" max="2" step="0.5" value="1" aria-label="a"></label>
-      <label class="vz-range vz-p2"><span class="small muted">b</span><input type="range" min="-6" max="6" step="1" value="2" aria-label="b"></label>
-      ${ctlHtml({ lab: "c", min: -6, max: 6, step: 1, val: st.c })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), r1 = box.querySelector(".vz-p1 input"), r2 = box.querySelector(".vz-p2 input"), r3 = box.querySelector(".vz-ctl input");
-const l1 = box.querySelector(".vz-p1 span"), l2 = box.querySelector(".vz-p2 span"), l3 = box.querySelector(".vz-ctl .vz-range span");
+const rq = (n) => { const r = Math.sqrt(n); return Math.abs(r - Math.round(r)) < 1e-9 ? " = " + nb(Math.round(r)) : " ≈ " + nb(+r.toFixed(2)); };
+const rt = (n) => { const r = Math.sqrt(n); return Math.abs(r - Math.round(r)) < 1e-9 ? nb(Math.round(r)) : "√" + nb(n) + " ≈ " + nb(+r.toFixed(2)); };
 
-const coef = () => st.m === "abc" ? [st.a, st.b, st.c] : [st.a, -2 * st.a * st.h, st.a * st.h * st.h + st.k];
-const ctl = { st, kind: "parabole", coef, X, Y };
-const draw = () => {
-const [a, b, c] = coef(), f = (x) => a * x * x + b * x + c, cs = st.m === "can";
-let g = grille(X, Y, XA, XB, YA, YB);
-for (const i of [-8, -4, 4, 8]) g += T(X(i), Y(0) + 12, nb(i), "middle", 9, "f-txt muted f-tick");
-for (const j of [-4, 4]) g += T(X(0) - 4, Y(j) + 3, nb(j), "end", 9, "f-txt muted f-tick");
-for (const pts of courbe(f, X, Y, XA, XB, YA - 0.5, YB + 0.5)) g += `<polyline points="${P(pts)}" class="f-blue vz-parab" stroke-width="2.4" fill="none"/>`;
-let txt = "";
-if (!a) {
-txt = `<div>a = 0 : y = ${poly(0, b, c)}, il n'y a plus de x² : <b>ce n'est plus une parabole</b>${b ? ", c'est une droite" : ""}.</div>`;
-} else {
-const h = -b / (2 * a), k = f(h), D = b * b - 4 * a * c, dans = h >= XA && h <= XB && k >= YA && k <= YB;
-g += L(X(h), Y(YA), X(h), Y(YB), "f-grid", 1.2, "5 4");
-const zs = Math.abs(D) < 1e-9 ? [h] : D > 0 ? [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)].sort((s, t) => s - t) : [];
-for (const z of zs) if (z >= XA && z <= XB) g += `<circle cx="${X(z).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="5" class="vz-zero" data-x="${+z.toFixed(9)}"/>`;
-if (dans) g += `<circle cx="${X(h).toFixed(1)}" cy="${Y(k).toFixed(1)}" r="5" class="f-dot vz-sommet" data-x="${+h.toFixed(9)}" data-y="${+k.toFixed(9)}"/>` + T(X(h) + 8, Y(k) + (a > 0 ? 16 : -8), "S", "start", 13, "f-txt vz-lab f-halo-t");
-const ent = (v) => Math.abs(v - Math.round(v * 100) / 100) < 1e-7,  zt = (z) => (ent(z) ? "= " : "≈ ") + nb(z);
-const eq = cs ? `y = ${a === 1 ? "" : a === -1 ? "−" : nb(a)}${st.h ? "(x " + (st.h > 0 ? "− " : "+ ") + nb(Math.abs(st.h)) + ")²" : "x²"}${st.k ? (st.k > 0 ? " + " : " − ") + nb(Math.abs(st.k)) : ""}` : "y = " + poly(a, b, c);
-txt = `<div class="vz-eq"><b>${eq}</b>${cs ? ` <span class="small muted">(développée : y = ${poly3(a, b, c)})</span>` : ""}</div>`
-+ `<div class="small">① a = ${nb(a)} ${a > 0 ? "> 0 : ouverte vers le haut ∪" : "< 0 : ouverte vers le bas ∩"}${Math.abs(a) > 1 ? ", plus étroite que x²" : Math.abs(a) < 1 ? ", plus large que x²" : ""}</div>`
-+ (cs ? `<div class="small">② le sommet se lit dans l'écriture : <b>S(${nb(st.h)} ; ${nb(st.k)})</b>${dans ? "" : " (hors de la figure)"}</div>`
-: `<div class="small">② sommet : x = −b ÷ (2a) = ${nb(-b)} ÷ ${par(2 * a)} = ${nb(h)}, y = ${nb(k)} : <b>S(${nb(h)} ; ${nb(k)})</b>${dans ? "" : " (hors de la figure)"}</div>`)
-+ `<div class="small">③ Δ = b² − 4ac = ${par(b, 3)}² − 4 · ${par(a)} · ${par(c, 3)} = <b class="vz-delta">${nb(D, 4)}</b></div>`
-+ `<div>${D > 1e-9 ? `Δ > 0 : <b>deux zéros</b>, x₁ ${zt(zs[0])} et x₂ ${zt(zs[1])}`
-: Math.abs(D) < 1e-9 ? `Δ = 0 : <b>un seul zéro</b>, x = ${nb(h)} : le sommet touche l'axe des x`
-: `Δ < 0 : <b>aucun zéro</b> : la parabole ne touche pas l'axe des x`}</div>`;
+const sg = (v) => (v < 0 ? " − " + nb(-v) : " + " + nb(v));
+const par = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+const add = (a, b) => a.map((v, i) => v + b[i]), mul = (k, a) => a.map((v) => k * v), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+
+let UID = 0;
+const graph = (o) => {
+const W = 320, m = 6, ml = m + (o.pad || 0), xr = o.xr, yr = o.yr, ux = (W - m - ml) / (xr[1] - xr[0]);
+const H = o.H || 230, uy = (H - 2 * m) / (yr[1] - yr[0]);
+const X = (v) => +(ml + (v - xr[0]) * ux).toFixed(1), Y = (v) => +(H - m - (v - yr[0]) * uy).toFixed(1), id = "c34b" + ++UID;
+const gx = o.gx || 1, gy = o.gy || 1, lx = o.lx || gx * 2, ly = o.ly || gy * 2, fy = o.fy || nb, fx = o.fx || nb;
+let g = "", c = "";
+for (let v = Math.ceil(xr[0] / gx) * gx; v <= xr[1] + 1e-9; v += gx) g += L(X(v), Y(yr[0]), X(v), Y(yr[1]), "f-grid", 0.7);
+for (let v = Math.ceil(yr[0] / gy) * gy; v <= yr[1] + 1e-9; v += gy) g += L(X(xr[0]), Y(v), X(xr[1]), Y(v), "f-grid", 0.7);
+const y0 = Math.min(Math.max(0, yr[0]), yr[1]), x0 = Math.min(Math.max(0, xr[0]), xr[1]);
+g += L(X(xr[0]), Y(y0), X(xr[1]), Y(y0), "f-line", 1.2) + L(X(x0), Y(yr[0]), X(x0), Y(yr[1]), "f-line", 1.2);
+let tk = "";
+for (let v = Math.ceil(xr[0] / lx) * lx; v <= xr[1] + 1e-9; v += lx) if (Math.abs(v) > 1e-9 && v < xr[1] - 1e-9) tk += T(X(v), Math.min(Y(y0) + 13, H - 2), fx(+v.toFixed(6)), "middle", 10, "f-txt f-tick");
+for (let v = Math.ceil(yr[0] / ly) * ly; v <= yr[1] + 1e-9; v += ly) if (Math.abs(v) > 1e-9 && v < yr[1] - 1e-9) tk += T(Math.max(X(x0) - 4, o.pad ? ml - 3 : 24), Y(v) + 3.5, fy(+v.toFixed(6)), "end", 10, "f-txt f-tick");
+for (const [P, cls, op] of o.polys || []) c += `<polygon points="${P.map(([x, y]) => X(x) + "," + Y(Math.max(yr[0], Math.min(yr[1], y)))).join(" ")}" class="${cls || "f-fill2"}" style="stroke:none;opacity:${op || 0.7}"/>`;
+const span = yr[1] - yr[0];
+for (const F of o.fns || []) {
+const a = Math.max(xr[0], F.from ?? -Infinity), b = Math.min(xr[1], F.to ?? Infinity), N = 300; let d = "", prev = null;
+for (let i = 0; i <= N; i++) { const x = a + ((b - a) * i) / N, y = F.f(x);
+if (!isFinite(y) || y < yr[0] - span || y > yr[1] + span || (prev !== null && Math.abs(y - prev) > span)) { prev = null; continue; }
+d += (prev === null ? "M" : "L") + X(x) + "," + Y(y) + " "; prev = y; }
+if (d) c += `<path d="${d}" class="${F.cls || "f-blue"}" fill="none" stroke-width="${F.w || 2.4}"${F.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
 }
-svg.innerHTML = g; out.innerHTML = txt;
-const v = cs ? [st.a, st.h, st.k] : [st.a, st.b, st.c], nm = cs ? ["a", "h", "k"] : ["a", "b", "c"];
-[l1, l2, l3].forEach((e, i) => (e.textContent = nm[i] + " = " + nb(v[i])));
-if (+r1.value !== v[0]) r1.value = v[0]; if (+r2.value !== v[1]) r2.value = v[1]; if (+r3.value !== v[2]) r3.value = v[2];
-};
-const q = (v, p, lo, hi) => Math.max(lo, Math.min(hi, Math.round(+v / p) * p)) + 0;
-
-const set = (...v) => {
-if (v.length === 1) { if (st.m === "abc") st.c = q(v[0], 1, -6, 6); else st.k = q(v[0], 0.5, -6, 6); }
-else { st.a = q(v[0], 0.5, -2, 2); if (st.m === "abc") { st.b = q(v[1], 1, -6, 6); st.c = q(v[2], 1, -6, 6); } else { st.h = q(v[1], 0.5, -4, 4); st.k = q(v[2], 0.5, -6, 6); } }
-draw(); };
-
-const mode = (m) => {
-if (m === st.m) return;
-if (m === "can" && st.a) { st.h = q(-st.b / (2 * st.a), 0.5, -4, 4); st.k = q(st.c - (st.b * st.b) / (4 * st.a), 0.5, -6, 6); }
-if (m === "abc") { const [, b, c] = coef(); st.b = q(b, 1, -6, 6); st.c = q(c, 1, -6, 6); }
-st.m = m; press(box, ".vz-mode", m);
-const can = m === "can"; r2.setAttribute("aria-label", can ? "h" : "b"); r3.setAttribute("aria-label", can ? "k" : "c");
-r2.min = can ? -4 : -6; r2.max = can ? 4 : 6; r2.step = can ? 0.5 : 1; r3.step = can ? 0.5 : 1;
-draw(); };
-segOn(box, ".vz-mode", mode);
-r1.addEventListener("input", () => { st.a = q(r1.value, 0.5, -2, 2); draw(); });
-r2.addEventListener("input", () => { if (st.m === "abc") st.b = q(r2.value, 1, -6, 6); else st.h = q(r2.value, 0.5, -4, 4); draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: -6, max: 6, dur: 8, pas: 0.5 }, () => (st.m === "abc" ? st.c : st.k), set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const cercletrig = (box) => {
-const st = { t: calme() ? 120 : 0, m: "sin" }, R = 56, CX = 64, CY = 80, GX = 136, GW = 176, gx = (t) => GX + (t / 360) * GW;
-box.innerHTML = `<p class="vz-sens">Le point M tourne sur un cercle de rayon 1. Son abscisse, c'est le cosinus ; son ordonnée, c'est le sinus.</p>
-      <div class="seg vz-mode" role="group" aria-label="courbe">${[["sin", "Sinus"], ["cos", "Cosinus"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 160" role="img" aria-label="cercle trigonométrique et courbe qui se déroule"></svg>
-      ${ctlHtml({ lab: "Angle θ", min: 0, max: 360, step: 5, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const ctl = { st, kind: "cercletrig", R, CX, CY, GX, GW };
-const draw = () => {
-const t = st.t, r = (t * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r), mx = CX + R * c, my = CY - R * s, sinM = st.m === "sin";
-const f = sinM ? Math.sin : Math.cos, v = sinM ? s : c;
-let g = "";
-
-g += L(CX - R - 8, CY, CX + R + 8, CY, "f-line", 1.2) + L(CX, CY - R - 8, CX, CY + R + 8, "f-line", 1.2);
-g += `<circle cx="${CX}" cy="${CY}" r="${R}" class="f-grid vz-cercle" stroke-width="1.6" fill="none"/>`;
-g += T(CX + R + 3, CY + 12, "1", "start", 9, "f-txt muted f-tick") + T(CX - R - 3, CY + 12, "−1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY - R - 2, "1", "end", 9, "f-txt muted f-tick") + T(CX - 4, CY + R + 9, "−1", "end", 9, "f-txt muted f-tick");
-
-if (t > 0 && t < 360) { const ra = 15; g += `<path d="M ${CX + ra} ${CY} A ${ra} ${ra} 0 ${t > 180 ? 1 : 0} 0 ${(CX + ra * c).toFixed(1)} ${(CY - ra * s).toFixed(1)}" class="f-accent" fill="none" stroke-width="1.6"/>`; }
-g += L(CX, CY, mx, my, "f-line", 1.4);
-
-g += L(mx, my, mx, CY, "f-grid", 1.2, "3 3") + L(mx, my, CX, my, "f-grid", 1.2, "3 3");
-g += `<line x1="${CX}" y1="${CY}" x2="${mx.toFixed(2)}" y2="${CY}" class="f-blue vz-cos" stroke-width="${sinM ? 3.4 : 4.4}" data-v="${+c.toFixed(9)}"/>`;
-g += `<line x1="${CX}" y1="${CY}" x2="${CX}" y2="${my.toFixed(2)}" class="vz-courbe vz-sin" stroke-width="${sinM ? 4.4 : 3.4}" data-v="${+s.toFixed(9)}"/>`;
-g += `<circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="5" class="f-dot vz-m" data-x="${+c.toFixed(9)}" data-y="${+s.toFixed(9)}"/>` + T(mx - 11 * c - 9 * s, my + 11 * s - 9 * c + 4, "M", "middle", 12, "f-txt vz-lab f-halo-t");
-
-g += L(GX, CY, GX + GW + 4, CY, "f-line", 1.2) + L(GX, CY - R - 8, GX, CY + R + 8, "f-line", 1.2) + L(GX - 3, CY - R, GX + GW, CY - R, "f-grid", 0.6, "2 3") + L(GX - 3, CY + R, GX + GW, CY + R, "f-grid", 0.6, "2 3");
-for (const a of [90, 180, 270, 360]) g += L(gx(a), CY - 3, gx(a), CY + 3, "f-line", 1.2) + T(gx(a), CY + 14, a + "°", "middle", 9, "f-txt muted f-tick");
-g += T(GX + GW, CY - R - 12, "θ ↦ " + (sinM ? "sin θ" : "cos θ"), "end", 11, sinM ? "f-txt vz-lab" : "f-txt f-blue");
-
-const pts = (a0, a1) => { const q = []; for (let a = a0; a <= a1 + 1e-9; a += 2.5) q.push([gx(a), CY - R * f((a * Math.PI) / 180)]); return q; };
-g += `<polyline points="${P(pts(0, 360))}" class="f-grid" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>`;
-if (t > 0) g += `<polyline points="${P(pts(0, t))}" class="${sinM ? "vz-courbe" : "f-blue"} vz-trace" fill="none" stroke-width="2.4"/>`;
-
-
-const px = gx(t), py = CY - R * v;
-if (sinM) g += L(mx, my, px, py, "f-grid", 1.2, "4 3");
-g += `<line x1="${px.toFixed(2)}" y1="${CY}" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="${sinM ? "vz-courbe" : "f-blue"} vz-report" stroke-width="3" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
-g += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4" class="f-dot vz-pc" data-t="${t}" data-v="${+v.toFixed(9)}"/>`;
-svg.innerHTML = g;
-const sg = (x) => (Math.abs(x) < 1e-9 ? "= 0" : x > 0 ? "> 0" : "< 0"), q = t % 90 === 0 ? 0 : Math.floor((t % 360) / 90) + 1;
-const ou = (x, pos, neg) => (Math.abs(x) < 1e-9 ? "sur l'axe" : x > 0 ? pos : neg);
-lab.textContent = "Angle θ = " + t + "°";
-out.innerHTML = `<div class="small">① M a tourné de <b>θ = ${t}°</b> depuis le point (1 ; 0), dans le sens inverse des aiguilles d'une montre${q ? " (" + q + "e quadrant)" : ""}</div>`
-+ `<div class="small">② on projette M sur l'axe horizontal : <b>cos θ</b> = abscisse de M, ${ou(c, "à droite de O", "à gauche de O")} : cos θ <span class="vz-sc">${sg(c)}</span></div>`
-+ `<div class="small">③ on projette M sur l'axe vertical : <b>sin θ</b> = ordonnée de M, ${ou(s, "au-dessus de O", "au-dessous de O")} : sin θ <span class="vz-ss">${sg(s)}</span></div>`
-+ `<div class="small">④ on reporte ${sinM ? "sin θ" : "cos θ"} sur le graphe, à la verticale de θ : la courbe se déroule</div>`
-+ (t >= 360 ? `<div><b class="vz-v">Un tour complet : M revient au départ, la courbe recommence. Période 360°.</b></div>` : `<div class="small muted">cos θ et sin θ restent entre −1 et 1 : M ne sort jamais du cercle.</div>`);
-if (+rg.value !== t) rg.value = t;
-};
-const set = (v) => { st.t = Math.max(0, Math.min(360, Math.round(+v / 5) * 5)); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 360, dur: 10, pas: 5 }, () => st.t, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-const vecteurs = (box) => {
-const U = [5, 1], V = [2, 4], W = [2, 1], A = [1, 1], O2 = [5, 3], st = { m: "para", p: calme() ? 300 : 0, k: calme() ? 2 : -2 };
-const XA = -1, XB = 11, YA = -1, YB = 7, u = 26, X = (x) => 4 + (x - XA) * u, Y = (y) => 6 + (YB - y) * u;
-const vec = (t) => `<span class="vz-vec">${t}</span>`;
-box.innerHTML = `<p class="vz-sens">Un vecteur, c'est un déplacement : une direction, un sens, une longueur. On peut le déplacer sans le changer.</p>
-      <div class="seg vz-mode" role="group" aria-label="opération">${[["para", "Parallélogramme"], ["chasles", "Chasles"], ["k", "k · u"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="vecteurs dans un quadrillage"></svg>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const ctl = { st, kind: "vecteurs", U, V, W, A, O2, X, Y };
-const cl = (v) => Math.max(0, Math.min(1, v)), ease = (e) => e * e * (3 - 2 * e);
-
-const fl = (p, q, cls, w, id) => { const x1 = X(p[0]), y1 = Y(p[1]), x2 = X(q[0]), y2 = Y(q[1]), d = Math.hypot(x2 - x1, y2 - y1);
-const dat = id ? ` data-id="${id}" data-a="${p.map((z) => +z.toFixed(9))}" data-b="${q.map((z) => +z.toFixed(9))}"` : "";
-if (d < 1) return `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3.5" class="${cls} vz-fl"${dat}/>`;
-const ex = (x2 - x1) / d, ey = (y2 - y1) / d, hl = Math.min(11, d * 0.45), hw = hl * 0.5, bx = x2 - ex * hl, by = y2 - ey * hl;
-return `<g class="vz-fl"${dat}><line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="${cls}" stroke-width="${w}"/><polygon points="${P([[x2, y2], [bx - ey * hw, by + ex * hw], [bx + ey * hw, by - ex * hw]])}" class="${cls}" stroke-width="1"/></g>`; };
-
-const nom = (x, y, t, cls) => { const w = t.length * 6.4; return T(x, y, t, "middle", 13, "f-txt vz-lab f-halo-t " + cls) + `<g class="${cls}">` + L(x - w / 2, y - 13, x + w / 2, y - 13, cls, 1.3) + `<polygon points="${P([[x + w / 2 + 3, y - 13], [x + w / 2 - 2, y - 16], [x + w / 2 - 2, y - 10]])}" class="${cls}"/></g>`; };
-const add = (p, q, t = 1) => [p[0] + t * q[0], p[1] + t * q[1]];
-const pt = (p, n, dx, dy) => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" class="f-dot"/>` + T(X(p[0]) + dx, Y(p[1]) + dy, n, "middle", 12, "f-txt vz-lab f-halo-t");
-const mode = (m) => {
-st.m = m; press(box, ".vz-mode", m);
-const k = m === "k"; rg.min = k ? -2 : 0; rg.max = k ? 2 : 300; rg.step = k ? 0.5 : 1; o.min = +rg.min; o.max = +rg.max; o.pas = k ? 0.5 : 1;
-if (!k) st.p = calme() ? 300 : 0; draw(); };
-const draw = () => {
-let g = "";
-for (let i = XA; i <= XB; i++) g += L(X(i), Y(YA), X(i), Y(YB), "f-grid", 0.5);
-for (let j = YA; j <= YB; j++) g += L(X(XA), Y(j), X(XB), Y(j), "f-grid", 0.5);
-let txt = "";
-if (st.m === "k") {
-const k = st.k, ku = [k * W[0], k * W[1]];
-g += fl(O2, add(O2, W), "vz-vu", 2, "u") + nom(X(O2[0] + 1), Y(O2[1] + 0.5) - 10, "u", "vz-vu");
-if (k) g += fl(O2, add(O2, ku), "vz-vs", 3.6, "ku") + nom(X(O2[0] + ku[0] / 2) + 16 * (k < 0 ? -1 : 1), Y(O2[1] + ku[1] / 2) + 22, "k·u", "vz-vs");
-g += pt(O2, "", 0, 0);
-const kt = nb(k), ak = Math.abs(k);
-lab.textContent = "k = " + kt;
-txt = `<div class="small">① ${vec("u")} = (${W[0]} ; ${W[1]})</div>`
-+ `<div class="small">② on multiplie chaque composante par k = ${kt} : k · ${vec("u")} = (${kt} · ${W[0]} ; ${kt} · ${W[1]}) = <b class="vz-ku">(${nb(ku[0])} ; ${nb(ku[1])})</b></div>`
-+ (k === 0 ? `<div>k = 0 : le vecteur nul, aucun déplacement.</div>`
-: `<div>③ ${k > 0 ? "k > 0 : même sens que " + vec("u") : "k < 0 : <b>sens contraire</b> de " + vec("u")}, même direction ; longueur × ${nb(ak)}${ak > 1 ? " (plus long)" : ak < 1 ? " (plus court)" : " (même longueur)"}</div>`);
-} else {
-const p = st.p, e1 = ease(cl(p / 100)), e2 = ease(cl((p - 100) / 100)), fin = p >= 200, B = add(A, U), C = add(B, V), S = add(U, V);
-lab.textContent = "Étapes";
-if (st.m === "para") {
-const D = add(A, V);
-if (p > 0) { g += fl(add(A, U, e1), add(add(A, U, e1), V), "vz-vv vz-copie", 2, "v2") + fl(add(A, V, e1), add(add(A, V, e1), U), "vz-vu vz-copie", 2, "u2"); }
-g += fl(A, B, "vz-vu", 2.6, "u") + fl(A, D, "vz-vv", 2.6, "v");
-if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
-g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "u", "vz-vu") + nom(X(A[0] + V[0] / 2) - 14, Y(A[1] + V[1] / 2), "v", "vz-vv");
-if (fin) g += nom(X(A[0] + 3.5) - 6, Y(A[1] + 2.5) - 8, "u + v", "vz-vs");
-g += pt(A, "A", -9, 4);
-const L1 = ["① " + vec("u") + " et " + vec("v") + " partent du même point A",
-"② on recopie " + vec("v") + " au bout de " + vec("u") + ", et " + vec("u") + " au bout de " + vec("v") + " : un parallélogramme",
-"③ la diagonale issue de A, c'est " + vec("u") + " + " + vec("v")];
-txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
-} else {
-const vb = add(A, U, e1);
-g += fl(A, B, "vz-vu", 2.6, "u") + fl(vb, add(vb, V), "vz-vv", 2.6, "v");
-if (p > 100) g += fl(A, add(A, S, e2), "vz-vs", 3.4, "s");
-g += nom(X(A[0] + U[0] / 2), Y(A[1] + U[1] / 2) + 24, "AB", "vz-vu") + nom(X(vb[0] + V[0] / 2) + 18, Y(vb[1] + V[1] / 2) + 4, "BC", "vz-vv");
-if (fin) g += nom(X(A[0] + 3.5) - 16, Y(A[1] + 2.5) - 8, "AC", "vz-vs");
-g += pt(A, "A", -9, 4) + pt(B, "B", 9, 14) + (p >= 100 ? pt(C, "C", 0, -9) : "");
-const L1 = ["① " + vec("AB") + " = " + vec("u") + " : on va de A à B",
-"② on place " + vec("v") + " au bout de " + vec("u") + " : " + vec("BC") + " = " + vec("v") + ", on va de B à C",
-"③ de A à C directement : " + vec("AB") + " + " + vec("BC") + " = " + vec("AC") + " (relation de Chasles)"];
-txt = L1.slice(0, p <= 0 ? 1 : p < 100 ? 2 : 3).map((t) => `<div class="small">${t}</div>`).join("");
+for (const [x, cls] of o.vl || []) c += L(X(x), Y(yr[0]), X(x), Y(yr[1]), cls || "f-accent", 1.6, "6 4");
+for (const [y, cls] of o.hl || []) c += L(X(xr[0]), Y(y), X(xr[1]), Y(y), cls || "f-accent", 1.6, "6 4");
+for (const [x1, y1, x2, y2, cls, w, dash] of o.segs || []) c += L(X(x1), Y(y1), X(x2), Y(y2), cls || "f-line", w || 1.6, dash);
+let p = "";
+for (const [x, y, lab, cls, pos] of o.pts || []) {
+if (x < xr[0] || x > xr[1] || y < yr[0] || y > yr[1]) continue;
+p += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${cls || "f-dot"}"/>`;
+if (lab) { const left = pos === "l" || (pos !== "r" && X(x) > W - 90); p += T(X(x) + (left ? -8 : 8), Y(y) + (pos === "b" ? 16 : -7), lab, left ? "end" : "start", 12); }
 }
-if (fin) txt += `<div class="small">④ composantes : ${vec("u")} + ${vec("v")} = (${U[0]} + ${V[0]} ; ${U[1]} + ${V[1]}) = <b class="vz-somme">(${S[0]} ; ${S[1]})</b> : ${S[0]} carreaux à droite, ${S[1]} vers le haut</div>`
-+ `<div><b class="vz-v">${st.m === "para" ? "Les deux chemins (u puis v, v puis u) arrivent au même point" : "Bout à bout : on enchaîne les déplacements"} : ${vec("u")} + ${vec("v")} = (${S[0]} ; ${S[1]})</b></div>`;
-else if (p <= 0) txt += `<div class="small muted">${vec("u")} = (${U[0]} ; ${U[1]}), ${vec("v")} = (${V[0]} ; ${V[1]}). ▶ ou le curseur</div>`;
+for (const [x, y, t, a] of o.txt || []) p += T(X(x), Y(y), t, a || "middle", 11);
+return svg(W, H, `<defs><clipPath id="${id}"><rect x="${ml}" y="${m}" width="${W - m - ml}" height="${H - 2 * m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${tk}${p}`, o.lab || "repère");
+};
+
+
+const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
+const hunt0 = (o) => (box, onWin) => {
+let x = null, step = 0;
+const draw = () => {
+const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
+box.innerHTML = fig + actAnswerHtml(o.label || "Ta réponse") + (o.note ? `<div class="small muted">${o.note}</div>` : "");
+const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-");
+const go = () => { const v = parseNum(inp.value); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+x = v; draw(); if (!check()) { const mm = typeof o.miss === "function" ? o.miss(x, s) : o.miss; $hint(box, mm || "Pas encore : regarde la figure, puis recalcule."); } };
+actAnswerBind(box, go);
+};
+const check = () => { if (step >= o.wins.length) return false; const mm = o.wins[step](x); if (mm) { onWin(step, mm); step++; x = null; draw(); return true; } return false; };
+draw();
+};
+const W = (target, msg, tol = 1e-9) => (x) => (Math.abs(x - target) <= tol ? msg : "");
+
+
+
+
+const slide = (o) => (box, onWin) => {
+let step = 0, st = null, asking = false;
+const start = () => {
+st = Object.assign({}, o.init(step)); asking = false;
+const cs = o.ctl(step);
+box.innerHTML = `<div class="s2c-fig"></div>` + cs.map((c) => `<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("") +
+`<div class="act-out s2c-out" aria-live="polite"></div><div class="s2c-ask"></div><div class="small muted">${o.note || "Fais glisser " + (cs.length > 1 ? "les curseurs" : "le curseur") + " : on vérifie quand tu lâches."}</div>`;
+box.querySelectorAll('input[type="range"]').forEach((inp) => {
+inp.oninput = () => { if (asking) { inp.value = st[inp.dataset.k]; return; } st[inp.dataset.k] = +inp.value; refresh(); };
+inp.onchange = () => { if (asking) return; st[inp.dataset.k] = +inp.value; refresh(); check(); };
+});
+refresh();
+};
+const refresh = () => {
+box.querySelector(".s2c-fig").innerHTML = o.fig(st, step);
+box.querySelectorAll(".s2c-v").forEach((b) => (b.textContent = o.fmt ? o.fmt(b.dataset.k, st[b.dataset.k], step) : nb(st[b.dataset.k])));
+box.querySelector(".s2c-out").innerHTML = o.out(st, step);
+};
+const win = (mm) => { onWin(step, mm); step++; if (step < o.goal.length) start(); else { asking = true; box.querySelector(".s2c-ask").innerHTML = ""; } };
+const check = () => {
+if (asking || step >= o.goal.length) return;
+const mm = o.goal[step](st);
+if (!mm) { const t = o.miss && o.miss(st, step); if (t) $hint(box, t); else { const el = box.querySelector(".act-hint"); if (el) el.textContent = ""; } return; }
+const A = o.ask && o.ask[step];
+if (!A) { win(mm); return; }
+asking = true; const el = box.querySelector(".act-hint"); if (el) el.textContent = "";
+const ab = box.querySelector(".s2c-ask");
+ab.innerHTML = `<div class="act-out" style="margin-top:6px"><b>✓ ${mm}</b></div><div class="small" style="margin:6px 0"><b>À toi, sans la figure :</b> ${A.q}</div>${actAnswerHtml("")}`;
+if (typeof typeset === "function" && /\\\(/.test(A.q)) typeset(ab);
+const inp = ab.querySelector("input"), go = () => { const v = parseNum(inp.value);
+if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre (fraction acceptée, par exemple 3/2)."); return; }
+if (Math.abs(v - A.ans) <= (A.tol || 1e-9)) win(A.ok); else $hint(box, A.no || "Pas encore : reprends le raisonnement de la figure."); };
+actAnswerBind(ab, go);
+};
+start();
+};
+
+
+
+
+
+const CA = Math.cos(Math.PI / 6), SA = Math.sin(Math.PI / 6), CB = Math.cos(Math.PI / 9), SB = Math.sin(Math.PI / 9);
+const raw = (q) => [q[1] * CA - q[0] * SA, -(q[2] * CB - (q[0] * CA + q[1] * SA) * SB)];
+const scene = (box, opt = {}) => {
+const W = 320, m = 16; let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity;
+for (const x of box[0]) for (const y of box[1]) for (const z of box[2]) { const [u, v] = raw([x, y, z]); a = Math.min(a, u); b = Math.max(b, u); c = Math.min(c, v); d = Math.max(d, v); }
+const s = Math.min(opt.s || 60, (W - 2 * m) / (b - a), ((opt.H || 290) - 2 * m) / (d - c)), H = Math.round((d - c) * s + 2 * m), ox = (W - (b - a) * s) / 2 - a * s, oy = m - c * s;
+const p = (q) => { const [u, v] = raw(q); return [+(ox + u * s).toFixed(1), +(oy + v * s).toFixed(1)]; };
+let back = "", g = "", top = "";
+const S = {
+p, s,
+line(A, B, cls = "f-line", w = 1.6, dash) { const u = p(A), v = p(B); g += L(u[0], u[1], v[0], v[1], cls, w, dash); return S; },
+path(Ps, cls = "f-line", w = 1.6, dash, close) { g += `<path d="${Ps.map((q, i) => (i ? "L" : "M") + p(q).join(",")).join(" ")}${close ? " Z" : ""}" class="${cls}" fill="none" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`; return S; },
+poly(Ps, cls = "f-soft", op = 0.5) { back += `<polygon points="${Ps.map((q) => p(q).join(",")).join(" ")}" class="${cls}" style="stroke:none;opacity:${op}"/>`; return S; },
+arrow(A, B, cls = "f-blue", w = 2.6) {
+const u = p(A), v = p(B), dx = v[0] - u[0], dy = v[1] - u[1], n = Math.hypot(dx, dy); if (n < 1) return S;
+const ex = dx / n, ey = dy / n, k = Math.min(11, n * 0.45), e = [v[0] - ex * k, v[1] - ey * k];
+g += L(u[0], u[1], e[0].toFixed(1), e[1].toFixed(1), cls, w) + `<polygon points="${v[0]},${v[1]} ${(e[0] - ey * 5).toFixed(1)},${(e[1] + ex * 5).toFixed(1)} ${(e[0] + ey * 5).toFixed(1)},${(e[1] - ex * 5).toFixed(1)}" class="${cls === "f-accent" ? "f-headacc" : "f-head"}" style="${cls === "f-blue" ? "fill:var(--blue)" : ""}"/>`;
+return S; },
+dot(A, lab, cls = "f-dot", pos = "r", r = 4.5) {
+const u = p(A); top += `<circle cx="${u[0]}" cy="${u[1]}" r="${r}" class="${cls}"/>`;
+if (lab) top += T(u[0] + (pos === "l" ? -8 : 8), u[1] + (pos === "b" ? 16 : -7), lab, pos === "l" ? "end" : "start", 12);
+return S; },
+text(A, t, a = "middle", sz = 11) { const u = p(A); top += T(u[0], u[1], t, a, sz); return S; },
+raw(svgPart) { g += svgPart; return S; },
+
+guides(A) { const [x, y, z] = A; if (z) S.line([x, y, 0], A, "f-line", 1, "3 3"); if (x || y) S.line([x, 0, 0], [x, y, 0], "f-line", 1, "3 3").line([0, y, 0], [x, y, 0], "f-line", 1, "3 3"); return S; },
+svg(lab) { return svg(W, H, back + g + top, lab); },
+};
+if (opt.axes !== false) {
+const N = ["x", "y", "z"];
+for (let i = 0; i < 3; i++) {
+const lo = Math.min(0, box[i][0]), hi = Math.max(0, box[i][1]), A = [0, 0, 0], B = [0, 0, 0]; A[i] = lo; B[i] = hi;
+S.line(A, B, "f-line", 1.1); const E = [0, 0, 0]; E[i] = hi; const u = p(E); top += T(u[0] + (i === 0 ? -6 : i === 1 ? 8 : 0), u[1] + (i === 2 ? -4 : i === 0 ? 12 : 4), N[i], "middle", 12);
+if (opt.ticks !== false) for (let k = Math.ceil(lo); k <= hi - 0.5; k++) { if (!k) continue; const Q = [0, 0, 0]; Q[i] = k; const q = p(Q);
+back += `<circle cx="${q[0]}" cy="${q[1]}" r="1.6" class="f-dot" style="opacity:0.55"/>`;
+if (opt.ticks === "all" || k === 1) top += T(q[0] + (i === 2 ? -6 : 0), q[1] + (i === 2 ? 3 : 12), nb(k), i === 2 ? "end" : "middle", 9, "f-txt f-tick"); }
 }
-svg.innerHTML = g; out.innerHTML = txt;
-const val = st.m === "k" ? st.k : st.p; if (+rg.value !== val) rg.value = val;
-};
-const set = (v) => { if (st.m === "k") st.k = Math.max(-2, Math.min(2, Math.round(+v * 2) / 2)); else st.p = Math.max(0, Math.min(300, Math.round(+v))); draw(); };
-const o = { min: 0, max: 300, dur: 8, pas: 1 };
-segOn(box, ".vz-mode", mode);
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, o, () => (st.m === "k" ? st.k : st.p), set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-const FR = {
-aff: { t: "0,5x + 2", f: (x) => 0.5 * x + 2, g: (x) => 2 * x - 4, a0: -3, a1: 7, inv: "f⁻¹(x) = 2x − 4", fn: "f(x) = 0,5x + 2", lf: [-2.6, 1.4, "start"], lg: [1.4, -2.4, "start"] },
-car: { t: "x² (x ≥ 0)", f: (x) => x * x, g: Math.sqrt, a0: 0, a1: 2.6, inv: "f⁻¹(x) = √x", fn: "f(x) = x², pour x ≥ 0", lf: [2.2, 6.2, "end"], lg: [6, 2.9, "middle"] },
-exp: { t: "eˣ", f: Math.exp, g: Math.log, a0: -3, a1: 1.9, inv: "f⁻¹(x) = ln x", fn: "f(x) = eˣ", lf: [1.45, 5.8, "end"], lg: [6, 2.3, "middle"] } };
-const reciproque = (box, m0 = "aff", kind = "reciproque") => {
-const st = { m: m0, t: calme() ? 100 : 45 };
-const XA = -3, XB = 7, u = 28, X = (x) => 18 + (x - XA) * u, Y = (y) => 8 + (XB - y) * u;
-box.innerHTML = `<p class="vz-sens">La réciproque défait ce que fait f. Sur le graphique, on échange x et y : c'est un reflet dans le miroir y = x.</p>
-      <div class="seg vz-mode" role="group" aria-label="fonction">${Object.entries(FR).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === m0}">${v.t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 296" role="img" aria-label="courbe d'une fonction et de sa réciproque, symétriques par rapport à la droite y = x"></svg>
-      ${ctlHtml({ lab: "Le point P parcourt la courbe de f", min: 0, max: 100, step: 1, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const ctl = { st, kind, FR, X, Y, a: () => { const F = FR[st.m]; return Math.round((F.a0 + ((F.a1 - F.a0) * st.t) / 100) * 100) / 100; } };
-const ex = (v) => Math.abs(v - Math.round(v * 100) / 100) < 1e-9;
-const draw = () => {
-const F = FR[st.m], a = ctl.a(), b = F.f(a), t = st.t;
-let g = grille(X, Y, XA, XB, XA, XB);
-g += T(X(1), Y(0) + 12, "1", "middle", 9, "f-txt muted f-tick") + T(X(0) - 4, Y(1) + 3, "1", "end", 9, "f-txt muted f-tick");
-g += L(X(XA), Y(XA), X(XB), Y(XB), "f-line", 1.4, "6 4") + T(X(-2.2) + 8, Y(-2.2) + 4, "y = x", "start", 11, "f-txt vz-lab f-halo-t");
-for (const pts of courbe(F.f, X, Y, F.a0, F.a1, XA, XB)) g += `<polyline points="${P(pts)}" class="f-blue vz-f" stroke-width="2.6" fill="none"/>`;
-
-const tr = []; for (let i = 0; i <= 120; i++) { const s = F.a0 + ((a - F.a0) * i) / 120; tr.push([X(F.f(s)), Y(s)]); }
-if (t > 0) g += `<polyline points="${P(tr)}" class="f-accent vz-finv" stroke-width="2.6" fill="none"/>`;
-if (t >= 100) g += T(X(F.lg[0]), Y(F.lg[1]), "f⁻¹", F.lg[2], 13, "f-txt f-accent f-halo-t");
-g += T(X(F.lf[0]), Y(F.lf[1]), "f", F.lf[2], 13, "f-txt f-blue f-halo-t");
-
-const m = (a + b) / 2;
-g += L(X(a), Y(b), X(b), Y(a), "f-grid", 1.4, "3 3") + `<rect x="${(X(m) - 3).toFixed(1)}" y="${(Y(m) - 3).toFixed(1)}" width="6" height="6" class="vz-milieu" data-x="${+m.toFixed(9)}" transform="rotate(45 ${X(m).toFixed(1)} ${Y(m).toFixed(1)})"/>`;
-g += `<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="5" class="vz-p" data-x="${+a.toFixed(9)}" data-y="${+b.toFixed(9)}"/>` + T(X(a) - 8, Y(b) - 7, "P", "end", 13, "f-txt vz-lab f-halo-t");
-g += `<circle cx="${X(b).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="5" class="f-dot vz-p2" data-x="${+b.toFixed(9)}" data-y="${+a.toFixed(9)}"/>` + T(X(b) + 8, Y(a) + 14, "P'", "start", 13, "f-txt vz-lab f-halo-t");
-svg.innerHTML = g;
-const c = (v) => (ex(v) ? "" : "≈ ") + nb(v), A = c(a), B = c(b);
-out.innerHTML = `<div class="small">① la courbe de <b>${F.fn}</b> et le miroir : la droite y = x</div>`
-+ `<div class="small">② P est sur la courbe de f : <b>P(${A} ; ${B})</b>, car f(${A}) ${ex(b) ? "=" : "≈"} ${nb(b)}</div>`
-+ `<div class="small">③ on échange les coordonnées : <b>P'(${B} ; ${A})</b>, donc f⁻¹(${B}) ${ex(a) ? "=" : "≈"} ${nb(a)}. P et P' sont symétriques : la droite y = x coupe [PP'] en son milieu, à angle droit</div>`
-+ (t >= 100 ? `<div><b class="vz-v">Tous les points P' forment la courbe de ${F.inv} : le reflet de celle de f.</b></div>` : `<div class="small muted">④ fais avancer P : la trace de P' dessine la courbe de f⁻¹</div>`)
-+ (st.m === "car" ? `<div class="small">On garde x ≥ 0 : sinon deux nombres ont le même carré (2² = (−2)² = 4) et on ne saurait pas revenir.</div>` : "");
-if (+rg.value !== t) rg.value = t;
-};
-const set = (v) => { st.t = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 100, dur: 8, pas: 1 }, () => st.t, set);
-box.__visu = ctl; return ctl;
-};
-const expln = (box) => reciproque(box, "exp", "expln");
-
-
-
-
-const expolin = (box) => {
-const st = { n: calme() ? 10 : 0, d: 10 }, N = 10, VM = 1100, X = (n) => 52 + n * 25.6, Y = (v) => 218 - (v * 196) / VM;
-const A = (n) => 100 + st.d * n, B = (n) => 2 ** n, croise = () => { for (let n = 0; n <= N; n++) if (B(n) > A(n)) return n; return null; };
-box.innerHTML = `<p class="vz-sens">Ajouter chaque jour, c'est une croissance linéaire. Doubler chaque jour, c'est une croissance exponentielle : lente au début, puis explosive.</p>
-      <div class="seg vz-mode" role="group" aria-label="croissance de A">${[["10", "A : + 10 par jour"], ["50", "A : + 50 par jour"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="diagramme en bâtons : jour après jour, A gagne une quantité fixe, B double"></svg>
-      ${ctlHtml({ lab: "Jour", min: 0, max: N, step: 1, val: st.n })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const ctl = { st, kind: "expolin", A, B, croise, X, Y, VM };
-const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
-const draw = () => {
-const n = st.n, c = croise(), d = st.d;
-let g = "";
-for (const v of [250, 500, 750, 1000]) g += L(X(-0.6), Y(v), X(N) + 12, Y(v), "f-grid", 0.6) + T(X(-0.6) - 3, Y(v) + 3, f(v), "end", 9, "f-txt muted f-tick");
-g += L(X(-0.6), Y(0), X(N) + 12, Y(0), "f-line", 1.2);
-for (let k = 0; k <= N; k++) g += T(X(k), Y(0) + 13, String(k), "middle", 9, "f-txt muted f-tick");
-g += T(X(N) + 12, Y(0) + 26, "jour", "end", 10, "f-txt muted");
-for (let k = 0; k <= n; k++) {
-const ha = Y(0) - Y(A(k)), hb = Y(0) - Y(B(k));
-g += `<rect x="${(X(k) - 10).toFixed(1)}" y="${Y(A(k)).toFixed(1)}" width="9.5" height="${ha.toFixed(1)}" class="vz-a vz-barA" data-n="${k}" data-v="${A(k)}"/>`;
-g += `<rect x="${(X(k) + 0.5).toFixed(1)}" y="${Y(B(k)).toFixed(1)}" width="9.5" height="${Math.max(0.4, hb).toFixed(1)}" class="vz-ab vz-barB" data-n="${k}" data-v="${B(k)}"/>`;
 }
-
-g += T(X(n) - 5, Y(A(n)) - 5, f(A(n)), "middle", 10, "f-txt f-blue f-halo-t") + T(X(n) + (n >= 9 ? 11 : 6), Math.min(Y(B(n)), Y(A(n)) - 14) - 5, f(B(n)), n >= 9 ? "end" : "middle", 10, "f-txt vz-lab f-halo-t");
-if (c !== null && n >= c) g += L(X(c), Y(0) + 18, X(c), Y(VM), "f-accent", 1.4, "4 3") + T(X(c) - 4, Y(880), "B dépasse A", "end", 10, "f-txt f-accent f-halo-t");
-g += `<rect x="58" y="6" width="10" height="10" class="vz-a"/>` + T(72, 15, "A : 100, puis + " + d + " par jour", "start", 10) + `<rect x="58" y="22" width="10" height="10" class="vz-ab"/>` + T(72, 31, "B : 1, puis × 2 chaque jour", "start", 10);
-svg.innerHTML = g;
-lab.textContent = "Jour " + n;
-const hier = n ? `<div class="small">③ du jour ${n - 1} au jour ${n} : A ${f(A(n - 1))} + ${d} = <b class="vz-va">${f(A(n))}</b> ; B ${f(B(n - 1))} × 2 = <b class="vz-vb">${f(B(n))}</b></div>`
-: `<div class="small">③ jour 0 : A = <b class="vz-va">100</b>, B = <b class="vz-vb">1</b> : B est cent fois plus petit</div>`;
-out.innerHTML = `<div class="small">① A ajoute ${d} chaque jour : A = 100 + ${d} · n (linéaire)</div><div class="small">② B double chaque jour : B = 2ⁿ (exponentielle)</div>` + hier
-+ (c === null || n < c ? `<div class="small muted">④ A est encore devant${n >= 4 ? ", mais B gagne de plus en plus vite" : " : B semble ne rien faire"}</div>`
-: `<div>④ <b>jour ${c} : B dépasse A</b> (${f(B(c))} > ${f(A(c))})${n > c ? ", et l'écart se creuse chaque jour" : ""}</div>`)
-+ (n >= N ? `<div><b class="vz-v">Doubler finit toujours par dépasser ajouter, même en partant de beaucoup plus bas.</b></div>` : "");
-if (+rg.value !== n) rg.value = n;
-};
-const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.d = +m; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: N, dur: 10, pas: 1 }, () => st.n, set);
-box.__visu = ctl; return ctl;
+return S;
 };
 
-
-
-
-
-const geom = (box, seul) => {
-const NM = { moities: 8, quarts: 5 }, st = { m: seul ? "quarts" : "moities" }, S = 200, X0 = 60, Y0 = 6, X = (x) => X0 + x * S, Y = (y) => Y0 + y * S;
-box.innerHTML = `<p class="vz-sens">On ajoute des morceaux de plus en plus petits, sans fin. La somme ne devient pas infinie : elle s'approche d'un nombre.</p>
-      ${seul ? "" : `<div class="seg vz-mode" role="group" aria-label="suite">${[["moities", "1/2 + 1/4 + …"], ["quarts", "1/4 + 1/16 + …"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>`}
-      <svg class="fig vz-fig" viewBox="0 0 320 212" role="img" aria-label="carré d'aire 1 rempli par des morceaux de plus en plus petits"></svg>
-      ${ctlHtml({ lab: "Nombre de morceaux", min: 0, max: NM[st.m], step: 1, val: 0 })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-let N = NM[st.m]; st.n = calme() ? N : 0;
-
-const morceaux = (n, m = st.m) => { const out = []; let [x0, y0, x1, y1] = [0, 0, 1, 1];
-for (let k = 1; k <= n; k++) {
-if (m === "moities") { const d = (k - 1) % 4, xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
-if (d === 0) { out.push({ c: "t", k, r: [x0, y0, xm, y1] }); x0 = xm; } else if (d === 1) { out.push({ c: "t", k, r: [x0, y0, x1, ym] }); y0 = ym; }
-else if (d === 2) { out.push({ c: "t", k, r: [xm, y0, x1, y1] }); x1 = xm; } else { out.push({ c: "t", k, r: [x0, ym, x1, y1] }); y1 = ym; } }
-else { const xm = (x0 + x1) / 2, ym = (y0 + y1) / 2;
-out.push({ c: "t", k, r: [x0, ym, xm, y1] }, { c: "o", k, r: [x0, y0, xm, ym] }, { c: "v", k, r: [xm, ym, x1, y1] }); x0 = xm; y1 = ym; } }
-return { P: out, reste: [x0, y0, x1, y1] }; };
-const ctl = { st, kind: seul ? "quarts" : "moities", morceaux, get N() { return N; } };
-const draw = () => {
-const n = st.n, M = morceaux(n), q = st.m === "quarts", b = q ? 4 : 2, Db = b ** n;
-let g = `<rect x="${X(0)}" y="${Y(0)}" width="${S}" height="${S}" class="vz-cadre"/>`;
-for (const p of M.P) { const [x0, y0, x1, y1] = p.r, w = (x1 - x0) * S, h = (y1 - y0) * S;
-g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" class="${p.c === "t" ? (q || p.k % 2 ? "vz-a" : "vz-c2") : p.c === "o" ? "vz-ab" : "vz-b"} vz-morceau" data-c="${p.c}" data-r="${p.r.map((z) => +z.toFixed(12))}"/>`;
-const sz = Math.min(13, Math.min(w, h * 2) / 3.2);
-if (p.c === "t" && sz >= 7.5) g += T(X((x0 + x1) / 2), Y((y0 + y1) / 2) + sz * 0.36, "1/" + b ** p.k, "middle", sz, "f-txt vz-lab"); }
-if (n) { const [x0, y0, x1, y1] = M.reste; g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${((x1 - x0) * S).toFixed(2)}" height="${((y1 - y0) * S).toFixed(2)}" class="vz-moins vz-reste-g"/>`; }
-g += T(X(0) - 6, Y(0.5) + 4, "1", "end", 12, "f-txt muted");
-svg.innerHTML = g;
-lab.textContent = n + " morceau" + (n > 1 ? "x" : "") + (q ? " bleu" + (n > 1 ? "s" : "") : "");
-const termes = n <= 4 ? Array.from({ length: n }, (_, i) => "1/" + b ** (i + 1)).join(" + ") : `1/${b} + 1/${b * b} + … + 1/${f(Db)}`;
-const num = q ? (Db - 1) / 3 : Db - 1;
-let t;
-if (!q) t = [`① on colorie la moitié du carré : 1/2`, `② puis la moitié de ce qui reste, et ainsi de suite : chaque morceau est la moitié du précédent`,
-n ? `③ ${n} morceau${n > 1 ? "x" : ""} : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>, juste la taille du dernier morceau` : ""];
-else t = [`① on partage le carré en 4 : un quart bleu, un quart or, un quart vert ; le 4e quart reste`, `② on recommence dans le quart qui reste : 1/16 bleu, 1/16 or, 1/16 vert…`,
-n ? `③ bleu = or = vert à chaque étape ; bleu : ${termes} = <b class="vz-sn">${f(num)}/${f(Db)}</b> ; il reste <b class="vz-rn">1/${f(Db)}</b>` : ""];
-out.innerHTML = t.slice(0, n ? 3 : 1).map((x) => `<div class="small">${x}</div>`).join("")
-+ (n >= N ? `<div><b class="vz-v">${q ? "Les trois couleurs, égales, remplissent tout le carré : 1/4 + 1/16 + 1/64 + … = 1/3" : "Le reste devient aussi petit qu'on veut : 1/2 + 1/4 + 1/8 + … = 1"}</b></div>`
-: n ? `<div class="small muted">④ ${q ? "chaque couleur s'approche de 1/3" : "la somme s'approche de 1 sans jamais le dépasser"}</div>` : `<div class="small muted">▶ ou le curseur : un morceau à la fois</div>`);
-if (+rg.value !== n) rg.value = n;
-};
-const f = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
-const set = (v) => { st.n = Math.max(0, Math.min(N, Math.round(+v))); draw(); };
-const o = { min: 0, max: N, dur: 8, pas: 1 };
-if (!seul) segOn(box, ".vz-mode", (m) => { st.m = m; N = o.max = NM[m]; rg.max = N; st.n = Math.min(st.n, N); draw(); });
-ctl.set = set; ctl.mode = (m) => { const bt = box.querySelector('.vz-mode button[data-m="' + m + '"]'); if (bt) bt.click(); };
-draw(); anime(box, o, () => st.n, set);
-box.__visu = ctl; return ctl;
-};
-const moities = (box) => geom(box, false), quarts = (box) => geom(box, true);
-
-
-
-
-const distance = (box) => {
-const st = { m: "zero", a: calme() ? -5 : -7, b: 5, c: 1, r: 3 }, XA = -8, XB = 8, u = 18.5, X = (x) => 12 + (x - XA) * u, Y0 = 60;
-box.innerHTML = `<p class="vz-sens">La valeur absolue, c'est une distance sur la droite graduée : elle n'est jamais négative.</p>
-      <div class="seg vz-mode" role="group" aria-label="situation">${[["zero", "|a|"], ["deux", "|a − b|"], ["eq", "|x − c| = r"]].map(([k, t], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 104" role="img" aria-label="droite graduée et distance entre deux nombres"></svg>
-      <label class="vz-range vz-p2" style="display:none"><span class="small muted">b</span><input type="range" min="-7" max="7" step="1" value="5" aria-label="b"></label>
-      ${ctlHtml({ lab: "a", min: -7, max: 7, step: 1, val: st.a })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const w2 = box.querySelector(".vz-p2"), r2 = w2.querySelector("input"), l2 = w2.querySelector("span");
-const ctl = { st, kind: "distance", X, Y0 };
-const o = { min: -7, max: 7, dur: 7, pas: 1 };
-const s = (v) => nb(v), sp = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
-const pt = (x, nom, cls, id) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="5.5" class="${cls} vz-pt" data-id="${id}" data-x="${x}"/>` + T(X(x), Y0 - 30, nom, "middle", 12, "f-txt vz-lab f-halo-t");
-
-const sauts = (p, q, cls, haut = true) => { const n = Math.abs(q - p), d = Math.sign(q - p); let g = `<g class="vz-sauts" data-n="${n}">`;
-for (let i = 0; i < n; i++) { const x1 = X(p + i * d), x2 = X(p + (i + 1) * d), h = haut ? -1 : 1;
-g += `<path d="M ${x1.toFixed(1)} ${Y0 + h * 3} Q ${((x1 + x2) / 2).toFixed(1)} ${Y0 + h * 17} ${x2.toFixed(1)} ${Y0 + h * 3}" class="${cls}" fill="none" stroke-width="1.6"/>`;
-if (n <= 8 || i === n - 1) g += T((x1 + x2) / 2, Y0 + h * (haut ? 19 : 26), String(i + 1), "middle", 8, "f-txt muted"); }
-return g + "</g>"; };
-const draw = () => {
-let g = L(X(XA) - 4, Y0, X(XB) + 4, Y0, "f-line", 1.4);
-for (let x = XA; x <= XB; x++) g += L(X(x), Y0 - (x ? 4 : 6), X(x), Y0 + (x ? 4 : 6), "f-line", x ? 1 : 1.8) + (x % 2 === 0 ? T(X(x), Y0 + 26, s(x), "middle", 9, "f-txt muted f-tick") : "");
-let txt = "";
-if (st.m === "zero") {
-const a = st.a;
-g += sauts(0, a, "f-accent") + pt(0, "0", "vz-pt-m", "0") + pt(a, "a", "f-dot", "a");
-lab.textContent = "a = " + s(a);
-txt = `<div class="small">① a = ${s(a)} sur la droite graduée</div><div class="small">② sa distance à 0 : on compte les graduations, <b>${Math.abs(a)}</b></div>`
-+ `<div>③ <b class="vz-res">|${s(a)}| = ${Math.abs(a)}</b>${a < 0 ? " : on enlève le signe moins, la distance est positive" : a ? " : a est positif, |a| = a" : " : 0 est à distance 0 de lui-même"}</div>`;
-} else if (st.m === "deux") {
-const { a, b } = st, d = Math.abs(a - b);
-g += sauts(a, b, "f-accent") + pt(a, "a", "f-dot", "a") + pt(b, "b", "vz-pt-m", "b");
-lab.textContent = "a = " + s(a); l2.textContent = "b = " + s(b);
-txt = `<div class="small">① a = ${s(a)} et b = ${s(b)}</div><div class="small">② on compte les graduations de l'un à l'autre : <b>${d}</b></div>`
-+ `<div>③ <b class="vz-res">|a − b| = |${s(a)} − ${sp(b)}| = |${s(a - b)}| = ${d}</b></div><div class="small">et dans l'autre sens : |b − a| = |${s(b)} − ${sp(a)}| = |${s(b - a)}| = ${d} : la même distance</div>`;
-} else {
-const { c, r } = st, xs = r > 0 ? [c - r, c + r] : r === 0 ? [c] : [];
-const eq = `|x ${c < 0 ? "+ " + s(-c) : c ? "− " + s(c) : ""}| = ${s(r)}`.replace("|x | ", "|x| ");
-if (r > 0) g += sauts(c, c - r, "f-accent") + sauts(c, c + r, "f-accent");
-g += pt(c, "c", "vz-pt-m", "c") + xs.map((x, i) => `<circle cx="${X(x).toFixed(1)}" cy="${Y0}" r="6" class="vz-zero vz-sol" data-x="${x}"/>` + T(X(x), Y0 + 40, "x = " + s(x), "middle", 11, "f-txt vz-lab f-halo-t")).join("");
-lab.textContent = "r = " + s(r); l2.textContent = "c = " + s(c);
-txt = `<div><b>${eq}</b></div><div class="small">① |x − c| = r : la distance de x à c = ${s(c)} vaut r = ${s(r)}</div>`
-+ (r > 0 ? `<div class="small">② on part de ${s(c)} et on avance de ${s(r)} graduations, à gauche puis à droite</div><div>③ <b class="vz-res">deux solutions : x = ${s(c - r)} et x = ${s(c + r)}</b></div>`
-: r === 0 ? `<div class="small">② distance 0 : x est c lui-même</div><div>③ <b class="vz-res">une seule solution : x = ${s(c)}</b></div>`
-: `<div class="small">② une distance n'est jamais négative</div><div>③ <b class="vz-res">aucune solution</b></div>`);
+const clip = (A, u, box, t0 = -50, t1 = 50) => {
+for (let i = 0; i < 3; i++) {
+if (Math.abs(u[i]) < 1e-12) { if (A[i] < box[i][0] || A[i] > box[i][1]) return null; continue; }
+const a = (box[i][0] - A[i]) / u[i], b = (box[i][1] - A[i]) / u[i]; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b));
 }
-svg.innerHTML = g; out.innerHTML = txt;
-const v = st.m === "eq" ? st.r : st.a, v2 = st.m === "eq" ? st.c : st.b;
-if (+rg.value !== v) rg.value = v; if (+r2.value !== v2) r2.value = v2;
+return t0 < t1 ? [add(A, mul(t0, u)), add(A, mul(t1, u))] : null;
 };
-const mode = (m) => {
-st.m = m; press(box, ".vz-mode", m); w2.style.display = m === "zero" ? "none" : "";
-const e = m === "eq"; rg.min = o.min = e ? -2 : -7; rg.max = o.max = e ? 6 : 7; r2.min = e ? -2 : -7; r2.max = e ? 2 : 7;
-r2.setAttribute("aria-label", e ? "c" : "b"); rg.setAttribute("aria-label", e ? "r" : "a"); draw(); };
-const set = (v, w) => { if (st.m === "eq") { st.r = Math.max(-2, Math.min(6, Math.round(+v))); if (w !== undefined) st.c = Math.max(-2, Math.min(2, Math.round(+w))); }
-else { st.a = Math.max(-7, Math.min(7, Math.round(+v))); if (w !== undefined) st.b = Math.max(-7, Math.min(7, Math.round(+w))); } draw(); };
-r2.addEventListener("input", () => { if (st.m === "eq") st.c = Math.max(-2, Math.min(2, Math.round(+r2.value))); else st.b = Math.round(+r2.value); draw(); });
-segOn(box, ".vz-mode", mode);
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, o, () => (st.m === "eq" ? st.r : st.a), set);
-box.__visu = ctl; return ctl;
+const inBox = (P, box) => P.every((v, i) => v >= box[i][0] - 1e-9 && v <= box[i][1] + 1e-9);
+
+
+
+
+const BV = [[0, 4], [-1, 5], [-2, 3]], A1 = [1, 2, 0];
+const BC = [[0, 5], [-1, 3], [-1, 4]], CA1 = [1, 0, 2], CB1 = [3, 1, 1];
+const BW = [[-2, 2], [-4, 4], [-3, 4]], U1 = [1, 0, 1], V1 = [0, 2, 1], W1 = [2, -2, 1];
+const BD = [[-1, 6], [-3, 1], [-1, 5]], DA = [1, 0, 4], DU = [2, -1, -2], DB = [-1, -3, 2], DV = [2, 1, 0];
+const BP = [[0, 8], [0, 4], [0, 4]], BP2 = [[0, 4.5], [0, 4.5], [0, 4.5]];
+const BR = [[-1, 5], [-1, 5], [-1, 5]];
+const BS1 = [[0, 2.2], [0, 2.2], [-3, 3]], BS2 = [[0, 1.5], [0, 1.5], [-3, 3]];
+const BDP = [[-2, 4], [-3, 3], [-2, 3]], H0 = [1, 0, 0], E1 = [1, 0, -1], E2 = [1, -2, 0], PD = [3, 1, 2];
+const BDL = [[-1, 5], [-1, 4], [0, 2]], LA = [1, 0, 0], LU = [1, 1, 0], LP = [5, 0, 1];
+const BSP = [[-5.5, 5.5], [-5.5, 5.5], [-6, 6]];
+
+const traces = (S, a, b, c, d, cls = "f-fill2") => { const P = [[d / a, 0, 0], [0, d / b, 0], [0, 0, d / c]]; S.poly(P, cls, 0.45).path(P, "f-line", 1.4, null, true); return P; };
+
+const arc = (S, u, v, r) => { const nu = Math.hypot(...u), nv = Math.hypot(...v), a = mul(1 / nu, u), b = mul(1 / nv, v), al = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))); if (al < 1e-6) return;
+const P = []; for (let i = 0; i <= 24; i++) { const t = (al * i) / 24, w = add(mul(Math.sin(al - t) / Math.sin(al), a), mul(Math.sin(t) / Math.sin(al), b)); P.push(mul(r, w)); }
+if (Math.abs(al - Math.PI) < 1e-6) return; S.path(P, "f-accent", 1.6); };
+const ang = (u, v) => (Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (Math.hypot(...u) * Math.hypot(...v))))) * 180) / Math.PI;
+
+Object.assign(ACTIVE, {
+vect3d: {
+retiens: { regle: "Dans un repère de l'espace, \\(\\overrightarrow{AB} = B - A\\) : on soustrait les coordonnées de \\(A\\) à celles de \\(B\\), une par une. La norme de \\(\\vec{u} = (a \\,;\\, b \\,;\\, c)\\) vaut \\(\\|\\vec{u}\\| = \\sqrt{a^2 + b^2 + c^2}\\) (Pythagore deux fois) : c'est la distance \\(AB\\). Le milieu de \\([AB]\\) est la moyenne des coordonnées de \\(A\\) et de \\(B\\).",
+exemple: ["\\(A(1 \\,;\\, 2 \\,;\\, 0)\\), \\(B(3 \\,;\\, -1 \\,;\\, 2)\\) : \\(\\overrightarrow{AB} = (2 \\,;\\, -3 \\,;\\, 2)\\).", "\\(\\|(1 \\,;\\, 2 \\,;\\, 2)\\| = \\sqrt{1 + 4 + 4} = 3\\).", "Milieu de \\(A(1 \\,;\\, 2 \\,;\\, -1)\\) et \\(B(3 \\,;\\, 0 \\,;\\, 4)\\) : \\(\\left(2 \\,;\\, 1 \\,;\\, \\frac{3}{2}\\right)\\)."],
+piege: "\\(\\overrightarrow{AB} = B - A\\), pas \\(A - B\\) (ce serait \\(\\overrightarrow{BA}\\)) : arrivée moins départ." },
+predict: { q: "A(1 ; 2 ; −1) et B(3 ; 0 ; 4). Les composantes du vecteur AB sont…", choices: ["(2 ; −2 ; 5)", "(4 ; 2 ; 3)", "(−2 ; 2 ; −5)"], good: 0,
+why: "On soustrait les coordonnées de A à celles de B : (3 − 1 ; 0 − 2 ; 4 − (−1)) = (2 ; −2 ; 5). (4 ; 2 ; 3) est la somme, (−2 ; 2 ; −5) le vecteur BA." },
+defis: ["A(1 ; 2 ; 0) est fixé. Déplace B pour que \\(\\overrightarrow{AB} = (2 \\,;\\, -3 \\,;\\, 2)\\).", "Déplace B pour que la distance AB vaille exactement 3, avec les trois composantes de \\(\\overrightarrow{AB}\\) non nulles."],
+play: slide({
+ctl: () => [{ k: "x", lab: "x de B", min: 0, max: 4 }, { k: "y", lab: "y de B", min: -1, max: 5 }, { k: "z", lab: "z de B", min: -2, max: 3 }],
+init: (s) => (s ? { x: 3, y: -1, z: 2 } : { x: 4, y: 4, z: 3 }),
+fig: (st) => { const B = [st.x, st.y, st.z], u = [B[0] - 1, B[1] - 2, B[2]], S = scene(BV);
+S.guides(B).path([A1, add(A1, [u[0], 0, 0]), add(A1, [u[0], u[1], 0]), B], "f-blue", 1.6, "5 4");
+if (u.some((v) => v)) S.arrow(A1, B, "f-accent");
+return S.dot(A1, "A", "f-dot", "l").dot(B, "B(" + B.map(nb).join(" ; ") + ")", "f-fill2", "r").svg("vecteur AB dans l'espace"); },
+out: (st) => { const u = [st.x - 1, st.y - 2, st.z], n2 = dot(u, u);
+return "Vecteur AB = B − A = (" + nb(st.x) + " − 1 ; " + nb(st.y) + " − 2 ; " + nb(st.z) + " − 0) = <b>" + tri(u) + "</b><br>AB = √(" + u.map((v) => par(v) + "²").join(" + ") + ") = √" + nb(n2) + "<b>" + rq(n2) + "</b>" + '<br><span class="small">en bleu : on avance selon x, puis selon y, puis selon z (Pythagore deux fois)</span>'; },
+goal: [(st) => (st.x === 3 && st.y === -1 && st.z === 2 ? "B = A + (2 ; −3 ; 2) = (3 ; −1 ; 2) : on ajoute les composantes à A, ou B − A = (2 ; −3 ; 2)." : ""),
+(st) => { const u = [st.x - 1, st.y - 2, st.z]; return dot(u, u) === 9 && u.every((v) => v) ? "AB = " + tri(u) + " : √(" + u.map((v) => v * v).join(" + ") + ") = √9 = 3. Pythagore deux fois : d'abord dans le plan horizontal, puis avec la hauteur." : ""; }],
+miss: (st, s) => { const u = [st.x - 1, st.y - 2, st.z];
+if (s === 0) { const k = [0, 1, 2].find((i) => u[i] !== [2, -3, 2][i]); return "Composante en " + "xyz"[k] + " : " + nb(u[k]) + " au lieu de " + nb([2, -3, 2][k]) + "."; }
+return dot(u, u) === 9 ? "AB = 3, mais une composante est nulle. Cherche trois carrés non nuls dont la somme fait 9." : "AB² = " + nb(dot(u, u)) + " : il faut AB² = 9."; },
+ask: [null, { q: "A(1 ; 2 ; −1) et B(3 ; 0 ; 4). Tape la cote (troisième coordonnée) du milieu de [AB].", ans: 1.5, ok: "(−1 + 4) ÷ 2 = 3/2 : le milieu est (2 ; 1 ; 3/2), la moyenne des coordonnées.", no: "Milieu : moyenne des deux cotes, (−1 + 4) ÷ 2." }] }),
+},
+
+colin: {
+retiens: { regle: "\\(\\vec{u}\\) et \\(\\vec{v}\\) sont colinéaires s'il existe \\(k\\) tel que \\(\\vec{v} = k\\,\\vec{u}\\) : les trois rapports de composantes sont égaux. \\(A\\), \\(B\\), \\(C\\) sont alignés si \\(\\overrightarrow{AC} = t\\,\\overrightarrow{AB}\\). Trois vecteurs sont coplanaires si l'un est combinaison des deux autres : \\(\\vec{w} = \\alpha\\vec{u} + \\beta\\vec{v}\\) ; deux composantes donnent \\(\\alpha\\) et \\(\\beta\\), la troisième vérifie.",
+exemple: ["\\((2 \\,;\\, -1 \\,;\\, 3)\\) et \\((6 \\,;\\, -3 \\,;\\, 8)\\) ne sont pas colinéaires : \\(\\frac{8}{3} \\neq 3\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 2)\\), \\(B(3 \\,;\\, 1 \\,;\\, 1)\\), \\(C(5 \\,;\\, 2 \\,;\\, 0)\\) : \\(\\overrightarrow{AC} = 2\\,\\overrightarrow{AB}\\), alignés.", "\\((2 \\,;\\, -2 \\,;\\, 1) = 2(1 \\,;\\, 0 \\,;\\, 1) - (0 \\,;\\, 2 \\,;\\, 1)\\) : coplanaires."],
+piege: "Deux équations suffisent à trouver \\(\\alpha\\) et \\(\\beta\\) (ou \\(k\\)) ; il faut toujours vérifier la troisième." },
+predict: { q: "Les vecteurs (2 ; −1 ; 3) et (6 ; −3 ; 8) sont-ils colinéaires ?", choices: ["Oui", "Non"], good: 1,
+why: "6 = 3 · 2 et −3 = 3 · (−1), mais 8 ≠ 3 · 3 = 9. Les trois rapports doivent être égaux : ils ne le sont pas." },
+defis: ["A(1 ; 0 ; 2) et B(3 ; 1 ; 1) sont fixés. Le point C a pour abscisse 5 : règle ses deux autres coordonnées pour que A, B et C soient alignés.", "\\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 2 \\,;\\, 1)\\). Règle \\(\\alpha\\) et \\(\\beta\\) pour que \\(\\alpha\\vec{u} + \\beta\\vec{v}\\) arrive sur \\(\\vec{w} = (2 \\,;\\, -2 \\,;\\, 1)\\)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "α", min: -2, max: 2 }, { k: "b", lab: "β", min: -2, max: 2 }] : [{ k: "y", lab: "y de C", min: -1, max: 3 }, { k: "z", lab: "z de C", min: -1, max: 4 }]),
+init: (s) => (s ? { a: 1, b: 1 } : { y: 0, z: 3 }),
+fig: (st, s) => {
+if (!s) { const C = [5, st.y, st.z], S = scene(BC), seg = clip(CA1, [2, 1, -1], BC, -1, 2.5);
+if (seg) S.line(seg[0], seg[1], "f-line", 1.2, "6 4");
+return S.guides(C).arrow(CA1, CB1, "f-blue").arrow(CA1, C, "f-accent", 2).dot(CA1, "A", "f-dot", "l").dot(CB1, "B", "f-dot", "r").dot(C, "C", "f-fill2", "r").svg("points A, B et C dans l'espace"); }
+const S = scene(BW), R = add(mul(st.a, U1), mul(st.b, V1)), k = 2.2;
+S.poly([add(mul(-k, U1), mul(-k, V1)), add(mul(k, U1), mul(-k, V1)), add(mul(k, U1), mul(k, V1)), add(mul(-k, U1), mul(k, V1))], "f-soft", 0.45);
+S.arrow([0, 0, 0], U1, "f-blue").arrow([0, 0, 0], V1, "f-blue").path([[0, 0, 0], mul(st.a, U1), R], "f-line", 1.4, "5 4");
+if (R.some((v) => v)) S.arrow([0, 0, 0], R, "f-accent", 2.2);
+return S.dot(W1, "w", "f-fill2", "r").text(add(U1, [0, 0, 0.3]), "u").text(add(V1, [0, 0.2, 0.3]), "v").svg("vecteurs u, v, et la combinaison αu + βv dans le plan qu'ils engendrent"); },
+out: (st, s) => {
+if (s) { const R = add(mul(st.a, U1), mul(st.b, V1)); return "αu + βv = " + nb(st.a) + " · (1 ; 0 ; 1) " + sg(st.b).trim() + " · (0 ; 2 ; 1) = <b>" + tri(R) + "</b><br>" + '<span class="small">le plan clair contient toutes les combinaisons de u et de v</span>'; }
+const AC = [4, st.y, st.z - 2], r = [4 / 2, AC[1] / 1, AC[2] / -1];
+return "Vecteur AB = (2 ; 1 ; −1), vecteur AC = " + tri(AC) + "<br>Rapports : 4 ÷ 2 = <b>2</b> ; " + nb(AC[1]) + " ÷ 1 = <b>" + nb(r[1]) + "</b> ; " + nb(AC[2]) + " ÷ (−1) = <b>" + nb(r[2]) + "</b>"; },
+goal: [(st) => (st.y === 2 && st.z === 0 ? "C(5 ; 2 ; 0) : vecteur AC = (4 ; 2 ; −2) = 2 · (2 ; 1 ; −1). Les trois rapports valent 2 : AC = 2·AB, les points sont alignés." : ""),
+(st) => (st.a === 2 && st.b === -1 ? "2 · (1 ; 0 ; 1) − (0 ; 2 ; 1) = (2 ; −2 ; 1), donc w est une combinaison de u et v, les trois vecteurs sont coplanaires." : "")],
+miss: (st, s) => (s ? "Composante x : α · 1 = 2 donne α ; composante y : 2β = −2 donne β. Puis vérifie z." : "Les trois rapports doivent être égaux : le premier vaut 2."),
+ask: [null, { q: "Avec les mêmes \\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 2 \\,;\\, 1)\\), le vecteur \\((3 \\,;\\, 4 \\,;\\, z)\\) est coplanaire avec eux. Tape z.", ans: 5, ok: "x : α = 3 ; y : 2β = 4, β = 2 ; donc z = α + β = 5.", no: "Trouve α avec la composante x, β avec la composante y, puis calcule la composante z de αu + βv." }] }),
+},
+
+droite3d: {
+retiens: { regle: "La droite passant par \\(A\\) et de vecteur directeur \\(\\vec{u}\\) a pour équations paramétriques \\(x = x_A + t\\,u_x\\), \\(y = y_A + t\\,u_y\\), \\(z = z_A + t\\,u_z\\) : chaque valeur de \\(t\\) donne un point. Un point est sur la droite si les trois équations donnent le même \\(t\\). La droite perce le plan \\(xOy\\) là où \\(z = 0\\). Deux droites sont sécantes s'il existe \\(t\\) et \\(s\\) qui donnent le même point.",
+exemple: ["\\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 4 - 2t\\) : \\(z = 0\\) pour \\(t = 2\\), point \\((5 \\,;\\, -2 \\,;\\, 0)\\).", "\\(P(7 \\,;\\, -3 \\,;\\, -2)\\) : \\(t = 3\\) dans les trois équations, \\(P\\) est sur la droite.", "Les deux droites se coupent en \\((3 \\,;\\, -1 \\,;\\, 2)\\), pour \\(t = 1\\) et \\(s = 2\\)."],
+piege: "Les coefficients de \\(t\\) forment le vecteur directeur ; les termes constants, le point de départ. Une seule équation vérifiée ne suffit pas." },
+predict: { q: "Droite : x = 1 + 2t, y = −t, z = 2 + 3t. Pour t = 1, on obtient le point…", choices: ["(3 ; −1 ; 5)", "(2 ; −1 ; 3)", "(1 ; 0 ; 2)"], good: 0,
+why: "On remplace t par 1 : x = 1 + 2 = 3, y = −1, z = 2 + 3 = 5. (1 ; 0 ; 2) est le point de départ (t = 0), (2 ; −1 ; 3) le vecteur directeur." },
+defis: ["Droite d₁ : x = 1 + 2t, y = −t, z = 4 − 2t. Fais glisser t pour amener le point M dans le plan xOy (z = 0).", "Droite d₂ : x = −1 + 2s, y = −3 + s, z = 2. Règle t et s pour que M (sur d₁) et N (sur d₂) soient au même endroit."],
+play: slide({
+ctl: (s) => (s ? [{ k: "t", lab: "t (point M sur d₁)", min: -0.5, max: 2.5, step: 0.5 }, { k: "s", lab: "s (point N sur d₂)", min: 0, max: 3, step: 0.5 }] : [{ k: "t", lab: "t", min: -0.5, max: 2.5, step: 0.5 }]),
+init: (s) => (s ? { t: 0, s: 0 } : { t: 0 }),
+fig: (st, s) => { const S = scene(BD), M = add(DA, mul(st.t, DU)), s1 = clip(DA, DU, BD);
+if (!s) S.poly([[-1, -3, 0], [6, -3, 0], [6, 1, 0], [-1, 1, 0]], "f-soft", 0.4);
+if (s1) S.line(s1[0], s1[1], "f-blue", 2);
+if (s) { const s2 = clip(DB, DV, BD), N = add(DB, mul(st.s, DV)); if (s2) S.line(s2[0], s2[1], "f-line", 2); S.dot(N, "N", "f-fill2", "b"); S.text(add(DB, [0, -0.4, 0.4]), "d₂"); }
+else S.guides(M);
+return S.dot(DA, "A", "f-dot", "l").dot(M, "M", "f-dot", "r").text(add(DA, mul(-0.8, DU)), "d₁").svg("droite d₁" + (s ? " et droite d₂" : " et plan xOy")); },
+out: (st, s) => { const M = add(DA, mul(st.t, DU));
+if (!s) return "M = (1 + 2t ; −t ; 4 − 2t) = <b>" + tri(M) + "</b>" + (M[2] === 0 ? " : dans le plan xOy" : " : cote " + nb(M[2]));
+const N = add(DB, mul(st.s, DV)), d = Math.hypot(M[0] - N[0], M[1] - N[1], M[2] - N[2]);
+return "M = " + tri(M) + " sur d₁<br>N = " + tri(N) + " sur d₂<br>Distance MN ≈ <b>" + nb(+d.toFixed(2)) + "</b>"; },
+goal: [(st) => (st.t === 2 ? "z = 4 − 2t = 0 pour t = 2 : M(5 ; −2 ; 0). La droite perce le plan xOy en ce point." : ""),
+(st) => (st.t === 1 && st.s === 2 ? "t = 1 et s = 2 donnent le même point (3 ; −1 ; 2) : les droites d₁ et d₂ sont sécantes." : "")],
+miss: (st, s) => (s ? (st.t === 1 ? "M est déjà sur d₂ (z = 2) : déplace N jusqu'à lui." : "Sur d₂, z vaut toujours 2 : cherche d'abord t pour que M ait aussi z = 2.") : "On veut z = 4 − 2t = 0."),
+ask: [{ q: "La droite x = 3 − t, y = 2t, z = 6 + 3t perce le plan xOy en un point. Tape son abscisse x.", ans: 5, ok: "z = 6 + 3t = 0 pour t = −2, d'où x = 3 − (−2) = 5 : le point (5 ; −4 ; 0).", no: "Cherche d'abord t avec z = 0, puis calcule x." },
+{ q: "Le point P(7 ; −3 ; −2) est-il sur d₁ ? Tape la valeur de t que donne l'équation en x, puis vérifie les deux autres.", ans: 3, ok: "1 + 2t = 7 donne t = 3 ; y = −3 ✓ ; z = 4 − 6 = −2 ✓. Les trois équations donnent le même t : P est sur d₁.", no: "x = 1 + 2t = 7 : résous en t." }] }),
+},
+
+plans: {
+retiens: { regle: "Un plan a une équation cartésienne \\(ax + by + cz = d\\) (ou \\(ax + by + cz + d = 0\\)) ; le vecteur \\(\\vec{n} = (a \\,;\\, b \\,;\\, c)\\) est orthogonal au plan (vecteur normal). Les plans parallèles ont les mêmes \\(a\\), \\(b\\), \\(c\\) : seul \\(d\\) change. Un point est dans le plan si ses coordonnées vérifient l'équation. Traces sur les axes : on annule deux coordonnées.",
+exemple: ["\\(x + 2y + 2z = d\\) passe par \\(P(2 \\,;\\, 1 \\,;\\, 1)\\) si \\(d = 2 + 2 + 2 = 6\\).", "Plan par \\((4 \\,;\\, 0 \\,;\\, 0)\\), \\((0 \\,;\\, 2 \\,;\\, 0)\\), \\((0 \\,;\\, 0 \\,;\\, 4)\\) : \\(x + 2y + z = 4\\).", "\\(2x - y + 3z - 6 = 0\\) coupe l'axe \\(Oz\\) en \\((0 \\,;\\, 0 \\,;\\, 2)\\)."],
+piege: "Pour un plan parallèle, on garde \\(a\\), \\(b\\), \\(c\\) et on recalcule \\(d\\) avec le nouveau point." },
+predict: { q: "Le plan 2x − y + 3z − 6 = 0 coupe l'axe Oz en…", choices: ["(0 ; 0 ; 2)", "(0 ; 0 ; 6)", "(0 ; 0 ; 3)"], good: 0,
+why: "Sur l'axe Oz, x = 0 et y = 0 : il reste 3z − 6 = 0, donc z = 2." },
+defis: ["Le plan π : x + 2y + 2z = d glisse parallèlement à lui-même quand d change. Règle d pour qu'il passe par P(2 ; 1 ; 1).", "Règle a, b et c pour que le plan ax + by + cz = 4 passe par les trois points (4 ; 0 ; 0), (0 ; 2 ; 0) et (0 ; 0 ; 4)."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "a", min: 1, max: 4 }, { k: "b", lab: "b", min: 1, max: 4 }, { k: "c", lab: "c", min: 1, max: 4 }] : [{ k: "d", lab: "d", min: 1, max: 8 }]),
+init: (s) => (s ? { a: 2, b: 1, c: 2 } : { d: 2 }),
+fig: (st, s) => {
+if (!s) { const S = scene(BP), P = [2, 1, 1], Q = traces(S, 1, 2, 2, st.d), G = mul(1 / 3, add(add(Q[0], Q[1]), Q[2]));
+S.arrow(G, add(G, mul(0.6, [1, 2, 2])), "f-accent", 2).text(add(G, [0.6, 1.5, 1.5]), "n");
+return S.guides(P).dot(P, "P", st.d === 6 ? "f-dot" : "f-fill2", "r").svg("plan x + 2y + 2z = d et point P"); }
+const S = scene(BP2); traces(S, st.a, st.b, st.c, 4);
+return S.dot([4, 0, 0], "", "f-fill2", "l", 5).dot([0, 2, 0], "", "f-fill2", "b", 5).dot([0, 0, 4], "", "f-fill2", "l", 5).svg("plan ax + by + cz = 4 et trois points visés"); },
+out: (st, s) => {
+if (!s) { const v = 6 - st.d; return "Traces : (" + nb(st.d) + " ; 0 ; 0), (0 ; " + nb(st.d / 2) + " ; 0), (0 ; 0 ; " + nb(st.d / 2) + ")<br>Vecteur normal n = (1 ; 2 ; 2), le même pour toute valeur de d<br>P est <b>" + (v === 0 ? "dans le plan" : v > 0 ? "au-delà du plan (du côté où pointe n)" : "en deçà du plan") + "</b>"; }
+return "Traces sur les axes : (" + nb(+(4 / st.a).toFixed(2)) + " ; 0 ; 0), (0 ; " + nb(+(4 / st.b).toFixed(2)) + " ; 0), (0 ; 0 ; " + nb(+(4 / st.c).toFixed(2)) + ")<br>" + '<span class="small">sur l\'axe Ox, y = z = 0 : ax = 4, donc x = 4 ÷ a</span>'; },
+goal: [(st) => (st.d === 6 ? "En P : 2 + 2 · 1 + 2 · 1 = 6, donc d = 6. Le plan glisse sans tourner : n = (1 ; 2 ; 2) ne change pas." : ""),
+(st) => (st.a === 1 && st.b === 2 && st.c === 1 ? "x + 2y + z = 4 : (4 ; 0 ; 0) donne 4 = 4, (0 ; 2 ; 0) donne 4, (0 ; 0 ; 4) donne 4. Vecteur normal (1 ; 2 ; 1)." : "")],
+miss: (st, s) => (s ? "Chaque trace se règle seule : sur Ox, a · 4 = 4 ; sur Oy, b · 2 = 4 ; sur Oz, c · 4 = 4." : "Remplace x, y, z par les coordonnées de P dans x + 2y + 2z."),
+ask: [{ q: "Plan parallèle à 2x − y + 3z − 6 = 0 passant par A(1 ; 1 ; 1) : il s'écrit 2x − y + 3z + d = 0. Tape d.", ans: -4, ok: "2 − 1 + 3 + d = 0, donc d = −4 : 2x − y + 3z − 4 = 0. Mêmes a, b, c ; seul d change.", no: "Remplace x, y, z par 1 dans 2x − y + 3z + d = 0." },
+{ q: "Le plan 3x + 2y + 6z = 12 coupe l'axe Oy en (0 ; y ; 0). Tape y.", ans: 6, ok: "x = z = 0 : 2y = 12, y = 6.", no: "Sur l'axe Oy, x = 0 et z = 0." }] }),
+},
+
+posrel: {
+retiens: { regle: "Droite \\(A + t\\vec{u}\\) et plan de vecteur normal \\(\\vec{n}\\) : on remplace \\(x\\), \\(y\\), \\(z\\) de la droite dans l'équation du plan et on résout en \\(t\\). Si \\(\\vec{n} \\cdot \\vec{u} \\neq 0\\), la droite perce le plan en un seul point. Si \\(\\vec{n} \\cdot \\vec{u} = 0\\), elle est parallèle au plan : contenue dedans si \\(A\\) est dans le plan, sinon aucun point commun. Deux plans non parallèles se coupent selon une droite.",
+exemple: ["\\(A(1 \\,;\\, 0 \\,;\\, 0) + t(1 \\,;\\, -2 \\,;\\, 1)\\) et \\(x + y + z = 4\\) : \\(\\vec{n} \\cdot \\vec{u} = 0\\), aucun point commun.", "\\(x = 1 + t\\), \\(y = 2t\\), \\(z = 3 - t\\) et \\(x + y + z - 7 = 0\\) : \\(4 + 2t = 7\\), \\(t = \\frac{3}{2}\\)."],
+piege: "Droite parallèle au plan : \\(\\vec{u}\\) est orthogonal à \\(\\vec{n}\\) (\\(\\vec{n} \\cdot \\vec{u} = 0\\)), pas colinéaire à \\(\\vec{n}\\)." },
+predict: { q: "Deux plans distincts de l'espace, non parallèles, se coupent…", choices: ["selon une droite", "en un seul point", "jamais"], good: 0,
+why: "Deux plans qui se coupent ont toute une droite en commun (pense au sol et à un mur). Il faut trois plans pour se couper, en général, en un seul point." },
+defis: ["Plan π : x + y + z = 4. La droite d part de A(1 ; 0 ; 0) avec la direction \\(\\vec{u} = (1 \\,;\\, m \\,;\\, 1)\\). Règle m pour que d ne perce pas π.", "Règle m pour que d perce π au point d'abscisse x = 2."],
+play: slide({
+ctl: () => [{ k: "m", lab: "m", min: -4, max: 3 }],
+init: (s) => ({ m: s ? -2 : 0 }),
+fig: (st) => { const S = scene(BR), u = [1, st.m, 1], A = [1, 0, 0]; traces(S, 1, 1, 1, 4);
+const seg = clip(A, u, BR, -1, 6); if (seg) S.line(seg[0], seg[1], "f-blue", 2.2);
+S.arrow(A, add(A, u), "f-accent", 2).dot(A, "A", "f-dot", "l");
+if (st.m !== -2) { const t = 3 / (2 + st.m), I = add(A, mul(t, u)); if (inBox(I, BR)) S.dot(I, "I", "f-fill2", "r", 5.5); }
+return S.svg("plan x + y + z = 4 et droite d"); },
+out: (st) => { const nu = 2 + st.m;
+return "n = (1 ; 1 ; 1), u = (1 ; " + nb(st.m) + " ; 1) : n · u = 1 + " + par(st.m) + " + 1 = <b>" + nb(nu) + "</b><br>" + (nu === 0 ? "On remplace : (1 + t) + " + nb(st.m) + "t + t = 4 donne 1 = 4, impossible : <b>aucun point commun</b>." : "On remplace : (1 + t) + " + par(st.m) + "t + t = 4 donne " + nb(nu) + "t = 3, t = " + nb(+(3 / nu).toFixed(3)) + " : point I" + tri(add([1, 0, 0], mul(3 / nu, [1, st.m, 1])).map((v) => +v.toFixed(2)))); },
+goal: [(st) => (st.m === -2 ? "m = −2, donc n · u = 0 ; u est orthogonal à n, donc d est parallèle à π. Et A n'est pas dans π (1 + 0 + 0 ≠ 4) : aucun point commun." : ""),
+(st) => (st.m === 1 ? "m = 1 : 3t = 3, t = 1, donc I(2 ; 1 ; 1) ; on vérifie 2 + 1 + 1 = 4." : "")],
+miss: (st, s) => (s ? "x = 1 + t = 2 demande t = 1 : il faut alors (2 + m) · 1 = 3." : "La droite perce le plan tant que n · u ≠ 0."),
+ask: [{ q: "Même plan x + y + z = 4 et droite x = 2 + t, y = −1 + 2t, z = 3 − 3t. Tape \\(\\vec{n} \\cdot \\vec{u}\\).", ans: 0, ok: "n · u = 1 + 2 − 3 = 0 : parallèle. Et A(2 ; −1 ; 3) vérifie 2 − 1 + 3 = 4 : cette droite est contenue dans π.", no: "u = (1 ; 2 ; −3) et n = (1 ; 1 ; 1) : additionne les produits des composantes." },
+{ q: "La droite x = 1 + t, y = 2t, z = 3 − t perce le plan x + y + z − 7 = 0. Pour quelle valeur de t ?", ans: 1.5, ok: "(1 + t) + 2t + (3 − t) − 7 = 0 donne 2t − 3 = 0, t = 3/2 : le point (5/2 ; 3 ; 3/2).", no: "Remplace x, y, z par leurs expressions en t dans l'équation du plan." }] }),
+},
+
+pscal3d: {
+retiens: { regle: "\\(\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y + u_z v_z = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos\\alpha\\). Donc \\(\\cos\\alpha = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\, \\|\\vec{v}\\|}\\), et \\(\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0\\).",
+exemple: ["\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 + 2 - 4 = 0\\) : orthogonaux.", "\\((1 \\,;\\, 0 \\,;\\, 1)\\) et \\((0 \\,;\\, 1 \\,;\\, 1)\\) : \\(\\cos\\alpha = \\frac{1}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{1}{2}\\), \\(\\alpha = 60°\\).", "\\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) : \\(\\cos\\alpha = \\frac{3}{3\\sqrt{2}}\\), \\(\\alpha = 45°\\)."],
+piege: "Le produit scalaire est un nombre, pas un vecteur. Négatif : l'angle est obtus." },
+predict: { q: "Que vaut le produit scalaire (1 ; 2 ; 2) · (2 ; 0 ; −1) ?", choices: ["0", "(2 ; 0 ; −2)", "3"], good: 0,
+why: "On multiplie composante par composante et on additionne : 1 · 2 + 2 · 0 + 2 · (−1) = 0. Un produit scalaire nul : les vecteurs sont orthogonaux." },
+defis: ["\\(\\vec{u} = (1 \\,;\\, 2 \\,;\\, 2)\\) et \\(\\vec{v} = (2 \\,;\\, 1 \\,;\\, z)\\). Règle z pour que \\(\\vec{u}\\) et \\(\\vec{v}\\) soient orthogonaux.", "\\(\\vec{u} = (1 \\,;\\, 0 \\,;\\, 1)\\) et \\(\\vec{v} = (0 \\,;\\, 1 \\,;\\, k)\\). Règle k pour que l'angle entre \\(\\vec{u}\\) et \\(\\vec{v}\\) vaille 60°."],
+play: slide({
+ctl: (s) => [s ? { k: "k", lab: "k", min: -3, max: 3 } : { k: "z", lab: "z", min: -3, max: 3 }],
+init: (s) => (s ? { k: 3 } : { z: 2 }),
+fig: (st, s) => { const u = s ? [1, 0, 1] : [1, 2, 2], v = s ? [0, 1, st.k] : [2, 1, st.z], S = scene(s ? BS2 : BS1, { s: 34, ticks: false });
+arc(S, u, v, s ? 0.55 : 0.9);
+return S.arrow([0, 0, 0], u, "f-blue").arrow([0, 0, 0], v, "f-accent").text(add(u, [0, 0.15, 0.25]), "u").text(add(v, [0, 0.2, 0.25]), "v").svg("vecteurs u et v issus de O et leur angle"); },
+out: (st, s) => { const u = s ? [1, 0, 1] : [1, 2, 2], v = s ? [0, 1, st.k] : [2, 1, st.z], p = dot(u, v), a = ang(u, v);
+return "u · v = " + u.map((x, i) => nb(x) + " · " + par(v[i])).join(" + ") + " = <b>" + nb(p) + "</b><br>‖u‖ = " + rt(dot(u, u)) + ", ‖v‖ = " + rt(dot(v, v)) + "<br>cos α = " + nb(+(p / Math.sqrt(dot(u, u) * dot(v, v))).toFixed(3)) + ", α ≈ <b>" + nb(+a.toFixed(1)) + "°</b>" + (p < 0 ? " (obtus : produit scalaire négatif)" : p === 0 ? " (droit)" : ""); },
+goal: [(st) => (st.z === -2 ? "2 + 2 + 2z = 0 pour z = −2, donc u · v = 0 et l'angle est droit." : ""),
+(st) => (st.k === 1 ? "k = 1, donc u · v = 1, ‖u‖ = ‖v‖ = √2, cos α = 1 ÷ 2, donc α = 60°." : "")],
+miss: (st, s) => (s ? (st.k === -1 ? "120° : cos α = −1/2, le produit scalaire est négatif. Cherche cos α = +1/2." : "On veut cos α = 1/2.") : "Orthogonaux : u · v = 0."),
+ask: [{ q: "\\(\\vec{a} = (3 \\,;\\, -1 \\,;\\, 2)\\) et \\(\\vec{b} = (1 \\,;\\, k \\,;\\, -2)\\) sont orthogonaux. Tape k.", ans: -1, ok: "3 − k − 4 = 0, donc k = −1.", no: "Écris a · b = 0 et résous en k." },
+{ q: "Angle (en degrés) entre \\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) ?", ans: 45, tol: 0.5, ok: "Produit scalaire 3, normes 3 et √2 : cos α = 3 ÷ (3√2) = 1/√2, α = 45°.", no: "cos α = (u · v) ÷ (‖u‖ ‖v‖), puis la touche arccos." }] }),
+},
+
+distances: {
+retiens: { regle: "La plus courte distance d'un point à un plan ou à une droite se mesure perpendiculairement. Distance de \\(P\\) au plan \\(ax + by + cz + d = 0\\) : \\(\\frac{|ax_P + by_P + cz_P + d|}{\\sqrt{a^2 + b^2 + c^2}}\\). Distance de \\(P\\) à la droite \\(A + t\\vec{u}\\) : le pied \\(H\\) correspond à \\(t = \\frac{\\overrightarrow{AP} \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}\\), puis on calcule \\(PH\\).",
+exemple: ["\\(P(3 \\,;\\, 1 \\,;\\, 2)\\) et \\(2x + y + 2z - 2 = 0\\) : \\(\\frac{|6 + 1 + 4 - 2|}{3} = 3\\).", "\\(Q(1 \\,;\\, 1 \\,;\\, 1)\\), même plan : \\(\\frac{|2 + 1 + 2 - 2|}{3} = 1\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 0) + t(1 \\,;\\, 1 \\,;\\, 0)\\), \\(P(5 \\,;\\, 0 \\,;\\, 1)\\) : \\(t = \\frac{4}{2} = 2\\), \\(H(3 \\,;\\, 2 \\,;\\, 0)\\), \\(PH = 3\\)."],
+piege: "N'oublie ni la valeur absolue ni la racine de \\(a^2 + b^2 + c^2\\)." },
+predict: { q: "Distance de P(1 ; 1 ; 1) au plan 2x + y + 2z − 2 = 0 : on calcule |2 + 1 + 2 − 2| = 3, puis on divise par…", choices: ["3 = √(2² + 1² + 2²)", "9 = 2² + 1² + 2²", "5 = 2 + 1 + 2"], good: 0,
+why: "On divise par la norme du vecteur normal (2 ; 1 ; 2), √(4 + 1 + 4) = 3 : la distance vaut 3 ÷ 3 = 1." },
+defis: ["Le point H se promène dans le plan π : 2x + y + 2z − 2 = 0. Règle-le pour que la distance PH, avec P(3 ; 1 ; 2), soit la plus courte possible.", "H se promène maintenant sur la droite d : (1 ; 0 ; 0) + t·(1 ; 1 ; 0). Règle t pour que la distance PH, avec P(5 ; 0 ; 1), soit la plus courte possible."],
+play: slide({
+ctl: (s) => (s ? [{ k: "t", lab: "t", min: -1, max: 4, step: 0.5 }] : [{ k: "s", lab: "H : direction 1", min: -1.5, max: 1.5, step: 0.5 }, { k: "t", lab: "H : direction 2", min: -1.5, max: 1.5, step: 0.5 }]),
+init: (s) => (s ? { t: 0 } : { s: 1, t: -1 }),
+fig: (st, s) => {
+if (!s) { const S = scene(BDP, { ticks: false }), H = add(H0, add(mul(st.s, E1), mul(st.t, E2))), k = 1.6, ok = st.s === 0 && st.t === 0;
+S.poly([[-k, -k], [k, -k], [k, k], [-k, k]].map(([a, b]) => add(H0, add(mul(a, E1), mul(b, E2)))), "f-fill2", 0.4);
+return S.line(PD, H, ok ? "f-accent" : "f-line", 2.2).dot(PD, "P", "f-dot", "r").dot(H, "H", "f-fill2", "b").svg("plan π, point P et point H du plan"); }
+const S = scene(BDL, { ticks: false }), H = add(LA, mul(st.t, LU)), seg = clip(LA, LU, BDL);
+if (seg) S.line(seg[0], seg[1], "f-blue", 2);
+return S.line(LP, H, st.t === 2 ? "f-accent" : "f-line", 2.2).dot(LA, "A", "f-dot", "l").dot(LP, "P", "f-dot", "r").dot(H, "H", "f-fill2", "b").svg("droite d, point P et point H de la droite"); },
+out: (st, s) => {
+const H = s ? add(LA, mul(st.t, LU)) : add(H0, add(mul(st.s, E1), mul(st.t, E2))), P = s ? LP : PD, v = P.map((x, i) => x - H[i]);
+return "H" + tri(H) + " ; vecteur HP = " + tri(v) + "<br>PH = √" + nb(dot(v, v)) + "<b>" + rq(dot(v, v)) + "</b>"; },
+goal: [(st) => (st.s === 0 && st.t === 0 ? "PH = 3, le plus court. Alors HP = (2 ; 1 ; 2) : c'est le vecteur normal du plan, PH est perpendiculaire à π. Formule : |6 + 1 + 4 − 2| ÷ √(4 + 1 + 4) = 9 ÷ 3 = 3." : ""),
+(st) => (st.t === 2 ? "t = 2 : H(3 ; 2 ; 0), HP = (2 ; −2 ; 1) et HP · u = 2 − 2 + 0 = 0, perpendiculaire à d. PH = 3. Calcul direct : t = (AP · u) ÷ ‖u‖² = 4 ÷ 2 = 2." : "")],
+miss: (st, s) => (s ? "Le plus court : HP perpendiculaire à la direction (1 ; 1 ; 0) de d." : "Cherche la position où PH est le plus petit possible."),
+ask: [{ q: "Avec la formule : distance de Q(1 ; 1 ; 1) au même plan 2x + y + 2z − 2 = 0 ?", ans: 1, ok: "|2 + 1 + 2 − 2| ÷ √(4 + 1 + 4) = 3 ÷ 3 = 1.", no: "|ax + by + cz + d| ÷ √(a² + b² + c²), avec les coordonnées de Q." },
+{ q: "Droite (0 ; 0 ; 0) + t·(1 ; 2 ; 2) et point P(5 ; 5 ; 6) : tape la valeur de t du pied H.", ans: 3, ok: "AP · u = 5 + 10 + 12 = 27 et ‖u‖² = 9, donc t = 3, H(3 ; 6 ; 6), PH = √5.", no: "t = (AP · u) ÷ ‖u‖²." }] }),
+},
+
+sphere: {
+retiens: { regle: "La sphère de centre \\(C(a \\,;\\, b \\,;\\, c)\\) et de rayon \\(r\\) a pour équation \\((x - a)^2 + (y - b)^2 + (z - c)^2 = r^2\\). Un plan à distance \\(\\delta < r\\) du centre la coupe selon un cercle de rayon \\(\\sqrt{r^2 - \\delta^2}\\) ; si \\(\\delta = r\\), il est tangent (un seul point commun). Le plan tangent en \\(T\\) a pour vecteur normal \\(\\overrightarrow{CT}\\).",
+exemple: ["\\((x - 1)^2 + y^2 + (z + 2)^2 = 9\\) : centre \\((1 \\,;\\, 0 \\,;\\, -2)\\), rayon 3.", "Rayon 5, plan à distance 3 du centre : cercle de rayon \\(\\sqrt{25 - 9} = 4\\).", "\\(C(1 \\,;\\, 2 \\,;\\, 0)\\), \\(T(3 \\,;\\, 3 \\,;\\, 2)\\) : plan tangent \\(2x + y + 2z - 13 = 0\\)."],
+piege: "Dans \\((z + 2)^2\\), la coordonnée du centre est \\(-2\\)." },
+predict: { q: "La sphère (x − 1)² + y² + (z + 2)² = 9 a pour centre…", choices: ["(1 ; 0 ; −2)", "(−1 ; 0 ; 2)", "(1 ; 0 ; 2)"], good: 0,
+why: "(z + 2)² = (z − (−2))² : la cote du centre est −2. Centre (1 ; 0 ; −2), rayon √9 = 3." },
+defis: ["Sphère de centre O(0 ; 0 ; 0) et de rayon 5. Règle la hauteur h du plan z = h pour que la section soit un cercle de rayon 4.", "Règle h pour que le plan z = h soit tangent à la sphère."],
+play: slide({
+ctl: () => [{ k: "h", lab: "Hauteur h du plan", min: -6, max: 6 }],
+init: () => ({ h: 0 }),
+fig: (st) => { const S = scene(BSP, { ticks: false }), r = 5, h = st.h, k = 5.5, c = S.p([0, 0, 0]);
+S.raw(`<circle cx="${c[0]}" cy="${c[1]}" r="${(r * S.s).toFixed(1)}" class="f-blue" fill="none" stroke-width="2"/>`);
+const ring = (z, rho) => { const P = []; for (let i = 0; i <= 48; i++) { const a = (i * Math.PI) / 24; P.push([rho * Math.cos(a), rho * Math.sin(a), z]); } return P; };
+S.path(ring(0, r), "f-line", 1, "4 4");
+S.poly([[-k, -k, h], [k, -k, h], [k, k, h], [-k, k, h]], "f-fill2", 0.35);
+if (Math.abs(h) < r) S.path(ring(h, Math.sqrt(r * r - h * h)), "f-accent", 2.4);
+if (Math.abs(h) === r) S.dot([0, 0, h], "", "f-dot", "r", 5);
+return S.dot([0, 0, 0], "O", "f-dot", "l", 3).line([0, 0, 0], [0, 0, h], "f-line", 1.2, "3 3").svg("sphère de rayon 5 et plan horizontal z = h"); },
+out: (st) => { const h = Math.abs(st.h);
+return "Distance du centre au plan : δ = |h| = " + nb(h) + "<br>" + (h < 5 ? "Section : cercle de rayon √(5² − " + nb(h) + "²) = √" + nb(25 - h * h) + "<b>" + rq(25 - h * h) + "</b>" : h === 5 ? "<b>Un seul point commun</b> : le plan est tangent." : "δ > 5 : <b>aucun point commun</b>."); },
+goal: [(st) => (Math.abs(st.h) === 3 ? "δ = 3 : √(25 − 9) = √16 = 4. Pythagore : rayon de la sphère² = δ² + rayon du cercle²." : ""),
+(st) => (Math.abs(st.h) === 5 ? "δ = r = 5 : le plan touche la sphère en un seul point (0 ; 0 ; " + nb(st.h) + "). Il est perpendiculaire au rayon qui y aboutit." : "")],
+miss: (st, s) => (s ? "Tangent : la distance au centre égale le rayon." : "On veut √(25 − h²) = 4."),
+ask: [{ q: "Sphère de rayon 13, plan à distance 5 du centre : rayon du cercle de section ?", ans: 12, ok: "√(13² − 5²) = √(169 − 25) = √144 = 12.", no: "√(r² − δ²)." },
+{ q: "Sphère de centre C(1 ; 2 ; 0) passant par T(3 ; 3 ; 2). Le plan tangent en T a pour vecteur normal \\(\\overrightarrow{CT} = (2 \\,;\\, 1 \\,;\\, 2)\\) : il s'écrit 2x + y + 2z + d = 0. Tape d.", ans: -13, ok: "T est dans le plan : 6 + 3 + 4 + d = 0, donc d = −13.", no: "Remplace x, y, z par les coordonnées de T." }] }),
+},
+});
+
+
+
+
+
+const shade = (f, a, b) => { const up = [[a, 0]], dn = [[a, 0]]; for (let i = 0; i <= 80; i++) { const x = a + ((b - a) * i) / 80, y = f(x); up.push([x, Math.max(0, y)]); dn.push([x, Math.min(0, y)]); } up.push([b, 0]); dn.push([b, 0]); return [[up, "f-fill2"], [dn, "f-soft"]]; };
+
+const areaFig = (D, v) => {
+const o = { xr: D.xr, yr: D.yr, gx: D.gx, lx: D.lx, gy: D.gy, ly: D.ly, H: D.H || 200, fx: D.fx, fns: [{ f: D.f, from: D.dom }], polys: shade(D.f, D.a, D.b), vl: [[D.a, "f-line"], [D.b, "f-line"]], lab: D.lab };
+let t = '<span class="small">' + D.txt + "</span>";
+if (v !== null) { const hgt = v / (D.b - D.a), ok = Math.abs(v - D.v) <= (D.tol || 1e-9); o.segs = [[D.a, hgt, D.b, hgt, ok ? "f-accent" : "f-line", 2.2, "6 4"], [D.a, 0, D.a, hgt, ok ? "f-accent" : "f-line", 1.4, "3 3"], [D.b, 0, D.b, hgt, ok ? "f-accent" : "f-line", 1.4, "3 3"]];
+t = "Rectangle de même aire que ta réponse (" + nb(v) + ") : " + (ok ? '<b class="act-ok">il compense exactement la surface colorée</b>' : v > D.v ? "trop haut" : "trop bas"); }
+return graph(o) + plain(t);
 };
-
-Object.assign(VISU, { parabole, cercletrig, vecteurs, reciproque, expln, expolin, moities, quarts, distance });
-})();
-
-
-
-
-
-
-(() => {
-const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
-const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((bt) => (bt.onclick = () => { box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z === bt))); cb(bt.dataset.m); }));
-const press = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((z) => z.setAttribute("aria-pressed", String(z.dataset.m === m)));
-const modes = (lab, ms, m0) => `<div class="seg vz-mode" role="group" aria-label="${lab}">${ms.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === m0}">${t}</button>`).join("")}</div>`;
-
-const fm = (v, d = 4) => { const [i, f] = nb(v, d).split(","); return i.replace(/\B(?=(\d{3})+(?!\d))/g, "'") + (f ? "," + f : ""); };
-let NCLIP = 0;
-
-
-
-
-
-const LIM = {
-trou: { f: (x) => (x * x - x - 2) / (x - 2), nom: "f", a: 2, L: 3 },
-asym: { f: (x) => (2 * x - 1) / (x - 1), nom: "g", a: 1 },
-inf: { f: (x) => (2 * x - 1) / (x - 1), nom: "g", a: 1, L: 2 },
-};
-const limite = (box, m0 = "trou") => {
-const st = { m: m0, z: calme() ? 2 : 0 }, W = 280, H = 190, X0 = 32, Y0 = 8, idc = "vzlim" + ++NCLIP;
-box.innerHTML = `<p class="vz-sens">Une limite, c'est ce que fait la courbe tout près d'un point, ou très loin : on zoome pour voir.</p>
-      ${modes("situation", [["trou", "Trou"], ["asym", "Asymptote"], ["inf", "Vers l'infini"]], m0)}
-      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="courbe vue de plus en plus près, ou de plus en plus loin"></svg>
-      ${ctlHtml({ lab: "Zoom", min: 0, max: 3, step: 0.05, val: st.z })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-
-const win = () => { const z = st.z, F = LIM[st.m];
-if (st.m === "trou") { const w = 3 * 10 ** -z, h = (w * H) / W; return { x0: F.a - w, x1: F.a + w, y0: F.L - h, y1: F.L + h }; }
-if (st.m === "asym") { const w = 3 * 10 ** -z; return { x0: F.a - w, x1: F.a + w, y0: -8, y1: 12 }; }
-const w = 12 * 10 ** z; return { x0: 1 - w, x1: 1 + w, y0: -4, y1: 8 }; };
-const k = () => Math.min(3, Math.floor(st.z + 1e-9));
-const ctl = { st, kind: m0 === "inf" ? "limiteinf" : "limite", LIM, win, W, H, X0, Y0 };
-const draw = () => {
-const F = LIM[st.m], { x0, x1, y0, y1 } = win(), X = (x) => X0 + ((x - x0) / (x1 - x0)) * W, Y = (y) => Y0 + ((y1 - y) / (y1 - y0)) * H;
-ctl.X = X; ctl.Y = Y; ctl.inv = (px, py) => [x0 + ((px - X0) / W) * (x1 - x0), y1 - ((py - Y0) / H) * (y1 - y0)];
-let g = `<defs><clipPath id="${idc}"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}"/></clipPath></defs><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" class="f-grid" fill="none" stroke-width="1"/>`;
-
-const kk = k(), h = st.m === "inf" ? 10 ** (kk + 1) : 10 ** -kk, cx = st.m === "inf" ? 1 : F.a;
-for (const x of [cx - h, cx, cx + h]) if (x >= x0 && x <= x1) g += L(X(x), Y0 + H, X(x), Y0 + H + 4, "f-line", 1) + (st.m === "inf" && x === cx ? "" : T(X(x), Y0 + H + 14, fm(x), "middle", 9, "f-txt muted f-tick"));
-const ys = st.m === "trou" ? [F.L - h * 0.5, F.L, F.L + h * 0.5].filter((y) => y > y0 && y < y1) : st.m === "asym" ? [-5, 2, 10] : [0, 2, 6];
-for (const y of ys) g += L(X0 - 4, Y(y), X0, Y(y), "f-line", 1) + T(X0 - 6, Y(y) + 3, fm(y), "end", 9, "f-txt muted f-tick");
-g += `<g clip-path="url(#${idc})">`;
-if (y0 < 0 && y1 > 0) g += L(X0, Y(0), X0 + W, Y(0), "f-line", 1);
-if (x0 < 0 && x1 > 0) g += L(X(0), Y0, X(0), Y0 + H, "f-line", 1);
-
-if (st.m !== "trou") g += `<line x1="${X(1).toFixed(2)}" y1="${Y0}" x2="${X(1).toFixed(2)}" y2="${Y0 + H}" class="f-accent vz-asv" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-if (st.m === "inf") g += `<line x1="${X0}" y1="${Y(2).toFixed(2)}" x2="${X0 + W}" y2="${Y(2).toFixed(2)}" class="f-accent vz-ash" stroke-width="1.4" stroke-dasharray="5 4"/>`;
-
-const N = 600, my = (y1 - y0) * 0.6; let cur = [], vu = 0;
-const fin = () => { if (cur.length > 1) { g += `<polyline points="${P(cur)}" class="f-blue vz-lim" fill="none" stroke-width="2.4"/>`; vu += cur.length; } cur = []; };
-for (let i = 0; i <= N; i++) { const x = x0 + ((x1 - x0) * i) / N;
-if (i && (x - F.a) * (x0 + ((x1 - x0) * (i - 1)) / N - F.a) <= 0 && st.m !== "trou") fin();
-const y = F.f(x); if (!isFinite(y) || y < y0 - my || y > y1 + my) { fin(); continue; } cur.push([X(x), Y(y)]); }
-fin(); g += "</g>";
-if (st.m === "trou") g += `<circle cx="${X(F.a).toFixed(2)}" cy="${Y(F.L).toFixed(2)}" r="4.5" class="vz-trou" style="fill:var(--card);stroke:var(--blue)" stroke-width="2" data-x="${F.a}" data-y="${F.L}"/>`;
-if (st.m === "asym" && !vu) g += T(X0 + W - 6, Y0 + 14, "↑ la courbe est plus haut", "end", 10, "f-txt vz-lab f-halo-t") + T(X0 + 6, Y0 + H - 6, "↓ et plus bas", "start", 10, "f-txt vz-lab f-halo-t");
-svg.innerHTML = g; ctl.vu = vu;
-
-const lignes = [];
-for (let j = 0; j <= kk; j++) { const d = st.m === "inf" ? 10 ** (j + 1) : 10 ** -j, xa = cx - d, xb = cx + d;
-lignes.push(`<div class="small vz-val" data-x="${xa},${xb}">${F.nom}(${fm(xa)}) = <b>${fm(F.f(xa))}</b> ; ${F.nom}(${fm(xb)}) = <b>${fm(F.f(xb))}</b></div>`); }
-ctl.lignes = lignes.length;
-const zoom = (st.m === "inf" ? "on dézoome" : "on zoome") + (kk ? " (× " + fm(10 ** kk) + ")" : "");
-lab.textContent = (st.m === "inf" ? "Dézoom" : "Zoom") + (kk ? " × " + fm(10 ** kk) : "");
-let txt = "";
-if (st.m === "trou") txt = `<div class="small">① f(x) = (x² − x − 2) ÷ (x − 2) : en x = 2, on obtient 0 ÷ 0. <b>f(2) n'existe pas</b> : la courbe a un trou.</div>`
-+ `<div class="small">② ${zoom} autour du trou : la fenêtre se resserre, le trou reste</div><div class="small">③ on calcule f de part et d'autre de 2 :</div>${lignes.join("")}`
-+ (kk >= 2 ? `<div>④ des deux côtés, f(x) s'approche de 3 : <b class="vz-v">la limite de f(x) quand x tend vers 2 vaut 3</b>, même si f(2) n'existe pas.</div><div class="small vz-fin">Pourquoi : x² − x − 2 = (x − 2)(x + 1), donc f(x) = x + 1 pour x ≠ 2.</div>` : "");
-else if (st.m === "asym") txt = `<div class="small">① g(x) = (2x − 1) ÷ (x − 1) : en x = 1, on obtient 1 ÷ 0, impossible. <b>g(1) n'existe pas</b>.</div>`
-+ `<div class="small">② ${zoom} autour de x = 1 : la courbe s'échappe par le haut et par le bas</div><div class="small">③ on calcule g de part et d'autre de 1 :</div>${lignes.join("")}`
-+ (kk >= 2 ? `<div>④ à droite de 1, g(x) devient aussi grand qu'on veut (+∞) ; à gauche, aussi négatif qu'on veut (−∞) : <b class="vz-v">la droite x = 1 est une asymptote verticale</b>.</div>` : "");
-else txt = `<div class="small">① même g(x) = (2x − 1) ÷ (x − 1) ; on regarde très loin, quand x devient très grand (ou très négatif).</div>`
-+ `<div class="small">② ${zoom} : la courbe se colle à la droite y = 2</div><div class="small">③ on calcule g loin de 1 :</div>${lignes.join("")}`
-+ (kk >= 2 ? `<div>④ g(x) s'approche de 2 : <b class="vz-v">la limite de g(x) en +∞ et en −∞ vaut 2</b> ; la droite y = 2 est une asymptote horizontale.</div><div class="small vz-fin">Pourquoi : g(x) = 2 + 1 ÷ (x − 1), et 1 ÷ (x − 1) devient minuscule.</div>` : "");
-out.innerHTML = txt;
-if (+rg.value !== st.z) rg.value = st.z;
-};
-const set = (v) => { st.z = Math.max(0, Math.min(3, Math.round(+v * 20) / 20)); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; st.z = calme() ? 2 : 0; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 3, dur: 8, pas: 0.05 }, () => st.z, set);
-box.__visu = ctl; return ctl;
-};
-const limiteinf = (box) => limite(box, "inf");
-
-
-
-
-
-
-const rng = (a) => () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const Cnk = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
-const binom = (n, k) => Cnk(n, k) / 2 ** n, phi = (t) => Math.exp(-t * t / 2) / Math.sqrt(2 * Math.PI);
-const galton = (box, m0 = "planche") => {
-const n = 8, NMAX = 400, s = 24, CX = 160, BASE = 240, SU = 44, HS = 480, r0 = rng(11);
-const paths = Array.from({ length: NMAX }, () => Array.from({ length: n }, () => (r0() < 0.5 ? 0 : 1)));
-const st = { m: m0, N: calme() ? NMAX : 0, n: calme() ? 30 : 1 };
-box.innerHTML = `<p class="vz-sens">Chaque bille rebondit au hasard ; ensemble, elles dessinent toujours la même forme.</p>
-      ${modes("vue", [["planche", "Planche de Galton"], ["cloche", "Vers la cloche"]], m0)}
-      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="planche de Galton et histogramme des billes"></svg>
-      ${ctlHtml({ lab: "Billes", min: 0, max: NMAX, step: 1, val: m0 === "planche" ? st.N : st.n })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const o = { min: 0, max: NMAX, dur: 10, pas: 1 };
-const bx = (k) => CX + (k - n / 2) * s;
-const ctl = { st, kind: m0 === "planche" ? "galton" : "cloche", paths, n, s, CX, BASE, SU, HS, bx, binom, phi };
-
-ctl.ecart = (m) => { const sg = Math.sqrt(m) / 2; let e = 0; for (let k = 0; k <= m; k++) e = Math.max(e, Math.abs(sg * binom(m, k) - phi((k - m / 2) / sg))); return e; };
-const draw = () => {
-let g = "", txt = "";
-if (st.m === "planche") {
-const N = st.N, cnt = Array(n + 1).fill(0);
-for (let i = 0; i < N; i++) cnt[paths[i].reduce((a, b) => a + b, 0)]++;
-const S = 105 / Math.max(1, ...cnt, (N * Cnk(n, n / 2)) / 2 ** n);
-ctl.S = S; ctl.cnt = cnt;
-for (let r = 0; r < n; r++) for (let j = 0; j <= r; j++) g += `<circle cx="${(CX + (j - r / 2) * s).toFixed(1)}" cy="${16 + 13 * r}" r="2.6" class="f-dot vz-clou"/>`;
-for (let k = 0; k <= n + 1; k++) g += L(CX + (k - n / 2 - 0.5) * s, 118, CX + (k - n / 2 - 0.5) * s, BASE, "f-grid", 1);
-g += L(CX - (n / 2 + 0.5) * s, BASE, CX + (n / 2 + 0.5) * s, BASE, "f-line", 1.4);
-for (let k = 0; k <= n; k++) {
-const h = cnt[k] * S, e = (N * Cnk(n, k) / 2 ** n) * S;
-if (cnt[k]) g += `<rect x="${(bx(k) - s / 2 + 2).toFixed(1)}" y="${(BASE - h).toFixed(2)}" width="${s - 4}" height="${h.toFixed(2)}" class="vz-a vz-bin" data-k="${k}" data-c="${cnt[k]}"/>`;
-if (N) g += `<line x1="${(bx(k) - s / 2 + 1).toFixed(1)}" y1="${(BASE - e).toFixed(2)}" x2="${(bx(k) + s / 2 - 1).toFixed(1)}" y2="${(BASE - e).toFixed(2)}" class="f-accent vz-att" stroke-width="2" data-k="${k}"/>`;
-g += T(bx(k), BASE + 13, String(Cnk(n, k)), "middle", 10, "f-txt vz-cnk");
-}
-g += T(CX - (n / 2 + 0.5) * s - 4, BASE + 13, "chemins", "end", 9, "f-txt muted");
-let ch = "";
-if (N) {
-const b = paths[N - 1], pts = [[CX, 3]]; let j = 0;
-for (let r = 0; r < n; r++) { pts.push([CX + (j - r / 2) * s, 16 + 13 * r - 6]); j += b[r]; }
-pts.push([bx(j), 116]);
-g += `<polyline points="${P(pts)}" class="vz-courbe vz-chemin" fill="none" stroke-width="2" data-k="${j}"/><circle cx="${bx(j)}" cy="116" r="5" class="vz-bille" style="fill:var(--gold-deep)"/>`;
-ch = b.map((x) => (x ? "D" : "G")).join(" ");
-ctl.dernier = j;
-}
-lab.textContent = "Billes : " + N;
-txt = `<div class="small">① à chaque rangée de clous, la bille part à gauche (G) ou à droite (D) : une chance sur deux</div>`
-+ (N ? `<div class="small">② bille n° ${N} : ${ch} : <b>${ctl.dernier} fois D</b>, elle tombe dans la case ${ctl.dernier} (on compte les cases à partir de 0)</div>` : `<div class="small">② lance les billes (▶) ou fais glisser le curseur</div>`)
-+ `<div class="small">③ case k : il faut k fois D sur ${n} rangées. Il y a C(${n} ; k) chemins (nombres sous les cases), chacun de probabilité (1/2)<sup>${n}</sup> = 1/256 : le nombre X de D suit la <b>loi binomiale B(${n} ; 1/2)</b>, P(X = k) = C(${n} ; k) ÷ 256</div>`
-+ (N >= 100 ? `<div>④ avec ${N} billes, les barres arrivent près des traits rouges (${N} × P(X = k)) : <b class="vz-v">beaucoup de chemins mènent au milieu, un seul à chaque bord</b>.</div>` : "");
-} else {
-const m = st.n, sg = Math.sqrt(m) / 2, w = SU / sg, X = (k) => CX + ((k - m / 2) / sg) * SU;
-g += L(10, BASE, 310, BASE, "f-line", 1.4);
-for (let k = 0; k <= m; k++) { const x = X(k); if (x - w / 2 < 8 || x + w / 2 > 312) continue;
-const h = sg * binom(m, k) * HS; g += `<rect x="${(x - w / 2 + (w > 4 ? 0.5 : 0)).toFixed(2)}" y="${(BASE - h).toFixed(2)}" width="${(w - (w > 4 ? 1 : 0)).toFixed(2)}" height="${h.toFixed(2)}" class="vz-a vz-bar" data-k="${k}"/>`; }
-const cb = []; for (let t = -3.4; t <= 3.4001; t += 0.05) cb.push([CX + t * SU, BASE - phi(t) * HS]);
-g += `<polyline points="${P(cb)}" class="vz-courbe vz-cloche" fill="none" stroke-width="2.4"/>`;
-g += L(CX, BASE, CX, BASE + 5, "f-line", 1.4) + T(CX, BASE + 16, "μ", "middle", 12, "f-txt vz-lab");
-g += L(CX, 36, CX + SU, 36, "f-accent", 1.6) + L(CX, 31, CX, 41, "f-accent", 1.6) + L(CX + SU, 31, CX + SU, 41, "f-accent", 1.6) + T(CX + SU / 2, 28, "σ", "middle", 12, "f-txt f-accent");
-lab.textContent = "Nombre d'épreuves n = " + m;
-const sgt = Number.isInteger(sg) ? nb(sg) : "≈ " + nb(sg);
-txt = `<div class="small">① ${m} épreuve${m > 1 ? "s" : ""}, succès avec la probabilité 1/2 : les barres donnent P(X = k) pour X ∼ B(${m} ; 1/2)</div>`
-+ `<div class="small">② centre μ = np = ${nb(m / 2)} ; largeur σ = √(np(1 − p)) = √${m} ÷ 2 ${Number.isInteger(sg) ? "= " : ""}${sgt}</div>`
-+ `<div class="small">③ on dessine toujours à la même échelle (une largeur σ) : plus n est grand, plus les barres épousent la courbe en cloche</div>`
-+ (m >= 20 ? `<div>④ <b class="vz-v">pour n grand, la loi binomiale ressemble à la loi normale de moyenne μ et d'écart-type σ</b> : la courbe en cloche.</div>` : "");
-}
-svg.innerHTML = g; out.innerHTML = txt;
-const v = st.m === "planche" ? st.N : st.n; if (+rg.value !== v) rg.value = v;
-};
-const set = (v) => { if (st.m === "planche") st.N = Math.max(0, Math.min(NMAX, Math.round(+v))); else st.n = Math.max(1, Math.min(40, Math.round(+v))); draw(); };
-const mode = (m) => { st.m = m; press(box, ".vz-mode", m); const pl = m === "planche";
-rg.min = o.min = pl ? 0 : 1; rg.max = o.max = pl ? NMAX : 40; o.dur = pl ? 10 : 8; rg.setAttribute("aria-label", pl ? "Billes" : "Nombre d'épreuves n"); draw(); };
-segOn(box, ".vz-mode", mode);
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-mode(m0); anime(box, o, () => (st.m === "planche" ? st.N : st.n), set);
-box.__visu = ctl; return ctl;
-};
-const cloche = (box) => galton(box, "cloche");
-
-
-
-
-const RF = (x) => (x * x) / 4, RA = 0, RB = 6, REX = 18, RN = [4, 8, 16];
-const riemann = (box) => {
-const st = { m: "g", i: calme() ? 2 : 0 }, X = (x) => 34 + x * 45, Y = (y) => 196 - y * 19;
-box.innerHTML = `<p class="vz-sens">Une aire sous une courbe, on peut la remplir de rectangles : plus ils sont fins, plus c'est précis.</p>
-      ${modes("hauteur des rectangles", [["g", "Bord gauche"], ["d", "Bord droit"]], "g")}
-      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="rectangles sous la courbe y = x² ÷ 4"></svg>
-      ${ctlHtml({ lab: "Rectangles", min: 0, max: 2, step: 1, val: st.i })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const somme = (n, m) => { const dx = (RB - RA) / n; let t = 0; for (let j = 0; j < n; j++) t += RF(RA + (j + (m === "d" ? 1 : 0)) * dx); return t * dx; };
-const ctl = { st, kind: "riemann", X, Y, f: RF, somme, EX: REX, N: RN };
-const draw = () => {
-const n = RN[st.i], dx = (RB - RA) / n, d = st.m === "d";
-let g = "";
-for (let x = 0; x <= 6; x++) g += L(X(x), Y(0), X(x), Y(0) + 4, "f-line", 1) + T(X(x), Y(0) + 15, String(x), "middle", 9, "f-txt muted f-tick");
-for (const y of [3, 6, 9]) g += L(X(0) - 4, Y(y), X(6) + 4, Y(y), "f-grid", 0.6) + T(X(0) - 7, Y(y) + 3, String(y), "end", 9, "f-txt muted f-tick");
-for (let j = 0; j < n; j++) { const a = RA + j * dx, h = RF(d ? a + dx : a);
-if (h > 0) g += `<rect x="${X(a).toFixed(2)}" y="${Y(h).toFixed(2)}" width="${(dx * 45).toFixed(2)}" height="${(h * 19).toFixed(2)}" class="${d ? "vz-ab" : "vz-a"} vz-rect" data-r="${a},${a + dx},${h}"/>`; }
-g += L(X(0), Y(0), X(6) + 8, Y(0), "f-line", 1.4) + L(X(0), Y(0), X(0), Y(9.6), "f-line", 1.4);
-const cb = []; for (let k = 0; k <= 120; k++) { const x = (6.2 * k) / 120; cb.push([X(x), Y(RF(x))]); }
-g += `<polyline points="${P(cb)}" class="f-blue vz-rc" fill="none" stroke-width="2.6"/>` + T(X(1), Y(7.5), "y = x² ÷ 4", "start", 12, "f-txt f-blue f-halo-t");
-svg.innerHTML = g;
-const S = somme(n, st.m), dxs = nb(dx, 3), pts = [0, 1].map((j) => "f(" + nb(RA + (j + (d ? 1 : 0)) * dx, 3) + ")").join(" + ") + " + … + f(" + nb(RA + (n - (d ? 0 : 1)) * dx, 3) + ")";
-const tab = RN.slice(0, st.i + 1).map((k) => `n = ${k} : ≈ ${nb(somme(k, st.m), 2)}`).join(" ; ");
-lab.textContent = "Rectangles : n = " + n;
-out.innerHTML = `<div class="small">① on découpe [0 ; 6] en <b>n = ${n}</b> bandes de largeur 6 ÷ ${n} = ${dxs}</div>`
-+ `<div class="small">② hauteur de chaque rectangle : f au bord ${d ? "droit" : "gauche"} de sa bande ; ${d ? "les rectangles dépassent la courbe (trop)" : "les rectangles restent sous la courbe (pas assez)"}</div>`
-+ `<div class="small">③ somme des aires : ${dxs} × (${pts}) <b>≈ <span class="vz-s">${nb(S, 2)}</span></b></div>`
-+ `<div class="small">④ aire exacte (primitive x³ ÷ 12) : 6³ ÷ 12 = <b>18</b> ; écart ≈ <span class="vz-e">${nb(Math.abs(S - REX), 2)}</span></div>`
-+ `<div class="small muted vz-tab">${tab}</div>`
-+ (st.i === 2 ? `<div><b class="vz-v">En doublant n, l'écart est à peu près divisé par 2 : à la limite, la somme des rectangles devient l'intégrale, l'aire exacte.</b></div>` : "");
-if (+rg.value !== st.i) rg.value = st.i;
-};
-const set = (v) => { st.i = Math.max(0, Math.min(2, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 2, dur: 4, pas: 1 }, () => st.i, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-const foisi = (box) => {
-const Z = [3, 1], st = { t: calme() ? 1 : 0 }, O = [160, 118], u = 29, X = (x) => O[0] + x * u, Y = (y) => O[1] - y * u;
-const NOMS = ["z", "iz", "i²z = −z", "i³z = −iz"], UN = ["1", "i", "i² = −1", "i³ = −i"];
-const cz = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], ip = (q) => [[1, 0], [0, 1], [-1, 0], [0, -1]][((q % 4) + 4) % 4];
-const ec = ([a, b]) => { const re = a ? nb(a) : "", im = b === 0 ? "" : (b === 1 ? "i" : b === -1 ? "−i" : nb(b) + "i"); return re && im ? re + (b > 0 ? " + " : " − ") + im.replace("−", "") : re || im || "0"; };
-box.innerHTML = `<p class="vz-sens">On multiplie par i, encore et encore : regarde où vont les points.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 236" role="img" aria-label="plan des nombres complexes : le point z tourne autour de O"></svg>
-      ${ctlHtml({ lab: "Multiplications par i", min: 0, max: 4, step: 0.05, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), lab = box.querySelector(".vz-ctl .vz-range span");
-const ctl = { st, kind: "foisi", Z, O, u, X, Y, cz, ip };
-const draw = () => {
-const t = st.t, q = Math.floor(t + 1e-9), th = (t * Math.PI) / 2, rot = [Math.cos(th), Math.sin(th)], w = cz(Z, rot), r = Math.hypot(...Z);
-let g = "";
-for (let x = -5; x <= 5; x++) g += L(X(x), Y(-3.9), X(x), Y(3.9), "f-grid", 0.5);
-for (let y = -3; y <= 3; y++) g += L(X(-5.3), Y(y), X(5.3), Y(y), "f-grid", 0.5);
-g += L(X(-5.3), O[1], X(5.3), O[1], "f-line", 1.3) + L(O[0], Y(-3.9), O[0], Y(3.9), "f-line", 1.3);
-g += T(X(1), O[1] + 12, "1", "middle", 10, "f-txt muted f-tick") + T(O[0] - 4, Y(1) + 3, "i", "end", 10, "f-txt muted f-tick") + T(O[0] - 5, O[1] + 12, "O", "end", 10, "f-txt muted f-tick");
-g += `<circle cx="${O[0]}" cy="${O[1]}" r="${(r * u).toFixed(2)}" class="f-grid" fill="none" stroke-width="1.2" stroke-dasharray="4 4"/>`;
-
-const a0 = Math.atan2(Z[1], Z[0]), arc = []; for (let k = 0; k <= 80; k++) { const a = a0 + (th * k) / 80; arc.push([X(r * Math.cos(a)), Y(r * Math.sin(a))]); }
-if (t > 0) g += `<polyline points="${P(arc)}" class="vz-courbe" fill="none" stroke-width="1.6" stroke-dasharray="2 3"/>`;
-
-for (let k = 0; k <= Math.min(q, 3); k++) { const p = cz(Z, ip(k)), e = ip(k), lx = X(p[0] * 1.18), ly = Y(p[1] * 1.18);
-g += `<circle cx="${X(p[0]).toFixed(2)}" cy="${Y(p[1]).toFixed(2)}" r="3.5" class="f-blue vz-q" style="fill:var(--blue-soft)" stroke-width="1.5" data-q="${k}" data-x="${p[0]}" data-y="${p[1]}"/>` + T(lx, ly + 4, NOMS[k], p[0] > 0.5 ? "start" : p[0] < -0.5 ? "end" : "middle", 11, "f-txt f-blue f-halo-t");
-if (k === 2) g += T(X(-1) - 2, O[1] - 8, UN[2], "end", 11, "f-txt vz-lab f-halo-t");
-if (k === 3) g += T(O[0] + 7, Y(-1) + 4, UN[3], "start", 11, "f-txt vz-lab f-halo-t"); }
-if (t >= 1 - 1e-9) {
-const e1 = [Z[0] / r, Z[1] / r], e2 = [-e1[1], e1[0]], c = 10;
-g += `<polyline points="${P([[O[0] + c * e1[0], O[1] - c * e1[1]], [O[0] + c * (e1[0] + e2[0]), O[1] - c * (e1[1] + e2[1])], [O[0] + c * e2[0], O[1] - c * e2[1]]])}" class="f-line vz-droit" fill="none" stroke-width="1.2"/>`; }
-g += L(O[0], O[1], X(w[0]), Y(w[1]), "f-blue", 2.2) + `<circle cx="${X(w[0]).toFixed(2)}" cy="${Y(w[1]).toFixed(2)}" r="5.5" class="f-dot vz-w" style="fill:var(--blue)" data-x="${+w[0].toFixed(9)}" data-y="${+w[1].toFixed(9)}"/>`;
-g += L(O[0], O[1], X(rot[0]), Y(rot[1]), "vz-courbe", 2.2) + `<circle cx="${X(rot[0]).toFixed(2)}" cy="${Y(rot[1]).toFixed(2)}" r="4.5" class="vz-un" style="fill:var(--gold-deep)" data-x="${+rot[0].toFixed(9)}" data-y="${+rot[1].toFixed(9)}"/>`;
-if (t === 0) g += T(X(Z[0]) + 9, Y(Z[1]) - 6, "z = 3 + i", "start", 11, "f-txt f-blue f-halo-t");
-svg.innerHTML = g;
-lab.textContent = "Multiplications par i : " + (Number.isInteger(t) ? t : nb(t, 2)) + " (" + Math.round(t * 90) + "°)";
-const sz = (k) => ec(cz(Z, ip(k)));
-out.innerHTML = `<div class="small">① deux points : <b>1</b> (or) et <b>z = 3 + i</b> (bleu), le point (3 ; 1)</div>`
-+ (q >= 1 ? `<div class="small">② × i : 1 devient <b>i</b> ; z devient i(3 + i) = 3i + i² = <b class="vz-z1">${sz(1)}</b>. Les deux ont tourné d'<b>un quart de tour</b> (90°) autour de O, sans changer de distance à O</div>` : "")
-+ (q >= 2 ? `<div class="small">③ × i encore : i · i arrive en <b>−1</b> : deux quarts de tour, c'est un demi-tour : voilà pourquoi <b>i² = −1</b>. Et z devient <b class="vz-z2">${sz(2)}</b> = −z</div>` : "")
-+ (q >= 3 ? `<div class="small">④ × i : 1 arrive en −i, z en <b class="vz-z3">${sz(3)}</b></div>` : "")
-+ (q >= 4 ? `<div>⑤ quatre quarts de tour : retour au départ, <b>i⁴ = 1</b>. <b class="vz-v">Multiplier par i, c'est tourner d'un quart de tour autour de O.</b></div>`
-: q < 1 ? `<div class="small muted">${t > 0 ? "on tourne… " + Math.round(t * 90) + "°" : "Lance (▶) ou fais glisser le curseur."}</div>` : "");
-if (+rg.value !== t) rg.value = t;
-};
-const set = (v) => { st.t = Math.max(0, Math.min(4, Math.round(+v * 20) / 20)); draw(); };
-ctl.set = set; ctl.ec = ec;
-draw(); anime(box, { min: 0, max: 4, dur: 10, pas: 0.05 }, () => st.t, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-
-const MATS = { et: [[2, 1], [1, 2]], gl: [[1, 2], [0, 1]], re: [[1, 2], [2, 1]], ec: [[2, 1], [2, 1]] };
-const matrice = (box) => {
-const st = { m: "et", p: calme() ? 100 : 0 }, u = 50, X = (x) => 92 + x * u, Y = (y) => 196 - y * u;
-box.innerHTML = `<p class="vz-sens">Une matrice déplace tous les points du plan à la fois : regarde ce que devient le carré unité.</p>
-      ${modes("matrice", [["et", "Étire"], ["gl", "Glisse"], ["re", "Miroir"], ["ec", "Écrase"]], "et")}
-      <svg class="fig vz-fig" viewBox="0 0 320 232" role="img" aria-label="quadrillage transformé par une matrice : le carré unité devient un parallélogramme"></svg>
-      ${ctlHtml({ lab: "Transformation (%)", min: 0, max: 100, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
-const Mt = () => { const A = MATS[st.m], t = st.p / 100; return [[1 - t + t * A[0][0], t * A[0][1]], [t * A[1][0], 1 - t + t * A[1][1]]]; };
-const ap = (M, [x, y]) => [M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y];
-const fl = (q, cls, id) => { const x1 = X(0), y1 = Y(0), x2 = X(q[0]), y2 = Y(q[1]), d = Math.hypot(x2 - x1, y2 - y1);
-if (d < 2) return ""; const ex = (x2 - x1) / d, ey = (y2 - y1) / d, hl = Math.min(11, d * 0.4), bx = x2 - ex * hl, by = y2 - ey * hl;
-return `<g class="vz-fl" data-id="${id}" data-b="${q.map((z) => +z.toFixed(9))}"><line x1="${x1}" y1="${y1}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" class="${cls}" stroke-width="3"/><polygon points="${P([[x2, y2], [bx - ey * hl * 0.5, by + ex * hl * 0.5], [bx + ey * hl * 0.5, by - ex * hl * 0.5]])}" class="${cls}" style="fill:currentColor" stroke-width="1"/></g>`; };
-const coupe = (x1, y1, x2, y2, x0 = 4, X1 = 316, y0 = 4, Y1 = 228) => { let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
-for (const [p, q] of [[-dx, x1 - x0], [dx, X1 - x1], [-dy, y1 - y0], [dy, Y1 - y1]]) {
-if (Math.abs(p) < 1e-12) { if (q < 0) return null; continue; }
-const r = q / p; if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; } }
-return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy]; };
-const ctl = { st, kind: "matrice", MATS, Mt, ap, X, Y, u };
-const draw = () => {
-const A = MATS[st.m], M = Mt(), dA = A[0][0] * A[1][1] - A[0][1] * A[1][0], fin = st.p >= 100;
-let g = "";
-for (let i = -1; i <= 4; i++) g += L(X(i), 4, X(i), 228, "f-grid", 0.4);
-for (let j = 0; j <= 3; j++) g += L(4, Y(j), 316, Y(j), "f-grid", 0.4);
-
-
-for (let i = -3; i <= 6; i++) for (const [p0, p1, k] of [[[i, -3], [i, 6], "x"], [[-3, i], [6, i], "y"]]) { const a = ap(M, p0), b = ap(M, p1), c = coupe(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]));
-if (c) g += `<line x1="${c[0].toFixed(2)}" y1="${c[1].toFixed(2)}" x2="${c[2].toFixed(2)}" y2="${c[3].toFixed(2)}" class="f-blue vz-gr" stroke-width="${i === 0 ? 1.4 : 0.7}" opacity="${i === 0 ? 0.9 : 0.45}" data-l="${k}${i}"/>`; }
-g += L(X(-1.4), Y(0), X(4.4), Y(0), "f-line", 1.2) + L(X(0), Y(-0.6), X(0), Y(3.8), "f-line", 1.2);
-g += `<rect x="${X(0)}" y="${Y(1)}" width="${u}" height="${u}" class="f-line" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>`;
-const sq = [[0, 0], [1, 0], [1, 1], [0, 1]].map((q) => ap(M, q));
-g += `<polygon points="${P(sq.map(([x, y]) => [X(x), Y(y)]))}" class="vz-a vz-img" opacity="0.85" data-pts="${sq.map((q) => q.map((z) => +z.toFixed(9)).join(",")).join(" ")}"/>`;
-g += `<g style="color:var(--blue)">${fl(sq[1], "f-blue", "e1")}</g><g style="color:var(--gold-deep)">${fl(sq[3], "vz-courbe", "e2")}</g>`;
-
-g += `<rect x="4" y="6" width="72" height="44" rx="6" style="fill:var(--card)" stroke="none" opacity="0.92"/>` + T(8, 32, "A =", "start", 12, "f-txt")
-+ `<path d="M 36 12 q -5 0 -5 5 v 22 q 0 5 5 5 M 72 12 q 5 0 5 5 v 22 q 0 5 -5 5" class="f-line" fill="none" stroke-width="1.3"/>`
-+ T(45, 25, nb(A[0][0]), "middle", 12, "f-txt f-blue") + T(45, 41, nb(A[1][0]), "middle", 12, "f-txt f-blue") + T(63, 25, nb(A[0][1]), "middle", 12, "f-txt vz-lab") + T(63, 41, nb(A[1][1]), "middle", 12, "f-txt vz-lab");
-svg.innerHTML = g;
-const [[a, b], [c, d]] = A, pr = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
-out.innerHTML = `<div class="small">① le carré unité (pointillé) : côtés e₁ = (1 ; 0) en bleu et e₂ = (0 ; 1) en or, aire 1</div>`
-+ (st.p > 0 ? `<div class="small">② A envoie e₁ sur sa 1re colonne <b class="f-blue">(${nb(a)} ; ${nb(c)})</b> et e₂ sur sa 2e colonne <b>(${nb(b)} ; ${nb(d)})</b></div>`
-+ `<div class="small">③ tout le quadrillage suit : les droites restent droites et parallèles, le carré devient un parallélogramme${fin && !dA ? ", ici tout aplati" : ""}</div>` : `<div class="small muted">Lance (▶) ou fais glisser le curseur.</div>`)
-+ (fin ? `<div class="small">④ aire du parallélogramme = |det A| = |ad − bc| = |${nb(a)} · ${nb(d)} − ${nb(b)} · ${pr(c)}| = <b class="vz-det">${nb(Math.abs(dA))}</b></div>`
-+ `<div><b class="vz-v">${dA === 0 ? "det A = 0 : tout le plan est écrasé sur une droite, les aires deviennent 0 : A n'a pas d'inverse." : dA === 1 || dA === -1 ? "Les aires ne changent pas : la figure glisse, mais garde son aire." : "A multiplie toutes les aires par " + nb(Math.abs(dA)) + "."}</b>${dA < 0 ? " det A < 0 : la figure est aussi <b>retournée</b> (e₁ et e₂ ont échangé leur côté)." : ""}</div>` : "");
-if (+rg.value !== st.p) rg.value = st.p;
-};
-const set = (v) => { st.p = Math.max(0, Math.min(100, Math.round(+v))); draw(); };
-segOn(box, ".vz-mode", (m) => { st.m = m; st.p = calme() ? 100 : 0; draw(); });
-ctl.set = set; ctl.mode = (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click();
-draw(); anime(box, { min: 0, max: 100, dur: 5, pas: 1 }, () => st.p, set);
-box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-
-const BSE = 0.8, BFP = 0.1;
-const bayes = (box) => {
-const st = { s: calme() ? 300 : 0, p: 10 }, C = 180, X0 = 8, Y0 = 24, X = (x) => X0 + x * C, Y = (y) => Y0 + y * C;
-box.innerHTML = `<p class="vz-sens">Une probabilité, c'est une aire : découpe le carré et compare les morceaux.</p>
-      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="carré unité découpé : malades et sains, test positif ou négatif"></svg>
-      <label class="vz-range vz-p2"><span class="small muted">Malades</span><input type="range" min="2" max="50" step="1" value="10" aria-label="proportion de malades (%)"></label>
-      ${ctlHtml({ lab: "Étapes", min: 0, max: 300, step: 1, val: st.s })}<div class="vz-out" aria-live="off"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input"), r2 = box.querySelector(".vz-p2 input"), l2 = box.querySelector(".vz-p2 span");
-const cl = (v) => Math.max(0, Math.min(1, v));
-const ctl = { st, kind: "bayes", SE: BSE, FP: BFP, X, Y, C };
-const draw = () => {
-const p = st.p / 100, s = st.s, e1 = cl(s / 100 + 0.6), e2 = cl((s - 100) / 60), e3 = cl((s - 200) / 60), fin = s >= 300;
-const mp = p * BSE, sp = (1 - p) * BFP, q = mp / (mp + sp);
-
-const M = [["mp", 0, 0, p, s >= 100 ? BSE : 1, "vz-a"], ["sp", p, 0, 1, s >= 100 ? BFP : 1, s >= 100 ? "vz-ab" : "f-soft"]];
-if (s >= 100) M.push(["mm", 0, BSE, p, 1, "vz-a"], ["sm", p, BFP, 1, 1, "f-soft"]);
-let g = "";
-
-const OP = { mp: s < 100 ? 0.55 : 1, sp: 1, mm: 0.35 * (1 - 0.8 * e3), sm: 1 - 0.8 * e3 };
-for (const [id, x0, y0, x1, y1, cls] of M) g += `<rect x="${X(x0).toFixed(2)}" y="${Y(y0).toFixed(2)}" width="${((x1 - x0) * C).toFixed(2)}" height="${((y1 - y0) * C).toFixed(2)}" class="${cls} vz-bm" data-id="${id}" data-r="${x0},${y0},${x1},${y1}" opacity="${OP[id].toFixed(2)}"/>`;
-g += `<rect x="${X0}" y="${Y0}" width="${C}" height="${C}" class="f-line" fill="none" stroke-width="1.6"/>`;
-g += `<line x1="${X(p).toFixed(2)}" y1="${Y0}" x2="${X(p).toFixed(2)}" y2="${Y0 + C}" class="f-line" stroke-width="1.6" opacity="${e1.toFixed(2)}"/>`;
-
-g += T(X0, Y0 - 6, "malades", "start", 10, "f-txt f-blue") + T(Math.max(X(p) + 4, X0 + 50), Y0 - 6, "sains", "start", 10, "f-txt muted");
-if (s >= 100) { g += L(X0, Y(BSE), X(p), Y(BSE), "f-line", 1.2, "3 2") + L(X(p), Y(BFP), X0 + C, Y(BFP), "f-line", 1.2, "3 2");
-
-for (const [x0, y0, x1, y1, sg] of [[0, 0, p, BSE, "+"], [0, BSE, p, 1, "−"], [p, 0, 1, BFP, "+"], [p, BFP, 1, 1, "−"]])
-if ((x1 - x0) * C >= 10 && (y1 - y0) * C >= 12) g += T((X(x0) + X(x1)) / 2, (Y(y0) + Y(y1)) / 2 + 4, sg, "middle", 12, "f-txt" + (sg === "+" ? " vz-lab" : " muted"));
-g += T(X0 + C + 6, Y0 + 10, "+ : test positif", "start", 9, "f-txt muted") + T(X0 + C + 6, Y0 + 22, "− : test négatif", "start", 9, "f-txt muted"); }
-if (fin) {
-const bx = 214, bw = 98, by = 150, bh = 26;
-g += T(bx, by - 8, "les positifs :", "start", 10, "f-txt");
-g += `<rect x="${bx}" y="${by}" width="${(bw * q).toFixed(2)}" height="${bh}" class="vz-a vz-barre" data-id="m" data-w="${+(q).toFixed(9)}"/><rect x="${(bx + bw * q).toFixed(2)}" y="${by}" width="${(bw * (1 - q)).toFixed(2)}" height="${bh}" class="vz-ab vz-barre" data-id="s"/>`
-+ T(bx, by + bh + 13, "malades " + Math.round(100 * q) + " %", "start", 10, "f-txt f-blue"); }
-svg.innerHTML = g;
-const pc = nb(p, 2), sc = nb(1 - p, 2), a = +mp.toFixed(4), b = +sp.toFixed(4), pct = Math.round(100 * q);
-l2.textContent = "Malades : " + st.p + " %";
-out.innerHTML = `<div class="small">① le carré d'aire 1, c'est toute la population ; on le coupe : <b>malades</b> à gauche (${st.p} %), sains à droite (${100 - st.p} %)</div>`
-+ (s >= 100 ? `<div class="small">② on coupe chaque bande selon le test : positif chez 80 % des malades, et chez 10 % des sains (faux positifs). Aire d'un morceau = produit : P(M et +) = ${pc} × 0,8 = <b class="vz-mp">${nb(a, 4)}</b> ; P(S et +) = ${sc} × 0,1 = <b class="vz-sp">${nb(b, 4)}</b></div>` : "")
-+ (s >= 200 ? `<div class="small">③ ton test est positif : on ne garde que les morceaux « + », les autres s'effacent</div>` : "")
-+ (fin ? `<div>④ P(M sachant +) = bleu ÷ (bleu + or) = ${nb(a, 4)} ÷ (${nb(a, 4)} + ${nb(b, 4)}) ≈ <b class="vz-q">${pct} %</b></div>`
-+ `<div class="small">sur 1'000 personnes : ${fm(1000 * mp, 1)} vrais positifs, ${fm(1000 * sp, 1)} faux positifs</div>`
-+ `<div><b class="vz-v">${q < 0.5 ? "Moins d'une chance sur deux d'être malade, malgré le test positif" : "Plus d'une chance sur deux d'être malade"} : les faux positifs viennent de la grande bande des sains ; plus la maladie est rare, plus ils pèsent.</b></div>` : "");
-if (+rg.value !== s) rg.value = s; if (+r2.value !== st.p) r2.value = st.p;
-};
-const set = (v, w) => { st.s = Math.max(0, Math.min(300, Math.round(+v))); if (w !== undefined) st.p = Math.max(2, Math.min(50, Math.round(+w))); draw(); };
-r2.addEventListener("input", () => { st.p = Math.max(2, Math.min(50, Math.round(+r2.value))); draw(); });
-ctl.set = set;
-draw(); anime(box, { min: 0, max: 300, dur: 8, pas: 1 }, () => st.s, set);
-box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { limite, limiteinf, galton, cloche, riemann, foisi, matrice, bayes });
-})();
-
-
-
-
-
-(() => {
-const { T, calme } = VISU._h;
-const isP = (x) => { if (x < 2) return false; for (let k = 2; k * k <= x; k++) if (x % k === 0) return false; return true; };
-const facteurs = (n) => { const f = []; for (let p = 2; n > 1; p++) while (n % p === 0) { f.push(p); n /= p; } return f; };
-
-const SUP = { 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶" };
-const puissTxt = (ls) => { const c = new Map(); [...ls].sort((a, b) => a - b).forEach((x) => c.set(x, (c.get(x) || 0) + 1)); return [...c].map(([p, k]) => p + (k > 1 ? SUP[k] : "")).join(" · "); };
-const fade = (dur, de, a) => (calme() ? "" : `<animate attributeName="opacity" from="${de}" to="${a}" dur="${dur}s" fill="freeze"/>`);
-
-
-
-
-
-
-
-const POM = [360, 252, 1000], PR = [2, 3, 5, 7];
-const COUL = { tronc: "#8a5a2b", feuil: "#3f9a4a", pomme: "#d6322e", queue: "#5a3a16" };
-const pommier = (box) => {
-const st = { n: POM[0], div: [], cueilli: false, runs: [], msg: "" };
-box.innerHTML = `<p class="vz-sens">Chaque branche se divise par un nombre premier. Un nombre premier devient une pomme : il ne pousse plus.</p>
-      <div class="seg vz-mode" role="group" aria-label="nombre">${POM.map((v, i) => `<button type="button" data-m="${v}" aria-pressed="${!i}">${v}</button>`).join("")}</div>
-      <svg class="fig vz-fig" viewBox="0 0 320 300" role="img" aria-label="pommier : arbre de factorisation"></svg>
-      <div class="seg vz-div" role="group" aria-label="diviser par" style="justify-content:center"></div>
-      <div class="vz-out" aria-live="polite"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bt = box.querySelector(".vz-div");
-const cur = () => st.div.length ? st.div[st.div.length - 1].r : st.n;
-const fini = () => isP(cur());
-const pommes = () => fini() ? st.div.map((d) => d.p).concat(cur()) : st.div.map((d) => d.p);
-const ctl = { st, kind: "pommier", isP, facteurs, cur, fini, pommes };
-const draw = () => {
-
-const k = st.div.length, nn = k + 1, dy = 44, H = 104 + (nn - 1) * dy + (st.cueilli ? 52 : 0), G = H - (st.cueilli ? 52 : 14);
-const X = (i) => 160 + (i % 2 ? 9 : -9), Y = (i) => G - 34 - i * dy;
-const cote = (i) => (i % 2 ? 1 : -1);
-const PX = (i) => X(i) + cote(i) * 74, PY = (i) => Y(i) - dy * 0.55;
-let g = "";
-
-for (let i = 1; i < nn; i++) g += `<circle cx="${X(i)}" cy="${(Y(i) - 4).toFixed(1)}" r="${Math.min(52, 40 + 4 * i)}" style="fill:${COUL.feuil};opacity:0.22"/>`;
-for (let i = 0; i < k; i++) g += `<circle cx="${PX(i)}" cy="${PY(i).toFixed(1)}" r="30" style="fill:${COUL.feuil};opacity:0.22"/>`;
-
-g += `<line x1="70" y1="${G}" x2="250" y2="${G}" style="stroke:${COUL.queue};stroke-width:2;opacity:.5"/>`;
-g += `<path d="M${X(0)},${Y(0)}${Array.from({ length: k }, (_, i) => ` L${X(i + 1)},${Y(i + 1).toFixed(1)}`).join("")}" style="fill:none;stroke:${COUL.tronc};stroke-width:9;stroke-linecap:round;stroke-linejoin:round"/>`;
-g += `<polygon points="140,${G} 180,${G} ${X(0) + 5},${Y(0)} ${X(0) - 5},${Y(0)}" style="fill:${COUL.tronc}"/>`;
-for (let i = 0; i < k; i++) g += `<line x1="${X(i)}" y1="${Y(i)}" x2="${PX(i)}" y2="${PY(i).toFixed(1)}" class="vz-branche" style="stroke:${COUL.tronc};stroke-width:5;stroke-linecap:round"/>`;
-
-const pomme = (x, y, v, cls, anim) => `<g class="${cls}" data-v="${v}">${anim ? fade(0.5, 0, 1) : ""}<line x1="${x}" y1="${y - 14}" x2="${x + 2}" y2="${y - 21}" style="stroke:${COUL.queue};stroke-width:2"/><ellipse cx="${x + 7}" cy="${y - 19}" rx="5" ry="2.5" style="fill:${COUL.feuil}"/><circle cx="${x}" cy="${y}" r="15" style="fill:${COUL.pomme};stroke:#8f1d1a;stroke-width:1"/>` + T(x, y + 5, String(v), "middle", v > 9 ? 12 : 14, "f-txt vz-on") + "</g>";
-const noeud = (x, y, v, on) => { const w = 12 + 8.4 * String(v).length; return `<g class="vz-noeud" data-v="${v}"><rect x="${(x - w / 2).toFixed(1)}" y="${y - 13}" width="${w.toFixed(1)}" height="26" rx="8" style="fill:var(--card);stroke:${on ? "var(--blue)" : COUL.tronc};stroke-width:${on ? 2.6 : 1.6}"/>` + T(x, y + 5, String(v), "middle", 14, "f-txt vz-lab") + "</g>"; };
-if (!st.cueilli) for (let i = 0; i < k; i++) g += pomme(PX(i), PY(i), st.div[i].p, "vz-pomme", i === k - 1);
-for (let i = 0; i < nn; i++) { const v = i ? st.div[i - 1].r : st.n;
-if (i === nn - 1 && fini() && nn > 1) { if (!st.cueilli) g += pomme(X(i), Y(i) - 4, v, "vz-pomme", true); }
-else g += noeud(X(i), Y(i), v, i === nn - 1 && !fini()); }
-
-if (st.cueilli) { const ps = pommes().sort((a, b) => a - b), w = 36, x0 = 160 - ((ps.length - 1) * w) / 2;
-g += `<path d="M${x0 - 26},${G + 12} L${x0 + (ps.length - 1) * w + 26},${G + 12} L${x0 + (ps.length - 1) * w + 14},${G + 46} L${x0 - 14},${G + 46} Z" style="fill:#c79a5b;stroke:${COUL.tronc};stroke-width:1.5"/>`;
-ps.forEach((v, i) => { g += pomme(x0 + i * w, G + 22, v, "vz-panier", true); }); }
-svg.setAttribute("viewBox", `0 0 320 ${H}`); svg.innerHTML = g;
-
-bt.innerHTML = fini() ? (st.cueilli ? `<button type="button" class="vz-autre">🔁 Recommencer autrement</button>` : `<button type="button" class="vz-cueille">🧺 Cueillir les pommes</button>`)
-: PR.map((p) => `<button type="button" data-p="${p}" aria-label="diviser ${cur()} par ${p}">÷ ${p}</button>`).join("");
-bt.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => divise(+b.dataset.p)));
-if (bt.querySelector(".vz-cueille")) bt.querySelector(".vz-cueille").onclick = () => cueille();
-if (bt.querySelector(".vz-autre")) bt.querySelector(".vz-autre").onclick = () => autre();
-
-const egal = st.div.length ? `${st.n} = ${st.div.map((d) => d.p).join(" · ")} · ${fini() ? "<b>" + cur() + "</b>" : cur()}` : "";
-let t = st.msg ? `<div class="small vz-msg">${st.msg}</div>` : "";
-if (!st.div.length) t += `<div class="small muted">Touche un nombre premier qui divise <b>${st.n}</b> : la branche se dédouble.</div>`;
-else if (!fini()) t += `<div>${egal}</div><div class="small muted">${cur()} n'est pas premier : il pousse encore. Divise-le.</div>`;
-else if (!st.cueilli) t += `<div>${egal}</div><div class="small">${cur()} est premier : c'est la dernière pomme. Il ne reste que des pommes : cueille-les !</div>`;
-else {
-t += `<div>${st.n} = ${pommes().sort((a, b) => a - b).join(" · ")} = <b class="vz-v">${puissTxt(pommes())}</b></div>`;
-const ordre = st.div.map((d) => d.p).join(","), av = st.runs.slice(0, -1);
-if (!av.length) t += `<div class="small">Les pommes, ce sont les facteurs premiers de ${st.n}. Recommence en divisant dans un autre ordre : obtiendras-tu d'autres pommes ?</div>`;
-else if (av.some((r) => r === ordre)) t += `<div class="small">Même chemin que la fois d'avant : commence par une autre division.</div>`;
-else t += `<div class="small vz-fin"><b>Autre chemin, mêmes pommes !</b> Quel que soit l'ordre des divisions, on cueille toujours ${puissTxt(pommes())} : la décomposition en facteurs premiers est unique.</div>`;
-}
-out.innerHTML = t;
-};
-const divise = (p) => {
-const x = cur(); if (st.cueilli || fini()) return false;
-if (x % p) { st.msg = `${x} n'est pas divisible par ${p} : cette branche ne pousse pas. Essaie un autre nombre premier.`; draw(); return false; }
-st.msg = ""; st.div.push({ p, r: x / p }); draw(); return true;
-};
-const cueille = () => { if (!fini() || st.cueilli) return false; st.cueilli = true; st.runs.push(st.div.map((d) => d.p).join(",")); draw(); return true; };
-const autre = () => { st.div = []; st.cueilli = false; st.msg = ""; draw(); };
-box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.n = +b.dataset.m; st.runs = []; autre(); }));
-Object.assign(ctl, { divise, cueille, autre, mode: (n) => box.querySelector('.vz-mode button[data-m="' + n + '"]').click(), set: () => {} });
-draw(); box.__visu = ctl; return ctl;
-};
-
-
-
-
-
-
-
-
-const PRI = { 2: [72, 180, 200], 3: [54, 250, 24] };
-const RAD = { 2: "√", 3: "∛" };
-const prison = (box) => {
-const lecon = !!(box.closest && box.closest(".lesson-card"));
-const L2 = lecon ? [48, 180, 200] : PRI[2];
-const st = { m: 2, n: L2[0], dedans: [], dehors: [], sel: [], msg: "", parti: null, uid: 0 };
-const nombres = () => (st.m === 2 ? L2 : PRI[3]);
-box.innerHTML = `<p class="vz-sens">Sous la racine, les facteurs premiers sont des prisonniers. Deux prisonniers identiques : l'un sort, l'autre se sacrifie.</p>
-      <div class="seg vz-mode" role="group" aria-label="racine"><button type="button" data-m="2" aria-pressed="true">√ carrée : 2 identiques</button><button type="button" data-m="3" aria-pressed="false">∛ cubique : 3 identiques</button></div>
-      <div class="seg vz-nb" role="group" aria-label="nombre sous la racine"></div>
-      <svg class="fig vz-fig" viewBox="0 0 320 176" role="img" aria-label="racine dessinée comme une prison, facteurs premiers derrière les barreaux"></svg>
-      <div class="vz-out" aria-live="polite"></div>`;
-const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), nbx = box.querySelector(".vz-nb");
-const reste = () => st.dedans.reduce((a, q) => a * q.v, 1), devant = () => st.dehors.reduce((a, v) => a * v, 1);
-
-const groupe = () => { const c = {}; st.dedans.forEach((q) => (c[q.v] = (c[q.v] || 0) + 1)); return Object.keys(c).some((v) => c[v] >= st.m); };
-const ecrit = (a, r) => (r === 1 ? String(a) : (a === 1 ? "" : a) + RAD[st.m] + r);
-const ctl = { st, kind: "prison", reste, devant, groupe, ecrit, PRI, L2 };
-const charge = (n) => { st.n = n; st.dedans = facteurs(n).map((v) => ({ v, id: ++st.uid })); st.dehors = []; st.sel = []; st.msg = ""; st.parti = null; st.etapes = []; };
-const draw = () => {
-nbx.innerHTML = nombres().map((v) => `<button type="button" data-n="${v}" aria-pressed="${v === st.n}">${RAD[st.m]}${v}</button>`).join("");
-nbx.querySelectorAll("button").forEach((b) => (b.onclick = () => { charge(+b.dataset.n); draw(); }));
-const n = st.dedans.length, x0 = 100, w = 41, Y0 = 30, Y1 = 150, cy = 98;
-let g = "";
-
-st.dehors.forEach((v, i) => { const x = st.dehors.length > 1 ? 15 + i * 36 : 40, nouveau = i === st.dehors.length - 1 && st.parti;
-g += `<g class="vz-libre" data-v="${v}">${nouveau ? fade(0.5, 0, 1) : ""}<circle cx="${x}" cy="${cy}" r="13" style="fill:var(--blue-soft);stroke:var(--blue);stroke-width:2"/>` + T(x, cy + 5, String(v), "middle", 14, "f-txt vz-lab") + "</g>";
-if (i) g += T(x - 18, cy + 5, "·", "middle", 16, "f-txt"); });
-if (st.dehors.length > 1) g += T(33, cy + 34, "= " + devant(), "middle", 13, "f-txt f-blue");
-
-const xr = x0 + Math.max(1, n) * w + 6;
-g += `<path d="M70,${cy + 4} L78,${cy - 2} L90,${Y1} L${x0 - 6},${Y0} L${Math.max(xr, x0 + 60)},${Y0}" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round"/>`;
-if (st.m === 3) g += T(76, cy - 12, "3", "middle", 12, "f-txt vz-lab");
-g += `<line x1="${x0 - 2}" y1="${Y1}" x2="${Math.max(xr, x0 + 60)}" y2="${Y1}" style="stroke:var(--ink-soft);stroke-width:2"/>`;
-for (let i = 0; i <= Math.max(1, n); i++) g += `<line x1="${x0 + i * w}" y1="${Y0 + 3}" x2="${x0 + i * w}" y2="${Y1}" class="vz-barreau" style="stroke:var(--ink-soft);stroke-width:2.5;opacity:.55"/>`;
-
-if (st.parti && !calme()) st.parti.fant.forEach((i) => { const x = x0 + w / 2 + Math.min(i, Math.max(0, n - 1)) * w; g += `<g style="pointer-events:none"><circle cx="${x}" cy="${cy}" r="15" style="fill:none;stroke:var(--ink-soft);stroke-width:1.5;stroke-dasharray:3 3">${fade(0.9, 0.9, 0)}</circle></g>`; });
-
-st.dedans.forEach((q, i) => { const x = x0 + w / 2 + i * w, on = st.sel.includes(q.id);
-g += `<g class="vz-pris" data-id="${q.id}" data-v="${q.v}" role="button" tabindex="0" aria-label="prisonnier ${q.v}${on ? ", choisi" : ""}" style="cursor:pointer"><rect x="${x - w / 2 + 2}" y="${Y0 + 4}" width="${w - 4}" height="${Y1 - Y0 - 6}" style="fill:${on ? "var(--gold-soft)" : "transparent"}"/>`
-+ `<circle cx="${x}" cy="${cy - 22}" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/><circle cx="${x}" cy="${cy + 6}" r="15" style="fill:var(--card);stroke:${on ? "var(--gold-deep)" : "var(--ink)"};stroke-width:${on ? 3 : 1.6}"/>`
-+ T(x, cy + 11, String(q.v), "middle", 14, "f-txt vz-lab") + "</g>"; });
-if (!n) g += T(x0 + 30, cy + 5, "vide", "middle", 12, "f-txt muted");
-svg.innerHTML = g;
-svg.querySelectorAll(".vz-pris").forEach((e) => { e.onclick = () => touche(+e.dataset.id); e.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); touche(+e.dataset.id); } }; });
-
-const f0 = facteurs(st.n), r = reste(), a = devant(), R = RAD[st.m];
-let t = `<div>${R}${st.n} = ${R}(${f0.join(" · ")})</div>`;
-st.etapes.forEach((e) => { t += `<div>= ${e}</div>`; });
-if (st.msg) t += `<div class="small vz-msg">${st.msg}</div>`;
-if (groupe()) t += `<div class="small muted">Touche ${st.m === 2 ? "deux" : "trois"} prisonniers identiques.</div>`;
-else if (st.dehors.length) t += `<div><b class="vz-v">${R}${st.n} = ${ecrit(a, r)}</b></div><div class="small vz-fin">${r === 1 ? "Tout le monde est sorti : " + st.n + " est un " + (st.m === 2 ? "carré" : "cube") + " parfait." : "Plus de " + (st.m === 2 ? "paire" : "groupe de trois") + " : " + (st.dedans.length > 1 ? "ceux qui restent restent" : "le " + r + " reste") + " sous la racine. " + (st.dehors.length > 1 ? "Ceux qui sont sortis se multiplient devant : " + st.dehors.join(" · ") + " = " + a + "." : "Le " + a + " sorti reste devant.")}</div>`;
-else t += `<div class="small">Aucun groupe de ${st.m === 2 ? "deux" : "trois"} : ${R}${st.n} ne se simplifie pas.</div>`;
-out.innerHTML = t;
-};
-
-const touche = (id) => {
-const q = st.dedans.find((z) => z.id === id); if (!q) return false;
-st.parti = null;
-if (st.sel.includes(id)) { st.sel = st.sel.filter((z) => z !== id); st.msg = ""; draw(); return false; }
-const v0 = st.sel.length ? st.dedans.find((z) => z.id === st.sel[0]).v : q.v;
-if (q.v !== v0) { st.sel = []; st.msg = `Il faut ${st.m === 2 ? "deux" : "trois"} prisonniers identiques : un ${v0} et un ${q.v}, ça ne marche pas.`; draw(); return false; }
-st.sel.push(id); st.msg = "";
-if (st.sel.length < st.m) { if (st.m === 3) st.msg = st.sel.length === 1 ? "" : `Encore un ${q.v} !`; draw(); return false; }
-const idx = st.sel.map((z) => st.dedans.findIndex((p) => p.id === z)).sort((a, b) => a - b);
-st.dedans = st.dedans.filter((z) => !st.sel.includes(z.id)); st.sel = []; st.dehors.push(q.v);
-st.parti = { v: q.v, fant: idx };
-const R = RAD[st.m], r = reste(), a = devant();
-
-const sous = r === 1 ? "" : R + (st.dedans.length > 1 ? "(" + st.dedans.map((z) => z.v).join(" · ") + ")" : r);
-st.etapes.push(st.dehors.length > 1 ? st.dehors.join(" · ") + (sous ? " · " + sous : "") : (sous ? a + sous : String(a)));
-st.msg = st.dehors.length === 1 ? `${R}(${Array(st.m).fill(q.v).join(" · ")}) = ${q.v} : un ${q.v} sort devant la racine, ${st.m === 2 ? "l'autre se sacrifie" : "les deux autres se sacrifient"}.` : `Un ${q.v} de plus sort devant la racine.`;
-if (!groupe() && st.dehors.length > 1) st.etapes.push(ecrit(a, r));
-draw(); return true;
-};
-box.querySelectorAll(".vz-mode button").forEach((b) => (b.onclick = () => { box.querySelectorAll(".vz-mode button").forEach((z) => z.setAttribute("aria-pressed", String(z === b))); st.m = +b.dataset.m; charge(nombres()[0]); draw(); }));
-Object.assign(ctl, { touche, charge: (n) => { charge(n); draw(); }, mode: (m) => box.querySelector('.vz-mode button[data-m="' + m + '"]').click(),
-
-tap: (i) => touche(st.dedans[i] && st.dedans[i].id), set: () => {} });
-charge(st.n); draw(); box.__visu = ctl; return ctl;
-};
-
-Object.assign(VISU, { pommier, prison });
+const IP = [
+{ f: (x) => x * Math.exp(x), a: 0, b: 1, v: 1, xr: [-0.2, 1.3], yr: [-0.4, 3], gx: 0.25, lx: 0.5, gy: 0.5, ly: 1, txt: "f(x) = x·eˣ entre 0 et 1 : la surface colorée vaut l'intégrale", lab: "aire sous x·eˣ entre 0 et 1" },
+{ f: (x) => x * Math.cos(x), a: 0, b: Math.PI, v: -2, xr: [-0.3, 3.5], yr: [-3.4, 1], gx: 0.5, lx: 1, gy: 0.5, ly: 1, txt: "f(x) = x·cos x entre 0 et π : la partie sous l'axe compte négativement", lab: "aire signée sous x·cos x entre 0 et π" },
+{ f: (x) => Math.log(x), a: 1, b: Math.E, v: 1, dom: 0.05, xr: [0, 3.2], yr: [-0.6, 1.4], gx: 0.5, lx: 1, gy: 0.25, ly: 0.5, txt: "f(x) = ln x entre 1 et e", lab: "aire sous ln x entre 1 et e" },
+];
+
+const IS = [
+{ x: { f: (x) => 2 * x * (x * x + 1) ** 2, a: 0, b: 1, v: 7 / 3, xr: [-0.2, 1.3], yr: [-1, 17], gx: 0.25, lx: 0.5, gy: 2, ly: 4, H: 150, txt: "en x : 2x(x² + 1)² de 0 à 1", lab: "aire sous 2x(x² + 1)² entre 0 et 1" },
+u: { f: (u) => u * u, a: 1, b: 2, v: 7 / 3, xr: [-0.2, 2.6], yr: [-0.5, 5], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 130, txt: "en u : u² de 1 à 2 (même aire)", lab: "aire sous u² entre 1 et 2" } },
+{ x: { f: (x) => Math.sin(x) ** 2 * Math.cos(x), a: 0, b: Math.PI / 2, v: 1 / 3, xr: [-0.2, 1.8], yr: [-0.1, 0.5], gx: 0.25, lx: 0.5, gy: 0.1, ly: 0.2, H: 150, txt: "en x : sin²x · cos x de 0 à π/2", lab: "aire sous sin²x cos x entre 0 et π/2" },
+u: { f: (u) => u * u, a: 0, b: 1, v: 1 / 3, xr: [-0.2, 1.4], yr: [-0.1, 1.2], gx: 0.25, lx: 0.5, gy: 0.25, ly: 0.5, H: 130, txt: "en u : u² de 0 à 1 (même aire)", lab: "aire sous u² entre 0 et 1" } },
+{ x: { f: (x) => x * (x * x + 1) ** 3, a: 0, b: 1, v: 15 / 8, xr: [-0.2, 1.3], yr: [-1, 9], gx: 0.25, lx: 0.5, gy: 1, ly: 2, H: 150, txt: "en x : x(x² + 1)³ de 0 à 1", lab: "aire sous x(x² + 1)³ entre 0 et 1" },
+u: { f: (u) => (u ** 3) / 2, a: 1, b: 2, v: 15 / 8, xr: [-0.2, 2.6], yr: [-0.5, 4.5], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 130, txt: "en u : u³ ÷ 2 de 1 à 2 (même aire)", lab: "aire sous u³ sur 2 entre 1 et 2" } },
+];
+const isFig = (s, v) => areaFig(IS[s].x, v) + areaFig(IS[s].u, v === null ? null : v);
+
+const bars = (B, w, cls = "f-fill2") => B.map(([c, n]) => [[[c - w / 2, 0], [c + w / 2, 0], [c + w / 2, n], [c - w / 2, n]], cls, 0.75]);
+
+Object.assign(ACTIVE, {
+intparties: {
+retiens: { regle: "\\(\\int_a^b u(x)v'(x)\\,dx = \\left[u(x)v(x)\\right]_a^b - \\int_a^b u'(x)v(x)\\,dx\\). On choisit pour \\(u\\) le facteur qui devient plus simple en dérivant (\\(x\\), \\(\\ln x\\)) et pour \\(v'\\) celui dont on connaît une primitive (\\(e^x\\), \\(\\cos x\\), \\(1\\)).",
+exemple: ["\\(\\int_0^1 x e^x\\,dx = \\left[xe^x\\right]_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1\\)", "\\(\\int_0^{\\pi} x\\cos x\\,dx = \\left[x\\sin x\\right]_0^{\\pi} - \\int_0^{\\pi} \\sin x\\,dx = 0 - 2 = -2\\)", "\\(\\int_1^e \\ln x\\,dx = \\left[x\\ln x\\right]_1^e - \\int_1^e 1\\,dx = e - (e - 1) = 1\\) (\\(u = \\ln x\\), \\(v' = 1\\))"],
+piege: "C'est « \\([uv]\\) MOINS \\(\\int u'v\\) » ; on ne primitive jamais les deux facteurs séparément." },
+predict: { q: "Pour ∫ x·eˣ dx, on pose u = x et v' = eˣ (donc u' = 1 et v = eˣ). Pourquoi pas l'inverse ?", choices: ["Avec u = x, il reste ∫ 1·eˣ dx, facile", "C'est pareil", "On ne sait pas primitiver x"], good: 0,
+why: "Avec u = x, la dérivée u' = 1 fait disparaître le x : il reste ∫ eˣ dx. À l'inverse (u = eˣ, v' = x), il resterait ∫ eˣ · x²/2 dx, plus compliqué." },
+defis: ["Calcule \\(\\int_0^1 x e^x\\,dx\\) par parties.", "Calcule \\(\\int_0^{\\pi} x\\cos x\\,dx\\).", "Calcule \\(\\int_1^e \\ln x\\,dx\\) (pose \\(u = \\ln x\\), \\(v' = 1\\))."],
+play: hunt({ ask: true, label: "Valeur de l'intégrale", blank: (s) => areaFig(IP[s], null), show: (x, s) => areaFig(IP[s], x),
+miss: (x, s) => ["u = x, v' = eˣ : [x·eˣ] de 0 à 1 vaut e ; retranche ∫ eˣ dx de 0 à 1 = e − 1.", "u = x, v' = cos x : [x·sin x] de 0 à π vaut 0 ; retranche ∫ sin x dx de 0 à π = 2.", "u = ln x, v = x : [x·ln x] de 1 à e vaut e ; retranche ∫ 1 dx de 1 à e = e − 1."][s],
+wins: [W(1, "[x·eˣ] de 0 à 1 = e − 0 = e ; ∫ eˣ dx = e − 1 ; résultat e − (e − 1) = 1."), W(-2, "[x·sin x] de 0 à π = 0 ; ∫ sin x dx = [−cos x] = 2 ; résultat 0 − 2 = −2 : la partie sous l'axe l'emporte."), W(1, "[x·ln x] de 1 à e = e ; ∫ 1 dx = e − 1 ; résultat 1. Une primitive de ln x : x·ln x − x.")] }),
+},
+
+intsubst: {
+retiens: { regle: "Si l'intégrande contient \\(g(x)\\) et (à un facteur près) \\(g'(x)\\), on pose \\(u = g(x)\\), \\(du = g'(x)\\,dx\\) : \\(\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du\\). Les bornes changent avec la variable.",
+exemple: ["\\(\\int_0^1 2x(x^2 + 1)^2\\,dx = \\int_1^2 u^2\\,du = \\frac{7}{3}\\)", "\\(\\int_0^{\\frac{\\pi}{2}} \\sin^2 x\\cos x\\,dx = \\int_0^1 u^2\\,du = \\frac{1}{3}\\)", "\\(\\int_0^1 x(x^2 + 1)^3\\,dx = \\frac{1}{2}\\int_1^2 u^3\\,du = \\frac{15}{8}\\) (\\(x\\,dx = \\frac{du}{2}\\))"],
+piege: "On change les bornes, et on n'oublie pas le facteur de \\(dx\\) (\\(x\\,dx = \\frac{du}{2}\\))." },
+predict: { q: "Dans ∫ de 0 à 2 de 2x(x² + 1)² dx, on pose u = x² + 1. Quand x va de 0 à 2, u va de…", choices: ["1 à 5", "0 à 2", "0 à 4"], good: 0,
+why: "On calcule u aux bornes : u(0) = 0² + 1 = 1 et u(2) = 2² + 1 = 5. Les bornes changent avec la variable." },
+defis: ["Calcule \\(\\int_0^1 2x(x^2 + 1)^2\\,dx\\) avec \\(u = x^2 + 1\\) (fraction acceptée).", "Calcule \\(\\int_0^{\\frac{\\pi}{2}} \\sin^2 x\\cos x\\,dx\\) avec \\(u = \\sin x\\).", "Calcule \\(\\int_0^1 x(x^2 + 1)^3\\,dx\\) avec \\(u = x^2 + 1\\)."],
+play: hunt({ ask: true, label: "Valeur de l'intégrale", blank: (s) => isFig(s, null), show: (x, s) => isFig(s, x),
+miss: (x, s) => ["du = 2x dx ; u va de 1 à 2 : ∫ u² du = [u³/3] de 1 à 2.", "du = cos x dx ; u = sin x va de 0 à 1 : ∫ u² du.", "du = 2x dx, donc x dx = du/2 ; u va de 1 à 2 : ½ ∫ u³ du."][s],
+wins: [W(7 / 3, "du = 2x dx, u de 1 à 2 : ∫ u² du = (8 − 1) ÷ 3 = 7/3. Les deux surfaces ont la même aire."), W(1 / 3, "du = cos x dx, u = sin x de 0 à 1 : ∫ u² du = 1/3."), W(15 / 8, "x dx = du/2 : ½ ∫ u³ du de 1 à 2 = ½ · (16 − 1) ÷ 4 = 15/8. Sans le ½, on trouverait le double.")] }),
+},
+
+etudelnexp: {
+retiens: { regle: "\\((e^u)' = u'e^u\\) et \\((uv)' = u'v + uv'\\). Comme \\(e^x > 0\\), dans \\(f'(x) = (x - 1)e^x\\) le signe de \\(f'\\) est celui de \\(x - 1\\) : on en tire les variations et les extremums. Croissances comparées : \\(\\frac{x^n}{e^x} \\to 0\\) quand \\(x \\to +\\infty\\) (l'exponentielle l'emporte sur toute puissance).",
+exemple: ["\\(f(x) = (x - 2)e^x\\) : \\(f'(x) = (x - 1)e^x\\), minimum \\(f(1) = -e\\).", "\\(g(x) = x^2e^{-x}\\) : \\(g'(x) = x(2 - x)e^{-x}\\), maximum \\(g(2) = \\frac{4}{e^2}\\), et \\(g(x) \\to 0\\) en \\(+\\infty\\)."],
+piege: "\\(e^x\\) ne s'annule jamais : il ne donne aucun zéro de \\(f'\\) et ne change pas son signe." },
+predict: { q: "Quand x devient très grand, x³ ÷ eˣ…", choices: ["tend vers 0", "tend vers +∞", "tend vers 1"], good: 0,
+why: "L'exponentielle croît plus vite que toute puissance : pour x = 20, x³ = 8'000 mais e²⁰ ≈ 485 millions. Le quotient tend vers 0." },
+defis: ["f(x) = (x − 2)·eˣ. Déplace le point jusqu'au minimum (tangente horizontale).", "g(x) = x²·e⁻ˣ. Déplace le point jusqu'au maximum local."],
+play: slide({
+ctl: (s) => [s ? { k: "x", lab: "x", min: -0.5, max: 8, step: 0.5 } : { k: "x", lab: "x", min: -3, max: 2.5, step: 0.5 }],
+init: (s) => ({ x: s ? 4 : 2.5 }),
+fig: (st, s) => { const f = s ? (t) => t * t * Math.exp(-t) : (t) => (t - 2) * Math.exp(t), d = s ? (t) => t * (2 - t) * Math.exp(-t) : (t) => (t - 1) * Math.exp(t), x = st.x, m = d(x), w = s ? 0.9 : 0.5;
+return graph({ xr: s ? [-0.7, 8.3] : [-3.3, 2.8], yr: s ? [-0.15, 0.75] : [-3.2, 6.6], gx: s ? 1 : 0.5, lx: s ? 2 : 1, gy: s ? 0.1 : 1, ly: s ? 0.2 : 2, H: 210, fns: [{ f }], segs: [[x - w, f(x) - w * m, x + w, f(x) + w * m, Math.abs(m) < 1e-12 ? "f-accent" : "f-line", 2.6]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
+out: (st, s) => { const x = st.x, m = s ? x * (2 - x) * Math.exp(-x) : (x - 1) * Math.exp(x), sgn = Math.abs(m) < 1e-12 ? 0 : Math.sign(m);
+return (s ? "g'(x) = 2x·e⁻ˣ − x²·e⁻ˣ = x(2 − x)·e⁻ˣ" : "f'(x) = 1·eˣ + (x − 2)·eˣ = (x − 1)·eˣ") + "<br>En x = " + nb(x) + " : " + (s ? "x(2 − x) = " + nb(x * (2 - x)) : "x − 1 = " + nb(x - 1)) + " et " + (s ? "e⁻ˣ" : "eˣ") + " > 0, donc la dérivée est <b>" + (sgn > 0 ? "positive : la courbe monte" : sgn < 0 ? "négative : la courbe descend" : "nulle : tangente horizontale") + "</b>"; },
+goal: [(st) => (st.x === 1 ? "f'(x) = (x − 1)·eˣ passe de − à + en 1 (eˣ > 0 ne change pas le signe) : minimum f(1) = −e ≈ −2,72." : ""),
+(st) => (st.x === 2 ? "g' = x(2 − x)·e⁻ˣ passe de + à − en 2 : maximum local g(2) = 4e⁻² ≈ 0,54. Plus loin, g descend vers 0." : "")],
+miss: (st, s) => (s && st.x === 0 ? "Tangente horizontale, mais g' passe de − à + : c'est un minimum (g(0) = 0). Cherche le maximum." : s ? "Le signe de g' est celui de x(2 − x)." : "Le signe de f' est celui de x − 1."),
+ask: [{ q: "h(x) = (x + 3)·eˣ. Tape l'abscisse de son minimum.", ans: -4, ok: "h'(x) = eˣ + (x + 3)·eˣ = (x + 4)·eˣ, nulle en x = −4, où elle passe de − à +.", no: "Dérive le produit, mets eˣ en évidence, puis cherche le zéro de l'autre facteur." },
+{ q: "Vers quel nombre tend g(x) = x²·e⁻ˣ = x² ÷ eˣ quand x → +∞ ?", ans: 0, ok: "L'exponentielle l'emporte sur toute puissance : x² ÷ eˣ → 0. La courbe se rapproche de l'axe des x.", no: "Compare la croissance de x² et de eˣ (essaie x = 20)." }] }),
+},
+
+eqdiff: {
+retiens: { regle: "\\(y' = ky\\) a pour solutions \\(y = Ce^{kx}\\), et la condition initiale donne \\(C = y(0)\\). \\(y' = ay + b\\) : la solution constante (équilibre) est \\(y = -\\frac{b}{a}\\) (on pose \\(y' = 0\\)), et \\(y = Ce^{ax} - \\frac{b}{a}\\) ; si \\(a < 0\\), \\(y\\) tend vers l'équilibre.",
+exemple: ["\\(y' = ky\\), \\(y(0) = 3\\), \\(y(2) = 3e\\) : \\(e^{2k} = e\\), \\(k = \\frac{1}{2}\\).", "\\(T' = -0{,}5T + 10\\) : équilibre \\(T = 20\\) °C.", "\\(y' = -2y + 6\\), \\(y(0) = 1\\) : \\(y = 3 - 2e^{-2x}\\)."],
+piege: "Dans \\(y' = ay + b\\), \\(C = y(0) + \\frac{b}{a}\\), pas \\(y(0)\\) : on fixe \\(C\\) avec la condition initiale, sur la solution complète." },
+predict: { q: "Laquelle de ces fonctions vérifie y' = 2y ?", choices: ["y = e²ˣ", "y = x²", "y = 2eˣ"], good: 0,
+why: "(e²ˣ)' = 2e²ˣ = 2y. Pour y = x², y' = 2x ≠ 2x² ; pour y = 2eˣ, y' = 2eˣ = y, pas 2y." },
+defis: ["y' = ky avec y(0) = 3. Règle k pour que la solution y = 3e^{kx} passe par le point P(2 ; 3e) ≈ (2 ; 8,15).", "Refroidissement d'un café : T' = −0,5·T + b, avec T(0) = 90 °C. Règle b pour que la température se stabilise à 20 °C."],
+play: slide({
+ctl: (s) => [s ? { k: "b", lab: "b", min: 0, max: 20 } : { k: "k", lab: "k", min: -1, max: 1.5, step: 0.1 }],
+init: (s) => (s ? { b: 4 } : { k: 1 }),
+fig: (st, s) => {
+if (!s) { const k = st.k; return graph({ xr: [-0.5, 3.2], yr: [-0.5, 13], gx: 0.5, lx: 1, gy: 1, ly: 2, H: 210, fns: [{ f: (x) => 3 * Math.exp(k * x) }], pts: [[0, 3, "(0 ; 3)", "f-dot", "r"], [2, 3 * Math.E, "P", Math.abs(k - 0.5) < 1e-9 ? "f-dot" : "f-fill2", "r"]], lab: "solution de y' = ky passant par (0 ; 3)" }); }
+const e = 2 * st.b; return graph({ xr: [-0.3, 10], yr: [-4, 100], gx: 1, lx: 2, gy: 10, ly: 20, H: 210, pad: 14, fns: [{ f: (x) => e + (90 - e) * Math.exp(-0.5 * x) }], hl: [[e, "f-accent"]], pts: [[0, 90, "T(0) = 90", "f-dot", "r"]], lab: "température du café au cours du temps" }); },
+out: (st, s) => {
+if (!s) return "y = 3·e^(" + nb(st.k) + "x) : y(2) = 3·e^(" + nb(2 * st.k) + ") ≈ <b>" + nb(+(3 * Math.exp(2 * st.k)).toFixed(2)) + "</b> (on veut 3e ≈ 8,15)";
+return "Équilibre : T' = 0 ⇔ −0,5·T + " + nb(st.b) + " = 0 ⇔ T = <b>" + nb(2 * st.b) + " °C</b> (pointillé)<br>" + '<span class="small">T = ' + nb(2 * st.b) + " + " + nb(90 - 2 * st.b) + "·e^(−0,5t) : l'écart à l'équilibre diminue de moitié… puis encore</span>"; },
+goal: [(st) => (Math.abs(st.k - 0.5) < 1e-9 ? "k = 1/2, donc y(2) = 3·e^(2 · 0,5) = 3e. On a résolu 3e^(2k) = 3e, donc 2k = 1." : ""),
+(st) => (st.b === 10 ? "b = 10 : l'équilibre −b/a = 10 ÷ 0,5 = 20 °C. Comme a = −0,5 < 0, la température tend vers 20 °C." : "")],
+miss: (st, s) => (s ? "La température se stabilise là où T' = 0." : "Courbe trop " + (st.k > 0.5 ? "raide" : "plate") + " : on veut y(2) = 3e."),
+ask: [{ q: "y' = ky, y(0) = 5 et y(1) = 15. Tape k (au centième).", ans: Math.log(3), tol: 0.006, ok: "5e^k = 15, e^k = 3, k = ln 3 ≈ 1,10.", no: "y = 5e^(kx) ; écris y(1) = 15 et isole e^k." },
+{ q: "\\(y' = -2y + 6\\), \\(y(0) = 1\\). La solution s'écrit \\(y = 3 + Ce^{-2x}\\). Tape C.", ans: -2, ok: "y(0) = 3 + C = 1, donc C = −2 (et non 1), d'où y = 3 − 2e^(−2x).", no: "Remplace x par 0 : y(0) = 3 + C." }] }),
+},
+
+statdesc: {
+retiens: { regle: "Série en classes : on remplace chaque classe par son centre, puis moyenne pondérée \\(\\bar x = \\frac{1}{N}\\sum n_i x_i\\). Écart-type (formule de König) : \\(\\sigma = \\sqrt{\\overline{x^2} - \\bar x^2}\\), où \\(\\overline{x^2}\\) est la moyenne des carrés. Si \\(y = ax + b\\) : \\(\\bar y = a\\bar x + b\\) et \\(\\sigma_y = |a|\\,\\sigma_x\\).",
+exemple: ["Classes \\([10 \\,;\\, 20[\\), \\([20 \\,;\\, 30[\\), \\([30 \\,;\\, 40[\\) d'effectifs 4, 6, 4 : \\(\\bar x = \\frac{15 \\cdot 4 + 25 \\cdot 6 + 35 \\cdot 4}{14} = 25\\).", "\\(\\bar x = 30\\), \\(\\overline{x^2} = 925\\) : \\(\\sigma = \\sqrt{925 - 900} = 5\\).", "\\(\\bar x = 20\\), \\(\\sigma = 5\\), \\(y = 3x + 40\\) : \\(\\bar y = 100\\), \\(\\sigma_y = 15\\)."],
+piege: "Ajouter \\(b\\) à toutes les valeurs déplace la moyenne mais ne change pas l'écart-type." },
+predict: { q: "Classes [10 ; 20[ (effectif 4) et [20 ; 30[ (effectif 6). Pour calculer la moyenne, on remplace chaque classe par…", choices: ["son centre (15 et 25)", "sa borne inférieure (10 et 20)", "son effectif"], good: 0,
+why: "Le centre représente au mieux les valeurs de la classe : \\(\\bar{x}\\) = (15 · 4 + 25 · 6) ÷ 10 = 21." },
+defis: ["Classes [10 ; 20[, [20 ; 30[, [30 ; 40[ d'effectifs 4, 6 et n. Règle n pour que la moyenne vaille 25.", "Une série a \\(\\bar{x} = 20\\) et σ = 5. On transforme chaque valeur par y = ax + b. Règle a et b pour obtenir \\(\\bar{y} = 100\\) et σ_y = 15."],
+play: slide({
+ctl: (s) => (s ? [{ k: "a", lab: "a", min: 0.5, max: 4, step: 0.5 }, { k: "b", lab: "b", min: -20, max: 60, step: 10 }] : [{ k: "n", lab: "Effectif n de [30 ; 40[", min: 0, max: 12 }]),
+init: (s) => (s ? { a: 1, b: 0 } : { n: 1 }),
+fig: (st, s) => {
+if (!s) { const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N; return graph({ xr: [5, 45], yr: [-0.5, 13], gx: 5, lx: 10, gy: 1, ly: 2, H: 190, polys: bars([[15, 4], [25, 6], [35, n]], 10), vl: [[m, "f-accent"]], txt: [[m, 12.2, "moyenne"]], lab: "histogramme des trois classes et moyenne" }); }
+const y1 = 15 * st.a + st.b, y2 = 25 * st.a + st.b, m = 20 * st.a + st.b, sd = 5 * st.a;
+return graph({ xr: [-20, 180], yr: [-0.5, 7], gx: 10, lx: 40, gy: 1, ly: 2, H: 170, polys: bars([[15, 5], [25, 5]], 3, "f-soft").concat(bars([[y1, 5], [y2, 5]], 3 * st.a)), vl: [[m, "f-accent"]], segs: [[m - sd, 6, m + sd, 6, "f-accent", 2]], txt: [[m, 6.4, "moyenne ± σ"]], lab: "série de départ (clair) et série transformée" }); },
+out: (st, s) => {
+if (s) return "<span style='text-decoration:overline'>y</span> = a·<span style='text-decoration:overline'>x</span> + b = " + nb(st.a) + " · 20 " + sg(st.b).trim() + " = <b>" + nb(20 * st.a + st.b) + "</b><br>σ_y = |a|·σ = " + nb(st.a) + " · 5 = <b>" + nb(5 * st.a) + "</b>";
+const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N, q = (225 * 4 + 625 * 6 + 1225 * n) / N, sd = Math.sqrt(q - m * m);
+return "<span style='text-decoration:overline'>x</span> = (15 · 4 + 25 · 6 + 35 · " + n + ") ÷ " + N + " = <b>" + nb(+m.toFixed(2)) + "</b><br>moyenne des carrés = (15² · 4 + 25² · 6 + 35² · " + n + ") ÷ " + N + " ≈ " + nb(+q.toFixed(2)) + "<br>σ = √(moyenne des carrés − moyenne²) ≈ <b>" + nb(+sd.toFixed(2)) + "</b>"; },
+goal: [(st) => (st.n === 4 ? "n = 4 : (60 + 150 + 140) ÷ 14 = 350 ÷ 14 = 25. Avec 4 valeurs de chaque côté, la série est symétrique autour de 25." : ""),
+(st) => (st.a === 3 && st.b === 40 ? "a = 3 étire la série (σ × 3 = 15), b = 40 la décale sans changer la dispersion : 3 · 20 + 40 = 100." : "")],
+miss: (st, s) => (s ? (st.a === 3 ? "Bon écart-type : b décale toutes les valeurs sans changer la dispersion. Règle b pour la moyenne." : "σ_y = |a| · 5 : seul a change la dispersion.") : "On veut (210 + 35n) ÷ (10 + n) = 25."),
+ask: [{ q: "Une série a pour moyenne \\(\\bar{x} = 30\\) et pour moyenne des carrés 925. Tape son écart-type σ.", ans: 5, ok: "σ = √(925 − 30²) = √25 = 5.", no: "σ = √(moyenne des carrés − moyenne²)." },
+{ q: "Températures : \\(\\bar{x}\\) = 20 °C, σ = 5 °C. En degrés Fahrenheit (y = 1,8x + 32), tape σ_y.", ans: 9, ok: "σ_y = 1,8 · 5 = 9 °F ; le + 32 ne change pas l'écart-type.", no: "σ_y = |a| · σ : le terme b n'intervient pas." }] }),
+},
+});
+
+
+
+
+
+const tu = (x) => "tu proposes <b>" + nb(x) + "</b>";
+const toi = (cp, wins) => hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(cp[s] + "<br>" + tu(x)), wins });
+Object.assign(ACTIVE, {
+derivth: {
+retiens: { regle: "Rolle : si \\(f(a) = f(b)\\), il existe \\(c\\) entre \\(a\\) et \\(b\\) avec \\(f'(c) = 0\\). Lagrange : il existe \\(c\\) avec \\(f'(c) = \\frac{f(b) - f(a)}{b - a}\\), la tangente parallèle à la corde. On trouve \\(c\\) en résolvant cette équation.", exemple: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f'(c) = 2c - 6 = 0\\), \\(c = 3\\).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : corde de pente \\(\\frac{1}{4}\\), \\(\\frac{1}{2\\sqrt{c}} = \\frac{1}{4}\\), \\(c = 4\\)."], piege: "\\(c\\) n'est pas toujours le milieu de l'intervalle : pour \\(\\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\), le milieu est 5, mais \\(c = 4\\)."  },
+predict: { q: "La courbe de \\(f(x) = |x|\\) a une pointe en 0. Est-elle dérivable en 0 ?", choices: ["non : les pentes à gauche (−1) et à droite (1) diffèrent", "oui, car elle est continue", "oui, et f'(0) = 0"], good: 0,
+why: "f est continue en 0, mais ses deux demi-tangentes ont les pentes −1 et 1 : pas de tangente unique, pas de dérivée. Continue n'implique pas dérivable." },
+defis: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f(1) = f(5)\\). Trouve \\(c\\) avec \\(f'(c) = 0\\) (Rolle).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : trouve \\(c\\) où la tangente est parallèle à la corde (Lagrange)."],
+play: toi(["f'(x) = 2x − 6 : résous f'(c) = 0", "Pente de la corde : (3 − 1) ÷ (9 − 1) = 1/4 ; résous 1 ÷ (2√c) = 1/4"],
+[W(3, "2c − 6 = 0, donc c = 3 : le sommet de la parabole, entre 1 et 5."), W(4, "1 ÷ (2√c) = 1/4 donne √c = 2, donc c = 4, qui n'est pas le milieu (5) de l'intervalle.")]),
+},
+pvect: {
+retiens: { regle: "\\(\\vec u \\times \\vec v = (u_2v_3 - u_3v_2 \\,;\\, u_3v_1 - u_1v_3 \\,;\\, u_1v_2 - u_2v_1)\\) est perpendiculaire à \\(\\vec u\\) et \\(\\vec v\\). Sa norme est l'aire du parallélogramme ; l'aire du triangle en est la moitié.", exemple: ["\\((1 \\,;\\, 2 \\,;\\, 0) \\times (0 \\,;\\, 1 \\,;\\, 3) = (6 \\,;\\, -3 \\,;\\, 1)\\)", "\\(A(1 \\,;\\, 0 \\,;\\, 0)\\), \\(B(0 \\,;\\, 2 \\,;\\, 0)\\), \\(C(0 \\,;\\, 0 \\,;\\, 3)\\) : \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = (6 \\,;\\, 3 \\,;\\, 2)\\), norme 7, aire \\(\\frac{7}{2}\\)."], piege: "Triangle : la moitié de \\(\\|\\overrightarrow{AB} \\times \\overrightarrow{AC}\\|\\) ; parallélogramme : la norme entière." },
+predict: { q: "Le produit vectoriel de deux vecteurs de l'espace est…", choices: ["un vecteur perpendiculaire aux deux", "un nombre", "un vecteur parallèle au premier"], good: 0,
+why: "Contrairement au produit scalaire (un nombre), u × v est un vecteur, perpendiculaire à u et à v ; sa longueur mesure l'aire du parallélogramme construit sur u et v." },
+defis: ["\\(\\vec u = (1 \\,;\\, 2 \\,;\\, 0)\\), \\(\\vec v = (0 \\,;\\, 1 \\,;\\, 3)\\). Tape la première composante \\(u_2v_3 - u_3v_2\\) de \\(\\vec u \\times \\vec v\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 0)\\), \\(B(0 \\,;\\, 2 \\,;\\, 0)\\), \\(C(0 \\,;\\, 0 \\,;\\, 3)\\) : \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = (6 \\,;\\, 3 \\,;\\, 2)\\). Tape l'aire du triangle ABC."],
+play: toi(["u₂v₃ − u₃v₂ = 2 · 3 − 0 · 1", "Norme : √(36 + 9 + 4) = 7, puis la moitié pour un triangle"],
+[W(6, "2 · 3 − 0 · 1 = 6 ; les autres composantes : 0 · 0 − 1 · 3 = −3 et 1 · 1 − 2 · 0 = 1."), W(3.5, "‖(6 ; 3 ; 2)‖ = √49 = 7 : aire du parallélogramme 7, du triangle 3,5.")]),
+},
+syslin: {
+retiens: { regle: "Pour \\(\\begin{cases} ax + by = e \\\\ cx + dy = f \\end{cases}\\) : \\(D = ad - bc\\) ; si \\(D \\neq 0\\), \\(x = \\frac{D_x}{D}\\) avec \\(D_x = ed - bf\\) (la colonne des \\(x\\) remplacée par le second membre).", exemple: ["\\(\\begin{cases} 2x + y = 7 \\\\ x - 3y = 7 \\end{cases}\\) : \\(D = -6 - 1 = -7\\).", "\\(D_x = 7 \\cdot (-3) - 1 \\cdot 7 = -28\\), \\(x = \\frac{-28}{-7} = 4\\) (et \\(y = -1\\))."], piege: "\\(x = \\frac{D_x}{D}\\), pas \\(\\frac{D}{D_x}\\)." },
+predict: { q: "Si le déterminant D du système vaut 0…", choices: ["il n'y a pas une solution unique (aucune ou une infinité)", "la solution est x = 0, y = 0", "on ne peut rien dire"], good: 0,
+why: "D = 0 : les deux droites sont parallèles (aucune solution) ou confondues (infinité). La règle de Cramer divise par D : impossible." },
+defis: ["Système \\(\\begin{cases} 2x + y = 7 \\\\ x - 3y = 7 \\end{cases}\\). Tape son déterminant \\(D\\).", "Même système : \\(D_x = -28\\). Tape \\(x\\)."],
+play: toi(["D = ad − bc = 2 · (−3) − 1 · 1", "x = Dx ÷ D"],
+[W(-7, "D = −6 − 1 = −7 ≠ 0 : une seule solution."), W(4, "x = −28 ÷ (−7) = 4 ; vérifie : 2 · 4 + y = 7 donne y = −1.")]),
+},
+bases: {
+retiens: { regle: "\\((\\vec u \\,;\\, \\vec v)\\) est une base du plan si \\(\\det(\\vec u \\,;\\, \\vec v) \\neq 0\\). Les composantes de \\(\\vec w\\) sont les nombres \\((\\alpha \\,;\\, \\beta)\\) tels que \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\). Si le déterminant est nul, les vecteurs sont liés (colinéaires).", exemple: ["\\(\\vec u = \\binom{1}{2}\\), \\(\\vec v = \\binom{3}{1}\\), \\(\\vec w = \\binom{5}{5} = 2\\vec u + \\vec v\\) : composantes \\((2 \\,;\\, 1)\\).", "\\(\\binom{2}{3}\\) et \\(\\binom{m}{6}\\) : \\(12 - 3m = 0\\), liés pour \\(m = 4\\)."], piege: "Les composantes dépendent de la base : \\(\\binom{5}{5}\\) a pour composantes \\((2 \\,;\\, 1)\\) dans \\((\\vec u \\,;\\, \\vec v)\\)." },
+predict: { q: "\\(\\vec u = \\binom{1}{2}\\) et \\(\\vec v = \\binom{2}{4}\\) forment-ils une base du plan ?", choices: ["non : v = 2u, ils sont colinéaires", "oui, deux vecteurs suffisent toujours", "oui, car ils ne sont pas nuls"], good: 0,
+why: "v = 2u : avec u et v, on n'atteint que la droite de direction u. det(u ; v) = 4 − 4 = 0 : famille liée, pas une base." },
+defis: ["\\(\\vec u = \\binom{1}{2}\\), \\(\\vec v = \\binom{3}{1}\\), \\(\\vec w = \\binom{5}{5}\\). Tape \\(\\alpha\\) tel que \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\).", "Pour quelle valeur de \\(m\\) les vecteurs \\(\\binom{2}{3}\\) et \\(\\binom{m}{6}\\) sont-ils liés ?"],
+play: toi(["α + 3β = 5 et 2α + β = 5 : résous le système", "det = 2 · 6 − 3 · m = 0"],
+[W(2, "α = 2, β = 1 : 2u + v = (2 + 3 ; 4 + 1) = (5 ; 5)."), W(4, "12 − 3m = 0, donc m = 4 ; et alors (4 ; 6) = 2 · (2 ; 3).")]),
+},
+bayes: {
+retiens: { regle: "Bayes : \\(P_B(A) = \\frac{P(A) \\cdot P_A(B)}{P(B)}\\). Avec des effectifs : parmi les positifs, la part des vrais positifs = vrais positifs ÷ (vrais + faux positifs).", exemple: ["10'000 personnes, 1 % malades, test positif chez 90 % des malades et 5 % des sains : 90 vrais positifs, 495 faux positifs.", "\\(P_+(M) = \\frac{90}{585} \\approx 15{,}4\\,\\%\\)."], piege: "\\(P_+(M) \\neq P_M(+)\\) : un test « fiable à 90 % » peut donner surtout des fausses alertes quand la maladie est rare." },
+predict: { q: "Une maladie touche 1 % des gens ; un test détecte 90 % des malades, mais se trompe chez 5 % des gens sains. Ton test est positif. Probabilité d'être malade ?", choices: ["environ 15 %", "90 %", "95 %"], good: 0,
+why: "Sur 10'000 personnes : 100 malades dont 90 positifs, mais 9'900 sains dont 495 positifs. Parmi 585 positifs, seuls 90 sont malades : environ 15 %." },
+defis: ["10'000 personnes, 1 % malades ; le test est positif chez 90 % des malades. Combien de vrais positifs ?", "Il y a aussi 495 faux positifs. Parmi les positifs, quel pourcentage est malade (au dixième) ?"],
+play: toi(["Malades : 1 % de 10'000 = 100 ; positifs parmi eux : 90 %", "90 ÷ (90 + 495), en pour cent"],
+[W(90, "100 malades, dont 90 % positifs : 90 vrais positifs."), W(15.4, "90 ÷ 585 ≈ 0,154 : environ 15,4 % des positifs sont malades.", 0.051)]),
+},
+cplxalg: {
+retiens: { regle: "On calcule avec \\(i\\) comme avec une lettre, puis \\(i^2 = -1\\). Pour diviser, on multiplie en haut et en bas par le conjugué du dénominateur : \\((a + bi)(a - bi) = a^2 + b^2\\).", exemple: ["\\((2 + 3i)(1 - i) = 2 - 2i + 3i - 3i^2 = 5 + i\\)", "\\(\\frac{5 + 5i}{1 + 2i} = \\frac{(5 + 5i)(1 - 2i)}{5} = \\frac{15 - 5i}{5} = 3 - i\\)"], piege: "\\(-3i^2 = +3\\) : le produit des parties imaginaires change de signe." },
+predict: { q: "Que vaut \\(i^2\\), si \\(i\\) est le nombre « imaginaire » ?", choices: ["−1", "1", "i"], good: 0,
+why: "C'est la définition de i : un nombre dont le carré vaut −1. Il n'est pas réel, mais on calcule avec lui comme avec une lettre." },
+defis: ["Calcule \\((2 + 3i)(1 - i)\\) et tape sa partie réelle.", "Calcule \\(\\frac{5 + 5i}{1 + 2i}\\) et tape sa partie imaginaire."],
+play: toi(["Développe : 2 − 2i + 3i − 3i², avec i² = −1", "Multiplie en haut et en bas par 1 − 2i : dénominateur 1 + 4 = 5"],
+[W(5, "2 − 2i + 3i + 3 = 5 + i : partie réelle 5."), W(-1, "(5 + 5i)(1 − 2i) = 5 − 10i + 5i + 10 = 15 − 5i ; divisé par 5 : 3 − i, partie imaginaire −1.")]),
+},
+cplxtrig: {
+retiens: { regle: "Module \\(|a + bi| = \\sqrt{a^2 + b^2}\\). Sous forme \\(re^{i\\theta}\\), Moivre : \\((re^{i\\theta})^n = r^ne^{in\\theta}\\) : le module est élevé à la puissance, l'argument multiplié.", exemple: ["\\(|3 + 4i| = \\sqrt{9 + 16} = 5\\)", "\\(1 + i = \\sqrt{2}e^{i\\frac{\\pi}{4}}\\) : \\((1 + i)^8 = 16e^{2i\\pi} = 16\\)"], piege: "\\((1 + i)^8 \\neq 1^8 + i^8\\) : passe par le module et l'argument." },
+predict: { q: "Multiplier un nombre complexe par \\(i\\), c'est…", choices: ["tourner son point d'un quart de tour (90°)", "doubler sa distance à l'origine", "changer son signe"], good: 0,
+why: "i = e^(iπ/2) : module 1, argument π/2. Multiplier par i ajoute π/2 à l'argument sans changer le module : un quart de tour." },
+defis: ["Tape le module de \\(3 + 4i\\).", "Calcule \\((1 + i)^8\\) (c'est un nombre réel)."],
+play: toi(["√(3² + 4²)", "1 + i = √2·e^(iπ/4) : (√2)⁸ = 16 et l'argument devient 8 · π/4 = 2π"],
+[W(5, "√(9 + 16) = √25 = 5."), W(16, "(√2)⁸ = 16 et e^(2iπ) = 1 : (1 + i)⁸ = 16.")]),
+},
+cplxeq: {
+retiens: { regle: "Si \\(\\Delta < 0\\), \\(\\Delta = (i\\sqrt{-\\Delta})^2\\) et \\(z = \\frac{-b \\pm i\\sqrt{-\\Delta}}{2a}\\) : deux solutions conjuguées.", exemple: ["\\(z^2 - 4z + 13 = 0\\) : \\(\\Delta = 16 - 52 = -36 = (6i)^2\\).", "\\(z = \\frac{4 \\pm 6i}{2} = 2 \\pm 3i\\)"], piege: "Divise aussi la partie imaginaire par \\(2a\\) : \\(\\frac{6i}{2} = 3i\\)." },
+predict: { q: "L'équation \\(z^2 + 1 = 0\\) a-t-elle des solutions dans les complexes ?", choices: ["oui : i et −i", "non, un carré n'est jamais négatif", "oui : 1 et −1"], good: 0,
+why: "i² = −1 et (−i)² = −1 : i et −i sont solutions. Dans les complexes, toute équation du second degré a des solutions." },
+defis: ["\\(z^2 - 4z + 13 = 0\\) : tape le discriminant \\(\\Delta\\).", "Tape la partie imaginaire de la solution de partie imaginaire positive."],
+play: toi(["Δ = b² − 4ac = 16 − 4 · 13", "z = (4 ± 6i) ÷ 2"],
+[W(-36, "Δ = 16 − 52 = −36 < 0 : deux solutions complexes conjuguées."), W(3, "z = 2 ± 3i : partie imaginaire 3 (et −3 pour l'autre).")]),
+},
+suitegeom: {
+retiens: { regle: "Suite arithmétique : \\(u_n = u_1 + (n - 1)r\\) et \\(S_n = \\frac{n(u_1 + u_n)}{2}\\). Géométrique : \\(u_n = u_1q^{n - 1}\\) et \\(S_n = u_1\\frac{q^n - 1}{q - 1}\\).", exemple: ["\\(1 + 3 + 5 + \\ldots + 29\\) : \\(29 = 1 + (n - 1) \\cdot 2\\), \\(n = 15\\) termes.", "\\(S = \\frac{15 \\cdot (1 + 29)}{2} = 225\\)"], piege: "De \\(u_1\\) à \\(u_n\\), on ajoute la raison \\(n - 1\\) fois." },
+predict: { q: "Combien vaut \\(1 + 2 + 3 + \\ldots + 100\\) ?", choices: ["5'050", "10'000", "5'000"], good: 0,
+why: "Gauss : on groupe 1 + 100, 2 + 99, … : 50 paires de somme 101, donc 5'050 = 100 · 101 ÷ 2." },
+defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule la somme \\(1 + 3 + 5 + \\ldots + 29\\)."],
+play: toi(["u_n = 1 + (n − 1) · 2 = 29", "S = n(premier + dernier) ÷ 2"],
+[W(15, "\\(1 + 2(n - 1) = 29\\) donne \\(n = 15\\)."), W(225, "\\(\\frac{15 \\cdot (1 + 29)}{2} = 225\\) (c'est aussi \\(15^2\\)).")]),
+},
+serie: {
+retiens: { regle: "Si \\(|q| < 1\\), \\(u_0 + u_0q + u_0q^2 + \\ldots = \\frac{u_0}{1 - q}\\). Un nombre périodique est une telle série.", exemple: ["\\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots = \\frac{1}{1 - \\frac{1}{2}} = 2\\)", "\\(0{,}\\overline{36} = \\frac{36}{100} \\cdot \\frac{1}{1 - \\frac{1}{100}} = \\frac{36}{99} = \\frac{4}{11}\\)"], piege: "La formule ne vaut que pour \\(|q| < 1\\) ; sinon la somme n'a pas de limite." },
+predict: { q: "On additionne \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\ldots\\) sans fin. Le résultat…", choices: ["s'approche de 2", "devient infiniment grand", "s'approche de 1"], good: 0,
+why: "Chaque terme comble la moitié de ce qui manque pour atteindre 2 : 1, 1,5, 1,75, 1,875… La somme tend vers 2." },
+defis: ["Calcule \\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots\\) (somme infinie).", "Écris \\(0{,}363636\\ldots\\) sous forme de fraction irréductible."],
+play: toi(["u₀ = 1, q = 1/2 : u₀ ÷ (1 − q)", "0,36 + 0,0036 + … : u₀ = 36/100, q = 1/100"],
+[W(2, "1 ÷ (1 − 1/2) = 2."), W(4 / 11, "(36/100) ÷ (99/100) = 36/99 = 4/11.", 0.0005)]),
+},
+});
 })();
 
