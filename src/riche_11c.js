@@ -2901,9 +2901,25 @@ function screenEvacomResult() {
   add("volmanq", 1, [old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), old("volmanq", 1, ["prisme"]), old("volmanq", 2, ["pyr"]), isoler(false)]);
   add("volmanq", 2, [old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"]), cuveEau, isoler(true)]);
   add("volmanq", 3, [cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
+  /* 06.12 (lecteur critique ch. 3, n° 5, option b de l'enseignant) : vraie forme de milieu au niveau 3, en deux étapes :
+         centre d'une face (moyennes, souvent des demis), puis l'AUTRE EXTRÉMITÉ d'un segment dont on connaît le milieu.
+         L'extrémité donnée P est un point d'une arête issue de O (à t de O, comme point-arete du niveau 1) : Q, hors du pavé,
+         a trois coordonnées non nulles (ni sommet, ni axe). */
+  const extremite3d = () => { if (typeof REP3D === "undefined" || typeof TRX === "undefined") return null; const { fig, dims, T3 } = REP3D, { QP, GP, TP } = TRX, r6 = (v) => Math.round(v * 1e6) / 1e6; const [a, b, c] = dims();
+    const F3 = pk([["du dessus", "DEFG", [a / 2, b / 2, c], "OA", 0, a], ["avant", "ABFE", [a, b / 2, c / 2], "OC", 1, b], ["de droite", "BCGF", [a / 2, b, c / 2], "OD", 2, c]]);
+    const [fn, fl, K, ar, ax, L] = F3, t = R.int(1, L - 1), pv = [0, 0, 0]; pv[ax] = t;
+    const q = K.map((k, i) => r6(2 * k - pv[i]));
+    const tr = [[K, "Ça, c'est le centre K, le milieu de [PQ] ; Q est de l'autre côté de K, aussi loin que P."], [K.map((k, i) => r6(k + pv[i])), "Q n'est pas la somme : K est la moyenne de P et de Q, donc x_Q = 2 · x_K − x_P."], [K.map((k) => r6(2 * k)), "Tu as doublé K, mais il faut encore enlever les coordonnées de P : x_Q = 2 · x_K − x_P."], [K.map((k, i) => r6((k + pv[i]) / 2)), "Ça, c'est le milieu de [PK] ; on cherche le point Q dont K est le milieu."]]
+      .filter(([v]) => v.some((x, i) => x !== q[i]));
+    return QP("Un pavé droit est posé dans un repère de l'espace (sommet " + M("O") + " à l'origine, longueurs sur la figure). " + M("K") + " est le centre de la face " + fn + " " + M(fl) + " et " + M("P") + " est le point de l'arête " + M("[" + ar + "]") + " situé à " + M(t) + " unité" + (t > 1 ? "s" : "") + " de " + M("O") + ". Le point " + M("Q") + " est tel que " + M("K") + " soit le milieu de " + M("[PQ]") + ". Donne les coordonnées de " + M("Q") + " (« x ; y ; z »).", q,
+      "Centre de la face : " + M("K" + T3(K)) + " (moyenne des coordonnées de deux sommets opposés de la face) ; " + M("P" + T3(pv)) + ". " + M("K") + " est la moyenne de " + M("P") + " et de " + M("Q") + ", donc chaque coordonnée de " + M("Q") + " vaut " + M("2 \\cdot K - P") + " : " + M("Q" + T3(q)) + " (hors du pavé).",
+      { ctx: "extremite", fig: fig(a, b, c, { more: { K, P: pv }, dots: ["K", "P"], accent: [["P", "K", 1]], labels: ["O", "A", "B", "C", "D", "E", "F", "G", "K", "P"] }),
+        hint: "Q est de l'autre côté de K, à la même distance que P : pour chaque coordonnée, 2 fois celle de K moins celle de P.",
+        guide: [GP("Coordonnées du centre " + M("K") + " de la face " + M(fl) + " ?", K, M(T3(K)) + "."), GP("Coordonnées de " + M("P") + " ?", pv, M(T3(pv)) + "."), GP(M("Q = 2 \\cdot K - P") + ", coordonnée par coordonnée ?", q, M(T3(q)) + ".")],
+        traps: tr.map(([v, m]) => TP(v, m)) }); };
   add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 2, ["centre-face"]), old("repere3d", 1, ["volume"])]);
   add("repere3d", 2, [old("repere3d", 2, ["centre"]), old("repere3d", 2, ["milieu-arete"]), old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 3, ["diag-face"])]);
-  add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 2, ["centre"]), old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]);
+  add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), extremite3d, old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]); /* 06.12 (option b) : extremite (centre d'une face puis autre extrémité) remplace le centre du pavé (milieu de [OF]), qui reste au niveau 2 */
   /* 06.12 (lecteur critique ch. 3 de 11e, n° 1) : l'indice général de vol (formule du volume) égarait sur une aire totale, un patron
      ou une conversion : indices par forme (HINT_VAR, engine.js), ici pour ne pas alourdir le premier chargement des autres classes. */
   if (typeof HINT_VAR !== "undefined") HINT_VAR.vol = [
@@ -2916,14 +2932,14 @@ function screenEvacomResult() {
     airepyr: [["Aire latérale (apothème donné)", ["lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
     volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
     volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
-    repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé", ["milieu-arete", "centre-face", "centre"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
+    repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
   const C11L = {
     vol: ["Conversions, prisme, cylindre, perspective", "Contenances, cylindre par le diamètre, patron, aire totale", "Cylindre au centième, aires totales, bouteilles"],
     volcone: ["Pyramide, cône, boule, aire de la sphère", "Pyramide par l'apothème, boule par le diamètre, agrandissement", "De l'aire au volume, cône au centième, ×k³"],
     airepyr: ["Aire latérale et totale, patron, apothème", "Apothème par Pythagore, aire du patron, de l'aire à l'apothème", "De l'aire totale au volume, problèmes"],
     volcomp: ["Solides composés, cube percé, vase et bille", "Silo, gélule, balles, place libre, cornet", "Glace, découpe, pourcentages d'un volume"],
     volmanq: ["Hauteur d'un pavé, d'un cylindre, d'une pyramide ; isoler h", "Rayon d'un cône, d'une boule ; cuve ; isoler r", "Cuve, piscine, entonnoir, globe ; isoler r"],
-    repere3d: ["Coordonnées d'un sommet, d'un point, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace"] };
+    repere3d: ["Coordonnées d'un sommet, d'un point, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace, autre extrémité d'un segment"] };
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }

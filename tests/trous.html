@@ -101,6 +101,20 @@ for (const [id, [g, chap, niv]] of Object.entries(CHP)) {
 { const p = { system: "CH", grade: 11, track: "college" }, c = Engine.catalog(p).find((x) => x.id === "repere3d");
   if (!c || !c.current) fail("repere3d pas « de l'année » en 11e"); else { const th = Engine.themeLabel(Engine.themeKey(p, "repere3d"), p); if (!/3D/.test(th)) fail("repere3d chapitre « " + th + " »"); }
   if (Engine.catalog({ system: "CH", grade: 10, track: "college" }).some((x) => x.id === "repere3d")) fail("repere3d visible en 10e"); }
+/* 06.12 (lecteur critique ch. 3, n° 5, option b) : repere3d niveau 3 = autre extrémité (centre d'une face, P sur une arête issue de O, Q = 2 · K − P, trois coordonnées non nulles) ; le centre du pavé (milieu de [OF]) reste au niveau 2 */
+{ const p11 = { system: "CH", grade: 11, track: "college" }, f3 = new Set(), nb = (t) => t.split(/\\,;\\,/).map((x) => { x = x.trim(); const m = x.match(/^(-?)\\frac\{(\d+)\}\{(\d+)\}$/); return m ? (m[1] ? -1 : 1) * m[2] / m[3] : +x.replace("{,}", "."); }); let ne = 0;
+  for (let s = 1; s <= 200; s++) { let q; try { q = Engine.build("repere3d", 3, s, p11); } catch (e) { fail("repere3d-3 s" + s + " EXC " + e.message); continue; } if (!q) continue; f3.add(q.ctx);
+    if (q.ctx !== "extremite") continue; ne++;
+    const k = q.sol.match(/K\(([^)]*)\)/), v = q.sol.match(/P\(([^)]*)\)/);
+    if (!k || !v) { fail(q.code + " extremite : corrigé illisible"); continue; }
+    const K = nb(k[1]), V = nb(v[1]), Q = K.map((x, i) => 2 * x - V[i]), val = q.spec.values;
+    if (!Q.every((x, i) => Math.abs(x - val[i]) < 1e-9)) fail(q.code + " extremite : " + val + " au lieu de " + Q);
+    if ((q.traps || []).some((t) => t.spec && t.spec.values.every((x, i) => Math.abs(x - val[i]) < 1e-9))) fail(q.code + " extremite : un piège égale la réponse");
+    if ((q.traps || []).length < 3) fail(q.code + " extremite : " + (q.traps || []).length + " pièges");
+    if (!q.fig || !/>K</.test(q.fig)) fail(q.code + " extremite : K absent de la figure");
+    if (val.some((x) => x === 0)) fail(q.code + " extremite : coordonnée nulle " + val);
+    if (!q.guide || q.guide.length < 3) fail(q.code + " extremite : pas à pas incomplet"); }
+  if (!f3.has("extremite") || f3.has("centre") || ne < 20) fail("repere3d niveau 3 : " + [...f3] + " (extremite " + ne + ")"); }
 const FRN = { cercle6: 6, bissec6: 6, filtre6: 6, tabform5: 7, hauteurs5: 7 };
 for (const [id, g] of Object.entries(FRN)) {
   const n = NOTIONS.find((x) => x.id === id); if (!n) { fail(id + " absente"); continue; }
