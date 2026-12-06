@@ -2311,6 +2311,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre minimal de coups", value: v },
         reveal: "Pour déplacer n disques : on déplace les n − 1 du dessus, puis le grand, puis à nouveau les n − 1. Les nombres de coups : 1, 3, 7, 15, 31… soit " + M("2^{" + n + "} - 1 = " + N(v)) + ". La légende parle de 64 disques : à un coup par seconde, il faudrait des centaines de milliards d'années !" };
     } });
+  // ===================== 06.12 soir (session principale, lot 19) =====================
+  add({ key: "veille", fam: "quotidien", uses: ["decmul"], outil: "l'énergie : puissance (W) × durée (h) = énergie (Wh) ; une année compte 8'760 heures.",
+    make() {
+      const n = pk([4, 5, 6, 8]), p = pk([2, 3, 5]), v = Math.round((n * p * 8760) / 100) / 10;
+      return { titre: "Les petites lumières rouges", q: "Dans un logement, " + n + " appareils (télévision, console, box, chargeurs…) restent en veille jour et nuit. Chacun consomme environ " + M(p + "\\ \\text{W}") + " en veille.",
+        bet: { q: "Quelle énergie ces veilles consomment-elles en un an ?", choices: ["Presque rien, moins de 1 kWh", "Plusieurs dizaines ou centaines de kWh", "Plus de 10'000 kWh"], good: 1 },
+        calc: { label: "Énergie consommée en un an (en kWh, au dixième)", value: v, round: 0.1 },
+        reveal: "Puissance totale : " + M(n + " \\cdot " + p + " = " + n * p) + " W. Sur une année (8'760 heures) : " + M(n * p + " \\cdot 8\\text{'}760 = " + N(n * p * 8760)) + " Wh, soit environ " + T(v) + " kWh, pour des appareils que personne n'utilise ! Une multiprise à interrupteur règle le problème." };
+    } });
+  add({ key: "tourmonde", fam: "fermi", uses: ["vitesse"], outil: "la vitesse : durée = distance ÷ vitesse ; le tour de la Terre mesure environ 40'000 km.",
+    make() {
+      const [s, lab] = pk([[900, "un avion de ligne"], [100, "une voiture sur autoroute"], [20, "un cycliste entraîné"], [5, "un marcheur"]]), h = 40000 / s, v = Math.round(h / 24 * 10) / 10;
+      return { titre: "Le tour du monde", q: "Le tour de la Terre à l'équateur mesure environ " + M("40\\text{'}000\\ \\text{km}") + ". Imagine " + lab + " qui pourrait en faire le tour sans jamais s'arrêter, à " + M(N(s) + "\\ \\text{km/h}") + ".",
+        bet: { q: "Combien de temps lui faudrait-il ?", choices: ["Moins de 3 jours", "Entre 3 jours et 1 an", "Plus d'un an"], good: v < 3 ? 0 : v <= 365 ? 1 : 2 },
+        calc: { label: "Durée du tour (en jours, au dixième)", value: v, round: 0.1 },
+        reveal: M("40\\text{'}000 \\div " + N(s) + (Number.isInteger(h) ? " = " : " \\approx ") + N(h, 1)) + " heures, soit " + M(N(h, 1) + " \\div 24 \\approx " + N(v)) + " jours. En vrai, il faudrait aussi traverser les océans… à la nage pour le marcheur !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
