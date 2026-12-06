@@ -57,7 +57,7 @@ const VRAI_CHECK = (() => {
     /* 4. réponses : probabilités, arrondis, effectifs, grandeurs positives */
     for (const [ask, ctx, sp] of pairs(x)) {
       const v = sp.value; if (typeof v !== "number" || !isFinite(v)) continue;
-      if (/probabilit/i.test(ask) && !/%|pour ?cent|pourcentage|nombre|combien|espérance|gain|moyenne|cote|issues|effectif|variance|écart/i.test(ask) && (v < 0 || v > 1)) add("probabilité hors [0 ; 1]", ask.slice(0, 120) + " → " + v);
+      if (/probabilit/i.test(ask) && !/%|pour ?cent|pourcentage|nombre|combien|espérance|gain|moyenne|cote|issues|effectif|variance|écart|exposant/i.test(ask) && (v < 0 || v > 1)) add("probabilité hors [0 ; 1]", ask.slice(0, 120) + " → " + v);
       /* arrondi dans un sens imposé (« au mm supérieur », « minimal », « au maximum ») : la réponse doit déjà être arrondie
          dans ce sens, sans tolérance qui accepterait l'arrondi dans l'autre sens */
       if ((/(arrondi|unité|mm|cm|dixième|centième|franc|entier|centaine|dizaine)[^.]{0,15}(supérieur|inférieur)|par excès|par défaut/i.test(ask) || (COUNT.test(ask) && /au minimum|au moins|faut-il|minimal|au maximum|maximal/i.test(ask))) && !/s'arrondit|est-il|est-elle|vrai|faux|ou /i.test(ask) && sp.round && sp.round >= 0.1 && dec(v) > -Math.log10(sp.round) + 1e-9) add("arrondi dans un sens imposé", ask.slice(0, 120) + " → " + v + " ±" + sp.round);

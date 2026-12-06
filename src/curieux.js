@@ -1246,7 +1246,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "inverse", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : « p % de plus » et « p % de moins » ne se calculent pas sur la même base.",
     make() {
       const p = pk([20, 25, 50, 60, 100]), B = pk([8, 10, 12, 20]), A = (B * (100 + p)) / 100, v = Math.round((1000 * p) / (100 + p)) / 10;
-      const obj = pk([["téléphone", "d'autonomie", "h"], ["trottinette", "d'autonomie", "km"], ["ordinateur portable", "d'autonomie", "h"]]);
+      const obj = pk([["téléphone", "d'autonomie", "h"], ["trottinette", "d'autonomie", "km"], ["casque sans fil", "d'autonomie", "h"]]);
       return { titre: "Plus pour l'un, moins pour l'autre", q: "Le " + obj[0] + " A a " + pc(p) + " " + obj[1] + " de plus que le B : " + M(N(A) + "\\ \\text{" + obj[2] + "}") + " contre " + M(N(B) + "\\ \\text{" + obj[2] + "}") + ". Le vendeur : « Donc le B a " + p + " % de moins que le A. »",
         bet: { q: "Le vendeur a-t-il raison ?", choices: ["Oui, c'est symétrique", "Non : le B a moins de " + p + " % de moins", "Non : le B a plus de " + p + " % de moins"], good: 1 },
         calc: { label: "De combien de % le B est-il en dessous du A ? (au dixième)", value: v, round: 0.1 },
