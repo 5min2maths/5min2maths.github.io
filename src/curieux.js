@@ -3082,6 +3082,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: reg ? "Angle d'une pointe (en degrés)" : "Somme des angles des 5 pointes (en degrés)", value: v },
         reveal: "En regroupant les angles des pointes grâce aux angles extérieurs des petits triangles, on retrouve les trois angles d'un seul triangle : la somme vaut " + M("180°") + ", pour <b>toute</b> étoile tracée ainsi, même déformée. " + (reg ? "Les 5 pointes étant égales, chacune mesure " + M("180° \\div 5 = 36°") + "." : "Dans l'étoile régulière, chaque pointe mesure donc " + M("36°") + ".") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 59) =====================
+  add({ key: "rubik", fam: "fermi", uses: ["sci"], outil: "la notation scientifique : durée = nombre de positions ÷ positions par seconde ; une année ≈ 3,16 · 10⁷ s.",
+    make() {
+      const [r, lab] = pk([[1, "une position par seconde"], [1000, "mille positions par seconde"], [1e6, "un million de positions par seconde"]]), y = 4.3e19 / r / 3.156e7, e = Math.floor(Math.log10(y));
+      return { titre: "Toutes les positions du cube", q: "Un cube de Rubik classique (3 × 3 × 3) peut prendre environ " + M("4{,}3 \\cdot 10^{19}") + " positions différentes. Tu essaies de les passer toutes en revue, à raison de " + lab + ", sans t'arrêter.",
+        bet: { q: "Combien de temps te faudrait-il ?", choices: ["Quelques jours", "Toute une vie", "Des millions d'années ou plus"], good: 2 },
+        calc: { label: "Durée en années : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: M("4{,}3 \\cdot 10^{19} \\div " + (r === 1 ? "1" : r === 1000 ? "10^{3}" : "10^{6}") + " \\div (3{,}16 \\cdot 10^{7}) \\approx " + N(y / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " ans" + (e >= 10 ? ", plus que l'âge de l'Univers (" + M("1{,}4 \\cdot 10^{10}") + " ans)." : e >= 9 ? ", environ le dixième de l'âge de l'Univers." : ", plus de quatre fois l'âge de notre espèce (environ 300'000 ans).") + " Pourtant, on a démontré qu'on peut toujours résoudre le cube en 20 mouvements au plus !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
