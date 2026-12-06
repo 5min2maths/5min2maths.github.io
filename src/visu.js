@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -121,6 +121,8 @@ VISU.lesson.airelat = "deroule";
 VISU.lesson.cercle6 = "compas";
 // 06.12 soir (lot 6) : hauteurs d'un triangle (hauteurs5 : 5e France) : une seule aire
 VISU.lesson.hauteurs5 = "hauteurs";
+// 06.12 soir (lot 6) : diagramme circulaire (statfreq : 5e France, MP) : des parts de 360°
+VISU.lesson.statfreq = "camembert";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5860,4 +5862,46 @@ VISU._h = (() => {
     Object.assign(ctl, { setA, base }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { hauteurs });
+
+  // ---------- L6-10. Diagramme circulaire : des parts de 360° (statfreq : 5e France, MP) ----------
+  // Trois réponses (vélo, bus, à pied), effectifs réglables (curseurs) ; chaque secteur mesure fréquence × 360°. Le total
+  // change, les angles suivent ; la somme fait toujours 360°. Départ 9, 6, 3 (sur 18) : jamais 10 sur 40, 30 % de 60, ni 72°.
+  const camembert = (box) => {
+    const NOMS = ["vélo", "bus", "à pied"], COL = [BLEU, OR, VERT], c = [96, 104], R = 78;
+    const st = { n: [9, 6, 3], vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Dans un diagramme circulaire, chaque part est une fraction du tour : angle = fréquence ${FX()} 360°.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 208" role="img" aria-label="diagramme circulaire de trois réponses" style="touch-action:none"></svg>
+      ${NOMS.map((n, i) => range("vz-n" + i, "Effectif « " + n + " »", 0, 20, 1, st.n[i])).join("")}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rs = NOMS.map((_, i) => box.querySelector(".vz-n" + i + " input"));
+    const tot = () => st.n.reduce((a, b) => a + b, 0), ang = () => st.n.map((v) => (tot() ? (v / tot()) * 360 : 0));
+    const ctl = { st, kind: "camembert", tot, ang };
+    const draw = () => {
+      const A = ang(), T = tot(), fx = FX();
+      let g = "", a0 = -90;
+      if (!T) g += `<circle cx="${c[0]}" cy="${c[1]}" r="${R}" style="fill:none;stroke:${GRIS};stroke-dasharray:4 3"/>`;
+      A.forEach((a, i) => {
+        if (a <= 0) return;
+        if (a >= 359.999) { g += `<circle cx="${c[0]}" cy="${c[1]}" r="${R}" class="vz-sect" data-a="${a}" style="fill:${COL[i]};fill-opacity:.55;stroke:#fff;stroke-width:2"/>`; }
+        else { const r0 = (a0 * Math.PI) / 180, r1 = ((a0 + a) * Math.PI) / 180, p0 = [c[0] + R * Math.cos(r0), c[1] + R * Math.sin(r0)], p1 = [c[0] + R * Math.cos(r1), c[1] + R * Math.sin(r1)];
+          g += `<path class="vz-sect" data-a="${a}" d="M${c[0]},${c[1]} L${p0[0].toFixed(1)},${p0[1].toFixed(1)} A${R},${R} 0 ${a > 180 ? 1 : 0} 1 ${p1[0].toFixed(1)},${p1[1].toFixed(1)} Z" style="fill:${COL[i]};fill-opacity:.55;stroke:#fff;stroke-width:2"/>`; }
+        if (a >= 28) { const m = ((a0 + a / 2) * Math.PI) / 180; g += TC(c[0] + 0.62 * R * Math.cos(m), c[1] + 0.62 * R * Math.sin(m) + 4, nb(a, 1) + "°", 11, "var(--ink)", 800); }
+        a0 += a;
+      });
+      // légende
+      NOMS.forEach((n, i) => { g += `<rect x="196" y="${40 + i * 30}" width="14" height="14" rx="3" style="fill:${COL[i]};fill-opacity:.55"/>` + TC(216, 52 + i * 30, n + " : " + st.n[i], 11.5, "var(--ink)", 700, "start"); });
+      g += TC(196, 150, "total : " + T, 11.5, "var(--ink)", 800, "start");
+      svg.innerHTML = g;
+      if (T) st.vus.add(st.n.join(","));
+      const fin = st.vus.size >= 3;
+      out.innerHTML = T ? NOMS.map((n, i) => `<div>${n} : ${st.n[i]} ÷ ${T} ${fx} 360° = <b class="vz-a${i}">${nb(A[i], 1)}°</b></div>`).join("") + `<div>Somme : <b class="vz-v">${nb(A.reduce((a, b) => a + b, 0), 1)}°</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>Angle d'un secteur = effectif ÷ total ${fx} 360° = fréquence ${fx} 360°.</b> Les fréquences font 1 (100 %), les angles 360°.</div>` : `<div class="small muted">Change les effectifs : les angles suivent, la somme reste 360°.</div>`)
+        : `<div>Aucune réponse : pas de diagramme.</div>`;
+      rs.forEach((r, i) => { if (+r.value !== st.n[i]) r.value = st.n[i]; });
+    };
+    const setN = (i, v) => { st.n[i] = cl(Math.round(+v), 0, 20); draw(); };
+    rs.forEach((r, i) => r.addEventListener("input", () => setN(i, r.value)));
+    Object.assign(ctl, { setN }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { camembert });
 })();

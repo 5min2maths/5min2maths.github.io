@@ -1248,6 +1248,13 @@ box.innerHTML="";const L6ha=VISU.hauteurs(box);
    ok(!!box.querySelector("svg .vz-prol")===(G.t<-1e-9||G.t>1+1e-9),"hauteurs : prolongement");ok(+h.getAttribute("y2")<=206&&+h.getAttribute("y2")>=0&&+h.getAttribute("x2")>=0&&+h.getAttribute("x2")<=320,"hauteurs "+x+","+y+" "+b+" : pied hors du cadre");aires.push(G.base*G.h/2);L5("hauteurs "+x+","+y+" "+b);}
   ok(aires.every((a)=>Math.abs(a-4.5*y)<1e-9),"hauteurs "+x+","+y+" : aires "+aires);}
  ok(box.querySelector(".vz-fin"),"hauteurs : bilan");ok(VISU.lesson.hauteurs5==="hauteurs","hauteurs : leçon hauteurs5");}
+// L6-10. Camembert : angle de chaque secteur (dessin) = effectif ÷ total × 360, somme 360
+box.innerHTML="";const L6ca=VISU.camembert(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const n of [[9,6,3],[1,1,1],[20,0,0],[0,5,15],[7,13,2],[0,0,0]]){n.forEach((v,i)=>L6ca.setN(i,v));const T=n[0]+n[1]+n[2],se=[...box.querySelectorAll("svg .vz-sect")],nz=n.filter((v)=>v>0);
+  ok(se.length===nz.length,"camembert "+n+" : secteurs");se.forEach((s,j)=>ok(Math.abs(+s.dataset.a-nz[j]/T*360)<1e-9,"camembert : angle"));
+  if(T)ok(box.querySelector(".vz-v").textContent==="360°","camembert : somme");L5("camembert "+n);}
+ [9,6,3].forEach((v,i)=>L6ca.setN(i,v));ok(box.querySelector(".vz-fin"),"camembert : bilan");ok(!/\b72°|\b10 ÷ 40/.test(box.textContent),"camembert : défis");ok(VISU.lesson.statfreq==="camembert","camembert : leçon statfreq");}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");
