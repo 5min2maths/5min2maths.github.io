@@ -1163,6 +1163,70 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Eau perdue en un an (en L, à l'unité)", value: v, round: 1 },
         reveal: "Par jour : " + M(N(86400 * k) + " \\cdot 0{,}05 = " + N(86400 * k * 0.05)) + " mL, soit " + M(N((86400 * k * 0.05) / 1000)) + " L. Par an : " + M(N((86400 * k * 0.05) / 1000) + " \\cdot 365 \\approx " + N(v)) + " L, " + (v > 300 ? "plusieurs" : "une ou deux") + " baignoires (environ 150 L chacune). Une goutte, ce n'est rien ; des millions de gouttes, c'est beaucoup." };
     } });
+  // ===================== 06.12 (session principale, lot 5) =====================
+  // Faits : rayon terrestre ≈ 6'371 km, horizon d ≈ √(2Rh) ; 1 mile = 1,609 km ; circonférences équatoriales Terre 40'075 km (jour 24 h),
+  // Mars 21'344 km (24,6 h), Jupiter 439'264 km (9,9 h) ; règle grégorienne des années bissextiles ; 10! = 3'628'800.
+  add({ key: "horizon", fam: "paradoxe", uses: ["pyth"], outil: "le théorème de Pythagore : la ligne de vue touche la Terre à angle droit, d'où d² + R² = (R + h)².",
+    make() {
+      const h = pk([2, 10, 50, 100, 300]), v = Math.round(Math.sqrt(2 * 6371000 * h) / 100) / 10;
+      return { titre: "Jusqu'où voit-on ?", q: "Tes yeux sont à " + M(N(h) + "\\ \\text{m}") + " au-dessus de la mer calme. Le rayon de la Terre vaut environ " + M("6\\text{'}371\\ \\text{km}") + ".",
+        bet: { q: "Depuis une hauteur 4 fois plus grande, on voit l'horizon…", choices: ["4 fois plus loin", "2 fois plus loin", "16 fois plus loin"], good: 1 },
+        calc: { label: "Distance jusqu'à l'horizon (en km, au dixième)", value: v, round: 0.1 },
+        reveal: "Le regard frôle la Terre à angle droit : " + M("d^2 + R^2 = (R + h)^2") + ", donc " + M("d^2 = 2Rh + h^2 \\approx 2Rh") + ". Avec R et h en mètres : " + M("d \\approx \\sqrt{2 \\cdot 6\\text{'}371\\text{'}000 \\cdot " + h + "}") + " m, soit environ " + T(v) + " km. La distance suit la racine de la hauteur : 4 fois plus haut, 2 fois plus loin." };
+    } });
+  add({ key: "miles", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : convertir une unité, c'est multiplier par un coefficient fixe (1 mile ≈ 1,609 km).",
+    make() {
+      const m = pk([3, 5, 10, 13.1, 26.2]), v = Math.round(m * 16.09) / 10;
+      const nom = m === 26.2 ? " (la distance d'un marathon)" : m === 13.1 ? " (un semi-marathon)" : "";
+      return { titre: "Une course en miles", q: "Une course américaine fait " + M(N(m) + "\\ \\text{miles}") + nom + ". Un mile vaut environ " + M("1{,}609\\ \\text{km}") + ".",
+        bet: { q: "Une vitesse limite de 60 miles à l'heure, c'est…", choices: ["moins de 60 km/h", "à peu près 100 km/h", "plus de 150 km/h"], good: 1 },
+        calc: { label: "Longueur de la course (en km, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(m) + " \\cdot 1{,}609 \\approx " + N(v)) + " km. Et " + M("60 \\cdot 1{,}609 \\approx 96{,}5") + " : 60 miles à l'heure, c'est presque 100 km/h. Astuce rapide : multiplier par 1,6, ou ajouter 60 % du nombre de miles." };
+    } });
+  add({ key: "rotation", fam: "fermi", uses: ["vitesse"], outil: "la vitesse : distance divisée par durée ; ici la circonférence de la planète divisée par la durée d'un tour.",
+    make() {
+      const [nom, c, d] = pk([["la Terre", 40075, 24], ["Mars", 21344, 24.6], ["Jupiter", 439264, 9.9]]), v = Math.round(c / d);
+      return { titre: "Assis, mais très rapide", q: "Un point de l'équateur de " + nom + " fait un tour complet en " + M(N(d) + "\\ \\text{h}") + ". La circonférence à l'équateur vaut environ " + M(N(c) + "\\ \\text{km}") + ".",
+        bet: { q: "Assis à l'équateur sur la Terre, tu tournes avec elle à environ…", choices: ["40 km/h", "1'670 km/h", "300'000 km/h"], good: 1 },
+        calc: { label: "Vitesse de ce point (en km/h, à l'unité)", value: v, round: 1 },
+        reveal: M("v = \\dfrac{" + N(c) + "}{" + N(d) + "} \\approx " + N(v)) + " km/h. On ne le sent pas : on ne perçoit pas une vitesse constante, seulement les changements de vitesse. Plus près des pôles, le cercle est plus petit, donc on tourne moins vite." };
+    } });
+  add({ key: "bissextile", fam: "enigme", uses: [], outil: "la divisibilité : une année est bissextile si elle est divisible par 4, sauf les fins de siècle non divisibles par 400.",
+    make() {
+      const a = pk([1890, 1901, 1950, 1980, 2001]), b = pk([2100, 2120, 2200]);
+      const bis = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+      let v = 0; for (let y = a; y <= b; y++) if (bis(y)) v++;
+      return { titre: "Les années à 366 jours", q: "Depuis 1582, une année est bissextile si elle est divisible par 4, sauf les années de fin de siècle (1900, 2100…) qui ne le sont que si elles sont divisibles par 400.",
+        bet: { q: "L'an 2000 était-il bissextile ?", choices: ["oui", "non, c'est une fin de siècle", "on ne sait pas"], good: 0 },
+        calc: { label: "Nombre d'années bissextiles de " + a + " à " + b + " (inclus)", value: v },
+        reveal: "On compte les multiples de 4 entre " + a + " et " + b + ", puis on retire les fins de siècle non divisibles par 400 (1900, 2100, 2200 selon l'intervalle). Résultat : " + v + ". 2000 est divisible par 400 : elle était bissextile. La règle colle l'année du calendrier à celle du Soleil (environ 365,2425 jours)." };
+    } });
+  add({ key: "livres", fam: "enigme", uses: [], outil: "le dénombrement : n objets se rangent de n · (n − 1) · … · 2 · 1 façons (on note n!, « factorielle n »).",
+    make() {
+      const n = pk([4, 5, 6, 7]); let v = 1; for (let i = 2; i <= n; i++) v *= i;
+      const prod = Array.from({ length: n }, (_, i) => n - i).join(" \\cdot ");
+      return { titre: "Ranger ses livres", q: "Tu as " + n + " livres différents à aligner sur une étagère.",
+        bet: { q: "Et avec 10 livres, combien d'ordres différents ?", choices: ["environ 100", "environ 1'000", "plus de 3 millions"], good: 2 },
+        calc: { label: "Nombre d'ordres possibles pour " + n + " livres", value: v },
+        reveal: "Premier livre : " + n + " choix ; deuxième : " + (n - 1) + " ; et ainsi de suite. " + M(prod + " = " + N(v)) + ". Avec 10 livres : " + M("10! = 3\\text{'}628\\text{'}800") + ". À un rangement par minute, il faudrait presque 7 ans pour tous les essayer." };
+    } });
+  add({ key: "change", fam: "arnaque", sys: "CH", uses: ["decdiv"], outil: "la division et la multiplication : l'écart entre le cours d'achat et le cours de vente est le bénéfice du bureau de change.",
+    make() {
+      const s = pk([100, 200, 300, 500]), [ach, ven] = pk([[1.02, 0.92], [1.0, 0.9], [0.98, 0.9]]);
+      const e = Math.round((s / ach) * 100) / 100, v = Math.round(e * ven * 100) / 100;
+      return { titre: "L'aller-retour au bureau de change", q: "Avant un voyage, tu changes " + chf(s) + " en euros : le bureau te vend " + "1 €" + " pour " + chf(ach) + ". Tu ne pars pas finalement, et tu revends tes euros : il te rachète " + "1 €" + " pour " + chf(ven) + ".",
+        bet: { q: "Après cet aller-retour, tu as perdu environ…", choices: ["rien", "1 %", "10 % ou presque"], good: 2 },
+        calc: { label: "Francs récupérés (au centime)", value: v, round: 0.01 },
+        reveal: "Aller : " + M(N(s) + " \\div " + N(ach) + " \\approx " + N(e)) + " €. Retour : " + M(N(e) + " \\cdot " + N(ven) + " \\approx " + N(v)) + " CHF. Perte : " + chf(r6(s - v)) + ", sans avoir rien acheté. Comparer les cours avant de changer, et ne changer que ce qu'on dépensera." };
+    } });
+  add({ key: "pin", fam: "quotidien", uses: ["proba"], outil: "le dénombrement et les probabilités : avec 3 essais sur N codes équiprobables, la chance de deviner vaut 3 / N.",
+    make() {
+      const n = pk([4, 5, 6]), codes = 10 ** n, v = r6((3 / codes) * 100);
+      return { titre: "Deviner un code", q: "Un téléphone se bloque après 3 essais faux. Son code a " + n + " chiffres (de 0 à 9, répétitions permises).",
+        bet: { q: "Un code à 6 chiffres est combien de fois plus sûr qu'un code à 4 chiffres ?", choices: ["1,5 fois", "2 fois", "100 fois"], good: 2 },
+        calc: { label: "Probabilité de deviner en 3 essais au hasard (en %)", value: v },
+        reveal: "Codes possibles : " + M("10^{" + n + "} = " + N(codes)) + ". Trois essais au hasard : " + M("\\dfrac{3}{" + N(codes) + "}") + ", soit " + pc(v) + ". Deux chiffres de plus multiplient le nombre de codes par 100. Mais un code « 1234 » ou une date de naissance se devine bien plus vite : le hasard ne protège que si on l'utilise." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
