@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -99,6 +99,8 @@ Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracm
 VISU.lesson.aire2 = "decoupe";
 // 06.12 (lot 4) : produit nul (eq2, eq2fact : 11e CO, 3e France)
 Object.assign(VISU.lesson, { eq2: "produit", eq2fact: "produit" });
+// 06.12 (lot 4) : cercle de Thalès (cercthales : 11e CO, 4e France), réciproque : l'équerre qui glisse
+VISU.lesson.cercthales = "equerre";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4396,4 +4398,68 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { produit });
+
+  // ---------- L4-2. Cercle de Thalès : l'équerre qui glisse ----------
+  // Deux clous A et B ; une équerre dont les deux côtés s'appuient toujours sur les clous. On la fait glisser (curseur ou
+  // poignée) : son coin laisse une trace, qui dessine le cercle de diamètre [AB]. Puis « Point libre » : C se déplace partout ;
+  // l'angle ACB est obtus dans le disque, droit sur le cercle, aigu dehors (le cercle sépare les trois cas). AB = 8 unités ;
+  // jamais un angle de 35° ni AB = 10 (défis de cercthales). La leçon a déjà son « Manipule » (C sur le cercle, angle en A) :
+  // ici, la réciproque (où est l'angle droit ?).
+  const equerre = (box) => {
+    const u = 26, OX = 160, OY = 124, R = 4 * u, D = Math.PI / 180;
+    const st = { m: "eq", phi: 120, trace: [], cx: 1.5, cy: 5.5, cercle: false };
+    box.innerHTML = `<p class="vz-sens">Une équerre dont les côtés touchent toujours les clous A et B : son coin dessine le cercle de diamètre [AB].</p>
+      ${modes("vz-mode", "mode", [["eq", "📐 Équerre"], ["libre", "Point libre"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 250" role="img" aria-label="équerre appuyée sur deux clous A et B" style="touch-action:none"></svg>
+      <div class="vz-eqc">${range("vz-phi", "Fais glisser l'équerre", 6, 354, 2, st.phi)}</div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rp = box.querySelector(".vz-phi input"), eqc = box.querySelector(".vz-eqc");
+    const A = [OX - R, OY], B = [OX + R, OY];
+    const Cpt = () => (st.m === "eq" ? [OX + R * Math.cos(st.phi * D), OY - R * Math.sin(st.phi * D)] : [OX + st.cx * u, OY - st.cy * u]);
+    const angle = (C) => { const a = [A[0] - C[0], A[1] - C[1]], b = [B[0] - C[0], B[1] - C[1]]; return Math.acos(cl((a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b)), -1, 1)) / D; };
+    const ctl = { st, kind: "equerre", angle: () => angle(Cpt()), dist: () => Math.hypot(Cpt()[0] - OX, Cpt()[1] - OY) / u };
+    const draw = () => {
+      const C = Cpt(), ang = angle(C), d = Math.hypot(C[0] - OX, C[1] - OY), droit = Math.abs(ang - 90) < 0.5, cas = droit ? "droit" : ang > 90 ? "obtus" : "aigu";
+      const col = droit ? VERT : ang > 90 ? ROUGE : BLEU, voir = st.cercle || st.m === "libre";
+      let g = "";
+      if (voir) g += `<circle cx="${OX}" cy="${OY}" r="${R}" class="vz-cercle" style="fill:${st.m === "libre" ? "rgba(214,50,46,.06)" : "none"};stroke:${VERT};stroke-width:2;stroke-dasharray:6 4"/>`;
+      for (const f of st.trace) g += `<circle cx="${(OX + R * Math.cos(f * D)).toFixed(1)}" cy="${(OY - R * Math.sin(f * D)).toFixed(1)}" r="3" class="vz-trace" style="fill:${OR}"/>`;
+      g += L(A[0], A[1], B[0], B[1], "f-grid", 1, "3 3");
+      const ua = [A[0] - C[0], A[1] - C[1]].map((v) => v / Math.hypot(A[0] - C[0], A[1] - C[1])), ub = [B[0] - C[0], B[1] - C[1]].map((v) => v / Math.hypot(B[0] - C[0], B[1] - C[1]));
+      if (st.m === "eq") {
+        // l'équerre : coin en C, côtés le long de CA et CB (longueurs fixes), trait jusqu'aux clous
+        const p1 = [C[0] + ua[0] * 70, C[1] + ua[1] * 70], p2 = [C[0] + ub[0] * 52, C[1] + ub[1] * 52];
+        g += L(C[0].toFixed(1), C[1].toFixed(1), A[0], A[1], "f-line", 1.2, "4 3") + L(C[0].toFixed(1), C[1].toFixed(1), B[0], B[1], "f-line", 1.2, "4 3");
+        g += `<polygon points="${P([C, p1, p2])}" class="vz-equerre" style="fill:${OR};fill-opacity:.35;stroke:#a06d00;stroke-width:2;stroke-linejoin:round"/>`;
+      } else g += `<polygon points="${P([A, C, B])}" style="fill:${col};fill-opacity:.12;stroke:var(--ink);stroke-width:1.8"/>`;
+      // marque de l'angle en C
+      const q = 13;
+      if (droit) g += `<path d="M${(C[0] + ua[0] * q).toFixed(1)},${(C[1] + ua[1] * q).toFixed(1)} L${(C[0] + (ua[0] + ub[0]) * q).toFixed(1)},${(C[1] + (ua[1] + ub[1]) * q).toFixed(1)} L${(C[0] + ub[0] * q).toFixed(1)},${(C[1] + ub[1] * q).toFixed(1)}" style="fill:none;stroke:${col};stroke-width:2.2"/>`;
+      else { const a1 = Math.atan2(-ua[1], ua[0]) / D, a2 = Math.atan2(-ub[1], ub[0]) / D; let s0 = Math.min(a1, a2), s1 = Math.max(a1, a2); if (s1 - s0 > 180) [s0, s1] = [s1, s0 + 360];
+        const r = 20, pa = [C[0] + r * Math.cos(s0 * D), C[1] - r * Math.sin(s0 * D)], pb = [C[0] + r * Math.cos(s1 * D), C[1] - r * Math.sin(s1 * D)];
+        g += `<path d="M${C[0].toFixed(1)},${C[1].toFixed(1)} L${pa[0].toFixed(1)},${pa[1].toFixed(1)} A${r},${r} 0 0 0 ${pb[0].toFixed(1)},${pb[1].toFixed(1)} Z" style="fill:${col};fill-opacity:.35;stroke:${col};stroke-width:1.5"/>`; }
+      // étiquette de l'angle, du côté opposé à [AB]
+      const bis = [-(ua[0] + ub[0]), -(ua[1] + ub[1])], nbis = Math.hypot(...bis) || 1, lx = cl(C[0] + (bis[0] / nbis) * 26, 24, 296), ly = cl(C[1] + (bis[1] / nbis) * 26 + 4, 14, 244);
+      g += `<rect x="${(lx - 22).toFixed(1)}" y="${(ly - 12).toFixed(1)}" width="44" height="16" rx="3" style="fill:#fff;opacity:.85"/>` + TC(lx, ly, Math.round(ang) + "°", 12.5, col, 800);
+      // clous
+      for (const [n, p] of [["A", A], ["B", B]]) g += `<circle cx="${p[0]}" cy="${p[1]}" r="5" style="fill:#555"/>` + TC(p[0] + (n === "A" ? -9 : 9), p[1] + 5, n, 13, "var(--ink)", 800, n === "A" ? "end" : "start");
+      g += poig("c", C[0], C[1]);
+      svg.innerHTML = g;
+      eqc.style.display = st.m === "eq" ? "" : "none";
+      if (st.m === "eq") out.innerHTML = `<div>Angle du coin : <b style="color:${VERT}">90°</b>, toujours (c'est une équerre).</div>`
+        + (st.trace.length >= 8 ? `<div class="small vz-fin"><b class="vz-v">Les traces du coin forment un cercle de diamètre [AB].</b> Tous les points d'où l'on voit [AB] sous un angle droit sont sur ce cercle : c'est le cercle de Thalès.</div>`
+          : `<div class="small muted">Fais glisser l'équerre, en haut puis en bas : regarde les traces du coin (${st.trace.length} / 8).</div>`);
+      else out.innerHTML = `<div>Angle ACB : <b style="color:${col}">${Math.round(ang)}°</b>, angle <b style="color:${col}">${cas}</b> ; C est ${droit ? "sur le cercle" : d < R ? "dans le disque" : "hors du disque"}.</div>`
+        + `<div class="small muted">Dans le disque : angle obtus. Sur le cercle : angle droit. Dehors : angle aigu. Promène C pour le vérifier.</div>`;
+      if (+rp.value !== st.phi) rp.value = st.phi;
+    };
+    const set = (phi) => { let f = Math.round(+phi / 2) * 2; f = ((f % 360) + 360) % 360; if (f > 172 && f < 180) f = 172; else if (f >= 180 && f < 188) f = 188; f = cl(f, 6, 354);
+      st.phi = f; const k = Math.round(f / 10) * 10; if (!st.trace.includes(k) && Math.abs(f - k) <= 3 && k % 180) st.trace.push(k); if (st.trace.length >= 8) st.cercle = true; draw(); };
+    const place = (x, y) => { let cx = cl(+x, -5.8, 5.8), cy = cl(+y, -4.4, 4.4); const r = Math.hypot(cx, cy); if (Math.abs(r - 4) < 0.18 && Math.abs(cy) > 0.3) { cx *= 4 / r; cy *= 4 / r; } st.cx = cx; st.cy = cy; draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); rp.addEventListener("input", () => set(rp.value));
+    poignees(svg, (id, x, y) => { if (st.m === "eq") set(Math.atan2(OY - y, x - OX) / D); else place((x - OX) / u, (OY - y) / u); });
+    Object.assign(ctl, { set, place, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { equerre });
 })();
