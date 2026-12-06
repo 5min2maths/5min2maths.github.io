@@ -1170,8 +1170,20 @@ box.innerHTML="";const L6la=VISU.lagrange(box);
  L6la.rolle();ok(L6la.st.a===1&&L6la.st.b===4&&Math.abs(L6la.f(1)-L6la.f(4))<1e-12&&L6la.sols().length===1&&Math.abs(L6la.sols()[0]-2)<1e-12,"lagrange : Rolle c = 2");
  L6la.setC(2.03);ok(L6la.st.c===2&&!!box.querySelector(".vz-par"),"lagrange : Rolle trouvé");L6la.setAB("a",0.5);L6la.setAB("b",5.5);L6la.setC(L6la.sols()[0]);ok(/Lagrange : entre a et b/.test(out()),"lagrange : bilan");
  ok(!/x² − 6x|√x|\|x\|/.test(box.textContent),"lagrange : jamais les fonctions des défis ni du Devine");ok(VISU.lesson.derivth==="lagrange","lagrange : leçon derivth");}
+// L6-2. Cercle : P sur le cercle (CP = r sur le dessin), côtés rouge / vert = écarts, somme des carrés = r², équation et signes
+box.innerHTML="";const L6pc=VISU.pythcercle(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [a,b,r] of [[1,-1,3],[0,0,5],[-2,3,4],[4,-2,2],[-6,6,1]]){L6pc.setR(1);L6pc.setC(a,b);L6pc.setR(r);ok(L6pc.st.a===a&&L6pc.st.b===b&&L6pc.st.r===r,"cercle : centre "+a+" "+b+" r "+r+" ("+JSON.stringify(L6pc.st)+")");
+  for(const t of [0,35,90,140,200,275,330]){L6pc.setT(t);const [x,y]=L6pc.coord();ok(Math.abs((x-a)**2+(y-b)**2-r*r)<1e-9,"cercle : P hors du cercle");
+   const ci=box.querySelector("svg circle"),h=box.querySelector("svg .vz-hyp");ok(Math.abs(lg(h)-r*14)<0.2&&Math.abs(+ci.getAttribute("r")-r*14)<1e-9,"cercle : CP ≠ r sur le dessin");
+   const dx=box.querySelector("svg .vz-dx"),dy=box.querySelector("svg .vz-dy");ok(Math.abs(Math.hypot(lg(dx),lg(dy))-r*14)<0.3,"cercle : Pythagore sur le dessin "+[lg(dx),lg(dy),r*14]);
+   ok(box.querySelector(".vz-v").textContent===String(r*r),"cercle : somme ≠ r²");L5("cercle "+a+","+b+" r"+r+" t"+t);}
+  const eq=box.querySelector(".vz-eq").textContent,sx=a===0?"x²":a>0?"(x − "+a+")²":"(x + "+(-a)+")²",sy=b===0?"y²":b>0?"(y − "+b+")²":"(y + "+(-b)+")²";ok(eq===sx+" + "+sy+" = "+r*r,"cercle : équation "+eq);}
+ L6pc.setC(1,-1);L6pc.setR(3);for(const t of [10,100,190,280])L6pc.setT(t);L6pc.setC(0,1);ok(!!box.querySelector(".vz-fin"),"cercle : bilan");
+ for(const [a,b,r] of [[-3,2,4],[2,-1,3],[-1,2,5],[3,-2,4]])ok(!(L6pc.st.a===a&&L6pc.st.b===b&&L6pc.st.r===r),"cercle : départ = Devine ou défi");
+ ok(VISU.lesson.cercle==="pythcercle"&&VISU.lesson.cart==="pythcercle","cercle : leçons cercle et cart");}
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…

@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -163,6 +163,8 @@ VISU.lesson.graphefct = "verticale";
 VISU.lesson.trigeq = "horizontale";
 // 06.12 (lot 5) : fonctions racine et inverse (racinv : 1re Collège, 2nde France) : le rectangle qui garde son aire
 VISU.lesson.racinv = "hyperbole";
+// 06.12 soir (lot 6) : équation du cercle et distance (cercle, cart : 2e Collège, 2nde et 1re France) : Pythagore du point qui tourne
+Object.assign(VISU.lesson, { cercle: "pythcercle", cart: "pythcercle" });
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5442,4 +5444,54 @@ VISU._h = (() => {
     Object.assign(ctl, { setC, setAB, rolle, autre, par }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { lagrange });
+
+  // ---------- L6-2. Équation du cercle : Pythagore du point qui tourne (cercle : 2e Collège ; cart : distance, 2e Collège) ----------
+  // Centre C (poignée, coordonnées entières), rayon r (curseur), point P qui tourne sur le cercle (poignée ou curseur d'angle) :
+  // triangle rectangle C – (x ; b) – P, côtés x − a, y − b et r. Les deux carrés font toujours r². Équation écrite avec les bons
+  // signes. Jamais (−3 ; 2) r = 4 (Devine), (2 ; −1) r = 3, (−1 ; 2) r = 5, (3 ; −2) r = 4 (défis), ni les écarts 8 et 6, 12 et 5 (cart).
+  const pythcercle = (box) => {
+    const U = 14, X = (x) => 160 + x * U, Y = (y) => 120 - y * U;
+    const st = { a: 1, b: -1, r: 3, t: 50, qs: [], cb: false };
+    box.innerHTML = `<p class="vz-sens">Un point P du cercle, c'est un triangle rectangle d'hypoténuse r : (x − a)² + (y − b)² = r², c'est Pythagore.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 240" role="img" aria-label="cercle dans un repère, point P et triangle rectangle" style="touch-action:none"></svg>
+      ${range("vz-t", "Fais tourner P", 0, 355, 5, st.t)}${range("vz-r", "Rayon r", 1, 5, 1, st.r)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-t input"), rr = box.querySelector(".vz-r input");
+    const coord = () => { const t = (st.t * Math.PI) / 180; return [st.a + st.r * Math.cos(t), st.b + st.r * Math.sin(t)]; };
+    const sq = (v, k) => (v === 0 ? k + "²" : `(${k} ${v > 0 ? "−" : "+"} ${nb(Math.abs(v))})²`);
+    const ctl = { st, kind: "pythcercle", coord };
+    const draw = () => {
+      const { a, b, r } = st, [x, y] = coord(), dx = x - a, dy = y - b, C = [X(a), Y(b)], Pp = [X(x), Y(y)], H = [X(x), Y(b)];
+      let g = "";
+      for (let v = -7; v <= 7; v++) g += L(X(v), Y(-7.4), X(v), Y(7.4), "f-grid", 0.5) + L(X(-7.4), Y(v), X(7.4), Y(v), "f-grid", 0.5);
+      g += L(X(-7.6), Y(0), X(7.6), Y(0), "f-line", 1.2) + L(X(0), Y(-7.6), X(0), Y(7.6), "f-line", 1.2);
+      g += T(X(7.6), Y(0) - 4, "x", "end", 10, "f-txt muted") + T(X(0) + 5, Y(7.6) + 8, "y", "start", 10, "f-txt muted");
+      g += `<circle cx="${C[0]}" cy="${C[1]}" r="${r * U}" style="fill:none;stroke:${BLEU};stroke-width:2.4"/>`;
+      if (Math.abs(dx) > 0.05 && Math.abs(dy) > 0.05) { const sx = dx > 0 ? -1 : 1, sy = dy > 0 ? 1 : -1; g += `<polyline points="${P([[H[0] + sx * 7, H[1]], [H[0] + sx * 7, H[1] - sy * 7], [H[0], H[1] - sy * 7]])}" class="vz-droit" style="fill:none;stroke:var(--ink);stroke-width:1"/>`; }
+      g += seg(C, H, ROUGE, 3, "", "vz-dx") + seg(H, Pp, VERT, 3, "", "vz-dy") + seg(C, Pp, ORF, 2.6, "", "vz-hyp");
+      // étiquettes des côtés : longueurs, du côté extérieur du triangle
+      const lx = (C[0] + H[0]) / 2, ly = H[1] + (dy > 0 ? 13 : -6), mx = H[0] + (dx > 0 ? 6 : -6), my = (H[1] + Pp[1]) / 2 + 4;
+      if (Math.abs(dx) > 0.6) g += fond(lx - 16, ly - 10, 32, 13) + TC(lx, ly, nb(Math.abs(dx), 1), 10.5, ROUGE, 800);
+      if (Math.abs(dy) > 0.6) g += fond(mx - (dx > 0 ? 0 : 32), my - 10, 32, 13) + TC(mx, my, nb(Math.abs(dy), 1), 10.5, VERT, 800, dx > 0 ? "start" : "end");
+      g += pt(C, 4, "var(--ink)") + poig("C", ...C) + poig("P", ...Pp);
+      g += TC(C[0] + (dx > 0 ? -10 : 10), C[1] + (dy > 0 ? 14 : -8), "C", 12, "var(--ink)", 800) + TC(Math.min(Math.max(Pp[0] + (dx > 0 ? 11 : -11), 10), 310), Pp[1] + (dy > 0 ? -7 : 16), "P", 12, "var(--ink)", 800);
+      svg.innerHTML = g;
+      const fin = st.qs.length >= 3 && st.cb;
+      out.innerHTML = `<div>C(${nb(a)} ; ${nb(b)}), P(${nb(x, 1)} ; ${nb(y, 1)}) : x − a ≈ <b style="color:${ROUGE}">${nb(dx, 1)}</b>, y − b ≈ <b style="color:${VERT}">${nb(dy, 1)}</b></div>`
+        + `<div>(x − a)² + (y − b)² ≈ ${nb(dx * dx, 2)} + ${nb(dy * dy, 2)} = <b class="vz-v">${nb(r * r)}</b> = ${r}²</div>`
+        + `<div>Équation : <b class="vz-eq">${sq(a, "x")} + ${sq(b, "y")} = ${r * r}</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>Tous les points du cercle sont à la distance r du centre : (x − a)² + (y − b)² = r², c'est Pythagore.</b> Même calcul pour la distance de deux points : AB = √((x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²).</div>`
+          : `<div class="small muted">Fais tourner P dans plusieurs quarts du cercle${st.cb ? "" : ", puis déplace le centre C"} : la somme des deux carrés change-t-elle ?</div>`);
+      if (+rt.value !== st.t) rt.value = st.t; if (+rr.value !== r) rr.value = r;
+    };
+    const quart = () => { const q = Math.floor((((st.t % 360) + 360) % 360) / 90); if (!st.qs.includes(q)) st.qs.push(q); };
+    const setT = (t) => { st.t = ((Math.round(+t / 5) * 5) % 360 + 360) % 360; quart(); draw(); };
+    const fit = () => { st.r = Math.min(st.r, 7 - Math.abs(st.a), 7 - Math.abs(st.b)); };
+    const setR = (r) => { st.r = cl(Math.round(+r), 1, 5); st.a = cl(st.a, st.r - 7, 7 - st.r); st.b = cl(st.b, st.r - 7, 7 - st.r); draw(); };
+    const setC = (a, b) => { a = Math.round(cl(+a, -6, 6)); b = Math.round(cl(+b, -6, 6)); if (a === st.a && b === st.b) return; st.a = a; st.b = b; fit(); st.cb = true; draw(); };
+    rt.addEventListener("input", () => setT(rt.value)); rr.addEventListener("input", () => setR(rr.value));
+    poignees(svg, (id, x, y) => { if (id === "C") setC((x - 160) / U, (120 - y) / U); else setT((Math.atan2(-(y - Y(st.b)), x - X(st.a)) * 180) / Math.PI); });
+    quart(); Object.assign(ctl, { setT, setR, setC }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { pythcercle });
 })();
