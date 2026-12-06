@@ -1414,6 +1414,41 @@
               sol: `\\(\\frac{12 \\cdot 5 + 20 \\cdot 6}{2} = \\frac{180}{2} = 90\\) arêtes.` }
           : { q: `Le ballon a 12 faces à 5 côtés et 20 faces à 6 côtés. Chaque sommet est partagé par 3 faces. Combien a-t-il de sommets ?`, value: 60,
               sol: `\\(\\frac{12 \\cdot 5 + 20 \\cdot 6}{3} = \\frac{180}{3} = 60\\) sommets, comme les 60 atomes de la molécule C₆₀.` }; } },
+    /* 06.12 (session principale, 10e série) : sources — U. Le Verrier, prédiction (31.08.1846), observation de J. G. Galle à
+       Berlin (23.09.1846) ; pyramide de Khéops (base ≈ 230 m, hauteur d'origine ≈ 146 m), Khéphren (≈ 215 m, ≈ 143,5 m) ;
+       barrage de la Grande-Dixence (Valais, achevé en 1961, 285 m, ≈ 6 millions de m³ de béton, site de l'exploitant) ;
+       J.-M. Jacquard, métier à cartes perforées (1804) ; G. de Prony, tables du cadastre (1791–1801), récit de C. Babbage,
+       On the Economy of Machinery and Manufactures (1832). */
+    { t: "Événement", titre: "Neptune, trouvée au bout d'un calcul", lien: "Division", ids: ["decdiv"],
+      txt: "Au début du XIXe siècle, la planète Uranus ne suit pas tout à fait la trajectoire prévue. Le Français Urbain Le Verrier suppose qu'une planète inconnue, plus lointaine, la tire. Pendant des mois, il calcule où elle devrait se trouver, puis envoie le résultat à l'astronome allemand Johann Galle. Le 23 septembre 1846, le soir même où il reçoit la lettre, Galle pointe sa lunette : Neptune est là, à moins d'un degré de la position calculée. On a découvert une planète « au bout de la plume ».",
+      fig: () => svg(300, 110, `<circle cx="40" cy="55" r="12" class="f-fill2"/>${[60, 95, 130].map((r) => `<circle cx="40" cy="55" r="${r}" class="f-line" fill="none"/>`).join("")}<circle cx="${40 + 95}" cy="55" r="6" class="f-soft" stroke="currentColor"/><circle cx="${40 + 130}" cy="55" r="6" class="f-fill2"/>${T(135, 40, "Uranus", 'style="font-size:11px"')}${T(170, 80, "Neptune ?", 'style="font-size:11px"')}`, "Uranus et la planète cherchée"),
+      ex: () => { const y = pk([2026, 2030, 2040, 2100]), v = r2((y - 1846) / 164.8, 2);
+        return { q: `Neptune met environ 164,8 ans à faire le tour du Soleil. Combien de tours a-t-elle faits entre sa découverte en 1846 et l'an ${y} ? (au centième)`, value: v,
+          sol: `\\(\\frac{${y} - 1846}{164{,}8} = \\frac{${y - 1846}}{164{,}8} \\approx ${dec(v)}\\) tour. En 2011, Neptune avait bouclé son premier tour complet depuis sa découverte.` }; } },
+    { t: "Anecdote", titre: "Le volume de la grande pyramide", lien: "Volumes", ids: ["vol"], need: ["vol"],
+      txt: "La pyramide de Khéops, à Gizeh, a été bâtie il y a environ 4'500 ans. Sa base carrée mesure environ 230 m de côté, et elle s'élevait à l'origine à environ 146 m : pendant près de 4'000 ans, ce fut la plus haute construction humaine. Les Égyptiens savaient déjà calculer le volume d'une pyramide : un papyrus de Moscou montre même celui d'une pyramide tronquée. Pour une pyramide entière, on prend le tiers du volume du prisme de même base et de même hauteur.",
+      fig: () => svg(300, 110, `<polygon points="40,95 200,95 260,70 150,12" class="f-soft" stroke="currentColor" stroke-width="1"/><line x1="150" y1="12" x2="200" y2="95" class="f-line"/><line x1="150" y1="12" x2="150" y2="83" class="f-accent" stroke-dasharray="4 3"/>${T(165, 60, "h", 'style="font-size:12px"')}`, "une pyramide à base carrée"),
+      ex: () => { const [nom, c, h] = pk([["Khéops", 230, 146], ["Khéphren", 215, 143.5], ["Mykérinos", 105, 65]]), v = r2((c * c * h) / 3 / 1e6, 2);
+        return { q: `La pyramide de ${nom} a une base carrée d'environ ${c} m de côté et une hauteur d'environ ${String(h).replace(".", ",")} m. Quel est son volume, en millions de m³ ? (au centième)`, value: v,
+          sol: `\\(V = \\frac{1}{3} \\cdot ${c}^2 \\cdot ${dec(h, 1)} \\approx ${tm(Math.round((c * c * h) / 3))}\\ \\text{m}^3\\), soit environ ${String(v).replace(".", ",")} millions de m³.` }; } },
+    { t: "Événement", titre: "1961 : le barrage de la Grande-Dixence", lien: "Division", ids: ["decdiv"],
+      txt: "Au fond du val des Dix, en Valais, le barrage de la Grande-Dixence est achevé en 1961 après dix ans de travaux. Avec 285 m de haut, c'est le plus haut barrage-poids du monde : il tient l'eau par sa seule masse, environ 6 millions de m³ de béton, plus que la grande pyramide de Khéops. Son lac collecte l'eau de glaciers jusqu'à Zermatt, par des galeries creusées dans la montagne, et produit de l'électricité surtout en hiver.",
+      fig: () => svg(300, 110, `<path d="M20 100 L120 20 L140 20 L170 100 Z" class="f-fill2"/><path d="M140 20 L170 100 L290 100 L290 32 Z" class="f-soft"/><line x1="12" y1="20" x2="12" y2="100" class="f-accent"/>${T(40, 64, "285 m", 'style="font-size:11px"')}`, "la coupe d'un barrage-poids et son lac"),
+      ex: () => { const t = pk([4, 6, 8, 10]), v = 6e6 / t;
+        return { q: `Le barrage contient environ 6 millions de m³ de béton. Une bétonnière en transporte ${t} m³. Combien faudrait-il de voyages de bétonnière ?`, value: v,
+          sol: `\\(\\frac{6\\text{'}000\\text{'}000}{${t}} = ${tm(v)}\\) voyages. En réalité, le béton était fabriqué sur place et transporté par des bennes sur câbles.` }; } },
+    { t: "Événement", titre: "Jacquard tisse avec des cartes perforées", lien: "Puissances", ids: ["puiss"], need: ["puiss"],
+      txt: "En 1804, le Lyonnais Joseph-Marie Jacquard met au point un métier à tisser commandé par des cartes en carton percées de trous. Chaque trou laisse passer une aiguille qui soulève un fil, chaque absence de trou le laisse en place : une suite de cartes « programme » le motif du tissu. Le même principe servira à Babbage pour sa machine à calculer, puis aux premiers ordinateurs, qui ont lu des cartes perforées jusque dans les années 1970.",
+      fig: () => svg(300, 100, `<rect x="40" y="15" width="220" height="70" rx="6" class="f-soft" stroke="currentColor" stroke-width="1"/>${Array.from({ length: 24 }, (_, i) => { const x = 60 + (i % 8) * 25, y = 30 + Math.floor(i / 8) * 20; return [1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1][i] ? `<circle cx="${x}" cy="${y}" r="6" class="f-txt"/>` : ""; }).join("")}`, "une carte perforée"),
+      ex: () => { const n = ri(5, 12), v = 2 ** n;
+        return { q: `Une rangée d'une carte compte ${n} positions ; chacune est percée ou non. Combien de rangées différentes peut-on percer ?`, value: v,
+          sol: `Chaque position a 2 états : \\(2^{${n}} = ${tm(v)}\\) rangées possibles.` }; } },
+    { t: "Anecdote", titre: "Des coiffeurs calculent les tables de Prony", lien: "Proportionnalité", ids: ["prop"],
+      txt: "Après la Révolution, la France adopte le système métrique et l'angle droit divisé en 100 grades. Il faut de nouvelles tables de logarithmes et de trigonométrie, immenses. L'ingénieur Gaspard de Prony organise le calcul comme une usine : quelques mathématiciens choisissent les formules, des calculateurs préparent, et des dizaines d'exécutants ne font que des additions et des soustractions. Selon Charles Babbage, beaucoup étaient d'anciens coiffeurs, privés de travail depuis que les perruques étaient passées de mode.",
+      fig: () => svg(300, 100, `<polygon points="150,12 120,40 180,40" class="f-fill2"/>${[0, 1, 2, 3].map((i) => `<rect x="${78 + i * 38}" y="50" width="28" height="16" rx="3" class="f-soft" stroke="currentColor" stroke-width="0.6"/>`).join("")}${Array.from({ length: 9 }, (_, i) => `<circle cx="${46 + i * 26}" cy="85" r="7" class="f-soft" stroke="currentColor" stroke-width="0.6"/>`).join("")}`, "une organisation en pyramide : formules, préparation, additions"),
+      ex: () => { const n = pk([40, 60, 80]), j = pk([10, 12, 15]), w = n * j, k = pk([20, 30, 48]);
+        return { q: `${n} calculateurs font une série de tables en ${j} jours. Combien de jours faudrait-il à ${k} calculateurs, travaillant au même rythme ? (au dixième)`, value: r2(w / k, 1),
+          sol: `Le travail vaut \\(${n} \\cdot ${j} = ${w}\\) journées. Avec ${k} personnes : \\(\\frac{${w}}{${k}} \\approx ${dec(w / k, 1)}\\) jours.` }; } },
   ];
 
   // Notions de l'app liées à chaque récit (même ordre que HISTOIRE ; 22.11) : en mode scolaire, la carte propose d'abord
