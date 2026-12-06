@@ -91,7 +91,7 @@ function mockVF(it, q) {
     else { const k = (it.seed % 3) + 1; w = Number.isInteger(v) ? v + (it.seed % 4 < 2 ? k : -k) : +(v + (it.seed % 4 < 2 ? 1 : -1) * k * 10 ** -Math.min(3, String(v).split(".")[1].length)).toFixed(6); }
     if (w === v || mockShow(w) === null) w = v + 2;
   }
-  const who = ["Léa", "Noé", "Lina", "Sam", "Yanis", "Inès"][it.seed % 6];
+  const who = ["Léa", "Noé", "Lina", "Sam", "Yanis", "Inès"][Math.floor(it.seed / 2) % 6]; /* 07.12 nuit (testeur collège FR) : avec seed % 6, les filles avaient toujours raison (même parité que isTrue) */
   return { ...q, vfTrue: w === v,
     q: q.q + "<br>" + who + " répond " + M(mockShow(w)) + ". <b>A-t-" + (["Léa", "Lina", "Inès"].includes(who) ? "elle" : "il") + " raison ? Justifie.</b>",
     sol: "<b>" + (w === v ? "Vrai" : "Faux, la bonne réponse est " + M(mockShow(v))) + ".</b> " + (q.sol || "") };

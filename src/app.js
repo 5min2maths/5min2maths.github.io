@@ -2081,7 +2081,7 @@ function carnetCard(full) {
 // qui reste dans l'onglet Test) ; jour J : échauffement.
 const PREP_TASK = {
   autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
-  revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
+  revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions qui te posent le plus de difficultés." },
   mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
   complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Aujourd'hui, 5 questions au plus : une par compétence de ton évaluation, au niveau d'une vraie évaluation. La suite du test quand tu veux." }, /* 05.12 (revue n° 5) : 5 questions au plus dans la journée */ /* 29.11 (validé 28.11 : conseillé une fois à J−3) */
   apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },

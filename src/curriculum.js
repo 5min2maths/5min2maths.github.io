@@ -162,7 +162,7 @@ const FR_WORDS = [
   /* 07.12 nuit (testeur lycée FR) : « zéros » devenus « racines » mais « (séparés par « ; ») » resté au masculin ; « axe des x » */
   [/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
   /* 07.12 nuit (testeur collège FR) : libellés suisses (« monômes », « fonction du premier degré ») */
-  [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré\b/g, "$1onction affine"], [/\b([Ff])onctions du premier degré\b/g, "$1onctions affines"],
+  [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré(?![a-zé])/g, "$1onction affine"], [/\b([Ff])onctions du premier degré(?![a-zé])/g, "$1onctions affines"], /* \b après « é » ne marche pas sans drapeau u (2e ronde) */ [/(?<![\wÀ-ÿ])([ÉE])cris le monôme\b/g, "$1cris l'expression"], [/\bce monôme\b/g, "cette expression"],
   /* 07.12 nuit (testeur collège FR) : « amplifier » une fraction est du vocabulaire suisse et belge ; en France, on parle de
      fractions égales et on multiplie le numérateur et le dénominateur par un même nombre. */
   [/\bAmplifier et simplifier une fraction\b/g, "Fractions égales, simplifier une fraction"], [/\bAmplifier une fraction\b/g, "Écrire une fraction égale"],
