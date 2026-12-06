@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -117,6 +117,8 @@ VISU.lesson.quadri = "diagonales";
 VISU.lesson.polyreg = "pizza";
 // 06.12 soir (lot 6) : aire latérale (airelat : 10e CO) : prisme et cylindre déroulés
 VISU.lesson.airelat = "deroule";
+// 06.12 soir (lot 6) : cercle et disque (cercle6 : 6e France) : le compas
+VISU.lesson.cercle6 = "compas";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5762,4 +5764,50 @@ VISU._h = (() => {
     Object.assign(ctl, { setK, setI }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { regleh });
+
+  // ---------- L6-8. Cercle et disque : le compas (cercle6 : 6e France) ----------
+  // Centre O, rayon r (curseur). L'élève promène M (poignée) : distance OM lue sur un compas ; M devient vert sur le cercle
+  // (OM = r), bleu dans le disque, gris dehors. Il plante des points à la distance r (bouton) : ils dessinent peu à peu le cercle.
+  // Unités du quadrillage. Jamais 4 autour de 6, 3 à gauche de 8, ni le rayon 4,5 (Devine et défis).
+  const compas = (box) => {
+    const U = 20, O = [160, 110];
+    const st = { r: 3, M: [5, 1], pts: [], vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Un cercle, c'est tous les points à la même distance du centre ; le disque, ce sont aussi les points plus proches.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="cercle de centre O et point M" style="touch-action:none"></svg>
+      ${range("vz-r", "Rayon r (carreaux)", 2, 5, 0.5, st.r)}
+      <div class="seg" style="justify-content:center">${bouton("vz-plante", "📍 Planter un point à r de O")}</div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rr = box.querySelector(".vz-r input");
+    const om = () => Math.hypot(st.M[0], st.M[1]);
+    const ou = () => { const d = om(); return Math.abs(d - st.r) < 1e-9 ? "sur" : d < st.r ? "dans" : "hors"; };
+    const ctl = { st, kind: "compas", om, ou };
+    const draw = () => {
+      const r = st.r, d = om(), w = ou(), Mp = [O[0] + st.M[0] * U, O[1] - st.M[1] * U];
+      let g = "";
+      for (let x = -7; x <= 7; x++) g += L(O[0] + x * U, 6, O[0] + x * U, 216, "f-grid", 0.5);
+      for (let y = -5; y <= 5; y++) g += L(16, O[1] - y * U, 304, O[1] - y * U, "f-grid", 0.5);
+      g += `<circle cx="${O[0]}" cy="${O[1]}" r="${r * U}" class="vz-disque" style="fill:${BLEU};fill-opacity:.1;stroke:${BLEU};stroke-width:2.4"/>`;
+      for (const q of st.pts) g += pt([O[0] + q[0] * U, O[1] - q[1] * U], 4, VERT, "vz-plant");
+      g += seg(O, Mp, w === "sur" ? VERT : w === "dans" ? BLEU : GRIS, 2.2, "5 3", "vz-om");
+      g += pt(O, 4, "var(--ink)") + TC(O[0] - 9, O[1] + 15, "O", 12, "var(--ink)", 800) + poig("M", ...Mp);
+      const lx = Math.min(Math.max(Mp[0] + (st.M[0] >= 0 ? 10 : -10), 14), 306);
+      g += TC(lx, Math.min(Math.max(Mp[1] - 10, 14), 214), "M", 12, w === "sur" ? VERT : "var(--ink)", 800, st.M[0] >= 0 ? "start" : "end");
+      svg.innerHTML = g;
+      st.vus.add(w);
+      const fin = st.vus.size >= 3 && st.pts.length >= 4;
+      out.innerHTML = `<div>OM ≈ <b class="vz-v">${nb(d, 2)}</b> carreaux, r = ${nb(r)} : M est <b class="vz-ou">${w === "sur" ? "sur le cercle" : w === "dans" ? "dans le disque (à l'intérieur)" : "hors du disque"}</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>Le cercle de centre O et de rayon r : tous les points M tels que OM = r. Le disque : tous les points tels que OM ≤ r.</b> Les points plantés à r de O dessinent le cercle ; le diamètre mesure 2 ${FX()} r.</div>`
+          : `<div class="small muted">Promène M : sur le cercle, dedans, dehors. Plante au moins 4 points à r de O.</div>`);
+      if (+rr.value !== r) rr.value = r;
+    };
+    const setM = (x, y) => { // aimant : à moins de 0,2 carreau du cercle, M se pose sur le cercle ; sinon au dixième
+      let X = +x, Y = +y; const d = Math.hypot(X, Y); if (Math.abs(d - st.r) < 0.2 && d > 0) { X = (X * st.r) / d; Y = (Y * st.r) / d; } else { X = Math.round(X * 10) / 10; Y = Math.round(Y * 10) / 10; }
+      st.M = [cl(X, -7, 7), cl(Y, -5, 5)]; draw(); };
+    const setR = (r) => { st.r = cl(Math.round(+r * 2) / 2, 2, 5); st.pts = []; setM(...st.M); };
+    const plante = () => { const k = st.pts.length, a = ((37 + 71 * k) * Math.PI) / 180; st.pts.push([st.r * Math.cos(a), st.r * Math.sin(a)]); st.M = st.pts[k].slice(); draw(); };
+    rr.addEventListener("input", () => setR(rr.value)); box.querySelector(".vz-plante").onclick = plante;
+    poignees(svg, (id, x, y) => setM((x - O[0]) / U, (O[1] - y) / U));
+    Object.assign(ctl, { setM, setR, plante }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { compas });
 })();

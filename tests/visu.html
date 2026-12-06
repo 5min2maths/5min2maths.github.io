@@ -1230,6 +1230,14 @@ box.innerHTML="";const L6rh=VISU.regleh(box);
    ok(box.querySelectorAll("svg .vz-pt").length===R.length&&box.querySelector(".vz-v").textContent===String(R.length),"règle h : points dessinés");L5("règle h "+m+" "+M+" "+k);}
   const att=!(m<-2&&M>-2)&&!(m<2&&M>2);ok(L6rh.injective()===att,"règle h : injectivité "+m+" "+M);}
  ok(box.querySelector(".vz-fin"),"règle h : bilan");ok(!/x²/.test(box.textContent),"règle h : jamais x²");ok(VISU.lesson.bijection==="regleh","règle h : leçon bijection");}
+// L6-8. Compas : OM mesuré sur le dessin, position (sur / dans / hors), aimant sur le cercle, points plantés à r
+box.innerHTML="";const L6co=VISU.compas(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const r of [2,3,4.5,5])for(const [x,y] of [[1,1],[3,0],[0,-2.5],[4,3],[-3.6,2.4],[6,4],[1.4,1.4]]){L6co.setR(r);L6co.setM(x,y);const d=L6co.om(),w=L6co.ou(),om=box.querySelector("svg .vz-om");
+   ok(Math.abs(lg(om)-d*20)<0.2,"compas : OM dessiné");ok(w===(Math.abs(d-r)<1e-9?"sur":d<r?"dans":"hors"),"compas : position");ok(Math.abs(Math.hypot(x,y)-r)>=0.2||w==="sur","compas : aimant");
+   ok(box.querySelector(".vz-ou").textContent===(w==="sur"?"sur le cercle":w==="dans"?"dans le disque (à l'intérieur)":"hors du disque"),"compas : texte");L5("compas r"+r+" "+x+","+y);}
+ L6co.setR(3);for(let i=0;i<5;i++)L6co.plante();box.querySelectorAll("svg .vz-plant").forEach((p)=>ok(Math.abs(Math.hypot(+p.getAttribute("cx")-160,+p.getAttribute("cy")-110)-60)<0.2,"compas : point planté hors du cercle"));
+ L6co.setM(0,0.5);L6co.setM(6,4);ok(box.querySelector(".vz-fin"),"compas : bilan");ok(!/\b4,5\b/.test(box.textContent),"compas : rayon du défi");ok(VISU.lesson.cercle6==="compas","compas : leçon cercle6");}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");
