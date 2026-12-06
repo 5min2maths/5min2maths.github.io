@@ -67,6 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -96,6 +97,8 @@ Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
 Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: ["equilibre", "mediane"], quartiles: "mediane", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
 // 06.12 (lot 4) : aire du parallélogramme (aire2 : 9e CO, 5e France) = découper et déplacer
 VISU.lesson.aire2 = "decoupe";
+// 06.12 (lot 4) : produit nul (eq2, eq2fact : 11e CO, 3e France)
+Object.assign(VISU.lesson, { eq2: "produit", eq2fact: "produit" });
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4319,3 +4322,78 @@ VISU._h = (() => {
   Object.assign(VISU, { paralleles, film, rubans, roue, calque, taxi, pctsucc, equilibre, coins, decoupe, parts, propor, cent, graduee, pliage, euclide, echiquier, tranches, enclos, batons, patron, carte, mediane, trains, loupe, convexe, toile });
 })();
 
+// ---------- 06.12 (/app, lot 4 : « on arrive à en construire d'autres ? ») : trous de 11e et de 1re Collège (et leurs notions
+// françaises : 3e et 4e, 2nde, Tle). L'élève MANIPULE ; une image mentale par visualisation (sa phrase-titre) ; aucune règle CSS
+// (styles en ligne) ; valeurs jamais celles du Devine ni des défis de la leçon. Liste : tools/visualisations.md (lot 4).
+(() => {
+  const { nb, T, L, P } = VISU._h;
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const range = (cls, lab, min, max, step, val) => `<label class="vz-range ${cls}"><span class="small muted">${lab}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lab}"></label>`;
+  const modes = (cls, lab, M, d0 = M[0][0]) => `<div class="seg ${cls}" role="group" aria-label="${lab}">${M.map(([k, t]) => `<button type="button" data-m="${k}" aria-pressed="${k === d0}">${t}</button>`).join("")}</div>`;
+  const segOn = (box, sel, cb) => box.querySelectorAll(sel + " button").forEach((b) => (b.onclick = () => { box.querySelectorAll(sel + " button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); cb(b.dataset.m); }));
+  const presse = (box, sel, m) => box.querySelectorAll(sel + " button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === String(m))));
+  const ptSvg = (svg, e) => { const m = svg.getScreenCTM(); if (!m) return [0, 0]; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [p.x, p.y]; };
+  const TC = (x, y, s, sz, col, w = 700, a = "middle") => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${a}" font-size="${sz}" style="fill:${col};font-weight:${w};font-family:var(--font-body)">${s}</text>`;
+  const OR = "#d89b00", BLEU = "#2a7de1", ROUGE = "#d6322e", VERT = "#2e9a4a";
+  const poignees = (svg, cb) => {
+    let drag = null;
+    svg.addEventListener("pointerdown", (e) => { const h = e.target.closest && e.target.closest("[data-h]"); if (!h) return; drag = h.dataset.h; try { svg.setPointerCapture(e.pointerId); } catch (er) { /* rien */ } e.preventDefault(); cb(drag, ...ptSvg(svg, e), true); });
+    svg.addEventListener("pointermove", (e) => { if (drag) cb(drag, ...ptSvg(svg, e), false); });
+    const fin = () => { drag = null; }; svg.addEventListener("pointerup", fin); svg.addEventListener("pointercancel", fin);
+  };
+  // poignée dorée : cercle de toucher (r = 18) + point visible
+  const poig = (id, x, y) => `<g data-h="${id}" style="cursor:grab;touch-action:none"><circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="18" fill="transparent"/><circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="6.5" style="fill:var(--gold);stroke:var(--gold-deep);stroke-width:2"/></g>`;
+  const sg = (v) => (v < 0 ? "− " + nb(-v) : "+ " + nb(v)); // « + 3 », « − 2 » dans une expression
+
+  // ---------- L4-1. Produit nul : un rectangle n'a une aire nulle que si un côté est nul ----------
+  // Les deux facteurs sont les côtés d'un rectangle (signés : un côté négatif part à gauche ou vers le bas ; aire positive en
+  // vert, négative en rouge). L'élève fait varier x (curseur) : le rectangle ne s'aplatit (aire 0) que lorsqu'un des deux côtés
+  // vaut 0. Les valeurs de x trouvées s'allument sur la droite du bas. (x − 3)(x + 1) et (2x − 5)(x + 2) ; jamais (x − 2)(x + 5)
+  // (Devine et défis d'eq2), x² = 3x ni x² = 16 (eq2fact).
+  const PRN = { a: { t: "(x − 3)(x + 1)", f: [[1, -3], [1, 1]] }, b: { t: "(2x − 5)(x + 2)", f: [[2, -5], [1, 2]] } };
+  const XMIN = -2, XMAX = 4;
+  const produit = (box) => {
+    const st = { m: "a", x: 1, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Un rectangle n'a une aire nulle que si l'un de ses côtés est nul : un produit vaut 0 seulement si l'un des facteurs vaut 0.</p>
+      ${modes("vz-mode", "produit", Object.entries(PRN).map(([k, o]) => [k, o.t]))}
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="rectangle dont les côtés sont les deux facteurs"></svg>
+      ${range("vz-x", "x", XMIN, XMAX, 0.5, st.x)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const fac = (x) => PRN[st.m].f.map(([p, q]) => p * x + q);
+    const zeros = () => PRN[st.m].f.map(([p, q]) => -q / p);
+    const ctl = { st, kind: "produit", PRN, fac, zeros };
+    const cadre = () => { let a0 = 0, a1 = 0, b0 = 0, b1 = 0; for (let x = XMIN; x <= XMAX; x += 0.5) { const [a, b] = fac(x); a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+      const u = Math.min(292 / (a1 - a0), 176 / (b1 - b0)); return { u, ox: 14 + -a0 * u + (292 - (a1 - a0) * u) / 2, oy: 10 + b1 * u }; };
+    const draw = () => {
+      const [A, B] = fac(st.x), p = A * B, { u, ox, oy } = cadre(), F = PRN[st.m].f;
+      const fx = (k) => `${F[k][0] === 1 ? "" : F[k][0]}x ${sg(F[k][1])}`;
+      let g = L(4, oy, 316, oy, "f-grid", 1) + L(ox, 4, ox, 196, "f-grid", 1);
+      const x0 = Math.min(ox, ox + A * u), y0 = Math.min(oy, oy - B * u), w = Math.abs(A) * u, h = Math.abs(B) * u;
+      if (A && B) g += `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" class="vz-rect" data-a="${A}" data-b="${B}" style="fill:${p > 0 ? VERT : ROUGE};fill-opacity:.28;stroke:${p > 0 ? VERT : ROUGE};stroke-width:2"/>`
+        + (w > 60 && h > 26 ? TC(x0 + w / 2, y0 + h / 2 + 5, "aire " + nb(p), 13, p > 0 ? VERT : ROUGE, 800) : "");
+      else g += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${(x0 + w).toFixed(1)}" y2="${(y0 + h).toFixed(1)}" class="vz-rect vz-plat" data-a="${A}" data-b="${B}" style="stroke:${OR};stroke-width:5;stroke-linecap:round"/>`;
+      // côtés : le 1er facteur à l'horizontale (bleu), le 2e à la verticale (orange)
+      g += `<line x1="${ox}" y1="${oy}" x2="${(ox + A * u).toFixed(1)}" y2="${oy}" style="stroke:${BLEU};stroke-width:4"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${(oy - B * u).toFixed(1)}" style="stroke:${OR};stroke-width:4"/>`;
+      g += TC(ox + (A * u) / 2 + (A ? 0 : 30), oy + (B > 0 ? 17 : -8), fx(0) + " = " + nb(A), 12, BLEU, 800);
+      g += TC(ox + (A > 0 ? -6 : 6), oy - (B * u) / 2 + 4, fx(1) + " = " + nb(B), 12, "#a06d00", 800, A > 0 ? "end" : "start");
+      // droite des x en bas : x actuel, valeurs trouvées
+      const Xd = (x) => 30 + ((x - XMIN) / (XMAX - XMIN)) * 260, yd = 228;
+      g += L(Xd(XMIN) - 8, yd, Xd(XMAX) + 8, yd, "f-line", 1.4);
+      for (let x = XMIN; x <= XMAX; x++) g += L(Xd(x), yd - 4, Xd(x), yd + 4, "f-line", 1.2) + T(Xd(x), yd + 17, nb(x), "middle", 10);
+      for (const z of st.vus) g += `<circle cx="${Xd(z).toFixed(1)}" cy="${yd}" r="7" class="vz-zero" data-z="${z}" style="fill:${OR}"/>`;
+      g += `<path d="M${Xd(st.x).toFixed(1)},${yd - 7} l-6,-9 h12 z" style="fill:var(--ink)"/>` + T(8, yd + 4, "x", "start", 12, "f-txt muted");
+      svg.innerHTML = g;
+      const tous = zeros().every((z) => st.vus.includes(z));
+      const par = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v));
+      out.innerHTML = `<div>x = ${nb(st.x)} : ${PRN[st.m].t} = ${par(A)} · ${par(B)} = <b>${nb(p)}</b></div>`
+        + (p === 0 ? `<div><b class="vz-v">Un côté vaut 0 : le rectangle est tout plat, l'aire vaut 0.</b></div>` : `<div class="small muted">${p > 0 ? "Les deux côtés ont le même signe : aire positive." : "Côtés de signes contraires : aire négative."} Cherche les x qui aplatissent le rectangle.</div>`)
+        + (tous ? `<div class="small vz-fin">Trouvés : x = ${zeros().map((z) => nb(z)).join(" et x = ")}. Ce sont les seuls : partout ailleurs, aucun côté n'est nul et l'aire n'est jamais 0. Un produit est nul si et seulement si l'un des facteurs est nul.</div>` : "");
+      if (+rx.value !== st.x) rx.value = st.x;
+    };
+    const set = (x) => { st.x = cl(Math.round(+x * 2) / 2, XMIN, XMAX); const [A, B] = fac(st.x); if (A * B === 0 && !st.vus.includes(st.x)) st.vus.push(st.x); draw(); };
+    const mode = (m) => { st.m = m; st.vus = []; presse(box, ".vz-mode", m); set(st.x); };
+    segOn(box, ".vz-mode", mode); rx.addEventListener("input", () => set(rx.value));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { produit });
+})();
