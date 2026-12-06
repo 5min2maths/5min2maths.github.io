@@ -109,6 +109,9 @@ try {
     state = keep; ok(nCh > 15, "sujets : chapitres contrôlés " + nCh); }
   /* 07.12 nuit (testeur France « Je prépare », 4e ronde, n° 1–2, graves) : test complet, chaque notion du chapitre a sa ligne
      garantie (ligne propre, ou ligne du référentiel restreinte à elle) ; QCM d'estimation sans choix à ±1 (n° 3) */
+  { const C = [["Il compare, range et encadre des nombres décimaux.", "Comparer, ranger et encadrer des nombres décimaux."], ["Il utilise le théorème de Pythagore, il calcule une longueur.", "Utiliser le théorème de Pythagore, calculer une longueur."],
+      ["Il étudie une fonction et sa courbe.", "Étudier une fonction et sa courbe."], ["Il exprime ses résultats.", "Exprimer mes résultats."], ["Il reconnaît une situation, comme le prix.", "Reconnaître une situation, comme le prix."]];
+    for (const [a, b] of C) ok(jjSais(a) === b, "jjSais « " + a + " » → « " + jjSais(a) + " »"); }
   { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
   { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],

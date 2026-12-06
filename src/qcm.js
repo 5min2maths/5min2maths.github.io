@@ -126,7 +126,12 @@ const JJ_INF = { "résout": "résoudre", "écrit": "écrire", "construit": "cons
 function jjSais(L) {
   const m = /^(?:Il|Elle) (s'|se )?([^\s,]+)(.*)$/s.exec(String(L || "")); if (!m) return L;
   const v = JJ_INF[m[2]] || (/e$/.test(m[2]) ? m[2] + "r" : null); if (!v) return L;
-  const t = (m[1] || "") + v + m[3].replace(/\bses\b/g, "mes").replace(/\bson\b/g, "mon").replace(/\bsa\b/g, "ma");
+  /* 07.12 (testeur France « Je prépare », 4e ronde, n° 4) : verbes coordonnés aussi (« Comparer, range et encadre » → « ranger,
+     encadrer » ; « …, il calcule » → « …, calculer ») ; possessif gardé après « et » (« une fonction et sa courbe »). */
+  const NOTV = /^(?:comme|entre|contre|même|quelle|chaque|cette|autre|ainsi|une|elle|celle|lorsque|puisque|parce|presque|que|lequel|laquelle|exemple|forme|nombre|figure|droite|courbe|longueur|grandeur|valeur|aire|base|angle|triangle|cercle|sphère|pyramide|probabilité)$/, inf = (w) => JJ_INF[w] || (!NOTV.test(w) && !/(?:ir|uire|ire|aire|ndre|oudre|ettre|aître|oître|ée|ie|ue)$/.test(w) && /^[a-zéè]{3,}e$/.test(w) ? w + "r" : null), DET = /^(?:le|la|les|l'|un|une|des|d'|du|en|un\b|son|sa|ses|à|au|aux|chaque|deux|des)\b|^[ld]'/;
+  const rest = m[3].replace(/(,\s*|\s+et\s+|\s+puis\s+|\s+ou\s+)(?:il |elle )?([a-zéèêî]+)(?=\s*(,|\S+))/g, (all, sep, w, nx) => { nx = nx.trim(); const i = (JJ_INF[w] || DET.test(nx) || /^[ld]'/.test(nx) || nx === "," || nx === "et") && inf(w); return i ? sep + i : all; })
+    .replace(/,\s*il /g, ", ");
+  const t = (m[1] || "") + v + rest.replace(/(?<!\bet )\bses\b/g, "mes").replace(/(?<!\bet )\bson\b/g, "mon").replace(/(?<!\bet )\bsa\b/g, "ma");
   return t[0].toUpperCase() + t.slice(1);
 }
 function jjCourt(L) {
