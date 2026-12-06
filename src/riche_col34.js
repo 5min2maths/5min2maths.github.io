@@ -898,6 +898,81 @@
   for (const id of Object.keys(T14)) { if (typeof TECH !== "undefined") getter(TECH, id, T14[id]); if (typeof COMPS !== "undefined" && C14L[id]) getter(COMPS, id, C14L[id]); }
 })();
 
+/* 06.12 soir (enseignant : oui aux formes réservées au MA2 en 3e–4e, dans les chapitres communs) : une forme MA2 au moins par
+   chapitre commun de 3e, aux niveaux 2–3, modelée sur les épreuves 3MA2 (tools/niveau_34c.md, étalons E-3.x). Mécanisme de la
+   1re–2e (VARX f.ma2, src/engine.js) : MA1 et « sans choix » inchangés ; ctx = une technique existante. */
+(function () {
+  if (typeof VARX === "undefined" || typeof solsetSpec === "undefined" || typeof signSet === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)], ri = (a, b) => R.int(a, b), nz = (a, b) => R.nz(a, b);
+  const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const r9 = (v) => Math.round(v * 1e9) / 1e9, rT = (v) => ratT(v), sg = (b) => (b > 0 ? " + " + b : b < 0 ? " - " + -b : "");
+  const Cn = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1); return Math.round(r); };
+  const TR = (v, m) => ({ v, m }), TP = (vals, m) => ({ spec: { kind: "pair", values: vals.map(r9) }, m });
+  const Qv = (q, value, sol, o) => ({ q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: (o.traps || []).filter((t) => isFinite(t.v) && Math.abs(t.v - value) > (o.round || 1e-9)), ctx: o.ctx });
+  const QPv = (q, vals, sol, o) => ({ q, spec: { kind: "pair", values: vals.map(r9) }, sol, guide: o.guide, canon: vals.map(rT).join(" ; ").replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2"), traps: (o.traps || []).filter((t) => t.spec.values.some((x, i) => Math.abs(x - r9(vals[i])) > 1e-9)), ctx: o.ctx });
+  const GS = (ask, v, sol, round) => ({ ask, spec: Object.assign({ kind: "value", value: v }, round ? { round } : {}), sol });
+  const GP = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals.map(r9) }, sol });
+  /* une entrée f.ma2 par notion et niveau : une fois sur deux la forme commune de la classe (base), sinon la forme MA2 ;
+     sans entrée commune propre à la classe, l'entrée n'est pas « only » (elle s'ajoute au tirage du MA2) */
+  const reg = (G, MA2) => { for (const [id, lvs] of Object.entries(MA2)) for (const [lv, fns] of Object.entries(lvs)) {
+    VARX[id] = VARX[id] || {}; const base = (VARX[id][lv] || []).find((f) => f.co && f.co.includes(G) && f.only);
+    const f = () => { if (base && R.rand() < 0.5) return base(); for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) return Object.assign(q, { co: [G], ma2: true }); } return base ? base() : GEN[id](+lv); };
+    f.co = [G]; f.ma2 = true; if (base) f.only = true; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+    globalThis.MA2_FORMES = Object.assign(globalThis.MA2_FORMES || {}, { [G]: Object.keys(MA2) }); };
+  const pT = (cs) => { const d = cs.length - 1; let s = ""; cs.forEach((c, i) => { const e = d - i; if (!c) return; const a = Math.abs(c), co = a === 1 && e ? "" : String(a); s += (s ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : "") + co + (e ? "x" + (e > 1 ? "^" + e : "") : ""); }); return s || "0"; };
+  const OPT = { "<": "<", "<=": "\\le", ">": ">", ">=": "\\ge" };
+  /* 1. Prérequis (épreuves 3MA2 : polynômes de degré 3 sans calculatrice) : inéquation de degré 3, une racine entière évidente, une racine demi-entière */
+  const ineqDegre3 = () => { for (let t = 0; t < 60; t++) { const r1 = nz(-3, 3), r2 = nz(-4, 4), r3 = nz(-7, 7) / 2; if (Number.isInteger(r3) || r1 === r2) continue;
+      const s1 = r1 + r2 + r3, s2 = r1 * r2 + r1 * r3 + r2 * r3, s3 = r1 * r2 * r3, cs = [2, -2 * s1, 2 * s2, -2 * s3].map(r9); if (cs.some((c) => !Number.isInteger(c)) || !cs[1] || !cs[3]) continue;
+      const op = pk(Object.keys(OPT)), f = (x) => 2 * (x - r1) * (x - r2) * (x - r3), ivs = signSet(f, [r1, r2, r3], [], op), fx = (r) => (r > 0 ? "x - " + rT(r) : "x + " + rT(-r));
+      return { q: "Résous " + M(pT(cs) + " " + OPT[op] + " 0") + " (sans calculatrice : une racine est un entier entre −3 et 3).", spec: solsetSpec(ivs), canon: SolSet.show(ivs, false), ctx: "racine-evidente",
+        sol: M("P(" + r1 + ") = 0") + " : on divise par " + M("(" + fx(r1) + ")") + " (Horner), puis le trinôme : " + M("P(x) = 2(" + fx(r1) + ")(" + fx(r2) + ")(" + fx(r3) + ")") + ". Tableau des signes : " + M("S = " + SolSet.show(ivs)) + ".",
+        guide: [GS("Racine entière (essaie les diviseurs du terme constant) ?", r1, M("P(" + r1 + ") = 0") + "."), { ask: "Les trois racines ?", spec: { kind: "set", values: [r1, r2, r3] }, sol: M(r1) + ", " + M(rT(r2)) + " et " + M(rT(r3)) + "." }, { ask: "Ensemble des solutions ?", spec: solsetSpec(ivs), sol: M("S = " + SolSet.show(ivs)) + "." }],
+        traps: [{ spec: solsetSpec(signSet((x) => -f(x), [r1, r2, r3], [], op)), m: "Coefficient dominant positif : le signe est celui de " + M("x^3") + " à droite de la plus grande racine." }] }; } return null; };
+  /* 2. Limites (E-3.2-2, S3A Ex.1b) : 0/0 par la conjuguée, lim (a − √(a² − kx²))/x² */
+  const conjZero = () => { const a = pk([1, 2, 3]), k = ri(1, 5), plus = R.rand() < 0.5, v = k / (2 * a), sq = "\\sqrt{" + a * a + (plus ? " + " : " - ") + (k === 1 ? "" : k) + "x^2}";
+    return Qv("Calcule " + M("\\lim_{x \\to 0} \\frac{" + (plus ? sq + " - " + a : a + " - " + sq) + "}{x^2}") + " (valeur exacte).", v,
+      "Forme " + M("\\frac{0}{0}") + " : on multiplie par la conjuguée " + M(sq + " + " + a) + ". Numérateur " + M((k === 1 ? "" : k) + "x^2") + ", donc " + M("\\frac{" + k + "}{" + sq + " + " + a + "} \\to \\frac{" + k + "}{" + 2 * a + "} = " + rT(v)) + ".",
+      { ctx: "conjuguee", guide: [GS("Après multiplication par la conjuguée, le numérateur vaut " + M("c \\cdot x^2") + " : que vaut " + M("c") + " ?", k, M("(" + a * a + (plus ? " + " : " - ") + k + "x^2) - " + a * a) + (plus ? "" : " au signe près") + " : " + M(k) + "."), GS("Limite en 0 du dénominateur restant " + M(sq + " + " + a) + " ?", 2 * a, M(2 * a) + "."), GS("Limite ?", v, M(rT(v)) + ".")],
+        traps: [TR(k / a, "La conjuguée donne " + M(sq + " + " + a) + ", qui tend vers " + M(2 * a) + ", pas " + M(a) + "."), TR(-v, "Vérifie le signe : " + (plus ? M(sq + " - " + a) + " est positif près de 0." : M(a + " - " + sq) + " est positif près de 0.")), TR(0, "Ce n'est pas 0 : la forme 0/0 se lève avec la conjuguée.")] }); };
+  /* 2. Limites (E-3.2-5, S3B Ex.4, MA2) : ∞ − ∞ en +∞, √(a²x² + bx + c) − ax → b/(2a) */
+  const conjInfini = () => { const a = pk([1, 2, 3]), b = nz(-9, 9), c = R.rand() < 0.5 ? ri(1, 9) : nz(-9, 9), inv = R.rand() < 0.5, v = (inv ? -b : b) / (2 * a); if (b * b === 4 * a * a * c) return null; /* carré parfait : la racine se simplifie, plus de conjuguée */
+    const sqx = "\\sqrt{" + (a * a === 1 ? "" : a * a) + "x^2 " + (b > 0 ? "+ " : "- ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x" + sg(c) + "}", ax = (a === 1 ? "" : a) + "x";
+    return Qv("Calcule " + M("\\lim_{x \\to +\\infty} \\left(" + (inv ? ax + " - " + sqx : sqx + " - " + ax) + "\\right)") + " (valeur exacte).", v,
+      "Forme " + M("\\infty - \\infty") + " : conjuguée. " + M("\\frac{" + (inv ? "-" : "") + "(" + (Math.abs(b) === 1 ? (b < 0 ? "-" : "") : b) + "x" + sg(c) + ")}{" + sqx + " + " + ax + "}") + " ; on divise par " + M("x") + " : " + M("\\frac{" + (inv ? -b : b) + "}{" + a + " + " + a + "} = " + rT(v)) + ".",
+      { ctx: "conjuguee-infini", guide: [GS("Après la conjuguée, le numérateur est " + M("bx + c") + " (au signe près) : que vaut le coefficient de " + M("x") + " du numérateur ?", inv ? -b : b, M(inv ? -b : b) + "."), GS("Le dénominateur divisé par " + M("x") + " tend vers ?", 2 * a, M(a + " + " + a + " = " + 2 * a) + "."), GS("Limite ?", v, M(rT(v)) + ".")],
+        traps: [TR(0, M("\\infty - \\infty") + " n'est pas 0 : multiplie par la conjuguée."), TR((inv ? -b : b) / a, "Le dénominateur " + M(sqx + " + " + ax) + " se comporte comme " + M(2 * a + "x") + "."), TR(-v, "Vérifie le signe du numérateur.")] }); };
+  /* 3. Dérivation (E-3.3-2, S3A Ex.7) : produit et composée, (x² + a)(bx² + c)ⁿ, nombre dérivé en 1 */
+  const prodComp = () => { for (let t = 0; t < 40; t++) { const a = ri(1, 4), b = pk([1, 2, 3]), c = nz(-2, 2), n = pk([2, 3, 4]), w = b + c; if (w < 1 || w > 3 || (w === 3 && n === 4)) continue;
+      const v = 2 * w ** n + (1 + a) * n * w ** (n - 1) * 2 * b, f = "(x^2 + " + a + ")(" + (b === 1 ? "" : b) + "x^2" + sg(c) + ")^" + n;
+      return Qv("Pour " + M("f(x) = " + f) + ", calcule " + M("f'(1)") + ".", v,
+        M("f'(x) = 2x(" + (b === 1 ? "" : b) + "x^2" + sg(c) + ")^" + n + " + (x^2 + " + a + ") \\cdot " + n + "(" + (b === 1 ? "" : b) + "x^2" + sg(c) + ")^{" + (n - 1) + "} \\cdot " + 2 * b + "x") + " ; " + M("f'(1) = 2 \\cdot " + w + "^" + n + " + " + (1 + a) + " \\cdot " + n + " \\cdot " + w + "^{" + (n - 1) + "} \\cdot " + 2 * b + " = " + v) + ".",
+        { ctx: "produit-composee", guide: [GS("Dérivée du premier facteur en 1, multipliée par le second en 1 : " + M("2 \\cdot " + w + "^" + n) + " = ?", 2 * w ** n, M(2 * w ** n) + "."), GS("Premier facteur en 1, multiplié par la dérivée du second en 1 (n'oublie pas la dérivée intérieure " + M(2 * b + "x") + ") ?", (1 + a) * n * w ** (n - 1) * 2 * b, M((1 + a) + " \\cdot " + n + " \\cdot " + w + "^{" + (n - 1) + "} \\cdot " + 2 * b + " = " + (1 + a) * n * w ** (n - 1) * 2 * b) + "."), GS(M("f'(1)") + " ?", v, M(v) + ".")],
+          traps: [TR(2 * w ** n + (1 + a) * n * w ** (n - 1), "Composée : multiplie aussi par la dérivée intérieure " + M(2 * b + "x") + "."), TR(2 * n * w ** (n - 1) * 2 * b, "La dérivée d'un produit n'est pas le produit des dérivées : " + M("(uv)' = u'v + uv'") + ".")] }); } return null; };
+  /* 4. Dérivation (théorie, épreuves 3MA2) : raccord dérivable, deux paramètres */
+  const raccord = () => { const k = nz(-4, 4), x0 = pk([1, 2]), kf = (c, d) => (c < 0 ? "-" : "") + "\\frac{" + Math.abs(c) + "}{" + d + "}", a = -k / (2 * x0 ** 3), b = (3 * k) / (2 * x0), kx = k === 1 ? "" : k === -1 ? "-" : k;
+    return QPv("On pose " + M("f(x) = ax^2 + b") + " si " + M("x \\le " + x0) + " et " + M("f(x) = " + kf(k, "x")) + " si " + M("x \\gt " + x0) + ". Trouve " + M("a") + " et " + M("b") + " pour que " + M("f") + " soit dérivable en " + M(x0) + " (réponds « a ; b »).", [a, b],
+      "Dérivabilité (pentes égales) : " + M("2a \\cdot " + x0 + " = " + kf(-k, x0 * x0)) + ", " + M("a = " + rT(a)) + ". Continuité : " + M("a \\cdot " + x0 * x0 + " + b = " + kf(k, x0)) + ", " + M("b = " + rT(b)) + ".",
+      { ctx: "raccord-derivable", guide: [GS("Pente à droite en " + M(x0) + " (dérivée de " + M(kf(k, "x")) + ") ?", -k / x0 ** 2, M(rT(-k / x0 ** 2)) + "."), GS(M("a") + " (pente à gauche " + M("2a \\cdot " + x0) + ") ?", a, M(rT(a)) + "."), GS(M("b") + " (continuité) ?", b, M(rT(b)) + ".")],
+        traps: [TP([-a, k / x0 - (-a) * x0 * x0], "La dérivée de " + M(kf(k, "x")) + " est " + M(kf(-k, "x^2")) + " : attention au signe."), TP([a, k / x0], "Continuité : " + M("a \\cdot " + x0 * x0 + " + b = " + kf(k, x0)) + ", il faut retrancher " + M("a \\cdot " + x0 * x0) + ".")] }); void kx; };
+  /* 5. Combinatoire et probabilités (E-3.5-2, M13 Ex.6) : amis devant des machines, au moins une défectueuse (sans remise) */
+  const machines = () => { for (let t = 0; t < 40; t++) { const n = pk([8, 10, 12]), d = pk([2, 3]), k = pk([2, 3]), v = 1 - Cn(n - d, k) / Cn(n, k);
+      return Qv("Une salle compte " + M(n) + " machines à café, dont " + M(d) + " sont défectueuses. " + M(k) + " amis choisissent chacun une machine différente, au hasard. Probabilité qu'au moins un ami tombe sur une machine défectueuse (valeur exacte) ?", v,
+        "Contraire : aucun sur une défectueuse, " + M("\\frac{C(" + (n - d) + " ; " + k + ")}{C(" + n + " ; " + k + ")} = \\frac{" + Cn(n - d, k) + "}{" + Cn(n, k) + "}") + ". " + M("P = 1 - \\frac{" + Cn(n - d, k) + "}{" + Cn(n, k) + "} = " + rT(v)) + ".",
+        { ctx: "au-moins-un-as", guide: [GS("Nombre de façons de choisir les " + M(k) + " machines (" + M("C(" + n + " ; " + k + ")") + ") ?", Cn(n, k), M(Cn(n, k)) + "."), GS("Dont aucune défectueuse (" + M("C(" + (n - d) + " ; " + k + ")") + ") ?", Cn(n - d, k), M(Cn(n - d, k)) + "."), GS("Probabilité cherchée ?", v, M(rT(v)) + ".")],
+          traps: [TR(1 - ((n - d) / n) ** k, "Les amis prennent des machines DIFFÉRENTES : tirage sans remise, pas " + M("(\\frac{" + (n - d) + "}{" + n + "})^" + k) + "."), TR(Cn(n - d, k) / Cn(n, k), "C'est la probabilité du contraire (aucune défectueuse)."), TR((k * d) / n, "On n'additionne pas les probabilités (les événements ne sont pas incompatibles).")] }); } return null; };
+  /* 6. Géométrie vectorielle (E-3.6-2, oral 4MA1 ; MA2 : un point de plus) : projeté orthogonal d'un point sur un plan */
+  const projPlan = () => { for (let t = 0; t < 40; t++) { const n = pk([[1, 2, 2], [2, -1, 2], [1, -2, 2], [2, 1, -2], [1, 1, 1], [1, -1, 2], [2, 1, 1]]), H = [nz(-3, 3), ri(-3, 3), nz(-3, 3)], k = nz(-2, 2), A = H.map((h, i) => h + k * n[i]), d = n.reduce((s, x, i) => s + x * H[i], 0);
+      if (A.some((x) => Math.abs(x) > 9)) continue; const nn = n.reduce((s, x) => s + x * x, 0);
+      const pl = M("\\pi : " + pT3(n) + " = " + d), Ap = M("A(" + A.join(" \\,;\\, ") + ")");
+      return QPv("Donne les coordonnées du projeté orthogonal " + M("H") + " du point " + Ap + " sur le plan " + pl + " (« x ; y ; z »).", H,
+        "Droite par " + M("A") + " de direction " + M("\\vec n = (" + n.join(" \\,;\\, ") + ")") + " : " + M("A + t\\vec n") + ". Dans " + M("\\pi") + " : " + M(n.reduce((s, x, i) => s + x * A[i], 0) + " + " + nn + "t = " + d) + ", " + M("t = " + -k) + ", " + M("H(" + H.join(" \\,;\\, ") + ")") + ".",
+        { ctx: "point-plan", guide: [GS("Vecteur normal au carré : " + M("\\|\\vec n\\|^2") + " ?", nn, M(nn) + "."), GS("Paramètre " + M("t") + " du point " + M("A + t\\vec n") + " qui est dans " + M("\\pi") + " ?", -k, M("t = " + -k) + "."), GP(M("H") + " ?", H, M("(" + H.join(" \\,;\\, ") + ")") + ".")],
+          traps: [TP(H.map((h, i) => h - k * n[i]), "C'est le symétrique de " + M("A") + " par rapport au plan : H est au milieu."), TP(A.map((x, i) => x + k * n[i]), "Le signe de " + M("t") + " : remplace dans l'équation du plan pour vérifier."), TP(A, "C'est le point A lui-même.")] }); } return null; };
+  const pT3 = (n) => n.map((c, i) => (c === 0 ? "" : (c < 0 ? " - " : i ? " + " : "") + (Math.abs(c) === 1 ? "" : Math.abs(c)) + "xyz"[i])).join("").trim();
+  reg(14, { ineqpoly: { 3: [ineqDegre3] }, limites: { 3: [conjZero] }, limitinf: { 3: [conjInfini] }, derivcomp: { 3: [prodComp] }, derivth: { 3: [raccord] }, probaxiomes: { 3: [machines] }, distances: { 3: [projPlan] } });
+})();
+
 // @paquet 15o — 03.12 (/contenu, 4e Collège « prête pour le test ») : formes de 4e par niveau (VARX f.co = [15], f.only), 4e Collège seule
 /* 03.12 (/contenu, mission « 4e Collège prête pour le test », chapitre par chapitre dans l'ordre du cours ; rapport
    tools/archive/contenu_4c_03-12.md). Même mécanisme que la 1re (« 12o »), la 2e (« 13o ») et la 3e (« 14o ») : une entrée VARX
@@ -1335,4 +1410,69 @@
   const getter = (O, id, v15) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof15() ? v15 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T15)) { if (typeof TECH !== "undefined") getter(TECH, id, T15[id]); if (typeof COMPS !== "undefined" && C15L[id]) getter(COMPS, id, C15L[id]); }
+})();
+
+/* 06.12 soir (enseignant : oui aux formes réservées au MA2 en 3e–4e, dans les chapitres communs) : une forme MA2 au moins par
+   chapitre commun de 4e, aux niveaux 2–3, modelée sur les épreuves 4MA2 (tools/niveau_34c.md, étalons E-4.x). Mécanisme de la
+   1re–2e (VARX f.ma2, src/engine.js) : MA1 et « sans choix » inchangés ; ctx = une technique existante. */
+(function () {
+  if (typeof VARX === "undefined" || typeof solsetSpec === "undefined" || typeof signSet === "undefined") return;
+  const pk = (a) => a[Math.floor(R.rand() * a.length)], ri = (a, b) => R.int(a, b), nz = (a, b) => R.nz(a, b);
+  const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+  const r9 = (v) => Math.round(v * 1e9) / 1e9, rT = (v) => ratT(v), sg = (b) => (b > 0 ? " + " + b : b < 0 ? " - " + -b : "");
+  const Cn = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = (r * (n - i)) / (i + 1); return Math.round(r); };
+  const TR = (v, m) => ({ v, m }), TP = (vals, m) => ({ spec: { kind: "pair", values: vals.map(r9) }, m });
+  const Qv = (q, value, sol, o) => ({ q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: (o.traps || []).filter((t) => isFinite(t.v) && Math.abs(t.v - value) > (o.round || 1e-9)), ctx: o.ctx });
+  const QPv = (q, vals, sol, o) => ({ q, spec: { kind: "pair", values: vals.map(r9) }, sol, guide: o.guide, canon: vals.map(rT).join(" ; ").replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2"), traps: (o.traps || []).filter((t) => t.spec.values.some((x, i) => Math.abs(x - r9(vals[i])) > 1e-9)), ctx: o.ctx });
+  const GS = (ask, v, sol, round) => ({ ask, spec: Object.assign({ kind: "value", value: v }, round ? { round } : {}), sol });
+  const GP = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals.map(r9) }, sol });
+  /* une entrée f.ma2 par notion et niveau : une fois sur deux la forme commune de la classe (base), sinon la forme MA2 ;
+     sans entrée commune propre à la classe, l'entrée n'est pas « only » (elle s'ajoute au tirage du MA2) */
+  const reg = (G, MA2) => { for (const [id, lvs] of Object.entries(MA2)) for (const [lv, fns] of Object.entries(lvs)) {
+    VARX[id] = VARX[id] || {}; const base = (VARX[id][lv] || []).find((f) => f.co && f.co.includes(G) && f.only);
+    const f = () => { if (base && R.rand() < 0.5) return base(); for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) return Object.assign(q, { co: [G], ma2: true }); } return base ? base() : GEN[id](+lv); };
+    f.co = [G]; f.ma2 = true; if (base) f.only = true; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+    globalThis.MA2_FORMES = Object.assign(globalThis.MA2_FORMES || {}, { [G]: Object.keys(MA2) }); };
+  /* 1. Intégration (programme 4e MA2 : intégration par parties, en plus du MA1) : aire sous x^n ln x, x e^(−x) ou ln x */
+  const dec2 = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", "{,}");
+  const ippAire = () => { const t = pk([0, 1, 2]);
+    if (t === 0) { const n = pk([1, 2]), E = Math.exp(n + 1), v = (n * E + 1) / ((n + 1) * (n + 1)), xn = n === 1 ? "x" : "x^2", e1 = "e^{" + (n + 1) + "}";
+      return Qv("Calcule l'aire du domaine compris entre la courbe de " + M("f(x) = " + xn + " \\ln x") + ", l'axe " + M("Ox") + " et les droites " + M("x = 1") + " et " + M("x = e") + " (arrondie au centième).", v,
+        "Par parties, " + M("u = \\ln x") + ", " + M("v' = " + xn) + " : " + M("\\int " + xn + " \\ln x \\, dx = \\frac{x^{" + (n + 1) + "}}{" + (n + 1) + "} \\ln x - \\frac{x^{" + (n + 1) + "}}{" + (n + 1) * (n + 1) + "}") + ". Entre 1 et " + M("e") + " (" + M("f \\ge 0") + ") : " + M("\\frac{" + (n === 1 ? "" : n) + e1 + " + 1}{" + (n + 1) * (n + 1) + "} \\approx " + dec2(v)) + ".",
+        { ctx: "sous-courbe", round: 0.01, guide: [GS("Valeur de la primitive en " + M("x = e") + " (au centième) ?", (n * E) / ((n + 1) * (n + 1)), M("\\frac{" + e1 + "}{" + (n + 1) + "} - \\frac{" + e1 + "}{" + (n + 1) * (n + 1) + "} \\approx " + dec2((n * E) / ((n + 1) * (n + 1)))) + ".", 0.01), GS("Valeur de la primitive en " + M("x = 1") + " ?", -1 / ((n + 1) * (n + 1)), M("\\ln 1 = 0") + ", il reste " + M("-\\frac{1}{" + (n + 1) * (n + 1) + "}") + "."), GS("Aire (au centième) ?", v, M("\\approx " + dec2(v)) + ".", 0.01)],
+          traps: [TR(E / (n + 1), "Tu as oublié le terme " + M("-\\int u'v") + " de l'intégration par parties."), TR((n * E) / ((n + 1) * (n + 1)), "N'oublie pas la valeur en " + M("x = 1") + " : " + M("-\\frac{1}{" + (n + 1) * (n + 1) + "}") + ", qu'on soustrait.")] }); }
+    if (t === 1) { const a = pk([1, 2, 3, 4]), ea = Math.exp(-a), v = 1 - (a + 1) * ea;
+      return Qv("Calcule l'aire du domaine compris entre la courbe de " + M("f(x) = x \\, e^{-x}") + ", l'axe " + M("Ox") + " et la droite " + M("x = " + a) + " (arrondie au centième).", v,
+        "Par parties, " + M("u = x") + ", " + M("v' = e^{-x}") + " : " + M("\\int x e^{-x} dx = -x e^{-x} - e^{-x} = -(x + 1)e^{-x}") + ". Entre 0 et " + a + " : " + M("1 - " + (a + 1) + "e^{-" + a + "} \\approx " + dec2(v)) + ".",
+        { ctx: "sous-courbe", round: 0.01, guide: [GS("Valeur de la primitive " + M("-(x + 1)e^{-x}") + " en " + M("x = 0") + " ?", -1, M("-(0 + 1) e^0 = -1") + "."), GS("Aire (au centième) ?", v, M("-" + (a + 1) + "e^{-" + a + "} - (-1) \\approx " + dec2(v)) + ".", 0.01)],
+          traps: [TR(-(a - 1) * ea + 1, "Erreur de signe : la primitive de " + M("e^{-x}") + " est " + M("-e^{-x}") + ", donc " + M("-\\int u'v = -\\int (-e^{-x}) dx") + " donne " + M("-e^{-x}") + "."), TR((a * a / 2) * ea, "On n'intègre pas un produit facteur par facteur : il faut intégrer par parties.")] }); }
+    const b = pk([2, 3, 4, 5]), v = b * Math.log(b) - b + 1;
+    return Qv("Calcule l'aire du domaine compris entre la courbe de " + M("f(x) = \\ln x") + ", l'axe " + M("Ox") + " et la droite " + M("x = " + b) + " (arrondie au centième).", v,
+      "La courbe coupe l'axe en " + M("x = 1") + ". Par parties, " + M("u = \\ln x") + ", " + M("v' = 1") + " : " + M("\\int \\ln x \\, dx = x \\ln x - x") + ". Entre 1 et " + b + " : " + M(b + "\\ln " + b + " - " + b + " + 1 \\approx " + dec2(v)) + ".",
+      { ctx: "sous-courbe", round: 0.01, guide: [GS("Borne inférieure du domaine (là où la courbe coupe l'axe) ?", 1, M("\\ln x = 0") + " pour " + M("x = 1") + "."), GS("Aire (au centième) ?", v, M("\\left[x \\ln x - x\\right]_1^{" + b + "} \\approx " + dec2(v)) + ".", 0.01)],
+        traps: [TR(b * Math.log(b), "La primitive de " + M("\\ln x") + " est " + M("x \\ln x - x") + " : il manque le " + M("-x") + "."), TR(b * Math.log(b) - b, "N'oublie pas la valeur en " + M("x = 1") + " : " + M("1 \\ln 1 - 1 = -1") + ", qu'on soustrait.")] }); };
+  /* 2. Logarithme et exponentielle (E-4.2-1, S4A Ex.7 : (1 − x)²/eˣ) : extremum de (x − p)² e^{kx} */
+  const extremumExp = () => { for (let t = 0; t < 30; t++) { const p = nz(-3, 3), k = pk([-1, -2, -0.5]), xm = r9(p - 2 / k); if (!xm || Math.abs(xm) === Math.abs(p)) continue;
+      const ek = k === -1 ? "e^{-x}" : k === -2 ? "e^{-2x}" : "e^{-\\frac{x}{2}}", kk = k === -0.5 ? "\\frac{1}{2}" : k === -1 ? "" : String(-k), xp = p > 0 ? "x - " + p : "x + " + -p;
+      return Qv("Soit " + M("f(x) = (" + xp + ")^2 \\, " + ek) + ". En quelle abscisse " + M("f") + " a-t-elle un maximum local ?", xm,
+        M("f'(x) = 2(" + xp + ")" + ek + " - " + kk + "(" + xp + ")^2" + ek + " = (" + xp + ")" + ek + "\\left(2 - " + kk + "(" + xp + ")\\right)") + ". Zéros " + M(p) + " (minimum, " + M("f = 0") + ") et " + M(rT(xm)) + " : " + M("f'") + " passe de + à − en " + M(rT(xm)) + ", maximum local.",
+        { ctx: "extremums-poly-exp", guide: [GS("Zéro de " + M("f'") + " où " + M("f") + " vaut 0 ?", p, M(p) + " : c'est un minimum (" + M("f \\ge 0") + ")."), GS("Autre zéro de " + M("f'") + " ?", xm, M("2 - " + kk + "(" + xp + ") = 0") + " : " + M(rT(xm)) + ".")],
+          traps: [TR(p, "En " + M(p) + ", " + M("f = 0") + " : c'est le minimum (un carré fois une exponentielle est ≥ 0)."), TR(r9(p + 2 / k), "Dérivée de " + M(ek) + " : " + M("-" + kk + " \\, " + ek) + " ; vérifie le signe."), TR(r9(p - 2 * k), "Résous " + M("2 - " + kk + "(" + xp + ") = 0") + " : on divise par " + M(kk) + ".")] }); } return null; };
+  /* 3. Algèbre linéaire (E-4.3-1, M14 Q1) : X tel que A · X = B */
+  const eqMatrice = () => { for (let t = 0; t < 40; t++) { const A = pk([[[2, 1], [1, 1]], [[3, 2], [1, 1]], [[1, 2], [1, 3]], [[2, 3], [1, 2]], [[3, 1], [2, 1]], [[1, 1], [1, 2]]]), X = [[nz(-3, 3), ri(-3, 3)], [ri(-3, 3), nz(-3, 3)]];
+      const mul = (P, Q) => [[P[0][0] * Q[0][0] + P[0][1] * Q[1][0], P[0][0] * Q[0][1] + P[0][1] * Q[1][1]], [P[1][0] * Q[0][0] + P[1][1] * Q[1][0], P[1][0] * Q[0][1] + P[1][1] * Q[1][1]]];
+      const Ai = [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]], B = mul(A, X), W = mul(B, Ai), mt = (P) => "\\begin{pmatrix} " + P[0].join(" & ") + " \\\\ " + P[1].join(" & ") + " \\end{pmatrix}", fl = (P) => P[0].concat(P[1]);
+      if (fl(W).every((x, i) => x === fl(X)[i])) continue;
+      return QPv("Soit " + M("A = " + mt(A)) + " et " + M("B = " + mt(B)) + ". Trouve la matrice " + M("X") + " telle que " + M("A \\cdot X = B") + " (réponds « a ; b ; c ; d », ligne par ligne).", fl(X),
+        M("\\det A = 1") + ", " + M("A^{-1} = " + mt(Ai)) + " ; " + M("X = A^{-1} \\cdot B = " + mt(X)) + " (à gauche : l'ordre compte).",
+        { ctx: "equation-matricielle", guide: [GS(M("\\det A") + " ?", 1, M(A[0][0] * A[1][1] + " - " + A[0][1] * A[1][0] + " = 1") + "."), GP(M("A^{-1}") + " (« a ; b ; c ; d ») ?", fl(Ai), M(mt(Ai)) + "."), GP(M("X = A^{-1}B") + " ?", fl(X), M(mt(X)) + ".")],
+          traps: [TP(fl(W), "C'est " + M("B \\cdot A^{-1}") + " : on multiplie " + M("A \\cdot X = B") + " par " + M("A^{-1}") + " à GAUCHE, " + M("X = A^{-1}B") + "."), TP(fl(mul(A, B)), "On multiplie par l'inverse " + M("A^{-1}") + ", pas par " + M("A") + ".")] }); } return null; };
+  /* 4. Probabilités et statistique (E-4.4-3, M13 Ex.6d : espérance de gain) : deux boules sans remise, gain net */
+  const gainUrne = () => { for (let t = 0; t < 40; t++) { const r = ri(2, 5), b = ri(2, 5), n = r + b, N = Cn(n, 2), G2 = pk([10, 12, 15, 20]), G1 = pk([2, 3, 4, 5]), m = pk([3, 4, 5, 6]);
+      const P2 = Cn(r, 2) / N, P1 = (r * b) / N, v = G2 * P2 + G1 * P1 - m; if (Math.abs(v) < 0.05 || Math.round(v * N) !== r9(v * N)) continue;
+      return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " blanches. On paie " + M(m) + " CHF pour tirer deux boules sans remise ; on reçoit " + M(G2) + " CHF si les deux sont rouges, " + M(G1) + " CHF si une seule est rouge, rien sinon. Espérance du gain net (en CHF, valeur exacte) ?", v,
+        M("P(2R) = \\frac{" + Cn(r, 2) + "}{" + N + "}") + ", " + M("P(1R) = \\frac{" + r * b + "}{" + N + "}") + " ; " + M("E = " + G2 + " \\cdot \\frac{" + Cn(r, 2) + "}{" + N + "} + " + G1 + " \\cdot \\frac{" + r * b + "}{" + N + "} - " + m + " = " + rT(v)) + " CHF.",
+        { ctx: "esperance", guide: [GS("Nombre de paires de boules (" + M("C(" + n + " ; 2)") + ") ?", N, M(N) + "."), GS(M("P") + "(deux rouges) ?", P2, M("\\frac{" + Cn(r, 2) + "}{" + N + "}") + "."), GS(M("P") + "(une seule rouge) ?", P1, M("\\frac{" + r * b + "}{" + N + "}") + "."), GS("Espérance du gain net ?", v, M(rT(v)) + " CHF.")],
+          traps: [TR(v + m, "Gain NET : retranche la mise de " + m + " CHF."), TR(G2 * (r / n) ** 2 + G1 * ((2 * r * b) / (n * n)) - m, "Tirage SANS remise : la deuxième boule se tire parmi " + M(n - 1) + "."), TR(G2 * P2 + G1 * (P1 / 2) - m, "Une seule rouge : rouge puis blanche OU blanche puis rouge, " + M(r * b) + " paires.")] }); } return null; };
+  reg(15, { aireint: { 3: [ippAire] }, etudelnexp: { 3: [extremumExp] }, matrices: { 3: [eqMatrice] }, varalea: { 3: [gainUrne] } });
 })();

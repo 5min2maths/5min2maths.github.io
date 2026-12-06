@@ -29,8 +29,11 @@ try {
     const sN = S("N"), sR = S("R"), s0 = S(null);
     for (let r = 900; r <= 2400; r += 25) { sN.elo.r = sR.elo.r = s0.elo.r = r; for (const id of ids) { const a = Engine.difficulty(sN, id), b = Engine.difficulty(sR, id), c = Engine.difficulty(s0, id); if (a > 3 || b > 3 || c > 3) continue; if (b > a) up++; if (b < a) down++; if (c !== a) diff0++; } }
     ok(up > 0 && down === 0 && diff0 === 0, g + " : niveau tiré MA2 > MA1 (" + up + " fois plus haut, " + down + " plus bas ; sans choix ≠ MA1 : " + diff0 + ")");
-    // b) 1re–2e : formes réservées au MA2, jamais servies à MA1 ni sans choix ; MA1 et sans choix tirent la même question
-    if (g <= 13) { const F = (typeof MA2_FORMES !== "undefined" && MA2_FORMES[g]) || []; ok(F.length >= 3, g + " : formes MA2 (" + F.join(", ") + ")");
+    // b) formes réservées au MA2, jamais servies à MA1 ni sans choix ; MA1 et sans choix tirent la même question
+    { const F = (typeof MA2_FORMES !== "undefined" && MA2_FORMES[g]) || []; ok(F.length >= 3, g + " : formes MA2 (" + F.join(", ") + ")");
+      /* 06.12 soir : en 3e–4e, chaque chapitre commun (catalogue MA1 de l'année) a au moins une notion à forme MA2 */
+      if (g >= 14) { const pN = P(g, "N"), th = (id) => Engine.themeLabel(Engine.themeKey(pN, id), pN), chaps = new Set(Engine.catalog(pN).filter((c) => c.current).map((c) => th(c.id))), cov = new Set(F.map(th));
+        for (const c of chaps) ok(cov.has(c), g + " : chapitre commun « " + c + " » sans forme MA2"); }
       for (const id of F) { let nR = 0, bad = 0, same = 0, n = 0;
         for (const lv of [1, 2, 3]) for (let s = 1; s <= 40; s++) { const a = Engine.build(id, lv, s, P(g, "R")), b = Engine.build(id, lv, s, P(g, "N")), c = Engine.build(id, lv, s, P(g)); n++;
           if (a && a.ma2) { nR++; if (!a.spec || !a.sol || !a.guide || a.guide.length < 2) bad++;
