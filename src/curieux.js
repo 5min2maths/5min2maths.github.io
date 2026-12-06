@@ -3136,6 +3136,24 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Part de la masse de départ (en %, au dixième)", value: v, round: 0.1 },
         reveal: M("\\frac{" + util + "}{" + N(tot) + "} \\approx " + N(util / tot, 3)) + ", soit environ " + pc(v) + ". Pour emporter un peu de masse, il faut emporter du carburant… pour porter ce carburant, et ainsi de suite : c'est la tyrannie de la fusée." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 65) =====================
+  add({ key: "cyclique", fam: "enigme", uses: ["decmul"], outil: "la multiplication posée et l'écriture décimale de 1/7 = 0,142857142857… (la période se répète).",
+    make() {
+      const k = pk([2, 3, 4, 5, 6]), v = 142857 * k;
+      return { titre: "Le nombre qui tourne", q: "Prends le nombre " + M("142\\text{'}857") + " et multiplie-le par " + k + ". Observe bien les chiffres du résultat.",
+        bet: { q: "Que remarques-tu ?", choices: ["Ce sont les mêmes chiffres, dans le même ordre circulaire", "Les chiffres n'ont rien à voir", "Le résultat a deux chiffres de plus"], good: 0 },
+        calc: { label: "142'857 × " + k + " = ?", value: v },
+        reveal: M("142\\text{'}857 \\cdot " + k + " = " + N(v)) + " : les chiffres 1, 4, 2, 8, 5, 7 reviennent dans le même ordre, en partant d'ailleurs, comme sur un cercle. Cela marche de 2 à 6. Et " + M("142\\text{'}857 \\cdot 7 = 999\\text{'}999") + " ! Le secret : " + M("\\frac{1}{7} = 0{,}142857\\,142857\\dots") + ", et les fractions " + M("\\frac{2}{7}, \\frac{3}{7}, \\dots") + " ont la même période qui tourne." };
+    } });
+  add({ key: "kaprekar", fam: "enigme", uses: [], outil: "le calcul posé et la régularité : on recommence la même opération jusqu'à tomber sur un nombre qui ne bouge plus.",
+    make() {
+      const start = pk([3524, 2111, 8028, 1234, 5732, 9831]); let x = start, n = 0; const steps = [];
+      while (x !== 6174 && n < 10) { const d = String(x).padStart(4, "0").split("").sort(); const a = +d.slice().reverse().join(""), b = +d.join(""); steps.push(a + " − " + b + " = " + (a - b)); x = a - b; n++; }
+      return { titre: "Le trou noir 6174", q: "Prends le nombre " + M(String(start)) + ". Range ses chiffres du plus grand au plus petit, puis du plus petit au plus grand, et soustrais le second du premier. Recommence avec le résultat (en gardant 4 chiffres, avec des zéros devant s'il le faut).",
+        bet: { q: "Que se passe-t-il quand on recommence encore et encore ?", choices: ["Les nombres changent sans fin", "On tombe toujours sur le même nombre, qui ne bouge plus", "On finit par trouver 0"], good: 1 },
+        calc: { label: "Combien d'étapes faut-il pour arriver au nombre qui ne bouge plus ?", value: n },
+        reveal: steps.join(" ; ") + ". On arrive à 6174 en " + n + " étape" + (n > 1 ? "s" : "") + " : 7641 − 1467 = 6174, il ne bouge plus. C'est vrai pour tous les nombres à 4 chiffres qui ne sont pas faits d'un seul chiffre répété : au plus 7 étapes (constante de Kaprekar)." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
