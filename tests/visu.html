@@ -974,6 +974,10 @@ for(const [id,rv,op] of [["cplxtrig",false,{short:true}],["appllin",false,{short
   const st=[...document.querySelectorAll(".lesson-card > .act-step")].filter((e)=>!e.hidden).map((e)=>e.id||"devine");ok(st[0]==="devine"&&st[1]==="s1v"&&st[st.length-1]===(op.short?"s3":"s2"),id+(rv?" relecture":" séance")+" : ordre "+st.join(" → "));
   ok(op.short?document.getElementById("s2").hidden:!document.getElementById("s2").hidden,id+" : défis "+(op.short?"facultatifs":"attendus"));}
 for(const k of ["debit","revol","pyth","agrand","pyrcube","pente","deriv","disque","balance","factor","systeme","archimede","frequence","arbre","homothetie","sci","tableau","parabole","cercletrig","vecteurs","reciproque","expln","expolin","moities","quarts","distance","limite","limiteinf","galton","cloche","riemann","foisi","matrice","bayes","pommier","prison","corde","venn","ombre","echelle","paralleles","film","rubans","roue","calque","taxi","pctsucc","equilibre","coins","decoupe","parts","propor","cent","graduee","pliage","euclide","echiquier","tranches","enclos","batons","patron","carte","mediane","trains","loupe","convexe","toile","rectangle4","identites","tuyaux","unites","restes"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");ok(!document.querySelector("#app svg text span"),"#v-"+k+" : <span> HTML dans un texte de SVG (invisible, typographie « : »)");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}
+/* 06.12 (lot 5) : la boîte remise dans la page avant les tests du lot 4 (les leçons testées plus haut redessinent #app ; détachée,
+   les mesures dans360 et chev valaient 0) ; textes du lot 4 vérifiés aussi dans le viewBox (dansSvg4) */
+{const ap=document.getElementById("app");ap.innerHTML="";ap.appendChild(box);}
+const dansSvg4=(nom)=>{box.querySelectorAll("svg").forEach((sv)=>{const vb=sv.viewBox.baseVal;sv.querySelectorAll("text").forEach((t)=>{const b=t.getBBox();ok(b.x>=vb.x-0.5&&b.y>=vb.y-0.5&&b.x+b.width<=vb.x+vb.width+0.5&&b.y+b.height<=vb.y+vb.height+0.5,nom+" : texte « "+t.textContent+" » coupé au bord du SVG ("+[b.x,b.y,b.width,b.height].map(Math.round)+")");});});};
 // 06.12 lot 4 (L4-1). Produit nul : côtés = facteurs, aire dessinée = produit (signe = couleur), aplati seulement aux zéros
 box.innerHTML="";const Vpn=VISU.produit(box);
 {const out=()=>box.querySelector(".vz-out").textContent,fm=(v)=>String(v).replace(".",",").replace("-","−");
@@ -981,7 +985,7 @@ box.innerHTML="";const Vpn=VISU.produit(box);
   for(let x=-2;x<=4;x+=0.5){Vpn.set(x);const [A,B]=Vpn.fac(x),r=box.querySelector("svg .vz-rect");ok(+r.dataset.a===A&&+r.dataset.b===B,"produit "+m+" x="+x+" : côtés");
     const plat=r.classList.contains("vz-plat");ok(plat===(A*B===0)&&plat===Z.includes(x),"produit "+m+" x="+x+" : aplati "+plat);
     if(!plat){const rw=+r.getAttribute("width"),rh=+r.getAttribute("height");ok(Math.abs(rh*Math.abs(A)-rw*Math.abs(B))<0.06*Math.max(Math.abs(A),Math.abs(B)),"produit "+m+" x="+x+" : hauteur ÷ largeur ≠ |B| ÷ |A|");ok((A*B>0)===/2e9a4a/.test(r.getAttribute("style")),"produit "+m+" x="+x+" : couleur du signe");}
-    ok(out().includes("= "+fm(A*B)),"produit "+m+" x="+x+" : produit affiché "+out());dans360("produit "+m+" "+x);chev("svg text","produit "+m+" "+x);}
+    ok(out().includes("= "+fm(A*B)),"produit "+m+" x="+x+" : produit affiché "+out());dans360("produit "+m+" "+x);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","produit "+m+" "+x);}
   ok(/seuls/.test(out())&&box.querySelectorAll("svg .vz-zero").length===2,"produit "+m+" : les deux zéros trouvés");}
  Vpn.mode("a");ok(!/seuls/.test(out()),"produit : changer de produit remet à zéro");
  ok(!JSON.stringify(Vpn.PRN).includes("[1,-2]"),"produit : jamais (x − 2)(x + 5) (eq2)");ok(VISU.lesson.eq2==="produit"&&VISU.lesson.eq2fact==="produit","produit : leçons eq2, eq2fact");}
@@ -992,7 +996,7 @@ box.innerHTML="";const L4eq=VISU.equerre(box);
    ok(!(L4eq.st.phi>172&&L4eq.st.phi<188),"équerre : coin trop près d'un clou ("+L4eq.st.phi+")");dans360("équerre "+f);}
  ok(L4eq.st.trace.length>=8&&box.querySelector("svg .vz-cercle")&&/cercle de Thalès/.test(out()),"équerre : 8 traces → cercle");
  L4eq.mode("libre");for(const [x,y,c] of [[0,2,"obtus"],[1,-3,"obtus"],[0,6,"aigu"],[-5,1,"aigu"],[0,4,"droit"],[2.4,3.25,"droit"],[-2.4,-3.1,"droit"]]){L4eq.place(x,y);const a=L4eq.angle();
-   ok(c==="droit"?Math.abs(a-90)<1e-6:c==="obtus"?a>90.5:a<89.5,"équerre libre ("+x+" ; "+y+") : "+a+" attendu "+c);ok(new RegExp("angle "+c).test(out()),"équerre libre ("+x+" ; "+y+") : texte "+out());dans360("équerre libre "+x+","+y);chev("svg text","équerre libre "+x+","+y);}
+   ok(c==="droit"?Math.abs(a-90)<1e-6:c==="obtus"?a>90.5:a<89.5,"équerre libre ("+x+" ; "+y+") : "+a+" attendu "+c);ok(new RegExp("angle "+c).test(out()),"équerre libre ("+x+" ; "+y+") : texte "+out());dans360("équerre libre "+x+","+y);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","équerre libre "+x+","+y);}
  ok(VISU.lesson.cercthales==="equerre","équerre : leçon cercthales");}
 // 06.12 lot 4 (L4-3). Charnière : c² = a² + b² − 2ab cos γ (côté dessiné), égalité seulement à 90°, aigu / obtus, 3 cas vus
 box.innerHTML="";const L4ch=VISU.charniere(box);
@@ -1001,7 +1005,7 @@ box.innerHTML="";const L4ch=VISU.charniere(box);
   for(const g of [40,55,70,89,90,91,110,125,140]){L4ch.set(g);const c2=L4ch.c2(),bar=box.querySelector("svg .vz-barc");ok(Math.abs(+bar.dataset.c2-c2)<1e-6,"charnière "+i+" γ="+g+" : barre");
     const ln=box.querySelector("svg .vz-c"),u=(+box.querySelector("svg line").getAttribute("x2")-+box.querySelector("svg line").getAttribute("x1"))/a,dc=Math.hypot(ln.getAttribute("x2")-ln.getAttribute("x1"),ln.getAttribute("y2")-ln.getAttribute("y1"))/u;
     ok(Math.abs(dc*dc-c2)<0.06*c2/10+0.3,"charnière "+i+" γ="+g+" : côté c dessiné "+dc*dc+" ≠ "+c2);
-    ok(g===90?c2===a*a+b*b&&/angle droit/.test(out()):g<90?c2<a*a+b*b&&/angle aigu/.test(out()):c2>a*a+b*b&&/angle obtus/.test(out()),"charnière "+i+" γ="+g+" : cas "+out());dans360("charnière "+i+" "+g);chev("svg text","charnière "+i+" "+g);}
+    ok(g===90?c2===a*a+b*b&&/angle droit/.test(out()):g<90?c2<a*a+b*b&&/angle aigu/.test(out()):c2>a*a+b*b&&/angle obtus/.test(out()),"charnière "+i+" γ="+g+" : cas "+out());dans360("charnière "+i+" "+g);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","charnière "+i+" "+g);}
   ok(/réciproque de Pythagore/.test(out()),"charnière "+i+" : bilan après les 3 cas");}
  L4ch.cas(0);ok(!/réciproque/.test(out()),"charnière : nouveau cas remis à zéro");
  ok(!L4ch.CHA.some(([a,b])=>[a,b].join()==="6,8"||[a,b].includes(25)||[a,b].includes(21)),"charnière : jamais les défis de pythrec");ok(VISU.lesson.pythrec==="charniere","charnière : leçon pythrec");}
@@ -1019,7 +1023,7 @@ box.innerHTML="";const L4mi=VISU.miroir(box);
  for(const i of [0,1])for(const [op,ks] of [["f",[-3,-2,-1.5,-0.5,0,0.5,1,2.5,3]],["p",[-5,-2,0,3,5]]]){L4mi.mode(op);L4mi.paire(i);
   for(const k of ks){L4mi.set(k);const [a,b]=L4mi.MIR[i],ia=op==="f"?k*a:k+a,ib=op==="f"?k*b:k+b,d=[...box.querySelectorAll("svg .vz-im")].map((e)=>+e.dataset.v);
    ok(d[0]===ia&&d[1]===ib,"miroir "+op+" "+i+" k="+k+" : images "+d);
-   ok(ia<ib?/l'ordre reste/.test(out()):ia>ib?/se retourne/.test(out()):/plus d'inégalité/.test(out()),"miroir "+op+" "+i+" k="+k+" : "+out());ok(op==="p"||k>=0||ia>ib,"miroir : k < 0 doit retourner");dans360("miroir "+op+" "+k);chev("svg text","miroir "+op+" "+i+" "+k);}}
+   ok(ia<ib?/l'ordre reste/.test(out()):ia>ib?/se retourne/.test(out()):/plus d'inégalité/.test(out()),"miroir "+op+" "+i+" k="+k+" : "+out());ok(op==="p"||k>=0||ia>ib,"miroir : k < 0 doit retourner");dans360("miroir "+op+" "+k);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","miroir "+op+" "+i+" "+k);}}
  ok(/retourne le sens/.test(out()),"miroir : bilan après négatif et positif");
  ok(!L4mi.MIR.some(([a,b])=>a===-4||b===-4),"miroir : jamais −4 (Devine)");ok(VISU.lesson.ineq==="miroir","miroir : leçon ineq");}
 // 06.12 lot 4 (L4-6). Décalé : g(x) = f(x − a) + b, P′ = (1 + a ; f(1) + b) sur g, expression, sens du déplacement
@@ -1029,7 +1033,7 @@ box.innerHTML="";const L4de=VISU.decale(box);
    for(const x of [-3,-1,0.5,2])ok(Math.abs(L4de.g(x)-(L4de.f(x-a)+b))<1e-12,"décale "+m+" "+a+","+b+" : g");
    const p=box.querySelector("svg .vz-p1").dataset.xy.split(",").map(Number);ok(p[0]===1+a&&Math.abs(L4de.g(p[0])-p[1])<1e-12,"décale "+m+" "+a+","+b+" : P′ sur g");
    ok(out().includes("("+String(a).replace("-","−")+" ; "+String(b).replace("-","−")+")"),"décale "+m+" "+a+","+b+" : sommet "+out());
-   if(a)ok(new RegExp(a>0?"à droite":"à gauche").test(out()),"décale "+m+" a="+a+" : sens");dans360("décale "+m+" "+a+","+b);chev("svg text","décale "+m+" "+a+","+b);}}
+   if(a)ok(new RegExp(a>0?"à droite":"à gauche").test(out()),"décale "+m+" a="+a+" : sens");dans360("décale "+m+" "+a+","+b);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","décale "+m+" "+a+","+b);}}
  L4de.mode("car");L4de.set(2,-1);ok(L4de.expr()==="(x − 2)² − 1","décale : expression "+L4de.expr());L4de.set(-3,2);ok(L4de.expr()==="(x + 3)² + 2","décale : expression "+L4de.expr());
  ok(VISU.lesson.transf==="decale","décale : leçon transf");}
 // 06.12 lot 4 (L4-7). Exactes : rapports affichés = valeurs numériques (sin, cos, tan), Pythagore, coupe avant l'angle, bilan
@@ -1039,7 +1043,7 @@ box.innerHTML="";const L4ex=VISU.exactes(box);
  for(const [m,as] of [["car",[45]],["equi",[60,30]]]){L4ex.mode(m);L4ex.coupe();ok(/Pythagore/.test(out()),"exactes "+m+" : Pythagore");
   for(const a of as){L4ex.angle(a);const t=box.querySelector(".vz-out .vz-v").textContent,D=Math.PI/180;ok(!/\b12\b|\b20\b|%/.test(out()),"exactes "+a+" : jamais les défis");
    for(const [f,v] of [["sin",Math.sin(a*D)],["cos",Math.cos(a*D)],["tan",Math.tan(a*D)]]){const mm=new RegExp(f+" "+a+"° = ([^;]*)").exec(t);ok(mm&&Math.abs(ev(mm[1])-v)<1e-9,"exactes "+a+" : "+f+" "+(mm&&mm[1]));}
-   dans360("exactes "+m+" "+a);chev("svg text","exactes "+m+" "+a);}}
+   dans360("exactes "+m+" "+a);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","exactes "+m+" "+a);}}
  ok(/Les trois angles/.test(out()),"exactes : bilan après 30, 45, 60");ok(VISU.lesson.trigexact==="exactes","exactes : leçon trigexact");}
 // 06.12 lot 4 (L4-8). Médianes : G = moyenne des sommets, sur les 3 médianes, AG = 2 GM, triangle aplati refusé, bilan après 3 gestes
 box.innerHTML="";const L4gr=VISU.gravite(box);
@@ -1047,7 +1051,7 @@ box.innerHTML="";const L4gr=VISU.gravite(box);
  for(const [k,x,y] of [["A",3,1],["B",14,8],["C",1,9],["A",9,0.5],["C",12.5,10],["B",0.5,5]]){ok(L4gr.set(k,x,y),"gravité : déplacement "+k+" refusé");const S=L4gr.st.S,g=L4gr.G();
   for(const v of ["A","B","C"]){const V=S[v],Mk=L4gr.M(v),ag=Math.hypot(g[0]-V[0],g[1]-V[1]),gm=Math.hypot(g[0]-Mk[0],g[1]-Mk[1]),cr=(Mk[0]-V[0])*(g[1]-V[1])-(Mk[1]-V[1])*(g[0]-V[0]);
     ok(Math.abs(cr)<1e-9&&Math.abs(ag-2*gm)<1e-9,"gravité "+k+" : médiane de "+v);}
-  for(const v of ["A","B","C"]){L4gr.med(v);dans360("gravité "+k+" "+v);chev("svg text","gravité "+k+" "+v);}}
+  for(const v of ["A","B","C"]){L4gr.med(v);dans360("gravité "+k+" "+v);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","gravité "+k+" "+v);}}
  ok(/centre de gravité/.test(out()),"gravité : bilan");const S0=JSON.stringify(L4gr.st.S);ok(!L4gr.set("A",...L4gr.st.S.B.map((v,i)=>i?v:v-0.5)),"gravité : triangle aplati refusé");ok(JSON.stringify(L4gr.st.S)===S0,"gravité : triangle inchangé");
  ok(VISU.lesson.droitesrem==="gravite","gravité : leçon droitesrem");}
 /* 05.12 : #v-idrem (ancien lien) ouvre les identités */
