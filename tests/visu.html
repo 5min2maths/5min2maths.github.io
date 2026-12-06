@@ -410,7 +410,7 @@ box.innerHTML="";const Vme=VISU.mediane(box);
    ok(v.every((x,i)=>!i||x>=v[i-1]),"médiane : rangés");ok(box.querySelector(".vz-v").textContent.endsWith("= "+f(med)+" cm"),"médiane "+N+" : "+box.querySelector(".vz-v").textContent);
    ok(bars().filter((b)=>b.dataset.mil==="1").length===(N%2?1:2),"médiane : "+(N%2?"un":"deux")+" au milieu");chev("svg text","médiane "+N+(g?" basket":""));dans360("médiane "+N);}
  ok(/moyenne/.test(out())&&!Vme.serie().slice(0,-1).some((x)=>x===100),"médiane : basketteur, moyenne tirée");
- ok(VISU.lesson.stats[1]==="mediane"&&VISU.lesson.quartiles==="mediane","médiane : leçons stats (2e choix), quartiles");}
+ ok(VISU.lesson.stats[1]==="mediane"&&[].concat(VISU.lesson.quartiles)[0]==="mediane","médiane : leçons stats (2e choix), quartiles");}
 // 06.12 lot 3 n° 39. Deux trains : trains et points du graphique aux bonnes distances, rencontre affichée seulement une fois atteinte
 box.innerHTML="";const Vtn=VISU.trains(box);
 {const out=()=>box.querySelector(".vz-out").textContent;
@@ -1316,11 +1316,23 @@ box.innerHTML="";const L7tr=VISU.trigsim(box);
    txt.push(["sin","cos","tan"].map((c)=>box.querySelector(".vz-"+c).textContent).join());const o=box.querySelector("svg .vz-opp"),h=box.querySelector("svg .vz-hyp");ok(Math.abs(L7ang(h,box.querySelector("svg .vz-adj"))-a)<0.2,"trigo : angle dessiné");L5("trigo "+a+" "+k);}
   ok(new Set(txt).size===1,"trigo "+a+"° : les rapports changent en agrandissant");ok(box.querySelectorAll("svg .vz-ombre").length===8,"trigo : triangles déjà vus");}
  ok(!!box.querySelector(".vz-fin"),"trigo : bilan");L7tr.angle(30);ok(L7tr.st.a!==30,"trigo : 30° (défi) proposé");}
+// L7-7. Boîte à moustaches : Q1 = 3e, médiane = 6e, Q3 = 9e valeur triée (11 valeurs, deux conventions) ; boîte dessinée de Q1 à Q3
+box.innerHTML="";const L7bo=VISU.boite(box);
+{const R=()=>L7bo.res(),bx=()=>box.querySelector("svg .vz-boite"),X=L7bo.X;ok(L7bo.st.v.join()!=="2,4,5,7,9,12,15"&&L7bo.st.v.length===11,"boîte : départ");
+ const qFR=(t,p)=>t[Math.ceil(t.length*p)-1],qCH=(t,lo)=>{const h=lo?t.slice(0,5):t.slice(6);return h[2];};
+ const seq=[[10,20],[0,0],[5,12],[3,3],[7,15],[1,9],[2,1],[8,19],[4,6],[6,6],[9,0]];
+ for(const [i,v] of seq){L7bo.setV(i,v);const r=R(),t=r.t;ok(t.length===11&&t.every((x,j)=>!j||t[j-1]<=x),"boîte : tri");
+  ok(r.q1===qFR(t,0.25)&&r.q1===qCH(t,true)&&r.q3===qFR(t,0.75)&&r.q3===qCH(t,false)&&r.me===t[5],"boîte : quartiles "+t.join(";"));
+  ok(Math.abs(+bx().getAttribute("x")-X(r.q1))<1e-6&&Math.abs(+bx().getAttribute("width")-(X(r.q3)-X(r.q1)))<1e-6,"boîte : dessin Q1–Q3");
+  ok(Math.abs(+box.querySelector("svg .vz-med").getAttribute("x1")-X(r.me))<1e-6,"boîte : médiane dessinée");
+  const pts=[...box.querySelectorAll("svg .vz-pt")].map((g)=>+g.dataset.v).sort((a,b)=>a-b);ok(pts.join()===t.join(),"boîte : points");L5("boîte "+i+"→"+v);}
+ L7bo.st.v=[1,3,4,6,7,8,10,11,13,16,18];L7bo.setV(10,20);L7bo.setV(0,0);ok(L7bo.st.ext,"boîte : extrême");ok(!!box.querySelector(".vz-fin"),"boîte : bilan");
+ const st0=state;try{state=Engine.newState({system:"FR",grade:9,track:"college"});L7bo.setV(5,9);ok(/rang 11 ÷ 4/.test(box.textContent),"boîte : règle française");state=Engine.newState({system:"CH",grade:15,track:"mp"});L7bo.setV(5,8);ok(/moitié|valeurs du bas/.test(box.textContent)&&!/rang 11/.test(box.textContent),"boîte : règle suisse");}finally{state=st0;}}
 // lot 7 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; choix en tête ; et par lien #v-…
-const L7LEC=[[11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],/* ensco (perco.js, absent de cette page) : visu_fr.html */[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],[12,"trigo","echelle,trigsim"],];
+const L7LEC=[[11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],/* ensco (perco.js, absent de cette page) : visu_fr.html */[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],[12,"trigo","echelle,trigsim"],[15,"quartiles","mediane,boite"]];
 {const st0=state;try{for(const [g,id,att] of L7LEC){state=Engine.newState({system:"CH",grade:g,track:g>=15?"mp":"college"});SL(id);const vz=document.getElementById("vz"),bs=[...vz.querySelectorAll(".vz-quel button")],ks=bs.length?bs.map((b)=>b.dataset.v):[vz.__visu&&vz.__visu.kind];
   ok(ks.join()===att,"lot 7 "+g+" "+id+" : "+ks.join()+" ≠ "+att);const last=att.split(",").pop();if(bs.length)bs[bs.length-1].click();ok(vz.__visu&&vz.__visu.kind===last,"lot 7 "+id+" : "+last+" absente");dans360("lot 7 "+id);}}finally{state=st0;}
- for(const k of ["inscrit","diviseurs","ensembles","carre","cone","trigsim"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
+ for(const k of ["inscrit","diviseurs","ensembles","carre","cone","trigsim","boite"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 6 : visualisations existantes branchées après vérification contre les défis
 ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
 ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");

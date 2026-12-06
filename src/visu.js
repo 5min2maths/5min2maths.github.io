@@ -69,9 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent",
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
     },
-    COURT: { trigsim: "Agrandir le triangle", echelle: "Échelle", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -133,6 +133,8 @@ Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true
 // inscrits sont hors programme du collège (fr_act.js) : parallèles seulement.
 Object.defineProperty(VISU.lesson, "angles", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? "paralleles" : ["paralleles", "inscrit"]) });
+// 06.12 soir (lot 7) : quartiles (MP, 3e et 2nde France) : la médiane, puis la boîte à moustaches qu'on déforme
+VISU.lesson.quartiles = ["mediane", "boite"];
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: ["deriv", "loupe"], tangente: "deriv", derivseconde: "convexe" });
@@ -6205,4 +6207,52 @@ VISU._h = (() => {
     Object.assign(ctl, { setK, angle }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { trigsim });
+
+  // ---------- L7-7. Boîte à moustaches : on déplace les valeurs (quartiles : MP, 3e et 2nde France ; après la médiane) ----------
+  // 11 valeurs entières de 0 à 20 (poignées) : avec 11 valeurs, Q1 = 3e, médiane = 6e, Q3 = 9e valeur triée, dans les deux
+  // conventions (moitiés en Suisse ; rangs n/4 et 3n/4 arrondis au-dessus en France) ; la règle affichée suit le profil.
+  // Jamais 3 ; 9 ; 15 ; 4 ni 2 ; 4 ; 5 ; 7 ; 9 ; 12 ; 15 (défis).
+  const boite = (box) => {
+    const X = (v) => 20 + v * 14, AX = 150, st = { v: [1, 3, 4, 6, 7, 8, 10, 11, 13, 16, 18], n: 0, ext: false };
+    box.innerHTML = `<p class="vz-sens">La boîte à moustaches résume une série : déplace des valeurs et regarde ce qui bouge.</p>
+      <svg class="fig vz-fig" viewBox="0 52 320 170" role="img" aria-label="onze valeurs sur un axe et leur boîte à moustaches" style="touch-action:none"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const res = () => { const t = st.v.slice().sort((a, b) => a - b); return { t, min: t[0], q1: t[2], me: t[5], q3: t[8], max: t[10] }; };
+    const ctl = { st, kind: "boite", res, X };
+    const draw = () => {
+      const R = res(), fx = FX();
+      let g = "";
+      for (let v = 0; v <= 20; v++) g += `<line x1="${X(v)}" y1="${AX - (v % 5 ? 3 : 6)}" x2="${X(v)}" y2="${AX + (v % 5 ? 3 : 6)}" style="stroke:var(--ink-soft);stroke-width:1"/>` + (v % 5 ? "" : TC(X(v), AX + 18, v, 10.5, "var(--ink-soft)", 700));
+      g += `<line x1="${X(0) - 6}" y1="${AX}" x2="${X(20) + 6}" y2="${AX}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+      const pile = {}, cnt = {}; st.v.forEach((v) => (cnt[v] = (cnt[v] || 0) + 1));
+      const pas = Math.min(13, 80 / Math.max(1, Math.max(...Object.values(cnt)) - 1));
+      const ordre = st.v.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      ordre.forEach(([v, i], rang) => { const k = (pile[v] = (pile[v] || 0) + 1) - 1, y = AX - 12 - k * pas, col = rang === 5 ? ROUGE : rang === 2 || rang === 8 ? ORF : BLEU;
+        g += `<g data-h="p${i}" class="vz-pt" data-v="${v}" style="cursor:grab;touch-action:none"><circle cx="${X(v)}" cy="${y}" r="14" fill="transparent"/><circle cx="${X(v)}" cy="${y}" r="5.5" style="fill:${col};stroke:#fff;stroke-width:1.2"/></g>`; });
+      // boîte
+      const yb = 198;
+      g += `<line class="vz-mous" x1="${X(R.min)}" y1="${yb}" x2="${X(R.q1)}" y2="${yb}" style="stroke:var(--ink);stroke-width:1.8"/><line class="vz-mous" x1="${X(R.q3)}" y1="${yb}" x2="${X(R.max)}" y2="${yb}" style="stroke:var(--ink);stroke-width:1.8"/>`;
+      g += `<line x1="${X(R.min)}" y1="${yb - 7}" x2="${X(R.min)}" y2="${yb + 7}" style="stroke:var(--ink);stroke-width:1.8"/><line x1="${X(R.max)}" y1="${yb - 7}" x2="${X(R.max)}" y2="${yb + 7}" style="stroke:var(--ink);stroke-width:1.8"/>`;
+      g += `<rect class="vz-boite" x="${X(R.q1)}" y="${yb - 12}" width="${X(R.q3) - X(R.q1)}" height="24" style="fill:${OR};fill-opacity:.25;stroke:${ORF};stroke-width:2"/>`;
+      g += `<line class="vz-med" x1="${X(R.me)}" y1="${yb - 12}" x2="${X(R.me)}" y2="${yb + 12}" style="stroke:${ROUGE};stroke-width:3"/>`;
+      svg.innerHTML = g;
+      const regle = fr() ? "Q1 : la 3e valeur (rang 11 ÷ 4 = 2,75, arrondi à 3) ; Q3 : la 9e (rang 33 ÷ 4 = 8,25, arrondi à 9)" : "Q1 : médiane des 5 valeurs du bas (la 3e) ; Q3 : médiane des 5 valeurs du haut (la 9e)";
+      const fin = st.n >= 4 && st.ext;
+      out.innerHTML = `<div>Série triée : ${R.t.map((v, r) => (r === 5 ? `<b style="color:${ROUGE}">${v}</b>` : r === 2 || r === 8 ? `<b style="color:${ORF}">${v}</b>` : v)).join(" ; ")}</div>`
+        + `<div>min <b class="vz-min">${R.min}</b> ; Q1 <b class="vz-q1" style="color:${ORF}">${R.q1}</b> ; médiane <b class="vz-me" style="color:${ROUGE}">${R.me}</b> ; Q3 <b class="vz-q3" style="color:${ORF}">${R.q3}</b> ; max <b class="vz-max">${R.max}</b></div><div>Écart interquartile : ${R.q3} − ${R.q1} = <b>${R.q3 - R.q1}</b></div>`
+        + `<div class="small">Médiane : la 6e des 11 valeurs. ${regle}.</div>`
+        + (st.der ? `<div class="small">Une valeur extrême a bougé : seules les moustaches changent, la boîte et la médiane restent.</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>La boîte va de Q1 à Q3 et contient environ la moitié des valeurs ; la médiane les partage en deux.</b> Les valeurs extrêmes ne font bouger que les moustaches : la médiane et les quartiles résistent aux valeurs exceptionnelles, contrairement à la moyenne.</div>`
+          : `<div class="small muted">Glisse les points sur l'axe : essaie de déplacer le plus grand ou le plus petit, puis une valeur du milieu.</div>`);
+    };
+    const setV = (i, v) => {
+      v = cl(Math.round(+v), 0, 20); if (st.v[i] === v) return;
+      const R0 = res(); st.der = false; const ext = (st.v[i] === R0.min || st.v[i] === R0.max) && (v <= R0.q1 || v >= R0.q3);
+      st.v[i] = v; st.n++; const R = res(); if (ext && R.q1 === R0.q1 && R.me === R0.me && R.q3 === R0.q3) st.ext = st.der = true; draw();
+    };
+    poignees(svg, (id, x) => setV(+id.slice(1), (x - 20) / 14));
+    Object.assign(ctl, { setV }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { boite });
 })();
