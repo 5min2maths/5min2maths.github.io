@@ -137,7 +137,9 @@ function jjSais(L) {
 function jjCourt(L) {
   L = String(L || "").replace(/\u{1D465}/gu, "x"); if (L.length <= 100) return null;
   /* 07.12 nuit (2e ronde : « À partir des connaissances suivantes … ») : une tête « … suivantes : » annonce une liste ; on garde la liste */
-  const h = /^(.{0,80}?(?:suivantes?|suivants?|ci-dessous))\s*:\s*(.+)$/s.exec(L); if (h) { const r = h[2][0].toUpperCase() + h[2].slice(1); return r.length <= 100 ? r : jjCourt(r) || r; }
+  const h = /^(.{0,80}?(?:suivantes?|suivants?|ci-dessous))\s*:\s*(.+)$/s.exec(L); if (h) { /* 07.12 (4e ronde, n° 5 : « - le théorème de Thalès… ») : puces de liste retirées, éléments séparés par « ; » */
+    const items = h[2].split(/\s*(?:^|\n|\s)[-–•]\s+/).map((x) => x.trim().replace(/[;,.]$/, "")).filter(Boolean), b = items.length > 1 ? items.join(" ; ") : (items[0] || h[2]).replace(/^[-–•]\s*/, "");
+    const r = b[0].toUpperCase() + b.slice(1); return r.length <= 100 ? r : jjCourt(r) || r; }
   const m = /^(.{25,}?)\s*(?:;|\s:\s|\s\(|\.\s)/.exec(L); let c = m && m[1].length <= 95 ? m[1] : L.slice(0, 90).replace(/\s+\S*$/, "");
   c = c.replace(/[,;:\s]+$/, ""); return c.length < L.length ? c + " …" : null;
 }
