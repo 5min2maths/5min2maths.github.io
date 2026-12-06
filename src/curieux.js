@@ -3055,6 +3055,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de pages (arrondi au-dessus)", value: v },
         reveal: M(N(ch) + " \\div " + N(p) + " \\approx " + N(ch / p, 1)) + ", donc " + T(v) + " pages : une pile de plusieurs livres épais pour un seul nombre ! Les chiffres d'une puissance de 2 se comptent sans la calculer : " + M("2^{n}") + " a environ " + M("n \\cdot 0{,}30103") + " chiffres, car " + M("2 \\approx 10^{0{,}30103}") + "." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 56) =====================
+  add({ key: "valise", fam: "paradoxe", uses: ["pyth"], outil: "le théorème de Pythagore, deux fois : diagonale du fond, puis diagonale de la boîte (√(L² + l² + h²)).",
+    make() {
+      const [L, l, h] = pk([[55, 40, 20], [70, 45, 25], [60, 40, 25], [75, 50, 30]]), d = Math.round(Math.sqrt(L * L + l * l + h * h) * 10) / 10, u = Math.floor((Math.sqrt(L * L + l * l + h * h) - 1) / 5) * 5;
+      return { titre: "Le parapluie dans la valise", q: "Une valise mesure (à l'intérieur) " + M(L + "\\ \\text{cm}") + " de long, " + M(l + "\\ \\text{cm}") + " de large et " + M(h + "\\ \\text{cm}") + " d'épaisseur. Tu veux y glisser un parapluie pliable de " + M(u + "\\ \\text{cm}") + " de long.",
+        bet: { q: "Le parapluie, plus long que la valise, peut-il y entrer ?", choices: ["Non, il est plus long que la valise", "Oui, en le mettant en biais d'un coin à l'autre"], good: 1 },
+        calc: { label: "Plus grande longueur possible dans la valise (en cm, au dixième)", value: d, round: 0.1 },
+        reveal: "Diagonale du fond : " + M("\\sqrt{" + L + "^2 + " + l + "^2} \\approx " + N(Math.sqrt(L * L + l * l), 1)) + " cm. Puis, de ce coin jusqu'au coin opposé du couvercle : " + M("\\sqrt{" + L + "^2 + " + l + "^2 + " + h + "^2} \\approx " + N(d)) + " cm. Un objet de " + u + " cm, plus long que la valise, y entre en biais !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
