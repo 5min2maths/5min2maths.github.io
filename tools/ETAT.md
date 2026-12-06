@@ -64,6 +64,13 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 soir — Trésors cachés, lot 3 (branche agent/contenu, À FUSIONNER ; rapport `archive/contenu_tresors3_06-12.md`)
+- src/curieux.js seulement : 170 → 210 trésors. Arnaque +8, paradoxe +11, Estime +9, Énigme +10, Tous les jours +2 (quotidien réduit).
+- Uses peu servis : thales 3, echelle 3, diagr 2, sys2 2, simil, trigo, eq1 ; sci 7, vol 5. Dès la 9e sans notion : 6 énigmes ;
+  10 de plus avec une notion de 9e (prop, diagr, vol, decdiv) en cours.
+- Tests : explo, hc_contenu, enonces, revues_eleves verts ; test_nom ok. Captures 360 px (10) : 5min2maths-presentation/controle/tresors_06-12_lot3/.
+- Poids : curieux.js 67,3 → 83,9 Ko gzip (+16,6), paquet « x » (à la demande) : signalé.
+
 ## /contenu 06.12 soir — le contenu en parcours d'élèves (branche agent/contenu, À FUSIONNER avant la publication ; rapport `archive/contenu_parcours_06-12.md`)
 - Séances simulées (Engine, 9 profils CH 9e–2e Coll. et FR 5e–1re × faible/moyen/fort, 5 jours, beaucoup d'erreurs) + À polir,
   Jour J, « À toi » des 20 dernières histoires et 40 derniers trésors : ≈ 6 000 questions contrôlées (outil tests/_parcours_contenu, non suivi).
