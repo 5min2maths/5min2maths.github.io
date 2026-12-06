@@ -230,6 +230,7 @@ const HINT_VAR = {
   racprop: [
     [/^(simplifier|extraire-grand)$/, "Cherche le plus grand carré parfait qui divise le nombre sous la racine : √(a² · b) = a√b."],
     [/^extraire-cubique/, "Cherche le plus grand cube parfait qui divise le nombre : ∛(a³ · b) = a∛b (le signe reste)."],
+    [/^encadrer-cubique/, "Cherche les deux cubes d'entiers consécutifs qui entourent le nombre (10³ = 1 000, 20³ = 8 000…) ; s'il est négatif, encadre son opposé puis remets le signe : l'ordre s'inverse."], /* 06.12 : commentaires de l'auteur (encadrer ≠ propriétés) */
     [/^somme/, "Simplifie chaque racine, puis additionne seulement les racines semblables (même nombre sous la racine)."],
     [/^(produit-radicaux|produit-cubique|quotient|quotient-radicaux|prod-quot)$/, "√a · √b = √(a · b) et √a ÷ √b = √(a ÷ b) : regroupe sous une seule racine, puis simplifie."],
     [/^carre-radical$/, "(a√b)² = a² · b."],

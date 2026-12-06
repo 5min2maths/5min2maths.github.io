@@ -111,5 +111,18 @@ try {
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.slice(0, 12).join("\n") : "ok chapitre en classe : " + log.join(" | ");
 });
+Lot.section("rappel_ctx", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+/* 06.12 (commentaires de l'auteur, racprop-1-zni / lecon-racprop) : rappel de cours PROPRE À LA FORME (RAPPEL_CTX, app.js) en tête
+   du rappel : une question « encadrer une racine cubique » ouvre sur la méthode d'encadrement, pas sur les propriétés. */
+const f = []; let n = 0;
+try {
+  state = Engine.newState({ system: "CH", grade: 12, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+  for (let s = 1; s < 400 && n < 5; s++) { let q; try { q = Engine.make(state, "racprop", 1, s); } catch (e) { continue; }
+    if (q && /^encadrer-cubique/.test(q.ctx || "")) { n++; const h = lessonDetails(q.id, q); if (!/encadrer une racine cubique/.test(h) || h.indexOf("rappel-ctx") > h.indexOf("Les racines")) f.push("rappel non adapté " + q.id); }
+    else if (q && q.ctx && !/^encadrer/.test(q.ctx) && /rappel-ctx/.test(lessonDetails(q.id, q))) f.push("rappel d'encadrement sur " + q.ctx); }
+  if (n < 2) f.push("trop peu de questions d'encadrement tirées : " + n);
+} catch (e) { f.push("EXC " + e.message); }
+document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.join(" | ") : "ok rappel propre à la forme (" + n + " encadrements)";
+});
 Lot.lance();
 </script>

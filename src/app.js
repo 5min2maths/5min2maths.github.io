@@ -1916,7 +1916,15 @@ function retiensHtml(L) {
   const ex = L.exemple || [];
   return `<div class="rule"><b>À retenir</b>${rule}</div>${ex.length ? `<details class="lx lx-ex"><summary>${ex.length > 1 ? "Voir des exemples" : "Voir un exemple"}</summary><div class="ex-list">${ex.map((e) => `<div>${e}</div>`).join("")}</div></details>` : ""}${L.piege ? `<details class="lx lx-trap"><summary>Le piège</summary><div class="trap"><b>Piège</b> · ${L.piege}</div></details>` : ""}`;
 }
-const lessonDetails = (id) => (LESSONS[id] ? `<details class="lesson" data-id="${id}"><summary>📖 Rappel de cours</summary><div class="stack">${lessonBody(id)}</div></details>` : "");
+/* 06.12 (commentaires de l'auteur, racprop-1-zni et lecon-racprop : « Rappel pas adapté : ici on doit ENCADRER une racine, pas
+   travailler avec les propriétés » ; « il faut donner une méthode pour encadrer ») : rappel PROPRE À LA FORME, en tête du rappel de
+   cours de la notion, choisi par le ctx de la question (1re expression régulière qui convient). Méthode + exemple, jamais la réponse. */
+const RAPPEL_CTX = {
+  racprop: [[/^encadrer-cubique/, "<b>Pour cette question : encadrer une racine cubique.</b><ol class=\"small\"><li>Repère les cubes : 1 ; 8 ; 27 ; 64 ; 125 ; 216 ; 343 ; 512 ; 729 ; 1'000 ; et \\(10^3 = 1\\text{'}000\\), \\(20^3 = 8\\text{'}000\\), \\(30^3 = 27\\text{'}000\\).</li><li>Cherche les deux cubes d'entiers <b>consécutifs</b> qui entourent le nombre : \\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\).</li><li>Nombre négatif : encadre d'abord son opposé, puis remets le signe <b>et inverse l'ordre</b> : \\(-5 < \\sqrt[3]{-100} < -4\\).</li></ol>"]],
+};
+const rappelCtx = (id, q) => { const L = q && q.ctx && RAPPEL_CTX[id] && RAPPEL_CTX[id].find(([r]) => r.test(q.ctx)); return L ? `<div class="card flat rappel-ctx">${frLocalSafe(L[1])}</div>` : ""; };
+const frLocalSafe = (t) => (typeof frLocal === "function" && state && state.profile && state.profile.system === "FR" ? frLocal(t) : t); /* milliers : \\text{'} en Suisse, espace fine en France */
+const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id="${id}"><summary>📖 Rappel de cours</summary><div class="stack">${rappelCtx(id, q)}${lessonBody(id)}</div></details>` : "");
 // review : leçon rouverte depuis « Mes compétences » (pas une nouvelle notion), retour à cet écran.
 // track = false : consultation par lien (#l-…, contrôle de l'auteur), rien n'est envoyé.
 // opts (25.11, séance de 5 minutes) : { short: défis facultatifs (Devine puis Retiens), eyebrow: étape de la séance }.
@@ -2738,7 +2746,7 @@ function renderProblem(q, opt) {
   <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
   <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
-  ${lessonDetails(q.id)}
+  ${lessonDetails(q.id, q)}
   ${q.aid ? `<p class="small aid-plan">🪜 ${escT(q.aid.plan)}</p>` /* 28.11 : aide des élèves faibles (Engine.weeklyAid) */ : ""}
   ${q.parts.map((p, i) => `<div class="answer part" data-i="${i}"><label for="p${i}"><b>${p.label}</b>${exactNote(p.spec, p.label) ? ` <span class="small muted">${p.spec.kind === "set" ? "(« ; » entre les solutions, ∅ s'il n'y en a pas)" : "(valeur exacte)"}</span>` : ""} <span class="mk" id="mk${i}"></span></label>${q.aid && q.aid.parts[i] ? `<details class="aid small"><summary>Coup de pouce</summary>${escT(q.aid.parts[i])}</details>` : ""}
     <input id="p${i}" class="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" enterkeyhint="${i < q.parts.length - 1 ? "next" : "done"}"><div class="preview" id="pv${i}"></div>${i < q.parts.length - 1 ? `<button type="button" class="btn-ghost small next-part" data-i="${i}">partie suivante ↓</button>` : ""}</div>`).join("")}
@@ -2881,7 +2889,7 @@ function renderQuestion(q, opt) {
   <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
-  ${opt.single ? "" : lessonDetails(q.id)}
+  ${opt.single ? "" : lessonDetails(q.id, q)}
   ${opt.example && !opt.single ? '<div class="ex-inline"><button type="button" class="btn-ghost small ex-btn" id="exbtn">📖 Voir un exemple</button><div id="exbox"></div></div>' : "" /* 30.11 : exemple résolu, pour tous */}
   <div class="answer"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="prev"></div>
