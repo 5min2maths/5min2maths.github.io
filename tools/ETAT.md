@@ -11,6 +11,9 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Réglages, carte « Mes questions » : « Plus de défi » Non / Oui, Non par défaut, une phrase ; rien à l'inscription ; clé
   `state.profile.plusDefi`. Moteur : +130 sur la cible (plan du jour, difficulty()), pas sur tadj ni les garde-fous ;
   préparation du test et Jour J inchangés ; plafond 4. Sans l'option : parcours simulés identiques (même graine).
+- **06.12 soir, correctif (63bec79)** : option EN PAUSE tant que l'élève est en difficulté (`Engine.struggling`, plancher compris), elle
+  reprend quand ça va mieux ; tests/plusdefi.html le vérifie (même cible que sans l'option). Série adaptivite, plusdefi, progression,
+  recalcul 3–4, fumée : verte.
 - **Fusion avec agent/contenu : pas de conflit attendu** (la ligne MA2_ELO de difficulty() n'est pas touchée ; cumul MA2 + défi
   automatique). Test permanent tests/plusdefi.html (lié à src/engine.js dans tools/tests_rapides.txt).
 - Captures 360 px CH / FR / sombre : `5min2maths-presentation/controle/plusdefi_06-12/`. **Poids SIGNALÉ** : +1 Ko gzip au-dessus du plafond pour 9, 10, 13, fr11, fr12 (en plus des 8 du lot 5) : poids.html rouge pour 13 classes, plafonds non relevés, à trancher à la fusion. --rapide : 47 pages vertes sauf poids.html.

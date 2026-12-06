@@ -37,3 +37,10 @@ Décision de l'enseignant : une option « Plus de défi » dans les Réglages, p
   à 5 classes de plus : 9 (1112 > 1111), 10 (1328 > 1327), 13 (1607 > 1606), fr11 (2030 > 2029), fr12 (2023 > 2022). Avec les
   8 du lot 5 (dont 11 et 12 déjà au-dessus sur master) : tests/poids.html rouge pour 13 classes, à trancher à la fusion.
 - Suite --rapide (47 pages, ordre, syntaxe, nom) : **tout vert sauf poids.html** (ci-dessus). tests/plusdefi.html vert.
+
+## Correctif du 06.12 soir (commit 63bec79, demande du coordinateur)
+Chez l'élève faible, tadj était en butée et la cible restait 170 plus haut : contraire à la phrase affichée. Désormais
+`plusDefiElo(state)` vaut 0 tant que `Engine.struggling(state)` est vrai (underFloor inclus) ; l'option reprend quand ça va mieux.
+tests/plusdefi.html (D bis) : en 11e, 1re et MP1, un élève en difficulté avec l'option a exactement la même cible (difficulty et plan
+du jour, même graine) qu'un élève sans l'option ; sous le plancher aussi ; un élève qui réussit retrouve l'effet de l'option.
+Série adaptivite, plusdefi, progression, recalcul 3–4, fumée : verte.
