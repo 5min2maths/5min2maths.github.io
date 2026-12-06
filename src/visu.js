@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -151,6 +151,8 @@ VISU.lesson.ineq2 = "signe";
 VISU.lesson.euclide = "hauteur";
 // 06.12 (lot 5) : systèmes d'inéquations (sysineq : 1re Collège) : deux zones et leur partie commune
 VISU.lesson.sysineq = "zones";
+// 06.12 (lot 5) : graphe d'une fonction ou non (graphefct : 1re Collège) : la règle verticale
+VISU.lesson.graphefct = "verticale";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5121,4 +5123,53 @@ VISU._h = (() => {
     Object.assign(ctl, { set, sens, large }); note(); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { zones });
+
+  // ---------- L5-6. Graphe d'une fonction : la règle verticale (graphefct : 1re Collège) ----------
+  // Une règle verticale x = k balaie la fenêtre (curseur ou poignée) ; ses points communs avec la courbe s'allument. Deux points
+  // sur une même verticale : un x aurait deux images, ce n'est pas le graphe d'une fonction. Cinq courbes : parabole, cercle,
+  // demi-cercle, parabole couchée, hyperbole (deux morceaux). Cercle de rayon 3 : jamais le rayon 5 ni x = 3 du défi (x² + y² = 25).
+  const VER = {
+    par: { t: "parabole", f: true, y: (k) => [k * k / 2 - 2], d: (X, Y) => { const p = []; for (let x = -5; x <= 5.001; x += 0.1) p.push([X(x), Y(x * x / 2 - 2)]); return [p]; } },
+    cer: { t: "cercle", f: false, y: (k) => (Math.abs(k) < 3 ? [Math.sqrt(9 - k * k), -Math.sqrt(9 - k * k)] : Math.abs(k) === 3 ? [0] : []), d: (X, Y) => { const p = []; for (let a = 0; a <= 360; a += 4) p.push([X(3 * Math.cos(a * D)), Y(3 * Math.sin(a * D))]); return [p]; } },
+    demi: { t: "demi-cercle", f: true, y: (k) => (Math.abs(k) <= 3 ? [Math.sqrt(9 - k * k)] : []), d: (X, Y) => { const p = []; for (let a = 0; a <= 180; a += 4) p.push([X(3 * Math.cos(a * D)), Y(3 * Math.sin(a * D))]); return [p]; } },
+    cou: { t: "couchée", f: false, y: (k) => (k > -2 ? [Math.sqrt(2 * (k + 2)), -Math.sqrt(2 * (k + 2))] : k === -2 ? [0] : []), d: (X, Y) => { const p = []; for (let y = -3.6; y <= 3.601; y += 0.1) p.push([X(y * y / 2 - 2), Y(y)]); return [p]; } },
+    hyp: { t: "hyperbole", f: true, y: (k) => (k ? [3 / k] : []), d: (X, Y) => { const a = [], b = []; for (let x = 0.7; x <= 5.001; x += 0.05) { a.push([X(x), Y(3 / x)]); b.push([X(-x), Y(-3 / x)]); } return [a, b]; } } };
+  const verticale = (box) => {
+    const X = (x) => 160 + x * 24, Y = (y) => 106 - y * 24; // même échelle : le cercle est rond
+    const st = { m: "par", k: -4, vus: [], max: 0, kmax: null };
+    box.innerHTML = `<p class="vz-sens">Une courbe est le graphe d'une fonction si aucune droite verticale ne la coupe deux fois : un x, une image au plus.</p>
+      <div class="seg vz-mode" role="group" aria-label="courbe" style="flex-wrap:wrap">${Object.entries(VER).map(([k, o], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${o.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 216" role="img" aria-label="courbe et droite verticale qui la balaie" style="touch-action:none"></svg>
+      ${range("vz-k", "Fais glisser la règle verticale", -5, 5, 0.25, st.k)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-k input");
+    const ys = () => VER[st.m].y(st.k);
+    const verdict = () => (st.max >= 2 ? false : Math.min(...st.vus) <= -4 && Math.max(...st.vus) >= 4 ? true : null);
+    const ctl = { st, kind: "verticale", VER, ys, verdict };
+    const draw = () => {
+      const M = VER[st.m], k = st.k, y = ys();
+      let g = "";
+      for (let v = -5; v <= 5; v++) g += L(X(v), Y(4.2), X(v), Y(-4.2), "f-grid", 0.5);
+      for (let v = -4; v <= 4; v++) g += L(X(-5.3), Y(v), X(5.3), Y(v), "f-grid", 0.5);
+      g += L(X(-5.5), Y(0), X(5.5), Y(0), "f-line", 1.2) + L(X(0), Y(4.3), X(0), Y(-4.3), "f-line", 1.2);
+      for (const v of [-4, -2, 2, 4]) g += T(X(v), Y(0) + 13, nb(v), "middle", 9.5, "f-txt muted");
+      for (const p of M.d(X, Y)) g += `<polyline points="${P(p.filter(([a, b]) => b > 2 && b < 206))}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      const col = y.length >= 2 ? ROUGE : VERT;
+      g += `<line x1="${X(k).toFixed(1)}" y1="6" x2="${X(k).toFixed(1)}" y2="202" class="vz-regle" style="stroke:${col};stroke-width:2.4;stroke-dasharray:6 3"/>`;
+      for (const v of y) if (Math.abs(v) <= 4.3) g += pt([X(k), Y(v)], 6, col, "vz-inter");
+      g += poig("k", X(k), 196);
+      g += fond(X(k) + (k > 2 ? -82 : 8), 8, 74, 18) + TC(X(k) + (k > 2 ? -45 : 45), 21, y.length + (y.length > 1 ? " points" : " point"), 11.5, col, 800);
+      svg.innerHTML = g;
+      const v = verdict(), hors = y.some((t) => Math.abs(t) > 4.3);
+      out.innerHTML = `<div>x = ${nb(k)} : <b style="color:${col}">${y.length}</b> point${y.length > 1 ? "s" : ""} de la courbe sur cette verticale${y.length ? " (y = " + y.map((t) => nb(t, 2)).join(" ou y = ") + ")" : ""}${hors ? ", hors de la fenêtre" : ""}${!y.length && st.m === "hyp" ? " : 0 n'a pas d'image" : ""}</div>`
+        + (v === false ? `<div class="small vz-fin"><b class="vz-v">Pas le graphe d'une fonction</b> : en x = ${nb(st.kmax)}, la verticale coupe la courbe en deux points, donc deux images pour le même x.</div>`
+          : v === true ? `<div class="small vz-fin"><b class="vz-v">Graphe d'une fonction</b> : partout, la verticale coupe la courbe en un point au plus${st.m === "hyp" ? " (même en deux morceaux)" : st.m === "demi" ? " (seule la moitié du haut est gardée)" : ""}.</div>`
+            : `<div class="small muted">Balaie toute la fenêtre, de −4 à 4 : la règle coupe-t-elle la courbe deux fois quelque part ?</div>`);
+      if (+rk.value !== k) rk.value = k;
+    };
+    const set = (k) => { st.k = cl(Math.round(+k * 4) / 4, -5, 5); if (!st.vus.includes(st.k)) st.vus.push(st.k); const n = ys().length; if (n > st.max) { st.max = n; st.kmax = st.k; } draw(); };
+    const mode = (m) => { st.m = m; st.vus = []; st.max = 0; st.kmax = null; presse(box, ".vz-mode", m); set(st.k); };
+    segOn(box, ".vz-mode", mode); rk.addEventListener("input", () => set(rk.value)); poignees(svg, (id, x) => set((x - 160) / 24));
+    Object.assign(ctl, { set, mode }); set(st.k); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { verticale });
 })();
