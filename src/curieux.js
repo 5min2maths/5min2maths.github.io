@@ -2029,6 +2029,47 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de soirs nécessaires", value: v },
         reveal: "Durée de lecture : " + M(N(m) + " \\div " + w + " " + (Number.isInteger(t) ? "=" : "\\approx") + " " + N(t, 1)) + " minutes. À " + j + " minutes par soir : " + M(N(t, 1) + " \\div " + j + " \\approx " + N(t / j, 2)) + ", donc " + v + " soirs (on arrondit au-dessus : le dernier soir n'est pas complet)." };
     } });
+  // ===================== 06.12 soir (session principale, lot 9) =====================
+  add({ key: "feuille", fam: "fermi", uses: ["decdiv"], outil: "la division : épaisseur d'une feuille = épaisseur de la pile ÷ nombre de feuilles.",
+    make() {
+      const [n, h] = pk([[500, 5], [500, 4.8], [250, 2.5], [400, 4.4]]), v = Math.round((h * 10 * 1000) / n) / 1000;
+      return { titre: "L'épaisseur d'une feuille", q: "Une ramette de " + n + " feuilles de papier mesure " + M(N(h) + "\\ \\text{cm}") + " d'épaisseur. Impossible de mesurer une seule feuille à la règle… mais on peut calculer.",
+        bet: { q: "Quelle est l'épaisseur d'une feuille ?", choices: ["Environ 1 mm", "Environ un dixième de millimètre", "Environ un centième de millimètre"], good: 1 },
+        calc: { label: "Épaisseur d'une feuille (en mm, au millième)", value: v, range: [Math.round(v * 900) / 1000, Math.round(v * 1100) / 1000] },
+        reveal: M(N(h) + "\\ \\text{cm} = " + N(h * 10) + "\\ \\text{mm}") + ", et " + M(N(h * 10) + " \\div " + n + " = " + N(v)) + " mm. Pour mesurer une chose trop petite, on en mesure beaucoup à la fois, puis on divise : c'est ainsi qu'on mesure aussi l'épaisseur d'un cheveu ou d'une pièce." };
+    } });
+  add({ key: "spaghetti", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions : longueur totale = nombre de brins × longueur d'un brin.",
+    make() {
+      const g = pk([500, 1000]), b = pk([0.8, 1, 1.2]), L = pk([25, 26]), n = Math.round(g / b), v = Math.round((n * L) / 100);
+      return { titre: "Le paquet de spaghettis", q: "Un paquet de spaghettis pèse " + M(N(g) + "\\ \\text{g}") + ". Un spaghetti sec pèse environ " + M(N(b) + "\\ \\text{g}") + " et mesure " + M(N(L) + "\\ \\text{cm}") + ". On met tous les spaghettis du paquet bout à bout.",
+        bet: { q: "Quelle longueur obtient-on ?", choices: ["Environ 10 m", "Une centaine de mètres ou plus", "Plus de 10 km"], good: 1 },
+        calc: { label: "Longueur totale (en m)", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
+        reveal: "Nombre de brins : " + M(N(g) + " \\div " + N(b) + " \\approx " + N(n)) + ". Longueur : " + M(N(n) + " \\cdot " + L + " = " + N(n * L)) + " cm, soit environ " + T(v) + " m, la longueur d'un terrain de football ou plus !" };
+    } });
+  add({ key: "sondage", fam: "arnaque", uses: ["rac"], outil: "la racine carrée : la marge d'erreur d'un sondage vaut environ 1 ÷ √n ; pour la diviser par 2, il faut 4 fois plus de personnes.",
+    make() {
+      const n = pk([100, 400, 625, 1000, 2500]), v = Math.round(1000 / Math.sqrt(n)) / 10, p = pk([51, 52, 53]);
+      return { titre: "Le sondage serré", q: "Un sondage interroge " + T(n) + " personnes au hasard. Résultat : " + pc(p) + " pour le oui. Le journal titre : « Le oui va gagner ! » La marge d'erreur d'un tel sondage vaut environ " + M("\\frac{1}{\\sqrt{n}}") + ", où n est le nombre de personnes interrogées.",
+        bet: { q: "Le titre du journal est-il justifié ?", choices: ["Oui, " + p + " % c'est plus de la moitié", "Non, c'est dans la marge d'erreur", "Oui, si la marge est de 1 %"], good: p - v > 50 ? 0 : 1 },
+        calc: { label: "Marge d'erreur (en points de %, au dixième)", value: v, round: 0.1 },
+        reveal: M("\\frac{1}{\\sqrt{" + N(n) + "}} = \\frac{1}{" + N(Math.sqrt(n), 1) + "} \\approx " + N(v / 100, 3)) + ", soit environ " + pc(v) + ". Le vrai résultat est donc probablement entre " + pc(Math.round((p - v) * 10) / 10) + " et " + pc(Math.round((p + v) * 10) / 10) + " : " + (p - v > 50 ? "le oui reste au-dessus de 50 %, le titre se défend." : "le non pourrait très bien gagner. Le titre est trompeur.") };
+    } });
+  add({ key: "coupes", fam: "enigme", uses: [], outil: "la régularité : la n-ième coupe droite croise au plus les n − 1 précédentes et ajoute au plus n morceaux.",
+    make() {
+      const n = pk([3, 4, 5, 6, 7]), v = (n * (n + 1)) / 2 + 1;
+      return { titre: "Une crêpe en morceaux", q: "Avec " + n + " coupes bien droites (sans déplacer les morceaux), tu veux découper une grande crêpe ronde en un <b>maximum</b> de morceaux, pas forcément égaux.",
+        bet: { q: "Combien de morceaux au maximum ?", choices: ["Le double du nombre de coupes : " + 2 * n, "Plus que le double", "Moins que le double"], good: v > 2 * n ? 1 : v === 2 * n ? 0 : 2 },
+        calc: { label: "Nombre maximal de morceaux", value: v },
+        reveal: "1 coupe : 2 morceaux. Chaque nouvelle coupe croise toutes les précédentes et ajoute un morceau de plus que la précédente : 2, 4, 7, 11, 16, 22, 29… Avec " + n + " coupes : " + M("1 + 1 + 2 + \\dots + " + n + " = 1 + \\frac{" + n + " \\cdot " + (n + 1) + "}{2} = " + v) + ". Les parts sont très inégales : c'est un maximum, pas un partage équitable !" };
+    } });
+  add({ key: "ampoule", fam: "quotidien", uses: ["decmul"], outil: "l'énergie : puissance (W) × durée (h) = énergie (Wh) ; 1 kWh = 1'000 Wh.",
+    make() {
+      const P = pk([40, 60, 75]), L = pk([6, 8, 10]), h = pk([3, 4, 5]), v = Math.round(((P - L) * h * 365) / 100) / 10;
+      return { titre: "Changer une ampoule", q: "Une ancienne ampoule de " + M(N(P) + "\\ \\text{W}") + " est remplacée par une ampoule LED de " + M(N(L) + "\\ \\text{W}") + " qui éclaire autant. Elle est allumée " + h + " heures par jour, toute l'année.",
+        bet: { q: "Combien d'énergie économise-t-on en un an ?", choices: ["Quelques kWh", "Entre 20 et 200 kWh", "Plusieurs milliers de kWh"], good: 1 },
+        calc: { label: "Énergie économisée en un an (en kWh, au dixième)", value: v, round: 0.1 },
+        reveal: "Différence de puissance : " + M(N(P) + " - " + N(L) + " = " + N(P - L)) + " W. Par an : " + M(N(P - L) + " \\cdot " + h + " \\cdot 365 = " + N((P - L) * h * 365)) + " Wh, soit environ " + T(v) + " kWh. Pour une seule ampoule ! Multiplie par le nombre d'ampoules d'un logement." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
