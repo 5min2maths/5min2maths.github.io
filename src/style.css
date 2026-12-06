@@ -865,6 +865,9 @@ details.solfull summary { padding: 11px 0; margin-top: 0; }
 /* Clavier de calcul (réponse nombre, calcul tapé permis) : 6 colonnes, sans lettres ni « = » ni « ; ». */
 .keypad.k-calc { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .keypad.k-calc button { padding: 11px 0; font-size: 1.12rem; }
+/* 06.12 nuit (enseignant : « sur la calculatrice, sous ^ « puissance » est coupé ») : petits écrans, sous-titres des touches plus serrés */
+.keypad .ks-c { display: none; }
+@media (max-width: 430px) { .keypad .k-sub { font-size: .5rem; letter-spacing: -.02em; } .keypad:not(.k-calc) .ks-l { display: none; } .keypad:not(.k-calc) .ks-c { display: inline; } }
 /* Barre d'action fixe en bas pendant une question : bouton principal toujours à droite, au même endroit ; zone sûre des
    iPhone respectée ; la page garde en bas la place de la barre pour que le dernier champ et le clavier passent au-dessus. */
 .qbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--card); border-top: 1px solid var(--line);

@@ -2331,7 +2331,11 @@ const Engine = {
     const out = {};
     for (const [id, s] of Object.entries(state.notions)) {
       if (s.status !== "vu" && s.status !== "encours") continue;
-      const th = NOTIONS.find((n) => n.id === id).theme;
+      /* 06.12 nuit (commentaire de l'auteur, page-ton-point-de-depart, 3e française : « les noms de thèmes sont ceux de Suisse ») :
+         domaines du PER au CO seulement ; France → domaines des programmes (Nombres et calculs…) ; Collège, MP → chapitre du référentiel. */
+      const p = state.profile || {}, co = p.system !== "FR" && !(p.track === "mp") && (p.grade || 9) <= 11;
+      let th = NOTIONS.find((n) => n.id === id).theme;
+      if (!co) { try { th = p.system === "FR" ? "FRD." + frDomain(id) : this.themeKey(p, id) || th; } catch (e) {} }
       (out[th] = out[th] || []).push(s.m);
     }
     return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]));
