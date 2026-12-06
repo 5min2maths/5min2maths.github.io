@@ -3127,6 +3127,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Part de l'air du bord de mer (en %, arrondie à l'unité)", value: v, range: [v - 1, v + 1] },
         reveal: M(N(h) + " \\div 5\\text{'}500 \\approx " + N(h / 5500, 2)) + " fois la moitié : " + M("\\left(\\frac{1}{2}\\right)^{" + N(h / 5500, 2) + "} \\approx " + N(f, 2)) + ", soit environ " + pc(v) + ". " + (h > 8000 ? "C'est pourquoi les alpinistes de l'Everest emportent souvent de l'oxygène, et pourquoi la cabine d'un avion est pressurisée." : "C'est pourquoi on s'essouffle vite en haute montagne.") };
     } });
+  // ===================== 07.12 nuit (session principale, lot 64) =====================
+  add({ key: "fusee", fam: "paradoxe", uses: ["pct"], outil: "les pourcentages : part = partie ÷ total × 100.",
+    make() {
+      const [nom, tot, util, ou] = pk([["Saturn V (missions Apollo)", 2970, 45, "vers la Lune"], ["Saturn V (missions Apollo)", 2970, 140, "en orbite autour de la Terre"], ["Ariane 5", 780, 20, "en orbite basse"]]), v = Math.round((util / tot) * 1000) / 10;
+      return { titre: "Une fusée, c'est surtout du carburant", q: "Au décollage, la fusée " + nom + " pèse environ " + M(N(tot) + "\\ \\text{t}") + ". Elle peut envoyer environ " + M(util + "\\ \\text{t}") + " " + ou + ". Tout le reste (carburant, réservoirs, moteurs) est consommé ou largué en route.",
+        bet: { q: "Quelle part de la masse de départ arrive " + ou + " ?", choices: ["Environ la moitié", "Environ un quart", "Quelques pour cent au plus"], good: 2 },
+        calc: { label: "Part de la masse de départ (en %, au dixième)", value: v, round: 0.1 },
+        reveal: M("\\frac{" + util + "}{" + N(tot) + "} \\approx " + N(util / tot, 3)) + ", soit environ " + pc(v) + ". Pour emporter un peu de masse, il faut emporter du carburant… pour porter ce carburant, et ainsi de suite : c'est la tyrannie de la fusée." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
