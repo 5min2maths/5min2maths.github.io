@@ -3019,6 +3019,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Masse d'or pur (en g, au centième)", value: v, round: 0.01 },
         reveal: M("\\frac{" + k + "}{24} \\cdot " + m + " = " + N(v)) + " g, soit " + pc(Math.round((k / 24) * 1000) / 10) + " de la bague. Attention, le carat des bijoutiers n'a rien à voir avec le carat des diamants, qui est une masse (0,2 g)." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 52) =====================
+  add({ key: "papierpeint", fam: "quotidien", uses: ["decdiv"], outil: "la division avec arrondi au-dessus : bandes = périmètre ÷ largeur d'un lé ; rouleaux = bandes ÷ bandes par rouleau, toujours arrondis au nombre entier supérieur.",
+    make() {
+      const [L, l] = pk([[4, 3], [5, 3], [5, 4], [3, 3]]), h = pk([2.4, 2.5, 2.6]), P = 2 * (L + l), b = Math.ceil(P / 0.53), pr = Math.floor(10 / h), v = Math.ceil(b / pr);
+      return { titre: "Combien de rouleaux ?", q: "On tapisse les quatre murs d'une chambre de " + M(L + "\\ \\text{m}") + " sur " + M(l + "\\ \\text{m}") + ", haute de " + M(N(h) + "\\ \\text{m}") + " (on ne retire rien pour la porte et la fenêtre). Un rouleau de papier peint mesure " + M("10\\ \\text{m}") + " de long et " + M("53\\ \\text{cm}") + " de large ; on le découpe en bandes verticales de la hauteur du mur.",
+        bet: { q: "Suffit-il de diviser la surface des murs par la surface d'un rouleau ?", choices: ["Oui, c'est exact", "Non, il en faut un peu plus", "Non, il en faut un peu moins"], good: 1 },
+        calc: { label: "Nombre de rouleaux à acheter", value: v },
+        reveal: "Tour de la pièce : " + M("2 \\cdot (" + L + " + " + l + ") = " + P) + " m, soit " + M(P + " \\div 0{,}53 \\approx " + N(P / 0.53, 1)) + ", donc " + b + " bandes. Un rouleau donne " + M("10 \\div " + N(h) + " \\approx " + N(10 / h, 1)) + ", donc " + pr + " bandes entières (la chute ne sert à rien). Rouleaux : " + M(b + " \\div " + pr + " \\approx " + N(b / pr, 1)) + ", donc " + v + ". Par les surfaces (un rouleau couvre " + M("10 \\cdot 0{,}53 = 5{,}3\\ \\text{m}^2") + "), on trouverait seulement " + M(N(P * h) + " \\div " + N(5.3) + " \\approx " + N(P * h / 5.3, 1)) + " : les chutes coûtent cher !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
