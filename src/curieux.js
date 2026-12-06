@@ -2943,6 +2943,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre d'arbres (arrondi à l'unité)", value: v, range: [v - 1, v + 1] },
         reveal: "Émissions : " + M(e + " \\cdot " + N(d) + " = " + N(e * d)) + " g, soit " + M(N(kg) + "\\ \\text{kg}") + " par an. Arbres : " + M(N(kg) + " \\div " + a + " \\approx " + v) + ". Toute une petite forêt pour une seule voiture !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 48) =====================
+  add({ key: "octave", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : monter d'un demi-ton multiplie la fréquence par le même nombre r, avec r¹² = 2 ; n demi-tons : × rⁿ.",
+    make() {
+      const [n, nom] = pk([[3, "le do au-dessus"], [5, "le ré au-dessus"], [7, "le mi au-dessus"], [12, "le la de l'octave suivante"], [19, "le mi de l'octave suivante"]]), v = Math.round(440 * 2 ** (n / 12));
+      return { titre: "La gamme et les puissances", q: "Le la du diapason vibre à " + M("440\\ \\text{Hz}") + " (440 vibrations par seconde). Sur un piano, chaque touche (blanche ou noire) monte d'un demi-ton, et 12 demi-tons plus haut, la fréquence a exactement doublé. Chaque demi-ton multiplie donc la fréquence par le même nombre " + M("r") + ", avec " + M("r^{12} = 2") + ", soit " + M("r \\approx 1{,}0595") + ". On monte de " + n + " demi-tons, jusqu'à " + nom + ".",
+        bet: { q: "La fréquence augmente-t-elle de " + n + " fois le même nombre de hertz ?", choices: ["Oui, on ajoute toujours autant", "Non, les écarts grandissent en montant", "Non, les écarts diminuent en montant"], good: 1 },
+        calc: { label: "Fréquence atteinte (en Hz, arrondie à l'unité)", value: v, range: [v - 1, v + 1] },
+        reveal: M("440 \\cdot r^{" + n + "} = 440 \\cdot 2^{" + n + "/12} \\approx " + N(v)) + " Hz. On ne monte pas en ajoutant, on monte en multipliant : le premier demi-ton ajoute environ 26 Hz, mais un demi-ton une octave plus haut en ajoute environ 52. C'est pour cela que les cordes graves d'un piano sont bien plus longues que les aiguës." };
+    } });
+  add({ key: "doigtsbinaire", fam: "enigme", uses: ["puiss"], outil: "les puissances de 2 : avec n doigts levés ou baissés, il y a 2ⁿ positions, donc on compte de 0 à 2ⁿ − 1.",
+    make() {
+      const n = pk([5, 8, 10]), v = 2 ** n - 1;
+      return { titre: "Compter sur ses doigts", q: "D'habitude, on compte jusqu'à " + n + " sur " + (n === 5 ? "une main" : n + " doigts") + ". Mais on peut faire mieux : chaque doigt est <b>levé ou baissé</b>, et chaque position différente des doigts représente un nombre différent (tous baissés = 0). C'est ainsi que comptent les ordinateurs, en binaire.",
+        bet: { q: "Jusqu'à combien peut-on compter ainsi avec " + n + " doigts ?", choices: ["Jusqu'à " + 2 * n, "Jusqu'à quelques dizaines", "Bien plus loin"], good: n === 5 ? 1 : 2 },
+        calc: { label: "Plus grand nombre qu'on peut montrer", value: v },
+        reveal: "Chaque doigt a 2 positions : " + M("2^{" + n + "} = " + N(2 ** n)) + " positions en tout. Comme on commence à 0, on compte jusqu'à " + M(N(2 ** n) + " - 1 = " + N(v)) + ". Le pouce vaut 1, l'index 2, le majeur 4, l'annulaire 8… : chaque doigt vaut le double du précédent." };
+    } });
+  add({ key: "cesar", fam: "enigme", uses: ["sci"], outil: "la notation scientifique et le dénombrement : on multiplie les choix possibles (26 × 25 × 24 × … × 1).",
+    make() {
+      const t = pk([1, 1000, 1e6]), lab = t === 1 ? "une clé par seconde" : t === 1000 ? "mille clés par seconde" : "un million de clés par seconde", ans = 4.03e26 / t / 31557600, e = Math.floor(Math.log10(ans));
+      return { titre: "Le code secret de César", q: "Jules César chiffrait ses messages en décalant chaque lettre de 3 rangs (A devient D, B devient E…). Il n'y a que 25 décalages possibles : on les essaie tous en quelques minutes. Un code plus malin remplace chaque lettre par une autre lettre quelconque (toutes différentes) : il y a alors " + M("26 \\times 25 \\times 24 \\times \\dots \\times 1 \\approx 4 \\cdot 10^{26}") + " clés possibles. Un ordinateur essaie " + lab + ".",
+        bet: { q: "Combien de temps lui faut-il pour essayer toutes les clés ?", choices: ["Quelques heures", "Quelques années", "Bien plus que l'âge de l'Univers"], good: 2 },
+        calc: { label: "Durée en années : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
+        reveal: "Une année compte environ " + M("3{,}16 \\cdot 10^{7}") + " secondes. " + M("4 \\cdot 10^{26} \\div " + (t === 1 ? "1" : t === 1000 ? "10^{3}" : "10^{6}") + " \\div (3{,}16 \\cdot 10^{7}) \\approx " + N(ans / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " ans, alors que l'Univers a environ " + M("1{,}4 \\cdot 10^{10}") + " ans. Pourtant ce code se casse facilement : en français, la lettre la plus fréquente est le E. On compte les lettres du message chiffré, et on devine. Le nombre de clés ne suffit pas à faire un bon code !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
