@@ -14,6 +14,13 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Tle 2026-2027 = programme 2019 (le programme 2026 de Tle n'entre en vigueur qu'en 2027-2028) ; limites de polynôme en un point
   fini retirées en Tle. Maths complémentaires / expertes : hors périmètre.
 
+## /contenu 06.12 soir — MA2 se distingue toujours de MA1 (branche agent/contenu, PAS dans la publication du soir, à fusionner le 07.12 ; rapport `archive/contenu_ma1-ma2_06-12.md`)
+- Avant : 1re et 2e MA2 = MA1 en tout point ; 3e–4e : différence seulement par les notions MA2 (et les obliques).
+- Fait : isMA2 ; niveau tiré +65 Mathélo pour MA2 (toutes classes) ; Jour J MA2 au niveau 3 d'abord ; 9 formes MA2 (1re : 5, 2e : 4)
+  sur les épreuves 1MA2 / 2MA2 (VARX f.ma2) ; MA1 et sans choix : questions identiques à avant. Test : tests/niveau34.html.
+- Poids (signalé) : nouveau 718 → 719, 1re 1537 → 1539, 2e 1606 → 1608, fr8 1707 → 1708.
+- À décider : valeur de MA2_ELO ; formes MA2 propres en 3e–4e (chapitres communs) avec les épreuves 3MA2 / 4MA2.
+
 ## /contenu 06.12 — tests rouges de master + lecteur critique, chapitre 3 de 11e (3D) (branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch3_06-12.md`)
 - Master 0dbfab7 fusionné (grades_annee).
 - ref_co : sci niveau 3 = conv-renorm + renorm-petit (rétabli) + somme + conversions ; pythrec niveau 3 + repereRect(true) (repere-rect2) rendue vraiment plus difficile (coordonnées demi-entières ; le 05.12 elle ne changeait que le ctx).
