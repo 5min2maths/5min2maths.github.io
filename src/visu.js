@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -138,6 +138,8 @@ VISU.lesson.ineq = "miroir";
 VISU.lesson.transf = "decale";
 // 06.12 (lot 4) : valeurs exactes (trigexact : 1re Collège)
 VISU.lesson.trigexact = "exactes";
+// 06.12 (lot 4) : droites remarquables (droitesrem : 1re Collège) : médianes et centre de gravité
+VISU.lesson.droitesrem = "gravite";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4740,4 +4742,54 @@ VISU._h = (() => {
     Object.assign(ctl, { coupe, angle, mode, set: () => {} }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { exactes });
+  // ---------- L4-8. Médianes : elles se croisent toujours, aux deux tiers ----------
+  // Triangle à déformer (trois poignées). Les trois médianes (sommet → milieu du côté opposé) se coupent en G, quel que soit le
+  // triangle ; chaque médiane est partagée en trois parts égales (marques) : deux du côté du sommet (bleu), une du côté du
+  // milieu (orange). Longueurs mesurées sur la médiane choisie. Jamais une médiane de 12 ni une hypoténuse de 10 (défis de
+  // droitesrem) au départ.
+  const gravite = (box) => {
+    const u = 20, X = (v) => 10 + v * u, Y = (v) => 222 - v * u;
+    const st = { S: { A: [1.5, 1.5], B: [13.5, 3], C: [5, 9.5] }, med: "A", moves: 0 };
+    box.innerHTML = `<p class="vz-sens">Déforme le triangle comme tu veux : les trois médianes se croisent toujours en un même point G, aux deux tiers de chacune.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 232" role="img" aria-label="triangle, ses trois médianes et le centre de gravité" style="touch-action:none"></svg>
+      ${modes("vz-med", "médiane mesurée", [["A", "Médiane de A"], ["B", "de B"], ["C", "de C"]])}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const mil = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const G = () => { const { A, B, C } = st.S; return [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]; };
+    const opp = { A: ["B", "C"], B: ["A", "C"], C: ["A", "B"] };
+    const M = (k) => mil(st.S[opp[k][0]], st.S[opp[k][1]]);
+    const aire = (S) => Math.abs((S.B[0] - S.A[0]) * (S.C[1] - S.A[1]) - (S.C[0] - S.A[0]) * (S.B[1] - S.A[1])) / 2;
+    const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+    const ctl = { st, kind: "gravite", G, M };
+    const draw = () => {
+      const S = st.S, g0 = G(), sc = (p) => [X(p[0]), Y(p[1])];
+      let g = "";
+      for (let v = 0; v <= 15; v++) g += L(X(v), Y(0), X(v), Y(10.5), "f-grid", 0.5);
+      for (let v = 0; v <= 10; v++) g += L(X(0), Y(v), X(15), Y(v), "f-grid", 0.5);
+      g += `<polygon points="${P([S.A, S.B, S.C].map(sc))}" style="fill:rgba(42,125,225,.08);stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/>`;
+      for (const k of ["A", "B", "C"]) {
+        const V = S[k], Mk = M(k), on = k === st.med, w = on ? 3.5 : 2;
+        g += `<line x1="${X(V[0]).toFixed(1)}" y1="${Y(V[1]).toFixed(1)}" x2="${X(g0[0]).toFixed(1)}" y2="${Y(g0[1]).toFixed(1)}" class="vz-med" data-k="${k}" style="stroke:${BLEU};stroke-width:${w};opacity:${on ? 1 : 0.55}"/>`
+          + `<line x1="${X(g0[0]).toFixed(1)}" y1="${Y(g0[1]).toFixed(1)}" x2="${X(Mk[0]).toFixed(1)}" y2="${Y(Mk[1]).toFixed(1)}" style="stroke:${OR};stroke-width:${w};opacity:${on ? 1 : 0.55}"/>`;
+        // marques aux tiers
+        for (const t of [1 / 3, 2 / 3]) { const p = [V[0] + (Mk[0] - V[0]) * t, V[1] + (Mk[1] - V[1]) * t]; g += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="${on ? 3.2 : 2.4}" style="fill:#fff;stroke:var(--ink);stroke-width:1.2"/>`; }
+        g += `<rect x="${(X(Mk[0]) - 3.5).toFixed(1)}" y="${(Y(Mk[1]) - 3.5).toFixed(1)}" width="7" height="7" style="fill:var(--ink)"/>`;
+      }
+      g += `<circle cx="${X(g0[0]).toFixed(1)}" cy="${Y(g0[1]).toFixed(1)}" r="6" class="vz-g" style="fill:${ROUGE};stroke:#fff;stroke-width:1.5"/>` + TC(X(g0[0]) + 9, Y(g0[1]) - 8, "G", 13, ROUGE, 800, "start");
+      const Mm = M(st.med); g += TC(X(Mm[0]) + (Mm[0] > g0[0] ? 9 : -9), Y(Mm[1]) + (Mm[1] > g0[1] ? -6 : 16), "M", 12, "var(--ink)", 800, Mm[0] > g0[0] ? "start" : "end");
+      for (const k of ["A", "B", "C"]) { const V = S[k], dx = V[0] - g0[0], dy = V[1] - g0[1], n = Math.hypot(dx, dy) || 1; g += poig(k, X(V[0]), Y(V[1])) + TC(cl(X(V[0]) + (dx / n) * 20, 10, 310), cl(Y(V[1]) - (dy / n) * 20 + 5, 12, 228), k, 13, "var(--ink)", 800); }
+      svg.innerHTML = g;
+      const V = S[st.med], tot = d(V, Mm);
+      out.innerHTML = `<div>Médiane [${st.med}M] ≈ ${nb(tot, 1)}, coupée en trois parts égales (≈ ${nb(tot / 3, 1)}) : <b style="color:${BLEU}">${st.med}G = 2 parts</b>, <b style="color:${OR}">GM = 1 part</b>.</div>`
+        + (st.moves >= 3 ? `<div class="small vz-fin"><b class="vz-v">Quel que soit le triangle, les trois médianes passent par G (le centre de gravité), situé aux deux tiers de chaque médiane depuis le sommet.</b> Un triangle en carton tient en équilibre sur la pointe d'un crayon placée en G.</div>`
+          : `<div class="small muted">Déplace les sommets (poignées dorées) : les trois médianes se croisent-elles toujours ? (${st.moves} / 3)</div>`);
+    };
+    const set = (k, x, y) => { const S = Object.assign({}, st.S, { [k]: [cl(Math.round(+x * 2) / 2, 0.5, 14.5), cl(Math.round(+y * 2) / 2, 0.5, 10)] }); if (aire(S) < 6) return false; const ch = String(S[k]) !== String(st.S[k]); st.S = S; if (ch) st.moves++; draw(); return true; };
+    const med = (k) => { st.med = k; presse(box, ".vz-med", k); draw(); };
+    segOn(box, ".vz-med", med);
+    poignees(svg, (id, x, y) => set(id, (x - 10) / u, (222 - y) / u));
+    Object.assign(ctl, { set, med }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { gravite });
 })();
