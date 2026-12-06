@@ -69,7 +69,7 @@
     ],
   };
 
-  // ======================= trigfr : fonctions sinus et cosinus (Tle.AN.15–18) =======================
+  // ======================= trigfr : fonctions sinus et cosinus (Tle.AN.15–16, programme 2019) =======================
   const angT = (k, d) => { const g = g2(k, d) || 1; k /= g; d /= g; if (!k) return ["0", "0"]; const s = k < 0 ? "-" : "", a = Math.abs(k); return d === 1 ? [s + (a === 1 ? "" : a) + "\\pi", s + (a === 1 ? "" : a) + "π"] : [s + "\\frac{" + (a === 1 ? "" : a) + "\\pi}{" + d + "}", s + (a === 1 ? "" : a) + "π/" + d]; };
   const TF = {
     1: [

@@ -8593,45 +8593,14 @@
    ]
   },
   "Tle": {
-   "label": "Terminale générale, spécialité mathématiques (programme 2026)",
+   "label": "Terminale générale, spécialité mathématiques (programme 2019, en vigueur en 2026-2027)",
    "age": "17-18 ans",
    "harmos": "3e sec. II",
    "cycle": "lycée",
    "app": 12,
-   "source": "lycee_2026_Tle_specialite.pdf",
-   "reference": "BO n° 14 du 2 avril 2026 : spécialité, en vigueur dès 2027-2028 (programme 2019 en 2026-2027)",
+   "source": "lycee_2019_Tle_specialite.pdf",
+   "reference": "BO spécial n° 8 du 25 juillet 2019 : spécialité, en vigueur en 2026-2027 (le programme 2026 entre en Tle en 2027-2028) — 05.12 nuit, erreur corrigée (avant : programme 2026)",
    "themes": [
-    {
-     "domaine": "AP",
-     "domaine_label": "Algorithmique et programmation",
-     "theme": "Algorithmique et programmation",
-     "attendus": [
-      {
-       "code": "Tle.AP.01",
-       "texte": "Générer une liste (en extension, par ajouts successifs ou en compréhension)",
-       "type": "attendu",
-       "notions": []
-      },
-      {
-       "code": "Tle.AP.02",
-       "texte": "Manipuler des éléments d’une liste (ajouter, supprimer, etc.) et leurs indices",
-       "type": "attendu",
-       "notions": []
-      },
-      {
-       "code": "Tle.AP.03",
-       "texte": "Parcourir une liste",
-       "type": "attendu",
-       "notions": []
-      },
-      {
-       "code": "Tle.AP.04",
-       "texte": "Itérer sur les éléments d’une liste",
-       "type": "attendu",
-       "notions": []
-      }
-     ]
-    },
     {
      "domaine": "AG",
      "domaine_label": "Algèbre et géométrie",
@@ -8639,7 +8608,7 @@
      "attendus": [
       {
        "code": "Tle.AG.01",
-       "texte": "Dans le cadre d’un problème de dénombrement, utiliser une représentation adaptée (ensembles, arbres, tableaux, diagrammes) et reconnaitre les objets à dénombrer",
+       "texte": "Dans le cadre d’un problème de dénombrement, utiliser une représentation adaptée (ensembles, arbres, tableaux, diagrammes) et reconnaître les objets à dénombrer",
        "type": "attendu",
        "notions": [
         "denombr"
@@ -8708,7 +8677,7 @@
      "attendus": [
       {
        "code": "Tle.AG.09",
-       "texte": "Utiliser le produit scalaire pour démontrer une orthogonalité, la perpendicularité de deux plans, pour calculer un angle, une longueur dans l’espace",
+       "texte": "Utiliser le produit scalaire pour démontrer une orthogonalité, pour calculer un angle, une longueur dans l’espace",
        "type": "attendu",
        "notions": [],
        "saisie": false
@@ -8740,13 +8709,13 @@
      "attendus": [
       {
        "code": "Tle.AG.13",
-       "texte": "Déterminer une représentation paramétrique d’une droite. Reconnaitre une droite donnée par une représentation paramétrique",
+       "texte": "Déterminer une représentation paramétrique d’une droite. Reconnaître une droite donnée par une représentation paramétrique",
        "type": "attendu",
        "notions": []
       },
       {
        "code": "Tle.AG.14",
-       "texte": "Déterminer l’équation cartésienne d’un plan dont on connait un vecteur normal et un point. Reconnaitre un plan donné par une équation cartésienne et préciser un vecteur normal à ce plan",
+       "texte": "Déterminer l’équation cartésienne d’un plan dont on connaît un vecteur normal et un point. Reconnaître un plan donné par une équation cartésienne et préciser un vecteur normal à ce plan",
        "type": "attendu",
        "notions": []
       },
@@ -8839,14 +8808,14 @@
       },
       {
        "code": "Tle.AN.09",
-       "texte": "Esquisser l’allure de la courbe représentative d’une fonction ƒ à partir de la donnée de tableaux de variations de 𝑓 , de 𝑓 ’ ou de 𝑓 ’’",
+       "texte": "Esquisser l’allure de la courbe représentative d’une fonction ƒ à partir de la donnée de tableaux de variations de ƒ, de ƒ’ ou de ƒ’’",
        "type": "attendu",
        "notions": [],
        "saisie": false
       },
       {
        "code": "Tle.AN.10",
-       "texte": "Lire sur une représentation graphique de 𝑓 , de 𝑓 ’ ou de 𝑓 ’’ les intervalles où 𝑓 est convexe, concave, et les points d’inflexion. Dans le cadre de la résolution de problème, étudier et utiliser la convexité d’une fonction",
+       "texte": "Lire sur une représentation graphique de ƒ, de ƒ’ ou de ƒ’’ les intervalles où ƒ est convexe, concave, et les points d’inflexion. Dans le cadre de la résolution de problème, étudier et utiliser la convexité d’une fonction",
        "type": "attendu",
        "notions": []
       }
@@ -8859,13 +8828,13 @@
      "attendus": [
       {
        "code": "Tle.AN.11",
-       "texte": "Étudier les solutions d’une équation du type ƒ (𝑥) = k : existence, unicité, encadrement",
+       "texte": "Étudier les solutions d’une équation du type ƒ(x) = k : existence, unicité, encadrement",
        "type": "attendu",
        "notions": []
       },
       {
        "code": "Tle.AN.12",
-       "texte": "Pour une fonction continue ƒ d’un intervalle dans lui-même, étudier une suite définie par une relation de récurrence 𝑢𝑛 + 1 = ƒ (𝑢𝑛)",
+       "texte": "Pour une fonction continue ƒ d’un intervalle dans lui-même, étudier une suite définie par une relation de récurrence un+1 = ƒ(un)",
        "type": "attendu",
        "notions": []
       }
@@ -8901,30 +8870,12 @@
      "attendus": [
       {
        "code": "Tle.AN.15",
-       "texte": "Lier la représentation graphique des fonctions sinus et cosinus et le cercle trigonométrique",
+       "texte": "Résoudre une équation du type cos(x) = a, une inéquation de la forme cos(x) ⩽ a sur [-π,π]",
        "type": "attendu",
-       "notions": [
-        "trigfn"
-       ]
+       "notions": []
       },
       {
        "code": "Tle.AN.16",
-       "texte": "Traduire graphiquement la parité et la périodicité des fonctions sinus et cosinus",
-       "type": "attendu",
-       "notions": [
-        "trigfn"
-       ]
-      },
-      {
-       "code": "Tle.AN.17",
-       "texte": "Résoudre une équation du type cos(𝑥) = a, une inéquation de la forme cos(𝑥) ⩽ a sur [-π,π]",
-       "type": "attendu",
-       "notions": [
-        "trigeq"
-       ]
-      },
-      {
-       "code": "Tle.AN.18",
        "texte": "Dans le cadre de la résolution de problème, notamment géométrique, étudier une fonction simple définie à partir de fonctions trigonométriques, pour déterminer des variations, un optimum",
        "type": "attendu",
        "notions": []
@@ -8937,20 +8888,20 @@
      "theme": "Primitives, équations différentielles",
      "attendus": [
       {
-       "code": "Tle.AN.19",
+       "code": "Tle.AN.17",
        "texte": "Calculer une primitive en utilisant les primitives de référence et les fonctions de la forme (v’ ○ u) × u’",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.20",
-       "texte": "Pour une équation différentielle 𝑦’ = a𝑦 + b (a ≠ 0) : déterminer une solution particulière constante ; utiliser cette solution pour déterminer toutes les solutions",
+       "code": "Tle.AN.18",
+       "texte": "Pour une équation différentielle y’ = ay + b (a ≠ 0) : déterminer une solution particulière constante ; utiliser cette solution pour déterminer toutes les solutions",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.21",
-       "texte": "Pour une équation différentielle 𝑦’ = a𝑦 + 𝑓 : à partir de la donnée d’une solution particulière, déterminer toutes les solutions",
+       "code": "Tle.AN.19",
+       "texte": "Pour une équation différentielle y’ = ay + ƒ : à partir de la donnée d’une solution particulière, déterminer toutes les solutions",
        "type": "attendu",
        "notions": []
       }
@@ -8962,37 +8913,37 @@
      "theme": "Calcul intégral",
      "attendus": [
       {
-       "code": "Tle.AN.22",
+       "code": "Tle.AN.20",
        "texte": "Estimer graphiquement ou encadrer une intégrale, une valeur moyenne",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.23",
+       "code": "Tle.AN.21",
        "texte": "Calculer une intégrale à l’aide d’une primitive, à l’aide d’une intégration par parties",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.24",
+       "code": "Tle.AN.22",
        "texte": "Majorer (minorer) une intégrale à partir d'une majoration (minoration) d'une fonction par une autre fonction",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.25",
+       "code": "Tle.AN.23",
        "texte": "Calculer l’aire entre deux courbes",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.26",
+       "code": "Tle.AN.24",
        "texte": "Étudier une suite d’intégrales, vérifiant éventuellement une relation de récurrence",
        "type": "attendu",
        "notions": []
       },
       {
-       "code": "Tle.AN.27",
+       "code": "Tle.AN.25",
        "texte": "Interpréter une intégrale, une valeur moyenne dans un contexte issu d’une autre discipline",
        "type": "attendu",
        "notions": []
@@ -9024,7 +8975,7 @@
       },
       {
        "code": "Tle.SP.04",
-       "texte": "Dans le cadre d’une résolution de problème modélisé par une variable binomiale X, calculer numériquement une probabilité du type P(X = k), P(X ⩽ k), P(k ⩽ X ⩽ k’ ), en s’aidant au besoin d’un algorithme ; chercher un intervalle I pour lequel la probabilité P(X ∈ I ) est inférieure à une valeur donnée α, ou supérieure à 1 – α",
+       "texte": "Dans le cadre d’une résolution de problème modélisé par une variable binomiale X, calculer numériquement une probabilité du type P(X = k), P(X ⩽ k), P(k ⩽ X ⩽ k’ ), en s’aidant au besoin d’un algorithme ; chercher un intervalle I pour lequel la probabilité P(X ∈ I ) est inférieure à une valeur donnée α, ou supérieure à 1 - α",
        "type": "attendu",
        "notions": [],
        "saisie": false
@@ -9052,6 +9003,37 @@
       {
        "code": "Tle.SP.07",
        "texte": "Calculer la variance d’une variable aléatoire, notamment en l’exprimant comme somme de variables aléatoires indépendantes",
+       "type": "attendu",
+       "notions": []
+      }
+     ]
+    },
+    {
+     "domaine": "AP",
+     "domaine_label": "Algorithmique et programmation",
+     "theme": "",
+     "attendus": [
+      {
+       "code": "Tle.AP.01",
+       "texte": "Générer une liste (en extension, par ajouts successifs ou en compréhension)",
+       "type": "attendu",
+       "notions": []
+      },
+      {
+       "code": "Tle.AP.02",
+       "texte": "Manipuler des éléments d’une liste (ajouter, supprimer…) et leurs indices",
+       "type": "attendu",
+       "notions": []
+      },
+      {
+       "code": "Tle.AP.03",
+       "texte": "Parcourir une liste",
+       "type": "attendu",
+       "notions": []
+      },
+      {
+       "code": "Tle.AP.04",
+       "texte": "Itérer sur les éléments d’une liste",
        "type": "attendu",
        "notions": []
       }

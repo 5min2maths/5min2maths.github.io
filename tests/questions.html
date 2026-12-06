@@ -259,6 +259,7 @@ try {
     }
     if (q.choix || q.compte) for (const v of ["-3", "7", "-" + q.spec.value, String(q.spec.value * 10)]) { const m = diagPlus(q, v); ok(!m || T.some((t) => t.m === m), q.code + " « " + v + " » → message générique : " + m); }
     if (/^repere/.test(q.ctx)) ok(q.hint && /écart des abscisses/.test(q.hint) && !/en face de l'angle droit/.test(q.hint), q.code + " indice du repère : " + q.hint);
+    if (q.ctx === "repere-rect2") ok(/\{,\}5/.test(q.q), q.code + " repere-rect2 sans coordonnée demi-entière (06.12 : niveau 3 ≠ niveau 2)");
     if (q.ctx === "pave-exact") ok(/>A</.test(q.fig || "") && />G</.test(q.fig || ""), q.code + " pavé sans A ni G");
     if (q.ctx === "cadre") { const m = q.q.match(/mesurer \\\((\d+)\\\) cm sur \\\((\d+)\\\) cm.*?diagonale\s*:\s*\\\((\d+)\\\)/);
       if (!m) fails.push(q.code + " cadre illisible : " + q.q.slice(0, 200)); else { const S = m[1] ** 2 + m[2] ** 2, D = m[3] ** 2, k = D === S ? 1 : D > S ? 2 : 3; ok(q.spec.value === k, q.code + " cadre : réponse " + q.spec.value + " au lieu de " + k); ok(q.hint && !/Compare le carré du plus grand côté/.test(q.hint), q.code + " indice du cadre"); } }
@@ -272,7 +273,7 @@ try {
   }
   for (const id of ["pyth", "pythrec"]) ok([...forms[id + 3]].some((c) => !forms[id + 2].has(c)), id + " : le niveau 3 n'a aucune forme absente du niveau 2");
   ok(forms.pyth3.has("repere-inv") && !forms.pyth3.has("repere"), "pyth 3 : repere-inv au lieu de repere " + [...forms.pyth3]);
-  ok(forms.pythrec3.has("rac-sommet") && forms.pythrec3.has("cadre") && !forms.pythrec3.has("repere-rect2"), "pythrec 3 : " + [...forms.pythrec3]);
+  ok(forms.pythrec3.has("rac-sommet") && forms.pythrec3.has("cadre") && forms.pythrec3.has("repere-rect2"), "pythrec 3 : " + [...forms.pythrec3]);
   // leçons
   ok(/6 · 8 = 48/.test(ACTIVE.pyth.predict.why) && /6 · 8 = 48/.test(ACTIVE.pythfig.predict.why), "Devine : 48 = produit non expliqué");
   const X = actPrep(ACTIVE.pyth); ok(X.defis.some((d) => /repère/.test(d)), "pyth 11e : pas de question sur le repère");

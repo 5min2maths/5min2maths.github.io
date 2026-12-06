@@ -1277,7 +1277,7 @@
     ],
   };
   /* 25.11 (agent trous) : y' = ay + f(x) avec un second membre qui n'est pas constant (4.AN.08a, « vérifier » ; programme
-     français Tle.AN.21 : « à partir d'une solution particulière, déterminer toutes les solutions »). */
+     français Tle.AN.19 : « à partir d'une solution particulière, déterminer toutes les solutions »). */
   ED[2].push(() => { const a = pk([2, -2, 3, -3, 1, -1]), m = nz(-4, 4), q = nz(-5, 5); let y0; do y0 = nz(-6, 6); while (y0 === q); const C = y0 - q, c1 = -a * m, c0 = m - a * q;
     if (!c0) return null;
     const pT = P2([m, q]), pS = tp([m, q]), ans = cS(C) + "exp(" + mS(a, 1) + ") + (" + pS + ")";

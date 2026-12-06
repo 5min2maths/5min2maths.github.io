@@ -152,7 +152,7 @@
     if ((m = c.m(/envoyé à # personnes le premier jour ; chaque jour, chaque nouveau destinataire le transfère à # personnes\. Combien au total en # jours/))) { let s = 0, t = m[0]; for (let i = 0; i < m[2]; i++) { s += t; t *= m[1]; } return s; }
     if ((m = c.m(/(?:plante|le premier jour,) # (?:arbres|personnes jouent)[^.]*?(?:puis, chaque année, # fois plus|puis chaque jour il y en a # fois plus)[^.]*\. Combien au total en # (?:ans|jours)/))) { const q = m[1] !== undefined ? m[1] : m[2]; let s = 0, t = m[0]; for (let i = 0; i < m[3]; i++) { s += t; t *= q; } return s; }
     if ((m = c.m(/u_n = (.*?)\. Calcule S = u_\{?(\d+)\}? \+ u_\{?(\d+)\}? \+ \\dots \+ u_\{?(\d+)\}?/))) { const f = fn(m[0], ["n"]); if (!f) return null; let s = 0; for (let i = m[1]; i <= m[3]; i++) s += f(i); return s; }
-    if ((m = c.m(/augmente de # % ?# € le premier mois, puis # €, etc\. Combien a-t-elle versé en tout au bout de # mois/))) { if (Math.abs(m[2] - m[1] * (1 + m[0] / 100)) > 0.005) return NaN; let s = 0, t = m[1]; for (let i = 0; i < m[3]; i++) { s += t; t *= 1 + m[0] / 100; } return s; }
+    if ((m = c.m(/augmente de # % ?:? ?# € le premier mois, puis # €, etc\. Combien a-t-elle versé en tout au bout de # mois/))) { if (Math.abs(m[2] - m[1] * (1 + m[0] / 100)) > 0.005) return NaN; let s = 0, t = m[1]; for (let i = 0; i < m[3]; i++) { s += t; t *= 1 + m[0] / 100; } return s; }
     if ((m = c.m(/1 grain de riz sur la 1re case, 2 sur la 2e, 4 sur la 3e, .*?le total dépasse-t-il #/))) return first((n) => 2 ** n - 1 > m[0]);
     if ((m = c.m(/1 \+ 2 \+ \\dots \+ n = #/))) { const n = first((k) => (k * (k + 1)) / 2 >= m[0]); return (n * (n + 1)) / 2 === m[0] ? n : NaN; }
     return null;

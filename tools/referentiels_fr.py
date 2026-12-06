@@ -238,7 +238,7 @@ DOCS = [
     ("lycee_2026_2nde_GT.pdf", "ly", "2nde", "BO n° 14 du 2 avril 2026 : en vigueur dès 2026-2027"),
     ("lycee_2026_1re_specialite.pdf", "ly", "1re", "BO n° 14 du 2 avril 2026 : spécialité, en vigueur dès 2026-2027"),
     ("lycee_2026_1re_maths_integrees_ens_sci.pdf", "ly", "1re-ES", "BO n° 14 du 2 avril 2026 : mathématiques intégrées à l'enseignement scientifique (élèves sans spécialité)"),
-    ("lycee_2026_Tle_specialite.pdf", "ly", "Tle", "BO n° 14 du 2 avril 2026 : spécialité, en vigueur dès 2027-2028 (programme 2019 en 2026-2027)"),
+    ("lycee_2019_Tle_specialite.pdf", "ly19", "Tle", "BO spécial n° 8 du 25 juillet 2019 : spécialité, en vigueur en 2026-2027 (le programme 2026 entre en Tle en 2027-2028) — 05.12 nuit, erreur corrigée (avant : programme 2026)"),
     ("lycee_2026_Tle_maths_complementaires.pdf", "ly", "Tle-comp", "BO n° 14 du 2 avril 2026 : option maths complémentaires, dès 2027-2028"),
     ("lycee_2019_Tle_maths_expertes.pdf", "ly", "Tle-exp", "BO spécial n° 8 du 25 juillet 2019 : option maths expertes (pas de nouveau texte publié au BO du 2 avril 2026)"),
 ]
@@ -257,7 +257,7 @@ CLASSES = {
     "2nde": {"label": "2nde générale et technologique", "age": "15-16 ans", "harmos": "1re sec. II (Collège / MP1)", "cycle": "lycée", "app": 10},
     "1re": {"label": "1re générale, spécialité mathématiques", "age": "16-17 ans", "harmos": "2e sec. II", "cycle": "lycée", "app": 11},
     "1re-ES": {"label": "1re générale, mathématiques intégrées à l'enseignement scientifique", "age": "16-17 ans", "harmos": "2e sec. II", "cycle": "lycée", "app": 11},
-    "Tle": {"label": "Terminale générale, spécialité mathématiques (programme 2026)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
+    "Tle": {"label": "Terminale générale, spécialité mathématiques (programme 2019, en vigueur en 2026-2027)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
     "Tle-comp": {"label": "Terminale, option mathématiques complémentaires (programme 2026)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
     "Tle-exp": {"label": "Terminale, option mathématiques expertes (programme 2019)", "age": "17-18 ans", "harmos": "3e-4e sec. II", "cycle": "lycée", "app": 12},
 }
@@ -267,6 +267,41 @@ DOM_LABEL = {"NC": "Nombres et calculs", "GM": "Grandeurs et mesures", "EG": "Es
              "GE": "Géométrie", "AG": "Algèbre et géométrie", "SP": "Statistiques et probabilités", "PS": "Probabilités et statistique",
              "CX": "Nombres complexes", "AR": "Arithmétique", "GR": "Graphes et matrices", "VL": "Variation linéaire",
              "VE": "Variation exponentielle", "AI": "Analyse de l'information chiffrée", "PA": "Phénomènes aléatoires", "MQ": "Modélisation quadratique"}
+
+# 05.12 nuit (/contenu, Tle française) : en 2026-2027, la Tle suit le programme 2019 (BO spécial n° 8 du 25 juillet 2019 ; le
+# programme 2026 n'entre en Tle qu'en 2027-2028). Mise en page différente du texte 2026 : titres de section précédés de la
+# puce U+F0B7, capacités précédées de U+F02D, sommaire sans indentation. Mêmes codes de domaine (AG, AN, SP, AP).
+def parse_lycee_2019(text, classe):
+    L = text.split("\n")
+    doms = {"Algèbre et géométrie": "AG", "Analyse": "AN", "Probabilités": "SP", "Algorithmique et programmation": "AP", "Vocabulaire ensembliste et logique": "VL"}
+    k0 = [i for i, l in enumerate(L) if l.strip() == "Programme"][1]
+    items, dom, sub, i = [], None, None, k0 + 1
+    while i < len(L):
+        s = L[i].strip()
+        if s in doms:
+            dom, sub = doms[s], None
+        elif s[:1] == "\uf0b7":
+            t = s[1:].strip()
+            if t not in ("Objectifs", "Histoire des mathématiques"): sub = t
+        elif s.startswith("Capacités attendues") and dom:
+            i += 1
+            while i < len(L):
+                t = L[i].strip()
+                if t.startswith(STOP) or t[:1] == "\uf0b7" or t in doms: break
+                if t[:1] == "\uf02d":
+                    txt = t[1:].strip(); i += 1
+                    while i < len(L):
+                        u = L[i].strip()
+                        if not u or u[:1] in ("\uf02d", "\uf0b7") or u.startswith(STOP) or u in doms or u.startswith("©"): break
+                        if not noisy(L[i]): txt += " " + u
+                        i += 1
+                    items.append({"classe": classe, "domaine": dom, "theme": sub or "", "groupe": "", "texte": clean(txt)})
+                    continue
+                i += 1
+            continue
+        i += 1
+    return items
+
 
 INFINITIF = re.compile(r"^(?:L’|L'|S’|S')?\w+(?:er|ir|re|oir|dre)\b|^(?:Il|À partir|Exemples|Pour|Dans|Sur|Fonctions|Lois)\b")
 
@@ -279,7 +314,7 @@ def collect():
             print("introuvable :", f, file=sys.stderr); continue
         else:
             t = pdftext(f)
-            its = parse_cycle(t, c) if kind == "cycle" else parse_attendus(t, c + "-2019") if kind == "att" else parse_lycee(t, c)
+            its = parse_cycle(t, c) if kind == "cycle" else parse_attendus(t, c + "-2019") if kind == "att" else parse_lycee_2019(t, c) if kind == "ly19" else parse_lycee(t, c)
         groups = {(x["classe"], x["groupe"]) for x in its}
         for x in its:
             x["source"] = f
