@@ -66,10 +66,10 @@ function mockPlan(ids, level = "standard") {
   if (ch) return richPlan(ch, ids, level);
   const L = MOCK_LV[level] || MOCK_LV.standard, items = [], n = ids.length;
   /* 07.12 (testeur lycée FR, 3e ronde, n° 2, grave) : avant, A = les 5 premières notions et B = les 4 premières, toujours :
-     au-delà de la 5e, une notion n'était jamais tirée. Maintenant B = 4 notions au hasard, A = les autres d'abord (5 à 8
-     questions) : jusqu'à 12 notions, chacune apparaît dans chaque sujet ; au-delà, elles tournent d'un sujet à l'autre. */
+     au-delà de la 5e, une notion n'était jamais tirée. Maintenant B = 4 notions au hasard, A = les autres d'abord (5 à 6
+     questions) : jusqu'à 10 notions, chacune apparaît dans chaque sujet ; au-delà, elles tournent d'un sujet à l'autre. */
   R.seed(mockSeed()); const S = shuffle(ids.slice()), Bids = S.slice(0, 4).sort((a, b) => ids.indexOf(a) - ids.indexOf(b)), restA = S.slice(4);
-  const Aids = restA.concat(Bids).slice(0, Math.max(5, Math.min(restA.length, 8))).sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
+  const Aids = restA.concat(Bids).slice(0, Math.max(5, Math.min(restA.length, 6))) /* 07.12 (testeur Suisse, n° 5 : jusqu'à « environ 80 min ») : 6 au plus */.sort((a, b) => ids.indexOf(a) - ids.indexOf(b));
   // A. Automatismes : une question courte par notion.
   Aids.forEach((id) => items.push({ part: "A", id, d: L.A, seed: mockSeed() }));
   // B. Exercices : un par notion (4 au plus), sous-questions de difficulté croissante (4 = défi).

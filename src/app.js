@@ -2568,7 +2568,7 @@ const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log
 /* 06.12 nuit (enseignant : « sous ^, puissance est coupé ») : version courte du sous-titre pour le clavier à 7 colonnes des petits écrans (CSS .ks-c) */
 const KEY_SUB_C = { "^": "puiss." };
 const keyIn = (k) => (KEY_LABEL[k] || k) + (KEY_SUB[k] ? `<small class="k-sub">${KEY_SUB_C[k] ? `<span class="ks-l">${KEY_SUB[k]}</span><span class="ks-c">${KEY_SUB_C[k]}</span>` : KEY_SUB[k]}</small>` : "");
-const keyAttr = (k) => (KEY_NAME[k] ? ` title="${KEY_NAME[k]}" aria-label="${KEY_NAME[k]}"` : "");
+const keyAttr = (k) => { const n = KEY_NAME[k] && (isFR() ? frWords(KEY_NAME[k]) : KEY_NAME[k]); return n ? ` title="${n}" aria-label="${n}"` : ""; }; /* 07.12 : « logarithme népérien » en France */
 const keyBtn = (k, narrowKb) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" || (k === "⌨" && !narrowKb) || k === "ℝ \\ {|}" ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`;
 const isSetSpec = (spec) => !!spec && (spec.kind === "solset" || spec.kind === "ineq");
 // Clavier « résultat » (14.11) : chiffres seulement, pas de calculatrice ; √ si la réponse exacte en a besoin.
