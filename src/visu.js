@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -121,6 +121,8 @@ Object.assign(VISU.lesson, { limites: "limite", limitinf: "limiteinf", binomiale
 VISU.lesson.statdesc = "equilibre";
 // 06.12 (lot 5) : taux de variation moyen (tauxvar : 3e Collège, 1re France) : la voiture fantôme
 VISU.lesson.tauxvar = "fantome";
+// 06.12 (lot 5) : probabilités, contraire et réunion (probaxiomes : 3e Collège, 2nde France) : le milieu compté deux fois
+VISU.lesson.probaxiomes = "reunion";
 
 // @paquet cos — CO seulement (9e–11e) : agrandissement (Thalès), pyramide, pente, disque, balance (03.12 soir) ; factorisation,
 // système, Archimède, fréquence (04.12) ; arbre, homothétie, notation scientifique, tableau → courbe (04.12 après-midi ; fctlec
@@ -5270,4 +5272,46 @@ VISU._h = (() => {
     Object.assign(ctl, { set, fois }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { hyperbole });
+
+  // ---------- L5-9. Probabilité d'une réunion : le milieu compté deux fois (probaxiomes : 3e Collège, 2nde France) ----------
+  // 25 issues équiprobables (points). Deux disques A (bleu) et B (orange) à déplacer (poignées). « Compter A puis B » : chaque
+  // point reçoit 1 par disque qui le contient ; ceux du milieu reçoivent 2. P(A ∪ B) = P(A) + P(B) − P(A ∩ B). 25 issues :
+  // jamais P(A) = 0,5 (défi : 0,5 ; 0,4 ; 0,2 → 0,7) ; rien sur deux dés (Devine).
+  const PTS = (() => { let r = 7; const rd = () => ((r = (r * 1103515245 + 12345) % 2147483648) / 2147483648); const p = [];
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) p.push([40 + i * 60 + (rd() - 0.5) * 18, 28 + j * 34 + (rd() - 0.5) * 10]); return p; })();
+  const reunion = (box) => {
+    const R = 58, N = 25;
+    const st = { a: [124, 96], b: [192, 96], cpt: false, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Pour « A ou B », on compte A, puis B : les issues du milieu ont été comptées deux fois, on les retire une fois.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 190" role="img" aria-label="25 issues, deux disques A et B qui se chevauchent" style="touch-action:none"></svg>
+      <div class="seg" style="justify-content:center">${bouton("vz-cpt", "Compter A puis B")}</div><div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), bc = box.querySelector(".vz-cpt");
+    const dans = (c, p) => Math.hypot(p[0] - c[0], p[1] - c[1]) < R;
+    const compte = () => { let a = 0, b = 0, ab = 0; for (const p of PTS) { const x = dans(st.a, p), y = dans(st.b, p); a += x; b += y; ab += x && y; } return { a, b, ab, u: a + b - ab }; };
+    const ctl = { st, kind: "reunion", PTS, compte, dans, N };
+    const draw = () => {
+      const c = compte();
+      let g = `<rect x="6" y="6" width="308" height="176" rx="6" style="fill:none;stroke:#8e9aa6;stroke-width:1.2"/>` + TC(12, 20, "Ω", 12, "#6b7785", 700, "start");
+      g += `<circle cx="${st.a[0]}" cy="${st.a[1]}" r="${R}" style="fill:${BLEU};fill-opacity:.15;stroke:${BLEU};stroke-width:2"/><circle cx="${st.b[0]}" cy="${st.b[1]}" r="${R}" style="fill:${OR};fill-opacity:.15;stroke:${OR};stroke-width:2"/>`;
+      PTS.forEach((p) => { const x = dans(st.a, p), y = dans(st.b, p), n = x + y, col = n === 2 ? ROUGE : x ? BLEU : y ? ORF : "#8e9aa6";
+        g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${n === 2 ? 5.5 : 4.5}" class="vz-is" data-n="${n}" style="fill:${col}"/>`;
+        if (st.cpt && n) g += TC(p[0] + 8, p[1] - 5, n, n === 2 ? 11 : 9.5, col, 800, "start"); });
+      // poignées en anneau : le point du centre reste visible
+      const ann = (id, c) => `<g data-h="${id}" style="cursor:grab;touch-action:none"><circle cx="${c[0]}" cy="${c[1]}" r="18" fill="transparent"/><circle cx="${c[0]}" cy="${c[1]}" r="10" style="fill:none;stroke:var(--gold);stroke-width:3.5"/></g>`;
+      g += ann("a", st.a) + ann("b", st.b);
+      svg.innerHTML = g;
+      const f = (k) => `${k}/25 = ${nb(k / N, 2)}`, fin = st.cpt && st.vus.includes(0) && st.vus.some((k) => k > 0);
+      out.innerHTML = `<div><b style="color:${BLEU}">A</b> (disque bleu) : ${c.a} issues · <b style="color:${ORF}">B</b> (orange) : ${c.b} · <b style="color:${ROUGE}">A et B</b> (le milieu) : ${c.ab}</div>`
+        + (st.cpt ? `<div>A ou B : ${c.a} + ${c.b} − ${c.ab} = <b class="vz-v">${c.u}</b> issues${c.ab ? ` (sans le − ${c.ab}, on trouverait ${c.a + c.b} : ${c.ab === 1 ? "l'issue du milieu, comptée" : `les ${c.ab} issues du milieu, comptées`} deux fois)` : " : rien au milieu, on ne retire rien"}</div><div>P(A ∪ B) = ${f(c.u)}</div>`
+          : `<div class="small muted">Touche « Compter A puis B », puis déplace les disques (poignées).</div>`)
+        + (fin ? `<div class="small vz-fin"><b>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</b> : on retire une fois le milieu, compté deux fois. Disques séparés (A et B incompatibles) : P(A ∪ B) = P(A) + P(B).</div>` : "");
+      bc.setAttribute("aria-pressed", String(st.cpt));
+    };
+    const note = () => { const k = compte().ab; if (!st.vus.includes(k)) st.vus.push(k); };
+    const bouge = (id, x, y) => { st[id] = [cl(Math.round(+x), 20, 300), cl(Math.round(+y), 20, 168)]; note(); draw(); };
+    const compter = (v) => { st.cpt = v === undefined ? !st.cpt : !!v; draw(); };
+    bc.onclick = () => compter(); poignees(svg, (id, x, y) => bouge(id, x, y));
+    Object.assign(ctl, { bouge, compter, set: (x) => bouge("b", x, st.b[1]) }); note(); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { reunion });
 })();
