@@ -1518,6 +1518,370 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de diagonales du polygone à " + n + " côtés", value: v },
         reveal: "Depuis chaque sommet, on peut tracer une diagonale vers tous les sommets sauf lui-même et ses deux voisins : " + (n - 3) + " diagonales. " + M("\\frac{" + n + " \\cdot " + (n - 3) + "}{2} = " + v) + " (on divise par 2, car chaque diagonale a deux bouts). Pour 20 côtés : " + M("\\frac{20 \\cdot 17}{2} = 170") + "." };
     } });
+  // ===================== 06.12 soir (agent /contenu, lot 3 de trésors : arnaques, paradoxes, estimations, énigmes) =====================
+  // Sources : Swiss Loto (Loterie Romande : 6 numéros sur 42 + numéro chance sur 6, 1 chance sur 31'474'716) ; systèmes pyramidaux
+  // (SEC, Investor Alert « Beware of Pyramid Schemes », 2013) ; eau du robinet en Suisse ≈ 2 CHF le m³ (SSIGE, statistiques de
+  // l'eau) ; perte de poids raisonnable 0,5 à 1 kg par semaine (Société suisse de nutrition) ; camembert à 193 % (Fox News,
+  // novembre 2009, intentions de vote 2012) ; paradoxe des boîtes (J. Bertrand, Calcul des probabilités, 1889) ; dés non
+  // transitifs (B. Efron, M. Gardner, Scientific American, décembre 1970) ; « l'autre file avance plus vite » (R. Matthews,
+  // Scientific American, avril 1997) ; Lune : diamètre 3'474 km, distance moyenne 384'400 km ; Soleil : diamètre 1'392'700 km,
+  // distance 149'600'000 km (NASA, fiches planétaires) ; ancêtres et effondrement des lignées (pedigree collapse ; population
+  // mondiale vers l'an 1200 ≈ 400 millions, ONU) ; carré manquant (P. Curry, 1953 ; M. Gardner, Mathematics, Magic and Mystery,
+  // 1956) ; échelles des modèles réduits H0 1:87, N 1:160, 0 1:45 (normes NEM 010) ; Re 460 CFF : 18,5 m, 84 t ; Everest
+  // 8'848,86 m (mesure Chine–Népal 2020), diamètre terrestre 12'742 km, boule de billard 57,15 mm (WPA) ; bactéries et cellules
+  // humaines 3,8·10^13 et 3,0·10^13 (R. Sender, S. Fuchs, R. Milo, PLoS Biology, 2016 ; l'ancien « 10 pour 1 » vient de
+  // T. Luckey, 1972) ; tour de Pise 56 m, 5,5° en 1990 et 3,97° après les travaux de 1990–2001 (Opera della Primaziale Pisana) ;
+  // église de Suurhusen 27,37 m, 5,19° (Guinness, 2007) ; méthode du pouce (rapport bras / écart des yeux ≈ 10, manuels
+  // d'orientation) ; population mondiale 8,1 milliards (ONU, 2024) ; canton de Vaud 3'212 km², Suisse 41'285 km² (OFS) ;
+  // précipitations moyennes en Suisse ≈ 1'400 mm par an (OFEV / MétéoSuisse) ; Wikipédia en français ≈ 2,6 millions d'articles
+  // (2024) ; masse volumique de la neige 100 (fraîche) à 400 kg/m³ (mouillée) (SLF) ; noyau ≈ 100'000 fois plus petit que
+  // l'atome (CERN, ordres de grandeur) ; loup, chèvre et chou (Alcuin d'York, Propositiones ad acuendos juvenes, vers 800) ;
+  // jeu des bâtonnets (Fort Boyard ; C. Bouton, Nim, 1901) ; casiers (problème classique des 100 casiers) ; poisson (énigme
+  // classique de Sam Loyd, Cyclopedia of Puzzles, 1914).
+
+  // ---- Vrai ou arnaque ? ----
+  add({ key: "pyramide", fam: "arnaque", uses: ["puiss"], outil: "les puissances : à chaque niveau, le nombre de recrues est multiplié par le même nombre.",
+    make() {
+      const k = pk([3, 4, 5, 6]); let n = 1; while (k ** n <= 8.1e9) n++;
+      return { titre: "Gagne de l'argent en recrutant", q: "Un message promet : « Paie 100 CHF pour entrer, puis recrute " + k + " personnes qui paient aussi : tu récupères leur argent. Elles en recrutent " + k + " chacune, et ainsi de suite. Tout le monde gagne ! » Le fondateur recrute les " + k + " premières (niveau 1), qui en recrutent " + k * k + " (niveau 2)…",
+        bet: { q: "Ce système peut-il durer longtemps ?", choices: ["Oui, s'il y a assez de motivés", "Non : il manque très vite de monde", "Oui, c'est le principe d'une entreprise"], good: 1 },
+        calc: { label: "À quel niveau faudrait-il plus de nouveaux membres qu'il n'y a d'humains sur Terre (8,1 milliards) ?", value: n },
+        reveal: "Le niveau " + M("n") + " compte " + M(k + "^n") + " nouveaux membres. " + M(k + "^{" + (n - 1) + "} \\approx " + N(+(k ** (n - 1) / 1e9).toFixed(1)) + "\\ \\text{milliards}") + ", mais " + M(k + "^{" + n + "} \\approx " + N(+(k ** n / 1e9).toFixed(1)) + "\\ \\text{milliards}") + " : au niveau " + n + ", il faudrait plus que l'humanité entière. Bien avant, plus personne ne peut être recruté, et les derniers entrés (la grande majorité) perdent leur argent. C'est pour cela que ces systèmes « pyramidaux » sont interdits en Suisse." };
+    } });
+  add({ key: "lotto", fam: "arnaque", uses: ["proba", "sci"], outil: "les probabilités : une chance sur 31'474'716, même jouée chaque semaine, reste minuscule.",
+    make() {
+      const t = pk([1, 2, 4, 10]), v = Math.round(31474716 / (104 * t) / 1000) * 1000;
+      return { titre: "Le système pour gagner au loto", q: "Au Swiss Loto, on coche 6 numéros sur 42 et un numéro chance sur 6. Le gros lot : une chance sur " + M("31\\text{'}474\\text{'}716") + " par grille. Un site vend une « méthode » : jouer " + (t === 1 ? "une grille" : t + " grilles") + " à chaque tirage, sans jamais abandonner. Il y a deux tirages par semaine (mercredi et samedi), donc 104 par an.",
+        bet: { q: "En jouant ainsi, combien de temps faut-il attendre en moyenne pour gagner le gros lot une fois ?", choices: ["Quelques années", "Quelques siècles", "Des dizaines de milliers d'années, ou plus"], good: 2 },
+        calc: { label: "Nombre moyen d'années (au millier près)", value: v, round: 1000 },
+        reveal: "Par an : " + M("104 \\cdot " + t + " = " + 104 * t) + " grilles. En moyenne, il faut jouer " + M("31\\text{'}474\\text{'}716") + " grilles, donc " + M("31\\text{'}474\\text{'}716 \\div " + 104 * t + " \\approx " + N(v)) + " ans. Aucune méthode ne change la probabilité d'un tirage au hasard : chaque grille a exactement la même chance." };
+    } });
+  add({ key: "eaurobinet", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : ramener deux prix à la même quantité (le mètre cube) pour les comparer.",
+    make() {
+      const P = pk([0.6, 0.8, 0.95, 1.2]), vol = pk([1.5, 0.5]), perM3 = (P / vol) * 1000, v = Math.round(perM3 / 2 / 10) * 10;
+      return { titre: "L'eau « bon marché »", q: "Une bouteille d'eau de " + M(N(vol) + "\\ \\text{L}") + " coûte " + chf(P) + " au magasin. En Suisse, l'eau du robinet, contrôlée et potable, coûte environ " + chf(2) + " le mètre cube (" + M("1\\text{'}000\\ \\text{L}") + ").",
+        bet: { q: "L'eau en bouteille est plus chère que celle du robinet…", choices: ["d'environ 2 fois", "d'environ 20 fois", "de plusieurs centaines de fois"], good: 2 },
+        calc: { label: "Combien de fois plus chère ? (à la dizaine près)", value: v, round: 10 },
+        reveal: "Pour " + M("1\\text{'}000\\ \\text{L}") + ", il faut " + M("1\\text{'}000 \\div " + N(vol) + " = " + N(1000 / vol)) + " bouteilles, soit " + M(N(1000 / vol) + " \\cdot " + N(P, 2) + " = " + N(perM3, 0)) + " CHF. " + M(N(perM3, 0) + " \\div 2 \\approx " + N(v)) + " : la bouteille coûte des centaines de fois plus cher, pour une eau du même ordre de qualité." };
+    } });
+  add({ key: "regime", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité… qui ne marche pas toujours : prolonger un résultat d'une semaine sur toute une année donne une absurdité.",
+    make() {
+      const x = pk([2, 3, 4, 5]), v = 52 * x;
+      return { titre: "Le régime miracle", q: "Une publicité : « Avec notre tisane, Léo a perdu " + M(x + "\\ \\text{kg}") + " la première semaine ! Imaginez sur un an ! »",
+        bet: { q: "Si Léo continuait au même rythme pendant un an, que se passerait-il ?", choices: ["Il serait mince", "Il aurait perdu plus que son propre poids", "Il aurait perdu une dizaine de kilos"], good: 1 },
+        calc: { label: "Kilos perdus en 52 semaines au même rythme", value: v },
+        reveal: M("52 \\cdot " + x + " = " + v) + " kg : plus que le poids d'un adulte (environ 70 kg). Le rythme de la première semaine ne se prolonge pas : on perd surtout de l'eau au début. Une perte raisonnable, c'est 0,5 à 1 kg par semaine. Prolonger une tendance courte sur une longue durée, c'est un piège classique des publicités." };
+    } });
+  add({ key: "annonce", fam: "arnaque", uses: ["echelle"], outil: "l'échelle : les longueurs sont multipliées par le facteur d'échelle, l'aire par son carré.",
+    make() {
+      let a, b, s, A; do { s = pk([50, 100]); const Lr = R.int(30, 50) / 10, lr = R.int(25, 40) / 10; a = (Lr * 100) / s; b = (lr * 100) / s; A = r6(Lr * lr); } while (A < 8 || A > 15);
+      const ann = pk([20, 22, 25]);
+      return { titre: "La chambre de l'annonce", q: "Annonce d'appartement : « Grande chambre de " + M(ann + "\\ \\text{m}^2") + " ». Sur le plan joint, à l'échelle " + M("1\\,:\\," + s) + ", la chambre est un rectangle de " + M(N(a) + "\\ \\text{cm}") + " sur " + M(N(b) + "\\ \\text{cm}") + ".",
+        bet: { q: "L'annonce dit-elle vrai ?", choices: ["Oui, à peu près", "Non : la chambre est bien plus petite", "Non : elle est plus grande"], good: 1 },
+        calc: { label: "Aire réelle de la chambre (en m²)", value: r6(A), round: 0.01 },
+        reveal: "Échelle " + M("1\\,:\\," + s) + " : " + M("1\\ \\text{cm}") + " sur le plan = " + M(s + "\\ \\text{cm}") + " en vrai. Dimensions : " + M(N(a * s / 100) + "\\ \\text{m}") + " sur " + M(N(b * s / 100) + "\\ \\text{m}") + ", aire " + M(N(a * s / 100) + " \\cdot " + N(b * s / 100) + " = " + N(A)) + " m², loin des " + ann + " m² annoncés. Le plan à l'échelle est le meilleur moyen de vérifier une annonce." };
+    } });
+  add({ key: "portion", fam: "arnaque", uses: ["prop"], outil: "la proportionnalité : une valeur « par portion » dépend de la taille de la portion choisie par le fabricant.",
+    make() {
+      const s = pk([22, 25, 28, 32, 35]), por = pk([25, 30]), bol = pk([60, 75, 90]), v = r6((s * bol) / 100);
+      const obj = pk(["céréales du petit-déjeuner", "granola", "flocons au chocolat"]);
+      return { titre: "Le sucre « par portion »", q: "Sur un paquet de " + obj + " : « Seulement " + M(N((s * por) / 100) + "\\ \\text{g}") + " de sucre par portion ! » En petit : portion de " + M(por + "\\ \\text{g}") + ", " + M(s + "\\ \\text{g}") + " de sucre pour " + M("100\\ \\text{g}") + ". Ton bol du matin en contient " + M(bol + "\\ \\text{g}") + ".",
+        bet: { q: "Dans ton bol, il y a…", choices: ["autant de sucre que l'étiquette", "deux à quatre fois plus", "moins, car tu ajoutes du lait"], good: 1 },
+        calc: { label: "Sucre dans ton bol (en g)", value: v, round: 0.1 },
+        reveal: M(s + "\\ \\text{g}") + " pour " + M("100\\ \\text{g}") + ", donc " + M(N(s / 100) + "\\ \\text{g}") + " par gramme : " + M(bol + " \\cdot " + N(s / 100) + " = " + N(v)) + " g, soit " + N(bol / por, 1).replace("{,}", ",") + " fois la « portion ». Une portion petite rend les chiffres rassurants ; compare toujours les valeurs pour 100 g." };
+    } });
+  add({ key: "menu", fam: "arnaque", uses: ["sys2"], outil: "un système de deux équations : additionner les deux tickets donne directement le prix d'un burger et d'une boisson.",
+    make() {
+      const b = pk([8.5, 9, 9.5, 10, 11.5, 12]), d = pk([3.5, 4, 4.5, 5]);
+      const P1 = 2 * b + d, P2 = b + 2 * d, menu = r6(b + d + pk([0.5, 1, 1.5])), v = r6(b + d);
+      return { titre: "Le menu « avantageux »", q: "Au snack, Ana paie " + chf(P1) + " pour 2 burgers et 1 boisson ; Malik paie " + chf(P2) + " pour 1 burger et 2 boissons. Le panneau dit : « Menu burger + boisson : " + chf(menu) + ", profitez-en ! »",
+        bet: { q: "Le menu est-il une bonne affaire ?", choices: ["Oui, un menu est toujours moins cher", "Non, il coûte plus que les deux à part", "On ne peut pas savoir"], good: 1 },
+        calc: { label: "Prix d'un burger et d'une boisson achetés séparément (en CHF)", value: v, round: 0.01 },
+        reveal: "Avec " + M("b") + " le burger et " + M("d") + " la boisson : " + M("\\begin{cases} 2b + d = " + N(P1) + " \\\\ b + 2d = " + N(P2) + " \\end{cases}") + ". On additionne : " + M("3b + 3d = " + N(P1 + P2)) + ", donc " + M("b + d = " + N(v)) + " CHF (burger " + chf(b) + ", boisson " + chf(d) + "). Le « menu » coûte " + chf(r6(menu - v)) + " de plus !" };
+    } });
+  add({ key: "camembert", fam: "arnaque", uses: ["diagr"], outil: "les diagrammes circulaires : les parts d'un camembert représentent un tout, elles totalisent 100 %.",
+    make() {
+      const p = [R.int(55, 72), R.int(50, 68), R.int(45, 63)], v = p[0] + p[1] + p[2], th = pk([["candidats", "Qui voteriez-vous ?"], ["sports préférés", "Ton sport préféré"], ["destinations", "Où partir en vacances ?"]]);
+      return { titre: "Le camembert de la télé", q: "Une chaîne de télévision montre un diagramme circulaire « " + th[1] + " » avec trois parts : " + pc(p[0]) + ", " + pc(p[1]) + " et " + pc(p[2]) + ". (En 2009, une chaîne américaine a vraiment diffusé un camembert de ce genre.)",
+        bet: { q: "Ce diagramme est-il possible ?", choices: ["Oui", "Non", "Oui, si les gens votent plusieurs fois"], good: 1 },
+        calc: { label: "Total des parts du camembert (en %)", value: v },
+        reveal: M(p[0] + " + " + p[1] + " + " + p[2] + " = " + v) + " % : un camembert représente un tout, ses parts font " + pc(100) + ". Ici, les personnes interrogées pouvaient sans doute donner plusieurs réponses : il fallait un diagramme en barres, pas un camembert." };
+    } });
+
+  // ---- Ton intuition te trompe ? ----
+  add({ key: "tiroirs", fam: "paradoxe", uses: ["proba"], outil: "les probabilités conditionnelles : on compte les faces dorées possibles, pas les boîtes.",
+    make() {
+      const k = pk([1, 2, 3]), num = 2 * k, den = 2 * k + 1, v = Math.round((1000 * num) / den) / 10;
+      return { titre: "Les boîtes à pièces", q: "Il y a " + (k + 2) + " boîtes fermées : " + (k === 1 ? "une contient deux pièces d'or" : k + " contiennent chacune deux pièces d'or") + ", une contient deux pièces d'argent, une contient une pièce d'or et une d'argent. Tu choisis une boîte au hasard et tu en tires une pièce au hasard : elle est en or.",
+        bet: { q: "Quelle est la probabilité que l'autre pièce de la boîte soit aussi en or ?", choices: ["Une chance sur deux", "Plus d'une chance sur deux", "Moins d'une chance sur deux"], good: 1 },
+        calc: { label: "Probabilité que l'autre pièce soit en or (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Il y a " + den + " pièces d'or en tout, chacune aussi probable d'être tirée. " + num + " d'entre elles sont dans une boîte « or-or » : " + M("\\frac{" + num + "}{" + den + "} \\approx " + N(v)) + " %. L'intuition « une chance sur deux » compte les boîtes, alors qu'il faut compter les pièces (J. Bertrand, 1889)." };
+    } });
+  add({ key: "efron", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : on compte les cas favorables dans le tableau de toutes les paires de faces.",
+    make() {
+      const D = { A: [4, 4, 4, 4, 0, 0], B: [3, 3, 3, 3, 3, 3], C: [6, 6, 2, 2, 2, 2], D: [5, 5, 5, 1, 1, 1] };
+      const [x, y] = pk([["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"]]);
+      let w = 0; for (const a of D[x]) for (const b of D[y]) if (a > b) w++;
+      const v = Math.round((1000 * w) / 36) / 10, f = (s) => s.join(", ");
+      return { titre: "Les dés de Bradley Efron", q: "Quatre dés spéciaux : A (" + f(D.A) + "), B (" + f(D.B) + "), C (" + f(D.C) + "), D (" + f(D.D) + "). Deux joueurs lancent chacun un dé, le plus grand nombre gagne. A bat B, B bat C, C bat D…",
+        bet: { q: "Alors le dé D perd-il forcément contre le dé A ?", choices: ["Oui : A est le meilleur", "Non : D bat A le plus souvent", "Ils sont à égalité"], good: 1 },
+        calc: { label: "Probabilité que le dé " + x + " batte le dé " + y + " (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Sur les " + M("6 \\cdot 6 = 36") + " paires de faces, " + x + " gagne dans " + w + " cas : " + M("\\frac{" + w + "}{36} \\approx " + N(v)) + " %. Chaque dé bat le suivant avec une probabilité de 2 sur 3, et D bat A : il n'y a pas de « meilleur dé ». Choisis toujours ton dé après ton adversaire !" };
+    } });
+  add({ key: "fileacote", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : une file parmi n est la plus rapide avec une probabilité de 1 sur n.",
+    make() {
+      const n = pk([3, 4, 5, 6]), v = Math.round((1000 * (n - 1)) / n) / 10, lieu = pk(["à la caisse du supermarché", "au péage de l'autoroute", "au guichet de la gare", "au contrôle de l'aéroport"]);
+      return { titre: "L'autre file avance toujours plus vite", q: "Tu attends " + lieu + " : il y a " + n + " files à peu près pareilles, et tu en choisis une. Tu as l'impression que c'est toujours une autre file qui avance le plus vite.",
+        bet: { q: "Est-ce de la malchance ?", choices: ["Oui, la loi de l'embêtement maximum", "Non : c'est le plus probable", "Non : ta file est la plus rapide une fois sur deux"], good: 1 },
+        calc: { label: "Probabilité qu'une AUTRE file soit la plus rapide (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Chaque file a la même chance d'être la plus rapide : la tienne l'est avec une probabilité " + M("\\frac{1}{" + n + "}") + ". Une autre l'est donc avec " + M("\\frac{" + (n - 1) + "}{" + n + "} \\approx " + N(v)) + " %. Ce n'est pas de la malchance : c'est le plus probable (R. Matthews, 1997)." };
+    } });
+  add({ key: "lunepois", fam: "paradoxe", uses: ["thales"], outil: "le théorème de Thalès : l'objet qui cache la Lune et la Lune elle-même sont dans le même rapport que leurs distances à ton œil.",
+    make() {
+      const L = pk([55, 60, 65, 70]), v = Math.round((L * 10 * 3474) / 384400 * 10) / 10;
+      return { titre: "Cacher la pleine lune", q: "La Lune a un diamètre de " + M("3\\text{'}474\\ \\text{km}") + " et se trouve à environ " + M("384\\text{'}400\\ \\text{km}") + ". Tu tends le bras : un objet tenu à " + M(L + "\\ \\text{cm}") + " de ton œil peut la cacher exactement.",
+        bet: { q: "Que faut-il tenir au bout de ton bras pour cacher la pleine lune ?", choices: ["Une assiette", "Une pièce de 5 CHF", "Un petit pois"], good: 2 },
+        calc: { label: "Diamètre de l'objet (en mm, au dixième)", value: v, round: 0.1 },
+        reveal: "Les rayons qui partent de ton œil forment deux triangles emboîtés : " + M("\\frac{d}{3\\text{'}474\\ \\text{km}} = \\frac{" + L * 10 + "\\ \\text{mm}}{384\\text{'}400\\ \\text{km}}") + ". " + M("d = " + L * 10 + " \\cdot \\frac{3\\text{'}474}{384\\text{'}400} \\approx " + N(v)) + " mm : un petit pois suffit. La Lune paraît énorme à l'horizon, mais c'est une illusion du cerveau." };
+    } });
+  add({ key: "eclipse", fam: "paradoxe", uses: ["thales"], outil: "le théorème de Thalès : deux objets de même taille apparente ont un rapport de tailles égal au rapport de leurs distances.",
+    make() {
+      const which = pk(["d", "D"]), v = which === "d" ? Math.round(1392700 / 3474) : Math.round(149600000 / 384400);
+      return { titre: "La coïncidence de l'éclipse", q: "Lors d'une éclipse totale, la Lune cache juste le Soleil. Lune : diamètre " + M("3\\text{'}474\\ \\text{km}") + ", distance " + M("384\\text{'}400\\ \\text{km}") + ". Soleil : diamètre " + M("1\\text{'}392\\text{'}700\\ \\text{km}") + ", distance " + M("149\\text{'}600\\text{'}000\\ \\text{km}") + ".",
+        bet: { q: "Le Soleil est combien de fois plus grand que la Lune ?", choices: ["environ 4 fois", "environ 40 fois", "environ 400 fois"], good: 2 },
+        calc: { label: which === "d" ? "Rapport des diamètres Soleil / Lune (à l'unité)" : "Rapport des distances Soleil / Lune (à l'unité)", value: v, round: 1 },
+        reveal: "Diamètres : " + M("1\\text{'}392\\text{'}700 \\div 3\\text{'}474 \\approx 401") + ". Distances : " + M("149\\text{'}600\\text{'}000 \\div 384\\text{'}400 \\approx 389") + ". Le Soleil est environ 400 fois plus grand, mais aussi environ 400 fois plus loin : par Thalès, ils paraissent de la même taille. Une coïncidence : la Lune s'éloigne de 3,8 cm par an, et dans quelques centaines de millions d'années, plus d'éclipse totale." };
+    } });
+  add({ key: "ancetres", fam: "paradoxe", uses: ["puiss"], outil: "les puissances de 2 : 2 parents, 4 grands-parents, 8 arrière-grands-parents… le nombre double à chaque génération.",
+    make() {
+      const g = pk([25, 30, 32, 33]), v = Math.round(2 ** g / 1e6), an = 2026 - 25 * g;
+      return { titre: "Plus d'ancêtres que d'humains", q: "Tu as 2 parents, 4 grands-parents, 8 arrière-grands-parents… En comptant 25 ans par génération, remonter de " + g + " générations ramène vers l'an " + an + ". La population mondiale était alors d'environ 300 à 400 millions de personnes.",
+        bet: { q: "Combien d'ancêtres avais-tu à cette génération ?", choices: ["quelques milliers", "des dizaines de millions", "plus que la population de la Terre"], good: g >= 30 ? 2 : 1 },
+        calc: { label: "Nombre d'ancêtres à la " + g + "e génération (en millions, à l'unité)", value: v, round: 1 },
+        reveal: M("2^{" + g + "} = " + N(2 ** g)) + ", soit environ " + T(v) + " millions de « places » d'ancêtres. " + (g >= 30 ? "C'est plus que tous les humains de l'époque ! " : "") + "L'explication : les mêmes personnes apparaissent de nombreuses fois dans ton arbre (des cousins éloignés se sont mariés entre eux). Tous les Européens d'aujourd'hui ont en grande partie les mêmes ancêtres." };
+    } });
+  add({ key: "carremanquant", fam: "paradoxe", uses: ["echelle"], outil: "la pente : 2/5 et 3/8 ne sont pas égales, donc l'« hypoténuse » n'est pas une droite.",
+    make() {
+      const c = pk(["du papier quadrillé", "du carton quadrillé", "une feuille de papier millimétré"]);
+      return { titre: "Le carreau qui disparaît", q: "Sur " + c + ", on assemble 4 pièces (deux triangles rectangles, de côtés 8 et 3 puis 5 et 2, et deux pièces en L de 7 et 8 carreaux) en un grand « triangle » de 13 carreaux de base sur 5 de haut. En réarrangeant les mêmes pièces, il apparaît un trou d'un carreau !",
+        bet: { q: "D'où vient le trou ?", choices: ["Les pièces se déforment", "Le grand « triangle » n'en est pas un", "Un carreau est caché sous une pièce"], good: 1 },
+        calc: { label: "Aire d'un vrai triangle de 13 sur 5 (en carreaux)", value: 32.5, round: 0.1 },
+        reveal: "Les pièces font " + M("12 + 5 + 7 + 8 = 32") + " carreaux, mais un vrai triangle de 13 sur 5 aurait " + M("\\frac{13 \\cdot 5}{2} = 32{,}5") + " carreaux. Les pentes des deux petits triangles diffèrent : " + M("\\frac{3}{8} = 0{,}375") + " et " + M("\\frac{2}{5} = 0{,}4") + ". Le « grand côté » est légèrement cassé, vers l'intérieur dans une figure, vers l'extérieur dans l'autre : la différence est le carreau manquant (P. Curry, 1953)." };
+    } });
+  add({ key: "maquetteh0", fam: "paradoxe", uses: ["simil", "vol"], outil: "les similitudes : réduire les longueurs d'un rapport k divise les volumes (et les masses) par k au cube.",
+    make() {
+      const [nom, s] = pk([["H0", 87], ["N", 160], ["0", 45]]), Lm = Math.round((18500 / s) * 10) / 10, v = Math.round(84e6 / s ** 3);
+      return { titre: "La locomotive miniature", q: "Une locomotive Re 460 des CFF mesure " + M("18{,}5\\ \\text{m}") + " et pèse " + M("84\\ \\text{t}") + ". Sa maquette à l'échelle « " + nom + " » (" + M("1\\,:\\," + s) + ") mesure " + M(N(Lm) + "\\ \\text{mm}") + ". On imagine la maquette en métal plein, comme la vraie.",
+        bet: { q: "Combien pèserait-elle ?", choices: ["environ " + M(N(Math.round(84000 / s))) + " kg (84 t divisé par " + s + ")", "quelques dizaines de kilos", "moins d'un kilo"], good: 2 },
+        calc: { label: "Masse de la maquette en métal plein (en g, à l'unité)", value: v, round: 1 },
+        reveal: "Les longueurs sont divisées par " + s + ", le volume par " + M(s + "^3 = " + N(s ** 3)) + ". " + M("84\\text{'}000\\text{'}000\\ \\text{g} \\div " + N(s ** 3) + " \\approx " + N(v)) + " g. Diviser par " + s + " seulement donnerait " + T(Math.round(84000 / s)) + " kg : c'est l'erreur la plus fréquente avec les agrandissements et les réductions." };
+    } });
+  add({ key: "terrelisse", fam: "paradoxe", uses: ["echelle"], outil: "l'échelle : on divise toutes les longueurs par le même nombre, les montagnes comme le diamètre de la Terre.",
+    make() {
+      const [obj, D] = pk([["une boule de billard", 57.15], ["une balle de tennis", 67], ["une balle de ping-pong", 40]]), v = Math.round(((D * 8.849) / 12742) * 1000) / 1000;
+      return { titre: "La Terre est-elle lisse ?", q: "On réduit la Terre (diamètre " + M("12\\text{'}742\\ \\text{km}") + ") à la taille d'" + obj + " de " + M(N(D) + "\\ \\text{mm}") + " de diamètre. L'Everest culmine à " + M("8\\text{'}849\\ \\text{m}") + ".",
+        bet: { q: "Sur cette Terre réduite, sentirait-on l'Everest avec le doigt ?", choices: ["Oui, comme une petite bosse", "Non, c'est plus fin qu'un cheveu", "Oui, comme un grain de sable"], good: 1 },
+        calc: { label: "Hauteur de l'Everest réduit (en mm, au millième)", value: v, round: 0.001 },
+        reveal: "Rapport de réduction : " + M("12\\text{'}742\\ \\text{km} \\to " + N(D) + "\\ \\text{mm}") + ". Everest : " + M(N(D) + " \\cdot \\frac{8{,}849}{12\\text{'}742} \\approx " + N(v)) + " mm. Un cheveu fait environ 0,07 mm d'épaisseur : à cette échelle, l'Everest serait plus fin qu'un cheveu, et la Terre aussi lisse qu'une balle. Les montagnes, vues de l'espace, ne sont qu'un très léger relief." };
+    } });
+  add({ key: "bacteries", fam: "paradoxe", uses: ["sci"], outil: "la notation scientifique : pour comparer deux grands nombres, on divise les mantisses et on soustrait les exposants.",
+    make() {
+      const [b, c] = pk([[3.8, 3.0], [3.9, 3.0], [3.8, 3.1]]), v = Math.round((b / c) * 10) / 10;
+      return { titre: "Plus de bactéries que de cellules ?", q: "Une étude de 2016 estime qu'un adulte compte environ " + M(N(b) + " \\cdot 10^{13}") + " bactéries (surtout dans l'intestin) et " + M(N(c) + " \\cdot 10^{13}") + " cellules humaines. Longtemps, les livres ont affirmé qu'il y avait 10 bactéries pour une cellule.",
+        bet: { q: "Combien y a-t-il de bactéries pour une cellule humaine ?", choices: ["environ 10", "à peu près autant", "environ 1'000"], good: 1 },
+        calc: { label: "Nombre de bactéries par cellule humaine (au dixième)", value: v, round: 0.1 },
+        reveal: M("\\frac{" + N(b) + " \\cdot 10^{13}}{" + N(c) + " \\cdot 10^{13}} = \\frac{" + N(b) + "}{" + N(c) + "} \\approx " + N(v)) + " : les puissances de 10 s'annulent. À peu près autant de bactéries que de cellules, et non 10 fois plus : le « 10 pour 1 » venait d'une estimation rapide de 1972, recopiée pendant 40 ans." };
+    } });
+  add({ key: "majorite", fam: "paradoxe", uses: ["diagr"], outil: "la moyenne : une seule valeur très basse tire la moyenne vers le bas, sans changer la médiane.",
+    make() {
+      const n = pk([8, 10, 12]); let notes, m, v;
+      let t = 0; do { notes = Array.from({ length: n - 1 }, () => pk([5, 5.5, 5.5, 6])); notes.push(pk([1, 1.5])); m = notes.reduce((a, b) => a + b, 0) / n; v = notes.filter((x) => x > m).length; } while (v < n - 3 && ++t < 300);
+      const L = notes.slice().sort((a, b) => a - b);
+      return { titre: "Tous au-dessus de la moyenne ?", q: "Notes d'un groupe de " + n + " élèves : " + L.map((x) => N(x).replace("{,}", ",")).join(" ; ") + ". Le prof dit : « Bravo, presque tout le monde est au-dessus de la moyenne du groupe ! »",
+        bet: { q: "Est-ce possible ?", choices: ["Non : la moitié est toujours au-dessous", "Oui, c'est possible"], good: 1 },
+        calc: { label: "Nombre d'élèves au-dessus de la moyenne du groupe", value: v },
+        reveal: "Moyenne : " + M("\\frac{" + N(notes.reduce((a, b) => a + b, 0)) + "}{" + n + "} \\approx " + N(m, 2)) + ". " + v + " élèves sur " + n + " font mieux. La note très basse tire la moyenne vers le bas. C'est la <b>médiane</b> qui partage le groupe en deux moitiés, pas la moyenne." };
+    } });
+
+  // ---- Estime ! ----
+  add({ key: "cubehumains", fam: "fermi", uses: ["vol", "sci"], outil: "le volume : total = nombre de personnes · volume d'une personne ; l'arête du cube est la racine cubique.",
+    make() {
+      const m = pk([60, 62, 65]), V = (8.1e9 * m) / 1000, c = Math.cbrt(V);
+      return { titre: "Toute l'humanité dans un cube", q: "Il y a 8,1 milliards d'humains, de " + M(m + "\\ \\text{kg}") + " en moyenne (enfants compris). Le corps humain a à peu près la masse volumique de l'eau : " + M("1\\ \\text{t}") + " par " + M("\\text{m}^3") + ". On imagine tous les humains « fondus » dans un cube.",
+        bet: { q: "Quelle serait l'arête de ce cube ?", choices: ["environ 8 m", "environ 800 m", "environ 80 km"], good: 1 },
+        calc: { label: "Arête du cube (en m)", value: Math.round(c), range: [Math.round(c * 0.85), Math.round(c * 1.15)] },
+        reveal: "Masse : " + M("8{,}1 \\cdot 10^9 \\cdot " + m + " \\approx " + N(+(8.1 * m / 100).toFixed(2)) + " \\cdot 10^{11}\\ \\text{kg}") + ", soit environ " + M(N(Math.round(V / 1e6)) + "\\ \\text{millions de m}^3") + ". Arête : " + M("\\sqrt[3]{" + N(Math.round(V / 1e6)) + " \\cdot 10^6} \\approx " + N(Math.round(c))) + " m. Toute l'humanité tiendrait dans un cube moins haut que le Burj Khalifa (828 m)." };
+    } });
+  add({ key: "pluiesuisse", fam: "fermi", uses: ["vol", "sci"], outil: "le volume d'une « couche » : surface · hauteur, avec des unités converties en mètres.",
+    make() {
+      const h = pk([1.3, 1.4, 1.5]), V = 41285e6 * h, v = Math.round(V / 1e9);
+      return { titre: "Toute la pluie d'une année", q: "La Suisse a une surface de " + M("41\\text{'}285\\ \\text{km}^2") + ". En moyenne, il y tombe chaque année environ " + M(N(h * 1000) + "\\ \\text{mm}") + " de pluie et de neige (fondue).",
+        bet: { q: "Ce volume d'eau, c'est…", choices: ["environ un lac de montagne (0,1 km³)", "des dizaines de km³", "des milliers de km³"], good: 1 },
+        calc: { label: "Volume d'eau tombé en un an (en km³)", value: v, range: [Math.round(v * 0.85), Math.round(v * 1.15)] },
+        reveal: M(N(h * 1000) + "\\ \\text{mm} = " + N(h) + "\\ \\text{m}") + " et " + M("41\\text{'}285\\ \\text{km}^2 = 4{,}1285 \\cdot 10^{10}\\ \\text{m}^2") + ". Volume : " + M("4{,}1285 \\cdot 10^{10} \\cdot " + N(h) + " \\approx " + N(+(V / 1e10).toFixed(2)) + " \\cdot 10^{10}\\ \\text{m}^3") + ", soit environ " + v + " km³ (" + M("1\\ \\text{km}^3 = 10^9\\ \\text{m}^3") + "). Une bonne partie s'évapore ; le reste part dans le Rhin, le Rhône, le Pô et le Danube : la Suisse est le château d'eau de l'Europe." };
+    } });
+  add({ key: "riz", fam: "fermi", uses: ["decdiv"], outil: "la division par un décimal : nombre de grains = masse totale ÷ masse d'un grain.",
+    make() {
+      const g = pk([0.02, 0.025, 0.03]), M0 = pk([500, 1000]), v = Math.round(M0 / g), obj = pk(["riz", "riz basmati", "riz pour risotto"]);
+      return { titre: "Les grains du paquet", q: "Un paquet de " + obj + " pèse " + M(N(M0) + "\\ \\text{g}") + ". Sur une balance de précision, 100 grains pèsent " + M(N(100 * g) + "\\ \\text{g}") + ".",
+        bet: { q: "Combien de grains contient le paquet ?", choices: ["quelques milliers", "des dizaines de milliers", "des millions"], good: 1 },
+        calc: { label: "Nombre de grains dans le paquet", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
+        reveal: "Un grain : " + M(N(100 * g) + " \\div 100 = " + N(g)) + " g. Grains : " + M(N(M0) + " \\div " + N(g) + " = " + N(v)) + ". Diviser par un nombre plus petit que 1 donne un résultat plus grand que la masse : il faut beaucoup de grains très légers pour faire un paquet." };
+    } });
+  add({ key: "balles", fam: "fermi", uses: ["volcone"], outil: "le volume de la boule (4/3 · π · r³) et la compacité : des boules empilées ne remplissent qu'environ 64 % de l'espace.",
+    make() {
+      const [Lr, lr, hr] = pk([[8, 7, 3], [9, 7, 3], [10, 8, 3]]), Vs = Lr * lr * hr, r = 0.0335, Vb = (4 / 3) * Math.PI * r ** 3, v = Math.round((Vs * 0.64) / Vb / 1000) * 1000;
+      return { titre: "La classe pleine de balles", q: "Ta salle de classe mesure " + M(Lr + "\\ \\text{m}") + " sur " + M(lr + "\\ \\text{m}") + ", " + M(hr + "\\ \\text{m}") + " de haut. On la remplit de balles de tennis (diamètre " + M("6{,}7\\ \\text{cm}") + "). Des balles entassées au hasard n'occupent qu'environ " + pc(64) + " de l'espace.",
+        bet: { q: "Combien de balles faut-il ?", choices: ["des dizaines de milliers", "des centaines de milliers", "des dizaines de millions"], good: 1 },
+        calc: { label: "Nombre de balles (estimation)", value: v, range: [Math.round(v * 0.8 / 1000) * 1000, Math.round(v * 1.2 / 1000) * 1000] },
+        reveal: "Salle : " + M(Lr + " \\cdot " + lr + " \\cdot " + hr + " = " + Vs) + " m³. Une balle : " + M("\\frac{4}{3} \\pi \\cdot 0{,}0335^3 \\approx 0{,}000157") + " m³. Balles : " + M(Vs + " \\cdot 0{,}64 \\div 0{,}000157 \\approx " + N(v)) + ". La compacité de 64 % est celle d'un empilement au hasard ; bien rangées (comme les oranges au marché), on atteint 74 %." };
+    } });
+  add({ key: "humanitedebout", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et la conversion des aires : 1 km² = 1'000'000 m².",
+    make() {
+      const d = pk([2, 3, 4]), A = 8.1e9 / d / 1e6, v = Math.round(A / 10) * 10;
+      return { titre: "Toute l'humanité debout", q: "On réunit les 8,1 milliards d'humains debout, serrés comme dans un concert : " + d + " personnes par mètre carré. Le canton de Vaud mesure " + M("3\\text{'}212\\ \\text{km}^2") + ", celui de Genève " + M("282\\ \\text{km}^2") + ".",
+        bet: { q: "Quelle surface faut-il ?", choices: ["toute l'Europe", "un ou deux cantons suisses", "toute la Suisse"], good: 1 },
+        calc: { label: "Surface nécessaire (en km², à la dizaine)", value: v, round: 10 },
+        reveal: M("8{,}1 \\cdot 10^9 \\div " + d + " \\approx " + N(+(8.1 / d).toFixed(2)) + " \\cdot 10^9\\ \\text{m}^2") + ", et " + M("1\\ \\text{km}^2 = 10^6\\ \\text{m}^2") + " : environ " + M(N(v)) + " km². " + (v <= 3212 ? "Toute l'humanité tiendrait dans le canton de Vaud !" : "Un peu plus que le canton de Vaud, bien moins que la Suisse (41'285 km²).") + " La Terre n'est pas « pleine » de monde : c'est l'eau, la nourriture et l'énergie qui comptent." };
+    } });
+  add({ key: "wikipedia", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et les conversions de durée : minutes → heures → jours → années.",
+    make() {
+      const mo = pk([500, 600, 700]), vit = pk([200, 250]), min = (2.6e6 * mo) / vit, an = min / 60 / 24 / 365, v = Math.round(an * 10) / 10;
+      return { titre: "Lire tout Wikipédia", q: "Wikipédia en français compte environ 2,6 millions d'articles. Hypothèse : " + mo + " mots par article en moyenne. Tu lis " + vit + " mots par minute, jour et nuit, sans pause.",
+        bet: { q: "Combien de temps te faudrait-il ?", choices: ["quelques mois", "une dizaine d'années", "un millénaire"], good: 1 },
+        calc: { label: "Durée de lecture (en années)", value: v, range: [Math.round(v * 0.85 * 10) / 10, Math.round(v * 1.15 * 10) / 10] },
+        reveal: "Mots : " + M("2{,}6 \\cdot 10^6 \\cdot " + mo + " \\approx " + N(+(2.6 * mo / 1000).toFixed(2)) + " \\cdot 10^9") + ". Minutes : " + M("\\div " + vit) + ", environ " + M(N(Math.round(min / 1e5) / 10) + "\\ \\text{millions}") + ". En années : " + M("\\div 60 \\div 24 \\div 365 \\approx " + N(v)) + ". Et pendant ce temps, des milliers d'articles nouveaux s'écrivent chaque semaine…" };
+    } });
+  add({ key: "eauvie", fam: "fermi", uses: ["vol"], outil: "les conversions de volume : 1 m³ = 1'000 L.",
+    make() {
+      const b = pk([1.5, 2]), y = pk([80, 85]), Lt = b * 365 * y, v = Math.round(Lt / 1000);
+      return { titre: "Toute l'eau que tu boiras", q: "On boit environ " + M(N(b) + "\\ \\text{L}") + " par jour (boissons et soupes comprises). Une vie dure environ " + y + " ans.",
+        bet: { q: "Toute cette eau remplirait…", choices: ["une baignoire", "un camion-citerne", "le lac Léman"], good: 1 },
+        calc: { label: "Volume bu en une vie (en m³)", value: v, range: [Math.round(v * 0.85), Math.round(v * 1.15)] },
+        reveal: M(N(b) + " \\cdot 365 \\cdot " + y + " = " + N(Lt)) + " L, soit environ " + M(N(v)) + " m³ (" + M("1\\ \\text{m}^3 = 1\\text{'}000\\ \\text{L}") + "). Un grand camion-citerne transporte environ 30 m³ : une vie de boissons tient dans un ou deux camions. Une baignoire, c'est environ " + M("0{,}2") + " m³." };
+    } });
+  add({ key: "neigetoit", fam: "fermi", uses: ["vol"], outil: "le volume d'une couche (surface · épaisseur) et la masse volumique : masse = volume · masse volumique.",
+    make() {
+      const A = pk([80, 100, 120, 150]), h = pk([0.3, 0.5, 0.8]), [q, rho] = pk([["fraîche et légère", 100], ["tassée", 250], ["mouillée", 400]]), v = Math.round((A * h * rho) / 100) / 10;
+      return { titre: "Le poids de la neige sur le toit", q: "Un toit de chalet a une surface de " + M(A + "\\ \\text{m}^2") + ". Il porte " + M(N(h * 100) + "\\ \\text{cm}") + " de neige " + q + ", dont un mètre cube pèse environ " + M(rho + "\\ \\text{kg}") + ".",
+        bet: { q: "Quelle masse de neige le toit supporte-t-il ?", choices: ["quelques dizaines de kilos", "de quelques tonnes à quelques dizaines de tonnes", "des milliers de tonnes"], good: 1 },
+        calc: { label: "Masse de la neige (en tonnes, au dixième)", value: v, range: [Math.round(v * 0.9 * 10) / 10, Math.round(v * 1.1 * 10) / 10] },
+        reveal: "Volume : " + M(A + " \\cdot " + N(h) + " = " + N(A * h)) + " m³. Masse : " + M(N(A * h) + " \\cdot " + rho + " = " + N(A * h * rho)) + " kg, soit " + M(N(v)) + " t. C'est pour cela que les normes de construction en Suisse (SIA) imposent des charges de neige plus fortes en montagne, et qu'on déneige certains toits après de grosses chutes." };
+    } });
+  add({ key: "atome", fam: "fermi", uses: ["sci"], outil: "la notation scientifique et l'échelle : le noyau est environ 100'000 fois plus petit que l'atome (10^-15 m contre 10^-10 m).",
+    make() {
+      const [obj, d] = pk([["d'un petit pois", 0.008], ["d'une balle de tennis", 0.067], ["d'un ballon de football", 0.22], ["d'une pièce de 1 CHF", 0.0232]]), v = Math.round(d * 1e5 / 100) / 10;
+      return { titre: "Un atome agrandi", q: "Un atome mesure environ " + M("10^{-10}\\ \\text{m}") + ", son noyau environ " + M("10^{-15}\\ \\text{m}") + ". On agrandit l'atome jusqu'à ce que son noyau ait la taille " + obj + " (" + M(N(d * 100) + "\\ \\text{cm}") + ").",
+        bet: { q: "Quelle serait alors la taille de l'atome ?", choices: ["celle d'une salle de classe", "celle d'un stade", "celle d'une ville, voire plus"], good: d >= 0.02 ? 2 : 1 },
+        calc: { label: "Diamètre de l'atome agrandi (en km, au dixième)", value: v, range: [Math.round(v * 0.9 * 10) / 10, Math.round(v * 1.1 * 10) / 10] },
+        reveal: "Rapport : " + M("\\frac{10^{-10}}{10^{-15}} = 10^5 = 100\\text{'}000") + ". Atome : " + M(N(d) + "\\ \\text{m} \\cdot 10^5 = " + N(d * 1e5) + "\\ \\text{m}") + ", soit " + N(v).replace("{,}", ",") + " km. Entre le noyau et les électrons : du vide. La matière « pleine » est presque entièrement vide." };
+    } });
+
+  // ---- Énigmes ----
+  add({ key: "loupchevre", fam: "enigme", uses: [], outil: "la logique : on liste les états possibles et on évite les situations interdites.",
+    make() {
+      const [[a, A], [b, B], [c, C]] = pk([[["un loup", "le loup"], ["une chèvre", "la chèvre"], ["un chou", "le chou"]], [["un renard", "le renard"], ["une poule", "la poule"], ["un sac de grains", "les grains"]], [["un chat", "le chat"], ["une souris", "la souris"], ["un fromage", "le fromage"]]]);
+      return { titre: "Le passeur et sa barque", q: "Un passeur doit faire traverser une rivière à " + a + ", " + b + " et " + c + ". Sa barque ne peut porter que lui et un seul passager. S'ils restent seuls sans lui, " + A + " mange " + B + ", et " + B + " mange " + C + ".",
+        bet: { q: "Est-ce possible ?", choices: ["Non, impossible", "Oui, en ramenant parfois un passager", "Oui, en 3 traversées"], good: 1 },
+        calc: { label: "Nombre minimal de traversées (aller ou retour comptent chacun pour une)", value: 7 },
+        reveal: "1) " + B + " à l'aller ; 2) retour à vide ; 3) " + A + " à l'aller ; 4) retour <b>avec " + B + "</b> ; 5) " + C + " à l'aller ; 6) retour à vide ; 7) " + B + " à l'aller. 7 traversées. L'idée : ramener un passager en arrière. Cette énigme a plus de 1'200 ans (Alcuin d'York, vers 800)." };
+    } });
+  const gcd2 = (a, b) => (b ? gcd2(b, a % b) : a);
+  add({ key: "carrelage", fam: "enigme", uses: ["arith"], outil: "le PGDC : le plus grand carreau carré qui pave exactement un rectangle a pour côté le PGDC des deux dimensions.",
+    make() {
+      let a, b, g; do { g = pk([15, 20, 25, 30, 40]); a = g * R.int(4, 12); b = g * R.int(3, 9); } while (a === b || gcd2(a, b) !== g || a > 500 || b > 400);
+      const v = (a / g) * (b / g);
+      return { titre: "Le plus grand carreau", q: "Le sol d'une salle de bains est un rectangle de " + M(a + "\\ \\text{cm}") + " sur " + M(b + "\\ \\text{cm}") + ". On veut le couvrir de carreaux carrés tous pareils, sans en couper aucun, et les plus grands possible.",
+        bet: { q: "Le côté du carreau, c'est…", choices: ["le PPMC des deux dimensions", "le PGDC des deux dimensions", "la différence des deux dimensions"], good: 1 },
+        calc: { label: "Nombre de carreaux nécessaires", value: v },
+        reveal: "Le côté doit diviser " + a + " et " + b + " : le plus grand est " + M("\\text{PGDC}(" + a + " ; " + b + ") = " + g) + " cm. Carreaux : " + M((a / g) + " \\cdot " + (b / g) + " = " + v) + "." };
+    } });
+  add({ key: "nim", fam: "enigme", uses: [], outil: "la stratégie gagnante : se ramener à un multiple de 4, plus 1, à chaque tour.",
+    make() {
+      let n; do n = R.int(13, 25); while (![2, 3].includes((n - 1) % 4));
+      const v = (n - 1) % 4;
+      return { titre: "Les bâtonnets", q: "Jeu des bâtonnets (comme à Fort Boyard) : il y a " + n + " bâtonnets. Chacun à son tour, on en retire 1, 2 ou 3. Celui qui prend le dernier bâtonnet a perdu. Tu commences.",
+        bet: { q: "Existe-t-il un coup gagnant à coup sûr dès le départ ?", choices: ["Non, c'est de la chance", "Oui, si on joue bien ensuite"], good: 1 },
+        calc: { label: "Combien de bâtonnets dois-tu retirer au premier coup ?", value: v },
+        reveal: "Il faut laisser à l'adversaire 1 bâtonnet à la fin, donc 5, 9, 13, 17, 21… (un multiple de 4, plus 1). " + M(n + " - " + v + " = " + (n - v)) + " : retire " + v + ". Ensuite, s'il en prend " + M("k") + ", prends " + M("4 - k") + " : il restera toujours un multiple de 4, plus 1, jusqu'au dernier, pour lui." };
+    } });
+  add({ key: "cubepeint", fam: "enigme", uses: [], outil: "le dénombrement dans l'espace : sommets (8), arêtes (12), faces (6) et intérieur d'un cube.",
+    make() {
+      const n = R.int(3, 8), k = n === 3 ? pk([1, 2, 3]) : pk([0, 1, 2, 3]), v = [(n - 2) ** 3, 6 * (n - 2) ** 2, 12 * (n - 2), 8][k];
+      const lab = ["aucune face peinte", "exactement une face peinte", "exactement deux faces peintes", "trois faces peintes"][k];
+      return { titre: "Le cube peint", q: "On peint en rouge toute la surface d'un grand cube, puis on le découpe en " + M(n + " \\cdot " + n + " \\cdot " + n + " = " + n ** 3) + " petits cubes identiques.",
+        bet: { q: "Les petits cubes avec trois faces peintes se trouvent…", choices: ["aux sommets", "au milieu des arêtes", "au centre des faces"], good: 0 },
+        calc: { label: "Nombre de petits cubes avec " + lab, value: v },
+        reveal: "Sommets : 8 cubes à trois faces. Arêtes : " + M("12 \\cdot (" + n + " - 2) = " + 12 * (n - 2)) + " cubes à deux faces. Faces : " + M("6 \\cdot (" + n + " - 2)^2 = " + 6 * (n - 2) ** 2) + " cubes à une face. Intérieur : " + M("(" + n + " - 2)^3 = " + (n - 2) ** 3) + " cubes sans peinture. Vérification : " + M("8 + " + 12 * (n - 2) + " + " + 6 * (n - 2) ** 2 + " + " + (n - 2) ** 3 + " = " + n ** 3) + "." };
+    } });
+  add({ key: "palindromes", fam: "enigme", uses: [], outil: "le dénombrement : un palindrome est fixé par sa première moitié ; on multiplie les choix de chaque chiffre.",
+    make() {
+      const d = pk([3, 4, 5, 6]), h = Math.ceil(d / 2), v = 9 * 10 ** (h - 1), ex = { 3: "353", 4: "2112", 5: "12321", 6: "456654" }[d];
+      return { titre: "Les nombres palindromes", q: "Un palindrome se lit pareil dans les deux sens, comme " + ex + " ou « kayak ». On cherche tous les nombres palindromes de " + d + " chiffres (le premier chiffre n'est pas 0).",
+        bet: { q: "Il y a plus de palindromes à 4 chiffres qu'à 3 chiffres…", choices: ["Vrai", "Faux : il y en a autant"], good: 1 },
+        calc: { label: "Nombre de palindromes à " + d + " chiffres", value: v },
+        reveal: "Il suffit de choisir les " + h + " premiers chiffres, les autres sont imposés (miroir). Premier chiffre : 9 choix (1 à 9) ; " + (h > 1 ? "les " + (h - 1) + " suivants : 10 choix chacun. " : "") + M("9" + " \\cdot 10".repeat(h - 1) + " = " + N(v)) + ". Pour 3 et 4 chiffres, c'est 90 dans les deux cas : le chiffre du milieu « double » ne donne pas de choix supplémentaire." };
+    } });
+  add({ key: "horlogefausse", fam: "enigme", uses: ["prop"], outil: "la proportionnalité : le retard grandit de façon régulière ; une horloge à aiguilles redevient juste avec 12 h de retard.",
+    make() {
+      const m = pk([2, 3, 4, 5, 6]), v = r6(720 / m / 24);
+      return { titre: "L'horloge qui retarde", q: "Une horloge à aiguilles prend " + m + " minutes de retard chaque heure. On la règle à l'heure exacte, puis on ne la touche plus.",
+        bet: { q: "Montrera-t-elle de nouveau l'heure exacte un jour ?", choices: ["Jamais", "Oui, quand le retard atteindra 12 heures", "Oui, quand le retard atteindra 24 heures"], good: 1 },
+        calc: { label: "Au bout de combien de jours ? (au dixième)", value: v, round: 0.1 },
+        reveal: "Les aiguilles font le tour du cadran en 12 h : un retard de " + M("12\\ \\text{h} = 720\\ \\text{min}") + " ne se voit pas. " + M("720 \\div " + m + " = " + 720 / m) + " heures, soit " + M(720 / m + " \\div 24 = " + N(v)) + " jours. Une horloge arrêtée, elle, est juste deux fois par jour !" };
+    } });
+  add({ key: "casiers", fam: "enigme", uses: [], outil: "les diviseurs : un nombre a un nombre impair de diviseurs seulement s'il est un carré parfait.",
+    make() {
+      const n = pk([100, 200, 300, 500, 1000]), v = Math.floor(Math.sqrt(n));
+      return { titre: "Les casiers de l'école", q: "Un couloir compte " + n + " casiers fermés, numérotés de 1 à " + n + ". L'élève 1 ouvre tous les casiers. L'élève 2 change l'état (ouvre ou ferme) des casiers 2, 4, 6… L'élève 3 change l'état des casiers 3, 6, 9… et ainsi de suite jusqu'à l'élève " + n + ".",
+        bet: { q: "À la fin, les casiers ouverts sont…", choices: ["environ la moitié", "les nombres premiers", "les carrés parfaits"], good: 2 },
+        calc: { label: "Nombre de casiers ouverts à la fin", value: v },
+        reveal: "Le casier " + M("k") + " change d'état une fois par diviseur de " + M("k") + ". Les diviseurs vont par paires " + M("(d ; k \\div d)") + ", sauf pour un carré parfait (" + M("6 \\cdot 6 = 36") + ") : seuls les carrés ont un nombre impair de diviseurs et restent ouverts. Carrés jusqu'à " + n + " : " + M("1^2, 2^2, \\ldots, " + v + "^2") + ", donc " + v + " casiers." };
+    } });
+  add({ key: "joursemaine", fam: "enigme", uses: [], outil: "la division euclidienne : tous les 7 jours, on retrouve le même jour de la semaine ; seul le reste compte.",
+    make() {
+      const J = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]; let d0, n, v;
+      do { d0 = R.int(0, 6); n = R.int(100, 999); v = ((d0 + n) % 7) + 1; } while (v === 1 || n % 7 === 0);
+      return { titre: "Quel jour dans " + n + " jours ?", q: "Aujourd'hui, c'est " + J[d0] + ". Ton correspondant au Japon t'écrit : « Je viens te voir dans exactement " + n + " jours ! »",
+        bet: { q: "Faut-il un calendrier pour trouver le jour de la semaine ?", choices: ["Oui, c'est trop loin", "Non, une division suffit"], good: 1 },
+        calc: { label: "Jour de son arrivée (1 = lundi, 2 = mardi, …, 7 = dimanche)", value: v },
+        reveal: M(n + " = 7 \\cdot " + Math.floor(n / 7) + " + " + (n % 7)) + " : " + Math.floor(n / 7) + " semaines entières (on retombe sur un " + J[d0] + "), puis " + (n % 7) + " jour" + (n % 7 > 1 ? "s" : "") + " de plus : ce sera un " + J[v - 1] + " (" + v + ")." };
+    } });
+  add({ key: "poisson", fam: "enigme", uses: ["eq1"], outil: "une équation du premier degré : on nomme l'inconnue (le corps), on traduit chaque phrase, on résout.",
+    make() {
+      const h = pk([6, 8, 9, 10, 12]), c = 4 * h, qu = 3 * h, v = 8 * h, an = pk(["poisson", "lézard", "serpent de mer"]);
+      return { titre: "La longueur du " + an, q: "La tête d'un " + an + " mesure " + M(h + "\\ \\text{cm}") + ". Sa queue mesure autant que la tête plus la moitié du corps. Son corps mesure autant que la tête et la queue réunies.",
+        bet: { q: "Le " + an + " mesure…", choices: ["environ 3 fois la tête", "environ 5 fois la tête", "8 fois la tête"], good: 2 },
+        calc: { label: "Longueur totale (en cm)", value: v },
+        reveal: "Corps " + M("x") + " : queue " + M("= " + h + " + \\frac{x}{2}") + ", et " + M("x = " + h + " + " + h + " + \\frac{x}{2}") + ", donc " + M("\\frac{x}{2} = " + 2 * h) + " et " + M("x = " + c) + " cm. Queue : " + M(h + " + " + 2 * h + " = " + qu) + " cm. Total : " + M(h + " + " + c + " + " + qu + " = " + v) + " cm (énigme de Sam Loyd, 1914)." };
+    } });
+  add({ key: "fruits", fam: "enigme", uses: ["sys2"], outil: "un système de deux équations : en additionnant et en soustrayant les pesées, on isole chaque fruit.",
+    make() {
+      let x, y; do { x = pk([150, 160, 180, 200]); y = pk([120, 140, 220, 240, 250]); } while (x === y);
+      const fem = (f) => ["poire", "orange", "mangue", "pomme"].includes(f), A = 2 * x + y, B = x + 2 * y, [f1, f2] = pk([["pomme", "poire"], ["orange", "kiwi"], ["mangue", "avocat"]]);
+      return { titre: "Les fruits sur la balance", q: "Sur une balance de cuisine : 2 " + f1 + "s et 1 " + f2 + " pèsent " + M(A + "\\ \\text{g}") + " ; 1 " + f1 + " et 2 " + f2 + "s pèsent " + M(B + "\\ \\text{g}") + ". " + (fem(f1) ? "Toutes les " : "Tous les ") + f1 + "s ont la même masse, " + (fem(f2) ? "toutes les " : "tous les ") + f2 + "s aussi.",
+        bet: { q: "Peut-on trouver la masse d'un seul fruit ?", choices: ["Non, il manque une pesée", "Oui, avec ces deux pesées"], good: 1 },
+        calc: { label: "Masse d'un" + (["poire", "orange", "mangue", "pomme"].includes(f2) ? "e " : " ") + f2 + " (en g)", value: y },
+        reveal: "Les deux pesées ensemble : 3 " + f1 + "s et 3 " + f2 + "s = " + M(A + B) + " g, donc un de chaque : " + M(N((A + B) / 3)) + " g. Pesée 2 moins ce couple : " + M(B + " - " + (A + B) / 3 + " = " + y) + " g pour un" + (["poire", "orange", "mangue", "pomme"].includes(f2) ? "e " : " ") + f2 + ", et " + M(N((A + B) / 3) + " - " + y + " = " + x) + " g pour " + (["poire", "orange", "mangue", "pomme"].includes(f1) ? "une " : "un ") + f1 + "." };
+    } });
+
+  // ---- Maths de tous les jours ----
+  add({ key: "pise", fam: "quotidien", uses: ["trigo"], outil: "la trigonométrie : décalage du sommet = hauteur · sinus de l'angle d'inclinaison.",
+    make() {
+      const [t, H, a] = pk([["la tour de Pise en 1990", 56, 5.5], ["la tour de Pise aujourd'hui", 56, 3.97], ["l'église de Suurhusen (Allemagne)", 27.37, 5.19]]), v = Math.round(H * Math.sin((a * Math.PI) / 180) * 100) / 100;
+      return { titre: "La tour qui penche", q: "Pour " + t + " : hauteur " + M(N(H) + "\\ \\text{m}") + ", inclinaison de " + M(N(a) + "°") + " par rapport à la verticale.",
+        bet: { q: "Le sommet est décalé de combien par rapport à la base ?", choices: ["quelques centimètres", "quelques mètres", "une dizaine de mètres"], good: 1 },
+        calc: { label: "Décalage horizontal du sommet (en m, au centième)", value: v, round: 0.01 },
+        reveal: "Dans le triangle rectangle formé par la tour, la verticale et le sol : " + M("d = " + N(H) + " \\cdot \\sin(" + N(a) + "°) \\approx " + N(v)) + " m. Entre 1990 et 2001, des ingénieurs ont retiré de la terre sous le côté haut de la tour de Pise : elle s'est redressée d'environ 40 cm au sommet, et elle penche toujours." };
+    } });
+  add({ key: "pouce", fam: "quotidien", uses: ["thales"], outil: "le théorème de Thalès : bras tendu et écart des yeux forment un triangle semblable à celui formé par la distance et le « saut » du pouce.",
+    make() {
+      const bras = pk([60, 65, 70]), yeux = pk([6, 6.5, 7]), [obj, w, f] = pk([["voitures", 4.5, 1], ["bus", 12, 0], ["maisons", 10, 1]]), k = pk([2, 3, 4]), v = Math.round(((k * w * bras) / yeux) * 10) / 10;
+      return { titre: "Mesurer une distance avec le pouce", q: "Bras tendu, pouce levé, tu fermes un œil puis l'autre : ton pouce « saute » de " + k + " " + obj + (f ? " alignées" : " alignés") + " au loin (environ " + M(N(w) + "\\ \\text{m}") + (f ? " chacune). " : " chacun). ") + "Ton bras mesure " + M(bras + "\\ \\text{cm}") + " de l'œil au pouce, et tes yeux sont écartés de " + M(N(yeux) + "\\ \\text{cm}") + ".",
+        bet: { q: "Cette méthode permet-elle d'estimer la distance ?", choices: ["Non, il faut un télémètre", "Oui : distance ≈ 10 fois le saut", "Oui : distance ≈ 2 fois le saut"], good: 1 },
+        calc: { label: "Distance jusqu'aux " + obj + " (en m, au dixième)", value: v, round: 0.1 },
+        reveal: "Saut : " + M(k + " \\cdot " + N(w) + " = " + N(k * w)) + " m. Les deux triangles (yeux–pouce et pouce–" + obj + ") sont semblables : " + M("\\frac{D}{" + N(k * w) + "} = \\frac{" + bras + "}{" + N(yeux) + "}") + ", donc " + M("D \\approx " + N(v)) + " m. Le rapport bras / écart des yeux vaut environ 10 chez presque tout le monde : distance ≈ 10 fois le saut." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
