@@ -2391,7 +2391,7 @@ function screenEvacomResult() {
   add("puiss", 3, [expoBase, dixMix, prodDix3, old("puiss", 3, ["sommeneg", "fracneg"])]); /* 05.12 : 2ⁿ · 5ⁿ reste au niveau 2 */
   add("sci", 1, [old("sci", 2, ["renorm"]), old("sci", 2, ["comparer"]), old("sci", 2, ["mg", "nm", "um"])]);
   add("sci", 2, [old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
-  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]); /* 05.12 : renormaliser seul reste aux niveaux 1–2 */
+  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]); /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
   add("scicalc", 1, [old("scicalc", 2, ["prodneg", "carre"]), old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"])]);
   add("scicalc", 2, [old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
@@ -2556,7 +2556,7 @@ function screenEvacomResult() {
   add("pythfig", 3, [trapIso(3), hexagone(3), old("pythfig", 3, ["pyrhaut", "louvre"]), old("pythfig", 3, ["conehaut", "pave-exact"])]);
   add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), quelTheoreme]);
   add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
-  add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet]); /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
+  add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
     pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
     pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
