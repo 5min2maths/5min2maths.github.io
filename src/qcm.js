@@ -423,7 +423,7 @@ function ftNext() {
     document.getElementById("ftmore").onclick = () => ftNext();
     return;
   }
-  const row = F.rows[F.i], q = jjBuild(row, [2, 3, 1]);
+  const row = F.rows[F.i], q = jjBuild(row, typeof isMA2 === "function" && isMA2(state.profile) ? [3, 2, 1] : [2, 3, 1]); /* 06.12 : MA2 = niveau des épreuves MA2, le niveau 3 d'abord */
   if (!q) { F.i++; save(); return ftNext(); }
   F.lvs[row.cid] = q.d; (F.qid = F.qid || {})[row.cid] = q.id || row.id; save();
   renderQuestion(q, { eyebrow: `Test complet · ${F.i + 1} sur ${n} · ${esc(row.label)}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((F.i / n) * 100)}%"></i></span>`, single: true, track: "fulltest",
