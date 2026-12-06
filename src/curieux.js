@@ -2832,6 +2832,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Hauteur (en m)", value: v, range: [v - 2, v + 2] },
         reveal: M("h = \\frac{" + N(E) + "}{" + m + " \\cdot 10} \\approx " + N(v)) + " m. En réalité, le corps n'utilise qu'environ un quart de cette énergie pour grimper (le reste chauffe) : environ " + M(N(Math.round(v / 4))) + " m, ce qui reste une bonne tour !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 41) =====================
+  add({ key: "vis", fam: "quotidien", uses: ["decdiv"], outil: "la division : nombre de tours = longueur à visser ÷ pas de la vis (avance par tour), dans la même unité.",
+    make() {
+      const L = pk([2, 3, 4, 5]), p = pk([1, 1.25, 1.5, 2]), v = (L * 10) / p;
+      return { titre: "Combien de tours de tournevis ?", q: "Une vis avance de " + M(N(p) + "\\ \\text{mm}") + " à chaque tour (c'est son « pas »). Elle doit s'enfoncer de " + M(L + "\\ \\text{cm}") + " dans le bois.",
+        bet: { q: "Combien de tours faut-il donner ?", choices: ["Environ " + L, "Une dizaine ou plus", "Plus de cent"], good: 1 },
+        calc: { label: "Nombre de tours", value: v, round: 0.1 },
+        reveal: M(L + "\\ \\text{cm} = " + L * 10 + "\\ \\text{mm}") + ", et " + M(L * 10 + " \\div " + N(p) + (Number.isInteger(v) ? " = " : " \\approx ") + N(v, 1)) + " tours. Le piège : comparer des centimètres et des millimètres sans convertir." };
+    } });
+  add({ key: "petanque", fam: "paradoxe", uses: ["volcone"], outil: "le volume de la boule : (4/3) × π × r³ ; masse = volume × masse volumique.",
+    make() {
+      const d = pk([7.2, 7.5, 7.8]), r = d / 2, V = (4 / 3) * Math.PI * r ** 3, v = Math.round((V * 7.8) / 10) * 10;
+      return { titre: "La boule de pétanque", q: "Une boule de pétanque mesure " + M(N(d) + "\\ \\text{cm}") + " de diamètre et pèse environ " + M("700\\ \\text{g}") + ". Elle est en acier, dont la masse volumique vaut " + M("7{,}8\\ \\text{g/cm}^3") + ".",
+        bet: { q: "Si elle était pleine d'acier, pèserait-elle 700 g ?", choices: ["Oui, à peu près", "Non, bien plus : elle est donc creuse", "Non, bien moins"], good: 1 },
+        calc: { label: "Masse d'une boule pleine (en g, à la dizaine)", value: v, range: [v - 30, v + 30] },
+        reveal: "Volume : " + M("\\frac{4}{3} \\pi \\cdot " + N(r) + "^3 \\approx " + N(V, 1)) + " cm³. Masse si elle était pleine : " + M(N(V, 1) + " \\cdot 7{,}8 \\approx " + N(v)) + " g, plus du double de 700 g. Les boules sont donc creuses : un calcul de volume suffit à le savoir sans la scier !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
