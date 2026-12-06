@@ -289,6 +289,7 @@ details.cmt textarea { width: 100%; box-sizing: border-box; font: inherit; paddi
 .bdg.off .bdg-ic text { opacity: 0.35; filter: grayscale(1); }
 .bdg.off .bdg-n { color: var(--ink-soft); }
 .bdg-row { display: flex; gap: 12px; align-items: center; }
+.bdg-row > .bdg-ic { flex-shrink: 0; } /* 06.12 : icône tassée */
 .bdg-new { animation: bdg-pop 0.5s ease-out; }
 @keyframes bdg-pop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bdg-new { animation: none; } }

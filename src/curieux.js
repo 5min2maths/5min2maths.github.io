@@ -1436,7 +1436,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "pointure", fam: "quotidien", uses: ["affine"], outil: "les fonctions affines : pointure = 1,5 · (longueur du pied + 1,5) ; quand le pied grandit de 1 cm, la pointure augmente de 1,5.",
     make() {
       const L = pk([22, 23, 24, 25, 26, 27, 28]), v = 1.5 * (L + 1.5);
-      return { titre: "D'où vient la pointure ?", q: "En Europe, la pointure se compte en « points de Paris » de " + M("\\frac{2}{3}\\ \\text{cm}") + ". Une formule courante : pointure " + M("= 1{,}5 \\cdot (\\ell + 1{,}5)") + ", où " + M("\\ell") + " est la longueur du pied en cm (on ajoute un peu de place pour les orteils).",
+      return { titre: "D'où vient la pointure ?", q: "En Europe, la pointure se compte en « points de Paris » de " + M("\\frac{2}{3}\\ \\text{cm}") + ". Une formule courante : pointure " + M("= 1{,}5 \\cdot (L + 1{,}5)") + ", où " + M("L") + " est la longueur du pied en cm (on ajoute un peu de place pour les orteils).",
         bet: { q: "Si ton pied s'allonge de 2 cm, ta pointure augmente de…", choices: ["2", "3", "4"], good: 1 },
         calc: { label: "Pointure calculée pour un pied de " + L + " cm (au centième)", value: v, round: 0.01 },
         reveal: M("1{,}5 \\cdot (" + L + " + 1{,}5) = 1{,}5 \\cdot " + N(L + 1.5) + " = " + N(v)) + ", soit une pointure d'environ " + Math.round(v) + ". C'est une fonction affine de pente 1,5 : 2 cm de plus donnent " + M("2 \\cdot 1{,}5 = 3") + " pointures de plus (un point de Paris vaut 2/3 cm, donc 3 points pour 2 cm)." };
