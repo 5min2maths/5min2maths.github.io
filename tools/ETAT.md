@@ -13,6 +13,10 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - Ajouté : une demande de plus à l'installation (appinstalled ou 1er lancement installé, une fois, sans message) ; carte
   « Cet appareil » dans Statistiques (auteur) ; cartes vides masquées sans clé. tools/stockage.md à jour ; tests/stockage.html
   (section 1 bis). Planche : `5min2maths-presentation/controle/ios_06-12/index.html`.
+- Tests : stockage.html vert ; suite rapide (19 h 45, avant rebase sur 938e3cd) verte sauf **poids** : 10, 12, nouveau,
+  13mp, fr11… à +1 Ko du plafond (ajout ≈ +0,5 Ko gzip dans app.js, après commentaires raccourcis). Plafonds NON relevés :
+  à décider à la fusion (mesure master seul interrompue, pause tests). Rebasée sur master 938e3cd sans retester.
+- Lot 8 de visualisations (agent/app-visu8) : PAS commencé (pause tests, arrêt 21 h 45) ; sonde `tests/_trous_visu.html` prête.
 
 ## Session principale 06.12 soir — publication 938e3cd + branche histoires-365 (À FUSIONNER le 07.12)
 - Publié à 20 h 47 (niveau rapide, 52 pages vertes + test de chargement) : 321 histoires, 208 trésors, drapeaux, unités tapées.

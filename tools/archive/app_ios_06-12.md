@@ -17,3 +17,9 @@
 
 ## Captures
 `5min2maths-presentation/controle/ios_06-12/index.html` (iPhone simulé, 360 px, CH et FR).
+
+## Tests et poids
+- tests/stockage.html vert. Suite rapide du 06.12 à 19 h 45 (base 91005f6) : tout vert sauf tests/poids.html, chaque profil
+  1 Ko au-dessus de son plafond (10 : 1334 > 1333 Ko ; 12 : 1550 > 1549 ; nouveau : 723 > 722 ; 13mp : 1482 > 1481 ; fr11…).
+  Ajout de la branche : environ +0,5 Ko gzip (app.js). Plafonds non relevés. Rebasée ensuite sur 938e3cd (conflit ETAT résolu)
+  sans retester (pause des tests demandée pour la publication).
