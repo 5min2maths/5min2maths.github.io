@@ -2900,6 +2900,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Profondeur de la marche g (en cm)", value: v },
         reveal: M("2 \\cdot " + h + " + g = 63") + ", donc " + M("g = 63 - " + 2 * h + " = " + v) + " cm. La règle vient du pas humain : monter une marche « coûte » deux fois plus qu'avancer. Pour monter " + M(N(H) + "\\ \\text{cm}") + " d'un étage, il faudrait " + M(N(H) + " \\div " + h + " \\approx " + N(H / h, 1)) + ", soit " + n + " marches (de " + M(N(hr) + "\\ \\text{cm}") + " chacune en réalité)." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 45) =====================
+  add({ key: "briquelait", fam: "quotidien", uses: ["vol"], outil: "le volume du pavé : hauteur = volume ÷ aire de la base ; 1 L = 1'000 cm³.",
+    make() {
+      const [a, b] = pk([[7, 7], [6, 9], [7, 6], [8, 6]]), L = pk([1, 0.5, 1.5]), v = Math.round(((L * 1000) / (a * b)) * 10) / 10;
+      return { titre: "La brique de lait", q: "Une brique de lait de " + M(N(L) + "\\ \\text{L}") + " a une base rectangulaire de " + M(a + "\\ \\text{cm}") + " sur " + M(b + "\\ \\text{cm}") + ". On néglige l'épaisseur du carton et l'air au-dessus du lait.",
+        bet: { q: "Quelle doit être sa hauteur ?", choices: ["Moins de 10 cm", "Entre 10 et 40 cm", "Plus de 40 cm"], good: 1 },
+        calc: { label: "Hauteur (en cm, au dixième)", value: v, round: 0.1 },
+        reveal: M(N(L) + "\\ \\text{L} = " + N(L * 1000) + "\\ \\text{cm}^3") + ". Aire de la base : " + M(a + " \\cdot " + b + " = " + a * b) + " cm². Hauteur : " + M(N(L * 1000) + " \\div " + a * b + " \\approx " + N(v)) + " cm. Les vraies briques sont un peu plus hautes : il faut de la place pour l'air et pour le pli du carton." };
+    } });
+  add({ key: "lancersfrancs", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : pour comparer deux réussites, on ramène chacune à 100 essais (réussites ÷ essais × 100).",
+    make() {
+      const [[a, n], [b, m]] = pk([[[7, 10], [15, 20]], [[9, 12], [13, 16]], [[11, 15], [17, 24]], [[8, 10], [19, 25]], [[12, 15], [21, 28]]]), pa = Math.round((1000 * a) / n) / 10, pb = Math.round((1000 * b) / m) / 10, v = Math.round(Math.abs(pa - pb) * 10) / 10;
+      return { titre: "Le meilleur tireur", q: "Au basket, Léo a réussi " + a + " lancers francs sur " + n + ". Sam en a réussi " + b + " sur " + m + ". Léo dit : « J'en ai raté " + (n - a) + ", Sam en a raté " + (m - b) + " : je suis " + (n - a < m - b ? "meilleur" : "aussi bon") + " ! »",
+        bet: { q: "Qui a le meilleur pourcentage de réussite ?", choices: ["Léo", "Sam", "C'est pareil"], good: pa > pb ? 0 : pa < pb ? 1 : 2 },
+        calc: { label: "Écart entre les deux pourcentages (en points, au dixième)", value: v, round: 0.1 },
+        reveal: "Léo : " + M("\\frac{" + a + "}{" + n + "} = " + N(pa) + "\\ \\%") + ". Sam : " + M("\\frac{" + b + "}{" + m + "} = " + N(pb) + "\\ \\%") + ". Écart : " + M(N(v)) + " points. Compter les ratés ne suffit pas : il faut tenir compte du nombre d'essais." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
