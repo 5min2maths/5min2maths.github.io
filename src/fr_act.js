@@ -3673,41 +3673,41 @@ function frDefis(G) {
     3: [old("suiteint", 3, ["seuil-exp"]), old("suiteint", 3, ["limite-nIn-ex"]), old("suiteint", 3, ["limite-nIn-inv"]), old("suiteint", 3, ["wallis"]), old("suiteint", 3, ["limite-nIn-emx"])] },
     [["Calculer les premiers termes", ["puissance", "exponentielle"]], ["Sens de variation par la différence", ["difference", "seuil-exp"]], ["Relation de récurrence (linéarité, parties)", ["somme-consecutifs", "beta", "ipp-recurrence", "wallis"]], ["Limite d'une suite d'intégrales", ["limite-nIn-emx", "limite-nIn-ex", "limite-nIn-inv"]]],
     ["Sens de variation par la différence ; Calculer les premiers termes", "Relation de récurrence (linéarité, parties)", "Sens de variation par la différence ; Limite d'une suite d'intégrales ; Relation de récurrence (linéarité, parties)"]);
-  own("vect3d", { 1: [old("vect3d", 1, ["milieu"]), old("vect3d", 1, ["composantes"]), old("vect3d", 1, ["combinaison"]), old("vect3d", 2, ["norme"])],
-    2: [old("vect3d", 2, ["parallelogramme"]), old("vect3d", 2, ["norme"]), old("vect3d", 2, ["chasles"]), old("vect3d", 1, ["milieu"])],
-    3: [old("vect3d", 3, ["norme-inconnue"]), old("vect3d", 3, ["centre-gravite"]), old("vect3d", 3, ["symetrique"]), old("vect3d", 2, ["parallelogramme"])] },
+  own("vect3d", { 1: [old("vect3d", 1, ["milieu"]), old("vect3d", 1, ["composantes"]), old("vect3d", 1, ["combinaison"])],
+    2: [old("vect3d", 2, ["parallelogramme"]), old("vect3d", 2, ["norme"]), old("vect3d", 2, ["chasles"])],
+    3: [old("vect3d", 3, ["norme-inconnue"]), old("vect3d", 3, ["centre-gravite"]), old("vect3d", 3, ["symetrique"])] },
     [["Coordonnées d'un vecteur, d'un milieu", ["milieu", "composantes", "symetrique"]], ["Combinaison linéaire, relation de Chasles", ["combinaison", "chasles", "parallelogramme", "centre-gravite"]], ["Norme d'un vecteur", ["norme", "norme-inconnue"]]],
-    ["Coordonnées d'un vecteur, d'un milieu ; Combinaison linéaire, relation de Chasles ; Norme d'un vecteur", "Combinaison linéaire, relation de Chasles ; Norme d'un vecteur ; Coordonnées d'un vecteur, d'un milieu", "Norme d'un vecteur ; Combinaison linéaire, relation de Chasles ; Coordonnées d'un vecteur, d'un milieu"]);
-  own("colin", { 1: [old("colin", 1, ["facteur"]), old("colin", 1, ["colin-m"]), old("colin", 1, ["alignes"]), old("colin", 2, ["decomposition"])],
-    2: [old("colin", 2, ["decomposition"]), old("colin", 2, ["alignes-deux"]), old("colin", 2, ["coplanaires"]), old("colin", 1, ["facteur"])],
-    3: [old("colin", 3, ["laser"]), old("colin", 3, ["coplanaires-x"]), old("colin", 3, ["colin-parametre"]), old("colin", 2, ["decomposition"])] },
+    ["Coordonnées d'un vecteur, d'un milieu ; Combinaison linéaire, relation de Chasles", "Combinaison linéaire, relation de Chasles ; Norme d'un vecteur", "Norme d'un vecteur ; Combinaison linéaire, relation de Chasles ; Coordonnées d'un vecteur, d'un milieu"]);
+  own("colin", { 1: [old("colin", 1, ["facteur"]), old("colin", 1, ["colin-m"]), old("colin", 1, ["alignes"])],
+    2: [old("colin", 2, ["decomposition"]), old("colin", 2, ["alignes-deux"]), old("colin", 2, ["coplanaires"])],
+    3: [old("colin", 3, ["laser"]), old("colin", 3, ["coplanaires-x"]), old("colin", 3, ["colin-parametre"])] },
     [["Vecteurs colinéaires", ["facteur", "colin-m", "colin-parametre"]], ["Points alignés", ["alignes", "alignes-deux", "laser"]], ["Coplanarité, décomposition", ["decomposition", "coplanaires", "coplanaires-x"]]],
-    ["Vecteurs colinéaires ; Points alignés ; Coplanarité, décomposition", "Coplanarité, décomposition ; Points alignés ; Vecteurs colinéaires", "Points alignés ; Coplanarité, décomposition ; Vecteurs colinéaires"]);
-  own("droite3d", { 1: [old("droite3d", 1, ["parametre"]), old("droite3d", 1, ["point-t"]), old("droite3d", 1, ["equation-AB"]), old("droite3d", 2, ["parallele"])],
-    2: [old("droite3d", 2, ["parallele"]), old("droite3d", 2, ["coordonnee-manquante"]), old("droite3d", 2, ["plan-coord"]), old("droite3d", 1, ["parametre"])],
-    3: [old("droite3d", 3, ["intersection"]), old("droite3d", 3, ["avion"]), old("droite3d", 3, ["parametre-direction"]), old("droite3d", 2, ["parallele"])] },
+    ["Vecteurs colinéaires ; Points alignés", "Coplanarité, décomposition ; Points alignés", "Points alignés ; Coplanarité, décomposition ; Vecteurs colinéaires"]);
+  own("droite3d", { 1: [old("droite3d", 1, ["parametre"]), old("droite3d", 1, ["point-t"]), old("droite3d", 1, ["equation-AB"])],
+    2: [old("droite3d", 2, ["parallele"]), old("droite3d", 2, ["coordonnee-manquante"]), old("droite3d", 2, ["plan-coord"])],
+    3: [old("droite3d", 3, ["intersection"]), old("droite3d", 3, ["avion"]), old("droite3d", 3, ["parametre-direction"])] },
     [["Représentation paramétrique d'une droite", ["parametre", "equation-AB", "parametre-direction"]], ["Point d'une droite (paramètre t)", ["point-t", "coordonnee-manquante", "avion"]], ["Droites parallèles, intersection avec un plan de coordonnées", ["parallele", "plan-coord", "intersection"]]],
-    ["Représentation paramétrique d'une droite ; Point d'une droite (paramètre t) ; Droites parallèles, intersection avec un plan de coordonnées", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t) ; Représentation paramétrique d'une droite", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t) ; Représentation paramétrique d'une droite"]);
-  own("plans", { 1: [old("plans", 1, ["point-plan-m"]), old("plans", 1, ["point-st"]), old("plans", 1, ["trace-axe"]), old("plans", 2, ["trace-plan"]), old("plans", 3, ["toit"])],
-    2: [old("plans", 2, ["trace-plan"]), old("plans", 2, ["parallele"]), old("plans", 2, ["param-appartenance"]), old("plans", 3, ["toit"])],
-    3: [old("plans", 3, ["toit"]), old("plans", 3, ["param-cartesienne"]), old("plans", 3, ["trois-points"]), old("plans", 2, ["trace-plan"]), old("plans", 2, ["param-appartenance"])] },
+    ["Représentation paramétrique d'une droite ; Point d'une droite (paramètre t)", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t)", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t) ; Représentation paramétrique d'une droite"]);
+  own("plans", { 1: [old("plans", 1, ["point-plan-m"]), old("plans", 1, ["point-st"]), old("plans", 1, ["trace-axe"])],
+    2: [old("plans", 2, ["trace-plan"]), old("plans", 2, ["parallele"]), old("plans", 2, ["param-appartenance"])],
+    3: [old("plans", 3, ["toit"]), old("plans", 3, ["param-cartesienne"]), old("plans", 3, ["trois-points"])] },
     [["Point d'un plan (équation cartésienne, paramétrique)", ["point-plan-m", "point-st", "param-appartenance"]], ["Traces d'un plan, plan parallèle", ["trace-axe", "trace-plan", "parallele"]], ["Équation cartésienne d'un plan", ["toit", "param-cartesienne", "trois-points"]]],
-    ["Point d'un plan (équation cartésienne, paramétrique) ; Traces d'un plan, plan parallèle ; Équation cartésienne d'un plan", "Traces d'un plan, plan parallèle ; Point d'un plan (équation cartésienne, paramétrique) ; Équation cartésienne d'un plan", "Équation cartésienne d'un plan ; Traces d'un plan, plan parallèle ; Point d'un plan (équation cartésienne, paramétrique)"]);
-  own("posrel", { 1: [old("posrel", 1, ["plans-paralleles"]), old("posrel", 1, ["droite-plan"]), old("posrel", 1, ["parallele-m"]), old("posrel", 2, ["deux-plans"])],
-    2: [old("posrel", 2, ["deux-plans"]), old("posrel", 2, ["droite-contenue"]), old("posrel", 2, ["secantes-m"]), old("posrel", 1, ["droite-plan"])],
-    3: [old("posrel", 3, ["ombre"]), old("posrel", 3, ["trois-plans"]), old("posrel", 3, ["droite-AB-plan"]), old("posrel", 2, ["droite-contenue"])] },
+    ["Point d'un plan (équation cartésienne, paramétrique) ; Traces d'un plan, plan parallèle", "Traces d'un plan, plan parallèle ; Point d'un plan (équation cartésienne, paramétrique)", "Équation cartésienne d'un plan"]);
+  own("posrel", { 1: [old("posrel", 1, ["plans-paralleles"]), old("posrel", 1, ["droite-plan"]), old("posrel", 1, ["parallele-m"])],
+    2: [old("posrel", 2, ["deux-plans"]), old("posrel", 2, ["droite-contenue"]), old("posrel", 2, ["secantes-m"])],
+    3: [old("posrel", 3, ["ombre"]), old("posrel", 3, ["trois-plans"]), old("posrel", 3, ["droite-AB-plan"])] },
     [["Plans parallèles ou sécants", ["plans-paralleles", "deux-plans", "trois-plans"]], ["Droite et plan : intersection", ["droite-plan", "droite-AB-plan", "ombre"]], ["Parallélisme, droite contenue, paramètre", ["parallele-m", "droite-contenue", "secantes-m"]]],
-    ["Plans parallèles ou sécants ; Droite et plan : intersection ; Parallélisme, droite contenue, paramètre", "Plans parallèles ou sécants ; Parallélisme, droite contenue, paramètre ; Droite et plan : intersection", "Droite et plan : intersection ; Plans parallèles ou sécants ; Parallélisme, droite contenue, paramètre"]);
-  own("pscal3d", { 1: [old("pscal3d", 1, ["calcul"]), old("pscal3d", 1, ["orthogonal-m"]), old("pscal3d", 1, ["angle"]), old("pscal3d", 2, ["rectangle-m"])],
-    2: [old("pscal3d", 2, ["rectangle-m"]), old("pscal3d", 2, ["angle-triangle"]), old("pscal3d", 2, ["projection-longueur"]), old("pscal3d", 1, ["calcul"])],
+    ["Plans parallèles ou sécants ; Droite et plan : intersection ; Parallélisme, droite contenue, paramètre", "Plans parallèles ou sécants ; Parallélisme, droite contenue, paramètre", "Droite et plan : intersection ; Plans parallèles ou sécants"]);
+  own("pscal3d", { 1: [old("pscal3d", 1, ["calcul"]), old("pscal3d", 1, ["orthogonal-m"]), old("pscal3d", 1, ["angle"])],
+    2: [old("pscal3d", 2, ["rectangle-m"]), old("pscal3d", 2, ["angle-triangle"]), old("pscal3d", 2, ["projection-longueur"])],
     3: [old("pscal3d", 3, ["pied-droite"]), old("pscal3d", 3, ["pave-arete"]), old("pscal3d", 3, ["projection-vecteur"]), old("pscal3d", 3, ["pave-base"]), old("pscal3d", 3, ["pave-face"])] },
     [["Produit scalaire en coordonnées", ["calcul", "projection-longueur", "projection-vecteur"]], ["Orthogonalité", ["orthogonal-m", "rectangle-m", "pied-droite"]], ["Angles dans l'espace", ["angle", "angle-triangle"]], ["Produit scalaire dans un pavé", ["pave-arete", "pave-base", "pave-face"]]],
     ["Produit scalaire en coordonnées ; Orthogonalité ; Angles dans l'espace", "Orthogonalité ; Angles dans l'espace ; Produit scalaire en coordonnées", "Orthogonalité ; Produit scalaire dans un pavé ; Produit scalaire en coordonnées"]);
-  own("distances", { 1: [old("distances", 1, ["point-plan"]), old("distances", 1, ["aire-rectangle"]), old("distances", 1, ["plans-paralleles"]), old("distances", 2, ["point-droite"])],
-    2: [old("distances", 2, ["point-droite"]), old("distances", 2, ["aire-formule"]), old("distances", 2, ["droite-plan"]), old("distances", 1, ["point-plan"])],
-    3: [old("distances", 3, ["pyramide"]), old("distances", 3, ["distance-donnee"]), old("distances", 3, ["cable"]), old("distances", 2, ["point-droite"])] },
+  own("distances", { 1: [old("distances", 1, ["point-plan"]), old("distances", 1, ["aire-rectangle"]), old("distances", 1, ["plans-paralleles"])],
+    2: [old("distances", 2, ["point-droite"]), old("distances", 2, ["aire-formule"]), old("distances", 2, ["droite-plan"])],
+    3: [old("distances", 3, ["pyramide"]), old("distances", 3, ["distance-donnee"]), old("distances", 3, ["cable"])] },
     [["Distance d'un point à un plan, entre plans", ["point-plan", "plans-paralleles", "distance-donnee"]], ["Distance d'un point à une droite, d'une droite à un plan", ["point-droite", "droite-plan", "cable"]], ["Aires et volumes", ["aire-rectangle", "aire-formule", "pyramide"]]],
-    ["Distance d'un point à un plan, entre plans ; Aires et volumes ; Distance d'un point à une droite, d'une droite à un plan", "Distance d'un point à une droite, d'une droite à un plan ; Aires et volumes ; Distance d'un point à un plan, entre plans", "Aires et volumes ; Distance d'un point à un plan, entre plans ; Distance d'un point à une droite, d'une droite à un plan"]);
+    ["Distance d'un point à un plan, entre plans ; Aires et volumes", "Distance d'un point à une droite, d'une droite à un plan ; Aires et volumes", "Aires et volumes ; Distance d'un point à un plan, entre plans ; Distance d'un point à une droite, d'une droite à un plan"]);
   own("denombr", { 1: [old("denombr", 1, ["tenue"]), old("denombr", 1, ["pizza"]), old("denombr", 1, ["code"]), old("denombr", 1, ["glace"]), old("denombr", 1, ["cadenas"]), old("denombr", 1, ["trajet"]), old("denombr", 1, ["menu"]), old("denombr", 2, ["election"]), old("denombr", 3, ["diagonales"])],
     2: [old("denombr", 2, ["election"]), old("denombr", 2, ["file"]), old("denombr", 2, ["podium"]), old("denombr", 2, ["code-diff"]), old("denombr", 2, ["relais"]), old("denombr", 2, ["livres"]), old("denombr", 3, ["diagonales"])],
     3: [old("denombr", 3, ["diagonales"]), old("denombr", 3, ["tournoi"]), old("denombr", 3, ["tournoi-ar"]), old("denombr", 3, ["complement"]), old("denombr", 3, ["poignees"]), old("denombr", 2, ["election"]), old("denombr", 2, ["code-diff"])] },
