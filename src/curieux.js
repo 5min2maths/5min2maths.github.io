@@ -2219,6 +2219,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Volume de la glace (en mL)", value: v, range: [v - 2, v + 2] },
         reveal: M(N(m) + " \\cdot 1{,}09 \\approx " + N(v)) + " mL : il faudrait " + T(v - m) + " mL de place en plus, et le verre ne s'étire pas. C'est aussi pour cela que la glace flotte et que le gel fait éclater les roches et les conduites d'eau." };
     } });
+  // ===================== 06.12 soir (session principale, lot 15) =====================
+  add({ key: "colibri", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions de durée : battements = battements par seconde × nombre de secondes.",
+    make() {
+      const b = pk([50, 60, 70]), m = pk([5, 10, 15]), v = b * m * 60;
+      return { titre: "Les ailes du colibri", q: "En vol stationnaire devant une fleur, un colibri bat des ailes environ " + b + " fois par seconde. Il butine ainsi pendant " + m + " minutes.",
+        bet: { q: "Combien de battements d'ailes cela fait-il ?", choices: ["Quelques centaines", "Plusieurs dizaines de milliers", "Plusieurs millions"], good: 1 },
+        calc: { label: "Nombre de battements", value: v },
+        reveal: m + " minutes = " + M(m + " \\cdot 60 = " + m * 60) + " s, donc " + M(b + " \\cdot " + m * 60 + " = " + N(v)) + " battements. Ton cœur, lui, bat environ " + T(m * 70) + " fois pendant ce temps." };
+    } });
+  add({ key: "couloirs", fam: "paradoxe", uses: ["disque"], outil: "le périmètre du cercle : 2πr ; s'éloigner de 1,22 m du centre allonge chaque demi-tour de π × 1,22 m.",
+    make() {
+      const k = pk([1, 2, 3, 4, 5, 7]), v = Math.round(2 * Math.PI * 1.22 * k * 10) / 10;
+      return { titre: "Le départ décalé", q: "Sur une piste d'athlétisme, chaque couloir mesure " + M("1{,}22\\ \\text{m}") + " de large. Pour un tour complet, la piste comporte deux virages, qui forment ensemble un cercle. Le coureur du couloir " + (k + 1) + " court " + k + " couloir" + (k > 1 ? "s" : "") + " plus à l'extérieur que celui du couloir 1.",
+        bet: { q: "De combien faut-il avancer son départ pour que les deux courent la même distance ?", choices: ["De moins d'un mètre", "De plusieurs mètres", "Pas besoin, les lignes droites sont les mêmes"], good: 1 },
+        calc: { label: "Avance au départ (en m, au dixième)", value: v, round: 0.1 },
+        reveal: "Seuls les virages changent : le rayon augmente de " + M(N(1.22 * k) + "\\ \\text{m}") + ", donc la longueur du cercle de " + M("2\\pi \\cdot " + N(1.22 * k) + " \\approx " + N(v)) + " m. C'est pour cela que les départs du 400 m sont en escalier !" };
+    } });
+  add({ key: "ruban", fam: "quotidien", uses: ["decmul"], outil: "les longueurs du pavé : le ruban fait le tour dans les deux sens, donc 2 × (longueur + hauteur) + 2 × (largeur + hauteur), plus le nœud.",
+    make() {
+      const L = pk([30, 40, 50]), l = pk([20, 25]), h = pk([10, 15]), n = pk([30, 40]), v = 2 * (L + h) + 2 * (l + h) + n;
+      return { titre: "Le ruban du cadeau", q: "Tu emballes une boîte de " + M(L + "\\ \\text{cm}") + " de long, " + M(l + "\\ \\text{cm}") + " de large et " + M(h + "\\ \\text{cm}") + " de haut. Le ruban fait une croix : un tour dans la longueur, un tour dans la largeur, et il faut " + M(n + "\\ \\text{cm}") + " pour le nœud.",
+        bet: { q: "Quelle longueur de ruban faut-il couper ?", choices: ["Moins d'un mètre", "Entre 1 et 3 m", "Plus de 3 m"], good: v < 100 ? 0 : v <= 300 ? 1 : 2 },
+        calc: { label: "Longueur de ruban (en cm)", value: v },
+        reveal: "Tour dans la longueur : " + M("2 \\cdot (" + L + " + " + h + ") = " + 2 * (L + h)) + " cm. Tour dans la largeur : " + M("2 \\cdot (" + l + " + " + h + ") = " + 2 * (l + h)) + " cm. Avec le nœud : " + M(2 * (L + h) + " + " + 2 * (l + h) + " + " + n + " = " + v) + " cm. La hauteur compte deux fois, une par tour !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
