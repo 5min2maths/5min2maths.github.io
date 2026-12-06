@@ -2169,6 +2169,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée totale en train (en minutes)", value: ta },
         reveal: "Train : " + M("\\frac{" + d + "}{" + vt + "} = " + N(d / vt, 2)) + " h, soit " + (ta - 20) + " min, plus 20 : " + ta + " min. Avion : " + (tv - 150) + " min de vol plus 150 : " + tv + " min. Sur ces distances, ce sont les temps d'accès qui décident, pas la vitesse de pointe." };
     } });
+  // ===================== 06.12 soir (session principale, lot 13) =====================
+  add({ key: "tirage", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : on compte les tirages où personne ne tombe sur son propre nom, puis on divise par le nombre total de tirages.",
+    make() {
+      const n = pk([3, 4, 5]), D = { 3: 2, 4: 9, 5: 44 }[n], F = { 3: 6, 4: 24, 5: 120 }[n], v = Math.round((1000 * (F - D)) / F) / 10;
+      return { titre: "Le tirage au sort des cadeaux", q: n + " amis écrivent leur prénom sur un papier, mélangent les papiers, puis chacun en tire un au hasard : il offrira un cadeau à la personne tirée.",
+        bet: { q: "Quelle est la probabilité qu'au moins une personne tire son propre nom ?", choices: ["Très faible, moins de 10 %", "Plus d'une chance sur deux", "Exactement " + pc(Math.round(1000 / n) / 10)], good: 1 },
+        calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Il y a " + M(n + "! = " + F) + " tirages possibles, dont " + D + " seulement où personne ne tombe sur soi. Probabilité qu'au moins un tombe sur lui : " + M("\\frac{" + F + " - " + D + "}{" + F + "} = \\frac{" + (F - D) + "}{" + F + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ". Et cela reste vers 63 % même avec 100 amis !" };
+    } });
+  add({ key: "bonhomme", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : quand toutes les longueurs sont multipliées par k, le volume (et donc la masse) est multiplié par k³.",
+    make() {
+      const [a, b] = pk([[30, 60], [20, 50], [30, 45], [25, 50], [20, 60]]), v = Math.round(((b / a) ** 3) * 100) / 100;
+      return { titre: "Le bonhomme de neige", q: "La tête d'un bonhomme de neige est une boule de " + M(N(a) + "\\ \\text{cm}") + " de diamètre ; le ventre, une boule de " + M(N(b) + "\\ \\text{cm}") + " de diamètre.",
+        bet: { q: "Combien de fois le ventre est-il plus lourd que la tête ?", choices: ["Autant de fois que le diamètre est plus grand", "Bien plus que ça", "Un peu moins que ça"], good: 1 },
+        calc: { label: "Rapport des masses (au centième)", value: v, round: 0.01 },
+        reveal: "Diamètre multiplié par " + M("\\frac{" + b + "}{" + a + "}") + ", volume multiplié par " + M("\\left(\\frac{" + b + "}{" + a + "}\\right)^3 \\approx " + N(v)) + ". Voilà pourquoi la grosse boule du bas est si difficile à soulever !" };
+    } });
+  add({ key: "etages", fam: "enigme", uses: ["prop"], outil: "la proportionnalité… au bon endroit : la durée est proportionnelle au nombre d'étages à monter, pas au numéro de l'étage.",
+    make() {
+      const [a, b] = pk([[4, 7], [3, 9], [5, 9], [3, 7]]), t = pk([20, 30, 40]), v = (t * (b - 1)) / (a - 1);
+      return { titre: "L'escalier de l'immeuble", q: "En montant à pied, tu vas du 1er au " + a + "e étage en " + t + " secondes. Tu continues au même rythme.",
+        bet: { q: "Combien de temps faut-il pour aller du 1er au " + b + "e étage ?", choices: ["Proportionnel aux numéros : " + M("\\frac{" + b + "}{" + a + "} \\cdot " + t) + " s", "Plus que ça", "Moins que ça"], good: 1 },
+        calc: { label: "Durée du 1er au " + b + "e étage (en s)", value: v },
+        reveal: "Du 1er au " + a + "e, on monte " + (a - 1) + " étages, soit " + M(N(t / (a - 1), 2)) + " s par étage. Du 1er au " + b + "e, on en monte " + (b - 1) + " : " + M("\\frac{" + t + "}{" + (a - 1) + "} \\cdot " + (b - 1) + " = " + N(v)) + " s. Ce qui compte, ce sont les intervalles, pas les numéros (comme les piquets d'une clôture)." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
