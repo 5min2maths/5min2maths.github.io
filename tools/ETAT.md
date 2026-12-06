@@ -4,8 +4,44 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 06.12.2026 (fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
+Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
+
+## /app 06.12 soir — visualisations, lot 6 (branche agent/app, À FUSIONNER le 07.12 ; rapport `archive/app_visu_06-12_lot6.md`)
+- Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-lagrange (derivth 3e Collège), #v-pythcercle (cercle,
+  cart : 2e Collège, 2nde et 1re FR), #v-champ (eqdiff : 4e Collège, Tle FR), #v-pizza (polyreg 10e), #v-deroule (airelat 10e),
+  #v-kashi (triaire, sinlaw 2e Collège), #v-regleh (bijection 2e Collège), #v-compas (cercle6 6e FR), #v-hauteurs (hauteurs5
+  5e FR), #v-camembert (statfreq 5e FR). Branchés après vérification des défis : compo → tuyaux, ineqgraph → signe, fracper →
+  restes, varalea → equilibre ; écartés : homog, asymptotes ; espace 3e Collège reporté. Détail : tools/visualisations.md § « Lot 6 ».
+  Planche : `5min2maths-presentation/controle/visu_06-12_lot6/index.html` (**à montrer à l'enseignant**).
+- Tests visu.html et visu_fr.html verts (texte dans le viewBox, chevauchements, 360 px, × / · par profil). Poids : non relevé
+  (plafonds réglés à la fusion).
+
+## /app 06.12 — option « Plus de défi » (branche agent/app, À FUSIONNER avec le lot 5 ; rapport `archive/app_plusdefi_06-12.md`)
+- Réglages, carte « Mes questions » : « Plus de défi » Non / Oui, Non par défaut, une phrase ; rien à l'inscription ; clé
+  `state.profile.plusDefi`. Moteur : +130 sur la cible (plan du jour, difficulty()), pas sur tadj ni les garde-fous ;
+  préparation du test et Jour J inchangés ; plafond 4. Sans l'option : parcours simulés identiques (même graine).
+- **06.12 soir, correctif (63bec79)** : option EN PAUSE tant que l'élève est en difficulté (`Engine.struggling`, plancher compris), elle
+  reprend quand ça va mieux ; tests/plusdefi.html le vérifie (même cible que sans l'option). Série adaptivite, plusdefi, progression,
+  recalcul 3–4, fumée : verte.
+- **Fusion avec agent/contenu : pas de conflit attendu** (la ligne MA2_ELO de difficulty() n'est pas touchée ; cumul MA2 + défi
+  automatique). Test permanent tests/plusdefi.html (lié à src/engine.js dans tools/tests_rapides.txt).
+- Captures 360 px CH / FR / sombre : `5min2maths-presentation/controle/plusdefi_06-12/`. **Poids SIGNALÉ** : +1 Ko gzip au-dessus du plafond pour 9, 10, 13, fr11, fr12 (en plus des 8 du lot 5) : poids.html rouge pour 13 classes, plafonds non relevés, à trancher à la fusion. --rapide : 47 pages vertes sauf poids.html.
+
+## /app 06.12 — visualisations, lot 5 (branche agent/app, À FUSIONNER demain, PAS dans la publication du 06.12 ; rapport `archive/app_visu_06-12_lot5.md`)
+- Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-apotheme (airepyr 11e), #v-signe (ineq2 : 1re Collège,
+  1re FR), #v-hauteur (euclide 1re Collège), #v-fantome (tauxvar : 3e Collège, 1re FR), #v-zones (sysineq 1re Collège, une
+  inconnue : pas de demi-plans), #v-verticale (graphefct 1re Collège), #v-horizontale (trigeq 2e Collège, MP), #v-hyperbole
+  (racinv : 1re Collège, 2nde FR), #v-reunion (probaxiomes : 3e Collège, 2nde FR), #v-diagonales (quadri : 9e CO, 5e FR).
+  Détail, trous écartés : tools/visualisations.md § « Lot 5 ». Planche : `5min2maths-presentation/controle/visu_06-12_lot5/index.html`
+  (**à montrer à l'enseignant avant publication**).
+- Tests : visu.html et visu_fr.html verts. **Défaut des tests corrigé** : les tests du lot 4 mesuraient une boîte détachée de la
+  page (dans360, chev et getBBox valaient 0) ; trois défauts du lot 4 trouvés et corrigés (#v-exactes « 1 » rogné, #v-decale
+  étiquettes superposées) ; nouveau contrôle dansSvg : aucun texte hors du viewBox.
+- **Poids, SIGNALÉ (plafonds non relevés)** : premier écran +1 Ko gzip pour nouveau (718 → 719), 14 (1732 → 1733), 15 (1849 → 1850),
+  13mp (1471 → 1472), fr8 (1707 → 1708), fr9 (1733 → 1734) : registre des titres et tables des leçons (10 entrées). 11 (1432) et
+  12 (1537) dépassaient DÉJÀ sur master (1431, 1536) : pas le lot 5. tests/poids.html rouge pour ces 8 classes : à trancher à
+  la fusion. Paquet « v » (à la demande) : 391 → 440 Ko brut, 111 → 125 Ko gzip.
 
 ## DÉCIDÉ le 05.12 à 22 h 40 : 1re ET Tle FRANÇAISES MAINTENANT (enseignant : « fais 1re et terminale, go »)
 - Avance la décision du 05.12 après-midi (1re et Tle APRÈS l'ouverture suisse de janvier) : on PRÉPARE la 1re puis la Tle françaises

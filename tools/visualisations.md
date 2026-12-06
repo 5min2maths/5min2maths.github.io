@@ -1,4 +1,4 @@
-# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e ; 05.12 soir : idées validées faites ; 06.12 : lot 4 et France)
+# Visualisations animées — liste à prévoir (03.12.2026, mise à jour 04.12, Collège 1re–4e ; 05.12 soir : idées validées faites ; 06.12 : lots 4 et 5, France)
 
 Axe de développement majeur (décision de l'enseignant du 03.12) : « visualiser pour comprendre ». Une animation porte le SENS
 (pourquoi), pas un drill. Règles : ▶ / pause + curseur, mouvement réduit = curseur seul, 360 px, valeurs jamais celles des défis,
@@ -204,6 +204,89 @@ CHF, milliers 50 000, × et non ·, PGCD ; échelle « 1/50 000 » en France (fr
 - **France** : factor (trinôme en tuiles, hors programme du collège), affine en 3e (leçon écrite, pas de Manipule), probarbre
   (même urne que ses défis), aireint (aire signée, pas des rectangles), proba6 (sac de boules, pas de fréquences en 6e), symax
   (#v-pliage travaille dans un repère avec des négatifs), tabform5 (notation f(x) avant la 3e), quartiles et angles (leçons écrites).
-- **Plus tard (idées qui portent le sens, non faites faute de temps)** : airepyr (le triangle rectangle caché dans la pyramide :
+- **Plus tard** — FAITES au lot 5 (06.12, voir plus bas) : airepyr (le triangle rectangle caché dans la pyramide :
   hauteur, apothème, demi-côté), ineq2 (signe d'une parabole), euclide 1re (hauteur et projections : h² = p · q en aires),
   tauxvar 1re France (pente de la sécante), sysineq (demi-plans).
+
+## Lot 5 (06.12, « continue le travail de visualisations ») — branche agent/app, À FUSIONNER (pas dans la publication du 06.12)
+D'abord les cinq idées « Plus tard » du lot 4, puis un nouvel inventaire (sonde non commitée `tests/_trous_visu.html`), dans
+l'ordre : 1re–2e Collège, 3e–4e Collège, 6e–5e France, lycée français, 9e–10e CO. Captures (profils CH et FR) :
+`5min2maths-presentation/controle/visu_06-12_lot5/index.html`. Code : bloc « lot 5 » en fin de visu.js (paquet « v ») ; outils du
+lot 4 partagés par `VISU._h4` ; produit écrit par profil (FX : « × » en France, « · » en Suisse).
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-apotheme | pyramide de verre (base 14) à tourner et à hausser ; on « sort » le triangle hauteur – demi-côté – apothème, rectangle au centre de la base | airepyr (11e CO) |
+| #v-signe | x promené : trait de l'axe à la courbe, vert au-dessus, rouge au-dessous ; la bande du signe se peint ; deux zéros, zéro double, aucun | ineq2 (1re Collège, 1re France) |
+| #v-hauteur | C glisse sur le demi-cercle (AB = 12) : carré h² et rectangle p × q quadrillés, toujours de même aire ; mode Euclide AC² = c × p | euclide (1re Collège) |
+| #v-fantome | trajet d'une voiture qui ralentit : un fantôme à vitesse constante sur la sécante part et arrive avec elle ; sa vitesse = taux moyen | tauxvar (3e Collège, 1re France) |
+| #v-zones | deux conditions = deux zones sur la droite ; la solution est la partie commune ; sens à retourner, large / stricte, x d'essai à deux lampes | sysineq (1re Collège) |
+| #v-verticale | une règle verticale balaie : deux points sur une verticale = pas une fonction ; parabole, cercle, demi-cercle, couchée, hyperbole | graphefct (1re Collège) |
+| #v-horizontale | sin x = k : une hauteur coupe le cercle en deux points, la courbe déroulée y repasse à chaque tour (+ 360°) ; cos : la verticale | trigeq (2e Collège, MP) |
+| #v-hyperbole | P glisse sur 6/x : le rectangle de O à P change de forme, jamais d'aire ; « x × 2 » → deux fois moins haut | racinv (1re Collège, 2nde France) |
+| #v-reunion | 25 issues, deux disques à déplacer ; « Compter A puis B » : le milieu reçoit 2 ; n(A ou B) = n(A) + n(B) − n(A et B) | probaxiomes (3e Collège, 2nde France) |
+| #v-diagonales | les extrémités des diagonales se déplacent sur un quadrillage : même milieu, même longueur, perpendiculaires → le nom ; fabriquer les quatre | quadri (9e CO, 5e France) |
+
+sysineq : au Collège, c'est un système à UNE inconnue (x > a et x ≤ b) ; les demi-plans (idée du lot 4) seraient hors programme,
+d'où les deux zones sur la droite.
+
+### Trous écartés ou remis (06.12, lot 5)
+- **Donneraient les réponses des défis** (le « Manipule » est déjà le geste) : mediatrice (6e France : défis « déplace M pour que
+  MA = MB »), variations (3e Collège, 1re France : défis « déplace le point jusqu'au maximum de x³ − 3x »), optimderiv (comme optim).
+- **Drill habillé ou calcul pur** : 6e–5e France décimaux (decadd, decmul, decdiv, dec10, decread, decprob), ulong, utemps, prio,
+  divcrit, pow9, litelab, tradexpr, ordgr, filtre6 ; 1re–2e Collège polyop, factor2, eq3, bicarre, ratden, eqirr, ineqfrac, eqspec,
+  fracetage, fracrat, polydiv, expfrac, logbase ; 3e–4e derivref, derivregles, derivprodquot, derivcomp, intparties, intsubst ;
+  9e–10e scicalc, monomes, eqfrac, carres, fracops, grandmanq, change, numer.
+- **Déjà couverts ou à brancher** : ineqgraph (2e Collège : #v-signe pourrait y être branché, à vérifier contre ses défis), compo
+  (#v-tuyaux), homog (#v-decale), fracper (9e : #v-restes, à vérifier contre ses défis), asymptotes (#v-limite), varalea
+  (espérance = #v-equilibre, à vérifier).
+- **Plus tard (portent le sens)** : derivth (Rolle et Lagrange : la tangente parallèle à la corde), cercle et cart (2e Collège,
+  1re France : l'équation du cercle = Pythagore du point qui tourne), eqdiff (champ de directions), cercle6 (6e France : les
+  points à distance r), polyreg (10e : angles du polygone régulier), airelat (10e : prisme et cylindre déroulés), géométrie de
+  l'espace de 3e Collège (vect3d, plans, droite3d : 3D lourde).
+
+### Tests
+tests/visu.html (bloc « lot 5 ») : chaque visualisation recalculée sur le dessin ; **dansSvg** : la boîte de chaque texte dans le
+viewBox (aucun texte rogné au bord, après le « 0 » du débit) ; chevauchements ; 360 px. **Correction du 06.12** : les tests du
+lot 4 (et ceux du lot 5 au début) mesuraient une boîte DÉTACHÉE de la page (les leçons testées avant redessinent #app) : getBBox
+et les largeurs valaient 0, dans360 et chev ne voyaient rien. Boîte remise dans la page : trois défauts du lot 4 trouvés et
+corrigés (#v-exactes « 1 » rogné en bas ; #v-decale étiquettes superposées). tests/visu_fr.html : leçons du lot 5 en profil
+suisse (toutes les sources, graphefct est dans ch1c_trous.js) et françaises (ineq2, tauxvar 1re ; racinv, probaxiomes 2nde ;
+quadri 5e), « × » en France et « · » en Suisse.
+
+## Lot 6 (06.12 soir, « encore plus de visualisations ») — branche agent/app, À FUSIONNER le 07.12
+D'abord les « Plus tard » du lot 5, puis les « déjà couverts, à brancher » (vérifiés contre les défis : branchés seulement si
+aucune valeur des défis n'est affichée), puis des trous France. Captures (profils CH et FR) :
+`5min2maths-presentation/controle/visu_06-12_lot6/index.html`. Code : bloc « lot 6 » en fin de visu.js (paquet « v »), outils
+`VISU._h` / `VISU._h4` ; produit par profil (FX).
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-lagrange | C promené sur la courbe : la tangente devient parallèle à la corde AB (f'(c) = pente de la corde) ; bouton Rolle (f(a) = f(b), tangente horizontale), autre corde ; A et B déplaçables | derivth (3e Collège) |
+| #v-pythcercle | P tourne sur le cercle : le triangle rectangle x − a, y − b, r ; la somme des carrés reste r² ; centre et rayon réglables | cercle, cart (2e Collège ; 2nde et 1re France) |
+| #v-champ | champ de pentes ; on lâche un bouchon (y(0)) et la solution suit le courant ; y' = −0,8y + 4 (équilibre y = 5) et y' = 0,4y | eqdiff (4e Collège, Tle France) |
+| #v-pizza | polygone régulier = pizza de n parts : angle au centre 360° ÷ n ; parts écartées : deux angles de base se rejoignent au sommet = 180° − 360° ÷ n | polyreg (10e CO) |
+| #v-deroule | prisme (base 3-4-5) ou cylindre (r = 2) qu'on déroule : rectangle périmètre × hauteur | airelat (10e CO) |
+| #v-kashi | charnière : deux côtés (7 et 5) et l'angle γ ; la hauteur (aire = ½ · a · b · sin γ) et le troisième côté (Al-Kashi, correction −2ab · cos γ qui change de signe) | triaire, sinlaw (2e Collège) |
+| #v-regleh | règle horizontale y = k : combien d'antécédents ? injective si jamais deux points | bijection (2e Collège) |
+| #v-compas | planter des points : sur le cercle (OM = r), dedans (disque), dehors | cercle6 (6e France) |
+| #v-hauteurs | trois choix de base, trois hauteurs, une seule aire ; A déplaçable (x ∈ [0 ; 9], pied dans le cadre) | hauteurs5 (5e France) |
+| #v-camembert | effectifs → parts de 360° (angle = effectif ÷ total × 360°) | statfreq (5e France) |
+
+### Branchements de visualisations existantes
+compo → #v-tuyaux et ineqgraph → #v-signe (paquet 12s : 2e Collège, Tle France pour compo) ; fracper → #v-restes (9e CO) et
+varalea → #v-equilibre (paquet 11 : 4e Collège, 1re France). Écartés : **homog** (#v-decale n'a ni 1/x ni asymptote),
+**asymptotes** (#v-limite affiche y = 2, réponse d'un défi).
+
+### Écartés ou reportés (lot 6)
+- Espace 3e Collège (vect3d, plans, droite3d) : 3D lourde, reporté.
+- Leçons du lycée français à défis générés au hasard (mode « guide », tauxevol…) : non vérifiables contre les défis.
+- optim, variations, mediatrice, symax : la leçon se manipule déjà (le « Manipule » est le geste).
+
+### Tests
+tests/visu.html (bloc « lot 6 », L6-1 à L6-10) : chaque valeur recalculée sur le dessin (pente de la tangente = pente de la corde,
+somme des carrés = r², pente du champ en angle < 0,03 rad, angles du polygone, périmètre et aire déroulés, Al-Kashi, antécédents,
+distances au centre, aires égales des trois bases, angles du camembert) ; dansSvg, chev, 360 px ; branchements vérifiés.
+tests/visu_fr.html : 8 leçons françaises et 13 suisses du lot 6, « × » / « · » par profil (eqdiff FR et CH, triaire).

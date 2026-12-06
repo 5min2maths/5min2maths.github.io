@@ -1054,6 +1054,218 @@ box.innerHTML="";const L4gr=VISU.gravite(box);
   for(const v of ["A","B","C"]){L4gr.med(v);dans360("gravité "+k+" "+v);dansSvg4("lot 4 "+(box.__visu&&box.__visu.kind));chev("svg text","gravité "+k+" "+v);}}
  ok(/centre de gravité/.test(out()),"gravité : bilan");const S0=JSON.stringify(L4gr.st.S);ok(!L4gr.set("A",...L4gr.st.S.B.map((v,i)=>i?v:v-0.5)),"gravité : triangle aplati refusé");ok(JSON.stringify(L4gr.st.S)===S0,"gravité : triangle inchangé");
  ok(VISU.lesson.droitesrem==="gravite","gravité : leçon droitesrem");}
+// ===== 06.12 lot 5 : chaque visualisation vérifiée par le calcul ; textes jamais coupés au bord du SVG (dansSvg : boîte de chaque
+// texte dans le viewBox, après le « 0 » rogné du débit) ; étiquettes sans chevauchement ; 360 px ; leçon branchée, après « Devine »
+/* la boîte doit être dans la page (les leçons testées plus haut ont redessiné #app : sans cela, getBBox et les mesures à 360 px
+   valent 0 et ne voient rien) */
+{const ap=document.getElementById("app");ap.innerHTML="";ap.appendChild(box);}
+const dansSvg=(nom)=>{box.querySelectorAll("svg").forEach((sv)=>{const vb=sv.viewBox.baseVal;sv.querySelectorAll("text").forEach((t)=>{const b=t.getBBox();ok(b.x>=vb.x-0.5&&b.y>=vb.y-0.5&&b.x+b.width<=vb.x+vb.width+0.5&&b.y+b.height<=vb.y+vb.height+0.5,nom+" : texte « "+t.textContent+" » coupé au bord du SVG ("+[b.x,b.y,b.width,b.height].map(Math.round)+")");});});};
+const L5=(nom)=>{ok(box.isConnected&&box.getBoundingClientRect().width>0,nom+" : boîte hors de la page");dans360(nom);dansSvg(nom);chev("svg text",nom);ok(!box.querySelector("svg text span"),nom+" : <span> dans un texte de SVG");};
+const lg=(e)=>Math.hypot(e.getAttribute("x2")-e.getAttribute("x1"),e.getAttribute("y2")-e.getAttribute("y1"));
+// L5-1. Pyramide : triangle sorti à plat = h, 7, √(h² + 49) ; valeur affichée ; base toujours 14
+box.innerHTML="";const L5ap=VISU.apotheme(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const h of [3,5,8,12])for(const t of [0,30,95,200,315]){L5ap.sortir(false,true);L5ap.setH(h);L5ap.tourne(t);const a=Math.sqrt(h*h+49);
+   ok(out().includes("a² = "+h+"² + 7² = "+h*h+" + 49 = "+(h*h+49))&&num(box.querySelector(".vz-v").textContent)===+a.toFixed(1),"pyramide h="+h+" : "+out());
+   ok(box.querySelectorAll("svg .vz-tri5").length===1,"pyramide : triangle caché absent");L5("pyramide h="+h+" t="+t);}
+ for(const h of [3,8,12]){L5ap.setH(h);L5ap.sortir(true,true);const u=lg(box.querySelector("svg .vz-c5"))/7;
+   ok(Math.abs(lg(box.querySelector("svg .vz-h5"))/u-h)<0.02&&Math.abs(lg(box.querySelector("svg .vz-a5"))/u-Math.sqrt(h*h+49))<0.02,"pyramide h="+h+" : triangle à plat");L5("pyramide sortie h="+h);}
+ ok(/triangle rectangle au centre de la base/.test(out()),"pyramide : bilan après la sortie");ok(!/\b(10|16)\b/.test(box.querySelector("svg").textContent),"pyramide : jamais les bases des défis");
+ ok(VISU.lesson.airepyr==="apotheme","pyramide : leçon airepyr");}
+// L5-2. Signe : trait de l'axe à la courbe = f(x), bande = signe de chaque x visité, bilan (motif des signes) après le balayage
+box.innerHTML="";const L5si=VISU.signe(box);
+{const out=()=>box.querySelector(".vz-out").textContent,sg=(v)=>Math.abs(v)<1e-12?0:v>0?1:-1;
+ for(const [m,motif] of [["a","+ | 0 en −2 | − | 0 en 3 | +"],["b","− | 0 en −1 | + | 0 en 4 | −"],["c","+ | 0 en 2 | +"],["d","+"]]){L5si.mode(m);ok(!/signe de f\(x\) :/.test(out()),"signe "+m+" : bilan avant le balayage");
+  for(let x=-4;x<=6;x+=0.5){L5si.set(x);const y=L5si.f(x),tr=box.querySelector("svg .vz-trait");ok(sg(y)===0?!tr:tr&&Math.abs(+tr.dataset.y-y)<1e-9,"signe "+m+" x="+x+" : trait");
+    ok(num(box.querySelector(".vz-out b").textContent)===+y.toFixed(2),"signe "+m+" x="+x+" : valeur "+out());if([-4,0.5,6].includes(x))L5("signe "+m+" "+x);}
+  const bs=[...box.querySelectorAll("svg .vz-bande")];ok(bs.length===21&&bs.every((b,i)=>+b.dataset.s===sg(L5si.f(L5si.st.vus[i]))),"signe "+m+" : bande du signe");
+  ok(out().includes("signe de f(x) : "+motif),"signe "+m+" : motif « "+out()+" »");}
+ ok(!Object.values(L5si.SIG).some((o)=>o.z.join()==="1,5"||o.z.join()==="-4,4"),"signe : jamais les zéros du Devine ni des défis");ok(VISU.lesson.ineq2==="signe","signe : leçon ineq2");}
+// L5-3. Hauteur et Euclide : carré dessiné = h² (ou AC²), rectangle = p · q (ou c · p), mêmes aires, C sur le demi-cercle
+box.innerHTML="";const L5ha=VISU.hauteur(box);
+{const out=()=>box.querySelector(".vz-out").textContent,ar=(sel)=>{const r=box.querySelector("svg "+sel);return r.getAttribute("width")*r.getAttribute("height");};
+ for(const m of ["h","e"]){L5ha.mode(m);for(const p of [0.5,1.5,3,6,7.5,10,11.5]){L5ha.set(p);const q=12-p;
+   {const dc=box.querySelector("svg .vz-carre").dataset,dr=box.querySelector("svg .vz-rectpq").dataset;ok(Math.abs(dc.w*dc.h-dr.w*dr.h)<1e-9,"hauteur "+m+" p="+p+" : aires "+dc.w*dc.h+" ≠ "+dr.w*dr.h);}
+   ok(Math.abs(ar(".vz-carre")-ar(".vz-rectpq"))<0.03*ar(".vz-rectpq"),"hauteur "+m+" p="+p+" : aires dessinées "+ar(".vz-carre")+" ≠ "+ar(".vz-rectpq"));
+   const r=box.querySelector("svg .vz-rectpq");ok(m==="h"?[+r.dataset.w,+r.dataset.h].sort((a,b)=>a-b).join()===[p,q].sort((a,b)=>a-b).join():+r.dataset.w===12&&+r.dataset.h===p,"hauteur "+m+" p="+p+" : côtés du rectangle");
+   ok(num(box.querySelector(".vz-v").textContent)===(m==="h"?p*q:12*p),"hauteur "+m+" p="+p+" : "+out());
+   if(m==="h"){const hh=box.querySelector("svg .vz-h5"),pp=box.querySelector("svg .vz-p5");ok(Math.abs(lg(hh)/(lg(pp)/p)-Math.sqrt(p*q))<0.02,"hauteur p="+p+" : h dessinée");}
+   L5("hauteur "+m+" "+p);}
+  ok(/même aire/.test(out()),"hauteur "+m+" : bilan après 4 positions");}
+ L5ha.mode("h");for(const p of [0.5,11.5,6])L5ha.set(p);ok(!/\b(4 · 9|2 · 8)\b/.test(out()),"hauteur : jamais les défis");ok(VISU.lesson.euclide==="hauteur","hauteur : leçon euclide");}
+// L5-4. Fantôme : sécante de A à B, taux = (d(b) − d(a)) ÷ (b − a), fantôme sur la sécante, départ et arrivée communs
+box.innerHTML="";const L5fa=VISU.fantome(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [a,b] of [[4,24],[0,30],[10,12],[13,20],[28,30],[0,2]]){L5fa.bornes(a,b);ok(L5fa.st.a===a&&L5fa.st.b===b,"fantôme "+a+"–"+b+" : bornes");const r=(L5fa.dist(b)-L5fa.dist(a))/(b-a);
+  ok(num(box.querySelector(".vz-v").textContent)===+r.toFixed(2),"fantôme "+a+"–"+b+" : taux "+out());ok(r>0.29&&r<2.3&&Math.abs(r-2.5)>0.01&&Math.abs(r-5)>0.01,"fantôme : taux hors des défis "+r);
+  for(const u of [0,30,70,100]){L5fa.set(u);const v=+box.querySelector("svg .vz-voit").dataset.x,f=+box.querySelector("svg .vz-fant").dataset.x;
+    ok(Math.abs(L5fa.fant()-(L5fa.dist(a)+r*(L5fa.tNow()-a)))<1e-9,"fantôme : position");if(u===0||u===100)ok(Math.abs(v-f)<0.02,"fantôme "+a+"–"+b+" u="+u+" : départ / arrivée communs");L5("fantôme "+a+"–"+b+" "+u);}
+  ok(/vitesse constante/.test(out()),"fantôme : bilan à l'arrivée");}
+ L5fa.bornes(20,20);ok(L5fa.st.b-L5fa.st.a===2,"fantôme : A et B séparés");ok(VISU.lesson.tauxvar==="fantome","fantôme : leçon tauxvar");}
+// L5-5. Zones : solution dessinée = x qui vérifient les deux conditions (balayage fin), écriture de S, 4 sens × 4 large / stricte
+box.innerHTML="";const L5zo=VISU.zones(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const s0 of [">","<"])for(const s1 of [">","<"])for(const l0 of [true,false])for(const l1 of [true,false]){L5zo.st.c[0]={s:s0,l:l0};L5zo.st.c[1]={s:s1,l:l1};L5zo.set(0);
+   const S=L5zo.sol(),ln=box.querySelector("svg .vz-sol"),nom="zones "+s0+(l0?"=":"")+" "+s1+(l1?"=":"");
+   for(let x=-6;x<=8;x+=0.25){const v=L5zo.vrai(0,x)&&L5zo.vrai(1,x),dans=S&&(x>S.lo||(x===S.lo&&S.li))&&(x<S.hi||(x===S.hi&&S.hi_));ok(v===!!dans,nom+" x="+x+" : solution "+L5zo.ecrit(S));}
+   ok(S?!!ln:!ln&&/aucune partie commune/.test(box.querySelector("svg").textContent),nom+" : dessin");L5(nom);}
+ L5zo.st.c=[{s:">",l:true},{s:"<",l:false}];L5zo.set(1);ok(box.querySelector(".vz-v").textContent==="[−1 ; 3[","zones : [−1 ; 3[ "+out());
+ L5zo.sens(1);ok(box.querySelector(".vz-v").textContent==="]3 ; +∞[","zones : une zone contient l'autre "+out());L5zo.sens(0);ok(box.querySelector(".vz-v").textContent==="∅","zones : vide "+out());
+ L5zo.sens(1);ok(box.querySelector(".vz-v").textContent==="]−∞ ; −1]"&&/partie commune des zones/.test(out()),"zones : ]−∞ ; −1] et bilan "+out());
+ L5zo.set(2);ok(/① .*fausse.*② .*vraie/.test(out()),"zones : lampes x = 2");ok(!L5zo.BD.some((b)=>[2,5,-2,-5].includes(b)),"zones : bornes des défis");ok(VISU.lesson.sysineq==="zones","zones : leçon sysineq");}
+// L5-6. Règle verticale : points dessinés sur la courbe (équation vérifiée), nombre, verdict fonction / non après le balayage
+box.innerHTML="";const L5ve=VISU.verticale(box);
+{const out=()=>box.querySelector(".vz-out").textContent,eq={par:(x,y)=>y-(x*x/2-2),cer:(x,y)=>x*x+y*y-9,demi:(x,y)=>x*x+y*y-9,cou:(x,y)=>x-(y*y/2-2),hyp:(x,y)=>x*y-3};
+ for(const m of Object.keys(L5ve.VER)){L5ve.mode(m);ok(L5ve.ys().length>=2||!/Graphe d'une fonction|Pas le graphe/.test(out()),"verticale "+m+" : verdict avant le balayage");
+  for(let k=-5;k<=5;k+=0.25){L5ve.set(k);const y=L5ve.ys();for(const v of y)ok(Math.abs(eq[m](k,v))<1e-9&&(m!=="demi"||v>=0),"verticale "+m+" k="+k+" : point hors courbe");
+    ok(box.querySelectorAll("svg .vz-inter").length===y.filter((v)=>Math.abs(v)<=4.3).length,"verticale "+m+" k="+k+" : points dessinés");if([-5,-3,0,2.5,5].includes(k))L5("verticale "+m+" "+k);}
+  ok(L5ve.VER[m].f?/Graphe d'une fonction/.test(out()):/Pas le graphe d'une fonction/.test(out()),"verticale "+m+" : verdict "+out());}
+ ok(VISU.lesson.graphefct==="verticale","verticale : leçon graphefct");}
+// L5-7. Horizontale : chaque solution vérifie sin x = k (ou cos), 2 / 1 / 0 par tour, points de la courbe = solutions + 360°, jamais ±0,5
+box.innerHTML="";const L5ho=VISU.horizontale(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["sin","cos"]){L5ho.mode(m);for(let i=-24;i<=24;i++){L5ho.set(i/20);const k=L5ho.st.k,S=L5ho.sols();ok(Math.abs(Math.abs(k)-0.5)>0.01,"horizontale : k = ±0,5 (Devine, défis)");
+   ok(S.length===(Math.abs(k)>1?0:Math.abs(k)===1?1:2),m+" k="+k+" : "+S.length+" solutions");for(const a of S)ok(Math.abs(L5ho.fn(a)-k)<1e-6&&a>=0&&a<360,m+" k="+k+" : "+a);
+   const d=[...box.querySelectorAll("svg .vz-sx")].map((e)=>+e.dataset.a);ok(d.length===L5ho.tous().length&&d.every((a)=>Math.abs(L5ho.fn(a)-k)<1e-6&&a<=720),m+" k="+k+" : points de la courbe");
+   ok(box.querySelectorAll("svg .vz-sc").length===S.length,m+" k="+k+" : points du cercle");if([-24,-20,-6,0,13,20,24].includes(i))L5("horizontale "+m+" "+k);}
+  ok(/deux solutions par tour/.test(out()),"horizontale "+m+" : bilan");}
+ L5ho.mode("sin");L5ho.set(0.3);L5ho.set(0.5);ok(L5ho.st.k===0.55,"horizontale : 0,5 sauté");ok(VISU.lesson.trigeq==="horizontale","horizontale : leçon trigeq");}
+// L5-8. Hyperbole : rectangle dessiné x × 6/x (aire 6 en pixels), P sur la courbe, × 2 / ÷ 2, bornes, jamais 12/x
+box.innerHTML="";const L5hy=VISU.hyperbole(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const x of [0.75,1,1.5,2,3,4.25,6,8]){L5hy.set(x);const r=box.querySelector("svg .vz-rect5");ok(Math.abs(r.getAttribute("width")*r.getAttribute("height")-6*34*21)<0.005*6*34*21,"hyperbole x="+x+" : aire dessinée");
+   ok(Math.abs(+r.dataset.x*+r.dataset.y-6)<1e-9&&num(box.querySelector(".vz-v").textContent)===6,"hyperbole x="+x+" : aire 6");L5("hyperbole "+x);}
+ L5hy.set(3);ok(L5hy.fois(2)&&L5hy.st.x===6&&box.querySelector("svg .vz-avant"),"hyperbole : × 2");ok(L5hy.fois(0.5)&&L5hy.st.x===3,"hyperbole : ÷ 2");ok(/divisé par 2/.test(out()),"hyperbole : bilan");
+ L5hy.set(8);ok(!L5hy.fois(2)&&L5hy.st.x===8,"hyperbole : pas au-delà de 8");ok(!/\b12 ÷|f\(3\) = 4/.test(out()),"hyperbole : jamais 12/x");ok(VISU.lesson.racinv==="hyperbole","hyperbole : leçon racinv");}
+// L5-9. Réunion : nombres comptés sur le dessin (points dans les disques), marques 1 / 2, n(A ∪ B) = n(A) + n(B) − n(A ∩ B), P sur 25
+box.innerHTML="";const L5re=VISU.reunion(box);
+{const out=()=>box.querySelector(".vz-out").textContent;L5re.compter(true);
+ for(const [a,b] of [[[112,92],[196,98]],[[80,60],[250,140]],[[160,95],[165,95]],[[60,150],[100,150]],[[260,40],[200,60]],[[150,90],[260,90]]]){L5re.bouge("a",...a);L5re.bouge("b",...b);
+  const c=L5re.compte(),is=[...box.querySelectorAll("svg .vz-is")];let u=0,ab=0;is.forEach((e)=>{const n=+e.dataset.n;u+=n>0;ab+=n===2;});
+  ok(is.length===25&&u===c.u&&ab===c.ab&&c.u===c.a+c.b-c.ab,"réunion "+a+" "+b+" : comptes "+JSON.stringify(c));
+  ok(box.querySelector(".vz-v").textContent===String(c.u)&&out().includes("P(A ∪ B) = "+c.u+"/25"),"réunion : P "+out());ok(c.a!==12.5,"réunion");L5("réunion "+a+" "+b);}
+ ok(/P\(A ∪ B\) = P\(A\) \+ P\(B\) − P\(A ∩ B\)/.test(out()),"réunion : bilan (milieu vide et plein vus)");
+ for(let i=0;i<25;i++)for(let j=i+1;j<25;j++)ok(Math.hypot(L5re.PTS[i][0]-L5re.PTS[j][0],L5re.PTS[i][1]-L5re.PTS[j][1])>20,"réunion : points trop proches "+i+" "+j);
+ ok(L5re.PTS.every(([x,y])=>x>12&&x<300&&y>12&&y<178),"réunion : points dans Ω");ok(VISU.lesson.probaxiomes==="reunion","réunion : leçon probaxiomes");}
+// L5-10. Diagonales : propriétés recalculées sur le dessin (milieu, longueur, angle droit), nom, marques, les 4 fabriqués
+box.innerHTML="";const L5di=VISU.diagonales(box);
+{const out=()=>box.querySelector(".vz-out").textContent,mv=(o)=>{for(const k of ["A","B","C","D"])L5di.st[k]=[-9,-9];for(const k of ["A","B","C","D"])ok(L5di.place(k,...o[k]),"diagonales : placer "+k);};
+ for(const [o,att] of [[{A:[1,2],C:[10,6],B:[7,1],D:[3,8]},"quadrilatère quelconque"],[{A:[2,1],C:[10,7],B:[9,2],D:[3,6]},"parallélogramme"],[{A:[2,2],C:[10,6],B:[2,6],D:[10,2]},"rectangle"],
+   [{A:[6,0],C:[6,8],B:[3,4],D:[9,4]},"losange"],[{A:[2,1],C:[8,7],B:[2,7],D:[8,1]},"carré"],[{A:[1,1],C:[5,1],B:[8,2],D:[11,7]},null]]){mv(o);const pr=L5di.props();
+   const ac=[o.C[0]-o.A[0],o.C[1]-o.A[1]],bd=[o.D[0]-o.B[0],o.D[1]-o.B[1]];
+   ok(pr.per===(ac[0]*bd[0]+ac[1]*bd[1]===0)&&pr.lon===(Math.hypot(...ac)===Math.hypot(...bd))&&pr.mil===((o.A[0]+o.C[0])/2===(o.B[0]+o.D[0])/2&&(o.A[1]+o.C[1])/2===(o.B[1]+o.D[1])/2),"diagonales "+att+" : propriétés");
+   ok(pr.nom===att&&box.querySelector(".vz-v").textContent===(att||"les diagonales ne se coupent pas"),"diagonales : nom "+pr.nom+" ≠ "+att);
+   ok(!!box.querySelector("svg .vz-droit")===(pr.per&&pr.coupe)&&box.querySelectorAll("svg .vz-tick").length===(pr.mil&&pr.coupe?(pr.lon?4:6):0),"diagonales "+att+" : marques");
+   ok(!/\d/.test(out().replace(/[☑☐]/g,"")),"diagonales : aucune longueur ni angle affichés");L5("diagonales "+att);}
+ ok(/les trois → carré/.test(out()),"diagonales : bilan après les 4");ok(!L5di.place("A",...L5di.st.C),"diagonales : deux extrémités confondues refusées");ok(VISU.lesson.quadri==="diagonales","diagonales : leçon quadri");}
+// ===== 06.12 soir lot 6 : même contrôle que le lot 5 (calcul sur le dessin, dansSvg, chevauchements, 360 px, leçon branchée)
+// L6-1. Lagrange : solutions exactes f'(c) = pente de la corde, tangente verte seulement là ; Rolle c = 2 ; bilan après les deux
+box.innerHTML="";const L6la=VISU.lagrange(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [a,b] of [[0.5,5.5],[0,5],[1,4],[1.5,6],[0,6],[2,3]]){L6la.st.a=0;L6la.st.b=6;L6la.setAB("a",a);L6la.setAB("b",b);ok(L6la.st.a===a&&L6la.st.b===b,"lagrange : a, b "+a+" "+b);
+  const m=L6la.pente(),S=L6la.sols();ok(S.length>=1,"lagrange ["+a+" ; "+b+"] : aucune solution (Lagrange)");
+  for(const c of S){ok(c>a&&c<b&&Math.abs(L6la.d(c)-m)<1e-9,"lagrange : c = "+c+" faux");L6la.setC(c+0.05);ok(Math.abs(L6la.st.c-c)<1e-12&&L6la.par()!==undefined,"lagrange : aimant vers c");
+   const t=box.querySelector("svg .vz-tan");ok(t&&t.getAttribute("style").includes("stroke:"+VISU._h4.VERT+";"),"lagrange : tangente verte");L5("lagrange "+a+" "+b+" c="+c);}
+  L6la.setC((a+b)/2+0.31);if(L6la.par()===undefined)ok(!box.querySelector(".vz-par")&&!box.querySelector("svg .vz-tan").getAttribute("style").includes("stroke:"+VISU._h4.VERT+";"),"lagrange : « parallèles » sans l'être");}
+ L6la.rolle();ok(L6la.st.a===1&&L6la.st.b===4&&Math.abs(L6la.f(1)-L6la.f(4))<1e-12&&L6la.sols().length===1&&Math.abs(L6la.sols()[0]-2)<1e-12,"lagrange : Rolle c = 2");
+ L6la.setC(2.03);ok(L6la.st.c===2&&!!box.querySelector(".vz-par"),"lagrange : Rolle trouvé");L6la.setAB("a",0.5);L6la.setAB("b",5.5);L6la.setC(L6la.sols()[0]);ok(/Lagrange : entre a et b/.test(out()),"lagrange : bilan");
+ ok(!/x² − 6x|√x|\|x\|/.test(box.textContent),"lagrange : jamais les fonctions des défis ni du Devine");ok(VISU.lesson.derivth==="lagrange","lagrange : leçon derivth");}
+// L6-2. Cercle : P sur le cercle (CP = r sur le dessin), côtés rouge / vert = écarts, somme des carrés = r², équation et signes
+box.innerHTML="";const L6pc=VISU.pythcercle(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [a,b,r] of [[1,-1,3],[0,0,5],[-2,3,4],[4,-2,2],[-6,6,1]]){L6pc.setR(1);L6pc.setC(a,b);L6pc.setR(r);ok(L6pc.st.a===a&&L6pc.st.b===b&&L6pc.st.r===r,"cercle : centre "+a+" "+b+" r "+r+" ("+JSON.stringify(L6pc.st)+")");
+  for(const t of [0,35,90,140,200,275,330]){L6pc.setT(t);const [x,y]=L6pc.coord();ok(Math.abs((x-a)**2+(y-b)**2-r*r)<1e-9,"cercle : P hors du cercle");
+   const ci=box.querySelector("svg circle"),h=box.querySelector("svg .vz-hyp");ok(Math.abs(lg(h)-r*14)<0.2&&Math.abs(+ci.getAttribute("r")-r*14)<1e-9,"cercle : CP ≠ r sur le dessin");
+   const dx=box.querySelector("svg .vz-dx"),dy=box.querySelector("svg .vz-dy");ok(Math.abs(Math.hypot(lg(dx),lg(dy))-r*14)<0.3,"cercle : Pythagore sur le dessin "+[lg(dx),lg(dy),r*14]);
+   ok(box.querySelector(".vz-v").textContent===String(r*r),"cercle : somme ≠ r²");L5("cercle "+a+","+b+" r"+r+" t"+t);}
+  const eq=box.querySelector(".vz-eq").textContent,sx=a===0?"x²":a>0?"(x − "+a+")²":"(x + "+(-a)+")²",sy=b===0?"y²":b>0?"(y − "+b+")²":"(y + "+(-b)+")²";ok(eq===sx+" + "+sy+" = "+r*r,"cercle : équation "+eq);}
+ L6pc.setC(1,-1);L6pc.setR(3);for(const t of [10,100,190,280])L6pc.setT(t);L6pc.setC(0,1);ok(!!box.querySelector(".vz-fin"),"cercle : bilan");
+ for(const [a,b,r] of [[-3,2,4],[2,-1,3],[-1,2,5],[3,-2,4]])ok(!(L6pc.st.a===a&&L6pc.st.b===b&&L6pc.st.r===r),"cercle : départ = Devine ou défi");
+ ok(VISU.lesson.cercle==="pythcercle"&&VISU.lesson.cart==="pythcercle","cercle : leçons cercle et cart");}
+// L6-3. Champ : chaque trait a la pente de l'équation ; la solution exacte suit le champ (pente numérique = y') ; équilibre 5
+box.innerHTML="";const L6ch=VISU.champ(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["eq","cr"]){L6ch.mode(m);const fls=[...box.querySelectorAll("svg .vz-fl")];ok(fls.length===12*10,"champ "+m+" : "+fls.length+" traits");
+  fls.forEach((l)=>{const x1=+l.getAttribute("x1"),y1=+l.getAttribute("y1"),x2=+l.getAttribute("x2"),y2=+l.getAttribute("y2"),yy=(202-(y1+y2)/2)/17.5;ok(Math.abs(Math.atan2(-(y2-y1),x2-x1)-Math.atan2(17.5*L6ch.fp(yy),45))<0.03,"champ "+m+" : trait de mauvaise pente");});
+  for(const y0 of [0,1,2.5,5,7,9.5]){L6ch.setY(y0,true);const h=1e-5;for(const x of [0,0.7,2,3.5]){const s=(L6ch.sol(y0,x+h)-L6ch.sol(y0,x-h))/(2*h);ok(Math.abs(s-L6ch.fp(L6ch.sol(y0,x)))<1e-5,"champ "+m+" : la solution ne suit pas le champ");}
+   ok(Math.abs(L6ch.sol(y0,0)-y0)<1e-12,"champ : y(0)");ok(num(box.querySelector(".vz-v").textContent)===+L6ch.fp(y0).toFixed(2),"champ : pente affichée");L5("champ "+m+" "+y0);}
+  ok(box.querySelectorAll("svg .vz-trace").length<=4,"champ : 4 anciennes courbes au plus");ok(box.querySelector(".vz-fin"),"champ "+m+" : bilan");}
+ L6ch.mode("eq");ok(L6ch.fp(5)===0&&box.querySelector("svg .vz-equi"),"champ : équilibre y = 5");ok(Math.abs(L6ch.sol(1,30)-5)<1e-6&&Math.abs(L6ch.sol(9,30)-5)<1e-6,"champ : les solutions tendent vers 5");
+ ok(!/y' = 2y|−0,5|20 °C|−2y \+ 6/.test(box.textContent),"champ : jamais le Devine ni les défis");ok(VISU.lesson.eqdiff==="champ","champ : leçon eqdiff");}
+// L6-4. Pizza : n parts, angle au centre mesuré sur le dessin, deux demi-angles de base = angle intérieur ; jamais 5, 6, 9
+box.innerHTML="";const L6pz=VISU.pizza(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const n of L6pz.NS)for(const e of [0,0.5,1]){ok(L6pz.setN(n),"pizza : n = "+n);L6pz.setE(e);const ps=[...box.querySelectorAll("svg .vz-part")];ok(ps.length===n,"pizza "+n+" : "+ps.length+" parts");
+   const pts=ps[0].getAttribute("points").split(" ").map((s)=>s.split(",").map(Number)),[O,A,B]=pts,ang=(V,p,q)=>{const u=[p[0]-V[0],p[1]-V[1]],v=[q[0]-V[0],q[1]-V[1]];return Math.acos((u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v))*180/Math.PI;};
+   ok(Math.abs(ang(O,A,B)-360/n)<0.2,"pizza "+n+" : angle au centre dessiné "+ang(O,A,B));ok(Math.abs(2*ang(B,O,A)-(180-360/n))<0.3,"pizza "+n+" : deux angles de base ≠ angle intérieur");
+   ok(box.querySelector(".vz-v").textContent===VISU._h.nb(360/n,2)+"°"&&box.querySelector(".vz-ai").textContent===VISU._h.nb(180-360/n,2)+"°","pizza "+n+" : valeurs");ok(box.querySelectorAll("svg .vz-ab").length===2,"pizza : deux demi-angles");L5("pizza "+n+" "+e);}
+ for(const n of [5,6,9])ok(!L6pz.setN(n)&&!box.querySelector('.vz-n button[data-m="'+n+'"]'),"pizza : n = "+n+" proposé (défi ou Devine)");ok(!/\b(72|108|140)°/.test(box.textContent),"pizza : valeur des défis");
+ ok(box.querySelector(".vz-fin"),"pizza : bilan");ok(VISU.lesson.polyreg==="pizza","pizza : leçon polyreg");}
+// L6-5. Déroulé : largeur du rectangle = périmètre (× t), hauteur = h, faces 4 / 5 / 3 ; aire affichée
+box.innerHTML="";const L6de=VISU.deroule(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["pr","cy"]){L6de.mode(m);for(const h of [2,5,7])for(const t of [0,0.25,0.6,1]){L6de.setH(h);L6de.setT(t);const fs=[...box.querySelectorAll("svg .vz-face")],w=fs.reduce((s,f)=>s+ +f.getAttribute("width"),0);
+   ok(Math.abs(w-L6de.per()*t*16)<0.3,"déroulé "+m+" t="+t+" : largeur "+w);ok(fs.every((f)=>+f.getAttribute("height")===h*16),"déroulé : hauteur");
+   if(m==="pr"&&t===1)ok(fs.map((f)=>Math.round(+f.getAttribute("width")/16)).join()==="4,5,3","déroulé : faces 4, 5, 3");
+   if(t===1)ok(box.querySelector(".vz-v").textContent===(m==="pr"?String(12*h):4*h+"π"),"déroulé "+m+" h="+h+" : aire "+out());L5("déroulé "+m+" "+h+" "+t);}}
+ ok(box.querySelector(".vz-fin"),"déroulé : bilan après les deux solides");ok(!/\b(240|88π|120π|54|60) ?(cm|m)?²/.test(box.textContent),"déroulé : valeur des défis");ok(VISU.lesson.airelat==="deroule","déroulé : leçon airelat");}
+// L6-6. Charnière : sommet A à 5 de C, angle γ mesuré sur le dessin ; h = 5 sin γ ; aire ; c² = 74 − 70 cos γ = AB² mesuré
+box.innerHTML="";const L6ka=VISU.kashi(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["aire","cote"]){L6ka.mode(m);for(const g of [15,45,60,90,120,165]){L6ka.setG(g);const a=box.querySelector("svg .vz-a"),b=box.querySelector("svg .vz-b");
+   ok(Math.abs(lg(a)-7*19)<0.2&&Math.abs(lg(b)-5*19)<0.2,"charnière : côtés 7 et 5");const ua=[a.getAttribute("x2")-a.getAttribute("x1"),a.getAttribute("y2")-a.getAttribute("y1")],ub=[b.getAttribute("x2")-b.getAttribute("x1"),b.getAttribute("y2")-b.getAttribute("y1")];
+   ok(Math.abs(Math.acos((ua[0]*ub[0]+ua[1]*ub[1])/lg(a)/lg(b))*180/Math.PI-g)<0.2,"charnière : angle dessiné ≠ "+g);const v=L6ka.val();
+   if(m==="aire"){const h=box.querySelector("svg .vz-h");ok(Math.abs(lg(h)-5*19*Math.sin(g*Math.PI/180))<0.2&&Math.abs(v.aire-17.5*Math.sin(g*Math.PI/180))<1e-9,"charnière : hauteur");ok(box.querySelector(".vz-v").textContent===VISU._h.nb(v.aire,2),"charnière : aire affichée");}
+   else{const c=box.querySelector("svg .vz-c");ok(Math.abs(lg(c)/19-v.c)<0.02&&Math.abs(v.c2-(74-70*Math.cos(g*Math.PI/180)))<1e-9,"charnière : c mesuré");ok(g!==90||Math.abs(v.c2-74)<1e-9,"charnière : Pythagore à 90°");}
+   L5("charnière "+m+" "+g);}ok(box.querySelector(".vz-fin"),"charnière "+m+" : bilan");}
+ ok(!/\b(6 et 8|10 et 4|3 et 4)\b/.test(box.textContent),"charnière : valeurs des défis");ok(VISU.lesson.triaire==="kashi"&&VISU.lesson.sinlaw==="kashi","charnière : leçons triaire et sinlaw");}
+// L6-7. Règle horizontale : antécédents = solutions de f(x) = k dans [m ; M] ; injectivité ; points sur le dessin
+box.innerHTML="";const L6rh=VISU.regleh(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [m,M] of [[-4,4],[2,4],[-2,2],[-4,-2],[-1,3],[-3.5,-2.5]]){L6rh.setI("m",-4);L6rh.setI("M",4);L6rh.setI("m",m);L6rh.setI("M",M);ok(L6rh.st.m===m&&L6rh.st.M===M,"règle h : intervalle "+m+" "+M);
+  for(const k of [-6,-4,-1,0,2.5,4,6]){L6rh.setK(k);const R=L6rh.ant(k);let n=0;for(let x=m;x<=M+1e-9;x+=0.0005)n+=0;
+   R.forEach((z)=>ok(z>=m-1e-9&&z<=M+1e-9&&Math.abs(L6rh.f(z)-k)<1e-7,"règle h : antécédent faux"));
+   const S=[];for(let i=0;i<=4000;i++){const x=m+(M-m)*i/4000,x2=m+(M-m)*(i+1)/4000;if(i<4000&&(L6rh.f(x)-k)*(L6rh.f(x2)-k)<0)S.push(x);if(Math.abs(L6rh.f(x)-k)<1e-12)S.push(x);}
+   ok(Math.abs(S.length-R.length)<=1&&(S.length>0)===(R.length>0),"règle h ["+m+" ; "+M+"] k="+k+" : "+R.length+" antécédents, balayage "+S.length);
+   ok(box.querySelectorAll("svg .vz-pt").length===R.length&&box.querySelector(".vz-v").textContent===String(R.length),"règle h : points dessinés");L5("règle h "+m+" "+M+" "+k);}
+  const att=!(m<-2&&M>-2)&&!(m<2&&M>2);ok(L6rh.injective()===att,"règle h : injectivité "+m+" "+M);}
+ ok(box.querySelector(".vz-fin"),"règle h : bilan");ok(!/x²/.test(box.textContent),"règle h : jamais x²");ok(VISU.lesson.bijection==="regleh","règle h : leçon bijection");}
+// L6-8. Compas : OM mesuré sur le dessin, position (sur / dans / hors), aimant sur le cercle, points plantés à r
+box.innerHTML="";const L6co=VISU.compas(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const r of [2,3,4.5,5])for(const [x,y] of [[1,1],[3,0],[0,-2.5],[4,3],[-3.6,2.4],[6,4],[1.4,1.4]]){L6co.setR(r);L6co.setM(x,y);const d=L6co.om(),w=L6co.ou(),om=box.querySelector("svg .vz-om");
+   ok(Math.abs(lg(om)-d*20)<0.2,"compas : OM dessiné");ok(w===(Math.abs(d-r)<1e-9?"sur":d<r?"dans":"hors"),"compas : position");ok(Math.abs(Math.hypot(x,y)-r)>=0.2||w==="sur","compas : aimant");
+   ok(box.querySelector(".vz-ou").textContent===(w==="sur"?"sur le cercle":w==="dans"?"dans le disque (à l'intérieur)":"hors du disque"),"compas : texte");L5("compas r"+r+" "+x+","+y);}
+ L6co.setR(3);for(let i=0;i<5;i++)L6co.plante();box.querySelectorAll("svg .vz-plant").forEach((p)=>ok(Math.abs(Math.hypot(+p.getAttribute("cx")-160,+p.getAttribute("cy")-110)-60)<0.2,"compas : point planté hors du cercle"));
+ L6co.setM(0,0.5);L6co.setM(6,4);ok(box.querySelector(".vz-fin"),"compas : bilan");ok(!/\b4,5\b/.test(box.textContent),"compas : rayon du défi");ok(VISU.lesson.cercle6==="compas","compas : leçon cercle6");}
+// L6-9. Hauteurs : pied = projection orthogonale (angle droit sur le dessin), base × hauteur ÷ 2 = même aire pour les 3 bases
+box.innerHTML="";const L6ha=VISU.hauteurs(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const [x,y] of [[3,4],[0,5],[9,2],[4,1],[1,6],[5,1],[4,6],[8,1]]){L6ha.setA(x,y);const aires=[];
+  for(const b of ["BC","CA","AB"]){L6ha.base(b);const G=L6ha.geo(),h=box.querySelector("svg .vz-haut"),ba=box.querySelector("svg .vz-base");
+   const u=[ba.getAttribute("x2")-ba.getAttribute("x1"),ba.getAttribute("y2")-ba.getAttribute("y1")],v=[h.getAttribute("x2")-h.getAttribute("x1"),h.getAttribute("y2")-h.getAttribute("y1")];
+   ok(Math.abs(u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v)<0.01,"hauteurs "+x+","+y+" "+b+" : pas perpendiculaire");ok(Math.abs(lg(h)/26-G.h)<0.02,"hauteurs : longueur");
+   ok(!!box.querySelector("svg .vz-prol")===(G.t<-1e-9||G.t>1+1e-9),"hauteurs : prolongement");ok(+h.getAttribute("y2")<=206&&+h.getAttribute("y2")>=0&&+h.getAttribute("x2")>=0&&+h.getAttribute("x2")<=320,"hauteurs "+x+","+y+" "+b+" : pied hors du cadre");aires.push(G.base*G.h/2);L5("hauteurs "+x+","+y+" "+b);}
+  ok(aires.every((a)=>Math.abs(a-4.5*y)<1e-9),"hauteurs "+x+","+y+" : aires "+aires);}
+ ok(box.querySelector(".vz-fin"),"hauteurs : bilan");ok(VISU.lesson.hauteurs5==="hauteurs","hauteurs : leçon hauteurs5");}
+// L6-10. Camembert : angle de chaque secteur (dessin) = effectif ÷ total × 360, somme 360
+box.innerHTML="";const L6ca=VISU.camembert(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const n of [[9,6,3],[1,1,1],[20,0,0],[0,5,15],[7,13,2],[0,0,0]]){n.forEach((v,i)=>L6ca.setN(i,v));const T=n[0]+n[1]+n[2],se=[...box.querySelectorAll("svg .vz-sect")],nz=n.filter((v)=>v>0);
+  ok(se.length===nz.length,"camembert "+n+" : secteurs");se.forEach((s,j)=>ok(Math.abs(+s.dataset.a-nz[j]/T*360)<1e-9,"camembert : angle"));
+  if(T)ok(box.querySelector(".vz-v").textContent==="360°","camembert : somme");L5("camembert "+n);}
+ [9,6,3].forEach((v,i)=>L6ca.setN(i,v));ok(box.querySelector(".vz-fin"),"camembert : bilan");ok(!/\b72°|\b10 ÷ 40/.test(box.textContent),"camembert : défis");ok(VISU.lesson.statfreq==="camembert","camembert : leçon statfreq");}
+// lot 6 : visualisations existantes branchées après vérification contre les défis
+ok(VISU.lesson.compo==="tuyaux"&&VISU.lesson.fracper==="restes"&&VISU.lesson.varalea==="equilibre"&&VISU.lesson.ineqgraph==="signe","lot 6 : branchements compo, fracper, varalea, ineqgraph");
+ok(!VISU.lesson.homog&&!VISU.lesson.asymptotes,"lot 6 : homog et asymptotes NON branchés (decale sans 1/x ; limite donne y = 2, réponse d'un défi)");
+// lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"]];
+{const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
+ for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
+// lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…
+{const st0=state;try{for(const [g,id,k] of [[11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[14,"probaxiomes","reunion"]]  /* graphefct (ch1c_trous.js, absent de cette page) : tests/visu_fr.html */){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");
+  ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 5 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 5 "+id);}}finally{state=st0;}
+ for(const k of ["apotheme","signe","hauteur","fantome","zones","verticale","horizontale","hyperbole","reunion","diagonales"]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 /* 05.12 : #v-idrem (ancien lien) ouvre les identités */
 history.replaceState(null,"","#v-idrem");showCode();ok(document.getElementById("vz").__visu.kind==="identites","#v-idrem : identités attendues");history.replaceState(null,"",location.pathname);
 // 4. Animation : ▶ fait avancer le temps
@@ -1063,7 +1275,7 @@ return new Promise((res)=>setTimeout(()=>{ok(vz.__visu.st.t>0,"animation : le te
   /* 05.12 soir : typographie « : » (nobrPunct, après la mise en forme) jamais dans un SVG : « arbre : ? m » doit rester dessiné */
   history.replaceState(null,"","#v-ombre");showCode();history.replaceState(null,"",location.pathname);setTimeout(()=>{const so=document.querySelector("#vz svg");ok(so&&!so.querySelector("text span")&&/arbre : \? m/.test(so.textContent),"#v-ombre : <span> HTML dans un texte de SVG (invisible, typographie « : »)");
   const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-  pre.textContent=(log.length?log.join("\n"):"ok visu : médianes (6 triangles : G sur les 3 médianes aux deux tiers, aplati refusé), valeurs exactes (30°, 45°, 60° : sin, cos, tan égaux aux rapports, Pythagore, bilan), décalé (2 fonctions × 7 translations : g, P′, sommet, sens), miroir (2 paires × 14 k : images, ordre gardé / retourné / égal), tenues (13 gestes : une tenue par case, t · p · c, bornes), charnière (2 cas × 9 angles : c² dessiné, égalité à 90° seulement, aigu / obtus), équerre (16 positions : coin droit sur le cercle, traces ; point libre : obtus / droit / aigu), produit nul (2 produits × 13 valeurs de x : côtés, aire et signe, aplati aux seuls zéros), toile (3 fonctions × 3 départs : termes, escalier, converge / fuite / point fixe), convexité (8 positions : côté de l\'écart = signe de f″, inflexion), loupe (3 points × 5 zooms : pente vue → f′(a)), trains (2 départs × 6 instants : positions, graphique, rencontre 18 / 22 min), médiane (4 à 10 élèves, avec et sans basketteur : tri, milieu, pair / impair), carte (2 distances × 4 échelles : règle, distance réelle), patron (cube, pavé : arêtes collées à 90° seulement, fermé), bâtons (3 cas : longueurs, fermer au mieux, écart à plat, cercles), enclos (7 longueurs : aire, courbe ; carré ; 4 formes), tranches (3 bases × 6 hauteurs : tranches, dessus, V = aire · h), échiquier (64 cases, 10 cases exactes, masse, 3 rapports), carrés d\'Euclide (4 rectangles : carrés dans le reste, aire, PGDC, divisions, quadrillage), pliage (Oy, Ox, centre O × 4 positions : décalque = image, debout à 90°, milieu), droite graduée qui zoome (comparer, arrondir, 3 niveaux : points à leur place, milieu, dézoom), 100 carrés (3 prix × 9 pourcentages), proportionnalité (2 situations : points, quotients, origine), parts (5 cas × 36 découpages : longueurs, même taille, somme, égalité), coins déchirés (6 triangles, 180°), découpage (parallélogramme → rectangle, triangle = moitié), point d'équilibre (penche, équilibre = moyenne, cubes, 20 séries), pourcentages successifs (5 pourcentages × 2 ordres : barres, morceaux, 144), taxi (7 réglages : compteur, point, ordonnée à l'origine, pente), calque (2 centres × 6 angles : distances, angles, longueurs, refus sans punaise), roue (2 roues × 4 positions : peinture, un tour = π · d), rubans (4 divisions : morceaux, longueurs, partiel, inverse), film à l'envers (4 cas, regard, tableau des signes, 30 tirages), angles et parallèles (6 angles : correspondants, alternes-internes, d₂ penchée, étiquettes), ombre au soleil (4 soleils, rapports, alignement → 6 m), échelle (3 échelles × 4 angles : sin, cos), balance refaite (un côté penche, deux côtés, refus, x = 3, annuler), rectangle découpé en 4 (4 tailles, aires, toucher, piège, avec x), identités (b grandit, rogner, replier), tuyaux (6 x, contre-exemple), unités (10, 100, 1 000), roue des restes (1/7, 1/3, 7/8, retour 1/3, 1/9), pommier (360, 252, 1000 : divisions, pommes, cueillette, unicité), racine-prison (√ et ∛, 6 nombres, paires, erreurs, leçon sans √72), pommier → prison en 11e seulement (√360 = 6√10), limite (3 situations × 7 zooms : courbe, trou, asymptote, valeurs, conclusion), Galton (7 instants : cases, chemins, traits ; cloche 8 valeurs de n : barres, φ, écart), Riemann (2 × 3 découpages : rectangles, sommes, écart), fois i (17 instants : rotation, distance, positions, i² = −1), matrice (4 matrices × 5 instants : sommets, aire = |det|, sens, colonnes, quadrillage), Bayes (6 proportions × 7 étapes : morceaux, produits, barre, effectifs), parabole (10 + 4 paramètres : courbe, sommet, Δ, zéros, canonique), cercle trigonométrique (2 courbes × 25 angles), vecteurs (parallélogramme, bout à bout, k · u), réciproque (3 fonctions × 6 positions : P, P\', milieu, traces), exponentielle contre linéaire (2 × 11 jours, croisements 8 et 10), suite géométrique (moitiés et quarts : aires, chevauchements, sommes), valeur absolue (|a|, |a − b|, |x − c| = r : sauts et solutions), trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), factorisation (rectangle pavé, trou, en trop), système (8 cas, parallèles, confondues), Archimède (eau dessinée, ⅓ puis 1), fréquence (barres, 10/100/1000, graine), arbre (avec / sans remise : nœuds, produits, somme 1), homothétie (10 valeurs de k, point et figure), notation scientifique (10 objets : écriture, sauts, mantisse, axe), tableau → courbe (3 fonctions, 7 points, courbe), 24 leçons + 18 liens à 360 px, animation");res();},300);},1500));
+  pre.textContent=(log.length?log.join("\n"):"ok visu : lot 6 (Lagrange : 6 cordes, c exact, aimant, Rolle ; cercle : 5 cercles × 7 positions, Pythagore sur le dessin, équation ; champ : 2 équations, traits = y', solutions qui suivent le champ ; pizza : 6 polygones, angles mesurés ; déroulé : 2 solides × 3 hauteurs × 4 étapes ; charnière : 2 modes × 6 angles ; règle horizontale : 6 intervalles × 7 droites ; compas, hauteurs, camembert ; 4 visualisations branchées ; leçons et liens #v-) ; lot 5 (pyramide : 4 hauteurs × 5 vues, triangle à plat ; signe : 4 paraboles × 21 x, bande, motif ; hauteur et Euclide : 2 × 7 positions, aires égales ; fantôme : 6 trajets × 4 instants, taux = pente ; zones : 16 systèmes, solution = partie commune ; règle verticale : 5 courbes × 41 positions, verdict ; horizontale : sin et cos × 49 valeurs de k ; hyperbole : 8 rectangles d'aire 6, × 2, ÷ 2 ; réunion : 6 positions, comptes sur le dessin ; diagonales : 6 quadrilatères, propriétés, marques, nom ; textes dans le SVG), médianes (6 triangles : G sur les 3 médianes aux deux tiers, aplati refusé), valeurs exactes (30°, 45°, 60° : sin, cos, tan égaux aux rapports, Pythagore, bilan), décalé (2 fonctions × 7 translations : g, P′, sommet, sens), miroir (2 paires × 14 k : images, ordre gardé / retourné / égal), tenues (13 gestes : une tenue par case, t · p · c, bornes), charnière (2 cas × 9 angles : c² dessiné, égalité à 90° seulement, aigu / obtus), équerre (16 positions : coin droit sur le cercle, traces ; point libre : obtus / droit / aigu), produit nul (2 produits × 13 valeurs de x : côtés, aire et signe, aplati aux seuls zéros), toile (3 fonctions × 3 départs : termes, escalier, converge / fuite / point fixe), convexité (8 positions : côté de l\'écart = signe de f″, inflexion), loupe (3 points × 5 zooms : pente vue → f′(a)), trains (2 départs × 6 instants : positions, graphique, rencontre 18 / 22 min), médiane (4 à 10 élèves, avec et sans basketteur : tri, milieu, pair / impair), carte (2 distances × 4 échelles : règle, distance réelle), patron (cube, pavé : arêtes collées à 90° seulement, fermé), bâtons (3 cas : longueurs, fermer au mieux, écart à plat, cercles), enclos (7 longueurs : aire, courbe ; carré ; 4 formes), tranches (3 bases × 6 hauteurs : tranches, dessus, V = aire · h), échiquier (64 cases, 10 cases exactes, masse, 3 rapports), carrés d\'Euclide (4 rectangles : carrés dans le reste, aire, PGDC, divisions, quadrillage), pliage (Oy, Ox, centre O × 4 positions : décalque = image, debout à 90°, milieu), droite graduée qui zoome (comparer, arrondir, 3 niveaux : points à leur place, milieu, dézoom), 100 carrés (3 prix × 9 pourcentages), proportionnalité (2 situations : points, quotients, origine), parts (5 cas × 36 découpages : longueurs, même taille, somme, égalité), coins déchirés (6 triangles, 180°), découpage (parallélogramme → rectangle, triangle = moitié), point d'équilibre (penche, équilibre = moyenne, cubes, 20 séries), pourcentages successifs (5 pourcentages × 2 ordres : barres, morceaux, 144), taxi (7 réglages : compteur, point, ordonnée à l'origine, pente), calque (2 centres × 6 angles : distances, angles, longueurs, refus sans punaise), roue (2 roues × 4 positions : peinture, un tour = π · d), rubans (4 divisions : morceaux, longueurs, partiel, inverse), film à l'envers (4 cas, regard, tableau des signes, 30 tirages), angles et parallèles (6 angles : correspondants, alternes-internes, d₂ penchée, étiquettes), ombre au soleil (4 soleils, rapports, alignement → 6 m), échelle (3 échelles × 4 angles : sin, cos), balance refaite (un côté penche, deux côtés, refus, x = 3, annuler), rectangle découpé en 4 (4 tailles, aires, toucher, piège, avec x), identités (b grandit, rogner, replier), tuyaux (6 x, contre-exemple), unités (10, 100, 1 000), roue des restes (1/7, 1/3, 7/8, retour 1/3, 1/9), pommier (360, 252, 1000 : divisions, pommes, cueillette, unicité), racine-prison (√ et ∛, 6 nombres, paires, erreurs, leçon sans √72), pommier → prison en 11e seulement (√360 = 6√10), limite (3 situations × 7 zooms : courbe, trou, asymptote, valeurs, conclusion), Galton (7 instants : cases, chemins, traits ; cloche 8 valeurs de n : barres, φ, écart), Riemann (2 × 3 découpages : rectangles, sommes, écart), fois i (17 instants : rotation, distance, positions, i² = −1), matrice (4 matrices × 5 instants : sommets, aire = |det|, sens, colonnes, quadrillage), Bayes (6 proportions × 7 étapes : morceaux, produits, barre, effectifs), parabole (10 + 4 paramètres : courbe, sommet, Δ, zéros, canonique), cercle trigonométrique (2 courbes × 25 angles), vecteurs (parallélogramme, bout à bout, k · u), réciproque (3 fonctions × 6 positions : P, P\', milieu, traces), exponentielle contre linéaire (2 × 11 jours, croisements 8 et 10), suite géométrique (moitiés et quarts : aires, chevauchements, sommes), valeur absolue (|a|, |a − b|, |x − c| = r : sauts et solutions), trapèze = V(t) (6 instants), cylindre 16π, disques 16 et 5,25, cône 16π/3, identités (3 modes) et Pythagore (2 triangles), agrandissement (rapports, k², k³ à 5 valeurs de k), pyramide = ⅓ du cube (volumes, 3000 points), pente (2 droites, 5 positions), dérivée (2 points, sécante → tangente), disque (8, 16, 32 parts : πr², bande → πr), balance (4 étapes en équilibre, penche d’un seul côté), factorisation (rectangle pavé, trou, en trop), système (8 cas, parallèles, confondues), Archimède (eau dessinée, ⅓ puis 1), fréquence (barres, 10/100/1000, graine), arbre (avec / sans remise : nœuds, produits, somme 1), homothétie (10 valeurs de k, point et figure), notation scientifique (10 objets : écriture, sauts, mantisse, axe), tableau → courbe (3 fonctions, 7 points, courbe), 24 leçons + 18 liens à 360 px, animation");res();},300);},1500));
 });
 /* Aperçu à 360 px pour les captures : visu.html#section=visu_vue&id=debit&v=4 (v = t ou angle ; m=cone ; d=1 disques) */
 Lot.section("visu_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {

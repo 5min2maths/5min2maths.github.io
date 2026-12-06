@@ -42,7 +42,7 @@ src/parents.css -> parents
 src/presente.css -> presente
 src/parents.js -> parents
 src/presente.js -> presente
-src/engine.js -> adaptivite progression recalcul#part=3&n=3 recalcul#part=4&n=3
+src/engine.js -> adaptivite plusdefi progression recalcul#part=3&n=3 recalcul#part=4&n=3
 src/backup.js -> stockage
 src/pwa/sw.js -> maj
 src/pwa/manifest.webmanifest -> maj
