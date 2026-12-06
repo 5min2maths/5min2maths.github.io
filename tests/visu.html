@@ -1201,8 +1201,16 @@ box.innerHTML="";const L6pz=VISU.pizza(box);
    ok(box.querySelector(".vz-v").textContent===VISU._h.nb(360/n,2)+"°"&&box.querySelector(".vz-ai").textContent===VISU._h.nb(180-360/n,2)+"°","pizza "+n+" : valeurs");ok(box.querySelectorAll("svg .vz-ab").length===2,"pizza : deux demi-angles");L5("pizza "+n+" "+e);}
  for(const n of [5,6,9])ok(!L6pz.setN(n)&&!box.querySelector('.vz-n button[data-m="'+n+'"]'),"pizza : n = "+n+" proposé (défi ou Devine)");ok(!/\b(72|108|140)°/.test(box.textContent),"pizza : valeur des défis");
  ok(box.querySelector(".vz-fin"),"pizza : bilan");ok(VISU.lesson.polyreg==="pizza","pizza : leçon polyreg");}
+// L6-5. Déroulé : largeur du rectangle = périmètre (× t), hauteur = h, faces 4 / 5 / 3 ; aire affichée
+box.innerHTML="";const L6de=VISU.deroule(box);
+{const out=()=>box.querySelector(".vz-out").textContent;
+ for(const m of ["pr","cy"]){L6de.mode(m);for(const h of [2,5,7])for(const t of [0,0.25,0.6,1]){L6de.setH(h);L6de.setT(t);const fs=[...box.querySelectorAll("svg .vz-face")],w=fs.reduce((s,f)=>s+ +f.getAttribute("width"),0);
+   ok(Math.abs(w-L6de.per()*t*16)<0.3,"déroulé "+m+" t="+t+" : largeur "+w);ok(fs.every((f)=>+f.getAttribute("height")===h*16),"déroulé : hauteur");
+   if(m==="pr"&&t===1)ok(fs.map((f)=>Math.round(+f.getAttribute("width")/16)).join()==="4,5,3","déroulé : faces 4, 5, 3");
+   if(t===1)ok(box.querySelector(".vz-v").textContent===(m==="pr"?String(12*h):4*h+"π"),"déroulé "+m+" h="+h+" : aire "+out());L5("déroulé "+m+" "+h+" "+t);}}
+ ok(box.querySelector(".vz-fin"),"déroulé : bilan après les deux solides");ok(!/\b(240|88π|120π|54|60) ?(cm|m)?²/.test(box.textContent),"déroulé : valeur des défis");ok(VISU.lesson.airelat==="deroule","déroulé : leçon airelat");}
 // lot 6 : dans la leçon (profil suisse de la classe), après « Devine », à 360 px ; et par lien #v-…
-const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"]];
+const L6LEC=[[14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"]];
 {const st0=state;try{for(const [g,id,k] of L6LEC){state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"lot 6 "+g+"e "+id+" : visualisation "+k+" absente");dans360("lot 6 "+id);}}finally{state=st0;}
  for(const k of [...new Set(L6LEC.map((x)=>x[2]))]){history.replaceState(null,"","#v-"+k);showCode();const vz=document.getElementById("vz");ok(vz&&vz.__visu&&vz.__visu.kind===k,"#v-"+k+" : écran absent");dans360("#v-"+k);history.replaceState(null,"",location.pathname);}}
 // lot 5 : dans la leçon (profil suisse de la classe), APRÈS « Devine », à 360 px ; et par lien #v-…

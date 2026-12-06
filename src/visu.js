@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -112,6 +112,8 @@ VISU.lesson.airepyr = "apotheme";
 VISU.lesson.quadri = "diagonales";
 // 06.12 soir (lot 6) : polygones réguliers (polyreg : 10e CO) : les parts de pizza
 VISU.lesson.polyreg = "pizza";
+// 06.12 soir (lot 6) : aire latérale (airelat : 10e CO) : prisme et cylindre déroulés
+VISU.lesson.airelat = "deroule";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5594,4 +5596,61 @@ VISU._h = (() => {
     st.vus.add(st.n); Object.assign(ctl, { setN, setE }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { pizza });
+
+  // ---------- L6-5. Aire latérale : le prisme et le cylindre déroulés (airelat : 10e CO, 6e–5e France) ----------
+  // Base vue de dessus (à gauche) ; on déroule la surface latérale (curseur) : elle devient un rectangle dont la longueur est
+  // le périmètre de la base et la hauteur celle du solide ; les côtés de la base déjà déroulés pâlissent. Prisme à base
+  // triangle 3, 4, 5 (cm) ; cylindre de rayon 2 cm. Hauteur réglable. Jamais le triangle équilatéral de 4 et 20 cm, ni le rayon
+  // 4 et la hauteur 11, ni la pièce 5 × 4 × 3 (Devine et défis).
+  const deroule = (box) => {
+    const U = 16, X0 = 26, Y0 = 202;
+    const st = { m: "pr", t: 0, h: 6, fini: new Set() };
+    box.innerHTML = `<p class="vz-sens">La surface latérale déroulée est un rectangle : sa longueur est le périmètre de la base, sa largeur la hauteur du solide.</p>
+      ${modes("vz-m", "Solide", [["pr", "Prisme"], ["cy", "Cylindre"]], "pr")}
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="base du solide et surface latérale déroulée" style="touch-action:none"></svg>
+      ${range("vz-t", "Dérouler", 0, 1, 0.05, st.t)}${range("vz-h", "Hauteur h (cm)", 2, 7, 1, st.h)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rt = box.querySelector(".vz-t input"), rh = box.querySelector(".vz-h input");
+    const COL = ["#e8a33d", "#5b8def", "#3fa36b"];
+    const per = () => (st.m === "pr" ? 12 : 4 * Math.PI);
+    const ctl = { st, kind: "deroule", per, aire: () => per() * st.h };
+    const draw = () => {
+      const fx = FX(), p = per(), h = st.h, L1 = p * st.t;
+      let g = "";
+      // base, vue de dessus
+      if (st.m === "pr") {
+        const A = [30, 70], B = [30 + 4 * U, 70], C = [30, 70 - 3 * U], S = [[A, B, 4], [B, C, 5], [C, A, 3]];
+        let acc = 0;
+        S.forEach(([p1, p2, l], i) => { const fait = Math.min(1, Math.max(0, (L1 - acc) / l)); acc += l;
+          g += seg(p1, p2, COL[i], 4, fait >= 1 ? "2 4" : "", "vz-bord") + TC((p1[0] + p2[0]) / 2 + (i === 1 ? 10 : i === 2 ? -9 : 0), (p1[1] + p2[1]) / 2 + (i === 0 ? 15 : 4), l, 11, COL[i], 800); });
+        g += TC(130, 50, "base (vue de dessus)", 10.5, "var(--ink)", 700, "start");
+      } else {
+        const c = [64, 50], r = 2 * U, a = (L1 / p) * 2 * Math.PI;
+        g += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" style="fill:none;stroke:${COL[1]};stroke-width:4;stroke-dasharray:${(2 * Math.PI * r * (1 - L1 / p)).toFixed(1)} 999"/>`;
+        if (a > 0) g += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" style="fill:none;stroke:${COL[1]};stroke-width:2;stroke-dasharray:2 4;opacity:.7"/>`;
+        g += seg(c, [c[0] + r, c[1]], "var(--ink)", 1.4, "") + TC(c[0] + r / 2, c[1] - 5, "2", 11, "var(--ink)", 800) + TC(130, 54, "base (vue de dessus)", 10.5, "var(--ink)", 700, "start");
+      }
+      // rectangle déroulé
+      g += L(X0 - 4, Y0, X0 + 12.6 * U + 6, Y0, "f-line", 1);
+      if (L1 > 0) {
+        if (st.m === "pr") { let acc = 0; [4, 5, 3].forEach((l, i) => { const w = Math.max(0, Math.min(l, L1 - acc)); if (w > 0) g += `<rect x="${(X0 + acc * U).toFixed(1)}" y="${Y0 - h * U}" width="${(w * U).toFixed(1)}" height="${h * U}" class="vz-face" style="fill:${COL[i]};fill-opacity:.28;stroke:${COL[i]};stroke-width:1.6"/>`; acc += l; }); }
+        else g += `<rect x="${X0}" y="${Y0 - h * U}" width="${(L1 * U).toFixed(1)}" height="${h * U}" class="vz-face" style="fill:${COL[1]};fill-opacity:.28;stroke:${COL[1]};stroke-width:1.6"/>`;
+        g += TC(X0 + L1 * U + 5, Y0 - (h * U) / 2 + 4, "h = " + h, 11, "var(--ink)", 800, "start");
+      }
+      if (st.t >= 1) g += fond(X0 + (p * U) / 2 - 58, Y0 + 3, 116, 14) + TC(X0 + (p * U) / 2, Y0 + 14, st.m === "pr" ? "4 + 5 + 3 = 12" : "2 " + fx + " π " + fx + " 2 = 4π", 11, "var(--ink)", 800);
+      svg.innerHTML = g;
+      const fin = st.fini.size >= 2;
+      out.innerHTML = `<div>Déroulé : longueur ${st.t >= 1 ? `<b>${st.m === "pr" ? "12" : "4π ≈ " + nb(4 * Math.PI, 2)}</b> cm (le périmètre de la base)` : nb(L1, 2) + " cm sur " + (st.m === "pr" ? "12" : "4π ≈ " + nb(4 * Math.PI, 2))}, largeur ${h} cm</div>`
+        + (st.t >= 1 ? `<div>Aire latérale = ${st.m === "pr" ? "12" : "4π"} ${fx} ${h} = <b class="vz-v">${st.m === "pr" ? nb(12 * h) : nb(4 * h) + "π"}</b> cm²${st.m === "cy" ? " ≈ " + nb(4 * Math.PI * h, 1) + " cm²" : ""}</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>Aire latérale = périmètre de la base ${fx} hauteur</b>, pour tout prisme droit et tout cylindre. Aire totale : on ajoute les deux bases.</div>`
+          : `<div class="small muted">Déroule jusqu'au bout${st.fini.size ? ", puis essaie l'autre solide" : ""}.</div>`);
+      if (+rt.value !== st.t) rt.value = st.t; if (+rh.value !== h) rh.value = h;
+    };
+    const setT = (t) => { st.t = cl(Math.round(+t * 20) / 20, 0, 1); if (st.t >= 1) st.fini.add(st.m); draw(); };
+    const setH = (h) => { st.h = cl(Math.round(+h), 2, 7); draw(); };
+    const mode = (m) => { st.m = m; st.t = 0; presse(box, ".vz-m", m); draw(); };
+    segOn(box, ".vz-m", mode); rt.addEventListener("input", () => setT(rt.value)); rh.addEventListener("input", () => setH(rh.value));
+    Object.assign(ctl, { setT, setH, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { deroule });
 })();
