@@ -2798,6 +2798,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de blocs (au millier près)", value: v, range: [Math.round(v * 0.97), Math.round(v * 1.03)] },
         reveal: "Volume : " + M("\\frac{230^2 \\cdot 146}{3} \\approx " + N(Math.round(V))) + " m³. Blocs : " + M(N(Math.round(V)) + " \\div " + N(b) + " \\approx " + N(v)) + ". Construite en une vingtaine d'années, cela fait plusieurs centaines de blocs posés chaque jour !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 39) =====================
+  add({ key: "selmer", fam: "fermi", uses: ["decmul"], outil: "la multiplication et les conversions : 1 m³ = 1'000 L ; masse de sel = volume en litres × grammes de sel par litre.",
+    make() {
+      const g = pk([30, 35, 38]), V = pk([1, 2, 5]), v = (g * V * 1000) / 1000;
+      return { titre: "Le sel de la mer", q: "L'eau de mer contient environ " + M(g + "\\ \\text{g}") + " de sel par litre. Dans un marais salant, on laisse s'évaporer " + M(V + "\\ \\text{m}^3") + " d'eau de mer.",
+        bet: { q: "Quelle masse de sel récolte-t-on ?", choices: ["Quelques grammes", "Des dizaines de kilos ou plus", "Plusieurs tonnes"], good: 1 },
+        calc: { label: "Masse de sel (en kg)", value: v },
+        reveal: M(V + "\\ \\text{m}^3 = " + N(V * 1000) + "\\ \\text{L}") + ", et " + M(N(V * 1000) + " \\cdot " + g + " = " + N(g * V * 1000)) + " g, soit " + M(N(v) + "\\ \\text{kg}") + ". Le Soleil et le vent font tout le travail." };
+    } });
+  add({ key: "melangejus", fam: "enigme", uses: ["pct"], outil: "la moyenne pondérée : on calcule la quantité de jus pur dans chaque bouteille, on additionne, puis on divise par le volume total.",
+    make() {
+      let a, p, b, q, v; do { a = pk([1, 2, 3]); p = pk([10, 20, 30]); b = pk([1, 2, 3]); q = pk([50, 60, 80]); v = (a * p + b * q) / (a + b); } while (a === b || !Number.isInteger(v * 10));
+      return { titre: "Le mélange de jus", q: "Tu verses " + a + " L de boisson à " + pc(p) + " de jus de fruit et " + b + " L de boisson à " + pc(q) + " de jus dans une grande carafe.",
+        bet: { q: "Quel pourcentage de jus contient le mélange ?", choices: ["La moyenne des deux : " + pc((p + q) / 2), "Plus proche de " + pc(a > b ? p : q), "Plus proche de " + pc(a > b ? q : p)], good: 1 },
+        calc: { label: "Pourcentage de jus dans le mélange (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Jus pur : " + M(a + " \\cdot " + N(p / 100) + " + " + b + " \\cdot " + N(q / 100) + " = " + N((a * p + b * q) / 100)) + " L, dans " + (a + b) + " L de mélange : " + M(N((a * p + b * q) / 100) + " \\div " + (a + b) + (Number.isInteger(v * 10) ? " = " : " \\approx ") + N(v / 100, 3)) + ", soit " + pc(v) + ". La bouteille la plus grosse pèse plus lourd dans la moyenne." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
