@@ -851,6 +851,17 @@ function masteryProof(att) {
     && !A.slice(-MASTER.last).some((x) => x[2] === 0);
 }
 
+/* 07.12 nuit : décimaux de calculatrice des corrigés (« = 58,3333333333 » → « ≈ 58,33 »), voir finalize */
+const APPROX_SKIP = new Set(["q", "spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value", "choices", "fig", "svg"]);
+const longPeriodic = (f) => { const g = f.slice(0, -1); return /(\d)\1\1$/.test(g) || /(\d\d)\1$/.test(g) || /(\d\d\d)\1$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
+const approxNum = (neg, i, f, sep) => { const x = +(i + "." + f), lz = (f.match(/^0*/) || [""])[0].length, k = x >= 10 ? 2 : x >= 1 ? 3 : Math.max(4, lz + 3), r = String(+x.toFixed(k)).split("."); return neg + r[0] + (r[1] ? sep + r[1] : ""); };
+const longOk = (i, f) => longPeriodic(f) || f.replace(/^0+/, "").length >= 8;
+const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d)/g, (all, op, sp, neg, i, f) => (longOk(i, f) ? "≈" + (sp || " ") + approxNum(neg, i, f, ",") : all)) : s)
+  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => (longOk(i, f) ? "\\(\\approx " + approxNum(neg, i, f, "{,}") + "\\)" : all)).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{])/g, (all, op, sp, neg, i, f) => {
+  return longOk(i, f) ? "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}") : all;
+}));
+const approxLong = (v, d = 0) => typeof v === "string" ? approxStr(v) : d > 6 || !v || typeof v !== "object" ? v : Array.isArray(v) ? v.map((x) => approxLong(x, d + 1))
+  : Object.getPrototypeOf(v) !== Object.prototype ? v : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, APPROX_SKIP.has(k) ? x : approxLong(x, d + 1)]));
 const Engine = {
   newState(profile) {
     const h = harmos(profile.system, profile.grade);
@@ -1284,6 +1295,12 @@ const Engine = {
       if (q.hints) q = { ...q, hints: q.hints.filter((h) => !horsFRTexte(p.grade, String(h || ""))) };
       if (q.hint && horsFRTexte(p.grade, String(q.hint))) q = { ...q, hint: plainTeX(typeof HINTS_FR_COL !== "undefined" && HINTS_FR_COL[id] && !horsFRTexte(p.grade, HINTS_FR_COL[id]) ? HINTS_FR_COL[id] : HINTS[id] && !horsFRTexte(p.grade, HINTS[id]) ? HINTS[id] : "Relis l'énoncé et fais un calcul à la fois.") };
     }
+    /* 07.12 nuit (testeur lycée FR, 2e ronde, M5 ; sonde : 15 notions, Suisse et France) : corrigés avec un décimal de
+       calculatrice présenté comme exact (« 350 : 6 = 58,3333333333 », « 35/84 = 0,416667 h », « 16/9 = 1,7777777778 ») :
+       « = » devient « ≈ » et le nombre est arrondi (2 décimales dès 10, 3 dès 1, sinon 4 ou 3 chiffres significatifs).
+       Seulement un périodique tronqué (fin 666…7, 333…, bloc répété, famille de 1/7) ou ≥ 8 chiffres significatifs après la
+       virgule ; les décimaux exacts (0,421875 ; 0,0000024) restent. Énoncé (q), réponses (spec, canon) et choix jamais touchés. */
+    q = approxLong(q);
     if (p && p.system === "FR" && typeof frLocal === "function") {
       const SKIP = new Set(["spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value"]);
       /* copies (jamais de modification en place : une question peut partager des objets avec les tables communes) */
