@@ -67,7 +67,7 @@ const VISU = (() => {
       calque: "Rotation : le papier calque et la punaise", taxi: "Fonction affine : le compteur du taxi",
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
-      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs",
+      produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -134,6 +134,8 @@ Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "par
 Object.assign(VISU.lesson, { trigo: "echelle" });
 // 06.12 (lot 4) : inéquations (ineq : 1re Collège, MP, 2nde France) : multiplier par un négatif retourne la droite
 VISU.lesson.ineq = "miroir";
+// 06.12 (lot 4) : translation d'un graphe (transf : 1re Collège)
+VISU.lesson.transf = "decale";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4624,4 +4626,52 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode, paire }); st.vus = []; set(st.k); st.vus = []; draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { miroir });
+  // ---------- L4-6. Translation d'un graphe : f(x − a) + b ----------
+  // Le graphe de base (x² ou |x|, en pointillé) et g(x) = f(x − a) + b (bleu). L'élève déplace le sommet (poignée dorée) ou
+  // règle a et b (curseurs). Le point P(1 ; f(1)) et son image P'(1 + a ; f(1) + b) : g(1 + a) = f(1) + b, la même valeur que f,
+  // a unités plus loin → « x − a » pousse le graphe vers la DROITE de a. Départ a = 0, b = 0 ; jamais (x − 3)² ni (x + 4)²
+  // proposés d'office (Devine et défis de transf).
+  const DEC = { car: { t: "x²", f: (x) => x * x, e: (a) => `(${a})²` }, abs: { t: "|x|", f: (x) => Math.abs(x), e: (a) => `|${a}|` } };
+  const decale = (box) => {
+    const u = 21, X = (v) => 160 + v * u, Y = (v) => 118 - v * u;
+    const st = { m: "car", a: 0, b: 0, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Remplacer x par x − a pousse le graphe de a vers la droite : il faut aller a plus loin pour retrouver les mêmes valeurs.</p>
+      ${modes("vz-mode", "fonction de base", Object.entries(DEC).map(([k, o]) => [k, "f(x) = " + o.t]))}
+      <svg class="fig vz-fig" viewBox="0 0 320 206" role="img" aria-label="graphe de f et graphe translaté" style="touch-action:none"></svg>
+      ${range("vz-a", "a (horizontal)", -4, 4, 1, 0)}${range("vz-b", "b (vertical)", -3, 4, 1, 0)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ra = box.querySelector(".vz-a input"), rb = box.querySelector(".vz-b input");
+    const f = (x) => DEC[st.m].f(x), g = (x) => f(x - st.a) + st.b;
+    const expr = () => { const a = st.a, b = st.b, in_ = a === 0 ? "x" : a > 0 ? "x − " + a : "x + " + -a; return DEC[st.m].e(in_) + (b ? (b > 0 ? " + " + b : " − " + -b) : ""); };
+    const ctl = { st, kind: "decale", g, f, expr };
+    const courbe = (h, cls, sty) => { let d = "", pen = false; for (let i = 0; i <= 280; i++) { const x = -7 + (14 * i) / 280, y = h(x); if (y > 4.2 || y < -4.2) { pen = false; continue; } d += (pen ? "L" : "M") + X(x).toFixed(1) + "," + Y(y).toFixed(1) + " "; pen = true; } return `<path d="${d}" class="${cls}" style="fill:none;${sty}"/>`; };
+    const draw = () => {
+      const { a, b } = st;
+      let s_ = "";
+      for (let v = -7; v <= 7; v++) s_ += L(X(v), Y(-3.8), X(v), Y(4.2), "f-grid", 0.6);
+      for (let v = -3; v <= 4; v++) s_ += L(X(-7), Y(v), X(7), Y(v), "f-grid", 0.6);
+      s_ += L(X(-7), Y(0), X(7), Y(0), "f-line", 1.3) + L(X(0), Y(-3.8), X(0), Y(4.2), "f-line", 1.3);
+      for (const v of [-6, -4, -2, 2, 4, 6]) s_ += T(X(v), Y(0) + 13, nb(v), "middle", 9.5, "f-txt muted");
+      for (const v of [-2, 2, 4]) s_ += T(X(0) - 4, Y(v) + 3, nb(v), "end", 9.5, "f-txt muted");
+      s_ += courbe(f, "vz-f", "stroke:#8e9aa6;stroke-width:2;stroke-dasharray:5 4") + courbe(g, "vz-g", `stroke:${BLEU};stroke-width:3`);
+      // P et P'
+      const P0 = [1, f(1)], P1 = [1 + a, f(1) + b];
+      if (a || b) s_ += `<line x1="${X(P0[0])}" y1="${Y(P0[1])}" x2="${X(P1[0])}" y2="${Y(P1[1])}" style="stroke:${OR};stroke-width:2;stroke-dasharray:4 3"/>`;
+      s_ += `<circle cx="${X(P0[0])}" cy="${Y(P0[1])}" r="4.5" style="fill:#8e9aa6"/>` + `<circle cx="${X(P1[0])}" cy="${Y(P1[1])}" r="5" class="vz-p1" data-xy="${P1}" style="fill:${OR}"/>`;
+      s_ += TC(X(P0[0]) + 7, Y(P0[1]) + 4, "P", 11, "#6b7785", 800, "start") + TC(X(P1[0]) + 7, Y(P1[1]) - 5, "P′", 11, "#a06d00", 800, "start");
+      s_ += poig("s", X(a), Y(b)) + TC(X(a) - 9, Y(b) + 19, `(${nb(a)} ; ${nb(b)})`, 11, BLEU, 800, "end");
+      s_ += `<rect x="168" y="3" width="148" height="20" rx="4" style="fill:#fff;opacity:.85"/>` + TC(312, 18, "g(x) = " + expr(), 13, BLEU, 800, "end");
+      svg.innerHTML = s_;
+      const sensA = a > 0 ? `de ${a} vers la droite` : a < 0 ? `de ${-a} vers la gauche` : "", sensB = b > 0 ? `de ${b} vers le haut` : b < 0 ? `de ${-b} vers le bas` : "";
+      out.innerHTML = `<div>g(x) = ${expr()} : le graphe de f est déplacé ${[sensA, sensB].filter(Boolean).join(" et ") || "de 0 (pas encore bougé)"}. Le sommet passe de (0 ; 0) à <b>(${nb(a)} ; ${nb(b)})</b>.</div>`
+        + (a ? `<div class="small">P(1 ; ${nb(f(1))}) devient P′(${nb(1 + a)} ; ${nb(f(1) + b)}) : g(${nb(1 + a)}) = f(${nb(1 + a)} ${a > 0 ? "− " + a : "+ " + -a}) ${b ? (b > 0 ? "+ " + b : "− " + -b) : ""} = f(1)${b ? (b > 0 ? " + " + b : " − " + -b) : ""}. <b>${a > 0 ? `Le « − ${a} » retarde x : g fait la même chose que f, ${a} plus loin, donc à droite.` : `Le « + ${-a} » avance x : g fait la même chose que f, ${-a} plus tôt, donc à gauche.`}</b></div>`
+          : `<div class="small muted">Déplace le sommet (poignée) ou règle a et b.</div>`);
+      if (+ra.value !== a) ra.value = a; if (+rb.value !== b) rb.value = b;
+    };
+    const set = (a, b) => { if (a !== null && a !== undefined) st.a = cl(Math.round(+a), -4, 4); if (b !== null && b !== undefined) st.b = cl(Math.round(+b), -3, 4); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-mode", mode); ra.addEventListener("input", () => set(ra.value)); rb.addEventListener("input", () => set(null, rb.value));
+    poignees(svg, (id, x, y) => set((x - 160) / u, (118 - y) / u));
+    Object.assign(ctl, { set, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { decale });
 })();
