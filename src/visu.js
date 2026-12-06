@@ -68,6 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -105,6 +106,8 @@ VISU.lesson.cercthales = "equerre";
 VISU.lesson.pythrec = "charniere";
 // 06.12 (lot 4) : dénombrer (denombr : 11e CO, Tle France) : les tenues en tableau
 VISU.lesson.denombr = "tenues";
+// 06.12 (lot 5) : aire de la pyramide (airepyr : 11e CO) : le triangle rectangle caché
+VISU.lesson.airepyr = "apotheme";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -4792,4 +4795,94 @@ VISU._h = (() => {
     Object.assign(ctl, { set, med }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { gravite });
+  VISU._h4 = { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT }; // 06.12 : outils repris par le lot 5
+})();
+
+// ---------- 06.12 (/app, lot 5 : « continue le travail de visualisations ») : d'abord les idées « Plus tard » du lot 4, puis
+// un nouvel inventaire des trous (1re–2e Collège, 3e–4e, 6e–5e France, lycée français, 9e–10e CO). Mêmes règles que le lot 4 :
+// l'élève MANIPULE ; une image mentale (phrase-titre) ; aucune règle CSS ; valeurs jamais celles du Devine ni des défis de la
+// leçon ; textes par profil (× en France, · en Suisse). Liste : tools/visualisations.md (lot 5).
+(() => {
+  const { nb, T, L, P, calme, ctlHtml, anime } = VISU._h;
+  const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
+  const fr = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
+  const FX = () => (fr() ? "×" : "·"); // produit écrit : « × » en France, « · » en Suisse
+  const D = Math.PI / 180, ORF = "#a06d00";
+  const bouton = (cls, t) => `<button type="button" class="btn-ghost small ${cls}">${t}</button>`;
+  const fond = (x, y, w, h) => `<rect x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" width="${w}" height="${h}" rx="3" style="fill:#fff;opacity:.85"/>`;
+  const seg = (p, q, col, w, dash, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""} style="stroke:${col};stroke-width:${w};stroke-linecap:round${dash ? `;stroke-dasharray:${dash}` : ""}"/>`;
+  const pt = (p, r, col, cls = "") => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"${cls ? ` class="${cls}"` : ""} style="fill:${col}"/>`;
+  // petite animation de 0 à 1 (ou retour) en 0,7 s ; mouvement réduit ou « tout de suite » : directement à la fin
+  const glisse = (box, st, k, to, draw, vite) => {
+    if (vite || calme()) { st[k] = to; draw(); return; }
+    const t0 = performance.now(), p0 = st[k];
+    const pas = (now) => { if (!box.isConnected) return; const a = Math.min(1, (now - t0) / 700); st[k] = p0 + (to - p0) * a; draw(); if (a < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
+
+  // ---------- L5-1. Pyramide : le triangle rectangle caché (airepyr, 11e CO) ----------
+  // Pyramide régulière en verre, base carrée de côté 14 (demi-côté 7) ; l'élève la tourne (curseur), règle la hauteur (curseur
+  // ou poignée au sommet) et « sort » le triangle hauteur – demi-côté – apothème, qui se pose à plat à côté, rectangle au centre
+  // de la base. Jamais 6 et 4 (Devine), 10 et 12, 16 et 10, 8 et 3 (défis), 12 et 8 (« plus ») : la base vaut toujours 14.
+  const apotheme = (box) => {
+    const C2 = 7, s = 9, e = 22 * D, cx = 112, cy = 150, O2 = [246, 118];
+    const st = { h: 8, th: 30, p: 0, vu: false, hs: [] };
+    box.innerHTML = `<p class="vz-sens">Dans la pyramide se cache un triangle rectangle : la hauteur, le demi-côté de la base et l'apothème.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 198" role="img" aria-label="pyramide à base carrée et son triangle rectangle caché" style="touch-action:none"></svg>
+      ${range("vz-th", "Tourner la pyramide", 0, 355, 5, st.th)}${range("vz-h", "Hauteur h", 3, 12, 1, st.h)}
+      <div class="seg" style="justify-content:center">${bouton("vz-sort", "↗ Sortir le triangle")}</div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rth = box.querySelector(".vz-th input"), rh = box.querySelector(".vz-h input"), bs = box.querySelector(".vz-sort");
+    const ctl = { st, kind: "apotheme", a: () => Math.sqrt(st.h * st.h + C2 * C2) };
+    const pr = ([x, y, z]) => { const t = st.th * D, xr = x * Math.cos(t) - y * Math.sin(t), yr = x * Math.sin(t) + y * Math.cos(t); return [cx + s * xr, cy - s * (z * Math.cos(e) + yr * Math.sin(e))]; };
+    const BS = [[C2, C2], [-C2, C2], [-C2, -C2], [C2, -C2]];
+    const visible = (i) => { const [a, b] = [BS[i], BS[(i + 1) % 4]], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = Math.hypot(...m), t = st.th * D, dy = (m[0] / n) * Math.sin(t) + (m[1] / n) * Math.cos(t);
+      return -st.h * dy * Math.cos(e) + C2 * Math.sin(e) > 0; };
+    const draw = () => {
+      const h = st.h, S3 = [0, 0, h], S = pr(S3), B = BS.map(([x, y]) => pr([x, y, 0])), vis = [0, 1, 2, 3].map(visible), p = st.p;
+      let g = "";
+      // arêtes cachées (pointillés), puis triangle caché, puis faces visibles (verre) et arêtes visibles
+      const ar = []; for (let i = 0; i < 4; i++) { ar.push([B[i], B[(i + 1) % 4], vis[i]]); ar.push([S, B[i], vis[i] || vis[(i + 3) % 4]]); }
+      for (const [a, b, v] of ar) if (!v) g += seg(a, b, "#8e9aa6", 1.3, "4 3");
+      // le triangle : O (centre de la base), S (sommet), M (milieu d'une arête) ; à plat à droite quand on le sort
+      const Oi = pr([0, 0, 0]), Mi = pr([C2, 0, 0]), Of = O2, Mf = [O2[0] + C2 * s, O2[1]], Sf = [O2[0], O2[1] - h * s];
+      const lp = (a, b) => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p], O = lp(Oi, Of), M = lp(Mi, Mf), Sx = lp(S, Sf);
+      if (p > 0) g += `<polygon points="${P([Oi, S, Mi])}" style="fill:none;stroke:#8e9aa6;stroke-width:1;stroke-dasharray:3 3"/>`;
+      g += `<polygon points="${P([O, Sx, M])}" class="vz-tri5" style="fill:${OR};fill-opacity:.22;stroke:none"/>`;
+      g += seg(O, Sx, ROUGE, 3, "", "vz-h5") + seg(O, M, BLEU, 3, "", "vz-c5") + seg(Sx, M, VERT, 3, "", "vz-a5");
+      // angle droit en O (dans le plan du triangle)
+      const u1 = [(M[0] - O[0]), (M[1] - O[1])], u2 = [(Sx[0] - O[0]), (Sx[1] - O[1])], n1 = Math.hypot(...u1) || 1, n2 = Math.hypot(...u2) || 1, q = 8;
+      g += `<path d="M${(O[0] + (u1[0] / n1) * q).toFixed(1)},${(O[1] + (u1[1] / n1) * q).toFixed(1)} l${((u2[0] / n2) * q).toFixed(1)},${((u2[1] / n2) * q).toFixed(1)} l${((-u1[0] / n1) * q).toFixed(1)},${((-u1[1] / n1) * q).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>`;
+      for (let i = 0; i < 4; i++) if (vis[i]) g += `<polygon points="${P([S, B[i], B[(i + 1) % 4]])}" style="fill:${BLEU};fill-opacity:.07;stroke:none"/>`;
+      for (const [a, b, v] of ar) if (v) g += seg(a, b, "var(--ink)", 1.8);
+      // côté de la base : sous l'arête la plus en avant
+      let iv = 0; for (let i = 1; i < 4; i++) if (B[i][1] + B[(i + 1) % 4][1] > B[iv][1] + B[(iv + 1) % 4][1]) iv = i;
+      const mb = [(B[iv][0] + B[(iv + 1) % 4][0]) / 2, (B[iv][1] + B[(iv + 1) % 4][1]) / 2];
+      g += TC(cl(mb[0], 24, 200), Math.min(194, mb[1] + 15), "14", 11, "var(--ink)", 700);
+      // étiquettes : lettres dans la pyramide, valeurs une fois le triangle sorti
+      if (p >= 1) {
+        g += TC(Sf[0] - 6, (Sf[1] + Of[1]) / 2 + 4, "h = " + h, 12, ROUGE, 800, "end") + TC((Of[0] + Mf[0]) / 2, Of[1] + 16, "7", 12, BLEU, 800);
+        g += TC((Sf[0] + Mf[0]) / 2 + 7, (Sf[1] + Mf[1]) / 2 - 2, "a", 13, VERT, 800, "start");
+      } else if (p === 0) {
+        const mh = [(O[0] + Sx[0]) / 2, (O[1] + Sx[1]) / 2], ma = [(Sx[0] + M[0]) / 2, (Sx[1] + M[1]) / 2];
+        g += TC(mh[0] - 5, mh[1] + 4, "h", 12, ROUGE, 800, "end") + TC(ma[0] + (ma[0] >= mh[0] ? 6 : -6), ma[1], "a", 12, VERT, 800, ma[0] >= mh[0] ? "start" : "end");
+      }
+      if (p === 0) g += poig("s", S[0], S[1]);
+      svg.innerHTML = g;
+      const a2 = h * h + C2 * C2, a = Math.sqrt(a2), x = FX();
+      out.innerHTML = `<div>hauteur h = <b>${h}</b>, demi-côté 14 ÷ 2 = <b>7</b> ; a² = ${h}² + 7² = ${h * h} + 49 = ${a2}, apothème a = √${a2} ≈ <b class="vz-v">${nb(a, 1)}</b></div>`
+        + (st.vu ? `<div class="small vz-fin"><b>La hauteur, le demi-côté et l'apothème forment un triangle rectangle au centre de la base</b> : a² = h² + (c ÷ 2)². L'apothème est la hauteur d'une face (une face : c ${x} a ÷ 2) ; il est toujours plus long que h.</div>`
+          : `<div class="small muted">Tourne la pyramide : le triangle reste caché à l'intérieur. Change la hauteur, puis sors le triangle.</div>`);
+      bs.textContent = p >= 0.5 ? "↙ Le remettre dedans" : "↗ Sortir le triangle";
+      if (+rth.value !== st.th) rth.value = st.th; if (+rh.value !== h) rh.value = h;
+    };
+    const setH = (h) => { st.h = cl(Math.round(+h), 3, 12); if (!st.hs.includes(st.h)) st.hs.push(st.h); draw(); };
+    const tourne = (t) => { st.th = ((Math.round(+t / 5) * 5) % 360 + 360) % 360; draw(); };
+    const sortir = (v, vite) => { const to = v === undefined ? (st.p >= 0.5 ? 0 : 1) : v ? 1 : 0; if (to === 1) st.vu = true; glisse(box, st, "p", to, draw, vite); };
+    rh.addEventListener("input", () => setH(rh.value)); rth.addEventListener("input", () => tourne(rth.value)); bs.onclick = () => sortir();
+    poignees(svg, (id, x, y) => setH((cy - y) / (s * Math.cos(e))));
+    Object.assign(ctl, { setH, tourne, sortir, set: setH }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { apotheme });
+
 })();
