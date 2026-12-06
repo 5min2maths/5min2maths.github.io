@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -143,6 +143,8 @@ VISU.lesson.transf = "decale";
 VISU.lesson.trigexact = "exactes";
 // 06.12 (lot 4) : droites remarquables (droitesrem : 1re Collège) : médianes et centre de gravité
 VISU.lesson.droitesrem = "gravite";
+// 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
+VISU.lesson.ineq2 = "signe";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4885,4 +4887,60 @@ VISU._h = (() => {
   };
   Object.assign(VISU, { apotheme });
 
+  // ---------- L5-2. Signe d'une parabole (ineq2 : 1re Collège, 1re France) ----------
+  // L'élève promène x (curseur ou poignée sur l'axe) : un trait vertical va de l'axe à la courbe, vert au-dessus (f(x) > 0),
+  // rouge au-dessous ; la bande « signe de f(x) » se peint sous le graphe au fil des x visités. Le signe ne change qu'en un zéro.
+  // Quatre paraboles : deux zéros (ouverte vers le haut, vers le bas), un zéro double, aucun zéro. Jamais (x − 1)(x − 5)
+  // (Devine et défis) ni x² ≤ 16 (défi 3) : zéros −2 et 3, −1 et 4, 2.
+  const SIG = { a: { t: "(x + 2)(x − 3)", f: (x) => (x + 2) * (x - 3), z: [-2, 3] }, b: { t: "−(x + 1)(x − 4)", f: (x) => -(x + 1) * (x - 4), z: [-1, 4] },
+    c: { t: "(x − 2)²", f: (x) => (x - 2) ** 2, z: [2] }, d: { t: "x² − 2x + 3", f: (x) => x * x - 2 * x + 3, z: [] } };
+  const signe = (box) => {
+    const X = (x) => 30 + (x + 4) * 26, Y = (y) => 92 - y * 9.5, yb = 196;
+    const st = { m: "a", x: 0.5, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Le signe de f(x), c'est la courbe au-dessus ou au-dessous de l'axe : il ne change qu'en un zéro.</p>
+      <div class="seg vz-mode" role="group" aria-label="parabole" style="flex-wrap:wrap">${Object.entries(SIG).map(([k, o], i) => `<button type="button" data-m="${k}" aria-pressed="${!i}">${o.t}</button>`).join("")}</div>
+      <svg class="fig vz-fig" viewBox="0 0 320 222" role="img" aria-label="parabole et signe de f(x) sous le graphe" style="touch-action:none"></svg>
+      ${range("vz-x", "Promène x", -4, 6, 0.5, st.x)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const f = (x) => SIG[st.m].f(x), sgn = (v) => (Math.abs(v) < 1e-12 ? 0 : v > 0 ? 1 : -1);
+    // régions entre les zéros : un x visité dans chacune, et chaque zéro visité → bilan
+    const regions = () => { const z = SIG[st.m].z, b = [-Infinity, ...z, Infinity]; return b.slice(1).map((r, i) => [b[i], r]); };
+    const fini = () => SIG[st.m].z.every((z) => st.vus.includes(z)) && regions().every(([a, b]) => st.vus.some((x) => x > a && x < b)) && st.vus.length >= 5;
+    const ctl = { st, kind: "signe", SIG, f, fini };
+    const draw = () => {
+      const x = st.x, y = f(x), s0 = sgn(y);
+      let g = "";
+      for (let v = -4; v <= 6; v++) g += L(X(v), Y(9), X(v), Y(-8.5), "f-grid", 0.6);
+      g += L(X(-4) - 6, Y(0), X(6) + 6, Y(0), "f-line", 1.3) + L(X(0), Y(9), X(0), Y(-8.5), "f-line", 1.1);
+      for (const v of [-4, -2, 2, 4, 6]) g += T(X(v), Y(0) + 13, nb(v), "middle", 9.5, "f-txt muted");
+      let d = "", pen = false; for (let i = 0; i <= 200; i++) { const t = -4.3 + (10.6 * i) / 200, v = f(t); if (v > 9 || v < -8.5) { pen = false; continue; } d += (pen ? "L" : "M") + X(t).toFixed(1) + "," + Y(v).toFixed(1) + " "; pen = true; }
+      g += `<path d="${d}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`;
+      // trait de l'axe à la courbe (coupé au bord de la fenêtre)
+      const yc = cl(y, -8.5, 9), col = s0 > 0 ? VERT : s0 < 0 ? ROUGE : OR;
+      if (s0) g += `<line x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(yc).toFixed(1)}" class="vz-trait" data-y="${y}" style="stroke:${col};stroke-width:4"/>`;
+      if (y <= 9 && y >= -8.5) g += pt([X(x), Y(y)], 5, col);
+      // bande du signe : un morceau par x visité
+      g += TC(30, yb - 10, "signe de f(x)", 10.5, "var(--ink)", 700, "start") + L(X(-4) - 6, yb, X(6) + 6, yb, "f-line", 1);
+      for (const v of st.vus) { const s1 = sgn(f(v)); g += s1 ? `<rect x="${(X(v) - 6.5).toFixed(1)}" y="${yb - 6}" width="13" height="12" class="vz-bande" data-s="${s1}" style="fill:${s1 > 0 ? VERT : ROUGE};opacity:.75"/>`
+        : `<circle cx="${X(v)}" cy="${yb}" r="6" class="vz-bande" data-s="0" style="fill:#fff;stroke:${OR};stroke-width:3"/>`; }
+      for (const v of st.vus) if (sgn(f(v)) === 0) g += TC(X(v), yb + 17, "0", 10.5, ORF, 800);
+      g += poig("x", X(x), Y(0));
+      svg.innerHTML = g;
+      const par = (v) => (v < 0 ? "(" + nb(v) + ")" : nb(v)), fx = st.m === "d" ? `${nb(x)}² − 2 ${FX()} ${par(x)} + 3` : st.m === "c" ? `(${nb(x)} − 2)²` : st.m === "a" ? `(${nb(x)} + 2)(${nb(x)} − 3)` : `−(${nb(x)} + 1)(${nb(x)} − 4)`;
+      let html = `<div>f(${nb(x)}) = ${fx} = <b style="color:${col}">${nb(y)}</b> : ${s0 > 0 ? "au-dessus de l'axe, positif" : s0 < 0 ? "au-dessous de l'axe, négatif" : "sur l'axe, c'est un zéro"}</div>`;
+      if (fini()) {
+        const z = SIG[st.m].z, rg = regions().map(([a, b]) => (sgn(f(a === -Infinity && b === Infinity ? 0 : a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2)) > 0 ? "+" : "−"));
+        const parts = []; rg.forEach((sg_, i) => { parts.push(`<b style="color:${sg_ === "+" ? VERT : ROUGE}">${sg_}</b>`); if (i < z.length) parts.push(`0 en ${nb(z[i])}`); });
+        html += `<div class="vz-sgn">signe de f(x) : ${parts.join(" | ")}</div><div class="small vz-fin">${z.length === 2 ? `Entre les zéros, la parabole est ${rg[1] === "−" ? "sous" : "au-dessus de"} l'axe ; en dehors, de l'autre côté. ` : z.length === 1 ? "Un zéro double : la parabole touche l'axe sans le traverser, le signe ne change pas. " : "Aucun zéro : la parabole ne coupe jamais l'axe, le signe ne change jamais. "}<b>Pour résoudre f(x) < 0 ou f(x) > 0 : chercher les zéros, puis lire le signe de chaque morceau.</b></div>`;
+      } else html += `<div class="small muted">Promène x d'un bout à l'autre : la bande du signe se peint. Où change-t-elle de couleur ?</div>`;
+      out.innerHTML = html;
+      if (+rx.value !== x) rx.value = x;
+    };
+    const set = (x) => { st.x = cl(Math.round(+x * 2) / 2, -4, 6); if (!st.vus.includes(st.x)) st.vus.push(st.x); draw(); };
+    const mode = (m) => { st.m = m; st.vus = []; presse(box, ".vz-mode", m); set(st.x); };
+    segOn(box, ".vz-mode", mode); rx.addEventListener("input", () => set(rx.value));
+    poignees(svg, (id, x) => set((x - 30) / 26 - 4));
+    Object.assign(ctl, { set, mode }); set(st.x); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { signe });
 })();
