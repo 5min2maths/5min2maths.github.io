@@ -3100,6 +3100,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée avec les deux robinets (en minutes)", value: v },
         reveal: "En une minute, l'eau chaude remplit " + M("\\frac{1}{" + a + "}") + " de la baignoire et l'eau froide " + M("\\frac{1}{" + b + "}") + ". Ensemble : " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{" + (a + b) + "}{" + a * b + "} = \\frac{1}{" + v + "}") + " par minute, donc la baignoire est pleine en " + M(N(v)) + " minutes. À deux, on va forcément plus vite que le plus rapide des deux seul !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 61) =====================
+  add({ key: "guepard", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : convertir des km/h en m/s (÷ 3,6), puis distance = vitesse × durée.",
+    make() {
+      const V = pk([100, 105, 110]), t = 9.58, ms = V / 3.6, v = Math.round(ms * t);
+      return { titre: "Bolt contre le guépard", q: "En 2009, Usain Bolt a couru le 100 m en " + M("9{,}58\\ \\text{s}") + ". Un guépard lancé court à environ " + M(V + "\\ \\text{km/h}") + ". Imagine qu'il parte en même temps que Bolt, à pleine vitesse, et qu'il court pendant les " + M("9{,}58\\ \\text{s}") + " de la course.",
+        bet: { q: "Quelle distance le guépard parcourt-il pendant ce temps ?", choices: ["Un peu plus de 100 m", "Environ 200 m", "Près de 300 m"], good: v > 250 ? 2 : v > 150 ? 1 : 0 },
+        calc: { label: "Distance du guépard (en m, arrondie à l'unité)", value: v, range: [v - 2, v + 2] },
+        reveal: M(V + "\\ \\text{km/h} = " + V + " \\div 3{,}6 \\approx " + N(ms, 1) + "\\ \\text{m/s}") + ". En " + M("9{,}58\\ \\text{s}") + " : " + M(N(ms, 1) + " \\cdot 9{,}58 \\approx " + N(v)) + " m, presque trois fois la distance de Bolt. Mais le guépard ne tient cette vitesse que quelques secondes ; sur un marathon, l'humain gagnerait !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
