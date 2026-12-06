@@ -1922,7 +1922,9 @@ function retiensHtml(L) {
 const RAPPEL_CTX = {
   racprop: [[/^encadrer-cubique/, "<b>Pour cette question : encadrer une racine cubique.</b><ol class=\"small\"><li>Repère les cubes : 1 ; 8 ; 27 ; 64 ; 125 ; 216 ; 343 ; 512 ; 729 ; 1'000 ; et \\(10^3 = 1\\text{'}000\\), \\(20^3 = 8\\text{'}000\\), \\(30^3 = 27\\text{'}000\\).</li><li>Cherche les deux cubes d'entiers <b>consécutifs</b> qui entourent le nombre : \\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\).</li><li>Nombre négatif : encadre d'abord son opposé, puis remets le signe <b>et inverse l'ordre</b> : \\(-5 < \\sqrt[3]{-100} < -4\\).</li></ol>"]],
 };
-const rappelCtx = (id, q) => { const L = q && q.ctx && RAPPEL_CTX[id] && RAPPEL_CTX[id].find(([r]) => r.test(q.ctx)); return L ? `<div class="card flat rappel-ctx">${frLocalSafe(L[1])}</div>` : ""; };
+/* 06.12 soir (/contenu) : + rappels de technique écrits côté contenu (globalThis.RAPPEL_X, src/lessons2.js) ; 3e élément = système (CH / FR), séparation France / Suisse */
+const rappelCtx = (id, q) => { const sys = state && state.profile ? state.profile.system || "CH" : "CH", T = (RAPPEL_CTX[id] || []).concat((globalThis.RAPPEL_X && globalThis.RAPPEL_X[id]) || []);
+  const L = q && q.ctx && T.find(([r, , s]) => r.test(q.ctx) && (!s || s === sys)); return L ? `<div class="card flat rappel-ctx">${frLocalSafe(L[1])}</div>` : ""; };
 const frLocalSafe = (t) => (typeof frLocal === "function" && state && state.profile && state.profile.system === "FR" ? frLocal(t) : t); /* milliers : \\text{'} en Suisse, espace fine en France */
 const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id="${id}"><summary>📖 Rappel de cours</summary><div class="stack">${rappelCtx(id, q)}${lessonBody(id)}</div></details>` : "");
 // review : leçon rouverte depuis « Mes compétences » (pas une nouvelle notion), retour à cet écran.

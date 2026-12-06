@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Défis de la 9e (40 tirages par notion) et chapitre en classe vu des parents (pages avec MathJax réel).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : defis9, now.
+     (mécanisme : tests/lot.js). Sections : defis9, now, rappel_ctx, rappel_technique.
      Une seule section : defis9.html#section=defis9 -->
 <body><main id="app"></main>
 <script>if (/shot=/.test(location.search)) { window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } }; document.write('<script src="../docs/vendor/mathjax/tex-svg.js"><\/script>'); } else window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
@@ -123,6 +123,50 @@ try {
   if (n < 2) f.push("trop peu de questions d'encadrement tirées : " + n);
 } catch (e) { f.push("EXC " + e.message); }
 document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.join(" | ") : "ok rappel propre à la forme (" + n + " encadrements)";
+});
+Lot.section("rappel_technique", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+/* 06.12 soir (/contenu, contrôle global « le rappel parle-t-il de la question posée ? », rapport tools/archive/contenu_rappels_06-12.md) :
+   pour chaque notion de l'année × technique (TECH) des classes traitées, le rappel de cours couvre la technique :
+   (a) un mot de la technique (radical de 6 lettres, mots de 5 lettres et plus) figure dans le rappel général (intro, règle, exemples, piège) ;
+   (b) ou un rappel propre à la technique existe (RAPPEL_CTX de app.js, RAPPEL_X de lessons2.js) pour l'un de ses ctx ;
+   (c) ou la méthode est dans le rappel sous d'autres mots : COUVERT (notion, technique, mot de méthode cherché dans le rappel) ;
+   (d) ou la technique applique la méthode de la notion à un contexte (problèmes, situations) ou cherche une erreur (CAT) ;
+   (e) EXC : exceptions justifiées. Une forme nouvelle (technique nouvelle) sans rappel adapté fait échouer le test. */
+const f = [];
+const norm = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/\\([a-zA-Z]+)/g, " $1 ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const STOP = new Set("avec entre dans pour leurs autre autres forme formes calcul calcule calculer probleme problemes question valeur valeurs nombre nombres donne donnee donnees cette celui quand comme depuis toute toutes parmi apres avant simple simples plusieurs partir connu connue connus inconnu situation situations exercice contexte cherche trouver trouve retrouver reconnaitre utiliser utilise lecture ecrire ecriture niveau resoudre".split(" "));
+const stems = (t) => [...new Set((norm(t).match(/[a-z]{5,}/g) || []).filter((w) => !STOP.has(w)).map((w) => w.slice(0, 6)))];
+/* (d) méthode de la notion appliquée à un contexte, ou erreur à trouver : le rappel général suffit */
+const CAT = /erreur|^Probl[eè]mes?\b|Modéliser|concrets|Mesures indirectes|Situations|Quantités et prix|Totaux|Âges|^Nombres \(|Nombres et géométrie|^Géométrie \(|Mouvement|^Solides \(|Plusieurs théorèmes|Combiner|Estimer/i;
+/* (c) [notion, technique, méthode lue dans le rappel général (texte sans accents, en minuscules)] */
+const COUVERT = [
+  ["eq2fact", /./, /pm\s*sqrt|factoris|mise en evidence|identite|trinome/], ["eq2disc", /Viète|formule/, /delta|discriminant/],
+  ["fracops", /parenthèse/, /priorit|passent avant/], ["racprop", /Valeur exacte|Longueurs exactes|Sommes de radicaux/, /a\s*sqrt|semblables/],
+  ["morceaux", /./, /morceau/], ["tabval", /images/, /remplace/], ["trigo", /côté/, /oppose|adjacent/], ["trigexact", /./, /sin\s*30|cos\s*45/],
+  ["bicarre", /./, /x\^2|pm\s*sqrt/], ["absval", /Équations/, /deux cas/], ["racinv", /./, /sqrt|frac\s*\{1\}\{x\}/], ["optim", /./, /sommet|minimum|maximum/],
+  ["f2trois", /./, /systeme/], ["eqspec", /./, /regroup|disparaissent/], ["lectgraph", /graphiquement/, /f\(x\) = k|intersection/], ["ineqfrac", /./, /tableau des signes/],
+  ["ratden", /./, /conjugu|sqrt/], ["trigrel", /./, /sin\s*\^?\s*2/], ["idrem", /Développer|Différence de carrés/, /a\^2|double produit/],
+  ["rel", /expression littérale|Quotients/, /signe|priorit/], ["modaff", /./, /part fixe|prix par unite/], ["polyop", /./, /chaque terme/], ["inter", /./, /intersection/],
+  ["distrib", /./, /distributivite/], ["probeq", /pourcentages/, /equation/], ["interpar", /./, /f\(x\) = g\(x\)/], ["ensembles", /Ensembles de nombres/, /mathbb/],
+  ["transf", /./, /translation/], ["eq1", /décimaux/, /meme operation/],
+];
+const EXC = [ /* (e) aucune exception pour l'instant */ ];
+const PROFILS = [["CH 11e", { system: "CH", grade: 11, track: "college", minutes: 5 }], ["CH 1re", { system: "CH", grade: 12, track: "college", minutes: 5 }]];
+let n = 0, nb = 0, nc = 0;
+try {
+  for (const [lab, p] of PROFILS) { state = Engine.newState(p); Engine.autoInit(state); state.placed = true;
+    for (const c of Engine.catalog(p).filter((c) => c.current)) { const id = c.id, T = TECH[id], L = lessonOf(id); if (!T) continue; if (!L) { f.push(lab + " " + id + " : pas de rappel"); continue; }
+      const lt = norm([L.intro, L.regle, ...(L.exemple || []), L.piege].join(" "));
+      for (const [tl, pats] of T) { n++;
+        if (stems(tl).some((w) => lt.includes(w))) continue;
+        if (pats.some((pt) => rappelCtx(id, { ctx: pt.replace(/\*$/, "") }))) { nb++; continue; }
+        if (CAT.test(tl) || EXC.some(([i, r]) => i === id && r.test(tl))) continue;
+        const cv = COUVERT.find(([i, r]) => i === id && r.test(tl)); if (cv) { nc++; if (!cv[2].test(lt)) f.push(lab + " " + id + " « " + tl + " » : méthode absente du rappel (" + cv[2] + ")"); continue; }
+        f.push(lab + " " + id + " « " + tl + " » : rappel non adapté (ni le rappel général ni un rappel propre à la technique)"); } } }
+  /* séparation France / Suisse : un rappel de technique suisse n'est jamais montré à un profil français */
+  state = Engine.newState({ system: "FR", grade: 9, track: "college", minutes: 5 }); if (rappelCtx("pyth", { ctx: "repere" }) || rappelCtx("arith", { ctx: "irred" })) f.push("rappel de technique suisse montré en France");
+} catch (e) { f.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.length + " : " + f.slice(0, 15).join(" | ") : "ok rappel adapté à chaque technique (" + n + " techniques, " + nb + " rappels propres, " + nc + " méthodes lues)";
 });
 Lot.lance();
 </script>

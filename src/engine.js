@@ -190,6 +190,16 @@ function hintFit(h, q) {
    formes (relatifs, probabilités, critères de divisibilité…). Priorité : indice écrit dans la question > HINT_VAR > hintFit(HINTS).
    Une phrase de méthode, jamais la réponse ; les mêmes ctx servent en 9e, 10e, 11e, au Collège et en France. */
 const HINT_VAR = {
+  /* 06.12 soir (/contenu, contrôle « rappel et indice adaptés à la technique », tools/archive/contenu_rappels_06-12.md) : indice général hors sujet pour ces formes */
+  tabval: [[/^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/, "Linéaire : a = f(x) ÷ x, le même quotient dans tout le tableau. Affine : a = différence des images ÷ différence des x, et b = f(0)."],
+    [/^(antecedent|deux-antecedents|antecedent-hors)$/, "Une préimage de k est un x tel que f(x) = k : résous cette équation."]],
+  fctlec: [[/^type-(graphe|tableau)$/, "Droite par l'origine : linéaire ; autre droite : affine ; horizontale : constante ; parabole : quadratique."]],
+  affine: [[/^(antecedent|f-sup-g-droites)$/, "Préimage de k : résous ax + b = k. Comparer f(x) et g(x) : résous l'inéquation f(x) ≤ g(x)."], [/^(coef-expr|type-fonction)$/, "Écris f(x) = ax + b : la pente est le coefficient de x, avec son signe ; b est le terme constant."]],
+  sci: [[/^(produit|somme|quotient|calc-carre)$/, "Nombres devant ensemble, puissances de 10 ensemble (on additionne ou on soustrait les exposants) ; pour une somme, d'abord le même exposant."], [/^(mg|nm|um|km6|dist-km|cm2|km2|mm2|km3|cm3|dm3|conv-vitesse)$/, "Écris le préfixe en puissance de 10 (milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹, kilo = 10³) ; au carré pour une aire, au cube pour un volume."]],
+  vitesse: [[/-(ar|2t)$/, "Vitesse moyenne = distance totale ÷ durée totale, pas la moyenne des vitesses : calcule d'abord la durée de chaque partie."]],
+  eq1: [[/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/, "Si les x disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres."],
+    [/^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/, "Développe chaque membre : les x² des deux côtés s'éliminent, il reste une équation du premier degré."]],
+  fracadd: [[/^(jardin|budget|pied|manquant|manquant-neg)$/, "Le tout vaut 1 : additionne les fractions connues, puis calcule 1 moins cette somme."]],
   rel: [
     [/^addition$/, "Même signe : on additionne les distances à zéro et on garde le signe ; signes contraires : on les soustrait, et le résultat prend le signe du nombre le plus éloigné de zéro."],
     [/^temperature$/, "Une hausse s'ajoute, une baisse se soustrait : avance ou recule sur l'axe des nombres, en passant par zéro."],

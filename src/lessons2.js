@@ -585,3 +585,94 @@ LESSON_FIGS_V2.multdiv = () => {
   return '<svg class="fig" viewBox="0 0 320 124" role="img" aria-label="diviseurs de 12 reliés par paires">' + g + "</svg>";
 };
 if (typeof LESSON_FIGS !== "undefined") Object.assign(LESSON_FIGS, LESSON_FIGS_V2);
+
+/* 06.12 soir (/contenu, contrôle global « le rappel parle-t-il de la question posée ? », suite du commentaire de l'auteur sur
+   racprop) : rappels PROPRES À UNE TECHNIQUE, pour les techniques de 11e CO et de 1re Collège que le rappel général de la notion
+   ne couvre pas (inventaire : tools/archive/contenu_rappels_06-12.md). Lus par rappelCtx (src/app.js), en tête du rappel de
+   cours, avec les entrées RAPPEL_CTX de app.js. [ctx, titre, étapes, exemple, système] : méthode en 2–3 étapes et un exemple,
+   jamais la réponse ; « CH » = profils suisses seulement (séparation France / Suisse : vocabulaire PGDC, notations). */
+globalThis.RAPPEL_X = (function () {
+  const X = {}, add = (id, re, titre, etapes, ex, sys) => (X[id] = X[id] || []).push([re,
+    "<b>Pour cette question : " + titre + "</b><ol class=\"small\">" + etapes.map((e) => "<li>" + e + "</li>").join("") + "</ol>" + (ex ? "<p class=\"small\">Exemple : " + ex + "</p>" : ""), sys || "CH"]);
+  /* ---------- nombres et calcul ---------- */
+  add("fracadd", /^(jardin|budget|pied|manquant|manquant-neg)$/, "la part qui reste.", ["Le tout vaut 1 : additionne d'abord les fractions connues (même dénominateur).", "La part qui reste vaut 1 moins cette somme."],
+    "\\(\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\\), il reste \\(1 - \\frac{5}{6} = \\frac{1}{6}\\).");
+  add("fracmul", /^(priofrac|parendiv)$/, "respecter les priorités.", ["Parenthèses d'abord.", "Puis les multiplications et les divisions, de gauche à droite.", "Enfin les additions et les soustractions."],
+    "\\(\\frac{1}{2} + \\frac{1}{3} \\cdot \\frac{3}{4}\\) : on calcule d'abord \\(\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}\\), puis \\(\\frac{1}{2} + \\frac{1}{4}\\).");
+  add("sci", /^(mg|nm|um|km6|dist-km|cm2|km2|mm2|km3|cm3|dm3|conv-renorm|conv-vitesse)$/, "convertir des unités.", ["Écris le préfixe en puissance de 10 : kilo \\(= 10^3\\), milli \\(= 10^{-3}\\), micro (µ) \\(= 10^{-6}\\), nano \\(= 10^{-9}\\).",
+    "Aire : on élève au carré (\\(1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2\\)) ; volume : au cube (\\(1\\ \\text{cm}^3 = 10^{-6}\\ \\text{m}^3\\)).", "Remets le nombre devant entre 1 et 10, en corrigeant l'exposant."],
+    "\\(3\\ \\text{mm} = 3 \\cdot 10^{-3}\\ \\text{m}\\).");
+  add("sci", /^(produit|somme|quotient|calc-carre)$/, "calculer en notation scientifique.", ["Produit ou quotient : les nombres devant ensemble, les puissances de 10 ensemble (on additionne ou on soustrait les exposants).",
+    "Somme : on écrit d'abord les deux nombres avec le même exposant.", "On remet le nombre devant entre 1 et 10."], "\\((2 \\cdot 10^3) \\cdot (4 \\cdot 10^5) = 8 \\cdot 10^8\\).");
+  add("arith", /^(div-eucl|pralines|reste-kn)$/, "la division euclidienne.", ["On écrit \\(a = b \\cdot q + r\\), avec un reste \\(0 \\le r < b\\).", "Le quotient \\(q\\) est la partie entière de \\(a : b\\) ; le reste vaut \\(r = a - b \\cdot q\\)."],
+    "\\(47 = 6 \\cdot 7 + 5\\) : quotient 7, reste 5.");
+  add("arith", /^irred/, "rendre une fraction irréductible.", ["Cherche le PGDC du numérateur et du dénominateur (décomposition en facteurs premiers).", "Divise les deux par ce PGDC."], "\\(\\frac{18}{24}\\) : PGDC 6, donc \\(\\frac{3}{4}\\).");
+  add("puiss", /^(astuce|decomp|somme-egale|mise-en-evidence)$/, "calculer astucieusement.", ["Même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\) ; cherche un produit simple (10, 100…).",
+    "Somme de termes égaux : \\(2^n + 2^n = 2 \\cdot 2^n = 2^{n+1}\\).", "Mise en évidence : \\(3^{n+1} - 3^n = 3^n(3 - 1)\\)."], "\\(2^5 \\cdot 5^5 = 10^5\\).");
+  add("vitesse", /-(ar|2t)$/, "la vitesse moyenne sur plusieurs trajets.", ["Calcule la durée (\\(t = d : v\\)) ou la distance (\\(d = v \\cdot t\\)) de chaque partie.", "Vitesse moyenne = distance totale divisée par la durée totale (ce n'est pas la moyenne des vitesses)."],
+    "60 km à 60 km/h (1 h), puis 60 km à 30 km/h (2 h) : 120 km en 3 h, soit 40 km/h.");
+  add("denombr", /^(poignees|diagonales|tournoi|tournoi-ar)$/, "compter des paires.", ["Chacune des \\(n\\) personnes (ou équipes) a \\(n - 1\\) partenaires : \\(n(n - 1)\\) couples.",
+    "Si l'ordre ne compte pas (poignée de main, match simple), chaque paire est comptée deux fois : on divise par 2 ; en aller et retour, on ne divise pas.", "Diagonales : chaque sommet est relié à \\(n - 3\\) autres sommets, puis on divise par 2."],
+    "5 personnes : \\(5 \\cdot 4 : 2 = 10\\) poignées de main.");
+  add("denombr", /^complement$/, "compter le contraire.", ["Compte toutes les issues.", "Compte celles qui ne conviennent pas.", "Fais la différence."], "codes de 2 chiffres sans le chiffre 0 : \\(100 - 19 = 81\\).");
+  /* ---------- calcul littéral et équations ---------- */
+  add("reduire", /^fractions/, "réduire des fractions littérales.", ["Écris les fractions avec le même dénominateur (le plus petit multiple commun).", "Additionne les numérateurs, puis réduis."],
+    "\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\).");
+  add("idrem", /^(mental|racines)$/, "calculer avec une identité remarquable.", ["Écris le nombre comme une somme ou une différence simple : \\(49 = 50 - 1\\).", "Applique l'identité : \\((a - b)^2 = a^2 - 2ab + b^2\\), \\((a + b)(a - b) = a^2 - b^2\\)."],
+    "\\(51 \\cdot 49 = (50 + 1)(50 - 1) = 2\\text{'}500 - 1\\).");
+  add("eq1", /^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/, "aucune solution, ou tous les nombres ?", ["Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
+    "Si les \\(x\\) disparaissent : une égalité fausse (\\(1 = 3\\)) donne « aucune » solution ; une égalité vraie (\\(0 = 0\\)) donne « tous » les nombres.", "Sinon, c'est une équation ordinaire (\\(x = 0\\) est une vraie solution)."],
+    "\\(2x + 1 = 2x + 3\\) donne \\(1 = 3\\) : aucune solution.");
+  add("eq1", /^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/, "des \\(x^2\\) qui s'éliminent.", ["Développe chaque membre (identités remarquables comprises).", "Les \\(x^2\\) des deux côtés s'annulent : il reste une équation du premier degré."],
+    "\\(x(x + 2) = x^2 + 6\\) devient \\(x^2 + 2x = x^2 + 6\\), puis \\(2x = 6\\).");
+  add("eq1", /^(moins-paren|parentheses|paren3)$/, "des parenthèses.", ["Développe d'abord ; un « − » devant une parenthèse change le signe de chaque terme.", "Puis regroupe les \\(x\\) d'un côté et les nombres de l'autre."], "\\(5 - (x - 3) = 5 - x + 3\\).");
+  add("eq2disc", /^(ramener1?|developper)$/, "se ramener à \\(ax^2 + bx + c = 0\\).", ["Développe s'il le faut, puis passe tout du même côté : \\(\\ldots = 0\\).", "Lis \\(a\\), \\(b\\) et \\(c\\) avec leur signe, puis calcule \\(\\Delta\\)."],
+    "\\(x^2 = 3x + 4\\) devient \\(x^2 - 3x - 4 = 0\\) : \\(a = 1\\), \\(b = -3\\), \\(c = -4\\).");
+  add("ineq", /^(fractions|ineq-frac2)$/, "une inéquation avec des fractions.", ["Multiplie les deux membres par le dénominateur commun (positif : le sens ne change pas).", "Puis isole \\(x\\) comme d'habitude (diviser par un négatif retourne le sens)."],
+    "\\(\\frac{x}{2} - 1 < \\frac{x}{3}\\) : on multiplie par 6, \\(3x - 6 < 2x\\).");
+  add("sysineq", /^double/, "une double inégalité.", ["Fais la même opération sur les trois membres à la fois.", "Diviser par un nombre négatif retourne les deux signes."], "\\(-1 \\le 2x + 1 < 7\\) : \\(-2 \\le 2x < 6\\), puis \\(-1 \\le x < 3\\).");
+  add("ineq2", /^(produit|compte-entiers|produit-signe)$/, "le tableau de signes d'un produit.", ["Trouve le zéro de chaque facteur et place-les dans l'ordre.", "Note le signe de chaque facteur dans chaque intervalle, puis la règle des signes donne celui du produit.",
+    "Garde les intervalles qui conviennent (bornes comprises pour ≤ et ≥)."], "\\((x - 1)(x + 3)\\) : zéros \\(-3\\) et \\(1\\) ; le produit est négatif entre les deux.");
+  add("trinfact", /^(double|carre-coef|double-coef|deux-fractions)$/, "factoriser avec une identité.", ["Repère deux carrés : \\(a^2\\) et \\(b^2\\).", "Vérifie le double produit \\(2ab\\) : \\(a^2 + 2ab + b^2 = (a + b)^2\\) ; une différence de carrés donne \\((a - b)(a + b)\\)."],
+    "\\(x^2 + 10x + 25 = (x + 5)^2\\), car \\(2 \\cdot x \\cdot 5 = 10x\\).");
+  add("absval", /^(image|calcul|preimage)$/, "calculer avec des valeurs absolues.", ["\\(|a|\\) est la distance de \\(a\\) à 0 : \\(|-7| = 7\\), \\(|7| = 7\\).", "Calcule d'abord ce qui est à l'intérieur des barres.", "Préimages de \\(k > 0\\) par \\(|x|\\) : \\(k\\) et \\(-k\\)."],
+    "\\(|3 - 10| = |-7| = 7\\).");
+  add("ensembles", /^(inter|inter-compte|union|complement|difference|inter-infini)$/, "opérations sur les intervalles.", ["Dessine les intervalles sur une même droite graduée.",
+    "\\(\\cap\\) : la partie commune ; \\(\\cup\\) : tout ce qui est dans l'un ou l'autre ; \\(A \\setminus B\\) : dans \\(A\\) mais pas dans \\(B\\) ; complémentaire : le reste de \\(\\mathbb{R}\\).", "Regarde chaque borne : comprise ou exclue."],
+    "\\([0 \\,;\\, 5] \\cap [3 \\,;\\, 8[ = [3 \\,;\\, 5]\\).");
+  add("ensembles", /^venn/, "un diagramme de Venn.", ["Commence par le centre : ceux qui sont dans les deux.", "Puis chaque partie seule : le total du groupe moins le centre.", "Ceux qui ne sont dans aucun : le total moins tout le reste."],
+    "20 font du foot, 15 du tennis, 5 les deux : 15 foot seulement, 10 tennis seulement.");
+  /* ---------- fonctions ---------- */
+  add("affine", /^(coef-expr|type-fonction|trace-pente)$/, "lire la pente dans l'expression.", ["Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\) (avec son signe), \\(b\\) le terme constant.", "\\(b = 0\\) : linéaire ; \\(a = 0\\) : constante."],
+    "\\(f(x) = 5 - 2x\\) : pente \\(-2\\), ordonnée à l'origine 5.");
+  add("affine", /^(antecedent|f-sup-g-droites)$/, "préimage, comparaison.", ["Préimage de \\(k\\) : résous \\(ax + b = k\\).", "Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\) comme une équation, en retournant le sens si tu divises par un négatif."],
+    "\\(f(x) = 2x + 1\\), préimage de 7 : \\(2x + 1 = 7\\).");
+  add("tabval", /^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/, "retrouver l'expression.", ["Linéaire : \\(f(x) = a \\cdot x\\), avec \\(a = f(x) : x\\) (le même quotient dans tout le tableau).", "Affine : \\(a\\) = différence des images divisée par la différence des \\(x\\) ; \\(b = f(0)\\)."],
+    "\\(f(4) = 10\\) pour une fonction linéaire : \\(a = 10 : 4 = 2{,}5\\).");
+  add("tabval", /^(antecedent|deux-antecedents|antecedent-hors)$/, "chercher une préimage.", ["Une préimage de \\(k\\) est un nombre \\(x\\) tel que \\(f(x) = k\\) : résous cette équation (ou cherche \\(k\\) parmi les images).", "Il peut y en avoir une, plusieurs ou aucune."],
+    "\\(f(x) = 3x - 1\\), préimage de 8 : \\(3x - 1 = 8\\).");
+  add("fctlec", /^type-(graphe|tableau)$/, "reconnaître le type d'une fonction.", ["Graphique : droite par l'origine = linéaire ; autre droite = affine ; droite horizontale = constante ; parabole = quadratique.",
+    "Tableau : quotient \\(f(x) : x\\) constant = linéaire ; images qui augmentent toujours de la même quantité (pas constant) = affine."], "");
+  add("fimg", /^(ordonnee-origine|zeros-calcul|axes-triangle)$/, "zéros et ordonnée à l'origine.", ["Ordonnée à l'origine : \\(f(0)\\).", "Zéros : les solutions de \\(f(x) = 0\\) (un produit est nul si l'un des facteurs est nul).",
+    "Les points sur les axes sont \\((0 \\,;\\, f(0))\\) et \\((\\text{zéro} \\,;\\, 0)\\)."], "\\(f(x) = (x - 2)(x + 5)\\) : \\(f(0) = -10\\).");
+  add("f2", /^(canonique-lue|a-sommet-point|a-zeros-f0)$/, "retrouver l'expression d'une parabole.", ["Lis le sommet \\((h \\,;\\, k)\\) : \\(f(x) = a(x - h)^2 + k\\).", "Trouve \\(a\\) avec un autre point lisible (souvent l'ordonnée à l'origine) ; ouverte vers le haut : \\(a > 0\\)."],
+    "sommet \\((1 \\,;\\, 2)\\) et point \\((0 \\,;\\, 5)\\) : \\(a \\cdot 1 + 2 = 5\\).");
+  add("lectgraph", /^(valeur-min|valeur-max|max-intervalle|min-intervalle|decroissance|max-local|symetrie|variations)$/, "extremums et variations.", ["Maximum : l'ordonnée du point le plus haut (une valeur de \\(y\\)) ; il est atteint en son abscisse.",
+    "Croissante là où la courbe monte (de gauche à droite), décroissante là où elle descend.", "Sur un intervalle, ne regarde que la partie de la courbe au-dessus de cet intervalle."], "");
+  /* ---------- géométrie ---------- */
+  add("pyth", /^(repere|repere-inv|repere-isocele|repere-param)$/, "une distance dans un repère.", ["Écarts : \\(\\Delta x = x_B - x_A\\) et \\(\\Delta y = y_B - y_A\\) (le signe ne compte pas : on les élève au carré).", "Pythagore : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\), puis la racine."],
+    "\\(A(1 \\,;\\, 2)\\), \\(B(4 \\,;\\, 6)\\) : \\(AB^2 = 3^2 + 4^2 = 25\\), \\(AB = 5\\).");
+  add("pythrec", /^(repere|repere-rect2?|sommet-droit|repere-k)$/, "un triangle rectangle dans un repère ?", ["Calcule le carré de chaque côté : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\).", "Réciproque de Pythagore : le plus grand carré est-il la somme des deux autres ?", "L'angle droit est en face du plus grand côté."],
+    "\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
+  add("thales", /^papillon/, "la configuration papillon.", ["Les droites \\((MR)\\) et \\((NT)\\) se coupent en \\(S\\), avec \\((MN) \\parallel (RT)\\) : les triangles \\(SMN\\) et \\(SRT\\) sont tête-bêche.",
+    "Mêmes rapports : \\(\\frac{SM}{SR} = \\frac{SN}{ST} = \\frac{MN}{RT}\\) (côté du petit triangle sur le côté correspondant du grand)."], "si \\(SR = 2 \\cdot SM\\), alors \\(RT = 2 \\cdot MN\\).");
+  add("volcone", /^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/, "agrandir ou réduire.", ["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).", "Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
+    "longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
+  add("simil", /^hom-/, "une homothétie dans un repère.", ["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).", "\\(k < 0\\) : l'image est de l'autre côté de \\(C\\)."],
+    "\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
+  add("exactes", /^(demi-equi|diag-rect|cube|carre-disque)$/, "valeurs exactes dans une figure.", ["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",
+    "Rectangle : Pythagore ; cube d'arête \\(a\\) : diagonale \\(a\\sqrt{3}\\).", "Carré de côté \\(c\\) : cercle inscrit de rayon \\(\\frac{c}{2}\\), cercle circonscrit de rayon \\(\\frac{c\\sqrt{2}}{2}\\)."], "");
+  add("trigrel", /^(complement-simple|complement-calc|simplifier|complementaire)$/, "angles complémentaires, simplifier.", ["Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\sin(90° - \\alpha) = \\cos \\alpha\\) et \\(\\cos(90° - \\alpha) = \\sin \\alpha\\).",
+    "Pour simplifier : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\) et \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}\\)."], "");
+  return X;
+})();
