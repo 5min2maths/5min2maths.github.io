@@ -128,6 +128,11 @@ const UPC_MIN = { fracper: 3 };
    (q.ctx), l'énoncé (RegExp) ou la réponse (fonction) est listé ici pour la classe est refaite ; les autres classes
    (11e, Collège, MP) ne changent pas. */
 const HORS_MA1 = { asymptotes: [/oblique/i], etudefct: [/oblique/i] };
+/* 06.12 (enseignant : « le niveau avancé se différencie TOUJOURS du niveau de base ») : profil MA2 du Collège (1re–4e, niv « R »).
+   Sans choix (anciens profils) ou MA1 : rien ne change. MA2 : formes réservées (VARX f.ma2, modelées sur les épreuves 1MA2 / 2MA2),
+   cible de niveau relevée de MA2_ELO (plus de niveau 3 à Mathélo égal), Jour J au niveau 3 d'abord (src/qcm.js). */
+const isMA2 = (p) => !!(p && p.system === "CH" && p.track !== "mp" && p.grade >= 12 && p.niv === "R");
+const MA2_ELO = 65;
 /* 26.11 (agent trousmp, objectif S2.GE.02 du plan d'études MP) : filière MP, formes d'une notion partagée avec le Collège
    qui sortent du cours de MP 1re (Chap04 : définitions, points de concours, G aux 2/3, triangle isocèle) : la formule du
    rayon du cercle inscrit r = (a + b − c)/2 et l'angle BHC à l'orthocentre (quadrilatère à deux angles droits). Par ctx. */
@@ -1168,7 +1173,7 @@ const Engine = {
     const cap = difficultyCap(state.profile), m = state.notions[id].m;
     let best = 1, bestGap = Infinity;
     for (let d = 1; d <= cap; d++) {
-      const gap = Math.abs(itemRating(state.profile, id, d) - (state.elo.r - 150 + (state.tadj || 0)));
+      const gap = Math.abs(itemRating(state.profile, id, d) - (state.elo.r - 150 + (state.tadj || 0) + (isMA2(state.profile) ? MA2_ELO : 0)));
       if (gap < bestGap) { bestGap = gap; best = d; }
     }
     if (m < 0.3) best = Math.max(1, best - 1);
@@ -1415,6 +1420,8 @@ const Engine = {
          tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
          autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
       /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
+      /* 06.12 : entrée réservée au MA2 (f.ma2) : retirée du tirage de tout autre profil, dont MA1 et « sans choix » (leur tirage reste identique) */
+      if (vs.some((f) => f.ma2)) { const Pm = prof || (typeof state !== "undefined" && state && state.profile) || null; if (!isMA2(Pm)) vs = vs.filter((f) => !f.ma2); }
       if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
       const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
       q = vk ? vs[vk - 1]() : GEN[id](level);
