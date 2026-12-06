@@ -178,11 +178,14 @@
     () => { const t0 = R.int(15, 25), r = pk([2, 3]) /* 26.11 soir : avec 4 °C/h, 15 − 4 · 12 = −33 °C (un congélateur descend vers −18 à −24 °C) */; return ["la température (en °C) à l'intérieur d'un congélateur, " + M("t") + " heures après sa mise en marche" /* 26.11 (vraisemblance) : un liquide ne perd pas 4 °C par minute */, "\\text{température} = " + t0 + " - " + r + " \\times t", (t) => t0 - r * t, "t", "°C", (t) => (t0 - r) * t, "La multiplication " + r + " × t passe avant la soustraction."]; },
     () => { const c = R.int(1, 5); return ["l'aire (en cm²) d'une figure formée d'un carré de côté " + M("x") + " cm et d'un rectangle de " + c + " cm²", "\\text{aire} = x \\times x + " + c, (x) => x * x + c, "x", "cm²", (x) => 2 * x + c, "x × x, c'est x fois x (le carré), pas 2 fois x."]; },
   ];
+  /* 07.12 (testeur collège FR, 3e ronde, n° 3 : corrigé « Parenthèses et multiplications d'abord : = 20 ») : la formule avec la
+     valeur remplacée, puis le résultat (« 4 \times 4 + 4 = 20 »). */
+  const subF = (f, x, xv, v) => { const rhs = f.split(" = ").slice(1).join(" = "); return M(rhs.replace(new RegExp("(?<![a-zA-Z\\\\])" + x + "(?![a-zA-Z])", "g"), String(xv)) + " = " + N(v)); };
   const TF = {
     1: [
       () => { const [g, f, h, x, , w, wm] = pk(FORM)(), xv = R.int(3, 12), v = rnd(h(xv), 6);
         return QN("La formule " + M(f) + " donne " + g + ". Calcule cette grandeur pour " + M(x + " = " + xv) + ".", v,
-          "On remplace " + M(x) + " par " + M(xv) + " et on calcule en respectant les priorités : " + M(N(v)) + ".",
+          "On remplace " + M(x) + " par " + M(xv) + " et on calcule en respectant les priorités : " + subF(f, x, xv, v) + ".",
           { ctx: "formule-valeur", guide: [GR("Résultat pour " + M(x + " = " + xv) + " ?", v, M(N(v)) + ".")], traps: [TR(rnd(w(xv), 6), wm), TR(rnd(h(xv + 1), 6), "Remplace " + x + " par " + xv + " exactement.")] }); },
       () => { const [g, f, h, x, , w, wm] = pk(FORM)(), xs = [1, 2, 3, R.int(5, 10)], ys = xs.map((t) => rnd(h(t), 6)), k = R.int(0, 3), v = ys[k];
         return QN("La formule " + M(f) + " donne " + g + ". Complète le tableau de valeurs : quel nombre remplace « ? »<br>" + M("\\begin{array}{c|cccc} " + x + " & " + xs.join(" & ") + " \\\\ \\hline \\text{valeur} & " + ys.map((y, i) => (i === k ? "?" : N(y))).join(" & ") + " \\end{array}"), v,
@@ -196,7 +199,7 @@
     2: [
       () => { const [g, f, h, x, , w, wm] = pk(FORM.slice(1))(), xv = R.int(3, 9), v = rnd(h(xv), 6);
         return QN("La formule " + M(f) + " donne " + g + ". Calcule-la pour " + M(x + " = " + xv) + " (attention aux priorités).", v,
-          "Parenthèses et multiplications d'abord : " + M("= " + N(v)) + ".",
+          "On remplace " + M(x) + " par " + M(xv) + ", puis " + (/\(/.test(f) ? "les parenthèses d'abord" : "la multiplication d'abord") + " : " + subF(f, x, xv, v) + ".",
           { ctx: "deux-etapes", guide: [GR("Résultat ?", v, M(N(v)) + ".")], traps: [TR(rnd(w(xv), 6), wm), TR(rnd(h(xv + 1), 6), "Remplace " + x + " par " + xv + " exactement.")] }); },
       () => { const a = R.int(2, 9), b = R.int(2, 15), xs = [1, 2, 3, 4], ys = xs.map((t) => a * t + b);
         return QN("Ce tableau a été fait avec la formule " + M("y = " + a + " \\times x + \\ldots") + " :<br>" + M("\\begin{array}{c|cccc} x & 1 & 2 & 3 & 4 \\\\ \\hline y & " + ys.join(" & ") + " \\end{array}") + "<br>Quel nombre manque dans la formule ?", b,

@@ -142,7 +142,9 @@ const SYSTEMS_HIDDEN = { FR: { label: "France", grades: [[6, "6e"], [7, "5e"], [
 const FR_WORDS = [
   [/\ben (CHF|francs)\b/g, "en euros"], [/\bCHF\b/g, "€"], [/au franc près/g, "à l'euro près"], [/(\d|\\\)) francs\b/g, "$1 euros"], [/\bde francs\b/g, "d'euros"],
   [/produit \(·\), quotient \(:\)/g, "produit (×), quotient (÷)"], /* 26.11 (revue p4, n° 10 : rappel de tradexpr, 5e FR) */
-  [/\bapprentis\b/g, "élèves"], /* 26.11 soir (revue des élèves joués, n° 13 : « Sondage auprès de 40 apprentis » en 4e FR, école professionnelle suisse) */
+  [/\bapprentis\b/g, "élèves"],
+  /* 07.12 (testeur collège FR, 3e ronde, n° 5) : usages scolaires suisses */
+  [/\bcourse d'école\b/g, "sortie scolaire"], [/\bcourses d'école\b/g, "sorties scolaires"], [/\bAu camp de ski\b/g, "En classe de neige"], [/\b(au|en) camp de ski\b/g, "en classe de neige"], [/\bcamp de ski\b/g, "séjour au ski"], /* 26.11 soir (revue des élèves joués, n° 13 : « Sondage auprès de 40 apprentis » en 4e FR, école professionnelle suisse) */
   /* 25.11 (couverture France) : équation réduite y = mx + p ; « côtés de l'angle droit » (cathètes : usage suisse) ;
      « ensemble de définition » (domaine de définition : usage suisse ; « l'aire du domaine » inchangé). */
   [/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] /* 30.11 (revue, q-pyth-2-vxq : « une côté ») */, [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] /* 04.12 (/contenu) : en tête de phrase (« Cathètes 6 et 8 » des leçons) */,
@@ -213,7 +215,7 @@ const FR_ZERO_COL = [
 const frZeroCol = (t) => FR_ZERO_COL.reduce((a, [re, by]) => a.replace(re, by), t);
 function frThouPart(t, tex) {
   return tex ? frTimes(t.replace(/\\text\{['’]\}/g, "\\,").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\\,"))
-    : t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1$2 × "); /* 07.12 nuit (testeur collège FR) : aussi π · r², n · …, r² · h */ /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
+    : t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|([a-zA-Z])(?![A-Za-zÀ-ÿ]))/g, (m, a, l, r) => (/^[nuvw]$/.test(l) && /^[nuvw]$/.test(r || "") ? m : a + l + " × ")); /* 07.12 (testeur lycée FR, 3e ronde, n° 5) : « n · u », « u · v » = produit scalaire, gardé */ /* 07.12 nuit (testeur collège FR) : aussi π · r², n · …, r² · h */ /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
 }
 /* 25.11 (décision de l'enseignant) : en France, le produit s'écrit × et non avec le point médian. Le produit scalaire
    (formule avec \vec ou \overrightarrow) garde son point. */
