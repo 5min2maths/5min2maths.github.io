@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -153,6 +153,8 @@ VISU.lesson.euclide = "hauteur";
 VISU.lesson.sysineq = "zones";
 // 06.12 (lot 5) : graphe d'une fonction ou non (graphefct : 1re Collège) : la règle verticale
 VISU.lesson.graphefct = "verticale";
+// 06.12 (lot 5) : équations trigonométriques (trigeq : 2e Collège, MP) : une hauteur, deux points, et ça recommence
+VISU.lesson.trigeq = "horizontale";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5172,4 +5174,57 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); set(st.k); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { verticale });
+
+  // ---------- L5-7. Équations trigonométriques : une hauteur, deux points, et ça recommence (trigeq : 2e Collège, MP) ----------
+  // sin x = k : la droite horizontale y = k coupe le cercle en deux points (x et 180° − x), puis la courbe déroulée en ces
+  // mêmes angles à chaque tour (+ 360°). cos x = k : la verticale du cercle (x et −x). L'élève règle k (curseur ou poignée) :
+  // deux points, un seul (k = ±1), aucun (|k| > 1). k ne vaut jamais ±0,5 (Devine : sin x = 0,5 ; défis : 0,5, −0,5, tan 1).
+  const horizontale = (box) => {
+    const cx = 62, cy = 108, R = 50, X0 = 132, sx = 0.25, Xa = (a) => X0 + a * sx, Yv = (v) => cy - v * R;
+    const st = { m: "sin", k: 0.3, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Une même hauteur coupe le cercle en deux points ; la courbe repasse par ces valeurs à chaque tour : deux solutions par tour, + 360°.</p>
+      ${modes("vz-mode", "équation", [["sin", "sin x = k"], ["cos", "cos x = k"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 196" role="img" aria-label="cercle trigonométrique et courbe déroulée coupés par la droite y = k" style="touch-action:none"></svg>
+      ${range("vz-k", "Valeur k", -1.2, 1.2, 0.05, st.k)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rk = box.querySelector(".vz-k input");
+    const fn = (a) => (st.m === "sin" ? Math.sin(a * D) : Math.cos(a * D));
+    // solutions dans [0° ; 360°[, puis sur [0° ; 720°]
+    const sols = () => { const k = st.k; if (Math.abs(k) > 1) return []; const b = (st.m === "sin" ? Math.asin(k) : Math.acos(k)) / D, n = (a) => +(((a % 360) + 360) % 360).toFixed(6);
+      const l = st.m === "sin" ? [n(b), n(180 - b)] : [n(b), n(-b)]; return [...new Set(l)].sort((u, v) => u - v); };
+    const tous = () => { const r = []; for (const a of sols()) for (const t of [0, 360, 720]) if (a + t <= 720) r.push(a + t); return r.sort((u, v) => u - v); };
+    const ctl = { st, kind: "horizontale", sols, tous, fn };
+    const draw = () => {
+      const k = st.k, S = sols(), col = S.length ? VERT : ROUGE, ang = (a) => [cx + R * Math.cos(a * D), cy - R * Math.sin(a * D)];
+      let g = L(cx - R - 8, cy, cx + R + 8, cy, "f-line", 1) + L(cx, cy - R - 8, cx, cy + R + 8, "f-line", 1) + `<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>`;
+      // courbe déroulée
+      g += L(X0, cy, Xa(720) + 4, cy, "f-line", 1) + L(X0, Yv(1.25), X0, Yv(-1.25), "f-line", 1);
+      for (const a of [180, 360, 540, 720]) g += L(Xa(a), cy - 3, Xa(a), cy + 3, "f-line", 1) + TC(Xa(a), Yv(-1) + 16, a + "°", 9.5, "#6b7785", 600, a === 720 ? "end" : "middle");
+      for (const v of [1, -1]) g += L(X0 - 3, Yv(v), X0 + 3, Yv(v), "f-line", 1) + TC(X0 - 5, Yv(v) + 3, nb(v), 9.5, "#6b7785", 600, "end");
+      const pts = []; for (let a = 0; a <= 720; a += 5) pts.push([Xa(a), Yv(fn(a))]);
+      g += `<polyline points="${P(pts)}" style="fill:none;stroke:${BLEU};stroke-width:2.4"/>`;
+      // la hauteur (sin) ou la verticale du cercle (cos) ; sur la courbe, toujours y = k
+      if (st.m === "sin") g += `<line x1="${cx - R - 8}" y1="${Yv(k).toFixed(1)}" x2="${Xa(720) + 4}" y2="${Yv(k).toFixed(1)}" class="vz-k" style="stroke:${col};stroke-width:2;stroke-dasharray:6 3"/>`;
+      else g += `<line x1="${(cx + k * R).toFixed(1)}" y1="${cy - R - 8}" x2="${(cx + k * R).toFixed(1)}" y2="${cy + R + 8}" class="vz-k" style="stroke:${col};stroke-width:2;stroke-dasharray:6 3"/>`
+        + `<line x1="${X0}" y1="${Yv(k).toFixed(1)}" x2="${Xa(720) + 4}" y2="${Yv(k).toFixed(1)}" style="stroke:${col};stroke-width:2;stroke-dasharray:6 3"/>`;
+      const cols = [OR, ROUGE];
+      S.forEach((a, i) => { const p = ang(a); g += seg([cx, cy], p, cols[i], 1.6, "3 2") + pt(p, 5.5, cols[i], "vz-sc"); });
+      tous().forEach((a) => { const i = S.indexOf(+(a % 360).toFixed(6)); g += `<circle cx="${Xa(a).toFixed(1)}" cy="${Yv(k).toFixed(1)}" r="5" class="vz-sx" data-a="${a}" style="fill:${cols[Math.max(0, i)]}"/>`; });
+      g += st.m === "sin" ? poig("k", cx, Yv(k)) : poig("k", cx + k * R, cy);
+      g += TC(cx, 14, st.m === "sin" ? "sin = hauteur" : "cos = abscisse", 10.5, "var(--ink)", 700) + TC(Xa(360), 14, "la courbe déroulée", 10.5, "var(--ink)", 700);
+      svg.innerHTML = g;
+      const x = st.m;
+      out.innerHTML = `<div>${x} x = <b>${nb(k)}</b> : <b style="color:${col}">${S.length}</b> point${S.length > 1 ? "s" : ""} sur le cercle${S.length ? " → x ≈ " + S.map((a) => nb(a, 1) + "°").join(" et x ≈ ") : Math.abs(k) > 1 ? ` (${x} est toujours entre −1 et 1)` : ""}</div>`
+        + (S.length ? `<div class="small">${S.length === 2 ? (x === "sin" ? `les deux : x et 180° − x (même hauteur)` : `les deux : x et −x, soit 360° − x (même abscisse)`) : "un seul point : le haut, le bas ou le bord du cercle"} ; puis à chaque tour : ${tous().filter((a) => a >= 360).map((a) => nb(a, 1) + "°").join(", ")}…</div>` : "")
+        + (st.vus.length >= 3 && [0, 1, 2].every((n) => st.vus.includes(n)) ? `<div class="small vz-fin"><b class="vz-v">${x} x = k : deux solutions par tour si −1 < k < 1, une seule si k = ±1, aucune sinon ; toutes les autres s'obtiennent en ajoutant des tours (+ 360°).</b></div>`
+          : `<div class="small muted">Change k : deux points, un seul, aucun ? Regarde aussi la courbe sur deux tours.</div>`);
+      if (+rk.value !== k) rk.value = k;
+    };
+    const set = (k) => { let v = cl(Math.round(+k * 20) / 20, -1.2, 1.2); if (Math.abs(Math.abs(v) - 0.5) < 1e-9) v = v > 0 ? (v >= st.k ? 0.55 : 0.45) : v <= st.k ? -0.55 : -0.45; st.k = +v.toFixed(2);
+      const n = sols().length; if (!st.vus.includes(n)) st.vus.push(n); draw(); };
+    const mode = (m) => { st.m = m; st.vus = []; presse(box, ".vz-mode", m); set(st.k); };
+    segOn(box, ".vz-mode", mode); rk.addEventListener("input", () => set(rk.value));
+    poignees(svg, (id, x, y) => set(st.m === "sin" ? (cy - y) / R : (x - cx) / R));
+    Object.assign(ctl, { set, mode }); set(st.k); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { horizontale });
 })();

@@ -35,7 +35,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  SL("echelle6");frDom(document.querySelector(".lesson-card"));ok(/1\/50\u202f000/.test(document.getElementById("vz").textContent),"FR echelle6 : échelle 1/50 000 attendue");
  for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],
    [11,"eq2","produit"],[11,"cercthales","equerre"],[11,"pythrec","charniere"],[11,"denombr","tenues"],[12,"ineq","miroir"],[12,"transf","decale"],[12,"trigexact","exactes"],[12,"droitesrem","gravite"],
-   /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"]]){
+   /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
