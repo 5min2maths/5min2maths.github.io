@@ -2597,6 +2597,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Hausse totale en " + n + " ans (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Chaque année, les prix sont multipliés par " + M(N(1 + t / 100)) + " : en " + n + " ans, par " + M(N(1 + t / 100) + "^{" + n + "} \\approx " + N(1 + v / 100, 3)) + ", soit une hausse de " + pc(v) + " et non " + pc(t * n) + ". Les hausses s'appliquent aussi aux hausses précédentes." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 30) =====================
+  add({ key: "cyclistes", fam: "enigme", uses: ["vitesse"], outil: "la vitesse : au lieu de suivre chaque aller-retour, on calcule la durée totale, puis distance = vitesse × durée.",
+    make() {
+      const d = pk([20, 30, 40]), c = pk([10, 15, 20]), m = pk([30, 40, 50]), t = d / (2 * c), v = Math.round(m * t * 10) / 10;
+      return { titre: "La mouche entre deux vélos", q: "Deux cyclistes, à " + M(d + "\\ \\text{km}") + " l'un de l'autre, roulent l'un vers l'autre, chacun à " + M(c + "\\ \\text{km/h}") + ". Une mouche part du premier vélo à " + M(m + "\\ \\text{km/h}") + ", touche le second, revient au premier, et ainsi de suite, jusqu'à ce que les vélos se rencontrent.",
+        bet: { q: "Peut-on calculer la distance totale parcourue par la mouche ?", choices: ["Non, il y a une infinité d'allers-retours", "Oui, et c'est même facile"], good: 1 },
+        calc: { label: "Distance parcourue par la mouche (en km)", value: v, round: 0.1 },
+        reveal: "Les vélos se rapprochent de " + M(c + " + " + c + " = " + 2 * c) + " km par heure : ils se rencontrent après " + M("\\frac{" + d + "}{" + 2 * c + "} " + (Number.isInteger(t) ? "=" : "\\approx") + " " + N(t, 2)) + " h. La mouche vole pendant tout ce temps : " + M(m + " \\cdot " + N(t, 2) + (Number.isInteger(m * t) ? " = " : " \\approx ") + N(v, 1)) + " km. Pas besoin d'additionner les allers-retours !" };
+    } });
+  add({ key: "dentifrice", fam: "fermi", uses: ["decdiv"], outil: "la division : durée = quantité totale ÷ consommation par jour.",
+    make() {
+      const T0 = pk([75, 100, 125]), g = pk([1, 1.5]), b = pk([2, 3]), v = Math.floor(T0 / (g * b));
+      return { titre: "Le tube de dentifrice", q: "Un tube contient " + M(T0 + "\\ \\text{g}") + " de dentifrice. À chaque brossage, tu en utilises environ " + M(N(g) + "\\ \\text{g}") + ", et tu te brosses les dents " + b + " fois par jour.",
+        bet: { q: "Combien de temps dure le tube ?", choices: ["Une semaine environ", "Entre deux semaines et deux mois", "Environ un an"], good: 1 },
+        calc: { label: "Nombre de jours complets", value: v },
+        reveal: "Par jour : " + M(N(g) + " \\cdot " + b + " = " + N(g * b)) + " g. Durée : " + M(T0 + " \\div " + N(g * b) + (Number.isInteger(T0 / (g * b)) ? " = " : " \\approx ") + N(T0 / (g * b), 1)) + ", soit " + v + " jours complets. Les publicités montrent souvent une bande de dentifrice sur toute la brosse : une noisette suffit, et le tube dure deux fois plus longtemps." };
+    } });
+  add({ key: "poules", fam: "enigme", uses: ["prop"], outil: "la proportionnalité en deux temps : on ramène à 1 poule pendant 1 jour, puis on multiplie par le nombre de poules et par le nombre de jours.",
+    make() {
+      const n = pk([6, 9, 12]), v = (2 * n * n) / 3;
+      return { titre: "Les poules et les œufs", q: "Une énigme ancienne : « Une poule et demie pond un œuf et demi en un jour et demi. » Combien d'œufs pondent " + n + " poules en " + n + " jours ?",
+        bet: { q: "Ta première idée ?", choices: [n + " œufs", "Plus de " + n * 2 + " œufs", "Moins de " + n + " œufs"], good: 1 },
+        calc: { label: "Nombre d'œufs", value: v },
+        reveal: "Une poule et demie pond un œuf et demi en un jour et demi, donc <b>une</b> poule pond <b>un</b> œuf en un jour et demi, soit " + M("\\frac{2}{3}") + " d'œuf par jour. " + n + " poules pendant " + n + " jours : " + M(n + " \\cdot " + n + " \\cdot \\frac{2}{3} = " + v) + " œufs. Le piège : deux grandeurs changent à la fois." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
