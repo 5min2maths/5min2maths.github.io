@@ -149,9 +149,21 @@ const COUVERT = [
   ["rel", /expression littérale|Quotients/, /signe|priorit/], ["modaff", /./, /part fixe|prix par unite/], ["polyop", /./, /chaque terme/], ["inter", /./, /intersection/],
   ["distrib", /./, /distributivite/], ["probeq", /pourcentages/, /equation/], ["interpar", /./, /f\(x\) = g\(x\)/], ["ensembles", /Ensembles de nombres/, /mathbb/],
   ["transf", /./, /translation/], ["eq1", /décimaux/, /meme operation/],
+  /* 9e–10e */ ["valnum", /./, /remplace|substitu/], ["decread", /./, /position|dixiemes/], ["deccomp", /./, /compare rang/], ["dec10", /./, /virgule/], ["decmul", /./, /multiplie/],
+  ["decprob", /./, /donnees|calcul/], ["tradexpr", /./, /somme|produit/], ["premiers", /Recomposer/, /produit de nombres premiers/], ["relrep", /Comparer/, /gauche|distance/],
+  ["fracrep", /./, /droite graduee|entre/], ["fractout", /./, /divise|a l'envers/], ["ulong", /./, /multiplie|divise/], ["uaire", /./, /cdot\s*,?\s*100|ha/], ["perim", /./, /contour|coin/],
+  ["solides", /./, /faces/], ["proptab", /./, /coefficient/], ["litelab", /./, /lettre/], ["prio", /./, /parentheses/], ["valnum", /./, /remplace/], ["fracops", /./, /signe/],
+  ["repere", /./, /abscisse/], ["ensco", /./, /subset|⊂/], ["eq1", /./, /meme operation/], ["fracrep", /./, /entre/],
+  /* 2e–4e */ ["eqrat", /./, /denominateur commun/], ["homog", /./, /zero/], ["trigeq", /./, /deuxieme|solutions/], ["cart", /./, /distance/], ["valint", /./, /denominateur/],
+  ["probrat", /./, /frac\s*\{d\}\{v\}|travail/], ["homogrec", /Valeurs/, /reciproque/], ["trigassoc", /./, /180|sin\s*\^?\s*2|90/], ["trigeq2", /./, /periode|u = kx/], ["logbase", /./, /frac\s*\{\s*ln/],
+  ["vecteurs", /./, /composante|colineaire|proportionnel/], ["tauxvar", /./, /frac\s*\{f\(b\) - f\(a\)\}/], ["nbderive", /./, /lim/], ["derivref", /./, /sin\s*x\)'/], ["derivcomp", /./, /exterieur/],
+  ["variations", /./, /signe de la derivee/], ["optimderiv", /./, /deriver/], ["asymptotes", /./, /asymptote/], ["continuite", /./, /crayon|limite/], ["derivseconde", /./, /f''/],
+  ["derivth", /./, /derivable/], ["plans", /./, /parametriques/], ["aireint", /./, /zeros|morceau|aire/], ["volrev", /./, /disque|pi\s*int/], ["lnexp", /./, /ln/], ["croissance", /./, /ln|e\^\{kt\}/],
+  ["intparties", /./, /u'v|par parties|u\(x\)v/], ["intsubst", /./, /u = g\(x\)|pose/], ["etudelnexp", /./, /derive/], ["eqdiff", /./, /ce\^\{kx\}|separ|e\^\{ax\}/], ["varalea", /./, /ax \+ b|esperance/],
+  ["binomiale", /./, /binom|bernoulli/], ["statdesc", /./, /moyenne/], ["bases", /./, /combinaison/], ["cplxalg", /./, /i\^2/], ["cplxeq", /./, /racine|polygone/], ["serie", /./, /geometrique/],
 ];
 const EXC = [ /* (e) aucune exception pour l'instant */ ];
-const PROFILS = [["CH 11e", { system: "CH", grade: 11, track: "college", minutes: 5 }], ["CH 1re", { system: "CH", grade: 12, track: "college", minutes: 5 }]];
+const PROFILS = location.hash.includes("fr") ? [6, 7, 8, 9, 10, 11, 12].map((g) => ["FR " + g, { system: "FR", grade: g, track: "college", minutes: 5 }]) : [["CH 11e", { system: "CH", grade: 11, track: "college", minutes: 5 }], ["CH 1re", { system: "CH", grade: 12, track: "college", minutes: 5 }], ["CH 9e", { system: "CH", grade: 9, track: "college", minutes: 5 }], ["CH 10e", { system: "CH", grade: 10, track: "college", minutes: 5 }], ["CH 2e", { system: "CH", grade: 13, track: "college", minutes: 5 }], ["CH 3e", { system: "CH", grade: 14, track: "college", minutes: 5, niv: "R" }], ["CH 4e", { system: "CH", grade: 15, track: "college", minutes: 5, niv: "R" }]];
 let n = 0, nb = 0, nc = 0;
 try {
   for (const [lab, p] of PROFILS) { state = Engine.newState(p); Engine.autoInit(state); state.placed = true;
@@ -162,11 +174,11 @@ try {
         if (pats.some((pt) => rappelCtx(id, { ctx: pt.replace(/\*$/, "") }))) { nb++; continue; }
         if (CAT.test(tl) || EXC.some(([i, r]) => i === id && r.test(tl))) continue;
         const cv = COUVERT.find(([i, r]) => i === id && r.test(tl)); if (cv) { nc++; if (!cv[2].test(lt)) f.push(lab + " " + id + " « " + tl + " » : méthode absente du rappel (" + cv[2] + ")"); continue; }
-        f.push(lab + " " + id + " « " + tl + " » : rappel non adapté (ni le rappel général ni un rappel propre à la technique)"); } } }
+        f.push(lab + " " + id + " « " + tl + " » : rappel non adapté (ni le rappel général ni un rappel propre à la technique)" + (location.hash.includes("dump") ? " ##L " + lt.slice(0, 420) + " ##P " + pats.join(",") : "")); } } }
   /* séparation France / Suisse : un rappel de technique suisse n'est jamais montré à un profil français */
   state = Engine.newState({ system: "FR", grade: 9, track: "college", minutes: 5 }); if (rappelCtx("pyth", { ctx: "repere" }) || rappelCtx("arith", { ctx: "irred" })) f.push("rappel de technique suisse montré en France");
 } catch (e) { f.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
-document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.length + " : " + f.slice(0, 15).join(" | ") : "ok rappel adapté à chaque technique (" + n + " techniques, " + nb + " rappels propres, " + nc + " méthodes lues)";
+document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.length + " : " + f.join("\n") : "ok rappel adapté à chaque technique (" + n + " techniques, " + nb + " rappels propres, " + nc + " méthodes lues)";
 });
 Lot.lance();
 </script>
