@@ -77,7 +77,9 @@ const TARGET = { drill: -300, app: -100, defi: 80, defi4: 80, rev: -150 }; // é
    ni tadj, ni plancher (underFloor), ni minLevel, ni struggling, ni easeNext ; préparation du test et Jour J inchangés ;
    sans l'option, rien ne bouge (même graine → même question). tests/plusdefi.html */
 const PLUS_DEFI_ELO = 130;
-const plusDefiElo = (p) => (p && p.plusDefi ? PLUS_DEFI_ELO : 0);
+/* 06.12 soir (coordinateur : « si ça coince, l'app redescend d'elle-même » doit être vrai) : option en pause tant que l'élève est
+   en difficulté (struggling, qui inclut underFloor) ; elle reprend quand ça va mieux. */
+const plusDefiElo = (st) => (st && st.profile && st.profile.plusDefi && !Engine.struggling(st) ? PLUS_DEFI_ELO : 0);
 /* 26.11 (adaptivité, tools/archive/adaptivite_26-11.md ; simulation d'un testeur : élèves faibles à 39–45 % au premier essai).
    Cible de réussite propre à chaque élève : réussite au 1er essai sur ses 16 dernières réponses (8 au moins) ; sous 55 %,
    la cible baisse (tadj, en points de Mathélo) jusqu'à revenir vers 70 % ; au-dessus de 85 %, elle monte un peu. Sous
@@ -1171,7 +1173,7 @@ const Engine = {
   // Difficulté : visée ≈ 70 % de réussite (question ≈ 150 points sous le Mathélo), corrigée par la maîtrise de la notion.
   difficulty(state, id, brut) {
     /* 06.12 « Plus de défi » : la même recherche, cible relevée (tadj prêté le temps de l'appel, que la recherche est seule à lire ici) */
-    const pd = brut ? 0 : plusDefiElo(state.profile);
+    const pd = brut ? 0 : plusDefiElo(state);
     if (pd) { const t = state.tadj; state.tadj = (t || 0) + pd; try { return this.difficulty(state, id, true); } finally { if (t === undefined) delete state.tadj; else state.tadj = t; } }
     const cap = difficultyCap(state.profile), m = state.notions[id].m;
     let best = 1, bestGap = Infinity;
@@ -1771,7 +1773,7 @@ const Engine = {
 
   // Remplit des créneaux : pour chacun, la notion ET le niveau les plus proches de la cible fixée par le Mathélo.
   planSlots(state, slots, opts = {}) {
-    const today = day(), elo = state.elo.r + (state.tadj || 0) /* 26.11 : cible propre à l'élève */ + plusDefiElo(state.profile) /* 06.12 */, cap = difficultyCap(state.profile), used = new Set(), plan = [], ex = opts.exclude || new Set();
+    const today = day(), elo = state.elo.r + (state.tadj || 0) /* 26.11 : cible propre à l'élève */ + plusDefiElo(state) /* 06.12 */, cap = difficultyCap(state.profile), used = new Set(), plan = [], ex = opts.exclude || new Set();
     const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1;
     let old = 0;
     // Créneau « Rappel » : une notion ancienne, jamais triviale. Une séance sur trois environ ;

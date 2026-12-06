@@ -19,6 +19,7 @@ window.ensurePacks = () => Promise.resolve();
    B. planSlots() (plan du jour) : niveau moyen plus haut avec l'option, à graine égale.
    C. Sans l'option, rien ne change : même graine → même parcours simulé (clé absente ou plusDefi: false), préparation du
       test identique avec ou sans l'option.
+   D bis. Élève en difficulté (struggling, plancher compris) : option en pause, même cible que sans elle ; elle reprend ensuite.
    D. Un élève en difficulté redescend quand même : élève faible régulier simulé avec l'option, ajustement propre (tadj)
       qui descend, question plus facile après deux échecs (easeNext) toujours servie, réussite au 1er essai ≥ 50 %. */
 (function () {
@@ -80,6 +81,20 @@ window.ensurePacks = () => Promise.resolve();
     if (!(tw < 0)) fails.push("faible avec option : tadj " + tw + " (attendu < 0, l'app redescend)");
     if (!wd.eased) fails.push("faible avec option : aucune question allégée (easeNext)");
     if (wd.ok1 < 0.5) fails.push("faible avec option : réussite au 1er essai " + Math.round(wd.ok1 * 100) + " % (< 50 %)");
+    /* D bis (06.12 soir) : élève en difficulté (struggling, dont underFloor) : l'option est en pause, cible identique à celle
+       d'un élève sans l'option ; elle reprend quand ça va mieux. Même état, même graine. */
+    for (const cl of ["11e", "1re", "MP1"]) {
+      SimEleves.simulate(cl, "moyen_regulier", { semaines: 4, graine: 4 });
+      const base = JSON.parse(JSON.stringify(state)), mk = (last, on) => { const st = JSON.parse(JSON.stringify(base)); st.last1 = last.slice(); st.last2 = last.slice(); if (on) st.profile.plusDefi = true; else delete st.profile.plusDefi; return st; };
+      const ids = Engine.eligible(base).slice(0, 15), sig = (st) => ids.map((id) => seeded(21, () => Engine.difficulty(st, id))).join("") + "/" + [1, 2, 3, 4, 5].map((g) => seeded(200 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(st)), ["app", "app", "defi", "rev"])).join(",")).join(";");
+      const bad = Array(16).fill(0).map((_, i) => (i % 4 === 0 ? 1 : 0)), good = Array(16).fill(1);
+      const sOff = mk(bad, false), sOn = mk(bad, true);
+      if (!Engine.struggling(sOn)) fails.push(cl + " : l'état « en difficulté » du test n'est pas reconnu (struggling)");
+      else if (sig(sOn) !== sig(sOff)) fails.push(cl + " : élève en difficulté, l'option change encore la cible");
+      const gOff = mk(good, false), gOn = mk(good, true);
+      if (Engine.struggling(gOn) || sig(gOn) === sig(gOff)) fails.push(cl + " : ça va mieux, mais l'option ne reprend pas");
+      const t0 = sOn.tadj; sOn.tadj = -300; if (Engine.underFloor(sOn) && sig(sOn) !== sig((() => { const x = mk(bad, false); x.tadj = -300; return x; })())) fails.push(cl + " : sous le plancher, l'option change encore la cible"); sOn.tadj = t0;
+    }
     const f0 = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7 }), fd = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7, prof: { plusDefi: true } });
     log.push("fort sans " + SimEleves.line(f0)); log.push("fort avec " + SimEleves.line(fd));
     if (fd.hi <= f0.hi) fails.push("fort : pas plus de niveaux 3–4 avec l'option (" + Math.round(f0.hi * 100) + " → " + Math.round(fd.hi * 100) + " %)");
