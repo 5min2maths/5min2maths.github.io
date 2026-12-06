@@ -69,8 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */
     },
-    COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { inscrit: "Angle inscrit", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -125,6 +126,10 @@ VISU.lesson.hauteurs5 = "hauteurs";
 VISU.lesson.statfreq = "camembert";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
+// 06.12 soir (lot 7) : angles inscrits et au centre (angles : 11e CO, Collège) : après les parallèles ; en France, les angles
+// inscrits sont hors programme du collège (fr_act.js) : parallèles seulement.
+Object.defineProperty(VISU.lesson, "angles", { enumerable: true, configurable: true,
+  get: () => (typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? "paralleles" : ["paralleles", "inscrit"]) });
 
 // @paquet 14 — 3e–4e Collège : débit, rotation, dérivée (nbderive et tangente, 3e Collège, 03.12 soir)
 Object.assign(VISU.lesson, { primitives: "debit", volrev: "revol", nbderive: ["deriv", "loupe"], tangente: "deriv", derivseconde: "convexe" });
@@ -5904,4 +5909,75 @@ VISU._h = (() => {
     Object.assign(ctl, { setN }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { camembert });
+})();
+
+// ---------- 06.12 soir (/app, lot 7 : « d'autres visus », en autonomie) : sept idées vérifiées contre les liens existants
+// (tools/visualisations.md, lot 7). Mêmes règles : l'élève MANIPULE ; une phrase-titre ; aucune règle CSS ; jamais les valeurs
+// du Devine ni des défis de la leçon au départ ; textes par profil (× en France, · en Suisse).
+(() => {
+  const { nb } = VISU._h;
+  const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
+  const fr = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
+  const FX = () => (fr() ? "×" : "·");
+  const GRIS = "#8e9aa6", ORF = "#a06d00";
+  const bouton = (cls, t) => `<button type="button" class="btn-ghost small ${cls}">${t}</button>`;
+  const seg = (p, q, col, w, dash, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""} style="stroke:${col};stroke-width:${w};stroke-linecap:round${dash ? `;stroke-dasharray:${dash}` : ""}"/>`;
+  const pt = (p, r, col, cls = "") => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"${cls ? ` class="${cls}"` : ""} style="fill:${col}"/>`;
+  const rad = (d) => (d * Math.PI) / 180, norm = (d) => ((d % 360) + 360) % 360;
+
+  // ---------- L7-1. Angle inscrit et angle au centre (angles : 11e CO, Collège ; pas en France, hors programme) ----------
+  // A, B et M sur le cercle (poignées, degré entier) ; l'angle au centre est celui de l'arc AB qui ne contient pas M. M promené :
+  // l'angle en M ne change pas ; M passé sur l'autre arc : il intercepte l'autre arc. Départ 110° / 55° : jamais 38/76, 130/65,
+  // 100/50 ni 35/70 (défis et leçon).
+  const inscrit = (box) => {
+    const O = [160, 110], R = 84, Pc = (t) => [O[0] + R * Math.cos(rad(t)), O[1] - R * Math.sin(rad(t))];
+    const st = { a: 215, b: 325, m: 90, vus: new Set(), ab: 0 };
+    box.innerHTML = `<p class="vz-sens">Promène M sur le cercle : l'angle inscrit en M ne bouge pas, et il vaut toujours la moitié de l'angle au centre.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 220" role="img" aria-label="cercle de centre O, angle au centre AOB et angle inscrit AMB" style="touch-action:none"></svg>
+      ${range("vz-m", "Promène M sur le cercle", 0, 359, 1, st.m)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rm = box.querySelector(".vz-m input");
+    const geo = () => { const ab = norm(st.b - st.a), mIn = norm(st.m - st.a) < ab, cen = mIn ? 360 - ab : ab; return { cen, ins: cen / 2, mIn, de: mIn ? st.b : st.a }; };
+    const ctl = { st, kind: "inscrit", geo, Pc, O, R };
+    let cote = null;
+    const draw = () => {
+      const G = geo(), A = Pc(st.a), B = Pc(st.b), M = Pc(st.m), mil = norm(G.de + G.cen / 2), Mi = Pc(mil);
+      let g = "";
+      // arc intercepté (épais, doré) et secteur de l'angle au centre
+      const arc = (r, t0, dt) => { const n = Math.max(2, Math.ceil(dt / 4)), p = []; for (let i = 0; i <= n; i++) { const t = rad(t0 + (dt * i) / n); p.push((O[0] + r * Math.cos(t)).toFixed(1) + "," + (O[1] - r * Math.sin(t)).toFixed(1)); } return p.join(" "); };
+      g += `<polygon class="vz-sect" points="${O[0]},${O[1]} ${arc(26, G.de, G.cen)}" style="fill:${OR};fill-opacity:.22;stroke:none"/>`;
+      g += `<circle cx="${O[0]}" cy="${O[1]}" r="${R}" style="fill:none;stroke:var(--ink-soft);stroke-width:1.6"/>`;
+      g += `<polyline class="vz-arc" points="${arc(R, G.de, G.cen)}" style="fill:none;stroke:${OR};stroke-width:5;stroke-linecap:round;opacity:.8"/>`;
+      g += seg(O, A, OR, 2.2, "", "vz-oa") + seg(O, B, OR, 2.2, "", "vz-ob") + seg(M, A, BLEU, 2.4, "", "vz-ma") + seg(M, B, BLEU, 2.4, "", "vz-mb");
+      // petit arc de l'angle en M
+      const am = Math.atan2(-(A[1] - M[1]), A[0] - M[0]), bm = Math.atan2(-(B[1] - M[1]), B[0] - M[0]);
+      let d0 = am, dd = bm - am; while (dd > Math.PI) dd -= 2 * Math.PI; while (dd < -Math.PI) dd += 2 * Math.PI;
+      const pm = []; for (let i = 0; i <= 12; i++) { const t = d0 + (dd * i) / 12; pm.push((M[0] + 17 * Math.cos(t)).toFixed(1) + "," + (M[1] - 17 * Math.sin(t)).toFixed(1)); }
+      g += `<polyline points="${pm.join(" ")}" style="fill:none;stroke:${BLEU};stroke-width:2"/>`;
+      // étiquettes : A, B, M à l'extérieur ; O à l'opposé de l'angle au centre ; valeurs le long des bissectrices
+      const lab = (t, s, col) => { const p = [O[0] + (R + 13) * Math.cos(rad(t)), O[1] - (R + 13) * Math.sin(rad(t)) + 4]; return TC(p[0], p[1], s, 12, col, 800); };
+      g += lab(st.a, "A", "var(--ink)") + lab(st.b, "B", "var(--ink)") + lab(st.m, "M", BLEU);
+      const u = [Math.cos(rad(mil)), -Math.sin(rad(mil))];
+      g += pt(O, 3.5, "var(--ink)") + TC(O[0] - 15 * u[0], O[1] - 15 * u[1] + 4, "O", 11, "var(--ink)", 800);
+      g += TC(O[0] + 42 * u[0], O[1] + 42 * u[1] + 4, nb(G.cen, 0) + "°", 11.5, ORF, 800);
+      const v = [Mi[0] - M[0], Mi[1] - M[1]], nv = Math.hypot(...v) || 1;
+      g += TC(M[0] + (34 * v[0]) / nv, M[1] + (34 * v[1]) / nv + 4, nb(G.ins, 1) + "°", 11.5, BLEU, 800);
+      g += poig("A", ...A) + poig("B", ...B) + poig("M", ...M);
+      svg.innerHTML = g;
+      const fin = st.vus.size >= 3 && st.ab > 0;
+      out.innerHTML = `<div>Angle inscrit AMB = <b class="vz-v" style="color:${BLEU}">${nb(G.ins, 1)}°</b> ; angle au centre AOB = <b class="vz-c">${nb(G.cen, 0)}°</b> ; ${nb(G.cen, 0)} ÷ 2 = ${nb(G.ins, 1)}</div>`
+        + (cote !== null && cote !== G.mIn ? `<div class="small">M est passé sur l'autre arc : il « regarde » maintenant l'autre arc AB.</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>L'angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc.</b> Tant que M reste sur le même arc, l'angle en M ne change pas : tous les angles inscrits qui interceptent le même arc sont égaux.</div>`
+          : `<div class="small muted">${st.vus.size < 3 ? "Promène M le long du cercle : l'angle en M change-t-il ?" : "Déplace maintenant A ou B : les deux angles changent ensemble."}</div>`);
+      cote = G.mIn;
+      if (+rm.value !== st.m) rm.value = st.m;
+    };
+    const loin = (t, u) => Math.min(norm(t - u), norm(u - t)) >= 14;
+    const setM = (t) => { t = norm(Math.round(+t)); if (!loin(t, st.a) || !loin(t, st.b)) return; st.m = t; const G = geo(); st.vus.add(st.a + "," + st.b + "," + G.mIn + "," + t); draw(); };
+    const setAB = (k, t) => { t = norm(Math.round(+t)); const o = k === "a" ? st.b : st.a; if (!loin(t, o) || Math.min(norm(t - o), norm(o - t)) < 24 || !loin(t, st.m)) return; st[k] = t; st.ab++; draw(); };
+    rm.addEventListener("input", () => setM(rm.value));
+    poignees(svg, (id, x, y) => { const t = (Math.atan2(O[1] - y, x - O[0]) * 180) / Math.PI; if (id === "M") setM(t); else setAB(id === "A" ? "a" : "b", t); });
+    Object.assign(ctl, { setM, setAB }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { inscrit });
 })();
