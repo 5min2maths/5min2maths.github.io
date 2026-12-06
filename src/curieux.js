@@ -2070,6 +2070,47 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Énergie économisée en un an (en kWh, au dixième)", value: v, round: 0.1 },
         reveal: "Différence de puissance : " + M(N(P) + " - " + N(L) + " = " + N(P - L)) + " W. Par an : " + M(N(P - L) + " \\cdot " + h + " \\cdot 365 = " + N((P - L) * h * 365)) + " Wh, soit environ " + T(v) + " kWh. Pour une seule ampoule ! Multiplie par le nombre d'ampoules d'un logement." };
     } });
+  // ===================== 06.12 soir (session principale, lot 10) =====================
+  add({ key: "choc", fam: "paradoxe", uses: ["puiss"], outil: "les puissances : l'énergie d'un choc croît comme le carré de la vitesse ; vitesse × k donne énergie × k².",
+    make() {
+      const [a, b] = pk([[30, 50], [30, 60], [50, 70], [40, 80], [80, 120]]), v = Math.round(((b / a) ** 2) * 100) / 100;
+      return { titre: "Un peu plus vite", q: "L'énergie d'une voiture en mouvement (celle qui doit être absorbée en cas de choc) est proportionnelle au <b>carré</b> de sa vitesse. Une voiture roule à " + M(N(b) + "\\ \\text{km/h}") + " au lieu de " + M(N(a) + "\\ \\text{km/h}") + ".",
+        bet: { q: "Son énergie est multipliée par…", choices: ["environ " + N(Math.round((b / a) * 10) / 10).replace("{,}", ",") + ", comme la vitesse", "nettement plus que la vitesse", "moins que la vitesse"], good: 1 },
+        calc: { label: "Facteur d'énergie (au centième)", value: v, round: 0.01 },
+        reveal: "Vitesse multipliée par " + M("\\frac{" + b + "}{" + a + "} \\approx " + N(b / a, 2)) + ", énergie multipliée par " + M("\\left(\\frac{" + b + "}{" + a + "}\\right)^2 \\approx " + N(v)) + ". C'est pour cela que quelques km/h de plus rendent un accident bien plus grave, et que les distances de freinage s'allongent si vite." };
+    } });
+  add({ key: "dalle", fam: "quotidien", uses: ["vol"], outil: "le volume du pavé : longueur × largeur × épaisseur, toutes dans la même unité (ici le mètre).",
+    make() {
+      const L = pk([4, 5, 6]), l = pk([3, 4]), e = pk([10, 12, 15]), v = Math.round(L * l * (e / 100) * 100) / 100;
+      return { titre: "La dalle de la terrasse", q: "On coule une dalle de béton de " + M(N(L) + "\\ \\text{m}") + " sur " + M(N(l) + "\\ \\text{m}") + ", épaisse de " + M(N(e) + "\\ \\text{cm}") + ". Un mètre cube de béton pèse environ 2,4 tonnes.",
+        bet: { q: "Combien de béton faut-il commander ?", choices: ["Quelques litres", "Un ou quelques mètres cubes", "Plus de 10 m³"], good: 1 },
+        calc: { label: "Volume de béton (en m³, au centième)", value: v, round: 0.01 },
+        reveal: M(N(e) + "\\ \\text{cm} = " + N(e / 100) + "\\ \\text{m}") + ", donc " + M(N(L) + " \\cdot " + N(l) + " \\cdot " + N(e / 100) + " = " + N(v)) + " m³, soit environ " + T(Math.round(v * 2.4 * 10) / 10) + " tonnes. Le piège classique : oublier de convertir les centimètres en mètres, et commander 100 fois trop." };
+    } });
+  add({ key: "tourbriques", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions : nombre de briques = hauteur ÷ hauteur d'une brique, dans la même unité.",
+    make() {
+      const [H, lab] = pk([[324, "la tour Eiffel (324 m)"], [4478, "le sommet du Cervin (4'478 m)"], [8849, "le sommet de l'Everest (8'849 m)"], [828, "la plus haute tour du monde (828 m)"]]), v = Math.round((H * 1000) / 9.6);
+      return { titre: "Une tour de briques", q: "Une petite brique de construction en plastique mesure " + M("9{,}6\\ \\text{mm}") + " de haut. On empile des briques jusqu'à la hauteur de " + lab + ".",
+        bet: { q: "Combien de briques faut-il environ ?", choices: ["Quelques milliers", "Des dizaines ou des centaines de milliers", "Des centaines de millions"], good: 1 },
+        calc: { label: "Nombre de briques", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
+        reveal: M(N(H) + "\\ \\text{m} = " + N(H * 1000) + "\\ \\text{mm}") + ", et " + M(N(H * 1000) + " \\div 9{,}6 \\approx " + N(v)) + " briques. Il faut toujours mettre les deux longueurs dans la même unité avant de diviser." };
+    } });
+  add({ key: "triple", fam: "arnaque", uses: ["pct"], outil: "les pourcentages d'évolution : augmentation en % = (nouveau − ancien) ÷ ancien × 100 ; doubler, c'est +100 %.",
+    make() {
+      const a = pk([20, 40, 50, 80]), k = pk([2, 2.5, 3, 4]), b = a * k, v = Math.round((k - 1) * 100);
+      return { titre: "Le prix qui " + (k === 2 ? "double" : k === 3 ? "triple" : "s'envole"), q: "Un article coûtait " + T(a) + " unités il y a dix ans. Il en coûte aujourd'hui " + T(b) + ". Un journal annonce : « Hausse de " + pc(k * 100) + " ! »",
+        bet: { q: "Le journal a-t-il raison ?", choices: ["Oui, le prix est multiplié par " + N(k).replace("{,}", ",") + ", donc +" + k * 100 + " %", "Non, la hausse est plus petite", "Non, la hausse est plus grande"], good: 1 },
+        calc: { label: "Hausse réelle (en %)", value: v },
+        reveal: "Hausse : " + M(N(b) + " - " + N(a) + " = " + N(b - a)) + ", et " + M("\\frac{" + N(b - a) + "}{" + N(a) + "} = " + N(k - 1)) + ", soit " + pc(v) + ". Multiplier par " + N(k).replace("{,}", ",") + ", c'est ajouter " + pc(v) + " : un prix qui double augmente de 100 %, pas de 200 %." };
+    } });
+  add({ key: "autonomie", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : énergie = consommation aux 100 km × distance ÷ 100.",
+    make() {
+      const c = pk([15, 16, 18, 20]), d = pk([250, 300, 400, 450]), v = (c * d) / 100;
+      return { titre: "La batterie de la voiture", q: "Une voiture électrique consomme environ " + M(N(c) + "\\ \\text{kWh}") + " aux 100 km. Son autonomie annoncée est de " + M(N(d) + "\\ \\text{km}") + ".",
+        bet: { q: "Quelle est l'énergie stockée dans sa batterie ?", choices: ["Quelques kWh", "Plusieurs dizaines de kWh", "Des milliers de kWh"], good: 1 },
+        calc: { label: "Énergie de la batterie (en kWh)", value: v, round: 0.1 },
+        reveal: M("\\frac{" + N(c) + " \\cdot " + N(d) + "}{100} = " + N(v)) + " kWh. Par temps froid, la consommation augmente et l'autonomie baisse : avec " + M(N(c * 1.3, 1) + "\\ \\text{kWh}") + " aux 100 km, la même batterie ne tient plus que " + M(N(Math.round(v / (c * 1.3) * 100)) + "\\ \\text{km}") + " environ." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
