@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -149,6 +149,8 @@ VISU.lesson.droitesrem = "gravite";
 VISU.lesson.ineq2 = "signe";
 // 06.12 (lot 5) : théorèmes d'Euclide et de la hauteur (euclide : 1re Collège), en aires
 VISU.lesson.euclide = "hauteur";
+// 06.12 (lot 5) : systèmes d'inéquations (sysineq : 1re Collège) : deux zones et leur partie commune
+VISU.lesson.sysineq = "zones";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -5057,4 +5059,66 @@ VISU._h = (() => {
     Object.assign(ctl, { set, bornes }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { fantome });
+
+  // ---------- L5-5. Système d'inéquations : deux zones, la solution est là où elles se recouvrent (sysineq : 1re Collège) ----------
+  // Au CO-Collège, sysineq est un système à UNE inconnue (x > a et x ≤ b) : pas de demi-plans (hors programme), mais deux zones
+  // sur la droite. Chaque condition éclaire une zone (bleue, orange) ; la solution est la partie éclairée deux fois. L'élève
+  // retourne le sens de chaque condition, choisit large ou stricte, et promène un x d'essai (deux lampes : vraie / fausse).
+  // Bornes −1 et 3 : jamais 2 et 5, −2 et −5 (Devine, défis).
+  const zones = (box) => {
+    const X = (x) => 30 + (x + 5) * 22, yl = 176, BD = [-1, 3];
+    const st = { c: [{ s: ">", l: true }, { s: "<", l: false }], x: 1, cas: [] };
+    box.innerHTML = `<p class="vz-sens">« et » : chaque condition éclaire une zone ; la solution, c'est là où les deux zones se recouvrent.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 206" role="img" aria-label="deux zones sur une droite graduée et leur partie commune" style="touch-action:none"></svg>
+      <div class="seg" style="flex-wrap:wrap;justify-content:center">${bouton("vz-s0", "⇄ sens ①")}${bouton("vz-l0", "① large / stricte")}${bouton("vz-s1", "⇄ sens ②")}${bouton("vz-l1", "② large / stricte")}</div>
+      ${range("vz-x", "x d'essai", -5, 7, 0.5, st.x)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const op = (c) => (c.s === ">" ? (c.l ? "≥" : ">") : c.l ? "≤" : "<");
+    const vrai = (i, x) => { const c = st.c[i], b = BD[i]; return c.s === ">" ? (c.l ? x >= b : x > b) : c.l ? x <= b : x < b; };
+    // solution : intervalle [lo ; hi] (bornes incluses ou non), ou null si vide
+    const sol = () => { let lo = -Infinity, li = false, hi = Infinity, hi_ = false;
+      st.c.forEach((c, i) => { const b = BD[i]; if (c.s === ">") { if (b > lo || (b === lo && !c.l)) { lo = b; li = c.l; } } else if (b < hi || (b === hi && !c.l)) { hi = b; hi_ = c.l; } });
+      return lo < hi || (lo === hi && li && hi_) ? { lo, li, hi, hi: hi, hi_ } : null; };
+    const ecrit = (S) => (!S ? "∅" : (S.lo === -Infinity ? "]−∞" : (S.li ? "[" : "]") + nb(S.lo)) + " ; " + (S.hi === Infinity ? "+∞[" : nb(S.hi) + (S.hi_ ? "]" : "[")));
+    const ctl = { st, kind: "zones", vrai, sol, ecrit, BD };
+    const draw = () => {
+      let g = "";
+      const cols = [BLEU, OR], ys = [44, 96];
+      st.c.forEach((c, i) => { const b = BD[i], x0 = c.s === ">" ? X(b) : 16, x1 = c.s === ">" ? 304 : X(b), y = ys[i];
+        g += `<rect x="${x0.toFixed(1)}" y="${y}" width="${(x1 - x0).toFixed(1)}" height="22" class="vz-zone" data-i="${i}" style="fill:${cols[i]};fill-opacity:.3"/>`;
+        g += `<path d="M${c.s === ">" ? 304 : 16},${y + 11} l${c.s === ">" ? -9 : 9},-7 v14 z" style="fill:${cols[i]}"/>`;
+        g += `<circle cx="${X(b)}" cy="${y + 11}" r="5.5" style="fill:${c.l ? cols[i] : "#fff"};stroke:${cols[i]};stroke-width:2.5"/>`;
+        g += L(X(b), y + 22, X(b), yl, "f-grid", 1, "3 3");
+        const tx = c.s === ">" ? cl((X(b) + 304) / 2, 70, 260) : cl((16 + X(b)) / 2, 50, 260);
+        g += TC(tx, y - 5, `${["①", "②"][i]} x ${op(c)} ${nb(b)}`, 13.5, i ? ORF : BLEU, 800); });
+      // droite graduée et solution
+      for (let v = -5; v <= 7; v++) g += L(X(v), yl - 4, X(v), yl + 4, "f-line", 1) + T(X(v), yl + 17, nb(v), "middle", BD.includes(v) ? 11 : 9.5, BD.includes(v) ? "f-txt" : "f-txt muted");
+      g += L(16, yl, 304, yl, "f-line", 1.3);
+      const S = sol();
+      if (S) { const a = S.lo === -Infinity ? 16 : X(S.lo), b = S.hi === Infinity ? 304 : X(S.hi);
+        g += `<line x1="${a}" y1="${yl}" x2="${b}" y2="${yl}" class="vz-sol" data-lo="${S.lo}" data-hi="${S.hi}" style="stroke:${VERT};stroke-width:7;stroke-linecap:butt"/>`;
+        if (S.lo > -Infinity) g += `<circle cx="${a}" cy="${yl}" r="5" style="fill:${S.li ? VERT : "#fff"};stroke:${VERT};stroke-width:2.5"/>`;
+        if (S.hi < Infinity && S.hi !== S.lo) g += `<circle cx="${b}" cy="${yl}" r="5" style="fill:${S.hi_ ? VERT : "#fff"};stroke:${VERT};stroke-width:2.5"/>`; }
+      else g += TC(160, yl - 9, "aucune partie commune", 11.5, ROUGE, 800);
+      // x d'essai
+      const v0 = vrai(0, st.x), v1 = vrai(1, st.x);
+      g += L(X(st.x), 30, X(st.x), yl, "f-line", 1.6, "2 2") + poig("x", X(st.x), yl);
+      svg.innerHTML = g;
+      const lampe = (v) => `<b style="color:${v ? VERT : ROUGE}">${v ? "vraie ✓" : "fausse ✗"}</b>`;
+      const fin = st.cas.length >= 3;
+      out.innerHTML = `<div>x = ${nb(st.x)} : ① ${lampe(v0)}, ② ${lampe(v1)} → ${v0 && v1 ? `<b style="color:${VERT}">solution</b>` : "pas solution"}</div>`
+        + `<div>x ${op(st.c[0])} ${nb(BD[0])} et x ${op(st.c[1])} ${nb(BD[1])} : S = <b class="vz-v">${ecrit(S)}</b></div>`
+        + (fin ? `<div class="small vz-fin"><b>La solution d'un système, c'est la partie commune des zones de chaque condition.</b> Elle peut être un intervalle, une seule des deux zones (l'autre la contient), ou vide. Point plein : borne comprise (≤, ≥) ; point vide : exclue.</div>`
+          : `<div class="small muted">Retourne le sens d'une condition (⇄) : que devient la partie commune ?</div>`);
+      if (+rx.value !== st.x) rx.value = st.x;
+    };
+    const note = () => { const k = st.c.map((c) => c.s).join(""); if (!st.cas.includes(k)) st.cas.push(k); };
+    const sens = (i) => { st.c[i].s = st.c[i].s === ">" ? "<" : ">"; note(); draw(); };
+    const large = (i) => { st.c[i].l = !st.c[i].l; draw(); };
+    const set = (x) => { st.x = cl(Math.round(+x * 2) / 2, -5, 7); draw(); };
+    [0, 1].forEach((i) => { box.querySelector(".vz-s" + i).onclick = () => sens(i); box.querySelector(".vz-l" + i).onclick = () => large(i); });
+    rx.addEventListener("input", () => set(rx.value)); poignees(svg, (id, x) => set((x - 30) / 22 - 5));
+    Object.assign(ctl, { set, sens, large }); note(); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { zones });
 })();
