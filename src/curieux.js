@@ -2505,6 +2505,23 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Probabilité (en %, au dixième)", value: v, round: 0.1 },
         reveal: "Aire de la cible : " + M("\\pi \\cdot " + n + "^2") + " ; aire de l'anneau extérieur : " + M("\\pi \\cdot (" + n + "^2 - " + (n - 1) + "^2) = \\pi \\cdot " + (2 * n - 1)) + ". Probabilité : " + M("\\frac{" + (2 * n - 1) + "}{" + n * n + "} \\approx " + N(v / 100, 3)) + ", soit " + pc(v) + ", contre " + pc(Math.round(1000 / (n * n)) / 10) + " seulement pour le centre. Les anneaux extérieurs sont bien plus grands qu'ils n'en ont l'air." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 26) =====================
+  add({ key: "chasse", fam: "quotidien", uses: ["decmul"], outil: "la multiplication : litres par chasse × chasses par jour × personnes × jours.",
+    make() {
+      const l = pk([6, 9]), c = pk([4, 5]), p = pk([3, 4, 5]), v = l * c * p * 365;
+      return { titre: "La chasse d'eau", q: "Une chasse d'eau utilise environ " + M(l + "\\ \\text{L}") + ". Dans une famille de " + p + " personnes, chacun tire la chasse environ " + c + " fois par jour.",
+        bet: { q: "Combien de litres d'eau potable partent ainsi en un an ?", choices: ["Quelques centaines", "Des dizaines de milliers", "Des millions"], good: 1 },
+        calc: { label: "Litres par an", value: v },
+        reveal: "Par jour : " + M(l + " \\cdot " + c + " \\cdot " + p + " = " + l * c * p) + " L. Par an : " + M(l * c * p + " \\cdot 365 = " + N(v)) + " L, de quoi remplir " + (v > 30000 ? "plus de " + Math.floor(v / 150) + " baignoires" : "environ " + Math.round(v / 150) + " baignoires") + ". Une chasse à double touche (3 L ou 6 L) en économise une bonne partie." };
+    } });
+  add({ key: "puce", fam: "fermi", uses: ["prop"], outil: "la proportionnalité : on garde le même rapport « saut ÷ taille » en changeant d'échelle.",
+    make() {
+      const t = pk([2, 3]), s = pk([20, 25, 30]), h = pk([150, 160, 170]), r = (s * 10) / t, v = Math.round((r * h) / 100);
+      return { titre: "Sauter comme une puce", q: "Une puce mesure environ " + M(t + "\\ \\text{mm}") + " et peut sauter jusqu'à " + M(s + "\\ \\text{cm}") + " de long. Tu mesures " + M(h + "\\ \\text{cm}") + ". Si tu sautais aussi loin qu'une puce, en proportion de ta taille…",
+        bet: { q: "Jusqu'où sauterais-tu ?", choices: ["Une dizaine de mètres", "Entre 50 et 300 mètres", "Plus d'un kilomètre"], good: 1 },
+        calc: { label: "Longueur du saut (en m)", value: v, range: [v - 2, v + 2] },
+        reveal: M(s + "\\ \\text{cm} = " + s * 10 + "\\ \\text{mm}") + " : la puce saute " + M(s * 10 + " \\div " + t + (Number.isInteger(r) ? " = " : " \\approx ") + N(r, 1)) + " fois sa taille. Pour toi : " + M(N(r, 1) + " \\cdot " + N(h / 100) + " \\approx " + v) + " m, la longueur d'un terrain de football ou plus !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
