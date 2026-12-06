@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -108,6 +108,8 @@ VISU.lesson.pythrec = "charniere";
 VISU.lesson.denombr = "tenues";
 // 06.12 (lot 5) : aire de la pyramide (airepyr : 11e CO) : le triangle rectangle caché
 VISU.lesson.airepyr = "apotheme";
+// 06.12 (lot 5) : quadrilatères particuliers (quadri : 9e CO, 5e France) : ce sont les diagonales qui décident
+VISU.lesson.quadri = "diagonales";
 Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
   get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
 
@@ -5314,4 +5316,58 @@ VISU._h = (() => {
     Object.assign(ctl, { bouge, compter, set: (x) => bouge("b", x, st.b[1]) }); note(); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { reunion });
+
+  // ---------- L5-10. Quadrilatères : ce sont les diagonales qui décident (quadri : 9e CO, 5e France) ----------
+  // Deux diagonales [AC] (bleue) et [BD] (orange), extrémités à déplacer sur un quadrillage (poignées). Le quadrilatère ABCD
+  // se dessine ; trois propriétés s'allument : même milieu, même longueur, perpendiculaires ; le nom suit (parallélogramme,
+  // rectangle, losange, carré). Défi : fabriquer les quatre. Aucune longueur ni aucun angle affichés (défis : losange de
+  // périmètre 36, angle de 70°, AC = 13 et OB).
+  const NOMS = ["parallélogramme", "rectangle", "losange", "carré"];
+  const diagonales = (box) => {
+    const u = 22, X = (x) => 28 + x * u, Y = (y) => 212 - y * u;
+    const st = { A: [1, 2], C: [10, 6], B: [7, 1], D: [3, 8], faits: [] };
+    box.innerHTML = `<p class="vz-sens">Ce sont les diagonales qui décident : même milieu, même longueur, perpendiculaires.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 232" role="img" aria-label="quadrilatère et ses deux diagonales sur un quadrillage" style="touch-action:none"></svg>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out");
+    const props = () => { const { A, B, C, D } = st, ac = [C[0] - A[0], C[1] - A[1]], bd = [D[0] - B[0], D[1] - B[1]];
+      const cr = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+      const coupe = cr(A, C, B) * cr(A, C, D) < 0 && cr(B, D, A) * cr(B, D, C) < 0;
+      const mil = A[0] + C[0] === B[0] + D[0] && A[1] + C[1] === B[1] + D[1], lon = ac[0] ** 2 + ac[1] ** 2 === bd[0] ** 2 + bd[1] ** 2, per = ac[0] * bd[0] + ac[1] * bd[1] === 0;
+      const nom = !coupe ? null : mil ? (lon && per ? "carré" : lon ? "rectangle" : per ? "losange" : "parallélogramme") : "quadrilatère quelconque";
+      return { coupe, mil, lon, per, nom }; };
+    const ctl = { st, kind: "diagonales", props, NOMS };
+    const tick = (p, q, n) => { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(...d), nn = [-d[1] / l, d[0] / l], t = [d[0] / l, d[1] / l]; let g = "";
+      for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 4; g += seg([m[0] + t[0] * o - nn[0] * 6, m[1] + t[1] * o - nn[1] * 6], [m[0] + t[0] * o + nn[0] * 6, m[1] + t[1] * o + nn[1] * 6], "var(--ink)", 1.6, "", "vz-tick"); } return g; };
+    const draw = () => {
+      const pr = props(), P4 = ["A", "B", "C", "D"].map((k) => [X(st[k][0]), Y(st[k][1])]), [A, B, C, D] = P4;
+      let g = "";
+      for (let v = 0; v <= 12; v++) g += L(X(v), Y(0), X(v), Y(8), "f-grid", 0.7);
+      for (let v = 0; v <= 8; v++) g += L(X(0), Y(v), X(12), Y(v), "f-grid", 0.7);
+      g += `<polygon points="${P(P4)}" class="vz-quad" style="fill:${pr.nom && pr.nom !== "quadrilatère quelconque" ? VERT : "#8e9aa6"};fill-opacity:.14;stroke:var(--ink);stroke-width:2;stroke-linejoin:round"/>`;
+      g += seg(A, C, BLEU, 3) + seg(B, D, OR, 3);
+      if (pr.coupe) { // point d'intersection O des diagonales
+        const d1 = [C[0] - A[0], C[1] - A[1]], d2 = [D[0] - B[0], D[1] - B[1]], den = d1[0] * d2[1] - d1[1] * d2[0], t = ((B[0] - A[0]) * d2[1] - (B[1] - A[1]) * d2[0]) / den, O = [A[0] + t * d1[0], A[1] + t * d1[1]];
+        if (pr.mil) { const n1 = 1, n2 = pr.lon ? 1 : 2; g += tick(A, O, n1) + tick(O, C, n1) + tick(B, O, n2) + tick(O, D, n2); }
+        if (pr.per) { const a = [d1[0] / Math.hypot(...d1), d1[1] / Math.hypot(...d1)], b = [d2[0] / Math.hypot(...d2), d2[1] / Math.hypot(...d2)], q = 9;
+          g += `<path d="M${(O[0] + a[0] * q).toFixed(1)},${(O[1] + a[1] * q).toFixed(1)} l${(b[0] * q).toFixed(1)},${(b[1] * q).toFixed(1)} l${(-a[0] * q).toFixed(1)},${(-a[1] * q).toFixed(1)}" class="vz-droit" style="fill:none;stroke:var(--ink);stroke-width:1.5"/>`; }
+        g += pt(O, 3.5, "var(--ink)"); }
+      const G = [(A[0] + B[0] + C[0] + D[0]) / 4, (A[1] + B[1] + C[1] + D[1]) / 4];
+      ["A", "B", "C", "D"].forEach((k, i) => { const p = P4[i], d = [p[0] - G[0], p[1] - G[1]], l = Math.hypot(...d) || 1;
+        g += TC(cl(p[0] + (d[0] / l) * 15, 10, 310), cl(p[1] + (d[1] / l) * 15 + 4, 13, 228), k, 12.5, i % 2 ? ORF : BLEU, 800); });
+      ["A", "B", "C", "D"].forEach((k, i) => (g += poig(k, P4[i][0], P4[i][1])));
+      svg.innerHTML = g;
+      const ch = (v, t) => `<span style="white-space:nowrap;color:${v ? VERT : "#8e9aa6"};font-weight:${v ? 800 : 500}">${v ? "✓" : "✗"} ${t}</span>`;
+      const tous = NOMS.every((n) => st.faits.includes(n));
+      out.innerHTML = `<div>${ch(pr.mil, "même milieu")} · ${ch(pr.lon, "même longueur")} · ${ch(pr.per, "perpendiculaires")}</div>`
+        + `<div>ABCD : <b class="vz-v">${pr.nom || "les diagonales ne se coupent pas"}</b>${pr.nom ? "" : " (pas un quadrilatère convexe)"}</div>`
+        + (tous ? `<div class="small vz-fin"><b>Même milieu → parallélogramme ; et même longueur → rectangle ; et perpendiculaires → losange ; les trois → carré.</b> Un carré est donc à la fois un rectangle et un losange.</div>`
+          : `<div class="small">Fabrique : ${NOMS.map((n) => `<span style="white-space:nowrap">${st.faits.includes(n) ? "☑" : "☐"} ${n}</span>`).join(", ")}. Déplace les extrémités des diagonales.</div>`);
+    };
+    const place = (k, x, y) => { const p = [cl(Math.round(+x), 0, 12), cl(Math.round(+y), 0, 8)]; if (["A", "B", "C", "D"].some((j) => j !== k && st[j][0] === p[0] && st[j][1] === p[1])) return false;
+      st[k] = p; const n = props().nom; if (NOMS.includes(n) && !st.faits.includes(n)) st.faits.push(n); draw(); return true; };
+    poignees(svg, (id, x, y) => place(id, (x - 28) / u, (212 - y) / u));
+    Object.assign(ctl, { place, set: (x) => place("A", x, st.A[1]) }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { diagonales });
 })();
