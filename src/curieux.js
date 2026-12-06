@@ -2244,6 +2244,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Longueur de ruban (en cm)", value: v },
         reveal: "Tour dans la longueur : " + M("2 \\cdot (" + L + " + " + h + ") = " + 2 * (L + h)) + " cm. Tour dans la largeur : " + M("2 \\cdot (" + l + " + " + h + ") = " + 2 * (l + h)) + " cm. Avec le nœud : " + M(2 * (L + h) + " + " + 2 * (l + h) + " + " + n + " = " + v) + " cm. La hauteur compte deux fois, une par tour !" };
     } });
+  // ===================== 06.12 soir (session principale, lot 16) =====================
+  add({ key: "abeilles", fam: "fermi", uses: ["decdiv"], outil: "la division : nombre d'abeilles = masse de miel ÷ masse produite par une abeille, dans la même unité.",
+    make() {
+      const p = pk([250, 500, 1000]), a = pk([0.5, 0.8]), v = Math.round(p / a);
+      return { titre: "Un pot de miel", q: "Pendant toute sa vie, une abeille ouvrière produit environ " + M(N(a) + "\\ \\text{g}") + " de miel. Tu achètes un pot de " + M(N(p) + "\\ \\text{g}") + ".",
+        bet: { q: "Combien d'abeilles ont travaillé toute leur vie pour ce pot ?", choices: ["Une dizaine", "Plusieurs centaines ou plus", "Plus d'un million"], good: 1 },
+        calc: { label: "Nombre d'abeilles", value: v },
+        reveal: M(N(p) + " \\div " + N(a) + (Number.isInteger(p / a) ? " = " : " \\approx ") + N(v)) + " abeilles, et chacune visite des centaines de fleurs par jour. Une cuillère à café de miel (environ 7 g), c'est déjà le travail de " + T(Math.round(7 / a)) + " abeilles." };
+    } });
+  add({ key: "bambou", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : croissance par heure = croissance par jour ÷ 24.",
+    make() {
+      const d = pk([72, 90, 96]), v = Math.round((d / 24) * 100) / 100;
+      return { titre: "Regarder pousser le bambou", q: "Certains bambous géants poussent d'environ " + M(N(d) + "\\ \\text{cm}") + " par jour, à la saison de croissance. On dit souvent qu'on « ne voit pas l'herbe pousser »…",
+        bet: { q: "De combien pousse ce bambou en une heure ?", choices: ["De quelques millimètres", "De quelques centimètres", "De plus de 10 cm"], good: 1 },
+        calc: { label: "Croissance en une heure (en cm, au centième)", value: v, round: 0.01 },
+        reveal: M(N(d) + " \\div 24 = " + N(v)) + " cm par heure, soit environ " + M(N(Math.round(d / 24 / 60 * 100) / 10, 1) + "\\ \\text{mm}") + " par minute. Avec de la patience et une règle, on le voit vraiment grandir !" };
+    } });
+  add({ key: "triangles", fam: "enigme", uses: [], outil: "le dénombrement organisé : on compte les triangles pointe en haut, puis pointe en bas, taille par taille.",
+    make() {
+      const n = pk([2, 3, 4]), v = Math.floor((n * (n + 2) * (2 * n + 1)) / 8);
+      return { titre: "Combien de triangles ?", q: "Un grand triangle équilatéral est découpé en petits triangles équilatéraux : chaque côté est partagé en " + n + " segments égaux, ce qui donne " + n * n + " petits triangles. On compte <b>tous</b> les triangles visibles, petits et grands, pointe en haut ou en bas.",
+        bet: { q: "Combien y en a-t-il ?", choices: ["Exactement " + n * n, "Plus de " + n * n + ", mais pas le double", "Plus du double de " + n * n], good: v > 2 * n * n ? 2 : 1 },
+        calc: { label: "Nombre total de triangles", value: v },
+        reveal: "En comptant taille par taille, et sans oublier les triangles pointe en bas, on trouve " + v + " triangles. La formule (pour un côté partagé en n) : " + M("\\frac{n(n+2)(2n+1)}{8}") + ", arrondi à l'entier inférieur. Le grand triangle lui-même compte aussi !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
