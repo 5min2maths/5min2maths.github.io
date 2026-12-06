@@ -254,3 +254,39 @@ et les largeurs valaient 0, dans360 et chev ne voyaient rien. Boîte remise dans
 corrigés (#v-exactes « 1 » rogné en bas ; #v-decale étiquettes superposées). tests/visu_fr.html : leçons du lot 5 en profil
 suisse (toutes les sources, graphefct est dans ch1c_trous.js) et françaises (ineq2, tauxvar 1re ; racinv, probaxiomes 2nde ;
 quadri 5e), « × » en France et « · » en Suisse.
+
+## Lot 6 (06.12 soir, « encore plus de visualisations ») — branche agent/app, À FUSIONNER le 07.12
+D'abord les « Plus tard » du lot 5, puis les « déjà couverts, à brancher » (vérifiés contre les défis : branchés seulement si
+aucune valeur des défis n'est affichée), puis des trous France. Captures (profils CH et FR) :
+`5min2maths-presentation/controle/visu_06-12_lot6/index.html`. Code : bloc « lot 6 » en fin de visu.js (paquet « v »), outils
+`VISU._h` / `VISU._h4` ; produit par profil (FX).
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-lagrange | C promené sur la courbe : la tangente devient parallèle à la corde AB (f'(c) = pente de la corde) ; bouton Rolle (f(a) = f(b), tangente horizontale), autre corde ; A et B déplaçables | derivth (3e Collège) |
+| #v-pythcercle | P tourne sur le cercle : le triangle rectangle x − a, y − b, r ; la somme des carrés reste r² ; centre et rayon réglables | cercle, cart (2e Collège ; 2nde et 1re France) |
+| #v-champ | champ de pentes ; on lâche un bouchon (y(0)) et la solution suit le courant ; y' = −0,8y + 4 (équilibre y = 5) et y' = 0,4y | eqdiff (4e Collège, Tle France) |
+| #v-pizza | polygone régulier = pizza de n parts : angle au centre 360° ÷ n ; parts écartées : deux angles de base se rejoignent au sommet = 180° − 360° ÷ n | polyreg (10e CO) |
+| #v-deroule | prisme (base 3-4-5) ou cylindre (r = 2) qu'on déroule : rectangle périmètre × hauteur | airelat (10e CO) |
+| #v-kashi | charnière : deux côtés (7 et 5) et l'angle γ ; la hauteur (aire = ½ · a · b · sin γ) et le troisième côté (Al-Kashi, correction −2ab · cos γ qui change de signe) | triaire, sinlaw (2e Collège) |
+| #v-regleh | règle horizontale y = k : combien d'antécédents ? injective si jamais deux points | bijection (2e Collège) |
+| #v-compas | planter des points : sur le cercle (OM = r), dedans (disque), dehors | cercle6 (6e France) |
+| #v-hauteurs | trois choix de base, trois hauteurs, une seule aire ; A déplaçable (x ∈ [0 ; 9], pied dans le cadre) | hauteurs5 (5e France) |
+| #v-camembert | effectifs → parts de 360° (angle = effectif ÷ total × 360°) | statfreq (5e France) |
+
+### Branchements de visualisations existantes
+compo → #v-tuyaux et ineqgraph → #v-signe (paquet 12s : 2e Collège, Tle France pour compo) ; fracper → #v-restes (9e CO) et
+varalea → #v-equilibre (paquet 11 : 4e Collège, 1re France). Écartés : **homog** (#v-decale n'a ni 1/x ni asymptote),
+**asymptotes** (#v-limite affiche y = 2, réponse d'un défi).
+
+### Écartés ou reportés (lot 6)
+- Espace 3e Collège (vect3d, plans, droite3d) : 3D lourde, reporté.
+- Leçons du lycée français à défis générés au hasard (mode « guide », tauxevol…) : non vérifiables contre les défis.
+- optim, variations, mediatrice, symax : la leçon se manipule déjà (le « Manipule » est le geste).
+
+### Tests
+tests/visu.html (bloc « lot 6 », L6-1 à L6-10) : chaque valeur recalculée sur le dessin (pente de la tangente = pente de la corde,
+somme des carrés = r², pente du champ en angle < 0,03 rad, angles du polygone, périmètre et aire déroulés, Al-Kashi, antécédents,
+distances au centre, aires égales des trois bases, angles du camembert) ; dansSvg, chev, 360 px ; branchements vérifiés.
+tests/visu_fr.html : 8 leçons françaises et 13 suisses du lot 6, « × » / « · » par profil (eqdiff FR et CH, triaire).

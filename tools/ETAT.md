@@ -7,6 +7,16 @@ La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 Dernière mise à jour : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+## /app 06.12 soir — visualisations, lot 6 (branche agent/app, À FUSIONNER le 07.12 ; rapport `archive/app_visu_06-12_lot6.md`)
+- Dix visualisations nouvelles, un commit chacune, après « Devine » : #v-lagrange (derivth 3e Collège), #v-pythcercle (cercle,
+  cart : 2e Collège, 2nde et 1re FR), #v-champ (eqdiff : 4e Collège, Tle FR), #v-pizza (polyreg 10e), #v-deroule (airelat 10e),
+  #v-kashi (triaire, sinlaw 2e Collège), #v-regleh (bijection 2e Collège), #v-compas (cercle6 6e FR), #v-hauteurs (hauteurs5
+  5e FR), #v-camembert (statfreq 5e FR). Branchés après vérification des défis : compo → tuyaux, ineqgraph → signe, fracper →
+  restes, varalea → equilibre ; écartés : homog, asymptotes ; espace 3e Collège reporté. Détail : tools/visualisations.md § « Lot 6 ».
+  Planche : `5min2maths-presentation/controle/visu_06-12_lot6/index.html` (**à montrer à l'enseignant**).
+- Tests visu.html et visu_fr.html verts (texte dans le viewBox, chevauchements, 360 px, × / · par profil). Poids : non relevé
+  (plafonds réglés à la fusion).
+
 ## /app 06.12 — option « Plus de défi » (branche agent/app, À FUSIONNER avec le lot 5 ; rapport `archive/app_plusdefi_06-12.md`)
 - Réglages, carte « Mes questions » : « Plus de défi » Non / Oui, Non par défaut, une phrase ; rien à l'inscription ; clé
   `state.profile.plusDefi`. Moteur : +130 sur la cible (plan du jour, difficulty()), pas sur tadj ni les garde-fous ;
