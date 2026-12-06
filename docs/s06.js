@@ -133,7 +133,7 @@ guide: [GS("Le « − » devant la parenthèse multiplie chaque terme par " + M(
 
 VZ("diagr", 1,
 () => { const n = R.int(4, 8), m = R.pick([R.int(11, 19), R.int(11, 19) + 0.5]), v = r6(n * m);
-return QS("La moyenne de " + M(n) + " nombres est " + M(dec(m)) + ". Quelle est leur somme ?", v, "Moyenne = somme : effectif, donc somme = moyenne · effectif : " + M(dec(m) + " \\cdot " + n + " = " + dec(v)) + ".",
+return QS("La moyenne de " + M(n) + " nombres est " + M(dec(m)) + ". Quelle est leur somme ?", v, "Moyenne = somme ÷ effectif, donc somme = moyenne · effectif : " + M(dec(m) + " \\cdot " + n + " = " + dec(v)) + ".",
 { ctx: "v27-moy-somme", traps: [TRAP(r6(m / n), "On ne divise pas : la moyenne est la somme divisée par l'effectif, donc la somme est la moyenne MULTIPLIÉE par l'effectif."), TRAP(r6(m + n), "On multiplie la moyenne par le nombre de valeurs.")],
 guide: [GS("Moyenne = somme : " + n + ". Donc somme = moyenne · " + n + " = ?", v, M(dec(m) + " \\cdot " + n + " = " + dec(v)) + ".")] }); },
 () => { const C = R.pick([["vélo", "Pendant cinq jours, Noé note la distance parcourue à vélo", "km", "Quelle distance a-t-il parcourue en moyenne par jour (en km) ?", [4, 25]], ["lecture", "Pendant cinq soirs, Lina note le temps passé à lire", "min", "Combien de minutes a-t-elle lu en moyenne par soir ?", [10, 45]], ["saut", "Aux cinq essais du saut en longueur, Sam mesure ses sauts", "cm", "Quelle est la longueur moyenne de ses sauts (en cm) ?", [260, 340]]]);
@@ -501,7 +501,7 @@ VZ("trigrel", 2,
 return QS("Dans un triangle rectangle, un angle aigu " + M("\\alpha") + " vérifie " + M("\\cos\\alpha = \\frac{" + a + "}{" + h + "}") + ". Calcule " + M("\\tan\\alpha") + " (fraction acceptée).", o / a,
 "Côté adjacent " + M(a) + ", hypoténuse " + M(h) + " : côté opposé " + M("\\sqrt{" + h * h + " - " + a * a + "} = " + o) + ". " + M("\\tan\\alpha = \\frac{" + o + "}{" + a + "}") + ".",
 { ctx: "v27-trig-tri", traps: [TRAP(a / o, "La tangente est opposé : adjacent, pas l'inverse."), TRAP(o / h, "C'est le sinus.")],
-guide: [GS("Côté opposé " + M("\\sqrt{" + h + "^2 - " + a + "^2}") + " = ?", o, M(o) + "."), GS(M("\\tan\\alpha") + " = opposé : adjacent ? (fraction acceptée)", o / a, M("\\frac{" + o + "}{" + a + "}") + ".")] }); })(),
+guide: [GS("Côté opposé " + M("\\sqrt{" + h + "^2 - " + a + "^2}") + " = ?", o, M(o) + "."), GS(M("\\tan\\alpha") + " = opposé ÷ adjacent ? (fraction acceptée)", o / a, M("\\frac{" + o + "}{" + a + "}") + ".")] }); })(),
 () => R.rand() < 0.5 ? GEN.trigrel(2) : (() => { const [o, a, h] = R.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17]]);
 return Object.assign(QS("L'angle " + M("\\alpha") + " est obtus (entre " + M("90°") + " et " + M("180°") + ") et " + M("\\sin\\alpha = \\frac{" + o + "}{" + h + "}") + ". Calcule " + M("\\cos\\alpha") + " (fraction acceptée).", -a / h,
 M("\\cos^2\\alpha = 1 - \\frac{" + o * o + "}{" + h * h + "} = \\frac{" + a * a + "}{" + h * h + "}") + " ; l'angle est obtus, donc le cosinus est négatif : " + M("\\cos\\alpha = -\\frac{" + a + "}{" + h + "}") + ".",

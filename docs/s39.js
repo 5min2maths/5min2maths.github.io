@@ -60,9 +60,14 @@ pts.x = tr([a + 2, 0, 0]); pts.y = tr([0, b + 2, 0]); pts.z = tr([0, 0, c + 1.6]
 for (const [k, v] of Object.entries(o.more || {})) pts[k] = tr(v);
 const edges = [["O", "x"], ["O", "y"], ["O", "z"], ["A", "B"], ["B", "C"], ["D", "E"], ["E", "F"], ["F", "G"], ["G", "D"], ["A", "E"], ["B", "F"], ["C", "G"]];
 const marks = o.noDims ? [] : [["O", "A", String(a), -10, 4], ["O", "C", String(b), 0, 14], ["O", "D", String(c), -10, 0]];
-return solid({ pts, edges, accent: o.accent || [], marks, dots: o.dots || [], labels: (o.labels || ["O", "A", "B", "C", "D", "E", "F", "G"]).concat(["x", "y", "z"]), lab: "pavé dans un repère de l'espace" });
+
+
+const sep = (k) => { const R2 = Object.values(pts).map((p) => [p[0] + k * p[1], p[2] + k * p[1]]); let m = Infinity; for (let i = 0; i < R2.length; i++) for (let j = i + 1; j < R2.length; j++) m = Math.min(m, Math.hypot(R2[i][0] - R2[j][0], R2[i][1] - R2[j][1])); return m; };
+const kk = [0.5 * Math.SQRT1_2, 0.55, 0.25].find((k) => sep(k) >= 0.9) || 0.5 * Math.SQRT1_2;
+return solid({ k: kk, pts, edges, accent: o.accent || [], marks, dots: o.dots || [], labels: (o.labels || ["O", "A", "B", "C", "D", "E", "F", "G"]).concat(["x", "y", "z"]), lab: "pavé dans un repère de l'espace" });
 };
 const dims = () => { const a = R.int(2, 6), b = R.int(2, 7), c = R.int(2, 5); return a === b && b === c ? [a, b + 1, c] : [a, b, c]; };
+globalThis.REP3D = { fig, dims, T3 };
 const RP = {
 1: [
 () => { const [a, b, c] = dims(), S = SOM(a, b, c), n = pk(["B", "E", "F", "G", "F"]), p = S[n];
@@ -143,7 +148,7 @@ lesson: ["Repère de l'espace", "Trois nombres pour situer un point : avant, dro
 ["Pavé \\(4 \\times 3 \\times 2\\) : sommet opposé \\(F(4 \\,;\\, 3 \\,;\\, 2)\\), centre \\((2 \\,;\\, 1{,}5 \\,;\\, 1)\\).", "\\(OF = \\sqrt{2^2 + 3^2 + 6^2} = 7\\) pour \\(F(2 \\,;\\, 3 \\,;\\, 6)\\)."],
 "L'ordre des coordonnées compte : \\((4 \\,;\\, 3 \\,;\\, 2)\\) et \\((3 \\,;\\, 4 \\,;\\, 2)\\) sont deux points différents."],
 comps: ["Lire les coordonnées d'un point de l'espace", "Calculer les coordonnées d'un milieu ou d'un centre", "Calculer une distance dans l'espace"],
-act: { retiens: { regle: "Un point de l'espace a trois coordonnées \\((x \\,;\\, y \\,;\\, z)\\) ; \\(z\\) est la hauteur. Distance à l'origine : \\(\\sqrt{x^2 + y^2 + z^2}\\).", exemple: ["Pavé posé à l'origine, de dimensions 4, 3 et 2 : le sommet opposé est \\(F(4 \\,;\\, 3 \\,;\\, 2)\\).", "\\(F(2 \\,;\\, 3 \\,;\\, 6)\\) : \\(OF = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "La distance n'est pas la somme des coordonnées." },
+act: { retiens: { regle: "Un point de l'espace a trois coordonnées \\((x \\,;\\, y \\,;\\, z)\\) ; \\(z\\) est la hauteur. Distance à l'origine : \\(\\sqrt{x^2 + y^2 + z^2}\\).", exemple: ["Pavé posé à l'origine, de dimensions 4, 3 et 2 : le sommet opposé est \\(F(4 \\,;\\, 3 \\,;\\, 2)\\).", "\\(F(2 \\,;\\, 3 \\,;\\, 6)\\) : \\(OF = \\sqrt{4 + 9 + 36} = 7\\).", "Milieu de \\([FG]\\) : moyenne des coordonnées, \\(\\left(\\frac{x_F + x_G}{2} \\,;\\, \\frac{y_F + y_G}{2} \\,;\\, \\frac{z_F + z_G}{2}\\right)\\).", "\\(K\\) milieu de \\([PQ]\\) : \\(Q = 2K - P\\) ; \\(P(3 \\,;\\, 0 \\,;\\, 0)\\), \\(K(2 \\,;\\, 1{,}5 \\,;\\, 2)\\) : \\(Q(1 \\,;\\, 3 \\,;\\, 4)\\)."], piege: "La distance n'est pas la somme des coordonnées." },
 predict: { q: "Combien de nombres faut-il pour situer un point dans une pièce (sol et hauteur) ?", choices: ["3", "2", "4"], good: 0, why: "Deux pour se placer sur le sol (avant, droite) et un pour la hauteur : (x ; y ; z)." },
 defis: ["Un pavé de dimensions 4 (selon x), 3 (selon y) et 2 (selon z) est posé à l'origine. Tape la hauteur z de son sommet opposé F.", "Pour \\(F(2 \\,;\\, 3 \\,;\\, 6)\\), tape la distance \\(OF\\)."],
 play: toi(["z est la dimension verticale", "OF² = 2² + 3² + 6²"], [W(2, "F(4 ; 3 ; 2) : z = 2, la hauteur du pavé."), W(7, "√(4 + 9 + 36) = √49 = 7.")]) } },

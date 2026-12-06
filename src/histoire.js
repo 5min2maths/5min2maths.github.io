@@ -1976,13 +1976,13 @@
     { t: "Événement", titre: "1850 : le franc suisse remplace des dizaines de monnaies", lien: "Nombres décimaux", ids: ["decdiv"], sys: "CH",
       txt: "Avant 1850, la Suisse était un casse-tête pour les voyageurs : chaque canton ou presque avait ses pièces, ses florins, ses batz, ses kreuzers, et il fallait sans cesse convertir. La loi fédérale du 7 mai 1850 crée une monnaie unique, le franc, divisé en 100 centimes, sur le modèle décimal du franc français. Des centaines de sortes de pièces sont retirées. Depuis, un seul calcul suffit, avec des nombres décimaux.",
       fig: () => svg(300, 100, `${[[70, 50, 32], [150, 52, 24], [215, 54, 18], [260, 56, 13]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" class="${i ? "f-soft" : "f-fill2"}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${r - 4}" fill="none" class="f-line" style="opacity:.5"/>`).join("")}`, "des pièces de monnaie"),
-      ex: () => { const n = pk([3, 4, 5, 6, 8]), p = r2(ri(12, 99) * 0.05 * n, 2), v = r2(p / n, 2);
+      ex: () => { const n = pk([3, 4, 5, 6, 8]); let k; do { k = ri(12, 99); } while (k === 20 || k === 40 || k === 60 || k === 80); const p = r2(k * 0.05 * n, 2), v = r2(p / n, 2);
         return { q: `${n} amis partagent une addition de ${dec(p, 2)} francs en parts égales. Combien paie chacun, en francs ?`, value: v,
           sol: `\\(${dec(p, 2)} \\div ${n} = ${dec(v, 2)}\\) francs.` }; } },
     { t: "Événement", titre: "1795 : le franc devient décimal", lien: "Nombres décimaux", ids: ["decdiv"], sys: "FR",
       txt: "Sous l'Ancien Régime, on comptait en livres, sous et deniers : 1 livre valait 20 sous et 1 sou 12 deniers. Faire un rendu de monnaie demandait des conversions compliquées. Le 15 août 1795, la Convention adopte le franc, divisé en 10 décimes et 100 centimes, en même temps que le système métrique. Les anciennes pièces circulent encore longtemps, mais désormais un prix s'écrit comme un nombre décimal, et une division se fait comme avec n'importe quel nombre.",
       fig: () => svg(300, 100, `${[[70, 50, 32], [150, 52, 24], [215, 54, 18], [260, 56, 13]].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" class="${i ? "f-soft" : "f-fill2"}" stroke="currentColor" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${r - 4}" fill="none" class="f-line" style="opacity:.5"/>`).join("")}`, "des pièces de monnaie"),
-      ex: () => { const n = pk([3, 4, 5, 6, 8]), p = r2(ri(12, 99) * 0.05 * n, 2), v = r2(p / n, 2);
+      ex: () => { const n = pk([3, 4, 5, 6, 8]); let k; do { k = ri(12, 99); } while (k === 20 || k === 40 || k === 60 || k === 80); const p = r2(k * 0.05 * n, 2), v = r2(p / n, 2);
         return { q: `${n} amis partagent une addition de ${dec(p, 2)} € en parts égales. Combien paie chacun, en euros ?`, value: v,
           sol: `\\(${dec(p, 2)} \\div ${n} = ${dec(v, 2)}\\) €.` }; } },
     { t: "Anecdote", titre: "Les cinq solides de Platon", lien: "Solides", ids: ["solides"], need: ["solides"],

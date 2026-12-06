@@ -1158,13 +1158,13 @@ const E = t.map(([op, v], i) => (i ? " " + op + " " : "") + sD(v)).join(""), E2 
 const pos = r6(t.reduce((a, [op, v]) => a + Math.max(0, op === "+" ? v : -v), 0)), neg = r6(t.reduce((a, [op, v]) => a + Math.min(0, op === "+" ? v : -v), 0));
 return Qv("Calcule (nombre décimal relatif) : " + MW(E), s, "On supprime les parenthèses (moins devant un négatif = plus) : " + M(E2) + ". Positifs : " + M(D(pos)) + " ; négatifs : " + M(D(neg)) + " ; total " + M(D(s)) + ".",
 { ctx: "dec-somme", guide: [GS("Retire les parenthèses : « − (−a) » devient « + a ». Somme des termes positifs ?", pos, M(D(pos)) + "."), GS("Somme des termes négatifs ?", neg, M(D(neg)) + "."), GS("Résultat ?", s, M(D(pos) + " + (" + D(neg) + ") = " + D(s)) + ".")],
-traps: [TR(r6(t.reduce((a, [, v]) => a + v, 0)), "Un « − » devant une parenthèse change le signe du nombre : " + M("-(-7{,}9) = +7{,}9") + "."), TR(-s, "Vérifie le signe : compare le total des positifs et celui des négatifs."), TR(r6(pos - neg), "Les négatifs se soustraient : positifs + négatifs.")] }); };
+traps: [TR(r6(t.reduce((a, [, v]) => a + v, 0)), "Un « − » devant une parenthèse change le signe du nombre : " + t.filter(([op]) => op === "-").map(([, v]) => M("-" + sD(v) + " = " + (v < 0 ? "+" : "-") + D(Math.abs(v)))).join(" et ") + ".") , TR(-s, "Vérifie le signe : compare le total des positifs et celui des négatifs."), TR(r6(pos - neg), "Les négatifs se soustraient : positifs + négatifs.")] }); };
 const relProduit = () => { const P0 = pk([[0.2, 5], [0.25, 4], [0.5, 2], [0.125, 8], [0.4, 25]]), P1 = pk([[100, 0.01], [400, 0.25], [20, 0.5], [0.04, 25], [300, 0.02]]);
 const fs = R.rand() < 0.5 ? [P0[0], P0[1], P1[0], P1[1], pk([3, 6, 30, 0.3, 7])] : [P0[0], P1[0], P0[1], pk([0.5, 2, 5]), P1[1], pk([3, 30, 0.3])];
 const sg = fs.map(() => (R.rand() < 0.5 ? -1 : 1)), v = r6(fs.reduce((a, f, i) => a * f * sg[i], 1)), nneg = sg.filter((x) => x < 0).length; if (!isFinite(v) || Math.abs(v) < 0.01 || Math.abs(v) > 1e5) return null;
-const E = fs.map((f, i) => sD(sg[i] * f)).join(" \\cdot "), av = Math.abs(v);
-return Qv("Calcule sans calculatrice (nombre décimal relatif) : " + MW(E), v, "Signe : " + nneg + " facteur" + (nneg > 1 ? "s" : "") + " négatif" + (nneg > 1 ? "s" : "") + ", donc " + (nneg % 2 ? "négatif" : "positif") + ". Valeur absolue : on groupe les facteurs qui donnent 1 ou 10 (" + M(D(P0[0]) + " \\cdot " + D(P0[1]) + " = " + D(r6(P0[0] * P0[1]))) + ") : " + M(D(av)) + ". Résultat " + M(D(v)) + ".",
-{ ctx: "dec-produit", guide: [GS("Combien de facteurs négatifs ? (pair → produit positif, impair → négatif)", nneg, nneg + " : produit " + (nneg % 2 ? "négatif" : "positif") + "."), GS("Groupe les facteurs astucieusement : " + M(D(P0[0]) + " \\cdot " + D(P0[1])) + " = ?", r6(P0[0] * P0[1]), M(D(r6(P0[0] * P0[1]))) + "."), GS("Valeur absolue du produit ?", av, M(D(av)) + "."), GS("Résultat (avec le signe) ?", v, M(D(v)) + ".")],
+const E = fs.map((f, i) => sD(sg[i] * f)).join(" \\cdot "), av = Math.abs(v), rest = fs.length === 5 ? [fs[4]] : [fs[3], fs[5]];
+return Qv("Calcule sans calculatrice (nombre décimal relatif) : " + MW(E), v, "Signe : " + nneg + " facteur" + (nneg > 1 ? "s" : "") + " négatif" + (nneg > 1 ? "s" : "") + ", donc " + (nneg % 2 ? "négatif" : "positif") + ". Valeur absolue : on groupe les facteurs deux par deux (" + M(D(P0[0]) + " \\cdot " + D(P0[1]) + " = " + D(r6(P0[0] * P0[1]))) + " et " + M(D(P1[0]) + " \\cdot " + D(P1[1]) + " = " + D(r6(P1[0] * P1[1]))) + ") : " + M(D(av)) + ". Résultat " + M(D(v)) + ".",
+{ ctx: "dec-produit", guide: [GS("Combien de facteurs négatifs ? (pair → produit positif, impair → négatif)", nneg, nneg + " : produit " + (nneg % 2 ? "négatif" : "positif") + "."), GS("Groupe les facteurs astucieusement : " + M(D(P0[0]) + " \\cdot " + D(P0[1])) + " = ?", r6(P0[0] * P0[1]), M(D(r6(P0[0] * P0[1]))) + "."), GS("Puis " + M(D(P1[0]) + " \\cdot " + D(P1[1])) + " = ?", r6(P1[0] * P1[1]), M(D(r6(P1[0] * P1[1]))) + "."),  GS("Valeur absolue du produit : " + M([r6(P0[0] * P0[1]), r6(P1[0] * P1[1])].concat(rest).map(D).join(" \\cdot ")) + " = ?", av, M(D(av)) + "."), GS("Résultat (avec le signe) ?", v, M(D(v)) + ".")],
 traps: [TR(-v, "Compte les facteurs négatifs : " + nneg + " (" + (nneg % 2 ? "impair → négatif" : "pair → positif") + ")."), TR(r6(v * 10), "Attention aux virgules : compte les décimales."), TR(r6(v / 10), "Attention aux virgules : compte les décimales.")] }); };
 const relDiv = (hard) => () => { const d = pk(hard ? [0.25, 0.125, 0.04, 0.05, 0.2] : [0.5, 0.25, 0.2, 0.1]), k = hard ? pk([3, 6, 12, 15, 30, 75]) : pk([2, 3, 4, 6, 8]), a = r6(k * (hard ? pk([10, 100, 0.1]) : 10)), sa = pk([-1, 1]), sd = sa === 1 ? -1 : pk([-1, 1]), v = r6((sa * a) / (sd * d));
 if (!Number.isInteger(v) && !hard) return null; if (Math.abs(v) > 1e5 || Math.abs(v) < 1) return null;
@@ -1191,7 +1191,7 @@ traps: [TR(-qv(x), "« − » devant une fraction négative donne « + » : " + 
 const puissFrac = () => { const [a, b] = pk([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [1, 3], [5, 6]]), k = pk([29, 17, 13, 11, 7, 9, 12, 15]), e = pk([2, 3]), sgn = e === 3 && R.rand() < 0.4 ? -1 : 1, x = rq(sgn * a ** e, b ** e);
 return QF("Calcule." + IRR + " " + M("\\left(" + (sgn < 0 ? "-" : "") + "\\frac{" + a * k + "}{" + b * k + "}\\right)^" + e), x, "On simplifie d'abord : " + M("\\frac{" + a * k + "}{" + b * k + "} = \\frac{" + a + "}{" + b + "}") + " (par " + k + "), puis " + M("\\left(" + (sgn < 0 ? "-" : "") + "\\frac{" + a + "}{" + b + "}\\right)^" + e + " = " + qT(x)) + ".",
 { ctx: "puiss-frac", guide: [GS("Simplifie la fraction " + M("\\frac{" + a * k + "}{" + b * k + "}") + " : numérateur de la fraction irréductible ?", a, M("\\frac{" + a + "}{" + b + "}") + " (on divise par " + k + ")."), GS("Élève à la puissance " + e + " : résultat ?", qv(x), M(qT(x)) + ".")],
-traps: [TR(qv(rq(sgn * a * e, b * e)), "Une puissance n'est pas un produit par l'exposant : " + M("\\left(\\frac{a}{b}\\right)^" + e + " = \\frac{a^" + e + "}{b^" + e + "}") + "."), TR(-qv(x), "Une puissance impaire d'un nombre négatif est négative ; paire : positive.")] }); };
+traps: [TR(sgn * a / b, "Tu as simplifié, mais oublié d'élever à la puissance " + e + " : " + M("\\left(\\frac{a}{b}\\right)^" + e + " = \\frac{a^" + e + "}{b^" + e + "}") + "."), sgn < 0 ? TR(-qv(x), "Une puissance impaire d'un nombre négatif est négative.") : null].filter(Boolean)  }); };
 const etagee2 = () => { const [A, B, C] = pk([[[45, 8], [27, 4], [16, 15]], [[35, 6], [14, 3], [9, 10]], [[21, 4], [7, 2], [8, 9]], [[28, 9], [7, 3], [3, 8]], [[27, 10], [9, 5], [10, 21]], [[25, 12], [15, 8], [9, 20]]]), w = pk([1, 2, 3]);
 const q1 = qd(A, B), pr = qm(q1, C), x = qs([w, 1], pr); if (x[1] > 60 || Math.abs(x[0]) > 200) return null;
 return QF("Calcule." + IRR + " " + M(w + " - \\dfrac{\\frac{" + A[0] + "}{" + A[1] + "}}{\\frac{" + B[0] + "}{" + B[1] + "}} \\cdot \\frac{" + C[0] + "}{" + C[1] + "}"), x, "Le quotient d'abord : " + M("\\frac{" + A[0] + "}{" + A[1] + "} \\cdot \\frac{" + B[1] + "}{" + B[0] + "} = " + qT(q1)) + " ; puis " + M(qT(q1) + " \\cdot \\frac{" + C[0] + "}{" + C[1] + "} = " + qT(pr)) + " ; enfin " + M(w + " - " + qP(pr) + " = " + qT(x)) + ".",
@@ -1224,7 +1224,7 @@ traps: [TR(qv(op === "+" ? qa(qm(rq(Math.round(qv(f) * 10), 10), rq(p, 100)), rq
 const perQuot = () => { let a, b, c; do { [a, b, c] = [pk(PER), pk(PER), pk(PER.slice(3, 8))]; } while (a === b || qv(a[0]) <= qv(b[0]));
 const x = qd(qs(a[0], b[0]), c[0]); if (x[1] > 30) return null;
 return QF("Calcule." + IRR + " " + M("\\dfrac{" + a[1] + " - " + b[1] + "}{" + c[1] + "}"), x, M(a[1] + " = " + qT(a[0])) + ", " + M(b[1] + " = " + qT(b[0])) + ", " + M(c[1] + " = " + qT(c[0])) + " ; " + M("\\dfrac{" + qT(qs(a[0], b[0])) + "}{" + qT(c[0]) + "} = " + qT(x)) + ".",
-{ ctx: "per-quot", guide: [GS("Écris " + M(c[1]) + " en fraction irréductible : dénominateur ?", c[0][1], M(c[1] + " = " + qT(c[0])) + "."), GS("Différence du numérateur, en fraction :", qv(qs(a[0], b[0])), M(qT(qs(a[0], b[0]))) + "."), GS("Quotient ?", qv(x), M(qT(x)) + ".")],
+{ ctx: "per-quot", guide: [GS("Écris " + M(a[1]) + " en fraction irréductible :", qv(a[0]), M(a[1] + " = " + qT(a[0])) + " (avec " + M("x = " + a[1]) + ", " + M("10x - x") + " est entier)."), GS("Écris " + M(b[1]) + " en fraction irréductible :", qv(b[0]), M(b[1] + " = " + qT(b[0])) + "."), GS("Numérateur : " + M(qT(a[0]) + " - " + qT(b[0])) + " = ?", qv(qs(a[0], b[0])), M(qT(qs(a[0], b[0]))) + "."), GS("Écris " + M(c[1]) + " en fraction irréductible :", qv(c[0]), M(c[1] + " = " + qT(c[0])) + "."), GS("Quotient " + M("\\dfrac{" + qT(qs(a[0], b[0])) + "}{" + qT(c[0]) + "}") + " ?", qv(x), M(qT(x)) + ".")] ,
 traps: [TR(r6((Math.round(qv(a[0]) * 10) / 10 - Math.round(qv(b[0]) * 10) / 10) / (Math.round(qv(c[0]) * 10) / 10)), "Les nombres sont périodiques : passe par les fractions, pas par des décimaux arrondis."), TR(qv(qm(qs(a[0], b[0]), c[0])), "Diviser par une fraction, c'est multiplier par son inverse.")] }); };
 
 
@@ -1252,7 +1252,7 @@ const man = r6(fac[0] * fac[1] * big), tot = es.reduce((a, b) => a + b, 0), v = 
 const T = D(fac[0]) + " \\cdot 10^{" + es[0] + "} \\cdot " + D(fac[1]) + " \\cdot 10^{" + es[1] + "} \\cdot 10^{" + es[2] + "} \\cdot " + D(big) + " \\cdot 10^{" + es[3] + "}";
 return Object.assign(Qv("Calcule sans calculatrice et donne le résultat en notation scientifique : " + MW(T), v, "Les nombres : " + M(D(fac[0]) + " \\cdot " + D(fac[1]) + " \\cdot " + D(big) + " = " + D(man) + " = " + D(m) + " \\cdot 10^{" + e + "}") + " ; les puissances : " + M("10^{" + tot + "}") + " ; résultat " + M(D(m) + " \\cdot 10^{" + E + "}") + ".",
 { ctx: "long-produit", guide: [GS("Produit des nombres sans puissance de 10 ?", man, M(D(fac[0]) + " \\cdot " + D(fac[1]) + " \\cdot " + D(big) + " = " + D(man)) + "."), GS("Somme des exposants des puissances de 10 ?", tot, M(es.join(" + ").replace(/\+ -/g, "- ") + " = " + tot) + "."), GS("Exposant final, une fois " + M(D(man)) + " écrit " + M(D(m) + " \\cdot 10^{" + e + "}") + " ?", E, M(e + " + (" + tot + ") = " + E) + ".")],
-traps: [TR(m * 10 ** tot, "N'oublie pas d'écrire " + D(man) + " en notation scientifique : son exposant " + e + " s'ajoute."), TR(m * 10 ** (E + 1), "Recompte les exposants.")] }), { canon: String(m).replace(".", ",") + "*10^" + E }); };
+traps: [TR(m * 10 ** tot, "Tu as écrit " + D(m) + " à la place de " + D(man) + " sans corriger l'exposant : " + D(man) + " n'est pas entre 1 et 10.") , TR(m * 10 ** (E + 1), "Recompte les exposants.")] }), { canon: String(m).replace(".", ",") + "*10^" + E }); };
 const sciQuot = () => { const [A, Bn] = pk([[[8100, -6, 0.028], [0.7, 0.18]], [[6400, -5, 0.015], [0.8, 0.12]], [[3600, -4, 0.021], [0.6, 0.35]], [[4800, -6, 0.025], [0.4, 0.15]]]), p = R.int(4, 7), k = R.int(4, 6), s = R.int(3, 7), t = R.int(5, 9);
 const nm = r6(A[0] * A[2]), dn = r6(Bn[0] * Bn[1]), eN = A[1] + p * k, eD = s * 5 - (-t), man = nm / dn, tot = eN - eD; if (!isFinite(man)) return null;
 const [m, e] = sciNorm(man); if (String(m).length > 6) return null; const E = e + tot;
@@ -1280,6 +1280,26 @@ guide: [GS("Quotient des produits sous les racines " + M("\\frac{" + a * b * cc 
 traps: [TR(r6(val * val), "Le résultat garde une racine : " + M(rT(k, m)) + "."), TR(val / k1 * k2, "N'oublie pas les coefficients devant les racines.")] }); };
 
 
+
+
+const reservoirInv = () => { const [p1, q1] = pk([[1, 3], [1, 4], [2, 5], [1, 5], [3, 8]]), [p2, q2] = pk([[1, 2], [1, 3], [3, 4], [2, 3], [3, 5]]), f1 = qs([1, 1], [p1, q1]), rest = qm(f1, qs([1, 1], [p2, q2]));
+const V = pk([120, 240, 300, 360, 480, 600]), v = qv(rest) * V; if (!Number.isInteger(v) || !Number.isInteger(V * qv(f1))) return null;
+const x = pk([["Un réservoir de mazout", "on en utilise", "L", "litres", "il"], ["Une citerne d'eau de pluie", "on en utilise", "L", "litres", "elle"], ["Un tonneau de jus de pomme", "on en vend", "L", "litres", "il"]]);
+return Qv(x[0] + " est plein. Au premier mois, " + x[1] + " " + M(qT([p1, q1])) + " ; au deuxième, " + x[1] + " " + M(qT([p2, q2])) + " de ce qui reste. Il reste alors " + M(v) + " " + x[2] + ". Combien de " + x[3] + " contenait-" + x[4] + " au départ ?", V,
+"Après le 1er mois, il reste " + M(qT(f1)) + " du contenu ; après le 2e, " + M(qT(f1) + " \\cdot " + qT(qs([1, 1], [p2, q2])) + " = " + qT(rest)) + ". Donc " + M(qT(rest) + " \\cdot V = " + v) + " et " + M("V = " + v + " \\div " + qT(rest) + " = " + V) + " " + x[2] + ".",
+{ ctx: "reservoir-inv", guide: [GS("Fraction du contenu qui reste après le 1er mois (fraction acceptée) ?", qv(f1), M("1 - " + qT([p1, q1]) + " = " + qT(f1)) + "."), GS("Fraction qui reste après le 2e mois (fraction acceptée) ?", qv(rest), M(qT(f1) + " \\cdot \\left(1 - " + qT([p2, q2]) + "\\right) = " + qT(rest)) + "."), GS(M(qT(rest)) + " du contenu valent " + M(v) + " " + x[2] + ". Contenu de départ ?", V, M(v + " \\div " + qT(rest) + " = " + V) + " " + x[2] + ".")],
+traps: [TR(r6(v / (1 - p1 / q1 - p2 / q2)), "La 2e fraction porte sur ce qui reste après le 1er mois, pas sur le contenu de départ."), TR(r6(v * qv(rest)), "Le contenu de départ est plus grand que ce qui reste : on divise par la fraction restante."), TR(r6(v / qv(f1)), "Il faut tenir compte des deux mois.")] }); };
+const prodDix3 = () => { const [a, b, p] = pk([[4, 25, 2], [25, 4, 2], [20, 5, 2], [8, 125, 3], [125, 8, 3], [50, 2, 2]]), n = R.int(3, 7), m = R.int(2, 3 * n), e = p * n - m;
+if (e === 0 || e === n - m) return null;
+return Qv("Complète : " + M("\\dfrac{" + a + "^{" + n + "} \\cdot " + b + "^{" + n + "}}{10^{" + m + "}} = 10^{\\square}") + ". Quel est l'exposant ?", e,
+M(a + "^{" + n + "} \\cdot " + b + "^{" + n + "} = (" + a + " \\cdot " + b + ")^{" + n + "} = " + a * b + "^{" + n + "} = (10^{" + p + "})^{" + n + "} = 10^{" + p * n + "}") + " ; " + M("\\frac{10^{" + p * n + "}}{10^{" + m + "}} = 10^{" + e + "}") + ".",
+{ ctx: "dix-produit3", guide: [GS("Même exposant : " + M(a + "^{" + n + "} \\cdot " + b + "^{" + n + "} = (" + a + " \\cdot " + b + ")^{" + n + "}") + ". Et " + M(a * b + " = 10^{\\square}") + " ?", p, M(a * b + " = 10^{" + p + "}") + "."), GS("Puissance d'une puissance : " + M("(10^{" + p + "})^{" + n + "} = 10^{\\square}") + " ?", p * n, M(p + " \\cdot " + n + " = " + p * n) + "."), GS("Exposant final ?", e, M(p * n + " - " + m + " = " + e) + ".")],
+traps: [TR(n - m, M(a * b + " = 10^{" + p + "}") + ", pas 10 : " + M("(" + a + " \\cdot " + b + ")^{" + n + "} = 10^{" + p * n + "}") + "."), TR(p * n + m, "Diviser : on SOUSTRAIT les exposants."), TR(p + n - m, "Puissance d'une puissance : on MULTIPLIE les exposants.")] }); };
+const manquantNeg = () => { const [b, e] = pk([[6, 4], [5, 3], [8, 6], [9, 6], [10, 4], [12, 8], [4, 10], [6, 9]]), a = R.int(1, b - 1), c = R.int(1, e - 1); if (gcdI(a, b) !== 1 || gcdI(c, e) !== 1) return null;
+const x = qa([a, b], [c, e]), L = ppcm(b, e);
+return QF("Quelle fraction faut-il soustraire de " + M(qT([a, b])) + " pour obtenir " + M(qT([-c, e])) + " ?" + IRR, x, M(qT([a, b]) + " - x = " + qT([-c, e])) + ", donc " + M("x = " + qT([a, b]) + " - \\left(" + qT([-c, e]) + "\\right) = " + qT([a, b]) + " + " + qT([c, e]) + " = " + qT(x)) + ". Vérification : " + M(qT([a, b]) + " - " + qT(x) + " = " + qT([-c, e])) + ".",
+{ ctx: "manquant-neg", guide: [GS("On cherche " + M("x") + " tel que " + M(qT([a, b]) + " - x = " + qT([-c, e])) + ". Le résultat est négatif : " + M("x") + " est-il plus grand (1) ou plus petit (0) que " + M(qT([a, b])) + " ?", 1, "Plus grand : on retire plus que " + M(qT([a, b])) + "."), GS("Plus petit dénominateur commun de " + b + " et " + e + " ?", L, M(L) + "."), GS(M("x = " + qT([a, b]) + " - \\left(" + qT([-c, e]) + "\\right)") + " = ? (fraction irréductible)", qv(x), M(qT(x)) + ".")],
+traps: [TR(qv(qs([a, b], [c, e])), "Le résultat est négatif : il faut retirer PLUS que " + M(qT([a, b])) + "."), TR(-qv(x), "On soustrait une quantité : vérifie le signe de ta réponse."), TR(qv(rq(a + c, b + e)), "On n'additionne pas les dénominateurs.")] }); };
 const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
 const L11 = {};
 const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv);  }); };
@@ -1289,22 +1309,22 @@ add("rel", 2, [old("rel", 3, ["fraction-rel", "crochets"]), old("rel", 3, ["moye
 add("rel", 3, [relSomme, relProduit, relDiv(true), old("rel", 3, ["crochets", "valeur-x"])]);
 add("fracadd", 1, [old("fracadd", 2, ["ppcm", "negatif"]), old("fracadd", 2, ["trois"]), old("fracadd", 2, ["erreur"]), old("fracadd", 2, ["jardin", "budget", "pied"])]);
 add("fracadd", 2, [grandPpcm, old("fracadd", 2, ["budget", "pied", "jardin"]), old("fracadd", 3, ["manquant"]), old("fracadd", 3, ["parmoins"])]);
-add("fracadd", 3, [grandPpcm, grandPpcm3, old("fracadd", 3, ["rel3"]), old("fracadd", 3, ["parmoins", "manquant"])]);
+add("fracadd", 3, [grandPpcm, grandPpcm3, old("fracadd", 3, ["rel3"]), old("fracadd", 3, ["parmoins"]), manquantNeg]);
 add("fracmul", 1, [old("fracmul", 2, ["division", "parentier"]), old("fracmul", 2, ["signes"]), old("fracmul", 2, ["erreur"]), old("fracmul", 2, ["recette", "bouteilles", "ruban"])]);
 add("fracmul", 2, [old("fracmul", 3, ["priofrac"]), old("fracmul", 3, ["heritage"]), old("fracmul", 3, ["etagee"]), puissFrac]);
 add("fracmul", 3, [puissFrac, etagee2, old("fracmul", 3, ["parendiv"]), old("fracmul", 3, ["heritage"])]);
 add("fracops", 1, [old("fracops", 2, ["parenthese"]), old("fracops", 2, ["div-entier"]), old("fracops", 2, ["priorite"]), old("fracops", 3, ["carre"])]);
 add("fracops", 2, [old("fracops", 3, ["carre"]), old("fracops", 3, ["fraction-etagee"]), old("fracops", 3, ["reservoir"]), decFrac]);
-add("fracops", 3, [decFrac, carreDiv, old("fracops", 3, ["fraction-etagee"]), old("fracops", 3, ["reservoir"])]);
+add("fracops", 3, [decFrac, carreDiv, old("fracops", 3, ["fraction-etagee"]), reservoirInv]);
 add("fracconv", 1, [old("fracconv", 2, ["per1"]), old("fracconv", 2, ["p2f", "f2p"]), old("fracconv", 2, ["compare"]), old("fracconv", 3, ["pdefrac"])]);
 add("fracconv", 2, [old("fracconv", 3, ["permixte", "per2"]), old("fracconv", 3, ["pdefrac"]), pctDec, old("fracconv", 3, ["soldes"])]);
 add("fracconv", 3, [perPct, perQuot, pctDec, old("fracconv", 3, ["soldes"])]);
 add("puiss", 1, [old("puiss", 2, ["negexp"]), old("puiss", 2, ["dix", "quotneg"]), old("puiss", 2, ["erreur"]), old("puiss", 2, ["astuce"])]);
 add("puiss", 2, [old("puiss", 3, ["mix"]), old("puiss", 3, ["fracneg", "sommeneg"]), old("puiss", 3, ["decomp"]), prodDix]);
-add("puiss", 3, [expoBase, dixMix, prodDix, old("puiss", 3, ["sommeneg", "fracneg"])]);
+add("puiss", 3, [expoBase, dixMix, prodDix3, old("puiss", 3, ["sommeneg", "fracneg"])]);
 add("sci", 1, [old("sci", 2, ["renorm"]), old("sci", 2, ["comparer"]), old("sci", 2, ["mg", "nm", "um"])]);
 add("sci", 2, [old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
-add("sci", 3, [old("sci", 3, ["renorm-petit"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]);
+add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]);
 add("scicalc", 1, [old("scicalc", 2, ["prodneg", "carre"]), old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"])]);
 add("scicalc", 2, [old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
 add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
@@ -1313,12 +1333,12 @@ add("racprop", 2, [old("racprop", 2, ["extraire-grand", "simplifier"]), old("rac
 add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux", "produit-cubique"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
 const T11 = {
 rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "moyenne", "dec-somme"]], ["Multiplier et diviser des relatifs (règle des signes)", ["produit", "division", "gauche-droite", "dec-division", "dec-division2", "dec-produit"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["puiss-prio", "fraction-rel", "crochets", "valeur-x"]]],
-fracadd: [["Additionner et soustraire (plus petit dénominateur commun)", ["ppcm", "negatif", "trois", "grand-ppcm", "grand-ppcm3"]], ["Trouver et corriger une erreur", ["erreur"]], ["Résoudre un problème (le reste, la fraction manquante)", ["jardin", "budget", "pied", "manquant"]], ["Parenthèses et fractions négatives", ["parmoins", "rel3"]]],
+fracadd: [["Additionner et soustraire (plus petit dénominateur commun)", ["ppcm", "negatif", "trois", "grand-ppcm", "grand-ppcm3"]], ["Trouver et corriger une erreur", ["erreur"]], ["Résoudre un problème (le reste, la fraction manquante)", ["jardin", "budget", "pied", "manquant", "manquant-neg"]], ["Parenthèses et fractions négatives", ["parmoins", "rel3"]]],
 fracmul: [["Multiplier et diviser des fractions (signes, inverse)", ["division", "parentier", "signes"]], ["Trouver et corriger une erreur", ["erreur"]], ["Simplifier avant de calculer (puissance, quotient étagé)", ["puiss-frac", "etagee", "etagee-prio"]], ["Respecter les priorités", ["priofrac", "parendiv"]], ["Problème : fraction d'une fraction", ["recette", "bouteilles", "ruban", "heritage"]]],
-fracops: [["Calculer d'abord la parenthèse", ["parenthese", "div-entier"]], ["La multiplication avant l'addition", ["priorite"]], ["Carrés et fractions étagées", ["carre", "fraction-etagee", "carre-div"]], ["Décimaux et fractions mêlés", ["dec-frac"]], ["Problème en plusieurs étapes", ["reservoir"]]],
+fracops: [["Calculer d'abord la parenthèse", ["parenthese", "div-entier"]], ["La multiplication avant l'addition", ["priorite"]], ["Carrés et fractions étagées", ["carre", "fraction-etagee", "carre-div"]], ["Décimaux et fractions mêlés", ["dec-frac"]], ["Problème en plusieurs étapes", ["reservoir", "reservoir-inv"]]],
 fracconv: [["Fraction, décimal, pourcentage", ["p2f", "f2p", "compare", "pct-dec"]], ["Nombres périodiques en fraction", ["per1", "permixte", "per2", "per-quot"]], ["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)", ["pdefrac", "per-pct", "soldes"]]],
-puiss: [["Exposants négatifs (fraction)", ["negexp", "fracneg", "sommeneg"]], ["Propriétés des puissances (produit, quotient, puissance de puissance)", ["dix", "quotneg", "mix", "expo-relatifs", "erreur"]], ["Puissances de 10 et bases différentes (2 · 5 = 10)", ["astuce", "decomp", "dix-produit", "dix-mix"]]],
-sci: [["Écrire en notation scientifique", ["renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3"]]],
+puiss: [["Exposants négatifs (fraction)", ["negexp", "fracneg", "sommeneg"]], ["Propriétés des puissances (produit, quotient, puissance de puissance)", ["dix", "quotneg", "mix", "expo-relatifs", "erreur"]], ["Puissances de 10 et bases différentes (2 · 5 = 10)", ["astuce", "decomp", "dix-produit", "dix-produit3", "dix-mix"]]],
+sci: [["Écrire en notation scientifique", ["renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3", "conv-renorm"]]],
 scicalc: [["Multiplier en notation scientifique (produits, carrés, longs produits)", ["prodneg", "carre", "long-produit"]], ["Diviser en notation scientifique (quotients)", ["quot-renorm", "erreur", "frac", "sci-quotient"]], ["Problèmes (très grands et très petits nombres)", ["sable", "globules", "feuille", "gouttes", "lumiere", "billets", "riz", "fourmi", "abeille", "terrelune"]]],
 racprop: [["Racines carrées et cubiques exactes", ["racine-cubique", "racine-cubique-neg", "carre-radical", "produit-entier", "encadrer-cubique", "encadrer-cubique-neg", "carree-cubique"]], ["Simplifier une racine (a√b, a∛b)", ["simplifier", "extraire-grand", "extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand", "somme", "somme-coef"]], ["Produits et quotients de racines, rationaliser", ["quotient", "produit-radicaux", "quotient-radicaux", "produit-cubique", "rationaliser", "prod-quot"]], ["Valeur exacte dans une figure", ["hauteur", "diag-carre"]]] };
 const C11L = {
@@ -1347,10 +1367,10 @@ const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const D = (v) => { const s = r6(v) < 0 ? "-" : ""; let [i, f] = String(Math.abs(r6(v))).split("."); if (i.length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return s + i + (f ? "{,}" + f : ""); };
 const TR = (v, m) => ({ v, m });
 const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [11] }; if (o.canon) x.canon = o.canon; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; return x; };
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [11] }; if (o.canon) x.canon = o.canon; if (o.fig) x.fig = o.fig; if (o.shownOk) x.shownOk = true; if (o.hint) x.hint = o.hint; return x; };
 const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
 return Object.assign(Qv(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
-{ ctx: o.ctx, fig: o.fig, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
+{ ctx: o.ctx, fig: o.fig, hint: o.hint, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
 const sqf = (n) => { let k = 1, m = n; for (let p = 2; p * p <= m; p++) while (m % (p * p) === 0) { m /= p * p; k *= p; } return [k, m]; };
 const rT = (k, m) => (m === 1 ? String(k) : (k === 1 ? "" : k) + "\\sqrt{" + m + "}");
 const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
@@ -1368,18 +1388,58 @@ return choose(sit + " Quel énoncé utilises-tu ?", opts, ["on sait que le trian
 { ctx: "quel-theoreme", guide: [GS("Sait-on déjà que le triangle est rectangle ? (1 = oui, 0 = non)", k === 0 ? 1 : 0, k === 0 ? "Oui : on peut CALCULER un côté avec le théorème." : "Non : c'est ce qu'on veut savoir.")] }); };
 
 
+
+
+
+const rectOpts = (A, B, C, sq) => { const S = sq.slice().sort((x, y) => x[0] - y[0]), mx = S[2][0], right = S[0][0] + S[1][0] === mx, at = right ? S[2][1] : null, opp = sq.filter((x) => x[0] === mx).map((x) => x[1]);
+const m = (v) => right ? (v ? "l'angle droit est en face du PLUS GRAND côté : quel côté a le plus grand carré ? Le sommet cherché n'est pas sur ce côté." : "compare le plus grand carré à la somme des deux autres : sont-ils égaux ?")
+: opp.includes(v) ? "c'est bien en face du plus grand côté qu'il faudrait l'angle droit, mais vérifie l'égalité : la somme des deux plus petits carrés vaut-elle EXACTEMENT le plus grand ?"
+: "vérifie d'abord l'égalité : la somme des deux plus petits carrés vaut-elle exactement le plus grand ? (Et l'angle droit ne pourrait être qu'en face du plus grand côté.)";
+return { S, right, at, opts: [["oui, rectangle en " + M(A), at === A, m(A)], ["oui, rectangle en " + M(B), at === B, m(B)], ["oui, rectangle en " + M(C), at === C, m(C)], ["non, il n'est pas rectangle", !right, m(null)]] }; };
+const HRR = "Pour chaque côté, trace le triangle rectangle des écarts : côté² = (écart des abscisses)² + (écart des ordonnées)². Puis compare le plus grand carré à la somme des deux autres.";
+
+
 const repereRect = (hard) => () => { const [A, B, C] = pk(NOMS); let P, ok;
 for (let t = 0; t < 30; t++) { const V = [R.int(-4, 3), R.int(-3, 3)], p = R.int(1, 4) * pk([-1, 1]), q = R.int(1, 4) * pk([-1, 1]), k = pk([1, 2, 1]), u = [p, q], w = [-k * q, k * p];
 ok = R.rand() < 0.7; const W = ok ? w : [w[0] + pk([-1, 1]), w[1]]; const pts = [V, [V[0] + u[0], V[1] + u[1]], [V[0] + W[0], V[1] + W[1]]];
 if (pts.some(([x, y]) => Math.abs(x) > 8 || Math.abs(y) > 8)) continue; const r = R.int(0, 2); P = [pts[r], pts[(r + 1) % 3], pts[(r + 2) % 3]]; break; }
 if (!P) return null;
+if (hard) { P = P.map(([x, y]) => [x / 2, y / 2]); if (P.flat().filter((x) => !Number.isInteger(x)).length < 2) return null; }
 const d2 = (X, Y) => (X[0] - Y[0]) ** 2 + (X[1] - Y[1]) ** 2, ab = d2(P[0], P[1]), bc = d2(P[1], P[2]), ac = d2(P[0], P[2]), S = [[ab, C], [bc, A], [ac, B]].sort((x, y) => x[0] - y[0]);
-const right = S[0][0] + S[1][0] === S[2][0], at = right ? S[2][1] : null; if (!right && Math.abs(S[0][0] + S[1][0] - S[2][0]) > 6) return null;
-const pt = (n, X) => M(n + "(" + X[0] + " \\,;\\, " + X[1] + ")");
-const opts = [["oui, rectangle en " + M(A), at === A, ""], ["oui, rectangle en " + M(B), at === B, ""], ["oui, rectangle en " + M(C), at === C, ""], ["non, il n'est pas rectangle", !right, ""]].map((o) => [o[0], o[1], o[1] ? "" : right ? "le plus grand carré (" + S[2][0] + ") est en face de l'angle droit : rectangle en " + at + "." : "la somme des deux petits carrés (" + (S[0][0] + S[1][0]) + ") n'égale pas le plus grand (" + S[2][0] + ") : contraposée, pas rectangle."]);
+const right = S[0][0] + S[1][0] === S[2][0], at = right ? S[2][1] : null; if (!right && Math.abs(S[0][0] + S[1][0] - S[2][0]) > (hard ? 1.5 : 6)) return null;
+const pt = (n, X) => M(n + "(" + D(X[0]) + " \\,;\\, " + D(X[1]) + ")");
+const opts = rectOpts(A, B, C, [[ab, C], [bc, A], [ac, B]]).opts;
 return choose("Dans un repère orthonormé, " + pt(A, P[0]) + ", " + pt(B, P[1]) + " et " + pt(C, P[2]) + ". Calcule " + M(A + B + "^2") + ", " + M(B + C + "^2") + " et " + M(A + C + "^2") + " (inutile de calculer les longueurs), puis dis si le triangle " + M(A + B + C) + " est rectangle.", opts,
-M(A + B + "^2 = " + ab) + ", " + M(B + C + "^2 = " + bc) + ", " + M(A + C + "^2 = " + ac) + ". " + (right ? M(S[0][0] + " + " + S[1][0] + " = " + S[2][0]) + " : réciproque, rectangle en " + M(at) + " (sommet opposé au plus grand côté)." : M(S[0][0] + " + " + S[1][0] + " = " + (S[0][0] + S[1][0]) + " \\neq " + S[2][0]) + " : contraposée, il n'est pas rectangle."),
-{ ctx: hard ? "repere-rect2" : "repere-rect", guide: [GS(M(A + B + "^2") + " = (différence des x)² + (différence des y)² = ?", ab, M("(" + (P[1][0] - P[0][0]) + ")^2 + (" + (P[1][1] - P[0][1]) + ")^2 = " + ab) + "."), GS(M(B + C + "^2") + " = ?", bc, M(bc) + "."), GS(M(A + C + "^2") + " = ?", ac, M(ac) + ".")] }); };
+M(A + B + "^2 = " + D(ab)) + ", " + M(B + C + "^2 = " + D(bc)) + ", " + M(A + C + "^2 = " + D(ac)) + ". " + (right ? M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[2][0])) + " : réciproque, rectangle en " + M(at) + " (sommet opposé au plus grand côté)." : M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[0][0] + S[1][0]) + " \\neq " + D(S[2][0])) + " : contraposée, il n'est pas rectangle."),
+{ ctx: hard ? "repere-rect2" : "repere-rect", hint: HRR, guide: [GS(M(A + B + "^2") + " = (différence des x)² + (différence des y)² = ?", ab, M("(" + D(P[1][0] - P[0][0]) + ")^2 + (" + D(P[1][1] - P[0][1]) + ")^2 = " + D(ab)) + "."), GS(M(B + C + "^2") + " = ?", bc, M(D(bc)) + "."), GS(M(A + C + "^2") + " = ?", ac, M(D(ac)) + "."), GS("Somme des deux plus petits carrés ?", S[0][0] + S[1][0], M(D(S[0][0]) + " + " + D(S[1][0]) + " = " + D(S[0][0] + S[1][0])) + (right ? ", égal au plus grand carré." : ", différent du plus grand carré (" + D(S[2][0]) + ")."))] }); };
+
+
+
+
+const shuf3 = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const racSommet = () => { const [A, B, C] = pk(NOMS), POOL = [2, 3, 5, 8, 12, 18, 20, 27, 45, 50, 9, 16, 25, 36, 7, 28, 32, 48];
+for (let t = 0; t < 60; t++) { const p = pk(POOL), q = pk(POOL), ok = R.rand() < 0.65, s3 = p + q + (ok ? 0 : pk([-2, -1, 1, 2])); if (s3 <= Math.max(p, q)) continue;
+const sq3 = [p, q, s3], rad = sq3.filter((n) => !Number.isInteger(Math.sqrt(n))).length; if (rad < 2) continue;
+const sides = shuf3(sq3), sq = [[sides[0], C], [sides[1], A], [sides[2], B]], R0 = rectOpts(A, B, C, sq);
+const L = (n) => { const [k, m] = sqf(n); return rT(k, m); }, sq2 = (n) => { const [k, m] = sqf(n); return m === 1 ? M(k + "^2 = " + n) : k === 1 ? M("(\\sqrt{" + m + "})^2 = " + n) : M("(" + k + "\\sqrt{" + m + "})^2 = " + k + "^2 \\cdot " + m + " = " + n); };
+const sd = [[A + B, sides[0]], [B + C, sides[1]], [A + C, sides[2]]];
+return choose("Le triangle " + M(A + B + C) + " a pour côtés " + sd.map(([nm, n]) => M(nm + " = " + L(n)) + " cm").join(", ") + ". Est-il rectangle ? Si oui, en quel sommet ?", R0.opts,
+sd.map(([nm, n]) => sq2(n)).join(" ; ") + ". " + (R0.right ? M(R0.S[0][0] + " + " + R0.S[1][0] + " = " + R0.S[2][0]) + " : réciproque, rectangle en " + M(R0.at) + " (en face du plus grand côté)." : M(R0.S[0][0] + " + " + R0.S[1][0] + " = " + (R0.S[0][0] + R0.S[1][0]) + " \\neq " + R0.S[2][0]) + " : contraposée, il n'est pas rectangle."),
+{ ctx: "rac-sommet", hint: "Élève chaque côté au carré : (a√b)² = a² · b. Puis compare le plus grand carré à la somme des deux autres ; l'angle droit est en face du plus grand côté.",
+guide: sd.map(([nm, n]) => GS(M(nm + "^2") + " = ?", n, sq2(n) + ".")).concat([GS("Somme des deux plus petits carrés ?", R0.S[0][0] + R0.S[1][0], M(R0.S[0][0] + " + " + R0.S[1][0] + " = " + (R0.S[0][0] + R0.S[1][0])) + (R0.right ? ", égal au plus grand carré." : ", différent du plus grand carré (" + R0.S[2][0] + ")."))]) }); }
+return null; };
+
+
+
+const repereInv = () => { for (let t = 0; t < 40; t++) { const [a, b, c] = pk([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [8, 15, 17], [15, 8, 17]]), x1 = R.int(-5, 4), y1 = R.int(-4, 4), y2 = y1 + b * pk([-1, 1]), x = x1 + a;
+if (!x1 || [y1, y2, c, a, b].includes(x) || Math.abs(y2) > 12) continue;
+const P = (n, X, Y) => M(n + "(" + X + " \\,;\\, " + Y + ")");
+return Qv("Dans un repère orthonormé (unité : 1 cm), " + P("A", x1, y1) + " et " + P("B", "x", y2) + ", avec " + M("x > " + x1) + ". On sait que " + M("AB = " + c) + " cm. Calcule " + M("x") + ".", x,
+"Écart vertical : " + M("|" + y2 + " - " + (y1 < 0 ? "(" + y1 + ")" : y1) + "| = " + b) + ". " + M("AB") + " est l'hypoténuse : écart horizontal au carré " + M("= " + c + "^2 - " + b + "^2 = " + (c * c - b * b)) + ", écart " + M(a) + ". Donc " + M("x = " + x1 + " + " + a + " = " + x) + ".",
+{ ctx: "repere-inv", hint: "Trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées ; ici on connaît l'hypoténuse AB, donc on soustrait.",
+guide: [GS("Écart vertical entre " + M("A") + " et " + M("B") + " ?", b, M(b) + "."), GS("Écart horizontal au carré : " + M(c + "^2 - " + b + "^2") + " = ?", c * c - b * b, M(c * c - b * b) + "."), GS("Écart horizontal ?", a, M(a) + "."), GS(M("x = " + x1 + " + \\text{écart}") + " = ?", x, M(x) + ".")],
+traps: [TR(a, "C'est l'écart des abscisses : " + M("x") + " vaut l'abscisse de " + M("A") + " plus cet écart."), TR(x1 - a, M("x > " + x1) + " : on ajoute l'écart à l'abscisse de " + M("A") + "."), TR(x1 + Math.sqrt(c * c + b * b), M("AB") + " est l'hypoténuse : pour l'écart horizontal, on soustrait les carrés.")] }); }
+return null; };
 
 
 const cathRad = () => { const [A, B, C] = pk(NOMS); let a, m, b, n, k, r;
@@ -1424,17 +1484,17 @@ const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (
 globalThis.PY11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
 add("pyth", 1, [old("pyth", 2, ["hyp-exact"]), old("pyth", 2, ["cath-exact"]), old("pyth", 2, ["erreur"]), old("pyth", 2, ["parc", "terrain"])]);
 add("pyth", 2, [cathRad, old("pyth", 2, ["repere"]), old("pyth", 3, ["isorect"]), old("pyth", 3, ["perimetre"]), old("pyth", 3, ["rampe", "toboggan"])]);
-add("pyth", 3, [cathRad, hypRad, old("pyth", 3, ["carrecercle"]), old("pyth", 2, ["repere"]), old("pyth", 3, ["perimetre"])]);
+add("pyth", 3, [cathRad, hypRad, old("pyth", 3, ["carrecercle"]), repereInv, old("pyth", 3, ["perimetre"])]);
 add("pythfig", 1, [old("pythfig", 2, ["rect-exact"]), old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"])]);
 add("pythfig", 2, [trapIso(2), hexagone(2), old("pythfig", 3, ["pave-exact"]), old("pythfig", 3, ["conegen", "conehaut"])]);
 add("pythfig", 3, [trapIso(3), hexagone(3), old("pythfig", 3, ["pyrhaut", "louvre"]), old("pythfig", 3, ["conehaut", "pave-exact"])]);
 add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), quelTheoreme]);
 add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
-add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), repereRect(true)]);
+add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]);
 const T11 = {
-pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
+pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
 pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
-pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["somme", "decimaux", "racines"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier"]]] };
+pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["somme", "decimaux", "racines", "rac-sommet"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier"]]] };
 const C11L = {
 pyth: ["Hypoténuse ou côté (application directe)", "Valeurs exactes a√b, repère, situations", "Côtés donnés en a√b, figure inscrite"],
 pythfig: ["Rectangle, triangle équilatéral, pavé", "Trapèze isocèle, hexagone, cône", "Aires exactes, pyramide, cône"],
@@ -1571,7 +1631,7 @@ const QPi = (q, k, sol, o) => Qv(q + PIX, k * Math.PI, sol, Object.assign({ cano
 const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
 return Object.assign(Qv(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
-{ ctx: o.ctx, fig: o.fig, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
+{ ctx: o.ctx, fig: o.fig, guide: o.guide && o.guide.length ? o.guide : [GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1][0] + ".")] , traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean) }), { choix: opts.length, shownOk: true }); };
 const old = (id, lv, ctxs, tag) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
 for (let t = 0; t < 40; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && ctxs.includes(q.ctx)) return Object.assign(q, { co: [11] }, tag ? { ctx: q.ctx + "-" + tag } : {}); } return null; };
 const fg = (f, ...a) => (typeof FIG !== "undefined" && FIG[f] ? FIG[f](...a) : undefined);
@@ -1674,7 +1734,7 @@ traps: [TR(f, "C'est le facteur " + (e === 3 ? "du volume" : "de l'aire") + " ; 
 
 const PYA = [[3, 4, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15], [12, 9, 15], [8, 15, 17], [15, 8, 17], [20, 21, 29]];
 const aireVol = (full) => () => { const [s, h, a] = pk(PYA), c = 2 * s, u = c >= 30 ? "m" : "cm", At = c * c + 2 * c * a, Af = At - c * c, f1 = Af / 4, V = (c * c * h) / 3;
-const q = "Une pyramide régulière à base carrée a un côté de base " + M("AB = " + c) + " " + u + " et une aire totale de " + M(D(At) + "\\ \\text{" + u + "}^2") + ". " + M("O") + " est le centre de la base. ";
+const q = "Une pyramide régulière à base carrée a un côté de base " + M("AB = " + c) + " " + u + " et une aire totale de " + M(D(At) + "\\ \\text{" + u + "}^2") + ". " + M("S") + " est le sommet, " + M("O") + " le centre de la base et " + M("M") + " le milieu de " + M("[AB]") + ". ";
 const g0 = [GS("Aire des quatre faces (aire totale − base) ?", Af, M(D(At) + " - " + D(c * c) + " = " + D(Af)) + " " + u + "²."), GS("Aire d'une face ?", f1, M(D(Af) + " : 4 = " + D(f1)) + " " + u + "²."), GS("Apothème " + M("a") + " (" + M(D(f1) + " = \\frac{" + c + " \\cdot a}{2}") + ") ?", a, M("a = 2 \\cdot " + D(f1) + " : " + c + " = " + a) + " " + u + ".")];
 if (!full) return Qv(q + "Calcule l'apothème de la pyramide (en " + u + ").", a,
 "Faces : " + M(D(At) + " - " + D(c * c) + " = " + D(Af)) + " ; une face : " + M(D(f1)) + " = " + M("\\frac{" + c + " \\cdot a}{2}") + ", donc " + M("a = " + a) + " " + u + ".",
@@ -1708,7 +1768,7 @@ const fq = (n, d) => { const g = (x, y) => (y ? g(y, x % y) : x), k = g(n, d); n
 const piF = (n, d) => (n === d ? "" : fq(n, d)) + "\\pi";
 const cornetPct = (cone) => () => { const r = pk([2, 3]), h = pk([8, 9, 10, 11, 12]), nc = r * r * h, nb = 2 * r ** 3, kc = nc / 3, kb = nb / 3, tot = (nc + nb) / 3, p = (100 * (cone ? nc : nb)) / (nc + nb);
 return Qv("Un cornet de glace est formé d'un cône de diamètre " + U(2 * r, "cm") + " et de hauteur " + U(h, "cm") + ", surmonté d'une demi-boule de glace de même diamètre. Quel pourcentage du volume total " + (cone ? "le cône" : "la demi-boule") + " représente-t-" + (cone ? "il" : "elle") + " ? (en %, arrondi au centième)", p,
-"Rayon " + M(r) + " cm. Cône : " + M("\\frac{\\pi \\cdot " + r + "^2 \\cdot " + h + "}{3} = " + piF(nc, 3)) + " ; demi-boule : " + M("\\frac{1}{2} \\cdot \\frac{4}{3}\\pi \\cdot " + r + "^3 = " + piF(nb, 3)) + " ; total " + M(piF(nc + nb, 3)) + " cm³ " + M("\\approx " + A2(tot * Math.PI)) + " cm³ ; " + M("\\frac{" + (cone ? nc : nb) + "}{" + (nc + nb) + "} \\cdot 100 \\approx " + A2(p)) + " %.",
+"Rayon " + M(r) + " cm. Cône : " + M("\\frac{\\pi \\cdot " + r + "^2 \\cdot " + h + "}{3} = " + piF(nc, 3)) + " ; demi-boule : " + M("\\frac{1}{2} \\cdot \\frac{4}{3}\\pi \\cdot " + r + "^3 = " + piF(nb, 3)) + " ; total " + M(piF(nc + nb, 3)) + " cm³ " + M("\\approx " + A2(tot * Math.PI)) + " cm³ ; " + M("\\frac{" + piF(cone ? nc : nb, 3) + "}{" + piF(nc + nb, 3) + "} \\cdot 100 \\approx " + A2(p))  + " %.",
 { ctx: "cornet-pct", round: 0.01, fig: fg("iceCone", "r = " + r, "h = " + h, r, h), guide: [GS("Volume du cône (nombre devant π, valeur exacte) ?", kc, M(piF(nc, 3)) + "."), GS("Volume de la demi-boule (nombre devant π) ?", kb, M(piF(nb, 3)) + "."), GS("Pourcentage (au centième) ?", p, M("\\approx " + A2(p)) + " %.", 0.01)],
 traps: [TR(100 - p, "C'est la part " + (cone ? "de la demi-boule" : "du cône") + "."), TR((100 * (cone ? nc : 2 * nb)) / (nc + 2 * nb), "Une DEMI-boule : la moitié de " + M("\\frac{4}{3}\\pi r^3") + "."), TR((100 * (cone ? 4 * nc : nb)) / (4 * nc + nb), "Tu as pris le diamètre comme rayon pour le cône.")] }); };
 
@@ -1725,20 +1785,20 @@ const tF = TR(pave ? Math.PI * r * r * H - Vb : 4 * r * r * H - Vb, pave ? "La b
 if (pct) { const p = (100 * Vb) / Vc, fin = !e && !pave ? " (toujours " + M("\\frac{2}{3}") + " pour un cylindre ajusté !)" : !e ? " (toujours " + M("\\frac{\\pi}{6}") + " pour un pavé ajusté)" : "";
 return Qv(forme + haut + " Quel pourcentage du volume de la boîte les balles occupent-elles ? (en %, arrondi au centième)", p,
 "Boîte : " + vB + " cm³ ; balles : " + vBal + " cm³ ; " + M("\\frac{" + A2(Vb) + "}{" + A2(Vc) + "} \\cdot 100 \\approx " + A2(p)) + " %" + fin + ".",
-{ ctx: "balles-pct", round: 0.01, guide: [gH, gV, GS("Volume des balles (au centième) ?", Vb, M("\\approx " + A2(Vb)) + " cm³.", 0.01), GS("Pourcentage ?", p, M("\\approx " + A2(p)) + " %.", 0.01)],
+{ ctx: "balles-pct", round: 0.01, guide: [...(e ? [] : [gH]) , gV, GS("Volume des balles (au centième) ?", Vb, M("\\approx " + A2(Vb)) + " cm³.", 0.01), GS("Pourcentage ?", p, M("\\approx " + A2(p)) + " %.", 0.01)],
 traps: [TR(100 - p, "C'est la part de l'air ; on demande celle des balles."), tH && TR((100 * Vb) / (Ab * n * r), "La hauteur de la boîte est " + n + " DIAMÈTRES."), TR(pave ? (100 * Vb) / (Math.PI * r * r * H) : (100 * Vb) / (4 * r * r * H), "Regarde la forme de la boîte (" + (pave ? "pavé" : "cylindre") + ")."), !(!e && !pave) && TR(200 / 3, "2/3, c'est seulement pour un cylindre ajusté aux balles : calcule les volumes.")] }); }
 return Qv(forme + haut + " Calcule le volume d'air qui reste dans la boîte (en cm³, arrondi au centième).", air,
 "Boîte : " + vB + " cm³ ; balles : " + vBal + " cm³ ; air " + M("\\approx " + A2(air)) + " cm³.",
-{ ctx: "boite-balles", round: 0.01, guide: [gH, gV, GS("Volume des " + n + " balles (au centième) ?", Vb, M("\\approx " + A2(Vb)) + " cm³.", 0.01), GS("Volume d'air ?", air, M("\\approx " + A2(air)) + " cm³.", 0.01)],
+{ ctx: "boite-balles", round: 0.01, guide: [...(e ? [] : [gH]) , gV, GS("Volume des " + n + " balles (au centième) ?", Vb, M("\\approx " + A2(Vb)) + " cm³.", 0.01), GS("Volume d'air ?", air, M("\\approx " + A2(air)) + " cm³.", 0.01)],
 traps: [TR(Vc - Vb / n, "Il y a " + n + " balles."), tH, tF, TR(Vb, "C'est le volume des balles ; on demande l'air qui reste.")] }); };
 
 
 const ISO1 = [["h", "V = \\pi r^2 h", "du cylindre", [["h = \\frac{V}{\\pi r^2}", true, ""], ["h = V \\cdot \\pi r^2", false, "Pour isoler h, on DIVISE par " + M("\\pi r^2") + "."], ["h = \\frac{\\pi r^2}{V}", false, "C'est l'inverse : " + M("V") + " doit être au numérateur."]], "on divise les deux membres par " + M("\\pi r^2") + "."],
 ["h", "V = \\frac{A_{\\text{base}} \\cdot h}{3}", "de la pyramide", [["h = \\frac{3V}{A_{\\text{base}}}", true, ""], ["h = \\frac{V}{3A_{\\text{base}}}", false, "On multiplie par 3 (on ne divise pas) : " + M("3V = A_{\\text{base}} \\cdot h") + "."], ["h = 3V \\cdot A_{\\text{base}}", false, "Puis on divise par " + M("A_{\\text{base}}") + "."]], "on multiplie par 3, puis on divise par l'aire de la base."],
 ["h", "V = \\frac{\\pi r^2 h}{3}", "du cône", [["h = \\frac{3V}{\\pi r^2}", true, ""], ["h = \\frac{V}{3\\pi r^2}", false, "On multiplie par 3 : " + M("3V = \\pi r^2 h") + "."], ["h = \\sqrt{\\frac{3V}{\\pi}}", false, "On cherche h (au premier degré) : pas de racine."]], "on multiplie par 3, puis on divise par " + M("\\pi r^2") + "."]];
-const ISO2 = [["r", "V = \\frac{\\pi r^2 h}{3}", "du cône", [["r = \\sqrt{\\frac{3V}{\\pi h}}", true, ""], ["r = \\frac{3V}{\\pi h}", false, "Ça, c'est " + M("r^2") + " : il reste la racine carrée."], ["r = \\sqrt{\\frac{V}{3\\pi h}}", false, "On multiplie par 3 (on ne divise pas) : " + M("3V = \\pi r^2 h") + "."], ["r = \\sqrt[3]{\\frac{3V}{\\pi h}}", false, M("r") + " est au carré : racine CARRÉE."]], "on multiplie par 3, on divise par " + M("\\pi h") + " (on obtient " + M("r^2") + "), puis on prend la racine carrée."],
-["r", "V = \\frac{4}{3}\\pi r^3", "de la boule", [["r = \\sqrt[3]{\\frac{3V}{4\\pi}}", true, ""], ["r = \\sqrt{\\frac{3V}{4\\pi}}", false, M("r") + " est au cube : racine CUBIQUE."], ["r = \\sqrt[3]{\\frac{4V}{3\\pi}}", false, "On multiplie par 3 et on divise par 4 : " + M("\\frac{3V}{4\\pi}") + "."], ["r = \\frac{3V}{4\\pi}", false, "Ça, c'est " + M("r^3") + " : il reste la racine cubique."]], "on multiplie par 3, on divise par " + M("4\\pi") + " (on obtient " + M("r^3") + "), puis racine cubique."],
-["r", "V = \\pi r^2 h", "du cylindre", [["r = \\sqrt{\\frac{V}{\\pi h}}", true, ""], ["r = \\frac{V}{\\pi h}", false, "Ça, c'est " + M("r^2") + " : il reste la racine carrée."], ["r = \\sqrt{V \\cdot \\pi h}", false, "On DIVISE par " + M("\\pi h") + "."]], "on divise par " + M("\\pi h") + ", puis racine carrée."]];
+const ISO2 = [["r", "V = \\frac{\\pi r^2 h}{3}", "du cône", [["r = \\sqrt{\\frac{3V}{\\pi h}}", true, ""], ["r = \\frac{3V}{\\pi h}", false, "Tu as isolé " + M("r^2") + ", pas " + M("r") + "."], ["r = \\sqrt{\\frac{V}{3\\pi h}}", false, "On multiplie par 3 (on ne divise pas) : " + M("3V = \\pi r^2 h") + "."], ["r = \\sqrt[3]{\\frac{3V}{\\pi h}}", false, M("r") + " est au carré : racine CARRÉE."]], "on multiplie par 3, on divise par " + M("\\pi h") + " (on obtient " + M("r^2") + "), puis on prend la racine carrée."],
+["r", "V = \\frac{4}{3}\\pi r^3", "de la boule", [["r = \\sqrt[3]{\\frac{3V}{4\\pi}}", true, ""], ["r = \\sqrt{\\frac{3V}{4\\pi}}", false, M("r") + " est au cube : racine CUBIQUE."], ["r = \\sqrt[3]{\\frac{4V}{3\\pi}}", false, "On multiplie par 3 et on divise par 4 : " + M("\\frac{3V}{4\\pi}") + "."], ["r = \\frac{3V}{4\\pi}", false, "Tu as isolé " + M("r^3") + ", pas " + M("r") + "."]], "on multiplie par 3, on divise par " + M("4\\pi") + " (on obtient " + M("r^3") + "), puis racine cubique."],
+["r", "V = \\pi r^2 h", "du cylindre", [["r = \\sqrt{\\frac{V}{\\pi h}}", true, ""], ["r = \\frac{V}{\\pi h}", false, "Tu as isolé " + M("r^2") + ", pas " + M("r") + "."], ["r = \\sqrt{V \\cdot \\pi h}", false, "On DIVISE par " + M("\\pi h") + "."]], "on divise par " + M("\\pi h") + ", puis racine carrée."]];
 const isoler = (hard) => () => { const [x, f, sol, opts, why] = pk(hard ? ISO2 : ISO1);
 return choose("Dans la formule du volume " + sol + ", " + M(f) + ", on isole " + M(x) + ". Quelle expression est juste ?", mix(opts.map((o) => [M(o[0]), o[1], o[2]])), why, { ctx: hard ? "isoler-r" : "isoler",
 guide: [GS("Dans la formule, " + M(x) + " a quel exposant ?", x === "h" ? 1 : /r\^3/.test(f) ? 3 : 2, x === "h" ? "1 : pas de racine à prendre." : /r\^3/.test(f) ? "3 : il faudra une racine cubique." : "2 : il faudra une racine carrée.")] }); };
@@ -1762,36 +1822,57 @@ globalThis.D311 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
 add("vol", 1, [convCap(false), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"]), perspCyl]);
 add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"])]);
 add("vol", 3, [old("vol", 3, ["tuyau"]), cylDec, old("vol", 3, ["airecyl"]), old("vol", 3, ["aireprisme"]), bouteilles]);
-const AGR = ["boule", "boule3", "conr", "cube", "cyl", "pyr"];
 add("volcone", 1, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["cone"]), old("volcone", 1, ["boule"]), old("volcone", 1, ["sphere-boule", "revolution", "revol-diametre"]), old("volcone", 3, ["sphere"])]);
 add("volcone", 2, [pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
-add("volcone", 3, [sphereAireVol(true), old("volcone", 3, ["conegen", "rayon-depuis-g"]), coneApprox, old("volcone", 3, ["boule", "boule3", "cube", "pyr"], "k"), old("volcone", 3, ["conr", "cyl"], "k"), agrandInv, pyrApo(true), old("volcone", 3, ["coupe-axiale", "section-distance"])]);
+add("volcone", 3, [sphereAireVol(true), old("volcone", 3, ["conegen", "rayon-depuis-g"]), coneApprox,  old("volcone", 3, ["conr", "cyl"], "k"), agrandInv, pyrApo(true), old("volcone", 3, ["coupe-axiale", "section-distance"])]);
 add("airepyr", 1, [old("airepyr", 1, ["lat"]), old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["apo"])]);
 add("airepyr", 2, [old("airepyr", 2, ["lath"]), old("airepyr", 2, ["arete"]), patronPyr(true), aireVol(false), old("airepyr", 1, ["toit", "tente"])]);
-add("airepyr", 3, [aireVol(true), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete", "lath"])]);
+add("airepyr", 3, [aireVol(true), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete"]) ]);
 add("volcomp", 1, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["cubetrou"]), vaseBille]);
 add("volcomp", 2, [old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), boiteBalles(false), vaseBille, cornetPct(false)]);
 add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), cornetPct(false)]);
 add("volmanq", 1, [old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), old("volmanq", 1, ["prisme"]), old("volmanq", 2, ["pyr"]), isoler(false)]);
 add("volmanq", 2, [old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"]), cuveEau, isoler(true)]);
-add("volmanq", 3, [cuveEau, old("volmanq", 3, ["piscine"]), old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
+add("volmanq", 3, [cuveEau,  old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
+
+
+
+
+const extremite3d = () => { if (typeof REP3D === "undefined" || typeof TRX === "undefined") return null; const { fig, dims, T3 } = REP3D, { QP, GP, TP } = TRX, r6 = (v) => Math.round(v * 1e6) / 1e6; const [a, b, c] = dims();
+const F3 = pk([["du dessus", "DEFG", [a / 2, b / 2, c], "OA", 0, a], ["avant", "ABFE", [a, b / 2, c / 2], "OC", 1, b], ["de droite", "BCGF", [a / 2, b, c / 2], "OD", 2, c]]);
+const [fn, fl, K, ar, ax, L] = F3, t = R.int(1, L - 1), pv = [0, 0, 0]; pv[ax] = t;
+const q = K.map((k, i) => r6(2 * k - pv[i]));
+const tr = [[K, "Ça, c'est le centre K, le milieu de [PQ] ; Q est de l'autre côté de K, aussi loin que P."], [K.map((k, i) => r6(k + pv[i])), "Q n'est pas la somme : K est la moyenne de P et de Q, donc x_Q = 2 · x_K − x_P."], [K.map((k) => r6(2 * k)), "Tu as doublé K, mais il faut encore enlever les coordonnées de P : x_Q = 2 · x_K − x_P."], [K.map((k, i) => r6((k + pv[i]) / 2)), "Ça, c'est le milieu de [PK] ; on cherche le point Q dont K est le milieu."]]
+.filter(([v]) => v.some((x, i) => x !== q[i]));
+return QP("Un pavé droit est posé dans un repère de l'espace (sommet " + M("O") + " à l'origine, longueurs sur la figure). " + M("K") + " est le centre de la face " + fn + " " + M(fl) + " et " + M("P") + " est le point de l'arête " + M("[" + ar + "]") + " situé à " + M(t) + " unité" + (t > 1 ? "s" : "") + " de " + M("O") + ". Le point " + M("Q") + " est tel que " + M("K") + " soit le milieu de " + M("[PQ]") + ". Donne les coordonnées de " + M("Q") + " (« x ; y ; z »).", q,
+"Centre de la face : " + M("K" + T3(K)) + " (moyenne des coordonnées de deux sommets opposés de la face) ; " + M("P" + T3(pv)) + ". " + M("K") + " est la moyenne de " + M("P") + " et de " + M("Q") + ", donc chaque coordonnée de " + M("Q") + " vaut " + M("2 \\cdot K - P") + " : " + M("Q" + T3(q)) + " (hors du pavé).",
+{ ctx: "extremite", fig: fig(a, b, c, { more: { K, P: pv }, dots: ["K", "P"], accent: [["P", "K", 1]], labels: ["O", "A", "B", "C", "D", "E", "F", "G", "K", "P"] }),
+hint: "Q est de l'autre côté de K, à la même distance que P : pour chaque coordonnée, 2 fois celle de K moins celle de P.",
+guide: [GP("Coordonnées du centre " + M("K") + " de la face " + M(fl) + " ?", K, M(T3(K)) + "."), GP("Coordonnées de " + M("P") + " ?", pv, M(T3(pv)) + "."), GP(M("Q = 2 \\cdot K - P") + ", coordonnée par coordonnée ?", q, M(T3(q)) + ".")],
+traps: tr.map(([v, m]) => TP(v, m)) }); };
 add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 2, ["centre-face"]), old("repere3d", 1, ["volume"])]);
 add("repere3d", 2, [old("repere3d", 2, ["centre"]), old("repere3d", 2, ["milieu-arete"]), old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 3, ["diag-face"])]);
-add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 2, ["centre"]), old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]);
+add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), extremite3d, old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]);
+
+
+if (typeof HINT_VAR !== "undefined") HINT_VAR.vol = [
+[/^(airecyl|aireprisme)$/, "Aire totale = les deux bases + la surface latérale (déroulée : un rectangle de longueur le périmètre de la base, de largeur la hauteur)."],
+[/^patron-cyl(-inv)?$/, "La longueur du rectangle qui fait le tour du disque est son périmètre, 2πr."],
+[/^conv-cap2?$/, "1 m³ = 1 000 dm³ = 1 000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."]];
 const T11 = {
 vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
-volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", AGR.map((c) => c + "-k").concat(["agrand-aire", "agrand-inverse"])]],
+volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] ],
 airepyr: [["Aire latérale (apothème donné)", ["lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
 volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
-volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["pave", "cyl", "prisme", "boite", "piscine", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
-repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé", ["milieu-arete", "centre-face", "centre"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
+volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
+repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
 const C11L = {
 vol: ["Conversions, prisme, cylindre, perspective", "Contenances, cylindre par le diamètre, patron, aire totale", "Cylindre au centième, aires totales, bouteilles"],
 volcone: ["Pyramide, cône, boule, aire de la sphère", "Pyramide par l'apothème, boule par le diamètre, agrandissement", "De l'aire au volume, cône au centième, ×k³"],
 airepyr: ["Aire latérale et totale, patron, apothème", "Apothème par Pythagore, aire du patron, de l'aire à l'apothème", "De l'aire totale au volume, problèmes"],
 volcomp: ["Solides composés, cube percé, vase et bille", "Silo, gélule, balles, place libre, cornet", "Glace, découpe, pourcentages d'un volume"],
 volmanq: ["Hauteur d'un pavé, d'un cylindre, d'une pyramide ; isoler h", "Rayon d'un cône, d'une boule ; cuve ; isoler r", "Cuve, piscine, entonnoir, globe ; isoler r"],
-repere3d: ["Coordonnées d'un sommet, d'un point, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace"] };
+repere3d: ["Coordonnées d'un sommet, d'un point, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace, autre extrémité d'un segment"] };
 const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
 const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
 for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }

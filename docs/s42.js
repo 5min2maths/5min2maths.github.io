@@ -641,3 +641,38 @@ for (const f of FR_NEW) if (GEN[f.id] && !NOTIONS.some((n) => n.id === f.id)) NO
 
 applyFrCollege();
 
+
+
+
+globalThis.REF_FR_COURT = {
+"6e.NC.01": "La valeur d'un chiffre selon son rang", "6e.NC.02": "Unités, dizaines… dixièmes, centièmes, millièmes",
+"6e.NC.03": "Les grands nombres entiers", "6e.NC.05": "Ce qu'est un pourcentage",
+"6e.NC.06": "Virgule, fraction, nombre mixte, pourcentage", "6e.NC.07": "Placer un décimal sur une demi-droite graduée",
+"6e.NC.08": "Lire un décimal sur une demi-droite graduée", "6e.NC.09": "Comparer deux décimaux", "6e.NC.10": "Ranger des décimaux",
+"6e.NC.11": "Arrondir à l'unité, au dixième, au centième", "6e.NC.12": "Arrondir un nombre non décimal",
+"6e.NC.13": "Encadrer, intercaler un décimal", "6e.NC.14": "Additionner, soustraire des décimaux",
+"6e.NC.15": "Multiplier par 0,1 ; 0,01 ; 0,001", "6e.NC.16": "Diviser par 10, 100, 1 000", "6e.NC.17": "Le sens du produit de deux décimaux",
+"6e.NC.18": "Multiplier deux décimaux", "6e.NC.19": "Contrôler avec un ordre de grandeur", "6e.NC.20": "Problèmes de multiplication",
+"6e.NC.21": "Diviser un décimal par un entier < 10", "6e.NC.22": "Problèmes de division décimale", "6e.NC.23": "La division euclidienne",
+"6e.NC.24": "Problèmes de division euclidienne", "6e.NC.25": "Une fraction est une division", "6e.NC.26": "Le quotient de a par b",
+"6e.NC.27": "Égalités à trous (× ?)", "6e.NC.28": "Placer une fraction sur une demi-droite", "6e.NC.30": "Fraction : entier, décimal ou non",
+"6e.NC.31": "Prendre une fraction d'un nombre", "6e.NC.32": "Fractions égales", "6e.NC.33": "Comparer, encadrer des fractions",
+"6e.NC.34": "Ranger des fractions", "6e.NC.35": "Additionner, soustraire des fractions", "6e.NC.36": "Fraction × entier",
+"6e.NC.37": "Problèmes de fractions", "6e.NC.39": "Le sens d'un pourcentage", "6e.NC.40": "Une proportion en pourcentage",
+"6e.NC.41": "Appliquer un pourcentage", "6e.NC.42": "Problèmes avec un schéma en barres", "6e.NC.43": "Motifs qui grandissent",
+"6e.DP.04": "Filtrer un tableau", "6e.DP.05": "Une probabilité, entre 0 et 1", "6e.DP.06": "Calculer une probabilité simple",
+"6e.DP.07": "Fréquence et probabilité", "6e.PF.01": "Ce qu'est la proportionnalité", "6e.PF.02": "Proportionnel ou non ?",
+"6e.PF.03": "Problèmes de proportionnalité", "6e.PF.04": "Tableau de proportionnalité", "6e.PF.05": "Les échelles",
+"6e.GM.01": "Périmètre du disque et diamètre", "6e.GM.02": "Formule du périmètre du disque",
+"6e.GM.04": "Périmètre d'une figure composée", "6e.GM.05": "Problèmes de longueurs", "6e.GM.06": "Convertir des aires",
+"6e.GM.07": "Formule de l'aire d'un carré, d'un rectangle", "6e.GM.08": "Aire d'un carré, d'un rectangle", "6e.GM.09": "Le centimètre cube",
+"6e.GM.11": "Calculer un volume", "6e.GM.12": "Calculer avec des horaires et des durées",
+"6e.GM.13": "Problèmes d'horaires et de durées", "6e.EG.01": "Distance entre deux points",
+"6e.EG.02": "Le milieu d'un segment", "6e.EG.03": "Cercle, disque, rayon, diamètre, corde", "6e.EG.04": "Cercle et disque, à distance d'un point",
+"6e.EG.05": "Problèmes de distance à un point", "6e.EG.06": "La médiatrice d'un segment", "6e.EG.07": "Propriété de la médiatrice",
+"6e.EG.08": "Problèmes avec la médiatrice", "6e.EG.11": "La bissectrice d'un angle",
+"6e.EG.12": "Utiliser la bissectrice", "6e.EG.14": "Angles des triangles particuliers", "6e.EG.15": "Somme des angles d'un triangle",
+"6e.EG.16": "Calculer un angle d'un triangle", "6e.EG.17": "Les médiatrices d'un triangle", "6e.EG.19": "Le symétrique d'un point",
+"6e.EG.20": "Propriétés de la symétrie axiale",
+};
+
