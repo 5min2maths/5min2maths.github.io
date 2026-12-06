@@ -2756,6 +2756,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Facteur de puissance (au centième)", value: v, round: 0.01 },
         reveal: "Vent multiplié par " + M("\\frac{" + b + "}{" + a + "}") + ", puissance multipliée par " + M("\\left(\\frac{" + b + "}{" + a + "}\\right)^3 \\approx " + N(v)) + ". C'est pourquoi on installe les éoliennes là où le vent est le plus fort (en altitude, en mer) : quelques mètres par seconde de plus changent tout." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 37) =====================
+  add({ key: "cernes", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions : âge ≈ rayon du tronc ÷ épaisseur d'un cerne (un cerne par an).",
+    make() {
+      const d = pk([40, 60, 80, 120]), e = pk([2, 2.5, 4]), v = Math.round((d / 2) * 10 / e);
+      return { titre: "L'âge de l'arbre", q: "Le tronc d'un chêne mesure " + M(d + "\\ \\text{cm}") + " de diamètre. Chaque année, l'arbre ajoute un cerne (un anneau de bois) d'environ " + M(N(e) + "\\ \\text{mm}") + " d'épaisseur.",
+        bet: { q: "Quel âge a l'arbre, environ ?", choices: ["Une dizaine d'années", "Plusieurs dizaines d'années ou plus d'un siècle", "Plus de mille ans"], good: 1 },
+        calc: { label: "Âge estimé (en années)", value: v, range: [v - 2, v + 2] },
+        reveal: "Attention, les cernes s'empilent sur le <b>rayon</b> : " + M(d + " \\div 2 = " + d / 2) + " cm, soit " + M(N(d * 5) + "\\ \\text{mm}") + ". Âge : " + M(N(d * 5) + " \\div " + N(e) + " = " + N(v)) + " ans. Diviser le diamètre donnerait le double : un piège classique." };
+    } });
+  add({ key: "deuxas", fam: "paradoxe", uses: ["proba"], outil: "les probabilités successives : après un premier tirage sans remise, il reste une carte de moins et un as de moins ; on multiplie les deux probabilités.",
+    make() {
+      const [n, a, lab] = pk([[52, 4, "as"], [32, 4, "as"], [36, 4, "as"], [52, 13, "cœurs"]]), v = Math.round(((a / n) * ((a - 1) / (n - 1))) * 10000) / 100;
+      return { titre: "Deux " + lab + " d'affilée", q: "Dans un jeu de " + n + " cartes bien mélangé, il y a " + a + " " + lab + ". Tu tires deux cartes, l'une après l'autre, sans remettre la première.",
+        bet: { q: "Quelle est la probabilité que ce soient deux " + lab + " ?", choices: ["Environ " + pc(Math.round(200 * a / n) / 2) + " (deux fois la chance d'un seul)", "Beaucoup moins que ça", "Exactement " + pc(Math.round(1000 * a / n) / 10)], good: 1 },
+        calc: { label: "Probabilité (en %, au centième)", value: v, round: 0.01 },
+        reveal: M("\\frac{" + a + "}{" + n + "} \\cdot \\frac{" + (a - 1) + "}{" + (n - 1) + "} = \\frac{" + a * (a - 1) + "}{" + n * (n - 1) + "} \\approx " + N(v / 100, 4)) + ", soit " + pc(v) + ". Deux événements à la suite, c'est un produit : la probabilité diminue, elle ne s'additionne pas." };
+    } });
+  add({ key: "grenouille", fam: "paradoxe", uses: ["suitegeom"], outil: "la suite géométrique : chaque saut couvre la moitié de ce qui reste ; après n sauts, il reste 1/2ⁿ de la distance.",
+    make() {
+      const n = pk([5, 7, 10]), D = pk([2, 4, 8]), r = D / 2 ** n, v = Math.round((1 - 1 / 2 ** n) * 1000) / 10;
+      return { titre: "La grenouille qui n'arrive jamais", q: "Une grenouille est à " + M(D + "\\ \\text{m}") + " de la mare. À chaque saut, elle parcourt exactement la <b>moitié</b> de la distance qui lui reste. Elle fait " + n + " sauts.",
+        bet: { q: "Où en est-elle ?", choices: ["Elle est arrivée depuis longtemps", "Presque arrivée, mais pas tout à fait", "Encore à mi-chemin environ"], good: 1 },
+        calc: { label: "Part du trajet parcourue (en %, au dixième)", value: v, round: 0.1 },
+        reveal: "Il reste " + M("\\frac{1}{2^{" + n + "}} = \\frac{1}{" + 2 ** n + "}") + " du trajet, soit " + M(N(r * 100, 2) + "\\ \\text{cm}") + " : elle a parcouru " + pc(v) + ". Elle s'approche aussi près qu'on veut de la mare, sans jamais l'atteindre : la somme " + M("\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots") + " tend vers 1." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
