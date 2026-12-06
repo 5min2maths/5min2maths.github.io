@@ -4,7 +4,7 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 06.12.2026 (agent /contenu, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ; avant : 05.12.2026 après-midi (agent /app, six manipulations de 11e, Thalès, trigo ; session principale : #v-corde, #v-venn) ; avant : 05.12.2026 (agent /contenu, lecteur critique ch. 1 de 11e) ; avant : 05.12.2026 (agent /app, pommier, racine-prison, revue du 05.12) ; avant : 04.12.2026 (agent /app, visualisations à la demande + 4 de 11e) ; avant : 03.12.2026 soir (agent /contenu, restes de la 6e et 5e française « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, 4e Collège « prête pour le test ») ; avant : 03.12.2026 matin (agent /contenu, Mes compétences par forme + 3e Collège « prête pour le test ») ; avant : 03.12.2026 (agent /contenu, commentaires du 02.12 et 2e Collège « prête pour le test », branche agent/contenu) ; avant : 02.12.2026 fin d'après-midi (agent /contenu, décisions 1re et 2e semestre de 1re « prêt pour le test », branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, 1re Collège « prête pour le test » ch. 1 à 6) ; avant : 02.12.2026 après-midi (agent /contenu, sujet blanc de 11e recalé sur le champ du 26.10, branche agent/contenu) ; avant : 02.12.2026 (agent /contenu, sujet blanc d'évaluation bilan de 11e refait, branche agent/contenu) ; avant : 01.12.2026 soir (agent /contenu, décisions du 01.12 + défis de 9e) ; avant : 01.12.2026 (agent /contenu, 9e ch. 1–12) ; avant : 01.12.2026 (agent /contenu, 10e ch. 10–14) ; avant : 01.12.2026 (agent /contenu, 10e ch. 7–9)
+Dernière mise à jour : 06.12.2026 (fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 ## DÉCIDÉ le 05.12 à 22 h 40 : 1re ET Tle FRANÇAISES MAINTENANT (enseignant : « fais 1re et terminale, go »)
@@ -95,6 +95,57 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 
 ## PUBLICATION du 04.12 ANNULÉE (22 h 30) : poids, plafonds dépassés de 1–3 Ko (9e–1re) après la robustesse ; plafonds relevés, suite sinon verte (117 pages). Publier le 05.12 au soir (si elle rate encore : retenter le même jour, règle des 2 jours).
 - À faire après la publication : régénérer la fiche de relecture 11e (tools/fiche_relecture.py, sonde sur la version publiée).
+
+## /app 06.12 — visualisations lot 4 + France (branche agent/app, À FUSIONNER ; rapport `archive/app_visu_06-12_lot4.md`)
+- **Branchements France d'abord (1 commit)** : morceau `// @paquet frx` de visu.js (accesseurs par profil, valeur suisse
+  inchangée) : thales, simil, agrand, rotation, pctvar, tabval, sci, volcone, diagr, vol, eq1, eqverif, proba, prop, proptab,
+  aire1, disque, echelle6 (selon la classe : pas d'aire du disque en 6e, pas de boule avant la 3e, arbre en 3e). aire2 → #v-decoupe
+  (9e CO, 5e FR). Écartés : factor, affine 3e (leçon écrite), probarbre, aireint, proba6, symax, tabform5. #v-carte : « 1/50 000 » en
+  France. Nouvelle page **tests/visu_fr.html** (toutes les sources dans l'ordre de build.py, fr_*.js compris).
+- **Huit nouvelles, un commit chacune** : **#v-produit** (eq2, eq2fact : rectangle qui s'aplatit), **#v-equerre** (cercthales :
+  l'équerre qui glisse, point libre obtus / droit / aigu), **#v-charniere** (pythrec : a² + b² contre c²), **#v-tenues** (denombr :
+  tableau des tenues), **#v-miroir** (ineq : × négatif = demi-tour), **#v-decale** (transf : f(x − a) + b), **#v-exactes**
+  (trigexact : demi-carré, demi-équilatéral), **#v-gravite** (droitesrem : médianes aux deux tiers). En France aussi : produit (3e),
+  équerre et charnière (4e), tenues (Tle), miroir (2nde). Trous écartés et idées pour plus tard : tools/visualisations.md § Lot 4.
+- **Pommier → prison** : déjà fait le 05.12 (11e, bouton après la cueillette, test vert) ; mention « reste à faire » corrigée.
+- Poids : premier écran +1 Ko gzip pour 13, fr8, fr9, fr12 seulement ; plafonds DÉJÀ dépassés sur la base (+1 Ko, 13 classes,
+  hérité des lots 2–3) : NON relevés, à trancher à la fusion. Paquet « v » 99 → 111 Ko gzip (348 → 391 Ko brut).
+- Tests : visu, visu_fr, test_paquets verts ; suite rapide (38 pages) verte sauf poids (plafonds déjà dépassés sur la base, +1 Ko pour 13, fr8, fr9, fr12, non relevés), recalcul_frl et ref_co (déjà en échec la nuit dernière, contenu, sans lien avec visu.js).
+- Captures (33, dont 9 en profil français) : planche `5min2maths-presentation/controle/visu_06-12_lot4/index.html`. **À montrer avant publication.**
+
+## /app 05.12 soir — visualisations validées (branche agent/app, À FUSIONNER ; rapport `archive/app_visu_05-12_soir.md`)
+- **Huit faites, un commit chacune** (l'élève manipule, pas de ▶ ; paquet « v », aucune règle CSS) : **#v-paralleles** (n° 12, angles :
+  sécante à tourner, jumeaux alternes-internes / correspondants, « Pencher d₂ ») ; **#v-film** (n° 17, rel après la corde : marcheur → / ←,
+  film à l'endroit / à l'envers, tableau des signes) ; **#v-rubans** (n° 20, fracmul : couper des morceaux, 2 ÷ 1/4 = 8, 2 ÷ 3/4 = 8/3) ;
+  **#v-roue** (n° 11, disque : roue peinte, un tour = π diamètres ; puis « Aire (parts) ») ; **#v-calque** (n° 14, rotation : décalquer,
+  punaise, tourner ; isom n'a pas de leçon active) ; **#v-taxi** (n° 15, affine : prise en charge = ordonnée à l'origine, prix au km = pente ;
+  puis « Escalier ») ; **#v-pctsucc** (n° 18, pctvar : 150 → 180 → 144) ; **#v-equilibre** (n° 19 : une notion de statistiques EXISTE au CO,
+  diagr « Diagrammes et moyennes » 9e–10e ; aussi stats MP et statdesc 4e Collège ; médiane non faite).
+- **Vérifiées** : n° 8 #v-agrand et n° 10 #v-disque couvrent l'idée ; n° 9 : ⅓ couvert par #v-pyrcube (cube) + #v-archimede (versement) ;
+  n° 16 #v-pente : escalier oui, curseurs m et p non — portés par #v-taxi, proposé avant l'escalier (ajustement jugé inutile, à trancher).
+- **Bug corrigé (à publier avec, sinon visible ce soir)** : la typographie « : ; ! ? » (nobrPunct, commits du 05.12) mettait des
+  `<span>` HTML dans les `<text>` des SVG → texte INVISIBLE après la mise en forme (« arbre : ? m » de #v-ombre, et toute étiquette de
+  figure de leçon ou de question avec « : » ou « ; », ex. « f ∘ g : g d'abord » en 2e Collège, « → en haut à droite : … » en 3e–4e). Corrigé dans app.js (jamais dans un svg), test dans visu.html.
+- **Pour /entretien** : une page de test dont le script lève une erreur de syntaxe (ex. `const` déclaré deux fois dans visu.html) est
+  comptée « ok (page d'aperçu, sans résultat écrit) » par run_tests.sh → faux vert silencieux (vu deux fois ce soir).
+- Tests : visu, actives, seance verts ; suite rapide (34 pages) verte SAUF **tests/poids.html : +1 Ko au-dessus du plafond pour 13, fr8, fr9, fr12** (1604 > 1603, 1705 > 1704, 1731 > 1730, 2007 > 2006 ; ces classes étaient pile au plafond, le registre des 8 titres et leçons ajoute < 1 Ko, déjà compacté) : plafonds NON relevés, à trancher à la fusion (/entretien ou session principale). test_nom ok.
+- Poids : premier écran +0 à +1 Ko gzip (11e 1429 Ko inchangé) ; paquet « v » (à la demande) 232 → 278 Ko brut, 67,7 → 80,5 Ko gzip.
+- Captures 360 px (25, planche `5min2maths-presentation/controle/visu_05-12_soir/index.html`). **À montrer à l'enseignant avant publication.**
+- **Partie 2 (même soir, après 21 h autorisé) : CO 9e–10e (★★), dix de plus, un commit chacune (coins + découpe ensemble)** :
+  **#v-coins** (n° 26, angtri) ; **#v-decoupe** (n° 25, aire1) ; **#v-parts** (n° 22, fracadd, fracsimp) ; **#v-propor** (n° 28, prop,
+  proptab) ; **#v-cent** (n° 29, pct : 100 carrés puis hausse et baisse) ; **#v-graduee** (n° 23, deccomp, decarr : droite qui zoome) ;
+  **#v-pliage** (n° 27, symetries : Oy, Ox, centre O) ; **#v-euclide** (n° 31, arith : 3e choix, carrés d'Euclide) ; **#v-echiquier**
+  (n° 32, puiss) ; **#v-tranches** (n° 30, vol : tranches puis Archimède). **n° 33 non faite** : couverte par le Manipule de rac
+  (carré d'aire 49 / 81, √50 entre 7 et 8), et elle donnerait la réponse du Devine de racenc. n° 24 : couvert par #v-corde.
+  Paquet « v » 278 → 322 Ko brut, 80,5 → 92,5 Ko gzip ; premier écran +0 à +1 Ko ; suite rapide verte sauf poids.html : +1 Ko sur 9, 12, 13, 13mp, fr8, fr9, fr12
+  (plafonds non relevés, à trancher). test_nom ok. Captures (26) : planche `5min2maths-presentation/controle/visu_06-12/index.html`. **À montrer avant publication.**
+- **Partie 3 (lot 3 validé le 05.12 au soir, n° 34–43 de tools/visualisations.md ; un commit chacune)** : **#v-enclos** (perim ; aire1 2e
+  choix), **#v-batons** (angtri 2e choix : pas de leçon de construction de triangles), **#v-patron** (solides, volpave), **#v-carte**
+  (echelle), **#v-mediane** (stats 2e choix, quartiles : aucune notion CO ne porte la médiane), **#v-trains** (sysprob 1er, sys2 2e),
+  **#v-loupe** (nbderive 2e, distincte de #v-deriv), **#v-convexe** (derivseconde), **#v-toile** (suitegeom 2e ; pas de leçon active de
+  suites récurrentes FR). **n° 43 non refaite** : #v-galton (binomiale, aussi Tle FR). Base : e054341 (session principale) conservé.
+  Paquet « v » 322 → 357 Ko brut, 92,5 → 102 Ko gzip ; premier écran : +1 Ko de plus (10 : 1326, fr6 1641, fr7 1675, fr10 2037 passent
+  aussi au-dessus de leurs plafonds ; non relevés). Planche `5min2maths-presentation/controle/visu_06-12_lot3/index.html` (26 captures).
 
 ## /contenu 05.12 après-midi — lecteur critique, chapitre 2 de 11e (Pythagore ; branche agent/contenu, À FUSIONNER avant la publication du soir ; rapport `archive/contenu_lecteur-ch2_05-12.md`)
 - **9 remarques fondées, corrigées ; 1 FAUX SIGNAL (n° 10)** : le « : » de « (24 − 8) : 2 = 8 » est DANS une formule M() : colonBreak ne touche
