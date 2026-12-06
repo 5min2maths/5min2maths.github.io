@@ -582,7 +582,7 @@
       const f = fn(m[1].replace(/(\d),(\d)/g, "$1{,}$2")); if (!f) return null; const a = nb(m[2]), b = nb(m[4]), mid = nb(m[6]); if (Math.sign(f(a)) !== (m[3] === "<" ? -1 : 1) || Math.sign(f(b)) !== (m[5] === "<" ? -1 : 1) || Math.abs(mid - (a + b) / 2) > 1e-9) return NaN;
       const [lo, hi] = Math.sign(f(mid)) === Math.sign(f(a)) ? [mid, b] : [a, mid]; return m[7] === "gauche" ? lo : hi; }
     if ((m = /Combien de solutions l'équation \\\(([\s\S]*?)\\\) a-t-elle sur \\\(\\mathbb\{R\}\\\)/.exec(c.raw))) { const p = sides(m[1]); if (!p) return null; return solve(...p, 60).length; }
-    if ((m = c.m(/u_0 = # et u_\{n\+1\} = \\sqrt\{u_n \+ #\}\. On admet qu'elle converge/))) { let u = m[0]; for (let i = 0; i < 200; i++) u = Math.sqrt(u + m[1]); return snap(u, 1e-9); }
+    if ((m = c.m(/u_0 = # et u_\{n\+1\} = \\sqrt\{u_n \+ #\}[^.]*?\. On admet qu'elle converge/))) { let u = m[0]; for (let i = 0; i < 200; i++) u = Math.sqrt(u + m[1]); return snap(u, 1e-9); }
     return null;
   });
 
@@ -639,7 +639,7 @@
     const P0 = [0, 1, 2, 3, 4, 5, 6];
     if (/quel terme ajoute-t-on/.test(F)) { const s = /On démontre par récurrence que \\\(([\s\S]*?) = ([\s\S]*?)\\\)/.exec(c.raw); if (!s) return null; const S = fn(s[2], ["n"]); return S ? { E: (n) => S(n + 1) - S(n), v0: "n", pts: [1, 2, 3, 4, 5, 6] } : null; }
     if ((m = /on veut montrer que \\\(u_n = ([\s\S]*?)\\\) pour la suite \\\(u_\{n\+1\} = ([\s\S]*?)\\\)/.exec(c.raw))) { const U = fn(m[1], ["n"]), g = fn(m[2].replace(/u_n/g, "(U)"), ["U"]); if (!U || !g) return null; return { E: (n) => g(U(n)), v0: "n", pts: P0 }; }
-    const R0 = /u_0 = (-?\d+)\\?\)? et \\?\(?u_\{n\+1\} = ([^.]*?)(?:\\\))?(?:\.| pour)/.exec(c.raw.replace(/\\\(|\\\)/g, ""));
+    const R0 = /u_0 = (-?\d+)\\?\)? et \\?\(?u_\{n\+1\} = ([^.]*?)(?:\\\))?(?:\.| pour|, soit)/.exec(c.raw.replace(/\\\(|\\\)/g, ""));
     if (R0 && /conjecture/.test(F) && c.x.spec.kind === "expr") { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; const u = [nb(R0[1])]; for (let n = 0; n < 8; n++) u.push(g({ U: u[n], n })); return { E: (n) => u[n], v0: "n", pts: P0 }; }
     if (R0 && /Que vaut (M|L) \?/.test(F)) { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; let u = nb(R0[1]); for (let i = 0; i < 3000; i++) u = g({ U: u, n: i }); const L = snap(u, 1e-8); if (/minorée/.test(F) && !(nb(R0[1]) >= L)) return NaN; if (/majorée/.test(F) && !(nb(R0[1]) <= L)) return NaN; return L; }
     if (R0 && (m = /On pose v_n = u_n ([+-]) (\d+) : \(v_n\) est géométrique de raison (-?[\d,]+)\. Que vaut v_\{?(\d+)\}?/.exec(F))) { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; let u = nb(R0[1]); for (let i = 0; i < +m[4]; i++) u = g({ U: u, n: i }); const v = u + (m[1] === "-" ? -1 : 1) * +m[2]; const v0 = nb(R0[1]) + (m[1] === "-" ? -1 : 1) * +m[2]; return Math.abs(v - v0 * nb(m[3]) ** +m[4]) > 1e-6 ? NaN : v; }

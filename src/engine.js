@@ -2335,7 +2335,8 @@ const Engine = {
          domaines du PER au CO seulement ; France → domaines des programmes (Nombres et calculs…) ; Collège, MP → chapitre du référentiel. */
       const p = state.profile || {}, co = p.system !== "FR" && !(p.track === "mp") && (p.grade || 9) <= 11;
       let th = NOTIONS.find((n) => n.id === id).theme;
-      if (!co) { try { th = p.system === "FR" ? "FRD." + frDomain(id) : this.themeKey(p, id) || th; } catch (e) {} }
+      /* 07.12 nuit (testeur lycée FR : « Collège · Nombres et calculs » en 2nde–Tle) : themeKey traite aussi la France (domaines au collège, chapitres au lycée). */
+      if (!co) { try { th = this.themeKey(p, id) || th; } catch (e) {} }
       (out[th] = out[th] || []).push(s.m);
     }
     return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]));

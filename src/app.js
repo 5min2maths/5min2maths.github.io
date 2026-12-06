@@ -43,7 +43,7 @@ function errRecord(msg, src, ligne, col, stack) {
   if (/^Promesse rejetée : (TypeError: )?(Failed to fetch|Load failed|NetworkError)/.test(msg)) return null; // hors ligne : pas un bug
   let ecran = "", niveau = "";
   try { ecran = String(pageCode() || "").slice(0, 40); } catch (e) {}
-  try { const p = state && state.profile; if (p) niveau = gradeName(p) + (p.track === "mp" ? " MP" : ""); } catch (e) {}
+  try { const p = state && state.profile; if (p) niveau = statNiveau(p); } catch (e) {}
   let dev = "", date = "";
   try { dev = deviceId(); } catch (e) {}
   try { date = day(); } catch (e) { date = new Date().toISOString().slice(0, 10); }
@@ -254,6 +254,8 @@ const escT = (s) => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, "<$1$2>");
    qu'en bas, après tout le défilement ; même bouton en haut, comme le « ← Accueil » des pages de l'accueil. */
 const backTop = (id = "backtop") => `<button type="button" class="btn-ghost back-home" id="${id}">← Retour</button>`;
 const gradeName = (p) => ((SYSTEMS_HIDDEN[p.system] || SYSTEMS[p.system] || { grades: [] }).grades.find(([g]) => g === p.grade) || [0, ""])[1]; /* 25.11 : profil d'un système masqué (France) ; 06.12 : liste COMPLÈTE d'abord (SYSTEMS.FR n'a que les classes prêtes, la Tle de l'aperçu n'avait plus de nom) */
+/* 07.12 nuit (testeur collège FR) : classe envoyée avec les commentaires et les statistiques ; « 3e FR » ne se confond plus avec la 3e du Collège de Genève. */
+const statNiveau = (p) => gradeName(p) + (p.track === "mp" ? " MP" : "") + (p.system === "FR" ? " FR" : "");
 /* 26.11 : nom centralisé (src/curriculum.js). 27.11 : logo (pépite) devant le nom ; variante C du logo (tools/logo/) : la
    pépite tient lieu de ² (le ² reste lu par les lecteurs d'écran). */
 /* 27.11 (décision de l'enseignant) : nom accessible APP_SPOKEN (nom dit) ; nom affiché + logo lus comme une image nommée (role img, pas d'élément sr-only : les tests de débordement le signaleraient). */
@@ -1813,7 +1815,7 @@ function screenNowList() {
 function sendNow(ids) {
   try {
     if (!canSend()) return;
-    const p = state.profile, niveau = gradeName(p) + (p.track === "mp" ? " MP" : "");
+    const p = state.profile, niveau = statNiveau(p);
     fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev: "now", ids: ids.join(","), niveau, mois: day().slice(0, 7) }) }).catch(() => {});
   } catch (e) {}
 }
@@ -2084,7 +2086,7 @@ const PREP_TASK = {
   complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Aujourd'hui, 5 questions au plus : une par compétence de ton évaluation, au niveau d'une vraie évaluation. La suite du test quand tu veux." }, /* 05.12 (revue n° 5) : 5 questions au plus dans la journée */ /* 29.11 (validé 28.11 : conseillé une fois à J−3) */
   apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
   tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" /* 28.11 (enseignant) */, text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
-  jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
+  jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. À toi de jouer : bonne chance !" },
 };
 /* 26.11 (revue élèves : « Test rapide final … compare avec le début » sans autoévaluation de départ) : sans grille de
    départ, la tâche de la veille est l'autoévaluation (c'est d'ailleurs ce que lance startPrepTask). */
@@ -2322,7 +2324,7 @@ function sessionKeep() {
 function resumeCard() {
   const r = state.resume;
   if (!r || r.date !== day() || !r.s || !r.s.answered || r.s.i >= r.s.plan.length) return "";
-  return `<div class="card stack resume-card"><div class="eyebrow">⏸ Séance en cours</div><p>Tu t'étais arrêté·e à l'étape <b>${sessStep(r.s).pos} sur ${sessStep(r.s).total}</b>.</p>
+  return `<div class="card stack resume-card"><div class="eyebrow">⏸ Séance en cours</div><p>Ta séance s'était arrêtée à l'étape <b>${sessStep(r.s).pos} sur ${sessStep(r.s).total}</b>.</p>
     <div class="row"><button class="btn-primary" id="resgo">Reprendre ma séance</button><button class="btn-ghost small" id="resno">Abandonner</button></div></div>`;
 }
 function resumeSession() {
@@ -2587,15 +2589,15 @@ const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr
 const CALC_KEYS = ["7", "8", "9", "/", "(", ")", "4", "5", "6", "*", "^", "⌫", "1", "2", "3", "-", "√", "π", "0", ",", "+", "⌨"];
 const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 /* 27.11 (petit défaut noté : pavé complet pour une question à choix numérotés) : touches 1 à n (q.choix) et ⌫ seulement. */
-const choixKeys = (n) => [...Array(n).keys()].map((i) => String(i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
-const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
+const choixKeys = (n, z) => [...Array(n).keys()].map((i) => String(z ? i : i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
+const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix, spec.choix0) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
   : isCalcSpec(spec) ? (spec.lnKeys || spec.logKeys ? CALC_KEYS.slice(0, -1).map((k) => (spec.lnKeys && spec.logKeys && k === "π" ? "e^(|)" : k)).concat(spec.lnKeys && spec.logKeys ? ["ln(|)", "log(|)", "⌨"] : spec.logKeys ? ["log(|)", "10^(|)", "⌨"] : ["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", "")) /* 02.12 : log et 10ˣ (logKeys) ; ln et log ensemble : eˣ à la place de π */ /* 01.12 : ln et eˣ (Engine.finalize, lnKeys) dans la dernière rangée : 0 , + ln eˣ ⌨ */ : spec.pctOk ? CALC_KEYS.slice(0, -1).concat(["%", "⌨"]).map((k) => keyBtn(k, true)) /* 01.12 : touche % (probabilités, spec.pctOk) : 0 , + % ⌨ */ : CALC_KEYS.map((k) => keyBtn(k))).join("")
   : spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => (spec && spec.lnKeys ? { "π": "e^(|)", "y": "ln(|)" }[k] || k : spec && spec.logKeys ? { "π": "10^(|)", "y": "log(|)" }[k] || k : k)).map((k) => keyBtn(k)).join("")); /* 02.12 : expression avec ln ou e (lnKeys) : eˣ à la place de π, ln à la place de y */
 /* 29.11 (décision de l'enseignant, lot Équations 1 : rayon d'une boule à partir du volume) : touche ∛ à la place de √ quand
    l'expression attendue est une racine cubique (Expr lit « ∛ » : fonction cbrt). */
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
-const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
+const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix + (spec.choix0 ? "z" : "") : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 /* 30.11 (commentaire de l'auteur, volcone-2-91w : « comme dans la présentation du pavé, pour chaque question le symbole calcul accepté
    ou valeur exacte attendue ») : mode de saisie dit au-dessus du clavier, pour toute réponse numérique. */
 const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
@@ -2906,7 +2908,7 @@ function renderQuestion(q, opt) {
   ${opt.example && !opt.single ? '<div class="ex-inline"><button type="button" class="btn-ghost small ex-btn" id="exbtn">📖 Voir un exemple</button><div id="exbox"></div></div>' : "" /* 30.11 : exemple résolu, pour tous */}
   <div class="answer"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="prev"></div>
-  ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix } : q.spec)}</div>
+  ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix, choix0: !!q.choix0 } : q.spec)}</div>
   <div id="fb" aria-live="polite"></div></div>
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
   const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
@@ -3276,7 +3278,7 @@ function sigRep(v) {
 }
 function sigSend(S) {
   if (!S || !canSend()) return;
-  const p = state && state.profile, niveau = p ? gradeName(p) + (p.track === "mp" ? " MP" : "") : "";
+  const p = state && state.profile, niveau = p ? statNiveau(p) : "";
   const { t0, ...rec } = S;
   try { fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ ...rec, sec: S.sec != null ? S.sec : sigSec(S), niveau, dev: deviceId(), date: day() }) }).catch(() => {}); } catch (e) {}
 }
@@ -3348,7 +3350,7 @@ function bindLessonFeedback(root) {
 
 function comment(code, text) {
   try {
-    const p = state && state.profile, niveau = p ? gradeName(p) + (p.track === "mp" ? " MP" : "") : "";
+    const p = state && state.profile, niveau = p ? statNiveau(p) : "";
     state.comments = (state.comments || []).concat({ code, text, date: day() }).slice(-50);
     Badges.onFeedback(state);
     save();
@@ -3367,7 +3369,7 @@ function vote(code, v) {
 }
 
 // Début et fin de séance (anonymes) : classe, format ; à la fin, nombre de questions, score, durée en minutes.
-const sessionInfo = () => ({ niveau: state ? gradeName(state.profile) + (state.profile.track === "mp" ? " MP" : "") : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.weekly ? "semaine" : session.fmt || "" });
+const sessionInfo = () => ({ niveau: state ? statNiveau(state.profile) : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.weekly ? "semaine" : session.fmt || "" });
 /* 27.11 (agent poids, tools/poids.md) : histoires (src/histoire.js), questions curieuses (src/curieux.js) et présentations
    (src/presente.js) forment le paquet « x » de la version publiée (docs/p-x.js) : chargé en arrière-plan après le premier
    écran, ou à la première ouverture d'une de ces pages. Dans dist/ et les pages de test, tout est déjà là (xReady). */

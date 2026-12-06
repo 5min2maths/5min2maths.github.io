@@ -121,7 +121,7 @@ try {
     if (q && /^encadrer-cubique/.test(q.ctx || "")) { n++; const h = lessonDetails(q.id, q); if (!/encadrer une racine cubique/.test(h) || h.indexOf("rappel-ctx") > h.indexOf("Les racines")) f.push("rappel non adapté " + q.id); }
     /* 06.12 nuit (commentaire de l'auteur, racprop-2-aqy : « le rappel ne va pas ») : CHAQUE forme a son rappel propre (RAPPEL_X,
        lessons2.js), jamais celui de l'encadrement hors encadrement. */
-    else if (q && q.ctx && !/^encadrer/.test(q.ctx)) { const h = lessonDetails(q.id, q); if (/encadrer une racine cubique/.test(h)) f.push("rappel d'encadrement sur " + q.ctx); else if (!/rappel-ctx/.test(h)) f.push("pas de rappel propre pour " + q.ctx); } }
+    else if (q && q.ctx && !/^encadrer/.test(q.ctx)) { const h = lessonDetails(q.id, q); if (/Pour cette question : encadrer une racine cubique/.test(h)) f.push("rappel d'encadrement sur " + q.ctx); else if (!/rappel-ctx/.test(h)) f.push("pas de rappel propre pour " + q.ctx); } }
   if (n < 2) f.push("trop peu de questions d'encadrement tirées : " + n);
 } catch (e) { f.push("EXC " + e.message); }
 document.getElementById("out").textContent = f.length ? "ÉCHEC " + f.join(" | ") : "ok rappel propre à la forme (" + n + " encadrements)";

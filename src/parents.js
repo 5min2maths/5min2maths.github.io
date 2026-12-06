@@ -101,7 +101,7 @@ async function screenParentShare() {
   h(`${brand}<h2>Envoyer à <span class="mark">mes parents</span></h2>
   <p class="muted">Tes parents recevront un lien. Il s'ouvre sur leur téléphone, sans compte. Rien n'est gardé sur un serveur : tout est dans le lien.</p>
   <div class="card flat stack par-see"><b>👀 Ce qu'ils verront</b><ul class="plain par-list">
-    <li>✅ Combien de jours tu t'es entraîné·e cette semaine, et combien de pépites tu as trouvées et polies</li>
+    <li>✅ Combien de jours d'entraînement cette semaine, et combien de pépites tu as trouvées et polies</li>
     <li>✅ Les notions que tu as travaillées (leur nom, pas tes résultats)</li>
     <li>✅ Une réussite à fêter</li>
     <li>✅ ${nC ? (nC > 1 ? nC + " problèmes de tes pépites à polir, pour les résoudre" : "1 problème de tes pépites à polir, pour le résoudre") + " avec toi (avec des indices, pas la réponse d'abord)" : "Rien à polir : pas de problème à résoudre ensemble"}</li>
@@ -232,7 +232,7 @@ async function screenParentView(id, opt = {}) {
     ${H ? `<details class="par-fold"><summary>📜 Une histoire à lui raconter : ${H.titre}</summary><div class="small"><p>${H.txt}</p></div></details>` : ""}
   </div>` : ""}
   <div class="card flat stack par-tips"><div class="eyebrow">💡 Pour l'accompagner</div><ul class="plain par-list small">
-    <li><b>Valorisez l'effort</b>, pas le résultat : « Tu t'es entraîné·e 4 jours, bravo. »</li>
+    <li><b>Valorisez l'effort</b>, pas le résultat : « 4 jours d'entraînement, bravo. »</li>
     <li><b>Laissez ${N} expliquer</b> : c'est en expliquant qu'on comprend.</li>
     <li><b>Ne donnez pas la réponse</b> : un indice, une question, puis on attend.</li></ul></div>
   ${opt.preview ? `<button class="btn-primary btn-big" id="pxback">Retour</button>` : `<div class="card flat stack par-manage"><b>Sur ce téléphone</b>

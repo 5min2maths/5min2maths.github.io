@@ -106,12 +106,20 @@ function jjRefRows(ids) {
     const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
     if (!ps.length) continue;
     /* 06.12 (décision de l'enseignant du 05.12) : 6e française, intitulé COURT (REF_FR_COURT, fr_college.js), l'officiel au toucher (jjLabel) */
-    const court = sy === "FR" && p.grade === 6 && typeof REF_FR_COURT !== "undefined" && REF_FR_COURT[r.code];
+    const court = (sy === "FR" && p.grade === 6 && typeof REF_FR_COURT !== "undefined" && REF_FR_COURT[r.code]) || (sy === "FR" && jjCourt(r.label));
     out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: court || r.label, full: court ? r.label : null, pairs: ps, forms: r.forms || null });
   }
   return out;
 }
 // 06.12 : intitulé d'une ligne de grille ; intitulé court (6e française) → l'officiel se déplie au toucher.
+/* 07.12 nuit (testeur lycée FR : 100 intitulés officiels sur 203 dépassent 100 caractères, jusqu'à 487, en 2nde–Tle) : intitulé
+   raccourci automatiquement (jusqu'au premier « ; », « : » ou « ( », sinon coupé au mot vers 90 caractères), l'officiel au toucher.
+   null si l'intitulé est déjà court. */
+function jjCourt(L) {
+  L = String(L || "").replace(/\u{1D465}/gu, "x"); if (L.length <= 100) return null;
+  const m = /^(.{25,}?)\s*(?:;|\s:\s|\s\(|\.\s)/.exec(L); let c = m && m[1].length <= 95 ? m[1] : L.slice(0, 90).replace(/\s+\S*$/, "");
+  c = c.replace(/[,;:\s]+$/, ""); return c.length < L.length ? c + " …" : null;
+}
 const jjLabel = (r) => (r.full ? `<details class="at-full"><summary>${r.label}</summary><span class="small muted">${r.full}</span></details>` : r.label);
 /* 30.11 soir (décision de l'enseignant) : lignes retirées du Jour J d'une classe du CO, définies dans le paquet de la classe
    (globalThis.JJ_HORS[année] = { codes : compétences du référentiel, ids : notions sans ligne propre }) ; 11e : isométries
@@ -165,11 +173,23 @@ function qcmMake(id, d, row) {
     const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
     const tol = Math.max(q.spec.round ? q.spec.round : 0, 1e-9 * Math.max(1, Math.abs(g)));
     const negOk = qcmNegOk(q, g);
-    const take = (v, m) => { if (wrong.length >= 3 || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
+    /* 07.12 nuit (testeur lycée FR : « combien de solutions » avec 5 et sans 0, probabilités > 1, « 14 solutions », distance −10,
+       0,0267 à côté de 0,027, « valeur exacte » demandée avec des choix en ≈) : un choix faux reste une valeur POSSIBLE de la
+       réponse, et nettement différente de la bonne. */
+    const qt = String(q.q || "").replace(/<[^>]+>/g, ""), isInt = Number.isInteger(g);
+    if (/valeur exacte|forme exacte/i.test(qt) && /^\\approx/.test(good)) continue;
+    const dom = q.choix ? Array.from({ length: q.choix }, (_, i) => (q.choix0 ? i : i + 1)) : /\b0, 1 ou 2\b/.test(qt) ? [0, 1, 2] : null;
+    const isProb = g >= 0 && g <= 1 && /probabilit/i.test(qt) && !/%/.test(good);
+    const isCount = isInt && g >= 0 && /\bcombien\b|\bnombre de\b/i.test(qt) && !/\\frac|\{,\}/.test(good);
+    const noNeg = g >= 0 && /distance|longueur|aire\b|volume|périmètre|rayon|diamètre/i.test(qt);
+    const possible = (v) => (!dom || dom.includes(v)) && (!isProb || (v >= 0 && v <= 1)) && (!isCount || (Number.isInteger(v) && v >= 0 && v <= 2 * g + 2)) && (!noNeg || v >= 0)
+      && (isInt || Math.abs(v - g) >= Math.max(2 * (q.spec.round || 0), 0.03 * Math.abs(g)));
+    const take = (v, m) => { if (wrong.length >= 3 || !possible(v) || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
     for (const tr of q.traps || []) take(tr.v, tr.m);
-    if (!wrong.length) continue; // au moins une vraie erreur typique, avec son diagnostic
+    if (!wrong.length && !dom) continue; // au moins une vraie erreur typique, avec son diagnostic (sauf petite liste de valeurs possibles)
     for (const v of qcmNear(g, good, q)) take(v, "");
-    if (wrong.length < 3) continue;
+    if (dom) for (const v of dom) take(v, ""); /* toutes les valeurs possibles (0, 1, 2 solutions…) */
+    if (wrong.length < Math.min(3, dom ? dom.length - 1 : 3)) continue;
     const choices = shuffle([{ f: good, ok: true }, ...wrong]);
     return { id: q.id || id, d: q.d, q, choices };
   }
