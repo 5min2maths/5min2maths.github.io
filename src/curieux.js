@@ -2647,6 +2647,31 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Nombre de chiffres de 2^" + n, value: v },
         reveal: M("\\log(2^{" + n + "}) = " + n + " \\cdot \\log 2 \\approx " + N(n * Math.log10(2), 2)) + ", donc " + M("2^{" + n + "} \\approx 10^{" + N(n * Math.log10(2), 2) + "}") + " : il a " + v + " chiffres. Chaque fois qu'on double 10 fois, on gagne environ 3 chiffres, car " + M("2^{10} = 1\\text{'}024 \\approx 10^3") + "." };
     } });
+  // ===================== 07.12 nuit (session principale, lot 32) =====================
+  add({ key: "pneu", fam: "fermi", uses: ["decdiv"], outil: "la division : durée de vie = épaisseur utilisable ÷ usure par kilomètre, dans la même unité.",
+    make() {
+      const e0 = pk([8, 9]), lim = pk([2, 3]), u = pk([0.1, 0.12, 0.15]), v = Math.round((((e0 - lim) / u) * 1000) / 100) * 100;
+      return { titre: "Les pneus s'usent", q: "Un pneu neuf a des rainures de " + M(e0 + "\\ \\text{mm}") + " de profondeur. On le change quand il n'en reste plus que " + M(lim + "\\ \\text{mm}") + ". Il perd environ " + M(N(u) + "\\ \\text{mm}") + " tous les 1'000 km.",
+        bet: { q: "Combien de kilomètres peut-on rouler avec ce pneu ?", choices: ["Quelques milliers", "Plusieurs dizaines de milliers", "Plus d'un million"], good: 1 },
+        calc: { label: "Distance possible (en km, à la centaine)", value: v, range: [v - 200, v + 200] },
+        reveal: "Épaisseur utilisable : " + M(e0 + " - " + lim + " = " + (e0 - lim)) + " mm. Nombre de tranches de 1'000 km : " + M((e0 - lim) + " \\div " + N(u) + " \\approx " + N((e0 - lim) / u, 1)) + ", soit environ " + T(v) + " km. À 15'000 km par an, cela fait quelques années." };
+    } });
+  add({ key: "vague", fam: "paradoxe", uses: ["rac"], outil: "la racine carrée : en eau profonde, un tsunami avance à environ √(10 × profondeur) mètres par seconde.",
+    make() {
+      const h = pk([1000, 2500, 4000, 6000]), v = Math.round(Math.sqrt(10 * h) * 3.6);
+      return { titre: "La vague géante", q: "Au large, dans un océan profond de " + M(N(h) + "\\ \\text{m}") + ", un tsunami se déplace à une vitesse d'environ " + M("\\sqrt{10 \\cdot h}") + " mètres par seconde, où h est la profondeur en mètres. Au large, la vague ne mesure que quelques dizaines de centimètres de haut.",
+        bet: { q: "À quelle vitesse avance-t-elle ?", choices: ["Comme un nageur", "Comme une voiture en ville", "Comme un TGV, voire un avion de ligne"], good: 2 },
+        calc: { label: "Vitesse (en km/h, arrondie à l'unité)", value: v, range: [v - 3, v + 3] },
+        reveal: M("\\sqrt{10 \\cdot " + N(h) + "} = \\sqrt{" + N(10 * h) + "} \\approx " + N(Math.sqrt(10 * h), 1)) + " m/s, et " + M("\\times 3{,}6") + " : environ " + T(v) + " km/h. Près des côtes, la profondeur diminue, la vague ralentit… et monte : elle peut dépasser 10 mètres." };
+    } });
+  add({ key: "balancoire", fam: "quotidien", uses: ["rac"], outil: "la racine carrée : la durée d'un aller-retour d'une balançoire vaut environ 2 × √(longueur des cordes) secondes (longueur en mètres).",
+    make() {
+      const L = pk([1.5, 2, 2.5, 3, 4]), v = Math.round(2 * Math.sqrt(L) * 100) / 100;
+      return { titre: "Le rythme de la balançoire", q: "La durée d'un aller-retour d'une balançoire vaut environ " + M("2\\sqrt{L}") + " secondes, où L est la longueur des cordes en mètres (on ne tient pas compte de l'élan). Les cordes mesurent " + M(N(L) + "\\ \\text{m}") + ".",
+        bet: { q: "Si l'on prend des cordes 4 fois plus longues, l'aller-retour dure…", choices: ["4 fois plus longtemps", "2 fois plus longtemps", "Pareil"], good: 1 },
+        calc: { label: "Durée d'un aller-retour (en s, au centième)", value: v, round: 0.01 },
+        reveal: M("2\\sqrt{" + N(L) + "} \\approx " + N(v)) + " s. Avec des cordes 4 fois plus longues : " + M("2\\sqrt{4L} = 2 \\cdot 2\\sqrt{L}") + ", soit 2 fois plus longtemps. Et la masse de l'enfant n'y change rien !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
