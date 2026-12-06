@@ -848,6 +848,10 @@ details.solfull summary { padding: 11px 0; margin-top: 0; }
 .now-sample .figwrap svg { max-height: 140px; width: auto; }
 .now-card-pick { display: flex; flex-direction: column; gap: 8px; text-align: left; width: 100%; font: inherit; color: inherit; cursor: pointer; }
 .now-card-pick.now-was { border-color: var(--blue); }
+/* 06.12 : affiner le chapitre par exercices types (screenNowRefine) */
+.now-sub { position: relative; margin-top: 8px; min-height: 44px; }
+.now-sub.on { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue) inset; }
+.now-sub.on::after { content: "✓"; position: absolute; top: 6px; right: 10px; font-weight: 800; color: var(--blue); }
 
 /* 25.11 soir : encart des statistiques en une ligne (revue d'un testeur). */
 .stats-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; }

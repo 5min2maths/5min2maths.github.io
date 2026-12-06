@@ -206,7 +206,7 @@ VISU._h = (() => {
     const st = { t: calme() ? 4 : 0 };
     // Repère du débit (haut) et du volume (bas) : même échelle des t, pour lire les deux à la même verticale.
     const X = (t) => 34 + t * 23.5, Yd = (v) => 166 - v * 20, Yv = (v) => 330 - v * 3.4;
-    const cx0 = 248, cx1 = 308, cy0 = 54, cy1 = 166, Yc = (v) => cy1 - (v / CAP) * (cy1 - cy0);
+    const cx0 = 240, cx1 = 298, cy0 = 54, cy1 = 166, /* 06.12 (enseignant, film) : cuve décalée à gauche, le « 0 » des graduations 10–40 était rogné au bord droit */ Yc = (v) => cy1 - (v / CAP) * (cy1 - cy0);
     box.innerHTML = `<p class="vz-sens">L'aire sous le débit, c'est le volume.</p><svg class="fig vz-fig" viewBox="0 0 320 352" role="img" aria-label="débit d'un robinet, aire sous la courbe et volume dans la cuve"></svg>
       ${ctlHtml({ lab: "Temps t (min)", min: 0, max: TM, step: 0.1, val: st.t })}<div class="vz-out" aria-live="off"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");

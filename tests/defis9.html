@@ -81,11 +81,31 @@ try {
     ok(!app.querySelector(".now-was"), g + tr + " : aucun chapitre mis en avant au premier choix");
     ok(!over(app).length, g + tr + " : rien ne dépasse (cartes) " + over(app).slice(0, 3));
     const last = chs.length - 1; cards[last].click();
+    /* 06.12 : un chapitre de plusieurs notions ouvre l'écran facultatif « affiner » (exercices types) ; « Tout le chapitre » = choix d'avant */
+    if (chs[last].ids.length > 1) {
+      ok(document.getElementById("nowall"), g + tr + " : écran affiner, bouton « Tout le chapitre »");
+      ok(!app.querySelector(".check input"), g + tr + " : plus de cases à noms de notions");
+      const subs = [...app.querySelectorAll(".now-sub")];
+      ok(subs.length >= Math.min(2, chs[last].ids.length) && subs.every((c) => c.querySelector(".now-sample .qtext")), g + tr + " : sous-thèmes = exercices types (" + subs.length + ")");
+      ok(!over(app).length, g + tr + " : rien ne dépasse (affiner) " + over(app).slice(0, 3));
+      document.getElementById("nowall").click();
+    }
     ok(Engine.nowActive(state) && state.now.ids.every((id) => chs[last].ids.includes(id)) && state.now.ids.length <= 5, g + tr + " : une carte choisit son chapitre");
     screenNow();
     ok(app.querySelectorAll(".now-was").length === 1 && +app.querySelector(".now-was").dataset.i === last, g + tr + " : chapitre actuel signalé");
-    document.getElementById("adv").click();
-    ok(app.querySelectorAll(".check input").length > 0, g + tr + " : choix avancé notion par notion");
+    const big = chs.findIndex((c) => c.ids.length >= 3);
+    if (big >= 0) {
+      app.querySelectorAll(".now-card-pick")[big].click();
+      const subs = [...app.querySelectorAll(".now-sub")];
+      ok(document.getElementById("nowsave").disabled, g + tr + " : « C'est ça » inactif sans choix");
+      subs[0].click(); subs[1].click();
+      ok(app.querySelectorAll(".now-sub.on").length === 2 && !document.getElementById("nowsave").disabled, g + tr + " : deux exercices touchés");
+      const want = [subs[0].dataset.id, subs[1].dataset.id];
+      document.getElementById("nowsave").click();
+      ok(state.now.ids.length === 2 && want.every((id) => state.now.ids.includes(id)), g + tr + " : affiner retient les deux sous-thèmes " + state.now.ids);
+      screenNow(); app.querySelectorAll(".now-card-pick")[big].click();
+      ok(app.querySelectorAll(".now-sub.on").length === 2, g + tr + " : sous-thèmes retenus présélectionnés au retour");
+    }
   }
   log.push("9 classes");
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }

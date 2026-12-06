@@ -1706,10 +1706,50 @@ function nowPickIds(ch) {
   const L = open.length ? open : ch.ids, pick = new Set([...L.filter(nowOwn), ...L.filter((id) => !nowOwn(id))].slice(0, 5));
   return ch.ids.filter((id) => pick.has(id));
 }
+/* 06.12 (enseignant : « on choisit un chapitre, est-ce qu'on pourrait quand même faire affiner à l'élève son choix avec des
+   sous-thèmes toujours présentés sous forme d'exercices types ? ») : après le chapitre, un écran facultatif — « Tout le
+   chapitre » en un geste (comme avant), ou les exercices types des notions du chapitre à toucher (5 au plus). Remplace la
+   liste de cases « notion par notion » (des noms de notions, peu accessibles : doute du 25.11). Pas pour le Jour J
+   (tout le plan d'études, décision du 28.11). */
+function nowSampleId(id) {
+  let q = null; try { q = Engine.make(state, id, 2, 7); } catch (e) {}
+  if (!q || !q.q) try { q = Engine.make(state, id, 1, 7); } catch (e) {}
+  return q && q.q ? `<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}</div>` : "";
+}
+function screenNowRefine(ch, fromList) {
+  const own = ch.ids.filter(nowOwn), older = ch.ids.filter((id) => !nowOwn(id));
+  const act = Engine.nowActive(state) ? state.now.ids.filter((id) => ch.ids.includes(id)) : [];
+  const sel = new Set(act.length && act.length < ch.ids.length ? act : []);
+  const card = (id) => { const smp = nowSampleId(id); return smp ? `<button type="button" class="card now-card-pick now-sub${sel.has(id) ? " on" : ""}" data-id="${id}" aria-pressed="${sel.has(id)}" aria-label="${esc(nLabel(id))}">${smp}</button>` : ""; };
+  /* tout le chapitre visible (notions de la classe d'abord) : en 11e, « Nombres et opérations » reprend surtout des notions
+     placées en 9e–10e, les replier n'en laissait voir qu'une (capture du 06.12) */
+  const A = [...own, ...older].map(card).join(""), B = "";
+  h(`${brand}<h2>Et en ce moment, <span class="mark">plutôt quoi</span>&nbsp;?</h2>
+  <p class="muted">${esc(ch.label.replace(/^\d+\.\s*/, ""))}</p>
+  <button class="btn-primary btn-big" id="nowall">Tout le chapitre</button>
+  <p class="small muted">Ou touche les exercices qui ressemblent à ceux que tu fais en classe (5 au plus).</p>
+  ${A}${B ? `<details class="now-older"${older.some((id) => sel.has(id)) ? " open" : ""}><summary class="btn-ghost small">Exercices des années précédentes (${older.length})</summary>${B}</details>` : ""}
+  <p class="small muted" id="nerr"></p>
+  <button class="btn-sec btn-big save-sticky" id="nowsave"${sel.size ? "" : " disabled"}>C'est ça${sel.size ? " (" + sel.size + ")" : ""}</button>
+  <div class="row"><button class="btn-ghost" id="back">${fromList ? "Annuler" : "Retour aux chapitres"}</button></div>`);
+  const save_ = document.getElementById("nowsave"), err = document.getElementById("nerr");
+  const upd = () => { save_.disabled = !sel.size; save_.textContent = "C'est ça" + (sel.size ? " (" + sel.size + ")" : ""); save_.className = (sel.size ? "btn-primary" : "btn-sec") + " btn-big save-sticky"; };
+  app.querySelectorAll(".now-sub").forEach((b) => (b.onclick = () => {
+    const id = b.dataset.id;
+    if (sel.has(id)) sel.delete(id); else if (sel.size >= 5) { err.textContent = "5 au plus : retire d'abord un exercice."; return; } else sel.add(id);
+    err.textContent = ""; b.classList.toggle("on", sel.has(id)); b.setAttribute("aria-pressed", sel.has(id)); upd();
+  }));
+  document.getElementById("nowall").onclick = () => nowChoose(ch);
+  save_.onclick = () => {
+    const ids = ch.ids.filter((id) => sel.has(id)); if (!ids.length) return;
+    Engine.setNow(state, ids); save(); sendNow(ids); toast("Noté : tes séances se concentrent sur ces exercices."); screenHome();
+  };
+  document.getElementById("back").onclick = fromList ? screenHome : screenNow;
+}
 function nowChoose(ch) { const ids = nowPickIds(ch); Engine.setNow(state, ids); save(); sendNow(ids); toast("Noté : tes séances se concentrent sur « " + ch.label.replace(/^\d+\.\s*/, "") + " »."); screenHome(); }
 function screenNow() {
   const chs = nowChapters();
-  if (chs.length < 2) return screenNowList();
+  if (chs.length < 2) return chs.length ? screenNowRefine(chs[0], true) : screenNowList();
   const act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
   const isCur = (c) => act && c.ids.some((id) => act.has(id));
   h(`${brand}<h2>Ça ressemble à <span class="mark">quoi</span> en classe ?</h2>
@@ -1721,10 +1761,9 @@ function screenNow() {
     if (!A.length || !B.length) return L.map(card).join("");
     return A.map(card).join("") + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
   })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(c.label)}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
-  <div class="row"><button class="btn-ghost" id="back">Annuler</button>${act ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}<button class="btn-ghost small" id="adv">Choisir notion par notion</button></div>`);
-  app.querySelectorAll(".now-card-pick").forEach((b) => (b.onclick = () => nowChoose(chs[+b.dataset.i])));
+  <div class="row"><button class="btn-ghost" id="back">Annuler</button>${act ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}</div>`);
+  app.querySelectorAll(".now-card-pick").forEach((b) => (b.onclick = () => { const ch = chs[+b.dataset.i]; return ch.ids.length > 1 ? screenNowRefine(ch) : nowChoose(ch); }));
   document.getElementById("back").onclick = screenHome;
-  document.getElementById("adv").onclick = screenNowList;
   const none = document.getElementById("none");
   if (none) none.onclick = () => { Engine.setNow(state, []); save(); screenHome(); };
 }
