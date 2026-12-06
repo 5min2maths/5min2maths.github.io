@@ -1988,6 +1988,47 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Quantité à mesurer (en dL, au centième)", value: v, round: 0.01 },
         reveal: M(N(q) + " \\cdot 2{,}4 = " + N(v)) + " dL. Attention, en cuisine, la cup mesure un volume, pas une masse : une cup de farine pèse bien moins qu'une cup de sucre." };
     } });
+  // ===================== 06.12 soir (session principale, lot 8) =====================
+  add({ key: "marches", fam: "enigme", uses: [], outil: "le dénombrement par récurrence : pour arriver à la marche n, on vient de la marche n − 1 ou de la marche n − 2, donc on additionne (suite de Fibonacci).",
+    make() {
+      const n = pk([5, 6, 7, 8, 9, 10]), F = [1, 1]; for (let i = 2; i <= n; i++) F.push(F[i - 1] + F[i - 2]); const v = F[n];
+      return { titre: "Une ou deux marches", q: "Pour monter un escalier de " + n + " marches, tu montes à chaque pas <b>une ou deux</b> marches, comme tu veux. Par exemple, pour 3 marches : 1 + 1 + 1, 1 + 2 ou 2 + 1, soit 3 façons.",
+        bet: { q: "De combien de façons peux-tu monter les " + n + " marches ?", choices: ["Moins de " + n * 2, "Entre " + n * 2 + " et " + n * 6, "Plus de " + n * 6], good: v < n * 2 ? 0 : v <= n * 6 ? 1 : 2 },
+        calc: { label: "Nombre de façons", value: v },
+        reveal: "Pour arriver à une marche, on vient de celle juste en dessous ou de celle d'avant : on additionne les deux nombres précédents. 1 marche : 1 ; 2 marches : 2 ; puis " + F.slice(3, n + 1).join(", ") + ". Ce sont les nombres de Fibonacci !" };
+    } });
+  add({ key: "rattraper", fam: "paradoxe", sys: "CH", uses: ["diagr"], outil: "la moyenne : somme des notes ÷ nombre de notes ; chaque nouvelle note pèse de moins en moins.",
+    make() {
+      let k, m, but, S, n; do { k = pk([3, 4, 5, 6]); m = pk([3.5, 3.75, 4]); but = m + 0.5; S = k * m; n = 0; while ((S + 6 * n) / (k + n) < but - 1e-9) n++; } while (n < 2);
+      return { titre: "Remonter sa moyenne", q: "Après " + k + " évaluations, ta moyenne est de " + T(m) + ". Tu veux atteindre " + T(but) + ", et tu es sûr d'avoir 6 (la note maximale) à toutes les prochaines.",
+        bet: { q: "Combien de 6 faut-il au minimum ?", choices: ["Un seul suffit", "Il en faut plusieurs", "C'est impossible"], good: n === 1 ? 0 : 1 },
+        calc: { label: "Nombre minimal de 6", value: n },
+        reveal: "Somme actuelle : " + M(k + " \\cdot " + N(m) + " = " + N(S)) + ". Avec " + n + " fois 6 : " + M("\\frac{" + N(S) + " + " + 6 * n + "}{" + (k + n) + "} = " + N((S + 6 * n) / (k + n), 2)) + (n > 1 ? ", alors qu'avec " + (n - 1) + " seulement : " + M("\\frac{" + N(S) + " + " + 6 * (n - 1) + "}{" + (k + n - 1) + "} \\approx " + N((S + 6 * (n - 1)) / (k + n - 1), 2)) : "") + ". Plus il y a de notes, plus il est difficile de faire bouger la moyenne." };
+    } });
+  add({ key: "foule", fam: "fermi", uses: ["decmul"], outil: "l'aire du rectangle et la densité : nombre de personnes = aire × personnes par m².",
+    make() {
+      const [L, l] = pk([[105, 68], [100, 64], [110, 70]]), d = pk([2, 3, 4]), v = L * l * d;
+      return { titre: "Un terrain plein à craquer", q: "Pour un concert, une foule debout occupe tout un terrain de football de " + M(N(L) + "\\ \\text{m}") + " sur " + M(N(l) + "\\ \\text{m}") + ". Dans une foule serrée, on compte environ " + d + " personnes par mètre carré.",
+        bet: { q: "Combien de personnes tiennent sur le terrain ?", choices: ["Quelques milliers", "Quelques dizaines de milliers", "Des centaines de milliers"], good: 1 },
+        calc: { label: "Nombre de personnes", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
+        reveal: "Aire : " + M(N(L) + " \\cdot " + N(l) + " = " + N(L * l)) + " m². Personnes : " + M(N(L * l) + " \\cdot " + d + " = " + N(v)) + ". C'est ainsi que les organisateurs et la police estiment la taille d'une foule : aire occupée × densité." };
+    } });
+  add({ key: "pack6", fam: "arnaque", uses: ["pct"], outil: "les pourcentages : « 6 pour le prix de 5 », c'est payer 5/6 du prix, soit une réduction d'environ 16,7 %.",
+    make() {
+      const [a, b] = pk([[6, 5], [3, 2], [4, 3], [5, 4]]), r = Math.round((1000 * (a - b)) / a) / 10, p = pk([10, 15, 20, 25, 30]);
+      return { titre: "Le lot ou la réduction ?", q: "Deux magasins vendent les mêmes boîtes au même prix de départ. Le premier propose « " + a + " boîtes pour le prix de " + b + " ». Le second fait " + pc(p) + " de réduction sur chaque boîte. Tu as besoin de " + a + " boîtes.",
+        bet: { q: "Quelle offre est la meilleure ?", choices: ["Le lot « " + a + " pour " + b + " »", "La réduction de " + p + " %", "C'est exactement pareil"], good: r > p ? 0 : r < p ? 1 : 2 },
+        calc: { label: "Réduction réelle du lot (en %, au dixième)", value: r, round: 0.1 },
+        reveal: "Avec le lot, tu paies " + b + " boîtes sur " + a + " : la réduction vaut " + M("\\frac{" + (a - b) + "}{" + a + "} \\approx " + N(r / 100, 3)) + ", soit " + pc(r) + ". " + (r > p ? "C'est mieux que " + pc(p) + "." : r < p ? "C'est moins bien que " + pc(p) + "." : "C'est pareil.") + " Mais attention : un lot n'est intéressant que si tu as vraiment besoin de toutes les boîtes." };
+    } });
+  add({ key: "lecture", fam: "quotidien", uses: ["prop"], outil: "la proportionnalité : durée = nombre de mots ÷ vitesse de lecture.",
+    make() {
+      const m = pk([40000, 60000, 80000, 100000]), w = pk([200, 250, 300]), j = pk([15, 20, 30]), t = m / w, v = Math.ceil(t / j);
+      return { titre: "Finir le roman", q: "Un roman compte environ " + T(m) + " mots. Tu lis environ " + w + " mots par minute, et tu lis " + j + " minutes chaque soir.",
+        bet: { q: "En combien de soirs finis-tu le livre ?", choices: ["Moins d'une semaine", "Entre une et quatre semaines", "Plus de quatre semaines"], good: v < 7 ? 0 : v <= 28 ? 1 : 2 },
+        calc: { label: "Nombre de soirs nécessaires", value: v },
+        reveal: "Durée de lecture : " + M(N(m) + " \\div " + w + " " + (Number.isInteger(t) ? "=" : "\\approx") + " " + N(t, 1)) + " minutes. À " + j + " minutes par soir : " + M(N(t, 1) + " \\div " + j + " \\approx " + N(t / j, 2)) + ", donc " + v + " soirs (on arrondit au-dessus : le dernier soir n'est pas complet)." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
