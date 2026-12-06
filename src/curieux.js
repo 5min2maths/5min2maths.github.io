@@ -3046,6 +3046,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Part de la masse de la Terre : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
         reveal: "Par an : " + M(t + " \\cdot 365 = " + N(ans)) + " tonnes. En " + (y === 1e6 ? M("10^{6}") : M("10^{9}")) + " ans : environ " + M(N(tot / 10 ** Math.floor(Math.log10(tot)), 2) + " \\cdot 10^{" + Math.floor(Math.log10(tot)) + "}") + " tonnes. Part de la masse de la Terre : " + M("\\approx " + N(ratio / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + ". Même en un milliard d'années, c'est presque rien !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 55) =====================
+  add({ key: "mersenne", fam: "fermi", uses: ["puiss"], outil: "les puissances de 10 et la division : 2ⁿ a environ n × 0,30103 chiffres ; pages = chiffres ÷ chiffres par page.",
+    make() {
+      const [n, an] = pk([[136279841, 2024], [82589933, 2018], [77232917, 2017]]), ch = Math.floor(n * Math.log10(2)) + 1, p = pk([3000, 4000, 5000]), v = Math.ceil(ch / p);
+      return { titre: "Un nombre premier géant", q: "En " + an + ", on a découvert le nombre premier " + M("2^{" + N(n) + "} - 1") + " (un « nombre de Mersenne »). Il s'écrit avec " + M(N(ch)) + " chiffres. On veut l'imprimer en entier, avec " + M(N(p)) + " chiffres par page.",
+        bet: { q: "Combien de pages faut-il ?", choices: ["Quelques pages", "Quelques centaines de pages", "Des milliers de pages"], good: 2 },
+        calc: { label: "Nombre de pages (arrondi au-dessus)", value: v },
+        reveal: M(N(ch) + " \\div " + N(p) + " \\approx " + N(ch / p, 1)) + ", donc " + T(v) + " pages : une pile de plusieurs livres épais pour un seul nombre ! Les chiffres d'une puissance de 2 se comptent sans la calculer : " + M("2^{n}") + " a environ " + M("n \\cdot 0{,}30103") + " chiffres, car " + M("2 \\approx 10^{0{,}30103}") + "." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
