@@ -68,7 +68,7 @@ const VISU = (() => {
       pctsucc: "+20 % puis −20 % : pas de retour au départ", equilibre: "La moyenne est le point d'équilibre",
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
-      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe",
+      apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire",
     },
     COURT: { toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -145,6 +145,8 @@ VISU.lesson.trigexact = "exactes";
 VISU.lesson.droitesrem = "gravite";
 // 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
 VISU.lesson.ineq2 = "signe";
+// 06.12 (lot 5) : théorèmes d'Euclide et de la hauteur (euclide : 1re Collège), en aires
+VISU.lesson.euclide = "hauteur";
 
 // @paquet frx — 06.12 (lot 4, élargissement à la France) : visualisations EXISTANTES branchées sur les leçons françaises
 // équivalentes (leçons actives de la classe française : tests/_trous_visu.html, sonde non commitée). Le paquet « cos » (tables
@@ -4943,4 +4945,60 @@ VISU._h = (() => {
     Object.assign(ctl, { set, mode }); set(st.x); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { signe });
+
+  // ---------- L5-3. Théorèmes de la hauteur et d'Euclide, en aires (euclide : 1re Collège) ----------
+  // Hypoténuse AB = 12 fixe ; C glisse sur le demi-cercle (poignée ou curseur p). La hauteur CH coupe [AB] en p et q. En bas, à
+  // la même échelle, quadrillés : le carré de côté h et le rectangle p × q (mode « Hauteur ») ; le carré de côté AC et le
+  // rectangle c × p (mode « Cathète », Euclide). Ils gardent toujours la même aire. Jamais 4 et 9, 2 et 8 (Devine, défis,
+  // Retiens) ni l'hypoténuse 13 (défi 2) : p + q = 12.
+  const hauteur = (box) => {
+    const c = 12, s = 22, x0 = 28, yb = 142;
+    const st = { m: "h", p: 3, vus: [] };
+    box.innerHTML = `<p class="vz-sens">Dans un triangle rectangle, le carré de la hauteur a la même aire que le rectangle des deux projections : h² = p ${FX()} q.</p>
+      ${modes("vz-mode", "théorème", [["h", "Hauteur"], ["e", "Cathète (Euclide)"]])}
+      <svg class="fig vz-fig" viewBox="0 0 320 262" role="img" aria-label="triangle rectangle, sa hauteur, un carré et un rectangle de même aire" style="touch-action:none"></svg>
+      ${range("vz-p", "Fais glisser C (projection p)", 0.5, 11.5, 0.5, st.p)}<div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rp = box.querySelector(".vz-p input");
+    const ctl = { st, kind: "hauteur" };
+    // forme quadrillée (unité u px), coin haut-gauche (x, y)
+    const quad = (x, y, w, h, u, col, cls) => { let g = `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w * u).toFixed(1)}" height="${(h * u).toFixed(1)}" class="${cls}" data-w="${w}" data-h="${h}" style="fill:${col};fill-opacity:.25;stroke:${col};stroke-width:1.8"/>`;
+      for (let i = 1; i < w; i++) g += L(x + i * u, y, x + i * u, y + h * u, "f-grid", 0.5); for (let j = 1; j < h; j++) g += L(x, y + j * u, x + w * u, y + j * u, "f-grid", 0.5); return g; };
+    const draw = () => {
+      const p = st.p, q = c - p, h = Math.sqrt(p * q), A = [x0, yb], B = [x0 + c * s, yb], H = [x0 + p * s, yb], C = [H[0], yb - h * s], ac = Math.sqrt(p * c), x = FX();
+      let g = `<path d="M${A[0]},${yb} A${(c * s) / 2},${(c * s) / 2} 0 0 1 ${B[0]},${yb}" style="fill:none;stroke:#8e9aa6;stroke-width:1;stroke-dasharray:4 4"/>`;
+      g += `<polygon points="${P([A, B, C])}" style="fill:${BLEU};fill-opacity:.06;stroke:var(--ink);stroke-width:1.8"/>`;
+      if (st.m === "h") g += seg(C, H, ROUGE, 3, "", "vz-h5") + seg(A, H, BLEU, 4, "", "vz-p5") + seg(H, B, VERT, 4, "", "vz-q5");
+      else g += seg(A, C, ROUGE, 3.5, "", "vz-ac5") + seg(A, H, BLEU, 4, "", "vz-p5") + seg(C, H, "#8e9aa6", 1.3, "3 3");
+      // angle droit en C et en H
+      const ua = [(A[0] - C[0]), (A[1] - C[1])], ub = [(B[0] - C[0]), (B[1] - C[1])], na = Math.hypot(...ua), nb_ = Math.hypot(...ub), k = 9;
+      g += `<path d="M${(C[0] + (ua[0] / na) * k).toFixed(1)},${(C[1] + (ua[1] / na) * k).toFixed(1)} l${((ub[0] / nb_) * k).toFixed(1)},${((ub[1] / nb_) * k).toFixed(1)} l${((-ua[0] / na) * k).toFixed(1)},${((-ua[1] / na) * k).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>`;
+      if (st.m === "h") g += `<path d="M${H[0] + 7},${yb} v-7 h-7" style="fill:none;stroke:var(--ink);stroke-width:1.1"/>`;
+      g += TC(A[0] - 5, yb + 4, "A", 12, "var(--ink)", 800, "end") + TC(B[0] + 5, yb + 4, "B", 12, "var(--ink)", 800, "start") + TC(C[0], C[1] - 9, "C", 12, "var(--ink)", 800);
+      g += TC((A[0] + H[0]) / 2, yb + 15, "p", 12, BLEU, 800) + (st.m === "h" ? TC((H[0] + B[0]) / 2, yb + 15, "q", 12, VERT, 800) + TC(H[0] + 5, (yb + C[1]) / 2 + 4, "h", 12, ROUGE, 800, "start")
+        : TC((A[0] + C[0]) / 2 - 6, (yb + C[1]) / 2, "AC", 12, ROUGE, 800, "end") + TC(B[0], yb + 15, "c = 12", 11, "var(--ink)", 700, "end"));
+      g += poig("c", C[0], C[1]);
+      // en bas : deux formes de même aire, même unité
+      const y1 = 186;
+      if (st.m === "h") { const u = 10, w = Math.max(p, q), t = Math.min(p, q);
+        g += quad(30, y1, h, h, u, ROUGE, "vz-carre") + TC(30, y1 - 7, "carré h²", 11, ROUGE, 800, "start");
+        g += quad(140, y1, w, t, u, BLEU, "vz-rectpq") + TC(140, y1 - 7, `rectangle p ${x} q`, 11, BLEU, 800, "start"); }
+      else { const u = 6;
+        g += quad(30, y1, ac, ac, u, ROUGE, "vz-carre") + TC(30, y1 - 7, "carré AC²", 11, ROUGE, 800, "start");
+        g += quad(160, y1, c, p, u, BLEU, "vz-rectpq") + TC(160, y1 - 7, `rectangle c ${x} p`, 11, BLEU, 800, "start"); }
+      svg.innerHTML = g;
+      const fin = st.vus.length >= 4;
+      out.innerHTML = st.m === "h"
+        ? `<div>p = <b>${nb(p)}</b>, q = 12 − ${nb(p)} = <b>${nb(q)}</b> : p ${x} q = <b class="vz-v">${nb(p * q)}</b> = h², h = √${nb(p * q)} ≈ ${nb(h, 2)}</div>`
+          + (fin ? `<div class="small vz-fin"><b>Où que soit C, le carré de la hauteur et le rectangle p ${x} q ont la même aire : h² = p ${x} q</b> (théorème de la hauteur).</div>` : `<div class="small muted">Fais glisser C sur le demi-cercle : compare le carré et le rectangle.</div>`)
+        : `<div>AC² = c ${x} p = 12 ${x} ${nb(p)} = <b class="vz-v">${nb(c * p)}</b>, AC = √${nb(c * p)} ≈ ${nb(ac, 2)}</div>`
+          + (fin ? `<div class="small vz-fin"><b>Le carré d'une cathète a la même aire que le rectangle formé par l'hypoténuse et la projection de cette cathète : AC² = c ${x} p</b> (théorème d'Euclide).</div>` : `<div class="small muted">Fais glisser C : le carré de la cathète AC et le rectangle c ${x} p restent de même aire.</div>`);
+      if (+rp.value !== p) rp.value = p;
+    };
+    const set = (p) => { st.p = cl(Math.round(+p * 2) / 2, 0.5, 11.5); if (!st.vus.includes(st.p)) st.vus.push(st.p); draw(); };
+    const mode = (m) => { st.m = m; st.vus = []; presse(box, ".vz-mode", m); set(st.p); };
+    segOn(box, ".vz-mode", mode); rp.addEventListener("input", () => set(rp.value));
+    poignees(svg, (id, x) => set((x - x0) / s));
+    Object.assign(ctl, { set, mode }); st.vus = []; draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { hauteur });
 })();
