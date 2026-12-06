@@ -69,9 +69,9 @@ const VISU = (() => {
       coins: "Somme des angles : les coins déchirés", decoupe: "Aire : découper et déplacer", parts: "Fractions : des parts de même taille", propor: "Proportionnel ou pas : le tableau et le graphique", cent: "Pourcentage : 100 petits carrés", graduee: "Décimaux : la droite graduée qui zoome", pliage: "Symétrie : plier la feuille", euclide: "PGDC : le plus grand carré (Euclide)", echiquier: "Puissances : le riz sur l'échiquier", tranches: "Volume du prisme : des tranches empilées", enclos: "Même périmètre, aire différente", batons: "Peut-on fermer le triangle ?", patron: "Le patron qui se plie", carte: "L'échelle de la carte", mediane: "La médiane : l'élève du milieu", trains: "Deux trains, un graphique", loupe: "La loupe sur la courbe", convexe: "Convexité : la tangente qui glisse", toile: "Suite récurrente : l'escalier",
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
-      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ",
+      inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque",
     },
-    COURT: { inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -166,6 +166,8 @@ Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", propt
 Object.assign(VISU.lesson, { f2: "parabole", f2formes: "parabole", eq2disc: "parabole", trigcercle: "cercletrig", trigfn: "cercletrig", trigassoc: "cercletrig", vecteurs: "vecteurs",
   recip: "reciproque", recipaff: "reciproque", log: "expln", lnexp: "expln", expo: "expolin", croissance: "expolin", modexp: "expolin",
   suitegeom: ["moities", "toile"], serie: "quarts", absval: "distance", vabs: "distance" });
+// 06.12 soir (lot 7) : forme canonique (f2formes : 1re Collège, 1re France) : la parabole, puis compléter le carré en tuiles
+VISU.lesson.f2formes = ["parabole", "carre"];
 // 05.12 (idée validée n° 13) : trigonométrie = l'échelle contre le mur (trigo : Collège 1re, MP ; pas au CO)
 Object.assign(VISU.lesson, { trigo: "echelle" });
 // 06.12 (lot 4) : inéquations (ineq : 1re Collège, MP, 2nde France) : multiplier par un négatif retourne la droite
@@ -6071,4 +6073,52 @@ VISU._h = (() => {
     Object.assign(ctl, { pick, pose }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { ensembles });
+
+  // ---------- L7-4. Compléter le carré : x² + bx en tuiles (f2formes : 1re Collège, 1re France ; après la parabole) ----------
+  // Trois étapes : le carré x² et le rectangle b · x ; le rectangle coupé en deux (b/2 · x à droite et en dessous) ; le coin manquant
+  // (b/2)² complète le carré (x + b/2)². b = 2, 4 ou 10, jamais −8 ni 6 (défis : x² − 8x + 20, x² + 6x + 5). x réglable : la règle
+  // ne dépend pas de x (vérification numérique).
+  const carre = (box) => {
+    const st = { b: 4, x: 3, e: 1, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Pour écrire x² + bx comme un carré, on coupe le rectangle en deux et on ajoute le coin qui manque.</p>
+      ${modes("vz-b", "coefficient b", [["2", "x² + 2x"], ["4", "x² + 4x"], ["10", "x² + 10x"]], "4")}
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="tuiles : carré x², rectangles et coin"></svg>
+      ${modes("vz-e", "étape", [["1", "1. Tuiles"], ["2", "2. Couper en deux"], ["3", "3. Compléter"]], "1")}
+      ${range("vz-x", "Longueur x", 2, 6, 0.5, st.x)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x input");
+    const ctl = { st, kind: "carre" };
+    const draw = () => {
+      const cx = (k) => (k === 1 ? "x" : nb(k) + "x");
+      const { b, x, e } = st, h = b / 2, u = Math.min(270 / (x + b), 170 / (x + h)), X0 = 30, Y0 = 24, fx = FX(), xp = x * u;
+      const rc = (cls, x0, y0, w, hh, col, lab) => `<rect class="${cls}" data-w="${(w / u).toFixed(4)}" data-h="${(hh / u).toFixed(4)}" x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" style="fill:${col};fill-opacity:.35;stroke:${col};stroke-width:1.8"/>`
+        + (lab ? TC(x0 + w / 2, y0 + hh / 2 + 4.5, lab, w < 40 || hh < 26 ? 10.5 : 13, "var(--ink)", 800) : "");
+      let g = rc("vz-x2", X0, Y0, xp, xp, BLEU, "x²") + TC(X0 + xp / 2, Y0 - 7, "x", 12, BLEU, 800) + TC(X0 - 8, Y0 + xp / 2 + 4, "x", 12, BLEU, 800);
+      if (e === 1) g += rc("vz-bx", X0 + xp, Y0, b * u, xp, OR, b + "x") + TC(X0 + xp + (b * u) / 2, Y0 - 7, nb(b), 12, ORF, 800);
+      else {
+        g += rc("vz-hx", X0 + xp, Y0, h * u, xp, OR, cx(h)) + rc("vz-hx", X0, Y0 + xp, xp, h * u, OR, cx(h));
+        g += TC(X0 + xp + (h * u) / 2, Y0 - 7, nb(h), 12, ORF, 800) + TC(X0 - 8, Y0 + xp + (h * u) / 2 + 4, nb(h), 12, ORF, 800);
+        if (e === 3) g += rc("vz-coin", X0 + xp, Y0 + xp, h * u, h * u, VERT, nb(h * h))
+          + `<rect x="${X0}" y="${Y0}" width="${((x + h) * u).toFixed(1)}" height="${((x + h) * u).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4"/>`
+          + TC(X0 + (x + h) * u + 8, Y0 + ((x + h) * u) / 2 + 4, "x + " + nb(h), 12, "var(--ink)", 800, "start");
+        else g += `<rect x="${(X0 + xp + 1).toFixed(1)}" y="${(Y0 + xp + 1).toFixed(1)}" width="${(h * u - 2).toFixed(1)}" height="${(h * u - 2).toFixed(1)}" style="fill:none;stroke:${GRIS};stroke-width:1.5;stroke-dasharray:4 3"/>` + TC(X0 + xp + (h * u) / 2, Y0 + xp + (h * u) / 2 + 5, "?", 14, GRIS, 800);
+      }
+      svg.innerHTML = g;
+      if (e === 3) st.vus.add(b);
+      const c = h * h, v = x * x + b * x;
+      out.innerHTML = (e === 1 ? `<div>x² + ${b}x : un carré <b style="color:${BLEU}">x²</b> et un rectangle <b style="color:${ORF}">${b} ${fx} x</b>. Ce n'est pas un carré.</div>`
+        : e === 2 ? `<div>On coupe le rectangle en deux : <b style="color:${ORF}">${cx(h)} + ${cx(h)} = ${b}x</b>, un morceau à droite, un en dessous. Il manque un coin pour faire un carré.</div>`
+        : `<div>Le coin manquant : <b class="vz-v" style="color:${VERT}">${nb(h)} ${fx} ${nb(h)} = ${nb(c)}</b>. Donc <b>x² + ${b}x + ${nb(c)} = (x + ${nb(h)})²</b>, et <b class="vz-canon">x² + ${b}x = (x + ${nb(h)})² − ${nb(c)}</b>.</div>`
+          + `<div class="small">Avec x = ${nb(x)} : ${nb(x * x)} + ${nb(b * x)} = ${nb(v)} et (${nb(x)} + ${nb(h)})² − ${nb(c)} = ${nb((x + h) ** 2)} − ${nb(c)} = <b class="vz-verif">${nb((x + h) ** 2 - c)}</b>.</div>`)
+        + (st.vus.size >= 2 ? `<div class="small vz-fin"><b>Compléter le carré : x² + bx = (x + b/2)² − (b/2)².</b> On prend la moitié de b, on l'élève au carré et on la retire. C'est ainsi qu'on passe à la forme canonique et qu'on lit le sommet.</div>`
+          : `<div class="small muted">${e < 3 ? "Passe à l'étape suivante." : "Essaie un autre b : la moitié de b, au carré, donne toujours le coin."}</div>`);
+      if (+rx.value !== x) rx.value = x;
+    };
+    const setB = (b) => { st.b = [2, 4, 10].includes(+b) ? +b : 4; presse(box, ".vz-b", st.b); draw(); };
+    const etape = (k) => { st.e = cl(Math.round(+k), 1, 3); presse(box, ".vz-e", st.e); draw(); };
+    const setX = (v) => { st.x = cl(Math.round(+v * 2) / 2, 2, 6); draw(); };
+    segOn(box, ".vz-b", (m) => setB(m)); segOn(box, ".vz-e", (m) => etape(m)); rx.addEventListener("input", () => setX(rx.value));
+    Object.assign(ctl, { setB, etape, setX }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { carre });
 })();
