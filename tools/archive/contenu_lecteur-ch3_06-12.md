@@ -35,3 +35,17 @@ on resserre plutôt qu'on n'enrichit (aucune Manipule ni forme nouvelle).
   ref_co volcone / volmanq (TECH jamais servies après le retrait du n° 5) : corrigé (TECH à jour).
 - Poids : les exemples ajoutés aux Retiens sont chargés dès la 1re Collège : 1re Collège 1534 → 1535, 2e Collège 1603 → 1604,
   3e France 1730 → 1731 : plafonds relevés de 1 Ko (signalé).
+
+## Après-midi : n° 5, option (b) de l'enseignant (repere3d)
+
+- Forme nouvelle de niveau 3 `extremite` (src/riche_11c.js, morceau 11o, 11e seule ; aides exportées par src/ch11_rep3d.js : REP3D) :
+  K centre d'une face (dessus, avant ou droite : moyennes, souvent des demis), P sur l'arête [OA], [OC] ou [OD] à t de O,
+  Q tel que K soit le milieu de [PQ] : Q = 2K − P, hors du pavé, trois coordonnées non nulles. Figure (K, P, segment [PK]),
+  indice propre, pas à pas en 3 étapes, 4 pièges (K, K + P, 2K, milieu de [PK]) vérifiés distincts de la réponse.
+- Retiré du niveau 3 : le centre du pavé (milieu de [OF], trop facile), qui reste au niveau 2. Niveau 3 : pyramide-sommet,
+  extremite, diagonale, diag-face (3 techniques ; TECH « milieux » + extremite, libellé du niveau 3 complété).
+- Retiens : exemple « K milieu de [PQ] : Q = 2K − P ».
+- Test permanent : tests/trous.html (réponse recalculée depuis le corrigé, pièges ≠ réponse, ≥ 3 pièges, K sur la figure,
+  pas de coordonnée nulle, centre absent du niveau 3).
+- Poids : 11e 1431 → 1432, 1re 1536 → 1537 (forme en 11o, exemple du Retiens chargé dès la 1re) : plafonds +1, signalé
+  (déplacer la forme dans 11o a évité 14 et 15).
