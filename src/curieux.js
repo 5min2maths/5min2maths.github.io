@@ -3091,6 +3091,15 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Durée en années : écris-la sous la forme a · 10ⁿ. Que vaut n ?", value: e },
         reveal: M("4{,}3 \\cdot 10^{19} \\div " + (r === 1 ? "1" : r === 1000 ? "10^{3}" : "10^{6}") + " \\div (3{,}16 \\cdot 10^{7}) \\approx " + N(y / 10 ** e, 1) + " \\cdot 10^{" + e + "}") + " ans" + (e >= 10 ? ", plus que l'âge de l'Univers (" + M("1{,}4 \\cdot 10^{10}") + " ans)." : e >= 9 ? ", environ le dixième de l'âge de l'Univers." : ", plus de quatre fois l'âge de notre espèce (environ 300'000 ans).") + " Pourtant, on a démontré qu'on peut toujours résoudre le cube en 20 mouvements au plus !" };
     } });
+  // ===================== 07.12 nuit (session principale, lot 60) =====================
+  add({ key: "deuxrobinets", fam: "paradoxe", uses: ["fracadd"], outil: "l'addition de fractions : en une minute, le premier remplit 1/a de la baignoire, le second 1/b ; ensemble 1/a + 1/b.",
+    make() {
+      const [a, b] = pk([[6, 12], [10, 15], [12, 24], [20, 30], [8, 24]]), v = (a * b) / (a + b);
+      return { titre: "Deux robinets ensemble", q: "Le robinet d'eau chaude remplit une baignoire en " + a + " minutes. Le robinet d'eau froide la remplit en " + b + " minutes. On ouvre les deux en même temps.",
+        bet: { q: "Combien de temps faut-il ?", choices: ["La moyenne : " + (a + b) / 2 + " minutes", "Moins de " + a + " minutes", "La somme : " + (a + b) + " minutes"], good: 1 },
+        calc: { label: "Durée avec les deux robinets (en minutes)", value: v },
+        reveal: "En une minute, l'eau chaude remplit " + M("\\frac{1}{" + a + "}") + " de la baignoire et l'eau froide " + M("\\frac{1}{" + b + "}") + ". Ensemble : " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{" + (a + b) / gcdC(a + b, a * b) + "}{" + (a * b) / gcdC(a + b, a * b) + "}") + " par minute, donc la baignoire est pleine en " + M(N(v)) + " minutes. À deux, on va forcément plus vite que le plus rapide des deux seul !" };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
