@@ -1249,3 +1249,9 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .fig text.vz-vs { fill: var(--margin); stroke: var(--card); }
 .vz-vec { position: relative; display: inline-block; font-weight: 700; }
 .vz-vec::before { content: "→"; position: absolute; left: 0; right: 0; top: -0.72em; font-size: 0.75em; line-height: 1; text-align: center; }
+/* 06.12 : Jour J de 6e française, intitulé court ; l'intitulé officiel se déplie au toucher */
+.at-full summary { cursor: pointer; list-style: none; }
+.at-full summary::-webkit-details-marker { display: none; }
+.at-full summary::after { content: " ⓘ"; color: var(--muted, #888); font-size: 0.85em; }
+.at-full[open] summary::after { content: ""; }
+.at-full > span { display: block; margin-top: 4px; }

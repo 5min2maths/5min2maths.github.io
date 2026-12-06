@@ -105,10 +105,14 @@ function jjRefRows(ids) {
     if (jjHors(p).codes.includes(r.code)) continue; /* 30.11 soir : ligne retirée du Jour J de la classe (JJ_HORS) */
     const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
     if (!ps.length) continue;
-    out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: r.label, pairs: ps, forms: r.forms || null });
+    /* 06.12 (décision de l'enseignant du 05.12) : 6e française, intitulé COURT (REF_FR_COURT, fr_college.js), l'officiel au toucher (jjLabel) */
+    const court = sy === "FR" && p.grade === 6 && typeof REF_FR_COURT !== "undefined" && REF_FR_COURT[r.code];
+    out.push({ cid: "ref:" + r.code, id: ids.find((x) => ps.some(([i]) => i === x)), label: court || r.label, full: court ? r.label : null, pairs: ps, forms: r.forms || null });
   }
   return out;
 }
+// 06.12 : intitulé d'une ligne de grille ; intitulé court (6e française) → l'officiel se déplie au toucher.
+const jjLabel = (r) => (r.full ? `<details class="at-full"><summary>${r.label}</summary><span class="small muted">${r.full}</span></details>` : r.label);
 /* 30.11 soir (décision de l'enseignant) : lignes retirées du Jour J d'une classe du CO, définies dans le paquet de la classe
    (globalThis.JJ_HORS[année] = { codes : compétences du référentiel, ids : notions sans ligne propre }) ; 11e : isométries
    (9ES5.01, reprise de 9e–10e au chapitre Transformations). */
@@ -246,7 +250,7 @@ function screenQcm() {
   const nxt = A.runs.length > 0; // 29.11 : nouvelles lignes de la rotation, à cocher avant le test rapide suivant
   h(`${brand}<div class="eyebrow">Je prépare mon évaluation · ${nxt ? "test rapide suivant" : "étape 1 sur 2"}</div><h2>Autoévaluation</h2>
   <p class="small muted">${nxt ? "D'autres compétences de ton évaluation. " : ""}Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
-  <div class="card flat at-grid"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c" style="width:auto">✓ oui · ~ à peu près · ✗ pas encore</span></div>${A.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}</span>
+  <div class="card flat at-grid"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c" style="width:auto">✓ oui · ~ à peu près · ✗ pas encore</span></div>${A.rows.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}</span>
     <div class="seg at-seg" data-cid="${r.cid}">${[2, 1, 0].map((v) => `<button type="button" data-v="${v}" aria-pressed="${A.avant[r.cid] === v}" aria-label="${["pas encore", "à peu près", "je sais faire"][v]}">${AT_SYM[v]}</button>`).join("")}</div></div>`).join("")}</div>
   ${A.all.length > A.rows.length ? `<p class="small muted">${A.rows.length} lignes sur les ${A.all.length} compétences de ton évaluation : les autres passeront aux tests rapides suivants.</p>` : ""}
   <p class="small muted" id="aterr"></p>
@@ -339,7 +343,7 @@ function atGrid(fresh) {
   const surprise = base.filter((r) => val(r) === 0 && A.avant[r.cid] === 2).length;
   h(`${brand}<div class="eyebrow">Autoévaluation · ${last ? "avant / après" : "ta grille"}</div><h2>${fresh ? (ok === n ? "Tout juste !" : ok >= n / 2 ? "Ta grille est remplie" : "Tu sais maintenant quoi réviser") : "Ta grille"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Avant</span><span class="at-c">${last ? "1er test" : "Test"}</span>${last ? '<span class="at-c">Après</span>' : ""}</div>
-  ${shown.map((r) => `<div class="at-row"><span class="at-l">${r.label}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(F[r.cid] === 1 ? 2 : F[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(N[r.cid] > 1 ? (Lst[r.cid] === 1 ? 2 : 0) : undefined)}</span>` : ""}</div>`).join("")}</div>
+  ${shown.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(F[r.cid] === 1 ? 2 : F[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(N[r.cid] > 1 ? (Lst[r.cid] === 1 ? 2 : 0) : undefined)}</span>` : ""}</div>`).join("")}</div>
   <div class="card stack"><p><b>${ok}</b> juste${ok > 1 ? "s" : ""} sur ${n}${surprise ? ` · <b>${surprise}</b> surprise${surprise > 1 ? "s" : ""} (tu pensais savoir)` : ""}</p>
   ${untested.length ? `<p class="small at-left"><b>${untested.length} compétence${untested.length > 1 ? "s" : ""} de ton évaluation pas encore testée${untested.length > 1 ? "s" : ""}</b> : refais un test rapide avant le jour J pour qu'elles passent aussi.</p>` : ""}
   <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + ddmm(A.runs[0].date) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les compétences à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
@@ -435,7 +439,7 @@ function ftGrid(fresh) {
   const F = ftState(), ok = F.rows.filter((r) => F.res[r.cid] === 1), bad = F.rows.filter((r) => F.res[r.cid] === 0);
   h(`${brand}<div class="eyebrow">Jour J · test complet${F.done ? " du " + ddmm(F.done) : ""}</div><h2>${bad.length ? "Voici ce qui reste à revoir" : "Toutes les compétences réussies !"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Test</span></div>
-  ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}<span class="at-m small muted">${esc(nLabel((F.qid && F.qid[r.cid]) || r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
+  ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}<span class="at-m small muted">${esc(nLabel((F.qid && F.qid[r.cid]) || r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
   <div class="card stack"><p><b>${ok.length}</b> juste${ok.length > 1 ? "s" : ""} sur ${ok.length + bad.length}</p><p class="small muted">Ce n'est pas une note : c'est la liste de ce qu'il te reste à travailler avant l'évaluation.</p></div>
   ${bad.length ? `<div class="card flat stack"><h3>À revoir</h3>${bad.map((r) => `<div class="small">✗ ${esc(r.label)}</div>`).join("")}
     <button class="btn-primary" id="ftrev">Réviser ces compétences maintenant</button></div>` : ""}

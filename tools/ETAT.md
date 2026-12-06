@@ -84,12 +84,15 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 
 ## DÉCIDÉ le 05.12 : FRANCE, collège et 2nde (enseignant, « tout ok » sur les 20 recommandations)
 - 6e : « simplifiée au maximum » (oui) ; division par un décimal retirée (oui) ; Jour J : **intitulé COURT** + intitulé officiel au toucher
-  (À FAIRE) ; aire du disque retirée **sous réserve de vérification sur le texte officiel du cycle 3 2025** (À VÉRIFIER).
+  (FAIT 06.12 : REF_FR_COURT dans fr_college.js, 6e seule, 76 intitulés ≤ 48 signes ; officiel replié sous « ⓘ », jjLabel de qcm.js ;
+  test ref_fr) ; aire du disque retirée : **VÉRIFIÉ 06.12** sur le cycle 3 2025 (BO 16) : en 6e, périmètre du disque seulement, aires
+  du carré et du rectangle seulement (« Les formules du périmètre … d'un disque et celles de l'aire d'un carré ou d'un rectangle »).
 - 5e : niveau 1 = niveau 2 de 6e pour les reprises ; « simplifiée au maximum » ; parenthèses = sommes de relatifs ; vitesse sans m/s ↔ km/h (oui).
 - 4e : cercthales, milieux hors 4e (ratio remis en 4e : fait) ; Pythagore arrondi ; « graphique » au lieu de fonction ; hausse/baisse en %
   sans prix de départ (oui).
 - 3e : cercthales, milieux, ineq1, vecgeo hors 3e ; ratio en 3e et 4e ; rotations/homothéties sans coordonnées, aire de la sphère retirée (oui) ;
-  **défis fimg et lectgraph de 3e À ÉCRIRE** (les fonctions sont centrales en 3e).
+  **défis fimg et lectgraph de 3e** : DÉJÀ ÉCRITS le 04.12 après-midi (fr_act.js, 3 fimg + 2 lectgraph, type brevet ; « À ÉCRIRE » périmé) ;
+  test permanent ajouté le 06.12 (france.html, section 12 : servis en 3e seulement, justes, sans hors-programme).
 - 2nde : 43 notions ; probabilités totales écartées ; milieu par le calcul retiré des défis du collège ; notions sans défi = niveau 3 pour
   l'instant (défis plus tard).
 - Suite France (prochaine mission /contenu) : les 3 À FAIRE ci-dessus, audit robustesse France, puis 1re et Tle (Tle = programme 2019,

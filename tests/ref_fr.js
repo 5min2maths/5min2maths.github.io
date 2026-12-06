@@ -95,6 +95,23 @@
       card = compsCard().replace(/<[^>]+>/g, "");
       ok(new RegExp("positionnées? sur " + n + " cette année").test(card), lab + " : compsCard sur " + n + " (" + card.replace(/\s+/g, " ").slice(0, 120) + ")");
     }
+    /* 06.12 (décision de l'enseignant du 05.12) : Jour J de 6e = intitulé COURT, l'officiel au toucher (REF_FR_COURT, jjLabel) ;
+       tout attendu de 6e rattaché à une notion a son intitulé court, plus court que l'officiel ; 5e inchangée. */
+    fresh(P(6));
+    const L6 = Referentiel.list(state.profile).filter((r) => (r.links || []).length);
+    const sansCourt = L6.filter((r) => !REF_FR_COURT[r.code] && r.label.length > 48).map((r) => r.code);
+    ok(!sansCourt.length, "6e : attendus rattachés sans intitulé court : " + sansCourt.join(", "));
+    const malCourt = Object.entries(REF_FR_COURT).filter(([c, s]) => { const r = Referentiel.list(state.profile).find((x) => x.code === c); return !(r && s.length < r.label.length && s.length <= 48); }).map(([c]) => c);
+    ok(!malCourt.length, "6e : intitulés courts (≤ 48 signes, plus courts que l'officiel, attendus de 6e) : " + malCourt.join(", "));
+    const ids6 = [...new Set(L6.flatMap((r) => r.links))], R6 = jjRefRows(ids6);
+    ok(R6 && R6.length && R6.every((r) => (REF_FR_COURT[r.cid.slice(4)] ? r.full && r.label === REF_FR_COURT[r.cid.slice(4)] : !r.full && r.label.length <= 48)), "6e : lignes du Jour J à intitulé court + officiel");
+    app.innerHTML = '<div class="card flat at-grid">' + R6.map((r) => '<div class="at-row"><span class="at-l">' + jjLabel(r) + '</span><span class="at-c">✓</span></div>').join("") + "</div>";
+    ok(app.querySelectorAll(".at-full").length === R6.filter((r) => r.full).length && [...app.querySelectorAll(".at-full")].every((d) => !d.open), "6e : officiel replié au départ");
+    app.querySelectorAll(".at-full").forEach((d) => (d.open = true));
+    xs = overflow(); ok(!xs.length, "6e Jour J : débordement à 360 px (officiels dépliés) : " + xs.slice(0, 3).join(" | "));
+    fresh(P(7));
+    const L5 = Referentiel.list(state.profile).filter((r) => (r.links || []).length), R5 = jjRefRows([...new Set(L5.flatMap((r) => r.links))]);
+    ok(R5 && R5.length && R5.every((r) => !r.full), "5e : intitulés officiels inchangés (pas de repli)");
     /* Profils suisses inchangés : Collège = REF_MATU (98 en 1re), CO et MP = compétences par notion. */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");

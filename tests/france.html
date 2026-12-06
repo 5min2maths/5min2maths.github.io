@@ -154,6 +154,19 @@ try {
         if (s <= 5) { const c = Engine.fromCode(q.code); ok(c && c.q === q.q, q.code + " : code non reproductible"); } }
       ok(ctx.size >= 3, id + " niveau " + d + " : " + ctx.size + " forme(s) seulement"); ok(triv <= 4, id + " niveau " + d + " : " + triv + " questions triviales"); ok(noTrap <= 8, id + " niveau " + d + " : " + noTrap + " questions sans piège"); } }
   log.push("notions françaises du 25.11 : " + NEWFR.length + " contrôlées (structure, formes, réponse type, code)");
+  // 12. 06.12 : défis (niveau 4) de 3e pour fimg et lectgraph, type brevet (fr_act.js, morceau 3e) : servis en 3e, justes, sans hors-programme de 3e ;
+  //     jamais servis aux autres classes françaises ni aux profils suisses.
+  { const D3 = { fimg: ["programme-f", "deux-affines", "aire-f"], lectgraph: ["lecture-fg", "ballon-f"] }, P3 = { system: "FR", grade: 9, track: "college" };
+    const HORS = /[Qq]uartile|\\circ\b|f\(f\(|forme canonique|in[ée]quation|discriminant|tableau de variations/;
+    for (const [id, ctxs] of Object.entries(D3)) { const vus = new Set();
+      for (let s = 1; s <= 40; s++) { const q = Engine.build(id, 4, s, P3); if (!q) { ok(false, id + " défi 3e vide (graine " + s + ")"); continue; } vus.add(q.ctx);
+        ok(ctxs.includes(q.ctx), id + " défi 3e : forme d'une autre classe servie (" + q.ctx + ")");
+        ok(!HORS.test(q.q + " " + (q.sol || "")), id + " défi 3e hors programme : " + q.ctx);
+        ok((q.parts || []).length >= 3 && q.parts.every((p) => p.spec && (p.spec.kind === "set" ? p.spec.values.every(isFinite) : isFinite(p.spec.value))), id + " défi 3e : parties invalides (" + q.ctx + ")"); }
+      ok(ctxs.every((c) => vus.has(c)), id + " défi 3e : formes jamais tirées : " + ctxs.filter((c) => !vus.has(c)).join(", "));
+      for (const P of [{ system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 10, track: "lycee" }, { system: "CH", grade: 11, track: "college" }])
+        for (let s = 1; s <= 15; s++) { let q = null; try { q = Engine.build(id, 4, s, P); } catch (e) {} ok(!q || !ctxs.includes(q.ctx), id + " : défi de 3e servi hors de la 3e (" + P.system + " " + P.grade + ")"); } }
+    log.push("défis de 3e fimg (3 formes) et lectgraph (2 formes) : servis en 3e seulement"); }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC\n" + fails.join("\n") : "OK") + "\n" + log.join("\n");
 });

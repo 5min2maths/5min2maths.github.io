@@ -901,6 +901,106 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         calc: { label: "Quantité de caféine restante à 22 h (en mg, à l'unité)", value: Math.round(m), round: 1 },
         reveal: M("t = " + t) + " h : " + M(D + " \\cdot \\left(\\frac{1}{2}\\right)^{" + t + "/5} \\approx " + D + " \\cdot " + N(0.5 ** (t / 5), 3) + " \\approx " + Math.round(m)) + " mg, soit " + pc(100 * 0.5 ** (t / 5), 0) + " de la dose. Il faut environ 5 demi-vies (25 h) pour en éliminer 97 % : le café de 16 h est encore là à minuit." };
     } });
+  // ===================== 06.12 (session principale) : lot de Trésors cachés vers l'objectif de 365 =====================
+  // Faits sobres et vérifiables : vitesse du son ≈ 340 m/s ; Swiss Loto 6/42 + 1/6 = 31'474'716 grilles, Loto français 5/49 + 1/10
+  // = 19'068'840 (calculés : C(42,6)·6, C(49,5)·10) ; rayon de l'orbite terrestre ≈ 150 millions de km ; bassin olympique 50 m × 25 m,
+  // au moins 2 m de profondeur (World Aquatics) ; billet ≈ 0,1 mm ; Thalès et la pyramide = légende (Plutarque, Diogène Laërce).
+  const sig2 = (v) => { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
+  add({ key: "orage", fam: "quotidien", uses: ["vitesse"], outil: "la vitesse : distance = vitesse × durée, avec une conversion (m → km).",
+    make() {
+      const t = pk([4, 5, 6, 7, 8, 9, 10, 12, 15]), d = r6(0.34 * t);
+      return { titre: "Compter après l'éclair", q: "Pendant un orage, tu vois un éclair, puis tu comptes " + t + " secondes avant d'entendre le tonnerre. La lumière arrive presque instantanément ; le son parcourt environ " + M("340\\ \\text{m/s}") + " dans l'air.",
+        bet: { q: "À quelle distance la foudre est-elle tombée, environ ?", choices: [T(t) + " km", "environ " + T(Math.round(t / 3)) + " km", T(3 * t) + " km"], good: 1 },
+        calc: { label: "Distance de la foudre (en km, au centième)", value: d, round: 0.01 },
+        reveal: "Distance = vitesse × durée : " + M("340 \\cdot " + t + " = " + N(340 * t)) + " m, soit " + T(d) + " km. À retenir : <b>3 secondes ≈ 1 km</b>. Si l'écart diminue d'un éclair à l'autre, l'orage se rapproche." };
+    } });
+  const loto = (key, sys, jeu, total, calcul) => add({ key, fam: "paradoxe", sys, uses: ["decdiv"], outil: "la division et les ordres de grandeur : une chance sur " + N(total).replace(/\\text\{'\}/g, "'") + ", c'est une grille gagnante parmi " + N(total).replace(/\\text\{'\}/g, "'") + " grilles possibles.",
+    make() {
+      const k = pk([1, 2, 3, 5]), y = Math.round(total / (52 * k)), p60 = (100 * 60 * 52 * k) / total;
+      return { titre: "Le gros lot", q: jeu + " Il y a " + T(total) + " grilles possibles, et une seule gagne le gros lot. Une personne joue " + (k === 1 ? "une grille" : k + " grilles") + " par semaine, toute l'année.",
+        bet: { q: "En jouant toute sa vie, a-t-elle de bonnes chances de gagner le gros lot ?", choices: ["Oui, si elle joue assez longtemps", "Environ une chance sur deux", "Presque aucune"], good: 2 },
+        calc: { label: "Combien d'années lui faudrait-il pour jouer autant de grilles qu'il y a de possibilités ? (à l'unité)", value: y, round: 1 },
+        reveal: "Grilles par an : " + M("52 \\cdot " + k + " = " + 52 * k) + ". Années : " + M(N(total) + " \\div " + 52 * k + " \\approx " + N(y)) + ". Même en jouant 60 ans, sa probabilité de gagner reste d'environ " + pc(p60, 2) + ". " + calcul };
+    } });
+  loto("lotoch", "CH", "Au Swiss Loto, on coche 6 numéros sur 42 et un numéro chance sur 6.", 31474716, "On compte : " + M("5\\text{'}245\\text{'}786") + " façons de choisir 6 numéros parmi 42, fois 6 numéros chance.");
+  loto("lotofr", "FR", "Au Loto, on coche 5 numéros sur 49 et un numéro chance sur 10.", 19068840, "On compte : " + M("1\\text{'}906\\text{'}884") + " façons de choisir 5 numéros parmi 49, fois 10 numéros chance.");
+  add({ key: "galette", fam: "enigme", uses: [], outil: "la recherche d'une régularité : la k-ième coupe ajoute k morceaux, et 1 + 2 + … + n = n(n + 1)/2.",
+    make() {
+      const n = R.int(4, 9), v = (n * (n + 1)) / 2 + 1;
+      return { titre: "Couper la galette", q: "Tu coupes une grande galette ronde avec des coupes bien droites, d'un bord à l'autre, sans déplacer les morceaux. Avec 1 coupe : 2 morceaux. Avec 2 coupes : 4 morceaux. Avec 3 coupes : au mieux 7 morceaux.",
+        bet: { q: "Quand on ajoute une coupe, le nombre de morceaux gagnés…", choices: ["reste toujours 2", "augmente à chaque coupe", "diminue à chaque coupe"], good: 1 },
+        calc: { label: "Avec " + n + " coupes, combien de morceaux au plus ?", value: v },
+        reveal: "La 2e coupe ajoute 2 morceaux, la 3e en ajoute 3 : la k-ième coupe peut croiser les k − 1 coupes précédentes, elle traverse alors k morceaux et coupe chacun en deux. Total : " + M("1 + (1 + 2 + \\ldots + " + n + ") = 1 + \\frac{" + n + " \\cdot " + (n + 1) + "}{2} = " + v) + " morceaux (à condition que trois coupes ne passent jamais par un même point)." };
+    } });
+  add({ key: "ombre", fam: "quotidien", uses: ["thales"], outil: "les triangles semblables (Thalès) : les rayons du soleil sont parallèles, donc hauteur et ombre sont proportionnelles.",
+    make() {
+      const H = pk([1.5, 1.6, 1.7, 1.8]), s1 = pk([0.8, 1.2, 2, 2.4, 3]), k = pk([4, 5, 6, 8, 12]), s2 = r6(s1 * k), h = r6(H * k);
+      return { titre: "L'ombre de l'arbre", q: "Au soleil, tu mesures " + M(N(H) + "\\ \\text{m}") + " et ton ombre mesure " + M(N(s1) + "\\ \\text{m}") + ". Au même moment, l'ombre d'un arbre mesure " + M(N(s2) + "\\ \\text{m}") + ".",
+        bet: { q: "Peut-on trouver la hauteur de l'arbre sans y grimper ?", choices: ["Non, il faut le mesurer", "Oui, avec une proportion", "Seulement à midi pile"], good: 1 },
+        calc: { label: "Hauteur de l'arbre (en m, au dixième)", value: h, round: 0.1 },
+        reveal: "Les rayons du soleil sont parallèles : toi et ton ombre, l'arbre et son ombre forment deux triangles semblables. L'ombre de l'arbre est " + M(N(s2) + " \\div " + N(s1) + " = " + k) + " fois plus longue, donc l'arbre est " + k + " fois plus haut : " + M(N(H) + " \\cdot " + k + " = " + N(h)) + " m. Selon une légende rapportée par des auteurs grecs, Thalès aurait mesuré ainsi la hauteur d'une pyramide d'Égypte." };
+    } });
+  add({ key: "sommeil", fam: "fermi", uses: ["decmul"], outil: "les fractions et la multiplication : dormir 8 h sur 24, c'est un tiers du temps.",
+    make() {
+      const h = pk([7, 8, 9]), A = pk([75, 80, 85]), y = r6((A * h) / 24);
+      return { titre: "Une vie à dormir", q: "Une personne dort en moyenne " + h + " heures par nuit et vit " + A + " ans.",
+        bet: { q: "Combien d'années de sa vie passe-t-elle à dormir ?", choices: ["environ 5 ans", "environ 15 ans", "plus de 20 ans"], good: 2 },
+        calc: { label: "Années passées à dormir (au dixième)", value: y, round: 0.1 },
+        reveal: "Part de la journée passée à dormir : " + M("\\frac{" + h + "}{24}") + ". Sur " + A + " ans : " + M(A + " \\cdot \\frac{" + h + "}{24} \\approx " + N(y, 1)) + " ans, entre un quart et un tiers de la vie. Ce n'est pas du temps perdu : pendant le sommeil, le cerveau consolide ce qu'on a appris dans la journée." };
+    } });
+  add({ key: "orbite", fam: "fermi", uses: ["disque"], outil: "le périmètre du cercle (2πr) et la vitesse (distance ÷ durée).",
+    make() {
+      const C = 2 * Math.PI * 150e6, hrs = 365.25 * 24, parS = R.rand() < 0.5;
+      const v = parS ? Math.round((C / (hrs * 3600)) * 10) / 10 : Math.round(C / hrs / 100) * 100;
+      return { titre: "Assis, mais très rapide", q: "La Terre tourne autour du Soleil sur une orbite presque circulaire d'un rayon d'environ 150 millions de km. Elle en fait le tour en une année, soit 365 jours et un quart.",
+        bet: { q: "Assis sur ta chaise, tu files avec la Terre autour du Soleil à environ…", choices: ["100 km/h", "10'000 km/h", "100'000 km/h"], good: 2 },
+        calc: parS ? { label: "Vitesse de la Terre autour du Soleil (en km par seconde, au dixième)", value: v, round: 0.1 } : { label: "Vitesse de la Terre autour du Soleil (en km/h, à la centaine)", value: v, round: 100 },
+        reveal: "Longueur de l'orbite : " + M("2\\pi \\cdot 150 \\approx 942") + " millions de km. Durée : " + M("365{,}25 \\cdot 24 = 8\\text{'}766") + " h. Vitesse : " + M("942\\text{'}000\\text{'}000 \\div 8\\text{'}766 \\approx 107\\text{'}500") + " km/h, soit environ 30 km chaque seconde. On ne sent rien : notre corps ne ressent que les changements de vitesse, et celle-ci varie très peu." };
+    } });
+  add({ key: "pilebillets", fam: "fermi", uses: ["decmul"], outil: "la division et les conversions de longueurs (mm → m), et les ordres de grandeur.",
+    make() {
+      let A, b, h; do { A = pk([1e6, 1e7, 1e9]); b = pk([20, 50, 100, 200]); h = r6((A / b) * 0.0001); } while (h === 1);
+      const nom = A === 1e6 ? "un million" : A === 1e7 ? "dix millions" : "un milliard";
+      return { titre: "La pile de billets", q: "Un billet de banque a une épaisseur d'environ " + M("0{,}1\\ \\text{mm}") + ". On empile " + nom + " de CHF en billets de " + chf(b) + ".",
+        bet: { q: "La pile est haute…", choices: ["de moins de 3 m", "de 3 m à 300 m", "de plus de 300 m"], good: h < 3 ? 0 : h < 300 ? 1 : 2 },
+        calc: { label: "Hauteur de la pile (en m, au dixième)", value: h, round: 0.1 },
+        reveal: "Nombre de billets : " + M(N(A) + " \\div " + b + " = " + N(A / b)) + ". Hauteur : " + M(N(A / b) + " \\cdot 0{,}1 = " + N(r6((A / b) * 0.1))) + " mm, soit " + T(h) + " m. Un million et un milliard se ressemblent à l'oreille, mais un milliard, c'est mille fois plus : mille piles d'un million." };
+    } });
+  add({ key: "echglisse", fam: "paradoxe", uses: ["pyth"], outil: "le théorème de Pythagore : la hauteur atteinte vaut √(L² − d²), et elle ne varie pas au même rythme que la distance au mur.",
+    make() {
+      let L, a, d, h0, h1, drop;
+      for (let t = 0; t < 200; t++) { L = pk([5, 6, 8, 10, 13]); a = r6(pk([0.3, 0.4, 0.5, 0.6, 0.7]) * L); d = pk([0.5, 1, 1.5]); if (a + d >= 0.95 * L) continue;
+        h0 = Math.sqrt(L * L - a * a); h1 = Math.sqrt(L * L - (a + d) ** 2); drop = Math.round((h0 - h1) * 100) / 100; if (Math.abs(drop - d) >= 0.05 && drop !== 1) break; }
+      return { titre: "L'échelle qui glisse", q: "Une échelle de " + M(N(L) + "\\ \\text{m}") + " est appuyée contre un mur vertical, son pied à " + M(N(a) + "\\ \\text{m}") + " du mur. On tire le pied de " + M(N(d) + "\\ \\text{m}") + " en l'éloignant du mur : le haut glisse le long du mur.",
+        bet: { q: "Le haut de l'échelle descend…", choices: ["de " + T(d) + " m, autant que le pied", "de moins de " + T(d) + " m", "de plus de " + T(d) + " m"], good: drop < d ? 1 : 2 },
+        calc: { label: "De combien le haut descend-il ? (en m, au centième)", value: drop, round: 0.01 },
+        reveal: "Avant : " + M("\\sqrt{" + N(L) + "^2 - " + N(a) + "^2} \\approx " + N(h0, 3)) + " m. Après : " + M("\\sqrt{" + N(L) + "^2 - " + N(r6(a + d)) + "^2} \\approx " + N(h1, 3)) + " m. Le haut descend d'environ " + T(drop) + " m. Quand le pied est près du mur, le haut bouge à peine ; quand il est loin, le haut dégringole. L'échelle garde sa longueur, mais les deux côtés de l'angle droit ne changent pas au même rythme." };
+    } });
+  add({ key: "croisement", fam: "enigme", uses: ["vitesse"], outil: "les vitesses relatives : en sens inverse, les vitesses s'additionnent ; on convertit les km/h en m/s (÷ 3,6).",
+    make() {
+      let L, v1, v2, t;
+      for (let k = 0; k < 200; k++) { L = pk([150, 200, 300, 400]); v1 = pk([80, 100, 120, 160, 200]); v2 = pk([60, 80, 100, 120]); t = Math.round(((2 * L) / ((v1 + v2) / 3.6)) * 10) / 10; if (Math.min(Math.abs(t - 5), Math.abs(t - 15)) >= 1) break; }
+      return { titre: "Deux trains se croisent", q: "Deux trains de " + M(L + "\\ \\text{m}") + " de long se croisent sur deux voies parallèles : l'un roule à " + M(v1 + "\\ \\text{km/h}") + ", l'autre à " + M(v2 + "\\ \\text{km/h}") + " en sens inverse.",
+        bet: { q: "Entre le moment où les avants se rencontrent et celui où les arrières se quittent, il s'écoule…", choices: ["moins de 5 s", "entre 5 et 15 s", "plus de 15 s"], good: t < 5 ? 0 : t < 15 ? 1 : 2 },
+        calc: { label: "Durée du croisement (en s, au dixième)", value: t, round: 0.1 },
+        reveal: "En sens inverse, les vitesses s'additionnent : " + M(v1 + " + " + v2 + " = " + (v1 + v2)) + " km/h, soit " + M(N(v1 + v2) + " \\div 3{,}6 \\approx " + N((v1 + v2) / 3.6, 2)) + " m/s. Pour se quitter, les deux trains doivent « glisser » l'un contre l'autre de toute leur longueur : " + M("2 \\cdot " + L + " = " + 2 * L) + " m. Durée : " + M(2 * L + " \\div " + N((v1 + v2) / 3.6, 2) + " \\approx " + N(t)) + " s." };
+    } });
+  add({ key: "rouevelo", fam: "fermi", uses: ["disque"], outil: "le périmètre du cercle : à chaque tour, la roue avance de π · d.",
+    make() {
+      const D = pk([5, 10, 20, 42.195]), d = pk([0.66, 0.7, 0.73]), n = (D * 1000) / (Math.PI * d), v = Math.round(n / 10) * 10;
+      return { titre: "La roue du vélo", q: "La roue d'un vélo de route mesure environ " + M(N(d) + "\\ \\text{m}") + " de diamètre, pneu compris. Tu parcours " + (D === 42.195 ? "la distance d'un marathon, " + M("42{,}195\\ \\text{km}") : M(D + "\\ \\text{km}")) + ".",
+        bet: { q: "Combien de tours fait la roue avant ?", choices: ["environ " + T(sig2(n / 10)), "environ " + T(sig2(n)), "environ " + T(sig2(n * 10))], good: 1 },
+        calc: { label: "Nombre de tours (à la dizaine près)", value: v, round: 10 },
+        reveal: "Un tour fait avancer le vélo du périmètre de la roue : " + M("\\pi \\cdot " + N(d) + " \\approx " + N(Math.PI * d, 3)) + " m. Nombre de tours : " + M(N(D * 1000) + " \\div " + N(Math.PI * d, 3) + " \\approx " + N(Math.round(n))) + "." };
+    } });
+  add({ key: "piscine", fam: "fermi", uses: ["vol"], outil: "le volume d'un pavé (L · l · h), la conversion 1 m³ = 1'000 L et la division.",
+    make() {
+      const q = pk([15, 20, 25, 30]), V = 50 * 25 * 2, j = Math.round(((V * 1000) / q / 60 / 24) * 10) / 10;
+      return { titre: "Remplir la piscine au tuyau", q: "Un bassin olympique mesure 50 m sur 25 m, avec au moins 2 m de profondeur : on compte 2 m. Tu le remplis avec un tuyau d'arrosage qui débite " + M(q + "\\ \\text{L}") + " par minute, jour et nuit.",
+        bet: { q: "Combien de temps faut-il ?", choices: ["environ un jour", "environ une semaine", "plusieurs semaines, voire des mois"], good: 2 },
+        calc: { label: "Durée du remplissage (en jours, au dixième)", value: j, round: 0.1 },
+        reveal: "Volume : " + M("50 \\cdot 25 \\cdot 2 = " + N(V)) + " m³, soit " + M(N(V * 1000)) + " L. Minutes : " + M(N(V * 1000) + " \\div " + q + " \\approx " + N(Math.round((V * 1000) / q))) + ". Jours : on divise par 60 puis par 24, environ " + T(j) + " jours. Les piscines se remplissent avec de grosses conduites, bien plus rapides qu'un tuyau." };
+    } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
 })();
 
