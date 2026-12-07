@@ -1897,7 +1897,8 @@ function frDefis(G) {
   C4.pyth = ["Hypoténuse, côté de l'angle droit, échelle ou cerf-volant, erreur", "Raccourci en diagonale, erreur, valeurs décimales arrondies", "Carré inscrit dans un cercle, rampe, périmètre, longueurs arrondies"];
 
   /* ---------- pythrec (4e.EG.07 : réciproque) ---------- */
-  const etagere = (lv) => () => { const [a, b, c] = pk([[3, 4, 5], [5, 12, 13], [8, 15, 17], [20, 21, 29], [9, 40, 41], [7, 24, 25]]), k = lv === 1 ? pk([1, 2]) : pk([2, 3, 0.2, 0.5]), ok = R.rand() < 0.5, A = r6(a * k), B = r6(b * k), C = r6(c * k + (ok ? 0 : pk([1, -1]) * (k < 1 ? 0.1 : 1)));
+  const etagere = (lv) => () => { /* 07.12 : longueurs d'une vraie étagère (30 à 100 cm ; avant : « RS = 2,4 cm, RT = 1 cm ») */
+    const [a, b, c, ks] = pk([[3, 4, 5, [8, 10, 12, 15]], [5, 12, 13, [3, 4, 5]], [8, 15, 17, [2, 3, 4]], [20, 21, 29, [1, 2, 3]], [9, 40, 41, [1, 2]], [7, 24, 25, [2, 3]]]), k = pk(ks) * (lv === 1 ? 1 : pk([1, 1.5, 2.5])), ok = R.rand() < 0.5, A = r6(a * k), B = r6(b * k), C = r6(c * k + (ok ? 0 : pk([1, -1]) * (Number.isInteger(c * k) ? 1 : 0.5)));
     return choose("Alan pose une étagère [RS] contre un mur vertical [RT] ; elle est maintenue par un support [ST]. Il mesure " + M("RS = " + N(B)) + " cm, " + M("RT = " + N(A)) + " cm et " + M("ST = " + N(C)) + " cm. L'étagère est-elle perpendiculaire au mur (triangle RST rectangle en R) ?", [["Oui", ok, "Compare ST² et RS² + RT²."], ["Non", !ok, "Compare ST² et RS² + RT²."]], M("ST^2 = " + N(r6(C * C))) + " et " + M("RS^2 + RT^2 = " + N(r6(A * A + B * B))) + " : " + (ok ? "égaux, donc d'après la réciproque du théorème de Pythagore, RST est rectangle en R." : "différents, donc RST n'est pas rectangle (sinon on aurait l'égalité)."), "etagere"); };
   add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), etagere(1), old("pythrec", 2, ["trouverx"])]);
   add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["repere"]), old("pythrec", 2, ["trouverx"]), etagere(2)]);
@@ -2581,6 +2582,39 @@ function frDefis(G) {
   own("thalesrec", { 1: [old("thalesrec", 1, ["AB", "AC"]), old("thalesrec", 1, ["papillon"]), old("thalesrec", 1, ["para-oui-non", "compter"]), old("thalesrec", 1, ["toit", "etagere"])],
     2: [old("thalesrec", 2, ["contraposee"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"])],
     3: [old("thalesrec", 3, ["papillon-BC"]), old("thalesrec", 3, ["compter-decimaux"]), old("thalesrec", 3, ["EC"]), old("thalesrec", 3, ["prouver-calculer"])] }, TR3, COMPS.thalesrec);
+
+  /* ---------- 07.12 (/contenu, enrichissement France collège) : notions de 4e et de 5e reprises en 3e qui n'avaient pas de formes de
+     3e (le tirage retombait sur 3 formes du générateur suisse, sans ctx) : niveau 1 de 3e = niveau 2 de 4e (ou de 5e), etc., et une
+     forme de 3e par niveau là où l'attendu de 3e en demande une autre (brevet : priorités avec puissances, signe d'un produit,
+     fraction d'une fraction, aire en monômes). Mesure : tools/archive/contenu_enrichir_fr_college_07-12.md. ---------- */
+  const prioErr = () => { const a = ri(14, 40), b = ri(2, 6), c = ri(3, 9), d = ri(2, 9), v = a - b * c + d, w = (a - b) * c + d; if (v === w) return null;
+    return V("Pour calculer " + M(a + " - " + b + " \\times " + c + " + " + d) + ", Noé effectue les opérations de gauche à droite et trouve " + M(N(w)) + ". Quel est le bon résultat ?", v,
+      "La multiplication est prioritaire : " + M(b + " \\times " + c + " = " + b * c) + ", puis " + M(a + " - " + b * c + " + " + d + " = " + N(v)) + ". Noé a calculé " + M("(" + a + " - " + b + ") \\times " + c + " + " + d) + ".", "prio-erreur",
+      [GR(M(b + " \\times " + c) + " = ?", b * c, M(b * c) + ".")], [TR(w, "C'est le calcul de Noé : la multiplication passe avant la soustraction."), TR(a - b * c - d, "Seul " + b + " × " + c + " est retranché ; + " + d + " reste une addition.")]); };
+  const prioCarre = () => { const a = ri(2, 12), b = ri(2, 5), c = ri(1, 6), d = c + ri(2, 5), e = c - d, v = a - b * e * e;
+    return V("Calcule " + M("A = " + a + " - " + b + " \\times (" + c + " - " + d + ")^2") + ".", v,
+      "Parenthèses : " + M(c + " - " + d + " = " + e) + " ; puissance : " + M("(" + e + ")^2 = " + e * e) + " ; produit : " + M(b + " \\times " + e * e + " = " + b * e * e) + " ; enfin " + M("A = " + a + " - " + b * e * e + " = " + v) + ".", "prio-carre",
+      [GR(M("(" + c + " - " + d + ")^2") + " = ?", e * e, M("(" + e + ")^2 = " + e * e) + "."), GR(M("A") + " = ?", v, M(v) + ".")], [TR((a - b) * e * e, "La multiplication passe avant la soustraction : on ne calcule pas " + a + " − " + b + " d'abord."), TR(a + b * e * e, "(" + e + ")² est positif, mais on le RETRANCHE."), TR(a - b * 2 * e, "Le carré n'est pas le double : (" + e + ")² = " + e * e + "."), TR(a - (b * e) ** 2, "Seule la parenthèse est au carré, pas " + b + ".")]); };
+  const relSigne = () => { const n = ri(4, 6), neg = ri(1, n - 1); const f = sh(Array.from({ length: n }, (_, i) => (i < neg ? -1 : 1) * ri(2, 9))); const pos = neg % 2 === 0;
+    return choose("Sans calculer, quel est le signe du produit " + M(f.map(NP).join(" \\times ")) + " ?", [["positif", pos, "Compte les facteurs négatifs."], ["négatif", !pos, "Compte les facteurs négatifs : leur nombre est pair."]],
+      "Il y a " + neg + " facteur" + (neg > 1 ? "s" : "") + " négatif" + (neg > 1 ? "s" : "") + " : un nombre " + (pos ? "pair" : "impair") + ", donc le produit est " + (pos ? "positif" : "négatif") + ".", "signe-produit"); };
+  const fracFrac = () => { const [p1, q1] = pk([[3, 5], [2, 3], [3, 4], [4, 5], [5, 8], [2, 5]]), [p2, q2] = pk([[2, 3], [1, 4], [3, 4], [1, 3], [3, 5], [5, 6]]), [qui, sous] = pk([["élèves du collège", "sont demi-pensionnaires ; parmi eux,", "mangent du fromage au déjeuner"], ["adhérents d'un club", "font de la course à pied ; parmi eux,", "courent un semi-marathon"], ["habitants d'une commune", "ont un vélo ; parmi eux,", "l'utilisent pour aller travailler"]].map((x) => [x[0], x[1] + " " + "__F__" + " " + x[2]]));
+    const n = p1 * p2, d = q1 * q2;
+    return VF("Les " + M(Fr(p1, q1)) + " des " + qui + " " + sous.replace("__F__", M(Fr(p2, q2))) + ". Quelle fraction de l'ensemble des " + qui + " cela représente-t-il ? (fraction irréductible)", n / d,
+      "On prend les " + M(Fr(p2, q2)) + " des " + M(Fr(p1, q1)) + " : " + M(Fr(p2, q2) + " \\times " + Fr(p1, q1) + " = " + Fr(n, d) + (gcd(n, d) > 1 ? " = " + FrS(n, d) : "")) + ".", "fraction-de-fraction",
+      [GR("Produit des numérateurs ?", n, M(n) + "."), GR("Produit des dénominateurs ?", d, M(d) + ".")], [TR(r6(p1 / q1 + p2 / q2), "« Les … de … » : on multiplie, on n'additionne pas."), TR(r6(p2 / q2), "C'est la part PARMI eux, pas parmi tous."), TR(r6(p1 / q1 - p2 / q2), "On multiplie les deux fractions.")]); };
+  const monoAire = () => { const a = ri(2, 9), b = ri(2, 9), t = pk([0, 1, 2]); if (a === b) return null;
+    if (t === 2) return QE("Un pavé droit a pour dimensions " + M(a + "x") + ", " + M(b + "x") + " et " + M("x") + " (en cm). Exprime son volume en fonction de " + M("x") + " (en cm³), sous la forme la plus simple.", a * b + "x^3",
+      "Volume : " + M(a + "x \\times " + b + "x \\times x = " + a * b + "x^3") + ".", "volume-monome", "reduced", [{ ask: "Produit des nombres : " + M(a + " \\times " + b) + " = ?", spec: { kind: "value", value: a * b }, sol: M(a * b) + "." }]);
+    return QE("Un rectangle a pour longueur " + M(a + "x") + " et pour largeur " + M(b + "x") + " (en cm). Exprime " + (t ? "le double de son aire" : "son aire") + " en fonction de " + M("x") + " (en cm²), sous la forme la plus simple.", (t ? 2 : 1) * a * b + "x^2",
+      "Aire : " + M(a + "x \\times " + b + "x = " + a * b + "x^2") + (t ? " ; le double : " + M(2 * a * b + "x^2") : "") + ".", "aire-monome", "reduced", [{ ask: "Produit des nombres : " + M(a + " \\times " + b) + " = ?", spec: { kind: "value", value: a * b }, sol: M(a * b) + "." }]); };
+  /* le bloc des formes reprises (4 à 6 formes) compte 3 fois, chaque forme de 3e une fois : environ une question sur quatre */
+  const B3 = (id, lv) => { const f = (L4has(id) ? four : L5has(id) ? five : six)(id, lv); return [f, f]; };
+  reprise("prio", { 2: B3("prio", 3).concat([prioErr]), 3: B3("prio", 3).concat([prioCarre]) }, [["Priorités avec puissances, repérer une erreur de priorité", ["prio-erreur", "prio-carre"]]]);
+  reprise("rel", { 2: B3("rel", 3).concat([relSigne]), 3: B3("rel", 3).concat([relSigne]) }, [["Signe d'un produit de plusieurs facteurs", ["signe-produit"]]]);
+  reprise("fracmul", { 2: B3("fracmul", 3).concat([fracFrac]), 3: B3("fracmul", 3).concat([fracFrac]) }, [["Fraction d'une fraction (problème)", ["fraction-de-fraction"]]]);
+  reprise("monomes", { 2: B3("monomes", 3).concat([monoAire]), 3: B3("monomes", 3).concat([monoAire]) }, [["Aire, volume en monômes", ["aire-monome", "volume-monome"]]]);
+  reprise("pythrec"); reprise("carres"); reprise("eqfrac"); reprise("racenc"); reprise("pythfig");
 
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
