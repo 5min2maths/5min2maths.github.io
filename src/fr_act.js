@@ -2643,6 +2643,8 @@ function frDefis(G) {
         traps: [{ s: [a, -r], m: "Attention aux signes : x + " + Math.abs(a) + " = 0 donne x = −" + Math.abs(a) + "." }, { s: [-a], m: "Le second facteur s'annule aussi : il y a deux solutions." }, { s: [r], m: "N'oublie pas le facteur commun : il donne une solution." }] }); };
   { const E2 = eqOwn("eq2", { 1: [["deux-facteurs", "a-moins-x"], ["x-facteur"], ["carre-nul1", "facteur-frac"], ["construire1"]], 2: [["trois-facteurs", "facteur-positif"], ["carre-nul", "difference-carres"], ["erreur", "ramener-x"], ["construire-eq"]], 3: [["trois-mix", "carre-ramener"], ["simplifier-interdit"], ["construire"]] });
     E2[3].push(facteurCommun, facteurCommun);
+    /* 07.12 : le piège « simplifié par (x − a) » ne donne plus la solution perdue (tests/revues_eleves, retours) ; Suisse inchangée */
+    E2[3] = E2[3].map((f) => () => { const q = f(); if (q && q.traps) q.traps = q.traps.map((t) => Object.assign({}, t, { m: String(t.m || "").replace(/Tu as perdu \\\(x = [^)]*\\\)\./, "Tu as perdu une solution : celle qui annule ce facteur.") })); return q; });
     own("eq2", E2, (TECH.eq2 || []).map((x) => [x[0], x[1].filter((c) => c !== "pas-zero")]).concat([["Factoriser par un facteur commun, puis produit nul", ["facteur-commun"]]]), COMPS.eq2); }
   own("eq2fact", { 1: [old("eq2fact", 1, ["direct", "direct-plus"]), old("eq2fact", 1, ["direct-frac"]), old("eq2fact", 1, ["evidence"]), old("eq2fact", 1, ["diffcarres1"])],
     2: [old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["evidence-frac"]), old("eq2fact", 2, ["methode"]), old("eq2fact", 1, ["diffcarres1"]), old("eq2fact", 1, ["direct-frac"])],
