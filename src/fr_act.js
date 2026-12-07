@@ -1093,6 +1093,67 @@ function frDefis(G) {
   C6.motifs = ["Étape suivante, ajout, total, rangée de 5 ou 6", "Étape lointaine, numéro d'étape, écart entre deux étapes, comparer deux motifs", "Nombre maximal, motif non régulier, étape 100, retrouver l'étape 1"];
   add("motifs", 1, [pickRe("motifs", 1, /pour l'étape 4/, "etape-suivante"), pickRe("motifs", 1, /ajoute-t-on/, "ajout"), pickRe("motifs", 1, /en tout pour construire/, "total-trois"), suite6(1), comparerMotifs]);
 
+  /* 07.12 soir (/contenu, décision 4 de l'enseignant : Yohaku, automatisme des séries de calcul mental françaises) : grille
+     2 × 2 ou 3 × 3 ; au bout de chaque ligne et en bas de chaque colonne, la somme (ou le produit) de ses cases. Les cases
+     données sont tirées pour que la grille se résolve de proche en proche (une ligne ou une colonne où il ne manque qu'un
+     nombre) : la réponse est unique, et ce chemin est le pas à pas. Arithmétique exacte : entiers (o.den : valeur = k ÷ den,
+     fractions ou décimaux) ou expressions ax + b (o.lin, couples [a, b]). Figure SVG : la case cherchée porte « ? », les
+     autres cases inconnues restent vides (jamais la réponse sur la figure). Global : repris par les morceaux fr5, fr4, fr3. */
+  globalThis.YOHAKU = (o) => {
+    const n = o.n, mul = o.op === "×", lin = !!o.lin, den = o.den || 1, shf = (a) => a.map((x) => [R.rand(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+    const plus = (a, b) => (lin ? [a[0] + b[0], a[1] + b[1]] : a + b), moins = (a, b) => (lin ? [a[0] - b[0], a[1] - b[1]] : a - b), same = (a, b) => (lin ? a[0] === b[0] && a[1] === b[1] : a === b);
+    const g = Array.from({ length: n }, () => Array.from({ length: n }, () => o.val()));
+    if (o.ok && !o.ok(g.flat())) return null;
+    const red = (vs) => vs.reduce((s, v) => (mul ? s * v : plus(s, v)));
+    const RW = g.map((r) => red(r)), CL = g[0].map((_, j) => red(g.map((r) => r[j])));
+    const cells = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) cells.push(i * n + j);
+    const giv = new Set(shf(cells).slice(0, o.given || (n === 2 ? 1 : 4))), known = new Set(giv), steps = [];
+    while (known.size < n * n) { let st = null;
+      for (let i = 0; i < n && !st; i++) { const m = [...Array(n).keys()].filter((j) => !known.has(i * n + j)); if (m.length === 1) st = ["l", i, i * n + m[0]]; }
+      for (let j = 0; j < n && !st; j++) { const m = [...Array(n).keys()].filter((i) => !known.has(i * n + j)); if (m.length === 1) st = ["c", j, m[0] * n + j]; }
+      if (!st) return null; known.add(st[2]); steps.push(st); }
+    const at = (k) => g[Math.floor(k / n)][k % n], ask = steps[steps.length - 1][2], v = at(ask);
+    /* valeurs affichées : TeX (énoncé, corrigé) et texte de la figure */
+    const red0 = (k) => { let a = Math.abs(k), b = den; const gg = (x, y) => (y ? gg(y, x % y) : x), d = gg(a, b) || 1; return [k / d, b / d]; };
+    const tex = (x) => { if (lin) { const [a, b] = x; return (a === 1 ? "" : a === -1 ? "-" : N(a)) + "x" + (b ? (b < 0 ? " - " + N(-b) : " + " + N(b)) : ""); }
+      if (den > 1 && !o.dec) { const [p, q] = red0(x); return q === 1 ? N(p) : (p < 0 ? "-" : "") + "\\frac{" + Math.abs(p) + "}{" + q + "}"; } return N(r6(x / den)); };
+    const txt = (x) => (lin ? tex(x).replace(/ - /g, " − ").replace(/^-/, "−") : String(tex(x)).replace(/\{,\}/g, ",").replace(/\\,/g, " ").replace(/^-/, "−"));
+    const shown = [...giv].map(at).concat(RW, CL);
+    if (shown.some((x) => same(x, v)) || (!lin && (v === 0 || (mul && Math.abs(v) === 1))) || (lin && v[0] === 0)) return null; /* jamais triviale, jamais la réponse affichée */
+    if (mul && [...giv].some((k) => Math.abs(at(k)) === 1)) return null;
+    /* figure */
+    const c = lin ? 78 : n === 2 ? 60 : 54, x0 = 16, y0 = 12, gap = 8, W = x0 + (n + 1) * c + gap + 16, H = y0 + (n + 1) * c + gap + 12, fs = lin ? 15 : 18;
+    const num = (x, cx, cy, cls) => { if (!lin && den > 1 && !o.dec) { const [p, q] = red0(x); if (q > 1) return `<text x="${cx}" y="${cy - 5}" class="${cls}" text-anchor="middle" font-size="15">${p < 0 ? "−" : ""}${Math.abs(p)}</text><line x1="${cx - 13}" y1="${cy}" x2="${cx + 13}" y2="${cy}" class="f-line" stroke-width="1.3"/><text x="${cx}" y="${cy + 16}" class="${cls}" text-anchor="middle" font-size="15">${q}</text>`; }
+      return `<text x="${cx}" y="${cy + 6}" class="${cls}" text-anchor="middle" font-size="${fs}">${txt(x)}</text>`; };
+    let s = "";
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) { const X = x0 + j * c + (j === n ? gap : 0), Y = y0 + i * c + (i === n ? gap : 0), res = i === n || j === n, cx = X + c / 2, cy = Y + c / 2;
+      s += `<rect x="${X}" y="${Y}" width="${c}" height="${c}" class="${res ? "f-soft" : "f-line"}" stroke-width="${res ? 1.2 : 2}"/>`;
+      if (i === n && j === n) s += `<text x="${cx}" y="${cy + 8}" class="f-txt" text-anchor="middle" font-size="24" font-weight="700">${mul ? "×" : "+"}</text>`;
+      else if (j === n) s += num(RW[i], cx, cy, "f-txt");
+      else if (i === n) s += num(CL[j], cx, cy, "f-txt");
+      else if (giv.has(i * n + j)) s += num(g[i][j], cx, cy, "f-txt");
+      else if (i * n + j === ask) s += `<text x="${cx}" y="${cy + 8}" class="f-accent f-txt" text-anchor="middle" font-size="24">?</text>`; }
+    const fig = `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="grille Yohaku ${n} × ${n}">${s}</svg>`;
+    /* pas à pas : le chemin de proche en proche */
+    const nom = (st) => (st[0] === "l" ? "la ligne " + (st[1] + 1) : "la colonne " + (st[1] + 1)), ks = (st) => (st[0] === "l" ? [...Array(n).keys()].map((j) => st[1] * n + j) : [...Array(n).keys()].map((i) => i * n + st[1]));
+    const one = (st) => { const tot = st[0] === "l" ? RW[st[1]] : CL[st[1]], oth = ks(st).filter((k) => k !== st[2]).map(at), so = oth.length > 1 ? (mul ? oth.reduce((a, b) => a * b) : red(oth)) : oth[0], x = at(st[2]);
+      const pa = (y) => (lin || y < 0 ? "(" + tex(y) + ")" : tex(y));
+      return { x, tot, so, t: mul ? M(tex(tot) + " \\div " + (oth.length > 1 ? "(" + oth.map(pa).join(" \\times ") + ")" : pa(so)) + " = " + tex(x)) : M(tex(tot) + " - " + oth.map(pa).join(" - ") + " = " + tex(x)) }; };
+    const P = steps.map(one), last = P[P.length - 1];
+    const guide = steps.map((st, k) => { const ask0 = (k === steps.length - 1 ? "Case « ? » : " : "") + "dans " + nom(st) + ", il ne manque qu'une case. " + (lin ? "Quelle expression ?" : "Quel nombre ?");
+      return lin ? { ask: ask0, spec: { kind: "expr", expr: (P[k].x[0] + "*x+" + P[k].x[1]).replace("+-", "-") }, sol: P[k].t + "." } : GR(ask0, P[k].x / den, P[k].t + "."); });
+    const sol = "On avance de proche en proche, toujours dans une ligne ou une colonne où il ne manque qu'une case : " + steps.map((st, k) => nom(st) + " : " + P[k].t).join(" ; ") + ". La case « ? » vaut " + M(tex(v)) + ".";
+    const q = "Yohaku : au bout de chaque ligne et en bas de chaque colonne, on a écrit " + (mul ? "le produit" : "la somme") + (lin ? " des expressions" : " des nombres") + " de cette ligne ou de cette colonne. " + (lin ? "Quelle expression réduite faut-il écrire dans la case « ? » ?" : "Quel nombre faut-il écrire dans la case « ? » ?") + (steps.length > 1 ? " (Commence par une ligne ou une colonne où il ne manque qu'une case.)" : "");
+    if (lin) return { q, spec: { kind: "expr", expr: (v[0] + "*x+" + v[1]).replace("+-", "-") }, sol, ctx: o.ctx, guide, traps: [], canon: txt(v).replace(/ /g, "").replace(/−/g, "-"), fig };
+    const traps = [];
+    const wrong = mul ? last.tot - last.so : last.tot + last.so; if (!shown.some((x) => x === wrong) && wrong !== v) traps.push(TR(wrong / den, mul ? "Dans une grille de produits, on divise le résultat par le produit des autres cases." : "On retire les autres cases du total : c'est une soustraction."));
+    for (const st of steps.slice(0, -1)) { const x = at(st[2]); if (x !== v && !traps.some((t) => t.v === x / den)) traps.push(TR(x / den, "C'est le nombre d'une autre case vide (" + nom(st) + ")."));; }
+    return QN(q, v / den, sol, { ctx: o.ctx, guide, traps: traps.slice(0, 3), canon: den > 1 && !o.dec ? fS(v / den) : String(r6(v / den)).replace(".", ","), fig });
+  };
+  const yo6 = (lv) => () => { const t = R.rand();
+    if (lv === 1) return YOHAKU({ n: 2, op: "+", val: () => ri(5, 49), ctx: "yohaku-somme" });
+    if (lv === 2) return t < 0.5 ? YOHAKU({ n: 2, op: "×", val: () => ri(2, 12), ctx: "yohaku-produit" }) : YOHAKU({ n: 3, op: "+", given: 5, val: () => ri(2, 25), ctx: "yohaku-somme" });
+    return t < 0.5 ? YOHAKU({ n: 3, op: "+", given: 4, den: 10, dec: true, val: () => ri(5, 99), ctx: "yohaku-decimaux" }) : YOHAKU({ n: 3, op: "×", given: 5, val: () => ri(2, 6), ctx: "yohaku-produit" }); };
   /* ---------- automat (6e : sans hausse / baisse en %, ni (a + b)(a − b), notions de 4e–3e) ---------- */
   const duree = () => { const [h, m] = pk([[0.25, 15], [0.75, 45], [0.1, 6], [0.2, 12], [1.5, 90], [2.25, 135], [0.4, 24], [1.75, 105]]);
     return V("Sans calculatrice : " + M(N(h) + U("h")) + ", combien de minutes ?", m, M(N(h) + " \\times 60 = " + m) + " min.", "duree", [], [TR(Math.round(h * 100), "Une heure compte 60 minutes, pas 100."), TR(r6(h * 10), "Multiplie par 60.")].filter((t) => t.v !== m)); };
@@ -1106,10 +1167,10 @@ function frDefis(G) {
     return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. Au sommet : " + t + " ; dans la rangée du bas, à gauche " + b[0] + " et à droite " + b[2] + ". Quel nombre est au milieu de la rangée du bas ?", b[1],
       "Si le milieu vaut " + M("m") + " : rangée du milieu " + M(b[0] + " + m") + " et " + M("m + " + b[2]) + ", sommet " + M(b[0] + " + " + b[2] + " + 2 \\times m = " + t) + ", donc " + M("2 \\times m = " + (t - b[0] - b[2])) + " et " + M("m = " + b[1]) + ".", "pyramide-trou",
       [GR(M(t + " - " + b[0] + " - " + b[2]) + " = ?", t - b[0] - b[2], M(t - b[0] - b[2]) + " : c'est le double du nombre cherché.")], [TR(t - b[0] - b[2], "Le nombre du milieu compte deux fois : divise par 2."), TR(t - b[0] - b[2] - b[1], "Relis l'énoncé.")]); };
-  add("automat", 1, [old("automat", 1, ["table"]), old("automat", 1, ["trou"]), old("automat", 1, ["complement", "division"]), old("automat", 2, ["fois10", "fois2"]), old("automat", 2, ["pourcent"]), pyrAdd7(1), comp1_7, fois5_7]);
-  add("automat", 2, [old("automat", 2, ["fracdec"]), old("automat", 2, ["quotient"]), old("automat", 2, ["pourcent"]), old("automat", 2, ["fois4", "fois2", "fois10"]), old("automat", 3, ["astuce"]), pyrAdd7(2), pyrMul7]);
-  add("automat", 3, [old("automat", 3, ["fracpct"]), old("automat", 3, ["astuce"]), old("automat", 3, ["distrib100"]), duree, fois001]);
-  T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement", "complement-1"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "astuce-5", "distrib100", "duree", "pyramide*"]]];
+  add("automat", 1, [old("automat", 1, ["table"]), old("automat", 1, ["trou"]), old("automat", 1, ["complement", "division"]), old("automat", 2, ["fois10", "fois2"]), old("automat", 2, ["pourcent"]), pyrAdd7(1), comp1_7, fois5_7, yo6(1)]);
+  add("automat", 2, [old("automat", 2, ["fracdec"]), old("automat", 2, ["quotient"]), old("automat", 2, ["pourcent"]), old("automat", 2, ["fois4", "fois2", "fois10"]), old("automat", 3, ["astuce"]), pyrAdd7(2), pyrMul7, yo6(2)]);
+  add("automat", 3, [old("automat", 3, ["fracpct"]), old("automat", 3, ["astuce"]), old("automat", 3, ["distrib100"]), duree, fois001, yo6(3)]);
+  T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement", "complement-1"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "astuce-5", "distrib100", "duree", "pyramide*"]], ["Grilles Yohaku : sommes et produits des lignes et des colonnes", ["yohaku*"]]];
   C6.automat = ["Tables, facteur manquant, compléments, quotient, × 0,5 ou 0,1, pourcentage simple", "Fraction en décimal, nombre quotient, pourcentage, × 0,25, astuce 25 × 4", "Fraction en pourcentage, astuces (25 × 4, 102 × 7), durées décimales, × 0,01"];
 
   /* ---------- registres : niveaux de 6e (VARX), TECH et COMPS de 6e (accesseurs) ---------- */
@@ -1310,7 +1371,13 @@ function frDefis(G) {
   const A6 = globalThis.ANG6X || {}, a6 = (k) => (A6[k] ? [A6[k]] : []);
   reprise("angtype", { 1: [equerre].concat(a6("adjacentSec"), a6("quatre")), 2: [equerre].concat(a6("quatre"), a6("supRel")), 3: a6("supRel").concat(a6("quatre")) });
   T5.angtype = (T6.angtype || []).map((x, i) => (i === 0 ? [x[0] + " ; angles de l'équerre", x[1].concat(["equerre"])] : x)).concat([["Angles adjacents, supplémentaires, opposés par le sommet", ["adjacent", "quatre-angles", "sup-relation"]]]);
-  reprise("symax"); reprise("echelle6"); reprise("proba6"); reprise("automat");
+  reprise("symax"); reprise("echelle6"); reprise("proba6");
+  /* 07.12 soir (décision 4) : Yohaku de relatifs (sommes) en 5e ; un tirage sur 5 environ (les autres : automatismes repris, sans Yohaku de 6e en double) */
+  const yoRel = (n, given, op, lo, hi, ctx) => () => YOHAKU({ n, op, given, ctx, val: () => { let x; do x = ri(-hi, hi); while (Math.abs(x) < lo); return x; }, ok: (vs) => vs.filter((x) => x < 0).length >= 2 && vs.some((x) => x > 0) });
+  globalThis.YOREL = yoRel;
+  const sixNoYo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR6("automat", lv); if (q && !/^yohaku/.test(q.ctx || "")) return q; } return null; };
+  reprise("automat", { 1: [sixNoYo(2), sixNoYo(2), sixNoYo(2), yoRel(2, 1, "+", 1, 15, "yohaku-relatifs")], 2: [sixNoYo(3), sixNoYo(3), sixNoYo(3), yoRel(3, 5, "+", 1, 12, "yohaku-relatifs")], 3: [sixNoYo(3), sixNoYo(3), sixNoYo(3), yoRel(3, 4, "+", 1, 20, "yohaku-relatifs")] },
+    [["Grilles Yohaku de nombres relatifs (sommes)", ["yohaku-relatifs"]]]);
   reprise("mediatrice", { 3: [circRect] });
   T5.mediatrice = (T6.mediatrice || []).map((x, i) => (i === 2 ? [x[0], x[1].concat(["circonscrit-rectangle"])] : x));
   reprise("motifs", { 3: [motifFormule, motifFormule] }, [["Écrire la formule d'un motif (étape n)", ["formule"]]]);
@@ -2248,7 +2315,11 @@ function frDefis(G) {
   /* fracadd (4e.NC.12 : rationnels relatifs) */
   reprise("fracadd", { 2: [old("fracadd", 2, ["negatif", "trois"])], 3: [old("fracadd", 3, ["rel3"]), old("fracadd", 3, ["parmoins"]), old("fracadd", 3, ["manquant"])] }, [["Sommes de rationnels relatifs", ["negatif", "trois", "rel3", "parmoins", "manquant"]]]);
   reprise("reladd"); reprise("fracconv"); reprise("dec10"); reprise("aire1"); reprise("fractout"); reprise("vol"); reprise("pow9"); reprise("tradexpr"); reprise("quadri");
-  reprise("progcalc"); reprise("structexpr", { 1: [old("structexpr", 1, ["compter"])], 2: [old("structexpr", 1, ["compter"])] }); reprise("automat"); reprise("empil"); reprise("tabform5"); reprise("hauteurs5"); reprise("statfreq"); reprise("diagr");
+  /* 07.12 soir (décision 4) : Yohaku de relatifs en 4e (produits et sommes), un tirage sur 5 environ */
+  { const yr = globalThis.YOREL, fNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR5("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(CUR4 || "automat", q)) return q; } return null; };
+    if (yr) reprise("automat", { only1: true, 1: [fNo(2), fNo(2), fNo(2), fNo(2), yr(2, 1, "×", 2, 9, "yohaku-produit-relatifs")], only2: true, 2: [fNo(3), fNo(3), fNo(3), fNo(3), yr(3, 4, "+", 1, 25, "yohaku-relatifs")], only3: true, 3: [fNo(3), fNo(3), fNo(3), fNo(3), yr(3, 5, "×", 2, 5, "yohaku-produit-relatifs")] },
+      [["Grilles Yohaku de relatifs (sommes et produits)", ["yohaku-relatifs", "yohaku-produit-relatifs"]]]); else reprise("automat"); }
+  reprise("progcalc"); reprise("structexpr", { 1: [old("structexpr", 1, ["compter"])], 2: [old("structexpr", 1, ["compter"])] }); reprise("empil"); reprise("tabform5"); reprise("hauteurs5"); reprise("statfreq"); reprise("diagr");
   /* ordgr (4e.NC.10, 17 : ordres de grandeur en lien avec les sciences ; reprise de la 6e) */
   const ordSci = () => { const o = pk([["la taille d'une bactérie", "10^{-6}\\ \\text{m}", ["10^{-2}\\ \\text{m}", "10^{-10}\\ \\text{m}", "10^{2}\\ \\text{m}"]], ["la taille d'un atome", "10^{-10}\\ \\text{m}", ["10^{-6}\\ \\text{m}", "10^{-3}\\ \\text{m}", "10^{-20}\\ \\text{m}"]], ["la distance Terre–Lune", "4 \\times 10^{5}\\ \\text{km}", ["4 \\times 10^{3}\\ \\text{km}", "4 \\times 10^{8}\\ \\text{km}", "4 \\times 10^{2}\\ \\text{km}"]], ["la longueur d'une piscine olympique", "5 \\times 10^{1}\\ \\text{m}", ["5 \\times 10^{3}\\ \\text{m}", "5\\ \\text{m}", "5 \\times 10^{-1}\\ \\text{m}"]], ["le diamètre d'une alvéole pulmonaire", "2 \\times 10^{-4}\\ \\text{m}", ["2 \\times 10^{-1}\\ \\text{m}", "2 \\times 10^{2}\\ \\text{m}", "2 \\times 10^{-9}\\ \\text{m}"]], ["la distance Terre–Soleil", "1{,}5 \\times 10^{8}\\ \\text{km}", ["1{,}5 \\times 10^{4}\\ \\text{km}", "1{,}5 \\times 10^{12}\\ \\text{km}", "1{,}5 \\times 10^{5}\\ \\text{km}"]]]);
     return choose("Quel est l'ordre de grandeur de " + o[0] + " ?", sh([[M(o[1]), true]].concat(o[2].map((x) => [M(x), false, "Pense à des objets connus pour situer cet ordre de grandeur."]))), "Ordre de grandeur : " + M(o[1]) + ".", "ordgr-sciences"); };
@@ -2797,7 +2868,13 @@ function frDefis(G) {
     return VR("Un conducteur met " + t + " s avant de commencer à freiner quand il voit un obstacle. Quelle distance parcourt-il pendant ce temps s'il roule à " + M(v + U("km/h")) + " ? (en m, au dixième)", +((v / 3.6) * t).toFixed(1), 0.1, M(v + U("km/h")) + " = " + M(N(v * 1000) + U("m") + " \\div 3\\,600" + U("s") + " \\approx " + N(+(v / 3.6).toFixed(2)) + U("m/s")) + " ; en " + t + " s : environ " + M(N(+((v / 3.6) * t).toFixed(1))) + " m.", "reaction", [GR("Vitesse en m/s (au centième) ?", +(v / 3.6).toFixed(2), M(N(+(v / 3.6).toFixed(2))) + ".", 0.01)], [TR(v * t, "Convertis d'abord les km/h en m/s.")]); };
   reprise("ucomp", { 2: [reaction], 3: [reaction] }, [["Distance parcourue (km/h → m/s)", ["reaction"]]]);
   reprise("valnum"); reprise("pow9"); reprise("relrep"); reprise("pct"); reprise("sci"); reprise("pyth"); reprise("reduire"); reprise("echelle"); reprise("statfreq"); reprise("progcalc"); reprise("structexpr"); reprise("cos4e"); reprise("thales4e"); reprise("fracadd");
-  reprise("automat", { 3: [old("automat", 3, ["hausse", "baisse"]), old("automat", 3, ["difcarres"])] }, [["Pourcentages d'évolution, a² − b² en calcul mental", ["hausse", "baisse", "difcarres"]]]);
+  /* 07.12 soir (décision 4) : Yohaku de 3e (décimaux relatifs, fractions, expressions littérales), un tirage sur 5 environ */
+  const fourNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR4("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(CUR3 || "automat", q)) return q; } return null; };
+  const yo3 = (lv) => () => lv === 1 ? YOHAKU({ n: 2, op: "+", den: 10, dec: true, ctx: "yohaku-decimaux", val: () => { let x; do x = ri(-99, 99); while (x % 10 === 0); return x; }, ok: (vs) => vs.some((x) => x < 0) && vs.some((x) => x > 0) })
+    : lv === 2 ? YOHAKU({ n: 2, op: "+", den: 12, ctx: "yohaku-fractions", val: () => { let x; do x = ri(-23, 23); while (x % 12 === 0); return x; }, ok: (vs) => new Set(vs.map((x) => 12 / gcd(Math.abs(x), 12))).size >= 3 })
+    : YOHAKU({ n: 2, op: "+", lin: true, ctx: "yohaku-expressions", val: () => { let a; do a = ri(-5, 5); while (!a); return [a, ri(-9, 9)]; } });
+  reprise("automat", { only1: true, 1: [fourNo(2), fourNo(2), fourNo(2), fourNo(2), yo3(1)], only2: true, 2: [fourNo(3), fourNo(3), fourNo(3), fourNo(3), yo3(2)],
+    3: [fourNo(3), old("automat", 3, ["hausse", "baisse"]), old("automat", 3, ["difcarres"]), yo3(3)] }, [["Pourcentages d'évolution, a² − b² en calcul mental", ["hausse", "baisse", "difcarres"]], ["Grilles Yohaku : décimaux, fractions, expressions littérales", ["yohaku-decimaux", "yohaku-fractions", "yohaku-expressions"]]]);
   const fnAire = () => { const P = pk([20, 24, 30, 36]), h = P / 2; return QE("Complète : l'aire d'un rectangle de périmètre " + M(P + U("cm")) + " dont un côté a pour longueur " + M("x") + " est donnée par " + M("A(x) = \\ldots") + ". Écris " + M("A(x)") + ".", "x*(" + h + "-x)", "L'autre côté mesure " + M(h + " - x") + " : " + M("A(x) = x(" + h + " - x)") + ".", "fonction-aire"); };
   reprise("litelab", { 2: [fnAire], 3: [fnAire] }, [["Exprimer une grandeur en fonction de x (aire d'un rectangle)", ["fonction-aire"]]]);
 
