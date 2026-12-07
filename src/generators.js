@@ -117,7 +117,12 @@ const pickForm = (L) => {
   }
   return null;
 };
-const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y); return [
+/* 07.12 nuit (testeur FR ronde 6, n° 11) : en France (cycle 4), ni PGCD ni « diviseur de la différence » : on simplifie avec les
+   critères de divisibilité (5e) ou la décomposition en facteurs premiers (4e), par un diviseur commun puis « encore ? ». */
+const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y);
+  const P = typeof Engine !== "undefined" && Engine.curProf; if (P && P.system === "FR" && P.grade <= 9) return [
+    GS("Par quel nombre peux-tu diviser à la fois " + M(a) + " et " + M(b) + " ? Utilise les critères de divisibilité, et prends le plus grand possible.", g, M(a + " = " + g + " \\times " + a / g) + " et " + M(b + " = " + g + " \\times " + b / g) + " : on divise les deux par " + M(g) + ", et on ne peut plus simplifier.")];
+  return [
   GS("Tout diviseur commun de " + M(a) + " et " + M(b) + " divise aussi leur différence. Calcule " + M(b + " - " + a) + ".", b - a, M(b + " - " + a + " = " + (b - a)) + "."),
   GS("Cherche le plus grand diviseur de " + M(b - a) + " qui divise aussi " + M(a) + " : PGDC = ?", g, M(a + " = " + g + " \\cdot " + a / g) + " et " + M(b + " = " + g + " \\cdot " + b / g) + " : PGDC " + M("= " + g) + ".")]; };
 const dec = (v) => String(+(+v).toFixed(10)).replace(".", "{,}");

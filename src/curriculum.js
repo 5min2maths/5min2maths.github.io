@@ -149,6 +149,7 @@ const FR_WORDS = [
      « ensemble de définition » (domaine de définition : usage suisse ; « l'aire du domaine » inchangé). */
   [/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] /* 30.11 (revue, q-pyth-2-vxq : « une côté ») */, [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] /* 04.12 (/contenu) : en tête de phrase (« Cathètes 6 et 8 » des leçons) */,
   [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
+  [/Irréductible : on divise par le PGDC\./g, "Irréductible : on simplifie tant que le numérateur et le dénominateur ont un diviseur commun."] /* 07.12 nuit (ronde 6, n° 11) : pas de PGCD au collège français */,
   [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
   /* 26.11 soir (vraisemblance, profils séparés) : « arrondie au franc supérieur (€) », « pas des francs », « Sur 50 apprentis
      interrogés » (apprenti = filière professionnelle suisse ; en France, élèves de collège et de lycée). */
