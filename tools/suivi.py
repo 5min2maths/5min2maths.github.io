@@ -182,17 +182,48 @@ def onglet_volumes(wb, bold, head_fill):
                "Notions disponibles = catalogue complet (années précédentes comprises, pour les rappels)."])
     ws.append([])
     dates = [h["date"] for h in hist]
-    ws.append(["Classe", "Système", "Notions disponibles", "Notions de l'année", "Formes (niv. 1–3)", "Formes par notion", "Niveaux < 3 formes", "Niveaux"] + [f"Formes {x[8:10]}.{x[5:7]}" for x in dates])
+    ws.append(["Classe", "Système", "Notions disponibles", "Notions de l'année", "Formes (niv. 1–3)", "Formes par notion", "Niveaux < 3 formes", "Niveaux",
+               "Compétences", "Comp. < 3 formes", "Comp. lien à préciser", "Comp. sans question"] + [f"Formes {x[8:10]}.{x[5:7]}" for x in dates])
     for c in ws[4]:
         c.font, c.fill = bold, head_fill
     for c in d["classes"]:
         evo = [next((k["formes"] for k in h["classes"] if k["classe"] == c["classe"]), None) for h in hist]
         ws.append([c["classe"], "France" if c["classe"].startswith("FR") else "Suisse", c["catalogue"], c["annee"], c["formes"],
-                   round(c["formes"] / c["annee"], 1) if c["annee"] else None, c["peu"], c["niveaux"]] + evo)
+                   round(c["formes"] / c["annee"], 1) if c["annee"] else None, c["peu"], c["niveaux"]] + comp_cols(c) + evo)
     for col, w in zip("ABCDEFGH", [14, 9, 12, 12, 12, 11, 12, 9]):
         ws.column_dimensions[col].width = w
     ws.freeze_panes = "B5"
+    # 07.12 : une ligne par compétence du référentiel de l'année (onglet Compétences), pour enrichir compétence par compétence.
+    if any(c.get("comps") for c in d["classes"]):
+        wc = wb.create_sheet("Compétences (formes)", 2)
+        wc.append([f"Formes de question par compétence du référentiel de l'année — mesure du {d['date']}. Rouge : moins de 3 formes ; "
+                   "jaune : lien à préciser (la compétence partage une notion sans liste de formes : elle hérite de toutes ses formes, compte surestimé) ; "
+                   "gris : sans question dans l'app."])
+        wc.append(["Classe", "Code", "Niveau", "Thème", "Compétence", "Notions de l'app", "Formes", "Lien"])
+        for x in wc[2]:
+            x.font, x.fill = bold, head_fill
+        red, yel, gry = PatternFill("solid", fgColor="FFC7CE"), PatternFill("solid", fgColor="FFF2CC"), PatternFill("solid", fgColor="EDEDED")
+        for c in d["classes"]:
+            for k in sorted(c.get("comps") or [], key=lambda k: (k["lien"] == "sans question", k["formes"])):
+                wc.append([c["classe"], k["code"], k["niv"], k["theme"], k["label"], k["notions"], k["formes"], k["lien"]])
+                row = wc[wc.max_row]
+                f = gry if k["lien"] == "sans question" else red if k["formes"] < 3 else yel if k["lien"] == "à préciser" else None
+                if f:
+                    for x in row:
+                        x.fill = f
+        for col, w in zip("ABCDEFGH", [15, 12, 9, 22, 60, 30, 8, 14]):
+            wc.column_dimensions[col].width = w
+        wc.freeze_panes = "C3"
+        wc.auto_filter.ref = f"A2:H{wc.max_row}"
     return d
+
+
+def comp_cols(c):
+    k = c.get("comps") or []
+    if not k:
+        return [None, None, None, None]
+    return [len(k), sum(1 for x in k if x["lien"] != "sans question" and x["formes"] < 3), sum(1 for x in k if x["lien"] == "à préciser"),
+            sum(1 for x in k if x["lien"] == "sans question")]
 
 
 def onglet_robot(wb, bold, head_fill):
@@ -533,6 +564,8 @@ def main():
         syn.column_dimensions[col].width = w
     if "Volumes" in wb.sheetnames:  # 07.12 : juste après la Synthèse
         wb.move_sheet("Volumes", offset=1 - wb.sheetnames.index("Volumes"))
+    if "Compétences (formes)" in wb.sheetnames:
+        wb.move_sheet("Compétences (formes)", offset=2 - wb.sheetnames.index("Compétences (formes)"))
     OUT.parent.mkdir(exist_ok=True)
     wb.save(OUT)
     tot = sum(1 for c, r in keep.values() if (c and c != "à faire") or r)

@@ -42,7 +42,23 @@ def page():
       for (const n of yr) for (let d = 1; d <= 3; d++) { const s = new Set();
         for (let i = 0; i < 30; i++) { try { const q = Engine.build(n.id, d, 500 + i * 7, p); if (q) s.add(q.ctx || "?"); } catch (e) {} }
         f += s.size; lv++; if (s.size < 3) few++; }
-      res.classes.push({ classe: nm, catalogue: cat.length, annee: yr.length, formes: f, niveaux: lv, peu: few, ids: yr.map((n) => n.id) });
+      /* 07.12 (enseignant : « on pourrait pas travailler par compétences ? ») : formes par compétence du référentiel de l'année
+         (Referentiel.list / plan, formes filtrées par r.forms comme « Me tester ») ; lien « à préciser » quand la compétence
+         partage une notion avec une autre compétence de l'année sans liste de formes (elle hérite alors de toutes ses formes). */
+      const comps = [];
+      if (typeof Referentiel !== "undefined" && Referentiel.of(p)) {
+        const rows = Referentiel.list(p), use = {}, cache = {};
+        rows.forEach((r) => new Set(r.links.map((x) => x.split("@")[0])).forEach((id) => (use[id] = (use[id] || 0) + 1)));
+        const fa = (id, d) => { const k = id + "|" + d; if (!cache[k]) { const cs = new Set(); for (let sd = 1; sd <= 30; sd++) { try { const q = Engine.make({ profile: p }, id, d, sd); if (q && q.ctx) cs.add(q.ctx); } catch (e) { break; } } cache[k] = [...cs]; } return cache[k]; };
+        for (const r of rows) {
+          const ps = Referentiel.plan(p, r), F = new Set(), ids = new Set(ps.map(([id]) => id));
+          for (const [id, d] of ps) for (const c of fa(id, d)) if (!r.forms || !r.forms[id] || r.forms[id].includes(c)) F.add(id + "|" + c);
+          const flou = !r.forms && [...ids].some((id) => use[id] > 1);
+          comps.push({ code: r.code, niv: r.niv || "", theme: r.theme || "", label: r.label, notions: [...ids].join(", "), formes: F.size,
+            lien: !ps.length ? "sans question" : flou ? "à préciser" : "précis" });
+        }
+      }
+      res.classes.push({ classe: nm, catalogue: cat.length, annee: yr.length, formes: f, niveaux: lv, peu: few, ids: yr.map((n) => n.id), comps });
     }
   } catch (e) { res.err = String(e && e.message); }
   document.getElementById("out").textContent = JSON.stringify(res);
@@ -77,7 +93,10 @@ def affiche(hist):
     d = hist[-1]
     print("Mesure du %s (%s) : %s notions, %s maths curieuses, %s histoires" % (d["date"], d.get("commit", "?"), d["notions"], d["curieux"], d["histoires"]))
     for c in d["classes"]:
-        print("  %-12s catalogue %4d | de l'année %3d | formes %5d | niveaux < 3 formes %d/%d" % (c["classe"], c["catalogue"], c["annee"], c["formes"], c["peu"], c["niveaux"]))
+        k = c.get("comps") or []
+        print("  %-15s catalogue %4d | de l'année %3d | formes %5d | niveaux < 3 formes %d/%d | compétences %d, < 3 formes %d, à préciser %d, sans question %d" % (
+            c["classe"], c["catalogue"], c["annee"], c["formes"], c["peu"], c["niveaux"], len(k), sum(1 for x in k if x["lien"] != "sans question" and x["formes"] < 3),
+            sum(1 for x in k if x["lien"] == "à préciser"), sum(1 for x in k if x["lien"] == "sans question")))
 
 
 if __name__ == "__main__":
