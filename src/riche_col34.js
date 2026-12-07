@@ -339,13 +339,13 @@
     "3.AN.01a": { limites: ["lecture-gauche", "lecture-droite", "polynome", "rationnelle-directe"] },
     "3.AN.01b": { limites: ["factorisation", "deux-factorisations", "cube", "cubique", "conjuguee", "conj-carre", "fractions-etagees", "parametre", "sin-ax-bx", "tan-ax-bx", "sin-factorise"] },
     "3.AN.01d": { asymptotes: ["verticale", "horizontale", "lecture-verticale", "lecture-horizontale", "ah-forme-k", "deux-verticales", "trou", "centre", "ah-trinomes", "position-ah", "croise", "une-seule-verticale", "construire-ab", "trou-point"] },
-    "3.AN.01e": { asymptotes: ["oblique"] },
+    "3.AN.01e": { asymptotes: ["oblique", "oblique-parametre", "oblique-position"] },
     "3.AN.02a": { continuite: ["lecture-saut", "lecture-hauteur", "continue-oui-non", "discontinuite"] },
     "3.AN.02b": { continuite: ["affine-morceaux", "parabole-droite", "parametre-deux-cotes", "trois-morceaux", "parametre-carres", "prolongement", "prolongement-racine", "prolong-param", "discontinuite", "tarif-km", "tarif-h"] },
     "3.AN.03b": { nbderive: ["tangente-lue", "derivee-nulle", "eq-tangente-val", "pente-parabole", "vitesse-instantanee"] },
     "3.AN.04a": { nbderive: ["definition-x2", "definition-x2b", "definition-inverse", "definition-cube", "definition-racine", "quotient-h-expr"] },
     "3.AN.03c": { tangente: ["parabole", "donnees", "cubique", "hyperbole", "ordonnee-origine", "point-pente", "tangentes-origine"] },
-    "3.AN.03d": { tangente: ["approx-racine", "newton"] },
+    "3.AN.03d": { tangente: ["approx-racine", "newton", "approx-donnees", "approx-puissance"] },
     "3.AN.04b": { derivref: ["puissance", "multiple", "inverse-puissance", "racine"] },
     "3.AN.04c": { derivref: ["valeur-puissance", "exposant-x32", "exposant-cbrt", "exposant-x52", "trigo-sin", "trigo-cos", "trigo-valeur", "coefficient"] },
     "3.AN.05b": { derivprodquot: ["produit-affines", "produit-valeur", "produit-racine"] },
@@ -364,29 +364,29 @@
     "3.AN.06a": { derivth: ["vrai-faux-derivabilite", "valeur-absolue-carre", "valeur-absolue-affine"] },
     "3.AN.06b": { derivth: ["valeur-absolue-carre", "valeur-absolue-affine", "demi-tangentes", "raccord-derivable", "angle-demi-tangentes"] },
     "3.AN.09a": { derivth: ["rolle", "rolle-cubique", "tangente-horizontale-delta", "lagrange-cube", "lagrange-inverse", "lagrange-racine", "radar-taf", "majoration", "vrai-faux-derivabilite"] },
-    "3.GV.01a": { vect3d: ["composantes", "milieu"] },
+    "3.GV.01a": { vect3d: ["composantes", "milieu", "norme", "chasles"] },
     "3.GV.01b": { vect3d: ["combinaison", "parallelogramme", "partage"] },
     "3.GV.01c": { vect3d: ["composantes", "milieu", "norme", "norme-inconnue", "symetrique", "centre-gravite"] },
     "3.GV.01d": { vect3d: ["chasles", "combinaison", "parallelogramme", "partage"] },
     "3.GV.02a": { colin: ["colin-m", "facteur", "colin-parametre", "alignes", "alignes-deux", "laser", "alignes-parametre"] },
     "3.GV.02b": { colin: ["coplanaires", "decomposition", "coplanaires-x"] },
     "3.GV.03a": { droite3d: ["point-t", "parametre", "equation-AB", "parametre-direction", "coordonnee-manquante", "parallele", "intersection", "avion"] },
-    "3.GV.03b": { droite3d: ["equation-AB", "plan-coord"] },
+    "3.GV.03b": { droite3d: ["equation-AB", "plan-coord"], droites: ["vecteur-directeur", "cartesienne-reduite", "perpendiculaire"] },
     "3.GV.03c": { plans: ["point-st", "point-plan-m", "param-appartenance", "parallele", "trois-points", "param-cartesienne", "toit"] },
-    "3.GV.03e": { plans: ["trace-axe", "trace-plan"] },
-    "3.GV.04a": { pscal3d: ["calcul", "rectangle-m"] },
+    "3.GV.03e": { plans: ["trace-axe", "trace-plan"], droite3d: ["plan-coord"] },
+    "3.GV.04a": { pscal3d: ["calcul", "rectangle-m", "orthogonal-m", "angle"] },
     "3.GV.04b": { pscal3d: ["orthogonal-m", "rectangle-m", "pied-droite"] },
     "3.GV.04c": { pscal3d: ["angle", "angle-triangle", "pave-arete", "pave-base", "pave-face"] },
     "3.GV.04d": { distances: ["point-plan", "plans-paralleles", "point-droite", "droite-plan", "distance-donnee", "cable"], pscal3d: ["projection-longueur", "projection-vecteur", "pied-droite"] },
     "3.GV.04e": { distances: ["aire-rectangle", "aire-formule", "pyramide"] },
-    "3.GV.05a": { sphere: ["plan-normal"] },
-    "3.GV.05b": { sphere: ["plan-mediateur"] },
+    "3.GV.05a": { sphere: ["plan-normal", "plan-tangent"], droites: ["perpendiculaire"], pvect: ["plan-normal"] },
+    "3.GV.05b": { sphere: ["plan-mediateur", "mediatrice-plan", "hauteur-plan"] },
     "3.GV.05c": { sphere: ["sphere-centre", "rayon-point", "sphere-developpee", "cercle-section", "droite-sphere"] },
-    "3.GV.05d": { sphere: ["plan-tangent", "sphere-tangente"] },
-    "3.GV.06a": { pvect: ["produit-vectoriel", "plan-normal"] },
+    "3.GV.05d": { sphere: ["plan-tangent", "sphere-tangente"], cercletan: ["v27-tan-centre", "v27-tan-h"] },
+    "3.GV.06a": { pvect: ["produit-vectoriel", "plan-normal", "aire-parallelogramme"] },
     "3.GV.06b": { pvect: ["aire-parallelogramme", "aire-triangle", "plan-normal"] },
     "3.GV.06c": { pvect: ["produit-mixte", "volume-parallelepipede", "volume-tetraedre", "coplanaires-m"] },
-    "3.GV.06d": { pvect: ["distance-point-droite", "droites-gauches"] },
+    "3.GV.06d": { pvect: ["distance-point-droite", "droites-gauches"], distances: ["point-droite", "cable"] },
     "3.PS.01a": { combi: ["puissance-qcm", "puissance-code", "puissance-cadenas", "chiffres-distincts"] },
     "3.PS.01b": { combi: ["course", "etagere", "photo", "anagramme", "anagramme-repetition", "cote-a-cote", "factorielle-quotient"] },
     "3.PS.01c": { combi: ["podium", "bureau", "tierce", "machines", "factorielle-quotient"] },
@@ -396,10 +396,10 @@
     "3.PS.02b": { probaxiomes: ["simultane-mixte", "simultane-deux", "tous-differents-lettres", "tous-differents-chiffres", "tous-differents-anniversaires", "jass", "deux-des-produit", "deux-des-six", "deux-des-somme", "deux-des-ecart", "machines-panne"] },
     "3.PS.02c": { probaxiomes: ["reunion", "intersection", "sondage-lecture", "sondage-animaux", "sondage-loisirs", "a-seulement", "de-truque-pair", "de-truque-six", "de-truque-petit", "incompatibles"] },
     /* 4e (formes du 03.12 ; à revoir quand la 4e sera « prête pour le test ») */
-    "4.AN.01a": { primitives: ["verifier"] },
+    "4.AN.01a": { primitives: ["verifier", "condition", "pente-donnee"] },
     "4.AN.01b": { primitives: ["polynome", "inverse-carre", "affine-puissance", "puissance-rac", "cosinus", "puissance-xrac", "simplifier", "puissance-negative", "affine-negative", "trig-exp", "ln-affine"] },
     "4.AN.01c": { primitives: ["condition", "pente-donnee", "position-drone", "cout-marginal", "position-ascenseur", "position-chariot"] },
-    "4.AN.02a": { integrale: ["aire-trapeze", "constante"] },
+    "4.AN.02a": { integrale: ["aire-trapeze", "constante", "sinus"], aireint: ["changement-signe", "cubique-impaire"] },
     "4.AN.02b": { integrale: ["chasles", "bornes-inversees", "linearite"] },
     "4.AN.02c": { integrale: ["moyenne-temperature", "moyenne", "nombre-c"] },
     "4.AN.03a": { integrale: ["polynome", "racine", "inverse-carre", "cosinus-constante", "sinus", "cosinus-2x", "affine-puissance", "borne-quadratique", "borne-cube", "freinage", "debit", "u-prime-u-n"] },
@@ -412,7 +412,7 @@
     "4.AN.07a": { croissance: ["vitesse-bacteries", "vitesse-placement", "vitesse-ville", "taux-bactéries", "taux-levures", "taux-abonnés", "seuil", "medicament-temps", "taux-continu", "deux-mesures"] },
     "4.AN.07b": { croissance: ["demi-vie-jours", "demi-vie-ans", "demi-vie-heures", "taux-doublement", "doublement", "carbone14", "doublement-annuel"] },
     "4.AN.07c": { croissance: ["limitee-valeur-ventes", "limitee-ventes", "refroidissement-temperature", "limitee-rumeur", "refroidissement-temps", "limitee-valeur-mots", "limitee-valeur-rumeur", "limitee-mots"] },
-    "4.AN.08a": { eqdiff: ["verifier"] },
+    "4.AN.08a": { eqdiff: ["verifier", "x-y-prime", "ay-plus-f-exp"] },
     "4.AN.08b": { eqdiff: ["y-egal-ky", "separable-xy", "ay-plus-b", "separable-y2", "equilibre"] },
     "4.AN.08c": { eqdiff: ["trouver-k", "ay-plus-f-donnee", "ay-plus-f-affine", "ay-plus-f-exp", "x-y-prime"] },
     "4.AN.09a": { eqdiff: ["refroidissement", "chute", "equilibre"] },
@@ -422,42 +422,42 @@
     "4.AN.10c": { suitegeom: ["seuil", "arithmetico-geometrique", "epargne"] },
     "4.AN.10d": { serie: ["somme-infinie", "balle", "periodique", "periodique-decale", "flocon", "carres-imbriques"] },
     "4.AN.11a": { serie: ["dalembert", "rang-precision", "telescopique", "telescopique-2"] },
-    "4.AN.11b": { serie: ["parametre", "maclaurin-geo"] },
+    "4.AN.11b": { serie: ["parametre", "maclaurin-geo", "dalembert"] },
     "4.AN.11c": { serie: ["maclaurin-exp", "maclaurin-ln", "maclaurin-geo"] },
-    "4.NC.01a": { cplxalg: ["conjugue", "conjugue-equation"] },
+    "4.NC.01a": { cplxalg: ["conjugue", "conjugue-equation", "inverse-re", "inverse-im"] },
     "4.NC.01b": { cplxalg: ["somme", "produit", "puissance-i", "cube", "racine-carree", "equation-lineaire"] },
     "4.NC.01c": { cplxalg: ["inverse-re", "quotient", "inverse-im"] },
-    "4.NC.02a": { cplxtrig: ["module", "argument"] },
-    "4.NC.02b": { cplxtrig: ["forme-algebrique-4", "forme-algebrique-3"] },
-    "4.NC.02c": { cplxtrig: ["argument-puissance", "moivre"] },
+    "4.NC.02a": { cplxtrig: ["module", "argument", "module-produit", "module-quotient"] },
+    "4.NC.02b": { cplxtrig: ["forme-algebrique-4", "forme-algebrique-3", "argument"] },
+    "4.NC.02c": { cplxtrig: ["argument-puissance", "moivre", "module-produit", "argument-produit", "argument-quotient"] },
     "4.NC.02d": { cplxtrig: ["argument-puissance", "moivre", "module-produit", "argument-produit", "argument-quotient", "module-quotient", "argument-quotient-puissances", "plus-petit-n-positif", "partie-puissance-3", "plus-petit-n-reel", "partie-puissance-6"] },
-    "4.NC.03a": { cplxeq: ["lieu-mediatrice", "lieu-cercle"] },
-    "4.NC.03b": { cplxeq: ["lieu-mediatrice", "lieu-cercle"] },
-    "4.NC.03c": { cplxeq: ["racines-n-argument"] },
+    "4.NC.03a": { cplxeq: ["lieu-mediatrice", "lieu-cercle", "lieu-axe"], cplxtrig: ["module"] },
+    "4.NC.03b": { cplxeq: ["lieu-mediatrice", "lieu-cercle", "lieu-axe"] },
+    "4.NC.03c": { cplxeq: ["racines-n-argument", "lieu-argument"], cplxtrig: ["plus-petit-n-positif", "plus-petit-n-reel"] },
     "4.NC.04a": { cplxeq: ["trinome", "discriminant", "carre-negatif", "coefficients-b", "coefficients-c", "trinome-a", "autre-racine", "cubique-z"] },
     "4.NC.04b": { cplxeq: ["racine-cubique", "racines-n-argument", "racines-n-module"] },
-    "4.NC.04c": { cplxeq: ["racines-n-module"] },
+    "4.NC.04c": { cplxeq: ["racines-n-module"], cplxtrig: ["moivre", "partie-puissance-3", "partie-puissance-6"] },
     "4.GV.01a": { translin: ["image-point", "colonnes", "antecedent"] },
     "4.GV.01b": { translin: ["symdiag", "homothetie", "rot90", "rot-90", "rotation-angle", "projection-droite"] },
-    "4.GV.01c": { translin: ["composition", "aire-composee"] },
+    "4.GV.01c": { translin: ["composition", "aire-composee"], matrices: ["produit", "puissance-cisaillement"] },
     "4.GV.01d": { translin: ["aire-image", "aire-composee", "aire-parametre"] },
     "4.GV.02a": { appllin: ["composantes-vers-canonique", "image", "composantes", "changement-base", "image-par-base"] },
     "4.GV.02d": { appllin: ["noyau", "det-nul", "image-appartient", "parametre-noyau"] },
     "4.GV.02b": { matrices: ["matrice-vecteur", "combinaison", "produit", "carre", "puissance-cisaillement"] },
     "4.GV.02c": { matrices: ["determinant", "inverse", "non-inversible", "det-produit", "det-multiple", "det-inverse"] },
     "4.GV.02e": { matrices: ["cramer", "equation-matricielle"] },
-    "4.GV.03a": { bases: ["appartenance"] },
+    "4.GV.03a": { bases: ["appartenance", "sous-espace", "combinaison-coplanaire"] },
     "4.GV.03b": { bases: ["liee-plan", "liee-espace", "combinaison-coplanaire"] },
-    "4.GV.03c": { bases: ["dimension", "liee-espace"] },
+    "4.GV.03c": { bases: ["dimension", "liee-espace", "liee-plan"] },
     "4.GV.03d": { bases: ["composantes-plan", "vers-usuelle", "composantes-espace", "changement-base"] },
-    "4.GV.04a": { geoesp: ["perspective-dessin", "perspective-reelle"] },
+    "4.GV.04a": { geoesp: ["perspective-dessin", "perspective-reelle", "diag-cube"] },
     "4.GV.04b": { geoesp: ["section-triangle", "section-diagonale", "section-parallele-pyr", "section-hexagone"] },
     "4.GV.04c": { geoesp: ["diag-pave", "diag-cube", "angle-arete-base", "angle-diag-base", "angle-faces"] },
-    "4.GV.04d": { geoesp: ["vol-pyr-apotheme", "tronc-cone"] },
-    "4.PS.01a": { statdesc: ["moyenne-classes", "effectif-inconnu"] },
+    "4.GV.04d": { geoesp: ["vol-pyr-apotheme", "tronc-cone", "section-parallele-pyr", "section-triangle"] },
+    "4.PS.01a": { statdesc: ["moyenne-classes", "effectif-inconnu", "mediane-classes"] },
     "4.PS.01b": { statdesc: ["moyenne-classes", "mediane-classes", "effectif-inconnu", "affine-m-CHF", "affine-m-points", "affine-m-°C", "ajout-valeur"] },
     "4.PS.01c": { statdesc: ["ecart-type-buts", "konig-V", "konig-s", "ecart-type-points", "ecart-type-nombre", "affine-s-CHF", "affine-s-points", "affine-s-°C"] },
-    "4.PS.01d": { statdesc: ["deux-groupes", "centree-reduite"] },
+    "4.PS.01d": { statdesc: ["deux-groupes", "centree-reduite", "ajout-valeur"] },
     "4.PS.02a": { condbayes: ["arbre-contraire", "tableau-transport", "tableau-colonne-transport", "arbre-produit", "tableau-colonne-lunettes", "tableau-sport", "tableau-colonne-sport", "tableau-lunettes", "definition", "definition-b", "urne-second", "urne-mixte", "urne-deux"] },
     "4.PS.02b": { condbayes: ["probas-totales-defaut", "probas-totales-tennis", "probas-totales-retard", "machines-ampoules", "machines-téléphones", "machines-pièces", "stylos"] },
     "4.PS.02c": { condbayes: ["independance-union", "independance-aucun", "independance-inter", "independance-inconnue"] },
@@ -473,7 +473,7 @@
   REF_MATU.f = REF_MATU.f || {};
   for (const c in F) REF_MATU.f[c] = Object.assign({}, REF_MATU.f[c] || {}, F[c]);
   /* la projection orthogonale (pscal3d) relève aussi de 3.GV.04d */
-  if (REF_MATU.q) { REF_MATU.q["3.GV.04d"] = ["distances", "pscal3d"]; REF_MATU.q["4.PS.02d"] = ["bayes", "condbayes"]; /* les formes « Bayes » de condbayes relèvent de 4.PS.02d */ }
+  if (REF_MATU.q) { REF_MATU.q["3.GV.04d"] = ["distances", "pscal3d"]; REF_MATU.q["4.PS.02d"] = ["bayes", "condbayes"]; REF_MATU.q["3.GV.03b"] = ["droite3d", "droites"]; REF_MATU.q["3.GV.03e"] = ["plans", "droite3d"]; REF_MATU.q["3.GV.05a"] = ["sphere", "droites", "pvect"]; REF_MATU.q["3.GV.05d"] = ["sphere", "cercletan"]; REF_MATU.q["3.GV.06d"] = ["pvect", "distances"]; REF_MATU.q["4.AN.02a"] = ["integrale", "aireint"]; REF_MATU.q["4.GV.01c"] = ["translin", "matrices"]; REF_MATU.q["4.NC.03a"] = ["cplxeq", "cplxtrig"]; REF_MATU.q["4.NC.03c"] = ["cplxeq", "cplxtrig"]; REF_MATU.q["4.NC.04c"] = ["cplxeq", "cplxtrig"]; /* 07.12 (/contenu, vision par compétence) */ /* les formes « Bayes » de condbayes relèvent de 4.PS.02d */ }
 })();
 
 // @paquet 14o — 03.12 (/contenu, 3e Collège « prête pour le test ») : formes de 3e par niveau (VARX f.co = [14], f.only), 3e Collège seule
@@ -604,10 +604,22 @@
       return QP("La courbe de " + M("f(x) = \\frac{" + P2([1, -(a + b), a * b]) + "}{" + P2([1, -(a + c), a * c]) + "}") + " a une asymptote verticale et un « trou » (point manquant). Donne les coordonnées du trou. Réponds « x ; y ».", [a, y],
         M(P2([1, -(a + b), a * b]) + " = (" + xm(a) + ")(" + xm(b) + ")") + " et " + M(P2([1, -(a + c), a * c]) + " = (" + xm(a) + ")(" + xm(c) + ")") + " : pour " + M("x \\neq " + a) + ", " + M("f(x) = \\frac{" + xm(b) + "}{" + xm(c) + "}") + ". En " + M("x = " + c) + ", asymptote verticale ; en " + M("x = " + a) + ", un trou à la hauteur " + M("\\frac{" + (a - b) + "}{" + (a - c) + "} = " + fT(y)) + ".",
         { ctx: "trou-point", guide: [GR("Abscisse du trou (facteur commun) ?", a, M(a) + "."), GR("Hauteur du trou ?", y, M(fT(y)) + ".")], traps: [TP([c, y], "En x = " + fT(c) + ", c'est l'asymptote verticale (le facteur ne se simplifie pas)."), TP([a, 0], "Simplifie d'abord, puis remplace x par " + fT(a) + ".")] }); } return null; };
+  /* 07.12 (/contenu, vision par compétence : 3.AN.01e « asymptote oblique » n'avait qu'une forme ; MA2 seulement : ctx « oblique-* »,
+     écartés en MA1 par HORS_MA1). Modèles : E-3.2-3 (asymptotes et position relative), épreuve 3MA2. */
+  const obliqueParam = () => { for (let t = 0; t < 30; t++) { const a = pk([1, 2, 3, -1, -2]), p = nz(-4, 4), q = nz(-6, 6), c = nz(-6, 6), b = q - a * p; if (!b || a * p * p + b * p + c === 0) continue;
+      return QN("Pour quelle valeur de " + M("b") + " la droite " + M("y = " + (a === 1 ? "" : a === -1 ? "-" : a) + "x" + sg(q)) + " est-elle asymptote oblique de " + M("f(x) = \\frac{" + (a === 1 ? "" : a === -1 ? "-" : a) + "x^2 + bx" + sg(c) + "}{" + xm(p) + "}") + " ?", b,
+        "Division de " + M(fT(a) + "x^2 + bx") + " par " + M(xm(p)) + " : quotient " + M(fT(a) + "x + (b" + sg(a * p) + ")") + ". L'asymptote oblique est " + M("y = " + fT(a) + "x + (b" + sg(a * p) + ")") + " : " + M("b" + sg(a * p) + " = " + q) + ", donc " + M("b = " + b) + ".",
+        { ctx: "oblique-parametre", guide: [GR("Ordonnée à l'origine de l'asymptote quand " + M("b = 0") + " (quotient de " + M(fT(a) + "x^2") + " par " + M(xm(p)) + ") ?", a * p, M(fT(a) + "x^2 = (" + xm(p) + ")(" + fT(a) + "x" + sg(a * p) + ") + " + par(a * p * p)) + " : " + M(a * p) + "."), GR(M("b") + " ?", b, M(q + " - " + par(a * p) + " = " + b) + ".")],
+          traps: [TR(q + a * p, "On résout b + " + par(a * p) + " = " + q + " : b = " + q + " − " + par(a * p) + "."), TR(q, "Le dénominateur décale l'ordonnée à l'origine : divise vraiment."), TR(q - p, "Le terme " + par(a * p) + " vient de " + fT(a) + " · " + par(p) + " : multiplie par le coefficient de x².")] }); } return null; };
+  const obliquePos = () => { for (let t = 0; t < 30; t++) { const a = pk([1, 2, -1]), q = nz(-5, 5), p = nz(-4, 4), r = nz(-6, 6), plus = R.rand() < 0.5, dessus = plus ? r > 0 : r < 0, B = q - a * p, C = r - q * p; if (!B || !C) continue;
+      return choose("Soit " + M("f(x) = \\frac{" + P2([a, B, C]) + "}{" + xm(p) + "}") + ", d'asymptote oblique " + M("y = " + P2([a, q])) + ". Quand " + M("x \\to " + (plus ? "+\\infty" : "-\\infty")) + ", où est la courbe de " + M("f") + " par rapport à cette asymptote ?",
+        [["au-dessus de l'asymptote", dessus, "Étudie le signe du reste " + M("\\frac{" + r + "}{" + xm(p) + "}") + "."], ["en dessous de l'asymptote", !dessus, "Étudie le signe du reste " + M("\\frac{" + r + "}{" + xm(p) + "}") + "."]],
+        M("f(x) = " + P2([a, q]) + " + \\frac{" + r + "}{" + xm(p) + "}") + " ; pour " + M("x") + " très " + (plus ? "grand, " : "petit (négatif), ") + M(xm(p)) + " est " + (plus ? "positif" : "négatif") + " : " + M("f(x) - (" + P2([a, q]) + ")") + " est " + (dessus ? "positif, la courbe est au-dessus." : "négatif, la courbe est en dessous."),
+        { ctx: "oblique-position", guide: [GR("Reste de la division de " + M(P2([a, B, C])) + " par " + M(xm(p)) + " ?", r, M(P2([a, B, C]) + " = (" + xm(p) + ")(" + P2([a, q]) + ") " + (r < 0 ? "- " + -r : "+ " + r)) + ".")] }); } return null; };
   add("asymptotes", 1, [old("asymptotes", 1, ["verticale"]), old("asymptotes", 1, ["horizontale"]), old("asymptotes", 1, ["lecture-verticale", "lecture-horizontale"]), ahForme]);
   add("asymptotes", 2, [old("asymptotes", 2, ["deux-verticales"]), old("asymptotes", 2, ["trou"]), old("asymptotes", 2, ["centre"]), ahTrinomes, positionAH]);
-  add("asymptotes", 3, [old("asymptotes", 3, ["croise"]), old("asymptotes", 3, ["oblique"]), old("asymptotes", 3, ["une-seule-verticale"]), construire, trouPoint]);
-  T14.asymptotes = [["Asymptote verticale (valeurs interdites, trou)", ["verticale", "deux-verticales", "trou", "trou-point", "une-seule-verticale"]], ["Asymptote horizontale ou oblique", ["horizontale", "ah-forme-k", "ah-trinomes", "centre", "oblique"]],
+  add("asymptotes", 3, [old("asymptotes", 3, ["croise"]), old("asymptotes", 3, ["oblique"]), old("asymptotes", 3, ["une-seule-verticale"]), construire, trouPoint, obliqueParam, obliquePos]);
+  T14.asymptotes = [["Asymptote verticale (valeurs interdites, trou)", ["verticale", "deux-verticales", "trou", "trou-point", "une-seule-verticale"]], ["Asymptote horizontale ou oblique", ["horizontale", "ah-forme-k", "ah-trinomes", "centre", "oblique", "oblique-parametre", "oblique-position"]],
     ["Lecture graphique et position relative", ["lecture-verticale", "lecture-horizontale", "position-ah", "croise"]], ["Construire une fonction à partir de ses asymptotes", ["construire-ab"]]];
   C14L.asymptotes = ["Asymptotes verticale et horizontale d'une fonction simple", "Plusieurs asymptotes, trou, centre, position relative", "Intersection avec l'asymptote, paramètre, trou, construire une fonction"];
 
@@ -703,10 +715,20 @@
   add("derivcomp", 3, [o("derivcomp", 3, ["racine-expression"]), o("derivcomp", 3, ["produit-composee"]), o("derivcomp", 3, ["grande-roue", "maree"]), prodPuiss, sinCarre]);
   T14.derivcomp = [["Puissance ou racine d'une fonction affine", ["puissance-affine", "racine-affine"]], ["Composée trigonométrique (sin(ax), sin²(ax))", ["trigo-sin", "trigo-cos", "sin-carre"]], ["Composée d'un polynôme (carré, inverse, racine)", ["puissance-carre", "inverse-puissance", "racine-carre", "racine-expression"]], ["Produit et composée ; modèles périodiques", ["produit-composee", "produit-puissance", "grande-roue", "maree"]]];
   C14L.derivcomp = ["Puissance et racine d'une affine, sin(ax), cos(ax)", "Composée d'un polynôme, sin²(ax), produit et composée", "Racine d'un polynôme, (x² + p)(qx² + r)ⁿ, modèles périodiques"];
+  /* 07.12 (/contenu, vision par compétence : 3.AN.03d « approximation affine » n'avait que 2 formes ; programme 3e : f(a + h) ≈ f(a) + f'(a)h) */
+  const dc = (v) => String(r6(v)).replace(".", "{,}");
+  const approxAff = () => { if (R.rand() < 0.5) { const x0 = ri(1, 6), y0 = nz(-9, 9), m = nz(-6, 6), h = pk([0.1, 0.2, -0.1, -0.2, 0.05, 0.3]), v = r6(y0 + m * h);
+      return QN("On sait que " + M("f(" + x0 + ") = " + y0) + " et " + M("f'(" + x0 + ") = " + m) + ". Avec l'approximation affine (la tangente en " + M(x0) + "), donne une valeur approchée de " + M("f(" + dc(x0 + h) + ")") + ".", v,
+        M("f(" + x0 + " + h) \\approx f(" + x0 + ") + f'(" + x0 + ") \\cdot h") + " avec " + M("h = " + dc(h)) + " : " + M(y0 + " + " + par(m) + " \\cdot " + (h < 0 ? "(" + dc(h) + ")" : dc(h)) + " = " + dc(v)) + ".",
+        { ctx: "approx-donnees", guide: [GR(M("h") + " (écart à " + M(x0) + ") ?", h, M(dc(h)) + "."), GR("Valeur approchée ?", v, M(dc(v)) + ".")], traps: [TR(y0 + m, "On multiplie la pente par l'écart h = " + dc(h) + ", pas par 1."), TR(r6(m * h), "On part de f(" + x0 + ") = " + y0 + "."), TR(r6(y0 - m * h), "Signe : f(" + x0 + ") + f'(" + x0 + ") · h.")] }); }
+    const n = pk([3, 4, 5, 6, 8, 10]), h = pk([0.01, 0.02, 0.03, -0.01, -0.02]), v = r6(1 + n * h), x = r6(1 + h);
+    return QN("Avec l'approximation affine de " + M("f(x) = x^{" + n + "}") + " en " + M("x = 1") + " (la tangente), donne une valeur approchée de " + M(dc(x) + "^{" + n + "}") + ".", v,
+      M("f(1) = 1") + " et " + M("f'(x) = " + n + "x^{" + (n - 1) + "}") + ", " + M("f'(1) = " + n) + " : " + M(dc(x) + "^{" + n + "} \\approx 1 + " + n + " \\cdot " + (h < 0 ? "(" + dc(h) + ")" : dc(h)) + " = " + dc(v)) + " (la calculatrice donne " + M(dc(Math.round(x ** n * 1e4) / 1e4)) + ").",
+      { ctx: "approx-puissance", guide: [GR(M("f'(1)") + " ?", n, M(n) + "."), GR("Valeur approchée ?", v, M(dc(v)) + ".")], traps: [TR(r6(n * x), "C'est n · x : l'approximation est f(1) + f'(1) · h avec h = " + dc(h) + "."), TR(x, "f'(1) = " + n + " : l'écart h est multiplié par " + n + "."), TR(r6(1 + (n - 1) * h), "La pente en 1 est n = " + n + ".")] }); };
   add("tangente", 1, [o("tangente", 1, ["ordonnee-origine"]), o("tangente", 1, ["parabole"]), o("tangente", 1, ["donnees"]), o("tangente", 2, ["approx-racine"])]);
-  add("tangente", 2, [o("tangente", 2, ["hyperbole"]), o("tangente", 2, ["cubique"]), o("tangente", 2, ["approx-racine"]), o("tangente", 3, ["point-pente"])]);
+  add("tangente", 2, [o("tangente", 2, ["hyperbole"]), o("tangente", 2, ["cubique"]), o("tangente", 2, ["approx-racine"]), o("tangente", 3, ["point-pente"]), approxAff]);
   add("tangente", 3, [o("tangente", 3, ["point-pente"]), o("tangente", 3, ["tangentes-origine"]), o("tangente", 3, ["newton"]), o("tangente", 2, ["cubique"])]);
-  T14.tangente = [["Équation de la tangente", ["parabole", "donnees", "cubique", "hyperbole"]], ["Utiliser la tangente (ordonnée à l'origine, point de pente donnée)", ["ordonnee-origine", "point-pente"]], ["Approximation affine, méthode de Newton", ["approx-racine", "newton"]], ["Tangentes issues d'un point", ["tangentes-origine"]]];
+  T14.tangente = [["Équation de la tangente", ["parabole", "donnees", "cubique", "hyperbole"]], ["Utiliser la tangente (ordonnée à l'origine, point de pente donnée)", ["ordonnee-origine", "point-pente"]], ["Approximation affine, méthode de Newton", ["approx-racine", "approx-donnees", "approx-puissance", "newton"]], ["Tangentes issues d'un point", ["tangentes-origine"]]];
   C14L.tangente = ["Équation d'une tangente, ordonnée à l'origine, approximation", "Tangente (cubique, hyperbole), approximation, point de pente donnée", "Point de pente donnée, tangentes par l'origine, Newton"];
   add("variations", 1, [o("variations", 1, ["cubique-symetrique"]), o("variations", 1, ["racine-double"]), o("variations", 2, ["decroissance"]), o("variations", 2, ["somme-inverse-abs", "somme-inverse-val"])]);
   add("variations", 2, [o("variations", 2, ["cubique-max"]), o("variations", 2, ["decroissance"]), o("variations", 2, ["somme-inverse-abs", "somme-inverse-val"]), o("variations", 3, ["parametre-extremum"])]);
@@ -877,10 +899,19 @@
   add("distances", 3, [old("distances", 3, ["pyramide"]), old("distances", 3, ["distance-donnee"]), old("distances", 3, ["cable"]), old("distances", 2, ["aire-formule"])]);
   T14.distances = [["Distance d'un point à un plan (plans parallèles, droite parallèle)", ["point-plan", "plans-paralleles", "droite-plan", "distance-donnee"]], ["Distance d'un point à une droite", ["point-droite", "cable"]], ["Aires et volumes", ["aire-rectangle", "aire-formule", "pyramide"]]];
   C14L.distances = ["Distance point-plan, plans parallèles, aire, point-droite", "Point-droite, aire d'un triangle, droite-plan, pyramide", "Pyramide, distance donnée, câble, aire"];
+  /* 07.12 (/contenu, vision par compétence : 3.GV.05b « hauteur, médiatrice, plan médiateur » n'avait qu'une forme) : dans le plan,
+     vecteur normal AB ; médiatrice par le milieu, hauteur issue de C. */
+  const normal2D = () => { for (let t = 0; t < 30; t++) { const A = [nz(-6, 6), nz(-6, 6)], d = [2 * nz(-4, 4), 2 * nz(-4, 4)], B = [A[0] + d[0], A[1] + d[1]], g = g2(d[0], d[1]) * (d[0] < 0 ? -1 : 1), n = [d[0] / g, d[1] / g]; if (Math.abs(n[0]) === Math.abs(n[1])) continue;
+      const med = R.rand() < 0.5, C = [nz(-6, 6), nz(-6, 6)], P = med ? [A[0] + d[0] / 2, A[1] + d[1] / 2] : C, c = -(n[0] * P[0] + n[1] * P[1]); if (!c || (!med && (C[0] - A[0]) * d[1] === (C[1] - A[1]) * d[0])) continue;
+      const eq = M(P2([n[0], 0]) + (n[1] < 0 ? " - " : " + ") + (Math.abs(n[1]) === 1 ? "" : Math.abs(n[1])) + "y + c = 0"), pt = (X, Y) => "(" + X + " \\,;\\, " + Y + ")";
+      return QN((med ? "Dans le plan, la médiatrice de " + M("[AB]") + ", avec " + M("A" + pt(...A)) + " et " + M("B" + pt(...B)) : "Dans le triangle " + M("A" + pt(...A)) + ", " + M("B" + pt(...B)) + ", " + M("C" + pt(...C)) + ", la hauteur issue de " + M("C")) + " a une équation de la forme " + eq + ". Que vaut " + M("c") + " ?", c,
+        "Elle est perpendiculaire à " + M("(AB)") + " : " + M("\\overrightarrow{AB} = " + pt(...d)) + " est un vecteur normal, comme " + M(pt(...n)) + ". Elle passe par " + (med ? "le milieu " + M("M" + pt(...P)) + " de " + M("[AB]") : M("C" + pt(...C))) + " : " + M(n[0] + " \\cdot " + par(P[0]) + " + " + par(n[1]) + " \\cdot " + par(P[1]) + " + c = 0") + ", donc " + M("c = " + c) + ".",
+        { ctx: med ? "mediatrice-plan" : "hauteur-plan", guide: (med ? [GP("Milieu " + M("M") + " de " + M("[AB]") + " ? Réponds « x ; y ».", P, M(pt(...P)) + ".")] : [GP("Composantes de " + M("\\overrightarrow{AB}") + " ? Réponds « x ; y ».", d, M(pt(...d)) + ".")]).concat([GR(M("c") + " ?", c, M(c) + ".")]),
+          traps: [TR(-c, "Signe : " + M("c = -(" + n[0] + "x_0 + " + par(n[1]) + "y_0)") + "."), med ? TR(-(n[0] * A[0] + n[1] * A[1]), "La médiatrice passe par le MILIEU de [AB], pas par A.") : TR(-(n[0] * A[0] + n[1] * A[1]), "La hauteur issue de C passe par C, pas par A.")] }); } return null; };
   add("sphere", 1, [old("sphere", 1, ["plan-normal"]), old("sphere", 1, ["sphere-centre"]), old("sphere", 1, ["rayon-point"]), old("sphere", 2, ["plan-tangent"])]);
-  add("sphere", 2, [old("sphere", 2, ["plan-mediateur"]), old("sphere", 2, ["sphere-developpee"]), old("sphere", 2, ["plan-tangent"]), old("sphere", 3, ["cercle-section"])]);
+  add("sphere", 2, [old("sphere", 2, ["plan-mediateur"]), old("sphere", 2, ["sphere-developpee"]), old("sphere", 2, ["plan-tangent"]), old("sphere", 3, ["cercle-section"]), normal2D]);
   add("sphere", 3, [old("sphere", 3, ["cercle-section"]), old("sphere", 3, ["sphere-tangente"]), old("sphere", 3, ["droite-sphere"]), old("sphere", 2, ["sphere-developpee"])]);
-  T14.sphere = [["Plan normal, plan médiateur", ["plan-normal", "plan-mediateur"]], ["Équation d'une sphère (centre, rayon)", ["sphere-centre", "rayon-point", "sphere-developpee"]], ["Plan tangent, sphère tangente", ["plan-tangent", "sphere-tangente"]], ["Intersections (cercle de section, droite et sphère)", ["cercle-section", "droite-sphere"]]];
+  T14.sphere = [["Plan normal, plan médiateur ; médiatrice et hauteur dans le plan", ["plan-normal", "plan-mediateur", "mediatrice-plan", "hauteur-plan"]], ["Équation d'une sphère (centre, rayon)", ["sphere-centre", "rayon-point", "sphere-developpee"]], ["Plan tangent, sphère tangente", ["plan-tangent", "sphere-tangente"]], ["Intersections (cercle de section, droite et sphère)", ["cercle-section", "droite-sphere"]]];
   C14L.sphere = ["Plan normal, sphère (centre, rayon), plan tangent", "Plan médiateur, équation développée, plan tangent, section", "Cercle de section, sphère tangente, droite et sphère"];
   add("pvect", 1, [old("pvect", 1, ["produit-vectoriel"]), old("pvect", 1, ["aire-parallelogramme"]), old("pvect", 1, ["produit-mixte"]), old("pvect", 2, ["aire-triangle"])]);
   add("pvect", 2, [old("pvect", 2, ["aire-triangle"]), old("pvect", 2, ["volume-parallelepipede", "volume-tetraedre"]), old("pvect", 2, ["plan-normal"]), old("pvect", 3, ["distance-point-droite"])]);
@@ -1276,10 +1307,16 @@
   C15L.syslin = ["Forme matricielle, Dₓ, D_y, Cramer, paramètre", "Déterminant 3 × 3, paramètre, inverse, Cramer, problème", "Cramer 3 × 3, infinité de solutions, problème, déterminant 3 × 3"];
 
   /* ---------- bases ---------- */
-  add("bases", 1, [old("bases", 1, ["composantes-plan"]), old("bases", 1, ["vers-usuelle"]), old("bases", 1, ["liee-plan"]), sok(old("bases", 3, ["dimension"]))]);
+  /* 07.12 (/contenu, vision par compétence : 4.GV.03a « reconnaître un sous-espace vectoriel » n'avait qu'une forme) */
+  const sevQ = () => { const k = nz(-4, 4), c = nz(-5, 5), ok = pk([["\\{(x \\,;\\, y) : y = " + fT(k) + "x\\}", "droite par l'origine"], ["\\{(x \\,;\\, y) : " + (k < 0 ? "x - " + -k : "x + " + k) + "y = 0\\}", "droite par l'origine"], ["\\{(t \\,;\\, " + fT(k) + "t) : t \\in \\mathbb{R}\\}", "droite par l'origine"]]);
+    const opts = [["\\(" + ok[0] + "\\)", true], ["\\(\\{(x \\,;\\, y) : y = " + fT(k) + "x " + (c < 0 ? "- " + -c : "+ " + c) + "\\}\\)", false, "Ne contient pas le vecteur nul (0 ; 0) : pas un sous-espace."], ["\\(\\{(x \\,;\\, y) : xy = 0\\}\\)", false, "Réunion de deux droites : (1 ; 0) + (0 ; 1) = (1 ; 1) n'y est plus (pas stable par addition)."], ["\\(\\{(x \\,;\\, y) : x \\geq 0\\}\\)", false, "Pas stable par multiplication par −1 : (1 ; 0) y est, (−1 ; 0) non."]];
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    return choose("Lequel de ces ensembles est un sous-espace vectoriel de " + M("\\mathbb{R}^2") + " ?", opts, "Un sous-espace contient le vecteur nul et est stable par addition et par multiplication par un réel : seule la " + ok[1] + " convient.",
+      { ctx: "sous-espace", guide: [GR("Combien de ces ensembles contiennent le vecteur nul (0 ; 0) ?", 3, "Tous sauf la droite qui ne passe pas par l'origine : 3.")] }); };
+  add("bases", 1, [old("bases", 1, ["composantes-plan"]), old("bases", 1, ["vers-usuelle"]), old("bases", 1, ["liee-plan"]), sok(old("bases", 3, ["dimension"])), sevQ]);
   add("bases", 2, [old("bases", 2, ["composantes-espace"]), old("bases", 2, ["combinaison-coplanaire"]), old("bases", 2, ["liee-espace"]), old("bases", 3, ["changement-base"])]);
   add("bases", 3, [old("bases", 3, ["changement-base"]), old("bases", 3, ["appartenance"]), sok(old("bases", 3, ["dimension"])), old("bases", 2, ["combinaison-coplanaire"])]);
-  T15.bases = [["Composantes dans une base", ["composantes-plan", "vers-usuelle", "composantes-espace"]], ["Famille liée ou libre, coplanarité", ["liee-plan", "liee-espace", "combinaison-coplanaire"]], ["Sous-espace engendré, dimension", ["appartenance", "dimension"]], ["Changement de base", ["changement-base"]]];
+  T15.bases = [["Composantes dans une base", ["composantes-plan", "vers-usuelle", "composantes-espace"]], ["Famille liée ou libre, coplanarité", ["liee-plan", "liee-espace", "combinaison-coplanaire"]], ["Sous-espace, sous-espace engendré, dimension", ["sous-espace", "appartenance", "dimension"]], ["Changement de base", ["changement-base"]]];
   C15L.bases = ["Composantes dans une base du plan, retour aux coordonnées, famille liée, dimension", "Composantes dans l'espace, coplanarité, famille liée, changement de base", "Changement de base, appartenance à un sous-espace, dimension, coplanarité"];
 
   /* =================== Chapitre 4. Probabilités et statistique (4.PS.01–04 ; E-4.4-1 à E-4.4-5) =================== */
@@ -1377,10 +1414,25 @@
   add("cplxtrig", 3, [old("cplxtrig", 3, ["argument-quotient-puissances"]), old("cplxtrig", 3, ["plus-petit-n-*"]), old("cplxtrig", 3, ["partie-puissance-*"]), old("cplxtrig", 1, ["forme-algebrique-3"])]);
   T15.cplxtrig = [["Module, argument, forme algébrique", ["module", "argument", "forme-algebrique-*"]], ["Produit et quotient sous forme trigonométrique", ["module-produit", "argument-produit", "argument-quotient", "module-quotient", "argument-quotient-puissances"]], ["Formule de Moivre, puissances", ["moivre", "argument-puissance", "plus-petit-n-*", "partie-puissance-*"]]];
   C15L.cplxtrig = ["Module, argument, forme algébrique, module d'un produit, Moivre", "Argument d'une puissance, Moivre, produit, quotient, argument", "Quotient de puissances, plus petit n, partie réelle d'une puissance, forme algébrique"];
+  /* 07.12 (/contenu, vision par compétence : 4.NC.03b et 4.NC.03c avaient 1 à 2 formes). Modèles : épreuves 4MA2 et oral de 4e
+     (tools/niveau_34c.md : lieux |z − a| = r, arg(z − a) = θ). */
+  const par = (v) => (v < 0 ? "(" + v + ")" : String(v));
+  const cZ = (p, q) => fT(p) + (q < 0 ? " - " : " + ") + (Math.abs(q) === 1 ? "" : fT(Math.abs(q))) + "i";
+  const lieuAxe = () => { const [q0, s, r] = pk([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10]]), q = q0 * pk([1, -1]), p = nz(-5, 5), v = p + s;
+    return QN("Dans le plan complexe, les points d'affixe " + M("z") + " tels que " + M("|z - (" + cZ(p, q) + ")| = " + r) + " forment un cercle. Il coupe l'axe réel en deux points : donne l'abscisse du plus à droite.", v,
+      "Cercle de centre " + M("(" + p + " \\,;\\, " + q + ")") + " et de rayon " + M(r) + ". Sur l'axe réel, " + M("z = x") + " : " + M("(x - " + par(p) + ")^2 + " + par(q) + "^2 = " + r * r) + ", donc " + M("(x - " + par(p) + ")^2 = " + s * s) + " et " + M("x = " + p + " \\pm " + s) + " ; le plus à droite : " + M(v) + ".",
+      { ctx: "lieu-axe", guide: [GR("Ordonnée du centre ?", q, M(q) + "."), GR(M("(x - " + par(p) + ")^2") + " = ?", s * s, M(r * r + " - " + q * q + " = " + s * s) + "."), GR("Abscisse du point le plus à droite ?", v, M(p + " + " + s + " = " + v) + ".")],
+        traps: [TR(p + r, "Le centre n'est pas sur l'axe réel : il faut Pythagore avec son ordonnée " + q + "."), TR(p - s, "C'est l'autre point (le plus à gauche)."), TR(-p + s, "|z − a| : le centre est a = " + p + (q < 0 ? " − " : " + ") + Math.abs(q) + "i, pas −a.")] }); };
+  const lieuArg = () => { const a = nz(-4, 4), b = nz(-4, 4), k = pk([1, 3, -1, -3]), dx = Math.abs(k) === 1 ? 1 : -1, dy = k > 0 ? 1 : -1, d = ri(2, 6), x0 = a + dx * d, y = b + dy * d;
+    const th = (k < 0 ? "-" : "") + (Math.abs(k) === 3 ? "\\frac{3\\pi}{4}" : "\\frac{\\pi}{4}"); if (!x0 || !y) return null;
+    return QN("Dans le plan complexe, les points d'affixe " + M("z") + " tels que " + M("\\arg(z - (" + cZ(a, b) + ")) = " + th) + " forment une demi-droite. Le point de cette demi-droite d'abscisse " + M(x0) + " a pour ordonnée ?", y,
+      "Demi-droite issue de " + M("A(" + a + " \\,;\\, " + b + ")") + " (exclu), de direction " + M("(" + dx + " \\,;\\, " + dy + ")") + " (angle " + M(th) + ") : on se déplace de " + M(d) + " vers " + (dx > 0 ? "la droite" : "la gauche") + ", donc de " + M(d) + " vers " + (dy > 0 ? "le haut" : "le bas") + " : " + M("y = " + b + (dy > 0 ? " + " : " - ") + d + " = " + y) + ".",
+      { ctx: "lieu-argument", guide: [GR("Écart horizontal entre le point et " + M("A") + " ?", d, M("|" + x0 + " - " + par(a) + "| = " + d) + "."), GR("Ordonnée ?", y, M(y) + ".")],
+        traps: [TR(b - dy * d, "Un argument " + (dy > 0 ? "positif" : "négatif") + " : la demi-droite va vers " + (dy > 0 ? "le haut" : "le bas") + "."), TR(dy * d, "La demi-droite part de A(" + a + " ; " + b + "), pas de l'origine."), TR(b + (x0 - a), "Ce n'est pas la droite de pente 1 : regarde l'angle " + (Math.abs(k) === 3 ? "3π/4" : "π/4") + ".")] }); };
   add("cplxeq", 1, [old("cplxeq", 1, ["trinome"]), old("cplxeq", 1, ["discriminant"]), old("cplxeq", 1, ["carre-negatif"]), old("cplxeq", 2, ["lieu-cercle"]), old("cplxeq", 2, ["coefficients-b"])]);
-  add("cplxeq", 2, [old("cplxeq", 2, ["coefficients-b", "coefficients-c"]), old("cplxeq", 2, ["trinome-a"]), old("cplxeq", 2, ["lieu-mediatrice", "lieu-cercle"]), cubiqueZ]);
-  add("cplxeq", 3, [old("cplxeq", 3, ["autre-racine"]), old("cplxeq", 3, ["racine-cubique"]), old("cplxeq", 3, ["racines-n-*"]), cubiqueZ]);
-  T15.cplxeq = [["Équations du 2e (et 3e) degré dans ℂ", ["trinome", "discriminant", "carre-negatif", "trinome-a", "cubique-z"]], ["Coefficients à partir d'une racine", ["coefficients-b", "coefficients-c", "autre-racine"]], ["Racines n-ièmes", ["racine-cubique", "racines-n-*"]], ["Lieux géométriques (|z − a| = r, |z − a| = |z − b|)", ["lieu-*"]]];
+  add("cplxeq", 2, [old("cplxeq", 2, ["coefficients-b", "coefficients-c"]), old("cplxeq", 2, ["trinome-a"]), old("cplxeq", 2, ["lieu-mediatrice", "lieu-cercle"]), cubiqueZ, lieuAxe]);
+  add("cplxeq", 3, [old("cplxeq", 3, ["autre-racine"]), old("cplxeq", 3, ["racine-cubique"]), old("cplxeq", 3, ["racines-n-*"]), cubiqueZ, lieuArg]);
+  T15.cplxeq = [["Équations du 2e (et 3e) degré dans ℂ", ["trinome", "discriminant", "carre-negatif", "trinome-a", "cubique-z"]], ["Coefficients à partir d'une racine", ["coefficients-b", "coefficients-c", "autre-racine"]], ["Racines n-ièmes", ["racine-cubique", "racines-n-*"]], ["Lieux géométriques (|z − a| = r, |z − a| = |z − b|, arg(z − a) = θ)", ["lieu-*"]]];
   C15L.cplxeq = ["Trinôme, discriminant, z² = −c, cercle, coefficient à partir d'une racine", "Coefficients, trinôme avec a ≠ 1, lieux, équation de degré 3", "Autre racine, racine cubique, racines n-ièmes, équation de degré 3"];
 
   /* =================== Chapitre 6. Suites et séries (MA2, 4.AN.10–11) =================== */
