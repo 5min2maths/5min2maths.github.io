@@ -1845,6 +1845,54 @@ function frDefis(G) {
     return Object.assign(x, { choix: opts.length, shownOk: true }); };
   const QE = (q, expr, sol, ctx, form, guide) => ({ q, spec: Object.assign({ kind: "expr", expr }, form ? { form } : {}), sol, ctx, guide: guide || [], traps: [], canon: expr.replace(/\./g, ",").replace(/\*/g, "") });
   const T5 = globalThis.TECH5 || {}, C5 = globalThis.COMPS5 || {}, T6 = globalThis.TECH6 || {}, C6 = globalThis.COMPS6 || {};
+  /* 07.12 (enrichissement France 4e, automatismes de niveau 1 comparés aux séries de calcul mental de 4e : inverse, même dénominateur,
+     quel rapport pour le cosinus, cos 60°, rang de la médiane, égalités de Thalès, coefficient des aires, quel triangle est rectangle,
+     fractions égales par les produits en croix) */
+  const inv4x = () => { const t = pk([0, 1, 1, 2]);
+    if (t === 0) { const a = pk([2, 3, 4, 5, 8, 10]) * pk([1, -1]), g = FrS(1, a);
+      return VF("Quel est l'inverse de " + M(N(a)) + " ? (fraction acceptée)", 1 / a, "L'inverse de " + M(N(a)) + " est " + M(g) + " car " + M(NP(a) + " \\times " + (a < 0 ? "\\left(" + g + "\\right)" : g) + " = 1") + ".", "inverse", [],
+        [TR(-a, "C'est l'opposé : l'inverse d'un nombre est le nombre qui, multiplié par lui, donne 1."), TR(-1 / a, "Un nombre et son inverse ont le même signe.")]); }
+    if (t === 1) { const [n, d] = pk([[2, 3], [3, 4], [2, 5], [3, 5], [4, 7], [5, 8], [3, 7], [5, 6]]), s = pk([1, -1]), f = (s < 0 ? "-" : "") + Fr(n, d), g = FrS(s * d, n);
+      return VF("Quel est l'inverse de " + M(f) + " ? (fraction acceptée)", (s * d) / n, "On échange le numérateur et le dénominateur, le signe ne change pas : " + M(f + " \\times " + (s < 0 ? "\\left(" + g + "\\right)" : g) + " = 1") + ".", "inverse", [],
+        [TR((-s * n) / d, "C'est l'opposé : pour l'inverse, on échange le numérateur et le dénominateur."), TR((-s * d) / n, "Un nombre et son inverse ont le même signe.")]); }
+    const [a, v] = pk([[0.5, 2], [0.25, 4], [0.2, 5], [0.1, 10]]);
+    return V("Quel est l'inverse de " + M(N(a)) + " ?", v, M(N(a) + " \\times " + v + " = 1") + " : l'inverse de " + M(N(a)) + " est " + M(v) + ".", "inverse", [], [TR(-a, "C'est l'opposé : l'inverse multiplié par le nombre donne 1."), TR(-v, "Un nombre et son inverse ont le même signe.")]); };
+  const memeDen4x = () => { let d, a, b, s, t = 0; do { d = pk([5, 7, 9, 11, 12]); a = pk([1, -1]) * ri(1, 2 * d); b = pk([1, -1]) * ri(1, 2 * d); s = a + b; } while (((a > 0 && b > 0) || !s || gcd(a, d) !== 1 || gcd(b, d) !== 1) && ++t < 40);
+    if ((a > 0 && b > 0) || !s || gcd(a, d) !== 1 || gcd(b, d) !== 1) return null;
+    const T = (a < 0 ? "-" : "") + Fr(Math.abs(a), d) + (b < 0 ? " - " : " + ") + Fr(Math.abs(b), d);
+    return VF("Calcule " + M(T) + " (fraction acceptée).", s / d, "Même dénominateur : on ajoute les numérateurs. " + M(T + " = " + Fr(a + (b < 0 ? " - " + -b : " + " + b), d) + " = " + FrS(s, d)) + ".", "meme-den-rel", [],
+      [TR(s / (2 * d), "On garde le dénominateur commun : on n'additionne pas les dénominateurs."), TR(-s / d, "Attention au signe du résultat.")]); };
+  const cosRap4x = () => { const [A, B, C] = sh(pk([["E", "F", "G"], ["A", "B", "C"], ["R", "S", "T"], ["I", "J", "K"]])), hyp = A + C, adj = A + B, opp = B + C, ang = "\\widehat{" + B + A + C + "}";
+    const opts = sh([[Fr(adj, hyp), true], [Fr(opp, hyp), false, M("[" + opp + "]") + " est le côté opposé à l'angle, pas le côté adjacent."], [Fr(adj, opp), false, "Le dénominateur est l'hypoténuse, le côté opposé à l'angle droit."], [Fr(hyp, adj), false, "C'est l'inverse : le cosinus d'un angle aigu est inférieur à 1."]]).map((o) => [M(o[0]), o[1], o[2]]);
+    return choose("Le triangle " + M(A + B + C) + " est rectangle en " + M(B) + ". Que vaut " + M("\\cos" + ang) + " ?", opts, "L'hypoténuse est " + M("[" + hyp + "]") + " (en face de l'angle droit) et le côté adjacent à " + M(ang) + " est " + M("[" + adj + "]") + " : " + M("\\cos" + ang + " = " + Fr(adj, hyp)) + ".", "quel-rapport"); };
+  const cos60_4x = () => { const [A, B, C] = pk([["A", "B", "C"], ["E", "F", "G"], ["R", "S", "T"]]), h = 2 * ri(3, 15), ang = "\\widehat{" + B + A + C + "}";
+    return V("Le triangle " + M(A + B + C) + " est rectangle en " + M(B) + ", avec " + M(ang + " = 60°") + " et " + M(A + C + " = " + h + U("cm")) + ". On sait que " + M("\\cos 60° = 0{,}5") + ". Calcule " + M(A + B) + " (en cm).", h / 2,
+      M("\\cos" + ang + " = " + Fr(A + B, A + C)) + ", donc " + M(A + B + " = " + A + C + " \\times \\cos 60° = " + h + " \\times 0{,}5 = " + N(h / 2)) + " cm.", "cos-60",
+      [GR("Quel côté est l'hypoténuse ? Donne sa longueur (en cm).", h, M("[" + A + C + "]") + ", en face de l'angle droit : " + M(h + U("cm")) + ".")], [TR(2 * h, "Le côté adjacent est plus court que l'hypoténuse : on multiplie par 0,5, on ne divise pas.")]); };
+  const rangMed4x = () => { const n = 2 * ri(5, 20) + 1, quoi = pk(["les tailles (en cm) de " + n + " élèves", "les temps de course de " + n + " coureurs", "les notes de " + n + " élèves", "les masses de " + n + " colis"]);
+    return V("On a relevé " + quoi + " et rangé ces " + n + " valeurs dans l'ordre croissant. Quel est le rang de la valeur médiane ?", (n + 1) / 2,
+      n + " est impair : la médiane est la valeur du milieu, de rang " + M(Fr(n + " + 1", 2) + " = " + (n + 1) / 2) + " (" + (n - 1) / 2 + " valeurs avant elle, " + (n - 1) / 2 + " après).", "mediane-rang", [],
+      [TR((n - 1) / 2, "Il doit y avoir autant de valeurs avant qu'après la médiane : " + (n - 1) / 2 + " valeurs avant, la médiane est donc la suivante.")]); };
+  const egalThales4x = () => { const [A, B, C, P, Q] = pk([["A", "B", "C", "M", "N"], ["O", "R", "S", "E", "F"], ["S", "T", "U", "K", "L"], ["A", "D", "E", "B", "C"]]);
+    const ch = (r) => r.map((x) => Fr(x[0], x[1])).join(" = ");
+    const ok = ch([[A + P, A + B], [A + Q, A + C], [P + Q, B + C]]);
+    const opts = sh([[ok, true], [ch([[A + P, P + B], [A + Q, Q + C], [P + Q, B + C]]), false, M("[" + P + B + "]") + " n'est pas un côté du grand triangle : le dernier rapport ne serait pas égal aux autres."],
+      [ch([[A + P, A + B], [A + C, A + Q], [P + Q, B + C]]), false, "Le deuxième rapport est à l'envers : petit triangle au numérateur, grand triangle au dénominateur."],
+      [ch([[A + P, A + C], [A + Q, A + B], [P + Q, B + C]]), false, "On associe les côtés portés par la même droite : " + M(A + P) + " avec " + M(A + B) + "."]]).map((o) => [M(o[0]), o[1], o[2]]);
+    return choose("Dans le triangle " + M(A + B + C) + ", " + M(P + " \\in [" + A + B + "]") + ", " + M(Q + " \\in [" + A + C + "]") + " et les droites " + M("(" + P + Q + ")") + " et " + M("(" + B + C + ")") + " sont parallèles. Quelle égalité donne le théorème de Thalès ?", opts,
+      "Les côtés du triangle " + M(A + P + Q) + " sont au numérateur, les côtés correspondants du triangle " + M(A + B + C) + " au dénominateur : " + M(ok) + ".", "egalites"); };
+  const kAire4x = () => { const k = pk([2, 3, 4, 5, 10, 0.5]), v = r6(k * k);
+    return V("On " + (k < 1 ? "réduit" : "agrandit") + " une figure : toutes ses longueurs sont multipliées par " + M(N(k)) + ". Par quel nombre son aire est-elle multipliée ?", v, "Les aires sont multipliées par " + M("k^2 = " + N(k) + "^2 = " + N(v)) + ".", "aire-coef", [],
+      [TR(k, "Les longueurs sont multipliées par k, mais l'aire est multipliée par k²."), TR(r6(2 * k), "k² = k × k, pas 2 × k.")].filter((t) => t.v !== v)); };
+  const lequelRect4x = () => { const T = pk([[3, 4, 5], [6, 8, 10], [9, 12, 15], [5, 12, 13], [8, 15, 17], [12, 16, 20]]), sq = (t) => t[0] * t[0] + t[1] * t[1];
+    const F = sh([[6, 7, 9], [5, 6, 8], [4, 6, 7], [9, 12, 16], [6, 9, 11], [10, 11, 15], [7, 8, 11], [5, 11, 12], [T[0], T[1], T[2] + 1], [T[0] + 1, T[1], T[2]]]).filter((t) => sq(t) !== t[2] * t[2]).slice(0, 2);
+    const lab = (t) => M(t[0]) + " cm, " + M(t[1]) + " cm et " + M(t[2]) + " cm";
+    return choose("Voici les longueurs des côtés de trois triangles. Lequel est rectangle ?", sh([[lab(T), true]].concat(F.map((t) => [lab(t), false, "Compare " + M(t[0] + "^2 + " + t[1] + "^2 = " + sq(t)) + " et " + M(t[2] + "^2 = " + t[2] * t[2]) + " : ce n'est pas égal."]))),
+      "On compare le carré du plus grand côté à la somme des carrés des deux autres : " + M(T[0] + "^2 + " + T[1] + "^2 = " + sq(T)) + " et " + M(T[2] + "^2 = " + T[2] * T[2]) + " ; l'égalité est vérifiée, donc ce triangle est rectangle (réciproque du théorème de Pythagore).", "lequel-rectangle"); };
+  const fracEgal4x = () => { const [p, q] = pk([[2, 3], [3, 4], [3, 5], [4, 5], [5, 6], [2, 7], [5, 8]]), m = ri(2, 6), k = ri(2, 9); if (m === k) return null; const eq = R.rand() < 0.5;
+    const a = p * m, b = q * m, c = p * k + (eq ? 0 : pk([1, -1])), d = q * k, pc = M(a + " \\times " + d + " = " + N(a * d)) + " et " + M(b + " \\times " + c + " = " + N(b * c));
+    return choose("Les fractions " + M(Fr(a, b)) + " et " + M(Fr(c, d)) + " sont-elles égales ?", [["oui", eq, "Compare les produits en croix " + M(a + " \\times " + d) + " et " + M(b + " \\times " + c) + "."], ["non", !eq, "Compare les produits en croix " + M(a + " \\times " + d) + " et " + M(b + " \\times " + c) + "."]],
+      "Produits en croix : " + pc + (eq ? " : ils sont égaux, les fractions sont égales (toutes deux égales à " + M(Fr(p, q)) + ")." : " : ils sont différents, les fractions ne sont pas égales."), "egales-croix"); };
   /* notion reprise de la 5e (ou de la 6e) : niveaux décalés (voir plus haut), formes propres à la 4e ajoutées (ext[lv]) */
   const reprise = (id, ext, tech, comps) => { ext = ext || {}; const from = L5has(id) ? five : six;
     for (const lv of [1, 2, 3]) add(id, lv, (ext["only" + lv] ? [] : [from(id, Math.min(lv + 1, 3))]).concat(ext[lv] || []));
@@ -1887,10 +1935,10 @@ function frDefis(G) {
       return VF("Les " + M(Fr(p[0], p[1])) + " des élèves d'un collège sont demi-pensionnaires, et les " + M(Fr(q[0], q[1])) + " des demi-pensionnaires mangent du poisson le vendredi. Quelle fraction des élèves du collège mange du poisson le vendredi ?", v, "On prend les " + M(Fr(q[0], q[1])) + " des " + M(Fr(p[0], p[1])) + " : " + M(Fr(q[0], q[1]) + " \\times " + Fr(p[0], p[1]) + " = " + FrS(p[0] * q[0], p[1] * q[1])) + ".", "pb-frac4", [], [TR(p[0] / p[1] + q[0] / q[1], "« Les … de » se traduit par une multiplication.")]); }
     const v = (1 - p[0] / p[1]) * (1 - q[0] / q[1]), r = (p[1] - p[0]) * (q[1] - q[0]), d = p[1] * q[1];
     return VF("Lina dépense les " + M(Fr(p[0], p[1])) + " de son argent de poche, puis les " + M(Fr(q[0], q[1])) + " de ce qui lui reste. Quelle fraction de son argent de poche lui reste-t-il à la fin ?", v, "Après la 1re dépense, il reste " + M(FrS(p[1] - p[0], p[1])) + " ; elle en dépense les " + M(Fr(q[0], q[1])) + ", il en reste les " + M(FrS(q[1] - q[0], q[1])) + " : " + M(FrS(q[1] - q[0], q[1]) + " \\times " + FrS(p[1] - p[0], p[1]) + " = " + FrS(r, d)) + ".", "pb-frac4", [GR("Fraction restante après la 1re dépense ?", 1 - p[0] / p[1], M(FrS(p[1] - p[0], p[1])) + ".")], [TR(1 - p[0] / p[1] - q[0] / q[1], "La 2e fraction porte sur ce qui reste, pas sur le total.")]); };
-  add("fracops", 1, [old("fracops", 1, ["diff-negative"]), old("fracops", 1, ["produit"]), old("fracops", 1, ["quotient"]), pbFrac(1)]);
+  add("fracops", 1, [old("fracops", 1, ["diff-negative"]), old("fracops", 1, ["produit"]), old("fracops", 1, ["quotient"]), pbFrac(1), inv4x, memeDen4x]);
   add("fracops", 2, [old("fracops", 2, ["priorite"]), old("fracops", 2, ["parenthese"]), old("fracops", 2, ["div-entier"]), sommeRel(2), pbFrac(2)]);
   add("fracops", 3, [old("fracops", 3, ["carre"]), old("fracops", 3, ["fraction-etagee"]), old("fracops", 3, ["reservoir"]), sommeRel(3), pbFrac(2)]);
-  T4.fracops = [["Additionner, soustraire des rationnels", ["diff-negative", "somme-rel4"]], ["Multiplier, diviser ; priorités", ["produit", "quotient", "priorite", "parenthese", "div-entier", "carre", "fraction-etagee"]], ["Problèmes avec des fractions", ["reservoir", "pb-frac4"]]];
+  T4.fracops = [["Additionner, soustraire des rationnels", ["diff-negative", "somme-rel4", "meme-den-rel"]], ["Multiplier, diviser ; priorités ; inverse", ["inverse", "produit", "quotient", "priorite", "parenthese", "div-entier", "carre", "fraction-etagee"]], ["Problèmes avec des fractions", ["reservoir", "pb-frac4"]]];
   C4.fracops = ["Différence négative, produit, quotient, fraction d'une fraction", "Priorités, parenthèses, division par un entier, somme de relatifs, fraction du reste", "Carré d'une fraction, fraction étagée, réservoir, trois fractions, fraction du reste"];
 
   /* ---------- puiss (4e.NC.01, 06, 07 : puissances de 10, exposants positifs ; formules générales non exigées) ---------- */
@@ -1991,10 +2039,10 @@ function frDefis(G) {
   const etagere = (lv) => () => { /* 07.12 : longueurs d'une vraie étagère (30 à 100 cm ; avant : « RS = 2,4 cm, RT = 1 cm ») */
     const [a, b, c, ks] = pk([[3, 4, 5, [8, 10, 12, 15]], [5, 12, 13, [3, 4, 5]], [8, 15, 17, [2, 3, 4]], [20, 21, 29, [1, 2, 3]], [9, 40, 41, [1, 2]], [7, 24, 25, [2, 3]]]), k = pk(ks) * (lv === 1 ? 1 : pk([1, 1.5, 2.5])), ok = R.rand() < 0.5, A = r6(a * k), B = r6(b * k), C = r6(c * k + (ok ? 0 : pk([1, -1]) * (Number.isInteger(c * k) ? 1 : 0.5)));
     return choose("Alan pose une étagère [RS] contre un mur vertical [RT] ; elle est maintenue par un support [ST]. Il mesure " + M("RS = " + N(B)) + " cm, " + M("RT = " + N(A)) + " cm et " + M("ST = " + N(C)) + " cm. L'étagère est-elle perpendiculaire au mur (triangle RST rectangle en R) ?", [["Oui", ok, "Compare ST² et RS² + RT²."], ["Non", !ok, "Compare ST² et RS² + RT²."]], M("ST^2 = " + N(r6(C * C))) + " et " + M("RS^2 + RT^2 = " + N(r6(A * A + B * B))) + " : " + (ok ? "égaux, donc d'après la réciproque du théorème de Pythagore, RST est rectangle en R." : "différents, donc RST n'est pas rectangle (sinon on aurait l'égalité)."), "etagere"); };
-  add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), etagere(1), old("pythrec", 2, ["trouverx"])]);
+  add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), etagere(1), old("pythrec", 2, ["trouverx"]), lequelRect4x]);
   add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["repere"]), old("pythrec", 2, ["trouverx"]), etagere(2)]);
   add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), etagere(3), old("pythrec", 1, ["compter"])]);
-  T4.pythrec = [["Calculer et comparer les carrés des côtés", ["somme", "ecart", "decimaux", "racines"]], ["Décider si un triangle est rectangle", ["compter", "etagere"]], ["Construire ou contrôler un angle droit (problèmes)", ["trouverx", "cadre", "menuisier", "repere"]]];
+  T4.pythrec = [["Calculer et comparer les carrés des côtés", ["somme", "ecart", "decimaux", "racines"]], ["Décider si un triangle est rectangle", ["compter", "etagere", "lequel-rectangle"]], ["Construire ou contrôler un angle droit (problèmes)", ["trouverx", "cadre", "menuisier", "repere"]]];
   C4.pythrec = ["Somme des carrés, écart, compter les triangles rectangles, étagère, côté manquant", "Côtés décimaux, repère, côté manquant, étagère", "Côtés en racines, cadre, menuisier, étagère, compter"];
 
   /* ---------- pythfig (4e.NC.16 : Pythagore dans les figures et les solides) ---------- */
@@ -2012,19 +2060,19 @@ function frDefis(G) {
   /* ---------- cos4e (4e.EG.07 : cosinus seulement) ---------- */
   const anglePb = (lv) => () => { const [L, d] = pk([[13, 5], [10, 3], [8, 2.5], [6, 2], [5, 1.5], [12, 4]]), a = (Math.acos(d / L) * 180) / Math.PI;
     return VR("Une échelle de " + M(N(L) + U("m")) + " est posée contre un mur vertical, son pied à " + M(N(d) + U("m")) + " du mur. Quel angle fait-elle avec le sol ? (au degré près)", a, 1, "Dans le triangle rectangle (angle droit au pied du mur), le côté adjacent à l'angle cherché est la distance au mur : " + M("\\cos \\alpha = " + Fr(N(d), N(L))) + ", " + M("\\alpha \\approx " + Math.round(a) + "°") + "." + (L === 13 ? " Un constructeur recommande entre 65° et 75° : c'est respecté." : ""), "angle-pb", [GR("Valeur de cos α (arrondie au centième) ?", d / L, M(Fr(N(d), N(L))) + ".", 0.01)], [TR(90 - a, "C'est l'angle avec le mur."), TR((Math.asin(d / L) * 180) / Math.PI, "Le côté adjacent à l'angle au sol est la distance au mur.")]); };
-  add("cos4e", 1, [old("cos4e", 1, ["rapport"]), old("cos4e", 1, ["adjacent"]), old("cos4e", 1, ["hypotenuse"]), old("cos4e", 2, ["angle"])]);
+  add("cos4e", 1, [old("cos4e", 1, ["rapport"]), old("cos4e", 1, ["adjacent"]), old("cos4e", 1, ["hypotenuse"]), old("cos4e", 2, ["angle"]), cosRap4x, cos60_4x]);
   add("cos4e", 2, [old("cos4e", 2, ["angle"]), old("cos4e", 2, ["echelle"]), old("cos4e", 2, ["tapis", "toboggan", "rampe"]), anglePb(2), old("cos4e", 1, ["rapport"])]);
   add("cos4e", 3, [old("cos4e", 3, ["isocele"]), old("cos4e", 3, ["erreur"]), old("cos4e", 3, ["deux-etapes"]), anglePb(3)]);
-  T4.cos4e = [["Cosinus : côté adjacent ÷ hypoténuse", ["rapport", "erreur"]], ["Calculer une longueur", ["adjacent", "hypotenuse", "echelle", "tapis", "toboggan", "rampe", "deux-etapes"]], ["Calculer un angle", ["angle", "isocele", "angle-pb"]]];
+  T4.cos4e = [["Cosinus : côté adjacent ÷ hypoténuse", ["rapport", "erreur", "quel-rapport"]], ["Calculer une longueur", ["cos-60", "adjacent", "hypotenuse", "echelle", "tapis", "toboggan", "rampe", "deux-etapes"]], ["Calculer un angle", ["angle", "isocele", "angle-pb"]]];
   C4.cos4e = ["Cosinus exact, côté adjacent, hypoténuse, angle", "Angle, échelle, tapis roulant ou rampe, angle d'une échelle, cosinus", "Triangle isocèle, erreur de côté, deux étapes avec Pythagore, angle d'une échelle"];
 
   /* ---------- thales4e (4e.EG.07, PF.04 : triangles emboîtés et réciproque) ---------- */
   const recip = (lv) => () => { const AB = ri(6, 20), k = pk(lv === 1 ? [0.5, 0.25, 0.75] : [0.4, 0.6, 0.3, 0.8, 0.75]), AC = ri(6, 20), ok = R.rand() < 0.5, AM = r6(AB * k), AN = r6(AC * k + (ok ? 0 : pk([0.5, -0.5, 1]))); if (AN <= 0 || AN >= AC || AB === AC) return null;
     return choose("Dans le triangle " + M("ABC") + ", " + M("M \\in [AB]") + " et " + M("N \\in [AC]") + ", avec " + M("AM = " + N(AM)) + ", " + M("AB = " + N(AB)) + ", " + M("AN = " + N(AN)) + " et " + M("AC = " + N(AC)) + " (en cm). Les droites " + M("(MN)") + " et " + M("(BC)") + " sont-elles parallèles ?", [["Oui", ok, "Compare AM/AB et AN/AC."], ["Non", !ok, "Compare AM/AB et AN/AC."]], M("\\frac{AM}{AB} = " + Fr(N(AM), AB) + " = " + N(r6(AM / AB))) + " et " + M("\\frac{AN}{AC} = " + Fr(N(AN), AC) + (Math.abs(AN / AC - Math.round(AN / AC * 1000) / 1000) < 1e-9 ? " = " : " \\approx ") + N(+(AN / AC).toFixed(3))) + " : " + (ok ? "rapports égaux, donc (réciproque du théorème de Thalès) (MN) // (BC)." : "rapports différents, donc les droites ne sont pas parallèles (sinon les rapports seraient égaux)."), "reciproque"); };
-  add("thales4e", 1, [old("thales4e", 1, ["rapport"]), old("thales4e", 1, ["MN"]), old("thales4e", 1, ["AN"]), recip(1), old("thales4e", 2, ["MB"])]);
+  add("thales4e", 1, [old("thales4e", 1, ["rapport"]), old("thales4e", 1, ["MN"]), old("thales4e", 1, ["AN"]), recip(1), old("thales4e", 2, ["MB"]), egalThales4x]);
   add("thales4e", 2, [old("thales4e", 1, ["rapport"]), old("thales4e", 2, ["MB"]), old("thales4e", 2, ["NC"]), old("thales4e", 2, ["chevalet", "charpente", "echelle-double"]), recip(2), old("thales4e", 1, ["MN"])]);
   add("thales4e", 3, [old("thales4e", 3, ["equation"]), old("thales4e", 3, ["erreur"]), old("thales4e", 3, ["perimetre"]), recip(2), old("thales4e", 2, ["NC"])]);
-  T4.thales4e = [["Calculer une longueur (triangles emboîtés, situations)", ["MN", "AN", "MB", "NC", "chevalet", "charpente", "echelle-double"]], ["Rapport de réduction ; équation", ["rapport", "equation"]], ["Réciproque, erreurs, périmètre", ["reciproque", "erreur", "perimetre"]]];
+  T4.thales4e = [["Calculer une longueur (triangles emboîtés, situations)", ["MN", "AN", "MB", "NC", "chevalet", "charpente", "echelle-double"]], ["Égalités de Thalès, rapport de réduction ; équation", ["egalites", "rapport", "equation"]], ["Réciproque, erreurs, périmètre", ["reciproque", "erreur", "perimetre"]]];
   C4.thales4e = ["Rapport, MN, AN, droites parallèles ?, MB", "MB, NC, chevalet ou charpente, réciproque, MN", "Équation, erreur de rapport, périmètre du trapèze, réciproque, NC"];
 
   /* ---------- echelle (4e.EG.01 : effet d'un agrandissement sur les aires et les volumes) ---------- */
@@ -2044,10 +2092,10 @@ function frDefis(G) {
   const aireRac = () => { const t = pk([0, 1]);
     if (t) { const k = pk([2, 3, 4, 5]); return V("On agrandit une figure : son aire est multipliée par " + M(k * k) + ". Par combien ses longueurs sont-elles multipliées ?", k, "Les aires sont multipliées par " + M("k^2") + " : " + M("k^2 = " + k * k) + ", donc " + M("k = \\sqrt{" + k * k + "} = " + k) + ".", "aire-racine", [], [TR(k * k / 2, "Cherche k tel que k² = " + k * k + ".")]); }
     const m = pk([2, 3, 5, 10]); return VR("On agrandit un carré pour que son aire soit multipliée par " + M(m) + ". Par combien faut-il multiplier son côté ? (au centième)", Math.sqrt(m), 0.01, M("k^2 = " + m) + ", donc " + M("k = \\sqrt{" + m + "} \\approx " + N(+Math.sqrt(m).toFixed(2))) + ".", "aire-racine", [], [TR(m / 2, "Cherche k tel que k² = " + m + ".")]); };
-  add("agrand", 1, [gen("agrand", 1, "coef-rect", /agrandi en un rectangle/), gen("agrand", 1, "coef-photo", /réduite à/), gen("agrand", 1, "coef-copie", /photocopie/), gen("agrand", 2, "longueur-k", /agrandi d'un facteur/), aireAgr(1)]);
+  add("agrand", 1, [gen("agrand", 1, "coef-rect", /agrandi en un rectangle/), gen("agrand", 1, "coef-photo", /réduite à/), gen("agrand", 1, "coef-copie", /photocopie/), gen("agrand", 2, "longueur-k", /agrandi d'un facteur/), aireAgr(1), kAire4x]);
   add("agrand", 2, [gen("agrand", 2, "longueur-k", /agrandi d'un facteur/), gen("agrand", 2, "perimetre-k", /périmètre/), gen("agrand", 2, "proportion", /nouvelle longueur/), aireAgr(2), aireRac]);
   add("agrand", 3, [gen("agrand", 3, "longueur-frac", /multipliée par/), gen("agrand", 3, "proportion2", /est devenu|On transforme/), volAgr, aireRac, aireAgr(2)]);
-  T4.agrand = [["Trouver le rapport (coefficient)", ["coef-*", "aire-racine"]], ["Calculer des longueurs (agrandissement, réduction)", ["longueur-*", "proportion*", "perimetre-k"]], ["Aires et volumes (× k², × k³)", ["aire-agr", "volume-agr"]]];
+  T4.agrand = [["Trouver le rapport (coefficient)", ["coef-*", "aire-racine"]], ["Calculer des longueurs (agrandissement, réduction)", ["longueur-*", "proportion*", "perimetre-k"]], ["Aires et volumes (× k², × k³)", ["aire-agr", "volume-agr", "aire-coef"]]];
   C4.agrand = ["Rapport d'agrandissement, de réduction, photocopie, longueur agrandie, aire agrandie", "Longueur agrandie, périmètre réduit, nouvelle longueur, aire, rapport à partir d'une aire", "Rapport fractionnaire, longueur correspondante, volume d'un cube agrandi, rapport à partir d'une aire, aire"];
 
   /* ---------- solides (4e.EG.06 : pyramide, cône ; patrons) ---------- */
@@ -2085,10 +2133,10 @@ function frDefis(G) {
     return V("Tableau des effectifs : " + M("\\begin{array}{c|" + "c".repeat(v.length) + "} \\text{" + lab[0] + "} & " + v.join(" & ") + " \\\\ \\hline \\text{effectif} & " + e.join(" & ") + " \\end{array}") + ". Quelle est la valeur médiane ?", m, "Effectif total " + M(Nn) + " ; " + (Nn % 2 ? "la médiane est la " + (Nn + 1) / 2 + "e valeur" : "la médiane est la moyenne des " + Nn / 2 + "e et " + (Nn / 2 + 1) + "e valeurs") + " (effectifs cumulés : " + cum.join(" ; ") + ") : " + M(N(m)) + ".", "mediane-tableau", [GR("Effectif total ?", Nn, M(Nn) + ".")], [TR(v[Math.floor(v.length / 2)], "La valeur du milieu du tableau n'est pas forcément la médiane : compte les " + lab[1] + "."), TR(r6(s.reduce((a, b) => a + b, 0) / Nn), "C'est la moyenne.")]); });
   const medMoy = (lv) => () => { const n = lv === 1 ? 5 : 7, s = Array.from({ length: n }, () => ri(2, 20)).sort((a, b) => a - b), m = s[(n - 1) / 2], big = lv === 1 ? 0 : ri(25, 60); if (big) s[n - 1] = big; const moy = r6(s.reduce((a, b) => a + b, 0) / n); if (String(moy).split(".")[1] && String(moy).split(".")[1].length > 1) return null;
     return V("Série : " + M(sh(s).join(" \\,;\\, ")) + ". Calcule la différence « moyenne − médiane »." + (big ? " (Que remarques-tu ?)" : ""), r6(moy - m), "Série rangée : " + s.join(" ; ") + " ; médiane " + M(m) + " ; moyenne " + M(N(moy)) + " ; différence " + M(N(r6(moy - m))) + "." + (big ? " La valeur " + big + ", très grande, tire la moyenne vers le haut, pas la médiane." : ""), "med-moy", [GR("Médiane ?", m, M(m) + "."), GR("Moyenne ?", moy, M(N(moy)) + ".")], [TR(r6(m - moy), "On demande moyenne − médiane.")]); };
-  add("quartiles", 1, [old("quartiles", 1, ["mediane-triee"]), old("quartiles", 1, ["mediane-5"]), medTab(1), medMoy(1)]);
+  add("quartiles", 1, [old("quartiles", 1, ["mediane-triee"]), old("quartiles", 1, ["mediane-5"]), medTab(1), medMoy(1), rangMed4x]);
   add("quartiles", 2, [old("quartiles", 2, ["mediane-sens"]), old("quartiles", 2, ["mediane-paire"]), old("quartiles", 2, ["mediane-trajet"]), medTab(2), medMoy(2)]);
   add("quartiles", 3, [old("quartiles", 3, ["mediane-effectifs"]), old("quartiles", 3, ["mediane-ajout"]), old("quartiles", 3, ["mediane-temp"]), medMoy(3), medTab(2)]);
-  T4.quartiles = [["Médiane d'une série (effectif pair ou impair)", ["mediane-triee", "mediane-5", "mediane-paire", "mediane-trajet", "mediane-temp"]], ["Médiane d'un tableau d'effectifs", ["mediane-effectifs", "mediane-tableau"]], ["Interpréter ; comparer médiane et moyenne", ["mediane-sens", "mediane-ajout", "med-moy"]]];
+  T4.quartiles = [["Médiane d'une série (effectif pair ou impair)", ["mediane-triee", "mediane-5", "mediane-rang", "mediane-paire", "mediane-trajet", "mediane-temp"]], ["Médiane d'un tableau d'effectifs", ["mediane-effectifs", "mediane-tableau"]], ["Interpréter ; comparer médiane et moyenne", ["mediane-sens", "mediane-ajout", "med-moy"]]];
   C4.quartiles = ["Médiane d'une série rangée, de 5 valeurs, d'un tableau, moyenne et médiane", "Sens de la médiane, effectif pair, temps de trajet, tableau, valeur extrême", "Tableau de notes, valeur ajoutée, températures, moyenne et médiane, tableau"];
 
   /* ---------- lectgraph → lire un graphique (4e.PF.06, 07 ; notation et vocabulaire fonctionnels : 3e) ---------- */
@@ -2124,7 +2172,7 @@ function frDefis(G) {
   reprise("relrep", { 2: [cmpRat(1)], 3: [cmpRat(2), rangerRat] }, [["Comparer, ranger des nombres rationnels", ["cmp-rat", "ranger-rat"]]]);
   reprise("fracrep", { 2: [cmpRat(1)], 3: [cmpRat(2), rangerRat] }, [["Comparer, ranger des nombres rationnels (négatifs compris)", ["cmp-rat", "ranger-rat"]]]);
   /* fracsimp (4e.NC.20 : simplifier à l'aide des nombres premiers) */
-  reprise("fracsimp", { 2: [simpPrem(1)], 3: [simpPrem(3), fracEg(3)] }, [["Simplifier, reconnaître des fractions égales (nombres premiers)", ["simplifier-premiers", "fractions-egales"]]]);
+  reprise("fracsimp", { 1: [five("fracsimp", 2), fracEgal4x], 2: [simpPrem(1)], 3: [simpPrem(3), fracEg(3)] }, [["Simplifier, reconnaître des fractions égales (nombres premiers, produits en croix)", ["simplifier-premiers", "fractions-egales", "egales-croix"]]]);
   /* fracadd (4e.NC.12 : rationnels relatifs) */
   reprise("fracadd", { 2: [old("fracadd", 2, ["negatif", "trois"])], 3: [old("fracadd", 3, ["rel3"]), old("fracadd", 3, ["parmoins"]), old("fracadd", 3, ["manquant"])] }, [["Sommes de rationnels relatifs", ["negatif", "trois", "rel3", "parmoins", "manquant"]]]);
   reprise("reladd"); reprise("fracconv"); reprise("dec10"); reprise("aire1"); reprise("fractout"); reprise("vol"); reprise("pow9"); reprise("tradexpr"); reprise("quadri");
