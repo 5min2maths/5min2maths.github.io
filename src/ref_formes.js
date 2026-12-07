@@ -102,14 +102,14 @@ const REF_FORMES = {
     "2.FO.11a": { expo: ["meme-base-simple", "puissance-negative", "meme-base-affine", "base-fraction", "deux-bases", "coef-puissance", "somme-puissances", "changement-variable"] },
     "2.FO.10c": { log: ["calcul", "log-fraction", "log-racine", "log-base-inverse", "v27-log-base", "eq-def"] },
     "2.FO.10d": { log: ["prop-simple", "erreur", "exprimer", "proprietes", "v27-log-puiss"] },
-    "2.FO.11b": { log: ["resoudre-10x", "eq-exp-log"] },
+    "2.FO.11b": { log: ["resoudre-10x", "eq-exp-log"], expo: ["erreur"] },
     "2.FO.11c": { log: ["eq-def", "eq-log-simple", "eq-log"] },
     "2.FO.01a": { compo: ["v27-compo-tab", "compo-valeur", "v27-compo-temp", "compo-n3-0", "v27-compo-ff", "compo-frac-valeur"] },
     "2.FO.01b": { compo: ["v27-compo-expr", "compo-n2-0", "homographique-affine", "compo-param", "domaine-simple", "compo-equation", "domaine-racine", "domaine-composee"] },
     "2.FO.02a": { bijection: ["injective-choix", "compter-injectives", "image-intervalle", "image-intervalle-neg"] },
     "2.FO.02b": { bijection: ["v27-bij-gauche", "bij-canonique", "v27-bij2-gauche", "restreindre-neg", "restreindre-frac", "v27-bij-preimage", "v27-bij2-preimage", "preimage-neg"] },
     "2.FO.03a": { recip: ["recip-valeur", "recip-n3-0", "recip-affine-frac", "recip-points", "cube-simple", "racine-valeur", "sommet-restreint", "parabole-restreinte", "racine", "cube"] },
-    "2.FO.03b": { recip: ["point-symetrique"] },
+    "2.FO.03b": { recip: ["point-symetrique", "recip-intersection", "recip-points"] },
     "2.FO.03c": { recip: ["verif-recip", "compo-recip", "recip-n2-0"] },
     "2.FO.05a": { absval: ["eq-simple", "eq-lin", "isoler", "impossible", "preimage", "verif", "abs-carre", "abs-somme-eq"] },
     "2.FO.05b": { absval: ["distance-inf", "inequation", "distance-sup", "plus-proche"] },
@@ -130,13 +130,13 @@ const REF_FORMES = {
     "2.AL.04d": { ineq: [] },
     "2.FO.04b": { ineq: [], ineqpoly: ["produit-3", "facteur-negatif", "zero-double", "produit-4", "racine-evidente", "bicarree", "diff-carres"] },
     "2.FO.04d": { polyexpr: ["v27-poly-parab", "v27-poly2-val", "v27-poly-pt", "a-par-f0", "zeros-point-valeur", "double-f0", "v27-poly2-pt", "trois-zeros-point", "deux-conditions", "deg4-conditions", "zero-double-point"] },
-    "2.FO.12c": { polyexpr: ["comportement", "signe-intervalle"] },
+    "2.FO.12c": { polyexpr: ["comportement", "signe-intervalle", "modele-domaine", "modele-volume"] },
     "2.FO.08a": { trigeq: ["isoler-sin", "isoler-cos", "sin-pos", "valeurs-cles", "cos-pos", "tan", "2cos+1", "2sin+1", "sin-neg", "cos-neg", "isoler2-cos", "isoler2-sin"] },
     "2.FO.08b": { trigeq: ["sin-x-plus", "sin=cos", "cos-intervalle", "sin-kx", "sin-egal-sin", "carre"] },
     "2.FO.08c": { trigeq2: ["double-cos", "double-sin", "triple-sin", "cos-bx-0"] },
     "2.FO.09c": { trigeq2: ["sinusoide-d", "sinusoide-a", "periode-h"] },
     "2.GE.02d": { triaire: ["parallelogramme", "calculatrice", "aire-isocele", "cote-depuis-aire", "exact", "angle-depuis-aire", "losange", "equilateral", "hauteur", "hexagone", "aire-trois-cotes"] },
-    "2.GE.02e": { triaire: ["terrain", "randonneurs"] },
+    "2.GE.02e": { triaire: ["terrain", "randonneurs"], sinlaw: ["bateaux", "sentiers", "bouee", "deux-visees", "v27-sin-ballon"] },
   },
   /* ---------- France, 4e et 3e (REF_FR) ---------- */
   FR: {
@@ -188,7 +188,7 @@ const REF_FORMES = {
      par forme ci-dessus : les niveaux de 2e règlent la difficulté, la technique se retrouve à plusieurs niveaux. */
   const LIENS = { MATU: { "2.GE.03b": ["droites"], "2.GE.03c": ["droites"], "2.GE.04b": ["cercle"], "2.GE.05a": ["cercle"], "2.GE.05b": ["cercle", "cercletan"], "2.AL.01b": ["polydiv"], "2.AL.01c": ["polydiv"],
     "2.AL.01d": ["polyfact"], "2.AL.01e": ["polyfact"], "2.AL.02b": ["fracrat"], "2.AL.02c": ["fracrat"], "2.AL.02d": ["fracrat"], "2.AL.03a": ["eqrat"], "2.AL.03b": ["eqrat"], "2.FO.06b": ["homog"],
-    "2.FO.11a": ["expo"], "2.FO.10c": ["log"], "2.FO.10d": ["log"], "2.FO.11b": ["log"],
+    "2.FO.11a": ["expo"], "2.FO.10c": ["log"], "2.FO.10d": ["log"], "2.FO.11b": ["log", "expo"], "2.GE.02e": ["triaire", "sinlaw"],
     "2.FO.03a": ["recip"], "2.FO.03b": ["recip"], "2.FO.03c": ["recip"],
     "2.GE.02a": ["sinlaw"], "2.GE.02b": ["sinlaw"], "2.GE.02c": ["sinlaw"], "2.FO.07a": ["trigcercle"], "2.FO.07b": ["trigcercle"], "2.FO.07c": ["trigcercle"] } };
   /* 03.12 : les formes des lignes de 3e (et 4e) sont dans src/ch3c_geo.js et src/ch4c_ana.js (paquets de 3e–4e : pas de poids pour les autres classes). */

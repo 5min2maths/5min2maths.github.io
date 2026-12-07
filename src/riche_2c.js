@@ -861,11 +861,19 @@
       return QP("Une fonction polynomiale de degré 3 s'écrit " + M("f(x) = " + xm(r) + "(x^2 + bx + c)") + ". On sait que " + M("f(0) = " + y0) + " et " + M("f(" + x1 + ") = " + y1) + ". Détermine " + M("b") + " et " + M("c") + ". Réponds « b ; c ».", [b, c],
         M("f(0) = " + fT(-r) + "c = " + y0) + " donne " + M("c = " + c) + " ; " + M("f(" + x1 + ") = " + fT(x1 - r) + "(" + x1 * x1 + tm(x1, "b", false) + tm(c, "", false) + ") = " + y1) + " donne " + M("b = " + b) + ".",
         { ctx: "deux-conditions", guide: [GR(M("c") + " (avec " + M("f(0)") + ") ?", c, M(c) + "."), GR(M("b") + " ?", b, M(b) + ".")], traps: [TP([c, b], "Réponds dans l'ordre « b ; c »."), TP([b, -c], M("f(0) = " + fT(-r) + "c") + " : attention au signe.")] }); } return null; };
+  /* 07.12 (/contenu, vision par compétence : 2.FO.12c « modéliser par une fonction polynomiale et interpréter » n'avait que 2 formes) :
+     boîte sans couvercle pliée dans une feuille (problème type des épreuves regroupées de 2e) */
+  const boite = () => { const [L, l] = pk([[30, 20], [24, 16], [40, 30], [32, 18], [28, 22]]), dom = R.rand() < 0.5, x0 = ri(2, l / 2 - 2), V = x0 * (L - 2 * x0) * (l - 2 * x0);
+    const q = "Dans une feuille de carton de " + M(L + " \\times " + l) + " cm, on découpe un carré de côté " + M("x") + " cm à chaque coin, puis on plie pour obtenir une boîte sans couvercle, de volume " + M("V(x) = x(" + L + " - 2x)(" + l + " - 2x)") + " cm³. ";
+    if (dom) return QN(q + "Le modèle n'a de sens que pour " + M("0 < x < b") + ". Que vaut " + M("b") + " ?", l / 2, "Les dimensions " + M(L + " - 2x") + " et " + M(l + " - 2x") + " doivent être positives : " + M("x < " + L / 2) + " et " + M("x < " + l / 2) + ", donc " + M("b = " + l / 2) + " (la plus petite contrainte).",
+      { ctx: "modele-domaine", guide: [GR("Zéro de " + M(L + " - 2x") + " ?", L / 2, M(L / 2) + "."), GR("Zéro de " + M(l + " - 2x") + " ?", l / 2, M(l / 2) + "."), GR(M("b") + " (la plus petite contrainte) ?", l / 2, M(l / 2) + ".")], traps: [TR(L / 2, "Il faut aussi " + M(l + " - 2x > 0") + " : c'est la contrainte la plus forte."), TR(l, "On découpe DEUX carrés sur chaque côté : " + M("2x < " + l) + ".")] });
+    return QN(q + "Calcule le volume de la boîte pour " + M("x = " + x0) + ".", V, M("V(" + x0 + ") = " + x0 + " \\cdot " + (L - 2 * x0) + " \\cdot " + (l - 2 * x0) + " = " + V) + " cm³ (fond de " + M((L - 2 * x0) + " \\times " + (l - 2 * x0)) + " cm, hauteur " + M(x0) + " cm).",
+      { ctx: "modele-volume", guide: [GR("Longueur du fond ?", L - 2 * x0, M(L + " - 2 \\cdot " + x0 + " = " + (L - 2 * x0)) + "."), GR("Volume ?", V, M(V) + " cm³.")], traps: [TR(x0 * (L - x0) * (l - x0), "On enlève " + M("x") + " de CHAQUE côté : " + M(L + " - 2x") + "."), TR(L * l * x0, "Le fond n'est plus la feuille entière.")] }); };
   add("polyexpr", 1, [oldT("polyexpr", 1, /f\(0\)/, "a-par-f0"), old("polyexpr", 1, ["v27-poly-parab"]), old("polyexpr", 1, ["v27-poly-pt"]), old("polyexpr", 2, ["v27-poly2-val"]), comportement]);
-  add("polyexpr", 2, [oldT("polyexpr", 2, /double/, "double-f0"), old("polyexpr", 2, ["v27-poly2-pt"]), signeIntervalle, zerosPointVal]);
+  add("polyexpr", 2, [oldT("polyexpr", 2, /double/, "double-f0"), old("polyexpr", 2, ["v27-poly2-pt"]), signeIntervalle, zerosPointVal, boite]);
   add("polyexpr", 3, [old("polyexpr", 3, ["deg4-conditions"]), old("polyexpr", 3, ["trois-zeros-point"]), old("polyexpr", 3, ["zero-double-point"]), deuxConditions]);
   T13.polyexpr = [["Zéros simples et un point : le coefficient a", ["a-par-f0", "v27-poly-parab", "v27-poly-pt", "zeros-point-valeur", "trois-zeros-point"]], ["Zéro double (multiplicité) et un point", ["v27-poly2-val", "double-f0", "v27-poly2-pt", "zero-double-point"]],
-    ["Esquisse (comportement, signe) et polynôme sous conditions", ["comportement", "signe-intervalle", "deg4-conditions", "deux-conditions"]]];
+    ["Esquisse (comportement, signe) et polynôme sous conditions", ["comportement", "signe-intervalle", "deg4-conditions", "deux-conditions", "modele-domaine", "modele-volume"]]];
   C13L.polyexpr = ["Coefficient a par f(0) ou un point, comportement à l'infini", "Zéro double, signe sur un intervalle, image après avoir trouvé a", "Degré 4 sous conditions, forme développée, deux conditions"];
 
   /* ---------- ineqpoly : inéquations polynomiales, tableau des signes (2.AL.04b–c, E3.4) ---------- */
@@ -1343,11 +1351,16 @@
     return QX("Une fonction affine " + M("f") + " vérifie " + M("f^{-1}(" + y1 + ") = " + x1) + " et " + M("f^{-1}(" + y2 + ") = " + x2) + ". Donne l'expression de " + M("f(x)") + ".", lnS(m, h),
       M("f(" + x1 + ") = " + y1) + " et " + M("f(" + x2 + ") = " + y2) + " : pente " + M(fr(y2 + " - " + par(y1), x2 + " - " + par(x1)) + " = " + m) + ", " + M("f(x) = " + lnT(m, h)) + ".",
       { ctx: "recip-points", guide: [GR("Pente de " + M("f") + " ?", m, M(m) + ".")], traps: [TX(lnS(1 / m, x1 - y1 / m), "Ce serait " + M("f^{-1}") + " : on demande " + M("f") + ".")] }); };
-  add("recip", 1, [oldT("recip", 1, /Calcule/, "recip-valeur"), old("recip", 2, ["recip-n3-0"]), cubeSimple, pointSym]);
+  /* 07.12 (/contenu, vision par compétence : 2.FO.03b « f et f⁻¹ dans le même repère, symétrie d'axe y = x » n'avait qu'une forme) */
+  const recipInter = () => { const a = pk([2, 3, 4, -2, -3]), x0 = nz(-6, 6), b = x0 * (1 - a);
+    return QP("Soit " + M("f(x) = " + red(a, b).slice(4)) + ". Les graphes de " + M("f") + " et de " + M("f^{-1}") + ", symétriques par rapport à la droite " + M("y = x") + ", se coupent sur cette droite. Donne les coordonnées de leur point d'intersection. Réponds « x ; y ».", [x0, x0],
+      "Le point est sur " + M("y = x") + " : on résout " + M("f(x) = x") + ", " + M(red(a, b).slice(4) + " = x") + ", " + M(tm(a - 1, "x", true) + " = " + fT(-b)) + ", " + M("x = " + x0) + ". Point " + M(pt("", x0, x0)) + ".",
+      { ctx: "recip-intersection", guide: [GR("Équation " + M("f(x) = x") + " : solution ?", x0, M("x = " + x0) + ".")], traps: [TP([-b / a, 0], "C'est le zéro de f (intersection avec l'axe des x), pas avec la droite y = x."), TP([x0, -x0], "Sur la droite y = x, les deux coordonnées sont égales."), TP([0, b], "C'est l'ordonnée à l'origine de f.")] }); };
+  add("recip", 1, [oldT("recip", 1, /Calcule/, "recip-valeur"), old("recip", 2, ["recip-n3-0"]), cubeSimple, pointSym, recipInter]);
   add("recip", 2, [recipAffFrac, racineVal, old("recip", 2, ["recip-n2-0"]), verifRecip]);
   add("recip", 3, [old("recip", 3, ["sommet-restreint"]), old("recip", 3, ["parabole-restreinte"]), old("recip", 3, ["racine"]), old("recip", 3, ["cube"]), compoRecip, recipPoints]);
   T13.recip = [["Réciproque d'une fonction affine (valeur, expression)", ["recip-valeur", "recip-n3-0", "recip-affine-frac", "recip-points"]], ["Réciproque d'une bijection (cube, racine, parabole restreinte)", ["cube-simple", "racine-valeur", "sommet-restreint", "parabole-restreinte", "racine", "cube"]],
-    ["Composée et réciproque, graphe (symétrie par rapport à y = x)", ["point-symetrique", "recip-n2-0", "verif-recip", "compo-recip"]]];
+    ["Composée et réciproque, graphe (symétrie par rapport à y = x)", ["point-symetrique", "recip-intersection", "recip-n2-0", "verif-recip", "compo-recip"]]];
   C13L.recip = ["f⁻¹(k) affine, expression, cube, point de f⁻¹", "Affine fractionnaire, racine, composée, vérifier par composition", "Parabole restreinte, racine, cube, (f∘g)⁻¹, f par deux points de f⁻¹"];
 
   /* ---------- absval ---------- */
