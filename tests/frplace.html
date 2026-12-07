@@ -44,7 +44,8 @@ try {
   /* Vocabulaire français au lycée : racine (et non zéro), courbe (et non graphe), coordonnées (et non composantes),
      antécédent, ordonnée à l'origine p, produit × (hors produit scalaire) */
   const T = (q) => [q.q, q.sol, ...(q.guide || []).flatMap((g) => [g.ask, g.sol]), ...(q.parts || []).map((p) => p.label), ...(q.traps || []).map((t) => t.m), ...(q.hints || [])].filter((x) => typeof x === "string").join(" | ");
-  const SW = { zero: /\bzéros? (?:de|du|\\\()|\b(?:le|un|son|les|ses|des) zéros?\b(?! (?:après|dans))/, graphe: /\bgraphes?\b/, composante: /\bcomposantes?\b/, preimage: /préimage/i, evidence: /en évidence/, h: /mx \+ h\b|\bh = y/, axe: /\baxe (?:horizontal|vertical)\b/, point: /\b[a-z]·[a-z]\b(?<![uvwn]·[uvwn])/ };
+  /* 07.12 nuit (testeur FR ronde 6, n° 2) : « le nombre de zéros du dénominateur » = zéros d'un nombre écrit, gardé */
+  const SW = { zero: /(?<!nombre de )\bzéros? (?:de|du|\\\()|\b(?:le|un|son|les|ses|des) zéros?\b(?! (?:après|dans))/, graphe: /\bgraphes?\b/, composante: /\bcomposantes?\b/, preimage: /préimage/i, evidence: /en évidence/, h: /mx \+ h\b|\bh = y/, axe: /\baxe (?:horizontal|vertical)\b/, point: /\b[a-z]·[a-z]\b(?<![uvwn]·[uvwn])/ };
   { let n = 0; const seen = {};
     for (const g of [10, 11, 12]) { const st = { profile: { system: "FR", grade: g, track: "college" } };
       for (const c of cat(g).filter((x) => x.current)) for (const d of [1, 2, 3]) for (let s = 1; s <= 4; s++) { const q = Engine.make(st, c.id, d, s), t = T(q); n++;
