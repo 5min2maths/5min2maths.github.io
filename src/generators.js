@@ -57,7 +57,9 @@ const colonBreak = (s) => {
      finie (. ! ?) ; jamais au milieu d'une phrase (« Sachant que :<br>P(x) = …<br>est divisible », revue p5, n° 8). */
   /* 26.11 (revue p6, n° 7 : « 2k = 8⏎K = 4 », « k² = 36⏎K = 6 ») : pas de majuscule à une variable — lettre seule suivie
      (éventuellement d'un exposant, d'un indice ou d'un argument) d'un signe de relation : « k = 4 », « k² = 36 », « f(x) = 3 ». */
-  const VAR = /^[a-zàâçéèêëîïôûù](?:[²³⁴]|\^\S+|_\S+|\([^)]*\))?\s*[=<>≤≥≠]/;
+  /* 07.12 nuit (testeur leçons FR, n° 4 : « F''(0) = 0 », « X² est une primitive », « X + 3 = x − (−3) », « I et −i ») : aussi
+     les primes, une suite d'exposants ou d'arguments, un opérateur, ou « est / et / sont / vaut / ou » après la lettre seule. */
+  const VAR = /^[a-zâçéèêëîïôûù](?:['’″]+|[²³⁴]|\^\S+|_\S+|\([^)]*\))*\s*(?:[=<>≤≥≠+\-−·×÷]|(?:est|et|sont|vaut|ou)(?![\p{L}]))/u;
   const up = (m, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
   return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
 };

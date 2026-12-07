@@ -479,7 +479,7 @@ for (const [pr, succOk] of [[{ system: "FR", grade: 6, track: "college" }, false
 log.push("6 : " + JSON.stringify(cnt6["FR-6"]));
 
 /* ---- 7. colonBreak : pas de majuscule à une variable ---- */
-for (const [s, bad, good] of [["Le double produit vaut 2k = 8 : k = 4", /K = 4/, /<br>k = 4/], ["On a k² = 36 : k = 6", /K = 6/, /k = 6/], ["x = 3 : la solution est 3", null, /<br>La solution/], ["On pose t = 2 : f(t) = 5", /F\(t\)/, /f\(t\) = 5/]]) {
+for (const [s, bad, good] of [["Le double produit vaut 2k = 8 : k = 4", /K = 4/, /<br>k = 4/], ["On a k² = 36 : k = 6", /K = 6/, /k = 6/], ["x = 3 : la solution est 3", null, /<br>La solution/], ["On pose t = 2 : f(t) = 5", /F\(t\)/, /f\(t\) = 5/], /* 07.12 nuit (testeur leçons FR, n° 4) */ ["f''(x) = 6x : f''(0) = 0, et f'' change de signe", /F''/, /f''\(0\)/], ["(x²)' = 2x : x² est une primitive de 2x", /X²/, /x² est/], ["Pour le centre : x + 3 = x − (−3)", /X \+/, /x \+ 3/], ["Deux solutions : i et −i sont solutions", /I et/, /i et −i/]]) {
   const o = colonBreak(s); ok((!bad || !bad.test(o)) && good.test(o), "7 : colonBreak « " + s + " » → « " + o + " »"); }
 
 /* ---- 8. fracrat evidence : c) pas déjà répondue par b) ---- */
