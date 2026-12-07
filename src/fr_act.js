@@ -4821,9 +4821,49 @@ function frDefis(G) {
       M(S[0][0] + P3(P)) + " et " + M(S[0][1] + P3(Q)) + " : " + M("I") + " a pour coordonnées les moyennes, " + M("I" + P3(I)) + ".", ["cube-milieu-arete", "cube-centre-face", "cube-centre"][S[1]],
       [GP("Coordonnées de " + M(S[0][0]) + " (« x ; y ; z ») ?", P, M(P3(P)) + "."), GP("Coordonnées de " + M(S[0][1]) + " ?", Q, M(P3(Q)) + ".")]); };
   plus("vect3d", 1, [rt(cubeC)], ["Coordonnées dans un cube", ["cube-milieu-arete", "cube-centre-face", "cube-centre"]]);
+  /* ---------- 07.12 nuit (/contenu, passe lycée FR ; À VALIDER) : automatismes repris en Tle (FR_SHOW[12], voir plus bas) : niveaux
+     propres à la Tle, formes existantes reprises par leur ctx (les plus exigeantes d'abord : calcul algébrique au service de
+     l'analyse de Tle) ---------- */
+  own("factor", { 1: [old("factor", 2, ["lettre2"]), old("factor", 2, ["carre2"]), old("factor", 2, ["diffcarres-inv", "diffcarres2"]), old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome"])],
+    2: [old("factor", 2, ["trinome-pos"]), old("factor", 2, ["methode"]), old("factor", 2, ["erreur-mise"]), old("factor", 2, ["diffcarres2"]), old("factor", 3, ["maximal"])],
+    3: [old("factor", 3, ["maximal-carre"]), old("factor", 3, ["maximal"]), old("factor", 3, ["binome-identite"]), old("factor", 3, ["cube"]), old("factor", 3, ["trinome-complete", "trinome-max"])] },
+    [["Facteur commun", ["nombre", "lettre", "lettre2", "erreur-mise", "parenthese", "maximal1", "maximal", "cube"]], ["Identité a² − b²", ["diffcarres", "diffcarres2", "diffcarres-inv", "erreur-id", "binome-identite"]], ["Carré parfait (a ± b)²", ["carre", "carre2", "maximal-carre"]], ["Trinôme : racines, méthode", ["trinome", "trinome-pos", "methode", "trinome-complete", "trinome-max", "erreur"]]],
+    ["Facteur commun, a² − b², carré parfait, trinôme", "Trinôme, méthode, erreur, a² − b², facteur commun", "Factorisation complète, (x − 5)² − 4, x³ − 4x, trinôme"]);
+  own("distrib", { 1: [old("distrib", 2, ["double"]), old("distrib", 1, ["double1"]), old("distrib", 2, ["double2"]), old("distrib", 3, ["deuxdev"])],
+    2: [old("distrib", 2, ["double2"]), old("distrib", 3, ["difference"]), old("distrib", 3, ["deuxdev"]), old("distrib", 2, ["erreur"]), old("distrib", 3, ["degre3"])],
+    3: [old("distrib", 3, ["degre3"]), old("distrib", 3, ["difference"]), old("distrib", 3, ["deuxdev"]), old("distrib", 2, ["erreur"])] },
+    [["Simple distributivité, erreur de signe", ["trinome", "erreur", "simple", "negatif", "lettre", "deuxsimples"]], ["Double distributivité", ["double", "double1", "double2", "deuxlettres"]], ["Développer et réduire une somme de produits", ["difference", "deuxdev", "troisdev", "dec-deux"]], ["Produit de degré 3", ["degre3"]]],
+    ["Double distributivité, différence de produits", "Différence de produits, erreur, degré 3", "Degré 3, différence de deux produits, erreur"]);
+  own("idrem", { 1: [old("idrem", 2, ["coef", "deuxlettres"]), old("idrem", 2, ["diff2"]), old("idrem", 2, ["erreur"]), old("idrem", 1, ["diff"])],
+    2: [old("idrem", 2, ["diff2"]), old("idrem", 2, ["coef", "deuxlettres"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"]), old("idrem", 3, ["mental"])],
+    3: [old("idrem", 3, ["racines"]), old("idrem", 3, ["mental"]), old("idrem", 3, ["diffcarres"]), old("idrem", 3, ["completer"])] },
+    [["(a + b)², (a − b)²", ["coef", "deuxlettres", "completer", "plus", "moins"]], ["(a + b)(a − b)", ["diff", "diff2", "diffcarres"]], ["Repérer une erreur", ["erreur"]], ["Calcul mental, radicaux", ["mental", "racines"]]],
+    ["(3x − 2)², (2x + 5)(2x − 5), erreur", "Identités avec coefficients, compléter un carré, erreur, calcul mental", "Radicaux, 51², (x + 6)² − (x − 2)², compléter"]);
+  own("eq2", { 1: [old("eq2", 1, ["x-facteur"]), old("eq2", 1, ["facteur-frac", "a-moins-x"]), old("eq2", 1, ["deux-facteurs"]), old("eq2", 1, ["carre-nul1"])],
+    2: [old("eq2", 2, ["facteur-positif"]), old("eq2", 2, ["ramener-x"]), old("eq2", 2, ["carre-nul"]), old("eq2", 2, ["erreur"]), old("eq2", 2, ["trois-facteurs"]), old("eq2", 2, ["difference-carres"])],
+    3: [old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["carre-ramener"]), old("eq2", 2, ["difference-carres"])] },
+    [["Produit nul : deux ou trois facteurs", ["x-facteur", "facteur-frac", "a-moins-x", "deux-facteurs", "trois-facteurs", "trois-mix", "facteur-positif"]], ["Se ramener à un produit nul (factoriser d'abord)", ["ramener-x", "difference-carres", "carre-ramener", "carre-nul1", "carre-nul", "simplifier-interdit"]], ["Repérer une erreur", ["erreur"]]],
+    ["x(x − 3) = 0, (2x − 1)(x + 4) = 0, carré nul", "Facteur toujours positif, ramener à 0, trois facteurs, a² − b², erreur", "Trois facteurs, ne pas diviser par x, carré à ramener"]);
+  own("puiss", { 1: [old("puiss", 1, ["prod", "quot", "pp"]), old("puiss", 1, ["signe"]), old("puiss", 2, ["negexp"]), old("puiss", 2, ["dix", "quotneg"])],
+    2: [old("puiss", 2, ["dix", "quotneg"]), old("puiss", 2, ["erreur"]), old("puiss", 3, ["decomp"]), old("puiss", 3, ["fracneg"]), old("puiss", 2, ["astuce"])],
+    3: [old("puiss", 3, ["mix"]), old("puiss", 3, ["sommeneg"]), old("puiss", 3, ["fracneg"]), old("puiss", 3, ["decomp"])] },
+    [["Règles de calcul (produit, quotient, puissance de puissance, puissance de 10)", ["prod", "quot", "pp", "dix", "quotneg", "mix", "erreur"]], ["Exposants négatifs, inverses ; signe", ["negexp", "fracneg", "sommeneg", "signe"]], ["Calcul astucieux, décomposition", ["astuce", "decomp"]]],
+    ["Produit, quotient, puissance de puissance, signe, exposant négatif", "Quotient de puissances, erreur, décomposition, (4/7)⁻³", "Puissances mêlées, 5⁻¹ + 2⁻², (4/7)⁻³, décomposition"]);
+  own("tabsignes", { 1: [old("tabsignes", 1, ["zero-affine", "signe-affine"]), old("tabsignes", 1, ["valeurs-ligne"]), old("tabsignes", 2, ["produit"]), old("tabsignes", 2, ["produit-negatif"])],
+    2: [old("tabsignes", 2, ["factoriser"]), old("tabsignes", 2, ["produit-negatif", "produit"]), old("tabsignes", 3, ["quotient"])],
+    3: [old("tabsignes", 3, ["quotient-negatif", "quotient"]), old("tabsignes", 3, ["ramener"]), old("tabsignes", 2, ["factoriser"])] },
+    [["Signe d'une fonction affine ; valeurs à placer", ["zero-affine", "signe-affine", "valeurs-ligne"]], ["Signe d'un produit", ["produit", "produit-negatif", "factoriser"]], ["Signe d'un quotient", ["quotient", "quotient-negatif"]], ["Se ramener à une comparaison à 0", ["ramener"]]],
+    ["Racine et signe d'une fonction affine, valeurs à placer, signe d'un produit", "Factoriser puis étudier le signe, produit, quotient", "Quotient négatif, se ramener à 0, factoriser"]);
   /* ---------- registres : niveaux de Tle (VARX), TECH et COMPS de Tle (accesseurs) ; notions retirées du catalogue de Tle ---------- */
   /* binom : doublon de binomiale (même intitulé « Loi binomiale ») ; ses formes sont reprises dans binomiale */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 12: ["binom", "autoea"] }); /* 07.12 soir : autoea (automatismes de l'épreuve anticipée) = 1re seulement */
+  /* 07.12 nuit (/contenu, passe lycée FR ; À VALIDER par l'enseignant) : automatismes repris en Tle (FR_SHOW[12]). Le programme de Tle
+     2019 n'a pas de liste d'automatismes ; on reprend le calcul algébrique dont les capacités attendues de Tle ont besoin à chaque
+     exercice : factoriser (terme prépondérant, Tle.AN.04 ; signe de f', AN.07), développer et identités remarquables (primitives,
+     intégrales, AN.17 et AN.21), équation produit nul et tableau de signes (variations, convexité, AN.07–AN.10), puissances
+     (écritures exponentielles, AN.13). Sans les statistiques (quartiles) : absentes de la Tle spécialité. Mesure (simulation
+     36 semaines, 5 graines) : faibles de Tle 37 → 68 % au 1er essai (rapport tools/archive/contenu_lycee_fr2_07-12.md). */
+  globalThis.FR_SHOW = Object.assign(globalThis.FR_SHOW || {}, { 12: ["factor", "distrib", "idrem", "eq2", "puiss", "tabsignes"] });
   globalThis.NOFR12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
   globalThis.TECH12 = T12; globalThis.COMPS12 = C12;
   globalThis.PRETFR12 = (globalThis.PRETFR12 || []).concat(Object.keys(L12).filter((id) => GEN[id]));
