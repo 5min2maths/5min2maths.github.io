@@ -204,6 +204,12 @@ function hintFit(h, q) {
    formes (relatifs, probabilités, critères de divisibilité…). Priorité : indice écrit dans la question > HINT_VAR > hintFit(HINTS).
    Une phrase de méthode, jamais la réponse ; les mêmes ctx servent en 9e, 10e, 11e, au Collège et en France. */
 const HINT_VAR = {
+  /* 07.12 nuit (testeur FR ronde 6, n° 8 : indice général hors sujet pour ces formes) */
+  eqfrac: [[/^diviser$/, "Divise les deux membres par le nombre devant la parenthèse, puis isole x."]],
+  relrep: [[/^v27-rel-(gauche|alti)$/, "Sur la droite graduée, la distance entre deux nombres est le plus grand moins le plus petit ; à gauche, on soustrait."],
+    [/^v27-rel-plongeurs$/, "Calcule d'abord la distance entre les deux nombres (le plus grand moins le plus petit), puis prends-en la moitié."],
+    [/^v27-rel-tiers$/, "Calcule la longueur du segment (le plus grand moins le plus petit), divise-la en parts égales, puis pars de l'extrémité gauche."],
+    [/^v27-(entre|voisin)$/, "Place les nombres sur une droite graduée et compte les entiers ; « strictement » exclut les bornes."]],
   /* 06.12 soir (/contenu, contrôle « rappel et indice adaptés à la technique », tools/archive/contenu_rappels_06-12.md) : indice général hors sujet pour ces formes */
   tabval: [[/^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/, "Linéaire : a = f(x) ÷ x, le même quotient dans tout le tableau. Affine : a = différence des images ÷ différence des x, et b = f(0)."],
     [/^(antecedent|deux-antecedents|antecedent-hors)$/, "Le nombre x qui a pour image k vérifie f(x) = k : résous cette équation."]],
