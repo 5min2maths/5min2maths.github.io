@@ -3546,6 +3546,74 @@ function frDefis(G) {
         FIG.plot([{ f }, { f: g }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6], label: "courbe et droite" }));
     });
   })();
+  /* ---------- liens compétence → formes, 2nde (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 2nde qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
+  if (typeof REF_FR !== "undefined") {
+    const F = {
+      "2nde.AU.19": { "absval": ["droite", "altitude", "temperature"], "ensembles": ["plus-grand-entier", "plus-petit-entier", "compte-ferme", "compte-ouvert"] },
+      "2nde.NC.03": { "ensembles": ["compte-ferme", "compte-ouvert", "plus-grand-entier", "plus-petit-entier", "distance"], "absval": ["droite", "distance-inf", "distance-sup", "milieu", "plus-proche", "calcul"] },
+      "2nde.NC.04": { "ensembles": ["ecrire-int", "union", "inter", "inter-compte", "inter-infini", "complement", "double-ineq"] },
+      "2nde.AN.03": { "fref": ["carre-lu", "inverse-lu", "racine-lue", "cube10", "carre-negatif"], "absval": ["image", "calcul", "eq-simple", "preimage", "verif"] },
+      "2nde.AN.13": { "fref": ["comparer-carres", "carre-inf", "carre-sup", "encadrement-carre", "encadrer-0"], "absval": ["eq-lin", "impossible", "isoler", "inequation", "distance-inf", "distance-sup"] },
+      "2nde.AN.04": { "fref": ["carre-egal", "carre-inf", "carre-sup", "inverse-inf", "inverse-sup", "racine-inf", "racine-sup"], "lectgraph": ["lire-antecedent", "nb-solutions", "zero", "nb-zeros", "signe-graph"] },
+      "2nde.AN.07": { "fref": ["carre-egal", "carre-droite", "carre-inf", "carre-sup", "inverse-inf", "inverse-sup", "inverse-droite", "racine-droite", "racine-inf", "racine-sup", "cube10", "racine-lue"] },
+      "2nde.AN.14": { "fref": ["comparer-carres", "comparer-inverses", "comparer-inverses-neg", "encadrement-carre", "encadrer-0", "encadrer-inverse"] },
+      "2nde.AP.03": { "algopy": ["affectations", "fonction", "remise"] },
+      "2nde.AP.05": { "algopy": ["boucle-for", "boucle-while", "syracuse", "suite"] },
+      "2nde.AP.06": { "algopy": ["fonction", "remise", "ecart", "suite"] },
+      "2nde.AP.07": { "algopy": ["ecart"], "stats": ["moyenne", "ecart-type", "ponderee-20", "transformation"] },
+      "2nde.AP.08": { "algopy": ["boucle-for", "boucle-while", "syracuse"] },
+      "2nde.AU.20": { "vect3e": ["lire"], "cart": ["v27-phare", "v27-cart-inv", "cart-n1-0", "cart-n2-0"] },
+      "2nde.AU.22": { "cart": ["nature10", "equidistant"] },
+      "2nde.GE.04": { "cart": ["cart-n1-0", "cart-n2-0", "v27-cart-inv", "v27-phare", "symetrique", "partage", "parallelogramme", "equidistant", "nature10"] },
+      "2nde.GE.07": { "vect3e": ["parallelogramme", "combinaison", "point-image", "parametre", "norme"], "cart": ["parallelogramme", "nature10", "symetrique", "equidistant", "partage"] },
+      "2nde.AU.01": { "compdiff": ["diff-fractions", "diff-identite", "quotient-puissances", "racines-carres", "diff-carre", "grandes-puissances", "diff-fractions-n"] },
+      "2nde.NC.10": { "compdiff": ["quotient-ventes", "quotient-villes", "quotient-visites", "evolutions"], "tauxevol": ["taux-deux-valeurs", "quotient", "cm-vers-taux"] },
+      "2nde.NC.05": { "decarr": ["enc10", "balayage"] },
+      "2nde.NC.06": { "decarr": ["arr10", "cs10", "csn10"] },
+      "2nde.AU.09": { "distrib": ["simple", "negatif", "lettre", "double", "double1", "double2", "deuxdev", "difference", "erreur", "v27-dist-aire", "v27-dist-moins", "degre3"], "idrem": ["plus", "moins", "diff", "erreur", "coef", "deuxlettres", "diff2", "v27-idrem-carre", "v27-idrem-trou", "mental", "racines"], "factor": ["nombre", "carre", "diffcarres", "erreur-id", "maximal1", "lettre2", "carre2", "diffcarres-inv", "diffcarres2", "parenthese", "erreur-mise"] },
+      "2nde.NC.09": { "factor": ["maximal", "maximal-carre", "binome-identite", "cube"], "distrib": ["degre3", "deuxdev", "difference"], "idrem": ["completer", "diffcarres"], "eq2fact": ["carre-desordre", "carres-egaux", "facteur-commun", "frac-coef", "evidence", "evidence-frac"] },
+      "2nde.GE.08": { "droites": ["deux-points10", "cartesienne-reduite", "vecteur-directeur", "point-sur-droite", "bougie", "taxi"] },
+      "2nde.GE.09": { "droites": ["pente-lue10", "vecteur-directeur", "cartesienne-reduite"] },
+      "2nde.GE.11": { "droites": ["aligne10", "point-sur-droite"], "vect3e": ["alignement", "determinant"] },
+      "2nde.GE.12": { "droites": ["para-secantes10", "parallele"] },
+      "2nde.NC.12": { "eq1": ["simple", "negatif", "fraction", "deuxcotes", "a-sur-x", "ax-frac", "decimaux", "parentheses", "carres-elimines", "erreur", "identites", "lit-a", "lit-b", "lit-d", "parametre"], "ineq1": ["ax-b", "coef-negatif", "deux-membres", "droite-graduee", "entier", "tester"], "eq2fact": ["direct", "direct-frac", "direct-plus", "diffcarres1", "carre-egal", "carre-parfait"] },
+      "2nde.NC.11": { "ineq1": ["budget", "moyenne", "tarifs"] },
+      "2nde.AN.01": { "fimg": ["appartient10", "coord10", "image-poly", "ordonnee-origine", "preimage-aff", "preimage-carre", "image-racine", "compose", "parametre", "erreur"] },
+      "2nde.AU.11": { "formule": ["droite", "duree", "electricite", "force", "milieu", "moyenne", "pression", "rectangle", "vitesse", "erreur"] },
+      "2nde.NC.08": { "formule": ["acceleration", "chaleur", "cone", "disque", "gaz", "temperature", "triangle", "chute", "cinetique", "lentille", "puissance", "pythagore", "sphere"] },
+      "2nde.NC.02": { "fracops": ["irreductible10"] },
+      "2nde.NC.07": { "fracops": ["priorite", "produit", "quotient", "diff-negative", "parenthese", "carre", "fraction-etagee"], "puiss": ["prod", "quot", "pp", "signe", "negexp", "dix", "quotneg", "decomp", "fracneg", "mix", "sommeneg", "astuce"] },
+      "2nde.AU.24": { "statfreq": ["angle", "angle-vers-pourcent", "angle-vers-effectif", "cumule", "frequence-cumulee", "tableau"], "lectgraph": ["lire-image", "valeur-max", "valeur-min", "ordonnee", "decroissance"] },
+      "2nde.AN.06": { "lectgraph": ["f-egal-g", "f-sup-g", "f-de-f"] },
+      "2nde.AN.08": { "tabvar": ["croissante", "decroissante", "comparer", "image-intervalle"], "lectgraph": ["variations", "decroissance", "symetrie"] },
+      "2nde.AN.09": { "tabvar": ["maximum", "minimum", "extremum-partiel"], "lectgraph": ["valeur-max", "valeur-min", "max-intervalle", "min-intervalle", "max-local"] },
+      "2nde.AN.12": { "tabvar": ["optim10", "nb-solutions", "nb-solutions-partiel", "zeros"] },
+      "2nde.AU.06": { "ordgr": ["verifier", "vraisemblance", "essence", "partage"] },
+      "2nde.SP.01": { "pct": ["pc-partie", "pc-prop", "pc-tout", "pc-prop-prop", "erreur"], "statfreq": ["effectif", "freq10", "frequence", "mode-20", "cumul-20"] },
+      "2nde.SP.02": { "tauxevol": ["pourcentage-de-pourcentage"], "pct": ["pc-prop-prop", "pc-depart", "pc-evol"] },
+      "2nde.AU.27": { "proba": ["p-intervalle", "p-contraire", "p-card"] },
+      "2nde.SP.07": { "probcond": ["conditionnelle", "marginale", "case-manquante"] },
+      "2nde.SP.08": { "probcond": ["case-manquante", "marginale"] },
+      "2nde.SP.11": { "probcond": ["conditionnelle", "pab-tableau", "pba-tableau", "definition"] },
+      "2nde.SP.12": { "probcond": ["arbre-inter", "definition"] },
+      "2nde.SP.13": { "probcond": ["arbre-inter"] },
+      "2nde.SP.14": { "probcond": ["faux-positifs", "pba-tableau", "pab-tableau"] },
+      "2nde.AU.26": { "quartiles": ["boite", "lecture-boite", "eiq", "eiq-15"] },
+      "2nde.SP.06": { "stats": ["ecart-type", "decalage-sigma", "transformation"], "quartiles": ["eiq", "boite", "lecture-boite", "eiq-15", "valeur-extreme"] },
+      "2nde.SP.05": { "stats": ["classes-moy", "classe-mediane", "ponderee-20", "mediane-tableau", "moyenne", "mediane-impair", "mediane-pair", "mode", "mode-20", "note-manquante-20", "decalage-moyenne"] },
+      "2nde.SP.03": { "tauxevol": ["taux-deux-valeurs", "valeur-initiale", "cm-vers-taux", "taux-vers-cm", "quotient"] },
+      "2nde.SP.04": { "tauxevol": ["successives", "reciproque", "repetees", "taux-inconnu"] },
+      "2nde.AU.21": { "valnum": ["aire", "perim", "geo10", "trapeze", "carre", "cube"] },
+      "2nde.GE.02": { "vect3e": ["lire", "ab", "point-image"] },
+      "2nde.GE.03": { "vect3e": ["chasles", "combinaison", "parallelogramme"] },
+      "2nde.GE.05": { "vect3e": ["alignement", "determinant", "parametre", "parallelogramme"] },
+      "2nde.GE.06": { "vect3e": ["chasles", "combinaison", "parallelogramme", "point-image", "parametre"] },
+    };
+    const Q = {};
+    REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
+    REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
+  }
+  /* fin liens 2nde */
   /* ---------- registres : niveaux de 2nde (VARX), TECH et COMPS de 2nde (accesseurs) ; notions retirées du catalogue de 2nde ---------- */
   /* doublons d'une notion de 2nde gardée (fractions → fracops ; fraction d'une quantité, % → pct ; évolutions → tauxevol ; inéquations →
      ineq1 ; racine et inverse → fref ; vecteurs → vect3e ; probabilités → proba, probcond ; linéaire → affine ; volumes → ucomp) ou
@@ -4214,6 +4282,68 @@ function frDefis(G) {
     }
     ORDRE.FR = ORDRE.FR || {}; ORDRE_THEME.FR = ORDRE_THEME.FR || {}; ORDRE.FR.autoea = 999; ORDRE_THEME.FR.autoea = "2AU"; /* en tête de la 1re (rangs ≥ 1000), chapitre « Automatismes » */
   }
+  /* ---------- liens compétence → formes, 1re (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 1re qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
+  if (typeof REF_FR !== "undefined") {
+    const F = {
+      "1re.AU.05": { "eq2": ["a-moins-x", "carre-nul1", "construire1", "deux-facteurs", "facteur-frac", "x-facteur", "carre-nul", "construire-eq", "difference-carres", "erreur", "facteur-positif", "ramener-x", "trois-facteurs", "carre-ramener", "construire", "pas-zero", "simplifier-interdit", "trois-mix"], "eq2fact": ["diffcarres1", "direct", "direct-frac", "direct-plus", "evidence", "carre-egal", "carre-parfait", "evidence-frac", "ramener-zero", "carres-egaux", "facteur-commun", "facteur-num"] },
+      "1re.AU.06": { "affzero": ["signe+", "signe-", "zerofrac", "produit", "produit-negatif", "large", "factoriser", "fg"], "ineq2": ["produit", "diff-carres", "carre-borne"], "eq2": ["facteur-positif"] },
+      "1re.AL.07": { "ineq2": ["produit", "coef-a", "diff-carres", "carre-borne", "carre-parfait", "erreur", "f-g", "compte-entiers", "rectangle", "delta-negatif"], "affzero": ["produit", "produit-negatif", "factoriser", "quotient", "quotient-negatif", "develop", "ramener", "trottinette"] },
+      "1re.GE.06": { "cercle": ["cercle-eq", "cercle-passe", "cercle-diametre", "cercle-position", "cercle-droite", "cercle-axe"] },
+      "1re.GE.07": { "cercle": ["cercle-centre", "cercle-rayon", "cercle-dev", "cercle-dev-centre", "cercle-nature"] },
+      "1re.GE.08": { "cercle": ["cercle-position", "cercle-droite", "cercle-axe", "cercle-diametre"], "droitenorm": ["mediatrice", "hauteur", "tangente-cercle", "perpendiculaire"], "pscal": ["coordonnees", "nature-uv-plan", "orthogonal", "norme-angle"] },
+      "1re.AU.16": { "probcond": ["arbre-conditionnelle", "arbre-contraire-conditionnelle", "arbre-inter", "arbre-intersection", "case-manquante", "conditionnelle", "marginale", "pab-tableau", "pba-tableau"], "condbayes": ["arbre-contraire", "arbre-produit", "boulangerie-cond", "depistage-cond", "lycee-cond", "ski-cond", "usine-cond", "tableau-colonne-lunettes", "tableau-colonne-sport", "tableau-colonne-transport", "tableau-lunettes", "tableau-sport", "tableau-transport"] },
+      "1re.AU.17": { "probcond": ["definition", "pab-tableau", "pba-tableau", "arbre-inter", "faux-positifs"], "condbayes": ["definition", "definition-b", "depistage-inverse", "lycee-inverse", "retard-inverse", "usine-inverse"] },
+      "1re.SP.01": { "probcond": ["arbre-totale", "faux-positifs"], "condbayes": ["probas-totales-defaut", "probas-totales-retard", "probas-totales-tennis", "boulangerie-totales", "depistage-totales", "retard-totales", "ski-totales", "usine-totales", "urne-second", "depistage", "retard", "ski", "usine", "boulangerie-retrouver", "depistage-retrouver", "retard-retrouver", "usine-retrouver", "machines-ampoules", "machines-pièces", "machines-téléphones", "trois-machines", "test-allergie", "test-maladie", "test-virus"] },
+      "1re.SP.02": { "condbayes": ["independance-inter", "independance-union", "independance-inconnue"] },
+      "1re.GE.04": { "droitenorm": ["normal-c", "normal-m", "directeur", "mediatrice", "perpendiculaire", "hauteur", "tangente-cercle"] },
+      "1re.GE.05": { "droitenorm": ["projete", "projete-directeur"] },
+      "1re.AU.11": { "droites": ["b-lu", "expression-lue", "graphe", "pente", "vecteur-directeur", "cartesienne-reduite"] },
+      "1re.AU.12": { "droites": ["pente", "pente-fraction", "point-sur-droite", "parallele", "systeme", "bougie", "taxi"] },
+      "1re.AL.09": { "trinfact": ["coef-a", "discriminant", "zero-fraction", "deux-fractions", "double-coef", "double", "unitaire", "zeros"], "eq2fact": ["trinome-simple", "trinome", "methode", "carre-desordre", "erreur", "frac-coef"], "eq2disc": ["viete", "racines", "racines-a", "developper"] },
+      "1re.AL.08": { "trinfact": ["reconstruire", "zeros", "unitaire", "coef-a", "double"] },
+      "1re.AL.10": { "eq2disc": ["delta", "delta-negatif", "formule-entiers", "nb-solutions", "ramener1", "delta-nul", "formule-a", "parametre-b", "ramener", "parametre", "parametre-a"], "f2formes": ["canon-dev", "fact-sommet", "lire-k", "sommet-canon", "fact-k", "canon-zeros", "fact-dev", "canonique-lue"], "optim": ["cout", "recette", "rect", "benefice", "jet", "nombres", "vertical", "prix", "verger", "sommet-x", "sommet-canon", "sommet-frac"], "f2": ["zeros", "zeros-lus", "ordonnee", "equation-a", "a-sommet-point", "a-zeros-f0", "zeros-sommet", "tangent-axe"] },
+      "1re.AN.10": { "variations": ["racine-double", "cubique-symetrique"], "f2": ["max", "min", "sommet-canon", "sommet-lu", "axe-sym", "canonique-lue", "sommet-dev", "sommet-frac"], "f2formes": ["axe-sym", "sommet-canon", "fact-sommet", "sommet-frac"] },
+      "1re.AN.14": { "expderiv": ["modele-valeur", "decroissance-cafe", "decroissance-radioactif", "decroissance-medicament"], "suitegeo": ["capital", "decote", "medicament", "radio", "commune", "glacier", "lac", "placements"] },
+      "1re.AN.12": { "expderiv": ["eax", "somme", "produit", "tangente-0", "valeur-0", "minimum", "extremums-trinome", "maximum-valeur", "maximum-x"] },
+      "1re.AN.13": { "expderiv": ["modele-valeur", "valeur-0", "decroissance-cafe", "decroissance-radioactif", "decroissance-medicament"] },
+      "1re.AU.08": { "lectgraph": ["lire-antecedent", "nb-solutions", "nb-zeros", "zero", "f-egal-g", "f-sup-g", "f-de-f"] },
+      "1re.AU.09": { "lectgraph": ["signe-graph", "decroissance", "variations", "valeur-max", "valeur-min", "max-local", "min-intervalle"] },
+      "1re.AU.13": { "lectgraph": ["valeur-max", "valeur-min", "lire-antecedent"], "quartiles": ["lecture-boite", "boite"], "stats": ["mediane-tableau", "mode-20"] },
+      "1re.AU.14": { "lectgraph": ["variations", "signe-graph"], "quartiles": ["boite", "lecture-boite", "valeur-extreme"] },
+      "1re.AU.15": { "stats": ["decalage-moyenne", "mediane-impair", "mediane-pair", "mediane-tableau", "note-manquante-20", "ponderee-20", "ecart-type", "transformation", "decalage-sigma"], "quartiles": ["etendue", "mediane-paire", "q1", "quartile-Q1", "quartile-Q3", "mediane-effectifs", "salaires", "eiq", "eiq-15", "mediane-ajout"] },
+      "1re.AN.02": { "nbderive": ["vitesse-instantanee", "pente-parabole", "derivee-nulle", "tangente-lue"], "tangente": ["donnees", "point-pente", "tangente-qcm-formule"] },
+      "1re.AN.03": { "nbderive": ["tangente-lue", "eq-tangente-val", "taux-h", "definition-x2", "definition-x2b", "definition-inverse", "pente-parabole", "derivee-nulle"] },
+      "1re.AN.04": { "tangente": ["donnees", "ordonnee-origine", "parabole", "tangente-qcm-formule", "cubique", "hyperbole", "point-pente", "tangentes-origine"] },
+      "1re.AN.05": { "tangente": ["approx-racine"] },
+      "1re.AN.08": { "optim": ["cout", "recette", "rect", "benefice", "jet", "nombres", "vertical", "prix", "verger"] },
+      "1re.AN.09": { "variations": ["somme-inverse-val", "somme-inverse-abs", "parametre-extremum"], "posrelc": ["affine-diff", "intersection", "parabole-droite", "x2-droite", "deux-paraboles", "parametre-m", "cubique-signe", "tangente-recoupe"] },
+      "1re.AN.07": { "variations": ["cubique-symetrique", "decroissance", "racine-double", "cubique-max", "degre4", "parametre-extremum", "rationnelle-min", "somme-inverse-val"] },
+      "1re.SP.03": { "probarbre": ["urne-deux-couleurs", "urne-sans-remise", "deux-urnes-de", "deux-urnes-piece", "second-tirage", "trois-meme-couleur", "serie-parallele-alarme", "serie-parallele-circuit", "serie-parallele-reseau", "exactement-une"] },
+      "1re.SP.04": { "probarbre": ["bernoulli-aucun", "bernoulli-tous", "bernoulli-au-moins", "bernoulli-exactement", "premier-succes-archere", "premier-succes-basket", "premier-succes-de", "au-moins-un-archer", "au-moins-un-feux-rouges", "au-moins-un-graines"] },
+      "1re.GE.01": { "pscal": ["orthogonal", "norme-angle", "cosinus", "al-kashi", "norme-somme", "nature-uv-plan"] },
+      "1re.GE.02": { "pscal": ["coordonnees", "projection", "polarisation", "developper", "projete"] },
+      "1re.GE.03": { "pscal": ["al-kashi", "cosinus", "projete", "orthogonal", "norme-somme"] },
+      "1re.AL.01": { "suitedef": ["explicite", "explicite-quotient", "recurrence", "recurrence-n", "motif", "difference", "puissance", "sens-variation"] },
+      "1re.AL.02": { "suitedef": ["cerfs", "mediatheque", "asso", "motif"], "suitearith": ["club", "livret", "plante", "citerne", "forfaits", "stock"], "suitegeo": ["capital", "decote", "medicament", "radio", "commune", "glacier", "lac", "placements"] },
+      "1re.AL.03": { "suitedef": ["explicite", "explicite-quotient", "recurrence", "recurrence-n", "puissance", "algo-seuil", "point-fixe"], "suitearith": ["u0-r", "u1-r", "deux-termes", "graphique"], "suitegeo": ["u0-q", "u1-q", "retour-u0"] },
+      "1re.AL.04": { "suitearith": ["formule-u0", "formule-u1", "rang", "u0-deux-termes", "systeme", "u0-r", "u1-r", "deux-termes"], "suitegeo": ["formule-geo", "q-deux-termes", "u0-q-positive", "taux-raison", "u0-q", "u1-q"] },
+      "1re.AL.05": { "suitearith": ["club", "livret", "plante", "citerne", "forfaits", "stock"], "suitegeo": ["capital", "decote", "medicament", "radio", "commune", "glacier", "lac", "placements", "taux-raison"] },
+      "1re.AL.06": { "suitedef": ["conjecture-limite", "point-fixe", "algo-seuil"] },
+      "1re.AU.01": { "tauxevol": ["hausse", "baisse", "avant-hausse", "avant-baisse", "taux-vers-cm", "valeur-initiale", "quotidien", "repetees"] },
+      "1re.AU.02": { "tauxevol": ["taux-deux-valeurs", "cm-vers-taux", "taux", "quotient", "erreur", "pourcentage-de-pourcentage", "taux-inconnu"] },
+      "1re.AN.15": { "trigrad": ["point", "deg-rad", "rad-deg", "mesure-principale", "associe-quadrant"] },
+      "1re.AN.16": { "trigrad": ["associe-cos", "associe-sin", "valeur-cos", "valeur-sin", "lecture-cos", "lecture-sin", "pythagore-cos", "pythagore-sin", "somme", "associe-quadrant"] },
+      "1re.SP.05": { "vaesp": ["p-x-inf", "loi-manquante"] },
+      "1re.SP.06": { "vaesp": ["jeu-de", "kermesse", "urne-esperance", "ecart-type-ticket"] },
+      "1re.SP.07": { "vaesp": ["loi-manquante", "p-x-inf", "jeu-de", "valeur-inconnue"] },
+      "1re.SP.08": { "vaesp": ["esperance", "variance", "ecart-type", "lineaire-E", "lineaire-V", "transformation-E", "transformation-s", "ecart-type-ticket"] },
+      "1re.SP.09": { "vaesp": ["jeu-equitable", "urne-equitable", "kermesse", "urne-esperance", "valeur-inconnue"] },
+    };
+    const Q = {};
+    REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
+    REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
+  }
+  /* fin liens 1re */
   /* ---------- registres : niveaux de 1re (VARX), TECH et COMPS de 1re (accesseurs) ; notions retirées du catalogue de 1re ---------- */
   /* doublons d'une notion de 1re gardée (évolutions → tauxevol ; probabilités totales → condbayes ; variable aléatoire → vaesp) ou
      contenus de 2nde sans capacité propre en 1re (pourcentages, puissances, fractions, images, inéquations du 1er degré, comparer) */
