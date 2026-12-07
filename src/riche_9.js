@@ -38,6 +38,7 @@ const RICHU = (() => {
     return X({ id: o.id, lv: o.lv || 2, titre: o.titre || "Vrai ou faux ?", q: o.q || "Pour chaque affirmation, dis si elle est vraie ou fausse, puis justifie (un calcul, un exemple ou un contre-exemple).",
       parts: L.map((x) => ({ label: "« " + x[0] + " »", pts: 1 })), sol: ul(L.map((x) => "<b>" + (x[1] ? "Vrai" : "Faux") + ".</b> " + x[2])), chk: L.map((x) => [typeof x[1] === "boolean", "VF booléen"]), vals: [] }); };
   const two = (n) => (n < 10 ? "0" : "") + n;
+  globalThis.RICHH = { X, ul, tab, who, N, A, pk, sh, u }; /* 07.12 nuit (/contenu) : outils prêtés aux versions françaises des sujets riches (frRichEx, src/fr_college.js) */
   const hm = (m) => Math.floor(m / 60) + " h " + two(m % 60);
   const dur = (m) => (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + two(m % 60) + " min" : "") : m + " min");
   const fmt = (v) => String(r6(v)).replace(".", ",");

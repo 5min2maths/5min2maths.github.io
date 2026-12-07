@@ -26,6 +26,9 @@ function richOkFR(f, profile) {
   for (const sd of [1, 2, 3]) { R.seed(sd); let x; try { x = f(); } catch (e) { return false; } if (!cat.has(x.id) || horsFRTexte(g, qTextAll(x))) return false; }
   return true;
 }
+/* 07.12 nuit (/contenu, décision n° 5 de l'enseignant) : exercice d'une banque riche, version française pour un profil
+   français (frRichEx, src/fr_college.js : contexte, vocabulaire, classe minimale ; null = pas au programme de la classe). */
+const richFn = (ch, kind, k) => { const f = RICH[ch][kind === "raison" ? "raison" : "ex"][k]; return typeof frRichEx === "function" ? frRichEx(ch, kind, k, f) : f; };
 function richPlan(ch, ids, level) {
   const C = RICH[ch], items = [], mine = C.ids.filter((id) => ids.includes(id));
   const prof = typeof state !== "undefined" && state && state.profile;
@@ -38,12 +41,12 @@ function richPlan(ch, ids, level) {
      manque des exercices riches : exercices ordinaires (Engine) sur les notions choisies, comme le sujet sans banque. */
   /* 30.11 soir : un exercice riche hors programme de la classe (HORS_CO : tangente en 11e) n'est pas tiré */
   const horsR = (x) => !!(prof && Engine.horsCO && Engine.horsCO({ profile: prof }, x.id, x));
-  const probe = (arr, kind) => arr.map((f, k) => { R.seed(1); const x = f(); return { k, id: x.id, lv: x.lv, kind, ok: ids.includes(x.id) && richOkFR(f, prof) && !horsR(x) }; }).filter((x) => x.ok);
+  const probe = (arr, kind) => arr.map((f0, k) => { const f = richFn(ch, kind, k); if (!f) return null; R.seed(1); const x = f(); return { k, id: x.id, lv: x.lv, kind, ok: ids.includes(x.id) && richOkFR(f, prof) && !horsR(x) }; }).filter((x) => x && x.ok);
   let ex = probe(C.ex, "ex");
   if (ex.filter((x) => lvOk(x.lv)).length >= Math.min(3, ex.length)) ex = ex.filter((x) => lvOk(x.lv));
   R.seed(mockSeed()); // tirage des exercices : un sujet différent à chaque fois
   /* 26.11 p3 (n° 3) : pas deux exercices de la même scène, et une scène vue ces 7 derniers jours en dernier recours */
-  const scOf = (x) => { try { R.seed(1); return sceneKey(C.ex[x.k]()); } catch (e) { return null; } };
+  const scOf = (x) => { try { R.seed(1); return sceneKey(richFn(ch, "ex", x.k)()); } catch (e) { return null; } };
   const shuf = shuffle(ex), fresh = shuf.filter((x) => !sceneStale(typeof state !== "undefined" ? state : null, scOf(x))), exB = [];
   R.seed(mockSeed());
   for (const x of fresh.concat(shuf.filter((y) => !fresh.includes(y)))) { const k = scOf(x); if (exB.length < 3 && !(k && exB.some((y) => scOf(y) === k))) exB.push(x); }
@@ -118,7 +121,7 @@ const paperTxt = (t) => typeof t !== "string" ? t : t
 const paperQ = (q) => (q && typeof q === "object" ? { ...q, q: paperTxt(q.q), parts: Array.isArray(q.parts) ? q.parts.map((x) => ({ ...x, label: paperTxt(x.label) })) : q.parts } : q);
 function mockQuestions() {
   return state.mock.items.map((it) => {
-    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = paperQ(moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]())); return { ...it, id: q.id, q, pts: q.pts }; }
+    if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = paperQ(moneyQ(richFn(it.rich, it.kind, it.k)())); return { ...it, id: q.id, q, pts: q.pts }; }
     let q = Engine.make(state, it.id, it.d, it.seed);
     /* 07.12 (testeur France « Je prépare », 4e ronde, n° 9 : « C. Raisonnement » fait d'une question ordinaire dans 90 sujets
        sur 228) : si le « Vrai ou faux » est impossible sur cette question, autres graines puis autres notions du sujet. */
@@ -136,7 +139,7 @@ function mockQuestions() {
    une scène vue ces 7 derniers jours si possible ; les scènes du sujet sont notées pour le défi et la veille. */
 function mockDistinct(items) {
   const seen = new Set(), scenes = new Set();
-  for (const it of items) if (it.rich && RICH[it.rich]) { try { R.seed(it.seed); const k = sceneKey(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]()); if (k) scenes.add(k); } catch (e) { /* exercice sans scène */ } }
+  for (const it of items) if (it.rich && RICH[it.rich]) { try { R.seed(it.seed); const k = sceneKey(richFn(it.rich, it.kind, it.k)()); if (k) scenes.add(k); } catch (e) { /* exercice sans scène */ } }
   const res = items.map((it) => {
     if (it.rich || !it.id) return it;
     for (let t = 0; t < 15; t++) {

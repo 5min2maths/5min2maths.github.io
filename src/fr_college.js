@@ -675,3 +675,61 @@ globalThis.REF_FR_COURT = {
   "6e.EG.16": "Calculer un angle d'un triangle", "6e.EG.17": "Les médiatrices d'un triangle", "6e.EG.19": "Le symétrique d'un point",
   "6e.EG.20": "Propriétés de la symétrie axiale",
 };
+
+// ---------- 07.12 nuit (/contenu, décision n° 5 de l'enseignant) : sujets riches suisses (banques « (9e) », « (10e) ») servis en France ----------
+// Maths au programme de la classe française : version française (contexte, vocabulaire, euros, notes sur 20) ; sinon l'exercice
+// n'est pas tiré (FR_RICH_MIN : classe française minimale, 6 = 6e … 9 = 3e ; le lycée reçoit tout, en révision). Lu par richFn
+// (src/sujet.js). Suisse inchangée : fichier chargé en France seulement, et profil vérifié à l'appel (pages de test).
+const FR_RICH_MIN = { geo9E2: 7, geo9R1: 7, dec9E2: 7, dec9R1: 7, frac9E1: 7, frac9R0: 7, frac9E3: 8, frac10E1: 8, frac10E2: 8, frac10R1: 8,
+  transf9E1: 8, transf9E2: 8, transf9E3: 8, transf9R1: 8, rel10E1: 8, diagrE1: 8, diagrR0: 8, prop9E3: 9, prop10E3: 9, transf10E1: 9, transf10E3: 9, transf10R0: 9 };
+const FR_RICH_W = [[/\bCHF\b/g, "€"] /* avant le contrôle des sujets « change CHF ↔ € » (horsCO, src/engine.js), qui gardent « EUR » */, [/arrondissant chaque prix au franc/g, "arrondissant chaque prix à l'euro"], [/Justifie \(PPMC\)\./g, "Justifie (plus petit multiple commun)."],
+  [/\b([Ll])e rabais\b/g, "$1a remise"], [/\bun rabais\b/g, "une remise"], [/\bRabais\b/g, "Remise"], [/\brabais\b/g, "remise"], [/\bcourse d'école\b/g, "sortie scolaire"]];
+function frRichQ(q) {
+  const t = (s) => (typeof s === "string" ? FR_QWORDS.concat(FR_RICH_W).reduce((a, [re, by]) => a.replace(re, by), s) : s);
+  return q && typeof q === "object" ? { ...q, titre: t(q.titre), q: t(q.q), sol: t(q.sol), parts: Array.isArray(q.parts) ? q.parts.map((p) => ({ ...p, label: t(p.label) })) : q.parts } : q;
+}
+const FR_RICH_EX = (() => {
+  const r6 = (v) => Math.round(v * 1e6) / 1e6, sum = (a) => a.reduce((x, y) => x + y, 0);
+  return {
+    /* 10e · relatifs : altitude (Genève et sommets valaisans → Chamonix et sommets français) */
+    rel10E0: () => { const { X, ul, N, A, pk, u } = RICHH, T0 = pk([6, 9, 12]), a1 = pk([1700, 2200, 2700]), [mt, S] = pk([["du mont Blanc", 4806], ["du mont Maudit", 4465], ["de la Barre des Écrins", 4102], ["de l'Aiguille Verte", 4122]]),
+        t1 = r6(T0 - (0.6 * (a1 - 1000)) / 100), tS = r6(T0 - (0.6 * (S - 1000)) / 100), z = 1000 + (T0 / 0.6) * 100;
+      return X({ id: "rel", lv: 1, titre: "Il fait plus froid en altitude",
+        q: "À Chamonix (altitude " + N(1000) + " m), il fait " + M(N(T0) + u("°C")) + ". En montagne, la température baisse d'environ " + M("0{,}6" + u("°C")) + " chaque fois qu'on monte de 100 m. Le téléphérique le plus proche a coûté " + pk([12, 25, 40]) + " millions d'euros.",
+        parts: [{ label: "Quelle température fait-il à " + N(a1) + " m d'altitude ?", pts: 2 }, { label: "Quelle température fait-il au sommet " + mt + " (" + N(S) + " m) ? Arrondis au dixième.", pts: 2 }, { label: "À quelle altitude fait-il 0 °C ?", pts: 1 }, { label: "Quel est l'écart de température entre Chamonix et le sommet ?", pts: 1 }],
+        sol: ul(["On monte de " + N(a1 - 1000) + " m : " + M(T0 + " - " + N((a1 - 1000) / 100) + " \\times 0{,}6 = " + N(t1)) + " °C.", M(T0 + " - " + N((S - 1000) / 100) + " \\times 0{,}6 \\approx " + A(tS, 1)) + " °C.", "Il faut perdre " + T0 + " °C : " + M(T0 + " : 0{,}6 = " + N(T0 / 0.6)) + " fois 100 m, donc " + M(N(1000) + " + " + N(z - 1000) + " = " + N(z)) + " m. Le prix du téléphérique ne sert à rien.", M(T0 + " - (" + A(tS, 1) + ") = " + A(T0 - tS, 1)) + " °C."]),
+        chk: [[tS < 0 && t1 !== 0, "signes"]], vals: [t1, tS, z, T0 - tS] }); },
+    /* 10e · pourcentages : TVA suisse (8,1 %) → TVA française (20 %), HT / TTC */
+    prop10E1: () => { const { X, ul, N, pk, u } = RICHH, E = (v) => M(N(v) + u("€")), P = pk([240, 380, 520]), ttc = r6(P * 1.2), s = pk([15, 20, 30]), sold = r6(P * (1 - s / 100)), Qn = pk([150, 200, 250]), orig = Qn / 1.25, dbl = r6(P * 0.96);
+      return X({ id: "pctvar", lv: 2, titre: "Prix et pourcentages", q: "Un vélo coûte " + E(P) + " hors taxes (HT). La TVA est de " + M("20\\,\\%") + ".",
+        parts: [{ label: "Quel est son prix TTC (toutes taxes comprises) ? Par quel nombre multiplie-t-on ?", pts: 2 }, { label: "En solde, le prix HT baisse de " + s + " %. Quel est le nouveau prix HT ?", pts: 1 }, { label: "Après une hausse de 25 %, un casque coûte " + E(Qn) + ". Quel était son prix avant la hausse ?", pts: 2 }, { label: "Le prix HT du vélo augmente de 20 %, puis baisse de 20 %. Revient-il à " + E(P) + " ? Calcule.", pts: 1 }],
+        sol: ul([M(P + " \\times 1{,}2 = " + N(ttc)) + " € (100 % + 20 % = 120 %).", M(P + " \\times " + N(1 - s / 100) + " = " + N(sold)) + " €.", M(Qn + " : 1{,}25 = " + N(orig)) + " € (et non " + Qn + " − 25 %, car les 25 % portaient sur l'ancien prix).", M(P + " \\times 1{,}2 \\times 0{,}8 = " + P + " \\times 0{,}96 = " + N(dbl)) + " € : non, il a baissé de 4 %."]),
+        chk: [[Math.abs(orig * 1.25 - Qn) < 1e-9, "inverse"], [dbl < P, "baisse"]], vals: [ttc, sold, orig, dbl] }); },
+    /* diagrammes : notes suisses (1 à 6, « test ») → notes sur 20, « contrôle » */
+    diagrE1: () => { const { X, ul, tab, N, A } = RICHH, notes = [6, 8, 10, 12, 14, 16, 18]; let e; do e = notes.map(() => R.int(0, 6)); while (sum(e) < 16 || sum(e) > 26 || e[0] + e[1] === 0 || e.slice(2).every((x) => !x));
+      const n = sum(e), S = sum(notes.map((x, i) => x * e[i])), ok = sum(e.slice(2)), list = []; notes.forEach((x, i) => { for (let k = 0; k < e[i]; k++) list.push(x); }); const med = n % 2 ? list[(n - 1) / 2] : (list[n / 2 - 1] + list[n / 2]) / 2;
+      return X({ id: "diagr", lv: 2, titre: "Les notes du contrôle", q: "Voici les notes (sur 20) d'une classe à un contrôle." + tab(["note", ...notes.map(String)], [["effectif", ...e.map(String)]]),
+        parts: [{ label: "Combien d'élèves ont passé le contrôle ?", pts: 1 }, { label: "Calcule la moyenne de la classe (au centième).", pts: 2 }, { label: "Quel pourcentage des élèves a obtenu au moins 10 ? (au dixième)", pts: 1 }, { label: "Quelle est la médiane ? Explique comment tu la trouves.", pts: 2 }],
+        sol: ul([M(e.join(" + ") + " = " + n) + " élèves.", M("\\frac{" + notes.map((x, i) => (e[i] ? e[i] + " \\times " + x : "")).filter(Boolean).join(" + ") + "}{" + n + "} = \\frac{" + S + "}{" + n + "} \\approx " + A(S / n, 2)) + ".", M("\\frac{" + ok + "}{" + n + "} \\approx " + A((ok / n) * 100, 1) + "\\,\\%") + ".", "On range les " + n + " notes : " + (n % 2 ? "la " + (n + 1) / 2 + "e" : "la moyenne de la " + n / 2 + "e et de la " + (n / 2 + 1) + "e") + " est " + M(N(med)) + " (autant d'élèves au-dessus qu'en dessous)."]),
+        chk: [[ok > 0 && ok < n, "pourcentage"]], vals: [n, S / n, (ok / n) * 100, med] }); },
+    diagrE3: () => { const { X, ul, A, pk, who } = RICHH; let t, goal, need; do { t = [R.int(8, 15), R.int(8, 16), R.int(9, 16), R.int(7, 15)]; goal = pk([12, 14]); need = 5 * goal - sum(t); } while (new Set(t).size < 3 || need < 6 || need > 21);
+      const s = sum(t), w = who();
+      return X({ id: "diagr", lv: 2, titre: "La moyenne à atteindre", q: w.n + " a obtenu ces notes (sur 20) aux quatre premiers contrôles du trimestre : " + t.join(" ; ") + ". Il y aura un cinquième contrôle, et la moyenne se calcule sur les cinq notes.",
+        parts: [{ label: "Calcule sa moyenne actuelle (au centième).", pts: 1 }, { label: "Quelle note doit-" + w.il + " obtenir au 5e contrôle pour avoir exactement " + goal + " de moyenne ? Est-ce possible (notes de 0 à 20) ?", pts: 2 }, { label: "Quelle moyenne aurait-" + w.il + " avec un 20 au 5e contrôle ?", pts: 1 }],
+        sol: ul([M("(" + t.join(" + ") + ") : 4 = " + s + " : 4 \\approx " + A(s / 4, 2)) + ".", "Il faut une somme de " + M("5 \\times " + goal + " = " + 5 * goal) + " : " + M(5 * goal + " - " + s + " = " + need) + ". " + (need <= 20 ? "C'est possible." : "Impossible : il faudrait plus de 20."), M("(" + s + " + 20) : 5 = " + A((s + 20) / 5, 2)) + "."]),
+        chk: [[(s + need) / 5 === goal, "inverse"]], vals: [s / 4, need, (s + 20) / 5] }); },
+    diagrR1: () => { const { X, ul, tab, A, pk, who } = RICHH, v = [10, 12, 14, 16]; let e; do e = [pk([2, 3]), pk([5, 6]), pk([7, 8]), pk([2, 4])]; while (Math.abs(sum(v.map((x, i) => x * e[i])) / sum(e) - 13) < 0.005);
+      const n = sum(e), S = sum(v.map((x, i) => x * e[i])), w = who();
+      return X({ id: "diagr", lv: 2, titre: "Trouve l'erreur", q: "Notes (sur 20) d'un groupe :" + tab(["note", ...v.map(String)], [["effectif", ...e.map(String)]]) + w.n + " calcule la moyenne : " + M("(10 + 12 + 14 + 16) : 4 = 13") + ".",
+        parts: [{ label: "Quelle est son erreur ?", pts: 1 }, { label: "Calcule la vraie moyenne (au centième).", pts: 1 }],
+        sol: ul([w.Il + " n'a pas tenu compte des effectifs : chaque note compte autant de fois qu'elle a été obtenue.", M("\\frac{" + v.map((x, i) => e[i] + " \\times " + x).join(" + ") + "}{" + n + "} = \\frac{" + S + "}{" + n + "} \\approx " + A(S / n, 2)) + "."]),
+        chk: [[Math.abs(S / n - 13) > 0.004, "différent"]], vals: [S / n] }); },
+  };
+})();
+function frRichEx(ch, kind, k, f) {
+  const p = typeof state !== "undefined" && state && state.profile, key = ch + (kind === "raison" ? "R" : "E") + k;
+  if (!p || p.system !== "FR") return f;
+  if (p.grade < (FR_RICH_MIN[key] || 0)) return null;
+  const o = FR_RICH_EX[key] || f;
+  return () => frRichQ(o());
+}
