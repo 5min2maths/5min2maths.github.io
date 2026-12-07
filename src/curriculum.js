@@ -188,14 +188,15 @@ const FR_WORDS = [
    carrée) ; le nombre zéro et les zéros d'un nombre écrit (« complète par des zéros », « compte les zéros ») restent.
    Lu par frIdTxt (questions, Engine.finalize) et frDom (leçons, src/app.js) pour une classe française ≥ 2nde. */
 const FR_ZERO = [
-  [/\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
+  /* 07.12 nuit (testeur FR ronde 6, n° 2 : « Le nombre de les valeurs qui annulent le dénominateur est le nombre de chiffres ») : pas les zéros d'un nombre écrit */
+  [/(?<!nombre d(?:e |'))\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b(?! est le nombre| (?:que|qu'il y a|de la puissance))/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
   [/\b([Ll])e plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Ss])on plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Uu])n seul zéro\b/g, "$1ne seule racine"],
   [/\b([Pp]lus) (petit|grand) zéro\b/g, "$1 $2e racine"], [/\bzéro évident\b/g, "racine évidente"],
   [/\bzéro (positif|négatif|entier)\b/g, (m, a) => "racine " + { positif: "positive", "négatif": "négative", entier: "entière" }[a]],
   [/\b([Ll])e zéro\b/g, "$1a racine"], [/\b([Uu])n zéro\b/g, "$1ne racine"], [/\b([Ss])on zéro\b/g, "$1a racine"], [/\bdu zéro\b/g, "de la racine"], [/\bau zéro\b/g, "à la racine"],
   [/\bchaque zéro\b/g, "chaque racine"], [/\bZéro(?= \?| de )/g, "Racine"],
   [/\b([Tt])ous les zéros de\b/g, "$1outes les racines de"], [/(?<!(?:avec|par|ajouter|ajoute|ompte|omplète|tous|Tous) )\b(les|Les|des|ses|Ses|aux|deux|ces) zéros\b(?! après| <b>après| : le 1)/g, "$1 racines"], [/\bde zéros (?=\\\(|[-\d−])/g, "de racines "],
-  [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont (in|ex)clus\b/g, "racines sont $1cluses"], [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+  [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] /* 07.12 : « exclues » (ronde 6, n° 4) */, [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
 ];
 const frZero = (t) => FR_ZERO.reduce((a, [re, by]) => a.replace(re, by), t);
 /* 27.11 (décision de l'enseignant, n° 18) : en 4e et en 3e françaises, le « zéro » d'une fonction se dit « antécédent de 0 »
@@ -246,7 +247,8 @@ const FR_ORD_P = new Set(["droites", "droitesinter"]);
 function frIdTxt(id, s, grade) {
   if (typeof s !== "string" || !s) return s;
   if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s); /* 27.11, n° 18 : 4e–3e, « antécédent de 0 » */
-  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, "$1p");
+  /* 07.12 nuit (testeur FR ronde 6, n° 3 : « x = 7/4 p. ») : jamais l'unité d'heure, après un nombre ou une formule */
+  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) ? m : a + "p"));
   return s.replace(/(\S)[  ]?·[  ]?(?=\S)/g, (m, a, i, all) => {
     const L = all.slice(Math.max(0, i - 2), i + 1), R = all.slice(i + m.length, i + m.length + 3);
     return /(?:[A-Z]{2}|(?:^|[^A-Za-z'’])[uvwn])$/.test(L) && /^(?:[A-Z]{2}|[uvwn])(?![A-Za-z'’])/.test(R) ? m : a + " × ";

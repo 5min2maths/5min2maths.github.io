@@ -177,6 +177,11 @@ Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><p
     runGuide(gq, box, () => (fin = true));
     for (let k = 0; k < 10 && !fin; k++) { const st = box.querySelectorAll(".gstep"), last = st[st.length - 1], i = last && last.querySelector("input"); if (!i || i.disabled) break; i.value = "999999"; last.querySelector(".gok").click(); }
     ok(fin && !/Bravo/.test(box.textContent) && /Voici la solution complète/.test(box.textContent), "pas à pas tout faux : « Voici la solution complète », pas « Bravo »");
+    /* 07.12 nuit (testeur FR ronde 6, n° 1) : guide d'une étape intermédiaire → étape finale « le résultat » ajoutée ; « Bravo » seulement au bout */
+    { const g1 = { q: "Calcule 3/4 − 2/3.", spec: { kind: "value", value: 1 / 12 }, sol: "1/12", guide: [{ ask: "Dénominateur commun ?", spec: { kind: "value", value: 12 }, sol: "12." }] }, b1 = document.createElement("div"); app.innerHTML = ""; app.appendChild(b1); let f1 = null;
+      runGuide(g1, b1, (full) => (f1 = full)); let st = b1.querySelectorAll(".gstep"); st[0].querySelector("input").value = "12"; st[0].querySelector(".gok").click();
+      st = b1.querySelectorAll(".gstep"); ok(st.length === 2 && /Étape 2 sur 2/.test(st[1].textContent) && /résultat/.test(st[1].textContent) && f1 === null, "pas à pas incomplet : étape finale ajoutée (" + st.length + " blocs, fin " + f1 + ")");
+      const i2 = st[1].querySelector("input"); if (i2) { i2.value = "1/12"; st[1].querySelector(".gok").click(); } ok(f1 === true && /Bravo/.test(b1.textContent), "pas à pas complet : « Bravo » après le résultat (" + f1 + ")"); }
     /* 10. plafond du jour atteint : on le dit */
     fresh({ system: "CH", grade: 11, track: "college", minutes: 5 }); const y = ypSync(state); y.d = day(); y.dp = YP.cap; y.ds = 2;
     session = { fmt: "mixte", plan: ["prio|1", "prio|1", "prio|1"], i: 3, score: 3, answered: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), ypg: 0 };

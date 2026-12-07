@@ -3074,6 +3074,12 @@ function diagPlus(q, v, text) {
 // « On le fait ensemble » : une sous-question à la fois ; juste ou non, on montre l'étape et on continue.
 function runGuide(q, box, done) {
   let k = 0, nOk = 0;
+  /* 07.12 nuit (testeur FR ronde 6, n° 1 : « Étape 1 sur 1 · Dénominateur commun ? » puis « Bravo, tu as reconstruit la solution »
+     sans avoir calculé le résultat ; 19 % des questions de 5e) : si la dernière étape n'est pas la réponse de la question, une
+     étape finale « Et le résultat ? » la demande, pour que le pas à pas aille jusqu'au bout. */
+  const last = q.guide && q.guide[q.guide.length - 1];
+  if (last && q.spec && !q.parts && /^(value|set|expr|pair|ineq)$/.test(q.spec.kind) && typeof guideFinale === "function" && !guideFinale(last.spec, q.spec))
+    q = { ...q, guide: q.guide.concat([{ ask: "Et maintenant, le résultat de la question ?", spec: q.spec, sol: "", traps: q.traps }]) };
   const step = () => {
     /* 26.11 (revue élèves : « Bravo, tu as reconstruit la solution » même quand toutes les étapes sont fausses) : message selon le résultat. */
     const fin = nOk === q.guide.length ? "Bravo, tu as reconstruit la solution." : nOk ? "Voici la solution complète (" + nOk + " étape" + (nOk > 1 ? "s" : "") + " juste" + (nOk > 1 ? "s" : "") + " sur " + q.guide.length + ")." : "Voici la solution complète : relis-la, étape par étape.";

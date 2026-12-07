@@ -155,6 +155,10 @@ try {
   /* 25.11 : produit × en France, produit scalaire gardé, Suisse inchangée */
   ok(frLocal("Calcule \\(3 \\cdot 4\\).") === "Calcule \\(3 \\times 4\\).", "× en France : " + frLocal("Calcule \\(3 \\cdot 4\\)."));
   ok(/\\cdot/.test(frLocal("\\(\\vec{u} \\cdot \\vec{v} = 0\\)")), "produit scalaire gardé");
+  /* 07.12 nuit (testeur FR ronde 6, n° 2–4) : zéros d'un nombre, unité h, « exclues » */
+  ok(frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.") === "Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.", "zéros d'un nombre gardés : " + frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule."));
+  ok(/\) h\./.test(frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10)) && /2x \+ p\\\) et \\\(p = 3/.test(frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10)), "h → p sauf l'unité : " + frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10) + " / " + frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10));
+  ok(/racines sont exclues/.test(frZero("les zéros sont exclus")), "accord : " + frZero("les zéros sont exclus"));
   ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
   /* 07.12 nuit (testeur 11e, 5e ronde, n° 4) : « ≈ » devant une valeur exacte devient « = » ; jamais devant une vraie valeur approchée */
   for (const [a, b] of [["\\(BC = 3 \\cdot \\frac{15}{5} \\approx 9\\ \\text{m}\\)", "="], ["\\(\\sqrt{225} \\approx 15\\)", "="], ["90 : 3,6 ≈ 25 m/s", "="], ["\\(\\frac{5{,}79 \\cdot 10^{7}}{3 \\cdot 10^{5}} \\approx 193\\)", "="],
