@@ -597,7 +597,8 @@ try {
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d), c9 = cnt(S9, id, d, 40), c11 = cnt(S11, id, d, 40);
     ok(cs.every((k) => c[k] >= 4) && cs.every((k) => !c9[k] && !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 4 sur 80 chacune), jamais en 9e ni en 11e " + JSON.stringify(c)); }
   const v2 = cnt(S10, "valnum", 2, 120), v2b = cnt(S11, "valnum", 2, 80), q2 = []; for (let k = 0; k < 150; k++) { const q = Engine.make(S10, "litelab", 2); if (/nombre entier qui suit/.test(txt(q))) q2.push(q.code); }
-  ok(!v2.trapeze && v2b.trapeze >= 3, "valnum 2 : trapèze à entiers positifs écarté en 10e, gardé en 11e " + JSON.stringify(v2));
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 1) : trivial en 10e, donc aussi en 11e (HORS_CO[11]) ; à confirmer par l'enseignant (ETAT). */
+  ok(!v2.trapeze && !v2b.trapeze, "valnum 2 : trapèze à entiers positifs écarté en 10e et en 11e " + JSON.stringify(v2) + " " + JSON.stringify(v2b));
   ok(!q2.length, "litelab 2 : « le nombre entier qui suit n » (n + 1, trivial) écarté en 10e " + q2.slice(0, 3).join(" "));
   /* recalcul indépendant (nombres relus dans l'énoncé ; expressions : évaluées en trois points) */
   const bad = [], near = (a, b) => Math.abs(a - b) < 1e-6;

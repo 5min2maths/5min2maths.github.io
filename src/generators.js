@@ -57,7 +57,9 @@ const colonBreak = (s) => {
      finie (. ! ?) ; jamais au milieu d'une phrase (« Sachant que :<br>P(x) = …<br>est divisible », revue p5, n° 8). */
   /* 26.11 (revue p6, n° 7 : « 2k = 8⏎K = 4 », « k² = 36⏎K = 6 ») : pas de majuscule à une variable — lettre seule suivie
      (éventuellement d'un exposant, d'un indice ou d'un argument) d'un signe de relation : « k = 4 », « k² = 36 », « f(x) = 3 ». */
-  const VAR = /^[a-zàâçéèêëîïôûù](?:[²³⁴]|\^\S+|_\S+|\([^)]*\))?\s*[=<>≤≥≠]/;
+  /* 07.12 nuit (testeur leçons FR, n° 4 : « F''(0) = 0 », « X² est une primitive », « X + 3 = x − (−3) », « I et −i ») : aussi
+     les primes, une suite d'exposants ou d'arguments, un opérateur, ou « est / et / sont / vaut / ou » après la lettre seule. */
+  const VAR = /^[a-zâçéèêëîïôûù](?:['’″]+|[²³⁴]|\^\S+|_\S+|\([^)]*\))*\s*(?:[=<>≤≥≠+\-−·×÷]|(?:est|et|sont|vaut|ou)(?![\p{L}]))/u;
   const up = (m, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
   return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
 };
@@ -76,8 +78,17 @@ const moneyTidy = (s) => typeof s !== "string" ? s : elideTidy(plurTidy(s)).repl
 const ONE_N = "boules|billes|jetons|cartes|perles|bonbons|stylos|livres|pièces|bleues|vertes|rouges|blanches|noires|jaunes|connexions|lancers|élèves|personnes|filles|garçons|enfants|adultes|flèches|tirs|paniers|buts";
 const ONE_A = "réussies|réussis|francs|rouges|bleues|vertes|blanches|noires|jaunes|gagnants|gagnantes|défectueuses|ratés|manqués";
 const oneTidy = (s) => typeof s !== "string" ? s : s.replace(new RegExp("(^|[^\\d,.'\\-−\\w])((?:\\\\\\()?1(?:\\\\\\))?) (" + ONE_N + ")(?: (" + ONE_A + "))?(?![\\p{L}])", "gu"), (m, b, one, n, a) => b + one + " " + n.slice(0, -1) + (a ? " " + a.slice(0, -1) : ""));
+/* 07.12 nuit (testeur 11e, 5e ronde, n° 5 : « (1x + 3)(3x + 7) », « 1x = −24 », « x² + 1x + k », « 4j − 1(24 − j) ») : coefficient 1
+   omis dans les formules, comme le ferait un enseignant. Jamais dans « 1x = x » (rappel voulu), ni après un chiffre, une virgule ou « } ». */
+const coef1 = (s) => typeof s !== "string" || !/1[a-z(]/.test(s) ? s : s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? t
+  .replace(/(^\\\(|[\s(=+\-−])1([a-fi-kn-rt-z])(?![a-zA-Z{])(?!\s*=\s*\2(?![a-zA-Z]))/g, "$1$2").replace(/([+\-−]\s*)1(?=\()/g, "$1") : t).join("");
+const coefQ = (q) => { const o = { ...q, q: coef1(q.q), sol: coef1(q.sol) }; if (Array.isArray(q.hints)) o.hints = q.hints.map(coef1);
+  if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: coef1(p.label), sol: coef1(p.sol) } : p));
+  if (Array.isArray(q.guide)) o.guide = q.guide.map((g) => (g && typeof g === "object" ? { ...g, ask: coef1(g.ask), sol: coef1(g.sol) } : g));
+  if (Array.isArray(q.traps)) o.traps = q.traps.map((t) => (t && typeof t === "object" ? { ...t, m: coef1(t.m) } : t)); return o; };
 const moneyQ = (q) => {
   if (!q || typeof q !== "object") return q;
+  q = coefQ(q);
   const o = { ...q, q: oneTidy(moneyTidy(q.q)), sol: moneyTidy(q.sol) };
   if (Array.isArray(q.hints)) o.hints = q.hints.map(moneyTidy);
   if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: oneTidy(moneyTidy(p.label)) } : p));

@@ -1094,13 +1094,15 @@ function screenEvacomResult() {
   const Q = (v, s) => M(dT(v) + "\\ \\text{" + s + "}");
   const fS = (v) => { const d = den(v); return d === 1 ? String(Math.round(v)) : d ? Math.round(v * d) + "/" + d : String(v); };
   const pT = (v) => (v < 0 ? "(" + fT(v) + ")" : fT(v));
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 6 : « \\frac{3}{2}^2 ») : base d'une puissance, parenthèses aussi pour une fraction positive */
+  const pP = (v) => (v < 0 || !Number.isInteger(v) ? "\\left(" + fT(v) + "\\right)" : fT(v));
   const pD = (v) => (v < 0 ? "(" + dT(v) + ")" : dT(v));
   const sg = (v, D) => (v < 0 ? " - " + (D ? dT(-v) : fT(-v)) : " + " + (D ? dT(v) : fT(v)));
   const cx = (a, D) => (a === 1 ? "" : a === -1 ? "-" : D ? dT(a) : fT(a)); /* coefficient de x */
   const lin = (a, b, D) => (a === 0 ? (D ? dT(b) : fT(b)) : cx(a, D) + "x" + (b ? sg(b, D) : ""));
   const linP = (a, b) => (a === 0 ? fS(b) : (a === 1 ? "" : a === -1 ? "-" : fS(a) + "*") + "x" + (b ? (b < 0 ? "-" : "+") + fS(Math.abs(b)) : ""));
   const quad = (b, c) => "x^2" + (b ? (b < 0 ? " - " : " + ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x" : "") + (c ? sg(c) : "");
-  const sub2 = (b, c, x) => pT(x) + "^2" + (b ? (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT(x) : "") + (c ? sg(c) : ""); /* x² + bx + c en x */
+  const sub2 = (b, c, x) => pP(x) + "^2" + (b ? (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT(x) : "") + (c ? sg(c) : ""); /* x² + bx + c en x */
   const subL = (a, b, x, D) => (D ? dT(a) : fT(a)) + " \\cdot " + (D ? pD(x) : pT(x)) + (b ? sg(b, D) : "");
   const who = () => pk(["Léa", "Noé", "Inès", "Yanis", "Mia", "Sam", "Lina", "Maël", "Zoé"]);
   const pt = (n, x, y) => M(n + "(" + fT(x) + " \\,;\\, " + fT(y) + ")");
@@ -1217,7 +1219,7 @@ function screenEvacomResult() {
         { ctx: "image-puiss", guide: [GS(M(a + " \\div " + pT(x)) + " = ?", v, M(fT(v)) + ".")], traps: [TR(x / a, "C'est " + a + " divisé par x (et non l'inverse)."), TR(-v, "Règle des signes de la division."), TR(a * x, "On divise, on ne multiplie pas.")] }); }
     const a = pk([-2, -3, 3, -1 / 2]), x = pk([-2, -3, -4, 4, 3]), v = a * x * x; if (a === -1 / 2 && x % 2) return null;
     return Qv("Soit " + M("f(x) = " + cx(a) + "x^2") + ". Calcule " + M("f(" + x + ")") + ".", v, M("f(" + x + ") = " + fT(a) + " \\cdot " + pT(x) + "^2 = " + fT(a) + " \\cdot " + x * x + " = " + fT(v)) + ".",
-      { ctx: "image-puiss", guide: [GS(M(pT(x) + "^2") + " = ?", x * x, M(x * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR((a * x) ** 2, "Le carré porte sur x seulement : " + fT(a) + " · x², pas (" + fT(a) + "x)²."), TR(-v, "x² est positif ; le signe vient de " + fT(a) + "."), TR(a * 2 * x, "x² n'est pas 2x.")] }); };
+      { ctx: "image-puiss", guide: [GS(M(pP(x) + "^2") + " = ?", x * x, M(x * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR((a * x) ** 2, "Le carré porte sur x seulement : " + fT(a) + " · x², pas (" + fT(a) + "x)²."), TR(-v, "x² est positif ; le signe vient de " + fT(a) + "."), TR(a * 2 * x, "x² n'est pas 2x.")] }); };
   const antecedent = () => { const a = nz2(-5, 6), b = nz2(-9, 9), x = nz2(-7, 7), y = a * x + b; if (Math.abs(y) < 2 || y === x) return null;
     return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Quel nombre " + M("x") + " a pour image " + M(y) + " par " + M("f") + " ? (on cherche sa pré-image)", x,
       "On résout " + M("f(x) = " + y) + " : " + M(lin(a, b) + " = " + y) + ", " + M(a + "x = " + (y - b)) + ", " + M("x = " + x) + ".",
@@ -1287,7 +1289,7 @@ function screenEvacomResult() {
   const imageQuadFrac = () => { const b = pk([-2, -4, 2, -3]), c = pk([-3, 1, -1, 2]), x = pk([1 / 2, -1 / 2, 3 / 2, -3 / 2, 1 / 3]), v = x * x + b * x + c;
     return Qv("Soit " + M("f(x) = " + quad(b, c)) + ". Pour tracer sa courbe avec précision, calcule " + M("f\\left(" + fT(x) + "\\right)") + " (fraction irréductible).", v,
       M("f\\left(" + fT(x) + "\\right) = " + sub2(b, c, x) + " = " + fT(x * x) + sg(b * x) + sg(c) + " = " + fT(v)) + ".",
-      { ctx: "image-quad-frac", canon: fS(v), guide: [GS(M(pT(x) + "^2") + " = ?", x * x, M(fT(x * x)) + "."), GS(M(b + " \\cdot " + pT(x)) + " = ?", b * x, M(fT(b * x)) + "."), GS("Somme (même dénominateur) ?", v, M(fT(v)) + ".")],
+      { ctx: "image-quad-frac", canon: fS(v), guide: [GS(M(pP(x) + "^2") + " = ?", x * x, M(fT(x * x)) + "."), GS(M(b + " \\cdot " + pT(x)) + " = ?", b * x, M(fT(b * x)) + "."), GS("Somme (même dénominateur) ?", v, M(fT(v)) + ".")],
         traps: [TR(-x * x + b * x + c, "Le carré d'un nombre est positif."), TR(2 * x + b * x + c, "x² n'est pas 2x."), TR(x * x - b * x + c, "Attention au signe de " + b + " · " + fT(x) + ".")] }); };
 
   // ===================== affine : fonctions linéaires et affines =====================
@@ -1993,7 +1995,7 @@ function screenEvacomResult() {
           traps: [TR((L - x) / L, "Il faut enlever les DEUX probabilités données à 1."), TR((x + y) / L, "Ça, c'est la probabilité d'avoir l'un des deux autres ; on veut le reste."), TR(1 / 3, "Les trois résultats n'ont pas la même chance.")] }); }
     return null; };
   /* tableau à double entrée (effectifs) */
-  const TCTX = () => pk([["Filles", "Garçons", "demi-pension", "externes", "élèves d'un collège", "une fille", "un garçon", "demi-pensionnaire", "externe"], ["Filles", "Garçons", "sport", "pas de sport", "élèves de 11e", "une fille", "un garçon", "qui fait du sport", "qui ne fait pas de sport"], ["Adultes", "Enfants", "abonnés", "non abonnés", "visiteurs d'un musée", "un adulte", "un enfant", "avec abonnement", "sans abonnement"]]);
+  const TCTX = () => pk([["Filles", "Garçons", "repas à l'école", "repas à la maison", "élèves d'une école", "une fille", "un garçon", "qui mange à l'école à midi", "qui rentre manger à la maison"] /* 07.12 nuit (testeur 11e, n° 7) : pas de « demi-pension » ni de « collège » (régime et école du système français) */, ["Filles", "Garçons", "sport", "pas de sport", "élèves de 11e", "une fille", "un garçon", "qui fait du sport", "qui ne fait pas de sport"], ["Adultes", "Enfants", "abonnés", "non abonnés", "visiteurs d'un musée", "un adulte", "un enfant", "avec abonnement", "sans abonnement"]]);
   const tableData = () => { const a = 5 * R.int(4, 16), b = 5 * R.int(4, 16), c = 5 * R.int(4, 16), d = 5 * R.int(4, 16); return { a, b, c, d, r1: a + b, r2: c + d, c1: a + c, c2: b + d, N: a + b + c + d }; };
   const tabFull = (C, T) => tab(["", C[2], C[3], "Total"], [[C[0], T.a, T.b, T.r1], [C[1], T.c, T.d, T.r2], ["Total", T.c1, T.c2, T.N]]);
   const tableauEt = () => { const C = TCTX(), T = tableData(), k = pk(["a", "b", "c", "d"]), lab = { a: [C[5], C[7]], b: [C[5], C[8]], c: [C[6], C[7]], d: [C[6], C[8]] }[k];

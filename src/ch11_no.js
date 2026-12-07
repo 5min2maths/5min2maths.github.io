@@ -592,7 +592,7 @@
     fracmul: [
       () => { const [[a, b], [c, e]] = pk([[[2, 5], [3, 4]], [[3, 5], [2, 3]], [[3, 4], [1, 3]], [[2, 3], [3, 4]], [[4, 5], [1, 4]], [[5, 6], [2, 5]], [[3, 8], [2, 3]], [[2, 5], [5, 6]]]), fr = rq(a * c, b * e);
         const cx = pk([["foret", "Une commune de # hectares : les A sont couverts de forêts ; les C des forêts sont des feuillus.", "Surface de forêt (ha)", "Fraction de la commune couverte de feuillus (tape la fraction)", "Surface de feuillus (ha)", [300, 900]],
-          ["sport", "Un collège compte # élèves : les A font partie d'un club de sport ; les C de ces sportifs jouent au football.", "Nombre d'élèves dans un club de sport", "Fraction des élèves du collège qui jouent au football (tape la fraction)", "Nombre d'élèves qui jouent au football", [240, 720]],
+          ["sport", "Une école compte # élèves : les A font partie d'un club de sport ; les C de ces sportifs jouent au football.", "Nombre d'élèves dans un club de sport", "Fraction des élèves de l'école qui jouent au football (tape la fraction)", "Nombre d'élèves qui jouent au football", [240, 720]],
           ["jardin", "Un jardin mesure # m² : les A sont occupés par un potager ; les C du potager sont plantés de tomates.", "Aire du potager (m²)", "Fraction du jardin plantée de tomates (tape la fraction)", "Aire plantée de tomates (m²)", [60, 240]]]);
         const st = b * e, lo = Math.ceil(cx[5][0] / st), hi = Math.floor(cx[5][1] / st), N0 = st * R.int(lo, Math.max(lo, hi)), A1 = (N0 * a) / b, A2 = (N0 * qv(fr));
         return Object.assign(P(cx[1].replace("#", N(N0)).replace("A", M(fT(a, b))).replace("C", M(fT(c, e))), [["a) " + cx[2], A1], ["b) " + cx[3], qv(fr)], ["c) " + cx[4], A2]],

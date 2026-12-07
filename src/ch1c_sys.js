@@ -645,7 +645,7 @@
     if (cands.length < 3 || cands.slice(1).some((p) => ok1(p) && ok2(p))) return null;
     const L = cands.map((p, i) => [p, i]).sort(() => R.rand() - 0.5), k = L.findIndex((t) => t[1] === 0) + 1;
     return CH("Lequel de ces couples " + M("(x \\,;\\, y)") + " est solution du système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " ?" + L.map((t, i) => "<br>(" + (i + 1) + ") " + pairT(t[0])).join(""), k, 3,
-      "Réponse (" + k + ") : " + pairT([x, y]) + " vérifie les deux équations : " + M(lhs([a, b]).replace(/x/g, "\\cdot " + pT(x)).replace(/y/g, "\\cdot " + pT(y)).replace(/^\\cdot /, "").replace(/([+-] )\\cdot /g, "$1") + " = " + r1) + " et la 2e de même. Un couple qui ne vérifie qu'UNE équation n'est pas solution.",
+      "Réponse (" + k + ") : " + pairT([x, y]) + " vérifie les deux équations : " + M(lhs([a, b]).replace(/x/g, "\\cdot " + pT(x)).replace(/y/g, "\\cdot " + pT(y)).replace(/^\\cdot /, "").replace(/^-\\cdot /, "-").replace(/([+-] )\\cdot /g, "$1") /* 07.12 (testeur 11e, 5e ronde, n° 3 : « −·1 − 3·(−1) ») */ + " = " + r1) + " et la 2e de même. Un couple qui ne vérifie qu'UNE équation n'est pas solution.",
       { ctx: "verif", guide: [GN("Remplace " + M("x") + " et " + M("y") + " dans les DEUX équations. Numéro du couple qui les vérifie toutes les deux ?", k, "(" + k + ").")],
         traps: L.map((t, i) => (t[1] === 0 ? null : { v: i + 1, m: "(" + (i + 1) + ") : " + (ok1(t[0]) || ok2(t[0]) ? "ce couple ne vérifie qu'une des deux équations." : t[1] === 1 ? "x et y sont inversés : vérifie dans les deux équations." : "ce couple ne vérifie pas les équations.") })).filter(Boolean) }); };
   // substitution : x déjà isolé, ou à isoler (coefficient 1)

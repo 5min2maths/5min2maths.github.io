@@ -510,6 +510,9 @@ const HORS_CO = {
   /* 03.12 (commentaire de l'auteur prio-4-3 : « pas si dur, plutôt une question de 9e ») : en 11e, pas le défi « placer des parenthèses » */
   11: {
     prio: ["parentheses", "musee", "anniversaire"], /* 04.12 (commentaire prio-4-3 : « surtout en 11e ») : défis de 9e écartés ; défi de 11e : src/defis_910.js */
+    /* 07.12 (testeur 11e, 5e ronde, n° 1) : formes jugées triviales dès la 10e (28.11) aussi retirées de la 11e */
+    litelab: [/nombre entier qui suit|nombre pair qui suit|nombre impair qui suit|impair qui suit/],
+    valnum: ["aire", "perim", "trapeze"],
   },
 };
 /* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre
@@ -856,13 +859,41 @@ function masteryProof(att) {
 const longPeriodic = (f) => { const g = f.slice(0, -1); return /([1-9])\1\1$/.test(g) || /(\d\d)\1$/.test(g) && !/00$/.test(g) || /(\d\d\d)\1$/.test(f) && !/000$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
 const approxNum = (neg, i, f, sep) => { const x = +(i + "." + f), lz = (f.match(/^0*/) || [""])[0].length, k = x >= 10 ? 2 : x >= 1 ? 3 : Math.max(4, lz + 3), r = String(+x.toFixed(k)).split("."); return neg + r[0] + (r[1] ? sep + r[1] : ""); };
 const longOk = (i, f) => longPeriodic(f) || f.replace(/^0+/, "").length >= 8;
-const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d|\s*(?:…|\.\.\.))/g, (all, op, sp, neg, i, f) => (longOk(i, f) ? "≈" + (sp || " ") + approxNum(neg, i, f, ",") : all)) : s)
-  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => (longOk(i, f) ? "\\(\\approx " + approxNum(neg, i, f, "{,}") + "\\)" : all)).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{]|\s*(?:\\[lc]?dots|…|\.\.\.))/g, (all, op, sp, neg, i, f) => {
-  return longOk(i, f) ? "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}") : all;
+/* 07.12 (testeur Suisse, non-régression, n° 3 : « ≈ 666,67 » affiché alors que la réponse attendue est la fraction exacte) : un
+   périodique tronqué qui est une fraction de petit dénominateur s'écrit « = \frac{2000}{3} \approx 666{,}67 ». */
+const fracOf = (i, f) => { if (!longPeriodic(f)) return null; const x = +(i + "." + f), tol = 1.5 * 10 ** -f.length; for (let d = 2; d <= 60; d++) { const n = Math.round(x * d); if (n && n % d && Math.abs(n / d - x) < tol) return [n, d]; } return null; };
+const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d|\s*(?:…|\.\.\.))/g, (all, op, sp, neg, i, f) => { if (!longOk(i, f)) return all; const fr = fracOf(i, f); return (fr ? "=" + (sp || " ") + neg + fr[0] + "/" + fr[1] + " " : "") + "≈" + (sp || " ") + approxNum(neg, i, f, ","); }) : s)
+  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => { if (!longOk(i, f)) return all; const fr = fracOf(i, f); return "\\(" + (fr ? neg + "\\frac{" + fr[0] + "}{" + fr[1] + "} " : "") + "\\approx " + approxNum(neg, i, f, "{,}") + "\\)"; }).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{]|\s*(?:\\[lc]?dots|…|\.\.\.))/g, (all, op, sp, neg, i, f) => {
+  if (!longOk(i, f)) return all; const fr = op === "=" && fracOf(i, f);
+  return (fr ? "=" + (sp || " ") + neg + "\\frac{" + fr[0] + "}{" + fr[1] + "} " : "") + "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}");
 }));
+/* 07.12 nuit (testeur 11e, 5e ronde, n° 4 : « BC = 3 · 15/5 ≈ 9 m », « √225 ≈ 15 », « 360/4,5 ≈ 80 ») : « ≈ » écrit en dur dans
+   les générateurs devant une valeur exacte. Si le calcul de gauche est purement numérique (sans π, lettre ni unité) et vaut
+   exactement le nombre de droite, « ≈ » devient « = ». Au moindre doute (expression non lue), on ne touche à rien. */
+const exNorm = (e) => { let s = e.replace(/\\left|\\right|\\[,;!:]|\\ |~|\\quad/g, " ").replace(/\{,\}/g, ".").replace(/(\d),(?=\d)/g, "$1.").replace(/(\d)['’\u202f](?=\d{3})/g, "$1")
+    .replace(/\\(?:cdot|times)|[·×⋅]/g, "*").replace(/\\div|÷|:/g, "/").replace(/[−–]/g, "-").replace(/²/g, "^2").replace(/³/g, "^3"), k = 0;
+  for (let p = ""; p !== s && k++ < 12;) { p = s; s = s.replace(/\^\{([^{}]*)\}/g, "^($1)").replace(/\\sqrt\{([^{}]*)\}/g, "√($1)").replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))"); }
+  return /[{}\\a-zA-Zπ]/.test(s) ? null : s; };
+const exEval = (e) => { const s = exNorm(e); if (s === null || !/\d/.test(s)) return null; let i = 0; const t = s.replace(/\s+/g, "");
+  const num = () => { const m = /^\d+(?:\.\d+)?/.exec(t.slice(i)); if (!m) return NaN; i += m[0].length; return +m[0]; };
+  const atom = () => { if (t[i] === "(") { i++; const v = add(); if (t[i] !== ")") return NaN; i++; return v; } if (t[i] === "√") { i++; const v = pow(); return v >= 0 ? Math.sqrt(v) : NaN; } if (t[i] === "-") { i++; return -pow(); } return num(); };
+  const pow = () => { const b = atom(); if (t[i] === "^") { i++; const x = t[i] === "-" ? (i++, -atom()) : atom(); return b ** x; } return b; };
+  const mul = () => { let v = pow(); for (;;) { if (t[i] === "*") { i++; v *= pow(); } else if (t[i] === "/") { i++; v /= pow(); } else if (t[i] === "(" || t[i] === "√") v *= pow(); else return v; } };
+  const add = () => { let v = mul(); while (t[i] === "+" || t[i] === "-") { const o = t[i++]; v = o === "+" ? v + mul() : v - mul(); } return v; };
+  const v = add(); return i === t.length && Number.isFinite(v) ? v : null; };
+const exSame = (a, b) => a !== null && b !== null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+const EX_UNIT = /^\s*(?:\\[ ,;]\s*)*(?:\\(?:text|mathrm)\{[^{}]*\}|[a-zA-Zµ%°€]+[²³]?(?:\/[a-zA-Z]+)?)?\s*[.,;]?\s*$/;
+const exactFormula = (f) => { const P = f.split(/(\\approx|≈|=|<|>|\\le(?:q)?|\\ge(?:q)?|\\Rightarrow|\\iff|\\quad|\\text\{[^{}]*\}|,\s|;)/);
+  for (let k = 1; k < P.length - 1; k += 2) { if (P[k] !== "\\approx" && P[k] !== "≈") continue;
+    const L = P[k - 1], Rm = /^\s*(-?[\d\s{},'’.]+(?:\s*\\cdot\s*10\^\{?-?\d+\}?)?)/.exec(P[k + 1]); if (!Rm || !EX_UNIT.test(P[k + 1].slice(Rm[0].length))) continue;
+    if (exSame(exEval(L), exEval(Rm[1]))) P[k] = P[k] === "≈" ? "=" : "="; }
+  return P.join(""); };
+const exactPlain = (s) => s.replace(/((?:[\d'’()√²³^+\-−·×÷:/ ]|,(?=\d))+?)\s*≈\s*(-?\d[\d'’\u202f]*(?:,\d+)?)(?=\s*(?:[a-zA-Zµ%°€][a-zA-Z/²³]*)?(?:[\s.,;)]|$))/g, (m, L, R) => {
+  const l = L.replace(/^[\s:/·×÷+)]+/, ""); return /\d/.test(l) && exSame(exEval(l), exEval(R)) ? m.replace(/≈/, "=") : m; });
+const exactEq = (s) => typeof s !== "string" || !/≈|\\approx/.test(s) ? s : s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? "\\(" + exactFormula(t.slice(2, -2)) + "\\)" : exactPlain(t)).join("");
 /* 07.12 (testeur Suisse, non-régression, n° 1 : énoncé et consigne d'étape de fracper touchés) : seulement les textes de corrigé —
    sol, hint, hints, messages des pièges, sol des étapes et des parties. Jamais l'énoncé, les consignes ni les réponses. */
-const approxLong = (q) => { if (!q || typeof q !== "object") return q; const A = (t) => (typeof t === "string" ? approxStr(t) : t), r = { ...q };
+const approxLong = (q) => { if (!q || typeof q !== "object") return q; const A = (t) => (typeof t === "string" ? approxStr(exactEq(t)) : t), r = { ...q };
   if ("sol" in q) r.sol = A(q.sol); if ("hint" in q) r.hint = A(q.hint); if (Array.isArray(q.hints)) r.hints = q.hints.map(A);
   if (Array.isArray(q.traps)) r.traps = q.traps.map((t) => (t && typeof t === "object" ? { ...t, m: A(t.m) } : t));
   if (Array.isArray(q.guide)) r.guide = q.guide.map((g) => (g && typeof g === "object" ? { ...g, sol: A(g.sol) } : g));

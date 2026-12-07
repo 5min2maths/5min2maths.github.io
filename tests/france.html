@@ -130,8 +130,8 @@ try {
     for (const [a, b] of C) ok(paperTxt(a) === b, "sujet papier « " + a + " » → « " + paperTxt(a) + " »"); }
   { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
-  { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
-      ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "\\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
+  { const C = [["= 58{,}3333333333", "= \\frac{175}{3} \\approx 58{,}33"], ["= 0{,}416667 h", "= \\frac{5}{12} \\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\frac{16}{9} \\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
+      ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "= \\frac{240}{7} \\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
     for (const [a, b] of C) ok(approxStr(a) === b, "approxStr « " + a + " » → « " + approxStr(a) + " » (attendu « " + b + " »)"); }
   /* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée 2e ronde) : même calcul de suite (famille calcFam) pas deux fois de suite, ≤ 6 sur 20 */
   { const st = Engine.newState({ system: "FR", grade: 12, track: "lycee", minutes: 5 }); Engine.autoInit(st); let worst = 0, twice = 0;
@@ -169,6 +169,14 @@ try {
   ok(frLocal("Calcule \\(3 \\cdot 4\\).") === "Calcule \\(3 \\times 4\\).", "× en France : " + frLocal("Calcule \\(3 \\cdot 4\\)."));
   ok(/\\cdot/.test(frLocal("\\(\\vec{u} \\cdot \\vec{v} = 0\\)")), "produit scalaire gardé");
   ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 4) : « ≈ » devant une valeur exacte devient « = » ; jamais devant une vraie valeur approchée */
+  for (const [a, b] of [["\\(BC = 3 \\cdot \\frac{15}{5} \\approx 9\\ \\text{m}\\)", "="], ["\\(\\sqrt{225} \\approx 15\\)", "="], ["90 : 3,6 ≈ 25 m/s", "="], ["\\(\\frac{5{,}79 \\cdot 10^{7}}{3 \\cdot 10^{5}} \\approx 193\\)", "="],
+    ["\\(\\sqrt{2} \\approx 1{,}41\\)", "≈"], ["\\(\\pi \\cdot 4 \\approx 12{,}57\\)", "≈"], ["7 ÷ 3 ≈ 2,33 h", "≈"], ["\\(r \\approx 5\\)", "≈"]]) {
+    const r = exactEq(a); ok(b === "=" ? !/approx|≈/.test(r) : /approx|≈/.test(r), "exactEq « " + a + " » → « " + r + " »"); }
+  /* 07.12 nuit (testeur leçons FR, n° 2, pscal3d) : produit scalaire de deux n-uplets de coordonnées, point gardé ; produit de nombres, × */
+  { const a = frLocal("\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 \\cdot 1\\)"), b = frLocal("Que vaut (1 ; 2 ; 2) · (2 ; 0 ; −1) ? 1 · 2 + 2 · 0");
+    ok(/\) \\cdot \(/.test(a) && /2 \\times 1/.test(a), "n-uplets (TeX) : " + a);
+    ok(/2\) \u22c5 \(2/.test(b) && /1 × 2 \+ 2 × 0/.test(b) && frLocal(b) === b, "n-uplets (texte) : " + b); }
   { const st = Engine.newState({ system: "FR", grade: 9, minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\cdot/.test(q.q) && !/\\vec|\\overrightarrow/.test(q.q)) n++; } catch (e) {} } ok(n === 0, "3e FR : plus de point médian dans les énoncés (" + n + ")"); }
   { const st = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\times/.test(q.q) && /\\cdot/.test(Engine.build(id, 2, q.seed).q)) n++; } catch (e) {} } ok(n === 0, "Suisse : point médian inchangé"); }
   /* 25.11 (couverture France, tools/france_couverture.md, branche agent/frcouv) */

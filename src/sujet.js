@@ -120,7 +120,12 @@ function mockQuestions() {
   return state.mock.items.map((it) => {
     if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = paperQ(moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]())); return { ...it, id: q.id, q, pts: q.pts }; }
     let q = Engine.make(state, it.id, it.d, it.seed);
-    if (it.vf) { const f = mockVF(it, q); if (f) q = f; else it = { ...it, vf: false }; }
+    /* 07.12 (testeur France « Je prépare », 4e ronde, n° 9 : « C. Raisonnement » fait d'une question ordinaire dans 90 sujets
+       sur 228) : si le « Vrai ou faux » est impossible sur cette question, autres graines puis autres notions du sujet. */
+    if (it.vf) { let f = mockVF(it, q);
+      const alt = [it.id].concat((state.mock.ids || []).filter((i) => i !== it.id));
+      for (let k = 0; k < alt.length * 4 && !f; k++) { const id = alt[k % alt.length], sd = it.seed + 7919 * (k + 1); let q2; try { q2 = Engine.make(state, id, it.d, sd); } catch (e) { continue; } const f2 = q2 && mockVF({ ...it, id, seed: sd }, q2); if (f2) { f = f2; it = { ...it, id, seed: sd }; } }
+      if (f) q = f; else it = { ...it, vf: false }; }
     q = paperQ(q);
     return { ...it, q, pts: q.parts ? 2 * q.parts.length : it.vf ? 2 : it.part === "A" ? it.d : Math.min(it.d, 4) };
   });
