@@ -257,7 +257,7 @@
         return QN(SC + "soit " + M("f(x) = " + (a === 1 ? "" : a === -1 ? "-" : a) + "x^2" + sg(b) + "x") + ". Calcule l'image de " + M(N(x)) + " par " + M("f") + ".", v,
           M("f(" + N(x) + ") = " + (a === 1 ? "" : a === -1 ? "-" : a + X) + NP(x) + "^2" + sg(b) + X + NP(x) + " = " + (a === 1 ? "" : a === -1 ? "-" : a + X) + x * x + sg(b * x) + " = " + N(v)) + ".",
           { ctx: "image", guide: [GR(M(NP(x) + "^2") + " ?", x * x, M(x * x) + " (un carré est positif)."), GR(M("f(" + N(x) + ")") + " ?", v, M(N(v)) + ".")],
-            traps: [TR(-a * x * x + b * x, NP(x).replace(/[()]/g, "") + "² = " + x * x + " : le carré d'un négatif est positif."), TR(a * 2 * x + b * x, "x² n'est pas 2x.")] }); },
+            traps: [TR(-a * x * x + b * x, M(NP(x) + "^2 = " + x * x) + ", le carré d'un nombre négatif est positif (attention, " + M(N(x) + "^2 = " + -x * x) + ")." /* 07.12 nuit (ronde 7, n° 4) : plus de « -2² = 4 » */), TR(a * 2 * x + b * x, "x² n'est pas 2x.")] }); },
     ],
   };
 

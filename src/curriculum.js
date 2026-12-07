@@ -150,6 +150,7 @@ const FR_WORDS = [
   [/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] /* 30.11 (revue, q-pyth-2-vxq : « une côté ») */, [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] /* 04.12 (/contenu) : en tête de phrase (« Cathètes 6 et 8 » des leçons) */,
   [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
   [/Irréductible : on divise par le PGDC\./g, "Irréductible : on simplifie tant que le numérateur et le dénominateur ont un diviseur commun."] /* 07.12 nuit (ronde 6, n° 11) : pas de PGCD au collège français */,
+  [/Par le PGDC de (\d+) et (\d+), qui vaut (\d+)/g, "Par $3, le plus grand nombre qui divise à la fois $1 et $2"], [/PGDC de (\\\(\d+\\\)) et (\\\(\d+\\\)) : /g, "Plus grand diviseur commun de $1 et $2 : "],
   [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
   /* 26.11 soir (vraisemblance, profils séparés) : « arrondie au franc supérieur (€) », « pas des francs », « Sur 50 apprentis
      interrogés » (apprenti = filière professionnelle suisse ; en France, élèves de collège et de lycée). */
@@ -250,7 +251,12 @@ const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg"
 const FR_PENTE_W = [[/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
   [/\b([Ll])a pente\b/g, (m, l) => (l === "L" ? "Le" : "le") + " coefficient directeur"], [/\b([Uu])ne pente\b/g, (m, u) => (u === "U" ? "Un" : "un") + " coefficient directeur"],
   [/\b([Ss])a pente\b/g, (m, x) => (x === "S" ? "Son" : "son") + " coefficient directeur"], [/\b([Ll]es|[Dd]es|[Ss]es|[Ll]eurs) pentes\b/g, "$1 coefficients directeurs"],
-  [/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"]];
+  [/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"],
+  /* 07.12 nuit (non-régression 7, n° 4 : « Quelle est le coefficient directeur », « la même coefficient directeur », « est positive ») : accords */
+  [/\b([Qq])uelle (est )?(le |un )?coefficient directeur/g, (m, q, e, d) => q + "uel " + (e || "") + (d || "") + "coefficient directeur"], [/\b([Ll])a même coefficient directeur/g, "$1e même coefficient directeur"],
+  [/\b([Uu])ne même coefficient directeur/g, (m, u) => (u === "U" ? "Un" : "un") + " même coefficient directeur"], [/\b([Cc])ette coefficient directeur/g, "$1e coefficient directeur"],
+  [/(coefficients? directeurs?(?: (?:est|sont|sera|soit|reste))?(?: (?:strictement|bien|très|plus|moins))?) (positive|négative|nulle|grande|petite)(s?)\b/g, (m, a, adj, pl) => a + " " + { positive: "positif", "négative": "négatif", nulle: "nul", grande: "grand", petite: "petit" }[adj] + pl],
+  [/(coefficient directeur[^.;]*?, l'autre) (positive|négative)\b/g, (m, a, adj) => a + " " + (adj === "positive" ? "positif" : "négatif")]];
 function frIdTxt(id, s, grade) {
   if (typeof s !== "string" || !s) return s;
   if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s); /* 27.11, n° 18 : 4e–3e, « antécédent de 0 » */
@@ -259,7 +265,7 @@ function frIdTxt(id, s, grade) {
   if (grade >= 10 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
   /* n° 12 : « · et : ont la même priorité » (relatifs, 4e) → « × et ÷ » */
   s = s.replace(/(^|[\s(«>*])· et :(?= ont)/g, "$1× et ÷");
-  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) ? m : a + "p"));
+  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) || /temps|durée|heures?\s*$/.test(all.slice(Math.max(0, o - 14), o + a.length)) ? m : a + "p"));
   return s.replace(/(\S)[  ]?·[  ]?(?=\S)/g, (m, a, i, all) => {
     const L = all.slice(Math.max(0, i - 2), i + 1), R = all.slice(i + m.length, i + m.length + 3);
     return /(?:[A-Z]{2}|(?:^|[^A-Za-z'’])[uvwn])$/.test(L) && /^(?:[A-Z]{2}|[uvwn])(?![A-Za-z'’])/.test(R) ? m : a + " × ";

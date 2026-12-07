@@ -406,6 +406,8 @@ function diagnose(q, input) {
       if (tr.none && none) return tr.m;
       if (tr.all && all) return tr.m;
       if (tr.s && got && same(got, tr.s)) return tr.m;
+      /* 07.12 nuit (testeur FR ronde 7, n° 1 : pièges TSet { spec: { kind: "set", values } } jamais déclenchés, 44 sur 292) */
+      if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return tr.m;
     }
     if (got && !spec.all && spec.values.length && got.length === spec.values.length && same(got.map((x) => -x), spec.values)) return "Les nombres sont bons, mais pas les signes : " + "x − a = 0 donne x = a.";
     return null;

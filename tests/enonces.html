@@ -183,11 +183,19 @@ Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><p
       st = b1.querySelectorAll(".gstep"); ok(st.length === 2 && /Étape 2 sur 2/.test(st[1].textContent) && /résultat/.test(st[1].textContent) && f1 === null, "pas à pas incomplet : étape finale ajoutée (" + st.length + " blocs, fin " + f1 + ")");
       const i2 = st[1].querySelector("input"); if (i2) { i2.value = "1/12"; st[1].querySelector(".gok").click(); } ok(f1 === true && /Bravo/.test(b1.textContent), "pas à pas complet : « Bravo » après le résultat (" + f1 + ")"); }
     /* 07.12 nuit (ronde 6, n° 5–6) : diagnostic du 1er essai sans la réponse ; valeur d'étape en fraction */
-    { const H = [["Tu as divisé au lieu de multiplier. Vérifie : 28 × 0,5 = 14.", 28, false], ["Un carré a 4 axes : 2 médianes et 2 diagonales.", 4, false], ["a est la racine du carré : √64 = 8.", 8, false], ["Tu as oublié la retenue.", 12, true]];
+    { const H = [["Tu as divisé au lieu de multiplier. Vérifie : 28 × 0,5 = 14.", 28, false], ["Un carré a 4 axes : 2 médianes et 2 diagonales.", 4, true] /* ronde 7 : petits entiers gardés (faux positifs) */, ["a est la racine du carré : √64 = 18.", 18, false], ["Tu as oublié la retenue.", 12, true]];
       for (const [m, v, same] of H) { const h = hideAns(m, { kind: "value", value: v }); ok(same ? h === m : !new RegExp("(^|[^\\d,])" + v + "(?![\\d])").test(h) && h.length > 5, "hideAns « " + m + " » → « " + h + " »"); }
       const g2 = { q: "?", spec: { kind: "value", value: 1 / 3 }, sol: "1/3", guide: [{ ask: "Une part ?", spec: { kind: "value", value: 1 / 6 }, sol: "Six parts égales." }] }, b2 = document.createElement("div"); app.innerHTML = ""; app.appendChild(b2);
       runGuide(g2, b2, () => {}); const s2 = b2.querySelector(".gstep"); s2.querySelector("input").value = "5"; s2.querySelector(".gok").click();
       ok(/Réponse de l'étape : 1\/6/.test(b2.textContent) && !/0,1666/.test(b2.textContent), "valeur d'étape en fraction : " + (b2.textContent.match(/Réponse de l'étape : \S+/) || [""])[0]); }
+    /* 07.12 nuit (ronde 7) : pas d'étape finale quand la dernière étape est déjà la réponse (expr avec form, valeur arrondie) ; pièges d'ensemble ; hideAns */
+    { const cnt = (q) => { const b = document.createElement("div"); app.innerHTML = ""; app.appendChild(b); runGuide(q, b, () => {}); for (let k = 0; k < 6; k++) { const st = b.querySelectorAll(".gstep"), l = st[st.length - 1], i = l && l.querySelector("input"); if (!i || i.disabled) break; i.value = "999"; l.querySelector(".gok").click(); } return (b.textContent.match(/Étape \d+ sur (\d+)/) || [0, 0])[1]; };
+      const e1 = { q: "Dérive.", spec: { kind: "expr", expr: "6*x", form: "dev", lnKeys: true }, sol: "6x", guide: [{ ask: "u' ?", spec: { kind: "value", value: 2 }, sol: "2" }, { ask: "f'(x) ?", spec: { kind: "expr", expr: "6*x" }, sol: "6x" }] };
+      const e2 = { q: "?", spec: { kind: "value", value: 2.449489743, round: 0.01 }, sol: "2,45", guide: [{ ask: "√6 ?", spec: { kind: "value", value: 2.449489743, round: 0.01 }, sol: "2,45" }] };
+      ok(cnt(e1) === "2" && cnt(e2) === "1", "étape finale pas ajoutée en trop (expr + form : " + cnt(e1) + " étapes, valeur arrondie : " + cnt(e2) + ")");
+      const qs = { spec: { kind: "set", values: [2, 3] }, traps: [{ spec: { kind: "set", values: [-2, -3] }, m: "Piège des signes." }] };
+      ok(diagnose(qs, "-2 ; -3") === "Piège des signes.", "piège d'ensemble TSet déclenché : " + diagnose(qs, "-2 ; -3"));
+      ok(!/une seule solution/i.test(hideAns("Δ = 0 : une seule solution.", { kind: "value", value: 1 })) && hideAns("Divise par 2.", { kind: "value", value: 2 }) === "Divise par 2.", "hideAns : mots et petits entiers"); }
     /* 10. plafond du jour atteint : on le dit */
     fresh({ system: "CH", grade: 11, track: "college", minutes: 5 }); const y = ypSync(state); y.d = day(); y.dp = YP.cap; y.ds = 2;
     session = { fmt: "mixte", plan: ["prio|1", "prio|1", "prio|1"], i: 3, score: 3, answered: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), ypg: 0 };
