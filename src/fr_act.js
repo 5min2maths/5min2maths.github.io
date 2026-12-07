@@ -3531,7 +3531,7 @@ function frDefis(G) {
       M("f(" + N(x0) + ") = " + N(f(x0))) + ", " + M("f(" + N(r6(x0 + h)) + ") = " + N(r6(f(x0 + h)))) + ". Taux : " + M("\\frac{" + N(r6(f(x0 + h))) + sg(-f(x0)) + "}{" + N(h) + "} = " + N(tx)) + ". Quand " + M("h") + " tend vers 0, il tend vers " + M("f'(" + N(x0) + ") = " + N(2 * a * x0 + b)) + ".", "taux-h",
       [GR(M("f(" + N(x0) + ")") + " ?", f(x0), M(N(f(x0))) + "."), GR(M("f(" + N(r6(x0 + h)) + ")") + " ?", r6(f(x0 + h)), M(N(r6(f(x0 + h)))) + "."), GR("Taux ?", tx, M(N(tx)) + ".")],
       [{ e: 2 * a * x0 + b, m: "C'est la limite quand h tend vers 0 ; ici h vaut " + String(h).replace(".", ",") + "." }, { e: r6(f(x0 + h) - f(x0)), m: "Divise encore par h." }]), { shownOk: true }); };
-  plus("nbderive", 1, [rt(tauxH)], ["Taux de variation entre a et a + h", ["taux-h"]]);
+  plus("nbderive", 1, [rt(tauxH)], ["Quotient (f(a + h) − f(a))/h pour un petit h", ["taux-h"]]);
   /* ---------- lot 2 de 1re (07.12) : équation de tangente à partir de f(a) et f'(a) (QCM), vecteurs du plan orthogonaux ou colinéaires ---------- */
   const tanQcm = () => { const a = pk([1, 2, 3, -1, -2]), fa = pk([1, -1]) * ri(2, 9), d = pk([1, -1]) * ri(2, 6), b = fa - d * a; if (b === 0 || d === fa) return null;
     const eq = (m, p) => "y = " + poly(0, m, p);
@@ -4020,7 +4020,7 @@ function frDefis(G) {
       ["\\mathrm{e}^{x} > " + k, "]\\ln " + k + " \\,;\\, +\\infty[", "]-\\infty \\,;\\, \\ln " + k + "[", "]\\mathrm{e}^{" + k + "} \\,;\\, +\\infty[", "]" + k + " \\,;\\, +\\infty[", "exp est croissante et ln est sa réciproque : x > ln " + k + "."]][t];
     return choose("Quel est l'ensemble des solutions de l'inéquation " + M(D[0]) + " ?", sh([opt(true, M(D[1])), opt(false, M(D[2]), "Regarde l'ensemble de définition et le sens de variation."), opt(false, M(D[3]), "Les fonctions ln et exp sont croissantes : le sens de l'inégalité est conservé."), opt(false, M(D[4]), "On applique la fonction réciproque (exp ou ln) aux deux membres.")]), D[5], "ineq-" + ["ln-inf", "ln-sup", "exp-sup"][t],
       [GR("La fonction " + M(t === 2 ? "\\ln" : "\\exp") + ", appliquée aux deux membres, conserve-t-elle l'ordre ? (1 oui, 2 non)", 1, "Oui, elle est strictement croissante.")]); };
-  plus("lnfr", 1, [rt(lnIneq)], ["Inéquations avec ln ou exp (ensemble des solutions)", ["ineq-ln-inf", "ineq-ln-sup", "ineq-exp-sup"]]);
+  plus("lnfr", 1, [rt(lnIneq)], ["Inéquations avec ln ou exp : fonctions strictement croissantes", ["ineq-ln-inf", "ineq-ln-sup", "ineq-exp-sup"]]);
   /* ---------- trigfr : parité (QCM, niveau 1) ---------- */
   const trigPar = () => { const k = pk([2, 3]), L = [["x\\sin x", 1], ["x\\cos x", 2], ["\\sin x\\cos x", 2], ["\\cos(" + k + "x) + x^2", 1], ["\\sin^2 x", 1], ["\\sin x + \\cos x", 3], ["x + \\cos x", 3], ["\\frac{\\sin x}{x}", 1], ["x^3 - \\sin x", 2]], [f, p] = pk(L), lab = ["paire", "impaire", "ni paire ni impaire"];
     return choose("La fonction " + M("f(x) = " + f) + " (définie sur " + M(f.includes("frac") ? "\\mathbb{R}^*" : "\\mathbb{R}") + ") est :", [opt(p === 1, "paire", "Calcule f(−x) avec cos(−x) = cos x et sin(−x) = −sin x."), opt(p === 2, "impaire", "Calcule f(−x) avec cos(−x) = cos x et sin(−x) = −sin x."), opt(p === 3, "ni paire ni impaire", "Compare f(−x) avec f(x) et avec −f(x).")],
@@ -4109,7 +4109,7 @@ function frDefis(G) {
       sh([opt(true, M(I + "\\ \\text{u.a.}")), opt(false, M(-I + "\\ \\text{u.a.}"), "Une aire est positive."), opt(false, M(I * (b - a) + "\\ \\text{u.a.}"), "L'intégrale donne déjà l'aire (au signe près) : on ne multiplie pas par la longueur."), opt(false, M(Number.isInteger(I / (b - a)) ? I / (b - a) + "\\ \\text{u.a.}" : "\\frac{" + I + "}{" + (b - a) + "}\\ \\text{u.a.}"), "Ça, c'est la valeur moyenne de |f|.")]),
       neg ? "f est négative : l'aire vaut " + M("-\\int_{" + a + "}^{" + b + "} f(x)\\,\\mathrm{d}x = " + I) + " u.a." : "f est positive : l'aire est égale à l'intégrale, " + M(String(I)) + " u.a.", neg ? "aire-signe-negative" : "aire-signe-positive",
       [GR("Une aire peut-elle être négative ? Tape 1 pour oui, 2 pour non.", 2, "Non.")]); };
-  plus("aireint", 1, [rt(aireSig)], ["Aire et signe de la fonction", ["aire-signe-negative", "aire-signe-positive"]]);
+  plus("aireint", 1, [rt(aireSig)], ["Aire toujours positive : signe de la fonction", ["aire-signe-negative", "aire-signe-positive"]]);
   /* ---------- lot 3 (07.12) : composée (décomposer), croissances comparées (QCM), dérivée de e^u et ln u, coordonnées dans un cube ---------- */
   const decomp = () => { const a = pk([2, 3, 5, -2]), b = pk([1, -1]) * ri(1, 7), t = ri(0, 2), g = a + "x" + sg(b);
     const F = [["\\sqrt{" + g + "}", "\\sqrt{x}", "racine"], ["\\mathrm{e}^{" + g + "}", "\\mathrm{e}^{x}", "exp"], ["(" + g + ")^{3}", "x^{3}", "cube"]][t];
@@ -4118,12 +4118,12 @@ function frDefis(G) {
       sh([opt(true, M("f(x) = " + F[1])), opt(false, M("f(x) = " + W[1]), "f est la fonction appliquée en dernier."), opt(false, M("f(x) = " + W[2]), "f est la fonction appliquée en dernier."), opt(false, M("f(x) = " + g), "Ça, c'est g, la fonction appliquée en premier.")]),
       M("h(x) = f(g(x))") + " : on calcule d'abord " + M("g(x) = " + g) + ", puis on applique " + M("f") + " au résultat, donc " + M("f(x) = " + F[1]) + ".", "decomposer-" + F[2],
       [GR("Quelle fonction applique-t-on en premier ? Tape 1 pour g, 2 pour f.", 1, "g : on calcule d'abord " + M(g) + ".")]); };
-  plus("compo", 1, [rt(decomp)], ["Décomposer h = f ∘ g", ["decomposer-racine", "decomposer-exp", "decomposer-cube"]]);
+  plus("compo", 1, [rt(decomp)], ["Composer : reconnaître f et g dans h = f ∘ g", ["decomposer-racine", "decomposer-exp", "decomposer-cube"]]);
   const crComp = () => { const n = pk([2, 3, 4]), k = pk([2, 3, 5]), L = [["\\frac{\\mathrm{e}^{x}}{x^{" + n + "}}", "+\\infty", "x \\to +\\infty", "exp-sur-puissance"], ["x^{" + n + "}\\,\\mathrm{e}^{-x}", "0", "x \\to +\\infty", "puissance-exp-moins"], ["\\frac{\\ln x}{x^{" + n + "}}", "0", "x \\to +\\infty", "ln-sur-puissance"], ["x\\ln x", "0", "x \\to 0^{+}", "x-ln-zero"], ["\\frac{" + k + "x}{\\mathrm{e}^{x}}", "0", "x \\to +\\infty", "x-sur-exp"]], [f, v, w, c] = pk(L);
     return choose("Que vaut " + M("\\lim\\limits_{" + w + "} " + f) + " ?", sh([opt(v === "0", M("0"), "Ici l'exponentielle est au numérateur : elle l'emporte, la limite est +∞."), opt(v === "+\\infty", M("+\\infty"), "Le terme qui l'emporte (exponentielle, ou puissance de x face à ln) est au dénominateur : la limite est 0."), opt(false, M("1"), "Les deux termes ne « s'équilibrent » pas : l'un l'emporte."), opt(false, M("-\\infty"), "L'un des termes l'emporte : la limite est 0 ou +∞.")]),
       "Croissances comparées : " + (c === "exp-sur-puissance" ? M("\\frac{\\mathrm{e}^{x}}{x^{n}} \\to +\\infty") + " (l'exponentielle l'emporte sur toute puissance)." : c === "ln-sur-puissance" ? M("\\frac{\\ln x}{x^{n}} \\to 0") + " (toute puissance de x l'emporte sur ln)." : c === "x-ln-zero" ? M("x\\ln x \\to 0") + " quand " + M("x \\to 0^{+}") + "." : M("x^{n}\\mathrm{e}^{-x} = \\frac{x^{n}}{\\mathrm{e}^{x}} \\to 0") + " (l'exponentielle l'emporte)."), "croissance-comparee-" + c,
       [GR("Est-ce une forme indéterminée ? Tape 1 pour oui, 2 pour non.", 1, "Oui : on conclut avec les croissances comparées.")]); };
-  plus("limitinf", 1, [rt(crComp)], ["Croissances comparées (QCM)", ["croissance-comparee-exp-sur-puissance", "croissance-comparee-puissance-exp-moins", "croissance-comparee-ln-sur-puissance", "croissance-comparee-x-ln-zero", "croissance-comparee-x-sur-exp"]]);
+  plus("limitinf", 1, [rt(crComp)], ["Croissances comparées : limite à l'infini (QCM)", ["croissance-comparee-exp-sur-puissance", "croissance-comparee-puissance-exp-moins", "croissance-comparee-ln-sur-puissance", "croissance-comparee-x-ln-zero", "croissance-comparee-x-sur-exp"]]);
   const derEU = () => { const t = ri(0, 1), a = pk([2, 3, -2, 4]), b = pk([1, -1]) * ri(1, 7), c = ri(1, 9);
     if (t === 0) return QX("Calcule la dérivée de " + M("f(x) = \\mathrm{e}^{" + a + "x^2" + sg(b) + "}") + " (tape « exp(…) »).", (2 * a) + "*x*exp(" + a + "*x^2" + (b < 0 ? "-" + -b : "+" + b) + ")",
       M("(\\mathrm{e}^{u})' = u'\\mathrm{e}^{u}") + " avec " + M("u(x) = " + a + "x^2" + sg(b)) + ", " + M("u'(x) = " + 2 * a + "x") + " : " + M("f'(x) = " + 2 * a + "x\\,\\mathrm{e}^{" + a + "x^2" + sg(b) + "}") + ".",
