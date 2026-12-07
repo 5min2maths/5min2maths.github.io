@@ -606,7 +606,9 @@
         predict: { q: "\\(\\frac{12}{4}\\) est-il un entier ?", choices: ["oui, il vaut 3", "non, c'est une fraction", "seulement s'il est négatif"], good: 0, why: "12 ÷ 4 = 3 : écrit sous forme de fraction, c'est quand même un entier naturel." },
         defis: ["Parmi \\(-7\\) ; \\(\\frac{12}{4}\\) ; \\(2{,}5\\) ; \\(0\\) ; \\(-\\frac{9}{3}\\) ; \\(\\frac{2}{3}\\), tape combien sont dans \\(\\mathbb{Z}\\).", "\\(\\frac{5}{11} = 0{,}4545\\ldots\\) Tape la période (les chiffres qui se répètent)."],
         play: toi(["Simplifie : 12/4 = 3 et −9/3 = −3. Compte aussi 0 et −7.", "5 ÷ 11 = 0,454545… : quel groupe de chiffres revient ?"], [W(4, "−7, 3, 0 et −3 : quatre entiers relatifs."), W(45, "0,454545… : la période est 45.")]) } },
-    { id: "numer", theme: "no", label: "Systèmes de numération", ex: "\\text{MCMXCIV} = 1994", CH: [9], lv: NU, probs: NUP,
+    /* 07.12 (décision de l'enseignant : « chiffres romains, binaire ont leur place dans maths curieuses ») : plus au catalogue des
+       séances (CH: [] ; générateurs gardés, trésors romainfacade, binaireordi, babylone60, egyptemult dans src/curieux.js) */
+    { id: "numer", theme: "no", label: "Systèmes de numération", ex: "\\text{MCMXCIV} = 1994", CH: [], lv: NU, probs: NUP,
       hint: "Chaque symbole a une valeur : additionne-les. En base 10, un chiffre vaut selon sa position. En romain, un symbole placé avant un plus grand se soustrait : IV = 4.", /* 04.12 : phrases séparées (hintFit, src/engine.js) */
       lesson: ["Systèmes de numération", "Notre système est positionnel, en base 10 : un chiffre vaut selon sa place.",
         "Base 10 : \\(2'053 = 2 \\cdot 1000 + 0 \\cdot 100 + 5 \\cdot 10 + 3\\) ; le 0 marque une position vide. Égypte : on répète des symboles (bâton 1, anse 10, corde 100, fleur de lotus 1000) et on additionne. Rome : M = 1000, D = 500, C = 100, L = 50, X = 10, V = 5, I = 1 ; on additionne, sauf qu'un symbole placé avant un symbole plus grand se soustrait (IV = 4, XC = 90, CM = 900). Binaire (base 2) : seulement 0 et 1, positions 1, 2, 4, 8, 16… Babylone : base 60, comme les heures, minutes et secondes.",
@@ -641,7 +643,7 @@
         play: toi(["D'abord 4², puis multiplie par 3.", "(2 + 3)² = 25 ; 2² + 3² = 13."], [W(48, "3 · 16 = 48."), W(12, "25 − 13 = 12 = 2 · 2 · 3 : les deux expressions ne sont pas équivalentes.")]) } },
   ]);
   /* années où la notion reste au programme (reprises), et placement dans les chapitres du CO (comme ch11_rep3d.js) */
-  const AG = { isom: [10, 11], ensco: [10, 11], numer: [10, 11], fctlec: [10, 11], litconv: [11] };
+  const AG = { isom: [10, 11], ensco: [10, 11], fctlec: [10, 11], litconv: [11] };
   for (const n of NOTIONS) if (AG[n.id]) n.again = AG[n.id];
   if (typeof ORDRE !== "undefined" && ORDRE.CO) Object.assign(ORDRE.CO, { numer: 0.5, ensco: 36.5, isom: 44.5, fctlec: 45.5, litconv: 61.5 });
   if (typeof ORDRE_THEME !== "undefined" && ORDRE_THEME.CO_BY) Object.assign(ORDRE_THEME.CO_BY, {
