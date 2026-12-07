@@ -392,10 +392,27 @@ function frDefis(G) {
       [25, 35, "Un cœur humain bat environ ", " milliards de fois au cours d'une vie. Combien de millions de battements cela fait-il ?"], [11, 30, "Un réseau social annonce ", " milliards d'utilisateurs. Combien de millions d'utilisateurs cela fait-il ?"],
       [12, 16, "Environ ", " milliards de téléphones portables sont vendus chaque année dans le monde. Combien de millions cela fait-il ?"]]), x = ri(a, b) / 10, v = Math.round(x * 1000);
     return V(deb + M(N(x)) + un, v, M(N(x) + " \\times 1\\,000 = " + N(v)) + " millions.", "milliards-conv", [], [TR(x * 100, "1 milliard = 1 000 millions."), TR(x * 1e6, "On demande le nombre de MILLIONS.")]); };
-  add("decread", 1, [gen("decread", 1, "rang-chiffre"), nbCentiemes, fracDec, grandsChiffre]);
+  /* 07.12 (automatismes de 6e, suite 2 : « 100 fois plus petit », prix d'une vis sur 1 000, ordre de grandeur d'un produit, tiers et quart, écrire un décimal en chiffres) */
+  const foisPlus7 = () => { const k = pk([10, 100, 1000]), pl = R.rand() < 0.5, x = pk([ri(2, 99) / 10, ri(11, 999) / 100, ri(2, 90)]), v = r6(pl ? x * k : x / k), mot = k === 10 ? "10" : k === 100 ? "100" : "1 000";
+    return V("Quel nombre est " + mot + " fois plus " + (pl ? "grand" : "petit") + " que " + M(N(x)) + " ?", v, (pl ? "On multiplie" : "On divise") + " par " + mot + " : " + M(N(x) + (pl ? " \\times " : " \\div ") + N(k) + " = " + N(v)) + ".", "fois-plus",
+      [], [TR(r6(pl ? x / k : x * k), "« " + mot + " fois plus " + (pl ? "grand » : on multiplie." : "petit » : on divise.")), TR(r6(pl ? x + k : x - k), "« Fois plus » : on multiplie ou on divise, on n'ajoute pas.")].filter((t) => t.v !== v && t.v > 0)); };
+  const prix1000_7 = () => { const [o, k, un1] = pk([["1 000 vis", 1000, "une seule vis"], ["100 clous", 100, "un seul clou"], ["1 000 trombones", 1000, "un seul trombone"], ["100 boutons", 100, "un seul bouton"], ["10 crayons", 10, "un seul crayon"]]), p = pk([12, 25, 37, 48, 7.5, 64, 19, 3.6]), v = r6(p / k);
+    return V("Un lot de " + o + " identiques coûte " + M(N(p) + U("€")) + ". Combien coûte " + un1 + " (en €) ?", v, M(N(p) + " \\div " + N(k) + " = " + N(v)) + " € : diviser par " + N(k).replace("\\,", " ") + ", c'est décaler les chiffres de " + (String(k).length - 1) + " rang" + (k > 10 ? "s" : "") + " vers la droite.", "prix-lot",
+      [], [TR(r6(p * k), "Un seul objet coûte moins cher que le lot : on divise."), TR(r6(p / (k === 10 ? 100 : 10)), "Compte les zéros de " + N(k).replace("\\,", " ") + ".")]); };
+  const ordreProd7 = () => { const a = pk([4.9, 5.1, 2.02, 9.8, 3.97, 1.98, 7.05]), b = pk([21, 19, 31, 49, 98, 101, 11]), A = Math.round(a), B = b > 90 ? 100 : Math.round(b / 10) * 10, e = A * B, v = r6(a * b);
+    const opts = [e / 10, e, e * 10].map((x) => [M(N(x)), x === e, x < e ? "Arrondis les deux facteurs : " + A + " × " + B + " = " + e + "." : "Arrondis les deux facteurs : " + A + " × " + B + " = " + e + "."]);
+    return choose("Sans calculer exactement, de quel nombre le produit " + M(N(a) + " \\times " + b) + " est-il le plus proche ?", opts, "On arrondit : " + M(N(a) + " \\approx " + A) + " et " + M(b + " \\approx " + B) + ", donc le produit est proche de " + M(A + " \\times " + B + " = " + N(e)) + " (valeur exacte : " + M(N(v)) + ").", "ordre-grandeur"); };
+  const tiersQuart7 = () => { const [mot, d] = pk([["la moitié", 2], ["le tiers", 3], ["le quart", 4], ["le cinquième", 5], ["le dixième", 10]]), v = ri(3, 25), n = v * d;
+    return V("Quel est " + mot + " de " + M(N(n)) + " ?", v, mot.charAt(0).toUpperCase() + mot.slice(1) + " de " + M(N(n)) + ", c'est " + M(Fr(1, d) + " \\times " + N(n) + " = " + N(n) + " \\div " + d + " = " + v) + ".", "tiers-quart",
+      [], [TR(n * d, mot.charAt(0).toUpperCase() + mot.slice(1) + " : on divise par " + d + "."), TR(n - d, "On divise par " + d + ", on ne soustrait pas.")].filter((t) => t.v !== v && t.v > 0)); };
+  const ecrireDec7 = () => { const u = ri(2, 85), c = ri(1, 99), t = pk([0, 1]);
+    if (t === 0) { const d = ri(1, 9), v = r6(u + d / 10); return V("Écris en chiffres le nombre qui a " + u + " unités et " + d + " dixième" + (d > 1 ? "s" : "") + ".", v, M(u + " + " + Fr(d, 10) + " = " + N(v)) + ".", "ecrire-chiffres", [], [TR(r6(u + d / 100), "Les dixièmes sont le 1er chiffre après la virgule.")]); }
+    const v = r6(u + c / 100); if (c % 10 === 0) return null;
+    return V("Écris en chiffres le nombre qui a " + u + " unités et " + c + " centième" + (c > 1 ? "s" : "") + ".", v, M(u + " + " + Fr(c, 100) + " = " + N(v)) + (c < 10 ? " : le chiffre des dixièmes est 0." : "."), "ecrire-chiffres", [], [TR(r6(u + c / 10), c < 10 ? "Il y a 0 dixième : écris le 0 avant le chiffre des centièmes." : "Les centièmes occupent les deux premiers rangs après la virgule.")].filter((x) => x.v !== v)); };
+  add("decread", 1, [gen("decread", 1, "rang-chiffre"), nbCentiemes, fracDec, grandsChiffre, ecrireDec7]);
   add("decread", 2, [gen("decread", 2, "decompo"), nbDizaines, sommeFrac, grands]);
   add("decread", 3, [unitesMel, nbMilliemes, milliardsConv, gen("decread", 3, "frac-dec3")]);
-  T6.decread = [["Valeur d'un chiffre selon son rang ; nombre de dixièmes, de centièmes", ["rang-chiffre", "nb-*"]], ["Fractions décimales, décompositions", ["frac-dec*", "decompo", "somme-fractions", "unites-melangees"]], ["Grands nombres (millions, milliards)", ["grands", "milliards*"]]];
+  T6.decread = [["Valeur d'un chiffre selon son rang ; nombre de dixièmes, de centièmes", ["rang-chiffre", "nb-*"]], ["Fractions décimales, décompositions", ["frac-dec*", "decompo", "somme-fractions", "unites-melangees", "ecrire-chiffres"]], ["Grands nombres (millions, milliards)", ["grands", "milliards*"]]];
   C6.decread = ["Chiffre d'un rang, nombre de centièmes, fraction décimale, milliards", "Décomposition, nombre de dizaines, somme de fractions décimales, milliards en millions", "Unités et dixièmes mêlés, nombre de millièmes, milliards, fraction décimale"];
 
   /* ---------- deccomp ---------- */
@@ -459,10 +476,10 @@ function frDefis(G) {
     return V("Une feuille de papier a une épaisseur de " + M(N(e) + "\\ \\text{mm}") + ". Quelle est l'épaisseur d'une pile de " + M(N(n)) + " feuilles, en centimètres ?", v, M(N(e) + " \\times " + N(n) + " = " + N(mm)) + " mm, soit " + M(N(v)) + " cm.", "epaisseur", [GR("Épaisseur en mm ?", mm, M(N(mm)) + " mm.")], [TR(mm, "Le résultat est demandé en cm (1 cm = 10 mm)."), TR(r6(mm * 10), "1 cm = 10 mm : on divise par 10.")]); };
   const inverse = () => { const v = ri(12, 99), a = pk([[100, "par 100"], [10, "par 10"]]), b = pk([["0{,}1", 0.1], ["0{,}01", 0.01]]), r = r6(v / a[0] * b[1]);
     return V("On divise un nombre " + a[1] + ", puis on multiplie le résultat par " + M(b[0]) + ". On obtient " + M(N(r)) + ". Quel était le nombre de départ ?", v, "On remonte : " + M(N(r) + " \\div " + b[0]) + " (c'est-à-dire " + M("\\times " + Math.round(1 / b[1])) + ") puis " + M("\\times " + a[0]) + " : " + M(v) + ".", "inverse", [], [TR(r6(r * a[0] * b[1]), "Pour remonter, on fait les opérations inverses."), TR(r6(r / a[0] / b[1] / 100), "Fais les opérations inverses dans l'ordre inverse.")]); };
-  add("dec10", 1, [gen("dec10", 1, "x10"), xp(1), trou(1), parQuel1]);
+  add("dec10", 1, [gen("dec10", 1, "x10"), xp(1), trou(1), parQuel1, foisPlus7, prix1000_7]);
   add("dec10", 2, [old("dec10", 2, ["erreur"]), equiv, xp(2), trou(2), gen("dec10", 2, "paquet")]);
   add("dec10", 3, [parQuel3, chaine, epaisseur, inverse]);
-  T6.dec10 = [["Multiplier, diviser par 10, 100, 1 000", ["x10", "trou", "chaine", "paquet", "epaisseur"]], ["Multiplier par 0,1 ; 0,01 ; 0,001", ["x01", "x001", "trou01", "equiv", "inverse"]], ["Trouver le facteur, l'erreur", ["par-quel*", "erreur"]]];
+  T6.dec10 = [["Multiplier, diviser par 10, 100, 1 000", ["x10", "trou", "chaine", "paquet", "epaisseur", "fois-plus", "prix-lot"]], ["Multiplier par 0,1 ; 0,01 ; 0,001", ["x01", "x001", "trou01", "equiv", "inverse"]], ["Trouver le facteur, l'erreur", ["par-quel*", "erreur"]]];
   C6.dec10 = ["×10, ×0,1 (= ÷10), égalité à trou, par quel nombre", "Erreur de virgule, ×0,01 = ÷100, … × 0,1 = …, paquet", "Facteur cherché, enchaînement, épaisseur d'une pile, remonter"];
 
   /* ---------- multdiv (division euclidienne) ---------- */
@@ -586,10 +603,10 @@ function frDefis(G) {
     return V("Dans une classe de " + T + " élèves, les " + M(Fr(A[0], A[1])) + " viennent à pied, les " + M(Fr(B[0], B[1])) + " en bus et les autres à vélo. Combien d'élèves viennent à vélo ?", v, "À pied : " + M(Fr(A[0], A[1]) + " \\times " + T + " = " + na) + " ; en bus : " + M(Fr(B[0], B[1]) + " \\times " + T + " = " + nb) + " ; à vélo : " + M(T + " - " + na + " - " + nb + " = " + v) + ".", "classe", [GR("À pied ?", na, M(na) + "."), GR("En bus ?", nb, M(nb) + ".")], [TR(na + nb, "On demande ceux qui viennent à vélo."), TR(T - na, "Enlève aussi ceux qui viennent en bus.")]); };
   const deuxFois = () => { const [a, b] = pk([[3, 4], [2, 3], [4, 5], [5, 6]]), [c, d] = pk([[1, 2], [2, 5], [1, 3], [3, 4]]), Q = b * d * ri(2, 6), x = (Q * a) / b, v = (x * c) / d;
     return V("Un club a " + Q + " membres. Les " + M(Fr(a, b)) + " des membres font de la compétition, et les " + M(Fr(c, d)) + " de ceux-ci sont des filles. Combien de filles font de la compétition ?", v, "En compétition : " + M(Fr(a, b) + " \\times " + Q + " = " + x) + " ; filles : " + M(Fr(c, d) + " \\times " + x + " = " + v) + ".", "deux-fois", [GR("Combien de membres en compétition ?", x, M(x) + ".")], [TR((Q * c) / d, "C'est une fraction des membres en compétition, pas de tout le club."), TR(x, "Ce sont tous les membres en compétition.")].filter((t) => Number.isInteger(t.v))); };
-  add("fractout", 1, [gen("fractout", 1, "fraction-de"), trouMul(1), heure, grandeur]);
+  add("fractout", 1, [gen("fractout", 1, "fraction-de"), trouMul(1), heure, grandeur, tiersQuart7]);
   add("fractout", 2, [gen("fractout", 2, "gateau"), old("fractout", 2, ["erreur"]), nonEntier, trouMul(2)]);
   add("fractout", 3, [gen("fractout", 3, "nombre-cherche"), classe, trouMul(2), deuxFois]);
-  T6.fractout = [["Fraction d'un nombre, d'une grandeur", ["fraction-de", "grandeur", "non-entier", "erreur", "deux-fois"]], ["Égalités à trou multiplicatives (quotient)", ["trou*"]], ["Problèmes avec des fractions (durées, parts, effectifs)", ["gateau", "nombre-cherche", "classe", "heure"]]];
+  T6.fractout = [["Fraction d'un nombre, d'une grandeur", ["fraction-de", "tiers-quart", "grandeur", "non-entier", "erreur", "deux-fois"]], ["Égalités à trou multiplicatives (quotient)", ["trou*"]], ["Problèmes avec des fractions (durées, parts, effectifs)", ["gateau", "nombre-cherche", "classe", "heure"]]];
   C6.fractout = ["Fraction d'un nombre, b × … = a, fraction d'heure, fraction d'une grandeur", "Parts restantes, erreur, fraction d'un entier non entière, égalité à trou", "Retrouver le nombre, classe, égalité à trou, fraction d'une fraction de groupe"];
 
   /* ---------- fracadd (sans relatifs en 6e) ---------- */
@@ -868,10 +885,10 @@ function frDefis(G) {
     return V("Une terrasse rectangulaire mesure " + M(a + U("m")) + " sur " + M(N(b) + U("m")) + ". Quelle est son aire (en m²) ?", v, M(a + " \\times " + N(b) + " = " + N(v)) + " m².", "aire", [], [TR(r6(2 * (a + b)), "C'est le périmètre.")]); };
   const commut = () => { const x = ri(11, 99) / 10, k = pk([["0{,}01", 0.01], ["0{,}1", 0.1], ["0{,}001", 0.001]]), v = r6(x * k[1]), left = R.rand() < 0.5;
     return V("Calcule : " + M(left ? k[0] + " \\times " + N(x) : N(x) + " \\times " + k[0]), v, M(k[0] + " \\times " + N(x) + " = " + N(x) + " \\times " + k[0] + " = " + N(v)) + " (multiplier par " + M(k[0]) + ", c'est diviser par " + M(N(Math.round(1 / k[1]))) + ").", "commut", [], [TR(r6(x / k[1]), "Multiplier par " + k[0].replace("{,}", ",") + " rend plus petit.")]); };
-  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["achat"]), old("decmul", 1, ["puissance10"]), aireSimple]);
+  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["achat"]), old("decmul", 1, ["puissance10"]), aireSimple, ordreProd7]);
   add("decmul", 2, [old("decmul", 2, ["aire", "tapis"]), old("decmul", 2, ["tissu", "fromage"]), old("decmul", 2, ["calcul"]), old("decmul", 2, ["erreur"]), decompose]);
   add("decmul", 3, [old("decmul", 3, ["carre"]), old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), commut]);
-  T6.decmul = [["Calculer un produit (posé, décomposé, par 0,1 ou 0,01)", ["calcul", "puissance10", "petit", "erreur", "commut"]], ["Prix et quantités", ["achat", "tissu", "fromage", "grammes"]], ["Aires de rectangles et de carrés", ["aire", "tapis", "carre"]]];
+  T6.decmul = [["Calculer un produit (posé, décomposé, par 0,1 ou 0,01)", ["calcul", "puissance10", "petit", "erreur", "commut", "ordre-grandeur"]], ["Prix et quantités", ["achat", "tissu", "fromage", "grammes"]], ["Aires de rectangles et de carrés", ["aire", "tapis", "carre"]]];
   C6.decmul = ["Produit posé, prix, × 100, aire d'une terrasse", "Aire, prix au mètre ou au kilo, produit, erreur, 0,4 × 0,3", "Carré, petits décimaux, prix pour des grammes, 0,01 × 8,2"];
 
   /* ---------- decadd ---------- */
