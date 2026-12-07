@@ -136,4 +136,4 @@ Pages ciblées :
   sphere, tangente ; 15 bases ; 9 angtype, deccomp, fracper). Référence régénérée une fois à la fin
   (`python3 tools/suisse_ref.py`).
 
-Suite complète : voir ETAT.
+Suite complète (120 pages) : verte sauf poids (France fr9, fr11, fr12 : échec connu, plafonds non relevés).
