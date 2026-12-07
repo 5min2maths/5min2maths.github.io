@@ -421,7 +421,7 @@ function frDefis(G) {
   add("deccomp", 1, [gen("deccomp", 1, "comparer"), graduee(0.1, 1), milieu, plusGrand, plusRang7]);
   add("deccomp", 2, [gen("deccomp", 2, "ranger"), graduee(0.01, 2), intercalerCompte(2), plusGrand]);
   add("deccomp", 3, [gen("deccomp", 3, "intercaler"), graduee3, rangerDecr, intercalerCompte(3)]);
-  T6.deccomp = [["Comparer, ranger des nombres décimaux", ["comparer", "ranger*", "plus-grand-liste"]], ["Intercaler, encadrer", ["milieu", "intercaler*"]], ["Demi-droite graduée", ["graduee*"]]];
+  T6.deccomp = [["Comparer, ranger des nombres décimaux", ["comparer", "ranger*", "plus-grand-liste"]], ["Intercaler, encadrer ; ajouter un dixième, un centième", ["milieu", "intercaler*", "plus-rang"]], ["Demi-droite graduée", ["graduee*"]]];
   C6.deccomp = ["Comparer, demi-droite graduée en dixièmes, milieu, le plus grand", "Ranger, demi-droite en centièmes, intercaler, le plus grand", "Plus petit nombre au-dessus, graduation partagée, ordre décroissant, compter"];
 
   /* ---------- decarr ---------- */
@@ -486,7 +486,7 @@ function frDefis(G) {
   add("multdiv", 1, [gen("multdiv", 1, "multiple"), divE(1, "r"), divE(1, "q"), bouquets(1), crit2510]);
   add("multdiv", 2, [gen("multdiv", 2, "diviseurs"), divE(2, "q"), bouquets(2), minutes]);
   add("multdiv", 3, [gen("multdiv", 3, "multiples-compte"), bus, dividende, mixte, divE(2, "r")]);
-  T6.multdiv = [["Multiples et diviseurs", ["multiple", "diviseurs", "multiples-compte"]], ["Division euclidienne (quotient, reste, dividende, nombre mixte)", ["div-*", "dividende", "mixte"]], ["Problèmes de division euclidienne (partage, regroupement, durées)", ["bouquets*", "bus", "minutes"]]];
+  T6.multdiv = [["Multiples et diviseurs", ["multiple", "diviseurs", "multiples-compte", "criteres-2-5-10"]], ["Division euclidienne (quotient, reste, dividende, nombre mixte)", ["div-*", "dividende", "mixte"]], ["Problèmes de division euclidienne (partage, regroupement, durées)", ["bouquets*", "bus", "minutes"]]];
   C6.multdiv = ["Multiple, division par un nombre à un chiffre, partages", "Diviseurs, division par un nombre à deux chiffres, regroupements, minutes en heures", "Nombre de multiples, cars, dividende, nombre mixte"];
 
   /* ---------- decprob ---------- */
@@ -514,7 +514,7 @@ function frDefis(G) {
   add("decprob", 1, [gen("decprob", 1, "fois"), rendu, part, nbParts, dePlus7]);
   add("decprob", 2, [gen("decprob", 2, "taxi"), verresCl, coupon, tissu]);
   add("decprob", 3, [gen("decprob", 3, "corde"), prixkg, aireDm, nbParts, rendu]);
-  T6.decprob = [["Multiplier (prix, aire, quantité)", ["fois", "tissu", "aire-dm"]], ["Diviser : une part, un nombre de parts", ["part", "nb-parts", "verres-cl", "coupon", "prixkg"]], ["Problèmes en plusieurs étapes", ["taxi", "corde", "rendu"]]];
+  T6.decprob = [["Multiplier (prix, aire, quantité)", ["fois", "tissu", "aire-dm"]], ["Diviser : une part, un nombre de parts", ["part", "nb-parts", "verres-cl", "coupon", "prixkg"]], ["Problèmes en plusieurs étapes", ["taxi", "corde", "rendu", "de-plus"]]];
   C6.decprob = ["Multiplier, monnaie rendue, partager, nombre de verres", "Plusieurs étapes, part en cL, longueur payée, prix au mètre", "Corde, prix du kilo, aire en dm², verres, monnaie"];
 
   /* =================== Fractions (6e.NC.25–38) =================== */
@@ -540,7 +540,7 @@ function frDefis(G) {
   add("fracrep", 1, [gen("fracrep", 1, "ranger-meme"), memeNum, encFr(1), gradFr(1), cmpUn7]);
   add("fracrep", 2, [gen("fracrep", 2, "compare-multiple"), cmp1, gradFr(2), mixte]);
   add("fracrep", 3, [gen("fracrep", 3, "encadrer-grand"), cmpDemi, rangerMixte, intercFr]);
-  T6.fracrep = [["Comparer deux fractions (même dénominateur, même numérateur, à 1, à ½)", ["ranger-meme", "meme-num", "compare-*"]], ["Encadrer par deux entiers, nombre mixte, intercaler", ["encadrer*", "mixte", "intercaler"]], ["Demi-droite graduée, ranger fractions et nombres mixtes", ["graduee*", "ranger-mixte"]]];
+  T6.fracrep = [["Comparer deux fractions (même dénominateur, même numérateur, à 1, à ½)", ["ranger-meme", "meme-num", "compare-*", "comparer-1"]], ["Encadrer par deux entiers, nombre mixte, intercaler", ["encadrer*", "mixte", "intercaler"]], ["Demi-droite graduée, ranger fractions et nombres mixtes", ["graduee*", "ranger-mixte"]]];
   C6.fracrep = ["Même dénominateur, même numérateur, encadrer, demi-droite graduée", "Fractions égales à comparer, comparer à 1, nombre mixte, demi-droite", "Encadrer, comparer à 1/2, ranger avec nombres mixtes, intercaler"];
 
   /* ---------- fracsimp ---------- */
@@ -569,7 +569,7 @@ function frDefis(G) {
   add("fracsimp", 1, [gen("fracsimp", 1, "amplifier"), trouNum, simplifier(1), den100, intrusFr7]);
   add("fracsimp", 2, [gen("fracsimp", 2, "simplifier-par"), trouDen, parmi, decFrac]);
   add("fracsimp", 3, [gen("fracsimp", 3, "dec-frac3"), chaineFr, simplifier(3), compter]);
-  T6.fracsimp = [["Égalités de fractions à compléter", ["amplifier", "trou-*", "chaine"]], ["Simplifier une fraction", ["simplifier*"]], ["Reconnaître des fractions égales ; décimal ↔ fraction", ["den100", "parmi", "dec-frac*", "compter"]]];
+  T6.fracsimp = [["Égalités de fractions à compléter", ["amplifier", "trou-*", "chaine"]], ["Simplifier une fraction", ["simplifier*"]], ["Reconnaître des fractions égales ; décimal ↔ fraction", ["den100", "parmi", "dec-frac*", "compter", "intrus"]]];
   C6.fracsimp = ["Amplifier, compléter le numérateur, simplifier, dénominateur 100", "Simplifier en une étape, compléter le dénominateur, fractions égales, décimal en fraction", "Décimal en fraction, double égalité, simplifier, compter"];
 
   /* ---------- fractout ---------- */
@@ -706,7 +706,7 @@ function frDefis(G) {
   add("proptab", 1, [gen("proptab", 1, "coef-prix"), complete(1), reconnaitre(1), gen("proptab", 3, "complete-g"), addCol7]);
   add("proptab", 2, [gen("proptab", 2, "coef"), completeAdd, reconnaitre(2), coefUnite]);
   add("proptab", 3, [complete(3), intrus, coefDec, reconnaitre(3)]);
-  T6.proptab = [["Coefficient de proportionnalité", ["coef*"]], ["Compléter un tableau (coefficient, linéarité)", ["complete*", "intrus"]], ["Reconnaître un tableau de proportionnalité", ["reconnaitre*"]]];
+  T6.proptab = [["Coefficient de proportionnalité", ["coef*"]], ["Compléter un tableau (coefficient, linéarité)", ["complete*", "intrus", "addition-colonnes"]], ["Reconnaître un tableau de proportionnalité", ["reconnaitre*"]]];
   C6.proptab = ["Prix d'un kilo, compléter, reconnaître", "Coefficient, linéarité additive, reconnaître avec décimaux, prix au kilo", "Compléter avec un coefficient décimal, valeur intruse, coefficient décimal, linéarité"];
 
   /* ---------- aire1 (6e : carré et rectangle ; l'aire du triangle est de 5e) ---------- */
@@ -741,7 +741,7 @@ function frDefis(G) {
   add("aire1", 1, [gen("aire1", 1, "carre", /carré/), rectA(1), coteCarre, composeL(1), carreaux7, cmpAires7]);
   add("aire1", 2, [rectA(2), largeur, composeL(2), comparerA]);
   add("aire1", 3, [gen("aire1", 3, "parquet", /€/, /triangle|disque|cercle/), perimAire, carrePerim, cadre, agrandir]);
-  T6.aire1 = [["Aire du carré, du rectangle", ["carre", "rect*", "comparer", "agrandir"]], ["Retrouver une dimension", ["cote", "largeur", "perimetre-aire", "carre-perim"]], ["Figures composées, problèmes", ["compose*", "parquet", "cadre"]]];
+  T6.aire1 = [["Aire du carré, du rectangle", ["carre", "rect*", "comparer", "agrandir", "comparer-aires", "carreaux"]], ["Retrouver une dimension", ["cote", "largeur", "perimetre-aire", "carre-perim"]], ["Figures composées, problèmes", ["compose*", "parquet", "cadre"]]];
   C6.aire1 = ["Aire du carré, du rectangle, côté d'un carré, figure en L", "Rectangle à côtés décimaux, largeur, figure composée, comparer", "Prix du parquet, périmètre puis aire, carré de périmètre donné, cadre, agrandir"];
 
   /* ---------- perim (6e : polygones, figures composées, demi-cercles avec π ≈ 3,14) ---------- */
@@ -1057,7 +1057,7 @@ function frDefis(G) {
   add("automat", 1, [old("automat", 1, ["table"]), old("automat", 1, ["trou"]), old("automat", 1, ["complement", "division"]), old("automat", 2, ["fois10", "fois2"]), old("automat", 2, ["pourcent"]), pyrAdd7(1)]);
   add("automat", 2, [old("automat", 2, ["fracdec"]), old("automat", 2, ["quotient"]), old("automat", 2, ["pourcent"]), old("automat", 2, ["fois4", "fois2", "fois10"]), old("automat", 3, ["astuce"]), pyrAdd7(2)]);
   add("automat", 3, [old("automat", 3, ["fracpct"]), old("automat", 3, ["astuce"]), old("automat", 3, ["distrib100"]), duree, fois001]);
-  T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "distrib100", "duree"]]];
+  T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "distrib100", "duree", "pyramide*"]]];
   C6.automat = ["Tables, facteur manquant, compléments, quotient, × 0,5 ou 0,1, pourcentage simple", "Fraction en décimal, nombre quotient, pourcentage, × 0,25, astuce 25 × 4", "Fraction en pourcentage, astuces (25 × 4, 102 × 7), durées décimales, × 0,01"];
 
   /* ---------- registres : niveaux de 6e (VARX), TECH et COMPS de 6e (accesseurs) ---------- */
@@ -1271,10 +1271,15 @@ function frDefis(G) {
     if (t === 0) { e = a + " \\times " + b + "^2 - " + c * d; v = a * b * b - c * d; } else if (t === 1) { e = "(" + a + " + " + b + ")^2 - " + c + " \\times " + d; v = (a + b) ** 2 - c * d; } else { e = a + "^2 + " + b + " \\times (" + (c + d) + " - " + d + ")"; v = a * a + b * c; }
     if (v <= 0) return null;
     return V("Calcule : " + M(e) + ".", v, "D'abord les parenthèses, puis les carrés, puis les produits, enfin + et − : " + M(e + " = " + v) + ".", "carre5", [], [TR(t === 0 ? (a * b) ** 2 - c * d : t === 1 ? a * a + b * b - c * d : a * a + b * (c + d) - d, "Le carré porte seulement sur ce qui est juste avant l'exposant (ou sur la parenthèse).")].filter((x) => x.v !== v)); };
-  add("prio", 1, [old("prio", 1, ["pm"]), old("prio", 1, ["div"]), old("prio", 1, ["2prod"]), old("prio", 1, ["achat", "piscine", "taxi"]), old("prio", 2, ["paren"])]);
+  /* 07.12 (enrichissement, automatismes de 5e : reconnaître une somme ou un produit, 5e.NC.06) */
+  const somProd5x = () => { const a = ri(2, 9), b = ri(2, 9), c = ri(2, 9), t = pk([0, 1, 2, 3]);
+    const [e, prod, last] = [[a + " \\times (" + b + " + " + c + ")", true, "la multiplication par " + a], [a + " \\times " + b + " + " + c, false, "l'addition de " + c], ["(" + a + " + " + b + ") \\times " + c, true, "la multiplication par " + c], [a + " + " + b + " \\times " + c, false, "l'addition de " + a]][t];
+    return choose("L'expression " + M(e) + " est-elle une somme ou un produit ?", [["une somme", !prod, "Cherche la DERNIÈRE opération à effectuer."], ["un produit", prod, "Cherche la DERNIÈRE opération à effectuer."]],
+      "La dernière opération effectuée est " + last + " : c'est " + (prod ? "un produit" : "une somme") + ".", "somme-ou-produit"); };
+  add("prio", 1, [old("prio", 1, ["pm"]), old("prio", 1, ["div"]), old("prio", 1, ["2prod"]), old("prio", 1, ["achat", "piscine", "taxi"]), old("prio", 2, ["paren"]), somProd5x]);
   add("prio", 2, [old("prio", 2, ["paren"]), old("prio", 2, ["crochet"]), old("prio", 2, ["barre"]), old("prio", 2, ["erreur"]), ligne2]);
   add("prio", 3, [old("prio", 3, ["crochet3"]), carre5, ligne3, old("prio", 2, ["erreur"]), old("prio", 2, ["barre"])]);
-  T5.prio = [["Priorités : × et ÷ avant + et −, carrés", ["pm", "div", "2prod", "carre5"]], ["Parenthèses, crochets, trait de fraction", ["paren", "crochet*", "barre"]], ["Traduire un problème en une seule expression", ["achat", "piscine", "taxi", "ligne*"]], ["Repérer une erreur de priorité", ["erreur"]]];
+  T5.prio = [["Priorités : × et ÷ avant + et −, carrés", ["pm", "div", "2prod", "carre5", "somme-ou-produit"]], ["Parenthèses, crochets, trait de fraction", ["paren", "crochet*", "barre"]], ["Traduire un problème en une seule expression", ["achat", "piscine", "taxi", "ligne*"]], ["Repérer une erreur de priorité", ["erreur"]]];
   C5.prio = ["× avant +, ÷ avant −, deux produits, problème en une ligne, parenthèses", "Parenthèses, crochets, trait de fraction, erreur, monnaie rendue", "Crochets emboîtés, carrés, coût partagé, erreur, trait de fraction"];
 
   /* ---------- relrep (5e.NC.20–25) ---------- */
@@ -1293,10 +1298,15 @@ function frDefis(G) {
     return V("Complète : " + M("(" + N(a) + ") + \\ldots = " + (b < 0 ? "(" + N(b) + ")" : N(b))) + ".", v, "Le nombre cherché est " + M(N(b) + " - (" + N(a) + ") = " + N(v)) + " (pour compléter une addition, on soustrait).", "trou-rel", [], [TR(r6(b + a), "On soustrait " + N(a).replace("{,}", ",") + " : soustraire un négatif, c'est ajouter son opposé.")].filter((t) => t.v !== v)); };
   const decRel = () => { const a = ri(-90, 90) / 10, b = ri(-90, 90) / 10; if (!a || !b || (a > 0 && b > 0)) return null; const P = (x) => (x < 0 ? "(" + N(x) + ")" : N(x)), v = r6(a - b);
     return V("Calcule : " + M(P(a) + " - " + P(b)) + ".", v, "Soustraire, c'est ajouter l'opposé : " + M(P(a) + " - " + P(b) + " = " + P(a) + " + " + P(-b) + " = " + N(v)) + ".", "dec-rel", [GR("Opposé de " + M(N(b)) + " ?", -b, M(N(-b)) + ".")], [TR(r6(a + b), "On ajoute l'OPPOSÉ de " + N(b).replace("{,}", ",") + ".")].filter((t) => t.v !== v)); };
-  add("reladd", 1, [old("reladd", 1, ["signes-contraires", "meme-signe"]), old("reladd", 1, ["droite"]), old("reladd", 1, ["compte", "ascenseur"]), old("reladd", 2, ["moins-positif"])]);
+  /* 07.12 (automatismes : pyramide additive avec des relatifs) */
+  const pyrRel5x = () => { const NP = (v) => (v < 0 ? "(" + N(v) + ")" : N(v)); const b = [ri(-12, 12), ri(-12, 12), ri(-12, 12)]; if (b.filter((x) => x < 0).length < 1 || b.includes(0)) return null; const m = [b[0] + b[1], b[1] + b[2]], t = m[0] + m[1];
+    return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. La rangée du bas est " + b.map((x) => M(N(x))).join(" ; ") + ". Quel nombre est au sommet ?", t,
+      "Rangée du milieu : " + M(NP(b[0]) + " + " + NP(b[1]) + " = " + N(m[0])) + " et " + M(NP(b[1]) + " + " + NP(b[2]) + " = " + N(m[1])) + " ; sommet : " + M(NP(m[0]) + " + " + NP(m[1]) + " = " + N(t)) + ".", "pyramide-relatifs",
+      [GR("Première brique du milieu : " + M(NP(b[0]) + " + " + NP(b[1])) + " = ?", m[0], M(N(m[0])) + ".")], [TR(b[0] + b[1] + b[2], "Le nombre du milieu de la base compte deux fois."), TR(-t, "Attention aux signes.")]); };
+  add("reladd", 1, [old("reladd", 1, ["signes-contraires", "meme-signe"]), old("reladd", 1, ["droite"]), old("reladd", 1, ["compte", "ascenseur"]), old("reladd", 2, ["moins-positif"]), pyrRel5x]);
   add("reladd", 2, [old("reladd", 2, ["moins-negatif", "moins-positif"]), old("reladd", 2, ["erreur"]), old("reladd", 2, ["ecart-temperature", "ecart-altitude"]), old("reladd", 2, ["temperature", "plongeur"]), old("reladd", 3, ["regrouper"])]);
   add("reladd", 3, [old("reladd", 3, ["opposes"]), old("reladd", 3, ["solde"]), old("reladd", 3, ["regrouper"]), trouRel, decRel]);
-  T5.reladd = [["Additionner deux relatifs", ["signes-contraires", "meme-signe", "droite", "trou-rel"]], ["Soustraire un relatif (ajouter l'opposé)", ["moins-*", "erreur", "dec-rel"]], ["Problèmes (températures, altitudes, comptes)", ["compte", "ascenseur", "plongeur", "temperature", "ecart-*", "solde"]], ["Sommes de plusieurs relatifs", ["opposes", "regrouper"]]];
+  T5.reladd = [["Additionner deux relatifs", ["signes-contraires", "meme-signe", "droite", "trou-rel"]], ["Soustraire un relatif (ajouter l'opposé)", ["moins-*", "erreur", "dec-rel"]], ["Problèmes (températures, altitudes, comptes)", ["compte", "ascenseur", "plongeur", "temperature", "ecart-*", "solde"]], ["Sommes de plusieurs relatifs", ["opposes", "regrouper", "pyramide-relatifs"]]];
   C5.reladd = ["Signes contraires ou même signe, droite graduée, compte, soustraire un positif", "Soustraire un négatif, erreur, écarts, température, regrouper", "Termes opposés, solde, regrouper, addition à trou, décimaux relatifs"];
 
   /* ---------- parenth (5e.NC.29, 30 : sommes de relatifs avec parenthèses ; le calcul littéral avec − devant une parenthèse est de 4e) ---------- */
@@ -1319,10 +1329,15 @@ function frDefis(G) {
     return choose("Le nombre " + M(N(n)) + " est-il divisible par " + k + " ?", [["Oui", n % k === 0, "Regarde le chiffre des unités."], ["Non", n % k !== 0, "Le chiffre des unités est " + (n % 10) + "."]], "Divisible par " + k + " : chiffre des unités " + (k === 2 ? "pair" : k === 5 ? "0 ou 5" : "0") + " ; ici " + (n % 10) + ".", "crit-2-5-10"); };
   const resteCrit = (lv) => () => { const k = lv === 2 ? pk([2, 5, 10]) : pk([3, 9]), n = ri(1000, 99999), v = n % k, sd = String(n).split("").reduce((a, c) => a + +c, 0);
     return V("Sans poser la division : quel est le reste de la division de " + M(N(n)) + " par " + k + " ?", v, k === 3 || k === 9 ? "Somme des chiffres : " + sd + " ; reste de " + sd + " par " + k + " : " + v + " (même reste que " + N(n).replace(/\\,/g, " ") + ")." : "Le reste se lit sur le chiffre des unités (" + (n % 10) + ") : " + v + ".", lv === 2 ? "reste-crit" : "reste-crit39", [], [TR(n % 10, "Ce n'est pas toujours le chiffre des unités.")].filter((t) => t.v !== v)); };
-  add("divcrit", 1, [crit2510, old("divcrit", 1, ["lequel-3", "lequel-9"]), old("divcrit", 1, ["chiffre-3", "chiffre-9"]), old("divcrit", 1, ["combien-crit"])]);
+  /* 07.12 (automatismes : prochain multiple de 3 ou de 9 par la somme des chiffres) */
+  const procheMult5x = () => { const k = pk([3, 9]), n = ri(1000, 9999) + 0, v = n + (k - (n % k)) % k + ((n % k) === 0 ? k : 0); const sd = (x) => String(x).split("").reduce((a, b) => a + +b, 0);
+    return V("Quel est le plus petit nombre strictement supérieur à " + M(N(n)) + " qui est divisible par " + k + " ?", v,
+      "Somme des chiffres de " + M(N(v)) + " : " + M(String(v).split("").join(" + ") + " = " + sd(v)) + ", multiple de " + k + ", et aucun nombre entre " + N(n).replace(/\\,/g, " ") + " et " + N(v).replace(/\\,/g, " ") + " ne l'est.", "prochain-multiple",
+      [GR("Somme des chiffres de " + M(N(n)) + " ?", sd(n), M(sd(n)) + ".")], [TR(n + k, "On cherche le PREMIER multiple de " + k + " après " + n + " : teste les nombres suivants un par un."), TR(v - k, "Ce nombre n'est pas strictement supérieur ou pas divisible par " + k + ".")].filter((t) => t.v !== v)); };
+  add("divcrit", 1, [crit2510, old("divcrit", 1, ["lequel-3", "lequel-9"]), old("divcrit", 1, ["chiffre-3", "chiffre-9"]), old("divcrit", 1, ["combien-crit"]), procheMult5x]);
   add("divcrit", 2, [old("divcrit", 2, ["chiffre-6"]), old("divcrit", 2, ["compte-6", "compte-15"]), old("divcrit", 2, ["plus-petit-30", "plus-petit-18", "plus-petit-45"]), old("divcrit", 3, ["combien-chiffres-3"]), resteCrit(2)]);
   add("divcrit", 3, [old("divcrit", 3, ["compte-intervalle-6", "compte-intervalle-15", "compte-intervalle-18"]), old("divcrit", 3, ["combien-chiffres-3", "combien-chiffres-9"]), old("divcrit", 2, ["plus-petit-45", "plus-petit-18"]), resteCrit(3), resteCrit(2)]);
-  T5.divcrit = [["Divisibilité par 2, 5 et 10", ["crit-2-5-10", "reste-crit"]], ["Divisibilité par 3 et par 9", ["lequel-*", "chiffre-3", "chiffre-9", "combien-chiffres-*", "reste-crit39"]], ["Combiner des critères (6, 15, 18, 30, 45)", ["combien-crit", "chiffre-6", "plus-petit-*", "compte-6", "compte-15", "compte-intervalle-*"]]];
+  T5.divcrit = [["Divisibilité par 2, 5 et 10", ["crit-2-5-10", "reste-crit", "prochain-multiple"]], ["Divisibilité par 3 et par 9", ["lequel-*", "chiffre-3", "chiffre-9", "combien-chiffres-*", "reste-crit39"]], ["Combiner des critères (6, 15, 18, 30, 45)", ["combien-crit", "chiffre-6", "plus-petit-*", "compte-6", "compte-15", "compte-intervalle-*"]]];
   C5.divcrit = ["Par 2, 5, 10 ; lequel est divisible par 3 ou 9 ; chiffre manquant ; combien de critères", "Chiffre pour 6, compter, plus petit multiple, chiffres possibles, reste par 2, 5, 10", "Compter dans un intervalle, chiffres possibles, plus petit multiple, reste par 3 ou 9"];
 
   /* ---------- pow9 (5e.NC.49–54 : carrés et cubes, 10³, expressions) ---------- */
@@ -1483,10 +1498,14 @@ function frDefis(G) {
     else if (t === 3) { const n = pk([4, 5, 8]), x = ri(21, 95) / 10 * (n === 8 ? 1 : 1), T = r6(n * x); if (String(T).split(".")[1] && String(T).split(".")[1].length > 2) return null; v = x; q = "Je pense à un nombre. Je le multiplie par " + n + " et j'obtiens " + M(N(T)) + ". Quel est ce nombre ?"; eq = M(n + "x = " + N(T)) + ", donc " + M("x = " + N(T) + " \\div " + n + " = " + N(x)) + "."; }
     else { const p = ri(120, 480) / 10, r = ri(15, 90) / 10, P = r6(p + r); v = p; q = "Après avoir payé " + M(N(r)) + " € de livraison, une commande revient à " + M(N(P)) + " €. Quel est le prix des articles seuls (en €) ? (équation " + M("x + " + N(r) + " = " + N(P)) + ")"; eq = M("x = " + N(P) + " - " + N(r) + " = " + N(p)) + " €."; }
     return V(q, v, eq, lv === 1 ? "eq-pb1" : "eq-pb2", [], []); };
-  add("eq1", 1, [eqAdd(1), eqMul(1), eqPb(1), eqQuot]);
+  /* 07.12 (automatismes : « 2a = 14, que vaut a + 1 ? ») */
+  const aPlus5x = () => { const k = pk([2, 3, 4, 5]), a = ri(3, 15), d = pk([1, 2, -1, 10]), L = pk(["a", "n", "x"]);
+    return V("On sait que " + M(k + L + " = " + k * a) + ". Que vaut " + M(L + (d > 0 ? " + " + d : " - " + -d)) + " ?", a + d, M(L + " = " + k * a + " \\div " + k + " = " + a) + ", donc " + M(L + (d > 0 ? " + " + d : " - " + -d) + " = " + (a + d)) + ".", "a-plus-1",
+      [GR("Que vaut " + M(L) + " ?", a, M(a) + ".")], [TR(k * a + d, "Calcule d'abord " + L + " : " + k + L + " signifie " + k + " × " + L + "."), TR(a, "On demande " + L + (d > 0 ? " + " + d : " − " + -d) + ", pas " + L + ".")]); };
+  add("eq1", 1, [eqAdd(1), eqMul(1), eqPb(1), eqQuot, aPlus5x]);
   add("eq1", 2, [eqAdd(2), eqMul(2), eqQuot, eqPb(2)]);
   add("eq1", 3, [eqMul(3), eqFr, eqQuot, eqPb(2), eqAdd(2)]);
-  T5.eq1 = [["Équations x + b = c, x − b = c (opération inverse)", ["eq-add*", "eq-fraction"]], ["Équations ax = c (diviser), nombre quotient", ["eq-mul*", "eq-quot"]], ["Modéliser un problème par une équation", ["eq-pb*"]]];
+  T5.eq1 = [["Équations x + b = c, x − b = c (opération inverse)", ["eq-add*", "eq-fraction", "a-plus-1"]], ["Équations ax = c (diviser), nombre quotient", ["eq-mul*", "eq-quot"]], ["Modéliser un problème par une équation", ["eq-pb*"]]];
   C5.eq1 = ["x + b = c, ax = c, prix d'un cahier, somme reçue", "Décimaux, solution en fraction, périmètre d'un carré, nombre pensé", "ax = c à solution décimale, x + a/b = c/d, nombre quotient, problèmes"];
 
   /* ---------- probeq (5e.NC.68, 69 : la lettre inconnue, problèmes à trou) ---------- */
@@ -1558,10 +1577,16 @@ function frDefis(G) {
     return V("Un parallélogramme a une base de " + M(N(b) + U("m")) + " et une hauteur de " + M(h + U("cm")) + ". Quelle est son aire (en cm²) ?", v, M(N(b)) + " m = " + M(N(r6(b * 100))) + " cm ; " + M(N(r6(b * 100)) + " \\times " + h + " = " + N(v)) + " cm².", "para-aire-unite", [GR("Base en cm ?", r6(b * 100), M(N(r6(b * 100))) + " cm.")], [TR(r6(b * h), "Convertis d'abord dans la même unité.")]); };
   const paraBase = () => { const b = ri(31, 99) / 10, h = ri(2, 9), A = r6(b * h);
     return V("Un parallélogramme a une aire de " + M(N(A) + U("cm") + "^2") + " et une hauteur de " + M(h + U("cm")) + ". Combien mesure la base correspondante (en cm) ?", b, M("b = A \\div h = " + N(A) + " \\div " + h + " = " + N(b)) + " cm.", "para-base", [], [TR(r6(A * h), "A = b × h, donc b = A ÷ h."), TR(r6((2 * A) / h), "Pas de division par 2 : c'est un parallélogramme.")]); };
-  add("aire2", 1, [paraAire(1), gen("aire2", 1, "hauteur-para"), paraUnite, paraAire(3)]);
+  /* 07.12 (comprendre la formule : même base, même hauteur) */
+  const paraRect5x = () => { const b = ri(4, 12), h = ri(3, 9), t = pk([0, 1]);
+    const opts = [["L'aire du parallélogramme est plus grande", false, "Découpe un triangle du parallélogramme et recolle-le : on obtient le rectangle."], ["Les deux aires sont égales", t === 0, ""], ["L'aire du parallélogramme est plus petite", false, "Aire = base × hauteur, pour les deux figures."]];
+    if (t === 1) return V("Un parallélogramme a une base de " + M(b + U("cm")) + " et une hauteur relative à cette base de " + M(h + U("cm")) + ". Quelle est la longueur d'un rectangle de même aire et de largeur " + M(h + U("cm")) + " ?", b,
+      "Aire du parallélogramme : " + M(b + " \\times " + h + " = " + b * h) + " cm² ; longueur du rectangle : " + M(b * h + " \\div " + h + " = " + b) + " cm (même base, même hauteur).", "para-rectangle", [GR("Aire du parallélogramme (cm²) ?", b * h, M(b * h) + " cm².")], [TR(b * h, "C'est l'aire ; on demande la longueur."), TR(r6(b * h / 2), "Aire du parallélogramme = base × hauteur (pas ÷ 2).")]);
+    return choose("Un parallélogramme et un rectangle ont tous les deux une base de " + M(b + U("cm")) + " et une hauteur de " + M(h + U("cm")) + ". Que peut-on dire de leurs aires ?", sh(opts), "Les deux aires valent " + M(b + " \\times " + h + " = " + b * h) + " cm² : base × hauteur.", "para-rectangle"); };
+  add("aire2", 1, [paraAire(1), gen("aire2", 1, "hauteur-para"), paraUnite, paraAire(3), paraRect5x]);
   add("aire2", 2, [paraAire(2), gen("aire2", 2, "losange-diag"), paraAire(3), paraUnite]);
   add("aire2", 3, [gen("aire2", 3, "bonne-hauteur"), paraBase, paraUnite, paraAire(3)]);
-  T5.aire2 = [["Aire d'un parallélogramme (base × hauteur)", ["para-aire*"]], ["Retrouver une dimension", ["hauteur-para", "losange-diag", "para-base"]], ["Choisir la bonne hauteur (côté oblique inutile)", ["para-piege", "bonne-hauteur"]]];
+  T5.aire2 = [["Aire d'un parallélogramme (base × hauteur)", ["para-aire*", "para-rectangle"]], ["Retrouver une dimension", ["hauteur-para", "losange-diag", "para-base"]], ["Choisir la bonne hauteur (côté oblique inutile)", ["para-piege", "bonne-hauteur"]]];
   C5.aire2 = ["Base × hauteur, hauteur à partir de l'aire, unités différentes, côté oblique inutile", "Décimaux, diagonale d'un losange, côté oblique, unités différentes", "Bonne hauteur, base à partir de l'aire, unités, côté oblique"];
 
   /* ---------- aire3 (5e.EG.43, 44 : figures complexes) ---------- */
@@ -1587,7 +1612,12 @@ function frDefis(G) {
     return V("Une tente a la forme d'un prisme droit dont la base est un triangle de base " + b + " dm et de hauteur " + h + " dm ; sa longueur est " + L + " dm. Quel est son volume, en litres ?", r6((b * h * L) / 2), "Aire de la base : " + M("\\frac{" + b + " \\times " + h + "}{2} = " + N(r6((b * h) / 2))) + " dm² ; volume : " + M(N(r6((b * h) / 2)) + " \\times " + L + " = " + N(r6((b * h * L) / 2))) + " dm³, soit autant de litres (1 dm³ = 1 L).", "prisme-litres", [GR("Aire du triangle de base (dm²) ?", r6((b * h) / 2), M(N(r6((b * h) / 2))) + " dm².")], [TR(b * h * L, "La base est un triangle : base × hauteur ÷ 2.")]); };
   const cylH = () => { const r = pk([2, 3, 4, 5]), h = ri(4, 20), V0 = r6(3.14 * r * r * h);
     return V("Un cylindre de rayon " + r + " cm a un volume de " + M(N(V0) + U("cm") + "^3") + " (avec " + M("\\pi \\approx 3{,}14") + "). Quelle est sa hauteur (en cm) ?", h, "Aire de la base : " + M("3{,}14 \\times " + r + "^2 = " + N(r6(3.14 * r * r))) + " cm² ; hauteur : " + M(N(V0) + " \\div " + N(r6(3.14 * r * r)) + " = " + h) + " cm.", "cylindre-hauteur", [GR("Aire de la base (cm²) ?", r6(3.14 * r * r), M(N(r6(3.14 * r * r))) + " cm².")], [TR(r6(V0 / (3.14 * 2 * r)), "L'aire de la base est π × r², pas 2 × π × r.")]); };
-  add("vol", 1, [old("vol", 1, ["pave"]), old("vol", 1, ["prisme"]), old("vol", 1, ["cylindre"]), cube5]);
+  /* 07.12 (volume et contenance : 1 dm³ = 1 L) */
+  const aquarium5x = () => { const [l, p, h] = [pk([40, 50, 60, 80, 100]), pk([25, 30, 40]), pk([30, 35, 40, 50])], v = (l * p * h) / 1000;
+    return V("Un aquarium a la forme d'un pavé droit de " + l + " cm de long, " + p + " cm de large et " + h + " cm de haut. Combien de litres d'eau contient-il quand il est plein ?", v,
+      "Volume : " + M(l + " \\times " + p + " \\times " + h + " = " + N(l * p * h)) + " cm³ ; " + M("1\\ \\text{L} = 1\\ \\text{dm}^3 = 1\\,000\\ \\text{cm}^3") + ", donc " + M(N(v)) + " L.", "aquarium",
+      [GR("Volume en cm³ ?", l * p * h, M(N(l * p * h)) + " cm³.")], [TR(l * p * h, "C'est le volume en cm³ ; 1 L = 1 000 cm³."), TR(r6(l * p * h / 100), "1 L = 1 000 cm³, pas 100.")]); };
+  add("vol", 1, [old("vol", 1, ["pave"]), old("vol", 1, ["prisme"]), old("vol", 1, ["cylindre"]), cube5, aquarium5x]);
   add("vol", 2, [old("vol", 2, ["trapeze"]), old("vol", 2, ["aquarium", "bac"]), old("vol", 2, ["verre", "canette", "conserve"]), old("vol", 1, ["prisme"]), cube5]);
   add("vol", 3, [hauteurPave, prismeL, cylH, old("vol", 3, ["tuyau"]), old("vol", 2, ["trapeze"])]);
   T5.vol = [["Pavé droit, cube (volume, dimension manquante)", ["pave", "cube5", "aquarium", "bac", "hauteur-pave"]], ["Prisme droit : aire de la base × hauteur", ["prisme", "trapeze", "prisme-litres"]], ["Cylindre : π × r² × h", ["cylindre", "verre", "canette", "conserve", "tuyau", "cylindre-hauteur"]]];
@@ -1618,10 +1648,14 @@ function frDefis(G) {
   C5.empil = ["Compter, vue de dessus ou de face, compléter un pavé", "Compléter un pavé, vue de droite, grand empilement, vue de dessus chiffrée", "Escalier, compléter un cube, trois vues, grand empilement"];
 
   /* ---------- hauteurs5 (5e.EG.29–31) ---------- */
-  add("hauteurs5", 1, [old("hauteurs5", 1, ["aire"]), old("hauteurs5", 1, ["hauteur-depuis-aire"]), old("hauteurs5", 1, ["rectangle-hauteurs"]), old("hauteurs5", 2, ["angle-hauteur"])]);
+  /* 07.12 (définition de la hauteur, 5e.EG.30) */
+  const defHaut5x = () => { const [A, B, C] = pk([["A", "B", "C"], ["E", "F", "G"], ["M", "N", "P"]]);
+    return choose("Dans le triangle " + M(A + B + C) + ", qu'est-ce que la hauteur issue de " + M(A) + " ?", sh([["La droite qui passe par " + M(A) + " et qui est perpendiculaire à " + M("(" + B + C + ")"), true], ["La droite qui passe par " + M(A) + " et par le milieu de " + M("[" + B + C + "]"), false, "Ça, c'est la médiane issue de " + A + "."], ["La droite perpendiculaire à " + M("[" + B + C + "]") + " en son milieu", false, "Ça, c'est la médiatrice de [" + B + C + "]."], ["La droite qui partage l'angle " + M("\\widehat{" + B + A + C + "}") + " en deux angles égaux", false, "Ça, c'est la bissectrice."]]),
+      "La hauteur issue de " + M(A) + " passe par " + M(A) + " et coupe " + M("(" + B + C + ")") + " à angle droit ; elle ne passe pas forcément par le milieu de " + M("[" + B + C + "]") + ".", "definition-hauteur"); };
+  add("hauteurs5", 1, [old("hauteurs5", 1, ["aire"]), old("hauteurs5", 1, ["hauteur-depuis-aire"]), old("hauteurs5", 1, ["rectangle-hauteurs"]), old("hauteurs5", 2, ["angle-hauteur"]), defHaut5x]);
   add("hauteurs5", 2, [old("hauteurs5", 2, ["deux-hauteurs"]), old("hauteurs5", 2, ["angle-hauteur"]), old("hauteurs5", 2, ["obtus"]), old("hauteurs5", 1, ["hauteur-depuis-aire"])]);
   add("hauteurs5", 3, [old("hauteurs5", 3, ["orthocentre"]), old("hauteurs5", 3, ["isocele-moitie"]), old("hauteurs5", 3, ["hauteur-hypotenuse"]), old("hauteurs5", 2, ["deux-hauteurs"])]);
-  T5.hauteurs5 = [["Aire d'un triangle avec une hauteur", ["aire", "rectangle-hauteurs", "obtus", "isocele-moitie"]], ["Hauteur à partir de l'aire ; deux hauteurs", ["hauteur-depuis-aire", "deux-hauteurs", "hauteur-hypotenuse"]], ["Hauteurs et angles ; orthocentre", ["angle-hauteur", "orthocentre"]]];
+  T5.hauteurs5 = [["Aire d'un triangle avec une hauteur", ["aire", "rectangle-hauteurs", "obtus", "isocele-moitie"]], ["Hauteur à partir de l'aire ; deux hauteurs", ["hauteur-depuis-aire", "deux-hauteurs", "hauteur-hypotenuse"]], ["Hauteurs et angles ; orthocentre", ["angle-hauteur", "orthocentre", "definition-hauteur"]]];
   C5.hauteurs5 = ["Aire, hauteur à partir de l'aire, triangle rectangle, angle avec une hauteur", "Deux hauteurs, angle, triangle obtusangle, hauteur à partir de l'aire", "Orthocentre, triangle isocèle, hauteur relative à l'hypoténuse, deux hauteurs"];
 
   /* =================== Notions de 5e (Organisation et gestion de données, fonctions) =================== */
@@ -1635,7 +1669,11 @@ function frDefis(G) {
       return V("La moyenne des " + n + " élèves d'une classe à un contrôle est " + M(N(m)) + ". Un élève absent passe le contrôle et obtient " + x + ". Quelle est la nouvelle moyenne de la classe ?", v, "Somme des " + n + " notes : " + M(n + " \\times " + N(m) + " = " + N(r6(n * m))) + " ; nouvelle somme " + M(N(r6(n * m + x))) + " ; moyenne " + M(N(r6(n * m + x)) + " \\div " + (n + 1) + " = " + N(v)) + ".", "moyenne-ajout", [GR("Somme des " + n + " premières notes ?", r6(n * m), M(N(r6(n * m))) + ".")], [TR(r6((m + x) / 2), "Chaque élève compte autant : on ne fait pas la moyenne de " + D6(m) + " et " + x + ".")]); }
     const m = ri(9, 14), x = pk([m + ri(2, 6), m - ri(2, 6)]);
     return choose("La moyenne d'une série de notes (sur 20) est " + m + ". On ajoute une note de " + x + ". La nouvelle moyenne :", [["augmente", x > m], ["diminue", x < m], ["ne change pas", false, "Elle ne reste la même que si la note ajoutée vaut exactement la moyenne."]], "La note ajoutée est " + (x > m ? "supérieure" : "inférieure") + " à la moyenne : la moyenne " + (x > m ? "augmente" : "diminue") + ".", "moyenne-interp"); };
-  add("diagr", 1, [gen("diagr", 1, "moyenne"), old("diagr", 1, ["v27-moy-velo", "v27-moy-vélo", "v27-moy-saut", "v27-moy-lecture"]), secteur(1), moyInterp(1)]);
+  /* 07.12 (diagramme circulaire : pourcentage ↔ angle) */
+  const secPct5x = () => { const p = pk([5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75]), a = p * 3.6, inv = R.rand() < 0.5;
+    return inv ? V("Dans un diagramme circulaire, un secteur mesure " + M(N(a) + "°") + ". Quel pourcentage de l'effectif total représente-t-il (en %) ?", p, M(Fr(N(a), 360) + " = " + N(p / 100)) + ", soit " + M(p + " \\%") + " (tout le disque = 360° = 100 %).", "secteur-pourcentage", [GR("Combien de degrés pour 1 % ?", 3.6, M("360 \\div 100 = 3{,}6") + ".")], [TR(a, "C'est l'angle ; on demande le pourcentage."), TR(r6(a / 360), "Écris la fréquence en pourcentage (× 100).")])
+      : V("Dans un diagramme circulaire, un secteur représente " + M(p + " \\%") + " de l'effectif total. Quel est son angle (en degrés) ?", a, "Le disque entier (360°) représente 100 % : " + M(N(p / 100) + " \\times 360° = " + N(a) + "°") + ".", "secteur-pourcentage", [GR("Combien de degrés pour 1 % ?", 3.6, M("360 \\div 100 = 3{,}6") + ".")], [TR(p, "Le disque fait 360°, pas 100°."), TR(r6(p * 3.6 / 2), "Le disque entier fait 360°.")]); };
+  add("diagr", 1, [gen("diagr", 1, "moyenne"), old("diagr", 1, ["v27-moy-velo", "v27-moy-vélo", "v27-moy-saut", "v27-moy-lecture"]), secteur(1), moyInterp(1), secPct5x]);
   add("diagr", 2, [old("diagr", 1, ["v27-moy-somme"]), gen("diagr", 2, "secteur-effectif"), moyManq(2), moyInterp(1)]);
   add("diagr", 3, [moyManq(3), secteur(3), moyInterp(2), gen("diagr", 2, "secteur-effectif")]);
   T5.diagr = [["Calculer une moyenne simple", ["moyenne", "v27-moy-*", "moyenne-manquante"]], ["Diagramme circulaire : angle et effectif", ["secteur-*"]], ["Interpréter une moyenne", ["moyenne-interp", "moyenne-ajout"]]];
@@ -1644,10 +1682,14 @@ function frDefis(G) {
   /* ---------- statfreq (5e.DP.02 : effectifs et fréquences) ---------- */
   const freqFrac = () => { const tot = pk([20, 24, 25, 30, 32, 40]), k = ri(2, tot - 2), g = gcd(k, tot); if (g === 1) return null;
     return VF("Dans un club de " + tot + " membres, " + k + " jouent au basket. Quelle est la fréquence des joueurs de basket, sous forme de fraction simplifiée ?", k / tot, M(Fr(k, tot) + " = " + FrS(k, tot)) + ".", "freq-frac", [], [TR(k / 100, "La fréquence est effectif ÷ effectif total.")]); };
-  add("statfreq", 1, [old("statfreq", 1, ["frequence"]), old("statfreq", 1, ["effectif"]), old("statfreq", 1, ["tableau"]), old("statfreq", 2, ["cumule"]), old("statfreq", 3, ["angle"])]);
+  /* 07.12 (fréquence sous forme décimale, fractionnaire ou de pourcentage, 5e.DP) */
+  const freqInv5x = () => { const n = pk([20, 25, 40, 50, 80]), f = pk([0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.6, 0.75]), k = r6(n * f); if (!Number.isInteger(k) || k < 2) return null; const [qui, quoi] = pk([["élèves d'une classe de 5e", "viennent au collège à pied"], ["coureurs d'un cross", "sont des filles"], ["joueurs d'un club de handball", "ont moins de 12 ans"]]);
+    return V("Parmi les " + n + " " + qui + ", la fréquence de ceux qui " + quoi + " est " + M(N(f)) + ". Combien " + quoi + " ?", k, "Effectif = fréquence × effectif total : " + M(N(f) + " \\times " + n + " = " + k) + ".", "frequence-effectif",
+      [GR(M(N(f)) + " correspond à quel pourcentage ?", r6(f * 100), M(r6(f * 100)) + " %.")], [TR(r6(f * 100), "C'est un pourcentage ; on demande un nombre de personnes."), TR(r6(n / f), "Effectif = fréquence × total (on multiplie).")]); };
+  add("statfreq", 1, [old("statfreq", 1, ["frequence"]), old("statfreq", 1, ["effectif"]), old("statfreq", 1, ["tableau"]), old("statfreq", 2, ["cumule"]), old("statfreq", 3, ["angle"]), freqInv5x]);
   add("statfreq", 2, [old("statfreq", 2, ["cumule"]), freqFrac, old("statfreq", 3, ["angle"]), old("statfreq", 1, ["tableau"])]);
   add("statfreq", 3, [old("statfreq", 3, ["angle-vers-pourcent"]), old("statfreq", 3, ["angle-vers-effectif"]), freqFrac, old("statfreq", 2, ["cumule"])]);
-  T5.statfreq = [["Effectif et fréquence (décimal, fraction, %)", ["frequence", "effectif", "tableau", "freq-frac"]], ["Lire un tableau d'effectifs", ["cumule"]], ["Diagramme circulaire", ["angle*"]]];
+  T5.statfreq = [["Effectif et fréquence (décimal, fraction, %)", ["frequence", "effectif", "tableau", "freq-frac", "frequence-effectif"]], ["Lire un tableau d'effectifs", ["cumule"]], ["Diagramme circulaire", ["angle*"]]];
   C5.statfreq = ["Fréquence en %, effectif, tableau, lecture d'un tableau, angle", "Lecture d'un tableau, fréquence en fraction, angle, tableau", "Angle en %, angle en effectif, fréquence en fraction, lecture d'un tableau"];
 
   /* ---------- proba (5e.DP.07–12 : une seule épreuve ; deux épreuves : 4e–3e) ---------- */
@@ -2186,7 +2228,7 @@ function frDefis(G) {
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 8: ["cercthales", "milieux"] }); /* droite des milieux : programme 2026 de 4e ; cercle de Thalès et tangente : hors programme 2019 ; ratio remis le 04.12 après-midi (programme 2020) */
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 4e (remobilisation, prérequis) sans
      formes de la 4e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
-  for (const id of ["aire3", "prio", "aire2", "divcrit", "vitesse", "uvol", "parenth", "echelle6", "decprob", "decdiv", "angtri", "proba6", "decmul", "angles", "deccomp", "perim", "decarr", "mediatrice", "cercle6", "volpave", "utemps", "ulong", "multdiv", "uaire", "symax", "proptab", "filtre6", "disque", "bissec6", "angtype", "motifs", "decread", "decadd"]) if (GEN[id] && !L4[id]) reprise(id);
+  for (const id of ["aire3", "prio", "aire2", "divcrit", "vitesse", "uvol", "parenth", "echelle6", "decprob", "decdiv", "angtri", "proba6", "decmul", "deccomp", "perim", "decarr", "mediatrice", "cercle6", "volpave", "utemps", "ulong", "multdiv", "uaire", "symax", "proptab", "filtre6", "disque", "bissec6", "angtype", "motifs", "decread", "decadd"]) if (GEN[id] && !L4[id]) reprise(id);
   globalThis.NOFR4 = (id, lv) => (L4[id] && L4[id][lv] ? L4[id][lv]() : null);
   globalThis.TECH4 = T4; globalThis.COMPS4 = C4; /* 04.12 : lus par le morceau « fr3 » (notions reprises en 3e) */
   globalThis.PRETFR4 = (globalThis.PRETFR4 || []).concat(Object.keys(L4).filter((id) => GEN[id]));
@@ -2670,7 +2712,7 @@ function frDefis(G) {
 
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
      formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
-  for (const id of ["ordgr", "utemps", "symax", "multdiv", "fracrep", "fracconv", "decread", "deccomp", "angtype", "volpave", "vol", "vitesse", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "echelle6", "disque", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "angles", "aire3", "aire2", "aire1"]) if (GEN[id] && !L3[id]) reprise(id);
+  for (const id of ["ordgr", "utemps", "symax", "multdiv", "fracrep", "fracconv", "decread", "deccomp", "angtype", "volpave", "vol", "vitesse", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "echelle6", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "aire3", "aire2", "aire1"]) if (GEN[id] && !L3[id]) reprise(id);
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
   globalThis.NOFR3 = (id, lv) => (L3[id] && L3[id][lv] ? L3[id][lv]() : null);
