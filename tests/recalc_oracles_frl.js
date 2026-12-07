@@ -764,7 +764,7 @@
       const e = /^\\frac\{(\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\}\{(\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\}$/.exec(m[1]) || /^\((\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\) \\times \((\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\)$/.exec(m[1]); if (!e) return null;
       const div = m[1].startsWith("\\frac"), man = div ? nb(e[1]) / nb(e[3]) : nb(e[1]) * nb(e[3]), ex = div ? +e[2] - +e[4] : +e[2] + +e[4], L = Math.log10(man) + ex, n = Math.floor(L + 1e-9);
       return Math.abs(10 ** (L - n) - nb(m[2])) < 1e-6 ? n : NaN; }
-    if ((m = c.m(/après une (hausse|baisse) de # %, de combien de pourcents faut-il (baisser|augmenter) le prix pour revenir/))) { const k = 1 + (m[0] === "hausse" ? 1 : -1) * m[1] / 100; return Math.abs(1 / k - 1) * 100; }
+    if ((m = c.m(/après une (hausse|baisse) de # %, de combien de pourcents faut-il (baisser|diminuer|augmenter) le prix pour revenir/))) { const k = 1 + (m[0] === "hausse" ? 1 : -1) * m[1] / 100; return Math.abs(1 / k - 1) * 100; }
     if ((m = c.m(/# % [^;]*; # % d'entre (?:eux|elles) .*Quel pourcentage/))) return (m[0] * m[1]) / 100;
     if ((m = c.m(/roule à # ?km\/h de moyenne pendant (?:# ?h )?# ?min\. Quelle distance/))) { const h = m[1] === undefined ? 0 : m[1], mn = m[2]; return m[0] * (h + mn / 60); }
     if ((m = c.m(/rouge avec la probabilité #, verte avec la probabilité #, et sinon bleue\. Quelle est la probabilité de tirer une boule (qui n'est pas verte|bleue)/))) return m[2] === "bleue" ? 1 - m[0] - m[1] : 1 - m[1];

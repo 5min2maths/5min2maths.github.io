@@ -4047,8 +4047,8 @@ function frDefis(G) {
             [GR("Exposant final " + M("n") + " (" + M(b + "^{n}") + ") ?", n, M(n) + ".")],
             [TR(-(b ** -n), "Un exposant négatif ne rend pas le nombre négatif : " + M(b + "^{" + n + "} = \\frac{1}{" + b ** -n + "}") + "."), TR(b * n, "Une puissance n'est pas un produit : " + M(b + "^{" + n + "}") + " ≠ " + b + " × (" + n + ")."), TR(b ** -n, M(b + "^{" + n + "}") + " est l'inverse de " + M(b + "^{" + -n + "}") + ".")]); }),
         /* évolution réciproque */
-        rt(() => { const [h, bs] = pk([[25, 20], [60, 37.5], [100, 50], [150, 60], [300, 75]]); const up = R.rand() < 0.5, t = up ? h : bs, w = up ? bs : h;
-          return V(SC + (up ? "après une hausse" : "après une baisse") + " de " + PC(t) + ", de combien de pourcents faut-il " + (up ? "baisser" : "augmenter") + " le prix pour revenir au prix de départ ?", w,
+        rt(() => { const [h, bs] = pk([[25, 20], [60, 37.5], [100, 50]]); /* hausses de 150 % et 300 % écartées : invraisemblables pour un prix */ const up = R.rand() < 0.5, t = up ? h : bs, w = up ? bs : h;
+          return V(SC + (up ? "après une hausse" : "après une baisse") + " de " + PC(t) + ", de combien de pourcents faut-il " + (up ? "diminuer" : "augmenter") + " le prix pour revenir au prix de départ ?", w,
             "Coefficient " + M(N(r6(1 + (up ? t : -t) / 100))) + " ; son inverse : " + M("\\frac{1}{" + N(r6(1 + (up ? t : -t) / 100)) + "} = " + N(r6(1 + (up ? -w : w) / 100))) + ", soit " + (up ? "une baisse" : "une hausse") + " de " + PC(w) + ".", "ea-reciproque",
             [GR("Coefficient multiplicateur de l'évolution réciproque ?", r6(1 + (up ? -w : w) / 100), "L'inverse de " + M(N(r6(1 + (up ? t : -t) / 100))) + ".")],
             [TR(t, "Une " + (up ? "baisse" : "hausse") + " de " + t + " % ne compense pas : elle s'applique à un prix " + (up ? "plus grand" : "plus petit") + "."), TR(r6(1 + (up ? -w : w) / 100), "C'est le coefficient ; on demande le pourcentage.")]); }),
@@ -4091,6 +4091,8 @@ function frDefis(G) {
         ["\\(+20\\,\\%\\) puis \\(-20\\,\\%\\) : \\(1{,}2 \\times 0{,}8 = 0{,}96\\), soit \\(-4\\,\\%\\).", "\\((3 \\times 10^{5}) \\times (4 \\times 10^{-8}) = 12 \\times 10^{-3} = 1{,}2 \\times 10^{-2}\\).", "\\(60\\,\\%\\) des salariés sont des femmes, \\(30\\,\\%\\) d'entre elles à temps partiel : \\(0{,}6 \\times 0{,}3 = 0{,}18\\), soit \\(18\\,\\%\\)."],
         "Les pourcentages successifs ne s'additionnent pas, et une baisse de 20 % ne compense pas une hausse de 20 %."],
       probs: AEP }]);
+    /* lessons.js est chargé avant ce paquet : la leçon passe aussi directement dans LESSONS (lessonOf) */
+    if (typeof LESSONS !== "undefined" && typeof L_ === "function" && LESSONS_EXTRA.autoea) LESSONS.autoea = L_(...LESSONS_EXTRA.autoea);
     own("autoea", AE,
       [["Calcul numérique : fractions, puissances, ordres de grandeur", ["ea-fraction", "ea-puissance", "ea-ordre", "ea-sci", "ea-puiss3"]], ["Proportions, pourcentages et évolutions", ["ea-proportion", "ea-coef", "ea-evol2", "ea-partie-tout", "ea-reciproque", "ea-propprop"]],
         ["Conversions, formules et équations", ["ea-conversion", "ea-formule", "ea-equation", "ea-vitesse"]], ["Courbes, lecture graphique, statistiques et probabilités", ["ea-proba", "ea-courbe", "ea-lecture", "ea-moyenne", "ea-proba2"]]],
