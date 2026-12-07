@@ -167,6 +167,34 @@ def onglet_commentaires(wb, comms, bold, head_fill):
     return len(comms), n_non
 
 
+def onglet_volumes(wb, bold, head_fill):
+    """07.12 (demande de l'enseignant) : volumes de questions par classe, Suisse et France (tools/volumes.py → suivi/volumes.json) ;
+    dernière mesure, puis l'évolution des formes par date (une colonne par mesure)."""
+    f = ROOT / "suivi" / "volumes.json"
+    if not f.exists():
+        return None
+    hist = json.loads(f.read_text())
+    d = hist[-1]
+    ws = wb.create_sheet("Volumes", 1)
+    ws.append([f"Volumes de questions — mesure du {d['date']} (commit {d.get('commit', '?')}) : {d['notions']} notions, "
+               f"{d['curieux']} maths curieuses, {d['histoires']} histoires. Remesurer : python3 tools/volumes.py (quelques minutes), puis tools/suivi.py."])
+    ws.append(["Formes = types de question distincts (contextes) sur 30 tirages par niveau, niveaux 1 à 3 des notions de l'année : borne basse. "
+               "Notions disponibles = catalogue complet (années précédentes comprises, pour les rappels)."])
+    ws.append([])
+    dates = [h["date"] for h in hist]
+    ws.append(["Classe", "Système", "Notions disponibles", "Notions de l'année", "Formes (niv. 1–3)", "Formes par notion", "Niveaux < 3 formes", "Niveaux"] + [f"Formes {x[8:10]}.{x[5:7]}" for x in dates])
+    for c in ws[4]:
+        c.font, c.fill = bold, head_fill
+    for c in d["classes"]:
+        evo = [next((k["formes"] for k in h["classes"] if k["classe"] == c["classe"]), None) for h in hist]
+        ws.append([c["classe"], "France" if c["classe"].startswith("FR") else "Suisse", c["catalogue"], c["annee"], c["formes"],
+                   round(c["formes"] / c["annee"], 1) if c["annee"] else None, c["peu"], c["niveaux"]] + evo)
+    for col, w in zip("ABCDEFGH", [14, 9, 12, 12, 12, 11, 12, 9]):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "B5"
+    return d
+
+
 def onglet_robot(wb, bold, head_fill):
     """Onglet « Robot » (22.11) : problèmes trouvés par l'élève-robot (tools/bot_eleve.py, suivi/robot/dernier.json)."""
     f = ROOT / "suivi" / "robot" / "dernier.json"
@@ -466,6 +494,7 @@ def main():
 
     n_c, n_non = onglet_commentaires(wb, comms, bold, head_fill)
     n_r = onglet_robot(wb, bold, head_fill)
+    vol = onglet_volumes(wb, bold, head_fill)
     n_ch = onglet_chantiers(wb, bold, head_fill)
     n_ref = onglet_referentiel(wb, bold, head_fill, P)
     n_reffr = onglet_referentiel_fr(wb, bold, head_fill, P)
@@ -496,10 +525,14 @@ def main():
     syn.append([f"Référentiel du CO : {n_refco} items du PER (MSN 31–34, 9e–11e), rattachement aux notions de l'app (onglet Référentiel CO)."])
     syn.append([f"Référentiel MP : {n_refmp} objectifs du plan d'études MP (MP 1re–4e, semestres 1 à 8), rattachement aux notions de l'app (onglet Référentiel MP)."])
     syn.append([f"Référentiel France : {n_reffr} items officiels (6e–Tle), rattachement aux notions de l'app (onglet Référentiel France)."])
+    if vol:
+        syn.append([f"Volumes de questions par classe (Suisse et France) : onglet Volumes, mesure du {vol['date']} ({vol['notions']} notions)."])
     syn.append([f"Élève-robot : {n_r} problème(s) dans le dernier rapport (onglet Robot ; nouveaux en jaune)."])
     syn.append(["Statuts « Contrôlé » : à faire → vu → à corriger → validé. Colonnes automatiques recalculées par tools/suivi.py ; Contrôlé et Remarque conservés."])
     for col, w in zip("ABCDEFGHIJK", [12, 9, 10, 14, 16, 9, 11, 7, 9, 18, 14]):
         syn.column_dimensions[col].width = w
+    if "Volumes" in wb.sheetnames:  # 07.12 : juste après la Synthèse
+        wb.move_sheet("Volumes", offset=1 - wb.sheetnames.index("Volumes"))
     OUT.parent.mkdir(exist_ok=True)
     wb.save(OUT)
     tot = sum(1 for c, r in keep.values() if (c and c != "à faire") or r)
