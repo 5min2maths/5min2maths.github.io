@@ -2426,6 +2426,30 @@ function frDefis(G) {
     T3[id] = (T4[id] || T5[id] || T6[id] || []).concat(tech || []); C3[id] = comps || C4[id] || C5[id] || C6[id]; };
   /* notion propre à la 3e : formes par niveau, techniques, compétences */
   const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T3[id] = tech; C3[id] = comps; };
+  /* 07.12 (enrichissement France 3e, automatismes de niveau 1 comparés aux automatismes du brevet : triangle rectangle à longueurs
+     décimales, double produit, reconnaître une fonction linéaire, égalité de monômes, carré d'un nombre négatif,
+     coefficient des volumes) */
+  const rectDec3x = () => { const T = pk([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]]), k = pk([0.1, 0.2, 0.3, 0.5]), ok = R.rand() < 0.5, s = T.map((x) => r6(x * k)); if (!ok) s[2] = r6(s[2] + 0.1);
+    const q2 = s.map((x) => r6(x * x)), sm = r6(q2[0] + q2[1]);
+    return choose("Un triangle a pour côtés " + M(N(s[0]) + U("m")) + ", " + M(N(s[1]) + U("m")) + " et " + M(N(s[2]) + U("m")) + ". Est-il rectangle ?", [["oui", ok, "Compare " + M(N(s[2]) + "^2") + " et " + M(N(s[0]) + "^2 + " + N(s[1]) + "^2") + "."], ["non", !ok, "Compare " + M(N(s[2]) + "^2") + " et " + M(N(s[0]) + "^2 + " + N(s[1]) + "^2") + "."]],
+      "Plus grand côté : " + M(N(s[2])) + " ; " + M(N(s[2]) + "^2 = " + N(q2[2])) + " et " + M(N(s[0]) + "^2 + " + N(s[1]) + "^2 = " + N(q2[0]) + " + " + N(q2[1]) + " = " + N(sm)) + (ok ? " : égalité, le triangle est rectangle (réciproque du théorème de Pythagore)." : " : pas d'égalité, le triangle n'est pas rectangle."), "rect-decimal"); };
+  const dblProd3x = () => { const a = ri(2, 12), m = pk([1, -1]), b = pk([1, 1, 2, 3]), v = 2 * a * b * m, X = (b > 1 ? b : "") + "x", sg = m > 0 ? " + " : " - ";
+    return V("Quand on développe " + M("(" + X + sg + a + ")^2") + ", quel est le coefficient de " + M("x") + " ?", v,
+      "Le terme en " + M("x") + " est le double produit " + M("2 \\times " + X + " \\times " + (m > 0 ? a : "(-" + a + ")") + " = " + N(v) + "x") + " : " + M("(" + X + sg + a + ")^2 = " + (b > 1 ? b * b : "") + "x^2" + sg + Math.abs(v) + "x + " + a * a) + ".", "double-produit", [],
+      [TR(a * b * m, "Le terme en x est le DOUBLE produit : 2 × " + X + " × " + a + "."), TR(0, "N'oublie pas le double produit : le carré d'une somme n'est pas la somme des carrés."), TR(-v, "Attention au signe.")]); };
+  const lin3x = () => { const a = pk([2, 3, 4, 5, 1.5, 0.5]) * pk([1, -1]), b = ri(1, 9), c = ri(2, 9), t = pk([0, 0, 1, 2]);
+    const f = t === 0 ? N(a) + "x" : t === 1 ? Fr("x", c) : "-x", co = t === 0 ? N(a) : t === 1 ? Fr(1, c) : "-1";
+    const opts = sh([[M("f(x) = " + f), true], [M("g(x) = " + N(a) + "x + " + b), false, "Il y a un terme constant (+ " + b + ") : c'est une fonction affine, mais pas linéaire."], [M("h(x) = " + (c > 5 ? "" : c) + "x^2"), false, "x est au carré : ce n'est pas de la forme ax."], [M("k(x) = " + Fr(c, "x")), false, "x est au dénominateur : ce n'est pas de la forme ax."]]);
+    return choose("Laquelle de ces fonctions est linéaire ?", opts, "Une fonction linéaire s'écrit " + M("x \\mapsto ax") + " : c'est le cas de " + M("f") + ", avec " + M("a = " + co) + ".", "reconnaitre-lineaire"); };
+  const egalMono3x = () => { const a = ri(2, 7), b = ri(2, 7); if (a === b) return null; const p = a * b;
+    const opts = sh([[M(a + "x \\times " + b + "x"), true], [M(a + "x + " + b + "x"), false, "C'est une somme : elle vaut " + (a + b) + "x."], [M(a + " \\times " + b + "x"), false, "Ici, x n'apparaît qu'une fois : le résultat est " + p + "x."], [M(a + "x^2 \\times " + b + "x"), false, "x² × x = x³ : le résultat est " + p + "x³."]]);
+    return choose("Laquelle de ces expressions est égale à " + M(p + "x^2") + " ?", opts, M(a + "x \\times " + b + "x = " + a + " \\times " + b + " \\times x \\times x = " + p + "x^2") + ".", "egal-monome"); };
+  const carreSigne3x = () => { const a = pk([2, 3, 4, 5, 6, 7, 8, 9, 0.3, 0.5, 1.2]), t = pk([0, 1, 2]), e = t === 0 ? "(-" + N(a) + ")^2" : t === 1 ? "-" + N(a) + "^2" : "-(-" + N(a) + ")^2", sq = r6(a * a), v = t === 0 ? sq : -sq;
+    return V("Calcule " + M(e) + ".", v, (t === 0 ? "Le carré porte sur " + M("-" + N(a)) + " (parenthèses) : " + M(e + " = (-" + N(a) + ") \\times (-" + N(a) + ") = " + N(sq)) : t === 1 ? "Le carré ne porte que sur " + M(N(a)) + " : " + M(e + " = -(" + N(a) + " \\times " + N(a) + ") = " + N(-sq)) : M("(-" + N(a) + ")^2 = " + N(sq)) + ", puis on prend l'opposé : " + M(e + " = " + N(-sq))) + ".", "carre-signe", [],
+      [TR(-v, t === 1 ? "Sans parenthèses, le carré ne porte que sur le nombre : le signe « − » reste devant." : "Le carré d'un nombre négatif est positif."), TR(r6(2 * (v < 0 ? -a : a)), "Le carré, c'est le nombre multiplié par lui-même, pas par 2.")]); };
+  const kVol3x = () => { const k = pk([2, 3, 4, 10, 0.5]), v = r6(k * k * k);
+    return V("On " + (k < 1 ? "réduit" : "agrandit") + " " + pk(["un solide", "une boîte", "un aquarium"]) + " : toutes ses longueurs sont multipliées par " + M(N(k)) + ". Par quel nombre son volume est-il multiplié ?", v, "Les volumes sont multipliés par " + M("k^3 = " + N(k) + "^3 = " + N(v)) + ".", "volume-coef", [],
+      [TR(k, "Les longueurs sont multipliées par k, le volume par k³."), TR(r6(k * k), "k² concerne les aires ; pour un volume, c'est k³."), TR(r6(3 * k), "k³ = k × k × k, pas 3 × k.")].filter((t) => t.v !== v)); };
 
   /* =================== Nombres et calculs =================== */
   /* ---------- puiss (3e.NC.01 : puissances d'exposants positifs ou négatifs pour simplifier l'écriture des produits) ---------- */
@@ -2513,10 +2537,10 @@ function frDefis(G) {
     3: [old("factor", 3, ["maximal"]), old("factor", 3, ["binome-identite"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["parenthese"])] },
     [["Factoriser a² − b² (x² − 64, 4x² − 49, 16x² − 144)", ["diffcarres", "diffcarres2", "diffcarres-inv", "binome-identite"]], ["Facteur commun entre parenthèses ; factoriser au maximum", ["parenthese", "maximal", "maximal1", "cube"]]],
     ["Facteur commun, x² − 64, 5a + 15b, (x + 1)(…) + (x + 1)(…)", "4x² − 49, 16x² − 144, facteur commun entre parenthèses, erreurs", "Factoriser au maximum, a² − b² avec des binômes, facteur commun"]);
-  own("idrem", { 1: [old("idrem", 1, ["diff"]), old("idrem", 1, ["plus", "moins", "v27-idrem-carre"]), old("idrem", 1, ["v27-idrem-trou"])],
+  own("idrem", { 1: [old("idrem", 1, ["diff"]), old("idrem", 1, ["plus", "moins", "v27-idrem-carre"]), old("idrem", 1, ["v27-idrem-trou"]), dblProd3x],
     2: [old("idrem", 2, ["diff2"]), old("idrem", 2, ["deuxlettres", "coef"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["diffcarres"])],
     3: [old("idrem", 3, ["mental"]), old("idrem", 3, ["completer", "diffcarres"]), old("idrem", 2, ["deuxlettres", "coef"]), old("idrem", 2, ["diff2"])] },
-    [["Développer (a + b)(a − b)", ["diff", "diff2", "mental"]], ["Développer un carré (a + b)², (a − b)² (double distributivité)", ["plus", "moins", "v27-idrem-carre", "deuxlettres", "coef", "erreur"]], ["Compléter une égalité ; différence de deux carrés", ["v27-idrem-trou", "completer", "diffcarres"]]],
+    [["Développer (a + b)(a − b)", ["diff", "diff2", "mental"]], ["Développer un carré (a + b)², (a − b)² (double distributivité)", ["plus", "moins", "v27-idrem-carre", "double-produit", "deuxlettres", "coef", "erreur"]], ["Compléter une égalité ; différence de deux carrés", ["v27-idrem-trou", "completer", "diffcarres"]]],
     ["(x + 3)(x − 3), (x + 6)², aire d'un carré de côté x + 2, égalité à compléter", "(4x − 5)(4x + 5), (5x + 7)², erreur (2x + 9)² ≠ 4x² + 81, (x + 4)² − (x − 2)²", "71² et 102 × 98 mentalement, compléter, carrés à deux lettres"]);
   own("parenth", { 1: [old("parenth", 1, ["moins", "moins2"]), old("parenth", 1, ["deux"]), old("parenth", 2, ["oppose"]), old("parenth", 3, ["erreur"])],
     2: [old("parenth", 2, ["opposes", "trois"]), old("parenth", 2, ["oppose"]), old("parenth", 3, ["erreur"]), old("parenth", 1, ["deux"])],
@@ -2615,10 +2639,10 @@ function frDefis(G) {
     ["Image, lecture sur la droite, location, signes de a et b", "Antécédent, expression à partir de deux images, lecture graphique, signes", "Droites parallèles, lecture fine, comparer deux forfaits, Celsius → Fahrenheit"]);
   const linea = (lv) => () => { const a = pk([1.5, 2.5, 3, 4, 0.8, 1.2]), x = pk([2, 4, 5]), k = pk([3, 2, 5, 1.5]), y = r6(a * x);
     return V("Une fonction linéaire " + M("f") + " vérifie " + M("f(" + x + ") = " + N(y)) + ". Sans calculer son coefficient, calcule " + M("f(" + N(r6(k * x)) + ")") + ".", r6(k * y), M(N(r6(k * x))) + " = " + M(N(k) + " \\times " + x) + ", donc " + M("f(" + N(r6(k * x)) + ") = " + N(k) + " \\times " + N(y) + " = " + N(r6(k * y))) + " (linéarité).", "linearite", [], [TR(r6(y + r6(k * x) - x), "Une fonction linéaire multiplie, elle n'ajoute pas.")]); };
-  own("linfn", { 1: [old("linfn", 1, ["coef", "image"]), old("linfn", 1, ["antecedent"]), old("linfn", 2, ["contexte-*"]), linea(1)],
+  own("linfn", { 1: [old("linfn", 1, ["coef", "image"]), old("linfn", 1, ["antecedent"]), old("linfn", 2, ["contexte-*"]), linea(1), lin3x],
     2: [old("linfn", 2, ["point"]), old("linfn", 2, ["contexte-*"]), old("linfn", 2, ["pourcentage-*"]), linea(2)],
     3: [old("linfn", 3, ["composition"]), old("linfn", 3, ["intersection"]), old("linfn", 3, ["somme-images"]), old("linfn", 2, ["point"])] },
-    [["Image, antécédent, coefficient d'une fonction linéaire", ["coef", "image", "antecedent", "point"]], ["Modéliser (proportionnalité, pourcentages)", ["contexte-*", "pourcentage-*", "composition"]], ["Propriétés : linéarité, intersection avec une droite", ["linearite", "somme-images", "intersection"]]],
+    [["Reconnaître une fonction linéaire ; image, antécédent, coefficient", ["reconnaitre-lineaire", "coef", "image", "antecedent", "point"]], ["Modéliser (proportionnalité, pourcentages)", ["contexte-*", "pourcentage-*", "composition"]], ["Propriétés : linéarité, intersection avec une droite", ["linearite", "somme-images", "intersection"]]],
     ["Coefficient, image, antécédent, d(x) = 5x, linéarité", "Droite passant par un point, proportionnalité, + 5 % = × 1,05, linéarité", "Évolutions successives, intersection avec une fonction affine, f(3) + f(5)"]);
   const phen = () => { const h0 = pk([20, 24, 30, 15]), r = pk([1.5, 2, 2.5, 3]), t = ri(2, Math.floor(h0 / r) - 1);
     return V("Une bougie mesure " + M(h0 + U("cm")) + ". En brûlant, elle diminue de " + M(N(r) + U("cm")) + " par heure. Quelle est sa hauteur (en cm) au bout de " + t + " h ?", r6(h0 - r * t), "Fonction affine " + M("h(t) = " + h0 + " - " + N(r) + "t") + " : " + M("h(" + t + ") = " + h0 + " - " + N(r) + " \\times " + t + " = " + N(r6(h0 - r * t))) + " cm.", "bougie", [], [TR(r6(r * t), "C'est la longueur brûlée, pas la hauteur restante.")]); };
@@ -2678,7 +2702,7 @@ function frDefis(G) {
   const section3 = (lv) => () => { const S = [["un pavé droit", "parallèle à une face", "un rectangle de mêmes dimensions que cette face", ["un triangle", "un disque"]], ["un cylindre", "parallèle à ses bases", "un disque de même rayon que les bases", ["un rectangle", "un disque plus petit que les bases"]], ["un cylindre", "parallèle à son axe", "un rectangle", ["un disque", "un triangle"]], ["un cône", "parallèle à sa base", "un disque, réduction de la base", ["un triangle", "un rectangle"]], ["une pyramide", "parallèle à sa base", "une réduction de la base", ["un agrandissement de la base", "toujours un triangle"]], ["une boule", "quelconque", "un disque", ["un carré", "un rectangle"]]], [s, p, ok, no] = pk(S);
     return choose("On coupe " + s + " par un plan " + p + ". Quelle est la nature de la section ?", sh([[ok, true]].concat(no.map((x) => [x, false, "Imagine la coupe : la section garde la forme de la face ou de la base."]))), "La section " + s.replace(/^un /, "d'un ").replace(/^une /, "d'une ") + " par un plan " + p + " est " + ok + ".", "section"); };
   reprise("solides", { 1: [section3(1)], 2: [section3(2)], 3: [section3(3)] }, [["Sections planes de solides", ["section"]]]);
-  reprise("agrand");
+  reprise("agrand", { 1: [four("agrand", 2), kVol3x] }, [["Volumes : × k³", ["volume-coef"]]]);
   /* repère (3e.EG.03 : se repérer sur une sphère, latitude, longitude) */
   const VILLES = [["Paris", 49, "N", 2, "E"], ["Sydney", 34, "S", 151, "E"], ["Dakar", 15, "N", 17, "O"], ["Le Cap", 34, "S", 18, "E"], ["Rio de Janeiro", 23, "S", 43, "O"], ["Montréal", 46, "N", 74, "O"], ["Tokyo", 36, "N", 140, "E"], ["Lima", 12, "S", 77, "O"]];
   const sphere3 = (lv) => () => { const t = pk(lv === 1 ? [0, 1] : lv === 2 ? [1, 2, 3] : [2, 3]), [v, la, ns, lo, eo] = pk(VILLES);
@@ -2755,8 +2779,8 @@ function frDefis(G) {
   reprise("prio", { 2: B3("prio", 3).concat([prioErr]), 3: B3("prio", 3).concat([prioCarre]) }, [["Priorités avec puissances, repérer une erreur de priorité", ["prio-erreur", "prio-carre"]]]);
   reprise("rel", { 2: B3("rel", 3).concat([relSigne]), 3: B3("rel", 3).concat([relSigne]) }, [["Signe d'un produit de plusieurs facteurs", ["signe-produit"]]]);
   reprise("fracmul", { 2: B3("fracmul", 3).concat([fracFrac]), 3: B3("fracmul", 3).concat([fracFrac]) }, [["Fraction d'une fraction (problème)", ["fraction-de-fraction"]]]);
-  reprise("monomes", { 2: B3("monomes", 3).concat([monoAire]), 3: B3("monomes", 3).concat([monoAire]) }, [["Aire, volume en monômes", ["aire-monome", "volume-monome"]]]);
-  reprise("pythrec"); reprise("carres"); reprise("eqfrac"); reprise("racenc"); reprise("pythfig");
+  reprise("monomes", { 1: [four("monomes", 2), egalMono3x], 2: B3("monomes", 3).concat([monoAire]), 3: B3("monomes", 3).concat([monoAire]) }, [["Aire, volume en monômes ; reconnaître un produit", ["aire-monome", "volume-monome", "egal-monome"]]]);
+  reprise("pythrec", { 1: [four("pythrec", 2), rectDec3x] }, [["Décider avec des longueurs décimales", ["rect-decimal"]]]); reprise("carres", { 1: [four("carres", 2), carreSigne3x] }, [["Carré d'un nombre négatif : (−a)² et −a²", ["carre-signe"]]]);reprise("eqfrac"); reprise("racenc"); reprise("pythfig");
 
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
      formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
