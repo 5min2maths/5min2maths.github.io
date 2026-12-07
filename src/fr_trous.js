@@ -104,7 +104,7 @@
     ],
     3: [
       () => { let a, b; do { a = 2 * R.int(15, 60); b = 2 * R.int(15, 60); } while (a + b >= 178 || (a + b) % 2); const v = (a + b) / 2;
-        return QN("Les angles " + AG("xOy") + " = " + dg(a) + " et " + AG("yOt") + " = " + dg(b) + " sont côte à côte (adjacents). " + M("[Ou)") + " est la bissectrice de " + AG("xOy") + " et " + M("[Ov)") + " celle de " + AG("yOt") + ". Combien mesure " + AG("uOv") + " (en degrés) ?", v,
+        return QN("Les angles " + AG("xOy") + " = " + dg(a) + " et " + AG("yOt") + " = " + dg(b) + " ont le même sommet " + M("O") + " et le côté " + M("[Oy)") + " en commun, de part et d'autre de ce côté. " + M("[Ou)") + " est la bissectrice de " + AG("xOy") + " et " + M("[Ov)") + " celle de " + AG("yOt") + ". Combien mesure " + AG("uOv") + " (en degrés) ?", v,
           AG("uOy") + " = " + M(N(a / 2)) + "° et " + AG("yOv") + " = " + M(N(b / 2)) + "° : " + AG("uOv") + " = " + M(N(a / 2) + " + " + N(b / 2) + " = " + N(v)) + "°, la moitié de " + AG("xOt") + ".",
           { ctx: "deux-bissectrices", guide: [GR(AG("uOy") + " ?", a / 2, M(N(a / 2)) + "°."), GR(AG("yOv") + " ?", b / 2, M(N(b / 2)) + "°."), GR(AG("uOv") + " ?", v, M(N(v)) + "°.")], traps: [TR(a + b, "Chaque bissectrice ne garde que la moitié de son angle."), TR(Math.abs(a - b) / 2, "Les deux moitiés sont de part et d'autre de [Oy) : on les additionne.")] }); },
       () => { const b = R.int(25, 80); let c; do c = R.int(5, b - 5); while (c === b - c); const v = 2 * b - c;
@@ -322,13 +322,13 @@
       const cx = pk(["adjacents", "plat", "triangle", "tarte"]);
       if (cx === "adjacents") {
         let a, b; do { a = 2 * R.int(15, 60); b = 2 * R.int(12, 45); } while (a === b || a + b >= 180);
-        return PR(cx, "Les angles xOy = " + a + "° et yOt = " + b + "° sont adjacents. [Ou) est la bissectrice de xOy et [Ov) celle de yOt.",
+        return PR(cx, "Les angles xOy = " + a + "° et yOt = " + b + "° ont le même sommet O et le côté [Oy) en commun, l'un de chaque côté de [Oy). [Ou) est la bissectrice de xOy et [Ov) celle de yOt.",
           [["a) Angle uOy (°)", a / 2], ["b) Angle yOv (°)", b / 2], ["c) Angle uOv (°)", (a + b) / 2]],
           ["Chaque bissectrice partage son angle en deux angles égaux.", "uOv = uOy + yOv."], "a) " + M(a + " \\div 2 = " + a / 2) + "° ; b) " + M(b + " \\div 2 = " + b / 2) + "° ; c) " + M(a / 2 + " + " + b / 2 + " = " + (a + b) / 2) + "°.");
       }
       if (cx === "plat") {
         let a; do a = 2 * R.int(12, 78); while (a === 90);
-        return PR(cx, "Les angles xOy et yOz sont adjacents, et [Ox) et [Oz) sont dans le prolongement l'une de l'autre (angle plat xOz). xOy = " + a + "°. [Ou) est la bissectrice de xOy et [Ov) celle de yOz.",
+        return PR(cx, "Les angles xOy et yOz ont le côté [Oy) en commun, et [Ox) et [Oz) sont dans le prolongement l'une de l'autre (angle plat xOz). xOy = " + a + "°. [Ou) est la bissectrice de xOy et [Ov) celle de yOz.",
           [["a) Angle yOz (°)", 180 - a], ["b) Angle uOy (°)", a / 2], ["c) Angle uOv (°)", 90]],
           ["Un angle plat mesure 180°.", "uOv = moitié de xOy + moitié de yOz = moitié de 180°."],
           "a) " + M("180 - " + a + " = " + (180 - a)) + "° ; b) " + M(a + " \\div 2 = " + a / 2) + "° ; c) " + M(a / 2 + " + " + (180 - a) / 2 + " = 90") + "° : les deux bissectrices sont perpendiculaires.");
@@ -451,7 +451,7 @@
         "La bissectrice partage l'angle, pas le segment opposé dans un triangle : elle ne passe pas forcément par le milieu du côté."],
       act: { retiens: { regle: "\\([Oz)\\) est la bissectrice de \\(\\widehat{xOy}\\) si \\(\\widehat{xOz} = \\widehat{zOy}\\) : chacun vaut la moitié de \\(\\widehat{xOy}\\).", exemple: ["\\(\\widehat{xOy} = 74°\\) : \\(\\widehat{xOz} = 37°\\).", "Bissectrices de deux angles adjacents de 60° et 40° : elles font \\(30 + 20 = 50°\\)."], piege: "La moitié de l'angle, pas la moitié de 180°." },
         predict: { q: "La bissectrice d'un angle de 70° forme avec chaque côté un angle de…", choices: ["35°", "70°", "90°"], good: 0, why: "Elle partage l'angle en deux angles égaux : 70 ÷ 2 = 35°." },
-        defis: ["L'angle xOy mesure 74°. Tape la mesure de l'angle entre [Ox) et la bissectrice.", "Deux angles adjacents de 60° et 40° : tape l'angle entre leurs bissectrices."],
+        defis: ["L'angle xOy mesure 74°. Tape la mesure de l'angle entre [Ox) et la bissectrice.", "Deux angles côte à côte, de 60° et 40°, avec un côté commun : tape l'angle entre leurs bissectrices."],
         play: toi(["La moitié de 74°", "La moitié de 60° plus la moitié de 40°"], [W(37, "74 ÷ 2 = 37°."), W(50, "30° + 20° = 50°, la moitié de 100°.")]) } },
     { id: "filtre6", theme: "no", label: "Filtrer les données d'un tableau", ex: "\\text{prix} \\leqslant 20\\text{ € et durée} \\geqslant 2\\text{ h}", FR: [6], againFR: [7], g: FI, probs: PROBS.filtre6,
       hint: "Lis le critère mot à mot : « moins de 20 » exclut 20, « au plus 20 » l'inclut. « Et » : les deux conditions à la fois ; « ou » : au moins une. Filtre une colonne après l'autre, en barrant les lignes qui ne conviennent pas.",

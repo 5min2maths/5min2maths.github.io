@@ -505,7 +505,8 @@
       fig: () => svg(300, 120, `<rect x="40" y="20" width="70" height="80" class="f-fill2"/><rect x="110" y="20" width="80" height="40" class="f-soft"/><rect x="110" y="60" width="80" height="40" class="f-shape"/><rect x="190" y="20" width="70" height="80" class="f-fill2" opacity=".55"/>`, "carte coloriée avec peu de couleurs"),
       ex: () => { const n = ri(3, 5), k = pk([3, 4]);
         return { q: `${n} pays sont alignés : chacun touche seulement le précédent et le suivant. Avec ${k} couleurs, de combien de façons peut-on les colorier pour que deux voisins n'aient jamais la même couleur ?`, value: k * (k - 1) ** (n - 1),
-          sol: `Premier pays : ${k} choix ; chacun des suivants : \\(${k - 1}\\) choix (pas la couleur du voisin précédent). Total : \\(${k} \\cdot ${k - 1}^{${n - 1}} = ${k * (k - 1) ** (n - 1)}\\).` }; } },
+          /* 07.12 (décidé par l'enseignant : puissances en 5e) : en 6e française, produit écrit sans exposant (« 3 × 2 × 2 × 2 ») */
+          sol: `Premier pays : ${k} choix ; chacun des suivants : \\(${k - 1}\\) choix (pas la couleur du voisin précédent). Total : \\(${k} \\cdot ${typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" && state.profile.grade <= 6 ? Array(n - 1).fill(k - 1).join(" \\cdot ") : (k - 1) + "^{" + (n - 1) + "}"} = ${k * (k - 1) ** (n - 1)}\\).` }; } },
     /* 06.12 (3e série) : sources — Leibniz, « Explication de l'arithmétique binaire », Mémoires de l'Académie royale des sciences
        (1703) ; Buffon, Essai d'arithmétique morale (1777) ; S. Stevin, De Thiende (1585) ; O. Rømer (Académie des sciences, 1676) ;
        Euclide, Éléments IX, 36 ; C. Huygens, De ratiociniis in ludo aleae (1657) ; J. Bürgi, Arithmetische und Geometrische

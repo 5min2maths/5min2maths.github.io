@@ -167,7 +167,7 @@ const RECALC_FR = (() => {
     return /couverts/.test(lab) ? ds.filter((x) => x <= r).length : /augmenter la portée/.test(lab) ? Math.max(0, Math.max(...ds) - r) : /Diamètre/.test(lab) ? 2 * r : null; });
 
   /* ======================= bissec6 (6e) ======================= */
-  DF("bissec6", /xOy = (\d+)° et yOt = (\d+)° sont adjacents/, (g, lab) => { const [a, b] = g.map(nn); return /uOy/.test(lab) ? a / 2 : /yOv/.test(lab) ? b / 2 : /uOv/.test(lab) ? a / 2 + b / 2 : null; });
+  DF("bissec6", /xOy = (\d+)° et yOt = (\d+)° (?:sont adjacents|ont le même sommet O et le côté \[Oy\) en commun)/, (g, lab) => { const [a, b] = g.map(nn); return /uOy/.test(lab) ? a / 2 : /yOv/.test(lab) ? b / 2 : /uOv/.test(lab) ? a / 2 + b / 2 : null; });
   DF("bissec6", /\(angle plat xOz\)\. xOy = (\d+)°/, (g, lab) => { const a = nn(g[0]), b = 180 - a; return /yOz/.test(lab) ? b : /uOy/.test(lab) ? a / 2 : /uOv/.test(lab) ? a / 2 + b / 2 : null; });
   DF("bissec6", /l'angle Â mesure (\d+)° et l'angle B̂ mesure (\d+)°/, (g, lab) => { const [A, B] = g.map(nn), C = 180 - A - B; if (C <= 0) return NaN; return /Ĉ/.test(lab) ? C : /BAD/.test(lab) ? A / 2 : /ADB/.test(lab) ? 180 - B - A / 2 : null; });
   DF("bissec6", /angle au centre mesure (\d+)°\. On partage/, (g, lab) => { const a = nn(g[0]); return /premier partage/.test(lab) ? a / 2 : /petit morceau à la fin/.test(lab) ? a / 4 : /toute la/.test(lab) ? 360 / (a / 4) : null; });
