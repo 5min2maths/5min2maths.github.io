@@ -339,12 +339,12 @@
           arc(S, u, v, s ? 0.55 : 0.9);
           return S.arrow([0, 0, 0], u, "f-blue").arrow([0, 0, 0], v, "f-accent").text(add(u, [0, 0.15, 0.25]), "u").text(add(v, [0, 0.2, 0.25]), "v").svg("vecteurs u et v issus de O et leur angle"); },
         out: (st, s) => { const u = s ? [1, 0, 1] : [1, 2, 2], v = s ? [0, 1, st.k] : [2, 1, st.z], p = dot(u, v), a = ang(u, v);
-          return "u · v = " + u.map((x, i) => nb(x) + " · " + par(v[i])).join(" + ") + " = <b>" + nb(p) + "</b><br>‖u‖ = " + rt(dot(u, u)) + ", ‖v‖ = " + rt(dot(v, v)) + "<br>cos α = " + nb(+(p / Math.sqrt(dot(u, u) * dot(v, v))).toFixed(3)) + ", α ≈ <b>" + nb(+a.toFixed(1)) + "°</b>" + (p < 0 ? " (obtus : produit scalaire négatif)" : p === 0 ? " (droit)" : ""); },
-        goal: [(st) => (st.z === -2 ? "2 + 2 + 2z = 0 pour z = −2, donc u · v = 0 et l'angle est droit." : ""),
-          (st) => (st.k === 1 ? "k = 1, donc u · v = 1, ‖u‖ = ‖v‖ = √2, cos α = 1 ÷ 2, donc α = 60°." : "")],
-        miss: (st, s) => (s ? (st.k === -1 ? "120° : cos α = −1/2, le produit scalaire est négatif. Cherche cos α = +1/2." : "On veut cos α = 1/2.") : "Orthogonaux : u · v = 0."),
-        ask: [{ q: "\\(\\vec{a} = (3 \\,;\\, -1 \\,;\\, 2)\\) et \\(\\vec{b} = (1 \\,;\\, k \\,;\\, -2)\\) sont orthogonaux. Tape k.", ans: -1, ok: "3 − k − 4 = 0, donc k = −1.", no: "Écris a · b = 0 et résous en k." },
-          { q: "Angle (en degrés) entre \\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) ?", ans: 45, tol: 0.5, ok: "Produit scalaire 3, normes 3 et √2 : cos α = 3 ÷ (3√2) = 1/√2, α = 45°.", no: "cos α = (u · v) ÷ (‖u‖ ‖v‖), puis la touche arccos." }] }),
+          return "u ⋅ v = " + u.map((x, i) => nb(x) + " · " + par(v[i])).join(" + ") + " = <b>" + nb(p) + "</b><br>‖u‖ = " + rt(dot(u, u)) + ", ‖v‖ = " + rt(dot(v, v)) + "<br>cos α = " + nb(+(p / Math.sqrt(dot(u, u) * dot(v, v))).toFixed(3)) + ", α ≈ <b>" + nb(+a.toFixed(1)) + "°</b>" + (p < 0 ? " (obtus : produit scalaire négatif)" : p === 0 ? " (droit)" : ""); },
+        goal: [(st) => (st.z === -2 ? "2 + 2 + 2z = 0 pour z = −2, donc u ⋅ v = 0 et l'angle est droit." : ""),
+          (st) => (st.k === 1 ? "k = 1, donc u ⋅ v = 1, ‖u‖ = ‖v‖ = √2, cos α = 1 ÷ 2, donc α = 60°." : "")],
+        miss: (st, s) => (s ? (st.k === -1 ? "120° : cos α = −1/2, le produit scalaire est négatif. Cherche cos α = +1/2." : "On veut cos α = 1/2.") : "Orthogonaux : u ⋅ v = 0."),
+        ask: [{ q: "\\(\\vec{a} = (3 \\,;\\, -1 \\,;\\, 2)\\) et \\(\\vec{b} = (1 \\,;\\, k \\,;\\, -2)\\) sont orthogonaux. Tape k.", ans: -1, ok: "3 − k − 4 = 0, donc k = −1.", no: "Écris a ⋅ b = 0 et résous en k." },
+          { q: "Angle (en degrés) entre \\((2 \\,;\\, 1 \\,;\\, -2)\\) et \\((1 \\,;\\, 1 \\,;\\, 0)\\) ?", ans: 45, tol: 0.5, ok: "Produit scalaire 3, normes 3 et √2 : cos α = 3 ÷ (3√2) = 1/√2, α = 45°.", no: "cos α = (u ⋅ v) ÷ (‖u‖ ‖v‖), puis la touche arccos." }] }),
     },
 
     distances: {
@@ -368,10 +368,10 @@
           const H = s ? add(LA, mul(st.t, LU)) : add(H0, add(mul(st.s, E1), mul(st.t, E2))), P = s ? LP : PD, v = P.map((x, i) => x - H[i]);
           return "H" + tri(H) + " ; vecteur HP = " + tri(v) + "<br>PH = √" + nb(dot(v, v)) + "<b>" + rq(dot(v, v)) + "</b>"; },
         goal: [(st) => (st.s === 0 && st.t === 0 ? "PH = 3, le plus court. Alors HP = (2 ; 1 ; 2) : c'est le vecteur normal du plan, PH est perpendiculaire à π. Formule : |6 + 1 + 4 − 2| ÷ √(4 + 1 + 4) = 9 ÷ 3 = 3." : ""),
-          (st) => (st.t === 2 ? "t = 2 : H(3 ; 2 ; 0), HP = (2 ; −2 ; 1) et HP · u = 2 − 2 + 0 = 0, perpendiculaire à d. PH = 3. Calcul direct : t = (AP · u) ÷ ‖u‖² = 4 ÷ 2 = 2." : "")],
+          (st) => (st.t === 2 ? "t = 2 : H(3 ; 2 ; 0), HP = (2 ; −2 ; 1) et HP ⋅ u = 2 − 2 + 0 = 0, perpendiculaire à d. PH = 3. Calcul direct : t = (AP ⋅ u) ÷ ‖u‖² = 4 ÷ 2 = 2." : "")],
         miss: (st, s) => (s ? "Le plus court : HP perpendiculaire à la direction (1 ; 1 ; 0) de d." : "Cherche la position où PH est le plus petit possible."),
         ask: [{ q: "Avec la formule : distance de Q(1 ; 1 ; 1) au même plan 2x + y + 2z − 2 = 0 ?", ans: 1, ok: "|2 + 1 + 2 − 2| ÷ √(4 + 1 + 4) = 3 ÷ 3 = 1.", no: "|ax + by + cz + d| ÷ √(a² + b² + c²), avec les coordonnées de Q." },
-          { q: "Droite (0 ; 0 ; 0) + t·(1 ; 2 ; 2) et point P(5 ; 5 ; 6) : tape la valeur de t du pied H.", ans: 3, ok: "AP · u = 5 + 10 + 12 = 27 et ‖u‖² = 9, donc t = 3, H(3 ; 6 ; 6), PH = √5.", no: "t = (AP · u) ÷ ‖u‖²." }] }),
+          { q: "Droite (0 ; 0 ; 0) + t·(1 ; 2 ; 2) et point P(5 ; 5 ; 6) : tape la valeur de t du pied H.", ans: 3, ok: "AP ⋅ u = 5 + 10 + 12 = 27 et ‖u‖² = 9, donc t = 3, H(3 ; 6 ; 6), PH = √5.", no: "t = (AP ⋅ u) ÷ ‖u‖²." }] }),
     },
 
     sphere: {

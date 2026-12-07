@@ -215,7 +215,7 @@ const FR_ZERO_COL = [
 const frZeroCol = (t) => FR_ZERO_COL.reduce((a, [re, by]) => a.replace(re, by), t);
 function frThouPart(t, tex) {
   return tex ? frTimes(t.replace(/\\text\{['’]\}/g, "\\,").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\\,"))
-    : t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|([a-zA-Z])(?![A-Za-zÀ-ÿ]))/g, (m, a, l, r) => (/^[nuvw]$/.test(l) && /^[nuvw]$/.test(r || "") ? m : a + l + " × ")); /* 07.12 (testeur lycée FR, 3e ronde, n° 5) : « n · u », « u · v » = produit scalaire, gardé */ /* 07.12 nuit (testeur collège FR) : aussi π · r², n · …, r² · h */ /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
+    : t.replace(FR_TUPLE_DOT, (m, a, sp) => a + sp + "\u22c5") /* 07.12 : produit scalaire de n-uplets, point « ⋅ » gardé */.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|([a-zA-Z])(?![A-Za-zÀ-ÿ]))/g, (m, a, l, r) => (/^[nuvw]$/.test(l) && /^[nuvw]$/.test(r || "") ? m : a + l + " × ")); /* 07.12 (testeur lycée FR, 3e ronde, n° 5) : « n · u », « u · v » = produit scalaire, gardé */ /* 07.12 nuit (testeur collège FR) : aussi π · r², n · …, r² · h */ /* 25.11 soir : produit seulement (nombres, lettres isolées, parenthèses), pas les séparateurs de l'interface (« Mathélo · provisoire ») */
 }
 /* 25.11 (décision de l'enseignant) : en France, le produit s'écrit × et non avec le point médian. Le produit scalaire
    (formule avec \vec ou \overrightarrow) garde son point. */
@@ -223,7 +223,12 @@ function frThouPart(t, tex) {
    « + (−1) × 2π », « 2a x^{1} ») ; pas « a^{1} = a » seul (règle des puissances). */
 const FR_UN = [[/\be\^\{1\}/g, "e"], [/(\d|[a-z])( ?)x\^\{1\}(?![\d])/g, "$1$2x"], [/(^|[=(]\s*)-1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1-"], [/(^|[=(]\s*)1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1"] /* 07.12 : pas la notation scientifique (1 × 10^n) */,
   [/\\frac\{-1\\pi\}/g, "-\\frac{\\pi}"], [/\\frac\{1\\pi\}/g, "\\frac{\\pi}"], [/\+ \(-1\) \\(?:times|cdot) /g, "- "], [/\\frac\{-1 \\(?:times|cdot) /g, "-\\frac{"]];
-function frTimes(t) { t = FR_UN.reduce((a, [re, by]) => a.replace(re, by), t); return /\\vec|\\overrightarrow/.test(t) ? t : t.replace(/\\cdot(?![a-zA-Z])/g, "\\times"); }
+/* 07.12 nuit (testeur leçons FR, n° 2 : « (1 ; 2 ; 2) × (2 ; 0 ; −1) » dans pscal3d) : entre deux n-uplets de coordonnées
+   « (… ; …) · (… ; …) », le point est un produit scalaire : il reste « · », comme avec \\vec. */
+const FR_TUPLE_DOT = /(\((?:[^()]|\([^()]*\))*;(?:[^()]|\([^()]*\))*\))(\s*)(?:\\cdot|·)(?=\s*\((?:[^()]|\([^()]*\))*;)/g;
+function frTimes(t) { t = FR_UN.reduce((a, [re, by]) => a.replace(re, by), t); if (/\\vec|\\overrightarrow/.test(t)) return t;
+  const keep = []; t = t.replace(FR_TUPLE_DOT, (m, a, sp) => { keep.push(m); return "\u0000" + (keep.length - 1) + "\u0000"; });
+  return t.replace(/\\cdot(?![a-zA-Z])/g, "\\times").replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]); }
 const frWords = (t) => FR_WORDS.reduce((a, [re, by]) => a.replace(re, by), t);
 /* formule seule (préfiltre MathJax) */
 function frLocalPart(t, tex) { return frWords(frThouPart(t, tex)); }

@@ -156,6 +156,10 @@ try {
   ok(frLocal("Calcule \\(3 \\cdot 4\\).") === "Calcule \\(3 \\times 4\\).", "× en France : " + frLocal("Calcule \\(3 \\cdot 4\\)."));
   ok(/\\cdot/.test(frLocal("\\(\\vec{u} \\cdot \\vec{v} = 0\\)")), "produit scalaire gardé");
   ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
+  /* 07.12 nuit (testeur leçons FR, n° 2, pscal3d) : produit scalaire de deux n-uplets de coordonnées, point gardé ; produit de nombres, × */
+  { const a = frLocal("\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 \\cdot 1\\)"), b = frLocal("Que vaut (1 ; 2 ; 2) · (2 ; 0 ; −1) ? 1 · 2 + 2 · 0");
+    ok(/\) \\cdot \(/.test(a) && /2 \\times 1/.test(a), "n-uplets (TeX) : " + a);
+    ok(/2\) \u22c5 \(2/.test(b) && /1 × 2 \+ 2 × 0/.test(b) && frLocal(b) === b, "n-uplets (texte) : " + b); }
   { const st = Engine.newState({ system: "FR", grade: 9, minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\cdot/.test(q.q) && !/\\vec|\\overrightarrow/.test(q.q)) n++; } catch (e) {} } ok(n === 0, "3e FR : plus de point médian dans les énoncés (" + n + ")"); }
   { const st = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\times/.test(q.q) && /\\cdot/.test(Engine.build(id, 2, q.seed).q)) n++; } catch (e) {} } ok(n === 0, "Suisse : point médian inchangé"); }
   /* 25.11 (couverture France, tools/france_couverture.md, branche agent/frcouv) */
