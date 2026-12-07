@@ -3210,6 +3210,42 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
         reveal: "Ce sont des nombres de Fibonacci : " + F.slice(0, i + 2).join(", ") + "… Chacun est la somme des deux précédents : " + M(x + " + " + y + " = " + v) + ". En poussant chaque nouvelle graine d'un angle constant d'environ 137,5° par rapport à la précédente, la plante remplit son cœur sans laisser de trou, et ces nombres apparaissent d'eux-mêmes." };
     } });
   CURIEUX.forEach((c) => { const n = (id) => NOTIONS.find((x) => x.id === id); c.uses = c.uses.filter(n); });
+  // ===================== 07.12 (enseignant : « chiffres romains, binaire ont leur place dans maths curieuses ») =====================
+  const ROMC = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  const romC = (n) => { let s = ""; for (const [v, r] of ROMC) while (n >= v) { s += r; n -= v; } return s; };
+  add({ key: "romainfacade", fam: "enigme", uses: ["decread"], outil: "la numération romaine : on additionne les symboles, sauf quand un petit symbole est placé devant un plus grand (IV = 4, XC = 90, CM = 900).",
+    make() {
+      let y; do y = R.int(1640, 1990); while (!/[49]/.test(String(y).slice(1)));
+      const s = romC(y), sub = s.match(/CM|CD|XC|XL|IX|IV/)[0], subV = ROMC.find((x) => x[1] === sub)[0], subA = { CM: 1100, CD: 600, XC: 110, XL: 60, IX: 11, IV: 6 }[sub], bld = pk(["la façade d'une gare", "le fronton d'une vieille école", "la porte d'une église", "une fontaine de la vieille ville"]);
+      return { titre: "Une date en chiffres romains", q: "Sur " + bld + ", une date est gravée en chiffres romains : <b>" + s + "</b>. Les symboles valent " + M("M = " + N(1000) + ",\\ D = 500,\\ C = 100,\\ L = 50,\\ X = 10,\\ V = 5,\\ I = 1") + ".",
+        bet: { q: "Que vaut le groupe « " + sub + " » dans cette date ?", choices: [(subA > 999 ? "1'100" : subA) + " : on additionne", subV + " : le " + sub[0] + " placé avant le " + sub[1] + " se soustrait", "Ce n'est pas un nombre"], good: 1 },
+        calc: { label: "Année gravée", value: y },
+        reveal: "<b>" + s + "</b> = " + M(ROMC.reduce((a, [v, r]) => { let n = a.n, t = a.t; while (n >= v) { t.push(N(v)); n -= v; } return { n, t }; }, { n: y, t: [] }).t.join(" + ") + " = " + N(y)) + ". Les Romains n'avaient pas de zéro ni de positions : on ne peut pas poser une addition en colonnes avec MCMXCIV ! Notre système positionnel, venu d'Inde par les savants arabes, a gagné l'Europe au Moyen Âge." };
+    } });
+  add({ key: "binaireordi", fam: "paradoxe", uses: ["puiss"], outil: "le binaire : en base 2, chaque chiffre vaut le double de celui de droite (1, 2, 4, 8, 16, 32…).",
+    make() {
+      const n = R.int(37, 61), b = n.toString(2), w = [...b].map((c, i) => c === "1" ? 2 ** (b.length - 1 - i) : 0).filter((x) => x);
+      return { titre: "Le nombre " + b + " de l'ordinateur", q: "Un ordinateur ne connaît que deux chiffres, 0 et 1 (courant coupé ou pas). Il écrit le nombre <b>" + b + "</b> : en base 2, en partant de la droite, les chiffres valent 1, 2, 4, 8, 16, 32…",
+        bet: { q: "Le nombre " + b + " écrit en binaire est-il grand ?", choices: ["Plus de cent mille", "Environ mille", "Moins de cent"], good: 2 },
+        calc: { label: "Valeur de " + b + " en base 10", value: n },
+        reveal: M(w.map(N).join(" + ") + " = " + N(n)) + ". Six chiffres seulement pour " + N(n) + " : en binaire, les nombres s'écrivent longs mais restent petits. Un octet (8 chiffres binaires) va de 0 à 255." };
+    } });
+  add({ key: "babylone60", fam: "quotidien", uses: ["arith"], outil: "les diviseurs : 60 se partage en parts entières de bien des façons (2, 3, 4, 5, 6, 10, 12, 15, 20, 30).",
+    make() {
+      const o = pk([100, 50, 40]), dv = (n) => { const t = []; for (let k = 2; k < n; k++) if (n % k === 0) t.push(k); return t; }, a = dv(60), d = dv(o);
+      return { titre: "Pourquoi 60 minutes dans une heure ?", q: "Il y a plus de " + M(N(4000)) + " ans, les savants de Babylone comptaient en base 60. On en a gardé les 60 minutes d'une heure et les 60 secondes d'une minute. Un avantage : on partage facilement une heure en parts égales d'un nombre entier de minutes.",
+        bet: { q: "Avec une heure de " + o + " minutes, aurait-on autant de partages en minutes entières ?", choices: ["Oui, autant ou plus", "Non, moins"], good: 1 },
+        calc: { label: "En combien de parts égales (plus de 1, moins de 60) peut-on partager 60 minutes en minutes entières ?", value: a.length },
+        reveal: "60 est divisible par " + a.join(", ") + " : " + a.length + " partages. " + o + " ne l'est que par " + d.join(", ") + " : " + d.length + " partages. Un tiers d'heure = 20 min, un quart = 15 min, un cinquième = 12 min : tout tombe juste. Pour la même raison, un cercle compte 360 degrés." };
+    } });
+  add({ key: "egyptemult", fam: "enigme", uses: ["puiss"], outil: "la multiplication égyptienne : on écrit un facteur comme une somme de puissances de 2, puis on double et on additionne.",
+    make() {
+      const a = pk([13, 19, 21, 25, 27, 29]), b = R.int(14, 38), p = []; for (let k = 1; k <= a; k *= 2) if (a & k) p.push(k);
+      return { titre: "Multiplier comme un scribe égyptien", q: "Un scribe égyptien doit calculer " + M(a + " \\times " + b) + ". Il ne connaît pas les tables de multiplication : il sait seulement <b>doubler</b> et <b>additionner</b>. Il écrit " + M("1 \\times " + b) + ", " + M("2 \\times " + b) + ", " + M("4 \\times " + b) + ", " + M("8 \\times " + b) + "… en doublant à chaque ligne.",
+        bet: { q: "Peut-il trouver le résultat exact sans les tables ?", choices: ["Oui, toujours", "Seulement si " + a + " est pair", "Non, il lui faut une table"], good: 0 },
+        calc: { label: "Résultat de " + a + " × " + b, value: a * b },
+        reveal: M(N(a) + " = " + p.slice().reverse().join(" + ")) + ", donc il additionne les lignes " + p.slice().reverse().join(", ") + " : " + M(p.slice().reverse().map((k) => N(k * b)).join(" + ") + " = " + N(a * b)) + ". C'est le binaire avant l'heure : tout nombre est une somme de puissances de 2 différentes." };
+    } });
 })();
 
 const Curieux = {
