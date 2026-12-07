@@ -17,8 +17,9 @@ PAGE = ROOT / "tests" / "_volumes.html"  # page générée, hors suite (préfixe
 CLASSES = [
     ("9e", {"system": "CH", "grade": 9, "track": "CO"}), ("10e", {"system": "CH", "grade": 10, "track": "CO"}),
     ("11e", {"system": "CH", "grade": 11, "track": "CO"}), ("1re Collège", {"system": "CH", "grade": 12, "track": "college"}),
-    ("2e Collège", {"system": "CH", "grade": 13, "track": "college"}), ("3e Collège", {"system": "CH", "grade": 14, "track": "college"}),
-    ("4e Collège", {"system": "CH", "grade": 15, "track": "college"}), ("MP1", {"system": "CH", "grade": 12, "track": "mp"}),
+    ("2e Collège", {"system": "CH", "grade": 13, "track": "college"}), ("3e Collège MA1", {"system": "CH", "grade": 14, "track": "college"}),
+    ("4e Collège MA1", {"system": "CH", "grade": 15, "track": "college"}), ("3e Collège MA2", {"system": "CH", "grade": 14, "track": "college", "niv": "R"}),
+    ("4e Collège MA2", {"system": "CH", "grade": 15, "track": "college", "niv": "R"}), ("MP1", {"system": "CH", "grade": 12, "track": "mp"}),
     ("FR 6e", {"system": "FR", "grade": 6}), ("FR 5e", {"system": "FR", "grade": 7}), ("FR 4e", {"system": "FR", "grade": 8}),
     ("FR 3e", {"system": "FR", "grade": 9}), ("FR 2nde", {"system": "FR", "grade": 10}), ("FR 1re", {"system": "FR", "grade": 11}),
     ("FR Tle", {"system": "FR", "grade": 12}),
