@@ -3144,7 +3144,8 @@ function frDefis(G) {
   const horsFR11 = (id, q) => { if (typeof horsCO !== "function") return false; const h = Object.assign({}, q); delete h.fr; try { return !!horsCO(ST11, id, h); } catch (e) { return false; } };
   const okId = (id, q) => !!q && !HORS11.test(String(q.q) + " " + String(q.sol || "")) && !horsFR11(id, q);
   let CUR = null;
-  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E11 = globalThis.__E11 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
+  const FN11 = {}; /* 07.12 : listes de formes par notion et niveau (plus, enrichissement) */
+  const add = (id, lv, fns) => { (FN11[id] = FN11[id] || {})[lv] = fns; (L11[id] = L11[id] || {})[lv] = C11q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E11 = globalThis.__E11 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
   const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co && !f.fr), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co && !f.fr));
   const hit = (ctxs) => (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), h = hit(ctxs); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && h(q.ctx) && okId(CUR || id, q)) return q; } return null; };
@@ -3473,6 +3474,64 @@ function frDefis(G) {
     [["Loi de probabilité ; notations P(X = a), P(X ≤ a)", ["loi-manquante", "p-x-inf"]], ["Espérance ; jeu équitable", ["esperance", "jeu-de", "kermesse", "jeu-equitable", "urne-equitable", "urne-esperance", "valeur-inconnue"]], ["Variance, écart type ; transformation aX + b", ["variance", "ecart-type", "ecart-type-ticket", "lineaire-E", "lineaire-V", "transformation-E", "transformation-s"]]],
     ["Probabilité manquante de la loi, P(X ≤ a), espérance, jeu de dé, variance", "Kermesse, variance, écart type, jeu équitable, P(X ≤ a)", "E(aX + b) et V(aX + b), valeur inconnue, mise pour un jeu équitable, loi manquante"]);
 
+  /* ---------- enrichissement 07.12 (/contenu) : niveau 1 d'abord, sur le modèle des automatismes de l'épreuve anticipée de 1re
+     (calcul littéral, lecture d'un arbre, dérivées usuelles, taux de variation). plus(id, niveau, formes, [technique, ctx]). ---------- */
+  const plus = (id, lv, fns, tech) => { const L = FN11[id] && FN11[id][lv]; if (!L) return; L.push(...fns); if (!tech) return;
+    const T = (T11[id] = T11[id] || []), g = T.find((x) => x[0] === tech[0]); if (g) tech[1].forEach((c) => g[1].includes(c) || g[1].push(c)); else T.push([tech[0], tech[1].slice()]);
+    if (C11[id] && typeof C11[id][lv - 1] === "string" && !C11[id][lv - 1].includes(tech[0])) C11[id][lv - 1] += " ; " + tech[0]; };
+  const rt = (f) => () => { for (let k = 0; k < 60; k++) { const q = f(); if (q) return q; } return null; };
+  const opt = (ok, t, m) => [t, ok, m];
+  const mon = (c, p, first) => { if (c === 0) return ""; const a = Math.abs(c), s = c < 0 ? (first ? "-" : " - ") : first ? "" : " + "; return s + (a === 1 && p ? "" : N(a)) + (p === 2 ? "x^2" : p === 1 ? "x" : ""); };
+  const poly = (a, b, c) => { let s = ""; [[a, 2], [b, 1], [c, 0]].forEach(([k, p]) => { if (k !== 0) s += mon(k, p, s === ""); }); return s || "0"; };
+  const pX = (a, b, c) => [a ? a + "*x^2" : "", b ? (b < 0 ? "-" : "+") + Math.abs(b) + "*x" : "", c ? (c < 0 ? "-" : "+") + Math.abs(c) : ""].join("").replace(/^\+/, "") || "0";
+  /* ---------- distrib : réduire une somme, supprimer des parenthèses précédées de « − », calculer une valeur (niveau 1) ---------- */
+  const redSom = () => { const a1 = pk([2, 3, 4, 5, -2]), a2 = pk([-1, 1, -3, 2]), b1 = pk([1, -1]) * ri(2, 8), b2 = pk([1, -1]) * ri(2, 9), c1 = pk([1, -1]) * ri(2, 9), c2 = pk([1, -1]) * ri(2, 9);
+    const A = a1 + a2, B = b1 + b2, C = c1 + c2; if (A === 0 || B === 0 || C === 0 || Math.abs(A) === 1 && Math.abs(B) === 1) return null;
+    const ex = poly(a1, b1, c1) + mon(a2, 2) + mon(b2, 1) + mon(c2, 0);
+    return QX("Réduis l'expression " + M("A = " + ex) + ".", pX(A, B, C), "On regroupe les termes de même degré : " + M("x^2") + " : " + M(N(a1) + sg(a2) + " = " + N(A)) + " ; " + M("x") + " : " + M(N(b1) + sg(b2) + " = " + N(B)) + " ; constantes : " + M(N(c1) + sg(c2) + " = " + N(C)) + ". " + M("A = " + poly(A, B, C)) + ".",
+      { ctx: "reduire-somme", guide: [GR("Coefficient de " + M("x^2") + " ?", A, M(N(A)) + "."), GR("Coefficient de " + M("x") + " ?", B, M(N(B)) + "."), GR("Terme constant ?", C, M(N(C)) + ".")],
+        traps: [{ e: pX(a1 + a2, b1 - b2, C), m: "Garde le signe placé devant chaque terme." }, { e: pX(0, A + B, C), m: "On n'additionne pas des x² et des x : ce ne sont pas des termes semblables." }] }); };
+  const supMoins = () => { const a = pk([2, 3, 4, 5]), b = pk([1, -1]) * ri(2, 9), k = pk([2, 3, 4, -2]), d = pk([1, -1]) * ri(2, 7), c = ri(2, 12);
+    const B = -a + k, C = c - b + k * d; if (B === 0 || C === 0 || Math.abs(B) === 1 && Math.abs(C) === 1) return null;
+    return QX("Développe et réduis " + M("B = " + c + " - (" + a + "x" + sg(b) + ") " + (k < 0 ? "- " + -k : "+ " + k) + "(x" + sg(d) + ")") + ".", pX(0, B, C),
+      "Un signe « − » devant une parenthèse change tous les signes : " + M("-(" + a + "x" + sg(b) + ") = -" + a + "x" + sg(-b)) + " ; " + M((k < 0 ? "-" + -k : k) + "(x" + sg(d) + ") = " + poly(0, k, k * d)) + ". " + M("B = " + poly(0, B, C)) + ".",
+      { ctx: "parenthese-moins", guide: [GR("Coefficient de " + M("x") + " ?", B, M(N(-a) + sg(k) + " = " + N(B)) + "."), GR("Terme constant ?", C, M(N(c) + sg(-b) + sg(k * d) + " = " + N(C)) + ".")],
+        traps: [{ e: pX(0, B, c + b + k * d), m: "Le signe « − » change aussi le signe du deuxième terme de la parenthèse." }, { e: pX(0, -a + k, c - b + d), m: "Multiplie chaque terme de la parenthèse par " + k + "." }] }); };
+  const valExpr = () => { const a = pk([2, 3, -2, 4]), b = pk([1, -1]) * ri(2, 7), c = pk([1, -1]) * ri(1, 9), x = pk([-2, -3, -4, -1]), v = a * x * x + b * x + c; if (Math.abs(v) < 2 || v === c || x === -1 && Math.abs(b) === 1) return null;
+    return V("Calcule la valeur de " + M(poly(a, b, c)) + " pour " + M("x = " + x) + ".", v,
+      "On remplace " + M("x") + " par " + M("(" + x + ")") + ", avec des parenthèses : " + M(N(a) + " \\times (" + x + ")^2" + (b < 0 ? " - " + -b : " + " + b) + " \\times (" + x + ")" + sg(c)) + " " + M("= " + N(a * x * x) + sg(b * x) + sg(c) + " = " + N(v)) + ".", "valeur-x-negatif",
+      [GR(M("(" + x + ")^2") + " ?", x * x, M(String(x * x)) + " (un carré est positif)."), GR(M(N(a) + " \\times (" + x + ")^2") + " ?", a * x * x, M(N(a * x * x)) + "."), GR("Valeur de l'expression ?", v, M(N(v)) + ".")],
+      [{ e: -a * x * x + b * x + c, m: "(" + x + ")² est positif : le carré porte aussi sur le signe −." }, { e: a * x * x - b * x + c, m: "Attention au produit de deux nombres négatifs." }]); };
+  plus("distrib", 1, [rt(redSom), rt(supMoins), rt(valExpr)], ["Réduire, supprimer des parenthèses, calculer une valeur", ["reduire-somme", "parenthese-moins", "valeur-x-negatif"]]);
+  /* ---------- probcond : lire un arbre pondéré (niveau 1) ---------- */
+  const arbreLu = () => { const p = pk([0.2, 0.3, 0.4, 0.6, 0.7, 0.35, 0.45]), q = pk([0.1, 0.15, 0.25, 0.8, 0.65, 0.9]), r = pk([0.05, 0.12, 0.3, 0.55, 0.75]); if (q === r) return null;
+    const C = pk([["A", "B", "un client achète l'abonnement A", "il est satisfait (événement B)"], ["M", "T", "un patient est malade (M)", "son test est positif (T)"], ["F", "R", "une pièce vient de l'usine F", "elle est défectueuse (événement R)"]]), [A, B] = C, t = ri(0, 2);
+    const ask = [["P_{" + A + "}(" + B + ")", q, "la probabilité portée par la branche de " + M(A) + " vers " + M(B)], ["P(" + A + " \\cap " + B + ")", r6(p * q), "le produit des probabilités le long du chemin " + M(A) + " puis " + M(B)], ["P_{\\overline{" + A + "}}(" + B + ")", r, "la probabilité portée par la branche de " + M("\\overline{" + A + "}") + " vers " + M(B)]][t];
+    return choose("Dans un arbre pondéré, la première branche porte " + M("P(" + A + ") = " + N(p)) + " ; de " + M(A) + " vers " + M(B) + " la branche porte " + M(N(q)) + " ; de " + M("\\overline{" + A + "}") + " vers " + M(B) + ", " + M(N(r)) + ". Que vaut " + M(ask[0]) + " ?",
+      sh([opt(true, M(N(ask[1]))), ...[q, r6(p * q), r, r6(1 - q), r6(p + q)].filter((v, i, L) => v !== ask[1] && L.indexOf(v) === i && v > 0 && v < 1).slice(0, 3).map((v) => opt(false, M(N(v)), v === r6(p * q) ? "Ça, c'est P(A ∩ B) : le produit le long du chemin." : v === q ? "Ça, c'est P_A(B) : la probabilité sur la branche, sachant A." : v === r6(1 - q) ? "C'est la probabilité de l'événement contraire." : "Relis où se trouve chaque probabilité sur l'arbre."))]),
+      M(ask[0]) + " est " + ask[2] + " : " + M(ask[0] + " = " + N(ask[1])) + ".", ["arbre-conditionnelle", "arbre-intersection", "arbre-contraire-conditionnelle"][t],
+      [GR("Une probabilité inscrite sur une branche de deuxième niveau est-elle conditionnelle ? Tape 1 pour oui, 2 pour non.", 1, "Oui : elle est conditionnée par l'événement d'où part la branche.")]); };
+  plus("probcond", 1, [rt(arbreLu)], ["Lire un arbre pondéré : P_A(B), P(A ∩ B)", ["arbre-conditionnelle", "arbre-intersection", "arbre-contraire-conditionnelle"]]);
+  /* ---------- derivregles : reconnaître la dérivée (QCM, niveau 1) ---------- */
+  const derQcm = () => { const a = pk([2, 3, 4, -2, 5]), b = pk([1, -1]) * ri(2, 9), c = pk([1, -1]) * ri(2, 9), k = pk([2, 3, 5, -3]), t = ri(0, 1);
+    const f = t === 0 ? poly(a, b, c) + " " + (k < 0 ? "- " + -k : "+ " + k) + "\\sqrt{x}" : poly(a, b, c) + " " + (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{x}";
+    const good = poly(0, 2 * a, b) + " " + (t === 0 ? (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{2\\sqrt{x}}" : (k < 0 ? "+ " : "- ") + "\\frac{" + Math.abs(k) + "}{x^2}");
+    const w1 = poly(0, 2 * a, b) + " " + (t === 0 ? (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{\\sqrt{x}}" : (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{x^2}");
+    const w2 = poly(0, 2 * a, b + c) + " " + (t === 0 ? (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{2\\sqrt{x}}" : (k < 0 ? "+ " : "- ") + "\\frac{" + Math.abs(k) + "}{x^2}");
+    const w3 = poly(0, a, b) + " " + (t === 0 ? (k < 0 ? "- " : "+ ") + "\\frac{" + Math.abs(k) + "}{2\\sqrt{x}}" : (k < 0 ? "+ " : "- ") + "\\frac{" + Math.abs(k) + "}{x^2}");
+    return choose("Soit " + M("f(x) = " + f) + " sur " + M("]0 \\,;\\, +\\infty[") + ". Quelle est l'expression de " + M("f'(x)") + " ?",
+      sh([opt(true, M(good)), opt(false, M(w1), t === 0 ? "La dérivée de √x est 1/(2√x)." : "La dérivée de 1/x est −1/x² : attention au signe."), opt(false, M(w2), "La dérivée d'une constante est nulle."), opt(false, M(w3), "La dérivée de x² est 2x.")]),
+      "On dérive terme à terme : " + M("(x^2)' = 2x") + ", " + M("(x)' = 1") + ", constante → 0, " + (t === 0 ? M("(\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}") : M("\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}")) + ". " + M("f'(x) = " + good) + ".", t === 0 ? "derivee-qcm-racine" : "derivee-qcm-inverse",
+      [GR("Coefficient de " + M("x") + " dans " + M("f'(x)") + " ?", 2 * a, M(String(2 * a)) + ".")]); };
+  plus("derivregles", 1, [rt(derQcm)], ["Reconnaître la dérivée d'une somme de fonctions usuelles", ["derivee-qcm-racine", "derivee-qcm-inverse"]]);
+  /* ---------- nbderive : taux de variation pour un petit h (niveau 1) ---------- */
+  const tauxH = () => { const a = pk([1, 2, 3, -1]), b = pk([0, 1, -2, 3]), x0 = pk([1, 2, 3, -1, -2]), h = pk([0.1, 0.01, 0.5]); const f = (x) => a * x * x + b * x, tx = r6((f(x0 + h) - f(x0)) / h);
+    if (Math.abs(tx) < 0.5 || Math.abs(2 * a * x0 + b) < 2) return null;
+    return Object.assign(V("Soit " + M("f(x) = " + poly(a, b, 0)) + ". Calcule le taux de variation " + M("\\frac{f(" + N(x0) + " + h) - f(" + N(x0) + ")}{h}") + " pour " + M("h = " + N(h)) + ".", tx,
+      M("f(" + N(x0) + ") = " + N(f(x0))) + ", " + M("f(" + N(r6(x0 + h)) + ") = " + N(r6(f(x0 + h)))) + ". Taux : " + M("\\frac{" + N(r6(f(x0 + h))) + sg(-f(x0)) + "}{" + N(h) + "} = " + N(tx)) + ". Quand " + M("h") + " tend vers 0, il tend vers " + M("f'(" + N(x0) + ") = " + N(2 * a * x0 + b)) + ".", "taux-h",
+      [GR(M("f(" + N(x0) + ")") + " ?", f(x0), M(N(f(x0))) + "."), GR(M("f(" + N(r6(x0 + h)) + ")") + " ?", r6(f(x0 + h)), M(N(r6(f(x0 + h)))) + "."), GR("Taux ?", tx, M(N(tx)) + ".")],
+      [{ e: 2 * a * x0 + b, m: "C'est la limite quand h tend vers 0 ; ici h vaut " + String(h).replace(".", ",") + "." }, { e: r6(f(x0 + h) - f(x0)), m: "Divise encore par h." }]), { shownOk: true }); };
+  plus("nbderive", 1, [rt(tauxH)], ["Taux de variation entre a et a + h", ["taux-h"]]);
   /* ---------- registres : niveaux de 1re (VARX), TECH et COMPS de 1re (accesseurs) ; notions retirées du catalogue de 1re ---------- */
   /* doublons d'une notion de 1re gardée (évolutions → tauxevol ; probabilités totales → condbayes ; variable aléatoire → vaesp) ou
      contenus de 2nde sans capacité propre en 1re (pourcentages, puissances, fractions, images, inéquations du 1er degré, comparer) */
