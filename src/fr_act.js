@@ -307,6 +307,12 @@ if (typeof HORS_FR !== "undefined") (function () { /* paquet « frx » (France s
   add("quartiles", [[d4((q) => /[ée]tendue/.test(txt(q))), 9]]); /* étendue : 3e (4e.DP.02 : médiane) */
   /* 2nde (programme 2026) : projeté orthogonal par les pentes (perpendiculaires : 1re) ; probabilité d'un évènement par une partition
      de l'univers (« pas un attendu du programme » de 2nde) ; hauteur d'une balle par un trinôme à factoriser (1re) */
+  /* 07.12 (décidé par l'enseignant le 07.12 ; vérifié sur le BO et les sites de référence, rapport tools/archive/contenu_enrichir_fr_lycee_07-12.md) :
+     produit vectoriel (défi « trois points ») hors programme de Tle 2019 ; arctan (angle de deux tangentes) n'existe pas au lycée
+     français ; identité a³ − b³ (limite de (x³ − a³)/(x − a)) et asymptote oblique par division de polynômes hors programme de Tle ;
+     arrangements et tirages simultanés C(n ; 2) (dénombrement) : Tle seulement, pas en 2nde ni en 1re. Règle [r, g, h] : écartée si
+     classe < g ou classe ≥ h. */
+  add("plans", [["troispoints", 0, 12]]);
   add("droites", [[cx("perpendiculaire"), 11]]); add("probcond", [[cx("usine", "lycee", "depistage"), 11]]); add("eq2fact", [[cx("lancer"), 11]]);
 })();
 
@@ -3504,6 +3510,7 @@ function frDefis(G) {
   const NP = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
   const sg = (v) => (v < 0 ? " - " + N(-v) : " + " + N(v));
   const sh = (a) => a.map((x) => [R.rand(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]);
+  const rt = (f) => () => { for (let k = 0; k < 60; k++) { const q = f(); if (q) return q; } return null; }; /* tirage refait tant que les valeurs ne conviennent pas */
   const L12 = {}, T12 = {}, C12 = {};
   const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "FR" && p.grade === 12); };
   const fx = (t) => t;
@@ -3680,6 +3687,99 @@ function frDefis(G) {
     3: [old("suiteint", 3, ["seuil-exp"]), old("suiteint", 3, ["limite-nIn-ex"]), old("suiteint", 3, ["limite-nIn-inv"]), old("suiteint", 3, ["wallis"]), old("suiteint", 3, ["limite-nIn-emx"])] },
     [["Calculer les premiers termes", ["puissance", "exponentielle"]], ["Sens de variation par la différence", ["difference", "seuil-exp"]], ["Relation de récurrence (linéarité, parties)", ["somme-consecutifs", "beta", "ipp-recurrence", "wallis"]], ["Limite d'une suite d'intégrales", ["limite-nIn-emx", "limite-nIn-ex", "limite-nIn-inv"]]],
     ["Sens de variation par la différence ; Calculer les premiers termes", "Relation de récurrence (linéarité, parties)", "Sens de variation par la différence ; Limite d'une suite d'intégrales ; Relation de récurrence (linéarité, parties)"]);
+  /* ---------- 07.12 (/contenu, décidé par l'enseignant le 07.12) : espace de Tle sans plans paramétriques ni formule de la distance
+     point-plan (hors programme 2019) : formes nouvelles sur le vecteur normal, l'équation cartésienne, l'orthogonalité et le
+     projeté orthogonal (Tle.GE, programme 2019 : « déterminer une équation cartésienne d'un plan connaissant un point et un vecteur
+     normal », « déterminer les coordonnées du projeté orthogonal d'un point sur un plan donné par une équation cartésienne »). ---------- */
+  const { GP, TP } = TRX;
+  const P3 = (A) => "(" + A.map(N).join(" \\,;\\, ") + ")", V3c = (u) => "\\begin{pmatrix} " + u.map(N).join(" \\\\ ") + " \\end{pmatrix}";
+  const dot3 = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], add3 = (A, u, t) => A.map((x, i) => x + t * u[i]);
+  const plE = (n, d) => { let o = ""; [[n[0], "x"], [n[1], "y"], [n[2], "z"], [d, ""]].forEach(([c, v]) => { if (!c) return; const a = Math.abs(c), t = (a === 1 && v ? "" : N(a)) + v; o += o ? (c < 0 ? " - " : " + ") + t : (c < 0 ? "-" : "") + t; }); return o + " = 0"; };
+  const cmpT = (a, b, t) => (!b ? N(a) : (a ? N(a) + (b < 0 ? " - " : " + ") : b < 0 ? "-" : "") + (Math.abs(b) === 1 ? "" : N(Math.abs(b))) + t);
+  const parD = (A, u, t = "t") => "\\begin{cases} x = " + cmpT(A[0], u[0], t) + " \\\\ y = " + cmpT(A[1], u[1], t) + " \\\\ z = " + cmpT(A[2], u[2], t) + " \\end{cases}";
+  const NNORM = [[1, 2, 2, 3], [2, 1, 2, 3], [2, 2, 1, 3], [1, -2, 2, 3], [2, -1, -2, 3], [-2, 2, 1, 3], [2, 3, 6, 7], [3, -6, 2, 7], [6, 2, -3, 7], [2, -3, 6, 7], [1, 4, 8, 9], [4, -4, 7, 9], [8, 1, -4, 9]];
+  const rpt = () => [ri(-5, 5), ri(-5, 5), ri(-5, 5)];
+  const FT = (v) => { const f = fS(v); if (!f.includes("/")) return N(v); const [u, w] = f.replace("-", "").split("/"); return (v < 0 ? "-" : "") + "\\frac{" + u + "}{" + w + "}"; };
+  /* la réponse ne doit pas se lire parmi les données (answerShown, src/engine.js) : sinon le moteur écarte la forme */
+  const hid = (v, arr) => Math.abs(v) < 2 || !Number.isInteger(v) || !arr.some((x) => Math.abs(x) === Math.abs(v));
+  const rvec = () => { let u; do { u = [ri(-4, 4), ri(-4, 4), ri(-4, 4)]; } while (u.filter((x) => x).length < 2); return u; };
+  /* plans, niveau 1 : lire un vecteur normal sur l'équation cartésienne (QCM) */
+  const colin3 = (w, n) => w[0] * n[1] === w[1] * n[0] && w[1] * n[2] === w[2] * n[1] && w[0] * n[2] === w[2] * n[0];
+  const plNormalLu = () => { const n = rvec(), d = R.nz(-9, 9); if (n.some((x) => Math.abs(x) === Math.abs(d))) return null;
+    const k = pk([1, 2, -1, 3]), good = n.map((x) => k * x), wrong = [[n[0], n[1], d], [n[1], n[2], n[0]], n.map((x, i) => (i === 0 ? -x : x))];
+    if (wrong.some((w) => colin3(w, n) || w.every((x) => !x)) || new Set(wrong.map(String)).size < 3) return null;
+    const opts = sh([[M(V3c(good)), true], [M(V3c(wrong[0])), false, "Les coordonnées d'un vecteur normal sont les coefficients de x, y et z ; le terme constant n'en fait pas partie."], [M(V3c(wrong[1])), false, "Respecte l'ordre : coefficient de x, puis de y, puis de z."], [M(V3c(wrong[2])), false, "Attention au signe de chaque coefficient."]]);
+    return choose("Le plan " + M("\\mathcal{P}") + " a pour équation " + M(plE(n, d)) + ". Lequel de ces vecteurs est normal à " + M("\\mathcal{P}") + " ?", opts,
+      "Le plan d'équation " + M("ax + by + cz + d = 0") + " a pour vecteur normal " + M("\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}") + " : ici " + M(V3c(n)) + ". Tout vecteur colinéaire non nul convient" + (k === 1 ? "" : " : " + M(V3c(good) + " = " + N(k) + " \\times " + V3c(n))) + ".", "normal-lu",
+      [GR("Coefficient de " + M("z") + " dans l'équation (troisième coordonnée d'un vecteur normal) ?", n[2], M(N(n[2])) + ".")]); };
+  /* plans, niveau 2 : plan passant par A et orthogonal à une droite donnée par une représentation paramétrique */
+  const plOrthoDroite = () => { const u = rvec(), B = rpt(), A = rpt(), d = -dot3(u, A); if (!d || Math.abs(d) > 40 || !hid(d, [...u, ...B, ...A])) return null;
+    return V("La droite " + M("\\Delta") + " a pour représentation paramétrique " + M(parD(B, u)) + " (" + M("t \\in \\mathbb{R}") + "). Le plan " + M("\\mathcal{P}") + " passe par " + M("A" + P3(A)) + " et est orthogonal à " + M("\\Delta") + ". Une équation de " + M("\\mathcal{P}") + " s'écrit " + M(plE(u, 0).replace(" = 0", "") + " + d = 0") + ". Que vaut " + M("d") + " ?", d,
+      "Un vecteur directeur de " + M("\\Delta") + " (coefficients de " + M("t") + ") est normal à " + M("\\mathcal{P}") + " : " + M("\\vec{n}" + V3c(u)) + ". " + M("A \\in \\mathcal{P}") + " : " + M(u.map((c, i) => NP(c) + " \\times " + NP(A[i])).join(" + ") + " + d = 0") + ", donc " + M("d = " + N(d)) + ".", "orthogonal-droite",
+      [GP("Vecteur directeur de " + M("\\Delta") + " (coefficients de t), réponds « a ; b ; c » ?", u, M(V3c(u)) + "."), GR(M(u.map((c, i) => NP(c) + " \\times " + NP(A[i])).join(" + ")) + " = ?", -d, M(N(-d)) + "."), GR(M("d") + " ?", d, M("d = " + N(d)) + ".")],
+      [TR(-d, "d est l'opposé de a·x_A + b·y_A + c·z_A."), TR(-dot3(u, B), "Le plan passe par A, pas par le point de la droite."), TR(dot3(u, A), "a·x_A + b·y_A + c·z_A + d = 0 : d change de signe.")]); };
+  /* plans, niveau 2 : plans perpendiculaires (vecteurs normaux orthogonaux) */
+  const plPerp = () => { const n1 = rvec(), j = ri(0, 2), oth = [0, 1, 2].filter((i) => i !== j); if (!n1[j]) return null;
+    const n2 = [0, 0, 0]; oth.forEach((i) => (n2[i] = R.nz(-4, 4))); const s = n1[oth[0]] * n2[oth[0]] + n1[oth[1]] * n2[oth[1]], m = -s / n1[j]; if (!Number.isInteger(m) || !m || Math.abs(m) > 12 || !s) return null; n2[j] = m;
+    const d1 = R.nz(-8, 8), d2 = R.nz(-8, 8), L = ["x", "y", "z"]; if (!hid(m, [...n1, ...oth.map((i) => n2[i]), d1, d2])) return null;
+    let e2 = ""; [0, 1, 2].forEach((i) => { const t = i === j ? "m" + L[i] : (Math.abs(n2[i]) === 1 ? "" : N(Math.abs(n2[i]))) + L[i]; e2 += i === j ? (e2 ? " + " : "") + t : e2 ? (n2[i] < 0 ? " - " : " + ") + t : (n2[i] < 0 ? "-" : "") + t; }); e2 += (d2 < 0 ? " - " : " + ") + N(Math.abs(d2)) + " = 0";
+    const n2t = "\\begin{pmatrix} " + [0, 1, 2].map((i) => (i === j ? "m" : N(n2[i]))).join(" \\\\ ") + " \\end{pmatrix}", cj = n1[j] === 1 ? " + m" : n1[j] === -1 ? " - m" : (n1[j] < 0 ? " - " : " + ") + N(Math.abs(n1[j])) + "m";
+    return V("Les plans " + M("\\mathcal{P}_1 : " + plE(n1, d1)) + " et " + M("\\mathcal{P}_2 : " + e2) + " sont perpendiculaires. Que vaut " + M("m") + " ?", m,
+      "Deux plans sont perpendiculaires quand leurs vecteurs normaux sont orthogonaux : " + M("\\vec{n_1}" + V3c(n1)) + ", " + M("\\vec{n_2}" + n2t) + ". " + M("\\vec{n_1} \\cdot \\vec{n_2} = " + N(s) + cj + " = 0") + ", donc " + M("m = " + N(m)) + ".", "plans-perpendiculaires",
+      [GR("Partie connue de " + M("\\vec{n_1} \\cdot \\vec{n_2}") + " (sans le terme en m) ?", s, M(N(s)) + "."), GR(M("m") + " ?", m, M("m = " + N(m)) + ".")],
+      [TR(-m, "Attention au signe : " + N(n1[j]) + "m = " + N(-s) + "."), TR(s, "Il reste à isoler m : le produit scalaire des vecteurs normaux doit être nul.")]); };
+  /* plans, niveau 3 : plan médiateur d'un segment (normal AB, passe par le milieu) */
+  const plMediateur = () => { const A = rpt(), w = rvec().map((x) => 2 * x), B = add3(A, w, 1), I = add3(A, w, 0.5), d = -dot3(w, I); if (B.some((x) => Math.abs(x) > 9) || !d || !hid(d, [...A, ...B, ...w])) return null;
+    const ctx = pk([["", ""], ["Deux antennes sont placées en ", " (unités en km). Les points de l'espace à égale distance des deux antennes forment un plan. "]]);
+    return V((ctx[0] ? ctx[0] + M("A" + P3(A)) + " et " + M("B" + P3(B)) + ctx[1] : "Soient " + M("A" + P3(A)) + " et " + M("B" + P3(B)) + ". ") + "Le plan médiateur de " + M("[AB]") + " admet une équation de la forme " + M(plE(w, 0).replace(" = 0", "") + " + d = 0") + ". Que vaut " + M("d") + " ?", d,
+      "Le plan médiateur de " + M("[AB]") + " passe par le milieu " + M("I" + P3(I)) + " et a pour vecteur normal " + M("\\overrightarrow{AB}" + V3c(w)) + ". " + M("I") + " vérifie l'équation : " + M(w.map((c, i) => NP(c) + " \\times " + NP(I[i])).join(" + ") + " + d = 0") + ", donc " + M("d = " + N(d)) + ".", ctx[0] ? "mediateur-antennes" : "mediateur",
+      [GP("Coordonnées du milieu " + M("I") + " de " + M("[AB]") + " (« x ; y ; z ») ?", I, M(P3(I)) + "."), GR(M("d") + " ?", d, M("d = " + N(d)) + ".")],
+      [TR(-dot3(w, A), "Le plan médiateur passe par le milieu de [AB], pas par A."), TR(-dot3(w, B), "Le plan médiateur passe par le milieu de [AB], pas par B."), TR(-d, "d est l'opposé de a·x_I + b·y_I + c·z_I.")]); };
+  /* distances : projeté orthogonal d'un point sur un plan (droite passant par A de vecteur directeur n) */
+  const prSetup0 = () => { const [a, b, c, nn] = pk(NNORM), e = pk([1, -1]), p = sh([0, 1, 2]), n = p.map((i) => e * [a, b, c][i]), H = rpt(), t = pk([-2, -1, 1, 2]), A = add3(H, n, -t), d = -dot3(n, H);
+    /* A + t n = H : le paramètre du projeté vaut t */ if (A.some((x) => Math.abs(x) > 14) || !d) return null; return { n, nn, H, t, A, d }; };
+  const prS = () => { for (let k = 0; k < 80; k++) { const S = prSetup0(); if (S) return S; } return null; };
+  const prDonne = () => { const S = prS(); if (!S) return null; const { n, nn, H, t, A, d } = S, L = Math.abs(t) * nn; if (!hid(L, [...A, ...H, ...n, d])) return null;
+    return V("Le point " + M("H" + P3(H)) + " est le projeté orthogonal du point " + M("A" + P3(A)) + " sur le plan " + M("\\mathcal{P} : " + plE(n, d)) + ". Quelle est la distance du point " + M("A") + " au plan " + M("\\mathcal{P}") + " ?", L,
+      "La distance de " + M("A") + " au plan est la distance " + M("AH") + " (le projeté orthogonal est le point du plan le plus proche de A) : " + M("\\overrightarrow{AH}" + V3c(n.map((x) => t * x))) + ", " + M("AH = \\sqrt{" + n.map((x) => NP(t * x) + "^2").join(" + ") + "} = \\sqrt{" + L * L + "} = " + L) + ".", "projete-donne",
+      [GP("Coordonnées de " + M("\\overrightarrow{AH}") + " (« a ; b ; c ») ?", n.map((x) => t * x), M(V3c(n.map((x) => t * x))) + "."), GR(M("AH") + " ?", L, M(L) + ".")],
+      [TR(L * L, "N'oublie pas la racine carrée."), TR(Math.sqrt(dot3(A, A)), "C'est la distance OA ; on cherche AH."), TR(Math.abs(t * (n[0] + n[1] + n[2])), "La norme d'un vecteur est √(a² + b² + c²), pas la somme des coordonnées.")]); };
+  const prT = () => { const [a0, b0, c0] = pk(NNORM.filter((x) => x[3] === 3)), e = pk([1, -1]), p = sh([0, 1, 2]), n = p.map((i) => e * [a0, b0, c0][i]), nn = 3, A = rpt(), t = pk([-5, -4, -2, -1, 1, 2, 4, 5]) / 3, s = -9 * t, d = s - dot3(n, A);
+    /* t fractionnaire (tiers) : le projeté a des coordonnées non entières, on ne demande que t */ if (!d || Math.abs(d) > 40) return null;
+    return VF("Soit le plan " + M("\\mathcal{P} : " + plE(n, d)) + " et le point " + M("A" + P3(A)) + ". La droite passant par " + M("A") + " et orthogonale à " + M("\\mathcal{P}") + " a pour représentation paramétrique " + M(parD(A, n)) + ". Pour quelle valeur de " + M("t") + " coupe-t-elle le plan " + M("\\mathcal{P}") + " ? (fraction acceptée)", t,
+      "On remplace " + M("x, y, z") + " dans l'équation de " + M("\\mathcal{P}") + " : " + M(N(s) + (nn * nn === 1 ? " + t" : " + " + nn * nn + "t") + " = 0") + " (car " + M(n.map((x) => NP(x) + "^2").join(" + ") + " = " + nn * nn) + "), donc " + M("t = " + FT(t)) + ".", "projete-t",
+      [GR("Coefficient de " + M("t") + " après remplacement (" + M("a^2 + b^2 + c^2") + ") ?", nn * nn, M(nn * nn) + "."), GR("Terme constant après remplacement (on remplace A dans le membre de gauche) ?", s, M(N(s)) + "."), GR(M("t") + " ?", t, M("t = " + FT(t)) + ".")],
+      [TR(-t, "Attention au signe : " + nn * nn + "t = " + N(-s) + "."), TR(r6(-s / nn), "Le coefficient de t est a² + b² + c² = " + nn * nn + ", pas la norme."), TR(-s, "Divise par le coefficient de t.")]); };
+  const prH = () => { const S = prS(); if (!S) return null; const { n, nn, H, t, A, d } = S, s = dot3(n, A) + d;
+    return VP("Détermine les coordonnées du projeté orthogonal " + M("H") + " du point " + M("A" + P3(A)) + " sur le plan " + M("\\mathcal{P} : " + plE(n, d)) + ". Réponds « x ; y ; z ».", H,
+      "La droite orthogonale à " + M("\\mathcal{P}") + " passant par " + M("A") + " est dirigée par " + M("\\vec{n}" + V3c(n)) + " : " + M(parD(A, n)) + ". Dans l'équation de " + M("\\mathcal{P}") + " : " + M(N(s) + " + " + nn * nn + "t = 0") + ", " + M("t = " + N(t)) + ", d'où " + M("H" + P3(H)) + ".", "projete-H",
+      [GP("Vecteur normal " + M("\\vec{n}") + " de " + M("\\mathcal{P}") + " (« a ; b ; c ») ?", n, M(V3c(n)) + "."), GR("Valeur de " + M("t") + " pour laquelle " + M("A + t\\vec{n}") + " est dans " + M("\\mathcal{P}") + " ?", t, M("t = " + N(t)) + "."), GP(M("H") + " (« x ; y ; z ») ?", H, M(P3(H)) + ".")],
+      [TP(add3(A, n, -t), "Le signe de t compte : vérifie que H est bien dans le plan."), TP(add3(A, n, 1), "t n'est pas forcément 1 : on le trouve en remplaçant dans l'équation du plan.")]); };
+  const prDist = () => { const S = prS(); if (!S) return null; const { n, nn, H, t, A, d } = S, s = dot3(n, A) + d, L = Math.abs(t) * nn; if (!hid(L, [...A, ...n, d])) return null;
+    const ctx = pk([["", "plan"], ["Un drone est au point " + M("A" + P3(A)) + " (unités en m) au-dessus d'une pente modélisée par le plan " + M("\\mathcal{P} : " + plE(n, d)) + ". ", "drone"], ["Une lampe est fixée au point " + M("A" + P3(A)) + " (unités en dm) face à un panneau incliné contenu dans le plan " + M("\\mathcal{P} : " + plE(n, d)) + ". ", "lampe"]]);
+    return V((ctx[0] || "Soit le point " + M("A" + P3(A)) + " et le plan " + M("\\mathcal{P} : " + plE(n, d)) + ". ") + "En passant par le projeté orthogonal " + M("H") + " de " + M("A") + " sur " + M("\\mathcal{P}") + ", calcule la distance " + (ctx[0] ? "entre " + M("A") + " et le plan" : "du point " + M("A") + " au plan " + M("\\mathcal{P}")) + ".", L,
+      "Droite orthogonale au plan passant par " + M("A") + " : " + M(parD(A, n)) + ". Dans l'équation : " + M(N(s) + " + " + nn * nn + "t = 0") + ", " + M("t = " + N(t)) + ", " + M("H" + P3(H)) + ". " + M("AH = |t| \\times \\|\\vec{n}\\| = " + Math.abs(t) + " \\times " + nn + " = " + L) + ".", "projete-distance-" + ctx[1],
+      [GR("Valeur de " + M("t") + " pour laquelle " + M("A + t\\vec{n}") + " est dans " + M("\\mathcal{P}") + " ?", t, M("t = " + N(t)) + "."), GP("Projeté " + M("H") + " (« x ; y ; z ») ?", H, M(P3(H)) + "."), GR("Distance " + M("AH") + " ?", L, M(L) + ".")],
+      [TR(L * L, "N'oublie pas la racine carrée : AH² = " + L * L + "."), TR(Math.abs(t), "La distance est |t| × ‖n‖, pas |t| seul."), TR(Math.abs(s), "Il faut d'abord trouver H (valeur de t), puis calculer AH.")]); };
+  /* distances, niveau 3 : volume d'un tétraèdre, hauteur par le projeté orthogonal */
+  const prTetra = () => { const S = prS(); if (!S) return null; const { n, nn, H, t, A, d } = S, L = Math.abs(t) * nn, B = 3 * ri(2, 8), V0 = (B * L) / 3, s = dot3(n, A) + d; if (!hid(V0, [...A, ...n, d, B])) return null;
+    return V("Le triangle " + M("BCD") + " est contenu dans le plan " + M("\\mathcal{P} : " + plE(n, d)) + " et a pour aire " + M(B) + ". On donne " + M("A" + P3(A)) + ". Calcule le volume du tétraèdre " + M("ABCD") + " (la hauteur issue de A est AH, avec H le projeté orthogonal de A sur " + M("\\mathcal{P}") + ").", V0,
+      "Droite passant par " + M("A") + " de vecteur directeur " + M("\\vec{n}" + V3c(n)) + " : dans l'équation de " + M("\\mathcal{P}") + ", " + M(N(s) + " + " + nn * nn + "t = 0") + ", " + M("t = " + N(t)) + ", " + M("H" + P3(H)) + ", " + M("AH = " + L) + ". " + M("V = \\frac{1}{3} \\times " + B + " \\times " + L + " = " + N(V0)) + ".", "tetraedre-projete",
+      [GR("Valeur de " + M("t") + " (projeté) ?", t, M("t = " + N(t)) + "."), GR("Hauteur " + M("AH") + " ?", L, M(L) + "."), GR("Volume ?", V0, M(N(V0)) + ".")],
+      [TR(B * L, "Volume d'un tétraèdre (pyramide) : aire de la base × hauteur ÷ 3."), TR((B * L) / 2, "On divise par 3, pas par 2."), TR((B * L * L) / 3, "La hauteur est AH = " + L + ", pas AH².")]); };
+  /* distances, niveau 4 (07.12) : défi par le projeté orthogonal, à la place du défi par la formule de la distance point-plan
+     (hors programme 2019) ; f.only : seul défi de la notion en Tle française */
+  (function () { const DF = frDefis(12);
+    DF.PX("distances", () => { const S = prS(); if (!S) return null; const { n, nn, H, t, A, d } = S, s0 = dot3(n, A) + d, L = Math.abs(t) * nn;
+      const C = pk([["Une antenne est fixée au point " + M("A" + P3(A)) + " (unités en m) au-dessus d'un toit plat incliné contenu dans le plan " + M("\\mathcal{P} : " + plE(n, d)) + ".", "antenne", "longueur du plus court câble reliant A au toit (m)"],
+        ["Dans un repère orthonormé, on donne le point " + M("A" + P3(A)) + " et le plan " + M("\\mathcal{P} : " + plE(n, d)) + ".", "repere", "rayon de la sphère de centre A tangente au plan " + M("\\mathcal{P}")],
+        ["Une caméra est au point " + M("A" + P3(A)) + " (unités en m) face à un mur incliné contenu dans le plan " + M("\\mathcal{P} : " + plE(n, d)) + ".", "camera", "distance entre la caméra et le mur (m)"]]);
+      return DF.PB("projete-" + C[1], C[0] + " On note " + M("H") + " le projeté orthogonal de " + M("A") + " sur " + M("\\mathcal{P}") + ".",
+        [["a) Valeur de " + M("t") + " pour laquelle le point " + M("A + t\\vec{n}") + " est dans " + M("\\mathcal{P}") + " (" + M("\\vec{n}") + " vecteur normal lu sur l'équation)", t], ["b) Cote (z) du point " + M("H"), H[2]], ["c) " + C[2][0].toUpperCase() + C[2].slice(1), L]],
+        ["La droite passant par A et orthogonale au plan a pour vecteur directeur un vecteur normal du plan : on remplace x = x_A + a t, y = y_A + b t, z = z_A + c t dans l'équation.", "La distance cherchée est AH = |t| × ‖n‖."],
+        "a) " + M("\\vec{n}" + V3c(n)) + " ; " + M(N(s0) + " + " + nn * nn + "t = 0") + ", " + M("t = " + N(t)) + ". b) " + M("H" + P3(H)) + ", cote " + M(N(H[2])) + ". c) " + M("AH = |t| \\times \\|\\vec{n}\\| = " + Math.abs(t) + " \\times " + nn + " = " + L) + ".");
+    });
+  })();
   own("vect3d", { 1: [old("vect3d", 1, ["milieu"]), old("vect3d", 1, ["composantes"]), old("vect3d", 1, ["combinaison"])],
     2: [old("vect3d", 2, ["parallelogramme"]), old("vect3d", 2, ["norme"]), old("vect3d", 2, ["chasles"])],
     3: [old("vect3d", 3, ["norme-inconnue"]), old("vect3d", 3, ["centre-gravite"]), old("vect3d", 3, ["symetrique"])] },
@@ -3695,11 +3795,11 @@ function frDefis(G) {
     3: [old("droite3d", 3, ["intersection"]), old("droite3d", 3, ["avion"]), old("droite3d", 3, ["parametre-direction"])] },
     [["Représentation paramétrique d'une droite", ["parametre", "equation-AB", "parametre-direction"]], ["Point d'une droite (paramètre t)", ["point-t", "coordonnee-manquante", "avion"]], ["Droites parallèles, intersection avec un plan de coordonnées", ["parallele", "plan-coord", "intersection"]]],
     ["Représentation paramétrique d'une droite ; Point d'une droite (paramètre t)", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t)", "Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t) ; Représentation paramétrique d'une droite"]);
-  own("plans", { 1: [old("plans", 1, ["point-plan-m"]), old("plans", 1, ["point-st"]), old("plans", 1, ["trace-axe"])],
-    2: [old("plans", 2, ["trace-plan"]), old("plans", 2, ["parallele"]), old("plans", 2, ["param-appartenance"])],
-    3: [old("plans", 3, ["toit"]), old("plans", 3, ["param-cartesienne"]), old("plans", 3, ["trois-points"])] },
-    [["Point d'un plan (équation cartésienne, paramétrique)", ["point-plan-m", "point-st", "param-appartenance"]], ["Traces d'un plan, plan parallèle", ["trace-axe", "trace-plan", "parallele"]], ["Équation cartésienne d'un plan", ["toit", "param-cartesienne", "trois-points"]]],
-    ["Point d'un plan (équation cartésienne, paramétrique) ; Traces d'un plan, plan parallèle", "Traces d'un plan, plan parallèle ; Point d'un plan (équation cartésienne, paramétrique)", "Équation cartésienne d'un plan"]);
+  own("plans", { 1: [old("plans", 1, ["point-plan-m"]), rt(plNormalLu), old("plans", 1, ["trace-axe"])],
+    2: [old("plans", 2, ["trace-plan"]), old("plans", 2, ["parallele"]), rt(plOrthoDroite), rt(plPerp)],
+    3: [old("plans", 3, ["toit"]), rt(plMediateur), old("plans", 3, ["trois-points"])] },
+    [["Point d'un plan, vecteur normal", ["point-plan-m", "normal-lu"]], ["Traces d'un plan, plan parallèle ou perpendiculaire", ["trace-axe", "trace-plan", "parallele", "plans-perpendiculaires"]], ["Équation cartésienne d'un plan (point et vecteur normal)", ["toit", "orthogonal-droite", "mediateur", "mediateur-antennes", "trois-points"]]],
+    ["Point d'un plan, vecteur normal ; Traces d'un plan, plan parallèle ou perpendiculaire", "Équation cartésienne d'un plan (point et vecteur normal) ; Traces d'un plan, plan parallèle ou perpendiculaire", "Équation cartésienne d'un plan (point et vecteur normal)"]);
   own("posrel", { 1: [old("posrel", 1, ["plans-paralleles"]), old("posrel", 1, ["droite-plan"]), old("posrel", 1, ["parallele-m"])],
     2: [old("posrel", 2, ["deux-plans"]), old("posrel", 2, ["droite-contenue"]), old("posrel", 2, ["secantes-m"])],
     3: [old("posrel", 3, ["ombre"]), old("posrel", 3, ["trois-plans"]), old("posrel", 3, ["droite-AB-plan"])] },
@@ -3710,11 +3810,11 @@ function frDefis(G) {
     3: [old("pscal3d", 3, ["pied-droite"]), old("pscal3d", 3, ["pave-arete"]), old("pscal3d", 3, ["projection-vecteur"]), old("pscal3d", 3, ["pave-base"]), old("pscal3d", 3, ["pave-face"])] },
     [["Produit scalaire en coordonnées", ["calcul", "projection-longueur", "projection-vecteur"]], ["Orthogonalité", ["orthogonal-m", "rectangle-m", "pied-droite"]], ["Angles dans l'espace", ["angle", "angle-triangle"]], ["Produit scalaire dans un pavé", ["pave-arete", "pave-base", "pave-face"]]],
     ["Produit scalaire en coordonnées ; Orthogonalité ; Angles dans l'espace", "Orthogonalité ; Angles dans l'espace ; Produit scalaire en coordonnées", "Orthogonalité ; Produit scalaire dans un pavé ; Produit scalaire en coordonnées"]);
-  own("distances", { 1: [old("distances", 1, ["point-plan"]), old("distances", 1, ["aire-rectangle"]), old("distances", 1, ["plans-paralleles"])],
-    2: [old("distances", 2, ["point-droite"]), old("distances", 2, ["aire-formule"]), old("distances", 2, ["droite-plan"])],
-    3: [old("distances", 3, ["pyramide"]), old("distances", 3, ["distance-donnee"]), old("distances", 3, ["cable"])] },
-    [["Distance d'un point à un plan, entre plans", ["point-plan", "plans-paralleles", "distance-donnee"]], ["Distance d'un point à une droite, d'une droite à un plan", ["point-droite", "droite-plan", "cable"]], ["Aires et volumes", ["aire-rectangle", "aire-formule", "pyramide"]]],
-    ["Distance d'un point à un plan, entre plans ; Aires et volumes", "Distance d'un point à une droite, d'une droite à un plan ; Aires et volumes", "Aires et volumes ; Distance d'un point à un plan, entre plans ; Distance d'un point à une droite, d'une droite à un plan"]);
+  own("distances", { 1: [prDonne, old("distances", 1, ["aire-rectangle"]), prT],
+    2: [old("distances", 2, ["point-droite"]), old("distances", 2, ["aire-formule"]), prH],
+    3: [prTetra, prDist, old("distances", 3, ["cable"])] },
+    [["Projeté orthogonal d'un point sur un plan, distance", ["projete-donne", "projete-t", "projete-H", "projete-distance-plan", "projete-distance-drone", "projete-distance-lampe"]], ["Distance d'un point à une droite", ["point-droite", "cable"]], ["Aires et volumes", ["aire-rectangle", "aire-formule", "tetraedre-projete"]]],
+    ["Projeté orthogonal d'un point sur un plan, distance ; Aires et volumes", "Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite ; Aires et volumes", "Aires et volumes ; Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite"]);
   own("denombr", { 1: [old("denombr", 1, ["tenue"]), old("denombr", 1, ["pizza"]), old("denombr", 1, ["code"]), old("denombr", 1, ["glace"]), old("denombr", 1, ["cadenas"]), old("denombr", 1, ["trajet"]), old("denombr", 1, ["menu"])],
     2: [old("denombr", 2, ["election"]), old("denombr", 2, ["file"]), old("denombr", 2, ["podium"]), old("denombr", 2, ["code-diff"]), old("denombr", 2, ["relais"]), old("denombr", 2, ["livres"])],
     3: [old("denombr", 3, ["diagonales"]), old("denombr", 3, ["tournoi"]), old("denombr", 3, ["tournoi-ar"]), old("denombr", 3, ["complement"]), old("denombr", 3, ["poignees"])] },
