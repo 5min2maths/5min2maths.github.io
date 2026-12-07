@@ -1358,11 +1358,13 @@ const DEFIS = (() => {
           for (let t = 0; t < 40 && !ok; t++) { mm = ri(4, n); p = (100 * (c + mm)) / (n + mm); ok = Number.isInteger(p); }
         } while (!Number.isInteger(ang) || !ok || !Number.isInteger((1000 * c) / n));
         const fq = (100 * c) / n;
-        return P("Sondage auprès de " + M(n) + " apprentis sur leur moyen de transport : " + M(c) + " viennent à vélo.",
-          [["a) Fréquence du vélo (%)", fq], ["b) Angle du secteur « vélo » dans un diagramme circulaire (°)", ang], ["c) On interroge encore des apprentis, tous cyclistes. La part du vélo passe alors à " + M(p + "\\,\\%") + ". Combien d'apprentis a-t-on ajoutés ?", mm]],
+        /* 07.12 soir (/contenu, décision 6) : collégiens sous profil FR (aucun tirage en plus) ; profil suisse inchangé */
+        const fr = typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR", ap = fr ? "élèves" : "apprentis";
+        return P("Sondage auprès de " + M(n) + (fr ? " élèves d'un collège" : " apprentis") + " sur leur moyen de transport : " + M(c) + " viennent à vélo.",
+          [["a) Fréquence du vélo (%)", fq], ["b) Angle du secteur « vélo » dans un diagramme circulaire (°)", ang], ["c) On interroge encore des " + ap + ", tous cyclistes. La part du vélo passe alors à " + M(p + "\\,\\%") + ". Combien d'" + ap + " a-t-on ajoutés ?", mm]],
           ["Fréquence = effectif ÷ total. Angle = fréquence · 360°.",
            "c) Appelle x le nombre ajouté : (" + c + " + x) ÷ (" + n + " + x) = " + T(p / 100) + ". Multiplie par (" + n + " + x) et isole x."],
-          "a) " + M("\\frac{" + c + "}{" + n + "} = " + D(fq) + "\\,\\%") + ". b) " + M("\\frac{" + c + "}{" + n + "} \\cdot 360° = " + D(ang) + "°") + ". c) " + M(c + " + x = " + D(p / 100) + "(" + n + " + x) \\iff " + D(1 - p / 100) + "x = " + D(r2c((p / 100) * n - c)) + " \\iff x = " + mm) + " apprentis.");
+          "a) " + M("\\frac{" + c + "}{" + n + "} = " + D(fq) + "\\,\\%") + ". b) " + M("\\frac{" + c + "}{" + n + "} \\cdot 360° = " + D(ang) + "°") + ". c) " + M(c + " + x = " + D(p / 100) + "(" + n + " + x) \\iff " + D(1 - p / 100) + "x = " + D(r2c((p / 100) * n - c)) + " \\iff x = " + mm) + " " + ap + ".");
       },
     ],
     /* ---------- MP 2e : cercle trigonométrique ---------- */
