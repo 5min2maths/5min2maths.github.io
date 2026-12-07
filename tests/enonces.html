@@ -296,7 +296,7 @@ Lot.section("p3_26_11", { html: `<main id="app" style="width:360px"></main><pre 
       let q; try { q = Engine.build(n.id, d, sd, P); } catch (e) { continue; } if (q && RE.test(JSON.stringify([q.q, q.sol, q.guide, q.hints]))) bad.push(q.code || n.id + "-" + d); }
     /* 07.12 nuit (n° 5) : coefficient 1 omis (coef1), rappel « 1x = x » gardé */
     for (const [i, o] of [["\\(E = (1x + 3)(3x + 7)\\)", "\\(E = (x + 3)(3x + 7)\\)"], ["\\(1x = -24\\)", "\\(x = -24\\)"], ["\\(x^2 - 1x - 272 = 0\\)", "\\(x^2 - x - 272 = 0\\)"], ["\\(4j - 1(24 - j) = 51\\)", "\\(4j - (24 - j) = 51\\)"],
-      ["\\(1x = x\\)", "\\(1x = x\\)"], ["\\(21x + 0{,}1y\\)", "\\(21x + 0{,}1y\\)"], ["\\(1h\\)", "\\(1h\\)"], ["\\(x^{1}\\)", "\\(x^{1}\\)"]]) ok(coef1(i) === o, "coef1 « " + i + " » → « " + coef1(i) + " »");
+      ["\\(1x = x\\)", "\\(1x = x\\)"], ["\\(21x + 0{,}1y\\)", "\\(21x + 0{,}1y\\)"], ["\\(1h\\)", "\\(1h\\)"], ["\\(x^{1}\\)", "\\(x^{1}\\)"], ["\\((-3) \\cdot 1 + 1(-1) + 1(m)\\)", "\\((-3) \\cdot 1 + 1(-1) + 1(m)\\)"], ["\\(3 - 1(2 + 4)\\)", "\\(3 - (2 + 4)\\)"]]) ok(coef1(i) === o, "coef1 « " + i + " » → « " + coef1(i) + " »");
     ok(!bad.length, "fraction élevée à une puissance sans parenthèses : " + (bad.slice(0, 8).join(", ") || "aucune")); } catch (e) { fail.push("EXC fracpow " + e.message); }
 
   /* 2 et 8. Veille de l'évaluation : nombre réel de questions, pas de test rapide non fait, « évaluation » ; bilan « Demain ». */

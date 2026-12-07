@@ -293,7 +293,9 @@ function frDom(el) {
       if (/^\s*·\s\d/.test(r) && !n.previousSibling) r = r.replace(/^(\s*)·\s/, "$1× ");
       /* 04.12 après-midi (/contenu, leçons du collège français) : dans une leçon, « · » entre deux termes est toujours un produit
          (« base · hauteur ÷ 2 », « π · r² », « x² · x³ », « ⅓ · base », « 10³ · 10⁵ ») : en France, « × ». */
-      r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, "$1 × ");
+      /* 07.12 nuit (non-régression 6 : « ⋅ » à côté de « · » dans la leçon suisse pscal3d) : produit scalaire « u · v », « HP · u »,
+         « AB · AC » gardé (comme frIdTxt), au lieu d'un point spécial dans la source. */
+      r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, (m, a, o, all) => (/(?:^|[^A-Za-zÀ-ÿ'’])(?:[uvwn]|[A-Z]{2})$/.test(all.slice(Math.max(0, o - 2), o + 1)) && /^(?:[uvwn]|[A-Z]{2})(?![A-Za-zÀ-ÿ'’])/.test(all.slice(o + m.length, o + m.length + 3)) ? m : a + " × "));
     }
     if (r !== v) n.nodeValue = r; }
 }
