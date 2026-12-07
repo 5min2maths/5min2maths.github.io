@@ -313,6 +313,7 @@ if (typeof HORS_FR !== "undefined") (function () { /* paquet « frx » (France s
      arrangements et tirages simultanés C(n ; 2) (dénombrement) : Tle seulement, pas en 2nde ni en 1re. Règle [r, g, h] : écartée si
      classe < g ou classe ≥ h. */
   add("plans", [["troispoints", 0, 12]]);
+  add("tangente", [[(q) => /arctan/.test(txt(q)), 0, 11]]);
   add("droites", [[cx("perpendiculaire"), 11]]); add("probcond", [[cx("usine", "lycee", "depistage"), 11]]); add("eq2fact", [[cx("lancer"), 11]]);
 })();
 
