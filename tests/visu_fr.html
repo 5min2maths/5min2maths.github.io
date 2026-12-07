@@ -33,6 +33,10 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    /* lot 6 */ [7,"statfreq","camembert"],[7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
+ /* 07.12 (/contenu, secteur hors programme avant la 3e française) : leçon active du disque sans le défi de l'arroseur (secteur) en 6e–4e ; Suisse : les 3 défis */
+ for(const [g,n] of [[6,1],[7,2],[8,2]]){state=Engine.newState({system:"FR",grade:g,track:"college"});const A=actOf("disque");ok(A&&A.defis.length===n&&!A.defis.some((d)=>/arroseur|secteur|120°/.test(d)),"FR "+g+" disque : "+n+" défi(s) sans secteur attendu(s)");
+   SL("disque");ok(!/arroseur/.test(document.querySelector(".lesson-card").textContent),"FR "+g+" disque : arroseur affiché");}
+ state=Engine.newState({system:"CH",grade:10,track:"college"});ok(actOf("disque")===ACTIVE.disque&&ACTIVE.disque.defis.length===3,"CH disque : les 3 défis attendus");
  state=Engine.newState({system:"FR",grade:6,track:"college"});SL("proptab");frDom(document.querySelector(".lesson-card"));ok(/€/.test(document.getElementById("vz").textContent),"FR proptab : prix en euros attendus");
  SL("echelle6");frDom(document.querySelector(".lesson-card"));ok(/1\/50\u202f000/.test(document.getElementById("vz").textContent),"FR echelle6 : échelle 1/50 000 attendue");
  for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],

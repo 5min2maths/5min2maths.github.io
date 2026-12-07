@@ -377,7 +377,7 @@ function actRetiens(A, L) {
 /* 25.11 (séance de 5 minutes, revue d'un élève simulé) : opts.short (leçon dans une séance) = Devine puis Retiens tout
    de suite ; les défis deviennent facultatifs (bouton discret). Hors séance (rappel, Mes compétences) : parcours complet. */
 function activeLesson(id, L0, cont, review, opts = {}) {
-  const A0 = ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
+  const A0 = typeof actOf === "function" ? actOf(id) : ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
   const tail = lessonBody(id), fb = tail.slice(tail.indexOf('<div class="lfb"'));
   const short = !!opts.short && !review, optLab = X.mode === "guide" ? "S'entraîner : " + X.defis.length + " question" + (X.defis.length > 1 ? "s" : "") + " (facultatif)" : "Essayer sur la figure (facultatif)";
   const vz = typeof VISU !== "undefined" && VISU.lesson[id]; /* 30.11 : « 👁 Visualise » (débit → intégrale, rotation → volume) */

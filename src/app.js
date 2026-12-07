@@ -1452,7 +1452,7 @@ function bindLessonOpen(root) {
 function startInlineAct(root) {
   root.querySelectorAll(".act-inline[data-act]").forEach((el) => {
     if (el.dataset.on) return;
-    const A = ACTIVE[el.dataset.act]; if (!A) return;
+    const A = actOf(el.dataset.act); if (!A) return;
     el.dataset.on = 1;
     const X = actPrep(A), goal = el.querySelector(".act-goal"), fb = el.querySelector(".act-fb"), h = el.querySelector(".act-h");
     if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍" : "🖐") + "</span> " + X.titre;
@@ -1913,6 +1913,14 @@ const frCol = (id) => { const n = LESSON_FR_COL[id] && state && state.profile &&
 const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : frG(id) ? frG(id).L : LESSONS[id]);
 const frNoAct = (id) => frCol(id) || !!(frG(id) && !frG(id).act);
 const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frNoAct(id);
+/* 07.12 (/contenu, secteur de disque hors programme avant la 3e française) : LESSON_FR_G[id].act = { defis: [indices] } garde
+   seulement ces défis de la leçon active (figure, coup de pouce et réponses réindexés). France seulement : en Suisse, frG est nul. */
+const actOf = (id) => { const A = typeof ACTIVE !== "undefined" && ACTIVE[id], g = A && frG(id), k = g && g.act && Array.isArray(g.act.defis) ? g.act.defis : null;
+  if (!k) return A; const P = A.play, o = P && P.o;
+  if (!o || !P.mk) return Object.assign({}, A, { defis: k.map((i) => A.defis[i]) });
+  const o2 = Object.assign({}, o, { wins: k.map((i) => o.wins[i]), show: (x, s) => o.show(x, k[s]), blank: o.blank ? (s) => o.blank(k[s]) : undefined });
+  if (typeof o.label === "function") o2.label = (s) => o.label(k[s]);
+  return Object.assign({}, A, { defis: k.map((i) => A.defis[i]), play: Object.assign(P.mk(o2), { o: o2, mk: P.mk }) }); };
 function lessonBody(id) {
   const L = lessonOf(id);
   if (!L) return "";

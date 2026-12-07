@@ -255,12 +255,13 @@
    lessonOf, src/app.js ; ici, paquet « frx » de France seule, pour ne pas alourdir les classes suisses). */
 const LFR = (titre, intro, regle, exemple, piege) => ({ titre, intro, regle, exemple, piege }); /* même forme que L_ (src/lessons.js, chargé après) */
 const LESSON_FR_G = {
-  /* 07.12 (décidé par l'enseignant) : leçon « Cercle et disque » sans arc ni secteur avant la 3e ; aire du disque à partir de la 5e */
-  disque: [{ g: [6], L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le diamètre d'un cercle à son périmètre.",
+  /* 07.12 (décidé par l'enseignant) : leçon « Cercle et disque » sans arc ni secteur avant la 3e ; aire du disque à partir de la 5e ;
+     leçon active gardée (roue) sans le défi de l'arroseur (secteur) : 6e périmètre seulement, 5e–4e périmètre et aire (actOf, app.js) */
+  disque: [{ g: [6], act: { defis: [0] }, L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le diamètre d'un cercle à son périmètre.",
     "Le diamètre mesure deux rayons : \\(d = 2 \\times r\\). Périmètre du cercle : \\(\\pi \\times d\\), soit \\(2 \\times \\pi \\times r\\). Le périmètre est proportionnel au diamètre. Un point est sur le cercle s'il est exactement à la distance \\(r\\) du centre ; il est dans le disque si sa distance au centre est inférieure ou égale à \\(r\\).",
     ["Rayon \\(5\\) cm : diamètre \\(10\\) cm, périmètre \\(\\approx 3{,}14 \\times 10 = 31{,}4\\) cm.", "Une roue de \\(60\\) cm de diamètre avance d'environ \\(188{,}4\\) cm en un tour."],
     "Ne pas confondre rayon et diamètre : le diamètre est le double du rayon.") },
-    { g: [7, 8], L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
+    { g: [7, 8], act: { defis: [0, 1] }, L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
     "Périmètre du cercle : \\(2 \\times \\pi \\times r\\) (ou \\(\\pi \\times d\\)). Aire du disque : \\(\\pi \\times r^2\\). Pour un demi-disque, on prend la moitié ; pour un quart de disque, le quart.",
     ["Rayon \\(3\\) cm : périmètre \\(6\\pi \\approx 18{,}84\\) cm, aire \\(9\\pi \\approx 28{,}26\\) cm².", "Demi-disque de rayon \\(4\\) cm : aire \\(\\frac{16\\pi}{2} = 8\\pi \\approx 25{,}12\\) cm²."],
     "Si on donne le diamètre, on le divise par 2 pour avoir le rayon ; \\(r^2 = r \\times r\\), pas \\(2 \\times r\\).") }],
