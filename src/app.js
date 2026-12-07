@@ -293,7 +293,9 @@ function frDom(el) {
       if (/^\s*·\s\d/.test(r) && !n.previousSibling) r = r.replace(/^(\s*)·\s/, "$1× ");
       /* 04.12 après-midi (/contenu, leçons du collège français) : dans une leçon, « · » entre deux termes est toujours un produit
          (« base · hauteur ÷ 2 », « π · r² », « x² · x³ », « ⅓ · base », « 10³ · 10⁵ ») : en France, « × ». */
-      r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, "$1 × ");
+      /* 07.12 nuit (non-régression 6 : « ⋅ » à côté de « · » dans la leçon suisse pscal3d) : produit scalaire « u · v », « HP · u »,
+         « AB · AC » gardé (comme frIdTxt), au lieu d'un point spécial dans la source. */
+      r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, (m, a, o, all) => (/(?:^|[^A-Za-zÀ-ÿ'’])(?:[uvwn]|[A-Z]{2})$/.test(all.slice(Math.max(0, o - 2), o + 1)) && /^(?:[uvwn]|[A-Z]{2})(?![A-Za-zÀ-ÿ'’])/.test(all.slice(o + m.length, o + m.length + 3)) ? m : a + " × "));
     }
     if (r !== v) n.nodeValue = r; }
 }
@@ -3040,7 +3042,10 @@ function renderQuestion(q, opt) {
     if (S && !S.rep1) { S.rep1 = sigRep(v); S.diag = diag ? 1 : 0; }
     if (opt.single || tries >= 2) return end(false);
     buzz(false);
-    fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span></div>`;
+    /* 07.12 nuit (testeur FR ronde 6, n° 6 : « Vérifie : 28 × 0,5 = 14 », « Un carré a 4 axes », « √64 = 8 » au 1er essai) : avant le
+       2e essai, le diagnostic s'arrête avant la phrase qui écrit la réponse attendue ; le message complet reste pour la fin. */
+    const diag1 = diag && hideAns(diag, q.spec);
+    fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag1 || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span></div>`;
     typeset(fb);
     inp.select(); fbInView(fb);
   };
@@ -3072,8 +3077,25 @@ function diagPlus(q, v, text) {
   return isFinite(x) && Math.abs(x - q.spec.value) > 1e-9 && nums.some((n) => Math.abs(n - x) < 1e-9) ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de départ, pas le résultat (n'oublie aucun terme)." : null;
 }
 // « On le fait ensemble » : une sous-question à la fois ; juste ou non, on montre l'étape et on continue.
+/* 07.12 nuit : la réponse attendue (valeur) écrite dans un message ? On coupe le message avant la phrase qui la contient. */
+function hideAns(msg, spec) {
+  if (!spec || spec.kind !== "value" || !isFinite(spec.value) || Math.abs(spec.value) < 2) return msg;
+  const v = +(+spec.value).toPrecision(10), A = [String(v), String(v).replace(".", ","), String(Math.abs(v)).replace(".", ",")];
+  const plain = (t) => String(t).replace(/<[^>]+>/g, " ").replace(/\\[()]/g, " ").replace(/\{,\}/g, ",").replace(/(\d)[\s\u202f'’](?=\d{3}(?!\d))/g, "$1").replace(/\\(?:,|;|!| )/g, " ");
+  const has = (t) => A.some((a) => new RegExp("(^|[^\\d,.])" + a.replace(/[.,]/g, "\\$&") + "(?![\\d]|[.,]\\d)").test(plain(t)));
+  if (!has(msg)) return msg;
+  const parts = String(msg).split(/(?<=[.!?:;])\s+(?=[A-ZÀ-Ý«(\\])|\s:\s/); let keep = "";
+  for (const p of parts) { if (has(keep + " " + p)) break; keep = keep ? keep + " " + p : p; }
+  return keep.trim() && !has(keep) ? keep.replace(/\s*:?\s*$/, ".").replace(/\.\.$/, ".") : "Ce n'est pas la valeur attendue : refais le calcul étape par étape.";
+}
 function runGuide(q, box, done) {
   let k = 0, nOk = 0;
+  /* 07.12 nuit (testeur FR ronde 6, n° 1 : « Étape 1 sur 1 · Dénominateur commun ? » puis « Bravo, tu as reconstruit la solution »
+     sans avoir calculé le résultat ; 19 % des questions de 5e) : si la dernière étape n'est pas la réponse de la question, une
+     étape finale « Et le résultat ? » la demande, pour que le pas à pas aille jusqu'au bout. */
+  const last = q.guide && q.guide[q.guide.length - 1];
+  if (last && q.spec && !q.parts && /^(value|set|expr|pair|ineq)$/.test(q.spec.kind) && typeof guideFinale === "function" && !guideFinale(last.spec, q.spec))
+    q = { ...q, guide: q.guide.concat([{ ask: "Et maintenant, le résultat de la question ?", spec: q.spec, sol: "", traps: q.traps }]) };
   const step = () => {
     /* 26.11 (revue élèves : « Bravo, tu as reconstruit la solution » même quand toutes les étapes sont fausses) : message selon le résultat. */
     const fin = nOk === q.guide.length ? "Bravo, tu as reconstruit la solution." : nOk ? "Voici la solution complète (" + nOk + " étape" + (nOk > 1 ? "s" : "") + " juste" + (nOk > 1 ? "s" : "") + " sur " + q.guide.length + ")." : "Voici la solution complète : relis-la, étape par étape.";
@@ -3107,8 +3129,12 @@ function runGuide(q, box, done) {
          quand l'explication de l'étape ne la contient pas. */
       const gv = g.spec.kind === "value" && isFinite(g.spec.value) ? (g.spec.round ? (+g.spec.value).toFixed(Math.max(0, Math.round(-Math.log10(g.spec.round)))) : String(+(+g.spec.value).toPrecision(10))).replace(".", ",").replace("-", "−") : "";
       const solTxt = String(g.sol || "").replace(/<[^>]+>/g, " ").replace(/\{,\}/g, ",").replace(/\\text\{'\}/g, "'").replace(/-/g, "−");
-      const shown = !gv || new RegExp("(^|[^\\d,])" + gv.replace(/[,.]/g, "\\$&") + "(?![\\d]|,\\d)").test(solTxt);
-      fbk.innerHTML = `<div class="${r.status === "correct" ? "gok-msg" : "gno-msg"}">${r.status === "correct" ? "✓ Oui." : dg ? escT(dg) : "Pas tout à fait."}${r.status !== "correct" && !shown ? ` Réponse de l'étape : <b>${esc(gv)}</b>.` : ""} ${g.sol}</div>`;
+      /* 07.12 nuit (testeur FR ronde 6, n° 5 : « Réponse de l'étape : 0,166666667 » alors que le corrigé écrit 1/6) : une valeur
+         fractionnaire s'écrit en fraction ; rien n'est ajouté si le corrigé de l'étape a une fraction, une racine ou π. */
+      const fr = g.spec.kind === "value" && !g.spec.round && isFinite(g.spec.value) && /\.\d{5,}/.test(String(+g.spec.value)) ? (() => { const x = +g.spec.value; for (let d = 2; d <= 60; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; } return ""; })() : "";
+      const shown = !gv || /\\(?:frac|sqrt|pi)/.test(String(g.sol || "")) || new RegExp("(^|[^\\d,])" + gv.replace(/[,.]/g, "\\$&") + "(?![\\d]|,\\d)").test(solTxt);
+      const gvShow = fr || gv;
+      fbk.innerHTML = `<div class="${r.status === "correct" ? "gok-msg" : "gno-msg"}">${r.status === "correct" ? "✓ Oui." : dg ? escT(dg) : "Pas tout à fait."}${r.status !== "correct" && !shown ? ` Réponse de l'étape : <b>${esc(gvShow)}</b>.` : ""} ${g.sol}</div>`;
       typeset(fbk); k++; step();
     };
     el.querySelector(".gok").onclick = go;

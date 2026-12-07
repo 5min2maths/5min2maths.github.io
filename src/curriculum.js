@@ -149,6 +149,7 @@ const FR_WORDS = [
      « ensemble de définition » (domaine de définition : usage suisse ; « l'aire du domaine » inchangé). */
   [/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] /* 30.11 (revue, q-pyth-2-vxq : « une côté ») */, [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] /* 04.12 (/contenu) : en tête de phrase (« Cathètes 6 et 8 » des leçons) */,
   [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
+  [/Irréductible : on divise par le PGDC\./g, "Irréductible : on simplifie tant que le numérateur et le dénominateur ont un diviseur commun."] /* 07.12 nuit (ronde 6, n° 11) : pas de PGCD au collège français */,
   [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
   /* 26.11 soir (vraisemblance, profils séparés) : « arrondie au franc supérieur (€) », « pas des francs », « Sur 50 apprentis
      interrogés » (apprenti = filière professionnelle suisse ; en France, élèves de collège et de lycée). */
@@ -164,6 +165,7 @@ const FR_WORDS = [
   /* 07.12 nuit (testeur lycée FR) : « zéros » devenus « racines » mais « (séparés par « ; ») » resté au masculin ; « axe des x » */
   [/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
   /* 07.12 nuit (testeur collège FR) : libellés suisses (« monômes », « fonction du premier degré ») */
+  [/\bTrouve le monôme M\b/g, "Trouve l'expression M"] /* 07.12 nuit (ronde 6, n° 15) */,
   [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré(?![a-zé])/g, "$1onction affine"], [/\b([Ff])onctions du premier degré(?![a-zé])/g, "$1onctions affines"], /* \b après « é » ne marche pas sans drapeau u (2e ronde) */ [/(?<![\wÀ-ÿ])([ÉE])cris le monôme\b/g, "$1cris l'expression"], [/\bce monôme\b/g, "cette expression"],
   /* 07.12 nuit (testeur collège FR) : « amplifier » une fraction est du vocabulaire suisse et belge ; en France, on parle de
      fractions égales et on multiplie le numérateur et le dénominateur par un même nombre. */
@@ -188,14 +190,15 @@ const FR_WORDS = [
    carrée) ; le nombre zéro et les zéros d'un nombre écrit (« complète par des zéros », « compte les zéros ») restent.
    Lu par frIdTxt (questions, Engine.finalize) et frDom (leçons, src/app.js) pour une classe française ≥ 2nde. */
 const FR_ZERO = [
-  [/\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
+  /* 07.12 nuit (testeur FR ronde 6, n° 2 : « Le nombre de les valeurs qui annulent le dénominateur est le nombre de chiffres ») : pas les zéros d'un nombre écrit */
+  [/(?<!nombre d(?:e |'))\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b(?! est le nombre| (?:que|qu'il y a|de la puissance))/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
   [/\b([Ll])e plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Ss])on plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Uu])n seul zéro\b/g, "$1ne seule racine"],
   [/\b([Pp]lus) (petit|grand) zéro\b/g, "$1 $2e racine"], [/\bzéro évident\b/g, "racine évidente"],
   [/\bzéro (positif|négatif|entier)\b/g, (m, a) => "racine " + { positif: "positive", "négatif": "négative", entier: "entière" }[a]],
   [/\b([Ll])e zéro\b/g, "$1a racine"], [/\b([Uu])n zéro\b/g, "$1ne racine"], [/\b([Ss])on zéro\b/g, "$1a racine"], [/\bdu zéro\b/g, "de la racine"], [/\bau zéro\b/g, "à la racine"],
   [/\bchaque zéro\b/g, "chaque racine"], [/\bZéro(?= \?| de )/g, "Racine"],
   [/\b([Tt])ous les zéros de\b/g, "$1outes les racines de"], [/(?<!(?:avec|par|ajouter|ajoute|ompte|omplète|tous|Tous) )\b(les|Les|des|ses|Ses|aux|deux|ces) zéros\b(?! après| <b>après| : le 1)/g, "$1 racines"], [/\bde zéros (?=\\\(|[-\d−])/g, "de racines "],
-  [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont (in|ex)clus\b/g, "racines sont $1cluses"], [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+  [/\bZéros :/g, "Racines :"] /* 07.12 nuit (ronde 6, n° 14) */, [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] /* 07.12 : « exclues » (ronde 6, n° 4) */, [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
 ];
 const frZero = (t) => FR_ZERO.reduce((a, [re, by]) => a.replace(re, by), t);
 /* 27.11 (décision de l'enseignant, n° 18) : en 4e et en 3e françaises, le « zéro » d'une fonction se dit « antécédent de 0 »
@@ -243,10 +246,20 @@ const FR_QWORDS = [[/\bGenève–Berne\b/g, "Lyon–Grenoble"] /* 26.11 soir : �
 /* 26.11 (audit lycée) : textes d'une question française selon la notion (Engine.finalize) : ordonnée à l'origine p (et non h)
    dans les équations de droites ; produit écrit × (et non ·) hors du produit scalaire de deux vecteurs (AB · AC, u · v). */
 const FR_ORD_P = new Set(["droites", "droitesinter"]);
+const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg", "modaff", "linfn"]);
+const FR_PENTE_W = [[/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
+  [/\b([Ll])a pente\b/g, (m, l) => (l === "L" ? "Le" : "le") + " coefficient directeur"], [/\b([Uu])ne pente\b/g, (m, u) => (u === "U" ? "Un" : "un") + " coefficient directeur"],
+  [/\b([Ss])a pente\b/g, (m, x) => (x === "S" ? "Son" : "son") + " coefficient directeur"], [/\b([Ll]es|[Dd]es|[Ss]es|[Ll]eurs) pentes\b/g, "$1 coefficients directeurs"],
+  [/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"]];
 function frIdTxt(id, s, grade) {
   if (typeof s !== "string" || !s) return s;
   if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s); /* 27.11, n° 18 : 4e–3e, « antécédent de 0 » */
-  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, "$1p");
+  /* 07.12 nuit (testeur FR ronde 6, n° 3 : « x = 7/4 p. ») : jamais l'unité d'heure, après un nombre ou une formule */
+  /* 07.12 nuit (testeur FR ronde 6, n° 9) : au lycée, la « pente » d'une droite est son coefficient directeur (programme de 2nde) */
+  if (grade >= 10 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
+  /* n° 12 : « · et : ont la même priorité » (relatifs, 4e) → « × et ÷ » */
+  s = s.replace(/(^|[\s(«>*])· et :(?= ont)/g, "$1× et ÷");
+  if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) ? m : a + "p"));
   return s.replace(/(\S)[  ]?·[  ]?(?=\S)/g, (m, a, i, all) => {
     const L = all.slice(Math.max(0, i - 2), i + 1), R = all.slice(i + m.length, i + m.length + 3);
     return /(?:[A-Z]{2}|(?:^|[^A-Za-z'’])[uvwn])$/.test(L) && /^(?:[A-Z]{2}|[uvwn])(?![A-Za-z'’])/.test(R) ? m : a + " × ";

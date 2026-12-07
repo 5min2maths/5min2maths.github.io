@@ -882,15 +882,20 @@ const exEval = (e) => { const s = exNorm(e); if (s === null || !/\d/.test(s)) re
   const add = () => { let v = mul(); while (t[i] === "+" || t[i] === "-") { const o = t[i++]; v = o === "+" ? v + mul() : v - mul(); } return v; };
   const v = add(); return i === t.length && Number.isFinite(v) ? v : null; };
 const exSame = (a, b) => a !== null && b !== null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
-const EX_UNIT = /^\s*(?:\\[ ,;]\s*)*(?:\\(?:text|mathrm)\{[^{}]*\}|[a-zA-Zµ%°€]+[²³]?(?:\/[a-zA-Z]+)?)?\s*[.,;]?\s*$/;
-const exactFormula = (f) => { const P = f.split(/(\\approx|≈|=|<|>|\\le(?:q)?|\\ge(?:q)?|\\Rightarrow|\\iff|\\quad|\\text\{[^{}]*\}|,\s|;)/);
+/* 07.12 nuit (non-régression 6, n° 2 : « 4t + 4 ≈ 4t ») : une unité est séparée du nombre (espace ou \\,), jamais une lettre collée */
+const EX_UNIT = /^(?:\s*\\[ ,;])*\s*(?:\\(?:text|mathrm)\{[^{}]*\}|(?<=\s|\\[ ,;])[a-zA-Zµ%°€]+[²³]?(?:\/[a-zA-Z]+)?)?\s*[.,;]?\s*$/;
+/* n° 3 (« 3 + 0,83 = 3,83 h » alors que 0,83 était arrondi) : nombres écrits après un « ≈ » du même texte ; un calcul qui en contient un reste « ≈ » */
+const exRounded = (s) => new Set((s.match(/(?:≈|\\approx)\s*-?\d[\d'’\u202f]*(?:(?:\{,\}|,)\d+)?/g) || []).map((m) => m.replace(/^(?:≈|\\approx)\s*/, "").replace(/\{,\}/g, ",").replace(/['’\u202f]/g, "")));
+const exUsesRounded = (L, RS) => RS.size > 0 && (L.replace(/\{,\}/g, ",").replace(/(\d)['’\u202f](?=\d{3})/g, "$1").match(/\d+(?:,\d+)?/g) || []).some((n) => RS.has(n) && /,/.test(n));
+const exactFormula = (f, RS = new Set()) => { const P = f.split(/(\\approx|≈|=|<|>|\\le(?:q)?|\\ge(?:q)?|\\Rightarrow|\\iff|\\quad|\\text\{[^{}]*\}|,\s|;)/);
   for (let k = 1; k < P.length - 1; k += 2) { if (P[k] !== "\\approx" && P[k] !== "≈") continue;
     const L = P[k - 1], Rm = /^\s*(-?[\d\s{},'’.]+(?:\s*\\cdot\s*10\^\{?-?\d+\}?)?)/.exec(P[k + 1]); if (!Rm || !EX_UNIT.test(P[k + 1].slice(Rm[0].length))) continue;
-    if (exSame(exEval(L), exEval(Rm[1]))) P[k] = P[k] === "≈" ? "=" : "="; }
+    if (!exUsesRounded(L, RS) && exSame(exEval(L), exEval(Rm[1]))) P[k] = P[k] === "≈" ? "=" : "="; }
   return P.join(""); };
-const exactPlain = (s) => s.replace(/((?:[\d'’()√²³^+\-−·×÷:/ ]|,(?=\d))+?)\s*≈\s*(-?\d[\d'’\u202f]*(?:,\d+)?)(?=\s*(?:[a-zA-Zµ%°€][a-zA-Z/²³]*)?(?:[\s.,;)]|$))/g, (m, L, R) => {
-  const l = L.replace(/^[\s:/·×÷+)]+/, ""); return /\d/.test(l) && exSame(exEval(l), exEval(R)) ? m.replace(/≈/, "=") : m; });
-const exactEq = (s) => typeof s !== "string" || !/≈|\\approx/.test(s) ? s : s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? "\\(" + exactFormula(t.slice(2, -2)) + "\\)" : exactPlain(t)).join("");
+const exactPlain = (s, RS = new Set()) => s.replace(/((?:[\d'’()√²³^+\-−·×÷:/ ]|,(?=\d))+?)\s*≈\s*(-?\d[\d'’\u202f]*(?:,\d+)?)(?=(?:\s+[a-zA-Zµ%°€][a-zA-Z/²³]*)?(?:[\s.,;)]|$))/g, (m, L, R) => {
+  /* n° 2 : la gauche ne commence pas au milieu d'un calcul (préfixe ôté = espaces et « : » seulement) */
+  const pre = (L.match(/^[\s:/·×÷+)−\-]+/) || [""])[0], l = L.slice(pre.length); return /\d/.test(l) && !/[^\s:]/.test(pre) && !exUsesRounded(l, RS) && exSame(exEval(l), exEval(R)) ? m.replace(/≈/, "=") : m; });
+const exactEq = (s) => typeof s !== "string" || !/≈|\\approx/.test(s) ? s : (() => { const RS = exRounded(s); return s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? "\\(" + exactFormula(t.slice(2, -2), RS) + "\\)" : exactPlain(t, RS)).join(""); })();
 /* 07.12 (testeur Suisse, non-régression, n° 1 : énoncé et consigne d'étape de fracper touchés) : seulement les textes de corrigé —
    sol, hint, hints, messages des pièges, sol des étapes et des parties. Jamais l'énoncé, les consignes ni les réponses. */
 const approxLong = (q) => { if (!q || typeof q !== "object") return q; const A = (t) => (typeof t === "string" ? approxStr(exactEq(t)) : t), r = { ...q };
