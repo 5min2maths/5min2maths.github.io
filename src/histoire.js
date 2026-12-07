@@ -1336,7 +1336,7 @@
        Oxford ; Johann Heinrich Lambert (né à Mulhouse, alors alliée de la Confédération), irrationalité de π (1761) ;
        Pierre Varignon ; W. Snellius, Eratosthenes Batavus (1617) ; M. L. Browne (doctorat, Université du Michigan, 1949 ; NCCU) ; K. Gödel (1931). */
     { t: "Anecdote", titre: "Le signe × a été inventé en 1631", lien: "Priorités", ids: ["prio"],
-      txt: "Pendant des siècles, on écrivait les calculs en toutes lettres. Le signe × de la multiplication apparaît en 1631 dans un manuel du pasteur anglais William Oughtred, <i>Clavis mathematicae</i>. Leibniz ne l'aimait pas, parce qu'on le confond avec la lettre x : il proposa le point, qu'on utilise encore en Suisse. La barre de fraction, elle, était déjà employée par Fibonacci au XIIIe siècle, et le signe % vient d'une abréviation italienne de « per cento », qui s'est déformée au fil des copies.",
+      txt: "Pendant des siècles, on écrivait les calculs en toutes lettres. Le signe × de la multiplication apparaît en 1631 dans un manuel du pasteur anglais William Oughtred, <i>Clavis mathematicae</i>. Leibniz ne l'aimait pas, parce qu'on le confond avec la lettre x : il proposa le point, qu'on utilise encore dans plusieurs pays, dont la Suisse et l'Allemagne. La barre de fraction, elle, était déjà employée par Fibonacci au XIIIe siècle, et le signe % vient d'une abréviation italienne de « per cento », qui s'est déformée au fil des copies.",
       fig: () => svg(300, 90, `${["×", "·", "÷", "%"].map((s, i) => `<rect x="${30 + i * 64}" y="20" width="48" height="48" rx="10" class="${i ? "f-soft" : "f-fill2"}"/>${T(54 + i * 64, 52, s, 'style=\"font-size:24px\"')}`).join("")}`, "les signes ×, point, ÷ et %"),
       ex: () => { const a = ri(3, 9), b = ri(3, 9), c = ri(2, 9), d = ri(2, 6);
         return { q: `Calcule \\(${a} + ${b} \\cdot ${c} - ${d}\\).`, value: a + b * c - d,
@@ -2591,7 +2591,7 @@
           steps: [{ q: "Nombre de sommets \\(S\\) ?", value: S, sol: py ? `${n} à la base + 1 sommet : ${S}.` : `${n} en bas + ${n} en haut : ${S}.` },
             { q: "Nombre d'arêtes \\(A\\) ?", value: A, sol: py ? `${n} à la base + ${n} vers le sommet : ${A}.` : `${n} en bas, ${n} en haut, ${n} verticales : ${A}.` },
             { q: "Nombre de faces \\(F\\) (déduis-le de la relation d'Euler) ?", value: F, sol: `\\(F = 2 - S + A = 2 - ${S} + ${A} = ${F}\\).` }] }; },
-      expert: () => ({ intro: "Euler a nommé le nombre \\(e\\). On place 1 franc à 100 % d'intérêt par an, avec des intérêts composés \\(n\\) fois par an : on obtient \\(\\left(1 + \\frac{1}{n}\\right)^n\\) francs après un an.",
+      expert: () => ({ intro: "Euler a nommé le nombre \\(e\\). On place 1 unité (franc ou euro) à 100 % d'intérêt par an, avec des intérêts composés \\(n\\) fois par an : on obtient \\(\\left(1 + \\frac{1}{n}\\right)^n\\) francs après un an.",
         steps: [{ q: "Avec des intérêts mensuels (\\(n = 12\\)), au millième ?", value: Math.pow(1 + 1 / 12, 12), round: 0.001, sol: "\\((1 + \\frac{1}{12})^{12} \\approx 2{,}613\\)." },
           { q: "Avec des intérêts quotidiens (\\(n = 365\\)), au millième ?", value: Math.pow(1 + 1 / 365, 365), round: 0.001, sol: "\\(\\approx 2{,}715\\) : on se rapproche de \\(e \\approx 2{,}718\\)." }] }) },
     "Les sept ponts de Königsberg": {
@@ -2692,13 +2692,13 @@
           steps: [{ q: "Pourcentage de décès dus aux maladies évitables ?", value: p, sol: `\\(\\frac{${D}}{${N}} \\cdot 100 = ${p}\\,\\%\\).` },
             { q: "Grâce à l'hygiène, le taux de mortalité à l'hôpital de Scutari est passé d'environ 42 % à 2 %. Baisse relative (en %, au dixième) ?", value: 40 / 42 * 100, round: 0.1, sol: "\\(\\frac{42 - 2}{42} \\cdot 100 \\approx 95{,}2\\,\\%\\)." }] }; } },
     "Le mètre, mesuré sur la Terre": {
-      plus: () => ({ intro: "En 1791, le mètre est défini comme la dix-millionième partie du quart de méridien terrestre (du pôle Nord à l'équateur).",
+      plus: () => { const [V, L] = typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? ["Paris", 48.9] : ["Genève", 46.2]; /* 07.12 (testeur France, 5e ronde, n° 6) : ville du profil */ return { intro: "En 1791, le mètre est défini comme la dix-millionième partie du quart de méridien terrestre (du pôle Nord à l'équateur).",
         steps: [{ q: "Longueur du quart de méridien (en km) ?", value: 10000, sol: "\\(10\\,000\\,000\\) m = \\(10\\,000\\) km." },
           { q: "Longueur d'un degré de latitude (en km, au dixième) ?", value: 40000 / 360, round: 0.1, sol: "\\(40\\,000 \\div 360 \\approx 111{,}1\\) km." },
-          { q: "Genève est à 46,2° de latitude nord. Distance jusqu'au pôle Nord le long du méridien (en km, à la dizaine) ?", value: 43.8 * 40000 / 360, round: 10, sol: "\\((90 - 46{,}2) \\cdot 111{,}1 \\approx 4\\,870\\) km." }] }),
-      expert: () => ({ intro: "La Terre fait un tour sur elle-même en 24 h. À l'équateur, un point parcourt 40'000 km par jour.",
+          { q: V + " est à " + String(L).replace(".", ",") + "° de latitude nord. Distance jusqu'au pôle Nord le long du méridien (en km, à la dizaine) ?", value: (90 - L) * 40000 / 360, round: 10, sol: "\\((90 - " + String(L).replace(".", "{,}") + ") \\cdot 111{,}1 \\approx " + Math.round((90 - L) * 40000 / 3600) * 10 + "\\) km." }] }; },
+      expert: () => { const [V, L] = typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? ["Paris", 48.9] : ["Genève", 46.2]; return { intro: "La Terre fait un tour sur elle-même en 24 h. À l'équateur, un point parcourt 40'000 km par jour.",
         steps: [{ q: "Vitesse d'un point de l'équateur (km/h, à l'unité) ?", value: 40000 / 24, round: 1, sol: "\\(40\\,000 \\div 24 \\approx 1\\,667\\) km/h." },
-          { q: "À Genève (latitude 46,2°), le cercle parcouru a un rayon multiplié par \\(\\cos 46{,}2°\\). Vitesse (km/h, à l'unité) ?", value: 40000 / 24 * Math.cos(46.2 * Math.PI / 180), round: 1, sol: "\\(1\\,666{,}7 \\cdot \\cos 46{,}2° \\approx 1\\,154\\) km/h." }] }) },
+          { q: "À " + V + " (latitude " + String(L).replace(".", ",") + "°), le cercle parcouru a un rayon multiplié par \\(\\cos " + String(L).replace(".", "{,}") + "°\\). Vitesse (km/h, à l'unité) ?", value: 40000 / 24 * Math.cos(L * Math.PI / 180), round: 1, sol: "\\(1\\,666{,}7 \\cdot \\cos " + String(L).replace(".", "{,}") + "° \\approx " + String(Math.round(40000 / 24 * Math.cos(L * Math.PI / 180))).replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") + "\\) km/h." }] }; } },
     "Omar Khayyam, poète et calendrier": {
       plus: () => ({ intro: "L'année solaire dure environ 365,2422 jours. Le calendrier julien compte 365,25 jours en moyenne ; le calendrier grégorien (1582) supprime 3 années bissextiles tous les 400 ans.",
         steps: [{ q: "Décalage du calendrier julien par an (en jours) ?", value: 0.0078, sol: "\\(365{,}25 - 365{,}2422 = 0{,}0078\\) jour." },
@@ -2772,6 +2772,13 @@
           { q: "Nombre de décès attribuables à l'eau polluée (à la dizaine) ?", value: 1263 - 40046 * 98 / 26107, round: 10, sol: "\\(1\\,263 - 150 \\approx 1\\,110\\) décès." }] }) },
   };
   HISTOIRE.forEach((H) => { const P = PLUS[H.titre]; if (P) { H.plus = P.plus; H.expert = P.expert; } });
+  /* 07.12 (testeur France, 5e ronde, n° 1, grave : « 1\,263 décès pour 40\,046 maisons », « 13{,}8 € » dans 34 récits) : TeX hors
+     formule remis en texte simple (virgule, espace fine, apostrophe des milliers), dans le récit, « À toi », « Pour aller plus loin »
+     et « Défi expert ». Les formules \( … \) ne sont pas touchées ; frLocal traite ensuite l'apostrophe en France. */
+  const plainOut = (t) => typeof t !== "string" || !/\{,\}|\\,|\\text\{/.test(t) ? t : t.split(/(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/).map((x, i) => (i % 2 ? x : x.replace(/\{,\}/g, ",").replace(/\\,/g, "\u202f").replace(/\\text\{(['’])\}/g, "'"))).join("");
+  const deep = (v, d = 0) => typeof v === "string" ? plainOut(v) : d > 5 || !v || typeof v !== "object" ? v : Array.isArray(v) ? v.map((x) => deep(x, d + 1)) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x, d + 1)]));
+  const wrap = (f) => (typeof f === "function" ? (...a) => deep(f(...a)) : f);
+  HISTOIRE.forEach((H) => { H.txt = plainOut(H.txt); H.ex = wrap(H.ex); H.plus = wrap(H.plus); H.expert = wrap(H.expert); });
 
   window.HISTOIRE = HISTOIRE;
   window.Histoire = {

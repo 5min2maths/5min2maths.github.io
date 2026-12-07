@@ -2089,8 +2089,8 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   add({ key: "tourbriques", fam: "fermi", uses: ["decdiv"], outil: "la division et les conversions : nombre de briques = hauteur ÷ hauteur d'une brique, dans la même unité.",
     make() {
-      const [H, lab] = pk([[324, "la tour Eiffel (324 m)"], [4478, "le sommet du Cervin (4'478 m)"], [8849, "le sommet de l'Everest (8'849 m)"], [828, "la plus haute tour du monde (828 m)"]]), v = Math.round((H * 1000) / 9.6);
-      return { titre: "Une tour de briques", q: "Une petite brique de construction en plastique mesure " + M("9{,}6\\ \\text{mm}") + " de haut. On empile des briques jusqu'à la hauteur de " + lab + ".",
+      const [H, lab] = pk([[330, "le sommet de la tour Eiffel (330 m)"], [4806, "le sommet du mont Blanc (4'806 m)"], [8849, "le sommet de l'Everest (8'849 m)"], [828, "le sommet de la plus haute tour du monde (828 m)"]]) /* 07.12 (testeur France, 5e ronde, n° 3) : Cervin servi en France, « de le sommet », tour Eiffel 324 / 330 m */, v = Math.round((H * 1000) / 9.6);
+      return { titre: "Une tour de briques", q: "Une petite brique de construction en plastique mesure " + M("9{,}6\\ \\text{mm}") + " de haut. On empile des briques jusqu'à atteindre " + lab + ".",
         bet: { q: "Combien de briques faut-il environ ?", choices: ["Quelques milliers", "Des dizaines ou des centaines de milliers", "Des centaines de millions"], good: 1 },
         calc: { label: "Nombre de briques", value: v, range: [Math.round(v * 0.9), Math.round(v * 1.1)] },
         reveal: M(N(H) + "\\ \\text{m} = " + N(H * 1000) + "\\ \\text{mm}") + ", et " + M(N(H * 1000) + " \\div 9{,}6 \\approx " + N(v)) + " briques. Il faut toujours mettre les deux longueurs dans la même unité avant de diviser." };
