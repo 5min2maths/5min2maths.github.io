@@ -175,7 +175,7 @@
     2: [
       () => { const h = nz(-4, 4), k = R.int(-6, 6), a = pk([1, -1, 2, -2, 3]);
         return QP("Détermine le sommet de la parabole " + M("f(x) = " + P2([a, -2 * a * h, a * h * h + k])) + ". Réponds « x ; y ».", [h, k], M("x_S = -\\frac{b}{2a} = -\\frac{" + -2 * a * h + "}{" + 2 * a + "} = " + h) + " ; " + M("y_S = f(" + h + ") = " + k) + ".",
-          { ctx: "sommet-dev", guide: [GS(M("x_S = -\\frac{b}{2a}") + " ?", h, M(h) + "."), GS(M("y_S = f(x_S)") + " ?", k, M(k) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "x_S = −b ÷ (2a) : attention au signe."), TP([h, a * h * h + k], "y_S = f(" + h + "), pas le terme constant.")] }); },
+          { ctx: "sommet-dev", guide: [GS(M("x_S = -\\frac{b}{2a}") + " ?", h, M(h) + "."), GS(M("y_S = f(x_S)") + " ?", k, M(k) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "\\(x_S = −b ÷ (2a)\\) : attention au signe."), TP([h, a * h * h + k], "\\(y_S = f(" + h + ")\\), pas le terme constant.")] }); },
       () => { let p, q, a; do { a = pk([2, 3, -2]); p = nz(-5, 5); q = nz(-5, 5); } while (p === q);
         return QSet("Résous " + M(P2([a, -a * (p + q), a * p * q]) + " = 0") + ".", [p, q], "On divise par " + M(a) + " : " + M(P2([1, -(p + q), p * q]) + " = 0") + ", soit " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + M(p) + " et " + M(q) + ".",
           { ctx: "equation-a", guide: [GX("Après division par " + M(a), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes.")] }); },
@@ -186,7 +186,7 @@
     3: [
       () => { const a = pk([-2, 2, 3, -3, -1]), b = nz(-7, 7), c = R.int(-5, 5), xs = -b / (2 * a), ys = a * xs * xs + b * xs + c; if (Number.isInteger(xs)) return null;
         return QP("Détermine le sommet de " + M("f(x) = " + P2([a, b, c])) + ". Réponds « x ; y » (fractions acceptées).", [xs, ys], M("x_S = -\\frac{" + b + "}{" + 2 * a + "} = " + fT(xs)) + " ; " + M("y_S = f(x_S) = " + fT(ys)) + ".",
-          { ctx: "sommet-frac", guide: [GS(M("x_S") + " (fraction) ?", xs, M(fT(xs)) + "."), GS(M("y_S") + " (fraction) ?", ys, M(fT(ys)) + "."), GP("Sommet ?", [xs, ys], M("(" + fT(xs) + " ; " + fT(ys) + ")") + ".")], traps: [TP([-xs, ys], "x_S = −b ÷ (2a)."), TP([xs, c], "y_S = f(x_S), pas c.")] }); },
+          { ctx: "sommet-frac", guide: [GS(M("x_S") + " (fraction) ?", xs, M(fT(xs)) + "."), GS(M("y_S") + " (fraction) ?", ys, M(fT(ys)) + "."), GP("Sommet ?", [xs, ys], M("(" + fT(xs) + " ; " + fT(ys) + ")") + ".")], traps: [TP([-xs, ys], "\\(x_S = −b ÷ (2a)\\)."), TP([xs, c], "\\(y_S = f(x_S)\\), pas c.")] }); },
       () => { const b = 2 * nz(-6, 6), c = b * b / 4;
         return QN("Pour quelle valeur de " + M("c") + " la parabole " + M("y = " + P2([1, b, 0]) + " + c") + " touche-t-elle l'axe des " + M("x") + " en un seul point ?", c, "Un seul zéro : " + M("\\Delta = " + b * b + " - 4c = 0") + ", donc " + M("c = " + c) + ".",
           { ctx: "tangent-axe", guide: [GS(M("\\Delta = b^2 - 4c") + " doit valoir… ?", 0, "0 (un seul zéro)."), GS(M("c") + " ?", c, M(b * b + " : 4 = " + c) + ".")], traps: [TR(b * b, "Δ = b² − 4c = 0 donne c = b² ÷ 4."), TR(b / 2, "Ça, c'est le zéro double (au signe près) ; on demande c.")] }); },
@@ -302,7 +302,7 @@
     polyop: "Chaque terme multiplie chaque terme ; identités (A ± B)² = A² ± 2AB + B², (A + B)(A − B) = A² − B². Un « − » devant une parenthèse change tous les signes.",
     factor2: "Dans l'ordre : mise en évidence, identités (différence de carrés, carré parfait), trinôme (somme-produit), groupements. Recommence tant que c'est possible.",
     trinfact: "Zéros x₁ et x₂ (somme-produit ou discriminant) : ax² + bx + c = a(x − x₁)(x − x₂). Δ < 0 : pas de factorisation.",
-    f2: "Zéros : factorise ou discriminant. Sommet : x_S = −b/(2a), y_S = f(x_S). a > 0 : minimum ; a < 0 : maximum.",
+    f2: "Zéros : factorise ou discriminant. Sommet : \\(x_S = −b/(2a)\\), \\(y_S = f(x_S)\\). a > 0 : minimum ; a < 0 : maximum.",
     f2formes: "Développée ax² + bx + c ; factorisée a(x − x₁)(x − x₂) ; canonique a(x − h)² + k, sommet (h ; k), h = −b/(2a), k = f(h).",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {

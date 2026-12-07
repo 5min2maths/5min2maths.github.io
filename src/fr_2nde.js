@@ -480,14 +480,14 @@ const FR2NDE = {}; // noms partagés entre les morceaux de ce fichier (build.py 
     3: [
       () => { const u = [nz(-6, 6), nz(-6, 6)], v = [nz(-6, 6), nz(-6, 6)], d = u[0] * v[1] - u[1] * v[0]; if (d === 0 || Math.abs(d) === 1) return null;
         return QN("On donne " + VC("u", u) + " et " + VC("v", v) + ". Calcule le déterminant " + M("\\det(\\vec{u}, \\vec{v})") + ". Les vecteurs sont-ils colinéaires ?", d, M("\\det(\\vec{u}, \\vec{v}) = x_u y_v - y_u x_v = " + par(u[0]) + " \\times " + par(v[1]) + " - " + par(u[1]) + " \\times " + par(v[0]) + " = " + d) + " : non nul, donc les vecteurs ne sont pas colinéaires.",
-          { ctx: "determinant", guide: [GS(M("x_u \\times y_v") + " = ?", u[0] * v[1], M(u[0] * v[1]) + "."), GS(M("y_u \\times x_v") + " = ?", u[1] * v[0], M(u[1] * v[0]) + "."), GS("Déterminant (différence) ?", d, M(d) + ".")], traps: [TR(u[0] * v[0] + u[1] * v[1], "Le déterminant croise : x_u × y_v − y_u × x_v."), TR(u[0] * v[1] + u[1] * v[0], "C'est une différence des produits croisés."), TR(-d, "L'ordre compte : x_u × y_v − y_u × x_v.")] }); },
+          { ctx: "determinant", guide: [GS(M("x_u \\times y_v") + " = ?", u[0] * v[1], M(u[0] * v[1]) + "."), GS(M("y_u \\times x_v") + " = ?", u[1] * v[0], M(u[1] * v[0]) + "."), GS("Déterminant (différence) ?", d, M(d) + ".")], traps: [TR(u[0] * v[0] + u[1] * v[1], "Le déterminant croise : \\(x_u × y_v − y_u × x_v\\)."), TR(u[0] * v[1] + u[1] * v[0], "C'est une différence des produits croisés."), TR(-d, "L'ordre compte : \\(x_u × y_v − y_u × x_v\\).")] }); },
       () => { const a = nz(-5, 5), b = nz(-6, 6), c = pk([2, 3, -2, -3, 4]), m = (a * b) / c; if (!Number.isInteger(m) || m === 0 || Math.abs(m) === 1 || m === a) return null;
         return QN("Pour quelle valeur de " + M("m") + " les vecteurs " + M("\\vec{u}\\begin{pmatrix} m \\\\ " + a + " \\end{pmatrix}") + " et " + M("\\vec{v}\\begin{pmatrix} " + b + " \\\\ " + c + " \\end{pmatrix}") + " sont-ils colinéaires ?", m, "Colinéaires si le déterminant est nul : " + M("m \\times " + par(c) + " - " + par(a) + " \\times " + par(b) + " = 0") + ", donc " + M(c + "m = " + a * b) + " et " + M("m = " + m) + ".",
           { ctx: "parametre", guide: [GS("Déterminant : " + M("m \\times " + par(c) + " - " + par(a) + " \\times " + par(b)) + ". Calcule " + M(par(a) + " \\times " + par(b)) + ".", a * b, M(a * b) + " : on résout " + M(c + "m - " + par(a * b) + " = 0") + "."), GS(M("m") + " = ?", m, M(m) + ".")], traps: [TR((a * c) / b, "Le déterminant croise : m × " + par(c) + " − " + par(a) + " × " + par(b) + " = 0."), TR(-m, "Vérifie le signe : " + c + "m = " + a * b + ".")] }); },
       () => { const A = [R.int(-4, 2), R.int(-4, 4)], s = [pk([1, 2, 3]), nz(-3, 3)], k = pk([2, 3, -1, -2]), xC = A[0] + k * s[0], y = A[1] + k * s[1], B = [A[0] + s[0], A[1] + s[1]];
         return QN("On donne " + PN(A[0], A[1], "A") + ", " + PN(B[0], B[1], "B") + " et " + M("C(" + nf(xC) + " \\,;\\, y)") + ". Pour quelle valeur de " + M("y") + " les points " + M("A") + ", " + M("B") + ", " + M("C") + " sont-ils alignés ?", y, M(VB("AB") + "\\begin{pmatrix} " + s[0] + " \\\\ " + s[1] + " \\end{pmatrix}") + " et " + M(VB("AC") + "\\begin{pmatrix} " + (xC - A[0]) + " \\\\ " + (A[1] ? "y - " + par(A[1]) : "y") + " \\end{pmatrix}") + " colinéaires : " + M((s[0] === 1 ? "" : s[0]) + (A[1] ? "(y - " + par(A[1]) + ")" : "y") + " - " + par(s[1]) + " \\times " + par(xC - A[0]) + " = 0") + ", donc " + M("y = " + y) + ".",
           { ctx: "alignement", guide: [GP("Coordonnées de " + M(VB("AB")) + " ?", s, M("(" + s[0] + " \\,;\\, " + s[1] + ")") + "."), GS("Abscisse de " + M(VB("AC")) + " ?", xC - A[0], M(nf(xC) + " - " + par(A[0]) + " = " + (xC - A[0])) + " : c'est " + k + " fois " + s[0] + ", donc " + M(VB("AC") + " = " + k + VB("AB")) + "."), GS(M("y") + " = ?", y, M(nf(A[1]) + " + " + k + " \\times " + par(s[1]) + " = " + y) + ".")],
-            traps: [TR(k * s[1], "Ça, c'est l'ordonnée du vecteur AC ; celle du point C vaut y_A + " + k * s[1] + "."), TR(A[1] + s[1], "C est plus loin que B : AC = " + k + " AB.")] }); },
+            traps: [TR(k * s[1], "Ça, c'est l'ordonnée du vecteur AC ; celle du point C vaut " + M("y_A") + " + " + k * s[1] + "."), TR(A[1] + s[1], "C est plus loin que B : AC = " + k + " AB.")] }); },
     ],
   };
 
@@ -664,7 +664,7 @@ const FR2NDE = {}; // noms partagés entre les morceaux de ce fichier (build.py 
       const intro = pk(["Dans un repère, on donne ", "Sur le plan d'un jardin à la française (repère orthonormé, unité : 10 m), trois coins d'un bassin en forme de parallélogramme ABCD sont ", "Sur l'écran d'un logiciel de géométrie, on place "]);
       return PR(cx, intro + pt("A", ...A) + ", " + pt("B", ...B) + " et " + pt("C", ...C) + ".",
         [["a) Abscisse du point D tel que ABCD soit un parallélogramme", D[0]], ["b) Ordonnée de D", D[1]], ["c) Déterminant des vecteurs AB et AC", d]],
-        ["ABCD parallélogramme ⇔ vecteur AD = vecteur BC.", "det(u, v) = x_u × y_v − y_u × x_v."],
+        ["ABCD parallélogramme ⇔ vecteur AD = vecteur BC.", "det(u, v) = \\(x_u × y_v − y_u × x_v\\)."],
         "a), b) " + M("\\overrightarrow{BC}(" + nf(bc[0]) + " \\,;\\, " + nf(bc[1]) + ")") + ", donc " + M("D(" + nf(A[0]) + sg(bc[0]) + " \\,;\\, " + nf(A[1]) + sg(bc[1]) + ") = (" + nf(D[0]) + " \\,;\\, " + nf(D[1]) + ")") + " ; c) " + M("\\overrightarrow{AB}(" + nf(u[0]) + " \\,;\\, " + nf(u[1]) + ")") + ", " + M("\\overrightarrow{AC}(" + nf(w[0]) + " \\,;\\, " + nf(w[1]) + ")") + " : " + M(par(u[0]) + " \\times " + par(w[1]) + " - " + par(u[1]) + " \\times " + par(w[0]) + " = " + nf(d)) + " (non nul : A, B, C ne sont pas alignés).");
     }
     if (cx === "alignement") {
@@ -673,7 +673,7 @@ const FR2NDE = {}; // noms partagés entre les morceaux de ce fichier (build.py 
       const intro = pk([["Sur la carte d'une course d'orientation en forêt de Fontainebleau (repère orthonormé, unité : 100 m), les balises A et B ont pour coordonnées ", "le poste de secours"], ["Sur le plan d'un parc à Lille (repère orthonormé, unité : 10 m), deux lampadaires sont en ", "un banc"], ["Dans un repère orthonormé, on donne ", "le point"]]);
       return PR(cx, intro[0] + pt("A", ...A) + " et " + pt("B", ...B) + " ; " + intro[1] + " C est en " + pt("C", ...C) + ".",
         [["a) Déterminant des vecteurs AB et AC", d], ["b) Ordonnée du point E d'abscisse " + nt(E[0]) + " aligné avec A et B", E[1]], ["c) Longueur AB (en unités, au dixième)", L, 0.1]],
-        ["A, B, E alignés ⇔ det(AB, AE) = 0.", "AB = √((x_B − x_A)² + (y_B − y_A)²)."],
+        ["A, B, E alignés ⇔ det(AB, AE) = 0.", "\\(AB = √((x_B − x_A)^2 + (y_B − y_A)^2)\\)."],
         "a) " + M("\\overrightarrow{AB}(" + nf(u[0]) + " \\,;\\, " + nf(u[1]) + ")") + ", " + M("\\overrightarrow{AC}(" + nf(w[0]) + " \\,;\\, " + nf(w[1]) + ")") + " : " + M(par(u[0]) + " \\times " + par(w[1]) + " - " + par(u[1]) + " \\times " + par(w[0]) + " = " + nf(d)) + " (non alignés) ; b) " + M("\\overrightarrow{AE}(" + nf(E[0] - A[0]) + " \\,;\\, " + (A[1] ? "y - " + par(A[1]) : "y") + ")") + " colinéaire à " + M("\\overrightarrow{AB}") + " : " + M("y = " + nf(E[1])) + " ; c) " + M("\\sqrt{" + par(u[0]) + "^2 + " + par(u[1]) + "^2} = \\sqrt{" + (u[0] ** 2 + u[1] ** 2) + "} \\approx " + nf(rdv(L, 0.1))) + ".");
     }
     const [s0, s1] = pk([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [8, 15], [9, 12]]), s = [s0 * pk([1, -1]), s1 * pk([1, -1])];
@@ -691,8 +691,8 @@ const FR2NDE = {}; // noms partagés entre les morceaux de ce fichier (build.py 
       let F, fc, gc; do { F = R.int(Math.round(N * 0.3), Math.round(N * 0.6)); fc = R.int(5, F - 5); gc = R.int(5, N - F - 5); } while (!nett((100 * fc) / F, 1) || !nett((100 * fc) / (fc + gc), 1) || fc === gc);
       const G = N - F, C = fc + gc;
       return PR(cx, "Un club de " + sport + " de " + pk(VL) + " compte " + N + " licenciés : " + F + " filles et " + G + " garçons. " + fc + " filles et " + gc + " garçons jouent en compétition. On choisit un licencié au hasard ; F : « c'est une fille », C : « la personne joue en compétition ».",
-        [["a) P(C) (en décimal)", C / N], ["b) P_F(C) (au centième)", fc / F, 0.01], ["c) P_C(F) (au centième)", fc / C, 0.01]],
-        ["P_F(C) : on se limite aux " + F + " filles.", "P_C(F) : on se limite aux " + C + " licenciés en compétition."],
+        [["a) P(C) (en décimal)", C / N], ["b) " + M("P_F(C)") + " (au centième)", fc / F, 0.01], ["c) " + M("P_C(F)") + " (au centième)", fc / C, 0.01]],
+        [M("P_F(C)") + " : on se limite aux " + F + " filles.", M("P_C(F)") + " : on se limite aux " + C + " licenciés en compétition."],
         "a) " + M("\\frac{" + C + "}{" + N + "} = " + nf(C / N)) + " ; b) " + M("\\frac{" + fc + "}{" + F + "} \\approx " + nf(rdv(fc / F, 0.01))) + " ; c) " + M("\\frac{" + fc + "}{" + C + "} \\approx " + nf(rdv(fc / C, 0.01))) + ".");
     }
     let p, q1, q2, txt, A, B, Ab, ctr = 0;
@@ -710,8 +710,8 @@ const FR2NDE = {}; // noms partagés entre les morceaux de ce fichier (build.py 
     else { const [obj, gen] = pk([["vélos électriques", "assemblés"], ["casques de vélo", "fabriqués"], ["smartphones reconditionnés", "préparés"]]); A = "A"; B = "D"; Ab = "Ā";
       txt = "Une usine de " + pk(VL) + " a deux chaînes de production de " + obj + " : la chaîne A en produit " + p + " %, la chaîne B le reste. " + q1 + " % des " + obj + " " + gen + " sur A et " + q2 + " % de ceux " + gen + " sur B ont un défaut. On choisit un produit au hasard ; D : « il a un défaut »."; }
     return PR(cx, txt,
-      [["a) P(" + A + " ∩ " + B + ") (en décimal)", a], ["b) P(" + B + ") (en décimal)", b], ["c) P_" + B + "(" + A + "), arrondie au centième", c, 0.01]],
-      ["Arbre : " + A + " (" + nt(p / 100) + "), puis " + B + " sachant " + A + " (" + nt(q1 / 100) + ").", "P(" + B + ") : on additionne les deux chemins qui mènent à " + B + " ; puis P_" + B + "(" + A + ") = P(" + A + " ∩ " + B + ") ÷ P(" + B + ")."],
+      [["a) P(" + A + " ∩ " + B + ") (en décimal)", a], ["b) P(" + B + ") (en décimal)", b], ["c) " + M("P_" + B + "(" + A + ")") + ", arrondie au centième", c, 0.01]],
+      ["Arbre : " + A + " (" + nt(p / 100) + "), puis " + B + " sachant " + A + " (" + nt(q1 / 100) + ").", "P(" + B + ") : on additionne les deux chemins qui mènent à " + B + " ; puis " + M("P_" + B + "(" + A + ") = P(" + A + " \\cap " + B + ") ÷ P(" + B + ")") + "."],
       "a) " + M(nf(p / 100) + " \\times " + nf(q1 / 100) + " = " + nf(a)) + " ; b) " + M(nf(a) + " + " + nf(r9(1 - p / 100)) + " \\times " + nf(q2 / 100) + " = " + nf(r9(b))) + " ; c) " + M("\\frac{" + nf(a) + "}{" + nf(r9(b)) + "} \\approx " + nf(rdv(c, 0.01))) + ".");
   }];
   const ALGOP = [() => {

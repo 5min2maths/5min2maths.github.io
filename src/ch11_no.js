@@ -656,7 +656,7 @@
           "a) " + M("3 \\cdot 10^5 \\cdot 3{,}15 \\cdot 10^7 = 9{,}45 \\cdot 10^{12}") + " km ; b) " + M(N(d) + " \\cdot 9{,}45 \\cdot 10^{12} \\approx " + S(r12(Math.round(D / st) / 100), e)) + " km."), { ctx: "etoile" }); },
       () => { const V = pk([4.5, 5, 5.5, 6]), c = pk([4.5, 5, 5.2]), tot = V * 1e6 * c * 1e6, [m, e] = norm(tot);
         return Object.assign(P("Le corps d'un adulte contient environ " + M(N(V)) + " L de sang, et chaque mm³ de sang contient environ " + M(S(c, 6)) + " globules rouges.",
-          [["a) Nombre de mm³ dans 1 L (tape la puissance de 10, ex. 10^3)", 1e6], ["b) Nombre de globules rouges dans " + N(V).replace("{,}", ",") + " L (notation scientifique)", tot]],
+          [["a) Nombre de mm³ dans 1 L (tape la puissance de 10, ex. « 10^3 »)", 1e6], ["b) Nombre de globules rouges dans " + N(V).replace("{,}", ",") + " L (notation scientifique)", tot]],
           ["1 L = 1 dm³ = 10⁶ mm³.", "b) " + M(N(V) + " \\cdot 10^6 \\cdot " + S(c, 6)) + "."],
           "a) " + M("10^6 = 1\\text{'}000\\text{'}000") + " ; b) " + M(N(V) + " \\cdot 10^6 \\cdot " + S(c, 6) + " = " + S(m, e)) + "."), { ctx: "sang" }); },
       () => { const b = pk([60, 65, 70, 75, 80]), A = pk([75, 80, 85, 90]), an = b * 5.26e5, vie = an * A, st1 = 10 ** (Math.floor(Math.log10(an)) - 1), st2 = 10 ** (Math.floor(Math.log10(vie)) - 1), r1 = Math.round(an / st1) * st1, r2 = Math.round(vie / st2) * st2, F1 = (v) => { const e = Math.floor(Math.log10(v) + 1e-9); return (v / 10 ** e).toFixed(1).replace(".", "{,}") + " \\cdot 10^{" + e + "}"; };

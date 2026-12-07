@@ -224,7 +224,7 @@
           { ctx: "calcul-g", guide: [GS("Dans la parenthèse : " + M(X + sg(-a)) + " = ?", x0, M(x0) + "."), GS(M("g(" + X + ")") + " = ?", v, M(v) + ".")], traps: [TR(k * (y0 + b), "On multiplie f(" + x0 + ") par " + k + ", puis on ajoute " + b + "."), TR(y0 + b, "N'oublie pas le facteur " + k + ".")] }); },
       () => { const h = nz(-4, 4), k = nz(-5, 5), b = -2 * h, c = h * h + k;
         return QP("Quelle translation (« horizontal ; vertical ») envoie la parabole " + M("y = x^2") + " sur " + M("y = " + tri(1, b, c)) + " ?", [h, k], "Forme canonique : " + M(tri(1, b, c) + " = " + xmT(h) + "^2" + sg(k)) + " : translation " + M("(" + h + " ; " + k + ")") + ".",
-          { ctx: "canonique", guide: [GS("Abscisse du sommet " + M("-\\frac{b}{2}") + " ?", h, M(h) + "."), GS("Ordonnée du sommet " + M("f(" + h + ")") + " ?", k, M(k) + "."), GP("Translation ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "x_S = −b ÷ 2 = " + h + "."), TP([h, c], c + " est l'ordonnée à l'origine, pas celle du sommet.")] }); },
+          { ctx: "canonique", guide: [GS("Abscisse du sommet " + M("-\\frac{b}{2}") + " ?", h, M(h) + "."), GS("Ordonnée du sommet " + M("f(" + h + ")") + " ?", k, M(k) + "."), GP("Translation ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "\\(x_S = −b ÷ 2 = " + h + "\\)."), TP([h, c], c + " est l'ordonnée à l'origine, pas celle du sommet.")] }); },
     ],
   };
 

@@ -42,7 +42,7 @@ const HINTS = {
   recip: "(f ∘ g)(x) = f(g(x)) : calcule d'abord g. Réciproque : résous y = f(x) pour x.",
   sinlaw: "Sinus : a / sin α = b / sin β. Cosinus : c² = a² + b² − 2ab·cos γ.",
   expo: "Écris les deux membres comme puissances de la même base, puis égale les exposants.",
-  log: "log_b(x) = y signifie b^y = x. Pour résoudre b^x = c : x = ln c / ln b.",
+  log: "\\(\\log_b(x) = y\\) signifie \\(b^y = x\\). Pour résoudre \\(b^x = c\\) : x = ln c / ln b.",
   absval: "|A| = b (b ≥ 0) donne A = b ou A = −b. Une valeur absolue n'est jamais négative.",
   ineq: "Comme une équation, mais on retourne le signe en multipliant ou divisant par un négatif.",
   trigcercle: "180° = π rad. Sur le cercle trigonométrique, le point a pour coordonnées (cos α ; sin α).",
@@ -381,8 +381,8 @@ const HINT_VAR = {
     [/^(tan-droite-h|tangent-oblique)$/, "Une droite est tangente si sa distance au centre vaut le rayon : d = |ax₀ + by₀ + c| ÷ √(a² + b²)."],
   ],
   expfrac: [
-    [/^(puiss-simple|rac-somme|racine-vers-puiss|produit-racines2|quotient-racines4)$/, "a^(1/n) est la racine n-ième de a ; a^(p/n) = (racine n-ième de a)^p ; puis les règles habituelles des exposants."],
-    [/^(puiss-frac-base|puiss-negative-frac|calcul-mixte)$/, "Un exposant négatif donne l'inverse ; a^(p/n) = (racine n-ième de a)^p."],
+    [/^(puiss-simple|rac-somme|racine-vers-puiss|produit-racines2|quotient-racines4)$/, "\\(a^{1/n}\\) est la racine n-ième de a ; \\(a^{p/n} = (\\sqrt[n]{a})^p\\) ; puis les règles habituelles des exposants."],
+    [/^(puiss-frac-base|puiss-negative-frac|calcul-mixte)$/, "Un exposant négatif donne l'inverse ; \\(a^{p/n} = (\\sqrt[n]{a})^p\\)."],
     [/^x-puiss/, "Élève les deux membres à l'exposant inverse (le réciproque de la fraction) pour isoler x."],
   ],
   droitesrem: [

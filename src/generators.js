@@ -907,14 +907,14 @@ const PROB_EXTRA = {
     const mt = m0 * Math.pow(0.5, t / T), n = Math.ceil((T * Math.log(m0 / seuil)) / Math.log(2));
     return { q: "Une substance radioactive a une demi-vie de " + M(T) + " ans : sa masse est divisée par 2 tous les " + M(T) + " ans. On part de " + M(m0) + " g.",
       parts: [{ label: "a) Masse après " + 2 * T + " ans (g)", spec: { kind: "value", value: m0 / 4 } }, { label: "b) Masse après " + t + " ans (g, au centième)", spec: { kind: "value", value: mt, round: 0.01 } }, { label: "c) Après combien d'années entières la masse devient-elle inférieure à " + decTxt(seuil) + " g ?", spec: { kind: "value", value: n } }],
-      hints: ["m(t) = " + m0 + " · 0,5^(t / " + T + ").", "c) Résous " + m0 + " · 0,5^(t/" + T + ") < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
+      hints: ["\\(m(t) = " + m0 + " · 0{,}5^{t/" + T + "}\\).", "c) Résous \\(" + m0 + " · 0{,}5^{t/" + T + "}\\) < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
       sol: "a) " + M(m0 + " \\cdot 0{,}5^2 = " + m0 / 4) + " g. b) " + M(m0 + " \\cdot 0{,}5^{" + t + "/" + T + "} \\approx " + dec(r2(mt))) + " g. c) " + M("t > " + T + " \\cdot \\frac{\\ln " + dec(m0 / seuil) + "}{\\ln 2} \\approx " + dec(r2((T * Math.log(m0 / seuil)) / Math.log(2)))) + " : " + M(n) + " ans." };
   }],
   log: [() => {
     const n = R.pick([5, 8, 10, 12, 15, 20]), t = (Math.pow(2, 1 / n) - 1) * 100;
     return { q: "La population d'une ville double en " + M(n) + " ans, avec un taux de croissance annuel constant.",
       parts: [{ label: "a) Taux de croissance annuel (en %, au centième)", spec: { kind: "value", value: t, round: 0.01 } }, { label: "b) Facteur de multiplication en " + 3 * n + " ans", spec: { kind: "value", value: 8 } }],
-      hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "q = 2^(1/" + n + ") ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
+      hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "\\(q = 2^{1/" + n + "}\\) ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
       sol: "a) " + M("q = 2^{1/" + n + "} \\approx " + dec(Math.pow(2, 1 / n).toFixed(4))) + ", taux " + M("\\approx " + dec(r2(t)) + "\\,\\%") + ". b) " + M("2^3 = 8") + "." };
   }],
   sinlaw: [() => {
