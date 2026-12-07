@@ -313,3 +313,36 @@ Constat : du 29.11 au 06.12, `tests/poids.html` a été modifié ≈ 60 fois, pr
    à chaque ouverture de l'app, après le premier écran. Lieux à adapter : withX / xReady (src/app.js), screenRandom,
    parents.js (HISTOIRE), le chargeur (Z, liste par paquet), tools/poids.py, tests/poids.html, test_paquets.
 3. Écrans rarement ouverts hors de start.js (ci-dessus) : d'abord une liste commune des sources pour les pages de test.
+
+## Budget France (07.12 nuit, /entretien poids ; rapport tools/archive/entretien_poids_fr_07-12.md)
+
+Constat sur master 8661d69 (après l'enrichissement France et la passe lycée FR 2 du 07.12) : la Suisse passe (reste 1 à 3 Ko),
+la France dépasse : fr6 −12, fr7 −16, fr8 −19, fr9 −27, fr10 −9, fr11 −23, fr12 −29 Ko (premier chargement, gzip).
+Règle appliquée : **aucun plafond relevé** ; seul ce qui ne sert pas au premier chargement français est sorti.
+
+**Méthode (crible)** : pour chaque morceau candidat, empreinte des classes françaises sans ce morceau (questions, leçons, registres
+de la classe, sujets RICH ; mêmes règles que `tools/poids.py ordre`), puis contrôle de lecture du code pour ce que l'empreinte ne
+voit pas (écrans : référentiels, visualisations, rappels). 41 morceaux suisses testés pour le lycée : **tous servent à la France**
+(sujets RICH de 9e–11e et du Collège choisis par richChapter, leçons actives act_*, défis PROBX, formes VAR/VARX, COMPS, HINTS…),
+sauf les référentiels (et, invisibles pour l'empreinte mais utilisés à l'écran : lessons2.js@2, visu.js@1/2/4, gardés). Les fichiers
+fr_* entiers servent tous (au collège comme au lycée).
+
+**Retiré** (`build.py` RETIRE_FR_0712 ; empreinte identique aux sources pour fr6 à fr12, premier écran et après le paquet x) :
+- `ref_matu.js` et `ref_mp.js` : France entière (Referentiel n'applique MATU / MP qu'aux profils suisses) ;
+- lignes et liens du lycée de `REF_FR` (morceau `ref_fr.js@1`, tools/ref_fr.py) : collège français (6e–3e n'affichent que 6 à 9).
+
+| Premier chargement (Ko gzip) | Avant (master) | Après | Plafond | Reste |
+|---|---|---|---|---|
+| fr6 / fr7 / fr8 / fr9 | 1'682 / 1'720 / 1'754 / 1'787 | 1'659 / 1'697 / 1'731 / 1'763 | 1'670 / 1'704 / 1'735 / 1'760 | 11 / 7 / 4 / **−3** |
+| fr10 / fr11 / fr12 | 2'075 / 2'079 / 2'078 | 2'061 / 2'065 / 2'064 | 2'066 / 2'056 / 2'049 | 5 / **−9** / **−15** |
+| Suisse (11 classes), nouvel élève | — | identiques (+4 octets gzip : table du chargeur dans index.html) | — | 1 à 3 |
+
+**Reste à décider (enseignant)** : 3 Ko (3e), 9 Ko (1re), 15 Ko (Tle). Pistes, aucune « sans effet » :
+1. REF_FORMES.MATU (≈ 4 Ko) hors de France : possible, mais le morceau coupe un segment commun (Suisse : même code, découpage
+   différent, ± 1 Ko) ou sort aussi de 9e–11e (−4 Ko pour elles) ;
+2. lignes du collège de REF_FR et ref_fr.js à la demande (« Mes compétences », grille Je sais… de la préparation) : chantier,
+   ces écrans deviennent asynchrones ;
+3. formes françaises de niveau 3–4 ou reprises (fr6–fr4 en 3e : 120 Ko) à la demande : Engine.make est synchrone, change le
+   comportement (chantier moteur) ;
+4. découper les fichiers fr_* (fr_college, fr_3e, fr_fin, fr_trous) par classe, comme le 02.12 pour la Suisse : 1 journée ;
+5. budget propre au lycée français (décision explicite, notée dans le tableau « Décisions »).

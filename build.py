@@ -213,6 +213,18 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France
     "lessons2.js@4": ["FRc", "FRl"],  # idem, 2e–4e Collège
 }
+# 07.12 nuit (/entretien poids France ; rapport tools/archive/entretien_poids_fr_07-12.md) : contenu SUISSE retiré du premier
+# chargement des classes françaises (FRc → 6e–3e, FRl → 2nde–Tle), choisi par empreinte (tools/poids.py ordre : questions,
+# leçons, registres de la classe, sujets RICH identiques aux sources) ; les classes suisses chargent exactement les mêmes
+# fichiers qu'avant. Plafonds de tests/poids.html NON relevés.
+RETIRE_FR_0712 = {
+    "ref_matu.js": ["FRc", "FRl"],  # référentiel du Collège de Genève : « Mes compétences » d'un profil France lit REF_FR seulement
+    "ref_mp.js": ["FRc", "FRl"],    # référentiel MP (src/referentiel.js : SYS.MP ne s'applique qu'à un profil CH MP)
+    "ref_fr.js@1": ["FRc"],         # lignes du lycée de REF_FR (tools/ref_fr.py) : 6e–3e n'affichent que les années 6 à 9
+}
+for _f, _sans in RETIRE_FR_0712.items():
+    assert _f not in RETIRE_0212, _f
+    RETIRE_0212[_f] = list(_sans)
 for _v in RETIRE_0212.values():  # 03.12 soir : la 6e française (FR6) perd les mêmes morceaux que le collège français
     if "FRc" in _v: _v.extend(["FR6", "FR5", "FR4", "FR3"])
     if "FRl" in _v: _v.extend(["FR10", "FR11", "FR12"])  # 04.12 après-midi : la 2nde française perd les mêmes morceaux que le lycée français

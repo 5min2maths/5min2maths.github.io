@@ -122,9 +122,16 @@ def main():
           "const REF_FR = {\n  niv: [\"attendu\", \"automatisme\"],\n"
           "  th: " + json.dumps(th, ensure_ascii=False) + ",\n"
           "  no: " + json.dumps(no, ensure_ascii=False) + ",\n"
-          "  c: [\n" + ",\n".join("    " + json.dumps(d, ensure_ascii=False) for d in data) + "\n  ],\n"
+          "  c: [\n" + ",\n".join("    " + json.dumps(d, ensure_ascii=False) for d in data if d[5] <= 9) + "\n  ],\n"
           "  // item → notions de l'app qui l'entraînent (items non saisissables : aucune, « travaillé en classe »)\n"
-          "  q: " + json.dumps({x["show"]: x["links"] for x in xs if x["links"]}, ensure_ascii=False, separators=(",", ":")) + ",\n};\n")
+          "  q: " + json.dumps({x["show"]: x["links"] for x in xs if x["links"] and x["grade"] <= 9}, ensure_ascii=False, separators=(",", ":")) + ",\n};\n"
+          # 07.12 nuit (/entretien poids France) : lignes du lycée (2nde–Tle) dans un morceau à part (build.py : RETIRE_FR_0712,
+          # « ref_fr.js@1 » retiré du collège français : 6e–3e n'affichent jamais le lycée). Même tableau REF_FR.c, même ordre.
+          "// @paquet - (07.12 nuit, /entretien poids France : lignes du lycée, 2nde–Tle ; pas chargées en 6e–3e, build.py RETIRE_FR_0712)\n"
+          "REF_FR.c.push(\n" + ",\n".join("  " + json.dumps(d, ensure_ascii=False) for d in data if d[5] > 9) + "\n);\n"
+          "Object.assign(REF_FR.q, " + json.dumps({x["show"]: x["links"] for x in xs if x["links"] and x["grade"] > 9}, ensure_ascii=False, separators=(",", ":")) + ");\n")
+    assert sorted(xs, key=lambda x: x["grade"] > 9) == xs, "items du lycée après ceux du collège (ordre des clés de REF_FR.q)"
+    assert sorted(data, key=lambda d: d[5] > 9) == data, "lignes du lycée après celles du collège (ordre de REF_FR.c)"
     assert not any("//" in l for l in js.splitlines() if not l.lstrip().startswith("//")), "« // » au milieu d'une ligne"
     OUT.write_text(js, encoding="utf-8")
     print(f"{OUT.relative_to(ROOT)} : {len(xs)} items, {sum(bool(x['links']) for x in xs)} rattachés à des questions")
