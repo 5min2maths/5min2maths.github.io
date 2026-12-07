@@ -156,6 +156,10 @@ try {
   ok(frLocal("Calcule \\(3 \\cdot 4\\).") === "Calcule \\(3 \\times 4\\).", "× en France : " + frLocal("Calcule \\(3 \\cdot 4\\)."));
   ok(/\\cdot/.test(frLocal("\\(\\vec{u} \\cdot \\vec{v} = 0\\)")), "produit scalaire gardé");
   ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 4) : « ≈ » devant une valeur exacte devient « = » ; jamais devant une vraie valeur approchée */
+  for (const [a, b] of [["\\(BC = 3 \\cdot \\frac{15}{5} \\approx 9\\ \\text{m}\\)", "="], ["\\(\\sqrt{225} \\approx 15\\)", "="], ["90 : 3,6 ≈ 25 m/s", "="], ["\\(\\frac{5{,}79 \\cdot 10^{7}}{3 \\cdot 10^{5}} \\approx 193\\)", "="],
+    ["\\(\\sqrt{2} \\approx 1{,}41\\)", "≈"], ["\\(\\pi \\cdot 4 \\approx 12{,}57\\)", "≈"], ["7 ÷ 3 ≈ 2,33 h", "≈"], ["\\(r \\approx 5\\)", "≈"]]) {
+    const r = exactEq(a); ok(b === "=" ? !/approx|≈/.test(r) : /approx|≈/.test(r), "exactEq « " + a + " » → « " + r + " »"); }
   /* 07.12 nuit (testeur leçons FR, n° 2, pscal3d) : produit scalaire de deux n-uplets de coordonnées, point gardé ; produit de nombres, × */
   { const a = frLocal("\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 \\cdot 1\\)"), b = frLocal("Que vaut (1 ; 2 ; 2) · (2 ; 0 ; −1) ? 1 · 2 + 2 · 0");
     ok(/\) \\cdot \(/.test(a) && /2 \\times 1/.test(a), "n-uplets (TeX) : " + a);
