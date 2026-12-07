@@ -1658,6 +1658,9 @@ function frDefis(G) {
   C5.filtre6 = ["Deux critères, minimum sous un critère, un critère, total", "« ou », choix, total, un critère", "Budget, écart, trois critères, choix"];
 
   /* ---------- registres : niveaux de 5e (VARX), TECH et COMPS de 5e (accesseurs) ---------- */
+  /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 5e (remobilisation, prérequis) sans
+     formes de la 5e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
+  for (const id of ["decarr", "decread", "utemps", "deccomp", "ordgr"]) if (GEN[id] && !L5[id]) reprise(id);
   globalThis.NOFR5 = (id, lv) => (L5[id] && L5[id][lv] ? L5[id][lv]() : null);
   globalThis.TECH5 = T5; globalThis.COMPS5 = C5; /* 04.12 : lus par le morceau « fr4 » (notions reprises en 4e) */
   globalThis.PRETFR5 = (globalThis.PRETFR5 || []).concat(Object.keys(L5).filter((id) => GEN[id]));
@@ -2135,6 +2138,9 @@ function frDefis(G) {
 
   /* ---------- registres : niveaux de 4e (VARX), TECH et COMPS de 4e (accesseurs) ; notions retirées du catalogue de 4e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 8: ["cercthales", "milieux"] }); /* droite des milieux : programme 2026 de 4e ; cercle de Thalès et tangente : hors programme 2019 ; ratio remis le 04.12 après-midi (programme 2020) */
+  /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 4e (remobilisation, prérequis) sans
+     formes de la 4e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
+  for (const id of ["aire3", "prio", "aire2", "divcrit", "vitesse", "uvol", "parenth", "echelle6", "decprob", "decdiv", "angtri", "proba6", "decmul", "angles", "deccomp", "perim", "decarr", "mediatrice", "cercle6", "volpave", "utemps", "ulong", "multdiv", "uaire", "symax", "proptab", "filtre6", "disque", "bissec6", "angtype", "motifs", "decread", "decadd"]) if (GEN[id] && !L4[id]) reprise(id);
   globalThis.NOFR4 = (id, lv) => (L4[id] && L4[id][lv] ? L4[id][lv]() : null);
   globalThis.TECH4 = T4; globalThis.COMPS4 = C4; /* 04.12 : lus par le morceau « fr3 » (notions reprises en 3e) */
   globalThis.PRETFR4 = (globalThis.PRETFR4 || []).concat(Object.keys(L4).filter((id) => GEN[id]));
@@ -2616,6 +2622,9 @@ function frDefis(G) {
   reprise("monomes", { 2: B3("monomes", 3).concat([monoAire]), 3: B3("monomes", 3).concat([monoAire]) }, [["Aire, volume en monômes", ["aire-monome", "volume-monome"]]]);
   reprise("pythrec"); reprise("carres"); reprise("eqfrac"); reprise("racenc"); reprise("pythfig");
 
+  /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
+     formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
+  for (const id of ["ordgr", "utemps", "symax", "multdiv", "fracrep", "fracconv", "decread", "deccomp", "angtype", "volpave", "vol", "vitesse", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "echelle6", "disque", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "angles", "aire3", "aire2", "aire1"]) if (GEN[id] && !L3[id]) reprise(id);
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
   globalThis.NOFR3 = (id, lv) => (L3[id] && L3[id][lv] ? L3[id][lv]() : null);
