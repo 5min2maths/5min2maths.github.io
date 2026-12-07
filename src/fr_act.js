@@ -413,7 +413,12 @@ function frDefis(G) {
   const intercalerCompte = (lv) => () => { if (lv === 2) { const a = ri(20, 89) / 10; return V("Combien y a-t-il de nombres à deux chiffres après la virgule strictement compris entre " + M(N(a)) + " et " + M(N(r6(a + 0.1))) + " ?", 9, "Ce sont " + M(N(r6(a + 0.01))) + ", …, " + M(N(r6(a + 0.09))) + " : 9 nombres.", "intercaler-compte", [], [TR(10, "« Strictement » : les deux bornes ne comptent pas."), TR(11, "Les bornes ne comptent pas.")]); }
     const a = ri(20, 50) / 10 + 0.05, b = r6(a + ri(15, 35) / 10), lo = Math.ceil(r6(a * 10 + 1e-9)), hi = Math.floor(r6(b * 10 - 1e-9)), v = hi - lo + 1;
     return V("Combien y a-t-il de nombres avec un seul chiffre après la virgule strictement compris entre " + M(N(r6(a))) + " et " + M(N(b)) + " ?", v, "Ce sont " + M(N(lo / 10)) + ", " + M(N((lo + 1) / 10)) + ", …, " + M(N(hi / 10)) + " : de " + lo + " à " + hi + " dixièmes, soit " + M(v) + " nombres.", "intercaler-compte3", [GR("Premier nombre ?", lo / 10, M(N(lo / 10)) + ".")], [TR(v + 1, "Compte de " + lo + " à " + hi + " : " + (hi - lo + 1) + " nombres."), TR(Math.round((b - a) * 10), "Écris le premier et le dernier, puis compte.")]); };
-  add("deccomp", 1, [gen("deccomp", 1, "comparer"), graduee(0.1, 1), milieu, plusGrand]);
+  /* 07.12 (enrichissement, automatismes de 6e : « nombre qui suit », ajouter un dixième ou un centième) */
+  const plusRang7 = () => { const [r, st, nm] = pk([[0.1, 10, "un dixième"], [0.01, 100, "un centième"], [0.1, 10, "un dixième"]]), u = ri(1, 19), x = r6(u + (st === 10 ? 0.9 + ri(1, 9) / 100 : 0.09 + ri(1, 8) / 10)), v = r6(x + r), pl = R.rand() < 0.5;
+    const y = pl ? v : r6(x - r);
+    return V("Quel nombre obtient-on en " + (pl ? "ajoutant " + nm + " à " : "retirant " + nm + " à ") + M(N(x)) + " ?", y, M(N(x) + (pl ? " + " : " - ") + N(r) + " = " + N(y)) + (pl ? " : le chiffre des " + (st === 10 ? "dixièmes" : "centièmes") + " passe à 10, il y a une retenue." : "."), "plus-rang",
+      [GR((nm === "un dixième" ? "Un dixième" : "Un centième") + " s'écrit ?", r, M(N(r)) + ".")], [TR(r6(pl ? x + r / 10 : x - r / 10), "Vérifie le rang : " + nm + ", c'est " + N(r).replace("{,}", ",") + "."), TR(r6(pl ? x + 1 : x - 1), "On ajoute " + nm + ", pas une unité.")]); };
+  add("deccomp", 1, [gen("deccomp", 1, "comparer"), graduee(0.1, 1), milieu, plusGrand, plusRang7]);
   add("deccomp", 2, [gen("deccomp", 2, "ranger"), graduee(0.01, 2), intercalerCompte(2), plusGrand]);
   add("deccomp", 3, [gen("deccomp", 3, "intercaler"), graduee3, rangerDecr, intercalerCompte(3)]);
   T6.deccomp = [["Comparer, ranger des nombres décimaux", ["comparer", "ranger*", "plus-grand-liste"]], ["Intercaler, encadrer", ["milieu", "intercaler*"]], ["Demi-droite graduée", ["graduee*"]]];
@@ -473,7 +478,12 @@ function frDefis(G) {
     return V("Dans une division euclidienne, le diviseur est " + d + ", le quotient " + q + " et le reste " + r + ". Quel est le dividende ?", a, "Dividende = diviseur × quotient + reste : " + M(d + " \\times " + q + " + " + r + " = " + N(a)) + ".", "dividende", [GR(M(d + " \\times " + q) + " ?", d * q, M(N(d * q)) + ".")], [TR(d * q, "N'oublie pas d'ajouter le reste."), TR(d * q - r, "On AJOUTE le reste.")]); };
   const mixte = () => { const d = pk([3, 4, 5, 6, 7, 8]), e = ri(3, 12), r = ri(1, d - 1), n = d * e + r;
     return V("Écris " + M(Fr(n, d)) + " sous forme de nombre mixte : " + M(Fr(n, d) + " = \\ldots + " + Fr("r", d)) + ". Quelle est la partie entière ?", e, "Division euclidienne : " + M(n + " = " + d + " \\times " + e + " + " + r) + ", donc " + M(Fr(n, d) + " = " + e + " + " + Fr(r, d)) + ".", "mixte", [], [TR(r, "C'est le reste (numérateur de la partie fractionnaire)."), TR(e + 1, "Le reste doit être plus petit que " + d + ".")]); };
-  add("multdiv", 1, [gen("multdiv", 1, "multiple"), divE(1, "r"), divE(1, "q"), bouquets(1)]);
+  /* 07.12 (automatismes : critères de divisibilité par 2, 5 et 10, 6e) */
+  const crit2510 = () => { const k = pk([2, 5, 10]), L = sh(Array.from({ length: 6 }, (_, i) => ri(11, 499) * (i < 2 ? 1 : 1) + 0)).map((x, i) => (i < 2 ? x - (x % k) : x)); const v = L.filter((x) => x % k === 0).length; if (!v || v === 6) return null;
+    return V("Combien de ces nombres sont divisibles par " + k + " : " + L.map((x) => M(x)).join(" ; ") + " ?", v,
+      (k === 2 ? "Divisible par 2 : le chiffre des unités est 0, 2, 4, 6 ou 8" : k === 5 ? "Divisible par 5 : le chiffre des unités est 0 ou 5" : "Divisible par 10 : le chiffre des unités est 0") + ". Ici : " + L.filter((x) => x % k === 0).join(", ") + ".", "criteres-2-5-10",
+      [], [TR(L.filter((x) => (k === 10 ? x % 5 === 0 : k === 5 ? x % 10 === 0 : x % 4 === 0)).length, k === 10 ? "Divisible par 10 : le chiffre des unités est 0 (5 ne suffit pas)." : k === 5 ? "Le chiffre des unités peut être 0 OU 5." : "Il suffit que le nombre soit pair.")]); };
+  add("multdiv", 1, [gen("multdiv", 1, "multiple"), divE(1, "r"), divE(1, "q"), bouquets(1), crit2510]);
   add("multdiv", 2, [gen("multdiv", 2, "diviseurs"), divE(2, "q"), bouquets(2), minutes]);
   add("multdiv", 3, [gen("multdiv", 3, "multiples-compte"), bus, dividende, mixte, divE(2, "r")]);
   T6.multdiv = [["Multiples et diviseurs", ["multiple", "diviseurs", "multiples-compte"]], ["Division euclidienne (quotient, reste, dividende, nombre mixte)", ["div-*", "dividende", "mixte"]], ["Problèmes de division euclidienne (partage, regroupement, durées)", ["bouquets*", "bus", "minutes"]]];
@@ -496,7 +506,12 @@ function frDefis(G) {
     return V(k + " kg de pommes coûtent " + M(N(t)) + " €. Quel est le prix d'un kilogramme (en €) ?", u, M(N(t) + " \\div " + k + " = " + N(u)) + " €.", "prixkg", [], [TR(r6(t * k), "Retour à l'unité : on divise par " + k + ".")]); };
   const aireDm = () => { const a = ri(21, 49) / 10, b = ri(11, 29) / 10, v = r6(a * b);
     return V("Un rectangle mesure " + M(N(a) + "\\ \\text{dm}") + " sur " + M(N(b) + "\\ \\text{dm}") + ". Calcule son aire en " + M("\\text{dm}^2") + ".", v, M(N(a) + " \\times " + N(b) + " = " + N(v)) + " dm² (en cm : " + M(Math.round(a * 10) + " \\times " + Math.round(b * 10) + " = " + N(Math.round(a * 10) * Math.round(b * 10))) + " cm²).", "aire-dm", [GR("Ordre de grandeur (arrondis à l'unité) ?", Math.round(a) * Math.round(b), M(Math.round(a) * Math.round(b)) + ".")], [TR(r6(2 * (a + b)), "C'est le périmètre."), TR(r6(Math.round(a * 10) * Math.round(b * 10)), "Ce résultat est en cm².")]); };
-  add("decprob", 1, [gen("decprob", 1, "fois"), rendu, part, nbParts]);
+  /* 07.12 (automatismes : « de plus », « de moins ») */
+  const dePlus7 = () => { const [a, b] = pk([["Léa", "Tom"], ["Inès", "Hugo"], ["Nina", "Paul"], ["Jade", "Malo"]]), x = ri(500, 2500) / 100, d = ri(110, 690) / 100, pl = R.rand() < 0.5, y = r6(pl ? x + d : x - d), t = r6(x + y); if (y <= 1) return null;
+    return V(b + " a " + M(N(x) + "\\ \\text{€}") + " dans sa tirelire. " + a + " a " + M(N(d) + "\\ \\text{€}") + (pl ? " de plus" : " de moins") + " que " + b + ". Combien ont-ils à eux deux (en €) ?", t,
+      a + " a " + M(N(x) + (pl ? " + " : " - ") + N(d) + " = " + N(y)) + " € ; ensemble : " + M(N(x) + " + " + N(y) + " = " + N(t)) + " €.", "de-plus",
+      [GR("Combien a " + a + " (en €) ?", y, M(N(y)) + " €.")], [TR(y, "C'est ce que possède " + a + " ; on demande le total des deux."), TR(r6(x + d), pl ? "Il faut encore ajouter ce que possède " + b + "." : "« De moins » : on retranche."), TR(r6(2 * x + (pl ? -d : d)), pl ? "« De plus » : on ajoute." : "« De moins » : on retranche.")]); };
+  add("decprob", 1, [gen("decprob", 1, "fois"), rendu, part, nbParts, dePlus7]);
   add("decprob", 2, [gen("decprob", 2, "taxi"), verresCl, coupon, tissu]);
   add("decprob", 3, [gen("decprob", 3, "corde"), prixkg, aireDm, nbParts, rendu]);
   T6.decprob = [["Multiplier (prix, aire, quantité)", ["fois", "tissu", "aire-dm"]], ["Diviser : une part, un nombre de parts", ["part", "nb-parts", "verres-cl", "coupon", "prixkg"]], ["Problèmes en plusieurs étapes", ["taxi", "corde", "rendu"]]];
@@ -518,7 +533,11 @@ function frDefis(G) {
     return QN("Range dans l'ordre croissant : " + L.map((x) => M(x[2])).join(" ; ") + ". Quel nombre est en " + p + "e position ? (tape une fraction ou un entier)", s[p - 1][0] / s[p - 1][1], "Ordre croissant : " + s.map((x) => M(x[2])).join(" < ") + " (compare à 1, puis écris en nombre mixte).", { ctx: "ranger-mixte", canon: fS(s[p - 1][0] / s[p - 1][1]), traps: [TR(L.slice().sort((a, b) => b[0] / b[1] - a[0] / a[1])[p - 1][0] / L.slice().sort((a, b) => b[0] / b[1] - a[0] / a[1])[p - 1][1], "Croissant : du plus petit au plus grand.")] }); };
   const intercFr = () => { const d = pk([4, 5, 6, 8, 10]), a = ri(1, d - 1), b = ri(1, 2), v = b * d - a - 1;
     return V("Combien y a-t-il de fractions de dénominateur " + d + " strictement comprises entre " + M(Fr(a, d)) + " et " + M(b) + " ?", v, M(b + " = " + Fr(b * d, d)) + " : ce sont " + M(Fr(a + 1, d)) + ", …, " + M(Fr(b * d - 1, d)) + ", soit " + M(v) + " fractions.", "intercaler", [GR("Écris " + b + " avec le dénominateur " + d + " : numérateur ?", b * d, M(Fr(b * d, d)) + ".")], [TR(v + 1, "« Strictement » : les bornes ne comptent pas."), TR(b * d - a, "Compte de " + (a + 1) + " à " + (b * d - 1) + ".")]); };
-  add("fracrep", 1, [gen("fracrep", 1, "ranger-meme"), memeNum, encFr(1), gradFr(1)]);
+  /* 07.12 (automatismes : comparer une fraction à 1, compter les fractions plus grandes que 1) */
+  const cmpUn7 = () => { const L = sh(Array.from({ length: 5 }, () => { const d = ri(2, 12); return [ri(1, 2 * d), d]; }).filter((f) => f[0] !== f[1])); if (L.length < 4) return null; const v = L.filter((f) => f[0] > f[1]).length; if (!v || v === L.length) return null;
+    return V("Combien de ces fractions sont plus grandes que 1 : " + L.map((f) => M(Fr(f[0], f[1]))).join(" ; ") + " ?", v, "Une fraction est plus grande que 1 quand son numérateur est plus grand que son dénominateur : " + L.filter((f) => f[0] > f[1]).map((f) => M(Fr(f[0], f[1]))).join(", ") + ".", "comparer-1",
+      [], [TR(L.length - v, "On compte celles dont le numérateur est PLUS GRAND que le dénominateur."), TR(L.filter((f) => f[0] >= f[1] - 1).length, "Compare le numérateur au dénominateur.")]); };
+  add("fracrep", 1, [gen("fracrep", 1, "ranger-meme"), memeNum, encFr(1), gradFr(1), cmpUn7]);
   add("fracrep", 2, [gen("fracrep", 2, "compare-multiple"), cmp1, gradFr(2), mixte]);
   add("fracrep", 3, [gen("fracrep", 3, "encadrer-grand"), cmpDemi, rangerMixte, intercFr]);
   T6.fracrep = [["Comparer deux fractions (même dénominateur, même numérateur, à 1, à ½)", ["ranger-meme", "meme-num", "compare-*"]], ["Encadrer par deux entiers, nombre mixte, intercaler", ["encadrer*", "mixte", "intercaler"]], ["Demi-droite graduée, ranger fractions et nombres mixtes", ["graduee*", "ranger-mixte"]]];
@@ -542,7 +561,12 @@ function frDefis(G) {
     return V("Complète : " + M(Fr(a * k, "\\ldots") + " = " + Fr(a, b) + " = " + Fr("\\ldots", b * m)) + ". Donne la somme des deux nombres manquants.", b * k + a * m, M(Fr(a * k, b * k) + " = " + Fr(a, b) + " = " + Fr(a * m, b * m)) + " : " + M(b * k + " + " + a * m + " = " + (b * k + a * m)) + ".", "chaine", [GR("Premier nombre manquant ?", b * k, M(b * k) + "."), GR("Second ?", a * m, M(a * m) + ".")], []); };
   const compter = () => { const [a, b] = pk([[2, 3], [3, 4], [2, 5], [1, 6]]), lo = ri(10, 20), hi = lo + ri(15, 30), v = Math.floor(hi / b) - Math.floor((lo - 1) / b);
     return V("Combien de fractions égales à " + M(Fr(a, b)) + " ont un dénominateur compris entre " + lo + " et " + hi + " (bornes comprises) ?", v, "Les dénominateurs sont les multiples de " + b + " entre " + lo + " et " + hi + " : il y en a " + M(v) + ".", "compter", [], [TR(hi - lo + 1, "Seuls les multiples de " + b + " conviennent.")]); };
-  add("fracsimp", 1, [gen("fracsimp", 1, "amplifier"), trouNum, simplifier(1), den100]);
+  /* 07.12 (automatismes : reconnaître des fractions égales, l'intrus) */
+  const intrusFr7 = () => { const [a, b] = pk([[3, 4], [2, 3], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8]]), ks = sh([2, 3, 4, 5, 6]).slice(0, 3), bad = pk([[a * ks[0] + 1, b * ks[0]], [a * ks[1], b * ks[1] + 1], [a + 2, b + 2], [a + ks[2], b + ks[2]]]); /* erreurs types : ±1 d'un seul côté, même nombre AJOUTÉ en haut et en bas */
+    const opts = sh(ks.map((k) => [M(Fr(a * k, b * k)), false]).concat([[M(Fr(bad[0], bad[1])), true]]));
+    return choose("Trois de ces fractions sont égales à " + M(Fr(a, b)) + ". Laquelle n'est pas égale à " + M(Fr(a, b)) + " ?", opts.map((o) => [o[0], o[1], o[1] ? "" : "Multiplie le numérateur et le dénominateur de " + a + "/" + b + " par le même nombre : tu la retrouves."]),
+      M(Fr(bad[0], bad[1])) + " n'est pas égale à " + M(Fr(a, b)) + " : on ne passe pas de " + a + " à " + bad[0] + " et de " + b + " à " + bad[1] + " en multipliant par le même nombre.", "intrus"); };
+  add("fracsimp", 1, [gen("fracsimp", 1, "amplifier"), trouNum, simplifier(1), den100, intrusFr7]);
   add("fracsimp", 2, [gen("fracsimp", 2, "simplifier-par"), trouDen, parmi, decFrac]);
   add("fracsimp", 3, [gen("fracsimp", 3, "dec-frac3"), chaineFr, simplifier(3), compter]);
   T6.fracsimp = [["Égalités de fractions à compléter", ["amplifier", "trou-*", "chaine"]], ["Simplifier une fraction", ["simplifier*"]], ["Reconnaître des fractions égales ; décimal ↔ fraction", ["den100", "parmi", "dec-frac*", "compter"]]];
@@ -674,7 +698,12 @@ function frDefis(G) {
     return V("Dans un tableau de proportionnalité, " + M(N(a)) + " correspond à " + M(N(b)) + ". Quel est le coefficient de proportionnalité ?", k, M(N(b) + " \\div " + N(a) + " = " + N(k)) + " (vérifie : " + M(N(a) + " \\times " + N(k) + " = " + N(b)) + ").", "coef-dec", [], [TR(r6(a / b), "On cherche le nombre par lequel on multiplie " + N(a).replace("{,}", ",") + ".")]); };
   const intrus = () => { const k = ri(3, 8), xs = [2, 3, 5, 7], ys = xs.map((x) => x * k), j = ri(1, 3); ys[j] += pk([1, 2]);
     return V("Dans ce tableau, une seule valeur de la 2e ligne empêche la proportionnalité : " + M("\\begin{array}{|c|c|c|c|} \\hline " + xs.join(" & ") + " \\\\ \\hline " + ys.join(" & ") + " \\\\ \\hline \\end{array}") + ". Quelle devrait être cette valeur ?", xs[j] * k, "Coefficient : " + M(ys[0] + " \\div 2 = " + k) + " ; " + M(xs[j] + " \\times " + k + " = " + xs[j] * k) + " (et non " + ys[j] + ").", "intrus", [GR("Coefficient ?", k, M(k) + ".")], [TR(ys[j], "C'est la valeur fausse ; donne la bonne.")]); };
-  add("proptab", 1, [gen("proptab", 1, "coef-prix"), complete(1), reconnaitre(1), gen("proptab", 3, "complete-g")]);
+  /* 07.12 (automatismes : utiliser la proportionnalité par addition des colonnes) */
+  const addCol7 = () => { const k = pk([1.5, 2.5, 3, 4, 5, 6, 0.5]), a = ri(2, 8), b = ri(2, 9); if (a === b) return null; const [it, un] = pk([["kg de pommes", "€"], ["paquets de gâteaux", "€"], ["litres de peinture", "m² peints"], ["tours de piste", "km"]]);
+    return V("Le prix (ou la quantité obtenue) est proportionnel au nombre de " + it + " : " + a + " " + it + " → " + M(N(r6(a * k))) + " " + un + " ; " + b + " " + it + " → " + M(N(r6(b * k))) + " " + un + ". Sans calculer le coefficient, combien pour " + (a + b) + " " + it + " (en " + un + ") ?", r6((a + b) * k),
+      M((a + b) + " = " + a + " + " + b) + " : on additionne les deux valeurs, " + M(N(r6(a * k)) + " + " + N(r6(b * k)) + " = " + N(r6((a + b) * k))) + " " + un + ".", "addition-colonnes",
+      [GR(M(a + " + " + b) + " = ?", a + b, M(a + b) + ".")], [TR(r6(a * k * b * k), "On additionne les colonnes, on ne multiplie pas."), TR(r6(Math.abs(b - a) * k), "Il s'agit de " + (a + b) + " = " + a + " + " + b + ".")]); };
+  add("proptab", 1, [gen("proptab", 1, "coef-prix"), complete(1), reconnaitre(1), gen("proptab", 3, "complete-g"), addCol7]);
   add("proptab", 2, [gen("proptab", 2, "coef"), completeAdd, reconnaitre(2), coefUnite]);
   add("proptab", 3, [complete(3), intrus, coefDec, reconnaitre(3)]);
   T6.proptab = [["Coefficient de proportionnalité", ["coef*"]], ["Compléter un tableau (coefficient, linéarité)", ["complete*", "intrus"]], ["Reconnaître un tableau de proportionnalité", ["reconnaitre*"]]];
@@ -700,7 +729,16 @@ function frDefis(G) {
     return V("Une photo de " + a + " cm sur " + b + " cm est entourée d'un cadre de " + e + " cm de large tout autour. Quelle est l'aire du cadre seul (en cm²) ?", v, "Grand rectangle : " + M((a + 2 * e) + " \\times " + (b + 2 * e) + " = " + (a + 2 * e) * (b + 2 * e)) + " cm² ; photo : " + M(a * b) + " cm² ; cadre : " + M(v) + " cm².", "cadre", [GR("Dimensions extérieures : longueur (cm) ?", a + 2 * e, M(a + 2 * e) + " cm.")], [TR((a + e) * (b + e) - a * b, "Le cadre ajoute " + e + " cm de CHAQUE côté."), TR((a + 2 * e) * (b + 2 * e), "Retire l'aire de la photo.")]); };
   const agrandir = () => { const k = pk([2, 3]), c = ri(3, 8);
     return V("On multiplie par " + k + " la longueur du côté d'un carré de " + c + " cm. Par combien son aire est-elle multipliée ?", k * k, "Ancienne aire : " + M(c * c) + " ; nouvelle : " + M((k * c) + " \\times " + (k * c) + " = " + k * k * c * c) + " : " + M(k * k) + " fois plus.", "agrandir", [], [TR(k, "Les DEUX dimensions sont multipliées par " + k + "."), TR(2 * k, "Calcule les deux aires.")]); };
-  add("aire1", 1, [gen("aire1", 1, "carre", /carré/), rectA(1), coteCarre, composeL(1)]);
+  /* 07.12 (automatismes : aire par dénombrement de carreaux, comparer deux aires) */
+  const carreaux7 = () => { const c = ri(5, 14), h = 2 * ri(1, 4), u = pk([1, 1, 2]), v = (c + h / 2) * u * u;
+    return V("Sur un quadrillage dont les carreaux ont " + u + " cm de côté, une figure recouvre exactement " + c + " carreaux entiers et " + h + " demi-carreaux. Quelle est son aire (en cm²) ?", v,
+      "Deux demi-carreaux font un carreau : " + M(c + " + " + h + " \\div 2 = " + (c + h / 2)) + " carreaux" + (u > 1 ? ", chacun de " + M(u + " \\times " + u + " = " + u * u) + " cm² : " + M((c + h / 2) + " \\times " + u * u + " = " + v) : "") + " cm².", "carreaux",
+      [GR("Combien de carreaux entiers font les " + h + " demi-carreaux ?", h / 2, M(h / 2) + ".")], [TR((c + h) * u * u, "Un demi-carreau compte pour une moitié."), TR(c + h / 2, u > 1 ? "Un carreau mesure " + u * u + " cm², pas 1 cm²." : "Recompte.")]); };
+  const cmpAires7 = () => { let a, b, c; do { a = ri(3, 12); b = ri(2, 9); c = ri(3, 10); } while (a === b || a * b === c * c || Math.abs(a * b - c * c) > 12);
+    const r = a * b > c * c ? 1 : 2;
+    return choose("Un rectangle de " + a + " cm sur " + b + " cm et un carré de " + c + " cm de côté : lequel a la plus grande aire ?", [["Le rectangle", r === 1, "Calcule les deux aires."], ["Le carré", r === 2, "Calcule les deux aires."]],
+      "Rectangle : " + M(a + " \\times " + b + " = " + a * b) + " cm² ; carré : " + M(c + " \\times " + c + " = " + c * c) + " cm². " + (r === 1 ? "Le rectangle" : "Le carré") + " a la plus grande aire.", "comparer-aires"); };
+  add("aire1", 1, [gen("aire1", 1, "carre", /carré/), rectA(1), coteCarre, composeL(1), carreaux7, cmpAires7]);
   add("aire1", 2, [rectA(2), largeur, composeL(2), comparerA]);
   add("aire1", 3, [gen("aire1", 3, "parquet", /€/, /triangle|disque|cercle/), perimAire, carrePerim, cadre, agrandir]);
   T6.aire1 = [["Aire du carré, du rectangle", ["carre", "rect*", "comparer", "agrandir"]], ["Retrouver une dimension", ["cote", "largeur", "perimetre-aire", "carre-perim"]], ["Figures composées, problèmes", ["compose*", "parquet", "cadre"]]];
@@ -1008,8 +1046,16 @@ function frDefis(G) {
     return V("Sans calculatrice : " + M(N(h) + U("h")) + ", combien de minutes ?", m, M(N(h) + " \\times 60 = " + m) + " min.", "duree", [], [TR(Math.round(h * 100), "Une heure compte 60 minutes, pas 100."), TR(r6(h * 10), "Multiplie par 60.")].filter((t) => t.v !== m)); };
   const fois001 = () => { const a = pk([ri(120, 980), ri(12, 98) + ri(1, 9) / 10]), k = pk([[0.01, 100], [0.1, 10]]), v = r6(a * k[0]);
     return V("Sans calculatrice : calcule " + M(N(a) + " \\times " + N(k[0])) + ".", v, "Multiplier par " + M(N(k[0])) + ", c'est diviser par " + k[1] + " : " + M(N(a) + " \\div " + k[1] + " = " + N(v)) + ".", "fois" + k[1] + "b", [], [TR(r6(a * k[1]), "Multiplier par " + D6(k[0]) + " rend le nombre plus PETIT.")]); };
-  add("automat", 1, [old("automat", 1, ["table"]), old("automat", 1, ["trou"]), old("automat", 1, ["complement", "division"]), old("automat", 2, ["fois10", "fois2"]), old("automat", 2, ["pourcent"])]);
-  add("automat", 2, [old("automat", 2, ["fracdec"]), old("automat", 2, ["quotient"]), old("automat", 2, ["pourcent"]), old("automat", 2, ["fois4", "fois2", "fois10"]), old("automat", 3, ["astuce"])]);
+  /* 07.12 (automatismes : pyramide additive, directe ou à trou) */
+  const pyrAdd7 = (lv) => () => { const b = [ri(3, 19), ri(3, 19), ri(3, 19)], m = [b[0] + b[1], b[1] + b[2]], t = m[0] + m[1];
+    if (lv === 1) return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. La rangée du bas est " + b.join(" ; ") + ". Quel nombre est au sommet ?", t,
+      "Rangée du milieu : " + M(b[0] + " + " + b[1] + " = " + m[0]) + " et " + M(b[1] + " + " + b[2] + " = " + m[1]) + " ; sommet : " + M(m[0] + " + " + m[1] + " = " + t) + ".", "pyramide",
+      [GR("Les deux briques du milieu : la première ?", m[0], M(m[0]) + ".")], [TR(b[0] + b[1] + b[2], "Le nombre du milieu de la base compte deux fois."), TR(m[0] + b[2], "Il faut d'abord la rangée du milieu.")]);
+    return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. Au sommet : " + t + " ; dans la rangée du bas, à gauche " + b[0] + " et à droite " + b[2] + ". Quel nombre est au milieu de la rangée du bas ?", b[1],
+      "Si le milieu vaut " + M("m") + " : rangée du milieu " + M(b[0] + " + m") + " et " + M("m + " + b[2]) + ", sommet " + M(b[0] + " + " + b[2] + " + 2 \\times m = " + t) + ", donc " + M("2 \\times m = " + (t - b[0] - b[2])) + " et " + M("m = " + b[1]) + ".", "pyramide-trou",
+      [GR(M(t + " - " + b[0] + " - " + b[2]) + " = ?", t - b[0] - b[2], M(t - b[0] - b[2]) + " : c'est le double du nombre cherché.")], [TR(t - b[0] - b[2], "Le nombre du milieu compte deux fois : divise par 2."), TR(t - b[0] - b[2] - b[1], "Relis l'énoncé.")]); };
+  add("automat", 1, [old("automat", 1, ["table"]), old("automat", 1, ["trou"]), old("automat", 1, ["complement", "division"]), old("automat", 2, ["fois10", "fois2"]), old("automat", 2, ["pourcent"]), pyrAdd7(1)]);
+  add("automat", 2, [old("automat", 2, ["fracdec"]), old("automat", 2, ["quotient"]), old("automat", 2, ["pourcent"]), old("automat", 2, ["fois4", "fois2", "fois10"]), old("automat", 3, ["astuce"]), pyrAdd7(2)]);
   add("automat", 3, [old("automat", 3, ["fracpct"]), old("automat", 3, ["astuce"]), old("automat", 3, ["distrib100"]), duree, fois001]);
   T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "distrib100", "duree"]]];
   C6.automat = ["Tables, facteur manquant, compléments, quotient, × 0,5 ou 0,1, pourcentage simple", "Fraction en décimal, nombre quotient, pourcentage, × 0,25, astuce 25 × 4", "Fraction en pourcentage, astuces (25 × 4, 102 × 7), durées décimales, × 0,01"];
