@@ -32,9 +32,12 @@
     ok(Referentiel.note(state, f("1.AL.03a")) === 5, "1.AL.03a (factor niv. 1, 4/4) : note " + Referentiel.note(state, f("1.AL.03a")));
     ok(Referentiel.note(state, f("1.FO.07a")) === null, "1.FO.07a : 2 réponses seulement, pas de note");
     ok(Referentiel.note(state, f("1.GE.02a")) === null && !Referentiel.hasQuestions(f("1.GE.02a")), "1.GE.02a (énoncer) : sans question");
-    for (let i = 0; i < 3; i++) Engine.recordComp(state, "factor", 2, 0);
-    ok(Referentiel.note(state, f("1.AL.03b")) === 1, "1.AL.03b après 3 erreurs au niveau 2 : note " + Referentiel.note(state, f("1.AL.03b")));
-    ok(Referentiel.note(state, f("1.AL.03a")) === 5, "1.AL.03a inchangée par le niveau 2");
+    /* 07.12 nuit (/contenu, décision n° 7) : liens de 1re PAR FORMES (avant : factor@1 pour 1.AL.03a, factor@23 pour 1.AL.03b, et 3 erreurs
+       au niveau 2 donnaient 1 à 1.AL.03b) : les erreurs portent sur « maximal », forme de 1.AL.03b absente de 1.AL.03a. */
+    for (let i = 0; i < 3; i++) Engine.recordComp(state, "factor", 2, 0, formKey({ ctx: "maximal" }));
+    const n3b = Referentiel.note(state, f("1.AL.03b"));
+    ok(n3b !== null && n3b < 5, "1.AL.03b après 3 erreurs sur sa forme « maximal » : note " + n3b);
+    ok(Referentiel.note(state, f("1.AL.03a")) === 5, "1.AL.03a inchangée par des erreurs sur une forme qui n'est pas la sienne");
     Engine.recordComp(state, "f2", 1, 1);
     ok(Referentiel.note(state, f("1.FO.07a")) !== null, "1.FO.07a notée à la 3e réponse");
     const old = JSON.parse(before);
@@ -59,7 +62,8 @@
     if (b) {
       b.click();
       ok(session && session.ctest && session.ctest.code === "1.AL.03a" && session.plan.length === 3, "Me tester : 3 questions, compétence officielle");
-      ok(session.plan.every((x) => /^(factor)\|1$/.test(x)), "Me tester : questions de factor niveau 1 (" + session.plan.join(", ") + ")");
+      /* 07.12 nuit (décision n° 7) : liens par formes : factor à tous les niveaux qui tirent une forme de 1.AL.03a (avant : niveau 1 seulement) */
+      ok(session.plan.every((x) => /^factor\|[123]$/.test(x)), "Me tester : questions de factor (" + session.plan.join(", ") + ")");
       ok(ctestNote(session.ctest) === 5, "bilan du test : note officielle");
       session = null;
     }
