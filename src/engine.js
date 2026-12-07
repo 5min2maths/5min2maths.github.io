@@ -1613,7 +1613,26 @@ const Engine = {
     const pl = placeOf(NOTIONS.find((n) => n.id === id), state.profile);
     const n = NOTIONS.find((x) => x.id === id);
     if (n && n.prim) return false; /* 27.11 (agent primaire) : toujours « 🔙 Rappel », jamais dans les créneaux ordinaires */
-    return pl && (pl[0] >= state.profile.grade - 1 || (state.profile.track !== "mp" && (n.again || []).includes(state.profile.grade)));
+    return pl && (pl[0] >= state.profile.grade - 1 || this.reprise(state.profile, n));
+  },
+  /* 07.12 soir (/contenu, chantier moteur, décision 2 de l'enseignant) : notion reprise dans la classe de l'élève. Suisse : n.again
+     (années suisses, comme avant) ; France : againFR et FR_SHOW, comme le catalogue. Avant, isRecent et prevPenalty lisaient n.again
+     même pour un profil français : les années suisses tombaient sur des classes françaises (CH 12 = 1re du Collège, lu comme Tle
+     française : puiss, sci, eq1, idrem… « récentes » en Tle ; 24 notions de collège en 1re, 15 en 2nde), et les vraies reprises
+     françaises (6e reprise en 4e–3e) passaient par le seul créneau Rappel. */
+  reprise(profile, n) {
+    if (!n || profile.track === "mp") return false;
+    if (profile.system !== "FR") return (n.again || []).includes(profile.grade);
+    return (n.againFR || []).includes(profile.grade) || (typeof FR_SHOW !== "undefined" && (FR_SHOW[profile.grade] || []).includes(n.id));
+  },
+  /* 07.12 soir (même chantier) : France, collège (6e–3e) : reprise d'une classe antérieure à l'année précédente (6e en 4e, 6e et 5e en
+     3e). Pas en créneau d'automatisme (niveau 1), sauf si le parcours la demande (oldNeed) : sinon ces automatismes de 6e prenaient la
+     tête des séances de 4e–3e (prop 7,0 %, pct 6,8 % des questions simulées de 3e). Lycée : les reprises sont les automatismes
+     du programme (againFR ≥ 10), servis au niveau 1. */
+  repriseAncienne(state, id) {
+    const p = state.profile; if (p.system !== "FR" || p.grade > 9) return false;
+    const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, p);
+    return !!pl && pl[0] < p.grade - 1 && this.reprise(p, n);
   },
   /* 27.11 (n° 32) : notions de l'année précédente (hors reprise du référentiel, « again ») que le parcours ne demande pas :
      ni ratées (travaillées, maîtrise < 0,45 ou deux échecs), ni prérequis d'une notion de l'année qui coince. Ensemble des
@@ -1621,9 +1640,13 @@ const Engine = {
   prevPenalty(state) {
     const g = state.profile.grade, el = this.eligible(state), out = new Set(), keep = new Set();
     const coince = (s) => !!s && s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2);
-    const yearOf = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !pl ? null : pl[0] === g || (state.profile.track !== "mp" && (n.again || []).includes(g)) ? 0 : pl[0] === g - 1 ? -1 : -2; };
+    const yearOf = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !pl ? null : pl[0] === g || this.reprise(state.profile, n) ? 0 : pl[0] === g - 1 ? -1 : -2; };
     for (const id of el) if (yearOf(id) === 0 && state.notions[id].seen >= 2 && coince(state.notions[id])) for (const p of PREREQ[id] || []) keep.add(p);
     for (const id of el) if (yearOf(id) === -1 && !coince(state.notions[id]) && !keep.has(id)) out.add(id);
+    /* 07.12 soir (chantier moteur, décision 2) : France, une reprise d'une classe antérieure passe après les notions de l'année, comme
+       l'année précédente (sauf ratée, ou prérequis d'une notion de l'année qui coince) : réglage propre aux reprises, mesuré en
+       simulation (tools/archive/contenu_moteur_07-12.md). Suisse inchangée. */
+    if (state.profile.system === "FR") for (const id of el) { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); if (pl && pl[0] < g && this.reprise(state.profile, n) && !coince(state.notions[id]) && !keep.has(id)) out.add(id); }
     return out;
   },
   // Toutes les notions vues sont candidates ; les anciennes sont filtrées par niveau dans oldLevels.
@@ -1910,6 +1933,7 @@ const Engine = {
            chapitre, même reprise d'une année précédente (1re du Collège : Pythagore, angles…), à un niveau non trivial (oldLevels) */
         if (!isNow && (rappel ? recent : !recent)) continue; /* les anciennes notions ne passent que par le créneau Rappel */
         if (kind === "drill" && !this.drillable(state, id)) continue; /* 26.11 : notion sans vrai automatisme au niveau 1 */
+        if (kind === "drill" && !isNow && !need.includes(id) && this.repriseAncienne(state, id)) continue; /* 07.12 soir : reprise de 6e en 4e–3e */
         let levels = [1, 2, 3].filter((d) => d <= cap && (base !== "defi" || d >= 2) && (kind !== "drill" || d === 1)); /* 26.11 : automatisme = niveau 1 */
         if ((kind === "defi4" || kind === "defi") && hasProb(id) && (!weak4 || this.shortProb(state, id))) levels.push(4); /* 27.11, n° 24 */
         if (!recent) levels = this.oldLevels(state, id, levels, target);
