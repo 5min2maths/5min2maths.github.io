@@ -15,6 +15,68 @@
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ======================= cercle6 : distance à un point, cercle et disque (6e.EG.01, 04, 05) =======================
+  /* 07.12 soir (/contenu, décision 5 de l'enseignant : cercle6 = notion complète de 6e, programme 2025, 6e.EG.03–05) :
+     vocabulaire (centre, rayon, diamètre, corde ; diamètre = 2 × rayon), points à une distance donnée du centre, lecture
+     sur une figure. Le périmètre du cercle (6e.GM.01–03) est au programme de 6e mais appartient à la notion « disque » :
+     pas ici. Figures SVG maison (lisibles à 360 px), jamais la réponse sur la figure. */
+  const fsvg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+  const ft = (x, y, s, a = "middle", cls = "f-txt", sz = 15) => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+  const fl = (x1, y1, x2, y2, cls = "f-line", w = 2, dash) => `<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const fd = (x, y) => `<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="3.5" class="f-dot"/>`;
+  const CX = 150, CY = 100, RR = 74, onC = (deg, k = 1) => [CX + k * RR * Math.cos((deg * Math.PI) / 180), CY - k * RR * Math.sin((deg * Math.PI) / 180)];
+  const lab = (deg, s) => { const [x, y] = onC(deg, 1.17); return ft(x, y + 5, s, Math.cos((deg * Math.PI) / 180) > 0.35 ? "start" : Math.cos((deg * Math.PI) / 180) < -0.35 ? "end" : "middle"); };
+  /* étiquette O dans le plus grand angle libre entre les segments issus du centre (dirs, en degrés) */
+  const labO = (dirs) => { const t = dirs.map((d) => ((d % 360) + 360) % 360).sort((x, y) => x - y); let best = 0, at = 225; t.forEach((d, i) => { const nx = i + 1 < t.length ? t[i + 1] : t[0] + 360; if (nx - d > best) { best = nx - d; at = (d + nx) / 2; } });
+    const r = (at * Math.PI) / 180; return ft(CX + 17 * Math.cos(r), CY - 17 * Math.sin(r) + 5, "O"); };
+  const cercleFig = (segs, extra = "", label = "cercle de centre O", dirs = []) => fsvg(300, 200, `<circle cx="${CX}" cy="${CY}" r="${RR}" class="f-line" stroke-width="2"/>` + segs + fd(CX, CY) + (dirs.length ? labO(dirs) : ft(CX - 6, CY + 18, "O", "end")) + extra, label);
+  const ecart = (as, m) => as.every((x, i) => as.every((y, j) => i === j || Math.abs((((x - y) % 360) + 540) % 360 - 180) >= m));
+  const QC = (q, opts, sol, ctx, guide) => { const k = opts.findIndex((o) => o[1]) + 1;
+    return Object.assign(QN(q + opts.map((o, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + o[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+      { ctx, guide: (guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + String(opts[k - 1][0]).replace(/<[^>]+>/g, "") + ".")]), shownOk: true, traps: opts.map((o, i) => (o[1] ? null : TR(i + 1, o[2] || "Relis les définitions."))).filter(Boolean) }), { choix: opts.length }); };
+  /* nommer un segment tracé : rayon, diamètre ou corde (lettres tirées au hasard : la position ne donne pas la réponse) */
+  const vocabFig = () => { const L = shuffle(["A", "B", "C", "D", "E", "F", "M", "N"]).slice(0, 5), a0 = R.int(0, 359), c1 = a0 + R.int(40, 80), c2 = c1 + R.int(70, 95), e0 = a0 + 180 + R.int(40, 80);
+    if (!ecart([a0, a0 + 180, c1, c2, e0], 34)) return null; /* points bien séparés ; corde loin du centre (arc ≤ 95°) */
+    const [A, B, C, D, E] = L, P = (d) => onC(d), segs = fl(...P(a0), ...P(a0 + 180)) + fl(...P(c1), ...P(c2)) + fl(CX, CY, ...P(e0)) + [a0, a0 + 180, c1, c2, e0].map((d) => fd(...P(d))).join("");
+    const labs = lab(a0, A) + lab(a0 + 180, B) + lab(c1, C) + lab(c2, D) + lab(e0, E);
+    const roles = [["[" + A + B + "]", "un diamètre", "Il joint deux points du cercle en passant par le centre O : c'est un diamètre."], ["[" + C + D + "]", "une corde", "Il joint deux points du cercle sans passer par le centre : c'est une corde."], ["[O" + E + "]", "un rayon", "Il joint le centre O à un point du cercle : c'est un rayon."]], [seg, good, why] = pk(roles);
+    const opts = [["un rayon", good === "un rayon", "Un rayon part du centre O."], ["un diamètre", good === "un diamètre", "Un diamètre passe par le centre O."], ["une corde", good === "une corde", "Une corde joint deux points du cercle."]];
+    return Object.assign(QC("Sur la figure, O est le centre du cercle. Le segment " + M(seg) + " est :", opts, why, "vocab-figure",
+      [GR("Le segment " + M(seg) + " a-t-il une extrémité au centre O ? (1 = oui, 0 = non)", seg.includes("O") ? 1 : 0, seg.includes("O") ? "Oui." : "Non."), GR("Ses deux extrémités sont-elles sur le cercle ? (1 = oui, 0 = non)", seg.includes("O") ? 0 : 1, seg.includes("O") ? "Non, une seule." : "Oui.")]),
+      { fig: cercleFig(segs, labs, "cercle de centre O avec trois segments", [a0, a0 + 180, e0]) }); };
+  const VF_VRAI = ["Un diamètre est une corde qui passe par le centre.", "Tous les rayons d'un même cercle ont la même longueur.", "Le diamètre d'un cercle mesure le double de son rayon.", "Le centre d'un cercle est le milieu de chacun de ses diamètres.", "Un point du cercle est à une distance du centre égale au rayon."];
+  const VF_FAUX = [["Une corde passe toujours par le centre du cercle.", "Seul le diamètre est une corde qui passe par le centre."], ["Le rayon d'un cercle mesure le double de son diamètre.", "C'est l'inverse : le diamètre est le double du rayon."], ["Un point situé à moins d'un rayon du centre est sur le cercle.", "Il est à l'intérieur : dans le disque, pas sur le cercle."], ["Un rayon joint deux points du cercle.", "Un rayon joint le centre à un point du cercle."], ["Une corde peut être plus longue qu'un diamètre.", "Le diamètre est la plus longue des cordes."]];
+  const vocabVF = () => { const vrai = R.rand() < 0.6, opts = vrai ? [[pk(VF_VRAI), true]].concat(shuffle(VF_FAUX.slice()).slice(0, 2).map(([t, m]) => [t, false, m])) : [[pk(VF_FAUX)[0], true]].concat(shuffle(VF_VRAI.slice()).slice(0, 2).map((t) => [t, false, "Cette phrase est vraie : relis la consigne."])), sh = shuffle(opts.slice()), good = sh.find((o) => o[1])[0];
+    const why = vrai ? "Vrai : « " + good + " » Les deux autres sont fausses." : "« " + good + " » est faux : " + VF_FAUX.find((f) => f[0] === good)[1];
+    return QC("Laquelle de ces phrases est " + (vrai ? "vraie" : "fausse") + " ?", sh, why, vrai ? "vocab-vrai" : "vocab-faux", [GR("Combien de phrases sont " + (vrai ? "vraies" : "fausses") + " parmi les trois ?", 1, "Une seule.")]); };
+  /* lire sur une figure : diamètre ou rayon donné, on demande l'autre (la réponse n'est pas sur la figure) */
+  const lireFig = () => { const r = pk([2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7.5]), a0 = R.int(0, 40) - 20, m0 = a0 + R.int(100, 150), toD = R.rand() < 0.5, P = (d) => onC(d);
+    const segs = fl(...P(a0), ...P(a0 + 180)) + fl(CX, CY, ...P(m0), "f-accent", 2, "5 4") + [a0, a0 + 180, m0].map((d) => fd(...P(d))).join("");
+    const rad = (d) => (d * Math.PI) / 180, [mx, my] = onC(m0, 0.5);
+    const cu = Math.cos(rad(m0 - 90)), anc = cu > 0.3 ? "start" : cu < -0.3 ? "end" : "middle";
+    const cote = toD ? ft(mx + 10 * cu, my - 10 * Math.sin(rad(m0 - 90)) + 5, D(r) + " cm", anc, "f-accent f-txt f-halo-t", 14)
+      : ft(CX, CY + RR + 20, "AB = " + D(2 * r) + " cm", "middle", "f-txt", 14);
+    const fig = cercleFig(segs, lab(a0, "A") + lab(a0 + 180, "B") + lab(m0, "M") + cote, "cercle de centre O, diamètre [AB] et point M du cercle", [a0, a0 + 180, m0]);
+    return Object.assign(toD ? QN("Sur la figure, [AB] est un diamètre du cercle de centre O et M est un point du cercle. Lis la figure : quelle est la longueur " + M("AB") + " (en cm) ?", 2 * r,
+        M("[OM]") + " est un rayon : " + M("r = " + N(r)) + " cm. Le diamètre mesure deux rayons : " + M("AB = 2 \\times " + N(r) + " = " + N(2 * r)) + " cm.",
+        { ctx: "lire-figure", guide: [GR("Longueur d'un rayon (en cm) ?", r, M(N(r)) + " cm (c'est OM)."), GR(M("AB") + " ?", 2 * r, M(N(2 * r)) + " cm.")], traps: [TR(r, "C'est le rayon OM ; [AB] passe par le centre : deux rayons."), TR(r / 2, "Le diamètre est le double du rayon, pas la moitié.")] })
+      : QN("Sur la figure, [AB] est un diamètre du cercle de centre O et M est un point du cercle. Lis la figure : quelle est la longueur " + M("OM") + " (en cm) ?", r,
+        M("M") + " est sur le cercle, donc " + M("OM") + " est un rayon. Le rayon est la moitié du diamètre : " + M("OM = " + N(2 * r) + " \\div 2 = " + N(r)) + " cm.",
+        { ctx: "lire-figure", guide: [GR("Longueur du diamètre (en cm) ?", 2 * r, M(N(2 * r)) + " cm."), GR(M("OM") + " ?", r, M(N(r)) + " cm.")], traps: [TR(2 * r, "C'est le diamètre ; OM est un rayon."), TR(4 * r, "Le rayon est la moitié du diamètre.")] }), { fig }); };
+  /* une corde est au plus aussi longue qu'un diamètre */
+  const cordeMax = () => { const r = pk([2, 2.5, 3, 3.5, 4, 4.5, 5, 6]), k = R.int(0, 2), L = k === 0 ? rnd(2 * r - pk([0.5, 1, 1.5]), 6) : k === 1 ? 2 * r : rnd(2 * r + pk([0.5, 1, 2]), 6), ok = L <= 2 * r;
+    return QC("Dans un cercle de rayon " + cm(r) + ", peut-on tracer une corde de " + cm(L) + " ?", [["oui", ok, "Compare la corde au diamètre, la plus longue des cordes."], ["non", !ok, "Compare la corde au diamètre, la plus longue des cordes."]],
+      "Le diamètre mesure " + M("2 \\times " + N(r) + " = " + N(2 * r)) + " cm et c'est la plus longue des cordes. " + (k === 1 ? "Une corde de " + cm(L) + " est donc un diamètre : oui." : ok ? cm(L) + " est moins que " + cm(2 * r) + " : oui." : cm(L) + " est plus que " + cm(2 * r) + " : non, impossible."), "corde-max",
+      [GR("Longueur du diamètre (en cm) ?", 2 * r, M(N(2 * r)) + " cm.")]); };
+  /* boîte de balles alignées (rayons et diamètres) */
+  const balles = () => { const [obj, un, r] = pk([["balles de tennis", "balle", 3.3], ["balles de ping-pong", "balle", 2], ["boules de pétanque", "boule", 3.7], ["billes", "bille", 0.8], ["oranges", "orange", 4]]), k = R.int(3, 6), lg = R.rand() < 0.7, v = rnd(lg ? 2 * r * k : 2 * r, 6);
+    const W0 = lg ? 270 : 210, d = W0 / k, x0 = lg ? 15 : 12, y0 = 70 - d / 2;
+    let g = `<rect x="${x0}" y="${y0.toFixed(1)}" width="${W0}" height="${d.toFixed(1)}" class="f-line" stroke-width="2" fill="none"/>`;
+    for (let i = 0; i < k; i++) g += `<circle cx="${(x0 + d / 2 + i * d).toFixed(1)}" cy="70" r="${(d / 2 - 1).toFixed(1)}" class="f-shape"/>`;
+    const fig = fsvg(300, Math.round(y0 + d + 34), g + (lg ? ft(150, y0 + d + 24, "longueur ?", "middle", "f-accent f-txt", 14) : ft(x0 + W0 + 8, 75, "largeur ?", "start", "f-accent f-txt", 14)), k + " " + obj + " alignées dans une boîte");
+    return Object.assign(QN("Une boîte rectangulaire contient " + k + " " + obj + " de rayon " + cm(r) + ", alignées : elles se touchent et touchent les bords de la boîte. Quelle est la " + (lg ? "longueur" : "largeur") + " intérieure de la boîte (en cm) ?", v,
+      "Chaque " + un + " occupe un diamètre : " + M("2 \\times " + N(r) + " = " + N(2 * r)) + " cm. " + (lg ? "Longueur : " + M(k + " \\times " + N(2 * r) + " = " + N(v)) + " cm." : "Largeur : un seul diamètre, " + M(N(v)) + " cm."),
+      { ctx: "balles-alignees", guide: [GR("Diamètre d'une " + un + " (en cm) ?", 2 * r, M(N(2 * r)) + " cm."), GR((lg ? "Longueur" : "Largeur") + " de la boîte (en cm) ?", v, M(N(v)) + " cm.")],
+        traps: lg ? [TR(rnd(k * r, 6), "Chaque " + un + " occupe un diamètre, pas un rayon."), TR(rnd(2 * r, 6), "C'est la largeur ; la longueur compte les " + k + " diamètres.")] : [TR(r, "La largeur est un diamètre, pas un rayon."), TR(rnd(2 * r * k, 6), "C'est la longueur.")] }), { fig }); };
   const CE = {
     1: [
       () => { const d = dec(3, 15), toR = R.rand() < 0.6;
@@ -35,6 +97,7 @@
           "On garde les points dont la distance à " + M("O") + " est inférieure ou égale à " + M(r) + " : " + nm.filter((_, i) => ds[i] <= r).join(", ") + (ds.includes(r) ? " (un point à exactement " + r + " cm est sur le cercle, donc dans le disque)" : "") + " : " + v + ".",
           { ctx: "disque-ensemble", guide: [GR("Combien de points sont à moins de " + cm(r) + " (strictement) ?", ds.filter((d) => d < r).length, M(ds.filter((d) => d < r).length) + "."), GR("Avec ceux qui sont sur le cercle ?", v, M(v) + ".")],
             traps: [TR(ds.filter((d) => d < r).length, "Les points à exactement " + r + " cm sont sur le cercle : ils font partie du disque."), TR(5 - v, "Ce sont les points hors du disque.")] }); },
+      vocabFig, vocabVF,
     ],
     2: [
       () => { const L = dec(6, 15), r = dec(2, L - 1.5), v = rnd(L - r, 6);
@@ -50,6 +113,7 @@
           "À " + M(r1) + " de " + M("A") + " : " + M(a - r1) + " ou " + M(a + r1) + ". À " + M(r2) + " de " + M("B") + " : " + M(b - r2) + " ou " + M(b + r2) + ". Le seul point commun est " + M(T) + ".",
           { ctx: "tresor", guide: [GSet("Points à " + M(r1) + " unités de " + M("A") + " ?", [a - r1, a + r1], M((a - r1) + " \\,;\\, " + (a + r1)) + "."), GR("Lequel est aussi à " + M(r2) + " unités de " + M("B") + " ?", T, M(T) + ".")],
             traps: [TR(a - r1, "Ce point est bien à " + r1 + " de A, mais pas à " + r2 + " de B."), TR(b + r2, "Ce point est à " + r2 + " de B, mais pas à " + r1 + " de A."), TR(r1 + r2, "On cherche une abscisse : pars de A (ou de B).")] }); },
+      lireFig, cordeMax,
     ],
     3: [
       () => { const d = R.int(6, 12), r = R.int(Math.ceil(d / 2), d - 1), s = R.int(d - r + 1, d), quad = R.rand() < 0.5, v = quad ? 2 * (r + s) : d + r + s;
@@ -68,6 +132,7 @@
         return QN("On considère les points situés " + (large ? "à au moins " + cm(r1) + " et au plus " + cm(r2) : "à plus de " + cm(r1) + " et à moins de " + cm(r2)) + " d'un point " + M("O") + " (une couronne). Sur une demi-droite graduée d'origine " + M("O") + " (en cm), combien de points d'abscisse entière sont dans cette couronne ?", v,
           (large ? "Les abscisses vont de " + M(r1) + " à " + M(r2) + ", bornes comprises" : "Les abscisses sont strictement entre " + M(r1) + " et " + M(r2)) + " : de " + M(large ? r1 : r1 + 1) + " à " + M(large ? r2 : r2 - 1) + ", soit " + M(v) + " points.",
           { ctx: "couronne", guide: [GR("Plus petite abscisse entière qui convient ?", large ? r1 : r1 + 1, M(large ? r1 : r1 + 1) + "."), GR("Nombre de points ?", v, M(v) + ".")], traps: [TR(r2 - r1, "Compte un par un : " + (large ? "les deux bornes sont comprises." : "les bornes sont exclues.")), TR(large ? r2 - r1 - 1 : r2 - r1 + 1, large ? "« Au moins » et « au plus » : les bornes sont comprises." : "« Plus de » et « moins de » : les bornes sont exclues.")] }); },
+      balles,
     ],
   };
 
@@ -432,12 +497,12 @@
 
   const DEFS = [
     { id: "cercle6", theme: "es", label: "Cercle, disque et distance à un point", ex: "M \\in \\mathcal{C} \\iff OM = r", FR: [6], againFR: [7], g: CE, probs: PROBS.cercle6,
-      hint: "Le cercle de centre O et de rayon r est formé de tous les points situés à r de O ; le disque, de tous les points situés à r ou moins de O. Diamètre = 2 × rayon. Sur une droite graduée, deux points sont à une distance donnée d'un point O : un de chaque côté.",
-      comps: ["Rayon et diamètre, points à une distance donnée, disque", "Segment, triangle isocèle, trésor sur une droite", "Deux cercles, chèvres, couronne"],
+      hint: "Le cercle de centre O et de rayon r est formé de tous les points situés à r de O ; le disque, de tous les points situés à r ou moins de O. Un rayon joint le centre à un point du cercle ; une corde joint deux points du cercle ; un diamètre est une corde qui passe par le centre : diamètre = 2 × rayon, et c'est la plus longue des cordes. Sur une droite graduée, deux points sont à une distance donnée d'un point O : un de chaque côté.",
+      comps: ["Vocabulaire (centre, rayon, diamètre, corde), diamètre = 2 × rayon, points à une distance donnée, disque", "Lire une figure, corde et diamètre, segment, triangle isocèle, trésor sur une droite", "Deux cercles, balles alignées, chèvres, couronne"],
       lesson: ["Cercle et disque", "Un cercle, c'est tous les points à la même distance de son centre.",
-        "Le cercle de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM = r\\). Le disque de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM \\leqslant r\\) (le cercle et son intérieur). Un diamètre passe par le centre : il mesure \\(2r\\). Pour trouver un point situé à une distance donnée de deux points \\(A\\) et \\(B\\), on cherche l'intersection de deux cercles.",
-        ["Rayon 4 cm : un point à 3,5 cm de \\(O\\) est dans le disque, un point à 4 cm est sur le cercle.", "Sur une droite graduée, les points à 3 unités de 8 sont 5 et 11."],
-        "Un point situé exactement à la distance \\(r\\) du centre est sur le cercle, donc aussi dans le disque."],
+        "Le cercle de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM = r\\). Le disque de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM \\leqslant r\\) (le cercle et son intérieur). Un rayon joint le centre à un point du cercle ; une corde joint deux points du cercle ; un diamètre est une corde qui passe par le centre : il mesure \\(2r\\), et c'est la plus longue des cordes. Pour trouver un point situé à une distance donnée de deux points \\(A\\) et \\(B\\), on cherche l'intersection de deux cercles.",
+        ["Rayon 4 cm : un point à 3,5 cm de \\(O\\) est dans le disque, un point à 4 cm est sur le cercle.", "Diamètre 9 cm : rayon 4,5 cm ; une corde de ce cercle mesure au plus 9 cm.", "Sur une droite graduée, les points à 3 unités de 8 sont 5 et 11."],
+        "Une corde ne passe pas forcément par le centre ; seul le diamètre, la plus longue des cordes, y passe."],
       act: { retiens: { regle: "Cercle de centre \\(O\\), rayon \\(r\\) : tous les points à \\(r\\) de \\(O\\). Disque : tous les points à \\(r\\) ou moins de \\(O\\).", exemple: ["Sur une droite graduée, les points à 3 unités de 8 sont 5 et 11.", "Diamètre d'un cercle de rayon 4,5 cm : 9 cm."], piege: "Il y a deux points à une distance donnée de \\(O\\) sur une droite : un de chaque côté." },
         predict: { q: "Sur une droite graduée, combien de points sont à 4 unités du point d'abscisse 6 ?", choices: ["2", "1", "une infinité"], good: 0, why: "Un à gauche (2) et un à droite (10). Dans le plan, il y en aurait une infinité : tout un cercle." },
         defis: ["Tape l'abscisse du point situé à 3 unités à gauche du point d'abscisse 8.", "Un cercle a un rayon de 4,5 cm. Tape la longueur de son diamètre (en cm)."],
@@ -488,6 +553,10 @@
         play: toi(["8 × 5 ÷ 2", "2 × aire ÷ 10"], [W(20, "8 × 5 ÷ 2 = 20 cm²."), W(4, "2 × 20 ÷ 10 = 4 cm : la même aire avec une autre base.")]) } },
   ];
   reg(DEFS);
+  /* 07.12 soir (décision 5) : techniques de cercle6 en 6e (la 5e a les siennes, morceau fr5 de fr_act.js) */
+  if (typeof TECH !== "undefined") TECH.cercle6 = [["Rayon, diamètre, corde : vocabulaire, diamètre = 2 × rayon, lecture d'une figure", ["diametre-rayon", "vocab-figure", "vocab-vrai", "vocab-faux", "corde-max", "lire-figure"]],
+    ["Points à une distance donnée du centre : cercle et disque", ["graduee-distance", "disque-ensemble", "segment-cercle", "triangle-rayons", "tresor", "couronne"]],
+    ["Deux cercles, balles alignées, chèvres : distances et diamètres", ["deux-cercles", "balles-alignees", "chevres", "chevre-diametre"]]];
   /* leçons actives (FRX.reg ne les enregistre pas) */
   for (const d of DEFS) if (d.act) actReg({ [d.id]: d.act });
 })();
