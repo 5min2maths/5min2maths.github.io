@@ -1363,10 +1363,18 @@ function frDefis(G) {
     return choose("Dans lequel de ces calculs peut-on enlever les parenthèses sans changer le résultat ?", L.map((x) => [M(x[0]), x[1], x[2]]), "Les parenthèses sont inutiles quand elles entourent un calcul déjà prioritaire ou une suite d'additions au début.", "utile"); };
   const erreurPar = () => { const a = ri(3, 12), b = ri(2, 9), c = ri(2, 9), v = a - b + c;
     return V("Lou écrit : « " + M(a + " - (" + b + " - " + c + ") = " + a + " - " + b + " - " + c + " = " + (a - b - c)) + " ». Trouve l'erreur, puis calcule correctement.", v, "Le « − » devant la parenthèse change le signe de chaque terme : " + M(a + " - (" + b + " - " + c + ") = " + a + " - " + b + " + " + c + " = " + v) + ".", "erreur5", [], [TR(a - b - c, "C'est le résultat de Lou ; −(" + b + " − " + c + ") = −" + b + " + " + c + ".")]); };
-  add("parenth", 1, [sansPar(1), sansPar(1), utile, erreurPar, old("reladd", 3, ["regrouper"])]);
+  /* 07.12 (automatismes de 5e, suite 2 : signe d'une somme sans calculer, 3x² pour x donné) */
+  const signeSomme5x = () => { const a = ri(11, 99) / 10, b = ri(11, 99) / 10; if (Math.abs(a - b) < 0.5) return null; const s = pk([1, -1]), x = s * a, y = -s * b, pos = x + y > 0;
+    const E = N(x) + (y < 0 ? " + (" + N(y) + ")" : " + " + N(y));
+    return choose("Sans calculer, la somme " + M(E) + " est-elle positive ou négative ?", [["positive", pos, "Compare les distances à zéro : c'est le nombre le plus éloigné de zéro qui donne son signe."], ["négative", !pos, "Compare les distances à zéro : c'est le nombre le plus éloigné de zéro qui donne son signe."]],
+      "Les deux nombres sont de signes contraires ; le plus éloigné de zéro est " + M(N(Math.abs(x) > Math.abs(y) ? x : y)) + ", donc la somme est " + (pos ? "positive" : "négative") + " (elle vaut " + M(N(r6(x + y))) + ").", "signe-somme"); };
+  const carreCoef5x = () => { const a = ri(2, 5), x = ri(3, 7), v = a * x * x;
+    return V("Calcule " + M(a + "x^2") + " pour " + M("x = " + x) + ".", v, M(a + "x^2") + " signifie " + M(a + " \\times x \\times x") + " : " + M(a + " \\times " + x + "^2 = " + a + " \\times " + x * x + " = " + v) + ".", "carre-coef",
+      [GR(M(x + "^2") + " = ?", x * x, M(x * x) + ".")], [TR((a * x) * (a * x), "Le carré ne porte que sur x, pas sur " + a + "x."), TR(a * x * 2, "x² = x × x, pas x × 2.")].filter((t) => t.v !== v)); };
+  add("parenth", 1, [sansPar(1), sansPar(1), utile, erreurPar, old("reladd", 3, ["regrouper"]), signeSomme5x]);
   add("parenth", 2, [sansPar(2), utile, erreurPar, old("reladd", 3, ["regrouper"])]);
   add("parenth", 3, [sansPar(3), sansPar(2), erreurPar, old("reladd", 3, ["opposes"]), utile]);
-  T5.parenth = [["Supprimer les parenthèses d'une somme de relatifs", ["sans-par*"]], ["Regrouper, termes opposés", ["regrouper", "opposes"]], ["Parenthèses utiles ou inutiles ; erreurs de signe", ["utile", "erreur5"]]];
+  T5.parenth = [["Supprimer les parenthèses d'une somme de relatifs", ["sans-par*"]], ["Regrouper, termes opposés", ["regrouper", "opposes"]], ["Parenthèses utiles ou inutiles ; erreurs de signe", ["utile", "erreur5"]], ["Signe d'une somme sans calculer", ["signe-somme"]]];
   C5.parenth = ["Trois relatifs sans parenthèses, parenthèses utiles, erreur de signe", "Quatre relatifs, parenthèses utiles, erreur, regrouper", "Décimaux relatifs, quatre relatifs, erreur, termes opposés, parenthèses utiles"];
 
   /* ---------- divcrit (5e.NC.01, 16) ---------- */
@@ -1467,10 +1475,10 @@ function frDefis(G) {
     return V(f[0] + M(f[4] + " = " + x) + ".", v, "On remplace : " + M("= " + N(v)) + " " + f[3] + ".", "formule-prix", [], []); };
   const substCarre = () => { const a = ri(2, 5), b = ri(1, 9), c = ri(1, 9), x = ri(2, 6), v = a * x * x - b * x + c; if (v < 0) return null;
     return V("Calcule " + M(a + "x^2 - " + b + "x + " + c) + " pour " + M("x = " + x) + ".", v, M(a + " \\times " + x + "^2 - " + b + " \\times " + x + " + " + c + " = " + a * x * x + " - " + b * x + " + " + c + " = " + v) + ".", "subst-carre", [GR(M(x + "^2") + " = ?", x * x, M(x * x) + ".")], [TR((a * x) ** 2 - b * x + c, "Le carré porte sur x seulement.")]); };
-  add("valnum", 1, [old("valnum", 1, ["perim", "aire"]), subst1(1), subst2(1), formulePrix]);
+  add("valnum", 1, [old("valnum", 1, ["perim", "aire"]), subst1(1), subst2(1), formulePrix, carreCoef5x]);
   add("valnum", 2, [old("valnum", 2, ["trapeze"]), old("valnum", 2, ["dec"]), subst1(2), subst2(2), formulePrix]);
   add("valnum", 3, [substCarre, subst2(3), formulePrix, old("valnum", 2, ["dec"]), old("valnum", 2, ["trapeze"])]);
-  T5.valnum = [["Remplacer une lettre par un nombre", ["subst1", "subst-dec", "dec", "subst-carre"]], ["Utiliser une formule (périmètre, aire, prix, température)", ["perim", "aire", "trapeze", "formule-prix"]], ["Expressions à deux lettres", ["subst2"]]];
+  T5.valnum = [["Remplacer une lettre par un nombre", ["subst1", "subst-dec", "dec", "subst-carre", "carre-coef"]], ["Utiliser une formule (périmètre, aire, prix, température)", ["perim", "aire", "trapeze", "formule-prix"]], ["Expressions à deux lettres", ["subst2"]]];
   C5.valnum = ["Formule du périmètre ou de l'aire, 3x + 5 pour x entier, deux lettres, formule de prix", "Aire d'un trapèze, carré pour x décimal, x décimal, deux lettres décimales, formule", "ax² − bx + c, carrés à deux lettres, formule, x décimal, trapèze"];
 
   /* ---------- eqverif (5e.NC.61 : tester une égalité) ---------- */
@@ -1482,7 +1490,7 @@ function frDefis(G) {
   const contreEx = () => { const t = pk([["Le double d'un nombre est toujours plus grand que ce nombre.", [0, 1, 3], 0, "Pour 0 : 2 × 0 = 0, qui n'est pas plus grand que 0."], ["Le carré d'un nombre est toujours plus grand que ce nombre.", [0.5, 2, 3], 0.5, "Pour 0,5 : 0,5 × 0,5 = 0,25, plus petit que 0,5."], ["Un nombre multiplié par lui-même donne toujours un nombre pair.", [2, 3, 4], 3, "Pour 3 : 3 × 3 = 9, qui est impair."], ["La somme de deux nombres impairs est toujours impaire.", [1, 3, 5], null, ""]]);
     if (t[2] === null) return null;
     return V("Paul affirme : « " + t[0] + " » Lequel de ces nombres est un contre-exemple : " + t[1].map((x) => M(N(x))).join(" ; ") + " ?", t[2], t[3] + " Un seul contre-exemple suffit à prouver que l'affirmation est fausse.", "contre-exemple", [], t[1].filter((x) => x !== t[2]).map((x) => TR(x, "Pour " + String(x).replace(".", ",") + ", l'affirmation est vraie : ce n'est pas un contre-exemple."))); };
-  add("eqverif", 1, [gen("eqverif", 1, "parmi"), testEg(1), testEg(2), contreEx, pourQuelle5x]);
+  add("eqverif", 1, [gen("eqverif", 1, "parmi"), () => pk([testEg(1), testEg(2)])(), contreEx, pourQuelle5x]); /* 07.12 : « tester une égalité » ne fait plus la moitié des tirages */
   add("eqverif", 2, [testEg(2), old("eqverif", 3, ["v27-ver-seul"]), gen("eqverif", 1, "parmi"), contreEx, gen("eqverif", 3, "combien-sol")]);
   add("eqverif", 3, [gen("eqverif", 3, "combien-sol"), old("eqverif", 3, ["v27-ver-seul"]), testEg(3), contreEx]);
   T5.eqverif = [["Tester une égalité pour une valeur", ["test-egalite*"]], ["Trouver une solution parmi plusieurs nombres", ["parmi", "v27-ver-seul", "combien-sol", "pour-quelle-valeur"]], ["Égalité toujours vraie ? contre-exemple", ["contre-exemple"]]];
