@@ -1169,9 +1169,23 @@
   C12L.factor = ["Facteur commun, identités, trinôme, quelle méthode ?", "Compléter un trinôme, factoriser au maximum, erreur", "Trinôme après mise en évidence, cubes, (A)² − B², parenthèse commune"];
   add("factor2", 1, [old("factor2", 1, ["mise-en-evidence"]), old("factor2", 1, ["diff-carres", "carre-parfait"]), old("factor2", 2, ["somme-produit"])]);
   add("factor2", 2, [old("factor2", 2, ["diff-carres-bloc"]), old("factor2", 2, ["evidence-puis-diff"]), old("factor2", 2, ["somme-produit"]), evidenceCarre]);
-  add("factor2", 3, [old("factor2", 3, ["groupement"]), old("factor2", 3, ["non-unitaire"]), old("factor2", 3, ["x4"]), diffCarresBinomes]);
-  T12.factor2 = [["Mise en évidence (puis identité)", ["mise-en-evidence", "evidence-puis-diff", "evidence-carre"]], ["Identités (différence de carrés, carré parfait)", ["diff-carres", "carre-parfait", "diff-carres-bloc", "x4", "diff-carres-binomes"]], ["Trinômes (somme-produit, coefficient non unitaire)", ["somme-produit", "non-unitaire"]], ["Groupements", ["groupement"]]];
-  C12L.factor2 = ["Facteur commun, identités, somme-produit", "(A)² − c², évidence puis identité, 27x³ + 36x² + 12x", "Groupements, trinôme non unitaire, x⁴ − 1, (ax + b)² − (cx + d)²"];
+  /* 07.12 (/contenu, vision par compétence : 1.AL.03d « factoriser par groupements » n'avait qu'une forme). Modèles : épreuves de
+     1re (tools/niveau_1c.md, factoriser au maximum) ; (ax + b)(x² + c) : le 2e facteur ne se factorise PAS (piège : différence
+     de carrés) ; x² − a² + kx − ka : identité d'un côté, mise en évidence de l'autre. */
+  const grpSomme = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 3), b = R.nz(-5, 5), c = pk([2, 3, 4, 5, 9]); if (gg(a, b) !== 1) continue;
+      const P = mul([a, b], [1, 0, c]), E = "(" + pE([a, b]) + ")*(x^2+" + c + ")", F = bT(a, b) + "(x^2 + " + c + ")";
+      return QX("Factorise au maximum : " + M(pT(P)) + ".", E, "Groupements : " + M("x^2" + bT(a, b) + " + " + c + bT(a, b) + " = " + F) + ". " + M("x^2 + " + c) + " est une SOMME (toujours positive) : elle ne se factorise pas.",
+        { ctx: "groupement-somme", form: "product", minFactors: 2, canon: F, guide: [GX("Facteur commun de " + M(pT([P[0], P[1], 0, 0])) + " ?", "x^2", M("x^2") + "."), GX("Factorisation complète", E, M(F) + ".", "product")],
+          traps: [{ e: "(" + pE([a, b]) + ")*(x^2-" + c + ")", m: "Vérifie le signe : " + M(pT([a * c, b * c])) + " = " + M("+" + c + bT(a, b)) + "." }].concat(c === 4 || c === 9 ? [{ e: "(" + pE([a, b]) + ")*(x-" + Math.sqrt(c) + ")*(x+" + Math.sqrt(c) + ")", m: M("x^2 + " + c) + " n'est pas une différence de carrés." }] : []) }); } return null; };
+  const grpIdentite = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 7), k = R.nz(-6, 6); if (Math.abs(k) === a || a + k === 0 || k === -2 * a) continue;
+      const E = "(x-" + a + ")*(" + pE([1, a + k]) + ")", F = "(x - " + a + ")" + bT(1, a + k), kx = pT([k, 0]), kc = -k * a;
+      return QX("Factorise : " + M("x^2 - " + a * a + (k < 0 ? " - " : " + ") + Math.abs(k) + "x" + (kc < 0 ? " - " : " + ") + Math.abs(kc)) + " (regroupe les termes deux par deux).", E,
+        M("x^2 - " + a * a + " = (x - " + a + ")(x + " + a + ")") + " et " + M(kx + (kc < 0 ? " - " : " + ") + Math.abs(kc) + " = " + (k === 1 ? "" : k === -1 ? "-" : k) + "(x - " + a + ")") + ", donc " + M(F) + ".",
+        { ctx: "groupement-identite", form: "product", minFactors: 2, canon: F, guide: [GX("Factorise " + M("x^2 - " + a * a), "(x-" + a + ")*(x+" + a + ")", M("(x - " + a + ")(x + " + a + ")") + ".", "product"), GX("Factorisation complète", E, M(F) + ".", "product")],
+          traps: [{ e: "(x-" + a + ")*(x+" + a + ")*(" + k + ")", m: "Mets " + M("(x - " + a + ")") + " en évidence dans la somme des deux groupes." }, { e: "(x-" + a + ")*(" + pE([1, a - k]) + ")", m: "Le facteur " + M(k) + " s'ajoute à " + M("x + " + a) + " avec son signe." }] }); } return null; };
+  add("factor2", 3, [old("factor2", 3, ["groupement"]), old("factor2", 3, ["non-unitaire"]), old("factor2", 3, ["x4"]), diffCarresBinomes, grpSomme, grpIdentite]);
+  T12.factor2 = [["Mise en évidence (puis identité)", ["mise-en-evidence", "evidence-puis-diff", "evidence-carre"]], ["Identités (différence de carrés, carré parfait)", ["diff-carres", "carre-parfait", "diff-carres-bloc", "x4", "diff-carres-binomes"]], ["Trinômes (somme-produit, coefficient non unitaire)", ["somme-produit", "non-unitaire"]], ["Groupements", ["groupement", "groupement-somme", "groupement-identite"]]];
+  C12L.factor2 = ["Facteur commun, identités, somme-produit", "(A)² − c², évidence puis identité, 27x³ + 36x² + 12x", "Groupements (identité, somme x² + c), trinôme non unitaire, x⁴ − 1, (ax + b)² − (cx + d)²"];
 
   globalThis.LIT12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
   globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
@@ -1996,4 +2010,15 @@
     f.co = [12]; f.only = true; f.ma2 = true; VARX[id][lv] = VARX[id][lv].concat([f]);
   }
   globalThis.MA2_FORMES = Object.assign(globalThis.MA2_FORMES || {}, { 12: Object.keys(MA2) });
+})();
+
+/* 07.12 (/contenu, vision par compétence, phase 1 Suisse ; rapport tools/archive/contenu_competences_ch_07-12.md) : lignes de 1re dont les
+   formes sont à d'autres niveaux (niveaux de 1re = difficulté) ou dans une notion voisine. Ici (morceau 12o, 1re seule) et non dans
+   src/ref_formes.js (code commun : poids de toutes les classes). Lu par Referentiel.plan et Referentiel.note. */
+(function () {
+  if (typeof REF_MATU === "undefined") return;
+  /* formes AJOUTÉES à celles de src/ref_formes.js */
+  const F = {"1.AL.02b":{"factor":["carre2","methode"]},"1.AL.03a":{"factor":["erreur-mise"]},"1.AL.03c":{"factor2":["somme-produit"]},"1.AL.03d":{"factor2":["groupement-somme","groupement-identite"],"eq3":["groupements"]},"1.FO.04a":{"fctlec":["antecedents-lus","nb-antecedents"]},"1.FO.05b":{"affine":["expression-lue","pente-fraction"]},"1.FO.08a":{"f2expr":["zeros-point","zeros-frac","zeros-extremum"]},"1.FO.08b":{"f2expr":["sommet-a","sommet-a-f","sommet-zero","axe-point"]},"1.FO.09a":{"affine":["forfaits","f-sup-g-droites"]},"1.FO.11c":{"interpar":["hyperbole-param"],"inter":["tangente-h"]},"1.FO.10c":{"racinv":["image-sqrt","preimage-inv","image-inv","preimage-sqrt","inv-frac","inv-param"],"fimg":["image-racine"]},"1.FO.11b":{"interpar":["hyperbole-droite","hyperbole-point"]},"1.GE.05c":{"trigo":["acos","ombre","route"]}}, f = (REF_MATU.f = REF_MATU.f || {});
+  for (const c in F) { f[c] = Object.assign({}, f[c]); for (const n in F[c]) f[c][n] = (f[c][n] || []).concat(F[c][n]); }
+  Object.assign(REF_MATU.q, {"1.AL.02b":["idrem","factor"],"1.AL.03c":["factor@3","factor2"],"1.AL.03d":["factor2","eq3"],"1.FO.03b":["fimg"],"1.FO.04a":["fimg@12","fctlec"],"1.FO.05b":["affine"],"1.FO.08a":["f2expr"],"1.FO.08b":["f2expr"],"1.FO.09a":["inter@1","affine"],"1.FO.10c":["racinv","fimg"],"1.FO.11a":["racinv"],"1.FO.11b":["racinv","interpar"],"1.FO.11c":["interpar","inter"],"1.GE.05c":["trigo"]});
 })();
