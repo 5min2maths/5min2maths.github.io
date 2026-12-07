@@ -594,7 +594,7 @@ function checkAnswer(spec, input) {
   let tree;
   /* 27.11 (agent recalcfr : « (−5 ; −2) » refusé, « Parenthèse non fermée ») : coordonnées entre parenthèses ou crochets acceptées */
   const pairIn = (t) => { const m = String(t).trim().match(/^[(\[]\s*([^()\[\]]*;[^()\[\]]*)\s*[)\]]$/); return m ? m[1] : String(t); };
-  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(input) : String(input)); }
+  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(spec.ratio ? String(input).replace(/\s*[:∶]\s*/g, " ; ") : input) /* 07.12 nuit (ronde 6, n° 7) : ratio « 1 : 3 » accepté */ : String(input)); }
   catch (e) { return { status: "invalid", message: e.message }; }
   if (spec.kind === "value") {
     // final (14.11, retour testeur : « on peut taper le calcul ») : la réponse est le résultat, pas l'opération.
@@ -679,13 +679,15 @@ function checkAnswer(spec, input) {
   if (spec.kind === "pair") {
     const items = tree.t === "list" ? tree.items : [tree];
     const n = spec.values.length;
-    if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
+    if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : spec.ratio ? "Donne deux nombres séparés par « ; », dans l'ordre de l'énoncé." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
     /* 26.11 (décision n° 10) : coordonnées justes, mais une fraction donnée en décimal arrondi */
     { const g = items.map((i) => Expr.evaluate(i)); if (!g.every((x, k) => Expr.sameValue(x, spec.values[k])) && items.every((it, k) => Expr.sameValue(g[k], spec.values[k]) || roundedFrac(it, spec.values[k]))) return { status: "form", message: ROUNDED_FRAC }; }
     if (n === 3) { const g = items.map((i) => Expr.evaluate(i)); if (g.every((v, k) => Expr.sameValue(v, spec.values[k]))) return { status: "correct" }; return g.filter((v, k) => Expr.sameValue(v, spec.values[k])).length >= 1 ? { status: "close", message: "Une partie est juste : vérifie chaque valeur dans les trois équations." } : { status: "wrong" }; }
     const [u, v] = items.map((i) => Expr.evaluate(i));
     if (Expr.sameValue(u, spec.values[0]) && Expr.sameValue(v, spec.values[1])) return { status: "correct" };
-    if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+    if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: spec.ratio ? "Les deux nombres sont justes, mais dans le mauvais ordre : respecte l'ordre de l'énoncé." : "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+    /* 07.12 nuit (ronde 6, n° 7 : « 9 ; 27 » sans diagnostic) : ratio égal mais pas irréductible */
+    if (spec.ratio && v && spec.values[1] && Expr.sameValue(u / v, spec.values[0] / spec.values[1]) && Math.abs(u) > Math.abs(spec.values[0])) return { status: "close", message: "C'est le bon ratio, mais pas sous forme irréductible : divise encore les deux nombres par un même nombre." };
     return { status: "wrong" };
   }
   if (spec.kind === "expr") {
