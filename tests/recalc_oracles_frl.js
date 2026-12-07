@@ -709,6 +709,68 @@
     return null;
   });
 
+  /* ========================= autoea (1re, automatismes de l'épreuve anticipée, 07.12 soir) =========================
+     chaque automatisme recalculé à partir de l'énoncé lu ; lecture graphique : parabole relue sur la figure (moindres carrés) */
+  const aeFig = (svg) => { if (!svg || typeof DOMParser === "undefined") return null; const doc = new DOMParser().parseFromString(String(svg), "image/svg+xml"), tx = [], ty = [];
+    for (const t of doc.querySelectorAll("text")) { if (!/f-tick/.test(t.getAttribute("class") || "")) continue; const v = +t.textContent.replace("−", "-"); if (!isFinite(v)) continue;
+      if (t.getAttribute("text-anchor") === "middle") tx.push([v, +t.getAttribute("x")]); else ty.push([v, +t.getAttribute("y") - 4]); }
+    if (tx.length < 2 || ty.length < 2) return null;
+    const lin = (P) => { const a = P[0], b = P[P.length - 1], k = (b[1] - a[1]) / (b[0] - a[0]); return (px) => a[0] + (px - a[1]) / k; };
+    const X = lin(tx), Y = lin(ty), path = doc.querySelector("path.f-accent, path[class~='f-accent']"), P = [];
+    if (path) for (const m of (path.getAttribute("d") || "").matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) { const x = X(+m[1]), y = Y(+m[2]); if (Math.abs(y) < 5.9) P.push([x, y]); }
+    if (P.length < 10) return null; const S = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+    for (const [x, y] of P) { const r = [x * x, x, 1]; for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) S[i][j] += r[i] * r[j]; S[i][3] += r[i] * y; } }
+    for (let i = 0; i < 3; i++) { let p = i; for (let k = i + 1; k < 3; k++) if (Math.abs(S[k][i]) > Math.abs(S[p][i])) p = k; [S[i], S[p]] = [S[p], S[i]]; for (let k = 0; k < 3; k++) if (k !== i) { const f = S[k][i] / S[i][i]; for (let j = i; j < 4; j++) S[k][j] -= f * S[i][j]; } }
+    return [S[0][3] / S[0][0], S[1][3] / S[1][1], S[2][3] / S[2][2]]; };
+  const aeRnd = (v) => { const r = Math.round(v); return Math.abs(v - r) < 0.05 ? r : NaN; };
+  O("autoea", (c) => {
+    const F = c.F; let m;
+    const FR = String.raw`\\frac\{(-?\d+)\}\{(-?\d+)\}`, PW = String.raw`(\d+)\^\{(-?\d+)\}`;
+    /* niveau 1 */
+    if ((m = new RegExp("calcule " + FR + " (\\+|-|\\\\div) " + FR + "\\. Donne le résultat sous forme de fraction irréductible").exec(F))) { const x = m[1] / m[2], y = m[4] / m[5]; return m[3] === "+" ? x + y : m[3] === "-" ? x - y : x / y; }
+    if ((m = new RegExp(String.raw`\\frac\{` + PW + String.raw` \\times ` + PW + String.raw`\}\{` + PW + String.raw`\}( = (\d+)\^\{n\}\. Quelle est la valeur de n| sous forme de fraction)`).exec(F))) {
+      const b = +m[1]; if (+m[3] !== b || +m[5] !== b) return NaN; const v = (b ** +m[2] * b ** +m[4]) / b ** +m[6]; return m[8] ? Math.round(Math.log(v) / Math.log(b)) : v; }
+    if ((m = c.m(/ # [^;%0-9]*; # % d'entre eux .*Combien de .* cela représente-t-il/))) return (m[0] * m[1]) / 100;
+    if ((m = c.m(/(augmenter|diminuer) une quantité de # % revient à la multiplier par quel nombre/))) return m[0] === "augmenter" ? 1 + m[1] / 100 : 1 - m[1] / 100;
+    if ((m = c.m(/multiplier un prix par # revient à (l'augmenter|le diminuer) de combien de pourcents/))) { const t = Math.round(Math.abs(m[0] - 1) * 1e6) / 1e4; return (m[0] > 1) === (m[1] === "l'augmenter") ? t : NaN; }
+    if ((m = c.m(/convertis # ?km\/h en m\/s/))) return (m[0] * 1000) / 3600;
+    if ((m = c.m(/convertis # ?m\/s en km\/h/))) return (m[0] * 3600) / 1000;
+    if ((m = c.m(/convertis # ?cm\^2 en m²/))) return m[0] / 100 / 100;
+    if ((m = c.m(/convertis # ?L en cm³/))) return m[0] * 10 * 10 * 10;
+    if ((m = c.m(/écris # ?h # ?min en heures, sous forme décimale/))) return m[0] + m[1] / 60;
+    if ((m = c.m(/une urne contient # boules rouges?, # bleues? et # vertes?.*ne soit pas (rouge|bleue|verte) \?/))) { const n = m[0] + m[1] + m[2]; return 1 - m[{ rouge: 0, bleue: 1, verte: 2 }[m[3]]] / n; }
+    if ((m = c.m(/dé équilibré à # faces numérotées de 1 à #\. Quelle est la probabilité d'obtenir (.*?) \?/))) { const f = m[1], ev = m[2]; if (m[0] !== f) return NaN; let k = 0;
+      for (let i = 1; i <= f; i++) { let d = 2; while (d * d <= i && i % d) d++; const pr = i > 1 && d * d > i;
+        if (ev === "un multiple de 3" ? i % 3 === 0 : ev === "un nombre premier" ? pr : ev === "un diviseur de " + f ? f % i === 0 : ev === "un nombre supérieur ou égal à 5" ? i >= 5 : null) k++; else if (!/^un (multiple de 3|nombre premier|diviseur de \d+|nombre supérieur ou égal à 5)$/.test(ev)) return null; }
+      return k / f; }
+    /* niveau 2 */
+    if ((m = c.m(/un ordre de grandeur de # \\times # est :/))) { const p = m[0] * m[1], op = [...F.matchAll(/(\d)\)\s*(?:&nbsp;)?\s*(\d+(?:,\d+)?)/g)].map((x) => [+x[1], nb(x[2])]); if (op.length < 3) return null;
+      let best = null; for (const [i, v] of op) { const e = Math.abs(Math.log10(v / p)); if (!best || e < best[1]) best = [i, e]; } return best[1] < 0.3 ? best[0] : NaN; }
+    if ((m = c.m(/un prix (augmente|baisse) de # %, puis (augmente|baisse) de # %\. Quel est le taux d'évolution global/))) { const k1 = 1 + (m[0] === "baisse" ? -1 : 1) * m[1] / 100, k2 = 1 + (m[2] === "baisse" ? -1 : 1) * m[3] / 100; return (k1 * k2 - 1) * 100; }
+    if ((m = c.m(/, # [^,]*, soit # % du total\./))) return (m[0] * 100) / m[1];
+    if ((m = /résous (.+?) = (.+?)\. Donne la solution/.exec(F))) { const L = fn(m[1]), Rr = fn(m[2]); if (!L || !Rr) return null; const g0 = L(0) - Rr(0), g1 = L(1) - Rr(1), g2 = L(2) - Rr(2); if (Math.abs(g2 - 2 * g1 + g0) > 1e-9 || g1 === g0) return NaN; return -g0 / (g1 - g0); }
+    if ((m = c.m(/parcourt # ?km en # ?h\. Calcule v/))) return m[0] / m[1];
+    if ((m = c.m(/P = U \\times I\. Un appareil de puissance # ?W est branché sous # ?V/))) return m[0] / m[1];
+    if ((m = c.m(/E = \\frac\{1\}\{2\} m v\^2\. Calcule E \(en J\) pour m = # ?kg et v = # ?m\/s/))) return (m[0] * m[1] * m[1]) / 2;
+    if ((m = c.m(/\\rho = \\frac\{m\}\{V\}\. Un objet de # ?g a un volume de # ?cm\^3/))) return m[0] / m[1];
+    if ((m = /le point A\((-?\d+) ; y\) appartient à la courbe d'équation y = (.+?)\. Quelle est son ordonnée/.exec(F))) { const f = fn(m[2]); return f ? f(+m[1]) : null; }
+    if (/On a tracé la courbe d'une fonction f ; les points utiles sont sur le quadrillage/.test(F)) { const q = aeFig(c.fig); if (!q) return null; const f = (x) => q[0] * x * x + q[1] * x + q[2];
+      if ((m = c.m(/Lis l'image de # par f/))) return aeRnd(f(m[0]));
+      if ((m = c.m(/L'équation f\(x\) = # a deux solutions : quelle est la plus grande/))) { const D = q[1] * q[1] - 4 * q[0] * (q[2] - m[0]); if (D <= 0) return NaN; const z = [(-q[1] - Math.sqrt(D)) / (2 * q[0]), (-q[1] + Math.sqrt(D)) / (2 * q[0])]; return aeRnd(Math.max(...z)); }
+      return null; }
+    if ((m = /un élève a obtenu les notes (.+?)\. Quelle est sa moyenne/.exec(F))) { let s = 0, w = 0; for (const x of m[1].matchAll(/(\d+) \(coefficient (\d+)\)/g)) { s += x[1] * x[2]; w += +x[2]; } return w ? s / w : null; }
+    /* niveau 3 */
+    if ((m = /l'écriture scientifique de (.+?) est (-?\d+(?:,\d+)?) \\times 10\^\{n\}\. Quelle est la valeur de n/.exec(F))) {
+      const e = /^\\frac\{(\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\}\{(\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\}$/.exec(m[1]) || /^\((\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\) \\times \((\d+(?:,\d+)?) \\times 10\^\{(-?\d+)\}\)$/.exec(m[1]); if (!e) return null;
+      const div = m[1].startsWith("\\frac"), man = div ? nb(e[1]) / nb(e[3]) : nb(e[1]) * nb(e[3]), ex = div ? +e[2] - +e[4] : +e[2] + +e[4], L = Math.log10(man) + ex, n = Math.floor(L + 1e-9);
+      return Math.abs(10 ** (L - n) - nb(m[2])) < 1e-6 ? n : NaN; }
+    if ((m = c.m(/après une (hausse|baisse) de # %, de combien de pourcents faut-il (baisser|diminuer|augmenter) le prix pour revenir/))) { const k = 1 + (m[0] === "hausse" ? 1 : -1) * m[1] / 100; return Math.abs(1 / k - 1) * 100; }
+    if ((m = c.m(/# % [^;]*; # % d'entre (?:eux|elles) .*Quel pourcentage/))) return (m[0] * m[1]) / 100;
+    if ((m = c.m(/roule à # ?km\/h de moyenne pendant (?:# ?h )?# ?min\. Quelle distance/))) { const h = m[1] === undefined ? 0 : m[1], mn = m[2]; return m[0] * (h + mn / 60); }
+    if ((m = c.m(/rouge avec la probabilité #, verte avec la probabilité #, et sinon bleue\. Quelle est la probabilité de tirer une boule (qui n'est pas verte|bleue)/))) return m[2] === "bleue" ? 1 - m[0] - m[1] : 1 - m[1];
+    return null;
+  });
+
   for (const o of LIST.reverse()) G.unshift(o);
   R.IDSFRL = IDS;
   R._frl = { O, flat, figDots, py, LIST };
