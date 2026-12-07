@@ -323,6 +323,7 @@ if (typeof HORS_FR !== "undefined") (function () { /* paquet « frx » (France s
      arrangements et tirages simultanés C(n ; 2) (dénombrement) : Tle seulement, pas en 2nde ni en 1re. Règle [r, g, h] : écartée si
      classe < g ou classe ≥ h. */
   add("plans", [["troispoints", 0, 12]]);
+  add("posrel", [["trois-plans", 0, 12]]); /* 07.12 soir (décidé par l'enseignant) : intersection de trois plans (système 3 × 3) hors programme de Tle 2019 */
   add("tangente", [[(q) => /arctan/.test(txt(q)), 0, 11]]);
   add("limites", [["cube", 0, 12]]); add("asymptotes", [[(q) => /oblique/i.test(txt(q) + " " + String(q.ctx || "")), 0, 12]]); add("probaxiomes", [["tous-differents-*", 12], ["simultane-*", 12]]);
   add("droites", [[cx("perpendiculaire"), 11]]); add("probcond", [[cx("usine", "lycee", "depistage"), 11]]); add("eq2fact", [[cx("lancer"), 11]]);
@@ -4451,11 +4452,27 @@ function frDefis(G) {
     3: [old("plans", 3, ["toit"]), rt(plMediateur), old("plans", 3, ["trois-points"])] },
     [["Point d'un plan, vecteur normal", ["point-plan-m", "normal-lu"]], ["Traces d'un plan, plan parallèle ou perpendiculaire", ["trace-axe", "trace-plan", "parallele", "plans-perpendiculaires"]], ["Équation cartésienne d'un plan (point et vecteur normal)", ["toit", "orthogonal-droite", "mediateur", "mediateur-antennes", "trois-points"]]],
     ["Point d'un plan, vecteur normal ; Traces d'un plan, plan parallèle ou perpendiculaire", "Équation cartésienne d'un plan (point et vecteur normal) ; Traces d'un plan, plan parallèle ou perpendiculaire", "Équation cartésienne d'un plan (point et vecteur normal)"]);
+  /* ---------- 07.12 soir (/contenu, décidé par l'enseignant le 07.12) : posrel « trois plans » (système 3 × 3) retiré en Tle (HORS_FR) ;
+     niveau 3 complété par une forme du programme 2019 (Tle.GE : « orthogonalité de droites ou de plans ») : droite orthogonale à un
+     plan, vecteur directeur colinéaire au vecteur normal, paramètre m à trouver. ---------- */
+  const posOrthoM = () => { const n = rvec(), k = pk([2, -2, 3, -3, -1]), u = n.map((x) => k * x), nz = [0, 1, 2].filter((i) => n[i]);
+    if (nz.length < 2) return null; const j = pk(nz), i = pk(nz.filter((x) => x !== j)), m = u[j], B = rpt(), d = R.nz(-9, 9), L = ["x", "y", "z"];
+    if (!hid(m, [...n, d, ...B, ...u.filter((_, x) => x !== j)]) || Math.abs(m) > 16) return null;
+    const cm = (a) => (a ? N(a) + " + mt" : "mt"), rows = [0, 1, 2].map((x) => L[x] + " = " + (x === j ? cm(B[x]) : cmpT(B[x], u[x], "t")));
+    const ut = "\\begin{pmatrix} " + [0, 1, 2].map((x) => (x === j ? "m" : N(u[x]))).join(" \\\\ ") + " \\end{pmatrix}";
+    return V("La droite " + M("\\Delta") + " a pour représentation paramétrique " + M("\\begin{cases} " + rows.join(" \\\\ ") + " \\end{cases}") + " (" + M("t \\in \\mathbb{R}") + ") et le plan " + M("\\mathcal{P}") + " a pour équation " + M(plE(n, d)) + ". Pour quelle valeur de " + M("m") + " la droite " + M("\\Delta") + " est-elle orthogonale à " + M("\\mathcal{P}") + " ?", m,
+      M("\\Delta \\perp \\mathcal{P}") + " quand un vecteur directeur " + M("\\vec{u}" + ut) + " est colinéaire au vecteur normal " + M("\\vec{n}" + V3c(n)) + " : " + M("\\vec{u} = k\\,\\vec{n}") + ". La coordonnée en " + M(L[i]) + " donne " + M("k = \\frac{" + N(u[i]) + "}{" + N(n[i]) + "} = " + N(k)) + ", donc " + M("m = " + N(k) + " \\times " + NP(n[j]) + " = " + N(m)) + ".", "droite-orthogonale-m",
+      [GR("Coefficient " + M("k") + " tel que " + M("\\vec{u} = k\\,\\vec{n}") + " (lu sur la coordonnée en " + M(L[i]) + ") ?", k, M("k = " + N(k)) + "."), GR(M("m") + " ?", m, M("m = " + N(k) + " \\times " + NP(n[j]) + " = " + N(m)) + ".")],
+      [TR(n[j], "Il ne suffit pas de recopier la coordonnée de n : u = k·n, avec k = " + k + "."), TR(-m, "Attention au signe de k."), TR(n[j] ? -dot3(u.map((x, y) => (y === j ? 0 : x)), n) / n[j] : NaN, "Orthogonale au plan : u colinéaire à n, pas orthogonal à n (n · u = 0 donne une droite parallèle au plan).")]); };
+  if (typeof LESSON_FR_G !== "undefined") LESSON_FR_G.posrel = [{ g: [12], L: LFR("Positions relatives", "Se couper, être parallèles, être contenu, être orthogonaux.",
+    "Droite \\(\\Delta\\) de vecteur directeur \\(\\vec{u}\\) passant par \\(A\\), plan \\(\\mathcal{P}\\) de vecteur normal \\(\\vec{n}\\) : on remplace \\(x\\), \\(y\\), \\(z\\) de la représentation paramétrique dans l'équation du plan et on résout en \\(t\\). Si \\(\\vec{n} \\cdot \\vec{u} \\neq 0\\), la droite coupe le plan en un point ; si \\(\\vec{n} \\cdot \\vec{u} = 0\\), elle est parallèle au plan, et contenue dedans si \\(A\\) y est. Si \\(\\vec{u}\\) est colinéaire à \\(\\vec{n}\\), la droite est orthogonale au plan. Deux plans sont parallèles si leurs vecteurs normaux sont colinéaires ; sinon ils se coupent selon une droite.",
+    ["\\(x = 1 + t\\), \\(y = 2t\\), \\(z = 3 - t\\) et \\(x + y + z - 7 = 0\\) : \\(4 + 2t = 7\\), \\(t = \\frac{3}{2}\\).", "\\(\\vec{u}\\begin{pmatrix} 2 \\\\ -4 \\\\ 6 \\end{pmatrix}\\) et \\(\\mathcal{P} : x - 2y + 3z + 1 = 0\\) : \\(\\vec{u} = 2\\,\\vec{n}\\), la droite est orthogonale au plan."],
+    "Parallèle au plan : \\(\\vec{u}\\) orthogonal à \\(\\vec{n}\\) ; orthogonale au plan : \\(\\vec{u}\\) colinéaire à \\(\\vec{n}\\).") }];
   own("posrel", { 1: [old("posrel", 1, ["plans-paralleles"]), old("posrel", 1, ["droite-plan"]), old("posrel", 1, ["parallele-m"])],
     2: [old("posrel", 2, ["deux-plans"]), old("posrel", 2, ["droite-contenue"]), old("posrel", 2, ["secantes-m"])],
-    3: [old("posrel", 3, ["ombre"]), old("posrel", 3, ["trois-plans"]), old("posrel", 3, ["droite-AB-plan"])] },
-    [["Plans parallèles ou sécants", ["plans-paralleles", "deux-plans", "trois-plans"]], ["Droite et plan : intersection", ["droite-plan", "droite-AB-plan", "ombre"]], ["Parallélisme, droite contenue, paramètre", ["parallele-m", "droite-contenue", "secantes-m"]]],
-    ["Plans parallèles ou sécants ; Droite et plan : intersection ; Parallélisme, droite contenue, paramètre", "Plans parallèles ou sécants ; Parallélisme, droite contenue, paramètre", "Droite et plan : intersection ; Plans parallèles ou sécants"]);
+    3: [old("posrel", 3, ["ombre"]), old("posrel", 3, ["droite-AB-plan"]), rt(posOrthoM)] },
+    [["Plans parallèles ou sécants", ["plans-paralleles", "deux-plans"]], ["Droite et plan : intersection", ["droite-plan", "droite-AB-plan", "ombre"]], ["Parallélisme, orthogonalité, droite contenue, paramètre", ["parallele-m", "droite-contenue", "secantes-m", "droite-orthogonale-m"]]],
+    ["Plans parallèles ou sécants ; Droite et plan : intersection ; Parallélisme, orthogonalité, droite contenue, paramètre", "Plans parallèles ou sécants ; Parallélisme, orthogonalité, droite contenue, paramètre", "Droite et plan : intersection ; Parallélisme, orthogonalité, droite contenue, paramètre"]);
   own("pscal3d", { 1: [old("pscal3d", 1, ["calcul"]), old("pscal3d", 1, ["orthogonal-m"]), old("pscal3d", 1, ["angle"])],
     2: [old("pscal3d", 2, ["rectangle-m"]), old("pscal3d", 2, ["angle-triangle"]), old("pscal3d", 2, ["projection-longueur"])],
     3: [old("pscal3d", 3, ["pied-droite"]), old("pscal3d", 3, ["pave-arete"]), old("pscal3d", 3, ["projection-vecteur"]), old("pscal3d", 3, ["pave-base"]), old("pscal3d", 3, ["pave-face"])] },
