@@ -255,6 +255,15 @@
    lessonOf, src/app.js ; ici, paquet « frx » de France seule, pour ne pas alourdir les classes suisses). */
 const LFR = (titre, intro, regle, exemple, piege) => ({ titre, intro, regle, exemple, piege }); /* même forme que L_ (src/lessons.js, chargé après) */
 const LESSON_FR_G = {
+  /* 07.12 (décidé par l'enseignant) : leçon « Cercle et disque » sans arc ni secteur avant la 3e ; aire du disque à partir de la 5e */
+  disque: [{ g: [6], L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le diamètre d'un cercle à son périmètre.",
+    "Le diamètre mesure deux rayons : \\(d = 2 \\times r\\). Périmètre du cercle : \\(\\pi \\times d\\), soit \\(2 \\times \\pi \\times r\\). Le périmètre est proportionnel au diamètre. Un point est sur le cercle s'il est exactement à la distance \\(r\\) du centre ; il est dans le disque si sa distance au centre est inférieure ou égale à \\(r\\).",
+    ["Rayon \\(5\\) cm : diamètre \\(10\\) cm, périmètre \\(\\approx 3{,}14 \\times 10 = 31{,}4\\) cm.", "Une roue de \\(60\\) cm de diamètre avance d'environ \\(188{,}4\\) cm en un tour."],
+    "Ne pas confondre rayon et diamètre : le diamètre est le double du rayon.") },
+    { g: [7, 8], L: LFR("Cercle et disque", "Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
+    "Périmètre du cercle : \\(2 \\times \\pi \\times r\\) (ou \\(\\pi \\times d\\)). Aire du disque : \\(\\pi \\times r^2\\). Pour un demi-disque, on prend la moitié ; pour un quart de disque, le quart.",
+    ["Rayon \\(3\\) cm : périmètre \\(6\\pi \\approx 18{,}84\\) cm, aire \\(9\\pi \\approx 28{,}26\\) cm².", "Demi-disque de rayon \\(4\\) cm : aire \\(\\frac{16\\pi}{2} = 8\\pi \\approx 25{,}12\\) cm²."],
+    "Si on donne le diamètre, on le divise par 2 pour avoir le rayon ; \\(r^2 = r \\times r\\), pas \\(2 \\times r\\).") }],
   angles: [{ g: [7], L: LFR("Angles et parallélisme", "Deux droites coupées par une sécante forment des paires d'angles.",
     "Deux angles opposés par le sommet ont la même mesure. Si deux droites parallèles sont coupées par une sécante, les angles alternes-internes ont la même mesure, et les angles correspondants aussi. Réciproquement, si deux angles alternes-internes (ou correspondants) ont la même mesure, les deux droites sont parallèles.",
     ["Deux parallèles et une sécante : un angle de \\(65°\\) ; son alterne-interne mesure aussi \\(65°\\), l'angle voisin sur la même droite \\(180° - 65° = 115°\\).", "Angles correspondants de \\(72°\\) et \\(70°\\) : les deux droites ne sont pas parallèles."],

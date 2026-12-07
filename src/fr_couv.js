@@ -77,6 +77,7 @@ const HORS_FR = {
 /* 26.11 (revue p5, n° 7) : indice de la notion pour une classe française où l'indice suisse parle d'un contenu hors programme
    (horsFRTexte : quartiles avant la 2nde). Lu par Engine.finalize. */
 const HINTS_FR_COL = {
+  disque: "Périmètre du cercle : 2 × π × r (ou π × diamètre). Aire du disque : π × r × r. Si on te donne le diamètre, divise-le par 2 pour avoir le rayon.", /* 07.12 : sans secteur avant la 3e */
   quartiles: "Trie la série. Étendue = plus grande valeur − plus petite. Médiane : la valeur du milieu (effectif pair : la moyenne des deux valeurs du milieu).",
 };
 
