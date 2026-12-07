@@ -3083,7 +3083,8 @@ function frDefis(G) {
   const horsFR10 = (id, q) => { if (typeof horsCO !== "function") return false; const h = Object.assign({}, q); delete h.fr; try { return !!horsCO(ST10, id, h); } catch (e) { return false; } };
   const okId = (id, q) => !!q && !HORS10.test(String(q.q) + " " + String(q.sol || "")) && !horsFR10(id, q);
   let CUR = null;
-  const add = (id, lv, fns) => { (L10[id] = L10[id] || {})[lv] = C10q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E10 = globalThis.__E10 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
+  const FN10 = {}; /* 07.12 nuit : listes de formes par notion et niveau (plus10, enrichissement) */
+  const add = (id, lv, fns) => { (FN10[id] = FN10[id] || {})[lv] = fns; (L10[id] = L10[id] || {})[lv] = C10q(() => { const prev = CUR; CUR = id; try { for (let t = 0; t < 30; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E10 = globalThis.__E10 || []).push(id + " " + lv + " " + e.message); } if (q && okId(id, q)) return q; } for (let t = 0; t < 60; t++) { let q = null; try { q = fns[t % fns.length](); } catch (e) { q = null; } if (q && okId(id, q)) return q; } return GEN[id](lv); } finally { CUR = prev; } }); };
   const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co && !f.fr), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co && !f.fr));
   const hit = (ctxs) => (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), h = hit(ctxs); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && h(q.ctx) && okId(CUR || id, q)) return q; } return null; };
@@ -3546,6 +3547,76 @@ function frDefis(G) {
         FIG.plot([{ f }, { f: g }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6], label: "courbe et droite" }));
     });
   })();
+  /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : capacités de 2nde à moins de 3 formes (NC.02 forme
+     irréductible, NC.05 encadrement d'amplitude donnée, GE.12 droites parallèles ou sécantes, SP.08 tableau croisé, SP.12–SP.13 arbre
+     pondéré). Modèles : maths-et-tiques (2nde), manuel Sésamath 2de 2023 ; jamais de copie. ---------- */
+  const plus10 = (id, lv, fns, tech) => { const L = FN10[id] && FN10[id][lv]; if (!L) return; L.push(...fns);
+    const T = (T10[id] = T10[id] || []), g = T.find((x) => x[0] === tech[0]); if (g) tech[1].forEach((c) => g[1].includes(c) || g[1].push(c)); else T.push([tech[0], tech[1].slice()]);
+    if (C10[id] && typeof C10[id][lv - 1] === "string" && !C10[id][lv - 1].includes(tech[0])) C10[id][lv - 1] += " ; " + tech[0]; };
+  const rt10 = (f) => () => { for (let k = 0; k < 60; k++) { const q = f(); if (q) return q; } return null; };
+  const PF = [[2, 3], [2, 5], [3, 5], [2, 7], [3, 7], [5, 7], [2, 11], [3, 11]];
+  const irrDec = () => { const [p, q] = pk(PF), r = pk([3, 5, 7, 11, 13].filter((x) => x !== p && x !== q)), e = [ri(1, 3), ri(1, 2), ri(0, 2), ri(1, 2)];
+    const num = Math.pow(p, e[0]) * Math.pow(q, e[1]) * (e[2] ? Math.pow(r, e[2]) : 1), den = Math.pow(p, e[3]) * Math.pow(q, ri(1, 2)) * (e[2] ? 1 : r);
+    if (num > 3000 || den > 3000 || gcd(num, den) === 1) return null;
+    const pw = (b, k) => (k === 1 ? String(b) : b + "^{" + k + "}"), D = (n) => { const o = []; for (const b of [2, 3, 5, 7, 11, 13]) { let k = 0, m = n; while (m % b === 0) { m /= b; k++; } if (k) o.push(pw(b, k)); } return o.join(" \\times "); };
+    const g = gcd(num, den);
+    return VF("On donne " + M(num + " = " + D(num)) + " et " + M(den + " = " + D(den)) + ". Écris " + M(Fr(num, den)) + " sous forme irréductible.", num / den,
+      "On simplifie par les facteurs communs (" + M(D(g)) + ", soit " + M(g) + ") : " + M(Fr(num, den) + " = " + Fr(D(num), D(den)) + " = " + FrS(num, den)) + ".", "irreductible-decomp",
+      [GR("Produit des facteurs communs ?", g, M(D(g) + " = " + g) + ".")], []); };
+  const irrQ = () => { const ok = (() => { for (let t = 0; t < 50; t++) { const a = ri(7, 60), b = ri(7, 90); if (a !== b && gcd(a, b) === 1 && a % 2 + b % 2 >= 1) return [a, b]; } return [13, 21]; })();
+    const bad = [3, 7, 11].map((k) => { const a = k * ri(2, 9), b = k * ri(3, 12); return a === b || gcd(a, b) === 1 ? null : [a, b]; }).filter(Boolean);
+    if (bad.length < 3) return null;
+    const opts = sh([[M(Fr(ok[0], ok[1])), true, ""], ...bad.map(([a, b]) => [M(Fr(a, b)), false, "Numérateur et dénominateur sont tous deux divisibles par " + gcd(a, b) + " : " + M(Fr(a, b) + " = " + FrS(a, b)) + "."])]);
+    return choose("Laquelle de ces fractions est irréductible ?", opts, M(Fr(ok[0], ok[1])) + " : " + M(ok[0]) + " et " + M(ok[1]) + " n'ont aucun diviseur commun autre que 1. Les autres se simplifient.", "irreductible-qcm"); };
+  plus10("fracops", 1, [rt10(irrDec), rt10(irrQ)], ["Forme irréductible (décompositions, reconnaître)", ["irreductible-decomp", "irreductible-qcm"]]);
+  plus10("fracops", 2, [rt10(irrDec)], ["Forme irréductible (décompositions, reconnaître)", ["irreductible-decomp"]]);
+  const encQ = () => { const [n, d] = pk([[22, 7], [10, 3], [17, 6], [25, 7], [11, 9], [29, 11], [40, 13], [5, 12]]), k = pk([1, 2]), st = Math.pow(10, -k), lo = r6(Math.floor((n / d) / st) * st);
+    return V("Donne l'encadrement de " + M(Fr(n, d)) + " par deux décimaux consécutifs d'amplitude " + M(N(st)) + " : " + M("a \\lt " + Fr(n, d) + " \\lt a + " + N(st)) + ". Que vaut " + M("a") + " ?", lo,
+      M(Fr(n, d) + " \\approx " + N(r6(Math.floor((n / d) * 1e5) / 1e5))) + "… donc " + M(N(lo) + " \\lt " + Fr(n, d) + " \\lt " + N(r6(lo + st))) + " : " + M("a = " + N(lo)) + " (troncature, pas arrondi).", "encadrement-quotient",
+      [GR("Valeur approchée de " + M(Fr(n, d)) + " à " + M("10^{-4}") + " près ?", r6(Math.floor((n / d) * 1e4) / 1e4), M(N(r6(Math.floor((n / d) * 1e4) / 1e4))) + ".")], [TR(r6(Math.round((n / d) / st) * st), "On veut a < " + n + "/" + d + " : on tronque, on n'arrondit pas."), TR(r6(lo + st), "C'est la borne supérieure a + " + N(st) + ".")]); };
+  const encR = () => { const n = pk([2, 3, 5, 6, 7, 8, 10, 11, 13, 15, 17, 19]), k = pk([1, 2]), st = Math.pow(10, -k), lo = r6(Math.floor(Math.sqrt(n) / st) * st);
+    return V("Donne l'encadrement de " + M("\\sqrt{" + n + "}") + " par deux décimaux consécutifs d'amplitude " + M(N(st)) + " : " + M("a \\lt \\sqrt{" + n + "} \\lt a + " + N(st)) + ". Que vaut " + M("a") + " ? (vérifie en élevant au carré)", lo,
+      M(N(lo) + "^2 = " + N(r6(lo * lo)) + " \\lt " + n) + " et " + M(N(r6(lo + st)) + "^2 = " + N(r6((lo + st) * (lo + st))) + " \\gt " + n) + " : " + M(N(lo) + " \\lt \\sqrt{" + n + "} \\lt " + N(r6(lo + st))) + ", donc " + M("a = " + N(lo)) + ".", "encadrement-racine",
+      [GR("Carré de " + M(N(lo)) + " ?", r6(lo * lo), M(N(r6(lo * lo)))  + ".")], [TR(r6(Math.round(Math.sqrt(n) / st) * st), "Encadrement : a est la troncature (a² < " + n + "), pas l'arrondi."), TR(r6(lo + st), "C'est la borne supérieure.")]); };
+  plus10("decarr", 1, [rt10(encQ)], ["Encadrer un quotient, une racine carrée (amplitude donnée)", ["encadrement-quotient"]]);
+  plus10("decarr", 2, [rt10(encR), rt10(encQ)], ["Encadrer un quotient, une racine carrée (amplitude donnée)", ["encadrement-racine", "encadrement-quotient"]]);
+  const drInter = () => { const x = ri(-5, 6), y = ri(-6, 6); let m1, m2; do { m1 = pk([1, -1]) * ri(1, 4); m2 = pk([1, -1]) * ri(1, 4); } while (m1 === m2); const p1 = y - m1 * x, p2 = y - m2 * x;
+    const eq = (m, p) => "y = " + (m === 1 ? "" : m === -1 ? "-" : m) + "x" + (p ? sg(p) : "");
+    if (!p1 || !p2 || [Math.abs(m1), Math.abs(m2), Math.abs(p1), Math.abs(p2)].includes(Math.abs(x))) return null;
+    return V("Les droites " + M("d_1 : " + eq(m1, p1)) + " et " + M("d_2 : " + eq(m2, p2)) + " sont sécantes. Quelle est l'abscisse de leur point d'intersection ?", x,
+      "Les coefficients directeurs sont différents (" + M(m1) + " et " + M(m2) + ") : les droites sont sécantes. On résout " + M((m1 === 1 ? "" : m1 === -1 ? "-" : m1) + "x" + (p1 ? sg(p1) : "") + " = " + (m2 === 1 ? "" : m2 === -1 ? "-" : m2) + "x" + (p2 ? sg(p2) : "")) + " : " + M((m1 - m2) + "x = " + (p2 - p1)) + ", " + M("x = " + x) + " (et " + M("y = " + y) + ").", "secantes-intersection",
+      [GR("Coefficient de " + M("x") + " après regroupement (" + M((m1) + " - " + NP(m2)) + ") ?", m1 - m2, M(m1 - m2) + ".")], [TR(y, "C'est l'ordonnée ; on demande l'abscisse x."), TR(-x, "Attention au signe en divisant.")]); };
+  const drParQ = () => { const a = pk([1, 2, 3, -1, -2]), b = pk([1, 2, 3, -1, -3]), k = pk([2, 3, -1, -2]), par = R.rand() < 0.5, a2 = par ? k * a : k * a + pk([1, -1]), b2 = k * b, c1 = ri(1, 9) * pk([1, -1]), c2 = ri(1, 9) * pk([1, -1]);
+    if (!par && a2 * b === a * b2) return null; if (par && c2 === k * c1) return null;
+    const eq = (u, v, w) => (u === 1 ? "" : u === -1 ? "-" : u) + "x" + (v < 0 ? " - " + (v === -1 ? "" : -v) : " + " + (v === 1 ? "" : v)) + "y" + sg(w) + " = 0";
+    const opts = [["parallèles (et distinctes)", par], ["sécantes", !par]];
+    return choose("Les droites " + M("d_1 : " + eq(a, b, c1)) + " et " + M("d_2 : " + eq(a2, b2, c2)) + " sont-elles parallèles ou sécantes ?", opts.map((o) => [o[0], o[1], "Compare les vecteurs directeurs (−b ; a) : colinéaires ↔ parallèles."]),
+      "Vecteurs directeurs " + M("\\vec{u}(" + -b + " \\,;\\, " + a + ")") + " et " + M("\\vec{v}(" + -b2 + " \\,;\\, " + a2 + ")") + " : " + M(NP(-b) + " \\times " + NP(a2) + " - " + NP(a) + " \\times " + NP(-b2) + " = " + (-b * a2 + a * b2)) + (par ? " : ils sont colinéaires, les droites sont parallèles (et distinctes)." : " ≠ 0 : ils ne sont pas colinéaires, les droites sont sécantes."), "parallele-qcm"); };
+  plus10("droites", 1, [rt10(drParQ)], ["Droites parallèles ou sécantes ; point d'intersection", ["parallele-qcm"]]);
+  plus10("droites", 2, [rt10(drInter), rt10(drParQ)], ["Droites parallèles ou sécantes ; point d'intersection", ["secantes-intersection", "parallele-qcm"]]);
+  const tabPct = () => { const [G, A, B] = pk([["élèves", "filles", "demi-pensionnaires"], ["salariés", "cadres", "télétravailleurs"], ["clients", "adhérents", "acheteurs en ligne"], ["joueurs", "juniors", "licenciés"]]), n = pk([200, 400, 500, 800, 250]), nA = n * pk([0.4, 0.45, 0.6, 0.55, 0.36]), p = pk([20, 25, 30, 40, 60, 75, 80]), nAB = r6(nA * p / 100);
+    if (!Number.isInteger(nA) || !Number.isInteger(nAB)) return null; const nB = nAB + ri(10, Math.max(11, (n - nA) / 2)), nnAB = r6(n - nA - (nB - nAB));
+    if (nnAB <= 0) return null;
+    return V("Parmi " + M(n) + " " + G + ", " + M(nA) + " sont des " + A + " ; " + M(p + "\\,\\%") + " des " + A + " sont des " + B + ", et il y a " + M(nB) + " " + B + " en tout. Complète le tableau croisé : combien de " + G + " ne sont ni des " + A + " ni des " + B + " ?", nnAB,
+      A.charAt(0).toUpperCase() + A.slice(1) + " et " + B + " : " + M(p + "\\,\\% \\times " + nA + " = " + nAB) + ". " + B.charAt(0).toUpperCase() + B.slice(1) + " qui ne sont pas des " + A + " : " + M(nB + " - " + nAB + " = " + (nB - nAB)) + ". Ni l'un ni l'autre : " + M(n + " - " + nA + " - " + (nB - nAB) + " = " + nnAB) + ".", "tableau-completer-pct",
+      [GR("Combien de " + A + " sont des " + B + " ?", nAB, M(nAB) + "."), GR("Combien de " + B + " ne sont pas des " + A + " ?", nB - nAB, M(nB - nAB) + ".")], [TR(n - nA, "Il faut encore retirer les " + B + " qui ne sont pas des " + A + "."), TR(r6(n - nA - nB), "Seuls les " + B + " qui ne sont pas des " + A + " sont à retirer, pas tous.")]); };
+  plus10("probcond", 2, [rt10(tabPct)], ["Compléter un tableau croisé à partir de pourcentages", ["tableau-completer-pct"]]);
+  plus10("probcond", 3, [rt10(tabPct)], ["Compléter un tableau croisé à partir de pourcentages", ["tableau-completer-pct"]]);
+  const AR = () => { const [A, B] = pk([["le client vient le matin", "il achète un gâteau"], ["la pièce vient de la machine A", "elle est défectueuse"], ["l'élève est interne", "il fait du sport"], ["le jour est pluvieux", "le train est en retard"]]), pA = pk([0.2, 0.3, 0.4, 0.6, 0.25, 0.35]), pB = pk([0.1, 0.15, 0.2, 0.4, 0.7, 0.05]);
+    return { A, B, pA, pB, txt: "On note " + M("A") + " l'événement « " + A + " » et " + M("B") + " l'événement « " + B + " ». Dans l'arbre pondéré, la branche de la racine vers " + M("A") + " porte " + M(N(pA)) + " et la branche de " + M("A") + " vers " + M("B") + " porte " + M(N(pB)) + "." }; };
+  const arBranche = () => { const { pA, pB, txt } = AR(), t = ri(0, 1), v = r6(t ? 1 - pA : 1 - pB), L = t ? "P(\\overline{A})" : "P_A(\\overline{B})";
+    return V(txt + " Quelle probabilité porte la branche " + (t ? "de la racine vers " + M("\\overline{A}") : "de " + M("A") + " vers " + M("\\overline{B}")) + " ?", v,
+      "Les branches issues d'un même nœud ont une somme égale à 1 : " + M(L + " = 1 - " + N(t ? pA : pB) + " = " + N(v)) + ".", "arbre-branche",
+      [GR("Somme des probabilités des branches issues d'un même nœud ?", 1, M("1") + ".")], [TR(r6(1 - (t ? pB : pA)), "Regarde la bonne branche : celle qui part du même nœud."), TR(r6(pA * pB), "C'est le produit le long d'un chemin, pas une branche.")]); };
+  const arRetr = () => { const { A, B, pA, pB } = AR(), pAB = r6(pA * pB);
+    return V("On note " + M("A") + " l'événement « " + A + " » et " + M("B") + " l'événement « " + B + " ». On sait que " + M("P(A) = " + N(pA)) + " et " + M("P(A \\cap B) = " + N(pAB)) + ". Quelle probabilité porte, dans l'arbre pondéré, la branche de " + M("A") + " vers " + M("B") + " ?", pB,
+      "La probabilité d'un chemin est le produit des branches : " + M("P(A \\cap B) = P(A) \\times P_A(B)") + ", donc " + M("P_A(B) = \\frac{" + N(pAB) + "}{" + N(pA) + "} = " + N(pB)) + ".", "arbre-retrouver",
+      [GR("Quelle opération relie " + M("P(A)") + ", la branche cherchée et " + M("P(A \\cap B)") + " ? (tape 1 pour produit, 2 pour somme)", 1, "Un produit, le long du chemin.")], [TR(r6(pA * pAB), "On divise P(A ∩ B) par P(A), on ne multiplie pas."), TR(r6(pA - pAB), "La branche n'est pas une différence : P(A ∩ B) = P(A) × P_A(B).")]); };
+  const arLect = () => { const { pB, txt } = AR();
+    const opts = sh([[M("P_A(B)") + ", la probabilité de " + M("B") + " sachant " + M("A"), true, ""], [M("P(B)") + ", la probabilité de " + M("B"), false, "Une branche de second niveau porte une probabilité conditionnelle : on est déjà dans A."], [M("P(A \\cap B)") + ", la probabilité de " + M("A") + " et " + M("B"), false, "Ça, c'est le produit des deux branches du chemin."], [M("P_B(A)") + ", la probabilité de " + M("A") + " sachant " + M("B"), false, "La branche part de A : elle donne B sachant A, pas l'inverse."]]);
+    return choose(txt + " Que représente le nombre " + M(N(pB)) + " ?", opts, "Une branche qui part de " + M("A") + " porte une probabilité conditionnelle : " + M("P_A(B) = " + N(pB)) + ", probabilité de " + M("B") + " sachant " + M("A") + ".", "arbre-lecture-qcm"); };
+  plus10("probcond", 1, [rt10(arBranche), rt10(arLect)], ["Lire et compléter un arbre pondéré ; retrouver une branche", ["arbre-branche", "arbre-lecture-qcm"]]);
+  plus10("probcond", 2, [rt10(arRetr), rt10(arBranche)], ["Lire et compléter un arbre pondéré ; retrouver une branche", ["arbre-retrouver", "arbre-branche"]]);
   /* ---------- liens compétence → formes, 2nde (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 2nde qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
@@ -3568,20 +3639,20 @@ function frDefis(G) {
       "2nde.GE.07": { "vect3e": ["parallelogramme", "combinaison", "point-image", "parametre", "norme"], "cart": ["parallelogramme", "nature10", "symetrique", "equidistant", "partage"] },
       "2nde.AU.01": { "compdiff": ["diff-fractions", "diff-identite", "quotient-puissances", "racines-carres", "diff-carre", "grandes-puissances", "diff-fractions-n"] },
       "2nde.NC.10": { "compdiff": ["quotient-ventes", "quotient-villes", "quotient-visites", "evolutions"], "tauxevol": ["taux-deux-valeurs", "quotient", "cm-vers-taux"] },
-      "2nde.NC.05": { "decarr": ["enc10", "balayage"] },
+      "2nde.NC.05": { "decarr": ["enc10", "balayage", "encadrement-quotient", "encadrement-racine"] },
       "2nde.NC.06": { "decarr": ["arr10", "cs10", "csn10"] },
       "2nde.AU.09": { "distrib": ["simple", "negatif", "lettre", "double", "double1", "double2", "deuxdev", "difference", "erreur", "v27-dist-aire", "v27-dist-moins", "degre3"], "idrem": ["plus", "moins", "diff", "erreur", "coef", "deuxlettres", "diff2", "v27-idrem-carre", "v27-idrem-trou", "mental", "racines"], "factor": ["nombre", "carre", "diffcarres", "erreur-id", "maximal1", "lettre2", "carre2", "diffcarres-inv", "diffcarres2", "parenthese", "erreur-mise"] },
       "2nde.NC.09": { "factor": ["maximal", "maximal-carre", "binome-identite", "cube"], "distrib": ["degre3", "deuxdev", "difference"], "idrem": ["completer", "diffcarres"], "eq2fact": ["carre-desordre", "carres-egaux", "facteur-commun", "frac-coef", "evidence", "evidence-frac"] },
       "2nde.GE.08": { "droites": ["deux-points10", "cartesienne-reduite", "vecteur-directeur", "point-sur-droite", "bougie", "taxi"] },
       "2nde.GE.09": { "droites": ["pente-lue10", "vecteur-directeur", "cartesienne-reduite"] },
       "2nde.GE.11": { "droites": ["aligne10", "point-sur-droite"], "vect3e": ["alignement", "determinant"] },
-      "2nde.GE.12": { "droites": ["para-secantes10", "parallele"] },
+      "2nde.GE.12": { "droites": ["para-secantes10", "parallele", "parallele-qcm", "secantes-intersection"] },
       "2nde.NC.12": { "eq1": ["simple", "negatif", "fraction", "deuxcotes", "a-sur-x", "ax-frac", "decimaux", "parentheses", "carres-elimines", "erreur", "identites", "lit-a", "lit-b", "lit-d", "parametre"], "ineq1": ["ax-b", "coef-negatif", "deux-membres", "droite-graduee", "entier", "tester"], "eq2fact": ["direct", "direct-frac", "direct-plus", "diffcarres1", "carre-egal", "carre-parfait"] },
       "2nde.NC.11": { "ineq1": ["budget", "moyenne", "tarifs"] },
       "2nde.AN.01": { "fimg": ["appartient10", "coord10", "image-poly", "ordonnee-origine", "preimage-aff", "preimage-carre", "image-racine", "compose", "parametre", "erreur"] },
       "2nde.AU.11": { "formule": ["droite", "duree", "electricite", "force", "milieu", "moyenne", "pression", "rectangle", "vitesse", "erreur"] },
       "2nde.NC.08": { "formule": ["acceleration", "chaleur", "cone", "disque", "gaz", "temperature", "triangle", "chute", "cinetique", "lentille", "puissance", "pythagore", "sphere"] },
-      "2nde.NC.02": { "fracops": ["irreductible10"] },
+      "2nde.NC.02": { "fracops": ["irreductible10", "irreductible-decomp", "irreductible-qcm"] },
       "2nde.NC.07": { "fracops": ["priorite", "produit", "quotient", "diff-negative", "parenthese", "carre", "fraction-etagee"], "puiss": ["prod", "quot", "pp", "signe", "negexp", "dix", "quotneg", "decomp", "fracneg", "mix", "sommeneg", "astuce"] },
       "2nde.AU.24": { "statfreq": ["angle", "angle-vers-pourcent", "angle-vers-effectif", "cumule", "frequence-cumulee", "tableau"], "lectgraph": ["lire-image", "valeur-max", "valeur-min", "ordonnee", "decroissance"] },
       "2nde.AN.06": { "lectgraph": ["f-egal-g", "f-sup-g", "f-de-f"] },
@@ -3592,12 +3663,12 @@ function frDefis(G) {
       "2nde.SP.01": { "pct": ["pc-partie", "pc-prop", "pc-tout", "pc-prop-prop", "erreur"], "statfreq": ["effectif", "freq10", "frequence", "mode-20", "cumul-20"] },
       "2nde.SP.02": { "tauxevol": ["pourcentage-de-pourcentage"], "pct": ["pc-prop-prop", "pc-depart", "pc-evol"] },
       "2nde.AU.27": { "proba": ["p-intervalle", "p-contraire", "p-card"] },
-      "2nde.SP.07": { "probcond": ["conditionnelle", "marginale", "case-manquante"] },
-      "2nde.SP.08": { "probcond": ["case-manquante", "marginale"] },
+      "2nde.SP.07": { "probcond": ["conditionnelle", "marginale", "case-manquante", "tableau-completer-pct"] },
+      "2nde.SP.08": { "probcond": ["case-manquante", "marginale", "tableau-completer-pct"] },
       "2nde.SP.11": { "probcond": ["conditionnelle", "pab-tableau", "pba-tableau", "definition"] },
-      "2nde.SP.12": { "probcond": ["arbre-inter", "definition"] },
-      "2nde.SP.13": { "probcond": ["arbre-inter"] },
-      "2nde.SP.14": { "probcond": ["faux-positifs", "pba-tableau", "pab-tableau"] },
+      "2nde.SP.12": { "probcond": ["arbre-inter", "definition", "arbre-branche", "arbre-lecture-qcm"] },
+      "2nde.SP.13": { "probcond": ["arbre-inter", "arbre-retrouver", "definition"] },
+      "2nde.SP.14": { "probcond": ["faux-positifs", "pba-tableau", "pab-tableau", "arbre-lecture-qcm"] },
       "2nde.AU.26": { "quartiles": ["boite", "lecture-boite", "eiq", "eiq-15"] },
       "2nde.SP.06": { "stats": ["ecart-type", "decalage-sigma", "transformation"], "quartiles": ["eiq", "boite", "lecture-boite", "eiq-15", "valeur-extreme"] },
       "2nde.SP.05": { "stats": ["classes-moy", "classe-mediane", "ponderee-20", "mediane-tableau", "moyenne", "mediane-impair", "mediane-pair", "mode", "mode-20", "note-manquante-20", "decalage-moyenne"] },
@@ -4282,21 +4353,92 @@ function frDefis(G) {
     }
     ORDRE.FR = ORDRE.FR || {}; ORDRE_THEME.FR = ORDRE_THEME.FR || {}; ORDRE.FR.autoea = 999; ORDRE_THEME.FR.autoea = "2AU"; /* en tête de la 1re (rangs ≥ 1000), chapitre « Automatismes » */
   }
+  /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : capacités de 1re à moins de 3 formes (AN.05 valeur
+     approchée de f(a + h), GE.05 projeté orthogonal, SP.05 notations d'une variable aléatoire) ; variations et ineq2 peu variés.
+     Modèles : maths-et-tiques (1re, dérivation, produit scalaire), manuel Sésamath 1re spécialité 2019 ; jamais de copie. ---------- */
+  const GP11 = TRX.GP;
+  const apCarre = () => { const a = ri(2, 9), h = pk([0.1, 0.01, -0.1, 0.02, -0.01, 0.05]), v = r6(a * a + 2 * a * h);
+    return V("Soit " + M("f(x) = x^2") + ". En utilisant la tangente en " + M(a) + " (approximation affine " + M("f(a + h) \\approx f(a) + f'(a)\\,h") + "), donne une valeur approchée de " + M("f(" + N(r6(a + h)) + ")") + ".", v,
+      M("f(" + a + ") = " + a * a) + ", " + M("f'(x) = 2x") + ", " + M("f'(" + a + ") = " + 2 * a) + ", " + M("h = " + N(h)) + " : " + M("f(" + N(r6(a + h)) + ") \\approx " + a * a + " + " + 2 * a + " \\times " + NP(h) + " = " + N(v)) + " (valeur exacte : " + M(N(r6((a + h) * (a + h)))) + ").", "approx-carre",
+      [GR("Que vaut " + M("f'(" + a + ")") + " ?", 2 * a, M(2 * a) + "."), GR("Que vaut " + M("h") + " ?", h, M(N(h)) + ".")], [TR(r6((a + h) * (a + h)), "C'est la valeur exacte ; on demande l'approximation par la tangente."), TR(r6(a * a + a * h), "f'(" + a + ") = 2 × " + a + " = " + 2 * a + "."), TR(r6(a * a + h), "Multiplie h par f'(" + a + ").")]); };
+  const apDonnees = () => { const a = ri(-3, 5), fa = pk([1, -1]) * ri(2, 12), m = pk([1, -1]) * ri(2, 9), h = pk([0.1, 0.2, -0.1, 0.05, 0.3]), v = r6(fa + m * h);
+    return V("Une fonction dérivable " + M("f") + " vérifie " + M("f(" + a + ") = " + fa) + " et " + M("f'(" + a + ") = " + m) + ". Donne une valeur approchée de " + M("f(" + N(r6(a + h)) + ")") + " à l'aide de la tangente en " + M(a) + ".", v,
+      M("f(a + h) \\approx f(a) + f'(a)\\,h") + " avec " + M("h = " + N(h)) + " : " + M(fa + (m < 0 ? " - " + -m : " + " + m) + " \\times " + NP(h) + " = " + N(v)) + ".", "approx-donnees",
+      [GR("Que vaut " + M("h") + " ?", h, M(N(r6(a + h)) + " - " + NP(a) + " = " + N(h)) + ".")], [TR(r6(fa + m * (a + h)), "On multiplie f'(a) par h = " + N(h) + ", pas par " + N(r6(a + h)) + "."), TR(r6(m + fa * h), "C'est f'(a) qui multiplie h."), TR(r6(fa - m * h), "Attention au signe : + f'(a) h.")]); };
+  const apInv = () => { const a = pk([2, 4, 5, 10]), h = pk([0.1, -0.1, 0.2, -0.2]), v = r6(1 / a - h / (a * a));
+    return V("Soit " + M("f(x) = \\frac{1}{x}") + ". Donne une valeur approchée de " + M("f(" + N(r6(a + h)) + ")") + " à l'aide de la tangente en " + M(a) + " (valeur décimale).", v,
+      M("f(" + a + ") = " + N(1 / a)) + ", " + M("f'(x) = -\\frac{1}{x^2}") + ", " + M("f'(" + a + ") = " + N(r6(-1 / (a * a)))) + " : " + M("f(" + N(r6(a + h)) + ") \\approx " + N(1 / a) + " + " + NP(r6(-1 / (a * a))) + " \\times " + NP(h) + " = " + N(v)) + " (valeur exacte " + M("\\approx " + N(r6(Math.round(1e5 / (a + h)) / 1e5))) + ").", "approx-inverse",
+      [GR("Que vaut " + M("f'(" + a + ")") + " ?", r6(-1 / (a * a)), M(N(r6(-1 / (a * a)))) + "."), GR("Que vaut " + M("h") + " ?", h, M(N(h)) + ".")], [TR(r6(1 / a + h / (a * a)), "f'(x) = −1/x² est négative : le signe compte."), TR(r6(1 / a - h), "f'(" + a + ") = −1/" + a * a + ", pas −1.")]); };
+  plus("tangente", 1, [rt(apCarre), rt(apDonnees)], ["Valeur approchée de f(a + h) par la tangente", ["approx-carre", "approx-donnees"]]);
+  plus("tangente", 2, [rt(apInv), rt(apDonnees)], ["Valeur approchée de f(a + h) par la tangente", ["approx-inverse", "approx-donnees"]]);
+  const projCart = (dist) => () => { const [a, b] = pk([[1, 2], [2, 1], [1, -1], [3, 4], [4, -3], [1, 3], [2, -1]]), H = [ri(-4, 4), ri(-4, 4)], t = pk([1, -1, 2, -2]), A = [H[0] + t * a, H[1] + t * b], c = -(a * H[0] + b * H[1]);
+    if (dist && a * a + b * b !== 25) return null;
+    const eq = (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b < 0 ? " - " + (b === -1 ? "" : -b) : " + " + (b === 1 ? "" : b)) + "y" + (c ? (c < 0 ? " - " + -c : " + " + c) : "") + " = 0";
+    if (!c) return null;
+    if (dist) { const d = Math.abs(t) * 5;
+      return V("Soit la droite " + M("d : " + eq) + " et le point " + M("A(" + A[0] + " \\,;\\, " + A[1] + ")") + ". Calcule la distance du point " + M("A") + " à la droite " + M("d") + " (longueur " + M("AH") + ", où " + M("H") + " est le projeté orthogonal de " + M("A") + " sur " + M("d") + ").", d,
+        M("\\vec{n}(" + a + " \\,;\\, " + b + ")") + " est normal à " + M("d") + " : " + M("H = A + t\\,\\vec{n}") + " avec " + M("H \\in d") + " donne " + M("t = " + -t) + ", " + M("H(" + H[0] + " \\,;\\, " + H[1] + ")") + ". " + M("AH = |t|\\,\\|\\vec{n}\\| = " + Math.abs(t) + " \\times 5 = " + d) + ".", "distance-point-droite",
+        [GP11("Coordonnées de " + M("H") + " (« x ; y ») ?", H, M("H(" + H[0] + " \\,;\\, " + H[1] + ")") + "."), GR("Norme de " + M("\\vec{n}(" + a + " \\,;\\, " + b + ")") + " ?", 5, M("\\sqrt{" + a * a + " + " + b * b + "} = 5") + ".")], [TR(Math.abs(t), "C'est |t| ; la distance vaut |t| × ‖n‖ = " + Math.abs(t) + " × 5."), TR(d * d, "AH² = " + d * d + " : il reste la racine.")]); }
+    return VP("Soit la droite " + M("d : " + eq) + " et le point " + M("A(" + A[0] + " \\,;\\, " + A[1] + ")") + ". Donne les coordonnées du projeté orthogonal " + M("H") + " de " + M("A") + " sur " + M("d") + " (« x ; y »).", H,
+      M("\\vec{n}(" + a + " \\,;\\, " + b + ")") + " est normal à " + M("d") + ", donc " + M("H = A + t\\,\\vec{n} = (" + A[0] + " + " + a + "t \\,;\\, " + A[1] + (b < 0 ? " - " + -b : " + " + b) + "t)") + ". " + M("H \\in d") + " : " + M(a + "(" + A[0] + " + " + a + "t)" + (b < 0 ? " - " + -b : " + " + b) + "(" + A[1] + (b < 0 ? " - " + -b : " + " + b) + "t)" + (c < 0 ? " - " + -c : " + " + c) + " = 0") + ", soit " + M("t = " + -t) + " : " + M("H(" + H[0] + " \\,;\\, " + H[1] + ")") + ".", "projete-cartesienne",
+      [GR("Vecteur normal " + M("\\vec{n}(a \\,;\\, b)") + " : que vaut " + M("a") + " ?", a, M("a = " + a) + "."), GR("Valeur de " + M("t") + " ?", -t, M("t = " + -t) + ".")], [{ v: A, m: "C'est le point A ; H est sur d." }]); };
+  plus("droitenorm", 2, [rt(projCart(false))], ["Projeté orthogonal sur une droite donnée par une équation cartésienne ; distance", ["projete-cartesienne"]]);
+  plus("droitenorm", 3, [rt(projCart(true)), rt(projCart(false))], ["Projeté orthogonal sur une droite donnée par une équation cartésienne ; distance", ["distance-point-droite", "projete-cartesienne"]]);
+  const LOI = () => { const xs = pk([[-2, 0, 1, 3], [0, 1, 2, 5], [-5, 0, 2, 10], [1, 2, 3, 4], [0, 2, 4, 6]]), ps = pk([[0.1, 0.2, 0.3, 0.4], [0.25, 0.25, 0.3, 0.2], [0.4, 0.3, 0.2, 0.1], [0.15, 0.35, 0.3, 0.2], [0.5, 0.1, 0.25, 0.15]]);
+    return { xs, ps, tab: M("\\begin{array}{c|cccc} x_i & " + xs.map(N).join(" & ") + " \\\\ \\hline P(X = x_i) & " + ps.map(N).join(" & ") + " \\end{array}") }; };
+  const pxSup = () => { const { xs, ps, tab } = LOI(), k = ri(1, 2), strict = R.rand() < 0.5, idx = xs.map((x, i) => i).filter((i) => (strict ? xs[i] > xs[k] : xs[i] >= xs[k])), v = r6(idx.reduce((s, i) => s + ps[i], 0));
+    return V("La loi de probabilité d'une variable aléatoire " + M("X") + " est donnée par le tableau : " + tab + " Calcule " + M("P(X " + (strict ? "\\gt" : "\\geqslant") + " " + xs[k] + ")") + ".", v,
+      M("\\{X " + (strict ? "\\gt" : "\\geqslant") + " " + xs[k] + "\\}") + " = " + idx.map((i) => M("\\{X = " + xs[i] + "\\}")).join(" ou ") + " : " + M(idx.map((i) => N(ps[i])).join(" + ") + " = " + N(v)) + ".", "p-x-sup",
+      [GR("Combien de valeurs de " + M("X") + " conviennent ?", idx.length, M(idx.length) + ".")], [TR(r6(strict ? v + ps[k] : v - ps[k]), strict ? "« > » exclut la valeur " + xs[k] + "." : "« ⩾ » inclut la valeur " + xs[k] + "."), TR(r6(1 - v), "C'est la probabilité de l'événement contraire.")]); };
+  const notaQ = () => { const g = ri(2, 6), t = ri(0, 2);
+    const T = [["{X \\geqslant " + g + "}", "Le joueur gagne au moins " + g + " €.", ["Le joueur gagne au plus " + g + " €.", "Le joueur gagne plus de " + g + " € (strictement).", "La probabilité de gagner est supérieure à " + g + "."]],
+      ["{X \\lt " + g + "}", "Le joueur gagne strictement moins de " + g + " €.", ["Le joueur gagne au moins " + g + " €.", "Le joueur gagne au plus " + g + " € (" + g + " compris).", "La probabilité de gagner est inférieure à " + g + "."]],
+      ["{X \\leqslant " + g + "}", "Le joueur gagne au plus " + g + " €.", ["Le joueur gagne strictement moins de " + g + " €.", "Le joueur gagne au moins " + g + " €.", "La probabilité de gagner vaut au plus " + g + "."]]][t];
+    const opts = sh([[T[1], true], ...T[2].map((x) => [x, false, "Traduis le symbole : ⩾ « au moins », ⩽ « au plus », < « strictement moins », > « strictement plus » ; X est un gain, pas une probabilité."])]);
+    return choose("À un jeu, " + M("X") + " désigne le gain (en euros) d'un joueur. Que signifie l'événement " + M("\\" + T[0].slice(0, -1) + "\\}") + " ?", opts, M("\\" + T[0].slice(0, -1) + "\\}") + " : " + T[1].charAt(0).toLowerCase() + T[1].slice(1), "notation-qcm"); };
+  plus("vaesp", 1, [rt(pxSup), rt(notaQ)], ["Notations {X = a}, {X ⩽ a}, P(X ⩽ a)", ["p-x-sup", "notation-qcm"]]);
+  plus("vaesp", 2, [rt(pxSup)], ["Notations {X = a}, {X ⩽ a}, P(X ⩽ a)", ["p-x-sup"]]);
+  const nbExt = () => { let a, b; do { a = ri(-5, 5); b = ri(-5, 5); } while (a === b); const t = ri(0, 3), k = pk([1, 2, -1, 3]), K = k === 1 ? "" : k === -1 ? "-" : k;
+    const F = ["(x" + sg(-a) + ")(x" + sg(-b) + ")", "(x" + sg(-a) + ")(x" + sg(-b) + ")^2", "(x" + sg(-a) + ")^2(x" + sg(-b) + ")^2", "(x" + sg(-a) + ")^2 + " + ri(1, 5)][t], n = [2, 1, 0, 0][t];
+    const why = ["f' s'annule et change de signe en " + a + " et en " + b + " : deux extremums locaux.", "f' change de signe en " + a + " (facteur simple) mais pas en " + b + " (carré, positif) : un seul extremum local.", "f' est un produit de carrés, positive : elle ne change jamais de signe, f est croissante, aucun extremum local.", "f' est une somme d'un carré et d'un nombre positif : elle ne s'annule pas, aucun extremum local."][t];
+    const opts = [0, 1, 2, 3].map((x) => [x === 0 ? "aucun" : x === 1 ? "un seul" : x === 2 ? "deux" : "trois", x === n, x > n ? "Un zéro de f' ne suffit pas : il faut que f' CHANGE de signe (un facteur au carré, ou un carré plus un nombre positif, ne change pas de signe)." : "Compte les valeurs où f' change de signe."]);
+    return choose("La dérivée d'une fonction " + M("f") + " définie sur " + M("\\mathbb{R}") + " est " + M("f'(x) = " + K + F) + ". Combien " + M("f") + " a-t-elle d'extremums locaux ?", opts, why.replace(/f'/g, M("f'")) + " Un extremum local correspond à un changement de signe de " + M("f'") + ".", "nb-extremums"); };
+  const ineqMin = () => { const a = pk([1, 2]), c = ri(3, 20), t = ri(0, 1), m = t ? c - 2 * a * a * a : c - a * a;
+    const f = t ? "x^3 - " + 3 * a * a + "x + " + c : "x^2 - " + 2 * a + "x + " + c, xm = a;
+    return V("Pour tout réel " + M("x \\geqslant 0") + ", on veut montrer que " + M(f + " \\geqslant m") + ". Quelle est la plus grande valeur possible de " + M("m") + " ? (étudie les variations)", m,
+      (t ? M("f'(x) = 3x^2 - " + 3 * a * a + " = 3(x - " + a + ")(x + " + a + ")") : M("f'(x) = 2x - " + 2 * a)) + " : sur " + M("[0 \\,;\\, +\\infty[") + ", " + M("f") + " décroît jusqu'à " + M(xm) + " puis croît. Minimum : " + M("f(" + xm + ") = " + m) + ". Donc " + M(f + " \\geqslant " + m) + ", et " + M(m) + " est la meilleure valeur.", "inegalite-minimum",
+      [GR("En quelle valeur de " + M("x \\geqslant 0") + " la dérivée s'annule-t-elle ?", xm, M(xm) + "."), GR("Minimum de " + M("f") + " ?", m, M(m) + ".")], [TR(c, "f(0) = " + c + " n'est pas le minimum : f décroît d'abord."), TR(xm, "C'est l'abscisse du minimum ; on demande sa valeur f(" + xm + ").")]); };
+  plus("variations", 2, [rt(nbExt)], ["Extremums et signe de f' ; inégalité par les variations", ["nb-extremums"]]);
+  plus("variations", 3, [rt(ineqMin), rt(nbExt)], ["Extremums et signe de f' ; inégalité par les variations", ["inegalite-minimum", "nb-extremums"]]);
+  const sgTri = () => { let r1, r2; do { r1 = ri(-6, 5); r2 = ri(-5, 7); } while (r2 <= r1); const a = pk([1, 2, 3, -1, -2]), neg = R.rand() < 0.5, A = a === 1 ? "" : a === -1 ? "-" : a;
+    const inside = (a > 0) === neg; /* a > 0 : négatif entre les racines */
+    const I1 = M("]" + r1 + " \\,;\\, " + r2 + "["), I2 = M("]-\\infty \\,;\\, " + r1 + "[ \\cup ]" + r2 + " \\,;\\, +\\infty[");
+    const opts = sh([[I1, inside, "Le trinôme est du signe de a à l'extérieur des racines, du signe contraire entre elles."], [I2, !inside, "Le trinôme est du signe de a à l'extérieur des racines, du signe contraire entre elles."], [M("]-\\infty \\,;\\, " + r1 + "["), false, "Il y a deux racines : regarde les deux côtés."], [M("]" + r1 + " \\,;\\, +\\infty["), false, "Le signe change en " + r1 + " et en " + r2 + "."]]);
+    return choose("Sur quel ensemble le trinôme " + M(A + "(x" + sg(-r1) + ")(x" + sg(-r2) + ")") + " est-il strictement " + (neg ? "négatif" : "positif") + " ?", opts,
+      "Racines " + M(r1) + " et " + M(r2) + ", coefficient " + M("a = " + a) + (a > 0 ? " positif" : " négatif") + " : le trinôme est du signe de " + M("a") + " à l'extérieur des racines, du signe contraire entre elles. Il est " + (neg ? "négatif" : "positif") + " sur " + (inside ? I1 : I2) + ".", "signe-trinome-qcm"); };
+  const borneI = () => { let r1, r2; do { r1 = ri(-7, 4); r2 = ri(-3, 9); } while (r2 - r1 < 2); const a = pk([1, 2, -1]), b = -a * (r1 + r2), c = a * r1 * r2, up = R.rand() < 0.5, A = a === 1 ? "" : a === -1 ? "-" : a;
+    const ineq = a > 0 ? "\\lt 0" : "\\gt 0", v = up ? r2 : r1;
+    if ([Math.abs(b), Math.abs(c), Math.abs(a)].includes(Math.abs(v))) return null;
+    return V("L'ensemble des solutions de " + M(A + "x^2" + (b ? sg(b) + "x" : "") + (c ? sg(c) : "") + " " + ineq) + " est un intervalle " + M("]\\alpha \\,;\\, \\beta[") + ". Donne " + M(up ? "\\beta" : "\\alpha") + ".", v,
+      M("\\Delta = " + NP(b) + "^2 - 4 \\times " + NP(a) + " \\times " + NP(c) + " = " + (b * b - 4 * a * c)) + " ; racines " + M(r1) + " et " + M(r2) + ". Le trinôme est du signe contraire de " + M("a = " + a) + " entre les racines : solutions " + M("]" + r1 + " \\,;\\, " + r2 + "[") + ", donc " + M((up ? "\\beta = " : "\\alpha = ") + v) + ".", "borne-intervalle",
+      [GR("Que vaut " + M("\\Delta") + " ?", b * b - 4 * a * c, M(b * b - 4 * a * c) + "."), GR("Plus petite racine ?", r1, M(r1) + ".")], [TR(up ? r1 : r2, "C'est l'autre borne."), TR(-v, "Racines de a(x − x₁)(x − x₂) : attention aux signes.")]); };
+  plus("ineq2", 1, [rt(sgTri)], ["Signe d'un trinôme factorisé ; intervalle des solutions", ["signe-trinome-qcm"]]);
+  plus("ineq2", 2, [rt(borneI), rt(sgTri)], ["Signe d'un trinôme factorisé ; intervalle des solutions", ["borne-intervalle", "signe-trinome-qcm"]]);
   /* ---------- liens compétence → formes, 1re (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 1re qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
       "1re.AU.05": { "eq2": ["a-moins-x", "carre-nul1", "construire1", "deux-facteurs", "facteur-frac", "x-facteur", "carre-nul", "construire-eq", "difference-carres", "erreur", "facteur-positif", "ramener-x", "trois-facteurs", "carre-ramener", "construire", "pas-zero", "simplifier-interdit", "trois-mix"], "eq2fact": ["diffcarres1", "direct", "direct-frac", "direct-plus", "evidence", "carre-egal", "carre-parfait", "evidence-frac", "ramener-zero", "carres-egaux", "facteur-commun", "facteur-num"] },
-      "1re.AU.06": { "affzero": ["signe+", "signe-", "zerofrac", "produit", "produit-negatif", "large", "factoriser", "fg"], "ineq2": ["produit", "diff-carres", "carre-borne"], "eq2": ["facteur-positif"] },
-      "1re.AL.07": { "ineq2": ["produit", "coef-a", "diff-carres", "carre-borne", "carre-parfait", "erreur", "f-g", "compte-entiers", "rectangle", "delta-negatif"], "affzero": ["produit", "produit-negatif", "factoriser", "quotient", "quotient-negatif", "develop", "ramener", "trottinette"] },
+      "1re.AU.06": { "affzero": ["signe+", "signe-", "zerofrac", "produit", "produit-negatif", "large", "factoriser", "fg"], "ineq2": ["produit", "diff-carres", "carre-borne", "signe-trinome-qcm"], "eq2": ["facteur-positif"] },
+      "1re.AL.07": { "ineq2": ["produit", "coef-a", "diff-carres", "carre-borne", "carre-parfait", "erreur", "f-g", "compte-entiers", "rectangle", "delta-negatif", "signe-trinome-qcm", "borne-intervalle"], "affzero": ["produit", "produit-negatif", "factoriser", "quotient", "quotient-negatif", "develop", "ramener", "trottinette"] },
       "1re.GE.06": { "cercle": ["cercle-eq", "cercle-passe", "cercle-diametre", "cercle-position", "cercle-droite", "cercle-axe"] },
       "1re.GE.07": { "cercle": ["cercle-centre", "cercle-rayon", "cercle-dev", "cercle-dev-centre", "cercle-nature"] },
-      "1re.GE.08": { "cercle": ["cercle-position", "cercle-droite", "cercle-axe", "cercle-diametre"], "droitenorm": ["mediatrice", "hauteur", "tangente-cercle", "perpendiculaire"], "pscal": ["coordonnees", "nature-uv-plan", "orthogonal", "norme-angle"] },
+      "1re.GE.08": { "cercle": ["cercle-position", "cercle-droite", "cercle-axe", "cercle-diametre"], "droitenorm": ["mediatrice", "hauteur", "tangente-cercle", "perpendiculaire", "distance-point-droite"], "pscal": ["coordonnees", "nature-uv-plan", "orthogonal", "norme-angle"] },
       "1re.AU.16": { "probcond": ["arbre-conditionnelle", "arbre-contraire-conditionnelle", "arbre-inter", "arbre-intersection", "case-manquante", "conditionnelle", "marginale", "pab-tableau", "pba-tableau"], "condbayes": ["arbre-contraire", "arbre-produit", "boulangerie-cond", "depistage-cond", "lycee-cond", "ski-cond", "usine-cond", "tableau-colonne-lunettes", "tableau-colonne-sport", "tableau-colonne-transport", "tableau-lunettes", "tableau-sport", "tableau-transport"] },
       "1re.AU.17": { "probcond": ["definition", "pab-tableau", "pba-tableau", "arbre-inter", "faux-positifs"], "condbayes": ["definition", "definition-b", "depistage-inverse", "lycee-inverse", "retard-inverse", "usine-inverse"] },
       "1re.SP.01": { "probcond": ["arbre-totale", "faux-positifs"], "condbayes": ["probas-totales-defaut", "probas-totales-retard", "probas-totales-tennis", "boulangerie-totales", "depistage-totales", "retard-totales", "ski-totales", "usine-totales", "urne-second", "depistage", "retard", "ski", "usine", "boulangerie-retrouver", "depistage-retrouver", "retard-retrouver", "usine-retrouver", "machines-ampoules", "machines-pièces", "machines-téléphones", "trois-machines", "test-allergie", "test-maladie", "test-virus"] },
       "1re.SP.02": { "condbayes": ["independance-inter", "independance-union", "independance-inconnue"] },
       "1re.GE.04": { "droitenorm": ["normal-c", "normal-m", "directeur", "mediatrice", "perpendiculaire", "hauteur", "tangente-cercle"] },
-      "1re.GE.05": { "droitenorm": ["projete", "projete-directeur"] },
+      "1re.GE.05": { "droitenorm": ["projete", "projete-directeur", "projete-cartesienne", "distance-point-droite"] },
       "1re.AU.11": { "droites": ["b-lu", "expression-lue", "graphe", "pente", "vecteur-directeur", "cartesienne-reduite"] },
       "1re.AU.12": { "droites": ["pente", "pente-fraction", "point-sur-droite", "parallele", "systeme", "bougie", "taxi"] },
       "1re.AL.09": { "trinfact": ["coef-a", "discriminant", "zero-fraction", "deux-fractions", "double-coef", "double", "unitaire", "zeros"], "eq2fact": ["trinome-simple", "trinome", "methode", "carre-desordre", "erreur", "frac-coef"], "eq2disc": ["viete", "racines", "racines-a", "developper"] },
@@ -4314,10 +4456,10 @@ function frDefis(G) {
       "1re.AN.02": { "nbderive": ["vitesse-instantanee", "pente-parabole", "derivee-nulle", "tangente-lue"], "tangente": ["donnees", "point-pente", "tangente-qcm-formule"] },
       "1re.AN.03": { "nbderive": ["tangente-lue", "eq-tangente-val", "taux-h", "definition-x2", "definition-x2b", "definition-inverse", "pente-parabole", "derivee-nulle"] },
       "1re.AN.04": { "tangente": ["donnees", "ordonnee-origine", "parabole", "tangente-qcm-formule", "cubique", "hyperbole", "point-pente", "tangentes-origine"] },
-      "1re.AN.05": { "tangente": ["approx-racine"] },
+      "1re.AN.05": { "tangente": ["approx-racine", "approx-carre", "approx-donnees", "approx-inverse"] },
       "1re.AN.08": { "optim": ["cout", "recette", "rect", "benefice", "jet", "nombres", "vertical", "prix", "verger"] },
-      "1re.AN.09": { "variations": ["somme-inverse-val", "somme-inverse-abs", "parametre-extremum"], "posrelc": ["affine-diff", "intersection", "parabole-droite", "x2-droite", "deux-paraboles", "parametre-m", "cubique-signe", "tangente-recoupe"] },
-      "1re.AN.07": { "variations": ["cubique-symetrique", "decroissance", "racine-double", "cubique-max", "degre4", "parametre-extremum", "rationnelle-min", "somme-inverse-val"] },
+      "1re.AN.09": { "variations": ["somme-inverse-val", "somme-inverse-abs", "parametre-extremum", "inegalite-minimum"], "posrelc": ["affine-diff", "intersection", "parabole-droite", "x2-droite", "deux-paraboles", "parametre-m", "cubique-signe", "tangente-recoupe"] },
+      "1re.AN.07": { "variations": ["cubique-symetrique", "decroissance", "racine-double", "cubique-max", "degre4", "parametre-extremum", "rationnelle-min", "somme-inverse-val", "nb-extremums"] },
       "1re.SP.03": { "probarbre": ["urne-deux-couleurs", "urne-sans-remise", "deux-urnes-de", "deux-urnes-piece", "second-tirage", "trois-meme-couleur", "serie-parallele-alarme", "serie-parallele-circuit", "serie-parallele-reseau", "exactement-une"] },
       "1re.SP.04": { "probarbre": ["bernoulli-aucun", "bernoulli-tous", "bernoulli-au-moins", "bernoulli-exactement", "premier-succes-archere", "premier-succes-basket", "premier-succes-de", "au-moins-un-archer", "au-moins-un-feux-rouges", "au-moins-un-graines"] },
       "1re.GE.01": { "pscal": ["orthogonal", "norme-angle", "cosinus", "al-kashi", "norme-somme", "nature-uv-plan"] },
@@ -4333,9 +4475,9 @@ function frDefis(G) {
       "1re.AU.02": { "tauxevol": ["taux-deux-valeurs", "cm-vers-taux", "taux", "quotient", "erreur", "pourcentage-de-pourcentage", "taux-inconnu"] },
       "1re.AN.15": { "trigrad": ["point", "deg-rad", "rad-deg", "mesure-principale", "associe-quadrant"] },
       "1re.AN.16": { "trigrad": ["associe-cos", "associe-sin", "valeur-cos", "valeur-sin", "lecture-cos", "lecture-sin", "pythagore-cos", "pythagore-sin", "somme", "associe-quadrant"] },
-      "1re.SP.05": { "vaesp": ["p-x-inf", "loi-manquante"] },
+      "1re.SP.05": { "vaesp": ["p-x-inf", "loi-manquante", "p-x-sup", "notation-qcm"] },
       "1re.SP.06": { "vaesp": ["jeu-de", "kermesse", "urne-esperance", "ecart-type-ticket"] },
-      "1re.SP.07": { "vaesp": ["loi-manquante", "p-x-inf", "jeu-de", "valeur-inconnue"] },
+      "1re.SP.07": { "vaesp": ["loi-manquante", "p-x-inf", "jeu-de", "valeur-inconnue", "p-x-sup"] },
       "1re.SP.08": { "vaesp": ["esperance", "variance", "ecart-type", "lineaire-E", "lineaire-V", "transformation-E", "transformation-s", "ecart-type-ticket"] },
       "1re.SP.09": { "vaesp": ["jeu-equitable", "urne-equitable", "kermesse", "urne-esperance", "valeur-inconnue"] },
     };
@@ -4984,19 +5126,110 @@ function frDefis(G) {
     3: [old("tabsignes", 3, ["quotient-negatif", "quotient"]), old("tabsignes", 3, ["ramener"]), old("tabsignes", 2, ["factoriser"])] },
     [["Signe d'une fonction affine ; valeurs à placer", ["zero-affine", "signe-affine", "valeurs-ligne"]], ["Signe d'un produit", ["produit", "produit-negatif", "factoriser"]], ["Signe d'un quotient", ["quotient", "quotient-negatif"]], ["Se ramener à une comparaison à 0", ["ramener"]]],
     ["Racine et signe d'une fonction affine, valeurs à placer, signe d'un produit", "Factoriser puis étudier le signe, produit, quotient", "Quotient négatif, se ramener à 0, factoriser"]);
-  /* ---------- liens compétence → formes, Tle (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue de Tle qui partage une notion avec une autre ne tire que les formes (ctx) qui la concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ; Q = notions ajoutées à une capacité (lnexp : tangentes et extremums → AN.07, u'eᵘ et u'/u → AN.17, intégrales → AN.21) ---------- */
+  /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : récurrence, asymptotes, continuité (niveaux 2–3 peu
+     variés), décomposition d'un vecteur dans une base (Tle.AG.04, AG.06, AG.07 : moins de 3 formes). Modèles : exercices d'application du
+     manuel Sésamath de Tle spécialité 2020 (récurrence : divisibilité, initialisation oubliée ; continuité : partie entière, image d'une
+     suite convergente) ; jamais de copie. ---------- */
+  const recDiv = () => { const a = pk([3, 4, 5, 6, 7, 9, 11]);
+    return V("On démontre par récurrence que, pour tout entier naturel " + M("n") + ", " + M(a + "^n - 1") + " est un multiple d'un même entier " + M("d") + ". À l'étape d'hérédité, on écrit " + M(a + "^{n+1} - 1 = " + a + "\\left(" + a + "^n - 1\\right) + k") + ". Que vaut " + M("k") + " ? (c'est aussi l'entier " + M("d") + ")", a - 1,
+      M(a + "^{n+1} - 1 = " + a + " \\times " + a + "^n - " + a + " + " + a + " - 1 = " + a + "\\left(" + a + "^n - 1\\right) + " + (a - 1)) + " : si " + M(a + "^n - 1") + " est un multiple de " + M(a - 1) + ", la somme aussi. Donc " + M("k = " + (a - 1)) + ".", "divisibilite",
+      [GR("Développe " + M(a + "\\left(" + a + "^n - 1\\right)") + " : quel nombre soustrait-on à " + M(a + "^{n+1}") + " ?", a, M(a + "^{n+1} - " + a) + ".")],
+      [TR(-1, "Développe : " + a + "(" + a + "ⁿ − 1) = " + a + "ⁿ⁺¹ − " + a + " ; il faut ajouter " + (a - 1) + " pour retrouver " + a + "ⁿ⁺¹ − 1."), TR(a, "On a soustrait " + a + " en développant ; il manque " + a + " − 1."), TR(1, "Compare " + a + "ⁿ⁺¹ − " + a + " et " + a + "ⁿ⁺¹ − 1.")]); };
+  const recDiv2 = () => { const [a, b] = pk([[7, 3], [5, 2], [9, 5], [8, 3], [11, 4], [6, 1]]), d = a - b;
+    return V("On démontre par récurrence que " + M(a + "^n - " + (b === 1 ? "1" : b + "^n")) + " est un multiple d'un même entier " + M("d") + " pour tout entier naturel " + M("n") + ". À l'étape d'hérédité : " + M(a + "^{n+1} - " + (b === 1 ? "1" : b + "^{n+1}") + " = " + a + "\\left(" + a + "^n - " + (b === 1 ? "1" : b + "^n") + "\\right) + k" + (b === 1 ? "" : " \\times " + b + "^n")) + ". Que vaut " + M("k") + " ? (c'est aussi l'entier " + M("d") + ")", d,
+      M(a + "\\left(" + a + "^n - " + (b === 1 ? "1" : b + "^n") + "\\right) = " + a + "^{n+1} - " + a + (b === 1 ? "" : " \\times " + b + "^n")) + " ; pour retrouver " + M((b === 1 ? "-1" : "-" + b + "^{n+1} = -" + b + " \\times " + b + "^n")) + ", on ajoute " + M(d + (b === 1 ? "" : " \\times " + b + "^n")) + ". Donc " + M("k = " + a + " - " + b + " = " + d) + " : chaque terme est un multiple de " + M(d) + ".", "divisibilite-deux-bases",
+      [GR("En développant " + M(a + "\\left(" + a + "^n - " + (b === 1 ? "1" : b + "^n") + "\\right)") + ", par quel nombre est multiplié " + M(b === 1 ? "1" : b + "^n") + " ?", -a, M("-" + a) + ".")],
+      [TR(-d, "Attention au signe : il faut AJOUTER " + d + (b === 1 ? "" : " × " + b + "ⁿ") + "."), TR(a + b, "On passe de −" + a + " à −" + b + " : on ajoute " + a + " − " + b + "."), TR(b, "k = " + a + " − " + b + ".")]); };
+  const recEtape = () => { const ini = R.rand() < 0.5, u0 = ri(1, 4), a = pk([2, 3]), b = ri(1, 5);
+    const opts = sh([["On vérifie que la propriété est vraie au premier rang, ici " + M("u_0 \\geqslant 0") + ".", ini, "C'est l'initialisation : elle se fait au premier rang."],
+      ["On suppose " + M("u_n \\geqslant 0") + " pour un entier " + M("n") + " fixé, et on montre " + M("u_{n+1} \\geqslant 0") + ".", !ini, "C'est l'hérédité : de P(n), supposée vraie pour un n fixé, on déduit P(n + 1)."],
+      ["On suppose " + M("u_n \\geqslant 0") + " pour tout entier " + M("n") + ", et on conclut.", false, "Supposer la propriété vraie pour TOUT n, c'est supposer ce qu'on veut démontrer."],
+      ["On montre que " + M("u_{n+1} \\geqslant 0") + " entraîne " + M("u_n \\geqslant 0") + ".", false, "C'est le sens inverse : l'hérédité va de n à n + 1."]]);
+    return choose("On veut démontrer par récurrence que la suite définie par " + M("u_0 = " + u0) + " et " + M("u_{n+1} = " + a + "u_n + " + b) + " vérifie " + M("u_n \\geqslant 0") + " pour tout " + M("n") + ". Laquelle de ces phrases décrit " + (ini ? "l'initialisation" : "l'hérédité") + " ?", opts,
+      ini ? "L'initialisation vérifie la propriété au premier rang : " + M("u_0 = " + u0 + " \\geqslant 0") + "." : "L'hérédité : on suppose " + M("u_n \\geqslant 0") + " pour un entier " + M("n") + " fixé ; alors " + M(a + "u_n + " + b + " \\geqslant " + b + " \\gt 0") + ", donc " + M("u_{n+1} \\geqslant 0") + ".", "qcm-etape"); };
+  const recOubli = () => { const [a, d, r] = pk([[4, 3, 2], [7, 3, 2], [5, 4, 2], [10, 3, 2], [7, 6, 2], [9, 4, 2]]), c = r - 1; /* a ≡ 1 (mod d) : aⁿ + c ≡ 1 + c = r (mod d), jamais divisible */
+    const opts = sh([["Vraie pour tout entier naturel " + M("n") + ".", false, "L'hérédité seule ne suffit pas : vérifie le premier rang, " + M(a + "^0 + " + c + " = " + r) + "."],
+      ["Vraie à partir d'un certain rang.", false, "Calcule les premiers termes : " + M(a + "^0 + " + c + " = " + r) + ", " + M(a + " + " + c + " = " + (a + c)) + "… le reste de la division par " + d + " ne change jamais."],
+      ["Fausse pour tout entier naturel " + M("n") + ".", true, ""],
+      ["L'hérédité est fausse.", false, "L'hérédité est juste : " + M(a + "^{n+1} + " + c + " = " + a + "\\left(" + a + "^n + " + c + "\\right) - " + (a * c - c)) + ", et " + M(a * c - c) + " est un multiple de " + M(d) + "."]]);
+    return choose("Un élève affirme : « " + M(a + "^n + " + c) + " est divisible par " + M(d) + " ». Il démontre l'hérédité : si " + M(a + "^n + " + c) + " est un multiple de " + M(d) + ", alors " + M(a + "^{n+1} + " + c + " = " + a + "\\left(" + a + "^n + " + c + "\\right) - " + (a * c - c)) + " aussi. Que penser de la propriété ?", opts,
+      "L'hérédité est juste, mais l'initialisation échoue : " + M(a + "^0 + " + c + " = " + r) + " n'est pas divisible par " + M(d) + ". En fait " + M(a + "^n") + " a toujours pour reste " + M(1) + " dans la division par " + M(d) + ", donc " + M(a + "^n + " + c) + " a pour reste " + M(r) + " : la propriété est fausse pour tout " + M("n") + ". Sans initialisation, une hérédité ne prouve rien.", "initialisation-oubliee"); };
+  plus("recurrence", 1, [rt(recDiv), rt(recEtape)], ["Divisibilité, étapes d'une récurrence", ["divisibilite", "qcm-etape"]]);
+  plus("recurrence", 2, [rt(recDiv2), rt(recOubli)], ["Divisibilité, étapes d'une récurrence", ["divisibilite-deux-bases", "initialisation-oubliee"]]);
+  const asExp = () => { const m = pk([2, 3, 4, 5, -2, -3]), p = pk([2, 3, 4, 5]), k = pk([1, 2, 3, 0.5]), K = k === 1 ? "" : k === 0.5 ? "\\frac{1}{2}" : k, a = m * p;
+    if ([m, p, k].includes(Math.abs(a))) return null;
+    return V("La courbe de " + M("f(x) = " + m + "\\left(" + p + " - \\mathrm{e}^{-" + K + "x}\\right)") + " admet en " + M("+\\infty") + " une asymptote horizontale d'équation " + M("y = c") + ". Que vaut " + M("c") + " ?", a,
+      M("\\lim_{x \\to +\\infty} \\mathrm{e}^{-" + K + "x} = 0") + ", donc " + M("\\lim_{x \\to +\\infty} f(x) = " + m + " \\times " + p + " = " + a) + " : la droite " + M("y = " + a) + " est asymptote horizontale en " + M("+\\infty") + ".", "exp-horizontale",
+      [GR("Vers quoi tend " + M("\\mathrm{e}^{-" + K + "x}") + " quand " + M("x \\to +\\infty") + " ?", 0, M("0") + ".")], [TR(m * (p - 1), "e^(−x) tend vers 0, pas vers 1 (c'est en 0 qu'il vaut 1)."), TR(p, "N'oublie pas le facteur " + m + "."), TR(m, "La parenthèse tend vers " + p + ".")]); };
+  const asLn = () => { const d = pk([1, -1]) * ri(2, 8), a = pk([2, 3, 4, 5]), c = pk([1, -1]) * ri(1, 6), k = pk([1, 2, 3]), b = a * d;
+    if ([a, Math.abs(b), Math.abs(c), k].includes(Math.abs(d))) return null;
+    return V("La courbe de " + M("f(x) = " + c + " + " + (k === 1 ? "" : k) + "\\ln(" + a + "x" + (b < 0 ? " + " + -b : " - " + b) + ")") + " admet une asymptote verticale d'équation " + M("x = e") + ". Que vaut " + M("e") + " ?", d,
+      M("f") + " est définie pour " + M(a + "x" + (b < 0 ? " + " + -b : " - " + b) + " \\gt 0") + ", soit " + M("x \\gt " + d) + ". Quand " + M("x \\to " + d) + " avec " + M("x \\gt " + d) + ", " + M(a + "x" + (b < 0 ? " + " + -b : " - " + b) + " \\to 0^+") + " et " + M("\\ln") + " tend vers " + M("-\\infty") + " : la droite " + M("x = " + d) + " est asymptote verticale.", "ln-verticale",
+      [GR("En quelle valeur de " + M("x") + " le nombre " + M(a + "x" + (b < 0 ? " + " + -b : " - " + b)) + " s'annule-t-il ?", d, M("x = " + d) + ".")], [TR(b, "On résout " + a + "x − (" + b + ") = 0 : x = " + b + " ÷ " + a + "."), TR(-d, "Attention au signe : " + a + "x = " + b + "."), TR(c, c + " est la constante ajoutée : elle ne crée pas d'asymptote verticale.")]); };
+  const asQuot = () => { let a, b; do { a = pk([1, -1]) * ri(1, 6); b = pk([1, -1]) * ri(1, 6); } while (a === b); const A = a === 1 ? "" : a === -1 ? "-" : a;
+    return VP("Soit " + M("f(x) = \\frac{" + A + "\\mathrm{e}^{x}" + sg(b) + "}{\\mathrm{e}^{x} + 1}") + ". Sa courbe admet deux asymptotes horizontales, d'équations " + M("y = p") + " en " + M("-\\infty") + " et " + M("y = q") + " en " + M("+\\infty") + ". Donne « p ; q ».", [b, a],
+      "En " + M("-\\infty") + ", " + M("\\mathrm{e}^{x} \\to 0") + " : " + M("f(x) \\to \\frac{" + b + "}{1} = " + b) + ". En " + M("+\\infty") + ", on divise par " + M("\\mathrm{e}^{x}") + " : " + M("f(x) = \\frac{" + a + (b < 0 ? " - " : " + ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "\\mathrm{e}^{-x}}{1 + \\mathrm{e}^{-x}} \\to " + a) + ". Asymptotes : " + M("y = " + b) + " et " + M("y = " + a) + ".", "exp-quotient",
+      [GR("Limite en " + M("-\\infty") + " (" + M("\\mathrm{e}^{x} \\to 0") + ") ?", b, M(b) + "."), GR("Limite en " + M("+\\infty") + " (divise par " + M("\\mathrm{e}^{x}") + ") ?", a, M(a) + ".")], [{ v: [a, b], m: "Inversé : en −∞, eˣ → 0 et il reste " + b + " ; en +∞, il reste " + a + "." }]); };
+  const asLues = () => { let a, p; do { a = pk([1, -1]) * ri(1, 5); p = pk([1, -1]) * ri(1, 5); } while (a === p); const t = ri(0, 1);
+    const L = t ? [["+\\infty", M(p)], ["-\\infty", M("+\\infty")], [a + "^+", M("-\\infty")], [a + "^-", M("+\\infty")]] : [["+\\infty", M("-\\infty")], ["-\\infty", M(p)], [a + "^+", M("+\\infty")], [a + "^-", M("+\\infty")]];
+    const ok = "La droite " + M("x = " + a) + " et la droite " + M("y = " + p) + (t ? " (en " + M("+\\infty") + ")" : " (en " + M("-\\infty") + ")");
+    const opts = sh([[ok, true], ["La droite " + M("x = " + a) + " seulement", false, "Une limite finie " + p + " en l'infini donne aussi une asymptote horizontale."], ["La droite " + M("y = " + p) + " seulement", false, "Une limite infinie en " + a + " donne une asymptote verticale."], ["Les droites " + M("x = " + p) + " et " + M("y = " + a), false, "Limite finie en l'infini → asymptote HORIZONTALE (y = …) ; limite infinie en un réel → VERTICALE (x = …)."]]);
+    return choose("Une fonction " + M("f") + " définie sur " + M("\\mathbb{R} \\setminus \\{" + a + "\\}") + " vérifie : " + L.map(([x, l]) => M("\\lim_{x \\to " + x + "} f(x)") + " = " + l).join(" ; ") + ". Quelles asymptotes sa courbe admet-elle ?", opts,
+      "Limite infinie quand " + M("x \\to " + a) + " : asymptote verticale " + M("x = " + a) + ". Limite finie " + M(p) + " en " + (t ? M("+\\infty") : M("-\\infty")) + " : asymptote horizontale " + M("y = " + p) + ". Une limite infinie en l'infini ne donne pas d'asymptote parallèle aux axes.", "limites-lues"); };
+  plus("asymptotes", 2, [rt(asExp), rt(asLn)], ["Asymptotes avec exp et ln", ["exp-horizontale", "ln-verticale"]]);
+  plus("asymptotes", 3, [rt(asQuot), rt(asLues)], ["Asymptotes lues sur des limites, quotient d'exponentielles", ["exp-quotient", "limites-lues"]]);
+  const coExpLn = () => { const t = ri(0, 1);
+    if (t === 0) { const a = pk([2, 3, 4, 5]), b = ri(1, 9), c = ri(2, 6), k = b + 1, e = pk([1, 2, 3]); /* k e^{ex} − 1 (x ≤ 0) ; x² + c x + b (x > 0) : k − 1 = b */
+      return V("Pour quelle valeur de " + M("k") + " la fonction " + M("f(x) = \\begin{cases} k\\,\\mathrm{e}^{" + (e === 1 ? "" : e) + "x} - 1 & \\text{si } x \\le 0 \\\\ x^2 + " + c + "x + " + b + " & \\text{si } x \\gt 0 \\end{cases}") + " est-elle continue en " + M("0") + " ?", k,
+        "À gauche : " + M("f(0) = k\\,\\mathrm{e}^0 - 1 = k - 1") + ". À droite : " + M("\\lim_{x \\to 0^+} (x^2 + " + c + "x + " + b + ") = " + b) + ". Continuité : " + M("k - 1 = " + b) + ", donc " + M("k = " + k) + ".", "exp-ln-morceaux",
+        [GR("Que vaut " + M("\\mathrm{e}^{0}") + " ?", 1, M("1") + "."), GR("Limite à droite en 0 ?", b, M(b) + ".")], [TR(b, "k e⁰ − 1 = k − 1 : il faut k − 1 = " + b + "."), TR(b - 1, "k − 1 = " + b + " donne k = " + b + " + 1."), TR(b / e, "e⁰ = 1, quel que soit le coefficient de x.")]); }
+    const a = pk([2, 3, 4]), m = ri(1, 6), k = 1 - m; /* k + a ln x (x ≥ 1) ; x² − m (x < 1) : k = 1 − m */
+    return V("Pour quelle valeur de " + M("k") + " la fonction " + M("f(x) = \\begin{cases} x^2 - " + m + " & \\text{si } x \\lt 1 \\\\ k + " + a + "\\ln x & \\text{si } x \\geqslant 1 \\end{cases}") + " est-elle continue en " + M("1") + " ?", k,
+      "À droite : " + M("f(1) = k + " + a + "\\ln 1 = k") + ". À gauche : " + M("\\lim_{x \\to 1^-} (x^2 - " + m + ") = " + (1 - m)) + ". Continuité : " + M("k = " + k) + ".", "exp-ln-morceaux",
+      [GR("Que vaut " + M("\\ln 1") + " ?", 0, M("0") + "."), GR("Limite à gauche en 1 ?", 1 - m, M(1 - m) + ".")], [TR(1 - m - a, "ln 1 = 0 : le terme " + a + " ln x disparaît en 1."), TR(-m, "En x = 1, x² vaut 1 : 1 − " + m + " = " + (1 - m) + "."), TR(1 + m, "1 − " + m + " = " + (1 - m) + ".")]); };
+  const coSuite = () => { const a = pk([1, 2, 3, 4, -1, -2]), b = pk([1, 2, 3, 5]) * pk([1, -1]), t = ri(0, 2), F = ["x^2 + 1", "\\sqrt{x + 12}", "\\mathrm{e}^{x - " + a + "} + x"][t], v = [a * a + 1, Math.sqrt(a + 12), 1 + a][t];
+    if (t === 1 && !Number.isInteger(v)) return null;
+    return V("La suite " + M("(u_n)") + " est définie par " + M("u_n = " + a + (b < 0 ? " - " : " + ") + "\\frac{" + Math.abs(b) + "}{n + 1}") + " et " + M("f") + " est la fonction continue " + M("f(x) = " + F) + ". Que vaut " + M("\\lim_{n \\to +\\infty} f(u_n)") + " ?", v,
+      M("\\frac{" + Math.abs(b) + "}{n + 1} \\to 0") + ", donc " + M("u_n \\to " + a) + ". Comme " + M("f") + " est continue en " + M(a) + ", " + M("f(u_n) \\to f(" + a + ") = " + N(v)) + ".", "image-suite",
+      [GR("Limite de " + M("u_n") + " ?", a, M(a) + "."), GR("Que vaut " + M("f(" + a + ")") + " ?", v, M(N(v)) + ".")], [TR(a, "C'est la limite de u_n ; on demande celle de f(u_n) = f(" + a + ")."), TR([a * a + 1, Math.sqrt(a + 12), 1 + a][t] + b, "b/(n + 1) tend vers 0 : il ne compte pas.")]); };
+  const coEnt = () => { const lo = r6(ri(-4, 1) + pk([0.2, 0.5, 0.7])), hi = r6(lo + ri(3, 6) + pk([0.1, 0.3, 0.6])), n = Math.floor(hi) - Math.ceil(lo) + 1;
+    return V("La fonction partie entière " + M("E") + " associe à tout réel " + M("x") + " le plus grand entier inférieur ou égal à " + M("x") + " (" + M("E(2{,}7) = 2") + ", " + M("E(-1{,}3) = -2") + "). En combien de points de l'intervalle " + M("]" + N(lo) + " \\,;\\, " + N(hi) + "[") + " la fonction " + M("E") + " n'est-elle pas continue ?", n,
+      M("E") + " est constante sur chaque intervalle " + M("[k \\,;\\, k + 1[") + " et fait un saut de 1 en chaque entier : elle est discontinue en chaque entier. Entiers de " + M("]" + N(lo) + " \\,;\\, " + N(hi) + "[") + " : de " + M(Math.ceil(lo)) + " à " + M(Math.floor(hi)) + ", soit " + M(n) + " points.", "partie-entiere",
+      [GR("Plus petit entier de l'intervalle ?", Math.ceil(lo), M(Math.ceil(lo)) + "."), GR("Plus grand entier de l'intervalle ?", Math.floor(hi), M(Math.floor(hi)) + ".")], [TR(n - 1, "Compte les entiers de " + Math.ceil(lo) + " à " + Math.floor(hi) + " inclus : " + n + "."), TR(n + 1, "Seuls les entiers de l'intervalle comptent.")]); };
+  plus("continuite", 2, [rt(coExpLn), rt(coSuite)], ["Continuité avec exp, ln ; image d'une suite convergente", ["exp-ln-morceaux", "image-suite"]]);
+  plus("continuite", 3, [rt(coEnt), rt(coExpLn)], ["Continuité avec exp, ln ; partie entière", ["partie-entiere", "exp-ln-morceaux"]]);
+  const CUBEtxt = "On considère le cube " + M("ABCDEFGH") + " (face " + M("ABCD") + " en bas, " + M("E") + " au-dessus de " + M("A") + ", " + M("F") + " de " + M("B") + ", " + M("G") + " de " + M("C") + ", " + M("H") + " de " + M("D") + ")";
+  const VEC = (s) => "\\overrightarrow{" + s + "}", BASE = M(VEC("AB")) + ", " + M(VEC("AD")) + ", " + M(VEC("AE"));
+  const decCube = () => { const ks = Object.keys(CUBE); let P, Q; do { P = pk(ks); Q = pk(ks); } while (P === Q || P === "A"); const v = CUBE[Q].map((x, i) => x - CUBE[P][i]);
+    if (v.filter((x) => x !== 0).length < 2) return null;
+    return VP(CUBEtxt + ". Décompose " + M(VEC(P + Q)) + " dans la base (" + BASE + ") : " + M(VEC(P + Q) + " = a\\," + VEC("AB") + " + b\\," + VEC("AD") + " + c\\," + VEC("AE")) + ". Donne « a ; b ; c ».", v,
+      "Dans le repère " + M("(A \\,;\\, " + VEC("AB") + ", " + VEC("AD") + ", " + VEC("AE") + ")") + " : " + M(P + P3(CUBE[P])) + " et " + M(Q + P3(CUBE[Q])) + ", donc " + M(VEC(P + Q) + P3(v)) + " : " + M("a = " + v[0] + ",\\ b = " + v[1] + ",\\ c = " + v[2]) + ".", "decomposition-cube",
+      [GP("Coordonnées de " + M(P) + " (« x ; y ; z ») ?", CUBE[P], M(P3(CUBE[P])) + "."), GP("Coordonnées de " + M(Q) + " ?", CUBE[Q], M(P3(CUBE[Q])) + ".")], [{ v: v.map((x) => -x), m: "C'est le vecteur de " + P + " vers " + Q + " : extrémité − origine." }]); };
+  const decMil = () => { const S = pk([["F", "G"], ["E", "G"], ["C", "G"], ["B", "G"], ["D", "F"], ["E", "C"], ["H", "F"], ["B", "H"]]), I = CUBE[S[0]].map((x, i) => (x + CUBE[S[1]][i]) / 2), P = pk(["A", "B", "D", "E"]), v = I.map((x, i) => x - CUBE[P][i]);
+    if (v.every((x) => Number.isInteger(x))) return null;
+    return VP(CUBEtxt + ". " + M("I") + " est le milieu de " + M("[" + S[0] + S[1] + "]") + ". Décompose " + M(VEC(P + "I")) + " dans la base (" + BASE + ") : donne ses coefficients « a ; b ; c ».", v,
+      M(S[0] + P3(CUBE[S[0]])) + ", " + M(S[1] + P3(CUBE[S[1]])) + ", donc " + M("I" + P3(I)) + " (moyennes). " + M(P + P3(CUBE[P])) + " : " + M(VEC(P + "I") + P3(v)) + ", soit " + M(VEC(P + "I") + " = " + [[v[0], "AB"], [v[1], "AD"], [v[2], "AE"]].filter((x) => x[0]).map((x, k) => (k && x[0] > 0 ? "+ " : "") + (x[0] === 1 ? "" : x[0] === -1 ? "-" : N(x[0])) + VEC(x[1])).join(" ")) + ".", "decomposition-milieu",
+      [GP("Coordonnées de " + M("I") + " ?", I, M(P3(I)) + ".")], []); };
+  const baseQ = () => { const ks = ["B", "C", "D", "E", "F", "G", "H"], T = sh(ks).slice(0, 3), U = T.map((k) => CUBE[k]);
+    const det = U[0][0] * (U[1][1] * U[2][2] - U[1][2] * U[2][1]) - U[0][1] * (U[1][0] * U[2][2] - U[1][2] * U[2][0]) + U[0][2] * (U[1][0] * U[2][1] - U[1][1] * U[2][0]), base = det !== 0;
+    const opts = [["Oui : ils ne sont pas coplanaires, ils forment une base.", base, "Les points " + M("A") + ", " + T.join(", ") + " sont dans un même plan : les vecteurs sont coplanaires."], ["Non : ils sont coplanaires (les points " + M("A") + ", " + T.map((k) => M(k)).join(", ") + " sont dans un même plan).", !base, "Aucun plan ne contient les quatre points " + M("A") + ", " + T.join(", ") + "."]];
+    return choose(CUBEtxt + ". Les vecteurs " + T.map((k) => M(VEC("A" + k))).join(", ") + " forment-ils une base de l'espace ?", opts,
+      base ? "Les points " + M("A") + ", " + T.map((k) => M(k)).join(", ") + " ne sont pas dans un même plan : les trois vecteurs ne sont pas coplanaires, ils forment une base." : "Les points " + M("A") + ", " + T.map((k) => M(k)).join(", ") + " sont dans un même plan (une face ou un plan diagonal du cube) : les vecteurs sont coplanaires, ce n'est pas une base.", "base-cube"); };
+  plus("colin", 1, [rt(decCube), rt(baseQ)], ["Décomposer dans une base du cube ; reconnaître une base", ["decomposition-cube", "base-cube"]]);
+  plus("colin", 2, [rt(decMil), rt(decCube)], ["Décomposer dans une base du cube ; reconnaître une base", ["decomposition-milieu", "decomposition-cube"]]);
+  /* ---------- liens compétence → formes, Tle (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue de Tle qui partage une notion avec une autre ne tire que les formes (ctx) qui la concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ; Q = notions ajoutées à une capacité (lnexp : tangentes et extremums → AN.07, u'eᵘ et u'/u → AN.17, intégrales → AN.21 ; continuite, rattachée à aucune capacité : → AN.11, image d'une suite convergente → AN.12) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
       "Tle.SP.01": { "binomiale": ["binomial-chemins", "au-moins-un-de", "au-moins-un-grele", "au-moins-un-spam"] },
       "Tle.SP.02": { "binomiale": ["loi-germe", "loi-réussit", "esperance-graines", "esperance-lancers", "esperance-questions", "esperance-vols", "controle-esperance", "graines-esperance", "qcm-esperance", "vraifaux-esperance", "variance", "ecart-type", "controle-sigma", "graines-sigma", "penalties-sigma", "qcm-sigma", "vraifaux-sigma"] },
       "Tle.SP.03": { "binomiale": ["retrouver-n", "retrouver-p", "taille-minimale", "au-moins-deux", "graines-aumoins", "penalties-aumoins", "qcm-aumoins", "archer3", "botanique", "flechettes", "grattage", "serveur", "tennis"] },
       "Tle.SP.04": { "binomiale": ["binomial-delegation", "binomial-mains", "coefficient-pile", "controle-pk", "graines-pk", "penalties-pk", "graines-extreme", "penalties-extreme", "qcm-extreme", "vraifaux-extreme", "au-plus-un", "controle-auplus", "graines-auplus", "penalties-auplus", "qcm-auplus"] },
-      "Tle.AG.03": { "vect3d": ["combinaison", "chasles", "parallelogramme", "centre-gravite"], "colin": ["decomposition"] },
-      "Tle.AG.04": { "colin": ["decomposition", "coplanaires", "coplanaires-x"] },
-      "Tle.AG.06": { "colin": ["facteur", "colin-m", "coplanaires", "coplanaires-x"] },
-      "Tle.AG.07": { "colin": ["decomposition"] },
+      "Tle.AG.03": { "vect3d": ["combinaison", "chasles", "parallelogramme", "centre-gravite"], "colin": ["decomposition", "decomposition-cube"] },
+      "Tle.AG.04": { "colin": ["decomposition", "coplanaires", "coplanaires-x", "decomposition-cube", "decomposition-milieu"] },
+      "Tle.AG.06": { "colin": ["facteur", "colin-m", "coplanaires", "coplanaires-x", "base-cube"] },
+      "Tle.AG.07": { "colin": ["decomposition", "decomposition-cube", "decomposition-milieu"] },
       "Tle.AG.08": { "colin": ["alignes", "alignes-deux", "laser", "facteur", "colin-m", "colin-parametre", "coplanaires"], "vect3d": ["milieu", "composantes", "symetrique", "parallelogramme", "cube-milieu-arete", "cube-centre-face", "cube-centre", "norme", "norme-inconnue"] },
-      "Tle.AG.16": { "posrel": ["droite-plan", "droite-AB-plan", "secantes-m", "deux-plans", "droite-contenue"], "colin": ["coplanaires-x", "colin-parametre", "decomposition"] },
+      "Tle.AG.16": { "posrel": ["droite-plan", "droite-AB-plan", "secantes-m", "deux-plans", "droite-contenue"], "colin": ["coplanaires-x", "colin-parametre", "decomposition", "base-cube"] },
       "Tle.AG.05": { "posrel": ["plans-paralleles", "deux-plans", "droite-plan", "droite-AB-plan", "ombre", "parallele-m", "droite-contenue", "secantes-m", "droite-orthogonale-m"] },
       "Tle.AG.01": { "denombr": ["tenue", "glace", "menu", "trajet", "code", "cadenas", "complement", "diagonales"], "combi": ["puissance-cadenas", "puissance-code", "puissance-qcm", "au-moins-une", "cote-a-cote"] },
       "Tle.AG.02": { "denombr": ["code-diff", "election", "file", "livres", "podium", "relais", "poignees", "tournoi", "tournoi-ar"], "combi": ["course", "podium", "bureau", "etagere", "tierce", "photo", "anagramme", "chiffres-distincts", "groupe-livres", "groupe-loto", "combinaisons-deleg", "combinaisons-mains", "combinaisons-pizza", "comite-exact", "poignees-inverse"] },
@@ -5021,8 +5254,8 @@ function frDefis(G) {
       "Tle.AN.04": { "suitelim": ["quotient-affine", "quotient-puissance", "quotient-carre", "geo-limite", "croissance-comparee"] },
       "Tle.AN.01": { "suitelim": ["convergence-monotone-maj", "convergence-monotone-min", "croissante-non-majoree", "geo-limite", "quotient-affine", "quotient-puissance", "quotient-carre", "croissance-comparee"] },
       "Tle.AN.03": { "suitelim": ["balle", "doses", "arith-geo", "suite-auxiliaire", "point-fixe-ag", "seuil-limite"] },
-      "Tle.AN.12": { "tvi": ["point-fixe"], "suitelim": ["point-fixe-ag", "convergence-monotone-maj", "convergence-monotone-min", "arith-geo"] },
-      "Tle.AN.11": { "tvi": ["entiers-atteints", "tableau-limites", "encadrement-cube", "dichotomie", "balayage", "encadrement-exp", "nb-cubique", "ln-x", "tvi-qcm-au-moins", "tvi-qcm-rien", "tvi-tableau", "tvi-arrondi"] },
+      "Tle.AN.12": { "tvi": ["point-fixe"], "suitelim": ["point-fixe-ag", "convergence-monotone-maj", "convergence-monotone-min", "arith-geo"], "continuite": ["image-suite"] },
+      "Tle.AN.11": { "tvi": ["entiers-atteints", "tableau-limites", "encadrement-cube", "dichotomie", "balayage", "encadrement-exp", "nb-cubique", "ln-x", "tvi-qcm-au-moins", "tvi-qcm-rien", "tvi-tableau", "tvi-arrondi"], "continuite": ["prolongement", "lecture-hauteur", "affine-morceaux", "lecture-saut", "parametre-deux-cotes", "parabole-droite", "tarif-kWh", "tarif-Go", "tarif-h", "tarif-km", "trois-morceaux", "parametre-carres", "prolongement-racine", "exp-ln-morceaux", "partie-entiere"] },
       "Tle.SP.05": { "sommeva": ["esperance-somme", "variance-somme", "des-V", "des-E", "moyenne-echantillon", "bernoulli-piece", "bernoulli-serveur", "bernoulli-sondage", "jeu-repete"] },
       "Tle.SP.06": { "sommeva": ["esperance-somme", "des-E", "lineaire-esperance", "moyenne-echantillon", "jeu-repete"] },
       "Tle.SP.07": { "sommeva": ["variance-somme", "des-V", "lineaire-variance", "lineaire-ecart-type", "bienayme", "concentration-n", "minoration"] },
@@ -5030,7 +5263,7 @@ function frDefis(G) {
       "Tle.AN.16": { "trigfr": ["derivee", "derivee-compose-cos", "derivee-compose-sin", "etude", "periode-sin", "periode-cos", "parite-paire", "parite-impaire", "parite-ni", "limite"] },
       "Tle.AN.17": { "lnexp": ["u-prime-exp", "u-prime-sur-u"] },
     };
-    const Q = { "Tle.AN.07": ["lnexp"], "Tle.AN.17": ["lnexp"], "Tle.AN.21": ["lnexp"] };
+    const Q = { "Tle.AN.07": ["lnexp"], "Tle.AN.17": ["lnexp"], "Tle.AN.21": ["lnexp"], "Tle.AN.11": ["continuite"], "Tle.AN.12": ["continuite"] };
     REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
     REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
   }
