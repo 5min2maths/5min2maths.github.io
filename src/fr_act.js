@@ -314,6 +314,7 @@ if (typeof HORS_FR !== "undefined") (function () { /* paquet « frx » (France s
      classe < g ou classe ≥ h. */
   add("plans", [["troispoints", 0, 12]]);
   add("tangente", [[(q) => /arctan/.test(txt(q)), 0, 11]]);
+  add("limites", [["cube", 0, 12]]); add("asymptotes", [[(q) => /oblique/i.test(txt(q) + " " + String(q.ctx || "")), 0, 12]]); add("probaxiomes", [["tous-differents-*", 12], ["simultane-*", 12]]);
   add("droites", [[cx("perpendiculaire"), 11]]); add("probcond", [[cx("usine", "lycee", "depistage"), 11]]); add("eq2fact", [[cx("lancer"), 11]]);
 })();
 
@@ -3551,6 +3552,22 @@ function frDefis(G) {
     return V("Calcule " + M("\\lim_{x \\to +\\infty} \\left(" + a + (b < 0 ? " - " : " + ") + eB + "\\right)") + ".", a,
       M(why) + " tend vers 0 quand " + M("x \\to +\\infty") + ", donc " + M(eB) + " aussi : la limite est " + M(a) + ".", "reference-somme",
       [GR("Vers quoi tend " + M(eB) + " ?", 0, M(why + " \\to 0") + ", donc " + M(eB + " \\to 0") + ".")], [TR(a + b, "Le second terme ne tend pas vers " + b + " : il tend vers 0."), TR(b, "C'est la constante " + a + " qui reste.")]); };
+  /* ---------- limites, niveau 2 (Tle.AN.04, 07.12) : limite d'un taux d'accroissement (à la place de (x³ − a³)/(x − a), identité
+     a³ − b³ hors programme, décidé par l'enseignant le 07.12) : (e^(kx) − 1)/x, ((a + h)² − a²)/h, ln(1 + kx)/x ---------- */
+  const limTaux = () => { const q = limTaux0(); return q ? Object.assign(q, { shownOk: true }) : q; }; /* la limite vaut le coefficient k de l'énoncé : c'est le résultat à reconnaître */
+  const limTaux0 = () => { const t = ri(0, 2);
+    if (t === 0) { const k = pk([2, 3, 4, 5, -2, -3, 0.5]); return V("Calcule " + M("\\lim_{x \\to 0} \\frac{\\mathrm{e}^{" + (k === 0.5 ? "\\frac{x}{2}" : N(k) + "x") + "} - 1}{x}") + ".", k,
+      "On sait que " + M("\\lim_{X \\to 0} \\frac{\\mathrm{e}^{X} - 1}{X} = 1") + " (nombre dérivé de exp en 0). Avec " + M("X = " + (k === 0.5 ? "\\frac{x}{2}" : N(k) + "x")) + " : " + M("\\frac{\\mathrm{e}^{X} - 1}{x} = " + N(k) + " \\times \\frac{\\mathrm{e}^{X} - 1}{X} \\to " + N(k)) + ".", "taux-exp",
+      [GR("Que vaut " + M("\\lim_{X \\to 0} \\frac{\\mathrm{e}^{X} - 1}{X}") + " ?", 1, M("1") + " : c'est le nombre dérivé de exp en 0."), GR("Limite cherchée ?", k, M(N(k)) + ".")],
+      [TR(1, "Il faut faire apparaître X = " + N(k) + "x au dénominateur : on multiplie par " + N(k) + "."), TR(0, "Forme 0/0 : ce n'est pas 0, on reconnaît un taux d'accroissement."), TR(r6(1 / k), "On multiplie par " + N(k) + ", on ne divise pas.")]); }
+    if (t === 1) { const a = pk([2, 3, 4, 5, -2, -3]); return V("Calcule " + M("\\lim_{h \\to 0} \\frac{(" + N(a) + " + h)^2 - " + NP(a) + "^2}{h}") + ".", 2 * a,
+      M("(" + N(a) + " + h)^2 - " + NP(a) + "^2 = " + N(2 * a) + "h + h^2") + ", donc " + M("\\frac{" + N(2 * a) + "h + h^2}{h} = " + N(2 * a) + " + h \\to " + N(2 * a)) + " (c'est le nombre dérivé de " + M("x \\mapsto x^2") + " en " + M(N(a)) + ").", "taux-carre",
+      [GR("Après développement, coefficient de " + M("h") + " au numérateur ?", 2 * a, M(N(2 * a)) + "."), GR("Limite ?", 2 * a, M(N(2 * a)) + ".")],
+      [TR(a * a, "On cherche la limite du taux d'accroissement, pas la valeur de x² en " + N(a) + "."), TR(a, "La dérivée de x² est 2x."), TR(0, "Forme 0/0 : développe et simplifie par h.")]); }
+    const k = pk([2, 3, 4, 5]); return V("Calcule " + M("\\lim_{x \\to 0} \\frac{\\ln(1 + " + k + "x)}{x}") + ".", k,
+      "On sait que " + M("\\lim_{X \\to 0} \\frac{\\ln(1 + X)}{X} = 1") + " (nombre dérivé de ln en 1). Avec " + M("X = " + k + "x") + " : " + M("\\frac{\\ln(1 + " + k + "x)}{x} = " + k + " \\times \\frac{\\ln(1 + X)}{X} \\to " + k) + ".", "taux-ln",
+      [GR("Que vaut " + M("\\lim_{X \\to 0} \\frac{\\ln(1 + X)}{X}") + " ?", 1, M("1") + "."), GR("Limite cherchée ?", k, M(k) + ".")],
+      [TR(1, "Fais apparaître X = " + k + "x : on multiplie par " + k + "."), TR(0, "Forme 0/0 : on reconnaît un taux d'accroissement."), TR(r6(1 / k), "On multiplie par " + k + ", on ne divise pas.")]); };
   /* ---------- limitinf, niveau 3 (Tle.AN.04, théorèmes de comparaison) : quotient avec un cosinus borné ---------- */
   const limComparaison = () => { let a, b, c, d; do { a = ri(2, 9); c = ri(2, 7); b = pk([1, -1]) * ri(2, 6); d = pk([1, -1]) * ri(1, 9); } while (a % c === 0 || c % a === 0 || Math.abs(b) === a);
     const v = a / c, B = Math.abs(b), s = b < 0 ? " - " : " + ", t = (b < 0 ? "-" : "") + "\\frac{" + B + "\\cos x}{x}", f = "\\frac{" + a + "x" + s + B + "\\cos x}{" + c + "x" + sg(d) + "}";
@@ -3584,10 +3601,10 @@ function frDefis(G) {
     [["Hérédité d'une formule (somme, terme général)", ["heredite-geometrique", "heredite-somme-carres", "heredite-somme-entiers", "heredite-somme-impairs"]], ["Conjecturer une formule à partir des premiers termes", ["conjecture-arithmetico", "conjecture-formule"]], ["Majorer, minorer une suite par récurrence", ["majorant-affine", "majorant-racine10", "majorant-racine6", "majorant-racine8", "borne-majorant", "borne-minorant"]], ["Rang initial, suite auxiliaire", ["rang-initial-2n-n2", "rang-initial-2n-n3", "rang-initial-3n-n3", "rang-initial-fact", "suite-auxiliaire"]]],
     ["Hérédité d'une formule (somme, terme général) ; Conjecturer une formule à partir des premiers termes", "Majorer, minorer une suite par récurrence ; Conjecturer une formule à partir des premiers termes", "Majorer, minorer une suite par récurrence ; Rang initial, suite auxiliaire"]);
   own("limites", { 1: [old("limites", 1, ["lecture-gauche"]), old("limites", 1, ["lecture-droite"]), limRefInf, limRefSomme],
-    2: [old("limites", 2, ["deux-factorisations"]), old("limites", 2, ["cube"]), old("limites", 2, ["factorisation"])],
+    2: [old("limites", 2, ["deux-factorisations"]), rt(limTaux), old("limites", 2, ["factorisation"])],
     3: [old("limites", 3, ["parametre"]), old("limites", 3, ["conjuguee"]), old("limites", 3, ["fractions-etagees"])] },
-    [["Lire une limite sur un graphique", ["lecture-gauche", "lecture-droite"]], ["Limites des fonctions de référence, opérations", ["reference-inf", "reference-somme"]], ["Lever une forme 0/0 en factorisant", ["deux-factorisations", "cube", "factorisation", "fractions-etagees"]], ["Lever une forme indéterminée par la quantité conjuguée", ["conjuguee"]], ["Limite avec paramètre", ["parametre"]]],
-    ["Lire une limite sur un graphique ; Limites des fonctions de référence, opérations", "Lever une forme 0/0 en factorisant", "Limite avec paramètre ; Lever une forme indéterminée par la quantité conjuguée ; Lever une forme 0/0 en factorisant"]);
+    [["Lire une limite sur un graphique", ["lecture-gauche", "lecture-droite"]], ["Limites des fonctions de référence, opérations", ["reference-inf", "reference-somme"]], ["Lever une forme 0/0 en factorisant", ["deux-factorisations", "factorisation", "fractions-etagees"]], ["Limite d'un taux d'accroissement (nombre dérivé)", ["taux-exp", "taux-carre", "taux-ln"]], ["Lever une forme indéterminée par la quantité conjuguée", ["conjuguee"]], ["Limite avec paramètre", ["parametre"]]],
+    ["Lire une limite sur un graphique ; Limites des fonctions de référence, opérations", "Lever une forme 0/0 en factorisant ; Limite d'un taux d'accroissement (nombre dérivé)", "Limite avec paramètre ; Lever une forme indéterminée par la quantité conjuguée ; Lever une forme 0/0 en factorisant"]);
   own("limitinf", { 1: [old("limitinf", 1, ["degres-egaux"]), old("limitinf", 1, ["concentration"]), old("limitinf", 1, ["parachutiste"]), old("limitinf", 1, ["tableau-valeurs"]), old("limitinf", 1, ["abonnes"])],
     2: [old("limitinf", 2, ["produit"]), old("limitinf", 2, ["carre"]), old("limitinf", 2, ["difference"])],
     3: [old("limitinf", 3, ["parametre-infini"]), old("limitinf", 3, ["conjuguee-infini"]), limComparaison] },
