@@ -1,47 +1,26 @@
 Code	Chantier	Famille	Rang	État	Avancement	Mis à jour	Où en est-on	Prochaine étape
-A	Lots « notion complète » (pas à pas, erreurs typiques, contextes, valeurs)	Pédagogie	4	fait	100 %	24.11	179 notions complètes sur 179 (pas à pas sur toutes les formes réelles)	au fil des nouvelles formes : tools/guides_manquants.sh
-11e-P	11e Proportionnalité « nickel » + test de préparation	Pédagogie	4	à contrôler	90 %	15.11	cases 1 à 13 faites, test de préparation fait (tools/chantier_11e.md)	contrôle par l'enseignant avant le test classe pilote du 04.12
-11e-CL	11e Calcul littéral « nickel » (CL1, CL2)	Pédagogie	4	à contrôler	80 %	16.11	notions et test de préparation faits	contrôle ; CL1 prêt pour le 11.12, CL2 pour le 15.01
-1C	1re Collège complète	Pédagogie	4	à contrôler	90 %	20.11	toutes les notions au standard (tirages réels)	contrôle par l'enseignant (colonne Contrôlé)
-V	Leçons actives (devine, manipule, retiens) pour chaque notion	Pédagogie	5	en cours	95 %	24.11	toutes les classes complètes (9e à 4e, MP 1re à 4e) ; « Retiens » fidèle aux défis (149 leçons), 23 règles avec défi ajouté (24.11) ; « 10e partiel » était une erreur de comptage du suivi	leçon active des applications linéaires (4e) ; paquets : 29 leçons de 10e chargées en arrière-plan
-K	Figures à manipuler (bibliothèque tactile manip.js)	Pédagogie	5	en cours	55 %	24.11	20 leçons en « glisse sur la figure » (+ cercle de Thalès, urne, taxis, sommet de parabole, pente)	étendre selon les retours ; contrôle du rendu
-U	Exercices riches et tests de préparation (pas du drill)	Pédagogie	4	en cours	85 %	24.11	+ MP 3e–4e (5 banques, 50 exercices) et 3e–4e Collège (5 banques) le 24.11	problèmes de niveau 4 plus exigeants (agent en cours) ; stats 4e Collège
-I	« Trouve l'erreur »	Pédagogie	5	fait	90 %	24.11	≈ 50 formes « trouve l'erreur » de la 9e à la 2e Collège (liste : tools/trouve_erreur.md)	relecture des formulations ; éviter le doublon avec les « trouve l'erreur » des exercices riches
-J	Estimation, Fermi, questions curieuses	Pédagogie	6	fait	100 %	21.11	61 questions curieuses, 5 familles (src/curieux.js)	nouveaux lots si les élèves aiment
-W	Générateurs à réponses 0 ou ±1	Qualité	7	en cours	70 %	24.11	robot du 24.11 : Thalès, divisibilité, lecture f(x) corrigés ; bijection corrigée	suivre le robot chaque nuit
-X	Formes sur figure (repère, lecture de graphique)	Qualité	7	fait	90 %	24.11	45 formes « lecture sur figure » (repère, tableaux, graphiques, systèmes, affine, 2e degré, fonctions de référence)	contrôle de quelques figures dans la galerie
-B	Vérification unique avant publication	Technique	1	fait	98 %	24.11	run_tests.sh : 109 pages + contrôle de syntaxe de tous les fichiers (console Chromium) ; test de bout en bout du chargement (tools/test_paquets.py)	bloquer le push en cas d'échec
-N	Remontée anonyme des erreurs JavaScript	Technique	1	fait	100 %	23.11	envoi + feuille « erreurs », ligne dans le point ; Apps Script redéployé	surveiller le point
-F	Temps de chargement	Technique	1	fait	100 %	24.11	voir F2	—
-ROB	Élève-robot (test nocturne de toute l'app)	Technique	1	en cours	90 %	24.11	9'800 questions par nuit ; contrôles figures/énoncé ; plus de fausses alertes d'affichage	accélérer (≈ 14 min avec les contrôles de figures)
-C	Mesure par question (signaux muets)	Données	2	fait	100 %	20.11	une ligne anonyme par question et leçon ; tools/signaux.py	analyser quand la classe pilote sera ouverte
-T	Indicateurs de rétention (J+1, J+7, J+30)	Données	2	fait	100 %	23.11	dans le point : J+1 24 %, J+7 22 %	suivre ; vrai test = classe pilote
-D	Routine des retours testeurs	Données	7	en cours	—	22.11	commentaires dans l'onglet Commentaires, 👎 dans le point	une fois par semaine
-P	Rappel de sauvegarde	Produit	3	fait	100 %	22.11	carte « code de sauvegarde » si aucun code ou code de plus de 30 jours	—
-R	Rappel quotidien (agenda .ics)	Produit	3	abandonné	—	21.11	retiré : trop compliqué pour les élèves	—
-S	Progression visible	Produit	5	à contrôler	90 %	24.11	ligne « Cette semaine » au bilan de séance, carte « Ma semaine » en tête de Progrès (7 derniers jours, jamais de baisse affichée)	contrôle des formulations par l'enseignant
-E	Icônes de badges	Produit	6	abandonné	—	22.11	badges abandonnés le 22.11	—
-M	Récompenses visuelles	Produit	6	en partie	30 %	22.11	grades Mathélo « collector » numérotés	—
-O	Accessibilité (police dyslexie, taille du texte, contrastes)	Produit	7	à contrôler	90 %	24.11	Réglages « Affichage » : taille du texte (3), police plus lisible, contraste renforcé ; couleurs ≥ 4,5:1 (WCAG AA) ; focus clavier, zones tactiles	contrôle sur téléphone (rendu réel des polices, thème sombre)
-Q	Captures automatiques des figures	Technique	7	fait	90 %	24.11	galerie de 604 figures (2 Mo, hors ligne), régénérée chaque nuit avec le robot : suivi/galerie/	corriger les ≈ 60 figures relevées (2 agents en cours)
-L	Parcours d'examen (EVACOM 11e, épreuves communes, matu)	Produit	6	à contrôler	70 %	24.11	parcours EVACOM 11e : sujets blancs au format de l'épreuve (31.05.2027, 95 min, 2 parties), corrigé, bilan ; visible en mode auteur seulement	relecture de 2-3 sujets par l'enseignant, puis EVACOM_OUVERT = true (src/riche_11c.js)
-FICHE	« Ma fiche » (synthèse à compléter)	Produit	—	abandonné	—	23.11	retirée : plus-value pas convaincante ; code dans la branche archive/fiche	—
-CARN	Carnet d'erreurs et programme du test	Produit	—	fait	100 %	21.11	publiés le 20.11, installer fait le 21.11	—
-QCM	Autoévaluation « Je sais… » + test rapide	Produit	—	fait	100 %	21.11	modèle des champs (src/qcm.js)	—
-ACC	Accueil à 6 cases	Produit	—	fait	100 %	22.11	une page, pas d'onglets	—
-MOD	Deux modes (libre / scolaire)	Produit	—	fait	100 %	19.11	—	—
-AUT	Mode auteur et écran Statistiques	Données	—	fait	100 %	22.11	appareils de l'auteur exclus des stats	—
-VOIX	Lecture à voix haute	Produit	—	en réserve	0 %	21.11	idée (traducteur des formules)	—
-H	Comptes, étapes 2 et 3 (synchronisation, code classe)	Produit	8	en attente	—	14.11	étape 1 faite (code de sauvegarde)	selon l'usage et l'accord DIP
-G	Couverture : 3e et 4e Collège, MP3-MP4, repère 3D	Couverture	8	en cours	90 %	24.11	MP 4e : projection, position de droites, fonctions rationnelles, produit vectoriel, signe sur graphique ; 4e Collège : loi normale, matrices, transformations, stats ; applications linéaires (noyau, image, bases) le 24.11 soir	MA2 renforcé (à décider)
-FR	France : collège, seconde, 1re et Tle	Couverture	8	en cours	25 %	23.11	référentiels importés ; collège 5 notions, seconde 8, 1re-Tle 10	après la bêta (ROADMAP § 5)
-Y	Pays et programmes (BE, LU, QC…)	Long terme	—	études	5 %	22.11	notes tools/referentiels_belgique, _luxembourg, _quebec	2027-2028
-Z	Localisation légère (milliers, monnaie, vocabulaire)	Long terme	—	à faire	0 %	22.11	—	2027-2028
-AB	Primaire, cycle 2 (fin de primaire)	Long terme	—	études	5 %	23.11	référentiel PER 7P–8P et CM1–CM2 (tools/primaire.md)	pas avant juin 2027
-AC	Primaire, cycle 1	Long terme	—	à faire	0 %	22.11	—	2028 et après
-AD	Québec, Maghreb, Afrique francophone	Long terme	—	à faire	0 %	22.11	—	2028 et après
-DIP	Bêta : diffusion au-delà des testeurs (cadre DIP)	Diffusion	—	à décider	—	22.11	46 testeurs, vrai test = ouverture à la classe pilote	décision de l'enseignant
-F2	Chargement par niveau (un élève ne télécharge que ses notions)	Technique	1	fait	90 %	24.11	paquets par niveau + chargeur ; MathJax géré par le chargeur ; polices non bloquantes. Première visite 4G lente 10,9 s → 5,1 s ; habitué 0,46 s	découper le commun (40 %) ; test de bout en bout : tools/test_paquets.py
-FIG	Figures fidèles à l'énoncé (relevé de la galerie du 24.11)	Qualité	4	à contrôler	95 %	24.11	≈ 60 figures corrigées + 2 défauts du robot	parcourir la galerie
-HIS	Histoires des maths : applications poussées	Pédagogie	5	à contrôler	90 %	24.11	41 récits ; « Pour aller plus loin » (36) et « Défi expert » dès la 1re sec. II (19)	relire les 6 nouveaux récits et le niveau des défis
-PB	Problème de la semaine vraiment exigeant	Pédagogie	4	en cours	50 %	24.11	choix au-dessus du Mathélo, notions de l'année ; audit des problèmes de niveau 4 (agent)	réécriture des problèmes trop simples
+POIDS	Poids : découpage des fichiers français par classe	Technique	1	en cours	—	07.12	agent /entretien en cours ; France dépasse (3e −3, 1re −9, Tle −15 Ko), Suisse marge < 0,5 Ko (1re, 3e, 4e)	si insuffisant : marge France +15 Ko jusqu'au 20.12 (décidé) ; après le 20.12 chapitres non travaillés à la demande
+PUB	Publication (rien depuis le 06.12)	Technique	1	en attente	—	07.12	poids vert, fusion histoires-365 / app / app-visu7 / app-ios, suite complète	captures + accord de l'enseignant (pas à pas, 1er essai, France, Yohaku, cercle 6e)
+NOT	« ^ » et « _ » en notation dans 114 textes communs CH/FR	Qualité	2	à faire	—	07.12	décidé 07.12 (changement suisse voulu)	agent /contenu
+FRPB	Problèmes suisses « (9e) », « (10e) » en France : franciser ou retirer	Qualité	2	à faire	—	07.12	décidé 07.12	agent /contenu
+C2	Compétences 10FA1.05 et 1.FO.04a : formes de l'année	Couverture	2	à faire	—	07.12	décidé 07.12	agent /contenu (litconv, fimg)
+C1C	1re Collège : liens compétence ↔ formes (comme la 11e)	Couverture	2	à faire	—	07.12	décidé 07.12 (notes de compétence modifiées : OK)	agent /contenu
+CFR	Compétences France 6e–3e : liens à préciser (72, 105, 22, 9)	Couverture	3	à faire	—	07.12	2nde, 1re, Tle faites le 07.12	agent /contenu, une classe à la fois
+CSQ	Compétences saisissables sans question	Couverture	3	à faire	—	07.12	Suisse 18 (9e 4, 10e 1, 11e 5, 1re 5, 2e 3) ; France à trier (5e 34, 4e 15, 6e 13, 3e 13)	après les liens
+LYC	Lycée FR : types Sésamath manquants	Couverture	4	à faire	—	07.12	positivité par récurrence, conjecture de formule, seuil par boucle, gendarmes	agent /contenu
+3EC	3e Collège : 8 niveaux à moins de 3 formes	Couverture	4	à faire	—	07.12	MA1 et MA2	agent /contenu (attention poids)
+HIST	Paquet histoires / curieux découpé (167 Ko)	Technique	3	à faire	—	07.12	décidé 07.12 : ne charger que les récits de la période	agent /entretien ; puis fusion histoires-365
+UNIT	Unités tapées acceptées (« 8 km »)	Produit	3	à faire	—	07.12	décidé 07.12 : bonne unité acceptée, mauvaise → « Vérifie l'unité »	agent /app (checkAnswer)
+PVC	« Pas encore vu en classe » visible dans la séance	Produit	3	à faire	—	07.12	décidé 07.12 : notion hors programme jusqu'au chapitre « en classe »	agent /app
+REM	Remédiation « une plus facile »	Pédagogie	3	à faire	—	07.12	décidé 07.12 : même forme, nombres plus simples, puis pas à pas	agent /contenu (moteur)
+PMSQ	Carte de progression : zone tactile 44 px	Produit	5	à faire	—	07.12	décidé 07.12 : cases visuellement identiques	agent /app
+TEST	Restes des testeurs France	Qualité	4	à faire	—	07.12	hideAns (fraction, ensemble, expression) ; répétition suitelim ; défis lycée en texte brut, vecteurs sans flèche ; « ≈ » au lieu de la fraction ; « Un autre sujet » ; 27^{1} ; milliers ; leçons au-dessus du programme FR ; défis niv. 4 6e–4e	agent /contenu
+BR	Branches à fusionner	Technique	2	en attente	—	07.12	histoires-365 ; agent/app (minéraux v3) ; agent/app-visu7 ; agent/app-ios (lot 8 non commencé)	avant la publication
+MINE	La mine (« Creuser encore », branche agent/app3)	Produit	9	en réserve	—	07.12	décidé 07.12 : gardée pour après l'ouverture	—
+MP	MP1 : 12 niveaux < 3 formes, 48 liens à préciser	Couverture	9	en suspens	—	07.12	MP pas public cible (28.11)	après l'ouverture
+PH2	Compétences phase 2 (côté élève, modèle à deux couches)	Produit	8	en attente	—	07.12	cadre validé 07.12	après l'ouverture de janvier ; maquettes pendant les vacances
+OUV	Démarches d'ouverture suisse (domaine, données)	Produit	1	à faire	—	07.12	prioritaire avant janvier	enseignant
+FROUV	France : démarches et ouverture par classe	Produit	8	en attente	—	07.12	stats < 15 ans, hébergement, lecteur critique hebdo	après l'ouverture suisse
+ROUT	Routines : lecteur critique, élèves Claude, commentaires	Données	5	en cours	—	07.12	9 commentaires non traités	chaque matin
+OLD	Pages de test anciennes (free_vue, cmt, lesson…)	Technique	7	à faire	—	07.12	à réparer ou supprimer	agent /entretien
+RES	En réserve : voix haute, primaire, comptes / code classe	Long terme	10	en réserve	—	07.12	—	2027
