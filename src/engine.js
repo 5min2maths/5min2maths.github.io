@@ -568,7 +568,7 @@ const HORS_FR_TXT = [
   [/[Qq]uartile|\bQ_?\{?[13]\}?(?!\d)|[Mm]oustache/, 10, "quartiles"],
   /* 07.12 (décidé par l'enseignant, rapport testeur_fr_college_06-12, n° 106) : aire ou arc d'un secteur de disque d'angle quelconque :
      absent des programmes de 5e et de 4e (aire du disque seulement) ; en 3e, problèmes de proportionnalité du brevet */
-  [/secteur (?:de disque|angulaire)|arc ou un secteur|[Pp]our un secteur, multiplie/, 9, "secteur de disque"],
+  [/secteur (?:de disque|angulaire|circulaire de rayon|de rayon)|arc d'un secteur|arc ou un secteur|[Pp]our un secteur, multiplie/, 9, "secteur de disque"],
   [/(?:médiatrice|hauteur issue)[^.?!;]{0,120}(?:équation|y\s*=)|(?:équation|y\s*=)[^.?!;]{0,120}(?:médiatrice|hauteur issue)/, 11, "médiatrice, hauteur en repère"],
 ];
 const qTextAll = (q) => [q.q, q.sol, ...(q.parts || []).map((x) => x.label), ...(q.guide || []).flatMap((g) => [g.ask, g.sol])].map((t) => String(t || "")).join(" ");
