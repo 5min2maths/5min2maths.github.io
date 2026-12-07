@@ -34,6 +34,14 @@ import hashlib
 version = hashlib.sha1((head + body + (SRC / "pwa" / "sw.js").read_text()).encode()).hexdigest()[:10]
 assert 'const BUILD = "dev";' in body
 body = body.replace('const BUILD = "dev";', f'const BUILD = "{version}";', 1)
+# 06.12 soir (/entretien, « dist/ plante au démarrage » : ReferenceError « Cannot access 'state' before initialization ») :
+# dans UN seul <script>, `typeof state` lu au chargement par un fichier placé avant app.js (getter de TECH, riche_1c.js)
+# tombe dans la zone morte du `let state` d'app.js. dist/ = désormais un <script> par fichier source, comme les pages de
+# test et docs/ (segments) : même exécution partout. La version (ci-dessus) reste calculée sur le texte d'un seul bloc.
+_js = [(SRC / f).read_text() for f in JS]
+_js[JS.index("app.js")] = _js[JS.index("app.js")].replace('const BUILD = "dev";', f'const BUILD = "{version}";', 1)
+assert all("</script" not in t.lower() for t in _js), "« </script » dans une source : dist/ couperait le script"
+body_dist = '<main id="app"></main>\n' + "".join("<script>\n" + t + "\n</script>\n" for t in _js)
 
 # 24.11 (confidentialité) : polices et MathJax hébergés avec l'app (docs/vendor/, licences dans docs/vendor/LICENCES.txt) :
 # plus aucune requête vers Google Fonts ni Cloudflare depuis le site publié. Seule dist/5min2maths.html (aperçu claude.ai,
@@ -50,11 +58,11 @@ fonts_local = ('<link rel="preload" as="font" type="font/woff2" href="vendor/fon
 head_local = head.replace(GF, fonts_local).replace(MJ_CDN, MJ)
 assert "googleapis" not in head_local and "cdnjs" not in head_local
 (ROOT / "dist").mkdir(exist_ok=True)
-(ROOT / "dist" / "5min2maths.html").write_text(head + body)
+(ROOT / "dist" / "5min2maths.html").write_text(head + body_dist)
 (ROOT / "dist" / "index.html").write_text(
     '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    + head_local + "</head>\n<body>\n" + body + "</body>\n</html>\n")
+    + head_local + "</head>\n<body>\n" + body_dist + "</body>\n</html>\n")
 shutil.copytree(VENDOR, ROOT / "dist" / "vendor", dirs_exist_ok=True)
 # Version GitHub Pages : application installable (manifeste, icônes, cache hors ligne)
 # 23.11 (chantier F, chargement ; mesures : tools/mesure_chargement.py) : le code de l'app est servi à part

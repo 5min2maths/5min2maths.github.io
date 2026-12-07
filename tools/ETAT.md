@@ -82,6 +82,28 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - tools/test_paquets.py mis à jour (répond à Devine avant d'attendre Visualise, ordre du 04.12) : il ne tournait qu'à la publication → /entretien 07.12 le met dans la suite normale, priorité de la publication sur le verrou, petits lots.
 - Branche `histoires-365` (worktree `../5min2maths-wt/h365`) : 365 histoires, 272 trésors (lots 6 à 22, clés CH/FR séparées pour « téléphone gratuit »), fusion agent/app-visu7. Balayages par tirages propres (valeur ≠ 0/1, pas de point décimal). Reste : suite complète, puis fusion et publication en petits lots.
 
+## /entretien 06.12 soir — budget de poids par classe (branche agent/entretien, À FUSIONNER ; rapport `archive/entretien_poids_06-12.md`)
+- **Fait** : plafonds de `tests/poids.html` = mesure du 06.12 soir + **MARGE_KO = 15 Ko** (toutes les classes) jusqu'au gel du
+  20.12 ; règle en tête : **plus de relèvement à la fusion**, dépassement = alléger ailleurs ou décision de l'enseignant notée dans
+  `tools/poids.md` § « Budget par classe » (mesures 01.12 / 02.12 / 06.12, ce qui a grossi, pistes). Le résultat affiche « reste N ».
+  Commentaire de 11 Ko (≈ 60 relèvements) archivé dans le rapport.
+- Mesures 06.12 soir (Ko gzip, premier chargement) : nouvel élève 722, 9e 1'118, 10e 1'333, 11e 1'445, 1re 1'549, 2e 1'620,
+  3e 1'748, 4e 1'864, MP 1'481–1'990, France 1'655–2'051. Depuis le 02.12 : code commun +23 (engine.js +10,5 dont HINT_VAR 8,6),
+  le reste = contenu « prêt pour le test » propre à chaque classe (1re +81, 2e +54, 3e–4e +50, France +188 en tout).
+- **dist/ réparé** : un <script> par fichier source (la zone morte de `let state` faisait planter le fichier unique) ; docs/ identique.
+- **Faux vert réparé** (tools/run_tests.sh) : page sans résultat écrit = ÉCHEC, sauf `<meta name="apercu">` (4 pages d'aperçu).
+- Essayé, non retenu : HINT_VAR hors de l'écran d'entrée (nouvel élève −7 mais chaque classe +1 à +2 Ko).
+- **À décider (enseignant)** : (1) chapitres non travaillés chargés à la demande (le vrai levier, ≈ moitié du premier chargement ;
+  change le comportement, après le 20.12) ; (2) paquet « x » découpé : histoires (167 Ko gzip, ≈ 190 à 365) seulement à
+  l'ouverture, trésors + présentations + EVACOM en arrière-plan comme aujourd'hui (tout « x », 292 Ko gzip, est téléchargé et
+  exécuté après le premier écran à chaque ouverture) ; (3) écrans rarement ouverts hors de start.js (6,6 Ko) : demande d'abord
+  une liste commune des sources pour les 67 pages de test.
+- **Pour /contenu** : `HINT_VAR.vol` (riche_11c.js, lecteur ch. 3) n'est jamais posé (exécuté avant engine.js) : voir le rapport.
+- **Tests** : suite rapide (55 pages, dont poids avec les nouveaux plafonds et les 4 pages d'aperçu) verte sauf explo (trésor 1850,
+  déjà corrigé sur master par 886f8ed) ; dist/ démarre dans Chromium sans erreur (accueil affiché). **Suite complète NON lancée**
+  (verrou laissé à la publication, demande de la session principale) : à passer avant la fusion, en surveillant la nouvelle règle
+  « page sans résultat = ÉCHEC » (une page muette jusqu'ici apparaîtrait rouge : la marquer `<meta name="apercu">` si c'est voulu).
+
 ## /app 06.12 fin d'après-midi — parcours élève avant publication (branche agent/app-tests, FUSIONNABLE ce soir)
 - 6 profils (CH 9e, 11e, 1re Collège ; FR 6e, 3e, Tle) × 14 écrans à 360×640 (audit automatique) + 1440×900 et mode sombre
   (captures) : accueil, séance avec erreurs (retours, pas à pas, Manipule, bilan), Jour J, mine, Mon butin, Réglages + Plus de
@@ -220,7 +242,7 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   exclu, Bernoulli par les chemins, « coefficient directeur », Tle sur le programme 2019.
 - france.html « profil CH modifié : modaff-2-4 » : corrigé sur master (f59c694), sans lien avec ce travail.
 
-## DÉCIDÉ le 05.12 au soir : /entretien POIDS — vrai budget par classe (enseignant : « oui, mets-le au programme »)
+## DÉCIDÉ le 05.12 au soir : /entretien POIDS — vrai budget par classe (enseignant : « oui, mets-le au programme ») — FAIT le 06.12 soir (budget = mesure + 15 Ko, voir plus haut)
 - Constat : depuis le 30.11, chaque fusion relève les plafonds de tests/poids.html à « mesure + 2 » (≈ 30 fois) : le garde-fou suit
   le poids au lieu de le limiter. Premier chargement gzip : nouvel élève ≈ 0,7 Mo, 9e ≈ 1,1, 11e ≈ 1,4, 4e Collège ≈ 1,8, France lycée ≈ 2 Mo.
 - Dans la semaine (avant le gel du 20.12) : (1) budget FIXE par classe (ordre d'idée : 11e ≤ 1,2 Mo), décidé à partir des mesures ;
@@ -229,7 +251,7 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
   oblige à alléger ailleurs (règle à écrire en tête de tests/poids.html).
 - En attendant : publication du 06.12 avec plafonds +1 Ko pour 13, fr8, fr9, fr12 (registre des visualisations du 05.12 soir).
 
-## À FAIRE /entretien (relevé le 05.12) : dist/ (fichier unique) plante au démarrage
+## FAIT le 06.12 soir (/entretien) : dist/ (fichier unique) plantait au démarrage ; faux vert de run_tests.sh réparé
 - « Uncaught ReferenceError: Cannot access 'state' before initialization » : dans un seul <script>, `typeof state !== "undefined"`
   lit `state` (let d'app.js) dans sa zone morte (ex. prof12 de riche_1c.js, lu par un getter de TECH au chargement). docs/ (segments,
   un <script> par segment) n'est PAS touché. Piste : dist/ en un <script> par fichier source, comme docs/, ou garde try/catch.
