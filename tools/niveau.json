@@ -3200,12 +3200,12 @@
   "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "numer": {
-  "classe": "10e",
-  "plan": "10C01 · Nombres relatifs et révision des décimaux",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-  "audit": "28.11.2026",
-  "verdict": "remonté",
-  "remarque": "UP10 : niveau 1 → 2 ; MER 10e (systèmes de numération)"
+  "classe": "9e",
+  "plan": "9C01 · Écritures décimale et fractionnaire décimale",
+  "etalon": "PER MSN 32 (systèmes de numération), aide-mémoire 9e p. 21, MER 9e NO73 ; tools/archive/contenu_decisions_07-12.md",
+  "audit": "07.12.2026",
+  "verdict": "au niveau (07.12 soir : 9e seulement, sans romain ni binaire ; niveaux 2–3 = valeur positionnelle, puissances de 10, dizaines/centaines contenues, additif vs positionnel, base 60)",
+  "remarque": "plus en 10e ni en 11e (UP10 sans effet)"
  },
  "ensco": {
   "classe": "10e",

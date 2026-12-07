@@ -1413,10 +1413,25 @@ const RECALC = (() => {
     return /Abscisse de B'/.test(lab) ? 2 * h - bx : /Ordonnée de C'/.test(lab) ? 2 * k - cy : /Aire/.test(lab) ? Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2 : null; });
   DF("isom", /envoie le point B\((-?\d+) ; (-?\d+)\) sur le point C\((-?\d+) ; (-?\d+)\)\. Un sommet du motif est A\((-?\d+) ; (-?\d+)\)/, (g, lab) => { const [bx, by, cx, cy, ax, ay] = g.map(nn);
     return /Abscisse de A'(?!')/.test(lab) ? ax + cx - bx : /Ordonnée de A'/.test(lab) ? ay + cy - by : /A''/.test(lab) ? ax + 2 * (cx - bx) : null; });
-  /* numer (9e, perco) */
-  const romVal = (s) => { const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let t = 0; for (let i = 0; i < s.length; i++) t += V[s[i]] < (V[s[i + 1]] || 0) ? -V[s[i]] : V[s[i]]; return t; };
-  DF("numer", /(?:inscription|la date|construction :) ([MDCLXVI]{3,}) \./, (g, lab) => { const v = romVal(g[0]); return /Année/.test(lab) ? v : /jusqu'en 2026/.test(lab) ? 2026 - v : /symboles/.test(lab) ? g[0].length : null; });
-  DF("numer", /en binaire : ([01]+) (?:puis|et) ([01]+) \./, (g, lab) => { const a = parseInt(g[0], 2), b = parseInt(g[1], 2); return lab.startsWith("a)") ? a : lab.startsWith("b)") ? b : /somme/.test(lab) ? a + b : null; });
+  /* numer (9e, perco) ; 07.12 soir : défis romain et binaire retirés (maths curieuses), billets et relais (base 60) ajoutés */
+  DF("numer", /retrait de ([\d']+) francs en billets de 1000, 100 et 10 francs/, (g, lab) => { const n = nn(g[0]), a = Math.floor(n / 1000), b = Math.floor((n % 1000) / 100), c = Math.floor((n % 100) / 10);
+    return /que des billets de 100/.test(lab) ? Math.floor(n / 100) : /billets de 1000/.test(lab) ? a : /en tout/.test(lab) ? a + b + c + (n % 10) : null; });
+  DF("numer", /relais court trois étapes en (.+?)\./, (g, lab) => { const D = [...g[0].matchAll(/(?:(\d+) h )?(\d+) min (\d+) s/g)]; if (D.length !== 3) return NaN; const S = D.reduce((t, m) => t + 3600 * (+m[1] || 0) + 60 * +m[2] + +m[3], 0);
+    return /en secondes/.test(lab) ? S : /minutes après/.test(lab) ? Math.floor((S % 3600) / 60) : /heures complètes \?/.test(lab) ? Math.floor(S / 3600) : null; });
+  /* numer niveaux 2 et 3 (07.12 soir) : formes de 9e recalculées depuis l'énoncé */
+  {
+    const eg = (t) => { const c = (re) => { const m = re.exec(t); return m ? +m[1] : 0; }; return 1000 * c(/(\d+) fleurs? de lotus/) + 100 * c(/(\d+) cordes? enroulées?/) + 10 * c(/(\d+) anses?/) + c(/(\d+) bâtons?/); };
+    const dig = (n) => String(n).split("").reduce((s, z) => s + +z, 0);
+    T("numer", /Dans le nombre ([\d']+), que vaut le chiffre (\d) \?/, (n, d) => { const s = String(nn(n)), i = s.indexOf(d); return s.split(d).length !== 2 ? NaN : +d * 10 ** (s.length - 1 - i); }, { raw: true });
+    T("numer", /Dans ([\d']+), on remplace le chiffre (\d) par un (\d)\. De combien le nombre (augmente|diminue)/, (n, d, e, sens) => { const s = String(nn(n)), i = s.indexOf(d); if (s.split(d).length !== 2 || (sens === "augmente") !== (+e > +d)) return NaN; return Math.abs(+e - +d) * 10 ** (s.length - 1 - i); }, { raw: true });
+    T("numer", /Combien de (dizaines|centaines|milliers) y a-t-il en tout dans ([\d']+) \?/, (u, n) => Math.floor(nn(n) / { dizaines: 10, centaines: 100, milliers: 1000 }[u]), { raw: true });
+    T("numer", /a fabriqué ([\d']+) vis\. On les range dans des \S+ de (\d+) vis\. Combien de \S+ \S+ remplit-on/, (n, k) => Math.floor(nn(n) / nn(k)), { raw: true });
+    T("numer", /n'a pas regroupé ses symboles : il a écrit (.+?)\. Quel nombre a-t-il écrit/, (t) => eg(/il a écrit (.+?)\. Quel/.exec(t)[1]), { text: true });
+    T("numer", /le premier s'écrit avec (.+?) ; le second avec (.+?)\. On écrit leur somme avec le moins de symboles/, (t) => { const m = /le premier s'écrit avec (.+?) ; le second avec (.+?)\. On/.exec(t); const S = eg(m[1]) + eg(m[2]); return S > 9999 ? NaN : dig(S); }, { text: true });
+    T("numer", /formé de (\d+) milliers, (\d+) centaines et (\d+) unités\. Combien contient-il de centaines en tout/, (a, b, u) => Math.floor((1000 * a + 100 * b + u) / 100));
+    T("numer", /(\d+) h (\d+) min (\d+) s\. Combien de secondes cela fait-il en tout/, (h, m, s) => 3600 * h + 60 * m + s);
+    T("numer", /([\d']+) secondes\. On écrit cette durée en heures, minutes et secondes : combien de minutes y a-t-il après les heures complètes/, (n) => Math.floor((nn(n) % 3600) / 60), { raw: true });
+  }
   DF("numer", /un scribe écrit un nombre avec (.+?)\./, (g, lab) => { const c = (re) => { const m = re.exec(g[0]); return m ? +m[1] : 0; }, n = 1000 * c(/(\d+) fleurs? de lotus/) + 100 * c(/(\d+) cordes? enroulées?/) + 10 * c(/(\d+) anses?/) + c(/(\d+) bâtons?/), ds = (x) => String(x).split("").reduce((s, z) => s + +z, 0);
     return /Quel est ce nombre/.test(lab) ? n : /a-t-il utilisés/.test(lab) ? ds(n) : /double/.test(lab) ? ds(2 * n) : null; });
   /* approxnorm (4e Collège, ch4c_trous) : table de Φ contrôlée, z recalculé */

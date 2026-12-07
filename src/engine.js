@@ -434,9 +434,12 @@ const HINT_VAR = {
   numer: [
     [/^egypte/, "Chaque symbole a une valeur : additionne les valeurs de tous les symboles."],
     [/^positionnel$/, "En base 10, un chiffre vaut selon sa position : unités, dizaines, centaines, milliers…"],
-    [/^romain/, "En romain, on additionne les symboles, sauf un symbole placé avant un plus grand : il se soustrait."],
-    [/^(binaire|bits)/, "En binaire, chaque position vaut le double de la précédente : 1, 2, 4, 8, 16…"],
     [/^base60$/, "En base 60, chaque position vaut 60 fois la précédente (comme heures, minutes, secondes)."],
+    /* 07.12 soir : formes de 9e sans romain ni binaire */
+    [/^(valeur|change)-chiffre$/, "Repère le rang du chiffre (unités, dizaines, centaines, milliers…) : il vaut ce chiffre fois 1, 10, 100, 1000…"],
+    [/^puiss10/, "Range les termes de la plus grande puissance de 10 à la plus petite, et écris 0 aux positions vides."],
+    [/^nb-(contenus|mixte)$/, "Pour compter toutes les centaines d'un nombre, barre les deux derniers chiffres (le dernier pour les dizaines)."],
+    [/^temps-/, "1 h = 60 min = 3600 s et 1 min = 60 s : les durées sont en base 60, pas en base 10."],
   ],
 };
 /* lectgraph (France) : l'indice écrit dans la question est lui-même général (« Antécédents de 0… Valeurs… f(x) = k… ») : la variante passe devant. */

@@ -3,7 +3,8 @@
 //  - isom (9e, repris en 10e et 11e) : reconnaître et nommer les isométries d'après une figure (31-TR1), anticiper la
 //    position d'une figure après une ou deux isométries (31-TR4). Rotation (10e) : formes réservées aux classes 10e+.
 //  - ensco (9e, repris en 10e et 11e) : ensembles de nombres N, Z, Q (9e), R et irrationnels (10e+) (32-NB9).
-//  - numer (9e, repris en 10e et 11e) : systèmes de numération : positionnel, égyptien, romain, binaire, babylonien (32-NB10).
+//  - numer (9e seulement depuis le 07.12) : systèmes de numération : positionnel, égyptien, babylonien (base 60) (32-NB10) ;
+//    romain et binaire dans les maths curieuses (07.12).
 //  - fctlec (9e, repris en 10e et 11e) : lire un graphique ou un tableau (33-FO2), reconnaître une situation de
 //    proportionnalité, affine ou autre (33-FO1) ; le mot « affine » seulement à partir de la 10e.
 //  - litconv (10e, repris en 11e) : conventions d'écriture algébrique (33-LI1), expressions équivalentes (33-LI4).
@@ -295,21 +296,28 @@
   ];
 
   // ======================= numer : systèmes de numération =======================
-  const ROM = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
-  const roman = (n) => { let s = ""; for (const [v, r] of ROM) while (n >= v) { s += r; n -= v; } return s; };
-  const VAL = { M: 1000, D: 500, C: 100, L: 50, X: 10, V: 5, I: 1 };
-  const addRead = (s) => [...s].reduce((a, c) => a + VAL[c], 0); /* lecture fautive : tout additionner */
-  const swapDL = (s) => [...s].reduce((a, c) => a + (c === "D" ? 50 : c === "L" ? 500 : VAL[c]), 0);
-  const noSub = (n) => String(n).split("").every((d) => d !== "4" && d !== "9");
-  const RB = (s) => "<b>" + s + "</b>";
-  const bin = (n) => n.toString(2);
+  /* 07.12 soir (décision de l'enseignant) : numer remise en 9e seulement, SANS chiffres romains ni binaire (passés dans les
+     maths curieuses, src/curieux.js). Niveau 1 : positionnel, égyptien. Niveaux 2 et 3 écrits au niveau du plan d'études
+     de 9e (PER MSN 32 « comparer différentes écritures de nombre et systèmes de numération », aide-mémoire 9e p. 21 :
+     écriture décomposée avec des puissances de 10 ; MER 9e NO73) : valeur d'un chiffre selon sa position, puissances de 10,
+     nombre de dizaines / centaines / milliers contenus dans un nombre, système additif (égyptien) contre système positionnel
+     (regroupements, position vide), base 60 (heures, minutes, secondes). */
+  const RG = ["unités", "dizaines", "centaines", "milliers", "dizaines de mille", "centaines de mille", "millions", "dizaines de millions"];
+  const ap = (n) => (Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'") : String(n)); /* nombre en texte simple (comme nb) */
+  const p10 = (e) => (e === 1 ? "10" : "10^{" + e + "}");
+  const dsum = (x) => String(x).split("").reduce((s, z) => s + +z, 0);
+  /* pièges distincts entre eux et de la bonne réponse */
+  const tl = (ans, L) => { const seen = new Set([ans]); return L.filter(([v]) => v != null && isFinite(v) && !seen.has(v) && seen.add(v)).map(([v, m]) => TR(v, m)); };
+  /* symboles égyptiens d'un nombre de 4 chiffres (bâton 1, anse 10, corde enroulée 100, fleur de lotus 1000) */
+  const EGS = [["fleur de lotus", "fleurs de lotus"], ["corde enroulée", "cordes enroulées"], ["anse", "anses"], ["bâton", "bâtons"]];
+  const egParts = (cs) => cs.map((x, i) => [x, EGS[i]]).filter((x) => x[0]).map(([x, s]) => x + " " + (x > 1 ? s[1] : s[0]));
+  const etList = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " et " + a[a.length - 1] : a[0]);
+  const EGV = "(bâton : 1, anse : 10, corde enroulée : 100, fleur de lotus : 1000)";
+  /* nombre de 6 à 8 chiffres ; positions candidates (rang ≥ 2, chiffre ≥ 2 présent une seule fois) */
+  const bigNum = () => { const L = R.int(6, 8), d = [R.int(1, 9)]; for (let i = 1; i < L; i++) d.push(R.int(0, 9)); const cand = []; for (let i = 0; i <= L - 3; i++) if (d[i] >= 2 && d.filter((x) => x === d[i]).length === 1) cand.push(i); return { d, L, n: +d.join(""), cand }; };
+  const durTxt = (h, m, s) => (h ? h + " h " : "") + m + " min " + s + " s";
   const NU = {
     1: [
-      () => { let n; do n = R.int(12, 3888); while (!noSub(n)); const s = roman(n), w = swapDL(s);
-        return QN("Écris en chiffres le nombre romain " + RB(s) + ". (M = 1000, D = 500, C = 100, L = 50, X = 10, V = 5, I = 1)", n,
-          RB(s) + " : on additionne les valeurs des symboles, " + M(s.split("").map((c) => VAL[c]).join(" + ") + " = " + n) + ".",
-          { ctx: "romain-lire", guide: [GR("Valeur des symboles M, D et C ?", Math.floor(n / 100) * 100, M(Math.floor(n / 100) * 100) + "."), GR("Valeur des symboles L, X, V et I ?", n % 100, M(n % 100) + "."), GR("Nombre ?", n, M(n) + ".")],
-            traps: [w !== n ? TR(w, "D vaut 500 et L vaut 50.") : null, TR(s.length, "On n'additionne pas des 1 : chaque symbole a sa valeur.")] }); },
       () => { const d = [R.int(1, 9), R.int(0, 9), R.int(0, 9), R.int(0, 9), R.int(0, 9)], z = R.int(1, 3); d[z] = 0; const L = R.rand() < 0.5 ? 5 : 4, D = d.slice(5 - L), n = +D.join("");
         const terms = D.map((x, i) => [x, L - 1 - i]).filter(([x]) => x).map(([x, e]) => (e === 0 ? String(x) : "(" + x + " \\cdot " + (e === 1 ? "10" : "10^" + e) + ")"));
         if (D[0] === 0) return null;
@@ -317,34 +325,58 @@
           { ctx: "positionnel", guide: [GR("Combien de chiffres a ce nombre ?", L, M(L) + " (la plus grande puissance est " + M("10^" + (L - 1)) + ")."), GR("Nombre ?", n, M(nb(n)) + ".")],
             traps: [TR(+D.filter((x) => x).join(""), "Une position vide s'écrit avec un 0."), TR(D.reduce((a, b) => a + b, 0), "On ne fait pas la somme des chiffres : chaque chiffre est multiplié par sa puissance de 10.")] }); },
       () => { const n = R.int(1102, 9898), dg = String(n).split("").map(Number), s = dg.reduce((a, b) => a + b, 0); if (s < 10) return null;
-        return QN("Les Égyptiens de l'Antiquité écrivaient les nombres avec des symboles répétés : un bâton vaut 1, une anse 10, une corde enroulée 100, une fleur de lotus 1000. Combien de symboles faut-il au minimum pour écrire " + M(nb(n)) + " ?", s,
+        return QN("En égyptien, un bâton vaut 1, une anse 10, une corde enroulée 100 et une fleur de lotus 1000. Combien de symboles faut-il au minimum pour écrire " + M(nb(n)) + " ?" /* 07.12 soir : énoncé raccourci (automatisme, isDrill) */, s,
           M(dg[0]) + " fleurs de lotus, " + M(dg[1]) + " cordes, " + M(dg[2]) + " anses et " + M(dg[3]) + " bâtons : " + M(dg.join(" + ") + " = " + s) + " symboles.",
           { ctx: "egypte", guide: [GR("Combien de fleurs de lotus (milliers) ?", dg[0], M(dg[0]) + "."), GR("Nombre total de symboles ?", s, M(s) + ".")],
             traps: [TR(4, "C'est le nombre de sortes de symboles ; on compte chaque symbole répété."), TR(n, "On demande le nombre de symboles, pas le nombre lui-même.")] }); },
       () => { const m = R.int(1, 9), c = R.rand() < 0.5 ? 0 : R.int(1, 9), d = R.int(1, 9), u = R.rand() < 0.4 ? 0 : R.int(1, 9), n = 1000 * m + 100 * c + 10 * d + u;
         const part = [[m, "fleur de lotus", "fleurs de lotus"], [c, "corde enroulée", "cordes enroulées"], [d, "anse", "anses"], [u, "bâton", "bâtons"]].filter((x) => x[0]).map((x) => x[0] + " " + (x[0] > 1 ? x[2] : x[1]));
         if (c && u) return null;
-        return QN("En numération égyptienne (bâton : 1, anse : 10, corde enroulée : 100, fleur de lotus : 1000), un nombre est écrit avec " + part.join(", ") + ". Quel est ce nombre ?", n,
+        return QN("En égyptien " + EGV + ", quel nombre s'écrit avec " + etList(part) + " ?", n,
           M(m + " \\cdot 1000 + " + c + " \\cdot 100 + " + d + " \\cdot 10 + " + u + " = " + nb(n)) + " ; une position sans symbole donne un 0.",
           { ctx: "egypte-lire", guide: [GR("Valeur des fleurs de lotus ?", 1000 * m, M(nb(1000 * m)) + "."), GR("Nombre ?", n, M(nb(n)) + ".")],
             traps: [TR(+[m, c, d, u].filter((x) => x).join(""), "Une position sans symbole s'écrit 0 en chiffres."), TR(m + c + d + u, "Chaque symbole a sa valeur : une fleur vaut 1000.")] }); },
     ],
     2: [
-      () => { const n = R.int(1400, 2099); const s = roman(n), a = addRead(s); if (a === n) return null;
-        return QN("Sur la façade d'un bâtiment, on lit son année de construction en chiffres romains : " + RB(s) + ". Écris cette année en chiffres. (Rappel : un symbole placé avant un symbole plus grand se soustrait, comme IV = 4.)", n,
-          RB(s) + " : " + s.match(/CM|CD|XC|XL|IX|IV|[MDCLXVI]/g).map((g) => g + " = " + (g.length === 2 ? VAL[g[1]] - VAL[g[0]] : VAL[g])).join(", ") + " ; total " + M(n) + ".",
-          { ctx: "romain-annee", guide: [GR("Valeur de la partie des milliers et centaines (M, CM, D, CD, C) ?", Math.floor(n / 100) * 100, M(Math.floor(n / 100) * 100) + "."), GR("Année ?", n, M(n) + ".")],
-            traps: [TR(a, "Un symbole placé avant un plus grand se soustrait : CM = 900, XC = 90, IV = 4.")] }); },
-      () => { const n = R.int(19, 120), s = bin(n), rv = parseInt(s.split("").reverse().join(""), 2), ones = s.split("").filter((c) => c === "1").length;
-        return QN("En binaire (base 2), chaque position vaut le double de la précédente : 1, 2, 4, 8, 16… Quel nombre s'écrit " + RB(s) + " en binaire ?", n,
-          s.split("").map((c, i) => (c === "1" ? 2 ** (s.length - 1 - i) : 0)).filter(Boolean).join(" + ") + " = " + n + ".",
-          { ctx: "binaire-lire", guide: [GR("Valeur de la position la plus à gauche ?", 2 ** (s.length - 1), M(2 ** (s.length - 1)) + "."), GR("Nombre ?", n, M(n) + ".")],
-            traps: [rv !== n ? TR(rv, "La position des unités est à droite, comme en base 10.") : null, TR(ones, "On ne compte pas les 1 : chaque 1 vaut la puissance de 2 de sa position."), TR(+s, "C'est l'écriture binaire ; on demande le nombre en base 10.")] }); },
-      () => { const n = R.int(9, 60), s = bin(n), rs = s.split("").reverse().join(""), p = 2 ** (s.length - 1);
-        return QN("Écris le nombre " + M(n) + " en binaire (base 2 : seulement des 0 et des 1 ; positions 1, 2, 4, 8, 16, 32…). Tape l'écriture binaire.", +s,
-          M(n + " = " + s.split("").map((c, i) => (c === "1" ? 2 ** (s.length - 1 - i) : 0)).filter(Boolean).join(" + ")) + " : en binaire " + RB(s) + ".",
-          { ctx: "binaire-ecrire", guide: [GR("Plus grande puissance de 2 inférieure ou égale à " + M(n) + " ?", p, M(p) + "."), GR("Combien de chiffres aura l'écriture binaire ?", s.length, M(s.length) + "."), GR("Écriture binaire ?", +s, RB(s) + ".")],
-            traps: [rs !== s ? TR(+rs, "Les chiffres sont dans l'ordre inverse : la plus grande puissance de 2 s'écrit à gauche.") : null, TR(+bin(n - 1), "Vérifie : cette écriture vaut " + (n - 1) + ", pas " + n + ".")] }); },
+      /* valeur d'un chiffre selon sa position (grands nombres) */
+      () => { const B = bigNum(); if (!B.cand.length) return null; const i = pk(B.cand), d = B.d[i], p = B.L - 1 - i, v = d * 10 ** p, n = B.n;
+        return QN("Dans le nombre " + M(nb(n)) + ", que vaut le chiffre " + M(d) + " ?", v,
+          "Le " + d + " est au rang des " + RG[p] + " : il vaut " + M(d + " \\cdot " + nb(10 ** p) + " = " + nb(v)) + ", soit " + M(d + " \\cdot " + p10(p)) + ".",
+          { ctx: "valeur-chiffre", guide: [GR("Que vaut une unité du rang du " + d + " (10, 100, 1000…) ?", 10 ** p, "Rang des " + RG[p] + " : " + M(nb(10 ** p)) + "."), GR("Valeur du chiffre " + d + " ?", v, M(nb(v)) + ".")],
+            traps: tl(v, [[d, "C'est le chiffre lui-même ; on demande ce qu'il vaut à sa place."], [d * 10 ** (p - 1), "Compte les rangs depuis la droite : unités, dizaines, centaines, milliers…"], [d * 10 ** (p + 1), "Compte les rangs depuis la droite : unités, dizaines, centaines, milliers…"]]) }); },
+      /* remplacer un chiffre : de combien le nombre change-t-il ? */
+      () => { const B = bigNum(); if (!B.cand.length) return null; const i = pk(B.cand), d = B.d[i], p = B.L - 1 - i, n = B.n;
+        let d2; do d2 = R.int(0, 9); while (d2 === d || (i === 0 && d2 === 0) || Math.abs(d2 - d) < 2);
+        const m = n + (d2 - d) * 10 ** p, k = Math.abs(d2 - d), v = k * 10 ** p, up = d2 > d;
+        return QN("Dans " + M(nb(n)) + ", on remplace le chiffre " + M(d) + " par un " + M(d2) + ". De combien le nombre " + (up ? "augmente" : "diminue") + "-t-il ?", v,
+          "Le " + d + " est au rang des " + RG[p] + " (une unité de ce rang vaut " + M(nb(10 ** p)) + ") ; il " + (up ? "gagne" : "perd") + " " + k + " unités de ce rang : " + M(k + " \\cdot " + nb(10 ** p) + " = " + nb(v)) + ". Nouveau nombre : " + M(nb(m)) + ".",
+          { ctx: "change-chiffre", guide: [GR("Nouveau nombre ?", m, M(nb(m)) + "."), GR("Différence entre les deux nombres ?", v, M(nb(Math.max(n, m)) + " - " + nb(Math.min(n, m)) + " = " + nb(v)) + ".")],
+            traps: tl(v, [[k, "Le chiffre change de " + k + ", mais à son rang : " + k + " unités de ce rang, pas " + k + " unités."], [k * 10 ** (p - 1), "Compte les rangs depuis la droite : unités, dizaines, centaines, milliers…"], [k * 10 ** (p + 1), "Compte les rangs depuis la droite : unités, dizaines, centaines, milliers…"], [m, "C'est le nouveau nombre ; on demande de combien il a changé."]]) }); },
+      /* écriture décomposée avec des puissances de 10, dans le désordre, avec des positions vides */
+      () => { const k = R.int(3, 4), top = R.int(k + 1, 6); let es = null;
+        for (let t = 0; t < 30 && !es; t++) { const c = shuf([...Array(top + 1).keys()]).slice(0, k); if (c.includes(top)) es = c; }
+        if (!es) return null; const sorted = es.slice().sort((a, b) => b - a); if (es.join() === sorted.join()) es = [es[es.length - 1]].concat(es.slice(0, -1));
+        if (es.join() === sorted.join()) return null;
+        const cf = {}; es.forEach((e) => (cf[e] = R.int(1, 9))); const n = es.reduce((s, e) => s + cf[e] * 10 ** e, 0);
+        const terms = es.map((e) => (e === 0 ? String(cf[e]) : cf[e] + " \\cdot " + p10(e)));
+        return QN("Quel nombre est égal à " + M(terms.join(" + ")) + " ?", n,
+          "On range les termes par puissance décroissante et on écrit 0 aux positions vides : " + M(sorted.map((e) => (e === 0 ? String(cf[e]) : cf[e] + " \\cdot " + p10(e))).join(" + ") + " = " + nb(n)) + ".",
+          { ctx: "puiss10-desordre", guide: [GR("Plus grande puissance de 10 : combien de chiffres aura le nombre ?", top + 1, M(p10(top)) + " : " + M(top + 1) + " chiffres."), GR("Nombre ?", n, M(nb(n)) + ".")],
+            traps: tl(n, [[+es.map((e) => cf[e]).join(""), "On ne recopie pas les chiffres dans l'ordre de l'énoncé : chacun va à la position de sa puissance de 10."], [+sorted.map((e) => cf[e]).join(""), "Les positions vides s'écrivent avec des 0."], [es.reduce((s, e) => s + cf[e], 0), "Chaque chiffre est multiplié par sa puissance de 10."]]) }); },
+      /* nombre de dizaines, centaines ou milliers contenus dans un nombre */
+      () => { const K = pk([[10, "dizaines", "sachets de 10", "pleins"], [100, "centaines", "boîtes de 100", "pleines"], [1000, "milliers", "cartons de 1000", "pleins"]]), e = Math.log10(K[0]) | 0;
+        const n = R.int(K[0] * 120, K[0] === 1000 ? 980000 : K[0] * 9800), a = Math.floor(n / K[0]), dg = a % 10; if (n % K[0] === 0 || a < 100) return null;
+        const ctxt = R.rand() < 0.5;
+        const q = ctxt ? "Une usine a fabriqué " + M(nb(n)) + " vis. On les range dans des " + K[2] + " vis. Combien de " + K[2].split(" ")[0] + " " + K[3] + " remplit-on ?" : "Combien de " + K[1] + " y a-t-il en tout dans " + M(nb(n)) + " ?";
+        return QN(q, a, "On barre " + (e === 1 ? "le chiffre des unités" : "les " + e + " derniers chiffres") + " : " + M(nb(n) + " = " + nb(a) + " \\cdot " + nb(K[0]) + " + " + (n % K[0])) + ". " + (ctxt ? "On remplit " + M(nb(a)) + " " + K[2].split(" ")[0] + " (il reste " + (n % K[0]) + " vis)." : "Il y a " + M(nb(a)) + " " + K[1] + " en tout."),
+          { ctx: "nb-contenus", guide: [GR("Une " + (K[0] === 10 ? "dizaine" : K[0] === 100 ? "centaine" : "unité de mille") + " vaut " + K[0] + " : combien de chiffres barre-t-on à droite ?", e, M(e) + "."), GR("Nombre de " + K[1] + " en tout ?", a, M(nb(a)) + ".")],
+            traps: tl(a, [[dg, "C'est seulement le chiffre des " + K[1] + " ; il faut compter aussi les " + K[1] + " contenues dans les rangs plus grands."], [Math.floor(n / (K[0] * 10)), "Tu as barré un chiffre de trop."], [K[0] >= 100 ? Math.floor(n / (K[0] / 10)) : null, "Tu n'as pas barré assez de chiffres."], [ctxt ? a + 1 : null, "On compte seulement les " + K[2].split(" ")[0] + " " + K[3] + "."]]) }); },
+      /* système additif sans regroupement → nombre en base 10 */
+      () => { const m = R.int(1, 4), c = R.rand() < 0.3 ? 0 : R.int(1, 8), d = R.int(11, 19), u = R.int(12, 28), n = 1000 * m + 100 * c + 10 * d + u;
+        return QN("Un élève scribe égyptien " + EGV + " n'a pas regroupé ses symboles : il a écrit " + etList(egParts([m, c, d, u])) + ". Quel nombre a-t-il écrit ?", n,
+          "On additionne les valeurs : " + M(nb(1000 * m) + (c ? " + " + 100 * c : "") + " + " + 10 * d + " + " + u + " = " + nb(n)) + ". En égyptien, on peut répéter un symbole plus de 9 fois ; en base 10, il faut regrouper (10 bâtons = 1 anse).",
+          { ctx: "egypte-regroupe", guide: [GR("Valeur des " + d + " anses ?", 10 * d, M(10 * d) + "."), GR("Valeur des fleurs de lotus" + (c ? " et des cordes" : "") + " ?", 1000 * m + 100 * c, M(nb(1000 * m + 100 * c)) + "."), GR("Nombre ?", n, M(nb(n)) + ".")],
+            traps: tl(n, [[+[m, c, d, u].filter((x) => x).join(""), "On ne colle pas les nombres de symboles : on additionne leurs valeurs (14 anses = 140)."], [m + c + d + u, "Chaque symbole a sa valeur : une anse vaut 10, une fleur 1000."], [1000 * m + 100 * c + d + u, "Une anse vaut 10 : " + d + " anses valent " + 10 * d + "."]]) }); },
     ],
     3: [
       () => { const a = R.int(1, 3), b = R.int(1, 59), c = R.int(1, 59), n = a * 3600 + b * 60 + c;
@@ -352,33 +384,52 @@
           M(a + " \\cdot 60^2 + " + b + " \\cdot 60 + " + c + " = " + nb(a * 3600) + " + " + b * 60 + " + " + c + " = " + nb(n)) + " (comme " + a + " h " + b + " min " + c + " s = " + nb(n).replace(/\\text\{'\}/g, "'") + " s).",
           { ctx: "base60", guide: [GR("Valeur du premier rang : " + M(a + " \\cdot 60^2") + " ?", a * 3600, M(nb(a * 3600)) + "."), GR("Deuxième rang : " + M(b + " \\cdot 60") + " ?", b * 60, M(b * 60) + "."), GR("Nombre ?", n, M(nb(n)) + ".")],
             traps: [TR(a * 60 + b * 60 + c, "Le premier rang vaut 60 · 60 = 3600, pas 60."), TR(a * 3600 + b * 60, "N'oublie pas le dernier rang (" + c + ")."), TR(a * 10000 + b * 100 + c, "On ne colle pas les nombres : base 60, chaque rang vaut 60 fois le précédent.")] }); },
-      () => { const k = R.int(4, 10), n = 2 ** k;
-        return QN("Un ordinateur écrit les nombres en binaire avec des bits (chiffres 0 ou 1). Combien de nombres différents peut-on écrire avec " + M(k) + " bits (de " + M("0") + " à " + M("11\\ldots1") + ") ?", n,
-          "Chaque bit double le nombre de possibilités : " + M("2^{" + k + "} = " + nb(n)) + " (de 0 à " + M(nb(n - 1)) + ").",
-          { ctx: "bits", guide: [GR("Avec 2 bits (00, 01, 10, 11), combien de nombres ?", 4, M("2^2 = 4") + "."), GR("Avec " + M(k) + " bits ?", n, M("2^{" + k + "} = " + nb(n)) + ".")],
-            traps: [TR(2 * k, "Chaque bit multiplie les possibilités par 2 (il ne les augmente pas de 2)."), TR(n - 1, "C'est le plus grand nombre ; avec 0, il y en a un de plus."), TR(k * k, "C'est " + k + "², pas 2 puissance " + k + ".")] }); },
-      () => { const a = R.int(1500, 1999), b = R.int(14, 99); if (noSub(a) && noSub(b)) return null; const sa = roman(a), sb = roman(b), n = a + b, f = addRead(sa) + addRead(sb);
-        return QN("Calcule " + RB(sa) + " + " + RB(sb) + " et écris le résultat en chiffres.", n,
-          RB(sa) + " = " + M(a) + " et " + RB(sb) + " = " + M(b) + " : " + M(a + " + " + b + " = " + n) + ".",
-          { ctx: "romain-somme", guide: [GR(RB(sa) + " en chiffres ?", a, M(a) + "."), GR(RB(sb) + " en chiffres ?", b, M(b) + "."), GR("Somme ?", n, M(n) + ".")],
-            traps: [f !== n ? TR(f, "Un symbole placé avant un plus grand se soustrait : CM = 900, XL = 40, IX = 9.") : null] }); },
+      /* base 60 : h min s → secondes */
+      () => { const h = R.int(1, 3), m = R.int(11, 58), s = R.int(11, 58), n = h * 3600 + m * 60 + s, cx = pk(["Le chronomètre d'une course de montagne affiche", "Un film dure", "Une randonnée a duré", "Un trajet en train dure"]);
+        return QN(cx + " " + durTxt(h, m, s) + ". Combien de secondes cela fait-il en tout ?", n,
+          "1 h = 60 min = 3600 s et 1 min = 60 s : " + M(h + " \\cdot 3600 + " + m + " \\cdot 60 + " + s + " = " + nb(h * 3600) + " + " + nb(m * 60) + " + " + s + " = " + nb(n)) + " s.",
+          { ctx: "temps-s", guide: [GR("Combien de secondes dans " + h + " h ?", h * 3600, M(h + " \\cdot 3600 = " + nb(h * 3600)) + "."), GR("Combien de secondes dans " + m + " min ?", m * 60, M(m + " \\cdot 60 = " + nb(m * 60)) + "."), GR("Total en secondes ?", n, M(nb(n)) + ".")],
+            traps: tl(n, [[h * 10000 + m * 100 + s, "Les durées ne sont pas en base 10 : 1 h = 60 min, 1 min = 60 s."], [h * 60 + m * 60 + s, "1 h = 3600 s (60 · 60), pas 60 s."], [h * 3600 + m * 60, "N'oublie pas les " + s + " secondes."], [h * 3600 + m + s, "Les minutes valent 60 s chacune."]]) }); },
+      /* base 60 : secondes → h min s */
+      () => { const h = R.int(1, 3), m = R.int(3, 57), s = R.int(5, 57), n = h * 3600 + m * 60 + s, cx = pk(["Un enregistrement audio dure", "Une course de vélo a duré", "Un match de tennis a duré"]);
+        if (Math.floor(n / 60) === m || [h, s].includes(m)) return null;
+        return QN(cx + " " + M(nb(n)) + " secondes. On écrit cette durée en heures, minutes et secondes : combien de minutes y a-t-il après les heures complètes ?", m,
+          "Heures complètes : " + M("3600 \\cdot " + h + " = " + nb(3600 * h)) + " (il reste " + M(nb(n - 3600 * h)) + " s) ; minutes : " + M("60 \\cdot " + m + " = " + nb(60 * m)) + " (il reste " + s + " s). Durée : " + durTxt(h, m, s) + ".",
+          { ctx: "temps-hms", guide: [GR("Combien d'heures complètes (1 h = 3600 s) ?", h, M(h) + " h = " + M(nb(3600 * h)) + " s."), GR("Combien de secondes restent après les heures ?", n - 3600 * h, M(nb(n) + " - " + nb(3600 * h) + " = " + nb(n - 3600 * h)) + "."), GR("Combien de minutes complètes dans ce reste ?", m, M(m) + " min (il reste " + s + " s).")],
+            traps: tl(m, [[Math.floor(n / 60), "C'est le nombre total de minutes ; enlève d'abord les heures complètes (60 min chacune)."], [s, "Ce sont les secondes qui restent ; on demande les minutes."], [h, "C'est le nombre d'heures ; on demande les minutes."]]) }); },
+      /* système additif : addition avec regroupements */
+      () => { let A = 0, B = 0;
+        for (let t = 0; t < 40; t++) { const a = R.int(1102, 5898), b = R.int(1102, 9999 - a); if (b < 1102) continue; const da = String(a).split("").map(Number), db = String(b).split("").map(Number); let cr = 0, k = 0; for (let i = 3; i >= 0; i--) { if (da[i] + db[i] + k >= 10) { cr++; k = 1; } else k = 0; } if (cr >= 2 && a + b <= 9999 && dsum(a + b) >= 8) { A = a; B = b; break; } }
+        if (!A) return null; const S = A + B, cA = String(A).split("").map(Number), cB = String(B).split("").map(Number);
+        return QN("Deux nombres égyptiens " + EGV + " : le premier s'écrit avec " + etList(egParts(cA)) + " ; le second avec " + etList(egParts(cB)) + ". On écrit leur somme avec le moins de symboles possible (10 bâtons s'échangent contre 1 anse, 10 anses contre 1 corde, 10 cordes contre 1 fleur). Combien de symboles faut-il ?", dsum(S),
+          "En base 10 : " + M(nb(A) + " + " + nb(B) + " = " + nb(S)) + ". Avec le moins de symboles : " + etList(egParts(String(S).split("").map(Number))) + ", soit " + M(String(S).split("").filter((x) => x !== "0").join(" + ") + " = " + dsum(S)) + " symboles (et non " + (dsum(A) + dsum(B)) + " : les échanges en enlèvent).",
+          { ctx: "egypte-somme", guide: [GR("Valeur du premier nombre ?", A, M(nb(A)) + "."), GR("Somme des deux nombres ?", S, M(nb(S)) + "."), GR("Nombre minimal de symboles ?", dsum(S), M(dsum(S)) + ".")],
+            traps: tl(dsum(S), [[dsum(A) + dsum(B), "On n'a pas fait les échanges : 10 symboles identiques s'échangent contre un seul symbole du rang suivant."], [S, "C'est la somme ; on demande le nombre de symboles."]]) }); },
+      /* nombre décrit avec des rangs « qui débordent », puis nombre de centaines contenues */
+      () => { const a = R.int(12, 89), b = R.int(11, 29), u = R.int(105, 380), n = 1000 * a + 100 * b + u, H = Math.floor(n / 100); if (u % 100 < 10) return null;
+        return QN("Un nombre est formé de " + a + " milliers, " + b + " centaines et " + u + " unités. Combien contient-il de centaines en tout ?", H,
+          "Le nombre : " + M(nb(1000 * a) + " + " + nb(100 * b) + " + " + u + " = " + nb(n)) + ". On barre les deux derniers chiffres : " + M(nb(H)) + " centaines (" + a + " milliers = " + 10 * a + " centaines, plus " + b + ", plus " + Math.floor(u / 100) + " dans les " + u + " unités).",
+          { ctx: "nb-mixte", guide: [GR("Quel est ce nombre ?", n, M(nb(n)) + "."), GR("Combien de centaines en tout ?", H, M(nb(H)) + ".")],
+            traps: tl(H, [[10 * a + b, "Les " + u + " unités contiennent aussi " + Math.floor(u / 100) + " centaine" + (u >= 200 ? "s" : "") + "."], [b, "Il y a aussi des centaines dans les milliers (1 millier = 10 centaines) et dans les unités."], [H % 10, "C'est seulement le chiffre des centaines ; on demande toutes les centaines contenues."], [n, "C'est le nombre lui-même ; on demande combien il contient de centaines."]]) }); },
     ],
   };
-  /* 26.11 (agent defis2) : défis tirés au hasard (année, nombres binaires, nombre égyptien), 3 contextes. */
+  /* Défis : nombre égyptien et son double ; billets (nombre de milliers, de centaines) ; relais (base 60). Sans romain ni binaire (07.12). */
   const NUP = [
-    () => { let y = 1848; for (let k = 0; k < 50; k++) { const t = R.int(1450, 2019); if (!noSub(t)) { y = t; break; } } const r = roman(y), lieu = pk(["Un monument porte l'inscription", "Une cloche d'église porte la date"].concat(y >= 1850 && y <= 1990 ? ["Le fronton d'une gare indique sa date de construction :"] : ["Le cadran d'un vieux moulin indique sa date de construction :"]));
-      return Object.assign(P(lieu + " " + RB(r) + ".", [["a) Année en chiffres", y], ["b) Combien d'années jusqu'en 2026 ?", 2026 - y], ["c) Nombre de symboles romains de l'inscription", r.length]],
-        ["Un symbole placé avant un plus grand se soustrait (IV = 4, XC = 90, CM = 900).", "Compte chaque lettre."],
-        "a) " + r + " = " + M(nb(y)) + " ; b) " + M("2026 - " + y + " = " + (2026 - y)) + " ; c) " + [...r].join(", ") + " : " + r.length + " symboles."), { ctx: "romain-date" }); },
-    () => { const pc = (n) => bin(n).split("1").length - 1, two = () => { let t = 0; for (let k = 0; k < 30 && !t; k++) { const z = R.int(5, 31); if (pc(z) >= 2) t = z; } return t || 13; }, a = two(); let b = two(); if (b === a) b = a === 13 ? 22 : 13; const pos = (n) => bin(n).split("").map((c, i, t) => (c === "1" ? 2 ** (t.length - 1 - i) : 0)).filter((v) => v).join(" + "), cx = pk([["Un message est codé en binaire :", "puis"], ["Deux capteurs envoient leurs mesures en binaire :", "et"], ["Un robot reçoit deux nombres en binaire :", "puis"]]);
-      return Object.assign(P(cx[0] + " " + RB(bin(a)) + " " + cx[1] + " " + RB(bin(b)) + ".", [["a) " + bin(a) + " en base 10", a], ["b) " + bin(b) + " en base 10", b], ["c) La somme des deux, en base 10", a + b]],
-        ["Positions de droite à gauche : 1, 2, 4, 8, 16.", "Additionne en base 10."], "a) " + M(pos(a) + " = " + a) + " ; b) " + M(pos(b) + " = " + b) + " ; c) " + M(a + " + " + b + " = " + (a + b)) + " (en binaire " + bin(a + b) + ")."), { ctx: "binaire" }); },
     () => { let n = 2357; for (let k = 0; k < 50; k++) { const t = R.int(1100, 4899), d = String(t).split("").map(Number); if (d.every((x) => x <= 7) && d.some((x) => x >= 5) && d.filter((x) => x).length >= 3) { n = t; break; } }
       const dg = String(n).split("").map(Number), [m, c, d, u] = dg, ds = (x) => String(x).split("").reduce((s, z) => s + +z, 0), n2 = 2 * n;
       const part = [[m, "fleur de lotus", "fleurs de lotus"], [c, "corde enroulée", "cordes enroulées"], [d, "anse", "anses"], [u, "bâton", "bâtons"]].filter((x) => x[0]).map((x) => x[0] + " " + (x[0] > 1 ? x[2] : x[1]));
       return Object.assign(P("En numération égyptienne (bâton : 1, anse : 10, corde enroulée : 100, fleur de lotus : 1000), un scribe écrit un nombre avec " + (part.length > 1 ? part.slice(0, -1).join(", ") + " et " + part[part.length - 1] : part[0]) + ".", [["a) Quel est ce nombre ?", n], ["b) Combien de symboles a-t-il utilisés ?", ds(n)], ["c) Combien de symboles faut-il, au minimum, pour écrire le double de ce nombre ?", ds(n2)]],
         ["Chaque symbole répété s'additionne.", "Pour le double, calcule-le en base 10, puis compte les symboles de chaque rang (10 bâtons s'échangent contre 1 anse…)."],
         "a) " + M(nb(1000 * m) + " + " + 100 * c + " + " + 10 * d + " + " + u + " = " + nb(n)) + " ; b) " + M(dg.join(" + ") + " = " + ds(n)) + " symboles ; c) " + M("2 \\cdot " + nb(n) + " = " + nb(n2)) + " : " + M(String(n2).split("").join(" + ") + " = " + ds(n2)) + " symboles (et non " + 2 * ds(n) + " : les échanges en réduisent le nombre)."), { ctx: "egypte-double" }); },
+    () => { const a = R.int(12, 89), b = R.int(2, 9), c = R.int(2, 9), n = 1000 * a + 100 * b + 10 * c;
+      return Object.assign(P("Une banque prépare un retrait de " + ap(n) + " francs en billets de 1000, 100 et 10 francs, avec le moins de billets possible.", [["a) Combien de billets de 1000 francs ?", a], ["b) Combien de billets en tout ?", a + b + c], ["c) S'il n'y avait que des billets de 100 francs, combien en faudrait-il ?", 10 * a + b]],
+        ["Le moins de billets : d'abord le plus possible de grands billets ; le chiffre de chaque rang donne le nombre de billets de ce rang.", "Billets de 100 seulement : c'est le nombre de centaines contenues dans " + ap(n) + " (on barre les deux derniers chiffres)."],
+        "a) " + M(nb(n) + " = " + a + " \\cdot 1000 + " + b + " \\cdot 100 + " + c + " \\cdot 10") + " : " + a + " billets de 1000 ; b) " + M(a + " + " + b + " + " + c + " = " + (a + b + c)) + " billets ; c) " + M(nb(n)) + " contient " + M(10 * a + b) + " centaines, soit " + (10 * a + b) + " billets de 100 (les " + 10 * c + " francs restants se paient autrement)."), { ctx: "billets" }); },
+    () => { const E = []; let S = 0; for (let k = 0; k < 3; k++) { const h = k === 1 ? 0 : 1, m = k === 1 ? R.int(41, 58) : R.int(2, 29), s = R.int(21, 58); E.push([h, m, s]); S += 3600 * h + 60 * m + s; }
+      const H = Math.floor(S / 3600), Mi = Math.floor((S % 3600) / 60), Se = S % 60, sec = E.reduce((t, e) => t + e[2], 0); if (sec < 60) return null;
+      return Object.assign(P("Une équipe de relais court trois étapes en " + etList(E.map((e) => durTxt(e[0], e[1], e[2]))) + ".", [["a) Durée totale, en secondes ?", S], ["b) Durée totale : combien d'heures complètes ?", H], ["c) Combien de minutes après les heures complètes ?", Mi]],
+        ["1 h = 3600 s et 1 min = 60 s : convertis chaque étape en secondes, puis additionne.", "Pour revenir en h, min, s : enlève les heures complètes (3600 s), puis les minutes complètes (60 s)."],
+        "a) " + E.map((e) => M(nb(3600 * e[0] + 60 * e[1] + e[2]))).join(" + ") + " = " + M(nb(S)) + " s ; b) " + M(nb(S)) + " s = " + H + " h (" + M(nb(3600 * H)) + " s) et il reste " + M(nb(S - 3600 * H)) + " s ; c) " + Mi + " min et " + Se + " s : " + durTxt(H, Mi, Se) + "."), { ctx: "relais" }); },
   ];
 
   // ======================= fctlec : lire un graphique, reconnaître une fonction =======================
@@ -606,19 +657,21 @@
         predict: { q: "\\(\\frac{12}{4}\\) est-il un entier ?", choices: ["oui, il vaut 3", "non, c'est une fraction", "seulement s'il est négatif"], good: 0, why: "12 ÷ 4 = 3 : écrit sous forme de fraction, c'est quand même un entier naturel." },
         defis: ["Parmi \\(-7\\) ; \\(\\frac{12}{4}\\) ; \\(2{,}5\\) ; \\(0\\) ; \\(-\\frac{9}{3}\\) ; \\(\\frac{2}{3}\\), tape combien sont dans \\(\\mathbb{Z}\\).", "\\(\\frac{5}{11} = 0{,}4545\\ldots\\) Tape la période (les chiffres qui se répètent)."],
         play: toi(["Simplifie : 12/4 = 3 et −9/3 = −3. Compte aussi 0 et −7.", "5 ÷ 11 = 0,454545… : quel groupe de chiffres revient ?"], [W(4, "−7, 3, 0 et −3 : quatre entiers relatifs."), W(45, "0,454545… : la période est 45.")]) } },
-    /* 07.12 (décision de l'enseignant : « chiffres romains, binaire ont leur place dans maths curieuses ») : plus au catalogue des
-       séances (CH: [] ; générateurs gardés, trésors romainfacade, binaireordi, babylone60, egyptemult dans src/curieux.js) */
-    { id: "numer", theme: "no", label: "Systèmes de numération", ex: "\\text{MCMXCIV} = 1994", CH: [], lv: NU, probs: NUP,
-      hint: "Chaque symbole a une valeur : additionne-les. En base 10, un chiffre vaut selon sa position. En romain, un symbole placé avant un plus grand se soustrait : IV = 4.", /* 04.12 : phrases séparées (hintFit, src/engine.js) */
+    /* 07.12 matin (enseignant : « chiffres romains, binaire ont leur place dans maths curieuses ») : numer retirée des séances
+       (trésors romainfacade, binaireordi, babylone60, egyptemult dans src/curieux.js). 07.12 soir (décision de l'enseignant) :
+       remise en 9e SEULEMENT (CH: [9], pas de reprise en 10e ni en 11e), sans aucune forme romaine ni binaire ; niveaux 2 et 3
+       au niveau du plan d'études de 9e (voir NU). */
+    { id: "numer", theme: "no", label: "Systèmes de numération", ex: "7 \\cdot 10^4 + 3 \\cdot 10^2 + 8 = 70\\text{'}308", CH: [9], lv: NU, probs: NUP,
+      hint: "En base 10, un chiffre vaut selon sa position : unités, dizaines, centaines… Un 0 marque une position vide. En égyptien, chaque symbole a une valeur : additionne-les. En base 60, 1 h = 60 min = 3600 s.", /* 04.12 : phrases séparées (hintFit, src/engine.js) */
       lesson: ["Systèmes de numération", "Notre système est positionnel, en base 10 : un chiffre vaut selon sa place.",
-        "Base 10 : \\(2'053 = 2 \\cdot 1000 + 0 \\cdot 100 + 5 \\cdot 10 + 3\\) ; le 0 marque une position vide. Égypte : on répète des symboles (bâton 1, anse 10, corde 100, fleur de lotus 1000) et on additionne. Rome : M = 1000, D = 500, C = 100, L = 50, X = 10, V = 5, I = 1 ; on additionne, sauf qu'un symbole placé avant un symbole plus grand se soustrait (IV = 4, XC = 90, CM = 900). Binaire (base 2) : seulement 0 et 1, positions 1, 2, 4, 8, 16… Babylone : base 60, comme les heures, minutes et secondes.",
-        ["MCMXII = 1000 + 900 + 10 + 2 = 1912.", "En binaire, 10110 = 16 + 4 + 2 = 22."],
-        "En romain, l'ordre compte : XI = 11 mais IX = 9."],
-      comps: ["Lire un nombre égyptien, romain ; positions en base 10", "Romain avec soustraction ; binaire", "Base 60, bits, calculs"],
-      act: { retiens: { regle: "Base 10 : un chiffre vaut selon sa position. Binaire : positions 1, 2, 4, 8, 16… Romain : on soustrait un symbole placé avant un plus grand.", exemple: ["XLII = 40 + 2 = 42.", "101101 (binaire) = 32 + 8 + 4 + 1 = 45."], piege: "IX = 9, pas 11 : I est avant X, il se soustrait." },
+        "Base 10 : \\(2'053 = 2 \\cdot 10^3 + 0 \\cdot 10^2 + 5 \\cdot 10 + 3\\) ; le 0 marque une position vide, et le 5 vaut 50 à cause de sa place. Pour savoir combien un nombre contient de dizaines (ou de centaines) en tout, on barre le dernier chiffre (ou les deux derniers) : 2'053 contient 205 dizaines. Égypte : système additif, on répète des symboles (bâton 1, anse 10, corde enroulée 100, fleur de lotus 1000) et on additionne ; pas besoin de zéro, et 10 symboles identiques s'échangent contre un symbole du rang suivant. Babylone : base 60, comme les heures, minutes et secondes (1 h = 60 min = 3600 s).",
+        ["\\(7 \\cdot 10^4 + 3 \\cdot 10^2 + 8 = 70\\text{'}308\\).", "2 h 15 min 20 s = 7200 s + 900 s + 20 s = 8'120 s."],
+        "Le chiffre des centaines de 38'640 est 6, mais 38'640 contient 386 centaines en tout."],
+      comps: ["Lire un nombre écrit en base 10 décomposée ou en égyptien", "Valeur d'un chiffre, puissances de 10, nombre de dizaines ou de centaines", "Base 60 (h, min, s), regroupements en égyptien"],
+      act: { retiens: { regle: "Base 10 : un chiffre vaut selon sa position (unités, dizaines, centaines…) et un 0 marque une position vide. Égyptien : on additionne les symboles ; 10 symboles identiques s'échangent contre le suivant. Base 60 : 1 h = 60 min = 3600 s.", exemple: ["4 · 10³ + 6 · 10 + 2 = 4062 (pas de centaines : un 0).", "38'640 contient 386 centaines."], piege: "4 · 10³ + 6 · 10 + 2 ne vaut pas 462 : la position des centaines est vide, on y écrit 0." },
         predict: { q: "Dans 333, le premier 3 vaut-il autant que le dernier ?", choices: ["non : 300 et 3", "oui : ce sont deux 3", "ça dépend du calcul"], good: 0, why: "Notre numération est positionnelle : le même chiffre vaut 300, 30 ou 3 selon sa place." },
-        defis: ["Tape la valeur du nombre romain XLII.", "Tape la valeur du nombre binaire 101101."],
-        play: toi(["XL : X avant L, on soustrait (50 − 10). Puis II.", "Positions de droite à gauche : 1, 2, 4, 8, 16, 32."], [W(42, "XL = 40, II = 2 : 42."), W(45, "32 + 8 + 4 + 1 = 45.")]) } },
+        defis: ["Dans 4253, que vaut le chiffre 2 ? Tape sa valeur.", "Combien de dizaines y a-t-il en tout dans 2053 ? Tape ce nombre."],
+        play: toi(["Positions de droite à gauche : unités, dizaines, centaines, milliers.", "On barre le chiffre des unités."], [W(200, "Le 2 est au rang des centaines : 2 · 100 = 200."), W(205, "2053 = 205 dizaines et 3 unités.")]) } },
     { id: "fctlec", theme: "fa", label: "Lire un graphique, reconnaître une fonction", ex: "\\text{droite par l'origine} \\to \\text{proportionnalité}", CH: [9], lv: FL, probs: FLP,
       hint: "Le temps se lit sur l'axe horizontal, la valeur sur l'axe vertical. Proportionnel : droite qui passe par l'origine (y ÷ x constant). Affine : droite qui ne passe pas par l'origine.",
       lesson: ["Lire un graphique, reconnaître une fonction", "Un graphique montre comment une grandeur varie en fonction d'une autre.",
@@ -647,7 +700,7 @@
   for (const n of NOTIONS) if (AG[n.id]) n.again = AG[n.id];
   if (typeof ORDRE !== "undefined" && ORDRE.CO) Object.assign(ORDRE.CO, { numer: 0.5, ensco: 36.5, isom: 44.5, fctlec: 45.5, litconv: 61.5 });
   if (typeof ORDRE_THEME !== "undefined" && ORDRE_THEME.CO_BY) Object.assign(ORDRE_THEME.CO_BY, {
-    isom: { 9: "9C11", 10: "10C13", 11: "11C11" }, ensco: { 9: "9C08", 10: "10C06", 11: "11C01" }, numer: { 9: "9C01", 10: "10C01", 11: "11C01" },
+    isom: { 9: "9C11", 10: "10C13", 11: "11C11" }, ensco: { 9: "9C08", 10: "10C06", 11: "11C01" }, numer: { 9: "9C01" },
     fctlec: { 9: "9C12", 10: "10C11", 11: "11C10" }, litconv: { 10: "10C07", 11: "11C05" } });
 
   // ======================= formes ajoutées à des notions existantes (VARX) =======================
