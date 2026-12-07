@@ -8,6 +8,10 @@ Dernière mise à jour : 07.12.2026 soir (agent /contenu, décisions collège FR
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 07.12 soir — FILE DES AGENTS (un à la fois, bilan à l'enseignant le soir seulement)
+1. Chantier moteur (ci-dessous). 2. Passe lycée FR : Sésamath (non consulté), niveaux 2–3 de Tle, récurrence / asymptotes / continuité, 1re variations / ineq2 ; restes testeurs ronde 7 n° 9–11 (signes doubles « (x − −4) », « + -3 » dans 14 pièges ; « pente » → « coefficient directeur » dès la 3e hors routes ; « ^ » et « _ » visibles dans 297 indices et pièges : écrire en \( … \)), « zéros » dans trinfact-3-3 — à la source, pas de passe globale. 3. /entretien poids FRANCE : après fusion du budget (31c64a8), fr6 +3, fr7 +7, fr8 +9, fr9 +15, fr12 +13 Ko au-dessus du budget (enrichissement du 07.12) : alléger (formes FR hors du premier chargement ?) ou décision de l'enseignant ; plafonds non relevés.
+Vérifié 07.12 : « étape finale fausse en expr/set/pair : seulement Pas tout à fait » = mineur, le corrigé complet (avec la réponse) s'affiche juste après la dernière étape (app.js runGuide, fin) → pas de correctif.
+
 ## 07.12 soir — décisions de l'enseignant (suite) : CHANTIER MOTEUR À LANCER (prochain agent, rapidement)
 
 1. « Un prérequis maîtrisé (m ≥ 0,8, aucun échec en cours) n'est pas remobilisé parce que la notion suivante coince » : OUI aussi pour la Suisse, après simulation (élèves faibles non pénalisés, tests/_simulation_testeur.js, mêmes graines).
