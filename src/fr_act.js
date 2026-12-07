@@ -3090,6 +3090,10 @@ function frDefis(G) {
      ineq1 ; racine et inverse → fref ; vecteurs → vect3e ; probabilités → proba, probcond ; linéaire → affine ; volumes → ucomp) ou
      contenu de collège sans capacité propre en 2nde (relatifs, nombres premiers, simplifier, diagrammes) */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 10: ["fracadd", "fracmul", "fracsimp", "fractout", "premiers", "relrep", "uvol", "racenc", "pctvar", "racinv", "ineq", "probaxiomes", "proba2", "linfn", "vecgeo", "diagr"] });
+  /* 07.12 (décidé par l'enseignant le 07.12) : grille « Je sais… » de 2nde : seules ces 10 lignes de collège restent, chacune rattachée à un
+     automatisme officiel de 2nde (AU.02 fractions, AU.03 puissances, AU.13 proportion, AU.09 développer/factoriser, AU.10 équations,
+     AU.16 images et antécédents, AU.07 conversions, AU.22 Pythagore/Thalès, AU.28 évènement contraire) ; lu par jjRefRows (src/qcm.js) */
+  globalThis.JJ_FR_GARDE = Object.assign(globalThis.JJ_FR_GARDE || {}, { 10: ["4e.NC.12", "3e.NC.01", "6e.NC.41", "3e.NC.09", "3e.NC.11", "3e.PF.06", "3e.PF.07", "4e.GM.02", "3e.EG.05", "4e.DP.04"] });
   globalThis.NOFR10 = (id, lv) => (L10[id] && L10[id][lv] ? L10[id][lv]() : null);
   globalThis.TECH10 = T10; globalThis.COMPS10 = C10;
   globalThis.PRETFR10 = (globalThis.PRETFR10 || []).concat(Object.keys(L10).filter((id) => GEN[id]));
