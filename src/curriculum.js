@@ -165,6 +165,7 @@ const FR_WORDS = [
   /* 07.12 nuit (testeur lycée FR) : « zéros » devenus « racines » mais « (séparés par « ; ») » resté au masculin ; « axe des x » */
   [/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
   /* 07.12 nuit (testeur collège FR) : libellés suisses (« monômes », « fonction du premier degré ») */
+  [/\bTrouve le monôme M\b/g, "Trouve l'expression M"] /* 07.12 nuit (ronde 6, n° 15) */,
   [/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré(?![a-zé])/g, "$1onction affine"], [/\b([Ff])onctions du premier degré(?![a-zé])/g, "$1onctions affines"], /* \b après « é » ne marche pas sans drapeau u (2e ronde) */ [/(?<![\wÀ-ÿ])([ÉE])cris le monôme\b/g, "$1cris l'expression"], [/\bce monôme\b/g, "cette expression"],
   /* 07.12 nuit (testeur collège FR) : « amplifier » une fraction est du vocabulaire suisse et belge ; en France, on parle de
      fractions égales et on multiplie le numérateur et le dénominateur par un même nombre. */
@@ -197,7 +198,7 @@ const FR_ZERO = [
   [/\b([Ll])e zéro\b/g, "$1a racine"], [/\b([Uu])n zéro\b/g, "$1ne racine"], [/\b([Ss])on zéro\b/g, "$1a racine"], [/\bdu zéro\b/g, "de la racine"], [/\bau zéro\b/g, "à la racine"],
   [/\bchaque zéro\b/g, "chaque racine"], [/\bZéro(?= \?| de )/g, "Racine"],
   [/\b([Tt])ous les zéros de\b/g, "$1outes les racines de"], [/(?<!(?:avec|par|ajouter|ajoute|ompte|omplète|tous|Tous) )\b(les|Les|des|ses|Ses|aux|deux|ces) zéros\b(?! après| <b>après| : le 1)/g, "$1 racines"], [/\bde zéros (?=\\\(|[-\d−])/g, "de racines "],
-  [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] /* 07.12 : « exclues » (ronde 6, n° 4) */, [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+  [/\bZéros :/g, "Racines :"] /* 07.12 nuit (ronde 6, n° 14) */, [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] /* 07.12 : « exclues » (ronde 6, n° 4) */, [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
 ];
 const frZero = (t) => FR_ZERO.reduce((a, [re, by]) => a.replace(re, by), t);
 /* 27.11 (décision de l'enseignant, n° 18) : en 4e et en 3e françaises, le « zéro » d'une fonction se dit « antécédent de 0 »
