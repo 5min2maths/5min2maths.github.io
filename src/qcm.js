@@ -106,6 +106,10 @@ function jjRefRows(ids) {
   for (const y of Referentiel.years(p).slice().reverse()) for (const r of Referentiel.list(p, y)) {
     if (seen.has(r.code)) continue; seen.add(r.code);
     if (jjHors(p).codes.includes(r.code)) continue; /* 30.11 soir : ligne retirée du Jour J de la classe (JJ_HORS) */
+    /* 07.12 (décidé par l'enseignant le 07.12) : grille « Je sais… » de 2nde française = lignes de 2nde, plus au plus 10 lignes de
+       collège choisies parmi les automatismes officiels de 2nde (JJ_FR_GARDE[10], morceau fr10 de src/fr_act.js) ; les autres
+       attendus de 6e à 3e sont retirés. Sans effet hors d'une classe française qui a une liste JJ_FR_GARDE. */
+    if (sy === "FR" && y < p.grade && typeof JJ_FR_GARDE !== "undefined" && JJ_FR_GARDE[p.grade] && !JJ_FR_GARDE[p.grade].includes(r.code)) continue;
     const ps = Referentiel.plan(p, r).filter(([id]) => ids.includes(id));
     if (!ps.length) continue;
     /* 06.12 (décision de l'enseignant du 05.12) : 6e française, intitulé COURT (REF_FR_COURT, fr_college.js), l'officiel au toucher (jjLabel) */
