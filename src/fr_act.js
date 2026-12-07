@@ -3532,6 +3532,22 @@ function frDefis(G) {
       [GR(M("f(" + N(x0) + ")") + " ?", f(x0), M(N(f(x0))) + "."), GR(M("f(" + N(r6(x0 + h)) + ")") + " ?", r6(f(x0 + h)), M(N(r6(f(x0 + h)))) + "."), GR("Taux ?", tx, M(N(tx)) + ".")],
       [{ e: 2 * a * x0 + b, m: "C'est la limite quand h tend vers 0 ; ici h vaut " + String(h).replace(".", ",") + "." }, { e: r6(f(x0 + h) - f(x0)), m: "Divise encore par h." }]), { shownOk: true }); };
   plus("nbderive", 1, [rt(tauxH)], ["Taux de variation entre a et a + h", ["taux-h"]]);
+  /* ---------- lot 2 de 1re (07.12) : équation de tangente à partir de f(a) et f'(a) (QCM), vecteurs du plan orthogonaux ou colinéaires ---------- */
+  const tanQcm = () => { const a = pk([1, 2, 3, -1, -2]), fa = pk([1, -1]) * ri(2, 9), d = pk([1, -1]) * ri(2, 6), b = fa - d * a; if (b === 0 || d === fa) return null;
+    const eq = (m, p) => "y = " + poly(0, m, p);
+    return choose("Une fonction " + M("f") + " vérifie " + M("f(" + a + ") = " + fa) + " et " + M("f'(" + a + ") = " + d) + ". Quelle est l'équation de la tangente à sa courbe au point d'abscisse " + M(String(a)) + " ?",
+      sh([opt(true, M(eq(d, b))), opt(false, M(eq(fa, d - fa * a === 0 ? 1 : d - fa * a)), "Le coefficient directeur est f'(a), pas f(a)."), opt(false, M(eq(d, fa)), "y = f'(a)(x − a) + f(a) : il faut développer (x − a)."), opt(false, M(eq(d, fa + d * a)), "Attention au signe : (x − a), pas (x + a).")]),
+      M("y = f'(a)(x - a) + f(a) = " + d + "(x " + sg(-a) + ")" + sg(fa)) + ", soit " + M(eq(d, b)) + ".", "tangente-qcm-formule",
+      [GR("Coefficient directeur de la tangente ?", d, M("f'(" + a + ") = " + d) + ".")]); };
+  plus("tangente", 1, [rt(tanQcm)], ["Équation de la tangente avec f(a) et f'(a)", ["tangente-qcm-formule"]]);
+  const natUV2 = () => { const t = ri(0, 2), u = [pk([1, -1]) * ri(1, 6), pk([1, -1]) * ri(1, 6)]; let v;
+    if (t === 0) { const k = pk([2, 3, -2, -3]); v = [k * u[0], k * u[1]]; } else if (t === 1) { const k = pk([1, 2, -1, -2]); v = [-k * u[1], k * u[0]]; } else { v = [u[0] + pk([1, 2]), u[1] - pk([1, 3])]; if (u[0] * v[0] + u[1] * v[1] === 0 || u[0] * v[1] - u[1] * v[0] === 0) return null; }
+    const ps = u[0] * v[0] + u[1] * v[1], det = u[0] * v[1] - u[1] * v[0];
+    return choose("Dans un repère orthonormé du plan, " + M("\\vec{u}\\begin{pmatrix} " + u[0] + " \\\\ " + u[1] + " \\end{pmatrix}") + " et " + M("\\vec{v}\\begin{pmatrix} " + v[0] + " \\\\ " + v[1] + " \\end{pmatrix}") + ". Les vecteurs " + M("\\vec{u}") + " et " + M("\\vec{v}") + " sont :",
+      [opt(t === 0, "colinéaires", "Le déterminant vaut " + det + " : il n'est pas nul."), opt(t === 1, "orthogonaux", "Le produit scalaire vaut " + ps + " : il n'est pas nul."), opt(t === 2, "ni colinéaires ni orthogonaux")],
+      "Produit scalaire " + M("xx' + yy' = " + ps) + " ; déterminant " + M("xy' - yx' = " + det) + ". " + (t === 0 ? "Déterminant nul : colinéaires." : t === 1 ? "Produit scalaire nul : orthogonaux." : "Aucun des deux n'est nul : ni l'un ni l'autre."), "nature-uv-plan",
+      [GR("Produit scalaire " + M("\\vec{u}\\cdot\\vec{v}") + " ?", ps, M(String(ps)) + ".")]); };
+  plus("pscal", 1, [rt(natUV2)], ["Reconnaître deux vecteurs orthogonaux ou colinéaires", ["nature-uv-plan"]]);
   /* ---------- registres : niveaux de 1re (VARX), TECH et COMPS de 1re (accesseurs) ; notions retirées du catalogue de 1re ---------- */
   /* doublons d'une notion de 1re gardée (évolutions → tauxevol ; probabilités totales → condbayes ; variable aléatoire → vaesp) ou
      contenus de 2nde sans capacité propre en 1re (pourcentages, puissances, fractions, images, inéquations du 1er degré, comparer) */
