@@ -32,7 +32,9 @@
   /* Durée estimée (secondes) : leçon 75, automatisme 25, application / révision / base 50, défi 70, problème (niveau 4)
      150, +30 par erreur (2e essai, correction), « trop facile » 5. */
   const SEC = { lesson: 75, drill: 25, app: 50, rev: 50, rem: 50, defi: 70, p4: 150, err: 30, easy: 5 };
-  const ref = (p) => { const r = ELO_REF.find(([g]) => g === p.grade); return r ? r[1] : 1300; };
+  /* 07.12 soir (/contenu) : ELO_REF est en années HarmoS ; un profil français (6e = 6 … 3e = 9) tombait sur l'échelle suisse (4e FR
+     calée sur 850 = fin de 6e, 6e et 5e sur 1300 par défaut) : robots français mal calibrés. Suisse : harmos = identité, inchangé. */
+  const ref = (p) => { const r = ELO_REF.find(([g]) => g === harmos(p.system, p.grade)); return r ? r[1] : 1300; };
   const P = (skill, item) => 1 / (1 + Math.pow(10, (item - skill) / 400));
   const wrongAnswer = (q) => {
     const T = (q.traps || []).filter((t) => t.v !== undefined || t.e || t.s);

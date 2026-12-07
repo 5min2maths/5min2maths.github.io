@@ -1595,7 +1595,12 @@ const Engine = {
     const el = this.eligible(state), old = el.filter((id) => !this.isRecent(state, id)), need = new Set();
     const coince = (s) => s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2);
     for (const id of old) if (coince(state.notions[id])) need.add(id);
-    for (const id of el) if (!old.includes(id) && state.notions[id].seen >= 2 && coince(state.notions[id])) for (const p of PREREQ[id] || []) if (old.includes(p)) need.add(p);
+    /* 07.12 soir (/contenu, décision 3 : aire1 niveau 1 = 14 % des questions de 4e française en simulation) : hauteurs5 restait
+       « coincée » toute l'année et son prérequis aire1, déjà maîtrisé (m = 1), revenait en Rappel à chaque séance sans rien
+       apporter. France : un prérequis maîtrisé (m ≥ 0,8, sans échec en cours) n'est plus remobilisé à ce titre. Suisse inchangée
+       (même règle à décider par l'enseignant). */
+    const acquis = (p) => state.profile.system === "FR" && state.notions[p].m >= 0.8 && !(state.notions[p].fails || 0);
+    for (const id of el) if (!old.includes(id) && state.notions[id].seen >= 2 && coince(state.notions[id])) for (const p of PREREQ[id] || []) if (old.includes(p) && !acquis(p)) need.add(p);
     if (this.eloDrop(state)) old.forEach((id) => need.add(id));
     return need;
   },
