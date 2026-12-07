@@ -2334,8 +2334,19 @@ function frDefis(G) {
     [["Équations à parenthèses et décimaux (5(7 − 2,2x) = 9 − 6x)", ["decparen", "dec-deuxparen", "paren3", "moins-paren"]], ["Équations où les x² s'éliminent", ["carres-elimines", "carres-simples", "carres-deux"]]],
     ["4x − 8 = 7x + 4, x + 9 = 5, 7x = 5, décimaux, −(…)", "Les x² s'éliminent, 5(7 − 2,2x) = 9 − 6x, parenthèses précédées de −", "Parenthèses et décimaux des deux côtés, (x + 2)² = x(x + 1), x² qui s'éliminent"]);
   const eqOwn = (id, T) => { const P = {}; for (const lv of [1, 2, 3]) P[lv] = T[lv].map((cs) => old(id, lv, cs)); return P; };
-  own("eq2", eqOwn("eq2", { 1: [["deux-facteurs", "a-moins-x"], ["x-facteur"], ["carre-nul1", "facteur-frac"], ["construire1"]], 2: [["trois-facteurs", "facteur-positif"], ["carre-nul", "difference-carres"], ["erreur", "ramener-x"], ["construire-eq"]], 3: [["trois-mix", "carre-ramener"], ["pas-zero"], ["simplifier-interdit"], ["construire"]] }),
-    TECH.eq2 || [], COMPS.eq2);
+  /* 07.12 (décidé par l'enseignant) : « (x + 3)(x + 5) = 35 » (pas-zero : développer, ramener à 0, factoriser un trinôme) est hors
+     programme de 3e ; remplacé par « facteur commun puis produit nul » (3e.NC.12, exercice type du brevet). */
+  const facteurCommun = () => { const a = pk([1, 2, 3, 4, 5, 6, 7, 9, -1, -2, -3, -4, -5, -6]), r = pk([1, 2, 3, 4, 5, 6, -1, -2, -3, -4, -5]); if (r === -a) return null;
+    const plus = R.rand() < 0.5, d = ri(1, 4), b = plus ? ri(1, 3) : d + ri(1, 3), k = plus ? b + d : b - d, e = ri(1, 9), c = plus ? -k * r - e : e - k * r; if (!c || c === e) return null;
+    const m = -k * r, F = "x " + (a > 0 ? "+ " + a : "- " + -a), L = (u, v) => (u === 1 ? "" : u) + "x " + (v > 0 ? "+ " + v : "- " + -v);
+    const eq = "(" + F + ")(" + L(b, c) + ") " + (plus ? "+" : "-") + " (" + F + ")(" + L(d, e) + ") = 0";
+    return QSet("Résous : " + M(eq) + ". Donne toutes les solutions, séparées par « ; ».", [-a, r],
+      "Le facteur " + M("(" + F + ")") + " est commun aux deux termes : " + M("(" + F + ")\\big[(" + L(b, c) + ") " + (plus ? "+" : "-") + " (" + L(d, e) + ")\\big] = 0") + ", soit " + M("(" + F + ")(" + L(k, m) + ") = 0") + ". Un produit est nul si l'un de ses facteurs est nul : " + M(F + " = 0") + " ou " + M(L(k, m) + " = 0") + ", donc " + M("x = " + -a) + " ou " + M("x = " + r) + ".",
+      { ctx: "facteur-commun", guide: [GR("On factorise par " + M("(" + F + ")") + " : le second facteur réduit s'écrit " + M((k === 1 ? "" : k) + "x + m") + ". Que vaut " + M("m") + " ?", m, M((plus ? c + " + " + e : c + " - " + (e < 0 ? "(" + e + ")" : e)) + " = " + m) + "."), TRX.GSet("Les solutions ?", [-a, r], M((-a) + " \\,;\\, " + r) + ".")],
+        traps: [{ s: [a, -r], m: "Attention aux signes : x + " + Math.abs(a) + " = 0 donne x = −" + Math.abs(a) + "." }, { s: [-a], m: "Le second facteur s'annule aussi : il y a deux solutions." }, { s: [r], m: "N'oublie pas le facteur commun : il donne une solution." }] }); };
+  { const E2 = eqOwn("eq2", { 1: [["deux-facteurs", "a-moins-x"], ["x-facteur"], ["carre-nul1", "facteur-frac"], ["construire1"]], 2: [["trois-facteurs", "facteur-positif"], ["carre-nul", "difference-carres"], ["erreur", "ramener-x"], ["construire-eq"]], 3: [["trois-mix", "carre-ramener"], ["simplifier-interdit"], ["construire"]] });
+    E2[3].push(facteurCommun, facteurCommun);
+    own("eq2", E2, (TECH.eq2 || []).map((x) => [x[0], x[1].filter((c) => c !== "pas-zero")]).concat([["Factoriser par un facteur commun, puis produit nul", ["facteur-commun"]]]), COMPS.eq2); }
   own("eq2fact", { 1: [old("eq2fact", 1, ["direct", "direct-plus"]), old("eq2fact", 1, ["direct-frac"]), old("eq2fact", 1, ["evidence"]), old("eq2fact", 1, ["diffcarres1"])],
     2: [old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["evidence-frac"]), old("eq2fact", 2, ["methode"]), old("eq2fact", 1, ["diffcarres1"]), old("eq2fact", 1, ["direct-frac"])],
     3: [old("eq2fact", 3, ["frac-coef"]), old("eq2fact", 3, ["facteur-commun"]), old("eq2fact", 3, ["carres-egaux"]), old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["evidence-frac"])] },
