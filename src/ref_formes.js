@@ -8,9 +8,12 @@
    (src/ref_matu.js, ref_fr.js, ref_co.js), qui ne les contiennent pas : une régénération par tools/ref_*.py ne les efface pas.
    Traité le 27.11 : les objectifs de 1re Collège, de 4e et 3e françaises et du CO (9e–11e) qui partagent une notion à
    formes étiquetées. Le reste (autres années, notions sans ctx) : liste dans tools/archive/a_decider_26-11.md, n° 22. */
-const REF_FORMES = {
-  /* ---------- Collège de Genève, 1re (REF_MATU) ---------- */
-  MATU: {
+const REF_FORMES = {};
+/* 07.12 soir (/entretien, découpage par classe) : chaque référentiel dans le morceau de sa classe (build.py) ; même contenu,
+   même ordre des clés (MATU, FR, CO). */
+// @paquet 12s
+/* ---------- Collège de Genève, 1re (REF_MATU) : paquet de ref_matu.js ---------- */
+REF_FORMES.MATU = {
     "1.AL.01b": { polyop: ["moins-parenthese", "difference-carres", "carre-moins-produit", "erreur"] },
     "1.AL.01c": { polyop: ["double-distrib", "moins-parenthese"] },
     "1.AL.02a": { polyop: ["difference-carres", "carre-moins-produit", "erreur"], idrem: ["diff2", "deuxlettres", "erreur", "coef", "diffcarres", "racines", "mental"] },
@@ -137,9 +140,10 @@ const REF_FORMES = {
     "2.FO.09c": { trigeq2: ["sinusoide-d", "sinusoide-a", "periode-h"] },
     "2.GE.02d": { triaire: ["parallelogramme", "calculatrice", "aire-isocele", "cote-depuis-aire", "exact", "angle-depuis-aire", "losange", "equilateral", "hauteur", "hexagone", "aire-trois-cotes"] },
     "2.GE.02e": { triaire: ["terrain", "randonneurs"], sinlaw: ["bateaux", "sentiers", "bouee", "deux-visees", "v27-sin-ballon"] },
-  },
-  /* ---------- France, 4e et 3e (REF_FR) ---------- */
-  FR: {
+};
+// @paquet frx
+/* ---------- France, 4e et 3e (REF_FR) : paquet de ref_fr.js ---------- */
+REF_FORMES.FR = {
     "4e.NC.01": { puiss: ["dix", "erreur", "decomp"] },
     "4e.NC.06": { puiss: ["prod", "pp", "quot", "signe", "astuce", "erreur", "decomp"] },
     "4e.NC.07": { puiss: ["dix", "erreur"] },
@@ -171,11 +175,11 @@ const REF_FORMES = {
     "3e.EG.02": { simil: ["carte", "cote", "rapport", "perimetre", "maquette"] },
     "3e.EG.05": { simil: ["cote", "hom-k", "hom-kneg", "homothetie"] },
     "3e.EG.07": { simil: ["hom-k", "hom-image", "hom-OA", "hom-longueur", "hom-centre", "hom-neg", "hom-kneg", "hom-aire", "homothetie", "hom-trouve-centre"] },
-  },
-  /* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
-     30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
-  CO: {},
 };
+// @paquet -
+/* ---------- Cycle d'orientation, 9e–11e (REF_CO) ----------
+   30.11 (refonte : référentiel cycle) : les formes du CO sont générées avec le référentiel (REF_CO.f, tools/ref_co.py). */
+REF_FORMES.CO = {};
 (function () {
   const D = { MATU: typeof REF_MATU !== "undefined" ? REF_MATU : null, FR: typeof REF_FR !== "undefined" ? REF_FR : null, CO: typeof REF_CO !== "undefined" ? REF_CO : null };
   for (const k in REF_FORMES) {

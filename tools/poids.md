@@ -337,7 +337,7 @@ fr_* entiers servent tous (au collège comme au lycée).
 | fr10 / fr11 / fr12 | 2'075 / 2'079 / 2'078 | 2'061 / 2'065 / 2'064 | 2'066 / 2'056 / 2'049 | 5 / **−9** / **−15** |
 | Suisse (11 classes), nouvel élève | — | identiques (+4 octets gzip : table du chargeur dans index.html) | — | 1 à 3 |
 
-**Reste à décider (enseignant)** : 3 Ko (3e), 9 Ko (1re), 15 Ko (Tle). Pistes, aucune « sans effet » :
+**→ Réglé le 07.12 soir par la piste 4 (découpage fr_* par classe, § « Découpage France par classe » ci-dessous) : toutes les classes françaises au vert, marge ≥ 31 Ko ; marge provisoire France (+15 Ko) autorisée mais non utilisée.** Avant : reste à décider (enseignant) : 3 Ko (3e), 9 Ko (1re), 15 Ko (Tle). Pistes, aucune « sans effet » :
 1. REF_FORMES.MATU (≈ 4 Ko) hors de France : possible, mais le morceau coupe un segment commun (Suisse : même code, découpage
    différent, ± 1 Ko) ou sort aussi de 9e–11e (−4 Ko pour elles) ;
 2. lignes du collège de REF_FR et ref_fr.js à la demande (« Mes compétences », grille Je sais… de la préparation) : chantier,
@@ -346,3 +346,40 @@ fr_* entiers servent tous (au collège comme au lycée).
    comportement (chantier moteur) ;
 4. découper les fichiers fr_* (fr_college, fr_3e, fr_fin, fr_trous) par classe, comme le 02.12 pour la Suisse : 1 journée ;
 5. budget propre au lycée français (décision explicite, notée dans le tableau « Décisions »).
+
+## Découpage France par classe (07.12 soir, /entretien ; rapport tools/archive/entretien_decoupage_fr_07-12.md)
+
+Décision de l'enseignant (07.12 soir) : découper les fichiers fr_* par classe, sans relever aucun plafond. **Résultat : toutes les
+classes françaises passent avec ≥ 31 Ko de marge, la Suisse est un peu plus légère qu'avant (−0,6 à −1,6 Ko), aucun plafond
+relevé, marge provisoire France (+15 Ko jusqu'au 20.12, autorisée le 07.12 soir) NON utilisée.**
+
+Ce qui a été fait (même code, même ordre d'exécution ; empreinte identique aux sources de master pour les 18 profils, 10 graines,
+écran « Mes compétences » compris) :
+1. **Fichiers découpés en IIFE successives** qui partagent leurs noms par un objet global (`FR2NDE`, `FRFIN`, `FR3E`, `CH4C`) :
+   `fr_2nde.js@1` (notions de 2nde), `fr_fin.js@1` (compdiff, posrelc, intmaj, suiteint), `fr_3e.js@1` (vecgeo, tabvar) hors du
+   collège français ; `ch4c_ana.js@1` (15 notions de 4e Collège sans place en France : seulement leurs générateurs et défis ;
+   leçons et indices restent dans le premier morceau, pour ne pas coûter à la 4e Collège) hors de toute la France.
+2. **Morceaux d'autres classes, segments entiers** (`RETIRE_FR_CLASSE`, build.py) : 6e française −23 morceaux (secondaire II :
+   ch1c_*, ch11_*, act_*, riche_11c, riche_sys1c, defis_sec2…), 5e −5, 4e −3, 1re −fr_tle.js. Seuls des segments ENTIERS sont
+   retirés : aucun segment de plus pour la Suisse (un premier essai, fichier par fichier, coûtait +3 à +10 Ko aux classes suisses).
+   Essayés et refusés par l'empreinte : sujets RICH (riche_2c, riche_col34, riche_sys1c, riche_1c) au lycée et en 3e ;
+   defis_sec2 en 5e (PROBX) ; en 2nde, tout morceau du lycée change l'écran « Mes compétences » (lignes 2nde.AU, liens tirés
+   du catalogue de toutes les années).
+3. **Compensations suisses** (le découpage de ch4c_ana coûte ≈ 1 Ko gzip à la 4e Collège) : `REF_FORMES` découpé (MATU dans
+   le paquet de ref_matu.js, FR dans celui de ref_fr.js) ; chargeur de index.html minifié (commentaires retirés, −0,8 Ko pour
+   chaque classe) et table S réduite au nombre de segments (noms s00.js, s01.js…, −0,2 Ko).
+
+| Premier chargement (Ko gzip) | master 7caa9b7 | Après | Plafond |
+|---|---|---|---|
+| Nouvel élève | 734,4 | 729,1 | 737 |
+| 9e / 10e / 11e | 1'131,1 / 1'346,7 / 1'458,5 | 1'125,8 / 1'341,3 / 1'453,2 | 1'133 / 1'348 / 1'460 |
+| 1re / 2e / 3e / 4e Collège | 1'564,5 / 1'633,9 / 1'763,4 / 1'879,2 | 1'562,9 / 1'632,3 / 1'761,8 / 1'878,6 | 1'564 / 1'635 / 1'763 / 1'879 |
+| MP 1re / 2e / 3e / 4e | 1'509,7 / 1'495,1 / 1'888,7 / 2'004,2 | 1'508,1 / 1'493,5 / 1'887,1 / 2'003,6 | 1'511 / 1'496 / 1'890 / 2'005 |
+| France 6e / 5e / 4e / 3e | 1'658,7 / 1'696,9 / 1'730,7 / 1'763,5 | **1'283,8 / 1'587,3 / 1'636,5 / 1'715,6** | 1'670 / 1'704 / 1'735 / 1'760 |
+| France 2nde / 1re / Tle | 2'060,9 / 2'065,1 / 2'064,4 | **2'014,9 / 2'001,3 / 2'018,4** | 2'066 / 2'056 / 2'049 |
+
+Marge France : 6e 386, 5e 117, 4e 99, 3e 44, 2nde 51, 1re 55, Tle 31 Ko. **Suisse : toujours serrée** (1re, 3e, 4e Collège
+< 1,5 Ko) : le découpage n'a rien libéré pour elle ; la piste reste « chapitres à la demande » (§ Budget par classe).
+
+**Chantier noté pour plus tard (décision du 07.12 soir)** : découper le paquet x (histoires, questions curieuses) pour ne
+charger que les récits de la période.

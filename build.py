@@ -221,6 +221,7 @@ RETIRE_FR_0712 = {
     "ref_matu.js": ["FRc", "FRl"],  # référentiel du Collège de Genève : « Mes compétences » d'un profil France lit REF_FR seulement
     "ref_mp.js": ["FRc", "FRl"],    # référentiel MP (src/referentiel.js : SYS.MP ne s'applique qu'à un profil CH MP)
     "ref_fr.js@1": ["FRc"],         # lignes du lycée de REF_FR (tools/ref_fr.py) : 6e–3e n'affichent que les années 6 à 9
+    "ref_formes.js@1": ["FRc", "FRl"],  # 07.12 soir (/entretien, découpage par classe) : formes du référentiel du Collège (REF_FORMES.MATU), comme ref_matu.js
 }
 for _f, _sans in RETIRE_FR_0712.items():
     assert _f not in RETIRE_0212, _f
@@ -228,6 +229,48 @@ for _f, _sans in RETIRE_FR_0712.items():
 for _v in RETIRE_0212.values():  # 03.12 soir : la 6e française (FR6) perd les mêmes morceaux que le collège français
     if "FRc" in _v: _v.extend(["FR6", "FR5", "FR4", "FR3"])
     if "FRl" in _v: _v.extend(["FR10", "FR11", "FR12"])  # 04.12 après-midi : la 2nde française perd les mêmes morceaux que le lycée français
+# 07.12 soir (/entretien, DÉCOUPAGE FRANCE PAR CLASSE, décision de l'enseignant ; rapport tools/archive/entretien_decoupage_fr_07-12.md) :
+# chaque classe française (FR6 = 6e, FR5 = 5e, FR4 = 4e, FR3 = 3e, FR10 = 2nde, FR11 = 1re, FR12 = Tle) ne charge au premier écran que
+# ce qui sert à SON catalogue (sa classe, les classes antérieures qu'elle reprend : againFR, FR_SHOW, notions « vues »). Choisi par
+# empreinte, classe par classe (questions à 10 graines, leçons, registres de la classe, sujets RICH, écran « Mes compétences » :
+# lignes, liens et formes) ; tout le code (#q-…, #l-…) charge toujours tout. Les profils suisses gardent exactement les mêmes sources.
+#   RETIRE_FR_CLASSE : morceaux d'autres classes (segments entiers, choisis par empreinte classe par classe) ; RETIRE_FR_MORCEAU : morceau (fichiers fr_* et ch4c_ana.js découpés en
+#   IIFE successives qui partagent leurs noms par un objet global, sans changer le contenu ni l'ordre d'exécution).
+FR_COL = ["FR6", "FR5", "FR4", "FR3"]
+FR_TOUS = ["FRc", "FRl"] + FR_COL + ["FR10", "FR11", "FR12"]
+RETIRE_FR_MORCEAU = {
+    "fr_2nde.js@1": FR_COL,   # notions de 2nde (probcond, tabsignes, tauxevol, vect3e, fref, algopy)
+    "fr_fin.js@1": FR_COL,    # notions du lycée (compdiff, posrelc, intmaj, suiteint)
+    "fr_3e.js@1": FR_COL,     # notions du lycée (vecgeo, tabvar)
+    "ch4c_ana.js@1": FR_TOUS, # notions de 4e Collège sans place en France ; même groupe que ch4c_trous.js : aucun segment de plus en 4e
+}
+RETIRE_FR_CLASSE = {  # morceau → classes françaises qui ne le chargent pas (segments entiers : aucun segment de plus pour la Suisse)
+    "defis_sec2.js": ["FR6"],
+    "defis_sec2.js@1": ["FR6"],
+    "ch1c_eq.js": ["FR6"],
+    "ch1c_eq.js@1": ["FR6"],
+    "ch1c_eq.js@2": ["FR6"],
+    "ch1c_sys.js": ["FR6", "FR5", "FR4"],
+    "ch11_gm.js": ["FR6"],
+    "ch11_ang.js": ["FR6"],
+    "ch11_thales.js": ["FR6"],
+    "ch11_proba.js": ["FR6"],
+    "ch1c_no.js": ["FR6"],
+    "ch1c_fct.js": ["FR6"],
+    "ch1c_trig.js": ["FR6", "FR5", "FR4"],
+    "ch11_fct.js": ["FR6"],
+    "ch_mp2.js": ["FR6"],
+    "fr_3e.js": ["FR6", "FR5"],
+    "fr_3e.js@2": ["FR6", "FR5"],
+    "riche_11c.js": ["FR6"],
+    "riche_sys1c.js": ["FR6", "FR5", "FR4"],
+    "act_eq1c.js": ["FR6"],
+    "act_sys1c.js": ["FR6"],
+    "act_ch11c.js": ["FR6"],
+    "act_mp2.js": ["FR6"],
+    "fr_tle.js": ["FR11"],
+}
+for _n, _c in RETIRE_FR_CLASSE.items(): RETIRE_FR_MORCEAU[_n] = list(dict.fromkeys(RETIRE_FR_MORCEAU.get(_n, []) + _c))
 def retire(k, sans):
     assert k and k != "x" and all(c in CLASSES for c in sans), (k, sans)
     e = k + "-" + "-".join(sans)
@@ -240,7 +283,8 @@ MARQUE = re.compile(r"^// @paquet (\S+)[^\n]*\n", re.M)
 def morceaux(f):
     t = (SRC / f).read_text()
     m = list(MARQUE.finditer(t))
-    if not m: return [(f, retire(paquet(f), RETIRE_0212[f]) if f in RETIRE_0212 else paquet(f), t)]
+    sans_de = lambda n: list(dict.fromkeys(RETIRE_0212.get(n, []) + RETIRE_FR_MORCEAU.get(n, [])))
+    if not m: return [(f, retire(paquet(f), sans_de(f)) if sans_de(f) else paquet(f), t)]
     bornes = [(0, "-")] + [(x.start(), x.group(1)) for x in m]
     out = []
     for j, (a, k) in enumerate(bornes):
@@ -248,7 +292,8 @@ def morceaux(f):
         k = paquet(f) if k == "-" else k
         assert k in ["", "x", "v"] + NIV + SEULS, (f, k)  # 02.12 : « x » = à la demande (sujet blanc EVACOM, src/riche_11c.js)
         n = f if j == 0 else "%s@%d" % (f, j)
-        if n in RETIRE_0212: k = retire(k, RETIRE_0212[n])
+        if k in ("", "x", "v"): assert not (RETIRE_0212.get(n) or RETIRE_FR_MORCEAU.get(n)), n  # code commun, paquets à la demande : jamais retirés
+        elif sans_de(n): k = retire(k, sans_de(n))
         if t[a:b].strip(): out.append((n, k, t[a:b]))
     return out
 PIECES = [m for f in JS if f != "app.js" for m in morceaux(f)]
@@ -262,7 +307,7 @@ for f, k, _ in PIECES:  # app.js = start.js
     g = groupe(k)
     if SEG and SEG[-1][1] == g: SEG[-1][2].append(f)
     else: SEG.append([None, g, [f]])
-for i, s in enumerate(SEG): s[0] = "s%02d.js" % i
+for i, s in enumerate(SEG): s[0] = "s%02d.js" % i  # même règle dans le chargeur (S = nombre de segments)
 SEGS_DE = {c: [i for i, s in enumerate(SEG) if s[1] == "" or (s[1] not in ("", "x", "v") and c in s[1].split(","))] for c in TOUS}
 COMMUN = [i for i, s in enumerate(SEG) if s[1] == ""]
 XS = [i for i, s in enumerate(SEG) if s[1] == "x"]
@@ -280,7 +325,9 @@ loader = """<script>
   // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève),
   // Z = paquet « v » (04.12 : code des visualisations, chargé à la première ouverture d'une visualisation, VISU.load).
   var V = "%(v)s", S = %(S)s, C = %(C)s, X = %(X)s, U = %(U)s, Z = %(Z)s, T = [], done = [], mode = "";
-  for (var i = 0; i < S.length; i++) T.push(i);
+  // 07.12 soir (/entretien, découpage par classe) : S = NOMBRE de segments, noms s00.js, s01.js… (−0,3 Ko gzip pour chaque classe)
+  for (var i = 0, n = S; i < n; i++) T.push(i);
+  S = T.map(function (i) { return "s" + (i < 10 ? "0" : "") + i + ".js"; });
   window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
@@ -372,7 +419,10 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
     # provisoire : le placement est refait à chaque changement de taille (et à la première image) tant que l'écran est là.
     'd.dataset.t0=performance.now();var L=function(){if(!d.isConnected)return;var W=innerWidth,H=innerHeight;if(H<200||W<200)return;var t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
     'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"};L();requestAnimationFrame(L);addEventListener("resize",L)})()</script>\n')
-docs_body = splash_boot + '<main id="app"></main>\n' + loader % {"v": version, "S": J_([s[0] for s in SEG]), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "mj": MJ}
+import sys as _sys0; _sys0.path.insert(0, str(ROOT / "tools")); from minijs import minify as _minify  # 07.12 soir (/entretien) : chargeur minifié comme les segments (commentaires retirés : −0,8 Ko gzip pour chaque classe)
+_ldr = loader % {"v": version, "S": len(SEG), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "mj": MJ}
+assert _ldr.startswith("<script>\n") and _ldr.endswith("</script>\n")
+docs_body = splash_boot + '<main id="app"></main>\n' + "<script>\n" + _minify(_ldr[len("<script>\n"):-len("</script>\n")]) + "</script>\n"
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "index.html").write_text(
     '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'

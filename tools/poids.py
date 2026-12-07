@@ -46,10 +46,12 @@ def chargeur(dossier):
     """Segments du chargeur de index.html (27.11, agent ordre) : S (noms), C (segments de chaque classe), X (paquet x),
     U (code commun, nouvel élève). Ancienne construction (app.js + p-*.js) : None."""
     page = (Path(dossier) / "index.html").read_text()
-    m = re.search(r'var V = "[^"]*", S = (\[.*?\]), C = (\{.*?\}), X = (\[.*?\]), U = (\[.*?\]),', page)
+    m = re.search(r'var V = "[^"]*", S = (\[.*?\]|\d+), C = (\{.*?\}), X = (\[.*?\]), U = (\[.*?\]),', page)
     if not m:
         return None
-    return {"S": json.loads(m.group(1)), "C": json.loads(m.group(2)), "X": json.loads(m.group(3)), "U": json.loads(m.group(4))}
+    S = json.loads(m.group(1))  # 07.12 soir : le chargeur ne donne plus que le nombre de segments (noms s00.js, s01.js…)
+    if isinstance(S, int): S = ["s%02d.js" % i for i in range(S)]
+    return {"S": S, "C": json.loads(m.group(2)), "X": json.loads(m.group(3)), "U": json.loads(m.group(4))}
 
 
 def cle(p):
@@ -195,7 +197,7 @@ def page_docs(dossier, profil, tout=False, apres_x=False, pas=1):
     diffère."""
     d = Path(dossier).resolve()
     html = (d / "index.html").read_text()
-    loader = re.search(r'(<script>\s*\(function \(\) \{\s*// Chargement dans l.ordre des sources.*?</script>)', html, re.S).group(1)
+    loader = re.search(r'(<script>\s*\(function \(\) \{\s*(?:// Chargement dans l.ordre des sources[^\n]*\s*)?(?://[^\n]*\s*)*var V = ".*?</script>)', html, re.S).group(1)  # 07.12 soir : chargeur minifié (sans commentaires)
     pre = ("<script>try { localStorage.clear(); sessionStorage.clear(); %s %s } catch (e) {}</script>"
            % ("localStorage.setItem('5m2m.v1', JSON.stringify({ profile: %s }));" % json.dumps(profil) if profil else "",
               "sessionStorage.setItem('m2m-ordre', '{\"tout\":1}');" if tout else ""))
