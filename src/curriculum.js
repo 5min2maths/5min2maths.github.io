@@ -200,6 +200,14 @@ const FR_ZERO = [
   [/\bchaque zéro\b/g, "chaque racine"], [/\bZéro(?= \?| de )/g, "Racine"],
   [/\b([Tt])ous les zéros de\b/g, "$1outes les racines de"], [/(?<!(?:avec|par|ajouter|ajoute|ompte|omplète|tous|Tous) )\b(les|Les|des|ses|Ses|aux|deux|ces) zéros\b(?! après| <b>après| : le 1)/g, "$1 racines"], [/\bde zéros (?=\\\(|[-\d−])/g, "de racines "],
   [/\bZéros :/g, "Racines :"] /* 07.12 nuit (ronde 6, n° 14) */, [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] /* 07.12 : « exclues » (ronde 6, n° 4) */, [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+  /* 07.12 (testeur FR ronde 7, n° 13 : « Combien de zéros a le trinôme », « Zéros ? », « zéros compris », « zéro de f' ») : le zéro
+     d'une fonction en tête de phrase ou d'étape (« Zéros : », « Zéro du numérateur », « Zéros de f'' »), espaces insécables compris */
+  [/\bZéros(?=[\s\u00a0\u202f]*(?::|\?|\\\(|\(|de\b|du\b|lus\b|x₁))/g, "Racines"], [/\bRacines lus\b/g, "Racines lues"],
+  [/\bZéro(?=[\s\u00a0\u202f]*(?::|\?|\\\(|du\b|de\b|double\b|en\b|utile\b|non nul\b|positif\b|négatif\b|p\b))/g, "Racine"],
+  [/\bRacine (positi|négati)f\b/g, "Racine $1ve"], [/\bRacine non nul\b/g, "Racine non nulle"],
+  [/\bzéros compris\b/g, "racines comprises"], [/\bzéros exclus\b/g, "racines exclues"], [/\bpas de zéro\b/g, "pas de racine"], [/\bzéro de f'/g, "racine de f'"], [/\bdéfinition, zéros,/g, "définition, racines,"],
+  [/\bCombien de zéros\b/g, "Combien de racines"], [/\bNombre de zéros\b/g, "Nombre de racines"], [/\baucun zéro\b/g, "aucune racine"],
+  [/deux zéros ; Δ = 0 : un ; Δ < 0 : aucun\b/g, "deux racines ; Δ = 0 : une ; Δ < 0 : aucune"], [/(racines[^.]{0,40}) entre eux\b/g, "$1 entre elles"],
 ];
 const frZero = (t) => FR_ZERO.reduce((a, [re, by]) => a.replace(re, by), t);
 /* 27.11 (décision de l'enseignant, n° 18) : en 4e et en 3e françaises, le « zéro » d'une fonction se dit « antécédent de 0 »
@@ -247,22 +255,26 @@ const FR_QWORDS = [[/\bGenève–Berne\b/g, "Lyon–Grenoble"] /* 26.11 soir : �
 /* 26.11 (audit lycée) : textes d'une question française selon la notion (Engine.finalize) : ordonnée à l'origine p (et non h)
    dans les équations de droites ; produit écrit × (et non ·) hors du produit scalaire de deux vecteurs (AB · AC, u · v). */
 const FR_ORD_P = new Set(["droites", "droitesinter"]);
-const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg", "modaff", "linfn"]);
-const FR_PENTE_W = [[/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
+/* 07.12 (testeur FR ronde 7, n° 10) : dès la 3e, et aussi la tangente, la sécante et la droite d'une notion du lycée
+   (tabval, cart, tauxvar, nbderive, derivregles, tangente, continuite, derivseconde, primitives, aireint, lnexp) ; la pente
+   d'une route, d'une rampe ou d'une luge reste (pyth, trigo et cos4e ne sont pas dans la liste). */
+const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg", "modaff", "linfn", "tabval", "cart", "tauxvar", "nbderive", "derivregles", "tangente", "continuite", "derivseconde", "primitives", "aireint", "lnexp"]);
+const FR_PENTE_W = [[/\bde la pente\b/g, "du coefficient directeur"], [/\bà la pente\b/g, "au coefficient directeur"], [/\bPentes\b/g, "Coefficients directeurs"], [/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
   [/\b([Ll])a pente\b/g, (m, l) => (l === "L" ? "Le" : "le") + " coefficient directeur"], [/\b([Uu])ne pente\b/g, (m, u) => (u === "U" ? "Un" : "un") + " coefficient directeur"],
   [/\b([Ss])a pente\b/g, (m, x) => (x === "S" ? "Son" : "son") + " coefficient directeur"], [/\b([Ll]es|[Dd]es|[Ss]es|[Ll]eurs) pentes\b/g, "$1 coefficients directeurs"],
   [/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"],
   /* 07.12 nuit (non-régression 7, n° 4 : « Quelle est le coefficient directeur », « la même coefficient directeur », « est positive ») : accords */
   [/\b([Qq])uelle (est )?(le |un )?coefficient directeur/g, (m, q, e, d) => q + "uel " + (e || "") + (d || "") + "coefficient directeur"], [/\b([Ll])a même coefficient directeur/g, "$1e même coefficient directeur"],
   [/\b([Uu])ne même coefficient directeur/g, (m, u) => (u === "U" ? "Un" : "un") + " même coefficient directeur"], [/\b([Cc])ette coefficient directeur/g, "$1e coefficient directeur"],
-  [/(coefficients? directeurs?(?: (?:est|sont|sera|soit|reste))?(?: (?:strictement|bien|très|plus|moins))?) (positive|négative|nulle|grande|petite)(s?)\b/g, (m, a, adj, pl) => a + " " + { positive: "positif", "négative": "négatif", nulle: "nul", grande: "grand", petite: "petit" }[adj] + pl],
+  [/([Cc]oefficients? directeurs?(?: (?:est|sont|sera|soit|reste))?(?: (?:strictement|bien|très|plus|moins))?) (positive|négative|nulle|grande|petite|égale)(s?)\b/g, (m, a, adj, pl) => a + " " + { positive: "positif", "négative": "négatif", nulle: "nul", grande: "grand", petite: "petit", "égale": "égal" }[adj] + pl],
+  [/(Coefficients directeurs [^.;]{1,30}?) différentes\b/g, "$1 différents"] /* 07.12 (ronde 7, n° 10) : « Pentes 1 et −1 : différentes » */,
   [/(coefficient directeur[^.;]*?, l'autre) (positive|négative)\b/g, (m, a, adj) => a + " " + (adj === "positive" ? "positif" : "négatif")]];
 function frIdTxt(id, s, grade) {
   if (typeof s !== "string" || !s) return s;
   if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s); /* 27.11, n° 18 : 4e–3e, « antécédent de 0 » */
   /* 07.12 nuit (testeur FR ronde 6, n° 3 : « x = 7/4 p. ») : jamais l'unité d'heure, après un nombre ou une formule */
   /* 07.12 nuit (testeur FR ronde 6, n° 9) : au lycée, la « pente » d'une droite est son coefficient directeur (programme de 2nde) */
-  if (grade >= 10 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
+  if (grade >= 9 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|luge|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
   /* n° 12 : « · et : ont la même priorité » (relatifs, 4e) → « × et ÷ » */
   s = s.replace(/(^|[\s(«>*])· et :(?= ont)/g, "$1× et ÷");
   if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) || /temps|durée|heures?\s*$/.test(all.slice(Math.max(0, o - 14), o + a.length)) ? m : a + "p"));
