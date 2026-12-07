@@ -1094,13 +1094,15 @@ function screenEvacomResult() {
   const Q = (v, s) => M(dT(v) + "\\ \\text{" + s + "}");
   const fS = (v) => { const d = den(v); return d === 1 ? String(Math.round(v)) : d ? Math.round(v * d) + "/" + d : String(v); };
   const pT = (v) => (v < 0 ? "(" + fT(v) + ")" : fT(v));
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 6 : « \\frac{3}{2}^2 ») : base d'une puissance, parenthèses aussi pour une fraction positive */
+  const pP = (v) => (v < 0 || !Number.isInteger(v) ? "\\left(" + fT(v) + "\\right)" : fT(v));
   const pD = (v) => (v < 0 ? "(" + dT(v) + ")" : dT(v));
   const sg = (v, D) => (v < 0 ? " - " + (D ? dT(-v) : fT(-v)) : " + " + (D ? dT(v) : fT(v)));
   const cx = (a, D) => (a === 1 ? "" : a === -1 ? "-" : D ? dT(a) : fT(a)); /* coefficient de x */
   const lin = (a, b, D) => (a === 0 ? (D ? dT(b) : fT(b)) : cx(a, D) + "x" + (b ? sg(b, D) : ""));
   const linP = (a, b) => (a === 0 ? fS(b) : (a === 1 ? "" : a === -1 ? "-" : fS(a) + "*") + "x" + (b ? (b < 0 ? "-" : "+") + fS(Math.abs(b)) : ""));
   const quad = (b, c) => "x^2" + (b ? (b < 0 ? " - " : " + ") + (Math.abs(b) === 1 ? "" : Math.abs(b)) + "x" : "") + (c ? sg(c) : "");
-  const sub2 = (b, c, x) => pT(x) + "^2" + (b ? (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT(x) : "") + (c ? sg(c) : ""); /* x² + bx + c en x */
+  const sub2 = (b, c, x) => pP(x) + "^2" + (b ? (b < 0 ? " - " : " + ") + Math.abs(b) + " \\cdot " + pT(x) : "") + (c ? sg(c) : ""); /* x² + bx + c en x */
   const subL = (a, b, x, D) => (D ? dT(a) : fT(a)) + " \\cdot " + (D ? pD(x) : pT(x)) + (b ? sg(b, D) : "");
   const who = () => pk(["Léa", "Noé", "Inès", "Yanis", "Mia", "Sam", "Lina", "Maël", "Zoé"]);
   const pt = (n, x, y) => M(n + "(" + fT(x) + " \\,;\\, " + fT(y) + ")");
@@ -1217,7 +1219,7 @@ function screenEvacomResult() {
         { ctx: "image-puiss", guide: [GS(M(a + " \\div " + pT(x)) + " = ?", v, M(fT(v)) + ".")], traps: [TR(x / a, "C'est " + a + " divisé par x (et non l'inverse)."), TR(-v, "Règle des signes de la division."), TR(a * x, "On divise, on ne multiplie pas.")] }); }
     const a = pk([-2, -3, 3, -1 / 2]), x = pk([-2, -3, -4, 4, 3]), v = a * x * x; if (a === -1 / 2 && x % 2) return null;
     return Qv("Soit " + M("f(x) = " + cx(a) + "x^2") + ". Calcule " + M("f(" + x + ")") + ".", v, M("f(" + x + ") = " + fT(a) + " \\cdot " + pT(x) + "^2 = " + fT(a) + " \\cdot " + x * x + " = " + fT(v)) + ".",
-      { ctx: "image-puiss", guide: [GS(M(pT(x) + "^2") + " = ?", x * x, M(x * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR((a * x) ** 2, "Le carré porte sur x seulement : " + fT(a) + " · x², pas (" + fT(a) + "x)²."), TR(-v, "x² est positif ; le signe vient de " + fT(a) + "."), TR(a * 2 * x, "x² n'est pas 2x.")] }); };
+      { ctx: "image-puiss", guide: [GS(M(pP(x) + "^2") + " = ?", x * x, M(x * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR((a * x) ** 2, "Le carré porte sur x seulement : " + fT(a) + " · x², pas (" + fT(a) + "x)²."), TR(-v, "x² est positif ; le signe vient de " + fT(a) + "."), TR(a * 2 * x, "x² n'est pas 2x.")] }); };
   const antecedent = () => { const a = nz2(-5, 6), b = nz2(-9, 9), x = nz2(-7, 7), y = a * x + b; if (Math.abs(y) < 2 || y === x) return null;
     return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Quel nombre " + M("x") + " a pour image " + M(y) + " par " + M("f") + " ? (on cherche sa pré-image)", x,
       "On résout " + M("f(x) = " + y) + " : " + M(lin(a, b) + " = " + y) + ", " + M(a + "x = " + (y - b)) + ", " + M("x = " + x) + ".",
@@ -1287,7 +1289,7 @@ function screenEvacomResult() {
   const imageQuadFrac = () => { const b = pk([-2, -4, 2, -3]), c = pk([-3, 1, -1, 2]), x = pk([1 / 2, -1 / 2, 3 / 2, -3 / 2, 1 / 3]), v = x * x + b * x + c;
     return Qv("Soit " + M("f(x) = " + quad(b, c)) + ". Pour tracer sa courbe avec précision, calcule " + M("f\\left(" + fT(x) + "\\right)") + " (fraction irréductible).", v,
       M("f\\left(" + fT(x) + "\\right) = " + sub2(b, c, x) + " = " + fT(x * x) + sg(b * x) + sg(c) + " = " + fT(v)) + ".",
-      { ctx: "image-quad-frac", canon: fS(v), guide: [GS(M(pT(x) + "^2") + " = ?", x * x, M(fT(x * x)) + "."), GS(M(b + " \\cdot " + pT(x)) + " = ?", b * x, M(fT(b * x)) + "."), GS("Somme (même dénominateur) ?", v, M(fT(v)) + ".")],
+      { ctx: "image-quad-frac", canon: fS(v), guide: [GS(M(pP(x) + "^2") + " = ?", x * x, M(fT(x * x)) + "."), GS(M(b + " \\cdot " + pT(x)) + " = ?", b * x, M(fT(b * x)) + "."), GS("Somme (même dénominateur) ?", v, M(fT(v)) + ".")],
         traps: [TR(-x * x + b * x + c, "Le carré d'un nombre est positif."), TR(2 * x + b * x + c, "x² n'est pas 2x."), TR(x * x - b * x + c, "Attention au signe de " + b + " · " + fT(x) + ".")] }); };
 
   // ===================== affine : fonctions linéaires et affines =====================
