@@ -215,20 +215,13 @@
     ],
   };
 
-  const PROBS = {
-    euclide: [() => P("Triangle rectangle : la hauteur issue de l'angle droit coupe l'hypoténuse en 9 cm et 16 cm.", [["a) Hauteur (cm)", 12], ["b) Plus petite cathète (cm)", 15], ["c) Aire (cm²)", 150]], ["h² = 9 · 16.", "a² = 9 · 25."], "a) 12 ; b) " + M("\\sqrt{9 \\cdot 25} = 15") + " ; c) " + M("\\frac{25 \\cdot 12}{2} = 150") + ".")],
-    geocomb: [() => P("Une tente a la forme d'un prisme : la façade est un triangle isocèle de côtés 2,5 m et de base 4 m ; la tente est longue de 3 m.", [["a) Hauteur de la façade (m)", 1.5], ["b) Aire de la façade (m²)", 3], ["c) Volume de la tente (m³)", 9]], ["Demi-base 2 m.", "Volume = aire de la façade · longueur."], "a) " + M("\\sqrt{6{,}25 - 4} = 1{,}5") + " ; b) 3 ; c) 9.")],
-    droitesrem: [() => P("Triangle ABC rectangle en C, AC = 6 cm, BC = 8 cm.", [["a) Rayon du cercle circonscrit (cm)", 5], ["b) Longueur de la médiane issue de C (cm)", 5], ["c) Distance de C au centre de gravité (cm)", 10 / 3]], ["Hypoténuse 10.", "La médiane issue de l'angle droit vaut la moitié de l'hypoténuse."], "a) 5 ; b) 5 ; c) " + M("\\frac{2}{3} \\cdot 5 = \\frac{10}{3}") + ".")],
-    exactes: [() => P("Un carré a un côté de 4 cm.", [["a) d² (carré de la diagonale)", 32], ["b) Aire du carré construit sur la diagonale (cm²)", 32], ["c) Rapport de cette aire à celle du carré", 2]], ["d = 4√2.", "(4√2)² = 32."], "a) 32 ; b) 32 ; c) 2.")],
-    angtri: [() => P("Un pentagone régulier ABCDE.", [["a) Somme des angles (°)", 540], ["b) Chaque angle (°)", 108], ["c) Angle ABE du triangle isocèle ABE (°)", 36]], ["(5 − 2) · 180.", "ABE isocèle en A, angle en A = 108°."], "a) 540 ; b) 108 ; c) " + M("\\frac{180 - 108}{2} = 36") + ".")],
-  };
+  /* 07.12 (/contenu, compensation du poids) : défis de niveau 4 retirés, morts (remplacés par DEFIS de defis.js, chargé après). */
 
   const ALL = { euclide: EU, geocomb: GC, droitesrem: DR, exactes: EX, angtri: AT };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
     if (typeof VAR !== "undefined") VAR[id] = {};
     if (typeof PROB !== "undefined") delete PROB[id];
-    PROB_EXTRA[id] = PROBS[id];
   }
   Object.assign(HINTS_EXTRA, {
     euclide: "Triangle rectangle, hauteur h sur l'hypoténuse c = p + q : h² = p · q ; a² = p · c ; b² = q · c ; et a · b = c · h.",

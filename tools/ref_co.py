@@ -125,7 +125,7 @@ FORMES = {
     "11FA1.02": { "vitesse": ["voiture", "car", "estim-car", "escargot", "quelle-formule", "aviron", "estim-camion", "train", "velo", "chenille", "glacier", "estim-tgv", "estim-voiture", "bus", "bateau", "orage", "400m", "lumiere-mars", "erreur", "montagne", "circuit", "flojo", "1500m", "bolt"] },
     # 01.12 d : 10e ch. 7 à 9 (formes de 10e, src/riche_10.js)
     "10FA1.01": {"litconv": ["parenthese-carre", "moins-carre", "ecriture-courte", "carre-coef"]},
-    "10FA1.05": {"litconv": ["interp", "interp-sit"], "tradexpr": ["choisir-expr"]},
+    "10FA1.05": {"litconv": ["interp", "interp-sit", "interp-prog", "interp-lettre", "interp-struct"], "tradexpr": ["choisir-expr"]},  # 07.12 nuit : 3 formes de 10e ajoutées (riche_10.js)
     "10FA1.06": {"litconv": ["equiv-developpe", "equiv-reduire", "contre-exemple", "equiv-deuxsimples", "compte-equiv"]},
     "10FA1.03": {"litelab": ["phrase", "carre", "phrase-somme", "phrase-red", "entiers", "prix", "solde", "ages-futur", "age", "taxi", "pairs", "magie"]},
     "10FA1.04": {"litelab": ["perim", "aire", "decoupe", "pave", "terrasse", "terrasse-perim", "terrasse-val"]},
