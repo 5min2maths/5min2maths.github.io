@@ -112,9 +112,9 @@
   const EXF = [
     () => { const [f1, f2] = pk([[[3, 5], [2, 3]], [[3, 4], [2, 5]], [[2, 3], [3, 8]], [[5, 6], [3, 5]], [[4, 7], [3, 4]]]), base = f1[1] * f2[1], k = Math.ceil(240 / base) + R.int(0, 2), Nn = base * k;
       const ff = fmul(f1, f2), nf = (Nn * ff[0]) / ff[1], fn = fmul(f1, fsub([1, 1], f2)), nn = (Nn * fn[0]) / fn[1];
-      return X({ id: "fracmul", lv: 1, titre: "Le sport au collège",
-        q: "Un collège compte " + N(Nn) + " élèves. " + M(ft(f1)) + " des élèves pratiquent un sport en club, et parmi eux, " + M(ft(f2)) + " jouent au football. Les autres sportifs font de la natation.",
-        parts: [{ label: "Quelle fraction des élèves du collège joue au football ?", pts: 2 }, { label: "Combien d'élèves cela représente-t-il ?", pts: 1 }, { label: "Quelle fraction des élèves du collège fait de la natation ? Combien d'élèves ?", pts: 2 }],
+      return X({ id: "fracmul", lv: 1, titre: "Le sport à l'école",
+        q: "Une école compte " + N(Nn) + " élèves. " + M(ft(f1)) + " des élèves pratiquent un sport en club, et parmi eux, " + M(ft(f2)) + " jouent au football. Les autres sportifs font de la natation.",
+        parts: [{ label: "Quelle fraction des élèves de l'école joue au football ?", pts: 2 }, { label: "Combien d'élèves cela représente-t-il ?", pts: 1 }, { label: "Quelle fraction des élèves du collège fait de la natation ? Combien d'élèves ?", pts: 2 }],
         sol: ul([M(ft(f2) + " \\text{ de } " + ft(f1) + " = " + ft(f2) + " \\cdot " + ft(f1) + " = " + ft(ff)) + ".", M(ft(ff) + " \\cdot " + N(Nn) + " = " + N(nf)) + " élèves.", M(ft(fsub([1, 1], f2)) + " \\cdot " + ft(f1) + " = " + ft(fn)) + ", soit " + M(ft(fn) + " \\cdot " + N(Nn) + " = " + N(nn)) + " élèves."]),
         chk: [[Number.isInteger(nf) && Number.isInteger(nn), "entiers"], [Math.abs(nf + nn - (Nn * f1[0]) / f1[1]) < 1e-9, "somme"]], vals: [fv(ff), nf, fv(fn), nn] }); },
     () => { const [F3, Ar0] = pk([[[[1, 4], [1, 3], [1, 8]], 24], [[[2, 5], [1, 4], [1, 10]], 20], [[[1, 6], [3, 8], [1, 4]], 24], [[[2, 9], [1, 3], [1, 12]], 36], [[[3, 10], [1, 4], [1, 6]], 60]]), k = Math.ceil(300 / Ar0) + R.int(0, 6), Ar = Ar0 * k, S = F3.reduce((s, f) => fadd(s, f), [0, 1]), po = fsub([1, 1], S), D = F3.reduce((m, f) => lcm(m, f[1]), 1);
@@ -1097,7 +1097,7 @@
     return Qv("Dans une boulangerie, " + M("\\frac{" + a + "}{" + b + "}") + " des articles vendus sont des pains. Parmi ces pains, " + M(p + "\\,\\%") + " sont des baguettes. Quel pourcentage des articles vendus sont des baguettes ? (donne seulement le nombre)", v,
       M(p + "\\,\\% = \\frac{" + p + "}{100}") + " ; " + M("\\frac{" + p + "}{100} \\cdot \\frac{" + a + "}{" + b + "} = " + FT(v / 100)) + " des articles, soit " + M(D(v) + "\\,\\%") + ".",
       { ctx: "pct-de-pct", guide: [GS("Fraction des articles (" + M("\\frac{" + p + "}{100} \\cdot \\frac{" + a + "}{" + b + "}") + ") ?", v / 100, M(FT(v / 100)) + "."), GS("En pourcentage ?", v, M(D(v) + "\\,\\%") + ".")], traps: [TR(p, "Les baguettes sont " + p + " % des PAINS, pas de tous les articles."), TR(p * a, "Multiplie par la fraction " + M("\\frac{" + a + "}{" + b + "}") + ".")] }); };
-  add("pct", 1, [B("pct", 1, /lait/, "lait"), B("pct", 1, /^Calcule/, "calc"), B("pct", 1, /collège/, "college"), partPct, B("pct", 2, /baisse de/, "baisse")]);
+  add("pct", 1, [B("pct", 1, /lait/, "lait"), B("pct", 1, /^Calcule/, "calc"), B("pct", 1, /école compte/, "college"), partPct, B("pct", 2, /baisse de/, "baisse")]);
   add("pct", 2, [B("pct", 2, /réduction/, "reduction"), old("pct", 2, ["erreur"]), B("pct", 2, /baisse de/, "baisse"), partPct, pctDePct, B("pct", 3, /club/, "club-depart")]);
   add("pct", 3, [B("pct", 3, /hausse/, "hausse-depart"), B("pct", 3, /club/, "club-depart"), B("pct", 3, /baisse/, "baisse-depart"), pctDePct, old("pct", 2, ["erreur"])]);
   T10.pct = [["Pourcentage d'une quantité", ["lait", "calc", "college"]], ["Exprimer une proportion en pourcentage", ["part-pct", "pct-de-pct"]], ["Augmentation, diminution", ["baisse", "reduction", "erreur"]], ["Retrouver la valeur de départ", ["hausse-depart", "club-depart", "baisse-depart"]]];
