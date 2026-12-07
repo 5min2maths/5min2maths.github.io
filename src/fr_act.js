@@ -2339,7 +2339,7 @@ function frDefis(G) {
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 8: ["cercthales", "milieux"] }); /* droite des milieux : programme 2026 de 4e ; cercle de Thalès et tangente : hors programme 2019 ; ratio remis le 04.12 après-midi (programme 2020) */
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 4e (remobilisation, prérequis) sans
      formes de la 4e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
-  for (const id of ["aire3", "prio", "aire2", "divcrit", "vitesse", "uvol", "parenth", "echelle6", "decprob", "decdiv", "angtri", "proba6", "decmul", "deccomp", "perim", "decarr", "mediatrice", "cercle6", "volpave", "utemps", "ulong", "multdiv", "uaire", "symax", "proptab", "filtre6", "disque", "bissec6", "angtype", "motifs", "decread", "decadd"]) if (GEN[id] && !L4[id]) reprise(id);
+  for (const id of ["aire3", "prio", "aire2", "divcrit", "uvol", "parenth", "decprob", "decdiv", "angtri", "proba6", "decmul", "deccomp", "perim", "decarr", "mediatrice", "cercle6", "volpave", "utemps", "ulong", "multdiv", "uaire", "proptab", "filtre6", "disque", "bissec6", "angtype", "motifs", "decread", "decadd"])/* 07.12 : vitesse, echelle6, symax gardent le générateur (plus de contextes) */ if (GEN[id] && !L4[id]) reprise(id);
   globalThis.NOFR4 = (id, lv) => (L4[id] && L4[id][lv] ? L4[id][lv]() : null);
   globalThis.TECH4 = T4; globalThis.COMPS4 = C4; /* 04.12 : lus par le morceau « fr3 » (notions reprises en 3e) */
   globalThis.PRETFR4 = (globalThis.PRETFR4 || []).concat(Object.keys(L4).filter((id) => GEN[id]));
@@ -2859,7 +2859,7 @@ function frDefis(G) {
 
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
      formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
-  for (const id of ["ordgr", "utemps", "symax", "multdiv", "fracrep", "fracconv", "decread", "deccomp", "angtype", "volpave", "vol", "vitesse", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "echelle6", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "aire3", "aire2", "aire1"]) if (GEN[id] && !L3[id]) reprise(id);
+  for (const id of ["ordgr", "utemps", "multdiv", "fracrep", "decread", "deccomp", "angtype", "volpave", "vol", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "aire3", "aire2", "aire1"])/* 07.12 : vitesse, echelle6, symax, fracconv gardent le générateur (plus de contextes) */ if (GEN[id] && !L3[id]) reprise(id);
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
   globalThis.NOFR3 = (id, lv) => (L3[id] && L3[id][lv] ? L3[id][lv]() : null);
