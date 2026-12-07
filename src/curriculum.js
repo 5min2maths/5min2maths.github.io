@@ -244,10 +244,19 @@ const FR_QWORDS = [[/\bGenève–Berne\b/g, "Lyon–Grenoble"] /* 26.11 soir : �
 /* 26.11 (audit lycée) : textes d'une question française selon la notion (Engine.finalize) : ordonnée à l'origine p (et non h)
    dans les équations de droites ; produit écrit × (et non ·) hors du produit scalaire de deux vecteurs (AB · AC, u · v). */
 const FR_ORD_P = new Set(["droites", "droitesinter"]);
+const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg", "modaff", "linfn"]);
+const FR_PENTE_W = [[/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
+  [/\b([Ll])a pente\b/g, (m, l) => (l === "L" ? "Le" : "le") + " coefficient directeur"], [/\b([Uu])ne pente\b/g, (m, u) => (u === "U" ? "Un" : "un") + " coefficient directeur"],
+  [/\b([Ss])a pente\b/g, (m, x) => (x === "S" ? "Son" : "son") + " coefficient directeur"], [/\b([Ll]es|[Dd]es|[Ss]es|[Ll]eurs) pentes\b/g, "$1 coefficients directeurs"],
+  [/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"]];
 function frIdTxt(id, s, grade) {
   if (typeof s !== "string" || !s) return s;
   if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s); /* 27.11, n° 18 : 4e–3e, « antécédent de 0 » */
   /* 07.12 nuit (testeur FR ronde 6, n° 3 : « x = 7/4 p. ») : jamais l'unité d'heure, après un nombre ou une formule */
+  /* 07.12 nuit (testeur FR ronde 6, n° 9) : au lycée, la « pente » d'une droite est son coefficient directeur (programme de 2nde) */
+  if (grade >= 10 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
+  /* n° 12 : « · et : ont la même priorité » (relatifs, 4e) → « × et ÷ » */
+  s = s.replace(/(^|[\s(«>*])· et :(?= ont)/g, "$1× et ÷");
   if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) ? m : a + "p"));
   return s.replace(/(\S)[  ]?·[  ]?(?=\S)/g, (m, a, i, all) => {
     const L = all.slice(Math.max(0, i - 2), i + 1), R = all.slice(i + m.length, i + m.length + 3);

@@ -159,6 +159,9 @@ try {
   ok(frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.") === "Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.", "zéros d'un nombre gardés : " + frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule."));
   ok(/\) h\./.test(frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10)) && /2x \+ p\\\) et \\\(p = 3/.test(frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10)), "h → p sauf l'unité : " + frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10) + " / " + frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10));
   ok(/racines sont exclues/.test(frZero("les zéros sont exclus")), "accord : " + frZero("les zéros sont exclus"));
+  /* 07.12 nuit (ronde 6, n° 9 et 12) */
+  { const t1 = frIdTxt("droites", "Parallèle : même pente. La pente est positive (la droite monte). Lis la pente.", 10), t2 = frIdTxt("affine", "Une route de pente 8 % : la pente.", 10), t3 = frIdTxt("rel", "· et : ont la même priorité.", 8);
+    ok(!/pente/.test(t1) && /Le coefficient directeur est positif/.test(t1) && /pente/.test(t2) && /^× et ÷ ont/.test(t3), "coefficient directeur / route / priorités : " + t1 + " | " + t2 + " | " + t3); }
   ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
   /* 07.12 nuit (testeur 11e, 5e ronde, n° 4) : « ≈ » devant une valeur exacte devient « = » ; jamais devant une vraie valeur approchée */
   for (const [a, b] of [["\\(BC = 3 \\cdot \\frac{15}{5} \\approx 9\\ \\text{m}\\)", "="], ["\\(\\sqrt{225} \\approx 15\\)", "="], ["90 : 3,6 ≈ 25 m/s", "="], ["\\(\\frac{5{,}79 \\cdot 10^{7}}{3 \\cdot 10^{5}} \\approx 193\\)", "="],
