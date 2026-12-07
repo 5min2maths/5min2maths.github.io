@@ -221,7 +221,7 @@ function frThouPart(t, tex) {
    (formule avec \vec ou \overrightarrow) garde son point. */
 /* 07.12 nuit (testeur lycée FR, M1) : coefficients et exposants 1 laissés par les générateurs (« e^{1} », « −1 × 3^n », « \frac{-1\pi}{3} »,
    « + (−1) × 2π », « 2a x^{1} ») ; pas « a^{1} = a » seul (règle des puissances). */
-const FR_UN = [[/\be\^\{1\}/g, "e"], [/(\d|[a-z])( ?)x\^\{1\}(?![\d])/g, "$1$2x"], [/(^|[=(]\s*)-1 \\(?:times|cdot) (?=\d+\^)/g, "$1-"], [/(^|[=(]\s*)1 \\(?:times|cdot) (?=\d+\^)/g, "$1"],
+const FR_UN = [[/\be\^\{1\}/g, "e"], [/(\d|[a-z])( ?)x\^\{1\}(?![\d])/g, "$1$2x"], [/(^|[=(]\s*)-1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1-"], [/(^|[=(]\s*)1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1"] /* 07.12 : pas la notation scientifique (1 × 10^n) */,
   [/\\frac\{-1\\pi\}/g, "-\\frac{\\pi}"], [/\\frac\{1\\pi\}/g, "\\frac{\\pi}"], [/\+ \(-1\) \\(?:times|cdot) /g, "- "], [/\\frac\{-1 \\(?:times|cdot) /g, "-\\frac{"]];
 function frTimes(t) { t = FR_UN.reduce((a, [re, by]) => a.replace(re, by), t); return /\\vec|\\overrightarrow/.test(t) ? t : t.replace(/\\cdot(?![a-zA-Z])/g, "\\times"); }
 const frWords = (t) => FR_WORDS.reduce((a, [re, by]) => a.replace(re, by), t);

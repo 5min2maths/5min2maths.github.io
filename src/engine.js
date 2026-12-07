@@ -510,6 +510,9 @@ const HORS_CO = {
   /* 03.12 (commentaire de l'auteur prio-4-3 : « pas si dur, plutôt une question de 9e ») : en 11e, pas le défi « placer des parenthèses » */
   11: {
     prio: ["parentheses", "musee", "anniversaire"], /* 04.12 (commentaire prio-4-3 : « surtout en 11e ») : défis de 9e écartés ; défi de 11e : src/defis_910.js */
+    /* 07.12 (testeur 11e, 5e ronde, n° 1) : formes jugées triviales dès la 10e (28.11) aussi retirées de la 11e */
+    litelab: [/nombre entier qui suit|nombre pair qui suit|nombre impair qui suit|impair qui suit/],
+    valnum: ["aire", "perim", "trapeze"],
   },
 };
 /* défi (niveau 4) dont une partie demande de résoudre une équation (« Valeur de x pour un périmètre de 26 cm », « Quel nombre
@@ -856,9 +859,13 @@ function masteryProof(att) {
 const longPeriodic = (f) => { const g = f.slice(0, -1); return /([1-9])\1\1$/.test(g) || /(\d\d)\1$/.test(g) && !/00$/.test(g) || /(\d\d\d)\1$/.test(f) && !/000$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
 const approxNum = (neg, i, f, sep) => { const x = +(i + "." + f), lz = (f.match(/^0*/) || [""])[0].length, k = x >= 10 ? 2 : x >= 1 ? 3 : Math.max(4, lz + 3), r = String(+x.toFixed(k)).split("."); return neg + r[0] + (r[1] ? sep + r[1] : ""); };
 const longOk = (i, f) => longPeriodic(f) || f.replace(/^0+/, "").length >= 8;
-const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d|\s*(?:…|\.\.\.))/g, (all, op, sp, neg, i, f) => (longOk(i, f) ? "≈" + (sp || " ") + approxNum(neg, i, f, ",") : all)) : s)
-  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => (longOk(i, f) ? "\\(\\approx " + approxNum(neg, i, f, "{,}") + "\\)" : all)).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{]|\s*(?:\\[lc]?dots|…|\.\.\.))/g, (all, op, sp, neg, i, f) => {
-  return longOk(i, f) ? "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}") : all;
+/* 07.12 (testeur Suisse, non-régression, n° 3 : « ≈ 666,67 » affiché alors que la réponse attendue est la fraction exacte) : un
+   périodique tronqué qui est une fraction de petit dénominateur s'écrit « = \frac{2000}{3} \approx 666{,}67 ». */
+const fracOf = (i, f) => { if (!longPeriodic(f)) return null; const x = +(i + "." + f), tol = 1.5 * 10 ** -f.length; for (let d = 2; d <= 60; d++) { const n = Math.round(x * d); if (n && n % d && Math.abs(n / d - x) < tol) return [n, d]; } return null; };
+const approxStr = (s) => (s.indexOf("{,}") < 0 ? (s.indexOf("\\(") < 0 && /,\d{6}/.test(s) ? s.replace(/(=)(\s*)(-?)(\d+),(\d{6,})(?!\d|\s*(?:…|\.\.\.))/g, (all, op, sp, neg, i, f) => { if (!longOk(i, f)) return all; const fr = fracOf(i, f); return (fr ? "=" + (sp || " ") + neg + fr[0] + "/" + fr[1] + " " : "") + "≈" + (sp || " ") + approxNum(neg, i, f, ","); }) : s)
+  : s.replace(/^\\\((-?)(\d+)\{,\}(\d{6,})\\\)/, (all, neg, i, f) => { if (!longOk(i, f)) return all; const fr = fracOf(i, f); return "\\(" + (fr ? neg + "\\frac{" + fr[0] + "}{" + fr[1] + "} " : "") + "\\approx " + approxNum(neg, i, f, "{,}") + "\\)"; }).replace(/(=|\\approx)(\s*)(-?)(\d+)\{,\}(\d{6,})(?![\d{]|\s*(?:\\[lc]?dots|…|\.\.\.))/g, (all, op, sp, neg, i, f) => {
+  if (!longOk(i, f)) return all; const fr = op === "=" && fracOf(i, f);
+  return (fr ? "=" + (sp || " ") + neg + "\\frac{" + fr[0] + "}{" + fr[1] + "} " : "") + "\\approx" + (sp || " ") + approxNum(neg, i, f, "{,}");
 }));
 /* 07.12 (testeur Suisse, non-régression, n° 1 : énoncé et consigne d'étape de fracper touchés) : seulement les textes de corrigé —
    sol, hint, hints, messages des pièges, sol des étapes et des parties. Jamais l'énoncé, les consignes ni les réponses. */

@@ -117,8 +117,8 @@ try {
     for (const [a, b] of C) ok(paperTxt(a) === b, "sujet papier « " + a + " » → « " + paperTxt(a) + " »"); }
   { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
   /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
-  { const C = [["= 58{,}3333333333", "\\approx 58{,}33"], ["= 0{,}416667 h", "\\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
-      ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "\\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
+  { const C = [["= 58{,}3333333333", "= \\frac{175}{3} \\approx 58{,}33"], ["= 0{,}416667 h", "= \\frac{5}{12} \\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\frac{16}{9} \\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
+      ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "= \\frac{240}{7} \\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
     for (const [a, b] of C) ok(approxStr(a) === b, "approxStr « " + a + " » → « " + approxStr(a) + " » (attendu « " + b + " »)"); }
   /* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée 2e ronde) : même calcul de suite (famille calcFam) pas deux fois de suite, ≤ 6 sur 20 */
   { const st = Engine.newState({ system: "FR", grade: 12, track: "lycee", minutes: 5 }); Engine.autoInit(st); let worst = 0, twice = 0;
