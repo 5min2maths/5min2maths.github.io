@@ -100,5 +100,5 @@ Classes suisses, MP et lycée français : lignes identiques avant / après.
 ## Tests
 - Pages ciblées (après build.py) : france, separation, suisse (sans régénérer suisse_ref.js), ref_fr, recalcul_fr, enonces, variete_niveaux : vertes. separation avait signalé 5e prop@2 à 2 techniques (les nuages de points ajoutés en 5e diluaient le retour à l’unité) : niveau 2 rééquilibré (nuage-coef au niveau 1 seulement, retour à l’unité de 6e ajouté).
 - tools/poids.py ordre : ok (toutes les classes, empreinte identique aux sources).
-- Suite complète : un seul échec au premier passage, revues_eleves (retours) : un piège de fracconv « compare3 » (6e, forme existante) donnait la réponse (« 92 % = 0,92 »), visible en 4e avec le nouveau tirage. Corrigé (« 92 % = 92 ÷ 100 »).
+- Suite complète : un seul échec au premier passage, revues_eleves (retours) : un piège de fracconv « compare3 » (6e, forme existante) donnait la réponse (« 92 % = 0,92 »), visible en 4e avec le nouveau tirage. Corrigé (« 92 % = 92 ÷ 100 »). Second passage (b55acc6, après build) : 120 pages, un seul échec, parcours#section=niv10 (Suisse, 10e valnum : « quot-rel 4 < 5 » sur 60 tirages NON graînés, Engine.make sans graine). Ce n'est pas lié (aucun fichier suisse touché) ; la page relancée seule deux fois est verte. Test aléatoire à graîner : pour /entretien.
 - Plafonds : aucun relevé.
