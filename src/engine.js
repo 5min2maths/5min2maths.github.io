@@ -725,7 +725,7 @@ const NO_DRILL = ["probeq", "probeq2", "sysprob", "probrat", "decprob"];
 const FORMATS = {
   defi: { label: "🏔 Défi du jour", slots: ["defi4"], text: "Un seul problème, prends ton temps." },
   /* 25.11 (séance de 5 minutes) : 6 calculs au lieu de 8. */
-  auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 calculs rapides, enchaînés." },
+  auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 questions rapides, enchaînées." /* 09.12 (rapport de testeur du 08.12) : ex « 6 calculs rapides » ; toutes ne sont pas des calculs (lire, reconnaître…) ; niveau 1 et automatisme (isDrill) garantis à la séance */ },
   app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
   mixte: { label: "⚖️ Mixte", slots: ["drill", "app", "defi"], text: "Automatisme, application, défi." },
   revision: { label: "🧠 Révision", slots: ["rev", "rev", "rev", "rev"], text: "Tes notions à revoir aujourd'hui." },
@@ -1787,7 +1787,7 @@ const Engine = {
     return c[k];
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
-  fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " calculs rapides, enchaînés." : FORMATS[f].text; },
+  fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
   planSession(state, format) {
     const plan = this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format));
     /* 01.12 (décision de l'enseignant, revue des élèves Claude du 01.12, n° 5 : Défi du jour tombé sur une notion jamais vue,

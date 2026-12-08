@@ -161,6 +161,24 @@ sec("bienv", () => {
   }
 });
 
+// ---------- 8. Série d'automatismes : questions rapides de niveau 1, libellé qui tient sa promesse (rapport de testeur du 08.12) ----------
+sec("auto", () => {
+  if (/calcul/.test(FORMATS.auto.text) || !/questions rapides/.test(FORMATS.auto.text)) fail("libellé : " + FORMATS.auto.text);
+  let n = 0;
+  for (const [nom, p] of PROFS) for (let rep = 0; rep < 6; rep++) {
+    fresh(p, { placed: true, placedOn: addDays(today, -10), tourDone: true });
+    if (rep % 2 && typeof nowChapters === "function") { const ch = nowChapters().filter((c) => c.ids.length)[rep]; if (ch) Engine.setNow(state, ch.ids); } /* avec un chapitre « en classe » */
+    for (const id of Object.keys(state.notions).slice(0, 40)) { const s = state.notions[id]; if (s.status !== "prim") Object.assign(s, { seen: 2, lessonSeen: true, m: 0.6, last: addDays(today, -3) }); }
+    const rq = window.renderQuestion, tf = Engine.todayFormat, Q = []; window.renderQuestion = (q) => Q.push(q);
+    try { Engine.todayFormat = () => "auto"; startSession(); for (let i = 1; i < session.plan.length; i++) { session.i = i; nextQuestion(); } }
+    finally { window.renderQuestion = rq; Engine.todayFormat = tf; }
+    const txtF = Engine.fmtText(state, "auto"), k = +((txtF.match(/^(\d+)/) || [])[1] || 0);
+    if (k && k !== Q.length) fail(nom + " : « " + txtF + " » pour " + Q.length + " question(s)");
+    Q.forEach((q) => { n++; if (q.d !== 1) fail(nom + " : automatisme de niveau " + q.d + " (" + q.id + ")"); else if (!Engine.isDrill(q)) fail(nom + " : question non rapide dans la série (" + q.id + ") : " + String(q.q).replace(/<[^>]+>/g, "").slice(0, 80)); });
+  }
+  if (n < 40) fail("trop peu de questions de série vues : " + n);
+});
+
 //@@SECTIONS@@
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");

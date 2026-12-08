@@ -2474,6 +2474,10 @@ function nextQuestion(redo) {
   if (easy) session.eased = true;
   /* 24.11 (ergonomie) : le type de question n'est rappelé que s'il change dans la séance (« Révision · 1 sur 4 · Révision » doublait le titre). */
   let q = redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : Engine.make(state, id, session.weekly || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !forceProb);
+  /* 09.12 (rapport de testeur du 08.12 : « Série d'automatismes » qui servait des questions longues) : créneau d'automatisme =
+     niveau 1 (level) ET question rapide (Engine.isDrill : courte, sans figure ni arrondi ni calculatrice) ; drillable ne garantit
+     que 4 tirages rapides sur 8 : on retire au plus 20 fois. */
+  if (!redo && kind === "drill") for (let k = 0; k < 20 && q && !Engine.isDrill(q); k++) q = Engine.make(state, id, 1, undefined, true);
   /* 26.11 (revue p5, n° 2) : « Me tester » d'un objectif : seulement les formes de la notion rattachées à CET objectif */
   if (!redo && kind === "carnet" && parts[3]) q = carnetJumelle(parts[3], id, level || q.d, q); /* 30.11 : même forme, autres nombres */
   if (!redo && session.ctest && session.ctest.forms && session.ctest.forms[id]) { const F = session.ctest.forms[id]; for (let k = 0; k < 60 && q && !F.includes(q.ctx); k++) q = Engine.make(state, id, level); }
