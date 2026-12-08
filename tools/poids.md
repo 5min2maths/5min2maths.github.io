@@ -383,3 +383,77 @@ Marge France : 6e 386, 5e 117, 4e 99, 3e 44, 2nde 51, 1re 55, Tle 31 Ko. **Suiss
 
 **Chantier noté pour plus tard (décision du 07.12 soir)** : découper le paquet x (histoires, questions curieuses) pour ne
 charger que les récits de la période.
+
+## Chapitres à la demande (08.12, /entretien ; rapport tools/archive/entretien_chapitres_demande_08-12.md)
+
+Décision de l'enseignant (08.12, « c'est essentiel pour l'app », avant le 20.12) : au premier chargement, une classe ne charge
+que le socle, le chapitre en cours et les chapitres déjà vus ; les autres chapitres sont chargés à la demande.
+
+### Plan (écrit avant le code)
+
+**Mesure de départ** (après les fusions du 08.12, Ko gzip, premier chargement / plafond) : 1re Collège 1'563,8 / 1'564,
+2e 1'631,5 / 1'635, 3e 1'761,1 / 1'763, 4e 1'876,0 / 1'879 ; 9e–11e 1'125,7 / 1'341,4 / 1'452,4 (7 à 8 Ko de marge).
+Contenu propre à une classe et rangé par chapitre (candidats) : morceaux « prête pour le test » 11o (88,5 Ko, 11e),
+12o (84,5, 1re), 13o (55,6, 2e), 14o (25,1, 3e), 15o (25,4, 4e) ; formes françaises fr6…fr12 (fr_act.js).
+
+**Frontière socle / chapitre.** Le socle = tout ce qui est chargé aujourd'hui, sauf des morceaux de chapitre qui :
+(1) n'enregistrent que des formes, techniques et compétences de LEURS notions (VARX[id], TECH[id], COMPS[id]) ;
+(2) ne sont lus qu'au tirage d'une question (Engine.build) ou par des écrans multi-chapitres ;
+(3) donnent la même empreinte exécutés APRÈS le lancement de l'app (ordre des sources changé) : contrôle tools/poids.py ordre.
+Le catalogue, les leçons, les prérequis, les registres de notions (NOTIONS, LESSONS, PREREQ) restent au socle : la carte,
+« Mes notions », Engine.catalog, Engine.reprise, la planification des séances ne changent pas.
+
+**Mécanisme** (comme les paquets x et v) :
+- marque `// @chapitre id1 id2 …` dans un morceau de classe (build.py) → morceau = segment propre, notions déclarées ;
+  `// @chapitre -` = retour au morceau ordinaire ; drapeau `CHAPITRES_DEMANDE` (False = construction d'avant) ;
+- chargeur (index.html) : table K (segment → notions) ; avant le premier écran, seulement les chapitres dont une notion est
+  « en classe » (state.now), en préparation (state.prep) ou déjà travaillée (seen > 0) ; `window.loadChap(ids)` /
+  `window.chapOk(ids)` (null = tous les chapitres de la classe) ; **fermeture** : un chapitre n'est jamais exécuté avant un
+  chapitre antérieur qui partage une de ses notions (les formes d'une notion s'enregistrent dans l'ordre des sources : même
+  tirage) ; chargement séquentiel, arrêt au premier échec ; événement « m2m-chap » (cache des formes de Referentiel vidé) ;
+- app (src/app.js, `Chap.need(ids, suite)`) : séance (nextQuestion : notions restantes du programme, couvre les remplacements
+  en cours de séance), leçon d'une notion, carnet « À polir » (notions des erreurs) ; tous les chapitres de la classe pour les
+  écrans multi-chapitres : préparation d'évaluation et Jour J (screenPrep, startPrepTask, onglet Jour J), compétences
+  (screenComps, Mon butin), positionnement / Mathélo (startPlacement), « En ce moment en classe » (exemples de chaque
+  chapitre), La mine, Explorer au hasard ; « Chargement du chapitre… » ; hors ligne sans le chapitre : message, accueil ;
+- filet : Engine.build d'une notion dont le chapitre manque → noté (window.__chapMiss, contrôlé par les tests) et chargé ;
+- sources, dist/ et pages de test : inchangés (fichiers entiers ; window.chapOk absent → Chap.need appelle tout de suite).
+
+**Ce qui lit plusieurs chapitres à la fois** (relevé) : Engine.catalog, Engine.reprise, planSession / planSlots (NOTIONS,
+état : socle, rien à faire) ; préparation / Jour J (qcm.js, sujet.js : Engine.build sur toutes les notions cochées) ;
+carnet ; Me tester / compétences (Referentiel.formsAt : 30 tirages par notion, en cache) ; positionnement (placementPlan) ;
+« En ce moment en classe » (nowSample) ; recherche / Explorer au hasard (screenRandom) ; leçons (une notion) ; défis du
+jour et problème de la semaine (séance). Liens #q-, #l-, #parents, #decouvrir : tout le code (inchangé).
+
+**Budget.** Plafond (mêmes nombres) = premier chargement d'un élève de la classe sans chapitre en cours ni notion
+travaillée. Affiché aussi : « tous chapitres vus » (élève qui a travaillé tous les chapitres ; plus lourd qu'avant du coût du
+découpage, ≈ 1 Ko gzip par chapitre : la compression ne voit plus les répétitions d'un chapitre à l'autre). À DÉCIDER par
+l'enseignant : plafond de « tous chapitres vus » (proposé : mesure du 08.12 + MARGE_KO, même règle que le 06.12).
+
+**Ordre de travail** : 1re Collège (12o, IIFE déjà par chapitre) ; puis 11e (11o, 7 IIFE) ; 2e–4e (13o, 14o, 15o : une IIFE
+chacun, à découper en IIFE successives partageant leurs outils, comme fr_* le 07.12) ; France (fr_act.js). Chaque étape :
+build, tools/poids.py ordre (empreinte après chargement de tous les chapitres = sources ; chaque chapitre ne touche que ses
+notions ; élève avec un chapitre en cours), tests/poids.html, tests/suisse.html sans régénérer la référence,
+tools/test_paquets.py et tools/test_hors_ligne.py (chapitre hors ligne, message sans connexion, préparation, carnet,
+compétences, changement de classe).
+
+### Mesures (08.12, après le découpage ; Ko gzip ; plafonds inchangés = mesure du 06.12 soir + MARGE_KO)
+
+| Classe | Avant (08.12, après fusions) | Après : sans chapitre en cours (plafonné) | Plafond | Reste | Tous chapitres vus (affiché) |
+|---|---|---|---|---|---|
+| 11e | 1'452,4 | 1'386 | 1'460 | 74 | 1'461 (6 chapitres) |
+| 1re Collège | 1'563,8 | 1'482 | 1'564 | 82 | 1'575 (10) |
+| 2e Collège | 1'631,5 | 1'580 | 1'635 | 55 | 1'648 (10) |
+| 3e Collège | 1'761,1 | 1'740 | 1'763 | 23 | 1'768 (6) |
+| 4e Collège | 1'876,0 | 1'855 | 1'879 | 24 | 1'884 (8) |
+| nouvel élève / 9e / 10e | 730,0 / 1'125,7 / 1'341,4 | 732 / 1'128 / 1'344 | 737 / 1'133 / 1'348 | 5 / 5 / 4 | — |
+| 12mp / 13mp / 14mp / 15mp | 1'507,3 / 1'492,7 / 1'886,5 / 2'001,1 | 1'509 / 1'495 / 1'889 / 2'003 | 1'511 / 1'496 / 1'890 / 2'005 | 2 / 1 / 1 / 2 | — |
+| France 6e … Tle | 1'291 … 2'019 | + 2 | inchangés | 22 (3e) à 376 (6e) | — |
+
+Coût fixe pour toutes les classes ≈ 2 Ko (table K du chargeur ≈ 1 Ko, code Chap de l'app). « Tous chapitres vus » : + 7 à
++ 17 Ko par rapport à avant (compression par segment). **À décider** : plafond de « tous chapitres vus » (proposé : mesure du
+08.12 + MARGE_KO). Les MP n'ont plus que 1 à 2 Ko : la fusion des minéraux (agent/app, + 1,7 Ko par classe) les ferait
+dépasser ; piste : découper aussi les morceaux MP en chapitres. France (fr_act.js) : pas encore découpée.
+
+Trouvé en route : HINT_VAR.vol (src/riche_11c.js, 06.12) n'a jamais été actif (HINT_VAR déclaré par engine.js, exécuté après) ;
+chargé à la demande, il s'activait dans la seule version publiée : laissé inactif (HINT_VOL11), à brancher par /contenu.
