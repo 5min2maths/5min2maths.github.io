@@ -1280,3 +1280,5 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .chg-warn b { color: var(--warn); }
 /* 09.12 (rapport de testeur du 08.12 : « Terminer ici » à peine visible après une question longue) : vrai bouton, zone ≥ 44 px, bord et texte contrastés */
 .sess-stop { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1.5px solid var(--blue); background: var(--card); color: var(--blue); font-weight: 700; }
+/* 09.12 : touches trigonométriques dans une étape du pas à pas (cadre plus étroit) : « sin⁻¹ » entier à 360 px */
+.gstep .keypad.k-calc button.k-trig { font-size: .76rem; padding-left: 0; padding-right: 0; letter-spacing: -.02em; }
