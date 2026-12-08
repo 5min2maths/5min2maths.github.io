@@ -1278,3 +1278,5 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 /* 09.12 : avertissement au changement de pays ou de classe (écran « Où en es-tu ? ») */
 .chg-warn { border-color: var(--warn); background: var(--warn-soft); color: var(--ink); }
 .chg-warn b { color: var(--warn); }
+/* 09.12 (rapport de testeur du 08.12 : « Terminer ici » à peine visible après une question longue) : vrai bouton, zone ≥ 44 px, bord et texte contrastés */
+.sess-stop { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1.5px solid var(--blue); background: var(--card); color: var(--blue); font-weight: 700; }
