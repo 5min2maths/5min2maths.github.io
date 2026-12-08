@@ -239,30 +239,13 @@ return QS("Détermine le domaine de définition de " + M("f(x) = \\frac{x + 1}{"
 ],
 };
 
-const PROBS = {
-tradexpr: [
-() => P("Un nombre " + M("x") + " vaut " + M(4) + ".", [["a) Le double de la somme de x et 3", 14], ["b) La somme du double de x et de 3", 11], ["c) Le carré de la différence entre x et 7", 9]], ["Le premier mot dit la dernière opération.", "c) (4 − 7)² = (−3)²."], "a) " + M("2 \\cdot (4 + 3) = 14") + " ; b) " + M("2 \\cdot 4 + 3 = 11") + " ; c) " + M("(4 - 7)^2 = 9") + "."),
-],
-divcrit: [
-() => P("On cherche le nombre " + M("74\\,■\\,■") + " (deux chiffres à trouver).", [["a) Chiffre des unités pour être divisible par 10", 0], ["b) Puis le chiffre des dizaines pour être divisible par 9", 7], ["c) Combien de nombres 74■0 sont divisibles par 3 ?", 3]], ["Par 10 : finit par 0.", "Par 9 : 7 + 4 + ■ + 0 multiple de 9."], "a) 0 ; b) " + M("7 + 4 + 7 = 18") + " ; c) ■ ∈ {1 ; 4 ; 7} : 3 nombres."),
-],
-racenc: [
-() => P("On étudie " + M("\\sqrt{70}") + ".", [["a) Entier juste en dessous", 8], ["b) Entier juste au-dessus", 9], ["c) Combien d'entiers n vérifient 8 < √n < 9 ?", 16]], ["64 < 70 < 81.", "c) de 65 à 80."], "a) 8 ; b) 9 ; c) de 65 à 80 : 16 entiers."),
-],
-ensembles: [
-() => P("A = [−4 ; 6[ et B = ]1 ; 10].", [["a) Nombre d'entiers de A", 10], ["b) Nombre d'entiers de A ∩ B", 4], ["c) Nombre d'entiers de A ∪ B", 15]], ["A : de −4 à 5.", "A ∩ B = ]1 ; 6[ ; A ∪ B = [−4 ; 10]."], "a) 10 ; b) 2, 3, 4, 5 : 4 ; c) de −4 à 10 : 15."),
-],
-domaine: [
-() => P("f(x) = √(x + 3) / (x − 2).", [["a) Plus petite valeur de x permise par la racine", -3], ["b) Valeur interdite par le dénominateur", 2], ["c) Combien d'entiers de [−5 ; 5] sont dans le domaine ?", 8]], ["x + 3 ≥ 0.", "x ≠ 2."], "a) −3 ; b) 2 ; c) −3, −2, −1, 0, 1, 3, 4, 5 : 8."),
-],
-};
+
 
 const ALL = { tradexpr: TE, divcrit: DC, racenc: RC, ensembles: EN, domaine: DO };
 for (const [id, lv] of Object.entries(ALL)) {
 GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
 if (typeof VAR !== "undefined") VAR[id] = {};
 if (typeof PROB !== "undefined") delete PROB[id];
-PROB_EXTRA[id] = PROBS[id];
 }
 Object.assign(HINTS_EXTRA, {
 tradexpr: "Le premier mot de la phrase dit l'opération faite en dernier : « le double de la somme » = 2 · (… + …).",

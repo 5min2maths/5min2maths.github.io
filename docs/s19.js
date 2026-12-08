@@ -836,7 +836,7 @@ traps: [TR(a + b + c, "On ne les additionne pas : chaque choix se combine avec t
 if (n === 10 && k === 4) return null;
 return Qv(x[0] + ". Combien de codes différents existe-t-il ?", v, M(Array(k).fill(n).join(" \\cdot ") + " = " + n + "^" + k + " = " + v) + " codes.",
 { ctx: x[1], guide: [GS("Nombre de choix pour chaque position ?", n, M(n) + " (on peut répéter)."), GS("Nombre de codes : " + M(n + "^" + k) + " = ?", v, M(v) + ".")],
-traps: [TR(n * k, "On ne multiplie pas par le nombre de molettes : chaque molette multiplie les possibilités par " + n + "."), TR(k ** n, "C'est " + n + "^" + k + " : " + k + " positions, " + n + " choix chacune.")] }); },
+traps: [TR(n * k, "On ne multiplie pas par le nombre de molettes : chaque molette multiplie les possibilités par " + n + "."), TR(k ** n, "C'est \\(" + n + "^{" + k + "}\\) : " + k + " positions, " + n + " choix chacune.")] }); },
 () => { const a = R.int(2, 4), b = R.int(3, 5), x = pk([["Pour aller de A à B, il y a " + M(a) + " chemins ; de B à C, il y a " + M(b) + " chemins. Combien de trajets différents de A à C passant par B ?", "chemins", "A → B", "B → C", "trajet"], ["Une glace : on choisit un cornet parmi " + M(a) + " et un parfum parmi " + M(b) + ". Combien de glaces différentes ?", "glaces", "cornet", "parfum", "glace"]]);
 return Qv(x[0], a * b, M(a + " \\cdot " + b + " = " + a * b) + " " + x[1] + ".",
 { ctx: x[4], guide: [GS("Chaque choix de la 1re étape se combine avec chaque choix de la 2e : on multiplie. " + M(a + " \\cdot " + b) + " = ?", a * b, M(a * b) + ".")], traps: [TR(a + b, "Chaque choix de la 1re étape se combine avec chaque choix de la 2e : on multiplie.")] }); },
@@ -896,7 +896,7 @@ return Qv("On lance un dé équilibré à " + M(fc) + " faces numérotées de " 
 "Cas favorables : " + fav.join(", ") + " (" + f + ") sur " + fc + " : " + M(FS(f, fc)) + ".",
 { ctx: "de-" + ev[2], guide: [GS("Combien de faces conviennent ?", f, fav.join(", ") + " : " + M(f) + "."), GS("Probabilité" + FA + " ?", f / fc, M(FS(f, fc)) + ".")],
 traps: [TR(f / 6, "Ce dé a " + fc + " faces, pas 6."), TR(1 / fc, "Plusieurs faces conviennent : compte-les toutes.")] }); },
-() => { const w = pk(["MATHEMATIQUES", "PROBABILITE", "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]), voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
+() => { const w = pk(["MATHEMATIQUES", "PROBABILITE", typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR" ? "FRANCE" : "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]) , voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
 return Qv("On écrit chaque lettre du mot " + w + " sur un carton, et on tire un carton au hasard. Quelle est la probabilité de tirer une voyelle ?" + FA, voy / n,
 M(voy) + " voyelles sur " + M(n) + " lettres : " + M(FS(voy, n)) + ".",
 { ctx: "mot", guide: [GS("Nombre de cartons ?", n, M(n) + "."), GS("Nombre de voyelles (avec les répétitions) ?", voy, M(voy) + "."), GS("Probabilité" + FA + " ?", voy / n, M(FS(voy, n)) + ".")],

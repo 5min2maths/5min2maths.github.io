@@ -243,7 +243,9 @@ return Qv(obj + " " + m[0] + " (" + M(N(m[1]) + u("g/cm^3")) + ") a une masse de
 traps: [TRAP(r6(mass * m[1]), "On cherche un volume : volume = masse ÷ masse volumique."), TRAP(r6(m[1] / mass), "C'est l'inverse : masse divisée par masse volumique.")] }); },
 ],
 2: [
-() => { const L = R.int(7, 12), l = R.int(5, 8), h = pickBy([2.5, 3, 3.5, 4]), V = r6(L * l * h), mass = r6(1.2 * V), c = pickBy([["une salle de classe", "classe"], ["une chambre", "chambre"], ["un local de musique", "musique"]]);
+() => { let L = R.int(7, 12), l = R.int(5, 8), h = pickBy([2.5, 3, 3.5, 4]); const c = pickBy([["une salle de classe", "classe"], ["une pièce", "chambre"], ["un local de musique", "musique"]]);
+if (c[1] === "chambre") { L -= 3; l -= 2; h = h > 3 ? 2.5 : h; }
+const V = r6(L * l * h), mass = r6(1.2 * V);
 return Qv("À 20 °C, l'air a une masse volumique de " + M("1{,}2" + u("kg/m^3")) + ". Quelle est la masse de l'air contenu dans " + c[0] + " de " + Q(L, "m") + " sur " + Q(l, "m") + " et " + Q(h, "m") + " de haut (en kg) ?", mass,
 M("V = " + L + " \\cdot " + l + " \\cdot " + N(h) + " = " + N(V)) + " m³ ; " + M("m = 1{,}2 \\cdot " + N(V) + " = " + N(mass)) + " kg. Plus qu'on ne le pense !",
 { ctx: c[1], fig: FIG.box(L + " m", l + " m", N(h).replace("{,}", ",") + " m"), guide: [GS("Volume de la pièce (en m³) ?", V, M(L + " \\cdot " + l + " \\cdot " + N(h) + " = " + N(V)) + " m³."), GS("Masse de l'air : " + M("m = \\rho \\cdot V") + " ?", mass, M("1{,}2 \\cdot " + N(V) + " = " + N(mass)) + " kg.")],

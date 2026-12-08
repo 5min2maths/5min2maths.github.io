@@ -1,397 +1,200 @@
 
 
 
-(function () {
-const R2 = {
-eq1: ["Équations du 1er degré", "Résoudre, c'est trouver tous les nombres qui rendent l'égalité vraie.",
-"Une équation est une balance : on peut faire la même opération des deux côtés (ajouter, soustraire, multiplier ou diviser par un nombre non nul) sans changer ses solutions. On regroupe les \\(x\\) d'un côté et les nombres de l'autre, puis on divise par le coefficient de \\(x\\), avec son signe. On contrôle en remplaçant \\(x\\) dans l'équation de départ.",
-["\\(6x - 7 = 2x + 5\\), \\(4x = 12\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).", "\\(7 - 2x = 15\\), \\(-2x = 8\\), \\(x = -4\\).", "\\(4x + 1 = 2x + 8\\), \\(2x = 7\\), \\(x = \\frac{7}{2}\\) : la solution peut être une fraction."],
-"Un terme qui « change de côté » change de signe : c'est parce qu'on l'a soustrait (ou ajouté) des deux côtés."],
-eqfrac: ["Parenthèses et fractions", "On se ramène à une équation sans parenthèses ni fractions.",
-"Parenthèses : on développe (ou on divise d'abord les deux membres, si c'est plus simple). Un « − » devant une parenthèse change le signe de chaque terme. Fractions : on multiplie <b>chaque terme</b> des deux membres par le plus petit dénominateur commun ; un « − » devant une fraction porte sur tout son numérateur. Deux fractions égales : produit en croix.",
-["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).", "\\(\\frac{x + 1}{2} - \\frac{x - 3}{3} = 2\\) ; fois 6 : \\(3(x + 1) - 2(x - 3) = 12\\), \\(x = 3\\).", "\\(\\frac{2x - 1}{3} = \\frac{x + 4}{2}\\) ; en croix : \\(2(2x - 1) = 3(x + 4)\\), \\(x = 14\\)."],
-"Quand on multiplie par 6, le nombre seul du membre de droite est aussi multiplié par 6."],
-eqspec: ["Aucune solution, tous les nombres", "Une équation du 1er degré n'a pas toujours une seule solution.",
-"Si, en regroupant, les \\(x\\) disparaissent, il reste une égalité entre deux nombres. Fausse (\\(3 = 5\\)) : aucun nombre ne convient, \\(S = \\varnothing\\). Vraie (\\(0 = 0\\)) : tous les nombres conviennent, \\(S = \\mathbb{R}\\). Si les \\(x\\) ne disparaissent pas, il y a une seule solution, qui peut être \\(0\\).",
-["\\(2x + 3 = 2x + 5\\) donne \\(3 = 5\\) : faux, aucune solution.", "\\(3(x + 2) = 3x + 6\\) donne \\(0 = 0\\) : vrai, tous les nombres.", "\\(5x + 2 = 3x + 2\\) donne \\(2x = 0\\), \\(x = 0\\) : une solution."],
-"« \\(x = 0\\) » est une solution ; « aucune solution » est tout autre chose."],
-formule: ["Transformer une formule", "Isoler une lettre, c'est résoudre une équation dont cette lettre est l'inconnue.",
-"Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés. Si la lettre est au carré et représente une grandeur positive, on termine par une racine carrée.",
-["\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\).", "\\(A = \\pi r^2\\), \\(r^2 = \\frac{A}{\\pi}\\), \\(r = \\sqrt{\\frac{A}{\\pi}}\\)."],
-"Dans \\(v = u + at\\), on soustrait \\(u\\) <b>avant</b> de diviser par \\(a\\) : \\(t = \\frac{v - u}{a}\\)."],
-probeq: ["Mettre un problème en équation", "L'algèbre traduit un énoncé en une équation qu'on sait résoudre.",
-"1. Lire et repérer ce qu'on cherche. 2. Choisir l'inconnue et écrire ce qu'elle représente. 3. Traduire l'énoncé en équation (un dessin ou un tableau aide). 4. Résoudre. 5. Vérifier dans l'énoncé, pas seulement dans l'équation. 6. Répondre par une phrase.",
-["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).", "Prix après 20 % de réduction : 300 CHF, donc \\(0{,}8x = 300\\), \\(x = 375\\) CHF.", "Notes 4 ; 4,5 ; 5 : pour 5 de moyenne avec une 4e note, \\(\\frac{13{,}5 + x}{4} = 5\\), \\(x = 6{,}5\\) : impossible !"],
-"Une solution de l'équation peut ne pas convenir au problème (note supérieure à 6, nombre d'objets non entier, âge négatif)."],
-eq2fact: ["Résoudre en factorisant", "Beaucoup d'équations du 2e degré se résolvent sans formule.",
-"Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\), une (0) si \\(a = 0\\), aucune si \\(a < 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on factorise (mise en évidence, identité remarquable, trinôme) et on annule chaque facteur.",
-["\\(4x^2 = 9\\), \\(x = \\pm\\frac{3}{2}\\).", "\\(x^2 = 5x\\), \\(x(x - 5) = 0\\) : \\(x = 0\\) ou \\(x = 5\\).", "\\(x^2 + 4x = 21\\), \\((x + 7)(x - 3) = 0\\) : \\(x = -7\\) ou \\(x = 3\\)."],
-"Ne divise jamais par \\(x\\) : tu perdrais la solution \\(x = 0\\)."],
-eq2: ["Le produit nul", "Un produit vaut zéro si et seulement si l'un de ses facteurs vaut zéro.",
-"\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\). Un facteur qui ne s'annule jamais (\\(3\\), \\(x^2 + 1\\)) ne donne pas de solution.",
-["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((3x - 1)(x + 4)x = 0\\) : trois solutions, \\(\\frac{1}{3}\\), \\(-4\\) et \\(0\\).", "\\((x - 2)(x + 3) = 6\\) : on développe d'abord, \\(x^2 + x - 12 = 0\\), puis \\((x + 4)(x - 3) = 0\\)."],
-"Seul 0 a cette propriété : \\((x - 2)(x + 3) = 6\\) ne dit pas que \\(x - 2 = 6\\)."],
-eq2disc: ["La formule du 2e degré", "Une méthode qui marche pour toute équation \\(ax^2 + bx + c = 0\\).",
-"On calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\). Si \\(\\Delta = 0\\) : une solution \\(x = \\frac{-b}{2a}\\). Si \\(\\Delta < 0\\) : aucune solution réelle. La somme des solutions vaut \\(-\\frac{b}{a}\\), leur produit \\(\\frac{c}{a}\\).",
-["\\(5x^2 - 4x - 1 = 0\\) : \\(\\Delta = 36\\), \\(x = \\frac{4 \\pm 6}{10}\\), soit \\(1\\) ou \\(-\\frac{1}{5}\\).", "\\(x^2 - 2x + 1 = 0\\) : \\(\\Delta = 0\\), \\(x = 1\\).", "\\(x^2 - 2x - 1 = 0\\) : \\(\\Delta = 8\\), \\(x = 1 \\pm \\sqrt{2}\\)."],
-"On divise par \\(2a\\), et le numérateur commence par \\(-b\\) : si \\(b = -4\\), \\(-b = 4\\)."],
-probeq2: ["Problèmes du 2e degré", "Certains problèmes mènent à une équation qui contient \\(x^2\\).",
-"On pose l'inconnue, on écrit l'équation (aire, Pythagore, produit…), on la ramène à \\(ax^2 + bx + c = 0\\) et on la résout. Puis on garde seulement les solutions qui ont un sens : une longueur ou une durée est positive, une largeur d'allée ne dépasse pas le jardin.",
-["Rectangle de largeur \\(x\\), longueur \\(x + 3\\), aire 40 : \\(x^2 + 3x - 40 = 0\\), \\(x = 5\\) (on écarte \\(-8\\)).", "Deux entiers consécutifs de produit 72 : \\(n(n + 1) = 72\\), \\(n = 8\\)."],
-"L'équation a souvent deux solutions ; le problème n'en garde parfois qu'une."],
-eq3: ["Équations de degré 3", "On se ramène à un produit nul.",
-"On ramène tout à gauche, on met en évidence \\(x\\) (ou \\(x^2\\), ou un groupe), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.",
-["\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\).", "\\(x^3 - 7x^2 + 12x = 0\\), \\(x(x - 3)(x - 4) = 0\\).", "\\(x^3 + 2x^2 - 9x - 18 = (x + 2)(x^2 - 9)\\) : \\(-3\\), \\(-2\\), \\(3\\)."],
-"Diviser par \\(x\\) fait perdre la solution \\(x = 0\\)."],
-bicarre: ["Équations bicarrées", "Une équation en \\(x^4\\) et \\(x^2\\) est du 2e degré « déguisée ».",
-"On pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) : chaque \\(X > 0\\) donne deux solutions \\(\\pm\\sqrt{X}\\), \\(X = 0\\) donne \\(0\\), et \\(X < 0\\) n'en donne aucune.",
-["\\(x^4 - 5x^2 + 4 = 0\\) : \\(X = 1\\) ou \\(X = 4\\), donc \\(x = \\pm 1\\) ou \\(x = \\pm 2\\).", "\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\), donc \\(x = \\pm 1\\)."],
-"Les solutions sont les valeurs de \\(x\\), pas celles de \\(X\\) : il faut revenir à \\(x\\)."],
-eqirr: ["Équations irrationnelles", "L'inconnue est sous une racine carrée.",
-"On isole la racine, on élève les deux membres au carré, on résout, puis on <b>vérifie</b> chaque valeur dans l'équation de départ. Élever au carré peut ajouter des solutions « parasites » : si \\(A^2 = B^2\\), on a \\(A = B\\) ou \\(A = -B\\). Une racine carrée n'est jamais négative.",
-["\\(\\sqrt{x + 3} = 4\\), \\(x + 3 = 16\\), \\(x = 13\\).", "\\(\\sqrt{x + 7} = x + 1\\), au carré \\(x^2 + x - 6 = 0\\) : \\(2\\) convient, \\(-3\\) est parasite (\\(x + 1 = -2 < 0\\))."],
-"\\(\\sqrt{x + 1} = -2\\) n'a aucune solution : une racine n'est jamais négative."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
 
 
-const fr = (v) => { if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v)).replace("-", "−"); for (let d = 2; d <= 60; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "−" : "") + Math.abs(Math.round(v * d)) + "/" + d; return String(+v.toFixed(3)).replace(".", ",").replace("-", "−"); };
-const nb = (v) => String(+(+v).toFixed(3)).replace(".", ",").replace("-", "−");
-const cx = (a) => { const s = fr(Math.abs(a)); return (a < 0 ? "−" : "") + (s === "1" ? "x" : s.includes("/") ? s.replace("/", "x/") : s + "x"); };
-const side = (a, b) => { if (Math.abs(a) < 1e-9 && Math.abs(b) < 1e-9) return "0"; let t = Math.abs(a) > 1e-9 ? cx(a) : ""; if (Math.abs(b) > 1e-9) t += t ? (b < 0 ? " − " : " + ") + fr(Math.abs(b)) : fr(b); return t; };
-const near = (u, v) => Math.abs(u - v) < 1e-9;
-
-
-const balance = (E, opts = {}) => (box, onWin) => {
-let step = 0, k = 1, st, hist;
-const load = () => { if (step >= E.length) return; st = E[step].slice(0, 4); hist = [E[step][4] || side(st[0], st[1]) + " = " + side(st[2], st[3])]; k = 1; };
-load();
-const ops = [["+", "+ k"], ["-", "− k"], ["+x", "+ kx"], ["-x", "− kx"], ["*", "× k"], ["/", "÷ k"]];
-const draw = () => {
-if (step >= E.length) return;
-const [a, b, c, d] = st, gone = near(a, 0) && near(c, 0);
-box.innerHTML = `<div class="act-out">${hist.map((h, i) => (i ? "⇔ " : "") + h).join("<br>")}</div>
-        ${gone ? `<div class="small muted">Plus de x : l'égalité ${fr(b)} = ${fr(d)} est ${near(b, d) ? "vraie" : "fausse"}. Que conclus-tu ?</div><div class="seg"><button type="button" data-c="none">Aucune solution</button><button type="button" data-c="all">Tous les nombres</button></div>`
-: `${actStepper("k", fr(k), "k")}<div class="seg act-ops">${ops.map(([o, l]) => `<button type="button" data-o="${o}">${l.replace("kx", Math.abs(k) === 1 ? (k < 0 ? "(−x)" : "x") : (k < 0 ? "(" + fr(k) + "x)" : fr(k) + "x")).replace("k", k < 0 ? "(" + fr(k) + ")" : fr(k))}</button>`).join("")}</div><div class="small muted">La même opération s'applique aux deux membres.</div>`}`;
-if (!gone) {
-actBindStepper(box, "k", () => k, (v) => { k = v === 0 ? (k > 0 ? -1 : 1) : v; draw(); }, -12, 12);
-box.querySelectorAll("[data-o]").forEach((el) => (el.onclick = () => {
-const o = el.dataset.o;
-if (o === "+") { st[1] += k; st[3] += k; } else if (o === "-") { st[1] -= k; st[3] -= k; }
-else if (o === "+x") { st[0] += k; st[2] += k; } else if (o === "-x") { st[0] -= k; st[2] -= k; }
-else if (o === "*") st = st.map((v) => v * k); else st = st.map((v) => v / k);
-st = st.map((v) => (Math.abs(v - Math.round(v)) < 1e-9 ? Math.round(v) : v));
-hist.push(side(st[0], st[1]) + " = " + side(st[2], st[3])); if (hist.length > 6) hist.splice(1, 1); check();
-}));
-} else box.querySelectorAll("[data-c]").forEach((el) => (el.onclick = () => {
-const ok = (el.dataset.c === "all") === near(st[1], st[3]);
-if (!ok) { $hint(box, "Relis l'égalité qui reste : est-elle vraie ou fausse ?"); return; }
-onWin(step, E[step][5] || (near(st[1], st[3]) ? "0 = 0 est toujours vrai : tous les nombres sont solutions." : "L'égalité est fausse quel que soit x : aucune solution.")); step++; load(); draw();
-}));
-};
-const check = () => {
-const [a, b, c, d] = st;
-const sol = (near(a, 1) && near(b, 0) && near(c, 0)) ? d : (near(c, 1) && near(d, 0) && near(a, 0)) ? b : null;
-if (sol !== null) { onWin(step, E[step][5] || "Solution : x = " + fr(sol) + ".<br>Contrôle-la dans l'équation de départ."); step++; load(); }
-draw();
-};
-draw();
-};
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.start, step = 0; const seen = new Set();
-const draw = () => {
-box.innerHTML = actStepper(o.label || "x", nb(x), "x") + o.show(x, step) + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return; const m = o.wins[step](x, seen); if (m) { onWin(step, m); step++; check(); } };
-draw();
-};
-
-
-const chooser = (D) => (box, onWin) => {
-let step = 0, j = 0;
-const draw = () => {
-if (step >= D.length) return;
-const S = D[step], cur = S[j];
-box.innerHTML = `<div class="act-out">${S.slice(0, j + 1).map((s) => s.f).join("<br>⇔ ")}</div><div class="small muted">${cur.ask}</div>
-        <div class="seg">${cur.ch.map((c, i) => `<button type="button" data-ch="${i}">${c}</button>`).join("")}</div>`;
-box.querySelectorAll("[data-ch]").forEach((el) => (el.onclick = () => {
-if (+el.dataset.ch !== cur.good) { $hint(box, cur.no); return; }
-j++;
-if (j >= S.length - 1) { onWin(step, S[S.length - 1].f + ". " + S[S.length - 1].why); step++; j = 0; }
-draw();
-}));
-};
-draw();
-};
-
-const sq = (v) => nb(v * v);
-Object.assign(ACTIVE, {
-eq1: {
-predict: { q: "Dans 3x + 5 = 20, on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?", choices: ["On soustrait 5 des deux côtés", "On efface le 5", "On divise par 5"], good: 0, why: "Une équation est une balance : on retire 5 des deux plateaux, 3x = 15. Le 5 ne « saute » pas : il est soustrait des deux côtés." },
-defis: ["Résous 3x + 5 = 20 en choisissant k et l'opération.", "Résous 5x − 3 = 2x + 9 : commence par les x.", "Résous 7 − 2x = 15 (attention au signe de −2x)."],
-play: balance([[3, 5, 0, 20], [5, -3, 2, 9], [-2, 7, 0, 15]]),
-},
-eqfrac: {
-
-retiens: { regle: "Fractions : on multiplie chaque terme des deux membres par le plus petit dénominateur commun (un multiple de tous les dénominateurs). Un nombre seul est lui aussi multiplié. Il reste une équation sans fraction, qu'on résout.", exemple: ["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).", "\\(\\frac{x}{4} - 1 = \\frac{x}{6}\\) ; fois 12 : \\(3x - 12 = 2x\\), \\(x = 12\\).", "\\(\\frac{x + 1}{2} = \\frac{x - 3}{3} + 2\\) ; fois 6 : \\(3(x + 1) = 2(x - 3) + 12\\), \\(x = 3\\)."] },
-predict: { q: "Pour faire disparaître les fractions de x/2 + x/3 = 5, on multiplie les deux membres par…", choices: ["5", "6", "2 + 3"], good: 1, why: "6 est un multiple de 2 et de 3 : 6 · x/2 = 3x et 6 · x/3 = 2x. Et le 5 devient 30." },
-defis: ["Résous x/2 + x/3 = 5 : multiplie d'abord par 6.", "Résous x/4 − 1 = x/6.", "Résous (x + 1)/2 = (x − 3)/3 + 2."],
-play: balance([[1 / 2 + 1 / 3, 0, 0, 5, "x/2 + x/3 = 5"], [1 / 4, -1, 1 / 6, 0, "x/4 − 1 = x/6"], [1 / 2, 1 / 2, 1 / 3, 1, "(x + 1)/2 = (x − 3)/3 + 2"]]),
-},
-eqspec: {
-predict: { q: "3x + 1 = 3x + 4 : combien de solutions ?", choices: ["Une : x = 0", "Aucune", "Une infinité"], good: 1, why: "Quel que soit x, le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
-defis: ["Résous 2x + 3 = 2x + 5.", "Résous 3(x + 1) = 3x + 3.", "Résous 4x + 1 = x + 1 (attention : les x ne disparaissent pas)."],
-play: balance([[2, 3, 2, 5], [3, 3, 3, 3, "3(x + 1) = 3x + 3"], [4, 1, 1, 1, "4x + 1 = x + 1", "x = 0 : c'est une vraie solution, pas « aucune solution »."]]),
-},
-formule: {
-
-retiens: { regle: "Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés.", exemple: ["\\(P = 4c\\), \\(c = \\frac{P}{4}\\).", "\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\)."], piege: "Dans \\(A = \\frac{(B + b)h}{2}\\), on défait d'abord \\(: 2\\) et \\(\\cdot h\\), puis on soustrait \\(b\\) en dernier." },
-predict: { q: "Dans v = d/t, pour isoler t, la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "t est au dénominateur : on le fait remonter en multipliant par t, v · t = d ; puis on divise par v." },
-defis: ["Isole c dans P = 4c.", "Isole t dans v = d/t.", "Isole B dans A = (B + b) · h / 2."],
-play: chooser([
-[{ f: "P = 4c", ask: "Que fais-tu des deux côtés ?", ch: ["÷ 4", "− 4", "× 4"], good: 0, no: "c est multiplié par 4 : on défait une multiplication par une division." }, { f: "c = P/4", why: "On a défait « × 4 »." }],
-[{ f: "v = d/t", ask: "Première opération ?", ch: ["÷ t", "× t", "− d"], good: 1, no: "t est au dénominateur : on multiplie par t pour le faire remonter." }, { f: "v · t = d", ask: "Et maintenant ?", ch: ["÷ v", "× v", "− v"], good: 0, no: "t est multiplié par v : on divise par v." }, { f: "t = d/v", why: "On défait de l'extérieur vers l'intérieur." }],
-[{ f: "A = (B + b) · h / 2", ask: "Première opération ?", ch: ["− b", "× 2", "÷ h"], good: 1, no: "Commence par l'extérieur : la division par 2." }, { f: "2A = (B + b) · h", ask: "Ensuite ?", ch: ["÷ h", "− b", "÷ 2"], good: 0, no: "La parenthèse est multipliée par h : divise par h." }, { f: "2A/h = B + b", ask: "Enfin ?", ch: ["+ b", "− b", "÷ b"], good: 1, no: "On a B + b : on retire b." }, { f: "B = 2A/h − b", why: "Trois opérations défaites, dans l'ordre inverse." }],
-]),
-},
-probeq: {
-
-retiens: { exemple: ["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).", "Somme 75 : \\(3n + 3 = 75\\), \\(n = 24\\) (24, 25, 26).", "Quatre consécutifs de somme 98 : \\(4n + 6 = 98\\), \\(n = 23\\)."], piege: "Écris ce que représente l'inconnue : ici \\(n\\) est le plus petit, celui du milieu est \\(n + 1\\)." },
-predict: { q: "Trois entiers consécutifs ont pour somme 36. Le plus petit est…", choices: ["12", "11", "10"], good: 1, why: "n + (n + 1) + (n + 2) = 3n + 3 = 36, donc n = 11 : 11 + 12 + 13 = 36. 12 est celui du milieu." },
-defis: ["Trouve trois entiers consécutifs de somme 48.", "Trouve trois entiers consécutifs de somme 75.", "Avec 4 nombres : trouve quatre entiers consécutifs de somme 98."],
-play(box, onWin) {
-let n = 10, k = 3, step = 0;
-const draw = () => {
-const L = Array.from({ length: k }, (_, i) => n + i), S = L.reduce((a, b) => a + b, 0);
-box.innerHTML = `<div class="seg">${[3, 4].map((v) => `<button type="button" data-k="${v}" aria-pressed="${v === k}">${v} nombres</button>`).join("")}</div>${actStepper("n (le plus petit)", n, "n")}
-            <div class="act-out">${L.join(" + ")} = <b>${S}</b><br><span class="small muted">en écriture littérale : ${k}n + ${k === 3 ? 3 : 6} = ${k} · ${n} + ${k === 3 ? 3 : 6}</span></div>`;
-actBindStepper(box, "n", () => n, (v) => { n = v; draw(); check(); }, 1, 60);
-box.querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => { k = +el.dataset.k; draw(); check(); }));
-};
-const T = [[3, 48, "3n + 3 = 48 ⇔ 3n = 45 ⇔ n = 15."], [3, 75, "3n + 3 = 75 ⇔ n = 24 : l'équation évite de tâtonner."], [4, 98, "4n + 6 = 98 ⇔ 4n = 92 ⇔ n = 23."]];
-const check = () => { if (step < 3) { const [kk, S, m] = T[step]; if (k === kk && kk * n + (kk === 3 ? 3 : 6) === S) { onWin(step, m); step++; } } };
-draw();
-},
-},
-eq2fact: {
-
-retiens: { regle: "Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on met en évidence et on annule chaque facteur.", exemple: ["\\(x^2 = 16\\), \\(x = 4\\) ou \\(x = -4\\).", "\\(x^2 = 3x\\), \\(x(x - 3) = 0\\) : \\(x = 0\\) ou \\(x = 3\\)."] },
-predict: { q: "x² = 3x : combien de solutions ?", choices: ["Une : x = 3", "Deux : 0 et 3", "Aucune"], good: 1, why: "0² = 3 · 0 = 0 et 3² = 3 · 3 = 9 : deux solutions. Diviser par x aurait fait perdre x = 0." },
-defis: ["Trouve un nombre x tel que x² = 3x.", "Trouves-en un autre !", "Mode x² = 16 : trouve la solution négative."],
-play: hunt({ start: 1, min: -6, max: 6, show: (x, st) => st < 2
-? `<div class="act-out">Équation : x² = 3x<br>Membre de gauche : x² = (${nb(x)})² = <b>${sq(x)}</b><br>Membre de droite : 3x = 3 · (${nb(x)}) = <b>${nb(3 * x)}</b><br>${x * x === 3 * x ? "<b>Égaux ✓</b>" : "Pas égaux"}</div>`
-: `<div class="act-out">Nouvelle équation : x² = 16<br>x² = (${nb(x)})² = <b>${sq(x)}</b><br>${x * x === 16 ? "<b>Égal à 16 ✓</b>" : "Pas égal à 16"}</div>`, note: "Change x avec − et + ; compare les deux membres.",
-wins: [(x, s) => (x * x === 3 * x ? (s.add(x), "x = " + nb(x) + " : " + sq(x) + " = " + nb(3 * x) + ".") : null), (x, s) => (x * x === 3 * x && !s.has(x) ? "Deux solutions : 0 et 3. x(x − 3) = 0." : null), (x) => (x === -4 ? "x = −4 : (−4)² = 16. x² = 16 a deux solutions, ±4." : null)] }),
-},
-eq2: {
-
-retiens: { regle: "\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\).", exemple: ["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((x - 2)(x + 5) = -6\\) : on développe d'abord, \\(x^2 + 3x - 4 = 0\\), puis \\((x + 4)(x - 1) = 0\\)."] },
-predict: { q: "(x − 2)(x + 5) = 0. Une solution est…", choices: ["x = −2", "x = 2", "x = 5"], good: 1, why: "Si x = 2, le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est x = −5." },
-defis: ["Trouve un x qui rend (x − 2)(x + 5) nul.", "Trouve l'autre.", "Trouve un x tel que (x − 2)(x + 5) = −6."],
-play: hunt({ start: 0, min: -8, max: 6, show: (x) => `<div class="act-out">(${nb(x)} − 2) · (${nb(x)} + 5) = ${nb(x - 2)} · ${nb(x + 5)} = <b>${nb((x - 2) * (x + 5))}</b></div>`,
-wins: [(x, s) => ((x - 2) * (x + 5) === 0 ? (s.add(x), "x = " + nb(x) + " : un facteur vaut 0, donc le produit aussi.") : null), (x, s) => ((x - 2) * (x + 5) === 0 && !s.has(x) ? "Les deux solutions : 2 et −5, une par facteur." : null), (x) => ((x - 2) * (x + 5) === -6 ? "x = " + nb(x) + " convient, mais ni x − 2 ni x + 5 ne vaut −6 : le produit nul ne marche qu'avec 0. Il faut développer : x² + 3x − 4 = 0, soit x = 1 ou x = −4." : null)] }),
-},
-eq2disc: {
-
-plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "x = (4 + 8) ÷ 2 = 6. Ici b = −4, donc −b = 4, et √64 = 8.", no: "−b = 4, √Δ = 8 et 2a = 2." },
-{ d: "Et la plus petite solution ?", ans: -2, ok: "x = (4 − 8) ÷ 2 = −2. Vérification : 4 + 8 − 12 = 0.", no: "Prends le signe − devant √Δ." }],
-
-retiens: { regle: "Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).", exemple: ["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).", "\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.", "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."], piege: "Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)." },
-predict: { q: "x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4." },
-defis: ["Choisis c pour que l'équation ait exactement une solution.", "Choisis c pour qu'elle n'en ait aucune.", "Choisis c négatif : combien de solutions ?"],
-play(box, onWin) {
-let c = 1, step = 0;
-const draw = () => {
-const D = 16 - 4 * c, n = D > 0 ? 2 : D === 0 ? 1 : 0, W = 300, H = 150, gx = (x) => 150 + (x - 2) * 34, gy = (y) => 110 - y * 9;
-let p = ""; for (let x = -2; x <= 6.01; x += 0.1) p += (p ? " L" : "M") + gx(x).toFixed(1) + "," + Math.max(-20, gy(x * x - 4 * x + c)).toFixed(1);
-const sols = D > 0 ? [2 - Math.sqrt(D) / 2, 2 + Math.sqrt(D) / 2] : D === 0 ? [2] : [];
-box.innerHTML = actStepper("c", c, "c") + `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="parabole"><line x1="0" y1="${gy(0)}" x2="${W}" y2="${gy(0)}" class="f-line"/><path d="${p}" class="f-line" fill="none" stroke-width="2"/>${sols.map((s) => `<circle cx="${gx(s)}" cy="${gy(0)}" r="5" class="f-dot"/>`).join("")}</svg>
-            <div class="act-out">Δ = 16 − 4 · ${nb(c)} = <b>${nb(D)}</b><br>Nombre de solutions : <b>${n}</b>${sols.length ? "<br>x ≈ " + sols.map((s) => nb(+s.toFixed(2))).join(" ; x ≈ ") : ""}</div>`;
-actBindStepper(box, "c", () => c, (v) => { c = v; draw(); check(); }, -8, 10);
-};
-const check = () => {
-const D = 16 - 4 * c;
-if (step === 0 && D === 0) { onWin(0, "c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)²."); step = 1; }
-else if (step === 1 && D < 0) { onWin(1, "c = " + c + " : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle."); step = 2; }
-else if (step === 2 && c < 0) { onWin(2, "Si c < 0, −4c > 0 donc Δ > 0 : toujours deux solutions."); step = 3; }
-};
-draw();
-},
-},
-probeq2: {
-
-
-
-retiens: { regle: "Méthode en 4 étapes : <b>1.</b> choisis l'inconnue (ici la largeur \\(x\\)) ; <b>2.</b> traduis l'énoncé en équation (aire = largeur · longueur : \\(x(x + 3) = 40\\)) ; <b>3.</b> ramène à « … = 0 » et résous (factorisation ou \\(\\Delta\\)) ; <b>4.</b> garde seulement les solutions qui ont un sens : une longueur est positive.",
-exemple: ["Aire 40 : \\(x(x + 3) = 40\\), donc \\(x^2 + 3x - 40 = 0\\), soit \\((x - 5)(x + 8) = 0\\) : \\(x = 5\\) ou \\(x = -8\\). Une largeur est positive : \\(x = 5\\), le rectangle mesure 5 sur 8.", "Aire 70 : \\(x^2 + 3x - 70 = 0\\), soit \\((x - 7)(x + 10) = 0\\) : on garde \\(x = 7\\) (rectangle 7 sur 10) et on écarte \\(-10\\)."] },
-predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive." },
-defis: ["Trouve la largeur pour une aire de 40.", "Trouve la largeur pour une aire de 70.", "Et pour une aire de 28 ?"],
-play: hunt({ start: 2, min: 1, max: 12, label: "largeur x", show: (x) => `<svg class="fig" viewBox="0 0 320 ${Math.round(20 + x * 9)}" role="img" aria-label="rectangle"><rect x="10" y="10" width="${(x + 3) * 18}" height="${x * 9}" class="f-shape"/></svg><div class="act-out">Largeur ${nb(x)}, longueur ${nb(x + 3)}<br>Aire : ${nb(x)} · ${nb(x + 3)} = <b>${nb(x * (x + 3))}</b></div>`,
-wins: [(x) => (x * (x + 3) === 40 ? "x = 5 : 5 · 8 = 40. L'équation x(x + 3) = 40 s'écrit x² + 3x − 40 = 0, soit (x − 5)(x + 8) = 0 : x = 5 ou x = −8, et une largeur négative est écartée." : null), (x) => (x * (x + 3) === 70 ? "x = 7 : 7 · 10 = 70. Équation : x² + 3x − 70 = 0, soit (x − 7)(x + 10) = 0 ; on écarte −10." : null), (x) => (x * (x + 3) === 28 ? "x = 4 : x² + 3x − 28 = 0, soit (x − 4)(x + 7) = 0 ; on écarte −7." : null)] }),
-},
-eq3: {
-
-retiens: { regle: "On ramène tout à gauche, on met en évidence \\(x\\), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.", exemple: ["\\(x^3 - 4x = 0\\), \\(x(x - 2)(x + 2) = 0\\) : \\(-2\\), \\(0\\), \\(2\\).", "\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\)."] },
-predict: { q: "x³ − 4x = 0 : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "x(x − 2)(x + 2) = 0 : trois facteurs, trois solutions : −2, 0 et 2." },
-defis: ["Trouve une solution positive de x³ − 4x = 0.", "Trouve une solution négative.", "Trouve la troisième."],
-play: hunt({ start: 1, min: -4, max: 4, show: (x) => `<div class="act-out">${nb(x)}³ − 4 · ${nb(x)} = ${nb(x ** 3)} − ${nb(4 * x).replace("−", "(−") + (x < 0 ? ")" : "")} = <b>${nb(x ** 3 - 4 * x)}</b></div>`,
-wins: [(x) => (x > 0 && x ** 3 === 4 * x ? "x = 2 : 8 − 8 = 0." : null), (x) => (x < 0 && x ** 3 === 4 * x ? "x = −2 : −8 + 8 = 0." : null), (x) => (x === 0 ? "x = 0 : x(x − 2)(x + 2) = 0 a trois solutions." : null)] }),
-},
-bicarre: {
-predict: { q: "x⁴ − 5x² + 4 = 0. Si l'on pose X = x², l'équation devient…", choices: ["X² − 5X + 4 = 0", "X⁴ − 5X + 4 = 0", "X − 5X + 4 = 0"], good: 0, why: "x⁴ = (x²)² = X². C'est une équation du 2e degré en X : X = 1 ou X = 4." },
-defis: ["Trouve une solution x de x⁴ − 5x² + 4 = 0.", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
-play: hunt({ start: 0, min: -3, max: 3, show: (x) => `<div class="act-out">X = x² = <b>${sq(x)}</b><br>X² − 5X + 4 = ${sq(x * x)} − ${nb(5 * x * x)} + 4 = <b>${nb(x ** 4 - 5 * x * x + 4)}</b><br>${x ** 4 - 5 * x * x + 4 === 0 ? "<b>Solution ✓</b>" : "Pas une solution"}</div>`, note: "Chaque valeur de X positive donne deux x opposés.",
-wins: [(x, s) => (x ** 4 - 5 * x * x + 4 === 0 ? (s.add(x), "x = " + nb(x) + " : X = " + sq(x) + ".") : null), (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return [...s].some((u) => Math.abs(u) !== Math.abs(x)) && x ** 4 - 5 * x * x + 4 === 0 ? "Deux valeurs de X : 1 et 4." : null; }, (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return s.size === 4 ? "Quatre solutions : −2, −1, 1, 2 (X = 1 et X = 4 en donnent deux chacune)." : null; }] }),
-},
-eqirr: {
-predict: { q: "√(x + 3) = x − 3. En élevant au carré, on trouve x = 6 ou x = 1. Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : √4 = 2, mais x − 3 = −2. Une racine n'est jamais négative : 1 est une solution « parasite »." },
-defis: ["Trouve x tel que √(x + 7) = x + 1.", "Trouve un x tel que les carrés soient égaux mais pas les deux membres.", "Trouve x tel que √(x + 7) = 4."],
-play: hunt({ start: 0, min: -7, max: 12, show: (x) => `<div class="act-out">Membre de gauche : √(x + 7) = <b>${nb(+Math.sqrt(x + 7).toFixed(3))}</b><br>Membre de droite : x + 1 = <b>${nb(x + 1)}</b><br><span class="small muted">Au carré, à gauche : x + 7 = ${nb(x + 7)}<br>Au carré, à droite : (x + 1)² = ${sq(x + 1)}</span></div>`,
-wins: [(x) => (Math.sqrt(x + 7) === x + 1 ? "x = 2 : √9 = 3 = 2 + 1." : null), (x) => (x + 7 === (x + 1) ** 2 && Math.sqrt(x + 7) !== x + 1 ? "x = −3 : 4 = 4 au carré, mais √4 = 2 ≠ −2. Le carré a « oublié » le signe : on vérifie toujours." : null), (x) => (Math.sqrt(x + 7) === 4 ? "x = 9 : x + 7 = 16." : null)] }),
-},
-});
-})();
 
 
 
 
 (function () {
-const R2 = {
-sys2: ["Systèmes de deux équations", "Résoudre un système, c'est trouver le couple \\((x \\,;\\, y)\\) qui vérifie les deux équations à la fois.",
-"Substitution : on isole une inconnue dans une équation et on la remplace dans l'autre. Combinaison : on multiplie les équations pour que l'addition (ou la soustraction) fasse disparaître une inconnue. On termine en calculant l'autre inconnue et en vérifiant dans les <b>deux</b> équations.",
-["\\(\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}\\) : en additionnant, \\(2x = 12\\), \\(x = 6\\), \\(y = 4\\).", "\\(\\begin{cases} y = 2x + 1 \\\\ 3x + y = 11 \\end{cases}\\) : \\(3x + 2x + 1 = 11\\), \\(x = 2\\), \\(y = 5\\)."],
-"La réponse est un couple : x d'abord, puis y."],
-sysprob: ["Problèmes à deux inconnues", "Deux informations, deux inconnues : un système.",
-"1. Nommer les deux inconnues (et écrire ce qu'elles représentent). 2. Écrire une équation par information. 3. Résoudre. 4. Vérifier dans l'énoncé et répondre par une phrase.",
-["35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules.", "Avec le courant : \\(v + c = 20\\) ; contre : \\(v - c = 14\\) ; donc \\(v = 17\\), \\(c = 3\\)."],
-"Vérifie que la solution a un sens : un nombre d'animaux est entier et positif."],
-sysgraph: ["Systèmes et droites", "Chaque équation d'un système 2 × 2 est une droite ; la solution est leur point commun.",
-"Droites sécantes (pentes différentes) : une solution. Droites parallèles distinctes (même pente, ordonnées à l'origine différentes) : aucune solution. Droites confondues (équations proportionnelles) : une infinité de solutions.",
-["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.", "\\(2x + 3y = 6\\) et \\(4x + 6y = 12\\) : confondues, une infinité.", "\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."],
-"Compare les pentes après avoir isolé y dans chaque équation."],
-sys3: ["Systèmes de trois équations", "On ramène le système à un système 2 × 2, puis à une équation.",
-"On élimine une inconnue en combinant deux paires de lignes ; on résout le système 2 × 2 obtenu ; on remonte pour trouver la troisième inconnue. Un système « en escalier » (triangulaire) se résout directement de bas en haut.",
-["\\(\\begin{cases} x + y + z = 6 \\\\ y + z = 5 \\\\ z = 2 \\end{cases}\\) : \\(z = 2\\), \\(y = 3\\), \\(x = 1\\).", "Astuce quand chaque ligne est la somme de deux inconnues : \\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\). On additionne les trois lignes : \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\). On retranche chaque ligne de 12 : \\(z = 12 - 7 = 5\\), \\(x = 12 - 9 = 3\\), \\(y = 12 - 8 = 4\\)."],
-"Garde l'ordre (x ; y ; z) dans la réponse."],
-affine: ["Fonctions affines", "\\(f(x) = ax + b\\) : une droite de pente \\(a\\) et d'ordonnée à l'origine \\(b\\).",
-"La pente se calcule avec deux points : \\(a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}\\). L'ordonnée à l'origine est \\(b = f(0)\\), ou \\(b = f(x_1) - a x_1\\). Deux droites parallèles ont la même pente.",
-["\\(f(1) = 5\\), \\(f(3) = 9\\) : \\(a = \\frac{4}{2} = 2\\), \\(b = 3\\), \\(f(x) = 2x + 3\\).", "Taxi : 6 CHF + 3 CHF/km : \\(f(x) = 3x + 6\\)."],
-"La pente est (différence des images) ÷ (différence des x), dans le même ordre en haut et en bas."],
-affzero: ["Zéro et signe", "Une fonction affine change de signe une seule fois, en son zéro.",
-"Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse. Pour \\(f(x) > g(x)\\), on étudie le signe de \\(f(x) - g(x)\\).",
-["\\(f(x) = 2x - 6\\) : zéro 3, \\(f(x) > 0\\) pour \\(x > 3\\).", "\\(f(x) = -3x + 12\\) : zéro 4, \\(f(x) > 0\\) pour \\(x < 4\\)."],
-"En divisant par un nombre négatif, on retourne le sens de l'inégalité."],
-sysineq: ["Systèmes d'inéquations", "Toutes les conditions doivent être vraies en même temps.",
-"On résout chaque inéquation, on représente les solutions sur une même droite graduée et on garde la partie commune (l'intersection). Crochet fermé pour ≤ et ≥ (borne comprise), ouvert pour < et >. Si les parties ne se chevauchent pas : aucune solution.",
-["\\(x > 2\\) et \\(x \\le 5\\) : \\(S = \\,]2 \\,;\\, 5]\\).", "\\(-2x > 4\\) donne \\(x < -2\\) (sens retourné).", "\\(x < 1\\) et \\(x > 4\\) : \\(S = \\varnothing\\)."],
-"On garde la partie commune, pas la réunion des deux."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
+if (typeof VARX === "undefined") return;
+const pk = (a) => a[Math.floor(R.rand() * a.length)];
+const ri = (a, b) => R.int(a, b);
+const sg = (v) => (v < 0 ? " - " + -v : " + " + v);
 
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const pT = (cs, v = "x") => { const n = cs.length - 1; let s = ""; cs.forEach((c, i) => { if (!c) return; const e = n - i, a = Math.abs(c), m = e === 0 ? String(a) : (a === 1 ? "" : a) + v + (e > 1 ? "^{" + e + "}" : ""); s += s ? (c < 0 ? " - " : " + ") + m : (c < 0 ? "-" : "") + m; }); return s || "0"; };
+const pE = (cs, v = "x") => { const n = cs.length - 1, t = []; cs.forEach((c, i) => { if (!c) return; const e = n - i; t.push("(" + c + ")" + (e ? "*" + v + (e > 1 ? "^" + e : "") : "")); }); return t.join("+") || "0"; };
+const mul = (p, q) => { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => (r[i + j] += a * b))); return r; };
+const addP = (p, q) => { const n = Math.max(p.length, q.length), P = Array(n - p.length).fill(0).concat(p), Q = Array(n - q.length).fill(0).concat(q); return P.map((a, i) => a + Q[i]); };
+const trim = (p) => { while (p.length > 1 && p[0] === 0) p = p.slice(1); return p; };
+const bT = (a, b, v = "x") => "(" + pT([a, b], v) + ")";
+const QX = (q, expr, sol, o = {}) => ({ q, spec: Object.assign({ kind: "expr", expr, form: o.form || "reduced" }, o.minFactors ? { minFactors: o.minFactors } : {}), sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: o.canon });
+const Qv = (q, value, sol, o = {}) => ({ q, spec: { kind: "value", value }, sol, guide: o.guide, traps: (o.traps || []).filter((t) => Math.abs(t.v - value) > 1e-9), ctx: o.ctx, co: [12] });
+const GX = (ask, expr, sol, form) => ({ ask, spec: { kind: "expr", expr, form: form || "reduced" }, sol });
+const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
+const hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return Object.assign(q, { co: [12] }); } return null; };
+const L12 = {}, T12 = {}, C12L = {};
+const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) { q.co = [12]; return q; } } return GEN[id](lv); }; };
 
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = null, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1);
-box.innerHTML = (actAnswerHtml(o.label || "Ta réponse")) + o.show(x, s);
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule."); };
-actAnswerBind(box, go);
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (x !== null && Math.abs(x - target) < 1e-9 ? msg : "");
 
-const plot = (fs, v, opts = {}) => { const X = (x) => 160 + x * 18, Y = (y) => 110 - y * 12; let g = "";
-for (let k = -8; k <= 8; k++) g += `<line x1="${X(k)}" y1="10" x2="${X(k)}" y2="210" class="f-grid"/>`;
-for (let k = -8; k <= 8; k++) g += `<line x1="16" y1="${Y(k)}" x2="304" y2="${Y(k)}" class="f-grid"/>`;
-g += `<line x1="16" y1="${Y(0)}" x2="304" y2="${Y(0)}" class="f-line"/><line x1="${X(0)}" y1="10" x2="${X(0)}" y2="210" class="f-line"/>`;
-fs.forEach((f, i) => { g += `<line x1="${X(-8)}" y1="${Y(f(-8))}" x2="${X(8)}" y2="${Y(f(8))}" class="${i ? "f-line" : "f-accent"}" stroke-width="2.4" clip-path="inset(0)"/>`; });
-if (v !== null && v !== undefined && Math.abs(v) <= 8) { g += `<line x1="${X(v)}" y1="10" x2="${X(v)}" y2="210" class="f-line" stroke-dasharray="4 4"/>`; fs.forEach((f) => { const y = f(v); if (Math.abs(y) <= 8.5) g += `<circle cx="${X(v)}" cy="${Y(y)}" r="4.5" class="f-dot"/>`; }); }
-(opts.pts || []).forEach(([a, b]) => (g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>`));
-return svg(320, 220, `<clipPath id="pcs"><rect x="16" y="10" width="288" height="200"/></clipPath><g clip-path="url(#pcs)">${g}</g>`, "repère"); };
+const crochets3 = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 6), b = ri(2, 5), c = ri(2, 9), d = ri(2, 5), e = ri(2, 4), f = ri(2, 6), kx = a - (b + d - 1 - e), k0 = -(e * f - c); if (!kx || !k0) continue;
+return QX("Réduis : " + M(a + "x - \\left[" + b + "x - (" + c + " - " + d + "x) - \\left(x - " + e + "(" + f + " - x)\\right)\\right]"), pE([kx, k0]),
+"De l'intérieur vers l'extérieur : " + M("x - " + e + "(" + f + " - x) = " + pT([1 + e, -e * f])) + " ; crochet " + M(b + "x - " + c + " + " + d + "x - (" + pT([1 + e, -e * f]) + ") = " + pT([b + d - 1 - e, e * f - c])) + " ; " + M(a + "x - (" + pT([b + d - 1 - e, e * f - c]) + ") = " + pT([kx, k0])) + ".",
+{ ctx: "crochets3", canon: pT([kx, k0]), guide: [GX("Parenthèse intérieure " + M("x - " + e + "(" + f + " - x)"), pE([1 + e, -e * f]), M(pT([1 + e, -e * f])) + "."), GX("Crochet réduit", pE([b + d - 1 - e, e * f - c]), M(pT([b + d - 1 - e, e * f - c])) + "."), GX("Résultat", pE([kx, k0]), M(pT([kx, k0])) + ".")],
+traps: [{ e: pE([a - (b - d - 1 - e), -(e * f + c)]), m: "Un « − » devant une parenthèse change TOUS les signes à l'intérieur." }] }); } return null; };
+const monomeQuot2 = () => { for (let t = 0; t < 40; t++) { const p = ri(2, 6), m = ri(1, 3), n = ri(1, 2), q = pk([-3, -2, 2, 3]), r = ri(1, 2), s = 1, dd = pk([2, 3, 4, 6]), u = ri(1, 3), w = ri(1, 2);
+const C = (p * q * q) / dd, A = m + 2 * r - u, B = n + 2 * s - w; if (!Number.isInteger(C) || A < 1 || B < 1 || Math.abs(C) === 1) continue;
+const mono = (c, x, y) => (c === 1 ? "" : c === -1 ? "-" : c) + "a" + (x > 1 ? "^{" + x + "}" : "") + (y ? "b" + (y > 1 ? "^{" + y + "}" : "") : ""), monoE = (c, x, y) => c + "*a^" + x + (y ? "*b^" + y : "");
+return QX("Simplifie (" + M("a") + " et " + M("b") + " non nuls) : " + M("\\frac{" + mono(p, m, n) + " \\cdot (" + mono(q, r, s) + ")^2}{" + mono(dd, u, w) + "}"), monoE(C, A, B),
+M("(" + mono(q, r, s) + ")^2 = " + mono(q * q, 2 * r, 2 * s)) + " ; numérateur " + M(mono(p * q * q, m + 2 * r, n + 2 * s)) + " ; on divise : " + M(mono(C, A, B)) + ".",
+{ ctx: "monome-quot2", canon: mono(C, A, B), guide: [GX("Carré " + M("(" + mono(q, r, s) + ")^2"), monoE(q * q, 2 * r, 2 * s), M(mono(q * q, 2 * r, 2 * s)) + "."), GX("Résultat", monoE(C, A, B), M(mono(C, A, B)) + ".")],
+traps: [{ e: monoE((p * q * 2) / dd, A, B), m: "Le carré porte aussi sur le coefficient : " + M(q + "^2 = " + q * q) + "." }] }); } return null; };
+const epreuveDev = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 4), b = R.nz(-3, 3), c = ri(1, 4), d = ri(2, 4), k = pk([2, 3, -2]), e = R.nz(-4, 4);
+const P1 = mul([a, b], [-d, c]), P2 = mul([k], mul([1, e], [1, e])), S = trim(addP(P1, P2)); if (S.some((x) => Math.abs(x) > 60) || S.length < 2) continue;
+return QX("Développe et réduis : " + M(bT(a, b) + "(" + c + " - " + d + "x) " + (k < 0 ? "- " + -k : "+ " + k) + "(" + pT([1, e]) + ")^2"), pE(S),
+M(bT(a, b) + "(" + c + " - " + d + "x) = " + pT(P1)) + " ; " + M((k < 0 ? "-" + -k : k) + "(" + pT([1, e]) + ")^2 = " + k + "(" + pT([1, 2 * e, e * e]) + ") = " + pT(P2)) + " ; somme : " + M(pT(S)) + ".",
+{ ctx: "epreuve-dev", canon: pT(S), guide: [GX("Premier produit", pE(P1), M(pT(P1)) + "."), GX("Deuxième terme", pE(P2), M(pT(P2)) + "."), GX("Somme réduite", pE(S), M(pT(S)) + ".")],
+traps: [{ e: pE(trim(addP(P1, [k, 0, k * e * e]))), m: "Le carré d'une somme a un double produit : " + M("(x" + sg(e) + ")^2 = x^2" + sg(2 * e) + "x + " + e * e) + "." }] }); } return null; };
+const produitIdentites = () => { const a = ri(1, 4), v = pk(["x", "a", "y"]), A4 = a ** 4;
+return QX("Développe et réduis : " + M("(" + v + " - " + a + ")(" + v + " + " + a + ")(" + v + "^2 + " + a * a + ")"), "(" + v + ")^4-" + A4,
+M("(" + v + " - " + a + ")(" + v + " + " + a + ") = " + v + "^2 - " + a * a) + ", puis " + M("(" + v + "^2 - " + a * a + ")(" + v + "^2 + " + a * a + ") = " + v + "^4 - " + A4) + ".",
+{ ctx: "produit-identites", canon: v + "^4 - " + A4, guide: [GX("Produit des deux premiers facteurs", v + "^2-" + a * a, M(v + "^2 - " + a * a) + "."), GX("Résultat", v + "^4-" + A4, M(v + "^4 - " + A4) + ".")], traps: [{ e: v + "^4+" + A4, m: "C'est encore une identité (a − b)(a + b) = a² − b² : le signe est « − »." }] }); };
+const idremLettres = () => { const p = ri(2, 5), q = ri(1, 4), [u, w] = pk([["a", "b"], ["x", "y"], ["m", "n"]]), k = 4 * p * q;
+return QX("Développe et réduis : " + M("(" + p + u + " + " + (q === 1 ? "" : q) + w + ")^2 - (" + p + u + " - " + (q === 1 ? "" : q) + w + ")^2"), k + "*" + u + "*" + w,
+M(p * p + u + "^2 + " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2 - (" + p * p + u + "^2 - " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2) = " + k + u + w) + ".",
+{ ctx: "idrem-lettres", canon: k + u + w, guide: [GX("Développe " + M("(" + p + u + " + " + (q === 1 ? "" : q) + w + ")^2"), p * p + "*" + u + "^2+" + 2 * p * q + "*" + u + "*" + w + "+" + q * q + "*" + w + "^2", M(p * p + u + "^2 + " + 2 * p * q + u + w + " + " + (q * q === 1 ? "" : q * q) + w + "^2") + "."), GX("Résultat", k + "*" + u + "*" + w, M(k + u + w) + ".")],
+traps: [{ e: "0", m: "Les doubles produits ne s'annulent pas : ils sont de signes contraires, on les SOUSTRAIT." }] }); };
+const identiteTriple = () => { const p = ri(2, 4), q = ri(1, 3), v = pk(["a", "x"]), A = p ** 4, B = q ** 4;
+return QX("Développe et réduis : " + M("(" + p + v + " + " + q + ")(" + p * p + v + "^2 + " + q * q + ")(" + p + v + " - " + q + ")"), A + "*" + v + "^4-" + B,
+"On regroupe les facteurs conjugués : " + M("(" + p + v + " + " + q + ")(" + p + v + " - " + q + ") = " + p * p + v + "^2 - " + q * q) + ", puis " + M("(" + p * p + v + "^2 - " + q * q + ")(" + p * p + v + "^2 + " + q * q + ") = " + A + v + "^4 - " + B) + ".",
+{ ctx: "identite-triple", canon: A + v + "^4 - " + B, guide: [GX("Produit des facteurs conjugués", p * p + "*" + v + "^2-" + q * q, M(p * p + v + "^2 - " + q * q) + "."), GX("Résultat", A + "*" + v + "^4-" + B, M(A + v + "^4 - " + B) + ".")], traps: [{ e: A + "*" + v + "^4+" + B, m: "Différence de deux carrés : le signe est « − »." }] }); };
+const parentheseMax = () => { for (let t = 0; t < 40; t++) { const a = ri(1, 3), b = R.nz(-4, 4), r1 = R.nz(-6, 6), r2 = R.nz(-6, 6); if (r1 === r2 || r1 === -r2) continue;
+const s = -(r1 + r2), pr = r1 * r2, p = s - a, qq = pr - b; if (!p || !qq) continue; const tri = [1, p, qq];
+const E = "(" + a + "*x+(" + b + "))*(x-(" + r1 + "))*(x-(" + r2 + "))";
+return QX("Factorise au maximum : " + M(bT(a, b) + "^2 + " + bT(a, b) + "(" + pT(tri) + ")"), E,
+"Facteur commun " + M(bT(a, b)) + " : " + M(bT(a, b) + "\\left[" + bT(a, b) + " + " + pT(tri) + "\\right] = " + bT(a, b) + "(" + pT([1, s, pr]) + ")") + " ; somme " + M(s) + ", produit " + M(pr) + " : " + M(bT(a, b) + bT(1, -r1) + bT(1, -r2)) + ".",
+{ ctx: "parenthese-max", form: "product", minFactors: 3, canon: bT(a, b) + bT(1, -r1) + bT(1, -r2), guide: [GX("Après la mise en évidence de " + M(bT(a, b)) + ", deuxième facteur réduit", pE([1, s, pr]), M(pT([1, s, pr])) + "."), GX("Factorisation complète", E, M(bT(a, b) + bT(1, -r1) + bT(1, -r2)) + ".", "product")],
+traps: [{ e: "(" + a + "*x+(" + b + "))*(" + pE([1, s, pr]) + ")", m: "Le trinôme se factorise encore (somme et produit)." }] }); } return null; };
+const evidenceCarre = () => { for (let t = 0; t < 30; t++) { const k = ri(2, 4), a = ri(1, 3), b = R.nz(-3, 3), P = mul([k, 0], mul([a, b], [a, b])); if (a > 1 && b % a === 0 || a > 1 && a % Math.abs(b) === 0 && Math.abs(b) > 1) continue;
+return QX("Factorise au maximum : " + M(pT(P)), k + "*x*(" + a + "*x+(" + b + "))^2", "Mise en évidence de " + M(k + "x") + " : " + M(k + "x(" + pT([a * a, 2 * a * b, b * b]) + ")") + ", puis carré parfait : " + M(k + "x" + bT(a, b) + "^2") + ".",
+{ ctx: "evidence-carre", form: "product", minFactors: 2, canon: k + "x" + bT(a, b) + "^2", guide: [GX("Facteur commun", k + "*x", M(k + "x") + ".", "product"), GX("Factorisation complète", k + "*x*(" + a + "*x+(" + b + "))^2", M(k + "x" + bT(a, b) + "^2") + ".", "product")],
+traps: [{ e: k + "*x*(" + pE([a * a, 2 * a * b, b * b]) + ")", m: "La parenthèse est un carré parfait : elle se factorise encore." }] }); } return null; };
+const diffCarresBinomes = () => { for (let t = 0; t < 30; t++) { const a = ri(1, 3), b = R.nz(-6, 6), c = ri(1, 4), d = R.nz(-5, 5); if (a === c || b === d) continue;
+const f1 = [a - c, b - d], f2 = [a + c, b + d]; if (!f1[0] || !f2[1] || f1.every((x) => x % 2 === 0)) continue; const E = "(" + pE(f1) + ")*(" + pE(f2) + ")";
+return QX("Factorise : " + M(bT(a, b) + "^2 - " + bT(c, d) + "^2") + ". Réduis chaque facteur.", E,
+M("A^2 - B^2 = (A - B)(A + B)") + " : " + M("\\left[" + bT(a, b) + " - " + bT(c, d) + "\\right]\\left[" + bT(a, b) + " + " + bT(c, d) + "\\right] = (" + pT(f1) + ")(" + pT(f2) + ")") + ".",
+{ ctx: "diff-carres-binomes", form: "product", canon: "(" + pT(f1) + ")(" + pT(f2) + ")", guide: [GX("Premier facteur " + M("A - B") + " réduit", pE(f1), M(pT(f1)) + "."), GX("Factorisation", E, M("(" + pT(f1) + ")(" + pT(f2) + ")") + ".", "product")],
+traps: [{ e: "(" + pE([a - c, b + d]) + ")*(" + pE(f2) + ")", m: "Dans " + M("A - B") + ", le « − » porte sur toute la parenthèse " + M(bT(c, d)) + "." }] }); } return null; };
 
-Object.assign(ACTIVE, {
-sys2: {
-predict: { q: "x + y = 8 et x − y = 2. Que vaut x ?", choices: ["5", "4", "3"], good: 0, why: "En additionnant les deux équations, les y disparaissent : 2x = 10, donc x = 5 (et y = 3). 4 et 4 font bien 8, mais 4 − 4 ne fait pas 2." },
-defis: ["y = −x + 10 et y = x − 2 : quelle valeur de x rend les deux y égaux ?", "y = 2x + 1 et y = −x + 7 : trouve x.", "y = x + 3 et y = −2x − 3 : trouve x."],
-play: hunt({ label: "x =",
-show: (x, s) => { const F = [[(t) => -t + 10, (t) => t - 2], [(t) => 2 * t + 1, (t) => -t + 7], [(t) => t + 3, (t) => -2 * t - 3]][s];
-return plot(F, x) + (x === null ? `<div class="small muted">Les deux droites représentent les deux équations. Calcule x par substitution ou par combinaison.</div>` : `<div class="act-out">En x = ${nb(x)} : 1re droite y = ${nb(F[0](x))}, 2e droite y = ${nb(F[1](x))} → ${Math.abs(F[0](x) - F[1](x)) < 1e-9 ? '<b class="act-ok">même point : c\'est la solution</b>' : "écart " + nb(Math.abs(F[0](x) - F[1](x)))}</div>`); },
-wins: [W(6, "−x + 10 = x − 2, 2x = 12, x = 6 ; y = 4. Solution (6 ; 4)."), W(2, "2x + 1 = −x + 7, 3x = 6, x = 2 ; y = 5. Solution (2 ; 5)."), W(-2, "x + 3 = −2x − 3, 3x = −6, x = −2 ; y = 1. Solution (−2 ; 1).")] }),
-},
-sysprob: {
 
-retiens: { exemple: ["10 têtes et 28 pattes : si tout était des poules, 20 pattes ; il en manque 8, soit 4 lapins.", "35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules."] },
-predict: { q: "Dans une ferme : 8 têtes et 22 pattes (poules et lapins). Combien de lapins ?", choices: ["3", "5", "4"], good: 0, why: "Si tous étaient des poules : 16 pattes. Il en manque 6, et chaque lapin ajoute 2 pattes : 3 lapins (et 5 poules)." },
-defis: ["10 têtes, 28 pattes : combien de lapins ?", "20 têtes, 56 pattes : combien de lapins ?", "35 têtes, 94 pattes : combien de lapins ?"],
-play: hunt({ label: "Lapins :",
-show: (x, s) => { const [n, p] = [[10, 28], [20, 56], [35, 94]][s]; if (x === null) return `<div class="small muted">${n} têtes, ${p} pattes. Écris le système p + ℓ = ${n}, 2p + 4ℓ = ${p}, ou raisonne « si tous étaient des poules… ».</div>`;
-const l = Math.max(0, Math.min(n, Math.round(x))), po = n - l, legs = 2 * po + 4 * l; let g = "";
-for (let k = 0; k < n; k++) g += `<circle cx="${20 + (k % 18) * 16}" cy="${20 + Math.floor(k / 18) * 22}" r="6" class="${k < l ? "f-fill" : "f-fill2"}"/>`;
-return svg(320, 20 + Math.ceil(n / 18) * 22, g, l + " lapins") + `<div class="act-out">${l} lapins et ${po} poules : ${4 * l} + ${2 * po} = <b>${legs} pattes</b> (il en faut ${p}) → ${legs === p ? '<b class="act-ok">✓</b>' : legs < p ? "pas assez" : "trop"}</div>`; },
-wins: [W(4, "4 lapins, 6 poules : 16 + 12 = 28."), W(8, "8 lapins, 12 poules : 32 + 24 = 56."), W(12, "Si tout était des poules : 70 pattes ; il en manque 24, soit 12 lapins.")] }),
-},
-sysgraph: {
+const gg = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const Fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gg(n, d) || 1; return [n / g, d / g]; };
+const frT = (f, lead) => { const a = Math.abs(f[0]), t = f[1] === 1 ? (a === 1 ? "" : String(a)) : "\\frac{" + a + "}{" + f[1] + "}"; return (f[0] < 0 ? (lead ? "-" : " - ") : lead ? "" : " + ") + t; };
+const frE = (f) => "(" + f[0] + "/" + f[1] + ")";
+const lettresFrac = () => { for (let t = 0; t < 40; t++) { const ds = pk([[2, 3, 6], [3, 4, 12], [2, 5, 10], [4, 6, 12], [3, 6, 2]]), c = [R.nz(-5, 5), R.nz(-5, 5), R.nz(-5, 5), R.nz(-5, 5)], d = [ds[0], ds[1], ds[2], ds[0]];
+const t1 = Fr(c[0], d[0]), t2 = Fr(c[1], d[1]), t3 = Fr(c[2], d[2]), t4 = Fr(c[3], d[3]); if ([t1, t2, t3, t4].some((x) => x[1] === 1)) continue;
+const A = Fr(t1[0] * t3[1] + t3[0] * t1[1], t1[1] * t3[1]), B = Fr(t2[0] * t4[1] + t4[0] * t2[1], t2[1] * t4[1]); if (!A[0] || !B[0] || A[1] === 1 && B[1] === 1) continue;
+const E = frE(A) + "*a^2*b+" + frE(B) + "*a*b^2", T = frT(A, true) + "a^{2}b" + frT(B) + "ab^{2}";
+return QX("Réduis : " + M(frT(t1, true) + "a^2b" + frT(t2) + "ab^2" + frT(t3) + "a^2b" + frT(t4) + "ab^2"), E, "On regroupe les termes semblables : " + M("\\left(" + frT(t1, true) + frT(t3) + "\\right)a^2b + \\left(" + frT(t2, true) + frT(t4) + "\\right)ab^2 = " + T) + " (" + M("a^2b") + " et " + M("ab^2") + " ne sont pas semblables).",
+{ ctx: "lettres-frac", canon: T, guide: [GS("Coefficient de " + M("a^2b") + " ?", A[0] / A[1], M(frT(t1, true) + frT(t3) + " = " + frT(A, true).replace(/^-?$/, (m) => m + "1")) + "."), GS("Coefficient de " + M("ab^2") + " ?", B[0] / B[1], M(frT(t2, true) + frT(t4) + " = " + frT(B, true).replace(/^-?$/, (m) => m + "1")) + "."), GX("Résultat réduit", E, M(T) + ".")],
+traps: [{ e: "(" + (A[0] * B[1] + B[0] * A[1]) + "/" + A[1] * B[1] + ")*a^2*b", m: M("a^2b") + " et " + M("ab^2") + " ne sont pas semblables : on ne les additionne pas." }] }); } return null; };
+const reduireValeur = () => { for (let t = 0; t < 40; t++) { const p = R.nz(-4, 4), q = R.nz(-4, 4), r = R.nz(-4, 4), u = R.nz(-4, 4), w = R.nz(-4, 4), a = R.nz(-3, 3), b = R.nz(-3, 3);
+const k2 = p + r, k1 = q + u; if (!k2 || !k1 || w === 0) continue; const v = k2 * a * a * b + k1 * a * b * b + w * a * b; if (Math.abs(v) > 200 || a === b) continue;
+const mono = (c, m, first) => (c < 0 ? (first ? "-" : " - ") : first ? "" : " + ") + (Math.abs(c) === 1 ? "" : Math.abs(c)) + m;
+const ex = mono(p, "a^2b", true) + mono(q, "ab^2") + mono(w, "ab") + mono(r, "ba^2") + mono(u, "b^2a"), red = mono(k2, "a^2b", true) + mono(k1, "ab^2") + mono(w, "ab");
+return Qv("Réduis " + M("E = " + ex) + ", puis calcule " + M("E") + " pour " + M("a = " + a) + " et " + M("b = " + b) + ".", v,
+M("ba^2 = a^2b") + " et " + M("b^2a = ab^2") + " : " + M("E = " + red) + ". Pour " + M("a = " + a + ", b = " + b) + " : " + M(k2 + " \\cdot " + a * a + " \\cdot " + (b < 0 ? "(" + b + ")" : b) + " + " + (k1 < 0 ? "(" + k1 + ")" : k1) + " \\cdot " + (a < 0 ? "(" + a + ")" : a) + " \\cdot " + b * b + " + " + (w < 0 ? "(" + w + ")" : w) + " \\cdot " + (a < 0 ? "(" + a + ")" : a) + " \\cdot " + (b < 0 ? "(" + b + ")" : b) + " = " + v) + ".",
+{ ctx: "reduire-valeur", guide: [GX("Forme réduite de " + M("E"), k2 + "*a^2*b+(" + k1 + ")*a*b^2+(" + w + ")*a*b", M(red) + "."), GS("Valeur pour " + M("a = " + a + ", b = " + b) + " ?", v, M(v) + ".")],
+traps: [{ v: -k2 * a * a * b + k1 * a * b * b + w * a * b, m: "Le carré d'un nombre négatif est positif : " + M("(" + -Math.abs(a) + ")^2 = " + a * a) + "." }].filter((x) => x.v !== v) }); } return null; };
+const opposeFrac = () => { for (let t = 0; t < 40; t++) { const [d1, d2] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 6]]), a1 = R.nz(-5, 5), b1 = R.nz(-5, 5), a2 = R.nz(-5, 5), b2 = R.nz(-5, 5);
+const x1 = Fr(a1, d1), c1 = Fr(b1, d2), x2 = Fr(a2, d2), c2 = Fr(b2, d1); if ([x1, c1, x2, c2].some((f) => f[1] === 1)) continue;
+const X = Fr(-x1[0] * x2[1] - x2[0] * x1[1], x1[1] * x2[1]), C = Fr(-c1[0] * c2[1] - c2[0] * c1[1], c1[1] * c2[1]); if (!X[0] || !C[0]) continue;
+const E = frE(X) + "*x+" + frE(C), T = frT(X, true) + "x" + (C[0] < 0 ? " - " : " + ") + (C[1] === 1 ? Math.abs(C[0]) : "\\frac{" + Math.abs(C[0]) + "}{" + C[1] + "}");
+const par = (u, v) => "\\left(" + frT(u, true) + "x" + (v[0] < 0 ? " - " : " + ") + "\\frac{" + Math.abs(v[0]) + "}{" + v[1] + "}\\right)";
+return QX("Réduis : " + M("-" + par(x1, c1) + " - " + par(x2, c2)), E, "Un « − » devant une parenthèse change tous les signes : on regroupe les " + M("x") + " (dénominateur commun " + M(x1[1] * x2[1] / gg(x1[1], x2[1])) + ") et les constantes : " + M(T) + ".",
+{ ctx: "oppose-frac", canon: T, guide: [GS("Coefficient de " + M("x") + " ?", X[0] / X[1], M(frT(Fr(-x1[0], x1[1]), true) + frT(Fr(-x2[0], x2[1])) + " = " + frT(X, true).replace(/^-?$/, (m) => m + "1")) + "."), GS("Terme constant ?", C[0] / C[1], M(frT(Fr(-c1[0], c1[1]), true) + frT(Fr(-c2[0], c2[1])) + " = " + (C[1] === 1 ? C[0] : (C[0] < 0 ? "-" : "") + "\\frac{" + Math.abs(C[0]) + "}{" + C[1] + "}")) + "."), GX("Résultat réduit", E, M(T) + ".")],
+traps: [{ e: frE(X) + "*x+" + frE(Fr(c1[0] * c2[1] - c2[0] * c1[1], c1[1] * c2[1])), m: "Le « − » devant la première parenthèse change AUSSI le signe de la constante." }] }); } return null; };
+const crochetsAB = () => { for (let t = 0; t < 40; t++) { const p = ri(2, 6), q = ri(2, 5), r = ri(2, 4), s2 = ri(2, 5), u = ri(2, 4);
 
-retiens: { exemple: ["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.", "\\(x + y = 4\\) et \\(y = -x + 4\\) : confondues, une infinité.", "\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."] },
-predict: { q: "Le système y = 2x + 1 et y = 2x − 3 a…", choices: ["une solution", "aucune solution", "une infinité de solutions"], good: 1, why: "Même pente 2, ordonnées à l'origine différentes : droites parallèles, jamais de point commun." },
-defis: ["Quelle pente m rend y = mx + 1 parallèle à y = 3x − 2 ?", "Quelle valeur de b rend y = −x + b confondue avec la droite x + y = 4 ?", "Quelle pente m fait couper y = mx et y = 2x + 4 en x = 2 ?"],
-play: hunt({ label: "Valeur :",
-show: (v, s) => { const base = [(t) => 3 * t - 2, (t) => 4 - t, (t) => 2 * t + 4][s], mine = v === null ? null : [(t) => v * t + 1, (t) => -t + v, (t) => v * t][s];
-const out = v === null ? `<div class="small muted">${["Deux droites parallèles ont la même pente.", "Isole y dans x + y = 4.", "Au point d'intersection, les deux droites ont le même y."][s]}</div>`
-: `<div class="act-out">${["pentes : " + nb(v) + " et 3 → " + (v === 3 ? '<b class="act-ok">parallèles : aucune solution</b>' : "sécantes : une solution"), "y = −x + " + nb(v) + " et y = −x + 4 → " + (v === 4 ? '<b class="act-ok">confondues : une infinité de solutions</b>' : "parallèles distinctes : aucune"), "en x = 2 : " + nb(2 * v) + " et 8 → " + (v === 4 ? '<b class="act-ok">elles se coupent en (2 ; 8)</b>' : "pas encore")][s]}</div>`;
-return plot(mine ? [base, mine] : [base], s === 2 ? 2 : null) + out; },
-wins: [W(3, "Même pente 3 : parallèles (ordonnées 1 et −2 différentes), aucune solution."), W(4, "x + y = 4 s'écrit y = −x + 4 : avec b = 4, les droites sont confondues."), W(4, "2m = 2 · 2 + 4 = 8, donc m = 4.")] }),
-},
-sys3: {
+const inA = -1 - s2 - u, inB = q + r + 1; const A = p - inA, B = -inB; if (!A || !B) continue;
+const E = A + "*a+(" + B + ")*b", T = pT([A, 0]).replace("x", "a") + (B < 0 ? " - " + (B === -1 ? "" : -B) : " + " + B) + "b";
+return QX("Réduis : " + M(p + "a - \\left[" + q + "b - (a - " + r + "b) - \\left[" + s2 + "a - (b - " + u + "a)\\right]\\right]"), E,
+"De l'intérieur vers l'extérieur : " + M(s2 + "a - (b - " + u + "a) = " + (s2 + u) + "a - b") + " ; grand crochet " + M(q + "b - a + " + r + "b - " + (s2 + u) + "a + b = " + inA + "a + " + inB + "b") + " ; enfin " + M(p + "a - (" + inA + "a + " + inB + "b) = " + T) + ".",
+{ ctx: "crochets-ab", canon: T, guide: [GX("Crochet intérieur " + M(s2 + "a - (b - " + u + "a)"), (s2 + u) + "*a-b", M((s2 + u) + "a - b") + "."), GX("Grand crochet réduit", inA + "*a+" + inB + "*b", M(inA + "a + " + inB + "b") + "."), GX("Résultat", E, M(T) + ".")],
+traps: [{ e: (p + inA) + "*a+(" + inB + ")*b", m: "Le « − » devant le grand crochet change TOUS ses signes." }] }); } return null; };
+const erreurEtape = () => { for (let t = 0; t < 40; t++) { const a = ri(2, 6), b = ri(2, 7), c = ri(2, 5), d = ri(1, 6), k = ri(1, 3);
 
-retiens: { regle: "Un système « en escalier » (triangulaire) se résout de bas en haut : on trouve \\(z\\), puis on remonte pour \\(y\\), puis pour \\(x\\). Quand chaque ligne est la somme de deux inconnues, on additionne les trois lignes : on obtient \\(2(x + y + z)\\).", exemple: ["\\(\\begin{cases} x + y + z = 9 \\\\ y + z = 7 \\\\ z = 3 \\end{cases}\\) : \\(z = 3\\), \\(y = 4\\), \\(x = 2\\).", "\\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\) : la somme des lignes donne \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\)."] },
-predict: { q: "x + y + z = 6, y + z = 5 et z = 2. Que vaut x ?", choices: ["1", "3", "4"], good: 0, why: "On remonte : z = 2, puis y = 5 − 2 = 3, puis x = 6 − 3 − 2 = 1." },
-defis: ["Système x + y + z = 9, y + z = 7, z = 3 : que vaut y ?", "Même système : que vaut x ?", "x + y = 7, y + z = 9, x + z = 8 : additionne les trois lignes. Que vaut x + y + z ?"],
-play: hunt({ label: "Ta réponse :",
-show: (v, s) => `<div class="act-out" style="text-align:left">${["x + y + z = 9<br>y + z = 7<br>z = 3", "x + y + z = 9<br>y + z = 7 (donc y = 4)<br>z = 3", "x + y = 7<br>y + z = 9<br>x + z = 8"][s]}</div>` + (v === null ? "" : `<div class="act-out">${[v === 4 ? "✓ y = 7 − 3 = 4" : "Avec z = 3 : y + 3 = 7…", v === 2 ? "✓ x = 9 − 4 − 3 = 2" : "x + 4 + 3 = 9…", v === 12 ? "✓ 2(x + y + z) = 24, donc 12" : "La somme des trois lignes vaut 24 = 2(x + y + z)…"][s]}</div>`),
-wins: [W(4, "z = 3, donc y = 7 − 3 = 4."), W(2, "x = 9 − 4 − 3 = 2 : solution (2 ; 4 ; 3)."), W(12, "2(x + y + z) = 24, donc x + y + z = 12 ; puis z = 12 − 7 = 5, x = 3, y = 4.")] }),
-},
-affine: {
-predict: { q: "f(x) = 2x + 3. Que vaut f(0) ?", choices: ["2", "3", "5"], good: 1, why: "f(0) = 2 · 0 + 3 = 3 : c'est l'ordonnée à l'origine b, là où la droite coupe l'axe vertical." },
-defis: ["Pente de la droite qui passe par (0 ; 1) et (2 ; 5) ?", "Ordonnée à l'origine de la droite de pente 3 passant par (1 ; 1) ?", "Pente de la droite qui passe par (−2 ; 4) et (2 ; 2) ?"],
-play: hunt({ label: "Ta réponse :",
-show: (v, s) => { const P = [[[0, 1], [2, 5]], [[1, 1]], [[-2, 4], [2, 2]]][s], f = v === null ? null : [(t) => v * t + 1, (t) => 3 * t + v, (t) => v * (t + 2) + 4][s];
-const ok = v !== null && [v === 2, v === -2, v === -0.5][s];
-return plot(f ? [f] : [], null, { pts: P }) + (v === null ? `<div class="small muted">${["Pente = (différence des y) ÷ (différence des x).", "b = y − a · x avec le point donné.", "Attention : la droite descend."][s]}</div>` : `<div class="act-out">${ok ? '<b class="act-ok">La droite passe par les points.</b>' : "La droite ne passe pas par tous les points."}</div>`); },
-wins: [W(2, "a = (5 − 1) ÷ (2 − 0) = 2."), W(-2, "b = 1 − 3 · 1 = −2 : f(x) = 3x − 2."), W(-0.5, "a = (2 − 4) ÷ (2 − (−2)) = −2 ÷ 4 = −0,5 : la droite descend.")] }),
-},
-affzero: {
+if (a === c || d === b) continue; const wrong = k, s1 = wrong === 1 ? a + "x - [" + b + " - " + c + "x - " + d + "]" : a + "x - [" + b + " - " + c + "x + " + d + "]";
+const s2 = wrong === 1 ? a + "x - " + b + " + " + c + "x + " + d : wrong === 2 ? a + "x - " + b + " - " + c + "x - " + d : a + "x - " + b + " + " + c + "x - " + d;
+const s3 = wrong === 1 ? pT([a + c, d - b]) : pT([a - c, -b - d]);
+const lines = ["\\text{Étape 1 : } " + s1.replace(/\[/g, "\\left[").replace(/\]/g, "\\right]"), "\\text{Étape 2 : } " + s2, "\\text{Étape 3 : } " + s3];
+const Rx = (a + c) + "*x-" + (b + d), RT = (a + c) + "x - " + (b + d);
+return { q: "Léo réduit " + M(a + "x - \\left[" + b + " - (" + c + "x - " + d + ")\\right]") + " :<br>" + lines.map((l) => M(l)).join("<br>") + "<br>Quelle étape contient la PREMIÈRE erreur ? Écris son numéro (1, 2 ou 3).",
+spec: { kind: "value", value: wrong }, sol: "Étape " + wrong + " : " + ["« −(" + c + "x − " + d + ") » donne " + M("-" + c + "x + " + d) + ".", "le « − » devant le crochet change tous les signes : " + M(a + "x - " + b + " + " + c + "x - " + d) + ".", "on regroupe : " + M(a + "x + " + c + "x = " + (a + c) + "x") + " et " + M("-" + b + " - " + d + " = " + -(b + d)) + "."][wrong - 1] + " Résultat correct : " + M(RT) + ".",
+guide: [GX("Réduis toi-même " + M(a + "x - \\left[" + b + " - (" + c + "x - " + d + ")\\right]"), Rx, M(RT) + "."), GS("Première étape fausse ?", wrong, "Étape " + wrong + ".")], traps: [], ctx: "erreur-etape", co: [12], shownOk: true, choix: 3 }; } return null; };
 
-retiens: { regle: "Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse." },
-predict: { q: "f(x) = 3x − 12. Son zéro est…", choices: ["−12", "4", "12"], good: 1, why: "3x − 12 = 0 donne x = 4 : la droite coupe l'axe horizontal en 4. −12 est l'ordonnée à l'origine." },
-defis: ["Zéro de f(x) = 2x − 6 ?", "Zéro de f(x) = −3x + 12 ?", "Zéro de f(x) = 0,5x + 2 ?"],
-play: hunt({ label: "x =",
-show: (v, s) => { const f = [(t) => 2 * t - 6, (t) => -3 * t + 12, (t) => 0.5 * t + 2][s];
-return plot([f], v) + (v === null ? `<div class="small muted">Le zéro est l'abscisse où la droite coupe l'axe horizontal.</div>` : `<div class="act-out">f(${nb(v)}) = <b>${nb(f(v))}</b> → ${Math.abs(f(v)) < 1e-9 ? '<b class="act-ok">zéro !</b>' : f(v) > 0 ? "positif" : "négatif"}</div>`); },
-wins: [W(3, "2x = 6, x = 3. Avant 3, f est négative ; après, positive (pente positive)."), W(4, "−3x = −12, x = 4. Pente négative : f est positive avant 4."), W(-4, "0,5x = −2, x = −4.")] }),
-},
-sysineq: {
-predict: { q: "x > 2 et x ≤ 5. Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. S = ]2 ; 5], crochet fermé en 5." },
-defis: ["x > 2 et x ≤ 5 : le plus grand entier solution ?", "2x − 1 > 3 et x + 4 ≤ 9 : le plus petit entier solution ?", "−2x > 4 et x > −5 : le plus grand entier solution ?"],
-play: hunt({ label: "Entier :",
-show: (v, s) => { const [lo, li, hi, hc] = [[2, false, 5, true], [2, false, 5, true], [-5, false, -2, false]][s], X = (t) => 160 + t * 20;
-let g = `<line x1="10" y1="40" x2="310" y2="40" class="f-line"/>`; for (let k = -7; k <= 7; k++) g += `<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="45" class="f-line"/><text x="${X(k)}" y="60" class="f-txt" text-anchor="middle" font-size="10">${k}</text>`;
-g += `<line x1="${X(lo)}" y1="40" x2="${X(hi)}" y2="40" class="f-accent" stroke-width="5"/><text x="${X(lo)}" y="30" class="f-txt" text-anchor="middle">${li ? "[" : "]"}</text><text x="${X(hi)}" y="30" class="f-txt" text-anchor="middle">${hc ? "]" : "["}</text>`;
-const inside = v !== null && (v > lo || (li && v === lo)) && (v < hi || (hc && v === hi));
-if (v !== null && Math.abs(v) <= 7) g += `<circle cx="${X(v)}" cy="40" r="6" class="${inside ? "f-dot" : "f-soft"}" stroke="var(--ink)"/>`;
-return (v === null ? `<div class="small muted">${["Lis directement les deux conditions.", "Résous chaque ligne : 2x > 4 et x ≤ 5.", "−2x > 4 : on divise par −2, le sens change."][s]}</div>` : svg(320, 70, g, "droite graduée") + `<div class="act-out">${nb(v)} ${inside ? "vérifie les deux conditions" : "ne vérifie pas les deux conditions"}</div>`); },
-wins: [W(5, "5 est compris (≤) : S = ]2 ; 5]."), W(3, "x > 2 et x ≤ 5 : le plus petit entier est 3 (2 est exclu)."), W(-3, "−2x > 4 donne x < −2 ; avec x > −5 : S = ]−5 ; −2[, le plus grand entier est −3.")] }),
-},
-});
+add("reduire", 1, [old("reduire", 2, ["x2", "desordre"]), old("reduire", 2, ["decimaux"]), old("reduire", 2, ["xy"]), old("reduire", 3, ["fractions"])]);
+add("reduire", 2, [old("reduire", 3, ["erreur"]), old("reduire", 3, ["a2b"]), old("reduire", 3, ["fractions"]), old("reduire", 2, ["xy"])]);
+add("reduire", 3, [old("reduire", 3, ["fractions-binomes"]), lettresFrac, reduireValeur, crochets3]);
+T12.reduire = [["Réduire et ordonner (une lettre, décimaux)", ["x2", "desordre", "decimaux", "erreur", "crochets3"]], ["Plusieurs lettres", ["xy", "a2b", "lettres-frac", "reduire-valeur"]], ["Fractions (une seule fraction)", ["fractions", "fractions-binomes"]]];
+C12L.reduire = ["Réduire, ordonner, deux lettres, fractions", "Erreur, a²b, fractions", "Une seule fraction, coefficients fractionnaires, réduire puis calculer, crochets"];
+add("monomes", 1, [old("monomes", 2, ["deuxlettres", "carre"]), old("monomes", 3, ["quotient"]), old("monomes", 2, ["erreur"])]);
+add("monomes", 2, [old("monomes", 2, ["erreur"]), old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"]), old("monomes", 3, ["racine"]), old("monomes", 3, ["quotient"])]);
+add("monomes", 3, [monomeQuot2, old("monomes", 3, ["racine"]), old("monomes", 2, ["trois"]), old("monomes", 3, ["manquant"])]);
+T12.monomes = [["Produits et puissances de monômes", ["deuxlettres", "carre", "trois"]], ["Quotients, monôme manquant", ["quotient", "manquant", "monome-quot2"]], ["Racine carrée d'un monôme", ["racine"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.monomes = ["Produits, carrés, quotient, erreur", "Trois facteurs, monôme manquant, racine", "Quotient d'un produit avec carré, racine"];
+add("parenth", 1, [old("parenth", 2, ["oppose", "opposes"]), old("parenth", 2, ["trois"]), old("parenth", 3, ["erreur"])]);
+add("parenth", 2, [old("parenth", 3, ["crochets", "emboite"]), old("parenth", 2, ["opposes"]), old("parenth", 3, ["erreur"])]);
+add("parenth", 3, [crochets3, crochetsAB, opposeFrac, erreurEtape]);
+T12.parenth = [["Opposé d'une parenthèse", ["oppose", "opposes", "oppose-frac"]], ["Plusieurs parenthèses, crochets imbriqués", ["trois", "crochets", "emboite", "crochets3", "crochets-ab"]], ["Trouver l'erreur", ["erreur", "erreur-etape"]]];
+C12L.parenth = ["Opposés, trois parenthèses, erreur", "Crochets, parenthèses emboîtées", "Crochets à trois étages (une ou deux lettres), opposés à fractions, étape fausse"];
+add("distrib", 1, [old("distrib", 2, ["trinome", "erreur"]), old("distrib", 2, ["double", "double2"]), old("distrib", 2, ["deuxsimples"])]);
+add("distrib", 2, [old("distrib", 2, ["erreur"]), old("distrib", 3, ["dec-deux", "troisdev"]), old("distrib", 3, ["deuxlettres"]), old("distrib", 3, ["difference"])]);
+add("distrib", 3, [old("distrib", 3, ["degre3"]), old("distrib", 3, ["deuxdev"]), old("distrib", 3, ["difference"]), epreuveDev]);
+T12.distrib = [["Simple distributivité", ["trinome", "erreur"]], ["Double distributivité", ["double", "double2"]], ["Développer et réduire une somme de produits", ["deuxsimples", "dec-deux", "troisdev", "deuxdev", "epreuve-dev"]], ["Plusieurs lettres, degré 3", ["deuxlettres", "degre3"]], ["Différence de deux produits", ["difference"]]];
+C12L.distrib = ["Simple et double distributivité, deux produits", "Décimaux, trois produits, deux lettres, différence", "Degré 3, produit et carré (épreuve), différence"];
+add("idrem", 1, [old("idrem", 2, ["diff2", "coef"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"])]);
+
+
+
+const completerCarre = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 5), b = pk([1, 3, 5, 7]), v = pk(["x", "y"]); if (b % a === 0) continue;
+const c = (b * b) / 4;
+return Qv("Quel nombre " + M("c") + " faut-il ajouter à " + M(a * a + v + "^2 + " + a * b + v) + " pour obtenir le carré d'un binôme ? (fraction acceptée)", c,
+M(a * a + v + "^2 = (" + a + v + ")^2") + " et " + M(a * b + v + " = 2 \\cdot " + a + v + " \\cdot \\frac{" + b + "}{2}") + " : " + M("c = \\left(\\frac{" + b + "}{2}\\right)^2 = \\frac{" + b * b + "}{4}") + ", car " + M(a * a + v + "^2 + " + a * b + v + " + \\frac{" + b * b + "}{4} = \\left(" + a + v + " + \\frac{" + b + "}{2}\\right)^2") + ".",
+{ ctx: "completer-carre", guide: [GS("Le binôme est " + M("(" + a + v + " + m)") + ". Que vaut " + M("m") + " (le double produit " + M("2 \\cdot " + a + v + " \\cdot m") + " doit valoir " + M(a * b + v) + ") ?", b / 2, M("m = \\frac{" + b + "}{2}") + "."), GS(M("c = m^2") + " = ?", c, M("\\frac{" + b * b + "}{4}") + ".")],
+traps: [{ v: b * b, m: "Le double produit vaut " + M("2 \\cdot " + a + v + " \\cdot m") + " : " + M("m = \\frac{" + b + "}{2}") + ", pas " + b + "." }, { v: (a * b / 2) ** 2, m: "On divise le coefficient de " + M(v) + " par " + M("2 \\cdot " + a) + ", pas seulement par 2." }] }); } return null; };
+add("idrem", 2, [old("idrem", 2, ["deuxlettres"]), old("idrem", 3, ["mental", "racines"]), old("idrem", 3, ["diffcarres"]), old("idrem", 2, ["erreur"]), old("idrem", 3, ["completer"])]);
+add("idrem", 3, [old("idrem", 3, ["racines"]), produitIdentites, idremLettres, completerCarre]);
+T12.idrem = [["Développer (a ± b)² et (a + b)(a − b)", ["diff2", "coef", "deuxlettres", "produit-identites"]], ["Calcul mental, racines", ["mental", "racines"]], ["Différence de carrés développée, compléter", ["diffcarres", "completer", "idrem-lettres", "completer-carre"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.idrem = ["Carrés, conjugués, compléter, erreur", "Deux lettres, calcul mental, racines, différence", "Racines, (x − a)(x + a)(x² + a²), (pa + q)² − (pa − q)²"];
+add("polyop", 1, [old("polyop", 1, ["moins-parenthese", "double-distrib"]), old("polyop", 1, ["identite-carre", "identite-diff"]), old("polyop", 2, ["difference-carres"])]);
+add("polyop", 2, [old("polyop", 2, ["cubique"]), old("polyop", 2, ["erreur"]), old("polyop", 2, ["carre-moins-produit", "difference-carres"])]);
+add("polyop", 3, [old("polyop", 3, ["trois-facteurs"]), old("polyop", 3, ["cube", "identite-x2"]), identiteTriple, old("polyop", 2, ["erreur"])]);
+T12.polyop = [["Distributivité (simple, double, degré 3)", ["moins-parenthese", "double-distrib", "cubique"]], ["Identités remarquables", ["identite-carre", "identite-diff", "identite-x2", "cube", "identite-triple"]], ["Développer et réduire une combinaison", ["difference-carres", "carre-moins-produit", "trois-facteurs"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.polyop = ["Distributivité, identités, différence de carrés", "Degré 3, carré moins produit, erreur", "Trois facteurs, cubes, (2a + 1)(4a² + 1)(2a − 1)"];
+add("factor", 1, [old("factor", 2, ["lettre2", "parenthese"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["carre2"]), old("factor", 2, ["trinome-pos", "trinome"]), old("factor", 2, ["methode", "erreur-mise"])]);
+add("factor", 2, [old("factor", 3, ["trinome-complete"]), old("factor", 3, ["maximal", "maximal-carre"]), old("factor", 3, ["erreur"]), old("factor", 2, ["parenthese"])]);
+add("factor", 3, [old("factor", 3, ["trinome-max"]), old("factor", 3, ["cube", "binome-identite"]), parentheseMax, old("factor", 3, ["erreur"])]);
+T12.factor = [["Mettre en évidence un facteur commun (monôme, parenthèse)", ["lettre2", "parenthese", "parenthese-max"]], ["Factoriser une différence de deux carrés", ["diffcarres2", "diffcarres-inv"]], ["Reconnaître et factoriser un carré parfait", ["carre2"]], ["Factoriser un trinôme x² + sx + p (somme et produit)", ["trinome-pos", "trinome", "trinome-complete"]], ["Factoriser au maximum (plusieurs étapes)", ["maximal", "maximal-carre", "trinome-max", "cube", "binome-identite"]], ["Choisir la méthode, trouver l'erreur", ["methode", "erreur-mise", "erreur"]]];
+C12L.factor = ["Facteur commun, identités, trinôme, quelle méthode ?", "Compléter un trinôme, factoriser au maximum, erreur", "Trinôme après mise en évidence, cubes, (A)² − B², parenthèse commune"];
+add("factor2", 1, [old("factor2", 1, ["mise-en-evidence"]), old("factor2", 1, ["diff-carres", "carre-parfait"]), old("factor2", 2, ["somme-produit"])]);
+add("factor2", 2, [old("factor2", 2, ["diff-carres-bloc"]), old("factor2", 2, ["evidence-puis-diff"]), old("factor2", 2, ["somme-produit"]), evidenceCarre]);
+
+
+
+const grpSomme = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 3), b = R.nz(-5, 5), c = pk([2, 3, 4, 5, 9]); if (gg(a, b) !== 1) continue;
+const P = mul([a, b], [1, 0, c]), E = "(" + pE([a, b]) + ")*(x^2+" + c + ")", F = bT(a, b) + "(x^2 + " + c + ")";
+return QX("Factorise au maximum : " + M(pT(P)) + ".", E, "Groupements : " + M("x^2" + bT(a, b) + " + " + c + bT(a, b) + " = " + F) + ". " + M("x^2 + " + c) + " est une SOMME (toujours positive) : elle ne se factorise pas.",
+{ ctx: "groupement-somme", form: "product", minFactors: 2, canon: F, guide: [GX("Facteur commun de " + M(pT([P[0], P[1], 0, 0])) + " ?", "x^2", M("x^2") + "."), GX("Factorisation complète", E, M(F) + ".", "product")],
+traps: [{ e: "(" + pE([a, b]) + ")*(x^2-" + c + ")", m: "Vérifie le signe : " + M(pT([a * c, b * c])) + " = " + M("+" + c + bT(a, b)) + "." }].concat(c === 4 || c === 9 ? [{ e: "(" + pE([a, b]) + ")*(x-" + Math.sqrt(c) + ")*(x+" + Math.sqrt(c) + ")", m: M("x^2 + " + c) + " n'est pas une différence de carrés." }] : []) }); } return null; };
+const grpIdentite = () => { for (let t = 0; t < 30; t++) { const a = ri(2, 7), k = R.nz(-6, 6); if (Math.abs(k) === a || a + k === 0 || k === -2 * a) continue;
+const E = "(x-" + a + ")*(" + pE([1, a + k]) + ")", F = "(x - " + a + ")" + bT(1, a + k), kx = pT([k, 0]), kc = -k * a;
+return QX("Factorise : " + M("x^2 - " + a * a + (k < 0 ? " - " : " + ") + Math.abs(k) + "x" + (kc < 0 ? " - " : " + ") + Math.abs(kc)) + " (regroupe les termes deux par deux).", E,
+M("x^2 - " + a * a + " = (x - " + a + ")(x + " + a + ")") + " et " + M(kx + (kc < 0 ? " - " : " + ") + Math.abs(kc) + " = " + (k === 1 ? "" : k === -1 ? "-" : k) + "(x - " + a + ")") + ", donc " + M(F) + ".",
+{ ctx: "groupement-identite", form: "product", minFactors: 2, canon: F, guide: [GX("Factorise " + M("x^2 - " + a * a), "(x-" + a + ")*(x+" + a + ")", M("(x - " + a + ")(x + " + a + ")") + ".", "product"), GX("Factorisation complète", E, M(F) + ".", "product")],
+traps: [{ e: "(x-" + a + ")*(x+" + a + ")*(" + k + ")", m: "Mets " + M("(x - " + a + ")") + " en évidence dans la somme des deux groupes." }, { e: "(x-" + a + ")*(" + pE([1, a - k]) + ")", m: "Le facteur " + M(k) + " s'ajoute à " + M("x + " + a) + " avec son signe." }] }); } return null; };
+add("factor2", 3, [old("factor2", 3, ["groupement"]), old("factor2", 3, ["non-unitaire"]), old("factor2", 3, ["x4"]), diffCarresBinomes, grpSomme, grpIdentite]);
+T12.factor2 = [["Mise en évidence (puis identité)", ["mise-en-evidence", "evidence-puis-diff", "evidence-carre"]], ["Identités (différence de carrés, carré parfait)", ["diff-carres", "carre-parfait", "diff-carres-bloc", "x4", "diff-carres-binomes"]], ["Trinômes (somme-produit, coefficient non unitaire)", ["somme-produit", "non-unitaire"]], ["Groupements", ["groupement", "groupement-somme", "groupement-identite"]]];
+C12L.factor2 = ["Facteur commun, identités, somme-produit", "(A)² − c², évidence puis identité, 27x³ + 36x² + 12x", "Groupements (identité, somme x² + c), trinôme non unitaire, x⁴ − 1, (ax + b)² − (cx + d)²"];
+
+globalThis.LIT12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+for (const id of Object.keys(L12)) for (const lv of [1, 2, 3]) { const f = () => LIT12(id, lv); f.co = [12]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 12); };
+const getter = (O, id, v12) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
 

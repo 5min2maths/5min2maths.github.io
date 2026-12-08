@@ -2,180 +2,239 @@
 
 
 
+
+
+
+
+
+
+
 (function () {
+if (typeof VARX === "undefined" || typeof FIG === "undefined") return;
+const pk = (a) => a[Math.floor(R.rand() * a.length)];
+const ri = (a, b) => R.int(a, b);
+const nz = (a, b) => R.nz(a, b);
+const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const par = (v) => (v < 0 ? "(" + v + ")" : String(v));
+const rT = (v) => ratT(v);
+const D = (v) => nb(Math.round(v * 1e6) / 1e6);
+const sqf = (n) => { let k = 1, m = n; for (let p = 2; p * p <= m; p++) while (m % (p * p) === 0) { m /= p * p; k *= p; } return [k, m]; };
+const radT = (n) => { const [k, m] = sqf(n); return m === 1 ? String(k) : (k === 1 ? "" : k) + "\\sqrt{" + m + "}"; };
+const radC = (n) => { const [k, m] = sqf(n); return m === 1 ? String(k) : (k === 1 ? "" : k) + "√" + m; };
+const TR = (v, m) => ({ v, m });
+const keep = (value, traps) => (traps || []).filter((t) => t && (t.spec || (isFinite(t.v) && Math.abs(t.v - value) > 1e-6)));
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}, o.round ? { round: o.round } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx, co: [12] }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.shownOk) x.shownOk = true; if (o.choix) x.choix = o.choix; return x; };
+const QP = (q, vals, sol, o = {}) => { const x = { q, spec: { kind: "pair", values: vals }, sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: vals.map(rT).join(" ; ") }; if (o.fig) x.fig = o.fig; return x; };
+const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
+return Qv(q + opts.map((x, i) => "<br>(" + (i + 1) + ") " + x[0]).join("") + "<br>Écris son numéro.", k, "Réponse (" + k + ") : " + sol,
+{ ctx: o.ctx, guide: (o.guide || []).concat([GS("Numéro de la bonne réponse ?", k, "(" + k + ").")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, "(" + (i + 1) + ") : " + x[2]))).filter(Boolean), shownOk: true, choix: opts.length }); };
+const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
+const hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return Object.assign(q, { co: [12] }); } return null; };
+const O = (id, lv, ...ctxs) => ctxs.map((c) => old(id, lv, [c]));
+const L12 = {}, T12 = {}, C12L = {};
+const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) { q.co = [12]; return q; } } return GEN[id](lv); }; };
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [20, 21, 29], [12, 16, 20], [9, 40, 41]];
 
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n).replace("-", "−") : String(n).replace("-", "−") + "/" + d; };
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
-const ok = (good, low) => (good ? '<b class="act-ok">✓ égalité</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+
+const echelleGlisse = () => { for (let t = 0; t < 30; t++) { const [a, b, c] = pk([[7, 24, 25], [3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17]]), k = pk([0.1, 0.2, 0.25, 0.5]), L = c * k, x0 = a * k, h0 = b * k, dh = pk([0.2, 0.3, 0.4, 0.5]); const h1 = h0 - dh; if (h1 <= x0) continue;
+const x1 = Math.sqrt(L * L - h1 * h1), v = Math.round((x1 - x0) * 100) / 100; if (v <= 0.05) continue;
+return Qv("Une échelle de " + M(D(L) + "\\ \\text{m}") + " est appuyée contre un mur vertical, son pied à " + M(D(x0) + "\\ \\text{m}") + " du mur. Le haut de l'échelle glisse de " + M(D(dh) + "\\ \\text{m}") + " vers le bas. De combien le pied de l'échelle s'éloigne-t-il du mur (en m, au centième) ?", v,
+"Avant : hauteur " + M("\\sqrt{" + D(L) + "^2 - " + D(x0) + "^2} = " + D(h0)) + " m. Après : hauteur " + M(D(h1)) + " m, pied à " + M("\\sqrt{" + D(L) + "^2 - " + D(h1) + "^2} \\approx " + D(Math.round(x1 * 100) / 100)) + " m. Écart " + M("\\approx " + D(v)) + " m.",
+{ ctx: "echelle-glisse", round: 0.011, fig: FIG.rightTriangle(["pied : " + D(x0) + " m", "mur", D(L) + " m"]), guide: [GS("Hauteur atteinte au départ (en m) ?", h0, M(D(h0)) + "."), GS("Distance du pied au mur après le glissement (en m, au centième) ?", Math.round(x1 * 100) / 100, M(D(Math.round(x1 * 100) / 100)) + ".", 0.011), GS("Écart (en m) ?", v, M(D(v)) + ".", 0.011)],
+traps: [TR(dh, "Le pied ne recule pas d'autant que le haut descend : recalcule avec Pythagore."), TR(Math.round(x1 * 100) / 100, "C'est la nouvelle distance au mur ; on demande de combien elle a augmenté.")] }); } return null; };
+const repereParam = () => { for (let t = 0; t < 30; t++) { const [a, b, c] = pk(TRIPLES.slice(0, 6)), x1 = nz(-4, 4), y1 = nz(-4, 4), sw = R.rand() < 0.5, dx = sw ? b : a, dy = sw ? a : b, y = y1 + dy;
+return Qv("Dans un repère orthonormé, " + M("A(" + x1 + " \\,;\\, " + y1 + ")") + " et " + M("B(" + (x1 + dx) + " \\,;\\, y)") + ", avec " + M("y > " + y1) + ". Pour quelle valeur de " + M("y") + " a-t-on " + M("AB = " + c) + " ?", y,
+M("AB^2 = " + dx + "^2 + (y - " + par(y1) + ")^2 = " + c * c) + ", donc " + M("(y - " + par(y1) + ")^2 = " + dy * dy) + ", " + M("y - " + par(y1) + " = " + dy) + " (car " + M("y > " + y1) + ") : " + M("y = " + y) + ".",
+{ ctx: "repere-param", guide: [GS("Écart vertical " + M("y - " + par(y1)) + " ?", dy, M("\\sqrt{" + c * c + " - " + dx * dx + "} = " + dy) + "."), GS(M("y") + " = ?", y, M(y) + ".")], traps: [TR(y1 - dy, "On cherche y > " + y1 + "."), TR(dy, "C'est l'écart vertical ; ajoute " + y1 + ".")] }); } return null; };
+const repereIsocele = () => { for (let t = 0; t < 30; t++) { const ax = nz(-5, 5), ay = nz(-5, 5), dx = ri(1, 5), dy = ri(1, 5); if (dx === dy) continue; const n = dx * dx + dy * dy;
+return Qv("Dans un repère orthonormé (unité : 1 cm), " + M("A(" + ax + " \\,;\\, " + ay + ")") + ", " + M("B(" + (ax + dx) + " \\,;\\, " + (ay + dy) + ")") + " et " + M("C(" + (ax + dx) + " \\,;\\, " + (ay - dy) + ")") + ". Le triangle " + M("ABC") + " est isocèle. Longueur de ses deux côtés égaux (valeur exacte, touche √, en cm) ?", Math.sqrt(n),
+M("AB^2 = " + dx + "^2 + " + dy + "^2 = " + n) + " et " + M("AC^2 = " + dx + "^2 + " + par(-dy) + "^2 = " + n) + " : " + M("AB = AC = " + radT(n)) + " cm (et " + M("BC = " + 2 * dy) + " cm).",
+{ ctx: "repere-isocele", radical: true, canon: radC(n), guide: [GS(M("AB^2") + " = ?", n, M(n) + "."), GS(M("AB") + " (valeur exacte) ?", Math.sqrt(n), M(radT(n)) + ".")], traps: [TR(2 * dy, "BC est la base ; les côtés égaux sont AB et AC."), TR(n, "C'est AB² ; prends la racine.")] }); } return null; };
+add("pyth", 1, O("pyth", 2, "hyp-exact", "cath-exact", "repere", "erreur", "rampe-sol", "parc"));
+add("pyth", 2, O("pyth", 2, "tyrolienne", "terrain").concat(O("pyth", 3, "jogging", "perimetre", "isorect", "rampe", "toboggan"), [repereIsocele]));
+add("pyth", 3, O("pyth", 3, "hauteur-angle-droit", "carrecercle").concat([echelleGlisse, repereParam]));
+T12.pyth = [["Calculer un côté (valeur exacte), repérer l'hypoténuse", ["hyp-exact", "cath-exact", "erreur"]], ["Distance dans un repère", ["repere", "repere-isocele", "repere-param"]], ["Problèmes concrets (rampe, parc, câble, échelle)", ["rampe-sol", "parc", "tyrolienne", "terrain", "jogging", "rampe", "toboggan", "echelle-glisse"]], ["Figures (isocèle rectangle, hauteur, carré inscrit, périmètre)", ["perimetre", "isorect", "hauteur-angle-droit", "carrecercle"]]];
+C12L.pyth = ["Côté exact, hypoténuse, distance dans un repère, raccourci", "Câble, terrains, périmètre, isocèle rectangle, triangle isocèle dans un repère", "Hauteur relative à l'hypoténuse, carré inscrit, échelle qui glisse, point à distance donnée"];
 
 
+const paveInconnue = () => { const [a, b, d, h, L] = pk([[6, 8, 10, 24, 26], [3, 4, 5, 12, 13], [9, 12, 15, 8, 17], [9, 12, 15, 20, 25], [12, 16, 20, 15, 25]]);
+return Qv("Un pavé droit a une base rectangulaire de " + M(a) + " cm sur " + M(b) + " cm, et sa grande diagonale (d'un sommet au sommet opposé) mesure " + M(L) + " cm. Calcule sa hauteur (en cm).", h,
+"Diagonale de la base : " + M("\\sqrt{" + a + "^2 + " + b + "^2} = " + d) + " ; puis " + M("h = \\sqrt{" + L + "^2 - " + d + "^2} = " + h) + " cm.",
+{ ctx: "pave-inconnue", fig: FIG.box(a + " cm", b + " cm", "?"), guide: [GS("Diagonale de la base (en cm) ?", d, M(d) + "."), GS("Hauteur (en cm) ?", h, M(h) + ".")], traps: [TR(Math.sqrt(L * L - a * a), "Il faut d'abord la diagonale de la base, puis le triangle rectangle vertical.")] }); };
+add("pythfig", 1, O("pythfig", 2, "rect-exact", "equi", "pave", "cube").concat(O("pythfig", 3, "conegen")));
+add("pythfig", 2, O("pythfig", 2, "trapeze-rect", "armoire").concat(O("pythfig", 3, "hexagone", "pave-exact", "conehaut")));
+add("pythfig", 3, O("pythfig", 3, "chalet", "louvre", "pyrhaut").concat([paveInconnue]));
+T12.pythfig = [["Figures planes (rectangle, triangle équilatéral, trapèze, hexagone, façade)", ["rect-exact", "equi", "trapeze-rect", "hexagone", "chalet"]], ["Diagonales d'un pavé, d'un cube", ["pave", "cube", "pave-exact", "armoire", "pave-inconnue"]], ["Cône et pyramide (hauteur, génératrice, apothème)", ["conegen", "conehaut", "pyrhaut", "louvre"]]];
+C12L.pythfig = ["Diagonales (rectangle, pavé, cube), équilatéral, génératrice", "Trapèze rectangle, armoire, hexagone, pavé exact, hauteur du cône", "Façade de chalet, Louvre, hauteur de pyramide, hauteur d'un pavé"];
 
 
+const papillonPerim = () => { for (let t = 0; t < 30; t++) { const k = pk([1.5, 2, 2.5, 3, 0.5]), CD = ri(3, 9), CE = ri(3, 9), DE = ri(3, 9); if (CD + CE <= DE || CD + DE <= CE || CE + DE <= CD) continue; const CA = CD * k, CB = CE * k, AB = DE * k;
+return Qv("Les droites " + M("(AD)") + " et " + M("(BE)") + " se coupent en " + M("C") + " (configuration papillon), et " + M("(DE) \\parallel (AB)") + ". On donne " + M("CA = " + D(CA)) + ", " + M("CB = " + D(CB)) + ", " + M("AB = " + D(AB)) + " et " + M("CD = " + CD) + " (en cm). Calcule le périmètre du triangle " + M("CDE") + " (en cm).", CD + CE + DE,
+"Rapport " + M("\\frac{CD}{CA} = \\frac{" + CD + "}{" + D(CA) + "} = " + rT(1 / k)) + " ; " + M("CE = " + D(CB) + " \\cdot " + rT(1 / k) + " = " + CE) + ", " + M("DE = " + D(AB) + " \\cdot " + rT(1 / k) + " = " + DE) + ". Périmètre " + M(CD + " + " + CE + " + " + DE + " = " + (CD + CE + DE)) + " cm.",
+{ ctx: "papillon-perimetre", guide: [GS("Rapport " + M("\\frac{CD}{CA}") + " ?", 1 / k, M(rT(1 / k)) + "."), GS(M("CE") + " ?", CE, M(CE) + "."), GS(M("DE") + " ?", DE, M(DE) + "."), GS("Périmètre ?", CD + CE + DE, M(CD + CE + DE) + ".")],
+traps: [TR(CA + CB + AB, "C'est le périmètre de CAB ; on demande celui de CDE."), TR((CA + CB + AB) * k, "Le petit triangle a des côtés DIVISÉS par " + D(k) + ".")] }); } return null; };
+const reciproque = () => { for (let t = 0; t < 30; t++) { const AD = ri(2, 8), DB = ri(2, 10), AE = ri(2, 8), par2 = R.rand() < 0.5, EC = par2 ? (AE * DB) / AD : (AE * DB) / AD + pk([-1, 1]); if (!Number.isInteger(EC * 2) || EC <= 0 || AD === AE) continue;
+return choose("Dans un triangle " + M("ABC") + ", " + M("D \\in [AB]") + " et " + M("E \\in [AC]") + ", avec " + M("AD = " + AD) + ", " + M("DB = " + DB) + ", " + M("AE = " + AE) + " et " + M("EC = " + D(EC)) + " (en cm). Les droites " + M("(DE)") + " et " + M("(BC)") + " sont-elles parallèles ?",
+[["Oui, car " + M("\\frac{AD}{AB} = \\frac{AE}{AC}"), par2, "les rapports " + M("\\frac{AD}{AB}") + " et " + M("\\frac{AE}{AC}") + " sont différents."], ["Non, car " + M("\\frac{AD}{AB} \\neq \\frac{AE}{AC}"), !par2, "les rapports sont égaux : réciproque de Thalès."], ["On ne peut pas savoir sans mesurer un angle", false, "la réciproque de Thalès suffit : on compare les rapports."]],
+M("\\frac{AD}{AB} = \\frac{" + AD + "}{" + (AD + DB) + "}") + " et " + M("\\frac{AE}{AC} = \\frac{" + AE + "}{" + D(AE + EC) + "}") + " : " + (par2 ? "égaux, donc parallèles (réciproque de Thalès)." : "différents, donc pas parallèles (sinon Thalès donnerait l'égalité)."),
+{ ctx: "reciproque", fig: FIG.thales([]), guide: [GS(M("\\frac{AD}{AB}") + " (valeur) ?", AD / (AD + DB), M(rT(AD / (AD + DB))) + ".")] }); } return null; };
+const thalesEq2 = () => { for (let t = 0; t < 30; t++) { const x = ri(2, 9), c = ri(1, 5), AE = ri(2, 9), DB = (x * (x + c)) / AE; if (!Number.isInteger(DB) || DB === x) continue;
+return Qv("Dans un triangle " + M("ABC") + ", " + M("D \\in [AB]") + ", " + M("E \\in [AC]") + " et " + M("(DE) \\parallel (BC)") + ". On a " + M("AD = x") + ", " + M("DB = " + DB) + ", " + M("AE = " + AE) + " et " + M("EC = x + " + c) + " (en cm). Calcule " + M("x") + " (" + M("x > 0") + ").", x,
+"Thalès : " + M("\\frac{AD}{DB} = \\frac{AE}{EC}") + ", " + M("\\frac{x}{" + DB + "} = \\frac{" + AE + "}{x + " + c + "}") + ", donc " + M("x(x + " + c + ") = " + DB * AE) + ", " + M("x^2 + " + c + "x - " + DB * AE + " = 0") + " : " + M("x = " + x) + " (l'autre solution est négative).",
+{ ctx: "thales-eq2", fig: FIG.thales([]), guide: [GS("Produit en croix : " + M("x(x + " + c + ")") + " = ?", DB * AE, M(DB + " \\cdot " + AE + " = " + DB * AE) + "."), GS(M("x") + " (positif) ?", x, M(x) + ".")], traps: [TR(-(x + c), "Une longueur est positive.")] }); } return null; };
+add("thales", 1, O("thales", 2, "decimal", "semblables-aire", "erreur", "DB", "papillon-dec", "homme-ombre"));
+add("thales", 2, O("thales", 3, "trapeze", "equation", "riviere", "etang", "papillon-somme"));
+add("thales", 3, O("thales", 3, "puits").concat([papillonPerim, reciproque, thalesEq2]));
+T12.thales = [["Triangles emboîtés : calculer une longueur", ["decimal", "DB", "erreur", "trapeze", "equation", "thales-eq2"]], ["Configuration papillon", ["papillon-dec", "papillon-somme", "papillon-perimetre"]], ["Mesures indirectes (ombre, rivière, étang, puits)", ["homme-ombre", "riviere", "etang", "puits"]], ["Triangles semblables : aires", ["semblables-aire"]], ["Réciproque : droites parallèles ?", ["reciproque"]]];
+C12L.thales = ["Emboîtés, papillon, ombre, aires de triangles semblables, erreur", "Trapèze, équation, rivière, étang, papillon en deux étapes", "Puits, papillon et périmètre (E8.1), réciproque, équation du 2e degré"];
 
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
-};
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
-};
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
 
-const bar = (a, b, n, y, cls) => { const x0 = 20, w = 280; let g = `<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w * a) / b}" height="18" class="${cls}"/>`;
-if (n && n <= 60) for (let k = 1; k < n; k++) g += `<line x1="${x0 + (w * k) / n}" y1="${y}" x2="${x0 + (w * k) / n}" y2="${y + 18}" class="f-line" stroke-width="0.6"/>`;
-return g; };
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
+const volumeLongueur = () => { const [p, q] = pk([[2, 3], [3, 5], [2, 5], [3, 4], [4, 5]]), u = ri(2, 6), H = q * u * pk([1, 2]), V = q ** 3 * pk([2, 4, 10]), v = (V * p ** 3) / q ** 3, h = (H * p) / q;
+return Qv("Deux statuettes semblables ont des volumes de " + M(D(V) + "\\ \\text{cm}^3") + " et " + M(D(v) + "\\ \\text{cm}^3") + ". La grande mesure " + M(H) + " cm de haut. Quelle est la hauteur de la petite (en cm) ?", h,
+"Rapport des volumes " + M("k^3 = \\frac{" + D(v) + "}{" + D(V) + "} = \\frac{" + p ** 3 + "}{" + q ** 3 + "}") + ", donc " + M("k = \\frac{" + p + "}{" + q + "}") + " ; hauteur " + M(H + " \\cdot \\frac{" + p + "}{" + q + "} = " + D(h)) + " cm.",
+{ ctx: "volume-longueur", guide: [GS("Rapport des longueurs " + M("k") + " (petite / grande) ?", p / q, M("\\sqrt[3]{\\frac{" + p ** 3 + "}{" + q ** 3 + "}} = \\frac{" + p + "}{" + q + "}") + "."), GS("Hauteur de la petite (en cm) ?", h, M(D(h)) + ".")], traps: [TR((H * p ** 3) / q ** 3, "Le rapport des volumes est k³ : il faut la racine cubique pour les longueurs."), TR((H * p * p) / (q * q), "k² est le rapport des aires.")] }); };
+const aireVolume = () => { const [p, q] = pk([[2, 3], [3, 5], [3, 4], [1, 2], [2, 5]]), Ap = p * p * pk([1, 2, 3]), Aq = (Ap * q * q) / (p * p), vp = p ** 3 * pk([2, 3, 5]), vq = (vp * q ** 3) / p ** 3;
+return Qv("Deux récipients semblables ont des bases d'aires " + M(D(Ap) + "\\ \\text{cm}^2") + " et " + M(D(Aq) + "\\ \\text{cm}^2") + ". Le petit contient " + M(D(vp) + "\\ \\text{cm}^3") + ". Combien contient le grand (en cm³) ?", vq,
+M("k^2 = \\frac{" + D(Aq) + "}{" + D(Ap) + "} = \\frac{" + q * q + "}{" + p * p + "}") + ", " + M("k = \\frac{" + q + "}{" + p + "}") + ", " + M("k^3 = \\frac{" + q ** 3 + "}{" + p ** 3 + "}") + " : " + M(D(vp) + " \\cdot \\frac{" + q ** 3 + "}{" + p ** 3 + "} = " + D(vq)) + " cm³.",
+{ ctx: "aire-volume", guide: [GS("Rapport des longueurs " + M("k") + " (grand / petit) ?", q / p, M(rT(q / p)) + "."), GS("Volume du grand (en cm³) ?", vq, M(D(vq)) + ".")], traps: [TR((vp * q * q) / (p * p), "Les volumes sont multipliés par k³, pas par k² (rapport des aires).")] }); };
+const homRepere = () => { for (let t = 0; t < 30; t++) { const cx = nz(-3, 3), cy = nz(-3, 3), k = pk([2, 3, -2, -1, -3]), ax = cx + nz(-2, 2), ay = cy + nz(-2, 2), bx = cx + nz(-3, 3), by = cy + nz(-3, 3); if (ax === bx && ay === by) continue;
+const A2 = [cx + k * (ax - cx), cy + k * (ay - cy)], B2 = [cx + k * (bx - cx), cy + k * (by - cy)];
+return QP("Une homothétie de centre " + M("C(" + cx + " \\,;\\, " + cy + ")") + " envoie " + M("A(" + ax + " \\,;\\, " + ay + ")") + " sur " + M("A'(" + A2[0] + " \\,;\\, " + A2[1] + ")") + ". Quelle est l'image " + M("B'") + " de " + M("B(" + bx + " \\,;\\, " + by + ")") + " ? Réponds « x ; y ».", B2,
+"Rapport : " + M("\\overrightarrow{CA'} = (" + (A2[0] - cx) + " \\,;\\, " + (A2[1] - cy) + ") = " + k + " \\cdot (" + (ax - cx) + " \\,;\\, " + (ay - cy) + ")") + ", donc " + M("k = " + k) + ". " + M("\\overrightarrow{CB} = (" + (bx - cx) + " \\,;\\, " + (by - cy) + ")") + " : " + M("B' = (" + cx + " + " + par(k * (bx - cx)) + " \\,;\\, " + cy + " + " + par(k * (by - cy)) + ") = (" + B2[0] + " \\,;\\, " + B2[1] + ")") + ".",
+{ ctx: "hom-repere", guide: [GS("Rapport " + M("k") + " ?", k, M(k) + "."), { ask: "Coordonnées de " + M("B'") + " ?", spec: { kind: "pair", values: B2 }, sol: M("(" + B2[0] + " ; " + B2[1] + ")") + "." }], traps: [{ spec: { kind: "pair", values: [k * bx, k * by] }, m: "Le centre n'est pas l'origine : on part de C." }] }); } return null; };
+add("simil", 1, O("simil", 2, "perimetre", "aire", "erreur", "hom-longueur", "hom-neg", "hom-centre"));
+add("simil", 2, O("simil", 2, "kdepuisaire", "erreur").concat(O("simil", 3, "hom-kneg", "homothetie", "hom-aire", "aire-perimetre", "hom-trouve-centre")));
+add("simil", 3, O("simil", 3, "maquette").concat([volumeLongueur, aireVolume, homRepere]));
+T12.simil = [["Rapport et longueurs (agrandissement, homothétie)", ["perimetre", "hom-longueur", "kdepuisaire", "hom-kneg", "homothetie", "volume-longueur"]], ["Aires et volumes (k², k³)", ["aire", "erreur", "hom-aire", "aire-perimetre", "maquette", "aire-volume"]], ["Homothétie dans un repère", ["hom-neg", "hom-centre", "hom-trouve-centre", "hom-repere"]]];
+C12L.simil = ["Périmètre, aire, erreur, homothétie (longueur, image)", "k depuis les aires, k négatif, AA', aire de l'image, centre", "Maquette, volumes → longueurs, aires → volumes, image dans un repère"];
 
-const line = (from, to) => { const X = (v) => 160 + v * 12; let g = L(10, 30, 310, 30); for (let v = -12; v <= 12; v++) g += L(X(v), 26, X(v), 34, "f-line", v % 5 ? 0.6 : 1.2) + (v % 5 ? "" : T(X(v), 50, String(v).replace("-", "−"), "middle", 10));
-if (from !== null) g += `<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`; if (to !== null && Math.abs(to) <= 12) g += `<path d="M${X(from)},22 Q${(X(from) + X(to)) / 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
-return svg(320, 58, g, "droite graduée"); };
 
-const thal = (k, labs) => { const A = [30, 120], B = [290, 140], C = [230, 20], D = [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k], E = [A[0] + (C[0] - A[0]) * k, A[1] + (C[1] - A[1]) * k];
-let g = `<polygon points="${A} ${B} ${C}" class="f-shape"/>` + L(D[0], D[1], E[0], E[1], "f-accent", 2.4) + T(A[0] - 10, A[1] + 4, "A") + T(B[0] + 8, B[1] + 4, "B") + T(C[0] + 8, C[1], "C") + T(D[0], D[1] + 16, "D") + T(E[0] - 8, E[1] - 6, "E");
-const mid = (P, Q, dy) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 + dy];
-for (const [k2, P, Q, dy] of [["AD", A, D, 16], ["DB", D, B, 16], ["AE", A, E, -8], ["EC", E, C, -8], ["DE", D, E, 0], ["BC", B, C, 0]]) if (labs[k2]) { const [x, y] = mid(P, Q, dy); g += T(x + (k2 === "DE" || k2 === "BC" ? 14 : 0), y, labs[k2], "middle", 12, /\?/.test(labs[k2]) ? "f-txt f-accent" : "f-txt"); }
-return svg(320, 160, g, "configuration de Thalès"); };
-const plain = (html) => `<div class="act-out">${html}</div>`;
+const testChoix = () => { for (let t = 0; t < 30; t++) { const [a, b, c] = pk(TRIPLES), k = pk([1, 2, 0.5]), ok = [a * k, b * k, c * k], bad1 = [a * k, b * k, c * k + 1], bad2 = [a * k + 1, b * k, c * k], o = [[ok, true], [bad1, false], [bad2, false]].sort(() => R.rand() - 0.5);
+return choose("Lequel de ces triangles est rectangle ? (côtés en cm)", o.map(([s, y]) => [M(s.map(D).join(" \\,;\\, ")), y, M(D(s[0]) + "^2 + " + D(s[1]) + "^2 = " + D(s[0] ** 2 + s[1] ** 2) + " \\neq " + D(s[2] ** 2)) + "."]),
+M(D(ok[0]) + "^2 + " + D(ok[1]) + "^2 = " + D(ok[2] ** 2) + " = " + D(ok[2]) + "^2") + " : réciproque de Pythagore.", { ctx: "test-choix", guide: [GS("Pour le triangle rectangle, carré du plus grand côté ?", ok[2] ** 2, M(D(ok[2] ** 2)) + ".")] }); } return null; };
+const sommetDroit = () => { for (let t = 0; t < 30; t++) { const [a, b] = pk([[3, 4], [1, 2], [2, 3], [1, 3], [2, 4]]), x = nz(-4, 4), y = nz(-4, 4), k = ri(1, 2); const P = [[x, y], [x + a, y + b], [x + a - k * b, y + b + k * a]], perm = [0, 1, 2].sort(() => R.rand() - 0.5), N = ["A", "B", "C"], pts = perm.map((i) => P[i]), right = perm.indexOf(1) + 1;
+return choose("Dans un repère, " + pts.map((p, i) => M(N[i] + "(" + p[0] + " \\,;\\, " + p[1] + ")")).join(", ") + ". Le triangle " + M("ABC") + " est rectangle : en quel sommet ?", N.map((n, i) => [M(n), i + 1 === right, "le côté opposé à " + n + " n'est pas le plus long (hypoténuse)."]),
+"On calcule " + M("AB^2, BC^2, AC^2") + " ; le plus grand est la somme des deux autres : l'angle droit est en " + M(N[right - 1]) + " (sommet opposé à l'hypoténuse).", { ctx: "sommet-droit", guide: [] }); } return null; };
+const pythrecParam = () => { for (let t = 0; t < 30; t++) { const [p, q] = pk([[2, 1], [3, 2], [4, 3], [3, 1], [4, 1], [5, 2]]), x = p * p - q * q, y = 2 * p * q, z = p * p + q * q, [s, m] = x < y ? [x, y] : [y, x], d1 = m - s, d2 = z - s;
+return Qv("Un triangle a pour côtés " + M("x") + ", " + M("x + " + d1) + " et " + M("x + " + d2) + " (en cm). Pour quelle valeur de " + M("x") + " est-il rectangle ?", s,
+"L'hypoténuse est le plus grand côté : " + M("x^2 + (x + " + d1 + ")^2 = (x + " + d2 + ")^2") + ", soit " + M(poly([1, 2 * d1 - 2 * d2, d1 * d1 - d2 * d2]) + " = 0") + " : " + M("x = " + s) + " (l'autre solution est négative ou nulle).",
+{ ctx: "pythrec-param", guide: [{ ask: "Équation réduite (membre de gauche, = 0) :", spec: { kind: "expr", expr: "x^2+(" + (2 * d1 - 2 * d2) + ")*x+(" + (d1 * d1 - d2 * d2) + ")" }, sol: M(poly([1, 2 * d1 - 2 * d2, d1 * d1 - d2 * d2]) + " = 0") + "." }, GS(M("x") + " (positif) ?", s, M(s) + ".")], traps: [TR(d2, "Résous l'équation du 2e degré obtenue.")] }); } return null; };
+const obtus = () => { for (let t = 0; t < 30; t++) { const a = ri(4, 12), b = ri(a, 15), c = ri(b + 1, a + b - 1), d = a * a + b * b - c * c; if (d === 0) continue;
+return choose("Un triangle a pour côtés " + M(a) + ", " + M(b) + " et " + M(c) + " cm. Comment est son plus grand angle ?", [["aigu", d > 0, M(c + "^2 > " + a + "^2 + " + b + "^2") + " : l'angle est plus grand qu'un droit."], ["obtus", d < 0, M(c + "^2 < " + a + "^2 + " + b + "^2") + " : l'angle est plus petit qu'un droit."], ["droit", false, M(a + "^2 + " + b + "^2 \\neq " + c + "^2") + "."]],
+M(a + "^2 + " + b + "^2 = " + (a * a + b * b)) + " et " + M(c + "^2 = " + c * c) + " : " + (d > 0 ? "le carré du plus grand côté est plus PETIT, l'angle opposé est aigu." : "le carré du plus grand côté est plus GRAND, l'angle opposé est obtus."),
+{ ctx: "triangle-obtus", guide: [GS(M(a + "^2 + " + b + "^2 - " + c + "^2") + " = ?", d, M(d) + (d > 0 ? " > 0" : " < 0") + ".")] }); } return null; };
+const perimHyp = () => { const [a, b, c] = pk(TRIPLES), k = pk([1, 2]), [A, B, C] = [a * k, b * k, c * k], P = A + B + C;
+return Qv("Un triangle rectangle a un périmètre de " + M(P) + " cm et une hypoténuse de " + M(C) + " cm. Combien mesure son plus petit côté (en cm) ?", Math.min(A, B),
+"Cathètes " + M("x") + " et " + M(P - C + " - x") + " : " + M("x^2 + (" + (P - C) + " - x)^2 = " + C + "^2") + ", " + M(poly([2, -2 * (P - C), (P - C) ** 2 - C * C]) + " = 0") + " : " + M("x = " + A) + " ou " + M("x = " + B) + ". Le plus petit : " + M(Math.min(A, B)) + " cm.",
+{ ctx: "perimetre-hyp", guide: [GS("Somme des deux cathètes ?", P - C, M(P + " - " + C + " = " + (P - C)) + "."), GS("Plus petit côté ?", Math.min(A, B), M(Math.min(A, B)) + ".")], traps: [TR(Math.max(A, B), "C'est le plus grand côté de l'angle droit."), TR((P - C) / 2, "Les deux cathètes ne sont pas égales.")] }); };
+add("pythrec", 1, O("pythrec", 2, "decimaux", "trouverx", "repere").concat([testChoix]));
+add("pythrec", 2, O("pythrec", 3, "cadre", "racines", "menuisier").map((g) => () => { const q = g(); if (q) delete q.fig; return q; }).concat([sommetDroit]));
+const repereK = () => { for (let t = 0; t < 40; t++) { const p = nz(-4, 4), q = nz(-4, 4), r = nz(-6, 6), k = (p * p + q * q - r * p) / q; if (!Number.isInteger(k) || r === p || Math.abs(k) > 12) continue;
+return Qv("Dans un repère, " + M("A(0 \\,;\\, 0)") + ", " + M("B(" + p + " \\,;\\, " + q + ")") + " et " + M("C(" + r + " \\,;\\, k)") + ". Pour quelle valeur de " + M("k") + " le triangle " + M("ABC") + " est-il rectangle en " + M("B") + " ?", k,
+"Rectangle en " + M("B") + " : " + M("AC^2 = AB^2 + BC^2") + ", " + M(r + "^2 + k^2 = " + (p * p + q * q) + " + " + par(r - p) + "^2 + (k - " + par(q) + ")^2") + " ; les " + M("k^2") + " s'éliminent : " + M(2 * q + "k = " + 2 * (p * p + q * q - r * p)) + ", " + M("k = " + k) + ".",
+{ ctx: "repere-k", guide: [GS(M("AB^2") + " = ?", p * p + q * q, M(p * p + q * q) + "."), GS(M("k") + " = ?", k, M(k) + ".")], traps: [TR(-k, "Vérifie les signes en développant (k − " + q + ")².")] }); } return null; };
+add("pythrec", 3, [pythrecParam, obtus, perimHyp, repereK]);
+T12.pythrec = [["Tester si un triangle est rectangle (réciproque)", ["decimaux", "racines", "test-choix", "triangle-obtus"]], ["Dans un repère", ["repere", "sommet-droit", "repere-k"]], ["Problèmes (équerre, côté inconnu)", ["trouverx", "cadre", "menuisier", "pythrec-param", "perimetre-hyp"]]];
+C12L.pythrec = ["Décimaux, côté manquant, repère, quel triangle ?", "Cadre, racines, menuisier, sommet de l'angle droit", "Côtés x, x + a, x + b, aigu ou obtus, cathètes par le périmètre, sommet C à placer"];
 
-Object.assign(ACTIVE, {
-rel: {
-predict: { q: "Combien font (−5) − (−8) ?", choices: ["−13", "3", "−3"], good: 1, why: "Soustraire −8, c'est ajouter 8 : −5 + 8 = 3. Sur la droite, on part de −5 et on avance de 8." },
-defis: ["Calcule (−5) − (−8).", "Calcule −7 + 4.", "Calcule (−3) · (−4)."],
-play: hunt({ ask: true, label: "Résultat",
-blank: (s) => line([-5, -7, -3][s], null),
-show: (x, s) => line([-5, -7, -3][s], x) + plain(["−5 − (−8) = −5 + 8", "−7 + 4 : signes contraires, 7 − 4 = 3, signe de −7", "(−3) · (−4) : même signe → positif, 3 · 4"][s] + " → tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(3, "Soustraire un négatif, c'est ajouter son opposé : −5 + 8 = 3."), W(-3, "On recule de 7 puis on avance de 4 : on arrive à −3."), W(12, "Moins fois moins donne plus : (−3) · (−4) = 12.")] }),
-},
-fracops: {
 
-retiens: { regle: "On détermine le signe, puis on calcule. Un nombre pair de signes − donne un résultat positif, un nombre impair un résultat négatif. Multiplier : numérateurs entre eux, dénominateurs entre eux. Diviser : multiplier par l'inverse.", exemple: ["\\(\\left(-\\frac{3}{4}\\right) \\cdot 8 = -6\\)", "\\(\\left(-\\frac{6}{5}\\right) : \\left(-\\frac{3}{10}\\right) = \\frac{6}{5} \\cdot \\frac{10}{3} = 4\\)"], piege: "Trois facteurs négatifs donnent un résultat négatif : \\(\\left(-\\frac{2}{3}\\right) \\cdot \\left(-\\frac{3}{4}\\right) \\cdot \\left(-\\frac{1}{2}\\right) = -\\frac{1}{4}\\)." },
-predict: { q: "Quel est le signe de (−2/3) · (−3/4) · (−1/2) ?", choices: ["positif", "négatif"], good: 1, why: "Trois facteurs négatifs : un nombre impair de signes − donne un résultat négatif (ici −1/4)." },
-defis: ["Calcule (−3/4) · 8.", "Calcule 1/2 − 3/4 · 2/3.", "Calcule (−6/5) : (−3/10)."],
-play: hunt({ ask: true, label: "Résultat (entier)",
-show: (x, s) => plain(["(−3/4) · 8 = −(3 · 8)/4 = −24/4", "3/4 · 2/3 d'abord (priorité) = 6/12 = 1/2, puis 1/2 − 1/2", "(−6/5) · (−10/3) (on multiplie par l'inverse) = 60/15"][s] + "<br>tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(-6, "−24/4 = −6 : négatif fois positif donne négatif."), W(0, "La multiplication passe avant : 1/2 − 1/2 = 0."), W(4, "Diviser, c'est multiplier par l'inverse : (−6/5) · (−10/3) = 60/15 = 4, positif.")] }),
-},
-rac: {
-predict: { q: "Combien vaut √(9 + 16) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine : √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !" },
-defis: ["Agrandis le carré jusqu'à une aire de 49.", "Puis jusqu'à une aire de 81.", "Trouve le plus grand côté entier dont l'aire reste sous 50 (√50 est entre … et …)."],
-play: hunt({ label: "Côté", start: 1, min: 1, max: 10,
-show: (x, s) => { const u = 13; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${30 + i * u}" y="${5 + j * u}" width="${u}" height="${u}" class="${x * x > 50 && s === 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.4"/>`;
-return svg(320, 140, g, "carré de côté " + x) + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")); },
-wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7."), W(9, "√81 = 9."), (x) => (x === 7 ? "7² = 49 < 50 < 64 = 8² : donc 7 < √50 < 8." : "")] }),
-},
-angles: {
-predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles du même côté (co-intérieurs) sont supplémentaires : 70° + 110° = 180°." },
-defis: ["Angle alterne-interne de 70° : sa mesure ?", "Angle co-intérieur (même côté, entre les parallèles) de 70° : sa mesure ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],
-play: hunt({ ask: true, label: "Mesure (en degrés)",
-blank: (s) => s < 2 ? svg(320, 120, L(20, 30, 300, 30) + L(20, 90, 300, 90) + L(110, 120, 210, 0, "f-accent", 2) + T(200, 26, "70°", "start"), "parallèles et sécante") : svg(320, 120, `<polygon points="40,100 280,100 150,15" class="f-shape"/>` + T(60, 95, "48°", "start") + T(262, 95, "75°", "end") + T(150, 40, "?", "middle", 13, "f-txt f-accent"), "triangle"),
-show: (x, s) => plain("tu proposes <b>" + nb(x) + "°</b>" + (s === 2 ? " ; somme : 48 + 75 + " + nb(x) + " = " + nb(123 + x) + "°" : "")),
-wins: [W(70, "Alternes-internes et parallèles : angles égaux."), W(110, "Co-intérieurs : 70° + 110° = 180°."), W(57, "La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")] }),
-},
-cercthales: {
-predict: { q: "Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…", choices: ["90°", "60°", "ça dépend de C"], good: 0, why: "C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit." },
-defis: ["L'angle en A mesure 35° : combien mesure l'angle en B ?", "Diamètre AB = 10, AC = 6 : calcule BC.", "Un angle au centre mesure 100° : l'angle inscrit qui intercepte le même arc ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: () => svg(320, 150, `<circle cx="160" cy="80" r="62" class="f-soft" stroke="var(--ink)"/><polygon points="98,80 222,80 130,25" class="f-shape"/>` + T(90, 84, "A", "end") + T(230, 84, "B", "start") + T(126, 18, "C"), "cercle de Thalès"),
-show: (x, s) => plain(["90 + 35 + " + nb(x) + " = " + nb(125 + x) + "°", "6² + " + nb(x) + "² = " + nb(36 + x * x) + " (il faut 10² = 100)", "angle inscrit = moitié de l'angle au centre ; tu proposes " + nb(x) + "°"][s]),
-wins: [W(55, "Angle droit en C : 180 − 90 − 35 = 55°."), W(8, "Pythagore dans le triangle rectangle en C : 36 + 64 = 100."), W(50, "L'angle inscrit vaut la moitié de l'angle au centre : 50°.")] }),
-},
-thales: {
-predict: { q: "(DE) ∥ (BC), AD = 2, AB = 6, BC = 9. Combien mesure DE ?", choices: ["3", "5", "4,5"], good: 0, why: "Le grand triangle est 3 fois plus grand (6 ÷ 2 = 3) : DE = 9 ÷ 3 = 3. On compare des rapports, pas des différences." },
-defis: ["AD = 2, AB = 6, BC = 9 : calcule DE.", "Même figure, AC = 12 : calcule AE.", "Un bâton de 2 m a une ombre de 3 m ; l'ombre d'un arbre mesure 15 m. Hauteur de l'arbre ?"],
-play: hunt({ ask: true, label: "Longueur",
-blank: (s) => s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: "?" } : { AD: "2", DB: "4", AE: "?", EC: "AC = 12" }) : plain("bâton 2 m ↔ ombre 3 m ; arbre ? ↔ ombre 15 m"),
-show: (x, s) => (s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: nb(x) } : { AD: "2", DB: "4", AE: nb(x), EC: "AC = 12" }) : "") + plain(["DE/BC = " + nb(x) + "/9 ; AD/AB = 2/6", "AE/AC = " + nb(x) + "/12 ; AD/AB = 2/6", "hauteur/ombre : " + nb(x) + "/15 ; bâton : 2/3"][s]),
-wins: [W(3, "2/6 = 3/9 : DE = 3."), W(4, "AE = 12 ÷ 3 = 4."), W(10, "Ombre 5 fois plus longue (15 ÷ 3) : arbre 5 fois plus haut, 10 m.")] }),
-},
-thalesrec: {
-predict: { q: "AD = 3, AB = 9, AE = 4, AC = 12. Les droites (DE) et (BC) sont-elles parallèles ?", choices: ["Oui", "Non"], good: 0, why: "AD/AB = 3/9 = 1/3 et AE/AC = 4/12 = 1/3 : les rapports sont égaux, donc (DE) ∥ (BC) (réciproque de Thalès)." },
-defis: ["AD = 4, AB = 10, AE = 6 : quelle longueur AC rend (DE) ∥ (BC) ?", "AD = 5, AB = 15, AC = 21 : quelle longueur AE ?", "AD = 6, AC = 20, AE = 8 : quelle longueur AB ?"],
-play: hunt({ ask: true, label: "Longueur",
-blank: (s) => thal(0.4, [{ AD: "4", AE: "6", EC: "AC = ?" }, { AD: "5", DB: "AB = 15", AE: "?" }, { AD: "6", DB: "AB = ?", AE: "8" }][s]),
-show: (x, s) => plain(["AD/AB = 4/10 ; AE/AC = 6/" + nb(x), "AD/AB = 5/15 ; AE/AC = " + nb(x) + "/21", "produits en croix : AD · AC = 120 ; AE · AB = 8 · " + nb(x) + " = " + nb(8 * x)][s]),
-wins: [W(15, "4/10 = 6/15 = 0,4 : parallèles."), W(7, "5/15 = 7/21 = 1/3."), W(15, "6 · 20 = 8 · 15 = 120 : produits en croix égaux.")] }),
-},
-repere: {
-predict: { q: "Où se trouve le point (−3 ; 2) ?", choices: ["en haut à gauche", "en bas à droite", "en haut à droite"], good: 0, why: "La 1re coordonnée (abscisse) se lit horizontalement : −3, à gauche. La 2e (ordonnée) verticalement : 2, en haut." },
-defis: ["A(−4 ; 2) et B(6 ; 2) : abscisse du milieu de [AB] ?", "Distance entre C(1 ; 1) et D(1 ; −6) ?", "Symétrique de P(3 ; −5) par rapport à l'axe des abscisses : son ordonnée ?",  "Pour f(x) = 2x − 1, la colonne x = 3 du tableau de valeurs donne le couple (3 ; y) : que vaut y ? Le point (3 ; y) est sur la droite de f."],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => { const X = (v) => 160 + v * 20, Y = (v) => 80 - v * 10; let g = L(20, 80, 300, 80) + L(160, 5, 160, 155); const pts = [[[-4, 2, "A"], [6, 2, "B"]], [[1, 1, "C"], [1, -6, "D"]], [[3, -5, "P"]], [[0, -1, "E"], [1, 1, "F"]]][s]; for (const [a, b, n] of pts) g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>` + (X(a) > 230 ? T(X(a) - 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "end", 11) : T(X(a) + 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "start", 11));  return svg(320, 160, g, "repère"); },
-show: (x, s) => plain(["milieu : (−4 + 6) ÷ 2", "même abscisse : on compte de 1 à −6", "symétrie par rapport à l'axe horizontal : l'abscisse reste, l'ordonnée change de signe", "f(3) = 2 · 3 − 1 (E et F sont deux autres points de la droite)"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(1, "(−4 + 6) ÷ 2 = 1."), W(7, "1 − (−6) = 7."), W(5, "Le symétrique est (3 ; 5)."), W(5, "f(3) = 2 · 3 − 1 = 5 : le couple (3 ; 5) du tableau est le point à placer.")] }),
-},
-tabval: {
-predict: { q: "f(x) = 2x − 3. Combien vaut f(−1) ?", choices: ["−5", "−1", "5"], good: 0, why: "On remplace x par −1 : 2 · (−1) − 3 = −2 − 3 = −5." },
-defis: ["Complète : f(4) = ?", "Complète : f(0) = ?", "Pour quel x a-t-on f(x) = 7 ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-blank: (s) => tab([-1, 0, 1, 4], s),
-show: (x, s) => tab([-1, 0, 1, 4], s, x),
-wins: [W(5, "2 · 4 − 3 = 5."), W(-3, "2 · 0 − 3 = −3 : c'est l'ordonnée à l'origine."), W(5, "2x − 3 = 7 ⇔ 2x = 10 ⇔ x = 5 (on remonte le calcul).")] }),
-},
-simil: {
-predict: { q: "On double tous les côtés d'un carré. Son aire est multipliée par…", choices: ["2", "4", "8"], good: 1, why: "Longueurs × 2, donc aire × 2 · 2 = 4 : on voit 4 copies du petit carré dans le grand." },
-defis: ["Trouve le rapport k qui multiplie l'aire par 9.", "Puis l'aire par 16.", "Pour un cube, quel rapport multiplie le volume par 8 ?"],
-play: hunt({ label: "Rapport k", start: 1, min: 1, max: 5,
-show: (x, s) => { const u = 22; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${40 + i * u}" y="${8 + j * u}" width="${u}" height="${u}" class="${i || j ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
-return svg(320, 124, g, "agrandissement de rapport " + x) + plain("k = " + x + " → longueurs × " + x + ", aire × " + x + "² = <b>" + x * x + "</b>, volume × " + x + "³ = <b>" + x ** 3 + "</b>"); },
-wins: [W(3, "k = 3 : aire × 9 (k²)."), W(4, "k = 4 : aire × 16."), (x) => (x === 2 ? "k = 2 : volume × 2³ = 8 (k³)." : "")] }),
-},
-denombr: {
+const EU = [[3, 4, 5], [6, 8, 10], [9, 12, 15], [12, 16, 20], [15, 20, 25], [5, 12, 13], [8, 15, 17]];
+const pythEuclide = () => { const [a, b, c] = pk([[15, 20, 25], [6, 8, 10], [12, 16, 20], [9, 12, 15], [30, 40, 50]]), p = (a * a) / c;
+return Qv("Un triangle est rectangle ; son hypoténuse mesure " + M(c) + " cm et la projection d'une cathète " + M("a") + " sur l'hypoténuse " + M(D(p)) + " cm. Calcule l'AUTRE cathète " + M("b") + " (en cm).", b,
+"Euclide : " + M("a^2 = p \\cdot c = " + D(p) + " \\cdot " + c + " = " + a * a) + ", " + M("a = " + a) + " ; Pythagore : " + M("b = \\sqrt{" + c + "^2 - " + a + "^2} = " + b) + " cm (ou " + M("b^2 = (c - p) \\cdot c") + ").",
+{ ctx: "pyth-euclide", guide: [GS("Cathète " + M("a") + " ?", a, M(a) + "."), GS("Cathète " + M("b") + " ?", b, M(b) + ".")], traps: [TR(a, "C'est la cathète a ; on demande l'autre.")] }); };
+const hauteurSegments = () => { const [a, b, c] = pk(EU), k = pk([1, 2]), A = a * k, B = b * k, C = c * k, h = (A * B) / C, p = (A * A) / C, q = (B * B) / C;
+return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(D(C)) + " cm et la hauteur relative à l'hypoténuse " + M(D(h)) + " cm. Elle découpe l'hypoténuse en deux segments : combien mesure le plus court (en cm) ?", Math.min(p, q),
+"Segments " + M("p") + " et " + M(D(C) + " - p") + " : " + M("p(" + D(C) + " - p) = " + D(h) + "^2 = " + D(h * h)) + " (théorème de la hauteur), " + M("p^2 - " + D(C) + "p + " + D(h * h) + " = 0") + " : " + M("p = " + D(p)) + " ou " + M(D(q)) + ".",
+{ ctx: "hauteur-segments", guide: [GS(M("h^2") + " = ?", h * h, M(D(h * h)) + "."), GS("Plus court segment ?", Math.min(p, q), M(D(Math.min(p, q))) + ".")], traps: [TR(Math.max(p, q), "C'est le plus long segment."), TR(C / 2, "Les deux segments ne sont égaux que si le triangle est isocèle.")] }); };
+const e83 = () => { const [a, b, c] = pk(EU), k = pk([1, 2]), A = a * k, B = b * k, C = c * k, h = (A * B) / C, p = (A * A) / C, q = (B * B) / C;
+return Qv("Dans un triangle rectangle, la hauteur relative à l'hypoténuse mesure " + M(D(h)) + " cm et découpe l'hypoténuse en deux segments dont l'un mesure " + M(D(q)) + " cm. Calcule la plus courte cathète (en cm).", A,
+"Hauteur : " + M("h^2 = p \\cdot q") + ", " + M("p = \\frac{" + D(h * h) + "}{" + D(q) + "} = " + D(p)) + " ; hypoténuse " + M(D(C)) + " ; Euclide : " + M("a^2 = p \\cdot c = " + D(p * C)) + ", " + M("a = " + D(A)) + " cm.",
+{ ctx: "e83", guide: [GS("Autre segment " + M("p") + " ?", p, M(D(p)) + "."), GS("Hypoténuse ?", C, M(D(C)) + "."), GS("Plus courte cathète ?", A, M(D(A)) + ".")], traps: [TR(B, "C'est la plus longue cathète."), TR(p, "C'est le segment, pas la cathète.")] }); };
+const catheteQuad = () => { const [a, b, c] = pk(EU), k = pk([1, 2]), A = a * k, C = c * k, p = (A * A) / C, q = C - p;
+return Qv("Dans un triangle rectangle, une cathète mesure " + M(D(A)) + " cm. La hauteur relative à l'hypoténuse découpe celle-ci en deux segments ; celui qui n'est PAS la projection de cette cathète mesure " + M(D(q)) + " cm. Calcule l'hypoténuse (en cm).", C,
+"Projection " + M("p") + " de la cathète : Euclide " + M(D(A) + "^2 = p(p + " + D(q) + ")") + ", " + M("p^2 + " + D(q) + "p - " + D(A * A) + " = 0") + ", " + M("p = " + D(p)) + " ; hypoténuse " + M(D(p) + " + " + D(q) + " = " + D(C)) + " cm.",
+{ ctx: "cathete-quad", guide: [GS("Projection " + M("p") + " (positive) ?", p, M(D(p)) + "."), GS("Hypoténuse ?", C, M(D(C)) + ".")], traps: [TR(p, "C'est la projection ; ajoute l'autre segment."), TR((A * A) / q, "La cathète se projette sur l'AUTRE segment : a² = p · c, pas a² = q · ….")] }); };
+add("euclide", 1, O("euclide", 1, "cathete", "projection", "hauteur").concat([pythEuclide]));
+add("euclide", 2, O("euclide", 2, "hypotenuse", "h-aire", "segment").concat([hauteurSegments]));
+add("euclide", 3, O("euclide", 3, "ecart", "aire", "perimetre").concat([e83, catheteQuad]));
+T12.euclide = [["Théorème d'Euclide (a² = p · c)", ["cathete", "projection", "hypotenuse", "cathete-quad"]], ["Théorème de la hauteur (h² = p · q)", ["hauteur", "segment", "hauteur-segments", "e83"]], ["Combiner avec Pythagore ou l'aire", ["pyth-euclide", "h-aire", "ecart", "aire", "perimetre"]]];
+C12L.euclide = ["Cathète, projection, hauteur, puis Pythagore", "Hypoténuse, hauteur par l'aire, segment, segments par l'équation", "Écart, aire, périmètre, hauteur et segment (E8.3), cathète et autre segment"];
 
-retiens: { regle: "Si on choisit d'abord parmi \\(a\\) possibilités, puis parmi \\(b\\), il y a \\(a \\cdot b\\) possibilités (c'est un arbre) : on multiplie, on n'additionne pas.", exemple: ["3 t-shirts et 4 pantalons : \\(3 \\cdot 4 = 12\\) tenues.", "6 personnes : \\(\\frac{6 \\cdot 5}{2} = 15\\) poignées de main."] },
-predict: { q: "2 casquettes et 5 t-shirts : combien de tenues différentes ?", choices: ["7", "10", "25"], good: 1, why: "Chaque casquette se combine avec chacun des 5 t-shirts : 2 · 5 = 10 (arbre). On multiplie, on n'additionne pas." },
-defis: ["3 t-shirts, 4 pantalons : nombre de tenues ?", "5 coureurs : nombre de podiums (or, argent, bronze) ?", "6 personnes se serrent toutes la main : nombre de poignées ?"],
-play: hunt({ ask: true, label: "Nombre",
-show: (x, s) => plain(["arbre : 3 branches, puis 4 sur chacune", "or : 5 choix, argent : 4, bronze : 3", "chacun serre 5 mains ; chaque poignée est comptée deux fois"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(12, "3 · 4 = 12."), W(60, "5 · 4 · 3 = 60 : sans répétition."), W(15, "6 · 5 ÷ 2 = 15.")] }),
-},
-proba: {
-predict: { q: "On lance deux dés et on additionne. Quelle somme sort le plus souvent ?", choices: ["12", "7", "elles ont toutes la même chance"], good: 1, why: "7 s'obtient de 6 façons (1+6, 2+5, …, 6+1) sur 36, 12 d'une seule (6+6) : les sommes ne sont pas équiprobables." },
-defis: ["Combien d'issues pour deux dés ?", "De combien de façons obtient-on 7 ?", "Et 10 ?"],
-play: hunt({ ask: true, label: "Nombre",
-blank: (s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0),
-show: (x, s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0) + plain(s ? "cases coloriées : la somme vaut " + (s === 1 ? 7 : 10) + " ; tu proposes <b>" + nb(x) + "</b>" : "tableau 6 × 6 ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(36, "6 · 6 = 36 issues."), W(6, "6 façons sur 36 : P(7) = 6/36 = 1/6."), W(3, "4+6, 5+5, 6+4 : 3 façons, P(10) = 3/36 = 1/12.")] }),
-},
-carres: {
 
-retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\). Sous une racine, on calcule d'abord ce qui est dessous. Cube : \\(a^3 = a \\cdot a \\cdot a\\), et la racine cubique le défait.", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)", "\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\), pas \\(6 + 8\\)", "\\(\\sqrt[3]{64} = 4\\) car \\(4 \\cdot 4 \\cdot 4 = 64\\)"] },
+const hauteurAngle = () => { const A = ri(35, 80), B = ri(35, 80), C = 180 - A - B; if (C <= 20) return null;
+return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{A} = " + A + "°") + " et " + M("\\widehat{B} = " + B + "°") + ". La hauteur issue de " + M("C") + " coupe " + M("[AB]") + " en " + M("H") + ". Que mesure " + M("\\widehat{ACH}") + " (en degrés) ?", 90 - A,
+"Le triangle " + M("ACH") + " est rectangle en " + M("H") + " : " + M("\\widehat{ACH} = 90° - " + A + "° = " + (90 - A) + "°") + ".", { ctx: "hauteur-angle", guide: [GS("Angle " + M("\\widehat{AHC}") + " ?", 90, "Droit : 90°."), GS(M("\\widehat{ACH}") + " ?", 90 - A, M((90 - A) + "°") + ".")], traps: [TR(90 - B, "C'est l'angle BCH."), TR(C, "C'est l'angle C entier.")] }); };
+const equiInscrit = () => { const c = 2 * ri(2, 9), v = (c * Math.sqrt(3)) / 6;
 
-plus: [{ d: "Calcule \\(\\sqrt{6^2 + 8^2}\\).", ans: 10, ok: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce n'est pas 6 + 8 = 14 : on calcule d'abord sous la racine.", no: "Calcule d'abord ce qui est sous la racine : 6² + 8², puis prends la racine." },
-{ d: "Calcule \\(\\sqrt[3]{64}\\) : quel nombre, multiplié trois fois par lui-même, donne 64 ?", ans: 4, ok: "4 · 4 · 4 = 64 : la racine cubique de 64 vaut 4.", no: "Essaie 2 · 2 · 2, puis 3 · 3 · 3, puis 4 · 4 · 4…" },
-{ d: "Un dé cubique a un volume de \\(64\\ \\text{cm}^3\\). Quelle est l'aire totale de ses six faces (en cm²) ?", ans: 96, ok: "Arête : 4 cm (4 · 4 · 4 = 64, la question d'avant) ; une face : 16 cm² ; six faces : 96 cm².", no: "Trouve d'abord l'arête (quel nombre au cube donne 64 ?), puis l'aire d'une face, puis multiplie par 6." }],
-predict: { q: "Combien vaut 0,3² ?", choices: ["0,9", "0,09", "0,6"], good: 1, why: "0,3 · 0,3 = 0,09 : deux chiffres après la virgule. Élever au carré, c'est multiplier par lui-même, pas par 2 ni par 3." },
-defis: ["Quel nombre positif a pour carré 144 ?", "Quel nombre positif a pour carré 121 ?", "Quel est le plus grand entier dont le carré est inférieur à 200 ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(nb(x) + "² = <b>" + nb(x * x) + "</b>" + (s === 2 ? (x * x < 200 ? " (sous 200)" : " (dépasse 200)") : "")),
-wins: [W(12, "12² = 144 : √144 = 12."), W(11, "11² = 121 : √121 = 11."), W(14, "14² = 196 < 200 < 225 = 15².")] }),
-},
-pctvar: {
-predict: { q: "Un prix augmente de 10 %, puis baisse de 10 %. À la fin, il est…", choices: ["revenu au prix de départ", "plus bas qu'au départ", "plus haut qu'au départ"], good: 1, why: "100 → 110 (× 1,1) → 99 (× 0,9) : la baisse de 10 % porte sur 110, un montant plus grand. × 1,1 × 0,9 = × 0,99." },
-defis: ["Un article à 80 CHF augmente de 25 %. Nouveau prix ?", "Un article à 50 CHF baisse de 20 %. Nouveau prix ?", "Un prix passe de 40 à 50 CHF. Augmentation en % ?"],
-play: hunt({ ask: true, label: "Ta réponse",
-show: (x, s) => plain(["80 · 1,25 (coefficient d'une hausse de 25 %)", "50 · 0,8 (coefficient d'une baisse de 20 %)", "hausse 10 CHF sur 40 CHF : 10/40"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-wins: [W(100, "80 · 1,25 = 100 CHF."), W(40, "50 · 0,8 = 40 CHF."), W(25, "10/40 = 0,25 = 25 % : on divise par le prix de DÉPART.")] }),
-},
-});
+const g = g2(c, 6), num = c / g, den = 6 / g;
+return Qv("Un triangle équilatéral a des côtés de " + M(c) + " cm. Calcule le rayon de son cercle inscrit (valeur exacte, touche √, en cm).", v,
+"Hauteur " + M("h = \\frac{" + c + "\\sqrt{3}}{2}") + " ; le centre est aussi le centre de gravité, aux deux tiers de la hauteur depuis le sommet : " + M("r = \\frac{h}{3} = \\frac{" + c + "\\sqrt{3}}{6}" + (den === 1 ? " = " + num + "\\sqrt{3}" : g > 1 ? " = \\frac{" + (num === 1 ? "" : num) + "\\sqrt{3}}{" + den + "}" : "")) + " cm.",
+{ ctx: "equi-inscrit", radical: true, guide: [GS("Hauteur (valeur exacte) ?", (c * Math.sqrt(3)) / 2, M("\\frac{" + c + "\\sqrt{3}}{2}") + "."), GS("Rayon du cercle inscrit ?", v, M("\\frac{h}{3}") + ".")], traps: [TR((c * Math.sqrt(3)) / 3, "C'est le rayon du cercle CIRCONSCRIT (deux tiers de la hauteur)."), TR((c * Math.sqrt(3)) / 2, "C'est la hauteur.")] }); };
+add("droitesrem", 1, O("droitesrem", 1, "circonscrit", "GM", "CG").concat([hauteurAngle]));
+add("droitesrem", 2, O("droitesrem", 2, "mediane", "hauteur", "bissectrices").concat([equiInscrit]));
+add("droitesrem", 3, O("droitesrem", 3, "inscrit", "mediatrice-pythagore", "orthocentre", "AIB", "isocele-G", "equilateral-R"));
+T12.droitesrem = [["Centre de gravité (aux deux tiers de la médiane)", ["GM", "CG", "mediane", "isocele-G"]], ["Cercles circonscrit et inscrit, médiatrice", ["circonscrit", "equi-inscrit", "inscrit", "mediatrice-pythagore", "equilateral-R"]], ["Angles : hauteurs, bissectrices, orthocentre", ["hauteur-angle", "hauteur", "bissectrices", "orthocentre", "AIB"]]];
+C12L.droitesrem = ["Cercle circonscrit, centre de gravité, angle d'une hauteur", "Médiane, hauteur, bissectrices, cercle inscrit de l'équilatéral", "Cercle inscrit, médiatrice, orthocentre, angle AIB, isocèle, équilatéral"];
 
-function tab(xs, s, x) { const f = (t) => 2 * t - 3; const cells = s === 2 ? [[x ?? "?", 7]] : xs.map((t) => [t, (s === 0 && t === 4) || (s === 1 && t === 0) ? (x ?? "?") : f(t)]);
-return `<div class="act-out"><table style="margin:auto;border-collapse:collapse"><tr><th style="padding:4px 10px;border:1px solid var(--line)">x</th>${cells.map((c) => `<td style="padding:4px 10px;border:1px solid var(--line)">${nb(c[0]) === "NaN" ? c[0] : String(c[0]).replace("-", "−")}</td>`).join("")}</tr><tr><th style="padding:4px 10px;border:1px solid var(--line)">f(x) = 2x − 3</th>${cells.map((c) => `<td style="padding:4px 10px;border:1px solid var(--line)">${String(c[1]).replace("-", "−")}</td>`).join("")}</tr></table></div>`; }
 
-function grid(t) { const u = 22; let g = ""; for (let i = 1; i <= 6; i++) { g += T(70 + i * u, 14, i) + T(56, 28 + i * u - 6, i); for (let j = 1; j <= 6; j++) g += `<rect x="${59 + i * u}" y="${10 + j * u - 6}" width="${u}" height="${u}" class="${i + j === t ? "f-fill" : "f-soft"}" stroke="var(--ink)" stroke-width="0.4"/>` + T(70 + i * u, 26 + j * u - 6 + 1, i + j, "middle", 9); }
-return svg(320, 160, g, "tableau des sommes de deux dés"); }
+const demiEqui = () => { const s = ri(2, 9), w = pk(["hyp", "long"]);
+return Qv("Un triangle rectangle a des angles de " + M("30°") + " et " + M("60°") + ". Son plus petit côté mesure " + M(s) + " cm. Calcule " + (w === "hyp" ? "son hypoténuse (en cm)." : "le troisième côté (valeur exacte, touche √, en cm)."), w === "hyp" ? 2 * s : s * Math.sqrt(3),
+"C'est un demi-triangle équilatéral de côté " + M(2 * s) + " : hypoténuse " + M(2 * s) + " cm, autre côté = hauteur de l'équilatéral " + M("\\sqrt{" + 2 * s + "^2 - " + s + "^2} = " + s + "\\sqrt{3}") + " cm.",
+{ ctx: "demi-equi", radical: w !== "hyp", guide: [GS("Hypoténuse (double du plus petit côté) ?", 2 * s, M(2 * s) + ".")].concat(w === "hyp" ? [] : [GS("Troisième côté ?", s * Math.sqrt(3), M(s + "\\sqrt{3}") + ".")]), traps: [TR(s * Math.sqrt(2), "√2 correspond au demi-carré (45°), pas au 30°–60°–90°.")] }); };
+const coteDepuisH = () => { const k = ri(1, 6), h = 3 * k;
+return Qv("La hauteur d'un triangle équilatéral mesure " + M(h) + " cm. Calcule son côté (valeur exacte, touche √, en cm).", 2 * k * Math.sqrt(3),
+M("h = \\frac{c\\sqrt{3}}{2}") + ", donc " + M("c = \\frac{2h}{\\sqrt{3}} = \\frac{" + 2 * h + "}{\\sqrt{3}} = \\frac{" + 2 * h + "\\sqrt{3}}{3} = " + (2 * k === 1 ? "" : 2 * k) + "\\sqrt{3}") + " cm.",
+{ ctx: "cote-depuis-h", radical: true, guide: [GS("Côté (valeur exacte) ?", 2 * k * Math.sqrt(3), M(2 * k + "\\sqrt{3}") + ".")], traps: [TR((h * Math.sqrt(3)) / 2, "On divise par √3/2, on ne multiplie pas."), TR(2 * h, "Le côté n'est pas le double de la hauteur.")] }); };
+const carreCercleCote = () => { const r = ri(2, 9);
+return Qv("Un carré est inscrit dans un cercle de rayon " + M(r) + " cm. Calcule le côté du carré (valeur exacte, touche √, en cm).", r * Math.sqrt(2),
+"La diagonale du carré est un diamètre : " + M(2 * r) + " cm. Diagonale " + M("= c\\sqrt{2}") + ", donc " + M("c = \\frac{" + 2 * r + "}{\\sqrt{2}} = " + r + "\\sqrt{2}") + " cm.", { ctx: "carre-cercle-cote", radical: true,
+guide: [GS("Diagonale du carré ?", 2 * r, M(2 * r) + "."), GS("Côté ?", r * Math.sqrt(2), M(r + "\\sqrt{2}") + ".")], traps: [TR(2 * r * Math.sqrt(2), "La diagonale vaut c√2 : on DIVISE par √2."), TR(r, "Le rayon n'est pas le côté.")] }); };
+add("exactes", 1, O("exactes", 1, "cote-aire", "h-equi", "diag-carre").concat([demiEqui]));
+add("exactes", 2, O("exactes", 2, "aire-equi", "perim-diag", "diag-rect").concat([coteDepuisH]));
+add("exactes", 3, O("exactes", 3, "hexagone", "carre-disque", "cube").concat([carreCercleCote]));
+T12.exactes = [["Carré : diagonale c√2", ["cote-aire", "diag-carre", "perim-diag", "carre-cercle-cote"]], ["Triangle équilatéral : hauteur c√3/2", ["h-equi", "aire-equi", "cote-depuis-h", "hexagone"]], ["Autres figures (30°–60°–90°, rectangle, cube, disque)", ["demi-equi", "diag-rect", "cube", "carre-disque"]]];
+C12L.exactes = ["Côté par l'aire, hauteur de l'équilatéral, diagonale, 30°–60°–90°", "Aire de l'équilatéral, périmètre par la diagonale, rectangle, côté par la hauteur", "Hexagone, carré et disque, cube, carré inscrit dans un cercle"];
+
+
+const e82 = () => { for (let t = 0; t < 30; t++) { const [W, H] = pk([[8, 6], [16, 12], [24, 10], [30, 16], [24, 18], [18, 24], [24, 14]]);
+const side2 = (W / 2) ** 2 + (H / 2) ** 2, s = Math.sqrt(side2); if (!Number.isInteger(s)) continue;
+return Qv("Dans un rectangle de " + M(W) + " cm sur " + M(H) + " cm, on joint les milieux des quatre côtés : on obtient un losange. Calcule le périmètre du losange (en cm).", 4 * s,
+"Chaque côté du losange est l'hypoténuse d'un triangle rectangle de cathètes " + M(W / 2) + " et " + M(H / 2) + " : " + M("\\sqrt{" + W / 2 + "^2 + " + H / 2 + "^2} = " + s) + " cm ; périmètre " + M(4 * s) + " cm (son aire est la moitié de celle du rectangle).",
+{ ctx: "e82", fig: FIG.rectFig(W, H, W + " cm", H + " cm"), guide: [GS("Côté du losange ?", s, M(s) + "."), GS("Périmètre ?", 4 * s, M(4 * s) + ".")], traps: [TR((W * H) / 2, "C'est l'aire du losange ; on demande le périmètre."), TR(W + H, "Ce n'est pas le demi-périmètre du rectangle.")] }); } return null; };
+const cerfVolant = () => { const [a, b, c, e, f] = pk([[8, 6, 10, 15, 17], [12, 5, 13, 16, 20], [12, 9, 15, 16, 20], [12, 5, 13, 9, 15], [24, 7, 25, 10, 26]]);
+return Qv("Un cerf-volant (deux côtés de " + M(c) + " cm, deux de " + M(f) + " cm) a des diagonales perpendiculaires ; l'une mesure " + M(2 * a) + " cm et est coupée en son milieu par l'autre. Calcule la longueur de l'autre diagonale (en cm).", b + e,
+"Demi-diagonale " + M(a) + " ; avec Pythagore, " + M("\\sqrt{" + c + "^2 - " + a + "^2} = " + b) + " et " + M("\\sqrt{" + f + "^2 - " + a + "^2} = " + e) + " : autre diagonale " + M(b + " + " + e + " = " + (b + e)) + " cm.",
+{ ctx: "cerf-volant", guide: [GS("Premier morceau de la grande diagonale ?", b, M(b) + "."), GS("Second morceau ?", e, M(e) + "."), GS("Autre diagonale ?", b + e, M(b + e) + ".")], traps: [TR(2 * b, "Les deux morceaux de cette diagonale ne sont pas égaux (ce n'est pas un losange).")] }); };
+const pythThales = () => { for (let t = 0; t < 30; t++) { const [a, b, c] = pk([[6, 8, 10], [9, 12, 15], [12, 16, 20], [5, 12, 13], [15, 20, 25]]), k = pk([1 / 3, 1 / 2, 2 / 3, 1 / 4, 3 / 4]), AD = a * k; if (!Number.isInteger(AD * 2)) continue; const DE = b * k;
+return Qv("Le triangle " + M("ABC") + " est rectangle en " + M("B") + ", avec " + M("AB = " + a) + " cm et " + M("AC = " + c) + " cm. Le point " + M("D") + " est sur " + M("[AB]") + " avec " + M("AD = " + D(AD)) + " cm, et la parallèle à " + M("(BC)") + " passant par " + M("D") + " coupe " + M("[AC]") + " en " + M("E") + ". Calcule " + M("DE") + " (en cm).", DE,
+"Pythagore : " + M("BC = \\sqrt{" + c + "^2 - " + a + "^2} = " + b) + " ; Thalès : " + M("DE = BC \\cdot \\frac{AD}{AB} = " + b + " \\cdot \\frac{" + D(AD) + "}{" + a + "} = " + D(DE)) + " cm.",
+{ ctx: "pyth-thales", fig: FIG.thales([]), guide: [GS(M("BC") + " ?", b, M(b) + "."), GS(M("DE") + " ?", DE, M(D(DE)) + ".")], traps: [TR(c * k, "DE correspond à BC, pas à AC."), TR(b, "C'est BC ; applique encore Thalès.")] }); } return null; };
+const apotheme = () => { const [h2, a2, l] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [12, 16, 20]]); const c = 2 * h2, ap = a2, Al = 2 * c * ap;
+return Qv("Une pyramide régulière à base carrée a un côté de base de " + M(c) + " cm et des arêtes latérales de " + M(l) + " cm. Calcule son aire latérale (les quatre faces, en cm²).", Al,
+"Apothème (hauteur d'une face) : " + M("\\sqrt{" + l + "^2 - " + h2 + "^2} = " + ap) + " cm ; une face : " + M("\\frac{" + c + " \\cdot " + ap + "}{2} = " + (c * ap) / 2) + " cm² ; quatre faces : " + M(Al) + " cm².",
+{ ctx: "apotheme", fig: FIG.pyramid(c + " cm", null, { apo: "?" }), guide: [GS("Apothème (en cm) ?", ap, M(ap) + "."), GS("Aire latérale (en cm²) ?", Al, M(Al) + ".")], traps: [TR(c * ap * 2 + c * c, "L'aire latérale ne compte pas la base."), TR(2 * c * l, "La hauteur d'une face est l'apothème, pas l'arête.")] }); };
+const trapezeDiag = () => { for (let t = 0; t < 30; t++) { const [d, h, s] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10]]), b = ri(4, 14), B = b + 2 * d, n = (b + d) ** 2 + h * h;
+return Qv("Un trapèze isocèle a des bases de " + M(B) + " cm et " + M(b) + " cm, et des côtés obliques de " + M(s) + " cm. Calcule la longueur d'une diagonale (valeur exacte, touche √, en cm).", Math.sqrt(n),
+"Débord " + M("\\frac{" + B + " - " + b + "}{2} = " + d) + ", hauteur " + M("\\sqrt{" + s + "^2 - " + d + "^2} = " + h) + " ; la diagonale est l'hypoténuse d'un triangle rectangle de cathètes " + M(h) + " et " + M(B + " - " + d + " = " + (b + d)) + " : " + M("\\sqrt{" + (b + d) ** 2 + " + " + h * h + "} = " + radT(n)) + " cm.",
+{ ctx: "trapeze-diag", radical: true, canon: radC(n), fig: FIG.trapezoid(B + " cm", b + " cm", ""), guide: [GS("Hauteur ?", h, M(h) + "."), GS("Diagonale ?", Math.sqrt(n), M(radT(n)) + ".")], traps: [TR(Math.sqrt(B * B + h * h), "La diagonale ne part pas du bout de la grande base jusqu'à l'aplomb de l'autre bout : la base horizontale vaut " + (b + d) + ".")] }); } return null; };
+const losangeAire = () => { const [a, b, c] = pk([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25]]), P = 4 * c, d = 2 * a, A = 2 * a * b;
+return Qv("Un losange a un périmètre de " + M(P) + " cm et une diagonale de " + M(d) + " cm. Calcule son aire (en cm²).", A,
+"Côté " + M(P + " : 4 = " + c) + " ; les diagonales se coupent en leur milieu à angle droit : demi-diagonale " + M("\\sqrt{" + c + "^2 - " + a + "^2} = " + b) + ", autre diagonale " + M(2 * b) + " ; aire " + M("\\frac{" + d + " \\cdot " + 2 * b + "}{2} = " + A) + " cm².",
+{ ctx: "losange-aire", guide: [GS("Côté ?", c, M(c) + "."), GS("Autre demi-diagonale ?", b, M(b) + "."), GS("Aire ?", A, M(A) + ".")], traps: [TR(d * 2 * b, "L'aire d'un losange est le demi-produit des diagonales."), TR(a * b * 2 * 2, "Utilise les diagonales entières : d · D / 2.")] }); };
+add("geocomb", 1, O("geocomb", 2, "losange", "toit", "carton").concat(O("geocomb", 3, "tuyau")));
+add("geocomb", 2, O("geocomb", 3, "trapeze", "cone").concat([e82, cerfVolant]));
+add("geocomb", 3, [pythThales, apotheme, trapezeDiag, losangeAire]);
+T12.geocomb = [["Figures planes (losange, toit, trapèze, cerf-volant)", ["losange", "toit", "trapeze", "cerf-volant", "trapeze-diag", "losange-aire"]], ["Solides (carton, cône, pyramide)", ["carton", "cone", "apotheme"]], ["Plusieurs théorèmes enchaînés", ["tuyau", "e82", "pyth-thales"]]];
+C12L.geocomb = ["Losange, toit, carton, plus court chemin", "Trapèze isocèle, cône, losange dans un rectangle (E8.2), cerf-volant", "Pythagore puis Thalès, aire latérale d'une pyramide, diagonale d'un trapèze, aire d'un losange"];
+
+globalThis.GEO12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+for (const id of Object.keys(L12)) for (const lv of [1, 2, 3]) { const f = () => GEO12(id, lv); f.co = [12]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 12); };
+const getter = (O2, id, v12) => { if (!O2) return; const d0 = Object.getOwnPropertyDescriptor(O2, id), prev = () => (d0 ? (d0.get ? d0.get.call(O2) : d0.value) : undefined);
+Object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O2, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
 

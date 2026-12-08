@@ -76,9 +76,9 @@ traps: [TV((t - q) / (p + r), "Pour regrouper les " + M(v) + ", on <b>soustrait<
 () => { let a, b, c, d; do { a = nz(-6, 6); b = nz(-6, 6); c = nz(-6, 6); d = nz(-6, 6); } while (a + b === c + d || [a, b].sort().join() === [c, d].sort().join());
 const s = pk([-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7]), e = (a + b - c - d) * s + a * b - c * d; if (e === 0) return EQ1[2][2]();
 const k = a + b - c - d;
-return Qv("Résous : " + M("(" + L(1, a) + ")(" + L(1, b) + ") = (" + L(1, c) + ")(" + L(1, d) + ")" + sgn(e)) + ".", s, "On développe : " + M(T2(1, a + b, a * b) + " = " + T2(1, c + d, c * d + e)) + ". Les " + M("x^2") + " s'éliminent : " + M(L(k, 0) + " = " + (c * d + e - a * b)) + ", donc " + M("x = " + s) + ".",
+return Qv("Résous : " + M("(" + L(1, a) + ")(" + L(1, b) + ") = (" + L(1, c) + ")(" + L(1, d) + ")" + sgn(e)) + ".", s, "On développe : " + M(T2(1, a + b, a * b) + " = " + T2(1, c + d, c * d + e)) + ". Les " + M("x^2") + " s'éliminent : " + M(L(k, 0) + " = " + (c * d + e - a * b)) + (k === 1 ? "" : ", donc " + M("x = " + s)) + "." ,
 { ctx: "carres-elimines",
-guide: [GS("Développe le membre de gauche : coefficient de " + M("x") + " ?", a + b, M("(" + L(1, a) + ")(" + L(1, b) + ") = " + T2(1, a + b, a * b)) + "."), GS("Développe à droite (sans oublier " + M(e) + "), puis soustrais " + M("x^2") + " des deux côtés : " + M(L(k, 0) + " = \\ ?"), c * d + e - a * b, M(T2(1, c + d, c * d + e)) + " ; il reste " + M(L(k, 0) + " = " + (c * d + e - a * b)) + "."), GS(M("x = \\ ?"), s, M("x = " + s) + " : l'équation avait l'air du 2e degré, mais elle est du 1er degré.")],
+guide: [GS("Développe le membre de gauche : coefficient de " + M("x") + " ?", a + b, M("(" + L(1, a) + ")(" + L(1, b) + ") = " + T2(1, a + b, a * b)) + "."), GS("Développe à droite (sans oublier " + M(e) + "), puis soustrais " + M("x^2") + " des deux côtés : " + M(L(k, 0) + " = \\ ?"), c * d + e - a * b, M(T2(1, c + d, c * d + e)) + " ; il reste " + M(L(k, 0) + " = " + (c * d + e - a * b)) + ".")].concat(k === 1 ? [] : [GS(M("x = \\ ?"), s, M("x = " + s) + " : l'équation avait l'air du 2e degré, mais elle est du 1er degré.")]),
 traps: [TV((c * d - a * b) / k, "N'oublie pas le terme " + M(e) + " du membre de droite.")] }); },
 () => { let a, c; do { a = R.int(3, 9); c = R.int(1, 8); } while (a - c < 2);  const s = pk([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9]), b = nz(-9, 9), d = (a - c) * s + b, w = pk(WHO), wrong = (d + b) / (a - c);
 if (Math.abs(wrong - s) < 1e-9) return EQ1[2][3]();
@@ -670,8 +670,8 @@ else { a = pk([1, 2, 3]); b = nz(-6, 6); c = Math.floor((b * b) / (4 * a)) + R.i
 const D = b * b - 4 * a * c, why = D > 0 ? M("\\Delta > 0") + " : deux solutions" : D === 0 ? M("\\Delta = 0") + " : une seule solution" : M("\\Delta < 0") + " : aucune solution";
 const q0 = Qv("Sans la résoudre, combien de solutions l'équation " + M(T2(a, b, c) + " = 0") + " a-t-elle (0, 1 ou 2) ?", w, M("\\Delta = " + P(b) + "^2 - 4 \\cdot " + P(a) + " \\cdot " + P(c) + " = " + D) + " ; " + why + ".",
 { ctx: "nb-solutions", guide: [GS(M("\\Delta = b^2 - 4ac = \\ ?"), D, M(b * b + sgn(-4 * a * c) + " = " + D) + "."), GS("Signe de " + M("\\Delta") + " : nombre de solutions ?", w, why + ".")],
-traps: [0, 1, 2].filter((x) => x !== w).map((x) => TV(x, "Calcule " + M("\\Delta = " + D) + " : " + why + " (" + M("\\Delta > 0") + " : 2, " + M("\\Delta = 0") + " : 1, " + M("\\Delta < 0") + " : 0).")) });
-q0.choix = 3; q0.shownOk = true; return q0; });
+traps: [0, 1, 2].filter((x) => x !== w).map((x) => TV(x, "Calcule le discriminant " + M("\\Delta = b^2 - 4ac") + ", puis regarde son signe (" + M("\\Delta > 0") + " → 2 solutions, " + M("\\Delta = 0") + " → 1, " + M("\\Delta < 0") + " → 0)." )) });
+q0.choix = 3; q0.choix0 = true; q0.shownOk = true;  return q0; });
 DIS[1].push(() => { let p, q; do { p = nz(-9, 9); q = nz(-9, 9); } while (p === q || p === -q); const S = p + q, Pp = p * q, D = (p - q) ** 2, r = Math.abs(p - q);
 return Qs("Résous avec la formule : " + M("x^2 = " + L(S, -Pp)) + "." + ASK, [p, q], "On ramène à 0 : " + M(T2(1, -S, Pp) + " = 0") + " ; " + M("\\Delta = " + D + " = " + r + "^2") + ", " + M("x = \\frac{" + S + " \\pm " + r + "}{2}") + " : " + SS([p, q]) + ".",
 { ctx: "ramener1", guide: [GS("Ramène à " + M("x^2 + bx + c = 0") + " : que vaut " + M("b") + " ?", -S, M("b = " + -S) + " (le terme " + M(L(S, 0)) + " change de membre, donc de signe)."), GS(M("\\Delta = \\ ?"), D, M(P(-S) + "^2 - 4 \\cdot " + P(Pp) + " = " + D) + "."), GSet("Solutions ?", [p, q], SS([p, q]) + ".")],

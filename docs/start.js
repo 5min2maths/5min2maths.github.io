@@ -8,7 +8,7 @@ const VOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7
 
 
 
-const BUILD = "eacea575ad";
+const BUILD = "a711dc0a52";
 const ERR_MAX = 5;
 var errMem = null;
 
@@ -43,7 +43,7 @@ if (/ResizeObserver loop/.test(msg)) return null;
 if (/^Promesse rejetée : (TypeError: )?(Failed to fetch|Load failed|NetworkError)/.test(msg)) return null;
 let ecran = "", niveau = "";
 try { ecran = String(pageCode() || "").slice(0, 40); } catch (e) {}
-try { const p = state && state.profile; if (p) niveau = gradeName(p) + (p.track === "mp" ? " MP" : ""); } catch (e) {}
+try { const p = state && state.profile; if (p) niveau = statNiveau(p); } catch (e) {}
 let dev = "", date = "";
 try { dev = deviceId(); } catch (e) {}
 try { date = day(); } catch (e) { date = new Date().toISOString().slice(0, 10); }
@@ -183,15 +183,6 @@ window.addEventListener("popstate", () => {
 if (typeof state === "undefined" || !state || !state.placed || app.querySelector(".hub")) return;
 if (!goHome()) history.pushState({ m2m: 1 }, "");
 });
-const addTabsOld = () => {
-if (typeof state === "undefined" || !state || !state.placed || app.querySelector("nav.tabs")) return;
-app.insertAdjacentHTML("beforeend", navTabs(null)); app.classList.add("has-tabs");
-app.querySelectorAll("nav.tabs .tab").forEach((b) => (b.onclick = () => {
-const busy = typeof session !== "undefined" && session && session.i < session.plan.length && session.answered > 0;
-if (busy && !confirm("Interrompre l'activité en cours ?")) return;
-homeTab = b.dataset.tab; screenHome();
-}));
-};
 
 
 
@@ -255,6 +246,8 @@ const escT = (s) => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, "<$1$2>");
 const backTop = (id = "backtop") => `<button type="button" class="btn-ghost back-home" id="${id}">← Retour</button>`;
 const gradeName = (p) => ((SYSTEMS_HIDDEN[p.system] || SYSTEMS[p.system] || { grades: [] }).grades.find(([g]) => g === p.grade) || [0, ""])[1];
 
+const statNiveau = (p) => gradeName(p) + (p.track === "mp" ? " MP" : "") + (p.system === "FR" ? " FR" : "");
+
 
 
 
@@ -291,7 +284,9 @@ if (/^[\d?(]/.test(nx)) r = r.replace(/(\d|\))\s·\s*$/, "$1 × ");
 if (/^\s*·\s\d/.test(r) && !n.previousSibling) r = r.replace(/^(\s*)·\s/, "$1× ");
 
 
-r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, "$1 × ");
+
+
+r = r.replace(/([0-9A-Za-zÀ-ÿπ²³⁴⁵⁶⁷⁸⁹⁰¹ᵐⁿ⅓)?]) · (?=[0-9A-Za-zÀ-ÿπ⅓(?])/g, (m, a, o, all) => (/(?:^|[^A-Za-zÀ-ÿ'’])(?:[uvwn]|[A-Z]{2})$/.test(all.slice(Math.max(0, o - 2), o + 1)) && /^(?:[uvwn]|[A-Z]{2})(?![A-Za-zÀ-ÿ'’])/.test(all.slice(o + m.length, o + m.length + 3)) ? m : a + " × "));
 }
 if (r !== v) n.nodeValue = r; }
 }
@@ -488,13 +483,14 @@ document.getElementById("restore").onclick = () => screenRestore();
 
 
 function setProfile(prof) {
-const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo;
+const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo, keepM = state && state.mineraux;
 state = Engine.newState(prof);
 if (keepY) state.yp = keepY;
 ypSync(state);
 if (keepN) state.gradeNo = keepN;
 if (keep) state.comps = keep;
 if (keepA) state.a11y = keepA;
+if (keepM) state.mineraux = keepM;
 Engine.autoInit(state);
 save(); startPlacement();
 }
@@ -551,6 +547,7 @@ ensurePacks(prof, true).then(go, () => { b.disabled = false; b.textContent = "R�
 
 
 function startPlacement() {
+if (!Chap.ok(null)) return Chap.need(null, startPlacement);
 if (!state.placement || !state.placement.plan || !state.placement.plan.length) { state.placement = { plan: Engine.placementPlan(state), i: 0 }; save(); }
 
 if (!state.placement.i && !tutoSeen()) return screenTuto(startPlacement);
@@ -958,14 +955,16 @@ prog: () => `${newBadgesCard()}${carnetCard(true)}${themeMapCard()}${compsCard()
 
 panels.carnet = () => carnetCard(true) || `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>`;
 
-panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${themeMapCard()}${compsCard()}${typeof parentCard === "function" ? parentCard() : ""}`;
+panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${themeMapCard()}${compsCard()}${typeof parentCard === "function" ? parentCard() : ""}`;
 if (!panels[homeTab]) homeTab = "today";
+if (homeTab !== "today" && homeTab !== "carnet" && !Chap.ok(null)) return Chap.need(null, screenHome);
 const fc = flameChip; flameChip = false;
 const head = `<div class="spread home-head">${brand}<span class="row" style="gap:6px">${SYSTEMS.FR && state.profile ? `<span class="home-flag" role="img" aria-label="${state.profile.system === "FR" ? "Profil France" : "Profil Suisse"}" title="${state.profile.system === "FR" ? "Profil France" : "Profil Suisse"}">${FLAG(state.profile.system)}</span>` : ""}<span class="streak-chip${fc && alive && s.count ? " flame-up" : ""}" title="${alive && s.count ? "Ton filon : jours d'affilée" : "une séance aujourd'hui et ton filon repart à 1"}${s.best > 1 ? " · record " + s.best : ""}">${alive && s.count ? '<span class="chip-fl" aria-hidden="true">🔥</span> <b>' + s.count + "</b> j" : "✏️" }</span><span class="small muted hh-cl" title="Ta classe"><span class="hh-w">Classe </span>${classTag(state.profile) }</span><button class="btn-ghost gear" id="settings" aria-label="Réglages">⚙️</button></span></div>`;
 if (homeTab !== "today") {
 const T = { prob: "La mine", test: "Jour J", carnet: "À polir", prog: "Mon butin" };
 h(`${head}<button type="button" class="btn-ghost back-home" id="hb">← Accueil</button><h2 class="sub-title">${T[homeTab]}</h2>
     <div class="home-panel" data-tab="${homeTab}">${panels[homeTab]()}</div>`);
+if (homeTab === "prog") minBind();
 document.getElementById("hb").onclick = () => { homeTab = "today"; screenHome(); };
 } else {
 const mode = state.homeMode === "libre" ? "libre" : "classe", nC = (state.carnet || []).length;
@@ -1187,7 +1186,7 @@ const buzz = (ok) => { if (UI.vib && navigator.vibrate) try { navigator.vibrate(
 
 let installEvt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (UI.installed) { UI.installed = false; uiSave(); } });
-window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); });
+window.addEventListener("appinstalled", () => { UI.installed = true; uiSave(); storagePersist(true); });
 const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const installHow = () => isIOS() ? "Dans Safari : touche <b>Partager</b> (le carré avec la flèche ⬆️), puis <b>« Sur l'écran d'accueil »</b>." : "Dans le menu du navigateur (<b>⋮</b> en haut à droite) : <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.";
@@ -1223,14 +1222,18 @@ const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).f
 
 
 
-function storagePersist() {
-if (UI.persistAsked || sessDone() < 1) return;
-UI.persistAsked = day();
+
+function storagePersist(inst) {
+const encore = inst && UI.persisted !== 1 && !UI.persistInst;
+if (!encore && (UI.persistAsked || sessDone() < 1)) return;
+if (encore) UI.persistInst = day();
+UI.persistAsked = UI.persistAsked || day();
 const S = navigator.storage;
 if (!S || typeof S.persist !== "function" || (/firefox/i.test(navigator.userAgent) && !isIOS())) { UI.persisted = "na"; uiSave(); return; }
 uiSave();
 try { S.persist().then((g) => (typeof S.persisted === "function" ? S.persisted() : g)).then((p) => { UI.persisted = p ? 1 : 0; uiSave(); }, () => {}); } catch (e) {}
 }
+if (isStandalone()) setTimeout(() => { try { storagePersist(true); } catch (e) {} }, 6000);
 
 
 const iosRisk = () => isIOS() && !isStandalone() && !UI.installed;
@@ -1326,6 +1329,7 @@ return `<div class="card flat stack"><div class="spread"><h3>Mes compétences</h
   <button class="btn-primary" id="comps">Voir mes compétences et mes badges</button></div>`;
 }
 function screenComps() {
+if (!Chap.ok(null)) return Chap.need(null, screenComps);
 if (refOn()) return screenCompsRef();
 const cat = Engine.catalog(state.profile), comps = state.comps || {};
 const statusTag = (id) => { const s = state.notions[id]; return !s ? "" : s.status === "avenir" ? '<span class="tag">à venir</span>' : s.status === "nonvu" ? '<span class="tag">pas encore vu en classe</span>' : ""; };
@@ -1369,6 +1373,7 @@ document.getElementById("back").onclick = screenHome; document.getElementById("b
 
 
 function screenCompsRef() {
+if (!Chap.ok(null)) return Chap.need(null, screenCompsRef);
 const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
 const line = (r) => {
 
@@ -1406,6 +1411,30 @@ ctest: { label: r.label, code: r.code, cid: Referentiel.cids(r)[0], before: Refe
 nextQuestion();
 }));
 document.getElementById("back").onclick = screenHome; document.getElementById("backtop").onclick = screenHome;
+}
+
+
+
+
+function minCard() {
+if (typeof Mineraux === "undefined") return "";
+return typeof MinVue !== "undefined" ? MinVue.section(state) : '<div id="minslot"></div>';
+}
+function minBind() {
+if (typeof Mineraux === "undefined") return;
+if (typeof MinVue !== "undefined") { const r = document.querySelector(".min-sec"); if (r) MinVue.bind(r); return; }
+if (typeof window.loadPack === "function") window.loadPack("x").then(() => { const sl = document.getElementById("minslot"); if (sl && typeof MinVue !== "undefined") { sl.outerHTML = MinVue.section(state); MinVue.bind(document.querySelector(".min-sec")); } }, () => {});
+}
+
+
+function minAward() {
+if (typeof Mineraux === "undefined" || !state || !session || session.minDone) return;
+session.minDone = true;
+if (session.weekly) Mineraux.onWeekly(state, weekKey());
+const fresh = Mineraux.check(state); save();
+if (!fresh.length) return;
+const go = () => setTimeout(() => MinVue.toast(fresh), 900);
+if (typeof MinVue !== "undefined") go(); else if (typeof window.loadPack === "function") window.loadPack("x").then(go, () => {});
 }
 
 
@@ -1448,7 +1477,7 @@ root.querySelectorAll("details.lesson[data-id]").forEach((d) => d.addEventListen
 function startInlineAct(root) {
 root.querySelectorAll(".act-inline[data-act]").forEach((el) => {
 if (el.dataset.on) return;
-const A = ACTIVE[el.dataset.act]; if (!A) return;
+const A = actOf(el.dataset.act); if (!A) return;
 el.dataset.on = 1;
 const X = actPrep(A), goal = el.querySelector(".act-goal"), fb = el.querySelector(".act-fb"), h = el.querySelector(".act-h");
 if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍" : "🖐") + "</span> " + X.titre;
@@ -1641,18 +1670,26 @@ return true;
 
 
 
+function appareilStock() {
+const p = UI.persisted, txt = p === 1 ? "accordé" : p === 0 ? "refusé" : p === "na" ? "sans objet (navigateur)" : "pas encore demandé";
+return `<h3>Cet appareil</h3><p class="small">Stockage durable : <b id="st-pers">${txt}</b>${UI.persistAsked ? ` (demandé le ${ddmm(UI.persistAsked)}${UI.persistInst ? `, redemandé à l'installation le ${ddmm(UI.persistInst)}` : ""})` : ""}</p>
+    <p class="small">Réponse actuelle du navigateur : <b id="st-pnow">…</b></p><p class="small">App installée : <b>${isStandalone() ? "oui" : UI.installed ? "oui (ouverte ici dans le navigateur)" : "non"}</b>${isIOS() ? " ; iPhone / iPad" : ""}</p>`;
+}
 function screenStats(back) {
 const cle = (() => { try { return localStorage.getItem("m2m-cle") || ""; } catch (e) { return ""; } })();
 const get = (q) => fetch(VOTE_ENDPOINT + "?" + q).then((r) => r.json());
 const tile = (n, l) => `<div class="st-tile"><b>${n}</b><span class="small muted">${l}</span></div>`;
 const fr = (d) => ddmm(d);
 h(`${brand}<div class="eyebrow">Appareil de l'auteur</div><h2>Statistiques d'usage</h2>
+  <div class="card flat stack" id="st0">${appareilStock()}</div>
   <div class="card stack" id="st1"><p class="small muted">Chargement…</p></div>
-  <div class="card stack" id="st2" ${cle ? "" : "hidden"}></div><div class="card stack" id="st4" ${cle ? "" : "hidden"}></div>
+  <div class="card stack" id="st2" ${cle ? "" : 'style="display:none"'}></div><div class="card stack" id="st4" ${cle ? "" : 'style="display:none"'}></div>
   ${cle ? "" : '<div class="card flat"><p class="small">Pour voir l\'activité par jour, ouvre une fois le lien <code>…/#auteur-cle=CLÉ</code> sur cet appareil (clé de lecture de l\'Apps Script).</p></div>'}
   <button class="btn-sec" id="streload">Actualiser</button><button class="btn-primary btn-big" id="stback">Retour</button>`);
 const $ = (x) => document.getElementById(x);
 $("stback").onclick = back; $("streload").onclick = () => screenStats(back);
+{ const S = navigator.storage, put = (t) => { if ($("st-pnow")) $("st-pnow").textContent = t; };
+if (S && typeof S.persisted === "function") S.persisted().then((v) => put(v ? "persistant" : "au mieux (peut être vidé)"), () => put("inconnue")); else put("fonction absente"); }
 if (!VOTE_ENDPOINT) { $("st1").innerHTML = "<p>Pas de point de collecte configuré.</p>"; return; }
 get("testeurs=1").then((t) => {
 $("st1").innerHTML = `<h3>Testeurs</h3><div class="st-tiles">${tile(t.testeurs_total, "appareils en tout")}${tile(t.actifs_7_jours, "actifs sur 7 jours")}${tile(t.actifs_aujourdhui, "aujourd'hui")}${tile(t.seances_terminees, "séances terminées")}</div>`;
@@ -1714,6 +1751,10 @@ return `<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig ? `<div c
 
 
 const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade); };
+
+
+
+const pasVu = (id) => { if (!Engine.nowActive(state) || !nowOwn(id)) return false; const c = nowChapters(), k = (x) => c.findIndex((h) => h.ids.includes(x)), i = k(id); return i >= 0 && i > Math.max(...state.now.ids.map(k)); };
 function nowPickIds(ch) {
 const open = ch.ids.filter((id) => !Engine.mastered(state.notions[id]));
 const L = open.length ? open : ch.ids, pick = new Set([...L.filter(nowOwn), ...L.filter((id) => !nowOwn(id))].slice(0, 5));
@@ -1730,6 +1771,7 @@ if (!q || !q.q) try { q = Engine.make(state, id, 1, 7); } catch (e) {}
 return q && q.q ? `<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}</div>` : "";
 }
 function screenNowRefine(ch, fromList) {
+if (!Chap.ok(null)) return Chap.need(null, () => screenNowRefine(ch, fromList));
 const own = ch.ids.filter(nowOwn), older = ch.ids.filter((id) => !nowOwn(id));
 const act = Engine.nowActive(state) ? state.now.ids.filter((id) => ch.ids.includes(id)) : [];
 const sel = new Set(act.length && act.length < ch.ids.length ? act : []);
@@ -1761,6 +1803,7 @@ document.getElementById("back").onclick = fromList ? screenHome : screenNow;
 }
 function nowChoose(ch) { const ids = nowPickIds(ch); Engine.setNow(state, ids); save(); sendNow(ids); toast("Noté : tes séances se concentrent sur « " + ch.label.replace(/^\d+\.\s*/, "") + " »."); screenHome(); }
 function screenNow() {
+if (!Chap.ok(null)) return Chap.need(null, screenNow);
 const chs = nowChapters();
 if (chs.length < 2) return chs.length ? screenNowRefine(chs[0], true) : screenNowList();
 const act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
@@ -1781,6 +1824,7 @@ const none = document.getElementById("none");
 if (none) none.onclick = () => { Engine.setNow(state, []); save(); screenHome(); };
 }
 function screenNowList() {
+if (!Chap.ok(null)) return Chap.need(null, screenNowList);
 const p = state.profile, cur = Engine.catalog(p).filter((c) => c.current && state.notions[c.id]);
 const chosen = new Set(Engine.nowActive(state) ? state.now.ids : []);
 const box = (c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${c.label}</span></label>`;
@@ -1813,13 +1857,14 @@ if (none) none.onclick = () => { Engine.setNow(state, []); save(); screenHome();
 function sendNow(ids) {
 try {
 if (!canSend()) return;
-const p = state.profile, niveau = gradeName(p) + (p.track === "mp" ? " MP" : "");
+const p = state.profile, niveau = statNiveau(p);
 fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev: "now", ids: ids.join(","), niveau, mois: day().slice(0, 7) }) }).catch(() => {});
 } catch (e) {}
 }
 
 
 function screenPrep() {
+if (!Chap.ok(null)) return Chap.need(null, screenPrep);
 const cat = Engine.catalog(state.profile).filter((c) => state.notions[c.id]);
 const chosen = new Set(state.prep && Engine.prepActive(state) ? state.prep.ids : []);
 
@@ -1909,6 +1954,14 @@ const frCol = (id) => { const n = LESSON_FR_COL[id] && state && state.profile &&
 const lessonOf = (id) => (frCol(id) ? LESSON_FR_COL[id] : frG(id) ? frG(id).L : LESSONS[id]);
 const frNoAct = (id) => frCol(id) || !!(frG(id) && !frG(id).act);
 const activeOf = (id) => typeof ACTIVE !== "undefined" && !!ACTIVE[id] && !frNoAct(id);
+
+
+const actOf = (id) => { const A = typeof ACTIVE !== "undefined" && ACTIVE[id], g = A && frG(id), k = g && g.act && Array.isArray(g.act.defis) ? g.act.defis : null;
+if (!k) return A; const P = A.play, o = P && P.o;
+if (!o || !P.mk) return Object.assign({}, A, { defis: k.map((i) => A.defis[i]) });
+const o2 = Object.assign({}, o, { wins: k.map((i) => o.wins[i]), show: (x, s) => o.show(x, k[s]), blank: o.blank ? (s) => o.blank(k[s]) : undefined });
+if (typeof o.label === "function") o2.label = (s) => o.label(k[s]);
+return Object.assign({}, A, { defis: k.map((i) => A.defis[i]), play: Object.assign(P.mk(o2), { o: o2, mk: P.mk }) }); };
 function lessonBody(id) {
 const L = lessonOf(id);
 if (!L) return "";
@@ -1920,10 +1973,20 @@ return `<p>${L.intro}</p>${act || fig}${retiensHtml(L)}
 }
 
 
+
+
+function exBr(e) {
+const t = String(e || ""); let depth = 0;
+for (let i = 0; i < t.length - 2; i++) {
+if (t.startsWith("\\(", i)) depth++; else if (t.startsWith("\\)", i)) depth = Math.max(0, depth - 1);
+else if (!depth && t.startsWith(" : ", i) && !/<br>\s*$/.test(t.slice(0, i)) && t.slice(i + 3).trim()) return t.slice(0, i) + "&nbsp;:<br>" + t.slice(i + 3);
+}
+return t;
+}
 function retiensHtml(L) {
 const ss = sentences(L.regle || ""), rule = ss.length > 1 ? "<ul>" + ss.map((x) => "<li>" + x + "</li>").join("") + "</ul>" : " · " + (L.regle || "");
 const ex = L.exemple || [];
-return `<div class="rule"><b>À retenir</b>${rule}</div>${ex.length ? `<details class="lx lx-ex"><summary>${ex.length > 1 ? "Voir des exemples" : "Voir un exemple"}</summary><div class="ex-list">${ex.map((e) => `<div>${e}</div>`).join("")}</div></details>` : ""}${L.piege ? `<details class="lx lx-trap"><summary>Le piège</summary><div class="trap"><b>Piège</b> · ${L.piege}</div></details>` : ""}`;
+return `<div class="rule"><b>À retenir</b>${rule}</div>${ex.length ? `<details class="lx lx-ex"><summary>${ex.length > 1 ? "Voir des exemples" : "Voir un exemple"}</summary><div class="ex-list">${ex.map((e) => `<div>${exBr(e)}</div>`).join("")}</div></details>` : ""}${L.piege ? `<details class="lx lx-trap"><summary>Le piège</summary><div class="trap"><b>Piège</b> · ${L.piege}</div></details>` : ""}`;
 }
 
 
@@ -1940,6 +2003,7 @@ const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id
 
 
 function screenLesson(id, cont0, review, track = true, opts = {}) {
+if (!Chap.ok([id])) return Chap.need([id], () => screenLesson(id, cont0, review, track, opts));
 const L = lessonOf(id);
 if (state) { Badges.onLesson(state, id); save(); }
 let S = null;
@@ -2047,6 +2111,7 @@ return fallback;
 
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
 function startCarnet(only, pick) {
+{ const ids = (state.carnet || []).map((x) => x.id); if (!Chap.ok(ids)) return Chap.need(ids, () => startCarnet(only, pick)); }
 const x = pick != null ? (state.carnet || [])[pick] : null;
 carnetSweep();
 const plan = x ? [x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : "")]  : carnetPlan(carnetMax(), only);
@@ -2079,12 +2144,12 @@ return `<div class="card stack carnet-card"><div class="eyebrow">✨ À polir</d
 
 const PREP_TASK = {
 autoeval: { ic: "📋", label: "Autoévaluation", text: "Où en es-tu ? Coche ce que tu sais faire, puis un test rapide te dira si tu avais raison." },
-revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions où tu es le moins sûr·e." },
+revision: { ic: "🎯", label: "Révision ciblée", text: "4 questions sur les notions qui te posent le plus de difficultés." },
 mock: { ic: "📝", label: "Sujet de préparation", text: "Au choix, si tu as du temps : un sujet comme le vrai, sur une feuille, puis tu te corriges avec le corrigé." },
 complet: { ic: "🧪", label: "Test complet de l'évaluation", text: "Aujourd'hui, 5 questions au plus : une par compétence de ton évaluation, au niveau d'une vraie évaluation. La suite du test quand tu veux." },
 apres: { ic: "📋", label: "Test rapide final", text: "Où en es-tu maintenant ? Refais le test rapide : ta grille compare avec le début. Puis révise ce qui coince encore." },
 tour: { ic: "✨", label: "Tes pépites à polir, une dernière fois" , text: "4 questions : tes erreurs sur ces notions, puis ce qui reste à consolider, avec d'autres nombres." },
-jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. Tu es prêt·e : bonne chance !" },
+jourj: { ic: "✏️", label: "Échauffement, puis l'évaluation", text: "3 questions pour te mettre en route. À toi de jouer : bonne chance !" },
 };
 
 
@@ -2138,6 +2203,7 @@ if (prepKind() !== kind) return;
 (state.prep.log = state.prep.log || {})[day()] = kind; save();
 }
 function startPrepTask(kind) {
+if (!Chap.ok(null)) return Chap.need(null, () => startPrepTask(kind));
 const ids = state.prep.ids.filter((id) => state.notions[id]);
 if (kind === "autoeval") return screenQcm();
 if (kind === "apres") { const A = typeof atState === "function" ? atState() : null; return A && A.runs.length ? atTest() : screenQcm(); }
@@ -2197,10 +2263,6 @@ return `<div class="card stack prep-head"><div class="spread"><div class="eyebro
     <div class="tools2"><button class="btn-sec" id="prepauto">📋 ${A && A.runs.length ? "Ma grille" : "Autoévaluation"}<span class="small muted">${R0 ? okA + " juste" + (okA > 1 ? "s" : "") + " sur " + nA : "pas encore faite"}</span></button>
     ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
     <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`;
-}
-function prepProgramHtml() {
-const J = (dt) => { const d = new Date(dt + "T12:00:00"); return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()] + " " + d.getDate() + (isFR() ? "/" : ".") + String(d.getMonth() + 1).padStart(2, "0"); };
-return `<ol class="prep-days">${prepDays().map((x) => x.gap ? `<li class="small muted">… ${x.gap} jour${x.gap > 1 ? "s" : ""} de révision ciblée de plus …</li>` : `<li class="${x.dt === day() ? "today" : ""}"><span>${J(x.dt)}</span><span>${prepTask(x.kind).ic} ${prepTask(x.kind).label}</span><span>${x.done ? "✓" : x.dt === day() ? "◀ aujourd'hui" : ""}</span></li>`).join("")}</ol>`;
 }
 
 function freeCard() {
@@ -2322,7 +2384,7 @@ state.resume = { date: day(), s: { ...session, ids: [...(session.ids || [])], re
 function resumeCard() {
 const r = state.resume;
 if (!r || r.date !== day() || !r.s || !r.s.answered || r.s.i >= r.s.plan.length) return "";
-return `<div class="card stack resume-card"><div class="eyebrow">⏸ Séance en cours</div><p>Tu t'étais arrêté·e à l'étape <b>${sessStep(r.s).pos} sur ${sessStep(r.s).total}</b>.</p>
+return `<div class="card stack resume-card"><div class="eyebrow">⏸ Séance en cours</div><p>Ta séance s'était arrêtée à l'étape <b>${sessStep(r.s).pos} sur ${sessStep(r.s).total}</b>.</p>
     <div class="row"><button class="btn-primary" id="resgo">Reprendre ma séance</button><button class="btn-ghost small" id="resno">Abandonner</button></div></div>`;
 }
 function resumeSession() {
@@ -2337,6 +2399,8 @@ if (!redo && session.i === 0 && !session.pinged) { session.pinged = true; ping("
 if (!redo && session.i >= session.plan.length) return screenSummary();
 const raw = redo ? redo.id : session.plan[session.i], forceProb = String(raw).startsWith("PROB:");
 const parts = String(raw).split("|"), id = forceProb ? raw.slice(5) : parts[0], kind = redo ? redo.kind : parts[2];
+
+if (!Chap.ok([id])) return Chap.need([id].concat(redo ? [] : session.plan.slice(session.i).map((e) => String(e).replace(/^PROB:/, "").split("|")[0])), () => nextQuestion(redo));
 
 const level = parts[2] === "drill" ? 1 : parts[1] ? +parts[1] : undefined;
 const ns = state.notions[id];
@@ -2398,9 +2462,17 @@ for (let k = 0, best = near(q); k < 9 && best < 100; k++) { const c = Engine.mak
 }
 
 
+
+
+
+
+
 if (!redo && q && session.replayQ && session.replayAt === session.i) {
-const R = session.replayQ, near = (x) => (x.q === R.q ? -1 : x.ctx && x.ctx === R.ctx ? 1 : 0);
-for (let k = 0, best = near(q); k < 10 && best < 1; k++) { const c = Engine.make(state, id, level); if (c && near(c) > best) { q = c; best = near(c); } }
+const R = session.replayQ, nb = (x) => (String(x.q).replace(/<[^>]*>/g, "").match(/\d/g) || []).length, n0 = nb(R),
+sc = (x) => (x.q === R.q || x.parts ? -1e4 : (x.ctx && x.ctx === R.ctx ? 1e3 : 0) - nb(x) + (nb(x) <= n0 ? 100 : 0));
+let best = sc(q);
+for (const lv of [level, R.d]) for (let k = 0; k < 12 && best < 1e3 && lv; k++) { let c = null; try { c = Engine.make(state, id, lv, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best && (lv === level || nb(c) <= n0)) { q = c; best = sc(c); } }
+for (let k = 0; k < 12 && best >= 1e3; k++) { let c = null; try { c = Engine.make(state, id, q.d, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best) { q = c; best = sc(c); } }
 }
 if (redo) { for (let k = 0; k < 12 && q && q.q === redo.q; k++) q = Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1));
 if (!q || q.q === redo.q) { toast("Pas d'autre version de ce problème pour l'instant : on continue."); session.i++; return nextQuestion(); } }
@@ -2469,7 +2541,7 @@ else if (res.solved && res.tries === 1 && !q.parts && !session.weekly && !redo &
 
 const replay = !redo && !session.replayUsed && !session.weekly && !session.prep && !session.carnet && !session.ctest && session.fmt !== "auto" && !q.parts && !(res.solved && res.tries === 1)
 && Engine.replayNext(state, session.plan, session.i, id, q.d, kind, session);
-if (replay) { session.replayWas = session.plan[session.i + 1]; session.plan[session.i + 1] = replay; session.replayUsed = true; session.replayAt = session.i + 1; session.replayQ = { q: q.q, ctx: q.ctx }; }
+if (replay) { session.replayWas = session.plan[session.i + 1]; session.plan[session.i + 1] = replay; session.replayUsed = true; session.replayAt = session.i + 1; session.replayQ = { q: q.q, ctx: q.ctx, d: q.d }; }
 
 if (!replay && !session.weekly && !session.prep && !session.carnet && sc < 0.5) {
 session.remed = session.remed || new Set();
@@ -2493,7 +2565,7 @@ session.score += sc; session.answered++; if (!res.dontKnow) session.tried = (ses
 if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; }
 session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
 const fil0 = (state.streak && state.streak.count) || 0;
-if (Engine.finishDay(state, 1, sc) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
+if (Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 ) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
 if (((state.streak && state.streak.count) || 0) > fil0) { session.filonUp = true; flameChip = true; }
 return res.delta;
 },
@@ -2556,15 +2628,17 @@ return notes.join(" ");
 
 const SET_KEYS = ["7", "8", "9", "-", "+", "/", "⌫", "4", "5", "6", "[", "]", ";", "∞", "1", "2", "3", "x", "<", ">", "∪",
 "0", ",", "≤", "≥", "≠", "=", "ℝ \\ {|}", "ℝ", "∅", "√", "⌨"];
-const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>", "log(|)": "log", "10^(|)": "10<sup>x</sup>" };
+const KEY_LABEL = { "sin(|)": "sin", "cos(|)": "cos", "tan(|)": "tan", "sin⁻¹(|)": "sin<sup>−1</sup>", "cos⁻¹(|)": "cos<sup>−1</sup>", "tan⁻¹(|)": "tan<sup>−1</sup>", "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>", "log(|)": "log", "10^(|)": "10<sup>x</sup>" };
 
 const KEY_SUB = { "/": "fraction", "⌨": "clavier", "^": "puissance" };
-const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log(|)": "logarithme de base 10", "10^(|)": "puissance de 10", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
+const KEY_NAME = { "sin(|)": "sinus d'un angle en degrés", "cos(|)": "cosinus d'un angle en degrés", "tan(|)": "tangente d'un angle en degrés", "sin⁻¹(|)": "angle dont on connaît le sinus, en degrés", "cos⁻¹(|)": "angle dont on connaît le cosinus, en degrés", "tan⁻¹(|)": "angle dont on connaît la tangente, en degrés", "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log(|)": "logarithme de base 10", "10^(|)": "puissance de 10", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
 
 "-": "moins", "+": "plus", "(": "parenthèse ouvrante", ")": "parenthèse fermante", "[": "crochet ouvrant", "]": "crochet fermant", "<": "plus petit que", ">": "plus grand que",
 "≤": "plus petit ou égal", "≥": "plus grand ou égal", "≠": "différent de", "=": "égal", "π": "pi", "ℝ": "ensemble des réels", "ℝ \\ {|}": "réels privés de", ",": "virgule" };
-const keyIn = (k) => (KEY_LABEL[k] || k) + (KEY_SUB[k] ? `<small class="k-sub">${KEY_SUB[k]}</small>` : "");
-const keyAttr = (k) => (KEY_NAME[k] ? ` title="${KEY_NAME[k]}" aria-label="${KEY_NAME[k]}"` : "");
+
+const KEY_SUB_C = { "^": "puiss." };
+const keyIn = (k) => (KEY_LABEL[k] || k) + (KEY_SUB[k] ? `<small class="k-sub">${KEY_SUB_C[k] ? `<span class="ks-l">${KEY_SUB[k]}</span><span class="ks-c">${KEY_SUB_C[k]}</span>` : KEY_SUB[k]}</small>` : "");
+const keyAttr = (k) => { const n = KEY_NAME[k] && (isFR() ? frWords(KEY_NAME[k]) : KEY_NAME[k]); return n ? ` title="${n}" aria-label="${n}"` : ""; };
 const keyBtn = (k, narrowKb) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" || (k === "⌨" && !narrowKb) || k === "ℝ \\ {|}" ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`;
 const isSetSpec = (spec) => !!spec && (spec.kind === "solset" || spec.kind === "ineq");
 
@@ -2585,19 +2659,24 @@ const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr
 const CALC_KEYS = ["7", "8", "9", "/", "(", ")", "4", "5", "6", "*", "^", "⌫", "1", "2", "3", "-", "√", "π", "0", ",", "+", "⌨"];
 const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 
-const choixKeys = (n) => [...Array(n).keys()].map((i) => String(i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
-const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
+const choixKeys = (n, z) => [...Array(n).keys()].map((i) => String(z ? i : i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
+
+
+
+const TRIG_KEYS = ["sin(|)", "cos(|)", "tan(|)", "sin⁻¹(|)", "cos⁻¹(|)", "tan⁻¹(|)"];
+const keysFor = (spec) => (spec && spec.trigKeys && isCalcSpec(spec) && !spec.choix ? TRIG_KEYS.map((k) => keyBtn(k, true).replace('class="k-op', 'class="k-op k-trig')).join("") : "") + keysCalc(spec);
+const keysCalc = (spec) => (spec && spec.choix ? choixKeys(spec.choix, spec.choix0) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
 : isCalcSpec(spec) ? (spec.lnKeys || spec.logKeys ? CALC_KEYS.slice(0, -1).map((k) => (spec.lnKeys && spec.logKeys && k === "π" ? "e^(|)" : k)).concat(spec.lnKeys && spec.logKeys ? ["ln(|)", "log(|)", "⌨"] : spec.logKeys ? ["log(|)", "10^(|)", "⌨"] : ["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", ""))   : spec.pctOk ? CALC_KEYS.slice(0, -1).concat(["%", "⌨"]).map((k) => keyBtn(k, true))  : CALC_KEYS.map((k) => keyBtn(k))).join("")
 : spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => (spec && spec.lnKeys ? { "π": "e^(|)", "y": "ln(|)" }[k] || k : spec && spec.logKeys ? { "π": "10^(|)", "y": "log(|)" }[k] || k : k)).map((k) => keyBtn(k)).join(""));
 
 
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
-const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
+const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.trigKeys && isCalcSpec(spec) ? "t" : "") + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix + (spec.choix0 ? "z" : "") : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 
 
 const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
-const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.round ? "" : "";
+const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.trigKeys && !spec.final ? " · angles en degrés" : "";
 return `<p class="kp-mode small muted">${m}${x}</p>`; };
 const keypadHtml = (spec) => { const kind = kpKind(spec); return `${kpMode(spec)}<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
 
@@ -2618,7 +2697,7 @@ return "\\(S = " + (holes ? "\\mathbb{R}" + (holes.length ? " \\setminus \\{" + 
 }
 
 if (spec && spec.kind === "set" && NONE_RE.test(v)) return "\\(S = \\varnothing\\)";
-const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
+const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v, spec && spec.trigKeys ? { deg: true } : undefined), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
 
 const plain = /^-?\d+([.,]\d+)?$/.test(v.replace(/\s|'/g, ""));
 return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && (spec.final || spec.sci)) ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
@@ -2897,14 +2976,14 @@ h(`<div class="spread">${brand}</div>
   ${session && !opt.single ? sessStopHtml("stop")  : ""}
   ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" }
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
-  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>
+  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag">pas encore vu en classe</span></div>' : ""}
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id, q)}
   ${opt.example && !opt.single ? '<div class="ex-inline"><button type="button" class="btn-ghost small ex-btn" id="exbtn">📖 Voir un exemple</button><div id="exbox"></div></div>' : "" }
   <div class="answer"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="none" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="prev"></div>
-  ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix } : q.spec)}</div>
+  ${keypadHtml(q.choix > 1 && q.choix <= 9 && q.spec.kind === "value" ? { ...q.spec, choix: q.choix, choix0: !!q.choix0 } : q.spec)}</div>
   <div id="fb" aria-live="polite"></div></div>
   ${qbarHtml('<button class="btn-sec" id="idk">Je ne sais pas</button>', '<button class="btn-primary" id="check">Vérifier</button>', opt.onNotYet || opt.onEasy ? (opt.onNotYet ? '<button type="button" class="btn-sec notyet" id="notyet">Pas encore vu en classe</button>' : "") + (opt.onEasy ? '<button type="button" class="btn-sec easy" id="easy" title="Passer cette question et monter d\'un cran">Trop facile ⏭</button>' : "") : "")}`);
 const S = opt.track ? sigOpen({ ev: "q", code, d: q.d, kind: q.kind || "", fmt: opt.track, redo: opt.redo ? 1 : 0 }) : null;
@@ -3036,7 +3115,10 @@ lastDiag = diag; if (diag) lastAns = v;
 if (S && !S.rep1) { S.rep1 = sigRep(v); S.diag = diag ? 1 : 0; }
 if (opt.single || tries >= 2) return end(false);
 buzz(false);
-fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span></div>`;
+
+
+const diag1 = diag && hideAns(diag, q.spec);
+fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag1 || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span></div>`;
 typeset(fb);
 inp.select(); fbInView(fb);
 };
@@ -3068,8 +3150,34 @@ while ((m = re.exec(src))) nums.push((m[2] && !/[\p{L}\d)\]}]/u.test(m[1]) ? -1 
 return isFinite(x) && Math.abs(x - q.spec.value) > 1e-9 && nums.some((n) => Math.abs(n - x) < 1e-9) ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de départ, pas le résultat (n'oublie aucun terme)." : null;
 }
 
+
+function hideAns(msg, spec) {
+if (!spec || spec.kind !== "value" || !isFinite(spec.value)) return msg;
+
+const W = { 0: /\b(aucune|pas de) solution|\bn'a pas de solution/i, 1: /\bune (seule|unique) solution|\bsolution unique|\bune seule racine/i, 2: /\bdeux solutions|\bdeux racines/i }[spec.value];
+if (W && W.test(msg)) { const keep = String(msg).split(/(?<=[.!?])\s+/).filter((p) => !W.test(p)).join(" "); return keep.trim() || "Ce n'est pas le bon nombre : refais le calcul étape par étape."; }
+if (Number.isInteger(+spec.value) && Math.abs(spec.value) < 10) return msg;
+const v = +(+spec.value).toPrecision(10), A = [String(v), String(v).replace(".", ","), String(Math.abs(v)).replace(".", ",")];
+const plain = (t) => String(t).replace(/<[^>]+>/g, " ").replace(/\\[()]/g, " ").replace(/\{,\}/g, ",").replace(/(\d)[\s\u202f'’](?=\d{3}(?!\d))/g, "$1").replace(/\\(?:,|;|!| )/g, " ");
+const has = (t) => A.some((a) => new RegExp("(^|[^\\d,.])" + a.replace(/[.,]/g, "\\$&") + "(?![\\d]|[.,]\\d)").test(plain(t)));
+if (!has(msg)) return msg;
+const parts = String(msg).split(/(?<=[.!?:;])\s+(?=[A-ZÀ-Ý«(\\])|\s:\s/); let keep = "";
+for (const p of parts) { if (has(keep + " " + p)) break; keep = keep ? keep + " " + p : p; }
+return keep.trim() && !has(keep) ? keep.replace(/\s*:?\s*$/, ".").replace(/\.\.$/, ".") : "Ce n'est pas la valeur attendue : refais le calcul étape par étape.";
+}
 function runGuide(q, box, done) {
 let k = 0, nOk = 0;
+
+
+
+const last = q.guide && q.guide[q.guide.length - 1];
+
+
+const ansOf = (sp) => sp.kind === "value" && isFinite(sp.value) ? String(+(+sp.value).toPrecision(12)).replace(".", ",") : sp.kind === "expr" && sp.expr ? String(sp.expr) : (sp.kind === "set" || sp.kind === "pair") && Array.isArray(sp.values) && sp.values.length ? sp.values.map((x) => String(+(+x).toPrecision(12)).replace(".", ",")).join(" ; ") : null;
+const sameSpec = (a, b) => { if (!a || !b) return false; if (typeof guideFinale === "function" && guideFinale(a, b)) return true; const s = ansOf(a); if (s == null) return JSON.stringify(a) === JSON.stringify(b);
+try { const r = checkAnswer(b, s); return r.status === "correct" || r.status === "form" || (r.status === "close" && b.kind === "value"); } catch (e) { return false; } };
+if (last && q.spec && !q.parts && /^(value|set|expr|pair|ineq)$/.test(q.spec.kind) && !sameSpec(last.spec, q.spec))
+q = { ...q, guide: q.guide.concat([{ ask: "Et maintenant, le résultat de la question ?", spec: q.spec, sol: "", traps: q.traps }]) };
 const step = () => {
 
 const fin = nOk === q.guide.length ? "Bravo, tu as reconstruit la solution." : nOk ? "Voici la solution complète (" + nOk + " étape" + (nOk > 1 ? "s" : "") + " juste" + (nOk > 1 ? "s" : "") + " sur " + q.guide.length + ")." : "Voici la solution complète : relis-la, étape par étape.";
@@ -3095,7 +3203,7 @@ typeKey(inp, kk); gshow();
 const go = () => {
 const v = inp.value.trim(); if (!v) return;
 const r = checkAnswer(g.spec, v);
-if (r.status === "invalid" || r.calc) { fbk.innerHTML = `<span class="small">${esc(r.message || "Réponse illisible.")}</span>`; return; }
+if (r.status === "invalid" || r.calc || r.status === "form")  { fbk.innerHTML = `<span class="small">${esc(r.message || "Réponse illisible.")}</span>`; return; }
 inp.disabled = true; el.querySelector(".gok").remove(); const kp = el.querySelector(".keypad"); if (kp) kp.remove(); gprev.remove();
 if (r.status === "correct") nOk++;
 const dg = r.status === "correct" ? "" : diagPlus({ spec: g.spec, traps: g.traps }, v, g.ask);
@@ -3103,8 +3211,12 @@ const dg = r.status === "correct" ? "" : diagPlus({ spec: g.spec, traps: g.traps
 
 const gv = g.spec.kind === "value" && isFinite(g.spec.value) ? (g.spec.round ? (+g.spec.value).toFixed(Math.max(0, Math.round(-Math.log10(g.spec.round)))) : String(+(+g.spec.value).toPrecision(10))).replace(".", ",").replace("-", "−") : "";
 const solTxt = String(g.sol || "").replace(/<[^>]+>/g, " ").replace(/\{,\}/g, ",").replace(/\\text\{'\}/g, "'").replace(/-/g, "−");
-const shown = !gv || new RegExp("(^|[^\\d,])" + gv.replace(/[,.]/g, "\\$&") + "(?![\\d]|,\\d)").test(solTxt);
-fbk.innerHTML = `<div class="${r.status === "correct" ? "gok-msg" : "gno-msg"}">${r.status === "correct" ? "✓ Oui." : dg ? escT(dg) : "Pas tout à fait."}${r.status !== "correct" && !shown ? ` Réponse de l'étape : <b>${esc(gv)}</b>.` : ""} ${g.sol}</div>`;
+
+
+const fr = g.spec.kind === "value" && !g.spec.round && isFinite(g.spec.value) && /\.\d{5,}/.test(String(+g.spec.value)) && Math.abs(+g.spec.value) >= 1e-4 && Math.abs(+g.spec.value - Math.round(+g.spec.value)) > 1e-7 ? (() => { const x = +g.spec.value; for (let d = 2; d <= 60; d++) { const n = Math.round(x * d); if (n && Math.abs(n / d - x) < 1e-9 * Math.max(1, Math.abs(x))) return (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; } return ""; })() : "";
+const shown = !gv || /\\(?:frac|sqrt|pi)/.test(String(g.sol || "")) || new RegExp("(^|[^\\d,])" + gv.replace(/[,.]/g, "\\$&") + "(?![\\d]|,\\d)").test(solTxt);
+const gvShow = fr || gv;
+fbk.innerHTML = `<div class="${r.status === "correct" ? "gok-msg" : "gno-msg"}">${r.status === "correct" ? "✓ Oui." : dg ? escT(dg) : "Pas tout à fait."}${r.status !== "correct" && !shown ? ` Réponse de l'étape : <b>${esc(gvShow)}</b>.` : ""} ${g.sol}</div>`;
 typeset(fbk); k++; step();
 };
 el.querySelector(".gok").onclick = go;
@@ -3274,7 +3386,7 @@ return /[a-zà-ÿ]{3,}/i.test(s.toLowerCase().replace(/sqrt|racine|sin|cos|tan|l
 }
 function sigSend(S) {
 if (!S || !canSend()) return;
-const p = state && state.profile, niveau = p ? gradeName(p) + (p.track === "mp" ? " MP" : "") : "";
+const p = state && state.profile, niveau = p ? statNiveau(p) : "";
 const { t0, ...rec } = S;
 try { fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ ...rec, sec: S.sec != null ? S.sec : sigSec(S), niveau, dev: deviceId(), date: day() }) }).catch(() => {}); } catch (e) {}
 }
@@ -3346,7 +3458,7 @@ bindComment(root, "");
 
 function comment(code, text) {
 try {
-const p = state && state.profile, niveau = p ? gradeName(p) + (p.track === "mp" ? " MP" : "") : "";
+const p = state && state.profile, niveau = p ? statNiveau(p) : "";
 state.comments = (state.comments || []).concat({ code, text, date: day() }).slice(-50);
 Badges.onFeedback(state);
 save();
@@ -3365,11 +3477,27 @@ if (canSend()) fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSO
 }
 
 
-const sessionInfo = () => ({ niveau: state ? gradeName(state.profile) + (state.profile.track === "mp" ? " MP" : "") : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.weekly ? "semaine" : session.fmt || "" });
+const sessionInfo = () => ({ niveau: state ? statNiveau(state.profile) : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.weekly ? "semaine" : session.fmt || "" });
 
 
 
 const xReady = () => typeof Curieux !== "undefined" || typeof window.loadPack !== "function";
+
+
+
+
+
+const Chap = {
+ok: (ids) => typeof window.chapOk !== "function" || window.chapOk(ids || null),
+need(ids, f) {
+if (Chap.ok(ids)) return f();
+const t = setTimeout(() => h('<section class="card" style="margin:24px 16px"><p class="muted">Chargement du chapitre…</p></section>'), 250);
+window.loadChap(ids || null).then(() => { clearTimeout(t); f(); }, () => { clearTimeout(t); homeTab = "today"; screenHome(); toast("Pas de connexion : ce chapitre n'est pas encore sur cet appareil. Réessaie une fois connecté."); });
+},
+};
+
+
+if (typeof window.chapOk === "function") { const b0 = Engine.build; Engine.build = function (id) { if (!window.chapOk([id])) { (window.__chapMiss = window.__chapMiss || []).push(id); window.loadChap([id]).catch(() => {}); } return b0.apply(this, arguments); }; }
 function withX(f) {
 if (xReady()) return f();
 window.loadPack("x").then(f, () => toast("Pas de connexion : cette partie de l'app n'est pas encore sur cet appareil. Réessaie une fois connecté."));
@@ -3379,13 +3507,6 @@ window.loadPack("x").then(f, () => toast("Pas de connexion : cette partie de l'a
 
 const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length && dailyLeft("cur") ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>'
 : typeof Histoire !== "undefined" && dailyLeft("hist") ? '<button class="btn-primary" id="curbonus" data-b="hist">📜 Bonus : une histoire de Chercheurs d\'or</button>' : "");
-
-function curiousCard() {
-if (typeof Curieux === "undefined" || !Curieux.available(state).length) return "";
-return `<div class="card stack"><div class="eyebrow">🤔 Question curieuse</div><h2>Les maths cachées</h2>
-    <p class="muted">Une pub, un paradoxe, une situation de tous les jours : fais ton pari, puis vérifie par le calcul. Ça surprend souvent !</p>
-    <button class="btn-primary" id="curgo">Essayer</button><p class="small muted">Facultatif, sans note ni Mathélo.</p></div>`;
-}
 
 
 
@@ -3431,6 +3552,8 @@ const F = CUR_FAM[q.fam] || { label: "Question curieuse", ic: "🤔" };
 
 const roundC = q.calc.round || (!q.calc.range && Math.abs(q.calc.value * 1e4 - Math.round(q.calc.value * 1e4)) > 1e-6 ? 0.01 : 0);
 const spec = { kind: "value", value: q.calc.value, ...(roundC ? { round: roundC } : {}) };
+
+if (((CURIEUX.find((c) => c.key === q.key) || {}).uses || []).some((u) => /^(trigo|trigexact|sinlaw)$/.test(u))) spec.trigKeys = true;
 h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · ${F.label}</div>
   <div class="card pop stack"><h2>${q.titre}</h2><div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
     <div class="act-step"><div class="act-h"><span class="act-n">1</span> Ton pari</div><p>${q.bet.q}</p>
@@ -3470,6 +3593,7 @@ if (x >= lo / 2 && x <= hi * 2) return { status: "close", message: "Le bon ordre
 return { status: "wrong" };
 };
 const finish = (calcOk, idk) => {
+if (calcOk && state && typeof Mineraux !== "undefined") { Mineraux.onCur(state, q.key); save(); }
 if (S) { S.issue = calcOk ? (tries === 0 ? "ok1" : "ok2") : idk && tries === 0 ? "idk" : "faux"; S.essais = tries + (calcOk ? 1 : 0); S.sec = sigSec(S); if (idk) sigAide(S, "s"); }
 inp.disabled = true; ["kp", "cok", "cidk"].forEach((x) => $(x) && $(x).remove()); prev.remove();
 app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });
@@ -3638,6 +3762,8 @@ const line = (ic, t, arr, note) => arr.length ? `<div class="sum-line"><span>${i
 return `<div class="card flat stack sum-notions">${line("✅", ok.length > 1 ? "Réussies" : "Réussie", ok)}${line("📈", "En progrès", mid, "Une partie juste : encore une ou deux séances.")}${line("🔁", ko.length > 1 ? "Reviendront bientôt" : "Reviendra bientôt", ko, (state.carnet || []).length ? "Rangées dans « À polir », à refaire quand tu veux." : "L'app te les reproposera dans les prochains jours.")}</div>`;
 }
 
+
+const filonVif = () => { const s = state.streak, t = day(); return !!s.count && (s.last === addDays(t, -1) || (s.last === addDays(t, -2) && Engine.jokerFree(state))); };
 function sumGoal(g) {
 
 const r = session.res || {}, weak = [...(session.ids || [])].find((id) => r[id] && r[id].ok < r[id].n)
@@ -3679,6 +3805,7 @@ if (session && session.prepKind && session.answered) prepMark(session.prepKind);
 if (state && session && session.answered && !session.prep && !session.weekly && !session.carnet) { state.fmtDone = day(); save(); }
 ping("session", { ...sessionInfo(), n: session.answered, score: session.score, min: Math.max(1, Math.round((Date.now() - session.start) / 6e4)) });
 Badges.check(state); save();
+minAward();
 const nb = newBadgesCard();
 const n = session.answered, sc = session.score, d = state.elo.r - session.elo0;
 
@@ -3721,7 +3848,9 @@ const shortMsg = session.stopped && session.i < session.plan.length ? "Séance i
 : Date.now() - session.start < 4 * 6e4 ? "Séance courte aujourd'hui. Tu peux continuer autant que tu veux." : "";
 
 h(`${brand}${session.weekly ? '<div class="eyebrow">⛏️ La mine · problème de la semaine</div>'  : ""}<h2>${esc(sumTitle(n, sc))}</h2>
-  <div class="card flat streak"><span class="flame${session.filonUp ? " flame-up" : ""}" aria-hidden="true">🔥</span><div><b>Ton filon : ${state.streak.count} ${state.streak.count > 1 ? "jours" : "jour"}</b>${state.streak.count >= 3 ? ' <span class="muted">· tu es sur un bon filon !</span>' : ""}${state.streak.best > 1 ? `<span class="small muted"> · record ${state.streak.best}</span>` : ""}<div class="small muted">Reviens demain : ton filon passe à ${plur(state.streak.count + 1, "jour", "jours")}${state.streak.count + 1 > (state.streak.best || 0) ? " (nouveau record)" : ""}.</div><div class="small tomorrow">Demain : <b>${tomorrowLabel()}</b></div>${sumGoal(g1)}</div></div>
+  ${state.streak.last !== day()
+? `<div class="card flat streak filon-attente"><span class="flame" aria-hidden="true">🔥</span><div><b>${filonVif() ? "Ton filon : " + plur(state.streak.count, "jour", "jours") : "Ton filon repart à 1"}</b><div class="small muted">${filonVif() ? "Pas encore compté aujourd'hui : il avance" : "Il repart"} dès que tu essaies une question, même si ta réponse est fausse.</div><div class="small tomorrow">Demain : <b>${tomorrowLabel()}</b></div>${sumGoal(g1)}</div></div>`
+: `<div class="card flat streak"><span class="flame${session.filonUp ? " flame-up" : ""}" aria-hidden="true">🔥</span><div><b>Ton filon : ${state.streak.count} ${state.streak.count > 1 ? "jours" : "jour"}</b>${state.streak.count >= 3 ? ' <span class="muted">· tu es sur un bon filon !</span>' : ""}${state.streak.best > 1 ? `<span class="small muted"> · record ${state.streak.best}</span>` : ""}<div class="small muted">Reviens demain : ton filon passe à ${plur(state.streak.count + 1, "jour", "jours")}${state.streak.count + 1 > (state.streak.best || 0) ? " (nouveau record)" : ""}.</div><div class="small tomorrow">Demain : <b>${tomorrowLabel()}</b></div>${sumGoal(g1)}</div></div>`}
   ${summaryByNotion()}
   ${weekLine()}
   <div class="card stack">${scoreRow(n, sc)}
@@ -3752,6 +3881,7 @@ if (document.getElementById("backcomps")) document.getElementById("backcomps").o
 
 
 function screenRandom(back) {
+if (!Chap.ok(null)) return Chap.need(null, () => screenRandom(back));
 const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
 if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
 

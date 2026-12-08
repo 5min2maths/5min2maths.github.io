@@ -1,450 +1,168 @@
 
 
 
-(function () {
-const R2 = {
-utemps: ["Durées : on compte par 60", "Une heure n'a pas 100 minutes : le temps se compte par 60.",
-"\\(1\\ \\text{h} = 60\\ \\text{min}\\) et \\(1\\ \\text{min} = 60\\ \\text{s}\\), donc \\(1\\ \\text{h} = 3600\\ \\text{s}\\). Pour passer des minutes aux heures décimales, on divise par 60. Pour passer des heures décimales aux minutes, on multiplie la partie décimale par 60. Pour une durée entre deux horaires, on complète jusqu'à l'heure pleine, puis on ajoute.",
-["\\(45\\ \\text{min} = \\frac{45}{60}\\ \\text{h} = 0{,}75\\ \\text{h}\\).", "\\(2{,}4\\ \\text{h} = 2\\ \\text{h} + 0{,}4 \\cdot 60\\ \\text{min} = 2\\ \\text{h}\\ 24\\ \\text{min}\\).", "\\(7\\text{'}274\\ \\text{s}\\) : 2 h (7'200 s), reste 74 s = 1 min 14 s. Donc 2 h 01 min 14 s."],
-"\\(1\\ \\text{h}\\ 30\\ \\text{min}\\) s'écrit \\(1{,}5\\ \\text{h}\\), pas \\(1{,}3\\ \\text{h}\\) ; et \\(1{,}5\\ \\text{h}\\) n'est pas 1 h 50 min."],
-ucomp: ["Unités composées", "Une vitesse en km/h dit combien de kilomètres on parcourt en une heure : on convertit chaque unité séparément.",
-"En une heure (3600 s), on parcourt 3600 fois la distance d'une seconde. Comme 1 km = 1000 m, \\(1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}\\). Des m/s vers les km/h, on multiplie par 3,6. Des km/h vers les m/s, on divise par 3,6. Pour les masses volumiques : \\(1\\ \\text{g/cm}^3 = 1000\\ \\text{kg/m}^3\\), car un m³ contient un million de cm³.",
-["\\(108\\ \\text{km/h}\\) : en 1 h, 108'000 m ; en 1 s, \\(108\\text{'}000 : 3600 = 30\\ \\text{m/s}\\).", "\\(12\\ \\text{m/s} = 12 \\cdot 3{,}6 = 43{,}2\\ \\text{km/h}\\).", "Débit \\(12\\ \\text{L/min}\\) : en une heure, \\(720\\ \\text{L} = 0{,}72\\ \\text{m}^3\\), donc \\(0{,}72\\ \\text{m}^3\\text{/h}\\)."],
-"Vérifie le sens : le même mouvement s'écrit avec un plus grand nombre en km/h qu'en m/s."],
-vitesse: ["Vitesse, distance, durée", "La vitesse moyenne, c'est la distance parcourue en une unité de temps.",
-"\\(v = \\frac{d}{t}\\), donc \\(d = v \\cdot t\\) et \\(t = \\frac{d}{v}\\). Les unités doivent aller ensemble : des km et des heures donnent des km/h. Une durée en heures et minutes s'écrit d'abord en heures décimales. Sur un trajet en plusieurs parties, la vitesse moyenne est la distance totale divisée par la durée totale.",
-["42 km en 1 h 45 min : \\(1{,}75\\ \\text{h}\\), donc \\(v = 42 : 1{,}75 = 24\\ \\text{km/h}\\).", "À 72 km/h pendant 25 min : \\(72 : 60 = 1{,}2\\) km par minute, donc \\(d = 1{,}2 \\cdot 25 = 30\\ \\text{km}\\).", "Aller 120 km à 60 km/h (2 h), retour à 40 km/h (3 h) : \\(v = 240 : 5 = 48\\ \\text{km/h}\\)."],
-"On ne fait jamais la moyenne de deux vitesses : on roule plus longtemps à la vitesse la plus lente."],
-gquot: ["Masse volumique et débit", "La masse volumique dit combien pèse une unité de volume d'une matière. Le débit dit quel volume coule par unité de temps.",
-"Masse volumique : \\(\\rho = \\frac{m}{V}\\), donc \\(m = \\rho \\cdot V\\) et \\(V = \\frac{m}{\\rho}\\). Débit : \\(\\text{débit} = \\frac{V}{t}\\), donc \\(V = \\text{débit} \\cdot t\\) et \\(t = \\frac{V}{\\text{débit}}\\). Avant de calculer, on met les unités d'accord (g et cm³, kg et m³, L et min).",
-["Or : \\(19{,}3\\ \\text{g/cm}^3\\). Un lingot de \\(50\\ \\text{cm}^3\\) pèse \\(19{,}3 \\cdot 50 = 965\\ \\text{g}\\).", "Air : \\(1{,}2\\ \\text{kg/m}^3\\). Une salle de \\(200\\ \\text{m}^3\\) contient \\(240\\ \\text{kg}\\) d'air.", "Piscine de \\(2{,}4\\ \\text{m}^3 = 2\\text{'}400\\ \\text{L}\\) à \\(15\\ \\text{L/min}\\) : \\(2\\text{'}400 : 15 = 160\\ \\text{min}\\)."],
-"Un kilo de plomb et un kilo de plumes ont la même masse : c'est leur volume qui change."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
-
-const dec = (v, k = 2) => String(+(+v).toFixed(k)).replace(".", ",");
-const two = (n) => (n < 10 ? "0" : "") + n;
-const svgW = 320;
-
-Object.assign(ACTIVE, {
-
-utemps: {
-predict: { q: "Un film dure 1,5 h. Combien de temps est-ce ?", choices: ["1 h 50 min", "1 h 30 min", "1 h 05 min"], good: 1,
-why: "0,5 h, c'est une demi-heure : la moitié de 60 min, donc 30 min. Une heure n'a pas 100 minutes." },
-defis: ["Règle la barre sur 0,75 h.", "Combien de minutes font 0,2 h ? Règle la barre.", "Trouve la durée qui s'écrit 0,35 h."],
-play(box, onWin) {
-let m = 30, step = 0;
-const draw = () => {
-const x0 = 26, w = 268, xm = x0 + (w * m) / 60;
-let g = '<rect x="' + x0 + '" y="20" width="' + w + '" height="34" rx="6" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>';
-g += '<rect x="' + x0 + '" y="20" width="' + (xm - x0).toFixed(1) + '" height="34" rx="6" class="f-fill"/>';
-for (let k = 0; k <= 60; k += 5) { const x = x0 + (w * k) / 60; g += '<line x1="' + x + '" y1="' + (k % 15 ? 48 : 40) + '" x2="' + x + '" y2="54" class="f-line"/>'; if (k % 15 === 0) g += '<text x="' + x + '" y="72" class="f-txt" text-anchor="middle" font-size="11">' + k + " min</text>"; }
-g += '<text x="' + (x0 + w / 2) + '" y="13" class="f-txt" text-anchor="middle" font-size="12">1 heure = 60 minutes</text>';
-g += '<rect class="act-hit" x="' + x0 + '" y="14" width="' + w + '" height="46" fill="transparent" style="cursor:pointer"/>';
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 80" role="img" aria-label="barre d'une heure, ${m} minutes">${g}</svg>
-            ${actStepper("Minutes", m, "m")}
-            <div class="act-out"><b>${m} min</b> = ${m} ÷ 60 h = <b>${dec(m / 60, 4)} h</b></div>
-            <div class="small muted">Touche la barre, puis ajuste avec − et +.</div>`;
-actBindStepper(box, "m", () => m, (v) => { m = v; draw(); check(); }, 0, 60);
-const hit = box.querySelector(".act-hit");
-hit.onclick = (e) => { const r = hit.getBoundingClientRect(); m = Math.max(0, Math.min(60, Math.round(((e.clientX - r.left) / r.width) * 60))); draw(); check(); };
-};
-const check = () => {
-if (step === 0 && m === 45) { onWin(0, "45 min = 45 ÷ 60 = 0,75 h : trois quarts d'heure."); step = 1; }
-else if (step === 1 && m === 12) { onWin(1, "0,2 h = 0,2 · 60 = 12 min (un cinquième d'heure)."); step = 2; }
-else if (step === 2 && m === 21) { onWin(2, "0,35 h = 0,35 · 60 = 21 min. Pour passer des heures aux minutes, on multiplie par 60."); step = 3; }
-};
-draw();
-},
-},
-
-
-ucomp: {
-
-retiens: { regle: "En une heure (3600 s), on parcourt 3600 fois la distance d'une seconde. Comme 1 km = 1000 m, \\(1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}\\). Des m/s vers les km/h, on multiplie par 3,6. Des km/h vers les m/s, on divise par 3,6. Même méthode pour un débit ou une masse volumique : on convertit chaque unité séparément.", exemple: ["\\(30\\ \\text{m/s}\\) : en 1 h, 108'000 m, soit \\(108\\ \\text{km/h}\\).", "\\(90\\ \\text{km/h} = 90 : 3{,}6 = 25\\ \\text{m/s}\\).", "\\(12\\ \\text{L/min}\\) : en 1 h, 720 L, soit \\(0{,}72\\ \\text{m}^3\\text{/h}\\).", "\\(920\\ \\text{kg/m}^3 = 920'000\\ \\text{g}\\) pour \\(1'000'000\\ \\text{cm}^3\\), soit \\(0{,}92\\ \\text{g/cm}^3\\)."] },
-
-plus: [{ d: "Un robinet a un débit de 12 L/min. Exprime ce débit en \\(\\text{m}^3\\text{/h}\\) (\\(1\\ \\text{m}^3 = 1'000\\ \\text{L}\\)).", ans: 0.72, ok: "En une heure : 12 · 60 = 720 L ; 720 L = 0,72 m³. Débit : 0,72 m³/h.", no: "D'abord le temps : en une heure, 60 fois plus de litres. Puis le volume : divise par 1000 pour des m³." },
-{ d: "La glace a une masse volumique de \\(920\\ \\text{kg/m}^3\\). Exprime-la en \\(\\text{g/cm}^3\\).", ans: 0.92, ok: "920 kg = 920'000 g, et 1 m³ = 1'000'000 cm³ : 920'000 ÷ 1'000'000 = 0,92 g/cm³.", no: "Convertis séparément : les kg en g (× 1000), le m³ en cm³ (1 m³ = 1'000'000 cm³), puis divise." }],
-predict: { q: "Un guépard court à 30 m/s. Va-t-il plus vite qu'une voiture à 100 km/h ?", choices: ["Oui", "Non"], good: 0,
-why: "En une heure (3600 s), il parcourrait 30 · 3600 = 108'000 m = 108 km : 30 m/s = 108 km/h, plus que 100 km/h." },
-defis: ["Trouve la vitesse en m/s qui fait exactement 36 km/h.", "Une voiture roule à 90 km/h : combien de m/s ?", "Quelle est la plus petite vitesse en m/s (nombre entier) qui dépasse 100 km/h ?"],
-play(box, onWin) {
-let v = 5, step = 0;
-const draw = () => {
-const kmh = +(v * 3.6).toFixed(1), x0 = 20, w = 280, cap = 150;
-let g = '<text x="' + x0 + '" y="16" class="f-txt" font-size="12">en 1 seconde : ' + v + " m</text>";
-g += '<rect x="' + x0 + '" y="22" width="' + ((w * v) / 50).toFixed(1) + '" height="14" rx="4" class="f-fill"/>';
-g += '<text x="' + x0 + '" y="58" class="f-txt" font-size="12">en 1 heure : ' + (v * 3600).toLocaleString("fr-CH").replace(/\s/g, "'") + " m = " + String(kmh).replace(".", ",") + " km</text>";
-g += '<rect x="' + x0 + '" y="64" width="' + Math.min(w, (w * kmh) / cap).toFixed(1) + '" height="14" rx="4" class="f-fill" opacity="0.55"/>';
-g += '<line x1="' + (x0 + (w * 100) / cap) + '" y1="60" x2="' + (x0 + (w * 100) / cap) + '" y2="84" class="f-line" stroke-dasharray="3 3"/><text x="' + (x0 + (w * 100) / cap) + '" y="96" class="f-txt" text-anchor="middle" font-size="10">100 km/h</text>';
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 100" role="img" aria-label="${v} mètres par seconde">${g}</svg>
-            ${actStepper("Vitesse (m/s)", v, "v")}
-            <div class="act-out"><b>${v} m/s</b> = ${v} · 3600 m par heure = <b>${String(kmh).replace(".", ",")} km/h</b></div>`;
-actBindStepper(box, "v", () => v, (x) => { v = x; draw(); check(); }, 1, 45);
-};
-const check = () => {
-if (step === 0 && v === 10) { onWin(0, "10 m/s : 36'000 m en une heure, soit 36 km/h. C'est le « × 3,6 »."); step = 1; }
-else if (step === 1 && v === 25) { onWin(1, "90 km/h = 90 ÷ 3,6 = 25 m/s. Des km/h vers les m/s, on divise par 3,6."); step = 2; }
-else if (step === 2 && v === 28) { onWin(2, "27 m/s = 97,2 km/h, mais 28 m/s = 100,8 km/h : c'est 28 m/s."); step = 3; }
-else if (step === 2 && v > 28) $hint(box, v + " m/s = " + String(+(v * 3.6).toFixed(1)).replace(".", ",") + " km/h dépasse bien 100 km/h… mais y a-t-il plus petit ?");
-};
-draw();
-},
-},
-
-
-vitesse: {
-predict: { q: "Une voiture fait l'aller à 60 km/h et le retour à 40 km/h (même route). Sa vitesse moyenne est…", choices: ["50 km/h", "moins de 50 km/h", "plus de 50 km/h"], good: 1,
-why: "Elle roule plus longtemps à 40 km/h qu'à 60 km/h : la moyenne penche vers 40. Avec 120 km : 2 h + 3 h, donc 240 km en 5 h = 48 km/h." },
-defis: ["Parcours exactement 150 km en 2 h 30 min.", "À 80 km/h, règle la durée pour parcourir 100 km.", "Trouve deux réglages différents qui font 90 km."],
-play(box, onWin) {
-let k = 6, t = 60, step = 0; const found = new Set();
-const v = () => 10 * k, d = () => (v() * t) / 60;
-const draw = () => {
-const x0 = 26, w = 266, D = d(), xc = x0 + Math.min(w, (w * D) / 200);
-let g = '<rect x="' + x0 + '" y="34" width="' + w + '" height="22" rx="4" class="f-soft"/><line x1="' + x0 + '" y1="45" x2="' + (x0 + w) + '" y2="45" class="f-on" stroke-dasharray="12 8" stroke-width="2"/>';
-for (let km = 0; km <= 200; km += 50) { const x = x0 + (w * km) / 200; g += '<line x1="' + x + '" y1="56" x2="' + x + '" y2="62" class="f-line"/><text x="' + x + '" y="76" class="f-txt" text-anchor="middle" font-size="10">' + km + " km</text>"; }
-g += '<rect x="' + (xc - 15).toFixed(1) + '" y="18" width="30" height="14" rx="4" class="f-fill"/><circle cx="' + (xc - 8).toFixed(1) + '" cy="33" r="3.5" class="f-dot"/><circle cx="' + (xc + 8).toFixed(1) + '" cy="33" r="3.5" class="f-dot"/>';
-const hm = Math.floor(t / 60) + " h " + two(t % 60) + " min";
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 82" role="img" aria-label="voiture après ${dec(D)} km">${g}</svg>
-            ${actStepper("Vitesse (km/h)", v(), "v")}${actStepper("Durée (min)", t, "t")}
-            <div class="act-out">Durée : ${hm} = <b>${dec(t / 60)} h</b><br>Distance : d = v · t = ${v()} · ${dec(t / 60)} = <b>${dec(D)} km</b></div>`;
-actBindStepper(box, "v", () => v(), (x) => { k = Math.round(x / 10); draw(); check(); }, 10, 130);
-box.querySelectorAll('[data-st="v"]').forEach((b) => (b.onclick = () => { k = Math.max(1, Math.min(13, k + +b.dataset.d)); draw(); check(); }));
-box.querySelectorAll('[data-st="t"]').forEach((b) => (b.onclick = () => { t = Math.max(15, Math.min(240, t + 15 * +b.dataset.d)); draw(); check(); }));
-};
-const check = () => {
-const D = d();
-if (step === 0 && t === 150 && D === 150) { onWin(0, "2 h 30 min = 2,5 h ; 150 ÷ 2,5 = 60 km/h."); step = 1; }
-else if (step === 0 && D === 150) $hint(box, "150 km, c'est bien, mais en 2 h 30 min exactement.");
-else if (step === 1 && v() === 80 && D === 100) { onWin(1, "t = 100 ÷ 80 = 1,25 h = 1 h 15 min = 75 min."); step = 2; }
-else if (step === 2 && D === 90) { found.add(v() + "|" + t); if (found.size >= 2) { onWin(2, "Plusieurs réglages donnent 90 km : si la vitesse double, la durée est divisée par deux (ex. 60 km/h en 1 h 30, 90 km/h en 1 h)."); step = 3; } else $hint(box, "Bien : " + v() + " km/h pendant " + t + " min. Trouves-en un autre."); }
-};
-draw();
-},
-},
-
-
-gquot: {
-
-retiens: { regle: "Masse volumique : \\(\\rho = \\frac{m}{V}\\), donc \\(m = \\rho \\cdot V\\) et \\(V = \\frac{m}{\\rho}\\). Avant de calculer, on met les unités d'accord (g et cm³).", exemple: ["Or : \\(19{,}3\\ \\text{g/cm}^3\\). 6 cm³ pèsent \\(19{,}3 \\cdot 6 = 115{,}8\\ \\text{g}\\).", "Glace : \\(0{,}92\\ \\text{g/cm}^3\\). Un glaçon de 46 g : \\(V = 46 : 0{,}92 = 50\\ \\text{cm}^3\\)."] },
-predict: { q: "Qu'est-ce qui pèse le plus : 1 kg de plomb ou 1 kg de plumes ?", choices: ["Le plomb", "Les plumes", "C'est pareil"], good: 2,
-why: "Les deux pèsent 1 kg ! Les plumes prennent beaucoup plus de place : leur masse volumique est bien plus petite." },
-defis: ["Fabrique un bloc d'or de plus de 100 g avec le moins de cm³ possible.", "Avec de l'aluminium, approche au mieux la masse d'un seul cm³ d'or (19,3 g).", "Un glaçon pèse 46 g : trouve son volume."],
-play(box, onWin) {
-const MAT = [["or", 19.3], ["fer", 7.9], ["aluminium", 2.7], ["glace", 0.92], ["bois", 0.6]];
-let mi = 0, V = 3, step = 0;
-const draw = () => {
-const [nom, rho] = MAT[mi], m = +(rho * V).toFixed(2), c = 10, cols = 12, sz = 22;
-let g = "";
-for (let i = 0; i < Math.min(V, 60); i++) { const r = Math.floor(i / cols), q = i % cols; g += '<rect x="' + (12 + q * (sz + 3)) + '" y="' + (6 + r * (sz + 3)) + '" width="' + sz + '" height="' + sz + '" rx="3" class="f-fill" opacity="' + Math.min(1, 0.25 + rho / 20).toFixed(2) + '"/>'; }
-const H = 12 + Math.ceil(Math.min(V, 60) / cols) * (sz + 3);
-box.innerHTML = `<div class="seg act-mat">${MAT.map((x, i) => `<button type="button" data-i="${i}" aria-pressed="${i === mi}">${x[0]}</button>`).join("")}</div>
-            <div class="small muted">1 cm³ ${nom === "or" ? "d'" : "de "}${nom} pèse ${dec(rho)} g · chaque carré = 1 cm³</div>
-            <svg class="fig" viewBox="0 0 ${svgW} ${H}" role="img" aria-label="${V} centimètres cubes">${g}</svg>
-            ${actStepper("Volume (cm³)", V, "V")}
-            <div class="act-out">m = ρ · V = ${dec(rho)} · ${V} = <b>${dec(m)} g</b></div>`;
-box.querySelectorAll(".act-mat button").forEach((b) => (b.onclick = () => { mi = +b.dataset.i; draw(); check(); }));
-actBindStepper(box, "V", () => V, (x) => { V = x; draw(); check(); }, 1, 60);
-};
-const check = () => {
-const [nom, rho] = MAT[mi], m = rho * V;
-if (step === 0 && nom === "or" && V === 6) { onWin(0, "5 cm³ d'or pèsent 96,5 g, 6 cm³ pèsent 115,8 g : il faut 6 cm³."); step = 1; }
-else if (step === 0 && nom === "or" && V > 6) $hint(box, "Plus de 100 g, oui… mais avec moins de cm³ ?");
-else if (step === 1 && nom === "aluminium" && V === 7) { onWin(1, "7 cm³ d'aluminium pèsent 18,9 g : il faut environ 7 fois plus d'aluminium que d'or pour la même masse."); step = 2; }
-else if (step === 2 && nom === "glace" && Math.abs(m - 46) < 1e-9) { onWin(2, "V = m ÷ ρ = 46 ÷ 0,92 = 50 cm³."); step = 3; }
-};
-draw();
-},
-},
-});
-
-
-DYN.vitesse = {
-min: 0, max: 3, step: 0.25, start: 1.5,
-label: (x) => "durée " + dec(x) + " h = " + Math.floor(x) + " h " + two(Math.round((x % 1) * 60)) + " min · distance " + dec(80 * x) + " km",
-render(x) {
-const W = 330, H = 176, gx = (t) => 40 + t * 90, gy = (d) => 150 - d * 0.5, D = 80 * x;
-let g = '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3.2) + '" y2="' + gy(0) + '" class="f-line"/><line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(0) + '" y2="' + gy(260) + '" class="f-line"/>';
-for (let t = 1; t <= 3; t++) g += '<text x="' + gx(t) + '" y="' + (gy(0) + 14) + '" class="f-txt" text-anchor="middle" font-size="11">' + t + " h</text>";
-for (let d = 80; d <= 240; d += 80) g += '<line x1="' + gx(0) + '" y1="' + gy(d) + '" x2="' + gx(3) + '" y2="' + gy(d) + '" class="f-grid"/><text x="' + (gx(0) - 4) + '" y="' + (gy(d) + 4) + '" class="f-txt" text-anchor="end" font-size="11">' + d + "</text>";
-g += '<text x="' + (gx(0) + 4) + '" y="' + (gy(260) + 2) + '" class="f-txt" font-size="11">distance (km)</text>';
-g += '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3) + '" y2="' + gy(240) + '" class="f-line" stroke-dasharray="4 3"/>';
-g += '<line x1="' + gx(x) + '" y1="' + gy(0) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1.5"/><line x1="' + gx(0) + '" y1="' + gy(D) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1" stroke-dasharray="2 2"/>';
-g += '<circle cx="' + gx(x) + '" cy="' + gy(D) + '" r="5" class="f-dot"/>';
-g += '<text x="' + Math.min(gx(x) + 8, 250) + '" y="' + (gy(D) - 8) + '" class="f-accent f-txt" font-size="13">' + dec(D) + " km</text>";
-return '<svg class="fig" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="distance parcourue à 80 km/h en fonction de la durée">' + g + "</svg>";
-},
-};
-if (typeof LESSON_FIGS !== "undefined") LESSON_FIGS.vitesse = () => '<p class="small muted">Une voiture roule à 80 km/h. Fais glisser la durée : chaque heure ajoute 80 km.</p>' + dynHtml("vitesse");
-})();
 
 
 
 
 (function () {
-const R2 = {
-litelab: ["Écrire une expression littérale", "Une lettre remplace un nombre qu'on ne connaît pas, ou n'importe quel nombre.",
-"Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » commence par « le triple de » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » commence par « la somme » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\). Avec \\(n\\) entier : \\(2n\\) est pair, \\(2n + 1\\) est impair, \\(n\\) et \\(n + 1\\) sont consécutifs.",
-["Le double de \\(x\\), diminué de 7 : \\(2x - 7\\).", "Le carré de la somme de \\(a\\) et \\(b\\) : \\((a + b)^2\\).", "Périmètre d'un rectangle \\(x\\) sur \\(x + 3\\) : \\(2x + 2(x + 3) = 4x + 6\\)."],
-"Sans parenthèses, la multiplication passe avant l'addition : \\(3x + 5\\) n'est pas \\(3(x + 5)\\)."],
-valnum: ["Calculer la valeur d'une expression", "Remplacer une lettre par un nombre, c'est substituer.",
-"On remplace chaque lettre par sa valeur, entre parenthèses si elle est négative. Puis on respecte les priorités : puissances, puis multiplications et divisions, puis additions et soustractions.",
-["\\(3x^2 - 2x\\) pour \\(x = -2\\) : \\(3 \\cdot (-2)^2 - 2 \\cdot (-2) = 12 + 4 = 16\\).", "\\(a^2 - 3ab\\) pour \\(a = -1\\), \\(b = 2\\) : \\(1 + 6 = 7\\)."],
-"\\((-2)^2 = 4\\), mais \\(-2^2 = -4\\) : sans parenthèses, le carré ne porte que sur 2."],
-reduire: ["Réduire une expression", "Réduire, c'est regrouper les termes semblables.",
-"Deux termes sont semblables s'ils ont exactement la même partie littérale (mêmes lettres, mêmes exposants). On additionne leurs coefficients. On ordonne ensuite du plus grand exposant au plus petit.",
-["\\(5x + 3 - 2x + 7 = 3x + 10\\).", "\\(3x^2 - 5x + 2x^2 + 7x = 5x^2 + 2x\\).", "\\(2xy + 3x - xy = xy + 3x\\)."],
-"\\(x\\) et \\(x^2\\) ne sont pas semblables : \\(3x + 2x^2\\) ne se réduit pas, et \\(x^2 + x^2 = 2x^2\\) (pas \\(x^4\\))."],
-monomes: ["Multiplier des monômes", "Un monôme est un produit d'un nombre (le coefficient) et de lettres.",
-"Pour multiplier des monômes, on multiplie les coefficients entre eux, puis les lettres entre elles : pour une même lettre, on additionne les exposants. Une lettre sans exposant a l'exposant 1. Pour une puissance, chaque facteur est élevé à cette puissance.",
-["\\(3x \\cdot 4x = 12x^2\\).", "\\(2x^3 \\cdot 5x^2 = 10x^5\\).", "\\((-3x^2)^2 = 9x^4\\)."],
-"On additionne les exposants quand on multiplie : \\(x^2 \\cdot x^3 = x^5\\), pas \\(x^6\\)."],
-parenth: ["Supprimer des parenthèses", "Le signe devant une parenthèse décide de ce qui arrive aux termes à l'intérieur.",
-"Précédée de « + », une parenthèse disparaît sans rien changer. Précédée de « − », elle disparaît et chaque terme à l'intérieur change de signe. Avec des crochets, on commence par l'intérieur.",
-["\\(x + (3 - 2x) = x + 3 - 2x = -x + 3\\).", "\\(x - (3 - 2x) = x - 3 + 2x = 3x - 3\\).", "\\(-(4x - 7 + y) = -4x + 7 - y\\)."],
-"Le « − » change le signe de <b>tous</b> les termes, pas seulement du premier."],
-distrib: ["Développer", "Développer, c'est transformer un produit en somme.",
-"Simple distributivité : \\(k(a + b) = ka + kb\\). Double distributivité : chaque terme de la première parenthèse multiplie chaque terme de la deuxième, \\((a + b)(c + d) = ac + ad + bc + bd\\). On réduit ensuite.",
-["\\(3(2x - 5) = 6x - 15\\).", "\\((x + 2)(x - 5) = x^2 - 5x + 2x - 10 = x^2 - 3x - 10\\).", "\\(2x(4x^2 + x - 3) = 8x^3 + 2x^2 - 6x\\)."],
-"Dans \\((x + 2)(x - 5)\\), il y a 4 produits : n'oublie pas les produits « croisés »."],
-idrem: ["Identités remarquables", "Trois produits reviennent si souvent qu'on les connaît par cœur.",
-"\\((a + b)^2 = a^2 + 2ab + b^2\\). \\((a - b)^2 = a^2 - 2ab + b^2\\). \\((a + b)(a - b) = a^2 - b^2\\). Le terme du milieu, \\(2ab\\), s'appelle le double produit.",
-["\\((x + 3)^2 = x^2 + 6x + 9\\).", "\\((2x - 5)^2 = 4x^2 - 20x + 25\\).", "\\((x + 4)(x - 4) = x^2 - 16\\)."],
-"\\((x + 3)^2\\) n'est pas \\(x^2 + 9\\) : il manque le double produit \\(6x\\)."],
-factor: ["Factoriser", "Factoriser, c'est transformer une somme en produit : le contraire de développer.",
-"Mise en évidence : on cherche le facteur commun (nombre, lettre ou parenthèse) et on l'écrit devant, \\(ka + kb = k(a + b)\\). Sinon, on reconnaît une identité : \\(a^2 - b^2 = (a - b)(a + b)\\), \\(a^2 + 2ab + b^2 = (a + b)^2\\). Factoriser au maximum : on continue tant qu'un facteur se factorise encore. On vérifie toujours en développant.",
-["\\(6x + 9 = 3(2x + 3)\\).", "\\(x^2 - 25 = (x - 5)(x + 5)\\).", "\\(2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)\\)."],
-"Dans \\(3x(2x + 1) - (2x + 1)\\), le deuxième terme vaut \\(-1 \\cdot (2x + 1)\\) : il reste \\(-1\\), donc \\((2x + 1)(3x - 1)\\)."],
-};
-for (const [id, v] of Object.entries(R2)) LESSONS[id] = L_(...v);
+if (typeof VARX === "undefined" || typeof solsetSpec === "undefined") return;
+const pk = (a) => a[Math.floor(R.rand() * a.length)];
+const ri = (a, b) => R.int(a, b);
+const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const F = (n, d = 1) => { if (d < 0) { n = -n; d = -d; } const g = g2(n, d) || 1; return [n / g, d / g]; };
+const fT = (x) => (x[0] < 0 ? "-" : "") + (x[1] === 1 ? Math.abs(x[0]) : "\\frac{" + Math.abs(x[0]) + "}{" + x[1] + "}");
+const fC = (x) => (x[1] === 1 ? String(x[0]) : x[0] + "/" + x[1]);
+const fv = (x) => x[0] / x[1];
+const sg = (v) => (v < 0 ? " - " + -v : " + " + v);
+const lin = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b ? sg(b) : "");
+const D = (v) => String(Math.round(v * 1e6) / 1e6).replace(".", "{,}").replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}");
+const TR = (v, m) => ({ v, m });
+const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: (o.traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9), ctx: o.ctx, co: [12] }; if (o.canon) x.canon = o.canon; if (o.shownOk) x.shownOk = true; return x; };
+const QS = (q, ivs, sol, o = {}) => ({ q, spec: solsetSpec(ivs), sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: SolSet.show(ivs, false) });
+const QX = (q, expr, sol, o = {}) => ({ q, spec: { kind: "expr", expr }, sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: o.canon || expr });
+const GSS = (ask, ivs, sol) => ({ ask, spec: solsetSpec(ivs), sol });
+const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
+const hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
+for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return Object.assign(q, { co: [12] }); } return null; };
+const L12 = {}, T12 = {}, C12L = {};
+const add = (id, lv, fns) => { (L12[id] = L12[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q) { q.co = [12]; return q; } } return GEN[id](lv); }; };
 
-const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
-const nb = (v) => String(+(+v).toFixed(3)).replace(".", ",").replace("-", "−");
-const term = (c, l, first) => { const s = c < 0 ? (first ? "−" : " − ") : first ? "" : " + "; const a = Math.abs(c); return s + (l ? (a === 1 ? "" : a) + l : a); };
-const poly = (ts) => { const f = ts.filter(([c]) => c !== 0); return f.length ? f.map(([c, l], i) => term(c, l, i === 0)).join("") : "0"; };
 
-Object.assign(ACTIVE, {
+const troisFractions = () => { for (let t = 0; t < 60; t++) { const [d1, d2, d3] = pk([[2, 3, 4], [3, 4, 6], [2, 5, 10], [4, 6, 3], [2, 3, 6], [3, 5, 15]]), b = ri(1, 4), c = R.nz(-3, 3), e = ri(1, 3), k = ri(1, 2);
 
-litelab: {
+const L = (d1 * d2 * d3) / g2(d1 * d2, d3) / (g2(d1, d2) || 1), m = [d1, d2, d3].reduce((a, x) => (a * x) / g2(a, x)); const A = m / d1 - m / d2 - (e * m) / d3, B = k * m + (c * m) / d3 - (b * m) / d2; void L; if (A === 0) continue; const x = F(B, A); if (x[1] > 12 || Math.abs(x[0]) > 40 || x[1] === 1 && R.rand() < 0.5) continue;
+return Qv("Résous : " + M("\\frac{x}{" + d1 + "} - \\frac{x - " + b + "}{" + d2 + "} = " + k + " + \\frac{" + lin(e, c) + "}{" + d3 + "}") + " (valeur exacte).", fv(x),
+"Dénominateur commun " + M(m) + " : " + M((m / d1) + "x - " + (m / d2) + "(x - " + b + ") = " + k * m + " + " + (m / d3) + "(" + lin(e, c) + ")") + " ; " + M((m / d1 - m / d2) + "x + " + (b * m) / d2 + " = " + (k * m + (c * m) / d3) + sg((e * m) / d3).replace(/^ \+ /, " + ") + "x") + " ; " + M(A + "x = " + B) + ", " + M("x = " + fT(x)) + ".",
+{ ctx: "trois-fractions", canon: fC(x), guide: [GS("Dénominateur commun ?", m, M(m) + "."), GS("Après multiplication par " + M(m) + " et réduction : coefficient de " + M("x") + " (tout à gauche) ?", A, M(A) + "."), GS("Solution ?", fv(x), M(fT(x)) + ".")],
+traps: [TR(fv(F(B + 2 * (b * m) / d2, A)), "Le « − » devant la fraction porte sur tout le numérateur : " + M("-(x - " + b + ") = -x + " + b) + "."), TR(fv(F(B - k * m + k, A)), "Le " + k + " est aussi multiplié par " + m + ".")] }); } return null; };
+const reservoirFrac = () => { for (let t = 0; t < 40; t++) { const [p, q] = pk([[3, 4], [2, 3], [3, 5], [5, 8], [1, 2]]), [r, s] = pk([[7, 8], [5, 6], [4, 5], [9, 10], [3, 4]]); const d = F(r * q - p * s, q * s); if (d[0] <= 0) continue; const V = d[1] * ri(2, 12) * 10, add = (V * d[0]) / d[1]; if (!Number.isInteger(add) || V > 2000) continue;
+const [obj, u] = pk([["Une citerne", "L"], ["Un réservoir de mazout", "L"], ["Une cuve à vin", "L"]]);
+return Qv(obj + " est remplie aux " + M("\\frac{" + p + "}{" + q + "}") + ". On y ajoute " + M(D(add)) + " " + u + " : elle est alors remplie aux " + M("\\frac{" + r + "}{" + s + "}") + ". Quelle est sa contenance (en " + u + ") ?", V,
+"Avec " + M("x") + " la contenance : " + M("\\frac{" + p + "}{" + q + "}x + " + add + " = \\frac{" + r + "}{" + s + "}x") + ", donc " + M(fT(d) + "x = " + add) + " et " + M("x = " + D(V)) + " " + u + ".",
+{ ctx: "reservoir-frac", guide: [GS("Fraction de la cuve que représentent les " + D(add) + " " + u + " ajoutés (" + M("\\frac{" + r + "}{" + s + "} - \\frac{" + p + "}{" + q + "}") + ") ?", fv(d), M(fT(d)) + "."), GS("Contenance ?", V, M(add + " : " + fT(d) + " = " + D(V)) + " " + u + ".")],
+traps: [TR(add * s / r, "Les " + add + " " + u + " ne remplissent que la DIFFÉRENCE des deux fractions.")] }); } return null; };
+const echangePieces = () => { for (let t = 0; t < 40; t++) { const [a, b] = pk([[2, 5], [1, 2], [2, 5], [1, 5], [5, 10]]), n = ri(20, 150), S = (n * a * b) / (b - a); if (!Number.isInteger(S) || S % b || S > 2000) continue;
+return Qv("On échange une somme d'argent en pièces de " + M(a) + " CHF contre des pièces de " + M(b) + " CHF. On a alors " + M(n) + " pièces de moins. Quelle est cette somme (en CHF) ?", S,
+"Avec " + M("x") + " la somme : " + M((a === 1 ? "x" : "\\frac{x}{" + a + "}") + " - \\frac{x}{" + b + "} = " + n) + ", soit " + M("\\frac{" + (b - a) + "x}{" + a * b + "} = " + n) + " et " + M("x = " + D(S)) + " CHF (" + S / a + " pièces de " + a + ", " + S / b + " pièces de " + b + ").",
+{ ctx: "echange-pieces", guide: [GS("Équation " + M((a === 1 ? "x" : "\\frac{x}{" + a + "}") + " - \\frac{x}{" + b + "} = " + n) + " : coefficient de " + M("x") + " (fraction) ?", (b - a) / (a * b), M("\\frac{1}{" + a + "} - \\frac{1}{" + b + "} = \\frac{" + (b - a) + "}{" + a * b + "}") + "."), GS("Somme ?", S, M(D(S)) + " CHF.")],
+traps: [TR(n * (b - a), "Chaque pièce de " + b + " CHF remplace " + b / a + " pièces de " + a + " CHF : pose une équation."), TR(n * a * b, "On divise par " + (b - a) + ".")] }); } return null; };
+const perpendiculaire = () => { for (let t = 0; t < 40; t++) { const m = pk([2, -2, 3, -3, 4, -4, F(1, 2), F(-1, 2), F(2, 3), F(-2, 3), F(3, 2), F(-3, 2)].map((x) => (Array.isArray(x) ? x : F(x)))), h = R.nz(-5, 5), P = [R.nz(-6, 6), R.nz(-5, 5)], mp = F(-m[1], m[0]);
+const bb = F(P[1] * mp[1] - mp[0] * P[0], mp[1]); if (Math.abs(bb[0] / bb[1]) > 12 || bb[1] > 3) continue;
+const mT = fT(m), mpT = fT(mp), e = "(" + mp[0] + "/" + mp[1] + ")*x+(" + bb[0] + "/" + bb[1] + ")", show = (mpT === "1" ? "" : mpT === "-1" ? "-" : mpT) + "x" + (bb[0] ? (bb[0] < 0 ? " - " + fT([-bb[0], bb[1]]) : " + " + fT(bb)) : "");
+return QX("Écris l'expression de la fonction affine dont la droite est perpendiculaire à celle de " + M("g(x) = " + (mT === "1" ? "" : mT === "-1" ? "-" : mT) + "x" + sg(h)) + " et passe par " + M("P(" + P[0] + " \\,;\\, " + P[1] + ")") + ".", e,
+"Droites perpendiculaires : pentes de produit " + M("-1") + ", donc " + M("m = " + mpT) + ". " + M(P[1] + " = " + mpT + " \\cdot (" + P[0] + ") + h") + " donne " + M("h = " + fT(bb)) + " : " + M("f(x) = " + show) + ".",
+{ ctx: "perpendiculaire", canon: show.replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2"), guide: [GS("Pente de la perpendiculaire ?", fv(mp), M(mpT) + " (" + M(mT + " \\cdot " + (mp[0] < 0 ? "\\left(" + mpT + "\\right)" : mpT) + " = -1") + ")."), GS("Ordonnée à l'origine ?", fv(bb), M(fT(bb)) + "."), { ask: "Expression de " + M("f(x)"), spec: { kind: "expr", expr: e }, sol: M(show) + "." }],
+traps: [{ e: "(" + m[0] + "/" + m[1] + ")*x+(" + (P[1] * m[1] - m[0] * P[0]) + "/" + m[1] + ")", m: "Ça, c'est la PARALLÈLE (même pente) ; la perpendiculaire a la pente " + M("-\\frac{1}{m}") + "." }] }); } return null; };
+const trapezeFormule = () => { const [f, v, e, sol, c] = pk([["S = \\frac{(a + c) \\cdot h}{2}", "c", "2*s/h-a", "c = \\frac{2S}{h} - a", "trapeze-formule"], ["S = \\frac{(a + c) \\cdot h}{2}", "h", "2*s/(a+c)", "h = \\frac{2S}{a + c}", "trapeze-formule"], ["E = m g h + \\frac{m v^2}{2}", "h", "(e-m*v^2/2)/(m*g)", "h = \\frac{E - \\frac{mv^2}{2}}{mg}", "energie-formule"], ["C = k(1 + t)^2", "t", "sqrt(c/k)-1", "t = \\sqrt{\\frac{C}{k}} - 1", "interets-formule"]]);
+return Object.assign(QX("Dans la formule " + M(f) + ", exprime " + M(v) + " en fonction des autres lettres. (Écris par exemple « " + v + " = … » ou seulement l'expression ; toutes les grandeurs sont positives.)", e, M(sol) + ".",
+{ ctx: c, guide: [{ ask: "Expression de " + M(v), spec: { kind: "expr", expr: e, pos: true }, sol: M(sol) + "." }] }), { spec: { kind: "expr", expr: e, pos: true } }); };
+const chiffres3 = () => { for (let t = 0; t < 40; t++) { const u = ri(1, 9), k = ri(1, 3), dd = ri(-1, 2), d = k * u + dd; if (d < 1 || d > 9 || d === u) continue; const N = 10 * d + u, diff = 9 * (d - u);
+return Qv("Un nombre de deux chiffres est tel que son chiffre des dizaines vaut " + (k === 1 ? "celui des unités" : (k === 2 ? "le double de" : "le triple de") + " celui des unités") + (dd ? (dd > 0 ? " augmenté de " + dd : " diminué de " + -dd) : "") + ". Si on permute ses deux chiffres, le nombre " + (diff > 0 ? "diminue" : "augmente") + " de " + M(Math.abs(diff)) + ". Quel est ce nombre ?", N,
+"Avec " + M("d") + " et " + M("u") + " : " + M("d = " + (k === 1 ? "" : k) + "u" + (dd ? sg(dd) : "")) + " et " + M("(10d + u) - (10u + d) = 9(d - u) = " + diff) + ", donc " + M("d - u = " + (d - u)) + " ; " + M("u = " + u) + ", " + M("d = " + d) + " : le nombre est " + M(N) + ".",
+{ ctx: "chiffres3", guide: [GS("Que vaut " + M("d - u") + " ?", d - u, M(diff + " : 9 = " + (d - u)) + "."), GS("Chiffre des unités ?", u, M(u) + "."), GS("Nombre ?", N, M(N) + ".")], traps: [TR(10 * u + d, "C'est le nombre permuté.")] }); } return null; };
+const ineqFrac2 = () => { for (let t = 0; t < 60; t++) { const [d1, d2] = pk([[3, 4], [2, 3], [4, 6], [3, 5], [2, 5]]), b = R.nz(-4, 4), c = ri(1, 3), e = R.nz(-4, 4), r = F(R.nz(-3, 3), pk([1, 2])), m = (d1 * d2) / g2(d1, d2), A = m / d1 - (c * m) / d2, Bn = r[0] * m - b * (m / d1) * r[1] + e * (m / d2) * r[1]; if (A === 0 || Math.abs(A) === 1 && R.rand() < 0.3) continue;
+const x = F(Bn, A * r[1]), op = pk(["\\ge", "<"]), flip = A < 0, finalOp = (op === "<") !== flip ? "<" : ">", strict = op === "<", ivs = finalOp === "<" ? [[-Infinity, false, fv(x), !strict]] : [[fv(x), !strict, Infinity, false]]; if (x[1] > 12 || Math.abs(x[0]) > 40) continue;
+return QS("Résous " + M("\\frac{" + lin(1, b) + "}{" + d1 + "} - \\frac{" + lin(c, e) + "}{" + d2 + "} " + op + " " + fT(r)) + ". Donne l'ensemble des solutions (intervalle ; fraction acceptée).", ivs,
+"On multiplie par " + M(m) + " (positif, le sens ne change pas) : " + M((m / d1) + "(" + lin(1, b) + ") - " + (m / d2) + "(" + lin(c, e) + ") " + op + " " + fT(F(r[0] * m, r[1]))) + ", donc " + M(A + "x " + op + " " + fT(F(Bn, r[1]))) + (flip ? " ; on divise par " + M(A) + ", négatif : le sens change" : "") + " : " + M(SolSet.show(ivs, true)) + ".",
+{ ctx: "ineq-frac2", guide: [GS("Dénominateur commun ?", m, M(m) + "."), GS("Coefficient de " + M("x") + " après réduction ?", A, M(A) + "."), GSS("Solutions ?", ivs, M(SolSet.show(ivs, true)) + ".")],
+traps: [{ spec: solsetSpec(finalOp === "<" ? [[fv(x), !strict, Infinity, false]] : [[-Infinity, false, fv(x), !strict]]), m: flip ? "On divise par un nombre négatif : le sens de l'inégalité change." : "Le sens ne change que si on multiplie ou divise par un nombre négatif." }] }); } return null; };
+const zeroFrac2 = () => { for (let t = 0; t < 40; t++) { const [d1, d2] = pk([[5, 2], [3, 4], [6, 4], [3, 2], [5, 3]]), a = ri(1, 4), b = R.nz(-5, 5), c = ri(1, 3), e = R.nz(-4, 4), s0 = pk([1, -1]), m = (d1 * d2) / g2(d1, d2), A = (a * m) / d1 + (s0 * c * m) / d2, B = (b * m) / d1 + (s0 * e * m) / d2; if (A === 0) continue; const z = F(-B, A); if (z[1] === 1 && R.rand() < 0.6 || z[1] > 15) continue;
+return Qv("Détermine le zéro de " + M("f(x) = \\frac{" + lin(a, b) + "}{" + d1 + "} " + (s0 > 0 ? "+" : "-") + " \\frac{" + lin(c, e) + "}{" + d2 + "}") + " (fraction acceptée).", fv(z),
+M("f(x) = 0 \\iff " + (m / d1) + "(" + lin(a, b) + ") " + (s0 > 0 ? "+" : "-") + " " + (m / d2) + "(" + lin(c, e) + ") = 0 \\iff " + A + "x" + sg(B) + " = 0 \\iff x = " + fT(z)) + ".",
+{ ctx: "zero-frac2", canon: fC(z), guide: [GS("On multiplie par le dénominateur commun : lequel ?", m, M(m) + "."), GS("Coefficient de " + M("x") + " ?", A, M(A) + "."), GS("Zéro ?", fv(z), M(fT(z)) + ".")], traps: [TR(fv(F(B, A)), "Le zéro de " + M("Ax + B") + " est " + M("-\\frac{B}{A}") + ".")] }); } return null; };
+const doubleFrac = () => { for (let t = 0; t < 40; t++) { const a = ri(2, 5), b = pk([-1, -2, -3, 2, 3]), d = pk([2, 3, 4, 5]), lo = R.nz(-3, 2), hi = lo + ri(1, 3);
+const x1 = F(lo * d - a, b), x2 = F(hi * d - a, b); if (x1[1] > 6 || x2[1] > 6) continue; const neg = b < 0, ivs = neg ? [[fv(x2), false, fv(x1), true]] : [[fv(x1), true, fv(x2), false]];
+return QS("Résous " + M(lo + " \\le \\dfrac{" + a + sg(b).replace(/ ([+-]) (\d+)$/, " $1 $2x").replace(/x$/, "x") + "}{" + d + "} < " + hi) + ". Donne l'ensemble des solutions (intervalle ; fraction acceptée).", ivs,
+"On multiplie par " + M(d) + " : " + M(lo * d + " \\le " + a + sg(b) + "x < " + hi * d) + " ; on soustrait " + M(a) + " : " + M((lo * d - a) + " \\le " + b + "x < " + (hi * d - a)) + " ; on divise par " + M(b) + (neg ? " (négatif : les sens changent)" : "") + " : " + M(SolSet.show(ivs, true)) + ".",
+{ ctx: "double-frac", guide: [GS("Borne de gauche pour " + M(b + "x") + " ?", lo * d - a, M(lo * d - a) + "."), GSS("Solutions ?", ivs, M(SolSet.show(ivs, true)) + ".")], traps: neg ? [{ spec: solsetSpec([[fv(x2), true, fv(x1), false]]), m: "On divise par un nombre négatif : les sens des inégalités changent, la borne comprise passe de l'autre côté." }] : [] }); } return null; };
 
-retiens: { regle: "Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\).", exemple: ["Machine A « × 3, puis + 5 » : \\(3x + 5\\) ; 5 donne 20.", "Machine B « + 5, puis × 3 » : \\(3(x + 5) = 3x + 15\\) ; 5 donne 30.", "Toujours \\(B - A = 3x + 15 - (3x + 5) = 10\\)."] },
-predict: { q: "« Le triple de la somme de x et 5 » s'écrit…", choices: ["3x + 5", "3(x + 5)"], good: 1, why: "La phrase commence par « le triple de… » : c'est l'opération qu'on fait en dernier. On calcule d'abord la somme x + 5, puis on la triple. Il faut des parenthèses." },
-defis: ["Voici la machine A : « × 3, puis + 5 ». Trouve le nombre qui donne 20.", "Voici la machine B : « + 5, puis × 3 ». Trouve le nombre qui donne 30.", "Compare les deux machines : essaie trois nombres. Que vaut toujours B − A ?"],
-play(box, onWin) {
-let n = 2, step = 0; const seen = new Set();
 
-const draw = () => {
-const A = 3 * n + 5, B = 3 * (n + 5);
-const mA = `<div class="act-out"><b>Machine A</b> <span class="small muted">(× 3, puis + 5)</span><br>3 · ${nb(n)} + 5 = <b>${nb(A)}</b></div>`;
-const mB = `<div class="act-out"><b>Machine B</b> <span class="small muted">(+ 5, puis × 3)</span><br>(${nb(n)} + 5) · 3 = <b>${nb(B)}</b></div>`;
-const body = step === 0 ? mA + '<div class="small muted">La machine A s\'écrit 3n + 5.</div>'
-: step === 1 ? mB + '<div class="small muted">Nouvelle machine : on ajoute 5 <b>d\'abord</b>. Elle s\'écrit 3(n + 5).</div>'
-: mA + mB + `<div class="act-out">B − A = ${nb(B)} − ${nb(A)} = <b>${nb(B - A)}</b></div><div class="small muted">Essais : ${seen.size} sur 3</div>`;
-box.innerHTML = actStepper("Nombre choisi", n, "n") + body;
-actBindStepper(box, "n", () => n, (v) => { n = v; seen.add(v); draw(); check(); }, -10, 20);
-};
-const check = () => {
-if (step === 0 && 3 * n + 5 === 20) { onWin(0, "n = 5 : 3 · 5 + 5 = 20."); step = 1; seen.clear(); draw(); }
-else if (step === 1 && 3 * (n + 5) === 30) { onWin(1, "n = 5 : (5 + 5) · 3 = 30. Même nombre de départ que pour A, mais pas le même résultat : l'ordre des opérations compte."); step = 2; seen.clear(); draw(); }
-else if (step === 2 && seen.size >= 3) { onWin(2, "B − A vaut toujours 10 : 3(n + 5) − (3n + 5) = 3n + 15 − 3n − 5 = 10. Le calcul littéral le prouve pour tous les nombres."); step = 3; }
-};
-draw();
-},
-},
+add("eq1", 1, [old("eq1", 2, ["moins-paren", "parentheses", "erreur"]), old("eq1", 2, ["decimaux"]), old("eq1", 2, ["carres-simples"]), old("eq1", 2, ["impossible", "indeterminee"])]);
+add("eq1", 2, [old("eq1", 3, ["paren3"]), old("eq1", 3, ["decparen"]), old("eq1", 2, ["carres-elimines"]), old("eq1", 3, ["lit-a", "lit-b"])]);
+add("eq1", 3, [old("eq1", 3, ["dec-deuxparen"]), old("eq1", 3, ["carres-deux", "identites"]), old("eq1", 3, ["lit-c", "lit-d", "lit-e"]), old("eq1", 3, ["parametre"])]);
+T12.eq1 = [["Parenthèses, « − » devant une parenthèse (ax + b = cx + d)", ["moins-paren", "parentheses", "paren3", "erreur"]], ["Coefficients décimaux", ["decimaux", "decparen", "dec-deuxparen"]], ["Carrés qui s'éliminent, identités", ["carres-simples", "carres-elimines", "carres-deux", "identites"]], ["Équation impossible ou indéterminée", ["impossible", "indeterminee"]], ["Équations littérales, paramètre", ["lit-a", "lit-b", "lit-c", "lit-d", "lit-e", "parametre"]]];
+C12L.eq1 = ["Parenthèses, décimaux, carrés qui s'éliminent", "Trois parenthèses, décimaux, littérales simples", "Deux parenthèses décimales, identités, littérales, paramètre"];
+add("eqfrac", 1, [old("eqfrac", 2, ["croix", "xdeuxcotes"]), old("eqfrac", 2, ["deuxfractions"]), old("eqfrac", 2, ["troupeau"])]);
+add("eqfrac", 2, [old("eqfrac", 3, ["deuxnumerateurs", "sommefractions"]), reservoirFrac, old("eqfrac", 3, ["erreur"])]);
+add("eqfrac", 3, [troisFractions, old("eqfrac", 3, ["sommefractions"]), reservoirFrac, old("eqfrac", 3, ["erreur"])]);
+T12.eqfrac = [["Une fraction de chaque côté (produit en croix)", ["croix", "xdeuxcotes"]], ["Plusieurs fractions : dénominateur commun", ["deuxfractions", "deuxnumerateurs", "sommefractions", "trois-fractions"]], ["Problèmes (fractions d'un tout)", ["troupeau", "reservoir-frac"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.eqfrac = ["Produit en croix, deux fractions, berger", "Numérateurs à parenthèses, réservoir, erreur", "Trois fractions (épreuve), réservoir, erreur"];
+add("probeq", 1, [old("probeq", 2, ["ferme", "entrees", "tirelire"]), old("probeq", 2, ["angles-rect", "angles"]), old("probeq", 2, ["fractions", "reduction"])]);
+add("probeq", 2, [old("probeq", 2, ["trapeze"]), old("probeq", 2, ["suite"]), old("probeq", 3, ["ages-capitaine", "tarifs"]), old("probeq", 3, ["billets"])]);
+add("probeq", 3, [old("probeq", 3, ["partage"]), old("probeq", 3, ["poursuite", "salaire"]), old("probeq", 3, ["restaurant"]), echangePieces]);
+T12.probeq = [["Totaux (têtes et pattes, pièces, entrées, billets)", ["ferme", "entrees", "tirelire", "billets", "restaurant", "echange-pieces"]], ["Géométrie (angles, aires)", ["angles-rect", "angles", "trapeze"]], ["Fractions et pourcentages", ["fractions", "reduction", "partage"]], ["Âges, suites, tarifs, poursuites", ["suite", "ages-capitaine", "tarifs", "poursuite", "salaire"]]];
+C12L.probeq = ["Têtes et pattes, angles, fractions d'un tout", "Trapèze, suite, âges, tarifs, billets", "Partage, poursuite, salaire, échange de pièces"];
+add("affine", 1, [old("affine", 2, ["graphe", "pente-fraction"]), old("affine", 2, ["expression"]), old("affine", 2, ["antecedent"])]);
+add("affine", 2, [old("affine", 2, ["expression-lue"]), old("affine", 3, ["parallele"]), old("affine", 3, ["f-sup-g-droites"]), old("affine", 3, ["forfaits"])]);
+add("affine", 3, [old("affine", 3, ["expression-fraction"]), perpendiculaire, old("affine", 3, ["temperature"]), old("affine", 3, ["f-sup-g-droites"])]);
+T12.affine = [["Lire pente et ordonnée à l'origine sur le graphe", ["graphe", "pente-fraction", "expression-lue", "expression-fraction"]], ["Expression par deux points, parallèle, perpendiculaire", ["expression", "parallele", "perpendiculaire"]], ["Préimage, comparer deux fonctions (f(x) ≤ g(x))", ["antecedent", "f-sup-g-droites"]], ["Modéliser (températures, forfaits)", ["temperature", "forfaits"]]];
+C12L.affine = ["Pente lue, expression par deux points, préimage", "Expression lue, parallèle, f(x) ≤ g(x), forfaits", "Ordonnée fractionnaire, perpendiculaire, °C → °F"];
+add("formule", 1, [old("formule", 2, ["triangle", "milieu", "rectangle", "acceleration"]), old("formule", 2, ["vitesse"]), old("formule", 2, ["temperature"])]);
+add("formule", 2, [old("formule", 2, ["gaz"]), old("formule", 3, ["cone"]), old("formule", 2, ["chaleur"]), old("formule", 3, ["disque", "puissance"]), old("formule", 2, ["erreur"])]);
+add("formule", 3, [old("formule", 3, ["sphere", "cinetique", "chute", "pythagore"]), old("formule", 3, ["lentille"]), trapezeFormule]);
+T12.formule = [["Isoler une lettre (produits, quotients, sommes)", ["triangle", "milieu", "rectangle", "acceleration", "gaz", "cone"]], ["Lettre dans une parenthèse, formules à deux termes", ["chaleur", "temperature", "trapeze-formule", "energie-formule", "interets-formule"]], ["Lettre au carré (racine carrée)", ["sphere", "cinetique", "puissance", "pythagore", "chute", "disque"]], ["Lettre au dénominateur, inverses", ["vitesse", "lentille"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.formule = ["Isoler en une ou deux opérations, d/t, °C", "Gaz parfait, cône, chaleur, disque, erreur", "Carrés et racines, lentille, trapèze, énergie"];
+add("sys2", 1, [old("sys2", 1, ["verif"]), old("sys2", 1, ["subst", "subst-x", "cinema", "piscine"]), old("sys2", 1, ["addition"])]);
+add("sys2", 2, [old("sys2", 2, ["special"]), old("sys2", 2, ["subst-isoler"]), old("sys2", 2, ["combin", "fraction", "ordonner", "erreur"])]);
+add("sys2", 3, [old("sys2", 3, ["verif-param"]), old("sys2", 3, ["droite"]), old("sys2", 3, ["fracsys", "abonnement"])]);
+T12.sys2 = [["Vérifier un couple, nombre de solutions, paramètre", ["verif", "special", "verif-param"]], ["Résoudre par substitution", ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]], ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]]];
+add("sysprob", 1, [old("sysprob", 2, ["echange"]), old("sysprob", 2, ["melange"]), old("sysprob", 2, ["chiffres"]), old("sysprob", 2, ["courant"])]);
+add("sysprob", 2, [old("sysprob", 3, ["poches"]), old("sysprob", 3, ["fete"]), old("sysprob", 3, ["nombres"]), old("sysprob", 3, ["concentration"])]);
+add("sysprob", 3, [old("sysprob", 3, ["trains"]), old("sysprob", 3, ["concentration"]), chiffres3, old("sysprob", 3, ["poches"])]);
+T12.sysprob = [["Nombres (chiffres, sommes et différences)", ["chiffres", "nombres", "chiffres3"]], ["Quantités et prix (mélanges, concentrations, achats)", ["melange", "echange", "concentration", "fete"]], ["Situations qui changent (argent donné, vitesses)", ["courant", "trains", "poches"]]];
+C12L.sysprob = ["Commande inversée, mélange, chiffres, courant", "Argent donné, fête, nombres, concentrations", "Trains, concentrations, chiffres permutés"];
 
-valnum: {
+const Q3 = (q, vals, sol, o) => ({ q, spec: { kind: "pair", values: vals }, sol, guide: o.guide, traps: o.traps || [], ctx: o.ctx, co: [12], canon: vals.join(" ; ") });
+const nombre3 = () => { for (let t = 0; t < 40; t++) { const c = ri(3, 9), u = ri(1, c - 1), d = c - u; if (d > 9 || d === u) continue; const S = c + d + u, N = 100 * c + 10 * d + u, Dm = 99 * (c - u);
+return Qv("Un nombre de trois chiffres a pour somme des chiffres " + M(S) + ". Son chiffre des centaines est égal à la somme des deux autres. Si on échange le chiffre des centaines et celui des unités, le nombre diminue de " + M(Dm) + ". Quel est ce nombre ?", N,
+"Chiffres " + M("c, d, u") + " : " + M("\\begin{cases} c + d + u = " + S + " \\\\ c = d + u \\\\ (100c + 10d + u) - (100u + 10d + c) = " + Dm + " \\end{cases}") + ". Les deux premières donnent " + M("2c = " + S + ", c = " + c) + " ; la troisième " + M("99(c - u) = " + Dm + ", c - u = " + (c - u) + ", u = " + u) + " ; puis " + M("d = " + d) + ". Nombre : " + M(N) + ".",
+{ ctx: "nombre3", guide: [GS("Chiffre des centaines " + M("c") + " (remplace " + M("d + u") + " par " + M("c") + " dans la somme) ?", c, M("2c = " + S + ", c = " + c) + "."), GS("Après l'échange, la différence vaut " + M("99(c - u)") + ". Chiffre des unités " + M("u") + " ?", u, M("c - u = " + Dm + " : 99 = " + (c - u) + ", u = " + u) + "."), GS("Le nombre ?", N, M("d = " + c + " - " + u + " = " + d) + " : " + M(N) + ".")],
+traps: [TR(100 * u + 10 * d + c, "C'est le nombre APRÈS l'échange (il est plus petit).")] }); } return null; };
+const placements = () => { for (let t = 0; t < 40; t++) { const x = 1000 * ri(2, 8), y = 1000 * ri(1, 12), z = 2 * x, C = x + y + z, I = 0.02 * x + 0.03 * y + 0.05 * z; if (y === x || y === z) continue;
+return Q3("Un capital de " + M(D(C)) + " CHF est placé en trois parts, à " + M("2 \\,\\%") + ", " + M("3 \\,\\%") + " et " + M("5 \\,\\%") + " d'intérêt annuel. Les intérêts d'une année valent " + M(D(I)) + " CHF, et la part placée à " + M("5 \\,\\%") + " est le double de celle placée à " + M("2 \\,\\%") + ". Montant de chaque part ? Réponds « part à 2 % ; part à 3 % ; part à 5 % » (en CHF).", [x, y, z],
+M("\\begin{cases} x + y + z = " + D(C) + " \\\\ 0{,}02x + 0{,}03y + 0{,}05z = " + D(I) + " \\\\ z = 2x \\end{cases}") + " ; avec " + M("z = 2x") + " : " + M("3x + y = " + D(C)) + " et " + M("0{,}12x + 0{,}03y = " + D(I)) + ", soit " + M("4x + y = " + D(I / 0.03)) + " ; donc " + M("x = " + D(x)) + ", " + M("y = " + D(y)) + ", " + M("z = " + D(z)) + ".",
+{ ctx: "placements", guide: [GS("Avec " + M("z = 2x") + ", la 1re équation devient " + M("3x + y = " + D(C)) + " et la 2e " + M("0{,}12x + 0{,}03y = " + D(I)) + ". Part à 2 % ?", x, M("x = " + D(x)) + " CHF."), GS("Part à 3 % ?", y, M("y = " + D(C) + " - 3 \\cdot " + D(x) + " = " + D(y)) + " CHF."), { ask: "Réponse « 2 % ; 3 % ; 5 % » ?", spec: { kind: "pair", values: [x, y, z] }, sol: M(D(x) + " ; " + D(y) + " ; " + D(z)) + "." }],
+traps: [{ spec: { kind: "pair", values: [z, y, x] }, m: "La part à 5 % est le DOUBLE de celle à 2 % : l'ordre est 2 %, 3 %, 5 %." }] }); } return null; };
+const parabole3 = () => { for (let t = 0; t < 60; t++) { const X = pk([[-2, 1, 3], [-1, 2, 4], [-3, -1, 2], [-2, 2, 3]]), a = R.nz(-3, 3), b = R.nz(-5, 5), c = R.nz(-6, 6), Y = X.map((x) => a * x * x + b * x + c); if (Y.some((y) => Math.abs(y) > 50)) continue;
+const row = (x, y) => (x * x === 1 ? "" : x * x) + "a" + (x === 1 ? " + b" : x === -1 ? " - b" : x < 0 ? " - " + -x + "b" : " + " + x + "b") + " + c = " + y;
+return Q3("Trouve " + M("a") + ", " + M("b") + " et " + M("c") + " pour que la parabole " + M("y = ax^2 + bx + c") + " passe par " + X.map((x, i) => M("(" + x + " \\,;\\, " + Y[i] + ")")).join(", ") + ". Réponds « a ; b ; c ».", [a, b, c],
+M("\\begin{cases} " + X.map((x, i) => row(x, Y[i])).join(" \\\\ ") + " \\end{cases}") + " ; en soustrayant les équations deux à deux, on élimine " + M("c") + ", puis " + M("b") + " : " + M("a = " + a) + ", " + M("b = " + b) + ", " + M("c = " + c) + ".",
+{ ctx: "parabole3", guide: [GS("Soustrais la 1re équation de la 2e, puis la 2e de la 3e, et élimine " + M("b") + " : " + M("a") + " = ?", a, M("a = " + a) + "."), GS(M("b") + " = ?", b, M("b = " + b) + "."), { ask: "Réponse « a ; b ; c » ?", spec: { kind: "pair", values: [a, b, c] }, sol: M(a + " ; " + b + " ; " + c) + "." }],
+traps: [{ spec: { kind: "pair", values: [c, b, a] }, m: "Dans l'ordre a (coefficient de x²), b, c." }] }); } return null; };
+add("sys3", 1, [old("sys3", 1, ["triangle", "chaine"]), old("sys3", 1, ["fratrie"]), old("sys3", 2, ["somme"])]);
+add("sys3", 2, [old("sys3", 2, ["gauss"]), old("sys3", 2, ["cafeteria"]), old("sys3", 3, ["parabole"]), old("sys3", 2, ["somme"])]);
+add("sys3", 3, [old("sys3", 3, ["gauss3"]), old("sys3", 3, ["basket"]), parabole3, nombre3, placements]);
+T12.sys3 = [["Système triangulaire ou en chaîne (substitution)", ["triangle", "chaine"]], ["Élimination (Gauss), astuce de la somme", ["gauss", "gauss3", "somme"]], ["Problèmes à trois inconnues", ["fratrie", "cafeteria", "basket", "nombre3", "placements"]], ["Parabole par trois points", ["parabole", "parabole3"]]];
+C12L.sys3 = ["Triangulaire, en chaîne, fratrie, somme", "Gauss, cafétéria, parabole", "Gauss quelconque, basket, nombre à trois chiffres, placements, parabole"];
+add("ineq", 1, [old("ineq", 2, ["deux-membres", "erreur"]), old("ineq", 2, ["fractions"]), old("ineq", 3, ["aucune-tous"])]);
+add("ineq", 2, [old("ineq", 2, ["parentheses"]), old("ineq", 3, ["double-negatif"]), old("ineq", 3, ["offres"]), old("ineq", 2, ["erreur"])]);
+add("ineq", 3, [ineqFrac2, old("ineq", 3, ["offres"]), old("ineq", 3, ["double-negatif"]), old("ineq", 2, ["parentheses"])]);
+T12.ineq = [["Résoudre (coefficient négatif : le sens change)", ["deux-membres", "parentheses", "erreur"]], ["Inéquations à fractions", ["fractions", "ineq-frac2"]], ["Double inégalité, aucune ou toutes les solutions", ["double-negatif", "aucune-tous"]], ["Problèmes (comparer des offres)", ["offres"]]];
+C12L.ineq = ["Deux membres, fraction, aucune ou tous", "Parenthèses, double inégalité, offres", "Deux fractions, offres, double inégalité"];
+T12.sysgraph = [["Lire la solution sur le graphique", ["lecture-general", "lecture", "bougies", "trois-droites", "demi-unites", "concourantes-lues"]], ["Calculer le point d'intersection", ["egaliser", "egaliser-frac", "concourantes"]], ["Parallèles ou confondues : paramètre, nombre de solutions", ["paralleles", "pente-lue-parallele", "propor", "confondues", "unique", "confondues2"]]];
+add("eqspec", 1, [old("eqspec", 1, ["indeterminee", "impossible", "xzero"]), old("eqspec", 2, ["parentheses"]), old("eqspec", 2, ["erreur"])]);
+add("eqspec", 2, [old("eqspec", 2, ["identite", "produits"]), old("eqspec", 1, ["unique"]), old("eqspec", 3, ["param-aucune"])]);
+add("eqspec", 3, [old("eqspec", 3, ["produits-unique"]), old("eqspec", 3, ["param-tous", "param-aucune"]), old("eqspec", 2, ["erreur"])]);
+T12.eqspec = [["Aucune solution, tous les nombres, x = 0 (cas directs)", ["indeterminee", "impossible", "unique", "xzero"]], ["Après développement (parenthèses, produits, identités)", ["parentheses", "identite", "produits", "produits-unique"]], ["Paramètre : aucune ou toutes les solutions", ["param-tous", "param-aucune"]], ["Trouver l'erreur", ["erreur"]]];
+C12L.eqspec = ["Aucune, tous, x = 0, parenthèses, erreur", "Identités, produits, paramètre", "Produits à solution unique, paramètre, erreur"];
+add("affzero", 1, [old("affzero", 1, ["zero"]), old("affzero", 1, ["signe+"]), old("affzero", 1, ["bougie", "reservoir"])]);
+add("affzero", 2, [old("affzero", 2, ["zerofrac"]), old("affzero", 2, ["signe-", "large"]), old("affzero", 3, ["fg"])]);
+add("affzero", 3, [old("affzero", 3, ["develop"]), old("affzero", 3, ["trottinette"]), zeroFrac2, old("affzero", 3, ["fg"])]);
+T12.affzero = [["Zéro d'une fonction affine", ["zero", "zerofrac", "zero-frac2"]], ["Signe : résoudre f(x) > 0, f(x) ≤ 0", ["signe+", "signe-", "large", "develop"]], ["Problèmes, comparer f(x) et g(x)", ["bougie", "reservoir", "trottinette", "fg"]]];
+C12L.affzero = ["Zéro, signe, bougie, réservoir", "Zéro fractionnaire, coefficient négatif, f(x) > g(x)", "Développer, trottinette, zéro d'une somme de fractions"];
+add("sysineq", 1, [old("sysineq", 1, ["simple", "vide"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"])]);
+add("sysineq", 2, [old("sysineq", 2, ["negatif"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"]), old("sysineq", 3, ["fractions"])]);
+add("sysineq", 3, [old("sysineq", 3, ["rectangle"]), old("sysineq", 3, ["fractions", "trois"]), doubleFrac]);
+T12.sysineq = [["Système de deux inéquations (intersection)", ["simple", "vide", "negatif"]], ["Double inégalité", ["double", "double-frac"]], ["Plusieurs inéquations, fractions", ["fractions", "trois"]], ["Problèmes (notes, rectangle)", ["notes", "rectangle"]]];
+C12L.sysineq = ["Deux inéquations, sans solution, double, notes", "Sens retourné, double, notes, fractions", "Rectangle, trois inéquations, double inégalité à fraction"];
 
-retiens: { exemple: ["\\(2x^2 - 3x\\) pour \\(x = 3\\) : \\(2 \\cdot 9 - 9 = 9\\).", "Pour \\(x = -2\\) : \\(2 \\cdot (-2)^2 - 3 \\cdot (-2) = 8 + 6 = 14\\).", "Pour \\(x = 1{,}5\\) : \\(2 \\cdot 2{,}25 - 4{,}5 = 0\\)."] },
-predict: { q: "Combien vaut x² pour x = −3 ?", choices: ["−9", "9", "−6"], good: 1, why: "(−3)² = (−3) · (−3) = 9 : le carré d'un nombre négatif est positif." },
-defis: ["Trouve un nombre x qui donne 9 pour 2x² − 3x.", "Trouve un nombre négatif x qui donne 14.", "Trouve un nombre x non nul qui donne 0."],
-play(box, onWin) {
-let k = 2, step = 0; const x = () => k / 2;
-const draw = () => {
-const v = 2 * x() * x() - 3 * x();
-box.innerHTML = actStepper("x", nb(x()), "x") + `<div class="act-out">2 · (${nb(x())})² − 3 · (${nb(x())}) = 2 · ${nb(x() * x())} ${-3 * x() < 0 ? "−" : "+"} ${nb(Math.abs(3 * x()))} = <b>${nb(v)}</b></div>`;
-box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { k = Math.max(-8, Math.min(8, k + +b.dataset.d)); draw(); check(); }));
-$hint(box, "Chaque clic change x de 0,5.");
-};
-const check = () => {
-const v = 2 * x() * x() - 3 * x();
-if (step === 0 && v === 9) { onWin(0, "x = " + nb(x()) + " : 2 · " + nb(x() * x()) + " − " + nb(3 * x()).replace("−", "(−") + (x() < 0 ? ")" : "") + " = 9."); step = 1; }
-else if (step === 1 && v === 14 && x() < 0) { onWin(1, "x = −2 : 2 · 4 + 6 = 14. Le carré de −2 est positif, et −3 · (−2) = +6."); step = 2; }
-else if (step === 2 && v === 0 && x() !== 0) { onWin(2, "x = 1,5 : 2 · 2,25 − 4,5 = 0."); step = 3; }
-};
-draw();
-},
-},
-
-reduire: {
-predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
-defis: ["Compte les tuiles : écris 3x + 5 − x + 2 − 4 sous forme réduite.", "Même chose : 2x² + 3x − x² + x − 6.", "Et : −x² + 4x + 3x² − 7x + 1."],
-play(box, onWin) {
-const E = [[[3, "x"], [5, ""], [-1, "x"], [2, ""], [-4, ""]], [[2, "x²"], [3, "x"], [-1, "x²"], [1, "x"], [-6, ""]], [[-1, "x²"], [4, "x"], [3, "x²"], [-7, "x"], [1, ""]]];
-let step = 0, c2 = 0, c1 = 0, c0 = 0;
-const want = () => { const s = { "x²": 0, x: 0, "": 0 }; E[step].forEach(([c, l]) => (s[l] += c)); return s; };
-const draw = () => {
-if (step >= E.length) return;
-let g = "", x0 = 6;
-E[step].forEach(([c, l]) => { for (let i = 0; i < Math.abs(c); i++) { const w = l === "x²" ? 30 : l === "x" ? 30 : 12, h = l === "x²" ? 30 : 12, y = l === "x²" ? 8 : l === "x" ? 26 : 26; g += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" class="' + (c < 0 ? "f-soft" : "f-fill") + '" stroke="var(--ink)" stroke-width="1"' + (c < 0 ? ' stroke-dasharray="3 2"' : "") + "/>"; x0 += w + 3; } x0 += 8; });
-box.innerHTML = `<div class="act-out">${poly(E[step])}</div>
-            <svg class="fig" viewBox="0 0 ${Math.max(320, x0)} 46" role="img" aria-label="tuiles">${g}</svg>
-            <div class="small muted">Grand carré = x², barre = x, petit carré = 1 ; en pointillé : à retirer.</div>
-            ${actStepper("x²", c2, "c2")}${actStepper("x", c1, "c1")}${actStepper("nombre", c0, "c0")}
-            <div class="act-out">Ta réponse : <b>${poly([[c2, "x²"], [c1, "x"], [c0, ""]])}</b></div>`;
-actBindStepper(box, "c2", () => c2, (v) => { c2 = v; draw(); check(); }, -9, 9);
-actBindStepper(box, "c1", () => c1, (v) => { c1 = v; draw(); check(); }, -9, 9);
-actBindStepper(box, "c0", () => c0, (v) => { c0 = v; draw(); check(); }, -9, 9);
-};
-const check = () => {
-const w = want();
-if (c2 === w["x²"] && c1 === w.x && c0 === w[""]) {
-onWin(step, poly(E[step]) + " = " + poly([[c2, "x²"], [c1, "x"], [c0, ""]]) + " : on a regroupé les tuiles de même forme.");
-step++; c2 = c1 = c0 = 0; draw();
-}
-};
-draw();
-},
-},
-
-monomes: {
-
-retiens: { regle: "Pour multiplier des puissances d'une même lettre, on additionne les exposants : \\(x^m \\cdot x^n = x^{m + n}\\), car on compte les facteurs \\(x\\).", exemple: ["\\(x^2 \\cdot x^3 = (x \\cdot x) \\cdot (x \\cdot x \\cdot x) = x^5\\).", "\\(x^3 \\cdot x^4 = x^7\\).", "\\(x^4 \\cdot x^4 = x^8\\)."] },
-predict: { q: "x² · x³ = ?", choices: ["x⁶", "x⁵", "2x⁵"], good: 1, why: "x² · x³ = (x · x) · (x · x · x) : cinq facteurs x, donc x⁵. On additionne les exposants." },
-defis: ["Obtiens x⁷ avec xᵐ · xⁿ, où m = 3.", "Obtiens x⁵ avec m = n + 1.", "Obtiens x⁸ avec m = n."],
-play(box, onWin) {
-let m = 2, n = 2, step = 0;
-const draw = () => {
-const xs = (k, cls) => Array.from({ length: k }, () => `<span class="act-prime ${cls}" style="min-width:30px;height:30px">x</span>`).join("");
-box.innerHTML = actStepper("m", m, "m") + actStepper("n", n, "n") + `<div class="act-lamps">${xs(m, "")}<b style="align-self:center">·</b>${xs(n, "")}</div>
-            <div class="act-out">x${sup(m)} · x${sup(n)} = x${sup(m + n)} &nbsp;(${m} + ${n} = ${m + n} facteurs x)</div>`;
-actBindStepper(box, "m", () => m, (v) => { m = v; draw(); check(); }, 1, 8);
-actBindStepper(box, "n", () => n, (v) => { n = v; draw(); check(); }, 1, 8);
-};
-const check = () => {
-if (step === 0 && m === 3 && m + n === 7) { onWin(0, "x³ · x⁴ = x⁷ : 3 + 4 = 7."); step = 1; }
-else if (step === 1 && m === n + 1 && m + n === 5) { onWin(1, "x³ · x² = x⁵."); step = 2; }
-else if (step === 2 && m === n && m + n === 8) { onWin(2, "x⁴ · x⁴ = x⁸, c'est aussi (x⁴)²."); step = 3; }
-};
-draw();
-},
-},
-
-parenth: {
-
-retiens: { regle: "Précédée de « + », une parenthèse disparaît sans rien changer. Précédée de « − », elle disparaît et chaque terme à l'intérieur change de signe.", exemple: ["\\(7 - (2x - 5 + y) = 7 - 2x + 5 - y\\).", "\\(4x + (3 - x) = 4x + 3 - x = 3x + 3\\).", "\\(-(-a + 2b - 6) = a - 2b + 6\\)."] },
-predict: { q: "x − (3 − 2x) = ?", choices: ["x − 3 − 2x", "x − 3 + 2x"], good: 1, why: "Le « − » devant la parenthèse change le signe de chaque terme : −(3 − 2x) = −3 + 2x." },
-defis: ["Enlève la parenthèse de 7 − (2x − 5 + y) : touche les termes dont le signe change.", "Même chose avec 4x + (3 − x).", "Et avec −(−a + 2b − 6)."],
-play(box, onWin) {
-const E = [{ head: "7 − (", terms: [2, -5, 1], lit: ["x", "", "y"], minus: true }, { head: "4x + (", terms: [3, -1], lit: ["", "x"], minus: false }, { head: "−(", terms: [-1, 2, -6], lit: ["a", "b", ""], minus: true }];
-let step = 0, flip = [];
-const draw = () => {
-if (step >= E.length) return;
-const e = E[step]; if (flip.length !== e.terms.length) flip = e.terms.map(() => false);
-const shown = e.terms.map((c, i) => (flip[i] ? -c : c)), pre = e.head.replace(/[−+]\s*\($/, "").trim();
-box.innerHTML = `<div class="act-out">${e.head}${poly(e.terms.map((c, i) => [c, e.lit[i]]))})</div>
-            <div class="small muted">Sans parenthèse : touche un terme pour changer son signe.</div>
-            <div class="act-expr">${pre ? `<span class="act-op">${pre}</span>` : ""}${shown.map((c, i) => `<button type="button" class="act-num" data-i="${i}">${term(c, e.lit[i], i === 0 && !pre).trim()}</button>`).join("")}</div>
-            <button type="button" class="btn-primary small" id="actok">C'est bon</button>`;
-box.querySelectorAll(".act-num").forEach((b) => (b.onclick = () => { flip[+b.dataset.i] = !flip[+b.dataset.i]; draw(); }));
-box.querySelector("#actok").onclick = check;
-};
-const check = () => {
-const e = E[step], ok = flip.every((f) => f === e.minus);
-if (ok) { onWin(step, e.minus ? "Précédée de « − », la parenthèse change le signe de <b>tous</b> les termes." : "Précédée de « + », rien ne change : on enlève simplement la parenthèse."); step++; flip = []; draw(); }
-else $hint(box, e.minus ? "Un « − » devant la parenthèse change le signe de chaque terme : vérifie-les tous." : "Un « + » devant la parenthèse ne change aucun signe.");
-};
-draw();
-},
-},
-
-distrib: {
-predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-defis: ["Règle le rectangle pour obtenir 6x + 15.", "Obtiens 12x + 8 avec une largeur de 4.", "Obtiens 10x + 10."],
-play(box, onWin) {
-let k = 2, a = 1, b = 3, step = 0;
-const draw = () => {
-const W1 = 40 + a * 30, W2 = 12 + b * 10, H = 20 + k * 12, x0 = 30;
-let g = '<rect x="' + x0 + '" y="10" width="' + W1 + '" height="' + H + '" class="f-fill" opacity="0.5" stroke="var(--ink)"/><rect x="' + (x0 + W1) + '" y="10" width="' + W2 + '" height="' + H + '" class="f-soft" stroke="var(--ink)"/>';
-g += '<text x="' + (x0 + W1 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * a + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * b + "</text>";
-g += '<text x="' + (x0 + W1 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + (a === 1 ? "" : a) + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + b + '</text><text x="' + (x0 - 8) + '" y="' + (14 + H / 2) + '" class="f-txt" text-anchor="end" font-size="12">' + k + "</text>";
-box.innerHTML = `<svg class="fig" viewBox="0 0 ${Math.max(320, x0 + W1 + W2 + 10)} ${H + 34}" role="img" aria-label="rectangle">${g}</svg>
-            ${actStepper("largeur", k, "k")}${actStepper("coefficient de x", a, "a")}${actStepper("nombre", b, "b")}
-            <div class="act-out">${k}(${a === 1 ? "" : a}x + ${b}) = <b>${k * a}x + ${k * b}</b></div>`;
-actBindStepper(box, "k", () => k, (v) => { k = v; draw(); check(); }, 1, 6);
-actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 5);
-actBindStepper(box, "b", () => b, (v) => { b = v; draw(); check(); }, 1, 9);
-};
-const check = () => {
-if (step === 0 && k * a === 6 && k * b === 15) { onWin(0, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 6x + 15 : chaque morceau du rectangle est un produit."); step = 1; }
-else if (step === 1 && k === 4 && k * a === 12 && k * b === 8) { onWin(1, "4(3x + 2) = 12x + 8."); step = 2; }
-else if (step === 2 && k * a === 10 && k * b === 10) { onWin(2, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 10x + 10. Il y a plusieurs réponses : 5(2x + 2), 2(5x + 5)…"); step = 3; }
-};
-draw();
-},
-},
-
-idrem: {
-predict: { q: "(x + 3)² = ?", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(x + 3)² = (x + 3)(x + 3) : 4 morceaux, x², 3x, 3x et 9. Le terme du milieu est le double produit 6x." },
-defis: ["Règle a pour obtenir x² + 10x + 25.", "Trouve a pour que le double produit soit 14x.", "Trouve a pour que le dernier terme soit 36."],
-play(box, onWin) {
-let a = 2, step = 0;
-const draw = () => {
-const X = 90, A = 14 * a, o = 20;
-let g = '<rect x="' + o + '" y="' + o + '" width="' + X + '" height="' + X + '" class="f-fill" opacity="0.55" stroke="var(--ink)"/>';
-g += '<rect x="' + (o + X) + '" y="' + o + '" width="' + A + '" height="' + X + '" class="f-soft" stroke="var(--ink)"/><rect x="' + o + '" y="' + (o + X) + '" width="' + X + '" height="' + A + '" class="f-soft" stroke="var(--ink)"/>';
-g += '<rect x="' + (o + X) + '" y="' + (o + X) + '" width="' + A + '" height="' + A + '" class="f-fill" stroke="var(--ink)"/>';
-g += '<text x="' + (o + X / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="14">x²</text>';
-g += '<text x="' + (o + X + A / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + 'x</text><text x="' + (o + X / 2) + '" y="' + (o + X + A / 2 + 4) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + "x</text>";
-g += '<text x="' + (o + X / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">x</text><text x="' + (o + X + A / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">' + a + "</text>";
-box.innerHTML = `<svg class="fig" viewBox="0 0 320 ${o + X + A + 10}" role="img" aria-label="carré de côté x + ${a}">${g}</svg>
-            ${actStepper("a", a, "a")}<div class="act-out">(x + ${a})² = x² + ${a}x + ${a}x + ${a * a} = <b>x² + ${2 * a}x + ${a * a}</b></div>`;
-actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 9);
-};
-const check = () => {
-if (step === 0 && a === 5) { onWin(0, "(x + 5)² = x² + 10x + 25 : deux rectangles de 5x."); step = 1; }
-else if (step === 1 && a === 7) { onWin(1, "2 · 7 = 14 : le double produit est 2 · x · 7."); step = 2; }
-else if (step === 2 && a === 6) { onWin(2, "6² = 36 : le dernier terme est le carré de a."); step = 3; }
-};
-draw();
-},
-},
-
-factor: {
-predict: { q: "Factoriser 10x + 15, c'est l'écrire…", choices: ["comme un produit", "comme une somme plus courte"], good: 0, why: "Factoriser = écrire un produit : 10x + 15 = 5(2x + 3). C'est l'inverse de développer." },
-defis: ["Factorise 6x + 9 : choisis la largeur du rectangle.", "Factorise 10x − 15.", "Factorise 12x + 18 au maximum."],
-play(box, onWin) {
-const E = [[6, 9], [10, -15], [12, 18]];
-let k = 2, step = 0;
-const draw = () => {
-if (step >= E.length) return;
-const [p, q] = E[step], okDiv = p % k === 0 && q % k === 0;
-
-const L1 = Math.abs(p) / k, L2 = Math.abs(q) / k, W = 300, sc = Math.min(22, 230 / (L1 * 2 + L2 + 0.001)), hk = Math.min(90, 14 * k), w1 = okDiv ? 2 * L1 * sc : 150, w2 = okDiv ? L2 * sc : 70, x0 = 40, y0 = 14;
-const svg = `<svg class="fig" viewBox="0 0 ${W} ${hk + 48}" role="img" aria-label="rectangle de largeur ${k}">
-            <rect x="${x0}" y="${y0}" width="${w1}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"/>
-            <rect x="${x0 + w1}" y="${y0}" width="${w2}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"${q < 0 ? ' stroke-dasharray="4 3"' : ""}/>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? p + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? (q < 0 ? "−" + Math.abs(q) : q) : "?"}</text>
-            <text x="${x0 - 8}" y="${y0 + hk / 2 + 5}" class="f-accent f-txt" text-anchor="end" font-size="15" font-weight="700">${k}</text>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (L1 === 1 ? "" : L1) + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (q < 0 ? "−" : "") + L2 : "?"}</text></svg>`;
-box.innerHTML = `<div class="act-out">Aire : <b>${poly([[p, "x"], [q, ""]])}</b></div><div class="small muted">On range l'aire dans un rectangle de largeur ${k} : que mesure sa longueur ?${q < 0 ? " (partie en pointillé : aire à retirer)" : ""}</div>${svg}${actStepper("largeur (facteur)", k, "k")}
-            <div class="act-out">${okDiv ? `${p}x ${q < 0 ? "−" : "+"} ${Math.abs(q)} = <b>${k}(${poly([[p / k, "x"], [q / k, ""]])})</b>` : `${k} ne divise pas ${p} et ${Math.abs(q)} : pas de rectangle entier.`}</div>
-            <button type="button" class="btn-primary small" id="actok">C'est factorisé</button>`;
-actBindStepper(box, "k", () => k, (v) => { k = v; draw(); }, 1, 12);
-box.querySelector("#actok").onclick = check;
-};
-const g = (a, b) => (b ? g(b, a % b) : Math.abs(a));
-const check = () => {
-const [p, q] = E[step], G = g(p, q);
-if (p % k || q % k || k === 1) { $hint(box, "Choisis un facteur qui divise les deux nombres (et pas 1)."); return; }
-if (k !== G) { $hint(box, k + "(" + poly([[p / k, "x"], [q / k, ""]]) + ") est factorisé, mais pas au maximum : il reste un facteur commun dans la parenthèse."); return; }
-onWin(step, p + "x " + (q < 0 ? "−" : "+") + " " + Math.abs(q) + " = " + G + "(" + poly([[p / G, "x"], [q / G, ""]]) + ") : " + G + " est le plus grand facteur commun."); step++; k = 2; draw();
-};
-draw();
-},
-},
-});
+globalThis.DEG12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+for (const id of Object.keys(L12)) for (const lv of [1, 2, 3]) { const f = () => DEG12(id, lv); f.co = [12]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+const prof12 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 12); };
+const getter = (O, id, v12) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
 

@@ -342,6 +342,7 @@ const pairs = (r) => r.links.flatMap((s) => { const [id, lv] = s.split("@"); ret
 const cids = (r) => [...new Set(pairs(r).map(([id, d]) => compOf(id, d)))];
 
 const formsC = {};
+if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { for (const k in formsC) delete formsC[k]; });
 const formsAt = (p, id, d) => {
 const k = [p.system, p.grade, p.track, p.niv, id, d].join("|");
 if (!formsC[k]) { const st = { profile: p }, cs = new Set(); for (let s = 1; s <= 30; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx) cs.add(q.ctx); } catch (e) { break; } } formsC[k] = [...cs]; }

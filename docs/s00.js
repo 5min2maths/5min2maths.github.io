@@ -144,9 +144,13 @@ const FR_WORDS = [
 [/produit \(·\), quotient \(:\)/g, "produit (×), quotient (÷)"],
 [/\bapprentis\b/g, "élèves"],
 
+[/\bcourse d'école\b/g, "sortie scolaire"], [/\bcourses d'école\b/g, "sorties scolaires"], [/\bAu camp de ski\b/g, "En classe de neige"], [/\b(au|en) camp de ski\b/g, "en classe de neige"], [/\bcamp de ski\b/g, "séjour au ski"], [/\blogarithme naturel\b/g, "logarithme népérien"],
+
 
 [/\bmx \+ h\b/g, "mx + p"], [/\b([Ll])es cathètes\b/g, "$1es côtés de l'angle droit"], [/\bcathètes\b/g, "côtés de l'angle droit"], [/\b([Uu])ne cathète(?![a-zà-ÿ])/g, "$1n côté de l'angle droit"] , [/\b([Ll])a cathète(?![a-zà-ÿ])/g, "$1e côté de l'angle droit"], [/\bcathète(?![a-zà-ÿ])/g, "côté de l'angle droit"], [/\bCathètes\b/g, "Côtés de l'angle droit"], [/\bCathète(?![a-zà-ÿ])/g, "Côté de l'angle droit"] ,
 [/\b([Ll])e domaine de définition\b/g, "$1'ensemble de définition"], [/\bdu domaine de définition\b/g, "de l'ensemble de définition"], [/\bdomaine de définition\b/g, "ensemble de définition"], [/\bdu domaine de (?=\\\()/g, "de l'ensemble de définition de "],
+[/Irréductible : on divise par le PGDC\./g, "Irréductible : on simplifie tant que le numérateur et le dénominateur ont un diviseur commun."] ,
+[/Par le PGDC de (\d+) et (\d+), qui vaut (\d+)/g, "Par $3, le plus grand nombre qui divise à la fois $1 et $2"], [/PGDC de (\\\(\d+\\\)) et (\\\(\d+\\\)) : /g, "Plus grand diviseur commun de $1 et $2 : "],
 [/PGDC/g, "PGCD"], [/PPMC/g, "PPCM"],
 
 
@@ -160,6 +164,21 @@ const FR_WORDS = [
 [/\b([Mm])ise en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "acteur commun"], [/\b([Mm])ets en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actorise"],
 [/\b([Aa])près ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, "$1près factorisation par $2"], [/\b([Mm])ettre en évidence\b/g, (m, a) => (a === "M" ? "F" : "f") + "actoriser"], [/\b([Mm])et(s|tre|) ((?:(?!en évidence)[^.;!?]){1,40}?) en évidence\b/g, (m, a, t, x) => (a === "M" ? "F" : "f") + "actorise" + (t === "tre" ? "r" : "") + " par " + x] , [/\bmettant en évidence\b/g, "factorisant"], [/\b([Oo]n) met en évidence\b/g, "$1 factorise"] , [/\bmis en évidence\b/g, "mis en facteur"],
 
+[/\(séparés par « ; »\)/g, "(sépare-les par « ; »)"], [/\bl'axe des x\b/g, "l'axe des abscisses"], [/\bl'axe des y\b/g, "l'axe des ordonnées"],
+
+[/\bTrouve le monôme M\b/g, "Trouve l'expression M"] ,
+[/\bMultiplier des monômes\b/g, "Produits d'expressions littérales"], [/\b([Ff])onction du premier degré(?![a-zé])/g, "$1onction affine"], [/\b([Ff])onctions du premier degré(?![a-zé])/g, "$1onctions affines"],  [/(?<![\wÀ-ÿ])([ÉE])cris le monôme\b/g, "$1cris l'expression"], [/\bce monôme\b/g, "cette expression"],
+
+
+[/\bAmplifier et simplifier une fraction\b/g, "Fractions égales, simplifier une fraction"], [/\bAmplifier une fraction\b/g, "Écrire une fraction égale"],
+[/\b([Aa])mplifier, c'est multiplier\b/g, (m, a) => (a === "A" ? "É" : "é") + "crire une fraction égale, c'est multiplier"], [/\bAmplifier, /g, "Fractions égales, "],
+[/\b(?:le )?facteur d'amplification\b/g, "le nombre par lequel on a multiplié"], [/ \(amplifier\)/g, ""],
+[/\(amplifiée par /g, "(numérateur et dénominateur multipliés par "], [/\ba-t-on amplifié /g, "a-t-on multiplié le numérateur et le dénominateur de "],
+[/\ben amplifiant\b/g, "en multipliant le numérateur et le dénominateur par un même nombre"],
+[/\b([Oo]n|[Pp]uis) amplifie (la|chaque)\b/g, "$1 multiplie le numérateur et le dénominateur de $2"], [/\bAmplifie (la|\\\()/g, "Multiplie le numérateur et le dénominateur de $1"],
+[/\b([Oo]n|[Pp]uis) amplifie\b/g, "$1 multiplie le numérateur et le dénominateur"], [/\bamplifier par\b/g, "multiplier le numérateur et le dénominateur par"],
+[/\bAmplifier\b/g, "Fractions égales"], [/\bamplifier\b/g, "multiplier le numérateur et le dénominateur"], [/\bAmplifie\b/g, "Multiplie le numérateur et le dénominateur"], [/\bamplifie\b/g, "multiplie le numérateur et le dénominateur"],
+
 
 
 [/\b([Ll])e graphe\b/g, "$1a courbe"], [/\bau graphe\b/g, "à la courbe"], [/\bdu graphe\b/g, "de la courbe"], [/\b([Ll])es graphes\b/g, "$1es courbes"],
@@ -172,14 +191,23 @@ const FR_WORDS = [
 
 
 const FR_ZERO = [
-[/\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
+
+[/(?<!nombre d(?:e |'))\b(?:le |les |des )?zéro(s?) du (numérateur|dénominateur)\b(?! est le nombre| (?:que|qu'il y a|de la puissance))/g, (m, p, w) => (p ? "les valeurs qui annulent" : "la valeur qui annule") + " le " + w],
 [/\b([Ll])e plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Ss])on plus (petit|grand) zéro\b/g, "$1a plus $2e racine"], [/\b([Uu])n seul zéro\b/g, "$1ne seule racine"],
 [/\b([Pp]lus) (petit|grand) zéro\b/g, "$1 $2e racine"], [/\bzéro évident\b/g, "racine évidente"],
 [/\bzéro (positif|négatif|entier)\b/g, (m, a) => "racine " + { positif: "positive", "négatif": "négative", entier: "entière" }[a]],
 [/\b([Ll])e zéro\b/g, "$1a racine"], [/\b([Uu])n zéro\b/g, "$1ne racine"], [/\b([Ss])on zéro\b/g, "$1a racine"], [/\bdu zéro\b/g, "de la racine"], [/\bau zéro\b/g, "à la racine"],
 [/\bchaque zéro\b/g, "chaque racine"], [/\bZéro(?= \?| de )/g, "Racine"],
 [/\b([Tt])ous les zéros de\b/g, "$1outes les racines de"], [/(?<!(?:avec|par|ajouter|ajoute|ompte|omplète|tous|Tous) )\b(les|Les|des|ses|Ses|aux|deux|ces) zéros\b(?! après| <b>après| : le 1)/g, "$1 racines"], [/\bde zéros (?=\\\(|[-\d−])/g, "de racines "],
-[/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont (in|ex)clus\b/g, "racines sont $1cluses"], [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+[/\bZéros :/g, "Racines :"] , [/\bzéros (?=\\\()/g, "racines "], [/\bzéro (?=\\\()/g, "racine "], [/\bracines sont inclus\b/g, "racines sont incluses"], [/\bracines sont exclus\b/g, "racines sont exclues"] , [/\bracines sont compris\b/g, "racines sont comprises"], [/\bQuels sont (les|ses|leurs) racines/g, "Quelles sont $1 racines"], [/(racines de [^,;.]{1,12}, pas) ceux\b/g, "$1 celles"], [/\bQuel est (sa|la) plus (petite|grande) racine/g, "Quelle est $1 plus $2 racine"],
+
+
+[/\bZéros(?=[\s\u00a0\u202f]*(?::|\?|\\\(|\(|de\b|du\b|lus\b|x₁))/g, "Racines"], [/\bRacines lus\b/g, "Racines lues"],
+[/\bZéro(?=[\s\u00a0\u202f]*(?::|\?|\\\(|du\b|de\b|double\b|en\b|utile\b|non nul\b|positif\b|négatif\b|p\b))/g, "Racine"],
+[/\bRacine (positi|négati)f\b/g, "Racine $1ve"], [/\bRacine non nul\b/g, "Racine non nulle"],
+[/\bzéros compris\b/g, "racines comprises"], [/\bzéros exclus\b/g, "racines exclues"], [/\bpas de zéro\b/g, "pas de racine"], [/\bzéro de f'/g, "racine de f'"], [/\bdéfinition, zéros,/g, "définition, racines,"],
+[/\bCombien de zéros\b/g, "Combien de racines"], [/\bNombre de zéros\b/g, "Nombre de racines"], [/\baucun zéro\b/g, "aucune racine"],
+[/deux zéros ; Δ = 0 : un ; Δ < 0 : aucun\b/g, "deux racines ; Δ = 0 : une ; Δ < 0 : aucune"], [/(racines[^.]{0,40}) entre eux\b/g, "$1 entre elles"],
 ];
 const frZero = (t) => FR_ZERO.reduce((a, [re, by]) => a.replace(re, by), t);
 
@@ -199,11 +227,20 @@ const FR_ZERO_COL = [
 const frZeroCol = (t) => FR_ZERO_COL.reduce((a, [re, by]) => a.replace(re, by), t);
 function frThouPart(t, tex) {
 return tex ? frTimes(t.replace(/\\text\{['’]\}/g, "\\,").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\\,"))
-: t.replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?)\s·\s(?=[\d(?]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Z])\s·\s(?=[\d(]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1$2 × ");
+: t.replace(FR_TUPLE_DOT, (m, a, sp) => a + sp + "\u22c5") .replace(/\\text\{['’]\}/g, "\u202f").replace(/(\d)['’](?=\d{3}(?!\d))/g, "$1\u202f").replace(/(\d|\)|\?|[²³])\s·\s(?=[\d(?π…]|[a-zA-Z](?![A-Za-zÀ-ÿ]))/g, "$1 × ").replace(/(^|[^A-Za-zÀ-ÿ0-9])([a-zA-Zπ][²³]?)\s·\s(?=[\d(π…]|([a-zA-Z])(?![A-Za-zÀ-ÿ]))/g, (m, a, l, r) => (/^[nuvw]$/.test(l) && /^[nuvw]$/.test(r || "") ? m : a + l + " × "));
 }
 
 
-function frTimes(t) { return /\\vec|\\overrightarrow/.test(t) ? t : t.replace(/\\cdot(?![a-zA-Z])/g, "\\times"); }
+
+
+const FR_UN = [[/\be\^\{1\}/g, "e"], [/(\d|[a-z])( ?)x\^\{1\}(?![\d])/g, "$1$2x"], [/(^|[=(]\s*)-1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1-"], [/(^|[=(]\s*)1 \\(?:times|cdot) (?=(?!10\^)\d+\^)/g, "$1"] ,
+[/\\frac\{-1\\pi\}/g, "-\\frac{\\pi}"], [/\\frac\{1\\pi\}/g, "\\frac{\\pi}"], [/\+ \(-1\) \\(?:times|cdot) /g, "- "], [/\\frac\{-1 \\(?:times|cdot) /g, "-\\frac{"]];
+
+
+const FR_TUPLE_DOT = /(\((?:[^()]|\([^()]*\))*;(?:[^()]|\([^()]*\))*\))(\s*)(?:\\cdot|·)(?=\s*\((?:[^()]|\([^()]*\))*;)/g;
+function frTimes(t) { t = FR_UN.reduce((a, [re, by]) => a.replace(re, by), t); if (/\\vec|\\overrightarrow/.test(t)) return t;
+const keep = []; t = t.replace(FR_TUPLE_DOT, (m, a, sp) => { keep.push(m); return "\u0000" + (keep.length - 1) + "\u0000"; });
+return t.replace(/\\cdot(?![a-zA-Z])/g, "\\times").replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]); }
 const frWords = (t) => FR_WORDS.reduce((a, [re, by]) => a.replace(re, by), t);
 
 function frLocalPart(t, tex) { return frWords(frThouPart(t, tex)); }
@@ -218,10 +255,29 @@ const FR_QWORDS = [[/\bGenève–Berne\b/g, "Lyon–Grenoble"] , [/\bGenève\b/g
 
 
 const FR_ORD_P = new Set(["droites", "droitesinter"]);
+
+
+
+const FR_PENTE = new Set(["affine", "droites", "droitesinter", "affzero", "fimg", "modaff", "linfn", "tabval", "cart", "tauxvar", "nbderive", "derivregles", "tangente", "continuite", "derivseconde", "primitives", "aireint", "lnexp"]);
+const FR_PENTE_W = [[/\bde la pente\b/g, "du coefficient directeur"], [/\bà la pente\b/g, "au coefficient directeur"], [/\bPentes\b/g, "Coefficients directeurs"], [/\b([Ll])a pente est (positive|négative|nulle)\b/g, (m, l, a) => (l === "L" ? "Le" : "le") + " coefficient directeur est " + { positive: "positif", "négative": "négatif", nulle: "nul" }[a]],
+[/\b([Ll])a pente\b/g, (m, l) => (l === "L" ? "Le" : "le") + " coefficient directeur"], [/\b([Uu])ne pente\b/g, (m, u) => (u === "U" ? "Un" : "un") + " coefficient directeur"],
+[/\b([Ss])a pente\b/g, (m, x) => (x === "S" ? "Son" : "son") + " coefficient directeur"], [/\b([Ll]es|[Dd]es|[Ss]es|[Ll]eurs) pentes\b/g, "$1 coefficients directeurs"],
+[/\b(de|même|Même|même|une même) pente\b/g, "$1 coefficient directeur"], [/\bPente\b/g, "Coefficient directeur"], [/\bpente\b/g, "coefficient directeur"],
+
+[/\b([Qq])uelle (est )?(le |un )?coefficient directeur/g, (m, q, e, d) => q + "uel " + (e || "") + (d || "") + "coefficient directeur"], [/\b([Ll])a même coefficient directeur/g, "$1e même coefficient directeur"],
+[/\b([Uu])ne même coefficient directeur/g, (m, u) => (u === "U" ? "Un" : "un") + " même coefficient directeur"], [/\b([Cc])ette coefficient directeur/g, "$1e coefficient directeur"],
+[/([Cc]oefficients? directeurs?(?: (?:est|sont|sera|soit|reste))?(?: (?:strictement|bien|très|plus|moins))?) (positive|négative|nulle|grande|petite|égale)(s?)\b/g, (m, a, adj, pl) => a + " " + { positive: "positif", "négative": "négatif", nulle: "nul", grande: "grand", petite: "petit", "égale": "égal" }[adj] + pl],
+[/(Coefficients directeurs [^.;]{1,30}?) différentes\b/g, "$1 différents"] ,
+[/(coefficient directeur[^.;]*?, l'autre) (positive|négative)\b/g, (m, a, adj) => a + " " + (adj === "positive" ? "positif" : "négatif")]];
 function frIdTxt(id, s, grade) {
 if (typeof s !== "string" || !s) return s;
 if (grade >= 10) s = frZero(s); else if (grade >= 8) s = frZeroCol(s);
-if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, "$1p");
+
+
+if (grade >= 9 && FR_PENTE.has(id) && !/route|toboggan|rampe|piste|chemin|ski|luge|%/.test(s)) s = FR_PENTE_W.reduce((a, [re, by]) => a.replace(re, by), s);
+
+s = s.replace(/(^|[\s(«>*])· et :(?= ont)/g, "$1× et ÷");
+if (FR_ORD_P.has(id)) s = s.replace(/(^|[^\\\w\/'’])h(?![\w'’])/g, (m, a, o, all) => (/(?:\d|\\\)|\}|\))\s$/.test(all.slice(Math.max(0, o - 4), o + a.length)) || /temps|durée|heures?\s*$/.test(all.slice(Math.max(0, o - 14), o + a.length)) ? m : a + "p"));
 return s.replace(/(\S)[  ]?·[  ]?(?=\S)/g, (m, a, i, all) => {
 const L = all.slice(Math.max(0, i - 2), i + 1), R = all.slice(i + m.length, i + m.length + 3);
 return /(?:[A-Z]{2}|(?:^|[^A-Za-z'’])[uvwn])$/.test(L) && /^(?:[A-Z]{2}|[uvwn])(?![A-Za-z'’])/.test(R) ? m : a + " × ";
@@ -305,8 +361,11 @@ ORDRE_THEME.CO_BY.repere3d = {"11":"11C03"};
 
 
 const Expr = (() => {
-function tokenize(src) {
-const s = src
+
+
+
+function tokenize(src, o = {}) {
+const s = String(src)
 .replace(/[−–]/g, "-").replace(/[×·∙⋅]/g, "*").replace(/[÷:]/g, "/")
 .replace(/²/g, "^2").replace(/³/g, "^3")
 .replace(/(\d)'(?=\d{3})/g, "$1")
@@ -330,6 +389,7 @@ i = j; continue;
 if (c === "√") { toks.push({ t: "fn", v: "sqrt" }); i++; continue; }
 if (c === "∛") { toks.push({ t: "fn", v: "cbrt" }); i++; continue; }
 if (c === "π") { toks.push({ t: "const", v: "pi" }); i++; continue; }
+if (c === "°" && o.deg) { i++; continue; }
 if (/[a-zA-Zéè]/.test(c)) {
 let j = i;
 while (j < s.length && /[a-zA-Zéè]/.test(s[j])) j++;
@@ -339,7 +399,9 @@ else if (w === "cbrt") toks.push({ t: "fn", v: "cbrt" });
 else if (w === "ln") toks.push({ t: "fn", v: "ln" });
 else if (w === "log") toks.push({ t: "fn", v: "log" });
 
-else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push({ t: "fn", v: w });
+else if (["sin", "cos", "tan"].includes(w) && s.startsWith("⁻¹", j)) { toks.push({ t: "fn", v: "a" + w, deg: !!o.deg }); j += 2; }
+else if (/^a(?:rc)?(sin|cos|tan)$/.test(w)) toks.push({ t: "fn", v: "a" + w.slice(-3), deg: !!o.deg });
+else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push(w === "exp" ? { t: "fn", v: w } : { t: "fn", v: w, deg: !!o.deg });
 else if (w === "e" && !/[a-z]/i.test(s[j] || "")) toks.push({ t: "const", v: "e" });
 else if (w === "pi") toks.push({ t: "const", v: "pi" });
 
@@ -353,8 +415,8 @@ throw new Error("Caractère non reconnu : « " + c + " »");
 return toks;
 }
 
-function parse(src) {
-const toks = tokenize(src);
+function parse(src, o) {
+const toks = tokenize(src, o);
 let p = 0;
 const peek = () => toks[p];
 const isOp = (v) => peek() && peek().t === "op" && peek().v === v;
@@ -416,7 +478,7 @@ if (k.t === "const") { p++; return { t: "const", v: k.v }; }
 if (k.t === "fn") {
 p++;
 
-return { t: "fn", f: k.v, a: power() };
+return k.deg ? { t: "fn", f: k.v, a: power(), deg: true } : { t: "fn", f: k.v, a: power() };
 }
 if (isOp("(")) {
 p++;
@@ -444,7 +506,10 @@ case "sub": return evaluate(n.a, env) - evaluate(n.b, env);
 case "mul": return evaluate(n.a, env) * evaluate(n.b, env);
 case "div": return evaluate(n.a, env) / evaluate(n.b, env);
 case "pow": return Math.pow(evaluate(n.a, env), evaluate(n.b, env));
-case "fn": { const v = evaluate(n.a, env); return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
+case "fn": { const v = evaluate(n.a, env), D = Math.PI / 180;
+if (n.deg && /^(sin|cos|tan)$/.test(n.f)) return Math[n.f](v * D);
+if (/^a(sin|cos|tan)$/.test(n.f)) return Math[n.f](v) / (n.deg ? D : 1);
+return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
 default: return NaN;
 }
 }
@@ -462,7 +527,8 @@ case "sub": return tex(n.a) + " - " + tex(n.b);
 case "mul": return tex(n.a) + (n.implicit ? " " : " \\cdot ") + tex(n.b);
 case "div": return "\\frac{" + tex(unpar(n.a)) + "}{" + tex(unpar(n.b)) + "}";
 case "pow": return "{" + tex(n.a) + "}^{" + tex(unpar(n.b)) + "}";
-case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : "\\" + n.f + "\\left(" + tex(unpar(n.a)) + "\\right)";
+case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : /^a(sin|cos|tan)$/.test(n.f) ? "\\" + n.f.slice(1) + "^{-1}\\left(" + tex(unpar(n.a)) + "\\right)"
+: "\\" + n.f + "\\left(" + tex(unpar(n.a)) + (n.deg ? "^{\\circ}" : "") + "\\right)";
 case "list": return n.items.map(tex).join(" \\; ; \\; ");
 case "eq": return tex(n.a) + " = " + tex(n.b);
 default: return "?";
@@ -708,6 +774,8 @@ for (const tr of q.traps || []) {
 if (tr.none && none) return tr.m;
 if (tr.all && all) return tr.m;
 if (tr.s && got && same(got, tr.s)) return tr.m;
+
+if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return tr.m;
 }
 if (got && !spec.all && spec.values.length && got.length === spec.values.length && same(got.map((x) => -x), spec.values)) return "Les nombres sont bons, mais pas les signes : " + "x − a = 0 donne x = a.";
 return null;
@@ -737,8 +805,33 @@ return null;
 
 
 
-const UNIT_RE = /^(.*[\dπ)²³])\s*(km\/h|m\/s|km\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)\.?\s*$/;
+const UNIT_ALT = "(km\\/h|m\\/s|km\\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)",
+UNIT_RE = RegExp("^(.*[\\dπ)²³])\\s*" + UNIT_ALT + "\\.?\\s*$");
 function stripUnit(s) { const m = String(s).trim().match(UNIT_RE); return m && /\d/.test(m[1]) ? m[1].trim() : String(s); }
+
+
+const UNIT_SYN = { l: "l", litre: "l", kilo: "kg", kilogramme: "kg", gramme: "g", tonne: "t", fr: "CHF", "fr.": "CHF", franc: "CHF", euro: "€", eur: "€", sec: "s", seconde: "s", minute: "min", heure: "h", jour: "j", an: "an", année: "an", semaine: "sem", degré: "°", mètre: "m", kilomètre: "km", centimètre: "cm", ct: "ct", centime: "ct", "dm³": "l", "cm³": "ml", "°c": "°" };
+function unitKey(u) {
+u = String(u).replace(/(m)2$/, "$1²").replace(/(m)3$/, "$1³");
+if (/^(pixel|personne|élève|habitant)/.test(u)) return "";
+if (/^[mcdh]?L$/.test(u)) u = u.toLowerCase();
+const b = u.length > 2 && !/^(cts|ans|mois)$|\//.test(u) ? u.replace(/s$/, "") : u, k = b.toLowerCase();
+return UNIT_SYN[k] || (k === "cts" ? "ct" : k === "ans" ? "an" : u);
+}
+
+function unitOf(sol, sp, ask) {
+if (!sp || sp.kind !== "value" || !isFinite(sp.value) || sp.pctOk) return;
+const t = String(sol || "").replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, " $1").replace(/\\[,;:! ()]|~|\\quad|[\u202f\u00a0]/g, " ").replace(/\{,\}/g, ",")
+.replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/\^\{?\\circ\}?/g, "°").replace(/\\euro\b/g, "€");
+const ks = new Set(), re = RegExp("(\\d[\\d'’]*(?:,\\d+)?)(?:\\s*(?=[°€])|\\s+)" + UNIT_ALT + "(?![\\wÀ-ÿ²³/^'’])", "g");
+for (const m of t.matchAll(re)) {
+const n = +m[1].replace(/['’]/g, "").replace(",", "."), dec = (m[1].split(",")[1] || "").length, v = Math.abs(sp.value);
+if (Math.abs(n - v) <= (sp.round ? sp.round / 2 : 0) + (dec ? 0.5 * 10 ** -dec : 0) + 1e-9 * Math.max(1, v)) ks.add(unitKey(m[2]));
+}
+
+const k = ks.size === 1 && [...ks][0], en = [...String(ask || "").matchAll(RegExp("\\ben " + UNIT_ALT + "(?![\\wÀ-ÿ²³])", "g"))].map((m) => unitKey(m[1]));
+return k && (!en.length || en.includes(k)) ? k : undefined;
+}
 const NONE_RE = /aucun|∅|Ø|ø|⌀|vide|pas de solution|impossible|\{\s*\}/i, ALL_RE = /\btou[st]e?s?\b|ℝ|\bR\b|infinit/;
 const setInput = (input) => String(input).replace(/\bou\b/gi, ";").replace(/\b[a-zA-Z]\w*\s*=(?!=)/g, " ").replace(/[{}]/g, " ").replace(/^\s*;|;\s*$/g, "").trim();
 
@@ -858,6 +951,10 @@ return { html, pretty, texOf };
 })();
 
 function checkAnswer(spec, input) {
+const m = spec.unit && spec.kind === "value" && String(input).trim().match(UNIT_RE), r = checkAns(spec, input), u = m && /\d/.test(m[1]) && unitKey(m[2]);
+return u && u !== spec.unit && r.status === "correct" ? { status: "form", message: "Vérifie l'unité." } : r;
+}
+function checkAns(spec, input) {
 if (spec.kind === "value" && !(spec.pctOk && /%\s*$/.test(String(input)))) input = stripUnit(input);
 if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
 if (spec.kind === "ineq") {
@@ -896,7 +993,7 @@ if (spec.kind === "set" && (none || spec.values.length === 0)) return { status: 
 let tree;
 
 const pairIn = (t) => { const m = String(t).trim().match(/^[(\[]\s*([^()\[\]]*;[^()\[\]]*)\s*[)\]]$/); return m ? m[1] : String(t); };
-try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(input) : String(input)); }
+try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(spec.ratio ? String(input).replace(/\s*[:∶]\s*/g, " ; ") : input)  : String(input), spec.trigKeys ? { deg: true } : undefined); }
 catch (e) { return { status: "invalid", message: e.message }; }
 if (spec.kind === "value") {
 
@@ -981,13 +1078,15 @@ return { status: "wrong" };
 if (spec.kind === "pair") {
 const items = tree.t === "list" ? tree.items : [tree];
 const n = spec.values.length;
-if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
+if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : spec.ratio ? "Donne deux nombres séparés par « ; », dans l'ordre de l'énoncé." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
 
 { const g = items.map((i) => Expr.evaluate(i)); if (!g.every((x, k) => Expr.sameValue(x, spec.values[k])) && items.every((it, k) => Expr.sameValue(g[k], spec.values[k]) || roundedFrac(it, spec.values[k]))) return { status: "form", message: ROUNDED_FRAC }; }
 if (n === 3) { const g = items.map((i) => Expr.evaluate(i)); if (g.every((v, k) => Expr.sameValue(v, spec.values[k]))) return { status: "correct" }; return g.filter((v, k) => Expr.sameValue(v, spec.values[k])).length >= 1 ? { status: "close", message: "Une partie est juste : vérifie chaque valeur dans les trois équations." } : { status: "wrong" }; }
 const [u, v] = items.map((i) => Expr.evaluate(i));
 if (Expr.sameValue(u, spec.values[0]) && Expr.sameValue(v, spec.values[1])) return { status: "correct" };
-if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: spec.ratio ? "Les deux nombres sont justes, mais dans le mauvais ordre : respecte l'ordre de l'énoncé." : "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+
+if (spec.ratio && v && spec.values[1] && Expr.sameValue(u / v, spec.values[0] / spec.values[1]) && Math.abs(u) > Math.abs(spec.values[0])) return { status: "close", message: "C'est le bon ratio, mais pas sous forme irréductible : divise encore les deux nombres par un même nombre." };
 return { status: "wrong" };
 }
 if (spec.kind === "expr") {
@@ -2073,7 +2172,9 @@ parts[i] = t.replace(/ ([:;?!])/g, "\u00a0$1");
 
 
 
-const VAR = /^[a-zàâçéèêëîïôûù](?:[²³⁴]|\^\S+|_\S+|\([^)]*\))?\s*[=<>≤≥≠]/;
+
+
+const VAR = /^[a-zâçéèêëîïôûù](?:(?:['’″](?!\p{L}))+|[²³⁴]|\^\S+|_\S+|\([^)]*\))*\s*(?:[=<>≤≥≠+\-−·×÷]|(?:est|et|sont|vaut|ou)(?![\p{L}]))/u;
 const up = (m, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
 return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
 };
@@ -2084,7 +2185,7 @@ return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g,
 const plurTidy = (s) => s.replace(/(^|[^\d,.])(\d+) (\p{L}+)\(s\)/gu, (m, b, n, w) => b + n + " " + w + (+n >= 2 ? "s" : ""));
 
 
-const ELIDE_W = "heures?|habitants?|années?|élèves?|enfants?|euros?|œufs?|arbres?|amis?|entrées?|ordinateurs?|abonnés?|images?|unités?|objets?|exercices?|issues?|angles?|arêtes?|étages?|essais?|oranges?|ampoules?|abricots?|avions?|eau|il|ils|elle|elles|on|abord|autres?|essence|argent|huile|herbe|hiver|hôtel|été|automne|aire|axe|intervalle|ensemble|équation|expression|inconnue|entier";
+const ELIDE_W = "heures?|habitants?|années?|élèves?|enfants?|euros?|œufs?|arbres?|amis?|entrées?|ordinateurs?|abonnés?|images?|unités?|objets?|exercices?|issues?|angles?|arêtes?|étages?|essais?|oranges?|ampoules?|abricots?|avions?|eau|il|ils|elle|elles|on|abord|autres?|essence|argent|huile|herbe|hiver|hôtel|été|automne|aire|axe|intervalle|ensemble|équation|expression|inconnue|entier|un|une" ;
 const elideTidy = (s) => s.replace(new RegExp("(^|[^\\p{L}'’\\\\])([dD]e|[qQ]ue|[jJ]usque|[lL]orsque|[pP]uisque) (?=(?:" + ELIDE_W + ")(?![\\p{L}]))", "gu"), (m, b, w) => b + w.slice(0, -1) + "'");
 
 const moneyTidy = (s) => typeof s !== "string" ? s : elideTidy(plurTidy(s)).replace(/(^|[^\p{L}])([dD]e|[qQ]ue) (?=(?:[AEIOUÉÈÊÎ]|Y(?=[^aeiouyéèêëîïôûù]))[a-zàâçéèêëîïôûù]+)/gu, (m, b, w) => b + w.slice(0, -1) + "'").replace(/(^|[^\p{L}])([dD]e|[àÀ]) Le (?=\p{Lu})/gu, (m, b, w) => b + (/^[dD]/.test(w) ? w[0] + "u" : w === "à" ? "au" : "Au") + " ").replace(/(^|[^\p{L}])([dD]e|[àÀ]) Les (?=\p{Lu})/gu, (m, b, w) => b + (/^[dD]/.test(w) ? w[0] + "es" : w === "à" ? "aux" : "Aux") + " ").replace(/(\d(?:\{,\}|,))(\d)(?![\d{]|\{,|,\d)((?:\\\))?(?:\s|\\[ ,;]|~|&nbsp;|\\text\{\s*|\\mathrm\{\s*)*(?:CHF|€|francs?(?![a-z])|euros?(?![a-z])))/g, (m, a, b, c) => a + b + "0" + c);
@@ -2092,8 +2193,20 @@ const moneyTidy = (s) => typeof s !== "string" ? s : elideTidy(plurTidy(s)).repl
 const ONE_N = "boules|billes|jetons|cartes|perles|bonbons|stylos|livres|pièces|bleues|vertes|rouges|blanches|noires|jaunes|connexions|lancers|élèves|personnes|filles|garçons|enfants|adultes|flèches|tirs|paniers|buts";
 const ONE_A = "réussies|réussis|francs|rouges|bleues|vertes|blanches|noires|jaunes|gagnants|gagnantes|défectueuses|ratés|manqués";
 const oneTidy = (s) => typeof s !== "string" ? s : s.replace(new RegExp("(^|[^\\d,.'\\-−\\w])((?:\\\\\\()?1(?:\\\\\\))?) (" + ONE_N + ")(?: (" + ONE_A + "))?(?![\\p{L}])", "gu"), (m, b, one, n, a) => b + one + " " + n.slice(0, -1) + (a ? " " + a.slice(0, -1) : ""));
+
+
+
+
+const coef1 = (s, par = true) => typeof s !== "string" || !/1[a-z(]/.test(s) ? s : s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? (() => {
+t = t.replace(/(^\\\(|[\s(=+\-−])1([a-fi-kn-rt-z])(?![a-zA-Z{])(?!\s*=\s*\2(?![a-zA-Z]))/g, "$1$2");
+return par ? t.replace(/([+\-−]\s*)1\(([^()]*)\)/g, (m, a, x) => (/.\s*(?:[+\-−]|\\cdot|\\times)\s*./.test(x.trim()) ? a + "(" + x + ")" : m)) : t; })() : t).join("");
+const coefQ = (q) => { const o = { ...q, q: coef1(q.q, false), sol: coef1(q.sol) }; if (Array.isArray(q.hints)) o.hints = q.hints.map(coef1);
+if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: coef1(p.label, false), sol: coef1(p.sol) } : p));
+if (Array.isArray(q.guide)) o.guide = q.guide.map((g) => (g && typeof g === "object" ? { ...g, ask: coef1(g.ask), sol: coef1(g.sol) } : g));
+if (Array.isArray(q.traps)) o.traps = q.traps.map((t) => (t && typeof t === "object" ? { ...t, m: coef1(t.m) } : t)); return o; };
 const moneyQ = (q) => {
 if (!q || typeof q !== "object") return q;
+q = coefQ(q);
 const o = { ...q, q: oneTidy(moneyTidy(q.q)), sol: moneyTidy(q.sol) };
 if (Array.isArray(q.hints)) o.hints = q.hints.map(moneyTidy);
 if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: oneTidy(moneyTidy(p.label)) } : p));
@@ -2119,7 +2232,12 @@ if (first) return first;
 }
 return null;
 };
-const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y); return [
+
+
+const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y);
+const P = typeof Engine !== "undefined" && Engine.curProf; if (P && P.system === "FR" && P.grade <= 9) return [
+GS("Par quel nombre peux-tu diviser à la fois " + M(a) + " et " + M(b) + " ? Utilise les critères de divisibilité, et prends le plus grand possible.", g, M(a + " = " + g + " \\times " + a / g) + " et " + M(b + " = " + g + " \\times " + b / g) + " : on divise les deux par " + M(g) + ", et on ne peut plus simplifier.")];
+return [
 GS("Tout diviseur commun de " + M(a) + " et " + M(b) + " divise aussi leur différence. Calcule " + M(b + " - " + a) + ".", b - a, M(b + " - " + a + " = " + (b - a)) + "."),
 GS("Cherche le plus grand diviseur de " + M(b - a) + " qui divise aussi " + M(a) + " : PGDC = ?", g, M(a + " = " + g + " \\cdot " + a / g) + " et " + M(b + " = " + g + " \\cdot " + b / g) + " : PGDC " + M("= " + g) + ".")]; };
 const dec = (v) => String(+(+v).toFixed(10)).replace(".", "{,}");
@@ -2904,14 +3022,14 @@ const m0 = 100 * R.pick([2, 4, 8, 16]), T = R.pick([3, 5, 8, 10, 12]), t = R.int
 const mt = m0 * Math.pow(0.5, t / T), n = Math.ceil((T * Math.log(m0 / seuil)) / Math.log(2));
 return { q: "Une substance radioactive a une demi-vie de " + M(T) + " ans : sa masse est divisée par 2 tous les " + M(T) + " ans. On part de " + M(m0) + " g.",
 parts: [{ label: "a) Masse après " + 2 * T + " ans (g)", spec: { kind: "value", value: m0 / 4 } }, { label: "b) Masse après " + t + " ans (g, au centième)", spec: { kind: "value", value: mt, round: 0.01 } }, { label: "c) Après combien d'années entières la masse devient-elle inférieure à " + decTxt(seuil) + " g ?", spec: { kind: "value", value: n } }],
-hints: ["m(t) = " + m0 + " · 0,5^(t / " + T + ").", "c) Résous " + m0 + " · 0,5^(t/" + T + ") < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
+hints: ["\\(m(t) = " + m0 + " · 0{,}5^{t/" + T + "}\\).", "c) Résous \\(" + m0 + " · 0{,}5^{t/" + T + "}\\) < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
 sol: "a) " + M(m0 + " \\cdot 0{,}5^2 = " + m0 / 4) + " g. b) " + M(m0 + " \\cdot 0{,}5^{" + t + "/" + T + "} \\approx " + dec(r2(mt))) + " g. c) " + M("t > " + T + " \\cdot \\frac{\\ln " + dec(m0 / seuil) + "}{\\ln 2} \\approx " + dec(r2((T * Math.log(m0 / seuil)) / Math.log(2)))) + " : " + M(n) + " ans." };
 }],
 log: [() => {
 const n = R.pick([5, 8, 10, 12, 15, 20]), t = (Math.pow(2, 1 / n) - 1) * 100;
 return { q: "La population d'une ville double en " + M(n) + " ans, avec un taux de croissance annuel constant.",
 parts: [{ label: "a) Taux de croissance annuel (en %, au centième)", spec: { kind: "value", value: t, round: 0.01 } }, { label: "b) Facteur de multiplication en " + 3 * n + " ans", spec: { kind: "value", value: 8 } }],
-hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "q = 2^(1/" + n + ") ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
+hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "\\(q = 2^{1/" + n + "}\\) ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
 sol: "a) " + M("q = 2^{1/" + n + "} \\approx " + dec(Math.pow(2, 1 / n).toFixed(4))) + ", taux " + M("\\approx " + dec(r2(t)) + "\\,\\%") + ". b) " + M("2^3 = 8") + "." };
 }],
 sinlaw: [() => {
@@ -2970,7 +3088,6 @@ sol: "a) " + M(ad + db) + " m. b) " + M("BC = " + de + " \\cdot \\frac{" + (ad +
 };
 const probList = (id) => [...(PROB[id] ? [PROB[id]] : []), ...(PROB_EXTRA[id] || [])];
 const hasProb = (id) => probList(id).length > 0 || (typeof PROBX !== "undefined" && !!(PROBX[id] && PROBX[id].length));
-const probFor = (id) => R.pick(probList(id));
 
 
 
@@ -4090,8 +4207,8 @@ hint: "a² = a · a et a³ = a · a · a. L'exposant compte le nombre de facteur
 lesson: ["Puissances", "Une puissance est une multiplication répétée.", "\\(a^n\\) est le produit de \\(n\\) facteurs égaux à \\(a\\). \\(10^n\\) s'écrit 1 suivi de \\(n\\) zéros.", ["\\(5^3 = 5 \\cdot 5 \\cdot 5 = 125\\)", "\\(0{,}3^2 = 0{,}3 \\cdot 0{,}3 = 0{,}09\\)", "\\(10^4 = 10'000\\)"], "\\(2^3 = 8\\) et non \\(6\\) : on ne multiplie pas la base par l'exposant."],
 g: [
 () => { if (R.rand() < 0.6) { const a = R.int(2, 12); return QV("Calcule : " + M(a + "^2"), a * a, M(a + "^2 = " + a + " \\cdot " + a + " = " + a * a), { guide: [GS(M(a + "^2") + " = " + M(a + " \\cdot " + a) + " = ?", a * a, M(a * a) + ".")], traps: [TRAP(2 * a, a + "² = " + a + " · " + a + ", pas 2 · " + a + "."), TRAP(a * a + a, a + "² = " + a + " · " + a + ".")] }); } const a = R.int(2, 5); return QV("Calcule : " + M(a + "^3"), a ** 3, M(a + "^3 = " + a + " \\cdot " + a + " \\cdot " + a + " = " + a ** 3), { guide: [GS(M(a + " \\cdot " + a) + " = ?", a * a, M(a * a) + "."), GS("Encore " + M("\\cdot " + a) + " : " + M(a + "^3") + " = ?", a ** 3, M(a ** 3) + ".")], traps: [TRAP(3 * a, a + "³ = " + a + " · " + a + " · " + a + ", pas 3 · " + a + "."), TRAP(a * a, "C'est " + a + "² ; " + a + "³ a trois facteurs.")] }); },
-() => { const t = R.int(0, 2); if (t === 0) { const a = R.int(2, 9) / 10; return QV("Calcule : " + M(dec(a) + "^2"), fx(a * a), M(dec(a) + " \\cdot " + dec(a) + " = " + dec(fx(a * a))), { guide: [GS("Sans la virgule : " + M(Math.round(a * 10) + "^2") + " = ?", Math.round(a * 10) ** 2, M(Math.round(a * 10) ** 2) + "."), GS("Une décimale dans chaque facteur : deux en tout. Résultat ?", fx(a * a), M(dec(fx(a * a))) + ".")], traps: [TRAP(fx(2 * a), dec(a) + "² = " + dec(a) + " · " + dec(a) + ", pas 2 · " + dec(a) + "."), TRAP(fx(a * a * 10), "Deux décimales dans chaque facteur : le résultat en a deux.")] }); } if (t === 1) { const n = R.int(3, 6); return QV("Calcule : " + M("10^" + n), 10 ** n, M("10^" + n) + " s'écrit 1 suivi de " + n + " zéros : " + M(nb(10 ** n)) + ".", { guide: [GS("Combien de zéros après le 1 ?", n, n + " zéros."), GS(M("10^" + n) + " = ?", 10 ** n, M(nb(10 ** n)) + ".")], traps: [TRAP(10 * n, "10^" + n + " s'écrit 1 suivi de " + n + " zéros, pas 10 · " + n + "."), TRAP(10 ** (n - 1), "10^" + n + " : 1 suivi de " + n + " zéros.")] }); } const a = R.int(11, 15) / 10; return QV("Calcule : " + M(dec(a) + "^2"), fx(a * a), M(dec(a) + " \\cdot " + dec(a) + " = " + dec(fx(a * a))), { guide: [GS("Sans la virgule : " + M(Math.round(a * 10) + "^2") + " = ?", Math.round(a * 10) ** 2, M(Math.round(a * 10) ** 2) + "."), GS("Une décimale dans chaque facteur : deux en tout. Résultat ?", fx(a * a), M(dec(fx(a * a))) + ".")], traps: [TRAP(fx(2 * a), dec(a) + "² = " + dec(a) + " · " + dec(a) + ", pas 2 · " + dec(a) + "."), TRAP(fx(a * a * 10), "Deux décimales dans chaque facteur : le résultat en a deux.")] }); },
-() => { const a = R.int(4, 9), b = R.int(2, 3), c = b === 2 ? R.int(4, 5) : R.int(2, 5), v = a * a - b ** 3 + 2 ** c; return QV("Calcule : " + M(a + "^2 - " + b + "^3 + 2^" + c), v, M(a * a + " - " + b ** 3 + " + " + 2 ** c + " = " + v), { guide: [GS(M(a + "^2") + " = ?", a * a, M(a * a) + "."), GS(M(b + "^3") + " = ?", b ** 3, M(b ** 3) + "."), GS(M("2^" + c) + " = ?", 2 ** c, M(2 ** c) + "."), GS("Résultat : " + M(a * a + " - " + b ** 3 + " + " + 2 ** c) + " = ?", v, M(v) + ".")], traps: [TRAP(2 * a - 3 * b + 2 * c, "Une puissance n'est pas un produit par l'exposant."), TRAP(a * a - b ** 3 - 2 ** c, "Attention au signe devant " + "2^" + c + ".")] }); },
+() => { const t = R.int(0, 2); if (t === 0) { const a = R.int(2, 9) / 10; return QV("Calcule : " + M(dec(a) + "^2"), fx(a * a), M(dec(a) + " \\cdot " + dec(a) + " = " + dec(fx(a * a))), { guide: [GS("Sans la virgule : " + M(Math.round(a * 10) + "^2") + " = ?", Math.round(a * 10) ** 2, M(Math.round(a * 10) ** 2) + "."), GS("Une décimale dans chaque facteur : deux en tout. Résultat ?", fx(a * a), M(dec(fx(a * a))) + ".")], traps: [TRAP(fx(2 * a), dec(a) + "² = " + dec(a) + " · " + dec(a) + ", pas 2 · " + dec(a) + "."), TRAP(fx(a * a * 10), "Deux décimales dans chaque facteur : le résultat en a deux.")] }); } if (t === 1) { const n = R.int(3, 6); return QV("Calcule : " + M("10^" + n), 10 ** n, M("10^" + n) + " s'écrit 1 suivi de " + n + " zéros : " + M(nb(10 ** n)) + ".", { guide: [GS("Combien de zéros après le 1 ?", n, n + " zéros."), GS(M("10^" + n) + " = ?", 10 ** n, M(nb(10 ** n)) + ".")], traps: [TRAP(10 * n, M("10^{" + n + "}") + " s'écrit 1 suivi de " + n + " zéros, pas 10 · " + n + "."), TRAP(10 ** (n - 1), M("10^{" + n + "}") + " : 1 suivi de " + n + " zéros.")] }); } const a = R.int(11, 15) / 10; return QV("Calcule : " + M(dec(a) + "^2"), fx(a * a), M(dec(a) + " \\cdot " + dec(a) + " = " + dec(fx(a * a))), { guide: [GS("Sans la virgule : " + M(Math.round(a * 10) + "^2") + " = ?", Math.round(a * 10) ** 2, M(Math.round(a * 10) ** 2) + "."), GS("Une décimale dans chaque facteur : deux en tout. Résultat ?", fx(a * a), M(dec(fx(a * a))) + ".")], traps: [TRAP(fx(2 * a), dec(a) + "² = " + dec(a) + " · " + dec(a) + ", pas 2 · " + dec(a) + "."), TRAP(fx(a * a * 10), "Deux décimales dans chaque facteur : le résultat en a deux.")] }); },
+() => { const a = R.int(4, 9), b = R.int(2, 3), c = b === 2 ? R.int(4, 5) : R.int(2, 5), v = a * a - b ** 3 + 2 ** c; return QV("Calcule : " + M(a + "^2 - " + b + "^3 + 2^" + c), v, M(a * a + " - " + b ** 3 + " + " + 2 ** c + " = " + v), { guide: [GS(M(a + "^2") + " = ?", a * a, M(a * a) + "."), GS(M(b + "^3") + " = ?", b ** 3, M(b ** 3) + "."), GS(M("2^" + c) + " = ?", 2 ** c, M(2 ** c) + "."), GS("Résultat : " + M(a * a + " - " + b ** 3 + " + " + 2 ** c) + " = ?", v, M(v) + ".")], traps: [TRAP(2 * a - 3 * b + 2 * c, "Une puissance n'est pas un produit par l'exposant."), TRAP(a * a - b ** 3 - 2 ** c, "Attention au signe devant \\(2^{" + c + "}\\).")] }); },
 ] },
 { id: "tradexpr", theme: "no", label: "Traduire un énoncé en calcul", ex: "\\text{le double de la somme de 3 et 4} = 2 \\cdot (3 + 4)", CH: [9],  codes: "9NO3\\.03",
 hint: "Somme : +, différence : −, produit : ×, quotient : ÷. Le premier mot de la phrase dit quelle opération on fait en dernier : « le double de la somme de 3 et 5 » = 2 · (3 + 5).",
@@ -4106,7 +4223,7 @@ hint: "Les diviseurs vont par paires : 1 et n, 2 et n/2… Les multiples de a so
 lesson: ["Multiples et diviseurs", "\\(12 = 3 \\cdot 4\\) : 12 est un multiple de 3 ; 3 est un diviseur de 12.", "Pour lister les diviseurs, on cherche les paires de facteurs : \\(1 \\cdot 12\\), \\(2 \\cdot 6\\), \\(3 \\cdot 4\\).", ["Diviseurs de 12 : 1, 2, 3, 4, 6, 12", "Multiples de 7 : 7, 14, 21, 28…"], "1 et le nombre lui-même sont toujours des diviseurs : ne les oublie pas."],
 g: [
 () => { const a = R.int(3, 9), N = R.int(30, 90), m = (Math.floor(N / a) + 1) * a; return QV("Quel est le plus petit multiple de " + M(a) + " strictement supérieur à " + M(N) + " ?", m, M(a + " \\cdot " + (m / a - 1) + " = " + (m - a)) + " ne dépasse pas " + M(N) + " ; le suivant est " + M(a + " \\cdot " + m / a + " = " + m) + ".", { guide: [GS("Combien de fois " + a + " entre-t-il dans " + N + " ? (quotient entier)", Math.floor(N / a), M(a + " \\cdot " + Math.floor(N / a) + " = " + Math.floor(N / a) * a) + " ≤ " + N + "."), GS("Le multiple suivant ?", m, M(a + " \\cdot " + m / a + " = " + m) + ".")], traps: [TRAP(m - a, m - a === N ? "Strictement supérieur : " + N + " lui-même ne compte pas." : "Ce multiple ne dépasse pas " + N + "."), TRAP(m + a, "Il y a un multiple plus petit au-dessus de " + N + ".")] }); },
-() => { const n = R.pick([12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 60, 64, 72]), ds = divisors(n); return QV("Combien de diviseurs le nombre " + M(n) + " possède-t-il ?", ds.length, "Diviseurs : " + ds.join(", ") + ". Il y en a " + M(ds.length) + ".", { guide: [GS("Liste les diviseurs par paires (1 et " + n + ", 2 et " + n / 2 + "…). Le plus grand diviseur qui est au plus " + M("\\sqrt{" + n + "}") + " ?", ds.filter((x) => x * x <= n).pop(), "Paires : " + ds.filter((x) => x * x <= n).map((x) => x + " · " + n / x).join(", ") + "."), GS("Nombre total de diviseurs ?", ds.length, ds.join(", ") + ".")], traps: [TRAP(ds.length - 2, "N'oublie pas 1 et le nombre lui-même."), TRAP(ds.length - 1, "Fais la liste par paires : 1 et " + n + ", 2 et " + n / 2 + "… sans en oublier.")] }); },
+() => { const n = R.pick([12, 18, 20, 24, 28, 30, 36, 40, 42, 45, 48, 50, 60, 64, 72]), ds = divisors(n); return QV("Combien de diviseurs le nombre " + M(n) + " possède-t-il ?", ds.length, "Diviseurs : " + ds.join(", ") + ". Il y en a " + M(ds.length) + ".", { guide: [GS("Liste les diviseurs par paires (1 et " + n + ", " + ds[1] + " et " + n / ds[1] + "…). Dernier diviseur de la liste avant que les paires se répètent (il ne dépasse pas son partenaire) ?" , ds.filter((x) => x * x <= n).pop(), "Paires : " + ds.filter((x) => x * x <= n).map((x) => x + " · " + n / x).join(", ") + "."), GS("Nombre total de diviseurs ?", ds.length, ds.join(", ") + ".")], traps: [TRAP(ds.length - 2, "N'oublie pas 1 et le nombre lui-même."), TRAP(ds.length - 1, "Fais la liste par paires : 1 et " + n + ", " + ds[1] + " et " + n / ds[1] + "… sans en oublier.")] }); },
 () => { const a = R.int(3, 9), L = R.int(10, 40), H = L + R.int(30, 60), c = Math.floor(H / a) - Math.ceil(L / a) + 1; return QV("Combien y a-t-il de multiples de " + M(a) + " entre " + M(L) + " et " + M(H) + " (bornes comprises) ?", c, "Du premier, " + M(Math.ceil(L / a) * a + " = " + a + " \\cdot " + Math.ceil(L / a)) + ", au dernier, " + M(Math.floor(H / a) * a + " = " + a + " \\cdot " + Math.floor(H / a)) + " : " + M(Math.floor(H / a) + " - " + Math.ceil(L / a) + " + 1 = " + c) + ".", { guide: [GS("Premier multiple de " + a + " à partir de " + L + " : " + M(a + " \\cdot ?") + " (rang)", Math.ceil(L / a), M(a + " \\cdot " + Math.ceil(L / a) + " = " + Math.ceil(L / a) * a) + "."), GS("Dernier multiple jusqu'à " + H + " : rang ?", Math.floor(H / a), M(a + " \\cdot " + Math.floor(H / a) + " = " + Math.floor(H / a) * a) + "."), GS("Nombre de multiples : dernier rang − premier rang + 1 ?", c, M(Math.floor(H / a) + " - " + Math.ceil(L / a) + " + 1 = " + c) + ".")], traps: [TRAP(c - 1, "Compte le premier et le dernier multiple : dernier rang − premier rang + 1."), TRAP(c + 1, "Vérifie le premier et le dernier multiple de l'intervalle.")] }); },
 ] },
 { id: "divcrit", theme: "no", label: "Critères de divisibilité", ex: "471 : \\; 4 + 7 + 1 = 12 \\Rightarrow \\text{divisible par } 3", CH: [9],  MP: [12, "S1"], codes: "9NO4\\.02",
@@ -4887,7 +5004,7 @@ const S = { per: "Période : " + M("\\frac{360°}{" + b + "°} = " + dec(360 / b
 return QV("Dans un port, la hauteur d'eau (en m) est modélisée par " + M("h(t) = " + d + " + " + a + "\\sin(" + b + "° \\cdot t)") + ", où " + M("t") + " est le temps en heures. " + Q, V, S); },
 ] },
 { id: "logbase", theme: "fa", label: "Logarithmes : changement de base", ex: "\\log_4 8 = \\frac{\\ln 8}{\\ln 4} = \\frac{3}{2}", CH: [13], MP: null, codesMATU: "2\\.FO\\.10e",
-hint: "log_a(b) = ln b / ln a (ou log b / log a). Si a et b sont des puissances du même nombre, le résultat est une fraction.",
+hint: "\\(\\log_a(b) = \\ln b / \\ln a\\) (ou log b / log a). Si a et b sont des puissances du même nombre, le résultat est une fraction.",
 lesson: ["Changement de base", "La calculatrice ne connaît que \\(\\log\\) et \\(\\ln\\).", "\\(\\log_a b = \\frac{\\ln b}{\\ln a} = \\frac{\\log b}{\\log a}\\). En particulier \\(\\log_a b \\cdot \\log_b c = \\log_a c\\).", ["\\(\\log_4 8 = \\frac{\\ln 2^3}{\\ln 2^2} = \\frac{3}{2}\\)", "\\(\\log_3 20 = \\frac{\\ln 20}{\\ln 3} \\approx 2{,}73\\)"], "\\(\\frac{\\ln 8}{\\ln 4}\\) n'est pas \\(\\ln 2\\) : on ne simplifie pas « dans » un logarithme."],
 g: [
 () => { const a = R.pick([2, 3]), m = R.pick([2, 3]), n = R.int(1, 5); if (n % m === 0) return GEN.logbase(1); return QV("Calcule " + M("\\log_{" + a ** m + "} " + a ** n) + " (valeur exacte).", n / m, M("\\frac{\\ln " + a + "^" + n + "}{\\ln " + a + "^" + m + "} = \\frac{" + n + "}{" + m + "}") + ".", { traps: [TRAP(m / n, "Tu as inversé : " + M("\\log_{" + a ** m + "} " + a ** n + " = \\frac{\\ln " + a ** n + "}{\\ln " + a ** m + "}") + ".")], guide: [GS(M(a ** m) + " = " + M(a + "^{?}") + " : exposant ?", m, M(a + "^" + m) + "."), GS(M(a ** n) + " = " + M(a + "^{?}") + " : exposant ?", n, M(a + "^" + n) + "."), GS("Le log vaut le quotient des exposants ?", n / m, M("\\frac{" + n + "}{" + m + "}") + ".")] }); },
@@ -5088,7 +5205,7 @@ const rtn = (n, a) => (n === 2 ? "\\sqrt{" + a + "}" : "\\sqrt[" + n + "]{" + a 
 const FRP = [[4, 2], [8, 3], [9, 2], [16, 2], [16, 4], [25, 2], [27, 3], [32, 5], [36, 2], [49, 2], [64, 2], [64, 3], [64, 6], [81, 2], [81, 4], [100, 2], [125, 3]];
 FINE.push(
 { id: "expfrac", theme: "no", label: "Exposants fractionnaires", ex: "8^{\\frac{2}{3}} = 4", CH: [13], MP: null, codesMATU: "2\\.FO\\.10a",
-hint: "a^(1/n) est la racine n-ième de a ; a^(p/n) = (racine n-ième de a)^p ; un exposant négatif donne l'inverse.",
+hint: "\\(a^{1/n}\\) est la racine n-ième de a ; \\(a^{p/n} = (\\sqrt[n]{a})^p\\) ; un exposant négatif donne l'inverse.",
 lesson: ["Exposants fractionnaires", "Les puissances s'étendent aux exposants fractionnaires.", "\\(a^{\\frac{1}{n}} = \\sqrt[n]{a}\\) et \\(a^{\\frac{p}{n}} = \\left(\\sqrt[n]{a}\\right)^p = \\sqrt[n]{a^p}\\) (pour \\(a > 0\\)). Les règles restent vraies : \\(a^r \\cdot a^s = a^{r + s}\\), \\((a^r)^s = a^{r s}\\), \\(a^{-r} = \\frac{1}{a^r}\\).",
 ["\\(8^{\\frac{2}{3}} = (\\sqrt[3]{8})^2 = 4\\)", "\\(16^{-\\frac{3}{4}} = \\frac{1}{(\\sqrt[4]{16})^3} = \\frac{1}{8}\\)", "\\(\\sqrt[3]{x^2} \\cdot \\sqrt{x} = x^{\\frac{2}{3} + \\frac{1}{2}} = x^{\\frac{7}{6}}\\)"],
 "Calcule d'abord la racine, puis la puissance : les nombres restent petits."],
