@@ -1725,7 +1725,7 @@ function nowSample(ch) {
    premières ouvertes étaient les plus anciennes, un élève de 3e recevait prop, pct, statfreq…) : notions de la classe de
    l'élève d'abord (placeOf), celles des années précédentes seulement s'il en manque. Même règle au Collège et en MP. */
 const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade); };
-/* 08.12 (décision de l'enseignant, 2e série n° 2) : notion du programme de la classe (nowOwn) dont le chapitre vient APRÈS le
+/* 08.12 (décision de l'enseignant, 2e série n° 4) : notion du programme de la classe (nowOwn) dont le chapitre vient APRÈS le
    chapitre en classe (state.now) : « pas encore vu en classe » dans la séance. Ce n'est pas une notion hors programme. Catalogue
    et registres du socle seulement : aucun chapitre à charger (chapitres à la demande), aucune attente. */
 const pasVu = (id) => { if (!Engine.nowActive(state) || !nowOwn(id)) return false; const c = nowChapters(), k = (x) => c.findIndex((h) => h.ids.includes(x)), i = k(id); return i >= 0 && i > Math.max(...state.now.ids.map(k)); };

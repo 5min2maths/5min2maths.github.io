@@ -771,7 +771,7 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
    téléphone, 32 px à la tablette seulement */
 .pm-row { display: flex; flex-wrap: wrap; gap: 0; margin-top: 4px; }
 .pm-sq { width: 44px; height: 44px; flex: none; min-height: 0; box-sizing: border-box; padding: 6px; background-clip: content-box !important; border-radius: 13px; border: 0; box-shadow: none; cursor: pointer; display: inline-block; }
-.pasvu { margin-top: 6px; } /* 08.12 (2e série n° 2) : « pas encore vu en classe », sous l'en-tête de la question */
+.pasvu { margin-top: 6px; } /* 08.12 (2e série n° 4) : « pas encore vu en classe », sous l'en-tête de la question */
 .pm-sq.on { outline: 2px solid var(--blue); outline-offset: -5px; }
 .pm-pips { color: var(--gold-deep, #b8860b); letter-spacing: 2px; white-space: nowrap; } /* 29.11 : étapes vers la maîtrise */
 .pm-info { margin-top: 4px; padding: 4px 8px; border-radius: 8px; background: var(--soft, rgba(0,0,0,.05)); }
