@@ -555,6 +555,7 @@ function screenLevel() {
 // Reprise (21.11, signaux muets : élèves qui ferment l'onglet en plein positionnement et recommencent tout) :
 // le plan et la position sont gardés dans state.placement ; au retour, on reprend à la question suivante.
 function startPlacement() {
+  if (!Chap.ok(null)) return Chap.need(null, startPlacement); /* 08.12 : chapitres à la demande (positionnement : toutes les notions) */
   if (!state.placement || !state.placement.plan || !state.placement.plan.length) { state.placement = { plan: Engine.placementPlan(state), i: 0 }; save(); }
   /* 29.11 : prise en main (4 cartes, passable) avant la première question du positionnement, une fois par appareil */
   if (!state.placement.i && !tutoSeen()) return screenTuto(startPlacement);
@@ -964,6 +965,7 @@ function screenHome() {
   // 22.11 : « Ma fiche » (src/fiche.js) : une fiche par chapitre derrière Progrès. Retirée le 23.11 (branche archive/fiche) : inactif sans fiche.js.
   panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${themeMapCard()}${compsCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
   if (!panels[homeTab]) homeTab = "today";
+  if (homeTab !== "today" && homeTab !== "carnet" && !Chap.ok(null)) return Chap.need(null, screenHome); /* 08.12 : La mine, Jour J, Mon butin (compétences) : tous les chapitres de la classe */
   const fc = flameChip; flameChip = false; /* 28.11 (animations, n° 4) : la flamme de l'en-tête grossit une fois après la hausse du filon */
   const head = `<div class="spread home-head">${brand}<span class="row" style="gap:6px">${SYSTEMS.FR && state.profile ? `<span class="home-flag" role="img" aria-label="${state.profile.system === "FR" ? "Profil France" : "Profil Suisse"}" title="${state.profile.system === "FR" ? "Profil France" : "Profil Suisse"}">${FLAG(state.profile.system)}</span>` : ""}<span class="streak-chip${fc && alive && s.count ? " flame-up" : ""}" title="${alive && s.count ? "Ton filon : jours d'affilée" : "une séance aujourd'hui et ton filon repart à 1"}${s.best > 1 ? " · record " + s.best : ""}">${alive && s.count ? '<span class="chip-fl" aria-hidden="true">🔥</span> <b>' + s.count + "</b> j" : "✏️" /* 27.11 (revue, n° 6) : série perdue : l'icône seule, plus de « 0 j » au-dessus de « Content de te revoir ! » */}</span><span class="small muted hh-cl" title="Ta classe"><span class="hh-w">Classe </span>${classTag(state.profile) /* 26.11 (revue élèves, B9 : « Classe 2e MP » et « MP 2e ») : même forme partout */}</span><button class="btn-ghost gear" id="settings" aria-label="Réglages">⚙️</button></span></div>`;
   if (homeTab !== "today") {
@@ -1334,6 +1336,7 @@ function compsCard() {
   <button class="btn-primary" id="comps">Voir mes compétences et mes badges</button></div>`;
 }
 function screenComps() {
+  if (!Chap.ok(null)) return Chap.need(null, screenComps); /* 08.12 : chapitres à la demande (formes de chaque compétence) */
   if (refOn()) return screenCompsRef();
   const cat = Engine.catalog(state.profile), comps = state.comps || {};
   const statusTag = (id) => { const s = state.notions[id]; return !s ? "" : s.status === "avenir" ? '<span class="tag">à venir</span>' : s.status === "nonvu" ? '<span class="tag">pas encore vu en classe</span>' : ""; };
@@ -1377,6 +1380,7 @@ function screenComps() {
    Fonctions et algèbre, Espace), champ
    du PER en petit ; années précédentes du cycle repliées (remplace la progression du PER brut du 25.11). */
 function screenCompsRef() {
+  if (!Chap.ok(null)) return Chap.need(null, screenCompsRef);
   const p = state.profile, y0 = Referentiel.year(p), fr = Referentiel.isFR(p), W = fr ? "positionnées" : "notées";
   const line = (r) => {
     /* 30.11 (CO, référentiel cycle) : champ du PER en petit sous l'intitulé */
@@ -1746,6 +1750,7 @@ function nowSampleId(id) {
   return q && q.q ? `<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}</div>` : "";
 }
 function screenNowRefine(ch, fromList) {
+  if (!Chap.ok(null)) return Chap.need(null, () => screenNowRefine(ch, fromList)); /* 08.12 : exemples de chaque chapitre */
   const own = ch.ids.filter(nowOwn), older = ch.ids.filter((id) => !nowOwn(id));
   const act = Engine.nowActive(state) ? state.now.ids.filter((id) => ch.ids.includes(id)) : [];
   const sel = new Set(act.length && act.length < ch.ids.length ? act : []);
@@ -1777,6 +1782,7 @@ function screenNowRefine(ch, fromList) {
 }
 function nowChoose(ch) { const ids = nowPickIds(ch); Engine.setNow(state, ids); save(); sendNow(ids); toast("Noté : tes séances se concentrent sur « " + ch.label.replace(/^\d+\.\s*/, "") + " »."); screenHome(); }
 function screenNow() {
+  if (!Chap.ok(null)) return Chap.need(null, screenNow);
   const chs = nowChapters();
   if (chs.length < 2) return chs.length ? screenNowRefine(chs[0], true) : screenNowList();
   const act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
@@ -1797,6 +1803,7 @@ function screenNow() {
   if (none) none.onclick = () => { Engine.setNow(state, []); save(); screenHome(); };
 }
 function screenNowList() {
+  if (!Chap.ok(null)) return Chap.need(null, screenNowList);
   const p = state.profile, cur = Engine.catalog(p).filter((c) => c.current && state.notions[c.id]);
   const chosen = new Set(Engine.nowActive(state) ? state.now.ids : []);
   const box = (c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${c.label}</span></label>`;
@@ -1836,6 +1843,7 @@ function sendNow(ids) {
 
 // ---------------- Je prépare mon test ----------------
 function screenPrep() {
+  if (!Chap.ok(null)) return Chap.need(null, screenPrep); /* 08.12 : préparation d'évaluation, Jour J (plusieurs chapitres) */
   const cat = Engine.catalog(state.profile).filter((c) => state.notions[c.id]);
   const chosen = new Set(state.prep && Engine.prepActive(state) ? state.prep.ids : []);
   // On ne demande que les notions de l'année : celles des années précédentes sont vues, sans poser la question.
@@ -1964,6 +1972,7 @@ const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id
 // track = false : consultation par lien (#l-…, contrôle de l'auteur), rien n'est envoyé.
 // opts (25.11, séance de 5 minutes) : { short: défis facultatifs (Devine puis Retiens), eyebrow: étape de la séance }.
 function screenLesson(id, cont0, review, track = true, opts = {}) {
+  if (!Chap.ok([id])) return Chap.need([id], () => screenLesson(id, cont0, review, track, opts)); /* 08.12 : chapitre de la leçon */
   const L = lessonOf(id);
   if (state) { Badges.onLesson(state, id); save(); }
   let S = null;
@@ -2071,6 +2080,7 @@ function carnetJumelle(code, id, d, fallback) {
    difficulté (Engine.struggling) : 3 questions au plus ; sinon 5. */
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
 function startCarnet(only, pick) {
+  { const ids = (state.carnet || []).map((x) => x.id); if (!Chap.ok(ids)) return Chap.need(ids, () => startCarnet(only, pick)); } /* 08.12 : chapitres des erreurs à polir */
   const x = pick != null ? (state.carnet || [])[pick] : null; /* lu avant le ménage (carnetSweep peut décaler les indices) */
   carnetSweep(); /* 29.11 (n° 3) */
   const plan = x ? [x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : "")] /* 02.12 : une pépite choisie */ : carnetPlan(carnetMax(), only);
@@ -2162,6 +2172,7 @@ function prepMark(kind) {
   (state.prep.log = state.prep.log || {})[day()] = kind; save();
 }
 function startPrepTask(kind) {
+  if (!Chap.ok(null)) return Chap.need(null, () => startPrepTask(kind));
   const ids = state.prep.ids.filter((id) => state.notions[id]);
   if (kind === "autoeval") return screenQcm();
   if (kind === "apres") { const A = typeof atState === "function" ? atState() : null; return A && A.runs.length ? atTest() : screenQcm(); }
@@ -2361,6 +2372,8 @@ function nextQuestion(redo) {
   if (!redo && session.i >= session.plan.length) return screenSummary();
   const raw = redo ? redo.id : session.plan[session.i], forceProb = String(raw).startsWith("PROB:");
   const parts = String(raw).split("|"), id = forceProb ? raw.slice(5) : parts[0], kind = redo ? redo.kind : parts[2];
+  /* 08.12 (/entretien, chapitres à la demande) : chapitres des notions qui restent au programme de la séance, chargés en une fois */
+  if (!Chap.ok([id])) return Chap.need([id].concat(redo ? [] : session.plan.slice(session.i).map((e) => String(e).replace(/^PROB:/, "").split("|")[0])), () => nextQuestion(redo));
   /* 26.11 (décision de l'enseignant, n° 12) : un automatisme est toujours de niveau 1, même dans un programme gardé (reprise). */
   const level = parts[2] === "drill" ? 1 : parts[1] ? +parts[1] : undefined;
   const ns = state.notions[id];
@@ -3429,6 +3442,22 @@ const sessionInfo = () => ({ niveau: state ? statNiveau(state.profile) : "", fmt
    (src/presente.js) forment le paquet « x » de la version publiée (docs/p-x.js) : chargé en arrière-plan après le premier
    écran, ou à la première ouverture d'une de ces pages. Dans dist/ et les pages de test, tout est déjà là (xReady). */
 const xReady = () => typeof Curieux !== "undefined" || typeof window.loadPack !== "function";
+/* 08.12 (/entretien, CHAPITRES À LA DEMANDE ; tools/poids.md § « Chapitres à la demande ») : dans la version publiée (docs/),
+   les chapitres différés d'une classe (build.py, marques « // @chapitre ») ne sont exécutés qu'à la demande (window.loadChap).
+   Tout écran qui tire des questions passe par Chap.need(ids, suite) : ids = notions, null = tous les chapitres de la classe
+   (écrans multi-chapitres : préparation, Jour J, À polir, compétences, positionnement). Sources, dist/ et pages de test :
+   tout est déjà là (window.chapOk absent). Hors ligne, chapitre jamais chargé : message, retour à l'accueil. */
+const Chap = {
+  ok: (ids) => typeof window.chapOk !== "function" || window.chapOk(ids || null),
+  need(ids, f) {
+    if (Chap.ok(ids)) return f();
+    const t = setTimeout(() => h('<section class="card" style="margin:24px 16px"><p class="muted">Chargement du chapitre…</p></section>'), 250);
+    window.loadChap(ids || null).then(() => { clearTimeout(t); f(); }, () => { clearTimeout(t); homeTab = "today"; screenHome(); toast("Pas de connexion : ce chapitre n'est pas encore sur cet appareil. Réessaie une fois connecté."); });
+  },
+};
+/* Filet (version publiée) : une question tirée d'un chapitre pas encore chargé est notée (window.__chapMiss, contrôlé par
+   tools/test_paquets.py) et son chapitre est chargé pour la suite. */
+if (typeof window.chapOk === "function") { const b0 = Engine.build; Engine.build = function (id) { if (!window.chapOk([id])) { (window.__chapMiss = window.__chapMiss || []).push(id); window.loadChap([id]).catch(() => {}); } return b0.apply(this, arguments); }; }
 function withX(f) {
   if (xReady()) return f();
   window.loadPack("x").then(f, () => toast("Pas de connexion : cette partie de l'app n'est pas encore sur cet appareil. Réessaie une fois connecté."));
@@ -3811,6 +3840,7 @@ function screenSummary() {
    mode auteur, Réglages → « Explorer au hasard » : notion du catalogue de la classe du profil, niveau 1 à 4 et valeurs tirés
    au hasard, à la suite ; règle de la calculatrice de la classe (Engine.finalize) ; rien n'est enregistré (ni maîtrise ni stats). */
 function screenRandom(back) {
+  if (!Chap.ok(null)) return Chap.need(null, () => screenRandom(back));
   const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
   if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
   /* 01.12 (commentaire de l'auteur monomes-4 : « piocher au hasard dans toutes les rubriques, dont curieux et histoire ») :

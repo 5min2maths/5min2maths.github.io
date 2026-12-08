@@ -87,7 +87,16 @@ async def scenario(port, url):
         await ev("window.__ancien = 1, 1")
         await ev("ensurePacks({ system: 'CH', grade: 13, track: 'college', minutes: 5 }, true), 1")
         hc = await cdp.attendre("!window.__ancien && window.__packsAtStart && state && state.profile && state.profile.grade === 13 && state.placement ? JSON.stringify(window.__packsAtStart) : null", 40)
-        ok(bool(hc) and json.loads(hc) == val(await ev("window.__ordre.C['13']")), "hors ligne : changement de classe (2e Collège), code de la classe depuis le cache")
+        ok(bool(hc) and json.loads(hc) == val(await ev("window.__ordre.C['13'].filter((i) => !(window.__ordre.K || {})[i])")),  # 08.12 : sans les chapitres à la demande
+           "hors ligne : changement de classe (2e Collège), code de la classe depuis le cache")
+        # 08.12 (/entretien, chapitres à la demande) : hors ligne, élève de 1re Collège déjà placé : socle depuis le cache, puis un
+        # chapitre différé (eq2, 7. Degré 2) chargé à la demande depuis le cache du service worker
+        await ev("(() => { const s = Engine.newState({ system: 'CH', grade: 12, track: 'college', minutes: 5 }); Engine.autoInit(s); s.placed = true; s.tourDone = true; Store.save(s); sessionStorage.clear(); return 1; })()")
+        await ev("window.__ancien = 1, 1")
+        await cdp.call("Page.reload")
+        h12 = await cdp.attendre("!window.__ancien && window.__packsAtStart && document.querySelector('#app .home-head') && state && state.profile && state.profile.grade === 12 ? 1 : null", 40)
+        ch = val(await ev("(async () => { const a = chapOk(['eq2']); await loadChap(['eq2']); const q = Engine.build('eq2', 2, 7, state.profile); return a + '|' + chapOk(['eq2']) + '|' + !!(q && q.q); })()"))
+        ok(bool(h12) and ch == "false|true|true", "hors ligne : 1re Collège, chapitre différé (eq2) chargé à la demande depuis le cache (" + str(ch) + ")")
         # 04.12 (/app) : hors ligne, visualisation (paquet « v » à la demande) ouverte depuis le cache
         vz = val(await ev("(async () => { const a = typeof VISU.pyth; const d = document.createElement('div'); document.body.appendChild(d); VISU.mount(d, 'pyth'); await d.__visuP; const r = a + '|' + !!d.querySelector('svg'); d.remove(); return r; })()"))
         ok(vz == "undefined|true", "hors ligne : visualisation chargée à la demande depuis le cache (" + str(vz) + ")")

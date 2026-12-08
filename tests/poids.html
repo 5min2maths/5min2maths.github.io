@@ -68,12 +68,18 @@ function mere() {
   const fails = [], ok = (c, m) => { if (!c && fails.length < 40) fails.push(m); };
   const F = POIDS.files, lignes = [];
   /* 1. plafonds */
-  const premier = (p) => ["index.html"].concat(segsDe(p).map((i) => POIDS.seg[i][0]), ["start.js"]);
+  /* 08.12 (/entretien, CHAPITRES À LA DEMANDE ; tools/poids.md § « Chapitres à la demande ») : premier chargement = élève de la
+     classe sans chapitre en cours ni notion travaillée : sans les chapitres différés (POIDS.chap), chargés à la demande. Le
+     plafond porte sur lui ; « tous chapitres vus » (élève qui a travaillé tous les chapitres) est affiché, non plafonné
+     (décision à prendre par l'enseignant, tools/poids.md). */
+  const CH = POIDS.chap || {};
+  const premier = (p, tv) => ["index.html"].concat(segsDe(p).filter((i) => tv || !CH[i]).map((i) => POIDS.seg[i][0]), ["start.js"]);
   const ko = (fs, i) => Math.round(fs.reduce((a, f) => a + (F[f] ? F[f][i] : NaN), 0) / 1024);
   for (const [k, max] of Object.entries(PLAFOND_KO)) {
     const fs = premier(k === "nouveau" ? null : PROFILS[k]), g = ko(fs, 1);
     ok(g <= max, k + " : premier chargement " + g + " Ko gzip > plafond " + max + " Ko");
-    lignes.push(k + " " + g + " Ko (reste " + (max - g) + ")");
+    const tv = ko(premier(k === "nouveau" ? null : PROFILS[k], true), 1);
+    lignes.push(k + " " + g + " Ko (reste " + (max - g) + ")" + (tv !== g ? " ; tous chapitres vus " + tv + " Ko" : ""));
   }
   const fx = POIDS.x.flatMap((i) => POIDS.seg[i][2]);
   for (const f of ["histoire.js", "curieux.js", "presente.js"]) ok(fx.indexOf(f) >= 0, f + " doit être dans le paquet x");

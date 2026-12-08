@@ -102,6 +102,7 @@ const Referentiel = (() => {
   const cids = (r) => [...new Set(pairs(r).map(([id, d]) => compOf(id, d)))];
   /* Formes (ctx) tirées pour (notion, niveau) par un profil : 30 graines, en cache (le niveau peut être relevé par Engine.make). */
   const formsC = {};
+  if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { for (const k in formsC) delete formsC[k]; }); /* 08.12 : chapitre chargé à la demande, formes à recalculer */
   const formsAt = (p, id, d) => {
     const k = [p.system, p.grade, p.track, p.niv, id, d].join("|");
     if (!formsC[k]) { const st = { profile: p }, cs = new Set(); for (let s = 1; s <= 30; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx) cs.add(q.ctx); } catch (e) { break; } } formsC[k] = [...cs]; }

@@ -78,7 +78,8 @@ async def scenario(port, url):
         await ev(mc.ETAT_HABITUE)
         await charge(url)
         a1 = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")))
-        ok(a1 == D["C"]["11"], "élève de 11e : exactement les %d segments de la 11e, dans l'ordre, avant l'accueil" % len(a1))
+        sk = lambda c: [i for i in D["C"][c] if str(i) not in (D.get("K") or {})]  # 08.12 : sans chapitre différé
+        ok(a1 == sk("11"), "élève de 11e : exactement les %d segments de la 11e, dans l'ordre, avant l'accueil" % len(a1))
         h1 = val(await ev("!!document.querySelector('#app .hub')"))
         ok(h1, "élève de 11e : l'accueil s'affiche")
         hx = val(await ev("new Promise((ok) => { document.querySelector('[data-door=hist]').click(); const t0 = Date.now(); (function w() { const e = document.querySelector('#app .eyebrow'); if (e && /Chercheurs d\'or/.test(e.textContent)) ok(1); else if (Date.now() - t0 > 8000) ok(0); else setTimeout(w, 50); })(); })"))
@@ -88,7 +89,7 @@ async def scenario(port, url):
         ok(cx == 1, "élève de 11e : la case Curieux ouvre une question curieuse (" + str(cx) + ")")
         await ev("screenHome(), 1")
         ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
-        ok(sansx(ap) == D["C"]["11"], "élève de 11e : aucun autre segment exécuté après l'accueil")
+        ok(sansx(ap) == sk("11"), "élève de 11e : aucun autre segment exécuté après l'accueil")
         # 02.12 (/entretien poids) : sujet blanc EVACOM dans le paquet x : absent avant l'accueil, son écran s'ouvre (evacomGo)
         ev0 = val(await ev("typeof EVACOM === 'undefined' || window.__packsAtStart.every((i) => window.__ordre.X.indexOf(i) < 0)"))
         evx = val(await ev("new Promise((ok) => { evacomGo(() => screenEvacom()); const t0 = Date.now(); (function w() { const a = document.querySelector('#app'); if (a && /Partie 1/.test(a.textContent) && typeof EVACOM !== 'undefined') ok(1); else if (Date.now() - t0 > 8000) ok(0); else setTimeout(w, 50); })(); })"))
@@ -104,7 +105,7 @@ async def scenario(port, url):
            "élève de 11e : registre des visualisations au premier écran, pas leur code ni les leçons du Collège (%d segment(s) « v »)" % len(Z))
         vz = val(await ev("new Promise((ok) => { screenLesson('factor', () => screenHome(), false, false); const pb = document.querySelector('#pc button'); if (pb) pb.click(); /* 06.12 : Visualise vient après Devine (8b20c08, 04.12) : on répond d'abord */ const ch = /Chargement/.test((document.getElementById('vz') || {}).textContent || ''); const t0 = Date.now(); (function w() { const z = document.getElementById('vz'); if (z && z.querySelector('svg') && z.__visu) ok((ch ? 'c' : '-') + 'v'); else if (Date.now() - t0 > 8000) ok(z ? z.textContent.slice(0, 80) : 0); else setTimeout(w, 50); })(); })"))
         ap = json.loads(val(await ev("JSON.stringify(window.__segs)")))
-        ok(vz == "cv" and all(i in ap for i in Z) and sansxz(ap) == D["C"]["11"] and val(await ev("window.packsOk(state.profile)")),
+        ok(vz == "cv" and all(i in ap for i in Z) and sansxz(ap) == sk("11") and val(await ev("window.packsOk(state.profile)")),
            "élève de 11e : leçon factor, « Chargement… » puis l'animation (paquet v à la demande), code de la classe inchangé (" + str(vz) + ")")
         await ev("screenHome(), 1")
         await erreurs()
@@ -112,7 +113,7 @@ async def scenario(port, url):
             await charge(url + lien, "window.__packsAtStart && document.querySelector('#vz svg') ? 1 : null")
             at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
             t = val(await ev("document.querySelector('#app h2') ? document.querySelector('#app h2').textContent : ''"))
-            ok(at == D["C"][k] and t and val(await ev("!!document.getElementById('vz').__visu")),
+            ok(at == sk(k) and t and val(await ev("!!document.getElementById('vz').__visu")),
                "lien %s (élève de 11e) : code de la classe (%d segments, pas tout le code) + paquet v, l'animation s'affiche (%s)" % (lien, len(at or []), t))
             await erreurs()
         await ev("location.hash = '#v-pyth', 1")
@@ -130,7 +131,7 @@ async def scenario(port, url):
             g = val(await ev("state && state.profile ? state.profile.grade + state.profile.track : ''"))
             pl = val(await ev("!!(state && state.placement && state.placement.plan && state.placement.plan.length)"))
             q = val(await ev("%s.map((id) => { const q = Engine.build(id, 2, 7); return q && (q.q || q.parts) ? 1 : 0; }).join('')" % json.dumps(ids)))
-            ok(r and at == D["C"][k] and g == "%d%s" % (prof[1], prof[2]) and pl and q == "1" * len(ids),
+            ok(r and at == sk(k) and g == "%d%s" % (prof[1], prof[2]) and pl and q == "1" * len(ids),
                "changement de classe → %s : rechargement avec ses %s segments, profil %s, positionnement %s, questions %s" % (k, len(at or []), g, pl, q))
             await erreurs()
             if k == "13":  # 04.12, Collège (/app) : visualisations du Collège (table « 12s ») : leçon vecteurs, animation à la demande
@@ -152,7 +153,7 @@ async def scenario(port, url):
         r = await apres_rechargement("(() => { draft = { system: 'CH', grade: 10, track: 'college', minutes: 5 }; screenLevel(); document.getElementById('next').click(); return 1; })()")
         at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
         t = val(await ev("(state && state.profile ? state.profile.grade : 0) + '|' + !!(state && state.placement) + '|' + !!document.querySelector('#app .qtext, #app input, #app .choices')"))
-        ok(r and at == D["C"]["10"] and t and t.startswith("10|true"), "nouvel élève → 10e : rechargement avec les segments de la 10e, positionnement (" + str(t) + ")")
+        ok(r and at == sk("10") and t and t.startswith("10|true"), "nouvel élève → 10e : rechargement avec les segments de la 10e, positionnement (" + str(t) + ")")
         await erreurs()
 
         # 5. liens : tout le code, dans l'ordre
@@ -180,6 +181,74 @@ async def scenario(port, url):
         await charge(url + "#v-pyth", "window.__packsAtStart && document.querySelector('#vz svg') ? 1 : null")
         at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
         ok(at == D["U"], "nouvel élève, lien #v-pyth : code commun seul avant l'écran, puis l'animation (paquet v)")
+        await erreurs()
+
+        # 7. 08.12 (/entretien, CHAPITRES À LA DEMANDE, tools/poids.md) : 1re Collège, chapitres différés (src/riche_1c.js)
+        K = {int(i): v for i, v in (D.get("K") or {}).items()}
+        k12 = [i for i in D["C"]["12"] if i in K]
+        ok(len(k12) >= 8, "1re Collège : %d chapitres différés" % len(k12))
+        P12 = "{ system: 'CH', grade: 12, track: 'college', minutes: 5 }"
+        etat = lambda extra="": "(() => { const s = Engine.newState(%s); Engine.autoInit(s); s.placed = true; s.tourDone = true; %s Store.save(s); localStorage.setItem('m2m-auteur', '1'); sessionStorage.clear(); return 1; })()" % (P12, extra)
+        attend = lambda cond, ms=10000: ev("new Promise((ok) => { const t0 = Date.now(); (function w() { let r = null; try { r = (%s); } catch (e) {} if (r) ok(r); else if (Date.now() - t0 > %d) ok(0); else setTimeout(w, 50); })(); })" % (cond, ms))
+        sans_k = [i for i in D["C"]["12"] if i not in K]
+        async def eleve12(extra=""):
+            await ev(etat(extra)); await charge(url)
+            return json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+        at = await eleve12()
+        ok(at == sans_k and not val(await ev("chapOk(null)")), "1re Collège, élève sans notion travaillée : socle seul avant l'accueil (%d segments, %d chapitres différés)" % (len(at or []), len(k12)))
+        # séance : les chapitres des notions du programme sont chargés avant la 1re question, aucune question tirée sans son chapitre
+        r = val(await ev("(window.__chapMiss = [], startSession(), 1)"))
+        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
+        miss = val(await ev("JSON.stringify(window.__chapMiss || [])"))
+        ok(q == 1 and miss == "[]", "1re Collège : séance, chapitres du programme chargés à la demande avant la question (tirées sans chapitre : %s)" % miss)
+        await erreurs()
+        # préparation d'évaluation et Jour J (plusieurs chapitres)
+        await eleve12()
+        r = val(await ev("(window.__chapMiss = [], screenPrep(), 1)"))
+        q = val(await attend("chapOk(null) && /prépare|évaluation|test/i.test(document.querySelector('#app').textContent) ? 1 : null"))
+        ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "1re Collège : préparation d'évaluation, tous les chapitres chargés avant l'écran")
+        await erreurs()
+        # carnet « À polir » : erreur d'un chapitre non chargé (eq2, 7. Degré 2)
+        await eleve12("s.carnet = [{ id: 'eq2', d: 2, date: '2026-12-01', ok: 0 }];")
+        r = val(await ev("(window.__chapMiss = [], !chapOk(['eq2']) && (startCarnet(), 1))"))
+        q = val(await attend("chapOk(['eq2']) && document.querySelector('#app .qtext, #app input, #app .choices') ? 1 : null"))
+        ok(r == 1 and q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "1re Collège : À polir, erreur d'un chapitre non chargé (eq2) : chapitre chargé, question posée")
+        await erreurs()
+        # écran des compétences (formes de chaque compétence : tous les chapitres, cache des formes recalculé)
+        await eleve12()
+        r = val(await ev("(window.__chapMiss = [], screenComps(), 1)"))
+        q = val(await attend("chapOk(null) && /compétences/i.test(document.querySelector('#app').textContent) ? 1 : null"))
+        ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "1re Collège : écran des compétences après chargement de tous les chapitres")
+        await erreurs()
+        # chapitre en classe et notion déjà travaillée : leurs chapitres (et les antérieurs qui partagent une notion) avant l'accueil
+        at = await eleve12("s.now = { ids: ['eq2'], since: '2026-12-01' }; s.notions.rel.seen = 2;")
+        pris = [i for i in (at or []) if i in K]
+        ok(any("eq2" in K[i] for i in pris) and any("rel" in K[i] for i in pris) and len(pris) < len(k12),
+           "1re Collège, chapitre en classe (eq2) et notion travaillée (rel) : leurs chapitres avant l'accueil (%d sur %d)" % (len(pris), len(k12)))
+        await erreurs()
+        # hors ligne, chapitre jamais chargé : message propre, retour à l'accueil ; reconnecté : chargé
+        await eleve12()
+        await cdp.call("Network.enable")
+        # sans le service worker ni le cache HTTP (sinon le chapitre vient de son cache : c'est le cas normal, contrôlé par tools/test_hors_ligne.py) :
+        # appareil hors ligne avant que le service worker ait tout mis en cache
+        await cdp.call("Network.setBypassServiceWorker", bypass=True)
+        await cdp.call("Network.setCacheDisabled", cacheDisabled=True)  # ni le cache HTTP (chapitre chargé par une page précédente)
+        await cdp.call("Network.emulateNetworkConditions", offline=True, latency=0, downloadThroughput=-1, uploadThroughput=-1)
+        r = val(await ev("(window.__f = 0, Chap.need(['eq2'], () => { window.__f = 1; }), 1)"))
+        q = val(await attend("[...document.querySelectorAll('.toast')].some((t) => /Pas de connexion/.test(t.textContent)) && document.querySelector('#app .hub') ? 1 : null"))
+        etat = val(await ev("JSON.stringify([window.__f, chapOk(['eq2']), [...document.querySelectorAll('.toast')].map((t) => t.textContent).join(' / '), !!document.querySelector('#app .hub')])"))
+        ok(q == 1 and val(await ev("window.__f === 0 && !chapOk(['eq2'])")), "hors ligne, chapitre jamais chargé : « Pas de connexion », retour à l'accueil (%s)" % etat)
+        await cdp.call("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
+        await cdp.call("Network.setBypassServiceWorker", bypass=False)
+        await cdp.call("Network.setCacheDisabled", cacheDisabled=False)
+        r = val(await ev("(Chap.need(['eq2'], () => { window.__f = 1; }), 1)"))
+        q = val(await attend("window.__f === 1 && chapOk(['eq2']) ? 1 : null"))
+        ok(q == 1, "reconnecté : le chapitre se charge")
+        await erreurs()
+        # changement de classe depuis la 1re : rechargement avec le socle de la 2e, aucun chapitre de 1re
+        r = await apres_rechargement("ensurePacks({ system: 'CH', grade: 13, track: 'college', minutes: 5 }, true), 1")
+        at = json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+        ok(r and at == [i for i in D["C"]["13"] if i not in K], "changement de classe 1re → 2e Collège : socle de la 2e, aucun chapitre de 1re")
         await erreurs()
 
         # 6. erreurs JavaScript

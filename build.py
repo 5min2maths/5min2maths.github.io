@@ -280,21 +280,41 @@ def retire(k, sans):
             if k in CLASSES[c] and c not in sans: CLASSES[c].append(e)
     return e
 MARQUE = re.compile(r"^// @paquet (\S+)[^\n]*\n", re.M)
+# 08.12 (/entretien, CHAPITRES À LA DEMANDE ; tools/poids.md § « Chapitres à la demande ») : « // @chapitre id1 id2 … » (colonne 0,
+# entre deux instructions de premier niveau, à l'intérieur d'un morceau de paquet) : le morceau qui suit reste dans le paquet
+# courant mais devient un CHAPITRE DIFFÉRÉ, son propre segment, chargé avant le premier écran seulement si l'élève a l'une de
+# ces notions en classe (« En ce moment en classe »), en préparation, ou déjà travaillée (seen > 0) ; sinon à la demande
+# (window.loadChap, src/app.js Chap). « // @chapitre - » : retour au morceau ordinaire du paquet. Drapeau CHAPITRES_DEMANDE :
+# False = marques ignorées (construction identique à celle d'avant).
+CHAPITRES_DEMANDE = True
+MARQUE_CH = re.compile(r"^// @(paquet|chapitre) ([^\n]*)\n", re.M)
+CHAP = {}  # morceau (« fichier@n ») → notions du chapitre différé
 def morceaux(f):
     t = (SRC / f).read_text()
-    m = list(MARQUE.finditer(t))
+    m = [(x.start(), x.group(2).split()[0] if x.group(1) == "paquet" else ("@" + " ".join(x.group(2).split("—")[0].split()))) for x in MARQUE_CH.finditer(t)
+         if x.group(1) == "paquet" or CHAPITRES_DEMANDE]
     sans_de = lambda n: list(dict.fromkeys(RETIRE_0212.get(n, []) + RETIRE_FR_MORCEAU.get(n, [])))
     if not m: return [(f, retire(paquet(f), sans_de(f)) if sans_de(f) else paquet(f), t)]
-    bornes = [(0, "-")] + [(x.start(), x.group(1)) for x in m]
+    bornes = [(0, "-")] + m
     out = []
+    courant = "-"  # étiquette du dernier « @paquet » (les chapitres restent dans ce paquet)
     for j, (a, k) in enumerate(bornes):
         b = bornes[j + 1][0] if j + 1 < len(bornes) else len(t)
+        ids = None
+        if k.startswith("@"):
+            ids = k[1:].split(); k = courant
+            if ids == ["-"]: ids = None
+            else: assert ids and all(re.fullmatch(r"[A-Za-z0-9_]+", x) for x in ids), (f, ids)
+        else: courant = k
         k = paquet(f) if k == "-" else k
+        if ids: assert k not in ("", "x", "v"), (f, "chapitre différé hors d'un paquet de classe")
         assert k in ["", "x", "v"] + NIV + SEULS, (f, k)  # 02.12 : « x » = à la demande (sujet blanc EVACOM, src/riche_11c.js)
         n = f if j == 0 else "%s@%d" % (f, j)
         if k in ("", "x", "v"): assert not (RETIRE_0212.get(n) or RETIRE_FR_MORCEAU.get(n)), n  # code commun, paquets à la demande : jamais retirés
         elif sans_de(n): k = retire(k, sans_de(n))
-        if t[a:b].strip(): out.append((n, k, t[a:b]))
+        if t[a:b].strip():
+            out.append((n, k, t[a:b]))
+            if ids: CHAP[n] = ids
     return out
 PIECES = [m for f in JS if f != "app.js" for m in morceaux(f)]
 TEXTE = {n: x for n, _, x in PIECES}
@@ -304,11 +324,13 @@ def groupe(k):  # k = étiquette de paquet (d'un fichier ou d'un morceau)
     # (un paquet requis par toutes les classes reste hors du code commun : pas chargé pour l'écran d'entrée d'un nouvel élève)
 SEG = []  # [nom publié, groupe, fichiers (morceaux : « fichier@n »)]
 for f, k, _ in PIECES:  # app.js = start.js
-    g = groupe(k)
+    g = groupe(k) + ("#" + f if f in CHAP else "")  # 08.12 : un chapitre différé = son propre segment (groupe « classes#morceau »)
     if SEG and SEG[-1][1] == g: SEG[-1][2].append(f)
     else: SEG.append([None, g, [f]])
 for i, s in enumerate(SEG): s[0] = "s%02d.js" % i  # même règle dans le chargeur (S = nombre de segments)
-SEGS_DE = {c: [i for i, s in enumerate(SEG) if s[1] == "" or (s[1] not in ("", "x", "v") and c in s[1].split(","))] for c in TOUS}
+SEGS_DE = {c: [i for i, s in enumerate(SEG) if s[1] == "" or (s[1] not in ("", "x", "v") and c in s[1].split("#")[0].split(","))] for c in TOUS}
+KS = {i: CHAP[s[2][0]] for i, s in enumerate(SEG) if s[2][0] in CHAP}  # 08.12 : segment de chapitre différé → ses notions
+assert all(len(SEG[i][2]) == 1 for i in KS)
 COMMUN = [i for i, s in enumerate(SEG) if s[1] == ""]
 XS = [i for i, s in enumerate(SEG) if s[1] == "x"]
 ZS = [i for i, s in enumerate(SEG) if s[1] == "v"]  # 04.12 : code des visualisations (src/visu.js), chargé à la première ouverture
@@ -324,11 +346,14 @@ loader = """<script>
   // Chargement dans l'ordre des sources (27.11, agent ordre ; build.py, tools/poids.md). S = segments (ordre de JS),
   // C = segments de chaque classe, X = paquet « x » (à la demande), U = code commun (nouvel élève),
   // Z = paquet « v » (04.12 : code des visualisations, chargé à la première ouverture d'une visualisation, VISU.load).
-  var V = "%(v)s", S = %(S)s, C = %(C)s, X = %(X)s, U = %(U)s, Z = %(Z)s, T = [], done = [], mode = "";
+  var V = "%(v)s", S = %(S)s, C = %(C)s, X = %(X)s, U = %(U)s, Z = %(Z)s, K = %(K)s, T = [], done = [], mode = "", CK = null;
+  // 08.12 (/entretien, chapitres à la demande) : K = segments de CHAPITRE DIFFÉRÉ → leurs notions ; chargés avant le premier
+  // écran si l'élève a l'une de ces notions en classe, en préparation ou déjà travaillée, sinon à la demande (loadChap).
   // 07.12 soir (/entretien, découpage par classe) : S = NOMBRE de segments, noms s00.js, s01.js… (−0,3 Ko gzip pour chaque classe)
   for (var i = 0, n = S; i < n; i++) T.push(i);
+  for (var k in K) K[k] = K[k].split(" ");
   S = T.map(function (i) { return "s" + (i < 10 ? "0" : "") + i + ".js"; });
-  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z }; // pour les tests
+  window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z, K: K }; // pour les tests
   function cle(p) {
     if (!p || typeof p !== "object") return null;
     if (p.system === "FR") { var f = +p.grade === 6 && C.FR6 ? "FR6" : +p.grade === 7 && C.FR5 ? "FR5" : +p.grade === 8 && C.FR4 ? "FR4" : +p.grade === 9 && C.FR3 ? "FR3" : +p.grade <= 9 ? "FRc" : +p.grade === 10 && C.FR10 ? "FR10" : +p.grade === 11 && C.FR11 ? "FR11" : +p.grade === 12 && C.FR12 ? "FR12" : "FRl"; return C[f] ? f : null; } // 02.12 : collège 6e–3e / lycée 2nde–Tle
@@ -336,7 +361,30 @@ loader = """<script>
     return C[k] ? k : null;
   }
   function segs(p) { var k = cle(p); return k ? C[k] : T; } // classe inconnue : tout (= sources complètes)
-  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0 && Z.indexOf(i) < 0; }); } // paquets à la demande (x, v) : hors du code de la classe
+  function sansX(L) { return L.filter(function (i) { return X.indexOf(i) < 0 && Z.indexOf(i) < 0 && !K[i]; }); } // paquets à la demande (x, v) et chapitres différés : hors du code de la classe
+  // Chapitres différés de la classe CK touchant ces notions (toutes si ids est vide), pas encore exécutés.
+  function inter(a, b) { return a.some(function (n) { return b.indexOf(n) >= 0; }); }
+  // Fermeture : un chapitre n'est jamais exécuté avant un chapitre antérieur (ordre des sources) qui partage une notion avec lui
+  // (les formes d'une notion s'enregistrent dans l'ordre des sources : même tirage).
+  function ferme(L, pool) { for (var ch = 1; ch;) { ch = 0; pool.forEach(function (j) { if (L.indexOf(j) < 0 && L.some(function (i) { return j < i && inter(K[j], K[i]); })) { L.push(j); ch = 1; } }); } return L.sort(function (x, y) { return x - y; }); }
+  function chaps(ids) { var pool = (CK ? C[CK] : []).filter(function (i) { return K[i] && done.indexOf(i) < 0; });
+    return ferme(pool.filter(function (i) { return !ids || inter(K[i], ids); }), pool); }
+  window.chapOk = function (ids) { return mode === "tout" || !chaps(ids).length; };
+  var kc = null; // chargement de chapitres en cours (un à la fois : ordre des sources entre eux)
+  window.loadChap = function (ids) {
+    // un segment après l'autre, arrêt au premier échec (réseau coupé : jamais un chapitre sans ceux qui le précèdent)
+    var go = function () { var L = chaps(ids); return L.length ? L.reduce(function (p, i) { return p.then(function () { return charge([i]); }); }, Promise.resolve()).then(function () { try { window.dispatchEvent(new Event("m2m-chap")); } catch (e) {} }) : Promise.resolve(); };
+    kc = (kc || Promise.resolve()).then(go, go);
+    return kc;
+  };
+  // Notions utiles dès le premier écran : chapitre en classe, préparation en cours, notions déjà travaillées.
+  function utiles(st) {
+    var u = [], n = st && st.notions || {};
+    if (st && st.now && st.now.ids) u = u.concat(st.now.ids);
+    if (st && st.prep && st.prep.ids) u = u.concat(st.prep.ids);
+    for (var id in n) if (n[id] && n[id].seen > 0) u.push(id);
+    return u;
+  }
   function url(i) { return S[i] + "?v=" + V; }
   // Code exécuté identique à celui des sources pour cette classe (tout, ou exactement ses segments, dans l'ordre).
   window.packsOk = function (p) { if (mode === "tout") return true; var a = sansX(done), b = sansX(segs(p)); return a.length === b.length && a.every(function (x, j) { return x === b[j]; }); };
@@ -374,9 +422,11 @@ loader = """<script>
   try { o = JSON.parse(sessionStorage.getItem("m2m-ordre")); sessionStorage.removeItem("m2m-ordre"); } catch (e) {}
   var first;
   if ((o && o.tout) || /^#(q-|l-|auteur|decouvrir|parents?\\b|enseignants)/.test(location.hash)) first = T; // 04.12 : #v-… = code de la classe + paquet « v »
-  else if (o && o.p && cle(o.p)) { window.__reprise = o.p; first = segs(o.p); }
-  else first = st && st.profile ? segs(st.profile) : U;
+  else if (o && o.p && cle(o.p)) { window.__reprise = o.p; first = segs(o.p); CK = cle(o.p); }
+  else { first = st && st.profile ? segs(st.profile) : U; CK = st && st.profile ? cle(st.profile) : null; }
   if (first === T) mode = "tout";
+  else { var ut = utiles(st), pq = first.filter(function (i) { return K[i]; }), garde = ferme(pq.filter(function (i) { return inter(K[i], ut); }), pq);
+    first = first.filter(function (i) { return !K[i] || garde.indexOf(i) >= 0; }); }
   // MathJax (24.11) : chez un habitué il est en cache, on le charge tout de suite et l'app attend qu'il soit prêt
   // (pas de TeX brut à l'écran) ; pour une première visite, il vient après l'affichage (il ne prend pas la bande passante du code).
   function mathjax() { if (window.__mj) return; window.__mj = 1; var m = document.createElement("script"); m.src = "%(mj)s"; m.async = true; document.head.appendChild(m); }
@@ -420,7 +470,7 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
     'd.dataset.t0=performance.now();var L=function(){if(!d.isConnected)return;var W=innerWidth,H=innerHeight;if(H<200||W<200)return;var t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
     'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"};L();requestAnimationFrame(L);addEventListener("resize",L)})()</script>\n')
 import sys as _sys0; _sys0.path.insert(0, str(ROOT / "tools")); from minijs import minify as _minify  # 07.12 soir (/entretien) : chargeur minifié comme les segments (commentaires retirés : −0,8 Ko gzip pour chaque classe)
-_ldr = loader % {"v": version, "S": len(SEG), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "mj": MJ}
+_ldr = loader % {"v": version, "S": len(SEG), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "K": J_({str(i): " ".join(v) for i, v in KS.items()}), "mj": MJ}
 assert _ldr.startswith("<script>\n") and _ldr.endswith("</script>\n")
 docs_body = splash_boot + '<main id="app"></main>\n' + "<script>\n" + _minify(_ldr[len("<script>\n"):-len("</script>\n")]) + "</script>\n"
 (ROOT / "docs").mkdir(exist_ok=True)
@@ -451,7 +501,7 @@ SW = SW.replace('"./start.js?v=__VERSION__",', '"./start.js?v=__VERSION__",\n  '
 # segments (fichiers, groupe), segments de chaque classe.
 import gzip
 POIDS = {"files": {f.name: [len(b), len(gzip.compress(b, 9))] for f in sorted((ROOT / "docs").glob("*.js")) + [ROOT / "docs" / "index.html"] for b in [f.read_bytes()]},
-         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "v": ZS, "commun": COMMUN, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
+         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "v": ZS, "commun": COMMUN, "chap": {str(i): v for i, v in KS.items()}, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
 (ROOT / "tests" / "_poids_data.js").write_text("window.POIDS = " + _json.dumps(POIDS) + ";\n")
 for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "favicon.svg"):  # 27.11 : logo Pépite² (tools/logo/gen_logos.py)
     shutil.copy(SRC / "pwa" / f, ROOT / "docs" / f)
