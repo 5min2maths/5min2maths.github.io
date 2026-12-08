@@ -695,7 +695,7 @@ function placementSentence(pr) {
 function screenPlacementDone(pr) {
   if (!pr || !pr.n) { const P = Object.values(state.notions).filter((s) => s.placed); pr = { n: P.length, ok: P.filter((s) => s.m >= 0.75).length, dk: P.filter((s) => s.m < 0.25).length }; }
   const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
-  firstPlan = { d: day(), fmt, plan };
+  firstPlan = { d: day(), fmt, plan, st: state }; /* st : seulement pour cet élève (pas après une restauration ou un autre profil) */
   const ids = [...new Set(plan.filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0]))];
   const noms = ids.filter((id) => NOTIONS.some((x) => x.id === id)).map(nLabel).slice(0, 3); /* libellé de la classe (France : labelG, labelFR) */
   h(`${brand}<h2>Ton <span class="mark">point de départ</span></h2>
@@ -1029,7 +1029,11 @@ function screenHome() {
     /* 27.11 (décision de l'enseignant, n° 31) : retour après une absence (3 jours ou plus) : « Content de te revoir ! » en tête
        de la phrase de série perdue (court, sans compter les jours manqués ; la phrase du 26.11 reste telle quelle). */
     const away = lostK && lostK <= addDays(today, -3), rec = Math.max(s.best || 0, s.count);
-    const lostLine = lostK && state.lostSeen && state.lostSeen.k === lostK && state.lostSeen.d === today ? `<p class="small streak-lost">${away ? "Content de te revoir ! " : ""}Ton filon de ${s.count} ${s.count > 1 ? "jours" : "jour"} s'est arrêté. Fais une séance aujourd'hui : il repart à 1.${rec > 1 ? " Ton record : " + rec + " jours." : ""}</p>` : "";
+    /* 09.12 (décision 3 « élèves faibles » du 08.12, texte /app) : le retour commence par ce que l'élève a gardé (pépites de
+       l'année, pépites à polir), avant le filon arrêté. Le retour en douceur (séance) est du ressort du moteur (/contenu). */
+    const keptTxt = () => { const pts = ypPts(), k = (state.carnet || []).length;
+      return pts || k ? `Tu as gardé ${pts ? `tes ${nbFmt(pts)} pépite${pts > 1 ? "s" : ""}` : ""}${pts && k ? " et " : ""}${k ? `${k} pépite${k > 1 ? "s" : ""} à polir` : ""}. ` : ""; };
+    const lostLine = lostK && state.lostSeen && state.lostSeen.k === lostK && state.lostSeen.d === today ? `<p class="small streak-lost">${away ? "Content de te revoir ! " + keptTxt() : ""}Ton filon de ${s.count} ${s.count > 1 ? "jours" : "jour"} s'est arrêté. Fais une séance aujourd'hui : il repart à 1.${rec > 1 ? " Ton record : " + rec + " jours." : ""}</p>` : "";
     const nowLine = !Engine.nowActive(state) ? `<button type="button" class="btn-sec small" id="nowpick">📚 Choisir mon chapitre travaillé en classe</button>`
       : Engine.nowStale(state) ? `<div class="now-ask"><b>📚 Cette semaine en classe, tu travailles toujours :</b><span>${esc(state.now.ids.map(nLabel).join(" · "))} ?</span><div class="row now-ask-btns"><button type="button" class="btn-sec small" id="nowyes">Oui, toujours</button><button type="button" class="btn-sec small" id="nowpick">J'ai changé de chapitre</button></div></div>`
       : `<span class="small now-lab">📚 ${esc(state.now.ids.map(nLabel).join(" · "))}</span><button type="button" class="btn-ghost small" id="nowpick">changer</button>`;
@@ -2347,7 +2351,7 @@ function themeMapCard() {
   /* 29.11 (commentaire de l'auteur, page-mon-tresor : « maîtrise juste après une bonne réponse, trop rapide ») : Engine.mastered */
   const col = (s) => (!s.seen ? "var(--line)" : Engine.mastered(s) ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
   /* 24.11 (demande de l'auteur) : sur téléphone, title ne s'affiche pas ; un toucher sur la case montre la notion sous la rangée. */
-  const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+  const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : Engine.autoAcquis(s) ? "automatisme acquis" /* 09.12 */ : s.m >= 0.45 ? "en route" : "à travailler");
   /* 29.11 (décision de l'enseignant, option A : règle stricte gardée, mais le chemin vers la maîtrise est visible) : étapes
      ●●○ = réussites du premier coup sur les 3 demandées, et ce qui manque encore, en une phrase. */
   const MO = Engine.MASTER.ok, pips = (s) => { const n = Math.min(MO, MO - Engine.masteryGap(s).ok); return "●".repeat(n) + "○".repeat(MO - n); };
@@ -2370,7 +2374,7 @@ function themeMapCard() {
 function startSession() {
   let fmt = Engine.todayFormat(state), plan;
   /* 09.12 : la séance annoncée à la fin du positionnement (firstPlan) est celle qui est servie, le même jour et au même format */
-  if (firstPlan && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && Engine.practiced(x))) plan = firstPlan.plan;
+  if (firstPlan && firstPlan.st === state && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && Engine.practiced(x))) plan = firstPlan.plan;
   else plan = Engine.planSession(state, fmt);
   firstPlan = null;
   Engine.logFormat(state, fmt); save();
@@ -3774,6 +3778,7 @@ function weekText(w) {
   const parts = [];
   if (w.ups.length) parts.push(plur(w.ups.length, "compétence a monté", "compétences ont monté"));
   if (w.cons.length) parts.push(plur(w.cons.length, "notion consolidée", "notions consolidées"));
+  if ((w.auto || []).length) parts.push(plur(w.auto.length, "automatisme acquis", "automatismes acquis")); /* 09.12 */
   if (w.fixed) parts.push(plur(w.fixed, "pépite polie", "pépites polies"));
   if (!parts.length && w.first.length) parts.push(isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note de compétence", "premières notes de compétences")); /* 26.11 soir : vocabulaire LSU pour la France */
   // Jours et questions : toujours sur 7 jours (historique) ; comparaisons de notes : depuis le premier instantané.
@@ -3794,11 +3799,13 @@ function weekCard() {
   const more = (n) => (n > MAX ? `<li class="small muted">et ${n - MAX} autre${n - MAX > 1 ? "s" : ""}</li>` : "");
   const ups = w.ups.length ? `<div><b>${plur(w.ups.length, "compétence en hausse", "compétences en hausse")}</b><ul class="week-list">${w.ups.slice(0, MAX).map((x) => `<li><span>${esc(x.label)}</span><span class="week-notes"><span class="note ${noteCls(x.b)}">${noteTxt(x.b)}</span>→<span class="note ${noteCls(x.a)}">${noteTxt(x.a)}</span></span></li>`).join("")}${more(w.ups.length)}</ul></div>` : "";
   const cons = w.cons.length ? `<div><b>${plur(w.cons.length, "notion consolidée", "notions consolidées")}</b><ul class="week-list">${w.cons.slice(0, MAX).map((id) => `<li><span>✅ ${esc(nLab(id))}</span></li>`).join("")}${more(w.cons.length)}</ul></div>` : "";
+  /* 09.12 (élèves faibles) : automatismes acquis (niveau 1 réussi du premier coup sur 2 jours), à côté des notions consolidées */
+  const auto = (w.auto || []).length ? `<div><b>${plur(w.auto.length, "automatisme acquis", "automatismes acquis")}</b><ul class="week-list">${w.auto.slice(0, MAX).map((id) => `<li><span>⚙️ ${esc(nLab(id))}</span></li>`).join("")}${more(w.auto.length)}</ul></div>` : "";
   const first = w.first.length ? `<div class="small">🆕 ${isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note de compétence", "premières notes de compétences")}</div>` : "";
   const fixed = w.fixed ? `<div class="small">✨ ${plur(w.fixed, "pépite polie", "pépites polies")} (erreurs réussies à nouveau)</div>` : "";
-  const calm = !ups && !cons && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
+  const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
   return `<div class="card stack week-card"><div class="spread"><span class="eyebrow">📈 Ma semaine</span><span class="small muted">7 derniers jours</span></div>
-    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
+    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
 }
 
 // Bilan par notion (21.11, amélioration UX 6) : ce qui est acquis aujourd'hui, ce qui reviendra, au lieu d'une simple liste.

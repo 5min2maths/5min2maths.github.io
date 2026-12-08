@@ -1093,7 +1093,7 @@ const Engine = {
   week(state, today = day()) {
     const lim = addDays(today, -6), S = (Array.isArray(state.snaps) ? state.snaps : []).filter((x) => x && x.d >= lim && x.d <= today);
     const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && this.practiced(x)); /* 09.12 : jours avec essai */
-    const out = { ups: [], first: [], cons: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
+    const out = { ups: [], first: [], cons: [], auto: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
     out.fixed = (Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= lim && d <= today).length;
     if (!ref) return out;
     // Activité dans la fenêtre avant le premier instantané (state d'avant le 24.11) : on dit « depuis le … ».
@@ -1109,6 +1109,8 @@ const Engine = {
     out.ups.sort((x, y) => y.a - y.b - (x.a - x.b) || y.a - x.a);
     const had = new Set(ref.k || []);
     out.cons = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; return s && s.status !== "prim" /* 27.11 : notions de primaire exclues */ && this.mastered(s) && !had.has(id); });
+    /* 09.12 : automatismes acquis cette semaine (dernière réussite du premier coup au niveau 1 dans les 7 jours) */
+    out.auto = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; if (!s || s.status === "prim" || !this.autoAcquis(s)) return false; const L = s.att.filter((x) => x[1] === 1 && x[2] === 1).pop(); return !!L && L[0] >= lim; });
     return out;
   },
   // Compétence : les 8 dernières réponses (1, 0,5 ou 0).
@@ -2079,6 +2081,16 @@ const Engine = {
       return joker ? "joker" : "";
     }
     return "";
+  },
+  /* 09.12 (décision 5 « élèves faibles » de l'enseignant du 08.12) : AUTOMATISME ACQUIS, affiché à côté de « consolidée » pour
+     l'élève qui réussit sans encore atteindre le niveau 2. Critère (simple, documenté dans tools/archive/app_lot_09-12.md) : notion
+     pas encore consolidée (mastered), réussie DU PREMIER COUP AU NIVEAU 1 sur au moins 2 jours différents (journal s.att,
+     positionnement compris), et dernière tentative pas ratée. Rendu : carte de progression, « Ma semaine », bilan. */
+  autoAcquis(s) {
+    if (!s || this.mastered(s)) return false;
+    const a = Array.isArray(s.att) ? s.att : [];
+    if (!a.length || a[a.length - 1][2] === 0) return false;
+    return new Set(a.filter((x) => x[1] === 1 && x[2] === 1).map((x) => x[0])).size >= 2;
   },
   /* 09.12 : jour de pratique = au moins un essai vérifié ce jour-là (règle du filon) ; entrée d'avant le 09.12 (sans t) : n > 0 */
   practiced(x) { return !!x && x.n > 0 && x.t !== 0; },

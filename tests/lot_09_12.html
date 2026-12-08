@@ -173,7 +173,7 @@ sec("auto", () => {
     try { Engine.todayFormat = () => "auto"; startSession(); for (let i = 1; i < session.plan.length; i++) { session.i = i; nextQuestion(); } }
     finally { window.renderQuestion = rq; Engine.todayFormat = tf; }
     const txtF = Engine.fmtText(state, "auto"), k = +((txtF.match(/^(\d+)/) || [])[1] || 0);
-    if (k && k !== Q.length) fail(nom + " : « " + txtF + " » pour " + Q.length + " question(s)");
+    if (k && k !== Q.length) fail(nom + " : « " + txtF + " » pour " + Q.length + " question(s) ; plan " + session.plan.join(",") + " ; now " + JSON.stringify(state.now));
     Q.forEach((q) => { n++; if (q.d !== 1) fail(nom + " : automatisme de niveau " + q.d + " (" + q.id + ")"); else if (!Engine.isDrill(q)) fail(nom + " : question non rapide dans la série (" + q.id + ") : " + String(q.q).replace(/<[^>]+>/g, "").slice(0, 80)); });
   }
   if (n < 40) fail("trop peu de questions de série vues : " + n);
@@ -257,7 +257,34 @@ sec("deun", () => {
   }
 });
 
-//@@SECTIONS@@
+// ---------- 14. Élèves faibles : « automatisme acquis » ; message de retour qui commence par ce qui est gardé (décisions 3 et 5 du 08.12) ----------
+sec("faibles", () => {
+  const d = (k) => addDays(today, -k), A = (att, extra) => Object.assign({ seen: att.length, m: 0.6, att }, extra || {});
+  const CAS = [[[[d(3), 1, 1, ""], [d(1), 1, 1, ""]], true, "2 jours au niveau 1"], [[[d(1), 1, 1, ""], [d(1), 1, 1, ""]], false, "un seul jour"],
+    [[[d(3), 1, 1, ""], [d(1), 1, 1, ""], [today, 1, 0, ""]], false, "dernière tentative ratée"], [[[d(3), 1, 0.5, ""], [d(1), 1, 1, ""]], false, "réussite au 2e essai"],
+    [[[d(4), 1, 1, ""], [d(3), 2, 1, ""], [d(1), 1, 1, ""]], true, "niveau 2 en plus, sans maîtrise"]];
+  for (const [att, want, lab] of CAS) if (Engine.autoAcquis(A(att)) !== want) fail("automatisme acquis (" + lab + ") : " + !want);
+  const mast = A([[d(5), 1, 1, ""], [d(3), 2, 1, ""], [d(1), 1, 1, ""]], { m: 0.9 }); if (Engine.mastered(mast) && Engine.autoAcquis(mast)) fail("notion consolidée aussi comptée « automatisme acquis »");
+  // affichage : carte de progression, Ma semaine, bilan de la semaine
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true, placedOn: d(8) }); Engine.snap(state, d(6));
+    const id = Object.keys(state.notions).find((x) => GEN[x] && state.notions[x].status !== "prim"); Object.assign(state.notions[id], A([[d(3), 1, 1, ""], [d(1), 1, 1, ""]]));
+    const w = Engine.week(state); if (!w.auto.includes(id)) { fail(nom + " : semaine sans l'automatisme acquis"); continue; }
+    if (!/automatisme acquis/.test(weekText(w).main)) fail(nom + " : bilan sans « automatisme acquis » : " + weekText(w).main);
+    homeTab = "prog"; screenHome(); if (!/automatisme acquis/.test(txt())) fail(nom + " : Mon butin sans « automatisme acquis »");
+  }
+  // retour après ≥ 3 jours : la phrase commence par ce qui est gardé
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true, placedOn: d(20), streak: { count: 5, last: d(4), best: 5 }, carnet: [{ id: "eq1", d: 1, code: "eq1-1-a", date: d(5), ok: 0 }, { id: "prio", d: 1, code: "prio-1-b", date: d(5), ok: 0 }] });
+    ypSync(state).pts = 230; homeTab = "today"; screenHome();
+    const l = app.querySelector(".streak-lost"); const t = l ? l.textContent : "";
+    if (!/^Content de te revoir ! Tu as gardé tes 230 pépites et 2 pépites à polir\. Ton filon de 5 jours s'est arrêté/.test(t)) fail(nom + " : message de retour « " + t + " »");
+    // absence courte (1 jour) : pas de « Content de te revoir », phrase inchangée
+    fresh(p, { placed: true, tourDone: true, placedOn: d(20), streak: { count: 5, last: d(2), best: 5 }, history: [] }); state.streak.jokerWk = Engine.weekOf(today); screenHome();
+    const l2 = app.querySelector(".streak-lost"); if (l2 && /Content de te revoir|gardé/.test(l2.textContent)) fail(nom + " : absence courte traitée comme un retour : " + l2.textContent);
+  }
+});
+
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");
 });
