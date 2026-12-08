@@ -557,13 +557,15 @@ function startPlacement() {
     state.placement.i = i; save();
     /* 26.11 (revue p4, n° 3 : 9e très faible, positionnement 7:19 puis séance 6:46 le premier jour) : 3 questions ratées ou
        « Je ne sais pas » suffisent à situer l'élève, le positionnement s'arrête là. */
-    if (i >= plan.length || (state.placement.miss || 0) >= 3) { state.placeMiss = state.placement.miss || 0; state.placed = true; state.placedOn = day(); /* 26.11 soir : série d'automatismes courte ce jour-là (Engine.autoN) */ delete state.placement; Engine.snapPlaced(state); /* revue p5, n° 12 */ save(); return screenPlacementDone(); }
+    if (i >= plan.length || (state.placement.miss || 0) >= 3) { state.placeMiss = state.placement.miss || 0; state.placed = true; state.placedOn = day(); /* 26.11 soir : série d'automatismes courte ce jour-là (Engine.autoN) */ const pr = state.placement.n ? { n: state.placement.n, ok: state.placement.ok || 0, dk: state.placement.dk || 0 } : null; delete state.placement; Engine.snapPlaced(state); /* revue p5, n° 12 */ save(); return screenPlacementDone(pr); }
     const id = plan[i], q = Engine.make(state, id, Engine.placementLevel(state, i)); /* 27.11 (n° 29) : 1re question au niveau 1 */
     renderQuestion(q, {
       eyebrow: "Étape 2 sur 2 · question " + (i + 1) + " sur " + plan.length + (plan.length - i > 1 ? " · encore " + (plan.length - i - 1) + " après celle-ci · environ " + (plan.length - i) + " min" /* 26.11 : une minute par question (mesuré : 4 à 5 min pour 5) */ : " · la dernière !") + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / plan.length) * 100)}%"></i></span>`, single: true, track: "positionnement",
       /* 26.11 (revue p4, n° 5) : les ratés du positionnement ne vont plus au carnet (l'écran de fin dit « ces questions
          servaient à te situer, pas à te noter » ; le carnet de l'élève très faible ne faisait que grossir). Avant : 24.11. */
-      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
+      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1;
+        /* 09.12 : réponses comptées pour la phrase de fin (« Ton point de départ ») ; gardées avec la position (reprise) */
+        const P = state.placement; P.n = (P.n || 0) + 1; if (res.solved) P.ok = (P.ok || 0) + 1; else if (res.dontKnow) P.dk = (P.dk || 0) + 1; save(); },
       onNext: () => { i++; next(); },
       onNotYet: () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra plus tard."); i++; next(); },
     });
@@ -650,17 +652,35 @@ function screenTuto(done, from = "premier") {
   card();
 }
 
-function screenPlacementDone() {
-  const lv = Engine.themeLevels(state);
-  /* 25.11 (revue : fin du positionnement sans retour) : un mot d'encouragement bref et honnête, sans score détaillé. */
-  const P = Object.values(state.notions).filter((s) => s.placed), r = P.length ? P.filter((s) => s.m >= 0.75).length / P.length : 0.5;
-  const cheer = r >= 0.75 ? "Bon départ : tu as de solides bases. On va pouvoir avancer vite vers les notions de ton année."
-    : r >= 0.4 ? "C'est fait ! Tu as des acquis sur lesquels t'appuyer, et l'app sait maintenant quoi consolider avec toi."
-    : "Merci d'avoir joué le jeu : ces questions servaient à te situer, pas à te noter. On commence par les bases, à ton rythme, et ça va monter.";
+/* 09.12 (décision 7 de l'enseignant du 08.12) : PLUS DE BARRES PAR THÈME à la fin du positionnement. Engine.themeLevels
+   moyenne toutes les notions d'un thème, testées ou non : avec 3 à 5 questions, les barres restaient toujours au milieu,
+   une mesure qui ne dépendait pas des réponses. À la place : une phrase vraie (réussites sur réponses, « Je ne sais pas »
+   compris ; jamais « solides bases » après un « Je ne sais pas ») et les 2–3 notions de la première séance, nommées.
+   La séance annoncée est celle qui sera servie (firstPlan, repris par startSession le même jour). Barres : Mon butin seulement.
+   pr = { n, ok, dk } (compté pendant le positionnement) ; sans lui (ancien positionnement en cours), relu dans les notions
+   marquées placed (placementResult : m = 0,75 réussie, 0,2 « Je ne sais pas », 0,3 ratée). */
+let firstPlan = null;
+function placementSentence(pr) {
+  const { n, ok, dk } = pr, fail = n - ok - dk, q = (k) => k + " question" + (k > 1 ? "s" : "");
+  if (!n) return "C'est fait ! L'app va apprendre à te connaître au fil des séances.";
+  const head = ok === n ? (n === 1 ? "Tu as réussi la question" : `Tu as réussi les ${q(n)}`) : ok ? `Tu as réussi ${ok === 1 ? "une" : ok} question${ok > 1 ? "s" : ""} sur ${n}` : `Aucune réussite sur ${q(n)}`;
+  const idk = dk ? ` ; tu as répondu « Je ne sais pas » à ${dk === 1 ? "une" : dk}${fail ? `, ${fail === 1 ? "une autre était fausse" : fail + " étaient fausses"}` : ""}` : fail && ok ? ` ; ${fail === 1 ? "une était fausse" : fail + " étaient fausses"}` : "";
+  const end = ok === n ? " : de solides bases. On va pouvoir avancer vite vers les notions de ton année."
+    : !ok ? ". Ces questions servaient à te situer, pas à te noter : on commence par les bases, à ton rythme, et ça va monter."
+    : dk ? ". C'est noté : ce que tu ne sais pas encore passe en premier, sans pénalité."
+    : ". L'app sait maintenant quoi consolider avec toi.";
+  return head + idk + end;
+}
+function screenPlacementDone(pr) {
+  if (!pr || !pr.n) { const P = Object.values(state.notions).filter((s) => s.placed); pr = { n: P.length, ok: P.filter((s) => s.m >= 0.75).length, dk: P.filter((s) => s.m < 0.25).length }; }
+  const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
+  firstPlan = { d: day(), fmt, plan };
+  const ids = [...new Set(plan.filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0]))];
+  const noms = ids.filter((id) => NOTIONS.some((x) => x.id === id)).map(nLabel).slice(0, 3); /* libellé de la classe (France : labelG, labelFR) */
   h(`${brand}<h2>Ton <span class="mark">point de départ</span></h2>
-  <p class="placement-cheer">${cheer}</p>
-  <div class="card flat"><h3>Par thème</h3><div class="bars">${themeBars(lv)}</div>
-  <p class="small muted">Ton niveau va se préciser au fil des séances : les 20 premières questions servent de calibrage.</p></div>
+  <p class="placement-cheer">${esc(placementSentence(pr))}</p>
+  ${noms.length ? `<div class="card flat pdep-first"><h3>Ta première séance</h3><p class="small muted">${noms.length > 1 ? "Elle commence par ces notions :" : "Elle commence par cette notion :"}</p><ul class="pdep-list">${noms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  <p class="small muted">Ton niveau se précise au fil des séances ; tes progrès par thème sont dans 🏅 Mon butin.</p></div>` : ""}
   <div class="card flat"><p class="small muted">Les notions de ton année s'ajoutent au fur et à mesure, dans l'ordre du programme. Si une question porte sur quelque chose que tu n'as pas encore vu en classe, touche « Pas encore vu en classe » : elle reviendra plus tard, sans pénalité.</p></div>
   <button class="btn-primary btn-big" id="go">Voir ma première séance</button>`);
   document.getElementById("go").onclick = screenHome;
@@ -836,9 +856,7 @@ function eloBanner() {
     <span class="eb-grade"><b><span class="eb-gic" aria-hidden="true">${g.ic}</span> ${esc(g.title)}</b>${g.next ? `<span class="pbar"><i style="width:${g.pct}%"></i></span><span class="eb-next">${g.next.ic} ${g.next.name} dans ${nbFmt(g.next.at - r)} ${NUG_IC}</span>` : ""}</span>
     <span class="eb-chev" aria-hidden="true">›</span></button>`;
 }
-function themeBars(lv) {
-  return Object.entries(lv).map(([th, m]) => `<div class="bar"><span>${Engine.themeLabel(th, state.profile)}</span><span class="track"><i style="width:${Math.round(m * 100)}%"></i></span></div>`).join("");
-}
+/* 09.12 : themeBars retirée (seul usage : la fin du positionnement). Mon butin montre les thèmes par la carte de progression. */
 
 // Accueil en cadres (14.11, principe du projet Etalon) : une barre d'onglets fixe en bas, un cadre par sujet
 // qui tient sur un écran, passage d'un cadre à l'autre en glissant le doigt. Réglages derrière la roue dentée.
@@ -2327,7 +2345,11 @@ function themeMapCard() {
     <p class="small muted">Vert : maîtrisé (3 réussites du premier coup ●●●, sur 2 jours au moins, dont une au niveau 2) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
 }
 function startSession() {
-  const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
+  let fmt = Engine.todayFormat(state), plan;
+  /* 09.12 : la séance annoncée à la fin du positionnement (firstPlan) est celle qui est servie, le même jour et au même format */
+  if (firstPlan && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && x.n > 0)) plan = firstPlan.plan;
+  else plan = Engine.planSession(state, fmt);
+  firstPlan = null;
   Engine.logFormat(state, fmt); save();
   session = { fmt, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), lessonAt: fmt === "auto" || plan.noLesson ? null : lessonAtStart(plan), noLesson: !!plan.noLesson }; /* 26.11 : pas de leçon en automatismes ; soir (n° 1) : ni en Révision / Défi du jour quand le chapitre en classe y est servi sans leçon */
   nextQuestion();

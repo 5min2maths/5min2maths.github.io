@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="budget" content="120000"><link rel="stylesheet" href="../src/style.css"><body><main id="app"></main>
+<script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script>
+// Lot /app du 09.12 (tests/lot_09_12.html) : un contrôle par point du lot (décisions de l'enseignant du 08.12, rapports
+// de testeurs du 08.12 soir, élèves faibles). La page se charge dans un cadre de 360 × 640 et y lance les contrôles ;
+// chaque section écrit ses échecs ; la page finit par « OK … » ou « ÉCHEC … ». Sections : #section=a,b (comme tests/lot.js).
+if (window === top) {
+  document.body.innerHTML = '<iframe src="lot_09_12.html#cadre' + (location.hash ? "&" + location.hash.slice(1) : "") + '" style="width:360px;height:640px;border:0"></iframe>';
+  const pre = document.createElement("pre"); pre.id = "out"; pre.textContent = "en cours"; document.body.appendChild(pre);
+  window.addEventListener("message", (e) => { if (typeof e.data === "string" && e.data.startsWith("lot:")) pre.textContent = e.data.slice(4); });
+} else window.addEventListener("load", () => {
+const OUT = []; let nbF = 0, nbS = 0;
+const fail = (m) => { nbF++; if (nbF < 200) OUT.push("ÉCHEC " + m); };
+const ONLY = (new URLSearchParams(location.hash.slice(1)).get("section") || "").split(",").filter(Boolean);
+const sec = (nom, f) => { if (ONLY.length && !ONLY.includes(nom)) return; nbS++; const st0 = state, ss0 = session; try { f(); } catch (e) { fail(nom + " : exception " + e.message + " " + (e.stack || "").split("\n")[1]); } state = st0; session = ss0; try { localStorage.clear(); } catch (e) {} };
+Element.prototype.scrollIntoView = function () {};
+window.confirm = () => true; window.ensurePacks = () => Promise.resolve();
+const today = day();
+const PROFS = [["CH 11e", { system: "CH", grade: 11, track: "college", minutes: 5 }], ["CH 9e", { system: "CH", grade: 9, track: "college", minutes: 5 }], ["CH 2e Coll.", { system: "CH", grade: 13, track: "college", niv: "N", minutes: 5 }], ["FR 3e", { system: "FR", grade: 9, minutes: 5 }], ["FR 6e", { system: "FR", grade: 6, minutes: 5 }], ["FR 2nde", { system: "FR", grade: 10, minutes: 5 }]];
+const fresh = (p = PROFS[0][1], o = {}) => { try { localStorage.clear(); } catch (e) {} for (const k of Object.keys(UI)) if (!["fs", "vib"].includes(k)) delete UI[k]; UI.tuto = 1;
+  state = Engine.newState(p); Engine.autoInit(state); Object.assign(state, o); session = null; homeTab = "today"; save(); return state; };
+const txt = () => app.textContent.replace(/\s+/g, " ");
+
+// ---------- 1. « Ton point de départ » : pas de barres, phrase vraie, notions de la première séance (décision 7 du 08.12) ----------
+sec("pdep", () => {
+  for (const [nom, p] of PROFS) {
+    fresh(p); const plan = Engine.placementPlan(state);
+    const CAS = [[[true, true, true, true, true], /Tu as réussi les 5 questions : de solides bases/], [[true, null, false, true, false], /Tu as réussi 2 questions sur 5 ; tu as répondu « Je ne sais pas » à une, 2 étaient fausses/],
+      [[null, null, null], /Aucune réussite sur 3 questions ; tu as répondu « Je ne sais pas » à 3/], [[true, true, true, true, null], /réussi 4 questions sur 5 ; tu as répondu « Je ne sais pas » à une\. C'est noté/], [[false, true, false, false], /réussi une question sur 4 ; 3 étaient fausses/]];
+    for (const [R, re] of CAS) {
+      fresh(p); const pl = plan.slice(0, R.length);
+      // vrai déroulé : startPlacement, réponses simulées par onDone (renderQuestion remplacé le temps du test)
+      const rq = window.renderQuestion; let k = 0;
+      window.renderQuestion = (q, o) => { const r = R[k++]; o.onDone({ solved: r === true, dontKnow: r === null, tries: r === null ? 0 : 1 }); o.onNext(); };
+      state.placement = { plan: pl, i: 0 }; try { startPlacement(); } finally { window.renderQuestion = rq; }
+      const t = txt();
+      if (!/point de départ/.test(t)) { fail(nom + " : écran de fin non atteint"); continue; }
+      if (app.querySelector(".bars, .bar")) fail(nom + " : barres par thème encore là");
+      if (!re.test(t)) fail(nom + " " + JSON.stringify(R) + " : phrase « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
+      if (R.includes(null) && /solides bases/.test(t)) fail(nom + " : « solides bases » après un « Je ne sais pas »");
+      const li = [...app.querySelectorAll(".pdep-list li")].map((x) => x.textContent);
+      const nd = new Set(((firstPlan && firstPlan.plan) || []).filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0])).size; /* 2–3 si la séance en a autant (9e : parfois une seule notion ouverte) */
+      if (li.length !== Math.min(3, nd) || !li.length) fail(nom + " : " + li.length + " notion(s) nommée(s) pour " + nd + " notion(s) dans la première séance");
+      // la séance servie commence par ces notions
+      const fp = firstPlan && firstPlan.plan.map((e) => { const l = nLabel(String(e).split("|")[0]); return p.system === "FR" ? frLocal(l) : l; }); /* écran passé par frLocal (h) en France */
+      if (!fp || li.some((l) => !fp.includes(l))) fail(nom + " : notions annoncées absentes de la séance prévue : " + li.join(" / ") + " ≠ " + (fp || []).join(" / ") + " [" + (firstPlan ? firstPlan.plan.join(",") : "") + "]");
+      const keep = firstPlan && firstPlan.plan; session = null; const ns = window.nextQuestion; window.nextQuestion = () => {}; try { startSession(); } finally { window.nextQuestion = ns; }
+      if (!session || session.plan !== keep) fail(nom + " : la séance servie n'est pas celle annoncée");
+    }
+  }
+  // sans compteurs (positionnement commencé avant le 09.12) : relu dans les notions
+  fresh(); ["eq1", "prio", "puiss"].forEach((id, k) => Engine.placementResult(state, id, [true, null, false][k], 1)); screenPlacementDone();
+  if (!/réussi une question sur 3 ; tu as répondu « Je ne sais pas » à une, une autre était fausse/.test(txt())) fail("repli sans compteurs : « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
+  // progrès par thème dans Mon butin : carte de progression (« n / N maîtrisées » par thème ; il n'y a jamais eu de barres themeLevels)
+  fresh(PROFS[0][1], { placed: true, tourDone: true }); homeTab = "prog"; screenHome(); if (!app.querySelector(".pmap-card") || !/maîtrisées/.test(txt())) fail("Mon butin : carte de progression par thème absente");
+});
+
+//@@SECTIONS@@
+
+parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");
+});
+</script>
