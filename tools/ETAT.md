@@ -1706,3 +1706,6 @@ déménagement.
 - 3 VALIDÉ : retour en douceur après ≥ 3 jours sans séance (3 questions max, notions déjà réussies, niveau 1, sans leçon) ; message de retour qui commence par ce qui est gardé (pépites, « À polir ») — /contenu (moteur) + /app (texte).
 - 5 VALIDÉ : afficher « automatisme acquis » à côté de « consolidée » — lot /app du 09.12.
 - 4 (automatismes CM2 pour la 6e faible) : après l'ouverture suisse. 2 (« Je ne sais pas » à 20 %) : non pour l'instant.
+
+## 08.12 nuit — idée de l'enseignant pour « La mine » (en réserve, après l'ouverture)
+Carte de la mine qui se dessine petit à petit, à la manière des cartes en cases des jeux d'exploration (inspiration de genre, AUCUNE copie de style, couleurs ou icônes d'un jeu existant) : galerie = chapitre, salle = notion ; brouillard sur le non travaillé ; salle éclairée à la 1re réussite, couleur selon l'état (en cours, consolidée, automatisme acquis) ; symboles maison (trésor caché, filon, À polir) ; passages qui s'ouvrent avec les prérequis. SVG léger, 360 px, chargé avec les chapitres à la demande. À reprendre avec la branche agent/app3 (« La mine »).
