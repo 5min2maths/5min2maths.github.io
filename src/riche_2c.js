@@ -551,6 +551,27 @@
   const oldT = (id, lv, re, ctx) => () => { const fs = pool(id, lv);
     for (let t = 0; t < 200; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && !q.ctx && re.test(String(q.q))) return Object.assign({}, q, { ctx }); } return null; };
 
+  /* 08.12 (/entretien, chapitres à la demande ; tools/decoupe_chap.py, tools/poids.md) : outils communs aux chapitres ci-dessous,
+     chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres posés à la fin de
+     chaque chapitre, pour ses notions (même texte qu'avant, sur la liste des notions du chapitre). */
+  const __reg = (__ks, __ts) => {
+    /* ---------- registres : niveaux de 2e (VARX), TECH et COMPS de 2e (accesseurs), notions sans montée de niveau ---------- */
+    globalThis.NO13 = (id, lv) => (L13[id] && L13[id][lv] ? L13[id][lv]() : null);
+    globalThis.PRET13 = (globalThis.PRET13 || []).concat(__ks);
+    for (const id of __ks) for (const lv of [1, 2, 3]) { const f = () => NO13(id, lv); f.co = [13]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+    const prof13 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 13); };
+    /* accesseur : le profil de 2e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
+    const getter = (O, id, v13) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof13() ? v13 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T13[id]); if (typeof COMPS !== "undefined" && C13L[id]) getter(COMPS, id, C13L[id]); }
+  };
+  globalThis.C2C13 = { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, __reg };
+})();
+// @chapitre cart cercle cercletan droites droitesinter — Chapitre 1. Équations cartésiennes (2.GE.03–05 ; étalons E1.
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 1. Équations cartésiennes (2.GE.03–05 ; étalons E1.1–E1.4) =================== */
   /* ---------- cart : distance, milieu, points, triangles ---------- */
   const perimetre = () => { const [p, q, h] = pk(TRIP), sx = pk([-1, 1]), sy = pk([-1, 1]), a = ri(-5, 5), b = ri(-5, 5), B = [a + sx * p, b], C = [a, b + sy * q], P = p + q + h;
@@ -745,6 +766,14 @@
     ["Tangente en un point du cercle", ["tan-pts-horiz", "tan-equation", "pente-tan", "v27-tan-centre", "v27-tan-h"]]];
   C13L.cercletan = ["Diamètre, point, tangent à un axe, tangentes horizontales", "Cercles tangents, centre sur un axe, équation d'une tangente", "Pente de la tangente, rayon tangent à une droite oblique, tangent aux deux axes"];
 
+  Object.assign(C2C13, { perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre ineqgraph ineqpoly polydiv polyexpr polyfact — Chapitre 3. Fonctions polynomiales (2.AL.01, 2.AL.04b–c, 2.F
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 3. Fonctions polynomiales (2.AL.01, 2.AL.04b–c, 2.FO.04 ; étalons E3.1–E3.5) =================== */
   /* polynômes : tableaux de coefficients, degré décroissant */
   const pmul = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => (r[i + j] += x * y))); return r; };
@@ -907,6 +936,14 @@
     ["f(x) ≷ g(x) : deux courbes (trois intersections, intersection à calculer)", ["f-et-g", "trois-intersections", "algebre-et-graphe"]]];
   C13L.ineqgraph = ["Lire f(x) ≷ 0, f(x) ≷ k, f(x) ≷ g(x), compter les entiers", "Asymptote verticale, zéro double, solutions entières, trois intersections", "Zéro double, encadrement, intersection à calculer, trois intersections"];
 
+  Object.assign(C2C13, { pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4 });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre eqrat fracetage fracrat homog homogrec ineqfrac probrat valint — Chapitre 4. Fonctions rationnelles (2.AL.02–04d, 2.FO.06, 2.
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 4. Fonctions rationnelles (2.AL.02–04d, 2.FO.06, 2.FO.12c ; étalons E4.1–E4.4) =================== */
   const QF = (q, ex, sol, o, form) => { const x = QX(q, ex, sol, o); if (x && form) x.spec = Object.assign({}, x.spec, { form }); return x; };
   const fr = (n, d) => "\\frac{" + n + "}{" + d + "}";
@@ -1165,6 +1202,14 @@
     ["Ensembles : valeur jamais atteinte, valeur interdite de f⁻¹, problème", ["image-interdite", "v27-hom2-interdit", "v27-hom3-affiches"]]];
   C13L.homogrec = ["Réciproque de a/x + b, f⁻¹(k), valeur jamais atteinte", "Réciproque en une fraction, valeur interdite de f⁻¹, préimage", "Point du graphe de f⁻¹, points sur y = x, réciproque générale, coût moyen"];
 
+  Object.assign(C2C13, { QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre expfrac expo modexp — Chapitre 5. Exponentielles (2.FO.10a–b, 2.FO.11a, 2.FO.12a ;
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 5. Exponentielles (2.FO.10a–b, 2.FO.11a, 2.FO.12a ; étalons E5.1–E5.3) =================== */
   const { QR } = TRX;
   const pw = (b, e) => b + "^{" + e + "}";
@@ -1262,6 +1307,14 @@
     ["Équations xʳ = a", ["x-puiss", "x-puiss-23", "x-puiss-neg"]]];
   C13L.expfrac = ["Racines, a^(p/q), racine en puissance, x^(1/q) = a", "Exposants négatifs, fractions, produit de racines, x^(p/q) = a", "Calculs mêlés, quotients de racines, exposant négatif"];
 
+  Object.assign(C2C13, { QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4 });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre log logbase — Chapitre 7. Logarithmes (2.FO.10c–e, 2.FO.11b–c ; étalons E7
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 7. Logarithmes (2.FO.10c–e, 2.FO.11b–c ; étalons E7.1–E7.3) =================== */
   const lg = (b, x) => "\\log_{" + b + "} " + x;
   /* ---------- log ---------- */
@@ -1323,6 +1376,14 @@
     ["Enchaîner (inverse, produits, quotients, sommes de logarithmes)", ["inverse", "produit-chaine", "quotient", "somme-bases"]]];
   C13L.logbase = ["Valeurs exactes, calculatrice, log_b a = 1/log_a b", "Base √b, chaîne de logarithmes, base < 1", "Quotient, somme de bases, aˣ = bˣ⁻ᵏ, puissances fractionnaires"];
 
+  Object.assign(C2C13, { lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre absval bijection compo decomp morceaux recip — Chapitre 6. Composition et réciproque (2.FO.01–03, 2.FO.05 ;
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 6. Composition et réciproque (2.FO.01–03, 2.FO.05 ; étalons E6.1–E6.4) =================== */
   /* ---------- recip ---------- */
   const cubeSimple = () => { const k = nz(-9, 9), a = pk([2, 3, -2, -1]), V = a ** 3 + k;
@@ -1475,6 +1536,14 @@
     ["Ordre de composition, trois fonctions, extremum par décomposition", ["dec-ordre", "dec-trois", "dec-max"]]];
   C13L.decomp = ["Intérieur d'une puissance ou d'une racine, extérieur, ordre de composition", "Extérieur d'une fraction, intérieur, trois fonctions", "Forme canonique, somme, intérieur, maximum par décomposition"];
 
+  Object.assign(C2C13, { cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre sinlaw triaire — Chapitre 8. Trigonométrie du triangle quelconque (2.GE.01–02
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp, cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 8. Trigonométrie du triangle quelconque (2.GE.01–02 ; étalons E8.1–E8.3) =================== */
   const DG = Math.PI / 180, sn = (a) => Math.sin(a * DG), cs = (a) => Math.cos(a * DG), dg = (v) => nb(v) + "°";
   /* ---------- sinlaw ---------- */
@@ -1530,6 +1599,14 @@
     ["Problème inverse ou combiné (côté, angle, hauteur, distance)", ["cote-depuis-aire", "angle-depuis-aire", "randonneurs", "hauteur"]]];
   C13L.triaire = ["½ab sin γ exact ou calculé, parallélogramme, côté depuis l'aire", "Terrain, triangle équilatéral, angle depuis l'aire, losange", "Hexagone, randonneurs, hauteur, aire par trois côtés"];
 
+  Object.assign(C2C13, { DG, sn, cs, dg, cosExact, angleExact, ambigu, angleObtus, deuxVisees, medianeCos, coteAire, aireIsocele, losange, aireTroisCotes });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre trigassoc trigcercle trigeq trigeq2 trigfn — Chapitre 9. Fonctions trigonométriques (2.FO.07–09, 2.FO.12b
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp, cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax, DG, sn, cs, dg, cosExact, angleExact, ambigu, angleObtus, deuxVisees, medianeCos, coteAire, aireIsocele, losange, aireTroisCotes, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 9. Fonctions trigonométriques (2.FO.07–09, 2.FO.12b ; étalons E9.1–E9.3) =================== */
   /* ---------- trigfn ---------- */
   const amplitudeNeg = () => { const a = pk([2, 3, 4, 5]), b = pk([2, 3]), d = nz(-4, 4), f = pk(["sin", "cos"]);
@@ -1621,6 +1698,14 @@
     ["Modèle : valeur, instant (marée, grande roue)", ["valeur-modele", "port-hauteur", "port-heure", "port-equation"]]];
   C13L.trigeq2 = ["sin(2x) = k, maximum d'un modèle, période, valeur du modèle", "sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée", "cos(bx) = 0, grande roue, équation du port"];
 
+  Object.assign(C2C13, { amplitudeNeg, zeroRad, periodeParam, EX, exactSimple, coordAxe, arc, radTours, sinXPlus, cosIntervalle, complSimple, assocDeux, assocRad, tripleSin, valeurModele });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+})();
+// @chapitre vecteurs — Chapitre 10. Géométrie vectorielle (étalons E10.1–E10.3)
+(function () {
+  if (typeof C2C13 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp, cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax, DG, sn, cs, dg, cosExact, angleExact, ambigu, angleObtus, deuxVisees, medianeCos, coteAire, aireIsocele, losange, aireTroisCotes, amplitudeNeg, zeroRad, periodeParam, EX, exactSimple, coordAxe, arc, radTours, sinXPlus, cosIntervalle, complSimple, assocDeux, assocRad, tripleSin, valeurModele, __reg } = C2C13;
+  const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
   /* =================== Chapitre 10. Géométrie vectorielle (étalons E10.1–E10.3) =================== */
   const vc = (x, y) => "\\begin{pmatrix} " + fT(x) + " \\\\ " + fT(y) + " \\end{pmatrix}";
   const combinaison = () => { const u = [nz(-5, 5), nz(-5, 5)], v = [nz(-5, 5), nz(-5, 5)], p = pk([2, 3, -2]), q = pk([2, 3, -3]), W = [p * u[0] + q * v[0], p * u[1] + q * v[1]];
@@ -1639,16 +1724,10 @@
     ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]]];
   C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire", "Norme, colinéarité, orthogonalité, angle", "Colinéarité, norme d'une combinaison, angle, norme donnée"];
 
-  /* ---------- registres : niveaux de 2e (VARX), TECH et COMPS de 2e (accesseurs), notions sans montée de niveau ---------- */
-  globalThis.NO13 = (id, lv) => (L13[id] && L13[id][lv] ? L13[id][lv]() : null);
-  globalThis.PRET13 = (globalThis.PRET13 || []).concat(Object.keys(L13));
-  for (const id of Object.keys(L13)) for (const lv of [1, 2, 3]) { const f = () => NO13(id, lv); f.co = [13]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
-  const prof13 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 13); };
-  /* accesseur : le profil de 2e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
-  const getter = (O, id, v13) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof13() ? v13 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T13)) { if (typeof TECH !== "undefined") getter(TECH, id, T13[id]); if (typeof COMPS !== "undefined" && C13L[id]) getter(COMPS, id, C13L[id]); }
+  Object.assign(C2C13, { vc, combinaison, orthoK, normeParam });
+  __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
+// @chapitre expo expfrac log — formes MA2 de 2e (après les chapitres 5 et 7) (08.12, chapitres à la demande)
 /* 06.12 (enseignant : « le niveau avancé se différencie TOUJOURS du niveau de base ») : formes réservées au MA2 de 2e (VARX
    f.ma2, src/engine.js), modelées sur l'épreuve 2MA2 du 10.06.2024 (tools/niveau_2c.md : E5.1, E5.3, E7.1, E7.2). Une fois sur
    deux la forme commune, une fois sur deux la forme MA2 ; MA1 et « sans choix » inchangés. ctx = une technique existante. */

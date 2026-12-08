@@ -517,6 +517,26 @@
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
     for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return q; } return null; };
 
+  /* 08.12 (/entretien, chapitres à la demande ; tools/decoupe_chap.py, tools/poids.md) : outils communs aux chapitres ci-dessous,
+     chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres posés à la fin de
+     chaque chapitre, pour ses notions (même texte qu'avant, sur la liste des notions du chapitre). */
+  const __reg = (__ks, __ts) => {
+    /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs), notions sans montée de niveau ---------- */
+    globalThis.NO14 = (id, lv) => (L14[id] && L14[id][lv] ? L14[id][lv]() : null);
+    globalThis.PRET14 = (globalThis.PRET14 || []).concat(__ks);
+    for (const id of __ks) for (const lv of [1, 2, 3]) { const f = () => NO14(id, lv); f.co = [14]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
+    /* accesseur : le profil de 3e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
+    const getter = (O, id, v14) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof14() ? v14 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T14[id]); if (typeof COMPS !== "undefined" && C14L[id]) getter(COMPS, id, C14L[id]); }
+  };
+  globalThis.C34C14 = { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, __reg };
+})();
+// @chapitre asymptotes continuite limites limitinf — Chapitre 2. Limites et continuité (3.AN.01–02 ; étalons E-3.
+(function () {
+  if (typeof C34C14 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, __reg } = C34C14;
+  const __L0 = new Set(Object.keys(L14)), __T0 = new Set(Object.keys(T14));
   /* =================== Chapitre 2. Limites et continuité (3.AN.01–02 ; étalons E-3.2-1 à E-3.2-5) =================== */
   /* ---------- limites : en un point, formes 0/0 ---------- */
   const sinAx = () => { const a = pk([2, 3, 4, 5, 6]), b = pk([2, 3, 4, 5, 7]); if (a === b) return null; const v = a / b;
@@ -651,6 +671,14 @@
     ["Prolongement par continuité (forme 0/0)", ["prolongement", "prolongement-racine", "prolong-param"]], ["Vérifier la continuité d'une fonction par morceaux", ["continue-oui-non", "discontinuite"]]];
   C14L.continuite = ["Lire une discontinuité, paramètre, prolongement", "Fonction par morceaux continue ou non, tarif", "Trois morceaux, deux paramètres, prolongement d'une racine"];
 
+  Object.assign(C34C14, { sinAx, tanAx, cubique, conjCarre, sinFact, desordre, racinePlus, deuxRacines, ahForme, ahTrinomes, positionAH, construire, trouPoint, obliqueParam, obliquePos, ouiNon, discont, prolongParam });
+  __reg(Object.keys(L14).filter((k) => !__L0.has(k)), Object.keys(T14).filter((k) => !__T0.has(k)));
+})();
+// @chapitre derivcomp derivprodquot derivref derivregles derivseconde etudefct nbderive optimderiv tangente tauxvar variations — Chapitre 3. Dérivation (3.AN.03–10 ; étalons E-3.3-1 à E-3.3
+(function () {
+  if (typeof C34C14 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, sinAx, tanAx, cubique, conjCarre, sinFact, desordre, racinePlus, deuxRacines, ahForme, ahTrinomes, positionAH, construire, trouPoint, obliqueParam, obliquePos, ouiNon, discont, prolongParam, __reg } = C34C14;
+  const __L0 = new Set(Object.keys(L14)), __T0 = new Set(Object.keys(T14));
   /* =================== Chapitre 3. Dérivation (3.AN.03–10 ; étalons E-3.3-1 à E-3.3-5) =================== */
   /* E-3.3-2 : dériver sin²(7x) */
   const sinCarre = () => { const a = pk([3, 5, 7]);
@@ -751,6 +779,14 @@
   T14.etudefct = [["Zéros et domaine", ["zeros-cubique", "domaine", "bicarree"]], ["Extremums d'un polynôme", ["maximum-cubique", "quartique-palier"]], ["Extremums d'une fonction rationnelle", ["rationnelle-bosse", "x-plus-inverse", "rationnelle-oblique-max", "rationnelle-oblique-min"]], ["Nombre de solutions de f(x) = m", ["nombre-solutions"]]];
   C14L.etudefct = ["Domaine, zéros, maximum d'une cubique, x + k/x", "Bicarrée, maximum d'une rationnelle, x + k/x, cubique", "Extremum d'une rationnelle, nombre de solutions, palier"];
 
+  Object.assign(C34C14, { sinCarre, prodPuiss, quotCarre, cbrtInv, quotH, o, dc, approxAff });
+  __reg(Object.keys(L14).filter((k) => !__L0.has(k)), Object.keys(T14).filter((k) => !__T0.has(k)));
+})();
+// @chapitre derivth — Chapitre 4. Dérivation (théorie) (3.AN.06, 3.AN.09 ; S3A Ex.
+(function () {
+  if (typeof C34C14 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, sinAx, tanAx, cubique, conjCarre, sinFact, desordre, racinePlus, deuxRacines, ahForme, ahTrinomes, positionAH, construire, trouPoint, obliqueParam, obliquePos, ouiNon, discont, prolongParam, sinCarre, prodPuiss, quotCarre, cbrtInv, quotH, o, dc, approxAff, __reg } = C34C14;
+  const __L0 = new Set(Object.keys(L14)), __T0 = new Set(Object.keys(T14));
   /* =================== Chapitre 4. Dérivation (théorie) (3.AN.06, 3.AN.09 ; S3A Ex. 8, oral de 3e) =================== */
   /* Vrai ou faux justifié (épreuve semestrielle 3MA1, Ex. 8 ; 3MA2, Ex. 7) */
   const VF_DER = [
@@ -780,6 +816,14 @@
     ["Énoncés : vrai ou faux justifié", ["vrai-faux-derivabilite"]]];
   C14L.derivth = ["Point non dérivable, demi-tangentes, Rolle, vrai ou faux", "Accroissements finis, raccord dérivable, tangentes horizontales", "Rolle pour une cubique, radar, majoration, angle des demi-tangentes"];
 
+  Object.assign(C34C14, { VF_DER, vraiFaux, tanHoriz });
+  __reg(Object.keys(L14).filter((k) => !__L0.has(k)), Object.keys(T14).filter((k) => !__T0.has(k)));
+})();
+// @chapitre combi probarbre probaxiomes — Chapitre 5. Combinatoire et probabilités (3.PS.01–02 ; étalo
+(function () {
+  if (typeof C34C14 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, sinAx, tanAx, cubique, conjCarre, sinFact, desordre, racinePlus, deuxRacines, ahForme, ahTrinomes, positionAH, construire, trouPoint, obliqueParam, obliquePos, ouiNon, discont, prolongParam, sinCarre, prodPuiss, quotCarre, cbrtInv, quotH, o, dc, approxAff, VF_DER, vraiFaux, tanHoriz, __reg } = C34C14;
+  const __L0 = new Set(Object.keys(L14)), __T0 = new Set(Object.keys(T14));
   /* =================== Chapitre 5. Combinatoire et probabilités (3.PS.01–02 ; étalons E-3.5-1 à E-3.5-4) =================== */
   const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
   const Ar = (n, k) => fact(n) / fact(n - k), Cb = (n, k) => Ar(n, k) / fact(k);
@@ -841,6 +885,14 @@
     ["Plusieurs branches (deux étapes, deux urnes)", ["arbre-deux-branches", "deux-urnes-de", "deux-urnes-piece"]], ["Contraire et montages (« au moins un », série-parallèle)", ["serie-parallele-alarme", "serie-parallele-circuit", "serie-parallele-reseau", "au-moins-un-archer", "au-moins-un-feux-rouges", "au-moins-un-graines", "somme-au-moins"]]];
   C14L.probarbre = ["Exactement une, série-parallèle, premier succès, deux branches", "Sans remise, avec remise, au moins un, somme de deux dés répétée", "Deux urnes, second tirage, trois de même couleur, au moins une fois"];
 
+  Object.assign(C34C14, { fact, Ar, Cb, nbT, factQuot, machines, anaRep, incompatibles, defectueuses, deuxEtapes, dixAuMoins });
+  __reg(Object.keys(L14).filter((k) => !__L0.has(k)), Object.keys(T14).filter((k) => !__T0.has(k)));
+})();
+// @chapitre colin distances droite3d plans posrel pscal3d pvect sphere vect3d — Chapitre 6. Géométrie vectorielle et analytique de l'espace
+(function () {
+  if (typeof C34C14 === "undefined") return;
+  const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, sinAx, tanAx, cubique, conjCarre, sinFact, desordre, racinePlus, deuxRacines, ahForme, ahTrinomes, positionAH, construire, trouPoint, obliqueParam, obliquePos, ouiNon, discont, prolongParam, sinCarre, prodPuiss, quotCarre, cbrtInv, quotH, o, dc, approxAff, VF_DER, vraiFaux, tanHoriz, fact, Ar, Cb, nbT, factQuot, machines, anaRep, incompatibles, defectueuses, deuxEtapes, dixAuMoins, __reg } = C34C14;
+  const __L0 = new Set(Object.keys(L14)), __T0 = new Set(Object.keys(T14));
   /* =================== Chapitre 6. Géométrie vectorielle et analytique de l'espace (3.GV.01–06 ; étalons E-3.6-1 à E-3.6-4) =================== */
   const v3 = (a) => "\\begin{pmatrix} " + a.map(fT).join(" \\\\ ") + " \\end{pmatrix}";
   const p3 = (n, a) => n + "(" + a.map(fT).join(" \\,;\\, ") + ")";
@@ -919,16 +971,11 @@
   T14.pvect = [["Produit vectoriel, vecteur normal", ["produit-vectoriel", "plan-normal"]], ["Aires et volumes", ["aire-parallelogramme", "aire-triangle", "volume-parallelepipede", "volume-tetraedre"]], ["Produit mixte, coplanarité", ["produit-mixte", "coplanaires-m"]], ["Distances (point-droite, droites gauches)", ["distance-point-droite", "droites-gauches"]]];
   C14L.pvect = ["Produit vectoriel, aire, produit mixte", "Aire d'un triangle, volume, vecteur normal, distance", "Distance point-droite, droites gauches, coplanarité, volume"];
 
-  /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs), notions sans montée de niveau ---------- */
-  globalThis.NO14 = (id, lv) => (L14[id] && L14[id][lv] ? L14[id][lv]() : null);
-  globalThis.PRET14 = (globalThis.PRET14 || []).concat(Object.keys(L14));
-  for (const id of Object.keys(L14)) for (const lv of [1, 2, 3]) { const f = () => NO14(id, lv); f.co = [14]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
-  /* accesseur : le profil de 3e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
-  const getter = (O, id, v14) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof14() ? v14 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T14)) { if (typeof TECH !== "undefined") getter(TECH, id, T14[id]); if (typeof COMPS !== "undefined" && C14L[id]) getter(COMPS, id, C14L[id]); }
+  Object.assign(C34C14, { v3, p3, partage, alignesK, gauches, normal2D });
+  __reg(Object.keys(L14).filter((k) => !__L0.has(k)), Object.keys(T14).filter((k) => !__T0.has(k)));
 })();
 
+// @chapitre ineqpoly limites limitinf derivcomp derivth probaxiomes distances — formes MA2 de 3e (après les chapitres) (08.12, chapitres à la demande)
 /* 06.12 soir (enseignant : oui aux formes réservées au MA2 en 3e–4e, dans les chapitres communs) : une forme MA2 au moins par
    chapitre commun de 3e, aux niveaux 2–3, modelée sur les épreuves 3MA2 (tools/niveau_34c.md, étalons E-3.x). Mécanisme de la
    1re–2e (VARX f.ma2, src/engine.js) : MA1 et « sans choix » inchangés ; ctx = une technique existante. */
@@ -1046,6 +1093,26 @@
   const sok = (f) => () => { const q = f(); return q ? Object.assign({}, q, { shownOk: true }) : q; };
   const ren = (f, ctx) => () => { const q = f(); return q ? Object.assign({}, q, { ctx }) : q; };
 
+  /* 08.12 (/entretien, chapitres à la demande ; tools/decoupe_chap.py, tools/poids.md) : outils communs aux chapitres ci-dessous,
+     chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres posés à la fin de
+     chaque chapitre, pour ses notions (même texte qu'avant, sur la liste des notions du chapitre). */
+  const __reg = (__ks, __ts) => {
+    /* ---------- registres : niveaux de 4e (VARX), TECH et COMPS de 4e (accesseurs) ---------- */
+    globalThis.NO15 = (id, lv) => (L15[id] && L15[id][lv] ? L15[id][lv]() : null);
+    globalThis.PRET15 = (globalThis.PRET15 || []).concat(__ks.filter((id) => GEN[id]));
+    for (const id of __ks) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { const f = () => NO15(id, lv); f.co = [15]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+    /* accesseur : le profil de 4e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
+    const getter = (O, id, v15) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof15() ? v15 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T15[id]); if (typeof COMPS !== "undefined" && C15L[id]) getter(COMPS, id, C15L[id]); }
+  };
+  globalThis.C34C15 = { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, __reg };
+})();
+// @chapitre aireint integrale intparties intsubst primitives volrev — Chapitre 1. Intégration (4.AN.01–05 ; étalons E-4.1-1 à E-4.
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 1. Intégration (4.AN.01–05 ; étalons E-4.1-1 à E-4.1-5) =================== */
   /* ---------- primitives ---------- */
   /* E-4.1-1 (1) : 5x² + 3/x³ */
@@ -1174,6 +1241,14 @@
     ["u = sin x, u = ln x", ["trigo", "un-sur-xlnx", "ln-sur-affine"]], ["Substitution trigonométrique x = r sin t", ["sin-t"]]];
   C15L.intsubst = ["u = ax + b, u = x² + c, u = sin x", "x ÷ (x² + c), 1 ÷ (x ln x), ln(ax + 1) ÷ (ax + 1)", "x ÷ √(x² + c), eˣ ÷ (eˣ + c), x = r sin t, ln(ax + 1) ÷ (ax + 1)"];
 
+  Object.assign(C34C15, { puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT });
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre croissance eqdiff etudelnexp lnexp — Chapitre 2. Logarithme et exponentielle (4.AN.06–09 ; E-4.2-
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 2. Logarithme et exponentielle (4.AN.06–09 ; E-4.2-1 à E-4.2-4) =================== */
   /* ---------- lnexp ---------- */
   const lnQuotient = () => { for (let t = 0; t < 40; t++) { const k = pk([2, 3, 4, 5]), b = ri(1, 6), x = b + ri(1, 6), a = (k * (x - b)) - x; if (a <= 0 || a === b) continue;
@@ -1252,6 +1327,14 @@
     ["Variables séparables", ["separable-xy", "separable-y2"]], ["Modèles (refroidissement, chute)", ["refroidissement", "chute"]]];
   C15L.eqdiff = ["y' = ky, vérifier, trouver k, y' = ay + b", "Équilibre, y' = kxy, solution particulière donnée, refroidissement", "y' = −y², solution particulière à chercher, xy' − ny = …, chute"];
 
+  Object.assign(C34C15, { lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime });
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre appllin bases matrices syslin translin — Chapitre 3. Algèbre linéaire (4.GV.01–03 ; E-4.3-1 à E-4.3-4
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 3. Algèbre linéaire (4.GV.01–03 ; E-4.3-1 à E-4.3-4) =================== */
   /* ---------- matrices ---------- */
   /* E-4.3-1 : X tel que A·X = B */
@@ -1319,6 +1402,14 @@
   T15.bases = [["Composantes dans une base", ["composantes-plan", "vers-usuelle", "composantes-espace"]], ["Famille liée ou libre, coplanarité", ["liee-plan", "liee-espace", "combinaison-coplanaire"]], ["Sous-espace, sous-espace engendré, dimension", ["sous-espace", "appartenance", "dimension"]], ["Changement de base", ["changement-base"]]];
   C15L.bases = ["Composantes dans une base du plan, retour aux coordonnées, famille liée, dimension", "Composantes dans l'espace, coplanarité, famille liée, changement de base", "Changement de base, appartenance à un sous-espace, dimension, coplanarité"];
 
+  Object.assign(C34C15, { eqMat, cisaillement, par0, projDroite, sevQ });
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre approxnorm bayes binomiale condbayes densite normale statdesc varalea — Chapitre 4. Probabilités et statistique (4.PS.01–04 ; E-4.4-
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime, eqMat, cisaillement, par0, projDroite, sevQ, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 4. Probabilités et statistique (4.PS.01–04 ; E-4.4-1 à E-4.4-5) =================== */
   /* ---------- condbayes ---------- */
   /* E-4.4-1 : stylos de 4 couleurs */
@@ -1396,6 +1487,14 @@
   T15.approxnorm = [["Paramètres μ et σ ; règle 68-95-99,7", ["parametres-sigma", "regle-68-95"]], ["Valeur centrée réduite avec correction de continuité", ["correction-z"]], ["Probabilités P(X ≤ k), P(X ≥ k), P(a ≤ X ≤ b)", ["proba-inf", "proba-sup", "proba-stricte", "proba-intervalle"]], ["Problèmes (surréservation, seuil)", ["surreservation", "seuil"]]];
   C15L.approxnorm = ["Valeur centrée réduite, σ, règle 68-95-99,7, P(X ≤ k)", "P(X ≥ k), inégalité stricte, intervalle, correction de continuité", "Surréservation, intervalle, seuil, inégalité stricte"];
 
+  Object.assign(C34C15, { stylos, miseEquitable, sommeDes });
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre cplxalg cplxeq cplxtrig — Chapitre 5. Nombres complexes (MA2, 4.NC)
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime, eqMat, cisaillement, par0, projDroite, sevQ, stylos, miseEquitable, sommeDes, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 5. Nombres complexes (MA2, 4.NC) =================== */
   /* S4B Ex. 7b : 3z³ − 2z² + 2z = 0 */
   const cubiqueZ = () => { const a = pk([1, 2, 3]), p = nz(-3, 3), q = pk([1, 2, 3]), b = -2 * a * p, c = a * (p * p + q * q);
@@ -1435,6 +1534,14 @@
   T15.cplxeq = [["Équations du 2e (et 3e) degré dans ℂ", ["trinome", "discriminant", "carre-negatif", "trinome-a", "cubique-z"]], ["Coefficients à partir d'une racine", ["coefficients-b", "coefficients-c", "autre-racine"]], ["Racines n-ièmes", ["racine-cubique", "racines-n-*"]], ["Lieux géométriques (|z − a| = r, |z − a| = |z − b|, arg(z − a) = θ)", ["lieu-*"]]];
   C15L.cplxeq = ["Trinôme, discriminant, z² = −c, cercle, coefficient à partir d'une racine", "Coefficients, trinôme avec a ≠ 1, lieux, équation de degré 3", "Autre racine, racine cubique, racines n-ièmes, équation de degré 3"];
 
+  Object.assign(C34C15, { cubiqueZ, par, cZ, lieuAxe, lieuArg });
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre serie suitegeom — Chapitre 6. Suites et séries (MA2, 4.AN.10–11)
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime, eqMat, cisaillement, par0, projDroite, sevQ, stylos, miseEquitable, sommeDes, cubiqueZ, par, cZ, lieuAxe, lieuArg, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 6. Suites et séries (MA2, 4.AN.10–11) =================== */
   add("suitegeom", 1, [old("suitegeom", 1, ["geo-terme", "arith-terme"]), old("suitegeom", 1, ["raison-arith"]), old("suitegeom", 1, ["raison-geo"]), old("suitegeom", 2, ["seuil"])]);
   add("suitegeom", 2, [old("suitegeom", 2, ["seuil"]), old("suitegeom", 2, ["somme-geo-*"]), old("suitegeom", 2, ["somme-arith-*"]), old("suitegeom", 3, ["nombre-termes"])]);
@@ -1447,6 +1554,13 @@
   T15.serie = [["Série géométrique (somme, rebonds, figures)", ["somme-infinie", "balle", "flocon", "carres-imbriques", "parametre"]], ["Nombre périodique en fraction", ["periodique", "periodique-decale"]], ["Convergence (d'Alembert, séries télescopiques, rang)", ["dalembert", "telescopique", "telescopique-2", "rang-precision"]], ["Développement de Mac-Laurin", ["maclaurin-*"]]];
   C15L.serie = ["Somme d'une série géométrique, balle, nombre périodique, série télescopique", "Rang, d'Alembert, paramètre, flocon, Mac-Laurin de 1 ÷ (1 − x)", "Carrés imbriqués, flocon, Mac-Laurin, série télescopique, d'Alembert"];
 
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
+})();
+// @chapitre geoesp — Chapitre 7. Géométrie dans l'espace (4.GV.04, sujet à choix)
+(function () {
+  if (typeof C34C15 === "undefined") return;
+  const { r6, fT, fS, QN, QR, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, sg, nb2, piS, piT, P2, lin, Cb, mX, mul, det, choose, L15, T15, C15L, prof15, C15, add, pool, old, sok, ren, puissNeg, affineNeg, trigExp, lnAffine, sinPuiss, nombreC, troisCourbes, anneauRacine, oeuf, affineSin, lnSurAffine, r3, sinT, lnQuotient, deuxMesures, polyExp, gaussMax, verifPrim, xyPrime, eqMat, cisaillement, par0, projDroite, sevQ, stylos, miseEquitable, sommeDes, cubiqueZ, par, cZ, lieuAxe, lieuArg, __reg } = C34C15;
+  const __L0 = new Set(Object.keys(L15)), __T0 = new Set(Object.keys(T15));
   /* =================== Chapitre 7. Géométrie dans l'espace (4.GV.04, sujet à choix) =================== */
   add("geoesp", 1, [old("geoesp", 1, ["diag-pave", "diag-cube"]), old("geoesp", 1, ["vol-pyr-apotheme"]), old("geoesp", 1, ["perspective-*"]), old("geoesp", 2, ["section-triangle"])]);
   add("geoesp", 2, [old("geoesp", 2, ["angle-arete-base", "angle-diag-base"]), old("geoesp", 2, ["section-triangle", "section-diagonale"]), old("geoesp", 1, ["vol-pyr-apotheme"]), old("geoesp", 3, ["tronc-cone"])]);
@@ -1454,16 +1568,10 @@
   T15.geoesp = [["Diagonales, aires et volumes", ["diag-pave", "diag-cube", "vol-pyr-apotheme", "tronc-cone"]], ["Perspective cavalière", ["perspective-*"]], ["Angles dans un solide", ["angle-*"]], ["Sections planes", ["section-*"]]];
   C15L.geoesp = ["Diagonales, volume d'une pyramide, perspective, section d'un cube", "Angles arête-base et diagonale-base, sections, volume, tronc de cône", "Section parallèle, hexagone, tronc de cône, angle entre deux faces"];
 
-  /* ---------- registres : niveaux de 4e (VARX), TECH et COMPS de 4e (accesseurs) ---------- */
-  globalThis.NO15 = (id, lv) => (L15[id] && L15[id][lv] ? L15[id][lv]() : null);
-  globalThis.PRET15 = (globalThis.PRET15 || []).concat(Object.keys(L15).filter((id) => GEN[id]));
-  for (const id of Object.keys(L15)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { const f = () => NO15(id, lv); f.co = [15]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
-  /* accesseur : le profil de 4e lit ses techniques ; les autres classes lisent la valeur précédente (accesseur d'une autre classe compris) */
-  const getter = (O, id, v15) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof15() ? v15 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T15)) { if (typeof TECH !== "undefined") getter(TECH, id, T15[id]); if (typeof COMPS !== "undefined" && C15L[id]) getter(COMPS, id, C15L[id]); }
+  __reg(Object.keys(L15).filter((k) => !__L0.has(k)), Object.keys(T15).filter((k) => !__T0.has(k)));
 })();
 
+// @chapitre aireint etudelnexp matrices varalea — formes MA2 de 4e (après les chapitres) (08.12, chapitres à la demande)
 /* 06.12 soir (enseignant : oui aux formes réservées au MA2 en 3e–4e, dans les chapitres communs) : une forme MA2 au moins par
    chapitre commun de 4e, aux niveaux 2–3, modelée sur les épreuves 4MA2 (tools/niveau_34c.md, étalons E-4.x). Mécanisme de la
    1re–2e (VARX f.ma2, src/engine.js) : MA1 et « sans choix » inchangés ; ctx = une technique existante. */
