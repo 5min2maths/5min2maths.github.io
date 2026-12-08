@@ -56,6 +56,49 @@ sec("pdep", () => {
   fresh(PROFS[0][1], { placed: true, tourDone: true }); homeTab = "prog"; screenHome(); if (!app.querySelector(".pmap-card") || !/maîtrisées/.test(txt())) fail("Mon butin : carte de progression par thème absente");
 });
 
+// ---------- 2. Vocabulaire : grade « ⛏️ Prospecteur » (ex-Pousse), « fouille du jour » (ex-récolte) (décision 8 du 08.12) ----------
+sec("vocab", () => {
+  if (GRADES[0][2] !== "Prospecteur" || GRADES[0][1] !== "⛏️") fail("premier grade : " + GRADES[0].join(" "));
+  if (SEANCE_LABEL !== "Ma fouille du jour" || SEANCE_LABEL_TU !== "Ta fouille du jour") fail("libellés de séance : " + SEANCE_LABEL + " / " + SEANCE_LABEL_TU);
+  for (const [nom, p] of PROFS) {
+    fresh(p, { placed: true, placedOn: addDays(today, -3), history: [{ date: addDays(today, -1), n: 3, score: 2, t: 1 }] });
+    const T = [];
+    screenHome(); T.push(txt()); screenGrades(); T.push(txt());
+    state.tourDone = false; screenHome(); const tour = document.getElementById("tour"); T.push(tour ? tour.textContent : ""); for (let k = 0; k < 5; k++) { const b = document.getElementById("tournext"); if (b) { b.click(); const t2 = document.getElementById("tour"); T.push(t2 ? t2.textContent : ""); } }
+    const all = T.join(" | ");
+    if (/Pousse|[Rr]écolte/.test(all)) fail(nom + " : ancien vocabulaire : " + all.match(/.{0,40}(Pousse|[Rr]écolte).{0,30}/)[0]);
+    if (!/Ma fouille du jour/.test(T[0])) fail(nom + " : bouton « Ma fouille du jour » absent");
+    if (!/Prospecteur/.test(T[1])) fail(nom + " : grade Prospecteur absent de Mes grades");
+  }
+  // page parents et présentation in-app : rien de l'ancien vocabulaire dans les sources affichées
+  const src = [typeof screenParents === "function" ? String(screenParents) : "", typeof Parents !== "undefined" ? JSON.stringify(Object.keys(Parents)) : ""].join(" ");
+  if (/Pousse|récolte du jour/.test(src)) fail("page parents : ancien vocabulaire");
+});
+
+// ---------- 3. Touches sin, cos, tan dans les étapes du pas à pas (décision 5 du 08.12) ----------
+sec("trig", () => {
+  let nT = 0, nQ = 0;
+  for (const [nom, p] of [["CH 1re Coll.", { system: "CH", grade: 12, track: "college", niv: "N", minutes: 5 }], ["CH 11e", PROFS[0][1]], ["FR 3e", PROFS[3][1]], ["FR 2nde", PROFS[5][1]]]) {
+    fresh(p, { placed: true });
+    for (const id of ["trigo", "sinlaw", "triaire"]) for (const lv of [1, 2, 3]) for (let sd = 1; sd <= 25; sd++) {
+      let q; try { q = Engine.make(state, id, lv, sd * 7 + 1); } catch (e) { continue; } if (!q || !q.guide) continue;
+      const deg = /\\(?:sin|cos|tan)\b/.test(q.q + " " + q.sol) && /°|\\circ/.test(q.q + " " + q.sol);
+      q.guide.forEach((g) => { const sp = g.spec, uses = /\\(?:sin|cos|tan)\b|\b(?:sin|cos|tan)\b/.test(g.ask + " " + (g.sol || ""));
+        if (sp.trigKeys && (!deg || sp.final || sp.exact || sp.radical || sp.pi || sp.kind !== "value")) fail(nom + " " + id + "-" + lv + " s" + sd + " : touches trigo sur une étape exclue : " + g.ask);
+        if (deg && uses && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) { nQ++; if (!sp.trigKeys) fail(nom + " " + id + "-" + lv + " : étape sans touches : " + g.ask); else nT++;
+          // la valeur de l'étape tapée comme calcul trigonométrique en degrés est acceptée (sin(30) = 0,5)
+          if (sp.trigKeys && checkAnswer({ ...sp, value: 0.5 }, "sin(30)").status !== "correct") fail(nom + " : sin(30) refusé en degrés dans une étape"); } });
+    }
+  }
+  if (nT < 20) fail("trop peu d'étapes trigonométriques vues : " + nT + " / " + nQ);
+  // pas à pas affiché : la rangée sin cos tan est dans l'étape
+  fresh(PROFS[0][1], { placed: true }); let q = null;
+  for (let sd = 1; sd < 200 && !q; sd++) { let x; try { x = Engine.make(state, "trigo", 2, sd); } catch (e) { continue; } if (x && !x.parts && (x.guide || []).some((g) => g.spec.trigKeys)) q = x; }
+  if (!q) return fail("aucune question trigo avec étape à touches");
+  app.innerHTML = '<div id="gb"></div>'; runGuide(q, document.getElementById("gb"), () => {});
+  let guard = 0; while (guard++ < 8) { const st = [...app.querySelectorAll(".gstep")].pop(), k = [...app.querySelectorAll(".gstep")].length - 1; if (!st) break; if (q.guide[k] && q.guide[k].spec.trigKeys) { if (!st.querySelector(".k-trig")) fail("étape trigo sans rangée sin cos tan : " + q.guide[k].ask); break; } const inp = st.querySelector(".gin"); if (!inp) break; inp.value = "0"; st.querySelector(".gok").click(); }
+});
+
 //@@SECTIONS@@
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");

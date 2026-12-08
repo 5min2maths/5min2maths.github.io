@@ -3206,7 +3206,7 @@ function runGuide(q, box, done) {
     if (k >= q.guide.length) { box.insertAdjacentHTML("beforeend", `<div class="gstep${nOk === q.guide.length ? " ok" : ""}"><b>${fin}</b><div class="sol">${q.sol}</div></div>`); typeset(box); done(nOk === q.guide.length); return; }
     const g = q.guide[k], id = "gs" + k;
     // Saisie de l'étape (15.11) : comme la question principale — champ large, aperçu, clavier de l'app (repliée au-dessus).
-    const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci ? { ...g.spec, final: true } : g.spec; // notation scientifique : clavier avec puissances
+    const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci && !g.spec.trigKeys ? { ...g.spec, final: true } : g.spec; // notation scientifique : clavier avec puissances ; 09.12 : étape de trigonométrie en degrés (spec.trigKeys, Engine.finalize) : pavé de calcul avec sin, cos, tan
     box.insertAdjacentHTML("beforeend", `<div class="gstep" id="${id}"><span class="small muted">Étape ${k + 1} sur ${q.guide.length}</span><div>${g.ask}</div>
       <div class="answer gans"><input class="ans gin" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse de l'étape">
       <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "").replace(/<p class="kp-mode[^>]*>.*?<\/p>/, "") /* 30.11 soir : pas de libellé de saisie dans le pas à pas (place sur tablette) */}

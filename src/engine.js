@@ -1339,7 +1339,11 @@ const Engine = {
        tan ET un angle en degrés dans l'énoncé ou le corrigé) et calcul permis : touches sin, cos, tan et réciproques au pavé de
        calcul, angles en degrés (keysFor, src/app.js ; Expr.parse o.deg). Jamais pour une valeur exacte (racine, π, « valeur exacte ») :
        les touches feraient le travail. */
-    { const T = txt0 + " " + String(q.sol || ""); if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) sp.trigKeys = true; }); }
+    { const T = txt0 + " " + String(q.sol || ""); if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) sp.trigKeys = true; });
+      /* 09.12 (/app, décision 5 de l'enseignant du 08.12) : mêmes touches dans les étapes du pas à pas qui demandent la calculatrice
+         (« sin 35° au millième ? ») : étape d'une question de trigonométrie en degrés dont l'énoncé ou le corrigé utilise sin, cos ou
+         tan, mêmes exclusions (valeur exacte, racine, π, choix) ; avant : résultat seul, et « sin » tapé au clavier lu en radians. */
+      if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) (q.guide || []).forEach((g) => { const sp = g && g.spec; if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix && /\\(?:sin|cos|tan)\b|\b(?:sin|cos|tan)\b/.test(String(g.ask || "") + " " + String(g.sol || ""))) sp.trigKeys = true; }); }
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */
