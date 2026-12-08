@@ -200,6 +200,7 @@
 })();
 
 // @paquet 12o — 02.12 (/contenu, 1re Collège « prête pour le test ») : formes de 1re par niveau (VARX f.co = [12], f.only), 1re Collège seule
+// @chapitre rel arith fracper puiss sci racprop fracops ratden — 1. Nombres (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, mission « 1re Collège prête pour le test », chapitre par chapitre dans l'ordre du cours ; rapport
    tools/archive/contenu_1c_02-12.md). Même mécanisme que la 11e (NO11, src/riche_11c.js) : une entrée VARX par niveau,
    réservée à la 1re Collège (f.co = [12], f.only : grade 12, filière gymnasiale, ni MP ni 2e–4e Collège) ; niveaux =
@@ -581,6 +582,7 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre ensembles tradalg contrex demoalg implication — 2. Ensembles, 3. Argumenter (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test ») : 2. Ensembles et 3. Argumenter. Ensembles (Ma1 ch. 2 ; E2.1–E2.3) :
    différence A \ B d'intervalles, ensembles de nombres ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ (classer, rationnel ou non), diagrammes de Venn
    (dénombrer, |A ∪ B| = |A| + |B| − |A ∩ B|) ajoutés aux formes du 24.11, réparties par difficulté. Argumenter (Ma1 ch. 3,
@@ -672,6 +674,7 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre absval domaine fimg graphefct lectgraph modaff morceaux racinv tabval transf — 4. Fonctions (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test ») : 4. Fonctions (Ma1 ch. 4 ; référentiel 1.FO.01–04, 1.FO.10–12 ; E4.1–E4.4).
    Formes du 24.11 réparties par difficulté pour que chaque niveau mélange au moins 3 techniques (TECH de 1re), formes de
    9e–10e retirées du niveau 1 de 1re (absval : distance sur une droite graduée, altitude, température), 8 formes nouvelles :
@@ -831,6 +834,7 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre affine affzero eq1 eqfrac eqspec formule ineq probeq sys2 sys3 sysgraph sysineq sysprob — 5. Degrés 0 et 1 (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test ») : 5. Degrés 0 et 1 (Ma1 ch. 5 ; référentiel 1.AL.04a–e, 1.AL.07a–e,
    1.FO.05–06 ; épreuves regroupées de 1re : E5.1–E5.5). Les notions reprises du CO (eq1, eqfrac, probeq, affine, formule, ineq,
    sysprob) ne montent plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) : formes du 24.11 réparties par difficulté,
@@ -997,6 +1001,7 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre distrib factor factor2 idrem monomes parenth polyop reduire — 6. Calcul littéral (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test ») : 6. Calcul littéral (Ma1 ch. 6 ; référentiel 1.AL.01–03 ; épreuve
    regroupée 1MA2 et épreuve « calcul algébrique » 1MA2 d'un collègue : E6.1–E6.3). reduire, monomes, parenth, distrib, idrem,
    factor ne montent plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) ; formes du 24.11 réparties par difficulté
@@ -1195,6 +1200,7 @@
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre bicarre eq2 eq2disc eq2fact eq3 eqirr f2 f2expr f2formes f2trois ineq2 ineqfrac inter interpar optim probeq2 trinfact — 7. Degré 2 (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test », 2e semestre) : 7. Degré 2 (Ma1 ch. 7 ; référentiel 1.AL.05–06,
    1.FO.07–09, 1.FO.12 ; épreuves regroupées de 1re : E7.1–E7.5). Niveaux = difficulté (1 = automatismes de 1re, 2–3 =
    épreuve de 1re), chaque niveau mélange au moins 3 techniques (TECH de 1re) et 4 formes, toutes de 1re (f.co = [12],
@@ -1535,6 +1541,7 @@
     Object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O2, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre droitesrem euclide exactes geocomb pyth pythfig pythrec simil thales — 8. De Thalès à Pythagore (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test », 2e semestre) : 8. De Thalès à Pythagore (Ma1 ch. 8 ; référentiel
    1.GE.02–04, 1.GE.06c ; épreuves regroupées de 1re : E8.1–E8.3). pyth, pythfig, thales, simil, pythrec, geocomb ne montent
    plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) ; formes réparties par difficulté (1 = automatismes de 1re, 2–3 =
@@ -1773,6 +1780,7 @@
     Object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O2, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre angles angtri cercthales trigexact trigo trigrel — 9. Cercles, 10. Trigonométrie (08.12, chapitres à la demande : build.py)
 /* 02.12 (/contenu, 1re Collège « prête pour le test », 2e semestre) : 9. Cercles et 10. Trigonométrie du triangle rectangle
    (Ma1 ch. 9–10 ; référentiel 1.GE.01, 1.GE.05–06 ; épreuves regroupées de 1re : E9.1–E9.2, E10.1–E10.3). angtri, angles,
    cercthales ne montent plus de niveau en 1re (UPC : niveaux 2 et 3 identiques) ; niveaux = difficulté, au moins 3 techniques
@@ -1938,6 +1946,7 @@
     Object.defineProperty(O2, id, { configurable: true, enumerable: true, get: () => (prof12() ? v12 : prev()), set: (v) => Object.defineProperty(O2, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined") getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12L[id]) getter(COMPS, id, C12L[id]); }
 })();
+// @chapitre ineq2 eq2disc polyop factor2 probeq2 — formes MA2 (après les chapitres 6 et 7) (08.12, chapitres à la demande : build.py)
 /* 06.12 (enseignant : « fais en sorte que le niveau avancé se différencie TOUJOURS du niveau de base ») : formes réservées au
    MA2 de 1re (VARX f.ma2, src/engine.js : jamais tirées pour MA1 ni pour un profil sans choix), modelées sur l'épreuve 1MA2
    (tools/niveau_1c.md : E6.1, E6.2, E7.2, E7.3, E3.4 / E7.5). Niveau 3 : une fois sur deux la forme commune, une fois sur
@@ -2011,6 +2020,7 @@
   }
   globalThis.MA2_FORMES = Object.assign(globalThis.MA2_FORMES || {}, { 12: Object.keys(MA2) });
 })();
+// @chapitre - — liens de compétences (REF_MATU, petit : au premier chargement) (08.12, chapitres à la demande : build.py)
 
 /* 07.12 (/contenu, vision par compétence, phase 1 Suisse ; rapport tools/archive/contenu_competences_ch_07-12.md) : lignes de 1re dont les
    formes sont à d'autres niveaux (niveaux de 1re = difficulté) ou dans une notion voisine. Ici (morceau 12o, 1re seule) et non dans
@@ -2025,6 +2035,7 @@
   for (const c in F) { f[c] = Object.assign({}, f[c]); for (const n in F[c]) f[c][n] = (f[c][n] || []).concat(F[c][n]); }
   Object.assign(REF_MATU.q, {"1.AL.02b":["idrem","factor"],"1.AL.03c":["factor","factor2"],"1.AL.03d":["factor2","eq3"],"1.FO.03b":["fimg"],"1.FO.04a":["fimg","fctlec"],"1.FO.05b":["affine"],"1.FO.08a":["f2expr"],"1.FO.08b":["f2expr"],"1.FO.09a":["inter","affine"],"1.FO.10c":["racinv","fimg"],"1.FO.11a":["racinv"],"1.FO.11b":["racinv","interpar"],"1.FO.11c":["interpar","inter"],"1.GE.05c":["trigo"],"1.AL.01c":["distrib","polyop"],"1.AL.02a":["idrem","polyop"],"1.AL.03a":["factor"],"1.AL.03b":["factor","factor2"],"1.FO.03a":["fimg"],"1.FO.03c":["fimg"],"1.FO.07a":["f2"],"1.FO.07b":["f2"],"1.FO.09b":["inter"],"1.FO.09d":["ineq2"],"1.GE.01a":["angles"],"1.GE.01c":["angles"],"1.GE.03a":["simil"],"1.GE.03c":["simil"],"1.GE.05b":["trigo"],"1.GE.06a":["trigo"]});
 })();
+// @chapitre fimg — formes de 1re de fimg (1.FO.04a) (08.12, chapitres à la demande : build.py)
 
 /* 07.12 nuit (/contenu, décision n° 6 : 1.FO.04a « lire sur un graphique l'image et les préimages » n'avait que 2 formes de 1re) :
    nombre de préimages lu sur une parabole, toutes les préimages d'une image lue (la symétrique), vocabulaire image / préimage
