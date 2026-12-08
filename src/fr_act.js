@@ -1520,7 +1520,7 @@ function frDefis(G) {
   T5.fracconv = (T6.fracconv || []).map((x, i) => (i === 0 ? [x[0] + " ; partie entière", x[1].concat(["partie-entiere"])] : x));
   reprise("pct", { 1: [pct1], 2: [election, pct1], 3: [election] });
   T5.pct = (T6.pct || []).map((x, i) => (i === 0 ? [x[0], x[1].concat(["pct-1-10-50"])] : i === 1 ? [x[0], x[1].concat(["election"])] : x));
-  reprise("prop", { 1: [recette, nuageCoef], 2: [recette, graphProp, nuageCoef, nuageIntrus], 3: [graphProp, nuageIntrus] });
+  reprise("prop", { 1: [recette, nuageCoef], 2: [recette, graphProp, nuageIntrus, six("prop", 2, ["unite1", "unite-prix", "robinet", "imprimante", "pommes35"])], 3: [graphProp, nuageIntrus] });
   T5.prop = (T6.prop || []).map((x, i) => (i === 0 ? [x[0], x[1].concat(["recette"])] : i === 2 ? [x[0] + " (tableau, graphique, nuage de points)", x[1].concat(["graphique-prop", "nuage-*"])] : x));
   reprise("uaire", { 2: [convA5], 3: [convA5] }, [["Convertir des aires (km², m², cm², mm²)", ["conv-aire5"]]]);
   reprise("aire1", { 2: [aireTri(2), triRect], 3: [aireTri(3), hauteurTri, triRect] }, [["Aire d'un triangle", ["triangle5*", "triangle-rectangle", "hauteur-aire"]]], ["Aire du rectangle, côté, figures composées", "Aire d'un triangle, triangle rectangle, figures composées, périmètre puis aire", "Aire d'un triangle (décimaux), hauteur à partir de l'aire, cadre, agrandir"]);
