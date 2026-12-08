@@ -21,7 +21,7 @@ Lot.section("france", { html: `<div id="app"></div>
 
 <pre id="out">en cours</pre>` }, function () {
 const fails = [], log = [], ok = (c, m) => { if (!c && fails.length < 60) fails.push(m); };
-const SW = { CHF: /CHF/, milliers: /\d['’]\d{3}(?!\d)|\\text\{'\}/, PGDC: /PGDC|PPMC/, preimage: /[Pp]réimage/, evidence: /en évidence/, EVACOM: /EVACOM/, Geneve: /Genève|genevois/, change: /\b1 (€|euro) (=|vaut)|\bEUR\b|Suisse/ };
+const SW = { CHF: /CHF/, milliers: /\d['’]\d{3}(?!\d)|\\text\{'\}/, PGDC: /PGDC|PPMC/, preimage: /[Pp]réimage/, evidence: /en évidence/, EVACOM: /EVACOM/, Geneve: /Genève|genevois|GENEVE/, change: /\b1 (€|euro) (=|vaut)|\bEUR\b|Suisse/ };
 const hit = (t) => Object.entries(SW).filter(([, re]) => re.test(t)).map(([k, re]) => k + " « " + t.match(new RegExp(".{0,30}(?:" + re.source + ").{0,20}"))[0] + " »");
 try {
   // 1. frLocal : cas types, idempotence
@@ -270,6 +270,18 @@ try {
       for (const P of [{ system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 10, track: "lycee" }, { system: "CH", grade: 11, track: "college" }])
         for (let s = 1; s <= 15; s++) { let q = null; try { q = Engine.build(id, 4, s, P); } catch (e) {} ok(!q || !ctxs.includes(q.ctx), id + " : défi de 3e servi hors de la 3e (" + P.system + " " + P.grade + ")"); } }
     log.push("défis de 3e fimg (3 formes) et lectgraph (2 formes) : servis en 3e seulement"); }
+  /* 08.12 (/contenu, restes du 08.12) : mot « GENEVE » (proba, générateur commun) remplacé en France seulement ; forme « erreur » de ucomp
+     en 3e : plusieurs fautes de conversion ; corrigé de l'hérédité (recurrence, heredite-geometrique) sans étape répétée */
+  { let fr = 0, ch = 0; const FR5 = { system: "FR", grade: 7, track: "college" }, CH11 = { system: "CH", grade: 11, track: "college" };
+    for (let s = 1; s <= 400; s++) for (const d of [1, 2]) { const a = Engine.build("proba", d, s, FR5), b = Engine.build("proba", d, s, CH11);
+      if (/GENEVE/.test(a.q)) fr++; if (a.ctx === "mot" && /FRANCE/.test(a.q)) ok(Math.abs(a.spec.value - 2 / 6) < 1e-9, "FRANCE : 2 voyelles sur 6"); if (/GENEVE/.test(b.q)) ch++; }
+    ok(fr === 0, "GENEVE servi en 5e FR : " + fr); ok(ch > 0, "GENEVE disparu en Suisse (changement non voulu)");
+    const P3 = { system: "FR", grade: 9, track: "college" }, kinds = new Set();
+    for (let s = 1; s <= 600; s++) { const q = Engine.build("ucomp", 2, s, P3); if (q.ctx === "erreur") kinds.add((q.q.match(/la bonne vitesse en [a-z/]+|le bon débit en [A-Za-z/]+/) || ["autre"])[0]); }
+    ok(kinds.size >= 4, "ucomp erreur (3e FR) : fautes " + [...kinds].join(", "));
+    for (let s = 1; s <= 200; s++) { const q = Engine.build("recurrence", 1, s, { system: "FR", grade: 12, track: "lycee" }); if (q.ctx !== "heredite-geometrique") continue;
+      const parts = String(q.sol).replace(/^\\\(|\\\).*$/g, "").split(" = "); ok(new Set(parts).size === parts.length, q.code + " : étape répétée dans le corrigé : " + q.sol); }
+    log.push("GENEVE (FR 5e : 0 ; Suisse inchangée), ucomp erreur 3e : " + [...kinds].join(", ") + " ; hérédité sans étape répétée"); }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC\n" + fails.join("\n") : "OK") + "\n" + log.join("\n");
 });

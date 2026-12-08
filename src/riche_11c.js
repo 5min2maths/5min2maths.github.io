@@ -2939,11 +2939,14 @@ function screenEvacomResult() {
      08.12 (/entretien, chapitres à la demande) : JAMAIS ACTIF jusqu'ici : HINT_VAR est déclaré par engine.js, exécuté APRÈS ce
      fichier (« typeof HINT_VAR » valait toujours "undefined"). Chapitre chargé à la demande, il s'activait dans la seule version
      publiée (empreinte ≠ sources) : laissé inactif ici, à brancher par /contenu (HINT_VAR.vol réservé à la 11e, dans engine.js
-     ou au chargement de l'app ; change l'empreinte suisse de vol en 11e, référence à régénérer). */
+     ou au chargement de l'app ; change l'empreinte suisse de vol en 11e, référence à régénérer). Branché le 08.12 (/contenu) : voir is11 plus bas. */
   const HINT_VOL11 = [
     [/^(airecyl|aireprisme)$/, "Aire totale = les deux bases + la surface latérale (déroulée : un rectangle de longueur le périmètre de la base, de largeur la hauteur)."],
     [/^patron-cyl(-inv)?$/, "La longueur du rectangle qui fait le tour du disque est son périmètre, 2πr."],
-    [/^conv-cap2?$/, "1 m³ = 1 000 dm³ = 1 000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."]];
+    [/^conv-cap2?$/, "1 m³ = 1'000 dm³ = 1'000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."]];
+  /* 08.12 (/contenu) : branchés par HINT_VAR_X (lu par hintVar à l'appel, engine.js), 11e CO seulement (profil du tirage) */
+  const is11 = (p) => !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11);
+  (globalThis.HINT_VAR_X = globalThis.HINT_VAR_X || {}).vol = HINT_VOL11.map(([r, h]) => [r, h, is11]);
   const T11 = {
     vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
     volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],

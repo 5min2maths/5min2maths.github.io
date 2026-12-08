@@ -50,6 +50,17 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
     ok(!/^Diviser par un décimal/.test(h1) && /entiers/.test(h1), "decdiv-1-ond (÷ un entier) : indice général (" + h1.slice(0, 60) + ")");
     let hc = ""; for (let s = 1; s <= 200 && !hc; s++) { const q = Engine.build("deccomp", 1, s); if (/dépasse/.test(q.q)) hc = q.hint; }
     ok(hc && !/^Compare d'abord les unités/.test(hc) && /écart/.test(hc), "deccomp « de combien dépasse » : indice qui parle de l'écart (" + hc.slice(0, 60) + ")");
+    /* 08.12 (/contenu) : indices par forme de vol en 11e (HINT_VAR_X, riche_11c.js), jamais actifs avant ; pas en 10e */
+    { const seen11 = {}, seen10 = {};
+      for (let s = 1; s <= 300; s++) for (const d of [2, 3]) { const a = Engine.build("vol", d, s, { system: "CH", grade: 11, track: "college" }), b = Engine.build("vol", d, s, { system: "CH", grade: 10, track: "college" });
+        seen11[a.ctx] = a.hint; seen10[b.ctx] = b.hint; }
+      ok(/^Aire totale/.test(seen11.airecyl || seen11.aireprisme || ""), "vol 11e : indice d'aire totale absent (" + String(seen11.airecyl || seen11.aireprisme).slice(0, 50) + ")");
+      ok(/2πr/.test(seen11["patron-cyl"] || seen11["patron-cyl-inv"] || ""), "vol 11e : indice du patron absent");
+      ok(/1'000 L/.test(seen11["conv-cap2"] || seen11["conv-cap"] || ""), "vol 11e : indice de conversion absent");
+      ok(!Object.values(seen10).some((h) => /^Aire totale|2πr|1'000 L/.test(h || "")), "vol 10e : indice de 11e servi"); }
+    /* 08.12 (commentaire gquot-2-7fc, « sacrée chambre ! ») : une pièce d'habitation de 9 m sur 6 m au plus, jamais « chambre » */
+    for (let s = 1; s <= 300; s++) { const q = Engine.build("gquot", 2, s, { system: "CH", grade: 11, track: "college" }); if (q.ctx !== "chambre") continue;
+      const m = q.q.match(/\((\d+)\\ \\text\{m\}\\\) sur \\\((\d+)/); ok(!/chambre/.test(q.q) && m && +m[1] <= 9 && +m[2] <= 6, q.code + " : pièce invraisemblable : " + q.q.slice(60, 160)); }
 
     /* 3. Séance Révision : libellé du format, même sur une notion jamais travaillée */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });

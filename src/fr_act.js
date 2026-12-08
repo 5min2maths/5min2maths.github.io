@@ -3302,7 +3302,21 @@ function frDefis(G) {
       ["Un robinet débite " + M("12" + U("L/min")) + " pendant " + M("25" + U("min")) + ". On calcule " + M("12 \\times 25 = 300") + ".", "L", ["L/min", "L·min²", "min"], "(L/min) × min : les minutes se simplifient"]];
     const o = pk(lv === 1 ? C : lv === 2 ? C.concat(P) : P);
     return choose(o[0] + " Quelle est l'unité de ce résultat ?", sh([[o[1], true]].concat(o[2].map((x) => [x, false, "Écris les unités dans le calcul : " + o[3] + "."]))), "Les unités suivent le calcul (" + o[3] + ") : le résultat est en " + o[1] + ".", "unite-resultat"); };
-  reprise("ucomp", { 1: [uniteRes(1)], 2: [reaction, uniteRes(2)], 3: [reaction, uniteRes(3)] }, [["Distance parcourue (km/h → m/s)", ["reaction"]], ["Unité d'un résultat (cohérence des unités)", ["unite-resultat"]]]);
+  /* 08.12 (/contenu, variété : la forme « erreur » de ucomp n'avait qu'une faute, km/h × 3,6) : trois autres fautes de conversion, 3e française */
+  const errConv = () => { const w = pk(["Hugo", "Chloé", "Nathan", "Manon", "Lucas", "Jade"]), t = ri(0, 2);
+    if (t === 0) { const ms = pk([15, 20, 25, 12.5]), kmh = r6(ms * 3.6), bad = +(ms / 3.6).toFixed(1);
+      return V(w + " convertit " + M(N(ms) + U("m/s")) + " en km/h : « " + M(N(ms) + " \\div 3{,}6 \\approx " + N(bad)) + " km/h ». Trouve l'erreur, puis donne la bonne vitesse en km/h.", kmh,
+        "Erreur : en une heure, on parcourt bien plus qu'en une seconde ; des m/s vers les km/h, le nombre augmente, on multiplie par 3,6. " + M(N(ms) + " \\times 3{,}6 = " + N(kmh)) + " km/h.", "erreur",
+        [GR("Des m/s vers les km/h, le nombre doit augmenter : on multiplie par 3,6. Résultat ?", kmh, M(N(ms) + " \\times 3{,}6 = " + N(kmh)) + " km/h.")], [TR(bad, "C'est le résultat de " + w + " : " + D(bad) + " km/h, c'est l'allure d'une tortue !")]); }
+    if (t === 1) { const d = pk([12, 15, 18, 24, 30]), bad = r6(d / 60); /* quotients exacts */
+      return V("Un robinet débite " + M(d + U("L/min")) + ". " + w + " convertit en litres par heure : « " + M(d + " \\div 60 = " + N(bad)) + " L/h ». Trouve l'erreur, puis donne le bon débit en L/h.", d * 60,
+        "Erreur : en une heure (60 min), il coule 60 fois plus qu'en une minute ; on multiplie par 60. " + M(d + " \\times 60 = " + N(d * 60)) + " L/h.", "erreur",
+        [GR("En une heure, il y a 60 minutes : combien de litres coulent en une heure ?", d * 60, M(d + " \\times 60 = " + N(d * 60)) + " L.")], [TR(bad, "C'est le résultat de " + w + " : moins d'un litre en une heure, alors qu'il en coule " + d + " chaque minute !")]); }
+    const m3 = pk([1.2, 1.8, 2.4, 3, 4.5]), lmin = r6(m3 * 1000 / 60), bad = r6(m3 * 1000);
+    return V("Une pompe débite " + M(N(m3) + U("m³/h")) + ". " + w + " convertit en litres par minute : « " + M(N(m3) + " \\times 1\\,000 = " + N(bad)) + " L/min ». Trouve l'erreur, puis donne le bon débit en L/min.", lmin,
+      "Erreur : " + M(N(m3) + U("m³")) + " = " + M(N(bad) + U("L")) + " coulent en une <b>heure</b>, pas en une minute ; il faut encore diviser par 60. " + M(N(bad) + " \\div 60 = " + N(lmin)) + " L/min.", "erreur",
+      [GR("Combien de litres en une heure ? (1 m³ = 1 000 L)", bad, M(N(m3) + " \\times 1\\,000 = " + N(bad)) + " L."), GR("Et en une minute ?", lmin, M(N(bad) + " \\div 60 = " + N(lmin)) + " L/min.")], [TR(bad, "C'est le résultat de " + w + " : ce sont des litres par heure, pas par minute.")]); };
+  reprise("ucomp", { 1: [uniteRes(1)], 2: [reaction, uniteRes(2), errConv], 3: [reaction, uniteRes(3)] }, [["Distance parcourue (km/h → m/s)", ["reaction"]], ["Unité d'un résultat (cohérence des unités)", ["unite-resultat"]]]);
   reprise("valnum"); reprise("pow9"); reprise("relrep"); reprise("pct"); reprise("sci"); reprise("pyth"); reprise("reduire"); reprise("echelle"); reprise("statfreq"); reprise("progcalc"); reprise("structexpr"); reprise("cos4e"); reprise("thales4e"); reprise("fracadd");
   /* 07.12 soir (décision 4) : Yohaku de 3e (décimaux relatifs, fractions, expressions littérales), un tirage sur 5 environ */
   const fourNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR4("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(CUR3 || "automat", q)) return q; } return null; };

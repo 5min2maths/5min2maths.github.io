@@ -101,7 +101,7 @@
           "Cas favorables : " + fav.join(", ") + " (" + f + ") sur " + fc + " : " + M(FS(f, fc)) + ".",
           { ctx: "de-" + ev[2], guide: [GS("Combien de faces conviennent ?", f, fav.join(", ") + " : " + M(f) + "."), GS("Probabilité" + FA + " ?", f / fc, M(FS(f, fc)) + ".")],
             traps: [TR(f / 6, "Ce dé a " + fc + " faces, pas 6."), TR(1 / fc, "Plusieurs faces conviennent : compte-les toutes.")] }); },
-      () => { const w = pk(["MATHEMATIQUES", "PROBABILITE", "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]), voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
+      () => { const w = pk(["MATHEMATIQUES", "PROBABILITE", typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR" ? "FRANCE" : "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]) /* 08.12 (/contenu) : en France, « FRANCE » au lieu de « GENEVE » (même tirage en Suisse) */, voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
         return Qv("On écrit chaque lettre du mot " + w + " sur un carton, et on tire un carton au hasard. Quelle est la probabilité de tirer une voyelle ?" + FA, voy / n,
           M(voy) + " voyelles sur " + M(n) + " lettres : " + M(FS(voy, n)) + ".",
           { ctx: "mot", guide: [GS("Nombre de cartons ?", n, M(n) + "."), GS("Nombre de voyelles (avec les répétitions) ?", voy, M(voy) + "."), GS("Probabilité" + FA + " ?", voy / n, M(FS(voy, n)) + ".")],

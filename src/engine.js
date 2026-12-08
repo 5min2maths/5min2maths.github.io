@@ -440,9 +440,10 @@ const HINT_VAR = {
 };
 /* lectgraph (France) : l'indice écrit dans la question est lui-même général (« Antécédents de 0… Valeurs… f(x) = k… ») : la variante passe devant. */
 const HINT_VAR_AVANT = new Set(["lectgraph"]);
+/* 08.12 (/contenu) : + HINT_VAR_X[id] = [[ctx, indice, profil → bool]], posé par un fichier de chapitre (ex. vol en 11e, riche_11c.js), lu à l'appel : ordre de chargement indifférent */
 function hintVar(id, q) {
-  const L = HINT_VAR[id]; if (!L || !q || q.ctx == null) return null;
-  for (const [re, h] of L) if (re.test(String(q.ctx))) return h;
+  const X = globalThis.HINT_VAR_X, L = (HINT_VAR[id] || []).concat((X && X[id]) || []); if (!q || q.ctx == null) return null;
+  for (const [re, h, ok] of L) if ((!ok || ok(Engine.curProf)) && re.test(String(q.ctx))) return h;
   return null;
 }
 /* 05.12 (/contenu, audit du 04.12 : « pas à pas d'une seule étape qui répètent la question ») : une étape unique qui ne fait que
