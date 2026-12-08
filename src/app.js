@@ -485,7 +485,7 @@ function screenWelcome() {
 function setProfile(prof) {
   const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo, keepM = state && state.mineraux;
   state = Engine.newState(prof);
-  if (keepY) state.yp = keepY; /* 25.11 : points de l'année archivés par ypSync (autre classe → départ Pousse, retour → points rendus) */
+  if (keepY) state.yp = keepY; /* 25.11 : points de l'année archivés par ypSync (autre classe → départ Prospecteur, retour → points rendus) */
   ypSync(state); /* nouvel élève : départ à 0, avant les questions du positionnement */
   if (keepN) state.gradeNo = keepN;
   if (keep) state.comps = keep; /* changement de classe : les notes des compétences restent */
@@ -720,14 +720,14 @@ function niveauCard() {
     <p class="small">${evo}</p>${spark}
     <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p></div>`;
 }
-// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de 🌱 Pousse à 🌟 Légende se
+// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de ⛏️ Prospecteur (🌱 Pousse avant le 09.12, décision de l'enseignant du 08.12) à 🌟 Légende se
 // parcourt PAR CLASSE et RECOMMENCE CHAQUE ANNÉE (rentrée au 15 août, ou changement de classe). On monte avec des points
 // de l'année gagnés par le travail et la réussite ; le Mathélo (niveau, échelle continue) reste à part et ne change pas le grade.
 // Avant le 25.11, le grade était dérivé du Mathélo (un nouvel élève de 11e démarrait « Stratège »).
 // Paliers : 150 k + 15 k² arrondi à 50 (de plus en plus espacés). Simulation (tests/grades_annee.html, rentrée le 24.08,
 // vacances genevoises) : élève régulier moyen (4 séances par semaine, 60 % de réussite) → Expert (milieu) vers la mi-mars ;
 // très assidu et très bon → Légende vers la mi-juin ; en difficulté mais assidu → Bâtisseur à Noël, Expert en mai.
-const GRADES = [[0, "🌱", "Pousse"], [150, "✏️", "Apprenti"], [350, "📏", "Arpenteur"], [600, "🧮", "Calculateur"], [850, "📐", "Bâtisseur"],
+const GRADES = [[0, "⛏️", "Prospecteur"] /* 09.12 : ex-« 🌱 Pousse » (aucun numéro de collection au palier 0 : rien d'enregistré sous ce nom) */, [150, "✏️", "Apprenti"], [350, "📏", "Arpenteur"], [600, "🧮", "Calculateur"], [850, "📐", "Bâtisseur"],
   [1100, "🗺️", "Explorateur"], [1450, "🔦", "Enquêteur"], [1800, "🔭", "Chercheur"], [2150, "♟️", "Stratège"], [2550, "🦉", "Penseur"],
   [3000, "🥇", "Expert"], [3450, "🎓", "Érudit"], [3950, "🧪", "Savant"], [4500, "🏆", "Maître"], [5050, "🧬", "Inventeur"],
   [5600, "💎", "Virtuose"], [6250, "🪐", "Astronome"], [6900, "👑", "Génie"], [7550, "⚡", "Prodige"], [8250, "🌌", "Visionnaire"], [9000, "🌟", "Légende"]];
@@ -757,7 +757,7 @@ function ypMigrate(s, k, d) {
   return { k, c: classTag(s.profile), pts, d, dp, ds: t ? 1 : 0, past: [], mig: d };
 }
 // Points de l'année, à jour de la date et de la classe : nouvelle année ou autre classe → archivés dans past (souvenir),
-// départ à 0 (Pousse). Retour à une classe déjà suivie la même année (profil changé par erreur) : ses points reviennent.
+// départ à 0 (Prospecteur). Retour à une classe déjà suivie la même année (profil changé par erreur) : ses points reviennent.
 function ypSync(s = state, d = day()) {
   if (!s || !s.profile) return null;
   const k = ypKey(s.profile, d);
@@ -832,7 +832,7 @@ function screenGrades() {
   <div class="card stack grade-now"><div class="ic-row"><button type="button" class="ic grade-big grade-open" data-g="${g.name}" aria-label="Voir la carte du grade ${g.name}">${g.ic}</button><div><div class="eyebrow">Mon grade</div><h2>${esc(g.title)}</h2><div class="small muted"><span class="yp-gems">${NUG_IC} ${nbFmt(r)} ${r > 1 ? "pépites" : "pépite"}</span> trouvée${r > 1 ? "s" : ""} cette année : elles ne se perdent jamais.</div></div></div>
     ${g.next ? `<div class="stack" style="gap:4px"><span class="pbar"><i style="width:${g.pct}%"></i></span><span class="small">Prochain grade : <b>${g.next.ic} ${g.next.name}</b>, encore ${nbFmt(g.next.at - r)} pépites.</span></div>` : '<p class="small">Le plus haut grade : bravo !</p>'}</div>
   <div class="card flat stack yp-rules"><h3>Gagner des pépites</h3><p class="small">Question faite <b>+1</b>, réussie <b>+2</b>, du premier coup <b>+1</b>, difficile jusqu'à <b>+3</b> ; séance finie <b>+10</b> ; pépite polie <b>+5</b> ; problème de la semaine réussi <b>+${YP.weekly}</b>.</p>
-    <p class="small muted">Au plus ${YP.cap} pépites par jour (hors problème de la semaine) ; « Refaire » ne rapporte rien. Tout le monde repart 🌱 Pousse à la rentrée et au changement de classe.</p></div>
+    <p class="small muted">Au plus ${YP.cap} pépites par jour (hors problème de la semaine) ; « Refaire » ne rapporte rien. Tout le monde repart ⛏️ Prospecteur à la rentrée et au changement de classe.</p></div>
   <div class="card flat stack"><h3>L'échelle de l'année</h3><p class="small muted">Touche un grade atteint pour voir sa carte.</p>
     <ol class="grades">${GRADES.slice().reverse().map(([at, ic, name]) => { const st = r >= at ? (g.name === name ? "cur" : "ok") : "todo";
       const no = st !== "todo" && at && (isAuthor() ? "0" : (state.gradeNo || {})[name]);
@@ -915,7 +915,7 @@ function weekRecapCard() {
 // Visite guidée (21.11 ; 22.11 : adaptée à l'accueil à cases) : 3 bulles sur l'accueil, l'élément concerné surligné.
 const TOUR = [
   [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "<b>En classe</b> : au rythme de ton cours (choisis ton chapitre). <b>Libre</b> : tous les sujets, à ton rythme. Quelques minutes suffisent." /* 02.12 (auteur) : rubriques en gras */],
-  [".elo-band", "🏅 Ton grade de l'année", "<b>Pousse</b>, <b>Apprenti</b>… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
+  [".elo-band", "🏅 Ton grade de l'année", "<b>Prospecteur</b>, <b>Apprenti</b>… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
   [".doors", "🧭 Tes rubriques", "<b>La mine</b> (le grand problème de la semaine), les <b>trésors cachés</b> (maths cachées du quotidien), les <b>chercheurs d'or</b> (histoire des maths), <b>Jour J</b> (prépare ton évaluation), tes <b>pépites à polir</b> (tes erreurs à retenter) et <b>Mon butin</b> (grades, badges, pépites)."],
 ];
 let tourK = 0, doorHintCounted = false;
@@ -3535,11 +3535,11 @@ const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(stat
 // Signaux muets (21.11) : une ligne « q » par question curieuse, genre « curieux », code cur-… ; aide : P pari juste,
 // p pari faux, s réponse affichée ; issue ok1 / ok2 / faux / idk / quitte. Rien n'est envoyé en consultation par lien.
 /* 29.11 soir (décision de l'enseignant : « bloquer à une fois par jour », « ça peut faire un incentive pour revenir ») :
-   Trésors cachés et Chercheurs d'or = UN nouveau par jour chacun, + 1 le jour où la récolte du jour est faite ; une fois
+   Trésors cachés et Chercheurs d'or = UN nouveau par jour chacun, + 1 le jour où la fouille du jour (ex-récolte, 09.12) est faite ; une fois
    ouvert, il compte (le rouvrir le même jour ne coûte rien : bouton « Reprendre ») ; les déjà découverts restent consultables
    (relire ne compte pas). Les liens partagés (#q-cur-…) et le « secret du logo » ne passent pas par ici. */
 function dailyList(kind) { const t = day(); if (!state.daily || state.daily.date !== t) state.daily = { date: t, cur: [], hist: [] }; return state.daily[kind] || (state.daily[kind] = []); }
-/* 06.12 (enseignant : « on autorise 2 par jour, il faudra limiter à 1 par jour ») : plus de bonus après la récolte. */
+/* 06.12 (enseignant : « on autorise 2 par jour, il faudra limiter à 1 par jour ») : plus de bonus après la fouille du jour. */
 function dailyMax() { return 1; }
 function dailyLeft(kind) { return !!state && dailyList(kind).length < dailyMax(); }
 function openCur(back, from = "") {
@@ -3552,16 +3552,16 @@ function openHist(back, k0) {
   return screenDailyDone("hist", back);
 }
 function screenDailyDone(kind, back, from = "") {
-  const cur = kind === "cur", L = dailyList(kind), bonus = false; /* 06.12 : plus de déblocage par la récolte */
+  const cur = kind === "cur", L = dailyList(kind), bonus = false; /* 06.12 : plus de déblocage par la fouille du jour */
   const curT = (key) => { try { const q = Curieux.build(key); return q ? q.titre || "Trésor" : ""; } catch (e) { return ""; } };
   const item = (x, i, pre) => cur ? (curT(x) ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(curT(x))}</button>` : "") : HISTOIRE[x] ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(HISTOIRE[x].titre)}</button>` : "";
   const all = cur ? (state.curSeen || []).filter((x) => !L.includes(x)).slice().reverse() : HISTOIRE.map((H, k) => k).filter((k) => (state.histSeen || []).includes(HISTOIRE[k].titre) && !L.includes(k));
   h(`${brand}${backTop("ddb0")}<div class="eyebrow">${cur ? "🔍 Trésors cachés" : "📜 Chercheurs d'or"}</div>
   <div class="card pop stack"><h2>${cur ? "Le prochain trésor t'attend demain" : "La prochaine histoire t'attend demain"}</h2>
-  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta récolte du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
+  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta fouille du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
   ${L.length ? `<div class="card stack"><b>Aujourd'hui</b><span class="small muted">Tu peux ${cur ? "le" : "la"} reprendre quand tu veux.</span>${L.map((x, i) => item(x, i, "t")).join("")}</div>` : ""}
   ${all.length ? `<details class="card stack"><summary><b>Déjà découverts (${all.length})</b></summary><div class="stack">${all.map((x, i) => item(x, i, "a")).join("")}</div></details>` : ""}
-  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma récolte du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
+  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma fouille du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
   const open = (x) => (cur ? screenCurious(Curieux.build(x), back, from) : screenHistory(x, back));
   app.querySelectorAll("[data-dd]").forEach((b) => (b.onclick = () => { const v = b.dataset.dd, i = +v.slice(1); open(v[0] === "t" ? L[i] : all[i]); }));
   const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };

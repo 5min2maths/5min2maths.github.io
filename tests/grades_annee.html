@@ -7,7 +7,7 @@ if (window === top) {
   window.addEventListener("message", (e) => { if (typeof e.data === "string" && e.data.startsWith("ga:")) document.getElementById("log").textContent = e.data.slice(3); });
 } else window.addEventListener("load", () => {
 document.head.insertAdjacentHTML("beforeend", "<style>html { scrollbar-width: none; }</style>");
-// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : départ Pousse dans chaque système,
+// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : départ Prospecteur dans chaque système,
 // titre avec la classe, simulation d'une année (4 profils d'élèves), remise à zéro au changement d'année et de classe,
 // rien en « Refaire », plafond du jour, migration d'un état existant, code de sauvegarde, rien ne dépasse à 360 px.
 const OUT = [], INFO = []; let nbF = 0;
@@ -16,13 +16,13 @@ try {
   Element.prototype.scrollIntoView = function () {};
   statsSet(false);
   const mk = (p) => { const s = Engine.newState({ minutes: 5, track: "college", ...p }); return s; };
-  // 1) Départ Pousse et titre avec la classe, dans chaque système
+  // 1) Départ Prospecteur (ex-Pousse, 09.12) et titre avec la classe, dans chaque système
   const P = [[{ system: "CH", grade: 11 }, "11e"], [{ system: "CH", grade: 13 }, "2e Coll."], [{ system: "CH", grade: 12, track: "mp" }, "MP 1re"], [{ system: "CH", grade: 13, track: "mp" }, "MP 2e"],
     [{ system: "CH", grade: 9 }, "9e"], [{ system: "FR", grade: 8 }, "4e"], [{ system: "FR", grade: 10 }, "2nde"], [{ system: "FR", grade: 12 }, "Tle"]];
   for (const [p, tag] of P) {
     state = mk(p); const y = ypSync(state, "2026-09-01");
     ok(classTag(state.profile) === tag, "classe " + JSON.stringify(p) + " → " + classTag(state.profile));
-    ok(y.pts === 0 && gradeOf(y.pts).name === "Pousse" && gradeOf(0).title === "Pousse\u00a0· " + tag, "départ Pousse " + tag + " : " + gradeOf(y.pts).title);
+    ok(y.pts === 0 && gradeOf(y.pts).name === "Prospecteur" && gradeOf(0).title === "Prospecteur\u00a0· " + tag /* 09.12 : ex-Pousse */, "départ Prospecteur " + tag + " : " + gradeOf(y.pts).title);
   }
   ok(!/Coll|MP/.test(classTag({ system: "FR", grade: 11, track: "college" })), "France : pas de libellé romand");
   // 2) Barème : Refaire = 0, plafond du jour, séances, problème de la semaine
@@ -79,16 +79,16 @@ try {
   // 4) Remise à zéro : nouvelle année, autre classe, retour à la classe
   state = mk({ system: "CH", grade: 10 }); ypSync(state, "2026-09-01"); state.yp.pts = 2600;
   let y = ypSync(state, "2027-08-20");
-  ok(y.pts === 0 && y.past.length === 1 && y.past[0].c === "10e" && y.past[0].p === 2600, "nouvelle année : départ Pousse, année passée gardée " + JSON.stringify(y.past));
+  ok(y.pts === 0 && y.past.length === 1 && y.past[0].c === "10e" && y.past[0].p === 2600, "nouvelle année : départ Prospecteur, année passée gardée " + JSON.stringify(y.past));
   state.profile = { ...state.profile, grade: 11 }; y = ypSync(state, "2027-08-21");
-  ok(y.pts === 0 && y.c === "11e" && gradeOf(0).title === "Pousse\u00a0· 11e", "nouvelle classe " + y.c);
-  y.pts = 500; state.profile = { ...state.profile, grade: 10 }; ypSync(state, "2027-09-02"); ok(state.yp.pts === 0 && state.yp.c === "10e", "autre classe la même année : départ Pousse");
+  ok(y.pts === 0 && y.c === "11e" && gradeOf(0).title === "Prospecteur\u00a0· 11e", "nouvelle classe " + y.c);
+  y.pts = 500; state.profile = { ...state.profile, grade: 10 }; ypSync(state, "2027-09-02"); ok(state.yp.pts === 0 && state.yp.c === "10e", "autre classe la même année : départ Prospecteur");
   state.profile = { ...state.profile, grade: 11 }; ypSync(state, "2027-09-03"); ok(state.yp.pts === 500, "retour à la classe : points rendus " + state.yp.pts);
   ok(state.yp.past.length === 1, "souvenirs (10e vide la 2e année : pas gardée) " + JSON.stringify(state.yp.past));
   // changement de classe par l'écran (nouvel état) : points archivés, numéros gardés
   state = mk({ system: "CH", grade: 11 }); Engine.autoInit(state); state.placed = true; ypSync(state); state.yp.pts = 1200; state.gradeNo = { Apprenti: 12 };
   draft = { ...state.profile, grade: 10, keepSys: true }; screenLevel(); document.getElementById("next").click();
-  ok(state.profile.grade === 10 && state.yp && ypSync().pts === 0 && state.yp.past.some((x) => x.c === "11e" && x.p === 1200) && state.gradeNo.Apprenti === 12, "écran classe : départ Pousse, souvenir 11e, collector gardé");
+  ok(state.profile.grade === 10 && state.yp && ypSync().pts === 0 && state.yp.past.some((x) => x.c === "11e" && x.p === 1200) && state.gradeNo.Apprenti === 12, "écran classe : départ Prospecteur, souvenir 11e, collector gardé");
   // 5) Pas de points en « Refaire » (vraie séance)
   state = mk({ system: "CH", grade: 11 }); ypSync(state); Engine.autoInit(state); state.placed = true; for (const id in state.notions) state.notions[id].lessonSeen = true;
   /* 26.11 (revue p4, n° 3–4) : plus de « Refaire » dans une série d'automatismes (une question par créneau) : séance de révision */
@@ -133,7 +133,7 @@ try {
     session = { fmt: "auto", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 3, score: 2, answered: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), pinged: true, ypg: 30 }; screenSummary(); scan("fin de séance " + tag);
   }
   state = mk({ system: "FR", grade: 8 }); state.placed = true; ypSync(state); state.yp.pts = 120; screenGrades(); scan("Mes grades France");
-  ok(/Pousse\u00a0· 4e/.test(app.textContent) && !/Coll\.|MP | × /.test(app.textContent) && /encore 30 pépites/.test(app.textContent), "France : titre 4e " + app.textContent.slice(0, 300));
+  ok(/Prospecteur\u00a0· 4e/.test(app.textContent) /* 09.12 : ex-Pousse */ && !/Coll\.|MP | × /.test(app.textContent) && /encore 30 pépites/.test(app.textContent), "France : titre 4e " + app.textContent.slice(0, 300));
   // nouveau grade en fin de séance
   state = mk({ system: "CH", grade: 11 }); Engine.autoInit(state); state.placed = true; ypSync(state); state.yp.pts = 140; state.yp.d = day(); state.yp.dp = 0;
   session = { fmt: "auto", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 3, score: 3, answered: 3, tried: 3, solvedN: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), pinged: true, ypg: 6 }; screenSummary(); /* 30.11 : tried / solvedN (bonus de séance seulement si 3 questions tentées et une réussite) */
