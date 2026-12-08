@@ -1,3 +1,4 @@
+// @chapitre RICH_mp — 08.12 (/entretien, chapitres à la demande 2) : banques RICH de la MP 3e et 4e, chargée avec tous les chapitres de la classe (préparation, Jour J : Chap.need(null) de src/app.js)
 // MP 3e et MP 4e (24.11) : sujets de préparation riches des chapitres A à J (polycopiés CFPT MP3 et MP4).
 // Exercices contextualisés en plusieurs étapes, modelés sur les problèmes des polycopiés (robinets, train, demi-vie,
 // placements, silos, bouteilles semblables, drone, radar, grande roue, abonnements…) — jamais recopiés tels quels.

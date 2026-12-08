@@ -257,7 +257,7 @@ const __t0 = Date.now(), __fin = (o) => { document.getElementById("out").textCon
         const a = snap(), avant = window.__segs.slice(); await window.loadChap(K[i]); const b = snap();
         const nouveaux = window.__segs.filter((j) => avant.indexOf(j) < 0), ids = new Set(nouveaux.flatMap((j) => K[j] || []));
         const ch = Object.keys(Object.assign({}, a, b)).filter((k) => a[k] !== b[k]);
-        pas.push({ seg: i, charges: nouveaux, hors: ch.filter((k) => !ids.has(k.slice(k.indexOf(".") + 1))), n: ch.length, ok: window.chapOk(K[i]) }); }
+        pas.push({ seg: i, charges: nouveaux, hors: ch.filter((k) => !ids.has(k.slice(k.indexOf(".") + 1)) && !(k.startsWith("RICH.") && [...ids].some((x) => /^RICH_/.test(x)))), n: ch.length, ok: window.chapOk(K[i]) }); }
       __fin({ startAt, pas, err: window.__errs || [], tout: window.chapOk(null) });
     } catch (e) { __fin({ echec: String(e) }); }
   }, 2000);
@@ -278,11 +278,15 @@ def chapitres(dossier, k, note):
          % (k, len(mes), "".join(" ; segment %d (%s) touche %s" % (x["seg"], x["charges"], x["hors"][:6]) for x in o["pas"] if x["hors"]),
             ", erreurs JS : %s" % o["err"][:3] if o["err"] else ""))
     # 2. élève avec un chapitre en classe et une notion déjà travaillée : ces chapitres (et les antérieurs qui partagent une notion) avant le premier écran
-    a, b = K[mes[-1]][0], K[mes[0]][0]
+    # 08.12 (chapitres à la demande 2) : pseudo-notion « RICH_… » = chapitre de banques RICH (préparation seulement) : jamais au
+    # premier écran, sauf avec ses voisins de fermeture ; l'élève type prend ses notions dans les chapitres de vraies notions
+    reel = [i for i in mes if not all(n.startswith("RICH_") for n in K[i])]
+    if not reel: return
+    a, b = K[reel[-1]][0], K[reel[0]][0]
     o = chromium(page_chap(dossier, p, {"notions": {b: {"status": "vu", "seen": 3}}, "now": {"ids": [a], "since": "2026-12-01"}}), 300000)
     if "echec" in o: note(False, "%s chapitres (élève en cours) : %s" % (k, o["echec"])); return
     pris = [i for i in o["startAt"] if i in K]
-    note(mes[0] in pris and mes[-1] in pris and all(any(n in (a, b) for n in K[i]) or any(j > i and set(K[i]) & set(K[j]) for j in pris) for i in pris) and not o["err"],
+    note(reel[0] in pris and reel[-1] in pris and not any(all(n.startswith("RICH_") for n in K[i]) for i in pris) and all(any(n in (a, b) for n in K[i]) or any(j > i and set(K[i]) & set(K[j]) for j in pris) for i in pris) and not o["err"],
          "%s chapitres (en classe : %s, déjà travaillée : %s) : avant le premier écran %s" % (k, a, b, pris))
 
 

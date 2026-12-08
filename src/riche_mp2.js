@@ -40,6 +40,8 @@ const RX = (() => {
   return { r6, N, A, u, Q, pk, g2, FR, lin, cx, sg, par, pd, X, ul, who, shuffle, tab, VF, D };
 })();
 
+// @paquet mp — 08.12 (/entretien, chapitres à la demande 2) : banques de la MP 2e (track « mp » : invisibles hors MP), hors du code commun
+// @chapitre RICH_mp — banques RICH de la MP : chargées avec tous les chapitres de la classe (préparation, Jour J : Chap.need(null) de src/app.js)
 (function () {
   const { r6, N, A, Q, pk, FR, lin, cx, sg, par, X, ul, who, tab, VF, D } = RX;
   const T = (v) => M(N(v));
