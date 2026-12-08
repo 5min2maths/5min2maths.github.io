@@ -673,7 +673,7 @@ globalThis.REF_FR_COURT = {
   "6e.EG.08": "Problèmes avec la médiatrice", "6e.EG.11": "La bissectrice d'un angle",
   "6e.EG.12": "Utiliser la bissectrice", "6e.EG.14": "Angles des triangles particuliers", "6e.EG.15": "Somme des angles d'un triangle",
   "6e.EG.16": "Calculer un angle d'un triangle", "6e.EG.17": "Les médiatrices d'un triangle", "6e.EG.19": "Le symétrique d'un point",
-  "6e.EG.20": "Propriétés de la symétrie axiale",
+  "6e.EG.18": "Le cercle circonscrit à un triangle", "6e.EG.20": "Propriétés de la symétrie axiale", "6e.EG.21": "Assemblages de cubes",
 };
 
 // ---------- 07.12 nuit (/contenu, décision n° 5 de l'enseignant) : sujets riches suisses (banques « (9e) », « (10e) ») servis en France ----------

@@ -564,10 +564,26 @@ function frDefis(G) {
   const cmpUn7 = () => { const L = sh(Array.from({ length: 5 }, () => { const d = ri(2, 12); return [ri(1, 2 * d), d]; }).filter((f) => f[0] !== f[1])); if (L.length < 4 || new Set(L.map((f) => f[0] / f[1])).size < L.length) return null; const v = L.filter((f) => f[0] > f[1]).length; if (!v || v === L.length) return null;
     return V("Combien de ces fractions sont plus grandes que 1 : " + L.map((f) => M(Fr(f[0], f[1]))).join(" ; ") + " ?", v, "Une fraction est plus grande que 1 quand son numérateur est plus grand que son dénominateur : " + L.filter((f) => f[0] > f[1]).map((f) => M(Fr(f[0], f[1]))).join(", ") + ".", "comparer-1",
       [], [TR(L.length - v, "On compte celles dont le numérateur est PLUS GRAND que le dénominateur."), TR(L.filter((f) => f[0] >= f[1] - 1).length, "Compare le numérateur au dénominateur.")]); };
-  add("fracrep", 1, [gen("fracrep", 1, "ranger-meme"), memeNum, encFr(1), gradFr(1), cmpUn7]);
-  add("fracrep", 2, [gen("fracrep", 2, "compare-multiple"), cmp1, gradFr(2), mixte]);
-  add("fracrep", 3, [gen("fracrep", 3, "encadrer-grand"), cmpDemi, rangerMixte, intercFr]);
-  T6.fracrep = [["Comparer deux fractions (même dénominateur, même numérateur, à 1, à ½)", ["ranger-meme", "meme-num", "compare-*", "comparer-1"]], ["Encadrer par deux entiers, nombre mixte, intercaler", ["encadrer*", "mixte", "intercaler"]], ["Demi-droite graduée, ranger fractions et nombres mixtes", ["graduee*", "ranger-mixte"]]];
+  /* 08.12 (/contenu, compétences France phase 1) : 6e.NC.28 « placer une fraction sur une demi-droite graduée » (le sens inverse
+     de gradFr : la fraction est donnée avec un autre dénominateur que le partage de l'unité, on compte les graduations) ; 6e.NC.34 « ordonner une liste de fractions » (dénominateurs
+     d et d/2, fractions simplifiées au maximum : tape la fraction telle qu'elle est écrite). */
+  const gradPlace = () => { const [d, f] = pk([[4, 2], [6, 2], [6, 3], [8, 2], [8, 4], [10, 2], [10, 5], [9, 3], [12, 3], [12, 4]]), n = ri(f + 1, 3 * f - 1), k = d / f, g = n * k; if (n % f === 0 || gcd(n, f) > 1 || [n, f, d].includes(g)) return null; const e = Math.floor(n / f);
+    return V("On veut placer " + M(Fr(n, f)) + " sur une demi-droite graduée qui part de " + M(0) + " ; l'unité est partagée en " + d + " graduations égales. Combien de graduations après " + M(0) + " faut-il compter pour placer le point ?", g,
+      "Une graduation vaut " + M(Fr(1, d)) + " et " + M(Fr(n, f) + " = " + Fr(g, d)) + " : on compte " + g + " graduations (le point est entre " + M(e) + " et " + M(e + 1) + ").", "graduee-placer",
+      [GR("Écris " + M(Fr(n, f)) + " avec le dénominateur " + d + " : quel numérateur ?", g, M(Fr(n, f) + " = " + Fr(g, d)) + " (on multiplie par " + k + ")."), GR("Une graduation vaut " + M(Fr(1, d)) + " : combien de graduations pour " + M(Fr(g, d)) + " ?", g, M(g) + ".")],
+      [TR(n, "L'unité est partagée en " + d + ", pas en " + f + " : écris d'abord la fraction avec le dénominateur " + d + "."), TR(d, "Ça, c'est le nombre de graduations dans UNE unité.")]); };
+  const rangerFr = () => { const d = pk([4, 6, 8, 10, 12]), h = d / 2, L = [], vu = new Set();
+    for (let t = 0; t < 60 && L.length < 4; t++) { const den = L.length < 2 ? (L.length ? d : h) : pk([d, h]), num = ri(1, 2 * den - 1); if (num % den === 0 || gcd(num, den) > 1 || vu.has(num / den)) continue; vu.add(num / den); L.push([num, den]); }
+    if (L.length < 4) return null; const T = sh(L), s = T.slice().sort((a, b) => a[0] / a[1] - b[0] / b[1]), p = ri(2, 3), w = s[p - 1], byNum = T.slice().sort((a, b) => a[0] - b[0])[p - 1], dsc = s[s.length - p];
+    const hh = T.find((f) => f[1] === h);
+    return QN("Range dans l'ordre croissant : " + T.map((f) => M(Fr(f[0], f[1]))).join(" ; ") + ". Quelle fraction est en " + p + "e position ? (tape la fraction telle qu'elle est écrite)", w[0] / w[1],
+      "Tout sur " + d + " : " + T.map((f) => M(Fr(f[0], f[1]) + (f[1] === h ? " = " + Fr(2 * f[0], d) : ""))).join(" ; ") + ". Ordre croissant : " + s.map((f) => M(Fr(f[0], f[1]))).join(" < ") + ".",
+      { ctx: "ranger-fractions", canon: w[0] + "/" + w[1], guide: [GR("Écris " + M(Fr(hh[0], hh[1])) + " avec le dénominateur " + d + " : quel numérateur ?", 2 * hh[0], M(Fr(hh[0], hh[1]) + " = " + Fr(2 * hh[0], d)) + ".")],
+        traps: [byNum, dsc].filter((f) => f[0] / f[1] !== w[0] / w[1]).map((f, i) => TR(f[0] / f[1], i === 0 && f === byNum ? "On ne compare pas les numérateurs seuls : mets d'abord tout sur le même dénominateur." : "Croissant : du plus petit au plus grand.")) }); };
+  add("fracrep", 1, [gen("fracrep", 1, "ranger-meme"), memeNum, encFr(1), gradFr(1), cmpUn7, gradPlace]);
+  add("fracrep", 2, [gen("fracrep", 2, "compare-multiple"), cmp1, gradFr(2), mixte, gradPlace, rangerFr]);
+  add("fracrep", 3, [gen("fracrep", 3, "encadrer-grand"), cmpDemi, rangerMixte, intercFr, rangerFr]);
+  T6.fracrep = [["Comparer deux fractions (même dénominateur, même numérateur, à 1, à ½)", ["ranger-meme", "meme-num", "compare-*", "comparer-1"]], ["Encadrer par deux entiers, nombre mixte, intercaler", ["encadrer*", "mixte", "intercaler"]], ["Demi-droite graduée, ranger fractions et nombres mixtes", ["graduee*", "ranger-mixte", "ranger-fractions"]]];
   C6.fracrep = ["Même dénominateur, même numérateur, encadrer, demi-droite graduée", "Fractions égales à comparer, comparer à 1, nombre mixte, demi-droite", "Encadrer, comparer à 1/2, ranger avec nombres mixtes, intercaler"];
 
   /* ---------- fracsimp ---------- */
@@ -1022,10 +1038,23 @@ function frDefis(G) {
     return V("Écris " + M(Fr(n, d)) + " sous forme de pourcentage. (donne seulement le nombre)", v, M(Fr(n, d) + " = " + Fr(v, 100) + " = " + v + "\\,\\%") + " (on multiplie par " + 100 / d + ").", "f2p3", [GR("Par combien multiplier " + d + " pour obtenir 100 ?", 100 / d, M(100 / d) + ".")], [TR(n, "Écris d'abord la fraction sur 100."), TR(r6(n / d), "C'est l'écriture décimale ; on demande le pourcentage.")]); };
   const compare3 = () => { const a = ri(11, 19) / 20, b = r6(Math.round(a * 100 + pk([-3, 3, 4, -4])) / 100), c = Math.round(a * 100) + pk([-2, 2, 6, -6]), L = [[M(Fr(Math.round(a * 20), 20)), a], [M(N(b)), b], [M(c + "\\,\\%"), c / 100]]; const vs = L.map((x) => x[1]); if (new Set(vs).size < 3) return null; const mx = Math.max(...vs);
     return V("Quel est le plus grand de ces nombres : " + sh(L).map((x) => x[0]).join(" ; ") + " ? Donne-le en nombre décimal.", mx, "En décimal : " + L.map((x) => M(N(x[1]))).join(" ; ") + " : le plus grand est " + M(N(mx)) + ".", "compare3", [], [TR(Math.min(...vs), "On demande le PLUS GRAND."), TR(c, "Écris le pourcentage en nombre décimal (" + c + " % = " + N(c / 100).replace("{,}", ",") + ").")]); };
+  /* 08.12 (/contenu, compétences France phase 1) : 6e.NC.30 « une fraction peut représenter un entier, un décimal non entier ou un
+     nombre non décimal » : on fait la division (pas de critère sur les diviseurs du dénominateur, hors programme de 6e). */
+  const isDec = (n, d) => { let q = d / gcd(n, d); while (q % 2 === 0) q /= 2; while (q % 5 === 0) q /= 5; return q === 1; };
+  const natureFr = () => { const k = ri(0, 2); let n, d;
+    if (k === 0) { d = pk([3, 4, 6, 7, 9]); n = d * ri(2, 9); } else if (k === 1) [n, d] = pk([[7, 4], [3, 5], [9, 20], [11, 8], [13, 10], [17, 25], [21, 50], [5, 8]]); else [n, d] = pk([[2, 3], [5, 7], [4, 9], [7, 6], [5, 3], [11, 12], [8, 9], [10, 7]]);
+    const sol = k === 0 ? M(n + " \\div " + d + " = " + n / d) + " : la division tombe juste, c'est un nombre entier." : k === 1 ? M(n + " \\div " + d + " = " + N(n / d)) + " : la division s'arrête après la virgule, c'est un nombre décimal non entier." : "La division " + M(n + " \\div " + d) + " ne s'arrête jamais (" + M(N(Math.floor((n / d) * 1000) / 1000)) + "…) : " + M(Fr(n, d)) + " n'est pas un nombre décimal.";
+    return choose("La fraction " + M(Fr(n, d)) + " représente :", [["un nombre entier", k === 0, "Fais la division " + n + " ÷ " + d + " : elle ne tombe pas juste."], ["un nombre décimal non entier", k === 1, k === 0 ? "La division tombe juste, sans virgule : c'est un entier." : "Pose la division : elle ne s'arrête jamais."], ["un nombre qui n'est pas décimal", k === 2, "Pose la division : elle s'arrête, donc le quotient est décimal."]], sol, "nature-fraction"); };
+  const natureCompte = () => { const L = sh([[12, 4], [18, 6], [21, 7], [7, 4], [3, 5], [9, 20], [11, 8], [2, 3], [5, 7], [4, 9], [7, 6], [5, 3], [8, 9]]).slice(0, 5), D = L.filter((f) => isDec(f[0], f[1])), E = L.filter((f) => f[0] % f[1] === 0), v = D.length;
+    if (!v || v === 5 || !E.length) return null;
+    return V("Combien de ces fractions représentent un nombre décimal (un entier est aussi un nombre décimal) : " + L.map((f) => M(Fr(f[0], f[1]))).join(" ; ") + " ?", v,
+      "Décimaux : " + D.map((f) => M(Fr(f[0], f[1]) + " = " + N(f[0] / f[1]))).join(" ; ") + ". Pour " + L.filter((f) => !isDec(f[0], f[1])).map((f) => M(Fr(f[0], f[1]))).join(", ") + ", la division ne s'arrête jamais.", "nature-compte",
+      [GR("Combien de ces fractions sont des nombres entiers ?", E.length, E.map((f) => M(Fr(f[0], f[1]) + " = " + f[0] / f[1])).join(" ; ") + "."), GR("Combien sont des décimaux non entiers ?", v - E.length, (D.filter((f) => f[0] % f[1]).map((f) => M(Fr(f[0], f[1]) + " = " + N(f[0] / f[1]))).join(" ; ") || "Aucune") + ".")],
+      [TR(v - E.length, "Les entiers sont aussi des nombres décimaux : compte-les."), TR(5 - v, "On compte les fractions qui SONT des nombres décimaux.")].filter((t) => t.v !== v)); };
   add("fracconv", 1, [old("fracconv", 1, ["test", "sport", "billes"]), old("fracconv", 1, ["f2d"]), old("fracconv", 1, ["p2d"]), old("fracconv", 1, ["d2f"])]);
-  add("fracconv", 2, [old("fracconv", 2, ["p2f"]), old("fracconv", 2, ["compare"]), old("fracconv", 2, ["f2p"]), mixteDec]);
-  add("fracconv", 3, [mixteDec, f2p3, compare3, quotDec]);
-  T6.fracconv = [["Fraction ↔ nombre décimal (nombre mixte, quotient)", ["f2d*", "d2f", "mixte-dec"]], ["Pourcentage ↔ fraction ↔ décimal", ["p2d", "p2f", "f2p*"]], ["Comparer des écritures ; proportion en situation", ["test", "sport", "billes", "compare*"]]];
+  add("fracconv", 2, [old("fracconv", 2, ["p2f"]), old("fracconv", 2, ["compare"]), old("fracconv", 2, ["f2p"]), mixteDec, natureFr]);
+  add("fracconv", 3, [mixteDec, f2p3, compare3, quotDec, natureCompte]);
+  T6.fracconv = [["Fraction ↔ nombre décimal (nombre mixte, quotient ; entier, décimal ou non décimal)", ["f2d*", "d2f", "mixte-dec", "nature-*"]], ["Pourcentage ↔ fraction ↔ décimal", ["p2d", "p2f", "f2p*"]], ["Comparer des écritures ; proportion en situation", ["test", "sport", "billes", "compare*"]]];
   C6.fracconv = ["Proportion en situation, fraction en décimal, pourcentage en décimal, décimal en fraction", "Pourcentage en fraction, comparer, fraction en pourcentage, nombre mixte", "Nombre mixte, fraction en pourcentage, comparer trois écritures, quotient décimal"];
 
 
@@ -1050,10 +1079,21 @@ function frDefis(G) {
   /* ---------- mediatrice ---------- */
   const isoSommet = () => { const m = pk([36, 44, 52, 64, 76, 82, 96, 104, 112, 128]), t = (180 - m) / 2;
     return V("Le point " + M("M") + " est sur la médiatrice du segment " + M("[AB]") + " (et pas sur " + M("[AB]") + "). L'angle " + M("\\widehat{AMB}") + " mesure " + M(m + "°") + ". Quelle est la mesure de l'angle " + M("\\widehat{MAB}") + " (en degrés) ?", t, M("MA = MB") + " : le triangle " + M("MAB") + " est isocèle en " + M("M") + ", ses angles à la base sont égaux : " + M("(180° - " + m + "°) \\div 2 = " + t + "°") + ".", "isocele-sommet", [GR("Somme des deux angles à la base ?", 180 - m, M("180 - " + m + " = " + (180 - m)) + "°.")], [TR(180 - m, "Les DEUX angles à la base se partagent " + (180 - m) + "°."), TR(m / 2, "On partage 180° − " + m + "°, pas " + m + "°.")]); };
+  /* 08.12 (/contenu, compétences France phase 1) : 6e.EG.17 « les médiatrices d'un triangle sont concourantes » : le point de
+     concours est à égale distance des trois sommets (périmètre de OBC) ; la 3e médiatrice passe par ce point (choix). */
+  const concPerim = () => { const a = ri(25, 69) / 10, bc = ri(20, Math.floor(19 * a)) / 10; if (bc >= 2 * a - 0.2) return null; const P = r6(2 * a + bc);
+    return V("Les médiatrices de " + M("[AB]") + " et de " + M("[AC]") + " du triangle " + M("ABC") + " se coupent au point " + M("O") + ". On sait que " + M("OA = " + N(a)) + " cm et " + M("BC = " + N(bc)) + " cm. Quel est le périmètre du triangle " + M("OBC") + " (en cm) ?", P,
+      M("O") + " est sur la médiatrice de " + M("[AB]") + " : " + M("OB = OA = " + N(a)) + " cm ; sur celle de " + M("[AC]") + " : " + M("OC = OA = " + N(a)) + " cm. Périmètre : " + M(N(a) + " + " + N(a) + " + " + N(bc) + " = " + N(P)) + " cm.", "circonscrit-perimetre",
+      [GR("Combien mesure " + M("OB") + " (en cm) ?", a, M("OB = OA") + " (médiatrice de " + M("[AB]") + ")."), GR("Combien mesure " + M("OC") + " (en cm) ?", a, M("OC = OA") + " (médiatrice de " + M("[AC]") + ").")],
+      [TR(r6(a + bc), "Il faut " + M("OB") + " ET " + M("OC") + " : les deux valent " + M("OA") + "."), TR(r6(3 * a), "Le troisième côté de " + M("OBC") + " est " + M("[BC]") + ".")]); };
+  const concQcm = () => { const [P, Q, S] = sh(["A", "B", "C"]), so = (a, b) => [a, b].sort().join(""), x = so(P, Q), y = so(Q, S), z = so(P, S);
+    return choose("Dans le triangle " + M("ABC") + ", les médiatrices des segments " + M("[" + x + "]") + " et " + M("[" + y + "]") + " se coupent au point " + M("O") + ". Que peut-on dire de la médiatrice du segment " + M("[" + z + "]") + " ?",
+      sh([["Elle passe aussi par " + M("O") + ".", true, ""], ["Elle est parallèle à " + M("(" + x + ")") + ".", false, "Les trois médiatrices d'un triangle sont concourantes."], ["Elle passe par le milieu de " + M("[" + x + "]") + ".", false, "Elle passe par le milieu de " + M("[" + z + "]") + ", et par le point de concours des deux autres."], ["Elle ne coupe aucune des deux autres.", false, "Les trois médiatrices d'un triangle se coupent en un même point."]]),
+      M("OA = OB = OC") + " : " + M("O") + " est à égale distance de " + M(P) + " et de " + M(S) + ", donc il est sur la médiatrice de " + M("[" + z + "]") + ". Les trois médiatrices sont concourantes (centre du cercle circonscrit).", "circonscrit-concours"); };
   add("mediatrice", 1, [old("mediatrice", 1, ["milieu"]), old("mediatrice", 1, ["perimetre"]), old("mediatrice", 1, ["somme"]), old("mediatrice", 2, ["circonscrit-*"])]);
-  add("mediatrice", 2, [old("mediatrice", 2, ["droite-graduee"]), old("mediatrice", 2, ["isocele-angle"]), old("mediatrice", 2, ["circonscrit-*"]), old("mediatrice", 3, ["perimetre-inverse"])]);
-  add("mediatrice", 3, [old("mediatrice", 3, ["perimetre-inverse"]), old("mediatrice", 3, ["cerf-volant"]), old("mediatrice", 3, ["graduee-inverse"]), isoSommet]);
-  T6.mediatrice = [["Médiatrice et milieu (droite graduée)", ["milieu", "droite-graduee", "graduee-inverse"]], ["Équidistance : MA = MB (longueurs, périmètres)", ["perimetre", "somme", "perimetre-inverse", "cerf-volant"]], ["Triangle isocèle, cercle circonscrit", ["isocele-*", "circonscrit-*"]]];
+  add("mediatrice", 2, [old("mediatrice", 2, ["droite-graduee"]), old("mediatrice", 2, ["isocele-angle"]), old("mediatrice", 2, ["circonscrit-*"]), old("mediatrice", 3, ["perimetre-inverse"]), concQcm]);
+  add("mediatrice", 3, [old("mediatrice", 3, ["perimetre-inverse"]), old("mediatrice", 3, ["cerf-volant"]), old("mediatrice", 3, ["graduee-inverse"]), isoSommet, concPerim]);
+  T6.mediatrice = [["Médiatrice et milieu (droite graduée)", ["milieu", "droite-graduee", "graduee-inverse"]], ["Équidistance : MA = MB (longueurs, périmètres)", ["perimetre", "somme", "perimetre-inverse", "cerf-volant"]], ["Triangle isocèle, cercle circonscrit (médiatrices concourantes)", ["isocele-*", "circonscrit-*"]]];
   C6.mediatrice = ["Milieu, périmètre, MA + MB, centre du cercle circonscrit", "Droite graduée, triangle isocèle, cercle circonscrit, périmètre", "Périmètre, cerf-volant, retrouver B, angle au sommet"];
 
   /* ---------- echelle6 ---------- */
@@ -1064,10 +1104,20 @@ function frDefis(G) {
   C6.echelle6 = ["Plan, carte, maquette, longueur à tracer", "Carte en km, longueur à tracer, trouver l'échelle, périmètre réel", "Deux cartes, deux longueurs, périmètre réel, trouver l'échelle"];
 
   /* ---------- proba6 ---------- */
-  add("proba6", 1, [old("proba6", 1, ["sac"]), old("proba6", 1, ["de"]), old("proba6", 1, ["roue"]), old("proba6", 2, ["frequence-*"]), old("proba6", 2, ["retrouver-effectif"])]);
-  add("proba6", 2, [old("proba6", 2, ["frequence-*"]), old("proba6", 2, ["retrouver-effectif"]), old("proba6", 2, ["lettres-*"]), old("proba6", 3, ["attendu"])]);
+  /* 08.12 (/contenu, compétences France phase 1) : 6e.DP.05 « la probabilité d'un évènement est un nombre compris entre 0 et 1 » :
+     nombre qui ne peut pas être une probabilité (choix) ; évènement impossible (0) ou certain (1) dans un sac. */
+  const pasProba = () => { const bad = pk([[Fr(5, 4), "5/4 est plus grand que 1."], ["1{,}2", "1,2 est plus grand que 1."], [Fr(9, 7), "9/7 est plus grand que 1."], ["130\\,\\%", "130 % = 1,3, plus grand que 1."]]);
+    const good = sh([["0", "0 : c'est la probabilité d'un évènement impossible."], ["1", "1 : c'est la probabilité d'un évènement certain."], [Fr(3, 8), "3/8 est entre 0 et 1."], ["0{,}95", "0,95 est entre 0 et 1."], ["1\\,\\%", "1 % = 0,01 : entre 0 et 1."]]).slice(0, 3);
+    return choose("Lequel de ces nombres NE peut PAS être la probabilité d'un évènement ?", sh([[M(bad[0]), true, ""]].concat(good.map((g) => [M(g[0]), false, g[1]]))), "Une probabilité est toujours comprise entre 0 et 1 : " + bad[1], "pas-proba"); };
+  const certImp = () => { const C = sh([["rouges", "rouge"], ["bleues", "bleue"], ["vertes", "verte"], ["jaunes", "jaune"]]), a = ri(3, 9), b = ri(2, 8), t = a + b, k = R.rand() < 0.5;
+    const ev = k ? "tirer une bille " + C[2][1] : "tirer une bille " + C[0][1] + " ou " + C[1][1];
+    return V("Un sac contient " + a + " billes " + C[0][0] + " et " + b + " billes " + C[1][0] + ", indiscernables au toucher. On tire une bille au hasard. Quelle est la probabilité de l'évènement « " + ev + " » ?", k ? 0 : 1,
+      k ? "Il n'y a aucune bille " + C[2][1] + " dans le sac : l'évènement est impossible, sa probabilité est " + M("0") + "." : "Toutes les billes sont " + C[0][1] + "s ou " + C[1][1] + "s : l'évènement est certain, sa probabilité est " + M(Fr(t, t) + " = 1") + ".", "certain-impossible",
+      [GR("Combien de billes du sac réalisent l'évènement ?", k ? 0 : t, k ? "Aucune." : "Toutes : " + M(t) + ".")], [TR(r6(a / t), "Ce n'est pas la probabilité de tirer une bille " + C[0][1] + "."), TR(r6(b / t), "Relis l'évènement.")]); };
+  add("proba6", 1, [old("proba6", 1, ["sac"]), old("proba6", 1, ["de"]), old("proba6", 1, ["roue"]), old("proba6", 2, ["frequence-*"]), old("proba6", 2, ["retrouver-effectif"]), pasProba, certImp]);
+  add("proba6", 2, [old("proba6", 2, ["frequence-*"]), old("proba6", 2, ["retrouver-effectif"]), old("proba6", 2, ["lettres-*"]), old("proba6", 3, ["attendu"]), pasProba]);
   add("proba6", 3, [old("proba6", 3, ["attendu"]), old("proba6", 3, ["comparer-sacs"]), old("proba6", 3, ["ajouter-*"]), old("proba6", 2, ["lettres-*"])]);
-  T6.proba6 = [["Probabilité dans une situation d'équiprobabilité", ["sac", "de", "roue", "lettres-*"]], ["Fréquence d'une expérience répétée, nombre attendu", ["frequence-*", "attendu"]], ["Raisonner sur une urne (comparer, retrouver un effectif, modifier)", ["retrouver-effectif", "comparer-sacs", "ajouter-*"]]];
+  T6.proba6 = [["Probabilité dans une situation d'équiprobabilité (entre 0 et 1 ; impossible, certain)", ["sac", "de", "roue", "lettres-*", "pas-proba", "certain-impossible"]], ["Fréquence d'une expérience répétée, nombre attendu", ["frequence-*", "attendu"]], ["Raisonner sur une urne (comparer, retrouver un effectif, modifier)", ["retrouver-effectif", "comparer-sacs", "ajouter-*"]]];
   C6.proba6 = ["Sac, dé, roue, fréquence, retrouver un effectif", "Fréquence, retrouver un effectif, lettres d'un mot, nombre attendu", "Nombre attendu, comparer deux sacs, ajouter des boules, lettres d'un mot"];
 
   /* ---------- motifs (6e : pas de formule en n, notion de 5e ; schémas, étape donnée, numéro d'étape) ---------- */
@@ -1174,6 +1224,94 @@ function frDefis(G) {
   T6.automat = [["Tables : produit, facteur manquant, quotient, compléments", ["table", "trou", "division", "complement", "complement-1"]], ["Fractions, pourcentages, nombre quotient", ["fracdec", "quotient", "fracpct", "pourcent"]], ["Multiplier par 0,5 ; 0,25 ; 0,1 ; 0,01", ["fois*"]], ["Astuces de calcul, durées", ["astuce", "astuce-5", "distrib100", "duree", "pyramide*"]], ["Grilles Yohaku : sommes et produits des lignes et des colonnes", ["yohaku*"]]];
   C6.automat = ["Tables, facteur manquant, compléments, quotient, × 0,5 ou 0,1, pourcentage simple", "Fraction en décimal, nombre quotient, pourcentage, × 0,25, astuce 25 × 4", "Fraction en pourcentage, astuces (25 × 4, 102 × 7), durées décimales, × 0,01"];
 
+  /* ---------- liens compétence → formes, 6e (08.12, /contenu, vision par compétence, phase 1 France ; rapport
+     tools/archive/contenu_competences_fr_08-12.md) : chaque attendu de 6e qui partage une notion avec un autre ne tire que les formes
+     (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ; Q = notions ajoutées à un attendu
+     (dec10 : égalités à trous ; fractout : quotient a ÷ b ; decarr : valeur arrondie d'une fraction non décimale ; deccomp : intercaler ;
+     proptab : reconnaître la proportionnalité ; cercle6 : vocabulaire du cercle ; mediatrice : cercle circonscrit ; volpave : assemblages
+     de cubes). prop [] en 6e.PF.04 : aucune forme de prop n'est un tableau (proptab les porte). ---------- */
+  if (typeof REF_FR !== "undefined") {
+    const F = {
+      "6e.NC.01": { decread: ["rang-chiffre", "nb-centiemes", "nb-dizaines", "nb-milliemes", "decompo", "ecrire-chiffres"] },
+      "6e.NC.02": { decread: ["nb-centiemes", "nb-dizaines", "nb-milliemes", "unites-melangees", "decompo", "somme-fractions"] },
+      "6e.NC.03": { decread: ["grands", "milliards", "milliards-conv"] },
+      "6e.NC.04": { decread: ["frac-dec", "frac-dec3", "somme-fractions", "ecrire-chiffres"] },
+      "6e.NC.05": { pct: ["frac-pct", "dec-pct", "ecritures", "pour100"] },
+      "6e.NC.06": { fracconv: ["f2d", "d2f", "p2d", "p2f", "f2p", "f2p3", "f2d3", "mixte-dec", "compare", "compare3"], pct: ["frac-pct", "dec-pct", "ecritures"] },
+      "6e.NC.07": { deccomp: ["graduee", "graduee-centiemes", "graduee3"] },
+      "6e.NC.08": { deccomp: ["graduee", "graduee-centiemes", "graduee3"] },
+      "6e.NC.09": { deccomp: ["comparer", "plus-grand-liste", "plus-rang", "milieu", "intercaler", "intercaler-compte", "intercaler-compte3"] },
+      "6e.NC.10": { deccomp: ["ranger", "ranger-decr", "plus-grand-liste"] },
+      "6e.NC.11": { decarr: ["arrondi", "arrondi-grand", "arrondi-min", "centime"] },
+      "6e.NC.12": { decarr: ["non-decimal", "non-decimal2", "encadrer-fraction"] },
+      "6e.NC.13": { decarr: ["encadrer", "encadrer-dixieme", "encadrer-gen", "encadrer-fraction"], deccomp: ["milieu", "intercaler", "intercaler-compte", "intercaler-compte3"] },
+      "6e.NC.15": { dec10: ["x01", "x001", "trou01", "equiv", "chaine", "inverse"] },
+      "6e.NC.16": { dec10: ["equiv", "inverse", "paquet", "fois-plus", "prix-lot", "par-quel", "epaisseur"] },
+      "6e.NC.17": { decmul: ["aire", "tapis", "carre", "ordre-grandeur", "erreur"] },
+      "6e.NC.18": { decmul: ["calcul", "puissance10", "petit", "commut", "erreur"] },
+      "6e.NC.20": { decmul: ["achat", "tissu", "fromage", "grammes", "tapis"], decprob: ["fois", "tissu", "aire-dm", "taxi", "rendu", "de-plus"] },
+      "6e.NC.21": { decdiv: ["calcul", "division-posee", "posee3", "entier-par-entier"] },
+      "6e.NC.22": { decdiv: ["cadeau", "dépense", "facture", "verres", "prix-unite", "partage2", "combien-fois"], decprob: ["part", "nb-parts", "verres-cl", "coupon", "prixkg", "corde"] },
+      "6e.NC.23": { multdiv: ["div-quotient", "div-reste", "dividende", "mixte", "multiple", "diviseurs", "criteres-2-5-10", "multiples-compte"] },
+      "6e.NC.24": { multdiv: ["bouquets-simple", "bouquets", "bus", "minutes"] },
+      "6e.NC.25": { fracconv: ["f2d", "f2d3", "mixte-dec", "d2f"] },
+      "6e.NC.26": { decdiv: ["entier-par-entier"], multdiv: ["mixte"], fractout: ["trou", "trou2"] },
+      "6e.NC.27": { fractout: ["trou", "trou2"], dec10: ["trou", "trou01", "par-quel1", "par-quel"] },
+      "6e.NC.28": { fracrep: ["graduee", "graduee2", "graduee-placer"] },
+      "6e.NC.30": { fracconv: ["nature-fraction", "nature-compte", "f2d3"], decarr: ["non-decimal", "non-decimal2"] },
+      "6e.NC.31": { fractout: ["fraction-de", "tiers-quart", "grandeur", "heure", "erreur"] },
+      "6e.NC.33": { fracrep: ["comparer-1", "meme-num", "compare-1", "compare-multiple", "compare-demi", "encadrer", "encadrer-grand", "intercaler", "ranger-meme"] },
+      "6e.NC.34": { fracrep: ["ranger-meme", "ranger-mixte", "ranger-fractions", "mixte"] },
+      "6e.NC.36": { fractout: ["fraction-de", "non-entier", "grandeur", "deux-fois"] },
+      "6e.NC.37": { fractout: ["gateau", "nombre-cherche", "classe", "heure", "deux-fois", "erreur"] },
+      "6e.NC.39": { pct: ["pour100", "frac-pct", "dec-pct", "comparer-pct", "boules"] },
+      "6e.NC.40": { pct: ["boules", "classe-pct", "demi-pension", "comparer-pct"] },
+      "6e.NC.41": { pct: ["applique", "applique2", "glucides", "reste", "remise-montant", "pour100"] },
+      "6e.NC.42": { prop: ["lin-add", "inverse"], fractout: ["nombre-cherche", "classe", "gateau", "deux-fois"] },
+      "6e.DP.05": { proba6: ["pas-proba", "certain-impossible", "sac"] },
+      "6e.DP.06": { proba6: ["sac", "de", "roue", "lettres-lettre", "lettres-voyelle", "comparer-sacs", "ajouter-1-2", "ajouter-2-3", "retrouver-effectif"] },
+      "6e.DP.07": { proba6: ["frequence-de", "frequence-punaise", "frequence-roue", "attendu"] },
+      "6e.PF.01": { prop: ["modele", "modele2", "recette", "lin-mult"] },
+      "6e.PF.02": { prop: ["modele", "modele2"], proptab: ["reconnaitre", "reconnaitre2", "intrus"] },
+      "6e.PF.03": { prop: ["lin-add", "lin-mult", "lin-moitie", "unite1", "unite-prix", "robinet", "pdt", "inverse", "pommes35", "recette"] },
+      "6e.PF.04": { prop: [], proptab: ["coef", "coef-prix", "coef-unite", "coef-dec", "complete", "complete-g", "complete-add", "complete-dec", "addition-colonnes", "intrus"] },
+      "6e.GM.01": { disque: ["diametre-p", "tours-roue", "roue"] },
+      "6e.GM.02": { disque: ["perim-rayon", "roue", "diametre-p"] },
+      "6e.GM.03": { disque: ["perim-rayon", "roue", "tours-roue", "chevre", "diametre-p"] },
+      "6e.GM.04": { perim: ["compose-g", "demi-cercle", "piste"] },
+      "6e.GM.05": { perim: ["rect", "polygone", "triangle", "erreur", "unites", "carre-cote", "cote-regulier", "rect-largeur", "rect-relation"] },
+      "6e.GM.07": { aire1: ["carre", "rect", "carreaux", "cote", "largeur"] },
+      "6e.GM.08": { aire1: ["rect", "rect-dec", "carre", "compose-simple", "compose", "comparer", "comparer-aires", "agrandir", "cadre", "carre-perim", "perimetre-aire"] },
+      "6e.GM.09": { volpave: ["cubes", "cubes-dans", "escalier", "cube-arete"] },
+      "6e.GM.10": { volpave: ["comparer-simple", "comparer", "boite-cubes"] },
+      "6e.GM.11": { volpave: ["pave", "cube-arete", "hauteur", "cubes", "escalier", "cubes-dans"] },
+      "6e.GM.12": { utemps: ["train", "cuisine", "match", "avion", "hms"] },
+      "6e.GM.13": { utemps: ["train", "cuisine", "match", "avion", "appli", "gps"] },
+      "6e.GM.14": { utemps: ["musique", "video", "film", "rando", "concert", "hms", "marathon", "jeu", "gps", "conv", "conv-s", "batterie", "serie", "appli", "natation", "erreur", "car", "course", "trajet"] },
+      "6e.EG.01": { cercle6: ["graduee-distance", "segment-cercle", "triangle-rayons", "deux-cercles", "balles-alignees"] },
+      "6e.EG.02": { mediatrice: ["milieu", "droite-graduee", "graduee-inverse"] },
+      "6e.EG.03": { disque: ["diametre", "corde", "rayons", "appartient", "disque-points", "couronne"], cercle6: ["diametre-rayon", "vocab-figure", "vocab-vrai", "vocab-faux", "corde-max", "lire-figure"] },
+      "6e.EG.04": { cercle6: ["disque-ensemble", "segment-cercle", "tresor", "couronne", "graduee-distance"] },
+      "6e.EG.05": { cercle6: ["tresor", "chevres", "chevre-diametre", "deux-cercles", "balles-alignees", "triangle-rayons"] },
+      "6e.EG.06": { mediatrice: ["milieu", "droite-graduee", "graduee-inverse"] },
+      "6e.EG.07": { mediatrice: ["perimetre", "somme", "perimetre-inverse", "isocele-angle", "isocele-sommet"] },
+      "6e.EG.08": { mediatrice: ["cerf-volant", "perimetre-inverse", "isocele-angle", "isocele-sommet", "circonscrit-perimetre"] },
+      "6e.EG.11": { bissec6: ["double", "moitie", "ecart-bissectrice"] },
+      "6e.EG.12": { bissec6: ["angle-plat", "isocele", "triangle", "bissectrice-de-bissectrice", "deux-bissectrices", "trois-demi-droites"] },
+      "6e.EG.14": { angtri: ["isocele", "sommet", "iso-bissec", "iso-relation", "rectangle-tri"] },
+      "6e.EG.15": { angtri: ["triangle", "rectangle-tri", "rect-double", "double"] },
+      "6e.EG.16": { angtri: ["double", "double2", "proportion", "constructible", "iso-relation", "rect-double"] },
+      "6e.EG.17": { mediatrice: ["circonscrit-somme", "circonscrit-diametre", "circonscrit-concours", "circonscrit-perimetre"] },
+      "6e.EG.18": { mediatrice: ["circonscrit-somme", "circonscrit-diametre", "circonscrit-concours", "circonscrit-perimetre"] },
+      "6e.EG.19": { symax: ["quadrillage-horizontal", "quadrillage-vertical", "droite-graduee", "distance-axe", "distance-axe2", "deux-axes"] },
+      "6e.EG.20": { symax: ["conserve-angle", "conserve-longueur", "moitie-perimetre", "moitie-inverse", "recoller-rectangle", "isocele-axe", "completer-cases", "axes-carre", "axes-rectangle", "axes-losange", "axes-equilateral", "axes-pentagone", "axes-hexagone", "axes-octogone"] },
+      "6e.EG.21": { volpave: ["cubes", "escalier", "cubes-dans", "boite-cubes"] },
+    };
+    const Q = { "6e.NC.13": ["deccomp"], "6e.NC.26": ["fractout"], "6e.NC.27": ["dec10"], "6e.NC.30": ["decarr"], "6e.PF.02": ["proptab"], "6e.EG.03": ["cercle6"], "6e.EG.18": ["mediatrice"], "6e.EG.21": ["volpave"] };
+    REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
+    REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
+  }
+  /* fin liens 6e */
   /* ---------- registres : niveaux de 6e (VARX), TECH et COMPS de 6e (accesseurs) ---------- */
   globalThis.NOFR6 = (id, lv) => (L6[id] && L6[id][lv] ? L6[id][lv]() : null);
   globalThis.TECH6 = T6; globalThis.COMPS6 = C6; /* 03.12 soir : lus par le morceau « fr5 » (notions reprises en 5e) */
