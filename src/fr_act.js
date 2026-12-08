@@ -3208,8 +3208,15 @@ function frDefis(G) {
     if (t === 0) { const n = pk([1000, 10000, 5000]), k = Math.round((n / 6) * (1 + (R.rand() - 0.5) * 0.06)); return choose("On lance un dé équilibré " + N(n).replace(/\\,/g, " ") + " fois ; la face 6 sort " + D(k) + " fois. De quel nombre la fréquence d'apparition du 6 est-elle proche ?", sh([[M(Fr(1, 6)) + " (la probabilité d'obtenir 6)", true], [M(Fr(1, 2)), false, "Il y a 6 faces équiprobables."], [M("0{,}6"), false, "Ce n'est pas 6 dixièmes."]]), "Fréquence " + M(Fr(D(k).replace(/ /g, "\\,"), N(n)) + " \\approx " + N(+(k / n).toFixed(3))) + " : pour un grand nombre de lancers, elle se stabilise autour de la probabilité " + M(Fr(1, 6) + " \\approx 0{,}167") + ".", "freq-stab"); }
     if (t === 1) { const n = pk([20, 50]), k = Math.round(n * pk([0.3, 0.4, 0.06])); return choose("Sur " + n + " lancers d'un dé équilibré, Noé obtient " + k + " fois le 6. Que peut-on dire ?", sh([["Rien d'anormal : sur peu de lancers, la fréquence peut s'éloigner de la probabilité", true], ["Le dé est forcément truqué", false, "Avec peu de lancers, la fréquence varie beaucoup."], ["La probabilité d'obtenir 6 vaut " + D(r6(k / n)), false, "Une fréquence n'est pas la probabilité."]]), "La fréquence " + M(Fr(k, n)) + " varie d'une série à l'autre ; elle ne se stabilise autour de " + M(Fr(1, 6)) + " que pour un grand nombre de lancers.", "freq-stab"); }
     const p = pk([0.25, 0.4, 0.15, 0.3]), n = pk([2000, 5000, 10000]); return V("Une simulation de " + D(n) + " tirages donne une fréquence qui se stabilise autour de " + D(p) + " pour l'événement « gagner ». Environ combien de parties gagnantes peut-on prévoir sur " + D(n * 2) + " parties ?", r6(p * n * 2), "La fréquence se stabilise autour de la probabilité " + D(p) + " : " + M(N(p) + " \\times " + N(n * 2) + " = " + N(r6(p * n * 2))) + ".", "freq-prevoir", [], [TR(r6(p * n), "On demande pour " + D(n * 2) + " parties.")]); };
-  reprise("proba", { 1: [stab(1), old("proba", 2, ["remise"])], 2: [enfants, urne2(2), stab(2), old("proba", 2, ["somme", "produit"])], 3: [old("proba", 3, ["au-moins-de2", "au-moins-pieces3"]), old("proba", 3, ["meme-couleur"]), enfants, urne2(3), stab(3)] },
-    [["Deux épreuves : tableau à double entrée, au moins un", ["deux-enfants", "urne-remise", "remise", "somme", "produit", "au-moins-*", "meme-couleur", "pieces"]], ["Fréquences et probabilités (stabilisation)", ["freq-stab", "freq-prevoir"]]],
+  /* 08.12 (/contenu, compétences France, 3e.DP.05 « lien entre stabilisation des fréquences et probabilités ») : estimer une probabilité
+     par la fréquence observée sur un grand nombre d'essais (objets non équilibrés) */
+  const freqEst = (lv) => () => { const o = pk([["une punaise", "tombe sur la pointe"], ["un bouchon de bouteille", "retombe debout"], ["une pièce de jeu en forme de cône", "tombe sur sa base"], ["un gobelet en plastique", "retombe sur le côté"]]),
+      n = pk(lv === 1 ? [200, 500] : lv === 2 ? [400, 800, 2000] : [1500, 2500, 3000]), p = ri(18, 72) / 100, k = Math.round(n * p * (1 + (R.rand() - 0.5) * 0.04)), f = k / n;
+    if (Math.abs(f - 0.5) < 0.04) return null;
+    return VR("On lance " + o[0] + " " + D(n) + " fois : " + (o[0].startsWith("un ") ? "il " : "elle ") + o[1] + " " + D(k) + " fois. Donne une estimation de la probabilité qu'" + (o[0].startsWith("un ") ? "il" : "elle") + " " + o[1] + " (nombre décimal, arrondi au centième).", f, 0.01,
+      "Sur un grand nombre de lancers, la fréquence se stabilise autour de la probabilité : " + M(Fr(D(k).replace(/ /g, "\\,"), D(n).replace(/ /g, "\\,")) + " \\approx " + N(+f.toFixed(2))) + ".", "freq-estimer", [GR("Fréquence observée (fraction acceptée) ?", f, M(Fr(D(k).replace(/ /g, "\\,"), D(n).replace(/ /g, "\\,"))) + ".")], [TR(r6(1 - f), "On demande l'événement « " + o[1] + " ».")]); };
+  reprise("proba", { 1: [stab(1), old("proba", 2, ["remise"]), freqEst(1)], 2: [enfants, urne2(2), stab(2), old("proba", 2, ["somme", "produit"]), freqEst(2)], 3: [old("proba", 3, ["au-moins-de2", "au-moins-pieces3"]), old("proba", 3, ["meme-couleur"]), enfants, urne2(3), stab(3), freqEst(3)] },
+    [["Deux épreuves : tableau à double entrée, au moins un", ["deux-enfants", "urne-remise", "remise", "somme", "produit", "au-moins-*", "meme-couleur", "pieces"]], ["Fréquences et probabilités (stabilisation)", ["freq-stab", "freq-prevoir", "freq-estimer"]]],
     ["Probabilité à une épreuve, contraire, fréquence et probabilité, tirage avec remise", "Deux enfants, urne avec remise (tableau), somme de deux dés, fréquences", "Au moins un 6 en deux lancers, même couleur, deux enfants, simulation"]);
   own("proba2", { 1: [old("proba2", 1, ["contraire"]), old("proba2", 1, ["contraire-sac"]), old("proba2", 1, ["loi"]), old("proba2", 2, ["deux-chemins"]), enfants, old("proba2", 3, ["cartes"])],
     2: [old("proba2", 2, ["independantes"]), old("proba2", 2, ["deux-chemins"]), old("proba2", 2, ["sans-remise"]), old("proba2", 1, ["loi"]), urne2(2), old("proba2", 3, ["cartes"])],
@@ -3283,7 +3290,19 @@ function frDefis(G) {
     ["Masse volumique d'un métal, masse d'un liquide, volume d'un objet, débit d'un robinet", "Bijoux (g/cm³ ↔ kg/m³), sable en t/m³, masse de l'air d'une salle, débit d'un fleuve en L", "Remplir une cuve, débit en L/min, durées en min et s, fleuve"]);
   const reaction = () => { const v = pk([50, 80, 90, 110, 130]), t = pk([1, 2]);
     return VR("Un conducteur met " + t + " s avant de commencer à freiner quand il voit un obstacle. Quelle distance parcourt-il pendant ce temps s'il roule à " + M(v + U("km/h")) + " ? (en m, au dixième)", +((v / 3.6) * t).toFixed(1), 0.1, M(v + U("km/h")) + " = " + M(N(v * 1000) + U("m") + " \\div 3\\,600" + U("s") + " \\approx " + N(+(v / 3.6).toFixed(2)) + U("m/s")) + " ; en " + t + " s : environ " + M(N(+((v / 3.6) * t).toFixed(1))) + " m.", "reaction", [GR("Vitesse en m/s (au centième) ?", +(v / 3.6).toFixed(2), M(N(+(v / 3.6).toFixed(2))) + ".", 0.01)], [TR(v * t, "Convertis d'abord les km/h en m/s.")]); };
-  reprise("ucomp", { 2: [reaction], 3: [reaction] }, [["Distance parcourue (km/h → m/s)", ["reaction"]]]);
+  /* 08.12 (/contenu, compétences France, 3e.GM.05 « vérifier la cohérence des résultats du point de vue des unités » : une seule forme
+     jusqu'ici) : unité du résultat d'un calcul de grandeur composée (quotient, produit, durée) */
+  const uniteRes = (lv) => () => { const C = [["Un cycliste parcourt " + M("45" + U("km")) + " en " + M("1{,}5" + U("h")) + ". On calcule " + M("45 \\div 1{,}5 = 30") + ".", "km/h", ["h/km", "km", "km·h"], "kilomètres divisés par des heures"],
+      ["Un bloc de métal de " + M("540" + U("g")) + " a un volume de " + M("200" + U("cm³")) + ". On calcule " + M("540 \\div 200 = 2{,}7") + ".", "g/cm³", ["cm³/g", "g·cm³", "g"], "grammes divisés par des centimètres cubes"],
+      ["Une baignoire de " + M("180" + U("L")) + " se remplit en " + M("12" + U("min")) + ". On calcule " + M("180 \\div 12 = 15") + ".", "L/min", ["min/L", "L", "L·min"], "litres divisés par des minutes"],
+      ["Un sac de " + M("2{,}5" + U("kg")) + " de pommes coûte " + M("6" + U("€")) + ". On calcule " + M("6 \\div 2{,}5 = 2{,}4") + ".", "€/kg", ["kg/€", "€", "kg"], "euros divisés par des kilogrammes"]],
+      P = [["Un radiateur de " + M("2" + U("kW")) + " fonctionne pendant " + M("3" + U("h")) + ". On calcule " + M("2 \\times 3 = 6") + ".", "kWh", ["kW/h", "kW", "h/kW"], "kilowatts multipliés par des heures"],
+      ["Une voiture roule à " + M("90" + U("km/h")) + " pendant " + M("2{,}5" + U("h")) + ". On calcule " + M("90 \\times 2{,}5 = 225") + ".", "km", ["km/h", "km·h²", "h"], "(km/h) × h : les heures se simplifient"],
+      ["Un train parcourt " + M("390" + U("km")) + " à la vitesse moyenne de " + M("260" + U("km/h")) + ". On calcule " + M("390 \\div 260 = 1{,}5") + ".", "h", ["km/h", "km²/h", "km"], "km ÷ (km/h) : les kilomètres se simplifient"],
+      ["Un robinet débite " + M("12" + U("L/min")) + " pendant " + M("25" + U("min")) + ". On calcule " + M("12 \\times 25 = 300") + ".", "L", ["L/min", "L·min²", "min"], "(L/min) × min : les minutes se simplifient"]];
+    const o = pk(lv === 1 ? C : lv === 2 ? C.concat(P) : P);
+    return choose(o[0] + " Quelle est l'unité de ce résultat ?", sh([[o[1], true]].concat(o[2].map((x) => [x, false, "Écris les unités dans le calcul : " + o[3] + "."]))), "Les unités suivent le calcul (" + o[3] + ") : le résultat est en " + o[1] + ".", "unite-resultat"); };
+  reprise("ucomp", { 1: [uniteRes(1)], 2: [reaction, uniteRes(2)], 3: [reaction, uniteRes(3)] }, [["Distance parcourue (km/h → m/s)", ["reaction"]], ["Unité d'un résultat (cohérence des unités)", ["unite-resultat"]]]);
   reprise("valnum"); reprise("pow9"); reprise("relrep"); reprise("pct"); reprise("sci"); reprise("pyth"); reprise("reduire"); reprise("echelle"); reprise("statfreq"); reprise("progcalc"); reprise("structexpr"); reprise("cos4e"); reprise("thales4e"); reprise("fracadd");
   /* 07.12 soir (décision 4) : Yohaku de 3e (décimaux relatifs, fractions, expressions littérales), un tirage sur 5 environ */
   const fourNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR4("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(CUR3 || "automat", q)) return q; } return null; };
@@ -3394,6 +3413,30 @@ function frDefis(G) {
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
      formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
   for (const id of ["ordgr", "utemps", "multdiv", "fracrep", "decread", "deccomp", "angtype", "volpave", "vol", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "aire3", "aire2", "aire1"])/* 07.12 : vitesse, echelle6, symax, fracconv gardent le générateur (plus de contextes) */ if (GEN[id] && !L3[id]) reprise(id);
+  /* ---------- liens compétence → formes, 3e (08.12, /contenu, vision par compétence, phase 1 France ; rapport
+     tools/archive/contenu_competences_fr_08-12.md) : chaque attendu de 3e qui partage une notion avec un autre ne tire que les formes
+     (ctx) qui le concernent (REF_FR.f) ; Q = notions ajoutées à un attendu. Les entrées de 3e déjà écrites dans src/ref_formes.js
+     (REF_FORMES.FR : NC.02, NC.10, PF.01–12, GM.04–05, EG.01–07) y restent. ---------- */
+  if (typeof REF_FR !== "undefined") {
+    const F = {
+      "3e.NC.05": { premiers: ["decomp3", "exposant", "grand-facteur", "petit-facteur", "recompose", "nb-facteurs", "est-premier"] },
+      "3e.NC.06": { premiers: ["simplifier-premiers", "fractions-egales"] },
+      "3e.NC.07": { premiers: ["conjonction", "engrenage", "bouquets3", "pb-sachets", "pb-rectangle"] },
+      "3e.NC.09": { factor: ["facteur-commun", "factor-k2", "factor-neg", "lettre", "lettre2", "parenthese", "erreur-mise", "factor-calc2"] },
+      "3e.DP.04": { proba: ["cible", "complement", "contraire4", "de-premier", "de-sup4", "deux-enfants", "echelle-proba2", "erreur", "issues", "meme-couleur", "osselet", "produit", "remise", "somme", "urne-remise", "au-moins-de2", "au-moins-pieces3"] },
+      "3e.DP.05": { proba: ["freq-stab", "freq-prevoir", "freq-estimer"] },
+      "3e.PF.03": { prop: ["prop-geo"], thales: ["arbre", "immeuble", "mat", "homme-ombre", "etang", "puits", "riviere"], simil: ["carte", "maquette", "cote", "rapport", "perimetre", "aire"] },
+      "3e.PF.04": { fimg: ["notation", "lire-image", "image-poly", "erreur"] },
+      "3e.PF.13": { fimg: ["aire-fonction", "parametre"], affine: ["forfaits", "taxi", "velo"] },
+      "3e.GM.03": { gquot: ["alu", "alu-obj", "argent", "cuivre", "cuivre-obj", "debit-fleuve", "debit-simple", "essence", "estim-air", "fer", "fer-obj", "huile", "lait", "miel", "or", "plomb", "plomb-obj", "verre"] },
+      "3e.GM.05": { gquot: ["erreur"] },
+      "3e.EG.08": { thalesrec: ["contraposee", "papillon-oui-non", "para-oui-non", "prouver-calculer", "compter"], thales: ["erreur"], trigo: ["erreur"], rotation: ["rot-conserve"] },
+    };
+    const Q = { "3e.NC.06": ["premiers"], "3e.PF.13": ["affine"], "3e.GM.05": ["gquot"], "3e.EG.08": ["thalesrec", "thales", "trigo", "rotation"] };
+    REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
+    REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
+  }
+  /* fin liens 3e */
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
   globalThis.NOFR3 = (id, lv) => (L3[id] && L3[id][lv] ? L3[id][lv]() : null);
