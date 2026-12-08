@@ -183,15 +183,6 @@ window.addEventListener("popstate", () => {
   if (typeof state === "undefined" || !state || !state.placed || app.querySelector(".hub")) return;
   if (!goHome()) history.pushState({ m2m: 1 }, "");
 });
-const addTabsOld = () => {
-  if (typeof state === "undefined" || !state || !state.placed || app.querySelector("nav.tabs")) return;
-  app.insertAdjacentHTML("beforeend", navTabs(null)); app.classList.add("has-tabs");
-  app.querySelectorAll("nav.tabs .tab").forEach((b) => (b.onclick = () => {
-    const busy = typeof session !== "undefined" && session && session.i < session.plan.length && session.answered > 0;
-    if (busy && !confirm("Interrompre l'activité en cours ?")) return;
-    homeTab = b.dataset.tab; screenHome();
-  }));
-};
 // Commentaire depuis n'importe quel écran (20.11, demande de l'auteur) : bouton 💬 fixe ; le commentaire part avec le
 // code de la question affichée, sinon le titre de l'écran (« page-… »).
 // pageQ (20.11) : code de la question ou de la leçon affichée, connu dès l'affichage (le code visible n'apparaît
@@ -2233,10 +2224,6 @@ function prepPanel(left) {
     ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
     <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
 }
-function prepProgramHtml() {
-  const J = (dt) => { const d = new Date(dt + "T12:00:00"); return ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][d.getDay()] + " " + d.getDate() + (isFR() ? "/" : ".") + String(d.getMonth() + 1).padStart(2, "0"); };
-  return `<ol class="prep-days">${prepDays().map((x) => x.gap ? `<li class="small muted">… ${x.gap} jour${x.gap > 1 ? "s" : ""} de révision ciblée de plus …</li>` : `<li class="${x.dt === day() ? "today" : ""}"><span>${J(x.dt)}</span><span>${prepTask(x.kind).ic} ${prepTask(x.kind).label}</span><span>${x.done ? "✓" : x.dt === day() ? "◀ aujourd'hui" : ""}</span></li>`).join("")}</ol>`;
-}
 
 function freeCard() {
   return `<div class="card stack mode-free"><div class="eyebrow">🧭 Mode libre · mon défi du jour</div><h2>Tous les sujets, à ton rythme</h2>
@@ -3467,13 +3454,6 @@ function withX(f) {
    (dailyLeft) ; sinon, une histoire des Chercheurs d'or s'il en reste une aujourd'hui ; sinon rien. */
 const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(state).length && dailyLeft("cur") ? '<button class="btn-primary" id="curbonus">🔍 Bonus : un trésor caché</button>'
   : typeof Histoire !== "undefined" && dailyLeft("hist") ? '<button class="btn-primary" id="curbonus" data-b="hist">📜 Bonus : une histoire de Chercheurs d\'or</button>' : "");
-// Carte de l'onglet « Problème » : la question curieuse (en tête, avant le problème de la semaine).
-function curiousCard() {
-  if (typeof Curieux === "undefined" || !Curieux.available(state).length) return "";
-  return `<div class="card stack"><div class="eyebrow">🤔 Question curieuse</div><h2>Les maths cachées</h2>
-    <p class="muted">Une pub, un paradoxe, une situation de tous les jours : fais ton pari, puis vérifie par le calcul. Ça surprend souvent !</p>
-    <button class="btn-primary" id="curgo">Essayer</button><p class="small muted">Facultatif, sans note ni Mathélo.</p></div>`;
-}
 // ---------------- Question curieuse (21.11) ----------------
 // Les maths cachées dans une situation : 1. Ton pari (intuition), 2. On vérifie (calcul), 3. Ce que tu as utilisé.
 // Facultatif : ni Mathélo, ni série, ni carnet d'erreurs. back : écran de retour.
