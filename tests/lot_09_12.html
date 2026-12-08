@@ -99,6 +99,27 @@ sec("trig", () => {
   let guard = 0; while (guard++ < 8) { const st = [...app.querySelectorAll(".gstep")].pop(), k = [...app.querySelectorAll(".gstep")].length - 1; if (!st) break; if (q.guide[k] && q.guide[k].spec.trigKeys) { if (!st.querySelector(".k-trig")) fail("étape trigo sans rangée sin cos tan : " + q.guide[k].ask); break; } const inp = st.querySelector(".gin"); if (!inp) break; inp.value = "0"; st.querySelector(".gok").click(); }
 });
 
+// ---------- 4. « Jours de pratique » et « séance faite » alignés sur le filon (décision 6 du 08.12) ----------
+sec("jours", () => {
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, placedOn: addDays(today, -5), tourDone: true, history: [] });
+    Engine.finishDay(state, 2, 0, false); /* deux questions passées sans essai (« Je ne sais pas », « Voir le corrigé ») */
+    const h = state.history.find((x) => x.date === today);
+    if (!h || h.t !== 0 || Engine.practiced(h)) fail(nom + " : jour sans essai compté comme jour de pratique " + JSON.stringify(h));
+    if (Engine.week(state).days !== 0) fail(nom + " : semaine, " + Engine.week(state).days + " jour(s) de pratique sans essai");
+    if (state.streak.last === today) fail(nom + " : filon avancé sans essai");
+    homeTab = "today"; screenHome(); let go = app.querySelector(".sess-go");
+    if (!go || /Encore une séance/.test(go.textContent) || /séance faite/i.test(txt())) fail(nom + " : « séance faite » sans essai : " + (go && go.textContent));
+    const P = Backup.unpack(JSON.parse(JSON.stringify(Backup.pack(state)))); /* code de sauvegarde : le jour sans essai le reste */
+    const hb = P && (P.history || []).find((x) => x.date === today); if (hb && Engine.practiced(hb)) fail(nom + " : sauvegarde, jour sans essai devenu jour de pratique");
+    Engine.finishDay(state, 1, 1, true); /* puis un essai vérifié */
+    if (!Engine.practiced(state.history.find((x) => x.date === today)) || Engine.week(state).days !== 1) fail(nom + " : jour avec essai non compté");
+    screenHome(); go = app.querySelector(".sess-go"); if (!go || !/Encore une séance/.test(go.textContent)) fail(nom + " : séance faite non reconnue après un essai : " + (go && go.textContent));
+    // entrée d'avant le 09.12 (sans t) : comptée comme avant
+    fresh(p, { placed: true, history: [{ date: addDays(today, -1), n: 3, score: 1 }] }); if (Engine.week(state).days !== 1) fail(nom + " : ancien jour de pratique perdu");
+  }
+});
+
 //@@SECTIONS@@
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");

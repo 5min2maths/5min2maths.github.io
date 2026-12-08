@@ -882,7 +882,7 @@ function streakNudge() {
 // Rappel de sauvegarde (21.11) : tout est sur le téléphone ; après 7 jours de pratique sans code de sauvegarde
 // (ou un code de plus de 30 jours), une carte propose d'en faire un. « Plus tard » : de nouveau dans 7 jours.
 function backupCard() {
-  const days = (state.history || []).filter((x) => x.n > 0).length, last = UI.lastBackup, later = UI.backupLater;
+  const days = (state.history || []).filter((x) => Engine.practiced(x)).length /* 09.12 */, last = UI.lastBackup, later = UI.backupLater;
   if (days < 7 || (last && addDays(last, 30) > day()) || (later && addDays(later, 7) > day())) return "";
   return `<div class="card flat stack backup-card"><div class="ic-row"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><div class="small muted">${days} jours de pratique, et tout est sur ce téléphone : un téléphone changé ou un cache vidé, et tout est perdu. Un code suffit pour tout récupérer.</div></div></div>
     <div class="row"><button class="btn-primary" id="bkgo">Faire mon code de sauvegarde</button><button class="btn-ghost small" id="bkno">Plus tard</button></div></div>`;
@@ -901,7 +901,7 @@ function weekRecapCard() {
   const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7; // 0 = lundi
   if (dow > 2 || state.recapSeen === weekKey()) return "";
   const mon = addDays(day(), -dow), from = addDays(mon, -7), to = addDays(mon, -1);
-  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && x.n > 0);
+  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && Engine.practiced(x)); /* 09.12 : jours avec essai */
   if (!H.length) return "";
   const n = H.reduce((a, x) => a + x.n, 0), log = (state.elo && state.elo.log) || [];
   const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
@@ -946,7 +946,7 @@ function screenHome() {
   if (!state) return screenWelcome();
   Badges.check(state);
   carnetSweep(); /* 29.11 (n° 3) : règle d'À polir passée à une réussite */
-  const today = day(), done = state.history.find((x) => x.date === today);
+  const today = day(), done = state.history.find((x) => x.date === today && Engine.practiced(x)); /* 09.12 : « séance faite » = au moins un essai aujourd'hui (règle du filon) */
   const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
   const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
   const left = prep ? Math.round((new Date(state.prep.date) - new Date(today)) / 864e5) : null;
@@ -1236,7 +1236,7 @@ function returnCard() {
 }
 // ---- Stockage durable (26.11 ; voir tools/stockage.md) ----
 // Séances terminées sur cet appareil (UI.sessN) ; un élève d'avant le compteur : ses jours de pratique.
-const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).filter((x) => x && x.n > 0).length);
+const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).filter((x) => Engine.practiced(x)).length); /* 09.12 */
 // Après la première séance terminée, une seule fois et sans message : stockage « persistant » demandé au navigateur
 // (Chrome l'accorde ou le refuse sans rien afficher ; Safari selon ses propres critères). Firefox (hors iOS) affiche une
 // demande d'autorisation : on s'abstient. Résultat gardé dans UI.persisted (1 accordé, 0 refusé, "na" sans objet).
@@ -2347,7 +2347,7 @@ function themeMapCard() {
 function startSession() {
   let fmt = Engine.todayFormat(state), plan;
   /* 09.12 : la séance annoncée à la fin du positionnement (firstPlan) est celle qui est servie, le même jour et au même format */
-  if (firstPlan && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && x.n > 0)) plan = firstPlan.plan;
+  if (firstPlan && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && Engine.practiced(x))) plan = firstPlan.plan;
   else plan = Engine.planSession(state, fmt);
   firstPlan = null;
   Engine.logFormat(state, fmt); save();

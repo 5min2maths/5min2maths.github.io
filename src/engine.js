@@ -1092,7 +1092,7 @@ const Engine = {
   // carnet ; days / n : jours actifs et questions ; since : date de départ si la fenêtre est partielle (sinon null).
   week(state, today = day()) {
     const lim = addDays(today, -6), S = (Array.isArray(state.snaps) ? state.snaps : []).filter((x) => x && x.d >= lim && x.d <= today);
-    const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && x.n > 0);
+    const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && this.practiced(x)); /* 09.12 : jours avec essai */
     const out = { ups: [], first: [], cons: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
     out.fixed = (Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= lim && d <= today).length;
     if (!ref) return out;
@@ -2070,13 +2070,18 @@ const Engine = {
         else state.streak.count = 1;
       }
       if (tried) { state.streak.last = today; state.streak.best = Math.max(state.streak.best || 0, state.streak.count); }
+      /* 09.12 (décision 6 de l'enseignant du 08.12) : « jours de pratique » et « séance faite » suivent la règle du filon : un jour
+         compte au premier ESSAI vérifié (h.t = 1) ; questions passées sans essai : h.t = 0 (le jour reste à faire). Entrées
+         d'avant le 09.12 (sans t) : comptées comme avant. Lecture : Engine.practiced. */
       const h = state.history.find((x) => x.date === today);
-      if (h) { h.n += answered; h.score += score; } else state.history.push({ date: today, n: answered, score });
+      if (h) { h.n += answered; h.score += score; if (tried) h.t = 1; } else state.history.push({ date: today, n: answered, score, t: tried ? 1 : 0 });
       state.history = state.history.slice(-120);
       return joker ? "joker" : "";
     }
     return "";
   },
+  /* 09.12 : jour de pratique = au moins un essai vérifié ce jour-là (règle du filon) ; entrée d'avant le 09.12 (sans t) : n > 0 */
+  practiced(x) { return !!x && x.n > 0 && x.t !== 0; },
   // Semaine (lundi) d'une date : clé du joker de série.
   weekOf(d) { const x = new Date(d + "T12:00:00"); return addDays(d, -((x.getDay() + 6) % 7)); },
   // Joker encore disponible cette semaine ?
