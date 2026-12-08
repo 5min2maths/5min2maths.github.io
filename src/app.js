@@ -1112,7 +1112,9 @@ function screenHome() {
   on("statsplus", () => screenPrivacy(screenHome));
   on("statslater", () => { UI.statsLater = day(); uiSave(); screenHome(); });
   on("recapok", () => { state.recapSeen = weekKey(); save(); screenHome(); });
-  if (!state.tourDone) tourShow();
+  /* 09.12 (rapport de testeur du 08.12 : visite guidée enchaînée juste après le positionnement) : elle attend la 2e ouverture
+     (positionnement fini un autre jour) ou la fin de la première séance (un jour avec essai). */
+  if (!state.tourDone && (!state.placedOn || state.placedOn < day() || (state.history || []).some((x) => Engine.practiced(x)))) tourShow();
   on("wp", () => { session = { plan: [wp], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion(); });
   on("curgo", () => withX(() => openCur(() => { homeTab = "prob"; screenHome(); }, "onglet")));
   if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => openHist(() => { homeTab = "prob"; screenHome(); }, k));
