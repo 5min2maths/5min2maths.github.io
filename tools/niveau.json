@@ -3264,5 +3264,318 @@
   "etalon": "tools/niveau_1c.md § 2, M1C04",
   "audit": "02.12.2026",
   "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; tools/archive/contenu_1c_02-12.md)"
+ },
+ "_france": {
+  "note": "08.12 (/contenu niveau 2nde FR) : audits de niveau des classes françaises, par classe puis notion (tools/suivi.py lit les notions suisses au premier niveau ; ce bloc n'y est pas affiché).",
+  "2nde FR": {
+   "ordgr": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.05, AU.06",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = 50 × 80, 0,48 × 467, partage, essence (6e) ; défi 4 = coût d'une sortie (6e). Après : quotients de puissances de 10, tailles en sciences, estimations en plusieurs étapes, affichage de calculatrice ; défis année-lumière et eau d'une ville"
+   },
+   "valnum": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.12, AU.21, NC.07",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = R = 12/3, aire d'un trapèze, (a − b)², volume au cm³ (4e) ; après : valeurs exactes (fractions, a + √b, kπ), formules avec puissances de 10 ; défis TGV et racine solution"
+   },
+   "multdiv": {
+    "classe": "2nde FR",
+    "plan": "2nde.NC.01",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = nombre de diviseurs, multiples entre deux bornes (collège) ; après : multiple garanti par le calcul littéral, primalité jusqu'à √n, rendre un carré"
+   },
+   "pct": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.13–14, SP.01–02",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : niveau 2 = mêmes types que le niveau 1 (12 % de 1 200) ; après : proportion de proportion, réunion de deux groupes, proportion manquante"
+   },
+   "statfreq": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.24, SP.01",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = angle d'un diagramme circulaire (5e) ; après : réunion de deux séries, fréquence manquante"
+   },
+   "rac": {
+    "classe": "2nde FR",
+    "plan": "2nde.NC.04, AU.03",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : niveau 2 « périmètre d'une salle carrée d'aire 324 m² » (4e), à remplacer au prochain passage"
+   },
+   "modaff": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "quartiles": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "affine": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "pyth": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "thales": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "trigo": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "decarr": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fracconv": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "puiss": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)",
+    "remarque": "défi 4 à une seule forme (variété, pas niveau)"
+   },
+   "distrib": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "eq1": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fracops": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "proba": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "idrem": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "factor": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)",
+    "remarque": "défi 4 à une seule forme (variété, pas niveau)"
+   },
+   "formule": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ucomp": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "parenth": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "eq2fact": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fimg": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "absval": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ensembles": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "lectgraph": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "affzero": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "cart": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "droites": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "droitesinter": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "stats": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ineq1": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tabsignes": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tauxevol": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "vect3e": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fref": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "probcond": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "algopy": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tabvar": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "compdiff": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   }
+  }
  }
 }

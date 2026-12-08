@@ -1973,10 +1973,20 @@ function lessonBody(id) {
 }
 /* 26.11 (chantier « ergonomie de la question », revue d'un testeur) : carte « Retiens » (leçons actives et rappels) :
    la règle seule d'abord ; les exemples et le piège se déplient à la demande (contenu inchangé). */
+/* 08.12 (commentaire valnum-3-19f, 2nde FR : « dans Voir des exemples, revenir à la ligne après : ») : dans un exemple, retour à
+   la ligne après le premier deux-points hors formule (« Pour x = −2 :<br>3x² − 6x = 24 »). */
+function exBr(e) {
+  const t = String(e || ""); let depth = 0;
+  for (let i = 0; i < t.length - 2; i++) {
+    if (t.startsWith("\\(", i)) depth++; else if (t.startsWith("\\)", i)) depth = Math.max(0, depth - 1);
+    else if (!depth && t.startsWith(" : ", i) && !/<br>\s*$/.test(t.slice(0, i)) && t.slice(i + 3).trim()) return t.slice(0, i) + "&nbsp;:<br>" + t.slice(i + 3);
+  }
+  return t;
+}
 function retiensHtml(L) {
   const ss = sentences(L.regle || ""), rule = ss.length > 1 ? "<ul>" + ss.map((x) => "<li>" + x + "</li>").join("") + "</ul>" : " · " + (L.regle || "");
   const ex = L.exemple || [];
-  return `<div class="rule"><b>À retenir</b>${rule}</div>${ex.length ? `<details class="lx lx-ex"><summary>${ex.length > 1 ? "Voir des exemples" : "Voir un exemple"}</summary><div class="ex-list">${ex.map((e) => `<div>${e}</div>`).join("")}</div></details>` : ""}${L.piege ? `<details class="lx lx-trap"><summary>Le piège</summary><div class="trap"><b>Piège</b> · ${L.piege}</div></details>` : ""}`;
+  return `<div class="rule"><b>À retenir</b>${rule}</div>${ex.length ? `<details class="lx lx-ex"><summary>${ex.length > 1 ? "Voir des exemples" : "Voir un exemple"}</summary><div class="ex-list">${ex.map((e) => `<div>${exBr(e)}</div>`).join("")}</div></details>` : ""}${L.piege ? `<details class="lx lx-trap"><summary>Le piège</summary><div class="trap"><b>Piège</b> · ${L.piege}</div></details>` : ""}`;
 }
 /* 06.12 (commentaires de l'auteur, racprop-1-zni et lecon-racprop : « Rappel pas adapté : ici on doit ENCADRER une racine, pas
    travailler avec les propriétés » ; « il faut donner une méthode pour encadrer ») : rappel PROPRE À LA FORME, en tête du rappel de
