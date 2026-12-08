@@ -245,7 +245,7 @@ sec("tour", () => {
 
 // ---------- 13. « de un », « de une » : élision à la source (rapport de testeur du 08.12 : « la section de un cône ») ----------
 sec("deun", () => {
-  const re = /\b[Dd]e (un|une) /, seen = new Set();
+  const re = /(?:^|[\s(«])[Dd]e (?:un|une) /, seen = new Set(); /* pas de \b : « possède une » (è hors de \w) */
   for (const [nom, p] of PROFS.concat([["FR 4e", { system: "FR", grade: 8, minutes: 5 }], ["FR 1re", { system: "FR", grade: 11, minutes: 5 }], ["CH 1re Coll.", { system: "CH", grade: 12, track: "college", niv: "N", minutes: 5 }]])) {
     fresh(p);
     for (const c of Engine.catalog(state.profile)) for (const lv of [1, 2, 3]) for (let s = 1; s <= 6; s++) {
