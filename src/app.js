@@ -468,7 +468,9 @@ function screenWelcome() {
   };
   document.getElementById("dok").onclick = go;
   inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
-  document.getElementById("go").onclick = screenLevel;
+  /* 09.12 (rapport de testeur du 08.12 : Suisse / France demandé deux fois, sur l'accueil puis « Ton école ») : le pays choisi ici
+     n'est plus redemandé (lien discret « Changer de pays ») ; sans classe choisie, classe du même âge que celle du brouillon. */
+  document.getElementById("go").onclick = () => { if (document.getElementById("dsys")) { const s = demoSys(); if (draft.system !== s) { draft.grade = sameAge(draft.system, draft.grade, s); draft.system = s; } draft.sysAsked = true; } screenLevel(); };
   const redraw = () => { screenWelcome(); const d = document.getElementById("demo"); if (d && d.scrollIntoView) d.scrollIntoView({ block: "nearest" }); };
   document.getElementById("dskip").onclick = () => { demoSkip.push(q.id); redraw(); };
   app.querySelectorAll("#dsys button").forEach((b) => (b.onclick = () => { demoPick = b.dataset.s; demoGrade = null; demoSkip = []; screenWelcome(); }));
@@ -494,6 +496,21 @@ function setProfile(prof) {
   Engine.autoInit(state);
   save(); startPlacement();
 }
+/* 09.12 : classe du même âge dans un autre système (harmos : FR = CH − 2), la plus proche s'il n'y en a pas */
+function sameAge(from, g, to) { const want = harmos(from, g) - (to === "FR" ? 2 : 0), G = (SYSTEMS[to] || SYSTEMS_HIDDEN[to] || SYSTEMS.CH).grades.map(([x]) => x);
+  return G.reduce((a, x) => (Math.abs(x - want) < Math.abs(a - want) ? x : a), G[0]); }
+/* 09.12 (rapport de testeur du 08.12 : « avertir que la progression repart au changement de pays ») : ce qui est gardé et ce qui
+   repart, vérifié dans setProfile (nouvel état) et ypSync. Gardés : réglages de lecture, minéraux, notes de compétences, pépites
+   de l'année MISES DE CÔTÉ par classe (rendues au retour dans cette classe la même année). Repartent à zéro : notions, filon,
+   « À polir », badges, Mathélo, séances. Affiché pour un élève déjà inscrit qui change de pays ou de classe. */
+function chgWarn() {
+  if (!state || !state.profile || !state.placed) return "";
+  const p = state.profile, pays = draft.system !== p.system, cl = pays || draft.grade !== p.grade || (draft.system === "CH" && draft.grade >= 12 && draft.track && draft.track !== p.track);
+  if (!cl) return "";
+  const pts = ypPts();
+  return `<div class="card flat chg-warn" role="note"><b>${pays ? "Changer de pays" : "Changer de classe"} : ta progression repart de zéro.</b>
+    <p class="small">Notions, filon, pépites à polir, badges et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
+}
 function screenLevel() {
   /* 25.11 soir : profil France sur un appareil sans l'aperçu activé (SYSTEMS.FR masqué) : le système de l'élève reste disponible. */
   if (!SYSTEMS[draft.system] && typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[draft.system]) SYSTEMS[draft.system] = SYSTEMS_HIDDEN[draft.system];
@@ -511,19 +528,23 @@ function screenLevel() {
   const gBlock = fw && fw < top && draft.grade === fw ? `<p class="small" id="gradeknown">Ta classe : <b>${esc(gradeName({ system: draft.system, grade: fw }))}</b> <button type="button" class="btn-ghost small" id="gradechg">changer</button></p>`
     : `<h3>${fw === top && draft.system === "CH" ? "Ta classe au secondaire II (Collège, MP)" : "Ta classe cette année"}</h3><div class="seg" id="grade">${gList.map(([g, n]) => `<button aria-pressed="${g === draft.grade}" data-v="${g}">${n}</button>`).join("")}</div>`;
   h(`${brand}<div class="eyebrow">Étape 1 sur 2</div><h2>Où en es-tu ?</h2>
-  <div class="card flat stack">${Object.keys(SYSTEMS).length > 1 && !draft.keepSys ? `<h3>Ton école</h3><div class="seg" id="sys">${Object.entries(SYSTEMS).map(([k, v]) => `<button aria-pressed="${k === draft.system}" data-v="${k}">${v.label}</button>`).join("")}</div>` : ""}
+  <div class="card flat stack">${Object.keys(SYSTEMS).length > 1 && !draft.keepSys && !draft.sysAsked /* 09.12 : déjà demandé sur l'écran d'accueil */ ? `<h3>Ton école</h3><div class="seg" id="sys">${Object.entries(SYSTEMS).map(([k, v]) => `<button aria-pressed="${k === draft.system}" data-v="${k}">${v.label}</button>`).join("")}</div>` : ""}
   ${gBlock}
   ${sec2 ? `<h3>Ta voie</h3><p class="small muted">Important : choisis ton école, le programme n'est pas le même.</p><div class="seg track-seg" id="track"><button aria-pressed="${draft.track === "college"}" data-v="college">Collège (maturité gymnasiale)</button><button aria-pressed="${draft.track === "mp"}" data-v="mp">Maturité professionnelle (CFPT, école professionnelle…)</button></div><p class="small" id="trackerr" style="color:var(--bad, #c0392b)"></p>` : ""}
   ${sec2 && draft.track === "college" && draft.grade >= 12 ? `<h3>Ton niveau de maths</h3><div class="seg track-seg" id="niv"><button aria-pressed="${draft.niv === "N"}" data-v="N">MA1 · niveau normal</button><button aria-pressed="${draft.niv === "R"}" data-v="R">MA2 · niveau avancé</button></div><p class="small" id="niverr" style="color:var(--bad, #c0392b)"></p>` : ""}</div>
   <p class="small muted">Chaque jour, l'app te propose un programme différent (un défi, une série d'automatismes, des applications…), équilibré sur la semaine. Pas de chrono : l'important, c'est de venir chaque jour.</p>
   <p class="small muted">Ensuite : au plus 5 questions pour trouver ton point de départ (environ 5 minutes). Tu peux t'arrêter, tu reprendras au même endroit.</p>
-  <button class="btn-primary btn-big" id="next">Continuer</button>${draft.keepSys && Object.keys(SYSTEMS).length > 1 ? '<button class="btn-ghost small" id="chgpays">Changer de pays</button>' : ""}`);
+  ${chgWarn()}
+  <button class="btn-primary btn-big" id="next">Continuer</button>${(draft.keepSys || draft.sysAsked) && Object.keys(SYSTEMS).length > 1 ? '<button class="btn-ghost small" id="chgpays">Changer de pays</button>' : ""}`);
   const bind = (id, key, num) => app.querySelectorAll("#" + id + " button").forEach((b) => (b.onclick = () => { draft[key] = num ? +b.dataset.v : b.dataset.v; screenLevel(); }));
-  bind("sys", "system"); bind("grade", "grade", true); bind("track", "track"); bind("niv", "niv");
+  /* 09.12 (rapport de testeur du 08.12 : 11e suisse → France, « 1re » présélectionnée) : au changement de pays, la classe
+     présélectionnée est celle du même âge (sameAge : 11e CH = 3e FR). */
+  app.querySelectorAll("#sys button").forEach((b) => (b.onclick = () => { const to = b.dataset.v; if (to !== draft.system) { draft.grade = sameAge(draft.system, draft.grade, to); draft.system = to; draft.track = null; draft.fromWelcome = null; } screenLevel(); }));
+  bind("grade", "grade", true); bind("track", "track"); bind("niv", "niv");
   const gc = document.getElementById("gradechg"); if (gc) gc.onclick = () => { draft.fromWelcome = null; screenLevel(); };
   /* 25.11 soir (séparation France / romand) : élève déjà inscrit : seules les classes de son système ; le pays se change
      par un lien discret. */
-  const cp = document.getElementById("chgpays"); if (cp) cp.onclick = () => { draft.keepSys = false; screenLevel(); };
+  const cp = document.getElementById("chgpays"); if (cp) cp.onclick = () => { draft.keepSys = false; draft.sysAsked = false; screenLevel(); };
   // Plus de questionnaire sur les notions : celles de l'année s'ouvrent dans l'ordre du référentiel.
   document.getElementById("next").onclick = () => {
     if (draft.system === "CH" && draft.grade >= 12 && !draft.track) { document.getElementById("trackerr").textContent = "Choisis d'abord ta voie : Collège ou maturité professionnelle."; document.getElementById("track").scrollIntoView({ behavior: "smooth", block: "center" }); return; }

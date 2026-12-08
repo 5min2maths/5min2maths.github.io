@@ -120,6 +120,47 @@ sec("jours", () => {
   }
 });
 
+// ---------- 6. Changement de pays : classe du même âge, avertissement vrai (rapport de testeur du 08.12) ----------
+sec("pays", () => {
+  const CAS = [[PROFS[0][1], "FR", 9, "3e"], [PROFS[1][1], "FR", 7, "5e"], [PROFS[3][1], "CH", 11, "11e"], [{ system: "FR", grade: 12, minutes: 5 }, "CH", 14, "3e (sec. II)"], [PROFS[4][1], "CH", 9, "9e"]];
+  for (const [p, to, g, lab] of CAS) {
+    fresh(p, { placed: true, tourDone: true }); ypSync(state).pts = 420;
+    draft = { ...state.profile, keepSys: true }; screenLevel();
+    if (app.querySelector(".chg-warn")) fail(p.system + p.grade + " : avertissement avant tout changement");
+    document.getElementById("chgpays").click(); app.querySelector('#sys button[data-v="' + to + '"]').click();
+    const on = app.querySelector('#grade button[aria-pressed="true"]');
+    if (draft.grade !== g || !on || on.textContent !== lab) fail(p.system + " " + p.grade + " → " + to + " : classe présélectionnée " + (on ? on.textContent : draft.grade) + " au lieu de " + lab);
+    const w = app.querySelector(".chg-warn"); if (!w || !/progression repart de zéro/.test(w.textContent) || !/420 pépites/.test(w.textContent)) fail(p.system + " → " + to + " : avertissement absent ou incomplet : " + (w && w.textContent));
+  }
+  // ce que dit l'avertissement est vrai (setProfile)
+  fresh(PROFS[0][1], { placed: true, tourDone: true, carnet: [{ id: "eq1", d: 1, code: "eq1-1-a", date: today, ok: 0 }], streak: { count: 4, last: today, best: 4 }, a11y: { fs: 1.2, font: 1 }, mineraux: { x: 1 }, badges: { b1: today } });
+  ypSync(state).pts = 420; state.comps = { "eq1:0": { r: [1, 1], n: 2 } }; Engine.placementResult(state, "eq1", true, 1);
+  setProfile({ ...PROFS[3][1] }); /* commence aussi le positionnement */
+  const s = state, bad = [];
+  if (Object.values(s.notions).some((x) => x.placed)) bad.push("notions"); if ((s.carnet || []).length) bad.push("À polir"); if (s.streak.count) bad.push("filon"); if (s.badges && Object.keys(s.badges).length) bad.push("badges"); if (ypSync(s).pts) bad.push("pépites");
+  if (bad.length) fail("changement de pays : gardé alors que l'avertissement dit « repart » : " + bad.join(", "));
+  if (!s.a11y || !s.a11y.font || !s.mineraux || !s.comps || !s.comps["eq1:0"]) fail("changement de pays : réglages, minéraux ou compétences perdus");
+  setProfile({ ...PROFS[0][1] }); if (ypSync(state).pts !== 420) fail("retour dans la classe : pépites non rendues (" + ypSync(state).pts + ")");
+  // même classe, même pays : pas d'avertissement
+  fresh(PROFS[0][1], { placed: true }); draft = { ...state.profile, keepSys: true }; screenLevel(); if (app.querySelector(".chg-warn")) fail("avertissement sans changement");
+  app.querySelector('#grade button[data-v="10"]').click(); if (!app.querySelector(".chg-warn")) fail("changement de classe : avertissement absent");
+});
+
+// ---------- 7. Suisse / France demandé une seule fois au premier lancement (rapport de testeur du 08.12) ----------
+sec("bienv", () => {
+  for (const sys of ["FR", "CH"]) {
+    try { localStorage.clear(); } catch (e) {} state = null; demoPick = null; demoGrade = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 };
+    screenWelcome(); const b = app.querySelector('#dsys button[data-s="' + sys + '"]'); if (!b) { fail("accueil : choix " + sys + " absent"); continue; } b.click(); document.getElementById("go").click();
+    if (app.querySelector("#sys")) fail(sys + " : « Ton école » redemandé après le choix de l'accueil");
+    if (draft.system !== sys) fail(sys + " : pays perdu (" + draft.system + ")");
+    if (sys === "FR" && draft.grade !== 9) fail("France sans classe choisie : " + draft.grade + " présélectionnée au lieu de la 3e");
+    const cp = document.getElementById("chgpays"); if (!cp) { fail(sys + " : lien « Changer de pays » absent"); continue; } cp.click(); if (!app.querySelector("#sys")) fail(sys + " : « Changer de pays » n'ouvre pas le choix");
+    // classe choisie sur l'accueil puis Commencer : pas de « Ton école » non plus
+    state = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 }; screenWelcome(); app.querySelector('#dsys button[data-s="' + sys + '"]').click(); const g = app.querySelector("#dgrade button"); g.click(); document.getElementById("go").click();
+    if (app.querySelector("#sys")) fail(sys + " : « Ton école » redemandé (classe choisie sur l'accueil)");
+  }
+});
+
 //@@SECTIONS@@
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");
