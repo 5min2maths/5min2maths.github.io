@@ -33,10 +33,12 @@ def main():
     o = mesure()
     old = None
     if REF.exists():
-        try:
-            old = json.loads(REF.read_text().split("=", 1)[1].strip().rstrip(";"))
-        except Exception:
-            old = None
+        # 08.12 (/entretien) : la référence est un objet JS à clés non citées (s, n, tot, per) : json.loads échouait toujours et
+        # « --voir » n'affichait rien. On relit les lignes « "profil|notion": empreinte » du bloc per.
+        per = dict((k, int(v)) for k, v in re.findall(r'^\s*("[^"\n]+"):\s*(-?\d+),?\s*$', REF.read_text(), re.M))
+        old = {"per": {json.loads(k): v for k, v in per.items()}} if per else None
+        if old is None:
+            print("référence illisible : %s" % REF.relative_to(ROOT))
     if old:
         ks = sorted(set(old["per"]) | set(o["per"]))
         d = [k for k in ks if old["per"].get(k) != o["per"].get(k)]

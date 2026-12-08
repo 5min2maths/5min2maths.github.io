@@ -498,6 +498,8 @@ Lot.section("niv10", { html: `<main id="app" style="width:360px"></main><pre id=
    (litconv double distributivité, valnum formule du rectangle), dec10 et proptab hors de l'année, formes de 10e (fracrep dans
    Q, aire3 avec disque, solides : pyramide, valnum avec relatifs, litconv deux simples distributivités), mémoire des ctx
    (recentCtx : les 2 dernières questions, avec ou sans ctx), reladd 3 « regrouper » avec des négatifs. */
+/* 08.12 (/entretien) : tirages à graine fixe (faux échec aléatoire « quot-rel » 4 au lieu de 5 sur 60 tirages, 07–08.12) */
+{ let s = 20261208; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; if (typeof R !== "undefined" && R.seed) R.seed(20261208); }
 const out = [], fail = [], ok = (c, m) => (c ? out : fail).push((c ? "ok " : "ÉCHEC ") + m);
 const st = (g) => { const x = Engine.newState({ system: "CH", grade: g, track: "co", minutes: 5 }); Engine.autoInit(x); return x; };
 const txt = (q) => String(q.q || "").replace(/<[^>]+>/g, " ").replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ",");
