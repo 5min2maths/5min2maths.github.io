@@ -2426,9 +2426,17 @@ function nextQuestion(redo) {
   }
   /* 27.11 (n° 27) : question rejouée (Engine.replayNext) : d'autres nombres que la question ratée, la forme la plus proche
      (même contexte si possible) parmi 10 tirages. */
+  /* 08.12 (décision de l'enseignant, 2e série n° 5 : « même forme, nombres plus simples, puis pas à pas ») : MÊME contexte d'abord
+     (tirages à graine, hors mémoire anti-répétition : Engine.make écartait justement le contexte qui vient d'être vu), puis les
+     nombres les plus simples (le moins de chiffres dans l'énoncé), jamais plus de chiffres que la question ratée ; sans la même
+     forme au niveau inférieur, la même forme au niveau de la question ratée, sans plus de chiffres. Le pas à pas reste proposé
+     après une erreur sur cette question. */
   if (!redo && q && session.replayQ && session.replayAt === session.i) {
-    const R = session.replayQ, near = (x) => (x.q === R.q ? -1 : x.ctx && x.ctx === R.ctx ? 1 : 0);
-    for (let k = 0, best = near(q); k < 10 && best < 1; k++) { const c = Engine.make(state, id, level); if (c && near(c) > best) { q = c; best = near(c); } }
+    const R = session.replayQ, nb = (x) => (String(x.q).replace(/<[^>]*>/g, "").match(/\d/g) || []).length, n0 = nb(R),
+      sc = (x) => (x.q === R.q || x.parts ? -1e4 : (x.ctx && x.ctx === R.ctx ? 1e3 : 0) - nb(x) + (nb(x) <= n0 ? 100 : 0));
+    let best = sc(q);
+    for (const lv of [level, R.d]) for (let k = 0; k < 12 && best < 1e3 && lv; k++) { let c = null; try { c = Engine.make(state, id, lv, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best && (lv === level || nb(c) <= n0)) { q = c; best = sc(c); } }
+    for (let k = 0; k < 12 && best >= 1e3; k++) { let c = null; try { c = Engine.make(state, id, q.d, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best) { q = c; best = sc(c); } }
   }
   if (redo) { for (let k = 0; k < 12 && q && q.q === redo.q; k++) q = Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1));
     if (!q || q.q === redo.q) { toast("Pas d'autre version de ce problème pour l'instant : on continue."); session.i++; return nextQuestion(); } }
@@ -2497,7 +2505,7 @@ function nextQuestion(redo) {
          dessous ; une fois par séance ; le total « n sur N » ne change pas. Elle passe avant la remédiation et l'allègement. */
       const replay = !redo && !session.replayUsed && !session.weekly && !session.prep && !session.carnet && !session.ctest && session.fmt !== "auto" && !q.parts && !(res.solved && res.tries === 1)
         && Engine.replayNext(state, session.plan, session.i, id, q.d, kind, session);
-      if (replay) { session.replayWas = session.plan[session.i + 1]; session.plan[session.i + 1] = replay; session.replayUsed = true; session.replayAt = session.i + 1; session.replayQ = { q: q.q, ctx: q.ctx }; }
+      if (replay) { session.replayWas = session.plan[session.i + 1]; session.plan[session.i + 1] = replay; session.replayUsed = true; session.replayAt = session.i + 1; session.replayQ = { q: q.q, ctx: q.ctx, d: q.d }; }
       // Deux échecs de suite : on glisse juste après une question sur une notion de base (une fois par notion et par séance).
       if (!replay && !session.weekly && !session.prep && !session.carnet && sc < 0.5) {
         session.remed = session.remed || new Set();

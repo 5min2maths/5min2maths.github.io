@@ -456,5 +456,35 @@ try { window.scrollTo = () => {}; let charge = 0; window.loadChap = () => { char
 } catch (e) { bad.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok pas encore vu en classe : 4 profils, étiquette seulement après le chapitre en classe, en séance, notions de la classe ; 360 px sans débordement") + "\n" + out.join("\n");
 });
+/* ======== remed (08.12, agent /app, décision de l'enseignant 2e série n° 5) ======== */
+/* Question rejouée après une erreur (élève en grande difficulté, Engine.replayNext) : MÊME forme (ctx) d'abord, nombres plus simples
+   (pas plus de chiffres que la question ratée), jamais la même question ni un problème en parties. Comparaison avec la règle d'avant
+   (10 tirages Engine.make au niveau inférieur, même contexte si possible), sur les notions de 11e et de 4e France.
+   Mesure du 08.12 : même forme 14 → 78 sur 106 (11e), 2 → 19 sur 26 (4e FR) ; pas plus de chiffres 78 → 102, 19 → 26. */
+Lot.section("remed", { html: `<main id="app"></main><pre id="out"></pre>` }, function () {
+const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
+try { window.scrollTo = () => {}; const RQ = renderQuestion; let got = null; renderQuestion = (q) => { got = q; };
+  const nb = (x) => (String(x.q).replace(/<[^>]*>/g, "").match(/\d/g) || []).length;
+  for (const prof of [{ system: "CH", grade: 11, track: "college", minutes: 5 }, { system: "FR", grade: 8, minutes: 5 }]) {
+    state = Engine.newState(prof); Engine.autoInit(state); state.placed = true;
+    let n = 0, av = 0, ap = 0, simple = 0, simpleAv = 0, plus = 0;
+    for (const c of Engine.catalog(prof).filter((c) => c.current && GEN[c.id])) for (const sd of [3, 11]) {
+      const id = c.id; let q0 = null; try { q0 = Engine.make(state, id, 2, sd); } catch (e) {} if (!q0 || q0.parts || !q0.ctx) continue;
+      Object.assign(state.notions[id], { status: "encours", seen: 2, lessonSeen: true, m: 0.3 });
+      /* avant : 10 tirages, même contexte si possible */
+      let qa = Engine.make(state, id, 1); const near = (x) => (x.q === q0.q ? -1 : x.ctx && x.ctx === q0.ctx ? 1 : 0);
+      for (let k = 0, b = near(qa); k < 10 && b < 1; k++) { const x = Engine.make(state, id, 1); if (x && near(x) > b) { qa = x; b = near(x); } }
+      session = { fmt: "mixte", plan: [id + "|2|app", id + "|1|app"], i: 1, score: 0, answered: 1, start: Date.now(), elo0: state.elo.r, ids: new Set(), noLesson: true, replayQ: { q: q0.q, ctx: q0.ctx, d: q0.d }, replayAt: 1 };
+      got = null; nextQuestion(); if (!got) continue; n++;
+      if (qa.ctx === q0.ctx) av++; if (got.ctx === q0.ctx) ap++; if (nb(got) <= nb(q0)) simple++; if (nb(qa) <= nb(q0)) simpleAv++; if (nb(got) > nb(q0)) plus++;
+      ok(got.q !== q0.q && !got.parts, prof.system + prof.grade + " " + id + " : même question ou problème rejoué");
+    }
+    out.push(prof.system + prof.grade + " : " + n + " questions rejouées ; même forme " + av + " → " + ap + " ; pas plus de chiffres " + simpleAv + " → " + simple);
+    ok(n > 15 && ap >= 3 * av && ap >= 0.6 * n && simple >= simpleAv && simple >= 0.9 * n, prof.system + prof.grade + " : même forme " + av + " → " + ap + " sur " + n + ", pas plus de chiffres " + simpleAv + " → " + simple);
+  }
+  renderQuestion = RQ;
+} catch (e) { bad.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok question rejouée : même forme, nombres plus simples") + "\n" + out.join("\n");
+});
 Lot.lance();
 </script>
