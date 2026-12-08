@@ -2466,10 +2466,19 @@ function frDefis(G) {
     return V("Simplifie au maximum la fraction " + M(Fr(n * g, d * g)) + " à l'aide des décompositions en facteurs premiers. Quel est le dénominateur obtenu ?", d, M(n * g + " = " + fac(n * g)) + " et " + M(d * g + " = " + fac(d * g)) + " ; on simplifie par les facteurs communs (" + M(g + " = " + fac(g)) + ") : " + M(Fr(n * g, d * g) + " = " + Fr(n, d)) + ".", "simplifier-premiers", [GR("Plus grand facteur commun au numérateur et au dénominateur ?", g, M(g) + ".")], [TR(n, "On demande le dénominateur.")]); };
   const bouquets = () => { const g = pk([6, 8, 9, 10, 12, 14, 15, 18, 21, 24]), a = ri(5, 40), b = ri(5, 40), t = pk([0, 1]); if (gcd(a, b) !== 1 || a === b) return null; const R1 = g * a, T1 = g * b;
     return V("Un fleuriste a " + R1 + " roses et " + T1 + " tulipes. Il veut réaliser le plus grand nombre possible de bouquets identiques en utilisant toutes les fleurs. " + (t ? "Combien de roses y aura-t-il dans chaque bouquet ?" : "Combien de bouquets réalisera-t-il ?"), t ? a : g, M(R1 + " = " + fac(R1)) + " et " + M(T1 + " = " + fac(T1)) + " ; le plus grand diviseur commun est " + M(g) + " : " + g + " bouquets de " + a + " roses et " + b + " tulipes.", "bouquets", [GR("Plus grand nombre de bouquets ?", g, M(g) + ".")], [TR(t ? g : a, t ? "C'est le nombre de bouquets." : "C'est le nombre de roses par bouquet."), TR(R1 + T1, "Le nombre de bouquets divise les deux nombres de fleurs.")]); };
-  add("premiers", 1, [gen("premiers", 1, "compter-premiers", /Combien y a-t-il de nombres premiers/), gen("premiers", 1, "premier-voisin", /nombre premier strictement/), estPremier(1), gen("premiers", 2, "petit-facteur", /plus petit facteur premier/), simpPrem(1)]);
-  add("premiers", 2, [gen("premiers", 2, "petit-facteur", /plus petit facteur premier/), gen("premiers", 2, "exposant", /exposant/), gen("premiers", 2, "grand-facteur", /plus grand facteur premier/), fracEg(2), estPremier(2)]);
-  add("premiers", 3, [gen("premiers", 3, "recompose", /a pour décomposition/), gen("premiers", 3, "nb-facteurs", /Combien (de nombres premiers différents|de facteurs)/), simpPrem(3), bouquets, estPremier(2)]);
-  T4.premiers = [["Reconnaître les nombres premiers (inférieurs à 100)", ["compter-premiers", "premier-voisin", "est-premier"]], ["Décomposer en produit de facteurs premiers", ["petit-facteur", "exposant", "grand-facteur", "recompose", "nb-facteurs"]], ["Utiliser la décomposition (fractions égales, simplifier, problèmes)", ["fractions-egales", "simplifier-premiers", "bouquets"]]];
+  /* 08.12 (/contenu, compétences France, 4e.NC.21 « problèmes de divisibilité et de nombre premier » : bouquets seuls jusqu'ici) */
+  const sachets = (lv) => () => { const PR = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31], p = pk(lv === 1 ? [3, 5, 7] : lv === 2 ? [7, 11] : [11, 13, 17]), qs = PR.filter((q) => q >= p && p * q <= (lv === 1 ? 99 : lv === 2 ? 200 : 400)), q = pk(qs), n = p * q;
+    if (!q || (lv > 1 && q === p)) return null; const o = pk([["billes", "sachets", "Léa"], ["photos", "pages d'un album", "Hugo"], ["bonbons", "paquets", "Inès"]]);
+    return V(o[2] + " a " + n + " " + o[0] + ". " + (o[1] === "pages d'un album" ? "Il" : "Elle") + " veut les répartir " + (o[1] === "pages d'un album" ? "sur les " : "dans des ") + o[1] + " qui en contiennent tous le même nombre, sans qu'il en reste, avec au moins 2 " + o[0] + " par " + (o[1] === "pages d'un album" ? "page" : o[1].slice(0, -1)) + " et au moins 2 " + o[1].split(" ")[0] + ". Quel est le plus petit nombre de " + o[0] + " possible par " + (o[1] === "pages d'un album" ? "page" : o[1].slice(0, -1)) + " ?", p,
+      M(n + " = " + p + " \\times " + q) + " : " + n + (p === 3 ? " n'est pas divisible par 2" : " n'est divisible par aucun des nombres premiers " + PR.filter((x) => x < p).slice(0, -1).join(", ") + " et " + PR.filter((x) => x < p).slice(-1)[0]) + " ; son plus petit diviseur autre que 1 est le nombre premier " + p + ".", "pb-sachets",
+      [GR(n + " est-il pair (1 : oui ; 2 : non) ?", 2, n + " est impair : pas de groupes de 2.")], [TR(q, "C'est le nombre de " + o[1].split(" ")[0] + " ; on demande le nombre par " + (o[1] === "pages d'un album" ? "page" : o[1].slice(0, -1)) + "."), TR(2, n + " est impair.")]); };
+  const rectPlant = (lv) => () => { const P = lv === 2 ? [53, 59, 61, 67, 71, 73, 79, 83, 89, 97] : [101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157], C = lv === 2 ? [51, 57, 63, 69, 77, 81, 87, 91, 93, 95, 99] : [119, 121, 133, 143, 161, 169, 187, 117, 153], p = pk(P), cs = sh(C).slice(0, 3);
+    const opts = sh([[M(p), true]].concat(cs.map((c) => [M(c), false, M(c + " = " + fac(c)) + " : on peut faire un rectangle."])));
+    return choose("Un jardinier veut planter ses salades en rectangle : au moins 2 rangées, toutes avec le même nombre de salades (au moins 2 par rangée), sans salade en trop. Pour lequel de ces nombres de salades est-ce impossible ?", opts, p + " est premier : ses seuls diviseurs sont 1 et " + p + ", on ne peut faire qu'une seule rangée.", "pb-rectangle"); };
+  add("premiers", 1, [gen("premiers", 1, "compter-premiers", /Combien y a-t-il de nombres premiers/), gen("premiers", 1, "premier-voisin", /nombre premier strictement/), estPremier(1), gen("premiers", 2, "petit-facteur", /plus petit facteur premier/), simpPrem(1), sachets(1)]);
+  add("premiers", 2, [gen("premiers", 2, "petit-facteur", /plus petit facteur premier/), gen("premiers", 2, "exposant", /exposant/), gen("premiers", 2, "grand-facteur", /plus grand facteur premier/), fracEg(2), estPremier(2), sachets(2), rectPlant(2)]);
+  add("premiers", 3, [gen("premiers", 3, "recompose", /a pour décomposition/), gen("premiers", 3, "nb-facteurs", /Combien (de nombres premiers différents|de facteurs)/), simpPrem(3), bouquets, estPremier(2), sachets(3), rectPlant(3)]);
+  T4.premiers = [["Reconnaître les nombres premiers (inférieurs à 100)", ["compter-premiers", "premier-voisin", "est-premier"]], ["Décomposer en produit de facteurs premiers", ["petit-facteur", "exposant", "grand-facteur", "recompose", "nb-facteurs"]], ["Utiliser la décomposition (fractions égales, simplifier, problèmes)", ["fractions-egales", "simplifier-premiers", "bouquets", "pb-sachets", "pb-rectangle"]]];
   C4.premiers = ["Compter les nombres premiers, premier voisin, lequel est premier, plus petit facteur premier, simplifier", "Plus petit facteur, exposant, plus grand facteur premier, fractions égales, lequel est premier (< 100)", "Retrouver le nombre, nombre de facteurs, simplifier 140/135, bouquets, nombre premier"];
 
   /* ---------- carres (4e.NC.04, 05) ---------- */
@@ -2682,7 +2691,23 @@ function frDefis(G) {
     if (t === 1) { const d = ri(4, 30); return VR("La longueur d'un cercle est proportionnelle à son diamètre : " + M("L = \\pi \\times d") + ". Calcule la longueur d'un cercle de diamètre " + M(d + U("cm")) + ", arrondie au dixième.", Math.PI * d, 0.1, M("L = \\pi \\times " + d + " \\approx " + N(+(Math.PI * d).toFixed(1))) + " cm.", "formule-prop", [], [TR(2 * Math.PI * d, "Ici on utilise le diamètre : L = π × d.")]); }
     if (t === 2) { const v = pk([4, 5, 12, 15, 18, 80, 90]), h = pk([0.5, 1.5, 2.5, 0.25, 3]); return V("À vitesse constante, la distance parcourue est proportionnelle à la durée : " + M("d = " + v + " \\times t") + " (" + M("d") + " en km, " + M("t") + " en h). Quelle distance est parcourue en " + M(N(h) + U("h")) + " ?", r6(v * h), M("d = " + v + " \\times " + N(h) + " = " + N(r6(v * h))) + " km.", "formule-prop", [], [TR(r6(v / h), "d = v × t.")]); }
     const P = pk([24, 36, 40, 60, 72]), a = pk([30, 45, 60, 90, 120, 180]); return V("Sur un cercle de périmètre " + M(P + U("cm")) + ", la longueur d'un arc est proportionnelle à l'angle au centre. Quelle est la longueur de l'arc intercepté par un angle au centre de " + M(a + "°") + " (en cm) ?", r6((P * a) / 360), "360° correspondent à " + P + " cm : " + M(P + " \\times " + Fr(a, 360) + " = " + N(r6((P * a) / 360))) + " cm.", "formule-prop", [], [TR(r6((360 * a) / P), "L'arc est la fraction " + a + "/360 du périmètre.")]); };
-  reprise("prop", { 1: [briques(1)], 2: [briques(2), formProp], 3: [formProp, briques(2)] }, [["Quatrième proportionnelle (procédure au choix)", ["briques"]], ["Formules de proportionnalité (loi d'Ohm, cercle, vitesse, arc)", ["formule-prop"]]]);
+  /* 08.12 (/contenu, compétences France, 4e.PF.03 « utiliser une formule liant deux grandeurs » : une seule forme jusqu'ici) :
+     formule y = k × x lue à l'envers (grandeur de départ) et coefficient k retrouvé à partir d'un couple de valeurs */
+  const FK4 = [["Le prix " + M("P") + " (en €) d'un tissu est proportionnel à sa longueur", "\\ell", "m", "€", "quelle longueur de tissu", "de tissu", [3, 4, 6, 8, 9, 12], [2.5, 4.5, 7.5, 12.5], "P"],
+    ["Le prix " + M("P") + " (en €) de pommes vendues au poids est proportionnel à leur masse", "m", "kg", "€", "quelle masse de pommes", "de pommes", [2, 3, 4], [2.5, 3.5, 1.5, 2.4], "P"],
+    ["Le prix " + M("P") + " (en €) payé à la pompe est proportionnel au volume de carburant", "V", "L", "€", "quel volume de carburant", "de carburant", [2], [1.8, 1.9, 1.75, 1.85], "P"],
+    ["Le volume " + M("V") + " (en L) d'eau qui coule d'un robinet est proportionnel à la durée", "t", "min", "L", "quelle durée d'écoulement", "d'écoulement", [6, 8, 12, 15], [7.5, 2.5, 4.5], "V"]];
+  const formAnte = (lv) => () => { const o = pk(FK4), k = lv === 1 ? pk(o[6]) : pk(o[7]), x = lv === 1 ? ri(3, 15) : ri(12, 95) / 10, y = r6(k * x), v = o[1], Y = o[8];
+    if (lv === 1 && (x === k || x === 1)) return null; if (lv > 1 && (x === Math.round(x) || String(y).split(".")[1] && String(y).split(".")[1].length > 2)) return null;
+    if (lv === 3 && R.rand() < 0.5) { const d = ri(35, 95), L = Math.round(Math.PI * d); return VR("Le périmètre " + M("L") + " d'un cercle est proportionnel à son diamètre " + M("d") + " : " + M("L = \\pi \\times d") + ". Une roue de vélo a un périmètre de " + M(N(L) + U("cm")) + ". Quel est son diamètre (en cm, arrondi à l'unité) ?", L / Math.PI, 1,
+      M("d = \\frac{L}{\\pi} = \\frac{" + N(L) + "}{\\pi} \\approx " + Math.round(L / Math.PI)) + " cm.", "formule-antecedent", [GR("Par quelle opération passe-t-on de L à d (1 : × π ; 2 : ÷ π) ?", 2, "On divise par " + M("\\pi") + ".")], [TR(L * Math.PI, "On cherche d : on divise L par π."), TR(L / (2 * Math.PI), "C'est le diamètre, pas le rayon : L = π × d.")]); }
+    return V(o[0] + " " + M(v) + " (en " + o[2] + ") : " + M(Y + " = " + N(k) + " \\times " + v) + ". Pour " + M(Y + " = " + N(y)) + " " + o[3] + ", " + o[4] + " a-t-on (en " + o[2] + ") ?", x,
+      M(N(y) + " = " + N(k) + " \\times " + v) + ", donc " + M(v + " = " + N(y) + " \\div " + N(k) + " = " + N(x)) + " " + o[2] + ".", "formule-antecedent", [GR("Quelle opération fait-on (1 : " + N(y) + " × " + N(k) + " ; 2 : " + N(y) + " ÷ " + N(k) + ") ?", 2, "On cherche le facteur inconnu : on divise.")], [TR(r6(y * k), "On connaît " + Y + " : on divise par le coefficient.")]); };
+  const formCoef = (lv) => () => { const o = pk(FK4), k = lv === 1 ? pk(o[6]) : pk(o[7]), x = lv === 1 ? ri(3, 9) : lv === 2 ? ri(2, 6) : ri(12, 48) / 10, y = r6(k * x), v = o[1], Y = o[8];
+    if (x === k || (lv === 3 && x === Math.round(x)) || String(y).split(".")[1] && String(y).split(".")[1].length > 2) return null;
+    return V(o[0] + " " + M(v) + " (en " + o[2] + ") ; on note " + M(Y + " = k \\times " + v) + ". Pour " + M(N(x) + U(o[2])) + " " + o[5] + ", on a " + M(Y + " = " + N(y)) + " " + o[3] + ". Quelle est la valeur du coefficient " + M("k") + " ?", k,
+      M("k = \\frac{" + Y + "}{" + v + "} = \\frac{" + N(y) + "}{" + N(x) + "} = " + N(k)) + " : c'est la valeur de " + M(Y) + " pour 1 " + o[2] + ".", "formule-coef", [GR("Valeur de " + Y + " pour 1 " + o[2] + " ?", k, M(N(y) + " \\div " + N(x) + " = " + N(k)) + ".")], [TR(r6(x / y), "k = " + Y + " ÷ " + v.replace("\\", "") + ", pas l'inverse."), TR(r6(y - x), "La relation est multiplicative.")]); };
+  reprise("prop", { 1: [briques(1), formAnte(1), formCoef(1)], 2: [briques(2), formProp, formAnte(2), formCoef(2)], 3: [formProp, briques(2), formAnte(3), formCoef(3)] }, [["Quatrième proportionnelle (procédure au choix)", ["briques"]], ["Formules de proportionnalité (loi d'Ohm, cercle, vitesse, arc)", ["formule-prop", "formule-antecedent", "formule-coef"]]]);
   /* litelab (4e.PF.05 : formule de la dépendance de deux grandeurs) */
   const aireRest = () => { const L = ri(12, 30), l = ri(8, L - 2), k = pk([4, 2]);
     return QE("On enlève " + (k === 4 ? "quatre carrés de côté " + M("x") + " (en cm) aux quatre coins" : "deux carrés de côté " + M("x") + " (en cm) à deux coins") + " d'un rectangle de " + M(L + U("cm")) + " sur " + M(l + U("cm")) + ". Exprime l'aire de la figure restante en fonction de " + M("x") + ".", L * l + "-" + k + "x^2", "Aire du rectangle " + M(L + " \\times " + l + " = " + L * l) + " ; on retire " + k + " carrés d'aire " + M("x^2") + " : " + M(L * l + " - " + k + "x^2") + ".", "aire-restante", "reduced"); };
@@ -2764,6 +2789,49 @@ function frDefis(G) {
   T4.ratio = [["Écrire, simplifier un ratio ; recette", ["simplifier", "recette", "melange"]], ["Partager selon un ratio (deux ou trois parts)", ["partage", "trois", "ages"]], ["Une part, un écart ou une fraction connus", ["partconnue", "ecart", "fraction"]]];
   C4.ratio = ["Recette, partager selon 2 : 5, simplifier 12 : 42, une part connue", "Une part connue, gain partagé, trois parts, ratio simplifié", "Écart entre deux parts, mélange de peinture, fraction d'un total, trois parts"];
 
+  /* ---------- liens compétence → formes, 4e (08.12, /contenu, vision par compétence, phase 1 France ; rapport
+     tools/archive/contenu_competences_fr_08-12.md) : chaque attendu de 4e qui partage une notion avec un autre ne tire que les formes
+     (ctx) qui le concernent (REF_FR.f) ; Q = notions ajoutées à un attendu ; [] = notion rattachée par le référentiel dont aucune forme
+     ne travaille l'attendu. Les entrées de 4e déjà écrites dans src/ref_formes.js (REF_FORMES.FR : NC.01–17, DP.04) y restent.
+     EG.07 (écrire un protocole de construction) : seulement le contrôle d'un angle droit ; les calculs (Thalès, Pythagore, cosinus)
+     vont à EG.10 (déterminer des grandeurs) et les raisonnements (réciproques, erreurs) à EG.11. ---------- */
+  if (typeof REF_FR !== "undefined") {
+    const F = {
+      "4e.NC.07": { sci: ["comparer"] },
+      "4e.NC.10": { sci: ["cheveu", "virus", "bacterie", "dist", "coeur"] },
+      "4e.NC.13": { fracmul: ["inverse", "produit", "entierx", "parentier", "division", "erreur", "signes", "priofrac", "parendiv", "etagee"] },
+      "4e.NC.14": { fracmul: ["cantine", "velo", "sentier", "bouteilles", "recette", "ruban", "heritage"] },
+      "4e.NC.16": { pyth: ["hyp", "cath", "hyp-arrondi", "cath-arrondi"], pythfig: ["diag-carre", "haut-equi", "diag-cube", "isocele", "losange"], carres: ["perim-carre", "aire", "potager"], racenc: ["racine-aire"], agrand: ["aire-racine"] },
+      "4e.NC.18": { premiers: ["compter-premiers", "est-premier", "premier-voisin"] },
+      "4e.NC.19": { premiers: ["petit-facteur", "exposant", "grand-facteur", "recompose", "nb-facteurs"] },
+      "4e.NC.20": { premiers: ["fractions-egales", "simplifier-premiers"], fracsimp: ["simplifier-premiers", "fractions-egales", "egales-croix", "simplifier3", "chaine", "compter"] },
+      "4e.NC.21": { premiers: ["bouquets", "pb-sachets", "pb-rectangle"] },
+      "4e.NC.24": { progcalc: ["prouver-egal", "prouver-constant", "expression"] },
+      "4e.NC.25": { progcalc: ["equation", "remonter", "retrouver-etape"] },
+      "4e.DP.03": { proba: ["issues-compte", "issues", "echelle-proba2", "complement"] },
+      "4e.DP.05": { proba: ["ampoules", "mot", "de-mult3", "de-premier", "de-sup4", "cible", "osselet", "erreur"] },
+      "4e.DP.06": { proba: ["echelle-proba2", "osselet", "contraire4"] },
+      "4e.DP.07": { proba: ["chance-comparer", "cible", "complement", "tombola"] },
+      "4e.PF.01": { prop: ["graphique-prop", "nuage-coef", "nuage-intrus"] },
+      "4e.PF.02": { prop: ["briques", "pdt", "pommes35", "recette", "inverse"] },
+      "4e.PF.03": { prop: ["formule-prop", "formule-antecedent", "formule-coef"] },
+      "4e.PF.04": { prop: [], agrand: ["coef-photo", "coef-copie", "coef-rect", "longueur-k", "longueur-frac", "proportion", "perimetre-k"], thales4e: ["MN", "AN", "MB", "NC", "charpente", "chevalet", "echelle-double", "perimetre"] },
+      "4e.PF.06": { lectgraph: ["lg-prop", "lg-depart", "lg-duree"] },
+      "4e.PF.07": { lectgraph: ["lg-y", "lg-depart", "lg-x", "lg-max-t", "lg-max", "lg-duree", "lg-prop"] },
+      "4e.EG.01": { agrand: ["coef-photo", "coef-copie", "coef-rect", "aire-racine", "longueur-k", "longueur-frac", "proportion", "perimetre-k", "aire-agr", "aire-coef", "volume-agr"] },
+      "4e.EG.03": { symetries: ["transl-conserve", "transl-para", "translation"] },
+      "4e.EG.08": { symetries: ["translation", "transl-ab", "transl-para"] },
+      "4e.EG.04": { repere: ["pave3d", "demi-unite", "pave3d-centre", "milieu-lu"] },
+      "4e.EG.05": { repere: ["pave3d", "pave3d-centre", "pave3d-dedans"] },
+      "4e.EG.07": { thales4e: [], cos4e: [], pyth: [], pythrec: ["cadre", "menuisier", "etagere"] },
+      "4e.EG.10": { symetries: ["transl-conserve", "demi-tour-perimetre", "demi-tour-angle"], thales4e: ["MN", "AN", "MB", "NC", "charpente", "chevalet", "echelle-double", "egalites", "rapport", "equation", "reciproque", "erreur", "perimetre"], cos4e: ["rapport", "adjacent", "angle", "cos-60", "hypotenuse", "quel-rapport", "angle-pb", "echelle", "rampe", "tapis", "toboggan", "deux-etapes", "erreur", "isocele"], pyth: ["hyp", "cath", "parc", "terrain", "toboggan", "rampe", "hyp-arrondi", "echelle", "cerfvolant", "mat", "cath-arrondi", "erreur", "perimetre", "carrecercle"], pythfig: ["ecran", "rect", "portail", "diag-carre", "isocele", "haut-equi", "losange", "pave", "diag-cube", "conehaut", "pyrhaut", "conegen", "louvre"], pythrec: ["somme", "ecart", "decimaux", "racines", "compter", "lequel-rectangle", "trouverx", "repere"] },
+      "4e.EG.11": { thales4e: ["reciproque", "erreur", "egalites"], pythrec: ["lequel-rectangle", "compter", "etagere"], pyth: ["erreur"], cos4e: ["erreur", "quel-rapport"] },
+    };
+    const Q = { "4e.NC.07": ["sci"], "4e.NC.10": ["sci"], "4e.NC.14": ["fracmul"], "4e.NC.24": ["progcalc"], "4e.EG.10": ["thales4e", "cos4e", "pyth", "pythfig", "pythrec"], "4e.EG.11": ["thales4e", "pythrec", "pyth", "cos4e"] };
+    REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
+    REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
+  }
+  /* fin liens 4e */
   /* ---------- registres : niveaux de 4e (VARX), TECH et COMPS de 4e (accesseurs) ; notions retirées du catalogue de 4e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 8: ["cercthales", "milieux"] }); /* droite des milieux : programme 2026 de 4e ; cercle de Thalès et tangente : hors programme 2019 ; ratio remis le 04.12 après-midi (programme 2020) */
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 4e (remobilisation, prérequis) sans
