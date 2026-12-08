@@ -32,7 +32,8 @@ const VRAI_CHECK = (() => {
     /* 2. grandeurs négatives ou nulles dans l'énoncé */
     RE_NEG.lastIndex = 0;
     while ((m = RE_NEG.exec(all))) add("grandeur négative", all.slice(Math.max(0, m.index - 40), m.index + 30));
-    if ((m = RE_ZERO.exec(all))) add("grandeur nulle", all.slice(Math.max(0, m.index - 40), m.index + 30));
+    /* 08.12 (/entretien, fusion histoires-365) : prix promotionnel « à 0 CHF (au lieu de 600 CHF) » = le sujet de la question curieuse, voulu */
+    if ((m = RE_ZERO.exec(all)) && !/^\s*\(au lieu de/.test(all.slice(m.index + m[0].length))) add("grandeur nulle", all.slice(Math.max(0, m.index - 40), m.index + 30));
     /* 3. triangles : inégalité triangulaire stricte, hypoténuse la plus longue */
     if (/triangle/i.test(all)) {
       const seg = {}; RE_SEG.lastIndex = 0;
@@ -67,7 +68,7 @@ const VRAI_CHECK = (() => {
         break;
       }
       if (COUNT.test(ask) && !/en moyenne|par personne|par élève|environ/i.test(ask) && (!Number.isInteger(+(+v).toFixed(9)) || v < 0)) add("effectif non entier", ask.slice(0, 120) + " → " + v);
-      if (POSQ.test(ask) && !/combien de ces|altitude|image|nombre|terme|déterminant|paramètre|variation|écart|différence|baisse|diminu|gagn|perd|économ|bénéfice|évolution|perte|change|algébrique|coordonn|abscisse|ordonnée|pente|taux|dérivée|vitesse|signe/i.test(ask) && v <= 0 && !/[a-z] ?=|f\(|équation|valeur de x/i.test(ask)) add("grandeur ≤ 0 attendue", ask.slice(0, 120) + " → " + v);
+      if (POSQ.test(ask) && !/10ⁿ|exposant|combien de ces|altitude|image|nombre|terme|déterminant|paramètre|variation|écart|différence|baisse|diminu|gagn|perd|économ|bénéfice|évolution|perte|change|algébrique|coordonn|abscisse|ordonnée|pente|taux|dérivée|vitesse|signe/i.test(ask) && v <= 0 && !/[a-z] ?=|f\(|équation|valeur de x/i.test(ask)) add("grandeur ≤ 0 attendue", ask.slice(0, 120) + " → " + v);
     }
     /* 5. montants, pourcentages, contextes */
     if ((m = new RegExp("(\\d+,\\d{3,}) ?(CHF|€|francs|euros)").exec(all))) add("montant à 3 décimales", m[0]);
@@ -110,7 +111,7 @@ const VRAI_CHECK = (() => {
       if ((m = /(^|[^\p{L}])(de|que) (?:[AEIOUÉÈ]|Y(?=[^aeiouyéèêëîïôûù]))[a-zàâçéèêëîïôûù]+/u.exec(t) /* 26.11 (revue p6, n° 14) : « de Yanis » sans élision */)) add("élision manquante", t.slice(Math.max(0, m.index - 20), m.index + 30));
       /* 26.11 soir : élision devant un nom commun ou un pronom (« combien de heures », « que il ») ; h aspiré non listé (« de hauteur ») */
       if ((m = /(?<![\p{L}'’])(de|que|ne|se|je|me|te|jusque|lorsque|puisque|le|la) (?=(?:heures?|habitants?|années?|élèves?|enfants?|euros?|œufs?|arbres?|amis?|entrées?|ordinateurs?|abonnés?|images?|unités?|objets?|exercices?|issues?|angles?|arêtes?|étages?|essais?|oranges?|ampoules?|abricots?|avions?|ans|eau|il|ils|elle|elles|on|abord|autres?|essence|argent|huile|herbe|hiver|hôtel|été|automne|aire|axe|intervalle|ensemble|équation|expression|inconnue|entier)(?![\p{L}]))/iu.exec(t))) add("élision manquante", t.slice(Math.max(0, m.index - 20), m.index + 30));
-      if ((m = /\bun\(e\)|\bil ou elle\b|\bde le\b|\bà le\b|\bde les\b|\bà les\b/i.exec(t)) || (m = /\((?:elle|il|e|es|elles)\)/.exec(t))) /* 26.11 : « économise-t-il (elle) », « Un(e) » (minuscules : P_N(E) n'est pas visé) */ add("formulation", t.slice(Math.max(0, m.index - 30), m.index + 30));
+      if ((m = /\bun\(e\)|\bil ou elle\b|\bde le\b|\bà le\b|\bde les\b(?!\s+[a-zàâéèêîôûç]+(?:er|ir|re|oir)\b)|\bà les\b(?!\s+[a-zàâéèêîôûç]+(?:er|ir|re|oir)\b)/i.exec(t)) || (m = /\((?:elle|il|e|es|elles)\)/.exec(t))) /* 26.11 : « économise-t-il (elle) », « Un(e) » (minuscules : P_N(E) n'est pas visé) */ add("formulation", t.slice(Math.max(0, m.index - 30), m.index + 30));
       if ((m = /(?<![\p{L}])(\p{L}{2,}) \1(?![\p{L}])/iu.exec(t)) && !/^(nous|vous|très|bien|plus|tout|fois|pmatrix|cases|array)$/i.test(m[1])) add("mot doublé", t.slice(Math.max(0, m.index - 20), m.index + 30));
       if ((m = /(?<![\d,'.]|[-−] )1 (?!vers|dans|sous|sans|cases|succès|fois|mois|pas|bras|prix|poids|choix|cours|jus|repas|bus|os|puits|corps|temps|nez|croix|voix|noix|riz|pays|souris|tapis|parcours|colis|dés\b)([a-zéèêàç]{3,}s)\b/.exec(t)) && !/sur 1 |1 sur /.test(t.slice(Math.max(0, m.index - 4), m.index + 6))) add("accord après 1", t.slice(Math.max(0, m.index - 20), m.index + 30));
     }
