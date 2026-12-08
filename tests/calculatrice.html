@@ -46,6 +46,49 @@ const S = (q, inp) => checkAnswer(q.spec, inp).status;
   ok(!U("\\(288\\) dm³", 288, "Quel est son volume, en hL ?").spec.unit, "unités : consigne « en hL » ignorée");
   ok(U("volume : \\(288\\) dm³", 288, "Quel est son volume, en litres ?").spec.unit === "l" && S(U("\\(288\\) dm³", 288, "en litres"), "288 L") === "correct", "unités : dm³ = L refusé");
   ok(S(U("\\(45°\\)", 45), "45°") === "correct" && S(U("\\(45°\\)", 45), "45 degrés") === "correct", "unités : degrés refusés"); }
+/* 0 quinquies. 08.12 (commentaire de l'auteur sur cur-pise-kvq, 4e Collège : « touches cos, sin etc. ») : trigonométrie en degrés,
+   calcul permis → rangée sin, cos, tan, sin⁻¹, cos⁻¹, tan⁻¹ (spec.trigKeys), angles en degrés ; jamais pour une valeur exacte,
+   jamais hors trigonométrie ; sans trigKeys, sin reste en radians (dérivation, 3e Collège). Trésors cachés : cur-pise et les autres. */
+{ const D = Math.PI / 180, E = (src, o) => Expr.evaluate(Expr.parse(src, o)), near = (a, b) => Math.abs(a - b) < 1e-9;
+  ok(near(E("sin(30)", { deg: true }), 0.5) && near(E("cos(60°)", { deg: true }), 0.5) && near(E("tan(45)", { deg: true }), 1), "trigo : degrés mal lus");
+  ok(near(E("sin⁻¹(0,5)", { deg: true }), 30) && near(E("cos⁻¹(0,5)", { deg: true }), 60) && near(E("tan⁻¹(1)", { deg: true }), 45) && near(E("arcsin(1)", { deg: true }), 90), "trigo : réciproques en degrés");
+  ok(near(E("sin(30)"), Math.sin(30)) && near(E("asin(0,5)"), Math.PI / 6), "trigo : sans degrés, radians (comme avant)");
+  ok(/\\sin\^\{-1\}/.test(Expr.tex(Expr.parse("sin⁻¹(0,5)"))) && /\^\{\\circ\}/.test(Expr.tex(Expr.parse("sin(30)", { deg: true }))), "trigo : aperçu TeX");
+  /* question de trigonométrie (corrigé en degrés) : touches et calcul tapé ; valeur exacte : rien */
+  const tq = (sol, v, txt, id, x) => Engine.finalize(st(12), id || "trigo", { q: txt || "Hypoténuse 10 cm, angle 35°. Calcule le côté opposé (au centième).", sol, spec: Object.assign({ kind: "value", value: v, round: 0.01 }, x || {}) });
+  const q1 = tq("\\(10 \\cdot \\sin 35° \\approx 5{,}74\\) cm.", 10 * Math.sin(35 * D));
+  ok(q1.spec.trigKeys && !q1.spec.final, "trigo : pas de trigKeys");
+  ok(typeof keysFor !== "function" || ["sin(|)", "cos(|)", "tan(|)", "sin⁻¹(|)", "cos⁻¹(|)", "tan⁻¹(|)"].every((k) => keysFor(q1.spec).includes('data-k="' + k + '"')), "trigo : touches absentes du pavé");
+  ok(typeof kpMode !== "function" || /angles en degrés/.test(kpMode(q1.spec)), "trigo : « angles en degrés » non dit");
+  ok(S(q1, "10*sin(35)") === "correct" && S(q1, "10sin(35°)") === "correct" && S(q1, "5,74") === "correct" && S(q1, "10*cos(35)") === "wrong", "trigo : calcul tapé en degrés (" + S(q1, "10*sin(35)") + ")");
+  const q2 = tq("\\(\\tan \\alpha = \\frac{3}{4}\\), \\(\\alpha \\approx 36{,}87°\\).", Math.atan(0.75) / D, "Pente : 3 m de montée pour 4 m. Angle (au centième) ?");
+  ok(q2.spec.trigKeys && S(q2, "tan⁻¹(3/4)") === "correct", "trigo : tan⁻¹(3/4) refusé");
+  ok(!tq("\\(\\sin 60° = \\frac{\\sqrt{3}}{2}\\)", Math.sqrt(3) / 2, "Donne la valeur exacte de sin 60°.", "trigexact", { round: 0 }).spec.trigKeys, "trigo : touches pour une valeur exacte");
+  ok(!tq("\\(\\sin 60° \\cdot 8 = 4\\sqrt{3}\\)", 4 * Math.sqrt(3), "", "trigo", { radical: true, round: 0 }).spec.trigKeys, "trigo : touches pour une racine attendue");
+  ok(!Engine.finalize(st(12), "prop", { q: "Prix de 3 kg ?", sol: "\\(3 \\cdot 2 = 6\\) CHF.", spec: { kind: "value", value: 6 } }).spec.trigKeys, "trigo : touches hors trigonométrie");
+  ok(!Engine.finalize(st(15), "derivth", { q: "Dérive \\(\\sin(x)\\).", sol: "\\(\\cos(x)\\)", spec: { kind: "expr", expr: "cos(x)" } }).spec.trigKeys, "trigo : degrés dans une dérivée (radians)");
+  /* tirages réels : trigo (1re Collège, MP 1re, 3e France) → touches ; trigcercle, trigrel → jamais (résultat exigé) */
+  let n = 0, mal = [];
+  for (const [p, ids] of [[st(12), ["trigo"]], [st(12, "mp"), ["trigo"]], [{ profile: { system: "FR", grade: 9 } }, ["trigo"]], [st(13), ["sinlaw", "trigcercle", "trigrel"]]]) for (const id of ids) for (let d = 1; d <= 4; d++) for (let k = 1; k <= 6; k++) {
+    let q; try { q = Engine.finalize(p, id, Engine.build(id, d, k * 101 + d, p.profile)); } catch (e) { continue; } if (!q) continue;
+    for (const sp of [q.spec, ...(q.parts || []).map((x) => x.spec)]) { if (!sp || sp.kind !== "value") continue;
+      if (/trigcercle|trigrel/.test(id) && sp.trigKeys) mal.push(id + " " + d + " : touches sur un résultat exigé");
+      if (sp.trigKeys) { n++; if (sp.final || sp.exact || sp.radical) mal.push(id + " " + d + " : touches et résultat exigé"); } } }
+  window.__trigN = n; ok(n > 50 && !mal.length, "trigo : tirages (" + n + " avec touches) " + mal.slice(0, 3).join(" | "));
+  /* trésors cachés : cur-pise (tour de Pise) a les touches, et « 56 · sin(5,5) » est accepté ; un trésor sans trigonométrie : non */
+  if (typeof screenCurious === "function" && typeof CURIEUX !== "undefined") {
+    window.scrollTo = () => {}; const app0 = document.getElementById("app") || document.body.appendChild(Object.assign(document.createElement("main"), { id: "app" }));
+    state = Engine.newState({ system: "CH", grade: 15, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+    const pise = Curieux.fromCode("cur-pise-kvq"); screenCurious(pise, () => 0);
+    const kp = document.getElementById("kp"); ok(kp && kp.querySelector('[data-k="sin(|)"]') && kp.querySelector('[data-k="tan⁻¹(|)"]'), "cur-pise-kvq : pas de touche sin au pavé");
+    const H = pise.q.match(/hauteur \\\(([\d{},]+)/), A = pise.q.match(/de \\\(([\d{},]+)°/);
+    const h = H && H[1].replace(/[{}]/g, ""), a = A && A[1].replace(/[{}]/g, "");
+    const sp = { kind: "value", value: pise.calc.value, round: pise.calc.round, trigKeys: true };
+    ok(h && a && checkAnswer(sp, h + "*sin(" + a + ")").status === "correct", "cur-pise-kvq : « " + h + "*sin(" + a + ") » refusé");
+    for (const k of ["nuages", "pente100", "cerfvolant", "echelle75"]) { screenCurious(Curieux.build(k, 7), () => 0); ok(document.querySelector('#kp [data-k="sin(|)"]'), "trésor " + k + " : pas de touches trigo"); }
+    screenCurious(Curieux.build("soldes", 7), () => 0); ok(!document.querySelector('#kp [data-k="sin(|)"]'), "trésor soldes : touches trigo");
+    app0.innerHTML = ""; }
+}
 /* 0 bis. 02.12 (lnexp-1 : « pas de touche e ») : réponse en expression avec e ou ln → touches eˣ et ln au clavier, et « 6e^(2x) » accepté */
 { const q = Engine.finalize(st(15), "lnexp", { q: "Dérive \\(f(x) = 3e^{2x}\\).", sol: "", spec: { kind: "expr", expr: "6*exp(2*x)" } });
   ok(q.spec.lnKeys, "lnexp expr : pas de lnKeys");
@@ -149,7 +192,7 @@ for (const n of NOTIONS) {
 }
 for (const id in stuck) bad.push("ÉCHEC bloqué " + id + " (" + stuck[id].length + ") : " + stuck[id].slice(0, 3).join(" | "));
 const nb = Object.keys(table).length;
-out.push(bad.length ? bad.join("\n") : "ok calculatrice : échantillon et " + nb + " notions (résultat exigé toujours écrivable)");
+out.push(bad.length ? bad.join("\n") : "ok calculatrice : échantillon et " + nb + " notions (résultat exigé toujours écrivable) ; trigonométrie en degrés : " + window.__trigN + " réponses tirées avec les touches sin, cos, tan");
 if (/table/.test(location.hash)) for (const id in table) { const T = table[id]; out.push(["T", id, T.theme, T.def === null ? "forme" : T.def ? "oui" : "non", T.fin, T.oui, T.expr, T.forme, T.label].join("\t")); }
 document.getElementById("out").textContent = out.join("\n");
 } catch (e) { document.getElementById("out").textContent = "EXC " + e.stack; }

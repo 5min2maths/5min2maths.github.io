@@ -1335,6 +1335,11 @@ const Engine = {
     /* 02.12 (commentaire de l'agent contenu sur log-4 : « Résous 10^x = 3000 », pas de touche log) : logarithme de base 10
        (\log sans indice, ou \log_{10}) dans l'énoncé ou le corrigé : touches « log » et « 10ˣ » (keysFor, src/app.js). */
     if (/\\log(?![_a-z])|\\log_\{?10\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && ((sp.kind === "value" && !sp.final && !sp.sci) || sp.kind === "expr")) sp.logKeys = true; });
+    /* 08.12 (commentaire de l'auteur sur cur-pise, 4e Collège : « touches cos, sin etc. ») : trigonométrie en degrés (sin, cos ou
+       tan ET un angle en degrés dans l'énoncé ou le corrigé) et calcul permis : touches sin, cos, tan et réciproques au pavé de
+       calcul, angles en degrés (keysFor, src/app.js ; Expr.parse o.deg). Jamais pour une valeur exacte (racine, π, « valeur exacte ») :
+       les touches feraient le travail. */
+    { const T = txt0 + " " + String(q.sol || ""); if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) sp.trigKeys = true; }); }
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */
@@ -2045,20 +2050,22 @@ const Engine = {
     return sc;
   },
 
-  finishDay(state, answered, score) {
+  /* 08.12 (commentaire de l'auteur, 4e : « j'ai lancé une série, quitté instantanément, mon filon s'est incrémenté ») : le filon
+     (et le jour d'entraînement des badges) n'avance qu'au premier ESSAI du jour (réponse vérifiée, juste ou fausse) ; une
+     question passée sans essai (« Je ne sais pas », « Voir le corrigé ») reste dans l'historique mais ne compte pas pour le filon. */
+  finishDay(state, answered, score, tried = true) {
     const today = day();
     if (answered > 0) {
-      if (typeof Badges !== "undefined") Badges.onDay(state, today);
+      if (tried && typeof Badges !== "undefined") Badges.onDay(state, today);
       // Joker de série (21.11) : un jour manqué par semaine (du lundi au dimanche) ne casse pas la série.
       let joker = false;
-      if (state.streak.last !== today) {
+      if (tried && state.streak.last !== today) {
         const wk = this.weekOf(today);
         if (state.streak.last === addDays(today, -1)) state.streak.count++;
         else if (state.streak.count && state.streak.last === addDays(today, -2) && state.streak.jokerWk !== wk) { state.streak.count++; state.streak.jokerWk = wk; joker = true; }
         else state.streak.count = 1;
       }
-      state.streak.last = today;
-      state.streak.best = Math.max(state.streak.best || 0, state.streak.count);
+      if (tried) { state.streak.last = today; state.streak.best = Math.max(state.streak.best || 0, state.streak.count); }
       const h = state.history.find((x) => x.date === today);
       if (h) { h.n += answered; h.score += score; } else state.history.push({ date: today, n: answered, score });
       state.history = state.history.slice(-120);

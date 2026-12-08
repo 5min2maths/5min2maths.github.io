@@ -2565,7 +2565,7 @@ function nextQuestion(redo) {
       if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; } /* 26.11 soir : bilan d'un problème en parties */
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
-      if (Engine.finishDay(state, 1, sc) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
+      if (Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
       if (((state.streak && state.streak.count) || 0) > fil0) { session.filonUp = true; flameChip = true; }
       return res.delta;
     },
@@ -2628,10 +2628,10 @@ function exactNote(spec, text) {
 // Clavier « intervalles » (13.11) : domaines, inéquations, ensembles de solutions. « | » = place du curseur après insertion.
 const SET_KEYS = ["7", "8", "9", "-", "+", "/", "⌫", "4", "5", "6", "[", "]", ";", "∞", "1", "2", "3", "x", "<", ">", "∪",
   "0", ",", "≤", "≥", "≠", "=", "ℝ \\ {|}", "ℝ", "∅", "√", "⌨"];
-const KEY_LABEL = { "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>", "log(|)": "log", "10^(|)": "10<sup>x</sup>" };
+const KEY_LABEL = { "sin(|)": "sin", "cos(|)": "cos", "tan(|)": "tan", "sin⁻¹(|)": "sin<sup>−1</sup>", "cos⁻¹(|)": "cos<sup>−1</sup>", "tan⁻¹(|)": "tan<sup>−1</sup>", "*": "×", "ℝ \\ {|}": "ℝ∖{ }", "ln(|)": "ln", "e^(|)": "e<sup>x</sup>", "log(|)": "log", "10^(|)": "10<sup>x</sup>" };
 // 21.11 (amélioration UX 4) : « / » et « ⌨ » n'étaient pas compris ; petite légende sous ces touches, nom complet au survol et pour les lecteurs d'écran.
 const KEY_SUB = { "/": "fraction", "⌨": "clavier", "^": "puissance" };
-const KEY_NAME = { "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log(|)": "logarithme de base 10", "10^(|)": "puissance de 10", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
+const KEY_NAME = { "sin(|)": "sinus d'un angle en degrés", "cos(|)": "cosinus d'un angle en degrés", "tan(|)": "tangente d'un angle en degrés", "sin⁻¹(|)": "angle dont on connaît le sinus, en degrés", "cos⁻¹(|)": "angle dont on connaît le cosinus, en degrés", "tan⁻¹(|)": "angle dont on connaît la tangente, en degrés", "ln(|)": "logarithme naturel", "e^(|)": "exponentielle", "log(|)": "logarithme de base 10", "10^(|)": "puissance de 10", "∛": "racine cubique", "/": "barre de fraction", "⌨": "afficher le clavier du téléphone", "^": "puissance", "⌫": "effacer", "%": "pour cent", "√": "racine carrée", "*": "fois", ";": "séparer deux réponses", "∪": "union", "∞": "infini", "∅": "aucune solution",
   /* 27.11 (accessibilité) : nom lu par les lecteurs d'écran pour chaque touche-symbole (tests/a11y.html) */
   "-": "moins", "+": "plus", "(": "parenthèse ouvrante", ")": "parenthèse fermante", "[": "crochet ouvrant", "]": "crochet fermant", "<": "plus petit que", ">": "plus grand que",
   "≤": "plus petit ou égal", "≥": "plus grand ou égal", "≠": "différent de", "=": "égal", "π": "pi", "ℝ": "ensemble des réels", "ℝ \\ {|}": "réels privés de", ",": "virgule" };
@@ -2660,18 +2660,23 @@ const CALC_KEYS = ["7", "8", "9", "/", "(", ")", "4", "5", "6", "*", "^", "⌫",
 const isCalcSpec = (spec) => !!spec && spec.kind === "value" && !spec.final;
 /* 27.11 (petit défaut noté : pavé complet pour une question à choix numérotés) : touches 1 à n (q.choix) et ⌫ seulement. */
 const choixKeys = (n, z) => [...Array(n).keys()].map((i) => String(z ? i : i + 1)).concat(["⌫"]).map((k) => `<button type="button" class="${k === "⌫" ? "k-op" : ""}" data-k="${k}"${keyAttr(k)}>${keyIn(k)}</button>`).join("");
-const keysFor = (spec) => (spec && spec.choix ? choixKeys(spec.choix, spec.choix0) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
+/* 08.12 (commentaire de l'auteur sur cur-pise, 4e Collège : « ajouter des touches cos, sin etc. ») : calcul tapé permis dans une
+   question de trigonométrie en degrés (spec.trigKeys, Engine.finalize ; trésors cachés qui utilisent la trigonométrie) : une
+   rangée sin, cos, tan, sin⁻¹, cos⁻¹, tan⁻¹ en tête du pavé de calcul ; angles en degrés (Expr.parse, o.deg). */
+const TRIG_KEYS = ["sin(|)", "cos(|)", "tan(|)", "sin⁻¹(|)", "cos⁻¹(|)", "tan⁻¹(|)"];
+const keysFor = (spec) => (spec && spec.trigKeys && isCalcSpec(spec) && !spec.choix ? TRIG_KEYS.map((k) => keyBtn(k, true).replace('class="k-op', 'class="k-op k-trig')).join("") : "") + keysCalc(spec);
+const keysCalc = (spec) => (spec && spec.choix ? choixKeys(spec.choix, spec.choix0) : spec && spec.final ? numKeys(spec) : isSetSpec(spec) ? SET_KEYS.map((k) => keyBtn(k)).join("")
   : isCalcSpec(spec) ? (spec.lnKeys || spec.logKeys ? CALC_KEYS.slice(0, -1).map((k) => (spec.lnKeys && spec.logKeys && k === "π" ? "e^(|)" : k)).concat(spec.lnKeys && spec.logKeys ? ["ln(|)", "log(|)", "⌨"] : spec.logKeys ? ["log(|)", "10^(|)", "⌨"] : ["ln(|)", "e^(|)", "⌨"]).map((k) => keyBtn(k, true).replace(" k-wide", "")) /* 02.12 : log et 10ˣ (logKeys) ; ln et log ensemble : eˣ à la place de π */ /* 01.12 : ln et eˣ (Engine.finalize, lnKeys) dans la dernière rangée : 0 , + ln eˣ ⌨ */ : spec.pctOk ? CALC_KEYS.slice(0, -1).concat(["%", "⌨"]).map((k) => keyBtn(k, true)) /* 01.12 : touche % (probabilités, spec.pctOk) : 0 , + % ⌨ */ : CALC_KEYS.map((k) => keyBtn(k))).join("")
   : spec && spec.kind === "set" ? keyLetters(spec).flatMap((k) => (k === "⌨" ? ["∅", k] : [k])).map((k) => keyBtn(k, true)).join("") : cubeKeys(spec, keyLetters(spec)).map((k) => (spec && spec.lnKeys ? { "π": "e^(|)", "y": "ln(|)" }[k] || k : spec && spec.logKeys ? { "π": "10^(|)", "y": "log(|)" }[k] || k : k)).map((k) => keyBtn(k)).join("")); /* 02.12 : expression avec ln ou e (lnKeys) : eˣ à la place de π, ln à la place de y */
 /* 29.11 (décision de l'enseignant, lot Équations 1 : rayon d'une boule à partir du volume) : touche ∛ à la place de √ quand
    l'expression attendue est une racine cubique (Expr lit « ∛ » : fonction cbrt). */
 function cubeKeys(spec, K) { return spec && spec.kind === "expr" && /\^\(1\/3\)|cbrt|∛/.test(String(spec.expr || "")) ? K.map((k) => (k === "√" ? "∛" : k)) : K; }
 const kpKind = (spec) => (spec && spec.choix ? "k-choix" : spec && spec.final ? "k-num" : isSetSpec(spec) ? "k-set" : isCalcSpec(spec) ? "k-calc" : spec && spec.kind === "set" ? "k-list" : "");
-const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix + (spec.choix0 ? "z" : "") : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
+const kpKey = (spec) => { const kind = kpKind(spec); return kind + (spec && spec.trigKeys && isCalcSpec(spec) ? "t" : "") + (spec && spec.lnKeys ? "l" : "") + (spec && spec.logKeys ? "g" : "") + (spec && spec.pctOk ? "%" : "") + (spec && spec.choix ? spec.choix + (spec.choix0 ? "z" : "") : "") + (kind === "k-num" && exactKeys(spec).length ? "r" : "") + (kind === "k-num" && spec.pow ? "p" : ""); };
 /* 30.11 (commentaire de l'auteur, volcone-2-91w : « comme dans la présentation du pavé, pour chaque question le symbole calcul accepté
    ou valeur exacte attendue ») : mode de saisie dit au-dessus du clavier, pour toute réponse numérique. */
 const kpMode = (spec) => { if (!spec || spec.kind !== "value" || spec.choix) return "";
-  const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.round ? "" : "";
+  const m = spec.final ? "🔢 Résultat seul (pas d'opérations)" : "🧮 Calcul accepté", x = spec.exact ? " · valeur exacte" : spec.trigKeys && !spec.final ? " · angles en degrés" : "";
   return `<p class="kp-mode small muted">${m}${x}</p>`; };
 const keypadHtml = (spec) => { const kind = kpKind(spec); return `${kpMode(spec)}<div class="keypad${kind ? " " + kind : ""}" id="kp" data-kind="${kpKey(spec)}">${keysFor(spec)}</div>`; };
 // Insère une touche dans le champ (avec « | » : place du curseur), ou efface.
@@ -2692,7 +2697,7 @@ function previewHtml(v, spec) {
   }
   /* 25.11 : liste de solutions vide (∅, « aucune », { }) */
   if (spec && spec.kind === "set" && NONE_RE.test(v)) return "\\(S = \\varnothing\\)";
-  const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
+  const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v, spec && spec.trigKeys ? { deg: true } : undefined), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
   /* 25.11 soir (revue d'un testeur) : pas de « ≈ 20 » sous un simple nombre. */
   const plain = /^-?\d+([.,]\d+)?$/.test(v.replace(/\s|'/g, ""));
   return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && (spec.final || spec.sci)) ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
@@ -3547,6 +3552,8 @@ function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suiv
   /* 28.11 (testeur : « 200/3 » refusé pour 66,666667) : valeur non décimale finie sans arrondi précisé → accepter au centième (et la fraction exacte) */
   const roundC = q.calc.round || (!q.calc.range && Math.abs(q.calc.value * 1e4 - Math.round(q.calc.value * 1e4)) > 1e-6 ? 0.01 : 0);
   const spec = { kind: "value", value: q.calc.value, ...(roundC ? { round: roundC } : {}) }; // calcul tapé accepté (commentaire du 21.11), même au CO
+  /* 08.12 (commentaire de l'auteur sur cur-pise) : trésor qui utilise la trigonométrie (vue en classe : CURIEUX.available) → touches sin, cos, tan */
+  if (((CURIEUX.find((c) => c.key === q.key) || {}).uses || []).some((u) => /^(trigo|trigexact|sinlaw)$/.test(u))) spec.trigKeys = true;
   h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · ${F.label}</div>
   <div class="card pop stack"><h2>${q.titre}</h2><div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
     <div class="act-step"><div class="act-h"><span class="act-n">1</span> Ton pari</div><p>${q.bet.q}</p>
@@ -3755,6 +3762,8 @@ function summaryByNotion() {
   return `<div class="card flat stack sum-notions">${line("✅", ok.length > 1 ? "Réussies" : "Réussie", ok)}${line("📈", "En progrès", mid, "Une partie juste : encore une ou deux séances.")}${line("🔁", ko.length > 1 ? "Reviendront bientôt" : "Reviendra bientôt", ko, (state.carnet || []).length ? "Rangées dans « À polir », à refaire quand tu veux." : "L'app te les reproposera dans les prochains jours.")}</div>`;
 }
 // Objectif concret pour la prochaine fois (24.11, revue d'un testeur) : points jusqu'au grade suivant, notion à consolider.
+/* 08.12 : filon encore vivant (dernier jour compté hier, ou avant-hier avec le joker libre), pour le bilan d'une séance sans essai */
+const filonVif = () => { const s = state.streak, t = day(); return !!s.count && (s.last === addDays(t, -1) || (s.last === addDays(t, -2) && Engine.jokerFree(state))); };
 function sumGoal(g) {
   /* Notion à consolider : ratée dans cette séance, sinon la plus récente du carnet d'erreurs pas encore effacée. */
   const r = session.res || {}, weak = [...(session.ids || [])].find((id) => r[id] && r[id].ok < r[id].n)
@@ -3839,7 +3848,9 @@ function screenSummary() {
     : Date.now() - session.start < 4 * 6e4 ? "Séance courte aujourd'hui. Tu peux continuer autant que tu veux." : "";
   // 26.11 : Mathélo caché par défaut : titre selon le score seulement (22.11 : il suivait le Mathélo).
   h(`${brand}${session.weekly ? '<div class="eyebrow">⛏️ La mine · problème de la semaine</div>' /* 27.11 : bilan du problème = « La mine » */ : ""}<h2>${esc(sumTitle(n, sc))}</h2>
-  <div class="card flat streak"><span class="flame${session.filonUp ? " flame-up" : ""}" aria-hidden="true">🔥</span><div><b>Ton filon : ${state.streak.count} ${state.streak.count > 1 ? "jours" : "jour"}</b>${state.streak.count >= 3 ? ' <span class="muted">· tu es sur un bon filon !</span>' : ""}${state.streak.best > 1 ? `<span class="small muted"> · record ${state.streak.best}</span>` : ""}<div class="small muted">Reviens demain : ton filon passe à ${plur(state.streak.count + 1, "jour", "jours")}${state.streak.count + 1 > (state.streak.best || 0) ? " (nouveau record)" : ""}.</div><div class="small tomorrow">Demain : <b>${tomorrowLabel()}</b></div>${sumGoal(g1)}</div></div>
+  ${state.streak.last !== day() /* 08.12 (commentaire de l'auteur, 4e) : questions passées sans essai : le filon n'a pas compté aujourd'hui */
+    ? `<div class="card flat streak filon-attente"><span class="flame" aria-hidden="true">🔥</span><div><b>${filonVif() ? "Ton filon : " + plur(state.streak.count, "jour", "jours") : "Ton filon repart à 1"}</b><div class="small muted">${filonVif() ? "Pas encore compté aujourd'hui : il avance" : "Il repart"} dès que tu essaies une question, même si ta réponse est fausse.</div>${sumGoal(g1)}</div></div>`
+    : `<div class="card flat streak"><span class="flame${session.filonUp ? " flame-up" : ""}" aria-hidden="true">🔥</span><div><b>Ton filon : ${state.streak.count} ${state.streak.count > 1 ? "jours" : "jour"}</b>${state.streak.count >= 3 ? ' <span class="muted">· tu es sur un bon filon !</span>' : ""}${state.streak.best > 1 ? `<span class="small muted"> · record ${state.streak.best}</span>` : ""}<div class="small muted">Reviens demain : ton filon passe à ${plur(state.streak.count + 1, "jour", "jours")}${state.streak.count + 1 > (state.streak.best || 0) ? " (nouveau record)" : ""}.</div><div class="small tomorrow">Demain : <b>${tomorrowLabel()}</b></div>${sumGoal(g1)}</div></div>`}
   ${summaryByNotion()}
   ${weekLine()}
   <div class="card stack">${scoreRow(n, sc)}

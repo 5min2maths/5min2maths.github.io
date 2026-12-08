@@ -3,8 +3,11 @@
 // Inspiré de Probability Puzzles (atorch) : on ne fixe pas le format de la réponse.
 
 const Expr = (() => {
-  function tokenize(src) {
-    const s = src
+  /* 08.12 (commentaire de l'auteur sur cur-pise, 4e Collège : « touches cos, sin etc. ») : o.deg = angles en degrés (touches
+     sin, cos, tan et réciproques du pavé de calcul, spec.trigKeys) : sin, cos, tan lisent des degrés, sin⁻¹, cos⁻¹, tan⁻¹
+     (aussi « arcsin », « asin ») rendent des degrés, « ° » est ignoré. Sans o.deg : radians, comme avant (dérivation). */
+  function tokenize(src, o = {}) {
+    const s = String(src)
       .replace(/[−–]/g, "-").replace(/[×·∙⋅]/g, "*").replace(/[÷:]/g, "/")
       .replace(/²/g, "^2").replace(/³/g, "^3")
       .replace(/(\d)'(?=\d{3})/g, "$1")          // séparateur de milliers 1'200
@@ -28,6 +31,7 @@ const Expr = (() => {
       if (c === "√") { toks.push({ t: "fn", v: "sqrt" }); i++; continue; }
       if (c === "∛") { toks.push({ t: "fn", v: "cbrt" }); i++; continue; }
       if (c === "π") { toks.push({ t: "const", v: "pi" }); i++; continue; }
+      if (c === "°" && o.deg) { i++; continue; }
       if (/[a-zA-Zéè]/.test(c)) {
         let j = i;
         while (j < s.length && /[a-zA-Zéè]/.test(s[j])) j++;
@@ -37,7 +41,9 @@ const Expr = (() => {
         else if (w === "ln") toks.push({ t: "fn", v: "ln" });
         else if (w === "log") toks.push({ t: "fn", v: "log" });
         // 23.11 (dérivation, 3e Collège) : fonctions sin, cos, tan (radians) et exp.
-        else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push({ t: "fn", v: w });
+        else if (["sin", "cos", "tan"].includes(w) && s.startsWith("⁻¹", j)) { toks.push({ t: "fn", v: "a" + w, deg: !!o.deg }); j += 2; }
+        else if (/^a(?:rc)?(sin|cos|tan)$/.test(w)) toks.push({ t: "fn", v: "a" + w.slice(-3), deg: !!o.deg });
+        else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push(w === "exp" ? { t: "fn", v: w } : { t: "fn", v: w, deg: !!o.deg });
         else if (w === "e" && !/[a-z]/i.test(s[j] || "")) toks.push({ t: "const", v: "e" });
         else if (w === "pi") toks.push({ t: "const", v: "pi" });
         // 24.11 (4e Collège, ln et exp) : dans un mot fait seulement de x et de e (« xe^x »), e est la constante e.
@@ -51,8 +57,8 @@ const Expr = (() => {
     return toks;
   }
 
-  function parse(src) {
-    const toks = tokenize(src);
+  function parse(src, o) {
+    const toks = tokenize(src, o);
     let p = 0;
     const peek = () => toks[p];
     const isOp = (v) => peek() && peek().t === "op" && peek().v === v;
@@ -114,7 +120,7 @@ const Expr = (() => {
       if (k.t === "fn") {
         p++;
         // √2, √(x+1), √x : l'argument est un facteur (avec sa puissance éventuelle)
-        return { t: "fn", f: k.v, a: power() };
+        return k.deg ? { t: "fn", f: k.v, a: power(), deg: true } : { t: "fn", f: k.v, a: power() };
       }
       if (isOp("(")) {
         p++;
@@ -142,7 +148,10 @@ const Expr = (() => {
       case "mul": return evaluate(n.a, env) * evaluate(n.b, env);
       case "div": return evaluate(n.a, env) / evaluate(n.b, env);
       case "pow": return Math.pow(evaluate(n.a, env), evaluate(n.b, env));
-      case "fn": { const v = evaluate(n.a, env); return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
+      case "fn": { const v = evaluate(n.a, env), D = Math.PI / 180;
+        if (n.deg && /^(sin|cos|tan)$/.test(n.f)) return Math[n.f](v * D);
+        if (/^a(sin|cos|tan)$/.test(n.f)) return Math[n.f](v) / (n.deg ? D : 1);
+        return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
       default: return NaN;
     }
   }
@@ -160,7 +169,8 @@ const Expr = (() => {
       case "mul": return tex(n.a) + (n.implicit ? " " : " \\cdot ") + tex(n.b);
       case "div": return "\\frac{" + tex(unpar(n.a)) + "}{" + tex(unpar(n.b)) + "}";
       case "pow": return "{" + tex(n.a) + "}^{" + tex(unpar(n.b)) + "}";
-      case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : "\\" + n.f + "\\left(" + tex(unpar(n.a)) + "\\right)";
+      case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : /^a(sin|cos|tan)$/.test(n.f) ? "\\" + n.f.slice(1) + "^{-1}\\left(" + tex(unpar(n.a)) + "\\right)"
+        : "\\" + n.f + "\\left(" + tex(unpar(n.a)) + (n.deg ? "^{\\circ}" : "") + "\\right)";
       case "list": return n.items.map(tex).join(" \\; ; \\; ");
       case "eq": return tex(n.a) + " = " + tex(n.b);
       default: return "?";
@@ -625,7 +635,7 @@ function checkAns(spec, input) {
   let tree;
   /* 27.11 (agent recalcfr : « (−5 ; −2) » refusé, « Parenthèse non fermée ») : coordonnées entre parenthèses ou crochets acceptées */
   const pairIn = (t) => { const m = String(t).trim().match(/^[(\[]\s*([^()\[\]]*;[^()\[\]]*)\s*[)\]]$/); return m ? m[1] : String(t); };
-  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(spec.ratio ? String(input).replace(/\s*[:∶]\s*/g, " ; ") : input) /* 07.12 nuit (ronde 6, n° 7) : ratio « 1 : 3 » accepté */ : String(input)); }
+  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(spec.ratio ? String(input).replace(/\s*[:∶]\s*/g, " ; ") : input) /* 07.12 nuit (ronde 6, n° 7) : ratio « 1 : 3 » accepté */ : String(input), spec.trigKeys ? { deg: true } : undefined); }
   catch (e) { return { status: "invalid", message: e.message }; }
   if (spec.kind === "value") {
     // final (14.11, retour testeur : « on peut taper le calcul ») : la réponse est le résultat, pas l'opération.

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Séance : programme adaptatif (profils simulés), progression visible, carnet d'erreurs, Me tester, sujet de préparation, exercices riches 11e, EVACOM, variété des formats. Section free_vue : aperçu de l'accueil (#section=free_vue&id=prog).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue.
+     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue, filon.
      Une seule section : seance.html#section=free -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -419,6 +419,52 @@ try{
 }catch(e){bad++;out.push("EXC "+e.stack);}
 out.unshift((bad?"ÉCHEC ":"ok ")+tot+" questions de séance, "+bad+" jumelle(s) dans une même séance (sans la règle du 29.11 : "+sans+")"); out.push(...ex);
 document.getElementById("out").textContent=out.join("\n");
+});
+/* ======== filon (08.12, agent /app, commentaire de l'auteur en 4e : « j'ai lancé une série, quitté instantanément, mon filon
+   s'est incrémenté ») ======== */
+/* Cas reproduit : séance ouverte, « Je ne sais pas » (ou « Voir le corrigé » d'un défi) sans aucun essai, puis « Terminer ici » :
+   bilan « 1 question travaillée », filon +1. Règle : le filon (et le jour d'entraînement des badges) n'avance qu'au premier ESSAI du
+   jour (réponse vérifiée, juste ou fausse). Question passée : historique gardé, filon inchangé, bilan « pas encore compté ». */
+Lot.section("filon", { html: `<main id="app"></main><pre id="out"></pre>`, body: "width:360px;margin:0" }, function () {
+const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
+try { window.scrollTo = () => {}; window.confirm = () => true;
+  const hier = addDays(day(), -1), fil = () => state.streak.count;
+  const go = () => { homeTab = "today"; screenHome(); document.getElementById("go").click(); return (document.querySelector(".eyebrow") || {}).textContent || ""; };
+  const stop = () => { const b = document.querySelector(".sess-stop"); if (b && b.onclick) b.click(); else if (b) sessStop(); }; /* problème : bouton lié par setTimeout(0) (renderProblem) */
+  /* un essai faux mais lisible (sinon la saisie n'est pas comptée comme un essai), puis « Je ne sais pas » : l'essai compte */
+  const essai = () => { for (const v of ["987654", "987654 ; 987655", "(987654 ; 987655)", "(987654 ; 987655 ; 987656)", "x > 987654", "987654x"]) { const a = document.getElementById("ans");
+      if (a) a.value = v; else document.querySelectorAll("#app input.ans").forEach((x) => (x.value = v)); document.getElementById("check").click();
+      const fb = (document.querySelector("#app .fb") || {}).textContent || ""; window.__fb = (window.__fb || "") + " [" + v + " → " + fb.slice(0, 50) + "]"; if ((fb && !/lire ta réponse|Écris|forme/i.test(fb)) || document.getElementById("check").disabled) break; }
+    const i = document.getElementById("idk"); if (i && !i.disabled) i.click(); };
+  let vus = { q: 0, p: 0 };
+  for (const prof of [{ system: "CH", grade: 15, track: "college" }, { system: "CH", grade: 11, track: "college" }, { system: "FR", grade: 8 }]) for (let r = 0; r < 4; r++) {
+    state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.streak = { count: 3, last: hier, best: 3 };
+    const tag = (prof.system + prof.grade) + " #" + r, d0 = Badges.bc(state).days;
+    /* 1. quitter tout de suite (« ← Accueil ») : rien (comme avant) */
+    go(); stop(); ok(fil() === 3 && state.streak.last === hier, tag + " : filon changé en quittant sans rien faire");
+    /* 2. question passée sans essai, puis « Terminer ici » : bilan, filon inchangé */
+    const eb = go(); const pb = !document.getElementById("ans"); vus[pb ? "p" : "q"]++;
+    document.getElementById("idk").click(); ok(session.answered === 1, tag + " : question passée non comptée dans la séance");
+    ok(fil() === 3 && state.streak.last === hier, tag + " : filon " + fil() + " après « " + (pb ? "Voir le corrigé" : "Je ne sais pas") + " » sans essai (" + eb.slice(0, 30) + ")");
+    ok(Badges.bc(state).days === d0, tag + " : jour d'entraînement des badges compté sans essai");
+    ok((state.history.find((x) => x.date === day()) || {}).n === 1, tag + " : question passée absente de l'historique");
+    if (session.i < session.plan.length) { stop(); } else { const nx = [...document.querySelectorAll("#app button")].find((b) => /Suivant|bilan/i.test(b.textContent)); if (nx) nx.click(); }
+    const carte = document.querySelector(".card.streak");
+    ok(carte && carte.classList.contains("filon-attente") && /pas encore compté/.test(carte.textContent), tag + " : bilan sans la carte « pas encore compté » (" + (carte ? carte.textContent.slice(0, 40) : "aucune carte") + ")");
+    if (carte) ok(carte.scrollWidth <= carte.clientWidth + 1, tag + " : carte du filon qui déborde à 360 px");
+    /* 3. nouvelle séance : un essai faux (puis « Je ne sais pas ») suffit → filon 4 ; une question passée ensuite ne change rien */
+    const eb3 = go(), sp3 = (q) => q; essai(); ok(fil() === 4 && state.streak.last === day(), tag + " : filon " + fil() + " après un essai (attendu 4 ; " + eb3.slice(0, 40) + " ; " + (document.querySelector("#app .chip") || {}).textContent + window.__fb + ")"); window.__fb = "";
+    ok(Badges.bc(state).days === d0 + 1, tag + " : jour d'entraînement des badges non compté après un essai");
+    stop(); const c2 = document.querySelector(".card.streak"); ok(c2 && !c2.classList.contains("filon-attente") && /Ton filon : 4 jours/.test(c2.textContent), tag + " : bilan après un essai (" + (c2 ? c2.textContent.slice(0, 40) : "aucune carte") + ")");
+    go(); document.getElementById("idk").click(); ok(fil() === 4, tag + " : filon changé par une question passée le même jour");
+  }
+  /* joker : un essai le surlendemain utilise le joker ; une question passée, non */
+  state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state); state.streak = { count: 5, last: addDays(day(), -2) };
+  Engine.finishDay(state, 1, 0, false); ok(state.streak.count === 5 && !state.streak.jokerWk, "joker utilisé par une question passée");
+  ok(Engine.finishDay(state, 1, 0, true) === "joker" && state.streak.count === 6, "joker non utilisé après un essai");
+  out.push("séances jouées : " + vus.q + " questions, " + vus.p + " défis (problèmes)");
+} catch (e) { bad.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok filon : quitter, « Je ne sais pas » ou « Voir le corrigé » sans essai ne font pas avancer le filon ; un essai (même faux) oui ; carte du bilan à 360 px") + "\n" + out.join("\n");
 });
 /* ======== pasvu (08.12, agent /app, décision de l'enseignant 2e série n° 4) ======== */
 /* « pas encore vu en classe » dans la séance : notion de la classe (nowOwn) dont le chapitre vient après le chapitre en classe.
