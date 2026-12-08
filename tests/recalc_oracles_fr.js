@@ -73,17 +73,18 @@ const RECALC_FR = (() => {
     if (one) return pr(one[0]); if (fam) return fam[1].split(",").map(nn).reduce((s, x) => s + pr(x), 0); return null; });
 
   /* ======================= expderiv (1re) : dérivées numériques, extremum par recherche ======================= */
+  /* 08.12 (/contenu) : énoncés en TeX depuis le 07.12 (« ^ » en formule : e^{-kt} lu « e^-0,08t », eˣ) ; les deux écritures sont lues */
   const kk = (s) => (s === "" ? 1 : nn(s));
   const r6 = (v) => Math.round(v * 1e6) / 1e6;
   const argmax = (f, a, b) => { let lo = a, hi = b; for (let i = 0; i < 200; i++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (f(m1) < f(m2)) lo = m1; else hi = m2; } return (lo + hi) / 2; };
-  DF("expderiv", /C\(t\) = (\d+)t e\^\(−([\d,]*)t\)/, (g, lab) => { const a = nn(g[0]), k = kk(g[1]), C = (t) => a * t * Math.exp(-k * t), tm = argmax(C, 0, 50), t1 = L(lab, /C\((\d+)\)/);
+  DF("expderiv", /C\(t\) = (\d+)t ?e\^[({]?[−-]([\d,]*)t[)}]?/, (g, lab) => { const a = nn(g[0]), k = kk(g[1]), C = (t) => a * t * Math.exp(-k * t), tm = argmax(C, 0, 50), t1 = L(lab, /C\((\d+)\)/);
     return /s'annule/.test(lab) ? Math.round(tm * 1e4) / 1e4 : /plus élevée/.test(lab) ? C(tm) : t1 ? C(t1[0]) : null; });
-  DF("expderiv", /N\(t\) = (\d+) e\^\(([\d,]+)t\)/, (g, lab) => { const N0 = nn(g[0]), k = nn(g[1]), Nf = (t) => N0 * Math.exp(k * t), d = (t) => (Nf(t + 1e-4) - Nf(t - 1e-4)) / 2e-4, t1 = L(lab, /N'?\((\d+)\)/);
+  DF("expderiv", /N\(t\) = (\d+) ?e\^[({]?([\d,]+)t[)}]?/, (g, lab) => { const N0 = nn(g[0]), k = nn(g[1]), Nf = (t) => N0 * Math.exp(k * t), d = (t) => (Nf(t + 1e-4) - Nf(t - 1e-4)) / 2e-4, t1 = L(lab, /N'?\((\d+)\)/);
     if (/N'\(0\)/.test(lab)) return r6(d(0)); return /^b\) N\(/.test(lab) && t1 ? Nf(t1[0]) : /^c\) N'\(/.test(lab) && t1 ? d(t1[0]) : null; });
-  DF("expderiv", /f\(x\) = \((−?\d*)x ([+−]) (\d+)\)e\^x/, (g, lab) => { const a = g[0] === "" ? 1 : g[0] === "−" ? -1 : nn(g[0]), b = (g[1] === "−" ? -1 : 1) * nn(g[2]), f = (x) => (a * x + b) * Math.exp(x), d = (x) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
+  DF("expderiv", /f\(x\) = \((−?\d*)x ([+−]) (\d+)\)e(?:\^x|ˣ)/, (g, lab) => { const a = g[0] === "" ? 1 : g[0] === "−" ? -1 : nn(g[0]), b = (g[1] === "−" ? -1 : 1) * nn(g[2]), f = (x) => (a * x + b) * Math.exp(x), d = (x) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
     let lo = -20, hi = 20; if (d(lo) * d(hi) > 0) return NaN; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (d(lo) * d(m) <= 0) hi = m; else lo = m; } const x0 = r6((lo + hi) / 2);
     return /f'\(0\)/.test(lab) ? r6(d(0)) : /Abscisse x₀/.test(lab) ? x0 : /f\(x₀\)/.test(lab) ? f(x0) : null; });
-  DF("expderiv", /T\(t\) = (\d+) \+ (\d+) e\^\(−([\d,]+)t\)/, (g, lab) => { const [Ta, D, k] = g.map(nn), Tf = (t) => Ta + D * Math.exp(-k * t), d = (t) => (Tf(t + 1e-5) - Tf(t - 1e-5)) / 2e-5, t1 = L(lab, /T'?\((\d+)\)/);
+  DF("expderiv", /T\(t\) = (\d+) \+ (\d+) ?e\^[({]?[−-]([\d,]+)t[)}]?/, (g, lab) => { const [Ta, D, k] = g.map(nn), Tf = (t) => Ta + D * Math.exp(-k * t), d = (t) => (Tf(t + 1e-5) - Tf(t - 1e-5)) / 2e-5, t1 = L(lab, /T'?\((\d+)\)/);
     if (/T'\(0\)/.test(lab)) return r6(d(0)); return /^b\) T\(/.test(lab) && t1 ? Tf(t1[0]) : /^c\) T'\(/.test(lab) && t1 ? d(t1[0]) : null; });
 
   /* ======================= trigrad (1re) ======================= */
@@ -99,12 +100,13 @@ const RECALC_FR = (() => {
     return /valeur de n/.test(lab) ? Math.round((t * d) / Math.PI) : /cos² x/.test(lab) ? Math.round(Math.cos(t) ** 2 * 1e9) / 1e9 : /degrés/.test(lab) ? r6((t * 180) / Math.PI) : null; });
 
   /* ======================= autodnb (3e) : chaque question porte ses données ======================= */
+  /* 08.12 (/contenu) : puissances en TeX depuis le 07.12 (lu « 10^2 · 10^-5 : 10^4 ») ; les deux écritures sont lues */
   const linv = (s) => { const e = s.replace(/−/g, "-").replace(/\s/g, "").replace(/(\d)x/g, "$1*x"); if (/[^-+*x\d]/.test(e)) return null; try { return new Function("x", "return " + e); } catch (er) { return null; } };
   DF("autodnb", /^Partie 1 du brevet/, (g, lab) => { let m;
     if ((m = /^a\) (\d+)\/(\d+) − (\d+)\/(\d+) × (\d+)\/(\d+)/.exec(lab))) { const [a, b, c, d, e, f] = m.slice(1).map(nn); return a / b - (c / d) * (e / f); }
     if ((m = /à (\d+) € augmente de (\d+) %\. Nouveau prix/.exec(lab))) { const [P, t] = m.slice(1).map(nn); return P + (P * t) / 100; }
     if ((m = /^c\) (\d+)² − (\d+)²$/.exec(lab))) { const [a, b] = m.slice(1).map(nn); return a * a - b * b; }
-    if ((m = /^a\) 10\^\(?(−?\d+)\)? × 10\^\(?(−?\d+)\)? ÷ 10\^\(?(−?\d+)\)? s'écrit/.exec(lab))) { const [p, q, r] = m.slice(1).map(nn); return Math.round(Math.log10((10 ** p * 10 ** q) / 10 ** r)); }
+    if ((m = /^a\) 10\^\(?([−-]?\d+)\)? [×·] 10\^\(?([−-]?\d+)\)? [÷:] 10\^\(?([−-]?\d+)\)? s'écrit/.exec(lab))) { const [p, q, r] = m.slice(1).map(nn); return Math.round(Math.log10((10 ** p * 10 ** q) / 10 ** r)); }
     if ((m = /contient (\d+) [^,]+, (\d+) [^,]+ et (\d+) [^.]+\. On en tire/.exec(lab))) { const [x, y, z] = m.slice(1).map(nn); return y / (x + y + z); }
     if ((m = /^c\) (\d+) % de (\d+)$/.exec(lab))) { const [t, n] = m.slice(1).map(nn); return (t / 100) * n; }
     if ((m = /mesurent (\d+) cm et (\d+) cm\. Hypoténuse/.exec(lab))) { const [a, b] = m.slice(1).map(nn); return Math.hypot(a, b); }
