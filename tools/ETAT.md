@@ -1699,3 +1699,10 @@ déménagement.
 ## Session principale 06.12 soir
 - Minéraux v3 (agent/app 2c2e0e8) : seuils ★, turquoise et diamant à 30 semaines VALIDÉS par l'enseignant. Fusion après la publication du 06.12, publication avant le gel du 20.12 ; plafonds de poids 9–13 à relever à la fusion (+1–2 Ko gzip, signalé).
 - 60 histoires fusionnées (175) ; 11 trésors (lots 3–4) ; explo, hc_contenu, enonces, poids verts.
+
+## 08.12 soir — élèves faibles : décisions de l'enseignant (« oui à tout »)
+- 0 VALIDÉ : corriger tests/_simulation_testeur.js (« Je ne sais pas » à 40 %, positionnement compris) — /contenu.
+- 1 VALIDÉ : départ Mathélo plus bas si le positionnement finit à 0 ou 1 réussite (au plus départ −200 / −150) — /contenu (moteur).
+- 3 VALIDÉ : retour en douceur après ≥ 3 jours sans séance (3 questions max, notions déjà réussies, niveau 1, sans leçon) ; message de retour qui commence par ce qui est gardé (pépites, « À polir ») — /contenu (moteur) + /app (texte).
+- 5 VALIDÉ : afficher « automatisme acquis » à côté de « consolidée » — lot /app du 09.12.
+- 4 (automatismes CM2 pour la 6e faible) : après l'ouverture suisse. 2 (« Je ne sais pas » à 20 %) : non pour l'instant.
