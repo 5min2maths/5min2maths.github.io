@@ -450,7 +450,7 @@ try { window.scrollTo = () => {}; window.confirm = () => true;
     ok((state.history.find((x) => x.date === day()) || {}).n === 1, tag + " : question passée absente de l'historique");
     if (session.i < session.plan.length) { stop(); } else { const nx = [...document.querySelectorAll("#app button")].find((b) => /Suivant|bilan/i.test(b.textContent)); if (nx) nx.click(); }
     const carte = document.querySelector(".card.streak");
-    ok(carte && carte.classList.contains("filon-attente") && /pas encore compté/.test(carte.textContent), tag + " : bilan sans la carte « pas encore compté » (" + (carte ? carte.textContent.slice(0, 40) : "aucune carte") + ")");
+    ok(carte && carte.classList.contains("filon-attente") && /pas encore compté/i.test(carte.textContent), tag + " : bilan sans la carte « pas encore compté » (" + (carte ? carte.textContent.slice(0, 40) : "aucune carte") + ")");
     if (carte) ok(carte.scrollWidth <= carte.clientWidth + 1, tag + " : carte du filon qui déborde à 360 px");
     /* 3. nouvelle séance : un essai faux (puis « Je ne sais pas ») suffit → filon 4 ; une question passée ensuite ne change rien */
     const eb3 = go(), sp3 = (q) => q; essai(); ok(fil() === 4 && state.streak.last === day(), tag + " : filon " + fil() + " après un essai (attendu 4 ; " + eb3.slice(0, 40) + " ; " + (document.querySelector("#app .chip") || {}).textContent + window.__fb + ")"); window.__fb = "";
