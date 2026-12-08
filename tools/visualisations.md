@@ -290,3 +290,34 @@ tests/visu.html (bloc « lot 6 », L6-1 à L6-10) : chaque valeur recalculée su
 somme des carrés = r², pente du champ en angle < 0,03 rad, angles du polygone, périmètre et aire déroulés, Al-Kashi, antécédents,
 distances au centre, aires égales des trois bases, angles du camembert) ; dansSvg, chev, 360 px ; branchements vérifiés.
 tests/visu_fr.html : 8 leçons françaises et 13 suisses du lot 6, « × » / « · » par profil (eqdiff FR et CH, triaire).
+
+## Lot 7 (06.12 soir, « d'autres visus », en autonomie) — branche agent/app-visu7, À FUSIONNER
+Sept idées du coordinateur, vérifiées contre les liens existants et contre les défis de chaque leçon (aucune valeur des défis ni
+du Devine au départ). Code : bloc « lot 7 » en fin de visu.js (paquet « v ») ; textes par profil (FX). Captures :
+`5min2maths-presentation/controle/visu_06-12_lot7/index.html`.
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-inscrit | A, B, M déplaçables sur le cercle : l'angle en M ne change pas tant que M reste sur le même arc et vaut la moitié de l'angle au centre (arc intercepté surligné) ; M sur l'autre arc : il intercepte l'autre arc (somme 180°) | angles (11e CO, Collège ; en France : parallèles seulement, angles inscrits hors programme) |
+| #v-diviseurs | n carrés (2 à 36) rangés en r rangées : plein → deux diviseurs ; trous en pointillés sinon ; tous les rectangles trouvés → liste des diviseurs, premier = une seule rangée | premiers (9e CO, 4e France ; après le pommier) |
+| #v-ensembles | 8 nombres à ranger dans ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ emboîtés (toucher le nombre puis la case) ; trop petit : « il n'y est pas » ; trop grand : « pas le plus petit » | ensco (9e CO) |
+| #v-carre | x² + bx en tuiles (b = 2, 4, 10), rectangle coupé en deux, coin (b/2)² : x² + bx = (x + b/2)² − (b/2)² ; x réglable, vérification numérique | f2formes (1re Collège, 1re France ; après la parabole) |
+| #v-cone | r et g réglables : le secteur de rayon g dont l'arc = 2πr ; angle 360° · r ÷ g, aire latérale πrg ; même échelle que le cône | volcone (11e CO ; après pyramide et Archimède) |
+| #v-trigsim | angle 35°, 50° ou 65°, hypoténuse de 2 à 10 : côtés qui changent, rapports opp ÷ hyp, adj ÷ hyp, opp ÷ adj fixes ; triangles déjà vus en pointillés | trigo (1re Collège, MP ; après l'échelle) |
+| #v-boite | 11 valeurs déplaçables sur un axe 0–20 : Q1 (3e), médiane (6e), Q3 (9e) et la boîte suivent ; valeur extrême : seules les moustaches bougent. Avec 11 valeurs les deux conventions coïncident ; la règle affichée suit le profil (moitiés en Suisse, rangs n/4 et 3n/4 en France) | quartiles (MP, 3e et 2nde France ; après la médiane) |
+
+### Écartés (lot 7)
+- **multdiv** : la leçon range déjà 12 et 18 jetons en rectangles (le geste EST le défi) : #v-diviseurs y donnerait les réponses.
+- **airelat** (10e) : pas de cône au programme de 10e (11ES1.01 et 11GM2.04 : 11e) ; le cône va sur volcone.
+- **ensembles** (1re Collège, 2nde France) : la leçon porte sur les intervalles, pas sur ℕ, ℤ, ℚ, ℝ.
+- **stats** : la boîte à moustaches va sur quartiles (stats garde moyenne et médiane).
+
+### Tests
+tests/visu.html (bloc « lot 7 », L7-1 à L7-7) : angle en M et angle au centre mesurés sur le dessin (6 positions de A et B ×
+21 positions de M), constance sur un arc, somme 180° des deux arcs ; carrés et trous comptés pour n = 2 à 36 et toutes les
+rangées, premier ⇔ deux diviseurs ; chaque nombre accepté seulement dans son plus petit ensemble, explications, pastille
+dessinée dans sa case ; aires des tuiles aux trois étapes (3 b × 3 x) ; angle et rayon du secteur mesurés, arc = 2πr ; côtés
+dessinés = hyp · sin / cos, rapports affichés identiques de k = 2 à 10 ; quartiles = deux conventions, boîte et médiane
+dessinées ; départs ≠ défis ; dansSvg, chev, 360 px ; dans la leçon après « Devine » et par lien #v-…
+tests/visu_fr.html : leçons françaises premiers (4e), f2formes (1re), quartiles (2nde) ; angles (5e) et quartiles (3e) n'ont pas de « Devine », donc pas de Visualise ; leçons suisses du lot 7 (dont ensco).

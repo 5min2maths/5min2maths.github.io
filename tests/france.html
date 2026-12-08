@@ -85,6 +85,19 @@ try {
   }
   ok(horsCO(stF, "prop", { q: "Au taux 1 EUR = 0,95 CHF, combien ?" }), "horsCO : change non écarté en FR");
   ok(!horsCO({ profile: { system: "CH", grade: 9, track: "college" } }, "prop", { q: "1 EUR = 0,95 CHF" }), "horsCO : profil CH touché");
+  /* 07.12 nuit (testeur collège FR : « Tu marches de Lyon à Nyon », « En Suisse, l'eau du robinet… ») : trésors cachés servis en France */
+  { const SW = /Suisse|suisse|Swiss|Genève|Nyon|Lausanne|Montreux|Léman|Vaud|Valais|Cervin|canton|CFF|\bCHF\b|\bSIA\b/; let nT = 0;
+    for (const c of CURIEUX.filter((c) => !c.sys || c.sys === "FR")) for (const sd of [1, 2, 3]) { const b = Curieux.build(c.key, sd); if (!b) continue; nT++;
+      const t = frLocal([b.titre, b.q, b.reveal, b.bet.q, ...b.bet.choices, b.calc.label, c.outil].join(" ")); const m = SW.exec(t);
+      ok(!m, "trésor suisse en France : cur-" + c.key + " « " + (m ? t.slice(Math.max(0, m.index - 40), m.index + 40) : "") + " »"); if (m) break; }
+    ok(nT > 300, "trésors France contrôlés : " + nT); }
+  /* 07.12 (testeur France, 5e ronde, n° 1, grave : « 1\,263 décès », « 13{,}8 € » dans 34 récits) : histoires sans TeX hors formule */
+  { let nH = 0; const out = (t) => String(t || "").replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, " ").replace(/<[^>]+>/g, " ");
+    const flat = (v, a = []) => { if (typeof v === "string") a.push(v); else if (v && typeof v === "object") Object.values(v).forEach((x) => flat(x, a)); return a; };
+    for (const H of HISTOIRE) { nH++; let bad = null;
+      for (let k = 0; k < 5 && !bad; k++) for (const t of [H.txt, ...flat(H.ex && H.ex()), ...flat(H.plus && H.plus()), ...flat(H.expert && H.expert())]) { const m = /\{,\}|\\,|\\text\{|\\(?:frac|cdot|times|approx|sqrt)\b/.exec(out(t)); if (m) { bad = out(t).slice(Math.max(0, m.index - 40), m.index + 20); break; } }
+      ok(!bad, "histoire « " + H.titre + " » : TeX hors formule « " + bad + " »"); }
+    ok(nH > 300, "histoires contrôlées : " + nH); }
   /* 07.12 nuit (testeurs France, 3e ronde) : facteur −x entre parenthèses (tabsignes), « la moitié » (proba6), corrigé écrit (motifs ; tabform5 : tests/trous.html), vitesses vraisemblables (autodnb), usages scolaires suisses */
   ok(frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x") === "Parallèles si n · u = 0 ; aire a × b ; 3 × x", "produit scalaire n · u en France : " + frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x"));
   ok(frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski.") === "Une classe part en sortie scolaire. En classe de neige, ils sont en classe de neige.", "camp de ski / course d'école : " + frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski."));

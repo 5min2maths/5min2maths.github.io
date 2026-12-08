@@ -14,7 +14,7 @@ const dans360=(nom)=>{const W=Math.max(0,...[...document.getElementById("app").q
   document.querySelectorAll("#app svg, #app .vz-ctl, #app .vz-out, #app .seg").forEach((e)=>{const r=e.getBoundingClientRect();ok(r.right<=361&&r.left>=-1,nom+" : "+e.className.baseVal+e.className+" sort de l'écran ("+Math.round(r.left)+"–"+Math.round(r.right)+")");});};
 const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=document.getElementById("s1v"),vz=document.getElementById("vz");
   ok(s&&s.hidden,id+" : Visualise visible avant la prédiction");ok(vz&&!vz.__visu&&!vz.children.length,id+" : visualisation montée avant la prédiction");
-  document.querySelector("#pc button").click();ok(s&&!s.hidden,id+" : Visualise absente après la prédiction");
+  (document.querySelector("#pc button")||{click(){throw new Error("pas de « Devine » : "+id+" ("+state.profile.system+" "+state.profile.grade+")");}}).click();ok(s&&!s.hidden,id+" : Visualise absente après la prédiction");
   const st=[...document.querySelectorAll(".lesson-card .act-step")].filter((e)=>!e.hidden);ok(st[0]&&st[0].querySelector("#pc")&&st[1]===s,id+" : ordre Devine → Visualise → … attendu");};
 /* 06.12 (lot 4, France) : visualisations existantes branchées sur les leçons françaises (paquet « frx » de visu.js) ; chaque choix
    affiché, localisé (frDom : € et non CHF, milliers 50 000, « × » et non « · » entre deux nombres, PGCD, échelle 1/n), à 360 px ;
@@ -30,7 +30,8 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    [6,"prop","propor"],[6,"proptab","propor"],[6,"aire1","decoupe,enclos"],[7,"aire2","decoupe"],[6,"disque","roue"],[7,"disque","roue,disque"],[6,"echelle6","carte"],[8,"echelle","carte"],
    /* lot 4 : nouvelles visualisations aussi servies en France */ [9,"eq2","produit"],[9,"eq2fact","produit"],[8,"cercthales","equerre"],[8,"pythrec","charniere"],[12,"denombr","tenues"],[10,"ineq","miroir"],
    /* lot 5 */ [11,"ineq2","signe"],[11,"tauxvar","fantome"],[10,"racinv","hyperbole"],[10,"probaxiomes","reunion"],[7,"quadri","diagonales"],
-   /* lot 6 */ [7,"statfreq","camembert"],[7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"]]){
+   /* lot 6 */ [7,"statfreq","camembert"],[7,"hauteurs5","hauteurs"],[6,"cercle6","compas"],[10,"cart","pythcercle"],[11,"cercle","pythcercle"],[12,"eqdiff","champ"],[12,"compo","tuyaux"],[11,"varalea","equilibre"],
+   /* lot 7 (angles en 5e : leçon sans « Devine », accesseur vérifié dans visu.html) */ [8,"premiers","pommier,diviseurs"],[11,"f2formes","parabole,carre"],[10,"quartiles","mediane,boite"]]){
    state=Engine.newState({system:"FR",grade:g,track:"college"});SL(id);tous("FR "+g+" "+id,CHM,att);}
  /* pctsucc et propor : des euros ; carte : 1/50 000 */
  /* 07.12 (/contenu, secteur hors programme avant la 3e française) : leçon active du disque sans le défi de l'arroseur (secteur) en 6e–4e ; Suisse : les 3 défis */
@@ -42,6 +43,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  for(const [g,id,att] of [[11,"thales","ombre,agrand"],[11,"simil","agrand,homothetie"],[10,"pctvar","pctsucc"],[9,"prop","propor"],[10,"disque","roue,disque"],[9,"vol","tranches,archimede"],[11,"proba","frequence,arbre"],[9,"aire2","decoupe"],[10,"echelle","carte"],
    [11,"eq2","produit"],[11,"cercthales","equerre"],[11,"pythrec","charniere"],[11,"denombr","tenues"],[12,"ineq","miroir"],[12,"transf","decale"],[12,"trigexact","exactes"],[12,"droitesrem","gravite"],
    /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"],[12,"racinv","hyperbole"],[14,"probaxiomes","reunion"],[9,"quadri","diagonales"],
+   /* lot 7 */ [11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],[9,"ensco","ensembles"],[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],[12,"trigo","echelle,trigsim"],[15,"quartiles","mediane,boite"],
    /* lot 6 */ [14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"],[13,"ineqgraph","signe"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  /* lot 5 : produit écrit « × » en France, « · » en Suisse, dans le texte même de la visualisation (FX), avant toute localisation */
@@ -50,7 +52,7 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
 const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-pre.textContent=log.length?log.join("\n"):"ok visu_fr : 42 leçons françaises (dont 6 du lot 4, 5 du lot 5 et 8 du lot 6) (choix, localisation, 360 px), 40 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5 et 13 du lot 6 après « Devine »), × / · par profil";
+pre.textContent=log.length?log.join("\n"):"ok visu_fr : 45 leçons françaises (dont 6 du lot 4, 5 du lot 5, 8 du lot 6 et 3 du lot 7) (choix, localisation, 360 px), 47 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5, 13 du lot 6 et 7 du lot 7 après « Devine »), × / · par profil";
 });
 /* Aperçu à 360 px pour les captures (profil français, dans la leçon, localisée) : visu_fr.html#section=visu_fr_vue&g=6&id=proptab&v=propor&act=Xset:3 */
 Lot.section("visu_fr_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {
