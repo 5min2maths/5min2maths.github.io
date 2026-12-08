@@ -1358,6 +1358,9 @@ const Engine = {
         : Object.getPrototypeOf(v) !== Object.prototype ? v : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, SKIP.has(k) ? x : loc(x, d + 1)]));
       q = loc(q, 0);
     }
+    /* 08.12 (2e série n° 3) : unité attendue lue dans le corrigé final (après €), comparée à l'unité tapée (checkAnswer) */
+    const un = (sp, t, a) => { const k = !sp || sp.unit ? 0 : unitOf(t, sp, a); if (k) sp.unit = k; };
+    un(q.spec, q.sol, q.q); (q.parts || []).forEach((x) => un(x.spec, q.sol, x.label)); (q.guide || []).forEach((g) => un(g.spec, g.sol, g.ask));
     return q;
   },
   make(state, id, d, seed, vary) {

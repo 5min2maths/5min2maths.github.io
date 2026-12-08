@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><meta name="budget" content="120000"><title>Tests : unités tapées</title><main id="app" style="display:none"></main><pre id="out">en cours</pre>
+<!-- 08.12 (agent /app, décision de l'enseignant 2e série n° 3 : unités tapées) : NON-RÉGRESSION avant / après sur des tirages
+     Engine.make de tous les profils suisses et français (niveaux 1–4, graines 1..S, S = 3 ; #s=N). Avant = checkAns (ancien
+     checkAnswer : unité ignorée), après = checkAnswer (unité attendue spec.unit, lue dans le corrigé par unitOf, Engine.finalize).
+     ÉCHEC si une réponse acceptée avant est refusée après : nombre seul, écriture avec virgule, réponse type (canon), nombre suivi de
+     l'unité attendue ou d'une autre écriture de la même unité (m2, litres, Fr., euros…). Seule une AUTRE unité peut être refusée
+     (statut « form », « Vérifie l'unité. », jamais compté faux). Une valeur fausse n'est jamais acceptée, avec ou sans unité. -->
+<script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); localStorage.setItem("m2m-france", "1"); } catch (e) {}
+window.fetch = () => Promise.resolve(new Response("{}")); window.ensurePacks = () => Promise.resolve();
+window.__ERR = []; window.addEventListener("error", (e) => window.__ERR.push(e.message + " " + String(e.filename).split("/").pop() + ":" + e.lineno));</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script>
+(function () { const o = document.getElementById("out");
+ try {
+  const S = +((/s=(\d+)/.exec(location.hash) || [])[1] || 3), fails = [], f = (m) => { if (fails.length < 25) fails.push(m); };
+  if (window.__ERR.length) throw new Error("erreurs JS : " + window.__ERR.slice(0, 3).join(" ; "));
+  /* autres écritures de chaque unité attendue (doivent être acceptées comme l'unité elle-même) */
+  const ALIAS = { "m²": ["m2"], "cm²": ["cm2"], "m³": ["m3"], "cm³": ["cm3", "mL"], l: ["L", "litres", "dm³"], ml: ["mL", "cm³"], CHF: ["Fr.", "francs", "fr"], "€": ["euros", "EUR"], kg: ["kilos"], h: ["heures"], min: ["minutes"], s: ["secondes", "sec"], "°": ["degrés"], "°C": ["°"], g: ["grammes"], an: ["ans"], j: ["jours"] };
+  const profs = [[9,"college","CH"],[10,"college","CH"],[11,"college","CH"],[12,"college","CH"],[13,"college","CH"],[14,"college","CH"],[15,"college","CH"],[12,"mp","CH"],[13,"mp","CH"],[14,"mp","CH"],[15,"mp","CH"],[6,0,"FR"],[7,0,"FR"],[8,0,"FR"],[9,0,"FR"],[10,0,"FR"],[11,0,"FR"],[12,0,"FR"]];
+  const OTHER = ["cm", "m", "kg", "g", "CHF", "€", "h", "min", "km/h", "m²", "°", "L"];
+  let n = 0, nv = 0, nu = 0, ins = 0, refus = 0; const per = {};
+  for (const [g, tr, sys] of profs) {
+    const prof = sys === "CH" ? { system: "CH", grade: g, track: tr, minutes: 5 } : { system: "FR", grade: g, minutes: 5 };
+    state = Engine.newState(prof);
+    for (const c of Engine.catalog(prof)) for (let d = 1; d <= 4; d++) for (let s = 1; s <= S; s++) {
+      let q; try { q = Engine.make(state, c.id, d, s); } catch (e) { continue; }
+      if (!q || !q.spec) continue; n++;
+      for (const sp of [q.spec].concat((q.parts || []).map((x) => x.spec))) {
+        if (!sp || sp.kind !== "value" || !isFinite(sp.value)) continue; nv++;
+        if (sp.unit) { nu++; per[sys] = (per[sys] || 0) + 1; }
+        /* France : jamais de CHF attendu (la Suisse peut attendre des € : change, « en euros ») */
+        if (sys === "FR" && sp.unit === "CHF") f("séparation : " + sys + g + " " + c.id + " attend " + sp.unit);
+        const base = [String(sp.value), String(sp.value).replace(".", ","), sp.canon, q.canon].filter(Boolean);
+        const same = sp.unit ? [sp.unit].concat(ALIAS[sp.unit] || []) : [];
+        for (const b of base) for (const u of [""].concat(same, OTHER)) {
+          const inp = u ? b + " " + u : b; let o1, o2; ins++;
+          try { o1 = checkAns(sp, inp).status; o2 = checkAnswer(sp, inp).status; } catch (e) { continue; }
+          if (o1 === o2) continue;
+          if (o1 === "correct" && o2 === "form" && u && sp.unit && unitKey(u) !== sp.unit && checkAnswer(sp, inp).message === "Vérifie l'unité.") { refus++; continue; }
+          f(sys + g + tr + " " + c.id + " d" + d + " s" + s + " « " + inp + " » : avant " + o1 + ", après " + o2 + " (unité attendue " + sp.unit + ")");
+        }
+        /* valeur fausse : jamais acceptée, avec ou sans unité */
+        const w = String(+(sp.value * 1.13 + 0.7).toFixed(3)).replace(".", ",");
+        for (const u of ["", sp.unit || "cm"]) { const r = checkAnswer(sp, u ? w + " " + u : w).status; if (r === "correct") f(c.id + " valeur fausse acceptée « " + w + " " + u + " »"); }
+      }
+    }
+  }
+  if (nu < nv * 0.25) f("unité attendue trop rare : " + nu + " sur " + nv + " (lecture du corrigé cassée ?)");
+  o.textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") : "ok unités : " + n + " tirages, " + nv + " réponses numériques, " + nu + " avec unité attendue (CH " + per.CH + ", FR " + per.FR + "), " + ins + " saisies comparées avant / après, aucune réponse acceptée avant n'est refusée ; autre unité → « Vérifie l'unité » : " + refus);
+ } catch (e) { o.textContent = "ÉCHEC " + String(e.stack || e).slice(0, 300); }
+})();
+</script>

@@ -27,6 +27,25 @@ const S = (q, inp) => checkAnswer(q.spec, inp).status;
   ok(C(8, "8 km 5") !== "correct", "unité : unité au milieu acceptée");
   ok(stripUnit("5 x") === "5 x" && stripUnit("km") === "km", "unité : lettre seule ou sans nombre retirée");
   const q = fin("proba", V("Quelle est la probabilité de tirer une boule rouge ?", 0.86), 12); ok(S(q, "86 %") === "correct", "unité : % des probabilités cassé"); }
+/* 0 quater. 08.12 (décision de l'enseignant, 2e série n° 3) : bonne valeur + BONNE unité acceptée ; bonne valeur + AUTRE unité :
+   « Vérifie l'unité. », statut form (pas compté faux) ; aucune conversion implicite ; unité attendue lue dans le corrigé (Engine.finalize). */
+{ const stF = { profile: { system: "FR", grade: 8 } };
+  const U = (sol, v, txt, p) => Engine.finalize(p || st(11), "prop", { q: txt || "Calcule.", sol, spec: { kind: "value", value: v } });
+  const a = U("\\(3 \\cdot 4 = 12\\) cm.", 12), b = U("\\(7 \\cdot 0{,}5 = 3{,}5\\ \\text{kg}\\)", 3.5), c = U("\\(90 : 2 = 45\\) km/h.", 45),
+    e = U("\\(4 \\cdot 5 = 20\\ \\text{m}^2\\)", 20), f = U("\\(3 \\cdot 5 = 15\\) €.", 15, "", stF), g = U("\\(6 \\cdot 5 = 30\\) CHF.", 30);
+  ok(a.spec.unit === "cm" && b.spec.unit === "kg" && c.spec.unit === "km/h" && e.spec.unit === "m²" && f.spec.unit === "€" && g.spec.unit === "CHF",
+    "unités : attendues " + [a, b, c, e, f, g].map((x) => x.spec.unit).join(", "));
+  [[a, "12 cm"], [a, "12cm"], [a, "12"], [b, "3,5 kg"], [b, "3,5 kilos"], [c, "45 km/h"], [e, "20 m²"], [e, "20 m2"], [f, "15 €"], [f, "15 euros"], [g, "30 CHF"], [g, "30 Fr."], [g, "30.-"]]
+    .forEach(([q, s]) => ok(S(q, s) === "correct" || (s === "30.-" && S(q, s) !== "wrong"), "unités : « " + s + " » refusé (" + S(q, s) + ")"));
+  [[a, "12 m"], [a, "12 mm"], [b, "3,5 g"], [c, "45 m/s"], [e, "20 m"], [e, "20 cm²"], [f, "15 CHF"], [g, "30 €"]].forEach(([q, s]) => {
+    const r = checkAnswer(q.spec, s); ok(r.status === "form" && r.message === "Vérifie l'unité.", "unités : « " + s + " » → " + r.status + " (attendu form « Vérifie l'unité. »)"); });
+  ok(S(a, "0,12 m") === "wrong" && S(a, "120 mm") === "wrong", "unités : conversion implicite acceptée");
+  ok(S(a, "13 cm") === "wrong" && S(a, "13 m") === "wrong", "unités : valeur fausse acceptée");
+  /* corrigé ambigu (même nombre, deux unités) ou consigne « en X » qui ne correspond pas : pas d'unité attendue (comme avant) */
+  ok(!U("\\(12\\) cm, soit \\(12\\) m", 12).spec.unit, "unités : corrigé ambigu lu");
+  ok(!U("\\(288\\) dm³", 288, "Quel est son volume, en hL ?").spec.unit, "unités : consigne « en hL » ignorée");
+  ok(U("volume : \\(288\\) dm³", 288, "Quel est son volume, en litres ?").spec.unit === "l" && S(U("\\(288\\) dm³", 288, "en litres"), "288 L") === "correct", "unités : dm³ = L refusé");
+  ok(S(U("\\(45°\\)", 45), "45°") === "correct" && S(U("\\(45°\\)", 45), "45 degrés") === "correct", "unités : degrés refusés"); }
 /* 0 bis. 02.12 (lnexp-1 : « pas de touche e ») : réponse en expression avec e ou ln → touches eˣ et ln au clavier, et « 6e^(2x) » accepté */
 { const q = Engine.finalize(st(15), "lnexp", { q: "Dérive \\(f(x) = 3e^{2x}\\).", sol: "", spec: { kind: "expr", expr: "6*exp(2*x)" } });
   ok(q.spec.lnKeys, "lnexp expr : pas de lnKeys");

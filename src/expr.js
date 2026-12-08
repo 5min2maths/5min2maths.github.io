@@ -437,8 +437,33 @@ function diagnose(q, input) {
 /* 06.12 (parcours /contenu : « 8 km », « 46,88 CHF », « 78,5 cm » refusés ; décision de l'enseignant « ok pour les unités, fais-le
    dès que possible ») : une unité courante tapée après un nombre est ignorée pour les réponses numériques (kind "value").
    Une seule unité, en fin de réponse, après un chiffre, π, √ ou une parenthèse ; « % » garde son traitement (pctOk). */
-const UNIT_RE = /^(.*[\dπ)²³])\s*(km\/h|m\/s|km\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)\.?\s*$/;
+const UNIT_ALT = "(km\\/h|m\\/s|km\\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)",
+  UNIT_RE = RegExp("^(.*[\\dπ)²³])\\s*" + UNIT_ALT + "\\.?\\s*$");
 function stripUnit(s) { const m = String(s).trim().match(UNIT_RE); return m && /\d/.test(m[1]) ? m[1].trim() : String(s); }
+/* 08.12 (décision de l'enseignant, 2e série n° 3) : unité tapée comparée à l'unité attendue (spec.unit, lue dans le corrigé par
+   unitOf, Engine.finalize). Clé commune des écritures d'une même unité ; "" = mot non vérifié (personnes, élèves…) : comme avant. */
+const UNIT_SYN = { l: "l", litre: "l", kilo: "kg", kilogramme: "kg", gramme: "g", tonne: "t", fr: "CHF", "fr.": "CHF", franc: "CHF", euro: "€", eur: "€", sec: "s", seconde: "s", minute: "min", heure: "h", jour: "j", an: "an", année: "an", semaine: "sem", degré: "°", mètre: "m", kilomètre: "km", centimètre: "cm", ct: "ct", centime: "ct", "dm³": "l", "cm³": "ml", "°c": "°" };
+function unitKey(u) {
+  u = String(u).replace(/(m)2$/, "$1²").replace(/(m)3$/, "$1³");
+  if (/^(pixel|personne|élève|habitant)/.test(u)) return "";
+  if (/^[mcdh]?L$/.test(u)) u = u.toLowerCase();
+  const b = u.length > 2 && !/^(cts|ans|mois)$|\//.test(u) ? u.replace(/s$/, "") : u, k = b.toLowerCase();
+  return UNIT_SYN[k] || (k === "cts" ? "ct" : k === "ans" ? "an" : u);
+}
+/* Unité attendue : les nombres du corrigé égaux à la réponse (à l'arrondi écrit près) suivis d'une unité ; une seule clé, sinon rien. */
+function unitOf(sol, sp, ask) {
+  if (!sp || sp.kind !== "value" || !isFinite(sp.value) || sp.pctOk) return;
+  const t = String(sol || "").replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, " $1").replace(/\\[,;:! ()]|~|\\quad|[\u202f\u00a0]/g, " ").replace(/\{,\}/g, ",")
+    .replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/\^\{?\\circ\}?/g, "°").replace(/\\euro\b/g, "€");
+  const ks = new Set(), re = RegExp("(\\d[\\d'’]*(?:,\\d+)?)(?:\\s*(?=[°€])|\\s+)" + UNIT_ALT + "(?![\\wÀ-ÿ²³/^'’])", "g");
+  for (const m of t.matchAll(re)) {
+    const n = +m[1].replace(/['’]/g, "").replace(",", "."), dec = (m[1].split(",")[1] || "").length, v = Math.abs(sp.value);
+    if (Math.abs(n - v) <= (sp.round ? sp.round / 2 : 0) + (dec ? 0.5 * 10 ** -dec : 0) + 1e-9 * Math.max(1, v)) ks.add(unitKey(m[2]));
+  }
+  /* consigne « en X » (« Quel est son volume, en litres ? ») : l'unité du corrigé doit en être une, sinon rien */
+  const k = ks.size === 1 && [...ks][0], en = [...String(ask || "").matchAll(RegExp("\\ben " + UNIT_ALT + "(?![\\wÀ-ÿ²³])", "g"))].map((m) => unitKey(m[1]));
+  return k && (!en.length || en.includes(k)) ? k : undefined;
+}
 const NONE_RE = /aucun|∅|Ø|ø|⌀|vide|pas de solution|impossible|\{\s*\}/i, ALL_RE = /\btou[st]e?s?\b|ℝ|\bR\b|infinit/;
 const setInput = (input) => String(input).replace(/\bou\b/gi, ";").replace(/\b[a-zA-Z]\w*\s*=(?!=)/g, " ").replace(/[{}]/g, " ").replace(/^\s*;|;\s*$/g, "").trim();
 /* 25.11 : forme « résultat final » (spec.final). Renvoie null si la réponse est un résultat, sinon le message à afficher
@@ -558,6 +583,10 @@ const AnsShow = (() => {
 })();
 
 function checkAnswer(spec, input) {
+  const m = spec.unit && spec.kind === "value" && String(input).trim().match(UNIT_RE), r = checkAns(spec, input), u = m && /\d/.test(m[1]) && unitKey(m[2]);
+  return u && u !== spec.unit && r.status === "correct" ? { status: "form", message: "Vérifie l'unité." } : r;
+}
+function checkAns(spec, input) {
   if (spec.kind === "value" && !(spec.pctOk && /%\s*$/.test(String(input)))) input = stripUnit(input);
   if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
   if (spec.kind === "ineq") {
