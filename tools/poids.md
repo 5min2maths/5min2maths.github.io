@@ -457,3 +457,42 @@ dépasser ; piste : découper aussi les morceaux MP en chapitres. France (fr_act
 
 Trouvé en route : HINT_VAR.vol (src/riche_11c.js, 06.12) n'a jamais été actif (HINT_VAR déclaré par engine.js, exécuté après) ;
 chargé à la demande, il s'activait dans la seule version publiée : laissé inactif (HINT_VOL11), à brancher par /contenu.
+
+## Chapitres à la demande 2 : MP, banques RICH, minéraux (08.12 après-midi, /entretien ; rapport tools/archive/entretien_chapitres_demande2_08-12.md)
+
+Pourquoi pas les générateurs MP (ch_mp2/3/4.js) : GEN[id] est lu au chargement et à la planification (defis.js enregistre ses
+défis seulement si GEN[id] existe ; planification des séances, carte, reprise filtrent sur GEN[id]) ; un générateur différé
+changerait le catalogue et les défis. Différés à la place :
+- **banques RICH de la MP** (riche_mp2.js : banques MP 2e, sorties du code commun ; riche_mp1.js ; riche_mp34.js) : pseudo-notion
+  `RICH_mp` (jamais « vue » ni « en classe ») → chargées seulement avec tous les chapitres de la classe (préparation, Jour J :
+  Chap.need(null)). Même pseudo-notion pour les trois : la fermeture les exécute dans l'ordre des sources (ordre des clés de RICH,
+  donc départage de richChapter identique). Aucune banque enregistrée après riche_mp34.js ; une banque « mp » ne peut pas être à
+  égalité avec une banque d'une autre filière (bonus de filière 0,5).
+- **leçons actives MP 3e et MP 4e** (act_mp34.js : outils exportés dans AMP34H, 2 chapitres) ; engine.js applique colonBreak aux
+  leçons actives arrivées par un chapitre chargé plus tard (événement m2m-chap).
+- poids.py : une clé RICH.* est permise à un chapitre qui déclare une pseudo-notion RICH_* ; l'élève type du contrôle 2 prend
+  ses notions dans les chapitres de vraies notions.
+
+| Classe | Avant (08.12 midi, master c7c4f24) | Après chapitres 2 | Après minéraux | Plafond | Reste | Tous chapitres vus (après minéraux) |
+|---|---|---|---|---|---|---|
+| nouvel élève | 733 | 719 | 721 | 737 | 16 | — |
+| 9e | 1'129 | 1'115 | 1'116 | 1'133 | 17 | — |
+| 10e | 1'344 | 1'330 | 1'332 | 1'348 | 16 | — |
+| 11e | 1'387 | 1'373 | 1'375 | 1'460 | 85 | 1'449 |
+| 1re Collège | 1'483 | 1'469 | 1'471 | 1'564 | 93 | 1'564 |
+| 2e Collège | 1'581 | 1'567 | 1'568 | 1'635 | 67 | 1'636 |
+| 3e Collège | 1'741 | 1'727 | 1'729 | 1'763 | 34 | 1'756 |
+| 4e Collège | 1'855 | 1'841 | 1'843 | 1'879 | 36 | 1'872 |
+| MP 1re (12mp) | 1'510 | 1'490 | 1'492 | 1'511 | 19 | 1'512 |
+| MP 2e (13mp) | 1'496 | 1'475 | 1'477 | 1'496 | 19 | 1'498 |
+| MP 3e (14mp) | 1'889 | 1'826 | 1'827 | 1'890 | 63 | 1'893 |
+| MP 4e (15mp) | 2'004 | 1'940 | 1'942 | 2'005 | 63 | 2'007 |
+| France 6e / 5e / 4e / 3e | 1'294 / 1'605 / 1'658 / 1'738 | − 14 | 1'282 / 1'593 / 1'645 / 1'726 | 1'670 / 1'704 / 1'735 / 1'760 | 388 / 111 / 90 / 34 | — |
+| France 2nde / 1re / Tle | 2'019 / 2'005 / 2'022 | − 14 | 2'007 / 1'993 / 2'010 | 2'066 / 2'056 / 2'049 | 59 / 63 / 39 | — |
+
+Ko gzip, premier chargement d'un élève sans notion travaillée (tools/poids.py taille). **Plafond « tous chapitres vus »** (non
+décidé, proposé : mesure du 08.12 + 15 Ko) : les MP le dépasseraient déjà avec les plafonds actuels de 1 à 3 Ko (12mp 1'512,
+13mp 1'498, 14mp 1'893, 15mp 2'007) : avec « mesure du 08.12 + 15 », mesure de référence = colonne de droite. Non imposé.
+9e, 10e, nouvel élève : rien de différé (les banques MP 2e sorties du code commun leur donnent 14 Ko) ; leurs banques RICH
+(riche_9, riche_10) sont communes à d'autres classes sans filière : les différer changerait l'ordre de RICH (départage).
+France (fr_act.js) : pas découpée ; reste 34 Ko (3e) à 39 Ko (Tle).
