@@ -2453,6 +2453,8 @@ const Engine = {
 // Deux-points lisibles (16.11) : rappels de cours et « Devine » des leçons actives, une fois tout chargé.
 if (typeof LESSONS !== "undefined") for (const L of Object.values(LESSONS)) if (L && typeof L === "object") { for (const k of ["intro", "regle", "piege"]) if (typeof L[k] === "string") L[k] = colonBreak(L[k]); if (Array.isArray(L.exemple)) L.exemple = L.exemple.map(colonBreak); }
 if (typeof ACTIVE !== "undefined") for (const A of Object.values(ACTIVE)) if (A && A.predict) A.predict.why = colonBreak(A.predict.why);
+/* 08.12 (/entretien, chapitres à la demande 2) : leçons actives d'un chapitre chargé après le lancement (window.loadChap, ex. src/act_mp34.js) : même traitement, une fois. */
+if (typeof ACTIVE !== "undefined" && typeof window !== "undefined") { const vu = new Set(Object.keys(ACTIVE)); window.addEventListener("m2m-chap", () => { for (const k of Object.keys(ACTIVE)) if (!vu.has(k)) { vu.add(k); const A = ACTIVE[k]; if (A && A.predict) A.predict.why = colonBreak(A.predict.why); } }); }
 
 /* 27.11 (agent primaire, tools/primaire_9e.md) : relais des automatismes de fin de primaire (src/primaire.js, paquet 9).
    PRIM.inject n'agit que pour un élève de 9e (CO, hors MP) en grande difficulté (Engine.struggling) : 1 à 2 questions à la

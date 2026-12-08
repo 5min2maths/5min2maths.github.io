@@ -251,6 +251,52 @@ async def scenario(port, url):
         ok(r and at == [i for i in D["C"]["13"] if i not in K], "changement de classe 1re → 2e Collège : socle de la 2e, aucun chapitre de 1re")
         await erreurs()
 
+        # 8. 08.12 (/entretien, CHAPITRES À LA DEMANDE 2) : MP 3e, chapitres différés : banques RICH de la MP (pseudo-notion
+        # RICH_mp : riche_mp2.js, riche_mp1.js, riche_mp34.js) et leçons actives MP 3e / MP 4e (src/act_mp34.js)
+        P14 = "{ system: 'CH', grade: 14, track: 'mp', minutes: 5 }"
+        etat14 = lambda extra="": "(() => { const s = Engine.newState(%s); Engine.autoInit(s); s.placed = true; s.tourDone = true; %s Store.save(s); localStorage.setItem('m2m-auteur', '1'); sessionStorage.clear(); return 1; })()" % (P14, extra)
+        k14 = [i for i in D["C"]["14mp"] if i in K]
+        rich14 = [i for i in k14 if all(n.startswith("RICH_") for n in K[i])]
+        ok(len(rich14) >= 3 and len(k14) > len(rich14), "MP 3e : %d chapitres différés, dont %d de banques RICH" % (len(k14), len(rich14)))
+        async def eleve14(extra=""):
+            await ev(etat14(extra)); await charge(url)
+            return json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+        at = await eleve14()
+        ok(at == [i for i in D["C"]["14mp"] if i not in K] and val(await ev("typeof RICH.eqmp3 === 'undefined' && typeof RICH.affmp2 === 'undefined' && !ACTIVE.eqbic")),
+           "MP 3e, élève sans notion travaillée : socle seul avant l'accueil, ni banques RICH de la MP ni leçons actives MP 3e (%d segments)" % len(at or []))
+        # séance : aucune question tirée sans son chapitre
+        r = val(await ev("(window.__chapMiss = [], startSession(), 1)"))
+        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
+        ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss || [])")) == "[]", "MP 3e : séance, chapitres du programme chargés avant la question")
+        await erreurs()
+        # préparation d'évaluation : banques RICH de la MP chargées, sujet riche de la MP choisi
+        await eleve14()
+        r = val(await ev("(window.__chapMiss = [], screenPrep(), 1)"))
+        q = val(await attend("chapOk(null) && /prépare|évaluation|test/i.test(document.querySelector('#app').textContent) ? 1 : null"))
+        rc = val(await ev("JSON.stringify([richChapter(['eqabs', 'eqbic']), richChapter(['logdef', 'eqexp', 'eqlog']), richChapter(['vabs', 'rel']), richChapter(['droites', 'recipaff'])])"))
+        ok(q == 1 and rc == '["eqmp3","logmp3","cnmp1","affmp2"]' and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]",
+           "MP 3e : préparation d'évaluation, tous les chapitres chargés avant l'écran, banques de la MP (%s)" % rc)
+        await erreurs()
+        # Jour J (onglet « test » de l'accueil) : tous les chapitres
+        await eleve14()
+        r = val(await ev("(homeTab = 'test', screenHome(), 1)"))
+        q = val(await attend("chapOk(null) && typeof RICH.fctmp4 === 'object' && /Jour J/.test(document.querySelector('#app').textContent) ? 1 : null"))
+        ok(q == 1, "MP 3e : Jour J, tous les chapitres chargés (banques RICH comprises)")
+        await erreurs()
+        # leçon active d'une notion de MP 3e (chapitre différé) : chargée à l'ouverture de la leçon, « Devine » traité (colonBreak)
+        await eleve14()
+        r = val(await ev("(!ACTIVE.eqbic && !chapOk(['eqbic']) && (screenLesson('eqbic', () => screenHome(), false, false), 1))"))
+        q = val(await attend("ACTIVE.eqbic && chapOk(['eqbic']) && document.querySelector('#app #pc, #app .act-inline, #app .act-box') ? 1 : null"))
+        cb = val(await ev("JSON.stringify(Object.keys(ACTIVE).filter((k) => ACTIVE[k] && ACTIVE[k].predict && typeof ACTIVE[k].predict.why === 'string' && colonBreak(ACTIVE[k].predict.why) !== ACTIVE[k].predict.why && !/<br>/.test(ACTIVE[k].predict.why)).slice(0, 5))"))
+        ok(r == 1 and q == 1 and cb == "[]", "MP 3e : leçon active eqbic, chapitre chargé à l'ouverture, deux-points traités comme au premier chargement (non traités : %s)" % cb)
+        await erreurs()
+        # chapitre en classe (eqabs) et notion travaillée (coordmp, MP 4e) : leurs leçons actives avant l'accueil, pas les banques RICH
+        at = await eleve14("s.now = { ids: ['eqabs'], since: '2026-12-01' }; s.notions.coordmp = Object.assign(s.notions.coordmp || {}, { seen: 2 });")
+        pris = [i for i in (at or []) if i in K]
+        ok(any("eqabs" in K[i] for i in pris) and any("coordmp" in K[i] for i in pris) and not any(i in rich14 for i in pris),
+           "MP 3e, chapitre en classe (eqabs) et notion travaillée (coordmp) : leurs chapitres avant l'accueil, banques RICH à la demande (%s)" % pris)
+        await erreurs()
+
         # 6. erreurs JavaScript
         ok(not err_total, "aucune erreur JavaScript (" + str(err_total)[:200] + ")")
 

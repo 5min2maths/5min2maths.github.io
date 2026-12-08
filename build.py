@@ -210,7 +210,9 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "riche_mp34.js": ["FRc", "FRl"],
     "riche_mp1.js@1": ["FRc", "FRl"],   # 08.12 (/entretien, chapitres à la demande 2) : morceau = chapitre RICH_mp (fichier entier)
     "riche_mp34.js@1": ["FRc", "FRl"],  # idem
-    "riche_mp2.js@2": ["FRc", "FRl"],   # banques de la MP 2e (paquet mp, chapitre RICH_mp) : jamais en France (track « mp »)
+    "riche_mp2.js@2": ["FRc", "FRl"],
+    "act_mp34.js@1": ["FRc", "FRl"],    # 08.12 (chapitres à la demande 2) : leçons actives MP 3e (chapitre), comme le fichier
+    "act_mp34.js@2": ["FRc", "FRl"],    # leçons actives MP 4e (chapitre)   # banques de la MP 2e (paquet mp, chapitre RICH_mp) : jamais en France (track « mp »)
     "variantes.js@3": ["9", "10", "11", "12", "13mp", "FRc", "FRl"],
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
     "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France

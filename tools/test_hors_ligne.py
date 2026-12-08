@@ -97,6 +97,14 @@ async def scenario(port, url):
         h12 = await cdp.attendre("!window.__ancien && window.__packsAtStart && document.querySelector('#app .home-head') && state && state.profile && state.profile.grade === 12 ? 1 : null", 40)
         ch = val(await ev("(async () => { const a = chapOk(['eq2']); await loadChap(['eq2']); const q = Engine.build('eq2', 2, 7, state.profile); return a + '|' + chapOk(['eq2']) + '|' + !!(q && q.q); })()"))
         ok(bool(h12) and ch == "false|true|true", "hors ligne : 1re Collège, chapitre différé (eq2) chargé à la demande depuis le cache (" + str(ch) + ")")
+        # 08.12 (chapitres à la demande 2) : hors ligne, élève de MP 3e : leçon active (act_mp34.js) et banques RICH de la MP
+        # (préparation, Jour J) chargées depuis le cache du service worker
+        await ev("(() => { const s = Engine.newState({ system: 'CH', grade: 14, track: 'mp', minutes: 5 }); Engine.autoInit(s); s.placed = true; s.tourDone = true; Store.save(s); sessionStorage.clear(); return 1; })()")
+        await ev("window.__ancien = 1, 1")
+        await cdp.call("Page.reload")
+        h14 = await cdp.attendre("!window.__ancien && window.__packsAtStart && document.querySelector('#app .home-head') && state && state.profile && state.profile.grade === 14 ? 1 : null", 40)
+        ch = val(await ev("(async () => { const a = chapOk(null) || !!ACTIVE.eqbic || typeof RICH.eqmp3 !== 'undefined'; await loadChap(['eqbic']); const b = !!ACTIVE.eqbic; await loadChap(null); return a + '|' + b + '|' + chapOk(null) + '|' + richChapter(['eqabs', 'eqbic']); })()"))
+        ok(bool(h14) and ch == "false|true|true|eqmp3", "hors ligne : MP 3e, leçon active et banques RICH de la MP chargées à la demande depuis le cache (" + str(ch) + ")")
         # 04.12 (/app) : hors ligne, visualisation (paquet « v » à la demande) ouverte depuis le cache
         vz = val(await ev("(async () => { const a = typeof VISU.pyth; const d = document.createElement('div'); document.body.appendChild(d); VISU.mount(d, 'pyth'); await d.__visuP; const r = a + '|' + !!d.querySelector('svg'); d.remove(); return r; })()"))
         ok(vz == "undefined|true", "hors ligne : visualisation chargée à la demande depuis le cache (" + str(vz) + ")")
