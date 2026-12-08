@@ -420,5 +420,41 @@ try{
 out.unshift((bad?"ÉCHEC ":"ok ")+tot+" questions de séance, "+bad+" jumelle(s) dans une même séance (sans la règle du 29.11 : "+sans+")"); out.push(...ex);
 document.getElementById("out").textContent=out.join("\n");
 });
+/* ======== pasvu (08.12, agent /app, décision de l'enseignant 2e série n° 2) ======== */
+/* « pas encore vu en classe » dans la séance : notion de la classe (nowOwn) dont le chapitre vient après le chapitre en classe.
+   Rien si : pas de chapitre en classe, même chapitre ou chapitre antérieur, notion d'une année précédente, hors séance
+   (positionnement, préparation : pas de onNotYet). Aucun chapitre à charger (window.loadChap jamais appelé). */
+Lot.section("pasvu", { html: `<main id="app"></main><pre id="out"></pre>`, body: "width:360px;margin:0" }, function () {
+const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
+try { window.scrollTo = () => {}; let charge = 0; window.loadChap = () => { charge++; return Promise.resolve(); };
+  for (const [sys, g, tr] of [["CH", 11, "college"], ["CH", 12, "college"], ["CH", 12, "mp"], ["FR", 8, undefined]]) {
+    state = Engine.newState(sys === "CH" ? { system: "CH", grade: g, track: tr, minutes: 5 } : { system: "FR", grade: g, minutes: 5 }); Engine.autoInit(state); state.placed = true;
+    const chs = nowChapters(); ok(chs.length >= 3, sys + g + " : moins de 3 chapitres");
+    const own = (ch) => ch.ids.filter(nowOwn), c0 = chs.findIndex((c) => own(c).length), c1 = chs.findIndex((c, i) => i > c0 && own(c).length);
+    const avant = own(chs[c0])[0], apres = own(chs[c1])[0];
+    const show = (id, o) => { const q = Engine.make(state, id, 1, 3); session = o === "hors" ? null : { plan: [id], i: 0, score: 0, answered: 0, start: Date.now(), ids: new Set() };
+      renderQuestion({ ...q, id }, { eyebrow: "Séance", onDone: () => 0, onNext: () => 0, onNotYet: o === "prep" ? null : () => 0, onEasy: () => 0 }); return !!document.querySelector(".card .pasvu .tag"); };
+    ok(!show(apres), sys + g + " : étiquette sans chapitre en classe");
+    Engine.setNow(state, [avant]);
+    ok(show(apres), sys + g + " : pas d'étiquette pour « " + apres + " » (chapitre " + c1 + " > " + c0 + ")");
+    ok(!show(avant), sys + g + " : étiquette sur le chapitre en classe");
+    ok(!show(apres, "prep"), sys + g + " : étiquette en préparation (pas de « pas encore vu »)");
+    ok(!show(apres, "hors"), sys + g + " : étiquette hors séance");
+    Engine.setNow(state, [apres]); ok(!show(avant), sys + g + " : étiquette sur un chapitre antérieur");
+    const vieux = chs.flatMap((c) => c.ids).find((id) => !nowOwn(id) && chs.findIndex((c) => c.ids.includes(id)) > c1);
+    if (vieux) ok(!show(vieux), sys + g + " : étiquette sur une notion d'une année précédente (" + vieux + ")");
+    out.push(sys + g + (tr || "") + " : " + chs.length + " chapitres, en classe « " + chs[c1].label + " », exemple après : " + avant);
+  }
+  ok(!charge, "chargement de chapitre demandé (" + charge + ")");
+  /* 360 px : l'étiquette tient dans l'en-tête de la question, sans débordement */
+  state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+  { const chs = nowChapters(), ids = chs.map((c) => c.ids.filter(nowOwn)).filter((l) => l.length); Engine.setNow(state, [ids[0][0]]); session = { plan: [], i: 0, score: 0, answered: 0, start: Date.now(), ids: new Set() };
+    let pire = 0; for (const l of ids.slice(1)) for (const id of l) { const q = Engine.make(state, id, 1, 3); renderQuestion({ ...q, id }, { eyebrow: "Séance", onDone: () => 0, onNext: () => 0, onNotYet: () => 0, onEasy: () => 0 });
+      const m = document.querySelector(".card.pop"), t = document.querySelector(".card .pasvu .tag"); ok(!!t, "360 : pas d'étiquette " + id); if (!t) continue;
+      pire = Math.max(pire, m.scrollWidth - m.clientWidth); ok(t.getBoundingClientRect().right <= m.getBoundingClientRect().right + 1, "360 : étiquette hors de la carte de la question (" + id + ")"); }
+    ok(pire <= 0, "360 : carte de la question qui déborde de " + pire + " px"); }
+} catch (e) { bad.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok pas encore vu en classe : 4 profils, étiquette seulement après le chapitre en classe, en séance, notions de la classe ; 360 px sans débordement") + "\n" + out.join("\n");
+});
 Lot.lance();
 </script>

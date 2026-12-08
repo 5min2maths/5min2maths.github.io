@@ -768,6 +768,7 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .pm-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .pm-sq { width: 18px; height: 18px; min-height: 0; border-radius: 4px; padding: 0; border: 0; box-shadow: none; cursor: pointer; display: inline-block; }
 .pm-sq.on { outline: 2px solid var(--blue); outline-offset: 1px; }
+.pasvu { margin-top: 6px; } /* 08.12 (2e série n° 2) : « pas encore vu en classe », sous l'en-tête de la question */
 .pm-pips { color: var(--gold-deep, #b8860b); letter-spacing: 2px; white-space: nowrap; } /* 29.11 : étapes vers la maîtrise */
 .pm-info { margin-top: 4px; padding: 4px 8px; border-radius: 8px; background: var(--soft, rgba(0,0,0,.05)); }
 
