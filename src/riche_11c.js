@@ -1079,6 +1079,7 @@ function screenEvacomResult() {
    une entrée VARX par niveau, f.co = [11] et f.only : la 11e ne tire que ces formes, la 9e, la 10e, le Collège et la MP
    gardent leur tirage. Placé ici (riche_11c.js, paquet 11s, chargé après perco.js et les modules qui remplissent COMPS) :
    les accesseurs TECH / COMPS de la 11e ne sont pas écrasés. Figures construites à partir des valeurs, jamais la réponse écrite dessus. */
+// @chapitre repere tabval affine fctlec — 10. Fonctions de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -1507,6 +1508,9 @@ function screenEvacomResult() {
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }
   /* libellé, indice et rappel de cours de 11e (TXT_CO, accesseurs d'engine.js), d'après la théorie de 11e */
+})();
+// @chapitre - — libellés et leçons de 11e (CO_X) : au premier écran (catalogue, carte) (08.12, chapitres à la demande : build.py)
+(function () {
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), {
     repere: { label: "Points et courbes d'une fonction", hint: "Un point (a ; b) est sur la courbe de f quand f(a) = b : calcule l'image de son abscisse.",
@@ -1542,6 +1546,7 @@ function screenEvacomResult() {
    Figures construites à partir des valeurs (quadrillage : FIG.plot ; points alignés et configurations : GEO) ; q.hk = données
    de contrôle (centre, rapport, couples point → image, longueurs) lues par tests/questions.html#section=figs_transfo11 :
    chaque image dessinée est l'image exacte, les coordonnées de l'énoncé sont celles de la figure, la réponse n'est jamais dessinée. */
+// @chapitre simil — 11. Transformations de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -1829,6 +1834,9 @@ function screenEvacomResult() {
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   if (typeof TECH !== "undefined") getter(TECH, "simil", T11);
   if (typeof COMPS !== "undefined") getter(COMPS, "simil", C11L);
+})();
+// @chapitre - — libellés et leçons de 11e (CO_X) : au premier écran ; Probabilités (banque RICH.prob11) : au socle (08.12, chapitres à la demande : build.py)
+(function () {
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.txt[11] = CO_X.txt[11] || {}), {
     simil: { label: "Homothéties et similitudes", hint: "Homothétie de centre O et de rapport k : OA' = |k| · OA, A' du même côté que A si k > 0, de l'autre côté si k < 0. Longueurs × |k|, aires × k².",
@@ -2193,6 +2201,7 @@ function screenEvacomResult() {
    formes ici (paquet 11o, 11e seule). Niveaux = difficulté (1 = automatisme de l'année, 2 = enchaînement, 3 = niveau de
    l'évaluation) ; chaque niveau mélange les techniques (TECH). Les formes existantes de la notion sont reprises par leur ctx
    (old) : on ne réécrit que ce qui manquait au niveau de l'évaluation. */
+// @chapitre fracadd fracconv fracmul fracops puiss racprop rel sci scicalc — 1. Nombres et opérations de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -2429,6 +2438,7 @@ function screenEvacomResult() {
    croquis à faire soi-même ; repère : AB², BC², AC² puis « rectangle ? » ; hexagone régulier en valeur exacte). Même mécanisme
    que NO11 (VARX f.co = [11], f.only, posé dans src/ch11_gm.js) ; formes existantes reprises par leur ctx. Pas de figure pour
    le trapèze (l'évaluation demande à l'élève de faire le croquis codé). */
+// @chapitre pyth pythfig pythrec — 2. Pythagore de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -2578,6 +2588,7 @@ function screenEvacomResult() {
    masse d'une poutre ; débit d'un robinet en L/s puis m³/h et durée de remplissage). Même mécanisme que NO11 (VARX f.co = [11],
    f.only, posé dans src/ch11_prop.js) ; formes existantes reprises par leur ctx (renommé quand le même ctx désigne deux
    techniques). */
+// @chapitre gquot ucomp vitesse — 4. Proportionnalité, grandeurs quotients de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -2683,6 +2694,7 @@ function screenEvacomResult() {
    référentiel du cycle (développement du cylindre et de la pyramide, perspective du cylindre, repère de l'espace).
    Même mécanisme que NO11 (VARX f.co = [11], f.only, posé dans src/ch11_gm.js) ; formes existantes reprises par leur ctx
    (renommé « -k » pour les agrandissements, dont le ctx « boule » / « pyr » désignait aussi un volume). */
+// @chapitre airepyr repere3d vol volcomp volcone volmanq — 3. 3D de 11e (08.12, chapitres à la demande : build.py)
 (function () {
   if (typeof VARX === "undefined") return;
   const pk = (a) => a[Math.floor(R.rand() * a.length)];
@@ -2923,8 +2935,12 @@ function screenEvacomResult() {
   add("repere3d", 2, [old("repere3d", 2, ["centre"]), old("repere3d", 2, ["milieu-arete"]), old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 3, ["diag-face"])]);
   add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), extremite3d, old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]); /* 06.12 (option b) : extremite (centre d'une face puis autre extrémité) remplace le centre du pavé (milieu de [OF]), qui reste au niveau 2 */
   /* 06.12 (lecteur critique ch. 3 de 11e, n° 1) : l'indice général de vol (formule du volume) égarait sur une aire totale, un patron
-     ou une conversion : indices par forme (HINT_VAR, engine.js), ici pour ne pas alourdir le premier chargement des autres classes. */
-  if (typeof HINT_VAR !== "undefined") HINT_VAR.vol = [
+     ou une conversion : indices par forme (HINT_VAR, engine.js), ici pour ne pas alourdir le premier chargement des autres classes.
+     08.12 (/entretien, chapitres à la demande) : JAMAIS ACTIF jusqu'ici : HINT_VAR est déclaré par engine.js, exécuté APRÈS ce
+     fichier (« typeof HINT_VAR » valait toujours "undefined"). Chapitre chargé à la demande, il s'activait dans la seule version
+     publiée (empreinte ≠ sources) : laissé inactif ici, à brancher par /contenu (HINT_VAR.vol réservé à la 11e, dans engine.js
+     ou au chargement de l'app ; change l'empreinte suisse de vol en 11e, référence à régénérer). */
+  const HINT_VOL11 = [
     [/^(airecyl|aireprisme)$/, "Aire totale = les deux bases + la surface latérale (déroulée : un rectangle de longueur le périmètre de la base, de largeur la hauteur)."],
     [/^patron-cyl(-inv)?$/, "La longueur du rectangle qui fait le tour du disque est son périmètre, 2πr."],
     [/^conv-cap2?$/, "1 m³ = 1 000 dm³ = 1 000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."]];
