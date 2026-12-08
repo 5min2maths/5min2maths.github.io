@@ -164,6 +164,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .fb.ok { background: var(--ok-soft); color: var(--ok); }
 .fb.hint { background: var(--warn-soft); color: var(--warn); }
 .fb.bad { background: var(--bad-soft); color: var(--bad); }
+/* 09.12 (rapport de testeur du 08.12) : « Je ne sais pas » n'est pas une erreur : fond neutre, pas rose / rouge */
+.fb.idk { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
 .fb .sol { color: var(--ink); }
 .fb b { font-family: var(--font-display); font-size: 1.05rem; }
 .pop { animation: pop 380ms cubic-bezier(.2, 1.4, .4, 1); }

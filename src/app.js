@@ -2952,7 +2952,7 @@ function renderProblem(q, opt) {
        la réponse attendue de chaque partie ratée, toujours. */
     const pAns = (sp) => AnsShow.html(sp); /* 01.12 : formules composées, tous les types de réponse (src/expr.js, AnsShow) */
     const missed = q.parts.map((p, i) => [p, i]).filter(([, i]) => !ok[i]).map(([p, i]) => { const a = pAns(p.spec); return a ? `<li>${p.label.replace(/\s*\([^()\\]*\)\s*$/, "") /* 01.12 (commentaires de l'auteur translin-4, « formules passent mal en correction rouge ») : on retire seulement une parenthèse finale en texte (« (en cm) ») ; avant, « .*? » partait du \( d'une formule et coupait le libellé à « Abscisse de \ » */} <span aria-hidden="true">➜</span> <b>${a}</b></li>` : ""; }).join("");
-    fb.innerHTML = `<div class="fb ${frac === 1 ? "ok" : "bad"} pop"><div class="spread"><b>${frac === 1 ? (tries === 1 ? "Problème résolu du premier coup !" : "Problème résolu.") : ok.filter(Boolean).length + " partie(s) juste(s) sur " + q.parts.length + "."}</b>${d}</div>${missed ? `<div class="small"><b>Les bonnes réponses</b><ul class="plain p-ans">${missed}</ul></div>` : ""}${pSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
+    fb.innerHTML = `<div class="fb ${frac === 1 ? "ok" : giveUp && tries === 0 ? "idk" : "bad"} pop"><div class="spread"><b>${frac === 1 ? (tries === 1 ? "Problème résolu du premier coup !" : "Problème résolu.") : ok.filter(Boolean).length + " partie(s) juste(s) sur " + q.parts.length + "."}</b>${d}</div>${missed ? `<div class="small"><b>Les bonnes réponses</b><ul class="plain p-ans">${missed}</ul></div>` : ""}${pSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Ce problème était…", "Bon problème", "Problème à revoir")}`;
     qbarSet(frac === 1 || opt.noRedo ? "" : '<button class="btn-sec" id="redo">Refaire avec d\'autres valeurs</button>', '<button class="btn-primary" id="nx">Continuer</button>');
     typeset(fb);
@@ -3090,7 +3090,7 @@ function renderQuestion(q, opt) {
     if (solved) nugFly(inp, ypPts() - yp0);
     seanceBarDone();
     if (opt.single) {
-      fb.innerHTML = `<div class="fb ${solved ? "ok" : "bad"} pop"><b>${solved ? "✓ Juste ! " + pick(PRAISE.filter((x) => x !== "Juste !")) : dontKnow ? "D'accord, on s'en occupera. Voici la solution :" : "✗ Pas tout à fait. Voici la solution :"}</b>${solved ? (q.sol ? '<details class="solfull"><summary>Voir la correction</summary><div class="sol">' + q.sol + "</div></details>" : "") /* 26.11 soir (n° 15 : « Bien vu ! » sans explication au positionnement) : correction repliée */ : '<span class="sol">' + q.sol + "</span>"}</div>`;
+      fb.innerHTML = `<div class="fb ${solved ? "ok" : dontKnow ? "idk" : "bad"} pop"><b>${solved ? "✓ Juste ! " + pick(PRAISE.filter((x) => x !== "Juste !")) : dontKnow ? "D'accord, on s'en occupera. Voici la solution :" : "✗ Pas tout à fait. Voici la solution :"}</b>${solved ? (q.sol ? '<details class="solfull"><summary>Voir la correction</summary><div class="sol">' + q.sol + "</div></details>" : "") /* 26.11 soir (n° 15 : « Bien vu ! » sans explication au positionnement) : correction repliée */ : '<span class="sol">' + q.sol + "</span>"}</div>`;
       qbarSet("", '<button class="btn-primary" id="nx">Suivant</button>'); /* 26.11 : barre fixe, même place que « Vérifier » */
       ecranBarApres();
       typeset(fb);
@@ -3103,7 +3103,7 @@ function renderQuestion(q, opt) {
     const guided = !solved && q.guide && q.guide.length;
     // Sans guide interactif : correction dévoilée étape par étape (étape 0, 14.11).
     const solSteps = !solved && !guided && splitSol(q.sol);
-    fb.innerHTML = `<div class="fb ${solved ? "ok" : "bad"} pop"><div class="spread"><b>${solved ? (tries === 1 ? pick(PRAISE) : "Juste au deuxième essai.") : dontKnow ? "Voici la méthode." : "Pas cette fois."}</b>${d}</div>
+    fb.innerHTML = `<div class="fb ${solved ? "ok" : dontKnow ? "idk" : "bad"} pop"><div class="spread"><b>${solved ? (tries === 1 ? pick(PRAISE) : "Juste au deuxième essai.") : dontKnow ? "Voici la méthode." : "Pas cette fois."}</b>${d}</div>
       ${!solved && lastDiag ? `<div class="diag">🔎 ${escT(lastDiag) /* 26.11 soir (n° 3) : <br> de colonBreak affichés en clair avec esc */}</div>` : ""}
       ${guided ? `<button class="btn-primary" id="guide">🪜 On le fait ensemble, pas à pas</button><div id="gsteps" class="stack"></div><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : solSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Cette question était…", "Bonne question", "Question à revoir")}`;

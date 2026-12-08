@@ -179,6 +179,45 @@ sec("auto", () => {
   if (n < 40) fail("trop peu de questions de série vues : " + n);
 });
 
+// ---------- 9. « Je ne sais pas » sur fond neutre (rapport de testeur du 08.12) ----------
+sec("idk", () => {
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true }); let q = null;
+    for (const c of Engine.catalog(state.profile)) { for (let s = 1; s < 10 && !q; s++) { let x; try { x = Engine.make(state, c.id, 1, s); } catch (e) {} if (x && !x.parts && x.spec && x.spec.kind === "value") q = x; } if (q) break; }
+    session = { fmt: "mixte", plan: [q.id + "|1", q.id + "|1"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
+    renderQuestion(q, { eyebrow: "", onDone: () => 0, onNext: () => 0 }); document.getElementById("idk").click();
+    const f = app.querySelector(".fb"); if (!f || !f.classList.contains("idk") || f.classList.contains("bad")) fail(nom + " : « Je ne sais pas » sur fond " + (f && f.className));
+    const cs = f && getComputedStyle(f); if (cs && /rgb\((2[0-9]{2}), (2[0-2][0-9]|1[0-9]{2}), (2[0-2][0-9]|1[0-9]{2})\)/.test(cs.backgroundColor) && cs.backgroundColor !== getComputedStyle(document.querySelector(".card") || f).backgroundColor) fail(nom + " : fond rosé " + cs.backgroundColor);
+    // une vraie erreur reste rouge
+    renderQuestion(q, { eyebrow: "", onDone: () => 0, onNext: () => 0 }); const inp = document.getElementById("ans"); for (const v of ["987654", "987653"]) { inp.value = v; document.getElementById("check").click(); }
+    const f2 = app.querySelector(".fb.bad"); if (!f2) fail(nom + " : réponse fausse sans fond d'erreur");
+  }
+});
+
+// ---------- 10. QCM : explication par mauvaise réponse ; double produit de (2a − 2b)² (rapport de testeur du 08.12) ----------
+sec("qcm", () => {
+  const W = [[-5, 5, /opposé/], [50, 5, /10 fois trop grand/], [0.5, 5, /10 fois trop petit/], [10, 5, /double/], [2.5, 5, /moitié/], [0.2, 5, /inverse/], [6, 5, /une unité/], [5.3, 5, /Tout près/], [9, 5, /trop grand/], [1, 7, /trop petit/]];
+  for (const [v, g, re] of W) if (!re.test(qcmWhy(v, g))) fail("qcmWhy(" + v + ", " + g + ") : " + qcmWhy(v, g));
+  // chaque mauvais choix d'un test rapide a son explication (piège nommé ou qcmWhy)
+  let nb = 0;
+  for (const [nom, p] of [PROFS[0], PROFS[3], PROFS[2]]) { fresh(p, { placed: true });
+    for (const c of Engine.catalog(state.profile).slice(0, 60)) for (const lv of [1, 2]) { const it = qcmMake(c.id, lv); if (!it) continue;
+      it.choices.filter((x) => !x.ok).forEach((x) => { nb++; if (!x.m && !(isFinite(x.v) && isFinite(it.g))) fail(nom + " " + c.id + " : mauvais choix sans explication possible"); }); } }
+  if (nb < 50) fail("trop peu de choix vus : " + nb);
+  // (2a − 2b)² : oubli du double produit, double produit sans le 2
+  fresh(PROFS[0][1]); let seen = 0;
+  for (let s = 1; s < 400 && seen < 30; s++) { R.seed(s * 13 + 1); let q; try { q = GEN.idrem(2); } catch (e) { break; } if (!q || q.ctx !== "deuxlettres") continue; seen++;
+    const m = String(q.q).match(/\((\d*)a - (\d+)b\)\^2/); if (!m) { fail("idrem deuxlettres : énoncé inattendu " + q.q); continue; } const a = +(m[1] || 1), b = +m[2];
+    const sans = a * a + "a^2+" + b * b + "b^2", sans2 = a * a + "a^2-" + a * b + "a*b+" + b * b + "b^2";
+    const hit = (inp) => (q.traps || []).find((t) => { try { return checkAnswer({ kind: "expr", expr: t.e || "" }, inp).status === "correct"; } catch (e) { return false; } });
+    const t1 = hit(sans), t2 = hit(sans2);
+    if (!t1 || !/double produit/.test(t1.m)) fail("(" + a + "a − " + b + "b)² : oubli du double produit non diagnostiqué");
+    if (!t2 || !/DOUBLE produit/.test(t2.m)) fail("(" + a + "a − " + b + "b)² : double produit sans le 2 non diagnostiqué");
+    if (checkAnswer(q.spec, sans).status === "correct" || checkAnswer(q.spec, sans2).status === "correct") fail("piège accepté comme réponse");
+  }
+  if (seen < 10) fail("idrem deuxlettres : " + seen + " tirage(s)");
+});
+
 //@@SECTIONS@@
 
 parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");
