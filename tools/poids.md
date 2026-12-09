@@ -522,13 +522,17 @@ questions des classes suivantes. Marge large (≥ 66 Ko).
 |---|---|---|---|---|---|---|
 | 6e | 1'298 | 1'299 | 1'670 | 371 | — | 0 |
 | 5e | 1'613 | 1'614 | 1'704 | 90 | — | 0 |
-| 4e | 1'668 | 1'669 | 1'735 | 66 | — | 0 |
-| 3e | 1'752 | **1'727** | 1'760 | 33 | 1'762 | 8 |
-| 2nde | 2'033 | **1'998** | 2'066 | 68 | 2'048 | 12 |
-| 1re | 2'009 | **1'988** | 2'056 | 68 | 2'019 | 11 |
-| Tle | 2'026 | **1'996** | 2'049 | 53 | 2'037 | 9 |
-| classes suisses | — | + 1 (table K du chargeur) | inchangés | 9e 5, 10e 4, MP 1re 8, MP 2e 8 | — | — |
+| 4e | 1'668 | 1'668 | 1'735 | 67 | — | 0 |
+| 3e | 1'752 | **1'730** | 1'760 | 30 | 1'760 | 5 |
+| 2nde | 2'033 | **1'997** | 2'066 | 69 | 2'043 | 7 |
+| 1re | 2'009 | **1'988** | 2'056 | 68 | 2'017 | 7 |
+| Tle | 2'026 | **1'996** | 2'049 | 53 | 2'035 | 7 |
+| classes suisses | — | ± 0 (table K plus grande, table C en plages) | inchangés | 9e 6, 10e 4, MP 1re 8, MP 2e 8 | 3e Collège 1'784 / 1'784, 4e 1'900 / 1'900 (0,1 Ko) | — |
 
 Ko gzip, premier chargement d'un élève sans notion travaillée (tools/poids.py taille). « Tous chapitres vus » France : non
-plafonné (PLAFOND_TV_KO n'a pas de ligne France) ; la 3e dépasse de 2 Ko le plafond du premier chargement (1'762 > 1'760) :
+plafonné (PLAFOND_TV_KO n'a pas de ligne France), sous le plafond du premier chargement (3e : 1'760 / 1'760, exact) :
 **à décider** (plafond « tous chapitres vus » France = mesure du 09.12 + 15 Ko, comme le Collège ?). Aucun plafond relevé.
+Premier essai à 40 chapitres France : « tous chapitres vus » de la 4e Collège à 1'901 > 1'900 (table K dans index.html, commune
+à toutes les classes, +0,6 Ko) ; d'où 26 chapitres, reprises de 3e au socle, et la table C du chargeur en plages (−0,25 Ko).
+**3e et 4e Collège « tous chapitres vus » sont à 0,1–0,5 Ko de leur plafond** : la prochaine fusion qui touche index.html ou leurs
+chapitres le dépassera.

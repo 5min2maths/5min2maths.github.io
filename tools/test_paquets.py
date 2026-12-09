@@ -306,7 +306,7 @@ async def scenario(port, url):
             nom = {9: "3e", 10: "2nde", 11: "1re", 12: "Tle"}[g] + " France"
             etatf = lambda extra="", PF=PF: "(() => { const s = Engine.newState(%s); Engine.autoInit(s); s.placed = true; s.tourDone = true; %s Store.save(s); localStorage.setItem('m2m-auteur', '1'); sessionStorage.clear(); return 1; })()" % (PF, extra)
             kf = [i for i in D["C"][cle] if i in K]
-            ok(len(kf) >= 6, "%s : %d chapitres différés" % (nom, len(kf)))
+            ok(len(kf) >= 5, "%s : %d chapitres différés" % (nom, len(kf)))
             async def elevef(extra="", etatf=etatf):
                 await ev(etatf(extra)); await charge(url)
                 return json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
