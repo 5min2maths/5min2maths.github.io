@@ -6318,7 +6318,8 @@ VISU._h = (() => {
       for (let i = 0; i <= 360; i++) { const x = -4.6 + (9.2 * i) / 360, y = f(x); if (y > 7.2 || y < -6.7) { if (pts.length > 1) parts.push(pts); pts = []; } else pts.push(X(x).toFixed(1) + "," + Y(y).toFixed(1)); }
       if (pts.length > 1) parts.push(pts);
       parts.forEach((q) => (g += `<polyline class="vz-courbe" points="${q.join(" ")}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`));
-      g += TC(X(-4.3), Y(6.2), "f(x) = " + C().tex, 11, BLEU, 700, "start");
+      { const lab = "f(x) = " + C().tex; /* fond blanc : la courbe passe sous l'étiquette (09.12) */
+        g += `<rect x="${X(-4.3) - 3}" y="${Y(6.2) - 11}" width="${lab.length * 6.4 + 6}" height="15" rx="3" style="fill:#fff;opacity:.9"/>` + TC(X(-4.3), Y(6.2), lab, 11, BLEU, 700, "start"); }
       let txt = "";
       if (st.m === "img") {
         const y = f(st.x), dans = y <= 7 && y >= -6.5, P = [X(st.x), Y(cl(y, -6.5, 7))];
