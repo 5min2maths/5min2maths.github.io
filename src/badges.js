@@ -45,7 +45,9 @@ const Badges = {
   },
   // Badges de l'élève : les badges de thème suivent le découpage de son référentiel (CO, matu ou MP).
   list(state) {
-    const themes = state && state.profile ? Engine.themeOrder(Engine.catalog(state.profile).filter((c) => c.current), state.profile) : Object.keys(THEMES);
+    let themes = state && state.profile ? Engine.themeOrder(Engine.catalog(state.profile).filter((c) => c.current), state.profile) : Object.keys(THEMES);
+    /* 09.12 (/contenu, découpage des chapitres France) : badges de chapitre pour les chapitres de l'année seulement (pas « 6e · Fractions ») */
+    if (state && state.profile && state.profile.system === "FR") themes = themes.filter((th) => !/^(\d+e|2nde|1re|Tle) · /.test(Engine.themeLabel(th, state.profile)));
     /* 28.11 (agent pepite-ecrans, séparation France / romand) : le profil France n'a pas de notes 1–6 (niveaux de maîtrise
        du LSU) ; les critères des badges de maîtrise le disent sans note. Seuils de calcul inchangés. */
     const fr = !!(state && state.profile && state.profile.system === "FR");
