@@ -5199,6 +5199,24 @@ function frDefis(G) {
     const x = QN(q + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".", { ctx, canon: String(k), guide: guide || [], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2] || "Relis la situation."))).filter(Boolean) });
     return Object.assign(x, { choix: opts.length, shownOk: true }); };
   const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T12[id] = tech; C12[id] = comps; };
+  /* 09.12 (/entretien, chapitres à la demande France ; tools/decoupe_fr.py, tools/poids.md) : outils communs aux chapitres
+     ci-dessous, chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres des notions posés
+     à la fin de chaque chapitre (même texte qu'avant, sur la liste des notions du chapitre) ; liens et registres globaux après. */
+  const __reg = (__ks, __ts) => {
+    globalThis.PRETFR12 = (globalThis.PRETFR12 || []).concat(__ks.filter((id) => GEN[id]));
+    if (typeof UPFR !== "undefined" && UPFR[12]) for (const id of __ks) delete UPFR[12][id]; /* niveaux propres à la Tle : plus de niveau minimal relevé */
+    for (const id of __ks) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L12[id][lv]) continue; const f = () => NOFR12(id, lv); f.fr = [12]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+    const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined" && T12[id] && T12[id].length) getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12[id]) getter(COMPS, id, C12[id]); }
+  };
+  globalThis.FRCH12 = { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, get CUR() { return CUR; }, set CUR(v) { CUR = v; }, __reg };
+})();
+// @chapitre suitelim recurrence limites limitinf asymptotes continuite tvi compo derivcomp derivseconde etudefct lnfr lnexp etudelnexp croissance trigfr primitives eqdiff integrale aireint intparties intmaj suiteint — limites (Tle.AN.04) : limites des fonctions de référence et opérations
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- limites (Tle.AN.04) : limites des fonctions de référence et opérations (niveau 1, à la place des limites de
      polynôme en un point fini, où la limite est la valeur) ---------- */
   const limRefInf = () => { const a = pk([1, -1]) * ri(1, 5), k = pk([1, -1]) * ri(1, 9), sq = R.rand() < 0.4, right = R.rand() < 0.5;
@@ -5367,6 +5385,13 @@ function frDefis(G) {
     3: [old("suiteint", 3, ["seuil-exp"]), old("suiteint", 3, ["limite-nIn-ex"]), old("suiteint", 3, ["limite-nIn-inv"]), old("suiteint", 3, ["wallis"]), old("suiteint", 3, ["limite-nIn-emx"])] },
     [["Calculer les premiers termes", ["puissance", "exponentielle"]], ["Sens de variation par la différence", ["difference", "seuil-exp"]], ["Relation de récurrence (linéarité, parties)", ["somme-consecutifs", "beta", "ipp-recurrence", "wallis"]], ["Limite d'une suite d'intégrales", ["limite-nIn-emx", "limite-nIn-ex", "limite-nIn-inv"]]],
     ["Sens de variation par la différence ; Calculer les premiers termes", "Relation de récurrence (linéarité, parties)", "Sens de variation par la différence ; Limite d'une suite d'intégrales ; Relation de récurrence (linéarité, parties)"]);
+  Object.assign(FRCH12, { limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils (définitions seules) des chapitres suivants, au premier chargement
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen } = FRCH12;
   /* ---------- 07.12 (/contenu, décidé par l'enseignant le 07.12) : espace de Tle sans plans paramétriques ni formule de la distance
      point-plan (hors programme 2019) : formes nouvelles sur le vecteur normal, l'équation cartésienne, l'orthogonalité et le
      projeté orthogonal (Tle.GE, programme 2019 : « déterminer une équation cartésienne d'un plan connaissant un point et un vecteur
@@ -5385,6 +5410,13 @@ function frDefis(G) {
   const rvec = () => { let u; do { u = [ri(-4, 4), ri(-4, 4), ri(-4, 4)]; } while (u.filter((x) => x).length < 2); return u; };
   /* plans, niveau 1 : lire un vecteur normal sur l'équation cartésienne (QCM) */
   const colin3 = (w, n) => w[0] * n[1] === w[1] * n[0] && w[1] * n[2] === w[2] * n[1] && w[0] * n[2] === w[2] * n[0];
+  Object.assign(FRCH12, { GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3 });
+})();
+// @chapitre vect3d colin droite3d plans posrel pscal3d distances — chapitre 3
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   const plNormalLu = () => { const n = rvec(), d = R.nz(-9, 9); if (n.some((x) => Math.abs(x) === Math.abs(d))) return null;
     const k = pk([1, 2, -1, 3]), good = n.map((x) => k * x), wrong = [[n[0], n[1], d], [n[1], n[2], n[0]], n.map((x, i) => (i === 0 ? -x : x))];
     if (wrong.some((w) => colin3(w, n) || w.every((x) => !x)) || new Set(wrong.map(String)).size < 3) return null;
@@ -5511,6 +5543,14 @@ function frDefis(G) {
     3: [prTetra, prDist, old("distances", 3, ["cable"])] },
     [["Projeté orthogonal d'un point sur un plan, distance", ["projete-donne", "projete-t", "projete-H", "projete-distance-plan", "projete-distance-drone", "projete-distance-lampe"]], ["Distance d'un point à une droite", ["point-droite", "cable"]], ["Aires et volumes", ["aire-rectangle", "aire-formule", "tetraedre-projete"]]],
     ["Projeté orthogonal d'un point sur un plan, distance ; Aires et volumes", "Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite ; Aires et volumes", "Aires et volumes ; Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite"]);
+  Object.assign(FRCH12, { plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre denombr combi binomiale sommeva — chapitre 4
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   own("denombr", { 1: [old("denombr", 1, ["tenue"]), old("denombr", 1, ["pizza"]), old("denombr", 1, ["code"]), old("denombr", 1, ["glace"]), old("denombr", 1, ["cadenas"]), old("denombr", 1, ["trajet"]), old("denombr", 1, ["menu"])],
     2: [old("denombr", 2, ["election"]), old("denombr", 2, ["file"]), old("denombr", 2, ["podium"]), old("denombr", 2, ["code-diff"]), old("denombr", 2, ["relais"]), old("denombr", 2, ["livres"])],
     3: [old("denombr", 3, ["diagonales"]), old("denombr", 3, ["tournoi"]), old("denombr", 3, ["tournoi-ar"]), old("denombr", 3, ["complement"]), old("denombr", 3, ["poignees"])] },
@@ -5531,6 +5571,12 @@ function frDefis(G) {
     3: [old("sommeva", 3, ["concentration-n"]), old("sommeva", 3, ["minoration"]), old("sommeva", 3, ["jeu-repete"])] },
     [["Espérance et variance d'une somme", ["esperance-somme", "variance-somme", "des-V", "des-E"]], ["Moyenne d'un échantillon", ["moyenne-echantillon", "bernoulli-piece", "bernoulli-serveur", "bernoulli-sondage", "jeu-repete"]], ["Inégalité de Bienaymé-Tchebychev, concentration", ["bienayme", "concentration-n", "minoration"]]],
     ["Moyenne d'un échantillon ; Espérance et variance d'une somme", "Espérance et variance d'une somme ; Moyenne d'un échantillon ; Inégalité de Bienaymé-Tchebychev, concentration", "Inégalité de Bienaymé-Tchebychev, concentration ; Moyenne d'un échantillon"]);
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils (définitions seules) des chapitres suivants, au premier chargement
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM } = FRCH12;
   /* =================== 07.12 (/contenu, enrichissement France lycée ; rapport tools/archive/contenu_enrichir_fr_lycee_07-12.md) ===================
      Formes nouvelles de Tle, niveau 1 d'abord (application directe, questions flash, QCM à justification), puis niveaux 2–3 des notions
      à 3 contextes : autre tâche mentale (lecture de tableau, énoncé inverse, choix justifié, interprétation), pas d'autres nombres.
@@ -5544,6 +5590,13 @@ function frDefis(G) {
   const PL = (v) => String(r6(v)).replace(".", ","); /* nombre en texte (hors formule) */
   const cf = (v, e) => (v === 1 ? e : v === -1 ? "-" + e : r6(v) + "*" + e);
   const tabX = (xs, ys, f = "f(x)") => M("\\begin{array}{c|" + "c".repeat(xs.length) + "} x & " + xs.map(N).join(" & ") + " \\\\ \\hline " + f + " & " + ys.map(N).join(" & ") + " \\end{array}");
+  Object.assign(FRCH12, { GX12, plus, opt, PL, cf, tabX });
+})();
+// @chapitre tvi derivseconde eqdiff primitives intparties lnfr trigfr — tvi : QCM de conclusion (niveau 1), encadrement lu dans un tableau de 
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- tvi : QCM de conclusion (niveau 1), encadrement lu dans un tableau de valeurs (2), arrondi au centième (3) ---------- */
   const tviQcm = () => { const a = ri(-3, 1), b = a + ri(2, 5), k = pk([0, 0, ri(-5, 5)]), same = R.rand() < 0.35, p = k - ri(1, 6), q = k + ri(1, 6), [fa, fb] = same ? (R.rand() < 0.5 ? [k + ri(1, 4), k + ri(1, 5)] : [k - ri(1, 4), k - ri(1, 5)]) : R.rand() < 0.5 ? [p, q] : [q, p];
     const eq = "f(x) = " + N(k), opts = sh([opt(!same, "L'équation " + M(eq) + " admet au moins une solution dans " + M("[" + N(a) + " \\,;\\, " + N(b) + "]") + ".", "Les valeurs " + PL(fa) + " et " + PL(fb) + " sont du même côté de " + PL(k) + " : le théorème ne s'applique pas."),
@@ -5628,6 +5681,14 @@ function frDefis(G) {
     return choose("La fonction " + M("f(x) = " + f) + " (définie sur " + M(f.includes("frac") ? "\\mathbb{R}^*" : "\\mathbb{R}") + ") est :", [opt(p === 1, "paire", "Calcule f(−x) avec cos(−x) = cos x et sin(−x) = −sin x."), opt(p === 2, "impaire", "Calcule f(−x) avec cos(−x) = cos x et sin(−x) = −sin x."), opt(p === 3, "ni paire ni impaire", "Compare f(−x) avec f(x) et avec −f(x).")],
       M("\\cos(-x) = \\cos x") + ", " + M("\\sin(-x) = -\\sin x") + " : " + (p === 1 ? M("f(-x) = f(x)") + ", f est paire (courbe symétrique par rapport à l'axe des ordonnées)." : p === 2 ? M("f(-x) = -f(x)") + ", f est impaire (courbe symétrique par rapport à l'origine)." : M("f(-x)") + " n'est égal ni à " + M("f(x)") + " ni à " + M("-f(x)") + " : " + M("f(0) = 1 \\neq 0") + ", donc f n'est pas impaire, et " + M("f\\left(-\\frac{\\pi}{2}\\right) \\neq f\\left(\\frac{\\pi}{2}\\right)") + ", donc f n'est pas paire.") + (p === 3 ? " Elle n'est ni paire ni impaire." : " Elle est " + lab[p - 1] + "."), "parite-" + ["paire", "impaire", "ni"][p - 1]); };
   plus("trigfr", 1, [rt(trigPar)], ["Parité d'une fonction trigonométrique", ["parite-paire", "parite-impaire", "parite-ni"]]);
+  Object.assign(FRCH12, { tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre suitelim sommeva etudefct pscal3d droite3d aireint — lot 2 (07.12) : niveau 1 d'abord - suites (limite d'une suite arithmét
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- lot 2 (07.12) : niveau 1 d'abord — suites (limite d'une suite arithmético-géométrique, théorème de convergence
      monotone), linéarité E(aX + b) / V(aX + b), variations lues sur f', produit scalaire (nature de deux vecteurs),
      représentation paramétrique (appartenance, vecteur directeur), aire et signe de l'intégrale ---------- */
@@ -5712,6 +5773,14 @@ function frDefis(G) {
       neg ? "f est négative : l'aire vaut " + M("-\\int_{" + a + "}^{" + b + "} f(x)\\,\\mathrm{d}x = " + I) + " u.a." : "f est positive : l'aire est égale à l'intégrale, " + M(String(I)) + " u.a.", neg ? "aire-signe-negative" : "aire-signe-positive",
       [GR("Une aire peut-elle être négative ? Tape 1 pour oui, 2 pour non.", 2, "Non.")]); };
   plus("aireint", 1, [rt(aireSig)], ["Aire toujours positive : signe de la fonction", ["aire-signe-negative", "aire-signe-positive"]]);
+  Object.assign(FRCH12, { agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre compo limitinf derivcomp — lot 3 (07.12) : composée (décomposer), croissances comparées (QCM), dé
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- lot 3 (07.12) : composée (décomposer), croissances comparées (QCM), dérivée de e^u et ln u, coordonnées dans un cube ---------- */
   const decomp = () => { const a = pk([2, 3, 5, -2]), b = pk([1, -1]) * ri(1, 7), t = ri(0, 2), g = a + "x" + sg(b);
     const F = [["\\sqrt{" + g + "}", "\\sqrt{x}", "racine"], ["\\mathrm{e}^{" + g + "}", "\\mathrm{e}^{x}", "exp"], ["(" + g + ")^{3}", "x^{3}", "cube"]][t];
@@ -5734,13 +5803,35 @@ function frDefis(G) {
       M("(\\ln u)' = \\frac{u'}{u}") + " avec " + M("u(x) = x^2 + " + c + " > 0") + ", " + M("u'(x) = 2x") + " : " + M("f'(x) = \\frac{2x}{x^2 + " + c + "}") + ".",
       { ctx: "derivee-ln-u", guide: [GR(M("u'(x)") + " : coefficient de " + M("x") + " ?", 2, M("2x") + ".")], traps: [{ e: "1/(x^2+" + c + ")", m: "(ln u)' = u'/u : multiplie par u'." }, { e: "1/(2*x)", m: "C'est u'/u, pas 1/u'." }] }); };
   plus("derivcomp", 2, [rt(derEU)], ["Dériver e^u et ln u", ["derivee-exp-u", "derivee-ln-u"]]);
+  Object.assign(FRCH12, { decomp, crComp, derEU });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils (définitions seules) des chapitres suivants, au premier chargement
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, decomp, crComp, derEU } = FRCH12;
   const CUBE = { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], E: [0, 0, 1], F: [1, 0, 1], G: [1, 1, 1], H: [0, 1, 1] };
+  Object.assign(FRCH12, { CUBE });
+})();
+// @chapitre vect3d — chapitre 10
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, decomp, crComp, derEU, CUBE, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   const cubeC = () => { const S = pk([["FG", 0], ["CG", 0], ["EH", 0], ["BF", 0], ["EG", 1], ["BG", 1], ["DG", 1], ["FH", 1], ["CH", 1], ["BH", 2], ["AG", 2]]), P = CUBE[S[0][0]], Q = CUBE[S[0][1]], I = P.map((x, i) => (x + Q[i]) / 2);
     if (I.filter((x) => x === 0.5).length === 0) return null;
     return VP("On considère le cube " + M("ABCDEFGH") + " (face " + M("ABCD") + " en bas, " + M("E") + " au-dessus de " + M("A") + ", " + M("F") + " de " + M("B") + ", " + M("G") + " de " + M("C") + ", " + M("H") + " de " + M("D") + ") dans le repère " + M("(A \\,;\\, \\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE})") + ". Donne les coordonnées du milieu " + M("I") + " de " + M("[" + S[0] + "]") + " (« x ; y ; z »).", I,
       M(S[0][0] + P3(P)) + " et " + M(S[0][1] + P3(Q)) + " : " + M("I") + " a pour coordonnées les moyennes, " + M("I" + P3(I)) + ".", ["cube-milieu-arete", "cube-centre-face", "cube-centre"][S[1]],
       [GP("Coordonnées de " + M(S[0][0]) + " (« x ; y ; z ») ?", P, M(P3(P)) + "."), GP("Coordonnées de " + M(S[0][1]) + " ?", Q, M(P3(Q)) + ".")]); };
   plus("vect3d", 1, [rt(cubeC)], ["Coordonnées dans un cube", ["cube-milieu-arete", "cube-centre-face", "cube-centre"]]);
+  Object.assign(FRCH12, { cubeC });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre factor distrib idrem eq2 puiss tabsignes — 07.12 nuit (/contenu, passe lycée FR ; À VALIDER) : automatismes repri
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, decomp, crComp, derEU, CUBE, cubeC, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- 07.12 nuit (/contenu, passe lycée FR ; À VALIDER) : automatismes repris en Tle (FR_SHOW[12], voir plus bas) : niveaux
      propres à la Tle, formes existantes reprises par leur ctx (les plus exigeantes d'abord : calcul algébrique au service de
      l'analyse de Tle) ---------- */
@@ -5774,6 +5865,13 @@ function frDefis(G) {
     3: [old("tabsignes", 3, ["quotient-negatif", "quotient"]), old("tabsignes", 3, ["ramener"]), old("tabsignes", 2, ["factoriser"])] },
     [["Signe d'une fonction affine ; valeurs à placer", ["zero-affine", "signe-affine", "valeurs-ligne"]], ["Signe d'un produit", ["produit", "produit-negatif", "factoriser"]], ["Signe d'un quotient", ["quotient", "quotient-negatif"]], ["Se ramener à une comparaison à 0", ["ramener"]]],
     ["Racine et signe d'une fonction affine, valeurs à placer, signe d'un produit", "Factoriser puis étudier le signe, produit, quotient", "Quotient négatif, se ramener à 0, factoriser"]);
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre recurrence asymptotes continuite colin — 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) :
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, decomp, crComp, derEU, CUBE, cubeC, __reg } = FRCH12;
+  const __L0 = new Set(Object.keys(L12)), __T0 = new Set(Object.keys(T12));
   /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : récurrence, asymptotes, continuité (niveaux 2–3 peu
      variés), décomposition d'un vecteur dans une base (Tle.AG.04, AG.06, AG.07 : moins de 3 formes). Modèles : exercices d'application du
      manuel Sésamath de Tle spécialité 2020 (récurrence : divisibilité, initialisation oubliée ; continuité : partie entière, image d'une
@@ -5865,6 +5963,13 @@ function frDefis(G) {
       base ? "Les points " + M("A") + ", " + T.map((k) => M(k)).join(", ") + " ne sont pas dans un même plan : les trois vecteurs ne sont pas coplanaires, ils forment une base." : "Les points " + M("A") + ", " + T.map((k) => M(k)).join(", ") + " sont dans un même plan (une face ou un plan diagonal du cube) : les vecteurs sont coplanaires, ce n'est pas une base.", "base-cube"); };
   plus("colin", 1, [rt(decCube), rt(baseQ)], ["Décomposer dans une base du cube ; reconnaître une base", ["decomposition-cube", "base-cube"]]);
   plus("colin", 2, [rt(decMil), rt(decCube)], ["Décomposer dans une base du cube ; reconnaître une base", ["decomposition-milieu", "decomposition-cube"]]);
+  Object.assign(FRCH12, { recDiv, recDiv2, recEtape, recOubli, asExp, asLn, asQuot, asLues, coExpLn, coSuite, coEnt, CUBEtxt, VEC, BASE, decCube, decMil, baseQ });
+  __reg(Object.keys(L12).filter((k) => !__L0.has(k)), Object.keys(T12).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — liens compétence → formes et registres globaux de la classe (au premier chargement)
+(function () {
+  if (typeof FRCH12 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, rt, L12, T12, C12, prof12, fx, C12q, HORS12, ST12, horsFR12, okId, FN12, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, limRefInf, limRefSomme, limTaux, limTaux0, limComparaison, asParam, coutMoyen, GP, TP, P3, V3c, dot3, add3, plE, cmpT, parD, NNORM, rpt, FT, hid, rvec, colin3, plNormalLu, plOrthoDroite, plPerp, plMediateur, prSetup0, prS, prDonne, prT, prH, prDist, prTetra, posOrthoM, GX12, plus, opt, PL, cf, tabX, tviQcm, tviFams, solveInc, tviTable, tviArr, convSigne, convIneg, edQcm, edConst, priQcm, priU, ippChoix, lnIneq, trigPar, agLim, monoQcm, linVA, varFp, extFp, natUV, repP, dirPts, dirVec, aireSig, decomp, crComp, derEU, CUBE, cubeC, recDiv, recDiv2, recEtape, recOubli, asExp, asLn, asQuot, asLues, coExpLn, coSuite, coEnt, CUBEtxt, VEC, BASE, decCube, decMil, baseQ } = FRCH12;
   /* ---------- liens compétence → formes, Tle (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue de Tle qui partage une notion avec une autre ne tire que les formes (ctx) qui la concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ; Q = notions ajoutées à une capacité (lnexp : tangentes et extremums → AN.07, u'eᵘ et u'/u → AN.17, intégrales → AN.21 ; continuite, rattachée à aucune capacité : → AN.11, image d'une suite convergente → AN.12) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
@@ -5928,10 +6033,4 @@ function frDefis(G) {
   globalThis.FR_SHOW = Object.assign(globalThis.FR_SHOW || {}, { 12: ["factor", "distrib", "idrem", "eq2", "puiss", "tabsignes"] });
   globalThis.NOFR12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
   globalThis.TECH12 = T12; globalThis.COMPS12 = C12;
-  globalThis.PRETFR12 = (globalThis.PRETFR12 || []).concat(Object.keys(L12).filter((id) => GEN[id]));
-  if (typeof UPFR !== "undefined" && UPFR[12]) for (const id of Object.keys(L12)) delete UPFR[12][id]; /* niveaux propres à la Tle : plus de niveau minimal relevé */
-  for (const id of Object.keys(L12)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L12[id][lv]) continue; const f = () => NOFR12(id, lv); f.fr = [12]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
-  const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof12() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T12)) { if (typeof TECH !== "undefined" && T12[id] && T12[id].length) getter(TECH, id, T12[id]); if (typeof COMPS !== "undefined" && C12[id]) getter(COMPS, id, C12[id]); }
 })();
