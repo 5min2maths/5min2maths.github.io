@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SPECS = Path(os.environ.get("JESAIS_SPECS", Path.home() / "Projets/5min2maths-presentation/controle/je_sais_09-12/_outils"))
-VOL = Path.home() / "Projets/5min2maths/suivi/volumes.json"
+VOL = Path(os.environ.get("JESAIS_VOL", Path.home() / "Projets/5min2maths/suivi/volumes.json"))  # 09.12 : JESAIS_VOL = mesure d'un worktree (tools/volumes.py)
 REFS = "".join((ROOT / "src" / f).read_text() for f in ("ref_co.js", "ref_matu.js", "ref_mp.js", "ref_fr.js"))
 # clé de l'app (jsKey, src/app.js) ← fichier de maquette ; paquet de publication
 CLASSES = [("9", "spec_9.py", "9s"), ("10", "spec_10.py", "10s"), ("11", "spec_11.py", "11o"),

@@ -91,6 +91,7 @@ LIENS = {
     "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone"],
     "11GM2.06": ["volcomp"], "11GM2.07": ["volmanq"],
     "11FA1.01": ["ucomp"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot"], "11FA1.04": ["gquot"], "11FA1.05": ["gquot@3", "vitesse@3"],  # 01.12 : niveaux de 11e (PR11), formes par compétence (FORMES)
+    "11FA2.01": ["litecr"], "11FA2.04": ["litinterp"], "11FA2.05": ["litequiv"],  # 09.12 (/contenu) : notions de 11e (src/ch11_litt.js, fin)
     "11FA2.02": ["valnum"], "11FA2.03": ["litelab"], "11FA2.06": ["reduire"], "11FA2.07": ["reduire"],
     "11FA2.08": ["parenth"], "11FA2.09": ["distrib"], "11FA2.10": ["distrib"], "11FA2.11": ["idrem"],
     "11FA2.12": ["factor"], "11FA2.13": ["factor"], "11FA2.14": ["demoalg"],

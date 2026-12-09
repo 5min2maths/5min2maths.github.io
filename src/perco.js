@@ -696,12 +696,12 @@
         play: toi(["D'abord 4², puis multiplie par 3.", "(2 + 3)² = 25 ; 2² + 3² = 13."], [W(48, "3 · 16 = 48."), W(12, "25 − 13 = 12 = 2 · 2 · 3 : les deux expressions ne sont pas équivalentes.")]) } },
   ]);
   /* années où la notion reste au programme (reprises), et placement dans les chapitres du CO (comme ch11_rep3d.js) */
-  const AG = { isom: [10, 11], ensco: [10, 11], fctlec: [10, 11], litconv: [11] };
+  const AG = { isom: [10, 11], ensco: [10, 11], fctlec: [10, 11] }; /* 09.12 (enseignant) : litconv retirée de la 11e, remplacée par litecr / litinterp / litequiv (ch11_litt.js) */
   for (const n of NOTIONS) if (AG[n.id]) n.again = AG[n.id];
   if (typeof ORDRE !== "undefined" && ORDRE.CO) Object.assign(ORDRE.CO, { numer: 0.5, ensco: 36.5, isom: 44.5, fctlec: 45.5, litconv: 61.5 });
   if (typeof ORDRE_THEME !== "undefined" && ORDRE_THEME.CO_BY) Object.assign(ORDRE_THEME.CO_BY, {
     isom: { 9: "9C11", 10: "10C13", 11: "11C11" }, ensco: { 9: "9C08", 10: "10C06", 11: "11C01" }, numer: { 9: "9C01" },
-    fctlec: { 9: "9C12", 10: "10C11", 11: "11C10" }, litconv: { 10: "10C07", 11: "11C05" } });
+    fctlec: { 9: "9C12", 10: "10C11", 11: "11C10" }, litconv: { 10: "10C07" } });
 
   // ======================= formes ajoutées à des notions existantes (VARX) =======================
   // simil : homothéties (31-TR3, 31-TR8, 11e) : centre, rapport, image d'un point et d'une longueur, rapport négatif.
