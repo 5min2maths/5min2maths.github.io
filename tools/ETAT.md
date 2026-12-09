@@ -8,6 +8,12 @@ Dernière mise à jour : 09.12.2026 (agent /app, « Je sais… » dans l'app) ; 
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 09.12 — VISUALISATIONS LOT 8 (session principale) — FUSIONNÉ dans master (03a3a90, d7d0687), non publié
+- 8 visus : images (préimages), domaine, barres (mise en équation), oignon (transformer une formule), horaire (vitesse = pente), densite, intersection (parabole/droite, Δ), parasite (équation rationnelle) ; branchées sur fimg, domaine, probeq, formule, vitesse, gquot, inter, eqrat ; droites → pente.
+- tests/visu.html L8-1 à L8-8 verts (test « écriture » d'intersection : lu ligne par ligne, faux positif corrigé) ; plafonds de poids tenus.
+- Planche 360 px : 5min2maths-presentation/controle/visu_09-12_lot8/index.html — À MONTRER à l'enseignant avant la publication du 11.12.
+- Reste : tools/volumes.py, maquettes FR 6e/Tle, jesais.py, visu_couv.py + suivi.py (la colonne Visualisation doit refléter le lot 8).
+
 ## 09.12 — /app « JE SAIS… » DANS L'APP (branche agent/app, non publiée, fusionnable) ; rapport `archive/app_jesais_09-12.md`
 Planche : `~/Projets/5min2maths-presentation/controle/jesais_app_09-12/index.html` (avant / après, 360 px, copiée dans Dropbox).
 - `tools/jesais.py` relit les maquettes et écrit `src/jesais.js` (17 clés, un `@paquet` par classe, 2–3 Ko gzip ; aucun plafond relevé).
