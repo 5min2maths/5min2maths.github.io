@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from decoupe_chap import noms_premier_niveau
 
-REG_IDS = re.compile(r'^  (?:add|own|plus\d*|reprise)\("([a-z0-9_]+)"', re.M)
+REG_IDS = re.compile(r'^\s*(?:add|own|plus\d*|reprise|PX)\("([a-z0-9_]+)"', re.M)
 
 
 def main():

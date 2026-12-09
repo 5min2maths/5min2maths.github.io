@@ -3574,6 +3574,24 @@ function frDefis(G) {
   const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T10[id] = tech; C10[id] = comps; };
   const ctxOf = (T) => T.flatMap((x) => x[1]);
 
+  /* 09.12 (/entretien, chapitres à la demande France ; tools/decoupe_fr.py, tools/poids.md) : outils communs aux chapitres
+     ci-dessous, chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres des notions posés
+     à la fin de chaque chapitre (même texte qu'avant, sur la liste des notions du chapitre) ; liens et registres globaux après. */
+  const __reg = (__ks, __ts) => {
+    globalThis.PRETFR10 = (globalThis.PRETFR10 || []).concat(__ks.filter((id) => GEN[id]));
+    if (typeof UPFR !== "undefined" && UPFR[10]) for (const id of __ks) delete UPFR[10][id]; /* niveaux propres à la 2nde : plus de niveau minimal relevé */
+    for (const id of __ks) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L10[id][lv]) continue; const f = () => NOFR10(id, lv); f.fr = [10]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+    const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof10() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined" && T10[id] && T10[id].length) getter(TECH, id, T10[id]); if (typeof COMPS !== "undefined" && C10[id]) getter(COMPS, id, C10[id]); }
+  };
+  globalThis.FRCH10 = { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, get CUR() { return CUR; }, set CUR(v) { CUR = v; }, __reg };
+})();
+// @chapitre fracops puiss fracconv — Automatismes : calcul numérique et algébrique
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* =================== Automatismes : calcul numérique et algébrique =================== */
   /* ---------- fracops (AU.02, NC.02, NC.07) : fractions simples, irréductible, enchaînements ---------- */
   const frCmp = (lv) => () => { const P = lv === 1 ? [[2, 3], [3, 4], [4, 5], [5, 6], [3, 5], [5, 8], [7, 10]] : [[5, 7], [7, 9], [8, 11], [9, 13], [11, 15], [13, 18]], [a, b] = pk(P); let [c, d] = pk(P); if (a * d === b * c) return null;
@@ -3605,6 +3623,14 @@ function frDefis(G) {
     3: [old("fracconv", 3, ["soldes"]), old("fracconv", 3, ["permixte"]), old("fracconv", 3, ["pdefrac"]), old("fracconv", 3, ["per2"])] },
     [["Fraction ↔ pourcentage ↔ décimal", ["p2f", "f2p", "pdefrac", "p2d", "f2d", "d2f", "test", "sport", "billes"]], ["Décimal périodique → fraction (nombre rationnel)", ["per1", "per2", "permixte"]], ["Comparer des nombres écrits de façons différentes", ["compare", "soldes"]]],
     ["2,5 % en décimal, 7/20 en décimal, 0,15 en fraction, pourcentage de réussite, 0,777… en fraction, comparer", "0,63 63… en fraction, % d'une fraction, comparer", "Baisses successives en fraction et en %, 0,4666…, 60 % de 8/9"]);
+  Object.assign(FRCH10, { frCmp, irred10, sci10 });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils des chapitres suivants (et notions du catalogue enregistrées ici), au premier chargement
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- ordgr (AU.05, AU.06) ---------- */
   const ogSci = (lv) => () => { const a = pk([2.1, 3.2, 4.9, 6.8, 7.7, 1.9]), b = pk([1.8, 2.9, 3.1, 4.2, 5.1]), p = ri(2, 6), q = lv === 1 ? ri(2, 4) : -ri(1, 4), ar = Math.round(a), br = Math.round(b), est = ar * br, e = p + q;
     return V("Donne un ordre de grandeur de " + M(N(a) + " \\times 10^{" + p + "} \\times " + N(b) + " \\times 10^{" + q + "}") + " en arrondissant " + M(N(a)) + " et " + M(N(b)) + " à l'unité. Écris le résultat " + M("k \\times 10^{n}") + " : que vaut " + M("k") + " (avec " + M("n = " + e) + ") ?", est, M(N(a) + " \\approx " + ar) + ", " + M(N(b) + " \\approx " + br) + " : " + M(ar + " \\times " + br + " \\times 10^{" + p + " + " + NP(q) + "} = " + est + " \\times 10^{" + e + "}") + ".", "og-sci", [GR("Arrondis " + M(N(a)) + " à l'unité.", ar, M(N(a) + " \\approx " + ar) + "."), GR("Calcule " + M(ar + " \\times " + br) + ".", est, M(ar + " \\times " + br + " = " + est) + ".")], [TR(r6(a * b), "On demande un ordre de grandeur : arrondis d'abord.")]); };
@@ -3618,6 +3644,14 @@ function frDefis(G) {
   const P10 = (e) => "10^{" + e + "}";
   const nOf = (v) => Math.floor(Math.log10(Math.abs(v)) + 1e-9);
   const SCIT = (v) => { const n = nOf(v), a = r6(v / Math.pow(10, n)); return N(a) + " \\times " + P10(n); };
+  Object.assign(FRCH10, { ogSci, VRAI, vrais, P10, nOf, SCIT });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre ordgr ucomp — chapitre 3
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   const ogErr = (lv) => () => { const a = pk([2, 3, 4]), b = pk([2, 3]), p = lv === 1 ? ri(2, 6) : -ri(2, 7), q = ri(3, 8), e = p + q, nom = pk(["Léa", "Hugo", "Inès", "Tom", "Jade"]);
     if (p * q === e) return null;
     return V(nom + " estime " + M(a + " \\times " + P10(p) + " \\times " + b + " \\times " + P10(q)) + " et écrit " + M(a * b + " \\times " + P10(p * q)) + ". Trouve l'erreur, puis donne " + M("n") + " tel que le produit vaut " + M(a * b + " \\times " + P10("n")) + ".", e,
@@ -3679,6 +3713,14 @@ function frDefis(G) {
     3: [old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"]), old("ucomp", 3, ["montagne", "oiseaux", "route", "parc"]), old("ucomp", 3, ["son-air", "son-eau", "colibri", "pingpong"]), old("ucomp", 2, MASSE)] },
     [["Vitesses : km/h, m/s, m/min", SPEED1.concat(["course", "son-air", "son-eau", "colibri", "pingpong", "paresseux", "coccinelle", "fourmi"])], ["Débits, masses volumiques", DEBIT.concat(MASSE)], ["Volumes, contenances, aires", ["conv-vol", "conv-aire"]], ["Durées (heures décimales)", ["conv", "conv-s", "trajet", "gps", "batterie", "appli", "natation", "concert"]], ["Comparer deux vitesses ; repérer une erreur", ["erreur", "montagne", "oiseaux", "route", "parc"]]],
     ["km/h ↔ m/s, volumes et contenances, aires, durées", "Débits en m³/h, masses volumiques, cm/s en km/h, erreur, durées", "Débits en L/min, comparer deux vitesses, m/min en m/s, masses volumiques"]);
+  Object.assign(FRCH10, { ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre parenth distrib idrem factor eq1 eq2fact ineq1 formule valnum — parenth (AU.08) : calcul littéral élémentaire
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- parenth (AU.08) : calcul littéral élémentaire ---------- */
   const opDiff = () => { const a = ri(2, 9), b = ri(2, 9), t = pk([0, 1]);
     return choose("Laquelle de ces écritures est égale à " + M("-(" + (t ? a + "x - " + b : a + " - " + b + "x") + ")") + " ?", sh([[M(t ? b + " - " + a + "x" : b + "x - " + a), true], [M(t ? "-" + a + "x - " + b : "-" + a + " - " + b + "x"), false, "Le signe − change le signe de CHAQUE terme de la parenthèse."], [M(t ? a + "x - " + b : a + " + " + b + "x"), false, "On a oublié de changer les signes."]]), M("-(a - b) = -a + b = b - a") + ".", "oppose-diff"); };
@@ -3795,6 +3837,14 @@ function frDefis(G) {
     [["Substituer dans une expression littérale (relatifs, fractions)", ["lin", "quot-rel", "paren-rel", "poly", "frac", "vn-quot"]], ["Valeurs exactes avec des radicaux", ["vn-rac"]], ["Formules de géométrie (valeurs exactes en π)", ["perim", "aire", "vn-pi"]], ["Formules d'autres disciplines, puissances de 10", ["phys10", "vn-sci"]]],
     ["6 − 2x pour x = −2, 3x² − 6x pour x = −3, périmètre d'un rectangle, P = UI", "x = −3/2, quotient pour x entier, x = 2√3, cylindre ou cône en kπ, E = mc²", "Quotient pour x fractionnaire, x = 1 + √2, boule et silo en kπ, lumière du Soleil, molécules, pépite d'or"]);
 
+  Object.assign(FRCH10, { opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre pct tauxevol compdiff — Proportions, évolutions, nombres
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* =================== Proportions, évolutions, nombres =================== */
   /* ---------- pct (AU.13, AU.14, SP.01) : proportion sous ses différentes formes, partie, tout ---------- */
   const GRP = [["des élèves d'un lycée", "élèves", "sont internes"], ["des adhérents d'un club", "adhérents", "font de la compétition"], ["des habitants d'un village", "habitants", "ont plus de 60 ans"], ["des spectateurs d'un concert", "spectateurs", "sont venus en train"]];
@@ -3839,6 +3889,14 @@ function frDefis(G) {
     3: [old("compdiff", 3, ["grandes-puissances"]), old("compdiff", 3, ["evolutions"]), old("compdiff", 3, ["diff-fractions-n"]), old("compdiff", 2, ["diff-carre"])] },
     [["Comparer par la différence", ["diff-identite", "diff-fractions", "diff-carre", "diff-fractions-n"]], ["Comparer par le quotient (nombres positifs)", ["quotient-puissances", "quotient-ventes", "quotient-villes", "quotient-visites", "grandes-puissances"]], ["Comparer des racines carrées, des évolutions", ["racines-carres", "evolutions"]]],
     ["A − B pour une identité, quotient de puissances, différence de fractions, rapport de ventes", "(x − k)², racines par leurs carrés, rapports (ventes, villes, visites)", "3⁴⁰ et 2⁶⁰, + 25 % puis − 25 %, différence de fractions en n"]);
+  Object.assign(FRCH10, { GRP, pcPartie, pcProp, pcTout, MIX, pcMix });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre multdiv decarr rac — multdiv (NC.01) : multiples, diviseurs, pair, impair
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- multdiv (NC.01) : multiples, diviseurs, pair, impair ---------- */
   const PAR = [["2n + 3", "impair", "2n + 3 = 2(n + 1) + 1"], ["n^2 + n", "pair", "n^2 + n = n(n + 1) : produit de deux entiers consécutifs, dont l'un est pair"], ["4n + 6", "pair", "4n + 6 = 2(2n + 3)"], ["3n + 1", "dépend", "pour n = 1, 3n + 1 = 4 est pair ; pour n = 2, 3n + 1 = 7 est impair"], ["(2n + 1)^2", "impair", "(2n + 1)^2 = 4n^2 + 4n + 1 = 2(2n^2 + 2n) + 1"], ["n(n + 1)(n + 2)", "pair", "parmi trois entiers consécutifs, au moins un est pair"], ["2n + 2n + 1", "impair", "2n + 2n + 1 = 2(2n) + 1"], ["5n", "dépend", "5 × 1 = 5 est impair, 5 × 2 = 10 est pair"]];
   const pairImpair = (lv) => () => { const L = lv === 1 ? PAR.filter((x) => /^2n|^4n|^5n|^3n/.test(x[0])) : PAR.filter((x) => !/^2n \+ 3|^4n/.test(x[0])), [e, r, why] = pk(L);
@@ -3912,6 +3970,14 @@ function frDefis(G) {
     [["Calculer avec des racines carrées (√a × √b, √(a²) = |a|, √(4/9), erreur)", ["rac-prod", "rac-abs", "racine-fraction", "racine-decimal", "erreur"]], ["Écrire a√b", ["rac-simpl"]], ["Problèmes (côtés, aires, volumes)", ["cube-aire", "meme-aire-rectangle", "deux-carres", "meme-aire-terrasse", "jardin", "terrain", "carrelage", "perimetre-salle", "perimetre-champ", "perimetre-tapis"]]],
     ["√3 × √12, √50 = a√2, √((−7)²), côté d'un carré", "√6 × √24, √(ab²)/√a, a√b, |x − b|, carré de même aire", "√18 + √50 = a√2, problèmes d'aires et de volumes"]);
 
+  Object.assign(FRCH10, { PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre fimg lectgraph affine affzero modaff absval — Fonctions
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* =================== Fonctions =================== */
   /* ---------- fimg (AU.17, AN.01) : équation de courbe, images, antécédents ---------- */
   const FF = [(a, b) => ["x^2" + sg(a), (x) => x * x + a], (a, b) => [a + "x^2" + sg(b), (x) => a * x * x + b], (a, b) => ["(x" + sg(a) + ")(x" + sg(b) + ")", (x) => (x + a) * (x + b)], (a, b) => [a + "x" + sg(b), (x) => a * x + b]];
@@ -3964,6 +4030,14 @@ function frDefis(G) {
     3: [old("absval", 3, ["plus-proche"]), old("absval", 3, ["distance-sup", "inequation"]), old("absval", 3, ["milieu", "verif"]), old("absval", 1, ["image"])] },
     [["Valeur absolue, distance, image", ["calcul", "droite", "altitude", "temperature", "image"]], ["Équations avec une valeur absolue", ["eq-simple", "isoler", "impossible", "preimage", "eq-lin", "milieu", "verif"]], ["Inéquations (distance à un nombre)", ["plus-proche", "distance-sup", "distance-inf", "inequation"]]],
     ["|−4| − |1 − 3|, distance sur une droite graduée, |x − 6| = 3, |x − 4| < 5", "3|x − 2| − 8 = 7, pas de solution, antécédents, distance", "|x − 4| ≤ |x − 2|, |3x + 5| ≥ 3, |x + 1| = |x − 1|, image"]);
+  Object.assign(FRCH10, { FF, appartient10, coord10, reconnaitre10, sens10 });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre ensembles fref tabsignes tabvar — ensembles (NC.03, NC.04, AU.19)
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- ensembles (NC.03, NC.04, AU.19) ---------- */
   own("ensembles", { 1: [old("ensembles", 1, ["ecrire-int"]), old("ensembles", 1, ["compte-ferme", "compte-ouvert"]), old("ensembles", 1, ["plus-grand-entier", "plus-petit-entier"]), old("ensembles", 2, ["union"])],
     2: [old("ensembles", 2, ["inter"]), old("ensembles", 2, ["inter-compte"]), old("ensembles", 2, ["union"]), old("ensembles", 2, ["complement"]), old("ensembles", 3, ["double-ineq"])],
@@ -4002,6 +4076,14 @@ function frDefis(G) {
     [["Lire un tableau de variations (sens, extremums)", ["decroissante", "croissante", "maximum", "minimum", "extremum-partiel"]], ["Comparer des images, nombre de solutions", ["comparer", "nb-solutions", "nb-solutions-partiel", "zeros"]], ["Image d'un intervalle, encadrement", ["image-intervalle"]], ["Optimisation", ["optim10"]]],
     ["Comparer f(a) et f(b), intervalle où f décroît, maximum, encadrer f(x)", "Extremum sur une partie, nombre de solutions, encadrement, aire maximale", "Image d'un intervalle, solutions sur une partie, aire maximale, extremum"]);
 
+  Object.assign(FRCH10, { cube10, valInterdite10, lireTab10, optim10 });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre cart droites droitesinter vect3e — Géométrie
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* =================== Géométrie =================== */
   /* ---------- cart (GE.04) : distance, milieu ---------- */
   const nature10 = () => { for (let k = 0; k < 40; k++) { const A = [R.nz(-4, 4), R.nz(-4, 4)], u = [R.nz(-4, 4), R.nz(-4, 4)], t = pk([0, 1, 2]);
@@ -4043,6 +4125,14 @@ function frDefis(G) {
     3: [old("vect3e", 3, ["parametre"]), old("vect3e", 3, ["determinant"]), old("vect3e", 3, ["alignement"]), old("vect3e", 2, ["combinaison"]), old("vect3e", 2, ["parallelogramme"])] },
     [["Coordonnées d'un vecteur (lecture, AB, norme)", ["ab", "lire", "norme"]], ["Somme, produit par un réel, Chasles", ["chasles", "combinaison", "point-image"]], ["Parallélogramme", ["parallelogramme"]], ["Colinéarité : déterminant, alignement, parallélisme", ["determinant", "alignement", "parametre"]]],
     ["Coordonnées de AB, lecture sur le quadrillage, Chasles, parallélogramme", "Quatrième sommet, translation d'un point, 2u − 3v, norme", "Colinéarité avec un paramètre, déterminant, alignement"]);
+  Object.assign(FRCH10, { nature10, deuxPts10, penteLue10, paraSec10, aligne10 });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre stats statfreq quartiles — Statistiques et probabilités
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* =================== Statistiques et probabilités =================== */
   /* ---------- stats (AU.25, SP.05, SP.06) ---------- */
   const CL = (lv) => { const b = pk([[0, 10], [10, 5], [150, 10], [0, 20]]), n = 4, e = Array.from({ length: n }, () => ri(2, 12)), cls = e.map((x, i) => [b[0] + i * b[1], b[0] + (i + 1) * b[1]]); return { e, cls, N: e.reduce((a, c) => a + c, 0) }; };
@@ -4088,6 +4178,14 @@ function frDefis(G) {
     3: [old("quartiles", 3, ["eiq-15"]), old("quartiles", 3, ["eiq"]), old("quartiles", 3, ["valeur-extreme"]), old("quartiles", 2, ["lecture-boite"])] },
     [["Médiane, quartiles, étendue d'une série", ["quartile-Q1", "quartile-Q3", "eiq-15", "eiq", "q1", "mediane-5", "mediane-triee", "etendue", "max", "temperature"]], ["Lire une boîte à moustaches ; écart interquartile", ["lecture-boite", "boite", "salaires"]], ["Interpréter (valeur extrême)", ["valeur-extreme"]]],
     ["Q1 d'une série triée, médiane, étendue, lire une boîte à moustaches, valeur extrême", "Quartiles, boîte, salaires, écart interquartile", "Écart interquartile de 15 valeurs, valeur extrême, boîte"]);
+  Object.assign(FRCH10, { CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre proba probcond algopy — proba (AU.27–AU.30)
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- proba (AU.27–AU.30) ---------- */
   const pInt = () => { const ok = pk(["0", "1", "0{,}999", "\\frac{3}{7}", "37\\,\\%"]), bad = pk(["1{,}2", "-0{,}3", "\\frac{7}{5}", "120\\,\\%"]);
     const o = sh([[M(ok), false], [M(bad), true, "Une probabilité est comprise entre 0 et 1."], [M(pk(["0{,}5", "\\frac{1}{3}", "0{,}05"])), false]]);
@@ -4119,6 +4217,14 @@ function frDefis(G) {
     [["Affectations, formule, fonction", ["affectations", "fonction", "remise"]], ["Instruction conditionnelle", ["si-sinon", "syracuse", "ecart"]], ["Boucles bornées et non bornées", ["boucle-for", "boucle-while", "suite"]]],
     ["Affectations, fonction, remise, si-sinon, boucle for", "Si-sinon, Syracuse, écart, fonction, suite", "Boucle while, boucle for, suite, Syracuse, remise"]);
 
+  Object.assign(FRCH10, { pInt, pContraire, pSomme, pCard });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils des chapitres suivants (et notions du catalogue enregistrées ici), au premier chargement
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, pInt, pContraire, pSomme, pCard, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- automatismes de géométrie (AU.22, AU.23) : Pythagore, Thalès, trigonométrie, repris en 2nde (FR_SHOW[10]) ---------- */
   own("trigo", { 1: [old("trigo", 1, ["cos-adj"]), old("trigo", 1, ["tan-opp"]), old("trigo", 1, ["sin-opp"]), old("trigo", 2, ["atan"]), old("trigo", 2, ["erreur"])],
     2: [old("trigo", 2, ["hyp"]), old("trigo", 2, ["asin"]), old("trigo", 2, ["erreur"]), old("trigo", 2, ["atan"])],
@@ -4136,6 +4242,13 @@ function frDefis(G) {
     [["Configuration triangle : calculer une longueur", ["DE", "AE", "DB", "decimal", "equation", "trapeze"]], ["Configuration papillon", ["papillon", "papillon-dec", "papillon-somme", "egalite"]], ["Problèmes (ombres, distances inaccessibles)", ["immeuble", "mat", "arbre", "homme-ombre", "etang", "riviere", "puits"]], ["Triangles semblables ; repérer une erreur", ["semblables", "semblables-aire", "erreur"]]],
     ["Calculer DE ou AE, papillon, ombre d'un immeuble, triangles semblables", "Papillon décimal, erreur, ombre d'une personne, DB, aires de triangles semblables", "Équation, trapèze, papillon et somme, étang, rivière, puits"]);
   globalThis.FR_SHOW = Object.assign(globalThis.FR_SHOW || {}, { 10: ["pyth", "thales", "trigo"] });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre ordgr valnum fimg lectgraph — défis (niveau 4) de 2nde pour fimg et lectgraph (les défis communs uti
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, pInt, pContraire, pSomme, pCard, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- défis (niveau 4) de 2nde pour fimg et lectgraph (les défis communs utilisent la forme canonique et le trinôme : 1re) ---------- */
   if (typeof PROBX !== "undefined" && typeof FIG !== "undefined") (function () {
     const G = 10, { ri: ri2, pk: pk2, N: N2, X, NP: NP2, SET, PB, PX } = frDefis(G);
@@ -4196,6 +4309,13 @@ function frDefis(G) {
         FIG.plot([{ f }, { f: g }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6], label: "courbe et droite" }));
     });
   })();
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre fracops decarr droites probcond — 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) :
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, pInt, pContraire, pSomme, pCard, __reg } = FRCH10;
+  const __L0 = new Set(Object.keys(L10)), __T0 = new Set(Object.keys(T10));
   /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : capacités de 2nde à moins de 3 formes (NC.02 forme
      irréductible, NC.05 encadrement d'amplitude donnée, GE.12 droites parallèles ou sécantes, SP.08 tableau croisé, SP.12–SP.13 arbre
      pondéré). Modèles : maths-et-tiques (2nde), manuel Sésamath 2de 2023 ; jamais de copie. ---------- */
@@ -4266,6 +4386,13 @@ function frDefis(G) {
     return choose(txt + " Que représente le nombre " + M(N(pB)) + " ?", opts, "Une branche qui part de " + M("A") + " porte une probabilité conditionnelle : " + M("P_A(B) = " + N(pB)) + ", probabilité de " + M("B") + " sachant " + M("A") + ".", "arbre-lecture-qcm"); };
   plus10("probcond", 1, [rt10(arBranche), rt10(arLect)], ["Lire et compléter un arbre pondéré ; retrouver une branche", ["arbre-branche", "arbre-lecture-qcm"]]);
   plus10("probcond", 2, [rt10(arRetr), rt10(arBranche)], ["Lire et compléter un arbre pondéré ; retrouver une branche", ["arbre-retrouver", "arbre-branche"]]);
+  Object.assign(FRCH10, { plus10, rt10, PF, irrDec, irrQ, encQ, encR, drInter, drParQ, tabPct, AR, arBranche, arRetr, arLect });
+  __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — liens compétence → formes et registres globaux de la classe (au premier chargement)
+(function () {
+  if (typeof FRCH10 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QS, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, PC, sh, fac, sg, L10, T10, C10, prof10, C10q, HORS10, ST10, horsFR10, okId, FN10, add, pool, hit, old, gen, V, VF, VR, VX, VS, choose, own, ctxOf, frCmp, irred10, sci10, ogSci, VRAI, vrais, P10, nOf, SCIT, ogErr, OGQ, near, ogQuot, TAILLE, ogRatio, FERMI, ogFermi, ogCtrl, SPEED1, DEBIT, MASSE, sansCH, opDiff, ecrMult, divFrac, axFrac, aSurX, PHYS, phys10, vnQuot, vnRac, vnPi, SCIF, vnSci, GRP, pcPartie, pcProp, pcTout, MIX, pcMix, PAR, pairImpair, consec, partage10, periodique10, PREUVE, mdPreuve, PRI, isPr, mdPremier, mdCarre, enc10, arr10, cs10, csn10, balayage, racProd, racSimpl, racAbs, FF, appartient10, coord10, reconnaitre10, sens10, cube10, valInterdite10, lireTab10, optim10, nature10, deuxPts10, penteLue10, paraSec10, aligne10, CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, pInt, pContraire, pSomme, pCard, plus10, rt10, PF, irrDec, irrQ, encQ, encR, drInter, drParQ, tabPct, AR, arBranche, arRetr, arLect } = FRCH10;
   /* ---------- liens compétence → formes, 2nde (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 2nde qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
@@ -4345,12 +4472,6 @@ function frDefis(G) {
   globalThis.JJ_FR_GARDE = Object.assign(globalThis.JJ_FR_GARDE || {}, { 10: ["4e.NC.12", "3e.NC.01", "6e.NC.41", "3e.NC.09", "3e.NC.11", "3e.PF.06", "3e.PF.07", "4e.GM.02", "3e.EG.05", "4e.DP.04"] });
   globalThis.NOFR10 = (id, lv) => (L10[id] && L10[id][lv] ? L10[id][lv]() : null);
   globalThis.TECH10 = T10; globalThis.COMPS10 = C10;
-  globalThis.PRETFR10 = (globalThis.PRETFR10 || []).concat(Object.keys(L10).filter((id) => GEN[id]));
-  if (typeof UPFR !== "undefined" && UPFR[10]) for (const id of Object.keys(L10)) delete UPFR[10][id]; /* niveaux propres à la 2nde : plus de niveau minimal relevé */
-  for (const id of Object.keys(L10)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L10[id][lv]) continue; const f = () => NOFR10(id, lv); f.fr = [10]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
-  const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof10() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T10)) { if (typeof TECH !== "undefined" && T10[id] && T10[id].length) getter(TECH, id, T10[id]); if (typeof COMPS !== "undefined" && C10[id]) getter(COMPS, id, C10[id]); }
 })();
 // @paquet fr11 — 05.12 nuit (/contenu, 1re française « prête pour le test ») : formes de 1re par niveau (VARX f.fr = [11], f.only), 1re française seule
 /* 05.12 nuit (/contenu, mission « 1re et Tle françaises », décision de l'enseignant du 05.12 à 22 h 40 ; rapport
