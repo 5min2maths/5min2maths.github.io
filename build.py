@@ -358,6 +358,8 @@ loader = """<script>
   // 07.12 soir (/entretien, découpage par classe) : S = NOMBRE de segments, noms s00.js, s01.js… (−0,3 Ko gzip pour chaque classe)
   for (var i = 0, n = S; i < n; i++) T.push(i);
   for (var k in K) K[k] = K[k].split(" ");
+  // 09.12 (/entretien, chapitres à la demande France) : C en plages « 0-30,36-43,55 » (−0,2 Ko gzip pour toutes les classes)
+  for (var c in C) C[c] = C[c] ? C[c].split(",").reduce(function (a, r) { var b = r.split("-"), x = +b[0], y = +b[b.length - 1]; for (; x <= y; x++) a.push(x); return a; }, []) : [];
   S = T.map(function (i) { return "s" + (i < 10 ? "0" : "") + i + ".js"; });
   window.__segs = done; window.__segNames = S; window.__ordre = { S: S, C: C, X: X, U: U, Z: Z, K: K }; // pour les tests
   function cle(p) {
@@ -457,6 +459,13 @@ loader = """<script>
 head_docs = head_local.replace('<script src="' + MJ + '"></script>', "")
 assert head_docs != head_local, "balise MathJax introuvable dans head"
 J_ = lambda v: _json.dumps(v, separators=(",", ":"))
+def plages(L):  # 09.12 : [0, 1, 2, 5] → « 0-2,5 » (décodé par le chargeur et par tools/poids.py chargeur())
+    out, i = [], 0
+    while i < len(L):
+        j = i
+        while j + 1 < len(L) and L[j + 1] == L[j] + 1: j += 1
+        out.append(str(L[i]) if j == i else "%d-%d" % (L[i], L[j])); i = j + 1
+    return ",".join(out)
 # 01.12 (enseignant : « l'icône est là puis s'efface puis l'animation » ; « on ne veut qu'elle ») : l'écran d'ouverture
 # est écrit ici, dans le HTML : il s'anime dès le premier affichage (CSS en ligne), au lieu d'attendre le code de l'app
 # (fond vide entre l'écran de lancement d'Android et l'animation). Visible seulement si l'en-tête a posé pre-splash
@@ -476,7 +485,7 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
     'd.dataset.t0=performance.now();var L=function(){if(!d.isConnected)return;var W=innerWidth,H=innerHeight;if(H<200||W<200)return;var t=d.querySelector(".splash-txt"),h=t.offsetHeight,D=Math.max(172,Math.min(.6*W,300,H-h-18-32)),o=Math.max(16,(H-(D+18+h))/2);'
     'd.style.setProperty("--sp-s",String(D/172));d.style.setProperty("--sp-y",Math.round(o+D/2-H/2)+"px");t.style.top=Math.round(o+D+18)+"px"};L();requestAnimationFrame(L);addEventListener("resize",L)})()</script>\n')
 import sys as _sys0; _sys0.path.insert(0, str(ROOT / "tools")); from minijs import minify as _minify  # 07.12 soir (/entretien) : chargeur minifié comme les segments (commentaires retirés : −0,8 Ko gzip pour chaque classe)
-_ldr = loader % {"v": version, "S": len(SEG), "C": J_(SEGS_DE), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "K": J_({str(i): " ".join(v) for i, v in KS.items()}), "mj": MJ}
+_ldr = loader % {"v": version, "S": len(SEG), "C": J_({c: plages(L) for c, L in SEGS_DE.items()}), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "K": J_({str(i): " ".join(v) for i, v in KS.items()}), "mj": MJ}
 assert _ldr.startswith("<script>\n") and _ldr.endswith("</script>\n")
 docs_body = splash_boot + '<main id="app"></main>\n' + "<script>\n" + _minify(_ldr[len("<script>\n"):-len("</script>\n")]) + "</script>\n"
 (ROOT / "docs").mkdir(exist_ok=True)

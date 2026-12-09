@@ -53,7 +53,10 @@ def chargeur(dossier):
     if isinstance(S, int): S = ["s%02d.js" % i for i in range(S)]
     k = re.search(r', K = (\{.*?\}), T = ', page)  # 08.12 : chapitres différés (segment → notions), chargés à la demande
     K = {int(i): v.split() if isinstance(v, str) else v for i, v in json.loads(k.group(1)).items()} if k else {}
-    return {"S": S, "C": json.loads(m.group(2)), "X": json.loads(m.group(3)), "U": json.loads(m.group(4)), "K": K}
+    C = json.loads(m.group(2))  # 09.12 : plages « 0-30,36-43,55 » (build.py plages)
+    dec = lambda v: v if isinstance(v, list) else [x for r in v.split(",") if r for x in range(int(r.split("-")[0]), int(r.split("-")[-1]) + 1)]
+    C = {c: dec(v) for c, v in C.items()}
+    return {"S": S, "C": C, "X": json.loads(m.group(3)), "U": json.loads(m.group(4)), "K": K}
 
 
 def cle(p):
