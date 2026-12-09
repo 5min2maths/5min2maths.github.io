@@ -88,8 +88,10 @@ def main():
                 if re.search(r"(?<![\w$.])%s(?![\w$])" % re.escape(x), re.sub(r'"(?:[^"\\\n]|\\.)*"', '""', txt)): print("DEP", "chapitre %d utilise %s (chapitre %d) : morceau d'outils au socle" % (coupes[j], x, c), file=sys.stderr); DEPS.append(x)
             for x in nn: de_chap[x] = coupes[j]
         if coupes[j] in socle:
-            out += ["// @chapitre - — outils (définitions seules) des chapitres suivants, au premier chargement", "(function () {", "  if (typeof %s === \"undefined\") return;" % G,
-                    "  const { %s } = %s;" % (", ".join(connus), G)] + corps(txt).split("\n") + (["  Object.assign(%s, { %s });" % (G, ", ".join(nn))] if nn else []) + ["})();"]
+            out += ["// @chapitre - — outils des chapitres suivants (et notions du catalogue enregistrées ici), au premier chargement", "(function () {", "  if (typeof %s === \"undefined\") return;" % G,
+                    "  const { %s, __reg } = %s;" % (", ".join(connus), G), "  const __L0 = new Set(Object.keys(%s)), __T0 = new Set(Object.keys(%s));" % (LL, TT)] + corps(txt).split("\n") + (
+                    ["  Object.assign(%s, { %s });" % (G, ", ".join(nn))] if nn else []) + [
+                    "  __reg(Object.keys(%s).filter((k) => !__L0.has(k)), Object.keys(%s).filter((k) => !__T0.has(k)));" % (LL, TT), "})();"]
             connus += nn
             continue
         assert not re.search(r"^  let ", txt, re.M), "let de premier niveau dans un chapitre"

@@ -4401,6 +4401,24 @@ function frDefis(G) {
     return Object.assign(x, { choix: opts.length, shownOk: true }); };
   const own = (id, lvs, tech, comps) => { for (const lv of [1, 2, 3]) add(id, lv, lvs[lv]); T11[id] = tech; C11[id] = comps; };
 
+  /* 09.12 (/entretien, chapitres à la demande France ; tools/decoupe_fr.py, tools/poids.md) : outils communs aux chapitres
+     ci-dessous, chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres des notions posés
+     à la fin de chaque chapitre (même texte qu'avant, sur la liste des notions du chapitre) ; liens et registres globaux après. */
+  const __reg = (__ks, __ts) => {
+    globalThis.PRETFR11 = (globalThis.PRETFR11 || []).concat(__ks.filter((id) => GEN[id]));
+    if (typeof UPFR !== "undefined" && UPFR[11]) for (const id of __ks) delete UPFR[11][id]; /* niveaux propres à la 1re : plus de niveau minimal relevé */
+    for (const id of __ks) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L11[id][lv]) continue; const f = () => NOFR11(id, lv); f.fr = [11]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+    const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined" && T11[id] && T11[id].length) getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined" && C11[id]) getter(COMPS, id, C11[id]); }
+  };
+  globalThis.FRCH11 = { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, get CUR() { return CUR; }, set CUR(v) { CUR = v; }, __reg };
+})();
+// @chapitre tauxevol eq2 affzero distrib idrem factor lectgraph tabvar droites stats quartiles probcond — Automatismes de 1re (évolutions, calcul algébrique, fonctions, statist
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Automatismes de 1re (évolutions, calcul algébrique, fonctions, statistiques, probabilités) =================== */
   /* ---------- tauxevol (AU.01–AU.04) ---------- */
   own("tauxevol", { 1: [old("tauxevol", 1, ["taux-vers-cm", "cm-vers-taux"]), old("tauxevol", 1, ["taux-deux-valeurs", "quotient", "difference"]), old("pctvar", 1, ["hausse", "baisse"]), old("pctvar", 2, ["avant-hausse"]), old("tauxevol", 2, ["successives"]), old("tauxevol", 3, ["reciproque"])],
@@ -4471,6 +4489,13 @@ function frDefis(G) {
     [["Tableau croisé : probabilités, probabilités conditionnelles", ["case-manquante", "conditionnelle", "marginale", "pab-tableau", "pba-tableau"]], ["Arbre pondéré : intersection, probabilités totales", ["arbre-inter", "arbre-totale", "faux-positifs"]], ["Distinguer P(A ∩ B), P_A(B), P_B(A)", ["definition"]]],
     ["Probabilité conditionnelle lue dans un tableau, marginale, P(A ∩ B), arbre", "Arbre : intersection et probabilités totales, P_B(A) dans un tableau, définition", "P_B(A) dans un tableau, faux positifs, définition, probabilités totales"]);
 
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre eq2disc eq2fact f2 f2formes inter ineq2 trinfact optim — Équations, fonctions polynômes du second degré (AL.07–AL.10, AN.10)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Équations, fonctions polynômes du second degré (AL.07–AL.10, AN.10) =================== */
   own("eq2disc", { 1: [old("eq2disc", 1, ["nb-solutions"]), old("eq2disc", 1, ["delta", "delta-negatif"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])],
     2: [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 2, ["parametre-b"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 3, ["viete"])],
@@ -4520,6 +4545,14 @@ function frDefis(G) {
     [["Extremum d'un trinôme (abscisse du sommet)", ["sommet-x", "sommet-canon", "sommet-frac"]], ["Problèmes concrets : hauteur, coût, recette, bénéfice", ["jet", "vertical", "benefice", "cout", "recette"]], ["Modéliser puis optimiser (aire, produit, prix)", ["rect", "verger", "nombres", "prix"]]],
     ["Abscisse du sommet, coût minimal, recette maximale, enclos", "Hauteur maximale, bénéfice, coût, recette, produit minimal", "Enclos, rendement d'une serre, produit minimal, prix optimal"]);
 
+  Object.assign(FRCH11, { nbCommuns });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre suitedef suitearith suitegeo suitesomme — Suites numériques (AL.01–AL.06)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Suites numériques (AL.01–AL.06) =================== */
   own("suitedef", { 1: [old("suitedef", 1, ["explicite"]), old("suitedef", 1, ["recurrence"]), old("suitedef", 1, ["puissance", "explicite-quotient"]), old("suitedef", 2, ["difference"]), old("suitedef", 2, ["motif"])],
     2: [old("suitedef", 2, ["asso", "cerfs", "mediatheque"]), old("suitedef", 2, ["difference"]), old("suitedef", 2, ["motif"]), old("suitedef", 2, ["recurrence-n"]), old("suitedef", 3, ["conjecture-limite"])],
@@ -4542,6 +4575,13 @@ function frDefis(G) {
     [["Somme 1 + 2 + … + n", ["gauss", "gauss-inverse"]], ["Somme de termes consécutifs d'une suite arithmétique", ["somme-arith", "pairs", "impairs", "somme-partielle", "amphi", "canettes"]], ["Somme de termes d'une suite géométrique (1 + q + … + qⁿ)", ["somme-puissances", "message", "chaine", "echiquier", "versements"]]],
     ["1 + 2 + … + n, somme de termes arithmétiques, 1 + 2 + 4 + … + 2ⁿ", "Nombres pairs ou impairs, somme partielle, chaîne de messages, amphithéâtre", "Échiquier, retrouver n, versements"]);
 
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre tauxvar nbderive derivref derivregles derivprodquot tangente variations optimderiv posrelc — Dérivation ; variations et courbes (AN.01–AN.10)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Dérivation ; variations et courbes (AN.01–AN.10) =================== */
   own("tauxvar", { 1: [old("tauxvar", 1, ["graphique"]), old("tauxvar", 1, ["polynome"]), old("tauxvar", 1, ["vidange", "culture", "balle"]), old("tauxvar", 3, ["petit-intervalle"])],
     2: [old("tauxvar", 2, ["inverse"]), old("tauxvar", 2, ["inconnue"]), old("tauxvar", 2, ["chute-luge", "chute-skieur", "chute-bille"]), old("tauxvar", 3, ["quotient-h"])],
@@ -4598,6 +4638,14 @@ function frDefis(G) {
     [["Signe de f − g pour deux droites", ["affine-diff"]], ["Position d'une parabole et d'une droite, de deux paraboles", ["parabole-droite", "deux-paraboles"]], ["Points d'intersection, point de contact", ["intersection", "contact", "tangente-recoupe", "x2-droite"]], ["Étudier une différence par la dérivée ; paramètre", ["exp-droite", "cubique-signe", "parametre-m"]]],
     ["Points d'intersection, signe de f − g, contact, parabole et droite, exponentielle et tangente", "Exponentielle au-dessus de sa tangente, parabole et droite, deux paraboles", "Tangente qui recoupe la courbe, signe d'une cubique, paramètre"]);
 
+  Object.assign(FRCH11, { invVal, racVal, xnNeg });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre expfn expderiv — Fonction exponentielle (AN.11–AN.14)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Fonction exponentielle (AN.11–AN.14) =================== */
   const expKt = () => { const k = pk([0.2, 0.5, 0.8, 1.5, 2]), neg = pk([true, false]), K = (neg ? "-" : "") + N(k) + "t", c = pk([1, 2, 3, 5]);
     return choose("On considère la fonction " + M("f") + " définie sur " + M("\\mathbb{R}") + " par " + M("f(t) = " + (c === 1 ? "" : c) + "\\mathrm{e}^{" + K + "}") + ". Quelle affirmation est vraie ?",
@@ -4620,6 +4668,14 @@ function frDefis(G) {
     [["Dériver e^(ax + b), une somme, un produit", ["somme", "eax", "valeur-0", "produit"]], ["Tangente, extremum", ["tangente-0", "minimum", "maximum-x", "maximum-valeur", "extremums-trinome"]], ["Modéliser une croissance ou décroissance exponentielle", ["modele-valeur", "decroissance-medicament", "decroissance-radioactif", "decroissance-cafe"]]],
     ["Dérivée de e^(ax) et d'une somme, f'(0), valeur d'un modèle exponentiel, tangente en 0", "Minimum, dérivée d'un produit, tangente en 0, décroissance exponentielle, modèle", "Extremums de (x² + bx + c)eˣ, maximum, médicament, décroissance radioactive"]);
 
+  Object.assign(FRCH11, { expKt, D0, modVal });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre trigrad — Trigonométrie (AN.15, AN.16)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Trigonométrie (AN.15, AN.16) =================== */
   own("trigrad", { 1: [old("trigrad", 1, ["rad-deg", "deg-rad"]), old("trigrad", 1, ["point"]), old("trigrad", 1, ["valeur-sin", "valeur-cos"]), old("trigrad", 2, ["associe-cos", "associe-sin"])],
     2: [old("trigrad", 2, ["associe-sin", "associe-cos"]), old("trigrad", 2, ["pythagore-sin", "pythagore-cos"]), old("trigrad", 2, ["mesure-principale"]), old("trigrad", 3, ["lecture-cos", "lecture-sin"])],
@@ -4627,6 +4683,13 @@ function frDefis(G) {
     [["Radians, placer un point sur le cercle trigonométrique", ["rad-deg", "deg-rad", "point", "mesure-principale"]], ["Valeurs remarquables de cos et sin", ["valeur-sin", "valeur-cos", "lecture-cos", "lecture-sin", "somme"]], ["Angles associés ; cos² + sin² = 1", ["associe-sin", "associe-cos", "associe-quadrant", "pythagore-sin", "pythagore-cos"]]],
     ["Degrés ↔ radians, placer un point, valeurs remarquables, angle associé", "Angles associés, cos² + sin² = 1, mesure principale, lecture sur le cercle", "Angle associé dans un autre quart, lecture sur le cercle, somme de valeurs remarquables"]);
 
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre pscal droitenorm cercle — Géométrie : produit scalaire, géométrie repérée (GE.01–GE.08)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Géométrie : produit scalaire, géométrie repérée (GE.01–GE.08) =================== */
   own("pscal", { 1: [old("pscal", 1, ["coordonnees"]), old("pscal", 1, ["orthogonal"]), old("pscal", 1, ["norme-angle"]), old("pscal", 2, ["projection"])],
     2: [old("pscal", 2, ["projection"]), old("pscal", 2, ["cosinus"]), old("pscal", 2, ["polarisation"]), old("pscal", 2, ["al-kashi"]), old("pscal", 1, ["orthogonal"])],
@@ -4684,6 +4747,14 @@ function frDefis(G) {
     [["Lire le centre et le rayon (équation réduite)", ["cercle-rayon", "cercle-centre"]], ["Écrire l'équation d'un cercle (centre, rayon, point, diamètre)", ["cercle-eq", "cercle-passe", "cercle-diametre"]], ["Reconnaître une équation de cercle (compléter les carrés)", ["cercle-dev", "cercle-dev-centre", "cercle-nature"]], ["Utiliser l'équation : position d'un point, intersection avec une droite", ["cercle-position", "cercle-droite", "cercle-axe"]]],
     ["Rayon et centre lus, équation à partir du centre et du rayon, d'un point, d'un diamètre", "Compléter les carrés (centre, rayon), point du cercle, diamètre, position d'un point", "Intersection avec une droite parallèle à l'axe des abscisses, nature de l'ensemble, compléter les carrés"]);
 
+  Object.assign(FRCH11, { bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre probarbre condbayes vaesp — Probabilités conditionnelles et indépendance ; variables aléatoires (S
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* =================== Probabilités conditionnelles et indépendance ; variables aléatoires (SP.01–SP.09) =================== */
   /* contexte : [début, pluriel, tous, aucun, au moins un, exactement k (fonction), probabilités vraisemblables] */
   const BERN = [["Une joueuse marque un tir au but avec la probabilité", "tirs au but", "qu'elle marque les n tirs", "qu'elle ne marque aucun tir", "qu'elle marque au moins une fois", (k) => "qu'elle marque exactement " + k + " fois", [0.6, 0.7, 0.8]],
@@ -4715,6 +4786,14 @@ function frDefis(G) {
     [["Loi de probabilité ; notations P(X = a), P(X ≤ a)", ["loi-manquante", "p-x-inf"]], ["Espérance ; jeu équitable", ["esperance", "jeu-de", "kermesse", "jeu-equitable", "urne-equitable", "urne-esperance", "valeur-inconnue"]], ["Variance, écart type ; transformation aX + b", ["variance", "ecart-type", "ecart-type-ticket", "lineaire-E", "lineaire-V", "transformation-E", "transformation-s"]]],
     ["Probabilité manquante de la loi, P(X ≤ a), espérance, jeu de dé, variance", "Kermesse, variance, écart type, jeu équitable, P(X ≤ a)", "E(aX + b) et V(aX + b), valeur inconnue, mise pour un jeu équitable, loi manquante"]);
 
+  Object.assign(FRCH11, { BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3 });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils des chapitres suivants (et notions du catalogue enregistrées ici), au premier chargement
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* ---------- enrichissement 07.12 (/contenu) : niveau 1 d'abord, sur le modèle des automatismes de l'épreuve anticipée de 1re
      (calcul littéral, lecture d'un arbre, dérivées usuelles, taux de variation). plus(id, niveau, formes, [technique, ctx]). ---------- */
   const plus = (id, lv, fns, tech) => { const L = FN11[id] && FN11[id][lv]; if (!L) return; L.push(...fns); if (!tech) return;
@@ -4725,6 +4804,14 @@ function frDefis(G) {
   const mon = (c, p, first) => { if (c === 0) return ""; const a = Math.abs(c), s = c < 0 ? (first ? "-" : " - ") : first ? "" : " + "; return s + (a === 1 && p ? "" : N(a)) + (p === 2 ? "x^2" : p === 1 ? "x" : ""); };
   const poly = (a, b, c) => { let s = ""; [[a, 2], [b, 1], [c, 0]].forEach(([k, p]) => { if (k !== 0) s += mon(k, p, s === ""); }); return s || "0"; };
   const pX = (a, b, c) => [a ? a + "*x^2" : "", b ? (b < 0 ? "-" : "+") + Math.abs(b) + "*x" : "", c ? (c < 0 ? "-" : "+") + Math.abs(c) : ""].join("").replace(/^\+/, "") || "0";
+  Object.assign(FRCH11, { plus, rt, opt, mon, poly, pX });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre distrib probcond derivregles nbderive — distrib : réduire une somme, supprimer des parenthèses précédées de « 
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, plus, rt, opt, mon, poly, pX, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* ---------- distrib : réduire une somme, supprimer des parenthèses précédées de « − », calculer une valeur (niveau 1) ---------- */
   const redSom = () => { const a1 = pk([2, 3, 4, 5, -2]), a2 = pk([-1, 1, -3, 2]), b1 = pk([1, -1]) * ri(2, 8), b2 = pk([1, -1]) * ri(2, 9), c1 = pk([1, -1]) * ri(2, 9), c2 = pk([1, -1]) * ri(2, 9);
     const A = a1 + a2, B = b1 + b2, C = c1 + c2; if (A === 0 || B === 0 || C === 0 || Math.abs(A) === 1 && Math.abs(B) === 1) return null;
@@ -4773,6 +4860,14 @@ function frDefis(G) {
       [GR(M("f(" + N(x0) + ")") + " ?", f(x0), M(N(f(x0))) + "."), GR(M("f(" + N(r6(x0 + h)) + ")") + " ?", r6(f(x0 + h)), M(N(r6(f(x0 + h)))) + "."), GR("Taux ?", tx, M(N(tx)) + ".")],
       [{ e: 2 * a * x0 + b, m: "C'est la limite quand h tend vers 0 ; ici h vaut " + String(h).replace(".", ",") + "." }, { e: r6(f(x0 + h) - f(x0)), m: "Divise encore par h." }]), { shownOk: true }); };
   plus("nbderive", 1, [rt(tauxH)], ["Quotient (f(a + h) − f(a))/h pour un petit h", ["taux-h"]]);
+  Object.assign(FRCH11, { redSom, supMoins, valExpr, arbreLu, derQcm, tauxH });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre tangente pscal — lot 2 de 1re (07.12) : équation de tangente à partir de f(a) et f'(a) 
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, plus, rt, opt, mon, poly, pX, redSom, supMoins, valExpr, arbreLu, derQcm, tauxH, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* ---------- lot 2 de 1re (07.12) : équation de tangente à partir de f(a) et f'(a) (QCM), vecteurs du plan orthogonaux ou colinéaires ---------- */
   const tanQcm = () => { const a = pk([1, 2, 3, -1, -2]), fa = pk([1, -1]) * ri(2, 9), d = pk([1, -1]) * ri(2, 6), b = fa - d * a; if (b === 0 || d === fa) return null;
     const eq = (m, p) => "y = " + poly(0, m, p);
@@ -4789,6 +4884,14 @@ function frDefis(G) {
       "Produit scalaire " + M("xx' + yy' = " + ps) + " ; déterminant " + M("xy' - yx' = " + det) + ". " + (t === 0 ? "Déterminant nul : colinéaires." : t === 1 ? "Produit scalaire nul : orthogonaux." : "Aucun des deux n'est nul : ni l'un ni l'autre."), "nature-uv-plan",
       [GR("Produit scalaire " + M("\\vec{u}\\cdot\\vec{v}") + " ?", ps, M(String(ps)) + ".")]); };
   plus("pscal", 1, [rt(natUV2)], ["Reconnaître deux vecteurs orthogonaux ou colinéaires", ["nature-uv-plan"]]);
+  Object.assign(FRCH11, { tanQcm, natUV2 });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — outils des chapitres suivants (et notions du catalogue enregistrées ici), au premier chargement
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, plus, rt, opt, mon, poly, pX, redSom, supMoins, valExpr, arbreLu, derQcm, tauxH, tanQcm, natUV2, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* ---------- 07.12 soir (décision de l'enseignant) : autoea, « Automatismes de l'épreuve anticipée » (1re française seule) ----------
      Le programme de 1re 2026 (partie « Automatismes ») ajoute à sa liste « la liste des automatismes travaillés en classe de
      seconde, qui doivent être entretenus en classe de première » ; l'épreuve anticipée de 1re (sans calculatrice, QCM et réponses
@@ -5002,6 +5105,13 @@ function frDefis(G) {
     }
     ORDRE.FR = ORDRE.FR || {}; ORDRE_THEME.FR = ORDRE_THEME.FR || {}; ORDRE.FR.autoea = 999; ORDRE_THEME.FR.autoea = "2AU"; /* en tête de la 1re (rangs ≥ 1000), chapitre « Automatismes » */
   }
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre tangente droitenorm vaesp variations ineq2 — 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) :
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, plus, rt, opt, mon, poly, pX, redSom, supMoins, valExpr, arbreLu, derQcm, tauxH, tanQcm, natUV2, __reg } = FRCH11;
+  const __L0 = new Set(Object.keys(L11)), __T0 = new Set(Object.keys(T11));
   /* ---------- 07.12 nuit (/contenu, passe lycée FR, enrichissement par compétence) : capacités de 1re à moins de 3 formes (AN.05 valeur
      approchée de f(a + h), GE.05 projeté orthogonal, SP.05 notations d'une variable aléatoire) ; variations et ineq2 peu variés.
      Modèles : maths-et-tiques (1re, dérivation, produit scalaire), manuel Sésamath 1re spécialité 2019 ; jamais de copie. ---------- */
@@ -5073,6 +5183,13 @@ function frDefis(G) {
       [GR("Que vaut " + M("\\Delta") + " ?", b * b - 4 * a * c, M(b * b - 4 * a * c) + "."), GR("Plus petite racine ?", r1, M(r1) + ".")], [TR(up ? r1 : r2, "C'est l'autre borne."), TR(-v, "Racines de a(x − x₁)(x − x₂) : attention aux signes.")]); };
   plus("ineq2", 1, [rt(sgTri)], ["Signe d'un trinôme factorisé ; intervalle des solutions", ["signe-trinome-qcm"]]);
   plus("ineq2", 2, [rt(borneI), rt(sgTri)], ["Signe d'un trinôme factorisé ; intervalle des solutions", ["borne-intervalle", "signe-trinome-qcm"]]);
+  Object.assign(FRCH11, { GP11, apCarre, apDonnees, apInv, projCart, LOI, pxSup, notaQ, nbExt, ineqMin, sgTri, borneI });
+  __reg(Object.keys(L11).filter((k) => !__L0.has(k)), Object.keys(T11).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — liens compétence → formes et registres globaux de la classe (au premier chargement)
+(function () {
+  if (typeof FRCH11 === "undefined") return;
+  const { r6, fS, QN, QR, QX, QSet, QP, GR, pk, ri, TR, N, NP, sg, sh, L11, T11, C11, prof11, fx, C11q, HORS11, ST11, horsFR11, okId, FN11, add, pool, hit, old, gen, V, VF, VR, VS, VP, choose, own, nbCommuns, invVal, racVal, xnNeg, expKt, D0, modVal, bx, cRed, ab, lin2, cDev, cRayon, cCentre, cEq, cPasse, cDevR, cDevC, cDiam, TRIP, cInter, cNature, cPos, BERN, bern, PTOT1, PTOT1c, PTOT2, PTOT2t, PTOT3, plus, rt, opt, mon, poly, pX, redSom, supMoins, valExpr, arbreLu, derQcm, tauxH, tanQcm, natUV2, GP11, apCarre, apDonnees, apInv, projCart, LOI, pxSup, notaQ, nbExt, ineqMin, sgTri, borneI } = FRCH11;
   /* ---------- liens compétence → formes, 1re (07.12 nuit, /contenu, vision par compétence, phase 1) : chaque capacité attendue et chaque automatisme de 1re qui partage une notion avec une autre ne tire que les formes (ctx) qui le concernent (REF_FR.f, lu par Referentiel.plan, « Me tester », Jour J et la note) ---------- */
   if (typeof REF_FR !== "undefined") {
     const F = {
@@ -5142,12 +5259,6 @@ function frDefis(G) {
   /* automatismes de 1re : chapitres « Automatismes (épreuve anticipée) » (FR_CHAPITRES[11], src/fr_college.js, 09.12) */
   globalThis.NOFR11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
   globalThis.TECH11 = T11; globalThis.COMPS11 = C11;
-  globalThis.PRETFR11 = (globalThis.PRETFR11 || []).concat(Object.keys(L11).filter((id) => GEN[id]));
-  if (typeof UPFR !== "undefined" && UPFR[11]) for (const id of Object.keys(L11)) delete UPFR[11][id]; /* niveaux propres à la 1re : plus de niveau minimal relevé */
-  for (const id of Object.keys(L11)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L11[id][lv]) continue; const f = () => NOFR11(id, lv); f.fr = [11]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
-  const getter = (O, id, v) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v : prev()), set: (x) => Object.defineProperty(O, id, { value: x, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined" && T11[id] && T11[id].length) getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined" && C11[id]) getter(COMPS, id, C11[id]); }
 })();
 // @paquet fr12 — 05.12 nuit (/contenu, Tle française « prête pour le test ») : formes de Tle par niveau (VARX f.fr = [12], f.only), Tle française seule
 /* 05.12 nuit (/contenu, décision de l'enseignant : « ok aux 6, fais la terminale » ; rapport tools/archive/contenu_lycee_fr_05-12.md ;
