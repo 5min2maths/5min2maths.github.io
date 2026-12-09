@@ -70,8 +70,9 @@ const VISU = (() => {
       produit: "Produit nul : le rectangle qui s'aplatit", /* 06.12, lot 4 */ equerre: "Cercle de Thalès : l'équerre qui glisse", charniere: "Réciproque de Pythagore : la charnière", tenues: "Dénombrer : les tenues forment un tableau", miroir: "Inéquations : le demi-tour des négatifs", decale: "f(x − a) + b : le graphe qui glisse", exactes: "Valeurs exactes : deux triangles à couper", gravite: "Les médianes : toujours un point commun, aux deux tiers",
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
+      images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
     },
-    COURT: { trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
+    COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
 })();
 
@@ -156,6 +157,12 @@ VISU.lesson.eqdiff = "champ";
 Object.assign(VISU.lesson, { thales: ["ombre", "agrand"], simil: ["agrand", "homothetie"], agrand: "agrand", affine: "pente", pente: "pente", disque: "disque", eq1: "balance", eqverif: "balance",
   factor: "factor", sys2: ["systeme", "trains"], sysprob: ["trains", "systeme"], volcone: ["pyrcube", "archimede", "cone"], vol: ["tranches", "archimede"], proba: ["frequence", "arbre"], sci: ["sci", "unites"], tabval: "tableau", fctlec: "tableau" });
 VISU.lesson.ensco = "ensembles";
+// 09.12 (lot 8) : mettre un problème en équation (probeq : 9e–10e CO) : le modèle en barres
+VISU.lesson.probeq = "barres";
+// 09.12 (lot 8) : transformer une formule (formule : 11e CO) : éplucher l'oignon
+VISU.lesson.formule = "oignon";
+// 09.12 (lot 8) : vitesse (10e CO) : la pente du graphe distance-temps ; grandeurs quotients (gquot : 11e CO) : la pente de chaque matière
+Object.assign(VISU.lesson, { vitesse: "horaire", gquot: "densite" });
 // 05.12 soir : idées validées (disque : roue puis parts ; affine : taxi puis escalier)
 Object.assign(VISU.lesson, { aire1: ["decoupe", "enclos"], prop: "propor", proptab: "propor", disque: ["roue", "disque"], rotation: "calque", affine: ["taxi", "pente"], pctvar: "pctsucc", diagr: "equilibre" });
 
@@ -174,6 +181,14 @@ VISU.lesson.ineq = "miroir";
 VISU.lesson.transf = "decale";
 // 06.12 (lot 4) : valeurs exactes (trigexact : 1re Collège)
 VISU.lesson.trigexact = "exactes";
+// 09.12 (lot 8) : images et préimages (fimg : 1re Collège, MP) : une verticale, une horizontale
+VISU.lesson.fimg = "images";
+// 09.12 (lot 8) : domaine de définition (domaine : 1re Collège, MP) : la machine qui casse
+VISU.lesson.domaine = "domaine";
+// 09.12 (lot 8, existant vérifié contre les défis : droites 1,5x − 1 et −0,75x + 2, jamais (1 ; 3)–(4 ; 9), h = −2 ni −1/3) : équations de droites (droites : 2e Collège, MP) = escaliers de pente
+VISU.lesson.droites = "pente";
+// 09.12 (lot 8) : intersection de deux graphes (inter : 1re Collège, MP) ; équations rationnelles (eqrat : 2e Collège) : la solution parasite
+Object.assign(VISU.lesson, { inter: "intersection", eqrat: "parasite" });
 // 06.12 (lot 4) : droites remarquables (droitesrem : 1re Collège) : médianes et centre de gravité
 VISU.lesson.droitesrem = "gravite";
 // 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
@@ -6249,4 +6264,477 @@ VISU._h = (() => {
     Object.assign(ctl, { setV }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { boite });
+})();
+
+// ---------- 09.12 (lot 8, session principale) : nouveaux trous (inventaire : notions sans VISU.lesson, 11e et 1re Collège
+// d'abord ; tools/visualisations.md, lot 8). Mêmes règles : l'élève MANIPULE ; une phrase-titre ; aucune règle CSS ; jamais les
+// valeurs du Devine ni des défis de la leçon ; textes par profil (« antécédent » en France, « préimage » en Suisse).
+(() => {
+  const { nb } = VISU._h;
+  const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
+  const fr = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
+  const seg = (p, q, col, w, dash, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""} style="stroke:${col};stroke-width:${w};stroke-linecap:round${dash ? `;stroke-dasharray:${dash}` : ""}"/>`;
+  const pt = (p, r, col, cls = "") => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}"${cls ? ` class="${cls}"` : ""} style="fill:${col};stroke:#fff;stroke-width:1.2"/>`;
+  const ORF0 = "#a06d00";
+
+  // ---------- L8-1. Image et préimages (fimg : 1re Collège, MP) ----------
+  // Deux courbes : parabole p(x) = (x − 1)² − 2 et cubique c(x) = (x³ − 12x) ÷ 4 (jamais x² − 3 ni 6, 13, −4 du Devine et
+  // des défis). Mode « Image » : l'élève promène x sur l'axe (poignée ou curseur) ; la verticale ne rencontre la courbe
+  // qu'une fois : une seule image. Mode « Préimages » : il promène la droite y = k ; 0, 1, 2 ou 3 points de rencontre.
+  const COURBES = {
+    p: { nom: "parabole", tex: "(x − 1)² − 2", f: (x) => (x - 1) * (x - 1) - 2, br: [[-4.5, 1], [1, 4.5]] },
+    c: { nom: "cubique", tex: "(x³ − 12x) ÷ 4", f: (x) => (x * x * x - 12 * x) / 4, br: [[-4.5, -2], [-2, 2], [2, 4.5]] },
+  };
+  const images = (box) => {
+    const X = (x) => 160 + x * 32, Y = (y) => 112 - y * 13, Xi = (u) => (u - 160) / 32, Yi = (v) => (112 - v) / 13;
+    const st = { c: "p", m: "img", x: 2.5, k: 3, nImg: new Set(), nPre: new Set() };
+    const mot = () => (fr() ? "antécédent" : "préimage");
+    box.innerHTML = `<p class="vz-sens">Un nombre a toujours une seule image ; mais une image peut avoir zéro, une, deux ou trois ${fr() ? "antécédents" : "préimages"}.</p>
+      ${modes("vz-c", "courbe", [["p", "Parabole"], ["c", "Cubique"]], st.c)}
+      ${modes("vz-mode", "sens", [["img", "x → image"], ["pre", "image → " + (fr() ? "antécédents" : "préimages")]], st.m)}
+      <svg class="fig vz-fig" viewBox="0 0 320 206" role="img" aria-label="graphe d'une fonction, droite verticale ou horizontale" style="touch-action:none"></svg>
+      ${range("vz-x", "Nombre x", -4, 4, 0.5, st.x)}${range("vz-k", "Hauteur k (image cherchée)", -5, 6, 0.5, st.k)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rx = box.querySelector(".vz-x"), rk = box.querySelector(".vz-k");
+    const ix = rx.querySelector("input"), ik = rk.querySelector("input");
+    const C = () => COURBES[st.c];
+    // solutions de f(x) = k sur [−4,5 ; 4,5] : dichotomie sur chaque branche monotone, doublons retirés (point de contact)
+    const ant = (k) => { const f = C().f, r = [];
+      for (const [a, b] of C().br) { const ga = f(a) - k, gb = f(b) - k; if (ga * gb > 0) continue;
+        let u = a, v = b; for (let i = 0; i < 60; i++) { const w = (u + v) / 2; if ((f(u) - k) * (f(w) - k) <= 0) v = w; else u = w; }
+        const z = (u + v) / 2; if (!r.some((q) => Math.abs(q - z) < 1e-6)) r.push(z); }
+      return r.sort((p, q) => p - q); };
+    const ctl = { st, kind: "images", ant, COURBES, X, Y };
+    const vx = (z) => (Math.abs(z - Math.round(z * 2) / 2) < 1e-9 ? "= " + nb(z, 2) : "≈ " + nb(z, 2));
+    const draw = () => {
+      const f = C().f; let g = "";
+      for (let x = -4; x <= 4; x++) g += seg([X(x), Y(-6.5)], [X(x), Y(7)], "var(--line, #dde3ea)", 0.7);
+      for (let y = -6; y <= 7; y++) g += seg([X(-4.8), Y(y)], [X(4.8), Y(y)], "var(--line, #dde3ea)", 0.7);
+      g += seg([X(-4.8), Y(0)], [X(4.8), Y(0)], "var(--ink)", 1.4) + seg([X(0), Y(-6.5)], [X(0), Y(7)], "var(--ink)", 1.4);
+      for (let x = -4; x <= 4; x += 2) if (x) g += TC(X(x), Y(0) + 13, nb(x, 0), 10, "var(--ink-soft)", 600);
+      for (let y = -4; y <= 6; y += 2) if (y) g += TC(X(0) - 9, Y(y) + 4, nb(y, 0), 10, "var(--ink-soft)", 600);
+      // courbe, coupée hors du cadre
+      let pts = [], parts = [];
+      for (let i = 0; i <= 360; i++) { const x = -4.6 + (9.2 * i) / 360, y = f(x); if (y > 7.2 || y < -6.7) { if (pts.length > 1) parts.push(pts); pts = []; } else pts.push(X(x).toFixed(1) + "," + Y(y).toFixed(1)); }
+      if (pts.length > 1) parts.push(pts);
+      parts.forEach((q) => (g += `<polyline class="vz-courbe" points="${q.join(" ")}" style="fill:none;stroke:${BLEU};stroke-width:2.6"/>`));
+      g += TC(X(-4.3), Y(6.2), "f(x) = " + C().tex, 11, BLEU, 700, "start");
+      let txt = "";
+      if (st.m === "img") {
+        const y = f(st.x), dans = y <= 7 && y >= -6.5, P = [X(st.x), Y(cl(y, -6.5, 7))];
+        g += seg([X(st.x), Y(-6.5)], [X(st.x), Y(7)], OR, 1.4, "4 4", "vz-vert");
+        g += seg([X(st.x), Y(0)], P, ROUGE, 2.4) + (dans ? seg(P, [X(0), P[1]], ROUGE, 2.4, "5 4") + pt(P, 5, ROUGE, "vz-pt") + pt([X(0), P[1]], 4, ROUGE) : "");
+        g += poig("x", X(st.x), Y(0));
+        txt = `<div>x = <b>${nb(st.x, 2)}</b> → f(${nb(st.x, 2)}) = <b class="vz-v" style="color:${ROUGE}">${nb(y, 3)}</b></div>`
+          + `<div class="small">La verticale passant par x rencontre la courbe <b>une seule fois</b> : une seule image.</div>`;
+      } else {
+        const A = ant(st.k), n = A.length;
+        g += seg([X(-4.8), Y(st.k)], [X(4.8), Y(st.k)], OR, 2, "", "vz-hor");
+        A.forEach((z) => (g += seg([X(z), Y(st.k)], [X(z), Y(0)], VERT, 2, "5 4") + pt([X(z), Y(st.k)], 5, VERT, "vz-pt") + pt([X(z), Y(0)], 4, VERT)));
+        g += poig("k", X(0), Y(st.k));
+        const pl = n > 1 ? "s" : "";
+        txt = `<div>k = <b>${nb(st.k, 2)}</b> : la droite y = ${nb(st.k, 2)} rencontre la courbe <b class="vz-v" style="color:${VERT}">${n === 0 ? "zéro fois" : n + " fois"}</b></div>`
+          + `<div class="small">${n === 0 ? `Aucun nombre n'a ${nb(st.k, 2)} pour image : pas de ${mot()}.` : `${n} ${mot()}${pl} : ` + A.map((z) => "x " + vx(z)).join(" ; ")}</div>`;
+      }
+      svg.innerHTML = g;
+      const fin = st.nImg.size >= 2 && st.nPre.size >= 3;
+      out.innerHTML = txt + (fin ? `<div class="small vz-fin"><b>Une fonction donne à chaque nombre UNE image (une verticale coupe le graphe au plus une fois). Dans l'autre sens, une image peut avoir 0, 1, 2 ou plusieurs ${fr() ? "antécédents" : "préimages"} : on les lit avec une horizontale.</b></div>`
+        : `<div class="small muted">${st.nPre.size < 3 ? `Passe en mode « image → ${fr() ? "antécédents" : "préimages"} » et cherche une hauteur avec 0, puis 1, puis 2 points de rencontre (ou 3 avec la cubique).` : "Repasse en mode « x → image » : la verticale coupe-t-elle parfois deux fois ?"}</div>`);
+      rx.style.display = st.m === "img" ? "" : "none"; rk.style.display = st.m === "pre" ? "" : "none";
+      if (+ix.value !== st.x) ix.value = st.x; if (+ik.value !== st.k) ik.value = st.k;
+    };
+    const setX = (v) => { st.x = cl(Math.round(+v * 2) / 2, -4, 4); st.nImg.add(st.c + st.x); draw(); };
+    const setK = (v) => { st.k = cl(Math.round(+v * 2) / 2, -5, 6); st.nPre.add(ant(st.k).length); draw(); };
+    const courbe = (c) => { st.c = c; presse(box, ".vz-c", c); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mode", m); draw(); };
+    segOn(box, ".vz-c", courbe); segOn(box, ".vz-mode", mode);
+    ix.addEventListener("input", () => setX(ix.value)); ik.addEventListener("input", () => setK(ik.value));
+    poignees(svg, (id, x, y) => (id === "x" ? setX(Xi(x)) : setK(Yi(y))));
+    Object.assign(ctl, { setX, setK, courbe, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { images });
+
+  // ---------- L8-2. Domaine de définition : la machine qui casse (domaine : 1re Collège, MP) ----------
+  // Trois fonctions : √(x + 2), 1 ÷ (x − 1) et leur quotient (jamais √(x − 3), 1 ÷ (x − 7), √(x + 5), 1 ÷ (x² − 16) du
+  // Devine et des défis). L'élève promène x (poignée ou curseur, pas de 0,5) : la machine calcule étape par étape ou « casse »
+  // (racine d'un négatif, division par 0) ; chaque essai laisse une marque verte ou une croix rouge sur la droite graduée.
+  // Après des essais des deux sortes, le domaine se colore.
+  const FD = {
+    r: { tex: "√(x + 2)", ok: (x) => x + 2 >= 0, f: (x) => Math.sqrt(x + 2), dom: "[−2 ; +∞[", regle: "sous la racine, il faut x + 2 ≥ 0" },
+    i: { tex: "1 ÷ (x − 1)", ok: (x) => x !== 1, f: (x) => 1 / (x - 1), dom: "ℝ \\ {1}", regle: "le dénominateur x − 1 ne doit pas valoir 0" },
+    q: { tex: "√(x + 2) ÷ (x − 1)", ok: (x) => x + 2 >= 0 && x !== 1, f: (x) => Math.sqrt(x + 2) / (x - 1), dom: "[−2 ; +∞[ \\ {1}", regle: "x + 2 ≥ 0 ET x − 1 ≠ 0" },
+  };
+  const domaine = (box) => {
+    const X = (x) => 160 + x * 28, Yg = (y) => 82 - y * 16, AX = 182, Xi = (u) => (u - 160) / 28;
+    const st = { f: "r", x: 3, vus: {} };
+    box.innerHTML = `<p class="vz-sens">Une fonction est une machine : pour certains nombres, le calcul est impossible. Ces nombres sont hors du domaine.</p>
+      ${modes("vz-f", "fonction", [["r", "√(x + 2)"], ["i", "1 ÷ (x − 1)"], ["q", "les deux"]], st.f)}
+      <svg class="fig vz-fig" viewBox="0 0 320 204" role="img" aria-label="graphe d'une fonction et droite graduée des nombres essayés" style="touch-action:none"></svg>
+      ${range("vz-x", "Nombre x essayé", -5, 5, 0.5, st.x)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ix = box.querySelector(".vz-x input");
+    const F = () => FD[st.f], V = () => (st.vus[st.f] = st.vus[st.f] || new Map());
+    const ctl = { st, kind: "domaine", FD };
+    const etapes = (x) => {
+      const a = x + 2, d = x - 1, E = [];
+      if (st.f !== "i") E.push(a >= 0 ? `x + 2 = ${nb(a, 2)} → √${nb(a, 2)} = ${nb(Math.sqrt(a), 3)}` : `x + 2 = ${nb(a, 2)} → <b style="color:${ROUGE}">√${nb(a, 2)} impossible</b> (aucun nombre au carré n'est négatif)`);
+      if (st.f !== "r" && !(st.f === "q" && a < 0)) E.push(d !== 0 ? `x − 1 = ${nb(d, 2)}` + (st.f === "i" ? ` → 1 ÷ ${nb(d, 2)} = ${nb(1 / d, 3)}` : ` → ${nb(Math.sqrt(a), 3)} ÷ ${nb(d, 2)} = ${nb(Math.sqrt(a) / d, 3)}`) : `x − 1 = 0 → <b style="color:${ROUGE}">division par 0 impossible</b>`);
+      return E;
+    };
+    const draw = () => {
+      const D = F(), M = V(), ok = D.ok(st.x); let g = "";
+      // repère du graphe (haut)
+      g += seg([X(-5.4), Yg(0)], [X(5.4), Yg(0)], "var(--ink-soft)", 1) + seg([X(0), Yg(-4.6)], [X(0), Yg(4.6)], "var(--ink-soft)", 1);
+      let pts = [], parts = [];
+      for (let i = 0; i <= 440; i++) { const x = -5.3 + (10.6 * i) / 440, y = D.ok(x) && Math.abs(x - 1) > 0.02 ? D.f(x) : NaN;
+        if (!isFinite(y) || Math.abs(y) > 4.6) { if (pts.length > 1) parts.push(pts); pts = []; } else pts.push(X(x).toFixed(1) + "," + Yg(y).toFixed(1)); }
+      if (pts.length > 1) parts.push(pts);
+      parts.forEach((q) => (g += `<polyline points="${q.join(" ")}" style="fill:none;stroke:${BLEU};stroke-width:2.4"/>`));
+      g += TC(X(-5.2), Yg(4) + 4, "f(x) = " + D.tex, 11, BLEU, 700, "start");
+      if (ok && Math.abs(D.f(st.x)) <= 4.6) g += seg([X(st.x), AX], [X(st.x), Yg(D.f(st.x))], OR, 1.4, "4 4") + pt([X(st.x), Yg(D.f(st.x))], 5, OR);
+      else g += seg([X(st.x), AX], [X(st.x), Yg(4.6)], ROUGE, 1.4, "2 5");
+      // droite graduée des essais (bas)
+      const fin = [...M.values()].some((v) => v) && [...M.values()].some((v) => !v) && M.size >= 6;
+      if (fin) { // domaine colorié
+        const deb = st.f === "i" ? -5.4 : -2;
+        g += `<rect x="${X(deb).toFixed(1)}" y="${AX - 6}" width="${(X(5.4) - X(deb)).toFixed(1)}" height="12" rx="3" style="fill:${VERT};fill-opacity:.25"/>`;
+        if (st.f !== "r") g += `<circle cx="${X(1)}" cy="${AX}" r="5" style="fill:var(--card, #fff);stroke:${ROUGE};stroke-width:2"/>`;
+        if (st.f !== "i") g += seg([X(-2), AX - 9], [X(-2), AX + 9], VERT, 3);
+      }
+      g += seg([X(-5.4), AX], [X(5.4), AX], "var(--ink)", 1.5);
+      for (let x = -5; x <= 5; x++) g += seg([X(x), AX - 4], [X(x), AX + 4], "var(--ink)", 1) + TC(X(x), AX + 16, nb(x, 0), 10, "var(--ink-soft)", 600);
+      M.forEach((v, x) => { g += v ? pt([X(x), AX - 11], 3.5, VERT) : `<path d="M${X(x) - 4},${AX - 15} l8,8 m0,-8 l-8,8" style="stroke:${ROUGE};stroke-width:2"/>`; });
+      g += poig("x", X(st.x), AX);
+      svg.innerHTML = g;
+      out.innerHTML = `<div>x = <b>${nb(st.x, 2)}</b> : ${etapes(st.x).join(" ; ")}</div>`
+        + `<div>${ok ? `<b class="vz-v" style="color:${VERT}">${nb(st.x, 2)} est dans le domaine</b>` : `<b class="vz-v" style="color:${ROUGE}">${nb(st.x, 2)} est interdit</b> : la machine casse`}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Domaine : ${D.dom}</b> — ${D.regle}. On ne cherche pas en essayant tous les nombres : on écrit la condition et on la résout.</div>`
+          : `<div class="small muted">Essaie plusieurs nombres (au moins 6), des deux côtés : lesquels font casser la machine ?</div>`);
+      if (+ix.value !== st.x) ix.value = st.x;
+    };
+    const setX = (v) => { st.x = cl(Math.round(+v * 2) / 2, -5, 5); V().set(st.x, F().ok(st.x)); draw(); };
+    const fct = (f) => { st.f = f; presse(box, ".vz-f", f); draw(); };
+    segOn(box, ".vz-f", fct); ix.addEventListener("input", () => setX(ix.value));
+    poignees(svg, (id, x) => setX(Xi(x)));
+    Object.assign(ctl, { setX, fct }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { domaine });
+
+  // ---------- L8-3. Mettre en équation : le modèle en barres (probeq : 10e CO) ----------
+  // Trois situations (jamais 36, 48, 75, 98 du Devine et des défis) : consécutifs de somme 63, âges (père = 3 fois le fils,
+  // ensemble 52), partage (Léa a 8 de plus que Noé, ensemble 50). L'élève règle la barre inconnue n jusqu'à ce que la longueur
+  // totale atteigne le repère ; « Ranger » regroupe les barres n puis les morceaux connus : l'équation se lit sur le dessin.
+  const SIT = {
+    c: { lab: "Consécutifs", txt: "Trois nombres entiers consécutifs ont pour somme 63.", tot: 63, rows: [["le 1er", 1, 0], ["le 2e", 1, 1], ["le 3e", 1, 2]], inc: "n = le plus petit", eq: "n + (n + 1) + (n + 2) = 63", red: "3n + 3 = 63" },
+    a: { lab: "Âges", txt: "Un père a trois fois l'âge de son fils ; ensemble, ils ont 52 ans.", tot: 52, rows: [["le fils", 1, 0], ["le père", 3, 0]], inc: "n = l'âge du fils", eq: "n + 3n = 52", red: "4n = 52" },
+    p: { lab: "Partage", txt: "Léa a 8 billes de plus que Noé ; ensemble, ils en ont 50.", tot: 50, rows: [["Noé", 1, 0], ["Léa", 1, 8]], inc: "n = les billes de Noé", eq: "n + (n + 8) = 50", red: "2n + 8 = 50" },
+  };
+  const barres = (box) => {
+    const X0 = 58, XM = 304; let u = 4;
+    const st = { s: "c", n: 10, range: false, ok: new Set(), rg: 0 };
+    box.innerHTML = `<p class="vz-sens">Une équation, c'est l'histoire dessinée en barres : les barres inconnues n et les morceaux connus doivent faire le total.</p>
+      ${modes("vz-s", "situation", Object.entries(SIT).map(([k, v]) => [k, v.lab]), st.s)}
+      <p class="small vz-txt"></p>
+      <svg class="fig vz-fig" viewBox="0 0 320 196" role="img" aria-label="modèle en barres d'un problème"></svg>
+      ${range("vz-n", "Longueur de la barre n", 1, 30, 1, st.n)}
+      <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-ranger">⇄ Ranger les barres</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), inn = box.querySelector(".vz-n input"), btr = box.querySelector(".vz-ranger"), ptx = box.querySelector(".vz-txt");
+    const S = () => SIT[st.s];
+    const tot = () => S().rows.reduce((a, [, k, c]) => a + k * st.n + c, 0);
+    const ctl = { st, kind: "barres", SIT, tot };
+    // barre coupée au bord droit (XM) : la suite est signalée par « … »
+    const bar = (x, y, w, col, t) => { const ww = Math.min(w, XM - x); if (ww <= 0) return ""; return `<rect x="${x.toFixed(1)}" y="${y}" width="${ww.toFixed(1)}" height="16" rx="2" style="fill:${col};fill-opacity:.8;stroke:#fff;stroke-width:1.2"/>` + (ww > 14 ? TC(x + ww / 2, y + 12, t, 10, "#fff", 800) : "") + (ww < w ? TC(XM + 8, y + 12, "…", 12, "var(--ink)", 800) : ""); };
+    const draw = () => {
+      const Z = S(), n = st.n, T = tot(), juste = T === Z.tot; let g = ""; u = 200 / Z.tot;
+      ptx.textContent = Z.txt + " (" + Z.inc + ")";
+      if (!st.range) {
+        Z.rows.forEach(([nm, k, c], i) => { const y = 10 + i * 26; let x = X0; g += TC(X0 - 6, y + 12, nm, 10, "var(--ink-soft)", 700, "end");
+          for (let j = 0; j < k; j++) { g += bar(x, y, n * u, BLEU, "n"); x += n * u; }
+          if (c) g += bar(x, y, c * u, OR, nb(c, 0)); });
+      } else { // rangé : toutes les barres n, puis tous les morceaux connus, sur une seule ligne
+        const K = Z.rows.reduce((a, [, k]) => a + k, 0), Cst = Z.rows.reduce((a, [, , c]) => a + c, 0); let x = X0;
+        g += TC(X0 - 6, 22, "rangé", 10, "var(--ink-soft)", 700, "end");
+        for (let j = 0; j < K; j++) { g += bar(x, 10, n * u, BLEU, "n"); x += n * u; }
+        if (Cst) g += bar(x, 10, Cst * u, OR, nb(Cst, 0));
+      }
+      // ligne du total et repère cible
+      const yT = 112, xT = X0 + Z.tot * u, xN = X0 + T * u;
+      g += TC(X0 - 6, yT + 12, "total", 10, "var(--ink-soft)", 700, "end");
+      g += `<rect x="${X0}" y="${yT}" width="${Math.min(T * u, XM - X0).toFixed(1)}" height="16" rx="2" style="fill:${juste ? VERT : "var(--ink-soft)"};fill-opacity:${juste ? ".75" : ".35"}"/>`;
+      g += seg([xT, yT - 8], [xT, yT + 24], ROUGE, 2.4) + TC(xT, yT + 38, nb(Z.tot, 0), 11, ROUGE, 800);
+      g += TC(Math.min(xN, XM - 10), yT - 8, nb(T, 0), 10.5, juste ? VERT : "var(--ink)", 800);
+      svg.innerHTML = g;
+      const rangee = st.range ? `<div>Barres rangées : <b>${Z.red}</b></div>` : "";
+      const fin = st.ok.size >= 2 && st.rg > 0;
+      out.innerHTML = `<div>Ce que dit le dessin : <b>${Z.eq}</b></div>${rangee}`
+        + `<div>avec n = ${n} : total ${T} ${juste ? `= ${Z.tot} <b class="vz-v" style="color:${VERT}">✓ juste</b>` : T < Z.tot ? `< ${Z.tot} : allonge n` : `> ${Z.tot} : raccourcis n`}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Mettre en équation, c'est écrire ce que montre le dessin : on nomme l'inconnue n, on assemble les barres, et le total donne l'équation.</b> Range les barres : on retire les morceaux connus du total, puis on partage le reste entre les barres n.</div>`
+          : `<div class="small muted">${st.ok.size < 2 ? "Règle n pour que le total tombe juste, dans au moins deux situations." : "Appuie sur « Ranger les barres » : l'équation réduite apparaît."}</div>`);
+      if (+inn.value !== n) inn.value = n;
+      btr.textContent = st.range ? "⇄ Remettre par personne" : "⇄ Ranger les barres";
+    };
+    const setN = (v) => { st.n = cl(Math.round(+v), 1, 30); if (tot() === S().tot) st.ok.add(st.s); draw(); };
+    const sit = (k) => { st.s = k; st.range = false; presse(box, ".vz-s", k); draw(); };
+    const ranger = () => { st.range = !st.range; if (st.range) st.rg++; draw(); };
+    segOn(box, ".vz-s", sit); inn.addEventListener("input", () => setN(inn.value)); btr.onclick = ranger;
+    Object.assign(ctl, { setN, sit, ranger }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { barres });
+
+  // ---------- L8-4. Transformer une formule : éplucher l'oignon (formule : 11e CO, MP) ----------
+  // La lettre cherchée est au centre, entourée des opérations qui la « emballent » (la dernière faite = la couche du dehors).
+  // L'élève choisit l'opération qui défait la couche du DEHORS ; elle se fait des deux côtés ; l'équation suit. Jamais
+  // P = 4c, v = d ÷ t, A = (B + b) · h ÷ 2 (défis) ; exemple chiffré pour vérifier.
+  const FO = () => { const x = fr() ? "×" : "·"; return {
+    f: { lab: "°C → °F", cible: "C", cou: [x + " 9", "÷ 5", "+ 32"], inv: ["− 32", x + " 5", "÷ 9"],
+      eq: ["F = 9 " + x + " C ÷ 5 + 32", "F − 32 = 9 " + x + " C ÷ 5", "(F − 32) " + x + " 5 = 9 " + x + " C", "(F − 32) " + x + " 5 ÷ 9 = C"],
+      ex: ["avec F = 50", "50 − 32 = 18", "18 " + x + " 5 = 90", "90 ÷ 9 = 10 °C"] },
+    d: { lab: "Disque", cible: "r", cou: ["²", x + " π"], inv: ["÷ π", "√"],
+      eq: ["A = π " + x + " r²", "A ÷ π = r²", "√(A ÷ π) = r"], ex: ["avec A = 36π", "36π ÷ π = 36", "√36 = 6"] },
+    p: { lab: "Pyramide", cible: "a", cou: ["²", x + " h", "÷ 3"], inv: [x + " 3", "÷ h", "√"],
+      eq: ["V = a² " + x + " h ÷ 3", "3V = a² " + x + " h", "3V ÷ h = a²", "√(3V ÷ h) = a"], ex: ["avec V = 60 et h = 5", "3 " + x + " 60 = 180", "180 ÷ 5 = 36", "√36 = 6"] },
+  }; };
+  const oignon = (box) => {
+    const st = { f: "f", k: 0, faux: 0, finis: new Set() };
+    box.innerHTML = `<p class="vz-sens">Pour isoler une lettre, on défait les opérations dans l'ordre inverse : on épluche d'abord la couche du dehors.</p>
+      ${modes("vz-fo", "formule", Object.entries(FO()).map(([k, v]) => [k, v.lab]), st.f)}
+      <svg class="fig vz-fig" viewBox="0 0 320 172" role="img" aria-label="lettre entourée de couches d'opérations"></svg>
+      <div class="seg vz-ops" style="justify-content:center;flex-wrap:wrap"></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ops = box.querySelector(".vz-ops");
+    const F = () => FO()[st.f];
+    const ctl = { st, kind: "oignon", FO };
+    let msg = "";
+    const draw = () => {
+      const Z = F(), n = Z.cou.length, reste = n - st.k, cx = 160, cy = 86; let g = "";
+      // couches restantes : de la plus grande (dehors, dernière opération) à la plus petite ; étiquette en haut de chaque couche
+      for (let i = reste - 1; i >= 0; i--) { const w = 70 + i * 74, h = 44 + i * 40, out0 = i === reste - 1;
+        g += `<rect class="vz-cou" x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="${h / 2}" style="fill:${out0 ? OR : BLEU};fill-opacity:${(0.1 + 0.06 * i).toFixed(2)};stroke:${out0 ? OR : BLEU};stroke-width:${out0 ? 3 : 1.5}"/>`;
+        g += TC(cx, cy - h / 2 + 14, Z.cou[i], 13, out0 ? "#a06d00" : BLEU, 800); }
+      g += TC(cx, cy + 17, Z.cible, 24, ROUGE, 800);
+      svg.innerHTML = g;
+      const choix = [...new Set([...Z.inv, ...Z.cou])].sort();
+      ops.innerHTML = reste ? choix.map((o) => `<button type="button" class="btn-ghost small vz-op" data-o="${o}">${o}</button>`).join("") : `<button type="button" class="btn-ghost small vz-re">↺ Recommencer</button>`;
+      ops.querySelectorAll(".vz-op").forEach((b) => (b.onclick = () => joue(b.dataset.o)));
+      const re = ops.querySelector(".vz-re"); if (re) re.onclick = () => { st.k = 0; msg = ""; draw(); };
+      const fin = st.finis.size >= 2;
+      out.innerHTML = `<div><b class="vz-eq">${Z.eq[st.k]}</b></div>`
+        + `<div class="small">${Z.ex.slice(0, st.k + 1).join(" ; ")}</div>` + (msg ? `<div class="small">${msg}</div>` : "")
+        + (reste ? `<div class="small muted">Couche du dehors : <b>${Z.cou[reste - 1]}</b>. Quelle opération la défait ?</div>` : `<div><b class="vz-v" style="color:${VERT}">${Z.cible} est isolé ✓</b></div>`)
+        + (fin ? `<div class="small vz-fin"><b>On défait de l'extérieur vers l'intérieur : la dernière opération faite sur la lettre est la première qu'on défait, avec l'opération contraire, des deux côtés.</b></div>` : "");
+    };
+    const joue = (o) => {
+      const Z = F(), reste = Z.cou.length - st.k; if (!reste) return false;
+      if (o === Z.inv[st.k]) { st.k++; msg = ""; if (st.k === Z.cou.length) st.finis.add(st.f); draw(); return true; }
+      st.faux++; const i = Z.cou.indexOf(o), j = Z.inv.indexOf(o);
+      msg = j >= 0 && j < st.k ? `La couche « ${Z.cou[Z.cou.length - 1 - j]} » est déjà épluchée.` : i >= 0 ? `« ${o} » refait l'opération au lieu de la défaire : il faut l'opération contraire.` : `« ${o} » défait une couche du dedans : elle n'est pas encore à l'air libre. On commence par le dehors (${Z.cou[reste - 1]}).`;
+      draw(); return false;
+    };
+    const formule = (k) => { st.f = k; st.k = 0; msg = ""; presse(box, ".vz-fo", k); draw(); };
+    segOn(box, ".vz-fo", formule);
+    Object.assign(ctl, { joue, formule }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { oignon });
+
+  // ---------- L8-5. Vitesse : le graphe distance-temps (vitesse : 10e CO, 4e France) ----------
+  // Une route de 0 à 160 km ; un bus à 40 km/h (repère) et un scooter dont l'élève règle la vitesse (20 à 80 km/h, pas de 5).
+  // Le temps avance (curseur ou ▶) : les deux graphes se tracent ; plus raide = plus rapide ; vitesse = distance ÷ durée.
+  // Option « pause de 30 min à 1 h » : la vitesse moyenne est la pente de la corde (origine → arrivée), pas la moyenne des vitesses.
+  // Jamais 150 km en 2 h 30, 80 km/h et 100 km, 90 km (défis) ni 60 / 40 aller-retour (Devine).
+  const horaire = (box) => {
+    const TM = 3, X = (t) => 44 + t * 86, Y = (d) => 200 - d * 0.95, Ro = (d) => 22 + d * 1.7;
+    const st = { v: 55, t: 0, pause: false, vs: new Set(), pz: 0 };
+    box.innerHTML = `<p class="vz-sens">La vitesse se lit sur le graphe distance-temps : c'est la pente. Plus c'est raide, plus ça va vite.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 244" role="img" aria-label="route avec un bus et un scooter, graphe distance-temps" style="touch-action:none"></svg>
+      ${range("vz-v", "Vitesse du scooter (km/h)", 20, 80, 5, st.v)}${range("vz-t", "Temps écoulé (h)", 0, TM, 0.25, st.t)}
+      <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-pause" aria-pressed="false">☕ Pause de 30 min à 1 h</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), iv = box.querySelector(".vz-v input"), it = box.querySelector(".vz-t input"), bp = box.querySelector(".vz-pause");
+    // distance du scooter à l'instant t (pause de 1 h à 1,5 h si demandée), bornée à 160 km
+    const dS = (t) => Math.min(160, st.v * (st.pause ? (t <= 1 ? t : t <= 1.5 ? 1 : t - 0.5) : t)), dB = (t) => Math.min(160, 40 * t);
+    const ctl = { st, kind: "horaire", dS, dB };
+    const draw = () => {
+      const t = st.t; let g = "";
+      // route (haut)
+      g += seg([Ro(0), 14], [Ro(160), 14], "var(--ink-soft)", 6) + TC(Ro(0), 30, "0", 9.5, "var(--ink-soft)", 600) + TC(Ro(160), 30, "160 km", 9.5, "var(--ink-soft)", 600);
+      g += pt([Ro(dB(t)), 14], 6, ORF0) + pt([Ro(dS(t)), 14], 6, BLEU);
+      // graphe (bas)
+      for (let k = 0; k <= TM; k++) g += seg([X(k), Y(0)], [X(k), Y(160)], "var(--line, #dde3ea)", 0.7) + TC(X(k), Y(0) + 13, k + " h", 9.5, "var(--ink-soft)", 600);
+      for (let d = 0; d <= 160; d += 40) g += seg([X(0), Y(d)], [X(TM), Y(d)], "var(--line, #dde3ea)", 0.7) + (d ? TC(X(0) - 6, Y(d) + 4, d, 9.5, "var(--ink-soft)", 600, "end") : ""); // « 0 » : déjà sous l'axe (0 h)
+      g += seg([X(0), Y(0)], [X(TM), Y(0)], "var(--ink)", 1.3) + seg([X(0), Y(0)], [X(0), Y(165)], "var(--ink)", 1.3) + TC(X(0) + 5, Y(160) - 3, "km", 9.5, "var(--ink-soft)", 600, "start");
+      const trace = (f, col, cls) => { const p = []; for (let i = 0; i <= 120; i++) { const u = (t * i) / 120; p.push(X(u).toFixed(1) + "," + Y(f(u)).toFixed(1)); } return `<polyline class="${cls}" points="${p.join(" ")}" style="fill:none;stroke:${col};stroke-width:2.6"/>`; };
+      if (t > 0) g += trace(dB, ORF0, "vz-bus") + trace(dS, BLEU, "vz-sco");
+      if (st.pause && t >= 1.5) g += seg([X(0), Y(0)], [X(t), Y(dS(t))], ROUGE, 1.8, "5 4", "vz-corde");
+      svg.innerHTML = g;
+      const d = dS(t), vm = t > 0 ? d / t : 0;
+      const fin = st.vs.size >= 3 && st.pz > 0;
+      out.innerHTML = `<div>Après ${nb(t, 2)} h : scooter <b style="color:${BLEU}">${nb(d, 2)} km</b> ; bus <b style="color:${ORF0}">${nb(dB(t), 2)} km</b> (40 km/h)</div>`
+        + (t > 0 ? `<div>vitesse moyenne du scooter = distance ÷ durée = ${nb(d, 2)} ÷ ${nb(t, 2)} = <b class="vz-v">${nb(vm, 2)} km/h</b>${st.pause && t > 1 ? ` <span class="small">(pause comprise ; en roulant : ${st.v} km/h)</span>` : ""}</div>` : "")
+        + (st.pause && t >= 1.5 ? `<div class="small">Le palier plat, c'est la pause : la distance n'avance pas. La vitesse moyenne est la pente du pointillé rouge (départ → maintenant), plus faible que ${st.v} km/h.</div>` : "")
+        + (fin ? `<div class="small vz-fin"><b>Sur un graphe distance-temps, la vitesse est la pente : distance parcourue ÷ durée. Une pause fait un palier ; la vitesse moyenne se calcule sur le trajet entier, pauses comprises.</b></div>`
+          : `<div class="small muted">${st.vs.size < 3 ? "Essaie plusieurs vitesses et fais avancer le temps : quand le scooter double-t-il le bus ?" : "Active la pause, puis fais avancer le temps au-delà de 1 h 30."}</div>`);
+      if (+iv.value !== st.v) iv.value = st.v; if (+it.value !== st.t) it.value = st.t;
+      bp.setAttribute("aria-pressed", String(st.pause));
+    };
+    const setV = (v) => { st.v = cl(Math.round(+v / 5) * 5, 20, 80); st.vs.add(st.v); draw(); };
+    const setT = (v) => { st.t = cl(Math.round(+v * 4) / 4, 0, TM); if (st.pause && st.t >= 1.5) st.pz++; draw(); };
+    const pause = (on) => { st.pause = on === undefined ? !st.pause : !!on; draw(); };
+    iv.addEventListener("input", () => setV(iv.value)); it.addEventListener("input", () => setT(it.value)); bp.onclick = () => pause();
+    Object.assign(ctl, { setV, setT, pause }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { horaire });
+
+  // ---------- L8-6. Masse volumique : la masse en fonction du volume (gquot : 11e CO) ----------
+  // Trois matières (fer 7,8, verre 2,5, bois 0,6 g/cm³ : jamais l'or, l'aluminium ni la glace des défis) : chaque matière est une
+  // droite qui part de 0, de pente ρ. Mode « même volume » : l'élève règle V (poignée ou curseur), trois cubes de même taille,
+  // trois masses. Mode « même masse » : il règle m, la droite horizontale coupe chaque matière à son volume.
+  const MAT = [["fer", 7.8, "#6b7785"], ["verre", 2.5, "#2a9d8f"], ["bois", 0.6, "#a0652a"]];
+  const densite = (box) => {
+    const X = (v) => 40 + v * 5.2, Y = (m) => 176 - m * 0.4, Xi = (u) => (u - 40) / 5.2, Yi = (w) => (176 - w) / 0.4;
+    const st = { m: "V", V: 20, M: 150, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Pour une même matière, la masse est proportionnelle au volume : la masse volumique, c'est la pente.</p>
+      ${modes("vz-mo", "comparer", [["V", "même volume"], ["M", "même masse"]], st.m)}
+      <svg class="fig vz-fig" viewBox="0 0 320 208" role="img" aria-label="masse en fonction du volume pour trois matières" style="touch-action:none"></svg>
+      ${range("vz-V", "Volume V (cm³)", 1, 50, 1, st.V)}${range("vz-M", "Masse m (g)", 10, 390, 10, st.M)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rV = box.querySelector(".vz-V"), rM = box.querySelector(".vz-M"), iV = rV.querySelector("input"), iM = rM.querySelector("input");
+    const ctl = { st, kind: "densite", MAT };
+    const draw = () => { let g = "";
+      for (let v = 0; v <= 50; v += 10) g += seg([X(v), Y(0)], [X(v), Y(400)], "var(--line, #dde3ea)", 0.7) + TC(X(v), Y(0) + 13, v, 9.5, "var(--ink-soft)", 600);
+      for (let m = 0; m <= 400; m += 100) g += seg([X(0), Y(m)], [X(50), Y(m)], "var(--line, #dde3ea)", 0.7) + TC(X(0) - 5, Y(m) + 4, m, 9.5, "var(--ink-soft)", 600, "end");
+      g += seg([X(0), Y(0)], [X(51), Y(0)], "var(--ink)", 1.3) + seg([X(0), Y(0)], [X(0), Y(410)], "var(--ink)", 1.3);
+      g += TC(X(50), Y(0) + 25, "cm³", 9.5, "var(--ink-soft)", 600, "end") + TC(X(0) + 4, Y(400) + 2, "g", 9.5, "var(--ink-soft)", 600, "start");
+      MAT.forEach(([nm, r, col]) => { const vE = Math.min(50, 400 / r); g += seg([X(0), Y(0)], [X(vE), Y(r * vE)], col, 2.4, "", "vz-mat") + TC(X(vE) + (vE < 50 ? 0 : -2), Y(r * vE) - 6, nm, 10.5, col, 800, vE < 50 ? "middle" : "end"); });
+      let lignes;
+      if (st.m === "V") {
+        g += seg([X(st.V), Y(0)], [X(st.V), Y(400)], OR, 1.6, "4 4");
+        MAT.forEach(([, r, col]) => (g += pt([X(st.V), Y(r * st.V)], 5, col, "vz-pt")));
+        g += poig("V", X(st.V), Y(0));
+        lignes = MAT.map(([nm, r, col]) => `<span style="color:${col}"><b>${nm}</b></span> ${nb(r, 2)} · ${st.V} = <b>${nb(r * st.V, 2)} g</b>`).join(" ; ");
+        lignes = `<div>Même volume ${st.V} cm³ : ${lignes}</div>`;
+      } else {
+        g += seg([X(0), Y(st.M)], [X(51), Y(st.M)], OR, 1.6, "4 4");
+        MAT.forEach(([, r, col]) => { const v = st.M / r; if (v <= 50) g += pt([X(v), Y(st.M)], 5, col, "vz-pt"); });
+        g += poig("M", X(0), Y(st.M));
+        lignes = MAT.map(([nm, r, col]) => { const v = st.M / r; return `<span style="color:${col}"><b>${nm}</b></span> ${st.M} ÷ ${nb(r, 2)} ≈ <b>${nb(v, 1)} cm³</b>${v > 50 ? " (hors du dessin)" : ""}`; }).join(" ; ");
+        lignes = `<div>Même masse ${st.M} g : ${lignes}</div>`;
+      }
+      svg.innerHTML = g;
+      const fin = st.vus.has("V") && st.vus.has("M");
+      out.innerHTML = lignes + `<div class="small">ρ = m ÷ V : fer ${nb(7.8, 1)}, verre ${nb(2.5, 1)}, bois ${nb(0.6, 1)} g/cm³ (la pente de chaque droite).</div>`
+        + (fin ? `<div class="small vz-fin"><b>La masse volumique ne dépend pas de la taille du morceau : c'est la pente de la droite de la matière. À volume égal, la matière la plus dense est la plus lourde ; à masse égale, elle prend le moins de place.</b></div>`
+          : `<div class="small muted">${st.vus.has("V") ? "Passe en « même masse » : quelle matière prend le plus de place ?" : "Change le volume : les trois masses restent-elles dans le même rapport ?"}</div>`);
+      rV.style.display = st.m === "V" ? "" : "none"; rM.style.display = st.m === "M" ? "" : "none";
+      if (+iV.value !== st.V) iV.value = st.V; if (+iM.value !== st.M) iM.value = st.M;
+    };
+    const setV = (v) => { st.V = cl(Math.round(+v), 1, 50); st.vus.add("V"); draw(); };
+    const setM = (v) => { st.M = cl(Math.round(+v / 10) * 10, 10, 390); st.vus.add("M"); draw(); };
+    const mode = (m) => { st.m = m; presse(box, ".vz-mo", m); draw(); };
+    segOn(box, ".vz-mo", mode); iV.addEventListener("input", () => setV(iV.value)); iM.addEventListener("input", () => setM(iM.value));
+    poignees(svg, (id, x, y) => (id === "V" ? setV(Xi(x)) : setM(Yi(y))));
+    Object.assign(ctl, { setV, setM, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { densite });
+
+  // repère commun des lots 8-7 et 8-8 : x de −4 à 4, y de −6 à 6 (cadre 320 × 210)
+  const rep = (X, Y, xs, ys) => { let g = "";
+    for (let x = -4; x <= 4; x++) g += seg([X(x), Y(ys[0])], [X(x), Y(ys[1])], "var(--line, #dde3ea)", 0.7);
+    for (let y = ys[0]; y <= ys[1]; y += 2) g += seg([X(xs[0]), Y(y)], [X(xs[1]), Y(y)], "var(--line, #dde3ea)", 0.7) + (y ? TC(X(0) - 8, Y(y) + 4, nb(y, 0), 9.5, "var(--ink-soft)", 600) : "");
+    for (let x = -4; x <= 4; x += 2) if (x) g += TC(X(x), Y(0) + 13, nb(x, 0), 9.5, "var(--ink-soft)", 600);
+    return g + seg([X(xs[0]), Y(0)], [X(xs[1]), Y(0)], "var(--ink)", 1.3) + seg([X(0), Y(ys[0])], [X(0), Y(ys[1])], "var(--ink)", 1.3); };
+  const courbe = (X, Y, f, col, w, x0, x1, ymax, cls = "") => { const parts = []; let q = [];
+    for (let i = 0; i <= 400; i++) { const x = x0 + ((x1 - x0) * i) / 400, y = f(x); if (!isFinite(y) || Math.abs(y) > ymax) { if (q.length > 1) parts.push(q); q = []; } else q.push(X(x).toFixed(1) + "," + Y(y).toFixed(1)); }
+    if (q.length > 1) parts.push(q);
+    return parts.map((z) => `<polyline${cls ? ` class="${cls}"` : ""} points="${z.join(" ")}" style="fill:none;stroke:${col};stroke-width:${w}"/>`).join(""); };
+
+  // ---------- L8-7. Intersection d'une parabole et d'une droite (inter : 1re Collège, MP ; 2nde France) ----------
+  // Parabole fixe y = x² − 2x ; droite y = mx + q réglée par l'élève (m de −3 à 3, q de −4 à 5, pas de 0,5). Points communs =
+  // solutions de x² − (2 + m)x − q = 0 ; Δ = (2 + m)² + 4q : deux, un (droite tangente) ou zéro point. Jamais y = x² avec
+  // y = −1 (Devine) ni y = x + 6 (défis).
+  const intersection = (box) => {
+    const X = (x) => 160 + x * 34, Y = (y) => 112 - y * 15;
+    const st = { m: 1, q: 1, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Les points communs de deux graphes sont les solutions de l'équation f(x) = g(x) : bouge la droite et compte-les.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="parabole et droite, points d'intersection"></svg>
+      ${range("vz-m", "Pente m de la droite", -3, 3, 0.5, st.m)}${range("vz-q", "Ordonnée à l'origine q", -4, 5, 0.5, st.q)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), im = box.querySelector(".vz-m input"), iq = box.querySelector(".vz-q input");
+    const sol = () => { const b = 2 + st.m, D = b * b + 4 * st.q; if (D < -1e-12) return { D, x: [] }; if (Math.abs(D) < 1e-12) return { D: 0, x: [b / 2] }; const r = Math.sqrt(D); return { D, x: [(b - r) / 2, (b + r) / 2] }; };
+    const ctl = { st, kind: "intersection", sol };
+    // écriture d'un polynôme sans « 1x », « + 0 » ni « + −2 » : termes [coefficient, puissance]
+    const poly = (T) => { const t = T.filter(([c]) => c !== 0); if (!t.length) return "0";
+      return t.map(([c, k], n) => { const a = Math.abs(c), v = k === 2 ? "x²" : k === 1 ? "x" : "", co = v && a === 1 ? "" : nb(a, 2);
+        return (n ? (c < 0 ? " − " : " + ") : c < 0 ? "−" : "") + co + v; }).join(""); };
+    const sg = (v) => (v < 0 ? "− " + nb(-v, 2) : "+ " + nb(v, 2));
+    const draw = () => {
+      const S = sol(), f = (x) => x * x - 2 * x, d = (x) => st.m * x + st.q; let g = rep(X, Y, [-4.4, 4.4], [-6, 6]);
+      g += courbe(X, Y, f, BLEU, 2.6, -4.4, 4.4, 6.3) + courbe(X, Y, d, OR, 2.4, -4.4, 4.4, 6.3, "vz-droite");
+      S.x.forEach((x) => { if (Math.abs(f(x)) <= 6.2) g += pt([X(x), Y(f(x))], 5.5, ROUGE, "vz-pt"); });
+      g += TC(X(-4.2), Y(5.4), "y = x² − 2x", 11, BLEU, 800, "start");
+      svg.innerHTML = g;
+      const n = S.x.length, b = 2 + st.m;
+      const dr = poly([[st.m, 1], [st.q, 0]]), eq = `x² − 2x = ${dr} ⇔ ${poly([[1, 2], [-b, 1], [-st.q, 0]])} = 0`;
+      const fin = st.vus.size >= 3;
+      out.innerHTML = `<div>droite y = ${dr}</div><div>${eq}</div>`
+        + `<div>Δ = ${b < 0 ? "(" + nb(b, 2) + ")" : nb(b, 2)}²${st.q ? " " + sg(4 * st.q) : ""} = <b>${nb(S.D, 2)}</b> → <b class="vz-v" style="color:${ROUGE}">${n === 0 ? "aucun point commun" : n === 1 ? "un seul point : la droite est tangente" : "deux points communs"}</b>${n ? " (" + S.x.map((x) => "x " + (Math.abs(x * 2 - Math.round(x * 2)) < 1e-9 ? "= " : "≈ ") + nb(x, 2)).join(" ; ") + ")" : ""}</div>`
+        + (fin ? `<div class="small vz-fin"><b>Δ > 0 : deux points ; Δ = 0 : la droite touche la parabole (tangente) ; Δ < 0 : elle passe à côté. Le signe de Δ se voit sur le dessin.</b></div>`
+          : `<div class="small muted">Trouve une droite qui coupe deux fois, une qui ne touche pas, et une qui touche une seule fois.</div>`);
+      if (+im.value !== st.m) im.value = st.m; if (+iq.value !== st.q) iq.value = st.q;
+    };
+    const set = (m, q) => { st.m = cl(Math.round(+m * 2) / 2, -3, 3); st.q = cl(Math.round(+q * 2) / 2, -4, 5); st.vus.add(sol().x.length); draw(); };
+    im.addEventListener("input", () => set(im.value, st.q)); iq.addEventListener("input", () => set(st.m, iq.value));
+    Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { intersection });
+
+  // ---------- L8-8. Équation rationnelle : la solution parasite (eqrat : 2e Collège) ----------
+  // Deux équations (jamais 12 ÷ (x + 2) = 3, (x + 3) ÷ (x − 1) = 5/2, x² ÷ (x − 3) = 9 ÷ (x − 3) des défis, ni 6 ÷ (x − 1) = 2
+  // du Devine) : x² ÷ (x − 1) = 1 ÷ (x − 1) (parasite x = 1) et 6 ÷ (x + 1) = x (pas de parasite). Les deux membres sont
+  // dessinés ; « Multiplier par … » les remplace par les membres sans dénominateur : un point commun de plus peut apparaître,
+  // exactement à la valeur interdite. Le curseur x promène une verticale et compare les deux membres.
+  const EQR = {
+    a: { t: "x² ÷ (x − 1) = 1 ÷ (x − 1)", g: (x) => (x * x) / (x - 1), d: (x) => 1 / (x - 1), mul: "(x − 1)", t2: "x² = 1", g2: (x) => x * x, d2: () => 1, interdit: 1, sol2: [-1, 1] },
+    b: { t: "6 ÷ (x + 1) = x", g: (x) => 6 / (x + 1), d: (x) => x, mul: "(x + 1)", t2: "6 = x² + x", g2: () => 6, d2: (x) => x * x + x, interdit: -1, sol2: [-3, 2] },
+  };
+  const parasite = (box) => {
+    const X = (x) => 160 + x * 34, Y = (y) => 112 - y * 15;
+    const st = { e: "a", mul: false, x: -2.5, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Multiplier par un dénominateur peut ajouter une fausse solution : elle tombe sur la valeur interdite.</p>
+      ${modes("vz-e", "équation", Object.entries(EQR).map(([k, v]) => [k, v.t]), st.e)}
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="les deux membres d'une équation dessinés"></svg>
+      ${range("vz-x", "Valeur de x", -4, 4, 0.5, st.x)}
+      <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-mul">× Multiplier les deux membres</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ix = box.querySelector(".vz-x input"), bm = box.querySelector(".vz-mul");
+    const E = () => EQR[st.e];
+    const ctl = { st, kind: "parasite", EQR };
+    const draw = () => {
+      const Z = E(), g1 = st.mul ? Z.g2 : Z.g, d1 = st.mul ? Z.d2 : Z.d; let g = rep(X, Y, [-4.4, 4.4], [-6, 6]);
+      g += seg([X(Z.interdit), Y(-6)], [X(Z.interdit), Y(6)], ROUGE, 1.4, "3 4");
+      g += courbe(X, Y, g1, BLEU, 2.6, -4.4, 4.4, 6.3) + courbe(X, Y, d1, OR, 2.4, -4.4, 4.4, 6.3);
+      /* étiquette sur fond blanc, par-dessus les courbes (09.12) */
+      const sx = Z.interdit < 0 ? -49 : 3; /* du côté opposé à l'axe des y (graduations) */
+      g += `<rect x="${X(Z.interdit) + sx}" y="${Y(-5.1)}" width="46" height="14" rx="3" style="fill:#fff;opacity:.9"/>` + TC(X(Z.interdit) + sx + 23, Y(-5.1) + 11, "interdit", 9.5, ROUGE, 700);
+      const pts = st.mul ? Z.sol2 : Z.sol2.filter((x) => x !== Z.interdit);
+      pts.forEach((x) => { const y = g1(x), par = x === Z.interdit; if (Math.abs(y) <= 6.2) g += par ? `<circle class="vz-par" cx="${X(x)}" cy="${Y(y)}" r="7" style="fill:none;stroke:${ROUGE};stroke-width:2.5"/>` : pt([X(x), Y(y)], 5.5, VERT, "vz-pt"); });
+      const x = st.x, vg = g1(x), vd = d1(x), bad = !st.mul && x === Z.interdit;
+      g += seg([X(x), Y(-6)], [X(x), Y(6)], "var(--ink-soft)", 1, "2 3");
+      svg.innerHTML = g;
+      const val = (v) => (isFinite(v) ? nb(v, 3) : "impossible");
+      const fin = st.vus.has("a") && st.vus.has("b");
+      out.innerHTML = `<div><b>${st.mul ? Z.t2 : Z.t}</b>${st.mul ? ` <span class="small">(les deux membres multipliés par ${Z.mul})</span>` : ""}</div>`
+        + `<div>x = ${nb(x, 2)} : gauche <b style="color:${BLEU}">${bad ? "impossible" : val(vg)}</b> ; droite <b style="color:${ORF0}">${bad ? "impossible" : val(vd)}</b>${!bad && Math.abs(vg - vd) < 1e-9 ? ` <b style="color:${VERT}">égaux</b>` : ""}${bad ? ` <span style="color:${ROUGE}">(division par 0)</span>` : ""}</div>`
+        + (st.mul ? `<div>Après multiplication : x = ${Z.sol2.map((z) => nb(z, 0)).join(" ou x = ")}. ${Z.sol2.includes(Z.interdit) ? `<b class="vz-v" style="color:${ROUGE}">x = ${nb(Z.interdit, 0)} est interdit dans l'équation de départ : c'est une solution parasite, on la rejette.</b>` : `<b class="vz-v" style="color:${VERT}">Aucune n'est interdite : les deux sont bonnes.</b>`}</div>` : `<div class="small muted">Appuie sur « Multiplier » : un point commun apparaît-il ?</div>`)
+        + (fin ? `<div class="small vz-fin"><b>On écrit d'abord les valeurs interdites ; après avoir multiplié par le dénominateur, on vérifie chaque solution : celle qui est interdite est rejetée.</b></div>` : "");
+      bm.textContent = st.mul ? "↺ Revenir à l'équation de départ" : "× Multiplier les deux membres par " + Z.mul;
+      if (+ix.value !== st.x) ix.value = st.x;
+    };
+    const setX = (v) => { st.x = cl(Math.round(+v * 2) / 2, -4, 4); draw(); };
+    const mul = (on) => { st.mul = on === undefined ? !st.mul : !!on; if (st.mul) st.vus.add(st.e); draw(); };
+    const eq = (k) => { st.e = k; st.mul = false; presse(box, ".vz-e", k); draw(); };
+    segOn(box, ".vz-e", eq); ix.addEventListener("input", () => setX(ix.value)); bm.onclick = () => mul();
+    Object.assign(ctl, { setX, mul, eq }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { parasite });
 })();
