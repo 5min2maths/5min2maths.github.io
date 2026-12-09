@@ -188,6 +188,7 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "act_col34b.js": ["FRc"],
     "act_mp34.js": ["FRc", "FRl"],
     "ch11_rep3d.js": ["13mp", "FRc", "FRl"],
+    "ch11_litt.js@1": ["FRc", "FRl"],  # 09.12 (/contenu) : litecr, litinterp, litequiv (11e seulement, FR: null) : pas en France
     "ch1c_alg.js": ["FRc"],
     "ch1c_arg.js": ["13mp", "FRc", "FRl"],
     "ch1c_argact.js": ["13mp", "FRc", "FRl"],

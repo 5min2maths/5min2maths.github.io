@@ -3577,5 +3577,29 @@
     "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
    }
   }
+ },
+ "litecr": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.01, conventions d'écriture, vocabulaire du monôme)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 4 formes par niveau ; niveau 1 = automatismes de 11e, niveaux 2–3 = items d'évaluation)",
+  "remarque": "conventions entre crochets au champ EVACOM (années antérieures), vocabulaire du monôme de 11e"
+ },
+ "litinterp": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.04, interpréter une expression)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 5 formes par niveau)",
+  "remarque": "figure, prix, âges, entiers, sens d'un coefficient, programmes de calcul"
+ },
+ "litequiv": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.05, expressions équivalentes)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 3 formes par niveau)",
+  "remarque": "intrus, compter les équivalentes de (x ± a)², contre-exemple, vrai ou faux justifié, un essai ne prouve rien"
  }
 }
