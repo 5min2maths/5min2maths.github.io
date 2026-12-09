@@ -164,6 +164,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .fb.ok { background: var(--ok-soft); color: var(--ok); }
 .fb.hint { background: var(--warn-soft); color: var(--warn); }
 .fb.bad { background: var(--bad-soft); color: var(--bad); }
+/* 09.12 (rapport de testeur du 08.12) : « Je ne sais pas » n'est pas une erreur : fond neutre, pas rose / rouge */
+.fb.idk { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
 .fb .sol { color: var(--ink); }
 .fb b { font-family: var(--font-display); font-size: 1.05rem; }
 .pop { animation: pop 380ms cubic-bezier(.2, 1.4, .4, 1); }
@@ -1271,3 +1273,12 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .flag { height: 0.95em; width: auto; vertical-align: -0.12em; margin-right: 0.35em; border-radius: 2px; }
 .home-flag { display: inline-flex; align-items: center; }
 .home-flag .flag { height: 16px; margin: 0; }
+/* 09.12 (/app) : « Ton point de départ » sans barres : notions de la première séance, nommées */
+.pdep-list { margin: 4px 0 8px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+/* 09.12 : avertissement au changement de pays ou de classe (écran « Où en es-tu ? ») */
+.chg-warn { border-color: var(--warn); background: var(--warn-soft); color: var(--ink); }
+.chg-warn b { color: var(--warn); }
+/* 09.12 (rapport de testeur du 08.12 : « Terminer ici » à peine visible après une question longue) : vrai bouton, zone ≥ 44 px, bord et texte contrastés */
+.sess-stop { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1.5px solid var(--blue); background: var(--card); color: var(--blue); font-weight: 700; }
+/* 09.12 : touches trigonométriques dans une étape du pas à pas (cadre plus étroit) : « sin⁻¹ » entier à 360 px */
+.gstep .keypad.k-calc button.k-trig { font-size: .76rem; padding-left: 0; padding-right: 0; letter-spacing: -.02em; }

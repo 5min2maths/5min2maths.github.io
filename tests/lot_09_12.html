@@ -1,0 +1,291 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="budget" content="120000"><link rel="stylesheet" href="../src/style.css"><body><main id="app"></main>
+<script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script>
+// Lot /app du 09.12 (tests/lot_09_12.html) : un contrôle par point du lot (décisions de l'enseignant du 08.12, rapports
+// de testeurs du 08.12 soir, élèves faibles). La page se charge dans un cadre de 360 × 640 et y lance les contrôles ;
+// chaque section écrit ses échecs ; la page finit par « OK … » ou « ÉCHEC … ». Sections : #section=a,b (comme tests/lot.js).
+if (window === top) {
+  document.body.innerHTML = '<iframe src="lot_09_12.html#cadre' + (location.hash ? "&" + location.hash.slice(1) : "") + '" style="width:360px;height:640px;border:0"></iframe>';
+  const pre = document.createElement("pre"); pre.id = "out"; pre.textContent = "en cours"; document.body.appendChild(pre);
+  window.addEventListener("message", (e) => { if (typeof e.data === "string" && e.data.startsWith("lot:")) pre.textContent = e.data.slice(4); });
+} else window.addEventListener("load", () => {
+const OUT = []; let nbF = 0, nbS = 0;
+const fail = (m) => { nbF++; if (nbF < 200) OUT.push("ÉCHEC " + m); };
+const ONLY = (new URLSearchParams(location.hash.slice(1)).get("section") || "").split(",").filter(Boolean);
+const sec = (nom, f) => { if (ONLY.length && !ONLY.includes(nom)) return; nbS++; const st0 = state, ss0 = session; try { f(); } catch (e) { fail(nom + " : exception " + e.message + " " + (e.stack || "").split("\n")[1]); } state = st0; session = ss0; try { localStorage.clear(); } catch (e) {} };
+Element.prototype.scrollIntoView = function () {};
+window.confirm = () => true; window.ensurePacks = () => Promise.resolve();
+const today = day();
+const PROFS = [["CH 11e", { system: "CH", grade: 11, track: "college", minutes: 5 }], ["CH 9e", { system: "CH", grade: 9, track: "college", minutes: 5 }], ["CH 2e Coll.", { system: "CH", grade: 13, track: "college", niv: "N", minutes: 5 }], ["FR 3e", { system: "FR", grade: 9, minutes: 5 }], ["FR 6e", { system: "FR", grade: 6, minutes: 5 }], ["FR 2nde", { system: "FR", grade: 10, minutes: 5 }]];
+const fresh = (p = PROFS[0][1], o = {}) => { try { localStorage.clear(); } catch (e) {} for (const k of Object.keys(UI)) if (!["fs", "vib"].includes(k)) delete UI[k]; UI.tuto = 1;
+  state = Engine.newState(p); Engine.autoInit(state); Object.assign(state, o); session = null; homeTab = "today"; save(); return state; };
+const txt = () => app.textContent.replace(/\s+/g, " ");
+
+// ---------- 1. « Ton point de départ » : pas de barres, phrase vraie, notions de la première séance (décision 7 du 08.12) ----------
+sec("pdep", () => {
+  for (const [nom, p] of PROFS) {
+    fresh(p); const plan = Engine.placementPlan(state);
+    const CAS = [[[true, true, true, true, true], /Tu as réussi les 5 questions : de solides bases/], [[true, null, false, true, false], /Tu as réussi 2 questions sur 5 ; tu as répondu « Je ne sais pas » à une, 2 étaient fausses/],
+      [[null, null, null], /Aucune réussite sur 3 questions ; tu as répondu « Je ne sais pas » à 3/], [[true, true, true, true, null], /réussi 4 questions sur 5 ; tu as répondu « Je ne sais pas » à une\. C'est noté/], [[false, true, false, false], /réussi une question sur 4 ; 3 étaient fausses/]];
+    for (const [R, re] of CAS) {
+      fresh(p); const pl = plan.slice(0, R.length);
+      // vrai déroulé : startPlacement, réponses simulées par onDone (renderQuestion remplacé le temps du test)
+      const rq = window.renderQuestion; let k = 0;
+      window.renderQuestion = (q, o) => { const r = R[k++]; o.onDone({ solved: r === true, dontKnow: r === null, tries: r === null ? 0 : 1 }); o.onNext(); };
+      state.placement = { plan: pl, i: 0 }; try { startPlacement(); } finally { window.renderQuestion = rq; }
+      const t = txt();
+      if (!/point de départ/.test(t)) { fail(nom + " : écran de fin non atteint"); continue; }
+      if (app.querySelector(".bars, .bar")) fail(nom + " : barres par thème encore là");
+      if (!re.test(t)) fail(nom + " " + JSON.stringify(R) + " : phrase « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
+      if (R.includes(null) && /solides bases/.test(t)) fail(nom + " : « solides bases » après un « Je ne sais pas »");
+      const li = [...app.querySelectorAll(".pdep-list li")].map((x) => x.textContent);
+      const nd = new Set(((firstPlan && firstPlan.plan) || []).filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0])).size; /* 2–3 si la séance en a autant (9e : parfois une seule notion ouverte) */
+      if (li.length !== Math.min(3, nd) || !li.length) fail(nom + " : " + li.length + " notion(s) nommée(s) pour " + nd + " notion(s) dans la première séance");
+      // la séance servie commence par ces notions
+      const fp = firstPlan && firstPlan.plan.map((e) => { const l = nLabel(String(e).split("|")[0]); return p.system === "FR" ? frLocal(l) : l; }); /* écran passé par frLocal (h) en France */
+      if (!fp || li.some((l) => !fp.includes(l))) fail(nom + " : notions annoncées absentes de la séance prévue : " + li.join(" / ") + " ≠ " + (fp || []).join(" / ") + " [" + (firstPlan ? firstPlan.plan.join(",") : "") + "]");
+      const keep = firstPlan && firstPlan.plan; session = null; const ns = window.nextQuestion; window.nextQuestion = () => {}; try { startSession(); } finally { window.nextQuestion = ns; }
+      if (!session || session.plan !== keep) fail(nom + " : la séance servie n'est pas celle annoncée");
+    }
+  }
+  // sans compteurs (positionnement commencé avant le 09.12) : relu dans les notions
+  fresh(); ["eq1", "prio", "puiss"].forEach((id, k) => Engine.placementResult(state, id, [true, null, false][k], 1)); screenPlacementDone();
+  if (!/réussi une question sur 3 ; tu as répondu « Je ne sais pas » à une, une autre était fausse/.test(txt())) fail("repli sans compteurs : « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
+  // progrès par thème dans Mon butin : carte de progression (« n / N maîtrisées » par thème ; il n'y a jamais eu de barres themeLevels)
+  fresh(PROFS[0][1], { placed: true, tourDone: true }); homeTab = "prog"; screenHome(); if (!app.querySelector(".pmap-card") || !/maîtrisées/.test(txt())) fail("Mon butin : carte de progression par thème absente");
+});
+
+// ---------- 2. Vocabulaire : grade « ⛏️ Prospecteur » (ex-Pousse), « fouille du jour » (ex-récolte) (décision 8 du 08.12) ----------
+sec("vocab", () => {
+  if (GRADES[0][2] !== "Prospecteur" || GRADES[0][1] !== "⛏️") fail("premier grade : " + GRADES[0].join(" "));
+  if (SEANCE_LABEL !== "Ma fouille du jour" || SEANCE_LABEL_TU !== "Ta fouille du jour") fail("libellés de séance : " + SEANCE_LABEL + " / " + SEANCE_LABEL_TU);
+  for (const [nom, p] of PROFS) {
+    fresh(p, { placed: true, placedOn: addDays(today, -3), history: [{ date: addDays(today, -1), n: 3, score: 2, t: 1 }] });
+    const T = [];
+    screenHome(); T.push(txt()); screenGrades(); T.push(txt());
+    state.tourDone = false; screenHome(); const tour = document.getElementById("tour"); T.push(tour ? tour.textContent : ""); for (let k = 0; k < 5; k++) { const b = document.getElementById("tournext"); if (b) { b.click(); const t2 = document.getElementById("tour"); T.push(t2 ? t2.textContent : ""); } }
+    const all = T.join(" | ");
+    if (/Pousse|[Rr]écolte/.test(all)) fail(nom + " : ancien vocabulaire : " + all.match(/.{0,40}(Pousse|[Rr]écolte).{0,30}/)[0]);
+    if (!/Ma fouille du jour/.test(T[0])) fail(nom + " : bouton « Ma fouille du jour » absent");
+    if (!/Prospecteur/.test(T[1])) fail(nom + " : grade Prospecteur absent de Mes grades");
+  }
+  // page parents et présentation in-app : rien de l'ancien vocabulaire dans les sources affichées
+  const src = [typeof screenParents === "function" ? String(screenParents) : "", typeof Parents !== "undefined" ? JSON.stringify(Object.keys(Parents)) : ""].join(" ");
+  if (/Pousse|récolte du jour/.test(src)) fail("page parents : ancien vocabulaire");
+});
+
+// ---------- 3. Touches sin, cos, tan dans les étapes du pas à pas (décision 5 du 08.12) ----------
+sec("trig", () => {
+  let nT = 0, nQ = 0;
+  for (const [nom, p] of [["CH 1re Coll.", { system: "CH", grade: 12, track: "college", niv: "N", minutes: 5 }], ["CH 11e", PROFS[0][1]], ["FR 3e", PROFS[3][1]], ["FR 2nde", PROFS[5][1]]]) {
+    fresh(p, { placed: true });
+    for (const id of ["trigo", "sinlaw", "triaire"]) for (const lv of [1, 2, 3]) for (let sd = 1; sd <= 25; sd++) {
+      let q; try { q = Engine.make(state, id, lv, sd * 7 + 1); } catch (e) { continue; } if (!q || !q.guide) continue;
+      const deg = /\\(?:sin|cos|tan)\b/.test(q.q + " " + q.sol) && /°|\\circ/.test(q.q + " " + q.sol);
+      q.guide.forEach((g) => { const sp = g.spec, uses = /\\(?:sin|cos|tan)\b|\b(?:sin|cos|tan)\b/.test(g.ask + " " + (g.sol || ""));
+        if (sp.trigKeys && (!deg || sp.final || sp.exact || sp.radical || sp.pi || sp.kind !== "value")) fail(nom + " " + id + "-" + lv + " s" + sd + " : touches trigo sur une étape exclue : " + g.ask);
+        if (deg && uses && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) { nQ++; if (!sp.trigKeys) fail(nom + " " + id + "-" + lv + " : étape sans touches : " + g.ask); else nT++;
+          // la valeur de l'étape tapée comme calcul trigonométrique en degrés est acceptée (sin(30) = 0,5)
+          if (sp.trigKeys && checkAnswer({ ...sp, value: 0.5 }, "sin(30)").status !== "correct") fail(nom + " : sin(30) refusé en degrés dans une étape"); } });
+    }
+  }
+  if (nT < 20) fail("trop peu d'étapes trigonométriques vues : " + nT + " / " + nQ);
+  // pas à pas affiché : la rangée sin cos tan est dans l'étape
+  fresh(PROFS[0][1], { placed: true }); let q = null;
+  for (let sd = 1; sd < 200 && !q; sd++) { let x; try { x = Engine.make(state, "trigo", 2, sd); } catch (e) { continue; } if (x && !x.parts && (x.guide || []).some((g) => g.spec.trigKeys)) q = x; }
+  if (!q) return fail("aucune question trigo avec étape à touches");
+  app.innerHTML = '<div id="gb"></div>'; runGuide(q, document.getElementById("gb"), () => {});
+  let guard = 0; while (guard++ < 8) { const st = [...app.querySelectorAll(".gstep")].pop(), k = [...app.querySelectorAll(".gstep")].length - 1; if (!st) break; if (q.guide[k] && q.guide[k].spec.trigKeys) { if (!st.querySelector(".k-trig")) fail("étape trigo sans rangée sin cos tan : " + q.guide[k].ask); break; } const inp = st.querySelector(".gin"); if (!inp) break; inp.value = "0"; st.querySelector(".gok").click(); }
+});
+
+// ---------- 4. « Jours de pratique » et « séance faite » alignés sur le filon (décision 6 du 08.12) ----------
+sec("jours", () => {
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, placedOn: addDays(today, -5), tourDone: true, history: [] });
+    Engine.finishDay(state, 2, 0, false); /* deux questions passées sans essai (« Je ne sais pas », « Voir le corrigé ») */
+    const h = state.history.find((x) => x.date === today);
+    if (!h || h.t !== 0 || Engine.practiced(h)) fail(nom + " : jour sans essai compté comme jour de pratique " + JSON.stringify(h));
+    if (Engine.week(state).days !== 0) fail(nom + " : semaine, " + Engine.week(state).days + " jour(s) de pratique sans essai");
+    if (state.streak.last === today) fail(nom + " : filon avancé sans essai");
+    homeTab = "today"; screenHome(); let go = app.querySelector(".sess-go");
+    if (!go || /Encore une séance/.test(go.textContent) || /séance faite/i.test(txt())) fail(nom + " : « séance faite » sans essai : " + (go && go.textContent));
+    const P = Backup.unpack(JSON.parse(JSON.stringify(Backup.pack(state)))); /* code de sauvegarde : le jour sans essai le reste */
+    const hb = P && (P.history || []).find((x) => x.date === today); if (hb && Engine.practiced(hb)) fail(nom + " : sauvegarde, jour sans essai devenu jour de pratique");
+    Engine.finishDay(state, 1, 1, true); /* puis un essai vérifié */
+    if (!Engine.practiced(state.history.find((x) => x.date === today)) || Engine.week(state).days !== 1) fail(nom + " : jour avec essai non compté");
+    screenHome(); go = app.querySelector(".sess-go"); if (!go || !/Encore une séance/.test(go.textContent)) fail(nom + " : séance faite non reconnue après un essai : " + (go && go.textContent));
+    // entrée d'avant le 09.12 (sans t) : comptée comme avant
+    fresh(p, { placed: true, history: [{ date: addDays(today, -1), n: 3, score: 1 }] }); if (Engine.week(state).days !== 1) fail(nom + " : ancien jour de pratique perdu");
+  }
+});
+
+// ---------- 6. Changement de pays : classe du même âge, avertissement vrai (rapport de testeur du 08.12) ----------
+sec("pays", () => {
+  const CAS = [[PROFS[0][1], "FR", 9, "3e"], [PROFS[1][1], "FR", 7, "5e"], [PROFS[3][1], "CH", 11, "11e"], [{ system: "FR", grade: 12, minutes: 5 }, "CH", 14, "3e (sec. II)"], [PROFS[4][1], "CH", 9, "9e"]];
+  for (const [p, to, g, lab] of CAS) {
+    fresh(p, { placed: true, tourDone: true }); ypSync(state).pts = 420;
+    draft = { ...state.profile, keepSys: true }; screenLevel();
+    if (app.querySelector(".chg-warn")) fail(p.system + p.grade + " : avertissement avant tout changement");
+    document.getElementById("chgpays").click(); app.querySelector('#sys button[data-v="' + to + '"]').click();
+    const on = app.querySelector('#grade button[aria-pressed="true"]');
+    if (draft.grade !== g || !on || on.textContent !== lab) fail(p.system + " " + p.grade + " → " + to + " : classe présélectionnée " + (on ? on.textContent : draft.grade) + " au lieu de " + lab);
+    const w = app.querySelector(".chg-warn"); if (!w || !/progression repart de zéro/.test(w.textContent) || !/420 pépites/.test(w.textContent)) fail(p.system + " → " + to + " : avertissement absent ou incomplet : " + (w && w.textContent));
+  }
+  // ce que dit l'avertissement est vrai (setProfile)
+  fresh(PROFS[0][1], { placed: true, tourDone: true, carnet: [{ id: "eq1", d: 1, code: "eq1-1-a", date: today, ok: 0 }], streak: { count: 4, last: today, best: 4 }, a11y: { fs: 1.2, font: 1 }, mineraux: { x: 1 }, badges: { b1: today } });
+  ypSync(state).pts = 420; state.comps = { "eq1:0": { r: [1, 1], n: 2 } }; Engine.placementResult(state, "eq1", true, 1);
+  setProfile({ ...PROFS[3][1] }); /* commence aussi le positionnement */
+  const s = state, bad = [];
+  if (Object.values(s.notions).some((x) => x.placed)) bad.push("notions"); if ((s.carnet || []).length) bad.push("À polir"); if (s.streak.count) bad.push("filon"); if (s.badges && Object.keys(s.badges).length) bad.push("badges"); if (ypSync(s).pts) bad.push("pépites");
+  if (bad.length) fail("changement de pays : gardé alors que l'avertissement dit « repart » : " + bad.join(", "));
+  if (!s.a11y || !s.a11y.font || !s.mineraux || !s.comps || !s.comps["eq1:0"]) fail("changement de pays : réglages, minéraux ou compétences perdus");
+  setProfile({ ...PROFS[0][1] }); if (ypSync(state).pts !== 420) fail("retour dans la classe : pépites non rendues (" + ypSync(state).pts + ")");
+  // même classe, même pays : pas d'avertissement
+  fresh(PROFS[0][1], { placed: true }); draft = { ...state.profile, keepSys: true }; screenLevel(); if (app.querySelector(".chg-warn")) fail("avertissement sans changement");
+  app.querySelector('#grade button[data-v="10"]').click(); if (!app.querySelector(".chg-warn")) fail("changement de classe : avertissement absent");
+});
+
+// ---------- 7. Suisse / France demandé une seule fois au premier lancement (rapport de testeur du 08.12) ----------
+sec("bienv", () => {
+  for (const sys of ["FR", "CH"]) {
+    try { localStorage.clear(); } catch (e) {} state = null; demoPick = null; demoGrade = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 };
+    screenWelcome(); const b = app.querySelector('#dsys button[data-s="' + sys + '"]'); if (!b) { fail("accueil : choix " + sys + " absent"); continue; } b.click(); document.getElementById("go").click();
+    if (app.querySelector("#sys")) fail(sys + " : « Ton école » redemandé après le choix de l'accueil");
+    if (draft.system !== sys) fail(sys + " : pays perdu (" + draft.system + ")");
+    if (sys === "FR" && draft.grade !== 9) fail("France sans classe choisie : " + draft.grade + " présélectionnée au lieu de la 3e");
+    const cp = document.getElementById("chgpays"); if (!cp) { fail(sys + " : lien « Changer de pays » absent"); continue; } cp.click(); if (!app.querySelector("#sys")) fail(sys + " : « Changer de pays » n'ouvre pas le choix");
+    // classe choisie sur l'accueil puis Commencer : pas de « Ton école » non plus
+    state = null; draft = { system: "CH", grade: 11, track: null, minutes: 5 }; screenWelcome(); app.querySelector('#dsys button[data-s="' + sys + '"]').click(); const g = app.querySelector("#dgrade button"); g.click(); document.getElementById("go").click();
+    if (app.querySelector("#sys")) fail(sys + " : « Ton école » redemandé (classe choisie sur l'accueil)");
+  }
+});
+
+// ---------- 8. Série d'automatismes : questions rapides de niveau 1, libellé qui tient sa promesse (rapport de testeur du 08.12) ----------
+sec("auto", () => {
+  if (/calcul/.test(FORMATS.auto.text) || !/questions rapides/.test(FORMATS.auto.text)) fail("libellé : " + FORMATS.auto.text);
+  let n = 0;
+  for (const [nom, p] of PROFS) for (let rep = 0; rep < 6; rep++) {
+    fresh(p, { placed: true, placedOn: addDays(today, -10), tourDone: true });
+    if (rep % 2 && typeof nowChapters === "function") { const ch = nowChapters().filter((c) => c.ids.length)[rep]; if (ch) Engine.setNow(state, ch.ids); } /* avec un chapitre « en classe » */
+    for (const id of Object.keys(state.notions).slice(0, 40)) { const s = state.notions[id]; if (s.status !== "prim") Object.assign(s, { seen: 2, lessonSeen: true, m: 0.6, last: addDays(today, -3) }); }
+    const rq = window.renderQuestion, tf = Engine.todayFormat, Q = []; window.renderQuestion = (q) => Q.push(q);
+    try { Engine.todayFormat = () => "auto"; startSession(); for (let i = 1; i < session.plan.length; i++) { session.i = i; nextQuestion(); } }
+    finally { window.renderQuestion = rq; Engine.todayFormat = tf; }
+    const txtF = Engine.fmtText(state, "auto"), k = +((txtF.match(/^(\d+)/) || [])[1] || 0);
+    if (k && k !== Q.length) fail(nom + " : « " + txtF + " » pour " + Q.length + " question(s) ; plan " + session.plan.join(",") + " ; now " + JSON.stringify(state.now));
+    Q.forEach((q) => { n++; if (q.d !== 1) fail(nom + " : automatisme de niveau " + q.d + " (" + q.id + ")"); else if (!Engine.isDrill(q)) fail(nom + " : question non rapide dans la série (" + q.id + ") : " + String(q.q).replace(/<[^>]+>/g, "").slice(0, 80)); });
+  }
+  if (n < 40) fail("trop peu de questions de série vues : " + n);
+});
+
+// ---------- 9. « Je ne sais pas » sur fond neutre (rapport de testeur du 08.12) ----------
+sec("idk", () => {
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true }); let q = null;
+    for (const c of Engine.catalog(state.profile)) { for (let s = 1; s < 10 && !q; s++) { let x; try { x = Engine.make(state, c.id, 1, s); } catch (e) {} if (x && !x.parts && x.spec && x.spec.kind === "value") q = x; } if (q) break; }
+    session = { fmt: "mixte", plan: [q.id + "|1", q.id + "|1"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
+    renderQuestion(q, { eyebrow: "", onDone: () => 0, onNext: () => 0 }); document.getElementById("idk").click();
+    const f = app.querySelector(".fb"); if (!f || !f.classList.contains("idk") || f.classList.contains("bad")) fail(nom + " : « Je ne sais pas » sur fond " + (f && f.className));
+    const cs = f && getComputedStyle(f); if (cs && /rgb\((2[0-9]{2}), (2[0-2][0-9]|1[0-9]{2}), (2[0-2][0-9]|1[0-9]{2})\)/.test(cs.backgroundColor) && cs.backgroundColor !== getComputedStyle(document.querySelector(".card") || f).backgroundColor) fail(nom + " : fond rosé " + cs.backgroundColor);
+    // une vraie erreur reste rouge
+    renderQuestion(q, { eyebrow: "", onDone: () => 0, onNext: () => 0 }); const inp = document.getElementById("ans"); for (const v of ["987654", "987653"]) { inp.value = v; document.getElementById("check").click(); }
+    const f2 = app.querySelector(".fb.bad"); if (!f2) fail(nom + " : réponse fausse sans fond d'erreur");
+  }
+});
+
+// ---------- 10. QCM : explication par mauvaise réponse ; double produit de (2a − 2b)² (rapport de testeur du 08.12) ----------
+sec("qcm", () => {
+  const W = [[-5, 5, /opposé/], [50, 5, /10 fois trop grand/], [0.5, 5, /10 fois trop petit/], [10, 5, /double/], [2.5, 5, /moitié/], [0.2, 5, /inverse/], [6, 5, /une unité/], [5.3, 5, /Tout près/], [9, 5, /trop grand/], [1, 7, /trop petit/]];
+  for (const [v, g, re] of W) if (!re.test(qcmWhy(v, g))) fail("qcmWhy(" + v + ", " + g + ") : " + qcmWhy(v, g));
+  // chaque mauvais choix d'un test rapide a son explication (piège nommé ou qcmWhy)
+  let nb = 0;
+  for (const [nom, p] of [PROFS[0], PROFS[3], PROFS[2]]) { fresh(p, { placed: true });
+    for (const c of Engine.catalog(state.profile).slice(0, 60)) for (const lv of [1, 2]) { const it = qcmMake(c.id, lv); if (!it) continue;
+      it.choices.filter((x) => !x.ok).forEach((x) => { nb++; if (!x.m && !(isFinite(x.v) && isFinite(it.g))) fail(nom + " " + c.id + " : mauvais choix sans explication possible"); }); } }
+  if (nb < 50) fail("trop peu de choix vus : " + nb);
+  // (2a − 2b)² : oubli du double produit, double produit sans le 2
+  fresh(PROFS[0][1]); let seen = 0;
+  for (let s = 1; s < 400 && seen < 30; s++) { R.seed(s * 13 + 1); let q; try { q = GEN.idrem(2); } catch (e) { break; } if (!q || q.ctx !== "deuxlettres") continue; seen++;
+    const m = String(q.q).match(/\((\d*)a - (\d+)b\)\^2/); if (!m) { fail("idrem deuxlettres : énoncé inattendu " + q.q); continue; } const a = +(m[1] || 1), b = +m[2];
+    const sans = a * a + "a^2+" + b * b + "b^2", sans2 = a * a + "a^2-" + a * b + "a*b+" + b * b + "b^2";
+    const hit = (inp) => (q.traps || []).find((t) => { try { return checkAnswer({ kind: "expr", expr: t.e || "" }, inp).status === "correct"; } catch (e) { return false; } });
+    const t1 = hit(sans), t2 = hit(sans2);
+    if (!t1 || !/double produit/.test(t1.m)) fail("(" + a + "a − " + b + "b)² : oubli du double produit non diagnostiqué");
+    if (!t2 || !/DOUBLE produit/.test(t2.m)) fail("(" + a + "a − " + b + "b)² : double produit sans le 2 non diagnostiqué");
+    if (checkAnswer(q.spec, sans).status === "correct" || checkAnswer(q.spec, sans2).status === "correct") fail("piège accepté comme réponse");
+  }
+  if (seen < 10) fail("idrem deuxlettres : " + seen + " tirage(s)");
+});
+
+// ---------- 11. « Terminer ici » plus visible (zone ≥ 44 px, contraste) (rapport de testeur du 08.12) ----------
+sec("stop", () => {
+  const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((u, v) => v - u); return (x + 0.05) / (y + 0.05); };
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true }); const q = Engine.make(state, "prio", 1, 3);
+    session = { fmt: "mixte", plan: ["prio|1", "prio|1", "prio|1"], i: 1, score: 1, answered: 1, start: Date.now(), elo0: state.elo.r, ids: new Set() };
+    renderQuestion(q, { eyebrow: "", onDone: () => 0, onNext: () => 0 });
+    const b = app.querySelector(".sess-stop"); if (!b || !/Terminer ici/.test(b.textContent)) { fail(nom + " : « Terminer ici » absent"); continue; }
+    const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
+    if (r.height < 44 || r.width < 44) fail(nom + " : zone de « Terminer ici » " + Math.round(r.width) + " × " + Math.round(r.height));
+    const bg = cs.backgroundColor === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.body).backgroundColor : cs.backgroundColor;
+    if (ratio(cs.color, bg) < 4.5) fail(nom + " : contraste du texte " + ratio(cs.color, bg).toFixed(2));
+    if (parseFloat(cs.borderTopWidth) < 1 || cs.borderTopStyle === "none" || +cs.fontWeight < 600) fail(nom + " : « Terminer ici » ressemble encore à un lien discret (" + cs.borderTopWidth + ", " + cs.fontWeight + ")");
+  }
+});
+
+// ---------- 12. Visite guidée : pas juste après le positionnement (rapport de testeur du 08.12) ----------
+sec("tour", () => {
+  fresh(PROFS[0][1], { placed: true, placedOn: today, history: [] }); screenHome(); if (document.getElementById("tour")) fail("visite guidée juste après le positionnement");
+  fresh(PROFS[0][1], { placed: true, placedOn: today, history: [{ date: today, n: 3, score: 2, t: 1 }] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente après la première séance");
+  fresh(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), history: [] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente à l'ouverture suivante");
+  fresh(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), tourDone: true }); screenHome(); if (document.getElementById("tour")) fail("visite guidée déjà vue, remontrée");
+});
+
+// ---------- 13. « de un », « de une » : élision à la source (rapport de testeur du 08.12 : « la section de un cône ») ----------
+sec("deun", () => {
+  const re = /(?:^|[\s(«])[Dd]e (?:un|une) /, seen = new Set(); /* pas de \b : « possède une » (è hors de \w) */
+  for (const [nom, p] of PROFS.concat([["FR 4e", { system: "FR", grade: 8, minutes: 5 }], ["FR 1re", { system: "FR", grade: 11, minutes: 5 }], ["CH 1re Coll.", { system: "CH", grade: 12, track: "college", niv: "N", minutes: 5 }]])) {
+    fresh(p);
+    for (const c of Engine.catalog(state.profile)) for (const lv of [1, 2, 3]) for (let s = 1; s <= 6; s++) {
+      let q; try { q = Engine.make(state, c.id, lv, s * 37 + lv); } catch (e) { continue; } if (!q) continue;
+      const T = [q.q, q.sol, q.hint, ...(q.guide || []).flatMap((g) => [g.ask, g.sol]), ...(q.traps || []).map((t) => t.m), ...(q.parts || []).map((x) => x.label)].map((x) => String(x || "").replace(/<[^>]+>/g, " ")).join(" | ");
+      const m = T.match(new RegExp(".{0,30}" + re.source + ".{0,20}"));
+      if (m && !seen.has(c.id + m[0])) { seen.add(c.id + m[0]); fail(nom + " " + c.id + "-" + lv + " : « " + m[0] + " »"); }
+    }
+  }
+});
+
+// ---------- 14. Élèves faibles : « automatisme acquis » ; message de retour qui commence par ce qui est gardé (décisions 3 et 5 du 08.12) ----------
+sec("faibles", () => {
+  const d = (k) => addDays(today, -k), A = (att, extra) => Object.assign({ seen: att.length, m: 0.6, att }, extra || {});
+  const CAS = [[[[d(3), 1, 1, ""], [d(1), 1, 1, ""]], true, "2 jours au niveau 1"], [[[d(1), 1, 1, ""], [d(1), 1, 1, ""]], false, "un seul jour"],
+    [[[d(3), 1, 1, ""], [d(1), 1, 1, ""], [today, 1, 0, ""]], false, "dernière tentative ratée"], [[[d(3), 1, 0.5, ""], [d(1), 1, 1, ""]], false, "réussite au 2e essai"],
+    [[[d(4), 1, 1, ""], [d(3), 2, 1, ""], [d(1), 1, 1, ""]], true, "niveau 2 en plus, sans maîtrise"]];
+  for (const [att, want, lab] of CAS) if (Engine.autoAcquis(A(att)) !== want) fail("automatisme acquis (" + lab + ") : " + !want);
+  const mast = A([[d(5), 1, 1, ""], [d(3), 2, 1, ""], [d(1), 1, 1, ""]], { m: 0.9 }); if (Engine.mastered(mast) && Engine.autoAcquis(mast)) fail("notion consolidée aussi comptée « automatisme acquis »");
+  // affichage : carte de progression, Ma semaine, bilan de la semaine
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true, placedOn: d(8) }); Engine.snap(state, d(6));
+    const id = Object.keys(state.notions).find((x) => GEN[x] && state.notions[x].status !== "prim"); Object.assign(state.notions[id], A([[d(3), 1, 1, ""], [d(1), 1, 1, ""]]));
+    const w = Engine.week(state); if (!w.auto.includes(id)) { fail(nom + " : semaine sans l'automatisme acquis"); continue; }
+    if (!/automatisme acquis/.test(weekText(w).main)) fail(nom + " : bilan sans « automatisme acquis » : " + weekText(w).main);
+    homeTab = "prog"; screenHome(); if (!/automatisme acquis/.test(txt())) fail(nom + " : Mon butin sans « automatisme acquis »");
+  }
+  // retour après ≥ 3 jours : la phrase commence par ce qui est gardé
+  for (const [nom, p] of [PROFS[0], PROFS[3]]) {
+    fresh(p, { placed: true, tourDone: true, placedOn: d(20), streak: { count: 5, last: d(4), best: 5 }, carnet: [{ id: "eq1", d: 1, code: "eq1-1-a", date: d(5), ok: 0 }, { id: "prio", d: 1, code: "prio-1-b", date: d(5), ok: 0 }] });
+    ypSync(state).pts = 230; homeTab = "today"; screenHome();
+    const l = app.querySelector(".streak-lost"); const t = l ? l.textContent : "";
+    if (!/^Content de te revoir ! Tu as gardé tes 230 pépites et 2 pépites à polir\. Ton filon de 5 jours s'est arrêté/.test(t)) fail(nom + " : message de retour « " + t + " »");
+    // absence courte (1 jour) : pas de « Content de te revoir », phrase inchangée
+    fresh(p, { placed: true, tourDone: true, placedOn: d(20), streak: { count: 5, last: d(2), best: 5 }, history: [] }); state.streak.jokerWk = Engine.weekOf(today); screenHome();
+    const l2 = app.querySelector(".streak-lost"); if (l2 && /Content de te revoir|gardé/.test(l2.textContent)) fail(nom + " : absence courte traitée comme un retour : " + l2.textContent);
+  }
+});
+
+
+parent.postMessage("lot:" + (nbF ? "ÉCHEC (" + nbF + ")\n" + OUT.join("\n") : "OK lot 09.12 (" + nbS + " sections)"), "*");
+});
+</script>

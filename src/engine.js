@@ -725,7 +725,7 @@ const NO_DRILL = ["probeq", "probeq2", "sysprob", "probrat", "decprob"];
 const FORMATS = {
   defi: { label: "🏔 Défi du jour", slots: ["defi4"], text: "Un seul problème, prends ton temps." },
   /* 25.11 (séance de 5 minutes) : 6 calculs au lieu de 8. */
-  auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 calculs rapides, enchaînés." },
+  auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 questions rapides, enchaînées." /* 09.12 (rapport de testeur du 08.12) : ex « 6 calculs rapides » ; toutes ne sont pas des calculs (lire, reconnaître…) ; niveau 1 et automatisme (isDrill) garantis à la séance */ },
   app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
   mixte: { label: "⚖️ Mixte", slots: ["drill", "app", "defi"], text: "Automatisme, application, défi." },
   revision: { label: "🧠 Révision", slots: ["rev", "rev", "rev", "rev"], text: "Tes notions à revoir aujourd'hui." },
@@ -1092,8 +1092,8 @@ const Engine = {
   // carnet ; days / n : jours actifs et questions ; since : date de départ si la fenêtre est partielle (sinon null).
   week(state, today = day()) {
     const lim = addDays(today, -6), S = (Array.isArray(state.snaps) ? state.snaps : []).filter((x) => x && x.d >= lim && x.d <= today);
-    const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && x.n > 0);
-    const out = { ups: [], first: [], cons: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
+    const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && this.practiced(x)); /* 09.12 : jours avec essai */
+    const out = { ups: [], first: [], cons: [], auto: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
     out.fixed = (Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= lim && d <= today).length;
     if (!ref) return out;
     // Activité dans la fenêtre avant le premier instantané (state d'avant le 24.11) : on dit « depuis le … ».
@@ -1109,6 +1109,8 @@ const Engine = {
     out.ups.sort((x, y) => y.a - y.b - (x.a - x.b) || y.a - x.a);
     const had = new Set(ref.k || []);
     out.cons = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; return s && s.status !== "prim" /* 27.11 : notions de primaire exclues */ && this.mastered(s) && !had.has(id); });
+    /* 09.12 : automatismes acquis cette semaine (dernière réussite du premier coup au niveau 1 dans les 7 jours) */
+    out.auto = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; if (!s || s.status === "prim" || !this.autoAcquis(s)) return false; const L = s.att.filter((x) => x[1] === 1 && x[2] === 1).pop(); return !!L && L[0] >= lim; });
     return out;
   },
   // Compétence : les 8 dernières réponses (1, 0,5 ou 0).
@@ -1339,7 +1341,11 @@ const Engine = {
        tan ET un angle en degrés dans l'énoncé ou le corrigé) et calcul permis : touches sin, cos, tan et réciproques au pavé de
        calcul, angles en degrés (keysFor, src/app.js ; Expr.parse o.deg). Jamais pour une valeur exacte (racine, π, « valeur exacte ») :
        les touches feraient le travail. */
-    { const T = txt0 + " " + String(q.sol || ""); if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) sp.trigKeys = true; }); }
+    { const T = txt0 + " " + String(q.sol || ""); if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix) sp.trigKeys = true; });
+      /* 09.12 (/app, décision 5 de l'enseignant du 08.12) : mêmes touches dans les étapes du pas à pas qui demandent la calculatrice
+         (« sin 35° au millième ? ») : étape d'une question de trigonométrie en degrés dont l'énoncé ou le corrigé utilise sin, cos ou
+         tan, mêmes exclusions (valeur exacte, racine, π, choix) ; avant : résultat seul, et « sin » tapé au clavier lu en radians. */
+      if (/\\(?:sin|cos|tan)\b/.test(T) && /°|\\circ/.test(T)) (q.guide || []).forEach((g) => { const sp = g && g.spec; if (sp && sp.kind === "value" && !sp.final && !sp.sci && !sp.exact && !sp.radical && !sp.pi && !sp.choix && /\\(?:sin|cos|tan)\b|\b(?:sin|cos|tan)\b/.test(String(g.ask || "") + " " + String(g.sol || ""))) sp.trigKeys = true; }); }
     /* 25.11 (audit France, tools/france.md) : profil français : €, milliers 1 200, PGCD, antécédent, factoriser (frLocal,
        src/curriculum.js). Tous les textes de la question ; jamais les réponses attendues (spec, canon, expressions des pièges). */
     /* 25.11 (soir, couverture France) : notes suisses (1 à 6) remplacées par des notes sur 20 (FR_NOTES, src/fr_fin.js). */
@@ -1783,7 +1789,7 @@ const Engine = {
     return c[k];
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
-  fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " calculs rapides, enchaînés." : FORMATS[f].text; },
+  fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
   planSession(state, format) {
     const plan = this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format));
     /* 01.12 (décision de l'enseignant, revue des élèves Claude du 01.12, n° 5 : Défi du jour tombé sur une notion jamais vue,
@@ -2066,13 +2072,28 @@ const Engine = {
         else state.streak.count = 1;
       }
       if (tried) { state.streak.last = today; state.streak.best = Math.max(state.streak.best || 0, state.streak.count); }
+      /* 09.12 (décision 6 de l'enseignant du 08.12) : « jours de pratique » et « séance faite » suivent la règle du filon : un jour
+         compte au premier ESSAI vérifié (h.t = 1) ; questions passées sans essai : h.t = 0 (le jour reste à faire). Entrées
+         d'avant le 09.12 (sans t) : comptées comme avant. Lecture : Engine.practiced. */
       const h = state.history.find((x) => x.date === today);
-      if (h) { h.n += answered; h.score += score; } else state.history.push({ date: today, n: answered, score });
+      if (h) { h.n += answered; h.score += score; if (tried) h.t = 1; } else state.history.push({ date: today, n: answered, score, t: tried ? 1 : 0 });
       state.history = state.history.slice(-120);
       return joker ? "joker" : "";
     }
     return "";
   },
+  /* 09.12 (décision 5 « élèves faibles » de l'enseignant du 08.12) : AUTOMATISME ACQUIS, affiché à côté de « consolidée » pour
+     l'élève qui réussit sans encore atteindre le niveau 2. Critère (simple, documenté dans tools/archive/app_lot_09-12.md) : notion
+     pas encore consolidée (mastered), réussie DU PREMIER COUP AU NIVEAU 1 sur au moins 2 jours différents (journal s.att,
+     positionnement compris), et dernière tentative pas ratée. Rendu : carte de progression, « Ma semaine », bilan. */
+  autoAcquis(s) {
+    if (!s || this.mastered(s)) return false;
+    const a = Array.isArray(s.att) ? s.att : [];
+    if (!a.length || a[a.length - 1][2] === 0) return false;
+    return new Set(a.filter((x) => x[1] === 1 && x[2] === 1).map((x) => x[0])).size >= 2;
+  },
+  /* 09.12 : jour de pratique = au moins un essai vérifié ce jour-là (règle du filon) ; entrée d'avant le 09.12 (sans t) : n > 0 */
+  practiced(x) { return !!x && x.n > 0 && x.t !== 0; },
   // Semaine (lundi) d'une date : clé du joker de série.
   weekOf(d) { const x = new Date(d + "T12:00:00"); return addDays(d, -((x.getDay() + 6) % 7)); },
   // Joker encore disponible cette semaine ?

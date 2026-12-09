@@ -38,13 +38,13 @@ try{
  // 22.11 : 6 cases ; Histoire ouvre directement un récit
  homeTab="today";screenHome();ok(app.querySelectorAll(".door").length===6,"6 cases");
  app.querySelector('.door[data-door="hist"]').click();ok(/Chercheurs d'or/.test(app.textContent)&&!!document.getElementById("hans"),"case Chercheurs d'or → récit"); /* 27.11 : ex-Histoire */
- /* 29.11 soir : une nouvelle histoire par jour (06.12 : plus de +1 après la récolte) ; ensuite écran « demain », reprise et collection */
+ /* 29.11 soir : une nouvelle histoire par jour (06.12 : plus de +1 après la fouille du jour) ; ensuite écran « demain », reprise et collection */
  ok(/demain/.test(document.getElementById("hnext").textContent),"bouton : la prochaine, demain");
  const t0=app.querySelector("h2").textContent;document.getElementById("hnext").click();
- ok(/t'attend demain/.test(app.textContent)&&!document.getElementById("ddgo"),"limite du jour : écran demain, sans déblocage par la récolte (06.12 : 1 par jour)");
+ ok(/t'attend demain/.test(app.textContent)&&!document.getElementById("ddgo"),"limite du jour : écran demain, sans déblocage par la fouille du jour (06.12 : 1 par jour)");
  app.querySelector('[data-dd="t0"]').click();ok(app.querySelector("h2").textContent===t0,"reprendre celle du jour");
  state.history.push({date:day(),n:3,ok:3});homeTab="today";screenHome();app.querySelector('.door[data-door="hist"]').click();
- ok(/t'attend demain/.test(app.textContent)&&!document.getElementById("hans"),"récolte faite : toujours une seule histoire par jour (06.12)");
+ ok(/t'attend demain/.test(app.textContent)&&!document.getElementById("hans"),"fouille du jour faite : toujours une seule histoire par jour (06.12)");
  homeTab="today";screenHome();app.querySelector('.door[data-door="cur"]').click();ok(!!document.getElementById("cnext"),"trésor caché du jour");
   homeTab="today";screenHome();app.querySelector('.door[data-door="cur"]').click();ok(/Le prochain trésor t'attend demain/.test(app.textContent),"trésors : limite du jour");
  document.getElementById("ddb").click();ok(!!app.querySelector(".hub"),"retour à l'accueil");

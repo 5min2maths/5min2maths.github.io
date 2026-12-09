@@ -60,6 +60,20 @@ function qcmPlausible(v, g, spec) {
   const r = Math.abs(v / g);
   return r >= 1 / 10.5 && r <= 10.5;
 }
+/* 09.12 (rapport de testeur du 08.12 : « une explication par mauvaise réponse ») : un choix faux sans diagnostic de piège (valeur
+   voisine, qcmNear) reçoit une explication qui dit ce qu'il est par rapport à la bonne réponse (opposé, facteur 10, double, moitié,
+   fraction renversée, écart d'une unité ou d'un cran), jamais une cause inventée ; sinon, renvoi à la correction. */
+function qcmWhy(v, g) {
+  const eq = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)), r = g ? v / g : NaN;
+  if (g && eq(v, -g)) return "C'est l'opposé de la bonne réponse : vérifie le signe.";
+  for (const k of [10, 100, 1000]) { if (eq(r, k)) return `Ce choix est ${k} fois trop grand : vérifie la virgule, les puissances de 10 ou les unités.`; if (eq(r, 1 / k)) return `Ce choix est ${k} fois trop petit : vérifie la virgule, les puissances de 10 ou les unités.`; }
+  if (eq(r, 2)) return "C'est le double de la bonne réponse : un facteur 2 en trop ?";
+  if (eq(r, 0.5)) return "C'est la moitié de la bonne réponse : un facteur 2 oublié ?";
+  if (g && v && eq(v * g, 1)) return "C'est l'inverse de la bonne réponse : numérateur et dénominateur échangés ?";
+  if (Number.isInteger(g) && Number.isInteger(v) && Math.abs(v - g) <= 2) return `À ${Math.abs(v - g) === 1 ? "une unité" : "deux unités"} près : refais le dernier calcul, une erreur de compte se glisse vite.`;
+  if (g && Math.abs(v - g) <= 0.12 * Math.abs(g)) return `Tout près, mais un peu trop ${v > g ? "grand" : "petit"} : refais le dernier calcul (arrondi trop tôt ? un chiffre décalé ?).`;
+  return `Ce choix est trop ${v > g ? "grand" : "petit"} : compare ton calcul, étape par étape, avec la correction ci-dessous.`;
+}
 // Valeurs voisines, sous la même forme que la bonne réponse, pour compléter à 4 choix quand il manque des pièges plausibles.
 // Un choix négatif n'est plausible que si l'énoncé contient un signe moins (soustraction ou nombre négatif) ou si la réponse est négative.
 const qcmNegOk = (q, g) => g < 0 || /[-−]\s*[\d(]|[\d)]\s*[-−]/.test(String(q.q).replace(/<[^>]+>/g, "")); // pas les mots composés (demi-tour)
@@ -211,14 +225,14 @@ function qcmMake(id, d, row) {
     const noNeg = g >= 0 && /distance|longueur|aire\b|volume|périmètre|rayon|diamètre|variance|écart[- ]type|\\sigma|V\(X\)/i.test(qt);
     const possible = (v) => (!dom || dom.includes(v)) && (!isProb || (v >= 0 && v <= 1)) && (!isCount || (Number.isInteger(v) && v >= 0 && v <= 2 * g + 2)) && (!noNeg || v >= 0)
       && (isInt || Math.abs(v - g) >= Math.max(2 * (q.spec.round || 0), 0.03 * Math.abs(g)));
-    const take = (v, m) => { if (wrong.length >= 3 || !possible(v) || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
+    const take = (v, m) => { if (wrong.length >= 3 || !possible(v) || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec) /* 24.11 : à la limite, l arrondi affiché doit rester plausible */ || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m, v }); };
     for (const tr of q.traps || []) take(tr.v, tr.m);
     if (!wrong.length && !dom) continue; // au moins une vraie erreur typique, avec son diagnostic (sauf petite liste de valeurs possibles)
     for (const v of qcmNear(g, good, q)) take(v, "");
     if (dom) for (const v of dom) take(v, ""); /* toutes les valeurs possibles (0, 1, 2 solutions…) */
     if (wrong.length < Math.min(3, dom ? dom.length - 1 : 3)) continue;
     const choices = shuffle([{ f: good, ok: true }, ...wrong]);
-    return { id: q.id || id, d: q.d, q, choices };
+    return { id: q.id || id, d: q.d, q, choices, g };
   }
   return null;
 }
@@ -356,7 +370,7 @@ function atTest() {
       if (typeof buzz === "function") buzz(c.ok);
       if (c.ok) burst();
       const fb = document.getElementById("fb");
-      fb.innerHTML = `<div class="fb ${c.ok ? "ok" : "bad"} pop"><b>${c.ok ? "✓ Juste !" : "✗ Ce n'est pas ça."}</b>${c.ok ? "" : `<div class="diag">🔎 ${escT(c.m || "Refais le calcul étape par étape : la correction ci-dessous montre la méthode.")}</div>`}
+      fb.innerHTML = `<div class="fb ${c.ok ? "ok" : "bad"} pop"><b>${c.ok ? "✓ Juste !" : "✗ Ce n'est pas ça."}</b>${c.ok ? "" : `<div class="diag">🔎 ${escT(c.m || (isFinite(c.v) && isFinite(it.g) ? qcmWhy(c.v, it.g) : "Refais le calcul étape par étape : la correction ci-dessous montre la méthode.")) /* 09.12 : explication pour chaque mauvais choix */}</div>`}
         <details class="solfull"${c.ok ? "" : " open"}><summary>La correction</summary><div class="sol">${q.sol}</div></details></div>
         <div class="actions"><button class="btn-primary" id="nx">${i + 1 < items.length ? "Question suivante" : "Voir ma grille"}</button></div>`;
       typeset(fb);

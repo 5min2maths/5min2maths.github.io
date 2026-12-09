@@ -22,7 +22,7 @@ const Backup = {
       v: 1, t, p: s.profile, n, c, cr: off(s.created),
       e: [s.elo.r, s.elo.n, (s.elo.log || []).slice(-8).map(([d, r]) => [off(d), r])],
       k: [s.streak.count, off(s.streak.last)].concat(s.streak.best || s.streak.jokerWk ? [s.streak.best || 0] : []).concat(s.streak.jokerWk ? [off(s.streak.jokerWk)] : []),
-      h: (s.history || []).slice(-14).map((x) => [off(x.date), x.n, r2(x.score)]),
+      h: (s.history || []).slice(-14).map((x) => (x.t === 0 ? [off(x.date), x.n, r2(x.score), 0] : [off(x.date), x.n, r2(x.score)])), /* 09.12 : 4e valeur 0 = jour sans essai */
       b, pr: s.prep || null, nw: s.now || null, a: s.a11y && (s.a11y.fs !== 1 || s.a11y.font || s.a11y.hc) ? s.a11y : undefined, g: Object.fromEntries(Object.entries(s.badges || {}).map(([k, d]) => [k, off(d)])),
       // 24.11 (facultatif, codes plus anciens sans) : point de départ de « Ma semaine » (premier instantané des 7 jours)
       // et dates des erreurs effacées du carnet.
@@ -81,7 +81,7 @@ const Backup = {
     else delete s.mxv;
     s.elo = { r: o.e[0], n: o.e[1], log: o.e[2].map(([d, r]) => [on(d), r]) };
     s.streak = { count: o.k[0], last: on(o.k[1]) }; if (o.k[2]) s.streak.best = o.k[2]; if (o.k[3] != null) s.streak.jokerWk = on(o.k[3]);
-    s.history = o.h.map(([d, n, sc]) => ({ date: on(d), n, score: sc }));
+    s.history = o.h.map(([d, n, sc, t]) => (t === 0 ? { date: on(d), n, score: sc, t: 0 } : { date: on(d), n, score: sc }));
     if (o.b) s.bc = { ...o.b, last: on(o.b.last), weeks: Object.fromEntries(Object.entries(o.b.weeks).map(([k, v]) => [on(+k), v])) };
     s.badges = Object.fromEntries(Object.entries(o.g || {}).map(([k, d]) => [k, on(d)]));
     if (o.pr) s.prep = o.pr;

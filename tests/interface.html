@@ -140,7 +140,7 @@ try{
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */state.placed=true;
 for(const id in state.notions)state.notions[id].lessonSeen=true;
 // 2. visite guidée
-homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/récolte du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » ; 29.11 : « Ta récolte du jour » (SEANCE_LABEL_TU) */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
+homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/fouille du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » ; 29.11 : « Ta récolte du jour » (SEANCE_LABEL_TU) ; 09.12 : « Ta fouille du jour » */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
 document.getElementById("tournext").click();/* 26.11 (décision de l'enseignant : Mathélo caché par défaut) : la bulle 2 présente le grade de l'année */ ok(homeTab==="today"&&/grade/.test(document.getElementById("tour").textContent)&&app.querySelector(".elo-band.tour-hi"),"2 bulle 2 sur le grade");
 document.getElementById("tourskip").click();ok(state.tourDone&&!document.getElementById("tour")&&homeTab==="today","2 passer : fini");
 screenHome();ok(!document.getElementById("tour"),"2 plus de visite ensuite");
@@ -158,7 +158,7 @@ const other=Object.keys(FORMATS).find(f=>f!==state.today.f);state.tomorrow={date
 // 3. paliers
 /* 25.11 (grades de l'année, voulu) : le grade suit les points de l'année et non plus le Mathélo ; tests/grades_annee.html */
 ypSync();state.yp.pts=1700;homeTab="today";screenHome();ok(/Enquêteur\u00a0· 11e/.test(app.textContent)&&/Chercheur dans 100/.test(app.textContent)&&!!app.querySelector(".eb-next .nug-ic") /* 27.11 : pts → 🟡 (pépites) ; 28.11 : 🟡 → mini-pépite dessinée (NUG_IC) */,"3 grade : "+(app.querySelector(".eb-grade")||{}).textContent);
-ok(gradeOf(0).name==="Pousse"&&gradeOf(1100).name==="Explorateur"&&gradeOf(3000).name==="Expert"&&gradeOf(9000).next===null,"3 paliers en points de l'année");
+ok(gradeOf(0).name==="Prospecteur"/* 09.12 : ex-Pousse */&&gradeOf(1100).name==="Explorateur"&&gradeOf(3000).name==="Expert"&&gradeOf(9000).next===null,"3 paliers en points de l'année");
 // 4. bilan de la semaine (simulé un lundi)
 const dd=new Date(day()+"T12:00:00"),dow=(dd.getDay()+6)%7,mon=addDays(day(),-dow);
 state.history=[{date:addDays(mon,-6),n:5,score:4},{date:addDays(mon,-4),n:3,score:2},{date:addDays(mon,-2),n:4,score:4}];state.elo.log=[[addDays(mon,-8),1200],[addDays(mon,-2),1240]];delete state.recapSeen;

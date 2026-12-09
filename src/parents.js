@@ -51,7 +51,7 @@ const Parents = {
   /* Résumé de la semaine (7 jours jusqu'à la photo), sans Mathélo, sans heures, sans liste d'erreurs. */
   week(s, t) {
     const w = Engine.week(s, t), lim = addDays(t, -6);
-    const dates = new Set((s.history || []).filter((x) => x && x.n > 0 && x.date >= lim && x.date <= t).map((x) => x.date));
+    const dates = new Set((s.history || []).filter((x) => x && x.n > 0 && x.t !== 0 /* 09.12 : jour avec essai (règle du filon) */ && x.date >= lim && x.date <= t).map((x) => x.date));
     const days = [...Array(7)].map((_, i) => addDays(t, i - 6)).map((d) => ({ d, on: dates.has(d) }));
     const ids = [];
     for (const [cid, r] of Object.entries(s.comps || {})) { const id = cid.split(":")[0]; if (r && r.last && r.last >= lim && r.last <= t && !ids.includes(id) && this.label(id)) ids.push(id); }

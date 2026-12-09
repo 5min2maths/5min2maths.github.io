@@ -496,3 +496,8 @@ décidé, proposé : mesure du 08.12 + 15 Ko) : les MP le dépasseraient déjà 
 9e, 10e, nouvel élève : rien de différé (les banques MP 2e sorties du code commun leur donnent 14 Ko) ; leurs banques RICH
 (riche_9, riche_10) sont communes à d'autres classes sans filière : les différer changerait l'ordre de RICH (départage).
 France (fr_act.js) : pas découpée ; reste 34 Ko (3e) à 39 Ko (Tle).
+
+### 09.12 — plafond « tous chapitres vus » posé (décision de l'enseignant du 08.12 : mesure du 08.12 + 15 Ko)
+Mesure (Ko gzip, tests/poids.html sur master fb198ee, mesurée le 09.12 par /app) : 11e 1'450, 1re 1'565, 2e 1'637, 3e 1'757,
+4e 1'873 ; MP 1re 1'513, MP 2e 1'499, MP 3e 1'894, MP 4e 2'009. Plafond = mesure + 15 Ko (PLAFOND_TV_KO, tests/poids.html).
+9e, 10e et France : aucun chapitre différé, « tous chapitres vus » = premier chargement, déjà plafonné.

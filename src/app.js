@@ -468,7 +468,9 @@ function screenWelcome() {
   };
   document.getElementById("dok").onclick = go;
   inp.onkeydown = (e) => { if (e.key === "Enter") go(); };
-  document.getElementById("go").onclick = screenLevel;
+  /* 09.12 (rapport de testeur du 08.12 : Suisse / France demandé deux fois, sur l'accueil puis « Ton école ») : le pays choisi ici
+     n'est plus redemandé (lien discret « Changer de pays ») ; sans classe choisie, classe du même âge que celle du brouillon. */
+  document.getElementById("go").onclick = () => { if (document.getElementById("dsys")) { const s = demoSys(); if (draft.system !== s) { draft.grade = sameAge(draft.system, draft.grade, s); draft.system = s; } draft.sysAsked = true; } screenLevel(); };
   const redraw = () => { screenWelcome(); const d = document.getElementById("demo"); if (d && d.scrollIntoView) d.scrollIntoView({ block: "nearest" }); };
   document.getElementById("dskip").onclick = () => { demoSkip.push(q.id); redraw(); };
   app.querySelectorAll("#dsys button").forEach((b) => (b.onclick = () => { demoPick = b.dataset.s; demoGrade = null; demoSkip = []; screenWelcome(); }));
@@ -485,7 +487,7 @@ function screenWelcome() {
 function setProfile(prof) {
   const keep = state && state.comps, keepA = state && state.a11y, keepY = state && ypSync(state), keepN = state && state.gradeNo, keepM = state && state.mineraux;
   state = Engine.newState(prof);
-  if (keepY) state.yp = keepY; /* 25.11 : points de l'année archivés par ypSync (autre classe → départ Pousse, retour → points rendus) */
+  if (keepY) state.yp = keepY; /* 25.11 : points de l'année archivés par ypSync (autre classe → départ Prospecteur, retour → points rendus) */
   ypSync(state); /* nouvel élève : départ à 0, avant les questions du positionnement */
   if (keepN) state.gradeNo = keepN;
   if (keep) state.comps = keep; /* changement de classe : les notes des compétences restent */
@@ -493,6 +495,21 @@ function setProfile(prof) {
   if (keepM) state.mineraux = keepM; /* 06.12 : un minéral trouvé ne se perd jamais, même au changement de classe */
   Engine.autoInit(state);
   save(); startPlacement();
+}
+/* 09.12 : classe du même âge dans un autre système (harmos : FR = CH − 2), la plus proche s'il n'y en a pas */
+function sameAge(from, g, to) { const want = harmos(from, g) - (to === "FR" ? 2 : 0), G = (SYSTEMS[to] || SYSTEMS_HIDDEN[to] || SYSTEMS.CH).grades.map(([x]) => x);
+  return G.reduce((a, x) => (Math.abs(x - want) < Math.abs(a - want) ? x : a), G[0]); }
+/* 09.12 (rapport de testeur du 08.12 : « avertir que la progression repart au changement de pays ») : ce qui est gardé et ce qui
+   repart, vérifié dans setProfile (nouvel état) et ypSync. Gardés : réglages de lecture, minéraux, notes de compétences, pépites
+   de l'année MISES DE CÔTÉ par classe (rendues au retour dans cette classe la même année). Repartent à zéro : notions, filon,
+   « À polir », badges, Mathélo, séances. Affiché pour un élève déjà inscrit qui change de pays ou de classe. */
+function chgWarn() {
+  if (!state || !state.profile || !state.placed) return "";
+  const p = state.profile, pays = draft.system !== p.system, cl = pays || draft.grade !== p.grade || (draft.system === "CH" && draft.grade >= 12 && draft.track && draft.track !== p.track);
+  if (!cl) return "";
+  const pts = ypPts();
+  return `<div class="card flat chg-warn" role="note"><b>${pays ? "Changer de pays" : "Changer de classe"} : ta progression repart de zéro.</b>
+    <p class="small">Notions, filon, pépites à polir, badges et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
 }
 function screenLevel() {
   /* 25.11 soir : profil France sur un appareil sans l'aperçu activé (SYSTEMS.FR masqué) : le système de l'élève reste disponible. */
@@ -511,19 +528,23 @@ function screenLevel() {
   const gBlock = fw && fw < top && draft.grade === fw ? `<p class="small" id="gradeknown">Ta classe : <b>${esc(gradeName({ system: draft.system, grade: fw }))}</b> <button type="button" class="btn-ghost small" id="gradechg">changer</button></p>`
     : `<h3>${fw === top && draft.system === "CH" ? "Ta classe au secondaire II (Collège, MP)" : "Ta classe cette année"}</h3><div class="seg" id="grade">${gList.map(([g, n]) => `<button aria-pressed="${g === draft.grade}" data-v="${g}">${n}</button>`).join("")}</div>`;
   h(`${brand}<div class="eyebrow">Étape 1 sur 2</div><h2>Où en es-tu ?</h2>
-  <div class="card flat stack">${Object.keys(SYSTEMS).length > 1 && !draft.keepSys ? `<h3>Ton école</h3><div class="seg" id="sys">${Object.entries(SYSTEMS).map(([k, v]) => `<button aria-pressed="${k === draft.system}" data-v="${k}">${v.label}</button>`).join("")}</div>` : ""}
+  <div class="card flat stack">${Object.keys(SYSTEMS).length > 1 && !draft.keepSys && !draft.sysAsked /* 09.12 : déjà demandé sur l'écran d'accueil */ ? `<h3>Ton école</h3><div class="seg" id="sys">${Object.entries(SYSTEMS).map(([k, v]) => `<button aria-pressed="${k === draft.system}" data-v="${k}">${v.label}</button>`).join("")}</div>` : ""}
   ${gBlock}
   ${sec2 ? `<h3>Ta voie</h3><p class="small muted">Important : choisis ton école, le programme n'est pas le même.</p><div class="seg track-seg" id="track"><button aria-pressed="${draft.track === "college"}" data-v="college">Collège (maturité gymnasiale)</button><button aria-pressed="${draft.track === "mp"}" data-v="mp">Maturité professionnelle (CFPT, école professionnelle…)</button></div><p class="small" id="trackerr" style="color:var(--bad, #c0392b)"></p>` : ""}
   ${sec2 && draft.track === "college" && draft.grade >= 12 ? `<h3>Ton niveau de maths</h3><div class="seg track-seg" id="niv"><button aria-pressed="${draft.niv === "N"}" data-v="N">MA1 · niveau normal</button><button aria-pressed="${draft.niv === "R"}" data-v="R">MA2 · niveau avancé</button></div><p class="small" id="niverr" style="color:var(--bad, #c0392b)"></p>` : ""}</div>
   <p class="small muted">Chaque jour, l'app te propose un programme différent (un défi, une série d'automatismes, des applications…), équilibré sur la semaine. Pas de chrono : l'important, c'est de venir chaque jour.</p>
   <p class="small muted">Ensuite : au plus 5 questions pour trouver ton point de départ (environ 5 minutes). Tu peux t'arrêter, tu reprendras au même endroit.</p>
-  <button class="btn-primary btn-big" id="next">Continuer</button>${draft.keepSys && Object.keys(SYSTEMS).length > 1 ? '<button class="btn-ghost small" id="chgpays">Changer de pays</button>' : ""}`);
+  ${chgWarn()}
+  <button class="btn-primary btn-big" id="next">Continuer</button>${(draft.keepSys || draft.sysAsked) && Object.keys(SYSTEMS).length > 1 ? '<button class="btn-ghost small" id="chgpays">Changer de pays</button>' : ""}`);
   const bind = (id, key, num) => app.querySelectorAll("#" + id + " button").forEach((b) => (b.onclick = () => { draft[key] = num ? +b.dataset.v : b.dataset.v; screenLevel(); }));
-  bind("sys", "system"); bind("grade", "grade", true); bind("track", "track"); bind("niv", "niv");
+  /* 09.12 (rapport de testeur du 08.12 : 11e suisse → France, « 1re » présélectionnée) : au changement de pays, la classe
+     présélectionnée est celle du même âge (sameAge : 11e CH = 3e FR). */
+  app.querySelectorAll("#sys button").forEach((b) => (b.onclick = () => { const to = b.dataset.v; if (to !== draft.system) { draft.grade = sameAge(draft.system, draft.grade, to); draft.system = to; draft.track = null; draft.fromWelcome = null; } screenLevel(); }));
+  bind("grade", "grade", true); bind("track", "track"); bind("niv", "niv");
   const gc = document.getElementById("gradechg"); if (gc) gc.onclick = () => { draft.fromWelcome = null; screenLevel(); };
   /* 25.11 soir (séparation France / romand) : élève déjà inscrit : seules les classes de son système ; le pays se change
      par un lien discret. */
-  const cp = document.getElementById("chgpays"); if (cp) cp.onclick = () => { draft.keepSys = false; screenLevel(); };
+  const cp = document.getElementById("chgpays"); if (cp) cp.onclick = () => { draft.keepSys = false; draft.sysAsked = false; screenLevel(); };
   // Plus de questionnaire sur les notions : celles de l'année s'ouvrent dans l'ordre du référentiel.
   document.getElementById("next").onclick = () => {
     if (draft.system === "CH" && draft.grade >= 12 && !draft.track) { document.getElementById("trackerr").textContent = "Choisis d'abord ta voie : Collège ou maturité professionnelle."; document.getElementById("track").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -557,13 +578,15 @@ function startPlacement() {
     state.placement.i = i; save();
     /* 26.11 (revue p4, n° 3 : 9e très faible, positionnement 7:19 puis séance 6:46 le premier jour) : 3 questions ratées ou
        « Je ne sais pas » suffisent à situer l'élève, le positionnement s'arrête là. */
-    if (i >= plan.length || (state.placement.miss || 0) >= 3) { state.placeMiss = state.placement.miss || 0; state.placed = true; state.placedOn = day(); /* 26.11 soir : série d'automatismes courte ce jour-là (Engine.autoN) */ delete state.placement; Engine.snapPlaced(state); /* revue p5, n° 12 */ save(); return screenPlacementDone(); }
+    if (i >= plan.length || (state.placement.miss || 0) >= 3) { state.placeMiss = state.placement.miss || 0; state.placed = true; state.placedOn = day(); /* 26.11 soir : série d'automatismes courte ce jour-là (Engine.autoN) */ const pr = state.placement.n ? { n: state.placement.n, ok: state.placement.ok || 0, dk: state.placement.dk || 0 } : null; delete state.placement; Engine.snapPlaced(state); /* revue p5, n° 12 */ save(); return screenPlacementDone(pr); }
     const id = plan[i], q = Engine.make(state, id, Engine.placementLevel(state, i)); /* 27.11 (n° 29) : 1re question au niveau 1 */
     renderQuestion(q, {
       eyebrow: "Étape 2 sur 2 · question " + (i + 1) + " sur " + plan.length + (plan.length - i > 1 ? " · encore " + (plan.length - i - 1) + " après celle-ci · environ " + (plan.length - i) + " min" /* 26.11 : une minute par question (mesuré : 4 à 5 min pour 5) */ : " · la dernière !") + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / plan.length) * 100)}%"></i></span>`, single: true, track: "positionnement",
       /* 26.11 (revue p4, n° 5) : les ratés du positionnement ne vont plus au carnet (l'écran de fin dit « ces questions
          servaient à te situer, pas à te noter » ; le carnet de l'élève très faible ne faisait que grossir). Avant : 24.11. */
-      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1; save(); },
+      onDone: (res) => { Engine.placementResult(state, id, res.solved ? true : res.dontKnow ? null : false, q.d, q); if (!res.solved) state.placement.miss = (state.placement.miss || 0) + 1;
+        /* 09.12 : réponses comptées pour la phrase de fin (« Ton point de départ ») ; gardées avec la position (reprise) */
+        const P = state.placement; P.n = (P.n || 0) + 1; if (res.solved) P.ok = (P.ok || 0) + 1; else if (res.dontKnow) P.dk = (P.dk || 0) + 1; save(); },
       onNext: () => { i++; next(); },
       onNotYet: () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra plus tard."); i++; next(); },
     });
@@ -650,17 +673,35 @@ function screenTuto(done, from = "premier") {
   card();
 }
 
-function screenPlacementDone() {
-  const lv = Engine.themeLevels(state);
-  /* 25.11 (revue : fin du positionnement sans retour) : un mot d'encouragement bref et honnête, sans score détaillé. */
-  const P = Object.values(state.notions).filter((s) => s.placed), r = P.length ? P.filter((s) => s.m >= 0.75).length / P.length : 0.5;
-  const cheer = r >= 0.75 ? "Bon départ : tu as de solides bases. On va pouvoir avancer vite vers les notions de ton année."
-    : r >= 0.4 ? "C'est fait ! Tu as des acquis sur lesquels t'appuyer, et l'app sait maintenant quoi consolider avec toi."
-    : "Merci d'avoir joué le jeu : ces questions servaient à te situer, pas à te noter. On commence par les bases, à ton rythme, et ça va monter.";
+/* 09.12 (décision 7 de l'enseignant du 08.12) : PLUS DE BARRES PAR THÈME à la fin du positionnement. Engine.themeLevels
+   moyenne toutes les notions d'un thème, testées ou non : avec 3 à 5 questions, les barres restaient toujours au milieu,
+   une mesure qui ne dépendait pas des réponses. À la place : une phrase vraie (réussites sur réponses, « Je ne sais pas »
+   compris ; jamais « solides bases » après un « Je ne sais pas ») et les 2–3 notions de la première séance, nommées.
+   La séance annoncée est celle qui sera servie (firstPlan, repris par startSession le même jour). Barres : Mon butin seulement.
+   pr = { n, ok, dk } (compté pendant le positionnement) ; sans lui (ancien positionnement en cours), relu dans les notions
+   marquées placed (placementResult : m = 0,75 réussie, 0,2 « Je ne sais pas », 0,3 ratée). */
+let firstPlan = null;
+function placementSentence(pr) {
+  const { n, ok, dk } = pr, fail = n - ok - dk, q = (k) => k + " question" + (k > 1 ? "s" : "");
+  if (!n) return "C'est fait ! L'app va apprendre à te connaître au fil des séances.";
+  const head = ok === n ? (n === 1 ? "Tu as réussi la question" : `Tu as réussi les ${q(n)}`) : ok ? `Tu as réussi ${ok === 1 ? "une" : ok} question${ok > 1 ? "s" : ""} sur ${n}` : `Aucune réussite sur ${q(n)}`;
+  const idk = dk ? ` ; tu as répondu « Je ne sais pas » à ${dk === 1 ? "une" : dk}${fail ? `, ${fail === 1 ? "une autre était fausse" : fail + " étaient fausses"}` : ""}` : fail && ok ? ` ; ${fail === 1 ? "une était fausse" : fail + " étaient fausses"}` : "";
+  const end = ok === n ? " : de solides bases. On va pouvoir avancer vite vers les notions de ton année."
+    : !ok ? ". Ces questions servaient à te situer, pas à te noter : on commence par les bases, à ton rythme, et ça va monter."
+    : dk ? ". C'est noté : ce que tu ne sais pas encore passe en premier, sans pénalité."
+    : ". L'app sait maintenant quoi consolider avec toi.";
+  return head + idk + end;
+}
+function screenPlacementDone(pr) {
+  if (!pr || !pr.n) { const P = Object.values(state.notions).filter((s) => s.placed); pr = { n: P.length, ok: P.filter((s) => s.m >= 0.75).length, dk: P.filter((s) => s.m < 0.25).length }; }
+  const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
+  firstPlan = { d: day(), fmt, plan, st: state }; /* st : seulement pour cet élève (pas après une restauration ou un autre profil) */
+  const ids = [...new Set(plan.filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0]))];
+  const noms = ids.filter((id) => NOTIONS.some((x) => x.id === id)).map(nLabel).slice(0, 3); /* libellé de la classe (France : labelG, labelFR) */
   h(`${brand}<h2>Ton <span class="mark">point de départ</span></h2>
-  <p class="placement-cheer">${cheer}</p>
-  <div class="card flat"><h3>Par thème</h3><div class="bars">${themeBars(lv)}</div>
-  <p class="small muted">Ton niveau va se préciser au fil des séances : les 20 premières questions servent de calibrage.</p></div>
+  <p class="placement-cheer">${esc(placementSentence(pr))}</p>
+  ${noms.length ? `<div class="card flat pdep-first"><h3>Ta première séance</h3><p class="small muted">${noms.length > 1 ? "Elle commence par ces notions :" : "Elle commence par cette notion :"}</p><ul class="pdep-list">${noms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  <p class="small muted">Ton niveau se précise au fil des séances ; tes progrès par thème sont dans 🏅 Mon butin.</p></div>` : ""}
   <div class="card flat"><p class="small muted">Les notions de ton année s'ajoutent au fur et à mesure, dans l'ordre du programme. Si une question porte sur quelque chose que tu n'as pas encore vu en classe, touche « Pas encore vu en classe » : elle reviendra plus tard, sans pénalité.</p></div>
   <button class="btn-primary btn-big" id="go">Voir ma première séance</button>`);
   document.getElementById("go").onclick = screenHome;
@@ -700,14 +741,14 @@ function niveauCard() {
     <p class="small">${evo}</p>${spark}
     <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p></div>`;
 }
-// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de 🌱 Pousse à 🌟 Légende se
+// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de ⛏️ Prospecteur (🌱 Pousse avant le 09.12, décision de l'enseignant du 08.12) à 🌟 Légende se
 // parcourt PAR CLASSE et RECOMMENCE CHAQUE ANNÉE (rentrée au 15 août, ou changement de classe). On monte avec des points
 // de l'année gagnés par le travail et la réussite ; le Mathélo (niveau, échelle continue) reste à part et ne change pas le grade.
 // Avant le 25.11, le grade était dérivé du Mathélo (un nouvel élève de 11e démarrait « Stratège »).
 // Paliers : 150 k + 15 k² arrondi à 50 (de plus en plus espacés). Simulation (tests/grades_annee.html, rentrée le 24.08,
 // vacances genevoises) : élève régulier moyen (4 séances par semaine, 60 % de réussite) → Expert (milieu) vers la mi-mars ;
 // très assidu et très bon → Légende vers la mi-juin ; en difficulté mais assidu → Bâtisseur à Noël, Expert en mai.
-const GRADES = [[0, "🌱", "Pousse"], [150, "✏️", "Apprenti"], [350, "📏", "Arpenteur"], [600, "🧮", "Calculateur"], [850, "📐", "Bâtisseur"],
+const GRADES = [[0, "⛏️", "Prospecteur"] /* 09.12 : ex-« 🌱 Pousse » (aucun numéro de collection au palier 0 : rien d'enregistré sous ce nom) */, [150, "✏️", "Apprenti"], [350, "📏", "Arpenteur"], [600, "🧮", "Calculateur"], [850, "📐", "Bâtisseur"],
   [1100, "🗺️", "Explorateur"], [1450, "🔦", "Enquêteur"], [1800, "🔭", "Chercheur"], [2150, "♟️", "Stratège"], [2550, "🦉", "Penseur"],
   [3000, "🥇", "Expert"], [3450, "🎓", "Érudit"], [3950, "🧪", "Savant"], [4500, "🏆", "Maître"], [5050, "🧬", "Inventeur"],
   [5600, "💎", "Virtuose"], [6250, "🪐", "Astronome"], [6900, "👑", "Génie"], [7550, "⚡", "Prodige"], [8250, "🌌", "Visionnaire"], [9000, "🌟", "Légende"]];
@@ -737,7 +778,7 @@ function ypMigrate(s, k, d) {
   return { k, c: classTag(s.profile), pts, d, dp, ds: t ? 1 : 0, past: [], mig: d };
 }
 // Points de l'année, à jour de la date et de la classe : nouvelle année ou autre classe → archivés dans past (souvenir),
-// départ à 0 (Pousse). Retour à une classe déjà suivie la même année (profil changé par erreur) : ses points reviennent.
+// départ à 0 (Prospecteur). Retour à une classe déjà suivie la même année (profil changé par erreur) : ses points reviennent.
 function ypSync(s = state, d = day()) {
   if (!s || !s.profile) return null;
   const k = ypKey(s.profile, d);
@@ -812,7 +853,7 @@ function screenGrades() {
   <div class="card stack grade-now"><div class="ic-row"><button type="button" class="ic grade-big grade-open" data-g="${g.name}" aria-label="Voir la carte du grade ${g.name}">${g.ic}</button><div><div class="eyebrow">Mon grade</div><h2>${esc(g.title)}</h2><div class="small muted"><span class="yp-gems">${NUG_IC} ${nbFmt(r)} ${r > 1 ? "pépites" : "pépite"}</span> trouvée${r > 1 ? "s" : ""} cette année : elles ne se perdent jamais.</div></div></div>
     ${g.next ? `<div class="stack" style="gap:4px"><span class="pbar"><i style="width:${g.pct}%"></i></span><span class="small">Prochain grade : <b>${g.next.ic} ${g.next.name}</b>, encore ${nbFmt(g.next.at - r)} pépites.</span></div>` : '<p class="small">Le plus haut grade : bravo !</p>'}</div>
   <div class="card flat stack yp-rules"><h3>Gagner des pépites</h3><p class="small">Question faite <b>+1</b>, réussie <b>+2</b>, du premier coup <b>+1</b>, difficile jusqu'à <b>+3</b> ; séance finie <b>+10</b> ; pépite polie <b>+5</b> ; problème de la semaine réussi <b>+${YP.weekly}</b>.</p>
-    <p class="small muted">Au plus ${YP.cap} pépites par jour (hors problème de la semaine) ; « Refaire » ne rapporte rien. Tout le monde repart 🌱 Pousse à la rentrée et au changement de classe.</p></div>
+    <p class="small muted">Au plus ${YP.cap} pépites par jour (hors problème de la semaine) ; « Refaire » ne rapporte rien. Tout le monde repart ⛏️ Prospecteur à la rentrée et au changement de classe.</p></div>
   <div class="card flat stack"><h3>L'échelle de l'année</h3><p class="small muted">Touche un grade atteint pour voir sa carte.</p>
     <ol class="grades">${GRADES.slice().reverse().map(([at, ic, name]) => { const st = r >= at ? (g.name === name ? "cur" : "ok") : "todo";
       const no = st !== "todo" && at && (isAuthor() ? "0" : (state.gradeNo || {})[name]);
@@ -836,9 +877,7 @@ function eloBanner() {
     <span class="eb-grade"><b><span class="eb-gic" aria-hidden="true">${g.ic}</span> ${esc(g.title)}</b>${g.next ? `<span class="pbar"><i style="width:${g.pct}%"></i></span><span class="eb-next">${g.next.ic} ${g.next.name} dans ${nbFmt(g.next.at - r)} ${NUG_IC}</span>` : ""}</span>
     <span class="eb-chev" aria-hidden="true">›</span></button>`;
 }
-function themeBars(lv) {
-  return Object.entries(lv).map(([th, m]) => `<div class="bar"><span>${Engine.themeLabel(th, state.profile)}</span><span class="track"><i style="width:${Math.round(m * 100)}%"></i></span></div>`).join("");
-}
+/* 09.12 : themeBars retirée (seul usage : la fin du positionnement). Mon butin montre les thèmes par la carte de progression. */
 
 // Accueil en cadres (14.11, principe du projet Etalon) : une barre d'onglets fixe en bas, un cadre par sujet
 // qui tient sur un écran, passage d'un cadre à l'autre en glissant le doigt. Réglages derrière la roue dentée.
@@ -864,7 +903,7 @@ function streakNudge() {
 // Rappel de sauvegarde (21.11) : tout est sur le téléphone ; après 7 jours de pratique sans code de sauvegarde
 // (ou un code de plus de 30 jours), une carte propose d'en faire un. « Plus tard » : de nouveau dans 7 jours.
 function backupCard() {
-  const days = (state.history || []).filter((x) => x.n > 0).length, last = UI.lastBackup, later = UI.backupLater;
+  const days = (state.history || []).filter((x) => Engine.practiced(x)).length /* 09.12 */, last = UI.lastBackup, later = UI.backupLater;
   if (days < 7 || (last && addDays(last, 30) > day()) || (later && addDays(later, 7) > day())) return "";
   return `<div class="card flat stack backup-card"><div class="ic-row"><span class="ic">💾</span><div><b>Sauvegarde ta progression</b><div class="small muted">${days} jours de pratique, et tout est sur ce téléphone : un téléphone changé ou un cache vidé, et tout est perdu. Un code suffit pour tout récupérer.</div></div></div>
     <div class="row"><button class="btn-primary" id="bkgo">Faire mon code de sauvegarde</button><button class="btn-ghost small" id="bkno">Plus tard</button></div></div>`;
@@ -883,7 +922,7 @@ function weekRecapCard() {
   const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7; // 0 = lundi
   if (dow > 2 || state.recapSeen === weekKey()) return "";
   const mon = addDays(day(), -dow), from = addDays(mon, -7), to = addDays(mon, -1);
-  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && x.n > 0);
+  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && Engine.practiced(x)); /* 09.12 : jours avec essai */
   if (!H.length) return "";
   const n = H.reduce((a, x) => a + x.n, 0), log = (state.elo && state.elo.log) || [];
   const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
@@ -897,7 +936,7 @@ function weekRecapCard() {
 // Visite guidée (21.11 ; 22.11 : adaptée à l'accueil à cases) : 3 bulles sur l'accueil, l'élément concerné surligné.
 const TOUR = [
   [".sess-card", "▶ " + SEANCE_LABEL_TU /* 29.11 */, /* 27.11 : portes d'entrée de l'app */ "<b>En classe</b> : au rythme de ton cours (choisis ton chapitre). <b>Libre</b> : tous les sujets, à ton rythme. Quelques minutes suffisent." /* 02.12 (auteur) : rubriques en gras */],
-  [".elo-band", "🏅 Ton grade de l'année", "<b>Pousse</b>, <b>Apprenti</b>… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
+  [".elo-band", "🏅 Ton grade de l'année", "<b>Prospecteur</b>, <b>Apprenti</b>… : ton grade monte avec les pépites que tu trouves cette année (séances, réussites). Touche-le pour voir l'échelle des grades."], /* 26.11 : Mathélo caché par défaut */
   [".doors", "🧭 Tes rubriques", "<b>La mine</b> (le grand problème de la semaine), les <b>trésors cachés</b> (maths cachées du quotidien), les <b>chercheurs d'or</b> (histoire des maths), <b>Jour J</b> (prépare ton évaluation), tes <b>pépites à polir</b> (tes erreurs à retenter) et <b>Mon butin</b> (grades, badges, pépites)."],
 ];
 let tourK = 0, doorHintCounted = false;
@@ -928,7 +967,7 @@ function screenHome() {
   if (!state) return screenWelcome();
   Badges.check(state);
   carnetSweep(); /* 29.11 (n° 3) : règle d'À polir passée à une réussite */
-  const today = day(), done = state.history.find((x) => x.date === today);
+  const today = day(), done = state.history.find((x) => x.date === today && Engine.practiced(x)); /* 09.12 : « séance faite » = au moins un essai aujourd'hui (règle du filon) */
   const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
   const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
   const left = prep ? Math.round((new Date(state.prep.date) - new Date(today)) / 864e5) : null;
@@ -990,7 +1029,11 @@ function screenHome() {
     /* 27.11 (décision de l'enseignant, n° 31) : retour après une absence (3 jours ou plus) : « Content de te revoir ! » en tête
        de la phrase de série perdue (court, sans compter les jours manqués ; la phrase du 26.11 reste telle quelle). */
     const away = lostK && lostK <= addDays(today, -3), rec = Math.max(s.best || 0, s.count);
-    const lostLine = lostK && state.lostSeen && state.lostSeen.k === lostK && state.lostSeen.d === today ? `<p class="small streak-lost">${away ? "Content de te revoir ! " : ""}Ton filon de ${s.count} ${s.count > 1 ? "jours" : "jour"} s'est arrêté. Fais une séance aujourd'hui : il repart à 1.${rec > 1 ? " Ton record : " + rec + " jours." : ""}</p>` : "";
+    /* 09.12 (décision 3 « élèves faibles » du 08.12, texte /app) : le retour commence par ce que l'élève a gardé (pépites de
+       l'année, pépites à polir), avant le filon arrêté. Le retour en douceur (séance) est du ressort du moteur (/contenu). */
+    const keptTxt = () => { const pts = ypPts(), k = (state.carnet || []).length;
+      return pts || k ? `Tu as gardé ${pts ? `tes ${nbFmt(pts)} pépite${pts > 1 ? "s" : ""}` : ""}${pts && k ? " et " : ""}${k ? `${k} pépite${k > 1 ? "s" : ""} à polir` : ""}. ` : ""; };
+    const lostLine = lostK && state.lostSeen && state.lostSeen.k === lostK && state.lostSeen.d === today ? `<p class="small streak-lost">${away ? "Content de te revoir ! " + keptTxt() : ""}Ton filon de ${s.count} ${s.count > 1 ? "jours" : "jour"} s'est arrêté. Fais une séance aujourd'hui : il repart à 1.${rec > 1 ? " Ton record : " + rec + " jours." : ""}</p>` : "";
     const nowLine = !Engine.nowActive(state) ? `<button type="button" class="btn-sec small" id="nowpick">📚 Choisir mon chapitre travaillé en classe</button>`
       : Engine.nowStale(state) ? `<div class="now-ask"><b>📚 Cette semaine en classe, tu travailles toujours :</b><span>${esc(state.now.ids.map(nLabel).join(" · "))} ?</span><div class="row now-ask-btns"><button type="button" class="btn-sec small" id="nowyes">Oui, toujours</button><button type="button" class="btn-sec small" id="nowpick">J'ai changé de chapitre</button></div></div>`
       : `<span class="small now-lab">📚 ${esc(state.now.ids.map(nLabel).join(" · "))}</span><button type="button" class="btn-ghost small" id="nowpick">changer</button>`;
@@ -1073,7 +1116,9 @@ function screenHome() {
   on("statsplus", () => screenPrivacy(screenHome));
   on("statslater", () => { UI.statsLater = day(); uiSave(); screenHome(); });
   on("recapok", () => { state.recapSeen = weekKey(); save(); screenHome(); });
-  if (!state.tourDone) tourShow();
+  /* 09.12 (rapport de testeur du 08.12 : visite guidée enchaînée juste après le positionnement) : elle attend la 2e ouverture
+     (positionnement fini un autre jour) ou la fin de la première séance (un jour avec essai). */
+  if (!state.tourDone && (!state.placedOn || state.placedOn < day() || (state.history || []).some((x) => Engine.practiced(x)))) tourShow();
   on("wp", () => { session = { plan: [wp], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion(); });
   on("curgo", () => withX(() => openCur(() => { homeTab = "prob"; screenHome(); }, "onglet")));
   if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => openHist(() => { homeTab = "prob"; screenHome(); }, k));
@@ -1218,7 +1263,7 @@ function returnCard() {
 }
 // ---- Stockage durable (26.11 ; voir tools/stockage.md) ----
 // Séances terminées sur cet appareil (UI.sessN) ; un élève d'avant le compteur : ses jours de pratique.
-const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).filter((x) => x && x.n > 0).length);
+const sessDone = () => Math.max(+UI.sessN || 0, (state && state.history || []).filter((x) => Engine.practiced(x)).length); /* 09.12 */
 // Après la première séance terminée, une seule fois et sans message : stockage « persistant » demandé au navigateur
 // (Chrome l'accorde ou le refuse sans rien afficher ; Safari selon ses propres critères). Firefox (hors iOS) affiche une
 // demande d'autorisation : on s'abstient. Résultat gardé dans UI.persisted (1 accordé, 0 refusé, "na" sans objet).
@@ -2306,7 +2351,7 @@ function themeMapCard() {
   /* 29.11 (commentaire de l'auteur, page-mon-tresor : « maîtrise juste après une bonne réponse, trop rapide ») : Engine.mastered */
   const col = (s) => (!s.seen ? "var(--line)" : Engine.mastered(s) ? "var(--ok)" : s.m >= 0.45 ? "var(--warn)" : "var(--bad)");
   /* 24.11 (demande de l'auteur) : sur téléphone, title ne s'affiche pas ; un toucher sur la case montre la notion sous la rangée. */
-  const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : s.m >= 0.45 ? "en route" : "à travailler");
+  const etat0 = (s) => (!s.seen ? "pas encore essayée" : Engine.mastered(s) ? "maîtrisée" : Engine.autoAcquis(s) ? "automatisme acquis" /* 09.12 */ : s.m >= 0.45 ? "en route" : "à travailler");
   /* 29.11 (décision de l'enseignant, option A : règle stricte gardée, mais le chemin vers la maîtrise est visible) : étapes
      ●●○ = réussites du premier coup sur les 3 demandées, et ce qui manque encore, en une phrase. */
   const MO = Engine.MASTER.ok, pips = (s) => { const n = Math.min(MO, MO - Engine.masteryGap(s).ok); return "●".repeat(n) + "○".repeat(MO - n); };
@@ -2327,7 +2372,11 @@ function themeMapCard() {
     <p class="small muted">Vert : maîtrisé (3 réussites du premier coup ●●●, sur 2 jours au moins, dont une au niveau 2) · orange : en route · rouge : à travailler · gris : pas encore essayé. Touche une case pour voir la notion.</p></div>`;
 }
 function startSession() {
-  const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
+  let fmt = Engine.todayFormat(state), plan;
+  /* 09.12 : la séance annoncée à la fin du positionnement (firstPlan) est celle qui est servie, le même jour et au même format */
+  if (firstPlan && firstPlan.st === state && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && Engine.practiced(x))) plan = firstPlan.plan;
+  else plan = Engine.planSession(state, fmt);
+  firstPlan = null;
   Engine.logFormat(state, fmt); save();
   session = { fmt, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), lessonAt: fmt === "auto" || plan.noLesson ? null : lessonAtStart(plan), noLesson: !!plan.noLesson }; /* 26.11 : pas de leçon en automatismes ; soir (n° 1) : ni en Révision / Défi du jour quand le chapitre en classe y est servi sans leçon */
   nextQuestion();
@@ -2431,6 +2480,10 @@ function nextQuestion(redo) {
   if (easy) session.eased = true;
   /* 24.11 (ergonomie) : le type de question n'est rappelé que s'il change dans la séance (« Révision · 1 sur 4 · Révision » doublait le titre). */
   let q = redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : Engine.make(state, id, session.weekly || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !forceProb);
+  /* 09.12 (rapport de testeur du 08.12 : « Série d'automatismes » qui servait des questions longues) : créneau d'automatisme =
+     niveau 1 (level) ET question rapide (Engine.isDrill : courte, sans figure ni arrondi ni calculatrice) ; drillable ne garantit
+     que 4 tirages rapides sur 8 : on retire au plus 20 fois. */
+  if (!redo && kind === "drill") for (let k = 0; k < 20 && q && !Engine.isDrill(q); k++) q = Engine.make(state, id, 1, undefined, true);
   /* 26.11 (revue p5, n° 2) : « Me tester » d'un objectif : seulement les formes de la notion rattachées à CET objectif */
   if (!redo && kind === "carnet" && parts[3]) q = carnetJumelle(parts[3], id, level || q.d, q); /* 30.11 : même forme, autres nombres */
   if (!redo && session.ctest && session.ctest.forms && session.ctest.forms[id]) { const F = session.ctest.forms[id]; for (let k = 0; k < 60 && q && !F.includes(q.ctx); k++) q = Engine.make(state, id, level); }
@@ -2905,7 +2958,7 @@ function renderProblem(q, opt) {
        la réponse attendue de chaque partie ratée, toujours. */
     const pAns = (sp) => AnsShow.html(sp); /* 01.12 : formules composées, tous les types de réponse (src/expr.js, AnsShow) */
     const missed = q.parts.map((p, i) => [p, i]).filter(([, i]) => !ok[i]).map(([p, i]) => { const a = pAns(p.spec); return a ? `<li>${p.label.replace(/\s*\([^()\\]*\)\s*$/, "") /* 01.12 (commentaires de l'auteur translin-4, « formules passent mal en correction rouge ») : on retire seulement une parenthèse finale en texte (« (en cm) ») ; avant, « .*? » partait du \( d'une formule et coupait le libellé à « Abscisse de \ » */} <span aria-hidden="true">➜</span> <b>${a}</b></li>` : ""; }).join("");
-    fb.innerHTML = `<div class="fb ${frac === 1 ? "ok" : "bad"} pop"><div class="spread"><b>${frac === 1 ? (tries === 1 ? "Problème résolu du premier coup !" : "Problème résolu.") : ok.filter(Boolean).length + " partie(s) juste(s) sur " + q.parts.length + "."}</b>${d}</div>${missed ? `<div class="small"><b>Les bonnes réponses</b><ul class="plain p-ans">${missed}</ul></div>` : ""}${pSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
+    fb.innerHTML = `<div class="fb ${frac === 1 ? "ok" : giveUp && tries === 0 ? "idk" : "bad"} pop"><div class="spread"><b>${frac === 1 ? (tries === 1 ? "Problème résolu du premier coup !" : "Problème résolu.") : ok.filter(Boolean).length + " partie(s) juste(s) sur " + q.parts.length + "."}</b>${d}</div>${missed ? `<div class="small"><b>Les bonnes réponses</b><ul class="plain p-ans">${missed}</ul></div>` : ""}${pSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Ce problème était…", "Bon problème", "Problème à revoir")}`;
     qbarSet(frac === 1 || opt.noRedo ? "" : '<button class="btn-sec" id="redo">Refaire avec d\'autres valeurs</button>', '<button class="btn-primary" id="nx">Continuer</button>');
     typeset(fb);
@@ -3043,7 +3096,7 @@ function renderQuestion(q, opt) {
     if (solved) nugFly(inp, ypPts() - yp0);
     seanceBarDone();
     if (opt.single) {
-      fb.innerHTML = `<div class="fb ${solved ? "ok" : "bad"} pop"><b>${solved ? "✓ Juste ! " + pick(PRAISE.filter((x) => x !== "Juste !")) : dontKnow ? "D'accord, on s'en occupera. Voici la solution :" : "✗ Pas tout à fait. Voici la solution :"}</b>${solved ? (q.sol ? '<details class="solfull"><summary>Voir la correction</summary><div class="sol">' + q.sol + "</div></details>" : "") /* 26.11 soir (n° 15 : « Bien vu ! » sans explication au positionnement) : correction repliée */ : '<span class="sol">' + q.sol + "</span>"}</div>`;
+      fb.innerHTML = `<div class="fb ${solved ? "ok" : dontKnow ? "idk" : "bad"} pop"><b>${solved ? "✓ Juste ! " + pick(PRAISE.filter((x) => x !== "Juste !")) : dontKnow ? "D'accord, on s'en occupera. Voici la solution :" : "✗ Pas tout à fait. Voici la solution :"}</b>${solved ? (q.sol ? '<details class="solfull"><summary>Voir la correction</summary><div class="sol">' + q.sol + "</div></details>" : "") /* 26.11 soir (n° 15 : « Bien vu ! » sans explication au positionnement) : correction repliée */ : '<span class="sol">' + q.sol + "</span>"}</div>`;
       qbarSet("", '<button class="btn-primary" id="nx">Suivant</button>'); /* 26.11 : barre fixe, même place que « Vérifier » */
       ecranBarApres();
       typeset(fb);
@@ -3056,7 +3109,7 @@ function renderQuestion(q, opt) {
     const guided = !solved && q.guide && q.guide.length;
     // Sans guide interactif : correction dévoilée étape par étape (étape 0, 14.11).
     const solSteps = !solved && !guided && splitSol(q.sol);
-    fb.innerHTML = `<div class="fb ${solved ? "ok" : "bad"} pop"><div class="spread"><b>${solved ? (tries === 1 ? pick(PRAISE) : "Juste au deuxième essai.") : dontKnow ? "Voici la méthode." : "Pas cette fois."}</b>${d}</div>
+    fb.innerHTML = `<div class="fb ${solved ? "ok" : dontKnow ? "idk" : "bad"} pop"><div class="spread"><b>${solved ? (tries === 1 ? pick(PRAISE) : "Juste au deuxième essai.") : dontKnow ? "Voici la méthode." : "Pas cette fois."}</b>${d}</div>
       ${!solved && lastDiag ? `<div class="diag">🔎 ${escT(lastDiag) /* 26.11 soir (n° 3) : <br> de colonBreak affichés en clair avec esc */}</div>` : ""}
       ${guided ? `<button class="btn-primary" id="guide">🪜 On le fait ensemble, pas à pas</button><div id="gsteps" class="stack"></div><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : solSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Cette question était…", "Bonne question", "Question à revoir")}`;
@@ -3184,7 +3237,7 @@ function runGuide(q, box, done) {
     if (k >= q.guide.length) { box.insertAdjacentHTML("beforeend", `<div class="gstep${nOk === q.guide.length ? " ok" : ""}"><b>${fin}</b><div class="sol">${q.sol}</div></div>`); typeset(box); done(nOk === q.guide.length); return; }
     const g = q.guide[k], id = "gs" + k;
     // Saisie de l'étape (15.11) : comme la question principale — champ large, aperçu, clavier de l'app (repliée au-dessus).
-    const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci ? { ...g.spec, final: true } : g.spec; // notation scientifique : clavier avec puissances
+    const fine = window.matchMedia("(pointer: fine)").matches, ks = g.spec.kind === "value" && !g.spec.sci && !g.spec.trigKeys ? { ...g.spec, final: true } : g.spec; // notation scientifique : clavier avec puissances ; 09.12 : étape de trigonométrie en degrés (spec.trigKeys, Engine.finalize) : pavé de calcul avec sin, cos, tan
     box.insertAdjacentHTML("beforeend", `<div class="gstep" id="${id}"><span class="small muted">Étape ${k + 1} sur ${q.guide.length}</span><div>${g.ask}</div>
       <div class="answer gans"><input class="ans gin" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Réponse de l'étape">
       <div class="preview gprev"></div>${keypadHtml(ks).replace(' id="kp"', "").replace(/<p class="kp-mode[^>]*>.*?<\/p>/, "") /* 30.11 soir : pas de libellé de saisie dans le pas à pas (place sur tablette) */}
@@ -3513,11 +3566,11 @@ const curBonus = () => (typeof Curieux !== "undefined" && Curieux.available(stat
 // Signaux muets (21.11) : une ligne « q » par question curieuse, genre « curieux », code cur-… ; aide : P pari juste,
 // p pari faux, s réponse affichée ; issue ok1 / ok2 / faux / idk / quitte. Rien n'est envoyé en consultation par lien.
 /* 29.11 soir (décision de l'enseignant : « bloquer à une fois par jour », « ça peut faire un incentive pour revenir ») :
-   Trésors cachés et Chercheurs d'or = UN nouveau par jour chacun, + 1 le jour où la récolte du jour est faite ; une fois
+   Trésors cachés et Chercheurs d'or = UN nouveau par jour chacun, + 1 le jour où la fouille du jour (ex-récolte, 09.12) est faite ; une fois
    ouvert, il compte (le rouvrir le même jour ne coûte rien : bouton « Reprendre ») ; les déjà découverts restent consultables
    (relire ne compte pas). Les liens partagés (#q-cur-…) et le « secret du logo » ne passent pas par ici. */
 function dailyList(kind) { const t = day(); if (!state.daily || state.daily.date !== t) state.daily = { date: t, cur: [], hist: [] }; return state.daily[kind] || (state.daily[kind] = []); }
-/* 06.12 (enseignant : « on autorise 2 par jour, il faudra limiter à 1 par jour ») : plus de bonus après la récolte. */
+/* 06.12 (enseignant : « on autorise 2 par jour, il faudra limiter à 1 par jour ») : plus de bonus après la fouille du jour. */
 function dailyMax() { return 1; }
 function dailyLeft(kind) { return !!state && dailyList(kind).length < dailyMax(); }
 function openCur(back, from = "") {
@@ -3530,16 +3583,16 @@ function openHist(back, k0) {
   return screenDailyDone("hist", back);
 }
 function screenDailyDone(kind, back, from = "") {
-  const cur = kind === "cur", L = dailyList(kind), bonus = false; /* 06.12 : plus de déblocage par la récolte */
+  const cur = kind === "cur", L = dailyList(kind), bonus = false; /* 06.12 : plus de déblocage par la fouille du jour */
   const curT = (key) => { try { const q = Curieux.build(key); return q ? q.titre || "Trésor" : ""; } catch (e) { return ""; } };
   const item = (x, i, pre) => cur ? (curT(x) ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(curT(x))}</button>` : "") : HISTOIRE[x] ? `<button class="btn-sec" data-dd="${pre}${i}">${esc(HISTOIRE[x].titre)}</button>` : "";
   const all = cur ? (state.curSeen || []).filter((x) => !L.includes(x)).slice().reverse() : HISTOIRE.map((H, k) => k).filter((k) => (state.histSeen || []).includes(HISTOIRE[k].titre) && !L.includes(k));
   h(`${brand}${backTop("ddb0")}<div class="eyebrow">${cur ? "🔍 Trésors cachés" : "📜 Chercheurs d'or"}</div>
   <div class="card pop stack"><h2>${cur ? "Le prochain trésor t'attend demain" : "La prochaine histoire t'attend demain"}</h2>
-  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta récolte du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
+  <p>${bonus ? `Tu as découvert ${cur ? "celui" : "celle"} du jour. Fais ta fouille du jour : elle t'en débloque ${cur ? "un" : "une"} de plus aujourd'hui.` : `Tu as découvert ${cur ? "ceux" : "celles"} du jour. Reviens demain pour ${cur ? "un nouveau trésor" : "une nouvelle histoire"} !`}</p></div>
   ${L.length ? `<div class="card stack"><b>Aujourd'hui</b><span class="small muted">Tu peux ${cur ? "le" : "la"} reprendre quand tu veux.</span>${L.map((x, i) => item(x, i, "t")).join("")}</div>` : ""}
   ${all.length ? `<details class="card stack"><summary><b>Déjà découverts (${all.length})</b></summary><div class="stack">${all.map((x, i) => item(x, i, "a")).join("")}</div></details>` : ""}
-  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma récolte du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
+  ${bonus ? '<button class="btn-primary btn-big" id="ddgo">▶ Ma fouille du jour</button>' : ""}<button class="btn-ghost" id="ddb">Retour</button>`);
   const open = (x) => (cur ? screenCurious(Curieux.build(x), back, from) : screenHistory(x, back));
   app.querySelectorAll("[data-dd]").forEach((b) => (b.onclick = () => { const v = b.dataset.dd, i = +v.slice(1); open(v[0] === "t" ? L[i] : all[i]); }));
   const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
@@ -3725,6 +3778,7 @@ function weekText(w) {
   const parts = [];
   if (w.ups.length) parts.push(plur(w.ups.length, "compétence a monté", "compétences ont monté"));
   if (w.cons.length) parts.push(plur(w.cons.length, "notion consolidée", "notions consolidées"));
+  if ((w.auto || []).length) parts.push(plur(w.auto.length, "automatisme acquis", "automatismes acquis")); /* 09.12 */
   if (w.fixed) parts.push(plur(w.fixed, "pépite polie", "pépites polies"));
   if (!parts.length && w.first.length) parts.push(isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note de compétence", "premières notes de compétences")); /* 26.11 soir : vocabulaire LSU pour la France */
   // Jours et questions : toujours sur 7 jours (historique) ; comparaisons de notes : depuis le premier instantané.
@@ -3745,11 +3799,13 @@ function weekCard() {
   const more = (n) => (n > MAX ? `<li class="small muted">et ${n - MAX} autre${n - MAX > 1 ? "s" : ""}</li>` : "");
   const ups = w.ups.length ? `<div><b>${plur(w.ups.length, "compétence en hausse", "compétences en hausse")}</b><ul class="week-list">${w.ups.slice(0, MAX).map((x) => `<li><span>${esc(x.label)}</span><span class="week-notes"><span class="note ${noteCls(x.b)}">${noteTxt(x.b)}</span>→<span class="note ${noteCls(x.a)}">${noteTxt(x.a)}</span></span></li>`).join("")}${more(w.ups.length)}</ul></div>` : "";
   const cons = w.cons.length ? `<div><b>${plur(w.cons.length, "notion consolidée", "notions consolidées")}</b><ul class="week-list">${w.cons.slice(0, MAX).map((id) => `<li><span>✅ ${esc(nLab(id))}</span></li>`).join("")}${more(w.cons.length)}</ul></div>` : "";
+  /* 09.12 (élèves faibles) : automatismes acquis (niveau 1 réussi du premier coup sur 2 jours), à côté des notions consolidées */
+  const auto = (w.auto || []).length ? `<div><b>${plur(w.auto.length, "automatisme acquis", "automatismes acquis")}</b><ul class="week-list">${w.auto.slice(0, MAX).map((id) => `<li><span>⚙️ ${esc(nLab(id))}</span></li>`).join("")}${more(w.auto.length)}</ul></div>` : "";
   const first = w.first.length ? `<div class="small">🆕 ${isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note de compétence", "premières notes de compétences")}</div>` : "";
   const fixed = w.fixed ? `<div class="small">✨ ${plur(w.fixed, "pépite polie", "pépites polies")} (erreurs réussies à nouveau)</div>` : "";
-  const calm = !ups && !cons && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
+  const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
   return `<div class="card stack week-card"><div class="spread"><span class="eyebrow">📈 Ma semaine</span><span class="small muted">7 derniers jours</span></div>
-    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
+    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
 }
 
 // Bilan par notion (21.11, amélioration UX 6) : ce qui est acquis aujourd'hui, ce qui reviendra, au lieu d'une simple liste.
