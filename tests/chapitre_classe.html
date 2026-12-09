@@ -363,10 +363,8 @@ try {
   ok(Object.keys(JESAIS).length === P.length, "maquettes : " + Object.keys(JESAIS).join(" "));
   /* 09.12 soir (enseignant) : un « Je sais… » dit ce que l'élève FAIT : jamais « connaître », « savoir », « comprendre » en tête */
   const vague = Object.entries(JESAIS).flatMap(([k, C]) => C.flatMap((c) => c[1].filter((l) => /^(connaître|savoir|comprendre)\b/i.test(l[1])).map((l) => k + " : " + l[1])));
-  /* EN ATTENTE (signalé le 09.12 soir à la session principale) : les 6 lignes de 3e / 4e Collège des maquettes communes _c3.py et
-     _c4.py n'ont pas encore été réécrites ; à retirer de cette liste dès leur réécriture (le test redevient strict). */
-  const ATTENTE = ["connaître l'exponentielle de base a (graphe, asymptote)", "connaître les dérivées de xⁿ, √x, 1/x, sin x et cos x", "savoir que dérivable ⇒ continue, pas l'inverse (|x|)",
-    "connaître les primitives des fonctions élémentaires", "connaître les matrices de rotation, symétrie, projection, homothétie", "connaître la loi normale (courbe de Gauss, μ, σ)"];
+  /* 09.12 soir : les 6 lignes de 3e / 4e Collège (_c3.py, _c4.py) réécrites par la session principale : test strict. */
+  const ATTENTE = [];
   const vague2 = vague.filter((x) => !ATTENTE.includes(x.split(" : ").slice(1).join(" : ")));
   ok(!vague2.length, "lignes qui commencent par connaître / savoir / comprendre : " + vague2.slice(0, 5).join(" | "));
   for (const [k, pr] of P) {
