@@ -796,7 +796,7 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .js-t { grid-column: 2; grid-row: 2; }
 .js-t .ctest { min-height: 44px; } /* 09.12 : zone de toucher de 44 px */
 .js-m { grid-column: 1 / -1; grid-row: 3; }
-.js-code { color: var(--ink-soft); font-size: 0.72rem; font-weight: 400; white-space: nowrap; }
+.js-code { color: var(--ink-soft); font-size: 0.78rem; /* 09.12 : 12 px au moins (ecrans) */ font-weight: 400; white-space: nowrap; }
 .pg-prep { margin-top: 12px; }
 .js-off .rcomp { padding: 6px 0; }
 .prog-card .pg-bar { margin: 2px 0; }
