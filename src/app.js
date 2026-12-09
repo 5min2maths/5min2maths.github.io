@@ -1441,6 +1441,8 @@ function screenProgress(openLabel) {
   if (!Chap.ok(null)) return Chap.need(null, () => screenProgress(openLabel)); /* 08.12 : chapitres à la demande */
   const p = state.profile, ref = refOn(), fr = isFR(), chs = progChapters(), year = chs.filter((c) => !c.older), olds = chs.filter((c) => c.older);
   const tY = progCount(year), refRows = ref && !!jjRefRows([]); /* lignes = référentiel (CO, France) */
+  /* sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé (sinon le premier) est ouvert */
+  if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
   const row = (r, c) => {
     const I = jsIds(r).filter((id) => c.ids.includes(id)), k = jsEtat(r, I), n = jsNote(r), R = jsRef(r), m = k === "cours" || k === "auto" ? jsManque(r, I) : "";
