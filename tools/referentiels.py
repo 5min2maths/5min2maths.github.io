@@ -171,7 +171,7 @@ SESA = {"M1C01": "1. Nombres", "M1C02": "2. Ensembles", "M1C03": "3. Argumenter"
         "M2C01": "1. Équations cartésiennes", "M2C02": "2. Raisonner en géométrie", "M2C03": "3. Fonctions polynomiales",
         "M2C04": "4. Fonctions rationnelles", "M2C05": "5. Exponentielles", "M2C06": "6. Composition et réciproque", "M2C07": "7. Logarithmes",
         "M2C08": "8. Trigonométrie du triangle quelconque", "M2C09": "9. Fonctions trigonométriques",
-        "M2C10": "Géométrie vectorielle",  # pas de chapitre Sésamath en 2e (Ma3) ; enseignée en 2e chez pinkmaths
+        "M2C10": "10. Géométrie vectorielle",  # pas de chapitre Sésamath en 2e (Ma3) ; enseignée en 2e chez pinkmaths ; 09.12 : numérotée (10e chapitre de 2e, tools/niveau_2c.md)
         # 23.11 : 3e et 4e du Collège (Sésamath Ma3, Ma4 ; tools/programme_3e_4e_college.md)
         "M3C01": "1. Prérequis", "M3C02": "2. Limites et continuité", "M3C03": "3. Dérivation", "M3C04": "4. Dérivation (théorie)",
         "M3C05": "5. Combinatoire et probabilités", "M3C06": "6. Géométrie vectorielle",
