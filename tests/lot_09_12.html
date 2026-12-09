@@ -52,8 +52,8 @@ sec("pdep", () => {
   // sans compteurs (positionnement commencé avant le 09.12) : relu dans les notions
   fresh(); ["eq1", "prio", "puiss"].forEach((id, k) => Engine.placementResult(state, id, [true, null, false][k], 1)); screenPlacementDone();
   if (!/réussi une question sur 3 ; tu as répondu « Je ne sais pas » à une, une autre était fausse/.test(txt())) fail("repli sans compteurs : « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
-  // progrès par thème dans Mon butin : carte de progression (« n / N maîtrisées » par thème ; il n'y a jamais eu de barres themeLevels)
-  fresh(PROFS[0][1], { placed: true, tourDone: true }); homeTab = "prog"; screenHome(); if (!app.querySelector(".pmap-card") || !/maîtrisées/.test(txt())) fail("Mon butin : carte de progression par thème absente");
+  // progrès dans Mon butin : 09.12 (Ma progression remplace la carte de progression) : carte « Ma progression », « N / M » consolidés
+  fresh(PROFS[0][1], { placed: true, tourDone: true }); homeTab = "prog"; screenHome(); if (!app.querySelector(".prog-card") || !/consolidés cette année/.test(txt())) fail("Mon butin : carte « Ma progression » absente");
 });
 
 // ---------- 2. Vocabulaire : grade « ⛏️ Prospecteur » (ex-Pousse), « fouille du jour » (ex-récolte) (décision 8 du 08.12) ----------
@@ -271,7 +271,7 @@ sec("faibles", () => {
     const id = Object.keys(state.notions).find((x) => GEN[x] && state.notions[x].status !== "prim"); Object.assign(state.notions[id], A([[d(3), 1, 1, ""], [d(1), 1, 1, ""]]));
     const w = Engine.week(state); if (!w.auto.includes(id)) { fail(nom + " : semaine sans l'automatisme acquis"); continue; }
     if (!/automatisme acquis/.test(weekText(w).main)) fail(nom + " : bilan sans « automatisme acquis » : " + weekText(w).main);
-    homeTab = "prog"; screenHome(); if (!/automatisme acquis/.test(txt())) fail(nom + " : Mon butin sans « automatisme acquis »");
+    homeTab = "prog"; screenHome(); /* 09.12 (Ma progression) : « Automatisme acquis cette semaine » dans Ma semaine */ if (!/automatisme acquis/i.test(txt())) fail(nom + " : Mon butin sans « automatisme acquis »");
   }
   // retour après ≥ 3 jours : la phrase commence par ce qui est gardé
   for (const [nom, p] of [PROFS[0], PROFS[3]]) {

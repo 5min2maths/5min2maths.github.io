@@ -57,13 +57,15 @@
       state = Engine.newState({ ...p, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
       screenComps(); app.querySelectorAll("details").forEach((d) => (d.open = true));
       const fr = p.system === "FR", t = app.innerText, rows = [...app.querySelectorAll(".rcomp")];
-      if (!rows.length) errs.push(pl + " compétences : aucun item du référentiel officiel");
+      /* 09.12 (Ma progression) : au CO et en France, le référentiel est dans les lignes « Je sais… » (code en petit, .js-code) */
+      if (!rows.length && !app.querySelector(".js-code")) errs.push(pl + " compétences : aucun item du référentiel officiel");
+      for (const c of app.querySelectorAll(".js-code")) if (!Referentiel.find(state.profile, c.getAttribute("title") || c.textContent.trim())) add(pl, "compétences (déplié)", "code hors de son référentiel", c.textContent);
       const m = (fr ? MATU_CODE : FR_CODE).exec(t);
       if (m) add(pl, "compétences (déplié)", "code de l'autre référentiel", t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, " "));
       const own = OWN[Referentiel.of(state.profile)] || new Set(), other = fr ? new Set([...MATU_L, ...CO_L]) : FR_L;
       if (p.system === "CH" && p.grade <= 11 && Referentiel.of(state.profile) !== "CO") errs.push(pl + " compétences : pas le référentiel du PER");
       for (const e of rows) {
-        const lab = nsp([...e.firstElementChild.childNodes].filter((n) => !(n.classList && n.classList.contains("rper"))).map((n) => n.textContent).join("")); /* 30.11 : sans le champ du PER (CO) */
+        const rl = e.querySelector(".rl"), lab = nsp(rl ? rl.textContent : [...e.firstElementChild.childNodes].filter((n) => !(n.classList && n.classList.contains("rper"))).map((n) => n.textContent).join("")); /* 30.11 : sans le champ du PER (CO) ; 09.12 : Ma progression, intitulé seul (.rl, sans le code en petit) */
         if (other.has(lab) && !own.has(lab)) add(pl, "compétences (déplié)", "intitulé de l'autre référentiel", lab);
         if (!own.has(lab)) add(pl, "compétences (déplié)", "intitulé hors de son référentiel", lab);
       }

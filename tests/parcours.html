@@ -158,7 +158,7 @@ try {
   fresh(P9); PRIM.ensure(state, "p8tables"); Object.assign(state.notions.p8tables, { seen: 3, m: 0.9 }); state.carnet = [];
   const pl8 = (NOTIONS.find((n) => n.id === "p8tables") || {}).label || "p8tables";
   ok(carnetAdd("p8tables", 1, "x") === false && !state.carnet.length, "28 bis. erreur sur une notion de primaire : pas au carnet");
-  ok(!themeMapCard().includes(esc(pl8)) && !Engine.week(state).cons.includes("p8tables"), "28 bis. carte de progression et « Ma semaine » sans notion de primaire (" + pl8 + ")");
+  ok(!progChapters().some((c) => c.ids.includes("p8tables")) && !Engine.week(state).cons.includes("p8tables"), "28 bis. Ma progression (09.12) et « Ma semaine » sans notion de primaire (" + pl8 + ")");
   /* 29. Positionnement : première question au niveau 1 */
   state = Engine.newState(P10); Engine.autoInit(state); save(); UI.tuto = 1; /* 29.11 : prise en main déjà vue */ startPlacement();
   const d0 = __q && __q.d; __o.onDone({ solved: true, tries: 1 }); __o.onNext();

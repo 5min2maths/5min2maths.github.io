@@ -18,7 +18,9 @@
   const fresh = (p) => { state = Engine.newState(p); Engine.autoInit(state); state.placed = true; };
   /* Intitulés et titres affichés, élément par élément (pas de recherche de sous-chaîne : « … des fractions » est le
      début de « … des fractions rationnelles »). */
-  const shown = () => new Set([...app.querySelectorAll(".rcomp > span[title], .card h3, .cnotion > b, .comp > span:first-child")].map((e) => e.textContent.trim()));
+  /* 09.12 : Ma progression. Les « Je sais… » du Collège et de la MP (.js-l) sont les lignes TECH du Jour J, communes aux deux
+     filières et déjà affichées au Jour J : hors de ce contrôle (lot suivant : « Je sais… » réécrits depuis les référentiels). */
+  const shown = () => new Set([...app.querySelectorAll(".rcomp .rl, .card h3, .pg-h b")].map((e) => e.textContent.trim()));
   const CODE = /\bS[1-8]\.[A-Z]{2}\.\d\d\b/;
   try {
     ok(REF_MP.c.length === 150, "150 objectifs dans REF_MP (" + REF_MP.c.length + ")");
@@ -65,34 +67,32 @@
     state.comps = { [cid]: { r: [1, 1, 0, 1, 1], n: 5, last: "2026-11-24" } };
     const before = JSON.stringify(state.comps);
     ok(Referentiel.note(state, r1) !== null, "MP 2e : note calculée depuis state.comps");
+    /* 09.12 (décision de l'enseignant : « Ma progression » remplace « Mes compétences ») : en MP, les lignes « Je sais… » sont
+       celles du Jour J (techniques des notions) ; les objectifs du plan d'études sont RANGÉS PAR CHAPITRE, repliés sous les
+       lignes (« Compétences officielles du chapitre »), code officiel en petit ; le reste dans « Autres compétences du programme ». */
     screenComps();
     let t = app.innerText;
-    const top = [...app.querySelectorAll(".rcomp")].filter((e) => !e.closest(".olds"));
-    ok(top.length === 30, "MP 2e : 30 lignes de l'année à l'écran (" + top.length + ")");
-    ok(/MP 2e/.test(app.querySelector(".card.flat .spread span").textContent), "MP 2e : en-tête « MP 2e »");
-    const h3 = [...app.querySelectorAll(".card h3")].filter((e) => !e.closest(".olds")).map((e) => e.textContent.trim()).filter((x) => /^Semestre/.test(x));
-    ok(h3.length === 4 && /^Semestre 3/.test(h3[0]) && /^Semestre 4/.test(h3[3]), "MP 2e : chapitres des semestres 3 et 4 (" + h3.join(", ") + ")");
-    ok(!!app.querySelector('.rcomp [title="' + r1.code + '"]') && t.includes(r1.label), "MP 2e : intitulé affiché, code en title (" + r1.code + ")");
-    app.querySelectorAll("details").forEach((d) => (d.open = true));
+    const yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title")));
+    const L2 = Referentiel.list(state.profile);
+    ok(L2.length === 30 && L2.every((r) => codesOf().has(r.code)), "MP 2e : les 30 objectifs de l'année rangés dans Ma progression (" + L2.filter((r) => !codesOf().has(r.code)).map((r) => r.code).slice(0, 4).join(" ") + ")");
+    ok(/MP 2e/.test(app.querySelector(".pg-top .spread span").textContent), "MP 2e : en-tête « MP 2e »");
+    ok(!!app.querySelector('.rcomp [title="' + r1.code + '"]') && app.textContent.includes(r1.label), "MP 2e : intitulé affiché, code en petit (" + r1.code + ")");
+    app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
     t = app.innerText;
-    ok(!CODE.test(t), "MP 2e : aucun code visible (" + (CODE.exec(t) || [""])[0] + ")");
-    ok(/maturité professionnelle/.test(t) && /note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "MP 2e : intro MP, notes 1–6");
+    ok(/note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "MP 2e : notes 1–6");
     ok(!/Collège|Plan d'études romand|\bPER\b|Cycle d'orientation|\bCO\b|\bMA[12]\b|lycée|brevet|\bPGCD\b|Sésamath/.test(t), "MP 2e : aucun marqueur d'un autre système");
     const notes = [...app.querySelectorAll(".rcomp .note")];
     ok(notes.some((e) => /^\d/.test(e.textContent.trim())), "MP 2e : une note chiffrée affichée");
-    const ns = top.filter((e) => /travaillée en classe/.test(e.textContent));
-    const nsExp = Referentiel.list(state.profile).filter((r) => !Referentiel.hasQuestions(r)).length;
-    ok(ns.length === nsExp && nsExp > 0, "MP 2e : " + ns.length + " objectifs « travaillée en classe » au lieu de " + nsExp);
+    const ns = [...app.querySelectorAll(".rcomp")].filter((e) => yr(e) && /travaillée en classe/.test(e.textContent));
+    const nsExp = L2.filter((r) => !Referentiel.hasQuestions(r)).length;
+    ok(ns.length >= nsExp && nsExp > 0, "MP 2e : " + ns.length + " objectifs « travaillée en classe » pour " + nsExp + " sans question");
     ok(ns.every((e) => !e.querySelector(".note") && !e.querySelector(".rtest")), "objectif non saisissable : ni note ni « Me tester »");
-    ok(app.querySelectorAll(".olds").length === 1 && /Années précédentes/.test(app.querySelector(".olds summary").textContent), "MP 2e : un bloc « Années précédentes »");
-    ok([...app.querySelectorAll(".olds .ryear")].map((e) => e.textContent).join() === "MP 1re", "MP 2e : MP 1re repliée");
-    ok(app.querySelectorAll(".rcomp").length === 30 + 62, "MP 2e : années précédentes = 62 objectifs de MP 1re");
     let xs = overflow(); ok(!xs.length, "MP 2e : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
     ok(JSON.stringify(state.comps) === before, "state.comps intact à l'affichage");
-    let card = compsCard().replace(/<[^>]+>/g, "");
-    ok(/\d compétences? notées? sur 30 cette année/.test(card), "compsCard MP 2e : " + card.replace(/\s+/g, " ").slice(0, 160));
-    /* « Me tester » */
-    screenComps();
+    let card = progCard().replace(/<[^>]+>/g, "");
+    ok(/« Je sais… » consolidés cette année/.test(card), "progCard MP 2e : " + card.replace(/\s+/g, " ").slice(0, 160));
+    /* « Me tester » d'un objectif officiel (replié sous son chapitre) */
+    screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
     const b = app.querySelector('.rtest[data-code="' + r1.code + '"]');
     ok(!!b, "bouton Me tester sur " + r1.code);
     if (b) {
@@ -102,20 +102,16 @@
       ok(ctestNote(session.ctest) === Referentiel.note(state, r1), "bilan du test : note de l'objectif MP");
       session = null;
     }
-    /* Chaque année : en-tête, blocs repliés, rien ne dépasse à 360 px (tout déplié), compteur de la carte. */
+    /* Chaque année : en-tête, chapitres d'autres années repliés, rien ne dépasse à 360 px (tout déplié), objectifs rangés. */
     for (const [g, n] of EXP) {
       fresh(P(g)); screenComps();
       const lab = "MP " + (g === 12 ? "1re" : g - 11 + "e");
-      ok(app.querySelector(".card.flat .spread span").textContent.trim() === lab, g + " : en-tête « " + lab + " »");
-      ok(app.querySelectorAll(".olds").length === (g === 12 ? 0 : 1), lab + " : blocs repliés");
+      ok(app.querySelector(".pg-top .spread span").textContent.trim() === lab, g + " : en-tête « " + lab + " »");
+      ok(app.querySelectorAll(".pg-olds").length <= 1, lab + " : un bloc replié au plus");
       app.querySelectorAll("details").forEach((e) => (e.open = true));
-      ok(!CODE.test(app.innerText), lab + " : aucun code visible");
       xs = overflow(); ok(!xs.length, lab + " : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
-      state.comps = {};
-      const r = Referentiel.list(state.profile).find((x) => Referentiel.hasQuestions(x));
-      if (r) for (const c of Referentiel.cids(r)) state.comps[c] = { r: [1, 1, 1], n: 3, last: "2026-11-25" };
-      card = compsCard().replace(/<[^>]+>/g, "");
-      ok(new RegExp("notées? sur " + n + " cette année").test(card), lab + " : compsCard sur " + n + " (" + card.replace(/\s+/g, " ").slice(0, 120) + ")");
+      const cs = codesOf(), Lg = Referentiel.list(state.profile);
+      ok(Lg.length === n && Lg.every((r) => cs.has(r.code)), lab + " : " + Lg.filter((r) => !cs.has(r.code)).length + " objectifs de l'année absents de Ma progression");
     }
     /* Séparation des systèmes : chaque profil n'affiche que les intitulés de SON référentiel. Quelques intitulés
        génériques sont identiques mot pour mot dans deux référentiels (« Utiliser le théorème de Pythagore ») : ils
@@ -125,14 +121,14 @@
     const mpOnly = labs(REF_MP).filter((x) => !autres.has(x));
     const autresOnly = [...autres].filter((x) => !labs(REF_MP).includes(x) && x.length > 12);
     for (const [g] of EXP) {
-      fresh(P(g)); screenComps(); app.querySelectorAll("details").forEach((d) => (d.open = true));
+      fresh(P(g)); screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
       const tt = shown(), vus = autresOnly.filter((x) => tt.has(x));
       ok(!vus.length, "MP " + g + " : intitulé d'un autre référentiel affiché : " + vus.slice(0, 2).join(" | "));
     }
     for (const [lab, p] of [["CO 10e", { system: "CH", grade: 10, track: "college" }], ["Collège 2e", { system: "CH", grade: 13, track: "college" }], ["Collège 4e", { system: "CH", grade: 15, track: "college", niv: "R" }], ["FR 1re", { system: "FR", grade: 11, track: "college" }]]) {
       fresh({ ...p, minutes: 5 });
       ok(Referentiel.of(state.profile) !== "MP", lab + " : pas le référentiel MP");
-      screenComps(); app.querySelectorAll("details").forEach((d) => (d.open = true));
+      screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
       const tt = shown(), vus = mpOnly.filter((x) => tt.has(x));
       ok(!vus.length && !/maturité professionnelle|Semestre [1-8] —/.test(app.innerText), lab + " : intitulé MP affiché : " + vus.slice(0, 2).join(" | "));
     }

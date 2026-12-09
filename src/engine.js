@@ -1136,6 +1136,16 @@ const Engine = {
     if (typeof Badges !== "undefined") Badges.onComp(state, cid, before, compNote(rec));
   },
 
+  /* 09.12 (décision de l'enseignant : « les résultats du test mettent à jour les états de Ma progression ») : réponse du Jour J
+     (test rapide, test complet) : savoir-faire (recordComp, comme avant) ET journal de la notion (masteryLog, comme au
+     positionnement : une réussite du premier coup est une preuve, un échec retire une consolidation). Ni le Mathélo, ni la
+     répétition espacée (m, box, due) ne changent : seuils de consolidation et d'automatisme inchangés. */
+  recordTest(state, id, d, score, q) {
+    const f = q ? formKey(q) : "";
+    this.recordComp(state, id, d, score, f);
+    const s = state.notions && state.notions[id];
+    if (s) masteryLog(s, d, score === 1 ? 1 : 0, f);
+  },
   /* 27.11 (robustesse, migrations ; test : tests/migration.html) : champs de base d'un état enregistré par une version
      ancienne (ou abîmé) remis en forme sans rien perdre : profil (voie, durée), notions (nombres, statut, échéance), série,
      historique, Mathélo, carnet, savoir-faire ; numéro de version (state.v, STATE_V). Ne touche jamais à une valeur valable.

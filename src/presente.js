@@ -144,7 +144,8 @@ function screenDecouvrir() {
       <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon butin.</p></div>
       <div class="card flat"><b>🪜 Pas à pas</b><p class="small">Une erreur ? L'app repère le piège (« tu as pris l'angle extérieur ? ») et te guide, une étape à la fois.</p></div>
       <div class="card flat"><b>✨ À polir</b><p class="small">Chaque question ratée devient une pépite brute qui attend sa revanche : réussis-la du premier coup, elle est polie (deux fois de suite si tu es à l'aise).</p></div>
-      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et les notions : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et le chapitre : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📈 Ma progression</b><p class="small">Chaque chapitre de ton année et tes « Je sais… » : à découvrir, en cours, automatisme acquis, consolidé. Les mêmes que dans la grille de Jour J.</p></div>
     </div>
   </section>
 
@@ -374,7 +375,8 @@ function screenEnseignants() {
     <div class="pz-cov pz-anim" id="pzcov">${pzCovHtml(cov)}</div>
     <div class="pz-grid pz-anim">
       <div class="card flat"><b>🏫 « En ce moment en classe »</b><p class="small">L'élève reconnaît son chapitre à un exercice typique : environ 2 questions sur 3 portent alors dessus.</p></div>
-      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et les notions de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et le chapitre de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé, avec la grille « Je sais… » (avant / test rapide / après).</p></div>
+      <div class="card flat"><b>📈 « Ma progression »</b><p class="small">Les chapitres de l'année, et pour chacun les « Je sais… » ${PZ.fr() ? "du programme" : "du plan d'études"} avec leur état : à découvrir, en cours, automatisme acquis, consolidé.</p></div>
     </div>
   </section>
 

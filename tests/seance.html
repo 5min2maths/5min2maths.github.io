@@ -61,16 +61,16 @@ ok(w.ups.length===2&&w.ups[0].cid==="fracadd:1"&&w.ups[0].b===2.5&&w.ups[0].a===
 ok(w.cons.length===2&&w.cons.includes("prio")&&w.cons.includes("puiss"),"1 notions consolidées "+w.cons);
 ok(w.fixed===2&&w.days===3&&w.n===15&&w.first.length===1&&w.since===null,"1 carnet/jours "+JSON.stringify({f:w.fixed,d:w.days,n:w.n,fi:w.first.length,s:w.since}));
 let t=show("cas 1");
-ok(t.includes("Cette semaine : 2 compétences ont monté, 2 notions consolidées et 2 pépites polies.") /* 27.11 : erreurs effacées → pépites polies */&&t.includes("Plus belle progression : "+COMPS.fracadd[1]+" (2,5 → 5)."),"1 phrase : "+t);
+ok(t.includes("Cette semaine : 2 notes ont monté, 2 parties de chapitre consolidées et 2 pépites polies.") /* 09.12 : Ma progression */ /* 27.11 : erreurs effacées → pépites polies */&&t.includes("Plus belle progression : "+COMPS.fracadd[1]+" (2,5 → 5)."),"1 phrase : "+t);
 app.innerHTML=weekCard();const ct=app.textContent;
-ok(/Jours actifs\s*3 \/ 7/.test(ct)&&/2 compétences en hausse/.test(ct)&&/2,5→5/.test(ct.replace(/\s/g,""))&&/2 notions consolidées/.test(ct)&&/2 pépites polies/.test(ct)&&/1 première note/.test(ct),"1 carte : "+ct.replace(/\s+/g," "));
+ok(/Jours actifs\s*3 \/ 7/.test(ct)&&/2 notes en hausse/.test(ct)&&/2,5→5/.test(ct.replace(/\s/g,""))&&/Consolidé cette semaine : 2/.test(ct)&&/2 pépites polies/.test(ct)&&/1 première note/.test(ct),"1 carte : "+ct.replace(/\s+/g," "));
 // Carte en tête de Progrès
 homeTab="prog";screenHome();const panel=app.querySelector(".home-panel");ok(panel&&panel.firstElementChild&&panel.firstElementChild.classList.contains("week-card"),"1 carte en tête de Progrès");
 ok(!over(panel).length,"1 débordement Progrès "+over(panel).join());
 homeTab="today";screenHome();ok(!app.querySelector(".week-card")&&!app.querySelector(".week-line"),"1 rien sur l'accueil");
 // Bilan de séance réel
 session={plan:[],i:0,score:4,answered:5,start:Date.now(),elo0:state.elo.r,ids:new Set(),pinged:true};screenSummary();
-ok(!!app.querySelector(".week-line")&&/2 compétences ont monté/.test(app.querySelector(".week-line").textContent),"1 ligne dans le bilan de séance");
+ok(!!app.querySelector(".week-line")&&/2 notes ont monté/.test(app.querySelector(".week-line").textContent),"1 ligne dans le bilan de séance");
 // Code de sauvegarde : le point de départ et le carnet suivent ; ancien code (sans w ni co) : pas d'erreur
 const pk=Backup.pack(state),s2=Backup.unpack(JSON.parse(JSON.stringify(pk))),w2=Engine.week(s2);
 ok(w2.ups.length===2&&w2.cons.length===2&&w2.fixed===2,"1 sauvegarde aller-retour "+JSON.stringify({u:w2.ups.length,c:w2.cons.length,f:w2.fixed}));
@@ -87,7 +87,7 @@ state=fresh();state.comps={"prio:0":{r:[0,1,0],n:3}};hist(state,[-4,-1,0]);delet
 w=Engine.week(state);ok(w.days===3&&!w.ups.length,"3 sans instantané : pas d'erreur");show("cas 3a sans instantané");
 Engine.snap(state);ok(state.snaps.length===1&&state.snaps[0].d===T,"3 premier instantané au chargement");
 t=show("cas 3b");ok(t.includes("Cette semaine : 3 jours de pratique, 15 questions en séance."),"3 phrase : "+t);
-state.comps["prio:0"].r=[0,1,0,1,1,1];t=show("cas 3c après une séance");ok(t.includes("Depuis le "+T.slice(8,10)+"."+T.slice(5,7)+" : 1 compétence a monté."),"3 depuis : "+t);
+state.comps["prio:0"].r=[0,1,0,1,1,1];t=show("cas 3c après une séance");ok(t.includes("Depuis le "+T.slice(8,10)+"."+T.slice(5,7)+" : 1 note a monté."),"3 depuis : "+t); /* 09.12 : Ma progression */
 app.innerHTML=weekCard();ok(/Notes comparées depuis le/.test(app.textContent),"3 carte : début du suivi");
 // ---- Cas 4 : state vide (aucune activité) et instantanés corrompus ----
 state=fresh();state.snaps=[null,{d:D(-1)}];w=Engine.week(state);t=show("cas 4");ok(/Une séance de quelques minutes/.test(t),"4 phrase : "+t);
@@ -233,7 +233,8 @@ document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHE
 /* ======== ctest (ancienne page tests/ctest.html) ======== */
 Lot.section("ctest", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
 try{ state = Engine.newState({ system: "CH", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(state); save(); screenComps();
-const b=document.querySelector('.ctest[data-id="arith"][data-d="1"]'); b.click();
+/* 09.12 : « Ma progression » remplace « Mes compétences » ; « Me tester » d'une ligne « Je sais… » (jsTest) : savoir-faire arith, niveau 1 */
+jsTest({ cid: "arith:0", id: "arith", lv: 1, label: COMPS.arith[0] });
 const L=["écran : "+(document.querySelector(".eyebrow")||{}).textContent, "question : "+(document.querySelector(".qtext, .q, h2, p")||{}).textContent];
 const qs=[]; for(let i=0;i<30;i++){ const q=Engine.make(state,"arith",1); qs.push(/PGDC/.test(q.q)&&!/bus/.test(q.q)); } L.push("30 tirages niveau 1 tous PGDC : "+qs.every(Boolean));
 document.getElementById("log").textContent=L.join("\n"); }catch(e){document.getElementById("log").textContent="ERR "+e.stack}
@@ -377,7 +378,7 @@ try{ state = Engine.newState({ system: "CH", grade: 13, track: "college", minute
 const L=[];
 let bad=0; for (let d=1; d<=3; d++) for (let r=0;r<40;r++){ const q=GEN.fracetage(d); const c=checkAnswer(q.spec, q.spec.expr); if(c.status!=="correct"){bad++; L.push("KO "+q.q+" -> "+c.status+" "+(c.message||""));} }
 L.push("réponses attendues acceptées (120 tirages) : "+(bad===0));
-const b=[...document.querySelectorAll(".ctest")]; screenComps(); const t=document.querySelector('.ctest[data-id="fracetage"]'); t.click();
+const b=[...document.querySelectorAll(".ctest")]; screenComps(); const t=document.querySelector('.jstest[data-id="fracetage"]'); t.click(); /* 09.12 : Ma progression */
 L.push("plan Me tester : "+session.plan.join(", "));
 const st=Engine.newState({ system: "CH", grade: 13, track: "college", minutes: 5 }); Engine.autoInit(st);
 for (let t=0;t<3;t++){ const qs=session.plan.map((e)=>{const [id,lv]=e.split("|"); return qForm(Engine.make(st,id,+lv)).replace(/\\/g,"").slice(40,95);}); L.push("test "+(t+1)+" : "+qs.join("  ||  ")); }
