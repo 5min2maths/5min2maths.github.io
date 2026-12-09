@@ -26,7 +26,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from decoupe_chap import noms_premier_niveau
 
-REG_IDS = re.compile(r'^\s*(?:add|own|plus\d*|reprise|PX)\("([a-z0-9_]+)"', re.M)
+REG_IDS = re.compile(r'(?<![\w$.])(?:add|own|plus\d*|reprise|PX)\("([a-z0-9_]+)"')
+BOUCLE = re.compile(r'for \(const \w+ of \[([^\]]*)\]\)([^\n]*)')  # for (const id of ["a", "b"]) reprise(id…) / add(id…)
+
+
+def ids_de(txt):
+    ids = REG_IDS.findall(txt)
+    for liste, suite in BOUCLE.findall(txt):
+        if re.search(r"(?<![\w$.])(?:add|own|plus\d*|reprise|PX)\(", suite): ids += re.findall(r'"([a-z0-9_]+)"', liste)
+    return list(dict.fromkeys(ids))
 
 
 def main():
@@ -95,7 +103,7 @@ def main():
             connus += nn
             continue
         assert not re.search(r"^  let ", txt, re.M), "let de premier niveau dans un chapitre"
-        ids = list(dict.fromkeys(REG_IDS.findall(txt)))
+        ids = ids_de(txt)
         titre = re.sub(r"^\s*/\* [=-]+ | [=-]+ \*/\s*$", "", part[0]).strip() if part[0].strip().startswith("/*") else "chapitre %d" % (j + 1)
         out += ["// @chapitre %s — %s" % (" ".join(ids), titre[:70].replace("—", "-")), "(function () {", "  if (typeof %s === \"undefined\") return;" % G,
                 "  const { %s, __reg } = %s;" % (", ".join(connus), G),

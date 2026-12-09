@@ -3011,6 +3011,24 @@ function frDefis(G) {
     return V("On " + (k < 1 ? "réduit" : "agrandit") + " " + pk(["un solide", "une boîte", "un aquarium"]) + " : toutes ses longueurs sont multipliées par " + M(N(k)) + ". Par quel nombre son volume est-il multiplié ?", v, "Les volumes sont multipliés par " + M("k^3 = " + N(k) + "^3 = " + N(v)) + ".", "volume-coef", [],
       [TR(k, "Les longueurs sont multipliées par k, le volume par k³."), TR(r6(k * k), "k² concerne les aires ; pour un volume, c'est k³."), TR(r6(3 * k), "k³ = k × k × k, pas 3 × k.")].filter((t) => t.v !== v)); };
 
+  /* 09.12 (/entretien, chapitres à la demande France ; tools/decoupe_fr.py, tools/poids.md) : outils communs aux chapitres
+     ci-dessous, chacun dans sa propre IIFE (marque « // @chapitre », build.py : chargé à la demande) ; registres des notions posés
+     à la fin de chaque chapitre (même texte qu'avant, sur la liste des notions du chapitre) ; liens et registres globaux après. */
+  const __reg = (__ks, __ts) => {
+    globalThis.PRETFR3 = (globalThis.PRETFR3 || []).concat(__ks.filter((id) => GEN[id]));
+    if (typeof UPFR !== "undefined" && UPFR[9]) for (const id of __ks) delete UPFR[9][id]; /* niveaux propres à la 3e : plus de niveau minimal relevé */
+    for (const id of __ks) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L3[id][lv]) continue; const f = () => NOFR3(id, lv); f.fr = [9]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
+    const getter = (O, id, v3) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
+      Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof3() ? v3 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
+    for (const id of __ts) { if (typeof TECH !== "undefined" && T3[id] && T3[id].length) getter(TECH, id, T3[id]); if (typeof COMPS !== "undefined" && C3[id]) getter(COMPS, id, C3[id]); }
+  };
+  globalThis.FRCH3 = { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, get CUR3() { return CUR3; }, set CUR3(v) { CUR3 = v; }, __reg };
+})();
+// @chapitre puiss fracops premiers divcrit fracsimp rac scicalc pctvar — Nombres et calculs
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* =================== Nombres et calculs =================== */
   /* ---------- puiss (3e.NC.01 : puissances d'exposants positifs ou négatifs pour simplifier l'écriture des produits) ---------- */
   const ecrireP3 = (lv) => () => { const t = pk(lv === 1 ? [0, 1] : [1, 2]), a = pk([2, 3, 5, 6, 7, 8]), n = ri(3, 6);
@@ -3092,6 +3110,14 @@ function frDefis(G) {
     3: [old("pctvar", 3, ["successives"]), old("pctvar", 3, ["avant-baisse"]), old("pctvar", 2, ["taux"]), old("pctvar", 2, ["quotidien"])] },
     [["Appliquer une évolution (coefficient multiplicateur)", ["hausse", "baisse", "quotidien", "coefficient"]], ["Taux d'évolution, évolutions successives", ["taux", "successives", "erreur", "coef-taux"]], ["Retrouver la valeur de départ", ["avant-*"]]],
     ["Hausse, baisse, coefficient multiplicateur (+ 5 % = × 1,05), × 0,8 = − 20 %, prix avant une hausse simple", "Taux d'évolution, prix avant une hausse, + 30 % puis − 30 %, salaire", "Évolutions successives, prix avant une baisse, taux, salaire"]);
+  Object.assign(FRCH3, { ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre autodnb — automatismes (autodnb)
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* ---------- automatismes (autodnb) ---------- */
   own("autodnb", { 1: [old("autodnb", 1, ["fractions", "puissances"]), old("autodnb", 1, ["pythagore", "evolution"]), old("autodnb", 2, ["equation"])],
     2: [old("autodnb", 2, ["developper", "equation"]), old("autodnb", 2, ["identite"]), old("autodnb", 2, ["proba"]), old("autodnb", 1, ["evolution"])],
@@ -3099,6 +3125,13 @@ function frDefis(G) {
     [["Calcul numérique (fractions, puissances, a² − b²)", ["fractions", "puissances", "fractions-puissances", "identite"]], ["Calcul littéral (développer, équation, image)", ["developper", "equation", "image"]], ["Grandeurs, évolutions, probabilités, Pythagore", ["pythagore", "evolution", "evolutions", "proba", "vitesse"]]],
     ["Fractions, puissances de 10, Pythagore, évolution, équation", "Développer, équation, 102² − 98², probabilité, évolution", "Vitesse, évolutions successives, image, fractions et puissances, développer"]);
 
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre distrib factor idrem parenth probeq eq1 eq2 eq2fact — Calcul littéral
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* =================== Calcul littéral =================== */
   /* 07.12 soir (décision 2 : (x + a)(x + b) = 68 % du niveau 1) : automatismes du brevet sur la double distributivité
      (coefficient d'un terme, QCM du bon développement) ; simple distributivité avec un facteur négatif et aire d'un rectangle */
@@ -3177,6 +3210,14 @@ function frDefis(G) {
     [["Équations x² = a (et (x − 3)² = 25)", ["direct", "direct-plus", "direct-frac", "carre-egal", "frac-coef"]], ["Factoriser pour se ramener à un produit nul", ["evidence", "evidence-frac", "facteur-commun"]], ["Différence de deux carrés = 0 ; choisir la méthode", ["diffcarres1", "carres-egaux", "methode"]]],
     ["x² = 49, x² + 1 = −24 (aucune solution), 4x² = 1, y² = 2y, x² − 36 = 0", "(x − 3)² = 25, 14t² + 35t = 0, choisir la méthode, x² − 36 = 0", "(x² − 58)/3 = 2, facteur commun, (5x − 13)² = (3x − 11)², (x − 3)² = 25"]);
 
+  Object.assign(FRCH3, { bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre diagr quartiles proba proba2 — Organisation et gestion de données, fonctions
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* =================== Organisation et gestion de données, fonctions =================== */
   /* ---------- diagr → histogrammes (3e.DP.01) ---------- */
   const HIST = [["l'âge auquel des personnes ont trouvé leur premier emploi", "Âge (ans)", 18, 4, "personnes"], ["la taille des élèves d'un collège", "Taille (cm)", 140, 10, "élèves"], ["la durée du trajet domicile–collège", "Durée (min)", 0, 10, "élèves"], ["la masse des pommes d'une récolte", "Masse (g)", 100, 20, "pommes"]];
@@ -3223,6 +3264,14 @@ function frDefis(G) {
     3: [old("proba2", 3, ["cartes"]), old("proba2", 2, ["sans-remise"]), old("proba2", 2, ["independantes"]), urne2(3), old("proba2", 1, ["contraire-sac"])] },
     [["Événement contraire, somme des probabilités", ["contraire", "contraire-sac", "loi"]], ["Deux épreuves (tableau à double entrée)", ["independantes", "deux-chemins", "sans-remise", "urne-remise", "deux-enfants"]], ["Dénombrer des issues (jeu de cartes)", ["cartes"]]],
     ["Contraire, loi d'une roue, deux tirages avec remise, deux enfants", "Dé puis pièce, avec et sans remise, urne (tableau)", "Jeu de 32 cartes, sans remise, deux épreuves, contraire"]);
+  Object.assign(FRCH3, { HIST, histo, enfants, urne2, stab, freqEst });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre fimg affine linfn modaff tabval lectgraph ratio — fonctions (3e.PF.01–13)
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, HIST, histo, enfants, urne2, stab, freqEst, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* ---------- fonctions (3e.PF.01–13) ---------- */
   const notation = (lv) => () => { const g = pk(["f", "g", "h"]), a = ri(-6, 9) || 3, b = ri(-20, 30) || 15, t = pk([0, 1]), A = M(a), B = M(b), G = M(g);
     const opts = t === 0 ? [[B + " est l'image de " + A + " par " + G, true], [A + " est l'image de " + B + " par " + G, false, "L'image est le résultat, à droite du signe égal."], [B + " est un antécédent de " + A + " par " + G, false, "Un antécédent est le nombre entre parenthèses."]]
@@ -3274,6 +3323,14 @@ function frDefis(G) {
     3: [old("ratio", 3, ["ecart"]), old("ratio", 3, ["melange"]), old("ratio", 3, ["fraction"]), old("ratio", 2, ["trois"])] },
     [["Écrire, simplifier un ratio ; recette", ["simplifier", "recette", "melange"]], ["Partager selon un ratio (deux ou trois parts)", ["partage", "trois", "ages"]], ["Une part, un écart ou une fraction connus", ["partconnue", "ecart", "fraction"]]],
     ["Recette, partager 210 € selon 2 : 5, simplifier 12 : 42, une part connue", "Une part connue, gain partagé, trois parts, ratio simplifié", "Écart entre deux parts, mélange de peinture, fraction d'un total, trois parts"]);
+  Object.assign(FRCH3, { notation, antEq, antProd, aireFn, allure, linea, phen });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre prop gquot ucomp valnum pow9 relrep pct sci pyth reduire echelle statfreq progcalc structexpr cos4e thales4e fracadd automat litelab — prop, gquot, ucomp : grandeurs (3e.PF.03, GM.03–05)
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, HIST, histo, enfants, urne2, stab, freqEst, notation, antEq, antProd, aireFn, allure, linea, phen, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* ---------- prop, gquot, ucomp : grandeurs (3e.PF.03, GM.03–05) ---------- */
   const propGeo = () => { const t = pk([0, 1, 2]);
     if (t === 0) return choose("Le périmètre d'un cercle est-il proportionnel à son rayon ?", [["Oui : " + M("P = 2\\pi r") + ", coefficient " + M("2\\pi"), true], ["Non, car " + M("\\pi") + " n'est pas un nombre décimal", false, "Le coefficient peut être un nombre quelconque."], ["Non : quand le rayon double, le périmètre quadruple", false, "C'est l'aire qui est multipliée par 4."]], "Le périmètre se calcule en multipliant le rayon par " + M("2\\pi") + " : c'est une situation de proportionnalité.", "prop-geo");
@@ -3319,7 +3376,7 @@ function frDefis(G) {
   reprise("ucomp", { 1: [uniteRes(1)], 2: [reaction, uniteRes(2), errConv], 3: [reaction, uniteRes(3)] }, [["Distance parcourue (km/h → m/s)", ["reaction"]], ["Unité d'un résultat (cohérence des unités)", ["unite-resultat"]]]);
   reprise("valnum"); reprise("pow9"); reprise("relrep"); reprise("pct"); reprise("sci"); reprise("pyth"); reprise("reduire"); reprise("echelle"); reprise("statfreq"); reprise("progcalc"); reprise("structexpr"); reprise("cos4e"); reprise("thales4e"); reprise("fracadd");
   /* 07.12 soir (décision 4) : Yohaku de 3e (décimaux relatifs, fractions, expressions littérales), un tirage sur 5 environ */
-  const fourNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR4("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(CUR3 || "automat", q)) return q; } return null; };
+  const fourNo = (lv) => () => { for (let t = 0; t < 40; t++) { const q = NOFR4("automat", lv); if (q && !/^yohaku/.test(q.ctx || "") && okId(FRCH3.CUR3 || "automat", q)) return q; } return null; };
   const yo3 = (lv) => () => lv === 1 ? YOHAKU({ n: 2, op: "+", den: 10, dec: true, ctx: "yohaku-decimaux", val: () => { let x; do x = ri(-99, 99); while (x % 10 === 0); return x; }, ok: (vs) => vs.some((x) => x < 0) && vs.some((x) => x > 0) })
     : lv === 2 ? YOHAKU({ n: 2, op: "+", den: 12, ctx: "yohaku-fractions", val: () => { let x; do x = ri(-23, 23); while (x % 12 === 0); return x; }, ok: (vs) => new Set(vs.map((x) => 12 / gcd(Math.abs(x), 12))).size >= 3 })
     : YOHAKU({ n: 2, op: "+", lin: true, ctx: "yohaku-expressions", val: () => { let a; do a = ri(-5, 5); while (!a); return [a, ri(-9, 9)]; } });
@@ -3328,6 +3385,14 @@ function frDefis(G) {
   const fnAire = () => { const P = pk([20, 24, 30, 36]), h = P / 2; return QE("Complète : l'aire d'un rectangle de périmètre " + M(P + U("cm")) + " dont un côté a pour longueur " + M("x") + " est donnée par " + M("A(x) = \\ldots") + ". Écris " + M("A(x)") + ".", "x*(" + h + "-x)", "L'autre côté mesure " + M(h + " - x") + " : " + M("A(x) = x(" + h + " - x)") + ".", "fonction-aire"); };
   reprise("litelab", { 2: [fnAire], 3: [fnAire] }, [["Exprimer une grandeur en fonction de x (aire d'un rectangle)", ["fonction-aire"]]]);
 
+  Object.assign(FRCH3, { propGeo, debit1, reaction, uniteRes, errConv, fourNo, yo3, fnAire });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre volcone volcomp solides agrand repere rotation simil trigo thales thalesrec — Grandeurs et mesures, espace et géométrie
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, HIST, histo, enfants, urne2, stab, freqEst, notation, antEq, antProd, aireFn, allure, linea, phen, propGeo, debit1, reaction, uniteRes, errConv, fourNo, yo3, fnAire, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* =================== Grandeurs et mesures, espace et géométrie =================== */
   reprise("volcone", { 1: [old("volcone", 1, ["boule", "sphere-boule"]), old("volcone", 1, ["revolution", "revol-diametre"])], 2: [old("volcone", 2, ["demiboule"]), old("volcone", 2, ["section-forme", "section-rayon"]), old("volcone", 3, ["boule", "boule3"])], 3: [old("volcone", 3, ["boule3"]), old("volcone", 3, ["section-distance"]), old("volcone", 2, ["demiboule"]), old("volcone", 3, ["coupe-axiale"])] },
     [["Volume d'une boule, d'une demi-boule (3e)", ["boule", "boule3", "sphere", "sphere-boule", "demiboule"]], ["Sections planes d'une boule, d'un cylindre, d'un cône", ["section-*", "coupe-axiale"]]],
@@ -3391,6 +3456,14 @@ function frDefis(G) {
     2: [old("thalesrec", 2, ["contraposee"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"])],
     3: [old("thalesrec", 3, ["papillon-BC"]), old("thalesrec", 3, ["compter-decimaux"]), old("thalesrec", 3, ["EC"]), old("thalesrec", 3, ["prouver-calculer"])] }, TR3, COMPS.thalesrec);
 
+  Object.assign(FRCH3, { paveEv, boulesBoite, section3, VILLES, sphere3, rotPoly, rotCons, nommer, TH, TR3 });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre prio rel fracmul monomes pythrec carres eqfrac racenc pythfig ordgr utemps multdiv fracrep decread deccomp angtype volpave vol uvol ulong uaire tradexpr tabform5 symetries reladd quadri proptab proba6 perim motifs mediatrice hauteurs5 fractout filtre6 eqverif empil decprob decmul decdiv decarr decadd dec10 cercle6 bissec6 angtri aire3 aire2 aire1 — 07.12 (/contenu, enrichissement France collège) : notions de 4e et de 
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, HIST, histo, enfants, urne2, stab, freqEst, notation, antEq, antProd, aireFn, allure, linea, phen, propGeo, debit1, reaction, uniteRes, errConv, fourNo, yo3, fnAire, paveEv, boulesBoite, section3, VILLES, sphere3, rotPoly, rotCons, nommer, TH, TR3, __reg } = FRCH3;
+  const __L0 = new Set(Object.keys(L3)), __T0 = new Set(Object.keys(T3));
   /* ---------- 07.12 (/contenu, enrichissement France collège) : notions de 4e et de 5e reprises en 3e qui n'avaient pas de formes de
      3e (le tirage retombait sur 3 formes du générateur suisse, sans ctx) : niveau 1 de 3e = niveau 2 de 4e (ou de 5e), etc., et une
      forme de 3e par niveau là où l'attendu de 3e en demande une autre (brevet : priorités avec puissances, signe d'un produit,
@@ -3427,6 +3500,13 @@ function frDefis(G) {
   /* 07.12 (/contenu, enrichissement France collège) : notions des classes précédentes au catalogue de la 3e (remobilisation, prérequis) sans
      formes de la 3e : formes françaises reprises (niveau décalé, comme les autres reprises) au lieu du générateur suisse. */
   for (const id of ["ordgr", "utemps", "multdiv", "fracrep", "decread", "deccomp", "angtype", "volpave", "vol", "uvol", "ulong", "uaire", "tradexpr", "tabform5", "symetries", "reladd", "quadri", "proptab", "proba6", "perim", "motifs", "mediatrice", "hauteurs5", "fractout", "filtre6", "eqverif", "empil", "decprob", "decmul", "decdiv", "decarr", "decadd", "dec10", "cercle6", "bissec6", "angtri", "aire3", "aire2", "aire1"])/* 07.12 : vitesse, echelle6, symax, fracconv gardent le générateur (plus de contextes) */ if (GEN[id] && !L3[id]) reprise(id);
+  Object.assign(FRCH3, { prioErr, prioCarre, relSigne, fracFrac, monoAire, B3 });
+  __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));
+})();
+// @chapitre - — liens compétence → formes et registres globaux de la classe (au premier chargement)
+(function () {
+  if (typeof FRCH3 === "undefined") return;
+  const { r6, fS, QN, QR, QSet, GR, pk, ri, TR, gcd, lcm, N, NP, D, Fr, FrS, U, sh, fac, L3, T3, C3, prof3, voc3, PENTE, vocP, voc, C3q, HORS3, ST3, horsFR3, okId, add, pool, hit, old, gen, four, five, six, V, VF, VR, SO, choose, QE, T4, C4, T5, C5, T6, C6, L4has, L5has, reprise, own, rectDec3x, dblProd3x, lin3x, egalMono3x, carreSigne3x, kVol3x, ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple, bin, tri, coefDbl, qcmDev, rentable, eqTest3x, eqNeg3x, penseNombre3x, eqOwn, facteurCommun, HIST, histo, enfants, urne2, stab, freqEst, notation, antEq, antProd, aireFn, allure, linea, phen, propGeo, debit1, reaction, uniteRes, errConv, fourNo, yo3, fnAire, paveEv, boulesBoite, section3, VILLES, sphere3, rotPoly, rotCons, nommer, TH, TR3, prioErr, prioCarre, relSigne, fracFrac, monoAire, B3 } = FRCH3;
   /* ---------- liens compétence → formes, 3e (08.12, /contenu, vision par compétence, phase 1 France ; rapport
      tools/archive/contenu_competences_fr_08-12.md) : chaque attendu de 3e qui partage une notion avec un autre ne tire que les formes
      (ctx) qui le concernent (REF_FR.f) ; Q = notions ajoutées à un attendu. Les entrées de 3e déjà écrites dans src/ref_formes.js
@@ -3454,12 +3534,6 @@ function frDefis(G) {
   /* ---------- registres : niveaux de 3e (VARX), TECH et COMPS de 3e (accesseurs) ; notions retirées du catalogue de 3e ---------- */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 9: ["cercthales", "milieux", "ineq1", "vecgeo"] }); /* hors programme 2020 (tangente, droite des milieux, inéquations) ; vecteurs : programme 2026 de 3e (2028-2029) */
   globalThis.NOFR3 = (id, lv) => (L3[id] && L3[id][lv] ? L3[id][lv]() : null);
-  globalThis.PRETFR3 = (globalThis.PRETFR3 || []).concat(Object.keys(L3).filter((id) => GEN[id]));
-  if (typeof UPFR !== "undefined" && UPFR[9]) for (const id of Object.keys(L3)) delete UPFR[9][id]; /* niveaux propres à la 3e : plus de niveau minimal relevé */
-  for (const id of Object.keys(L3)) { if (!GEN[id]) continue; for (const lv of [1, 2, 3]) { if (!L3[id][lv]) continue; const f = () => NOFR3(id, lv); f.fr = [9]; f.co = []; /* f.co vide : jamais dans les réserves des autres classes */ f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); } }
-  const getter = (O, id, v3) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-    Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof3() ? v3 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
-  for (const id of Object.keys(T3)) { if (typeof TECH !== "undefined" && T3[id] && T3[id].length) getter(TECH, id, T3[id]); if (typeof COMPS !== "undefined" && C3[id]) getter(COMPS, id, C3[id]); }
 })();
 /* 04.12 après-midi (/contenu, restes du collège français) : défis (niveau 4) de 3e pour fimg et lectgraph, type brevet (3e.PF.05–07 :
    notation f(x), image, antécédent, lecture graphique ; ni composée, ni forme canonique, ni inéquation). Les défis existants de
