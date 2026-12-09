@@ -25,15 +25,13 @@ try {
       const tl = Object.keys(Engine.themeLevels(st)).map((k) => Engine.themeLabel(k, p)); ok(tl.length && !tl.some((t) => !t || /undefined/.test(t) || per(t)), l + " : point de départ " + tl.join(" | "));
       /* 07.12 nuit (testeur lycée FR) : en 2nde–Tle, des chapitres du lycée, pas seulement « Collège · … » */
       if (p.system === "FR" && p.grade >= 10) ok(tl.some((t) => !/^Collège · /.test(t)), l + " : point de départ du lycée tout en Collège · " + tl.join(" | ")); }
-    /* carte de progression */
+    /* 09.12 (Ma progression remplace la carte de progression) : chapitres de la classe (nowChapters), jamais un domaine du PER */
     state = Engine.newState({ ...p, track: p.track || "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
-    app.innerHTML = themeMapCard();
-    const rows = [...app.querySelectorAll(".spread.small b")].map((b) => b.textContent);
-    ok(rows.length && !rows.some((t) => PER.test(t) && !(p.system === "FR" && /Grandeurs et mesures$/.test(t))), l + " : carte de progression " + rows.join(" | "));
+    const rows = progChapters().map((c) => c.label);
+    ok(rows.length && !rows.some((t) => PER.test(t) && !(p.system === "FR" && /Grandeurs et mesures$/.test(t))), l + " : Ma progression " + rows.join(" | "));
   }
   state = Engine.newState({ system: "CH", grade: 10, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
-  app.innerHTML = themeMapCard();
-  ok([...app.querySelectorAll(".spread.small b")].some((b) => PER.test(b.textContent)), "CO : la carte garde les domaines du PER");
+  ok(JSON.stringify(progChapters().slice(0, nowChapters().length).map((c) => c.label)) === JSON.stringify(nowChapters().map((c) => c.label)), "CO : Ma progression = chapitres de « En ce moment » (09.12, plus les domaines du PER)");
   /* 25.11 soir : profil France → présentation française (séparation complète), jamais « Collège de Lyon » */
   state = Engine.newState({ system: "FR", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(state);
   history.replaceState(null, "", "#enseignants"); presentRoute(); frDom(app);

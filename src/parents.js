@@ -57,7 +57,7 @@ const Parents = {
     for (const [cid, r] of Object.entries(s.comps || {})) { const id = cid.split(":")[0]; if (r && r.last && r.last >= lim && r.last <= t && !ids.includes(id) && this.label(id)) ids.push(id); }
     const now = (s.now && Array.isArray(s.now.ids) ? s.now.ids : []).filter((id) => this.label(id));
     let fete = null;
-    if (w.cons.length) fete = { ic: "🏅", txt: "Une notion maîtrisée : <b>" + esc(this.label(w.cons[0]) || "") + "</b>" + (w.cons.length > 1 ? " (et " + (w.cons.length - 1) + " autre" + (w.cons.length > 2 ? "s" : "") + ")" : "") + "." };
+    if (w.cons.length) fete = { ic: "🏅", txt: "Consolidé cette semaine : <b>" + esc(this.label(w.cons[0]) || "") + "</b>" + (w.cons.length > 1 ? " (et " + (w.cons.length - 1) + " autre" + (w.cons.length > 2 ? "s" : "") + ")" : "") + "." };
     else if (w.fixed) fete = { ic: "✨", txt: w.fixed > 1 ? w.fixed + " pépites polies : des erreurs réussies à nouveau du premier coup." : "Une pépite polie : une erreur réussie à nouveau du premier coup." };
     else if (w.ups.length) fete = { ic: "📈", txt: "Un progrès en <b>" + esc(w.ups[0].label) + "</b>." };
     else if (w.days) fete = { ic: "💪", txt: w.days + " jour" + (w.days > 1 ? "s" : "") + " de pratique : c'est l'effort qui compte." };

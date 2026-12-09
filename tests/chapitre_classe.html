@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Chapitre « En ce moment en classe » servi en priorité ; revue des élèves joués du 26.11, 4e passage.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11, decoupage (09.12).
+     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11, decoupage (09.12), progression (09.12, Ma progression).
      Une seule section : chapitre_classe.html#section=chapitre_classe -->
 <body><main id="app"></main>
 <script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
@@ -265,6 +265,73 @@ try {
   log.push(P.length + " classes, " + nCh + " chapitres de l'année, " + nRep + " reprises au programme, plus gros : " + big[1] + " (" + big[0] + ")");
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok découpage des chapitres : " + log.join(" | ");
+});
+Lot.section("progression", { html: `<main id="app"></main><pre id="out">en cours</pre>`, attente: 60000 }, function () {
+/* 09.12 (décision de l'enseignant : « même moi je m'y perds » ; agent /app, « Ma progression ») : UNE structure partout,
+   chapitres → « Je sais… » → questions. Pour 11e CO, 1re Collège, MP 1re, 3e et 2nde France :
+   1. « Ma progression » a EXACTEMENT les chapitres de « En ce moment » (nowChapters : mêmes libellés, même ordre) ;
+      ceux d'une autre année repliés en bas ; seul le chapitre « en ce moment » ouvert ;
+   2. 4 états seulement, en toutes lettres (à découvrir · en cours · automatisme acquis · consolidé), aucun ancien nom visible
+      (maîtrisé, en route, à travailler, pas encore essayé, carte de progression, Mes compétences, exercice type) ;
+   3. en-tête « N / M consolidés cette année » = lignes distinctes des chapitres de l'année ;
+   4. « Préparer mon évaluation » d'un chapitre → ce chapitre coché ; enregistré : notions du chapitre dans l'ordre du chapitre ;
+      la grille du Jour J reprend les mêmes « Je sais… » (mêmes libellés, même ordre que Ma progression) ;
+   5. une réponse au test rapide met à jour l'état visible (à découvrir → en cours ; un échec retire « consolidé ») ;
+   6. référentiel officiel rangé par chapitre, rien de perdu : chaque compétence de l'année est dans un chapitre ou dans
+      « Autres … du programme » ; séparation France / romand (niveaux de maîtrise / notes 1–6). */
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, log = [];
+const ETATS = ["à découvrir", "en cours", "automatisme acquis", "consolidé"], OLDW = /maîtrisée?s?\b|\ben route\b|à travailler|pas encore essayé|carte de progression|Mes compétences|exercices? types?/i;
+try {
+  const P = [["11e CO", { system: "CH", grade: 11, track: "college" }], ["1re Collège", { system: "CH", grade: 12, track: "college" }], ["MP 1re", { system: "CH", grade: 12, track: "mp" }], ["3e FR", { system: "FR", grade: 9, track: "college" }], ["2nde FR", { system: "FR", grade: 10, track: "college" }]];
+  for (const [nom, pr] of P) {
+    state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
+    const NC = nowChapters(), c0 = NC.find((c) => !chOlder(c)); Engine.setNow(state, c0.ids.slice(0, 2)); save();
+    const PC = progChapters();
+    ok(JSON.stringify(PC.slice(0, NC.length).map((c) => c.label)) === JSON.stringify(NC.map((c) => c.label)), nom + " : chapitres ≠ nowChapters");
+    ok(PC.every((c, i) => i < NC.length ? c.older === chOlder(NC[i]) : c.older), nom + " : années précédentes mal rangées");
+    screenProgress();
+    const year = PC.filter((c) => !c.older), top = [...app.querySelectorAll(".pg-ch")].filter((d) => !d.closest(".pg-olds"));
+    ok(JSON.stringify(top.map((d) => d.querySelector(".pg-h b").textContent)) === JSON.stringify(year.map((c) => c.label)), nom + " : chapitres affichés ≠ chapitres de l'année");
+    ok(top.filter((d) => d.open).length === 1 && top.find((d) => d.open).querySelector(".pg-h b").textContent === c0.label, nom + " : seul le chapitre en ce moment est ouvert");
+    ok(!PC.some((c) => c.older) || !!app.querySelector("details.pg-olds:not([open])"), nom + " : années précédentes repliées");
+    app.querySelectorAll("details").forEach((d) => (d.open = true));
+    const et = [...app.querySelectorAll(".etat")].map((e) => e.textContent);
+    ok(et.length && et.every((t) => ETATS.includes(t)), nom + " : état hors des 4 : " + et.filter((t) => !ETATS.includes(t)).slice(0, 3));
+    /* badges (noms « Notion maîtrisée »… : à soumettre à l'enseignant) hors du contrôle du vocabulaire */
+    const T = app.innerText, TB = [...app.querySelectorAll(".bdg-sec")].reduce((x, b) => x.replace(b.innerText, ""), T); ok(!OLDW.test(TB), nom + " : ancien nom visible : " + (TB.match(OLDW) || [])[0]);
+    const t = progCount(year); ok(new RegExp("\\b" + t.cons + " / " + t.n + " consolidés cette année").test(T), nom + " : en-tête N / M");
+    const fr = pr.system === "FR";
+    ok(fr ? !/note de 1 à 6/.test(T) && /maîtrise/.test(T) : /note de 1 à 6/.test(T) && !/niveau de maîtrise/.test(T), nom + " : vocabulaire du système");
+    /* 6. référentiel rangé par chapitre, rien de perdu */
+    const shown = new Set([...app.querySelectorAll(".js-code, .rcomp [title]")].map((e) => e.getAttribute("title") || e.textContent));
+    const L = Referentiel.of(state.profile) ? Referentiel.list(state.profile) : [] /* MP 1re : pas de référentiel */, miss = L.filter((r) => !shown.has(r.code)).map((r) => r.code);
+    ok(!miss.length, nom + " : compétences de l'année absentes de Ma progression : " + miss.slice(0, 5).join(" "));
+    /* 4. Préparer mon évaluation → Jour J, mêmes « Je sais… » dans le même ordre */
+    const ch = year.find((c) => c.rows.length >= 3) || year[0];
+    screenPrep(ch.ids);
+    const chk = [...app.querySelectorAll(".check input:checked")].map((i) => i.value);
+    ok(chk.length === ch.ids.length && ch.ids.every((id) => chk.includes(id)), nom + " : chapitre pas coché dans « Je prépare »");
+    document.getElementById("pdate").value = addDays(day(), 7); document.getElementById("save").click();
+    ok(Engine.prepActive(state) && JSON.stringify(state.prep.ids) === JSON.stringify(ch.ids), nom + " : notions de l'évaluation ≠ chapitre (ordre)");
+    const A = atState(), js = jsRows(ch.ids), pos = new Map(js.map((r, i) => [r.cid, i]));
+    const lab = new Map(js.map((r) => [r.cid, jjLabel(r)]));
+    ok(A.all.every((r) => pos.has(r.cid) && lab.get(r.cid) === jjLabel(r)), nom + " : ligne du Jour J absente de Ma progression ou autre libellé : " + A.all.filter((r) => !pos.has(r.cid)).map((r) => r.cid).slice(0, 3));
+    const ord = A.rows.map((r) => pos.get(r.cid)); ok(ord.every((x, i) => !i || x > ord[i - 1]), nom + " : grille du Jour J pas dans l'ordre de Ma progression : " + ord.join(","));
+    screenQcm(); const tx = (h) => { const e = document.createElement("div"); e.innerHTML = h; e.querySelectorAll(".at-m").forEach((x) => x.remove()); return e.textContent.replace(/\s+/g, " ").trim(); }; /* texte (mise en forme du rendu : nobr, détails) */
+    const gl = [...app.querySelectorAll(".at-row:not(.at-head) .at-l")].map((e) => tx(e.innerHTML));
+    ok(JSON.stringify(gl) === JSON.stringify(A.rows.map((r) => tx(jjLabel(r)))), nom + " : grille affichée ≠ lignes : " + gl.find((g, i) => g !== tx(jjLabel(A.rows[i] || {}))) + " ≠ " + ((A.rows[gl.findIndex((g, i) => g !== tx(jjLabel(A.rows[i] || {})))] || {}).label) + " (" + gl.length + "/" + A.rows.length + ")");
+    /* 5. test rapide → état visible */
+    const r0 = A.rows.find((r) => jsEtat(r) === "dec");
+    if (r0) { const id = jsIds(r0)[0], q = Engine.make(state, id, 1); Engine.recordTest(state, id, 1, 1, q); ok(jsEtat(r0, [id]) === "cours", nom + " : réussite au test rapide, état pas « en cours »"); }
+    const r1 = A.rows[0], id1 = jsIds(r1)[0], s1 = state.notions[id1];
+    Object.assign(s1, { seen: 4, m: 0.9, att: [[addDays(day(), -3), 1, 1], [addDays(day(), -2), 2, 1], [addDays(day(), -1), 2, 1]] });
+    ok(nEtat(s1) === "cons", nom + " : préparation consolidée");
+    Engine.recordTest(state, id1, 1, 0, Engine.make(state, id1, 1)); ok(nEtat(s1) === "cours", nom + " : échec au test rapide, toujours « consolidé »");
+    screenProgress(ch.label); ok(!!app.querySelector(".pg-ch[open]") && app.querySelector(".pg-ch[open] .pg-h b").textContent === ch.label, nom + " : retour sur le chapitre");
+    log.push(nom + " " + year.length + " chap., " + t.n + " « Je sais… », Jour J " + A.all.length + " lignes");
+  }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok Ma progression : " + log.join(" | ");
 });
 Lot.lance();
 </script>

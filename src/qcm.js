@@ -269,7 +269,7 @@ function atAll(ids) {
 function atLatest(A) { const o = {}; (A.runs || []).forEach((r, i) => { for (const c in r.r) o[c] = { v: r.r[c], i }; }); return o; }
 function atPick(A, ids) {
   const all = A.all, max = Math.max(AT_MAX, ids.length);
-  if (all.length <= max) return all.slice();
+  if (all.length <= max) return jjSort(all, ids); /* 09.12 : ordre de Ma progression */
   const L = atLatest(A), tier = (r) => (!L[r.cid] ? 0 : L[r.cid].v === 0 ? 1 : (A.avant[r.cid] ?? 2) < 2 ? 2 : 3);
   const seq = [];
   for (let k = 0; k < 4; k++) {
@@ -278,19 +278,27 @@ function atPick(A, ids) {
     T.forEach((r) => (byId[r.id] = byId[r.id] || []).push(r));
     for (let j = 0; T.length && seq.length < all.length; j++) { let any = false; for (const id of ids) { const r = (byId[id] || [])[j]; if (r) { seq.push(r); any = true; } } if (!any) break; }
   }
-  return seq.slice(0, max).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || a.o - b.o);
+  return jjSort(seq.slice(0, max), ids);
 }
+/* 09.12 (décision de l'enseignant : la grille du Jour J reprend EXACTEMENT les « Je sais… » de « Ma progression », mêmes libellés,
+   même ordre) : lignes rangées dans l'ordre des chapitres et des « Je sais… » (jjPer : notions dans l'ordre, puis les lignes de
+   chaque notion), au lieu de l'ordre de sélection (base, la plus exigeante, le reste). */
+function jjSort(L, ids) { const K = new Map(); jjPer(ids).flat().forEach((r, i) => K.has(r.cid) || K.set(r.cid, i)); /* première place (comme jsRows) */ const k = (r) => (K.has(r.cid) ? K.get(r.cid) : 1e6 + (r.o || 0)); return L.slice().sort((a, b) => k(a) - k(b)); }
+/* même évaluation (mêmes notions, dans n'importe quel ordre : les notions sont rangées par chapitre depuis le 09.12) */
+const jjSame = (key, ids) => typeof key === "string" && key.split(",").sort().join() === ids.slice().sort().join();
 function atRows(ids) { return atPick({ all: atAll(ids), runs: [], avant: {} }, ids); }
 // Lignes du chapitre pas encore passées par un test rapide.
 const atUntested = (A) => { const L = atLatest(A); return (A.all || []).filter((r) => !L[r.cid]); };
 function atState() {
   const key = state.prep.ids.join();
+  if (state.autotest && state.autotest.key !== key && jjSame(state.autotest.key, state.prep.ids)) state.autotest.key = key; /* 09.12 : notions rangées autrement, grille gardée */
   if (!state.autotest || state.autotest.key !== key || (state.autotest.v || 1) !== JJ_V) { const all = atAll(state.prep.ids); state.autotest = { key, v: JJ_V, all, rows: null, avant: {}, runs: [] }; }
   /* 26.11 : autoévaluation reprise d'un code de sauvegarde (Avant et tests rapides seulement) : lignes reconstruites ici.
      29.11 : grille d'avant la rotation (sans « all ») : toutes les lignes reconstruites, les lignes en cours gardées. */
   const A = state.autotest;
   if (!Array.isArray(A.all)) A.all = atAll(state.prep.ids);
   if (!Array.isArray(A.rows)) A.rows = atPick(A, state.prep.ids);
+  else if (!A.ord) { A.rows = jjSort(A.rows, state.prep.ids); A.ord = 1; } /* 09.12 : grille d'avant, remise dans l'ordre de Ma progression */
   return A;
 }
 const AT_SYM = { 2: "✓", 1: "~", 0: "✗" };
@@ -300,8 +308,8 @@ function screenQcm() {
   if (!Engine.prepActive(state)) return screenHome();
   const A = atState();
   if (A.rows.length < 2) {
-    h(`${brand}<div class="eyebrow">Autoévaluation</div><h2>Pas de test rapide pour ces notions</h2>
-    <p class="muted">Les notions de ton évaluation se prêtent mal aux questions à choix. Fais plutôt le sujet de préparation ou une révision ciblée.</p>
+    h(`${brand}<div class="eyebrow">Autoévaluation</div><h2>Pas de test rapide pour cette évaluation</h2>
+    <p class="muted">Ce que demande ton évaluation se prête mal aux questions à choix. Fais plutôt le sujet de préparation ou une révision ciblée.</p>
     <button class="btn-primary btn-big" id="back">Retour</button>`);
     document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
     return;
@@ -310,10 +318,10 @@ function screenQcm() {
   if (A.runs.length && all()) return atGrid();
   const nxt = A.runs.length > 0; // 29.11 : nouvelles lignes de la rotation, à cocher avant le test rapide suivant
   h(`${brand}<div class="eyebrow">Je prépare mon évaluation · ${nxt ? "test rapide suivant" : "étape 1 sur 2"}</div><h2>Autoévaluation</h2>
-  <p class="small muted">${nxt ? "D'autres compétences de ton évaluation. " : ""}Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
+  <p class="small muted">${nxt ? "D'autres lignes de ton évaluation. " : ""}Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
   <div class="card flat at-grid"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c" style="width:auto">✓ oui · ~ à peu près · ✗ pas encore</span></div>${A.rows.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}</span>
     <div class="seg at-seg" data-cid="${r.cid}">${[2, 1, 0].map((v) => `<button type="button" data-v="${v}" aria-pressed="${A.avant[r.cid] === v}" aria-label="${["pas encore", "à peu près", "je sais faire"][v]}">${AT_SYM[v]}</button>`).join("")}</div></div>`).join("")}</div>
-  ${A.all.length > A.rows.length ? `<p class="small muted">${A.rows.length} lignes sur les ${A.all.length} compétences de ton évaluation : les autres passeront aux tests rapides suivants.</p>` : ""}
+  ${A.all.length > A.rows.length ? `<p class="small muted">${A.rows.length} lignes sur ${A.all.length} : les autres « Je sais… » de ton évaluation passeront aux tests rapides suivants.</p>` : ""}
   <p class="small muted" id="aterr"></p>
   <button class="btn-primary btn-big" id="atgo">Commencer le test rapide (${A.rows.length} questions)</button>
   <button class="btn-ghost" id="back">Retour</button>`);
@@ -346,7 +354,7 @@ function atTest() {
       if (!q) { i++; return show(i); }
       (A.lvs = A.lvs || {})[row.cid] = q.d; (A.qid = A.qid || {})[row.cid] = q.id || row.id;
       return renderQuestion(q, { eyebrow: head(i, row.label), single: true, track: "autotest",
-        onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, q.id || row.id, q.d, res[row.cid]); save(); },
+        onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordTest(state, q.id || row.id, q.d, res[row.cid], q); save(); }, /* 09.12 : met à jour l'état du « Je sais… » (Ma progression) */
         onNext: () => show(i + 1) });
     }
     const { row, it } = items[i], q = it.q, pct = Math.round((i / items.length) * 100);
@@ -366,7 +374,7 @@ function atTest() {
       if (!c.ok) b.classList.add("qcm-bad");
       res[row.cid] = c.ok ? 1 : 0;
       if (S) { S.issue = c.ok ? "ok1" : "faux"; S.essais = 1; S.sec = sigSec(S); if (!c.ok) S.rep1 = c.f.slice(0, 20); }
-      Engine.recordComp(state, it.id || row.id, it.d, res[row.cid]); save();
+      Engine.recordTest(state, it.id || row.id, it.d, res[row.cid], q); save(); /* 09.12 : état du « Je sais… » mis à jour */
       if (typeof buzz === "function") buzz(c.ok);
       if (c.ok) burst();
       const fb = document.getElementById("fb");
@@ -387,7 +395,7 @@ function atTest() {
 function atGrid(fresh) {
   const A = atState(), F = {}, Lst = {}, N = {};
   A.runs.forEach((run) => { for (const c in run.r) { if (!(c in F)) F[c] = run.r[c]; Lst[c] = run.r[c]; N[c] = (N[c] || 0) + 1; } });
-  const shown = A.all.filter((r) => r.cid in F || A.rows.some((x) => x.cid === r.cid)), last = shown.some((r) => N[r.cid] > 1), cur = Lst;
+  const shown = jjSort(A.all.filter((r) => r.cid in F || A.rows.some((x) => x.cid === r.cid)), state.prep.ids), last = shown.some((r) => N[r.cid] > 1), cur = Lst;
   const lastRun = A.runs.length ? A.runs[A.runs.length - 1].r : {}, untested = atUntested(A);
   const msg = (r) => {
     const av = A.avant[r.cid], v = cur[r.cid];
@@ -402,17 +410,19 @@ function atGrid(fresh) {
   const base = fresh ? A.rows.filter((r) => r.cid in lastRun) : shown.filter((r) => r.cid in cur), val = (r) => (fresh ? lastRun[r.cid] : cur[r.cid]);
   const weak = shown.filter((r) => cur[r.cid] === 0), ok = base.filter((r) => val(r) === 1).length, n = base.length;
   const surprise = base.filter((r) => val(r) === 0 && A.avant[r.cid] === 2).length;
-  h(`${brand}<div class="eyebrow">Autoévaluation · ${last ? "avant / après" : "ta grille"}</div><h2>${fresh ? (ok === n ? "Tout juste !" : ok >= n / 2 ? "Ta grille est remplie" : "Tu sais maintenant quoi réviser") : "Ta grille"}</h2>
+  h(`${brand}<div class="eyebrow">Autoévaluation · ${last ? "avant / après" : "ta grille"}</div><h2>${fresh ? (ok === n ? "Tout juste !" : ok >= n / 2 ? "Ta grille est remplie" : "Tu sais où progresser") : "Ta grille"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Avant</span><span class="at-c">${last ? "1er test" : "Test"}</span>${last ? '<span class="at-c">Après</span>' : ""}</div>
   ${shown.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(F[r.cid] === 1 ? 2 : F[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(N[r.cid] > 1 ? (Lst[r.cid] === 1 ? 2 : 0) : undefined)}</span>` : ""}</div>`).join("")}</div>
   <div class="card stack"><p><b>${ok}</b> juste${ok > 1 ? "s" : ""} sur ${n}${surprise ? ` · <b>${surprise}</b> surprise${surprise > 1 ? "s" : ""} (tu pensais savoir)` : ""}</p>
-  ${untested.length ? `<p class="small at-left"><b>${untested.length} compétence${untested.length > 1 ? "s" : ""} de ton évaluation pas encore testée${untested.length > 1 ? "s" : ""}</b> : refais un test rapide avant le jour J pour qu'elles passent aussi.</p>` : ""}
-  <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + ddmm(A.runs[0].date) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les compétences à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
-  ${weak.length ? `<div class="card flat stack"><h3>À revoir${surprise ? " (en priorité les ⚠️)" : ""}</h3>${[...new Set(weak.map((r) => r.id))].map((id) => `<div class="spread"><span class="small">${nLabel(id)}</span>${LESSONS[id] ? `<button type="button" class="btn-ghost small atles" data-id="${id}">📖 Leçon</button>` : ""}</div>`).join("")}
-    <button class="btn-primary" id="rev">Réviser ces compétences maintenant</button></div>` : ""}
-  <div class="row"><button class="btn-primary" id="again">${untested.length ? "Test rapide suivant (" + Math.min(untested.length, Math.max(AT_MAX, state.prep.ids.length)) + " autres compétences)" : "Refaire le test rapide"}</button><button class="btn-ghost" id="home">Retour</button></div>
-  <button class="btn-ghost small" id="reset">Recommencer l'autoévaluation (nouvelle colonne Avant)</button>`);
+  ${untested.length ? `<p class="small at-left"><b>${untested.length} ligne${untested.length > 1 ? "s" : ""} « Je sais… » de ton évaluation pas encore testée${untested.length > 1 ? "s" : ""}</b> : refais un test rapide avant le jour J pour qu'elles passent aussi.</p>` : ""}
+  <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + ddmm(A.runs[0].date) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les lignes à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
+  ${weak.length ? `<div class="card flat stack"><h3>Pour aller plus loin${surprise ? " (d'abord les ⚠️)" : ""}</h3>${[...new Set(weak.map((r) => r.id))].map((id) => `<div class="spread"><span class="small">${nLabel(id)}</span>${LESSONS[id] ? `<button type="button" class="btn-ghost small atles" data-id="${id}">📖 Leçon</button>` : ""}</div>`).join("")}
+    <button class="btn-primary" id="rev">Réviser ces lignes maintenant</button></div>` : ""}
+  <div class="row"><button class="btn-primary" id="again">${untested.length ? "Test rapide suivant (" + Math.min(untested.length, Math.max(AT_MAX, state.prep.ids.length)) + " autres lignes)" : "Refaire le test rapide"}</button><button class="btn-ghost" id="home">Retour</button></div>
+  <button class="btn-ghost small" id="reset">Recommencer l'autoévaluation (nouvelle colonne Avant)</button>
+  ${typeof screenProgress === "function" ? '<button class="btn-ghost small" id="atprog">📈 Voir ces « Je sais… » dans Ma progression</button>' : ""}`);
   if (fresh && ok === n) burst();
+  { const pg = document.getElementById("atprog"); if (pg) pg.onclick = () => { const c = nowChapters().find((x) => state.prep.ids.some((id) => x.ids.includes(id))); screenProgress(c ? c.label : undefined); }; } /* 09.12 */
   app.querySelectorAll(".atles").forEach((b) => (b.onclick = () => screenLesson(b.dataset.id, () => atGrid(), true)));
   const rv = document.getElementById("rev");
   if (rv) rv.onclick = () => {
@@ -435,6 +445,7 @@ function atGrid(fresh) {
 const FT_SEC = 70; // durée estimée d'une question (secondes) ; 30.11 (revue des élèves Claude, n° 1) : 40 → 70 s, niveau 2–3 d'une vraie évaluation
 function ftState(fresh) {
   const key = state.prep.ids.join(), F = state.fullTest;
+  if (F && F.key !== key && jjSame(F.key, state.prep.ids)) F.key = key; /* 09.12 */
   if (!fresh && F && F.key === key && Array.isArray(F.rows) && (F.v || 1) === JJ_V) return F;
   /* dans l'ordre de l'évaluation (ordre du cours), puis l'ordre des lignes de chaque notion */
   const ids = state.prep.ids, per = jjPer(ids), pos = (r) => (per[ids.indexOf(r.id)] || []).findIndex((x) => x.cid === r.cid);
@@ -479,9 +490,9 @@ function screenFull(dayTask) {
   if (!Engine.prepActive(state)) return screenHome();
   const F = ftState(), n = F.rows.length, part = dayTask && n - F.i > FT_DAY ? FT_DAY : 0;
   if (F.done && F.i >= n) return ftGrid();
-  h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet ${state.prep.ids.length > 1 ? "de l'évaluation" : "de la notion"}</h2>
-  <div class="card stack"><p>${part ? `Aujourd'hui : <b>${part} questions</b> (le test en compte ${n}), <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.` : `${n} questions, <b>une par compétence</b> de ton évaluation, au niveau d'une vraie évaluation.`}</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
-  <p class="small muted">${part ? "La suite du test se fait quand tu veux, dans Jour J : tu reprendras à la question suivante." : "Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras là où tu en étais."} À faire une fois, quelques jours avant l'évaluation : il te dit tout ce qui reste à revoir.</p>
+  h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Test complet de l'évaluation</h2>
+  <div class="card stack"><p>${part ? `Aujourd'hui : <b>${part} questions</b> (le test en compte ${n}), <b>une par ligne « Je sais… »</b> de ton évaluation, au niveau d'une vraie évaluation.` : `${n} questions, <b>une par ligne « Je sais… »</b> de ton évaluation, au niveau d'une vraie évaluation.`}</p> <!-- 30.11 soir : plus d'estimation de temps (décision de l'enseignant : trop fluctuant entre élèves) -->
+  <p class="small muted">${part ? "La suite du test se fait quand tu veux, dans Jour J : tu reprendras à la question suivante." : "Tu peux t'arrêter quand tu veux (« Faire une pause ») : tu reprendras là où tu en étais."} À faire une fois, quelques jours avant l'évaluation : il te montre où tu peux encore progresser.</p>
   ${F.i > 0 ? `<p class="small"><b>Déjà fait : ${F.i} sur ${n}</b>.</p>` : ""}</div>
   <button class="btn-primary btn-big" id="ftgo">${F.i > 0 ? "Reprendre (question " + (F.i + 1) + " sur " + n + ")" : "Commencer"}</button>
   ${F.i > 0 ? '<button class="btn-ghost" id="ftnew">Recommencer depuis le début</button>' : ""}
@@ -497,7 +508,7 @@ function ftNext() {
     ftStop = null; if (typeof prepMark === "function") prepMark("complet"); save();
     const ok = Object.values(F.res).filter((x) => x === 1).length;
     h(`${brand}<div class="eyebrow">Jour J · test complet</div><h2>Étape du jour faite ✓</h2>
-    <div class="card stack"><p>${F.i} questions sur ${n} : <b>${ok}</b> juste${ok > 1 ? "s" : ""}.</p><p class="small muted">Il en reste ${n - F.i}. Reprends le test complet quand tu veux, dans Jour J : il te dira tout ce qui reste à revoir.</p></div>
+    <div class="card stack"><p>${F.i} questions sur ${n} : <b>${ok}</b> juste${ok > 1 ? "s" : ""}.</p><p class="small muted">Il en reste ${n - F.i}. Reprends le test complet quand tu veux, dans Jour J : il te montrera où tu peux encore progresser.</p></div>
     <button class="btn-primary" id="fthome">Retour à l'accueil</button><button class="btn-ghost" id="ftmore">Continuer le test maintenant</button>`);
     document.getElementById("fthome").onclick = () => screenHome();
     document.getElementById("ftmore").onclick = () => ftNext();
@@ -508,17 +519,19 @@ function ftNext() {
   F.lvs[row.cid] = q.d; (F.qid = F.qid || {})[row.cid] = q.id || row.id; save();
   renderQuestion(q, { eyebrow: `Test complet · ${F.i + 1} sur ${n} · ${esc(row.label)}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((F.i / n) * 100)}%"></i></span>`, single: true, track: "fulltest",
     pause: () => { save(); screenFull(); },
-    onDone: (r) => { F.res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, q.id || row.id, q.d, F.res[row.cid]); F.i++; save(); },
+    onDone: (r) => { F.res[row.cid] = r.solved ? 1 : 0; Engine.recordTest(state, q.id || row.id, q.d, F.res[row.cid], q); F.i++; save(); }, /* 09.12 */
     onNext: () => ftNext() });
 }
+/* 09.12 (décision de l'enseignant) : bilan en positif (« 6 sur 8 : tu peux aller plus loin »), jamais en manque :
+   tout le programme pour tous, un élève qui ne vise pas tout ne doit pas se croire pas prêt. */
 function ftGrid(fresh) {
   const F = ftState(), ok = F.rows.filter((r) => F.res[r.cid] === 1), bad = F.rows.filter((r) => F.res[r.cid] === 0);
-  h(`${brand}<div class="eyebrow">Jour J · test complet${F.done ? " du " + ddmm(F.done) : ""}</div><h2>${bad.length ? "Voici ce qui reste à revoir" : "Toutes les compétences réussies !"}</h2>
+  h(`${brand}<div class="eyebrow">Jour J · test complet${F.done ? " du " + ddmm(F.done) : ""}</div><h2>${bad.length ? `${ok.length} sur ${ok.length + bad.length} : tu peux aller plus loin` : "Tout est réussi !"}</h2>
   <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Test</span></div>
   ${F.rows.map((r) => `<div class="at-row"><span class="at-l">${jjLabel(r)}<span class="at-m small muted">${esc(nLabel((F.qid && F.qid[r.cid]) || r.id))}</span></span><span class="at-c">${atCell(F.res[r.cid] === 1 ? 2 : F.res[r.cid] === 0 ? 0 : undefined)}</span></div>`).join("")}</div>
-  <div class="card stack"><p><b>${ok.length}</b> juste${ok.length > 1 ? "s" : ""} sur ${ok.length + bad.length}</p><p class="small muted">Ce n'est pas une note : c'est la liste de ce qu'il te reste à travailler avant l'évaluation.</p></div>
-  ${bad.length ? `<div class="card flat stack"><h3>À revoir</h3>${bad.map((r) => `<div class="small">✗ ${esc(r.label)}</div>`).join("")}
-    <button class="btn-primary" id="ftrev">Réviser ces compétences maintenant</button></div>` : ""}
+  <div class="card stack"><p><b>${ok.length}</b> juste${ok.length > 1 ? "s" : ""} sur ${ok.length + bad.length}</p><p class="small muted">Ce n'est pas une note : les lignes ✗ sont celles où tu peux encore progresser avant l'évaluation.</p></div>
+  ${bad.length ? `<div class="card flat stack"><h3>Pour aller plus loin</h3>${bad.map((r) => `<div class="small">✗ ${esc(r.label)}</div>`).join("")}
+    <button class="btn-primary" id="ftrev">Réviser ces lignes maintenant</button></div>` : ""}
   <div class="row"><button class="btn-ghost" id="ftnew">Refaire le test complet</button><button class="btn-ghost" id="home">Retour</button></div>`);
   if (fresh && !bad.length) burst();
   const rv = document.getElementById("ftrev");

@@ -41,18 +41,20 @@ if (window === top) {
       for (const q of sel) for (const el of app.querySelectorAll(q)) { if (getComputedStyle(el).display === "none" || !el.offsetWidth) continue; el.scrollIntoView({ block: "center" }); seen++; if (!hit(el)) tiny.push(q + " « " + el.textContent.trim().slice(0, 14) + " » " + Math.round(el.offsetWidth) + "×" + Math.round(el.offsetHeight)); }
       window.scrollTo(0, 0);
       ok(seen >= 2 && !tiny.length, "zones de toucher ≥ 44 px : " + seen + " boutons" + (tiny.length ? " — " + tiny.join(" | ") : "")); }
-    /* 08.12 (décision de l'enseignant, 2e série n° 6) : carte de progression à 360 px, cases identiques et zone de toucher ≥ 44 px
-       (chaque case répond à ±21 px de son centre, sans empiéter sur la voisine), romand et France. */
+    /* 08.12 (décision de l'enseignant, 2e série n° 6) : carte de progression à 360 px, zone de toucher ≥ 44 px.
+       09.12 (Ma progression remplace la carte de cases) : à 360 px, tout déplié, rien ne déborde, et chaque cible (chapitre à
+       déplier, « Me tester », « Préparer mon évaluation ») répond à ±21 px de son centre (zone ≥ 44 px), romand et France. */
     document.head.insertAdjacentHTML("beforeend", "<style>*, *::before, *::after { animation: none !important; }</style>"); /* animation « pop » figée à 0,96 dans le temps virtuel */
     for (const prof of [{ system: "CH", grade: 11, track: "college", minutes: 5 }, { system: "FR", grade: 8, track: "college", minutes: 5 }]) {
-      state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; save(); homeTab = "prog"; screenHome(); document.querySelectorAll("#tour").forEach((t) => t.remove());
-      const sq = [...app.querySelectorAll(".pm-sq")], tailles = new Set(sq.map((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return Math.round(r.width - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) + "×" + Math.round(r.height - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) + " (" + c.backgroundClip + ")"; })), petites = [];
+      state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; save(); screenProgress(); document.querySelectorAll("#tour").forEach((t) => t.remove());
+      app.querySelectorAll(".pg-ch, .pg-olds").forEach((d) => (d.open = true));
+      const T = [...app.querySelectorAll(".pg-ch > summary, .jstest, .pg-prep")], petites = [];
       const on = (el, x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); };
-      for (const el of sq.slice(0, 40)) { window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 300); /* scrollIntoView est neutralisé sur cette page */ const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        if (![[0, -21], [0, 21], [-21, 0], [21, 0]].every(([dx, dy]) => on(el, cx + dx, cy + dy))) petites.push(Math.round(r.width)); }
+      for (const el of T.slice(0, 60)) { window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 300); /* scrollIntoView est neutralisé sur cette page */ const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        if (![[0, -21], [0, 21], [-21, 0], [21, 0]].every(([dx, dy]) => on(el, cx + dx, cy + dy))) petites.push((el.className || el.tagName) + " " + Math.round(r.width) + "×" + Math.round(r.height)); }
       window.scrollTo(0, 0);
-      ok(sq.length >= 10 && tailles.size === 1 && /32×32 \(content-box\)/.test([...tailles][0]) && !petites.length && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
-        classTag(prof) + " : carte de progression, " + sq.length + " cases " + [...tailles].join(", ") + ", zone de toucher ≥ 44 px" + (petites.length ? " — " + petites.length + " cases trop petites" : "")); }
+      ok(T.length >= 10 && !petites.length && document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1,
+        classTag(prof) + " : Ma progression, " + T.length + " cibles, zone de toucher ≥ 44 px" + (petites.length ? " — trop petites : " + petites.slice(0, 4).join(" | ") : "")); }
     ok(n === P.length && !bad.length, "en-tête à " + document.documentElement.clientWidth + " px : " + n + " classes, roue ⚙️ visible" + (bad.length ? " — " + bad.join(" | ") : ""));
   } catch (e) { fail.push("EXC " + e.message); }
   parent.postMessage("ent:" + fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok"), "*");

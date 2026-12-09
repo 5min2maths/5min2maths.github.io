@@ -43,19 +43,21 @@
     const old = JSON.parse(before);
     ok(Object.keys(old).every((k) => state.comps[k] && state.comps[k].r.join() .startsWith(old[k].r.join())), "anciennes données de state.comps conservées");
     ok(JSON.stringify(state.comps["eq2:0"]) === JSON.stringify(old["eq2:0"]) && JSON.stringify(state.comps["pyth:0"]) === JSON.stringify(old["pyth:0"]), "enregistrements non touchés intacts");
-    /* Écran : compétences officielles, code, intitulé, note, « travaillée en classe », rien ne dépasse à 360 px. */
-    screenComps();
-    const t = app.innerText;
-    ok(app.querySelectorAll(".rcomp").length === 98, "1re : 98 lignes de compétences à l'écran (" + app.querySelectorAll(".rcomp").length + ")");
-    ok(!/1\.AL\.03a/.test(t) && !!app.querySelector('.rcomp [title="1.AL.03a"]') && /mise en évidence/.test(t), "intitulé officiel affiché, code seulement en title");
+    /* Écran : compétences officielles, code, intitulé, note, « travaillée en classe », rien ne dépasse à 360 px.
+       09.12 (décision de l'enseignant : « Ma progression » remplace « Mes compétences ») : au Collège, les lignes « Je sais… » sont
+       celles du Jour J (techniques) ; les compétences officielles sont RANGÉES PAR CHAPITRE, repliées sous les lignes, code en petit ;
+       le reste dans « Autres compétences du programme ». */
+    screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
+    const t = app.innerText, yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title")));
+    ok(Referentiel.list(state.profile).every((r) => codesOf().has(r.code)), "1re : les 98 compétences rangées dans Ma progression (" + codesOf().size + ")");
+    ok(!!app.querySelector('.rcomp [title="1.AL.03a"]') && /mise en évidence/.test(t), "intitulé officiel affiché, code en petit");
     ok(/travaillée en classe/.test(t), "« travaillée en classe » affiché");
-    ok(/\d+ \/ 98 notées/.test(t), "compteur sur 98");
-    ok(!app.querySelector(".olds"), "1re : pas d'années précédentes");
+    ok(/\d+ \/ \d+ consolidés cette année/.test(t), "compteur « consolidés cette année »");
+    ok(app.querySelectorAll(".pg-olds").length <= 1, "1re : au plus un bloc d'années précédentes (chapitres du CO, 09.12)");
     let xs = overflow(); ok(!xs.length, "1re : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
     ok(Badges.list(state).length > 0 && Array.isArray(Badges.notes(state)), "badges calculés");
-    /* Carte de l'accueil : X compétences notées sur N (N officiel). */
-    const card = compsCard();
-    ok(/sur 98 cette année/.test(card.replace(/<[^>]+>/g, "")), "compsCard : sur 98 cette année");
+    const card = progCard();
+    ok(/consolidés cette année/.test(card.replace(/<[^>]+>/g, "")), "progCard : « Je sais… » consolidés cette année");
     /* « Me tester » sur une compétence officielle */
     const b = app.querySelector('.rtest[data-code="1.AL.03a"]');
     ok(!!b, "bouton Me tester sur 1.AL.03a");
@@ -67,17 +69,13 @@
       ok(ctestNote(session.ctest) === 5, "bilan du test : note officielle");
       session = null;
     }
-    /* 4e MA1 : années précédentes repliées, 3e sans MA2 ; 4e MA2 : rien ne dépasse, dépliés */
+    /* 4e MA1 / MA2 : MA2 de 4e retiré en MA1 ; rien ne dépasse, tout déplié */
     for (const niv of ["N", "R"]) {
       state = Engine.newState(P(15, niv)); Engine.autoInit(state); state.placed = true; state.comps = { "derivprodquot:0": { r: [1, 1, 0.5], n: 3, last: "2026-11-24" } };
-      screenComps();
-      const d = app.querySelector(".olds");
-      ok(!!d, "4e " + niv + " : années précédentes");
-      if (d) d.open = true;
-      const n = app.querySelectorAll(".rcomp").length, exp = niv === "N" ? 98 + 78 + 56 + 50 : 98 + 78 + 67 + 81; /* 25.11 soir : 4.GV.04a–d aux deux niveaux */
-      ok(n === exp, "4e " + niv + " : " + n + " lignes au lieu de " + exp);
-      ok(niv === "R" || !app.querySelector('[title="3.AN.08a"]'), "4e MA1 : MA2 de 3e retiré");
-      ok(!!app.querySelector('.olds [title="3.AN.05b"]'), "4e : compétence de 3e dans les années précédentes");
+      screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
+      const L4 = Referentiel.list(state.profile), cs = codesOf();
+      ok(L4.every((r) => cs.has(r.code)), "4e " + niv + " : " + L4.filter((r) => !cs.has(r.code)).length + " compétences de 4e absentes");
+      ok(niv === "R" || !Referentiel.list(state.profile).some((r) => r.niv === 1), "4e MA1 : MA2 retiré");
       xs = overflow(); ok(!xs.length, "4e " + niv + " : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
     }
     /* Profils CO, MP, France : affichage par notion inchangé */

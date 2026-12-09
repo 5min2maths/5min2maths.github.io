@@ -134,12 +134,10 @@ if (!FRAME) {
       if (two) ok(gb && vis(gok) && hit(gok), "pas à pas : « Vérifier l'étape » visible sans défiler et pas cachée par la barre (" + (gok ? Math.round(gok.getBoundingClientRect().bottom) : "-") + " / " + H + ")");
       if (P.get("cls") === "tablette") { const ks = [...document.querySelectorAll("#gs0 .keypad button")].map((b) => b.getBoundingClientRect().height); ok(ks.length && Math.min(...ks) >= 52, "pas à pas, tablette : touches ≥ 52 px (" + Math.round(Math.min(...ks)) + ")"); }
       newSt(); homeTab = "prog"; screenHome();
-      const map = document.querySelector(".pmap-card"), first = document.querySelector('.home-panel[data-tab="prog"] > :first-child');
-      if (two) ok(map && first && map.getBoundingClientRect().left > first.getBoundingClientRect().right, "Progrès : carte de progression dans la colonne de droite");
-      /* 08.12 (décision de l'enseignant, 2e série n° 6) : à toutes les tailles (avant : tablette seulement), bouton de 44 px
-         (zone de toucher) et case colorée de 32 px (background-clip: content-box), identique partout */
-      { const sq = document.querySelector(".pm-sq"), r = sq.getBoundingClientRect(), c = getComputedStyle(sq);
-        ok(r.width >= 44 && r.height >= 44 && c.backgroundClip === "content-box" && Math.round(r.width - 2 * parseFloat(c.paddingLeft)) === 32, "zone de toucher des cases de la carte ≥ 44 px (" + Math.round(r.width) + " × " + Math.round(r.height) + ", case " + Math.round(r.width - 2 * parseFloat(c.paddingLeft)) + " px, " + c.backgroundClip + ")"); }
+      /* 09.12 : la carte « Ma progression » remplace la carte de progression (cases) : colonne de droite, bouton ≥ 44 px */
+      const map = document.querySelector(".prog-card"), first = document.querySelector('.home-panel[data-tab="prog"] > :first-child');
+      if (two) ok(map && first && map.getBoundingClientRect().left > first.getBoundingClientRect().right, "Progrès : carte « Ma progression » dans la colonne de droite");
+      { const b = document.querySelector(".prog-card #comps"), r = b.getBoundingClientRect(); ok(r.height >= 44, "bouton « Voir ma progression » ≥ 44 px (" + Math.round(r.height) + ")"); }
       if (P.get("cls") === "ordi") ok(getComputedStyle(H5).scrollbarGutter === "stable", "ordinateur : place de la barre de défilement réservée (en-tête sans décalage)");
     }
     /* mesures du 27.11 avant les affichages (master 2618068, mêmes tirages et même date) : info seulement, car tout

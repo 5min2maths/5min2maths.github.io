@@ -767,17 +767,39 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 /* « Choisir mon chapitre travaillé en classe » seul sur sa ligne : passe à la ligne en grand texte au lieu de déborder. */
 .now-line > .btn-sec:only-child { flex-shrink: 1; min-width: 0; text-align: left; }
 
-/* Carte de progression (24.11) : cases touchables, notion affichée sous la rangée */
-/* 08.12 (décision de l'enseignant, 2e série n° 6) : partout (téléphone compris) cases identiques de 32 px et zone de toucher de 44 px
-   (bouton de 44 px dont seul le centre de 32 px est coloré : background-clip, !important car la couleur arrive par le raccourci
-   « background » en style en ligne ; sans pseudo-élément qui déborde) ; avant : 18 px au
-   téléphone, 32 px à la tablette seulement */
-.pm-row { display: flex; flex-wrap: wrap; gap: 0; margin-top: 4px; }
-.pm-sq { width: 44px; height: 44px; flex: none; min-height: 0; box-sizing: border-box; padding: 6px; background-clip: content-box !important; border-radius: 13px; border: 0; box-shadow: none; cursor: pointer; display: inline-block; }
 .pasvu { margin-top: 6px; } /* 08.12 (2e série n° 4) : « pas encore vu en classe », sous l'en-tête de la question */
-.pm-sq.on { outline: 2px solid var(--blue); outline-offset: -5px; }
-.pm-pips { color: var(--gold-deep, #b8860b); letter-spacing: 2px; white-space: nowrap; } /* 29.11 : étapes vers la maîtrise */
-.pm-info { margin-top: 4px; padding: 4px 8px; border-radius: 8px; background: var(--soft, rgba(0,0,0,.05)); }
+/* 09.12 : « Ma progression » (remplace la carte de cases et « Mes compétences ») : chapitres → « Je sais… » → questions ; 4 états
+   en toutes lettres (contraste ≥ 4,5:1 dans les deux thèmes : couleurs des notes) */
+.etat { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.etat-dec { background: var(--grid); color: var(--ink-soft); font-weight: 600; }
+.etat-cours { background: var(--blue-soft); color: var(--blue); }
+.etat-auto { background: var(--gold-soft); color: var(--gold-ink); }
+.etat-cons { background: var(--ok-soft); color: var(--ok); }
+.pg-bar { display: flex; height: 8px; border-radius: 4px; background: var(--line, #dde3f0); overflow: hidden; }
+.pg-bar i { display: block; height: 100%; }
+.pg-bar .pg-cons { background: var(--ok); } .pg-bar .pg-auto { background: var(--gold); }
+.pg-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.pg-how > summary, .pg-others > summary, .js-off > summary { cursor: pointer; color: var(--blue); min-height: 44px; display: flex; align-items: center; }
+.card.pg-ch { padding: 2px 16px; }
+.pg-ch > summary { list-style: none; cursor: pointer; display: grid; gap: 6px; padding: 12px 0; min-height: 44px; }
+.pg-ch > summary::-webkit-details-marker { display: none; }
+.pg-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.pg-h b::after { content: " ▸"; color: var(--blue); }
+.pg-ch[open] .pg-h b::after { content: " ▾"; }
+.pg-now { color: var(--blue); font-weight: 700; }
+.pg-s { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.pg-in { padding-bottom: 12px; display: grid; gap: 0; }
+.js-head { margin: 2px 0 0; }
+.js-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 0.92rem; }
+.js-l { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.js-r { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; grid-column: 1; grid-row: 2; }
+.js-t { grid-column: 2; grid-row: 2; }
+.js-t .ctest { min-height: 44px; } /* 09.12 : zone de toucher de 44 px */
+.js-m { grid-column: 1 / -1; grid-row: 3; }
+.js-code { color: var(--ink-soft); font-size: 0.78rem; /* 09.12 : 12 px au moins (ecrans) */ font-weight: 400; white-space: nowrap; }
+.pg-prep { margin-top: 12px; }
+.js-off .rcomp { padding: 6px 0; }
+.prog-card .pg-bar { margin: 2px 0; }
 
 /* 24.11 soir : fenêtre 💬 — la croix reste en haut à droite même quand le titre passe à la ligne */
 .fab-sheet > .card { position: relative; padding-right: 44px; }
@@ -1048,7 +1070,7 @@ button.sess-info::after { content: ""; position: absolute; left: 50%; top: 50%; 
    les autres cartes à gauche dans leur ordre (rangées auto, la dernière absorbe le reste, comme l'accueil). */
 .ecran-2col .home-panel[data-tab="prog"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; grid-auto-flow: row dense; column-gap: 20px; row-gap: 0; align-items: start; }
 .ecran-2col .home-panel[data-tab="prog"] > * { grid-column: 1; margin: 0 0 16px; }
-.ecran-2col .home-panel[data-tab="prog"] > .pmap-card { grid-column: 2; grid-row: 1 / -1; }
+.ecran-2col .home-panel[data-tab="prog"] > .prog-card { grid-column: 2; grid-row: 1 / -1; }
 /* Accueil : séance à gauche, cases à droite (grille plus large) */
 .ecran-2col .hub { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 32px; row-gap: 0; }
 .ecran-2col .hub > * { grid-column: 1; margin-bottom: 14px; }
@@ -1061,7 +1083,6 @@ button.sess-info::after { content: ""; position: absolute; left: 50%; top: 50%; 
 :is(.ecran-ordi, .ecran-tablette) :is(.elo-compact .eb-num .eyebrow, .eb-next, .keypad .k-sub, .grades .g-at small, .rcode, .badge, .at-head .at-c, .pday .pd-d, .chip, .ctest, .note.none, .code) { font-size: max(0.75rem, 12px); }
 /* n° 8 : cibles tactiles de la tablette ≥ 44 px (Oui / Non des statistiques, cases de la carte de progression) */
 .ecran-tablette .stats-line :is(.btn-primary.small, .btn-sec.small, .btn-ghost.small) { min-height: 44px; }
-/* cases de la carte de progression : 32 px et zone de 44 px partout depuis le 08.12 (.pm-sq plus haut) */
 /* n° 8 : sur ordinateur, l'en-tête ne se décale plus entre un écran court et un écran qui défile */
 html.ecran-ordi { scrollbar-gutter: stable; }
 /* n° 4 : écran bas (1024 × 768, portable ; tablette paysage 1180 × 820) : marges verticales réduites, la question tient sans défiler */
