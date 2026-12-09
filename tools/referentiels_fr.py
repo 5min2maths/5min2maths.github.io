@@ -329,7 +329,33 @@ def collect():
     for x in items:
         k = (x["classe"], x["domaine"]); seen[k] = seen.get(k, 0) + 1
         x["code"] = "%s.%s.%02d" % (x["classe"], x["domaine"], seen[k])
+    # 09.12 (contrôle d'exhaustivité contre les PDF) : items officiels que l'extraction manquait. Numérotés APRÈS les
+    # codes existants du domaine (aucun code déjà utilisé ne bouge ; les maquettes « Je sais… » s'y réfèrent).
+    for c, d, th, grp, txt, f in AJOUTS:
+        k = (c, d); seen[k] = seen.get(k, 0) + 1
+        items.append({"classe": c, "domaine": d, "theme": th, "groupe": grp, "texte": txt, "source": f, "code": "%s.%s.%02d" % (c, d, seen[k])})
     return items
+
+C3P = "c3_2025_programme_BO16.pdf"
+_TEMPS, _CONF = "Le repérage dans le temps et les durées", "Étude de configurations planes"
+AJOUTS = [
+    # Tle (programme 2019) : « Capacité attendue » au singulier, non reconnue par parse_lycee_2019
+    ("Tle", "SP", "Concentration, loi des grands nombres", "", "Appliquer l’inégalité de Bienaymé-Tchebychev pour définir une taille d’échantillon, en fonction de la précision et du risque choisi", "lycee_2019_Tle_specialite.pdf"),
+    # 6e : objectif coupé sur deux lignes dans le PDF
+    ("6e", "EG", _CONF, "", "Connaître et utiliser les angles ainsi que le lexique et les notations qui s’y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires", C3P),
+    # 6e : automatismes du cycle 3 (puces « — L’élève… / Il… »), absents de l'extraction
+    ("6e", "GM", _TEMPS, "Automatismes", "Lire l’heure sur un cadran à aiguilles ou sur un affichage digital (heures, minutes et secondes)", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Placer les aiguilles pour qu’une horloge indique une heure donnée", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Connaître les unités de durée (jour, heure, minute, seconde) et les relations qui les lient", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Savoir combien de jours il y a dans une année (bissextile ou non), d’années dans un siècle et dans un millénaire", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Savoir qu’une demi-heure c’est 30 minutes, un quart d’heure 15 minutes, trois quarts d’heure 45 minutes", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Connaître le lexique et le codage des objets de base de la géométrie plane : angle droit, égalité de longueurs, égalité d’angles", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Reconnaître un carré, un rectangle, un triangle", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Reconnaître si une figure possède un ou plusieurs axes de symétrie", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Coder des angles droits et des longueurs égales", C3P),
+    ("6e", "PF", "", "Automatismes", "Repérer des relations multiplicatives simples entre des nombres (double, quadruple, moitié, tiers, quart)", C3P),
+    ("6e", "PF", "", "Automatismes", "Associer automatiquement « 4 fois plus grand, 4 fois plus petit, 5 fois plus, 5 fois moins » à une multiplication ou à une division", C3P),
+]
 
 # Artefacts d'extraction (exposants aplatis par pdftotext) : corrections ponctuelles du texte officiel.
 FIXES = [("3 × 3 × 3 × 3 = 34", "3 × 3 × 3 × 3 = 3⁴"), ("2² = 4 ; 23 = 8 ; 33 = 27", "2² = 4 ; 2³ = 8 ; 3³ = 27"),

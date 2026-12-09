@@ -2326,6 +2326,36 @@
        "notions": [
         "utemps"
        ]
+      },
+      {
+       "code": "6e.GM.15",
+       "texte": "Lire l’heure sur un cadran à aiguilles ou sur un affichage digital (heures, minutes et secondes)",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.GM.16",
+       "texte": "Placer les aiguilles pour qu’une horloge indique une heure donnée",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.GM.17",
+       "texte": "Connaître les unités de durée (jour, heure, minute, seconde) et les relations qui les lient",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.GM.18",
+       "texte": "Savoir combien de jours il y a dans une année (bissextile ou non), d’années dans un siècle et dans un millénaire",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.GM.19",
+       "texte": "Savoir qu’une demi-heure c’est 30 minutes, un quart d’heure 15 minutes, trois quarts d’heure 45 minutes",
+       "type": "automatisme",
+       "notions": []
       }
      ]
     },
@@ -2490,6 +2520,40 @@
        "notions": [
         "symetries"
        ]
+      },
+      {
+       "code": "6e.EG.22",
+       "texte": "Connaître et utiliser les angles ainsi que le lexique et les notations qui s’y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires",
+       "type": "attendu",
+       "notions": [
+        "angtype"
+       ]
+      },
+      {
+       "code": "6e.EG.23",
+       "texte": "Connaître le lexique et le codage des objets de base de la géométrie plane : angle droit, égalité de longueurs, égalité d’angles",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.EG.24",
+       "texte": "Reconnaître un carré, un rectangle, un triangle",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.EG.25",
+       "texte": "Reconnaître si une figure possède un ou plusieurs axes de symétrie",
+       "type": "automatisme",
+       "notions": [
+        "symetries"
+       ]
+      },
+      {
+       "code": "6e.EG.26",
+       "texte": "Coder des angles droits et des longueurs égales",
+       "type": "automatisme",
+       "notions": []
       }
      ]
     },
@@ -2618,6 +2682,18 @@
        "notions": [
         "echelle"
        ]
+      },
+      {
+       "code": "6e.PF.06",
+       "texte": "Repérer des relations multiplicatives simples entre des nombres (double, quadruple, moitié, tiers, quart)",
+       "type": "automatisme",
+       "notions": []
+      },
+      {
+       "code": "6e.PF.07",
+       "texte": "Associer automatiquement « 4 fois plus grand, 4 fois plus petit, 5 fois plus, 5 fois moins » à une multiplication ou à une division",
+       "type": "automatisme",
+       "notions": []
       }
      ]
     },
@@ -9034,6 +9110,19 @@
       {
        "code": "Tle.AP.04",
        "texte": "Itérer sur les éléments d’une liste",
+       "type": "attendu",
+       "notions": []
+      }
+     ]
+    },
+    {
+     "domaine": "SP",
+     "domaine_label": "Statistiques et probabilités",
+     "theme": "Concentration, loi des grands nombres",
+     "attendus": [
+      {
+       "code": "Tle.SP.08",
+       "texte": "Appliquer l’inégalité de Bienaymé-Tchebychev pour définir une taille d’échantillon, en fonction de la précision et du risque choisi",
        "type": "attendu",
        "notions": []
       }
