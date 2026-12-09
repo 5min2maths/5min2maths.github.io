@@ -24,10 +24,10 @@ Révision = lignes reprises mot pour mot de la maquette de la classe précédent
 - Sources : [BO n° 10 du 5 mars 2026](https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A), [BO n° 14 du 2 avril 2026](https://www.education.gouv.fr/bo/2026/Hebdo14), [éduscol cycle 4](https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4), [éduscol voie GT](https://eduscol.education.gouv.fr/1723/programmes-et-ressources-en-mathematiques-voie-gt), [SNES](https://www.snes.edu/article/nouveaux-programmes-de-cycle-4-ils-sont-parus-au-boen/).
 
 ## Écarts notables (cours et évaluations réels ↔ référentiel), en liseré doré
-- 9e : trapèze, distance d'un point à une droite, représentation graphique de la proportionnalité (cours d'un collègue) ; divisibilité par 6 (TI 9R3 2026) et par 50 ; rotations (MER 9e) ; périodique → fraction seulement tiers / neuvièmes (TI).
+- 9e : trapèze, distance d'un point à une droite, représentation graphique de la proportionnalité (cours d'un collègue) ; divisibilité par 6 (travail individuel de 9e) et par 50 ; rotations (MER 9e) ; périodique → fraction seulement tiers / neuvièmes (TI).
 - 10e : équations impossibles / infinité de solutions (@eqspec), vocabulaire du monôme, arrondi ≠ troncature / valeur de π ; ℝ et irrationnels (MER 10e).
-- 2e Collège : vecteurs (SISM 2 MA1, @vecteurs) ; polynôme défini par des conditions (@?) ; solutions sur le cercle trigonométrique et vrai/faux à pièges (SISM 2 MA2).
-- 3e Collège : lim sin x / x, position courbe / asymptote, tangente de pente donnée, arcsin (MA2) : @? ; asymptote oblique en MA1 (SISM et oral 3MA1).
+- 2e Collège : vecteurs (épreuve commune de 2e MA1, @vecteurs) ; polynôme défini par des conditions (@?) ; solutions sur le cercle trigonométrique et vrai/faux à pièges (épreuve commune de 2e MA2).
+- 3e Collège : lim sin x / x, position courbe / asymptote, tangente de pente donnée, arcsin (MA2) : @? ; asymptote oblique en MA1 (épreuve commune et oral de 3e MA1).
 - 4e Collège : l'épreuve commune reprend l'analyse de 3e (section Révision) ; MA2 : fonction définie par une intégrale, EDO linéaire non séparable (xy′ − 3y) : @?.
 - MP1 : arc et secteur, coordonnées géographiques (@?), compléter une identité, factoriser au maximum, somme de racines, calcul en notation scientifique.
 - FR : DNB 2027 partie 1 = automatismes ; rosace, patrons et script en 3e « bientôt » ; suite arithmético-géométrique (EAM 2026, @suitedef) ; Bienaymé (bac 2026, @sommeva) ; systèmes absents du texte de 2nde 2026 (gardés @?).
@@ -49,7 +49,7 @@ Solide = ≥ 3 formes, niveaux 1-2-3 servis, notions « au niveau » dans tools/
 ## Questions pour l'enseignant (groupées)
 1. Trapèze : en 9e (cours) ou seulement en révision de 10e ? Divisibilité par 6 et 50 à ajouter au référentiel 9e ?
 2. Réciproque de Pythagore : 10e (anciennes évals) ou 11e (référentiel actuel) ? Gardée en 11e.
-3. Oral 3MA2 2021 : suites, séries et complexes, aujourd'hui en 4e MA2 → laisser en 4e ?
+3. Ancien oral de 3e MA2 : suites, séries et complexes, aujourd'hui en 4e MA2 → laisser en 4e ?
 4. 2nde FR : garder un chapitre « Droites et systèmes » alors que le texte 2026 n'a plus les systèmes ?
 5. Chapitres sans numéro (MP1, France, « Algorithmique » sans chapitre dans l'app) : le compteur « avant » du générateur affiche 0 (ne compte que les chapitres numérotés), sans incidence sur les lignes.
 6. 1.FO.06c : remettre `droites` dans l'année de 1re Collège ?
