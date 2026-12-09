@@ -51,7 +51,7 @@ grille du Jour J (jjLabel) et des champs papier. Une ligne « Je sais… » = un
 - Sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé est ouvert (sinon le premier).
 
 ## Vérifications
-- Suite rapide verte (45 pages) au commit 669a158 ; suite complète : voir ETAT.md.
+- Suite rapide verte (45 pages) au commit 669a158 ; suite complète (123 pages) : 2 échecs corrigés (ecrans : codes à 11,5 px → 12,5 px ; parcours r27 : navigateur sorti, vert à la reprise), pages relancées vertes.
 - Nouvelle section tests/chapitre_classe.html#section=progression (11e CO, 1re Collège, MP 1re, 3e FR, 2nde FR) : chapitres
   = nowChapters, années précédentes repliées, un seul chapitre ouvert, 4 états seulement, aucun ancien nom (badges à part),
   en-tête N / M, vocabulaire du système, tout le référentiel de l'année présent, « Préparer mon évaluation » → chapitre
