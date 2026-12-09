@@ -5139,8 +5139,7 @@ function frDefis(G) {
   /* doublons d'une notion de 1re gardée (évolutions → tauxevol ; probabilités totales → condbayes ; variable aléatoire → vaesp) ou
      contenus de 2nde sans capacité propre en 1re (pourcentages, puissances, fractions, images, inéquations du 1er degré, comparer) */
   globalThis.FR_HIDE = Object.assign(globalThis.FR_HIDE || {}, { 11: ["pct", "puiss", "fracops", "pctvar", "fimg", "ineq1", "compdiff", "probtot", "varalea"] });
-  /* automatismes de 1re rangés au chapitre « Automatismes » (et non « 2nde · Fonctions »…) : Engine.themeKey lit FR_THEME_G */
-  globalThis.FR_THEME_G = Object.assign(globalThis.FR_THEME_G || {}, { 11: { autoea: "2AU", tauxevol: "2AU", eq2: "2AU", affzero: "2AU", distrib: "2AU", idrem: "2AU", factor: "2AU", lectgraph: "2AU", tabvar: "2AU", droites: "2AU", stats: "2AU", quartiles: "2AU", probcond: "2AU" } });
+  /* automatismes de 1re : chapitres « Automatismes (épreuve anticipée) » (FR_CHAPITRES[11], src/fr_college.js, 09.12) */
   globalThis.NOFR11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
   globalThis.TECH11 = T11; globalThis.COMPS11 = C11;
   globalThis.PRETFR11 = (globalThis.PRETFR11 || []).concat(Object.keys(L11).filter((id) => GEN[id]));

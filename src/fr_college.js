@@ -733,3 +733,123 @@ function frRichEx(ch, kind, k, f) {
   const o = FR_RICH_EX[key] || f;
   return () => frRichQ(o());
 }
+
+// ======================= 5. Chapitres de chaque classe française (09.12) =======================
+/* 09.12 (/contenu, mission urgente « découpage des chapitres » ; testeur 2nde : « c'est le bazar, on a tout plein de trucs différents
+   dans Nombres et calculs », « y'a vraiment tout et n'importe quoi dans ce chapitre ») : au collège, les « chapitres » étaient les
+   4 domaines du cycle (5e « Nombres et calculs » : 29 notions, dont 12 de 6e) ; en 2nde, « Automatismes » (15 notions de collège) et
+   « Nombres et calculs » (multiples de 6e, arrondis…). Désormais, VRAIS chapitres de chaque classe, comme dans un cahier ou un manuel
+   (progressions de type Sésamath / maths-et-tiques / coopmaths : modèle, pas copie), dans l'ordre habituel de l'année.
+   Règle : un chapitre de l'année ne contient que des notions du programme de CETTE classe : notions placées dans la classe, et
+   reprises explicitement au programme de la classe (againFR / FR_SHOW, ex. fractions en 5e, Pythagore, Thalès, trigonométrie en
+   2nde). Une notion d'une classe antérieure qui n'est pas listée ici va dans le chapitre de SA classe (« 6e · Fractions »), replié
+   sous « Chapitres des années précédentes » (Engine.themeKey). Notions retirées d'une classe (FR_HIDE : cercthales, milieux, ineq1,
+   vecgeo, racinv, ineq, probaxiomes) rangées quand même, pour qu'aucune ne retombe dans un domaine. Contrôle :
+   tests/chapitre_classe.html#section=decoupage, tests/denominations.html. */
+const FR_CHAPITRES = {
+  6: [
+    ["C6DEC", "Nombres décimaux", ["decread", "deccomp", "decarr"]],
+    ["C6CAL", "Calculer avec les décimaux", ["automat", "decadd", "decmul", "dec10", "decdiv", "ordgr", "decprob"]],
+    ["C6ARI", "Multiples et diviseurs", ["multdiv"]],
+    ["C6FRA", "Fractions", ["fracrep", "fracsimp", "fractout", "fracadd", "fracconv"]],
+    ["C6PRO", "Proportionnalité et pourcentages", ["prop", "proptab", "echelle6", "pct"]],
+    ["C6MOT", "Suites de motifs", ["motifs"]],
+    ["C6DON", "Données et probabilités", ["filtre6", "proba6"]],
+    ["C6MES", "Longueurs, masses et durées", ["ulong", "utemps"]],
+    ["C6AIR", "Périmètres, aires et volumes", ["perim", "aire1", "uaire", "disque", "volpave"]],
+    ["C6ANG", "Angles", ["angtype", "angtri", "bissec6"]],
+    ["C6SYM", "Symétrie axiale et médiatrice", ["symax", "mediatrice"]],
+    ["C6CER", "Cercle", ["cercle6"]],
+  ],
+  7: [
+    ["C5PRI", "Priorités opératoires", ["prio", "structexpr", "tradexpr", "pow9"]],
+    ["C5REL", "Nombres relatifs et repérage", ["relrep", "reladd", "repere"]],
+    ["C5DIV", "Divisibilité", ["multdiv", "divcrit"]],
+    ["C5FRA", "Fractions", ["fracrep", "fracsimp", "fractout", "fracadd"]],
+    ["C5LIT", "Calcul littéral", ["progcalc", "litelab", "valnum", "distrib", "reduire", "parenth", "factor"]],
+    ["C5EQ", "Équations", ["eqverif", "eq1", "probeq"]],
+    ["C5PRO", "Proportionnalité", ["prop", "proptab", "pct", "vitesse"]],
+    ["C5GRA", "Tableaux de valeurs et graphiques", ["tabform5"]],
+    ["C5STA", "Statistiques", ["statfreq", "diagr"]],
+    ["C5PRB", "Probabilités", ["proba6", "proba"]],
+    ["C5ANG", "Angles et parallélisme", ["angtype", "angtri", "angles"]],
+    ["C5TRI", "Triangles : hauteurs et médiatrices", ["mediatrice", "hauteurs5"]],
+    ["C5QUA", "Parallélogrammes", ["quadri"]],
+    ["C5SYM", "Symétries", ["symax", "symetries"]],
+    ["C5AIR", "Périmètres et aires", ["perim", "aire1", "disque", "aire2", "aire3"]],
+    ["C5VOL", "Solides et volumes", ["volpave", "uvol", "vol", "empil"]],
+  ],
+  8: [
+    ["C4REL", "Nombres relatifs", ["rel"]],
+    ["C4FRA", "Fractions", ["fracmul", "fracops"]],
+    ["C4PUI", "Puissances", ["puiss", "sci"]],
+    ["C4PRE", "Nombres premiers", ["premiers"]],
+    ["C4LIT", "Calcul littéral", ["distrib", "reduire", "monomes"]],
+    ["C4EQ", "Équations", ["eq1", "eqfrac", "probeq"]],
+    ["C4PYT", "Théorème de Pythagore", ["carres", "racenc", "pyth", "pythrec", "pythfig", "cercthales"]],
+    ["C4COS", "Cosinus", ["cos4e"]],
+    ["C4THA", "Triangles emboîtés et proportionnalité", ["thales4e", "milieux"]],
+    ["C4PRO", "Proportionnalité et ratios", ["prop", "ratio"]],
+    ["C4AGR", "Échelles, agrandissements et réductions", ["echelle", "agrand"]],
+    ["C4GRA", "Lire et interpréter des graphiques", ["lectgraph"]],
+    ["C4STA", "Statistiques", ["statfreq", "diagr", "quartiles"]],
+    ["C4PRB", "Probabilités", ["proba"]],
+    ["C4TRA", "Translations et symétries", ["symetries"]],
+    ["C4REP", "Se repérer dans le plan et l'espace", ["repere"]],
+    ["C4SOL", "Solides et volumes", ["solides", "volcone"]],
+    ["C4UNI", "Grandeurs composées", ["ucomp"]],
+  ],
+  9: [
+    ["C3AUT", "Automatismes du brevet", ["autodnb"]],
+    ["C3ARI", "Arithmétique", ["divcrit", "premiers"]],
+    ["C3PUI", "Puissances et notation scientifique", ["puiss", "scicalc"]],
+    ["C3RAC", "Racines carrées", ["rac"]],
+    ["C3LIT", "Calcul littéral et identités remarquables", ["distrib", "reduire", "factor", "idrem"]],
+    ["C3EQ", "Équations", ["eq1", "probeq", "eq2", "eq2fact", "ineq1"]],
+    ["C3FON", "Notion de fonction", ["lectgraph", "tabval", "fimg"]],
+    ["C3AFF", "Fonctions affines et linéaires", ["affine", "linfn", "modaff"]],
+    ["C3PCT", "Pourcentages et évolutions", ["pctvar"]],
+    ["C3GQ", "Grandeurs composées", ["ucomp", "gquot"]],
+    ["C3STA", "Statistiques", ["statfreq", "diagr", "quartiles"]],
+    ["C3PRB", "Probabilités", ["proba", "proba2"]],
+    ["C3THA", "Théorème de Thalès", ["thales", "thalesrec"]],
+    ["C3TRI", "Trigonométrie", ["trigo"]],
+    ["C3TRA", "Rotations et homothéties", ["rotation", "simil", "vecgeo"]],
+    ["C3ESP", "Espace : solides, sections et volumes", ["repere", "volcone", "volcomp"]],
+  ],
+  10: [
+    ["2NB", "Nombres et intervalles", ["ensembles", "decarr", "ordgr"]],
+    ["2AR", "Multiples, diviseurs, nombres premiers", ["multdiv"]],
+    ["2CN", "Fractions, puissances, racines", ["fracops", "puiss", "rac"]],
+    ["2CL", "Calcul littéral", ["valnum", "parenth", "distrib", "idrem", "factor", "formule"]],
+    ["2EQ", "Équations et inéquations", ["eq1", "eq2fact", "compdiff", "ineq1", "ineq", "tabsignes"]],
+    ["2VE", "Vecteurs et repérage", ["vect3e", "cart"]],
+    ["2DR", "Droites et systèmes", ["droites", "droitesinter"]],
+    ["2TR", "Triangles : Pythagore, Thalès, trigonométrie", ["pyth", "thales", "trigo"]],
+    ["2FG", "Fonctions : généralités", ["fimg", "lectgraph", "tabvar"]],
+    ["2FR", "Fonctions de référence", ["fref", "racinv", "absval"]],
+    ["2FA", "Fonctions affines", ["affine", "modaff", "affzero"]],
+    ["2EV", "Proportions et évolutions", ["fracconv", "pct", "tauxevol", "ucomp"]],
+    ["2ST", "Statistiques", ["statfreq", "stats", "quartiles"]],
+    ["2PR", "Probabilités", ["proba", "probaxiomes", "probcond"]],
+    ["2AL", "Algorithmique et programmation", ["algopy"]],
+  ],
+  /* 1re : automatismes de l'épreuve anticipée (programme 2026-2027) en deux chapitres, en tête de l'année ; les autres chapitres de 1re
+     et de Tle sont ceux de fr_couv.js (ORDRE_THEME.FR). */
+  11: [
+    ["1AC", "Automatismes (épreuve anticipée) : calculs", ["autoea", "distrib", "idrem", "factor", "eq2", "eq2fact", "tauxevol"]],
+    ["1AF", "Automatismes (épreuve anticipée) : fonctions et données", ["droites", "lectgraph", "affzero", "tabvar", "stats", "quartiles", "probcond"]],
+  ],
+};
+(function () {
+  if (typeof THEME_LABEL === "undefined") return;
+  THEME_LABEL.FR = THEME_LABEL.FR || {};
+  const G = (globalThis.FR_THEME_G = globalThis.FR_THEME_G || {});
+  for (const [g, L] of Object.entries(FR_CHAPITRES)) {
+    const m = (G[g] = Object.assign({}, G[g] || {}));
+    for (const [k, lab, ids] of L) { THEME_LABEL.FR[k] = lab; for (const id of ids) m[id] = k; }
+  }
+  /* anciens chapitres de 2nde (src/fr_2nde.js : Automatismes, Nombres et calculs, Géométrie, Fonctions, Statistiques et probabilités,
+     Algorithmique) : remplacés par les chapitres ci-dessus ; plus aucune notion ne s'y range (contrôle : libellé « undefined »). */
+  for (const k of ["2AU", "2NC", "2GE", "2AN", "2SP", "2AP"]) delete THEME_LABEL.FR[k];
+})();

@@ -72,6 +72,34 @@ def couverture():
         return {}, set(), {}, set()
 
 
+# 09.12 (commentaire de l'auteur, « Mes compétences », 2nde française : « Effectuer un calcul littéral élémentaire… » s'affichait avec
+# des fractions cassées et des lettres en vrac, « Toutes ces lettres ça va pas ») : l'extraction des PDF officiels perd les fractions
+# (écrites sur deux lignes) et garde les lettres italiques mathématiques (𝑥, ƒ…). Intitulés réécrits à la main quand une formule
+# a été perdue (même sens que le texte officiel, exemples simples, fractions en ligne « a/b ») ; ailleurs, lettres italiques → lettres
+# ordinaires. Contrôle : tests/denominations.html (aucun intitulé de compétence avec des lettres italiques ou des « = = »).
+TEXTE = {
+    "5e.NC.37": "Reconnaitre des fractions égales, par exemple 1/2 = 2/4 = 5/10",
+    "5e.NC.38": "Comparer deux fractions simples, par exemple 3/4 et 1/2, ou 5/3 et 1",
+    "5e.NC.39": "Écrire une fraction sous la forme d’une somme d’un nombre entier et d’une fraction inférieure à 1, par exemple 7/2 = 3 + 1/2",
+    "5e.NC.43": "Écrire un même nombre sous de multiples formes, par exemple 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %",
+    "2nde.AU.08": "Effectuer un calcul littéral élémentaire : prendre l'opposé d'une somme, par exemple –(a + b) = –a – b et –(a – b) = b – a ; "
+                  "multiplier et diviser des fractions, par exemple a/b × c/d = ac/bd",
+    "2nde.AU.09": "Développer, factoriser, réduire une expression algébrique simple : identités remarquables (a + b)², (a – b)², (a + b)(a – b) ; "
+                  "factoriser ax² + bx ou ax + bx",
+    "2nde.AU.10": "Résoudre une équation du type x² = a, ax + b = cx + d ou x/a = b, ou une inéquation du premier degré",
+    "2nde.NC.08": "Sur des cas simples de relations entre variables (par exemple U = RI, d = vt, S = πr², V = abc, V = πr²h), exprimer une variable "
+                  "en fonction des autres. Cas d’une relation du premier degré ax + by = c",
+    "2nde.NC.12": "Donner l’ensemble des solutions d’une équation du premier degré du type ax = b, a + x = b, ax + b = cx + d, d’une inéquation "
+                  "du premier degré du type ax ⩾ b, a + x ⩾ b, ax + b ⩾ cx + d, d’une équation du type x² = a",
+}
+MATH_LETTRES = str.maketrans({"𝑥": "x", "𝑦": "y", "𝑛": "n", "𝑃": "P", "𝐴": "A", "𝐵": "B", "𝑋": "X", "ƒ": "f"})
+
+
+def texte(code, t):
+    t = TEXTE.get(code, t).translate(MATH_LETTRES)
+    return t.replace("f (", "f(").replace("g (", "g(").replace("x ²", "x²")
+
+
 def items():
     """Une entrée par item officiel : code (JSON), code affiché, grade, classe, domaine, sous-titre, intitulé, type,
     saisissable, notions rattachées (existantes), notions annoncées mais absentes de l'app, partiel."""
@@ -92,7 +120,7 @@ def items():
                 ns = (a.get("saisie") is False and code not in SAISIR) or code in NS
                 want = [] if ns else list(dict.fromkeys(MAP.get(code, a.get("notions") or [])))
                 out.append({"code": code, "show": code.replace("-2019", ""), "grade": g, "classe": lab, "domaine": dom, "theme": sub,
-                            "texte": a["texte"], "type": a.get("type", "attendu"), "ns": ns,
+                            "texte": texte(code, a["texte"]), "type": a.get("type", "attendu"), "ns": ns,
                             "links": [n for n in want if n in ids], "absentes": [n for n in want if n not in ids],
                             "partiel": code in PARTIEL or (code in SANS and SANS[code] not in want)})
     order = lambda x: (x["grade"], (ORDRE_COL if x["grade"] <= 9 else ORDRE_LY).index(x["domaine"]))

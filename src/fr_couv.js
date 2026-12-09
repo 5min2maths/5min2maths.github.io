@@ -209,17 +209,19 @@ const UPFR = {
     "1EX": ["expfn", "expderiv"],
     "1TR": ["trigrad"],
     "1PS": ["pscal", "droitenorm", "cercle"],
-    "1PR": ["probtot", "probarbre", "condbayes", "vaesp", "varalea"],
+    "1PR": ["probtot", "probarbre", "condbayes"],
+    "1VA": ["vaesp", "varalea"], /* 09.12 (découpage des chapitres) : variables aléatoires = chapitre à part, comme dans les manuels */
     "TSU": ["suitelim", "recurrence"],
     "TLI": ["limites", "limitinf", "asymptotes", "continuite", "tvi"],
-    "TDE": ["derivcomp", "derivseconde", "etudefct"],
+    "TDE": ["compo", "derivcomp", "derivseconde", "etudefct"], /* 09.12 : composée = compléments sur la dérivation (ex-« Compléments ») */
     "TLN": ["lnexp", "lnfr", "etudelnexp", "croissance"],
     "TTR": ["trigfr"],
     "TPR": ["primitives", "eqdiff"],
     "TIN": ["integrale", "aireint", "intmaj", "intparties", "suiteint"],
-    "TDN": ["denombr", "combi", "binom", "binomiale", "sommeva"],
+    "TDN": ["denombr", "combi"],
+    "TBI": ["binom", "binomiale", "sommeva"], /* 09.12 : dénombrement et loi binomiale séparés */
     "TES": ["vect3d", "colin", "droite3d", "plans", "posrel", "pscal3d", "distances"],
-    "TAU": ["compo"] /* 27.11, n° 15 : eq3 retiré du catalogue français */,
+    /* 27.11, n° 15 : eq3 retiré du catalogue français ; 09.12 : « Compléments » (compo seule) fondu dans TDE */
   };
   ORDRE.FR = ORDRE.FR || {}; ORDRE_THEME.FR = ORDRE_THEME.FR || {}; THEME_LABEL.FR = THEME_LABEL.FR || {}; /* pages de test sans fr_2nde.js */
   // Progression du collège (ORDRE.FR_COL, fr_college.js) et de 2nde (ORDRE.FR, fr_2nde.js) pour les notions créées le 25.11.
@@ -233,8 +235,8 @@ const UPFR = {
   let rk = 1000;
   for (const [ch, ids] of Object.entries(CHAP)) for (const id of ids) { if (!N(id)) continue; ORDRE.FR[id] = rk++; ORDRE_THEME.FR[id] = ch; }
   Object.assign(THEME_LABEL.FR, { "1SU": "Suites numériques", "1SD": "Second degré", "1DE": "Dérivation", "1EX": "Fonction exponentielle", "1TR": "Trigonométrie",
-    "1PS": "Produit scalaire, géométrie repérée", "1PR": "Probabilités conditionnelles, variables aléatoires",
+    "1PS": "Produit scalaire, géométrie repérée", "1PR": "Probabilités conditionnelles", "1VA": "Variables aléatoires",
     "TSU": "Suites, récurrence", "TLI": "Limites, continuité", "TDE": "Dérivation, convexité", "TLN": "Logarithme népérien", "TTR": "Fonctions sinus et cosinus",
-    "TPR": "Primitives, équations différentielles", "TIN": "Calcul intégral", "TDN": "Dénombrement, loi binomiale, sommes de variables aléatoires",
-    "TES": "Géométrie dans l'espace", "TAU": "Compléments" });
+    "TPR": "Primitives, équations différentielles", "TIN": "Calcul intégral", "TDN": "Combinatoire et dénombrement", "TBI": "Loi binomiale, sommes de variables aléatoires",
+    "TES": "Géométrie dans l'espace" });
 })();

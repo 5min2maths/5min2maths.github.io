@@ -291,7 +291,7 @@ function pzCoverage() {
   /* Chapitres du plan de l'année (total) : CO « 9C.. », Collège « M3C.. », lycée français « 2.. / 1.. / T.. ». */
   const total = (p) => {
     const ref = Engine.refOf(p), L = (typeof THEME_LABEL !== "undefined" && THEME_LABEL[ref]) || {};
-    const pre = ref === "CO" ? p.grade + "C" : ref === "MATU" ? "M" + (p.grade - 11) + "C" : ref === "FR" && p.grade >= 10 ? { 10: "2", 11: "1", 12: "T" }[p.grade] : null;
+    const pre = ref === "CO" ? p.grade + "C" : ref === "MATU" ? "M" + (p.grade - 11) + "C" : ref === "FR" ? { 6: "C6", 7: "C5", 8: "C4", 9: "C3", 10: "2", 11: "1", 12: "T" }[p.grade] : null; /* 09.12 : vrais chapitres au collège français aussi (FR_CHAPITRES) */
     /* 25.11 (agent col34) : en 3e–4e MA1, les chapitres faits seulement de notions MA2 (4e : complexes, suites et séries) ne sont pas au plan. */
     const ma1 = ref === "MATU" && p.grade >= 14 && p.niv !== "R", OT = typeof ORDRE_THEME !== "undefined" ? ORDRE_THEME : {};
     const inPlan = (k) => !ma1 || NOTIONS.some((n) => n.niv !== "R" && ["MATU", "MATU_ALT", "MATU_REP"].some((m) => (OT[m] || {})[n.id] === k));
@@ -302,7 +302,7 @@ function pzCoverage() {
     try {
       const c = Engine.catalog(p).filter((x) => x.current), isNew = (x) => (placeOf(x, p) || [0])[0] === p.grade;
       nw = c.filter(isNew).length; rep = c.length - nw; tot = total(p);
-      const ref = Engine.refOf(p), pre = ref === "CO" ? "CO." + p.grade + "C" : ref === "MATU" ? "MATU.M" + (p.grade - 11) + "C" : null;
+      const ref = Engine.refOf(p), pre = ref === "CO" ? "CO." + p.grade + "C" : ref === "MATU" ? "MATU.M" + (p.grade - 11) + "C" : ref === "FR" ? "FR." + { 6: "C6", 7: "C5", 8: "C4", 9: "C3", 10: "2", 11: "1", 12: "T" }[p.grade] : null; /* 09.12 : France, chapitres de l'année seulement */
       ch = new Set(c.map((x) => x.theme).filter((k) => (pre ? k.startsWith(pre) : true))).size;
     } catch (e) {}
     return [l, nw, rep, ch, tot];

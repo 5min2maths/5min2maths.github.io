@@ -4,9 +4,30 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 08.12.2026 soir (agent /app, lot du 09.12) ; avant : 08.12.2026 soir (agent /contenu, faibles : diagnostic de la simulation) ; avant : 08.12.2026 soir (agent /app, commentaires du 08.12 : trigonométrie, filon) ; avant : 08.12.2026 soir (agent /contenu, niveau 2nde FR) ; avant : 08.12.2026 soir (agent /contenu, commentaires des testeurs et restes) ; avant : 08.12.2026 après-midi (agent /entretien, chapitres à la demande 2, minéraux fusionnés) ; avant : 08.12.2026 (agent /app, décisions de la 2e série) ; avant : 08.12.2026 (agent /entretien, chapitres à la demande) ; avant : 08.12.2026 (agent /contenu, compétences France collège) ; avant : 07.12.2026 nuit (agent /contenu, points 4–7) ; avant : 07.12.2026 soir (agent /entretien, découpage France par classe) ; avant : 07.12.2026 (agent /contenu, compétences suisses phase 1) ; avant : 07.12.2026 nuit (agent /entretien, poids France) ; avant : 07.12.2026 soir (agent /contenu, chantier moteur) ; avant : 07.12.2026 soir (agent /contenu, décisions collège FR) ; avant : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
+Dernière mise à jour : 09.12.2026 (agent /contenu, découpage des chapitres) ; avant : 08.12.2026 soir (agent /app, lot du 09.12) ; avant : 08.12.2026 soir (agent /contenu, faibles : diagnostic de la simulation) ; avant : 08.12.2026 soir (agent /app, commentaires du 08.12 : trigonométrie, filon) ; avant : 08.12.2026 soir (agent /contenu, niveau 2nde FR) ; avant : 08.12.2026 soir (agent /contenu, commentaires des testeurs et restes) ; avant : 08.12.2026 après-midi (agent /entretien, chapitres à la demande 2, minéraux fusionnés) ; avant : 08.12.2026 (agent /app, décisions de la 2e série) ; avant : 08.12.2026 (agent /entretien, chapitres à la demande) ; avant : 08.12.2026 (agent /contenu, compétences France collège) ; avant : 07.12.2026 nuit (agent /contenu, points 4–7) ; avant : 07.12.2026 soir (agent /entretien, découpage France par classe) ; avant : 07.12.2026 (agent /contenu, compétences suisses phase 1) ; avant : 07.12.2026 nuit (agent /entretien, poids France) ; avant : 07.12.2026 soir (agent /contenu, chantier moteur) ; avant : 07.12.2026 soir (agent /contenu, décisions collège FR) ; avant : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+
+## 09.12 — /contenu DÉCOUPAGE DES CHAPITRES (mission urgente) (branche agent/contenu, non publiée, fusionnable) ; rapport `archive/contenu_decoupage_09-12.md`
+- France 6e–Tle : vrais chapitres de chaque classe (`FR_CHAPITRES`, fin de `src/fr_college.js`) au lieu des 4 domaines du cycle
+  (5e « Nombres et calculs » 29 notions → plus gros chapitre 7) et de l'« Automatismes » de 2nde (15 notions de collège → rangées
+  dans 15 vrais chapitres de 2nde). Reprises d'une classe antérieure seulement si un attendu officiel de la classe les cite
+  (REF_FR.q) ; sinon chapitre de leur classe (« 6e · Fractions »), replié, toujours après ceux de l'année. 1re : automatismes de
+  l'épreuve anticipée en 2 chapitres ; Tle : « Compléments » fondu, dénombrement / loi binomiale séparés.
+- Suisse : CO, Collège, MP gardés (chapitres des référentiels ; les « notions d'années antérieures » relevées le matin sont des
+  compétences du référentiel de l'année : 11e ch. 1 = 11NO1.01–11) ; 2e Collège « 10. Géométrie vectorielle » numérotée.
+- Test permanent `tests/chapitre_classe.html#section=decoupage` (20 classes) ; `denominations.html` : intitulés de compétences lisibles.
+- Commentaires : positionnement 2nde (plus de masse volumique : reprises de la classe d'abord, France seulement) ; « Mes compétences »
+  2nde.AU.08 et 8 autres intitulés FR réécrits (fractions perdues à l'extraction), lettres italiques → ordinaires.
+- **À décider** : (1) libellés de chapitres France à relire (liste dans le rapport), notamment 4e « Triangles emboîtés et
+  proportionnalité », 2nde « Proportions et évolutions » (avec unités composées), 1re « Automatismes (épreuve anticipée) : … » ;
+  (2) 13 reprises sans attendu officiel (ex. factoriser en 4e, Thalès 4e en 3e) : rangées dans leur classe mais encore « de
+  l'année » pour le moteur (againFR) — les retirer d'againFR ? ; (3) Collège 3e « 1. Prérequis » (8 reprises de 2e, chapitre
+  Sésamath Ma3) : garder comme chapitre de l'année ou replier ? ; (4) 11e « 10. Fonctions » sans notion propre à la 11e
+  (11FA5.04–05 : ax², a/x, x³, √x) : trou de contenu.
+- Badges de chapitre France : chapitres de l'année seulement (grille corrigée à 360 px). Suite complète verte (123 pages), poids ordre vert, aucun plafond relevé.
+- Reste pour /app : carte de progression de « Mon butin » = un rang par chapitre (16 en 5e au lieu de 5) : à dérouler sur
+  demande (commentaire du 09.12, déjà prévu pour /app).
 
 ## 09.12 (lancé le 08.12 soir) — /app LOT DU 09.12 fait (branche agent/app-0912, non publiée, fusionnable) ; rapport `archive/app_lot_09-12.md`
 Planche : `~/Projets/5min2maths-presentation/controle/lot_09-12/index.html` (captures 360 px avant / après, romand et France ; copiée dans Dropbox).

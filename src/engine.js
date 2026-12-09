@@ -67,6 +67,9 @@ function frDomain(id) {
   if (/diagramme|moyenne|médiane|statist|probab|proportion|pourcentage|fonction|graphique|tableau|échelle|vitesse|débit|grandeurs quotients/i.test(L)) return "OGD";
   return { no: "NC", fa: "NC", gm: "GM", es: "EG" }[n.theme] || "NC";
 }
+/* 09.12 : classe d'un chapitre français (clé de THEME_LABEL.FR) : collège « C6… » (6e) à « C3… » (3e), lycée « 2… », « 1… », « T… » ;
+   « 2AU » (ancien chapitre « Automatismes », plus utilisé) : sans classe. */
+const frYearOf = (k) => (!k || k === "2AU" ? null : k[0] === "C" ? { 6: [6, "6e"], 5: [7, "5e"], 4: [8, "4e"], 3: [9, "3e"] }[k[1]] || null : { 2: [10, "2nde"], 1: [11, "1re"], T: [12, "Tle"] }[k[0]] || null);
 /* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée FR 2e ronde : le même calcul de suite revenait 6 à 8 fois sur 20,
    jusqu'à 5 de suite, sous deux notions et sept étiquettes) : FAMILLE DE CALCUL, commune à toutes les notions ; dans make, une famille
    vue dans les 2 dernières questions (toutes notions confondues, state.recentCalc) est évitée quand c'est possible. */
@@ -976,6 +979,11 @@ const Engine = {
        Collège de Genève et MP : notion venue du CO → son chapitre du CO (« CO 10e · 6. Puissances et racines »). */
     /* 05.12 nuit (/contenu, 1re française) : FR_THEME_G[classe][notion] = chapitre propre à une classe française (automatismes de 1re rangés en « Automatismes ») */
     if (ref === "FR" && typeof FR_THEME_G !== "undefined" && FR_THEME_G[profile.grade] && FR_THEME_G[profile.grade][id]) return "FR." + FR_THEME_G[profile.grade][id];
+    /* 09.12 (/contenu, découpage des chapitres ; testeur 2nde : « c'est le bazar, tout plein de trucs différents dans Nombres et calculs ») :
+       France, de la 6e à la Tle, VRAIS chapitres de chaque classe (FR_CHAPITRES, src/fr_college.js, posés dans FR_THEME_G). Notion d'une
+       autre classe qui n'est pas au programme de celle de l'élève : chapitre de SA classe (« 6e · Fractions »), replié avec les années
+       précédentes ; jamais mélangée dans un chapitre de l'année. */
+    if (ref === "FR" && typeof FR_THEME_G !== "undefined") { const n0 = NOTIONS.find((x) => x.id === id), g0 = n0 && n0.FR && n0.FR[0]; if (g0 && FR_THEME_G[g0] && FR_THEME_G[g0][id]) return "FR." + FR_THEME_G[g0][id]; }
     if (ref === "FR" && (!k || profile.grade <= 9)) return "FRD." + frDomain(id);
     if (k) return ref + "." + k;
     const by = typeof ORDRE_THEME !== "undefined" && (ORDRE_THEME.CO_BY || {})[id];
@@ -987,8 +995,8 @@ const Engine = {
     const [ref, k] = key.split(".");
     if (!k) return THEMES[key];
     if (ref === "FRD") return (profile && profile.grade >= 10 ? "Collège · " : "") + FR_DOMAINS[k];
-    /* Lycée français : chapitre d'une autre année précédé de l'année (« 2nde · Fonctions »). */
-    const fy = ref === "FR" && k !== "2AU" && { 2: [10, "2nde"], 1: [11, "1re"], T: [12, "Tle"] }[k[0]];
+    /* Lycée français : chapitre d'une autre année précédé de l'année (« 2nde · Fonctions ») ; 09.12 : collège aussi (« 6e · Fractions »). */
+    const fy = ref === "FR" && frYearOf(k);
     if (fy && profile && fy[0] !== profile.grade) return fy[1] + " · " + THEME_LABEL.FR[k];
     const y = ref === "CO" && k.split("C")[0], coElsewhere = profile && this.refOf(profile) !== "CO";
     return (y && profile && +y !== profile.grade ? (coElsewhere ? "CO " : "") + y + "e · " : "") + THEME_LABEL[ref][k];
@@ -1000,6 +1008,8 @@ const Engine = {
       const [ref, t] = k.split(".");
       if (!t) return 1000 + Object.keys(THEMES).indexOf(k);
       if (ref === "FRD") return (profile && profile.grade >= 10 ? 600 : 0) + Object.keys(FR_DOMAINS).indexOf(t);
+      /* 09.12 : France, chapitres d'une autre classe après ceux de l'année (classe la plus récente d'abord) */
+      if (ref === "FR") { const fy = frYearOf(t); return Object.keys(THEME_LABEL.FR).indexOf(t) + (fy && profile && fy[0] !== profile.grade ? 2000 + 1000 * Math.abs(profile.grade - fy[0]) : 0); }
       return Object.keys(THEME_LABEL[ref]).indexOf(t) + (ref === "CO" && profile && +t.split("C")[0] !== profile.grade ? 500 : 0);
     };
     return keys.sort((a, b) => pos(a) - pos(b));
@@ -1569,7 +1579,12 @@ const Engine = {
   // Positionnement : premier repère rapide (5 notions vues ou en cours) ; le niveau se précise ensuite au fil des séances, en variant les thèmes, notions récentes d'abord.
   placementPlan(state) {
     const all = this.eligible(state), recent = all.filter((id) => this.isRecent(state, id));
-    const ids = recent.length >= 3 ? recent : all;
+    let ids = recent.length >= 3 ? recent : all;
+    /* 09.12 (commentaire de l'auteur, 2nde française : « J'ai eu un exercice de masse volumique en positionnement seconde. Normal ? ») :
+       le positionnement prenait les notions les plus récentes de chaque thème, donc la fin de 3e (masse volumique et débit, gquot) ;
+       en France, il porte d'abord sur les notions d'avant que le programme de la classe REPREND (« de l'année », automatismes de 2nde :
+       calcul littéral, fractions, racines, fonctions affines, Pythagore, Thalès…), s'il y en a au moins 5. Suisse inchangée. */
+    if (state.profile.system === "FR") { const cur = new Set(this.catalog(state.profile).filter((c) => c.current).map((c) => c.id)), rep = all.filter((id) => cur.has(id)); if (rep.length >= 5) ids = rep; }
     const byTheme = {};
     for (const id of ids) {
       const n = NOTIONS.find((x) => x.id === id);
