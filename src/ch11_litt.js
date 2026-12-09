@@ -755,7 +755,7 @@
     ],
   });
 })();
-// @paquet - — 09.12 (/contenu niveau 11e) : litecr, litinterp, litequiv ; morceau retiré du premier chargement en France (build.py)
+// @paquet 11s — 09.12 (/contenu niveau 11e) : litecr, litinterp, litequiv ; à partir de la 11e (catalogues du Collège et de la MP), jamais en 9e–10e ; retiré en France (build.py)
 /* 09.12 (/contenu niveau 11e, rapport tools/archive/contenu_11fa2_09-12.md) : les trois compétences du chapitre « 5. Calcul
    littéral » de 11e qui n'avaient aucune question, alors qu'elles sont au champ EVACOM 11e (« interpréter des expressions
    littérales et identifier celles qui sont équivalentes » ; conventions d'écriture entre crochets, années antérieures) :
