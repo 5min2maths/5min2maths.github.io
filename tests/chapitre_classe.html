@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Chapitre « En ce moment en classe » servi en priorité ; revue des élèves joués du 26.11, 4e passage.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11.
+     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11, decoupage (09.12).
      Une seule section : chapitre_classe.html#section=chapitre_classe -->
 <body><main id="app"></main>
 <script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
@@ -197,6 +197,74 @@ try {
   }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 14).join("\n") : "ok revue p4 (11 points) : " + log.join(" | ");
+});
+/* ======== decoupage (09.12) ======== */
+Lot.section("decoupage", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+/* 09.12 (mission urgente de l'enseignant, « découpage des chapitres » ; testeur 2nde : « c'est le bazar, tout plein de trucs
+   différents dans Nombres et calculs ») : pour TOUTES les classes (France 6e–Tle, CO 9e–11e, Collège 1re–4e MA1 et MA2, MP 1re–4e),
+   chaque chapitre proposé « En ce moment en classe » (nowChapters) est un vrai chapitre de l'année :
+   1. libellé = chapitre du référentiel de la classe, jamais un domaine (« Nombres et calculs », « Nombres et opérations »…),
+      jamais vide ni « undefined », unique dans la classe ;
+   2. un chapitre de l'année ne contient que des notions du PROGRAMME de la classe : placées dans la classe, ou reprises que
+      le référentiel de la classe nomme (CO : référentiel cycle, CO_BY ; Collège : chapitre Sésamath de l'année, MATU / MATU_ALT /
+      MATU_REP ; France : chapitre de la classe (FR_CHAPITRES) ET attendu officiel de la classe qui cite la notion (REF_FR.q) ou
+      reprise déclarée (FR_SHOW)) ;
+   3. au moins une notion ; taille ≤ 10 en France (tables FR_CHAPITRES) et ≤ 20 ailleurs (chapitres du plan d'études : MP 1re
+      « Calcul numérique » 19, Collège 1re « 7. Degré 2 » 17 sont des chapitres réels du plan) ;
+   4. chapitres d'une autre année : libellé préfixé de l'année (« 6e · », « 10e · », « 2nde · »), APRÈS ceux de l'année, sans notion
+      placée dans la classe ;
+   5. numérotation croissante des chapitres de l'année (CO, Collège), chaque numéro au plus une fois ;
+   6. toute notion « de l'année » du catalogue est dans un chapitre. */
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, log = [];
+try {
+  const DOM = /^(Nombres et calculs|Organisation et gestion de données, fonctions|Grandeurs et mesures|Espace et géométrie|Algorithmique et programmation|Automatismes|Nombres et opérations|Fonctions et algèbre|Espace)$/;
+  const OLD = /^(CO )?\d+e · |^(2nde|1re|Tle|Collège) · /;
+  const FRC = { 6: "6e", 7: "5e", 8: "4e", 9: "3e", 10: "2nde", 11: "1re", 12: "Tle" };
+  const refFr = (g, id) => Object.entries((typeof REF_FR !== "undefined" && REF_FR.q) || {}).some(([c, L]) => (c.startsWith(FRC[g] + ".") || c.startsWith(FRC[g] + "-")) && L.includes(id));
+  const P = [];
+  for (const g of [6, 7, 8, 9, 10, 11, 12]) P.push(["FR " + FRC[g], { system: "FR", grade: g, track: "college" }]);
+  for (const g of [9, 10, 11, 12, 13]) P.push(["CH " + g, { system: "CH", grade: g, track: "college" }]);
+  for (const g of [14, 15]) for (const niv of ["N", "R"]) P.push(["CH " + g + niv, { system: "CH", grade: g, track: "college", niv }]);
+  for (const g of [12, 13, 14, 15]) P.push(["MP " + g, { system: "CH", grade: g, track: "mp" }]);
+  let nCh = 0, nRep = 0, big = [0, ""];
+  for (const [nom, pr] of P) {
+    state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.placed = true;
+    const p = state.profile, g = p.grade, ref = Engine.refOf(p), chs = nowChapters();
+    const own = (id) => { const pl = placeOf(NOTIONS.find((x) => x.id === id), p); return !!(pl && pl[0] === g); };
+    const prog = (id) => {
+      if (own(id)) return true;
+      if (ref === "CO") return !!((ORDRE_THEME.CO_BY || {})[id] || {})[g];
+      if (ref === "MATU") return ["MATU", "MATU_ALT", "MATU_REP"].some((m) => ((ORDRE_THEME[m] || {})[id] || "").startsWith("M" + (g - 11)));
+      if (ref === "FR") return !!(FR_THEME_G[g] && FR_THEME_G[g][id]) && (refFr(g, id) || ((typeof FR_SHOW !== "undefined" && FR_SHOW[g]) || []).includes(id));
+      return false;
+    };
+    const labs = chs.map((c) => c.label);
+    ok(new Set(labs).size === labs.length, nom + " : libellés en double " + labs.join(" | "));
+    let seenOld = false, lastNum = 0;
+    for (const ch of chs) {
+      const L = ch.label, old = OLD.test(L);
+      ok(L && !/undefined/.test(L) && !(DOM.test(L.replace(OLD, "")) && !(ref === "FR" && g >= 10 && /^Algorithmique et programmation$/.test(L))), nom + " : chapitre « " + L + " » (domaine ou vide)");
+      ok(ch.ids.length >= 1, nom + " : chapitre vide " + L);
+      if (old) { seenOld = true; ok(!ch.ids.some(own), nom + " : notion de l'année dans « " + L + " » : " + ch.ids.filter(own).join(", ")); continue; }
+      nCh++;
+      ok(!seenOld, nom + " : chapitre de l'année « " + L + " » après ceux des années précédentes");
+      const max = ref === "FR" ? 10 : 20;
+      ok(ch.ids.length <= max, nom + " : « " + L + " » fourre-tout (" + ch.ids.length + " notions > " + max + ")");
+      if (ch.ids.length > big[0]) big = [ch.ids.length, nom + " " + L];
+      const hors = ch.ids.filter((id) => !prog(id));
+      ok(!hors.length, nom + " : « " + L + " » mélange des notions hors programme de la classe : " + hors.join(", "));
+      nRep += ch.ids.filter((id) => !own(id)).length;
+      const m = /^(\d+)\. /.exec(L);
+      if (ref === "CO" || ref === "MATU") { ok(m, nom + " : chapitre non numéroté « " + L + " »"); if (m) { ok(+m[1] > lastNum, nom + " : numérotation « " + L + " » après " + lastNum); lastNum = +m[1]; } }
+    }
+    const inCh = new Set(chs.flatMap((c) => c.ids));
+    const miss = Engine.catalog(p).filter((c) => c.current && state.notions[c.id] && !inCh.has(c.id)).map((c) => c.id);
+    ok(!miss.length, nom + " : notions de l'année sans chapitre " + miss.join(", "));
+    ok(chs.some((c) => !OLD.test(c.label)), nom + " : aucun chapitre de l'année");
+  }
+  log.push(P.length + " classes, " + nCh + " chapitres de l'année, " + nRep + " reprises au programme, plus gros : " + big[1] + " (" + big[0] + ")");
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok découpage des chapitres : " + log.join(" | ");
 });
 Lot.lance();
 </script>
