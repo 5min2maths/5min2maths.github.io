@@ -44,12 +44,41 @@ Leur marge est large (voir le tableau).
 
 ## Poids (Ko gzip, premier chargement d'un élève sans notion travaillée ; tools/poids.py taille)
 
-(rempli après les tests)
+| Classe | Avant (master 6025080) | Après | Plafond | Reste | Tous chapitres vus |
+|---|---|---|---|---|---|
+| 6e / 5e / 4e | 1'298 / 1'613 / 1'668 | 1'299 / 1'614 / 1'668 | 1'670 / 1'704 / 1'735 | 371 / 90 / 67 | — (pas de chapitre) |
+| 3e | 1'752 | **1'730** | 1'760 | 30 | 1'760 |
+| 2nde | 2'033 | **1'997** | 2'066 | 69 | 2'043 |
+| 1re | 2'009 | **1'988** | 2'056 | 68 | 2'017 |
+| Tle | 2'026 | **1'996** | 2'049 | 53 | 2'035 |
+| suisses | — | ± 0 | inchangés | 9e 6, 10e 4, MP 1re 8, MP 2e 8 | 3e Collège 1'784 / 1'784, 4e 1'900 / 1'900 |
+
+Empreinte suisse identique (tests/suisse.html vert, référence non régénérée ; poids.py ordre toutes classes vert). Aucun plafond relevé.
 
 ## Tests
 
-(rempli après les tests)
+- `tools/poids.py ordre` : vert pour chaque classe française découpée (empreinte identique aux sources au premier écran et après le
+  paquet x ; chapitres chargés un à un : chacun ne touche que ses notions ; élève avec un chapitre en classe et une notion
+  travaillée) ; toutes les classes dans la suite complète : vert.
+- `tools/test_paquets.py` : nouvelle section France (3e, 2nde, 1re, Tle : socle seul, séance sans question tirée hors chapitre,
+  préparation, Jour J, Ma progression, À polir, chapitre en classe + notion travaillée ; 2nde hors ligne : message, accueil,
+  reconnectée) : vert. Au passage : l'écran des compétences de 1re Collège est reconnu à « Je sais… » (Ma progression du 09.12).
+- `tools/test_hors_ligne.py` : Tle France, chapitre différé puis tous les chapitres depuis le cache du service worker : vert.
+- Suite complète (`tools/run_tests.sh`, 123 pages, dont poids.html, suisse.html, separation, chapitre_classe, poids.py ordre) :
+  **2 échecs, déjà présents sur master 6025080** (vérifié sur les sources de master) : `france.html` (« catalogue suisse modifié »
+  college11 → 15 : les 3 notions litecr, litinterp, litequiv de la fusion /contenu du 09.12, empreintes FP à mettre à jour) et
+  `plusdefi.html` (« plan du jour pas plus haut » 11e et 1re, mêmes valeurs sur master). Rien à voir avec ce chantier → /contenu.
 
-## À décider
+## À décider (enseignant)
+
+1. **Plafond « tous chapitres vus » France** (comme le Collège : mesure du 09.12 + 15 Ko ?) : 3e 1'760, 2nde 2'043, 1re 2'017,
+   Tle 2'035. Aujourd'hui non plafonné (la 3e est exactement à son plafond du premier chargement).
+2. **3e et 4e Collège « tous chapitres vus » à 0,1–0,5 Ko du plafond** (1'784 / 1'784 et 1'900 / 1'900, déjà au bord avant ce
+   chantier) : toute fusion qui grossit index.html ou leurs chapitres le dépassera.
 
 ## Reste à faire
+
+- 6e, 5e, 4e françaises : rendre paresseuses les lectures de TECH6 / COMPS6 / PRETFR4 / PRETFR5 au chargement (fr5, fr4, fr3),
+  puis découper comme la 3e. Pas urgent (marge ≥ 67 Ko).
+- Granularité : chaque classe a un chapitre « enrichissement » (plus…) qui touche des notions de plusieurs chapitres ; un élève
+  qui en a une en cours charge aussi ces voisins (fermeture). À affiner si besoin (enrichissement rangé par notion à la source).
