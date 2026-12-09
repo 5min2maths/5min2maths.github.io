@@ -1282,3 +1282,18 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .sess-stop { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1.5px solid var(--blue); background: var(--card); color: var(--blue); font-weight: 700; }
 /* 09.12 : touches trigonométriques dans une étape du pas à pas (cadre plus étroit) : « sin⁻¹ » entier à 360 px */
 .gstep .keypad.k-calc button.k-trig { font-size: .76rem; padding-left: 0; padding-right: 0; letter-spacing: -.02em; }
+/* 09.12 (enseignant : « avec l'arrivée des touches sin cos, les inverses dépassent des touches un peu ; même problème avec
+   puissance ») : sur téléphone le clavier est plus étroit que l'écran (marges de la carte, étapes du pas à pas), donc la règle
+   suit la largeur du CLAVIER (requête de conteneur), pas celle de l'écran. Sous 330 px : sin⁻¹ … en police proportionnelle
+   resserrée, exposant plus petit ; « puissance » abrégé en « puiss. » aussi sur le clavier de calcul. */
+.keypad { container-type: inline-size; }
+@container (max-width: 330px) {
+  .keypad button.k-trig { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .82rem; letter-spacing: -.02em; }
+  .keypad button.k-trig sup { font-size: .62em; }
+  .keypad .k-sub { font-size: .5rem; letter-spacing: -.02em; }
+  .keypad .ks-l { display: none; }
+  .keypad .ks-c { display: inline; }
+}
+@container (max-width: 270px) {
+  .keypad button.k-trig { font-size: .74rem; letter-spacing: -.04em; }
+}
