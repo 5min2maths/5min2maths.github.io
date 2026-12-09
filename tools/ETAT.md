@@ -25,6 +25,16 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - **À décider** : (1) retirer litconv (10e) de la 11e (doublon partiel) ? (2) « degré » au niveau 1 de litecr ou au niveau 2 ?
   (3) prix des contextes « sens d'un coefficient » (fitness, téléphone, vélo, électricité) à relire.
 
+## 09.12 soir — DÉCISIONS DE L'ENSEIGNANT (« ok pour tes reco »)
+1. Ligne « Je sais… » consolidée seulement si toutes ses notions le sont : gardé.
+2. Automatismes de l'année dans la section Révision (5e FR 33 codes, 2nde 9 AU) : gardé.
+3. 3e Collège « 1. Prérequis » compté comme un chapitre : gardé.
+4. Lignes « au-delà du programme » : PAS montrées aux élèves, seulement dans le suivi.
+5. « droites » en 1re Collège (1.FO.06c testé au Jour J par son code) : laissé ainsi jusqu'à l'ouverture.
+6. France : plafond « tous chapitres vus » = mesure du 09.12 (branche agent/entretien, chapitres à la demande FR) + 15 Ko, comme le Collège — À POSER après la fusion de agent/entretien (tests/poids.html, tools/poids.md).
+7. 3e et 4e Collège au bord du plafond « tous chapitres vus » (0,1–0,5 Ko) : ne pas relever, faire alléger par /entretien.
+File du 10.12 : (a) régression plusdefi ; (b) fusion agent/entretien (chapitres à la demande FR) + plafond FR (6) ; (c) /entretien allègement (7) ; publication le 11.12.
+
 ## 09.12 soir — session principale : 8 commentaires auteur traités (597bf87, a la suite) ; RÉGRESSION plusdefi à corriger
 - Fusionné : notions 11e litecr / litinterp / litequiv (ef0159f), litconv retirée de la 11e, prix litinterp, plafond « tous chapitres vus » + 12 Ko (11e, 1re–4e Collège, décision de l'enseignant, tools/poids.md).
 - Commentaires : gélule (diamètre en cote), bilan sans « N pépites avant grade », Devine compdiff reformulé, probabilités en fraction / décimal / % (histoires et défis « en % », spec.pctIn), héritage au plus petit dénominateur commun.
