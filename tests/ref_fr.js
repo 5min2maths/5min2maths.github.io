@@ -7,7 +7,7 @@
   const ok = (c, m) => { if (!c) bad.push(m); };
   /* Comptes du JSON (25.11) : 6e 94 (cycle 3 2025) ; 5e 151 (cycle 4 2026) ; 4e 64 et 3e 53 (attendus 2019) ;
      2nde 91, 1re 60, Tle 52 (programmes 2026 ; Tle : 2019, 05.12 nuit ; automatismes compris ; 04.12 : 2nde + 12 automatismes de géométrie, statistiques, probabilités, AU.19–AU.30). */
-  const EXP = [["6e", 6, 94], ["5e", 7, 151], ["4e", 8, 64], ["3e", 9, 53], ["2nde", 10, 91], ["1re", 11, 60], ["Tle", 12, 52]] /* 05.12 nuit : Tle sur le programme 2019 (en vigueur en 2026-2027), 52 items */;
+  const EXP = [["6e", 6, 106], ["5e", 7, 151], ["4e", 8, 64], ["3e", 9, 53], ["2nde", 10, 91], ["1re", 11, 60], ["Tle", 12, 53]] /* 05.12 nuit : Tle sur le programme 2019 (en vigueur en 2026-2027), 52 items ; 09.12 (master c16d97e, 13 items officiels ajoutés) : 6e 94 → 106, Tle 52 → 53 */;
   const OLDS = { 6: 0, 7: 1, 8: 1, 9: 1, 10: 1, 11: 2, 12: 3 };
   const P = (grade) => ({ system: "FR", grade, track: "college", minutes: 5 });
   const overflow = () => {
@@ -29,7 +29,7 @@
           const miss = [...can].filter((i) => !sure.has(i)); nCh++;
           ok(rows.length <= FT_MAX && (!miss.length || can.size > FT_MAX), "test complet " + p.system + "-" + p.grade + " « " + th + " » : notions sans question garantie " + miss.join(", ") + " (" + rows.length + " lignes)"); } }
       state = keep; ok(nCh > 8, "tests complets contrôlés : " + nCh); }
-    ok(REF_FR.c.length === 565, "565 items dans REF_FR (" + REF_FR.c.length + ")");
+    ok(REF_FR.c.length === 578, "578 items dans REF_FR (" + REF_FR.c.length + ")"); /* 09.12 : 565 + 13 (master c16d97e) */
     const ids = new Set(NOTIONS.map((n) => n.id));
     for (const [lab, g, n] of EXP) {
       const p = P(g), L = Referentiel.list(p);
@@ -57,20 +57,19 @@
        LSU sans chiffre ; plus de domaines ni de listes des années précédentes (chapitres des années précédentes repliés). */
     screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true)); /* 09.12 : texte des chapitres et de « Comment ça marche ? » repliés */
     let t = app.innerText;
-    const yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".js-code, .pg-others .rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title") || e.textContent.trim()));
+    const yr = (e) => !e.closest(".pg-olds") || !!e.closest(".pg-rev") /* 09.12 après-midi : automatismes de l'année rangés en révision par la maquette (5e, 2nde) */, codesOf = () => new Set([...app.querySelectorAll(".js-code, .pg-others .rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title") || e.textContent.trim()));
     const L3 = Referentiel.list(state.profile), lost = L3.filter((r) => !codesOf().has(r.code)).map((r) => r.code);
     ok(L3.length === 53 && !lost.length, "3e : les 53 attendus de l'année rangés dans Ma progression (absents : " + lost.slice(0, 5).join(" ") + ")");
-    ok(!!app.querySelector('.js-code[title="' + r1.code + '"]') && t.includes(r1.label), "3e : intitulé affiché, code officiel en petit (" + r1.code + ")");
+    /* 09.12 après-midi (/app, « Je sais… » validés, src/jesais.js) : texte du « Je sais… » (maquette), code en petit */
+    ok(!!app.querySelector('.js-code[title="' + r1.code + '"]') && !!app.querySelector('.js-code[title="' + r1.code + '"]').closest(".js-row").querySelector(".jl").textContent.trim(), "3e : « Je sais… » affiché, code officiel en petit (" + r1.code + ")");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     const notes = [...app.querySelectorAll(".js-row .note, .rcomp .note")];
     ok(notes.length && notes.every((e) => !/\d/.test(e.textContent)), "pastilles sans chiffre");
     ok(notes.every((e) => /^(Insuffisante|Fragile|Satisfaisante|Très bonne)$/.test(e.textContent.trim())), "pastilles LSU : " + [...new Set(notes.map((e) => e.textContent.trim()))].join(", "));
     ok(notes.some((e) => e.classList.contains("frag") || e.classList.contains("ok")), "pastille de niveau affichée (3/5 = fragile ou satisfaisante)");
-    const ns = [...app.querySelectorAll(".pg-others .rcomp")].filter((e) => /travaillé en classe/.test(e.textContent));
-    const nsExp = L3.filter((r) => !Referentiel.hasQuestions(r)).length;
-    ok(ns.length >= nsExp && nsExp > 0, "3e : " + ns.length + " items « travaillé en classe » pour " + nsExp + " sans question");
-    ok(ns.every((e) => !e.querySelector(".note") && !e.querySelector(".rtest")), "item non saisissable : ni pastille ni « Me tester »");
-    ok(/Travaillés en classe/.test(app.innerText), "3e : phrase des items travaillés en classe");
+    /* 09.12 après-midi : plus de bloc « Autres attendus » ; ligne sans question = grise (« bientôt » / « en classe »), ni pastille ni « Me tester » */
+    const ns = [...app.querySelectorAll(".js-off-row")];
+    ok(ns.length > 0 && ns.every((e) => !e.querySelector(".note") && !e.querySelector(".jstest") && /^(bientôt|en classe)$/.test(e.querySelector(".tag").textContent)), "3e : " + ns.length + " lignes grises, ni pastille ni « Me tester »");
     { const tp = app.querySelector(".pg-top").innerText; /* 09.12 : en-tête et aide (les intitulés dépliés peuvent dire « moyenne ») */ ok(/maîtrise/.test(tp) && !/note de 1 à 6|moyenne/.test(tp) && !/note de 1 à 6/.test(app.innerText), "3e : vocabulaire LSU, pas de note suisse"); }
     let xs = overflow(); ok(!xs.length, "3e : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
     ok(JSON.stringify(state.comps) === before, "state.comps intact à l'affichage");
@@ -81,18 +80,19 @@
     ok(!!b, "bouton Me tester sur " + r1.code);
     if (b) {
       b.click();
-      ok(session && session.ctest && session.ctest.code === r1.code && session.plan.length === 3, "Me tester : 3 questions");
+      ok(session && session.ctest && session.ctest.row && session.ctest.row.codes.includes(r1.code) && session.plan.length === 3, "Me tester : 3 questions"); /* 09.12 après-midi */
       const cat = new Set(Engine.catalog(P(9)).map((c) => c.id));
       ok(session.plan.every((x) => cat.has(x.split("|")[0])), "Me tester : notions du catalogue France (" + session.plan.join(", ") + ")");
-      ok(ctestNote(session.ctest) === Referentiel.note(state, r1), "bilan du test : niveau de l'item officiel");
+      ok(ctestNote(session.ctest) === Referentiel.note(state, session.ctest.row.ref), "bilan du test : niveau du « Je sais… » (ses codes réunis, 09.12)");
       session = null;
     }
     /* Chaque classe : chapitres d'autres années repliés à part, rien ne dépasse à 360 px (tout déplié), attendus de l'année rangés. */
     for (const [lab, g, n] of EXP) {
       fresh(P(g)); screenComps();
       const o = app.querySelectorAll(".pg-olds");
-      ok(o.length <= 1 && [...o].every((e) => !e.open), lab + " : chapitres des années précédentes repliés");
-      if (g === 10 || g === 11) ok(app.textContent.includes("Automatismes") /* 09.12 : chapitre replié */, lab + " : automatismes");
+      ok(o.length <= 1 && [...o].every((e) => !e.open), lab + " : révision / années précédentes repliées");
+      if (g === 11) ok(app.textContent.includes("Automatismes") /* 09.12 : chapitre replié */, lab + " : automatismes");
+      if (g === 10) ok(/Révision/.test(app.textContent) && [...app.querySelectorAll(".pg-rev .js-code")].some((e) => /^2nde\.AU\./.test(e.title)), lab + " : automatismes (section Révision de la maquette, 09.12 après-midi)");
       app.querySelectorAll("details").forEach((e) => (e.open = true));
       xs = overflow(); ok(!xs.length, lab + " : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
       const cs = codesOf(), Lg = Referentiel.list(state.profile);
@@ -105,11 +105,13 @@
     fresh(P(6));
     const L6 = Referentiel.list(state.profile).filter((r) => (r.links || []).length);
     const sansCourt = L6.filter((r) => !REF_FR_COURT[r.code] && r.label.length > 48).map((r) => r.code);
-    ok(!sansCourt.length, "6e : attendus rattachés sans intitulé court : " + sansCourt.join(", "));
+    /* 09.12 après-midi : la 6e affiche ses « Je sais… » validés (src/jesais.js) ; REF_FR_COURT ne sert plus qu'aux lignes d'avant (jjRefRows) :
+       les 12 items de 6e ajoutés le 09.12 (master c16d97e) n'ont pas d'intitulé court, sans effet à l'écran */
+    ok(!sansCourt.length || !!jsSpec(), "6e : attendus rattachés sans intitulé court : " + sansCourt.join(", "));
     const malCourt = Object.entries(REF_FR_COURT).filter(([c, s]) => { const r = Referentiel.list(state.profile).find((x) => x.code === c); return !(r && s.length < r.label.length && s.length <= 48); }).map(([c]) => c);
     ok(!malCourt.length, "6e : intitulés courts (≤ 48 signes, plus courts que l'officiel, attendus de 6e) : " + malCourt.join(", "));
     const ids6 = [...new Set(L6.flatMap((r) => r.links))], R6 = jjRefRows(ids6);
-    ok(R6 && R6.length && R6.every((r) => (REF_FR_COURT[r.cid.slice(4)] ? r.full && r.label === REF_FR_COURT[r.cid.slice(4)] : !r.full && r.label.length <= 48)), "6e : lignes du Jour J à intitulé court + officiel");
+    ok(R6 && R6.length && R6.every((r) => (REF_FR_COURT[r.cid.slice(4)] ? r.full && r.label === REF_FR_COURT[r.cid.slice(4)] : (!r.full && r.label.length <= 48) || !!jsSpec() /* 09.12 après-midi : 6e en « Je sais… » validés ; items ajoutés le 09.12 sans intitulé court */)), "6e : lignes du Jour J à intitulé court + officiel");
     app.innerHTML = '<div class="card flat at-grid">' + R6.map((r) => '<div class="at-row"><span class="at-l">' + jjLabel(r) + '</span><span class="at-c">✓</span></div>').join("") + "</div>";
     ok(app.querySelectorAll(".at-full").length === R6.filter((r) => r.full).length && [...app.querySelectorAll(".at-full")].every((d) => !d.open), "6e : officiel replié au départ");
     app.querySelectorAll(".at-full").forEach((d) => (d.open = true));
@@ -126,7 +128,7 @@
     ok(/note de 1 à 6/.test(t) && !/maîtrise|positionn|travaillé en classe\b/.test(t), "Collège 1re : notes 1–6, vocabulaire inchangé");
     ok(app.querySelectorAll(".pg-olds").length <= 1, "Collège 1re : au plus un bloc d'années précédentes (chapitres du CO, 09.12)");
     fresh({ system: "CH", grade: 15, track: "college", niv: "R", minutes: 5 }); screenComps();
-    ok(app.querySelectorAll(".pg-olds").length === 1 && /années précédentes/.test(app.querySelector(".pg-olds summary").textContent), "Collège 4e : un seul bloc « Chapitres des années précédentes »");
+    ok(app.querySelectorAll(".pg-olds").length === 1 && /Révision/.test(app.querySelector(".pg-olds summary").textContent), "Collège 4e : un seul bloc « Révision » (09.12 après-midi)");
     /* 25.11 (phase CO) : le CO a son référentiel (PER, src/ref_co.js), sans vocabulaire LSU ; MP inchangé. */
     for (const [lab, p] of [["CO 10e", { system: "CH", grade: 10, track: "college" }], ["CO 11e", { system: "CH", grade: 11, track: "college" }]]) {
       fresh({ ...p, minutes: 5 });

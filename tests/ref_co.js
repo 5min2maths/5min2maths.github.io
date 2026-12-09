@@ -52,17 +52,16 @@
     const L10 = Referentiel.list(state.profile), lost = L10.filter((r) => !codesY.has(r.code)).map((r) => r.code);
     ok(L10.length === 84 && !lost.length, "10e : les 84 compétences de l'année rangées dans Ma progression (absentes : " + lost.slice(0, 5).join(" ") + ")");
     ok(!/MSN 3\d/.test(app.textContent), "10e : aucune mention « MSN 3x » à l'écran (30.11 soir, décision de l'enseignant)");
-    ok(!!app.querySelector('.js-code[title="' + r1.code + '"]') && t.includes(r1.label), "10e : intitulé affiché, code officiel en petit (" + r1.code + ")");
+    /* 09.12 après-midi (/app, « Je sais… » validés, src/jesais.js) : le texte affiché est celui du « Je sais… » (maquette), le code en petit */
+    ok(!!app.querySelector('.js-code[title="' + r1.code + '"]') && !!app.querySelector('.js-code[title="' + r1.code + '"]').closest(".js-row").querySelector(".jl").textContent.trim(), "10e : « Je sais… » affiché, code officiel en petit (" + r1.code + ")");
     ok(/note de 1 à 6/.test(t) && !/maîtrise|positionn/.test(t), "10e : notes 1–6, pas de vocabulaire LSU");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     const notes = [...app.querySelectorAll(".js-row .note")];
     ok(notes.length && notes.some((e) => /^\d/.test(e.textContent.trim())), "10e : une note chiffrée affichée");
-    const ns = [...app.querySelectorAll(".pg-others .rcomp")].filter((e) => /travaillée en classe/.test(e.textContent));
-    const nsExp = L10.filter((r) => !Referentiel.hasQuestions(r)).length;
-    ok(ns.length >= nsExp && nsExp > 0, "10e : " + ns.length + " items « travaillée en classe » pour " + nsExp + " sans question");
-    ok(ns.every((e) => !e.querySelector(".note") && !e.querySelector(".rtest")), "item non saisissable : ni note ni « Me tester »");
-    ok(/sont travaillées en classe|Travaillées en classe/.test(t + app.textContent), "10e : phrase des items travaillés en classe");
-    ok(app.querySelectorAll(".pg-olds").length === 1 && /années précédentes/.test(app.querySelector(".pg-olds summary").textContent), "10e : un bloc « Chapitres des années précédentes »");
+    /* 09.12 après-midi : plus de bloc « Autres compétences » ; une ligne sans question est grise (« bientôt » / « en classe »), sans note ni « Me tester » */
+    const ns = [...app.querySelectorAll(".js-off-row")];
+    ok(ns.length > 0 && ns.every((e) => !e.querySelector(".note") && !e.querySelector(".jstest") && /^(bientôt|en classe)$/.test(e.querySelector(".tag").textContent)), "10e : " + ns.length + " lignes grises, ni note ni « Me tester »");
+    ok(app.querySelectorAll(".pg-olds").length === 1 && /Révision/.test(app.querySelector(".pg-olds summary").textContent), "10e : un bloc « Révision » (9e)");
     screenComps(); ok(!app.querySelector(".pg-olds").open, "10e : années précédentes repliées");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     let xs = overflow(); ok(!xs.length, "10e : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
@@ -74,10 +73,10 @@
     ok(!!b, "bouton Me tester sur " + r1.code);
     if (b) {
       b.click();
-      ok(session && session.ctest && session.ctest.code === r1.code && session.plan.length === 3, "Me tester : 3 questions");
+      ok(session && session.ctest && session.ctest.row && session.ctest.row.codes.includes(r1.code) && session.plan.length === 3, "Me tester : 3 questions"); /* 09.12 après-midi : sur le « Je sais… » qui porte le code */
       const cat = new Set(Engine.catalog(P(10)).map((c) => c.id));
       ok(session.plan.every((x) => cat.has(x.split("|")[0])), "Me tester : notions du catalogue de l'élève (" + session.plan.join(", ") + ")");
-      ok(ctestNote(session.ctest) === Referentiel.note(state, r1), "bilan du test : note de l'item du PER");
+      ok(ctestNote(session.ctest) === Referentiel.note(state, session.ctest.row.ref), "bilan du test : note du « Je sais… » (ses codes réunis, 09.12)");
       session = null;
     }
     /* 26.11 (décision de l'enseignant, n° 15) : plus de ligne « Leçons » dans « Mes compétences » au CO */
@@ -119,8 +118,8 @@
         /* 30.11 soir : test complet ≈ 15 min, FT_MAX (24) questions au plus ; chaque compétence du référentiel d'abord */
         ok(F.rows.length <= FT_MAX, th + " : " + F.rows.length + " questions au test complet (24 au plus)");
         const nRef = all.filter((r) => r.pairs).length; /* plus de 24 compétences (chapitre 1 : reprises de 9e–10e) : celles de 11e d'abord */
-        for (const r of all) if (!have.has(r.cid) && !DROP_OK.includes(r.cid) && (r.pairs ? nRef <= FT_MAX || /^ref:11/.test(r.cid) : all.length <= FT_MAX)) miss.push(th + " " + r.cid);
-        ok(F.rows.every((r) => /^ref:/.test(r.cid)) || F.rows.some((r) => /^ref:/.test(r.cid)), th + " : lignes du référentiel au test complet");
+        for (const r of all) if (!have.has(r.cid) && !DROP_OK.includes(r.cid) && (r.pairs ? nRef <= FT_MAX || /^(ref:11|js:)/.test(r.cid) : all.length <= FT_MAX)) miss.push(th + " " + r.cid);
+        ok(F.rows.some((r) => /^(ref|js):/.test(r.cid)), th + " : lignes du référentiel (ou « Je sais… » validés, 09.12 après-midi) au test complet");
         for (const r of F.rows) if (!jjBuild(r, [2, 3, 1])) miss.push(th + " " + r.cid + " (aucune question)");
         out.push(th.slice(3) + " " + F.rows.length);
       }
@@ -129,13 +128,15 @@
          du plan d'études d'abord (si elles tiennent), puis les niveaux ; ordre du cours conservé. */
       { const ids3 = cat.filter((c) => /^CO\.11C0[567]$/.test(c.theme)).map((c) => c.id); state.prep = { ids: ids3, date: addDays(day(), 6) }; state.fullTest = null;
         const all3 = atAll(ids3), F3 = ftState(true), ref3 = all3.filter((r) => r.pairs), h3 = new Set(F3.rows.map((r) => r.cid));
-        ok(all3.length > FT_MAX && F3.rows.length === FT_MAX, "test complet de 3 chapitres : " + F3.rows.length + " questions sur " + all3.length + " lignes (24 au plus)");
+        /* 09.12 après-midi (« Je sais… » validés) : 20 lignes pour ces 3 chapitres (< 24) : toutes au test complet */
+        ok(F3.rows.length === FT_MAX || (all3.length <= FT_MAX && F3.rows.length >= all3.length), "test complet de 3 chapitres : " + F3.rows.length + " questions sur " + all3.length + " lignes (24 au plus)");
         /* 07.12 nuit (ftCap : chaque notion d'abord, par une ligne du référentiel) : toutes les questions sont des compétences du plan
            d'études tant qu'il en reste (aucune ligne de niveau à la place), et chaque notion du référentiel est interrogée */
         ok(ref3.length < FT_MAX || F3.rows.every((r) => r.pairs), "test complet : compétences du plan d'études d'abord");
-        { const inRef = new Set(ref3.flatMap((r) => r.pairs.map(([i]) => i))), sure = new Set(F3.rows.filter((r) => r.pairs && r.pairs.every(([i]) => i === r.id)).map((r) => r.id));
+        { const inRef = new Set(ref3.flatMap((r) => r.pairs.map(([i]) => i))), sure = new Set(F3.rows.filter((r) => r.pairs && r.pairs.every(([i]) => i === r.pairs[0][0])).map((r) => r.pairs[0][0])); /* 09.12 après-midi : notion d'une ligne « @notion » rangée sous la 1re notion du chapitre */
           ok(inRef.size > FT_MAX || [...inRef].every((i) => sure.has(i)), "test complet : notions sans question garantie " + [...inRef].filter((i) => !sure.has(i)).join(", ")); }
-        const ord = F3.rows.map((r) => ids3.indexOf(r.id)); ok(ord.every((v, i) => !i || v >= ord[i - 1]), "test complet : ordre du cours conservé");
+        /* 09.12 après-midi : ordre de la maquette « Je sais… » (= Ma progression) quand la classe en a une */
+        const P3 = jjPer(ids3), ord = P3.order ? F3.rows.map((r) => P3.order.findIndex((x) => x.cid === r.cid.split("@")[0])) : F3.rows.map((r) => ids3.indexOf(r.id)); ok(ord.every((v, i) => !i || v >= ord[i - 1]), "test complet : ordre du cours conservé");
         state.prep = null; state.fullTest = null; }
       const ch5 = cat.filter((c) => c.theme === "CO.11C05").map((c) => c.id);
       /* 30.11 : compétences du chapitre « 5. Calcul littéral » de 11e (référentiel cycle) rattachées à des notions */
@@ -477,7 +478,7 @@
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "MATU" && Referentiel.list(state.profile).length === 98, "Collège 1re : référentiel MATU, 98 compétences");
     screenComps();
-    ok(!app.querySelector(".lopen") && !!app.querySelector(".js-off"), "Collège 1re : compétences officielles repliées sous les chapitres (09.12)");
+    ok(!app.querySelector(".lopen") && !!app.querySelector(".js-code") && !app.querySelector(".js-off"), "Collège 1re : « Je sais… » validés, code officiel en petit (09.12 après-midi ; avant : compétences repliées sous les chapitres)");
     fresh({ system: "CH", grade: 15, track: "college", niv: "R", minutes: 5 }); screenComps();
     ok(Referentiel.list(state.profile, 1).every((r) => r.year === 1), "Collège 4e : années précédentes inchangées");
     /* 26.11 (phase MP) : la MP a son référentiel (plan d'études MP, src/ref_mp.js ; détail : tests/ref_mp.js). */

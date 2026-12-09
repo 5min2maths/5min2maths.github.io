@@ -48,10 +48,11 @@
        celles du Jour J (techniques) ; les compétences officielles sont RANGÉES PAR CHAPITRE, repliées sous les lignes, code en petit ;
        le reste dans « Autres compétences du programme ». */
     screenComps(); app.querySelectorAll("details:not(.bdg-sec)").forEach((d) => (d.open = true));
-    const t = app.innerText, yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title")));
+    const t = app.innerText, yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title], .js-code")].filter(yr).map((e) => e.getAttribute("title"))); /* 09.12 après-midi : « Je sais… » validés, code en petit (.js-code) */
     ok(Referentiel.list(state.profile).every((r) => codesOf().has(r.code)), "1re : les 98 compétences rangées dans Ma progression (" + codesOf().size + ")");
-    ok(!!app.querySelector('.rcomp [title="1.AL.03a"]') && /mise en évidence/.test(t), "intitulé officiel affiché, code en petit");
-    ok(/travaillée en classe/.test(t), "« travaillée en classe » affiché");
+    /* 09.12 après-midi (/app, « Je sais… » validés, src/jesais.js) : le « Je sais… » porte le code ; lignes sans question en gris */
+    ok(!!app.querySelector('.js-code[title="1.AL.03a"]') && /mise en évidence/.test(app.querySelector('.js-code[title="1.AL.03a"]').closest(".js-row").textContent), "« Je sais… » affiché, code en petit");
+    ok([...app.querySelectorAll(".js-off-row .tag")].some((e) => e.textContent === "en classe"), "« en classe » affiché");
     ok(/\d+ \/ \d+ consolidés cette année/.test(t), "compteur « consolidés cette année »");
     ok(app.querySelectorAll(".pg-olds").length <= 1, "1re : au plus un bloc d'années précédentes (chapitres du CO, 09.12)");
     let xs = overflow(); ok(!xs.length, "1re : débordement à 360 px : " + xs.slice(0, 3).join(" | "));
@@ -59,14 +60,14 @@
     const card = progCard();
     ok(/consolidés cette année/.test(card.replace(/<[^>]+>/g, "")), "progCard : « Je sais… » consolidés cette année");
     /* « Me tester » sur une compétence officielle */
-    const b = app.querySelector('.rtest[data-code="1.AL.03a"]');
+    const b = app.querySelector('.js-code[title="1.AL.03a"]').closest(".js-row").querySelector(".jstest"); /* 09.12 après-midi */
     ok(!!b, "bouton Me tester sur 1.AL.03a");
     if (b) {
       b.click();
-      ok(session && session.ctest && session.ctest.code === "1.AL.03a" && session.plan.length === 3, "Me tester : 3 questions, compétence officielle");
+      ok(session && session.ctest && session.ctest.row && session.ctest.row.codes.includes("1.AL.03a") && session.plan.length === 3, "Me tester : 3 questions, « Je sais… » qui porte la compétence");
       /* 07.12 nuit (décision n° 7) : liens par formes : factor à tous les niveaux qui tirent une forme de 1.AL.03a (avant : niveau 1 seulement) */
-      ok(session.plan.every((x) => /^factor\|[123]$/.test(x)), "Me tester : questions de factor (" + session.plan.join(", ") + ")");
-      ok(ctestNote(session.ctest) === 5, "bilan du test : note officielle");
+      ok(session.plan.every((x) => session.ctest.row.pairs.some(([i, d]) => x === i + "|" + d)), "Me tester : questions du « Je sais… » (" + session.plan.join(", ") + ")");
+      ok(ctestNote(session.ctest) === Referentiel.note(state, session.ctest.row.ref), "bilan du test : note du « Je sais… » (ses codes réunis)");
       session = null;
     }
     /* 4e MA1 / MA2 : MA2 de 4e retiré en MA1 ; rien ne dépasse, tout déplié */
