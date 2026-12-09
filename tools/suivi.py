@@ -219,52 +219,73 @@ def onglet_volumes(wb, bold, head_fill):
 
 
 def onglet_jesais(wb, bold, head_fill):
-    """09.12 (demande de l'enseignant) : les « Je sais… » de chaque classe (maquettes du 09.12, specs dans
-    5min2maths-presentation/controle/je_sais_09-12/_outils) avec l'état de leurs questions et leurs visualisations.
-    Source : suivi/je_sais_visus.json, écrit par _outils/visu_couv.py (à relancer après un changement de spec ou de visualisation)."""
+    """09.12 (décision de l'enseignant) : les « Je sais… » sont la PREMIÈRE PORTE D'ENTRÉE pour mesurer la couverture de l'app.
+    Un tableau unique par classe et par ligne : questions (formes), niveaux 1–3 et défi 4, leçon active, figures, audit de niveau,
+    visualisations. Specs : 5min2maths-presentation/controle/je_sais_09-12/_outils ; source suivi/je_sais_visus.json, écrite par
+    _outils/visu_couv.py (à relancer après un changement de spec, de visualisation, de suivi/inventaire.json ou de tools/niveau.json).
+    Limites : une notion partagée par plusieurs lignes leur prête ses formes ; ce qui est hors référentiel n'apparaît que par les
+    lignes « au-delà du programme » (histoires, maths curieuses, trésors : onglet Volumes)."""
     f = ROOT / "suivi" / "je_sais_visus.json"
     if not f.exists():
         return None
     d = json.loads(f.read_text())
     L = d["lignes"]
-    ws = wb.create_sheet("Je sais…", 3)
-    ws.append([f"« Je sais… » par classe — {d['date']} ({d.get('note', '')}). Questions : ok = au moins 3 formes ; faible = moins de 3 ; "
-               "bientôt = aucune question ; en classe = travaillé en classe, hors app. Détail ligne par ligne : onglet « Je sais… (détail) »."])
-    ws.append(["Classe", "« Je sais… »", "Questions ok", "Faibles", "Bientôt", "En classe", "Au-delà du programme", "Avec visualisation", "% visualisées"])
+    ws = wb.create_sheet("Je sais…", 1)
+    ws.append([f"Couverture de l'app par les « Je sais… » (porte d'entrée, décision du 09.12) — {d['date']} ({d.get('note', '')}). "
+               "Hors « en classe ». Compte double ou triple : une notion qui sert à plusieurs lignes leur prête les mêmes formes (le « ≥ 3 formes » "
+               "de ces lignes est surestimé). Détail ligne par ligne et filtres : onglet « Je sais… (détail) »."])
+    H = ["Classe", "« Je sais… »", "En classe (hors app)", "Avec questions", "≥ 3 formes", "Faibles (< 3)", "Bientôt (aucune)", "Niveaux 1–2–3",
+         "Défi 4", "Leçon active", "Figures", "Audit : au niveau", "Visualisation", "Au-delà du programme", "% ≥ 3 formes", "% visualisées",
+         "Notion propre (compté 1 fois)", "Notion partagée ×2", "Partagée ×3 ou plus"]
+    ws.append(H)
     for x in ws[2]:
         x.font, x.fill = bold, head_fill
     for r in d["resume"]:
         cl = [x for x in L if x["classe"] == r["classe"]]
-        n = lambda q: sum(1 for x in cl if x["questions"].startswith(q))
-        ws.append([r["classe"], len(cl), n("ok"), n("faible"), n("bientôt"), n("en classe"), sum(1 for x in cl if x.get("plus")),
-                   r["couvertes"], round(100 * r["couvertes"] / r["lignes"]) if r["lignes"] else None])
-    for col, w in zip("ABCDEFGHI", [16, 12, 12, 9, 9, 10, 12, 14, 12]):
+        app = [x for x in cl if x["questions"] != "en classe"]
+        c = lambda f: sum(1 for x in app if f(x))
+        n = len(app)
+        ws.append([r["classe"], len(cl), len(cl) - n, c(lambda x: x["formes"] > 0), c(lambda x: x["questions"] == "ok"), c(lambda x: x["questions"].startswith("faible")),
+                   c(lambda x: x["questions"] == "bientôt"), c(lambda x: x.get("niveaux") == "123"), c(lambda x: x.get("defi4")), c(lambda x: x.get("lecon")),
+                   c(lambda x: x.get("figures")), c(lambda x: x.get("audit") == "au niveau"), c(lambda x: x["visus"]), c(lambda x: x.get("plus")),
+                   round(100 * c(lambda x: x["questions"] == "ok") / n) if n else None, round(100 * c(lambda x: x["visus"]) / n) if n else None,
+                   c(lambda x: x["formes"] > 0 and x.get("partage", 1) == 1), c(lambda x: x["formes"] > 0 and x.get("partage", 1) == 2), c(lambda x: x["formes"] > 0 and x.get("partage", 1) >= 3)])
+    for col, w in zip("ABCDEFGHIJKLMNOPQRS", [16, 11, 11, 11, 10, 10, 11, 11, 8, 10, 9, 12, 12, 12, 11, 11, 14, 12, 12]):
         ws.column_dimensions[col].width = w
     ws.freeze_panes = "B3"
-    wd = wb.create_sheet("Je sais… (détail)", 4)
-    wd.append(["Une ligne par « Je sais… ». Gris : sans question ; rouge : moins de 3 formes ; vert (colonne Visualisations) : au moins une "
-               "visualisation branchée pour cette classe. Lien : …/#v-<nom>. Filtrer par classe ou par état."])
-    wd.append(["Classe", "Chapitre", "Je sais…", "Questions", "Formes", "Au-delà du programme", "Visualisations", "Liens", "Notions de l'app", "Codes du référentiel"])
+    wd = wb.create_sheet("Je sais… (détail)", 2)
+    wd.append(["Une ligne par « Je sais… ». Gris : sans question ; rouge : moins de 3 formes, niveaux incomplets ou audit à revoir ; vert : présent. "
+               "Visualisation : lien …/#v-<nom>. Filtrer par classe ou par colonne."])
+    wd.append(["Classe", "Chapitre", "Je sais…", "Questions", "Formes", "Niveaux", "Défi 4", "Leçon active", "Figures", "Audit de niveau",
+               "Visualisations", "Liens", "Au-delà du programme", "Compté × (notion partagée)", "Notions partagées", "Notions de l'app", "Codes du référentiel"])
     for x in wd[2]:
         x.font, x.fill = bold, head_fill
     red, gry, grn = PatternFill("solid", fgColor="FFC7CE"), PatternFill("solid", fgColor="EDEDED"), PatternFill("solid", fgColor="C6EFCE")
+    oui = lambda b: "oui" if b else ""
     for x in L:
-        wd.append([x["classe"], x["chapitre"], x["jesais"], x["questions"], x["formes"], "oui" if x.get("plus") else "",
-                   " ; ".join(x["visus"]), " ".join(x["liens"]), x["notions"], x["codes"]])
+        wd.append([x["classe"], x["chapitre"], x["jesais"], x["questions"], x["formes"], x.get("niveaux", ""), oui(x.get("defi4")), oui(x.get("lecon")),
+                   oui(x.get("figures")), x.get("audit", ""), " ; ".join(x["visus"]), " ".join(x["liens"]), oui(x.get("plus")), x.get("partage", 1) if x["formes"] else None, x.get("partage_notions", ""), x["notions"], x["codes"]])
         row = wd[wd.max_row]
         q = x["questions"]
-        if q.startswith(("bientôt", "en classe")):
-            row[3].fill = gry
-        elif q.startswith("faible"):
-            row[3].fill = red
+        if q in ("bientôt", "en classe"):
+            for k in range(3, 10):
+                row[k].fill = gry
+            continue
+        row[3].fill = red if q.startswith("faible") else grn
+        row[5].fill = grn if x.get("niveaux") == "123" else red
+        row[7].fill = grn if x.get("lecon") else gry
+        row[9].fill = grn if x.get("audit") == "au niveau" else red if x.get("audit") == "à revoir" else gry
         if x["visus"]:
-            row[6].fill = grn
-    for col, w in zip("ABCDEFGHIJ", [15, 28, 55, 14, 8, 10, 40, 22, 28, 28]):
+            row[10].fill = grn
+        if x.get("partage", 1) >= 3:
+            row[13].fill = red
+        elif x.get("partage", 1) == 2:
+            row[13].fill = PatternFill("solid", fgColor="FFF2CC")
+    for col, w in zip("ABCDEFGHIJKLMNOPQ", [15, 26, 52, 12, 7, 8, 7, 8, 8, 12, 36, 20, 10, 11, 24, 26, 26]):
         wd.column_dimensions[col].width = w
     wd.freeze_panes = "D3"
-    wd.auto_filter.ref = f"A2:J{wd.max_row}"
+    wd.auto_filter.ref = f"A2:Q{wd.max_row}"
     return d
-
 
 def comp_cols(c):
     k = c.get("comps") or []
@@ -608,7 +629,7 @@ def main():
     if vol:
         syn.append([f"Volumes de questions par classe (Suisse et France) : onglet Volumes, mesure du {vol['date']} ({vol['notions']} notions)."])
     if js:
-        syn.append([f"« Je sais… » par classe ({js['date']}) : {len(js['lignes'])} lignes, état des questions et visualisations — onglets « Je sais… » et « Je sais… (détail) »."])
+        syn.append([f"PORTE D'ENTRÉE (09.12) : couverture par les « Je sais… » ({js['date']}, {len(js['lignes'])} lignes) — formes, niveaux, défi 4, leçon active, figures, audit, visualisations : onglets « Je sais… » et « Je sais… (détail) »."])
     syn.append([f"Élève-robot : {n_r} problème(s) dans le dernier rapport (onglet Robot ; nouveaux en jaune)."])
     syn.append(["Statuts « Contrôlé » : à faire → vu → à corriger → validé. Colonnes automatiques recalculées par tools/suivi.py ; Contrôlé et Remarque conservés."])
     for col, w in zip("ABCDEFGHIJK", [12, 9, 10, 14, 16, 9, 11, 7, 9, 18, 14]):
@@ -617,7 +638,7 @@ def main():
         wb.move_sheet("Volumes", offset=1 - wb.sheetnames.index("Volumes"))
     if "Compétences (formes)" in wb.sheetnames:
         wb.move_sheet("Compétences (formes)", offset=2 - wb.sheetnames.index("Compétences (formes)"))
-    for i, nm in enumerate(("Je sais…", "Je sais… (détail)"), start=3):  # 09.12 : juste après Compétences (formes)
+    for i, nm in enumerate(("Je sais…", "Je sais… (détail)"), start=1):  # 09.12 : porte d'entrée, juste après la Synthèse
         if nm in wb.sheetnames:
             wb.move_sheet(nm, offset=i - wb.sheetnames.index(nm))
     OUT.parent.mkdir(exist_ok=True)
