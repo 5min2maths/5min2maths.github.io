@@ -25,6 +25,11 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 - **À décider** : (1) retirer litconv (10e) de la 11e (doublon partiel) ? (2) « degré » au niveau 1 de litecr ou au niveau 2 ?
   (3) prix des contextes « sens d'un coefficient » (fitness, téléphone, vélo, électricité) à relire.
 
+## 09.12 soir — session principale : 8 commentaires auteur traités (597bf87, a la suite) ; RÉGRESSION plusdefi à corriger
+- Fusionné : notions 11e litecr / litinterp / litequiv (ef0159f), litconv retirée de la 11e, prix litinterp, plafond « tous chapitres vus » + 12 Ko (11e, 1re–4e Collège, décision de l'enseignant, tools/poids.md).
+- Commentaires : gélule (diamètre en cote), bilan sans « N pépites avant grade », Devine compdiff reformulé, probabilités en fraction / décimal / % (histoires et défis « en % », spec.pctIn), héritage au plus petit dénominateur commun.
+- **À CORRIGER (rouge depuis la fusion ef0159f, vert sur d7d0687)** : tests/plusdefi.html, « 11e : plan du jour pas plus haut (1.77 → 1.77) | 1re : (1.96 → 1.69) | fort : pas plus de niveaux 3–4 ». Piste : les trois notions nouvelles de 11e arrivent dans la simulation de 5 semaines (graine 3) et commencent toutes au niveau 1 ; vérifier si c'est le test (état simulé) ou planSlots (plusDefi sans effet sur les notions nouvelles). À faire AVANT la publication du 11.12.
+
 ## 09.12 — VISUALISATIONS LOT 8 (session principale) — FUSIONNÉ dans master (03a3a90, d7d0687), non publié
 - 8 visus : images (préimages), domaine, barres (mise en équation), oignon (transformer une formule), horaire (vitesse = pente), densite, intersection (parabole/droite, Δ), parasite (équation rationnelle) ; branchées sur fimg, domaine, probeq, formule, vitesse, gquot, inter, eqrat ; droites → pente.
 - tests/visu.html L8-1 à L8-8 verts (test « écriture » d'intersection : lu ligne par ligne, faux positif corrigé) ; plafonds de poids tenus.
