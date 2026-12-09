@@ -517,8 +517,8 @@ try {
   ok(!own.length, "10e : niveau 1 propre à la 10e (fracadd, solides, aire3, fracrep, fracsimp, prop) " + own.join(" "));
   ok(/^decadd-1-/.test(Engine.make(S9, "decadd", 1).code) && /^prio-1-/.test(Engine.make(S9, "prio", 1).code), "UP10 : la 9e ne change pas");
   /* HORS_CO[10] */
-  const l10 = cnt(S10, "litconv", 3), l11 = cnt(S11, "litconv", 3, 80), v10 = cnt(S10, "valnum", 1);
-  ok(!l10["equiv-double"] && l10["equiv-deuxsimples"] >= 5 && l11["equiv-double"] >= 3, "litconv 3 : pas de double distributivité en 10e, deux simples distributivités à la place ; en 11e, toujours là " + JSON.stringify(l10));
+  const l10 = cnt(S10, "litconv", 3), v10 = cnt(S10, "valnum", 1);
+  ok(!l10["equiv-double"] && l10["equiv-deuxsimples"] >= 5, "litconv 3 : pas de double distributivité en 10e, deux simples distributivités à la place (09.12 : plus en 11e, remplacée par litequiv) " + JSON.stringify(l10));
   ok(!v10.aire && !v10.perim && v10["quot-rel"] >= 5 && v10["paren-rel"] >= 5 && Object.keys(v10).length >= 3, "valnum 1 en 10e : plus de formule du rectangle, formes avec relatifs " + JSON.stringify(v10));
   /* formes de 10e, tirées (mémoire des ctx corrigée) et réservées à la 10e */
   const F = [["fracrep", 2, ["neg-compare", "neg-ranger"]], ["fracrep", 3, ["neg-encadrer", "neg-compter"]], ["aire3", 2, ["demi-disque-fenetre", "quart-disque"]], ["aire3", 3, ["stade-perim", "stade-aire"]], ["solides", 3, ["pyr-inverse-faces", "pyr-inverse-aretes"]]];

@@ -703,7 +703,7 @@
   /* (3) Jour J : deux sous-groupes cochables d'un geste (un test chacun en classe) et l'ordre du cours (écrire, conventions,
      substituer, réduire, parenthèses, développer, identités, factoriser, prouver). Lu par screenPrep (src/app.js). */
   (globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C05"] = [
-    { label: "Calcul littéral 1", sub: "écrire, substituer, réduire, développer", ids: ["litelab", "litconv", "valnum", "reduire", "parenth", "distrib"] },
+    { label: "Calcul littéral 1", sub: "écrire, substituer, réduire, développer", ids: ["litelab", "valnum", "reduire", "parenth", "distrib"] },
     { label: "Calcul littéral 2", sub: "identités, factoriser, prouver", ids: ["idrem", "factor", "demoalg"] },
   ];
 
