@@ -321,3 +321,33 @@ dessinée dans sa case ; aires des tuiles aux trois étapes (3 b × 3 x) ; angle
 dessinés = hyp · sin / cos, rapports affichés identiques de k = 2 à 10 ; quartiles = deux conventions, boîte et médiane
 dessinées ; départs ≠ défis ; dansSvg, chev, 360 px ; dans la leçon après « Devine » et par lien #v-…
 tests/visu_fr.html : leçons françaises premiers (4e), f2formes (1re), quartiles (2nde) ; angles (5e) et quartiles (3e) n'ont pas de « Devine », donc pas de Visualise ; leçons suisses du lot 7 (dont ensco).
+
+## Lot 8 (09.12, « travaille sur de nouvelles visualisations », session principale) — branche agent/app-visu8, À FUSIONNER
+Inventaire des trous (notions sans `VISU.lesson`, script de la session, non commité) : 11e gquot, formule ; 1re Collège polyop,
+factor2, eq3, sys3, domaine, fimg, inter ; 2e Collège eqrat, homog (la leçon règle a et d : le geste est le défi, écarté) ; 10e probeq, vitesse ; 9e prio. Déjà écartés (calcul pur, lots 4 et 5) : polyop (gquot repris : #v-densite porte le sens de ρ = pente), factor2,
+eq3 ; sys3 (3D lourde) ; vitesse (la leçon se manipule déjà, mais sans le graphe : #v-horaire ajouté). Code : bloc « lot 8 » en fin de visu.js (paquet « v »).
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-images | Deux courbes (parabole (x − 1)² − 2, cubique (x³ − 12x) ÷ 4) ; « x → image » : la verticale coupe une seule fois ; « image → préimages » : la droite y = k coupe 0, 1, 2 ou 3 fois, préimages dessinées et lues ; « antécédent » en France | fimg (1re Collège, MP) |
+| #v-domaine | La fonction est une machine : x promené sur la droite graduée, calcul étape par étape ou « casse » (racine d'un négatif, division par 0) ; marques vertes / croix rouges ; le domaine se colore après des essais des deux sortes | domaine (1re Collège, MP) |
+| #v-barres | Modèle en barres : consécutifs (somme 63), âges (3 fois, 52), partage (8 de plus, 50) ; l'élève règle n jusqu'au total ; « Ranger » regroupe les n et les morceaux connus : 3n + 3 = 63 | probeq (10e, 11e CO) |
+| #v-oignon | La lettre au centre, les opérations en couches (dernière faite = dehors) ; l'élève choisit l'opération contraire de la couche du dehors ; l'équation et un exemple chiffré suivent (°C → °F, disque, pyramide) | formule (11e CO) |
+| #v-horaire | Scooter (20 à 80 km/h) contre un bus de repère à 40 km/h ; le graphe distance-temps se trace : la vitesse est la pente ; pause de 30 min = palier, la vitesse moyenne est la pente de la corde (pointillé rouge) | vitesse (10e CO) |
+| #v-densite | Fer, verre, bois : une droite par matière, de pente ρ ; même volume → trois masses ; même masse → trois volumes | gquot (11e CO) |
+| #v-intersection | Parabole y = x² − 2x fixe, droite y = mx + q réglée : 0, 1 (tangente) ou 2 points ; l'équation réduite et Δ suivent, le signe de Δ se voit | inter (1re Collège, MP) |
+| #v-parasite | Les deux membres dessinés (x² ÷ (x − 1) = 1 ÷ (x − 1) ; 6 ÷ (x + 1) = x) ; « Multiplier » : un point commun de plus apparaît, exactement sur la verticale interdite, cerclé et rejeté | eqrat (2e Collège) |
+
+### Branchement d'une visualisation existante
+- droites (2e Collège, MP) → #v-pente (droites 1,5x − 1 et −0,75x + 2 : jamais les points ni les réponses des défis).
+
+Valeurs jamais celles du Devine ni des défis (x² − 3, 6, 13, −4 ; √(x − 3), 1 ÷ (x − 7), √(x + 5), 1 ÷ (x² − 16) ; sommes 36, 48,
+75, 98 ; P = 4c, v = d ÷ t, A = (B + b) · h ÷ 2). France : fimg (2nde) non branché pour l'instant (paquet frx, à vérifier).
+
+### Tests
+tests/visu.html (bloc « lot 8 », L8-1 à L8-4) : images = calcul de f pour 17 x × 2 courbes, préimages = racines (|f(z) − k| < 10⁻⁶),
+points dessinés = nombre de préimages pour 23 hauteurs, 0/1/2 (parabole) et 1/2/3 (cubique) vus, sommet et contact ; domaine :
+3 fonctions × 21 x, verdict = règle, bilan avec le domaine ; barres : 3 situations × 30 n, total = formule, « juste » pour la
+seule solution, équation et équation réduite ; oignon : toute autre opération refusée à chaque étape, l'équation suit, couches
+dessinées, lettre isolée ; dansSvg, chev, 360 px ; dans la leçon après « Devine » et par lien #v-….
