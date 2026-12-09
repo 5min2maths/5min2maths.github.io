@@ -501,3 +501,9 @@ France (fr_act.js) : pas découpée ; reste 34 Ko (3e) à 39 Ko (Tle).
 Mesure (Ko gzip, tests/poids.html sur master fb198ee, mesurée le 09.12 par /app) : 11e 1'450, 1re 1'565, 2e 1'637, 3e 1'757,
 4e 1'873 ; MP 1re 1'513, MP 2e 1'499, MP 3e 1'894, MP 4e 2'009. Plafond = mesure + 15 Ko (PLAFOND_TV_KO, tests/poids.html).
 9e, 10e et France : aucun chapitre différé, « tous chapitres vus » = premier chargement, déjà plafonné.
+
+### 09.12 soir — plafond « tous chapitres vus » relevé de 12 Ko (11e, 1re–4e Collège), décision de l'enseignant
+
+Trois notions de 11e (litecr, litinterp, litequiv : 11FA2.01, .04, .05, « Je sais… » sans question jusque-là) ajoutent
+≈ 18 Ko gzip au chapitre Calcul littéral ; « tous chapitres vus » dépassait de 11 à 12 Ko (11e 1'476 > 1'465 ; 4e 1'900 > 1'888).
+Premier chargement inchangé (dans les plafonds). Plafonds relevés de LIT11_KO = 12 (tests/poids.html), MP et France inchangés.
