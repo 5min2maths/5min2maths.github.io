@@ -3860,7 +3860,8 @@ function sumGoal(g) {
   /* Notion à consolider : ratée dans cette séance, sinon la plus récente du carnet d'erreurs pas encore effacée. */
   const r = session.res || {}, weak = [...(session.ids || [])].find((id) => r[id] && r[id].ok < r[id].n)
     || ((state.carnet || []).filter((x) => !x.ok).slice(-1)[0] || {}).id;
-  const parts = [g && g.next ? `encore <b>${nbFmt(g.next.at - ypPts())} pépites</b> avant ${g.next.ic} ${g.next.name}` : "", weak ? `consolider <b>${esc(nLab(weak))}</b>` : ""].filter(Boolean);
+  /* 09.12 (commentaire auteur) : plus de « encore N pépites avant <grade> » (inutile et peu clair) ; seulement la notion à consolider. */
+  const parts = [weak ? `consolider <b>${esc(nLab(weak))}</b>` : ""].filter(Boolean);
   return parts.length ? `<div class="small goal">🎯 Objectif pour demain : ${parts.join(" · ")}</div>` : "";
 }
 /* 26.11 soir (revue des élèves testeurs, n° 5 : « Problème résolu » puis « Score 0,67 / 1 ») : une séance faite d'un problème

@@ -562,13 +562,16 @@ const FIG = (() => {
   }
   // Gélule (vue de profil) : cylindre terminé par deux demi-boules ; d = diamètre, L = longueur totale (vd, vL : valeurs pour l'échelle).
   function capsule(ld, lL, vd, vL) {
-    const u = Math.min(230 / vL, 90 / vd), r = (vd * u) / 2, w = vL * u, x0 = 150 - w / 2, x1 = 150 + w / 2, cy = r + 28;
+    /* 09.12 (commentaire auteur : « on a l'impression que d = 6 est aussi la hauteur du cylindre ») : le diamètre n'est plus
+       un trait au milieu de la partie cylindrique, mais une cote à gauche de la gélule (même style que la longueur). */
+    const C = 175, u = Math.min(230 / vL, 90 / vd), r = (vd * u) / 2, w = vL * u, x0 = C - w / 2, x1 = C + w / 2, cy = r + 28;
     let g = '<path d="M' + f1(x0 + r) + "," + f1(cy - r) + " L" + f1(x1 - r) + "," + f1(cy - r) + " A" + f1(r) + "," + f1(r) + " 0 0 1 " + f1(x1 - r) + "," + f1(cy + r) + " L" + f1(x0 + r) + "," + f1(cy + r) + " A" + f1(r) + "," + f1(r) + " 0 0 1 " + f1(x0 + r) + "," + f1(cy - r) + ' Z" class="f-shape"/>';
     g += L(f1(x0 + r), f1(cy - r), f1(x0 + r), f1(cy + r), "f-line", 'stroke-dasharray="4 4"') + L(f1(x1 - r), f1(cy - r), f1(x1 - r), f1(cy + r), "f-line", 'stroke-dasharray="4 4"');
-    g += L(150, f1(cy - r), 150, f1(cy + r), "f-accent", 'stroke-width="2"') + t(150, f1(cy - r - 7), ld, "f-accent f-txt", "middle", 13);
+    const xd = x0 - 12;
+    g += L(f1(xd), f1(cy - r), f1(xd), f1(cy + r), "f-accent", 'stroke-width="2"') + L(f1(xd - 5), f1(cy - r), f1(xd + 5), f1(cy - r), "f-accent") + L(f1(xd - 5), f1(cy + r), f1(xd + 5), f1(cy + r), "f-accent") + t(f1(xd), f1(cy - r - 7), ld, "f-accent f-txt", "middle", 13);
     const yb = cy + r + 16;
-    g += L(f1(x0), yb, f1(x1), yb) + L(f1(x0), yb - 5, f1(x0), yb + 5) + L(f1(x1), yb - 5, f1(x1), yb + 5) + t(150, yb + 18, lL);
-    return svg(300, Math.round(yb + 26), g, "gélule : cylindre et deux demi-boules");
+    g += L(f1(x0), yb, f1(x1), yb) + L(f1(x0), yb - 5, f1(x0), yb + 5) + L(f1(x1), yb - 5, f1(x1), yb + 5) + t(C, yb + 18, lL);
+    return svg(330, Math.round(yb + 26), g, "gélule : cylindre et deux demi-boules");
   }
   // Cornet de glace : cône pointe en bas, surmonté d'une demi-boule de même rayon (vr, vh : valeurs pour l'échelle).
   function iceCone(lr, lh, vr, vh) {
