@@ -1579,7 +1579,12 @@ const Engine = {
   // Positionnement : premier repère rapide (5 notions vues ou en cours) ; le niveau se précise ensuite au fil des séances, en variant les thèmes, notions récentes d'abord.
   placementPlan(state) {
     const all = this.eligible(state), recent = all.filter((id) => this.isRecent(state, id));
-    const ids = recent.length >= 3 ? recent : all;
+    let ids = recent.length >= 3 ? recent : all;
+    /* 09.12 (commentaire de l'auteur, 2nde française : « J'ai eu un exercice de masse volumique en positionnement seconde. Normal ? ») :
+       le positionnement prenait les notions les plus récentes de chaque thème, donc la fin de 3e (masse volumique et débit, gquot) ;
+       en France, il porte d'abord sur les notions d'avant que le programme de la classe REPREND (« de l'année », automatismes de 2nde :
+       calcul littéral, fractions, racines, fonctions affines, Pythagore, Thalès…), s'il y en a au moins 5. Suisse inchangée. */
+    if (state.profile.system === "FR") { const cur = new Set(this.catalog(state.profile).filter((c) => c.current).map((c) => c.id)), rep = all.filter((id) => cur.has(id)); if (rep.length >= 5) ids = rep; }
     const byTheme = {};
     for (const id of ids) {
       const n = NOTIONS.find((x) => x.id === id);
