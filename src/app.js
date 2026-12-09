@@ -2736,7 +2736,7 @@ const niceQ = (x) => { if (!isFinite(x) || Math.abs(x) < 1e-3) return false; for
 /* 28.11 (commentaire de l'auteur sur racprop-4-7 c) : pas de touche √ pour 8√5) : 8√5 = 17,888543819998… arrondi à 12 chiffres
    = 17,88854382 (8 décimales) passait pour un décimal fini (isTerm) → touche √ retirée. Racine ou π attendus : jamais ce test. */
 const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.radical && !spec.pi && isTerm(v))) return []; if (!spec.radical && !spec.pi && niceQ(v)) return []; /* fraction : chiffres et / suffisent */ const pi = spec.pi || niceQ(v / Math.PI), root = spec.radical || !pi; return [...(root ? ["√"] : []), ...(pi ? ["π"] : [])]; };
-const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : [], spec.pctOk ? ["%"] : []); /* 01.12 : % (probabilités) */ /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
+const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : [], spec.pctOk || spec.pctIn ? ["%"] : []); /* 01.12 : % (probabilités) ; 09.12 : aussi pctIn */ /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
   .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 // Lettres du clavier (15.11) : celles de l'expression attendue (a, b, n…) remplacent x et y ; une 3e lettre prend la place de « = ».
 const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort(); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; return k; };
@@ -3714,7 +3714,9 @@ function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » impo
   /* 27.11 (commentaire de l'auteur, hist-25 : « 26 au cube … accès sur la calculatrice ») : pavé adapté. « À toi » : résultat
      seul, sauf exercice marqué calc (puissances à calculer : le calcul n'y est pas la compétence) ; « Pour aller plus loin » et
      « Défi expert » (histStep) : pavé de calcul (puissance, racine, π). */
-  const H = HISTOIRE[k], E = H.ex(), spec = E.calc ? { kind: "value", value: E.value } : { kind: "value", value: E.value, final: true };
+  const H = HISTOIRE[k], E = H.ex(), spec = Object.assign(E.calc ? { kind: "value", value: E.value } : { kind: "value", value: E.value, final: true },
+    /* 09.12 (commentaire auteur, hist-252) : probabilité (E.proba) en fraction, décimal (au millième) ou % (touche %) ; E.round : arrondi admis */
+    E.round ? { round: E.round } : {}, E.proba ? { pctOk: true, round: E.round || 0.001 } : {});
   Histoire.seen(state, k); save();
   h(`${brand}${backTop("hback0")}<div class="eyebrow">📜 Chercheurs d'or · ${H.t}</div>
   <div class="card pop stack hist-story"><h2>${H.titre}</h2><div class="figwrap">${H.fig(E)}</div><p>${H.txt}</p>
@@ -3732,7 +3734,7 @@ function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » impo
   let tries = 0;
   const finish = (ok) => {
     inp.disabled = true; ["kp", "hok", "hidk"].forEach((x) => $(x) && $(x).remove()); prev.remove();
-    $("hfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"} pop">${ok ? "✓ Juste !" : "Réponse : " + histFmt(E.value) /* 06.12 (/contenu, parcours) : virgule décimale, comme histStep */}<div class="sol">${E.sol}</div></div>`;
+    $("hfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"} pop">${ok ? "✓ Juste !" : "Réponse : " + (E.proba || E.round ? (Number.isInteger(E.value * 1e4) ? "" : "≈ ") + histFmt(+E.value.toFixed(4)) /* 09.12 : 1/36 → ≈ 0,0278 (la fraction est dans le corrigé) */ : histFmt(E.value)) /* 06.12 (/contenu, parcours) : virgule décimale, comme histStep */}<div class="sol">${E.sol}</div></div>`;
     typeset($("hfb"));
     histMore(H, $("hmore"));
   };

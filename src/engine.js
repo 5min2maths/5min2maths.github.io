@@ -1356,6 +1356,9 @@ const Engine = {
     /* 01.12 (commentaire de l'auteur proba-1 : « accepter pourcentage, mettre touche pourcentage » ; décision du 30.11 : réponses
        en % acceptées en probabilités) : probabilité attendue entre 0 et 1 → « 86 % » accepté (checkAnswer) et touche « % » au pavé. */
     if (/^(proba|probaxiomes|probarbre|condbayes|binomiale)$/.test(id)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.frac && isFinite(sp.value) && sp.value > 0 && sp.value < 1) sp.pctOk = true; });
+    /* 09.12 (commentaire auteur, binomiale-4) : partie demandée « en % » (valeur en %) → décimal ou fraction entre 0 et 1 aussi admis
+       (checkAnswer) ; ids France des probabilités compris. */
+    if (/^(proba|probaxiomes|probarbre|condbayes|binomiale|binom|probcond|probtot|bayes|normale)$/.test(id)) (q.parts || []).forEach((x) => { const sp = x.spec; if (sp && sp.kind === "value" && isFinite(sp.value) && sp.value > 1 && sp.value <= 100 && /en\s*%/.test(x.label || "") && /probabilit|P\(|\\leq|\\geq|P\\left/i.test(x.label || "")) sp.pctIn = true; });
     /* 02.12 (commentaire de l'agent contenu sur log-4 : « Résous 10^x = 3000 », pas de touche log) : logarithme de base 10
        (\log sans indice, ou \log_{10}) dans l'énoncé ou le corrigé : touches « log » et « 10ˣ » (keysFor, src/app.js). */
     if (/\\log(?![_a-z])|\\log_\{?10\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && ((sp.kind === "value" && !sp.final && !sp.sci) || sp.kind === "expr")) sp.logKeys = true; });

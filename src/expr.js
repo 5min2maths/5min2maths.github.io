@@ -593,6 +593,13 @@ const AnsShow = (() => {
 })();
 
 function checkAnswer(spec, input) {
+  /* 09.12 (commentaire auteur, binomiale-4 : « accepter réponse en décimal, proba se donne souvent entre 0 et 1 ») : probabilité
+     demandée « en % » (spec.pctIn, posé par Engine.finalize) : un décimal ou une fraction entre 0 et 1 est aussi accepté. */
+  if (spec.pctIn && spec.kind === "value" && spec.value > 1) {
+    if (/%\s*$/.test(String(input))) return checkAns(Object.assign({}, spec, { pctIn: false }), String(input).replace(/%\s*$/, "").trim()); /* « 34,9 % » */
+    const a = checkAns({ kind: "value", value: spec.value / 100, round: (spec.round || 0.1) / 100 }, input);
+    if (a.status === "correct" || a.status === "close") return a;
+  }
   const m = spec.unit && spec.kind === "value" && String(input).trim().match(UNIT_RE), r = checkAns(spec, input), u = m && /\d/.test(m[1]) && unitKey(m[2]);
   return u && u !== spec.unit && r.status === "correct" ? { status: "form", message: "Vérifie l'unité." } : r;
 }
