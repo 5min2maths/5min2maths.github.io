@@ -1318,3 +1318,7 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 @container (max-width: 270px) {
   .keypad button.k-trig { font-size: .74rem; letter-spacing: -.04em; }
 }
+/* 09.12 (« Je sais… » validés) : lignes « bientôt » / « en classe » en gris, sans test ; révision repliée en bas */
+.js-off-row .jl { color: var(--ink-soft); }
+.js-off-row { grid-template-columns: minmax(0, 1fr) auto; }
+.pg-rev-n { display: block; font-weight: 400; margin-top: 2px; }

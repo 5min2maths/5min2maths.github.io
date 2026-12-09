@@ -5,7 +5,7 @@
 // 3. Grille finale : Avant et Résultat côte à côte ; « tu pensais savoir » → à revoir en priorité.
 // 4. Avant / Après : la grille est gardée (state.autotest) ; refaire le test remplit la colonne Après.
 // Ce n'est pas une note ; les compétences sont mises à jour (juste = 1, faux = 0).
-const JJ_V = 2; // 30.11 : version des lignes (2 = intitulés du référentiel au CO) ; grille ou test complet d'une autre version : reconstruit
+const JJ_V = 3; // 30.11 : version des lignes (2 = intitulés du référentiel au CO ; 3 = « Je sais… » validés du 09.12, src/jesais.js) ; grille ou test complet d'une autre version : reconstruit
 const AT_MAX = 8; // au plus 8 lignes par test rapide, sauf si le test compte plus de 8 notions (une ligne chacune) ; au-delà, rotation (29.11, atPick)
 
 // Écriture d'une valeur proposée : comme l'élève l'écrirait (entier, décimal, fraction, multiple de π, racine).
@@ -166,8 +166,80 @@ const jjLabel = (r) => (r.full ? `<details class="at-full"><summary>${r.label}</
    (globalThis.JJ_HORS[année] = { codes : compétences du référentiel, ids : notions sans ligne propre }) ; 11e : isométries
    (9ES5.01, reprise de 9e–10e au chapitre Transformations). */
 function jjHors(p) { const H = typeof JJ_HORS !== "undefined" && p && p.system === "CH" && p.track !== "mp" && JJ_HORS[p.grade]; return { codes: (H && H.codes) || [], ids: (H && H.ids) || [] }; }
+/* ---------------- « Je sais… » validés (09.12, agent /app ; données src/jesais.js, générées par tools/jesais.py) ----------------
+   Décision de l'enseignant (09.12) : les « Je sais… » = compétences officielles traduites pour l'élève, une maquette par classe
+   (16 classes). Ils REMPLACENT les lignes de « Ma progression » et de la grille du Jour J quand la classe en a une (jsKey) ;
+   sinon (MP 2e–4e…) : lignes d'avant (référentiel ou techniques). Une ligne = un « Je sais… » : ses couples (notion, niveau)
+   = ceux de ses codes officiels (Referentiel.plan, formes retenues comprises) et de ses notions « @ » (tous niveaux) ;
+   « bientôt » (aucune question) et « en classe » : affichés en gris, jamais testés, hors décompte. Section « Révision »
+   (années précédentes) : à part, jamais comptée ni testée au Jour J d'un chapitre de l'année. */
+function jsKey(p) {
+  if (!p) return null;
+  if (p.system === "FR") return p.grade >= 6 && p.grade <= 12 ? "FR" + p.grade : null;
+  if (p.system !== "CH") return null;
+  if (p.track === "mp") return p.grade >= 12 && p.grade <= 15 ? "MP" + (p.grade - 11) : null;
+  if (p.grade >= 9 && p.grade <= 11) return String(p.grade);
+  if (p.grade === 12 || p.grade === 13) return p.grade - 11 + "C";
+  if (p.grade === 14 || p.grade === 15) return p.grade - 11 + "C" + (p.niv === "R" ? 2 : 1);
+  return null;
+}
+let jsSpecV = 0; const jsSpecC = {};
+if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { jsSpecV++; }); /* chapitre chargé à la demande : couples à recalculer */
+/* Maquette de la classe de l'élève, résolue : { key, chs: [{ label, rev, ids, rows }], rows } ; null sans maquette. */
+function jsSpec(p) {
+  p = p || (state && state.profile);
+  const key = jsKey(p);
+  if (!key || typeof JESAIS === "undefined" || !JESAIS[key] || typeof Referentiel === "undefined" || !Referentiel.of(p)) return null;
+  const ck = [key, p.system, p.grade, p.track, p.niv, jsSpecV, typeof NOTIONS !== "undefined" ? NOTIONS.length : 0].join("|");
+  if (jsSpecC[ck]) return jsSpecC[ck];
+  const NC = typeof nowChapters === "function" && state && state.notions ? nowChapters() : [], inApp = new Set(NC.flatMap((c) => c.ids));
+  const rows = [], chs = JESAIS[key].map(([label, L, rev], k) => {
+    const R = L.map(([jid, txt, codes, st0, plus]) => {
+      /* couples résolus CODE PAR CODE (Referentiel.plan de chaque code : une notion d'une autre année rattachée à un seul code,
+         ex. droites pour 1.FO.06c en 1re Collège, n'est pas écartée par les notions de l'année des autres codes) */
+      const cs = codes.split(" "), links = [], F = {}, all = new Set(), seen = new Set(), P = [];
+      for (const c of cs) {
+        if (c === "@?") continue;
+        const r = c[0] === "@" ? { code: null, links: [c.slice(1)], forms: null } : Referentiel.find(p, c); if (!r) continue;
+        for (const s of r.links) { links.push(s); const id = s.split("@")[0]; if (r.forms && r.forms[id]) (F[id] = F[id] || []).push(...r.forms[id]); else all.add(id); }
+        if (!st0) for (const [id, d] of Referentiel.plan(p, r)) if (!seen.has(id + "@" + d)) { seen.add(id + "@" + d); P.push([id, d]); }
+      }
+      const forms = {}; for (const id in F) if (!all.has(id)) forms[id] = [...new Set(F[id])];
+      const ref = { code: null, links: [...new Set(links)], forms: Object.keys(forms).length ? forms : null };
+      const st = st0 || (P.length ? "" : "b"); /* une ligne sans question dans l'app : « bientôt » */
+      const row = { cid: "js:" + jid, jid, label: txt, codes: cs.filter((c) => c[0] !== "@"), plus: !!plus, st, st0, test: !st, ref, pairs: P, forms: ref.forms, id: P.length ? P[0][0] : null, ch: k, rev: !!rev };
+      rows.push(row); return row;
+    });
+    /* notions du chapitre : celles du chapitre de « En ce moment » qui porte le même intitulé ; sinon (chapitre sans place dans
+       l'app : algorithmique…) les notions de ses lignes qu'aucun chapitre de l'app ne contient */
+    const app = NC.find((c) => c.label === label);
+    const ids = rev ? [] : app ? app.ids.slice() : [...new Set(R.flatMap((r) => r.pairs.map(([i]) => i)))].filter((i) => !inApp.has(i) && state.notions && state.notions[i]);
+    return { label, rev: !!rev, ids, rows: R, app: !!app };
+  });
+  return (jsSpecC[ck] = { key, chs, rows });
+}
+/* Grille du Jour J d'après la maquette : chapitre entier choisi → toutes ses lignes testables (tous leurs couples) ; chapitre en
+   partie → ses lignes qui touchent les notions choisies (couples réduits à ces notions) ; notions qu'aucune ligne de l'année ne
+   couvre : lignes de révision, sinon lignes propres de la notion (jjRows). Rangé par notion (r.id ∈ ids) ; .order = lignes
+   dans l'ordre de la maquette (= ordre de « Ma progression »). */
+function jjSpecPer(ids, S) {
+  const I = new Set(ids), out = ids.map(() => []), order = [], cover = new Set();
+  const put = (r, P) => { const k = P.map(([i]) => ids.indexOf(i)).filter((x) => x >= 0), at = k.length ? Math.min(...k) : 0, x = { ...r, id: ids[at], pairs: P };
+    out[at].push(x); order.push(x); P.forEach(([i]) => cover.add(i)); };
+  const skip = new Set(); /* notions d'un chapitre choisi en entier sans ligne de l'année (prérequis d'une autre année) : pas au Jour J */
+  for (const c of S.chs) {
+    if (c.rev || !c.ids.some((i) => I.has(i))) continue;
+    const full = c.ids.every((i) => I.has(i)); if (full) c.ids.forEach((i) => skip.add(i));
+    for (const r of c.rows) if (r.test) { const P = full ? r.pairs : r.pairs.filter(([i]) => I.has(i)); if (P.length) put(r, P); }
+  }
+  for (const c of S.chs) if (c.rev) for (const r of c.rows) if (r.test) { const P = r.pairs.filter(([i]) => I.has(i) && !cover.has(i) && !skip.has(i)); if (P.length) put(r, P); }
+  ids.forEach((id, k) => { if (!cover.has(id) && !skip.has(id)) for (const r of jjRows(id)) { out[k].push(r); order.push(r); } });
+  out.order = order;
+  return out;
+}
 // Lignes de chaque notion pour la grille : référentiel (CO) puis lignes propres des notions sans compétence.
 function jjPer(ids) {
+  const S = jsSpec(); if (S) return jjSpecPer(ids, S); /* 09.12 : « Je sais… » validés */
   const ref = jjRefRows(ids);
   if (!ref) return ids.map((id) => jjRows(id));
   const used = new Set(ref.flatMap((r) => r.pairs.map(([i]) => i))), hors = jjHors(state.profile).ids;
@@ -283,7 +355,7 @@ function atPick(A, ids) {
 /* 09.12 (décision de l'enseignant : la grille du Jour J reprend EXACTEMENT les « Je sais… » de « Ma progression », mêmes libellés,
    même ordre) : lignes rangées dans l'ordre des chapitres et des « Je sais… » (jjPer : notions dans l'ordre, puis les lignes de
    chaque notion), au lieu de l'ordre de sélection (base, la plus exigeante, le reste). */
-function jjSort(L, ids) { const K = new Map(); jjPer(ids).flat().forEach((r, i) => K.has(r.cid) || K.set(r.cid, i)); /* première place (comme jsRows) */ const k = (r) => (K.has(r.cid) ? K.get(r.cid) : 1e6 + (r.o || 0)); return L.slice().sort((a, b) => k(a) - k(b)); }
+function jjSort(L, ids) { const K = new Map(), per = jjPer(ids); (per.order || per.flat()).forEach((r, i) => K.has(r.cid) || K.set(r.cid, i)); /* première place (comme jsRows) */ const k = (r) => (K.has(r.cid) ? K.get(r.cid) : 1e6 + (r.o || 0)); return L.slice().sort((a, b) => k(a) - k(b)); }
 /* même évaluation (mêmes notions, dans n'importe quel ordre : les notions sont rangées par chapitre depuis le 09.12) */
 const jjSame = (key, ids) => typeof key === "string" && key.split(",").sort().join() === ids.slice().sort().join();
 function atRows(ids) { return atPick({ all: atAll(ids), runs: [], avant: {} }, ids); }
@@ -448,8 +520,8 @@ function ftState(fresh) {
   if (F && F.key !== key && jjSame(F.key, state.prep.ids)) F.key = key; /* 09.12 */
   if (!fresh && F && F.key === key && Array.isArray(F.rows) && (F.v || 1) === JJ_V) return F;
   /* dans l'ordre de l'évaluation (ordre du cours), puis l'ordre des lignes de chaque notion */
-  const ids = state.prep.ids, per = jjPer(ids), pos = (r) => (per[ids.indexOf(r.id)] || []).findIndex((x) => x.cid === r.cid);
-  const rows = ftCap(atAll(ids)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx, pairs, forms }) => ({ cid, id, label, lv, ctx, pairs, forms }));
+  const ids = state.prep.ids, per = jjPer(ids), pos = (r) => (per[ids.indexOf(r.id)] || []).findIndex((x) => x.cid === r.cid), ord = per.order ? new Map(per.order.map((r, i) => [r.cid, i])) : null; /* 09.12 : « Je sais… » dans l'ordre de la maquette */
+  const rows = ftCap(atAll(ids)).sort((a, b) => (ord ? (ord.get(a.cid.split("@")[0]) ?? 1e6) - (ord.get(b.cid.split("@")[0]) ?? 1e6) : 0) /* ligne partagée restreinte à une notion (ftCap) : « cid@notion » */ || ids.indexOf(a.id) - ids.indexOf(b.id) || pos(a) - pos(b)).map(({ cid, id, label, lv, ctx, pairs, forms }) => ({ cid, id, label, lv, ctx, pairs, forms }));
   return (state.fullTest = { key, v: JJ_V, rows, i: 0, res: {}, lvs: {}, qid: {}, start: day(), done: null });
 }
 /* 30.11 soir (décision de l'enseignant) : test complet ≈ 15 min, FT_MAX questions au plus. Choix : d'abord chaque compétence

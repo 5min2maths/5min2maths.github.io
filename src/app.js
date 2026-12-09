@@ -1360,7 +1360,7 @@ const sixHint = (n) => (n === 5 && !isFR() && typeof SIX_TXT !== "undefined" ? `
 const noteTxt = (n) => (n === null ? (isFR() ? "pas encore" : "pas testé") : isFR() ? LSU[lsuK(n)] : String(n).replace(".", ","));
 const avgTxt = (a) => (a === null ? "" : isFR() ? " · maîtrise " + LSU[lsuK(a)].toLowerCase() : " · moyenne " + String(Math.round(a * 10) / 10).replace(".", ","));
 /* 25.11 : note d'un « Me tester » : compétence officielle (code, Collège) ou savoir-faire d'une notion (cid). */
-const ctestNote = (ct) => { const r = ct.code && typeof Referentiel !== "undefined" ? Referentiel.find(state.profile, ct.code) : null; return r ? Referentiel.note(state, r) : compNote((state.comps || {})[ct.cid]); };
+const ctestNote = (ct) => { if (ct.row && ct.row.ref) return Referentiel.note(state, ct.row.ref); /* 09.12 : « Je sais… » validé */ const r = ct.code && typeof Referentiel !== "undefined" ? Referentiel.find(state.profile, ct.code) : null; return r ? Referentiel.note(state, r) : compNote((state.comps || {})[ct.cid]); };
 const refOn = () => typeof Referentiel !== "undefined" && !!Referentiel.of(state.profile);
 /* ---------------- Ma progression (09.12, décision de l'enseignant : « même moi je m'y perds ») ----------------
    UNE structure partout : les CHAPITRES de l'année (nowChapters : mêmes chapitres, même ordre, mêmes libellés que « En ce
@@ -1397,13 +1397,22 @@ function jsManque(r, ids) {
   return "encore 1 réussite";
 }
 const jsRef = (r) => (r.cid.startsWith("ref:") && typeof Referentiel !== "undefined" ? Referentiel.find(state.profile, r.cid.slice(4)) : null);
-const jsNote = (r) => { const R = jsRef(r); return R ? Referentiel.note(state, R) : r.lv ? compNote((state.comps || {})[r.cid]) : null; };
+const jsNote = (r) => { if (r.ref) return r.test ? Referentiel.note(state, r.ref) : null; /* 09.12 : « Je sais… » validé (codes et notions réunis) */ const R = jsRef(r); return R ? Referentiel.note(state, R) : r.lv ? compNote((state.comps || {})[r.cid]) : null; };
 const etatHtml = (k) => `<span class="etat etat-${k}">${ETAT[k]}</span>`;
 /* Chapitre d'une autre année (« 10e · … », « 4e · … ») : replié à part, comme dans « En ce moment » (screenNow). */
 const chOlder = (c) => /^(CO )?\d+e · |^(2nde|1re|Tle|Collège) · /.test(c.label);
 /* Chapitres de « Ma progression » : { label, ids, rows, older, now }. Années précédentes : reprises (chOlder) puis notions des
    années précédentes qui ne sont plus au programme (par chapitre de leur année). */
 function progChapters() {
+  const S = jsSpec();
+  if (S) { /* 09.12 : « Je sais… » validés : chapitres de la maquette (année), puis la révision (repliée) ; chapitre de l'app sans
+     maquette (ne devrait pas arriver) : gardé, avec ses lignes d'avant */
+    const act = Engine.nowActive(state) ? new Set(state.now.ids) : null, NC = nowChapters(), labs = new Set(S.chs.map((c) => c.label));
+    const L = S.chs.filter((c) => !c.rev).map((c) => ({ label: c.label, ids: c.ids, rows: c.rows, older: false, spec: true }));
+    NC.filter((c) => !chOlder(c) && !labs.has(c.label)).forEach((c) => L.push({ label: c.label, ids: c.ids, rows: jsRows(c.ids), older: false }));
+    S.chs.filter((c) => c.rev).forEach((c) => L.push({ label: c.label.split(" — ")[0], ids: [], rows: c.rows, older: true, rev: true, spec: true }));
+    return L.map((c) => ({ ...c, now: !!(act && c.ids.some((id) => act.has(id))) }));
+  }
   const p = state.profile, act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
   const L = nowChapters().map((c) => ({ label: c.label, ids: c.ids, older: chOlder(c) }));
   const old = Engine.catalog(p).filter((c) => !c.current && state.notions[c.id] && GEN[c.id] && !isPrimId(c.id));
@@ -1415,7 +1424,7 @@ function progChapters() {
 /* Bilan d'une liste de chapitres : lignes distinctes (une ligne du référentiel peut servir deux chapitres : notions réunies). */
 function progCount(chs) {
   const by = new Map();
-  for (const c of chs) for (const r of c.rows) { const I = jsIds(r).filter((id) => c.ids.includes(id)); by.set(r.cid, [...new Set([...(by.get(r.cid) || []), ...I])]); }
+  for (const c of chs) for (const r of c.rows) { if (c.spec && !r.test) continue; /* 09.12 : « bientôt » / « en classe » hors décompte */ const I = c.spec ? jsIds(r) : jsIds(r).filter((id) => c.ids.includes(id)); by.set(r.cid, [...new Set([...(by.get(r.cid) || []), ...I])]); }
   const E = [...by.entries()].map(([cid, I]) => jsEtat({ cid }, I));
   return { n: E.length, cons: E.filter((e) => e === "cons").length, auto: E.filter((e) => e === "auto").length, dec: E.filter((e) => e === "dec").length };
 }
@@ -1445,6 +1454,16 @@ function screenProgress(openLabel) {
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
   const row = (r, c) => {
+    if (c.spec) { /* 09.12 : « Je sais… » validé : codes officiels en petit ; « bientôt » / « en classe » en gris, sans test */
+      const cod = r.codes.map((x) => `<small class="js-code" title="${x}">${x}</small>`).join(" ");
+      if (!r.test) return `<div class="js-row js-off-row"><div class="js-l"><span class="jl">${esc(r.label)}</span> ${cod}</div><div class="js-r"><span class="tag">${r.st === "c" ? "en classe" : "bientôt"}</span></div></div>`;
+      const I = jsIds(r), k = jsEtat(r, I), n = jsNote(r), m = k === "cours" || k === "auto" ? jsManque(r, I) : "";
+      ROWS.push([r, c.label]);
+      return `<div class="js-row"><div class="js-l"><span class="jl">${esc(r.label)}</span> ${cod}</div>
+      <div class="js-r">${etatHtml(k)}${n !== null ? `<span class="note ${noteCls(n)}" title="${fr ? "Niveau de maîtrise" : "Note"}">${noteTxt(n)}</span>` : ""}</div>
+      ${m ? `<div class="small muted js-m">${m}</div>` : ""}
+      <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button></div></div>`;
+    }
     const I = jsIds(r).filter((id) => c.ids.includes(id)), k = jsEtat(r, I), n = jsNote(r), R = jsRef(r), m = k === "cours" || k === "auto" ? jsManque(r, I) : "";
     ROWS.push([r, c.label]);
     return `<div class="js-row"><div class="js-l"><span class="jl">${jjLabel(r)}</span>${R ? ` <small class="js-code" title="${R.code}">${R.code}</small>` : ""}</div>
@@ -1452,15 +1471,15 @@ function screenProgress(openLabel) {
       ${m ? `<div class="small muted js-m">${m}</div>` : ""}
       <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button></div></div>`;
   };
-  const offRefs = (c) => { if (!ref || refRows) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
+  const offRefs = (c) => { if (!ref || refRows || c.spec) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
     return L.length ? `<details class="js-off"><summary class="small">Compétences officielles du chapitre (${L.length})</summary>${L.map(refLine).join("")}</details>` : ""; };
   const chap = (c, i) => { const t = progCount([c]);
     return `<details class="card flat pg-ch"${c.label === openLabel || (openLabel === undefined && c.now) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(c.label)}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
       <div class="pg-in"><div class="eyebrow js-head">Je sais…</div>${c.rows.length ? c.rows.map((r) => row(r, c)).join("") : '<p class="small muted">Rien à tester ici : ce chapitre se travaille en classe.</p>'}${offRefs(c)}
-      ${c.older ? "" : `<button type="button" class="btn-sec pg-prep" data-i="${i}">📅 Préparer mon évaluation</button>`}</div></details>`; };
+      ${c.older || (c.spec && !c.rows.some((r) => r.test)) || !c.ids.length ? "" : `<button type="button" class="btn-sec pg-prep" data-i="${i}">📅 Préparer mon évaluation</button>`}</div></details>`; };
   /* compétences de l'année qu'aucun chapitre ne reprend (constructions, démonstrations… ou notions hors des chapitres) */
   const used = new Set(year.flatMap((c) => c.rows.map((r) => r.cid)));
-  const others = ref && refRows ? Referentiel.list(p).filter((r) => !used.has("ref:" + r.code)) : ref ? Referentiel.list(p).filter((r) => !Referentiel.plan(p, r).some(([id]) => year.some((c) => c.ids.includes(id)))) : [];
+  const others = jsSpec() ? [] /* 09.12 : chaque code est dans un « Je sais… » (maquette) */ : ref && refRows ? Referentiel.list(p).filter((r) => !used.has("ref:" + r.code)) : ref ? Referentiel.list(p).filter((r) => !Referentiel.plan(p, r).some(([id]) => year.some((c) => c.ids.includes(id)))) : [];
   const legend = ETAT_K.map(etatHtml).join(" ");
   Badges.check(state); state.badgesNew = []; save();
   h(`${brand}${backTop()}<h2>Ma <span class="mark">progression</span></h2>
@@ -1469,7 +1488,7 @@ function screenProgress(openLabel) {
     <details class="pg-how"><summary class="small">Comment ça marche ?</summary><p class="small muted">Chaque chapitre de ton année, et pour chacun ce que tu sais faire (« Je sais… »). <b>Automatisme acquis</b> : réussi du premier coup au niveau 1, sur 2 jours. <b>Consolidé</b> : 3 réussites du premier coup, sur 2 jours au moins, dont une au niveau 2. ${fr ? "En petit à droite, ton niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne), dès 3 réponses : il suit tes 8 dernières réponses." : "En petit à droite, ta note de 1 à 6, dès 3 réponses : elle suit tes 8 dernières réponses. " + SIX_TXT + "."}</p></details></div>
   ${year.map((c) => chap(c, chs.indexOf(c))).join("")}
   ${others.length ? `<details class="card flat pg-others"><summary class="small"><b>${fr ? "Autres attendus du programme" : "Autres compétences du programme"}</b> (${others.length})</summary><p class="small muted">${fr ? "Travaillés en classe (constructions, démonstrations, programmation…) ou hors des chapitres de l'app." : "Travaillées en classe (démonstrations, constructions, représentations…) ou hors des chapitres de l'app."}</p>${others.map(refLine).join("")}</details>` : ""}
-  ${olds.length ? `<details class="olds pg-olds"${olds.some((c) => c.now || c.label === openLabel) ? " open" : ""}><summary>Chapitres des années précédentes (${olds.length})</summary>${olds.map((c) => chap(c, chs.indexOf(c))).join("")}</details>` : ""}
+  ${olds.length ? `<details class="olds pg-olds${olds[0].rev ? " pg-rev" : ""}"${olds.some((c) => c.now || c.label === openLabel) ? " open" : ""}><summary>${olds[0].rev ? `Révision : ce que tu as appris avant (${olds.reduce((a, c) => a + c.rows.length, 0)} « Je sais… »)<span class="small muted pg-rev-n">Pas compté dans ton année.</span>` : `Chapitres des années précédentes (${olds.length})`}</summary>${olds.map((c) => chap(c, chs.indexOf(c))).join("")}</details>` : ""}
   ${badgesSection()}
   <button class="btn-primary btn-big" id="back">Retour</button>`);
   ecranCols(); bindBadges(app);

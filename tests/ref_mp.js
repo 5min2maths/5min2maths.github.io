@@ -72,7 +72,7 @@
        lignes (« Compétences officielles du chapitre »), code officiel en petit ; le reste dans « Autres compétences du programme ». */
     screenComps();
     let t = app.innerText;
-    const yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title]")].filter(yr).map((e) => e.getAttribute("title")));
+    const yr = (e) => !e.closest(".pg-olds"), codesOf = () => new Set([...app.querySelectorAll(".rcomp > span[title], .js-code")].filter(yr).map((e) => e.getAttribute("title"))); /* 09.12 après-midi : MP 1re = « Je sais… » validés (.js-code) */
     const L2 = Referentiel.list(state.profile);
     ok(L2.length === 30 && L2.every((r) => codesOf().has(r.code)), "MP 2e : les 30 objectifs de l'année rangés dans Ma progression (" + L2.filter((r) => !codesOf().has(r.code)).map((r) => r.code).slice(0, 4).join(" ") + ")");
     ok(/MP 2e/.test(app.querySelector(".pg-top .spread span").textContent), "MP 2e : en-tête « MP 2e »");
