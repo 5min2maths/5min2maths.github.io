@@ -217,7 +217,7 @@ async def scenario(port, url):
         # écran des compétences (formes de chaque compétence : tous les chapitres, cache des formes recalculé)
         await eleve12()
         r = val(await ev("(window.__chapMiss = [], screenComps(), 1)"))
-        q = val(await attend("chapOk(null) && /compétences/i.test(document.querySelector('#app').textContent) ? 1 : null"))
+        q = val(await attend("chapOk(null) && /compétences|Je sais/i.test(document.querySelector('#app').textContent) ? 1 : null"))
         ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "1re Collège : écran des compétences après chargement de tous les chapitres")
         await erreurs()
         # chapitre en classe et notion déjà travaillée : leurs chapitres (et les antérieurs qui partagent une notion) avant l'accueil
@@ -296,6 +296,67 @@ async def scenario(port, url):
         ok(any("eqabs" in K[i] for i in pris) and any("coordmp" in K[i] for i in pris) and not any(i in rich14 for i in pris),
            "MP 3e, chapitre en classe (eqabs) et notion travaillée (coordmp) : leurs chapitres avant l'accueil, banques RICH à la demande (%s)" % pris)
         await erreurs()
+
+        # 9. 09.12 (/entretien, CHAPITRES À LA DEMANDE FRANCE ; tools/decoupe_fr.py) : 3e, 2nde, 1re, Tle françaises, chapitres
+        # différés (morceaux fr3, fr10, fr11, fr12 de src/fr_act.js) : socle seul, séance, préparation, Jour J, Ma progression,
+        # À polir, chapitre en classe et notion travaillée ; hors ligne (2nde)
+        for g, cle, nclasse, nvue, ncarnet in ((9, "FR3", "thales", "premiers", "proba"), (10, "FR10", "tabvar", "cart", "proba"),
+                                               (11, "FR11", "suitearith", "pscal", "expfn"), (12, "FR12", "integrale", "combi", "plans")):
+            PF = "{ system: 'FR', grade: %d, minutes: 5 }" % g
+            nom = {9: "3e", 10: "2nde", 11: "1re", 12: "Tle"}[g] + " France"
+            etatf = lambda extra="", PF=PF: "(() => { const s = Engine.newState(%s); Engine.autoInit(s); s.placed = true; s.tourDone = true; %s Store.save(s); localStorage.setItem('m2m-auteur', '1'); sessionStorage.clear(); return 1; })()" % (PF, extra)
+            kf = [i for i in D["C"][cle] if i in K]
+            ok(len(kf) >= 6, "%s : %d chapitres différés" % (nom, len(kf)))
+            async def elevef(extra="", etatf=etatf):
+                await ev(etatf(extra)); await charge(url)
+                return json.loads(val(await ev("JSON.stringify(window.__packsAtStart)")) or "null")
+            at = await elevef()
+            ok(at == [i for i in D["C"][cle] if i not in K] and not val(await ev("chapOk(null)")), "%s, élève sans notion travaillée : socle seul avant l'accueil (%d segments)" % (nom, len(at or [])))
+            r = val(await ev("(window.__chapMiss = [], startSession(), 1)"))
+            q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices, #app h2') && session && session.plan && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null", 20000))  # question ou leçon due en tête
+            miss = val(await ev("JSON.stringify([window.__chapMiss || [], typeof session !== 'undefined' && session ? session.plan.slice(0, 12) : null])"))
+            ok(q == 1 and miss.startswith("[[]"), "%s : séance, chapitres du programme chargés avant la question (q %s ; tirées sans chapitre, plan : %s)" % (nom, q, miss))
+            await erreurs()
+            await elevef()
+            r = val(await ev("(window.__chapMiss = [], screenPrep(), 1)"))
+            q = val(await attend("chapOk(null) && /prépare|évaluation|test|contrôle/i.test(document.querySelector('#app').textContent) ? 1 : null"))
+            ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "%s : préparation d'évaluation, tous les chapitres chargés avant l'écran" % nom)
+            await erreurs()
+            await elevef()
+            r = val(await ev("(homeTab = 'test', screenHome(), 1)"))
+            q = val(await attend("chapOk(null) && /Jour J/.test(document.querySelector('#app').textContent) ? 1 : null"))
+            ok(q == 1, "%s : Jour J, tous les chapitres chargés" % nom)
+            await erreurs()
+            await elevef()
+            r = val(await ev("(window.__chapMiss = [], screenProgress(), 1)"))
+            q = val(await attend("chapOk(null) && /Je sais/.test(document.querySelector('#app').textContent) ? 1 : null"))
+            ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "%s : « Ma progression » (« Je sais… »), tous les chapitres chargés" % nom)
+            await erreurs()
+            await elevef("s.carnet = [{ id: '%s', d: 2, date: '2026-12-01', ok: 0 }];" % ncarnet)
+            r = val(await ev("(window.__chapMiss = [], !chapOk(['%s']) && (startCarnet(), 1))" % ncarnet))
+            q = val(await attend("chapOk(['%s']) && document.querySelector('#app .qtext, #app input, #app .choices') ? 1 : null" % ncarnet))
+            ok(r == 1 and q == 1 and val(await ev("JSON.stringify(window.__chapMiss)")) == "[]", "%s : À polir, erreur d'un chapitre non chargé (%s) : chapitre chargé, question posée" % (nom, ncarnet))
+            await erreurs()
+            at = await elevef("s.now = { ids: ['%s'], since: '2026-12-01' }; s.notions.%s = Object.assign(s.notions.%s || {}, { seen: 2 });" % (nclasse, nvue, nvue))
+            pris = [i for i in (at or []) if i in K]
+            ok(any(nclasse in K[i] for i in pris) and any(nvue in K[i] for i in pris) and len(pris) < len(kf),
+               "%s, chapitre en classe (%s) et notion travaillée (%s) : leurs chapitres avant l'accueil (%d sur %d)" % (nom, nclasse, nvue, len(pris), len(kf)))
+            await erreurs()
+            if g == 10:  # hors ligne, chapitre jamais chargé : message, accueil ; reconnecté : chargé
+                await elevef()
+                await cdp.call("Network.setBypassServiceWorker", bypass=True)
+                await cdp.call("Network.setCacheDisabled", cacheDisabled=True)
+                await cdp.call("Network.emulateNetworkConditions", offline=True, latency=0, downloadThroughput=-1, uploadThroughput=-1)
+                r = val(await ev("(window.__f = 0, Chap.need(['%s'], () => { window.__f = 1; }), 1)" % ncarnet))
+                q = val(await attend("[...document.querySelectorAll('.toast')].some((t) => /Pas de connexion/.test(t.textContent)) && document.querySelector('#app .hub') ? 1 : null"))
+                ok(q == 1 and val(await ev("window.__f === 0 && !chapOk(['%s'])" % ncarnet)), "%s hors ligne, chapitre jamais chargé : « Pas de connexion », retour à l'accueil" % nom)
+                await cdp.call("Network.emulateNetworkConditions", offline=False, latency=0, downloadThroughput=-1, uploadThroughput=-1)
+                await cdp.call("Network.setBypassServiceWorker", bypass=False)
+                await cdp.call("Network.setCacheDisabled", cacheDisabled=False)
+                r = val(await ev("(Chap.need(['%s'], () => { window.__f = 1; }), 1)" % ncarnet))
+                q = val(await attend("window.__f === 1 && chapOk(['%s']) ? 1 : null" % ncarnet))
+                ok(q == 1, "%s reconnectée : le chapitre se charge" % nom)
+                await erreurs()
 
         # 6. erreurs JavaScript
         ok(not err_total, "aucune erreur JavaScript (" + str(err_total)[:200] + ")")

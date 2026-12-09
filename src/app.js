@@ -2408,6 +2408,10 @@ function startFree() {
 }
 /* 09.12 : « Ma carte de progression » (cases colorées, themeMapCard) remplacée par « Ma progression » (screenProgress, progCard). */
 function startSession() {
+  /* 09.12 (/entretien, chapitres à la demande France) : le programme de la séance essaie des questions des notions ouvertes
+     (Engine.drillable, mis en cache) : leurs chapitres d'abord, sinon programme et cache différents de ceux des sources
+     (3e française : formes de reprise des notions de 4e–5e dans un chapitre). */
+  { const el = Engine.eligible(state); if (!Chap.ok(el)) return Chap.need(el, startSession); }
   let fmt = Engine.todayFormat(state), plan;
   /* 09.12 : la séance annoncée à la fin du positionnement (firstPlan) est celle qui est servie, le même jour et au même format */
   if (firstPlan && firstPlan.st === state && firstPlan.d === day() && firstPlan.fmt === fmt && !(state.history || []).some((x) => x.date === day() && Engine.practiced(x))) plan = firstPlan.plan;
