@@ -17,6 +17,9 @@ CH=${2:-$(cat "$ST" 2>/dev/null || echo 1)}
 SRC=${3:-$R/../5min2maths-wt/quotidien}
 D=${LECT_NOM:-$(date +%F)}   # LECT_NOM : autre nom de sortie (calibrage)
 OUT="$R/suivi/lectures"; mkdir -p "$OUT" "$R/suivi/relecture"
+# 10.12 : la machine démarre souvent après 6 h 40 (rien depuis le 07.12) → rattrapage horaire 7 h–20 h (ligne de cron à ajouter) ;
+# en lancement automatique (sans argument), un seul essai par jour : le journal du jour existe → rien à faire.
+[ -z "${1:-}" ] && [ -e "$OUT/$D.log" ] && exit 0
 # 05.12 : jeton durable pour les tâches automatiques (claude setup-token), gardé hors du dépôt
 [ -r /home/jj/.config/pepite/claude_token ] && export CLAUDE_CODE_OAUTH_TOKEN=$(cat /home/jj/.config/pepite/claude_token)
 C=$(ls -d /home/jj/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -V | tail -1)
