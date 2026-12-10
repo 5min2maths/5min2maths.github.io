@@ -41,4 +41,13 @@ window.DIFF_EXP = {  /* tests/difficulte.html : formes (ctx) prévues par classe
   "CH15MA2": {
     "varalea": {"1": ["esperance", "jeu-de", "loi-manquante", "transformation-E"], "2": ["ecart-type-ticket", "jeu-equitable", "transformation-E", "transformation-V", "transformation-s", "variance"], "3": ["mise-equitable", "transformation-V", "transformation-s", "urne-esperance", "valeur-inconnue"]},
   },
+  "CH9": {
+    "decprob": {"1": ["cahier", "farine", "partage-simple", "rendu-simple", "verre"], "2": ["bateau", "bd", "cinema", "rendu", "stade", "taxi"], "3": ["addition", "cadeau", "cinema", "corde", "courses", "stade"]},
+    "quadri": {"1": ["angle-voisin", "diag-long", "nature", "para-cote", "proprietes"], "2": ["multiple", "para-cote", "plus-de", "proprietes", "rect-diag", "vrai-faux"], "3": ["losange-diag", "multiple", "plus-de", "rect-diag", "vrai-faux"]},
+    "fractout": {"1": ["de-nombre", "minutes", "reste-simple", "tout-unite", "trajet"], "2": ["argent", "erreur", "garcons", "gateau", "masse", "reservoir-reste", "trajet"], "3": ["argent", "capacite", "de-fraction", "garcons", "nombre"]},
+    "proptab": {"1": ["coef-prix", "mult-par", "reco-propriete", "reco-tab", "tab-1"], "2": ["coef", "complete", "par-personne", "reco-promo", "reco-quel-tableau", "reco-tab", "tab-2"], "3": ["coef", "complete-somme", "reco-corriger", "reco-tab"]},
+    "change": {"1": ["chf-eur", "compare-simple", "repas", "taux-1", "taux-inverse-simple"], "2": ["billet", "hotel", "repas", "taux-2", "tu-as"], "3": ["baskets", "billet", "commission", "hotel", "jeu"]},
+    "litelab": {"1": ["aire", "billets", "carre", "phrase", "phrase-somme", "plus-court", "prix", "puissance-qcm", "sens", "suite-manquant", "suite-pas", "suite-suivant"], "2": ["aire", "conv-carre", "conv-parenth", "decoupe", "entiers", "perim-expr", "phrase-somme", "suite-ecarts", "suite-mult", "suite-rang"], "3": ["decoupe", "erreur-ecriture", "pave", "prix", "suite-allumettes", "suite-expression", "suite-quel-rang"]},
+    "symetries": {"1": ["sym-o", "sym-ox", "translation", "v27-sym-inv"], "2": ["sym-o", "trans-inverse", "translation", "v27-sym-dist", "v27-sym-inv"], "3": ["sym-c", "trans-inverse", "translation", "v27-sym-axe-h"]}
+  },
 };
