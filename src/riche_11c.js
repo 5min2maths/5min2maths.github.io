@@ -1820,8 +1820,8 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (lv, fns) => { L11[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.TRF11 = (lv) => (L11[lv] ? L11[lv]() : null);
-  add(1, [rapportDist, rapportClasse, imageOrigine, longueurImage, proprietes, old(1, 0, "cote"), old(1, 1, "rapport"), old(2, 0, "aire")]);
-  add(2, [rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur")]);
+  add(1, [rapportDist, imageOrigine, longueurImage, proprietes, old(1, 0, "cote"), old(1, 1, "rapport"), old(2, 0, "aire")]); /* 11.12 (grille de difficulté) : rapportClasse (trois étapes) au niveau 2 */
+  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur")]);
   add(3, [centreCalc, projection, imageTriangle, aireRetour, simiImage, () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
   const T11 = [
     ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
@@ -2092,11 +2092,11 @@ function screenEvacomResult() {
   const L11 = { denombr: {}, proba: {} };
   const add = (id, lv, fns) => { L11[id][lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.PRB11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), sequences, desCompte, jetonsListe, old("denombr", 2, 2)]);
-  add("denombr", 2, [old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
-  add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), old("denombr", 3, 2), nombresSansRemise, menuContrainte, desOu]);
-  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, vraiFaux, sommeUn, tableauEt]);
-  add("proba", 2, [old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
+  add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), sequences, old("denombr", 2, 2), desCompte]); /* 11.12 (grille de difficulté) : jetonsListe (texte long, liste à construire) au niveau 2 ; desCompte reste au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  add("denombr", 2, [jetonsListe, old("denombr", 3, 2), old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
+  add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), nombresSansRemise, menuContrainte, desOu]); /* 11.12 : le tournoi (comme les poignées de main) au niveau 2 */
+  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, tableauEt]); /* 11.12 (grille de difficulté) : vrai-faux, somme à 1 au niveau 2 ; tableau « et » (lecture) reste au niveau 1 (3 techniques par niveau) */
+  add("proba", 2, [vraiFaux, sommeUn, old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
   add("proba", 3, [old("proba", 3, 0, treeOf), old("proba", 3, 1, treeOf), old("proba", 3, 2, treeOf), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]);
   const T11 = {
     denombr: [
@@ -2111,7 +2111,7 @@ function screenEvacomResult() {
       ["Expériences à plusieurs étapes : arbre, deux dés, pièces, avec ou sans remise", ["somme", "produit", "pieces", "remise", "sans-remise-2e", "sans-remise-rr", "sans-remise-rv", "meme-couleur", "au-moins-de2", "au-moins-pieces3", "au-moins-de3", "nombres-proba", "strategie"]]] };
   const C11L = {
     denombr: ["Principe multiplicatif, issues d'un tableau, sans répétition", "Sans répétition, séquences, nombres de jetons, paires", "Contraintes, complément, « ou » dans un tableau"],
-    proba: ["Cas favorables ÷ cas possibles, vocabulaire, fréquences", "Deux étapes, tableaux et diagrammes (et, ou), fréquences attendues", "Sans remise, au moins un, tableaux à compléter, problèmes"] };
+    proba: ["Cas favorables ÷ cas possibles, vocabulaire, fréquences, lecture d'un tableau (et)", "Deux étapes, tableaux et diagrammes (et, ou), fréquences attendues", "Sans remise, au moins un, tableaux à compléter, problèmes"] };
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }
@@ -2567,17 +2567,26 @@ function screenEvacomResult() {
   add("pythfig", 1, [old("pythfig", 2, ["rect-exact"]), old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"])]);
   add("pythfig", 2, [trapIso(2), hexagone(2), old("pythfig", 3, ["pave-exact"]), old("pythfig", 3, ["conegen", "conehaut"])]);
   add("pythfig", 3, [trapIso(3), hexagone(3), old("pythfig", 3, ["pyrhaut", "louvre"]), old("pythfig", 3, ["conehaut", "pave-exact"])]);
-  add("pythrec", 1, [old("pythrec", 1, ["somme"]), old("pythrec", 1, ["ecart"]), old("pythrec", 1, ["compter"]), quelTheoreme]);
-  add("pythrec", 2, [old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
-  add("pythrec", 3, [old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
+  /* 11.12 (/contenu, grille de difficulté de 11e) : niveau 1 direct (une vérification, de tête ; quel angle est droit) ;
+     « somme » et « écart » au niveau 2, « compter » (quatre triangles à tester) au niveau 3. */
+  const recDirect = () => { const yes = R.rand() < 0.5, t = yes ? pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]) : pk([[4, 5, 6], [5, 6, 8], [6, 7, 9], [4, 6, 7], [5, 7, 9]]), s = t[0] * t[0] + t[1] * t[1], c2 = t[2] * t[2];
+    return choose("Un triangle a des côtés de " + t[0] + " cm, " + t[1] + " cm et " + t[2] + " cm. Est-il rectangle ?", [["oui", yes, "Compare " + M(t[0] + "^2 + " + t[1] + "^2 = " + s) + " et " + M(t[2] + "^2 = " + c2) + " : ils sont différents."], ["non", !yes, "Compare " + M(t[0] + "^2 + " + t[1] + "^2 = " + s) + " et " + M(t[2] + "^2 = " + c2) + " : ils sont égaux."], ["on ne peut pas le savoir sans mesurer les angles", false, "Les trois longueurs suffisent : on compare la somme des carrés des deux petits côtés au carré du plus grand (réciproque de Pythagore)."]],
+      M(t[0] + "^2 + " + t[1] + "^2 = " + s + (yes ? " = " : " \\neq ") + t[2] + "^2 = " + c2) + (yes ? " : le triangle est rectangle (réciproque de Pythagore)." : " : le triangle n'est pas rectangle."),
+      { ctx: "direct", guide: [GS("Somme des carrés des deux petits côtés ?", s, M(t[0] * t[0] + " + " + t[1] * t[1] + " = " + s) + ".")] }); };
+  const angleDroit = () => { const [A, B, C] = pk(NOMS), k = R.int(0, 2), P = [[A, B, C], [B, C, A], [C, A, B]][k], [X, Y, Z] = P, opts = [A, B, C];
+    return choose("Dans le triangle " + M(A + B + C) + ", on a " + M(X + Y + "^2 + " + Y + Z + "^2 = " + X + Z + "^2") + ". En quel sommet est l'angle droit ?", opts.map((v) => [M(v), v === Y, "L'angle droit est opposé au plus grand côté " + M("[" + X + Z + "]") + "."]),
+      "Le côté " + M("[" + X + Z + "]") + " est l'hypoténuse : l'angle droit est en " + M(Y) + ", le sommet qui n'est pas sur ce côté.", { ctx: "angle-droit" }); };
+  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["ecart"])]); /* 11.12 : contraposée (écart) gardée au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  add("pythrec", 2, [old("pythrec", 1, ["somme"]), old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
+  add("pythrec", 3, [old("pythrec", 1, ["compter"]), old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
     pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
     pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
-    pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["somme", "decimaux", "racines", "rac-sommet"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier"]]] };
+    pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["direct", "angle-droit", "somme", "decimaux", "racines", "rac-sommet"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier"]]] };
   const C11L = {
     pyth: ["Hypoténuse ou côté (application directe)", "Valeurs exactes a√b, repère, situations", "Côtés donnés en a√b, figure inscrite"],
     pythfig: ["Rectangle, triangle équilatéral, pavé", "Trapèze isocèle, hexagone, cône", "Aires exactes, pyramide, cône"],
-    pythrec: ["Réciproque, contraposée, quel énoncé ?", "Décimaux, repère, longueur à trouver", "Racines, repère, angle droit à vérifier"] };
+    pythrec: ["Rectangle ou non (de tête), quel angle est droit, quel énoncé ?, contraposée", "Réciproque par le calcul, décimaux, repère, longueur à trouver", "Racines, repère, plusieurs triangles, angle droit à vérifier"] }; /* 11.12 : grille de difficulté */
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }
@@ -2671,17 +2680,29 @@ function screenEvacomResult() {
   add("ucomp", 1, [old("ucomp", 1, ["cheval", "vent", "nage", "marche", "sprint", "tram", "escalator", "ski", "drone", "guepard", "oiseau", "tgv", "velo"]), old("ucomp", 2, ["robinet", "pompe"]), old("ucomp", 2, ["glace", "granit", "chene", "mer"]), uniteMV]);
   add("ucomp", 2, [old("ucomp", 2, ["erreur"]), old("ucomp", 2, ["paresseux", "coccinelle", "fourmi"]), old("ucomp", 2, ["fer", "or", "argent", "cuivre"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"]), dmmin]);
   add("ucomp", 3, [dmmin, tm3gl, old("ucomp", 3, ["montagne", "oiseaux", "route", "parc"]), old("ucomp", 3, ["son-air", "son-eau", "colibri", "pingpong"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"])]);
-  add("gquot", 1, [old("gquot", 1, ["verre", "argent", "plomb", "cuivre"]), old("gquot", 1, ["essence", "huile", "miel", "lait"]), old("gquot", 1, ["cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj"]), old("gquot", 3, ["douche", "cuisine", "jardin"])]);
-  add("gquot", 2, [old("gquot", 2, ["erreur"]), old("gquot", 2, ["sable", "neige", "sapin", "pierre"]), old("gquot", 2, ["classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou"]), old("gquot", 3, ["arrosoir", "fontaine", "bouteille"]), huileML]);
+  /* 11.12 (/contenu, grille de difficulté de 11e) : niveau 1 de tête (une opération, nombres simples) ; les masses volumiques
+     à diviser en décimaux et les durées en min et s passent au niveau 2. */
+  const debitSimple = () => { const d = pk([6, 8, 12, 15, 20, 25]), t = R.int(3, 9), inv = R.rand() < 0.5, w = pk([["Un robinet", "remplit un bac"], ["Une pompe", "remplit une cuve"], ["Un tuyau d'arrosage", "remplit un bassin"]]);
+    if (inv) return Qv(w[0] + " " + w[1] + " de " + U(d * t, "L") + " en " + U(t, "min") + ". Quel est son débit (en L/min) ?", d, "Débit = volume ÷ durée : " + M(d * t + " \\div " + t + " = " + d) + " L/min.",
+      { ctx: "debit-simple", guide: [GS("Litres par minute : " + M(d * t + " \\div " + t) + " = ?", d, M(d) + " L/min.")], traps: [TR(d * t * t, "Débit = volume ÷ durée, pas volume · durée.")] });
+    return Qv(w[0] + " a un débit de " + U(d, "L/min") + ". Combien de litres coulent en " + U(t, "min") + " ?", d * t, "Volume = débit · durée : " + M(d + " \\cdot " + t + " = " + d * t) + " L.",
+      { ctx: "debit-simple", guide: [GS("Volume = débit · durée = ?", d * t, M(d * t) + " L.")], traps: [TR(d / t, "Volume = débit · durée : on multiplie.")] }); };
+  const masseDix = () => { const [nom, rho, u] = pk([["fer", 7.9, "g/cm³"], ["aluminium", 2.7, "g/cm³"], ["cuivre", 8.9, "g/cm³"], ["argent", 10.5, "g/cm³"], ["verre", 2.5, "g/cm³"]]), V = pk([10, 100]), inv = R.rand() < 0.5;
+    if (inv) return Qv("Un objet en " + nom + " a un volume de " + U(V, "cm³") + " et une masse de " + U(rho * V, "g") + ". Quelle est sa masse volumique (en g/cm³) ?", rho, "Masse volumique = masse ÷ volume : " + M(D(rho * V) + " \\div " + V + " = " + D(rho)) + " g/cm³.",
+      { ctx: "rho-dix", guide: [GS("Masse d'un cm³ : " + M(D(rho * V) + " \\div " + V) + " = ?", rho, M(D(rho)) + " g/cm³.")], traps: [TR(rho * V * V, "Masse volumique = masse ÷ volume.")] });
+    return Qv("Le " + nom + " a une masse volumique de " + U(rho, u) + ". Quelle est la masse d'un objet en " + nom + " de " + U(V, "cm³") + " (en g) ?", rho * V, "Masse = masse volumique · volume : " + M(D(rho) + " \\cdot " + V + " = " + D(rho * V)) + " g.",
+      { ctx: "masse-dix", guide: [GS("Masse = " + M(D(rho) + " \\cdot " + V) + " = ?", rho * V, M(D(rho * V)) + " g.")], traps: [TR(rho / V, "Masse = masse volumique · volume : on multiplie.")] }); };
+  add("gquot", 1, [debitSimple, masseDix, masseDix, old("gquot", 1, ["essence", "huile", "miel", "lait"])]); /* 11.12 : masse volumique d'un liquide gardée au niveau 1 (4 formes par niveau) */
+  add("gquot", 2, [old("gquot", 1, ["verre", "argent", "plomb", "cuivre"]), old("gquot", 1, ["cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj"]), old("gquot", 1, ["alu-obj", "or-obj"]), old("gquot", 3, ["douche", "cuisine", "jardin"]), old("gquot", 2, ["erreur"]), old("gquot", 2, ["sable", "neige", "sapin", "pierre"]), old("gquot", 2, ["classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou"]), old("gquot", 3, ["arrosoir", "fontaine", "bouteille"]), huileML]);
   add("gquot", 3, [poutre, seau, boisT, old("gquot", 3, ["cuve", "aquarium", "piscine"]), old("gquot", 2, ["estim-air"])]);
   const T11 = {
     vitesse: [["Calculer une vitesse moyenne", ["car", "aviron", "velo", "400m", "bolt", "flojo", "1500m"]], ["Calculer une distance ou une durée", ["voiture", "train", "bus", "bateau", "glacier", "escargot", "chenille", "orage", "montagne", "circuit", "lumiere-mars"]], ["Vitesse moyenne sur plusieurs trajets", ["voiture-ar", "moto-ar", "velo-ar", "train-2t", "car-2t"]], ["Estimer, choisir la formule, trouver l'erreur", ["estim-tgv", "estim-car", "estim-voiture", "estim-camion", "quelle-formule", "erreur"]]],
     ucomp: [["Convertir une vitesse (km/h, m/s, m/min, dm/min)", ["cheval", "vent", "nage", "marche", "sprint", "tram", "escalator", "ski", "drone", "guepard", "oiseau", "tgv", "velo", "paresseux", "coccinelle", "fourmi", "montagne", "oiseaux", "route", "parc", "son-air", "son-eau", "colibri", "pingpong", "dm-min"]], ["Convertir une masse volumique (g/cm³, kg/m³, t/m³, g/L)", ["glace", "granit", "chene", "mer", "fer", "or", "argent", "cuivre", "t-m3-g-l", "unite-mv"]], ["Convertir un débit (L/min, m³/h)", ["robinet", "pompe", "lavage", "cascade", "cave", "jardin"]], ["Trouver l'erreur", ["erreur"]]],
-    gquot: [["Calculer une masse volumique", ["verre", "argent", "plomb", "cuivre", "sable", "neige", "sapin", "pierre", "bois-t"]], ["Calculer une masse ou un volume", ["essence", "huile", "miel", "lait", "cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj", "classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou", "estim-air", "huile-ml", "poutre"]], ["Débit, volume, durée", ["douche", "cuisine", "jardin", "arrosoir", "fontaine", "bouteille", "cuve", "aquarium", "piscine", "seau-debit"]], ["Trouver l'erreur", ["erreur"]]] };
+    gquot: [["Calculer une masse volumique", ["rho-dix", "verre", "argent", "plomb", "cuivre", "sable", "neige", "sapin", "pierre", "bois-t"]], ["Calculer une masse ou un volume", ["masse-dix", "essence", "huile", "miel", "lait", "cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj", "classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou", "estim-air", "huile-ml", "poutre"]], ["Débit, volume, durée", ["debit-simple", "douche", "cuisine", "jardin", "arrosoir", "fontaine", "bouteille", "cuve", "aquarium", "piscine", "seau-debit"]], ["Trouver l'erreur", ["erreur"]]] };
   const C11L = {
     vitesse: ["Vitesse, distance, durée ; quelle formule ?", "Records, circuit, lumière, erreur à trouver", "Vitesse moyenne sur plusieurs trajets, problèmes"],
     ucomp: ["km/h ↔ m/s, débit, masse volumique, unités", "Petites vitesses, métaux, débits", "dm/min → km/h, t/m³ → g/L, comparer des vitesses"],
-    gquot: ["Masse volumique, masse, volume, débit", "Grands volumes, bijoux, débit, volume en mL", "Poutre, robinet et piscine, bois, cuves"] };
+    gquot: ["Masse volumique (liquides), masse, débit (calcul de tête)", "Masse volumique et volume en décimaux, débit en min et s, grands volumes, bijoux", "Poutre, robinet et piscine, bois, cuves"] };
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }
@@ -2903,17 +2924,39 @@ function screenEvacomResult() {
   add("vol", 1, [convCap(false), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"]), perspCyl]);
   add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"])]);
   add("vol", 3, [old("vol", 3, ["tuyau"]), cylDec, old("vol", 3, ["airecyl"]), old("vol", 3, ["aireprisme"]), bouteilles]);
-  add("volcone", 1, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["cone"]), old("volcone", 1, ["boule"]), old("volcone", 1, ["sphere-boule", "revolution", "revol-diametre"]), old("volcone", 3, ["sphere"])]);
-  add("volcone", 2, [pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
+  /* 11.12 (/contenu, grille de difficulté de 11e) : niveaux 1 directs (une étape, de tête) ; les solides composés en deux
+     calculs passent au niveau 2, les comparaisons (débordement, place libre) au niveau 3. */
+  const deuxCubes = () => { const a = R.int(2, 4), b = R.int(3, 5); if (a === b) return null; const v = a ** 3 + b ** 3;
+    return Qv("On empile deux cubes d'arêtes " + U(a, "cm") + " et " + U(b, "cm") + ". Quel est le volume du solide (en cm³) ?", v,
+      M(a + "^3 + " + b + "^3 = " + a ** 3 + " + " + b ** 3 + " = " + v) + " cm³ : le volume d'un solide composé est la somme des volumes.",
+      { ctx: "deux-cubes", guide: [GS("Volume du cube de " + a + " cm ?", a ** 3, M(a + "^3 = " + a ** 3) + " cm³.")], traps: [TR(a * a * 6 + b * b * 6, "C'est l'aire des faces ; on demande le volume."), TR((a + b) ** 3, "On additionne les volumes, pas les arêtes."), TR(3 * a + 3 * b, a + "³ = " + a + " · " + a + " · " + a + ", pas 3 · " + a + ".")] }); };
+  const paveCoin = () => { const L = pk([5, 6, 8, 10]), l = pk([4, 5]), h = pk([3, 4, 5]), c = 2, v = L * l * h - c ** 3;
+    return Qv("Dans un pavé de " + U(L, "cm") + " sur " + U(l, "cm") + " sur " + U(h, "cm") + ", on découpe un cube de " + U(c, "cm") + " d'arête. Volume restant (en cm³) ?", v,
+      M(L + " \\cdot " + l + " \\cdot " + h + " - 2^3 = " + L * l * h + " - 8 = " + v) + " cm³.",
+      { ctx: "pave-coin", guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h - 6, "Le cube retiré a un volume de " + M("2^3 = 8") + " cm³, pas 6."), TR(L * l * h + 8, "On RETIRE le cube : on soustrait son volume.")] }); };
+  const coneTiers = () => { const V = pk([30, 45, 60, 90, 120, 150]);
+    return Qv("Un cylindre de " + U(V, "cm³") + " est surmonté d'un cône de même base et de même hauteur. Volume du solide (en cm³) ?", V + V / 3,
+      "Le cône a le tiers du volume du cylindre de même base et de même hauteur : " + M(V + " \\div 3 = " + V / 3) + " cm³. Total : " + M(V + " + " + V / 3 + " = " + (V + V / 3)) + " cm³.",
+      { ctx: "cone-tiers", guide: [GS("Volume du cône (le tiers du cylindre) ?", V / 3, M(V / 3) + " cm³.")], traps: [TR(2 * V, "Le cône n'a pas le même volume que le cylindre : il en a le tiers."), TR(V / 3, "C'est le cône seul ; le solide comprend aussi le cylindre.")] }); };
+  const faceTri = () => { const c = pk([4, 6, 8, 10, 12]), a = R.int(5, 12);
+    return Qv("Pyramide régulière à base carrée : côté de base " + U(c, "cm") + ", apothème " + U(a, "cm") + ". Aire d'une face triangulaire (en cm²) ?", c * a / 2,
+      "Une face est un triangle de base " + c + " cm et de hauteur l'apothème " + a + " cm : " + M("\\frac{" + c + " \\cdot " + a + "}{2} = " + D(c * a / 2)) + " cm².",
+      { ctx: "face", guide: [GS("Base · hauteur (sans diviser) ?", c * a, M(c + " \\cdot " + a + " = " + c * a) + ".")], traps: [TR(c * a, "Aire d'un triangle : on divise par 2."), TR(2 * c * a, "On demande UNE face, pas les quatre.")] }); };
+  const baseDonnee = () => { const w = pk(["prisme", "cylindre"]), A = pk([12, 15, 20, 24]), h = R.int(3, 9); if (A * h > 100) return null;
+    return Qv("Un " + (w === "prisme" ? "prisme droit" : "récipient cylindrique") + " a une base d'aire " + U(A, "cm²") + " et un volume de " + U(A * h, "cm³") + ". Quelle est sa hauteur (en cm) ?", h,
+      "Volume = aire de la base · hauteur, donc hauteur = " + M(A * h + " \\div " + A + " = " + h) + " cm.",
+      { ctx: "base-donnee", guide: [GS("Hauteur = volume ÷ aire de la base = ?", h, M(h) + " cm.")], traps: [TR(A * h * A, "On divise le volume par l'aire de la base."), TR(3 * h, "Ce n'est pas une pyramide : pas de tiers ici.")] }); };
+  add("volcone", 1, [old("volcone", 1, ["cone"]), old("volcone", 1, ["sphere-boule", "revolution", "revol-diametre"]), old("volcone", 3, ["sphere"])]); /* 11.12 : pyramide et boule (deux calculs) au niveau 2 */
+  add("volcone", 2, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["boule"]), pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
   add("volcone", 3, [sphereAireVol(true), old("volcone", 3, ["conegen", "rayon-depuis-g"]), coneApprox, /* 06.12 (lecteur ch. 3, n° 5) : ×k direct (arête × 2 → volume × 8) retiré du niveau 3, calcul de 9e ; reste ×k³ inverse (agrandInv) */ old("volcone", 3, ["conr", "cyl"], "k"), agrandInv, pyrApo(true), old("volcone", 3, ["coupe-axiale", "section-distance"])]);
-  add("airepyr", 1, [old("airepyr", 1, ["lat"]), old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["apo"])]);
-  add("airepyr", 2, [old("airepyr", 2, ["lath"]), old("airepyr", 2, ["arete"]), patronPyr(true), aireVol(false), old("airepyr", 1, ["toit", "tente"])]);
-  add("airepyr", 3, [aireVol(true), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete"]) /* 06.12 (lecteur ch. 3, n° 5) : lath retirée (c = 6, h = 4 : la leçon) */]);
-  add("volcomp", 1, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["cubetrou"]), vaseBille]);
-  add("volcomp", 2, [old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), boiteBalles(false), vaseBille, cornetPct(false)]);
-  add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), cornetPct(false)]);
-  add("volmanq", 1, [old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), old("volmanq", 1, ["prisme"]), old("volmanq", 2, ["pyr"]), isoler(false)]);
-  add("volmanq", 2, [old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"]), cuveEau, isoler(true)]);
+  add("airepyr", 1, [faceTri, old("airepyr", 1, ["lat"]), old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), old("airepyr", 2, ["apo"])]); /* 11.12 : patrons au niveau 2 ; aire totale et apothème gardés au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  add("airepyr", 2, [old("airepyr", 1, ["lat"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["lath"]), patronPyr(true)]);
+  add("airepyr", 3, [aireVol(true), aireVol(false), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete"]) /* 06.12 (lecteur ch. 3, n° 5) : lath retirée (c = 6, h = 4 : la leçon) */]);
+  add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, cornetPct(false)]); /* 11.12 : grille de difficulté (niveau 1 de tête) */
+  add("volcomp", 2, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), cornetPct(false)]);
+  add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), vaseBille, boiteBalles(false)]);
+  add("volmanq", 1, [baseDonnee, old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), isoler(false), old("volmanq", 2, ["pyr"])]); /* 11.12 : prisme (aire de la base à calculer) au niveau 2 ; pyramide gardée au niveau 1 (3 techniques par niveau) */
+  add("volmanq", 2, [old("volmanq", 1, ["prisme"]), isoler(false), old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"])]);
   add("volmanq", 3, [cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
   /* 06.12 (lecteur critique ch. 3, n° 5, option b de l'enseignant) : vraie forme de milieu au niveau 3, en deux étapes :
          centre d'une face (moyennes, souvent des demis), puis l'AUTRE EXTRÉMITÉ d'un segment dont on connaît le milieu.
@@ -2931,7 +2974,7 @@ function screenEvacomResult() {
         hint: "Q est de l'autre côté de K, à la même distance que P : pour chaque coordonnée, 2 fois celle de K moins celle de P.",
         guide: [GP("Coordonnées du centre " + M("K") + " de la face " + M(fl) + " ?", K, M(T3(K)) + "."), GP("Coordonnées de " + M("P") + " ?", pv, M(T3(pv)) + "."), GP(M("Q = 2 \\cdot K - P") + ", coordonnée par coordonnée ?", q, M(T3(q)) + ".")],
         traps: tr.map(([v, m]) => TP(v, m)) }); };
-  add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 2, ["centre-face"]), old("repere3d", 1, ["volume"])]);
+  add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 1, ["volume"]), old("repere3d", 2, ["centre-face"])]); /* 11.12 : centre d'une face gardé au niveau 1 (3 techniques par niveau, tests/ref_co) */
   add("repere3d", 2, [old("repere3d", 2, ["centre"]), old("repere3d", 2, ["milieu-arete"]), old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 3, ["diag-face"])]);
   add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), extremite3d, old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]); /* 06.12 (option b) : extremite (centre d'une face puis autre extrémité) remplace le centre du pavé (milieu de [OF]), qui reste au niveau 2 */
   /* 06.12 (lecteur critique ch. 3 de 11e, n° 1) : l'indice général de vol (formule du volume) égarait sur une aire totale, un patron
@@ -2950,17 +2993,17 @@ function screenEvacomResult() {
   const T11 = {
     vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
     volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],
-    airepyr: [["Aire latérale (apothème donné)", ["lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
-    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
-    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
+    airepyr: [["Aire latérale (apothème donné)", ["face", "lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
+    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["deux-cubes", "cone-tiers", "cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["pave-coin", "cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
+    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["base-donnee", "pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
     repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
   const C11L = {
     vol: ["Conversions, prisme, cylindre, perspective", "Contenances, cylindre par le diamètre, patron, aire totale", "Cylindre au centième, aires totales, bouteilles"],
-    volcone: ["Pyramide, cône, boule, aire de la sphère", "Pyramide par l'apothème, boule par le diamètre, agrandissement", "De l'aire au volume, cône au centième, ×k³"],
-    airepyr: ["Aire latérale et totale, patron, apothème", "Apothème par Pythagore, aire du patron, de l'aire à l'apothème", "De l'aire totale au volume, problèmes"],
-    volcomp: ["Solides composés, cube percé, vase et bille", "Silo, gélule, balles, place libre, cornet", "Glace, découpe, pourcentages d'un volume"],
-    volmanq: ["Hauteur d'un pavé, d'un cylindre, d'une pyramide ; isoler h", "Rayon d'un cône, d'une boule ; cuve ; isoler r", "Cuve, piscine, entonnoir, globe ; isoler r"],
-    repere3d: ["Coordonnées d'un sommet, d'un point, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace, autre extrémité d'un segment"] };
+    volcone: ["Cône, aire de la sphère, solides de révolution", "Pyramide (aussi par l'apothème), boule (aussi par le diamètre), agrandissement", "De l'aire au volume, cône au centième, ×k³"],
+    airepyr: ["Aire d'une face, aire latérale, aire totale, apothème", "Aire latérale et totale, patron, apothème par Pythagore", "De l'aire totale au volume, problèmes"],
+    volcomp: ["Deux volumes simples à additionner ou soustraire, part d'un volume en %", "Solides composés, cube percé, silo, gélule, cornet", "Glace, découpe, vase et bille, place libre, pourcentages d'un volume"],
+    volmanq: ["Hauteur d'un pavé, d'un cylindre, d'une pyramide (aire de la base donnée) ; isoler h", "Hauteur d'un prisme ; isoler h ; rayon d'un cône, d'une boule", "Cuve, piscine, entonnoir, globe ; isoler r"],
+    repere3d: ["Coordonnées d'un sommet, d'un point, centre d'une face, volume", "Milieux et centres, sommet d'une pyramide", "Distances dans l'espace, autre extrémité d'un segment"] };
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
   const getter = (O, id, v11) => { if (!O) return; const v0 = O[id]; Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof11() ? v11 : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
   for (const id of Object.keys(T11)) { if (typeof TECH !== "undefined") getter(TECH, id, T11[id]); if (typeof COMPS !== "undefined") getter(COMPS, id, C11L[id]); }

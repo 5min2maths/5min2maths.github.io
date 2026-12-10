@@ -350,4 +350,19 @@
     thalesrec: ["Parallèles ou non ? Longueur pour avoir des parallèles", "Décimaux, contraposée, point au-delà du sommet, papillon", "Prouver puis calculer, produits en croix"],
     simil: ["Côté, rapport, échelle", "Aires et périmètres", "Volumes, homothétie"],
   });
+  /* 11.12 (/contenu, DIFFICULTÉ DES NIVEAUX de 11e, grille tools/grille_difficulte.md) : en 11e seulement (entrée VARX f.co = [11],
+     f.only ; la MP, la 1re Collège et la France gardent leur tirage) : niveau 1 = une configuration, un rapport, de tête ; les
+     contextes (ombre, arbre, mât, toit, étagère) au niveau 2 ; compter les cas parallèles au niveau 3. */
+  if (typeof VARX !== "undefined") {
+    const pool11 = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co || f.co.includes(11)),
+      ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.only && !f.lv11 && (!f.co || f.co.includes(11))));
+    const old = (id, lv, ctxs) => () => { const fs = pool11(id, lv); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && ctxs.includes(q.ctx)) return q; } return null; };
+    const add11 = (id, lv, fns) => { const f = () => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) { q.co = [11]; return q; } } return GEN[id](lv); };
+      f.co = [11]; f.only = true; f.lv11 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); };
+    add11("thales", 1, [old("thales", 1, ["AE"]), old("thales", 1, ["DE"]), old("thales", 1, ["papillon"]), old("thales", 1, ["egalite"]), old("thales", 1, ["semblables"])]);
+    add11("thales", 2, [old("thales", 1, ["immeuble", "arbre", "mat"]), old("thales", 2, ["semblables-aire"]), old("thales", 2, ["papillon-dec", "decimal"]), old("thales", 2, ["erreur"]), old("thales", 2, ["homme-ombre"]), old("thales", 2, ["DB"])]);
+    add11("thalesrec", 1, [old("thalesrec", 1, ["AB"]), old("thalesrec", 1, ["papillon"]), old("thalesrec", 1, ["AC"]), old("thalesrec", 1, ["para-oui-non"])]);
+    add11("thalesrec", 2, [old("thalesrec", 1, ["toit", "etagere"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"]), old("thalesrec", 2, ["contraposee"])]);
+    add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), old("thalesrec", 3, ["prouver-calculer"]), old("thalesrec", 3, ["EC"]), old("thalesrec", 3, ["compter-decimaux"]), old("thalesrec", 3, ["papillon-BC"])]);
+  }
 })();
