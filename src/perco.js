@@ -111,7 +111,7 @@
   };
   const XY = (p) => M("(" + p.map(fT).join(" \\,;\\, ") + ")"), XYn = (n, p) => M(n + "(" + p.map(fT).join(" \\,;\\, ") + ")");
   const box = (ps, m = 1) => ({ xr: [Math.min(-1, ...ps.map((p) => p[0])) - m, Math.max(1, ...ps.map((p) => p[0])) + m], yr: [Math.min(-1, ...ps.map((p) => p[1])) - m, Math.max(1, ...ps.map((p) => p[1])) + m] });
-  const plotPts = (pts, o = {}) => { const b = box(pts.map((p) => p.slice(0, 2))); return FIG.plot([], pts, Object.assign({ numbers: true, xr: b.xr, yr: b.yr, step: b.xr[1] - b.xr[0] > 12 || b.yr[1] - b.yr[0] > 12 ? 2 : 1, maxH: 300 }, o)); };
+  const plotPts = (pts, o = {}) => { const b = box(pts.map((p) => p.slice(0, 2)).concat((o.vlines || []).map((x) => [x, pts[0][1]]))); /* 10.12 (planche figures) : l'axe x = c tracé dans le cadre (x = 3 tombait hors du quadrillage) */ return FIG.plot([], pts, Object.assign({ numbers: true, xr: b.xr, yr: b.yr, step: b.xr[1] - b.xr[0] > 12 || b.yr[1] - b.yr[0] > 12 ? 2 : 1, maxH: 300 }, o)); };
   const un = (n) => Math.abs(n) + (Math.abs(n) > 1 ? " unités" : " unité");
   const deplace = (dx, dy) => [dx ? un(dx) + (dx > 0 ? " vers la droite" : " vers la gauche") : "", dy ? un(dy) + (dy > 0 ? " vers le haut" : " vers le bas") : ""].filter(Boolean).join(" et ");
   const IS = {
