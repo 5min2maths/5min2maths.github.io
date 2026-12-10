@@ -27,7 +27,12 @@ mesuré par ≥ 9 formes par ligne (`tools/volumes.py` + `tools/jesais.py`, 30 t
 ## Vérifications
 
 - Tests (une page à la fois, après `nice python3 build.py`) : poids, suisse (après régénération), ref_co, riche910, act_9a,
-  act_9b, act_10a, act_10b, questions, enonces, guides, robustesse : verts. Suite complète : voir ETAT.md.
+  act_9b, act_10a, act_10b, questions, enonces, guides, robustesse : verts.
+- Suite complète (123 pages, une fois) : 4 échecs. Corrigés : corrige_valeur (choix par lettre de 9e : la réponse figure dans
+  le corrigé), revues_eleves (indices propres aux formes quadri vrai/faux et polygones inscrits), defis9 (rappel des
+  conventions d'écriture, lessons2.js). **Reste plusdefi (9e)** : test à graine unique ; l'élève simulé « moyen régulier » de
+  9e finit au plancher (tadj −300) et l'option ne change rien ; sur master, 5 graines sur 6 donnent déjà ce résultat
+  (graines 1 à 6 vérifiées) : la trajectoire aléatoire a seulement bougé. À traiter côté /entretien ou moteur.
 - `tests/suisse_ref.js` régénéré deux fois (9e : 23 notions-profils `9college` ; 10e : 25 `10college`), changements légitimes.
 - Sonde de difficulté (`tools/difficulte.py`, 20 tirages par niveau, accord moyen N1 / N2 / N3) :
   9e 33 / 15 / 65 % → 31 / 17 / 66 % (41 / 49 notions signalées avant et après) ;

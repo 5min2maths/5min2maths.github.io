@@ -18,6 +18,10 @@ régénéré (9college puis 10college seulement). Pages vertes une à une ; sond
 **À décider** : marge de poids consommée (9e reste 9 Ko, 10e reste 11 Ko, aucun plafond relevé) ; propositions 9e/10e de
 agent/contenu à réessayer (les N1 légers devraient débloquer la règle ref_co) ; fusion : régénérer tests/suisse_ref.js.
 **Reste** : volumes.py + jesais.py sur master après fusion (lignes à 9–10 sensibles aux tirages, surtout disque).
+**Suite complète** (123 pages) : 4 échecs, 3 corrigés (corrige_valeur, defis9, revues_eleves, pages relancées vertes) ;
+**plusdefi 9e reste rouge** : graine fragile, pas une régression de contenu — l'élève simulé « moyen régulier » de 9e finit à
+tadj −300 et l'option ne change rien ; sur master, 5 graines sur 6 donnent déjà ce résultat (seule la graine 3 du test passe) ;
+mes formes ne font que déplacer la trajectoire aléatoire. À traiter par /entretien ou décision moteur (plusDefi au plancher).
 
 ## 10.12 soir — DIFFICULTÉ DES NIVEAUX : grille validée, sonde, chantier /contenu à lancer (11e, 1re Collège, 2nde FR d'abord)
 Commentaire important de l'enseignant (« ça me pose souvent question »). **Grille validée** : `tools/grille_difficulte.md`
