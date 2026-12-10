@@ -1242,11 +1242,11 @@
     return Qv("Dans une boulangerie, " + M("\\frac{" + a + "}{" + b + "}") + " des articles vendus sont des pains, et " + M(p + "\\,\\%") + " de ces pains sont des baguettes. Quelle fraction des articles vendus les baguettes représentent-elles ? (fraction irréductible)", v,
       M(p + "\\,\\% = " + F(p, 100)) + " ; " + M(F(p, 100) + " \\cdot \\frac{" + a + "}{" + b + "} = " + F(a * p, b * 100)) + ".",
       { ctx: "boulangerie", guide: [GS(M(p + "\\,\\%") + " en fraction irréductible ?", p / 100, M(F(p, 100)) + "."), GS("Fraction des articles ?", v, M(F(a * p, b * 100)) + ".")], traps: [TR(p / 100, "Ce sont " + p + " % des PAINS : multiplie par " + M("\\frac{" + a + "}{" + b + "}") + "."), TR(a / b - p / 100, "Une fraction d'une fraction : on MULTIPLIE.")] }); };
-  add("fracops", 1, [old("fracops", 1, ["diff-negative"]), old("fracops", 1, ["produit"]), old("fracops", 1, ["quotient"]), evalPrioF, boulangerie]);
-  add("fracops", 2, [old("fracops", 2, ["parenthese"]), old("fracops", 2, ["priorite"]), old("fracops", 2, ["div-entier"]), evalPrioF, old("fracops", 3, ["reservoir"])]);
+  add("fracops", 1, [old("fracops", 1, ["diff-negative"]), old("fracops", 1, ["produit"]), old("fracops", 1, ["quotient"])]);
+  add("fracops", 2, [boulangerie, old("fracops", 2, ["parenthese"]), old("fracops", 2, ["priorite"]), old("fracops", 2, ["div-entier"]), evalPrioF, old("fracops", 3, ["reservoir"])]);
   add("fracops", 3, [old("fracops", 3, ["carre"]), old("fracops", 3, ["fraction-etagee"]), tsPrio, tsDecF, reservoirEval]);
   T10.fracops = [["Une opération dans ℚ (avec les signes)", ["diff-negative", "produit", "quotient"]], ["Priorités et parenthèses", ["parenthese", "priorite", "eval-prio", "ts-prio"]], ["Fractions étagées, carrés, décimaux", ["div-entier", "carre", "fraction-etagee", "ts-dec"]], ["Problèmes (réservoir, boulangerie)", ["reservoir", "reservoir-eval", "boulangerie"]]];
-  C10L.fracops = ["Signes, priorités, fraction de fraction", "Parenthèses, priorités, réservoir", "Étagées, décimaux, réservoir (évaluation)"];
+  C10L.fracops = ["Signes : produit, quotient, différence négative ; carré d'une fraction ; quelle opération d'abord", "Fraction de fraction, parenthèses, priorités, réservoir", "Étagées, décimaux, réservoir (évaluation)"];
 
   // ===================== 10e · 4. 3D : espace, grandeurs et mesures =====================
   /* forme de base reconnue par un test sur la question (pas seulement l'énoncé) */
@@ -1277,11 +1277,11 @@
     return Qv(PI3 + " Un cylindre de rayon " + M(r) + " cm a un volume de " + M(D(V)) + " cm³. Quelle est sa hauteur (en cm) ?", h, M("V = 3 \\cdot " + r + "^2 \\cdot h = " + 3 * r * r + " \\cdot h") + " ; " + M("h = " + D(V) + " : " + 3 * r * r + " = " + h) + " cm.",
       { ctx: "cyl-h", fig: FIG.cylinder("r = " + r + " cm", "h = ?"), guide: [GS("Aire de la base " + M("3 \\cdot r^2") + " (en cm²) ?", 3 * r * r, M(3 * r * r) + " cm²."), GS("Hauteur (en cm) ?", h, M(h) + " cm.")],
         traps: [TR(V / (3 * r), "La base a pour aire " + M("\\pi r^2") + " : divise par " + M(3 * r * r) + "."), TR(V / (6 * r), "Divise par l'aire de la base " + M("\\pi r^2") + ", pas par le périmètre.")] }); };
-  add("vol", 1, [old("vol", 1, ["pave"]), old("vol", 1, ["prisme"]), old("vol", 1, ["cylindre"]), paveDim]);
+  add("vol", 1, [old("vol", 1, ["pave"]), old("vol", 1, ["prisme"]), old("vol", 1, ["cylindre"])]);
   add("vol", 2, [old("vol", 2, ["trapeze", "aquarium", "bac"]), old("vol", 2, ["canette", "verre", "conserve"]), cylPi3(false), paveDim]);
   add("vol", 3, [prismeRect, old("vol", 3, ["tuyau"]), cylPi3(true), cylH, old("vol", 2, ["trapeze"])]);
   T10.vol = [["Volume d'un pavé, d'un prisme droit (aire de la base × hauteur)", ["pave", "prisme", "trapeze", "aquarium", "bac", "prisme-rect"]], ["Volume d'un cylindre", ["cylindre", "canette", "verre", "conserve", "tuyau", "cyl-pi3", "cyl-litres"]], ["Retrouver une dimension", ["pave-dim", "cyl-h"]]];
-  C10L.vol = ["Pavé, prisme, cylindre, hauteur d'eau", "Prismes, cylindres, π = 3", "Triangle rectangle, tuyau, litres, hauteur"];
+  C10L.vol = ["Pavé, prisme, cylindre ; hauteur à partir du volume et de la base", "Prismes, cylindres, π = 3, hauteur d'eau", "Triangle rectangle, tuyau, litres, hauteur"];
   // ---- uvol : unités de volume et de capacité (10GM2.06) ----
   const cap = /\\text\{(hL|L|dL|cL|mL)\}|\b(hL|dL|cL|mL)\b|\d\s*L\b/, cub = /\^3|³/;
   const uk = (q) => { const t = String(q.q), m = t.match(/Convertis (.*) en (.*)\./); if (!m) return ""; const a = cub.test(m[1]) ? "v" : "c", b = cub.test(m[2]) ? "v" : "c"; return (a === b ? (a === "c" ? "cap" : "vol") : "vc") + (q.spec.value > n0(q) ? "-petite" : "-grande"); };
@@ -1343,11 +1343,11 @@
     return Qv(PI3 + " Un tuyau en béton a la forme d'un cylindre creux : rayon extérieur " + M(R2) + " dm, rayon intérieur " + M(r) + " dm, longueur " + M(h) + " dm. Quel volume de béton contient-il (en dm³) ?", v,
       "Grand cylindre : " + M("3 \\cdot " + R2 + "^2 \\cdot " + h + " = " + 3 * R2 * R2 * h) + " dm³ ; trou : " + M("3 \\cdot " + r + "^2 \\cdot " + h + " = " + 3 * r * r * h) + " dm³ ; béton : " + M(3 * R2 * R2 * h + " - " + 3 * r * r * h + " = " + v) + " dm³.",
       { ctx: "cyl-creux", guide: [GS("Volume du grand cylindre (en dm³) ?", 3 * R2 * R2 * h, M(3 * R2 * R2 * h) + " dm³."), GS("Volume du trou (en dm³) ?", 3 * r * r * h, M(3 * r * r * h) + " dm³."), GS("Volume de béton (en dm³) ?", v, M(v) + " dm³.")], traps: [TR(3 * (R2 - r) ** 2 * h, "On ne soustrait pas les rayons : on soustrait les VOLUMES (" + M("R^2 - r^2") + ", pas " + M("(R - r)^2") + ")."), TR(3 * R2 * R2 * h, "Retire le volume du trou.")] }); };
-  add("voldecomp", 1, [B("voldecomp", 1, /accolés/, "accoles"), B("voldecomp", 1, /escalier/, "escalier"), B("voldecomp", 1, /dans un coin/, "coin"), B("voldecomp", 3, /citerne/, "citerne")]);
-  add("voldecomp", 2, [B("voldecomp", 2, /piscine/, "piscine-l"), B("voldecomp", 2, /maison/, "maison"), B("voldecomp", 2, /traversé/, "trou"), B("voldecomp", 3, /bassin/, "bassin"), cylCreux]);
+  add("voldecomp", 1, [B("voldecomp", 1, /accolés/, "accoles"), B("voldecomp", 1, /dans un coin/, "coin"), B("voldecomp", 3, /citerne/, "citerne")]);
+  add("voldecomp", 2, [B("voldecomp", 1, /escalier/, "escalier"), B("voldecomp", 2, /piscine/, "piscine-l"), B("voldecomp", 2, /maison/, "maison"), B("voldecomp", 2, /traversé/, "trou"), B("voldecomp", 3, /bassin/, "bassin"), cylCreux]);
   add("voldecomp", 3, [B("voldecomp", 3, /aquarium/, "aquarium-frac"), vidange, cylCreux, B("voldecomp", 2, /maison/, "maison"), B("voldecomp", 3, /bassin/, "bassin")]);
   T10.voldecomp = [["Additionner des volumes", ["accoles", "escalier", "piscine-l", "maison"]], ["Soustraire un volume (trou, coin, cylindre creux)", ["coin", "trou", "cyl-creux"]], ["Contenances et problèmes (litres, vidange)", ["citerne", "bassin", "aquarium-frac", "vidange"]]];
-  C10L.voldecomp = ["Pavés accolés, escalier, coin, citerne", "Piscine, maison, trou, tuyau creux", "Aquarium, vidange (évaluation), tuyau"];
+  C10L.voldecomp = ["Pavés accolés, coin, citerne", "Escalier (cm et dm), piscine, maison, trou, tuyau creux", "Aquarium, vidange (évaluation), tuyau"];
 
   // ===================== 10e · 5. Unités (temps, vitesse) =====================
   add("utemps", 1, [old("utemps", 1, ["car", "rando", "jeu", "film"]), old("utemps", 1, ["course", "musique", "video"]), old("utemps", 1, ["match", "train", "cuisine"]), old("utemps", 2, ["conv", "batterie", "gps", "appli"])]);
@@ -1622,11 +1622,11 @@
     const T = (cc, P) => M(mono(cc, P, true).replace(/0\.5/, "0{,}5"));
     return QC("Lequel de ces monômes est semblable à " + T(c, { [u]: p, [v]: q }) + " ?", [[T(c2, { [u]: p, [v]: q }), ""], [T(c, { [u]: q, [v]: p }), "Les exposants ont été échangés : la partie littérale n'est plus la même."], [T(c, { [u]: p }), "Il manque la lettre " + M(v) + ", donc la partie littérale n'est pas la même (même avec le même coefficient)."], [T(c, { [u]: p, [v]: q + 1 }), "L'exposant de " + M(v) + " n'est pas le même."]],
       "Deux monômes sont semblables s'ils ont la même partie littérale (mêmes lettres, mêmes exposants) ; le coefficient peut être différent : " + T(c2, { [u]: p, [v]: q }) + ".", "vocab-semblables"); };
-  add("monomes", 1, [old("monomes", 1, ["simple", "exposants", "signe"]), old("monomes", 2, ["deuxlettres"]), old("monomes", 2, ["carre"]), () => pk([vocCoef, vocPartie, vocDegre(1)])()]);
-  add("monomes", 2, [old("monomes", 1, ["signe"]), old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur", "carre"]), evalTrois, () => pk([vocSembl, vocDegre(2)])()]);
+  add("monomes", 1, [old("monomes", 1, ["simple", "exposants", "signe"]), old("monomes", 2, ["carre"]), () => pk([vocCoef, vocPartie, vocDegre(1)])()]);
+  add("monomes", 2, [old("monomes", 2, ["deuxlettres"]), old("monomes", 1, ["signe"]), old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur", "carre"]), evalTrois, () => pk([vocSembl, vocDegre(2)])()]);
   add("monomes", 3, [evalTrois, old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur"]), prodReduire]);
   T10.monomes = [["Vocabulaire : coefficient, partie littérale, degré, monômes semblables", ["vocab-coef", "vocab-partie", "vocab-degre", "vocab-degre-produit", "vocab-semblables"]], ["Produit de deux monômes", ["simple", "exposants", "signe"]], ["Plusieurs facteurs, plusieurs lettres", ["deuxlettres", "trois", "eval-trois"]], ["Carré d'un monôme, erreur à corriger", ["carre", "erreur"]], ["Multiplier, puis réduire", ["prod-reduire"]]];
-  C10L.monomes = ["Produits, signes, carrés ; coefficient, partie littérale, degré", "Trois facteurs, erreur ; monômes semblables, degré d'un produit", "Degré 6, produits à réduire"];
+  C10L.monomes = ["Produits, signes, carrés ; coefficient, partie littérale, degré", "Deux lettres, trois facteurs, erreur ; monômes semblables, degré d'un produit", "Degré 6, produits à réduire"];
   add("litconv", 1, [old("litconv", 1, ["parenthese-carre", "carre-coef"]), old("litconv", 1, ["ecriture-courte"]), old("litconv", 2, ["equiv-developpe"]), () => pk([interp, interpStruct, interpProg])()]); /* 07.12 nuit : une entrée « interpréter », comme avant */
   add("litconv", 2, [old("litconv", 1, ["moins-carre"]), old("litconv", 2, ["equiv-reduire"]), old("litconv", 2, ["contre-exemple"]), interpSit, () => pk([interp, interpProg, interpLettre])()]);
   add("litconv", 3, [old("litconv", 1, ["moins-carre"]), old("litconv", 3, ["equiv-deuxsimples"]), old("litconv", 3, ["compte-equiv"]), () => pk([interpSit, interpLettre])()]);
@@ -1662,16 +1662,16 @@
       "Croquis : deux triangles rectangles. Demi-poutre " + M(m) + " m, demi-câble " + M(s) + " m (l'hypoténuse) : " + M("d^2 = " + s + "^2 - " + m + "^2 = " + h * h) + ", " + M("d = " + h) + " m.",
       { ctx: "poutre", guide: [GS("Moitié de la poutre (en m) ?", m, M(m) + " m."), GS("Moitié du câble (en m) ?", s, M(s) + " m : c'est l'hypoténuse."), GS("Distance (en m) ?", h, M("\\sqrt{" + s * s + " - " + m * m + "} = " + h) + " m.")],
         traps: [TR(2 * h, "Prends les MOITIÉS : le triangle rectangle va du milieu de la poutre à une extrémité."), TR(r6(Math.sqrt(s * s + m * m)), "Le câble est l'hypoténuse : on soustrait les carrés.")] }); };
-  add("pyth", 1, [hypNom, egalite, old("pyth", 1, ["hyp", "echelle-fenetre", "rando"]), old("pyth", 1, ["cath", "echelle", "mat", "cerfvolant"])]);
-  add("pyth", 2, [old("pyth", 2, ["erreur"]), egalite, old("pyth", 2, ["hyp-exact", "cath-exact"]), old("pyth", 2, ["tyrolienne"]), old("pyth", 2, ["rampe-sol"]), old("pyth", 2, ["parc"]), old("pyth", 3, ["perimetre"])]);
+  add("pyth", 1, [hypNom, egalite, old("pyth", 1, ["hyp"]), old("pyth", 1, ["cath", "echelle", "mat", "cerfvolant"])]);
+  add("pyth", 2, [old("pyth", 1, ["echelle-fenetre", "rando"]), old("pyth", 2, ["erreur"]), egalite, old("pyth", 2, ["hyp-exact", "cath-exact"]), old("pyth", 2, ["tyrolienne"]), old("pyth", 2, ["rampe-sol"]), old("pyth", 2, ["parc"]), old("pyth", 3, ["perimetre"])]);
   add("pyth", 3, [old("pyth", 3, ["hauteur-angle-droit", "jogging"]), old("pyth", 2, ["terrain"]), old("pyth", 3, ["rampe", "toboggan"]), old("pyth", 2, ["cath-exact"])]);
   T10.pyth = [["Identifier l'hypoténuse, écrire l'égalité", ["hyp-nom", "egalite", "erreur"]], ["Calculer l'hypoténuse", ["hyp", "hyp-exact", "echelle-fenetre", "rando", "tyrolienne", "rampe", "toboggan"]], ["Calculer une cathète", ["cath", "cath-exact", "cerfvolant", "mat", "echelle", "rampe-sol"]], ["Problèmes en plusieurs étapes", ["parc", "terrain", "perimetre", "hauteur-angle-droit", "jogging"]]];
   C10L.pyth = ["Hypoténuse, égalité, calculer un côté", "Erreur, valeur exacte, problèmes", "Hauteur, circuits, rampes"];
-  add("pythfig", 1, [old("pythfig", 1, ["portail", "rect", "ecran"]), old("pythfig", 1, ["losange-carreau", "losange-vitrail", "losange-panneau"]), old("pythfig", 1, ["isocele"])]);
-  add("pythfig", 2, [old("pythfig", 2, ["rect-exact"]), old("pythfig", 1, ["carre"]), old("pythfig", 2, ["trapeze-rect"]), isoAire, poutre, old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"]), old("pythfig", 2, ["armoire"])]);
+  add("pythfig", 1, [old("pythfig", 1, ["portail", "rect", "ecran"]), old("pythfig", 1, ["losange-carreau", "losange-vitrail", "losange-panneau"])]);
+  add("pythfig", 2, [old("pythfig", 1, ["isocele"]), old("pythfig", 2, ["rect-exact"]), old("pythfig", 1, ["carre"]), old("pythfig", 2, ["trapeze-rect"]), isoAire, poutre, old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"]), old("pythfig", 2, ["armoire"])]);
   add("pythfig", 3, [old("pythfig", 3, ["hexagone", "chalet"]), isoAire, boiteDiag, old("pythfig", 3, ["pave-exact", "louvre", "pyrhaut"]), old("pythfig", 2, ["trapeze-rect"])]);
   T10.pythfig = [["Diagonale d'un rectangle, d'un carré", ["portail", "rect", "ecran", "rect-exact", "carre"]], ["Losange, trapèze", ["losange-carreau", "losange-vitrail", "losange-panneau", "trapeze-rect"]], ["Triangle isocèle ou équilatéral (hauteur, aire)", ["isocele", "isocele-aire", "equi", "poutre", "hexagone", "chalet"]], ["Dans l'espace (pavé, cube, pyramide)", ["pave", "cube", "armoire", "boite-diag", "pave-exact", "louvre", "pyrhaut"]]];
-  C10L.pythfig = ["Diagonales, losanges, isocèle", "Valeur exacte, trapèze, aire de l'isocèle, pavé", "Hexagone, toit, boîte, pyramide"];
+  C10L.pythfig = ["Diagonales, losanges", "Hauteur de l'isocèle, valeur exacte, trapèze, aire de l'isocèle, pavé", "Hexagone, toit, boîte, pyramide"];
 
   // ===================== 10e · 9. Équations (10FA2.01–05) =====================
   /* modèles : évaluation commune Q17 (5x − 3 = 2x + 9 ; 2(x − 1) = 7 − x ; père trois fois l'âge de sa fille, double dans
@@ -1848,11 +1848,11 @@
       "Dénivelé " + M(h) + " m ; distance horizontale " + M(h + " : " + D(p / 100) + " = " + D(H)) + " m = " + M(D(H * 100)) + " cm ; " + M("n = " + D(H * 100) + " : " + c + " = " + D(n)) + ".",
       { ctx: "carte-echelle", guide: [GS("Dénivelé (en m) ?", h, M(D(a1 + h) + " - " + D(a1) + " = " + h) + " m."), GS("Distance horizontale réelle (en m) ?", H, M(h + " : " + D(p / 100) + " = " + D(H)) + " m."), GS(M("n") + " = ?", n, M(D(H * 100) + " : " + c + " = " + D(n)) + ".")],
         traps: [TR(r6((h * 100) / c), "Calcule d'abord la distance horizontale (dénivelé : pente), puis mets-la en cm."), TR(r6(H / c), "Mets la distance réelle en cm, comme la longueur sur la carte.")] }); };
-  add("pente", 1, [B("pente", 1, /route monte/, "pente-route"), B("pente", 1, /toboggan/, "toboggan"), B("pente", 1, /origine/, "droite"), B("pente", 2, /route a une pente/, "denivele"), B("pente", 3, /rampe/, "rampe")]);
-  add("pente", 2, [B("pente", 2, /descente/, "descente"), B("pente", 2, /chemin de pente/, "chemin"), B("pente", 3, /gravir/, "gravir"), comparer, erreurKm]);
+  add("pente", 1, [B("pente", 1, /route monte/, "pente-route"), B("pente", 1, /toboggan/, "toboggan"), B("pente", 1, /origine/, "droite"), B("pente", 2, /route a une pente/, "denivele")]);
+  add("pente", 2, [B("pente", 3, /rampe/, "rampe"), B("pente", 2, /descente/, "descente"), B("pente", 2, /chemin de pente/, "chemin"), B("pente", 3, /gravir/, "gravir"), comparer, erreurKm]);
   add("pente", 3, [B("pente", 3, /route de pente/, "route-km"), altitude, penteCarte, carteEchelle, comparer]);
   T10.pente = [["Calculer une pente (en %, comme rapport)", ["pente-route", "toboggan", "droite", "comparer", "pente-carte"]], ["Calculer un dénivelé, une altitude", ["denivele", "descente", "chemin", "erreur-km", "altitude"]], ["Calculer une distance horizontale", ["rampe", "route-km", "gravir", "carte-echelle"]]];
-  C10L.pente = ["Pente, dénivelé, distance horizontale", "Descentes, comparer deux pentes, l'erreur du km", "Altitude d'arrivée, carte et télésiège"];
+  C10L.pente = ["Pente, dénivelé, distance horizontale (pente simple)", "Distance horizontale (rampe), descentes, comparer deux pentes, l'erreur du km", "Altitude d'arrivée, carte et télésiège"];
 
   // ===================== 10e · 11. Fonctions (10FA4.01–05) =====================
   // ---- repere (10FA4.01) : formes existantes ----
@@ -2486,6 +2486,27 @@
   tech("disque", 2, "demi-cercle", "arc-piste", "formule-arc", "arc-quart", "arc-fraction", "arc-horloge", "arc-angle", "arc-rayon", "formule-secteur", "sect-quart", "sect-part", "parts", "arroseur", "sect-rayon", "sect-reste");
   tech("solides", 2, "pyr-base"); T10.solides.push(["Reconnaître un cylindre, une pyramide (description, patron, vrai ou faux)", ["nom-solide", "patron-cylindre", "solide-vf"]]);
   tech("vol", 0, "cubes-unite", "formule-vol", "base-h", "tente"); tech("vol", 1, "cyl-base-h"); tech("vol", 2, "prisme-h", "cyl-r");
+
+  // ===================== 11.12 (/contenu intégration) : N1 légers des techniques sorties du N1 (grille du 10.12) =====================
+  /* Propositions de difficulté du 11.12 (priorités, fraction de pourcentage, hauteur d'eau, rampe → N2) : tests/ref_co.js exige
+     ≥ 3 techniques et 4 formes par niveau ; chaque technique sortie garde au N1 une forme d'UNE étape, de tête (règle tenue). */
+  const prioQcm = () => { const [a, b, c, d, e, f] = [R.int(1, 4), pk([2, 3, 5]), R.int(1, 4), pk([3, 5, 7]), R.int(1, 5), pk([2, 4, 6])], op = pk([["+", "\\cdot", 1], ["-", ":", 1], ["\\cdot", "+", 0]]);
+    const E = F(a, b) + " " + op[0] + " " + F(c, d) + " " + op[1] + " " + F(e, f), mul = op[2] ? (op[1] === ":" ? "la division" : "la multiplication") : "la multiplication";
+    const O = op[2] ? [[mul + " " + M(F(c, d) + " " + op[1] + " " + F(e, f)), ""], [(op[0] === "+" ? "l'addition " : "la soustraction ") + M(F(a, b) + " " + op[0] + " " + F(c, d)), "Le point et la division passent avant + et −."], ["on calcule de gauche à droite, dans l'ordre", "De gauche à droite seulement entre opérations de même priorité."]]
+      : [[mul + " " + M(F(a, b) + " \\cdot " + F(c, d)), ""], ["l'addition " + M(F(c, d) + " + " + F(e, f)), "La multiplication passe avant l'addition."], ["on met tout au même dénominateur d'abord", "Les priorités d'abord : la multiplication."]];
+    return QC("Pour calculer " + M(E) + ", quelle opération fait-on en premier ?", O, "Priorités : multiplications et divisions avant additions et soustractions.", "prio-qcm"); };
+  const carreFrac = () => { const b = pk([2, 3, 4, 5, 7]), a = R.int(1, b - 1) * (R.rand() < 0.5 ? -1 : 1); if (gcd10(Math.abs(a), b) > 1) return null; const v = (a * a) / (b * b);
+    return V("carre-simple", "Calcule : " + M("\\left(" + F(a, b) + "\\right)^2"), v, M("\\left(" + F(a, b) + "\\right)^2 = " + F(a * a, b * b)) + " : on élève au carré le numérateur et le dénominateur" + (a < 0 ? " ; le carré d'un négatif est positif" : "") + ".",
+      [GS("Résultat ?", v, M(F(a * a, b * b)) + ".")], [TR(-v, "Un carré n'est jamais négatif."), TR((2 * a) / b, "Au carré : multiplier par lui-même, pas par 2."), TR((a * a) / b, "Le dénominateur aussi est élevé au carré.")]); };
+  more("fracops", 1, prioQcm, carreFrac); tech("fracops", 1, "prio-qcm"); tech("fracops", 2, "carre-simple");
+  const hautSimple = () => { const B = pk([12, 15, 20, 25, 30, 40, 50]), h = R.int(2, 9), V0 = B * h, cyl = R.rand() < 0.4;
+    return V("hauteur-simple", (cyl ? "Un cylindre" : "Un prisme droit") + " a une base d'aire " + M(B + "\\ \\text{cm}^2") + " et un volume de " + M(V0 + "\\ \\text{cm}^3") + ". Quelle est sa hauteur (en cm) ?", h, M("V = A_{base} \\cdot h") + ", donc " + M("h = " + V0 + " : " + B + " = " + h) + " cm.",
+      [GS("Hauteur (cm) ?", h, M(h) + " cm.")], [TR(V0 * B, "On cherche h : on divise le volume par l'aire de la base."), TR(V0 - B, "V = aire de la base · h : c'est une division.")]); };
+  more("vol", 1, hautSimple); tech("vol", 2, "hauteur-simple");
+  const horizSimple = () => { const p = pk([5, 10, 20, 25]), d = pk([10, 20, 30, 40, 50, 60, 80, 100]), L = (d * 100) / p; if (L > 2000) return null; /* route ≤ 10 %, sentier au-delà (vraisemblance) */
+    return V("horiz-simple", (p > 10 ? "Un sentier de montagne" : "Une route") + " a une pente de " + M(p + "\\,\\%") + ". " + (p > 10 ? "Il" : "Elle") + " monte de " + M(d) + " m. Quelle distance horizontale parcourt-on (en m) ?", L, "Pente " + M(p + "\\,\\%") + " : " + M(p) + " m de montée pour " + M(100) + " m à l'horizontale ; " + M(d + " : " + D(p / 100) + " = " + D(L)) + " m.",
+      [GS("Distance horizontale (m) ?", L, M(D(L)) + " m.")], [TR((d * p) / 100, "On cherche la distance horizontale : on divise le dénivelé par la pente."), TR(d * p, "Une pente de " + p + " % = " + p + " m pour 100 m.")]); };
+  more("pente", 1, horizSimple); tech("pente", 2, "horiz-simple");
   tech("airelat", 0, "lat-formule", "lat-cube", "lat-h", "murs"); tech("airelat", 1, "formule-cyl", "cyl-lat-h", "rouleau"); tech("airelat", 2, "emballage");
   tech("voldecomp", 0, "cubes", "boite-aux-lettres"); tech("voldecomp", 1, "perce"); tech("voldecomp", 2, "cuve-frac", "robinet", "hauteur-eau", "verres-cyl", "pluie", "rangement");
   tech("uvol", 2, "egal-qcm", "unite-adaptee");
