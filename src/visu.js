@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -91,6 +91,8 @@ Object.assign(VISU.lesson, { litequiv: "tuyaux" });
 VISU.lesson.litinterp = "allumettes";
 // 10.12 (lot 9) : démontrer en algèbre (demoalg : 11e CO, 1re Collège ; pas en France) : le rangement qui marche pour tous les n
 VISU.lesson.demoalg = "niveler";
+// 10.12 (lot 9) : réduire une expression (reduire : 10e–11e CO, Collège, MP ; 5e–3e France, même leçon à tuiles x²) : les termes semblables
+VISU.lesson.reduire = "semblables";
 // 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
 // = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
 Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
@@ -6921,4 +6923,56 @@ VISU._h = (() => {
     Object.assign(ctl, { setN, setM, ranger, mode }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { niveler });
+  // ---------- L9-3. Réduire : des termes semblables grandissent ensemble (reduire : 10e–11e CO, Collège, MP ; 5e–3e France) ----------
+  // Tuiles : x² (carré de côté x), x (barre 1 × x), 1 (petit carré). L'élève choisit une somme et la « fusion » proposée, puis
+  // fait varier x : la fusion de termes semblables a toujours la même aire que la somme ; sinon elle ne l'a que pour une
+  // valeur de x, par hasard (x = 1). Jamais 3x + 2x² (Devine) ni les expressions des défis (3x + 5 − x + 2 − 4, …).
+  const SEMB = {
+    a: { t: "x + 4x", f: "5x", av: [[1, 1], [4, 1]], ap: [[5, 1]], ok: true },
+    b: { t: "3x + 3", f: "6x", av: [[3, 1], [3, 0]], ap: [[6, 1]], ok: false },
+    c: { t: "x² + 2x", f: "3x²", av: [[1, 2], [2, 1]], ap: [[3, 2]], ok: false },
+    d: { t: "2x² + x²", f: "3x²", av: [[2, 2], [1, 2]], ap: [[3, 2]], ok: true },
+  };
+  const semblables = (box) => {
+    const U = 22, COL = { 2: OR, 1: BLEU, 0: VERT };
+    const st = { e: "a", x: 2, vus: {} };
+    box.innerHTML = `<p class="vz-sens">Des termes semblables grandissent ensemble : seuls eux s'additionnent.</p>
+      ${modes("vz-e", "somme", Object.entries(SEMB).map(([k, v]) => [k, v.t + " → " + v.f]), st.e)}
+      <svg class="fig vz-fig" viewBox="0 0 320 184" role="img" aria-label="tuiles x², x et 1 : une somme et la fusion proposée"></svg>
+      ${range("vz-x", "Longueur x", 0.5, 3, 0.25, st.x)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ix = box.querySelector(".vz-x input");
+    const E = () => SEMB[st.e];
+    const aire = (L, x) => L.reduce((a, [c, d]) => a + c * x ** d, 0);
+    const ctl = { st, kind: "semblables", SEMB, aire };
+    // une rangée de tuiles posées sur la ligne de base yb, de gauche à droite ; rend [svg, x de fin]
+    const rangee = (L, x, yb, x0) => { let g = "", cx = x0;
+      L.forEach(([c, d]) => { for (let i = 0; i < c; i++) { const w = d === 2 ? x * U : U, h = d === 0 ? U : x * U;
+        g += `<rect class="vz-tuile" data-d="${d}" x="${cx.toFixed(1)}" y="${(yb - h).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(h - 2).toFixed(1)}" rx="2" style="fill:${COL[d]};fill-opacity:.85;stroke:#fff;stroke-width:1"/>`; cx += w + 1; }
+        cx += 9; });
+      return [g, cx]; };
+    const draw = () => {
+      const Z = E(), x = st.x, A = aire(Z.av, x), F = aire(Z.ap, x), eg = Math.abs(A - F) < 1e-9; let g = "";
+      const [g1] = rangee(Z.av, x, 84, 14), [g2] = rangee(Z.ap, x, 180, 14);
+      g += TC(14, 12, "La somme " + Z.t, 11, "var(--ink)", 700, "start") + g1 + TC(14, 106, "La fusion " + Z.f, 11, "var(--ink)", 700, "start") + g2;
+      g += TC(306, 12, "aire " + nb(A, 4), 11, "var(--ink-soft)", 700, "end") + TC(306, 106, "aire " + nb(F, 4), 11, eg ? VERT : ROUGE, 700, "end");
+      svg.innerHTML = g;
+      const V = (st.vus[st.e] = st.vus[st.e] || new Set()); V.add(x);
+      const xs = [...V], tous = xs.every((u) => Math.abs(aire(Z.av, u) - aire(Z.ap, u)) < 1e-9);
+      let txt = `<div>x = <b>${nb(x, 2)}</b> : ${Z.t} = <b>${nb(A, 4)}</b> ; ${Z.f} = <b>${nb(F, 4)}</b> → <b class="vz-v" style="color:${eg ? VERT : ROUGE}">${eg ? "même aire" : "aires différentes"}</b></div>`;
+      if (xs.length >= 3) txt += Z.ok ? `<div class="small">Égales pour les ${xs.length} valeurs de x essayées, et pour toutes : ${Z.t.includes("²") ? "x² et x²" : "x et x"} ont la même forme, on additionne les nombres devant (${Z.av.map(([c]) => c).join(" + ")} = ${Z.ap[0][0]}).</div>`
+        : `<div class="small">${tous ? "Égales pour l'instant… essaie d'autres x." : `Égales seulement pour x = 1, par hasard : ${Z.av.map(([, d]) => (d === 2 ? "x²" : d === 1 ? "x" : "1")).join(" et ")} n'ont pas la même forme, ils ne grandissent pas ensemble. ${Z.t} ne se réduit pas.`}</div>`;
+      else txt += `<div class="small muted">Fais varier x (au moins 3 valeurs) : la fusion garde-t-elle la même aire ?</div>`;
+      const comp = (k) => (st.vus[k] || new Set()).size >= 3;
+      if (Object.keys(SEMB).some((k) => SEMB[k].ok && comp(k)) && Object.keys(SEMB).some((k) => !SEMB[k].ok && comp(k)))
+        txt += `<div class="small vz-fin"><b>Réduire, c'est regrouper les termes semblables (même lettre, même exposant) : ils ont la même forme pour tous les x, on additionne leurs coefficients. x, x² et les nombres seuls restent séparés.</b></div>`;
+      out.innerHTML = txt;
+      if (+ix.value !== st.x) ix.value = st.x;
+    };
+    const setX = (v) => { st.x = cl(Math.round(+v * 4) / 4, 0.5, 3); draw(); };
+    const somme = (k) => { st.e = k; presse(box, ".vz-e", k); draw(); };
+    segOn(box, ".vz-e", somme); ix.addEventListener("input", () => setX(ix.value));
+    Object.assign(ctl, { setX, somme }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { semblables });
 })();
