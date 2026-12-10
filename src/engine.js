@@ -297,7 +297,7 @@ const HINT_VAR = {
     [/^perim-carre$/, "Le côté est la racine carrée de l'aire ; le périmètre vaut 4 côtés."],
   ],
   angles: [
-    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-internes supplémentaires (180°)."],
+    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation(?!-cercle)|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-internes supplémentaires (180°)."],
     [/^(plat|plat-trois|adjacent)$/, "Des angles adjacents qui forment un angle plat ont pour somme 180°."],
     [/^oppose$/, "Deux angles opposés par le sommet sont égaux."],
     [/^propriete$/, "Regarde la position des deux angles : un sommet commun ? un côté commun ? forment-ils ensemble un angle plat ?"],

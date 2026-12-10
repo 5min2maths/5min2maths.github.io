@@ -1068,7 +1068,7 @@
     const opts = shfA(all.map(([e, m]) => [M(e), e === good, m])), kk = opts.findIndex((x) => x[1]) + 1;
     return Object.assign(Qv("Quelle est la dérivée de " + M("f(x) = \\" + k + " x") + " ?" + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", kk,
       "Réciproque de " + M(k === "arctan" ? "\\tan" : k === "arcsin" ? "\\sin" : "\\cos") + ", donc " + M("f'(x) = " + good) + (k === "arccos" ? " (" + M("\\arccos") + " est décroissante)" : "") + ". C'est la proposition " + kk + ".",
-      { ctx: "arc-reference", guide: [GS("Numéro de la bonne proposition ?", kk, "La proposition " + kk + ".")], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2]))).filter(Boolean) }), { choix: 4, shownOk: true }); };
+      { ctx: "arc-reference", guide: [GS(M("\\" + k) + " est-elle croissante (1) ou décroissante (−1) ?", k === "arccos" ? -1 : 1, k === "arccos" ? "Décroissante : sa dérivée est négative." : "Croissante : sa dérivée est positive."), GS("Numéro de la bonne proposition ?", kk, "La proposition " + kk + ".")], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2]))).filter(Boolean) }), { choix: 4, shownOk: true }); };
   const arcCompose = () => { const k = pk(["arctan", "arctan", "arcsin", "arccos"]);
     if (k === "arctan") { const a = nz(-4, 4), b = nz(-3, 3), x0 = ri(-2, 2), u = a * x0 + b, v = a / (1 + u * u);
       return Qv("Pour " + M("f(x) = \\arctan(" + axA(a, b) + ")") + ", calcule " + M("f'(" + x0 + ")") + " (valeur exacte).", v,
@@ -1678,7 +1678,7 @@
   const fintDerivee = () => { const cs = [nz(-3, 3), nz(-5, 5), nz(-6, 6)], a = ri(-2, 2), x0 = ri(-3, 3), v = ev4(cs, x0); if (x0 === a || !v) return null;
     return Qv("On pose " + M("F(x) = \\int_{" + a + "}^{x} (" + pT4(cs) + ")\\,dt") + ". Calcule " + M("F'(" + x0 + ")") + ".", v,
       "Théorème fondamental : " + M("F'(x) = " + pT4(cs, "x")) + " (inutile de calculer l'intégrale). " + M("F'(" + x0 + ") = " + v) + ".",
-      { ctx: "fint-derivee", guide: [GS(M("F'(x)") + " est la fonction sous l'intégrale, évaluée en " + M("x") + ". Valeur en " + M(x0) + " ?", v, M(v) + ".")],
+      { ctx: "fint-derivee", guide: [GS("Théorème fondamental : " + M("F'(x)") + " est la fonction sous l'intégrale, évaluée en " + M("x") + ". Coefficient de " + M("x^2") + " dans " + M("F'(x)") + " ?", cs[0], M(cs[0]) + "."), GS("Valeur de " + M("F'(" + x0 + ")") + " ?", v, M(v) + ".")],
         traps: [TR(v - ev4(cs, a), "On n'enlève pas " + M("f(" + a + ")") + " : " + M("F'(x) = f(x)") + "."), TR(r9(cs[0] * x0 ** 3 / 3 + cs[1] * x0 * x0 / 2 + cs[2] * x0 - (cs[0] * a ** 3 / 3 + cs[1] * a * a / 2 + cs[2] * a)), "C'est " + M("F(" + x0 + ")") + " ; on demande la DÉRIVÉE " + M("F'(" + x0 + ")") + ".")] }); };
   const fintValeur = () => { const p = nz(-3, 3) * 3, q = nz(-4, 4) * 2, r = nz(-5, 5), a = pk([0, 1]), x0 = pk([2, 3, -1]), Pr = (x) => (p / 3) * x ** 3 + (q / 2) * x * x + r * x, v = r9(Pr(x0) - Pr(a)); if (!v || x0 === a) return null;
     return Qv("On pose " + M("F(x) = \\int_{" + a + "}^{x} (" + pT4([p, q, r]) + ")\\,dt") + ". Calcule " + M("F(" + x0 + ")") + ".", v,
