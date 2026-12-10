@@ -19,6 +19,7 @@ litecr, demoalg, racprop) le **N3 est trop léger** (court, de tête, pas plus d
 les formes entre niveaux ou écrire des N1 directs / des N3 exigeants (problème inverse, énoncé à comprendre) ; ≥ 3 formes par
 niveau, niveau = plan d'études ; relancer la sonde avant / après ; planche de contrôle pour l'enseignant (modèle controle/difficulte_10-12/).
 Ne pas toucher à itemRating ni aux gemmes sans décision.
+**Priorité (enseignant, 10.12 au soir)** : « la difficulté, c'est le socle de la crédibilité d'entrée ; éviter absolument les impairs au lancement ». Après le lot 9 de visualisations, **les deux places d'agent vont à la difficulté** (11e → 1re Collège → 2nde FR → toutes les autres classes), plus d'autre développement d'ici là.
 
 ## 10.12 soir — SESSION PRINCIPALE : planche figures, Rappel de Ne, lecteur critique, décisions
 **Fait** : planche des figures du jour (59 figures, ~/Projets/5min2maths-presentation/controle/figures_10-12/, à valider avant la
