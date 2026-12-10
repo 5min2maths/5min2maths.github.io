@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale", patates: "Si P, alors Q : la patate dans la patate",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -203,6 +203,8 @@ VISU.lesson.droites = "pente";
 Object.assign(VISU.lesson, { inter: "intersection", eqrat: "parasite" });
 // 06.12 (lot 4) : droites remarquables (droitesrem : 1re Collège) : médianes et centre de gravité
 VISU.lesson.droitesrem = "gravite";
+// 10.12 (lot 9) : implication, réciproque, contraposée (implication : 1re Collège ; pas en France) : la patate dans la patate
+VISU.lesson.implication = "patates";
 // 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
 VISU.lesson.ineq2 = "signe";
 // 06.12 (lot 5) : théorèmes d'Euclide et de la hauteur (euclide : 1re Collège), en aires
@@ -7045,4 +7047,73 @@ VISU._h = (() => {
     Object.assign(ctl, { set, etape }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { diagpave });
+  // ---------- L9-5. Implication : la patate P dans la patate Q (implication : 1re Collège) ----------
+  // Les entiers de 1 à 24 rangés dans deux patates (propriétés P et Q au choix). « Si P, alors Q » est vraie exactement quand la
+  // patate P est entièrement dans Q ; sinon, les nombres de P hors de Q (en rouge) sont des contre-exemples. « ⇄ Réciproque »
+  // échange P et Q ; « Contraposée » allume les nombres hors de Q : tous hors de P ⇔ implication vraie. Jamais « multiple de 4 »
+  // ni « pair → multiple de 4 » (Devine, défi : 6), ni « premier » (contre-exemple 2 du défi de contrex).
+  const PROP = { m6: ["multiple de 6", (k) => k % 6 === 0], m3: ["multiple de 3", (k) => k % 3 === 0], pair: ["pair", (k) => k % 2 === 0],
+    m10: ["multiple de 10", (k) => k % 10 === 0], m5: ["multiple de 5", (k) => k % 5 === 0] };
+  const patates = (box) => {
+    const N = 24;
+    const st = { p: "m6", q: "m3", contra: false, sel: null, vus: new Set() };
+    const opts = (v) => Object.entries(PROP).map(([k, [t]]) => `<option value="${k}"${k === v ? " selected" : ""}>${t}</option>`).join("");
+    box.innerHTML = `<p class="vz-sens">« Si P, alors Q » est vraie quand la patate P est tout entière dans la patate Q.</p>
+      <div class="seg" style="flex-wrap:wrap;gap:6px;align-items:center"><label class="small">P : <select class="vz-p">${opts(st.p)}</select></label><label class="small">Q : <select class="vz-q">${opts(st.q)}</select></label></div>
+      <svg class="fig vz-fig" viewBox="0 0 320 224" role="img" aria-label="les entiers de 1 à 24 rangés dans deux ensembles P et Q"></svg>
+      <div class="seg" style="justify-content:center;flex-wrap:wrap"><button type="button" class="btn-ghost small vz-rec">⇄ Réciproque</button><button type="button" class="btn-ghost small vz-con" aria-pressed="false">Contraposée</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), sp = box.querySelector(".vz-p"), sq = box.querySelector(".vz-q");
+    const ctl = { st, kind: "patates", PROP };
+    const regions = () => { const P = PROP[st.p][1], Q = PROP[st.q][1], R = { pq: [], p: [], q: [], o: [] };
+      for (let k = 1; k <= N; k++) R[P(k) ? (Q(k) ? "pq" : "p") : Q(k) ? "q" : "o"].push(k); return R; };
+    ctl.regions = regions;
+    // contraposée : les nombres de Q s'éteignent, on regarde ceux qui sont hors de Q
+    const grille = (L, x0, y0, cols, cls, col, fond) => L.map((k, i) => { const x = x0 + (i % cols) * 22, y = y0 + Math.floor(i / cols) * 21, on = st.sel === k, eteint = st.contra && PROP[st.q][1](k);
+      return `<g class="vz-nb ${cls}" data-k="${k}" style="cursor:pointer${eteint ? ";opacity:.25" : ""}"><circle cx="${x}" cy="${y}" r="${on ? 10.5 : 9.5}" style="fill:${fond};stroke:${on ? "var(--ink)" : col};stroke-width:${on ? 2.4 : 1.4}"/>${TC(x, y + 4, String(k), 10, "var(--ink)", 700)}</g>`; }).join("");
+    const draw = () => {
+      const R = regions(), [tp] = PROP[st.p], [tq] = PROP[st.q], vrai = R.p.length === 0, cf = st.contra;
+      let g = "";
+      const ell = (cx, cy, rx, ry, col, cls) => `<ellipse class="${cls}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:${col};fill-opacity:.12;stroke:${col};stroke-width:2"/>`;
+      const fP = cf ? "#fff" : "#e8f0fd", fQ = cf ? "#fff" : "#fdf3dc";
+      if (vrai) { // P dans Q
+        g += ell(170, 78, 146, 72, OR, "vz-Q") + ell(96, 80, 58, 44, BLEU, "vz-P");
+        g += TC(274, 18, "Q", 14, ORF, 800) + TC(96, 30, "P", 14, BLEU, 800);
+        g += grille(R.pq, 74, 66, 3, "vz-pq", BLEU, fP) + grille(R.q, 172, 44, 6, "vz-q", OR, fQ);
+      } else if (R.q.length === 0) { // Q dans P (implication fausse, réciproque vraie)
+        g += ell(150, 78, 146, 72, BLEU, "vz-P") + ell(234, 80, 58, 44, OR, "vz-Q");
+        g += TC(46, 18, "P", 14, BLEU, 800) + TC(234, 30, "Q", 14, ORF, 800);
+        g += grille(R.pq, 212, 66, 3, "vz-pq", BLEU, fP) + grille(R.p, 26, 44, 6, "vz-p", ROUGE, "#fde8e7");
+      } else { // chevauchement
+        g += ell(104, 80, 98, 70, BLEU, "vz-P") + ell(216, 80, 98, 70, OR, "vz-Q");
+        g += TC(36, 18, "P", 14, BLEU, 800) + TC(284, 18, "Q", 14, ORF, 800);
+        g += grille(R.p, 30, 42, 4, "vz-p", ROUGE, "#fde8e7") + grille(R.pq, 138, 52, 2, "vz-pq", BLEU, fP) + grille(R.q, 214, 42, 4, "vz-q", OR, fQ);
+      }
+      g += TC(8, 172, "ni P ni Q", 10, "var(--ink-soft)", 700, "start");
+      g += grille(R.o, 18, 188, 14, "vz-o", "#8e9aa6", cf ? "#e7f6ea" : "var(--card, #fff)");
+      svg.innerHTML = g;
+      svg.querySelectorAll(".vz-nb").forEach((n) => n.addEventListener("click", () => touche(+n.dataset.k)));
+      let txt = `<div>« Si un nombre est <b style="color:${BLEU}">${tp}</b>, alors il est <b style="color:${ORF}">${tq}</b> » : <b class="vz-v" style="color:${vrai ? VERT : ROUGE}">${vrai ? "vraie" : "fausse"}</b></div>`;
+      txt += vrai ? `<div class="small">La patate P est tout entière dans Q : aucun nombre de P n'est hors de Q.</div>`
+        : `<div class="small">Contre-exemple${R.p.length > 1 ? "s" : ""} (dans P, hors de Q) : <b style="color:${ROUGE}">${R.p.join(", ")}</b>. Un seul suffit à montrer que c'est faux.</div>`;
+      if (cf) txt += `<div class="small"><b>Contraposée</b> : « si un nombre n'est pas ${tq}, alors il n'est pas ${tp} ». On ne regarde que les nombres hors de Q (les autres sont éteints) : ${vrai ? `aucun n'est dans P, <b style="color:${VERT}">vraie</b>, comme l'implication.` : `${R.p[0]} est hors de Q mais dans P, <b style="color:${ROUGE}">fausse</b>, comme l'implication.`}</div>`;
+      if (st.sel) { const k = st.sel; txt += `<div class="small">${k} : ${Object.values(PROP).filter(([, f]) => f(k)).map(([t]) => t).join(", ") || "ni multiple de 3, ni de 5, ni pair"}.</div>`; }
+      const fin = st.vus.has("vrai") && st.vus.has("faux") && st.vus.has("rec") && st.vus.has("con");
+      txt += fin ? `<div class="small vz-fin"><b>« Si P, alors Q » : P est dans Q. La réciproque (« si Q, alors P ») est une autre affirmation, souvent fausse : Q n'est pas forcément dans P. La contraposée (« si non Q, alors non P ») dit la même chose que l'implication : hors de Q, on est forcément hors de P.</b></div>`
+        : `<div class="small muted">Cherche une implication vraie et une fausse, puis essaie la réciproque et la contraposée.</div>`;
+      out.innerHTML = txt;
+      st.vus.add(vrai ? "vrai" : "faux");
+      sp.value = st.p; sq.value = st.q;
+      box.querySelector(".vz-con").setAttribute("aria-pressed", String(cf));
+    };
+    // P et Q toujours différentes : choisir pour l'une la propriété de l'autre les échange
+    const props = (p, q) => { const p0 = st.p, q0 = st.q; if (p) st.p = p; if (q) st.q = q; if (st.p === st.q) { if (p && p !== p0) st.q = p0; else st.p = q0; } st.sel = null; draw(); };
+    const reciproque = () => { [st.p, st.q] = [st.q, st.p]; st.vus.add("rec"); st.sel = null; draw(); };
+    const contraposee = (on) => { st.contra = on === undefined ? !st.contra : !!on; if (st.contra) st.vus.add("con"); draw(); };
+    const touche = (k) => { st.sel = st.sel === k ? null : k; draw(); };
+    sp.addEventListener("change", () => props(sp.value)); sq.addEventListener("change", () => props(null, sq.value));
+    box.querySelector(".vz-rec").onclick = reciproque; box.querySelector(".vz-con").onclick = () => contraposee();
+    Object.assign(ctl, { props, reciproque, contraposee, touche }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { patates });
 })();
