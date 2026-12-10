@@ -1934,7 +1934,7 @@ VA("domaine", 2,
     () => { const a = R.int(3, 9), sgn = R.rand() < 0.5 ? 1 : -1, v = 2 * a;
       return QS("Complète l'identité : " + M("(x " + (sgn > 0 ? "+" : "-") + " " + a + ")^2 = x^2 " + (sgn > 0 ? "+" : "-") + " \\square\\, x + " + a * a) + ". Quel nombre remplace le carré " + M("\\square") + " ?", v,
         "Le double produit : " + M("2 \\cdot x \\cdot " + a + " = " + v + "x") + ", donc " + M("(x " + (sgn > 0 ? "+" : "-") + " " + a + ")^2 = x^2 " + (sgn > 0 ? "+" : "-") + " " + v + "x + " + a * a) + " : il manque " + M(v) + ".",
-        { ctx: "v27-idrem-trou", traps: [TRAP(a, "C'est le double produit : " + M("2 \\cdot " + a) + "."), TRAP(a * a, "C'est le dernier terme. Il manque le double produit " + M("2 \\cdot " + a) + ".")],
+        { ctx: "v27-idrem-trou", traps: [TRAP(a, M(a) + ", c'est " + M("b") + " : le terme du milieu vaut " + M("2ab") + "."), TRAP(a * a, M(a * a) + ", c'est le dernier terme " + M("b^2") + " : le terme du milieu vaut " + M("2ab") + ".")], /* 10.12 (lecture critique ch. 5 de 11e, n° 4) : sans donner le résultat */
           guide: [GS("Le terme du milieu est le double produit " + M("2 \\cdot x \\cdot " + a) + ". Quel nombre devant " + M("x") + " ?", v, M(v) + ".")] }); },
   );
 

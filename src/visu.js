@@ -82,7 +82,10 @@ Object.assign(VISU.lesson, { idrem: "identites", pyth: "pyth" });
 // programmes de calcul = tuyaux (valnum, reduire ; progcalc en France), unités (uaire, uvol : 9e–10e, 6e France), roue des
 // restes (fracconv : 9e–11e, 3e France). Double distributivité (rectangle4) : PAS en 10e (plan de cheminement : simple
 // distributivité seulement, comme la leçon distrib) ; 11e et au-delà (Collège, MP), France à partir de la 3e.
-Object.assign(VISU.lesson, { valnum: "tuyaux", reduire: "tuyaux", progcalc: "tuyaux", uaire: "unites", uvol: "unites", fracconv: "restes" });
+Object.assign(VISU.lesson, { progcalc: "tuyaux", uaire: "unites", uvol: "unites", fracconv: "restes" });
+// 10.12 (lecture critique ch. 5 de 11e, n° 7) : les tuyaux (même sortie pour tous les x, contre-exemple) servent l'équivalence
+// d'expressions (litequiv, 11e) ; ils ne préparaient ni la substitution (valnum) ni la réduction (reduire) : déplacés.
+Object.assign(VISU.lesson, { litequiv: "tuyaux" });
 // 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
 // = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
 Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });

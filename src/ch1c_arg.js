@@ -262,6 +262,16 @@
     ],
   };
 
+  /* 10.12 (lecture critique ch. 5 de 11e, n° 5) : indice général « la parenthèse doit être un entier » hors sujet pour les formes
+     sans mise en évidence : un indice par forme (ctx, hintVar d'engine.js). Une phrase de méthode, jamais la réponse. */
+  { const X = (globalThis.HINT_VAR_X = globalThis.HINT_VAR_X || {});
+    X.demoalg = (X.demoalg || []).concat([
+      [/^carre-(b|exemple)$/, "Développe (n − a)(n + a) avec l'identité (u − v)(u + v) = u² − v², puis cherche ce qu'il faut ajouter pour retrouver n²."],
+      [/^diff-carres-a$/, "Développe les deux carrés, réduis, puis essaie n = 1 : le plus grand diviseur toujours présent doit diviser ce résultat."],
+      [/^divbank-/, "Calcule l'expression pour les plus petites valeurs, puis écris-la sous forme d'un produit pour voir les facteurs toujours présents."],
+      [/^prog-(carres|constant)$/, "Écris le programme avec une lettre pour le nombre de départ, développe et réduis : la lettre doit disparaître."],
+      [/^carre-produit$/, "Développe et réduis, puis reconnais une identité remarquable : a² + 2ab + b² = (a + b)²."],
+      [/^critere-/, "Écris le calcul avec les chiffres a, b (c), regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
   // ======================= demoalg : démontrer en algèbre (th. 5) =======================
   const DIVBANK = [
     ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8"],
@@ -289,7 +299,13 @@
         return QX("Démonstration : « " + v[0] + " ». On écrit " + M(v[1]) + " (entiers). Complète : " + M(v[2]) + ". Que met-on dans la parenthèse ?", v[3],
           M(v[4]) + ". La parenthèse est un entier : c'est démontré.",
           { ctx: v[6], guide: [GX("Développe d'abord.", v[3].includes("m") ? "4*k*m+2*k+2*m+1" : v[5] === "2*k^2" ? "4*k^2" : v[5] + (v[6] === "impair-carre" ? "+1" : ""), M(v[4].split(" = ")[1]) + "."), GX("Mets en évidence : contenu de la parenthèse ?", v[3], M(v[4]) + ".")],
-            traps: [TX(v[5], "Il faut encore mettre en évidence : la parenthèse contient l'expression divisée par le facteur."), TX(v[3] + "+1", "Le « + 1 » reste à l'extérieur de la parenthèse.")] }); },
+            /* 10.12 (lecture critique ch. 5 de 11e, n° 3) : pièges propres à chaque forme (avant : « le + 1 reste à l'extérieur »
+               pour 2k(2k + 2) = 4(…), sans + 1 ; « mets en évidence » pour 4km + 1, où 2k et 2m sont oubliés au développement). */
+            traps: {
+              "impair-carre": [TX("4*k^2+4*k", "Il reste à mettre 2 en évidence : la parenthèse contient ce qui est multiplié par 2."), TX("2*k^2+2*k+1", "Le « + 1 » reste à l'extérieur de la parenthèse : " + M("2(\\ldots) + 1") + "."), TX("2*k^2+1", "Développe complètement " + M("(2k + 1)^2") + " : il y a aussi le double produit.")],
+              "pair-carre": [TX("2*k^2", "Le carré porte aussi sur le 2 : " + M("(2k)^2 = 2k \\cdot 2k") + "."), TX("4*k^2", "Il reste à mettre 4 en évidence : la parenthèse contient ce qui est multiplié par 4.")],
+              "produit-impairs": [TX("4*k*m+1", "Développe complètement : il y a 4 produits, il manque " + M("2k") + " et " + M("2m") + "."), TX("2*k*m+k+m+1", "Le « + 1 » reste à l'extérieur de la parenthèse : " + M("2(\\ldots) + 1") + "."), TX("4*k*m+2*k+2*m", "Il reste à mettre 2 en évidence : la parenthèse contient ce qui est multiplié par 2.")],
+              "produit-pairs": [TX("4*k^2+4*k", "Il reste à mettre 4 en évidence : la parenthèse contient ce qui est multiplié par 4."), TX("k^2+k+1", M("4k^2 + 4k = 4(\\ldots)") + " : d'où viendrait ce « + 1 » ?"), TX("2*k^2+2*k", "On met 4 en évidence, pas 2 : vérifie en redéveloppant.")] }[v[6]] }); },
       /* somme de multiples */
       () => { const d = pk([7, 11, 13, 17]), a = ri(2, 6), b = ri(2, 6), minus = R.rand() < 0.4;
         return QX("Démonstration : « si " + M("x") + " et " + M("y") + " sont des multiples de " + M(d) + ", alors " + M(a + "x " + (minus ? "-" : "+") + " " + b + "y") + " aussi ». On écrit " + M("x = " + d + "k") + " et " + M("y = " + d + "m") + ". Complète : " + M(a + "x " + (minus ? "-" : "+") + " " + b + "y = " + d + "\\,(\\ldots)") + ".", a + "*k" + (minus ? "-" : "+") + b + "*m",
@@ -302,13 +318,13 @@
       () => { const a = ri(2, 9);
         return QN("Démontre que " + M("(n + " + a + ")^2 - (n - " + a + ")^2") + " est toujours un multiple d'un même entier, quel que soit l'entier " + M("n") + ". Quel est le plus grand entier qui divise toujours cette expression ?", 4 * a,
           M("(n + " + a + ")^2 - (n - " + a + ")^2 = n^2 + " + 2 * a + "n + " + a * a + " - (n^2 - " + 2 * a + "n + " + a * a + ") = " + 4 * a + "n") + ". C'est un multiple de " + M(4 * a) + " ; pour " + M("n = 1") + ", on obtient exactement " + M(4 * a) + ", donc aucun entier plus grand ne divise toujours.",
-          { ctx: "diff-carres-a", guide: [GS("Développe et réduis : on obtient " + M("c \\cdot n") + ". Que vaut " + M("c") + " ?", 4 * a, M(4 * a + "n") + "."), GS("Valeur pour " + M("n = 1") + " ?", 4 * a, M(4 * a) + " : le plus grand diviseur commun est " + M(4 * a) + ".")],
+          { ctx: "diff-carres-a", guide: [GS("Développe et réduis : on obtient " + M("c \\cdot n") + ". Que vaut " + M("c") + " ?", 4 * a, M("c = " + 4 * a) + " (on obtient " + M(4 * a + "n") + ")."), /* 10.12 (lecture critique ch. 5 de 11e, n° 10) : c reçoit un nombre */ GS("Valeur pour " + M("n = 1") + " ?", 4 * a, M(4 * a) + " : le plus grand diviseur commun est " + M(4 * a) + ".")],
             traps: [TR(2 * a, "Développe les deux carrés : il reste " + 4 * a + "n, pas " + 2 * a + "n."), TR(a * a, "Les termes " + a * a + " s'annulent."), TR(4, "4 divise toujours, mais " + 4 * a + " aussi.")] }); },
       /* (n − a)(n + a) + b est toujours un carré */
       () => { const a = ri(2, 12), Sq = R.rand() < 0.5;
         return QN(Sq ? "Pour quelle valeur de " + M("b") + " l'expression " + M("(n - " + a + ")(n + " + a + ") + b") + " est-elle égale à " + M("n^2") + " pour tout entier " + M("n") + " ?" : "On constate : " + M((a + 2) + " \\cdot " + (3 * a + 2)) + " + ? = " + M((2 * a + 2) + "^2") + ". En général, " + M("(n - " + a + ")(n + " + a + ") + b = n^2") + " pour tout " + M("n") + ". Que vaut " + M("b") + " ?", a * a,
           M("(n - " + a + ")(n + " + a + ") = n^2 - " + a * a) + " : il faut ajouter " + M("b = " + a * a) + ". (Le produit de l'entier situé " + a + " avant " + M("n") + " par celui situé " + a + " après, augmenté de " + M(a * a) + ", est le carré de " + M("n") + ".)",
-          { ctx: Sq ? "carre-b" : "carre-exemple", guide: [GS("Développe : " + M("(n - " + a + ")(n + " + a + ") = n^2 - c") + ". Que vaut " + M("c") + " ?", a * a, M("n^2 - " + a * a) + "."), GS(M("b") + " = ?", a * a, M(a * a) + ".")],
+          { ctx: Sq ? "carre-b" : "carre-exemple", guide: [GS("Développe : " + M("(n - " + a + ")(n + " + a + ") = n^2 - c") + ". Que vaut " + M("c") + " ?", a * a, M("c = " + a * a) + " : " + M("(n - " + a + ")(n + " + a + ") = n^2 - " + a * a) + "."), GS(M("b") + " = ?", a * a, M(a * a) + ".")],
             traps: [TR(2 * a, "(n − a)(n + a) = n² − a² : c'est a², pas 2a."), TR(-a * a, "On ajoute b pour compenser le « − " + a * a + " »."), TR(a, "Il faut le carré de " + a + ".")] }); },
       /* plus grand diviseur toujours présent */
       () => { const v = pk(DIVBANK);
@@ -323,7 +339,7 @@
         if (v === "carres") { const a = ri(2, 9);
           return QN("Programme : « Choisis un nombre " + M("x \\neq 0") + ". Calcule le carré de " + M("x + " + a) + ", soustrais le carré de " + M("x - " + a) + ", puis divise par " + M("x") + ". » Démontre que le résultat ne dépend pas de " + M("x") + ". Quel est-il ?", 4 * a,
             M("\\frac{(x + " + a + ")^2 - (x - " + a + ")^2}{x} = \\frac{" + 4 * a + "x}{x} = " + 4 * a) + ".",
-            { ctx: "prog-carres", guide: [GS("Développe et réduis " + M("(x + " + a + ")^2 - (x - " + a + ")^2") + " : on obtient " + M("c \\cdot x") + ". Que vaut " + M("c") + " ?", 4 * a, M(4 * a + "x") + "."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")],
+            { ctx: "prog-carres", guide: [GS("Développe et réduis " + M("(x + " + a + ")^2 - (x - " + a + ")^2") + " : on obtient " + M("c \\cdot x") + ". Que vaut " + M("c") + " ?", 4 * a, M("c = " + 4 * a) + " (on obtient " + M(4 * a + "x") + ")."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")],
               traps: [TR(2 * a, "Les deux doubles produits ne s'annulent pas : soustraire un terme négatif, c'est l'ajouter."), TR(2 * a * a, "Les carrés " + a * a + " s'annulent.")] }); }
         const a = ri(3, 30), b = pk([2, 3, 4, 5]), c = pk([2, 5, 10, 3, 4].filter((z) => (a * b) % z === 0 && z !== b)); if (!c) return null; const res = (a * b) / c; if ([a, b, c, 0, 1].includes(res)) return null;
         return QN("Programme : « Choisis un nombre. Ajoute " + M(a) + ". Multiplie par " + M(b) + ". Soustrais " + M(b) + " fois le nombre de départ. Divise par " + M(c) + ". » Démontre que le résultat est toujours le même. Quel est-il ?", res,
