@@ -4082,11 +4082,49 @@ function frDefis(G) {
     [["Valeur absolue, distance, image", ["calcul", "droite", "altitude", "temperature", "image"]], ["Équations avec une valeur absolue", ["eq-simple", "isoler", "impossible", "preimage", "eq-lin", "milieu", "verif"]], ["Inéquations (distance à un nombre)", ["plus-proche", "distance-sup", "distance-inf", "inequation"]]],
     ["|−4| − |1 − 3|, distance sur une droite graduée, |x − 6| = 3, |x − 4| < 5", "3|x − 2| − 8 = 7, pas de solution, antécédents, distance", "|x − 4| ≤ |x − 2|, |3x + 5| ≥ 3, |x + 1| = |x − 1|, image"]);
   /* ---------- ensembles (NC.03, NC.04, AU.19) ---------- */
-  own("ensembles", { 1: [old("ensembles", 1, ["ecrire-int"]), old("ensembles", 1, ["compte-ferme", "compte-ouvert"]), old("ensembles", 1, ["plus-grand-entier", "plus-petit-entier"]), old("ensembles", 2, ["union"])],
-    2: [old("ensembles", 2, ["inter"]), old("ensembles", 2, ["inter-compte"]), old("ensembles", 2, ["union"]), old("ensembles", 2, ["complement"]), old("ensembles", 3, ["double-ineq"])],
-    3: [old("ensembles", 3, ["double-ineq"]), old("ensembles", 3, ["distance"]), old("ensembles", 3, ["inter-infini"]), old("ensembles", 2, ["inter"])] },
-    [["Écrire un intervalle", ["ecrire-int"]], ["Entiers d'un intervalle", ["compte-ferme", "compte-ouvert", "plus-grand-entier", "plus-petit-entier", "inter-compte", "inter-infini"]], ["Intersection, réunion, complémentaire", ["inter", "union", "complement"]], ["Inégalités, distance", ["double-ineq", "distance"]]],
-    ["−2 ≤ x ≤ 3 en intervalle, entiers de [−4 ; 5], plus grand entier, réunion", "Intersection, entiers communs, réunion, complémentaire, double inégalité", "−3 < 2x − 1 ≤ 9, distance à −6, intersection infinie"]);
+  /* 10.12 (/contenu, « Je sais… » 2nde « bientôt » : ∈, ⊂, implication, contre-exemple ; vocabulaire ensembliste et logique,
+     partie transversale du programme 2026, sans code au référentiel). Une seule proposition juste, vérifiée par calcul. */
+  const IV = (I) => (I[1] ? "[" : "]") + I[0] + " \\,;\\, " + I[2] + (I[3] ? "]" : "[");
+  const inI = (x, I) => (x > I[0] || (x === I[0] && I[1])) && (x < I[2] || (x === I[2] && I[3]));
+  const subI = (I, J) => (I[0] > J[0] || (I[0] === J[0] && (J[1] || !I[1]))) && (I[2] < J[2] || (I[2] === J[2] && (J[3] || !I[3])));
+  const inclusion = (lv) => () => { const rI = () => { const a = ri(-6, 4), b = a + ri(2, 7); return [a, lv === 1 ? true : R.rand() < 0.5, b, lv === 1 ? true : R.rand() < 0.5]; };
+    for (let t = 0; t < 200; t++) { const S = [];
+      for (let k = 0; k < 4; k++) { if (lv === 2 && R.rand() < 0.35) { const J = rI(), x = pk([J[0], J[2], ri(J[0] - 1, J[2] + 1)]); S.push([M(x + " \\in " + IV(J)), inI(x, J)]); }
+        else { const J = rI(), I = R.rand() < 0.6 ? [J[0] + pk([0, 0, 1, -1]), lv === 1 ? true : R.rand() < 0.5, J[2] + pk([0, 0, -1, 1]), lv === 1 ? true : R.rand() < 0.5] : rI(); if (I[0] >= I[2]) { k--; continue; } S.push([M(IV(I) + " \\subset " + IV(J)), subI(I, J)]); } }
+      if (S.filter((s) => s[1]).length !== 1 || new Set(S.map((s) => s[0])).size < 4) continue;
+      const ok = S.find((s) => s[1])[0];
+      const q = choose("Une seule de ces affirmations est vraie. Laquelle ?", S.map(([t0, v]) => [t0, v, "Compare les bornes une à une, sans oublier les crochets : une borne exclue (crochet tourné vers l'extérieur) n'appartient pas à l'intervalle."]),
+        ok + (/\\in /.test(ok) ? " : le nombre est entre les bornes (une borne n'appartient à l'intervalle que si le crochet est tourné vers elle)." : " : chaque nombre de l'intervalle de gauche est dans celui de droite (bornes comparées, crochets compris).") + " Les autres affirmations sont fausses.", "inclusion");
+      return Object.assign(q, { guide: [GR("Pour " + M("I \\subset J") + ", faut-il que la borne gauche de " + M("I") + " soit supérieure ou égale à celle de " + M("J") + " ? (1 oui, 0 non)", 1, "Oui : et la borne droite de I inférieure ou égale à celle de J (crochets compris).")] }); }
+    return null; };
+  /* implications : P(x) ⇒ Q(x) ; contre-exemple = P vrai et Q faux ; vraie si aucun contre-exemple (vérifié sur les candidats) */
+  const IMPL = () => { const a = ri(2, 6), p = pk([[4, 6, 12], [6, 9, 18], [4, 10, 20], [6, 8, 24]]);
+    return pk([
+      { t: "Pour tout réel " + M("x") + ", si " + M("x^2 > " + a * a) + " alors " + M("x > " + a) + ".", P: (x) => x * x > a * a, Q: (x) => x > a, c: [-a - 1, -a - 2, a + 1, a + 3, 0, -1, a - 1], vraie: false },
+      { t: "Pour tout réel " + M("x") + ", si " + M("x < " + a) + " alors " + M("x^2 < " + a * a) + ".", P: (x) => x < a, Q: (x) => x * x < a * a, c: [-a - 1, -a - 3, a - 1, 0, a + 1, 1], vraie: false },
+      { t: "Pour tout entier " + M("n") + ", si " + M("n") + " est pair alors " + M("n") + " est un multiple de 4.", P: (n) => n % 2 === 0, Q: (n) => n % 4 === 0, c: [2 + 4 * ri(2, 6), 4 * ri(2, 6), 2 * ri(3, 9) + 1, 4 * ri(7, 12)], vraie: false },
+      { t: "Pour tout entier " + M("n") + ", si " + M("n") + " est divisible par " + p[0] + " et par " + p[1] + " alors " + M("n") + " est divisible par " + p[0] * p[1] + ".", P: (n) => n % p[0] === 0 && n % p[1] === 0, Q: (n) => n % (p[0] * p[1]) === 0, c: [p[2], 3 * p[2], p[0] * p[1], p[0] * p[1] * 2, p[0] * 5, p[1] * 7], vraie: false },
+      { t: "Pour tout réel " + M("x") + ", " + M("x^2 \\geqslant x") + ".", P: () => true, Q: (x) => x * x >= x, c: [0.5, 0.2, 2, -3, 1, 0, 5], vraie: false },
+      { t: "Pour tout entier " + M("n") + ", si " + M("n") + " est un multiple de 6 alors " + M("n") + " est pair.", P: (n) => n % 6 === 0, Q: (n) => n % 2 === 0, c: [12, 18, 3, 9, 8, 15], vraie: true },
+      { t: "Pour tout réel " + M("x") + ", si " + M("x > " + a) + " alors " + M("x^2 > " + a * a) + ".", P: (x) => x > a, Q: (x) => x * x > a * a, c: [a + 1, -a - 1, 0, a - 1, a + 2], vraie: true }]); };
+  const fx = (v) => M(N(v));
+  const implication = () => { for (let t = 0; t < 100; t++) { const S = IMPL(); S.c = [...new Set(S.c)]; const cex = S.c.filter((x) => S.P(x) && !S.Q(x)), non = S.c.filter((x) => !(S.P(x) && !S.Q(x)));
+      if (S.vraie !== !cex.length || non.length < 2) continue;
+      const o = S.vraie ? [["Vraie", true], ["Fausse ; contre-exemple : " + fx(non[0]), false, fx(non[0]) + " n'est pas un contre-exemple : il faut que l'hypothèse soit vraie et la conclusion fausse."], ["Fausse ; contre-exemple : " + fx(non[1]), false, fx(non[1]) + " ne vérifie pas « hypothèse vraie et conclusion fausse »."]]
+        : [["Vraie", false, "Un seul contre-exemple suffit à la rendre fausse."], ["Fausse ; contre-exemple : " + fx(cex[0]), true], ["Fausse ; contre-exemple : " + fx(non[0]), false, "Pour " + fx(non[0]) + ", l'hypothèse est fausse ou la conclusion vraie : ce n'est pas un contre-exemple."]];
+      const q = choose("L'affirmation suivante est-elle vraie ? « " + S.t + " »", sh(o), S.vraie ? "L'affirmation est vraie : dès que l'hypothèse est vérifiée, la conclusion l'est aussi." : "Fausse : pour " + fx(cex[0]) + ", l'hypothèse est vraie et la conclusion fausse ; un contre-exemple suffit.", "implication");
+      return Object.assign(q, { guide: [GR("Un contre-exemple doit-il rendre l'hypothèse vraie ET la conclusion fausse ? (1 oui, 0 non)", 1, "Oui : les deux à la fois.")] }); }
+    return null; };
+  const contreEx = () => { for (let t = 0; t < 100; t++) { const S = IMPL(); if (S.vraie) continue; S.c = [...new Set(S.c)]; const cex = sh(S.c.filter((x) => S.P(x) && !S.Q(x))), non = sh(S.c.filter((x) => !(S.P(x) && !S.Q(x))));
+      if (!cex.length || non.length < 3) continue; const L = sh([[fx(cex[0]), true]].concat(non.slice(0, 3).map((x) => [fx(x), false, S.P(x) ? "Pour " + fx(x) + ", la conclusion est vraie : pas de contre-exemple." : "Pour " + fx(x) + ", l'hypothèse n'est pas vérifiée : ce n'est pas un contre-exemple."])));
+      const q = choose("On veut prouver que l'affirmation « " + S.t + " » est fausse. Lequel de ces nombres est un contre-exemple ?", L, "Pour " + fx(cex[0]) + ", l'hypothèse est vraie et la conclusion fausse.", "contre-exemple");
+      return Object.assign(q, { guide: [GR("Un contre-exemple doit-il vérifier l'hypothèse ? (1 oui, 0 non)", 1, "Oui, et ne pas vérifier la conclusion.")] }); }
+    return null; };
+  own("ensembles", { 1: [old("ensembles", 1, ["ecrire-int"]), old("ensembles", 1, ["compte-ferme", "compte-ouvert"]), old("ensembles", 1, ["plus-grand-entier", "plus-petit-entier"]), old("ensembles", 2, ["union"]), inclusion(1)],
+    2: [old("ensembles", 2, ["inter"]), old("ensembles", 2, ["inter-compte"]), old("ensembles", 2, ["union"]), old("ensembles", 2, ["complement"]), old("ensembles", 3, ["double-ineq"]), inclusion(2), implication],
+    3: [old("ensembles", 3, ["double-ineq"]), old("ensembles", 3, ["distance"]), old("ensembles", 3, ["inter-infini"]), old("ensembles", 2, ["inter"]), contreEx, implication] },
+    [["Écrire un intervalle", ["ecrire-int"]], ["Entiers d'un intervalle", ["compte-ferme", "compte-ouvert", "plus-grand-entier", "plus-petit-entier", "inter-compte", "inter-infini"]], ["Intersection, réunion, complémentaire", ["inter", "union", "complement"]], ["Inégalités, distance", ["double-ineq", "distance"]], ["Logique : ∈, ⊂, implication, contre-exemple", ["inclusion", "implication", "contre-exemple"]]],
+    ["−2 ≤ x ≤ 3 en intervalle, entiers de [−4 ; 5], plus grand entier, réunion, inclusion", "Intersection, entiers communs, réunion, complémentaire, double inégalité, ∈ et ⊂, implication", "−3 < 2x − 1 ≤ 9, distance à −6, intersection infinie, contre-exemple, implication"]);
   /* ---------- fref (AN.03, AN.07, AN.13, AN.14) ---------- */
   const cube10 = (lv) => () => { const t = lv === 1 ? 0 : 1, a = R.nz(-5, 5);
     if (t === 0) return V("Résous " + M("x^3 = " + a * a * a) + ".", a, "La fonction cube est strictement croissante : une seule solution, " + M("x = " + a) + " car " + M("(" + a + ")^3 = " + a * a * a) + ".", "cube10", [], [TR(-a, "Le cube d'un nombre négatif est négatif.")]);
@@ -4163,10 +4201,26 @@ function frDefis(G) {
     [["Intersection avec un axe ou une horizontale", ["horizontale", "axe-x", "axe-y"]], ["Intersection de deux droites (équations réduites)", ["egaliser", "deux-points-inter"]], ["Problèmes (offres, rencontres)", ["offres-sport", "offres-location", "rencontre"]], ["Aire d'un triangle formé par des droites", ["aire-triangle"]]],
     ["Intersection avec y = −5, avec les axes, de deux droites, deux offres", "Droite par deux points coupée, offres de sport et de location", "Rencontre de deux cyclistes, aire d'un triangle, deux offres"]);
   /* ---------- vect3e (GE.01–GE.07) ---------- */
-  own("vect3e", { 1: [old("vect3e", 1, ["ab"]), old("vect3e", 1, ["lire"]), old("vect3e", 1, ["chasles"]), old("vect3e", 2, ["parallelogramme"])],
-    2: [old("vect3e", 2, ["parallelogramme"]), old("vect3e", 2, ["point-image"]), old("vect3e", 2, ["combinaison"]), old("vect3e", 2, ["norme"])],
+  /* 10.12 (/contenu, « Je sais… » 2nde « bientôt ») : GE.01 somme de deux vecteurs de même origine (règle du parallélogramme). */
+  const VEC = (s) => "\\overrightarrow{" + s + "}";
+  const paraFig = (L) => { const P = [[40, 130], [210, 130], [270, 40], [100, 40]];
+    return '<svg class="fig" viewBox="0 0 310 160" role="img" aria-label="parallélogramme ' + L.join("") + '"><polygon points="' + P.map((p) => p.join(",")).join(" ") + '" class="f-line"/>' + P.map((p, i) => '<text x="' + (p[0] + (i === 0 || i === 3 ? -12 : 12)) + '" y="' + (p[1] + (i < 2 ? 18 : -6)) + '" class="f-txt" text-anchor="middle" font-size="15">' + L[i] + "</text>").join("") + "</svg>"; };
+  const sommeOrig = () => { const L = pk([["A", "B", "C", "D"], ["E", "F", "G", "H"], ["M", "N", "P", "Q"], ["R", "S", "T", "U"]]), i = ri(0, 3), X = L[i], Y = L[(i + 1) % 4], W = L[(i + 2) % 4], Z = L[(i + 3) % 4];
+    const q = choose(M(L.join("")) + " est un parallélogramme (sommets dans cet ordre). Quel vecteur est égal à " + M(VEC(X + Y) + " + " + VEC(X + Z)) + " ?", sh([[M(VEC(X + W)), true], [M(VEC(Y + Z)), false, "C'est l'autre diagonale (une différence de vecteurs, pas leur somme)."], [M(VEC(W + X)), false, "Bonne diagonale, mais le sens est inversé : la somme part de " + X + "."], [M(VEC(Z + Y)), false, "La somme de deux vecteurs de même origine " + X + " part de " + X + "."]]),
+      "Règle du parallélogramme : la somme de deux vecteurs de même origine " + M(X) + " est la diagonale issue de " + M(X) + " : " + M(VEC(X + Y) + " + " + VEC(X + Z) + " = " + VEC(X + W)) + ".", "somme-meme-origine");
+    return Object.assign(q, { fig: paraFig(L), guide: [GR("Le vecteur somme part-il de " + M(X) + " (1) ou d'un autre sommet (0) ?", 1, "De " + M(X) + " : l'origine commune.")] }); };
+  const sommePoint = () => { const A = [ri(-4, 3), ri(-4, 3)], u = [ri(-3, 5), ri(-3, 5)], v = [ri(-4, 4), ri(1, 5)]; if (!A[0] || !A[1] || u[0] * v[1] - u[1] * v[0] === 0 || (!u[0] && !u[1])) return null;
+    const B = [A[0] + u[0], A[1] + u[1]], C = [A[0] + v[0], A[1] + v[1]], E = [A[0] + u[0] + v[0], A[1] + u[1] + v[1]], pt = (P) => "(" + P[0] + " \\,;\\, " + P[1] + ")";
+    const GPv = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals }, sol }), TPv = (vals, m) => ({ spec: { kind: "pair", values: vals }, m });
+    const col = (w) => "\\begin{pmatrix} " + w[0] + " \\\\ " + w[1] + " \\end{pmatrix}", w = [u[0] + v[0], u[1] + v[1]];
+    return TRX.QP("Dans un repère, " + M("A" + pt(A)) + ", " + M("B" + pt(B)) + " et " + M("C" + pt(C)) + ". On construit le point " + M("E") + " tel que " + M(VEC("AE") + " = " + VEC("AB") + " + " + VEC("AC")) + " (règle du parallélogramme : " + M("ABEC") + " est un parallélogramme). Quelles sont les coordonnées de " + M("E") + " ? Réponds « x ; y ».", E,
+      M(VEC("AB") + col(u)) + ", " + M(VEC("AC") + col(v)) + ", donc " + M(VEC("AE") + col(w)) + " et " + M("E" + pt(E)) + ".",
+      { ctx: "somme-point", guide: [GPv("Coordonnées de " + M(VEC("AB")) + " ?", u, M(pt(u)) + "."), GPv("Coordonnées de " + M(VEC("AB") + " + " + VEC("AC")) + " ?", w, M(pt(w)) + "."), GPv("On part de " + M("A") + " : coordonnées de " + M("E") + " ?", E, M(pt(E)) + ".")],
+        traps: [TPv(w, "Ce sont les coordonnées du vecteur AE ; ajoute celles de A pour obtenir le point E."), TPv([B[0] + C[0], B[1] + C[1]], "On n'additionne pas les coordonnées de B et de C : E = A + AB + AC.")] }); };
+  own("vect3e", { 1: [old("vect3e", 1, ["ab"]), old("vect3e", 1, ["lire"]), old("vect3e", 1, ["chasles"]), old("vect3e", 2, ["parallelogramme"]), sommeOrig],
+    2: [old("vect3e", 2, ["parallelogramme"]), old("vect3e", 2, ["point-image"]), old("vect3e", 2, ["combinaison"]), old("vect3e", 2, ["norme"]), sommePoint, sommeOrig],
     3: [old("vect3e", 3, ["parametre"]), old("vect3e", 3, ["determinant"]), old("vect3e", 3, ["alignement"]), old("vect3e", 2, ["combinaison"]), old("vect3e", 2, ["parallelogramme"])] },
-    [["Coordonnées d'un vecteur (lecture, AB, norme)", ["ab", "lire", "norme"]], ["Somme, produit par un réel, Chasles", ["chasles", "combinaison", "point-image"]], ["Parallélogramme", ["parallelogramme"]], ["Colinéarité : déterminant, alignement, parallélisme", ["determinant", "alignement", "parametre"]]],
+    [["Coordonnées d'un vecteur (lecture, AB, norme)", ["ab", "lire", "norme"]], ["Somme, produit par un réel, Chasles", ["chasles", "combinaison", "point-image", "somme-meme-origine", "somme-point"]], ["Parallélogramme", ["parallelogramme"]], ["Colinéarité : déterminant, alignement, parallélisme", ["determinant", "alignement", "parametre"]]],
     ["Coordonnées de AB, lecture sur le quadrillage, Chasles, parallélogramme", "Quatrième sommet, translation d'un point, 2u − 3v, norme", "Colinéarité avec un paramètre, déterminant, alignement"]);
   Object.assign(FRCH10, { nature10, deuxPts10, penteLue10, paraSec10, aligne10 });
   __reg(Object.keys(L10).filter((k) => !__L0.has(k)), Object.keys(T10).filter((k) => !__T0.has(k)));
@@ -4234,22 +4288,102 @@ function frDefis(G) {
   const pCard = (lv) => () => { const r = ri(2, 9), v = ri(2, 9), b = ri(1, 6), T = r + v + b, t = lv === 1 ? 0 : 1;
     if (t === 0) return VF("Une urne contient " + r + " boules rouges, " + v + " vertes et " + b + " bleues, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité qu'elle soit verte ? (fraction)", v / T, "Équiprobabilité : " + M("P = \\frac{\\text{Card}(A)}{\\text{Card}(\\Omega)} = \\frac{" + v + "}{" + T + "}" + (gcd(v, T) > 1 ? " = " + FrS(v, T) : "")) + ".", "p-card", [], [TR(v / (T - v), "On divise par le nombre TOTAL de boules.")]);
     const n = pk([20, 30, 40, 50]), k = pk([3, 4, 5]), m = Math.floor(n / k); return VF("On tire au hasard une carte parmi " + n + " cartes numérotées de 1 à " + n + ". Quelle est la probabilité d'obtenir un multiple de " + k + " ? (fraction)", m / n, "Il y a " + m + " multiples de " + k + " entre 1 et " + n + " : " + M("P = \\frac{" + m + "}{" + n + "} = " + FrS(m, n)) + ".", "p-card", [], [TR(1 / k, "Compte les multiples de " + k + " entre 1 et " + n + ".")]); };
+  /* 10.12 (/contenu, « Je sais… » 2nde encore « bientôt ») : construire un arbre pondéré à partir d'un texte (SP.10, langue
+     naturelle ↔ notation) ; P(A ∪ B) et P(A ∩ B) (formule, incompatibles, cartes). */
+  const ARB = [["élèves d'un lycée", "D", "sont demi-pensionnaires", "S", "pratiquent un sport en club", "est demi-pensionnaire", "pratique un sport en club"], ["clients d'un magasin", "F", "ont la carte de fidélité", "A", "achètent un produit en promotion", "a la carte de fidélité", "achète un produit en promotion"],
+    ["habitants d'une ville", "V", "possèdent un vélo", "T", "prennent les transports en commun", "possède un vélo", "prend les transports en commun"], ["spectateurs d'un festival", "R", "viennent de la région", "B", "ont un billet pour deux jours", "vient de la région", "a un billet pour deux jours"]];
+  const Pn = (x) => "P_{" + x + "}", bar = (x) => "\\overline{" + x + "}";
+  const arbreTexte = () => { const [pop, A, a, B, b] = pk(ARB), pA = pk([15, 20, 25, 30, 35, 40, 45, 55, 60, 65, 70]), p1 = pk([10, 20, 30, 40, 60, 70, 80, 90, 35, 45, 85]), p2 = pk([10, 15, 25, 30, 50, 65, 75]); if (p1 === p2 || p1 === 100 - pA || p2 === pA) return null;
+    const txt = "Parmi les " + pop + ", " + pA + " % " + a + " (évènement " + M(A) + "). Parmi ceux-là, " + p1 + " % " + b + " (évènement " + M(B) + ") ; parmi les autres, " + p2 + " % " + b + ". On construit l'arbre pondéré (premier niveau : " + M(A) + " et " + M(bar(A)) + ").";
+    const br = pk([["de la racine vers " + M(bar(A)), (100 - pA) / 100, M("1 - " + N(pA / 100)), "de la racine vers " + M(A), pA / 100], ["de " + M(A) + " vers " + M(bar(B)), (100 - p1) / 100, M("1 - " + N(p1 / 100)), "de " + M(A) + " vers " + M(B), p1 / 100],
+      ["de " + M(bar(A)) + " vers " + M(B), p2 / 100, "« parmi les autres » : " + M(Pn(bar(A)) + "(" + B + ") = " + N(p2 / 100)), null, null], ["de " + M(bar(A)) + " vers " + M(bar(B)), (100 - p2) / 100, M("1 - " + N(p2 / 100)), "de " + M(bar(A)) + " vers " + M(B), p2 / 100]]);
+    if (br[3] && [pA, p1, p2].some((x) => Math.abs(x / 100 - br[1]) < 1e-9)) return null; /* réponse distincte des nombres de l'énoncé (sauf lecture directe) */
+    return V(txt + " Quelle probabilité porte la branche " + br[0] + " ?", r6(br[1]), "Branche " + br[0] + " : " + br[2] + " = " + M(N(r6(br[1]))) + ". Les branches issues d'un même nœud ont pour somme 1.", "arbre-texte",
+      br[3] ? [GR("Probabilité de la branche " + br[3] + " (même nœud de départ, lue dans le texte) ?", br[4], M(N(br[4])) + "."), GR("Les deux branches ont pour somme 1. Branche " + br[0] + " ?", r6(br[1]), M(N(r6(br[1]))) + ".")]
+        : [GR("Les « autres » sont les personnes de " + M(bar(A)) + ". Proportion de " + M(B) + " parmi elles ?", r6(br[1]), M(N(r6(br[1]))) + ".")],
+      [TR(p1 / 100, "C'est la proportion parmi les " + M(A) + " ; la branche demandée part d'un autre nœud ou mène à l'évènement contraire."), TR(r6((100 - pA) / 100 * p2 / 100), "Une branche porte une probabilité conditionnelle, pas la probabilité du chemin (produit).")].filter((t) => Math.abs(t.v - br[1]) > 1e-9)); };
+  const arbreTraduire = () => { const [pop, A, a, B, b, a1, b1] = pk(ARB), p = pk([12, 18, 24, 35, 42, 64]), t = pk([0, 1, 2]);
+    const phr = t === 0 ? "Parmi les " + pop + " qui " + a + ", " + p + " % " + b + "."
+      : t === 1 ? p + " % des " + pop + " " + a + " et " + b + "." : "Parmi les " + pop + " qui " + b + ", " + p + " % " + a + ".";
+    const ok = t === 0 ? Pn(A) + "(" + B + ")" : t === 1 ? "P(" + A + " \\cap " + B + ")" : Pn(B) + "(" + A + ")";
+    const all = [Pn(A) + "(" + B + ")", "P(" + A + " \\cap " + B + ")", Pn(B) + "(" + A + ")", "P(" + B + ")"];
+    const why = { [Pn(A) + "(" + B + ")"]: "« parmi les " + A + " » : on se restreint aux " + A + ", c'est P_" + A + "(" + B + ").", ["P(" + A + " \\cap " + B + ")"]: "« " + A + " et " + B + " » parmi TOUS : c'est l'intersection.", [Pn(B) + "(" + A + ")"]: "La condition est l'évènement après lequel on se restreint (« parmi les … »).", ["P(" + B + ")"]: "P(" + B + ") porte sur toute la population, sans condition." };
+    const q = choose(M(A) + " : « la personne " + a1 + " » ; " + M(B) + " : « la personne " + b1 + " ». On lit : « " + phr + " » Quelle égalité traduit cette phrase ?", sh(all.map((x) => [M(x + " = " + N(p / 100)), x === ok, why[x]])),
+      t === 1 ? "« " + p + " % des " + pop + " " + a + " et " + b + " » : intersection, " + M(ok + " = " + N(p / 100)) + "." : "« Parmi les … » : on se restreint à un évènement, c'est une probabilité conditionnelle : " + M(ok + " = " + N(p / 100)) + ".", "arbre-traduire");
+    return Object.assign(q, { guide: [GR("La phrase commence-t-elle par « parmi les … » (1 oui, 0 non) ?", t === 1 ? 0 : 1, t === 1 ? "Non : la proportion porte sur toute la population." : "Oui : probabilité conditionnelle.")] }); };
+  const pUnion = (lv) => () => { const t = lv === 2 ? pk([0, 1]) : pk([2, 3]);
+    if (t === 0) { const a = ri(25, 60) / 100, b = ri(15, 45) / 100, i = ri(5, Math.min(a, b) * 100 - 3) / 100, u = r6(a + b - i); if (u > 0.95) return null;
+      return V(M("A") + " et " + M("B") + " sont deux évènements avec " + M("P(A) = " + N(a)) + ", " + M("P(B) = " + N(b)) + " et " + M("P(A \\cap B) = " + N(i)) + ". Calcule " + M("P(A \\cup B)") + ".", u,
+        M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = " + N(a) + " + " + N(b) + " - " + N(i) + " = " + N(u)) + ".", "p-union", [GR(M("P(A) + P(B)") + " ?", r6(a + b), M(N(r6(a + b))) + "."), GR("On retire " + M("P(A \\cap B)") + ", comptée deux fois :", u, M(N(u)) + ".")],
+        [TR(r6(a + b), "Les issues de A ∩ B sont comptées dans P(A) ET dans P(B) : retire P(A ∩ B) une fois."), TR(r6(a + b - 2 * i), "On ne retire P(A ∩ B) qu'une seule fois.")]); }
+    if (t === 1) { const a = ri(15, 45) / 100, b = ri(15, 45) / 100, u = r6(a + b);
+      return V(M("A") + " et " + M("B") + " sont deux évènements incompatibles (ils ne peuvent pas se produire en même temps), avec " + M("P(A) = " + N(a)) + " et " + M("P(B) = " + N(b)) + ". Calcule " + M("P(A \\cup B)") + ".", u,
+        "Incompatibles : " + M("P(A \\cap B) = 0") + ", donc " + M("P(A \\cup B) = " + N(a) + " + " + N(b) + " = " + N(u)) + ".", "p-incompatibles", [GR("Que vaut " + M("P(A \\cap B)") + " pour des évènements incompatibles ?", 0, M(0) + "."), GR(M("P(A \\cup B)") + " ?", u, M(N(u)) + ".")],
+        [TR(r6(a * b), "On ne multiplie pas : « ou » avec des évènements incompatibles, on additionne."), TR(r6(1 - u), "C'est la probabilité de l'évènement contraire de A ∪ B.")]); }
+    if (t === 2) { const a = ri(30, 60) / 100, b = ri(25, 50) / 100, u = ri(Math.max(a, b) * 100 + 5, Math.min(95, (a + b) * 100 - 5)) / 100, i = r6(a + b - u); if (!(i > 0)) return null;
+      return V("Pour deux évènements, " + M("P(A) = " + N(a)) + ", " + M("P(B) = " + N(b)) + " et " + M("P(A \\cup B) = " + N(u)) + ". Calcule " + M("P(A \\cap B)") + ".", i,
+        M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B)") + ", donc " + M("P(A \\cap B) = " + N(a) + " + " + N(b) + " - " + N(u) + " = " + N(i)) + ".", "p-inter-union", [GR(M("P(A) + P(B)") + " ?", r6(a + b), M(N(r6(a + b))) + "."), GR(M("P(A \\cap B) = P(A) + P(B) - P(A \\cup B)") + " ?", i, M(N(i)) + ".")],
+        [TR(r6(a * b), "A et B ne sont pas forcément indépendants : utilise la formule de la réunion."), TR(r6(u - a), "Isole P(A ∩ B) dans P(A ∪ B) = P(A) + P(B) − P(A ∩ B).")]); }
+    const [nA, cA, nB, cB, cI] = pk([["est un cœur", 8, "est une figure (valet, dame ou roi)", 12, 3], ["est rouge", 16, "est un as", 4, 2], ["est un pique", 8, "est un 7, un 8 ou un 9", 12, 3], ["est noire", 16, "est une dame ou un roi", 8, 4]]), num = cA + cB - cI;
+    return VF("On tire une carte au hasard dans un jeu de 32 cartes (4 couleurs : cœur, carreau, pique, trèfle ; 8 cartes par couleur : 7, 8, 9, 10, valet, dame, roi, as). " + M("A") + " : « la carte " + nA + " » ; " + M("B") + " : « la carte " + nB + " ». Calcule " + M("P(A \\cup B)") + " (fraction).", num / 32,
+      M("P(A) = \\frac{" + cA + "}{32}") + ", " + M("P(B) = \\frac{" + cB + "}{32}") + ", " + M("P(A \\cap B) = \\frac{" + cI + "}{32}") + " ; " + M("P(A \\cup B) = \\frac{" + cA + " + " + cB + " - " + cI + "}{32} = " + FrS(num, 32)) + ".", "p-union-cartes",
+      [GR("Combien de cartes réalisent à la fois A et B ?", cI, M(cI) + "."), GR("Combien de cartes réalisent A ou B ?", num, M(cA + " + " + cB + " - " + cI + " = " + num) + ".")],
+      [TR((cA + cB) / 32, "Les " + cI + " cartes communes sont comptées deux fois : retire-les une fois."), TR(cI / 32, "C'est P(A ∩ B) ; on demande la réunion.")]); };
   own("proba", { 1: [pInt, pContraire(1), pSomme(1), pCard(1), old("proba", 1, ["urne", "tombola", "ampoules", "de-*"]), old("proba", 2, ["somme", "produit"])],
-    2: [pSomme(2), pCard(2), old("proba", 2, ["pieces", "remise"]), old("proba", 2, ["somme", "produit"]), pContraire(2)],
-    3: [old("proba", 3, ["meme-couleur", "sans-remise-rv", "sans-remise-rr"]), old("proba", 3, ["au-moins-*"]), pSomme(3), pContraire(3)] },
-    [["Probabilité entre 0 et 1 ; évènement contraire", ["p-intervalle", "p-contraire", "erreur"]], ["Somme des probabilités des issues ; équiprobabilité", ["p-somme", "p-card", "urne", "tombola", "ampoules", "de-*"]], ["Deux épreuves ou plus (tableau, arbre)", ["pieces", "remise", "somme", "produit", "meme-couleur", "au-moins-*", "sans-remise-*"]]],
+    2: [pSomme(2), pCard(2), old("proba", 2, ["pieces", "remise"]), old("proba", 2, ["somme", "produit"]), pContraire(2), pUnion(2)],
+    3: [old("proba", 3, ["meme-couleur", "sans-remise-rv", "sans-remise-rr"]), old("proba", 3, ["au-moins-*"]), pSomme(3), pContraire(3), pUnion(3)] },
+    [["Probabilité entre 0 et 1 ; évènement contraire", ["p-intervalle", "p-contraire", "erreur"]], ["Somme des probabilités des issues ; équiprobabilité", ["p-somme", "p-card", "urne", "tombola", "ampoules", "de-*"]], ["Deux épreuves ou plus (tableau, arbre)", ["pieces", "remise", "somme", "produit", "meme-couleur", "au-moins-*", "sans-remise-*"]], ["Réunion et intersection : P(A ∪ B), P(A ∩ B)", ["p-union", "p-incompatibles", "p-inter-union", "p-union-cartes"]]],
     ["Probabilité entre 0 et 1, évènement contraire, dé truqué, Card(A)/Card(Ω), deux dés", "Somme des issues, multiples de k, pièces, tirage avec remise", "Tirage sans remise, au moins une fois, dé truqué, contraire"]);
   /* ---------- probcond (SP.07–SP.14) ---------- */
-  own("probcond", { 1: [old("probcond", 1, ["case-manquante"]), old("probcond", 1, ["marginale"]), old("probcond", 1, ["conditionnelle"]), old("probcond", 2, ["arbre-inter"])],
-    2: [old("probcond", 2, ["pab-tableau"]), old("probcond", 2, ["arbre-inter"]), old("probcond", 1, ["case-manquante"]), old("probcond", 3, ["definition"])],
-    3: [old("probcond", 3, ["faux-positifs"]), old("probcond", 3, ["definition"]), old("probcond", 3, ["pba-tableau"]), old("probcond", 2, ["arbre-inter"])] },
-    [["Tableau croisé : compléter, fréquences marginales", ["case-manquante", "marginale"]], ["Probabilité conditionnelle (tableau)", ["conditionnelle", "pab-tableau", "pba-tableau", "definition"]], ["Arbre pondéré : probabilité d'un chemin", ["arbre-inter"]], ["Inverser le conditionnement (faux positifs)", ["faux-positifs"]]],
+  own("probcond", { 1: [old("probcond", 1, ["case-manquante"]), old("probcond", 1, ["marginale"]), old("probcond", 1, ["conditionnelle"]), old("probcond", 2, ["arbre-inter"]), arbreTexte],
+    2: [old("probcond", 2, ["pab-tableau"]), old("probcond", 2, ["arbre-inter"]), old("probcond", 1, ["case-manquante"]), old("probcond", 3, ["definition"]), arbreTraduire, arbreTexte],
+    3: [old("probcond", 3, ["faux-positifs"]), old("probcond", 3, ["definition"]), old("probcond", 3, ["pba-tableau"]), old("probcond", 2, ["arbre-inter"]), arbreTraduire] },
+    [["Tableau croisé : compléter, fréquences marginales", ["case-manquante", "marginale"]], ["Probabilité conditionnelle (tableau)", ["conditionnelle", "pab-tableau", "pba-tableau", "definition"]], ["Arbre pondéré : probabilité d'un chemin", ["arbre-inter"]], ["Construire un arbre à partir d'un texte (langue ↔ notation)", ["arbre-texte", "arbre-traduire"]], ["Inverser le conditionnement (faux positifs)", ["faux-positifs"]]],
     ["Compléter un tableau croisé, fréquence marginale, fréquence conditionnelle, chemin d'un arbre", "P_A(B) dans un tableau, chemin d'un arbre, case manquante, définition", "Faux positifs, P(A ∩ B) ÷ P(A), P_B(A) dans un tableau, arbre"]);
   /* ---------- algopy (AP.01–AP.07) ---------- */
-  own("algopy", { 1: [old("algopy", 1, ["affectations"]), old("algopy", 1, ["fonction"]), old("algopy", 1, ["remise"]), old("algopy", 2, ["ecart"]), old("algopy", 3, ["boucle-for"])],
-    2: [old("algopy", 2, ["si-sinon"]), old("algopy", 2, ["syracuse"]), old("algopy", 2, ["ecart"]), old("algopy", 1, ["fonction"]), old("algopy", 3, ["suite"])],
-    3: [old("algopy", 3, ["boucle-while"]), old("algopy", 3, ["boucle-for"]), old("algopy", 3, ["suite"]), old("algopy", 2, ["syracuse"]), old("algopy", 1, ["remise"])] },
-    [["Affectations, formule, fonction", ["affectations", "fonction", "remise"]], ["Instruction conditionnelle", ["si-sinon", "syracuse", "ecart"]], ["Boucles bornées et non bornées", ["boucle-for", "boucle-while", "suite"]]],
+  /* 10.12 (/contenu, « Je sais… » 2nde encore « bientôt ») : AP.01 type d'une variable, AP.02 écrire un test, AP.04 programmer une
+     boucle (compléter range / la condition d'un while). Propositions vérifiées par calcul ; une seule juste. */
+  const escP = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const PYc = (lines) => '<pre class="py">' + escP(lines.join("\n")) + "</pre>";
+  const TT = (s) => "<code>" + escP(s) + "</code>";
+  const typeVar = () => { const [code, t, why] = pk([
+      [["a = 7", "b = 2", "x = a / b"], 1, "La division / donne toujours un flottant (3.5)."], [["x = 10 // 4"], 0, "// est la division entière : 10 // 4 = 2, un entier."],
+      [["prix = 4.50", "x = prix * 2"], 1, "4.50 est un flottant : le produit aussi (9.0)."], [['x = "12"'], 2, "Les guillemets font de \"12\" une chaîne de caractères, pas un nombre."],
+      [["n = 3", "x = n * n + 1"], 0, "Produit et somme d'entiers : un entier (10)."], [['x = str(4) + "2"'], 2, "str(4) est la chaîne \"4\" ; + met les chaînes bout à bout : \"42\"."],
+      [['x = int("5") + 1'], 0, "int(\"5\") convertit la chaîne en entier 5 : x vaut 6, un entier."], [["x = 6 / 3"], 1, "Même quand la division tombe juste, / donne un flottant (2.0)."]],);
+    const L = [["un entier (int)", t === 0, "Regarde l'opération : / donne toujours un flottant, les guillemets une chaîne."], ["un flottant (float)", t === 1, t === 0 ? "// est la division entière : le résultat est un entier." : "Pas de virgule (point) ni de division / : ce n'est pas un flottant."], ["une chaîne de caractères (str)", t === 2, "Il n'y a pas de guillemets autour de la valeur : ce n'est pas une chaîne."]];
+    const q = choose("Quel est le type de la variable " + TT("x") + " après ces instructions ?" + PYc(code), L, why, "type-variable");
+    return Object.assign(q, { guide: [GR("La valeur de " + TT("x") + " contient-elle des guillemets ? (1 oui, 0 non)", t === 2 ? 1 : 0, t === 2 ? "Oui : c'est une chaîne." : "Non.")] }); };
+  const COND = [["note", "Le programme affiche « admis » si la note est d'au moins 10, « refusé » sinon.", "note >= 10", ["note > 10", "« au moins 10 » : 10 est admis, il faut >=."], ["note = 10", "= affecte une valeur ; on compare avec == (et ici il faut >=)."], ["note <= 10", "Le sens est inversé : 9 serait admis."], ["admis", "refusé"]],
+    ["age", "Le programme affiche « majeur » si l'âge est de 18 ans ou plus, « mineur » sinon.", "age >= 18", ["age > 18", "À 18 ans on est majeur : il faut >=."], ["age == 18", "== ne teste que l'égalité : 25 ans serait « mineur »."], ["age < 18", "Le sens est inversé."], ["majeur", "mineur"]],
+    ["montant", "Le programme affiche « livraison offerte » si le montant dépasse 50 € (strictement), « livraison payante » sinon.", "montant > 50", ["montant >= 50", "« dépasse strictement » : 50 € tout juste n'est pas concerné."], ["montant = 50", "= affecte, il ne compare pas."], ["montant < 50", "Le sens est inversé."], ["livraison offerte", "livraison payante"]],
+    ["n", "Le programme affiche « pair » si l'entier n est pair, « impair » sinon.", "n % 2 == 0", ["n / 2 == 0", "n / 2 vaut 0 seulement si n = 0 ; le reste de la division par 2 s'écrit n % 2."], ["n % 2 = 0", "= affecte une valeur ; on compare avec ==."], ["n % 2 == 1", "Reste 1 : c'est le test d'un nombre impair."], ["pair", "impair"]],
+    ["temperature", "Le programme affiche « gel » si la température est strictement négative, « pas de gel » sinon.", "temperature < 0", ["temperature <= 0", "« strictement négative » : 0 n'est pas concerné."], ["temperature > 0", "Le sens est inversé."], ["temperature == 0", "Cela ne teste que 0 °C."], ["gel", "pas de gel"]]];
+  const completerTest = () => { const [v, txt, ok, f1, f2, f3, [a, b]] = pk(COND);
+    const q = choose(txt + " Quelle condition faut-il écrire à la place des pointillés ?" + PYc(["if ........ :", '    print("' + a + '")', "else:", '    print("' + b + '")']), sh([[TT(ok), true], [TT(f1[0]), false, f1[1]], [TT(f2[0]), false, f2[1]], [TT(f3[0]), false, f3[1]]]),
+      "La condition " + TT(ok) + " est vraie exactement dans le cas « " + a + " » de l'énoncé.", "completer-test");
+    return Object.assign(q, { guide: [GR("Pour comparer, Python utilise-t-il = (tape 1) ou == (tape 2) ?", 2, "== compare ; = affecte une valeur à une variable.")] }); };
+  const completerRange = (lv) => () => { const t = lv === 2 ? pk([0, 1]) : pk([1, 2]);
+    if (t === 0) { const k = ri(4, 12), w = pk(["Bonjour", "Bravo", "Encore"]);
+      return V("On veut que ce programme affiche « " + w + " » exactement " + k + " fois. Quel nombre faut-il écrire à la place des pointillés ?" + PYc(["for i in range(......):", '    print("' + w + '")']), k,
+        TT("range(" + k + ")") + " parcourt les entiers de 0 à " + (k - 1) + " : la boucle tourne " + k + " fois.", "completer-range", [GR("Combien de tours fait la boucle " + TT("for i in range(5)") + " ?", 5, "5 tours : i vaut 0, 1, 2, 3 puis 4."), GR("Nombre à écrire pour " + k + " tours ?", k, M(k) + ".")], [TR(k - 1, "range(n) va de 0 à n − 1 : cela fait n tours, pas n − 1."), TR(k + 1, "range(n) fait déjà n tours (de 0 à n − 1).")]); }
+    if (t === 1) { const n = ri(12, 60), S = (n * (n + 1)) / 2;
+      return V("Ce programme doit afficher la somme " + M("1 + 2 + \\dots + " + n) + ". Quel nombre faut-il écrire à la place des pointillés ?" + PYc(["s = 0", "for i in range(1, ......):", "    s = s + i", "print(s)"]), n + 1,
+        TT("range(1, b)") + " s'arrête à b − 1 : pour que i aille jusqu'à " + n + ", il faut b = " + (n + 1) + " (le programme affiche alors " + S + ").", "completer-range", [GR("Avec " + TT("range(1, 6)") + ", quelle est la dernière valeur prise par i ?", 5, "5 : la borne 6 est exclue."), GR("Nombre à écrire pour que i aille jusqu'à " + n + " ?", n + 1, M(n + 1) + ".")], [TR(n, "range(1, " + n + ") s'arrête à " + (n - 1) + " : il manquerait " + n + "."), TR(S, "On demande la borne à écrire dans range, pas la somme.")]); }
+    const p = pk([2, 3, 5]), n = ri(5, 12), last = p * n;
+    return V("Ce programme doit afficher les " + n + " premiers multiples de " + p + " (" + p + ", " + 2 * p + ", …, " + last + "). Quel nombre faut-il écrire à la place des pointillés ?" + PYc(["for k in range(1, ......):", "    print(" + p + " * k)"]), n + 1,
+      "Il faut k = 1, 2, …, " + n + " : " + TT("range(1, " + (n + 1) + ")") + " (la borne est exclue).", "completer-range", [GR("Dernière valeur de k nécessaire ?", n, M(n) + "."), GR("Borne à écrire (exclue) ?", n + 1, M(n + 1) + ".")], [TR(n, "range(1, " + n + ") s'arrête à k = " + (n - 1) + "."), TR(last + 1, "Le programme affiche " + p + " × k : la borne porte sur k, pas sur le multiple.")]); };
+  const completerWhile = () => { const [ctx, u0, m, seuil, mot] = pk([["Un capital de 1 500 € est placé à 4 % par an. On cherche au bout de combien d'années il dépasse strictement 2 000 €.", 1500, 1.04, 2000, "dépasse strictement 2 000"], ["Une population de 800 bactéries augmente de 25 % par heure. On cherche au bout de combien d'heures elle dépasse strictement 5 000 bactéries.", 800, 1.25, 5000, "dépasse strictement 5 000"], ["Un ordinateur coûte 1 200 € ; sa valeur baisse de 15 % par an. On cherche au bout de combien d'années elle devient strictement inférieure à 500 €.", 1200, 0.85, 500, "devient strictement inférieure à 500"]]);
+    const up = m > 1, ok = up ? "c <= " + seuil : "c >= " + seuil;
+    const opts = up ? [[TT(ok), true], [TT("c > " + seuil), false, "Avec c > " + seuil + ", la boucle ne tourne pas du tout : la condition d'un while est celle pour CONTINUER."], [TT("c < " + seuil), false, "Si c vaut exactement " + seuil + ", on doit continuer (« strictement ») : il faut <=."], [TT("c == " + seuil), false, "La boucle s'arrêterait aussitôt (c ne vaut pas " + seuil + " au départ)."]]
+      : [[TT(ok), true], [TT("c < " + seuil), false, "Avec c < " + seuil + ", la boucle ne tourne pas : la condition d'un while est celle pour CONTINUER."], [TT("c > " + seuil), false, "Si c vaut exactement " + seuil + ", on doit continuer (« strictement inférieure ») : il faut >=."], [TT("c != 0"), false, "Le seuil est " + seuil + ", pas 0."]];
+    const q = choose(ctx + " Quelle condition faut-il écrire après " + TT("while") + " ?" + PYc(["c = " + u0, "n = 0", "while ........ :", "    c = c * " + m, "    n = n + 1", "print(n)"]), sh(opts),
+      "La boucle continue TANT QUE le seuil n'est pas franchi : " + TT(ok) + ". Elle s'arrête dès que c " + mot + ".", "completer-while");
+    return Object.assign(q, { guide: [GR("La condition d'un while est-elle celle pour continuer (1) ou pour s'arrêter (2) ?", 1, "Pour continuer : la boucle tourne tant qu'elle est vraie.")] }); };
+  own("algopy", { 1: [old("algopy", 1, ["affectations"]), old("algopy", 1, ["fonction"]), old("algopy", 1, ["remise"]), old("algopy", 2, ["ecart"]), old("algopy", 3, ["boucle-for"]), typeVar, completerRange(2)],
+    2: [old("algopy", 2, ["si-sinon"]), old("algopy", 2, ["syracuse"]), old("algopy", 2, ["ecart"]), old("algopy", 1, ["fonction"]), old("algopy", 3, ["suite"]), completerTest, completerRange(2)],
+    3: [old("algopy", 3, ["boucle-while"]), old("algopy", 3, ["boucle-for"]), old("algopy", 3, ["suite"]), old("algopy", 2, ["syracuse"]), old("algopy", 1, ["remise"]), completerWhile, completerRange(3)] },
+    [["Affectations, formule, fonction ; type d'une variable", ["affectations", "fonction", "remise", "type-variable"]], ["Instruction conditionnelle", ["si-sinon", "syracuse", "ecart", "completer-test"]], ["Boucles bornées et non bornées", ["boucle-for", "boucle-while", "suite", "completer-range", "completer-while"]]],
     ["Affectations, fonction, remise, si-sinon, boucle for", "Si-sinon, Syracuse, écart, fonction, suite", "Boucle while, boucle for, suite, Syracuse, remise"]);
 
   Object.assign(FRCH10, { CL, clTab, classesMoy, classeMed, freq10, FUS, cap, freqFus, pInt, pContraire, pSomme, pCard });
@@ -4427,6 +4561,12 @@ function frDefis(G) {
       "2nde.AU.19": { "absval": ["droite", "altitude", "temperature"], "ensembles": ["plus-grand-entier", "plus-petit-entier", "compte-ferme", "compte-ouvert"] },
       "2nde.NC.03": { "ensembles": ["compte-ferme", "compte-ouvert", "plus-grand-entier", "plus-petit-entier", "distance"], "absval": ["droite", "distance-inf", "distance-sup", "milieu", "plus-proche", "calcul"] },
       "2nde.NC.04": { "ensembles": ["ecrire-int", "union", "inter", "inter-compte", "inter-infini", "complement", "double-ineq"] },
+      /* 10.12 (/contenu, « Je sais… » 2nde « bientôt ») */
+      "2nde.GE.01": { "vect3e": ["somme-meme-origine", "somme-point", "chasles"] },
+      "2nde.SP.10": { "probcond": ["arbre-texte", "arbre-traduire", "arbre-branche", "arbre-retrouver"] },
+      "2nde.AP.01": { "algopy": ["type-variable"] },
+      "2nde.AP.02": { "algopy": ["affectations", "si-sinon", "ecart", "completer-test"] },
+      "2nde.AP.04": { "algopy": ["boucle-for", "boucle-while", "completer-range", "completer-while"] },
       "2nde.AN.03": { "fref": ["carre-lu", "inverse-lu", "racine-lue", "cube10", "carre-negatif"], "absval": ["image", "calcul", "eq-simple", "preimage", "verif"] },
       "2nde.AN.13": { "fref": ["comparer-carres", "carre-inf", "carre-sup", "encadrement-carre", "encadrer-0"], "absval": ["eq-lin", "impossible", "isoler", "inequation", "distance-inf", "distance-sup"] },
       "2nde.AN.04": { "fref": ["carre-egal", "carre-inf", "carre-sup", "inverse-inf", "inverse-sup", "racine-inf", "racine-sup"], "lectgraph": ["lire-antecedent", "nb-solutions", "zero", "nb-zeros", "signe-graph"] },
@@ -4484,7 +4624,7 @@ function frDefis(G) {
       "2nde.GE.05": { "vect3e": ["alignement", "determinant", "parametre", "parallelogramme"] },
       "2nde.GE.06": { "vect3e": ["chasles", "combinaison", "parallelogramme", "point-image", "parametre"] },
     };
-    const Q = {};
+    const Q = { "2nde.GE.01": ["vect3e"], "2nde.SP.10": ["probcond"], "2nde.AP.01": ["algopy"], "2nde.AP.02": ["algopy"], "2nde.AP.04": ["algopy"] };
     REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
     REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
   }
