@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -93,6 +93,8 @@ VISU.lesson.litinterp = "allumettes";
 VISU.lesson.demoalg = "niveler";
 // 10.12 (lot 9) : réduire une expression (reduire : 10e–11e CO, Collège, MP ; 5e–3e France, même leçon à tuiles x²) : les termes semblables
 VISU.lesson.reduire = "semblables";
+// 10.12 (lot 9) : Pythagore dans les figures et les solides (pythfig : 10e–11e CO, Collège ; 4e France) : la grande diagonale du pavé
+VISU.lesson.pythfig = "diagpave";
 // 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
 // = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
 Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
@@ -6975,4 +6977,72 @@ VISU._h = (() => {
     Object.assign(ctl, { setX, somme }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { semblables });
+  // ---------- L9-4. Pythagore dans le pavé : la grande diagonale (pythfig : 10e–11e CO, Collège ; 4e France) ----------
+  // Pavé a × b × c (curseurs), à tourner. Étape 1 : le triangle du sol (a, b, d), rectangle en B : d² = a² + b². Étape 2 : le
+  // triangle debout (d, c, D), rectangle au pied de l'arête verticale : D² = d² + c². Étape 3 : D² = a² + b² + c² (d² suffit).
+  // Départ 4 × 4 × 7 (D = 9) : jamais le pavé 2 × 3 × 6, le rectangle 9 × 12 (défis) ni 6 × 8 (Devine).
+  const diagpave = (box) => {
+    const DG = Math.PI / 180, e = 32 * DG, s = 15.5, cx = 160, cy = 158;
+    const st = { a: 4, b: 4, c: 7, th: 55, et: "sol", vusEt: new Set(["sol"]), dims: new Set(["4,4,7"]) };
+    box.innerHTML = `<p class="vz-sens">La grande diagonale du pavé : un triangle rectangle au sol, puis un deuxième, debout.</p>
+      ${modes("vz-et", "étape", [["sol", "1. Le sol"], ["debout", "2. Debout"], ["tout", "3. Les deux"]], st.et)}
+      <svg class="fig vz-fig" viewBox="0 0 320 208" role="img" aria-label="pavé droit, diagonale du sol et grande diagonale"></svg>
+      ${range("vz-th", "Tourner le pavé", 0, 355, 5, st.th)}${range("vz-a", "Longueur a", 2, 8, 1, st.a)}${range("vz-b", "Largeur b", 2, 8, 1, st.b)}${range("vz-c", "Hauteur c", 2, 8, 1, st.c)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), inp = (k) => box.querySelector(".vz-" + k + " input");
+    const ctl = { st, kind: "diagpave" };
+    const rot = ([x, y]) => { const t = st.th * DG; return [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)]; };
+    const pr = ([x, y, z]) => { const [xr, yr] = rot([x, y]); return [cx + s * xr, cy - s * (z * Math.cos(e) + yr * Math.sin(e))]; };
+    const racine = (N) => { const r = Math.round(Math.sqrt(N)); return r * r === N ? String(r) : "√" + N + " ≈ " + nb(Math.sqrt(N), 2); };
+    ctl.pr = pr;
+    const draw = () => {
+      const { a, b, c } = st, ha = a / 2, hb = b / 2;
+      const V = []; for (const z of [0, c]) for (const [x, y] of [[-ha, -hb], [ha, -hb], [ha, hb], [-ha, hb]]) V.push([x, y, z]);
+      const P2 = V.map(pr);
+      // sommet caché : en bas, le plus au fond (yr le plus grand) ; ses trois arêtes en pointillés
+      let ic = 0; for (let i = 1; i < 4; i++) if (rot(V[i])[1] > rot(V[ic])[1]) ic = i;
+      const E = []; for (let i = 0; i < 4; i++) E.push([i, (i + 1) % 4], [i + 4, ((i + 1) % 4) + 4], [i, i + 4]);
+      let g = "";
+      for (const [i, j] of E) if (i === ic || j === ic) g += seg(P2[i], P2[j], "#8e9aa6", 1.3, "4 3");
+      // A = coin du bas le plus à gauche, C = coin opposé (à droite) : la diagonale du sol et le triangle debout se voient de face
+      // (un coin avant → coin arrière serait vu en enfilade) ; B = voisin de A le long de a ; G au-dessus de C
+      let i0 = 0; for (let i = 1; i < 4; i++) if (P2[i][0] < P2[i0][0]) i0 = i;
+      const iA = i0, iB = i0 ^ 1, iC = (i0 + 2) % 4, A = P2[iA], B = P2[iB], C = P2[iC], G = P2[iC + 4], vSol = true, vDeb = st.et !== "sol";
+      ctl.coins = { iA, iB, iC, iG: iC + 4 }; ctl.V = V;
+      const angle = (O, U, W) => { const u = [U[0] - O[0], U[1] - O[1]], w = [W[0] - O[0], W[1] - O[1]], nu = Math.hypot(...u) || 1, nw = Math.hypot(...w) || 1, q = 7;
+        return `<path class="vz-droit" d="M${(O[0] + (u[0] / nu) * q).toFixed(1)},${(O[1] + (u[1] / nu) * q).toFixed(1)} l${((w[0] / nw) * q).toFixed(1)},${((w[1] / nw) * q).toFixed(1)} l${((-u[0] / nu) * q).toFixed(1)},${((-u[1] / nu) * q).toFixed(1)}" style="fill:none;stroke:var(--ink);stroke-width:1.2"/>`; };
+      if (vSol) g += `<polygon class="vz-tsol" points="${[A, B, C].map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" style="fill:${OR};fill-opacity:.25"/>` + angle(B, A, C);
+      if (vDeb) g += `<polygon class="vz-tdeb" points="${[A, C, G].map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ")}" style="fill:${ROUGE};fill-opacity:.15"/>` + angle(C, A, G);
+      for (const [i, j] of E) if (i !== ic && j !== ic) g += seg(P2[i], P2[j], "var(--ink)", 1.7);
+      g += seg(A, B, BLEU, 3) + seg(B, C, BLEU, 3) + seg(A, C, VERT, 3, "", "vz-d");
+      if (vDeb) g += seg(C, G, BLEU, 3) + seg(A, G, ROUGE, 3.2, "", "vz-D");
+      // étiquettes : au milieu de chaque segment, poussées loin du centre du dessin (fond blanc)
+      const ctr = pr([0, 0, c / 2]);
+      const lab = (p, q, t, col, k = 12, f = 0.5) => { const m = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], d = [m[0] - ctr[0], m[1] - ctr[1]], n = Math.hypot(...d) || 1, L = [cl(m[0] + (d[0] / n) * k, 10, 310), cl(m[1] + (d[1] / n) * k + 4, 12, 204)];
+        return `<rect x="${(L[0] - 6).toFixed(1)}" y="${(L[1] - 11).toFixed(1)}" width="12" height="14" rx="3" style="fill:#fff;opacity:.85"/>` + TC(L[0], L[1], t, 12, col, 800); };
+      // d et D : poussées perpendiculairement à leur segment, d du côté opposé à G, D du côté opposé à C (jamais l'une sur l'autre)
+      const labN = (p, q, t, col, f, loin, k = 11) => { const m = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f], L0 = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        let n = [-(q[1] - p[1]) / L0, (q[0] - p[0]) / L0]; if ((loin[0] - m[0]) * n[0] + (loin[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]];
+        const L = [cl(m[0] + n[0] * k, 10, 310), cl(m[1] + n[1] * k + 4, 12, 204)];
+        return `<rect x="${(L[0] - 6).toFixed(1)}" y="${(L[1] - 11).toFixed(1)}" width="12" height="14" rx="3" style="fill:#fff;opacity:.85"/>` + TC(L[0], L[1], t, 12, col, 800); };
+      g += lab(A, B, "a", BLEU) + lab(B, C, "b", BLEU) + labN(A, C, "d", VERT, 0.45, G);
+      if (vDeb) g += lab(C, G, "c", BLEU) + labN(A, G, "D", ROUGE, 0.6, C);
+      svg.innerHTML = g;
+      const d2 = a * a + b * b, D2 = d2 + c * c;
+      let txt = `<div class="small">Pavé ${a} × ${b} × ${c}</div><div><b style="color:${ORF}">Au sol</b>, triangle rectangle (a, b, d) : d² = ${a}² + ${b}² = <b>${d2}</b>${st.et === "sol" ? ` → d = ${racine(d2)}` : ""}</div>`;
+      if (vDeb) txt += `<div><b style="color:${ROUGE}">Debout</b>, triangle rectangle (d, c, D) : D² = d² + ${c}² = ${d2} + ${c * c} = <b>${D2}</b> → <b class="vz-v">D = ${racine(D2)}</b></div>`;
+      if (st.et === "tout") txt += `<div class="small">D² = a² + b² + c² : on n'a jamais eu besoin de d, seulement de d².</div>`;
+      const fin = st.vusEt.has("tout") && st.dims.size >= 3;
+      txt += fin ? `<div class="small vz-fin"><b>La grande diagonale est l'hypoténuse d'un triangle debout, dont un côté est la diagonale du sol : deux fois Pythagore, D² = a² + b² + c².</b></div>`
+        : `<div class="small muted">${st.vusEt.has("tout") ? "Change les dimensions : la recette marche-t-elle pour tous les pavés ?" : "Tourne le pavé, puis passe aux étapes 2 et 3."}</div>`;
+      out.innerHTML = txt;
+      for (const k of ["th", "a", "b", "c"]) if (+inp(k).value !== st[k]) inp(k).value = st[k];
+    };
+    const set = (k, v) => { st[k] = k === "th" ? ((Math.round(+v / 5) * 5) % 360 + 360) % 360 : cl(Math.round(+v), 2, 8); if (k !== "th") st.dims.add(st.a + "," + st.b + "," + st.c); draw(); };
+    const etape = (m) => { st.et = m; st.vusEt.add(m); presse(box, ".vz-et", m); draw(); };
+    segOn(box, ".vz-et", etape);
+    for (const k of ["th", "a", "b", "c"]) inp(k).addEventListener("input", () => set(k, inp(k).value));
+    Object.assign(ctl, { set, etape }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { diagpave });
 })();
