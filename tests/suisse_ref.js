@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1263328215, "10college": -154249315, "11college": -28781956, "12college": 1870459063, "13college": -994598180, "14college": -1578124921, "15college": 1179595568, "12mp": -1569255851, "13mp": 1981617102, "14mp": -1679947476, "15mp": -311168995}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -359643518, "10college": 1572329234, "11college": -28781956, "12college": 1870459063, "13college": -994598180, "14college": -1578124921, "15college": 1179595568, "12mp": -1569255851, "13mp": 1981617102, "14mp": -1679947476, "15mp": -311168995}, per: {
   "10college|affine": 1955283527,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -51,7 +51,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1263328215, "10college"
   "10college|pctvar": -669842230,
   "10college|pente": 1050851082,
   "10college|perim": -2036999220,
-  "10college|polyreg": 549591261,
+  "10college|polyreg": -640213150,
   "10college|pow9": 975252612,
   "10college|premiers": -1303993335,
   "10college|prio": 142238674,
@@ -1596,7 +1596,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1263328215, "10college"
   "9college|dec10": 1283421913,
   "9college|decadd": -981283257,
   "9college|decarr": -440046078,
-  "9college|deccomp": 1846365995,
+  "9college|deccomp": 876622343,
   "9college|decdiv": 565309290,
   "9college|decmul": -2079369236,
   "9college|decprob": -1405378742,
@@ -1622,7 +1622,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1263328215, "10college"
   "9college|prio": -1897454493,
   "9college|prop": 1339546284,
   "9college|proptab": 137852530,
-  "9college|quadri": -1583558215,
+  "9college|quadri": -1787017818,
   "9college|reladd": -1823844274,
   "9college|relrep": 1308677348,
   "9college|solides": 1412985566,
