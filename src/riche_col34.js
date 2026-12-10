@@ -530,6 +530,16 @@
       Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof14() ? v14 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
     for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T14[id]); if (typeof COMPS !== "undefined" && C14L[id]) getter(COMPS, id, C14L[id]); }
   };
+  /* 10.12 (/contenu, « Je sais… » de 3e, 1. Prérequis « factoriser un polynôme (racine évidente, degré 3 ou 4) ») : la notion
+     polyfact servait en 3e les questions du générateur, sans étiquette (0 forme mesurée, ligne « bientôt ») ; formes du générateur
+     étiquetées comme en 2e (oldT de src/riche_2c.js) : racine donnée, racine évidente, bicarrée, racine fractionnaire. */
+  const oldT14 = (id, lv, re, ctx) => () => { const fs = pool(id, lv); for (let t = 0; t < 60; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && !q.ctx && re.test(String(q.q))) return Object.assign({}, q, { ctx }); } return null; };
+  add("polyfact", 1, [oldT14("polyfact", 1, /Sachant que/, "racine-donnee"), oldT14("polyfact", 2, /racine évidente/, "racine-evidente")]);
+  add("polyfact", 2, [oldT14("polyfact", 2, /racine évidente/, "racine-evidente"), oldT14("polyfact", 3, /x\^4/, "bicarree"), oldT14("polyfact", 1, /Sachant que/, "racine-donnee")]);
+  add("polyfact", 3, [oldT14("polyfact", 3, /^(?!.*x\^4)/, "racine-frac"), oldT14("polyfact", 3, /x\^4/, "bicarree"), oldT14("polyfact", 2, /racine évidente/, "racine-evidente")]);
+  T14.polyfact = [["Racine donnée ou évidente, Horner", ["racine-donnee", "racine-evidente"]], ["Bicarrée (t = x²)", ["bicarree"]], ["Deux racines entières et une fractionnaire", ["racine-frac"]]];
+  C14L.polyfact = ["Racine donnée, Horner, trinôme restant", "Racine évidente, bicarrée", "Racine fractionnaire, bicarrée (épreuve)"];
+  __reg(["polyfact"], ["polyfact"]);
   globalThis.C34C14 = { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, __reg };
 })();
 // @chapitre asymptotes continuite limites limitinf — Chapitre 2. Limites et continuité (3.AN.01–02 ; étalons E-3.
@@ -741,7 +751,7 @@
   add("derivcomp", 1, [o("derivcomp", 1, ["racine-affine"]), o("derivcomp", 1, ["trigo-sin", "trigo-cos"]), o("derivcomp", 1, ["puissance-affine"]), o("derivcomp", 2, ["puissance-carre"])]);
   add("derivcomp", 2, [o("derivcomp", 2, ["racine-carre"]), o("derivcomp", 2, ["puissance-carre"]), o("derivcomp", 2, ["inverse-puissance"]), sinCarre, o("derivcomp", 3, ["produit-composee"])]);
   add("derivcomp", 3, [o("derivcomp", 3, ["racine-expression"]), o("derivcomp", 3, ["produit-composee"]), o("derivcomp", 3, ["grande-roue", "maree"]), prodPuiss, sinCarre]);
-  T14.derivcomp = [["Puissance ou racine d'une fonction affine", ["puissance-affine", "racine-affine"]], ["Composée trigonométrique (sin(ax), sin²(ax))", ["trigo-sin", "trigo-cos", "sin-carre"]], ["Composée d'un polynôme (carré, inverse, racine)", ["puissance-carre", "inverse-puissance", "racine-carre", "racine-expression"]], ["Produit et composée ; modèles périodiques", ["produit-composee", "produit-puissance", "grande-roue", "maree"]]];
+  T14.derivcomp = [["Puissance ou racine d'une fonction affine", ["puissance-affine", "racine-affine"]], ["Composée trigonométrique (sin(ax), sin²(ax))", ["trigo-sin", "trigo-cos", "sin-carre"]], ["Composée d'un polynôme (carré, inverse, racine)", ["puissance-carre", "inverse-puissance", "racine-carre", "racine-expression"]], ["Produit et composée ; modèles périodiques", ["produit-composee", "produit-puissance", "grande-roue", "maree"]], ["Fonctions réciproques arcsin, arccos, arctan (MA2)", ["arc-reference", "arctan-compose", "arcsin-compose", "arccos-compose", "arctan-produit"]]];
   C14L.derivcomp = ["Puissance et racine d'une affine, sin(ax), cos(ax)", "Composée d'un polynôme, sin²(ax), produit et composée", "Racine d'un polynôme, (x² + p)(qx² + r)ⁿ, modèles périodiques"];
   /* 07.12 (/contenu, vision par compétence : 3.AN.03d « approximation affine » n'avait que 2 formes ; programme 3e : f(a + h) ≈ f(a) + f'(a)h) */
   const dc = (v) => String(r6(v)).replace(".", "{,}");
@@ -1048,7 +1058,34 @@
         { ctx: "point-plan", guide: [GS("Vecteur normal au carré : " + M("\\|\\vec n\\|^2") + " ?", nn, M(nn) + "."), GS("Paramètre " + M("t") + " du point " + M("A + t\\vec n") + " qui est dans " + M("\\pi") + " ?", -k, M("t = " + -k) + "."), GP(M("H") + " ?", H, M("(" + H.join(" \\,;\\, ") + ")") + ".")],
           traps: [TP(H.map((h, i) => h - k * n[i]), "C'est le symétrique de " + M("A") + " par rapport au plan : H est au milieu."), TP(A.map((x, i) => x + k * n[i]), "Le signe de " + M("t") + " : remplace dans l'équation du plan pour vérifier."), TP(A, "C'est le point A lui-même.")] }); } return null; };
   const pT3 = (n) => n.map((c, i) => (c === 0 ? "" : (c < 0 ? " - " : i ? " + " : "") + (Math.abs(c) === 1 ? "" : Math.abs(c)) + "xyz"[i])).join("").trim();
-  reg(14, { ineqpoly: { 3: [ineqDegre3] }, limites: { 3: [conjZero] }, limitinf: { 3: [conjInfini] }, derivcomp: { 3: [prodComp] }, derivth: { 3: [raccord] }, probaxiomes: { 3: [machines] }, distances: { 3: [projPlan] } });
+  /* 10.12 (/contenu, « Je sais… » de 3e MA2 « dériver arcsin, arccos, arctan ») : dérivées de référence (choix), composée avec une
+     fonction affine (nombre dérivé exact, valeurs de Pythagore pour arcsin / arccos), produit x · arctan x (arrondi). */
+  const shfA = (a) => a.map((v) => [R.rand(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const parA = (v) => (v < 0 ? "(" + v + ")" : String(v)), D2 = (v) => String(Math.round(v * 100) / 100).replace(".", "{,}");
+  const axA = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a) + "x" + sg(b);
+  const arcRef = () => { const k = pk(["arcsin", "arccos", "arctan"]), S = "\\frac{1}{\\sqrt{1 - x^2}}", T = "\\frac{1}{1 + x^2}";
+    const good = k === "arcsin" ? S : k === "arccos" ? "-" + S : T, all = [[S, "C'est la dérivée de " + M("\\arcsin x") + "."], ["-" + S, "C'est la dérivée de " + M("\\arccos x") + "."], [T, "C'est la dérivée de " + M("\\arctan x") + "."], ["-" + T, "Aucune des trois fonctions n'a cette dérivée."]];
+    const opts = shfA(all.map(([e, m]) => [M(e), e === good, m])), kk = opts.findIndex((x) => x[1]) + 1;
+    return Object.assign(Qv("Quelle est la dérivée de " + M("f(x) = \\" + k + " x") + " ?" + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", kk,
+      "Réciproque de " + M(k === "arctan" ? "\\tan" : k === "arcsin" ? "\\sin" : "\\cos") + ", donc " + M("f'(x) = " + good) + (k === "arccos" ? " (" + M("\\arccos") + " est décroissante)" : "") + ". C'est la proposition " + kk + ".",
+      { ctx: "arc-reference", guide: [GS("Numéro de la bonne proposition ?", kk, "La proposition " + kk + ".")], traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2]))).filter(Boolean) }), { choix: 4, shownOk: true }); };
+  const arcCompose = () => { const k = pk(["arctan", "arctan", "arcsin", "arccos"]);
+    if (k === "arctan") { const a = nz(-4, 4), b = nz(-3, 3), x0 = ri(-2, 2), u = a * x0 + b, v = a / (1 + u * u);
+      return Qv("Pour " + M("f(x) = \\arctan(" + axA(a, b) + ")") + ", calcule " + M("f'(" + x0 + ")") + " (valeur exacte).", v,
+        M("f'(x) = \\frac{" + a + "}{1 + (" + axA(a, b) + ")^2}") + " (dérivée intérieure " + M(a) + "). En " + M("x = " + x0) + ", " + M(axA(a, b)) + " vaut " + M(u) + ", donc " + M("f'(" + x0 + ") = \\frac{" + a + "}{1 + " + parA(u) + "^2} = " + rT(v)) + ".",
+        { ctx: "arctan-compose", guide: [GS("Valeur de " + M(axA(a, b)) + " en " + M("x = " + x0) + " ?", u, M(u) + "."), GS("Dérivée intérieure ?", a, M(a) + "."), GS(M("f'(" + x0 + ")") + " ?", v, M(rT(v)) + ".")],
+          traps: [TR(1 / (1 + u * u), "Composée : multiplie par la dérivée intérieure " + M(a) + "."), TR(a / (1 + a * a * x0 * x0), "Mets au carré toute l'expression " + M(axA(a, b)) + ", constante comprise.")] }); }
+    const [p, q] = pk([[3, 5], [4, 5], [5, 13], [12, 13]]), a = pk([1, 2, 3]), x0 = p / (q * a), w = Math.sqrt(1 - (p / q) ** 2), v = (k === "arccos" ? -a : a) / w;
+    return Qv("Pour " + M("f(x) = \\" + k + "(" + (a === 1 ? "" : a) + "x)") + ", calcule " + M("f'\\left(" + rT(x0) + "\\right)") + " (valeur exacte).", v,
+      M("f'(x) = " + (k === "arccos" ? "-" : "") + "\\frac{" + a + "}{\\sqrt{1 - " + (a === 1 ? "x^2" : "(" + a + "x)^2") + "}}") + ". En " + M("x = " + rT(x0)) + ", " + (a === 1 ? "" : M(a + "x = " + rT(p / q)) + " et ") + M("\\sqrt{1 - \\frac{" + p * p + "}{" + q * q + "}} = " + rT(w)) + ", donc " + M("f'\\left(" + rT(x0) + "\\right) = " + rT(v)) + ".",
+      { ctx: k + "-compose", guide: [GS("Valeur de " + M(a === 1 ? "x" : a + "x") + " en " + M(rT(x0)) + " ?", p / q, M(rT(p / q)) + "."), GS(M("\\sqrt{1 - \\left(" + rT(p / q) + "\\right)^2}") + " ?", w, M(rT(w)) + "."), GS(M("f'") + " en ce point ?", v, M(rT(v)) + ".")],
+        traps: [TR(-v, k === "arccos" ? M("\\arccos") + " est décroissante, sa dérivée est négative." : M("\\arcsin") + " est croissante, sa dérivée est positive."), TR(v / a, "Composée : multiplie par la dérivée intérieure " + M(a) + "."), TR((k === "arccos" ? -a : a) / (1 - (p / q) ** 2), "N'oublie pas la racine carrée au dénominateur.")] }); };
+  const arcProduit = () => { const x0 = pk([1, -1, 2, 3]), at = Math.atan(x0), q = x0 / (1 + x0 * x0), v = at + q, c = (t) => Math.round(t * 100) / 100;
+    return Qv("Pour " + M("f(x) = x \\arctan x") + ", calcule " + M("f'(" + x0 + ")") + " (arrondi au centième, calculatrice en radians).", c(v),
+      M("f'(x) = \\arctan x + \\frac{x}{1 + x^2}") + " (dérivée d'un produit). " + M("f'(" + x0 + ") = \\arctan(" + x0 + ") + \\frac{" + x0 + "}{" + (1 + x0 * x0) + "} \\approx " + D2(at) + (q < 0 ? " - " + D2(-q) : " + " + D2(q)) + " \\approx " + D2(v)) + ".",
+      { ctx: "arctan-produit", round: 0.011, guide: [GS(M("\\arctan(" + x0 + ")") + " (en radians, au centième) ?", c(at), M("\\approx " + D2(at)) + ".", 0.011), GS(M("\\frac{" + x0 + "}{1 + " + parA(x0) + "^2}") + " ?", q, M(rT(q)) + "."), GS(M("f'(" + x0 + ")") + " (au centième) ?", c(v), M("\\approx " + D2(v)) + ".", 0.011)],
+        traps: [TR(c(1 / (1 + x0 * x0)), "Dérivée d'un produit : " + M("(uv)' = u'v + uv'") + ", pas " + M("u'v'") + "."), TR(c((at * 180) / Math.PI + q), "Calculatrice en RADIANS."), TR(c(at), "Il manque le terme " + M("x \\cdot \\frac{1}{1 + x^2}") + ".")] }); };
+  reg(14, { ineqpoly: { 3: [ineqDegre3] }, limites: { 3: [conjZero] }, limitinf: { 3: [conjInfini] }, derivcomp: { 2: [arcRef, arcCompose], 3: [prodComp, arcCompose, arcProduit] }, derivth: { 3: [raccord] }, probaxiomes: { 3: [machines] }, distances: { 3: [projPlan] } });
 })();
 
 // @paquet 15o — 03.12 (/contenu, 4e Collège « prête pour le test ») : formes de 4e par niveau (VARX f.co = [15], f.only), 4e Collège seule
@@ -1167,7 +1204,7 @@
   add("integrale", 2, [old("integrale", 2, ["racine", "inverse-carre"]), old("integrale", 2, ["cosinus-constante", "cosinus-2x"]), old("integrale", 2, ["moyenne", "moyenne-temperature"]), sinPuiss, old("integrale", 3, ["freinage"])]);
   add("integrale", 3, [old("integrale", 3, ["affine-puissance"]), sinPuiss, nombreC, old("integrale", 3, ["debit"]), old("integrale", 3, ["borne-quadratique", "borne-cube"])]);
   T15.integrale = [["Intégrale et aire ; propriétés (Chasles, linéarité)", ["aire-trapeze", "constante", "chasles", "bornes-inversees", "linearite"]], ["Calculer une intégrale avec une primitive", ["polynome", "racine", "inverse-carre", "cosinus-constante", "sinus", "cosinus-2x", "affine-puissance", "u-prime-u-n"]],
-    ["Valeur moyenne ; théorème de la moyenne", ["moyenne", "moyenne-temperature", "nombre-c"]], ["Problèmes (vitesse, débit, borne inconnue)", ["freinage", "debit", "borne-quadratique", "borne-cube"]]];
+    ["Valeur moyenne ; théorème de la moyenne", ["moyenne", "moyenne-temperature", "nombre-c"]], ["Problèmes (vitesse, débit, borne inconnue)", ["freinage", "debit", "borne-quadratique", "borne-cube"]], ["Fonction définie par une intégrale (MA2)", ["fint-derivee", "fint-valeur", "fint-composee", "fint-extremum"]]];
   C15L.integrale = ["Aire, Chasles, linéarité, polynômes, sinus, valeur moyenne", "Racines, cos, valeur moyenne, cos · sinⁿ, freinage", "Composée affine, cos · sinⁿ, nombre c de la moyenne, débit, borne"];
 
   /* ---------- aireint ---------- */
@@ -1634,5 +1671,29 @@
         M("P(2R) = \\frac{" + Cn(r, 2) + "}{" + N + "}") + ", " + M("P(1R) = \\frac{" + r * b + "}{" + N + "}") + " ; " + M("E = " + G2 + " \\cdot \\frac{" + Cn(r, 2) + "}{" + N + "} + " + G1 + " \\cdot \\frac{" + r * b + "}{" + N + "} - " + m + " = " + rT(v)) + " CHF.",
         { ctx: "esperance", guide: [GS("Nombre de paires de boules (" + M("C(" + n + " ; 2)") + ") ?", N, M(N) + "."), GS(M("P") + "(deux rouges) ?", P2, M("\\frac{" + Cn(r, 2) + "}{" + N + "}") + "."), GS(M("P") + "(une seule rouge) ?", P1, M("\\frac{" + r * b + "}{" + N + "}") + "."), GS("Espérance du gain net ?", v, M(rT(v)) + " CHF.")],
           traps: [TR(v + m, "Gain NET : retranche la mise de " + m + " CHF."), TR(G2 * (r / n) ** 2 + G1 * ((2 * r * b) / (n * n)) - m, "Tirage SANS remise : la deuxième boule se tire parmi " + M(n - 1) + "."), TR(G2 * P2 + G1 * (P1 / 2) - m, "Une seule rouge : rouge puis blanche OU blanche puis rouge, " + M(r * b) + " paires.")] }); } return null; };
-  reg(15, { aireint: { 3: [ippAire] }, etudelnexp: { 3: [extremumExp] }, matrices: { 3: [eqMatrice] }, varalea: { 3: [gainUrne] } });
+  /* 10.12 (/contenu, « Je sais… » de 4e MA2 « étudier une fonction définie par une intégrale ») : F(x) = ∫ₐˣ f(t) dt, théorème
+     fondamental (F' = f), valeur de F, borne composée (G(x) = ∫₀^{x²} f), extremum de F au changement de signe de f. */
+  const pT4 = (cs, v = "t") => { const d = cs.length - 1; let s = ""; cs.forEach((c, i) => { const e = d - i; if (!c) return; const a = Math.abs(c), co = a === 1 && e ? "" : String(a); s += (s ? (c < 0 ? " - " : " + ") : c < 0 ? "-" : "") + co + (e ? v + (e > 1 ? "^" + e : "") : ""); }); return s || "0"; };
+  const ev4 = (cs, x) => cs.reduce((a, c) => a * x + c, 0);
+  const fintDerivee = () => { const cs = [nz(-3, 3), nz(-5, 5), nz(-6, 6)], a = ri(-2, 2), x0 = ri(-3, 3), v = ev4(cs, x0); if (x0 === a || !v) return null;
+    return Qv("On pose " + M("F(x) = \\int_{" + a + "}^{x} (" + pT4(cs) + ")\\,dt") + ". Calcule " + M("F'(" + x0 + ")") + ".", v,
+      "Théorème fondamental : " + M("F'(x) = " + pT4(cs, "x")) + " (inutile de calculer l'intégrale). " + M("F'(" + x0 + ") = " + v) + ".",
+      { ctx: "fint-derivee", guide: [GS(M("F'(x)") + " est la fonction sous l'intégrale, évaluée en " + M("x") + ". Valeur en " + M(x0) + " ?", v, M(v) + ".")],
+        traps: [TR(v - ev4(cs, a), "On n'enlève pas " + M("f(" + a + ")") + " : " + M("F'(x) = f(x)") + "."), TR(r9(cs[0] * x0 ** 3 / 3 + cs[1] * x0 * x0 / 2 + cs[2] * x0 - (cs[0] * a ** 3 / 3 + cs[1] * a * a / 2 + cs[2] * a)), "C'est " + M("F(" + x0 + ")") + " ; on demande la DÉRIVÉE " + M("F'(" + x0 + ")") + ".")] }); };
+  const fintValeur = () => { const p = nz(-3, 3) * 3, q = nz(-4, 4) * 2, r = nz(-5, 5), a = pk([0, 1]), x0 = pk([2, 3, -1]), Pr = (x) => (p / 3) * x ** 3 + (q / 2) * x * x + r * x, v = r9(Pr(x0) - Pr(a)); if (!v || x0 === a) return null;
+    return Qv("On pose " + M("F(x) = \\int_{" + a + "}^{x} (" + pT4([p, q, r]) + ")\\,dt") + ". Calcule " + M("F(" + x0 + ")") + ".", v,
+      "Une primitive : " + M("P(t) = " + pT4([p / 3, q / 2, r, 0]) + "") + ". " + M("F(" + x0 + ") = P(" + x0 + ") - P(" + a + ") = " + r9(Pr(x0)) + (Pr(a) < 0 ? " + " + r9(-Pr(a)) : " - " + r9(Pr(a))) + " = " + v) + ".",
+      { ctx: "fint-valeur", guide: [GS(M("P(" + x0 + ")") + " ?", r9(Pr(x0)), M(r9(Pr(x0))) + "."), GS(M("P(" + a + ")") + " ?", r9(Pr(a)), M(r9(Pr(a))) + "."), GS(M("F(" + x0 + ")") + " ?", v, M(v) + ".")],
+        traps: [TR(p * x0 * x0 + q * x0 + r, "C'est " + M("F'(" + x0 + ") = f(" + x0 + ")") + " ; on demande " + M("F(" + x0 + ")") + "."), TR(r9(Pr(x0)), "Retranche la primitive à la borne " + M(a) + "."), TR(-v, "Borne du haut moins borne du bas.")] }); };
+  const fintCompose = () => { const cs = [nz(-3, 3), nz(-4, 4)], x0 = pk([1, 2, -1, -2]), u = x0 * x0, f = ev4(cs, u), v = 2 * x0 * f; if (!f) return null;
+    return Qv("On pose " + M("G(x) = \\int_{0}^{x^2} (" + pT4(cs) + ")\\,dt") + ". Calcule " + M("G'(" + x0 + ")") + ".", v,
+      M("G(x) = F(x^2)") + " avec " + M("F'(u) = " + pT4(cs, "u")) + " : dérivée d'une composée, " + M("G'(x) = 2x \\cdot f(x^2)") + ". " + M("G'(" + x0 + ") = 2 \\cdot " + (x0 < 0 ? "(" + x0 + ")" : x0) + " \\cdot f(" + u + ") = " + 2 * x0 + " \\cdot " + (f < 0 ? "(" + f + ")" : f) + " = " + v) + ".",
+      { ctx: "fint-composee", guide: [GS(M("f(x^2)") + " en " + M("x = " + x0) + ", soit " + M("f(" + u + ")") + " ?", f, M(f) + "."), GS("Dérivée intérieure " + M("2x") + " en " + M(x0) + " ?", 2 * x0, M(2 * x0) + "."), GS(M("G'(" + x0 + ")") + " ?", v, M(v) + ".")],
+        traps: [TR(f, "Borne composée : multiplie par la dérivée de " + M("x^2") + ", soit " + M("2x") + "."), TR(ev4(cs, x0), "On évalue " + M("f") + " en " + M("x^2 = " + u) + ", pas en " + M(x0) + "."), TR(2 * x0 * ev4(cs, x0), "La fonction sous l'intégrale est évaluée en " + M("x^2") + ".")] }); };
+  const fintExtremum = () => { const p = ri(-4, 3), q = p + ri(1, 5), mx = R.rand() < 0.5, k = mx ? 1 : -1, cs = [k, -k * (p + q), k * p * q];
+    return Qv("On pose " + M("F(x) = \\int_{0}^{x} (" + pT4(cs) + ")\\,dt") + ". En quelle valeur de " + M("x") + " la fonction " + M("F") + " admet-elle un " + (mx ? "maximum" : "minimum") + " local ?", p,
+      M("F'(x) = " + pT4(cs, "x") + " = " + (k < 0 ? "-" : "") + "(x" + sg(-p) + ")(x" + sg(-q) + ")") + ". " + (mx ? "Coefficient dominant positif : " + M("F'") + " est positive avant " + M(p) + ", négative entre " + M(p) + " et " + M(q) + " : maximum local en " + M("x = " + p) + "." : "Coefficient dominant négatif : " + M("F'") + " est négative avant " + M(p) + ", positive entre " + M(p) + " et " + M(q) + " : minimum local en " + M("x = " + p) + "."),
+      { ctx: "fint-extremum", guide: [GS("Plus petite racine de " + M("F'(x)") + " ?", p, M(p) + "."), GS("Signe de " + M("F'") + " juste avant (1 pour +, −1 pour −) ?", k, k > 0 ? "Positif." : "Négatif."), GS((mx ? "Maximum" : "Minimum") + " local en ?", p, M("x = " + p) + ".")],
+        traps: [TR(q, "En " + M(q) + ", " + M("F'") + " passe de " + (mx ? "− à +" : "+ à −") + " : c'est un " + (mx ? "minimum" : "maximum") + "."), TR((p + q) / 2, "C'est l'extremum de " + M("F'") + ", pas de " + M("F") + " : cherche où " + M("F' = f") + " change de signe.")] }); };
+  reg(15, { aireint: { 3: [ippAire] }, etudelnexp: { 3: [extremumExp] }, matrices: { 3: [eqMatrice] }, varalea: { 3: [gainUrne] }, integrale: { 2: [fintDerivee, fintValeur], 3: [fintCompose, fintExtremum, fintValeur] } });
 })();

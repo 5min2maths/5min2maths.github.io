@@ -1844,11 +1844,101 @@
       return Qv("Le triangle " + M("ABC") + " est isocèle en " + M("A") + ", avec " + M("\\widehat{BAC} = " + A + "°") + ". La bissectrice de l'angle " + M("\\widehat{ABC}") + " coupe " + M("[AC]") + " en " + M("D") + ". Que mesure " + M("\\widehat{BDC}") + " (en degrés) ?", v,
         M("\\widehat{ABC} = \\widehat{ACB} = \\frac{180° - " + A + "°}{2} = " + B + "°") + " ; " + M("\\widehat{DBC} = " + B / 2 + "°") + " ; dans " + M("BDC") + " : " + M("\\widehat{BDC} = 180° - " + B / 2 + "° - " + B + "° = " + v + "°") + ".",
         { ctx: "iso-bissectrice", guide: [GS(M("\\widehat{ABC}") + " ?", B, M(B + "°") + "."), GS(M("\\widehat{DBC}") + " ?", B / 2, M(B / 2 + "°") + "."), GS(M("\\widehat{BDC}") + " ?", v, M(v + "°") + ".")], traps: [TR(180 - v, "C'est l'angle ADB (supplémentaire)."), TR(180 - B - B, "La bissectrice ne prend que la moitié de l'angle B.")] }); } return null; };
+  /* 10.12 (/contenu, « Je sais… » 1re Collège : justifier un calcul d'angle, 1.GE.01e, qui n'avait aucune question) : on ne
+     demande plus seulement la mesure, mais la RAISON d'une étape. Trois formes : quelle propriété justifie l'étape
+     (justif-propriete), l'hypothèse est-elle donnée (justif-hypothese : « ça se voit sur la figure » n'est jamais une raison),
+     première étape fausse d'un raisonnement en trois étapes (justif-erreur). Étalons : épreuves regroupées de 1re (E9.1,
+     « justifie chaque étape »), Sésamath Ma1 ch. 9. Réponse = numéro d'une proposition ou d'une étape. */
+  const mixJ = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const chJ = (q, opts, sol, ctx, guide) => { const o = mixJ(opts), k = o.findIndex((x) => x[1]) + 1;
+    const x = Qv(q + o.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+      { ctx, guide: (guide || []).concat([GS("Numéro de la bonne proposition ?", k, k + ") " + o[k - 1][0].replace(/\.$/, "") + ".")]), traps: o.map((x, i) => (x[1] ? null : TR(i + 1, x[2]))).filter(Boolean) });
+    return Object.assign(x, { choix: o.length, shownOk: true }); };
+  const W = (s) => M("\\widehat{" + s + "}");
+  const PJ = { AI: "les angles alternes-internes formés par deux parallèles et une sécante sont égaux",
+    CO: "les angles correspondants formés par deux parallèles et une sécante sont égaux",
+    OS: "deux angles opposés par le sommet sont égaux",
+    SUP: "deux angles adjacents qui forment un angle plat sont supplémentaires (leur somme vaut 180°)",
+    TRI: "la somme des angles d'un triangle vaut 180°",
+    ISO: "les angles à la base d'un triangle isocèle sont égaux",
+    CEN: "l'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc",
+    ARC: "deux angles inscrits qui interceptent le même arc sont égaux",
+    THA: "un angle inscrit dans un demi-cercle est droit (cercle de Thalès)",
+    TAN: "la tangente à un cercle est perpendiculaire au rayon au point de contact",
+    QIN: "les angles opposés d'un quadrilatère inscrit dans un cercle sont supplémentaires",
+    RAY: "deux rayons d'un cercle ont la même longueur : le triangle est isocèle, ses angles à la base sont égaux" };
+  /* pourquoi une propriété ne convient pas, selon l'étape (clé fausse → explication) */
+  const NON = { AI: "Ce ne sont pas deux angles formés par deux parallèles et une sécante.", CO: "Les angles correspondants sont du même côté de la sécante, l'un « en haut », l'autre « en bas » de chaque droite : ce n'est pas la situation décrite.",
+    OS: "Des angles opposés par le sommet ont le même sommet : ce n'est pas le cas ici.", SUP: "Il n'y a pas d'angle plat (trois points alignés) dans cette étape.",
+    TRI: "On n'additionne pas les trois angles d'un triangle dans cette étape.", ISO: "Aucun triangle isocèle n'intervient dans cette étape.",
+    CEN: "Il n'y a pas d'angle au centre (de sommet le centre du cercle) dans cette étape.", ARC: "Il n'y a pas deux angles inscrits qui interceptent le même arc dans cette étape.",
+    THA: "Aucun diamètre n'intervient dans cette étape.", TAN: "Aucune tangente n'intervient dans cette étape.",
+    QIN: "Il n'y a pas de quadrilatère inscrit dans cette étape.", RAY: "Les côtés égaux ne sont pas ici des rayons d'un cercle." };
+  const justifProp = () => { const a = ri(25, 75), b = ri(30, 70), c = 180 - a - b;
+    const S = pk([
+      ["Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Une sécante les coupe en " + M("A") + " (sur " + M("d_1") + ") et en " + M("B") + " (sur " + M("d_2") + "). " + M("C") + " est sur " + M("d_1") + ", " + M("D") + " sur " + M("d_2") + ", de part et d'autre de la sécante. " + W("CAB") + " " + M("= " + a + "°") + ". On écrit : " + W("ABD") + " " + M("= " + a + "°") + ".", "AI", ["CO", "OS", "SUP"], { CO: "Les angles correspondants sont du même côté de la sécante ; ici " + M("C") + " et " + M("D") + " sont de part et d'autre, entre les deux droites : alternes-internes." }],
+      ["Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Une sécante les coupe en " + M("A") + " (sur " + M("d_1") + ") et en " + M("B") + " (sur " + M("d_2") + ") ; " + M("E") + " est sur la sécante, au-delà de " + M("A") + ". " + M("C") + " (sur " + M("d_1") + ") et " + M("D") + " (sur " + M("d_2") + ") sont du même côté de la sécante. " + W("EAC") + " " + M("= " + a + "°") + ". On écrit : " + W("ABD") + " " + M("= " + a + "°") + ".", "CO", ["AI", "OS", "SUP"], { AI: "Les deux angles sont du même côté de la sécante, à la même place sur chaque droite : ils sont correspondants." }],
+      ["Le triangle " + M("ABC") + " est isocèle en " + M("A") + " et " + W("ABC") + " " + M("= " + b + "°") + ". On écrit : " + W("ACB") + " " + M("= " + b + "°") + ".", "ISO", ["TRI", "OS", "ARC"], {}],
+      ["Dans le triangle " + M("ABC") + ", " + W("BAC") + " " + M("= " + a + "°") + " et " + W("ABC") + " " + M("= " + b + "°") + ". On écrit : " + W("ACB") + " " + M("= 180° - " + a + "° - " + b + "° = " + c + "°") + ".", "TRI", ["SUP", "ISO", "QIN"], { SUP: "Les trois angles sont ceux d'un triangle, pas deux angles qui forment un angle plat." }],
+      ["Les points " + M("A") + ", " + M("B") + ", " + M("C") + " sont sur un cercle de centre " + M("O") + " ; " + M("O") + " et " + M("C") + " sont du même côté de " + M("(AB)") + ". " + W("ACB") + " " + M("= " + b + "°") + ". On écrit : " + W("AOB") + " " + M("= " + 2 * b + "°") + ".", "CEN", ["ARC", "RAY", "THA"], { ARC: W("AOB") + " a son sommet au centre : ce n'est pas un angle inscrit, il vaut le double." }],
+      ["Les points " + M("A") + ", " + M("B") + ", " + M("C") + ", " + M("D") + " sont sur un cercle ; " + M("C") + " et " + M("D") + " sont du même côté de " + M("(AB)") + ". " + W("ACB") + " " + M("= " + b + "°") + ". On écrit : " + W("ADB") + " " + M("= " + b + "°") + ".", "ARC", ["CEN", "QIN", "AI"], { QIN: M("C") + " et " + M("D") + " sont du même côté de " + M("(AB)") + " : les angles sont égaux, pas supplémentaires." }],
+      [M("[AB]") + " est un diamètre d'un cercle et " + M("C") + " un point de ce cercle. On écrit : " + W("ACB") + " " + M("= 90°") + ".", "THA", ["TAN", "CEN", "TRI"], {}],
+      ["La droite " + M("t") + " touche le cercle de centre " + M("O") + " en " + M("T") + " ; " + M("P") + " est un autre point de " + M("t") + ". On écrit : " + W("OTP") + " " + M("= 90°") + ".", "TAN", ["THA", "CEN", "SUP"], { THA: "Il n'y a pas de diamètre ni de point sur le cercle formant un angle inscrit : c'est la tangente qui est perpendiculaire au rayon." }],
+      ["Le quadrilatère " + M("ABCD") + " est inscrit dans un cercle et " + W("ABC") + " " + M("= " + (a + 40) + "°") + ". On écrit : " + W("ADC") + " " + M("= " + (140 - a) + "°") + ".", "QIN", ["SUP", "ARC", "TRI"], { SUP: W("ABC") + " et " + W("ADC") + " ne sont pas adjacents : ce sont deux angles opposés du quadrilatère inscrit." }],
+      ["Les points " + M("A") + " et " + M("B") + " sont sur un cercle de centre " + M("O") + " et " + W("OAB") + " " + M("= " + a + "°") + ". On écrit : " + W("OBA") + " " + M("= " + a + "°") + ".", "RAY", ["ARC", "CEN", "AI"], {}],
+      [M("A") + ", " + M("B") + ", " + M("C") + " sont alignés dans cet ordre et " + M("D") + " n'est pas sur cette droite. " + W("ABD") + " " + M("= " + (a + 40) + "°") + ". On écrit : " + W("DBC") + " " + M("= " + (140 - a) + "°") + ".", "SUP", ["OS", "TRI", "QIN"], { OS: "Les deux angles ont le même sommet " + M("B") + ", mais ils sont adjacents et forment l'angle plat " + W("ABC") + "." }],
+    ]);
+    const [txt, good, bad, why] = S, opts = [[PJ[good][0].toUpperCase() + PJ[good].slice(1), true]].concat(bad.map((k) => [PJ[k][0].toUpperCase() + PJ[k].slice(1), false, why[k] || NON[k]]));
+    return chJ(txt + " Quelle propriété justifie cette étape ?", opts, "Cette étape s'appuie sur la propriété : " + PJ[good] + ".", "justif-propriete"); };
+  /* l'hypothèse nécessaire est-elle donnée ? « ça se voit sur la figure » n'est jamais une justification */
+  const justifHyp = () => { const a = ri(28, 72), give = R.rand() < 0.5;
+    const S = pk([
+      { h: "Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. ", n: "Sur la figure, les droites " + M("d_1") + " et " + M("d_2") + " semblent parallèles. ", t: "Une sécante coupe " + M("d_1") + " et " + M("d_2") + " ; deux angles alternes-internes sont marqués, l'un mesure " + M(a + "°") + ". Peut-on affirmer que l'autre mesure aussi " + M(a + "°") + " ?", p: PJ.AI, m: "rien ne dit que " + M("d_1") + " et " + M("d_2") + " sont parallèles" },
+      { h: "Le triangle " + M("ABC") + " est isocèle en " + M("A") + ". ", n: "Sur la figure, le triangle " + M("ABC") + " a l'air isocèle en " + M("A") + ". ", t: W("ABC") + " " + M("= " + a + "°") + ". Peut-on affirmer que " + W("ACB") + " " + M("= " + a + "°") + " ?", p: PJ.ISO, m: "rien ne dit que " + M("AB = AC") },
+      { h: M("[AB]") + " est un diamètre du cercle et " + M("C") + " est sur le cercle. ", n: M("[AB]") + " est une corde du cercle (elle a l'air de passer par le centre) et " + M("C") + " est sur le cercle. ", t: "Peut-on affirmer que " + W("ACB") + " " + M("= 90°") + " ?", p: PJ.THA, m: "rien ne dit que " + M("[AB]") + " est un diamètre" },
+      { h: "La droite " + M("t") + " est tangente en " + M("T") + " au cercle de centre " + M("O") + ". ", n: "La droite " + M("t") + " passe par le point " + M("T") + " du cercle de centre " + M("O") + " (elle a l'air de le toucher seulement en " + M("T") + "). ", t: M("P") + " est un autre point de " + M("t") + ". Peut-on affirmer que " + W("OTP") + " " + M("= 90°") + " ?", p: PJ.TAN, m: "rien ne dit que " + M("t") + " est tangente au cercle" },
+      { h: "Les points " + M("A") + ", " + M("B") + ", " + M("C") + ", " + M("D") + " sont sur un cercle, " + M("C") + " et " + M("D") + " du même côté de " + M("(AB)") + ". ", n: "Les points " + M("A") + ", " + M("B") + ", " + M("C") + " sont sur un cercle ; le point " + M("D") + " semble aussi être sur ce cercle, du même côté de " + M("(AB)") + " que " + M("C") + ". ", t: W("ACB") + " " + M("= " + a + "°") + ". Peut-on affirmer que " + W("ADB") + " " + M("= " + a + "°") + " ?", p: PJ.ARC, m: "rien ne dit que " + M("D") + " est sur le cercle" },
+    ]);
+    const cap = (s) => s[0].toUpperCase() + s.slice(1);
+    const opts = [["Oui, car " + S.p + ".", give, give ? "" : "Il faudrait le savoir : " + S.m + ". Une impression sur la figure ne suffit pas."],
+      ["Non : " + S.m + ".", !give, "C'est écrit dans l'énoncé : l'hypothèse est donnée, la propriété s'applique."],
+      ["Oui, car cela se voit (ou se mesure) sur la figure.", false, "Une figure peut tromper : une justification s'appuie sur une hypothèse de l'énoncé et une propriété, jamais sur le dessin."]];
+    return chJ((give ? S.h : S.n) + S.t, opts, give ? "L'hypothèse est donnée, donc oui : " + S.p + "." : cap(S.m) + " : on ne peut rien affirmer. Une figure n'est pas une preuve.", "justif-hypothese"); };
+  /* raisonnement en trois étapes justifiées ; la première étape fausse (les suivantes enchaînent sur la valeur fausse) */
+  const justifErr = () => { const e = ri(1, 3), K = pk(["centre", "paralleles", "thales"]);
+    let st;
+    if (K === "centre") { const a = ri(22, 38), v1 = e === 1 ? 90 - a : a, v2 = e === 2 ? 180 - v1 : 180 - a - v1, v3 = e === 3 ? v2 : v2 / 2;
+      if (!Number.isInteger(v3)) return null;
+      st = ["Les points " + M("A") + ", " + M("B") + ", " + M("C") + " sont sur un cercle de centre " + M("O") + " ; " + M("O") + " et " + M("C") + " sont du même côté de " + M("(AB)") + ". " + W("OAB") + " " + M("= " + a + "°") + ". On cherche " + W("ACB") + ".",
+        [W("OBA") + " " + M("= " + v1 + "°") + (e === 1 ? " (la tangente est perpendiculaire au rayon)" : " (triangle isocèle, car " + M("OA = OB") + ")"),
+          W("AOB") + " " + M("= " + v2 + "°") + (e === 2 ? " (angle plat)" : " (somme des angles du triangle " + M("OAB") + ")"),
+          W("ACB") + " " + M("= " + v3 + "°") + (e === 3 ? " (l'angle inscrit est égal à l'angle au centre)" : " (l'angle inscrit vaut la moitié de l'angle au centre)")],
+        ["Aucune tangente ici : " + M("OA = OB") + " (rayons), donc " + W("OBA") + " " + M("= " + a + "°") + ".", "Ce n'est pas un angle plat : dans le triangle " + M("OAB") + ", " + W("AOB") + " " + M("= 180° - 2 \\cdot " + a + "° = " + (180 - 2 * a) + "°") + ".", "L'angle inscrit vaut la MOITIÉ de l'angle au centre : " + W("ACB") + " " + M("= " + (90 - a) + "°") + "."], 90 - a, a]; }
+    else if (K === "paralleles") { const x = ri(40, 75), y = ri(35, 70), v1 = e === 1 ? 180 - x : x, v2 = e === 2 ? 180 - y : y, v3 = e === 3 ? 180 - v1 + v2 : 180 - v1 - v2;
+      if (v3 <= 0 || v3 >= 180) return null;
+      st = ["Le triangle " + M("ABC") + " est donné ; la droite " + M("(DE)") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + " (" + M("D") + " du côté de " + M("B") + ", " + M("E") + " du côté de " + M("C") + "). " + W("DAB") + " " + M("= " + x + "°") + " et " + W("EAC") + " " + M("= " + y + "°") + ". On cherche " + W("BAC") + ".",
+        [W("ABC") + " " + M("= " + v1 + "°") + (e === 1 ? " (angles supplémentaires)" : " (alternes-internes, " + M("(DE) \\parallel (BC)") + ")"),
+          W("ACB") + " " + M("= " + v2 + "°") + (e === 2 ? " (angles supplémentaires)" : " (alternes-internes, " + M("(DE) \\parallel (BC)") + ")"),
+          W("BAC") + " " + M("= " + v3 + "°") + (e === 3 ? " (angle plat en " + M("A") + ")" : " (somme des angles du triangle)")],
+        [W("DAB") + " et " + W("ABC") + " sont alternes-internes : ils sont égaux, " + M(x + "°") + ".", W("EAC") + " et " + W("ACB") + " sont alternes-internes : " + M(y + "°") + ".", "Somme des angles : " + W("BAC") + " " + M("= 180° - " + x + "° - " + y + "° = " + (180 - x - y) + "°") + " (ou angle plat " + W("DAE") + ")."], 180 - x - y, x, y]; }
+    else { const a = ri(25, 65), v1 = e === 1 ? 2 * a : 90, v2 = e === 2 ? 180 - a : 180 - a - v1, v3 = e === 3 ? 180 - 2 * v2 : v2;
+      if (v2 <= 0 || v3 <= 0 || v3 >= 180) return null;
+      st = [M("[AB]") + " est un diamètre d'un cercle de centre " + M("O") + " et " + M("C") + " est un point du cercle. " + W("CAB") + " " + M("= " + a + "°") + ". On cherche " + W("OCB") + ".",
+        [W("ACB") + " " + M("= " + v1 + "°") + (e === 1 ? " (angle au centre double)" : " (cercle de Thalès)"),
+          W("ABC") + " " + M("= " + v2 + "°") + (e === 2 ? " (angles supplémentaires)" : " (somme des angles du triangle " + M("ABC") + ")"),
+          W("OCB") + " " + M("= " + v3 + "°") + (e === 3 ? " (somme des angles du triangle " + M("OBC") + ")" : " (triangle isocèle, car " + M("OB = OC") + ")")],
+        [M("[AB]") + " est un diamètre : " + W("ACB") + " " + M("= 90°") + " (Thalès), pas " + M(2 * a + "°") + ".", "Dans le triangle " + M("ABC") + " : " + W("ABC") + " " + M("= 180° - 90° - " + a + "° = " + (90 - a) + "°") + ".", M("OB = OC") + " : " + W("OCB") + " " + M("= ") + W("OBC") + " " + M("= " + (90 - a) + "°") + "."], 90 - a]; }
+    const [intro, steps, fix, juste] = st, ok = K === "centre" ? [st[4], 180 - 2 * st[4], juste] : K === "paralleles" ? [st[4], st[5], juste] : [90, juste, juste];
+    return Object.assign(Qv(intro + " Voici le raisonnement d'un élève :" + steps.map((s, i) => "<br><b>Étape " + (i + 1) + ".</b>&nbsp; " + s).join("") + "<br>Quelle est la première étape fausse ? Tape son numéro.", e,
+      "La première erreur est à l'étape " + e + ". " + fix[e - 1] + " Bonne réponse finale : " + M(juste + "°") + ".",
+      { ctx: "justif-erreur", guide: [1, 2, 3].filter((k) => k <= e).map((k) => GS("Étape " + k + " : quelle est la bonne mesure de l'angle calculé (en degrés) ?", ok[k - 1], k < e ? "L'étape " + k + " est juste : " + M(ok[k - 1] + "°") + "." : fix[e - 1])).concat([GS("Première étape fausse ?", e, "L'étape " + e + ".")]),
+        traps: [1, 2, 3].filter((k) => k !== e).map((k) => TR(k, k < e ? "L'étape " + k + " est juste : la propriété citée s'applique." : "Il y a une erreur avant l'étape " + k + " : cherche la PREMIÈRE étape fausse."))
+      }), { choix: 3, shownOk: true }); };
   add("angles", 1, O("angles", 2, "inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "para-triangle", "deux-etapes", "tri-exterieur"));
-  add("angles", 2, O("angles", 3, "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-diametre", "equation-cercle"));
-  add("angles", 3, O("angles", 3, "chaine-proprietes", "chaine-cercle").concat([e91, isoBiss]));
-  T12.angles = [["Parallèles et sécante (correspondants, alternes-internes, supplémentaires)", ["deux-etapes", "para-triangle", "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-proprietes"]], ["Angle inscrit et angle au centre", ["inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "equation-cercle", "chaine-cercle", "e91"]], ["Triangles : somme des angles, angle extérieur, cercle de Thalès", ["tri-exterieur", "chaine-diametre", "iso-bissectrice"]]];
-  C12L.angles = ["Angle inscrit, angle au centre, parallèles, angle extérieur", "Angles en x (plat, alternes, inscrit), parallèles ou non, diamètre", "Trois propriétés enchaînées, quadrilatère inscrit (E9.1), bissectrice"];
+  add("angles", 2, O("angles", 3, "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-diametre", "equation-cercle").concat([justifProp, justifHyp]));
+  add("angles", 3, O("angles", 3, "chaine-proprietes", "chaine-cercle").concat([e91, isoBiss, justifProp, justifErr]));
+  T12.angles = [["Parallèles et sécante (correspondants, alternes-internes, supplémentaires)", ["deux-etapes", "para-triangle", "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-proprietes"]], ["Angle inscrit et angle au centre", ["inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "equation-cercle", "chaine-cercle", "e91"]], ["Triangles : somme des angles, angle extérieur, cercle de Thalès", ["tri-exterieur", "chaine-diametre", "iso-bissectrice"]], ["Justifier une étape (propriété, hypothèse, étape fausse)", ["justif-propriete", "justif-hypothese", "justif-erreur"]]];
+  C12L.angles = ["Angle inscrit, angle au centre, parallèles, angle extérieur", "Angles en x (plat, alternes, inscrit), parallèles ou non, diamètre, justifier une étape", "Trois propriétés enchaînées, quadrilatère inscrit (E9.1), bissectrice, étape fausse d'un raisonnement"];
 
   /* =================== cercthales =================== */
   const TRI = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [9, 12, 15]];

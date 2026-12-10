@@ -53,7 +53,7 @@ MAP = {
     "affine": {"CO": r"10FA4\.0[35]|11FA5\.0[35678]", "MATU": r"1\.FO\.05[abc]|1\.FO\.06[ab]", "MP": r"S3\.FA\.0[1256]"},
     "angtri": {"MATU": r"1\.GE\.01b", "CO": r"9ES3\.0[16]"},
     "polyreg": {"CO": r"10ES2\.01"},
-    "angles": {"CO": r"11ES2\.0[1236]", "MATU": r"1\.GE\.01[ac]", "MP": r"S2\.GE\.08"},
+    "angles": {"CO": r"11ES2\.0[1236]", "MATU": r"1\.GE\.01[ace]", "MP": r"S2\.GE\.08"},  # 10.12 : 1.GE.01e (justifier), formes justif-* de 1re
     "polyop": {"MATU": r"1\.AL\.01[bcd]|1\.AL\.02[ac]", "MP": r"S1\.CA\.0[45]"},
     "factor2": {"MATU": r"1\.AL\.03[bde]", "MP": r"S1\.CA\.0[6-9]"},
     "eq3": {"MATU": r"1\.AL\.06[ab]"},

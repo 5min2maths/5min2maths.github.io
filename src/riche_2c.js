@@ -1717,12 +1717,37 @@
   const normeParam = () => { const [p, q, r] = pk([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]);
     return QSet("Pour quelles valeurs de " + M("k") + " le vecteur " + M("\\begin{pmatrix} k \\\\ " + q + " \\end{pmatrix}") + " a-t-il une norme de " + M(r) + " ?", [p, -p],
       M("k^2 + " + q * q + " = " + r * r) + ", " + M("k^2 = " + p * p) + ", " + M("k = " + -p) + " ou " + M("k = " + p) + ".", { ctx: "norme-param", guide: [GR(M("k^2") + " ?", p * p, M(p * p) + ".")], traps: [TSt([p], "Deux valeurs opposées conviennent."), TSt([r - q], "La norme n'est pas la somme des composantes.")] }); };
-  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, old("vecteurs", 2, ["vecteurs-n3-0"])]);
-  add("vecteurs", 2, [old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"])]);
-  add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam]);
+  /* 10.12 (/contenu, « Je sais… » de 2e « écrire une droite en équation vectorielle, paramétrique ») : point d'un paramètre donné,
+     paramètre d'un point, vecteur directeur par deux points, passage à l'équation réduite, intersection avec un axe. */
+  const eqv = (A, d) => M("\\begin{pmatrix} x \\\\ y \\end{pmatrix} = " + vc(A[0], A[1]) + " + t" + vc(d[0], d[1]));
+  const dirP = () => { let d; do { d = [nz(-5, 5), nz(-5, 5)]; } while (g2(d[0], d[1]) !== 1); return d; };
+  const paramPoint = () => { const A = [ri(-6, 6), ri(-6, 6)], d = dirP(), t = pk([2, 3, -1, -2, 4]), P = [A[0] + t * d[0], A[1] + t * d[1]];
+    return QP("La droite " + M("d") + " a pour équation vectorielle " + eqv(A, d) + ". Donne le point de " + M("d") + " obtenu pour " + M("t = " + t) + ". Réponds « x ; y ».", P,
+      M("x = " + A[0] + " + " + par(t) + " \\cdot " + par(d[0]) + " = " + P[0]) + " et " + M("y = " + A[1] + " + " + par(t) + " \\cdot " + par(d[1]) + " = " + P[1]) + ".",
+      { ctx: "param-point", guide: [GR(M("x") + " ?", P[0], M(P[0]) + "."), GR(M("y") + " ?", P[1], M(P[1]) + ".")], traps: [TP([A[0] + d[0], A[1] + d[1]], "C'est le point pour " + M("t = 1") + "."), TP([t * d[0], t * d[1]], "On part du point " + M(pt("A", A[0], A[1])) + ".")] }); };
+  const paramT = () => { const A = [ri(-6, 6), ri(-6, 6)], d = dirP(), t = nz(-4, 4), P = [A[0] + t * d[0], A[1] + t * d[1]];
+    return QN("Le point " + M(pt("P", P[0], P[1])) + " est sur la droite " + eqv(A, d) + ". Pour quelle valeur de " + M("t") + " ?", t,
+      "Première ligne : " + M(P[0] + " = " + A[0] + " + " + par(d[0]) + "t") + ", donc " + M("t = " + t) + " ; on vérifie avec la deuxième : " + M(A[1] + " + " + par(d[1]) + " \\cdot " + par(t) + " = " + P[1]) + ".",
+      { ctx: "param-t", guide: [GR("Avec la première ligne, " + M("t") + " ?", t, M("t = \\frac{" + P[0] + " - " + par(A[0]) + "}{" + d[0] + "} = " + t) + "."), GR("Vérification : " + M(A[1] + " + " + par(d[1]) + " \\cdot " + par(t)) + " ?", P[1], M(P[1]) + ", c'est bien l'ordonnée de " + M("P") + ".")],
+        traps: [TR((P[0] + A[0]) / d[0], "On isole " + M("t") + " : on SOUSTRAIT d'abord " + M(A[0]) + "."), TR(P[0] - A[0], "Divise encore par " + M(d[0]) + ".")] }); };
+  const paramDeuxPoints = () => { const A = [ri(-6, 6), ri(-6, 6)], d = [nz(-6, 6), nz(-6, 6)], B = [A[0] + d[0], A[1] + d[1]];
+    return QP("On écrit une équation vectorielle de la droite " + M("(AB)") + ", avec " + M(pt("A", A[0], A[1])) + " et " + M(pt("B", B[0], B[1])) + ", sous la forme " + M("\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\overrightarrow{OA} + t\\,\\overrightarrow{AB}") + ". Donne les composantes de " + M("\\overrightarrow{AB}") + " (« x ; y »).", d,
+      M("\\overrightarrow{AB} = \\begin{pmatrix} " + B[0] + " - " + par(A[0]) + " \\\\ " + B[1] + " - " + par(A[1]) + " \\end{pmatrix} = " + vc(d[0], d[1])) + ", donc " + eqv(A, d) + ".",
+      { ctx: "param-deux-points", guide: [GR(M("x_B - x_A") + " ?", d[0], M(d[0]) + "."), GR(M("y_B - y_A") + " ?", d[1], M(d[1]) + ".")], traps: [TP([-d[0], -d[1]], "C'est " + M("\\overrightarrow{BA}") + " : arrivée moins départ."), TP([A[0] + B[0], A[1] + B[1]], "On soustrait les coordonnées.")] }); };
+  const paramReduite = () => { const A = [ri(-5, 5), ri(-5, 5)], d = dirP(); if (Math.abs(d[0]) === 1 && Math.abs(d[1]) === 1) return null; const m = d[1] / d[0], h = A[1] - m * A[0]; if (!h) return null;
+    return QX("La droite " + M("d") + " a pour représentation paramétrique " + M("x = " + A[0] + tm(d[0], "t", false) + ", \\; y = " + A[1] + tm(d[1], "t", false)) + ". Donne son équation réduite « y = … » (fractions acceptées).", exS(m, h),
+      "Vecteur directeur " + M(vc(d[0], d[1])) + " : pente " + M("m = \\frac{" + d[1] + "}{" + d[0] + "} = " + fT(m)) + ". Elle passe par " + M(pt("A", A[0], A[1])) + " : " + M("h = " + A[1] + " - " + (m < 0 ? "\\left(" + fT(m) + "\\right)" : fT(m)) + " \\cdot " + par(A[0]) + " = " + fT(h)) + ". " + M(red(m, h)) + ".",
+      { ctx: "param-reduite", guide: [GR("Pente " + M("m") + " ?", m, M(fT(m)) + "."), GR(M("h") + " ?", h, M(fT(h)) + ".")], traps: [TX(exS(d[0] / d[1], A[1] - (d[0] / d[1]) * A[0]), "Pente " + M("= \\frac{\\Delta y}{\\Delta x}") + " : composante en " + M("y") + " sur composante en " + M("x") + "."), TX(exS(m, A[1]), M("h") + " n'est pas " + M(A[1]) + " : le point de départ n'est pas sur l'axe des ordonnées.")] }); };
+  const paramAxe = () => { const A = [ri(-6, 6), nz(-6, 6)], d = dirP(), t = -A[1] / d[1], x = A[0] + t * d[0]; if (!Number.isInteger(r6(t))) return null;
+    return QN("La droite " + eqv(A, d) + " coupe l'axe des abscisses en un point. Quelle est son abscisse ?", x,
+      "Sur l'axe des abscisses, " + M("y = 0") + " : " + M(A[1] + tm(d[1], "t", false) + " = 0") + ", " + M("t = " + fT(t)) + ". Alors " + M("x = " + A[0] + " + " + par(d[0]) + " \\cdot " + par(fT(t)) + " = " + fT(x)) + ".",
+      { ctx: "param-axe", guide: [GR(M("t") + " pour lequel " + M("y = 0") + " ?", t, M("t = " + fT(t)) + "."), GR(M("x") + " ?", x, M(fT(x)) + ".")], traps: [TR(t, "C'est la valeur du paramètre ; on demande l'abscisse " + M("x") + "."), TR(A[0], "Le point de départ n'est pas sur l'axe : cherche d'abord " + M("t") + ".")] }); };
+  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, old("vecteurs", 2, ["vecteurs-n3-0"]), () => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))()]);
+  add("vecteurs", 2, [old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
+  add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam, () => (R.rand(), R.rand(), pk([paramReduite, paramAxe]))()]);
   T13.vecteurs = [["Composantes, points, norme", ["composantes", "v27-vec-A", "v27-vec-B", "v27-vec-jeu", "vecteurs-n2-0", "norme-param"]], ["Combinaisons, colinéarité", ["combinaison", "colineaire", "norme-combinaison"]],
-    ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]]];
-  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire", "Norme, colinéarité, orthogonalité, angle", "Colinéarité, norme d'une combinaison, angle, norme donnée"];
+    ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]], ["Équation vectorielle, paramétrique d'une droite", ["param-point", "param-t", "param-deux-points", "param-reduite", "param-axe"]]];
+  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire, point d'une équation vectorielle", "Norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
 
   Object.assign(C2C13, { vc, combinaison, orthoK, normeParam });
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
