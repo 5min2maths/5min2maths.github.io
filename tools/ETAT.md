@@ -8,6 +8,18 @@ Dernière mise à jour : 10.12.2026 nuit (agent /contenu, lecture critique ch. 5
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 10.12 soir — DIFFICULTÉ DES NIVEAUX : grille validée, sonde, chantier /contenu à lancer (11e, 1re Collège, 2nde FR d'abord)
+Commentaire important de l'enseignant (« ça me pose souvent question »). **Grille validée** : `tools/grille_difficulte.md`
+(3 axes obligatoires : calcul, consigne, de tête ou sur papier ; 4 indicateurs ; temps cible contrôlé en janvier).
+**Sonde** : `python3 tools/difficulte.py CH11` (→ suivi/difficulte/<classe>.md, heuristique à confirmer en lisant les exemples).
+Premiers résultats : 11e 26/30 notions signalées, 1re Collège 30/42, 2nde FR 11/16. Schéma : en ALGÈBRE (parenth, factor, eq2,
+litecr, demoalg, racprop) le **N3 est trop léger** (court, de tête, pas plus d'étapes qu'en N1) ; en GÉOMÉTRIE / PROBLÈMES
+(pythrec, gquot, volmanq, airepyr, proba, cercthales…) le **N1 est trop lourd** (énoncé de 20–30 mots, calcul pas de tête).
+**À faire (/contenu, une classe à la fois, 11e d'abord)** : lire le rapport, confirmer chaque signal sur les exemples, réordonner
+les formes entre niveaux ou écrire des N1 directs / des N3 exigeants (problème inverse, énoncé à comprendre) ; ≥ 3 formes par
+niveau, niveau = plan d'études ; relancer la sonde avant / après ; planche de contrôle pour l'enseignant (modèle controle/difficulte_10-12/).
+Ne pas toucher à itemRating ni aux gemmes sans décision.
+
 ## 10.12 soir — SESSION PRINCIPALE : planche figures, Rappel de Ne, lecteur critique, décisions
 **Fait** : planche des figures du jour (59 figures, ~/Projets/5min2maths-presentation/controle/figures_10-12/, à valider avant la
 publication de vendredi) ; volcomp cube percé « r = 3 cm » (ec715ea) ; isom niveau 3 : l'axe x = c entre dans le cadre (a6abf8e) ;

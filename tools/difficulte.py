@@ -26,7 +26,7 @@ JS = r"""
 <script>
 window.onerror=(m,u,l)=>{document.getElementById("out").textContent+="\nERR "+m+" l."+l};
 const P=new URLSearchParams(location.hash.slice(1)), CL=P.get("classe")||"CH11", N=+(P.get("n")||20);
-const sys=CL.slice(0,2), g=+CL.slice(2), prof={system:sys,grade:g,track:sys==="CH"?(g>=12?"college":"college"):"lycee"};
+const sys=CL.slice(0,2), g=+CL.slice(2), prof={system:sys,grade:g,track:sys==="FR"?(g>=10?"lycee":"college"):"college"};
 const strip=(h)=>String(h||"").replace(/<[^>]*>/g," ").replace(/\\\(|\\\)/g," ").replace(/\\[a-zA-Z]+/g," ").replace(/[{}]/g," ").replace(/\s+/g," ").trim();
 function feat(q){
   const raw=String(q.q||"")+" "+(q.parts||[]).map(p=>p.label||"").join(" ");
