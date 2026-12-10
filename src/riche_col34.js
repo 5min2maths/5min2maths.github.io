@@ -751,7 +751,7 @@
   add("derivcomp", 1, [o("derivcomp", 1, ["racine-affine"]), o("derivcomp", 1, ["trigo-sin", "trigo-cos"]), o("derivcomp", 1, ["puissance-affine"]), o("derivcomp", 2, ["puissance-carre"])]);
   add("derivcomp", 2, [o("derivcomp", 2, ["racine-carre"]), o("derivcomp", 2, ["puissance-carre"]), o("derivcomp", 2, ["inverse-puissance"]), sinCarre, o("derivcomp", 3, ["produit-composee"])]);
   add("derivcomp", 3, [o("derivcomp", 3, ["racine-expression"]), o("derivcomp", 3, ["produit-composee"]), o("derivcomp", 3, ["grande-roue", "maree"]), prodPuiss, sinCarre]);
-  T14.derivcomp = [["Puissance ou racine d'une fonction affine", ["puissance-affine", "racine-affine"]], ["Composée trigonométrique (sin(ax), sin²(ax))", ["trigo-sin", "trigo-cos", "sin-carre"]], ["Composée d'un polynôme (carré, inverse, racine)", ["puissance-carre", "inverse-puissance", "racine-carre", "racine-expression"]], ["Produit et composée ; modèles périodiques", ["produit-composee", "produit-puissance", "grande-roue", "maree"]]];
+  T14.derivcomp = [["Puissance ou racine d'une fonction affine", ["puissance-affine", "racine-affine"]], ["Composée trigonométrique (sin(ax), sin²(ax))", ["trigo-sin", "trigo-cos", "sin-carre"]], ["Composée d'un polynôme (carré, inverse, racine)", ["puissance-carre", "inverse-puissance", "racine-carre", "racine-expression"]], ["Produit et composée ; modèles périodiques", ["produit-composee", "produit-puissance", "grande-roue", "maree"]], ["Fonctions réciproques arcsin, arccos, arctan (MA2)", ["arc-reference", "arctan-compose", "arcsin-compose", "arccos-compose", "arctan-produit"]]];
   C14L.derivcomp = ["Puissance et racine d'une affine, sin(ax), cos(ax)", "Composée d'un polynôme, sin²(ax), produit et composée", "Racine d'un polynôme, (x² + p)(qx² + r)ⁿ, modèles périodiques"];
   /* 07.12 (/contenu, vision par compétence : 3.AN.03d « approximation affine » n'avait que 2 formes ; programme 3e : f(a + h) ≈ f(a) + f'(a)h) */
   const dc = (v) => String(r6(v)).replace(".", "{,}");
@@ -1204,7 +1204,7 @@
   add("integrale", 2, [old("integrale", 2, ["racine", "inverse-carre"]), old("integrale", 2, ["cosinus-constante", "cosinus-2x"]), old("integrale", 2, ["moyenne", "moyenne-temperature"]), sinPuiss, old("integrale", 3, ["freinage"])]);
   add("integrale", 3, [old("integrale", 3, ["affine-puissance"]), sinPuiss, nombreC, old("integrale", 3, ["debit"]), old("integrale", 3, ["borne-quadratique", "borne-cube"])]);
   T15.integrale = [["Intégrale et aire ; propriétés (Chasles, linéarité)", ["aire-trapeze", "constante", "chasles", "bornes-inversees", "linearite"]], ["Calculer une intégrale avec une primitive", ["polynome", "racine", "inverse-carre", "cosinus-constante", "sinus", "cosinus-2x", "affine-puissance", "u-prime-u-n"]],
-    ["Valeur moyenne ; théorème de la moyenne", ["moyenne", "moyenne-temperature", "nombre-c"]], ["Problèmes (vitesse, débit, borne inconnue)", ["freinage", "debit", "borne-quadratique", "borne-cube"]]];
+    ["Valeur moyenne ; théorème de la moyenne", ["moyenne", "moyenne-temperature", "nombre-c"]], ["Problèmes (vitesse, débit, borne inconnue)", ["freinage", "debit", "borne-quadratique", "borne-cube"]], ["Fonction définie par une intégrale (MA2)", ["fint-derivee", "fint-valeur", "fint-composee", "fint-extremum"]]];
   C15L.integrale = ["Aire, Chasles, linéarité, polynômes, sinus, valeur moyenne", "Racines, cos, valeur moyenne, cos · sinⁿ, freinage", "Composée affine, cos · sinⁿ, nombre c de la moyenne, débit, borne"];
 
   /* ---------- aireint ---------- */
