@@ -19,6 +19,9 @@ fracArea, fracLine, nets, netNum, symFig. Rappels propres (lessons2.js). Specs d
 thème : verts. Aucun plafond relevé. **À la fusion** : relancer tools/volumes.py puis tools/jesais.py sur master.
 **À décider** : lignes `@notion` marquées « au-delà » alors qu'elles sont au programme (proposer `@notion*`) ; granularité notion
 des rattachements ; révisions encore « bientôt » (11e suites, 1re arc/secteur).
+**Suite complète après fusion (96081fc)** : 4 pages rouges corrigées (commit 87d6074) : corrige_valeur#jeu=co (corrigés isom/solides
+sans la valeur), niveau34 (guides MA2 d'une étape), parcours niv10 (8e entrée aire3 qui diluait les formes de 10e), revues_eleves
+retours (indice « parallèles » qui captait equation-cercle, regex ^equation resserrée). suisse_ref régénéré ; pages relancées vertes.
 
 ## 10.12 — /entretien ALLÈGEMENT 3e–4e COLLÈGE + PLAFOND « TOUS CHAPITRES VUS » FRANCE (branche agent/entretien, non publiée, fusionnable) ; rapport `archive/entretien_allegement_10-12.md`
 **Fait** (décisions du 09.12 soir, points 6 et 7) : (1) `tools/minijs.py` serre les espaces du code publié (docs/ seulement :
