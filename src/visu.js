@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -89,6 +89,8 @@ Object.assign(VISU.lesson, { progcalc: "tuyaux", uaire: "unites", uvol: "unites"
 Object.assign(VISU.lesson, { litequiv: "tuyaux" });
 // 10.12 (lot 9) : interpréter une expression littérale (litinterp : 11e CO, Collège, MP ; pas en France) : les allumettes
 VISU.lesson.litinterp = "allumettes";
+// 10.12 (lot 9) : démontrer en algèbre (demoalg : 11e CO, 1re Collège ; pas en France) : le rangement qui marche pour tous les n
+VISU.lesson.demoalg = "niveler";
 // 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
 // = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
 Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
@@ -6846,4 +6848,77 @@ VISU._h = (() => {
     boutons(); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { allumettes });
+  // ---------- L9-2. Démontrer : le rangement qui marche pour tous les n (demoalg : 11e CO, 1re Collège) ----------
+  // k entiers consécutifs (3, 4 ou 5) en colonnes de cubes : n cubes bleus chacun, plus 0, 1, 2… cubes dorés. « Ranger » répartit
+  // les cubes dorés : 3 colonnes égales de n + 1 (multiple de 3), 4 colonnes de n + 1 et 2 cubes de trop (jamais un multiple
+  // de 4), 5 colonnes de n + 2. Deux impairs 2n + 1 et 2m + 1 : des paires et un point seul chacun ; les deux seuls font une
+  // paire. L'élève change n APRÈS avoir rangé : le rangement ne change pas, c'est la preuve. Jamais deux pairs consécutifs
+  // (2n + (2n + 2), défi) ni n(n + 10) + 25 (défi).
+  const niveler = (box) => {
+    const C = 19, X0 = 50; // lignes de cubes horizontales (lisibles à 360 px) ; étiquettes à gauche
+    const st = { m: "3", n: 5, n2: 3, range: false, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Une démonstration, c'est un rangement qui marche pour tous les n : on peut changer n, il marche encore.</p>
+      ${modes("vz-m", "nombres", [["3", "3 de suite"], ["4", "4 de suite"], ["5", "5 de suite"], ["i", "2 impairs"]], st.m)}
+      <svg class="fig vz-fig" viewBox="0 0 320 136" role="img" aria-label="entiers dessinés en lignes de cubes ou en paires de points"></svg>
+      ${range("vz-n", "n", 1, 9, 1, st.n)}${range("vz-n2", "m (deuxième impair)", 1, 9, 1, st.n2)}
+      <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-ranger">Ranger</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), inN = box.querySelector(".vz-n input"), inM = box.querySelector(".vz-n2 input"), br = box.querySelector(".vz-ranger");
+    const ctl = { st, kind: "niveler" };
+    const cube = (x, y, col, cls = "vz-cube") => `<rect class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${C - 2}" height="${C - 2}" rx="2.5" style="fill:${col};stroke:#fff;stroke-width:1"/>`;
+    const point = (x, y, col, cls = "vz-pt2") => `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" style="fill:${col}"/>`;
+    // lignes après rangement : n cubes bleus et q dorés chacune, reste r (cubes rouges, ligne à part)
+    const plan = () => { const k = +st.m, s = (k * (k - 1)) / 2, q = Math.floor(s / k), r = s - q * k; return { k, s, q, r }; };
+    ctl.plan = plan;
+    const draw = () => {
+      let g = "", txt = "";
+      const n = st.n;
+      if (st.m !== "i") {
+        const { k, s, q, r } = plan(), dy = 25, y0 = 6, tot = k * n + s;
+        for (let i = 0; i < k; i++) {
+          const y = y0 + i * dy, dor = st.range ? q : i;
+          for (let j = 0; j < n; j++) g += cube(X0 + j * C, y, BLEU);
+          for (let j = 0; j < dor; j++) g += cube(X0 + (n + j) * C, y, OR, "vz-cube vz-dor");
+          g += TC(X0 - 6, y + C / 2 + 3, st.range ? "n + " + q : i ? "n + " + i : "n", 11, "var(--ink-soft)", 700, "end");
+        }
+        if (st.range && r) { const y = y0 + k * dy; for (let j = 0; j < r; j++) g += cube(X0 + j * C, y, ROUGE, "vz-cube vz-reste"); g += TC(X0 - 6, y + C / 2 + 3, "reste", 11, ROUGE, 700, "end"); }
+        if (st.range) { const xl = X0 + (n + q) * C + 1; g += seg([xl, y0 - 3], [xl, y0 + (k - 1) * dy + C + 1], VERT, 2, "4 3"); }
+        svg.innerHTML = g; svg.setAttribute("viewBox", "0 0 320 " + (y0 + Math.max(4, k + (st.range && r ? 1 : 0)) * dy + 4));
+        const somme = Array.from({ length: k }, (_, i) => (i ? "(n + " + i + ")" : "n")).join(" + ");
+        const ex = Array.from({ length: k }, (_, i) => n + i).join(" + ");
+        txt = `<div>${somme} = <b>${k}n + ${s}</b>${st.range ? ` = <b class="vz-v">${k}(n + ${q})${r ? " + " + r : ""}</b>` : ""}</div>`
+          + `<div class="small">Avec n = ${n} : ${ex} = ${tot}${st.range ? ` = ${k} · ${n + q}${r ? " + " + r : ""}` : ""}</div>`
+          + (st.range ? `<div class="small">${r ? `Toujours ${r} cubes de trop, quel que soit n : la somme de ${k} entiers consécutifs n'est <b>jamais</b> un multiple de ${k}.` : `${k} lignes égales de n + ${q}, quel que soit n : la somme est <b>toujours</b> un multiple de ${k}.`}</div>` : `<div class="small muted">Range les cubes dorés : peut-on faire ${k} lignes égales ?</div>`);
+      } else {
+        const m = st.n2, D = 13.5, X1 = 70;
+        // un impair = deux rangées de points (des paires) et un point seul (doré)
+        const nombre = (y, p, seul) => { let h = ""; for (let j = 0; j < p; j++) h += point(X1 + j * D, y, BLEU) + point(X1 + j * D, y + D, BLEU); if (seul) h += point(X1 + p * D, y, OR, "vz-pt2 vz-seul"); return h; };
+        if (!st.range) { g += nombre(14, n, true) + nombre(70, m, true); g += TC(X1 - 12, 14 + D / 2 + 4, "2n + 1", 11, "var(--ink-soft)", 700, "end") + TC(X1 - 12, 70 + D / 2 + 4, "2m + 1", 11, "var(--ink-soft)", 700, "end"); }
+        else { g += nombre(40, n + m, false) + point(X1 + (n + m) * D, 40, OR, "vz-pt2 vz-seul") + point(X1 + (n + m) * D, 40 + D, OR, "vz-pt2 vz-seul");
+          g += TC(X1 - 12, 40 + D / 2 + 4, "somme", 11, "var(--ink-soft)", 700, "end") + TC(X1 + ((n + m) * D) / 2, 84, "n + m + 1 paires", 11, VERT, 700); }
+        svg.innerHTML = g; svg.setAttribute("viewBox", "0 0 320 100");
+        const a = 2 * n + 1, b = 2 * m + 1;
+        txt = `<div>(2n + 1) + (2m + 1) = <b>2n + 2m + 2</b>${st.range ? ` = <b class="vz-v">2(n + m + 1)</b>` : ""}</div>`
+          + `<div class="small">Avec n = ${n} et m = ${m} : ${a} + ${b} = ${a + b}${st.range ? ` = 2 · ${n + m + 1}` : ""}</div>`
+          + (st.range ? `<div class="small">Les deux points seuls forment une paire : tout est en paires, quels que soient n et m. La somme de deux impairs est <b>toujours</b> paire.</div>` : `<div class="small muted">Un impair, ce sont des paires et un point seul. Range : que deviennent les deux points seuls ?</div>`);
+      }
+      const fin = st.vus.size >= 2;
+      out.innerHTML = txt + (fin ? `<div class="small vz-fin"><b>Le rangement ne dépend pas de n : c'est lui, écrit avec des lettres, qui démontre (3n + 3 = 3(n + 1)). Un exemple chiffré ne fait que l'illustrer, et un seul contre-exemple suffirait à réfuter.</b></div>`
+        : st.range ? `<div class="small muted">Change n : le rangement marche-t-il encore ? Puis essaie un autre cas.</div>` : "");
+      br.textContent = st.range ? "↺ Défaire" : "Ranger";
+      box.querySelector(".vz-n2").style.display = st.m === "i" ? "" : "none";
+      box.querySelector(".vz-n span").textContent = st.m === "i" ? "n (premier impair 2n + 1)" : "n (le plus petit)";
+      if (+inN.value !== st.n) inN.value = st.n; if (+inM.value !== st.n2) inM.value = st.n2;
+    };
+    // la preuve : rangé, puis n (ou m) changé : 3 valeurs vues rangées → cas compris ; bilan après deux cas
+    const essais = new Map();
+    const note = () => { if (!st.range) return; const e = essais.get(st.m) || new Set(); e.add(st.n + "," + st.n2); essais.set(st.m, e); if (e.size >= 3) st.vus.add(st.m); };
+    const setN = (v) => { st.n = cl(Math.round(+v), 1, 9); note(); draw(); };
+    const setM = (v) => { st.n2 = cl(Math.round(+v), 1, 9); note(); draw(); };
+    const ranger = (on) => { st.range = on === undefined ? !st.range : !!on; note(); draw(); };
+    const mode = (m) => { st.m = m; st.range = false; presse(box, ".vz-m", m); draw(); };
+    segOn(box, ".vz-m", mode); inN.addEventListener("input", () => setN(inN.value)); inM.addEventListener("input", () => setM(inM.value)); br.onclick = () => ranger();
+    Object.assign(ctl, { setN, setM, ranger, mode }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { niveler });
 })();
