@@ -46,17 +46,17 @@ const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=docum
    /* lot 5 */ [11,"airepyr","apotheme"],[12,"ineq2","signe"],[12,"euclide","hauteur"],[14,"tauxvar","fantome"],[12,"sysineq","zones"],[12,"graphefct","verticale"],[13,"trigeq","horizontale"],[12,"racinv","hyperbole"],[14,"probaxiomes","reunion"],[9,"quadri","diagonales"],
    /* lot 7 */ [11,"angles","paralleles,inscrit"],[9,"premiers","pommier,diviseurs"],[9,"ensco","ensembles"],[12,"f2formes","parabole,carre"],[11,"volcone","pyrcube,archimede,cone"],[12,"trigo","echelle,trigsim"],[15,"quartiles","mediane,boite"],
    /* lot 6 */ [14,"derivth","lagrange"],[13,"cercle","pythcercle"],[13,"cart","pythcercle"],[15,"eqdiff","champ"],[10,"polyreg","pizza"],[10,"airelat","deroule"],[13,"triaire","kashi"],[13,"sinlaw","kashi"],[13,"bijection","regleh"],[13,"compo","tuyaux"],[9,"fracper","restes"],[15,"varalea","equilibre"],[13,"ineqgraph","signe"],
-   /* lot 9 (10.12) */ [11,"litinterp","allumettes"],[11,"demoalg","niveler"],[12,"demoalg","niveler"],[10,"reduire","semblables"],[11,"pythfig","diagpave"],[12,"implication","patates"]]){
+   /* lot 9 (10.12) */ [11,"litinterp","allumettes"],[11,"demoalg","niveler"],[12,"demoalg","niveler"],[10,"reduire","semblables"],[11,"pythfig","diagpave"],[12,"implication","patates"],[12,"eqirr","branche"]]){
    state=Engine.newState({system:"CH",grade:g,track:"college"});SL(id);tous("CH "+g+" "+id,FRM,att);}
  /* lot 5 : produit écrit « × » en France, « · » en Suisse, dans le texte même de la visualisation (FX), avant toute localisation */
  for(const [sy,g,id,re] of [["FR",10,"racinv",/\d × \d/],["CH",12,"racinv",/\d · \d/],["FR",11,"tauxvar",/×/],["CH",14,"tauxvar",/·/],/* lot 6 */["FR",12,"eqdiff",/0,8 × y/],["CH",15,"eqdiff",/0,8 · y/],["CH",13,"triaire",/7 · 5/]]){state=Engine.newState({system:sy,grade:g,track:"college"});SL(id);const vz=document.getElementById("vz");if(id==="tauxvar")vz.__visu.set(100);
    ok(re.test(vz.textContent)&&!(sy==="FR"?/\d · \d/:/\d × \d/).test(vz.textContent),sy+" "+id+" : signe du produit « "+vz.textContent.slice(-200)+" »");}
  /* lot 9 (10.12) : litinterp, demoalg, implication, eqirr n'existent pas en France (aucune leçon française, visualisation jamais servie) */
- for(const id of ["litinterp","demoalg","implication"]){const n=NOTIONS.find((x)=>x.id===id);ok(n&&!n.FR,"lot 9 : "+id+" ne doit pas être une notion française");}
+ for(const id of ["litinterp","demoalg","implication","eqirr"]){const n=NOTIONS.find((x)=>x.id===id);ok(n&&!n.FR,"lot 9 : "+id+" ne doit pas être une notion française");}
  state=Engine.newState({system:"FR",grade:9,track:"college"});ok(!VISU.lesson.factor&&!VISU.lesson.probarbre&&!VISU.lesson.sys2,"FR : factor, probarbre, sys2 sans visualisation");state=Engine.newState({system:"CH",grade:11,track:"college"});ok(VISU.lesson.factor==="factor"&&VISU.lesson.sys2.join()==="systeme,trains","CH : factor et sys2 inchangés");
  }finally{state=st0;}}
 const pre=document.querySelector("pre")||document.body.appendChild(document.createElement("pre"));pre.hidden=false;
-pre.textContent=log.length?log.join("\n"):"ok visu_fr : 48 leçons françaises (dont 6 du lot 4, 5 du lot 5, 8 du lot 6, 3 du lot 7 et 3 du lot 9) (choix, localisation, 360 px), 53 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5, 13 du lot 6, 7 du lot 7 et 6 du lot 9 après « Devine »), × / · par profil";
+pre.textContent=log.length?log.join("\n"):"ok visu_fr : 48 leçons françaises (dont 6 du lot 4, 5 du lot 5, 8 du lot 6, 3 du lot 7 et 3 du lot 9) (choix, localisation, 360 px), 54 suisses (sans euro, dont les 8 du lot 4, 10 du lot 5, 13 du lot 6, 7 du lot 7 et 7 du lot 9 après « Devine »), × / · par profil";
 });
 /* Aperçu à 360 px pour les captures (profil français, dans la leçon, localisée) : visu_fr.html#section=visu_fr_vue&g=6&id=proptab&v=propor&act=Xset:3 */
 Lot.section("visu_fr_vue", { html: `<main id="app"></main>`, body: "width:360px;margin:0;padding:0 8px;box-sizing:border-box", apercu: true }, function () {

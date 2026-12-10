@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale", patates: "Si P, alors Q : la patate dans la patate",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale", patates: "Si P, alors Q : la patate dans la patate", branche: "Équation avec racine : la branche cachée",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -205,6 +205,8 @@ Object.assign(VISU.lesson, { inter: "intersection", eqrat: "parasite" });
 VISU.lesson.droitesrem = "gravite";
 // 10.12 (lot 9) : implication, réciproque, contraposée (implication : 1re Collège ; pas en France) : la patate dans la patate
 VISU.lesson.implication = "patates";
+// 10.12 (lot 9) : équations irrationnelles (eqirr : 1re Collège ; pas en France) : élever au carré réveille la branche cachée
+VISU.lesson.eqirr = "branche";
 // 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
 VISU.lesson.ineq2 = "signe";
 // 06.12 (lot 5) : théorèmes d'Euclide et de la hauteur (euclide : 1re Collège), en aires
@@ -7116,4 +7118,64 @@ VISU._h = (() => {
     Object.assign(ctl, { props, reciproque, contraposee, touche }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { patates });
+  // ---------- L9-6. Équation irrationnelle : élever au carré réveille la branche cachée (eqirr : 1re Collège) ----------
+  // Membre de gauche y = √(…) (demi-parabole couchée), membre de droite : une droite. « Élever au carré » remplace la racine
+  // par y² = … : la branche du dessous (−√…) apparaît, et la droite peut la couper : solution parasite (là où le membre de
+  // droite est négatif). Trois équations : √(x + 1) = x − 1 (parasite 0), √(2x + 3) = x (parasite −1), √(x + 2) = x ÷ 2 + 1
+  // (aucune). Jamais √(x + 3) = x − 3 (Devine) ni √(x + 7) = x + 1, √(x + 7) = 4 (défis).
+  const EQI = {
+    a: { t: "√(x + 1) = x − 1", ra: "x + 1", u: (x) => x + 1, d: (x) => x - 1, t2: "x + 1 = (x − 1)²", sol2: [0, 3] },
+    b: { t: "√(2x + 3) = x", ra: "2x + 3", u: (x) => 2 * x + 3, d: (x) => x, t2: "2x + 3 = x²", sol2: [-1, 3] },
+    c: { t: "√(x + 2) = x ÷ 2 + 1", ra: "x + 2", u: (x) => x + 2, d: (x) => x / 2 + 1, t2: "x + 2 = (x ÷ 2 + 1)²", sol2: [-2, 2] },
+  };
+  const branche = (box) => {
+    const X = (x) => 140 + x * 27, Y = (y) => 104 - y * 22, x0 = -4.4, x1 = 6.2, ym = 4.4;
+    const st = { e: "a", car: false, x: 4.5, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Élever au carré réveille la branche cachée de la racine : la fausse solution est dessus.</p>
+      ${modes("vz-e", "équation", Object.entries(EQI).map(([k, v]) => [k, v.t]), st.e)}
+      <svg class="fig vz-fig" viewBox="0 0 320 210" role="img" aria-label="les deux membres d'une équation avec racine, dessinés"></svg>
+      ${range("vz-x", "Valeur de x", -4, 6, 0.5, st.x)}
+      <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-car">² Élever au carré</button></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), ix = box.querySelector(".vz-x input"), bc = box.querySelector(".vz-car");
+    const E = () => EQI[st.e];
+    const ctl = { st, kind: "branche", EQI };
+    // vraie solution : √u(x) = d(x), donc d(x) ≥ 0 ; parasite : d(x) < 0 (point sur la branche −√u)
+    ctl.vraies = (k) => EQI[k].sol2.filter((x) => Math.abs(Math.sqrt(EQI[k].u(x)) - EQI[k].d(x)) < 1e-9);
+    const draw = () => {
+      const Z = E(); let g = "";
+      for (let x = -4; x <= 6; x++) g += seg([X(x), Y(-4.4)], [X(x), Y(ym)], "var(--line, #dde3ea)", 0.7);
+      for (let y = -4; y <= 4; y++) g += seg([X(x0), Y(y)], [X(x1), Y(y)], "var(--line, #dde3ea)", 0.7);
+      g += seg([X(x0), Y(0)], [X(x1), Y(0)], "var(--ink)", 1.3) + seg([X(0), Y(-4.4)], [X(0), Y(ym)], "var(--ink)", 1.3);
+      for (let x = -4; x <= 6; x += 2) if (x) g += TC(X(x), Y(0) + 13, nb(x, 0), 9.5, "var(--ink-soft)", 600);
+      for (let y = -4; y <= 4; y += 2) if (y) g += TC(X(0) - 8, Y(y) + 4, nb(y, 0), 9.5, "var(--ink-soft)", 600);
+      const r = (x) => (Z.u(x) >= 0 ? Math.sqrt(Z.u(x)) : NaN);
+      g += courbe(X, Y, r, BLEU, 2.8, x0, x1, ym, "vz-haut");
+      if (st.car) g += courbe(X, Y, (x) => -r(x), BLEU, 2.4, x0, x1, ym, "vz-bas").replace(/stroke-width:2.4/g, "stroke-width:2.4;stroke-dasharray:6 4");
+      g += courbe(X, Y, Z.d, OR, 2.4, x0, x1, ym);
+      const pts = st.car ? Z.sol2 : ctl.vraies(st.e);
+      pts.forEach((x) => { const y = Z.d(x), par = y < 0; g += par ? `<circle class="vz-par" cx="${X(x)}" cy="${Y(y)}" r="7" style="fill:none;stroke:${ROUGE};stroke-width:2.5"/>` : pt([X(x), Y(y)], 5.5, VERT, "vz-pt"); });
+      if (st.car) { const lab = "−√(" + Z.ra + ")"; g += `<rect x="${X(4.2) - 4}" y="${Y(-2.9) - 11}" width="${lab.length * 6.6 + 8}" height="15" rx="3" style="fill:#fff;opacity:.9"/>` + TC(X(4.2), Y(-2.9), lab, 11, BLEU, 700, "start"); }
+      const lab2 = "√(" + Z.ra + ")"; g += `<rect x="${X(-3.9) - 4}" y="${Y(3.6) - 11}" width="${lab2.length * 6.6 + 8}" height="15" rx="3" style="fill:#fff;opacity:.9"/>` + TC(X(-3.9), Y(3.6), lab2, 11, BLEU, 700, "start");
+      g += seg([X(st.x), Y(-4.4)], [X(st.x), Y(ym)], "var(--ink-soft)", 1, "2 3");
+      svg.innerHTML = g;
+      const x = st.x, u = Z.u(x), d = Z.d(x), gs = u >= 0 ? Math.sqrt(u) : NaN;
+      let txt = `<div><b>${st.car ? Z.t2 : Z.t}</b>${st.car ? ` <span class="small">(les deux membres élevés au carré)</span>` : ""}</div>`;
+      txt += `<div>x = ${nb(x, 2)} : gauche <b style="color:${BLEU}">${u < 0 ? "√ d'un négatif : impossible" : "√" + nb(u, 2) + " = " + nb(gs, 3)}</b> ; droite <b style="color:${ORF}">${nb(d, 3)}</b>${u >= 0 && Math.abs(gs - d) < 1e-9 ? ` <b style="color:${VERT}">égaux</b>` : ""}</div>`;
+      txt += `<div class="small">Au carré : ${nb(u, 2)} et ${nb(d * d, 3)}${Math.abs(u - d * d) < 1e-9 ? ` <b style="color:${u >= 0 && Math.abs(gs - d) < 1e-9 ? VERT : ROUGE}">égaux</b>${d < 0 ? " — mais pas les membres : le carré a effacé le signe de " + nb(d, 3) : ""}` : ""}</div>`;
+      if (st.car) { const par = Z.sol2.filter((z) => Z.d(z) < 0);
+        txt += `<div>Après le carré : x = ${Z.sol2.map((z) => nb(z, 0)).join(" ou x = ")}. ${par.length ? `<b class="vz-v" style="color:${ROUGE}">x = ${par.map((z) => nb(z, 0)).join(", ")} : le membre de droite y est négatif, le point est sur la branche −√ ; une racine n'est jamais négative : solution parasite, rejetée.</b>` : `<b class="vz-v" style="color:${VERT}">Les deux points sont sur la vraie branche (membre de droite ≥ 0) : deux solutions.</b>`}</div>`; }
+      else txt += `<div class="small muted">Appuie sur « Élever au carré » : que devient la courbe bleue ?</div>`;
+      if (st.vus.size >= 2) txt += `<div class="small vz-fin"><b>Élever au carré, c'est résoudre aussi −√(…) = … : on peut gagner des solutions. On vérifie toujours chaque solution dans l'équation de départ (ou on exige que le membre de droite soit ≥ 0).</b></div>`;
+      out.innerHTML = txt;
+      bc.textContent = st.car ? "↺ Revenir à l'équation de départ" : "² Élever au carré";
+      if (+ix.value !== st.x) ix.value = st.x;
+    };
+    const setX = (v) => { st.x = cl(Math.round(+v * 2) / 2, -4, 6); draw(); };
+    const carre = (on) => { st.car = on === undefined ? !st.car : !!on; if (st.car) st.vus.add(st.e); draw(); };
+    const eq = (k) => { st.e = k; st.car = false; presse(box, ".vz-e", k); draw(); };
+    segOn(box, ".vz-e", eq); ix.addEventListener("input", () => setX(ix.value)); bc.onclick = () => carre();
+    Object.assign(ctl, { setX, carre, eq }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { branche });
 })();
