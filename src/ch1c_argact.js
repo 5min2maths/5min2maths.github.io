@@ -24,13 +24,16 @@
       defis: ["Pour \\(n = 40\\), \\(n^2 + n + 41 = 1681\\). Ce nombre est le carré de quel entier ?", "« Tout nombre premier est impair. » Tape le contre-exemple."],
       play: toi(["1681 = 1600 + 81 : essaie 41 · 41", "cherche un nombre premier qui est pair"], [W(41, "1681 = 41 · 41 : ce n'est pas un nombre premier. L'affirmation est fausse."), W(2, "2 est premier (diviseurs 1 et 2) et pair : un seul contre-exemple suffit.")]) },
     demoalg: {
-      retiens: { regle: "Pour démontrer « pour tout entier » : écrire les nombres avec une lettre, calculer, puis reconnaître la forme voulue (\\(3 \\cdot\\) un entier, \\(2k + 1\\)…).",
-        exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\((2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1\\) : le carré d'un impair est impair."],
+      /* 10.12 (lecture critique ch. 5 de 11e, n° 8) : la leçon faisait VÉRIFIER sur un exemple (n = 12), ce que son propre piège
+         déclare sans valeur de preuve, et ne préparait ni « compléter 2(…) », ni le carré parfait : les deux questions
+         de la leçon (format court) reprennent ces gestes (Retiens limité à ce que présentent les questions). */
+      retiens: { regle: "Pour démontrer « pour tout entier » : écrire les nombres avec une lettre, développer et réduire, puis reconnaître la forme voulue (\\(2 \\cdot\\) un entier, \\(3 \\cdot\\) un entier, un carré…).",
+        exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\(2n + (2n + 2) = 4n + 2 = 2(2n + 1)\\) : la somme de deux pairs consécutifs est le double d'un entier.", "\\(n(n + 10) + 25 = n^2 + 10n + 25 = (n + 5)^2\\) : toujours un carré."],
         piege: "Un exemple illustre, il ne démontre pas ; la forme \\(3(n + 1)\\), elle, vaut pour tous les \\(n\\)." },
       predict: { q: "La somme de trois entiers consécutifs est toujours…", choices: ["un multiple de 3", "un nombre pair", "un multiple de 6"], good: 0,
         why: "\\(n + (n + 1) + (n + 2) = 3(n + 1)\\). Elle n'est pas toujours paire : \\(1 + 2 + 3 = 6\\), mais \\(2 + 3 + 4 = 9\\)." },
-      defis: ["\\(n + (n + 1) + (n + 2) = 3(n + 1)\\). Avec \\(n = 12\\) : calcule la somme, divise-la par 3 et tape le quotient.", "\\((2k + 1)^2 = 4k^2 + 4k + 1\\). Pour \\(k = 3\\), que vaut \\((2k + 1)^2\\) ?"],
-      play: toi(["12 + 13 + 14 = 39, puis 39 ÷ 3", "2 · 3 + 1 = 7, puis 7²"], [W(13, "39 ÷ 3 = 13 = n + 1 : c'est exactement ce que dit 3(n + 1)."), W(49, "7² = 49, et 4 · 9 + 4 · 3 + 1 = 49 : impair, comme prévu.")]) },
+      defis: ["Deux pairs consécutifs : \\(2n + (2n + 2) = 2(2n + c)\\). Tape \\(c\\).", "\\(n(n + 10) + 25 = (n + c)^2\\) pour tout \\(n\\). Tape \\(c\\)."],
+      play: toi(["Réduis d'abord : 4n + 2. Puis mets 2 en évidence.", "Développe : n² + 10n + 25. Quel carré a pour double produit 10n ?"], [W(1, "4n + 2 = 2(2n + 1) : la parenthèse est un entier, la somme est paire."), W(5, "n² + 10n + 25 = (n + 5)² : le double produit 2 · 5 · n = 10n, le dernier terme 5² = 25.")]) },
     implication: {
       retiens: { regle: "« Si P, alors Q ». Réciproque : « si Q, alors P » (elle peut être fausse). Contraposée : « si non Q, alors non P » (elle dit la même chose que l'implication).",
         exemple: ["« Si \\(n\\) est multiple de 4, alors \\(n\\) est pair » : vrai. Réciproque « si \\(n\\) est pair, alors multiple de 4 » : fausse (6).", "Contraposée : « si \\(n\\) est impair, alors \\(n\\) n'est pas multiple de 4 » : vraie."],

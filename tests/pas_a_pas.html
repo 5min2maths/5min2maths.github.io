@@ -84,6 +84,18 @@ if (ids.includes("reduire")) { const ppmc = (a, b) => { const g = (x, y) => (y ?
     if (den.length !== 2 || q.guide[0].spec.value !== l) fail(q.code + " s" + s + " dénominateur commun le plus petit " + q.guide[0].spec.value + " ≠ ppmc " + l + " (" + den.join(", ") + ")");
     if (!q.sol.includes("Dénominateur commun \\(" + l + "\\)")) fail(q.code + " s" + s + " corrigé sans le ppmc " + l + " : " + q.sol.slice(0, 120)); }
   if (nf < 20) fail("reduire N3 : forme fractions tirée " + nf + " fois seulement"); else out.push("reduire N3 fractions : " + nf + " tirages, ppmc contrôlé"); }
+/* 10.12 (lecture critique ch. 5 de 11e, n° 9) : distrib N2 « double » ≠ N1 « double1 » (coefficient devant x et un signe −) ;
+   n° 5 : indice propre à la forme (jamais l'indice général) pour les formes signalées ; n° 4 : piège sans la réponse. */
+if (ids.includes("distrib")) { let nd = 0; for (let s = 1; s <= 300; s++) { const q = Engine.build("distrib", 2, s); if (q.ctx !== "double") continue; nd++;
+    const m = q.q.match(/\((\d)x [+-] \d+\)\(x [+-] \d+\)/); if (!m || +m[1] < 2 || !/ - \d/.test(q.q)) fail(q.code + " distrib N2 double comme au niveau 1 : " + q.q.replace(/<[^>]+>/g, "").slice(0, 80)); }
+  if (nd < 20) fail("distrib N2 double tiré " + nd + " fois seulement");
+  const P11 = { system: "CH", grade: 11, track: "college", minutes: 5 };
+  for (const [id, d, cx] of [["litelab", 2, "aire"], ["litelab", 2, "perim"], ["litelab", 3, "magie"], ["litelab", 3, "taxi"], ["litinterp", 1, "sens-age"], ["litinterp", 2, "coef-velo"], ["distrib", 1, "v27-dist-moins"], ["distrib", 2, "trinome"], ["demoalg", 2, "carre-b"], ["demoalg", 3, "prog-carres"]]) {
+    let seen = 0; for (let s = 1; s <= 300 && seen < 3; s++) { let q; try { q = Engine.build(id, d, s, P11); } catch (e) { continue; } if (q.ctx !== cx) continue; seen++;
+      if (!q.hint || q.hint === HINTS[id] || /le double de la somme|2L \+ 2l, c'est deux longueurs|première parenthèse multiplie chaque terme de la deuxième|la parenthèse doit être un entier/.test(q.hint)) fail(q.code + " (" + cx + ") indice général : " + String(q.hint).slice(0, 90)); }
+    if (!seen) fail(id + " N" + d + " forme " + cx + " jamais tirée"); }
+  for (let s = 1; s <= 300; s++) { const q = Engine.build("factor", 3, s); if (q.ctx !== "trinome-complete") continue; const vs = (q.traps || []).map((t) => t.v); if (new Set(vs).size !== vs.length) fail(q.code + " deux pièges pour la même valeur " + vs.join(","));
+    (q.traps || []).forEach((t) => { if (/multiplié par \d+, donne/.test(t.m)) fail(q.code + " piège qui donne la réponse : " + t.m); }); } }
 out.unshift(bad ? bad + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
 });

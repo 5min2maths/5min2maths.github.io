@@ -12,6 +12,7 @@
   const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
   const T = (x, y, s, a = "middle", sz = 12, ex = "") => (ex = ex.replace(/ fill="([^"]+)"/, ' style="fill:$1"'), `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="f-txt" text-anchor="${a}" font-size="${sz}"${ex}>${s}</text>`);
   const term = (c, l, first) => { const s = c < 0 ? (first ? "−" : " − ") : first ? "" : " + "; const a = Math.abs(c); return s + (l ? (a === 1 ? "" : a) + l : a); };
+  const g11 = () => typeof state !== "undefined" && !!state && !!state.profile && +state.profile.grade >= 11; /* 10.12 : ajouts de 11e (comme prio11, active.js) */
   const poly = (ts) => { const f = ts.filter(([c]) => c !== 0); return f.length ? f.map(([c, l], i) => term(c, l, i === 0)).join("") : "0"; };
   // 24.11 (chargement par niveau) : les paquets de niveau peuvent être chargés après ce fichier et feraient
   // Object.assign(ACTIVE, …) sur ces leçons : l'accesseur garde la version « manipulation » et ignore l'écriture.
@@ -51,7 +52,10 @@
     const res = (s) => poly([[s.x2, "x²"], [s.x, "x"], [s[1], ""]]);
     set("reduire", {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { exemple: ["\\(3x + 4 - x - 2 = 2x + 2\\).", "\\(2x^2 + 3x - x^2 - x - 3 = x^2 + 2x - 3\\).", "\\(-x^2 + 2x + 2x^2 - 3x + 1 = x^2 - x + 1\\)."] },
+      /* 10.12 (lecture critique ch. 5 de 11e, n° 7 : la leçon ne préparait pas la forme 3x/4 + x/6 du niveau 3) : en 11e et
+         au-delà seulement (la leçon de 10e, notion de base, ne change pas). */
+      retiens: () => ({ exemple: ["\\(3x + 4 - x - 2 = 2x + 2\\).", "\\(2x^2 + 3x - x^2 - x - 3 = x^2 + 2x - 3\\).", "\\(-x^2 + 2x + 2x^2 - 3x + 1 = x^2 - x + 1\\)."].concat(g11() ? ["Avec des fractions : même dénominateur d'abord, \\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\)."] : []) }),
+      get plus() { return g11() ? [{ d: "\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{kx}{6}\\). Tape \\(k\\).", ans: 5, ok: "x/2 = 3x/6 et x/3 = 2x/6 : on additionne les numérateurs, 3x + 2x = 5x.", no: "Écris d'abord les deux fractions sur 6 : x/2 = ?x/6." }] : undefined; },
       predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
       defis: ["Range les tuiles de 3x + 4 − x − 2 dans les bacs : chaque tuile avec celles de même forme.", "Range celles de 2x² + 3x − x² − x − 3.", "Et celles de −x² + 2x + 2x² − 3x + 1."],
       play: manipLesson({ W: 320, H: 276, aria: "tuiles algébriques à ranger dans trois bacs",
@@ -139,9 +143,11 @@
     set("idrem", {
       /* 24.11 : les deux autres identités remarquables, en défis courts */
       plus: [{ d: "Développe \\((x - 4)^2 = x^2 + bx + 16\\). Tape \\(b\\).", ans: -8, ok: "(a − b)² = a² − 2ab + b² : le double produit est soustrait, (x − 4)² = x² − 8x + 16.", no: "Le double produit vaut 2 · x · 4, et il est précédé du signe −." },
-        { d: "Développe \\((x + 6)(x - 6) = x^2 + c\\). Tape \\(c\\).", ans: -36, ok: "(a + b)(a − b) = a² − b² : les produits +6x et −6x s'annulent, il reste x² − 36.", no: "Développe : x · x, x · (−6), 6 · x et 6 · (−6). Les deux termes en x s'annulent." }],
+        { d: "Développe \\((x + 6)(x - 6) = x^2 + c\\). Tape \\(c\\).", ans: -36, ok: "(a + b)(a − b) = a² − b² : les produits +6x et −6x s'annulent, il reste x² − 36.", no: "Développe : x · x, x · (−6), 6 · x et 6 · (−6). Les deux termes en x s'annulent." },
+        /* 10.12 (lecture critique ch. 5 de 11e, n° 8 : le calcul mental 51² du niveau 3 n'était pas préparé) */
+        { d: "Calcule \\(51^2\\) avec \\((50 + 1)^2\\).", ans: 2601, ok: "(50 + 1)² = 50² + 2 · 50 · 1 + 1² = 2500 + 100 + 1 = 2601.", no: "a = 50 et b = 1 : a² + 2ab + b²." }],
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "\\((a + b)^2 = a^2 + 2ab + b^2\\). Le carré de côté \\(a + b\\) se découpe en \\(a^2\\), deux rectangles \\(ab\\) et \\(b^2\\) : le terme du milieu, \\(2ab\\), s'appelle le double produit. De même, \\((a - b)^2 = a^2 - 2ab + b^2\\) et \\((a + b)(a - b) = a^2 - b^2\\).", exemple: ["\\((x + 1)^2 = x^2 + 2x + 1\\).", "\\((x + 3)^2 = x^2 + 6x + 9\\).", "\\((x - 4)^2 = x^2 - 8x + 16\\).", "\\((x + 6)(x - 6) = x^2 - 36\\)."], piege: "\\((x - 4)^2 \\neq x^2 - 16\\) : il manque le double produit \\(-8x\\)." },
+      retiens: { regle: "\\((a + b)^2 = a^2 + 2ab + b^2\\). Le carré de côté \\(a + b\\) se découpe en \\(a^2\\), deux rectangles \\(ab\\) et \\(b^2\\) : le terme du milieu, \\(2ab\\), s'appelle le double produit. De même, \\((a - b)^2 = a^2 - 2ab + b^2\\) et \\((a + b)(a - b) = a^2 - b^2\\).", exemple: ["\\((x + 1)^2 = x^2 + 2x + 1\\).", "\\((x + 3)^2 = x^2 + 6x + 9\\).", "\\((x - 4)^2 = x^2 - 8x + 16\\).", "\\((x + 6)(x - 6) = x^2 - 36\\).", "Calcul mental : \\(51^2 = (50 + 1)^2 = 2500 + 100 + 1 = 2601\\)."], piege: "\\((x - 4)^2 \\neq x^2 - 16\\) : il manque le double produit \\(-8x\\)." },
       predict: { q: "(x + 3)² = ?", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(x + 3)² = (x + 3)(x + 3) : 4 morceaux, x², 3x, 3x et 9. Le terme du milieu est le double produit 6x." },
       defis: ["Remplis le carré de côté x + 1.", "Remplis le carré de côté x + 2.", "Remplis le carré de côté x + 3. Compte les barres x."],
       play: mk(D2, [null, null, { q: "Sans la figure : (x + 5)² = x² + ?x + 25. Tape le coefficient de x.", ans: 10, ok: "Deux rectangles 5x : le double produit vaut 2 · 5 · x = 10x.", no: "Dans le carré, il y a DEUX rectangles 5 sur x." }]),
@@ -154,9 +160,13 @@
     const txt = (p, q) => poly([[p, "x"], [q, ""]]);
     set("factor", {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Factoriser, c'est écrire un produit : l'inverse de développer. Mise en évidence : on cherche le facteur commun et on l'écrit devant, \\(ka + kb = k(a + b)\\). Factoriser au maximum : on prend le plus grand facteur commun. On vérifie en développant.", exemple: ["\\(6x + 9 = 3(2x + 3)\\).", "\\(10x - 15 = 5(2x - 3)\\).", "\\(12x + 18 = 6(2x + 3)\\)."], piege: "\\(12x + 18 = 2(6x + 9)\\) n'est pas fini : le plus grand facteur commun est 6." },
+      retiens: () => ({ regle: "Factoriser, c'est écrire un produit : l'inverse de développer. Mise en évidence : on cherche le facteur commun et on l'écrit devant, \\(ka + kb = k(a + b)\\). Factoriser au maximum : on prend le plus grand facteur commun. Sans facteur commun, on reconnaît une identité : \\(a^2 - b^2 = (a - b)(a + b)\\) et \\(a^2 \\pm 2ab + b^2 = (a \\pm b)^2\\)" + (g11() ? " ; pour \\(x^2 + sx + p\\), on cherche deux nombres de somme \\(s\\) et de produit \\(p\\)" : "") + ". On vérifie en développant.", exemple: ["\\(6x + 9 = 3(2x + 3)\\).", "\\(12x + 18 = 6(2x + 3)\\).", "\\(x^2 - 25 = (x - 5)(x + 5)\\)."].concat(g11() ? ["\\(x^2 + 5x + 6 = (x + 2)(x + 3)\\) : somme 5, produit 6."] : [], ["Au maximum : \\(3x^2 - 12 = 3(x^2 - 4) = 3(x - 2)(x + 2)\\)."]), piege: "\\(12x + 18 = 2(6x + 9)\\) n'est pas fini : le plus grand facteur commun est 6." }),
       predict: { q: "Factoriser 10x + 15, c'est l'écrire…", choices: ["comme un produit", "comme une somme plus courte"], good: 0, why: "Factoriser = écrire un produit : 10x + 15 = 5(2x + 3). C'est l'inverse de développer." },
       defis: ["Range les tuiles de 6x + 9 en rectangle : tire le bord pour choisir le nombre de rangées. Fais le plus de rangées possible.", "Même chose avec 10x − 15.", "Et avec 12x + 18, au maximum."],
+      /* 10.12 (lecture critique ch. 5 de 11e, n° 6 : la leçon ne préparait que la mise en évidence ; les questions demandent aussi
+         a² − b², les carrés et le trinôme somme-produit, que le Visualise montre) : deux défis courts, et le Retiens les reprend. */
+      get plus() { return [{ d: "\\(x^2 - 25 = (x - a)(x + a)\\). Tape \\(a\\).", ans: 5, ok: "x² − 25 = x² − 5² = (x − 5)(x + 5) : une différence de deux carrés.", no: "25 est le carré de quel nombre ? a² − b² = (a − b)(a + b)." }].concat(g11() ? /* trinôme somme-produit : 11e et au-delà (pas en 3e France) */
+        [{ d: "\\(x^2 + 5x + 6 = (x + 2)(x + c)\\). Tape \\(c\\).", ans: 3, ok: "2 + 3 = 5 et 2 · 3 = 6 : (x + 2)(x + 3).", no: "Les deux nombres ont pour somme 5 et pour produit 6." }] : []); },
       play: manipLesson({ W: 320, H: RY + KMAX * RH + 40, aria: "tuiles rangées en rectangle",
         note: "Glisse la poignée rouge vers le bas ou vers le haut (ou flèches du clavier) : les tuiles se rangent en rangées égales.",
         init: () => ({ k: 1 }),

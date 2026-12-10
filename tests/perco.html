@@ -170,11 +170,20 @@ for (const [c, id] of Object.entries(LINK)) if (!(REF_CO.q[c] || []).some((s) =>
     for (let s = 1; s <= 400; s++) { const q = Engine.build("litequiv", 2, s); if (q.ctx !== "intrus") continue; ni++;
       const m = q.sol.match(/se développent en \\\((.*?)\\\)\. L'intrus est \\\((.*?)\\\)/); if (!m) { fail(q.code + " corrigé illisible : " + q.sol.slice(0, 100)); continue; }
       const Fd = P(m[1]), I = P(m[2]); if (Expr.equivalent(Fd, I)) fail(q.code + " l'intrus " + m[2] + " est équivalent à " + m[1]);
+      const props = q.q.split(/<br><b>\d+\)<\/b>&nbsp; /).slice(1).map((x) => x.replace(/<br>Tape.*$/, "").replace(/^\s*\\\(|\\\)\s*$/g, ""));
+      if (props.length !== 4) fail(q.code + " " + props.length + " propositions au lieu de 4");
+      for (const e of props) if (e !== m[2]) { try { if (!Expr.equivalent(P(e), Fd)) fail(q.code + " « " + e + " » n'est pas équivalente à " + m[1]); } catch (er) { fail(q.code + " proposition illisible " + e); } }
       const e = q.sol.match(/pour \\\(x = (-?\d+)\\\), elle vaut \\\((-?\d+)\\\) et les autres \\\((-?\d+)\\\)/);
       if (/essaie|pour \\\(x =/.test(q.sol) && !e) fail(q.code + " essai conseillé sans les deux valeurs : " + q.sol.slice(-120));
       if (e) { const t = +e[1], A = Expr.evaluate(I, { x: t }), B = Expr.evaluate(Fd, { x: t });
         if (A === B || A !== +e[2] || B !== +e[3]) fail(q.code + " essai x = " + t + " : " + e[2] + " contre " + e[3] + " (calcul : " + A + " et " + B + ")"); } }
-    if (ni < 30) fail("litequiv N2 intrus tiré " + ni + " fois seulement"); else out.push("litequiv N2 intrus : " + ni + " tirages contrôlés (intrus, contre-exemple)"); } }
+    if (ni < 30) fail("litequiv N2 intrus tiré " + ni + " fois seulement"); else out.push("litequiv N2 intrus : " + ni + " tirages contrôlés (intrus, contre-exemple)"); }
+  /* 10.12 (lecture critique ch. 5, n° 3) : une réponse de comptage n'a pas de message générique (« pas le signe » pour −3) ;
+     n° 9 : litinterp « sens-age » n'est plus la lecture directe d'une somme de deux lettres (niveau 9e). */
+  { let nc = 0; for (const [id, d, re] of [["litequiv", 2, /^compte-carre$/], ["litequiv", 3, /^compte-carre3$/], ["litinterp", 3, /^compte-justes-/]]) for (let s = 1; s <= 200; s++) { const q = Engine.build(id, d, s); if (!re.test(q.ctx)) continue; nc++;
+      if (!q.compte) fail(q.code + " comptage sans q.compte"); const m = diagnose(q, String(-q.spec.value)); if (m && /signe/.test(m)) fail(q.code + " « " + -q.spec.value + " » → " + m); }
+    if (nc < 20) fail("comptages tirés " + nc + " fois seulement");
+    for (let s = 1; s <= 300; s++) { const q = Engine.build("litinterp", 1, s); if (q.ctx !== "sens-age") continue; if (/représente l'expression \\\(n \+ m\\\)/.test(q.q)) fail(q.code + " sens-age : n + m (niveau 9e)"); if (!/\(|- \d?n/.test(q.q.split("?")[0])) fail(q.code + " sens-age sans parenthèse ni écart : " + q.q.slice(0, 120)); } } }
 out.unshift(bad ? bad + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
 </script>
