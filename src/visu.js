@@ -71,6 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -86,6 +87,8 @@ Object.assign(VISU.lesson, { progcalc: "tuyaux", uaire: "unites", uvol: "unites"
 // 10.12 (lecture critique ch. 5 de 11e, n° 7) : les tuyaux (même sortie pour tous les x, contre-exemple) servent l'équivalence
 // d'expressions (litequiv, 11e) ; ils ne préparaient ni la substitution (valnum) ni la réduction (reduire) : déplacés.
 Object.assign(VISU.lesson, { litequiv: "tuyaux" });
+// 10.12 (lot 9) : interpréter une expression littérale (litinterp : 11e CO, Collège, MP ; pas en France) : les allumettes
+VISU.lesson.litinterp = "allumettes";
 // 06.12 soir (lot 6, « déjà couverts », vérifiés contre les défis : aucune valeur des défis à l'écran) : nombres périodiques (fracper : 9e)
 // = roue des restes ; espérance (varalea : 4e Collège, 1re France) = point d'équilibre (cubes = effectifs)
 Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
@@ -6741,4 +6744,106 @@ VISU._h = (() => {
     Object.assign(ctl, { setX, mul, eq }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { parasite });
+  VISU._h8 = { seg, pt, rep, courbe }; // 10.12 : outils repris par le lot 9
+})();
+
+// ---------- 10.12 (/app, lot 9 : « tu nous fais des petites visu ? ») : trous de 11e (calcul littéral, Pythagore dans
+// l'espace) et de 1re Collège (argumenter, équations irrationnelles) ; inventaire : tools/visualisations.md, lot 9. Mêmes
+// règles : l'élève MANIPULE ; une phrase-titre ; aucune règle CSS (styles en ligne) ; jamais les valeurs du Devine ni des
+// défis de la leçon ; cercle de toucher 18 px (poig) ; aucun <span> dans un texte de SVG.
+(() => {
+  const { nb } = VISU._h;
+  const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
+  const { seg, pt, rep, courbe } = VISU._h8;
+  const BOIS = "#b9793a", ORF = "#a06d00";
+
+  // ---------- L9-1. Interpréter une expression : les allumettes (litinterp : 11e CO, Collège, MP) ----------
+  // Motifs de n carrés (ou n triangles) en ligne. L'élève règle n et touche les morceaux de l'expression : chaque morceau
+  // s'allume sur la figure (3n = les 3 allumettes qu'ajoute chaque carré, + 1 = la toute première). Deuxième lecture :
+  // 4n − (n − 1) (chaque carré compté entier, les murs partagés comptés deux fois). Jamais le taxi 2,5k + 6 ni n(n + 1)
+  // des défis, ni le rectangle L · l du Devine.
+  const MOTIFS = {
+    c: { nom: "carrés", un: "carré", k: 3, lec: [["3n", "+ 1"], ["4n", "− (n − 1)"]], tout: 4 },
+    t: { nom: "triangles", un: "triangle", k: 2, lec: [["2n", "+ 1"], ["3n", "− (n − 1)"]], tout: 3 },
+  };
+  const allumettes = (box) => {
+    const B = 100, SZ = { c: [34, 18], t: [56, 24] }; // côté et départ (px) : les figures grandissent vers la droite
+    const st = { m: "c", lec: 0, n: 4, on: { a: false, b: false }, vusN: new Set([4]), vusP: new Set() };
+    box.innerHTML = `<p class="vz-sens">Une expression se lit sur la figure : chaque morceau compte un groupe d'allumettes.</p>
+      ${modes("vz-m", "motif", [["c", "Carrés"], ["t", "Triangles"]], st.m)}
+      <svg class="fig vz-fig" viewBox="0 0 320 130" role="img" aria-label="allumettes formant des carrés ou des triangles en ligne"></svg>
+      ${range("vz-n", "Nombre n de figures", 1, 8, 1, st.n)}
+      <div class="seg vz-lec" role="group" aria-label="lecture"></div>
+      <div class="seg vz-part" role="group" aria-label="morceaux de l'expression à allumer"></div>
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), inN = box.querySelector(".vz-n input");
+    const M = () => MOTIFS[st.m];
+    // allumettes : { p, q, g } (g = numéro de la figure qui l'ajoute, 0 = la première), mur = partagée avec la figure suivante
+    const liste = () => {
+      const n = st.n, A = [], [S, X0] = SZ[st.m];
+      if (st.m === "c") {
+        A.push({ p: [X0, B], q: [X0, B - S], g: 0 });
+        for (let k = 1; k <= n; k++) { const x = X0 + (k - 1) * S;
+          A.push({ p: [x, B - S], q: [x + S, B - S], g: k }, { p: [x, B], q: [x + S, B], g: k }, { p: [x + S, B], q: [x + S, B - S], g: k, mur: k < n }); }
+      } else {
+        const b = (i) => [X0 + i * S, B], t = (i) => [X0 + S / 2 + i * S, B - S * 0.87];
+        A.push({ p: b(0), q: t(0), g: 0 });
+        for (let k = 1; k <= n; k++) { const j = Math.floor((k - 1) / 2);
+          if (k % 2) A.push({ p: b(j), q: b(j + 1), g: k }, { p: b(j + 1), q: t(j), g: k, mur: k < n });
+          else A.push({ p: t(j), q: t(j + 1), g: k }, { p: t(j + 1), q: b(j + 1), g: k, mur: k < n }); }
+      }
+      return A;
+    };
+    const ctl = { st, kind: "allumettes", MOTIFS, liste };
+    const boutons = () => {
+      const L = M().lec;
+      box.querySelector(".vz-lec").innerHTML = L.map((e, i) => `<button type="button" data-m="${i}" aria-pressed="${i === st.lec}">${e.join(" ")}</button>`).join("");
+      box.querySelector(".vz-part").innerHTML = ["a", "b"].map((k, i) => `<button type="button" data-m="${k}" aria-pressed="${st.on[k]}">Allumer « ${L[st.lec][i]} »</button>`).join("");
+      segOn(box, ".vz-lec", (i) => lecture(+i));
+      box.querySelectorAll(".vz-part button").forEach((b) => (b.onclick = () => part(b.dataset.m)));
+    };
+    const draw = () => {
+      const Z = M(), n = st.n, A = liste(), [S, X0] = SZ[st.m], h = S * 0.87; let g = "";
+      const col = (a) => {
+        if (st.lec === 0) { if (st.on.b && a.g === 0) return BLEU; if (st.on.a && a.g > 0) return a.g % 2 ? OR : ORF; }
+        else { if (st.on.b && a.mur) return ROUGE; if (st.on.a) return a.g % 2 || a.g === 0 ? OR : ORF; }
+        return BOIS;
+      };
+      A.forEach((a) => {
+        const c = col(a), dx = a.q[0] - a.p[0], dy = a.q[1] - a.p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+        const p = [a.p[0] + ux * 2.5, a.p[1] + uy * 2.5], q = [a.q[0] - ux * 2.5, a.q[1] - uy * 2.5];
+        g += `<g class="vz-al">${seg(p, q, c, 4.2)}<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.1" style="fill:${c === BOIS ? ROUGE : c}"/></g>`;
+        // deuxième lecture : un mur partagé est compté deux fois (double trait)
+        if (st.lec === 1 && st.on.b && a.mur) g += seg([p[0] + 5, p[1]], [q[0] + 5, q[1]], ROUGE, 1.6, "3 3");
+      });
+      // numéros des figures (première lecture : chaque figure apporte k allumettes)
+      if (st.on.a) for (let k = 1; k <= n; k++) { const j = Math.floor((k - 1) / 2);
+        const [xc, yc] = st.m === "c" ? [X0 + (k - 0.5) * S, B - S / 2] : k % 2 ? [X0 + j * S + S / 2, B - h / 3] : [X0 + S + j * S, B - (2 * h) / 3];
+        g += TC(xc, yc + 4, String(k), 11, "var(--ink-soft)", 700); }
+      g += TC(160, 122, n + " " + (n > 1 ? Z.nom : Z.un) + " · " + A.length + " allumettes", 11, "var(--ink)", 700);
+      svg.innerHTML = g; svg.setAttribute("viewBox", st.m === "c" ? "0 52 320 80" : "0 40 320 92"); // pas de vide au-dessus des carrés
+      const L = Z.lec[st.lec], tot = st.lec === 0 ? Z.k * n + 1 : Z.tout * n - (n - 1);
+      let txt = `<div><b>${L.join(" ")}</b> avec n = ${n} : ${st.lec === 0 ? `${Z.k} · ${n} + 1` : `${Z.tout} · ${n} − (${n} − 1)`} = <b class="vz-v">${tot}</b> ; sur la figure : ${A.length} allumettes</div>`;
+      if (st.lec === 0) {
+        if (st.on.a) txt += `<div class="small"><b style="color:${ORF}">${L[0]}</b> : chaque ${Z.un} ajouté apporte ${Z.k} allumettes (le coefficient ${Z.k}) ; ${n} ${Z.nom} → ${Z.k} · ${n} = ${Z.k * n}.</div>`;
+        if (st.on.b) txt += `<div class="small"><b style="color:${BLEU}">+ 1</b> : la toute première allumette, à gauche, comptée une seule fois, quel que soit n (la part fixe).</div>`;
+      } else {
+        if (st.on.a) txt += `<div class="small"><b style="color:${ORF}">${L[0]}</b> : on compte chaque ${Z.un} en entier, ${Z.tout} allumettes ; ${n} ${Z.nom} → ${Z.tout * n}.</div>`;
+        if (st.on.b) txt += `<div class="small"><b style="color:${ROUGE}">− (n − 1)</b> : les ${n - 1} allumettes partagées par deux ${Z.nom} voisins ont été comptées deux fois ; on les retire une fois.</div>`;
+      }
+      const fin = st.vusN.size >= 3 && st.vusP.size >= 3;
+      txt += fin ? `<div class="small vz-fin"><b>Le coefficient dit ce qu'ajoute chaque ${Z.un} (n augmente de 1 → ${Z.k} allumettes de plus) ; le terme seul est une part fixe, comptée une fois. Deux lectures de la même figure donnent deux expressions équivalentes : ${Z.lec[0].join(" ")} = ${Z.lec[1].join(" ")}.</b></div>`
+        : `<div class="small muted">Allume chaque morceau, dans les deux lectures, et change n : qu'est-ce qui reste pareil ?</div>`;
+      out.innerHTML = txt;
+      if (+inN.value !== st.n) inN.value = st.n;
+    };
+    const setN = (v) => { st.n = cl(Math.round(+v), 1, 8); st.vusN.add(st.n); draw(); };
+    const part = (k, on) => { st.on[k] = on === undefined ? !st.on[k] : !!on; if (st.on[k]) st.vusP.add(st.lec + k); presse(box, ".vz-part", ""); box.querySelectorAll(".vz-part button").forEach((b) => b.setAttribute("aria-pressed", String(st.on[b.dataset.m]))); draw(); };
+    const lecture = (i) => { st.lec = i; st.on = { a: false, b: false }; boutons(); draw(); };
+    const motif = (m) => { st.m = m; presse(box, ".vz-m", m); st.on = { a: false, b: false }; boutons(); draw(); };
+    segOn(box, ".vz-m", motif); inN.addEventListener("input", () => setN(inN.value));
+    Object.assign(ctl, { setN, part, lecture, motif, nAl: () => box.querySelectorAll("svg .vz-al").length });
+    boutons(); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { allumettes });
 })();
