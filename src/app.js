@@ -1873,7 +1873,7 @@ const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && p
 /* 10.12 (commentaires de l'enseignant sur pow9 en 2nde et structexpr en Tle : « difficulté 3 ?? » ; décision du soir) : les
    gemmes disent le niveau DANS la notion ; pour une notion d'une année précédente (hors notion reprise au programme de
    l'année), elles trompaient (3 gemmes sur un calcul de 5e servi en 2nde) → « Rappel de 5e » à la place. */
-const rappelDe = (n) => { const pf = state.profile, pl = n && placeOf(n, pf); if (!pl || pl[0] >= pf.grade || Engine.reprise(pf, n)) return "";
+const rappelDe = (n) => { const pf = state && state.profile, pl = n && pf && placeOf(n, pf); /* sans profil (lien #q-…, test) : gemmes */ if (!pl || pl[0] >= pf.grade || Engine.reprise(pf, n)) return "";
   const g = gradeName({ system: pf.system, grade: pl[0] }).replace(/ \(.*\)$/, ""); return `<span class="rappelde" title="notion d'une année précédente">Rappel${g ? " de " + g : ""}</span>`; };
 const pasVu = (id) => { if (!Engine.nowActive(state) || !nowOwn(id)) return false; const c = nowChapters(), k = (x) => c.findIndex((h) => h.ids.includes(x)), i = k(id); return i >= 0 && i > Math.max(...state.now.ids.map(k)); };
 function nowPickIds(ch) {

@@ -432,7 +432,7 @@
     return graph(o) + out;
   };
   const LOGT = [[32, 5], [0.125, -3], [Math.SQRT2, 0.5]];
-  const VA = [-2, -1], VB = [3, 3];
+  const VA = [-3, -2], VB = [3, 3]; /* 10.12 (planche figures) : A(−2 ; −1) collé à la graduation « −2 » de l'axe → A(−3 ; −2), abscisses impaires non graduées */
   const vT = (x, y) => "(" + nb(x) + " ; " + nb(y) + ")";
 
   Object.assign(ACTIVE, {
@@ -493,7 +493,7 @@
     vecteurs: {
       predict: { q: "A(1 ; 2) et B(4 ; 6). Le vecteur AB a pour composantes…", choices: ["(3 ; 4)", "(5 ; 8)", "(−3 ; −4)"], good: 0,
         why: "Arrivée moins départ : 4 − 1 = 3 et 6 − 2 = 4. Le vecteur dit « avance de 3, monte de 4 ». (5 ; 8) est la somme des coordonnées ; (−3 ; −4) est le vecteur BA." },
-      defis: ["Règle les composantes du vecteur \\(\\vec{u}\\) pour qu'il aille de A(−2 ; −1) à B(3 ; 3).", "Produit scalaire : \\(\\vec{u} \\cdot \\vec{v} = x x' + y y'\\). Règle \\(\\vec{u}\\) perpendiculaire à \\(\\vec{v} = (2 \\, ; 3)\\) (produit scalaire nul), de norme \\(\\sqrt{13}\\).", "\\(\\vec{a} = (1 \\, ; 3)\\) et \\(\\vec{b} = (4 \\, ; 1)\\). Règle \\(\\vec{u} = 2\\vec{a} - \\vec{b}\\)."],
+      defis: ["Règle les composantes du vecteur \\(\\vec{u}\\) pour qu'il aille de A(−3 ; −2) à B(3 ; 3).", "Produit scalaire : \\(\\vec{u} \\cdot \\vec{v} = x x' + y y'\\). Règle \\(\\vec{u}\\) perpendiculaire à \\(\\vec{v} = (2 \\, ; 3)\\) (produit scalaire nul), de norme \\(\\sqrt{13}\\).", "\\(\\vec{a} = (1 \\, ; 3)\\) et \\(\\vec{b} = (4 \\, ; 1)\\). Règle \\(\\vec{u} = 2\\vec{a} - \\vec{b}\\)."],
       play: slide({
         ctl: () => [{ k: "x", lab: "1re composante (horizontale)", min: -6, max: 6 }, { k: "y", lab: "2e composante (verticale)", min: -6, max: 6 }],
         init: (s) => [{ x: 1, y: 2 }, { x: 2, y: 1 }, { x: 1, y: 1 }][s],
@@ -503,7 +503,7 @@
           if (s === 2) o.arrows.push([0, 0, 1, 3, "f-accent"], [0, 0, 4, 1, "f-line"], [0, 0, st.x, st.y, "f-blue"]);
           return graph(o) + (s ? plain('<span class="small">' + (s === 1 ? "en rouge v = (2 ; 3)" : "en rouge a = (1 ; 3), en noir b = (4 ; 1)") + ", en bleu u</span>") : ""); },
         out: (st, s) => "u = <b>" + vT(st.x, st.y) + "</b>" + (s === 0 ? " ; extrémité " + vT(VA[0] + st.x, VA[1] + st.y) : "") + (s === 1 ? "<br>u · v = " + nb(st.x) + " · 2 + " + (st.y < 0 ? "(" + nb(st.y) + ")" : nb(st.y)) + " · 3 = <b>" + nb(2 * st.x + 3 * st.y) + "</b> ; norme √(" + nb(st.x) + "² + " + (st.y < 0 ? "(" + nb(st.y) + ")" : nb(st.y)) + "²) = √" + (st.x * st.x + st.y * st.y) : ""),
-        goal: [(st) => (st.x === 5 && st.y === 4 ? "AB = (3 − (−2) ; 3 − (−1)) = (5 ; 4) : arrivée moins départ." : ""),
+        goal: [(st) => (st.x === 6 && st.y === 5 ? "AB = (3 − (−3) ; 3 − (−2)) = (6 ; 5) : arrivée moins départ." : ""),
           (st) => (2 * st.x + 3 * st.y === 0 && st.x * st.x + st.y * st.y === 13 ? "u = " + vT(st.x, st.y) + " : 2 · " + (st.x < 0 ? "(" + nb(st.x) + ")" : nb(st.x)) + " + 3 · " + (st.y < 0 ? "(" + nb(st.y) + ")" : nb(st.y)) + " = 0 et √(9 + 4) = √13. On échange les composantes et on change un signe." : ""),
           (st) => (st.x === -2 && st.y === 5 ? "2a = (2 ; 6), puis 2a − b = (2 − 4 ; 6 − 1) = (−2 ; 5) : composante par composante." : "")],
         miss: (st, s) => (s === 1 && 2 * st.x + 3 * st.y === 0 ? "Perpendiculaire (produit scalaire nul), mais la norme n'est pas √13." : s === 1 && st.x * st.x + st.y * st.y === 13 ? "Bonne norme, mais le produit scalaire n'est pas nul." : ""),

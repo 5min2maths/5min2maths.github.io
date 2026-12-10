@@ -8,6 +8,19 @@ Dernière mise à jour : 10.12.2026 (agent /contenu, lignes « bientôt » de Fr
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 10.12 soir — SESSION PRINCIPALE : planche figures, Rappel de Ne, lecteur critique, décisions
+**Fait** : planche des figures du jour (59 figures, ~/Projets/5min2maths-presentation/controle/figures_10-12/, à valider avant la
+publication de vendredi) ; volcomp cube percé « r = 3 cm » (ec715ea) ; isom niveau 3 : l'axe x = c entre dans le cadre (a6abf8e) ;
+**« Rappel de 5e » à la place des gemmes** pour une notion d'une année précédente, hors notion reprise au programme (c7d307c,
+commentaires pow9 2nde et structexpr Tle, test dans france.html). Lecteur critique : la machine démarre après 6 h 40 (rien depuis
+le 07.12) → garde « un essai par jour » dans le script (c7d60d2) ; **ligne de cron horaire 7 h–20 h à ajouter par l'enseignant**
+(refusée à Claude par les permissions) ; lecture du 10.12 (11e ch. 5 Calcul littéral, 2 graves) lancée à la main → agent /contenu de nuit.
+**Décisions de l'enseignant (10.12 soir, « ok pour tes reco »)** : (1) Rappel de Ne, fait ; (2) lignes au programme marquées
+« au-delà » → `@notion*` (les 11 lignes de 1re Collège, spec_1c.py) ; système 2×2 de 2nde reste au-delà (`@droitesinter` sans étoile, hors texte 2026, pas montré aux élèves) ; (3) plafonds de poids fixés au
+gel du 20.12, pas avant ; (4) cron de rattrapage du lecteur critique.
+**Reste à faire** : régénérer src/jesais.js (spec_1c.py étoilé, après la suite) ; vecteurs leçon (« −2 » collé au point A) ; symax-3 rectangle pas à l'échelle ;
+volumes.py + jesais.py sur master après les fusions du 10.12 si pas encore fait.
+
 ## 10.12 — /contenu LIGNES « BIENTÔT » DES CLASSES DE FRANCE (branche agent/contenu, non publiée, fusionnable) ; rapport `archive/contenu_bientot_fr_10-12.md`
 **Fait** : les 23 lignes « Je sais… » « bientôt » de France (6e 9, 2nde 7, 3e 3, Tle 2, 5e 1, 4e 1) traitées ; **plus aucune ligne
 « bientôt » en France**. 20 par formes nouvelles (src/fr_act.js, blocs français seulement) : 6e double / tiers / quart, « n fois
