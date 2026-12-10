@@ -71,7 +71,7 @@ const VISU = (() => {
       apotheme: "Pyramide : le triangle rectangle caché", /* 06.12, lot 5 */ signe: "Le signe d'une parabole : au-dessus ou au-dessous de l'axe", hauteur: "Hauteur et Euclide : un carré et un rectangle de même aire", fantome: "Taux de variation moyen : la voiture fantôme", zones: "Système d'inéquations : là où les deux zones se recouvrent", verticale: "Graphe d'une fonction : la règle verticale", horizontale: "Équations trigonométriques : deux points par tour", hyperbole: "Fonction inverse : le rectangle qui garde son aire", reunion: "« A ou B » : le milieu compté deux fois", diagonales: "Quadrilatères : ce sont les diagonales qui décident", camembert: "Diagramme circulaire : des parts de 360°", hauteurs: "Les trois hauteurs : une seule aire", compas: "Cercle et disque : le compas", regleh: "Injective : la règle horizontale", kashi: "Triangle quelconque : la charnière", deroule: "Aire latérale : le prisme et le cylindre déroulés", pizza: "Polygone régulier : les parts de pizza", champ: "Équation différentielle : suivre le courant", pythcercle: "Équation du cercle : Pythagore du point qui tourne", lagrange: "Lagrange : la tangente parallèle à la corde", /* 06.12 soir, lot 6 */
       inscrit: "Angle inscrit : la moitié de l'angle au centre", /* 06.12 soir, lot 7 */ diviseurs: "Diviseurs : ranger les carrés en rectangles", ensembles: "Ensembles de nombres : ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ", carre: "Compléter le carré : le coin qui manque", cone: "Le cône déroulé : une part de disque", trigsim: "Trigonométrie : agrandir le triangle, les rapports restent", boite: "Boîte à moustaches : déplacer les valeurs",
       images: "Une image, combien de préimages ?", /* 09.12, lot 8 */ domaine: "Domaine : la machine qui casse", barres: "Mettre en équation : le modèle en barres", oignon: "Transformer une formule : éplucher l'oignon", horaire: "Vitesse : la pente du graphe distance-temps", densite: "Masse volumique : la pente de chaque matière", intersection: "Parabole et droite : combien de points communs", parasite: "Équation rationnelle : la solution parasite",
-      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale", patates: "Si P, alors Q : la patate dans la patate", branche: "Équation avec racine : la branche cachée",
+      allumettes: "Lire une expression : les allumettes", /* 10.12, lot 9 */ niveler: "Démontrer : un rangement qui marche pour tous les n", semblables: "Réduire : les tuiles qui grandissent ensemble", diagpave: "Pythagore dans le pavé : la grande diagonale", patates: "Si P, alors Q : la patate dans la patate", branche: "Équation avec racine : la branche cachée", membres: "Aucune ou toutes les solutions : deux droites",
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
   };
@@ -207,6 +207,8 @@ VISU.lesson.droitesrem = "gravite";
 VISU.lesson.implication = "patates";
 // 10.12 (lot 9) : équations irrationnelles (eqirr : 1re Collège ; pas en France) : élever au carré réveille la branche cachée
 VISU.lesson.eqirr = "branche";
+// 10.12 (lot 9) : équations impossibles ou indéterminées (eqspec : 1re Collège ; pas en France) : chaque membre est une droite
+VISU.lesson.eqspec = "membres";
 // 06.12 (lot 5) : inéquations du 2e degré (ineq2 : 1re Collège, 1re France) : le signe de la parabole
 VISU.lesson.ineq2 = "signe";
 // 06.12 (lot 5) : théorèmes d'Euclide et de la hauteur (euclide : 1re Collège), en aires
@@ -7178,4 +7180,51 @@ VISU._h = (() => {
     Object.assign(ctl, { setX, carre, eq }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { branche });
+  // ---------- L9-7. Équations impossibles ou indéterminées : chaque membre est une droite (eqspec : 1re Collège, MP) ----------
+  // Membre de gauche fixe 2(x − 1) + 1 = 2x − 1 ; membre de droite mx + p réglé par l'élève (curseurs). Les droites se croisent :
+  // une solution ; parallèles : l'écart reste le même partout, aucune solution (0x = p + 1) ; confondues : tout x convient
+  // (0x = 0). Jamais 3x + 1 = 3x + 4 (Devine), 2x + 3 = 2x + 5, 3(x + 1) = 3x + 3, 4x + 1 = x + 1 (défis) : le membre de gauche
+  // 2x − 1 ne figure dans aucun.
+  const membres = (box) => {
+    const X = (x) => 160 + x * 26, Y = (y) => 108 - y * 13, x0 = -5.5, x1 = 5.5, ym = 7.6;
+    const st = { m: 1, p: 2, vus: new Set() };
+    box.innerHTML = `<p class="vz-sens">Chaque membre d'une équation est une droite : la solution est là où elles se croisent.</p>
+      <svg class="fig vz-fig" viewBox="0 0 320 214" role="img" aria-label="les deux membres d'une équation du premier degré, dessinés comme deux droites"></svg>
+      ${range("vz-m", "Nombre devant x à droite (m)", -2, 4, 0.5, st.m)}${range("vz-p", "Nombre seul à droite (p)", -4, 4, 1, st.p)}
+      <div class="vz-out" aria-live="polite"></div>`;
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), im = box.querySelector(".vz-m input"), ip = box.querySelector(".vz-p input");
+    const G = (x) => 2 * x - 1, Dr = (x) => st.m * x + st.p;
+    const cas = () => (st.m !== 2 ? "une" : st.p === -1 ? "toutes" : "aucune");
+    const ctl = { st, kind: "membres", G, Dr, cas };
+    const ecr = (m, p) => { const a = m === 0 ? "" : (m === 1 ? "x" : m === -1 ? "−x" : nb(m, 2) + "x"), b = p === 0 ? "" : (p < 0 ? " − " + nb(-p, 0) : (a ? " + " : "") + nb(p, 0)); return (a + b) || "0"; };
+    ctl.ecr = ecr;
+    const draw = () => {
+      let g = "";
+      for (let x = -5; x <= 5; x++) g += seg([X(x), Y(-7.6)], [X(x), Y(ym)], "var(--line, #dde3ea)", 0.7);
+      for (let y = -7; y <= 7; y++) g += seg([X(x0), Y(y)], [X(x1), Y(y)], "var(--line, #dde3ea)", 0.7);
+      g += seg([X(x0), Y(0)], [X(x1), Y(0)], "var(--ink)", 1.3) + seg([X(0), Y(-7.6)], [X(0), Y(ym)], "var(--ink)", 1.3);
+      for (let x = -4; x <= 4; x += 2) if (x) g += TC(X(x), Y(0) + 13, nb(x, 0), 9.5, "var(--ink-soft)", 600);
+      const c = cas();
+      g += courbe(X, Y, Dr, OR, c === "toutes" ? 7 : 2.6, x0, x1, ym, "vz-dr") + courbe(X, Y, G, BLEU, 2.6, x0, x1, ym, "vz-ga");
+      if (c === "une") { const xs = (st.p + 1) / (2 - st.m), ys = G(xs); if (Math.abs(xs) <= 5.5 && Math.abs(ys) <= 7.6) g += pt([X(xs), Y(ys)], 5.5, VERT, "vz-pt") + seg([X(xs), Y(ys)], [X(xs), Y(0)], VERT, 1.6, "4 3"); }
+      if (c === "aucune") for (const x of [-3, 0, 3]) { const a = G(x), b = Dr(x); if (Math.max(Math.abs(a), Math.abs(b)) <= 7.6) g += seg([X(x), Y(a)], [X(x), Y(b)], ROUGE, 2, "", "vz-ecart"); }
+      const lg = "à gauche   2x − 1", ld = "à droite   " + ecr(st.m, st.p);
+      g += `<rect x="6" y="4" width="${Math.max(lg.length, ld.length) * 6.3 + 10}" height="34" rx="4" style="fill:#fff;opacity:.92"/>` + TC(12, 18, lg, 11, BLEU, 700, "start") + TC(12, 33, ld, 11, ORF, 700, "start");
+      svg.innerHTML = g;
+      const k = 2 - st.m, r = st.p + 1;
+      let txt = `<div><b>2(x − 1) + 1 = ${ecr(st.m, st.p)}</b></div><div class="small">On regroupe les x à gauche, les nombres à droite : <b>${k === 0 ? "0x" : ecr(k, 0)} = ${nb(r, 0)}</b></div>`;
+      txt += c === "une" ? `<div>Les droites se croisent une fois : <b class="vz-v" style="color:${VERT}">une solution, x = ${nb((st.p + 1) / (2 - st.m), 3)}</b></div>`
+        : c === "aucune" ? `<div>Même pente : les droites sont parallèles, l'écart vaut toujours ${nb(Math.abs(r), 0)}. <b class="vz-v" style="color:${ROUGE}">0x = ${nb(r, 0)} : aucune solution</b> (impossible).</div>`
+        : `<div>Les deux droites sont confondues : les membres sont égaux pour tout x. <b class="vz-v" style="color:${VERT}">0x = 0 : tous les nombres sont solutions</b> (indéterminée).</div>`;
+      st.vus.add(c);
+      txt += st.vus.size >= 3 ? `<div class="small vz-fin"><b>Quand les x disparaissent (0x = …), les deux membres ont la même pente : si les nombres seuls diffèrent, jamais égaux (aucune solution) ; s'ils sont égaux aussi, toujours égaux (une infinité).</b></div>`
+        : `<div class="small muted">Règle m et p : trouve des droites qui se croisent, des parallèles, puis des droites confondues.</div>`;
+      out.innerHTML = txt;
+      if (+im.value !== st.m) im.value = st.m; if (+ip.value !== st.p) ip.value = st.p;
+    };
+    const set = (m, p) => { if (m !== null && m !== undefined) st.m = cl(Math.round(+m * 2) / 2, -2, 4); if (p !== null && p !== undefined) st.p = cl(Math.round(+p), -4, 4); draw(); };
+    im.addEventListener("input", () => set(im.value)); ip.addEventListener("input", () => set(null, ip.value));
+    Object.assign(ctl, { set }); draw(); box.__visu = ctl; return ctl;
+  };
+  Object.assign(VISU, { membres });
 })();
