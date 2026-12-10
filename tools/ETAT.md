@@ -13,7 +13,7 @@ Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par 
 publication de vendredi) ; volcomp cube percé « r = 3 cm » (ec715ea) ; isom niveau 3 : l'axe x = c entre dans le cadre (a6abf8e) ;
 **« Rappel de 5e » à la place des gemmes** pour une notion d'une année précédente, hors notion reprise au programme (c7d307c,
 commentaires pow9 2nde et structexpr Tle, test dans france.html). Lecteur critique : la machine démarre après 6 h 40 (rien depuis
-le 07.12) → garde « un essai par jour » dans le script (c7d60d2) ; **ligne de cron horaire 7 h–20 h à ajouter par l'enseignant**
+le 07.12) → garde « un essai par jour » dans le script (c7d60d2) ; ligne de cron horaire 7 h–20 h ajoutée le 10.12 au soir
 (refusée à Claude par les permissions) ; lecture du 10.12 (11e ch. 5 Calcul littéral, 2 graves) lancée à la main → agent /contenu de nuit.
 **Décisions de l'enseignant (10.12 soir, « ok pour tes reco »)** : (1) Rappel de Ne, fait ; (2) lignes au programme marquées
 « au-delà » → `@notion*` (les 11 lignes de 1re Collège, spec_1c.py) ; système 2×2 de 2nde reste au-delà (`@droitesinter` sans étoile, hors texte 2026, pas montré aux élèves) ; (3) plafonds de poids fixés au
