@@ -615,5 +615,53 @@ const FIG = (() => {
     return svg(300, 180, g, "boule coupée par un plan");
   }
 
-  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
+  /* 10.12 (/contenu, « Je sais… » de 9e : représenter une fraction, reconnaître un développement) : figures sans la réponse.
+     fracArea : barre, quadrillage ou disque découpé en d parts égales, parts « on » coloriées (indices), jamais de fraction écrite ;
+     fracLine : droite graduée de 0 à u, d graduations par unité, entiers seuls étiquetés, points marqués par une lettre ;
+     nets : 2 à 4 développements (cases [colonne, ligne]) numérotés (1)…(4) ; netNum : un développement aux faces numérotées. */
+  function fracArea(kind, d, on, opt = {}) {
+    const S = new Set(on), st = ' style="stroke:var(--ink);stroke-width:1.3"';
+    let b = "";
+    if (kind === "disk") {
+      const cx = 170, cy = 78, r = 66, P = (k) => [cx + r * Math.sin((2 * Math.PI * k) / d), cy - r * Math.cos((2 * Math.PI * k) / d)];
+      for (let k = 0; k < d; k++) { const [x1, y1] = P(k), [x2, y2] = P(k + 1);
+        b += '<path d="M' + cx + "," + cy + " L" + f1(x1) + "," + f1(y1) + " A" + r + "," + r + " 0 0 1 " + f1(x2) + "," + f1(y2) + ' Z" class="' + (S.has(k) ? "f-fill" : "f-soft") + '"' + st + "/>"; }
+      return svg(340, 156, b, "disque découpé en " + d + " parts égales");
+    }
+    const rows = kind === "grid" ? opt.r || 2 : 1, cols = d / rows, cw = Math.min(280 / cols, 46), ch = kind === "grid" ? Math.min(120 / rows, cw) : 40, x0 = (340 - cols * cw) / 2, y0 = 12;
+    for (let k = 0; k < d; k++) { const x = x0 + (k % cols) * cw, y = y0 + Math.floor(k / cols) * ch;
+      b += '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(cw) + '" height="' + f1(ch) + '" class="' + (S.has(k) ? "f-fill" : "f-soft") + '"' + st + "/>"; }
+    return svg(340, y0 + rows * ch + 12, b, (kind === "grid" ? "quadrillage" : "bande") + " découpé en " + d + " parts égales");
+  }
+  function fracLine(u, d, marks) {
+    const x0 = 22, x1 = 318, X = (v) => x0 + (v / u) * (x1 - x0);
+    let b = L(x0 - 8, 60, x1 + 12, 60, "f-line", 'marker-end="url(#arr)"');
+    for (let k = 0; k <= u * d; k++) { const big = k % d === 0; b += L(f1(X(k / d)), big ? 50 : 54, f1(X(k / d)), big ? 70 : 66, "f-line"); if (big) b += t(f1(X(k / d)), 90, k / d, "f-txt f-tick", "middle", 13); }
+    (marks || []).forEach(([v, lab]) => { b += '<circle cx="' + f1(X(v)) + '" cy="60" r="5" class="f-dot"/>' + t(f1(X(v)), 40, lab, "f-accent f-txt", "middle", 15); });
+    return svg(340, 100, defs() + b, "droite graduée de 0 à " + u + ", " + d + " graduations par unité");
+  }
+  function nets(list) {
+    const cw = 170, chh = 96; let b = "";
+    list.forEach((cells, i) => { const ox = (i % 2) * cw, oy = Math.floor(i / 2) * chh, mx = Math.max(...cells.map((c) => c[0])) + 1, my = Math.max(...cells.map((c) => c[1])) + 1, z = Math.min(26, 140 / mx, 66 / my), dx = ox + 22 + (140 - mx * z) / 2, dy = oy + 20 + (66 - my * z) / 2;
+      b += t(ox + 12, oy + 18, "(" + (i + 1) + ")", "f-accent f-txt", "middle", 13);
+      cells.forEach(([x, y]) => { b += '<rect x="' + f1(dx + x * z) + '" y="' + f1(dy + y * z) + '" width="' + f1(z) + '" height="' + f1(z) + '" class="f-fill2"/>'; }); });
+    return svg(340, Math.ceil(list.length / 2) * chh + 4, b, list.length + " développements numérotés");
+  }
+  function netNum(cells, labels) {
+    const mx = Math.max(...cells.map((c) => c[0])) + 1, my = Math.max(...cells.map((c) => c[1])) + 1, z = Math.min(44, 300 / mx, 150 / my), dx = (340 - mx * z) / 2, dy = 10;
+    let b = "";
+    cells.forEach(([x, y], i) => { b += '<rect x="' + f1(dx + x * z) + '" y="' + f1(dy + y * z) + '" width="' + f1(z) + '" height="' + f1(z) + '" class="f-fill2"/>' + t(f1(dx + x * z + z / 2), f1(dy + y * z + z / 2 + 6), labels[i], "f-txt", "middle", 16); });
+    return svg(340, dy + my * z + 10, b, "développement d'un cube aux faces numérotées");
+  }
+  /* 10.12 (/contenu, « Je sais… » de 9e : axes et centre de symétrie d'une figure) : polygone ou lettre seuls, sans axe tracé. */
+  function symFig(kind) {
+    const P = { carre: [[110, 20], [230, 20], [230, 140], [110, 140]], rectangle: [[70, 35], [270, 35], [270, 125], [70, 125]], losange: [[170, 10], [260, 80], [170, 150], [80, 80]],
+      parallelogramme: [[100, 30], [280, 30], [240, 130], [60, 130]], isocele: [[170, 12], [240, 145], [100, 145]], trapeze: [[120, 30], [220, 30], [270, 130], [70, 130]],
+      cerfvolant: [[170, 10], [240, 60], [170, 150], [100, 60]] }[kind];
+    const reg = { equilateral: 3, pentagone: 5, hexagone: 6, octogone: 8, heptagone: 7 }[kind];
+    if (P || reg) { const pts = P || Array.from({ length: reg }, (_, k) => [170 + 72 * Math.cos(-Math.PI / 2 + (2 * Math.PI * k) / reg), (reg === 3 ? 100 : 82) + 72 * Math.sin(-Math.PI / 2 + (2 * Math.PI * k) / reg)]);
+      return svg(340, 160, '<polygon points="' + pts.map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="f-fill2"/>', "figure : " + kind); }
+    return svg(340, 160, t(170, 140, kind, "f-txt", "middle", 150).replace("<text", '<text style="font-family:Arial,Helvetica,sans-serif;font-weight:700"'), "lettre " + kind);
+  }
+  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt, fracArea, fracLine, nets, netNum, symFig };
 })();
