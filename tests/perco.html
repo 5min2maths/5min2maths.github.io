@@ -163,7 +163,18 @@ for (const [c, id] of Object.entries(LINK)) if (!(REF_CO.q[c] || []).some((s) =>
   for (const d of [2, 3]) for (let s = 1; s <= 200; s++) { const q = Engine.build("litequiv", d, s); if (!/^compte-carre/.test(q.ctx)) continue;
     const m = q.q.match(/égales à \\\((.*?)\\\) pour/), list = q.q.split("? ")[1].split(/\\\)\s*;\s*\\\(/).map((x) => x.replace(/^\s*\\\(|\\\)\s*$/g, "")); /* « ; » : espace insécable possible */
     const T = Expr.parse(m[1].replace(/\^\{?(\d)\}?/g, "^$1")); let n = 0; for (const e of list) { try { if (Expr.equivalent(Expr.parse(e.replace(/\^\{?(\d)\}?/g, "^$1")), T)) n++; } catch (er) { fail(q.code + " expression illisible " + e); } }
-    if (n !== q.spec.value) fail(q.code + " compte " + q.spec.value + " mais " + n + " expressions équivalentes : " + list.join(" ; ")); } }
+    if (n !== q.spec.value) fail(q.code + " compte " + q.spec.value + " mais " + n + " expressions équivalentes : " + list.join(" ; ")); }
+  /* 10.12 (lecture critique ch. 5, n° 2, grave) : intrus N2 : l'intrus n'est pas équivalent à la forme développée des autres,
+     et l'essai conseillé (« essaie x = t : A contre B ») est un vrai contre-exemple (A ≠ B, valeurs justes). */
+  { const P = (e) => Expr.parse(e.replace(/\^\{?(\d)\}?/g, "^$1")); let ni = 0;
+    for (let s = 1; s <= 400; s++) { const q = Engine.build("litequiv", 2, s); if (q.ctx !== "intrus") continue; ni++;
+      const m = q.sol.match(/se développent en \\\((.*?)\\\)\. L'intrus est \\\((.*?)\\\)/); if (!m) { fail(q.code + " corrigé illisible : " + q.sol.slice(0, 100)); continue; }
+      const Fd = P(m[1]), I = P(m[2]); if (Expr.equivalent(Fd, I)) fail(q.code + " l'intrus " + m[2] + " est équivalent à " + m[1]);
+      const e = q.sol.match(/pour \\\(x = (-?\d+)\\\), elle vaut \\\((-?\d+)\\\) et les autres \\\((-?\d+)\\\)/);
+      if (/essaie|pour \\\(x =/.test(q.sol) && !e) fail(q.code + " essai conseillé sans les deux valeurs : " + q.sol.slice(-120));
+      if (e) { const t = +e[1], A = Expr.evaluate(I, { x: t }), B = Expr.evaluate(Fd, { x: t });
+        if (A === B || A !== +e[2] || B !== +e[3]) fail(q.code + " essai x = " + t + " : " + e[2] + " contre " + e[3] + " (calcul : " + A + " et " + B + ")"); } }
+    if (ni < 30) fail("litequiv N2 intrus tiré " + ni + " fois seulement"); else out.push("litequiv N2 intrus : " + ni + " tirages contrôlés (intrus, contre-exemple)"); } }
 out.unshift(bad ? bad + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
 </script>
