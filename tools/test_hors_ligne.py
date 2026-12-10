@@ -105,6 +105,14 @@ async def scenario(port, url):
         h14 = await cdp.attendre("!window.__ancien && window.__packsAtStart && document.querySelector('#app .home-head') && state && state.profile && state.profile.grade === 14 ? 1 : null", 40)
         ch = val(await ev("(async () => { const a = chapOk(null) || !!ACTIVE.eqbic || typeof RICH.eqmp3 !== 'undefined'; await loadChap(['eqbic']); const b = !!ACTIVE.eqbic; await loadChap(null); return a + '|' + b + '|' + chapOk(null) + '|' + richChapter(['eqabs', 'eqbic']); })()"))
         ok(bool(h14) and ch == "false|true|true|eqmp3", "hors ligne : MP 3e, leçon active et banques RICH de la MP chargées à la demande depuis le cache (" + str(ch) + ")")
+        # 09.12 (/entretien, chapitres à la demande France) : hors ligne, élève de Tle française : socle depuis le cache, puis un
+        # chapitre différé (integrale, morceau fr12) et tous les chapitres (Jour J) depuis le cache du service worker
+        await ev("(() => { const s = Engine.newState({ system: 'FR', grade: 12, minutes: 5 }); Engine.autoInit(s); s.placed = true; s.tourDone = true; Store.save(s); sessionStorage.clear(); return 1; })()")
+        await ev("window.__ancien = 1, 1")
+        await cdp.call("Page.reload")
+        hfr = await cdp.attendre("!window.__ancien && window.__packsAtStart && document.querySelector('#app .home-head') && state && state.profile && state.profile.system === 'FR' && state.profile.grade === 12 ? 1 : null", 40)
+        ch = val(await ev("(async () => { const a = chapOk(['integrale']); await loadChap(['integrale']); const q = Engine.build('integrale', 2, 7, state.profile); await loadChap(null); return a + '|' + chapOk(['integrale']) + '|' + !!(q && q.q) + '|' + chapOk(null); })()"))
+        ok(bool(hfr) and ch == "false|true|true|true", "hors ligne : Tle France, chapitre différé (integrale) puis tous les chapitres depuis le cache (" + str(ch) + ")")
         # 04.12 (/app) : hors ligne, visualisation (paquet « v » à la demande) ouverte depuis le cache
         vz = val(await ev("(async () => { const a = typeof VISU.pyth; const d = document.createElement('div'); document.body.appendChild(d); VISU.mount(d, 'pyth'); await d.__visuP; const r = a + '|' + !!d.querySelector('svg'); d.remove(); return r; })()"))
         ok(vz == "undefined|true", "hors ligne : visualisation chargée à la demande depuis le cache (" + str(vz) + ")")

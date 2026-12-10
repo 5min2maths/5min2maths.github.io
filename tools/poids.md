@@ -507,3 +507,32 @@ Mesure (Ko gzip, tests/poids.html sur master fb198ee, mesurée le 09.12 par /app
 Trois notions de 11e (litecr, litinterp, litequiv : 11FA2.01, .04, .05, « Je sais… » sans question jusque-là) ajoutent
 ≈ 18 Ko gzip au chapitre Calcul littéral ; « tous chapitres vus » dépassait de 11 à 12 Ko (11e 1'476 > 1'465 ; 4e 1'900 > 1'888).
 Premier chargement inchangé (dans les plafonds). Plafonds relevés de LIT11_KO = 12 (tests/poids.html), MP et France inchangés.
+
+## Chapitres à la demande France (09.12, /entretien ; rapport tools/archive/entretien_chapitres_demande_fr_09-12.md)
+
+Morceaux fr3 (3e), fr10 (2nde), fr11 (1re), fr12 (Tle) de src/fr_act.js découpés par `tools/decoupe_fr.py` : tête (outils,
+L/T/C, au socle, exportés dans FRCH3 / FRCH10 / FRCH11 / FRCH12), chapitres (marques `// @chapitre`, registres des notions posés
+à la fin de chaque chapitre), morceaux d'outils au socle quand un chapitre se sert d'un outil d'un autre (l'outil refuse sinon),
+queue au socle (liens REF_FR, FR_HIDE, FR_SHOW, NOFR…). Ce qui touche au catalogue reste au socle (FR_SHOW[10] de 2nde ;
+notion autoea de 1re, FRX.reg). **6e, 5e, 4e non découpées** : fr5 lit TECH6 / COMPS6 au chargement, fr4 et fr3 choisissent la
+source d'une reprise par PRETFR4 / PRETFR5 au chargement (L4has, L5has) : un chapitre différé de 6e, 5e ou 4e changerait les
+questions des classes suivantes. Marge large (≥ 66 Ko).
+
+| Classe | Avant (09.12, master 6025080) | Après | Plafond | Reste | Tous chapitres vus | Chapitres |
+|---|---|---|---|---|---|---|
+| 6e | 1'298 | 1'299 | 1'670 | 371 | — | 0 |
+| 5e | 1'613 | 1'614 | 1'704 | 90 | — | 0 |
+| 4e | 1'668 | 1'668 | 1'735 | 67 | — | 0 |
+| 3e | 1'752 | **1'730** | 1'760 | 30 | 1'760 | 5 |
+| 2nde | 2'033 | **1'997** | 2'066 | 69 | 2'043 | 7 |
+| 1re | 2'009 | **1'988** | 2'056 | 68 | 2'017 | 7 |
+| Tle | 2'026 | **1'996** | 2'049 | 53 | 2'035 | 7 |
+| classes suisses | — | ± 0 (table K plus grande, table C en plages) | inchangés | 9e 6, 10e 4, MP 1re 8, MP 2e 8 | 3e Collège 1'784 / 1'784, 4e 1'900 / 1'900 (0,1 Ko) | — |
+
+Ko gzip, premier chargement d'un élève sans notion travaillée (tools/poids.py taille). « Tous chapitres vus » France : non
+plafonné (PLAFOND_TV_KO n'a pas de ligne France), sous le plafond du premier chargement (3e : 1'760 / 1'760, exact) :
+**à décider** (plafond « tous chapitres vus » France = mesure du 09.12 + 15 Ko, comme le Collège ?). Aucun plafond relevé.
+Premier essai à 40 chapitres France : « tous chapitres vus » de la 4e Collège à 1'901 > 1'900 (table K dans index.html, commune
+à toutes les classes, +0,6 Ko) ; d'où 26 chapitres, reprises de 3e au socle, et la table C du chargeur en plages (−0,25 Ko).
+**3e et 4e Collège « tous chapitres vus » sont à 0,1–0,5 Ko de leur plafond** : la prochaine fusion qui touche index.html ou leurs
+chapitres le dépassera.
