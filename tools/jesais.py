@@ -70,6 +70,7 @@ def build():
                 while h in ids: h = hashlib.sha1(h.encode()).hexdigest()[:5]
                 ids.add(h)
                 L.append([h, txt, " ".join(cs), st] + ([1] if plus else []))
+                FORMES.setdefault(key, []).append([ch, txt, f, st, rev, 1 if plus else 0])  # 10.12 : tableau de bord du must (tools/must.py)
                 if rev: n["rev"] += 1
                 else: n[st or "q"] += 1
             chs.append([ch, L, rev] if rev else [ch, L])
@@ -95,8 +96,12 @@ def render(out):
     return "".join(parts)
 
 
+FORMES = {}
+
+
 if __name__ == "__main__":
     out, stats = build()
+    (ROOT / "suivi").mkdir(exist_ok=True); (ROOT / "suivi" / "jesais_formes.json").write_text(json.dumps(FORMES, ensure_ascii=False), encoding="utf-8")
     txt = render(out)
     dst = ROOT / "src" / "jesais.js"
     if "--verif" in sys.argv:

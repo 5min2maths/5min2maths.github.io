@@ -24,6 +24,24 @@ diffs prêts dans `archive/propositions_difficulte_11-12/`.
 **À décider** : (1) grille contre règle ref_co (garder ≥ 3 techniques au N1, ou l'assouplir et appliquer les propositions) ;
 (2) sysgraph de 1re (formes partagées) ; (3) revoir la sonde (formules, décimaux).
 **Notions communes CH / FR où le choix compte pour les deux** : cart et droitesinter (2e Collège / 2nde FR : même découpage proposé, N1 = distance, milieu, intersection directe), absval, lectgraph, ensembles (1re / 2nde) ; écarts français repérés et laissés à l'agent des classes françaises : liste dans le rapport (§ Notions communes).
+Dernière mise à jour : 11.12.2026 nuit (agent /contenu, formes des « Je sais… » de 9e et 10e) ; avant : 10.12.2026 nuit (agent /contenu, lecture critique ch. 5 de 11e) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » de France) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » suisses) ; avant : 10.12.2026 (agent /entretien, allègement 3e–4e Collège, plafond France) ; avant : 09.12.2026 soir (agent /entretien, chapitres à la demande France) ; avant : 09.12.2026 (agent /contenu, 11FA2.01/.04/.05) ; avant : 09.12.2026 (agent /app, « Je sais… » dans l'app) ; avant : 09.12.2026 (agent /contenu, maquettes « Je sais… ») ; avant : 09.12.2026 (agent /app, « Ma progression ») ; avant : 09.12.2026 (agent /contenu, découpage des chapitres) ; avant : 08.12.2026 soir (agent /app, lot du 09.12) ; avant : 08.12.2026 soir (agent /contenu, faibles : diagnostic de la simulation) ; avant : 08.12.2026 soir (agent /app, commentaires du 08.12 : trigonométrie, filon) ; avant : 08.12.2026 soir (agent /contenu, niveau 2nde FR) ; avant : 08.12.2026 soir (agent /contenu, commentaires des testeurs et restes) ; avant : 08.12.2026 après-midi (agent /entretien, chapitres à la demande 2, minéraux fusionnés) ; avant : 08.12.2026 (agent /app, décisions de la 2e série) ; avant : 08.12.2026 (agent /entretien, chapitres à la demande) ; avant : 08.12.2026 (agent /contenu, compétences France collège) ; avant : 07.12.2026 nuit (agent /contenu, points 4–7) ; avant : 07.12.2026 soir (agent /entretien, découpage France par classe) ; avant : 07.12.2026 (agent /contenu, compétences suisses phase 1) ; avant : 07.12.2026 nuit (agent /entretien, poids France) ; avant : 07.12.2026 soir (agent /contenu, chantier moteur) ; avant : 07.12.2026 soir (agent /contenu, décisions collège FR) ; avant : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
+Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
+
+
+## 11.12 nuit — /contenu FORMES DES « JE SAIS… » DE 9e ET 10e (branche agent/contenu-formes, non publiée) ; rapport `archive/contenu_formes_9_10_11-12.md`
+**Fait** (critère 2 du must, ≥ 9 formes par ligne) : **9e 29/59 → 59/59** (0f98c57, ~80 formes nouvelles, src/riche_9.js + FORMES9) ;
+**10e 38/82 → 82/82** (593a013, ~165 formes nouvelles, src/riche_10.js + `LIENS10/FORMES10.update`, src/ref_co.js inchangé).
+N1 légers (formules, vrai/faux, choix), N3 inverses ; guide, pièges, corrigé, TECH pour chaque forme. tests/suisse_ref.js
+régénéré (9college puis 10college seulement). Pages vertes une à une ; sonde difficulte : accord moyen 9e 33/15/65 → 31/17/66 %,
+10e 44/9/79 → 44/13/75 % (baisses N1 = choix numérotés comptés en mots, faux signal connu).
+**Planches** : `controle/formes_9e_11-12/` et `formes_10e_11-12/` (aussi dans Dropbox), avis OK / À revoir par forme.
+**À décider** : marge de poids consommée (9e reste 9 Ko, 10e reste 11 Ko, aucun plafond relevé) ; propositions 9e/10e de
+agent/contenu à réessayer (les N1 légers devraient débloquer la règle ref_co) ; fusion : régénérer tests/suisse_ref.js.
+**Reste** : volumes.py + jesais.py sur master après fusion (lignes à 9–10 sensibles aux tirages, surtout disque).
+**Suite complète** (123 pages) : 4 échecs, 3 corrigés (corrige_valeur, defis9, revues_eleves, pages relancées vertes) ;
+**plusdefi 9e reste rouge** : graine fragile, pas une régression de contenu — l'élève simulé « moyen régulier » de 9e finit à
+tadj −300 et l'option ne change rien ; sur master, 5 graines sur 6 donnent déjà ce résultat (seule la graine 3 du test passe) ;
+mes formes ne font que déplacer la trajectoire aléatoire. À traiter par /entretien ou décision moteur (plusDefi au plancher).
 
 ## 10.12 soir — DIFFICULTÉ DES NIVEAUX : grille validée, sonde, chantier /contenu à lancer (11e, 1re Collège, 2nde FR d'abord)
 Commentaire important de l'enseignant (« ça me pose souvent question »). **Grille validée** : `tools/grille_difficulte.md`
@@ -36,6 +54,7 @@ litecr, demoalg, racprop) le **N3 est trop léger** (court, de tête, pas plus d
 les formes entre niveaux ou écrire des N1 directs / des N3 exigeants (problème inverse, énoncé à comprendre) ; ≥ 3 formes par
 niveau, niveau = plan d'études ; relancer la sonde avant / après ; planche de contrôle pour l'enseignant (modèle controle/difficulte_10-12/).
 Ne pas toucher à itemRating ni aux gemmes sans décision.
+**Priorité (enseignant, 10.12 au soir)** : « la difficulté, c'est le socle de la crédibilité d'entrée ; éviter absolument les impairs au lancement ». Après le lot 9 de visualisations, **les deux places d'agent vont à la difficulté** (11e → 1re Collège → 2nde FR → toutes les autres classes), plus d'autre développement d'ici là.
 
 ## 10.12 soir — SESSION PRINCIPALE : planche figures, Rappel de Ne, lecteur critique, décisions
 **Fait** : planche des figures du jour (59 figures, ~/Projets/5min2maths-presentation/controle/figures_10-12/, à valider avant la
