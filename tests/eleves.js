@@ -51,7 +51,7 @@
     state = Engine.newState({ ...prof, minutes: 5, ...(o.prof || {}) }); /* 06.12 : o.prof = clés de profil en plus (plusDefi, niv…) */ Engine.autoInit(state); state.placed = true;
     const elo0 = state.elo.r, A = ref(prof) + pr.gap, skill = {}, lastSeen = {};
     const sk = (id) => (skill[id] === undefined ? (skill[id] = A + (rnd() - 0.5) * 160) : skill[id]);
-    const R = { q: 0, ok1: 0, lv: [0, 0, 0, 0, 0], frustr: 0, sessions: 0, lessons: 0, easy: 0, remed: 0, eased: 0, old: 0, dk: 0, abandons: 0,
+    const R = { q: 0, ok1: 0, rs: 0, lv: [0, 0, 0, 0, 0], frustr: 0, sessions: 0, lessons: 0, easy: 0, remed: 0, eased: 0, old: 0, dk: 0, abandons: 0,
       err: [], perNotion: {}, maxFailRun: 0, secs: [], nowHits: 0, nowSlotsWeeks: 0, okW: [], firstHalf: [0, 0], lastHalf: [0, 0] };
     let nowIds = [];
     for (let w = 0; w < WEEKS; w++) {
@@ -115,7 +115,7 @@
           if (typeof ypAdd === "function") ypAdd(state, ypPoints(d, { solved, tries, partial, dontKnow: dk }, false));
           if (!dk) tried++; if (solved) solvedS++;
           skill[id] = sk(id) + (solved ? pr.learn * (tries === 1 ? 1 : 0.7) : pr.learn * 0.4);
-          R.q++; wk.q++; sessN++; answered++; R.lv[d]++; R.perNotion[id] = (R.perNotion[id] || 0) + 1;
+          R.q++; wk.q++; sessN++; answered++; R.lv[d]++; if (typeof itemRating === "function") R.rs += itemRating(state.profile, id, d); /* 10.12 : difficulté réelle servie (tests/plusdefi.html) */ R.perNotion[id] = (R.perNotion[id] || 0) + 1;
           if (!Engine.isRecent(state, id)) R.old++;
           if (nowIds.includes(id)) R.nowHits++;
           secs += d === 4 ? SEC.p4 : SEC[kind] || SEC.app; if (!ok1) secs += SEC.err;
@@ -134,7 +134,7 @@
     const N = Object.values(state.notions), pn = Object.values(R.perNotion);
     return { cl, pname: pname + (withNow ? "+classe" : ""), A: Math.round(A), elo0, elo: state.elo.r, q: R.q, sessions: R.sessions, ok1: R.q ? R.ok1 / R.q : 0,
       ok1a: R.firstHalf[0] ? R.firstHalf[1] / R.firstHalf[0] : 0, ok1b: R.lastHalf[0] ? R.lastHalf[1] / R.lastHalf[0] : 0,
-      lv: R.lv.slice(1), hi: R.q ? (R.lv[3] + R.lv[4]) / R.q : 0, frustr: R.frustr, abandons: R.abandons, lessons: R.lessons, easy: R.easy, remed: R.remed, eased: R.eased, old: R.old, dk: R.dk,
+      lv: R.lv.slice(1), hi: R.q ? (R.lv[3] + R.lv[4]) / R.q : 0, rat: R.q ? R.rs / R.q : 0, frustr: R.frustr, abandons: R.abandons, lessons: R.lessons, easy: R.easy, remed: R.remed, eased: R.eased, old: R.old, dk: R.dk,
       secAvg: R.secs.length ? Math.round(R.secs.reduce((a, b) => a + b, 0) / R.secs.length) : 0, secMax: Math.max(0, ...R.secs),
       notions: pn.length, qPerNotion: pn.length ? R.q / pn.length : 0, box3: N.filter((s) => s.box >= 3).length,
       nowPerWeek: withNow && R.nowSlotsWeeks ? R.nowHits / R.nowSlotsWeeks : null,

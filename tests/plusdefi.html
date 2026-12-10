@@ -67,7 +67,14 @@ window.ensurePacks = () => Promise.resolve();
       const lv = (st) => { const L = []; for (let g = 1; g <= 40; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(st)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return L; };
       const pOff = lv(off), pOn = lv(on);
       if (Math.max(...pOn) > 4) fails.push(cl + " : plan au-delà du niveau 4");
-      if (avg(pOff) < 3 && avg(pOn) <= avg(pOff) + 0.1) fails.push(cl + " : plan du jour pas plus haut (" + avg(pOff).toFixed(2) + " → " + avg(pOn).toFixed(2) + ")");
+      /* 10.12 (régression après les notions litecr / litinterp / litequiv) : on mesure la DIFFICULTÉ RÉELLE des items prévus
+         (itemRating, le Mathélo de l'item), pas le numéro de niveau : la cible relevée peut choisir une notion plus difficile
+         au niveau 1 plutôt qu'une notion facile au niveau 3 (1re : niveau moyen 1,96 → 1,69 mais difficulté 1'224 → 1'345).
+         Élève simulé en difficulté (struggling) : l'option est en pause, le plan doit être identique. */
+      const rt = (st) => { const L = []; for (let g = 1; g <= 40; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(st)), ["app", "app", "defi", "rev"])).forEach((e) => { const [id, d] = String(e).split("|"); L.push(itemRating(st.profile, id, +d || 1)); }); return L; };
+      if (Engine.struggling(off)) { if (pOn.join() !== pOff.join()) fails.push(cl + " : élève simulé en difficulté, l'option change encore le plan"); }
+      else { const r0 = avg(rt(off)), r1 = avg(rt(on)); log.push(cl + " : difficulté du plan " + Math.round(r0) + " → " + Math.round(r1) + " (niveau " + avg(pOff).toFixed(2) + " → " + avg(pOn).toFixed(2) + ")");
+        if (r1 < r0 + 40) fails.push(cl + " : plan du jour pas plus difficile (Mathélo des items " + Math.round(r0) + " → " + Math.round(r1) + ")"); }
       log.push(cl + " plan " + avg(pOff).toFixed(2) + " → " + avg(pOn).toFixed(2) + (avg(pOff) >= 3 ? " (déjà au plafond : non contrôlé)" : ""));
     }
     /* C. sans l'option, même graine → même parcours */
@@ -97,7 +104,11 @@ window.ensurePacks = () => Promise.resolve();
     }
     const f0 = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7 }), fd = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7, prof: { plusDefi: true } });
     log.push("fort sans " + SimEleves.line(f0)); log.push("fort avec " + SimEleves.line(fd));
-    if (fd.hi <= f0.hi) fails.push("fort : pas plus de niveaux 3–4 avec l'option (" + Math.round(f0.hi * 100) + " → " + Math.round(fd.hi * 100) + " %)");
+    /* 10.12 : difficulté réelle des questions servies (Mathélo moyen des items), plus la part des niveaux 3–4 */
+    /* seuil +10 : élève fort déjà près du plafond de niveaux de son année, l'option n'a que peu de marge (mesuré le 10.12 :
+       +32 avant les notions 11FA2, +15 après ; plan du jour d'un élève moyen : +60 à +120) */
+    if (fd.rat < f0.rat + 10) fails.push("fort : questions pas plus difficiles avec l'option (Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat) + ")");
+    log.push("fort : Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat));
   } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") : "ok plus de défi") + " (" + Math.round((_D.now() - t0) / 1000) + " s)\n" + log.join("\n");
 })();
