@@ -487,7 +487,7 @@ splash_boot = ('<div class="splash boot" aria-hidden="true"><div class="splash-r
 import sys as _sys0; _sys0.path.insert(0, str(ROOT / "tools")); from minijs import minify as _minify  # 07.12 soir (/entretien) : chargeur minifié comme les segments (commentaires retirés : −0,8 Ko gzip pour chaque classe)
 _ldr = loader % {"v": version, "S": len(SEG), "C": J_({c: plages(L) for c, L in SEGS_DE.items()}), "X": J_(XS), "U": J_(COMMUN), "Z": J_(ZS), "K": J_({str(i): " ".join(v) for i, v in KS.items()}), "mj": MJ}
 assert _ldr.startswith("<script>\n") and _ldr.endswith("</script>\n")
-docs_body = splash_boot + '<main id="app"></main>\n' + "<script>\n" + _minify(_ldr[len("<script>\n"):-len("</script>\n")]) + "</script>\n"
+docs_body = splash_boot + '<main id="app"></main>\n' + "<script>\n" + _minify(_ldr[len("<script>\n"):-len("</script>\n")], serre=False) + "</script>\n"
 (ROOT / "docs").mkdir(exist_ok=True)
 (ROOT / "docs" / "index.html").write_text(
     '<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'

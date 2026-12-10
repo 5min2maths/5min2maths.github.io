@@ -5,6 +5,10 @@ Retire les commentaires (// et /* */) et l'indentation / les espaces de fin de l
 gabarits `…${…}…` ni aux expressions régulières littérales. Les sauts de ligne sont TOUS gardés (une ligne vide reste
 une ligne vide) : les numéros de ligne des erreurs JavaScript (« app.js:1234 », tools/erreurs.py) restent ceux de la
 version non minifiée, et l'insertion automatique des points-virgules ne change pas. Rien n'est renommé.
+10.12 (/entretien, allègement ; tools/poids.md) : espaces SERRÉS (serre=True) : entre deux éléments, l'espace n'est gardé que
+si les coller changerait le code (_colle : deux mots, + +, - -, / / …) ; ailleurs (autour de = , ; : ( ) { } ? + …) il est
+retiré. Environ −12 % brut et −3,5 % gzip (−25 à −67 Ko gzip par classe). serre=False : ancienne règle (chargeur de
+index.html, lu par des expressions régulières de tools/poids.py et des tests).
 Usage : python3 tools/minijs.py fichier.js  → écrit la version minifiée sur la sortie standard.
 """
 import sys
@@ -14,7 +18,26 @@ _KW_RE = {"return", "typeof", "case", "do", "else", "in", "of", "new", "delete",
 _ID = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$")
 
 
-def minify(s: str) -> str:
+def _mot(c):
+    return c in _ID or c == "\\" or ord(c) > 127
+
+
+def _colle(a, b):
+    """10.12 (/entretien, allègement) : faut-il garder l'espace entre le caractère a (fin de l'élément précédent) et b
+    (début du suivant) ? Oui entre deux mots (identifiants, nombres, mots-clés, drapeaux d'une expression régulière) et
+    dans les cas où les coller changerait les éléments : + +, - -, / / ou / * (commentaire), / suivi d'un mot (drapeaux
+    d'une expression régulière), <! (commentaire HTML <!--), -> (-->), </ (</script dans index.html), chiffre puis point
+    (1 .toFixed), ?. (chaînage optionnel). Partout ailleurs (autour de = , ; ( ) { } : ? + …) l'espace est inutile."""
+    if _mot(a) and _mot(b):
+        return True
+    if a in "+-" and b == a:
+        return True
+    if a == "/" and (b in "/*" or _mot(b)):
+        return True
+    return (a + b) in ("<!", "->", "</", "?.") or (a in "0123456789" and b == ".")
+
+
+def minify(s: str, serre: bool = True) -> str:
     out = []          # morceaux de sortie
     n = len(s)
     i = 0
@@ -22,9 +45,13 @@ def minify(s: str) -> str:
     last_word = ""
     stack = []        # pile des gabarits : profondeur d'accolades dans chaque ${ … }
     line_start = True  # en début de ligne (pour retirer l'indentation)
+    pending = False   # 10.12 : espace (ou commentaire) entre deux éléments, écrit seulement si _colle() l'exige
 
     def emit(t):
-        nonlocal line_start
+        nonlocal line_start, pending
+        if pending and out and (not serre or _colle(out[-1][-1], t[0])):
+            out.append(" ")
+        pending = False
         out.append(t)
         line_start = False
 
@@ -34,14 +61,14 @@ def minify(s: str) -> str:
         if c == "\n":
             while out and out[-1] in (" ", "\t"):
                 out.pop()
-            out.append("\n"); line_start = True; i += 1
+            out.append("\n"); line_start = True; pending = False; i += 1
             continue
         if c in " \t\r":
             j = i
             while j < n and s[j] in " \t\r":
                 j += 1
             if not line_start and j < n and s[j] != "\n":
-                out.append(" ")
+                pending = True
             i = j
             continue
         # commentaires
@@ -58,9 +85,9 @@ def minify(s: str) -> str:
             if k:
                 while out and out[-1] in (" ", "\t"):
                     out.pop()
-                out.append("\n" * k); line_start = True
-            elif not line_start and (not out or out[-1] != " "):
-                out.append(" ")
+                out.append("\n" * k); line_start = True; pending = False
+            elif not line_start:
+                pending = True
             i = j + 2
             continue
         # chaînes

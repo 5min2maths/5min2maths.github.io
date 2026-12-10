@@ -536,3 +536,54 @@ Premier essai à 40 chapitres France : « tous chapitres vus » de la 4e Collèg
 à toutes les classes, +0,6 Ko) ; d'où 26 chapitres, reprises de 3e au socle, et la table C du chargeur en plages (−0,25 Ko).
 **3e et 4e Collège « tous chapitres vus » sont à 0,1–0,5 Ko de leur plafond** : la prochaine fusion qui touche index.html ou leurs
 chapitres le dépassera.
+
+## Allègement 3e–4e Collège : espaces serrés dans le code publié (10.12, /entretien ; rapport tools/archive/entretien_allegement_10-12.md)
+
+Décisions de l'enseignant du 09.12 soir : (7) 3e et 4e Collège au bord du plafond « tous chapitres vus » (4e : 1'901 > 1'900,
+tests/poids.html ROUGE sur master 530899c ; 3e : 1'784 / 1'784) : ne pas relever, alléger ; (6) France : plafond « tous chapitres
+vus » = mesure de master 530899c + 15 Ko, comme le Collège.
+
+**Ce qui a été fait.** `tools/minijs.py` (minification du code publié, docs/ seulement) serre les espaces : entre deux éléments,
+l'espace n'est gardé que si les coller changerait le code (deux mots — identifiants, nombres, mots-clés, drapeaux d'une
+expression régulière —, `+ +`, `- -`, `/ /` et `/ *`, `/` puis un mot, `<!`, `->`, `</`, `?.`, chiffre puis point) ;
+autour de `= , ; : ( ) { } ? + * < >`… il disparaît. Sauts de ligne tous gardés (numéros de ligne des erreurs, points-virgules
+automatiques inchangés), chaînes, gabarits et expressions régulières intacts, rien n'est renommé. Le chargeur de index.html
+garde l'ancienne règle (`serre=False` : lu par des expressions régulières de tools/poids.py et des tests). Sources, dist/ et
+pages de test : inchangés. Aucun contenu, aucune fonction, aucun plafond touchés ; −12 % brut, −3,5 % gzip.
+
+Pistes de contenu (doublons, corrigés embarqués, données différées, chapitres « enrichissement » qui tirent des voisins) :
+NON entamées, gardées en réserve : les espaces serrés donnent 25 à 72 Ko gzip à TOUTES les classes sans changer une seule
+question (empreinte identique, contrôlée), là où chaque piste de contenu toucherait aux questions servies. Gain UNIQUE : la
+prochaine fois, il faudra passer aux pistes de contenu (ou aux « écrans rarement ouverts » hors de start.js, § Essais du 06.12).
+
+| Classe | Premier chargement : avant → après (gain) | Plafond, reste | Tous chapitres vus : avant → après (gain) | Plafond, reste |
+|---|---|---|---|---|
+| nouvel élève | 729 → 704 (−25) | 737, reste 33 | — | — |
+| 9e | 1'128 → 1'088 (−40) | 1'133, reste 45 | — | — |
+| 10e | 1'344 → 1'296 (−48) | 1'348, reste 52 | — | — |
+| 11e | 1'403 → 1'353 (−50) | 1'460, reste 107 | 1'477 → 1'425 (−52) | 1'477, reste 52 |
+| 1re Collège | 1'499 → 1'445 (−54) | 1'564, reste 119 | 1'592 → 1'534 (−58) | 1'592, reste 58 |
+| 2e Collège | 1'597 → 1'539 (−58) | 1'635, reste 96 | 1'664 → 1'604 (−60) | 1'664, reste 60 |
+| 3e Collège | 1'757 → 1'695 (−62) | 1'763, reste 68 | 1'784 → 1'721 (−63) | 1'784, reste 63 |
+| 4e Collège | 1'872 → 1'806 (−66) | 1'879, reste 73 | 1'901 → 1'834 (−67) | 1'900, reste 66 |
+| MP 1re | 1'503 → 1'449 (−54) | 1'511, reste 62 | 1'523 → 1'469 (−54) | 1'528, reste 59 |
+| MP 2e | 1'488 → 1'435 (−53) | 1'496, reste 61 | 1'509 → 1'455 (−54) | 1'514, reste 59 |
+| MP 3e | 1'839 → 1'774 (−65) | 1'890, reste 116 | 1'904 → 1'837 (−67) | 1'909, reste 72 |
+| MP 4e | 1'953 → 1'884 (−69) | 2'005, reste 121 | 2'019 → 1'948 (−71) | 2'024, reste 76 |
+| France 6e | 1'299 → 1'254 (−45) | 1'670, reste 416 | — | — |
+| France 5e | 1'614 → 1'557 (−57) | 1'704, reste 147 | — | — |
+| France 4e | 1'669 → 1'610 (−59) | 1'735, reste 125 | — | — |
+| France 3e | 1'730 → 1'669 (−61) | 1'760, reste 91 | 1'760 → 1'698 (−62) | 1'775, reste 77 |
+| France 2nde | 1'998 → 1'927 (−71) | 2'066, reste 139 | 2'043 → 1'971 (−72) | 2'058, reste 87 |
+| France 1re | 1'988 → 1'918 (−70) | 2'056, reste 138 | 2'017 → 1'946 (−71) | 2'032, reste 86 |
+| France Tle | 1'996 → 1'926 (−70) | 2'049, reste 123 | 2'035 → 1'963 (−72) | 2'050, reste 87 |
+
+Ko gzip (tools/poids.py taille ; avant = master 530899c construit le 10.12). Plafonds inchangés (aucun relevé, aucun abaissé).
+**Plafond « tous chapitres vus » France posé** (tests/poids.html, PLAFOND_TV_KO) : 3e 1'760 + 15 = 1'775, 2nde 2'043 + 15 =
+2'058, 1re 2'017 + 15 = 2'032, Tle 2'035 + 15 = 2'050 (mesures de master 530899c, avant l'allègement). France 6e–4e : pas de
+chapitre différé, « tous chapitres vus » = premier chargement, déjà plafonné.
+
+Vérifications : tools/poids.py ordre (toutes les classes : segments dans l'ordre des sources, empreinte des questions, leçons,
+catalogue et registres IDENTIQUE aux sources, au premier écran et après le paquet x ; tout le code), page de contrôle qui
+exécute les 222 segments publiés dans l'ordre (aucune erreur de syntaxe ni d'exécution, paquets x et v compris),
+tests/poids.html, tests/suisse.html (référence non régénérée), separation, chapitre_classe, test_paquets, test_hors_ligne : verts ; suite complète : seul plusdefi.html rouge, déjà rouge sur master.

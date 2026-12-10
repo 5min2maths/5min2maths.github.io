@@ -30,7 +30,10 @@ const MARGE_TV_KO = 15;
 /* 09.12 soir (décision de l'enseignant) : + 12 Ko pour la 11e et la 1re–4e Collège = notions litecr, litinterp, litequiv
    (11FA2.01, .04, .05, morceau ch11_litt.js@1 ≈ 18 Ko gzip, catalogue du Collège = classes antérieures comprises). */
 const LIT11_KO = 12;
-const PLAFOND_TV_KO = { 11: 1450 + MARGE_TV_KO + LIT11_KO, 12: 1565 + MARGE_TV_KO + LIT11_KO, 13: 1637 + MARGE_TV_KO + LIT11_KO, 14: 1757 + MARGE_TV_KO + LIT11_KO, 15: 1873 + MARGE_TV_KO + LIT11_KO, "12mp": 1513 + MARGE_TV_KO, "13mp": 1499 + MARGE_TV_KO, "14mp": 1894 + MARGE_TV_KO, "15mp": 2009 + MARGE_TV_KO };
+const PLAFOND_TV_KO = { 11: 1450 + MARGE_TV_KO + LIT11_KO, 12: 1565 + MARGE_TV_KO + LIT11_KO, 13: 1637 + MARGE_TV_KO + LIT11_KO, 14: 1757 + MARGE_TV_KO + LIT11_KO, 15: 1873 + MARGE_TV_KO + LIT11_KO, "12mp": 1513 + MARGE_TV_KO, "13mp": 1499 + MARGE_TV_KO, "14mp": 1894 + MARGE_TV_KO, "15mp": 2009 + MARGE_TV_KO,
+  /* 10.12 (/entretien ; décision de l'enseignant du 09.12 soir, point 6) : France découpée en chapitres (3e, 2nde, 1re, Tle) =
+     MESURE de master 530899c (avant l'allègement du 10.12) + 15 Ko, comme le Collège. Détails : tools/poids.md. */
+  fr9: 1760 + MARGE_TV_KO, fr10: 2043 + MARGE_TV_KO, fr11: 2017 + MARGE_TV_KO, fr12: 2035 + MARGE_TV_KO };
 const PROFILS = {
   9: { system: "CH", grade: 9, track: "college" }, 10: { system: "CH", grade: 10, track: "college" }, 11: { system: "CH", grade: 11, track: "college" },
   12: { system: "CH", grade: 12, track: "college" }, 13: { system: "CH", grade: 13, track: "college" }, 14: { system: "CH", grade: 14, track: "college" },
