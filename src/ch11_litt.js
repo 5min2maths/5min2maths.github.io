@@ -171,11 +171,14 @@
             traps: [TX((a + c + b + d) + "*x^2+" + e, "Des " + M("x") + " et des " + M("x^2") + " ne s'additionnent pas.")] }); },
     ],
     3: [
-      () => { const [p, q] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5]]), a = R.int(1, 3), b = R.int(1, 3), sgn = pk([1, -1]), n = a * q + sgn * b * p, d = p * q, g = gcd2(n, d), e = "(" + n / g + ")*x/" + d / g;
+      /* 10.12 (lecture critique ch. 5, n° 1, grave) : pour 4 et 6, le corrigé disait « dénominateur commun le plus petit : 24 » ;
+         c'est le ppmc (12), et les numérateurs sont amplifiés en conséquence. */
+      () => { const [p, q] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5]]), a = R.int(1, 3), b = R.int(1, 3), sgn = pk([1, -1]), d = (p * q) / gcd2(p, q), na = a * (d / p), nb = b * (d / q), n = na + sgn * nb, g = gcd2(n, d), e = "(" + n / g + ")*x/" + d / g,
+          cf = (k) => (k === 1 ? "" : k === -1 ? "-" : k), fxr = d / g === 1 ? cf(n / g) + "x" : (n < 0 ? "-" : "") + "\\frac{" + cf(Math.abs(n / g)) + "x}{" + d / g + "}";
         if (n === 0 || gcd2(a, p) !== 1 || gcd2(b, q) !== 1) return RED[3][0]();
         return Qx("Réduis : " + M("\\frac{" + (a > 1 ? a : "") + "x}{" + p + "} " + (sgn > 0 ? "+" : "-") + " \\frac{" + (b > 1 ? b : "") + "x}{" + q + "}") + ".", e,
-          "Dénominateur commun " + M(d) + " : " + M("\\frac{" + a * q + "x}{" + d + "} " + (sgn > 0 ? "+" : "-") + " \\frac{" + b * p + "x}{" + d + "} = " + (d / g === 1 ? n / g + "x" : "\\frac{" + n / g + "x}{" + d / g + "}")) + ".",
-          { ...red, ctx: "fractions", guide: [GS("Quel est le dénominateur commun le plus petit ?", d / gcd2(p, q) === d ? d : d, M(d) + " (multiple de " + p + " et de " + q + ")."), GX("Additionne les numérateurs sur ce dénominateur et simplifie :", e, M("\\frac{" + n / g + "x}{" + d / g + "}") + ".", "reduced")],
+          "Dénominateur commun " + M(d) + " : " + M("\\frac{" + na + "x}{" + d + "} " + (sgn > 0 ? "+" : "-") + " \\frac{" + nb + "x}{" + d + "} = " + fxr) + ".",
+          { ...red, ctx: "fractions", guide: [GS("Quel est le dénominateur commun le plus petit ?", d, M(d) + " (plus petit multiple commun de " + p + " et de " + q + ")."), GX("Additionne les numérateurs sur ce dénominateur et simplifie :", e, M(fxr) + ".", "reduced")],
             traps: [TX("(" + (a + sgn * b) + ")*x/" + (p + q), "On n'additionne pas les dénominateurs : on met d'abord les fractions au même dénominateur.")] }); },
       () => { let a, b, c, d, e; do { a = nz(-4, 4); b = nz(-4, 4); c = nz(-4, 4); d = nz(-4, 4); e = nz(-4, 4); } while (a + c + e === 0 || b + d === 0);
         const L = norm([[a + c + e, { a: 2, b: 1 }], [b + d, { a: 1, b: 2 }]]);
