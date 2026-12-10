@@ -1870,6 +1870,11 @@ const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && p
 /* 08.12 (décision de l'enseignant, 2e série n° 4) : notion du programme de la classe (nowOwn) dont le chapitre vient APRÈS le
    chapitre en classe (state.now) : « pas encore vu en classe » dans la séance. Ce n'est pas une notion hors programme. Catalogue
    et registres du socle seulement : aucun chapitre à charger (chapitres à la demande), aucune attente. */
+/* 10.12 (commentaires de l'enseignant sur pow9 en 2nde et structexpr en Tle : « difficulté 3 ?? » ; décision du soir) : les
+   gemmes disent le niveau DANS la notion ; pour une notion d'une année précédente (hors notion reprise au programme de
+   l'année), elles trompaient (3 gemmes sur un calcul de 5e servi en 2nde) → « Rappel de 5e » à la place. */
+const rappelDe = (n) => { const pf = state.profile, pl = n && placeOf(n, pf); if (!pl || pl[0] >= pf.grade || Engine.reprise(pf, n)) return "";
+  const g = gradeName({ system: pf.system, grade: pl[0] }).replace(/ \(.*\)$/, ""); return `<span class="rappelde" title="notion d'une année précédente">Rappel${g ? " de " + g : ""}</span>`; };
 const pasVu = (id) => { if (!Engine.nowActive(state) || !nowOwn(id)) return false; const c = nowChapters(), k = (x) => c.findIndex((h) => h.ids.includes(x)), i = k(id); return i >= 0 && i > Math.max(...state.now.ids.map(k)); };
 function nowPickIds(ch) {
   const open = ch.ids.filter((id) => !Engine.mastered(state.notions[id])); /* 29.11 : même règle de maîtrise partout */
@@ -3069,7 +3074,7 @@ function renderQuestion(q, opt) {
   ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
   ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" /* 29.11 : test complet du chapitre, interruptible */}
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
-  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span><span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span></div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag">pas encore vu en classe</span></div>' : ""}
+  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span>${rappelDe(notion) || `<span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span>`}</div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag">pas encore vu en classe</span></div>' : ""}
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id, q)}

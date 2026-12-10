@@ -112,6 +112,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .qmeta > :not(.chip) { flex-shrink: 0; white-space: nowrap; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-weight: 700; font-size: 0.78rem; }
 .dots { display: inline-flex; gap: 3px; }
+.rappelde { font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); } /* 10.12 : à la place des gemmes, notion d'une année précédente */
 /* 03.12 (choix de l'enseignant, planche « difficulté », option C) : la difficulté en GEMMES bleues taillées (pierre de la mine,
    distincte des pépites dorées qui comptent ce que l'élève gagne) au lieu de points ; silhouette par clip-path, reflet par dégradé. */
 .dots { align-items: center; }

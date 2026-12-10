@@ -282,6 +282,15 @@ try {
     for (let s = 1; s <= 200; s++) { const q = Engine.build("recurrence", 1, s, { system: "FR", grade: 12, track: "lycee" }); if (q.ctx !== "heredite-geometrique") continue;
       const parts = String(q.sol).replace(/^\\\(|\\\).*$/g, "").split(" = "); ok(new Set(parts).size === parts.length, q.code + " : étape répétée dans le corrigé : " + q.sol); }
     log.push("GENEVE (FR 5e : 0 ; Suisse inchangée), ucomp erreur 3e : " + [...kinds].join(", ") + " ; hérédité sans étape répétée"); }
+  { /* 10.12 (commentaires pow9 2nde et structexpr Tle : « difficulté 3 ?? ») : notion d'une année précédente → « Rappel de 5e » au lieu des gemmes ; notion de l'année → gemmes */
+    const keep = typeof state !== "undefined" ? state : null, seen = [];
+    for (const [sys, g, id, d, att] of [["FR", 10, "pow9", 3, "Rappel de 5e"], ["FR", 12, "structexpr", 3, "Rappel de 5e"], ["CH", 11, "litequiv", 2, ""], ["CH", 11, "pyth", 1, ""]]) {
+      if (!NOTIONS.find((n) => n.id === id)) { ok(false, "rappel : notion absente " + id); continue; }
+      state = Engine.newState({ system: sys, grade: g, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+      renderQuestion(Engine.make(state, id, d), { eyebrow: "T", onDone() {}, onNext() {} });
+      const m = document.querySelector(".qmeta"), r = m && m.querySelector(".rappelde");
+      ok(att ? r && r.textContent === att && !m.querySelector(".dots") : !r && m.querySelector(".dots"), "rappel " + sys + " " + g + " " + id + " : « " + (m ? m.textContent : "?") + " »"); seen.push(id + " " + (r ? r.textContent : "gemmes")); }
+    state = keep; log.push("Rappel de Ne : " + seen.join(", ")); }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC\n" + fails.join("\n") : "OK") + "\n" + log.join("\n");
 });
