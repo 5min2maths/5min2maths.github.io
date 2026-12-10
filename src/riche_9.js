@@ -1263,7 +1263,7 @@ const RICHU = (() => {
         traps: L.map((x, i) => (x[1] ? null : TR(i + 1, "En pliant l'assemblage (" + (i + 1) + "), deux carrés se superposent : une face du cube reste ouverte."))).filter(Boolean) }), { choix: 3 }); };
   const patronCombien = () => { const nOk = R.int(1, 3), r = tireNets(nOk, 4 - nOk); if (!r) return null; const L = shf(r[0].map((c) => [c, 1]).concat(r[1].map((c) => [c, 0])));
     return Object.assign(Qv("Parmi ces quatre assemblages de 6 carrés, combien sont des développements (patrons) du cube ?", nOk,
-      "On plie chaque assemblage en pensée. Développements du cube : " + L.map((x, i) => (x[1] ? "(" + (i + 1) + ")" : "")).filter(Boolean).join(", ") + ". Pour les autres, deux carrés arrivent sur la même face.",
+      "On plie chaque assemblage en pensée. Développements du cube, " + L.map((x, i) => (x[1] ? "(" + (i + 1) + ")" : "")).filter(Boolean).join(", ") + ", soit " + M(nOk) + " développement" + (nOk > 1 ? "s" : "") + ". Pour les autres, deux carrés arrivent sur la même face.",
       { ctx: "patron-cube-combien", fig: FIG.nets(L.map((x) => x[0])), guide: L.map((x, i) => GS("L'assemblage (" + (i + 1) + ") ferme-t-il le cube ? (1 oui, 0 non)", x[1], x[1] ? "Oui." : "Non : deux carrés se superposent.")).concat([GS("Combien de développements du cube ?", nOk, M(nOk) + ".")]),
         traps: [TR(4, "Six carrés ne suffisent pas : il faut qu'ils se replient sans se chevaucher."), TR(nOk === 1 ? 2 : nOk - 1, "Vérifie chaque assemblage en le pliant en pensée.")] }), { choix: 5, choix0: true }); };
   const patronOppose = (dur) => () => { let c = null, i = 0, j = 0, ligne = false;
@@ -1527,12 +1527,12 @@ const RICHU = (() => {
         traps: [TR(ax === 0 ? 1 : ax === 1 ? 2 : 1, ax === 0 ? (LT[k][1] ? "Un demi-tour la laisse inchangée (centre de symétrie), mais aucun pli ne la superpose : 0 axe." : "Aucun pli ne superpose les deux moitiés : 0 axe.") : ax === 1 ? "Un pli horizontal ne superpose pas le haut et le bas de cette lettre." : "Il y a aussi un axe horizontal.")] }); };
   const centreFig = () => { const k = pk(Object.keys(FS)), [nom, , c] = FS[k];
     return Object.assign(Qv("Est-ce que " + nom + " a un centre de symétrie ? Tape 1 pour oui, 2 pour non.", c ? 1 : 2,
-      c ? "Oui : un demi-tour autour du point d'intersection des diagonales (ou du centre) laisse la figure inchangée." : "Non : après un demi-tour, la figure est « à l'envers »" + (k === "equilateral" || k === "pentagone" ? " (un polygone régulier avec un nombre impair de côtés n'a pas de centre de symétrie)." : "."),
+      c ? "Oui (réponse 1) : un demi-tour autour du point d'intersection des diagonales (ou du centre) laisse la figure inchangée." : "Non (réponse 2) : après un demi-tour, la figure est « à l'envers »" + (k === "equilateral" || k === "pentagone" ? " (un polygone régulier avec un nombre impair de côtés n'a pas de centre de symétrie)." : "."),
       { ctx: "centre-figure", fig: FIG.symFig(k), guide: [GS("Fais tourner la figure d'un demi-tour autour de son milieu. Retombe-t-elle exactement sur elle-même ? (1 oui, 2 non)", c ? 1 : 2, c ? "Oui." : "Non.")],
         traps: [TR(c ? 2 : 1, c ? "Un demi-tour autour de son centre laisse " + nom.replace(/^c(e|et) /, "le ") + " inchangé : il a un centre de symétrie." : "Avoir un axe ne suffit pas : un demi-tour ne la laisse pas inchangée.")] }), { choix: 2 }); };
   const centreLettres = (n) => () => { const ks = shf(Object.keys(LT)).slice(0, n), c = ks.filter((k) => LT[k][1]); if (!c.length || c.length === n) return null;
     return Qv("Combien de ces lettres (majuscules d'imprimerie) ont un centre de symétrie ? " + ks.join(", "), c.length,
-      "Un demi-tour laisse inchangées : " + c.join(", ") + ". Les autres changent (elles peuvent avoir un axe sans avoir de centre).",
+      "Un demi-tour laisse inchangées " + c.join(", ") + ", soit " + M(c.length) + " lettre" + (c.length > 1 ? "s" : "") + ". Les autres changent (elles peuvent avoir un axe sans avoir de centre).",
       { ctx: n > 5 ? "centre-lettres-6" : "centre-lettres", guide: ks.map((k) => GS("La lettre " + k + " reste-t-elle la même après un demi-tour ? (1 oui, 0 non)", LT[k][1], LT[k][1] ? "Oui." : "Non.")).slice(0, 3).concat([GS("Nombre de lettres avec un centre ?", c.length, M(c.length) + " (" + c.join(", ") + ").")]),
         traps: [TR(ks.filter((k) => LT[k][0] > 0).length, "Tu as compté les lettres qui ont un AXE. Le centre, c'est le demi-tour."), TR(ks.filter((k) => LT[k][0] > 0 || LT[k][1]).length, "Seulement le centre (demi-tour), pas les axes.")] }); };
   const axesCentreQC = () => { const cas = pk([

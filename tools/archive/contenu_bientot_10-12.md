@@ -80,3 +80,22 @@ tools/jesais.py, sinon 9NO6.01 et 1.GE.01e (codes) repasseraient « bientôt » 
 4. Outil des maquettes : je_sais_gen.py lit maintenant JESAIS_VOL (comme jesais.py) ; notion_formes.json mis à jour à la main
    (9e fracrep 15, litelab 17, isom 14, solides 14 ; 10e aire3 20, monomes 14 ; 1re angles 21 ; 2e vecteurs 16 ; 3e polyfact 4,
    derivcomp MA2 18 ; 4e MA2 integrale 23).
+
+## Suite complète après la fusion (96081fc) : 4 échecs corrigés (commit 87d6074)
+Je n'avais pas lancé ces pages avant la fusion.
+1. **corrige_valeur#jeu=co** (« absente | isom-2 ») : les corrigés de centre-lettres, centre-figure (réponse 1/2) et
+   patron-cube-combien ne contenaient pas la valeur attendue. Ils la donnent maintenant (« soit 3 lettres », « Non (réponse 2) »).
+2. **niveau34** (derivcomp 14, integrale 15 : défauts MA2) : la règle du test est juste (forme MA2 = guide d'au moins 2 étapes).
+   arc-reference et fint-derivee n'avaient qu'une étape. Ajouté : sens de variation de arcsin/arccos/arctan puis numéro, et
+   coefficient de F'(x) puis F'(x0). Le test n'a pas été modifié.
+3. **parcours#section=niv10** (aire3 2) : trapSituation, ajoutée en 8e entrée, faisait passer quart-disque et
+   demi-disque-fenetre sous 5 tirages sur 60. Elle est fusionnée avec trapeze-decoupe dans une seule entrée (tirage de l'une ou l'autre), ce qui ramène la liste à 7 entrées.
+4. **revues_eleves** (retours, « angles-2-5 [equation-cercle] indice qui cite une forme absente ») : un défaut ancien, révélé
+   parce que mes formes justif-* ont décalé les tirages. Dans HINT_VAR.angles, la regex des parallèles commençait par
+   `^(…|equation|…)` sans ancre de fin, donc elle captait equation-cercle avant l'indice angle inscrit / angle au centre (qui existait).
+   Correction : `equation(?!-cercle)`.
+Relancées une à une après build.py, toutes vertes :
+- les quatre pages ;
+- corrige_valeur jeu=c12, c14 et c15 ;
+- chapitre_classe, suisse et poids.
+suisse : référence régénérée (10e aire3, 1re angles, 9e isom : changements voulus).
