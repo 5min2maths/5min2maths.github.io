@@ -2121,11 +2121,62 @@ function frDefis(G) {
   T5.repere = [["Lire, placer des points (coordonnées)", ["ordonnee", "abscisse", "lire-coord", "abscisse-donnee", "demi-unite"]], ["Longueurs, milieux, aires dans un repère", ["dist-*", "longueur*", "milieu*", "triangle", "aire*"]], ["Symétriques, parallélogramme", ["sym-*", "parallelogramme"]]];
   C5.repere = ["Lire des coordonnées, point d'abscisse donnée, distance aux axes, symétriques", "Graduation intermédiaire, milieu, longueur, parallélogramme", "Aire d'un triangle, d'un rectangle, symétrique par rapport à un point, graduation, parallélogramme"];
 
+  /* 10.12 (/contenu, « Je sais… » 5e « bientôt ») : 5e.EG.07 reconnaître un cube, un pavé en perspective cavalière ; 5e.EG.08 reconnaître
+     un patron du cube. Patrons de 6 carrés tirés au hasard et triés par PLIAGE simulé (même méthode que les développements de 9e
+     romande, vocabulaire français « patron ») ; figures FIG.nets / FIG.netNum. */
+  const un5 = (...fs) => () => pk(fs)();
+  const fold5 = (cells) => { const K = (c) => c[0] + "," + c[1], idx = new Map(cells.map((c, i) => [K(c), i])), Nn = [], neg = (v) => v.map((x) => -x);
+    Nn[0] = [0, 0, -1]; const st = [[0, [0, 0, -1], [1, 0, 0], [0, 1, 0]]];
+    while (st.length) { const [i, n, e, s] = st.pop(), [x, y] = cells[i];
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const j = idx.get(K([x + dx, y + dy])); if (j === undefined || Nn[j]) continue;
+        const nn = dx === 1 ? [e, neg(n), s] : dx === -1 ? [neg(e), n, s] : dy === 1 ? [s, e, neg(n)] : [neg(s), e, n]; Nn[j] = nn[0]; st.push([j, nn[0], nn[1], nn[2]]); } }
+    return Nn; };
+  const cubeOk5 = (c) => { const Nn = fold5(c); return Nn.filter(Boolean).length === 6 && new Set(Nn.map(String)).size === 6; };
+  const hexo5 = () => { const c = [[0, 0]], has = (x, y) => c.some((p) => p[0] === x && p[1] === y);
+    while (c.length < 6) { const [x, y] = pk(c), [dx, dy] = pk([[1, 0], [-1, 0], [0, 1], [0, -1]]); if (!has(x + dx, y + dy)) c.push([x + dx, y + dy]); }
+    const mx = Math.min(...c.map((p) => p[0])), my = Math.min(...c.map((p) => p[1])), o = c.map((p) => [p[0] - mx, p[1] - my]), w = Math.max(...o.map((p) => p[0])) + 1, h = Math.max(...o.map((p) => p[1])) + 1;
+    if (w > 5 || h > 4) return null; return w >= h ? o : o.map((p) => [p[1], p[0]]); };
+  const nets5 = (nOk, nNon) => { const ok = [], non = [], seen = new Set();
+    for (let t = 0; t < 400 && (ok.length < nOk || non.length < nNon); t++) { const c = hexo5(); if (!c) continue; const k = c.map(String).sort().join(" "); if (seen.has(k)) continue; seen.add(k);
+      const v = cubeOk5(c); if (v && ok.length < nOk) ok.push(c); else if (!v && non.length < nNon && !(Math.max(...c.map((p) => p[1])) === 1 && Math.max(...c.map((p) => p[0])) === 2)) non.push(c); }
+    return ok.length === nOk && non.length === nNon ? [ok, non] : null; };
+  const patronLequel5 = () => { const r = nets5(1, 2); if (!r) return null; const L = sh([[r[0][0], 1]].concat(r[1].map((c) => [c, 0]))), k = L.findIndex((x) => x[1]) + 1;
+    return Object.assign(V("Un seul de ces trois assemblages de 6 carrés est un patron du cube. Lequel ? Tape son numéro.", k,
+      "On plie en pensée : avec l'assemblage (" + k + "), les 6 carrés recouvrent les 6 faces du cube sans se chevaucher. Avec les autres, deux carrés arrivent sur la même face (et une face reste ouverte).", "patron-cube-lequel",
+      [GR("Plie chaque assemblage en pensée (un carré posé au sol, les autres se relèvent). Numéro de celui qui ferme le cube ?", k, "L'assemblage (" + k + ").")],
+      L.map((x, i) => (x[1] ? null : TR(i + 1, "En pliant l'assemblage (" + (i + 1) + "), deux carrés se superposent : une face du cube reste ouverte."))).filter(Boolean)), { fig: FIG.nets(L.map((x) => x[0])), choix: 3, shownOk: true }); };
+  const patronCombien5 = () => { const nOk = ri(1, 3), r = nets5(nOk, 4 - nOk); if (!r) return null; const L = sh(r[0].map((c) => [c, 1]).concat(r[1].map((c) => [c, 0])));
+    return Object.assign(V("Parmi ces quatre assemblages de 6 carrés, combien sont des patrons du cube ?", nOk,
+      "On plie chaque assemblage en pensée. Patrons du cube : " + L.map((x, i) => (x[1] ? "(" + (i + 1) + ")" : "")).filter(Boolean).join(", ") + ", soit " + M(nOk) + ". Pour les autres, deux carrés arrivent sur la même face.", "patron-cube-combien",
+      L.map((x, i) => GR("L'assemblage (" + (i + 1) + ") ferme-t-il le cube ? (1 oui, 0 non)", x[1], x[1] ? "Oui." : "Non : deux carrés se superposent.")).concat([GR("Combien de patrons du cube ?", nOk, M(nOk) + ".")]),
+      [TR(4, "Six carrés ne suffisent pas : il faut qu'ils se replient sans se chevaucher."), TR(nOk === 1 ? 2 : nOk - 1, "Vérifie chaque assemblage en le pliant en pensée.")]), { fig: FIG.nets(L.map((x) => x[0])), choix: 5, choix0: true }); };
+  const patronOppose5 = (dur) => () => { let c = null, i = 0, j = 0, ligne = false;
+    for (let t = 0; t < 80 && !c; t++) { const x = hexo5(); if (!x || !cubeOk5(x)) continue; const Nn = fold5(x), a = ri(0, 5), b = Nn.findIndex((v) => String(v) === String(Nn[a].map((z) => -z)));
+      const mid = (p, q) => x.some((m) => m[0] === (p[0] + q[0]) / 2 && m[1] === (p[1] + q[1]) / 2), dl = (x[a][1] === x[b][1] && Math.abs(x[a][0] - x[b][0]) === 2) || (x[a][0] === x[b][0] && Math.abs(x[a][1] - x[b][1]) === 2);
+      const l = dl && mid(x[a], x[b]); if (dur === l) continue; c = x; i = a; j = b; ligne = l; }
+    if (!c) return null; const lab = sh([1, 2, 3, 4, 5, 6]), voisins = c.filter((p) => Math.abs(p[0] - c[i][0]) + Math.abs(p[1] - c[i][1]) === 1).length;
+    return Object.assign(V("On plie ce patron pour former un cube (un dé). Quelle face sera opposée à la face " + lab[i] + " ?", lab[j],
+      ligne ? "Dans une rangée de carrés, deux carrés séparés par un seul carré deviennent des faces opposées : la face " + lab[j] + "." : "On plie en pensée en partant de la face " + lab[i] + " posée au sol : la face qui arrive en haut est la face " + lab[j] + ".", dur ? "patron-oppose-plier" : "patron-oppose",
+      [GR("Combien de faces touchent la face " + lab[i] + " par un côté sur le patron ?", voisins, "Elles deviennent des faces voisines sur le cube : aucune ne peut être opposée à la face " + lab[i] + "."), GR("Face opposée ?", lab[j], "La face " + lab[j] + ".")],
+      c.map((p, k) => (k !== i && k !== j && Math.abs(p[0] - c[i][0]) + Math.abs(p[1] - c[i][1]) === 1 ? TR(lab[k], "La face " + lab[k] + " touche la face " + lab[i] + " par un côté : elles sont voisines sur le cube.") : null)).filter(Boolean).slice(0, 2)), { fig: FIG.netNum(c, lab), choix: 6 }); };
+  const cavNature = () => { const [sol, face, vraie, fausse] = pk([["un pavé droit", "une face de côté (fuyante)", "un rectangle", "un parallélogramme"], ["un cube", "la face du dessus", "un carré", "un parallélogramme"], ["un cube", "une face de côté (fuyante)", "un carré", "un parallélogramme"], ["un pavé droit", "la face du dessus", "un rectangle", "un parallélogramme"]]);
+    const o = sh([[vraie, true], [fausse, false, "C'est la forme DESSINÉE : en perspective cavalière, les faces fuyantes sont déformées."], [vraie === "un carré" ? "un losange" : "un carré", false, vraie === "un carré" ? "Un cube n'a que des faces carrées." : "Rien n'indique que ses côtés sont égaux : c'est un rectangle."], ["un trapèze", false, "Toutes les faces d'un " + sol.replace(/^un /, "") + " ont des côtés opposés parallèles et des angles droits."]]);
+    const q = choose("On représente " + sol + " en perspective cavalière. Sur le dessin, " + face + " apparaît comme un parallélogramme. Quelle est la vraie forme de cette face ?", o,
+      "En perspective cavalière, seules les faces avant et arrière sont dessinées en vraie grandeur. Les autres sont déformées en parallélogrammes, mais ce sont en réalité " + (vraie === "un carré" ? "des carrés (toutes les faces d'un cube)" : "des rectangles (faces d'un pavé droit)") + ".", "cavaliere-nature");
+    return Object.assign(q, { guide: [GR("Combien d'angles droits a, en réalité, chaque face d'un " + sol.replace(/^un /, "") + " ?", 4, "4 : toutes ses faces sont des rectangles (ou des carrés).")] }); };
+  const cavArete = (lv) => () => { const a = pk([4, 5, 6, 8, 10]), k = pk([0.5, 0.5, 0.6, 0.4]), d = r6(a * k), t = lv === 2 ? pk([0, 1]) : 2;
+    if (t === 0) return V("On dessine un cube de " + M(a + U("cm")) + " d'arête en perspective cavalière, avec un coefficient de réduction de " + M(N(k)) + " pour les arêtes fuyantes. Quelle longueur mesure, sur le dessin, une arête fuyante (en cm) ?", d,
+      "Les arêtes fuyantes sont réduites : " + M(a + " \\times " + N(k) + " = " + N(d)) + " cm.", "cavaliere-arete", [GR("Les arêtes fuyantes sont-elles dessinées en vraie grandeur (1) ou réduites (0) ?", 0, "Réduites : on multiplie par le coefficient.")], [TR(a, "Seules les arêtes de la face avant sont en vraie grandeur."), TR(r6(a / k), "Réduire, c'est multiplier par " + N(k) + " (plus petit que 1).")]);
+    if (t === 1) return V("On dessine un cube de " + M(a + U("cm")) + " d'arête en perspective cavalière (coefficient de réduction " + M(N(k)) + "). Quelle longueur mesure, sur le dessin, une arête de la face avant (en cm) ?", a,
+      "La face avant est dessinée en vraie grandeur : ses arêtes mesurent " + M(a) + " cm.", "cavaliere-arete", [GR("La face avant est-elle dessinée en vraie grandeur (1) ou réduite (0) ?", 1, "En vraie grandeur.")], [TR(d, "Le coefficient ne s'applique qu'aux arêtes fuyantes.")]);
+    const L = pk([8, 10, 12]), l = pk([3, 4, 5]), h = pk([6, 7, 9]), dh = r6(l * k);
+    return V("Un pavé droit est dessiné en perspective cavalière (coefficient de réduction " + M(N(k)) + "). Sa face avant mesure " + M(L + U("cm")) + " sur " + M(h + U("cm")) + " sur le dessin, et ses arêtes fuyantes y mesurent " + M(N(dh) + U("cm")) + ". Quelle est la profondeur réelle du pavé (en cm) ?", l,
+      "Sur le dessin, la profondeur est réduite : " + M(N(dh) + " \\div " + N(k) + " = " + l) + " cm en réalité.", "cavaliere-arete", [GR("Sur le dessin, longueur fuyante = profondeur réelle × " + N(k) + ". On divise donc " + N(dh) + " par ?", k, M(N(k)) + ".")], [TR(dh, "C'est la longueur dessinée ; la vraie profondeur est plus grande."), TR(r6(dh * k), "On remonte à la vraie longueur : on divise par " + N(k) + ".")]); };
   /* ---------- empil (5e.EG.05, 06) ---------- */
-  add("empil", 1, [old("empil", 1, ["compter", "dessus-nombres"]), old("empil", 1, ["vue-dessus", "vue-face"]), old("empil", 2, ["completer-pave"])]);
-  add("empil", 2, [old("empil", 2, ["completer-pave"]), old("empil", 2, ["vue-droite"]), old("empil", 2, ["compter-grand"]), old("empil", 1, ["dessus-nombres"])]);
-  add("empil", 3, [old("empil", 3, ["escalier"]), old("empil", 3, ["completer-cube"]), old("empil", 3, ["trois-vues"]), old("empil", 2, ["compter-grand"])]);
-  T5.empil = [["Dénombrer les cubes d'un empilement", ["compter*", "dessus-nombres", "escalier"]], ["Vues (dessus, face, droite)", ["vue-*", "trois-vues"]], ["Compléter en pavé ou en cube", ["completer-*"]]];
+  add("empil", 1, [old("empil", 1, ["compter", "dessus-nombres"]), old("empil", 1, ["vue-dessus", "vue-face"]), old("empil", 2, ["completer-pave"]), un5(patronLequel5, cavNature)]);
+  add("empil", 2, [old("empil", 2, ["completer-pave"]), old("empil", 2, ["vue-droite"]), old("empil", 2, ["compter-grand"]), old("empil", 1, ["dessus-nombres"]), un5(patronOppose5(false), cavArete(2), patronLequel5)]);
+  add("empil", 3, [old("empil", 3, ["escalier"]), old("empil", 3, ["completer-cube"]), old("empil", 3, ["trois-vues"]), old("empil", 2, ["compter-grand"]), un5(patronCombien5, patronOppose5(true), cavArete(3))]);
+  T5.empil = [["Dénombrer les cubes d'un empilement", ["compter*", "dessus-nombres", "escalier"]], ["Vues (dessus, face, droite)", ["vue-*", "trois-vues"]], ["Compléter en pavé ou en cube", ["completer-*"]], ["Patron du cube (reconnaître, faces opposées)", ["patron-*"]], ["Perspective cavalière (vraie forme, arêtes fuyantes)", ["cavaliere-*"]]];
   C5.empil = ["Compter, vue de dessus ou de face, compléter un pavé", "Compléter un pavé, vue de droite, grand empilement, vue de dessus chiffrée", "Escalier, compléter un cube, trois vues, grand empilement"];
 
   /* ---------- hauteurs5 (5e.EG.29–31) ---------- */
@@ -2329,6 +2380,9 @@ function frDefis(G) {
       "5e.EG.03": { repere: [], relrep: ["v27-rel-gauche", "distance", "milieu", "v27-rel-tiers"] },
       "5e.EG.04": { repere: ["abscisse", "ordonnee", "lire-coord", "abscisse-donnee", "demi-unite", "longueur", "longueur-lue", "milieu", "milieu-lu", "sym-centre", "parallelogramme", "aire", "aire-lue", "triangle"] },
       "5e.EG.05": { empil: ["vue-dessus", "vue-face", "vue-droite", "trois-vues"] },
+      /* 10.12 (/contenu, « Je sais… » 5e « bientôt ») */
+      "5e.EG.07": { empil: ["cavaliere-nature", "cavaliere-arete"] },
+      "5e.EG.08": { empil: ["patron-cube-lequel", "patron-cube-combien", "patron-oppose", "patron-oppose-plier"] },
       "5e.EG.06": { empil: ["compter", "compter-grand", "dessus-nombres", "escalier", "completer-pave", "completer-cube"] },
       "5e.EG.11": { vol: ["pave", "cube5", "aquarium", "bac", "hauteur-pave", "prisme", "trapeze", "prisme-litres"] },
       "5e.EG.13": { vol: ["cylindre", "verre", "canette", "conserve", "tuyau", "cylindre-hauteur"], disque: ["aire-disque", "aire-demi-disque", "aire-disque-diam"] },
@@ -2363,7 +2417,7 @@ function frDefis(G) {
       "5e.EG.35": { quadri: ["nature-quadri", "nature-quadri2", "para-definition"] },
       "5e.EG.40": { quadri: ["nature-quadri", "nature-quadri2", "para-diag", "rect-diag5"] },
     };
-    const Q = { "5e.NC.14": ["factor"], "5e.NC.18": ["automat"], "5e.NC.11": ["prio"], "5e.NC.12": ["prio"], "5e.NC.35": ["automat"], "5e.NC.58": ["eq1"], "5e.NC.68": ["eq1"], "5e.NC.33": ["factor"], "5e.NC.47": ["factor"], "5e.NC.34": ["automat"], "5e.NC.39": ["fracrep"], "5e.NC.43": ["automat"], "5e.NC.36": ["fracrep", "relrep"], "5e.NC.42": ["automat"], "5e.NC.54": ["pow9"], "5e.DP.03": ["statfreq"], "5e.DP.07": ["proba6"], "5e.PF.01": ["proptab"], "5e.PF.06": ["proptab"], "5e.PF.14": ["repere"], "5e.EG.01": ["deccomp"], "5e.EG.02": ["deccomp"], "5e.EG.03": ["relrep"],
+    const Q = { "5e.EG.07": ["empil"], "5e.EG.08": ["empil"], "5e.NC.14": ["factor"], "5e.NC.18": ["automat"], "5e.NC.11": ["prio"], "5e.NC.12": ["prio"], "5e.NC.35": ["automat"], "5e.NC.58": ["eq1"], "5e.NC.68": ["eq1"], "5e.NC.33": ["factor"], "5e.NC.47": ["factor"], "5e.NC.34": ["automat"], "5e.NC.39": ["fracrep"], "5e.NC.43": ["automat"], "5e.NC.36": ["fracrep", "relrep"], "5e.NC.42": ["automat"], "5e.NC.54": ["pow9"], "5e.DP.03": ["statfreq"], "5e.DP.07": ["proba6"], "5e.PF.01": ["proptab"], "5e.PF.06": ["proptab"], "5e.PF.14": ["repere"], "5e.EG.01": ["deccomp"], "5e.EG.02": ["deccomp"], "5e.EG.03": ["relrep"],
       "5e.NC.17": ["progcalc"], "5e.NC.29": ["parenth", "prio"], "5e.NC.65": ["progcalc"], "5e.DP.10": ["proba"], "5e.DP.13": ["proba6"], "5e.PF.07": ["proptab"], "5e.PF.10": ["tabform5"], "5e.EG.14": ["symax"], "5e.EG.26": ["angtri"], "5e.EG.30": ["hauteurs5"], "5e.EG.35": ["quadri"], "5e.EG.40": ["quadri"] };
     REF_FR.f = REF_FR.f || {}; for (const c in F) REF_FR.f[c] = Object.assign({}, REF_FR.f[c] || {}, F[c]);
     REF_FR.q = REF_FR.q || {}; for (const c in Q) REF_FR.q[c] = [...new Set([...(REF_FR.q[c] || []), ...Q[c]])];
