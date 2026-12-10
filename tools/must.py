@@ -37,12 +37,13 @@ def main():
     out = [f"# MUST avant l'ouverture — {datetime.date.today():%d.%m.%Y} (J-{j}, ouverture le 11.01.2027)", ""]
     res = []
     for key, cl, nom in MUST + FR:
-        L = [x for x in F.get(key, []) if not x[4] and not x[5]]  # hors révision, hors « au-delà »
+        L0 = [x for x in F.get(key, []) if not x[4] and not x[5]]  # hors révision, hors « au-delà »
+        L = [x for x in L0 if x[3] != "c"]  # « en classe » (geste réel, matériel) : hors critère des formes
         n = len(L) or 1
         b = sum(1 for x in L if x[3] == "b")
         f9 = sum(1 for x in L if x[2] >= 9)
         d = difficulte(cl)
-        res.append(dict(nom=nom, cle=key, must=(key, cl, nom) in MUST, n=len(L), b=b, f9=f9, d=d,
+        res.append(dict(nom=nom, cle=key, must=(key, cl, nom) in MUST, n=len(L), b=b, c=len(L0) - len(L), f9=f9, d=d,
                         ref=E["referentiels_valides"].get(key), pl=E["planches_difficulte_validees"].get(cl),
                         faibles=sorted(L, key=lambda x: x[2])[:5]))
     rob = (R / "suivi" / "robot" / "resume.txt")
@@ -59,7 +60,7 @@ def main():
             "|---|---|---|---|"]
     for r in res:
         d = f"{r['d'][0]}/{r['d'][1]} notions ({pc(*r['d'])})" if r["d"] else "?"
-        out.append(f"| {'**' + r['nom'] + '**' if r['must'] else r['nom'] + ' (au mieux)'} | {r['b']} bientôt · {'oui' if r['ref'] else 'non' if r['ref'] is False else '–'} | "
+        out.append(f"| {'**' + r['nom'] + '**' if r['must'] else r['nom'] + ' (au mieux)'} | {r['b']} bientôt, {r['c']} en classe · {'oui' if r['ref'] else 'non' if r['ref'] is False else '–'} | "
                    f"{r['f9']}/{r['n']} ({pc(r['f9'], r['n'])}) | {d} · {'oui' if r['pl'] else 'non' if r['pl'] is False else '–'} |")
     out += ["", f"4. Réponses : {rob} ; tests de la nuit : {tn} ; recalcul indépendant : {E['recalcul_reponses']}",
             f"5. Progression : {E['progression_iphone']}",
