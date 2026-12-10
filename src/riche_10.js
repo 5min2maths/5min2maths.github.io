@@ -958,12 +958,32 @@
       "Carré : " + M(a + "^2 = " + a * a) + " cm² ; un demi-disque de rayon " + M(D(r)) + " cm : " + M("3 \\cdot " + D(r) + "^2 : 2 = " + D(d1)) + " cm² ; " + M("A = " + a * a + " + 4 \\cdot " + D(d1) + " = " + D(v)) + " cm².",
       { ctx: "carre-demidisques", guide: [GS("Aire du carré (en cm²) ?", a * a, M(a * a) + " cm²."), GS("Rayon d'un demi-disque (en cm) ?", r, M(a + " : 2 = " + D(r)) + " cm."), GS("Aire d'un demi-disque (en cm²) ?", d1, M(D(d1)) + " cm²."), GS("Aire de la rosace (en cm²) ?", v, M(D(v)) + " cm².")],
         traps: [TR(a * a + 4 * 3 * a * a / 2, "Le rayon est la moitié du côté : " + M(D(r)) + " cm."), TR(a * a + 2 * d1, "Il y a QUATRE demi-disques."), TR(a * a + 4 * 2 * d1, "Ce sont des DEMI-disques : divise l'aire du disque par 2.")] }); };
-  add("aire3", 1, [B("aire3", 1, /accolé/, "accoles"), B("aire3", 1, /surmonté d'un triangle/, "maison"), B("aire3", 1, /lettre T/, "lettre-t"), B("aire3", 3, /bassin carré/, "pelouse-bassin"), quartPi3]);
-  add("aire3", 2, [B("aire3", 2, /trapèze rectangle/, "trapeze-decoupe"), B("aire3", 2, /guirlande/, "fanions"), B("aire3", 2, /façade/, "facade"), B("aire3", 3, /cadre/, "cadre"), old("aire3", 2, ["quart-disque"]), old("aire3", 2, ["demi-disque-fenetre"]), fenetrePerim]);
+  /* 10.12 (/contenu, « Je sais… » 10e : calculer l'aire d'un trapèze avec la formule, ligne sans question) : la formule
+     A = (B + b) · h : 2, directe (niveau 1), puis en situation (prix d'un terrain, unités mélangées, niveau 2). Étalons : MER 10e
+     (GM68, parcelle en trapèze rectangle), champ de 10e. */
+  const trapFormule = () => { for (let t = 0; t < 30; t++) { const B = R.int(7, 18), b = R.int(3, B - 3), h = R.int(3, 12), A = ((B + b) * h) / 2; if ([B, b, h].includes(A) || B + b === h) continue;
+      return Qv("Calcule l'aire d'un trapèze dont les bases (côtés parallèles) mesurent " + M(B) + " cm et " + M(b) + " cm, et dont la hauteur mesure " + M(h) + " cm (en cm²).", A,
+        M("A = \\frac{(B + b) \\cdot h}{2} = \\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = \\frac{" + (B + b) * h + "}{2} = " + D(A)) + " cm².",
+        { ctx: "trapeze-formule", fig: FIG.trapezoid("B = " + B + " cm", "b = " + b + " cm", "h = " + h + " cm"), guide: [GS("Somme des bases " + M("B + b") + " (en cm) ?", B + b, M(B + " + " + b + " = " + (B + b)) + "."), GS(M("(B + b) \\cdot h") + " ?", (B + b) * h, M((B + b) + " \\cdot " + h + " = " + (B + b) * h) + "."), GS("Aire : on divise par 2 (en cm²) ?", A, M(D(A)) + " cm².")],
+          traps: [TR((B + b) * h, "Tu as oublié de diviser par 2 : la formule est " + M("\\frac{(B + b) \\cdot h}{2}") + "."), TR((B * h) / 2, "Il faut la somme des DEUX bases, " + M("B + b") + "."), TR(B * b * h / 2, "On additionne les bases, on ne les multiplie pas."), TR(B * h, "C'est l'aire d'un rectangle de côtés " + M(B) + " et " + M(h) + ", plus grand que le trapèze."), TR(2 * (B + b) + h, "C'est une aire : on multiplie par la hauteur.")] }); } return null; };
+  const trapSituation = () => { const k = pk(["prix", "unites"]);
+    if (k === "prix") { for (let t = 0; t < 30; t++) { const B = 10 * R.int(6, 15), b = 10 * R.int(3, B / 10 - 2), h = 5 * R.int(6, 14), p = pk([45, 60, 75, 80, 120, 150]), A = ((B + b) * h) / 2, P = A * p; if (A % 1) continue;
+        return Qv("Un terrain a la forme d'un trapèze : ses deux côtés parallèles mesurent " + M(B) + " m et " + M(b) + " m, et ils sont distants de " + M(h) + " m. Il est vendu " + M(p) + " CHF le m². Quel est son prix (en CHF) ?", P,
+          "Aire : " + M("\\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = " + D(A)) + " m² ; prix : " + M(D(A) + " \\cdot " + p + " = " + D(P)) + " CHF.",
+          { ctx: "trapeze-prix", fig: FIG.trapezoid(B + " m", b + " m", h + " m"), guide: [GS("Aire du terrain (en m²) ?", A, M("\\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = " + D(A)) + " m²."), GS("Prix (en CHF) ?", P, M(D(A) + " \\cdot " + p + " = " + D(P)) + " CHF.")],
+            traps: [TR(2 * P, "L'aire du trapèze se divise par 2 : " + M("\\frac{(B + b) \\cdot h}{2}") + "."), TR(A, "C'est l'aire : multiplie-la par le prix du m²."), TR(((B * h) / 2) * p, "Il faut la somme des deux côtés parallèles.")] }); } return null; }
+    for (let t = 0; t < 30; t++) { const B = R.int(12, 25) * 10, b = R.int(6, B / 10 - 3) * 10, h = R.int(4, 15) * 10, A = ((B + b) * h) / 2 / 10000; /* B, b, h en cm ; aire en m² */
+      if (Math.round(A * 1000) !== A * 1000) continue; const Bm = B / 100;
+      return Qv("Une plaque de verre a la forme d'un trapèze : la grande base mesure " + M(D(Bm)) + " m, la petite base " + M(b) + " cm et la hauteur " + M(h) + " cm. Calcule son aire (en m²).", A,
+        "Tout en mètres : " + M("B = " + D(Bm)) + " m, " + M("b = " + D(b / 100)) + " m, " + M("h = " + D(h / 100)) + " m ; " + M("A = \\frac{(" + D(Bm) + " + " + D(b / 100) + ") \\cdot " + D(h / 100) + "}{2} = " + D(A)) + " m².",
+        { ctx: "trapeze-unites", fig: FIG.trapezoid(D(Bm).replace("{,}", ",") + " m", b + " cm", h + " cm"), guide: [GS("Petite base en mètres ?", b / 100, M(b + " \\text{ cm} = " + D(b / 100)) + " m."), GS("Hauteur en mètres ?", h / 100, M(D(h / 100)) + " m."), GS("Aire (en m²) ?", A, M(D(A)) + " m².")],
+          traps: [TR(((B + b) * h) / 2, "C'est l'aire en cm² : 1 m² = 10'000 cm²."), TR(((Bm + b) * h) / 2, "Mets toutes les longueurs dans la même unité avant de calculer."), TR(2 * A, "Divise par 2 : " + M("\\frac{(B + b) \\cdot h}{2}") + ".")] }); } return null; };
+  add("aire3", 1, [B("aire3", 1, /accolé/, "accoles"), B("aire3", 1, /surmonté d'un triangle/, "maison"), B("aire3", 1, /lettre T/, "lettre-t"), B("aire3", 3, /bassin carré/, "pelouse-bassin"), quartPi3, trapFormule]);
+  add("aire3", 2, [B("aire3", 2, /trapèze rectangle/, "trapeze-decoupe"), B("aire3", 2, /guirlande/, "fanions"), B("aire3", 2, /façade/, "facade"), B("aire3", 3, /cadre/, "cadre"), old("aire3", 2, ["quart-disque"]), old("aire3", 2, ["demi-disque-fenetre"]), fenetrePerim, trapSituation]);
   add("aire3", 3, [B("aire3", 3, /chemin/, "chemin"), old("aire3", 3, ["stade-perim"]), old("aire3", 3, ["stade-aire"]), perimQuart, carreDemi, quartPi3]);
-  T10.aire3 = [["Additionner des aires (figures accolées)", ["accoles", "maison", "lettre-t", "fanions", "facade", "trapeze-decoupe"]], ["Soustraire des aires (cadre, chemin, bassin)", ["cadre", "chemin", "pelouse-bassin"]],
+  T10.aire3 = [["Aire d'un trapèze (formule, situations)", ["trapeze-formule", "trapeze-prix", "trapeze-unites"]], ["Additionner des aires (figures accolées)", ["accoles", "maison", "lettre-t", "fanions", "facade", "trapeze-decoupe"]], ["Soustraire des aires (cadre, chemin, bassin)", ["cadre", "chemin", "pelouse-bassin"]],
     ["Aires avec des parties de disque", ["quart-disque", "demi-disque-fenetre", "stade-aire", "quart-pi3", "carre-demidisques"]], ["Périmètres par décomposition", ["stade-perim", "fenetre-perim", "perim-quart"]]];
-  C10L.aire3 = ["Figures accolées, bassin, quart de disque", "Découper, cadre, fenêtre, quart de disque", "Chemin, stade, rosace, contours"];
+  C10L.aire3 = ["Figures accolées, bassin, quart de disque, aire d'un trapèze", "Découper, cadre, fenêtre, quart de disque, trapèze en situation", "Chemin, stade, rosace, contours"];
   // ---- grandmanq (10GM1.06) ----
   const rPerim = () => { const r = R.int(3, 15), P = 6 * r;
     return Qv(PI3 + " Un cercle a un périmètre de " + M(P) + " cm. Quel est son rayon (en cm) ?", r, M("2 \\cdot 3 \\cdot r = " + P) + ", donc " + M("r = " + P + " : 6 = " + r) + " cm.",
@@ -1518,11 +1538,45 @@
   add("distrib", 3, [old("distrib", 2, ["erreur"]), trinomeNeg, old("distrib", 3, ["dec-deux"]), old("distrib", 3, ["troisdev"]), old("distrib", 3, ["deuxlettres"])]);
   T10.distrib = [["Facteur numérique (signe compris)", ["simple", "negatif", "v27-dist-moins", "v27-dist-aire", "erreur"]], ["Facteur avec une lettre (monôme × polynôme)", ["lettre", "trinome", "trinome-neg"]], ["Développer, puis réduire", ["dev-plus", "deuxsimples", "deuxdev", "dec-deux", "troisdev", "deuxlettres"]]];
   C10L.distrib = ["k(a + b), signe −, aire, réduire", "Erreur, monôme × trinôme, deux parenthèses", "Trois parenthèses, décimaux, deux lettres"];
-  add("monomes", 1, [old("monomes", 1, ["simple", "exposants", "signe"]), old("monomes", 2, ["deuxlettres"]), old("monomes", 2, ["carre"])]);
-  add("monomes", 2, [old("monomes", 1, ["signe"]), old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur", "carre"]), evalTrois]);
+  /* 10.12 (/contenu, « Je sais… » 10e : nommer coefficient, partie littérale et degré d'un monôme, ligne sans question) :
+     vocabulaire du monôme (MER 10e, aide-mémoire « monôme : coefficient, partie littérale, degré ; monômes semblables »).
+     Monôme parfois écrit hors convention (produit de facteurs) : il faut d'abord le lire. */
+  const LETS = [["x", "y"], ["a", "b"], ["m", "n"]];
+  const monoRand = () => { const [u, v] = pk(LETS), P = { [u]: R.int(1, 4), [v]: R.int(1, 3) }; if (R.rand() < 0.3) delete P[v]; return P; };
+  const deg = (P) => Object.values(P).reduce((s, e) => s + e, 0);
+  const vocCoef = () => { const P = monoRand(), c = R.rand() < 0.2 ? -1 : pk([-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8, 12]) * (R.rand() < 0.15 ? 0.5 : 1), d = deg(P);
+    if (Math.abs(c) === d || c === 1) return null;
+    return Object.assign(Qv("Quel est le coefficient du monôme " + M(mono(c, P, true).replace(/(\d)\.5/, "$1{,}5")) + " ?", c,
+      "Le coefficient est le nombre qui multiplie les lettres, avec son signe : " + M(D(c)) + "." + (c === -1 ? " Devant les lettres, « − » seul veut dire " + M("-1") + "." : ""),
+      { ctx: "vocab-coef", guide: [GS("Le nombre devant les lettres, signe compris ?", c, M(D(c)) + ".")], traps: [TR(-c, "Le signe fait partie du coefficient."), TR(d, "Ça, c'est le degré (somme des exposants) ; le coefficient est le nombre devant."), TR(c === -1 ? 0 : Math.abs(c) === 1 ? 2 : NaN, "« − » seul devant les lettres veut dire " + M("-1") + " : le coefficient est " + M("-1") + ".")] }), { shownOk: true }); };
+  const vocDegre = (lv) => () => { const P = monoRand(), c = pk([-6, -4, -3, 2, 3, 5, 7]), d = deg(P), ks = Object.keys(P);
+    if (lv === 1) { if (d === Math.abs(c) || Math.max(...Object.values(P)) === d) return null;
+      return Qv("Quel est le degré du monôme " + M(mono(c, P, true)) + " ?", d, "Le degré est la somme des exposants des lettres : " + M(ks.map((k) => P[k]).join(" + ") + " = " + d) + " (une lettre sans exposant compte pour 1 ; le coefficient ne compte pas).",
+        { ctx: "vocab-degre", guide: ks.map((k) => GS("Exposant de " + M(k) + " ?", P[k], "Exposant " + P[k] + (P[k] > 1 ? "." : " (une lettre seule a l'exposant 1)."))).concat([GS("Degré (somme des exposants) ?", d, M(d) + ".")]),
+          traps: [TR(Math.max(...Object.values(P)), "On additionne les exposants de TOUTES les lettres."), TR(ks.length, "Ce n'est pas le nombre de lettres : on additionne leurs exposants."), TR(d + Math.abs(c), "Le coefficient ne compte pas dans le degré.")] }); }
+    /* niveau 2 : produit de deux monômes, degré du résultat */
+    const ks0 = Object.keys(P), Q = { [ks0[0]]: R.int(1, 3) }; if (R.rand() < 0.6) Q[pk(LETS.find((L) => L.includes(ks0[0])).filter((z) => z !== ks0[0]))] = R.int(1, 2); const c2 = pk([-5, -3, 2, 4, 6]), Pr = { ...P }; for (const k in Q) Pr[k] = (Pr[k] || 0) + Q[k]; const dr = deg(Pr);
+    if (dr === Math.abs(c * c2)) return null;
+    return Qv("On multiplie les monômes " + M(mono(c, P, true)) + " et " + M(mono(c2, Q, true)) + ". Quel est le degré du résultat ?", dr,
+      "Produit : " + M(mono(c * c2, Pr, true)) + " ; degré " + M(Object.keys(Pr).length > 1 ? Object.keys(Pr).sort().map((k) => Pr[k]).join(" + ") + " = " + dr : String(dr)) + ". (Le degré d'un produit est la somme des degrés : " + M(d + " + " + deg(Q)) + ".)",
+      { ctx: "vocab-degre-produit", guide: [GS("Degré de " + M(mono(c, P, true)) + " ?", d, M(d) + "."), GS("Degré de " + M(mono(c2, Q, true)) + " ?", deg(Q), M(deg(Q)) + "."), GS("Degré du produit ?", dr, M(d + " + " + deg(Q) + " = " + dr) + ".")],
+        traps: [TR(d * deg(Q), "Quand on multiplie, les exposants s'additionnent : les degrés aussi."), TR(Math.max(d, deg(Q)), "Le produit a un degré plus grand : on additionne les degrés."), TR(c * c2, "C'est le coefficient du produit, pas son degré.")] }); };
+  const vocPartie = () => { const P = monoRand(), c = pk([-8, -5, -3, 2, 4, 7, 9]), ks = Object.keys(P).sort(), ans = ks.map((k) => k + (P[k] > 1 ? "^" + P[k] : "")).join("*");
+    const shown = R.rand() < 0.5 ? M(mono(c, P, true)) : M([String(c < 0 ? "(" + c + ")" : c)].concat(ks.flatMap((k) => Array(P[k]).fill(k))).sort(() => R.rand() - 0.5).join(" \\cdot "));
+    return QE("Quelle est la partie littérale du monôme " + shown + " ? (Écris seulement les lettres, avec leurs exposants.)", ans,
+      "Écrit de façon conventionnelle : " + M(mono(c, P, true)) + ". La partie littérale est formée des lettres : " + M(mono(1, P, true)) + " ; le coefficient est " + M(c) + ".",
+      { ctx: "vocab-partie", guide: ks.map((k) => tGR("Combien de fois la lettre " + M(k) + " apparaît-elle (exposant) ?", P[k], M(k + (P[k] > 1 ? "^{" + P[k] + "}" : "")) + ".")).concat([tGX("Partie littérale :", ans, M(mono(1, P, true)) + ".")]),
+        traps: [tTX(mono(c, P, false), "La partie littérale ne contient pas le coefficient " + M(c) + ", seulement les lettres.")] }); };
+  const vocSembl = () => { const [u, v] = pk(LETS), p = R.int(2, 3), q = R.int(1, 2), c = pk([3, 4, 5, -2, -6]), c2 = pk([-1, 7, -4, 0.5, 9].filter((x) => x !== c));
+    if (p === q) return null;
+    const T = (cc, P) => M(mono(cc, P, true).replace(/0\.5/, "0{,}5"));
+    return QC("Lequel de ces monômes est semblable à " + T(c, { [u]: p, [v]: q }) + " ?", [[T(c2, { [u]: p, [v]: q }), ""], [T(c, { [u]: q, [v]: p }), "Les exposants ont été échangés : la partie littérale n'est plus la même."], [T(c, { [u]: p }), "Il manque la lettre " + M(v) + ", donc la partie littérale n'est pas la même (même avec le même coefficient)."], [T(c, { [u]: p, [v]: q + 1 }), "L'exposant de " + M(v) + " n'est pas le même."]],
+      "Deux monômes sont semblables s'ils ont la même partie littérale (mêmes lettres, mêmes exposants) ; le coefficient peut être différent : " + T(c2, { [u]: p, [v]: q }) + ".", "vocab-semblables"); };
+  add("monomes", 1, [old("monomes", 1, ["simple", "exposants", "signe"]), old("monomes", 2, ["deuxlettres"]), old("monomes", 2, ["carre"]), () => pk([vocCoef, vocPartie, vocDegre(1)])()]);
+  add("monomes", 2, [old("monomes", 1, ["signe"]), old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur", "carre"]), evalTrois, () => pk([vocSembl, vocDegre(2)])()]);
   add("monomes", 3, [evalTrois, old("monomes", 2, ["trois"]), old("monomes", 2, ["erreur"]), prodReduire]);
-  T10.monomes = [["Produit de deux monômes", ["simple", "exposants", "signe"]], ["Plusieurs facteurs, plusieurs lettres", ["deuxlettres", "trois", "eval-trois"]], ["Carré d'un monôme, erreur à corriger", ["carre", "erreur"]], ["Multiplier, puis réduire", ["prod-reduire"]]];
-  C10L.monomes = ["Produits, signes, carrés", "Trois facteurs, erreur", "Degré 6, produits à réduire"];
+  T10.monomes = [["Vocabulaire : coefficient, partie littérale, degré, monômes semblables", ["vocab-coef", "vocab-partie", "vocab-degre", "vocab-degre-produit", "vocab-semblables"]], ["Produit de deux monômes", ["simple", "exposants", "signe"]], ["Plusieurs facteurs, plusieurs lettres", ["deuxlettres", "trois", "eval-trois"]], ["Carré d'un monôme, erreur à corriger", ["carre", "erreur"]], ["Multiplier, puis réduire", ["prod-reduire"]]];
+  C10L.monomes = ["Produits, signes, carrés ; coefficient, partie littérale, degré", "Trois facteurs, erreur ; monômes semblables, degré d'un produit", "Degré 6, produits à réduire"];
   add("litconv", 1, [old("litconv", 1, ["parenthese-carre", "carre-coef"]), old("litconv", 1, ["ecriture-courte"]), old("litconv", 2, ["equiv-developpe"]), () => pk([interp, interpStruct, interpProg])()]); /* 07.12 nuit : une entrée « interpréter », comme avant */
   add("litconv", 2, [old("litconv", 1, ["moins-carre"]), old("litconv", 2, ["equiv-reduire"]), old("litconv", 2, ["contre-exemple"]), interpSit, () => pk([interp, interpProg, interpLettre])()]);
   add("litconv", 3, [old("litconv", 1, ["moins-carre"]), old("litconv", 3, ["equiv-deuxsimples"]), old("litconv", 3, ["compte-equiv"]), () => pk([interpSit, interpLettre])()]);
