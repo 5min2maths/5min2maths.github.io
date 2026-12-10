@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 596212374, "10college": 782792032, "11college": -861263296, "12college": -941662521, "13college": -1344222162, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 596212374, "10college": 782792032, "11college": -861263296, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
   "10college|affine": 1955283527,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -658,7 +658,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 596212374, "10college": 
   "13college|uvol": -1497821181,
   "13college|valint": -1777867453,
   "13college|valnum": 830410626,
-  "13college|vecteurs": 988015549,
+  "13college|vecteurs": 29313831,
   "13college|vitesse": 1137079752,
   "13college|vol": -1416543368,
   "13college|volcomp": 1462459542,

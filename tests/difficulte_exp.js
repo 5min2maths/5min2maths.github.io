@@ -59,4 +59,7 @@ window.DIFF_EXP = {  /* tests/difficulte.html : formes (ctx) prévues par classe
     "pythfig": {"1": ["diag-face", "ecran", "losange-carreau", "losange-panneau", "losange-vitrail", "portail", "rect"], "2": ["armoire", "carre", "cube", "cyl-baton", "diag-face", "equi", "isocele", "isocele-aire", "pave", "poutre", "rect-exact", "trapeze-rect"], "3": ["boite-diag", "chalet", "cyl-baton", "hexagone", "isocele-aire", "louvre", "pave-exact", "pyrhaut", "tige", "trapeze-rect"]},
     "pente": {"1": ["denivele", "droite", "horiz-simple", "pente-route", "toboggan"], "2": ["chemin", "comparer", "descente", "erreur-km", "gravir", "rampe"], "3": ["altitude", "carte-echelle", "comparer", "pente-carte", "route-km"]}
   },
+  "CH13": {
+    "vecteurs": {"1": ["combinaison", "composantes", "scalaire-simple", "v27-vec-A", "v27-vec-B", "v27-vec-jeu"], "2": ["angle", "colineaire", "orthogonal-k", "param-deux-points", "param-point", "param-reduite", "param-t", "vecteurs-n2-0", "vecteurs-n3-0"], "3": ["angle", "colineaire", "norme-combinaison", "norme-param", "param-axe", "param-reduite"]}
+  },
 };

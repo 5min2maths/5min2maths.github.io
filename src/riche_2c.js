@@ -1742,12 +1742,18 @@
     return QN("La droite " + eqv(A, d) + " coupe l'axe des abscisses en un point. Quelle est son abscisse ?", x,
       "Sur l'axe des abscisses, " + M("y = 0") + " : " + M(A[1] + tm(d[1], "t", false) + " = 0") + ", " + M("t = " + fT(t)) + ". Alors " + M("x = " + A[0] + " + " + par(d[0]) + " \\cdot " + par(fT(t)) + " = " + fT(x)) + ".",
       { ctx: "param-axe", guide: [GR(M("t") + " pour lequel " + M("y = 0") + " ?", t, M("t = " + fT(t)) + "."), GR(M("x") + " ?", x, M(fT(x)) + ".")], traps: [TR(t, "C'est la valeur du paramètre ; on demande l'abscisse " + M("x") + "."), TR(A[0], "Le point de départ n'est pas sur l'axe : cherche d'abord " + M("t") + ".")] }); };
-  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, old("vecteurs", 2, ["vecteurs-n3-0"]), () => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))()]);
-  add("vecteurs", 2, [old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
+  /* 11.12 (/contenu intégration, grille du 10.12) : orthogonalité à paramètre et point d'une équation vectorielle sortent du N1 ;
+     le produit scalaire garde au N1 sa forme d'une étape (tests/ref_matu : ≥ 3 techniques par niveau, règle tenue). */
+  const scalSimple = () => { const u = [nz(-5, 5), nz(-5, 5)], v = [nz(-5, 5), nz(-5, 5)], w = u[0] * v[0] + u[1] * v[1];
+    return QN("Calcule le produit scalaire " + M("\\vec{u} \\cdot \\vec{v}") + " avec " + M("\\vec{u} = " + vc(u[0], u[1])) + " et " + M("\\vec{v} = " + vc(v[0], v[1])) + ".", w,
+      M("\\vec{u} \\cdot \\vec{v} = " + par(u[0]) + " \\cdot " + par(v[0]) + " + " + par(u[1]) + " \\cdot " + par(v[1]) + " = " + w) + ".",
+      { ctx: "scalaire-simple", guide: [GR("Produit scalaire ?", w, M(w) + ".")], traps: [TR(u[0] * v[1] + u[1] * v[0], "On multiplie composante par composante : x avec x, y avec y."), TR(u[0] * v[0] - u[1] * v[1], "C'est une somme : x·x' + y·y'.")] }); };
+  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, scalSimple]);
+  add("vecteurs", 2, [() => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))(), old("vecteurs", 2, ["vecteurs-n3-0"]), old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
   add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam, () => (R.rand(), R.rand(), pk([paramReduite, paramAxe]))()]);
   T13.vecteurs = [["Composantes, points, norme", ["composantes", "v27-vec-A", "v27-vec-B", "v27-vec-jeu", "vecteurs-n2-0", "norme-param"]], ["Combinaisons, colinéarité", ["combinaison", "colineaire", "norme-combinaison"]],
-    ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]], ["Équation vectorielle, paramétrique d'une droite", ["param-point", "param-t", "param-deux-points", "param-reduite", "param-axe"]]];
-  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire, point d'une équation vectorielle", "Norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
+    ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle", "scalaire-simple"]], ["Équation vectorielle, paramétrique d'une droite", ["param-point", "param-t", "param-deux-points", "param-reduite", "param-axe"]]];
+  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire (calcul direct)", "Point d'une équation vectorielle, perpendicularité à paramètre, norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
 
   Object.assign(C2C13, { vc, combinaison, orthoK, normeParam });
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
