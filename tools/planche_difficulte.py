@@ -4,6 +4,8 @@
 Usage : python3 tools/planche_difficulte.py <classe> <ids,…> <racine_avant> <rapport_avant.md> <sortie.html> [titre]
   racine_avant : copie des sources d'avant (ex. git archive <commit> src tests/france.html | tar -x -C <dossier>) ;
   rapport_avant.md : suivi/difficulte/<classe>.md d'avant (niveau estimé moyen N1 / N2 / N3) ; l'après est lu dans suivi/difficulte/.
+  --regles <fichier.json> (11.12, facultatif) : {"regles": {type: [règle N1, N2, N3]}, "types": {notion: type}} → la règle de la
+  grille appliquée est écrite sous chaque question « après » (types : tools/grille_difficulte.md, règles par type de problème).
 Pour chaque notion : 2 questions par niveau (formes différentes) AVANT et APRÈS, avis « OK / À revoir » + remarque
 enregistrés dans localStorage, bouton de téléchargement. Formules rendues par MathJax (CDN). Aucune donnée d'élève."""
 import html, json, re, subprocess, sys
@@ -57,13 +59,16 @@ def moyennes(md):
 
 
 def main():
-    cl, ids, avant, md_av, sortie = sys.argv[1], sys.argv[2].split(","), Path(sys.argv[3]).resolve(), sys.argv[4], Path(sys.argv[5])
-    titre = sys.argv[6] if len(sys.argv) > 6 else cl
+    a = sys.argv[1:]; RG = {}
+    if "--regles" in a: k = a.index("--regles"); RG = json.loads(Path(a[k + 1]).read_text(encoding="utf-8")); del a[k:k + 2]
+    cl, ids, avant, md_av, sortie = a[0], a[1].split(","), Path(a[2]).resolve(), a[3], Path(a[4])
+    titre = a[5] if len(a) > 5 else cl
+    regle = lambda id_, d: (RG.get("regles", {}).get(RG.get("types", {}).get(id_, ""), ["", "", ""]))[d - 1]
     A, B = tirer(avant, cl, ids), tirer(R, cl, ids)
     fB = R / "suivi" / "difficulte" / f"{re.sub(r'MA[12]$', '', cl)}.md"
     mA, mB = moyennes(md_av) if Path(md_av).exists() else {}, moyennes(fB) if fB.exists() else {}
     jour = sortie.parent.name.split("_")[-1]
-    cell = lambda L: "<hr>".join((x["fig"] and '<div class="fig">' + x["fig"] + "</div>") + x["q"] + '<div class="sc">' + html.escape(x["ctx"]) + "</div>" for x in L) or "—"
+    cell = lambda L, r="": "<hr>".join((x["fig"] and '<div class="fig">' + x["fig"] + "</div>") + x["q"] + '<div class="sc">' + html.escape(x["ctx"]) + (" · <i>" + html.escape(r) + "</i>" if r else "") + "</div>" for x in L) or "—"
     H = [f'<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Difficulté des niveaux — {html.escape(titre)} — {jour}</title>',
          '<script>window.MathJax={tex:{inlineMath:[["\\\\(","\\\\)"]]},svg:{fontCache:"global"}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>',
          "<style>body{font:15px/1.45 system-ui,sans-serif;margin:16px;max-width:1300px;color:#1d2b4f}h1{font-size:1.3rem}h2{margin-top:28px;border-bottom:2px solid #1d2b4f;font-size:1.1rem}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:8px 0 4px}td,th{border:1px solid #ccd5e6;padding:6px 8px;vertical-align:top;font-size:.9rem;width:33%}th{background:#e4ecff;text-align:left}tr>:first-child{width:5%}td.av{background:#f6f6f6;color:#555}.id{font-family:monospace}.sc{color:#5b6687;font-size:.75rem;font-family:monospace}.fig svg{max-width:220px;height:auto}.avis{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 8px;background:#fbfcfe;border:1px solid #ccd5e6;margin-bottom:18px}.avis label{padding:6px 12px;border:1px solid #ccd5e6;border-radius:999px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}.avis input[type=radio]{margin-right:6px}.avis input[type=text]{flex:1;min-width:220px;padding:7px;border:1px solid #ccd5e6;border-radius:6px;font:inherit}#bar{position:sticky;bottom:0;background:#1d2b4f;color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;border-radius:8px}#bar button{font:inherit;font-weight:700;padding:8px 14px;border-radius:6px;border:0;cursor:pointer}</style>",
@@ -74,7 +79,7 @@ def main():
         H.append(f'<h2><span class="id">{id_}</span> — {html.escape(B[id_]["label"])} <span class="sc">niveau estimé N1 / N2 / N3 : avant {mA.get(id_, "–")} → après {mB.get(id_, "–")}</span></h2>')
         H.append("<table><tr><th></th><th>Niveau 1</th><th>Niveau 2</th><th>Niveau 3</th></tr>")
         H.append('<tr><th style="width:4%">avant</th>' + "".join('<td class="av">' + cell(A[id_].get(str(d), [])) + "</td>" for d in (1, 2, 3)) + "</tr>")
-        H.append('<tr><th style="width:4%">après</th>' + "".join("<td>" + cell(B[id_].get(str(d), [])) + "</td>" for d in (1, 2, 3)) + "</tr></table>")
+        H.append('<tr><th style="width:4%">après</th>' + "".join("<td>" + cell(B[id_].get(str(d), []), regle(id_, d)) + "</td>" for d in (1, 2, 3)) + "</tr></table>")
         k = html.escape(f"{titre}|{id_}")
         H.append(f'<div class="avis" data-k="{k}"><label><input type="radio" name="{k}" value="OK">OK</label><label><input type="radio" name="{k}" value="À revoir">À revoir</label><input type="text" placeholder="Remarque (facultatif) : quel niveau, pourquoi…"></div>')
     key = f"pepite-difficulte-{cl}-{jour}"

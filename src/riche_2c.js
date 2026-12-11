@@ -565,7 +565,15 @@
       Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof13() ? v13 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
     for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T13[id]); if (typeof COMPS !== "undefined" && C13L[id]) getter(COMPS, id, C13L[id]); }
   };
-  globalThis.C2C13 = { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, __reg };
+  /* 11.12 après-midi (/contenu, GRILLE N1–N3 en 2e Collège, tools/grille_difficulte.md) : recomposition d'une notion de 2e par
+     déplacement de ses formes (ctx) entre niveaux. spec[lv] : « n:ctx1|ctx2 » (forme du niveau n d'avant) ou une fonction (forme
+     neuve) ; N3 : aucun QCM, et sans figure si geo (l'élève fait son croquis). Appelée à la fin de chaque chapitre, avant __reg. */
+  const grille13 = (id, spec, geo) => { const S = { 1: L13[id][1], 2: L13[id][2], 3: L13[id][3] };
+    const fx = (lv, cs) => () => { for (let t = 0; t < 80; t++) { let q = null; try { q = S[lv](); } catch (e) { q = null; } if (q && cs.includes(q.ctx)) return q; } return null; };
+    const nf = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(voir la figure\)/g, "").replace(/\s*\(Schéma pas à l'échelle\.\)/g, ""); } return q; };
+    const nq = (f) => () => { const q = f(); return q && q.choix ? null : q; };
+    for (const lv of [1, 2, 3]) add(id, lv, spec[lv].map((s) => { const f = typeof s === "string" ? fx(+s[0], s.slice(2).split("|")) : s; return lv === 3 ? (geo ? nf(nq(f)) : nq(f)) : f; })); };
+  globalThis.C2C13 = { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, grille13, pool, old, oldT, __reg };
 })();
 // @chapitre cart cercle cercletan droites droitesinter — Chapitre 1. Équations cartésiennes (2.GE.03–05 ; étalons E1.
 (function () {
@@ -767,6 +775,41 @@
   C13L.cercletan = ["Diamètre, point, tangent à un axe, tangentes horizontales", "Cercles tangents, centre sur un axe, équation d'une tangente", "Pente de la tangente, rayon tangent à une droite oblique, tangent aux deux axes"];
 
   Object.assign(C2C13, { perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 1. */
+  { const G = globalThis.C2C13.grille13;
+    /* forme d'un niveau d'avant (filtrée par ctx) ; sansRep : refuse un tirage dont un piège écrit la réponse (« = 5 ») */
+    const fx13 = (id, lv, c) => { const f = L13[id][lv]; return () => { for (let t = 0; t < 80; t++) { let q = null; try { q = f(); } catch (e) { q = null; } if (q && q.ctx === c) return q; } return null; }; };
+    const sansRep = (f) => () => { const q = f(); if (!q || !q.spec || !isFinite(q.spec.value)) return q; const a = String(Math.round(q.spec.value * 1e6) / 1e6);
+      return (q.traps || []).some((t) => new RegExp("=\\s*" + a.replace(".", "\\.") + "(?![\\d,.])").test(String(t.m))) ? null : q; };
+    /* nature (N2) : indice propre à la forme (l'indice général de la notion cite distance, milieu, pente) */
+    const natureH = (() => { const f = fx13("cart", 2, "nature"); return () => { const q = f(); if (q) q.hint = "Calcule les carrés des trois longueurs et compare-les : deux égales (isocèle), la somme de deux égale à la troisième (rectangle)."; return q; }; })();
+    const rhsR2 = () => { const a = nz(-6, 6), b = nz(-6, 6), r = ri(2, 9);
+      return QN("Le cercle de centre " + M(pt("C", a, b)) + " et de rayon " + M(r) + " a pour équation " + M("(x" + tm(-a, "", false) + ")^2 + (y" + tm(-b, "", false) + ")^2 = k") + ". Que vaut " + M("k") + " ?", r * r,
+        "Équation d'un cercle : " + M("(x - a)^2 + (y - b)^2 = r^2") + ", donc " + M("k = " + r + "^2 = " + r * r) + ".",
+        { ctx: "rhs-r2", guide: [GR("Le membre de droite est le carré du rayon : " + M(r + "^2") + " = ?", r * r, M(r * r) + ".")], traps: [TR(r, "Le membre de droite est " + M("r^2") + ", pas " + M("r") + "."), TR(2 * r, M("r^2") + " veut dire " + M("r \\cdot r") + ".")] }); };
+    const interAbs = () => { const a = nz(-4, 4), c = nz(-4, 4), x = nz(-6, 6); if (a === c) return null; const b = ri(-9, 9), d = (a - c) * x + b;
+      return QN("Les droites " + M(red(a, b)) + " et " + M(red(c, d)) + " se coupent en un point. Quelle est son abscisse ?", x,
+        "Au point commun, les deux ordonnées sont égales : " + M(exS(a, b) + " = " + exS(c, d)) + ", donc " + M(fT(a - c) + "x = " + fT(d - b)) + " et " + M("x = " + fT(x)) + ".",
+        { ctx: "inter-abs", guide: [GR("On écrit " + M(exS(a, b) + " = " + exS(c, d)) + ". Que vaut " + M("x") + " ?", x, M("x = " + fT(x)) + ".")], traps: [TR(a * x + b, "C'est l'ordonnée du point ; on demande l'abscisse.")] }); };
+    const interVert = () => { const a = nz(-5, 5), b = ri(-9, 9), x = nz(-6, 6), y = a * x + b;
+      return QN("Les droites " + M(red(a, b)) + " et " + M("x = " + fT(x)) + " se coupent en un point. Quelle est son ordonnée ?", y,
+        "Le point commun a pour abscisse " + M(fT(x)) + " : " + M("y = " + fT(a) + " \\cdot " + par(x) + (b ? (b > 0 ? " + " : " - ") + Math.abs(b) : "") + " = " + fT(y)) + ".",
+        { ctx: "inter-vert", guide: [GR("Remplace " + M("x") + " par " + M(fT(x)) + " dans " + M(red(a, b)) + " : " + M("y") + " = ?", y, M(fT(y)) + ".")], traps: [TR(x, "C'est l'abscisse du point ; on demande l'ordonnée.")] }); };
+    const perpPente = () => { const p = pk([2, 3, 4, 5, -2, -3, -4, 0.5, -0.5]), v = -1 / p;
+      return QN("Une droite a pour pente " + M(fT(p)) + ". Quelle est la pente d'une droite qui lui est perpendiculaire ? (fraction acceptée)", v,
+        "Deux droites (non verticales) sont perpendiculaires si le produit de leurs pentes vaut " + M("-1") + " : " + M("m' = -\\frac{1}{" + fT(p) + "} = " + fS(v)) + ".",
+        { ctx: "perp-pente", guide: [GR("Produit des pentes = " + M("-1") + ". Pente cherchée ?", v, M(fS(v)) + ".")], traps: [TR(-p, "On prend l'inverse ET l'opposé."), TR(1 / p, "Il faut aussi changer le signe.")] }); };
+    G("cercle", { 1: ["1:centre-rayon", "1:point-position", rhsR2, "1:equation-c"], 2: ["1:inter-axe-x", "2:centre-dev", "2:position-droite", "2:rayon-dev", "2:param-c"], 3: ["3:inter-droite", "3:trois-points", "3:inter-dev", "3:rayon-tangent"] });
+    G("droitesinter", { 1: ["1:inter-reduites", interAbs, perpPente, interVert], 2: ["1:deux-points-inter", "1:mediane", "2:inter-frac", "2:hauteur", "2:mediatrice"], 3: ["1:offres-sport", "2:rencontre", "3:aire-triangle", "3:orthocentre", "3:parallele-param", "3:circ-centre"] }, true);
+    G("cart", { 1: ["1:cart-n2-0", "1:cart-n1-0", "1:v27-phare", "1:v27-cart-inv"], 2: ["1:perimetre", natureH, "2:parallelogramme", "2:symetrique", "2:centre-gravite", "2:distance-param", "2:partage"], 3: ["3:gravite-inverse", "3:equidistant", "3:aire-determinant", "3:angle-droit"] }, true);
+    const penteAB = () => { const x1 = ri(-6, 4), y1 = ri(-6, 6), dx = pk([1, 2, 3, 4, 5]), m = pk([2, 3, -2, -3, 0.5, -0.5, 1.5]), dy = m * dx; if (!Number.isInteger(dy)) return null;
+      return QN("Quelle est la pente de la droite qui passe par " + M(pt("A", x1, y1)) + " et " + M(pt("B", x1 + dx, y1 + dy)) + " ? (fraction acceptée)", m,
+        M("m = \\frac{y_B - y_A}{x_B - x_A} = \\frac{" + fT(dy) + "}{" + dx + "} = " + fS(m)) + ".",
+        { ctx: "pente-ab", guide: [GR(M("\\frac{y_B - y_A}{x_B - x_A}") + " = ?", m, M(fS(m)) + ".")], traps: [TR(1 / m, "Différence des ordonnées en haut, des abscisses en bas.")] }); };
+    G("droites", { 1: ["1:cartesienne-reduite", "1:inter-axes", "1:vecteur-directeur", penteAB], 2: ["1:pente-perp", "2:deux-points", "2:parallele", "2:vect-dir-cart", "2:perpendiculaire", "2:parametre"], 3: ["3:perp-cart", "3:systeme", "3:concours", "3:point-sur-droite"] });
+    const tanH = sansRep(fx13("cercletan", 2, "tan-droite-h"));
+    G("cercletan", { 1: ["1:v27-cer-P", "1:tan-pts-horiz", "1:diam-r2", "1:v27-cer2-axe", "1:v27-cer-diam"], 2: ["2:tan-equation", "2:v27-cer2-deux", tanH, "2:centre-axe"], 3: ["3:v27-tan-centre", "3:v27-tan-h", "3:deux-axes", "3:pente-tan", "3:tangent-oblique"] }, true);
+    for (const [id, i, c] of [["cercle", 0, "rhs-r2"], ["droitesinter", 0, "inter-abs"], ["droitesinter", 1, "perp-pente"], ["droitesinter", 0, "inter-vert"], ["droites", 0, "pente-ab"]]) if (T13[id] && T13[id][i]) T13[id][i][1].push(c); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre ineqgraph ineqpoly polydiv polyexpr polyfact — Chapitre 3. Fonctions polynomiales (2.AL.01, 2.AL.04b–c, 2.F
@@ -937,6 +980,19 @@
   C13L.ineqgraph = ["Lire f(x) ≷ 0, f(x) ≷ k, f(x) ≷ g(x), compter les entiers", "Asymptote verticale, zéro double, solutions entières, trois intersections", "Zéro double, encadrement, intersection à calculer, trois intersections"];
 
   Object.assign(C2C13, { pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4 });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 3. */
+  { const G = globalThis.C2C13.grille13;
+    const zerosFact = () => { const a = nz(-7, 7), b = nz(-7, 7), c = pk([1, 3, 5, -1, -3]); if (a === b) return null;
+      return QSet("Résous " + M("(x" + tm(-a, "", false) + ")(x" + tm(-b, "", false) + ")(2x" + tm(-c, "", false) + ") = 0") + ". Sépare les solutions par « ; ».", [a, b, c / 2],
+        "Un produit est nul si l'un de ses facteurs est nul : " + M("x = " + fT(a)) + ", " + M("x = " + fT(b)) + " ou " + M("2x = " + fT(c)) + ", soit " + M("x = " + fS(c / 2)) + ".",
+        { ctx: "zeros-facteurs", guide: [GR("Le facteur " + M("2x" + tm(-c, "", false)) + " s'annule pour " + M("x") + " = ?", c / 2, M(fS(c / 2)) + ".")] }); };
+    const valP = () => { const a = pk([-2, -1, 1, 2, 3]), b = ri(-5, 5), c = ri(-9, 9), d = ri(-12, 12), v = a ** 3 + b * a * a + c * a + d;
+      return QN("Soit " + M("P(x) = x^3" + tm(b, "x^2", false) + tm(c, "x", false) + tm(d, "", false)) + ". Calcule " + M("P(" + fT(a) + ")") + ".", v,
+        M("P(" + fT(a) + ") = " + par(a) + "^3" + (b ? " + " + par(b) + " \\cdot " + par(a) + "^2" : "") + (c ? " + " + par(c) + " \\cdot " + par(a) : "") + (d ? " + " + par(d) : "") + " = " + fT(v)) + "." + (v ? "" : " Donc " + M(fT(a)) + " est une racine de " + M("P") + "."),
+        { ctx: "valeur-P", guide: [GR(M(par(a) + "^3") + " = ?", a ** 3, M(fT(a ** 3)) + "."), GR(M("P(" + fT(a) + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR(-(a ** 3) + b * a * a + c * a + d, M(par(a) + "^3") + " : attention au signe.")] }); };
+    G("polyfact", { 1: ["1:produit-nul", zerosFact, valP, "1:evidence-zeros"], 2: ["1:bicarree-simple", "1:racine-donnee", "2:racine-evidente", "2:factor-complet", "2:bicarree", "2:bicarree-neg"], 3: ["3:racine-frac", "3:factor-deg4", "3:tricarree", "3:deg4-rationnelles"] });
+    G("polydiv", { 1: ["1:racine-test", "1:quotient-xa", "1:reste-xa", "1:div-x2"], 2: ["2:quotient-reste", "2:div-deg2-reste", "2:reste-puissance", "2:param-k"], 3: ["3:reste-deux", "3:divisible-deg2", "3:division-deg2", "3:horner-2x"] });
+    for (const [id, i, c] of [["polyfact", 0, "zeros-facteurs"], ["polyfact", 0, "valeur-P"]]) if (T13[id] && T13[id][i]) T13[id][i][1].push(c); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre eqrat fracetage fracrat homog homogrec ineqfrac probrat valint — Chapitre 4. Fonctions rationnelles (2.AL.02–04d, 2.FO.06, 2.
@@ -1203,6 +1259,26 @@
   C13L.homogrec = ["Réciproque de a/x + b, f⁻¹(k), valeur jamais atteinte", "Réciproque en une fraction, valeur interdite de f⁻¹, préimage", "Point du graphe de f⁻¹, points sur y = x, réciproque générale, coût moyen"];
 
   Object.assign(C2C13, { QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 4. */
+  { const G = globalThis.C2C13.grille13;
+    const etageSimple = () => { const a = pk([2, 3, 4, 6, 8, 9, 12]), b = pk([2, 3, 4]); if (a % b) return null;
+      return QX("Simplifie " + M("\\dfrac{\\frac{" + a + "}{x}}{\\frac{" + b + "}{x^2}}") + " (pour " + M("x \\ne 0") + ").", (a / b) + "*x",
+        "Diviser par une fraction, c'est multiplier par son inverse : " + M("\\frac{" + a + "}{x} \\cdot \\frac{x^2}{" + b + "} = " + (a / b === 1 ? "" : a / b) + "x") + ".",
+        { ctx: "etage-simple", guide: [GX("Écris le produit par l'inverse, puis simplifie :", (a / b) + "*x", M((a / b === 1 ? "" : a / b) + "x") + ".")], traps: [TX((a * b) + "/x^3", "On multiplie par l'INVERSE de la fraction du bas.")] }); };
+    const robGuide = () => { const [a, b, t] = pk([[3, 6, 2], [4, 12, 3], [6, 12, 4], [10, 15, 6], [12, 24, 8], [6, 3, 2], [20, 30, 12]]);
+      return QN("Un robinet remplit une cuve en " + M(a) + " h, un autre en " + M(b) + " h. En une heure, ils remplissent ensemble " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "}") + " de la cuve. On note " + M("t") + " la durée du remplissage avec les deux robinets : " + M("\\frac{1}{t} = \\frac{1}{" + a + "} + \\frac{1}{" + b + "}") + ". Que vaut " + M("t") + " (en h) ?", t,
+        M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = \\frac{1}{" + t + "}") + ", donc " + M("t = " + t) + " h.",
+        { ctx: "robinets-guide", guide: [GR(M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "}") + " = ? (fraction)", 1 / t, M("\\frac{1}{" + t + "}") + "."), GR(M("t") + " = ?", t, M(t) + " h.")], traps: [TR(a + b, "Les débits s'ajoutent, pas les durées."), TR((a + b) / 2, "Ce n'est pas une moyenne : ensemble, c'est plus rapide que chacun.")] }); };
+    const melGuide = () => { const [V, p, q] = pk([[12, 40, 30], [10, 30, 20], [20, 25, 20], [6, 50, 30], [8, 60, 40], [15, 20, 12]]), s = V * p / 100, x = s / (q / 100) - V; if (!Number.isInteger(x) || x <= 0) return null;
+      return QN("On a " + M(V) + " L de sirop dilué à " + M(p) + " % de sucre, soit " + M(fT(s)) + " L de sucre. On ajoute " + M("x") + " litres d'eau pour obtenir une concentration de " + M(q) + " % : " + M("\\frac{" + fT(s) + "}{" + V + " + x} = " + fT(q / 100)) + ". Que vaut " + M("x") + " ?", x,
+        M(fT(s) + " = " + fT(q / 100) + "(" + V + " + x)") + ", donc " + M(V + " + x = " + fT(V + x)) + " et " + M("x = " + x) + " L.",
+        { ctx: "melange-guide", guide: [GR("Volume total " + M(V + " + x") + " = ?", V + x, M(fT(s) + " : " + fT(q / 100) + " = " + fT(V + x)) + " L."), GR(M("x") + " = ?", x, M(x) + " L.")], traps: [TR(V + x, "C'est le volume total ; on demande l'eau ajoutée.")] }); };
+    G("fracrat", { 1: ["1:evidence", "1:somme-meme-den", "1:diff-carres", "1:trinome"], 2: ["1:produit-simple", "2:deux-trinomes", "2:somme-deux", "2:oppose", "2:evidence-diff", "2:quotient-frac"], 3: ["3:difference", "3:produit", "3:carre-parfait", "3:division"] });
+    G("fracetage", { 1: ["1:etage-monome", "1:continue1", "2:etage-somme", etageSimple], 2: ["1:etage-produit", "1:etage-inverse", "2:etage-quotient-b", "2:etage-quotient", "2:continue2"], 3: ["3:etage-diff", "3:continue3", "3:etage-double", "3:etage-quotient3"] });
+    G("homogrec", { 1: ["1:recip-simple", "1:v27-hom-val", "1:image-interdite", "1:v27-hom-expr"], 2: ["2:v27-hom2-interdit", "2:v27-hom2-c", "2:recip-onefrac", "2:preimage"], 3: ["3:recip-general", "3:v27-hom3-graphe", "3:v27-hom3-affiches", "3:point-fixe"] });
+    G("probrat", { 1: [robGuide, melGuide, "1:aller-retour", "1:robinet-vidange"], 2: ["1:robinets", "1:melange", "2:vitesse-moyenne-inverse", "2:travail-second", "2:concentration2", "2:courant"], 3: ["3:travail-ecart", "3:temps-gagne", "3:cycliste", "3:prix-unitaire"] });
+    for (const [id, i, c] of [["fracetage", 0, "etage-simple"], ["probrat", 0, "robinets-guide"]]) if (T13[id] && T13[id][i]) T13[id][i][1].push(c);
+    if (T13.probrat) T13.probrat[T13.probrat.length - 1][1].push("melange-guide"); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre expfrac expo modexp — Chapitre 5. Exponentielles (2.FO.10a–b, 2.FO.11a, 2.FO.12a ;
@@ -1308,6 +1384,12 @@
   C13L.expfrac = ["Racines, a^(p/q), racine en puissance, x^(1/q) = a", "Exposants négatifs, fractions, produit de racines, x^(p/q) = a", "Calculs mêlés, quotients de racines, exposant négatif"];
 
   Object.assign(C2C13, { QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4 });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 5. */
+  { const G = globalThis.C2C13.grille13;
+    G("modexp", { 1: ["1:capital", "1:modexp-n2-2", "1:modexp-n2-0", "1:modexp-n2-1"], 2: ["1:erreur", "1:taux-deux-ans", "1:modexp-n3-2|modexp-n3-1|modexp-n3-0", "2:taux-global", "2:demi-vie-inverse", "2:demi-seuil"], 3: ["3:seuil", "3:taux-mensuel", "3:comparer-placements", "3:demi-vie-calcul", "3:taux-cible", "2:remonter-le-temps"] });
+    /* produit-racines au N3 : indice propre à la forme (l'indice du niveau parle d'exposant négatif) */
+    const prodRacH = (() => { const f = L13.expfrac[3]; return () => { for (let t = 0; t < 80; t++) { let q = null; try { q = f(); } catch (e) { q = null; } if (q && q.ctx === "produit-racines") { q.hint = "Écris chaque racine comme une puissance : la racine n-ième de x^p vaut x^(p/n) ; puis additionne les exposants."; return q; } } return null; }; })();
+    G("expfrac", { 1: ["1:x-puiss", "1:rac-somme", "1:puiss-simple", "1:racine-vers-puiss"], 2: ["2:puiss-negative-frac", "2:produit-racines2", "2:puiss-frac-base", "2:x-puiss-23"], 3: [prodRacH, "3:x-puiss-neg", "3:quotient-racines4", "3:calcul-mixte"] }); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre log logbase — Chapitre 7. Logarithmes (2.FO.10c–e, 2.FO.11b–c ; étalons E7
@@ -1377,6 +1459,10 @@
   C13L.logbase = ["Valeurs exactes, calculatrice, log_b a = 1/log_a b", "Base √b, chaîne de logarithmes, base < 1", "Quotient, somme de bases, aˣ = bˣ⁻ᵏ, puissances fractionnaires"];
 
   Object.assign(C2C13, { lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 7. */
+  { const G = globalThis.C2C13.grille13;
+    G("log", { 1: ["1:log-fraction", "1:prop-simple", "1:calcul", "1:eq-def"], 2: ["1:log-racine", "2:eq-log-simple", "2:log-base-inverse", "2:resoudre-10x", "2:exprimer", "2:erreur", "3:proprietes"], 3: ["3:v27-log-base", "3:eq-exp-log", "3:eq-log", "3:v27-log-puiss"] });
+    G("logbase", { 1: ["1:calc-log2", "1:inverse", "1:exacte-inverse", "1:exacte"], 2: ["2:calculatrice", "2:base-racine", "2:calc-base-frac", "3:exacte-composee"], 3: ["3:equation-base", "3:somme-bases", "3:quotient", "2:produit-chaine"] }); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre absval bijection compo decomp morceaux recip — Chapitre 6. Composition et réciproque (2.FO.01–03, 2.FO.05 ;
@@ -1537,6 +1623,10 @@
   C13L.decomp = ["Intérieur d'une puissance ou d'une racine, extérieur, ordre de composition", "Extérieur d'une fraction, intérieur, trois fonctions", "Forme canonique, somme, intérieur, maximum par décomposition"];
 
   Object.assign(C2C13, { cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 6. */
+  { const G = globalThis.C2C13.grille13;
+    G("recip", { 1: ["1:recip-n3-0", "1:recip-valeur", "1:point-symetrique", "1:cube-simple"], 2: ["1:recip-intersection", "2:racine-valeur", "2:recip-n2-0", "2:recip-affine-frac", "2:verif-recip"], 3: ["3:racine", "3:recip-points", "3:parabole-restreinte", "3:sommet-restreint", "3:compo-recip", "3:cube"] });
+    G("bijection", { 1: ["1:v27-bij-gauche", "1:injective-choix", "1:v27-bij-preimage", "1:bij-canonique"], 2: ["2:restreindre-neg", "2:image-intervalle", "2:v27-bij2-gauche", "2:v27-bij2-preimage"], 3: ["3:restreindre-frac", "3:image-intervalle-neg", "3:preimage-neg", "3:compter-injectives"] }); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre sinlaw triaire — Chapitre 8. Trigonométrie du triangle quelconque (2.GE.01–02
@@ -1600,6 +1690,10 @@
   C13L.triaire = ["½ab sin γ exact ou calculé, parallélogramme, côté depuis l'aire", "Terrain, triangle équilatéral, angle depuis l'aire, losange", "Hexagone, randonneurs, hauteur, aire par trois côtés"];
 
   Object.assign(C2C13, { DG, sn, cs, dg, cosExact, angleExact, ambigu, angleObtus, deuxVisees, medianeCos, coteAire, aireIsocele, losange, aireTroisCotes });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 8 (géométrie : N1 tout sur la figure, N3 sans figure). */
+  { const G = globalThis.C2C13.grille13;
+    G("sinlaw", { 1: ["1:sinus-cote", "1:sinus-angle", "2:cosinus-cote", "1:troisieme-angle"], 2: ["1:cosinus-exact", "1:angle-exact", "1:v27-sin-ballon", "2:angle-obtus", "2:erreur", "2:bateaux", "2:ambigu", "2:parallelogramme", "2:sentiers", "3:cosinus-angle"], 3: ["3:resolution", "3:cosinus-puis-sinus", "3:deux-visees", "3:bouee", "3:mediane-cos"] }, true);
+    G("triaire", { 1: ["1:calculatrice", "1:exact", "1:aire-isocele", "1:parallelogramme"], 2: ["1:cote-depuis-aire", "2:angle-depuis-aire", "2:equilateral", "2:losange", "2:terrain"], 3: ["3:randonneurs", "3:aire-trois-cotes", "3:hauteur", "3:hexagone"] }, true); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre trigassoc trigcercle trigeq trigeq2 trigfn — Chapitre 9. Fonctions trigonométriques (2.FO.07–09, 2.FO.12b
@@ -1699,6 +1793,11 @@
   C13L.trigeq2 = ["sin(2x) = k, maximum d'un modèle, période, valeur du modèle", "sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée", "cos(bx) = 0, grande roue, équation du port"];
 
   Object.assign(C2C13, { amplitudeNeg, zeroRad, periodeParam, EX, exactSimple, coordAxe, arc, radTours, sinXPlus, cosIntervalle, complSimple, assocDeux, assocRad, tripleSin, valeurModele });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 9. */
+  { const G = globalThis.C2C13.grille13;
+    G("trigassoc", { 1: ["1:compl-simple", "1:assoc-cos-alpha|assoc-sin-alpha|assoc-sin180+alpha|assoc-sin180-alpha|assoc-cos180-alpha|assoc-cos360-alpha", "2:complementaire"], 2: ["1:reference", "1:pythagore", "2:obtus", "2:assoc-deux", "2:tan"], 3: ["3:combinaison", "3:assoc-rad", "3:expression", "3:quadrant-1|quadrant-4"] });
+    G("trigeq", { 1: ["1:valeurs-cles", "1:isoler-cos", "1:isoler-sin", "1:sin-pos|cos-pos"], 2: ["1:sin-x-plus", "3:isoler2-cos|isoler2-sin", "2:sin=cos", "2:2sin+1", "2:tan", "2:sin-neg", "2:cos-neg", "2:2cos+1"], 3: ["3:sin-kx", "3:sin-egal-sin", "3:cos-intervalle", "3:carre"] });
+    G("trigeq2", { 1: ["1:periode-h|periode-min", "1:valeur-modele", "1:modele-max-serre|modele-max-bassin", "1:modele-min-serre|modele-min-bassin"], 2: ["1:double-sin|double-cos", "2:port-hauteur", "2:triple-sin", "2:sinusoide-a", "2:port-heure", "2:sinusoide-d"], 3: ["3:port-equation", "3:cos-bx-0", "3:roue-min", "3:roue-max"] }); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre vecteurs — Chapitre 10. Géométrie vectorielle (étalons E10.1–E10.3)
@@ -1756,6 +1855,9 @@
   C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire (calcul direct)", "Point d'une équation vectorielle, perpendicularité à paramètre, norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
 
   Object.assign(C2C13, { vc, combinaison, orthoK, normeParam });
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 2e) : chapitre 10 (pas de figure pour les calculs sur composantes). */
+  { const G = globalThis.C2C13.grille13;
+    G("vecteurs", { 1: ["1:combinaison", "1:composantes", "1:scalaire-simple", "1:v27-vec-B|v27-vec-A|v27-vec-jeu"], 2: ["2:colineaire", "2:vecteurs-n2-0", "2:vecteurs-n3-0", "2:angle", "2:param-deux-points", "2:param-reduite", "2:param-point", "2:param-t", "2:orthogonal-k"], 3: ["3:norme-param", "3:norme-combinaison", "3:angle", "3:param-reduite", "3:param-axe"] }, true); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
 // @chapitre expo expfrac log — formes MA2 de 2e (après les chapitres 5 et 7) (08.12, chapitres à la demande)
