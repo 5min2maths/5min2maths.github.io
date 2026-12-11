@@ -40,6 +40,6 @@
   "20. Codes de question figés au 11.01": "à faire : une forme ne change plus de niveau sans nouveau code (carnet « À polir », liens #q-) ; test de stabilité des codes",
   "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)",
   "22. Les mises à jour arrivent chez les élèves": "en partie : mécanisme en place (recherche au retour, « Nouvelle version prête », rechargement à l'accueil ; tests/robustesse.html) ; essai réel sur le domaine définitif, iPhone compris, à la répétition générale (≈ 5.01)",
-  "23. Aucun contenu recopié": "à faire : audit automatique des reprises textuelles (EVACOM, MER, évaluations de collègues, Maurizio, sites français) + relecture des cas"
+  "23. Aucun contenu recopié": "en partie : audit fait le 11.12 (tools/audit_copie.py, 39'573 documents ; suivi/audit_copie.md) — 112 lignes, toutes des formulations courantes (définitions : hypoténuse, produit nul, inverse d'une fraction, k² et k³) ou des documents de l'enseignant (ancien dossier, éval commune v0) ; aucune reprise d'énoncé substantielle. À relancer avant le gel du 2.01"
  }
 }
