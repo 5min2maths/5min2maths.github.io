@@ -103,9 +103,12 @@ const Referentiel = (() => {
   /* Formes (ctx) tirées pour (notion, niveau) par un profil : 30 graines, en cache (le niveau peut être relevé par Engine.make). */
   const formsC = {};
   if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { for (const k in formsC) delete formsC[k]; }); /* 08.12 : chapitre chargé à la demande, formes à recalculer */
-  const formsAt = (p, id, d) => {
-    const k = [p.system, p.grade, p.track, p.niv, id, d].join("|");
-    if (!formsC[k]) { const st = { profile: p }, cs = new Set(); for (let s = 1; s <= 30; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx) cs.add(q.ctx); } catch (e) { break; } } formsC[k] = [...cs]; }
+  /* 11.12 soir (enseignant : « Mon butin met du temps à se charger ») : on ne tire plus les 30 questions de chaque (notion, niveau)
+     pour lister ses formes : on s'arrête à la première forme voulue (mêmes graines 1–30, même ordre, donc même réponse).
+     Avant : 1,7 s en 11e au premier « Mon butin » de la session (machine de bureau ; bien plus sur téléphone). */
+  const fitsAt = (p, id, d, want) => {
+    const k = [p.system, p.grade, p.track, p.niv, id, d, want.join(",")].join("|");
+    if (!(k in formsC)) { const st = { profile: p }; let ok = false; for (let s = 1; s <= 30 && !ok; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx && want.includes(q.ctx)) ok = true; } catch (e) { break; } } formsC[k] = ok; }
     return formsC[k];
   };
   return {
@@ -157,7 +160,7 @@ const Referentiel = (() => {
       const ok = new Set(Engine.catalog(p).map((c) => c.id)), gen = (id) => typeof GEN === "undefined" || GEN[id];
       /* 26.11 (revue p5, n° 2) : formes retenues pour l'objectif (r.forms, p. ex. coordmp « plan » / « espace ») : un niveau
          qui n'en tire aucune pour ce profil est écarté. */
-      const fit = ([id, d]) => !r.forms || !r.forms[id] || formsAt(p, id, d).some((c) => r.forms[id].includes(c));
+      const fit = ([id, d]) => !r.forms || !r.forms[id] || fitsAt(p, id, d, r.forms[id]);
       let ps = pairs(r).filter(([id]) => ok.has(id) && gen(id)).filter(fit);
       if (!ps.length) { const k = sysOf(p); ps = pairs(r).filter(([id]) => gen(id) && (SYS[k].catalogOnly ? catOk(k, id) : NOTIONS.some((n) => n.id === id))).filter(fit); }
       return ps;
