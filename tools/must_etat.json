@@ -11,7 +11,7 @@
   "CH10": false,
   "CH11": false
  },
- "progression_iphone": "à faire : navigator.storage.persist(), invitation à installer / code de sauvegarde dès la 2e séance (ROADMAP, file de consolidation 1)",
+ "progression_iphone": "fait côté code depuis le 26.11 (constaté le 11.12 ; tools/stockage.md) : stockage persistant demandé après la 1re séance et à l'installation ; iPhone dans le navigateur : carte « installer ou garder ton code » dès la 2e séance, toutes les 2 semaines au plus ; rappel du code de sauvegarde après 7 jours. RESTE : vérification sur un vrai iPhone (MUST 14, répétition générale ≈ 5.01)",
  "recalcul_reponses": "à faire : recalcul indépendant des réponses sur des centaines de tirages (ROADMAP, file de consolidation 2)",
  "infomaniak": "en partie (11.12) : serveur de collecte écrit et testé (tools/serveur/collecte.php, même contrat que votes.gs, SQLite hors dossier public, anti-abus : 3000 envois/appareil/jour, 20 commentaires, 120/min par IP ; test tools/serveur/test_collecte.sh : 30 vérifications vertes). RESTE : domaine pepiteaucarre.ch + pepite2.ch et hébergement web chez Infomaniak (enseignant) ; dépôt du fichier + config ; VOTE_ENDPOINT et outils de lecture rebranchés ; import facultatif de l'historique Google ; tests de bout en bout sur le domaine ; avant ≈ 18.12 — 11.12 après-midi : réessai des envois FAIT (collect, file m2m-envois, robustesse#envois)",
  "figures": {
