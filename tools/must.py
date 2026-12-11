@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tableau de bord du MUST avant l'ouverture du 11.01.2027 (demande de l'enseignant, 10.12 : « l'évaluation actualisée et quotidienne »).
 
-Huit critères (ROADMAP, « MUST AVANT L'OUVERTURE ») ; périmètre : 11e CO, et les 9e–10e qu'elle sert en rappel ; classes françaises
+Seize critères (ROADMAP, « MUST AVANT L'OUVERTURE ») ; périmètre : 11e CO, et les 9e–10e qu'elle sert en rappel ; classes françaises
 en indication (« au mieux »).
   1. Référentiels béton            : lignes « Je sais… » sans question (bientôt), validation de l'enseignant (tools/must_etat.json)
   2. « Je sais… » couverts, formes : part des lignes avec ≥ 9 formes (≈ 3 par niveau ; mesure de tools/jesais.py → suivi/jesais_formes.json)
@@ -11,6 +11,8 @@ en indication (« au mieux »).
   6. Messages d'erreur justes      : lectures critiques faites / chapitres, remarques graves de la dernière lecture
   7. Infomaniak                    : adresse définitive avant l'ouverture (à la main)
   8. Figures sur tout le programme : chaque notion où une figure aide en a une (11.12 ; mesure à venir, planches de l'enseignant)
+  9–16. Leçons, pas à pas, vraisemblance, Jour J, français et notation, vrais appareils, mentions légales, correctif rapide
+        (11.12 ; état à la main dans tools/must_etat.json « autres », contenu exigé en entier sur 11C05 et 11C06)
 
 Usage : python3 tools/must.py [--court]   → suivi/must.md (détail) ; --court : quelques lignes pour le point du jour.
 """
@@ -68,7 +70,8 @@ def main():
             f"6. Messages : {len(lec)} lectures critiques (dernière : {lec[-1].stem if lec else '–'}, {graves} remarque(s) grave(s))",
             f"7. Infomaniak (adresse définitive avant l'ouverture) : {E.get('infomaniak', '?')}",
             f"8. Figures sur tout le programme : {E['figures']['mesure']} ; trous connus : {E['figures']['trous_connus']} ; "
-            f"planches validées : " + ", ".join(f"{k}e {'oui' if v else 'non'}" for k, v in E['figures']['planches_validees'].items()), "",
+            f"planches validées : " + ", ".join(f"{k}e {'oui' if v else 'non'}" for k, v in E['figures']['planches_validees'].items())]
+    out += [f"{k} : {v}" for k, v in E.get("autres", {}).items() if k != "_"] + ["",
             "## Lignes les moins fournies en formes (classes du must)"]
     for r in res:
         if r["must"]:
@@ -87,6 +90,8 @@ def main():
         print(f"    Réponses : robot {rob.split(':', 1)[-1].strip()[:90]} · Progression iPhone : {E['progression_iphone'][:10]} · "
               f"Messages : dernière lecture {graves} grave(s)")
         print(f"    Infomaniak : {E.get('infomaniak', '?')[:60]} · détail suivi/must.md")
+        A = {k: v for k, v in E.get("autres", {}).items() if k != "_"}
+        print(f"    9–16 : {sum(1 for v in A.values() if v.startswith('à faire'))} à faire, {sum(1 for v in A.values() if not v.startswith('à faire'))} en partie (11C05 d'abord)")
         print(f"    Figures (tout le programme) : {E['figures']['mesure'][:40]} · trous : {E['figures']['trous_connus'][:70]}")
     else:
         print("\n".join(out))
