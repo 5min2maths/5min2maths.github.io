@@ -1953,6 +1953,59 @@ const RICHU = (() => {
   more("change", 1, chDiv1, chCmp1); more("change", 3, chComm); tech("change", 0, "commission"); tech("change", 1, "taux-inverse-simple"); tech("change", 2, "compare-simple");
 
 
+  // ===================== 11.12 (/contenu N3) : niveau 3 de 9e durci (grille du 10.12 : plusieurs étapes, problème inverse ou
+  // transfert, énoncé à comprendre, papier-crayon) =====================
+  /* Sonde v2 et lecture : le N3 de 9e ne remplissait la grille que 3 fois sur 16 (deux étapes de tête). Par ordre de préférence :
+     (a) formes déjà exigeantes gardées au N3, formes légères rendues au N1–N2 (toujours servies) ; (b) N3 existants rendus
+     exigeants ; (c) N3 neufs modelés sur les épreuves de 9e (tools/niveau_910.md). ≥ 3 techniques et ≥ 4 formes par niveau. */
+  const rt = (f) => () => { for (let i = 0; i < 30; i++) { const q = f(); if (q) return q; } return null; }; /* forme à tirage contraint : réessayée sur place */
+  const set = (id, lv, fns) => { const a = A9[id][lv]; a.length = 0; a.push(...fns); };
+  const fct = (n) => { const o = []; for (let p = 2; n > 1; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) o.push([p, e]); } return o; };
+  const PFs = (n) => fct(n).map(([p, e]) => p + (e > 1 ? "^{" + e + "}" : "")).join(" \\cdot ");
+  const ndiv = (n) => fct(n).reduce((s, x) => s * (x[1] + 1), 1);
+  const Ni = (n) => D(n).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}"), Mi = (n) => M(Ni(n));
+  // --- arithmétique : multdiv, premiers, divcrit, arith ---
+  const compte3 = () => { const p = pk([6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19]), lo = R.int(101, 380), hi = R.int(620, 999), a = Math.ceil(lo / p), b = Math.floor(hi / p), v = b - a + 1;
+    return V("compte-grand", "Combien y a-t-il de multiples de " + M(p) + " entre " + M(lo) + " et " + M(hi) + " (bornes comprises) ?", v,
+      "Premier multiple : " + M(a + " \\cdot " + p + " = " + a * p) + " ; dernier : " + M(b + " \\cdot " + p + " = " + b * p) + ". Ce sont les multiples " + M(a) + "e à " + M(b) + "e : " + M(b + " - " + a + " + 1 = " + v) + ".",
+      [GS("Premier multiple de " + p + " à partir de " + lo + " ?", a * p, M(a + " \\cdot " + p + " = " + a * p) + "."), GS("Dernier multiple de " + p + " jusqu'à " + hi + " ?", b * p, M(b + " \\cdot " + p + " = " + b * p) + "."), GS("Combien de multiples ?", v, "Du " + a + "e au " + b + "e : " + M(b + " - " + a + " + 1 = " + v) + ".")],
+      [TR(v - 1, "Du " + a + "e au " + b + "e multiple, il y en a " + b + " − " + a + " + 1 : n'oublie pas le premier."), TR(b, "Les multiples avant " + lo + " ne comptent pas."), TR(Math.round((hi - lo) / p), "Repère le premier et le dernier multiple, puis compte-les.")]); };
+  const nbDivG = () => { const n = pk([84, 90, 96, 100, 108, 120, 126, 132, 144, 150, 156, 168, 180, 196, 225]), L = []; for (let d = 1; d * d <= n; d++) if (n % d === 0) L.push(d); const v = ndiv(n), sq = Number.isInteger(Math.sqrt(n));
+    return V("nb-div-grand", "Combien de diviseurs le nombre " + M(n) + " possède-t-il ? (Écris-les par paires.)", v,
+      "Paires : " + L.map((d) => d + " · " + n / d).join(" ; ") + " ; " + M(L.length) + " paires" + (sq ? ", dont un carré (" + Math.sqrt(n) + " · " + Math.sqrt(n) + ") qui ne donne qu'un diviseur" : "") + " : " + M(v) + " diviseurs.",
+      [GS("Combien de paires « d · " + n + " : d » avec d ≤ " + n + " : d ?", L.length, L.map((d) => d + " · " + n / d).join(" ; ") + "."), GS("Combien de diviseurs ?", v, sq ? "Chaque paire donne deux diviseurs, sauf " + Math.sqrt(n) + " · " + Math.sqrt(n) + " : " + M(v) + "." : "Chaque paire donne deux diviseurs : " + M(v) + ".")],
+      [TR(L.length, "Chaque paire donne DEUX diviseurs."), TR(v - 2, "1 et " + n + " sont aussi des diviseurs."), TR(sq ? v + 1 : v - 1, sq ? Math.sqrt(n) + " · " + Math.sqrt(n) + " ne donne qu'un diviseur." : "Compte chaque paire en entier.")]); };
+  set("multdiv", 3, [rt(compte3), rt(nbDivG), B("multdiv", 3, /multiples à la fois/, "compte-commun"), communs]);
+  tech("multdiv", 1, "nb-div-grand"); tech("multdiv", 2, "compte-grand");
+  const carreP = () => { const m = pk([2, 3, 4, 5, 6]), k = pk([2, 3, 5, 6, 7, 10, 14, 15, 21]), n = m * m * k; if (n < 40 || n > 800 || k === m) return null;
+    return V("carre-parfait", "Par quel plus petit nombre entier faut-il multiplier " + M(n) + " pour obtenir le carré d'un nombre entier ? (Décompose " + M(n) + " en facteurs premiers.)", k,
+      M(n + " = " + PFs(n)) + ". Un carré a tous ses exposants pairs : il manque " + M(PFs(k)) + ", soit " + M(k) + ". Vérification : " + M(n + " \\cdot " + k + " = " + n * k + " = " + m * k + "^2") + ".",
+      [GS("Décompose " + n + " : combien de facteurs premiers y ont un exposant IMPAIR ?", fct(k).length, M(n + " = " + PFs(n)) + " : " + fct(k).map((x) => x[0]).join(" et ") + "."), GS("Plus petit multiplicateur ?", k, M(PFs(k) + " = " + k) + " : " + M(n * k + " = " + m * k + "^2") + ".")],
+      [TR(n, "Multiplier par lui-même donne bien un carré, mais pas le plus petit multiplicateur."), fct(k).length > 1 ? TR(fct(k)[0][0], "Il faut rendre pairs TOUS les exposants impairs.") : TR(k * k, "Un seul facteur " + k + " suffit à rendre l'exposant pair."), TR(m * k, "C'est le nombre dont on obtient le carré.")]); };
+  const grandFP = () => { const P = pk([11, 13, 17, 19, 23, 29, 31]), s = pk([[2, 3], [2, 5], [3, 5], [2, 7], [3, 7], [2, 2, 3], [2, 3, 3], [2, 2, 5], [3, 3], [5, 7]]), n = s.reduce((a, b) => a * b, P); if (n < 250 || n > 3000) return null;
+    return V("grand-facteur-grand", "Quel est le plus grand facteur premier de " + Mi(n) + " ?", P,
+      "On divise par les petits nombres premiers : " + M(n + " = " + s.join(" \\cdot ") + " \\cdot " + P) + " ; " + M(P) + " est premier (ni 2, ni 3, ni 5, ni 7" + (P > 25 ? ", ni 11, ni 13" : "") + " ne le divisent).",
+      [GS("Plus petit facteur premier de " + n + " ?", s[0], M(n + " : " + s[0] + " = " + n / s[0]) + "."), GS("Que reste-t-il après avoir divisé par " + s.join(", ") + " ?", P, M(P) + ", premier.")],
+      [TR(Math.max(...s), "Il reste un facteur plus grand après les petits nombres premiers."), TR(n / s[0], M(n / s[0]) + " n'est pas premier : continue la décomposition.")]); };
+  set("premiers", 3, [rt(carreP), rt(grandFP), lequelPremier(true), B("premiers", 3, /premiers différents/, "nb-distincts"), B("premiers", 3, /Quel nombre a pour décomposition/, "recompose")]);
+  more("premiers", 2, B("premiers", 3, /Combien de facteurs le produit/, "nb-facteurs")); tech("premiers", 1, "carre-parfait", "grand-facteur-grand");
+  const div36 = () => { const cd = pk([12, 16, 24, 28, 32, 36, 48, 52, 56, 64, 72, 76, 84, 92, 96]), a = R.int(1, 9), b = R.int(0, 9), s = a + b + Math.floor(cd / 10) + (cd % 10), x = (9 - (s % 9)) % 9; if (x <= 1) return null;
+    const x3 = (3 - (s % 3)) % 3;
+    return V("chiffre-36", "Dans le nombre " + M(a + "\\," + b + "\\," + "\\square\\," + cd) + ", quel chiffre faut-il écrire à la place du carré pour obtenir un multiple de " + M(36) + " ? (" + M("36 = 4 \\cdot 9") + ")", x,
+      "Divisible par 4 : " + M(cd) + " est un multiple de 4, c'est déjà bon. Divisible par 9 : somme des chiffres " + M(s + " + \\square") + " multiple de 9, donc " + M("\\square = " + x) + " (somme " + M(s + x) + ").",
+      [GS(M(cd) + " est un multiple de 4. Somme des chiffres connus ?", s, M(a + " + " + b + " + " + Math.floor(cd / 10) + " + " + (cd % 10) + " = " + s) + "."), GS("Chiffre manquant ?", x, M(s + " + " + x + " = " + (s + x)) + ", multiple de 9.")],
+      [TR(x3 === x ? x + 3 : x3, "Multiple de 3 ne suffit pas : 36 = 4 · 9, il faut la somme multiple de 9."), TR(9 - x, "On complète la somme jusqu'au multiple de 9 suivant.")]); };
+  const etoiles = () => { const a = R.int(1, 9), b = R.int(0, 9), N = (u, w) => 1000 * a + 100 * u + 10 * b + w; let best = -1, b9 = -1, b5 = -1;
+    for (let u = 0; u <= 9; u++) for (let w = 0; w <= 9; w++) { const n = N(u, w); if (n % 45 === 0) best = Math.max(best, n); if (n % 9 === 0) b9 = Math.max(b9, n); if (n % 5 === 0) b5 = Math.max(b5, n); }
+    if (best < 0 || b9 === best) return null; const s = a + b;
+    return V("deux-chiffres", "On remplace " + M("\\square") + " et " + M("\\triangle") + " par des chiffres dans " + M(a + "\\,\\square\\," + b + "\\,\\triangle") + " pour obtenir un nombre divisible par 5 et par 9. Quel est le plus grand nombre possible ?", best,
+      "Divisible par 5 : " + M("\\triangle = 0") + " ou " + M("5") + ". Divisible par 9 : somme des chiffres multiple de 9. On prend " + M("\\square") + " le plus grand possible : " + Mi(best) + " (somme " + M(String(best).split("").reduce((x, y) => x + +y, 0)) + ").",
+      [GS("Somme des chiffres connus ?", s, M(a + " + " + b + " = " + s) + "."), GS("Chiffre " + M("\\square") + " le plus grand possible (avec " + M("\\triangle") + " = 0 ou 5) ?", Math.floor(best / 100) % 10, "Somme " + M(String(best).split("").reduce((x, y) => x + +y, 0)) + " : multiple de 9."), GS("Le nombre ?", best, Mi(best) + ".")],
+      [TR(b9, "Divisible par 9, mais pas par 5 : le dernier chiffre doit être 0 ou 5."), TR(b5, "Divisible par 5, mais la somme des chiffres n'est pas un multiple de 9.")]); };
+  set("divcrit", 3, [rt(div36), rt(etoiles), old("divcrit", 3, ["compte-intervalle-18", "compte-intervalle-6", "compte-intervalle-15"]), old("divcrit", 3, ["combien-chiffres-9", "combien-chiffres-3"]), old("divcrit", 2, ["compte-4", "compte-25"])]);
+  more("divcrit", 2, old("divcrit", 3, ["chiffre-12"])); tech("divcrit", 1, "deux-chiffres"); tech("divcrit", 2, "chiffre-36");
+  set("arith", 3, [B("arith", 3, /bus/, "bus"), B("arith", 3, /sachets/, "sachets"), B("arith", 3, /paver/, "pavage"), bouquets, facteurs(true), pgPpProd, morceaux, restes]);
+
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const prof9 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 9); };
