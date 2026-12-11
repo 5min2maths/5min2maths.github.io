@@ -48,7 +48,10 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 0. /contenu **grandmanq (10e) N3** : vrais problèmes (la sonde le juge encore trop léger après les remarques de l'enseignant du 11.12).
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
-3. /entretien : alarme de la sonde de difficulté dans la suite ; recalcul indépendant des réponses (MUST 4) ;
+3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit sur toutes les classes,
+   alerte si une notion recule (N2 ≥ N3, N1 non mâché) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
+   questions, aucune ligne sous son nombre de formes de la veille ; lecteur critique en rotation 11e → 10e → 9e → 2e Collège
+   (G11 « grille de difficulté » ajoutée le 11.12) ; recalcul indépendant des réponses (MUST 4) ;
    **lenteur de « Je sais… »** (Mon butin, Jour J / Test complet — commentaire 2nde FR) : jsSpec → Referentiel.plan tire jusqu'à
    30 questions par (notion, niveau) quand la forme voulue n'y est pas (11e : 1'431 Engine.make, 1,1 s sur bureau après fitsAt
    du 11.12) → précalculer à la construction (comme jesais.py), sonde tests/_butin.html ; ménage des pages `tests/_*.html` non suivies ;
