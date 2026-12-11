@@ -2,9 +2,10 @@
  "_": "État à la main des critères du MUST qui ne se mesurent pas (tools/must.py, ROADMAP « MUST AVANT L'OUVERTURE », 10.12). Mettre à jour quand l'enseignant valide.",
  "ouverture": "2027-01-11",
  "referentiels_valides": {
-  "9": false,
-  "10": false,
-  "11": false
+  "9": true,
+  "10": true,
+  "11": true,
+  "_": "validés par l'enseignant le 09.12 (maquettes « Je sais… », 5 critères, toutes les classes) ; « non » du 10.12 = erreur corrigée le 11.12"
  },
  "planches_difficulte_validees": {
   "CH9": false,
