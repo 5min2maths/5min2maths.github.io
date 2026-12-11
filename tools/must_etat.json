@@ -16,7 +16,7 @@
  "infomaniak": "à faire : réserver pepiteaucarre.ch (principale) + pepite2.ch (redirection, ² → 2) chez Infomaniak (enseignant, recommandé le 10.12) ; app + script stats/commentaires chez Infomaniak, deux dépôts, tests de bout en bout ; avant ≈ 18.12",
  "figures": {
   "_": "MUST 8 (11.12) : figures sur tout le programme de chaque classe — chaque notion où une figure aide (géométrie, mesures, espace, fonctions, problèmes) en a une, à tous les niveaux où elle sert ; planche validée par l'enseignant — géométrie : figure aux N1–N2 seulement ; au N3, pas de figure (croquis de l'élève, enseignant 11.12)",
-  "mesure": "à faire : sonde notion × niveau × forme (champ fig) par classe, notions « figure utile » sans figure → suivi/figures_couverture.md",
+  "mesure": "tools/figures_couv.py <classe> → suivi/figures/<classe>.md (11.12)",
   "planches_validees": {
    "9": false,
    "10": false,

@@ -78,7 +78,11 @@ def main():
             f"5. Progression : {E['progression_iphone']}",
             f"6. Messages : {len(lec)} lectures critiques (dernière : {lec[-1].stem if lec else '–'}, {graves} remarque(s) grave(s))",
             f"7. Infomaniak (adresse définitive avant l'ouverture) : {E.get('infomaniak', '?')}",
-            f"8. Figures sur tout le programme : {E['figures']['mesure']} ; trous connus : {E['figures']['trous_connus']} ; "
+            "8. Figures sur tout le programme (tools/figures_couv.py, géométrie N1–N2 ; N3 sans figure) : " + " ; ".join(
+                (lambda J: f"{J['classe']} {J['es_ok']}/{J['es_tot']} notions complètes, {J['trous']} formes N1–N2 sans figure, {J['n3fig']} N3 avec figure")(
+                    json.loads((R / "suivi" / "figures" / f"{c}.json").read_text(encoding="utf-8")))
+                for c in ("CH11", "CH10", "CH9", "CH12") if (R / "suivi" / "figures" / f"{c}.json").exists()) + " ; "
+            f"trous connus : {E['figures']['trous_connus']} ; "
             f"planches validées : " + ", ".join(f"{k}e {'oui' if v else 'non'}" for k, v in E['figures']['planches_validees'].items())]
     out += [f"{k} : {v}" for k, v in E.get("autres", {}).items() if k != "_"] + ["",
             "## Lignes les moins fournies en formes (classes du must)"]
@@ -101,7 +105,10 @@ def main():
         print(f"    Infomaniak : {E.get('infomaniak', '?')[:60]} · détail suivi/must.md")
         A = {k: v for k, v in E.get("autres", {}).items() if k != "_"}
         print(f"    9–16 : {sum(1 for v in A.values() if v.startswith(('à faire', 'à vérifier')))} à faire, {sum(1 for v in A.values() if not v.startswith(('à faire', 'à vérifier')))} en partie (11C05 d'abord)")
-        print(f"    Figures (tout le programme) : {E['figures']['mesure'][:40]} · trous : {E['figures']['trous_connus'][:70]}")
+        fj = R / "suivi" / "figures" / "CH11.json"
+        if fj.exists():
+            J = json.loads(fj.read_text(encoding="utf-8"))
+            print(f"    Figures 11e (géométrie N1–N2) : {J['es_ok']}/{J['es_tot']} notions complètes, {J['trous']} formes sans figure, {J['n3fig']} N3 avec figure · détail suivi/figures/")
     else:
         print("\n".join(out))
 
