@@ -52,7 +52,7 @@ pas de plafond au niveau 3 ; comparé aux temps médians et aux taux de réussit
 Conséquences : au N3 de géométrie, l'absence de figure est **voulue** (le MUST 8 « figures sur tout le programme » porte
 sur les N1–N2 ; un N3 avec figure est à revoir, sa figure peut passer au N2) ; au N1, aucune donnée seulement dans le texte.
 
-## Règles par type de problème (validées par l'enseignant le 11.12) — OBLIGATOIRES
+## Règles par type de problème (validées par l'enseignant le 11.12 ; 10 types) — OBLIGATOIRES
 
 Esprit commun : N1 = tout est mâché ; N2 = il faut extraire ou faire une étape de plus ; N3 = comprendre, modéliser,
 organiser seul. Au N3, aucune limite de durée ; au N1, des nombres simples.
@@ -96,6 +96,27 @@ organiser seul. Au N3, aucune limite de durée ; au N1, des nombres simples.
 - N1 : compléter une démonstration à trous, ou vrai / faux avec la règle donnée.
 - N2 : choisir la bonne justification parmi plusieurs, ou trouver un contre-exemple.
 - N3 : rédiger une preuve courte sans aide (ex. la somme de trois entiers consécutifs est multiple de 3).
+
+**Calcul numérique** (fractions, puissances, racines, priorités, relatifs, notation scientifique, décimaux)
+- N1 : une seule opération ou règle, nombres simples, consigne qui dit quoi faire (« simplifie », « calcule 2³ »).
+- N2 : deux règles enchaînées, signes ou fractions à gérer, priorités avec parenthèses, ou nombres moins sympathiques.
+- N3 : calcul long à organiser seul (fractions étagées, puissances et racines mêlées), problème inverse (exposant, nombre
+  manquant), ou justifier un résultat (comparer sans calculatrice, montrer qu'un nombre est entier).
+
+**Géométrie analytique et vecteurs** (repère, distance, milieu, droites, vecteurs)
+- N1 : coordonnées données, formule directe (milieu, distance, coordonnées d'un vecteur).
+- N2 : deux étapes (parallélogramme à vérifier, équation d'une droite par deux points).
+- N3 : sans repère imposé (le placer soi-même), problème inverse (trouver un point qui…), alignement ou parallélisme à démontrer.
+
+**Analyse** (dérivées, limites, intégrales, suites)
+- N1 : une règle appliquée à une fonction de référence (dériver x³, primitive simple).
+- N2 : règles combinées (produit, quotient, composée), ou lecture et interprétation (tangente, variations).
+- N3 : problème complet (optimisation, aire entre deux courbes, étude pour décider), énoncé à modéliser.
+
+**Rattachement** : trigonométrie, transformations, Pythagore et Thalès → géométrie ; diagrammes → probabilités et
+statistiques ; unités → mesures. Une question qui mélange se classe selon son type à elle, pas selon le chapitre (une
+équation tirée d'un problème de géométrie : règle de la géométrie pour la figure, des équations pour la résolution).
+Les 10 types couvrent toutes les notions des classes suisses et françaises.
 
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
