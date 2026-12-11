@@ -39,7 +39,7 @@
   "19. Chemin de rattrapage juste": "à vérifier : prérequis déclarés de 11C05 → notions de 10e, questions de rappel réelles",
   "20. Codes de question figés au 11.01": "à faire : une forme ne change plus de niveau sans nouveau code (carnet « À polir », liens #q-) ; test de stabilité des codes",
   "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)",
-  "22. Les mises à jour arrivent chez les élèves": "à faire : test qu'une publication atteint un appareil déjà installé dans la journée (service worker, iPhone compris)",
+  "22. Les mises à jour arrivent chez les élèves": "en partie : mécanisme en place (recherche au retour, « Nouvelle version prête », rechargement à l'accueil ; tests/robustesse.html) ; essai réel sur le domaine définitif, iPhone compris, à la répétition générale (≈ 5.01)",
   "23. Aucun contenu recopié": "à faire : audit automatique des reprises textuelles (EVACOM, MER, évaluations de collègues, Maurizio, sites français) + relecture des cas"
  }
 }
