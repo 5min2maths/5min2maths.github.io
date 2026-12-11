@@ -52,7 +52,7 @@ pas de plafond au niveau 3 ; comparé aux temps médians et aux taux de réussit
 Conséquences : au N3 de géométrie, l'absence de figure est **voulue** (le MUST 8 « figures sur tout le programme » porte
 sur les N1–N2 ; un N3 avec figure est à revoir, sa figure peut passer au N2) ; au N1, aucune donnée seulement dans le texte.
 
-## Règles par type de problème (validées par l'enseignant le 11.12 ; 10 types) — OBLIGATOIRES
+## Règles par type de problème (validées par l'enseignant le 11.12 ; 11 types) — OBLIGATOIRES
 
 Esprit commun : N1 = tout est mâché ; N2 = il faut extraire ou faire une étape de plus ; N3 = comprendre, modéliser,
 organiser seul. Au N3, aucune limite de durée ; au N1, des nombres simples.
@@ -116,7 +116,7 @@ organiser seul. Au N3, aucune limite de durée ; au N1, des nombres simples.
 **Rattachement** : trigonométrie, transformations, Pythagore et Thalès → géométrie ; diagrammes → probabilités et
 statistiques ; unités → mesures. Une question qui mélange se classe selon son type à elle, pas selon le chapitre (une
 équation tirée d'un problème de géométrie : règle de la géométrie pour la figure, des équations pour la résolution).
-Les 10 types couvrent toutes les notions des classes suisses et françaises.
+Les 11 types couvrent toutes les notions des classes suisses et françaises.
 
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
