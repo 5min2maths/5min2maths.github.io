@@ -587,3 +587,13 @@ Vérifications : tools/poids.py ordre (toutes les classes : segments dans l'ordr
 catalogue et registres IDENTIQUE aux sources, au premier écran et après le paquet x ; tout le code), page de contrôle qui
 exécute les 222 segments publiés dans l'ordre (aucune erreur de syntaxe ni d'exécution, paquets x et v compris),
 tests/poids.html, tests/suisse.html (référence non régénérée), separation, chapitre_classe, test_paquets, test_hors_ligne : verts ; suite complète : seul plusdefi.html rouge, déjà rouge sur master.
+
+## CSS publié minifié ; état des lieux 9e–10e (11.12 nuit, /entretien ; rapport tools/archive/entretien_sonde_11-12.md)
+
+Marges avant : 9e 4 Ko (1'129 / 1'133), 10e 6 Ko (1'342 / 1'348), après le lot difficulté + formes (agent/integration).
+**Appliqué** : bloc <style> de docs/index.html minifié (tools/minijs.py minicss : commentaires, blancs, espaces autour de
+{ } ; — jamais dans les chaînes) ; dist/ et pages de test gardent le CSS source. **−12 Ko gzip pour chaque classe** :
+9e 1'117 (marge 16), 10e 1'330 (marge 18), 11e 1'354, nouvel élève 694. Contrôle : tests/poids.html (règles lues par
+Chromium, cssText identique ; POIDS.css écrit par build.py). Plafonds inchangés.
+**Proposé** : defis.js par classe (132 Ko gzip commun, environ 70 % pour des notions au-delà de la 10e : −60 à −90 Ko en
+9e et 10e) ; lessons2.js et act_manip2.js (parties 11e+ à isoler) ; perco.js à examiner.
