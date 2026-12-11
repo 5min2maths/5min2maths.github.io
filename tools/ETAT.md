@@ -45,6 +45,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
+0. /contenu **grandmanq (10e) N3** : vrais problèmes (la sonde le juge encore trop léger après les remarques de l'enseignant du 11.12).
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
 3. /entretien : alarme de la sonde de difficulté dans la suite ; recalcul indépendant des réponses (MUST 4) ;
@@ -81,6 +82,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
+  10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
 - **11.12 soir (session principale)** : fusion de la grille N1–N3 10e + 2e Collège (08a4f87) ; plusdefi : élève « sous le
   plafond » = niveau < 2,8 (2e à 2,97 sans marge), seuil +40 inchangé (d370e3d) ; ETAT réduit (journal archivé).
 - **11.12 après-midi (session principale)** : 6 commentaires auteur traités, Explorer au hasard tiré par rubrique (80/10/10),
@@ -88,4 +91,4 @@ notion sphère : retirer les questions sur les plans (sans sphère).
   file d'envoi hors ligne (MUST 7), codes figés France (MUST 20), correctif rapide (MUST 16).
 - **11.12 (/contenu)** : grille N1–N3 en 10e (32 notions) et 2e Collège (23 notions) ; N1 mâchés en 11e ; N3 de 9e durcis ;
   sysgraph 1re. Rapports dans `tools/archive/contenu_*_11-12.md`.
-- **08.12 soir** : dernière publication (2829974, étiquette locale pub-2026-12-08).
+- **08.12 soir** : publication 2829974.
