@@ -2688,8 +2688,8 @@
     2: ["1:mat|cerfvolant|echelle", "2:echelle-fenetre|rando", "2:tyrolienne", "2:erreur", "2:hyp-exact", "2:cath-exact", "2:aires-carres|aires-cathete", "2:quelle-operation", "2:perimetre", "3:ecran-h", "3:toboggan|rampe", "2:rampe-sol"],
     3: ["3:terrain", "3:echelle-glisse", "3:jogging", "3:hauteur-angle-droit", "2:tyrolienne", "2:parc"] }, true);
   grille10("grandmanq", { 1: ["1:tri-haut", "1:rect-larg", "1:carre-cote", "1:r-perim", "2:losange-diag"],
-    2: ["1:rect-double", "2:r-aire", "2:trap-haut", "2:para-base", "2:rect-perim"],
-    3: ["3:r-aire", "3:rect-perim-aire", "3:para-meme-aire", "3:tri-meme-aire", "3:trap-base"] }, true);
+    2: ["1:rect-double", "2:trap-haut", "2:para-base", "2:rect-perim", "3:tri-meme-aire"],
+    3: ["3:r-aire", "3:rect-perim-aire", "3:para-meme-aire", "3:trap-base"] }, true); /* 11.12 soir (enseignant) : N2 et N3 se valaient, r-aire (racine) au N3 seulement, tri-meme-aire au N2 */
   grille10("airelat", { 1: ["1:prisme-tri", "1:pave-tot", "1:cyl-lat", "1:cyl-lat-pi3", "1:lat-cube", "1:lat-formule|formule-cyl"],
     2: ["1:crayon", "2:peinture|murs", "2:etiquette", "2:cyl-lat-d", "2:prisme-tot", "2:rouleau", "2:cyl-lat-h", "3:cyl-tot"],
     3: ["3:pot", "3:lat-h", "3:emballage", "3:murs", "3:cyl-tot-d", "3:prisme-tot"] }, true);
@@ -2702,8 +2702,8 @@
   grille10("rotation", { 1: ["1:aiguille", "1:polygone", "1:rot180", "1:petite|minutes", "1:rot-proprietes|rot-180-sym", "1:rot-mesures"],
     2: ["2:etoile", "2:identifier", "2:rot-sens", "2:rot-mesures", "2:eolienne", "2:rot-tours", "3:rot90", "3:erreur-sens"],
     3: ["3:grande-roue", "3:v27-rot-demi", "3:rot-tours", "3:rot90-centre", "3:v27-rot-horaire", "3:rot90"] }, true);
-  grille10("repere", { 1: ["1:abscisse-donnee", "1:ordonnee", "1:lire-coord", "1:abscisse", "1:longueur", "1:sur-droite"],
-    2: ["2:demi-unite", "2:longueur-lue", "2:sym-centre", "2:milieu-lu", "2:milieu", "3:aire-lue"],
+  grille10("repere", { 1: ["1:abscisse-donnee", "1:ordonnee", "1:lire-coord", "1:abscisse", "1:longueur", "1:sur-droite", "2:longueur-lue"], /* 11.12 soir (enseignant) : longueur-lue = segment horizontal ou vertical, carreaux comptés → N1 */
+    2: ["2:demi-unite", "2:sym-centre", "2:milieu-lu", "2:milieu", "3:aire-lue"],
     3: ["3:aire", "3:quatrieme-sommet", "3:triangle", "2:parallelogramme"] }, true);
   grille10("voldecomp", { 1: ["1:cuve-frac", "1:cubes", "1:accoles", "1:coin", "1:rangement"],
     2: ["1:citerne", "2:boite-aux-lettres", "2:trou", "2:escalier", "2:bassin", "2:cyl-creux", "2:robinet", "2:pluie", "2:piscine-l", "2:maison", "2:hauteur-eau", "2:perce"],
