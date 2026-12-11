@@ -733,6 +733,50 @@
       { ctx: "lecture-graphe", co: [11], fig: FIG.plot([{ f: (x) => a * x + b }, { f: (x) => -c * x + d }], [], { numbers: true, xr: [-6, 6], yr: [-6, 6], label: "deux droites dans un repère" }),
         guide: [GN("Repère le point où les deux droites se coupent. Son abscisse ?", x0, M("x = " + x0) + "."), GN("Son ordonnée ?", y0, M("y = " + y0) + "."), GP("Contrôle dans les deux équations ; la solution « x ; y » ?", [x0, y0], pairT([x0, y0]) + ".")],
         traps: [TP([y0, x0], "Un point s'écrit (abscisse ; ordonnée) : x d'abord."), TP([0, b], "C'est l'ordonnée à l'origine d'une droite, pas le point d'intersection."), TP([0, d], "C'est l'ordonnée à l'origine de la 2e droite.")] }); };
+  /* 11.12 soir (/contenu, couverture « Je sais vérifier qu'un couple est solution d'un système », 11FA4.01) : trois niveaux,
+     trois formes chacun. N1 : un couple donné, oui / non (mâché) ; N2 : couple à compléter, couples à fractions ; N3 : paramètre
+     après une inconnue à trouver, affirmation à contrôler dans un contexte (mise en équation à faire). 11e seulement (S11). */
+  const sgn = (v) => (v < 0 ? "- " + -v : "+ " + v);
+  const subT = (cs, x, y) => lhs(cs).replace(/x/, "\\cdot " + pT(x)).replace(/y/, "\\cdot " + pT(y)).replace(/^\\cdot /, "").replace(/^-\\cdot /, "-").replace(/([+-] )\\cdot /g, "$1");
+  const verifOuiNon = () => { let a, b, c, e, x, y; do { x = nz(-4, 5); y = nz(-4, 5); a = nz(-3, 4); b = nz(-3, 4); c = nz(-3, 4); e = nz(-3, 4); } while (a * e - b * c === 0 || x === y || (Math.abs(a) === 1 && Math.abs(b) === 1));
+    const kind = pk([1, 2, 3]), v1 = a * x + b * y, v2 = c * x + e * y, R1 = v1 + (kind === 3 ? pk([-3, 3]) : 0), R2 = v2 + (kind >= 2 ? pk([-2, -1, 1, 2]) : 0);
+    const ok1 = v1 === R1, ok2 = v2 === R2, k = ok1 && ok2 ? 1 : ok1 || ok2 ? 2 : 3;
+    return CH("Le couple " + pairT([x, y]) + " est-il solution du système " + sys(lhs([a, b]) + " = " + R1, lhs([c, e]) + " = " + R2) + " ?<br>(1) oui, il vérifie les deux équations<br>(2) non, il ne vérifie qu'une des deux équations<br>(3) non, il ne vérifie aucune des deux équations", k, 3,
+      "Réponse (" + k + ") : 1re équation " + M(subT([a, b], x, y) + " = " + v1) + (ok1 ? " (juste)" : ", pas " + R1) + " ; 2e équation " + M(subT([c, e], x, y) + " = " + v2) + (ok2 ? " (juste)" : ", pas " + R2) + ".",
+      { ctx: "verif-oui-non", guide: [GN("Remplace " + M("x = " + x) + " et " + M("y = " + y) + " dans la 1re équation. Que vaut le membre de gauche ?", v1, M(subT([a, b], x, y) + " = " + v1) + (ok1 ? " : c'est juste." : ", pas " + R1 + ".")), GN("Et dans la 2e équation ?", v2, M(subT([c, e], x, y) + " = " + v2) + (ok2 ? " : c'est juste." : ", pas " + R2 + "."))],
+        traps: [k !== 1 ? { v: 1, m: "Un couple est solution du système seulement s'il vérifie les DEUX équations." } : { v: 2, m: "Recalcule : les deux équations sont vérifiées." }, k === 2 ? { v: 3, m: "Une des deux équations est vérifiée." } : k === 3 ? { v: 2, m: "Recalcule la 1re équation : " + M(v1) + ", pas " + R1 + "." } : null].filter(Boolean) }); };
+  const coupleComplet = () => { for (let t = 0; t < 40; t++) { const x = nz(-6, 7), y = nz(-5, 6), a = pk([2, 3, 4, 5, -2, -3]), b = nz(-5, 6), c = nz(-4, 5), e = nz(-4, 5); if (a * e - b * c === 0 || Math.abs(x) === Math.abs(y) || Math.abs(b) === 1) continue;
+      const r1 = a * x + b * y, r2 = c * x + e * y;
+      return QN("Le système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " a une solution dans laquelle " + M("y = " + y) + ". Trouve " + M("x") + ", puis contrôle dans la 2e équation.", x,
+        "1re équation avec " + M("y = " + y) + " : " + M(a + "x " + sgn(b * y) + " = " + r1) + ", donc " + M(a + "x = " + (r1 - b * y)) + " et " + M("x = " + x) + ". Contrôle : " + M(subT([c, e], x, y) + " = " + r2) + " : le couple " + pairT([x, y]) + " vérifie aussi la 2e équation.",
+        { ctx: "couple-complet", guide: [GN("Remplace " + M("y") + " par " + M(y) + " dans la 1re équation : " + M(a + "x " + sgn(b * y) + " = " + r1) + ". Que vaut " + M(a + "x") + " ?", a * x, M(a + "x = " + r1 + " " + sgn(-b * y) + " = " + a * x) + "."), GN(M("x") + " = ?", x, M("x = " + a * x + " \\div " + pT(a) + " = " + x) + ".")],
+          traps: [{ v: (r1 + b * y) / a, m: "Le terme " + M(b + " \\cdot " + pT(y) + " = " + b * y) + " change de signe en passant de l'autre côté." }, { v: r1 - b * y, m: "Il reste à diviser par " + a + "." }, { v: y, m: "On cherche x ; y vaut déjà " + y + "." }] }); }
+    return null; };
+  const verifFrac = () => { for (let t = 0; t < 40; t++) { const q = pk([2, 3, 4]), x = nz(-5, 5) / q, y = nz(-4, 5), a = q * pk([1, 2, -1]), b = nz(-3, 4), c = q * pk([1, -1, 3]), e = nz(-3, 4); if (Number.isInteger(x) || a * e - b * c === 0) continue;
+      const r1 = a * x + b * y, r2 = c * x + e * y, cands = [[x, y], [y, x], [-x, y]], ok = (p) => Math.abs(a * p[0] + b * p[1] - r1) < 1e-9 && Math.abs(c * p[0] + e * p[1] - r2) < 1e-9;
+      if (!Number.isInteger(r1) || !Number.isInteger(r2) || cands.slice(1).some(ok) || Math.abs(x) === Math.abs(y)) continue;
+      const L = cands.map((p, i) => [p, i]).sort(() => R.rand() - 0.5), k = L.findIndex((s) => s[1] === 0) + 1;
+      return CH("Lequel de ces couples " + M("(x \\,;\\, y)") + " est solution du système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " ?" + L.map((s, i) => "<br>(" + (i + 1) + ") " + pairT(s[0])).join(""), k, 3,
+        "Réponse (" + k + ") : avec " + M("x = " + fT(x)) + " et " + M("y = " + y) + ", " + M(fT(a) + " \\cdot " + pT(x) + " " + sgn(b * y) + " = " + r1) + " et " + M(fT(c) + " \\cdot " + pT(x) + " " + sgn(e * y) + " = " + r2) + ".",
+        { ctx: "verif-frac", guide: [GN("Avec " + M("x = " + fT(x)) + " : que vaut " + M(fT(a) + "x") + " ?", a * x, M(fT(a) + " \\cdot " + pT(x) + " = " + a * x) + "."), GN("Numéro du couple qui vérifie les DEUX équations ?", k, "(" + k + ").")],
+          traps: L.map((s, i) => (s[1] === 0 ? null : { v: i + 1, m: "(" + (i + 1) + ") : " + (s[1] === 1 ? "x et y sont inversés." : "le signe de x est faux : " + M(fT(a) + " \\cdot " + pT(-x) + " = " + -a * x) + ".") })).filter(Boolean) }); }
+    return null; };
+  const verifParam2 = () => { for (let t = 0; t < 40; t++) { const x0 = nz(-4, 5), y0 = nz(-5, 5), a = pk([2, 3, 4, -2, -3]), k = nz(-4, 5); if (Math.abs(x0) === Math.abs(y0) || Math.abs(k) === 1 || Math.abs(y0) === 1) continue;
+      const c = a * x0 + y0, d = x0 + k * y0;
+      return QN("Le couple " + M("(" + x0 + " \\,;\\, c)") + " est solution du système " + sys(a + "x + y = " + c, "x + ky = " + d) + ", où " + M("c") + " et " + M("k") + " sont des nombres inconnus. Trouve " + M("k") + ".", k,
+        "Plan : la 1re équation ne contient que " + M("c") + " comme inconnue. " + M(a + " \\cdot " + pT(x0) + " + c = " + c) + ", donc " + M("c = " + y0) + ". Dans la 2e : " + M(x0 + " + k \\cdot " + pT(y0) + " = " + d) + ", " + M(y0 + "k = " + (d - x0)) + ", " + M("k = " + k) + ".",
+        { ctx: "verif-param2", guide: [GN("Plan : quelle équation permet de trouver " + M("c") + " seule ? Remplace " + M("x = " + x0) + " et " + M("y = c") + " dans la 1re. " + M("c") + " = ?", y0, M(a * x0 + " + c = " + c + ", c = " + y0) + "."), GN("Puis la 2e avec " + M("x = " + x0) + " et " + M("y = " + y0) + " : " + M("k") + " = ?", k, M(y0 + "k = " + d + " " + sgn(-x0) + " = " + (d - x0) + ", k = " + k) + ".")],
+          traps: [{ v: y0, m: "Ça, c'est c ; on demande k." }, { v: (d + x0) / y0, m: "En passant de l'autre côté, " + x0 + " change de signe." }, { v: (d - x0) / c, m: "y vaut c = " + y0 + ", pas " + c + "." }] }); }
+    return null; };
+  const verifContexte = () => { for (let t = 0; t < 60; t++) { const [lieu, A, B] = pk([["au cinéma", "adulte", "enfant"], ["à la piscine", "adulte", "étudiant"], ["au musée", "adulte", "jeune"], ["au zoo", "adulte", "enfant"], ["au téléphérique", "adulte", "enfant"]]);
+      const x = R.int(12, 22), y = R.int(6, x - 3), a1 = R.int(1, 3), b1 = R.int(2, 4), a2 = R.int(2, 4), b2 = R.int(1, 3); if (a1 * b2 === a2 * b1 || a1 === a2) continue;
+      const s1 = a1 * x + b1 * y, s2 = a2 * x + b2 * y, xf = x + pk([1, 2, -1]), yf = (s1 - a1 * xf) / b1; if (!Number.isInteger(yf) || yf <= 0 || a2 * xf + b2 * yf === s2) continue; /* l'affirmation vérifie la 1re information, pas la 2e */
+      const w = who(), mu = (n, v) => (n === 1 ? String(v) : n + " \\cdot " + v), pl = (n, s) => n + " billet" + (n > 1 ? "s " : " ") + s;
+      return QN("Une famille paie " + M(s1) + " fr. pour " + pl(a1, A) + " et " + pl(b1, B) + " " + lieu + " ; une autre paie " + M(s2) + " fr. pour " + pl(a2, A) + " et " + pl(b2, B) + ". " + w + " affirme qu'un billet " + A + " coûte " + M(xf) + " fr. et un billet " + B + " " + M(yf) + " fr. Vérifie son affirmation, puis donne le vrai prix d'un billet " + B + " (en fr.).", y,
+        "Plan : " + M("x") + " = prix " + A + ", " + M("y") + " = prix " + B + " : " + sys(a1 + "x + " + b1 + "y = " + s1, a2 + "x + " + b2 + "y = " + s2) + ". Le couple " + pairT([xf, yf]) + " vérifie la 1re équation mais pas la 2e (" + M(mu(a2, xf) + " + " + mu(b2, yf) + " = " + (a2 * xf + b2 * yf)) + ", pas " + s2 + ") : " + w + " se trompe. En résolvant : " + M("x = " + x) + ", " + M("y = " + y) + " ; contrôle : " + M(mu(a1, x) + " + " + mu(b1, y) + " = " + s1) + " et " + M(mu(a2, x) + " + " + mu(b2, y) + " = " + s2) + ".",
+        { ctx: "verif-contexte", guide: [GN("Plan : écris le système (x = prix " + A + ", y = prix " + B + "). Avec les prix de " + w + ", combien paierait la 2e famille ?", a2 * xf + b2 * yf, M(mu(a2, xf) + " + " + mu(b2, yf) + " = " + (a2 * xf + b2 * yf)) + ", pas " + s2 + " : l'affirmation est fausse."), GN("Résous le système. Prix d'un billet " + A + " ?", x, M("x = " + x) + "."), GN("Prix d'un billet " + B + " ?", y, M("y = " + y) + ".")],
+          traps: [{ v: yf, m: "C'est le prix de " + w + " : il vérifie la 1re information, mais pas la 2e." }, { v: x, m: "Ça, c'est le prix d'un billet " + A + "." }] }); }
+    return null; };
   const isoPerim = () => { const cote = R.int(6, 20), dlt = R.int(2, 7), plus = R.rand() < 0.5, base = plus ? cote + dlt : cote - dlt, P0 = 2 * cote + base; if (base < 3 || 2 * cote <= base) return null;
     return QP("Un triangle isocèle a un périmètre de " + M(P0) + " cm. Sa base mesure " + M(dlt) + " cm de " + (plus ? "plus" : "moins") + " que chacun des deux côtés égaux. Combien mesurent un côté égal, puis la base (en cm) ? Réponds « côté ; base ».", [cote, base],
       sys("2x + y = " + P0, "y = x " + (plus ? "+ " : "- ") + dlt) + " : " + M("2x + x " + (plus ? "+ " : "- ") + dlt + " = " + P0) + ", " + M("3x = " + 3 * cote) + ", " + M("x = " + cote) + " ; " + M("y = " + base) + ". Contrôle : " + M(cote + " + " + cote + " + " + base + " = " + P0) + ".",
@@ -756,9 +800,9 @@
     const S11 = {
       /* 11.12 : niveau 1 = vérifier, substituer quand une inconnue est isolée, additionner, lire le graphique ; contextes et
          substitution à préparer au niveau 2 ; « verif-param » (paramètre à trouver, deux étapes) au niveau 3 */
-      sys2: { 1: [pick(SYS2[1], ["verif"]), pick(SYS2[1], ["subst-x"]), pick(SYS2[1], ["addition"]), lectureGraphe],
-        2: SYS2[2].concat([pick(SYS2[1], ["subst"]), pick(SYS2[1], ["cinema", "piscine"])]),
-        3: [pick(SYS2[3], ["droite"]), pick(SYS2[3], ["fracsys"]), pick(SYS2[3], ["abonnement"]), pick(SYS2[3], ["verif-param"])] },
+      sys2: { 1: [pick(SYS2[1], ["verif"]), pick(SYS2[1], ["subst-x"]), pick(SYS2[1], ["addition"]), lectureGraphe, verifOuiNon],
+        2: SYS2[2].concat([pick(SYS2[1], ["subst"]), pick(SYS2[1], ["cinema", "piscine"]), coupleComplet, verifFrac]),
+        3: [pick(SYS2[3], ["droite"]), pick(SYS2[3], ["fracsys"]), pick(SYS2[3], ["abonnement"]), pick(SYS2[3], ["verif-param"]), verifParam2, verifContexte] }, /* 11.12 soir : formes « vérifier un couple » (11FA4.01) */
       sysprob: { 1: [guide(pick(SPROB[1], ["ages"])), guide(pick(SPROB[1], ["somme-diff"])), guide(pick(SPROB[1], ["rectangle"])), guide(pick(SPROB[1], ["tirelire"]))], /* 11.12 (grille) : système donné au N1 ; à poser soi-même au N2 */
         2: [...byCtx(SPROB[2], "echange"), ...byCtx(SPROB[2], "melange"), isoPerim, agesFutur, pick(SPROB[1], ["billets"]), pick(SPROB[1], ["ages"]), pick(SPROB[1], ["somme-diff"]), pick(SPROB[1], ["rectangle"]), pick(SPROB[1], ["tirelire"])], 3: SPROB[3].concat(byCtx(SPROB[2], "courant"), byCtx(SPROB[2], "chiffres")) },
     };
@@ -791,7 +835,7 @@
      11FA4.01–04 avec leurs formes, tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
   if (typeof TECH !== "undefined") Object.assign(TECH, {
     sys2: [
-      ["Vérifier qu'un couple est solution ; nombre de solutions, lecture graphique (droites sécantes, parallèles, confondues)", ["verif", "special", "verif-param", "lecture-graphe"]],
+      ["Vérifier qu'un couple est solution ; nombre de solutions, lecture graphique (droites sécantes, parallèles, confondues)", ["verif", "special", "verif-param", "lecture-graphe", "verif-oui-non", "couple-complet", "verif-frac", "verif-param2", "verif-contexte"]],
       ["Résoudre par substitution", ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]],
       ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]],
     ],

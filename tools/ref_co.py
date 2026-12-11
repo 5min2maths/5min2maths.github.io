@@ -88,7 +88,7 @@ LIENS = {
     "11ES1.01": ["volcone"], "11ES1.05": ["repere3d"],
     # 01.12 b (« prêt pour le test », ch. 3 3D) : développement du cylindre, perspective du cylindre, patron de la pyramide (formes de 11e, FORMES)
     "11ES1.02": ["vol"], "11ES1.03": ["vol"], "11ES1.04": ["airepyr"],
-    "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone"],
+    "11GM2.01": ["vol"], "11GM2.02": ["volcone"], "11GM2.03": ["airepyr"], "11GM2.04": ["volcone"], "11GM2.05": ["volcone", "volcomp"],
     "11GM2.06": ["volcomp"], "11GM2.07": ["volmanq"],
     "11FA1.01": ["ucomp"], "11FA1.02": ["vitesse"], "11FA1.03": ["gquot"], "11FA1.04": ["gquot"], "11FA1.05": ["gquot@3", "vitesse@3"],  # 01.12 : niveaux de 11e (PR11), formes par compétence (FORMES)
     "11FA2.01": ["litecr"], "11FA2.04": ["litinterp"], "11FA2.05": ["litequiv"],  # 09.12 (/contenu) : notions de 11e (src/ch11_litt.js, fin)
@@ -178,36 +178,36 @@ FORMES = {
     "10GM2.01": {"vol": PAVE_PRISME + ["prisme-rect", "pave-dim"]}, "10GM2.04": {"vol": ["cylindre", "canette", "verre", "conserve", "tuyau", "cyl-pi3", "cyl-litres", "cyl-h"]},  # 01.12 c : formes de 10e
     # 01.12 b (ch. 3 3D de 11e, D311) : formes de 11e par compétence
     "11GM2.01": {"vol": ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau", "airecyl"]},
-    "11ES1.02": {"vol": ["patron-cyl", "patron-cyl-inv", "patron-cyl-mc"]}, "11ES1.03": {"vol": ["persp-cyl"]}, "11ES1.04": {"airepyr": ["patron-apo", "patron-aire", "arete"]},
+    "11ES1.02": {"vol": ["patron-cyl", "patron-cyl-inv", "patron-cyl-mc", "patron-feuille"]}, "11ES1.03": {"vol": ["persp-cyl", "persp-segments", "persp-diametre", "persp-echelle", "persp-vf", "persp-reel", "persp-reservoir", "persp-compare", "persp-aire"]}, "11ES1.04": {"airepyr": ["patron-apo", "patron-aire", "arete", "patron-pyr-faces", "patron-arete", "patron-hauteur"]},
     "11ES1.01": {"volcone": ["sphere-boule", "revol-diametre", "revolution", "section-forme", "generatrice", "section-rayon", "rayon-depuis-g", "coupe-axiale", "section-distance"]},
     "11GM2.02": {"volcone": ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]},
     "11GM2.04": {"volcone": ["cone", "conegen", "cornet", "erreur", "cone-approx"]},
-    "11GM2.05": {"volcone": ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]},
+    "11GM2.05": {"volcone": ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2", "boule-formule", "billes-fonte", "dome-peinture"], "volcomp": ["boite-balles", "vase-bille"]},
     "11GM3.01": {"simil": ["cote", "rapport", "erreur", "kdepuisaire", "aire", "maquette", "aire-perimetre", "semblables-oui-non"], "thales": ["semblables", "semblables-aire"]},
     # 30.11 : 8. Thalès de 11e (formes = étiquettes ctx de src/ch11_thales.js)
-    "11GM3.02": {"thales": ["egalite", "papillon", "papillon-dec", "papillon-somme"]},
+    "11GM3.02": {"thales": ["egalite", "papillon", "papillon-dec", "papillon-somme", "cfg-triangles", "cfg-cote", "cfg-para", "cfg-rapport", "cfg-texte", "cfg-trapeze", "cfg-perimetre"]},
     "11GM3.03": {"thales": ["DE", "AE", "DB", "decimal", "erreur", "trapeze", "equation", "papillon", "papillon-dec", "papillon-somme"]},
     "11GM3.04": {"thalesrec": ["AC", "AB", "decimaux", "EC", "prouver-calculer", "papillon", "papillon-BC", "para-oui-non"]},
     "11GM3.05": {"thalesrec": ["contraposee", "compter", "compter-decimaux", "toit", "etagere", "para-oui-non", "para-somme", "papillon-oui-non"]},
-    "11GM3.06": {"thales": ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits"]},
+    "11GM3.06": {"thales": ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits", "ombre-fig", "rampe-fig", "etang-fig"]},
     # 30.11 : 11. Transformations de 11e (formes = étiquettes ctx du bloc « 11. Transformations de 11e » de src/riche_11c.js et SIM11)
-    "11ES3.01": {"simil": ["rapport-dist", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope", "centre-grille", "centre-calc"]},
+    "11ES3.01": {"simil": ["rapport-dist", "rapport-fig", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope", "centre-grille", "centre-calc"]},
     "11ES3.02": {"simil": ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle", "longueur-image", "proprietes", "aire-retour"]},
     "11ES3.03": {"simil": ["semblables-oui-non", "simi-rapport", "composee", "cote", "rapport", "aire", "kdepuisaire", "erreur", "maquette", "aire-perimetre"]},
     "11ES3.04": {"simil": ["simi-image", "composee-plus", "image-triangle", "image-centre"]},
     # 30.11 : 12. Probabilités de 11e (formes = étiquettes ctx du bloc « 12. Probabilités de 11e » de src/riche_11c.js et de src/ch11_proba.js)
     "11DO1.01": {"denombr": ["menu", "tenue", "pizza", "cadenas", "code", "sequences", "questionnaire", "menu-contrainte", "podium", "election", "livres", "file", "relais", "code-diff", "jetons-liste", "nombres-sans-remise", "des-compte", "seq-k", "nombres-remise", "des-ou", "poignees", "diagonales", "tournoi", "tournoi-ar", "complement"]},
-    "11DO1.02": {"proba": ["frequence", "frequence-attendue", "estimer-composition"]},
-    "11DO1.03": {"proba": ["vocabulaire", "vrai-faux", "somme-un", "tombola", "ampoules", "defauts", "erreur"]},
+    "11DO1.02": {"proba": ["frequence", "frequence-attendue", "estimer-composition", "freq-pct", "freq-proche", "freq-cumul", "de-truque", "capture", "roue-angle"]},
+    "11DO1.03": {"proba": ["vocabulaire", "vrai-faux", "somme-un", "tombola", "ampoules", "defauts", "erreur", "incompatibles", "ni-ni", "contraire-evt"]},
     "11DO1.04": {"proba": ["urne", "de-pair", "de-mult3", "de-premier", "de-sup4", "mot", "cartes", "urne-ajout", "tableau-et", "tableau-ou", "venn", "venn-seul", "tableau-pct", "somme", "produit", "pieces", "remise", "sans-remise-2e", "sans-remise-rr", "sans-remise-rv", "meme-couleur", "au-moins-de2", "au-moins-pieces3", "au-moins-de3", "nombres-proba", "strategie"]},
     # 30.11 : 7. Angles de 11e (formes = étiquettes ctx de src/ch11_ang.js ; 11ES2.06 = chaînes de propriétés et justifications)
     "11ES2.01": {"angles": ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]},
     "11ES2.02": {"angles": ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]},
     "11ES2.03": {"angles": ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]},
     "11ES2.05": {"cercthales": ["thales-sommet", "angle", "decoupe", "cote", "circonscrit", "aire", "milieu", "rectangle-oc", "angle-chaine", "sur-cercle"]},  # 30.11 soir : sans tangente
-    "11ES2.06": {"angles": ["propriete", "paralleles-ou-non", "chaine-cercle", "chaine-diametre", "para-iso", "tri-exterieur", "meme-arc-tri"]},
+    "11ES2.06": {"angles": ["propriete", "paralleles-ou-non", "chaine-cercle", "chaine-diametre", "para-iso", "tri-exterieur", "meme-arc-tri", "chaine-proprietes", "justif-vf", "justif-relation"]},
     # 30.11 : 9. Systèmes de 11e (formes = étiquettes ctx de src/ch1c_sys.js)
-    "11FA4.01": {"sys2": ["verif", "special", "verif-param", "lecture-graphe"]},  # 30.11 soir : + lecture graphique (niveau 1)
+    "11FA4.01": {"sys2": ["verif", "special", "verif-param", "lecture-graphe", "verif-oui-non", "couple-complet", "verif-frac", "verif-param2", "verif-contexte"]},  # 11.12 soir : couverture « Je sais… »  # 30.11 soir : + lecture graphique (niveau 1)
     "11FA4.02": {"sys2": ["subst", "subst-x", "subst-isoler", "cinema", "piscine", "droite"]},
     "11FA4.03": {"sys2": ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement"]},
     # 01.12 : 1. Nombres et opérations de 11e (formes = étiquettes ctx de NO11, src/riche_11c.js) ; les autres compétences du chapitre prennent toute la notion
@@ -225,18 +225,18 @@ FORMES = {
     "11FA5.01": {"repere": ["sur-courbe", "ordonnee-point", "point-tableau", "sommet-lu", "abscisse-point", "intrus-tableau", "coupe-axes", "param-point", "sommet-tableau", "inter-calc", "inter-lu"]},
     "11FA5.02": {"tabval": ["image-frac", "image-quad", "antecedent", "image-frac2", "antecedent-frac", "image-quad-frac"], "repere": ["point-tableau", "intrus-tableau", "sommet-tableau"]},
     "11FA5.03": {"affine": ["coef-expr", "type-fonction", "trace-pente", "pente-lue"]},
-    "11FA5.04": {"tabval": ["image-puiss", "expr-tableau"], "fctlec": ["type-graphe", "type-tableau"]},
-    "11FA5.05": {"tabval": ["image-quad", "image-quad-frac", "image-racine", "autre-antecedent"], "repere": ["sommet-tableau", "sommet-lu"]},
-    "11FA5.06": {"affine": ["interpreter", "situation-tableau", "situation-2pts", "coef-expr"], "tabval": ["situation-coef", "pourcent"]},
-    "11FA5.07": {"affine": ["pente-lue", "expr-graphe", "expr-graphe-frac", "f0-donne", "deux-points", "deux-points-frac"]},
+    "11FA5.04": {"tabval": ["image-puiss", "expr-tableau", "point-courbe-puiss", "image-puiss-frac", "antecedent-puiss", "coef-puiss", "puiss-rapport"], "fctlec": ["type-graphe", "type-tableau"]},
+    "11FA5.05": {"tabval": ["image-quad", "image-quad-frac", "image-racine", "autre-antecedent", "racine-dec", "point-parabole", "para-min-tableau"], "repere": ["sommet-tableau", "sommet-lu", "intrus-tableau"]},
+    "11FA5.06": {"affine": ["interpreter", "situation-tableau", "situation-2pts", "coef-expr", "pente-sens", "interp-choix", "vidange"], "tabval": ["situation-coef", "pourcent"]},
+    "11FA5.07": {"affine": ["pente-lue", "expr-graphe", "expr-graphe-frac", "f0-donne", "deux-points", "deux-points-frac", "ordonnee-lue", "expr-choix", "expr-graphe-pb"]},
     # 07.12 (/contenu, vision par compétence, phase 1 Suisse) : liens « à préciser » de 11e (notion partagée par deux lignes,
     # séparées seulement par le niveau, alors que les niveaux de 11e règlent la difficulté) : chaque ligne prend ses formes.
-    "11GM1.01": {"pyth": ["erreur", "hyp-exact", "cath-exact", "cath-radicaux", "hyp-radicaux"]},
+    "11GM1.01": {"pyth": ["erreur", "hyp-exact", "cath-exact", "cath-radicaux", "hyp-radicaux", "hyp", "cath", "cath-fig", "carrecercle"]},
     "11GM1.02": {"pyth": ["parc", "terrain", "repere", "rampe", "toboggan", "perimetre", "isorect", "repere-inv", "carrecercle"]},
     "11FA2.06": {"reduire": ["decimaux", "fractions", "fractions-binomes"]},
     "11FA2.07": {"reduire": ["x2", "xy", "desordre", "erreur", "a2b"]},
-    "11FA2.09": {"distrib": ["trinome", "deuxsimples", "erreur", "dec-deux", "troisdev", "deuxlettres", "deuxdev"]},
-    "11FA2.10": {"distrib": ["double", "double2", "difference", "degre3"]},
+    "11FA2.09": {"distrib": ["trinome", "deuxsimples", "erreur", "dec-deux", "troisdev", "deuxlettres", "deuxdev", "negatif", "v27-dist-moins", "v27-dist-aire"]},
+    "11FA2.10": {"distrib": ["double", "double2", "difference", "degre3", "aire-cadre", "prog-dist"]},
     "11FA2.12": {"factor": ["lettre", "nombre", "lettre2", "erreur-mise", "parenthese"]},
     "11FA2.13": {"factor": ["carre", "erreur-id", "diffcarres", "maximal1", "carre2", "methode", "trinome-pos", "diffcarres-inv", "trinome", "diffcarres2", "trinome-complete", "maximal", "erreur", "maximal-carre", "trinome-max", "cube", "binome-identite"]},
     "11FA3.01": {"eq1": ["fraction", "deuxcotes", "erreur", "negatif", "decimaux", "cas-aucune", "cas-zero"]},

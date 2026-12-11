@@ -416,6 +416,28 @@
     ],
   };
 
+  /* 11.12 (/contenu, couverture « Je sais… » 11e, « justifier un calcul d'angle », 11ES2.06) : niveau 1, en 11e seulement
+     (VARX plus bas) : juger une justification sur la figure, associer une propriété à sa relation. */
+  const justifVF = () => { const a = R.int(38, 68), cas = pk(["ok-alt", "ok-corr", "sans-para", "co-int"]), para = cas !== "sans-para";
+    const [r1, r2, nom] = cas === "ok-corr" ? (() => { const r = pk([1, 2, 3, 4]); return [r, r, "correspondants"]; })() : cas === "co-int" ? pk([[1, 4, "alternes-internes"], [2, 3, "alternes-internes"]]) : pk([[1, 3, "alternes-internes"], [2, 4, "alternes-internes"]]);
+    const v = rv(a, r1), nm = pk(["Léa", "Noé", "Inès", "Yanis", "Maël"]), good = cas === "sans-para" ? 2 : cas === "co-int" ? 3 : 1;
+    const opts = [["oui, la justification est correcte", good === 1, good === 2 ? "l'énoncé ne dit pas que les droites sont parallèles." : "ces deux angles ne sont pas " + nom + " : ils sont du même côté de la sécante, entre les droites."],
+      ["non : rien ne dit que " + M("d_1") + " et " + M("d_2") + " sont parallèles", good === 2, "l'énoncé dit que les droites sont parallèles."],
+      ["non : ces deux angles sont supplémentaires (co-internes), pas égaux", good === 3, good === 1 ? "ils sont bien " + nom + " : égaux." : "ils seraient égaux si les droites étaient parallèles ; le problème est ailleurs."]];
+    const sol = good === 1 ? "Les droites sont parallèles et les angles sont " + nom + " : ils sont égaux, " + M("β = " + v + "°") + "."
+      : good === 2 ? "La propriété des angles " + nom + " ne vaut que pour des droites PARALLÈLES ; ici, rien ne le dit (« ça a l'air parallèle » ne suffit pas)."
+      : "Les deux angles sont entre les parallèles, du même côté de la sécante : co-internes, donc " + M("β = 180° - " + v + "° = " + (180 - v) + "°") + ".";
+    return choose((para ? "Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. " : "Deux droites " + M("d_1") + " et " + M("d_2") + " sont coupées par une sécante. ") + nm + " écrit : « " + M("β = " + v + "°") + " (angles " + nom + ") ». Sa justification est-elle correcte ?", opts, sol,
+      { ctx: "justif-vf", fig: par(a, [[0, r1, v + "°"], [1, r2, "β"]]), guide: [GS("L'énoncé dit-il que les droites sont parallèles ? (1 = oui, 2 = non)", para ? 1 : 2, para ? "Oui." : "Non : c'est pourtant nécessaire."), GS("Numéro de la bonne réponse ?", good, "(" + good + ").")] }); };
+  const JREL = [["opposés par le sommet", 1], ["alternes-internes, formés par deux parallèles et une sécante", 1], ["correspondants, formés par deux parallèles et une sécante", 1],
+    ["co-internes (entre deux parallèles, du même côté de la sécante)", 2], ["adjacents et forment ensemble un angle plat", 2], ["les deux angles aigus d'un triangle rectangle", 4],
+    ["l'angle inscrit " + M("α") + " et l'angle au centre " + M("β") + " interceptent le même arc", 3]];
+  const justifRel = () => { const [d, g] = pk(JREL), rel = ["α = β", "α + β = 180°", "β = 2α", "α + β = 90°"];
+    const why = { 1: "ces angles ont la même mesure.", 2: "ces angles sont supplémentaires (somme 180°).", 3: "l'angle au centre est le double de l'angle inscrit.", 4: "les deux angles aigus d'un triangle rectangle sont complémentaires (somme 90°)." };
+    const opts = rel.map((r, i) => [M(r), i + 1 === g, "pas ici : " + why[g]]);
+    return choose((/^l'angle/.test(d) ? d[0].toUpperCase() + d.slice(1) : "Les angles " + M("α") + " et " + M("β") + (/^les deux/.test(d) ? " sont " : " sont ") + d) + ". Quelle relation peut-on écrire pour justifier un calcul ?", opts, M(rel[g - 1]) + " : " + why[g],
+      { ctx: "justif-relation" }); };
+
   const ALL = { angles: ANG, cercthales: CT };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
@@ -425,8 +447,8 @@
     if (id === "angles" && typeof VARX !== "undefined") {
       const byC = (l, cs) => lv[l].filter((f) => { for (let t = 0; t < 40; t++) { try { const q = f(); if (q && cs.includes(q.ctx)) return true; } catch (e) { /* tirage */ } } return false; });
       const NF = (f) => () => { const q = f(); if (q) delete q.fig; return q; };
-      const L = { 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "equation", "para-iso", "plat"]).map(NF) };
-      for (const l of [2, 3]) { if (!L[l].length) continue; const f = () => { for (let t = 0; t < 14; t++) { const q = pk(L[l])(); if (q && (l < 3 || !/marqu/.test(q.q))) { q.co = [11]; return q; } } return null; };
+      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "equation", "para-iso", "plat"]).map(NF) };
+      for (const l of [1, 2, 3]) { if (!L[l].length) continue; const f = () => { for (let t = 0; t < 14; t++) { const q = pk(L[l])(); if (q && (l < 3 || !/marqu/.test(q.q))) { q.co = [11]; return q; } } return null; };
         f.co = [11]; f.only = true; f.lv11 = true; VARX.angles = VARX.angles || {}; VARX.angles[l] = (VARX.angles[l] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); }
     }
     if (typeof VAR !== "undefined") VAR[id] = {};
@@ -449,7 +471,7 @@
       ["Angles opposés par le sommet, adjacents, supplémentaires ; somme des angles d'un triangle", ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]],
       ["Angles correspondants et alternes-internes (droites parallèles)", ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]],
       ["Angle inscrit et angle au centre ; triangle isocèle formé par deux rayons", ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]],
-      ["Citer la propriété utilisée, justifier (parallèles ou non ?)", ["propriete", "paralleles-ou-non"]],
+      ["Citer la propriété utilisée, justifier (parallèles ou non ?)", ["propriete", "paralleles-ou-non", "justif-vf", "justif-relation"]],
     ],
     cercthales: [
       /* 30.11 soir : reconnaître (et réciproque) séparé des calculs d'angles : trois techniques par niveau en 11e sans la tangente */
