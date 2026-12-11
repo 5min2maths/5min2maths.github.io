@@ -254,7 +254,8 @@
         for (let s = 1; s <= 150; s++) for (const d of [1, 2, 3, 4]) { const qq = Engine.make(state, "cercthales", d); if (/tangent/i.test(String(qq.q) + (qq.parts || []).map((x) => x.label).join(" "))) tan++; }
         for (let s = 1; s <= 300; s++) for (const d of [1, 2, 3]) if (Engine.build("angles", d, s).ctx === "paralleles-ou-non") par[d]++;
         ok(!tan, "cercthales 11e : " + tan + " questions ou défis de tangente");
-        ok(!par[1] && !par[2] && par[3] > 0, "angles : « les droites sont-elles parallèles ? » au niveau 3 seulement (" + par.slice(1).join(" / ") + ")");
+        /* 11.12 (enseignant, grille de difficulté, décision 2 : pas de QCM au niveau 3) : « parallèles ou non ? » (QCM) au niveau 2 seulement */
+        ok(!par[1] && par[2] > 0 && !par[3], "angles : « les droites sont-elles parallèles ? » au niveau 2 seulement (" + par.slice(1).join(" / ") + ")");
         const P11 = { system: "CH", grade: 11, track: "college" }, ak = richPlan("ang11", ["angles", "cercthales"], "standard");
         ok(!ak.some((it) => it.rich && /tangent/i.test(JSON.stringify(RICH.ang11[it.kind === "raison" ? "raison" : "ex"][it.k]()))), "sujet Angles 11e : exercice de tangente tiré");
         const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let t12 = 0; for (let s = 1; s <= 200; s++) if (/tangent/.test(Engine.build("cercthales", 2 + (s % 2), s).ctx || "")) t12++;

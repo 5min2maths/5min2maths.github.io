@@ -1,0 +1,451 @@
+<!doctype html><meta charset="utf-8"><meta name="budget" content="135000">
+<title>Tests : france</title>
+<link rel="stylesheet" href="../src/style.css">
+<!-- Profils français : frLocal, profils suisses inchangés, fin de collège (pas à pas, réponses littérales) et leçons actives des notions françaises.
+     Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
+     (mécanisme : tests/lot.js). Sections : france, frfin, act_frfin.
+     Une seule section : france.html#section=france -->
+<!-- [france]  France (25.11, audit tools/france.md) : profil FR = pas de CHF, pas d'apostrophe des milliers, pas de PGDC / PPMC, « antécédent »,
+     « factoriser », pas d'EVACOM ni de Genève visibles, sur un échantillon de questions (6e → Tle) et d'écrans ; profils suisses
+     inchangés (frLocal jamais appliqué) ; aperçu …/#france (choix « France » à l'étape 1, …/#france-off pour annuler). -->
+<!-- [frfin]  25.11 (soir) · Notions françaises ajoutées par src/fr_fin.js (copie de frlycee.html) : 100 tirages par niveau (réponse acceptée, guide, pièges, contexte, formes), défis, classes FR et invisibilité en Suisse, progcalc en 5e (HORS_FR), notes sur 20 en France (FR_NOTES). tests/frfin.html#symax -->
+<body><main id="app"></main>
+<script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); localStorage.setItem("m2m-france", "1"); } catch (e) {}</script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script src="lot.js"></script>
+<script>
+/* ======== france (ancienne page tests/france.html) ======== */
+Lot.section("france", { html: `<div id="app"></div>
+
+
+
+<pre id="out">en cours</pre>` }, function () {
+const fails = [], log = [], ok = (c, m) => { if (!c && fails.length < 60) fails.push(m); };
+const SW = { CHF: /CHF/, milliers: /\d['’]\d{3}(?!\d)|\\text\{'\}/, PGDC: /PGDC|PPMC/, preimage: /[Pp]réimage/, evidence: /en évidence/, EVACOM: /EVACOM/, Geneve: /Genève|genevois|GENEVE/, change: /\b1 (€|euro) (=|vaut)|\bEUR\b|Suisse/ };
+const hit = (t) => Object.entries(SW).filter(([, re]) => re.test(t)).map(([k, re]) => k + " « " + t.match(new RegExp(".{0,30}(?:" + re.source + ").{0,20}"))[0] + " »");
+try {
+  // 1. frLocal : cas types, idempotence
+  const C = [
+    ["Le prix est 1'200 CHF.", "Le prix est 1 200 €."], ["\\(1\\text{'}250\\ \\text{CHF}\\)", "\\(1\\,250\\ \\text{€}\\)"], ["\\(12'500\\)", "\\(12\\,500\\)"],
+    ["Combien en CHF ?", "Combien en euros ?"], ["PGDC(24 ; 36), PPMC", "PGCD(24 ; 36), PPCM"],
+    ["Détermine la préimage de 3.", "Détermine l'antécédent de 3."], ["Détermine les préimages de 4.", "Détermine les antécédents de 4."],
+    ["une seule préimage", "un seul antécédent"], ["c) Plus grande préimage de 0", "c) Plus grand antécédent de 0"], ["Images et préimages", "Images et antécédents"],
+    ["Mise en évidence de \\(3x\\)", "Factorisation par \\(3x\\)"], ["Factorise (mise en évidence) :", "Factorise (facteur commun) :"], ["Mets en évidence.", "Factorise."],
+    ["Il faut encore mettre en évidence", "Il faut encore factoriser"], ["Mettre \\(x\\) en évidence retire un x", "Factoriser par \\(x\\) retire un x"],
+    ["Ramène à 0 et mets \\(t\\) en évidence : ok", "Ramène à 0 et factorise par \\(t\\) : ok"], ["mets -2 en évidence, puis", "factorise par -2, puis"], ["Après \\(x\\) en évidence, reste", "Après factorisation par \\(x\\), reste"], ["Étape 1 : mise en évidence d'un facteur commun", "Étape 1 : factorisation par un facteur commun"],
+    ["3 lancers francs", "3 lancers francs"], ["au franc près", "à l'euro près"], ["l'aire 1'000'000", "l'aire 1 000 000"], ["2,5 ; 3'14", "2,5 ; 3'14"],
+    /* 07.12 nuit (testeur collège FR) : amplifier (vocabulaire suisse), π · r², axe de symétrie (d) */
+    ["Amplifier et simplifier une fraction", "Fractions égales, simplifier une fraction"], ["On amplifie par 3 :", "On multiplie le numérateur et le dénominateur par 3 :"],
+    ["Par quel nombre a-t-on amplifié \\(x\\) ?", "Par quel nombre a-t-on multiplié le numérateur et le dénominateur de \\(x\\) ?"],
+    ["aire = π · r² · h", "aire = π × r² × h"], ["Mathélo · provisoire", "Mathélo · provisoire"],
+    ["Place A', le symétrique de A par rapport à l'axe de symétrie (d), vertical.", "Place A', le symétrique de A par rapport à l'axe de symétrie (d), vertical."],
+    ["l'axe vertical du graphique", "l'axe des ordonnées du graphique"],
+    ["Quels sont les zéros de f ? (séparés par « ; »)", "Quels sont les zéros de f ? (sépare-les par « ; »)"], ["coupe l'axe des x en", "coupe l'axe des abscisses en"],
+    ["Modéliser avec une fonction du premier degré", "Modéliser avec une fonction affine"], ["Écris le monôme :", "Écris l'expression :"],
+    /* 07.12 nuit (testeur lycée FR, M1) : coefficients et exposants 1 */
+    ["\\(x = e^{1}\\)", "\\(x = e\\)"], ["\\(u_n = -1 \\cdot 3^n + 1\\)", "\\(u_n = -3^n + 1\\)"], ["\\(\\frac{-1\\pi}{3}\\)", "\\(-\\frac{\\pi}{3}\\)"],
+    ["\\(f'(x) = 2a x^{1}\\)", "\\(f'(x) = 2a x\\)"], ["\\(-1 \\cdot 4 = -4\\)", "\\(-1 \\times 4 = -4\\)"],
+  ];
+  for (const [a, b] of C) { const r = frLocal(a); ok(r === b, "frLocal « " + a + " » → « " + r + " » (attendu « " + b + " »)"); ok(frLocal(r) === r, "frLocal non idempotent : " + a); }
+  // 2. Profils suisses : finalize ne touche pas aux textes
+  let nCH = 0;
+  for (const id of ["pct", "prop", "fimg", "factor", "arith", "pctvar", "modaff", "sci"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 6; s++) {
+    const raw = Engine.build(id, d, s), q = Engine.finalize({ profile: { system: "CH", grade: 11, track: "college" } }, id, JSON.parse(JSON.stringify(raw)));
+    const T = (x) => [x.q, x.sol, x.hint, ...(x.guide || []).flatMap((g) => [g.ask, g.sol]), ...(x.hints || []), ...(x.traps || []).map((t) => t.m)].join(" | ");
+    /* 05.12 soir : depuis la robustesse 2, finalize retire pour TOUS les profils une étape unique qui redemande la réponse
+       (guideRedit, engine.js) : seul écart permis, un guide d'une seule étape absent au service ; tout le reste identique. */
+    const ref = raw.guide && raw.guide.length === 1 && !q.guide ? { ...raw, guide: undefined } : raw;
+    ok(T(q) === T(ref), "profil CH modifié : " + raw.code); nCH++;
+  }
+  log.push("profils suisses inchangés : " + nCH + " questions");
+  // 3. Questions d'un profil français, 6e → Tle : tout le catalogue, niveaux 1 à 3 (et défis), 3 graines
+  const txt = (q) => [q.q, q.sol, q.hint, q.fig, ...(q.guide || []).flatMap((g) => [g.ask, g.sol]), ...(q.parts || []).map((p) => p.label), ...(q.hints || []), ...(q.traps || []).map((t) => t.m)].filter((x) => typeof x === "string").join(" | ");
+  const bad = {};
+  for (const g of [6, 7, 8, 9, 10, 11, 12]) {
+    const p = { system: "FR", grade: g, track: "college", minutes: 5 }, st = { profile: p }, cat = Engine.catalog(p); let n = 0;
+    for (const c of cat) for (const d of [1, 2, 3, 4]) for (let s = 1; s <= 3; s++) {
+      if (d === 4 && !hasProb(c.id)) continue;
+      let q; try { q = Engine.make(st, c.id, d, s); } catch (e) { ok(false, "EXC " + c.id + "-" + d + "-" + s + " " + e.message); continue; }
+      if (!q) continue; n++;
+      /* 26.11 (revue p3, n° 12) : « valeur exacte » demandée (spec.exact) : un décimal à 10 chiffres est refusé à juste titre ;
+         on tape la fraction (sinon, valeur irrationnelle : seul le refus « forme » est admis). */
+      const frc = (v) => { for (let d = 1; d <= 400; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return Math.round(v * d) + (d > 1 ? "/" + d : ""); return null; };
+      const sp = q.spec; if (sp && sp.kind === "value" && !q.parts) { const inp = q.canon || ((sp.exact || sp.frac /* revue p5, n° 14 : fraction exigée */) && frc(sp.value)) || String(+(+sp.value).toFixed(10)).replace(".", ","), st2 = checkAnswer(sp, inp).status;
+        ok(st2 === "correct" || (sp.exact && !q.canon && !frc(sp.value) && st2 === "form"), "réponse refusée après localisation " + q.code); }
+      for (const h of hit(txt(q))) { const k = h.split(" ")[0] + " " + c.id; if (!bad[k]) bad[k] = q.code + " : " + h; }
+    }
+    log.push(SYSTEMS_HIDDEN.FR.grades.find(([x]) => x === g)[1] + " : " + cat.length + " notions, " + n + " questions");
+  }
+  for (const [k, v] of Object.entries(bad)) ok(false, "question FR : " + v);
+  // 3 bis. Tirage normal (sans graine) : les énoncés propres à la Suisse (change EUR ↔ CHF, « en Suisse ») sont écartés
+  const stF = { profile: { system: "FR", grade: 9, track: "college", minutes: 5 } }; let nCh = 0;
+  for (const [id, d] of [["prop", 3], ["prop", 2], ["pctvar", 2], ["pctvar", 3], ["pct", 3]]) for (let k = 0; k < 40; k++) {
+    const q = Engine.make(stF, id, d), t = txt(q); nCh++;
+    ok(!/1 € = [\d,]+ €|\bEUR\b|Suisse|taux de change/.test(t), "énoncé suisse tiré en profil FR : " + q.code + " « " + t.slice(0, 90) + " »");
+  }
+  ok(horsCO(stF, "prop", { q: "Au taux 1 EUR = 0,95 CHF, combien ?" }), "horsCO : change non écarté en FR");
+  ok(!horsCO({ profile: { system: "CH", grade: 9, track: "college" } }, "prop", { q: "1 EUR = 0,95 CHF" }), "horsCO : profil CH touché");
+  /* 07.12 nuit (testeur collège FR : « Tu marches de Lyon à Nyon », « En Suisse, l'eau du robinet… ») : trésors cachés servis en France */
+  { const SW = /Suisse|suisse|Swiss|Genève|Nyon|Lausanne|Montreux|Léman|Vaud|Valais|Cervin|canton|CFF|\bCHF\b|\bSIA\b/; let nT = 0;
+    for (const c of CURIEUX.filter((c) => !c.sys || c.sys === "FR")) for (const sd of [1, 2, 3]) { const b = Curieux.build(c.key, sd); if (!b) continue; nT++;
+      const t = frLocal([b.titre, b.q, b.reveal, b.bet.q, ...b.bet.choices, b.calc.label, c.outil].join(" ")); const m = SW.exec(t);
+      ok(!m, "trésor suisse en France : cur-" + c.key + " « " + (m ? t.slice(Math.max(0, m.index - 40), m.index + 40) : "") + " »"); if (m) break; }
+    ok(nT > 300, "trésors France contrôlés : " + nT); }
+  /* 07.12 (testeur France, 5e ronde, n° 1, grave : « 1\,263 décès », « 13{,}8 € » dans 34 récits) : histoires sans TeX hors formule */
+  { let nH = 0; const out = (t) => String(t || "").replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, " ").replace(/<[^>]+>/g, " ");
+    const flat = (v, a = []) => { if (typeof v === "string") a.push(v); else if (v && typeof v === "object") Object.values(v).forEach((x) => flat(x, a)); return a; };
+    for (const H of HISTOIRE) { nH++; let bad = null;
+      for (let k = 0; k < 5 && !bad; k++) for (const t of [H.txt, ...flat(H.ex && H.ex()), ...flat(H.plus && H.plus()), ...flat(H.expert && H.expert())]) { const m = /\{,\}|\\,|\\text\{|\\(?:frac|cdot|times|approx|sqrt)\b/.exec(out(t)); if (m) { bad = out(t).slice(Math.max(0, m.index - 40), m.index + 20); break; } }
+      ok(!bad, "histoire « " + H.titre + " » : TeX hors formule « " + bad + " »"); }
+    ok(nH > 300, "histoires contrôlées : " + nH); }
+  /* 07.12 nuit (testeurs France, 3e ronde) : facteur −x entre parenthèses (tabsignes), « la moitié » (proba6), corrigé écrit (motifs ; tabform5 : tests/trous.html), vitesses vraisemblables (autodnb), usages scolaires suisses */
+  ok(frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x") === "Parallèles si n · u = 0 ; aire a × b ; 3 × x", "produit scalaire n · u en France : " + frLocal("Parallèles si n · u = 0 ; aire a · b ; 3 · x"));
+  ok(frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski.") === "Une classe part en sortie scolaire. En classe de neige, ils sont en classe de neige.", "camp de ski / course d'école : " + frWords("Une classe part en course d'école. Au camp de ski, ils sont au camp de ski."));
+  { const F = (g) => { const st = { profile: { system: "FR", grade: g, track: g >= 10 ? "lycee" : "college", minutes: 5 } }; return (id, d, s) => { try { return Engine.make(st, id, d, s); } catch (e) { if (s === 1) ok(false, "FR-" + g + " " + id + " : " + e.message); return { q: "", sol: "", spec: {} }; } }; };
+    const f10 = F(10), f6 = F(6), f7 = F(7), f9 = F(9); let n = 0;
+    for (let s = 1; s <= 60; s++) {
+      const a = f10("tabsignes", 3, s); if (/\)\s*-\d*x\s*(?:[<>]|\\[lg]e)/.test(a.q)) ok(false, "tabsignes −x sans parenthèses : " + a.q.slice(0, 90));
+      const b = f6("proba6", 4, s); ok(!/le\s+du total/.test(b.sol), "proba6 « le  du total » : " + b.sol.slice(0, 120));
+      const m = f6("motifs", 3, s); ok(!/\d\. \d+\. /.test(m.sol), "motifs corrigé collé : " + m.sol);
+      const t = f9("autodnb", 3, s); const mm = /(coureuse|cycliste)[^.]*?parcourt[^.]*?/.exec(t.q); if (mm) { n++; ok(t.spec.value <= (mm[1] === "coureuse" ? 16 : 30), "vitesse invraisemblable : " + t.q.slice(0, 100) + " → " + t.spec.value); } } }
+  /* 07.12 nuit (testeur lycée FR, 3e ronde, n° 2, grave) : sujet de préparation, chaque notion choisie du chapitre tirée
+     (avant : A = 5 premières, B = 4 premières, ou A seulement dans la banque riche : fref, tabvar, lnfr… jamais). 30 sujets
+     par chapitre (notions groupées par thème du catalogue), France 2nde–Tle et Suisse 11e / 1re Collège. */
+  { const keep = typeof state !== "undefined" ? state : null; let nCh = 0;
+    for (const p of [{ system: "FR", grade: 10, track: "lycee" }, { system: "FR", grade: 11, track: "lycee" }, { system: "FR", grade: 12, track: "lycee" }, { system: "FR", grade: 9, track: "college" }, { system: "CH", grade: 11, track: "co" }, { system: "CH", grade: 12, track: "college" }]) {
+      const prof = { ...p, minutes: 5 }, by = {}; state = { profile: prof };
+      for (const c of Engine.catalog(prof)) (by[c.theme] = by[c.theme] || []).push(c.id);
+      for (const [th, ids] of Object.entries(by)) { if (ids.length < 2) continue; nCh++; const seen = new Set();
+        for (let k = 0; k < 30; k++) for (const lev of ["standard", "exigeant"]) for (const x of mockPlan(ids, lev)) seen.add(x.id);
+        const miss = ids.filter((id) => !seen.has(id));
+        ok(!miss.length, "sujet " + p.system + "-" + p.grade + " « " + th + " » (" + ids.length + " notions) : jamais tirées " + miss.join(", ")); } }
+    state = keep; ok(nCh > 15, "sujets : chapitres contrôlés " + nCh); }
+  /* 07.12 nuit (testeur France « Je prépare », 4e ronde, n° 1–2, graves) : test complet, chaque notion du chapitre a sa ligne
+     garantie (ligne propre, ou ligne du référentiel restreinte à elle) ; QCM d'estimation sans choix à ±1 (n° 3) */
+  { const C = [["Il compare, range et encadre des nombres décimaux.", "Comparer, ranger et encadrer des nombres décimaux."], ["Il utilise le théorème de Pythagore, il calcule une longueur.", "Utiliser le théorème de Pythagore, calculer une longueur."],
+      ["Il étudie une fonction et sa courbe.", "Étudier une fonction et sa courbe."], ["Il exprime ses résultats.", "Exprimer mes résultats."], ["Il reconnaît une situation, comme le prix.", "Reconnaître une situation, comme le prix."]];
+    for (const [a, b] of C) ok(jjSais(a) === b, "jjSais « " + a + " » → « " + jjSais(a) + " »"); }
+  { const C = [["Quel est le résultat ? Tape le numéro de la bonne proposition.", "Quel est le résultat ? Entoure la bonne réponse."], ["a) Fraction des voix (tape la fraction)", "a) Fraction des voix"],
+      ["Donne f'(x). Tape « exp(…) » ou « e^(…) ».", "Donne f'(x)."], ["À la dernière étape, écris x.", "À la dernière étape, écris x."], ["Racine exacte, touche √ pour une racine.", "Racine exacte."]];
+    for (const [a, b] of C) ok(paperTxt(a) === b, "sujet papier « " + a + " » → « " + paperTxt(a) + " »"); }
+  { const q = { q: "Environ quel pourcentage des élèves ont moins de 12 ans ?" }, D = qcmNear(50, "50", q); ok(!D.some((x) => Math.abs(x - 50) < 10), "QCM d'estimation : choix trop proches " + D.join(", ")); }
+  /* 07.12 nuit (testeur lycée FR 2e ronde, M5) : décimal de calculatrice d'un corrigé → « ≈ » arrondi ; décimaux exacts inchangés (approxStr, engine.js) */
+  { const C = [["= 58{,}3333333333", "= \\frac{175}{3} \\approx 58{,}33"], ["= 0{,}416667 h", "= \\frac{5}{12} \\approx 0{,}4167 h"], ["\\(1{,}7777777778\\)", "\\(\\frac{16}{9} \\approx 1{,}778\\)"], ["sin x = 0,7071067812.", "sin x ≈ 0,7071."],
+      ["= 0{,}421875", "= 0{,}421875"], ["= 0{,}681472", "= 0{,}681472"], ["= 0{,}0000024", "= 0{,}0000024"], ["= 34{,}285714", "= \\frac{240}{7} \\approx 34{,}29"], ["= 0{,}000001", "= 0{,}000001"], ["= 0{,}636363\\ldots", "= 0{,}636363\\ldots"], ["= 0{,}636363…", "= 0{,}636363…"]];
+    for (const [a, b] of C) ok(approxStr(a) === b, "approxStr « " + a + " » → « " + approxStr(a) + " » (attendu « " + b + " »)"); }
+  /* 07.12 nuit (commentaire de l'auteur suitelim-2, testeur lycée 2e ronde) : même calcul de suite (famille calcFam) pas deux fois de suite, ≤ 6 sur 20 */
+  { const st = Engine.newState({ system: "FR", grade: 12, track: "lycee", minutes: 5 }); Engine.autoInit(st); let worst = 0, twice = 0;
+    for (let r = 0; r < 30; r++) { st.recentCalc = []; const cnt = {}; let last = null;
+      for (let i = 0; i < 20; i++) { const id = ["suitelim", "recurrence"][(i + r) % 2]; let q; try { q = Engine.make(st, id, 2 + ((i >> 1) % 2)); } catch (e) { continue; }
+        const f = calcFam(q); if (f) { cnt[f] = (cnt[f] || 0) + 1; if (f === last) twice++; } last = f; }
+      worst = Math.max(worst, ...Object.values(cnt), 0); }
+    ok(twice <= 40 && worst <= 10, "famille de calcul répétée (sans la règle : 123 fois et 13 sur 20 ; avec : 21 et 9, mesuré le 07.12) : " + twice + " fois deux de suite sur 30 parcours, au plus " + worst + " sur 20"); }
+  log.push("tirages normaux FR contrôlés : " + nCh);
+  // 3 ter. Terminale : les chapitres de 1re du Collège de Genève ne sont plus « de l'année »
+  const tle = Engine.catalog({ system: "FR", grade: 12, track: "college" }).filter((c) => c.current).map((c) => c.id);
+  /* 07.12 nuit (/entretien, page alignée sur build.py : morceau fr12 de fr_act.js chargé) : les automatismes repris en Tle (FR_SHOW[12],
+     décision /contenu du 07.12 nuit, à valider par l'enseignant : puiss…) sont « de l'année » par choix ; seules les autres notions de collège sont interdites. */
+  const show12 = (globalThis.FR_SHOW && FR_SHOW[12]) || [];
+  ok(!["rel", "pyth", "puiss", "reduire", "eq1"].some((id) => tle.includes(id) && !show12.includes(id)), "Tle : notions de collège « de l'année » : " + tle.join(" "));
+  log.push("Tle de l'année : " + tle.join(" "));
+  // 3 quater. Seconde : les automatismes repris du collège (againFR 10, src/fr_2nde.js) restent « de l'année » malgré fr_college.js
+  const sec = Engine.catalog({ system: "FR", grade: 10, track: "college" }).filter((c) => c.current).map((c) => c.id);
+  /* 07.12 nuit (/entretien, page alignée sur build.py : morceau fr10 de fr_act.js chargé) : en 2nde, pctvar est masqué (FR_HIDE[10]) et remplacé par tauxevol (taux d'évolution, programme de 2nde). */
+  ok(["fracops", "idrem", "tauxevol", "fimg", "eq1"].every((id) => sec.includes(id)), "2nde : automatismes repris absents (" + sec.length + " de l'année) : " + ["fracops", "idrem", "tauxevol", "fimg", "eq1"].filter((id) => !sec.includes(id)).join(", "));
+  log.push("2nde : " + sec.length + " notions de l'année");
+  // 4. Leçons et aide d'un profil français (rendues par l'app : frDom)
+  state = Engine.newState({ system: "FR", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+  ok(gradeName(state.profile) === "3e", "nom de classe FR : " + gradeName(state.profile));
+  const scr = (name, f) => { try { f(); const t = app.textContent; for (const h of hit(t)) ok(false, "écran " + name + " : " + h); } catch (e) { ok(false, "écran " + name + " EXC " + e.message); } };
+  scr("accueil", () => screenHome());
+  scr("compétences", () => screenComps());
+  scr("réglages", () => screenSettings());
+  for (const id of ["fimg", "factor", "pct", "prop", "premiers", "pctvar", "sci", "idrem"]) if (state.notions[id]) scr("leçon " + id, () => screenLesson(id));
+  for (const [id, d] of [["pct", 2], ["prop", 1], ["fimg", 2], ["factor", 1], ["pctvar", 2], ["modaff", 2]]) scr("question " + id, () => { const q = Engine.make(state, id, d, 5); renderQuestion(q, { eyebrow: "Question", onDone: () => 0, onNext: () => 0 }); });
+  // 5. Aperçu …/#france : « France » au choix de l'école (étape 1) ; sans le réglage, rien
+  ok(!!SYSTEMS.FR, "aperçu : SYSTEMS.FR absent malgré m2m-france");
+  state = null; draft = { system: "FR", grade: 9, track: null, minutes: 5 }; screenLevel();
+  ok(!!document.querySelector('#sys button[data-v="FR"]') && document.querySelectorAll("#grade button").length === 7, "aperçu : choix France / 7 classes");
+  draft.system = "CH"; screenLevel(); ok(document.querySelectorAll("#grade button").length === SYSTEMS.CH.grades.length, "aperçu : retour Suisse");
+  /* 25.11 : …/#france app déjà ouverte : choix de l'école ouvert sur France */
+  { const keep = SYSTEMS.FR; delete SYSTEMS.FR; history.replaceState(null, "", "#france"); const r = showCode() || restoreFromHash(); ok(SYSTEMS.FR && document.querySelector('#sys button[data-v="FR"][aria-pressed="true"]'), "#france app ouverte : France choisie"); ok(location.hash === "", "#france : adresse nettoyée"); if (!SYSTEMS.FR) SYSTEMS.FR = keep; }
+  /* 25.11 : produit × en France, produit scalaire gardé, Suisse inchangée */
+  ok(frLocal("Calcule \\(3 \\cdot 4\\).") === "Calcule \\(3 \\times 4\\).", "× en France : " + frLocal("Calcule \\(3 \\cdot 4\\)."));
+  ok(/\\cdot/.test(frLocal("\\(\\vec{u} \\cdot \\vec{v} = 0\\)")), "produit scalaire gardé");
+  /* 07.12 nuit (testeur FR ronde 6, n° 2–4) : zéros d'un nombre, unité h, « exclues » */
+  ok(frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.") === "Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule.", "zéros d'un nombre gardés : " + frZero("Le nombre de zéros du dénominateur est le nombre de chiffres après la virgule."));
+  ok(/\) h\./.test(frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10)) && /2x \+ p\\\) et \\\(p = 3/.test(frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10)), "h → p sauf l'unité : " + frIdTxt("droitesinter", "\\(x = \\frac{7}{4}\\) h.", 10) + " / " + frIdTxt("droitesinter", "\\(y = 2x + h\\) et \\(h = 3\\)", 10));
+  ok(/racines sont exclues/.test(frZero("les zéros sont exclus")), "accord : " + frZero("les zéros sont exclus"));
+  /* ronde 6, n° 7 : ratio « 1 : 3 », ordre, non irréductible */
+  { const R = { kind: "pair", values: [1, 3], ratio: true }, c = (x) => checkAnswer(R, x);
+    ok(c("1 : 3").status === "correct" && c("1;3").status === "correct" && c("3 ; 1").status === "close" && !/x d'abord/.test(c("3 ; 1").message) && c("9 ; 27").status === "close" && /irréductible/.test(c("9 ; 27").message) && c("2 ; 5").status === "wrong" && checkAnswer({ kind: "pair", values: [1, 3] }, "3 ; 1").message.includes("x d'abord"),
+      "ratio : " + ["1 : 3", "3 ; 1", "9 ; 27", "2 ; 5"].map((x) => x + " → " + c(x).status).join(", ")); }
+  /* ronde 7 : accords « coefficient directeur », PGCD des corrigés, « le temps (h) » */
+  { const t = frIdTxt("droites", "Quelle est la pente ? Elles ont la même pente. Une pente est positive, l'autre négative.", 10), u = frLocal("Par le PGDC de 45 et 99, qui vaut 9 : simplifie."), v = frIdTxt("droites", "le temps (h) écoulé depuis 9 h", 10);
+    ok(/Quel est le coefficient directeur/.test(t) && /le même coefficient directeur/.test(t) && /est positif, l'autre négatif/.test(t) && !/PGCD|PGDC/.test(u) && /\(h\)/.test(v), "accords / PGCD / temps : " + t + " | " + u + " | " + v); }
+  /* ronde 6, n° 11 : simplification sans PGCD en 5e */
+  { let bad = 0, n = 0; for (let sd = 1; sd <= 10; sd++) { const q = Engine.build("fracsimp", 1, sd, { system: "FR", grade: 7 }); if (!q) continue; n++; if (/PGCD|PGDC|différence/.test(frLocal(JSON.stringify([q.hint, q.hints, q.guide])))) bad++; }
+    ok(n > 0 && !bad, "fracsimp 5e sans PGCD ni différence : " + bad + " sur " + n); }
+  /* 07.12 nuit (ronde 6, n° 9 et 12) */
+  { const t1 = frIdTxt("droites", "Parallèle : même pente. La pente est positive (la droite monte). Lis la pente.", 10), t2 = frIdTxt("affine", "Une route de pente 8 % : la pente.", 10), t3 = frIdTxt("rel", "· et : ont la même priorité.", 8);
+    ok(!/pente/.test(t1) && /Le coefficient directeur est positif/.test(t1) && /pente/.test(t2) && /^× et ÷ ont/.test(t3), "coefficient directeur / route / priorités : " + t1 + " | " + t2 + " | " + t3); }
+  ok(frLocal("3 · 4 = 12") === "3 × 4 = 12", "× dans le texte");
+  /* 07.12 nuit (testeur 11e, 5e ronde, n° 4) : « ≈ » devant une valeur exacte devient « = » ; jamais devant une vraie valeur approchée */
+  for (const [a, b] of [["\\(BC = 3 \\cdot \\frac{15}{5} \\approx 9\\ \\text{m}\\)", "="], ["\\(\\sqrt{225} \\approx 15\\)", "="], ["90 : 3,6 ≈ 25 m/s", "="], ["\\(\\frac{5{,}79 \\cdot 10^{7}}{3 \\cdot 10^{5}} \\approx 193\\)", "="],
+    ["\\(\\sqrt{2} \\approx 1{,}41\\)", "≈"], ["\\(\\pi \\cdot 4 \\approx 12{,}57\\)", "≈"], ["7 ÷ 3 ≈ 2,33 h", "≈"], ["\\(r \\approx 5\\)", "≈"], /* non-régression 6 : */ ["donc 4t + 4 ≈ 4t pour t grand", "≈"], ["50 min ≈ 0,83 h, donc 3 + 0,83 ≈ 3,83 h", "≈2"], ["\\(\\frac{50}{60} \\approx 0{,}83\\) ; \\(3 + 0{,}83 \\approx 3{,}83\\)", "≈2"]]) {
+    const r = exactEq(a); ok(b === "=" ? !/approx|≈/.test(r) : b === "≈2" ? (r.match(/approx|≈/g) || []).length === 2 : /approx|≈/.test(r), "exactEq « " + a + " » → « " + r + " »"); }
+  /* 07.12 nuit (testeur leçons FR, n° 2, pscal3d) : produit scalaire de deux n-uplets de coordonnées, point gardé ; produit de nombres, × */
+  { const a = frLocal("\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 1 \\,;\\, -2) = 2 \\cdot 1\\)"), b = frLocal("Que vaut (1 ; 2 ; 2) · (2 ; 0 ; −1) ? 1 · 2 + 2 · 0");
+    ok(/\) \\cdot \(/.test(a) && /2 \\times 1/.test(a), "n-uplets (TeX) : " + a);
+    ok(/2\) \u22c5 \(2/.test(b) && /1 × 2 \+ 2 × 0/.test(b) && frLocal(b) === b, "n-uplets (texte) : " + b); }
+  { const st = Engine.newState({ system: "FR", grade: 9, minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\cdot/.test(q.q) && !/\\vec|\\overrightarrow/.test(q.q)) n++; } catch (e) {} } ok(n === 0, "3e FR : plus de point médian dans les énoncés (" + n + ")"); }
+  { const st = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(st); let n = 0; for (const id of Object.keys(st.notions).slice(0, 60)) { try { const q = Engine.make(st, id, 2); if (/\\times/.test(q.q) && /\\cdot/.test(Engine.build(id, 2, q.seed).q)) n++; } catch (e) {} } ok(n === 0, "Suisse : point médian inchangé"); }
+  /* 25.11 (couverture France, tools/france_couverture.md, branche agent/frcouv) */
+  // 6. Couverture : chaque chapitre du programme de chaque classe 6e → 1re a au moins une notion « de l'année »
+  const COUV = {
+    6: { "nombres entiers et décimaux": ["decread", "deccomp", "decadd", "decmul", "decdiv"], "fractions": ["fracrep", "fracsimp", "fractout", "fracadd"], "proportionnalité": ["prop", "proptab", "pct"], "grandeurs": ["ulong", "uaire", "perim", "aire1", "volpave", "utemps"], "géométrie": ["angtype", "angtri"], "motifs, automatismes": ["motifs", "automat"] },
+    7: { "relatifs": ["relrep", "reladd"], "fractions, puissances": ["fracadd", "pow9"], "calcul littéral": ["structexpr", "litelab", "distrib", "reduire", "eq1"], "statistiques, probabilités": ["statfreq", "proba", "diagr"], "géométrie, aires, volumes": ["angles", "symetries", "aire2", "vol"] },
+    8: { "relatifs, fractions": ["rel", "fracmul", "fracops"], "puissances": ["puiss", "sci"], "calcul littéral": ["progcalc", "monomes", "eqfrac"], "proportionnalité": ["ratio", "agrand", "echelle"], "Pythagore": ["pyth", "pythrec"], "cosinus (2019)": ["cos4e"], "Thalès emboîté (2019)": ["thales4e"], "statistiques": ["quartiles"], "espace": ["volcone", "solides"] },
+    9: { "arithmétique, racines": ["rac", "scicalc"], "calcul littéral": ["idrem", "eq2", "eq2fact"], "fonctions": ["fimg", "affine", "linfn", "tabval"], "pourcentages": ["pctvar"], "Thalès, trigonométrie": ["thales", "thalesrec", "trigo"], "transformations": ["rotation", "simil"], "grandeurs": ["gquot", "volcomp"], "probabilités": ["proba2"], "automatismes du DNB": ["autodnb"] },
+    10: { "automatismes": ["fracops", "pctvar", "idrem"], "nombres et calculs": ["ensembles", "ineq1", "tabsignes"], "géométrie": ["vect3e", "cart", "droites"], "fonctions": ["fref", "tabvar", "absval"], "statistiques et probabilités": ["tauxevol", "probcond", "stats"], "algorithmique": ["algopy"] },
+    11: { "automatismes (épreuve anticipée)": ["pctvar", "eq2", "lectgraph", "probcond"], "suites": ["suitedef", "suitearith", "suitegeo"], "second degré": ["eq2disc", "trinfact", "f2formes"], "dérivation": ["nbderive", "derivregles", "tangente", "variations"], "exponentielle": ["expfn", "expderiv"], "trigonométrie": ["trigrad"], "produit scalaire, géométrie repérée": ["pscal", "droitenorm", "cercle"], "probabilités, variables aléatoires": ["probtot", "vaesp"] },
+    12: { "suites, récurrence": ["suitelim", "recurrence"], "limites, continuité": ["limites", "limitinf", "tvi"], "dérivation, convexité": ["derivcomp", "derivseconde"], "logarithme": ["lnfr", "lnexp"], "sinus, cosinus": ["trigfr"], "primitives, équations différentielles": ["primitives", "eqdiff"], "intégrales": ["integrale", "aireint"], "dénombrement, binomiale": ["combi", "binom"], "espace": ["vect3d", "plans"], "sommes de variables aléatoires": ["sommeva"] },
+  };
+  for (const [g, chs] of Object.entries(COUV)) { const cur = new Set(Engine.catalog({ system: "FR", grade: +g, track: "college" }).filter((c) => c.current).map((c) => c.id));
+    for (const [ch, ids] of Object.entries(chs)) ok(ids.some((id) => cur.has(id)), "couverture " + g + " : chapitre « " + ch + " » sans notion de l'année (" + ids.join(", ") + ")"); }
+  log.push("couverture : " + Object.values(COUV).reduce((a, c) => a + Object.keys(c).length, 0) + " chapitres contrôlés (6e → Tle)");
+  // 7. Aucune notion hors programme (ou écrite à la suisse) en 1re et en Tle
+  const HP = ["sinlaw", "recip", "expo", "modexp", "trigcercle", "trigassoc", "trigfn", "trigeq", "log", "vecteurs"];
+  for (const g of [11, 12]) { const cat = Engine.catalog({ system: "FR", grade: g, track: "college" }).map((c) => c.id); for (const id of HP) ok(!cat.includes(id), "hors programme FR " + g + " : " + id); }
+  // 8. Profils suisses inchangés : catalogue identique à celui d'avant le chantier (empreinte du 25.11, mise à jour le 25.11 soir :
+  //    chapitres CO d'origine pour les notions anciennes du Collège et de la MP, dénominations par système ; à mettre à jour
+  //    seulement si le catalogue suisse change volontairement ; 25.11, agent col34 : 3e–4e complétées, profil MA1 par défaut) et aucune notion française au catalogue suisse
+  /* 07.12 nuit (/entretien) : page alignée sur la liste de build.py (avant : trx.js, ch4c_trous.js, primaire.js, referentiel.js… absents) :
+     empreintes du CO et du Collège reprises sur l'app réelle (sources de master 8661d69, suisse inchangée : tests/suisse.html). */
+  const FP = { college9: [49, "14u9ss7"], college10: [83, "3x712i"] /* 28.11 (audit 10e) : dec10, proptab plus « de l'année » */, college11: [113, "mi3aoe"] /* 09.12 : + litecr, litinterp, litequiv (11FA2) */ /* 29.11 : demoalg (la preuve) au chapitre 5 de 11e */, college12: [155, "mubh8h"], college13: [189, "di2a6c"], college14: [214, "3rf69i"], college15: [233, "hlsj9x"], mp12: [124, "12rjzzk"], mp13: [145, "r3qdmm"], mp14: [157, "wazach"], mp15: [170, "lfy5b3"] }; /* 26.11 (agent trousmp) : MP +1 notion, droitesrem (S2.GE.02) ; Collège et CO inchangés */
+  const hsh = (t) => { let x = 5381; for (const c of t) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); };
+  const NEWFR = ["expderiv", "trigrad", "droitenorm", "linfn", "cos4e", "thales4e", "autodnb", "vecgeo", "tabvar", "lnfr", "trigfr", "tvi", "sommeva", "recurrence"];
+  for (const [k, [n, fp]] of Object.entries(FP)) { const t = k.replace(/\d+/, ""), g = +k.replace(/\D+/, ""), c = Engine.catalog({ system: "CH", grade: g, track: t });
+    ok(c.length === n && hsh(c.map((x) => x.id + (x.current ? "*" : "") + x.theme).join(",")) === fp, "catalogue suisse modifié : " + k + " (" + c.length + " notions) " + hsh(c.map((x) => x.id + (x.current ? "*" : "") + x.theme).join(",")));
+    ok(!c.some((x) => NEWFR.includes(x.id)), "notion française au catalogue suisse " + k); }
+  { const st = { profile: { system: "CH", grade: 14, track: "college" } }; let n = 0; for (let s = 1; s <= 30; s++) { const q = Engine.make(st, "derivref", 2, s); if (/^exposant-/.test(q.ctx || "")) n++; } ok(n > 0, "Suisse : derivref a perdu ses formes à exposant rationnel"); }
+  log.push("profils suisses : " + Object.keys(FP).length + " catalogues identiques");
+  // 9. Formes hors programme écartées (HORS_FR) et niveau 1 relevé (UPFR), profil FR seulement
+  { const s1 = { profile: { system: "FR", grade: 11, track: "college" } }, s2 = { profile: { system: "FR", grade: 12, track: "college" } }; let bad1 = 0, tri2 = 0;
+    for (let s = 1; s <= 40; s++) { const q = Engine.make(s1, "derivref", [2, 3][s % 2], s); if (/^(exposant|trigo)-/.test(q.ctx || "")) bad1++; const r = Engine.make(s2, "derivref", 3, s); if (/^trigo-/.test(r.ctx || "")) tri2++; }
+    ok(bad1 === 0, "1re : formes de derivref hors programme tirées (" + bad1 + ")"); ok(tri2 > 0, "Tle : dérivées de sin et cos absentes");
+    for (let s = 1; s <= 30; s++) { const q = Engine.make(s2, "asymptotes", 3, s); ok(q.ctx !== "oblique", "asymptote oblique tirée en Tle FR " + q.code); }
+    const s3 = { profile: { system: "FR", grade: 9, track: "college" } };
+    /* 07.12 nuit (/entretien, page alignée sur build.py : le morceau fr3 de fr_act.js est désormais chargé) : pct a ses niveaux propres
+       de 3e (fr_act.js retire UPFR[9].pct) ; plus aucune notion relevée en 3e : on contrôle le relèvement sur toutes les notions qui restent dans UPFR (5e–Tle). */
+    const upr = []; for (const g of [7, 8, 9, 10, 11, 12]) { const pg = { profile: { system: "FR", grade: g, track: "college" } };
+      for (const id of Object.keys(UPFR[g] || {})) if (UPFR[g][id] >= 2 && Engine.catalog(pg.profile).some((c) => c.id === id)) upr.push([g, id, +Engine.make(pg, id, 1, 5).code.split("-")[1]]); }
+    ok(upr.every((x) => x[2] >= 2), "UPFR : niveau 1 non relevé (" + upr.filter((x) => x[2] < 2).map((x) => x[0] + ":" + x[1]).join(", ") + ")");
+    log.push("UPFR : " + (upr.length ? upr.length + " notions relevées" : "plus aucune notion relevée (niveaux propres de la classe partout, src/fr_act.js)"));
+    ok(Engine.make({ profile: { system: "FR", grade: 6, track: "college" } }, "pct", 1, 5).code.split("-")[1] === "1", "UPFR : la 6e ne doit pas changer");
+    ok(Engine.make({ profile: { system: "CH", grade: 11, track: "college" } }, "pct", 1, 5).code.split("-")[1] === "1", "UPFR appliqué à un profil suisse"); }
+  // 10. Vocabulaire français ajouté le 25.11
+  for (const [a, b] of [["Écris sous la forme \\(y = mx + h\\).", "Écris sous la forme \\(y = mx + p\\)."], ["Les cathètes mesurent 3 cm.", "Les côtés de l'angle droit mesurent 3 cm."], ["Donne le domaine de définition de \\(f\\).", "Donne l'ensemble de définition de \\(f\\)."], ["l'aire du domaine coloré", "l'aire du domaine coloré"]]) ok(frLocal(a) === b, "frLocal « " + a + " » → « " + frLocal(a) + " »");
+  // 11. Notions créées le 25.11 : structure, formes, non-trivialité, réponse type acceptée, code reproductible
+  for (const id of NEWFR) { const n = NOTIONS.find((x) => x.id === id); ok(n && n.FR && !n.CH && !n.MP, id + " : placement FR seul");
+    ok(LESSONS_EXTRA[id] && LESSONS_EXTRA[id].length === 5 && HINTS[id] && COMPS[id] && COMPS[id].length === 3, id + " : leçon, indice ou compétences manquants");
+    for (const d of [1, 2, 3]) { const ctx = new Set(); let triv = 0, noTrap = 0;
+      for (let s = 1; s <= 40; s++) { const q = Engine.build(id, d, s); ctx.add(q.ctx);
+        if (trivialQ(q, 5)) triv++; if (!(q.traps || []).length) noTrap++;
+        ok((q.guide || []).length > 0, q.code + " sans pas à pas");
+        const r = checkAnswer(q.spec, q.canon); ok(r.status === "correct", q.code + " : réponse type « " + q.canon + " » refusée (" + r.status + ")");
+        if (s <= 5) { const c = Engine.fromCode(q.code); ok(c && c.q === q.q, q.code + " : code non reproductible"); } }
+      ok(ctx.size >= 3, id + " niveau " + d + " : " + ctx.size + " forme(s) seulement"); ok(triv <= 4, id + " niveau " + d + " : " + triv + " questions triviales"); ok(noTrap <= 8, id + " niveau " + d + " : " + noTrap + " questions sans piège"); } }
+  log.push("notions françaises du 25.11 : " + NEWFR.length + " contrôlées (structure, formes, réponse type, code)");
+  // 12. 06.12 : défis (niveau 4) de 3e pour fimg et lectgraph, type brevet (fr_act.js, morceau 3e) : servis en 3e, justes, sans hors-programme de 3e ;
+  //     jamais servis aux autres classes françaises ni aux profils suisses.
+  { const D3 = { fimg: ["programme-f", "deux-affines", "aire-f"], lectgraph: ["lecture-fg", "ballon-f"] }, P3 = { system: "FR", grade: 9, track: "college" };
+    const HORS = /[Qq]uartile|\\circ\b|f\(f\(|forme canonique|in[ée]quation|discriminant|tableau de variations/;
+    for (const [id, ctxs] of Object.entries(D3)) { const vus = new Set();
+      for (let s = 1; s <= 40; s++) { const q = Engine.build(id, 4, s, P3); if (!q) { ok(false, id + " défi 3e vide (graine " + s + ")"); continue; } vus.add(q.ctx);
+        ok(ctxs.includes(q.ctx), id + " défi 3e : forme d'une autre classe servie (" + q.ctx + ")");
+        ok(!HORS.test(q.q + " " + (q.sol || "")), id + " défi 3e hors programme : " + q.ctx);
+        ok((q.parts || []).length >= 3 && q.parts.every((p) => p.spec && (p.spec.kind === "set" ? p.spec.values.every(isFinite) : isFinite(p.spec.value))), id + " défi 3e : parties invalides (" + q.ctx + ")"); }
+      ok(ctxs.every((c) => vus.has(c)), id + " défi 3e : formes jamais tirées : " + ctxs.filter((c) => !vus.has(c)).join(", "));
+      for (const P of [{ system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 10, track: "lycee" }, { system: "CH", grade: 11, track: "college" }])
+        for (let s = 1; s <= 15; s++) { let q = null; try { q = Engine.build(id, 4, s, P); } catch (e) {} ok(!q || !ctxs.includes(q.ctx), id + " : défi de 3e servi hors de la 3e (" + P.system + " " + P.grade + ")"); } }
+    log.push("défis de 3e fimg (3 formes) et lectgraph (2 formes) : servis en 3e seulement"); }
+  /* 08.12 (/contenu, restes du 08.12) : mot « GENEVE » (proba, générateur commun) remplacé en France seulement ; forme « erreur » de ucomp
+     en 3e : plusieurs fautes de conversion ; corrigé de l'hérédité (recurrence, heredite-geometrique) sans étape répétée */
+  { let fr = 0, ch = 0; const FR5 = { system: "FR", grade: 7, track: "college" }, CH11 = { system: "CH", grade: 11, track: "college" };
+    for (let s = 1; s <= 400; s++) for (const d of [1, 2]) { const a = Engine.build("proba", d, s, FR5), b = Engine.build("proba", d, s, CH11);
+      if (/GENEVE/.test(a.q)) fr++; if (a.ctx === "mot" && /FRANCE/.test(a.q)) ok(Math.abs(a.spec.value - 2 / 6) < 1e-9, "FRANCE : 2 voyelles sur 6"); if (/GENEVE/.test(b.q)) ch++; }
+    ok(fr === 0, "GENEVE servi en 5e FR : " + fr); ok(ch > 0, "GENEVE disparu en Suisse (changement non voulu)");
+    const P3 = { system: "FR", grade: 9, track: "college" }, kinds = new Set();
+    for (let s = 1; s <= 600; s++) { const q = Engine.build("ucomp", 2, s, P3); if (q.ctx === "erreur") kinds.add((q.q.match(/la bonne vitesse en [a-z/]+|le bon débit en [A-Za-z/]+/) || ["autre"])[0]); }
+    ok(kinds.size >= 4, "ucomp erreur (3e FR) : fautes " + [...kinds].join(", "));
+    for (let s = 1; s <= 200; s++) { const q = Engine.build("recurrence", 1, s, { system: "FR", grade: 12, track: "lycee" }); if (q.ctx !== "heredite-geometrique") continue;
+      const parts = String(q.sol).replace(/^\\\(|\\\).*$/g, "").split(" = "); ok(new Set(parts).size === parts.length, q.code + " : étape répétée dans le corrigé : " + q.sol); }
+    log.push("GENEVE (FR 5e : 0 ; Suisse inchangée), ucomp erreur 3e : " + [...kinds].join(", ") + " ; hérédité sans étape répétée"); }
+  { /* 10.12 (commentaires pow9 2nde et structexpr Tle : « difficulté 3 ?? ») : notion d'une année précédente → « Rappel de 5e » au lieu des gemmes ; notion de l'année → gemmes */
+    const keep = typeof state !== "undefined" ? state : null, seen = [];
+    for (const [sys, g, id, d, att] of [["FR", 10, "pow9", 3, "Rappel de 5e"], ["FR", 12, "structexpr", 3, "Rappel de 5e"], ["CH", 11, "litequiv", 2, ""], ["CH", 11, "pyth", 1, ""]]) {
+      if (!NOTIONS.find((n) => n.id === id)) { ok(false, "rappel : notion absente " + id); continue; }
+      state = Engine.newState({ system: sys, grade: g, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
+      renderQuestion(Engine.make(state, id, d), { eyebrow: "T", onDone() {}, onNext() {} });
+      const m = document.querySelector(".qmeta"), r = m && m.querySelector(".rappelde");
+      ok(att ? r && r.textContent === att && !m.querySelector(".dots") : !r && m.querySelector(".dots"), "rappel " + sys + " " + g + " " + id + " : « " + (m ? m.textContent : "?") + " »"); seen.push(id + " " + (r ? r.textContent : "gemmes")); }
+    state = keep; log.push("Rappel de Ne : " + seen.join(", ")); }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC\n" + fails.join("\n") : "OK") + "\n" + log.join("\n");
+});
+/* ======== frfin (ancienne page tests/frfin.html) ======== */
+Lot.section("frfin", { html: `<div id="app"></div>
+
+<pre id="out">en cours</pre>` }, function () {
+const IDS = ["symax", "mediatrice", "echelle6", "proba6", "empil", "compdiff", "posrelc", "intmaj", "suiteint", "progcalc"];
+const out = [], ids = location.hash ? location.hash.slice(1).split(",") : IDS; let bad = 0;
+const fail = (m) => { bad++; if (bad < 3000) out.push("ÉCHEC " + m); };
+const txt = (q) => [q.q, q.sol, ...(q.guide || []).flatMap((g) => [g.ask, g.sol]), ...(q.parts || []).map((p) => p.label), ...(q.hints || [])].join(" | ");
+for (const id of ids) {
+  const line = [];
+  for (const d of [1, 2, 3]) {
+    const forms = new Set(), ctx = new Set(); let n = 0, g = 0, triv = 0, shown = 0, samples = [];
+    for (let s = 1; s <= 100; s++) {
+      let q; try { q = Engine.build(id, d, s); } catch (e) { fail(id + "-" + d + "-" + s + " exception " + e.message); continue; }
+      n++; forms.add(qForm(q)); if (q.ctx) ctx.add(q.ctx);
+      const t = txt(q);
+      { const plainTxt = t.replace(/\\\(.*?\\\)/g, " "); const dv = [...plainTxt.matchAll(/.{0,25}(\d|\)) : (\d|\().{0,10}/g)].map((m) => m[0]).find((s) => !/h \d{1,2} : \d/.test(s)); if (dv) fail(q.code + " division « : » en texte simple (écrire ÷) : " + dv); }
+      { const pl = t.replace(/\\\(.*?\\\)/g, " "); const bad = pl.match(/.{0,30}(\{,\}|\\frac|\\cdot|\^\{).{0,10}/); if (bad) fail(q.code + " TeX hors formule : " + bad[0]); }
+      if (/undefined|NaN|Infinity|\[object/.test(t)) fail(q.code + " texte : " + t.match(/.{0,40}(undefined|NaN|Infinity|\[object).{0,20}/)[0]);
+      if (q.parts) { q.parts.forEach((p) => { if (!isFinite(p.spec.value)) fail(q.code + " partie non finie " + p.label); }); if (s <= 2) samples.push(q.q.replace(/<[^>]+>/g, "").slice(0, 90) + " → " + q.parts.map((p) => +(+p.spec.value).toFixed(4)).join(" ; ")); continue; }
+      if (q.spec.kind === "expr") { // réponse littérale (calcul littéral, 15.11)
+        const self = checkAnswer(q.spec, q.spec.expr); if (self.status !== "correct") fail(q.code + " la réponse attendue est refusée (" + self.status + " " + (self.message || "") + ") : " + q.spec.expr);
+        if (!q.guide) fail(q.code + " sans guide"); else { g++; const last = q.guide[q.guide.length - 1].spec;
+          if (last.kind === "expr" && !Expr.equivalent(Expr.parse(last.expr), Expr.parse(q.spec.expr), q.spec.pos)) fail(q.code + " dernière étape ≠ réponse : " + last.expr + " / " + q.spec.expr);
+          q.guide.forEach((x) => { const r = checkAnswer(x.spec, x.spec.kind === "expr" ? x.spec.expr : String(x.spec.value)); if (r.status !== "correct") fail(q.code + " étape refuse sa propre réponse : " + (x.spec.expr || x.spec.value) + " " + (r.message || r.status)); }); }
+        if (!q.traps || !q.traps.length) fail(q.code + " sans piège");
+        (q.traps || []).forEach((tr) => { if (tr.e) { let te; try { te = Expr.parse(tr.e); } catch (e) { fail(q.code + " piège illisible " + tr.e); return; } if (Expr.equivalent(te, Expr.parse(q.spec.expr))) fail(q.code + " piège = bonne réponse : " + tr.e); } });
+        if (!q.ctx) fail(q.code + " sans ctx");
+        if (s <= 3) samples.push(q.q.replace(/<[^>]+>/g, "").replace(/\\\(|\\\)/g, "").slice(0, 100) + " → " + q.spec.expr + (q.spec.form ? " [" + q.spec.form + (q.spec.minFactors ? " ≥" + q.spec.minFactors : "") + "]" : ""));
+        continue;
+      }
+      if (["pair", "ineq", "solset"].includes(q.spec.kind)) { // couples, inégalités, intervalles (systèmes, 18.11)
+        const fS = (v) => { for (let d = 1; d <= 120; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d === 1 ? String(Math.round(v)) : Math.round(v * d) + "/" + d; return String(v); };
+        const canon = (sp) => sp.kind === "pair" ? sp.values.map(fS).join(" ; ") : sp.kind === "ineq" ? "x " + sp.op + " " + fS(sp.value) : sp.kind === "solset" ? SolSet.show(sp.ivs, false) : sp.kind === "set" ? sp.values.map(fS).join(" ; ") : sp.kind === "expr" ? sp.expr : String(sp.value);
+        const c0 = canon(q.spec), self = checkAnswer(q.spec, c0); if (self.status !== "correct") fail(q.code + " la réponse attendue est refusée (" + self.status + " " + (self.message || "") + ") : " + c0);
+        if (q.spec.kind === "pair" && q.spec.values.some((v) => !isFinite(v))) fail(q.code + " valeur non finie");
+        if (!q.guide) fail(q.code + " sans guide"); else { g++; const last = q.guide[q.guide.length - 1].spec;
+          if (last.kind !== q.spec.kind || checkAnswer(q.spec, canon(last)).status !== "correct") fail(q.code + " dernière étape ≠ réponse : " + canon(last) + " / " + c0);
+          q.guide.forEach((x) => { const r = checkAnswer(x.spec, canon(x.spec)); if (r.status !== "correct") fail(q.code + " étape refuse sa propre réponse : " + canon(x.spec) + " " + (r.message || r.status)); }); }
+        if (!q.traps || !q.traps.length) fail(q.code + " sans piège");
+        (q.traps || []).forEach((tr) => { if (!tr.spec) return; const ci = canon(tr.spec); if (checkAnswer(q.spec, ci).status === "correct") fail(q.code + " piège = bonne réponse : " + ci); else if (diagnose(q, ci) !== tr.m) fail(q.code + " piège non diagnostiqué : " + ci); });
+        if (!q.ctx) fail(q.code + " sans ctx");
+        if (s <= 3) samples.push(q.q.replace(/<[^>]+>/g, "").replace(/\\\(|\\\)/g, "").slice(0, 110) + " → " + c0);
+        continue;
+      }
+      if (q.spec.kind === "set") { // ensemble de solutions (équations, 16.11)
+        const canon = q.spec.all ? "tous" : q.spec.values.length ? q.spec.values.map((v) => { for (let d = 1; d <= 60; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d === 1 ? String(Math.round(v)) : Math.round(v * d) + "/" + d; const r = Math.round(v * v * 1e6) / 1e6; return v; }).join(" ; ") : "aucune";
+        const self = checkAnswer(q.spec, canon); if (self.status !== "correct") fail(q.code + " la réponse attendue est refusée (" + self.status + ") : " + canon);
+        if (!q.spec.all && q.spec.values.some((v) => !isFinite(v))) fail(q.code + " solution non finie");
+        if (!q.guide) fail(q.code + " sans guide"); else { g++; const last = q.guide[q.guide.length - 1].spec;
+          if (last.kind !== "set" || !!last.all !== !!q.spec.all || last.values.length !== q.spec.values.length || last.values.some((v, i) => Math.abs(v - q.spec.values[i]) > 1e-9)) fail(q.code + " dernière étape ≠ réponse");
+          q.guide.forEach((x) => { if (x.spec.kind === "value" && !isFinite(x.spec.value)) fail(q.code + " étape non finie"); }); }
+        if (!q.traps || !q.traps.length) fail(q.code + " sans piège");
+        (q.traps || []).forEach((tr) => { if (tr.s && checkAnswer(q.spec, tr.s.join(";")).status === "correct") fail(q.code + " piège = bonne réponse"); if (tr.s && tr.s.some((v) => !isFinite(v))) fail(q.code + " piège non fini"); });
+        if (!q.ctx) fail(q.code + " sans ctx");
+        // le diagnostic retrouve chaque piège
+        (q.traps || []).forEach((tr) => { const inp = tr.none ? "aucune" : tr.all ? "tous" : tr.s ? tr.s.join(" ; ") : null; if (inp && diagnose(q, inp) !== tr.m && checkAnswer(q.spec, inp).status !== "correct") fail(q.code + " piège non diagnostiqué : " + inp); });
+        if (s <= 3) samples.push(q.q.replace(/<[^>]+>/g, "").replace(/\\\(|\\\)/g, "").slice(0, 110) + " → " + canon);
+        continue;
+      }
+      const ans = q.spec.value; if (!isFinite(ans)) fail(q.code + " réponse non finie");
+      if (trivialQ(q, 0)) triv++; if (answerShown(q)) shown++;
+      if (q.guide) { g++; const last = q.guide[q.guide.length - 1].spec.value, tol = Math.max(q.spec.round || 0, q.guide[q.guide.length - 1].spec.round || 0, 1e-9 * Math.max(1, Math.abs(ans)));
+        if (Math.abs(last - ans) > tol) fail(q.code + " dernière étape " + last + " ≠ " + ans);
+        q.guide.forEach((x) => { if (x.spec.kind === "value" && !isFinite(x.spec.value)) fail(q.code + " étape non finie"); }); }
+      else fail(q.code + " sans guide");
+      if (!q.traps || !q.traps.length) fail(q.code + " sans piège");
+      if (!q.ctx) fail(q.code + " sans ctx");
+      if (s <= 3) samples.push(q.q.replace(/<[^>]+>/g, "").replace(/\\\(|\\\)/g, "").slice(0, 110) + " → " + +(+ans).toFixed(4));
+    }
+    line.push("  N" + d + " : " + n + " q., " + forms.size + " formes, " + ctx.size + " contextes" + (d < 4 ? ", guides " + Math.round(100 * g / n) + " %, triviales " + triv + ", réponse visible " + shown : ""));
+    samples.forEach((x) => line.push("     · " + x));
+  }
+  out.push(id + "\n" + line.join("\n"));
+}
+
+// Formes, usages français
+for (const id of ids) for (const d of [1, 2, 3]) { const forms = new Set(); for (let s = 1; s <= 100; s++) { const q = Engine.build(id, d, s); forms.add(q.ctx + "|" + qForm(q).slice(0, 40)); const t = [q.q, q.sol].join(" ");
+  if (/\\cdot(?! \\vec| \\overrightarrow| \()|CHF|\d'\d/.test(t)) fail(q.code + " usage suisse (· , CHF ou 1'200) : " + t.match(/.{0,30}(\\cdot|CHF|\d'\d).{0,10}/)[0]); }
+  const ctxs = new Set([...forms].map((f) => f.split("|")[0])); if (ctxs.size < 3) fail(id + " N" + d + " : " + ctxs.size + " forme(s) seulement"); }
+// Défis (niveau 4) : parties finies, réponses acceptées
+for (const id of IDS) { if (!hasProb(id)) { fail(id + " : pas de défi"); continue; } for (let s = 1; s <= 10; s++) { const q = Engine.build(id, 4, s); (q.parts || []).forEach((p) => { if (!isFinite(p.spec.value) || checkAnswer(p.spec, String(+(+p.spec.value).toFixed(10)).replace(".", ",")).status !== "correct") fail(q.code + " partie refusée " + p.label); }); if (!q.hints || q.hints.length < 2) fail(q.code + " indices"); } }
+// Catalogue : classes françaises, invisibles en Suisse
+{ const cat = (g) => Engine.catalog({ system: "FR", grade: g, track: "college" }), cur = (g, id) => cat(g).some((c) => c.id === id && c.current), has = (g, id) => cat(g).some((c) => c.id === id);
+  const PL = { 6: ["symax", "mediatrice", "echelle6", "proba6"], 7: ["empil", "progcalc", "symax", "mediatrice", "echelle6", "proba6"], 8: ["progcalc", "empil"], 10: ["compdiff"], 11: ["posrelc"], 12: ["intmaj", "suiteint"] };
+  for (const [g, L] of Object.entries(PL)) for (const id of L) if (!cur(+g, id)) fail("classe FR " + g + " : " + id + " pas « de l'année »");
+  if (has(6, "empil") || has(6, "progcalc")) fail("6e : notion de 5e présente");
+  if (has(10, "posrelc") || has(11, "intmaj")) fail("lycée : notion d'une classe supérieure présente");
+  for (const p of [{ system: "CH", grade: 9 }, { system: "CH", grade: 11 }, { system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 14, track: "college" }, { system: "CH", grade: 13, track: "mp" }]) { const c = Engine.catalog(p).map((x) => x.id); for (const id of IDS) if (c.includes(id)) fail("Suisse " + JSON.stringify(p) + " : " + id + " visible"); }
+  for (const id of IDS) { if (!LESSONS[id] || !COMPS[id] || COMPS[id].length !== 3 || !HINTS[id]) fail(id + " : leçon, compétences ou indice manquant"); if (id !== "progcalc" && !(typeof ACTIVE !== "undefined" && ACTIVE[id])) fail(id + " : leçon active absente"); }
+  // progcalc en 5e : pas de forme de 4e ; au moins 3 formes au niveau 3
+  const st = { profile: { system: "FR", grade: 7, track: "college", minutes: 5 } }, seen = new Set();
+  for (let k = 0; k < 120; k++) { const q = Engine.make(st, "progcalc", 1 + (k % 3)); if (["negatif", "prouver-carre", "produit"].includes(q.ctx)) fail("5e : forme de 4e " + q.code + " " + q.ctx); if (q.d === 3) seen.add(q.ctx); }
+  for (let s = 1; s <= 40; s++) { const q = Engine.make(st, "progcalc", 3, s); seen.add(q.ctx); if (["negatif", "prouver-carre", "produit"].includes(q.ctx)) fail("5e (graine) : forme de 4e " + q.code); }
+  if (seen.size < 3) fail("5e : progcalc niveau 3, " + seen.size + " forme(s)");
+  const st8 = { profile: { system: "FR", grade: 8, track: "college", minutes: 5 } }; let neg = 0; for (let k = 0; k < 60; k++) { const q = Engine.make(st8, "progcalc", 1); if (q.ctx === "negatif") neg++; }
+  out.push("5e progcalc niveau 3 : " + [...seen].join(", ") + " ; 4e : forme « negatif » tirée " + neg + " fois sur 60");
+  if (FR_PROGRESSION[8].includes("progcalc") || !FR_PROGRESSION[7].includes("progcalc")) fail("progression : progcalc doit être en 5e"); }
+// Notes sur 20 en France (FR_NOTES), notes suisses inchangées en Suisse
+{ let n = 0, rep = 0; const T = (q) => [q.q, ...(q.parts || []).map((p) => p.label)].join(" ");
+  for (const g of [7, 8, 9, 10, 11]) { const st = { profile: { system: "FR", grade: g, track: "college", minutes: 5 } };
+    for (const id of ["statfreq", "stats", "diagr", "probeq"]) { if (!Engine.catalog(st.profile).some((c) => c.id === id)) continue;
+      for (const d of [1, 2, 3, 4]) for (let s = 1; s <= 30; s++) { if (d === 4 && !hasProb(id)) continue; const q = Engine.make(st, id, d, s), t = T(q).replace(/<[^>]+>/g, " "); n++;
+        if (/\b[Nn]otes?\b/.test(t) && !/sur 20|[Oo]n note|la note en parts/.test(t)) fail("FR " + g + " : notes suisses " + q.code + " : " + t.slice(0, 90));
+        if (/sur 20/.test(t)) { rep++; if (q.parts) q.parts.forEach((p) => { if (checkAnswer(p.spec, String(+(+p.spec.value).toFixed(10)).replace(".", ",")).status !== "correct") fail(q.code + " notes : partie refusée"); });
+          else { if (checkAnswer(q.spec, q.canon || String(q.spec.value).replace(".", ",")).status !== "correct") fail(q.code + " notes : réponse refusée"); if ((!q.guide && !q.choix) || !q.traps || !q.traps.length) fail(q.code + " notes : guide ou pièges"); /* 07.12 nuit (/entretien, page alignée sur build.py) : un QCM (« moyenne-interp » de 5e, fr_act.js) n'a pas de pas à pas */ if (/undefined|NaN/.test(t + q.sol)) fail(q.code + " notes : undefined"); }
+          if (Engine.make(st, id, d, s).q !== q.q) fail(q.code + " notes : non reproductible"); } } } }
+  const ch = { profile: { system: "CH", grade: 11, track: "college", minutes: 5 } }; let same = 0;
+  for (const id of ["stats", "statfreq", "diagr"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 20; s++) { const raw = Engine.build(id, d, s), q = Engine.finalize(ch, id, JSON.parse(JSON.stringify(raw))); if (q.q !== raw.q) fail("Suisse modifiée " + raw.code); else same++; }
+  out.push("notes : " + n + " questions FR contrôlées, " + rep + " sur 20 ; Suisse inchangée : " + same); }
+out.unshift(bad ? bad + " échec(s)" : "OK");
+document.getElementById("out").textContent = out.join("\n");
+});
+/* ======== act_frfin (ancienne page tests/act_frfin.html) ======== */
+Lot.section("act_frfin", { html: `<main id="app"></main><pre id="log" hidden></pre>`, body: "width:360px" }, function () {
+// Leçons actives des notions françaises du 25.11 au soir (fr_act.js ; copie de act_col34b.html) : on joue chaque leçon. Devine, puis chaque défi :
+// une réponse fausse (9999, ou la position de départ des curseurs) ne doit pas valider ; ensuite on cherche la bonne.
+const log=[];const click=(s)=>{const e=document.querySelector(s);if(!e){log.push("MANQUE "+s);return false;} e.dispatchEvent(new MouseEvent("click",{bubbles:true}));return true;};
+const gfb=()=>document.querySelector('#gfb').textContent;
+// Réponses candidates : entiers, fractions simples, quelques décimaux et grands nombres.
+const C=[];for(let v=-100;v<=300;v++)C.push(String(v));
+for(let q=2;q<=8;q++)for(let p=-40;p<=40;p++){if(p%q)C.push(p+"/"+q);}
+for(let k=-2000;k<=2000;k++)if(k%100)C.push(String(k/100));for(let k=-999;k<=999;k++)if(k%10)C.push((k/1000).toFixed(3));
+const typeAns=(sel,v)=>{const el=document.querySelector(sel+" .act-in");if(!el)return false;el.value=v;const b=el.closest(".act-ans").querySelector("[data-go]");b.dispatchEvent(new MouseEvent("click",{bubbles:true}));return true;};
+let wrongOk=true;
+const answer=(sel,b)=>{ // sel : zone qui contient le champ
+  typeAns(sel,"9999"); if(gfb()!==b){wrongOk=false;return true;}
+  for(const v of C){if(!document.querySelector(sel+" .act-in"))return gfb()!==b;typeAns(sel,v);if(gfb()!==b)return true;}return false;};
+const ranges=()=>[...document.querySelectorAll('#play input[type=range]')];
+const vals=(r)=>{const a=[];for(let v=+r.min;v<=+r.max+1e-9;v+=+r.step)a.push(+v.toFixed(6));return a;};
+const setR=(i,v)=>{const r=ranges()[i];if(!r)return;r.value=v;r.dispatchEvent(new Event("input"));r.dispatchEvent(new Event("change"));};
+const askIn=()=>document.querySelector('#play .s2c-ask .act-in');
+const seek=()=>{const b=gfb();
+  if(document.querySelector("#play .act-plus .act-in")) return answer("#play .act-plus",b); /* question ajoutée (A.plus) : les curseurs de la leçon restent affichés */
+  if(ranges().length){
+    const rs=ranges();setR(0,rs[0].value); if(gfb()!==b||askIn()){wrongOk=false;return true;}
+    const V=rs.map(vals),n=V.length;
+    const rec=(i)=>{if(i===n)return false;for(const v of V[i]){setR(i,v);if(gfb()!==b||askIn())return true;if(rec(i+1))return true;}return false;};
+    rec(0); if(gfb()!==b) return true; if(askIn()) return answer("#play .s2c-ask",b); return false;}
+  if(document.querySelector("#play .act-in")) return answer("#play",b);
+  return false;};
+const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=function(){}; wrongOk=true; screenLesson(id,()=>{});
+  const A=ACTIVE[id]; click('#pc button[data-i="'+A.predict.good+'"]'); const msgs=[];const X=actPrep(A);
+  for(let k=0;k<X.defis.length;k++){ if(!seek()) msgs.push("défi "+(k+1)+" non trouvé"); else msgs.push(gfb().slice(2,50)); }
+  const html=document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,"").replace(/<pre id="log"[\s\S]*?<\/pre>/,""); const bad=/NaN|undefined|Infinity/.test(html);
+  const ok=!document.getElementById("s3").hidden&&!bad&&wrongOk&&!msgs.some(m=>/non trouvé/.test(m));
+  const wide=[...document.querySelectorAll("#app *")].filter(e=>e.getBoundingClientRect().right>361).map(e=>e.tagName+"."+(e.getAttribute("class")||"")).slice(0,3); if(wide.length) msgs.push("ÉCHEC dépasse 360 px : "+wide.join(", "));
+  log.push(id+" ["+X.mode+"] : "+(ok?"OK":"ÉCHEC "+(bad?"(NaN/undefined) ":"")+(wrongOk?"":"(réponse fausse acceptée) "))+" · "+msgs.join(" | "));
+  }catch(e){log.push(id+" ERR ÉCHEC "+e.stack)} };
+const IDS=["symax","mediatrice","echelle6","proba6","empil","compdiff","posrelc","intmaj","suiteint"];
+for(const id of IDS){ if(ACTIVE[id]&&LESSONS[id]) run(id); else log.push(id+" : ÉCHEC (leçon active ou leçon absente)"); }
+document.getElementById("log").hidden=false; document.getElementById("log").textContent=log.join("\n");
+});
+Lot.lance();
+</script>

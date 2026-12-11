@@ -1226,13 +1226,13 @@
     ["P = 2a + b", "a", "(p-b)/2", "\\frac{P - b}{2}", [["Soustrais " + M("b") + " : que vaut " + M("2a") + " ?", "p-b", "2a = P - b"]], ["p/2-b", "On soustrait " + M("b") + " <b>avant</b> de diviser par 2 : " + M("a = \\frac{P - b}{2}") + "."], "isocele"],
     ["A = c^2", "c", "sqrt(a)", "\\sqrt{A}", [], ["a/2", "Pour défaire « au carré », on prend la racine carrée : on ne divise pas par 2."], "carre", true]]), choix(1)]);
   add("formule", 2, [...FO[2], FO[3][0], ...FX([
-    ["V = \\pi r^2 h", "r", "sqrt(v/(pi*h))", "\\sqrt{\\frac{V}{\\pi h}}", [["Divise par " + M("\\pi h") + " : que vaut " + M("r^2") + " ?", "v/(pi*h)", "r^2 = \\frac{V}{\\pi h}"]], ["v/(2*pi*h)", "Le rayon est au carré : on divise par " + M("\\pi h") + ", puis on prend la racine carrée."], "cylindre", true]])]);
+    ["V = \\pi r^2 h", "r", "sqrt(v/(pi*h))", "\\sqrt{\\frac{V}{\\pi h}}", [["Divise par " + M("\\pi h") + " : que vaut " + M("r^2") + " ?", "v/(pi*h)", "r^2 = \\frac{V}{\\pi h}"]], ["v/(2*pi*h)", "Le rayon est au carré : on divise par " + M("\\pi h") + ", puis on prend la racine carrée."], "cylindre", true]]), choix(3)]); /* 11.12 (grille, décision 2) : le QCM « quelle formule ? » du N3 passe au N2 */
   add("formule", 3, [...[1, 2, 3, 5, 6, 7].map((i) => FO[3][i]), ...FX([
     ["A = \\frac{(B + c) \\cdot h}{2}", "c", "2*a/h-b", "\\frac{2A}{h} - B", [["Multiplie par 2 et divise par " + M("h") + " : que vaut " + M("B + c") + " ?", "2*a/h", "B + c = \\frac{2A}{h}"]], ["2*a/(h-b)", "On divise d'abord par " + M("h") + ", puis on soustrait " + M("B") + " : " + M("c = \\frac{2A}{h} - B") + "."], "trapeze-c"],
     ["S = 2\\pi r^2 + 2\\pi r h", "h", "(s-2*pi*r^2)/(2*pi*r)", "\\frac{S - 2\\pi r^2}{2\\pi r}", [["Soustrais " + M("2\\pi r^2") + " : que vaut " + M("2\\pi r h") + " ?", "s-2*pi*r^2", "2\\pi r h = S - 2\\pi r^2"]], ["(s-2*pi*r^2)/(2*pi)", "On divise par tout le facteur " + M("2\\pi r") + " de " + M("h") + ", le " + M("r") + " compris."], "cylindre-aire"],
     ["M = \\frac{a + b + c}{3}", "c", "3*m-a-b", "3M - a - b", [["Multiplie par 3 : que vaut " + M("a + b + c") + " ?", "3*m", "a + b + c = 3M"]], ["m/3-a-b", "On multiplie par 3 pour défaire « divisé par 3 », puis on soustrait " + M("a") + " et " + M("b") + "."], "moyenne3"],
     ["V = \\frac{\\pi r^2 h}{3}", "r", "sqrt(3*v/(pi*h))", "\\sqrt{\\frac{3V}{\\pi h}}", [["Multiplie par 3 et divise par " + M("\\pi h") + " : que vaut " + M("r^2") + " ?", "3*v/(pi*h)", "r^2 = \\frac{3V}{\\pi h}"]], ["3*v/(pi*h)", "C'est " + M("r^2") + " : il reste à prendre la racine carrée."], "cone-r", true],
-    ["V = \\frac{4\\pi r^3}{3}", "r", "(3*v/(4*pi))^(1/3)", "\\sqrt[3]{\\frac{3V}{4\\pi}}", [["Multiplie par 3 et divise par " + M("4\\pi") + " : que vaut " + M("r^3") + " ?", "3*v/(4*pi)", "r^3 = \\frac{3V}{4\\pi}"]], ["sqrt(3*v/(4*pi))", "Le rayon est au <b>cube</b> : on prend la racine cubique, pas la racine carrée."], "boule", true, " ; la racine cubique de A s'écrit (A)^(1/3)"]]), choix(3)]);
+    ["V = \\frac{4\\pi r^3}{3}", "r", "(3*v/(4*pi))^(1/3)", "\\sqrt[3]{\\frac{3V}{4\\pi}}", [["Multiplie par 3 et divise par " + M("4\\pi") + " : que vaut " + M("r^3") + " ?", "3*v/(4*pi)", "r^3 = \\frac{3V}{4\\pi}"]], ["sqrt(3*v/(4*pi))", "Le rayon est au <b>cube</b> : on prend la racine cubique, pas la racine carrée."], "boule", true, " ; la racine cubique de A s'écrit (A)^(1/3)"]])]);
 
   // ===================== probeq =====================
   const PQ = F.probeq;
@@ -1418,8 +1418,22 @@
     add11("eq2", 3, [old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"]), old("eq2", 3, ["construire"])]); /* ref_co : ≥ 3 techniques par niveau */
     add11("eq2disc", 1, [old("eq2disc", 1, ["delta"]), old("eq2disc", 1, ["nb-solutions"]), old("eq2disc", 1, ["delta-negatif"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
     add11("eq2disc", 2, [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 2, ["parametre-b"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
-    add11("probeq2", 1, [eqChoix, eqChoix, old("probeq2", 1, ["chute"]), old("probeq2", 1, ["bordure"]), old("probeq2", 1, ["pense-nombre"])]); /* carre-agrandi : hors programme de 11e (CO_X) */
-    add11("probeq2", 2, [old("probeq2", 1, ["pense-nombre", "nombres"]), old("probeq2", 1, ["rectangle", "consecutifs"]), old("probeq2", 2, ["somme-produit", "pythagore"]), old("probeq2", 2, ["cartes", "balle"]), old("probeq2", 3, ["balle-formule"])]);
-    add11("probeq2", 3, [old("probeq2", 3, ["jardin"]), old("probeq2", 3, ["car-prix", "velo"]), old("probeq2", 3, ["carre-double", "inverse"]), old("probeq2", 3, ["boite"]), old("probeq2", 2, ["aire-perimetre", "trois-carres", "cadre"])]);
+    /* 11.12 (grille, équations : N1 = équation donnée) : l'équation est écrite (et factorisée) dans l'énoncé, il reste à résoudre et à
+       choisir la solution qui a un sens ; bordure et « pense à un nombre » (mise en équation à faire) au niveau 2. */
+    const carreAire = () => { const c = pk([12, 13, 14, 15, 16, 18, 20, 25, 30]), A = c * c, o = pk([["Un terrain carré", "m"], ["Une nappe carrée", "dm"], ["Un carrelage carré", "cm"], ["Une parcelle carrée", "m"]]);
+      return QV(o[0] + " a une aire de " + M(A) + " " + o[1] + "². On note " + M("x") + " son côté : " + M("x^2 = " + A) + ". Quel est son côté (en " + o[1] + ") ?", c,
+        M("x^2 = " + A) + " a deux solutions, " + M("x = " + c) + " et " + M("x = -" + c) + " ; un côté est positif : " + M(c) + " " + o[1] + ".",
+        { ctx: "aire-perimetre" /* étiquette d'une technique existante (TECH partagé avec la 1re) */, guide: [GS("Quel nombre positif a pour carré " + M(A) + " ?", c, M(c + "^2 = " + A) + ".")],
+          traps: [{ v: -c, m: "Une longueur ne peut pas être négative : garde la solution positive." }, { v: A / 2, m: "x² n'est pas 2x : cherche le nombre qui, multiplié par lui-même, donne " + A + "." }, { v: A / 4, m: "Ça serait le côté si " + A + " était le périmètre ; ici c'est l'aire." }] }); };
+    const penseGuide = () => { const a = pk([3, 4, 5, 6, 7, 8, 9, 11, 12]), b = pk([1, 2, 3]), w = pk(["Léa", "Noé", "Inès", "Yanis", "Mia", "Sam"]);
+      return Object.assign({ co: [11] }, { q: w + " pense à un nombre " + M("x") + ". Le carré de ce nombre, multiplié par " + M(b) + ", est égal à " + M(a * b) + " fois ce nombre : " + M(cq(b) + "x^2 = " + a * b + "x") + ", c'est-à-dire " + M(cq(b) + "x(x - " + a + ") = 0") + ". Quels nombres " + w + " a-t-" + (/^(Léa|Inès|Mia)$/.test(w) ? "elle" : "il") + " pu choisir ? Écris-les séparés par « ; ».", spec: { kind: "set", values: [0, a] },
+        sol: "Produit nul : " + M("x = 0") + " ou " + M("x - " + a + " = 0") + ", donc " + M("x = 0") + " ou " + M("x = " + a) + ".",
+        ctx: "pense-nombre", guide: [{ ask: "Un produit est nul quand un de ses facteurs est nul. Solutions ?", spec: { kind: "set", values: [0, a] }, sol: M("0") + " et " + M(a) + "." }],
+          traps: [{ s: [a], m: "Ne divise pas par x : x = 0 est aussi une solution (vérifie : 0 = 0)." }, { s: [-a, 0], m: "x − " + a + " = 0 donne x = " + a + "." }] }); };
+    const cq = (k) => (k === 1 ? "" : k);
+    add11("probeq2", 1, [eqChoix, eqChoix, old("probeq2", 1, ["chute"]), carreAire, penseGuide]); /* carre-agrandi : hors programme de 11e (CO_X) */
+    add11("probeq2", 2, [old("probeq2", 1, ["bordure"]), old("probeq2", 1, ["pense-nombre", "nombres"]), old("probeq2", 1, ["rectangle", "consecutifs"]), old("probeq2", 2, ["somme-produit", "pythagore"]), old("probeq2", 2, ["cartes", "balle"]), old("probeq2", 3, ["balle-formule"])]);
+    const NF = (f) => () => { const q = f(); if (q) delete q.fig; return q; }; /* 11.12 (grille) : niveau 3 sans figure, l'élève fait son croquis */
+    add11("probeq2", 3, [NF(old("probeq2", 3, ["jardin"])), old("probeq2", 3, ["car-prix", "velo"]), old("probeq2", 3, ["carre-double", "inverse"]), old("probeq2", 3, ["boite"]), old("probeq2", 2, ["aire-perimetre", "trois-carres", "cadre"])]);
   }
 })();

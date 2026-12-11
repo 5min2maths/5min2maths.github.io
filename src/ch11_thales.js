@@ -363,6 +363,9 @@
     add11("thales", 2, [old("thales", 1, ["immeuble", "arbre", "mat"]), old("thales", 2, ["semblables-aire"]), old("thales", 2, ["papillon-dec", "decimal"]), old("thales", 2, ["erreur"]), old("thales", 2, ["homme-ombre"]), old("thales", 2, ["DB"])]);
     add11("thalesrec", 1, [old("thalesrec", 1, ["AB"]), old("thalesrec", 1, ["papillon"]), old("thalesrec", 1, ["AC"]), old("thalesrec", 1, ["para-oui-non"])]);
     add11("thalesrec", 2, [old("thalesrec", 1, ["toit", "etagere"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"]), old("thalesrec", 2, ["contraposee"])]);
-    add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), old("thalesrec", 3, ["prouver-calculer"]), old("thalesrec", 3, ["EC"]), old("thalesrec", 3, ["compter-decimaux"]), old("thalesrec", 3, ["papillon-BC"])]);
+    /* 11.12 (grille, géométrie) : niveau 3 SANS figure (énoncés complets : l'élève fait son croquis) */
+    const NF = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+    add11("thales", 3, [NF(old("thales", 3, ["trapeze"])), NF(old("thales", 3, ["puits"])), NF(old("thales", 3, ["etang", "riviere"])), NF(old("thales", 3, ["equation"])), NF(old("thales", 3, ["papillon-somme"]))]);
+    add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), NF(old("thalesrec", 3, ["prouver-calculer"])), NF(old("thalesrec", 3, ["EC"])), NF(old("thalesrec", 3, ["compter-decimaux"])), NF(old("thalesrec", 3, ["papillon-BC"]))]);
   }
 })();
