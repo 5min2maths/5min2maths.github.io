@@ -463,7 +463,7 @@
       () => { const a = nz(-7, 7), b = nz(-6, 6), c = nz(-6, 6); if (b + c === a || b + c === 0) return EPN[3][1]();
         return Qs("Résous : " + M("(" + xm(a) + ")(" + L(1, b) + ") = (" + xm(a) + ")(" + L(2, -c) + ")") + "." + ASK, [a, b + c], "On ramène tout à gauche et on met " + M("(" + xm(a) + ")") + " en évidence : " + M("(" + xm(a) + ")(" + L(1, b) + " - " + L(2, -c) + ") = (" + xm(a) + ")(" + L(-1, b + c) + ") = 0") + " : " + SS([a, b + c]) + ".",
           { ctx: "simplifier-interdit", guide: [GS("Ramène à 0 et mets " + M("(" + xm(a) + ")") + " en évidence : il reste " + M("(" + L(1, b) + ") - (" + L(2, -c) + ") = -x + \\ ?"), b + c, M(L(-1, b + c)) + "."), GSet("Solutions ?", [a, b + c], SS([a, b + c]) + ".")],
-            traps: [TS([b + c], "Tu as simplifié par " + M("(" + xm(a) + ")") + " : interdit, car il peut valoir 0. Tu as perdu " + M("x = " + a) + ".")] }); },
+            traps: [TS([b + c], "Tu as simplifié par " + M("(" + xm(a) + ")") + " : interdit, car il peut valoir 0. Tu as perdu la solution qui annule ce facteur.")] }); }, /* 11.12 (tests/revues_eleves) : le piège ne donne plus la solution manquante */
       () => { let r1, r2; do { r1 = nz(-8, 8); r2 = nz(-8, 8); } while (r1 === r2 || r1 === -r2);
         return Qv("L'équation " + M("x^2 + bx + c = 0") + " a pour solutions " + M(r1) + " et " + M(r2) + ". Que vaut " + M("c") + " ?", r1 * r2, "Elle s'écrit " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + ", soit " + M(T2(1, -(r1 + r2), r1 * r2) + " = 0") + " : " + M("c = " + r1 * r2) + ".",
           { ctx: "construire", guide: [GS("Elle s'écrit " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + ". Développe : coefficient " + M("b") + " ?", -(r1 + r2), M("b = " + -(r1 + r2)) + "."), GS("Terme constant " + M("c") + " ?", r1 * r2, M(P(-r1) + " \\cdot " + P(-r2) + " = " + r1 * r2) + ".")],
@@ -1358,7 +1358,7 @@
       ["Trouver l'autre solution d'une équation", ["autre-solution", "viete"]],
     ],
     probeq2: [
-      ["Mettre en équation un problème de nombres", ["nombres", "consecutifs", "somme-produit", "inverse", "pense-nombre", "cartes"]],
+      ["Mettre en équation un problème de nombres", ["mise-en-eq", "nombres", "consecutifs", "somme-produit", "inverse", "pense-nombre", "cartes"]],
       ["Mettre en équation un problème de longueurs et d'aires", ["rectangle", "bordure", "cadre", "aire-perimetre", "trois-carres", "jardin", "boite", "carre-double"]],
       ["Mettre en équation avec Pythagore", ["pythagore"]],
       ["Mettre en équation un mouvement, une vitesse, un prix", ["chute", "balle", "velo", "car-prix", "balle-formule"]],
@@ -1387,4 +1387,39 @@
   const S6 = ((globalThis.JJ_SUB = globalThis.JJ_SUB || {})["CO.11C06"] = (globalThis.JJ_SUB["CO.11C06"] || []).filter((s) => s.label !== "Équations 2"));
   S6.push({ label: "Équations 2", sub: "2e degré : produit nul, factoriser, formule, problèmes", ids: ["eq2", "eq2fact", "eq2disc", "probeq2"] });
   S6.sort((a, b) => a.label.localeCompare(b.label));
+  /* 11.12 (/contenu, DIFFICULTÉ DES NIVEAUX de 11e, grille tools/grille_difficulte.md) : en 11e seulement (entrée VARX f.co = [11],
+     f.only ; la MP, la 1re Collège et la France gardent leur tirage), niveaux recomposés : eq2disc N1 = Δ et nombre de solutions
+     (une étape) ; eq2 « construire » au N2 ; probeq2 N1 = mettre en équation (QCM) ou équation directe (5t² = 45), les
+     problèmes à résoudre en entier au N2–N3. Rapport : tools/archive/contenu_difficulte11_10-12.md. */
+  if (typeof VARX !== "undefined") {
+    const pk = (a) => a[Math.floor(R.rand() * a.length)];
+    const pool11 = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co || f.co.includes(11)),
+      ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.only && !f.lv11 && (!f.co || f.co.includes(11))));
+    const old = (id, lv, ctxs) => () => { const fs = pool11(id, lv); for (let t = 0; t < 150; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && ctxs.includes(q.ctx)) return q; } return null; };
+    const add11 = (id, lv, fns) => { const f = () => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) { q.co = [11]; return q; } } return GEN[id](lv); };
+      f.co = [11]; f.only = true; f.lv11 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); };
+    // probeq2 N1 : quelle équation traduit l'énoncé ? (une étape : la mise en équation, sans résoudre)
+    const eqChoix = () => { const w = pk(["consec", "rect", "nombre", "carre"]), sh = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+      let txt, opts;
+      if (w === "consec") { const n = R.int(5, 9), p = n * (n + 1); txt = "Le produit de deux entiers consécutifs vaut " + p + " ; " + M("n") + " est le plus petit. Quelle équation ?";
+        opts = [["n(n + 1) = " + p, ""], ["n + (n + 1) = " + p, "C'est la somme des deux nombres, pas leur produit."], ["n^2 + 1 = " + p, "Le nombre suivant est n + 1 : on multiplie n par (n + 1) en entier."], ["2n = " + p, "Les deux nombres ne sont pas égaux : le second est n + 1."]]; }
+      else if (w === "rect") { const k = R.int(2, 5), x = R.int(4, 8), A = x * (x + k); if (A > 100) return null; txt = "Un rectangle de largeur " + M("x") + " cm est " + k + " cm plus long que large. Son aire vaut " + A + " cm². Quelle équation ?";
+        opts = [["x(x + " + k + ") = " + A, ""], ["2x + 2(x + " + k + ") = " + A, "C'est le périmètre ; l'énoncé donne l'aire."], ["x^2 + " + k + " = " + A, "Aire = largeur · longueur, et la longueur est x + " + k + " en entier."], ["x \\cdot " + k + " = " + A, "La longueur n'est pas " + k + " : elle dépasse la largeur de " + k + "."]]; }
+      else if (w === "nombre") { const a = R.int(2, 9), b = R.int(10, 60); txt = "Le carré d'un nombre " + M("x") + ", augmenté de " + a + " fois ce nombre, vaut " + b + ". Quelle équation ?";
+        opts = [["x^2 + " + a + "x = " + b, ""], ["(x + " + a + ")^2 = " + b, "On augmente le carré de " + M(a + "x") + " ; on n'élève pas x + " + a + " au carré."], ["2x + " + a + "x = " + b, "Le carré de x est x², pas 2x."], ["x^2 + " + a + " = " + b, "On ajoute " + a + " FOIS le nombre, soit " + M(a + "x") + "."]]; }
+      else { const a = R.int(2, 5), b = pk([36, 49, 64, 81, 100]); txt = "On allonge de " + a + " cm le côté " + M("x") + " d'un carré : la nouvelle aire vaut " + b + " cm². Quelle équation ?";
+        opts = [["(x + " + a + ")^2 = " + b, ""], ["x^2 + " + a + " = " + b, "C'est le CÔTÉ qui augmente de " + a + " : le nouveau côté est x + " + a + ", à élever au carré en entier."], ["4(x + " + a + ") = " + b, "C'est le périmètre du nouveau carré ; l'énoncé donne l'aire."], ["x^2 + " + a * a + " = " + b, M("(x + " + a + ")^2") + " n'est pas " + M("x^2 + " + a * a) + " : il manque le double produit."]]; }
+      const ord = sh([0, 1, 2, 3]), k = ord.indexOf(0) + 1;
+      const q = QV(txt + ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + M(opts[i][0])).join("") + "<br>Tape le numéro de la bonne proposition.", k,
+        "On traduit chaque morceau de la phrase : " + M(opts[0][0]) + ". C'est la proposition " + k + ".", { ctx: "mise-en-eq", traps: ord.map((i, j) => (i ? TRAP(j + 1, opts[i][1]) : null)).filter(Boolean),
+          guide: [GS("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + M(opts[0][0]) + ".")] });
+      q.choix = 4; q.shownOk = true; return q; };
+    add11("eq2", 2, [old("eq2", 2, ["difference-carres"]), old("eq2", 2, ["trois-facteurs", "facteur-positif"]), old("eq2", 2, ["erreur", "ramener-x"]), old("eq2", 2, ["carre-nul", "construire-eq"]), old("eq2", 3, ["construire"])]);
+    add11("eq2", 3, [old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"]), old("eq2", 3, ["construire"])]); /* ref_co : ≥ 3 techniques par niveau */
+    add11("eq2disc", 1, [old("eq2disc", 1, ["delta"]), old("eq2disc", 1, ["nb-solutions"]), old("eq2disc", 1, ["delta-negatif"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
+    add11("eq2disc", 2, [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 2, ["parametre-b"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
+    add11("probeq2", 1, [eqChoix, eqChoix, old("probeq2", 1, ["chute"]), old("probeq2", 1, ["bordure"]), old("probeq2", 1, ["pense-nombre"])]); /* carre-agrandi : hors programme de 11e (CO_X) */
+    add11("probeq2", 2, [old("probeq2", 1, ["pense-nombre", "nombres"]), old("probeq2", 1, ["rectangle", "consecutifs"]), old("probeq2", 2, ["somme-produit", "pythagore"]), old("probeq2", 2, ["cartes", "balle"]), old("probeq2", 3, ["balle-formule"])]);
+    add11("probeq2", 3, [old("probeq2", 3, ["jardin"]), old("probeq2", 3, ["car-prix", "velo"]), old("probeq2", 3, ["carre-double", "inverse"]), old("probeq2", 3, ["boite"]), old("probeq2", 2, ["aire-perimetre", "trois-carres", "cadre"])]);
+  }
 })();

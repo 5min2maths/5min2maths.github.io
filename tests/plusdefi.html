@@ -62,7 +62,21 @@ window.ensurePacks = () => Promise.resolve();
     }
     /* B. plan du jour (planSlots) d'un élève moyen après 5 semaines simulées : même état, même graine, avec et sans l'option */
     for (const cl of ["9e", "11e", "1re", "2e", "MP1"]) {
-      SimEleves.simulate(cl, "moyen_regulier", { semaines: 5, graine: 3 });
+      /* 11.12 (/entretien) : en 9e, l'élève « moyen régulier » de la graine 3 (et de 5 graines sur 6) finit avec son
+         ajustement propre au plancher (tadj ≤ ADAPT.floor, réussite récente au-dessus de la cible : ni underFloor ni
+         struggling) : sa cible est sous les items les plus faciles de l'année et le plan est le même avec ou sans l'option.
+         Ce n'est pas l'option qui est en cause. On prend donc le premier élève simulé HORS plancher et pas en difficulté
+         (moyen régulier, graines 3, 4, 2, 5, 6 ; puis irrégulier, graines 3 à 6 ; plan sous le plafond, niveau moyen < 3) et on exige le même effet qu'avant (+40 Mathélo) ;
+         aucun élève hors plancher = échec. Élève en difficulté : règle de la partie D bis (plan identique), testée plus bas. */
+      const niv0 = () => { const L = []; for (let g = 1; g <= 10; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(state)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return avg(L); };
+      let gr = null; const CAND = [["moyen_regulier", 3], ["moyen_regulier", 4], ["moyen_regulier", 2], ["moyen_regulier", 5], ["moyen_regulier", 6], ["irregulier", 3], ["irregulier", 4], ["irregulier", 5], ["irregulier", 6]];
+      /* 1er passage : sous le plafond de niveaux ; sinon (MP1 : plan déjà vers 3,2) le premier hors plancher, mesuré au Mathélo des items */
+      for (const plaf of [true, false]) { for (const [pf, g] of CAND) {
+        SimEleves.simulate(cl, pf, { semaines: 5, graine: g });
+        if ((state.tadj || 0) > ADAPT.floor && !Engine.struggling(state) && (!plaf || niv0() < 3)) { gr = pf + " graine " + g; break; }
+      } if (gr) break; }
+      if (gr === null) { fails.push(cl + " : aucun élève simulé hors plancher, pas en difficulté et sous le plafond"); continue; }
+      if (gr !== "moyen_regulier graine 3") log.push(cl + " : " + gr + " (moyen régulier graine 3 au plancher, en difficulté ou au plafond)");
       const off = JSON.parse(JSON.stringify(state)), on = JSON.parse(JSON.stringify(state)); on.profile.plusDefi = true;
       const lv = (st) => { const L = []; for (let g = 1; g <= 40; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(st)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return L; };
       const pOff = lv(off), pOn = lv(on);

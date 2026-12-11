@@ -1,0 +1,221 @@
+diff --git a/src/riche_1c.js b/src/riche_1c.js
+index b3dffa8..e85241b 100644
+--- a/src/riche_1c.js
++++ b/src/riche_1c.js
+@@ -565,11 +565,11 @@
+       return Qv("Rends rationnel le dénominateur de " + M("\\frac{\\sqrt{" + a + "} + \\sqrt{" + b + "}}{\\sqrt{" + a + "} - \\sqrt{" + b + "}}") + " et simplifie (valeur exacte).", val,
+         "On multiplie par " + M("\\sqrt{" + a + "} + \\sqrt{" + b + "}") + " : numérateur " + M("(\\sqrt{" + a + "} + \\sqrt{" + b + "})^2 = " + a + " + " + b + " + 2\\sqrt{" + a * b + "} = " + radT(p, q, r, 1)) + ", dénominateur " + M(a + " - " + b + " = " + d) + " : " + M(radT(p, q, r, d)) + ".",
+         { ctx: "conj-racines", radical: true, canon: radC(p, q, r, d), guide: [GS("Dénominateur ?", d, M(d) + "."), GSR("Numérateur développé ?", p + q * Math.sqrt(r), M(radT(p, q, r, 1)) + "."), GSR("Résultat ?", val, M(radT(p, q, r, d)) + ".")], traps: [TR((a + b) / d, "Le carré d'une somme a un double produit " + M("2\\sqrt{" + a * b + "}") + ".")] }); } return null; };
+-  add("ratden", 1, [old("ratden", 1, ["simple", "fraction"]), coefDen("coef-den"), old("ratden", 1, ["carre"]), conjSimple]);
+-  add("ratden", 2, [old("ratden", 2, ["rectangle"]), old("ratden", 2, ["conjugue"]), conjCoef, old("ratden", 2, ["somme"])]);
++  add("ratden", 1, [old("ratden", 1, ["simple", "fraction"]), coefDen("coef-den"), old("ratden", 1, ["carre"])]);
++  add("ratden", 2, [conjSimple, old("ratden", 2, ["rectangle"]), old("ratden", 2, ["conjugue"]), conjCoef, old("ratden", 2, ["somme"])]);
+   add("ratden", 3, [old("ratden", 3, ["simplifier"]), old("ratden", 3, ["somme-conj"]), inverseSommeRad, conjRacines, coefDen("largeur-exacte")]);
+   T12.ratden = [["Dénominateur a√b (multiplier par √b)", ["simple", "fraction", "coef-den", "rectangle", "largeur-exacte"]], ["Dénominateur a ± √b (multiplier par le conjugué)", ["conj-simple", "conjugue", "conj-coef", "conj-racines", "somme-conj"]], ["Calculer avec des quotients de radicaux (carrés, sommes)", ["carre", "somme", "simplifier", "inverse-somme-rad"]]];
+-  C12L.ratden = ["Dénominateur √m ou a√m, conjugué simple", "Conjugué avec coefficient, longueurs, sommes", "Sommes de conjugués, (√a + √b)/(√a − √b), largeur exacte"];
++  C12L.ratden = ["Dénominateur √m ou a√m, carré d'un quotient", "Conjugué simple, conjugué avec coefficient, longueurs, sommes", "Sommes de conjugués, (√a + √b)/(√a − √b), largeur exacte"];
+ 
+   /* ---------- registres : niveaux de 1re (VARX), TECH et COMPS de 1re (accesseurs), notions sans montée de niveau ---------- */
+   globalThis.NO12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+@@ -654,8 +654,8 @@
+   add("tradalg", 1, [old("tradalg", 1, TA), old("tradalg", 1, ["reste"]), old("tradalg", 1, ["unites"])]);
+   add("tradalg", 2, [old("tradalg", 2, ["moyenne-consecutifs", "multiples-consecutifs"]), old("tradalg", 2, ["diff-carres"]), old("tradalg", 2, ["reste-double"]), old("tradalg", 3, ["diff-renverse2", "somme-renverse"])]);
+   add("tradalg", 3, [old("tradalg", 3, ["quotient-reste-max", "quotient-reste-nb"]), old("tradalg", 3, ["diff-renverse2", "diff-renverse3", "somme-renverse"]), old("tradalg", 3, ["impairs-somme", "trois-chiffres"])]);
+-  add("contrex", 1, [old("contrex", 1, ["premier-*", "multiple-produit"]), old("contrex", 1, ["lequel-*"]), old("contrex", 2, ["compter-ce-*"])]);
+-  add("contrex", 2, [old("contrex", 2, ["compter-ce-*"]), old("contrex", 2, ["si-premier-*"]), old("contrex", 2, ["lesquelles-fausses"])]);
++  add("contrex", 1, [old("contrex", 1, ["multiple-produit"]), old("contrex", 1, ["lequel-*"])]);
++  add("contrex", 2, [old("contrex", 1, ["premier-*"]), old("contrex", 2, ["compter-ce-*"]), old("contrex", 2, ["si-premier-*"]), old("contrex", 2, ["lesquelles-fausses"])]);
+   add("contrex", 3, [old("contrex", 3, ["ce-cxx", "ce-cx", "ce-x3"]), old("contrex", 3, ["m-consecutifs"]), old("contrex", 3, ["existe-*"]), old("contrex", 2, ["si-premier-*"])]);
+   const TT = {
+     tradalg: [["Écrire un pair, un impair, des consécutifs avec une lettre (et réduire)", TA.concat(["moyenne-consecutifs", "multiples-consecutifs", "diff-carres"])],
+@@ -778,10 +778,10 @@
+   T12.absval = [["Fonction valeur absolue : images, préimages", ["image", "calcul", "preimage"]], ["Équations avec valeur absolue", ["eq-simple", "isoler", "impossible", "eq-lin", "milieu", "verif"]], ["Inéquations (distance à un nombre)", ["distance-inf", "inequation", "distance-sup"]], ["Comparer deux distances", ["plus-proche"]]];
+   C12L.absval = ["Images, |x − a| = b, |x − a| < r", "Isoler, aucune solution, |ax + b| = c, inéquation", "|x − a| ≤ |x − b|, |ax + b| ≥ c, vérifier"];
+   add("lectgraph", 1, [old("lectgraph", 1, ["lire-antecedent", "zero", "lire-image"]), old("lectgraph", 2, ["valeur-min", "valeur-max"]), old("lectgraph", 2, ["nb-solutions"])]);
+-  add("lectgraph", 2, [old("lectgraph", 2, ["max-intervalle", "min-intervalle"]), old("lectgraph", 2, ["decroissance", "max-local", "symetrie"]), old("lectgraph", 1, ["nb-zeros", "ordonnee"]), old("lectgraph", 3, ["signe-graph"])]);
+-  add("lectgraph", 3, [old("lectgraph", 3, ["f-sup-g", "f-egal-g"]), old("lectgraph", 3, ["variations"]), old("lectgraph", 3, ["f-de-f"])]);
++  add("lectgraph", 2, [old("lectgraph", 2, ["max-intervalle", "min-intervalle"]), old("lectgraph", 2, ["decroissance", "max-local", "symetrie"]), old("lectgraph", 1, ["nb-zeros", "ordonnee"]), old("lectgraph", 3, ["signe-graph"]), old("lectgraph", 3, ["variations"])]);
++  add("lectgraph", 3, [old("lectgraph", 3, ["f-sup-g"]), old("lectgraph", 3, ["f-egal-g"]), old("lectgraph", 3, ["f-de-f"])]);
+   T12.lectgraph = [["Lire images, préimages, zéros, ordonnée à l'origine", ["lire-antecedent", "zero", "lire-image", "nb-zeros", "ordonnee", "f-de-f"]], ["Extremums, variations, symétrie", ["valeur-min", "valeur-max", "max-intervalle", "min-intervalle", "decroissance", "max-local", "symetrie", "variations"]], ["Résoudre graphiquement f(x) = k, f(x) < 0, f(x) > g(x)", ["nb-solutions", "signe-graph", "f-sup-g", "f-egal-g"]]];
+-  C12L.lectgraph = ["Images, préimages, zéros, minimum, nombre de solutions", "Extremums sur un intervalle, variations, signe", "f(x) > g(x), f(x) = g(x), intervalles de croissance, f(f(x))"];
++  C12L.lectgraph = ["Images, préimages, zéros, minimum, nombre de solutions", "Extremums sur un intervalle, variations, signe, intervalle de croissance", "f(x) > g(x), f(x) = g(x), f(f(x))"];
+   add("modaff", 1, [old("modaff", 1, ["piscine", "musique", "forfait"]), old("modaff", 1, ["velos", "cartes"]), old("modaff", 2, ["expr-km"])]);
+   add("modaff", 2, [old("modaff", 1, ["taxi"]), old("modaff", 2, ["expr-seance"]), old("modaff", 2, ["abonnement", "location"]), old("modaff", 3, ["bougie"])]);
+   add("modaff", 3, [old("modaff", 3, ["benefice"]), old("modaff", 3, ["reservoir"]), exprDeuxPoints, old("modaff", 3, ["bougie"])]);
+@@ -811,11 +811,11 @@
+         "En " + M("x = " + c1) + " : " + M((a1 === 1 ? "" : a1 === -1 ? "-" : a1 + " \\cdot ") + par(c1) + " + m = " + par(c1) + "^2" + sg(e) + " = " + (c1 * c1 + e)) + ", donc " + M("m = " + m) + ". En " + M("x = " + c2) + " : " + M(cp + sg(d) + " = " + c2 * c2 + sg(e) + " = " + (c2 * c2 + e)) + ", donc " + M("p = " + p) + ".",
+         { ctx: "continuite2", guide: [GS("Hauteur du 2e morceau en " + M("x = " + c1) + " ?", c1 * c1 + e, M(c1 * c1 + e) + "."), GS(M("m") + " = ?", m, M("m = " + (c1 * c1 + e) + sg(-a1 * c1) + " = " + m) + "."), GS("Hauteur du 2e morceau en " + M("x = " + c2) + " ?", c2 * c2 + e, M(c2 * c2 + e) + "."), GS(M("p") + " = ?", p, M(cp + " = " + (c2 * c2 + e) + sg(-d) + " = " + p * c2) + ", " + M("p = " + p) + ".")],
+           traps: [] }); } return null; };
+-  add("morceaux", 1, [old("morceaux", 1, ["tarif-*", "image"]), old("morceaux", 1, ["lecture"]), old("morceaux", 2, ["tarifinv-*"])]);
++  add("morceaux", 1, [old("morceaux", 1, ["tarif-*"]), old("morceaux", 1, ["image"]), old("morceaux", 1, ["lecture"])]);
+   add("morceaux", 2, [old("morceaux", 2, ["equation"]), old("morceaux", 2, ["absmorceaux"]), old("morceaux", 2, ["tarifinv-*"]), old("morceaux", 3, ["fof"])]);
+   add("morceaux", 3, [old("morceaux", 3, ["continuite"]), old("morceaux", 3, ["deux-affines"]), troisMorceaux, sommeImages, continuite2]);
+   T12.morceaux = [["Calculer une image (tarifs par paliers, f définie par morceaux)", ["tarif-*", "image", "fof", "somme-images"]], ["Lire sur le graphique", ["lecture"]], ["Résoudre f(x) = k", ["tarifinv-*", "equation", "deux-affines", "trois-morceaux"]], ["Écrire sans valeur absolue, raccorder les morceaux", ["absmorceaux", "continuite", "continuite2"]]];
+-  C12L.morceaux = ["Tarifs par paliers, image, lecture, tarif inverse", "Équation, |x − a| par morceaux, f(f(x))", "Trois morceaux : équation, images aux frontières, continuité"];
++  C12L.morceaux = ["Tarifs par paliers, image, lecture", "Tarif inverse, équation, |x − a| par morceaux, f(f(x))", "Trois morceaux : équation, images aux frontières, continuité"];
+   add("transf", 1, [old("transf", 1, ["ecrire-g"]), old("transf", 1, ["sommet"]), decalage, old("transf", 2, ["point"])]);
+   add("transf", 2, [old("transf", 2, ["abs-xmin", "sommet-compose", "abs-min"]), old("transf", 2, ["point"]), old("transf", 3, ["canonique"])]);
+   add("transf", 3, [old("transf", 3, ["point-k", "calcul-g"]), old("transf", 3, ["canonique"]), etirementSommet]);
+@@ -987,11 +987,11 @@
+   add("affzero", 3, [old("affzero", 3, ["develop"]), old("affzero", 3, ["trottinette"]), zeroFrac2, old("affzero", 3, ["fg"])]);
+   T12.affzero = [["Zéro d'une fonction affine", ["zero", "zerofrac", "zero-frac2"]], ["Signe : résoudre f(x) > 0, f(x) ≤ 0", ["signe+", "signe-", "large", "develop"]], ["Problèmes, comparer f(x) et g(x)", ["bougie", "reservoir", "trottinette", "fg"]]];
+   C12L.affzero = ["Zéro, signe, bougie, réservoir", "Zéro fractionnaire, coefficient négatif, f(x) > g(x)", "Développer, trottinette, zéro d'une somme de fractions"];
+-  add("sysineq", 1, [old("sysineq", 1, ["simple", "vide"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"])]);
++  add("sysineq", 1, [old("sysineq", 1, ["simple"]), old("sysineq", 1, ["vide"]), old("sysineq", 2, ["double"])]);
+   add("sysineq", 2, [old("sysineq", 2, ["negatif"]), old("sysineq", 2, ["double"]), old("sysineq", 2, ["notes"]), old("sysineq", 3, ["fractions"])]);
+   add("sysineq", 3, [old("sysineq", 3, ["rectangle"]), old("sysineq", 3, ["fractions", "trois"]), doubleFrac]);
+   T12.sysineq = [["Système de deux inéquations (intersection)", ["simple", "vide", "negatif"]], ["Double inégalité", ["double", "double-frac"]], ["Plusieurs inéquations, fractions", ["fractions", "trois"]], ["Problèmes (notes, rectangle)", ["notes", "rectangle"]]];
+-  C12L.sysineq = ["Deux inéquations, sans solution, double, notes", "Sens retourné, double, notes, fractions", "Rectangle, trois inéquations, double inégalité à fraction"];
++  C12L.sysineq = ["Deux inéquations, sans solution, double inégalité", "Sens retourné, double, notes, fractions", "Rectangle, trois inéquations, double inégalité à fraction"];
+ 
+   globalThis.DEG12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+   globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+@@ -1162,11 +1162,11 @@
+   add("idrem", 3, [old("idrem", 3, ["racines"]), produitIdentites, idremLettres, completerCarre]);
+   T12.idrem = [["Développer (a ± b)² et (a + b)(a − b)", ["diff2", "coef", "deuxlettres", "produit-identites"]], ["Calcul mental, racines", ["mental", "racines"]], ["Différence de carrés développée, compléter", ["diffcarres", "completer", "idrem-lettres", "completer-carre"]], ["Trouver l'erreur", ["erreur"]]];
+   C12L.idrem = ["Carrés, conjugués, compléter, erreur", "Deux lettres, calcul mental, racines, différence", "Racines, (x − a)(x + a)(x² + a²), (pa + q)² − (pa − q)²"];
+-  add("polyop", 1, [old("polyop", 1, ["moins-parenthese", "double-distrib"]), old("polyop", 1, ["identite-carre", "identite-diff"]), old("polyop", 2, ["difference-carres"])]);
+-  add("polyop", 2, [old("polyop", 2, ["cubique"]), old("polyop", 2, ["erreur"]), old("polyop", 2, ["carre-moins-produit", "difference-carres"])]);
+-  add("polyop", 3, [old("polyop", 3, ["trois-facteurs"]), old("polyop", 3, ["cube", "identite-x2"]), identiteTriple, old("polyop", 2, ["erreur"])]);
++  add("polyop", 1, [old("polyop", 1, ["moins-parenthese"]), old("polyop", 1, ["double-distrib"]), old("polyop", 1, ["identite-carre", "identite-diff"])]);
++  add("polyop", 2, [old("polyop", 2, ["cubique"]), old("polyop", 2, ["erreur"]), old("polyop", 2, ["carre-moins-produit", "difference-carres"]), old("polyop", 3, ["identite-x2"])]);
++  add("polyop", 3, [old("polyop", 3, ["trois-facteurs"]), old("polyop", 3, ["cube"]), identiteTriple, old("polyop", 2, ["erreur"])]);
+   T12.polyop = [["Distributivité (simple, double, degré 3)", ["moins-parenthese", "double-distrib", "cubique"]], ["Identités remarquables", ["identite-carre", "identite-diff", "identite-x2", "cube", "identite-triple"]], ["Développer et réduire une combinaison", ["difference-carres", "carre-moins-produit", "trois-facteurs"]], ["Trouver l'erreur", ["erreur"]]];
+-  C12L.polyop = ["Distributivité, identités, différence de carrés", "Degré 3, carré moins produit, erreur", "Trois facteurs, cubes, (2a + 1)(4a² + 1)(2a − 1)"];
++  C12L.polyop = ["Distributivité, identités", "Degré 3, carré moins produit, différence de carrés, (3x² − 1)(3x² + 1), erreur", "Trois facteurs, cubes, (2a + 1)(4a² + 1)(2a − 1)"];
+   add("factor", 1, [old("factor", 2, ["lettre2", "parenthese"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["carre2"]), old("factor", 2, ["trinome-pos", "trinome"]), old("factor", 2, ["methode", "erreur-mise"])]);
+   add("factor", 2, [old("factor", 3, ["trinome-complete"]), old("factor", 3, ["maximal", "maximal-carre"]), old("factor", 3, ["erreur"]), old("factor", 2, ["parenthese"])]);
+   add("factor", 3, [old("factor", 3, ["trinome-max"]), old("factor", 3, ["cube", "binome-identite"]), parentheseMax, old("factor", 3, ["erreur"])]);
+@@ -1290,11 +1290,11 @@
+   add("eq3", 3, O("eq3", 3, "erreur", "racines", "facteur-num", "groupements"));
+   T12.eq3 = [["Mettre x en évidence", ["evidence", "x2-evidence", "facteur-positif", "facteur-num"]], ["Ramener à 0 avant de factoriser (ne pas diviser par x)", ["ramener", "x2-ramener", "erreur"]], ["Produit de facteurs", ["produit", "racines"]], ["Mise en évidence puis trinôme ou identité", ["carre-parfait", "trinome"]], ["Groupements", ["groupements"]]];
+   C12L.eq3 = ["Mise en évidence, ramener à 0, produit", "x³ = kx², carré parfait, trinôme, facteur sans zéro", "Erreur (division par x), racines, facteur numérique, groupements"];
+-  add("f2", 1, O("f2", 1, "sommet-canon", "zeros-lus", "sommet-lu", "zeros", "ordonnee"));
+-  add("f2", 2, O("f2", 2, "equation-a", "sommet-dev", "axe-sym", "min", "max", "canonique-lue"));
++  add("f2", 1, O("f2", 1, "sommet-canon", "zeros-lus", "sommet-lu", "ordonnee"));
++  add("f2", 2, O("f2", 1, "zeros").concat(O("f2", 2, "equation-a", "sommet-dev", "axe-sym", "min", "max", "canonique-lue")));
+   add("f2", 3, O("f2", 3, "sommet-frac", "a-sommet-point", "tangent-axe", "zeros-sommet", "a-zeros-f0"));
+   T12.f2 = [["Zéros (calcul ou lecture)", ["zeros-lus", "zeros", "equation-a", "zeros-sommet"]], ["Sommet et axe de symétrie", ["sommet-canon", "sommet-lu", "sommet-dev", "axe-sym", "sommet-frac"]], ["Extremum, ordonnée à l'origine, contact avec l'axe", ["ordonnee", "min", "max", "tangent-axe"]], ["Retrouver l'expression sur un graphique", ["canonique-lue", "a-sommet-point", "a-zeros-f0"]]];
+-  C12L.f2 = ["Sommet, zéros (lus ou calculés), ordonnée à l'origine", "Sommet par la formule, axe, extremum, expression lue", "Sommet fractionnaire, a par un point, tangence, zéros"];
++  C12L.f2 = ["Sommet, zéros lus, ordonnée à l'origine", "Zéros calculés, sommet par la formule, axe, extremum, expression lue", "Sommet fractionnaire, a par un point, tangence, zéros"];
+ 
+   /* =================== f2expr : expression d'une parabole =================== */
+   const sommetAf = () => { for (let t = 0; t < 30; t++) { const h = nz(-4, 4), k = nz(-6, 6), a = pk([-3, -2, -1, 2, 3]), u = h + nz(-3, 3), v = a * (u - h) ** 2 + k;
+@@ -1330,11 +1330,11 @@
+         M(poly(f) + " = " + poly([m, c]) + " \\iff " + poly(D) + " = 0") + ", d'où " + M("x = " + p) + " et " + M("x = " + r) + ". Points " + M("(" + p + " \\,;\\, " + (m * p + c) + ")") + " et " + M("(" + r + " \\,;\\, " + (m * r + c) + ")") + " ; milieu " + M("\\left(" + rT(X) + " \\,;\\, " + rT(Y) + "\\right)") + ".",
+         { ctx: "milieu-inter", guide: [GSet("Abscisses des points communs ?", [p, r], setT([p, r]) + "."), GS("Abscisse du milieu ?", X, M("\\frac{" + p + " + " + par(r) + "}{2} = " + rT(X)) + "."), GS("Ordonnée du milieu (sur la droite) ?", Y, M(rT(Y)) + ".")],
+           traps: [{ spec: { kind: "pair", values: [X, X * X + f[1] * X + f[2]] }, m: "Le milieu est sur la droite, pas sur la parabole : moyenne des ordonnées des deux points." }] }); } return null; };
+-  add("inter", 1, O("inter", 1, "deux-droites-graphe", "point", "deux-droites", "x2-droite"));
+-  add("inter", 2, O("inter", 2, "general", "point-droite", "delta").concat([interFrac]));
++  add("inter", 1, O("inter", 1, "deux-droites-graphe", "deux-droites", "x2-droite"));
++  add("inter", 2, O("inter", 2, "general", "point-droite", "delta").concat(O("inter", 1, "point")).concat([interFrac]));
+   add("inter", 3, O("inter", 3, "tangente-h", "distance", "coef-a").concat([milieuInter]));
+   T12.inter = [["Deux droites", ["deux-droites", "deux-droites-graphe"]], ["Parabole et droite : abscisses des points communs", ["x2-droite", "general", "coef-a", "inter-frac", "distance"]], ["Coordonnées des points communs", ["point", "point-droite", "milieu-inter"]], ["Nombre de points communs, tangence (Δ)", ["delta", "tangente-h"]]];
+-  C12L.inter = ["Deux droites (graphe, calcul), x² et une droite, point", "Cas général, abscisses fractionnaires, point, Δ", "Tangence, distance, coefficient a, milieu des points communs"];
++  C12L.inter = ["Deux droites (graphe, calcul), x² et une droite horizontale", "Point x² et droite, cas général, abscisses fractionnaires, point, Δ", "Tangence, distance, coefficient a, milieu des points communs"];
+ 
+   /* =================== ineq2 : inéquations du 2e degré =================== */
+   const OPS = ["<", "<=", ">", ">="];
+@@ -1406,10 +1406,10 @@
+         "Sommet en " + M("x = -\\frac{" + b + "}{" + 2 * a + "} = " + rT(h)) + " ; " + M("f\\left(" + rT(h) + "\\right) = " + rT(k)) + " (ou " + M("k = -\\frac{\\Delta}{4a} = " + rT(k)) + ").", { ctx: "valeur-frac",
+           guide: [GS("Abscisse du sommet ?", h, M(rT(h)) + "."), GS("Extremum ?", k, M(rT(k)) + ".")], traps: [TR(h, "C'est l'abscisse du sommet ; on demande la valeur.")] }); } return null; };
+   add("optim", 1, [abscisse, valeurExt, hauteurMax, produitSomme]);
+-  add("optim", 2, O("optim", 2, "vertical", "cout", "recette", "benefice", "jet").concat([rectMur]));
+-  add("optim", 3, O("optim", 3, "rect", "nombres", "verger", "prix").concat([canonParam, valeurFrac]));
++  add("optim", 2, O("optim", 2, "vertical", "cout", "recette", "benefice", "jet").concat([rectMur, valeurFrac]));
++  add("optim", 3, O("optim", 3, "rect", "nombres", "verger", "prix").concat([canonParam]));
+   T12.optim = [["Où l'extremum est atteint (abscisse du sommet)", ["abscisse", "cout", "recette", "benefice", "canon-param"]], ["Valeur de l'extremum", ["valeur-ext", "hauteur-max", "vertical", "jet", "valeur-frac"]], ["Modéliser puis optimiser", ["produit-somme", "rect-mur", "rect", "nombres", "verger", "prix"]]];
+-  C12L.optim = ["Abscisse et valeur de l'extremum, hauteur, produit maximal", "Hauteur, coût, recette, bénéfice, jet, enclos contre un mur", "Enclos, produit minimal, rendement, prix, paramètres, extremum fractionnaire"];
++  C12L.optim = ["Abscisse et valeur de l'extremum, hauteur, produit maximal", "Hauteur, coût, recette, bénéfice, jet, enclos contre un mur, extremum fractionnaire", "Enclos, produit maximal, rendement, prix, paramètres"];
+ 
+   /* =================== bicarre =================== */
+   const unXneg = () => { for (let t = 0; t < 20; t++) { const p = ri(2, 7), n = ri(1, 9); if (p * p === n) continue;
+@@ -1441,10 +1441,10 @@
+     return Qv("Quelle est l'ordonnée à l'origine de la parabole " + M("f(x) = " + (a === -1 ? "-" : a) + "(" + xm(h) + ")^2" + sg(k)) + " ?", v, M("f(0) = " + a + " \\cdot " + par(-h) + "^2" + sg(k) + " = " + v) + ".",
+       { ctx: "canon-ordonnee", guide: [GS(M("f(0)") + " = ?", v, M(v) + ".")], traps: [TR(k, "C'est l'ordonnée du sommet ; l'ordonnée à l'origine est f(0)."), TR(a * h + k, "Le carré porte sur " + M(par(-h)) + " : " + M(par(-h) + "^2 = " + h * h) + ".")] }); };
+   add("f2formes", 1, O("f2formes", 1, "canon-dev", "lire-k").concat([factZeros, canonOrd]));
+-  add("f2formes", 2, O("f2formes", 2, "dev-k-a", "fact-k", "fact-sommet").concat([canonImage]));
+-  add("f2formes", 3, O("f2formes", 3, "canon-couple", "canon-zeros", "fact-dev").concat([canonFrac]));
++  add("f2formes", 2, O("f2formes", 2, "dev-k-a", "fact-k", "fact-sommet").concat([canonImage], O("f2formes", 3, "fact-dev")));
++  add("f2formes", 3, O("f2formes", 3, "canon-couple", "canon-zeros").concat([canonFrac]));
+   T12.f2formes = [["Exploiter la forme canonique (développer, f(0), résoudre)", ["canon-dev", "canon-ordonnee", "canon-image", "canon-zeros"]], ["Compléter le carré (développée → canonique)", ["lire-k", "dev-k-a", "canon-couple", "canon-frac"]], ["Forme factorisée (zéros, sommet, développer)", ["fact-zeros", "fact-k", "fact-sommet", "fact-dev"]]];
+-  C12L.f2formes = ["Développer, lire k, f(0), zéros de la forme factorisée", "Compléter le carré avec a, factorisée → canonique, sommet, résoudre", "Couple (h ; k), zéros, développer, k fractionnaire"];
++  C12L.f2formes = ["Développer, lire k, f(0), zéros de la forme factorisée", "Compléter le carré avec a, factorisée → canonique, sommet, résoudre, développer a(x − p)(x − q)", "Couple (h ; k), zéros de la forme canonique, k fractionnaire"];
+ 
+   /* =================== f2trois : parabole par trois points =================== */
+   const troisB = () => { for (let t = 0; t < 20; t++) { const a = nz(-3, 3), b = nz(-5, 5), c = ri(-6, 6), ys = [-1, 0, 1].map((x) => a * x * x + b * x + c);
+@@ -1459,11 +1459,11 @@
+       return Qv("Une parabole " + M("f(x) = ax^2 + bx + c") + " passe par " + X.map((x, i) => M("(" + x + " \\,;\\, " + ys[i] + ")")).join(", ") + ". Que vaut " + M("c") + " (son ordonnée à l'origine) ?", c,
+         "Système " + M("\\begin{cases} " + X.map((x, i) => (x * x === 1 ? "" : x * x) + "a " + (x < 0 ? "- " + (x === -1 ? "" : -x) : "+ " + (x === 1 ? "" : x)) + "b + c = " + ys[i]).join(" \\\\ ") + " \\end{cases}") + " : " + M("a = " + a + ", b = " + b + ", c = " + c) + ".",
+         { ctx: "c-sans-0", guide: [GS(M("a") + " = ?", a, M(a) + "."), GS(M("b") + " = ?", b, M(b) + "."), GS(M("c") + " = ?", c, M(c) + ".")], traps: [TR(ys[0], "Aucun des points n'a pour abscisse 0 : il faut résoudre le système.")] }); } return null; };
+-  add("f2trois", 1, O("f2trois", 1, "a-0-1", "expr-0-1", "f2-0-1").concat([troisB]));
+-  add("f2trois", 2, O("f2trois", 2, "b-0-2", "expr-0-2", "balle").concat([chiffreAffaires]));
++  add("f2trois", 1, O("f2trois", 1, "a-0-1", "f2-0-1").concat([troisB]));
++  add("f2trois", 2, O("f2trois", 2, "b-0-2", "expr-0-2", "balle").concat([chiffreAffaires], O("f2trois", 1, "expr-0-1")));
+   add("f2trois", 3, O("f2trois", 3, "expr-sans-0", "v27-f2-val", "sommet-3pts").concat([troisC]));
+   T12.f2trois = [["Calculer un coefficient (système)", ["a-0-1", "b-0-1", "b-0-2", "c-sans-0"]], ["Expression complète", ["expr-0-1", "expr-0-2", "expr-sans-0"]], ["Utiliser l'expression trouvée (image, sommet, modèle)", ["f2-0-1", "balle", "abonnes", "v27-f2-val", "sommet-3pts"]]];
+-  C12L.f2trois = ["Abscisses 0, 1, −1 : a, b, expression, image", "Abscisses 0, 1, 2 : b, expression, balle, abonnés", "Sans abscisse 0 : c, expression, image, sommet"];
++  C12L.f2trois = ["Abscisses 0, 1, −1 : a, b, image", "Expression complète (abscisses 0, 1, −1 ou 0, 1, 2), balle, abonnés", "Sans abscisse 0 : c, expression, image, sommet"];
+ 
+   /* =================== interpar : paraboles et hyperboles =================== */
+   const pointSym = () => { const k = ri(2, 6), c = ri(-6, 6), d = 2 * k * k; // x² + c = −x² + c + 2k²
+@@ -1527,11 +1527,11 @@
+       const x = (m * m - a) / (2 * m); if (x >= m) continue;
+       return QSet("Résous : " + M("\\sqrt{x^2 + " + a + "} = x - " + m) + ".", [], "Au carré : " + M("x^2 + " + a + " = x^2 - " + 2 * m + "x + " + m * m) + ", " + M("x = " + rT(x)) + ". Mais alors " + M("x - " + m + " = " + rT(x - m) + " < 0") + " : une racine ne peut pas valoir un nombre négatif. " + M("S = \\emptyset") + ".",
+         { ctx: "rhs-negatif", guide: [GS("Candidat obtenu en élevant au carré ?", x, M("x = " + rT(x)) + "."), GS("Valeur de " + M("x - " + m) + " pour ce candidat ?", x - m, M(rT(x - m)) + " : négatif, candidat rejeté.")], traps: [TSet([x], "Vérifie le candidat : " + M("x - " + m) + " doit être positif ou nul.")] }); } return null; };
+-  add("eqirr", 1, O("eqirr", 1, "coefficient", "simple", "isoler", "negatif").concat([parasiteDirect]));
+-  add("eqirr", 2, O("eqirr", 2, "carres-elimines", "deux-racines", "parasite").concat([aucuneSol]));
++  add("eqirr", 1, O("eqirr", 1, "coefficient", "simple", "isoler", "negatif"));
++  add("eqirr", 2, O("eqirr", 2, "carres-elimines", "deux-racines", "parasite").concat([aucuneSol, parasiteDirect]));
+   add("eqirr", 3, O("eqirr", 3, "erreur", "coeff-parasite", "isoler-parasite", "deux-carres").concat([rhsNegatif]));
+   T12.eqirr = [["Une racine n'est jamais négative", ["negatif", "aucune-sol", "rhs-negatif"]], ["Isoler la racine puis élever au carré", ["simple", "coefficient", "isoler", "carres-elimines", "deux-racines", "deux-carres"]], ["Vérifier : solutions parasites", ["parasite-direct", "parasite", "erreur", "coeff-parasite", "isoler-parasite"]]];
+-  C12L.eqirr = ["√(…) = nombre, isoler, nombre négatif, √(x + c) = x", "√ = expression, deux racines, solution parasite, aucune solution", "Erreur, parasites, deux racines, membre de droite négatif"];
++  C12L.eqirr = ["√(…) = nombre, isoler, nombre négatif", "√(x + c) = x, √ = expression, deux racines, solution parasite, aucune solution", "Erreur, parasites, deux racines, membre de droite négatif"];
+ 
+   globalThis.DEG2_12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+   globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+@@ -1699,11 +1699,11 @@
+     return Qv("Dans un triangle rectangle, une cathète mesure " + M(D(A)) + " cm. La hauteur relative à l'hypoténuse découpe celle-ci en deux segments ; celui qui n'est PAS la projection de cette cathète mesure " + M(D(q)) + " cm. Calcule l'hypoténuse (en cm).", C,
+       "Projection " + M("p") + " de la cathète : Euclide " + M(D(A) + "^2 = p(p + " + D(q) + ")") + ", " + M("p^2 + " + D(q) + "p - " + D(A * A) + " = 0") + ", " + M("p = " + D(p)) + " ; hypoténuse " + M(D(p) + " + " + D(q) + " = " + D(C)) + " cm.",
+       { ctx: "cathete-quad", guide: [GS("Projection " + M("p") + " (positive) ?", p, M(D(p)) + "."), GS("Hypoténuse ?", C, M(D(C)) + ".")], traps: [TR(p, "C'est la projection ; ajoute l'autre segment."), TR((A * A) / q, "La cathète se projette sur l'AUTRE segment : a² = p · c, pas a² = q · ….")] }); };
+-  add("euclide", 1, O("euclide", 1, "cathete", "projection", "hauteur").concat([pythEuclide]));
+-  add("euclide", 2, O("euclide", 2, "hypotenuse", "h-aire", "segment").concat([hauteurSegments]));
++  add("euclide", 1, O("euclide", 1, "cathete", "projection", "hauteur"));
++  add("euclide", 2, O("euclide", 2, "hypotenuse", "h-aire", "segment").concat([hauteurSegments, pythEuclide]));
+   add("euclide", 3, O("euclide", 3, "ecart", "aire", "perimetre").concat([e83, catheteQuad]));
+   T12.euclide = [["Théorème d'Euclide (a² = p · c)", ["cathete", "projection", "hypotenuse", "cathete-quad"]], ["Théorème de la hauteur (h² = p · q)", ["hauteur", "segment", "hauteur-segments", "e83"]], ["Combiner avec Pythagore ou l'aire", ["pyth-euclide", "h-aire", "ecart", "aire", "perimetre"]]];
+-  C12L.euclide = ["Cathète, projection, hauteur, puis Pythagore", "Hypoténuse, hauteur par l'aire, segment, segments par l'équation", "Écart, aire, périmètre, hauteur et segment (E8.3), cathète et autre segment"];
++  C12L.euclide = ["Cathète, projection, hauteur", "Euclide puis Pythagore, hypoténuse, hauteur par l'aire, segment, segments par l'équation", "Écart, aire, périmètre, hauteur et segment (E8.3), cathète et autre segment"];
+ 
+   /* =================== droitesrem =================== */
+   const hauteurAngle = () => { const A = ri(35, 80), B = ri(35, 80), C = 180 - A - B; if (C <= 20) return null;
+@@ -1766,11 +1766,11 @@
+     return Qv("Un losange a un périmètre de " + M(P) + " cm et une diagonale de " + M(d) + " cm. Calcule son aire (en cm²).", A,
+       "Côté " + M(P + " : 4 = " + c) + " ; les diagonales se coupent en leur milieu à angle droit : demi-diagonale " + M("\\sqrt{" + c + "^2 - " + a + "^2} = " + b) + ", autre diagonale " + M(2 * b) + " ; aire " + M("\\frac{" + d + " \\cdot " + 2 * b + "}{2} = " + A) + " cm².",
+       { ctx: "losange-aire", guide: [GS("Côté ?", c, M(c) + "."), GS("Autre demi-diagonale ?", b, M(b) + "."), GS("Aire ?", A, M(A) + ".")], traps: [TR(d * 2 * b, "L'aire d'un losange est le demi-produit des diagonales."), TR(a * b * 2 * 2, "Utilise les diagonales entières : d · D / 2.")] }); };
+-  add("geocomb", 1, O("geocomb", 2, "losange", "toit", "carton").concat(O("geocomb", 3, "tuyau")));
+-  add("geocomb", 2, O("geocomb", 3, "trapeze", "cone").concat([e82, cerfVolant]));
++  add("geocomb", 1, O("geocomb", 2, "losange", "toit", "carton"));
++  add("geocomb", 2, O("geocomb", 3, "trapeze", "cone", "tuyau").concat([e82, cerfVolant]));
+   add("geocomb", 3, [pythThales, apotheme, trapezeDiag, losangeAire]);
+   T12.geocomb = [["Figures planes (losange, toit, trapèze, cerf-volant)", ["losange", "toit", "trapeze", "cerf-volant", "trapeze-diag", "losange-aire"]], ["Solides (carton, cône, pyramide)", ["carton", "cone", "apotheme"]], ["Plusieurs théorèmes enchaînés", ["tuyau", "e82", "pyth-thales"]]];
+-  C12L.geocomb = ["Losange, toit, carton, plus court chemin", "Trapèze isocèle, cône, losange dans un rectangle (E8.2), cerf-volant", "Pythagore puis Thalès, aire latérale d'une pyramide, diagonale d'un trapèze, aire d'un losange"];
++  C12L.geocomb = ["Losange, toit, carton", "Plus court chemin (hauteur), trapèze isocèle, cône, losange dans un rectangle (E8.2), cerf-volant", "Pythagore puis Thalès, aire latérale d'une pyramide, diagonale d'un trapèze, aire d'un losange"];
+ 
+   globalThis.GEO12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+   globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));
+@@ -2022,11 +2022,11 @@
+     return Qv("L'angle " + M("\\alpha") + " est aigu, " + M("\\sin\\alpha + \\cos\\alpha = \\frac{" + (p + q) + "}{" + r + "}") + " et " + M("\\sin\\alpha > \\cos\\alpha") + ". Calcule " + M("\\sin\\alpha") + " (fraction).", big,
+       "Avec " + M("s = \\sin\\alpha") + " : " + M("\\cos\\alpha = \\frac{" + (p + q) + "}{" + r + "} - s") + " et " + M("s^2 + \\left(\\frac{" + (p + q) + "}{" + r + "} - s\\right)^2 = 1") + ", soit " + M("s = \\frac{" + p + "}{" + r + "}") + " ou " + M("s = \\frac{" + q + "}{" + r + "}") + " ; comme " + M("\\sin\\alpha > \\cos\\alpha") + " : " + M("\\sin\\alpha = \\frac{" + q + "}{" + r + "}") + ".",
+       { ctx: "somme-sin-cos", guide: [GS("Produit " + M("\\sin\\alpha \\cos\\alpha") + " (développe " + M("(\\sin\\alpha + \\cos\\alpha)^2") + ") ?", (p * q) / (r * r), M("\\frac{(" + (p + q) + "/" + r + ")^2 - 1}{2} = " + rT((p * q) / (r * r))) + "."), GS(M("\\sin\\alpha") + " ?", big, M("\\frac{" + q + "}{" + r + "}") + ".")], traps: [TR(p / r, "C'est la plus petite des deux valeurs : cos α."), TR(S / 2, "sin α et cos α ne sont pas égaux.")] }); };
+-  add("trigrel", 1, O("trigrel", 1, "decimal", "cos-vers-sin", "tan-quotient", "sin-vers-cos").concat([complSimple]));
+-  add("trigrel", 2, O("trigrel", 2, "exacte", "sin-vers-tan", "tan-vers-cos", "tan-vers-sin", "v27-trig-tri").concat([complCalc]));
++  add("trigrel", 1, O("trigrel", 1, "tan-quotient", "sin-vers-cos").concat([complSimple]));
++  add("trigrel", 2, O("trigrel", 2, "exacte", "sin-vers-tan", "tan-vers-cos", "tan-vers-sin", "v27-trig-tri").concat([complCalc], O("trigrel", 1, "decimal", "cos-vers-sin")));
+   add("trigrel", 3, O("trigrel", 3, "tan-entier-sin", "simplifier", "tan-entier-cos", "complementaire").concat([sommeSinCos]));
+   T12.trigrel = [["sin² + cos² = 1", ["decimal", "cos-vers-sin", "sin-vers-cos", "exacte", "somme-sin-cos"]], ["tan = sin / cos (triangle auxiliaire)", ["tan-quotient", "sin-vers-tan", "tan-vers-cos", "tan-vers-sin", "v27-trig-tri", "tan-entier-sin", "tan-entier-cos"]], ["Angles complémentaires, simplifier", ["complement-simple", "complement-calc", "simplifier", "complementaire"]]];
+-  C12L.trigrel = ["cos par sin, sin par cos, tan = sin/cos, cos(90° − α)", "Valeur exacte, tan par sin, cos et sin par tan, complémentaire", "tan entier, simplifier, tan(90° − α), sin + cos connu"];
++  C12L.trigrel = ["cos par sin (3, 4, 5), tan = sin/cos, cos(90° − α)", "sin par cos, décimaux, valeur exacte, tan par sin, cos et sin par tan, complémentaire", "tan entier, simplifier, tan(90° − α), sin + cos connu"];
+ 
+   globalThis.TRIG12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
+   globalThis.PRET12 = (globalThis.PRET12 || []).concat(Object.keys(L12));

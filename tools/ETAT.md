@@ -4,9 +4,113 @@ Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu 
 Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
 La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
 
-Dernière mise à jour : 10.12.2026 nuit (agent /contenu, lecture critique ch. 5 de 11e) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » de France) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » suisses) ; avant : 10.12.2026 (agent /entretien, allègement 3e–4e Collège, plafond France) ; avant : 09.12.2026 soir (agent /entretien, chapitres à la demande France) ; avant : 09.12.2026 (agent /contenu, 11FA2.01/.04/.05) ; avant : 09.12.2026 (agent /app, « Je sais… » dans l'app) ; avant : 09.12.2026 (agent /contenu, maquettes « Je sais… ») ; avant : 09.12.2026 (agent /app, « Ma progression ») ; avant : 09.12.2026 (agent /contenu, découpage des chapitres) ; avant : 08.12.2026 soir (agent /app, lot du 09.12) ; avant : 08.12.2026 soir (agent /contenu, faibles : diagnostic de la simulation) ; avant : 08.12.2026 soir (agent /app, commentaires du 08.12 : trigonométrie, filon) ; avant : 08.12.2026 soir (agent /contenu, niveau 2nde FR) ; avant : 08.12.2026 soir (agent /contenu, commentaires des testeurs et restes) ; avant : 08.12.2026 après-midi (agent /entretien, chapitres à la demande 2, minéraux fusionnés) ; avant : 08.12.2026 (agent /app, décisions de la 2e série) ; avant : 08.12.2026 (agent /entretien, chapitres à la demande) ; avant : 08.12.2026 (agent /contenu, compétences France collège) ; avant : 07.12.2026 nuit (agent /contenu, points 4–7) ; avant : 07.12.2026 soir (agent /entretien, découpage France par classe) ; avant : 07.12.2026 (agent /contenu, compétences suisses phase 1) ; avant : 07.12.2026 nuit (agent /entretien, poids France) ; avant : 07.12.2026 soir (agent /contenu, chantier moteur) ; avant : 07.12.2026 soir (agent /contenu, décisions collège FR) ; avant : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
+Dernière mise à jour : 11.12.2026 matin (agent /contenu, N3 de 9e durci, suite) ; avant : 11.12.2026 nuit (agent /entretien, defis.js par classe) ; avant : 11.12.2026 nuit (agent /contenu, N3 de 9e et 10e durci) ; avant : 11.12.2026 nuit (agent /entretien, sonde de difficulté v2, plusdefi, poids) ; avant : 11.12.2026 nuit (agent /contenu, intégration difficulté + formes, branche agent/integration) ; avant : 11.12.2026 nuit (agent /contenu, formes des « Je sais… » de 9e et 10e) ; avant : 11.12.2026 nuit (agent /contenu, difficulté des niveaux 1–3) ; avant : 10.12.2026 nuit (agent /contenu, lecture critique ch. 5 de 11e) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » de France) ; avant : 10.12.2026 (agent /contenu, lignes « bientôt » suisses) ; avant : 10.12.2026 (agent /entretien, allègement 3e–4e Collège, plafond France) ; avant : 09.12.2026 soir (agent /entretien, chapitres à la demande France) ; avant : 09.12.2026 (agent /contenu, 11FA2.01/.04/.05) ; avant : 09.12.2026 (agent /app, « Je sais… » dans l'app) ; avant : 09.12.2026 (agent /contenu, maquettes « Je sais… ») ; avant : 09.12.2026 (agent /app, « Ma progression ») ; avant : 09.12.2026 (agent /contenu, découpage des chapitres) ; avant : 08.12.2026 soir (agent /app, lot du 09.12) ; avant : 08.12.2026 soir (agent /contenu, faibles : diagnostic de la simulation) ; avant : 08.12.2026 soir (agent /app, commentaires du 08.12 : trigonométrie, filon) ; avant : 08.12.2026 soir (agent /contenu, niveau 2nde FR) ; avant : 08.12.2026 soir (agent /contenu, commentaires des testeurs et restes) ; avant : 08.12.2026 après-midi (agent /entretien, chapitres à la demande 2, minéraux fusionnés) ; avant : 08.12.2026 (agent /app, décisions de la 2e série) ; avant : 08.12.2026 (agent /entretien, chapitres à la demande) ; avant : 08.12.2026 (agent /contenu, compétences France collège) ; avant : 07.12.2026 nuit (agent /contenu, points 4–7) ; avant : 07.12.2026 soir (agent /entretien, découpage France par classe) ; avant : 07.12.2026 (agent /contenu, compétences suisses phase 1) ; avant : 07.12.2026 nuit (agent /entretien, poids France) ; avant : 07.12.2026 soir (agent /contenu, chantier moteur) ; avant : 07.12.2026 soir (agent /contenu, décisions collège FR) ; avant : 06.12.2026 (agent /app, visualisations lot 5, non fusionné ; avant, fusion : agent /contenu — Tle FR formes propres, tests rouges ref_co / recalcul_frl, lecteur critique ch. 3 de 11e ; agent /app — visualisations lot 4 et branchements France ; session principale — affiner le chapitre par exercices types) ; avant : 05.12.2026 soir (agent /app, huit visualisations validées) ; avant : 05.12.2026 après-midi (agent /contenu, lecteur critique ch. 2 de 11e) ;
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
+
+## 11.12 matin — /contenu N3 DE 9e DURCI, SUITE (branche agent/contenu-n3b = agent/entretien-defis + 3 commits, NON fusionnée, non publiée) ; rapport `archive/contenu_n3b_11-12.md`
+**Fait** : 9e, 20 notions de plus au niveau 3 de la grille (39 / 49 avec la nuit) : decdiv, dec10, decmul, decadd, isom, symetries,
+agrand, diagr, uvol, volpave, fracrep, ulong, fracper, reladd, deccomp, prio, aire3, pow9, fracconv, fracadd (41 N3 neufs :
+problèmes inverses, plusieurs étapes, énoncés à comprendre ; formes légères rendues au N2) ; 10e repere, rotation (6 / 34).
+DIFF_EXP, suisse_ref, FORMES9/10 à jour. **Poids** (plafonds inchangés) : 9e 1'097 Ko gzip, marge 36 Ko ; 10e 1'290, marge 58 Ko.
+**Sonde** : N3 estimé des 20 notions 1,94 → 2,06 ; 9e montent 17 → 18 / 49 (conformes 6 → 5, bruit N1–N2) ; 10e inchangée ;
+must « Je sais… » 9e 59/59, 10e 82/82. **Suite complète** : 124 pages, aucun échec (poids ordre compris). **Planche** : controle/difficulte_9e_n3b_11-12/ (index.html 9e : avant / après + un
+tirage par forme neuve avec réponse ; 10e.html).
+**À décider** : (1) 10 notions de 9e restantes (decread, decarr, numer, ordgr, valnum, utemps : N3 déjà ≈ 2,5, défaut au N1 ;
+litelab, decprob, fctlec ; ensco = notion de 10e servie en 9e) ; (2) 10e rel (bloc A10a), disque, reduire.
+
+## 11.12 nuit — /entretien DEFIS.JS PAR CLASSE (branche agent/entretien-defis = agent/contenu-n3 + 3 commits, NON fusionnée, non publiée) ; rapport `archive/entretien_defis_11-12.md`
+**Fait** : src/defis.js découpé en morceaux « @paquet » (outils communs dans DEFX ; commun 84 défis ; 10p ; 14 et 15 sans collège FR ;
+15 et mp34 sans France). Critère sûr : une classe charge les défis dont elle a le générateur (GEN[id], seule condition d'enregistrement).
+**Équivalence** : pour les 18 classes (docs/, chapitres différés chargés), ids des défis enregistrés identiques, PROB_EXTRA / PROBX / PROB
+(4'307 entrées) identiques aux tirages des graines 1, 2, 7 ; suisse.html et france.html verts sans régénérer leurs références ;
+contrôle permanent ajouté à tools/poids.py ordre (« aucun défi manquant pour un générateur de la classe »).
+**Poids (Ko gzip, marge)** : 9e 1'129 → 1'082 (**4 → 51**), 10e 1'332 → 1'289 (**16 → 59**), nouvel élève −48, 11e–2e, MP 1re–2e,
+France collège −42, 3e −30, 4e −16, lycée FR −21, MP 3e −7, MP 4e +6 (marge 116). Aucun plafond touché.
+**Suite complète** : 124 pages, aucun échec ; test_paquets 76 ok, test_hors_ligne 18 ok.
+**À décider** : critère « catalogue » (la 9e garde 84 défis, GEN communs de generators.js / gen2 / gen3 ; gain estimé 20–40 Ko, change
+PROB_EXTRA hors catalogue, sans effet visible) ; ou sortir ces générateurs du code commun (chantier plus large).
+
+## 11.12 nuit — /contenu N3 DE 9e (ET 10e) DURCI (branche agent/contenu-n3 = agent/entretien + 5 commits, NON fusionnée, non publiée) ; rapport `archive/contenu_n3_9e_11-12.md`
+**Fait** : 19 notions de 9e (multdiv, premiers, divcrit, arith, prop, proptab, change, fractout, fracsimp, angtri, angtype, quadri,
+perim, aire1, aire2, tradexpr, relrep, solides, uaire) et 4 de 10e (litconv, carres, affine, grandmanq) : formes légères sorties
+du N3 (gardées au N1–N2), 35 N3 neufs (problèmes inverses, transferts, énoncés à comprendre : tombola, recette-max, reste du reste,
+programme de calcul inverse, horloge, losange à 60°, trapèze isocèle, peinture d'un mur, rendement à l'are, deux images d'une
+fonction affine…). ref_co tenue (≥ 3 techniques, ≥ 4 formes), « Je sais… » ≥ 9 formes : 9e 59/59, 10e 82/82.
+**Sonde / must (avant → après)** : 9e conformes 3 → 6/49, niveaux qui montent 10 → 17/49, accord N3 13 → 17 % ; 10e 5 → 6/34,
+17 → 19/34. La sonde reste prudente (N3 à 3 étapes estimés 2) : juger sur la planche.
+**Poids — à signaler** : 9e 1'117 → 1'129 Ko gzip (plafond 1'133) : **marge 16 → 4 Ko**, sous 8 Ko ; aucun plafond relevé ; la 9e
+s'arrête là (30 notions non traitées). 10e : marge 18 → 16 Ko. Piste : defis.js par classe (proposition /entretien).
+**À décider** : (1) libérer du poids en 9e pour finir le N3 ; (2) N3 légers gardés pour la règle des 3 techniques (liste au rapport) ;
+(3) seuils de la sonde pour un N3 contextualisé à 3 étapes. **Suite complète** : 124 pages, aucun échec. **Planche** : controle/difficulte_9e_n3_11-12/ (index.html 9e, 10e.html).
+
+## 11.12 nuit — /entretien SONDE DE DIFFICULTÉ v2, plusdefi, POIDS (branche agent/entretien = agent/integration + 3 commits, NON fusionnée, non publiée) ; rapport `archive/entretien_sonde_11-12.md`
+**Sonde v2** (tools/difficulte.py, critère documenté dans l'en-tête) : consigne sans propositions de QCM ni formules de réponse ;
+formules lues (opérations de l'énoncé et du corrigé) ; « de tête » = petits nombres, décimaux simples admis (0,5 · 8).
+Étalonnée sur 146 questions lues à la main (9e, 10e, 11e, N1–N3) : accord sonde / lecture 67 % (v1 : 45 %), écart ≤ 1 niveau 99 %.
+`--echantillon 1` → suivi/difficulte/<classe>_echantillon.md pour refaire l'étalonnage.
+**Notion conforme** = niveaux qui montent ET ≥ 50 % des tirages dans la bonne bande ET pas d'inversion grossière.
+**Must, difficulté conforme (v1 → v2 ; niveaux qui montent)** : 9e 5 → 3/49 (10/49) ; 10e 15 → 5/34 (17/34) ; 11e 5 → 8/30 (15/30) ;
+2nde 2 → 1/16 (2/16). Chiffres toujours bas, mais réels : à la lecture, le N3 de 9e ne remplit la grille que 3 fois sur 16
+(deux étapes de tête) ; en 11e la lecture trouve les niveaux justes (N1 85 %, N3 65 %), la sonde est plus stricte (contextes au N2).
+**plusdefi vert** : test corrigé (pas le moteur) ; partie B sur le premier élève simulé hors plancher et pas en difficulté, exigence
++40 Mathélo gardée et désormais contrôlée dans les 5 classes. À signaler : en 9e, l'élève moyen régulier simulé tombe au plancher
+(tadj −300) avec 70–80 % de réussite : calibrage de 9e à regarder (/contenu, décision de l'enseignant).
+**Poids** : CSS publié minifié (docs/ seulement, équivalence contrôlée par Chromium dans tests/poids.html) : −12 Ko gzip pour chaque
+classe ; marge 9e 4 → 16 Ko, 10e 6 → 18 Ko ; aucun plafond relevé. Proposé : defis.js par classe (−60 à −90 Ko en 9e–10e).
+**Suite complète** : 124 pages, aucun échec.
+
+
+## 11.12 nuit — /contenu INTÉGRATION DIFFICULTÉ + FORMES (branche agent/integration, NON FUSIONNÉE, non publiée) ; rapport `archive/contenu_integration_11-12.md`
+**Fusion** : agent/integration = agent/contenu + agent/contenu-formes (6e6e801 ; ETAT : deux sections gardées ; tests/suisse_ref.js régénéré).
+**Propositions de difficulté appliquées, règle ref_co / ref_matu TENUE (non assouplie)** : les N1 légers des formes n'ont suffi que
+pour une partie (10e : voldecomp, pythfig, monomes, pyth passaient ; 9e : litelab, proptab) ; pour les autres, une forme NOUVELLE d'une
+étape garde chaque technique au N1 — 9e (d146091, 66fd565) : rendu-simple, partage-simple (decprob), angle-voisin (quadri), reste-simple,
+tout-unite (fractout), taux-inverse-simple, compare-simple (change) + commission au N3 ; symetries : antécédent gardé au N1 ;
+proptab « complete » et litelab « carre » au N2 (formes gardées). 10e (62a4d10) : prio-qcm, carre-simple (fracops), hauteur-simple
+(vol), horiz-simple (pente). 2e Collège (a169be9) : vecteurs + scalaire-simple. tests/difficulte.html couvre CH9, CH10, CH13 vecteurs.
+**Sonde (accord N1/N2/N3 ; croissants)** : 9e 32/18/64 %, 17/49 → 32/18/66 %, 17/49 ; 10e 48/13/72 %, 19/34 → 50/13/72 %, 20/34 ;
+2e Collège inchangé en moyenne (vecteurs N1 35 → 60 %). Faux signaux : symetries N1 (« Réponds x ; y » compté en mots), décimaux.
+**Must** (branche) : formes ≥ 9 : 9e 59/59, 10e 82/82, 11e 51/66 ; difficulté conforme : 9e 5/49, 10e 15/34, 11e 5/30.
+**Poids (à décider)** : marge 9e 9 → 6 Ko après fusion (lot difficulté 11e) → **4 Ko** ; 10e 11 → 7 → **6 Ko**. Aucun plafond relevé.
+**Non appliqué** : 1re Collège (13 notions sous le minimum de ref_matu : une forme nouvelle par notion, pas « simple et sûr ») ;
+cart, droitesinter (communs avec la France), sysgraph (décision de l'enseignant).
+**Planches** : controle/difficulte_9e_11-12/, difficulte_10e_11-12/ (copies Dropbox).
+**Suite complète** : 124 pages, 3 échecs : 2 corrigés (parcours nickel10_ch8 : test de thème mis à jour, échelle-fenêtre et rando passées au N2 de pyth ; revues_eleves : indice propre à la forme « nature » de quadri, qui citait les diagonales) et pages relancées vertes une à une. **plusdefi 9e reste rouge** (raison connue : élève simulé au plancher, option en pause par conception ; 5 graines sur 6 déjà rouges sur master) : moteur et option non touchés, à traiter par /entretien et l'enseignant.
+
+
+## 11.12 nuit — /contenu DIFFICULTÉ DES NIVEAUX 1–3, CLASSES SUISSES (branche agent/contenu, non publiée) ; rapport `archive/contenu_difficulte11_10-12.md`
+**Conflit de règles découvert** : tests/ref_co.js et ref_matu.js exigent à CHAQUE niveau ≥ 3 techniques (TECH) et ≥ 4 formes
+(« niveaux = difficulté, techniques mélangées »). Vider un N1 de ses formes lourdes casse souvent cette règle ; elle a été tenue partout.
+**Appliqué** : 11e 25 notions (algèbre : N3 exigeants, nouvelles formes ; géométrie et problèmes : N1 directs, nouvelles formes ;
+la forme la plus légère de chaque technique reste au N1) ; 1re Collège f2 seulement ; 3e probaxiomes (N1 et N3 inversés) ;
+4e varalea. Profils suisses seulement, aucun fr_*.js touché. Page de thème `tests/difficulte.html` ; sonde améliorée ;
+`tools/planche_difficulte.py`.
+**Propositions non appliquées (bloquées par ref_co / ref_matu)** : 10e (7 notions), 9e (7), 1re Collège (14), 2e Collège (3) :
+diffs prêts dans `archive/propositions_difficulte_11-12/`.
+**Chiffres (sonde, accord N1/N2/N3 ; niveaux croissants)** : 11e 36/17/57 %, 7/30 → 50/17/68 %, 13/30 ;
+1re Collège 59/10/47 %, 12/42 → 59/10/47 %, 13/42 ; 3e (MA1) 31/11/76 % → 31/11/77 % ; 4e (MA1) 28/9/73 % → 30/9/72 %.
+**Faux signaux** : la sonde est aveugle aux formules et traite décimaux et fractions comme « papier » : juger sur les planches.
+**Planches à valider** : ~/Projets/5min2maths-presentation/controle/difficulte_{11e,1c,3c,4c}_11-12/ (copies Dropbox).
+**À décider** : (1) grille contre règle ref_co (garder ≥ 3 techniques au N1, ou l'assouplir et appliquer les propositions) ;
+(2) sysgraph de 1re (formes partagées) ; (3) revoir la sonde (formules, décimaux).
+**Notions communes CH / FR où le choix compte pour les deux** : cart et droitesinter (2e Collège / 2nde FR : même découpage proposé, N1 = distance, milieu, intersection directe), absval, lectgraph, ensembles (1re / 2nde) ; écarts français repérés et laissés à l'agent des classes françaises : liste dans le rapport (§ Notions communes).
+
+
+## 11.12 nuit — /contenu FORMES DES « JE SAIS… » DE 9e ET 10e (branche agent/contenu-formes, non publiée) ; rapport `archive/contenu_formes_9_10_11-12.md`
+**Fait** (critère 2 du must, ≥ 9 formes par ligne) : **9e 29/59 → 59/59** (0f98c57, ~80 formes nouvelles, src/riche_9.js + FORMES9) ;
+**10e 38/82 → 82/82** (593a013, ~165 formes nouvelles, src/riche_10.js + `LIENS10/FORMES10.update`, src/ref_co.js inchangé).
+N1 légers (formules, vrai/faux, choix), N3 inverses ; guide, pièges, corrigé, TECH pour chaque forme. tests/suisse_ref.js
+régénéré (9college puis 10college seulement). Pages vertes une à une ; sonde difficulte : accord moyen 9e 33/15/65 → 31/17/66 %,
+10e 44/9/79 → 44/13/75 % (baisses N1 = choix numérotés comptés en mots, faux signal connu).
+**Planches** : `controle/formes_9e_11-12/` et `formes_10e_11-12/` (aussi dans Dropbox), avis OK / À revoir par forme.
+**À décider** : marge de poids consommée (9e reste 9 Ko, 10e reste 11 Ko, aucun plafond relevé) ; propositions 9e/10e de
+agent/contenu à réessayer (les N1 légers devraient débloquer la règle ref_co) ; fusion : régénérer tests/suisse_ref.js.
+**Reste** : volumes.py + jesais.py sur master après fusion (lignes à 9–10 sensibles aux tirages, surtout disque).
+**Suite complète** (123 pages) : 4 échecs, 3 corrigés (corrige_valeur, defis9, revues_eleves, pages relancées vertes) ;
+**plusdefi 9e reste rouge** : graine fragile, pas une régression de contenu — l'élève simulé « moyen régulier » de 9e finit à
+tadj −300 et l'option ne change rien ; sur master, 5 graines sur 6 donnent déjà ce résultat (seule la graine 3 du test passe) ;
+mes formes ne font que déplacer la trajectoire aléatoire. À traiter par /entretien ou décision moteur (plusDefi au plancher).
 
 ## 10.12 soir — DIFFICULTÉ DES NIVEAUX : grille validée, sonde, chantier /contenu à lancer (11e, 1re Collège, 2nde FR d'abord)
 Commentaire important de l'enseignant (« ça me pose souvent question »). **Grille validée** : `tools/grille_difficulte.md`

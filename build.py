@@ -218,6 +218,13 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
     "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France
     "lessons2.js@4": ["FRc", "FRl"],  # idem, 2e–4e Collège
+    # 11.12 nuit (/entretien, defis.js par classe ; rapport tools/archive/entretien_defis_11-12.md) : défis (DEFIS) rangés dans le
+    # paquet des classes qui ont leur générateur (GEN[id] : seule condition d'enregistrement) ; ids des défis enregistrés et
+    # tirages identiques classe par classe (sonde de l'archive). @1 = paquet 10p (racprop, recipaff, défis de 1re Collège ajoutés).
+    "defis.js@2": ["FRc"],         # paquet 14 : dérivées (14, 15, MP 3e–4e, lycée français)
+    "defis.js@3": ["FRc"],         # paquet 15 : intégrales, probabilités, ln/exp (15, MP 4e, lycée français)
+    "defis.js@4": ["FRc", "FRl"],  # paquet 15 : volrev, matrices, normale, translin (4e Collège, MP 4e)
+    "defis.js@5": ["FRc", "FRl"],  # paquet mp34 : défis MP 3e–4e (eqexp, logdef, vectmp…)
 }
 # 07.12 nuit (/entretien poids France ; rapport tools/archive/entretien_poids_fr_07-12.md) : contenu SUISSE retiré du premier
 # chargement des classes françaises (FRc → 6e–3e, FRl → 2nde–Tle), choisi par empreinte (tools/poids.py ordre : questions,
@@ -458,6 +465,13 @@ loader = """<script>
 """
 head_docs = head_local.replace('<script src="' + MJ + '"></script>', "")
 assert head_docs != head_local, "balise MathJax introuvable dans head"
+# 11.12 (/entretien, poids ; tools/poids.md) : CSS publié minifié (commentaires, blancs ; tools/minijs.py minicss), docs/ seulement :
+# −12 Ko gzip pour CHAQUE classe. dist/ et les pages de test gardent le CSS source. Équivalence : tests/poids.html (cssText de Chromium).
+CSS_SRC = (SRC / "style.css").read_text() + (SRC / "parents.css").read_text() + (SRC / "presente.css").read_text()
+assert head_docs.count(CSS_SRC) == 1, "bloc CSS introuvable dans head"
+import sys as _sys1; _sys1.path.insert(0, str(ROOT / "tools")); _sys1.dont_write_bytecode = True
+from minijs import minicss as _minicss
+head_docs = head_docs.replace(CSS_SRC, _minicss(CSS_SRC))
 J_ = lambda v: _json.dumps(v, separators=(",", ":"))
 def plages(L):  # 09.12 : [0, 1, 2, 5] → « 0-2,5 » (décodé par le chargeur et par tools/poids.py chargeur())
     out, i = [], 0
@@ -516,7 +530,8 @@ SW = SW.replace('"./start.js?v=__VERSION__",', '"./start.js?v=__VERSION__",\n  '
 # segments (fichiers, groupe), segments de chaque classe.
 import gzip
 POIDS = {"files": {f.name: [len(b), len(gzip.compress(b, 9))] for f in sorted((ROOT / "docs").glob("*.js")) + [ROOT / "docs" / "index.html"] for b in [f.read_bytes()]},
-         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "v": ZS, "commun": COMMUN, "chap": {str(i): v for i, v in KS.items()}, "JS": [n for n, _, _ in PIECES] + ["app.js"]}
+         "seg": SEG, "classes": SEGS_DE, "paquets": CLASSES, "x": XS, "v": ZS, "commun": COMMUN, "chap": {str(i): v for i, v in KS.items()}, "JS": [n for n, _, _ in PIECES] + ["app.js"],
+         "css": [CSS_SRC, _minicss(CSS_SRC)]}  # 11.12 : contrôle d'équivalence du CSS publié (tests/poids.html)
 (ROOT / "tests" / "_poids_data.js").write_text("window.POIDS = " + _json.dumps(POIDS) + ";\n")
 for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "favicon.svg"):  # 27.11 : logo Pépite² (tools/logo/gen_logos.py)
     shutil.copy(SRC / "pwa" / f, ROOT / "docs" / f)

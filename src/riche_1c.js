@@ -1290,11 +1290,11 @@
   add("eq3", 3, O("eq3", 3, "erreur", "racines", "facteur-num", "groupements"));
   T12.eq3 = [["Mettre x en évidence", ["evidence", "x2-evidence", "facteur-positif", "facteur-num"]], ["Ramener à 0 avant de factoriser (ne pas diviser par x)", ["ramener", "x2-ramener", "erreur"]], ["Produit de facteurs", ["produit", "racines"]], ["Mise en évidence puis trinôme ou identité", ["carre-parfait", "trinome"]], ["Groupements", ["groupements"]]];
   C12L.eq3 = ["Mise en évidence, ramener à 0, produit", "x³ = kx², carré parfait, trinôme, facteur sans zéro", "Erreur (division par x), racines, facteur numérique, groupements"];
-  add("f2", 1, O("f2", 1, "sommet-canon", "zeros-lus", "sommet-lu", "zeros", "ordonnee"));
-  add("f2", 2, O("f2", 2, "equation-a", "sommet-dev", "axe-sym", "min", "max", "canonique-lue"));
+  add("f2", 1, O("f2", 1, "sommet-canon", "zeros-lus", "sommet-lu", "ordonnee")); /* 11.12 (grille de difficulté) : zéros calculés au niveau 2 */
+  add("f2", 2, O("f2", 1, "zeros").concat(O("f2", 2, "equation-a", "sommet-dev", "axe-sym", "min", "max", "canonique-lue")));
   add("f2", 3, O("f2", 3, "sommet-frac", "a-sommet-point", "tangent-axe", "zeros-sommet", "a-zeros-f0"));
   T12.f2 = [["Zéros (calcul ou lecture)", ["zeros-lus", "zeros", "equation-a", "zeros-sommet"]], ["Sommet et axe de symétrie", ["sommet-canon", "sommet-lu", "sommet-dev", "axe-sym", "sommet-frac"]], ["Extremum, ordonnée à l'origine, contact avec l'axe", ["ordonnee", "min", "max", "tangent-axe"]], ["Retrouver l'expression sur un graphique", ["canonique-lue", "a-sommet-point", "a-zeros-f0"]]];
-  C12L.f2 = ["Sommet, zéros (lus ou calculés), ordonnée à l'origine", "Sommet par la formule, axe, extremum, expression lue", "Sommet fractionnaire, a par un point, tangence, zéros"];
+  C12L.f2 = ["Sommet, zéros lus, ordonnée à l'origine", "Zéros calculés, sommet par la formule, axe, extremum, expression lue", "Sommet fractionnaire, a par un point, tangence, zéros"];
 
   /* =================== f2expr : expression d'une parabole =================== */
   const sommetAf = () => { for (let t = 0; t < 30; t++) { const h = nz(-4, 4), k = nz(-6, 6), a = pk([-3, -2, -1, 2, 3]), u = h + nz(-3, 3), v = a * (u - h) ** 2 + k;

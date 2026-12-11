@@ -83,6 +83,15 @@ function mere() {
      classe sans chapitre en cours ni notion travaillée : sans les chapitres différés (POIDS.chap), chargés à la demande. Le
      plafond porte sur lui ; « tous chapitres vus » (élève qui a travaillé tous les chapitres) est affiché, et plafonné
      depuis le 09.12 (PLAFOND_TV_KO, décision de l'enseignant du 08.12). */
+  /* 0. 11.12 (/entretien) : CSS publié minifié (tools/minijs.py minicss) ≡ CSS source : mêmes règles lues par Chromium (cssText) */
+  if (!POIDS.css) ok(false, "POIDS.css absent (build.py) : CSS publié non contrôlé");
+  else {
+    const regles = (t) => { const st = document.createElement("style"); st.media = "not all"; st.textContent = t; document.head.appendChild(st);
+      const r = [...st.sheet.cssRules].map((x) => x.cssText); st.remove(); return r; };
+    const a = regles(POIDS.css[0]), b = regles(POIDS.css[1]);
+    ok(a.length > 100 && a.join("\n") === b.join("\n"), "CSS publié différent du CSS source (" + a.length + " / " + b.length + " règles" + (a.length === b.length ? ", 1re différence : " + (a.find((x, i) => x !== b[i]) || "").slice(0, 120) : "") + ")");
+    ok(POIDS.css[1].length < POIDS.css[0].length, "CSS publié pas plus léger que la source");
+  }
   const CH = POIDS.chap || {};
   const premier = (p, tv) => ["index.html"].concat(segsDe(p).filter((i) => tv || !CH[i]).map((i) => POIDS.seg[i][0]), ["start.js"]);
   const ko = (fs, i) => Math.round(fs.reduce((a, f) => a + (F[f] ? F[f][i] : NaN), 0) / 1024);

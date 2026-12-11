@@ -163,5 +163,36 @@ def minify(s: str, serre: bool = True) -> str:
     return "".join(out)
 
 
+def minicss(s: str) -> str:
+    """11.12 (/entretien, poids ; tools/poids.md) : CSS publié (bloc <style> de docs/index.html) : commentaires retirés,
+    blancs ramenés à une espace, aucune espace autour de { } ; — HORS des chaînes ("…", '…'), jamais à l'intérieur.
+    Rien d'autre (ni « : », ni « , », ni les combinateurs). Équivalence contrôlée par Chromium (cssText identique, tests/poids.html)."""
+    out, i, n, q = [], 0, len(s), None
+    while i < n:
+        c = s[i]
+        if q:
+            out.append(c)
+            if c == "\\" and i + 1 < n:
+                out.append(s[i + 1]); i += 2; continue
+            if c == q: q = None
+            i += 1; continue
+        if c in "\"'":
+            q = c; out.append(c); i += 1; continue
+        if s.startswith("/*", i):
+            j = s.find("*/", i + 2); i = n if j < 0 else j + 2
+            if out and out[-1] not in " {};": out.append(" ")
+            continue
+        if c.isspace():
+            if out and out[-1] not in " {};": out.append(" ")
+            i += 1; continue
+        if c in "{};":
+            while out and out[-1] == " ": out.pop()
+            out.append(c); i += 1
+            while i < n and s[i].isspace(): i += 1
+            continue
+        out.append(c); i += 1
+    return "".join(out).strip()
+
+
 if __name__ == "__main__":
     sys.stdout.write(minify(open(sys.argv[1]).read()))
