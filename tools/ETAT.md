@@ -8,6 +8,12 @@ Dernière mise à jour : 11.12.2026 matin (agent /contenu, N3 c : fin du N3 de 9
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 11.12 après-midi — /contenu GRILLE N1–N3 en 10e CO puis 2e Collège (branche agent/difficulte-10-2c = master 66a424b + commits, NON fusionnée, non publiée) ; rapport `archive/contenu_difficulte_10e_2c_11-12.md`
+**Fait** : 10e, 32 notions recomposées (grille10, riche_10.js) ; 2e, 23 notions (grille13, riche_2c.js) : formes déplacées entre niveaux, N1 guidés neufs, N3 sans QCM, figures retirées au N3 de géométrie (aucune ajoutée).
+**Mesure** (sonde) : 10e conformes 6 → 12 / 34, N3 avec figure 19 → 0 ; 2e conformes 6 → 9 / 34, N3 avec figure 5 → 0. Planche `controle/difficulte_10e_2c_11-12/` (index = 10e, 2c.html).
+**Tests** : suite complète verte sauf plusdefi 2e (+37 pour un seuil de +40, élève simulé changé ; seuil non touché).
+**À décider** : plusdefi 2e (accepter ou adapter le test) ; pythfig N1 avec diag-face sans figure ; anciens N3 sans étape « plan ».
+
 ## 11.12 après-midi — /contenu FIGURES 3e–4e COLLÈGE (branche agent/figures = master a59fb6c + commits, NON fusionnée, non publiée) ; rapport `archive/contenu_figures3e4e_11-12.md`
 **Fait** : repère de l'espace R3FIG (ch3c_geo.js, paquet 14) sur 28 formes N1–N2 d'analytique de 3e ; repère du plan FIG2D + flèches de FIG.plot (translin, bases, hauteur/médiatrice) ; geoesp N1 aux données sur la figure, méthode retirée ; N3 de géométrie sans figure en 3e et 4e (registres 14o/15o). Jamais un point calculé dessiné.
 **Mesure** (figures_couv, analytique à part) : 3e 0 → 35/56 formes N1–N2 avec figure (21 sans figure utile, 0 à juger) ; 4e geoesp 6/6 + 6/6, N3 avec figure 4 → 0, analytique 0 → 7/19 (12 sans figure utile). Pages ciblées vertes ; suite complète : 2 échecs hors lot (plusdefi, rouge aussi sur master ; parcours nickel10_ch7, vert relancé seul). Planche `controle/figures_3e4e_11-12/` (57 formes, avant / après).
