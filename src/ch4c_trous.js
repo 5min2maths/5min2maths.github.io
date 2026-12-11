@@ -27,44 +27,44 @@
   const GE = {
     1: [
       () => { const q0 = pk(QUAD), k = q0[3] <= 9 ? pk([1, 2]) : 1, [a, b, c, d] = q0.map((v) => v * k), ord = pk([[a, b, c], [b, c, a], [c, a, b]]), [x, y, z] = ord, ac2 = x * x + y * y;
-        return QN("Un pavé droit " + M("ABCDEFGH") + " a pour dimensions " + M("AB = " + x) + " cm, " + M("BC = " + y) + " cm et " + M("AE = " + z) + " cm. Calcule la longueur de sa diagonale " + M("[AG]") + " (en cm).", d,
+        return QN("Calcule la longueur de la diagonale " + M("[AG]") + " de ce pavé droit (en cm).", d, /* 11.12 (/contenu figures 4e) : N1, données sur la figure, question d'une ligne */
           "Dans la base, " + M("AC^2 = " + x + "^2 + " + y + "^2 = " + ac2) + ". Le triangle " + M("ACG") + " est rectangle en " + M("C") + " : " + M("AG^2 = " + ac2 + " + " + z + "^2 = " + d * d) + ", donc " + M("AG = " + d) + " cm.",
-          { ctx: "diag-pave", fig: paveFig(x, y, z, { accent: [["A", "G", 1], ["A", "C", 1]] }),
+          { ctx: "diag-pave", fig: paveFig(x, y, z, { accent: [["A", "G", 1]], marks: [["A", "B", x + " cm"], ["B", "C", y + " cm"], ["A", "E", z + " cm"]] }) /* 11.12 : cotes sur la figure ; [AC] retirée (méthode) */,
             guide: [GR(M("AC^2") + " (diagonale de la base, au carré) ?", ac2, M(x + "^2 + " + y + "^2 = " + ac2) + "."), GR(M("AG^2") + " ?", d * d, M(ac2 + " + " + z * z + " = " + d * d) + "."), GR(M("AG") + " ?", d, M("\\sqrt{" + d * d + "} = " + d) + " cm.")],
             traps: [TR(x + y + z, "La diagonale n'est pas la somme des arêtes : deux fois Pythagore."), TR(Math.sqrt(ac2), "Ça, c'est la diagonale de la base [AC] ; continue dans le triangle ACG."), TR(d * d, "C'est AG² : prends la racine.")] }); },
       () => { const a = R.int(2, 12), v = a * Math.sqrt(3);
-        return QN("Un cube a des arêtes de " + M(a) + " cm. Calcule la longueur de sa grande diagonale (valeur exacte, touche √).", v,
+        return QN("Calcule la longueur de la grande diagonale " + M("[AG]") + " de ce cube (valeur exacte, touche √).", v,
           "Diagonale d'une face : " + M(RS(a, 2)) + ". Puis " + M("d^2 = (" + RS(a, 2) + ")^2 + " + a + "^2 = " + 3 * a * a) + ", donc " + M("d = " + RS(a, 3)) + " cm (en général " + M("d = a\\sqrt{3}") + ").",
-          { ctx: "diag-cube", radical: true, canon: RC(a, 3), fig: paveFig(a, a, a, { accent: [["A", "G", 1]], lab: "cube ABCDEFGH" }),
+          { ctx: "diag-cube", radical: true, canon: RC(a, 3), fig: paveFig(a, a, a, { accent: [["A", "G", 1]], marks: [["A", "B", a + " cm"]], lab: "cube ABCDEFGH" }),
             guide: [GRad("Diagonale d'une face (valeur exacte) ?", a * Math.SQRT2, M(RS(a, 2)) + " cm."), GR(M("d^2") + " ?", 3 * a * a, M(2 * a * a + " + " + a * a + " = " + 3 * a * a) + "."), GRad(M("d") + " (valeur exacte) ?", v, M(RS(a, 3)) + " cm.")],
             traps: [TR(a * Math.SQRT2, "C'est la diagonale d'une face ; la grande diagonale traverse le cube."), TR(3 * a, "√(3a²) = a√3, pas 3a."), TR(3 * a * a, "C'est d² : prends la racine.")] }); },
       () => { const [m, h, ap] = pk(TRI), c = 2 * m, v = (c * c * h) / 3;
-        return QN("Une pyramide régulière à base carrée a une base de côté " + M(c) + " cm. La hauteur de chaque face latérale (apothème, du sommet au milieu d'un côté de la base) mesure " + M(ap) + " cm. Calcule le volume de la pyramide (en cm³).", v,
+        return QN("Pyramide régulière à base carrée ; " + M("[SM]") + " est l'apothème (" + M("M") + " milieu de " + M("[AB]") + "). Calcule son volume (en cm³).", v,
           "Le triangle formé par le sommet " + M("S") + ", le centre " + M("O") + " de la base et le milieu d'un côté est rectangle en " + M("O") + " : " + M("h^2 = " + ap + "^2 - " + m + "^2 = " + h * h) + ", " + M("h = " + h) + ". " + M("V = \\frac{" + c + "^2 \\cdot " + h + "}{3} = " + nb(v)) + " cm³.",
-          { ctx: "vol-pyr-apotheme", fig: pyrFig(c, h, { more: { M: [c / 2, 0, 0] }, accent: [["S", "O", 1], ["S", "M"], ["O", "M", 1]], labels: ["A", "B", "C", "D", "S", "O", "M"] }),
+          { ctx: "vol-pyr-apotheme", fig: pyrFig(c, h, { more: { M: [c / 2, 0, 0] }, accent: [["S", "M"]], marks: [["B", "C", c + " cm"], ["S", "M", ap + " cm"]], labels: ["A", "B", "C", "D", "S", "M"] }) /* 11.12 : cotes sur la figure ; triangle SOM retiré (méthode) */,
             guide: [GR("Hauteur " + M("h = SO") + " (Pythagore avec l'apothème et la demi-base) ?", h, M("\\sqrt{" + ap * ap + " - " + m * m + "} = " + h) + " cm."), GR("Aire de la base ?", c * c, M(c * c) + " cm²."), GR("Volume ?", v, M("\\frac{" + c * c + " \\cdot " + h + "}{3} = " + nb(v)) + " cm³.")],
             traps: [TR((c * c * ap) / 3, "L'apothème n'est pas la hauteur de la pyramide : calcule SO avec Pythagore."), TR(c * c * h, "Volume d'une pyramide : aire de la base × hauteur ÷ 3."), TR((c * c * h) / 2, "On divise par 3, pas par 2.")] }); },
       () => { const kk = pk([0.5, 0.6, 0.7]), L = kk === 0.5 ? pk([6, 8, 9, 10, 14]) : pk([5, 10, 15, 20]), m = r6(L * kk), real = R.rand() < 0.5;
         const intro = "On dessine un pavé en perspective cavalière : la face avant est en vraie grandeur, les arêtes fuyantes sont tracées à 45° et réduites par le coefficient " + M(dT(kk)) + ". ";
         return real
           ? QN(intro + "Sur le dessin, une arête fuyante mesure " + M(nb(m)) + " cm. Quelle est sa longueur réelle (en cm) ?", L, "Longueur dessinée = longueur réelle × " + String(kk).replace(".", ",") + ", donc " + M("\\text{réelle} = " + nb(m) + " \\div " + dT(kk) + " = " + L) + " cm.",
-            { ctx: "perspective-reelle", fig: paveFig(4, 3, 2.5, { labels: [] }), guide: [GR("Longueur réelle = longueur dessinée ÷ coefficient ?", L, M(nb(m) + " \\div " + dT(kk) + " = " + L) + " cm.")],
+            { ctx: "perspective-reelle", fig: paveFig(4, 3, 2.5, { labels: [], accent: [["B", "C"]], marks: [["B", "C", nb(m) + " cm"]] }), guide: [GR("Longueur réelle = longueur dessinée ÷ coefficient ?", L, M(nb(m) + " \\div " + dT(kk) + " = " + L) + " cm.")],
               traps: [TR(r6(m * kk), "Le dessin réduit les fuyantes : pour revenir à la réalité, on divise par le coefficient."), TR(r6(m * Math.SQRT2), "L'angle de 45° ne change pas la longueur : seul le coefficient de réduction compte.")] })
           : QN(intro + "Une arête fuyante mesure " + M(L) + " cm en réalité. Quelle longueur a-t-elle sur le dessin (en cm) ?", m, "Longueur dessinée = " + M(L + " \\cdot " + dT(kk) + " = " + nb(m)) + " cm. Les arêtes de face, elles, gardent leur vraie longueur.",
-            { ctx: "perspective-dessin", fig: paveFig(4, 3, 2.5, { labels: [] }), guide: [GR("Longueur dessinée = longueur réelle × coefficient ?", m, M(nb(m)) + " cm.")],
+            { ctx: "perspective-dessin", fig: paveFig(4, 3, 2.5, { labels: [], accent: [["B", "C"]], marks: [["B", "C", L + " cm"]] }), guide: [GR("Longueur dessinée = longueur réelle × coefficient ?", m, M(nb(m)) + " cm.")],
               traps: [TR(r6(L / kk), "On multiplie par le coefficient (le dessin est plus petit), on ne divise pas."), TR(r6(L * Math.SQRT1_2), "45° est l'angle de tracé ; le coefficient est " + String(kk).replace(".", ",") + ".")] }); },
     ],
     2: [
       () => { const [a, b, d0] = pk(TRI), c = pk([2, 3, 4, 5, 6, 8]), v = deg(c / d0);
         return QR("Un pavé droit " + M("ABCDEFGH") + " mesure " + M("AB = " + a) + " cm, " + M("BC = " + b) + " cm et " + M("AE = " + c) + " cm. Calcule l'angle entre la diagonale " + M("[AG]") + " et la base " + M("ABCD") + " (en degrés, au dixième).", v, 0.1,
           "La projection de " + M("[AG]") + " sur la base est " + M("[AC]") + ", avec " + M("AC = \\sqrt{" + a + "^2 + " + b + "^2} = " + d0) + ". Dans le triangle " + M("ACG") + " rectangle en " + M("C") + " : " + M("\\tan\\alpha = \\frac{CG}{AC} = \\frac{" + c + "}{" + d0 + "}") + ", " + M("\\alpha \\approx " + dT(rd(v, 0.1), 1) + "°") + ".",
-          { ctx: "angle-diag-base", fig: paveFig(a, b, c, { accent: [["A", "G", 1], ["A", "C", 1]] }),
+          { ctx: "angle-diag-base", fig: paveFig(a, b, c, { accent: [["A", "G", 1]] }) /* 11.12 : projection [AC] retirée (méthode) */,
             guide: [GR(M("AC") + " (projection de la diagonale sur la base) ?", d0, M(d0) + " cm."), GR("Angle " + M("\\widehat{CAG}") + " (au dixième de degré) ?", v, M("\\arctan\\frac{" + c + "}{" + d0 + "} \\approx " + dT(rd(v, 0.1), 1) + "°") + ".", 0.1)],
             traps: [TR(deg(c / a), "L'angle avec la base se mesure avec la projection [AC], pas avec l'arête [AB]."), TR(90 - v, "C'est l'angle avec l'arête verticale ; l'angle avec la base est son complément."), TR(deg(c / Math.hypot(d0, c)), "Dans ACG, la tangente est CG ÷ AC (côté opposé ÷ côté adjacent).")] }); },
       () => { const c = pk([4, 6, 8, 10, 12]), h = pk([3, 4, 5, 6, 7, 9]), oa = (c * Math.SQRT2) / 2, v = deg(h / oa);
         return QR("Une pyramide régulière " + M("SABCD") + " a une base carrée de côté " + M(c) + " cm et une hauteur " + M("SO = " + h) + " cm. Calcule l'angle entre l'arête " + M("[SA]") + " et la base (en degrés, au dixième).", v, 0.1,
           M("O") + " est le centre du carré : " + M("OA = \\frac{" + c + "\\sqrt{2}}{2} \\approx " + dT(rd(oa, 0.01), 2)) + ". Dans " + M("SOA") + " rectangle en " + M("O") + " : " + M("\\tan\\alpha = \\frac{" + h + "}{OA}") + ", " + M("\\alpha \\approx " + dT(rd(v, 0.1), 1) + "°") + ".",
-          { ctx: "angle-arete-base", fig: pyrFig(c, h, { accent: [["S", "O", 1], ["O", "A", 1]] }),
+          { ctx: "angle-arete-base", fig: pyrFig(c, h, { accent: [["S", "O", 1], ["S", "A"]] }) /* 11.12 : [OA] retirée (méthode), arête [SA] en couleur */,
             guide: [GR(M("OA") + " (demi-diagonale de la base, au centième) ?", oa, M("\\frac{" + c + "\\sqrt{2}}{2} \\approx " + dT(rd(oa, 0.01), 2)) + " cm.", 0.01), GR("Angle " + M("\\widehat{SAO}") + " (au dixième) ?", v, M("\\approx " + dT(rd(v, 0.1), 1) + "°") + ".", 0.1)],
             traps: [TR(deg(h / (c / 2)), "Avec la demi-base, on obtient l'angle entre une face et la base ; pour l'arête, prends la demi-diagonale OA."), TR(90 - v, "C'est l'angle entre l'arête et la hauteur."), TR(deg(h / c), "La projection de [SA] sur la base est [OA], la demi-diagonale.")] }); },
       () => { const a = R.int(2, 12), s = a * Math.SQRT2, v = (Math.sqrt(3) / 2) * a * a;

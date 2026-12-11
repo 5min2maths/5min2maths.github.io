@@ -14,7 +14,11 @@
   const keep = (id) => !ONLY.length || ONLY.includes(id);
   const FLAG = (P.get("codes") || "").split(",").map((s) => s.trim()).filter(Boolean);
   const PROFILES = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }],
-    ["1re", { system: "CH", grade: 12, track: "college" }], ["2e", { system: "CH", grade: 13, track: "college" }], ["MP 1re", { system: "CH", grade: 12, track: "mp" }], ["MP 2e", { system: "CH", grade: 13, track: "mp" }]];
+    ["1re", { system: "CH", grade: 12, track: "college" }], ["2e", { system: "CH", grade: 13, track: "college" }], ["MP 1re", { system: "CH", grade: 12, track: "mp" }], ["MP 2e", { system: "CH", grade: 13, track: "mp" }],
+    /* 11.12 (/contenu figures 3e–4e) : 3e et 4e du Collège ; leurs questions sont tirées avec le profil de la classe (formes par niveau
+       réservées à la classe, VARX f.co) */
+    ["3e Collège", { system: "CH", grade: 14, track: "college" }], ["4e Collège", { system: "CH", grade: 15, track: "college" }]];
+  const PROF_TIRAGE = { "3e Collège": PROFILES[7][1], "4e Collège": PROFILES[8][1] };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   // Énoncé lisible sans MathJax : délimiteurs retirés, quelques commandes TeX courantes traduites.
   const TEX = [[/\\\(|\\\)|\\\[|\\\]/g, ""], [/\{,\}/g, ","], [/\\text\{'\}/g, "'"], [/\\(?:text|mathrm|textbf|mathbf|operatorname)\{([^{}]*)\}/g, "$1"],
@@ -53,7 +57,7 @@
     for (let d = 1; d <= 4; d++) {
       let got = 0;
       for (let k = 0; k < 4 * NT + 4 && got < NT; k++) {
-        let q; try { q = Engine.build(n.id, d, seedOf(d, k)); } catch (e) { if (k === 0) errs.push(n.id + "-" + d + " : " + String(e).slice(0, 80)); break; }
+        let q; try { q = Engine.build(n.id, d, seedOf(d, k), PROF_TIRAGE[cl]); } catch (e) { if (k === 0) errs.push(n.id + "-" + d + " : " + String(e).slice(0, 80)); break; }
         if (!q) break;
         const f = figOf(q); if (!f) { if (k >= 3 && !got) break; continue; }
         got++; nQ++;
