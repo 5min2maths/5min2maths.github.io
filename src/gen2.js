@@ -63,6 +63,9 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
   let uid = 0;
   // Repère quadrillé : fns = [{ f, cls, from, to }], pts = [[x, y, label]], numbers = graduations chiffrées.
   FIG.plot = function (fns, pts = [], o = {}) {
+    /* 11.12 (/contenu figures 4e : bases, applications linéaires) : o.arrows = [[xa, ya, xb, yb, cls, nom]] (vecteurs) : tracés comme
+       des segments (les noms des points les évitent), plus une pointe et le nom au bout. */
+    if (o.arrows) o = Object.assign({}, o, { segs: (o.segs || []).concat(o.arrows) });
     let [x0, x1] = o.xr || [-6, 6], [y0, y1] = o.yr || [-5, 5];
     // 24.11 (robot : point B dessiné hors du graphique, cadre fixe −8 à 8) : le cadre s'agrandit pour contenir tous les points.
     for (const p of pts) { if (!isFinite(p[0]) || !isFinite(p[1])) continue; x0 = Math.min(x0, Math.floor(p[0]) - 1); x1 = Math.max(x1, Math.ceil(p[0]) + 1); y0 = Math.min(y0, Math.floor(p[1]) - 1); y1 = Math.max(y1, Math.ceil(p[1]) + 1); }
@@ -116,6 +119,9 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     // Cercles entiers (22.11 : les demi-cercles tracés comme deux fonctions s'arrêtaient avant l'axe) : [cx, cy, r, cls].
     (o.circles || []).forEach(([cx, cy, r, cls]) => (g += '<ellipse cx="' + X(cx).toFixed(1) + '" cy="' + Y(cy).toFixed(1) + '" rx="' + (X(cx + r) - X(cx)).toFixed(1) + '" ry="' + (Y(cy) - Y(cy + r)).toFixed(1) + '" class="' + (cls || "f-blue") + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"/>'));
     (o.segs || []).forEach(([xa, ya, xb, yb, cls]) => (g += L(X(xa), Y(ya), X(xb), Y(yb), cls || "f-line", 'stroke-width="2"')));
+    (o.arrows || []).forEach(([xa, ya, xb, yb, cls, nm]) => { const ax = X(xa), ay = Y(ya), bx = X(xb), by = Y(yb), l = Math.hypot(bx - ax, by - ay) || 1, ex = (bx - ax) / l, ey = (by - ay) / l;
+      g += P([[bx, by], [bx - 9 * ex - 4 * ey, by - 9 * ey + 4 * ex], [bx - 9 * ex + 4 * ey, by - 9 * ey - 4 * ex]], (cls || "f-line") === "f-accent" ? "f-headacc" : "f-head");
+      if (nm) g += '<text x="' + (bx + 11 * ex - 4 * ey).toFixed(1) + '" y="' + (by + 11 * ey + 4 * ex + 4).toFixed(1) + '" class="' + ((cls || "f-line") === "f-accent" ? "f-accent f-txt" : "f-txt") + '" text-anchor="middle" font-size="13" font-style="italic">' + nm + "</text>"; });
     (o.vlines || []).forEach((x) => (g += L(X(x), Y(y0), X(x), Y(y1), "f-line", 'stroke-dasharray="4 4"')));
     (o.hlines || []).forEach((y) => (g += L(X(x0), Y(y), X(x1), Y(y), "f-line", 'stroke-dasharray="4 4"')));
     g += tk; /* 24.11 soir : après les asymptotes aussi (le « 1 » disparaissait sous x = 1 en traitillé) */

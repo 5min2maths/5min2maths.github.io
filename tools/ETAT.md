@@ -8,6 +8,11 @@ Dernière mise à jour : 11.12.2026 matin (agent /contenu, N3 c : fin du N3 de 9
 Dernière mise à jour : 05.12.2026 (agent /contenu, robustesse 2 : indices par variante, pas à pas d'une étape, leçons partielles, signaux du 05.12) ; avant : voir les lignes suivantes
 
 
+## 11.12 après-midi — /contenu FIGURES 3e–4e COLLÈGE (branche agent/figures = master a59fb6c + commits, NON fusionnée, non publiée) ; rapport `archive/contenu_figures3e4e_11-12.md`
+**Fait** : repère de l'espace R3FIG (ch3c_geo.js, paquet 14) sur 28 formes N1–N2 d'analytique de 3e ; repère du plan FIG2D + flèches de FIG.plot (translin, bases, hauteur/médiatrice) ; geoesp N1 aux données sur la figure, méthode retirée ; N3 de géométrie sans figure en 3e et 4e (registres 14o/15o). Jamais un point calculé dessiné.
+**Mesure** (figures_couv, analytique à part) : 3e 0 → 35/56 formes N1–N2 avec figure (21 sans figure utile, 0 à juger) ; 4e geoesp 6/6 + 6/6, N3 avec figure 4 → 0, analytique 0 → 7/19 (12 sans figure utile). Pages ciblées vertes ; suite complète : 2 échecs hors lot (plusdefi, rouge aussi sur master ; parcours nickel10_ch7, vert relancé seul). Planche `controle/figures_3e4e_11-12/` (57 formes, avant / après).
+**À décider** : liste SANS_UTILE (34 formes jugées sans figure utile) ; posrel droite-plan et translin colonnes sans figure ; geoesp N1 à deux étapes (diag-pave, vol-pyr-apotheme) ; coordonnées sur les figures d'analytique ou pas. 10e (point 7) non traité.
+
 ## 11.12 matin — /contenu N3 c : FIN DU N3 DE 9e, SYSGRAPH 1re, N1 MÂCHÉS (branche agent/contenu-n3c = agent/contenu-n3b + commits, NON fusionnée, non publiée) ; rapport `archive/contenu_n3c_11-12.md`
 **Fait** : 9e ensco (reste en 9e, ℕ ℤ ℚ sans ℝ), fctlec, litelab, decprob : N3 neufs (entiers-entre, compte-calculs, stabilite,
 periodique-fraction ; variation-totale, coef-inverse, tarif-lu ; pave-total, allee, programme-expr, sortie ; carte, plein,

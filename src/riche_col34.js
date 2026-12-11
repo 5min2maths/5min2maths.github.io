@@ -511,7 +511,10 @@
     const t = String(q.ctx || "") + " " + String(q.q || ""); return HORS_MA1[id].some((r) => r.test(t)); };
   /* copie : une forme d'origine peut renvoyer un objet partagé (jamais de co ou de ctx de 3e sur l'original) */
   const C14 = (f) => () => { const q = f(); return q ? Object.assign({}, q, { co: [14] }) : q; };
-  const add = (id, lv, fns) => { (L14[id] = L14[id] || {})[lv] = C14(() => { for (let t = 0; t < 20; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q && !horsMA1(id, q)) return q; } return GEN[id](lv); }); };
+  /* 11.12 (/contenu figures 3e–4e ; grille, géométrie : N3 sans figure, l'élève fait son croquis) : une forme de géométrie (thème es)
+     servie au niveau 3 perd sa figure ; la même forme garde la sienne aux niveaux 1–2. */
+  const noFig3 = (id, lv, q) => { if (lv !== 3 || !q || !q.fig || (NOTIONS.find((n) => n.id === id) || {}).theme !== "es") return q; const c = Object.assign({}, q); delete c.fig; return c; };
+  const add = (id, lv, fns) => { (L14[id] = L14[id] || {})[lv] = C14(() => { for (let t = 0; t < 20; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q && !horsMA1(id, q)) return noFig3(id, lv, q); } return noFig3(id, lv, GEN[id](lv)); }); };
   const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
   /* forme existante par son ctx (« abc* » = préfixe) */
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
@@ -970,7 +973,7 @@
       const eq = M(P2([n[0], 0]) + (n[1] < 0 ? " - " : " + ") + (Math.abs(n[1]) === 1 ? "" : Math.abs(n[1])) + "y + c = 0"), pt = (X, Y) => "(" + X + " \\,;\\, " + Y + ")";
       return QN((med ? "Dans le plan, la médiatrice de " + M("[AB]") + ", avec " + M("A" + pt(...A)) + " et " + M("B" + pt(...B)) : "Dans le triangle " + M("A" + pt(...A)) + ", " + M("B" + pt(...B)) + ", " + M("C" + pt(...C)) + ", la hauteur issue de " + M("C")) + " a une équation de la forme " + eq + ". Que vaut " + M("c") + " ?", c,
         "Elle est perpendiculaire à " + M("(AB)") + " : " + M("\\overrightarrow{AB} = " + pt(...d)) + " est un vecteur normal, comme " + M(pt(...n)) + ". Elle passe par " + (med ? "le milieu " + M("M" + pt(...P)) + " de " + M("[AB]") : M("C" + pt(...C))) + " : " + M(n[0] + " \\cdot " + par(P[0]) + " + " + par(n[1]) + " \\cdot " + par(P[1]) + " + c = 0") + ", donc " + M("c = " + c) + ".",
-        { ctx: med ? "mediatrice-plan" : "hauteur-plan", guide: (med ? [GP("Milieu " + M("M") + " de " + M("[AB]") + " ? Réponds « x ; y ».", P, M(pt(...P)) + ".")] : [GP("Composantes de " + M("\\overrightarrow{AB}") + " ? Réponds « x ; y ».", d, M(pt(...d)) + ".")]).concat([GR(M("c") + " ?", c, M(c) + ".")]),
+        { ctx: med ? "mediatrice-plan" : "hauteur-plan", fig: FIG.plot([], med ? [[A[0], A[1], "A"], [B[0], B[1], "B"]] : [[A[0], A[1], "A"], [B[0], B[1], "B"], [C[0], C[1], "C"]], { numbers: true, step: 2, xr: [-2, 2], yr: [-2, 2], segs: med ? [[A[0], A[1], B[0], B[1]]] : [], polys: med ? [] : [[A, B, C]], label: med ? "segment [AB]" : "triangle ABC" }) /* 11.12 (/contenu figures 3e) : sans la droite cherchée */, guide: (med ? [GP("Milieu " + M("M") + " de " + M("[AB]") + " ? Réponds « x ; y ».", P, M(pt(...P)) + ".")] : [GP("Composantes de " + M("\\overrightarrow{AB}") + " ? Réponds « x ; y ».", d, M(pt(...d)) + ".")]).concat([GR(M("c") + " ?", c, M(c) + ".")]),
           traps: [TR(-c, "Signe : " + M("c = -(" + n[0] + "x_0 + " + par(n[1]) + "y_0)") + "."), med ? TR(-(n[0] * A[0] + n[1] * A[1]), "La médiatrice passe par le MILIEU de [AB], pas par A.") : TR(-(n[0] * A[0] + n[1] * A[1]), "La hauteur issue de C passe par C, pas par A.")] }); } return null; };
   add("sphere", 1, [old("sphere", 1, ["plan-normal"]), old("sphere", 1, ["sphere-centre"]), old("sphere", 1, ["rayon-point"]), old("sphere", 2, ["plan-tangent"])]);
   add("sphere", 2, [old("sphere", 2, ["plan-mediateur"]), old("sphere", 2, ["sphere-developpee"]), old("sphere", 2, ["plan-tangent"]), old("sphere", 3, ["cercle-section"]), normal2D]);
@@ -1122,7 +1125,9 @@
   const prof15 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 15); };
   /* copie : une forme d'origine peut renvoyer un objet partagé (jamais de co ou de ctx de 4e sur l'original) */
   const C15 = (f) => () => { const q = f(); return q ? Object.assign({}, q, { co: [15] }) : q; };
-  const add = (id, lv, fns) => { (L15[id] = L15[id] || {})[lv] = C15(() => { for (let t = 0; t < 20; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E15 = globalThis.__E15 || []).push(id + " " + lv + " " + e.message); } if (q) return q; } return GEN[id](lv); }); };
+  /* 11.12 (/contenu figures 3e–4e) : niveau 3 de géométrie (thème es) sans figure, comme en 3e (morceau 14o, non chargé en 4e) */
+  const noFig3 = (id, lv, q) => { if (lv !== 3 || !q || !q.fig || (NOTIONS.find((n) => n.id === id) || {}).theme !== "es") return q; const c = Object.assign({}, q); delete c.fig; return c; };
+  const add = (id, lv, fns) => { (L15[id] = L15[id] || {})[lv] = C15(() => { for (let t = 0; t < 20; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; (globalThis.__E15 = globalThis.__E15 || []).push(id + " " + lv + " " + e.message); } if (q) return noFig3(id, lv, q); } return noFig3(id, lv, GEN[id](lv)); }); };
   const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
   /* forme existante par son ctx (« abc* » = préfixe) */
   const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
@@ -1404,7 +1409,7 @@
       const dT = "y = " + (m === 1 ? "" : m === -1 ? "-" : m) + "x";
       return QP("La projection orthogonale sur la droite " + M(dT) + " a pour matrice " + M("\\frac{1}{" + D + "}" + mX([[1, m], [m, m * m]])) + ". Donne l'image du point " + M("P(" + x + " \\,;\\, " + y + ")") + ". Réponds « x ; y ».", img,
         M("\\frac{1}{" + D + "}\\begin{pmatrix} " + x + sg(m * y) + " \\\\ " + (m * x) + sg(m * m * y) + " \\end{pmatrix} = \\frac{1}{" + D + "}\\begin{pmatrix} " + s + " \\\\ " + m * s + " \\end{pmatrix} = \\begin{pmatrix} " + u + " \\\\ " + m * u + " \\end{pmatrix}") + ". Vérification : le point est sur " + M(dT) + ".",
-        { ctx: "projection-droite", guide: [GR("Première composante avant division par " + M(D) + " ?", s, M(s) + "."), GP("Image ?", img, M("(" + u + " \\,;\\, " + m * u + ")") + ".")],
+        { ctx: "projection-droite", fig: typeof FIG2D === "function" ? FIG2D({ pts: [[x, y, "P"]], lines: [m], lab: "droite et point P" }) : undefined, guide: [GR("Première composante avant division par " + M(D) + " ?", s, M(s) + "."), GP("Image ?", img, M("(" + u + " \\,;\\, " + m * u + ")") + ".")],
           traps: [TP([s, m * s], "N'oublie pas le facteur 1/" + D + "."), TP([2 * u - x, 2 * m * u - y], "C'est l'image par la symétrie d'axe " + dT + " ; on demande la projection.")] }); } return null; };
   add("translin", 1, [old("translin", 1, ["image-point"]), old("translin", 1, ["symdiag", "homothetie"]), old("translin", 1, ["rot90", "rot-90"]), old("translin", 1, ["aire-image"])]);
   add("translin", 2, [old("translin", 2, ["antecedent"]), old("translin", 2, ["colonnes"]), old("translin", 2, ["composition"]), old("translin", 3, ["rotation-angle"]), projDroite]);
