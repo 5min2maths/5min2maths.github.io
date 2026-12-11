@@ -118,6 +118,23 @@ statistiques ; unités → mesures. Une question qui mélange se classe selon so
 équation tirée d'un problème de géométrie : règle de la géométrie pour la figure, des équations pour la résolution).
 Les 11 types couvrent toutes les notions des classes suisses et françaises.
 
+## Décisions structurelles (enseignant, 11.12)
+
+1. **La grille passe avant la règle des techniques** (tests/ref_co.js, ref_matu.js) : on garde ≥ 4 formes par niveau, mais
+   « ≥ 3 techniques » devient un objectif sur la **notion entière**, plus sur chaque niveau ; un N1 peut n'avoir que 1 ou 2
+   techniques s'il n'existe pas de version mâchée des autres. (Adapter ref_co / ref_matu en conséquence : passage « N1 mâché ».)
+2. **Format de réponse** : choix multiple et vrai / faux aux N1–N2 seulement ; au N3, une réponse construite (nombre,
+   expression), ou un vrai / faux à justifier (démonstration).
+3. **Calculatrice** : N1 de tête, sans calculatrice ; N2 calculatrice seulement pour un calcul pénible (π, racine non exacte) ;
+   N3 calculatrice permise (la difficulté est dans le raisonnement). Réponses arrondies (« au dixième ») à partir du N2.
+4. **Pas à pas** : N1 une étape qui rappelle la règle ; N2 les deux étapes ; N3 la 1re étape demande le plan (« quelle
+   inconnue ? », « quelle formule ? ») avant les calculs.
+5. **Défi (niveau 4) à REPENSER** en fonction des nouveaux N3 (enseignant : « doit être repensé en fonction ») : défi = au-delà
+   d'une évaluation ordinaire (recherche ouverte, plusieurs méthodes, généralisation « et si… ? », lien avec un autre chapitre).
+   Chantier à part : audit des défis existants (ceux qui ne sont plus qu'un N3 → deviennent des formes de N3 ou sont
+   réécrits), proposition soumise à l'enseignant avant d'appliquer.
+6. En réserve (moteur, avec les données de janvier) : niveau servi pour une notion d'une année précédente (Rappel).
+
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
    nombre d'étapes du corrigé, types de nombres, présence d'un contexte, longueur et nature de la consigne, calcul faisable de tête ou non (taille des nombres, nombre d'opérations intermédiaires à retenir) ;
