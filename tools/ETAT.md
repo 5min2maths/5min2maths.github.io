@@ -49,7 +49,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
 3. /entretien : alarme de la sonde de difficulté dans la suite ; recalcul indépendant des réponses (MUST 4) ;
-   « Test complet met du temps à se charger » (commentaire 2nde FR) ; ménage des pages `tests/_*.html` non suivies ;
+   **lenteur de « Je sais… »** (Mon butin, Jour J / Test complet — commentaire 2nde FR) : jsSpec → Referentiel.plan tire jusqu'à
+   30 questions par (notion, niveau) quand la forme voulue n'y est pas (11e : 1'431 Engine.make, 1,1 s sur bureau après fitsAt
+   du 11.12) → précalculer à la construction (comme jesais.py), sonde tests/_butin.html ; ménage des pages `tests/_*.html` non suivies ;
    rapports de `tools/archive/` de plus de 7 jours → `archive_locale/` (hors dépôt).
 4. /contenu **défis** à repenser (après 11C05).
 5. Grille N1–N3 pour les autres classes (France ensuite).
