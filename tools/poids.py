@@ -169,6 +169,9 @@ function empreinte(profil, pas) {
      classes réservées, au moins une notion du catalogue), tirés à graines fixes. Avant, RICH n'entrait dans l'empreinte
      que restreint aux clés de notions (les banques ont d'autres clés : pr10, ang11…) et ses fonctions comptaient « fn » :
      une banque absente d'un paquet (cas du 30.11, riche_11c.js) passait inaperçue. */
+  /* 11.12 (/entretien, defis.js par classe) : défis (DEFIS) chargés et générateurs (GEN) ; contrôle dans ordre() : aucun défi des
+     sources ne manque à une classe qui a son générateur (seule condition d'enregistrement, fin de src/defis.js). */
+  { const Dv = G("DEFIS"), Gv = G("GEN"); out.dfx = { defis: Dv ? Object.keys(Dv) : null, gen: Gv ? Object.keys(Gv) : [] }; }
   const RICHv = G("RICH"), Rv = G("R");
   if (profil && RICHv && Rv) { const S = new Set(ids); out.rich = {};
     const tr = profil.track === "mp" && profil.grade >= 12 ? "mp" : profil.grade >= 12 ? "col" : null;
@@ -392,6 +395,12 @@ def ordre(profils, dossier=DOCS, pas=1):
             if "echec" in o:
                 note(False, "%s (%s) : %s" % (nom, quand, o["echec"])); continue
             d = compare(ref, o, registres=(k == "tout" and ax))
+            if not ax and k != "tout":  # 11.12 (/entretien, defis.js par classe) : défis de la classe = défis des sources dont elle a le générateur
+                rd, od = (ref.get("dfx") or {}).get("defis") or [], o.get("dfx") or {}
+                gen, charges = set(od.get("gen") or []), set(od.get("defis") or [])
+                manq = [i for i in rd if i in gen and i not in charges]
+                note(bool(rd) and not manq, "%s : défis (DEFIS) : %d chargés sur %d, %d enregistrés (générateur présent), %s" % (
+                    nom, len(charges), len(rd), len([i for i in rd if i in gen]), "aucun manquant" if not manq else "MANQUANTS : %s" % manq[:12]))
             note(attendu is not None and o["startAt"] == attendu and sx(o["apres"]) == sx(attendu) and not d and not o["err"],
                  "%s (%s) : %d segments exécutés dans l'ordre des sources avant l'app%s, %d notions, empreinte %s%s%s" % (
                      nom, quand, len(o["startAt"]), "" if o["startAt"] == attendu else " (ATTENDU %s, EXÉCUTÉS %s)" % (attendu, o["startAt"]),
