@@ -13,7 +13,7 @@
  },
  "progression_iphone": "à faire : navigator.storage.persist(), invitation à installer / code de sauvegarde dès la 2e séance (ROADMAP, file de consolidation 1)",
  "recalcul_reponses": "à faire : recalcul indépendant des réponses sur des centaines de tirages (ROADMAP, file de consolidation 2)",
- "infomaniak": "à faire : réserver pepiteaucarre.ch (principale) + pepite2.ch (redirection, ² → 2) chez Infomaniak (enseignant, recommandé le 10.12) ; app + script stats/commentaires chez Infomaniak, deux dépôts, tests de bout en bout ; avant ≈ 18.12 ; + anti-abus (limite d'envois par appareil et par jour, filtre des commentaires), 11.12",
+ "infomaniak": "en partie (11.12) : serveur de collecte écrit et testé (tools/serveur/collecte.php, même contrat que votes.gs, SQLite hors dossier public, anti-abus : 3000 envois/appareil/jour, 20 commentaires, 120/min par IP ; test tools/serveur/test_collecte.sh : 30 vérifications vertes). RESTE : domaine pepiteaucarre.ch + pepite2.ch et hébergement web chez Infomaniak (enseignant) ; dépôt du fichier + config ; réessai de l'envoi côté app ; VOTE_ENDPOINT et outils de lecture rebranchés ; import facultatif de l'historique Google ; tests de bout en bout sur le domaine ; avant ≈ 18.12",
  "figures": {
   "_": "MUST 8 (11.12) : figures sur tout le programme de chaque classe — chaque notion où une figure aide (géométrie, mesures, espace, fonctions, problèmes) en a une, à tous les niveaux où elle sert ; planche validée par l'enseignant — géométrie : figure aux N1–N2 seulement ; au N3, pas de figure (croquis de l'élève, enseignant 11.12)",
   "mesure": "tools/figures_couv.py <classe> → suivi/figures/<classe>.md (11.12)",
